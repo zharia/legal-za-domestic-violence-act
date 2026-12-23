@@ -1496,3 +1496,6 @@ Some earlier tranche notes above say AR-004/006 are partial or AR-075–093 unas
 
 
 **Section 4A(10) execution residence continuity (23 Dec 2026):** directed visit/entry now requires the execution record to match both the issued notice ID and the qualifying joint-residence ID already established by the notice's sworn-information assessment, in addition to same qualified SAPS member and prescribed manner. Positive, wrong-notice and wrong-residence regressions passed exact-head CI [51414443607](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51414443607). See `source/section-4a-execution-notice-residence-continuity-2026-12-23.md`.
+
+
+**A5 “residence” consumer increment — s 13(1)(b) (23 Dec 2026):** added typed link from the shared-residence hand-service condition to a qualifying section 1 residence and the same complainant/respondent pair. Both statutory document branches retain their separate personal-hand-service conditions. Wrong-respondent and no-shared-residence boundary regressions passed exact-head CI [51415179515](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51415179515). See `source/section-13-shared-residence-service-definition-link-2026-12-23.md`.
