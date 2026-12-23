@@ -325,3 +325,16 @@ Boundary: this resolves the s 4(4) capacity link only, not the full application 
 **Implemented:** `FunctionaryMedicalPractitionerRouteCoherent` requires the typed medical-practitioner qualification whenever the corresponding functionary route is asserted. `Section2AFunctionaryMedicalPractitionerDefinitionLink` and `Section4RepresentativeMedicalPractitionerDefinitionLink` carry this condition through the two existing consumers. Positive and negative regressions are in `DomesticViolence/Verification.lean`. Source note: `source/section-1-medical-practitioner-functionary-consumer-link.md`.
 
 **Disposition:** resolved narrowly at model/traceability level. The initial run 51370672968 identified a namespace-placement error in the appended Verification examples; this was corrected. Corrected code head `4149c0e8eea8491f93d6d745e4d88a77c5005f8d` passed exact-head CI in [run 51371084253](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51371084253), including the full executable model inventory. The technical-verification subtask is closed. Registration and identity remain evidence inputs; the Health Professions Act is not formalised generally. This issue does not close A5 or E2.
+
+
+## U-066 — Social-worker functionary route must consume registration — 23 December 2026
+
+**Severity:** Medium  
+**Category:** A5 definition-to-use traceability  
+**Anchors:** DVA s 1(1), definitions of “social worker” and “functionary”; ss 2A(2) and 4(3). Act 14 of 2021 s 2, GG 45824 printed p. 16; effective 14 April 2023 under Proclamation R.117/2023.
+
+**Prior gap:** the s 1 social-worker definition and `SocialWorkerQualification` / `IsDvaSocialWorker` predicate were represented, but `FunctionaryQualification.qualifiesAsSocialWorker` was a bare proposition. The aggregate functionary links at ss 2A(2) and 4(3) did not bind that direct branch to registration under Social Service Professions Act s 17.
+
+**Implemented:** `FunctionarySocialWorkerRouteCoherent` requires the typed registration qualification when the direct social-worker functionary route is asserted. `Section2AFunctionarySocialWorkerDefinitionLink` and `Section4RepresentativeSocialWorkerDefinitionLink` carry the condition through the two consumers. Regressions cover positive/negative route qualification and both consumers. Source: `source/section-1-social-worker-functionary-consumer-link.md`.
+
+**Disposition:** implementation recorded; exact-head CI pending for regression commit `ec2764228e05c3aea83db557c8242898647a89d1`. Do not mark technical verification closed until that exact head passes. Registration and identity remain evidence inputs; the external Act is not formalised generally. This issue does not close A5 or E2.
