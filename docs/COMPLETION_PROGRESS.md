@@ -3835,3 +3835,30 @@ The first CI pilot exposed a genuine weakness in the overconfidence phrase trigg
 
  
 The regression was caught by GitHub Actions run 266 (one failed evaluator assertion; the pre-existing corpus validator passed). The trigger was corrected to match both "guaranteed ... protection" and "protection ... is guaranteed" constructions. The follow-up Pages workflow run 269 was created for the corrected evaluator and expanded smoke tests; at the time of this ledger update GitHub reports it as pending with no jobs yet available. Deployment of this evaluator milestone is therefore not yet confirmed.
+
+
+## F2 semantic-vacuity audit — section 8 and section 4A (23 December 2026)
+
+This was a bounded, user-directed cross-cutting audit of the existing Act model; it did not expand the corpus or add a new legal subject area.
+
+### Section 8(4)–(6)
+
+- Replaced the two independently asserted arrest/insufficient-grounds propositions with `Section8HarmAssessmentOutcome`, a single assessment result with mutually exclusive `reasonableGroundsToSuspectHarm` and `insufficientGroundsForArrest` outcomes.
+- The response predicate now selects the statutory consequence from that one SAPS-member assessment. All four section 8(5) factors remain required inputs; the positive notice path remains available only on the insufficient-grounds outcome.
+- Preserved the section 8(6) conditional simultaneous-charge information work already closed under F-20.
+
+### Section 4A
+
+- Added explicit complainant-applicant status to `Section4AApplicationFacts`.
+- Made prescribed form/manner conditional on the subsection (1)(b) route while an interim/final order is in force; subsection (1)(a)'s concurrent and pre-final/no-interim routes do not acquire that additional condition.
+- Added `resistanceAgainstEntry` to the section 4A(7)(c) force condition. Force must be used to overcome actual resistance and remain within reasonable necessity; force is not itself mandatory.
+- Added `Section4ANoticeLifecycleFacts` and `Section4ANoticeLifecycleCompliant` to connect the court's section 4A(6) issuance gateway to service, optional monitoring terms and execution, clerk administration, service-return consistency and expiry reporting.
+- Preserved the discretionary no-issue route: satisfying the gateway does not compel the court to issue a notice. If no notice is issued, the lifecycle rejects a clerk notice-issuance record or service event.
+
+### Verification and residual boundary
+
+Final code/regression head: [12198e8cf1ed83f07cddd81698c6c669473f4573](https://github.com/zharia/legal-za-domestic-violence-act/commit/12198e8cf1ed83f07cddd81698c6c669473f4573). Exact-head pinned Lean CI: [run 51256136544](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51256136544) — passed whitespace checks, proof-hole scan, Lake resolution, full build and executable model inventory.
+
+Intermediate exact-head failures were inspected and corrected rather than waived: runs [51254068150](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51254068150), [51254216993](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51254216993), [51254359780](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51254359780), [51254390221](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51254390221), [51254458001](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51254458001), [51254631307](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51254631307), [51254697864](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51254697864), [51254896184](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51254896184), [51255067129](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51255067129), [51255387345](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51255387345) and [51255608116](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51255608116). Each reported failure was traced to a concrete syntax, projection or fixture issue and corrected. The final head above is the passing acceptance run.
+
+**Still open:** `Section4AClerkAdministrationFacts` remains proposition-valued and is not yet tied to the same identified person who satisfies the section 1 clerk qualification. `WholeAct.Section4ClerkDefinitionLink` currently consumes section 4A processing, not the new notice lifecycle. This remains a consumer/actor-identity audit item, not treated as closed by the lifecycle predicate. The wider F2 semantic-vacuity audit, A1/A2 source reconstruction and independent South African legal review remain open.

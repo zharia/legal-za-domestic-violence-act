@@ -1472,3 +1472,38 @@ The notice-service predicate now separately requires service in the prescribed m
 ## Section 8(6) conditional simultaneous-charge information — F-20
 
 When a warrant is handed to a SAPS member, the complainant-information duty activates. The explanation of the right to lay a simultaneous criminal charge and the method of doing so are now required only if such a charge is applicable. Regressions cover inapplicability, full compliance when applicable, and omission of the method explanation. Code commits: `8d957d63835e24ee885fe1e854f8324e64b87d80`, `2e62e2a593a0c584fa2d1dcf1cff7df3a7f82572`, `ba8bed9285b780a70b2793c04a07f796d74a3ad8`. Exact-head CI [run 51173836255](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51173836255) passed pinned Lean setup, whitespace, proof-hole scan, Lake resolution, full build and executable inventory. Source: DVA s 8(6), Act 14 of 2021 s 14(c); see `source/section-8-exact-gazette-collation.md`.
+
+
+## Section 8(4)(b)–(c) unified SAPS assessment outcome — F-21
+
+| DVA anchor | Source → Lean | Regression / boundary |
+|---|---|---|
+| s 8(4)(b)–(c), read with s 8(5) | `Section8HarmAssessmentOutcome`, `Section8HarmSuspicionAssessment` and `Section8BreachResponseCompliant` in `ProtectionOrders.lean`. | One SAPS-member assessment outcome selects mandatory immediate arrest or the insufficient-grounds notice route. All four risk factors remain required. Regressions cover positive arrest/notice, wrong actors, missing immediate handoff and incompatible simultaneous actions. |
+
+Source: `source/section-8-exact-gazette-collation.md`. Exact-head code/regression commit [12198e8cf1ed83f07cddd81698c6c669473f4573](https://github.com/zharia/legal-za-domestic-violence-act/commit/12198e8cf1ed83f07cddd81698c6c669473f4573) passed [CI run 51256136544](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51256136544).
+
+## Section 4A(1) complainant applicant and conditional form requirement — F-22
+
+| DVA anchor | Source → Lean | Regression / boundary |
+|---|---|---|
+| s 4A(1)(a)–(b) | `Section4AApplicationFacts`, `Section4AFormAndMannerSatisfied` and `Section4AApplicationPermitted` in `Application.lean`. | Applicant must be the complainant. Prescribed form/manner is required only for the subsection (1)(b) route while an interim/final order is in force; both (1)(a) routes remain distinct. |
+
+Source: `source/section-4a-exact-gazette-collation.md`. Regressions cover non-complainant, both (1)(a) windows and missing (1)(b) form.
+
+## Section 4A(7)(c)(ii) actual resistance before force — F-23
+
+| DVA anchor | Source → Lean | Regression / boundary |
+|---|---|---|
+| s 4A(7)(c)(i)–(ii) | `Section4AMonitoringTerms` and `Section4AMonitoringTermsCompliant` in `Application.lean`. | If force is used, actual resistance against entry, the conditional entry authority and reasonable necessity are required. Positive force-with-resistance and negative no-resistance regressions added. |
+
+Source: `source/section-4a-exact-gazette-collation.md`, printed p. 26.
+
+## Section 4A(6)–(11) connected notice lifecycle — F-24
+
+| DVA anchor | Source → Lean | Regression / boundary |
+|---|---|---|
+| s 4A(6)–(11) | `Section4ANoticeLifecycleFacts` and `Section4ANoticeLifecycleCompliant` in `Application.lean`. | An issued notice must pass the court-attributed sworn-information gateway and prescribed service. Clerk issue/service/return records are linked; optional monitoring terms/execution and expiry reporting are connected. The no-issue route remains valid without fictitious notice records. |
+
+Source: `source/section-4a-exact-gazette-collation.md`. Exact-head code/regression commit [12198e8cf1ed83f07cddd81698c6c669473f4573](https://github.com/zharia/legal-za-domestic-violence-act/commit/12198e8cf1ed83f07cddd81698c6c669473f4573) passed [CI run 51256136544](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51256136544).
+
+**Residual link:** section 4A clerk-administration propositions are not yet bound to a typed identity for the same person who satisfies the section 1 clerk qualification; `WholeAct.Section4ClerkDefinitionLink` still consumes only the section 4A processing record. This remains open under F2.

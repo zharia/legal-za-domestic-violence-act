@@ -12,9 +12,9 @@ The next task must be selected from the [controlling checklist](docs/OUTSTANDING
 
 
 
-## Active execution priority — 20 December 2026
+## Active execution priority — 20–23 December 2026
 
-The active priority is **A5: section 1 definitions and interpretation**, with A1/A2 source reconstruction and A3 commencement qualification treated as explicit dependencies. A2 now has a bounded transitional/savings register distinguishing DVA s 21, the Act 31/2008 court transition, the Act 1/2011 institutional handover, DVA s 5C coordination and later version boundaries; A1/A2 remain partial. Do not resume character-level/token-level redlines or transcription passes unless expressly reauthorised.
+The active priority is **A5: section 1 definitions and interpretation**, with A1/A2 source reconstruction and A3 commencement qualification treated as explicit dependencies. A2 now has a bounded transitional/savings register distinguishing DVA s 21, the Act 31/2008 court transition, the Act 1/2011 institutional handover, DVA s 5C coordination and later version boundaries; A1/A2 remain partial. Do not resume character-level/token-level redlines or transcription passes unless expressly reauthorised. A bounded user-directed F2 semantic audit was also completed for DVA s 8(4)–(6), followed by s 4A. This is cross-cutting verification/documentation, not a reopening or expansion of B8 implementation and not a change to the A1/A2/A3 source boundary.
 
 The A5 first pass classifies all 52 defined-term labels and the subset with no exact literal hit outside s 1. Four previously category-only violence forms now have dedicated qualification predicates: physical abuse, economic abuse, harassment and spiritual abuse. `DomesticViolenceFormEvidence` maps all sixteen statutory forms to `ViolenceForm`; `DomesticViolenceDefinitionQualifies` requires matching classification, qualifying form evidence and the separate umbrella harm/reasonable-belief condition. Exact-head CI passed in run 50562262392; U-057 is resolved for this bounded tranche. Functionary qualification is linked to the s 2A reporter-status consumer; clerk qualification is linked to the identified duties in ss 4, 5, 6(6)(a), 8, 9, 10 and 13; electronic disclosure is linked to s 5B; and the s 13 sheriff and peace-officer actor routes are now linked to their statutory qualifications. A5 remains partial: the remaining work is the paragraph-level defined-term use reconciliation, remaining unlinked consumers, incorporated-definition version intervals and historical versions. Do not repeat completed links or add further B8 work unless the user redirects the priority. The mandatory live-repository preflight and controlling task register are in [AGENTS.md](AGENTS.md) and the [checklist](docs/OUTSTANDING_WORK_CHECKLIST.md).
 
@@ -195,7 +195,7 @@ The model is a partial statutory formalisation. It does not complete the wider s
 
 ## Sections 7–9 — order terms, warrants and weapons
 
-The formalisation now includes principal section 7 protection-order prohibitions and ancillary relief, section 8 arrest-warrant and breach-response safeguards, and section 9 weapon seizure, custody, forfeiture and firearm-review duties. See [the source/model note](source/sections-7-9-protection-orders-warrants-weapons.md).
+The formalisation now includes principal section 7 protection-order prohibitions and ancillary relief, section 8 arrest-warrant and breach-response safeguards, and section 9 weapon seizure, custody, forfeiture and firearm-review duties. Section 8(4)(b)–(c) now uses one mutually exclusive SAPS-member assessment outcome to select mandatory arrest or the insufficient-grounds notice route. See [the source/model note](source/sections-7-9-protection-orders-warrants-weapons.md).
 
 This is partial coverage. External statutory interfaces, full prescribed-form and operational detail, sections 10–16 and independent legal review remain outstanding.
 
