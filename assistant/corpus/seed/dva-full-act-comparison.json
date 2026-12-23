@@ -139,6 +139,21 @@
       "repository_evidence_path": "source/sections-18a-18b-exact-gazette-collation.md",
       "locator": "Act 14 of 2021 section 24, insertion of DVA sections 18A and 18B; Government Gazette 45824, printed folios 58–60.",
       "notes": "The provision-specific collation in source/sections-18a-18b-exact-gazette-collation.md checks the complete inserted wording against the official Gazette text layer and the current transcription, and records the correction of 'South African Police Services' to 'South African Police Service' in s 18B(2)(e). It relies on existing page-image coverage and does not claim fresh page-image inspection. This source record establishes the insertion authority; commencement is separately linked to Proclamation R.117."
+    },
+    {
+      "id": "DVA-AA-14-2021-S20",
+      "instrument_title": "Domestic Violence Amendment Act 14 of 2021 — section 20 substitution of DVA section 15",
+      "instrument_type": "amending_act",
+      "instrument_number": "14 of 2021, section 20",
+      "published_on": "2022-01-28",
+      "gazette": "Government Gazette 45824",
+      "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf#page=27",
+      "source_authority": "primary_official_source",
+      "source_review_status": "source_text_checked",
+      "reviewed_on": "2026-12-20",
+      "repository_evidence_path": "source/section-15-exact-gazette-collation.md",
+      "locator": "Act 14 of 2021 section 20, substitution of DVA section 15 in full; Government Gazette 45824, printed folio 54.",
+      "notes": "The provision-specific collation checks the complete substituted section 15 text against the official Gazette text and current transcription. It relies on the existing Gazette page-image coverage register and does not claim fresh page-image inspection. The substitution commenced 14 April 2023 under Proclamation R.117 of 2023."
     }
   ],
   "provisions": [
@@ -1048,7 +1063,7 @@
       ]
     },
     {
-      "id": "DVA-116-1998-s15-comparison-2024-04-03",
+      "id": "DVA-116-1998-s15-v2023-04-14",
       "logical_id": "DVA-116-1998-s15",
       "instrument_id": "DVA-116-1998",
       "provision_path": [
@@ -1056,31 +1071,33 @@
       ],
       "heading": "15. Orders as to costs of service and directions",
       "provision_kind": "section",
-      "text": "(1)   The court may, having regard to the conduct of the parties as far as it may be relevant, make an  \norder as to costs against any party if it is satisfied that such party has acted frivolously, vexatiously  \nor unreasonably.  \n\n(2)   Notwithstanding subsection (1), the court must where a final protection order is issued in terms  \nof section 6, make an order as to costs against the respondent in respect of the—  \n\n(a)    service of any process or documents;  \n\n(b)    obtaining of information as contemplated in section 5B(1)(b);  \n\n(c)    providing of the information referred to in section 5B(6); or  \n\n(d)    removal of, or disabling of access to, electronic communication contemplated in section  \n5B(7).  \n> [S 15 substituted by s 20 of Act 14 of 2021 with effect from 14 April 2023.]",
+      "text": "(1)   The court may, having regard to the conduct of the parties as far as it may be relevant, make an  \norder as to costs against any party if it is satisfied that such party has acted frivolously, vexatiously  \nor unreasonably.  \n\n(2)   Notwithstanding subsection (1), the court must where a final protection order is issued in terms  \nof section 6, make an order as to costs against the respondent in respect of the—  \n\n(a)    service of any process or documents;  \n\n(b)    obtaining of information as contemplated in section 5B(1)(b);  \n\n(c)    providing of the information referred to in section 5B(6); or  \n\n(d)    removal of, or disabling of access to, electronic communication contemplated in section  \n5B(7).  ",
       "source_ids": [
-        "DVA-116-1998",
+        "DVA-AA-14-2021-S20",
+        "DVA-PROC-R117-2023",
         "DVA-SAFLII-CONSOLIDATION-2024"
       ],
-      "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: 15. Orders as to costs of service and directions",
-      "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
+      "source_locator": "Act 14 of 2021 section 20 substitutes DVA section 15 in full; GG 45824, printed folio 54; commenced 14 April 2023 under Proclamation R.117 of 2023, GG 48419.",
+      "repository_evidence_path": "source/section-15-exact-gazette-collation.md",
       "legal_operation": {
-        "operation": "consolidated_comparison",
-        "authority_source_id": "DVA-SAFLII-CONSOLIDATION-2024",
-        "effective_from": null,
-        "effective_from_status": "unknown"
+        "operation": "substitute",
+        "authority_source_id": "DVA-AA-14-2021-S20",
+        "effective_from": "2023-04-14",
+        "effective_from_status": "known"
       },
       "temporal_status": {
-        "effective_from": null,
-        "effective_from_status": "unknown",
+        "effective_from": "2023-04-14",
+        "effective_from_status": "known",
         "effective_to": null,
         "effective_to_status": "not_established",
-        "currentness_note": "This is a secondary consolidated comparison text updated 3 April 2024. The complete amendment-by-amendment operative wording and commencement interval for this unit have not been certified; do not infer current force."
+        "currentness_note": "Section 15 was substituted in full by Act 14 of 2021 section 20, effective 14 April 2023 under Proclamation R.117. The bounded Gazette collation checks the complete replacement text against the current transcription and relies on existing page-image coverage; it does not claim fresh page-image inspection, later amendment history or current force."
       },
       "legal_review_status": "not_independently_reviewed",
       "limitations": [
-        "Text is transcribed from the repository's SAFLII consolidated comparison, updated 3 April 2024; it is not an authoritative promulgated or certified consolidated text.",
-        "The A1 master collation ledger remains open. Full amendment markup, page-image comparison and operative-version chronology have not been certified for this unit.",
-        "Effective commencement and currentness are deliberately unknown pending source reconciliation and independent legal review."
+        "The complete section 15 substitution has a bounded Gazette text collation in source/section-15-exact-gazette-collation.md; it relies on existing page-image coverage and does not claim fresh page-image inspection.",
+        "The collation does not certify the full historical lineage of every retained provision in the principal Act or any later amendment history.",
+        "This is not independent South African legal review.",
+        "A null effective-to date means unknown, not indefinitely in force."
       ]
     },
     {
@@ -1575,6 +1592,15 @@
       "authority_source_id": "DVA-PROC-R117-2023",
       "enacted_source_id": "DVA-AA-14-2021-S24",
       "description": "Proclamation R.117 of 2023 brought the section 24 insertion of DVA section 18B into force on 14 April 2023."
+    },
+    {
+      "id": "DVA-EVENT-S15-COMMENCE-2023-04-14",
+      "provision_id": "DVA-116-1998-s15-v2023-04-14",
+      "event_type": "commencement",
+      "effective_on": "2023-04-14",
+      "authority_source_id": "DVA-PROC-R117-2023",
+      "enacted_source_id": "DVA-AA-14-2021-S20",
+      "description": "Proclamation R.117 of 2023 brought the section 20 substitution of DVA section 15 into force on 14 April 2023."
     }
   ]
 }
