@@ -759,6 +759,16 @@ The bounded public-source search is recorded in source/section-19a-parliamentary
 
 
 
+
+### A5 — Sections 2A and 2B defined report-recipient qualification links
+
+**DVA anchors:** s 1(1) “social worker” and “member of the South African Police Service”; ss 2A(2)(a)(ii), 2B(1) and 2B(2)(c). Sections 2A and 2B were inserted by Act 14 of 2021 s 4, GG 45824 printed pp. 18 and 20, effective 14 April 2023. The section 1 definition sequence was substituted by Act 14 s 2.
+
+`ReportRecipientQualification` distinguishes the social-worker and SAPS-member qualification constructors. `ReportRecipientDefinitionLink` requires the constructor to match the recipient type, the qualification to satisfy `IsDvaSocialWorker` or `IsDvaSAPSMember`, and the qualification identity to match the recipient identity recorded on the report facts. Both section 2A and 2B facts now carry an optional recipient identity; the linked-compliance wrappers require it to be present. The underlying section 2A and section 2B reporting predicates remain separate and unchanged.
+
+Regressions cover both qualified recipient alternatives, unqualified social worker, unqualified SAPS member, wrong qualification constructor, mismatched identity, missing identity, and preservation of each section's base reporting duty. Exact-head Lean CI passed in [run 51327129600](https://github.com/zharia/legal-za-domestic-violence-act) for code head `464930238b60ad0cc2482a993ea4a507a8bdc71f`, including the full build and executable model inventory.
+
+This closes the recipient-class qualification link only. Identity tokens are model-level correlation values, not real-world authentication; actual registration/membership evidence, prescribed report schemas, risk-assessment methodology and operational reporting details remain external.
 ### A5 — Section 5(1A)(b) designated social-worker definition-use link
 
 **DVA anchors:** s 1(1) “social worker”; s 5(1A)(b), as substituted by Act 14 of 2021 ss 2 and 9, GG 45824, effective 14 April 2023 under Proclamation R.117/2023. The s 5(1A) amendment operation is recorded in `source/section-5-1a-exact-gazette-collation.md`; the s 1 “social worker” definition is collated in `source/section-1-new-definitions-social-worker-through-weapon-exact-collation.md`.
@@ -767,7 +777,7 @@ The bounded public-source search is recorded in source/section-19a-parliamentary
 
 Regressions cover a qualified and designated same-identity worker, unregistered worker, missing Children's Act designation, identity substitution, and the no-investigation discretionary boundary. Exact-head Lean CI passed in [run 51325640047](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51325640047) for code head `c444f05014d438bffb0cf5fb6b166ba4fb8b67f1`, including the full build and executable model inventory.
 
-This closes the s 5(1A)(b) social-worker actor link only. The separate s 2A/s 2B social-worker recipient uses remain to be reconciled. No general Children's Act or Social Service Professions Act model is introduced; actual appointment/designation and registration remain evidence inputs.
+This closes the s 5(1A)(b) social-worker actor link only. The separate s 2A/s 2B social-worker recipient uses are now covered by the shared recipient-definition link recorded above. No general Children's Act or Social Service Professions Act model is introduced; actual appointment/designation and registration remain evidence inputs.
 
 ### A5 — Section 7(2)(a)(ii) peace-officer accompaniment definition-use link
 
