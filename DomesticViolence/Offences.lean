@@ -75,6 +75,52 @@ inductive Section17ECSPActor
   | employee
   deriving DecidableEq, Repr
 
+/-! ## Section 17(3) — enacted cross-reference anomaly
+
+Act 14 of 2021 s 22, as printed in GG 45824 at p. 56, refers to
+offences in s 5B(1)(a)-(d). Those paragraphs are not the four offence
+paragraphs: s 5B(11)(a)-(d) creates the four provider/employee offences.
+The model records both locators and does not silently substitute one for
+the other. Whether the s 17(3) penalty clause legally reaches the s 5B(11)
+offences is an unresolved interpretation/correction issue (U-077). -/
+
+inductive Section17ECSPEnactedReference
+  | section5B_1_a
+  | section5B_1_b
+  | section5B_1_c
+  | section5B_1_d
+  deriving DecidableEq, Repr
+
+inductive Section5BProviderOffenceReference
+  | section5B_11_a
+  | section5B_11_b
+  | section5B_11_c
+  | section5B_11_d
+  deriving DecidableEq, Repr
+
+def section17_3EnactedCrossReferences :
+    List Section17ECSPEnactedReference :=
+  [.section5B_1_a, .section5B_1_b, .section5B_1_c, .section5B_1_d]
+
+def section5BProviderOffenceReferences :
+    List Section5BProviderOffenceReference :=
+  [.section5B_11_a, .section5B_11_b, .section5B_11_c, .section5B_11_d]
+
+theorem section17_3_enacted_reference_is_section5B_1 :
+    section17_3EnactedCrossReferences =
+      [.section5B_1_a, .section5B_1_b, .section5B_1_c, .section5B_1_d] := rfl
+
+theorem section5B_provider_offences_are_section5B_11 :
+    section5BProviderOffenceReferences =
+      [.section5B_11_a, .section5B_11_b, .section5B_11_c, .section5B_11_d] := rfl
+
+theorem section17_3_textual_and_offence_locators_are_distinct :
+    (Section17ECSPEnactedReference.section5B_1_a !=
+      Section17ECSPEnactedReference.section5B_1_b) ∧
+    (Section5BProviderOffenceReference.section5B_11_a !=
+      Section5BProviderOffenceReference.section5B_11_b) := by
+  decide
+
 structure Section17ECSPOffenceFacts where
   actor : Section17ECSPActor
   failure : Section17ECSPFailure
