@@ -330,13 +330,22 @@ structure Section17VersionedPenaltyFacts where
   convictionHistory : Section17ConvictionHistory
   penalty : Section17PenaltyMaximum
 
+def Section17PenaltyMatches
+    (actual expected : Section17PenaltyMaximum) : Prop :=
+  actual.imprisonmentMonths = expected.imprisonmentMonths ∧
+  actual.fineMayBeImposed = expected.fineMayBeImposed ∧
+  actual.imprisonmentMayBeImposed = expected.imprisonmentMayBeImposed ∧
+  actual.bothFineAndImprisonmentMayBeImposed =
+    expected.bothFineAndImprisonmentMayBeImposed
+
 def Section17VersionedPenaltyAllowed
     (f : Section17VersionedPenaltyFacts) : Prop :=
   (LegalDateBefore f.offenceDate ⟨2023,4,14⟩ ∧
-    f.penalty = Section17OriginalPenaltyForParagraph f.paragraph) ∨
+    Section17PenaltyMatches f.penalty
+      (Section17OriginalPenaltyForParagraph f.paragraph)) ∨
   (¬ LegalDateBefore f.offenceDate ⟨2023,4,14⟩ ∧
-    f.penalty =
-      Section17AmendedPenaltyForParagraph f.paragraph f.convictionHistory)
+    Section17PenaltyMatches f.penalty
+      (Section17AmendedPenaltyForParagraph f.paragraph f.convictionHistory))
 
 def Section17Subsections2to4Applicable
     (date : Section17EffectiveDate) : Prop :=
