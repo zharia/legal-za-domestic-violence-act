@@ -559,6 +559,21 @@
       "repository_evidence_path": "source/section-4-exact-gazette-collation.md",
       "locator": "Act 14 of 2021 s 7; complete DVA s 4 substitution, printed pages 22–24.",
       "notes": "The section-specific collation records the original and replacement text, the Gazette amendment markup, and visual inspection of the official page images. The full replacement includes the electronic filing, representative-application, child-application and urgent-consideration routes."
+    },
+    {
+      "id": "DVA-AA-14-2021-S9",
+      "instrument_title": "Domestic Violence Amendment Act 14 of 2021 — section 9 substitution of DVA section 5",
+      "instrument_type": "amending_act",
+      "instrument_number": "14 of 2021, section 9",
+      "published_on": "2022-01-28",
+      "gazette": "Government Gazette 45824",
+      "official_url": "https://www.justice.gov.za/legislation/acts/2021-014.pdf",
+      "source_authority": "primary_official_source",
+      "source_review_status": "source_image_checked",
+      "reviewed_on": "2026-12-23",
+      "repository_evidence_path": "source/section-5-2021-p28-exact-gazette-collation.md; source/section-5-1a-exact-gazette-collation.md; source/section-5a-5c-gazette-page-image-collation.md",
+      "locator": "Act 14 of 2021 s 9; complete DVA s 5 substitution, printed pages 28 and 30.",
+      "notes": "The section-specific collations record the whole-section substitution, the prior Act 55 of 2003 s 19 subsection (1A) and its replacement, and the p. 30 continuation. Page-image coverage records visual inspection of the Act 14 pages."
     }
   ],
   "provisions": [
@@ -848,42 +863,6 @@
         "The bounded section 4A collation reports a complete text comparison against the official Gazette text layer, printed page images and current transcription, with no discrepancy identified.",
         "This is not independent South African legal review.",
         "A null effective-to date means unknown, not indefinitely in force."
-      ]
-    },
-    {
-      "id": "DVA-116-1998-s5-comparison-2024-04-03",
-      "logical_id": "DVA-116-1998-s5",
-      "instrument_id": "DVA-116-1998",
-      "provision_path": [
-        "5. Consideration of application and issuing of interim protection order"
-      ],
-      "heading": "5. Consideration of application and issuing of interim protection order",
-      "provision_kind": "section",
-      "text": "(1)   The court must as soon as is reasonably possible consider an application submitted to it in terms  \nof section 4(1)(b) and may, for that purpose, consider such additional evidence as it deems fit,  \nincluding oral evidence or evidence by affidavit, which must form part of the record of the  \nproceedings.  \n\n(1A) Where circumstances permit, a court that considers an application referred to in subsection (1),  \nmay cause an investigation to be carried out—  \n\n(a)    by a Family Advocate contemplated in the Mediation in Certain Divorce Matters Act, 1987  \n(Act 24 of 1987), in whose area of jurisdiction that court is, with regard to the welfare of  \nany child affected by the proceedings in question, whereupon the provisions of that Act  \napply with the changes required by the context; or  \n\n(b)    by a designated social worker as contemplated in section 47 of the Children's Act, 2005  \n(Act 38 of 2005), if it appears to that court that a child involved in or affected by proceedings  \nin question is in need of care and protection, whereupon the provisions of that Act apply  \nwith the changes required by the context.  \n\n(2)   If the court is satisfied that—  \n\n(a)    there is prima facie evidence that the—  \n\n(i)    respondent is committing, or has committed an act of domestic violence;  \n\n(ii)   complainant is suffering or may suffer harm as a result of such domestic violence;  \nand  \n\n(b)    the issuing of a protection order is immediately necessary to protect the complainant  \nagainst the harm contemplated in paragraph (a) (ii),  \n\nthe court must, notwithstanding the fact that the respondent has not been given notice of the  \nproceedings contemplated in subsection (1), issue an interim protection order in the prescribed  \nform against the respondent.  \n\n(3)  \n(a)   Upon the issuing of an interim protection order, the court must direct that—  \n\n(i)     certified copies of the application referred to in section 4(1)(b), and any supporting  \naffidavit that accompanied the application;  \n\n(ii)    the record of any evidence noted in terms of subsection (1); and  \n\n(iii)   the original interim protection order issued in terms of subsection (2),  \n\nbe served on the respondent in the prescribed manner by the clerk of the court, sheriff or  \npeace officer identified by the court.  \n\n(b)   An interim protection order must call on the respondent to show cause on the return date  \nspecified in the order why the interim protection order should not be made final.  \n\n(c)   The clerk of the court must immediately, upon the issuing of an interim protection order—  \n\n(i)     in the prescribed form and manner notify the complainant thereof; and  \n\n(ii)    capture a copy of the interim protection order on the integrated electronic repository.  \n\n(4)  \n(a)   If the court does not issue an interim protection order in terms of subsection (2), the court  \nmust direct the clerk of the court, to cause certified copies of the application concerned  \nand any supporting affidavits to be served on the respondent in the prescribed manner,  \ntogether with a prescribed notice calling on the respondent to show cause on the return  \ndate specified in the notice why a protection order should not be issued.  \n\n(b)   The clerk of the court must in the prescribed form and manner, notify the complainant that  \nthe court has not issued an interim protection order and of the return date.  \n\n(c)   Upon service or upon receipt of a return of service of the documents referred to in  \nparagraph (a), on the respondent, the clerk of the court must capture the return of service  \nin the integrated electronic repository.  \n\n(5)  \n(a)   The return dates referred to in subsections (3)(b) and (4)(a) may not be less than 10 days  \nafter service has been effected upon the respondent: Provided that the return date referred  \n\nto in subsection (3)(b) and (4)(a) may be anticipated by the respondent upon not less than  \n24 hours' written notice to the complainant and the court.  \n\n(b)   The clerk of the court must capture the written notice in the integrated electronic repository.  \n\n(6)   An interim protection order is of force and effect from the time that the existence and content of  \nthe order have been served on the respondent.  \n\n(7)   Upon service or upon receipt of a return of service of the documents referred to in subsection  \n(3)(a), on the respondent, the clerk of the court must—  \n\n(a)    capture the return of service in the integrated electronic repository;  \n\n(b)   in the prescribed form and manner notify the complainant thereof; and  \n\n(c)   cause—  \n\n(i)    a certified copy of the interim protection order; and  \n\n(ii)   the original warrant of arrest contemplated in section 8(1)(a),  \n\nto be served on the complainant in the prescribed manner.  \n\n(8)   Upon service or upon receipt of a return of service of the documents referred to in subsection  \n(7)(c), on the complainant, the clerk of the court must—  \n\n(a)   capture the return of service in the integrated electronic repository; and  \n\n(b)   in the prescribed manner, forward certified copies of the interim protection order and of the  \nwarrant of arrest contemplated in section 8(1)(a) to the police station of the complainant's  \nchoice.  \n\n(9)   An interim protection order issued in terms of this section remains in force until it is set aside by  \na competent court.  \n[S 5 amended by s 19 of Act 55 of 2003 with effect from 31 March 2005; substituted by s 9 of Act 14  \nof 2021 with effect from 14 April 2023.]",
-      "source_ids": [
-        "DVA-116-1998",
-        "DVA-SAFLII-CONSOLIDATION-2024"
-      ],
-      "source_locator": "SAFLII consolidated comparison text updated 3 April 2024; heading: 5. Consideration of application and issuing of interim protection order",
-      "repository_evidence_path": "source/domestic-violence-act-116-of-1998.md",
-      "legal_operation": {
-        "operation": "consolidated_comparison",
-        "authority_source_id": "DVA-SAFLII-CONSOLIDATION-2024",
-        "effective_from": null,
-        "effective_from_status": "unknown"
-      },
-      "temporal_status": {
-        "effective_from": null,
-        "effective_from_status": "unknown",
-        "effective_to": null,
-        "effective_to_status": "not_established",
-        "currentness_note": "This is a secondary consolidated comparison text updated 3 April 2024. The complete amendment-by-amendment operative wording and commencement interval for this unit have not been certified; do not infer current force."
-      },
-      "legal_review_status": "not_independently_reviewed",
-      "limitations": [
-        "Text is transcribed from the repository's SAFLII consolidated comparison, updated 3 April 2024; it is not an authoritative promulgated or certified consolidated text.",
-        "The A1 master collation ledger remains open. Full amendment markup, page-image comparison and operative-version chronology have not been certified for this unit.",
-        "Effective commencement and currentness are deliberately unknown pending source reconciliation and independent legal review."
       ]
     },
     {
@@ -2607,6 +2586,45 @@
         "This is not independent South African legal review.",
         "A null effective-to date means unknown, not indefinitely in force."
       ]
+    },
+    {
+      "id": "DVA-116-1998-s5-v2023-04-14",
+      "logical_id": "DVA-116-1998-s5",
+      "instrument_id": "DVA-116-1998",
+      "provision_path": [
+        "5. Consideration of application and issuing of interim protection order"
+      ],
+      "heading": "5. Consideration of application and issuing of interim protection order",
+      "provision_kind": "section",
+      "text": "(1)   The court must as soon as is reasonably possible consider an application submitted to it in terms  \nof section 4(1)(b) and may, for that purpose, consider such additional evidence as it deems fit,  \nincluding oral evidence or evidence by affidavit, which must form part of the record of the  \nproceedings.  \n\n(1A) Where circumstances permit, a court that considers an application referred to in subsection (1),  \nmay cause an investigation to be carried out—  \n\n(a)    by a Family Advocate contemplated in the Mediation in Certain Divorce Matters Act, 1987  \n(Act 24 of 1987), in whose area of jurisdiction that court is, with regard to the welfare of  \nany child affected by the proceedings in question, whereupon the provisions of that Act  \napply with the changes required by the context; or  \n\n(b)    by a designated social worker as contemplated in section 47 of the Children's Act, 2005  \n(Act 38 of 2005), if it appears to that court that a child involved in or affected by proceedings  \nin question is in need of care and protection, whereupon the provisions of that Act apply  \nwith the changes required by the context.  \n\n(2)   If the court is satisfied that—  \n\n(a)    there is prima facie evidence that the—  \n\n(i)    respondent is committing, or has committed an act of domestic violence;  \n\n(ii)   complainant is suffering or may suffer harm as a result of such domestic violence;  \nand  \n\n(b)    the issuing of a protection order is immediately necessary to protect the complainant  \nagainst the harm contemplated in paragraph (a) (ii),  \n\nthe court must, notwithstanding the fact that the respondent has not been given notice of the  \nproceedings contemplated in subsection (1), issue an interim protection order in the prescribed  \nform against the respondent.  \n\n(3)  \n(a)   Upon the issuing of an interim protection order, the court must direct that—  \n\n(i)     certified copies of the application referred to in section 4(1)(b), and any supporting  \naffidavit that accompanied the application;  \n\n(ii)    the record of any evidence noted in terms of subsection (1); and  \n\n(iii)   the original interim protection order issued in terms of subsection (2),  \n\nbe served on the respondent in the prescribed manner by the clerk of the court, sheriff or  \npeace officer identified by the court.  \n\n(b)   An interim protection order must call on the respondent to show cause on the return date  \nspecified in the order why the interim protection order should not be made final.  \n\n(c)   The clerk of the court must immediately, upon the issuing of an interim protection order—  \n\n(i)     in the prescribed form and manner notify the complainant thereof; and  \n\n(ii)    capture a copy of the interim protection order on the integrated electronic repository.  \n\n(4)  \n(a)   If the court does not issue an interim protection order in terms of subsection (2), the court  \nmust direct the clerk of the court, to cause certified copies of the application concerned  \nand any supporting affidavits to be served on the respondent in the prescribed manner,  \ntogether with a prescribed notice calling on the respondent to show cause on the return  \ndate specified in the notice why a protection order should not be issued.  \n\n(b)   The clerk of the court must in the prescribed form and manner, notify the complainant that  \nthe court has not issued an interim protection order and of the return date.  \n\n(c)   Upon service or upon receipt of a return of service of the documents referred to in  \nparagraph (a), on the respondent, the clerk of the court must capture the return of service  \nin the integrated electronic repository.  \n\n(5)  \n(a)   The return dates referred to in subsections (3)(b) and (4)(a) may not be less than 10 days  \nafter service has been effected upon the respondent: Provided that the return date referred  \n\nto in subsection (3)(b) and (4)(a) may be anticipated by the respondent upon not less than  \n24 hours' written notice to the complainant and the court.  \n\n(b)   The clerk of the court must capture the written notice in the integrated electronic repository.  \n\n(6)   An interim protection order is of force and effect from the time that the existence and content of  \nthe order have been served on the respondent.  \n\n(7)   Upon service or upon receipt of a return of service of the documents referred to in subsection  \n(3)(a), on the respondent, the clerk of the court must—  \n\n(a)    capture the return of service in the integrated electronic repository;  \n\n(b)   in the prescribed form and manner notify the complainant thereof; and  \n\n(c)   cause—  \n\n(i)    a certified copy of the interim protection order; and  \n\n(ii)   the original warrant of arrest contemplated in section 8(1)(a),  \n\nto be served on the complainant in the prescribed manner.  \n\n(8)   Upon service or upon receipt of a return of service of the documents referred to in subsection  \n(7)(c), on the complainant, the clerk of the court must—  \n\n(a)   capture the return of service in the integrated electronic repository; and  \n\n(b)   in the prescribed manner, forward certified copies of the interim protection order and of the  \nwarrant of arrest contemplated in section 8(1)(a) to the police station of the complainant's  \nchoice.  \n\n(9)   An interim protection order issued in terms of this section remains in force until it is set aside by  \na competent court.  \n[S 5 amended by s 19 of Act 55 of 2003 with effect from 31 March 2005; substituted by s 9 of Act 14  \nof 2021 with effect from 14 April 2023.]",
+      "source_ids": [
+        "DVA-AA-14-2021-S9",
+        "DVA-PROC-R117-2023",
+        "DVA-SAFLII-CONSOLIDATION-2024"
+      ],
+      "source_locator": "Act 14 of 2021 s 9 substitutes the whole of DVA s 5; GG 45824, printed pages 28 and 30; commenced 14 April 2023 under Proclamation R.117.",
+      "repository_evidence_path": "source/section-5-2021-p28-exact-gazette-collation.md; source/section-5-1a-exact-gazette-collation.md; source/section-5a-5c-gazette-page-image-collation.md",
+      "legal_operation": {
+        "operation": "substitute",
+        "authority_source_id": "DVA-AA-14-2021-S9",
+        "effective_from": "2023-04-14",
+        "effective_from_status": "known"
+      },
+      "temporal_status": {
+        "effective_from": "2023-04-14",
+        "effective_from_status": "known",
+        "effective_to": null,
+        "effective_to_status": "not_established",
+        "currentness_note": "This is the whole-section replacement made by Act 14 of 2021 s 9, effective 14 April 2023 under Proclamation R.117. It supersedes the prior section 5 text, including the intermediate subsection (1A) inserted by Act 55 of 2003; the 2021 subsection (1A) is the operative replacement. Bounded source collations cover the p. 28 replacement, p. 30 continuation and the subsection (1A) lineage. No established effective-to boundary is recorded; later or unindexed amendment history and continuing force are not certified."
+      },
+      "legal_review_status": "not_independently_reviewed",
+      "limitations": [
+        "This record represents the whole-section substitution made by Act 14 of 2021 s 9; the original and intermediate 2003 versions are historical and not represented as current.",
+        "The amendment history is bounded to the five amending Acts in the repository manifest; later or unindexed instruments are not universally excluded.",
+        "The separate insertion records for ss 5A–5C remain independent provision-version units.",
+        "This is not independent South African legal review.",
+        "A null effective-to date means unknown, not indefinitely in force."
+      ]
     }
   ],
   "legal_events": [
@@ -2987,6 +3005,15 @@
       "authority_source_id": "DVA-PROC-R117-2023",
       "enacted_source_id": "DVA-AA-14-2021-S7",
       "description": "Proclamation R.117 of 2023 brought the whole-section substitution made by Act 14 of 2021 section 7 for DVA section 4 into force on 14 April 2023."
+    },
+    {
+      "id": "DVA-EVENT-S5-V2023-04-14-COMMENCE-2023-04-14",
+      "provision_id": "DVA-116-1998-s5-v2023-04-14",
+      "event_type": "commencement",
+      "effective_on": "2023-04-14",
+      "authority_source_id": "DVA-PROC-R117-2023",
+      "enacted_source_id": "DVA-AA-14-2021-S9",
+      "description": "Proclamation R.117 of 2023 brought the whole-section substitution made by Act 14 of 2021 section 9 for DVA section 5 into force on 14 April 2023."
     }
   ]
 }
