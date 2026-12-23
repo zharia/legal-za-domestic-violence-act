@@ -40,11 +40,11 @@ The six proposition-valued assertions have been replaced by pairs of explicit `N
 
 `Verification.lean` fixtures were updated, retaining appointed-assistant-clerk coverage and inactive-branch cases. Six mismatch-rejection theorems demonstrate that unequal tokens cannot satisfy the active links. The identifiers are model-level correlation tokens only; they do not authenticate a natural person's identity, appointment, or authority.
 
-Code commits: `7b598c743c64d416ea790bb2948378b9f38b7e52` (Whole-Act conversion), `f27e1eaba7c6c6b00108b373038d06c8f0a7d8a5` (fixture migration), and `0d9be86ad9773b05a9feed0022e8b0ed1e0eb970` (mismatch regressions). CI for the fixture-migration head is still running; exact-head validation of the final regression commit is outstanding.
+Code commits: `7b598c743c64d416ea790bb2948378b9f38b7e52` (Whole-Act conversion), `f27e1eaba7c6c6b00108b373038d06c8f0a7d8a5` (fixture migration), and `0d9be86ad9773b05a9feed0022e8b0ed1e0eb970` (mismatch regressions). CI runs 51267750472, 51267756971 and 51267869181 failed at the Verification compilation stage. The underlying Whole-Act module compiled, but migrated structure fixtures had a one-space indentation defect, so the executable model-inventory step did not pass. The fixture indentation has since been corrected in commit `2426ca7a906d08b5693b13f97eeac7f43e090183`; a fresh exact-head CI result is still outstanding.
 
 ## Remaining implementation sequence
 
-1. Run the full Lean build, proof-hole scan, whitespace check and executable model inventory on the exact final code head; correct any failures.
+1. Re-run the proof-hole scan, whitespace check, full Lean build and executable model inventory on the corrected exact code head; verify all steps, not merely the Lake build step.
 2. Inspect whether token pairs should be moved into underlying administration/issuance/notification records rather than remaining at the Whole-Act actor-link boundary. This stronger data-provenance step is not complete merely because equality is now checkable.
 3. Continue the Whole-Act semantic-vacuity audit and delegated-instrument reconciliation.
 
