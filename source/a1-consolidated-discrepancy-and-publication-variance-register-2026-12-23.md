@@ -1,0 +1,96 @@
+# A1 consolidated transcription discrepancy and publication-variance register — 23 December 2026
+
+**Checklist:** A1 (source authority and currency)  
+**Scope:** Domestic Violence Act 116 of 1998 and the five identified amending Acts (55/2003, 31/2008, 1/2011, 14/2021, 15/2023).  
+**Status:** known discrepancies and publication variances consolidated; this is not a claim that no additional issue exists outside the reviewed units.
+
+## Classification
+
+- **Corrected transcription defect:** the repository's working comparison transcription was brought into line with the enacted Gazette.
+- **PDF/OCR artefact:** the extracted text differed from the printed image; the transcription was already correct.
+- **Publication variance:** a secondary/consolidated publication differs from the promulgated amendment; the Gazette controls the working statutory text.
+- **Disclosed editorial normalisation:** a typography/spacing difference is retained transparently where it does not alter the statutory words or reference.
+- **Open source question:** a source difference or possible Gazette defect is preserved pending authoritative clarification; no editorial repair is invented.
+
+## 1. Corrected working-transcription defects
+
+| DVA locator | Defect found | Enacted/source position and disposition | Evidence |
+|---|---|---|---|
+| s 1(1), statutory citations | Nineteen citations omitted “No.” | Restored “Act No. [number] of [year]” in all 19 citations. Source-fidelity correction; no substantive effect claimed. | `section-1-gazette-transcription-corrections.md` |
+| s 1(1), physical-abuse definition | “judgement” spelling | Corrected to enacted “judgment”. | Same |
+| s 1(1), public-health-official definition | “Director—General” | Corrected to enacted “Director-General”. | Same |
+| s 1(1), capture definition | “section 6A(3) (i)” spacing artefact | Corrected to “section 6A(3)(i)”. | Same |
+| s 1(1), five source-text joins/orthography | “defined/denned”; drug-Act line break; decision-making hyphen; maintenance word join; residence “of” | Five obvious transcription defects corrected; the correction record preserves the Gazette comparison. | `section-1-lineage-audit.md` |
+| s 2B(4) | Missing terminal full stop after “offence” | Restored the full stop shown in Act 14/2021 s 4. | `sections-2a-2b-exact-gazette-collation.md` |
+| s 3(2) | “who they” | Corrected to enacted “whom they”. The unusual syntax is preserved; it is not editorially rewritten. | `sections-2-and-3-historical-text-lineage-audit.md`; `section-3-exact-gazette-collation.md` |
+| s 3(3)(b)(iii)–(c) | Paragraph (c) had been run into the end of paragraph (b)(iii) | Restored the paragraph break and separate paragraph (c) label. | Same |
+| s 5B(10)(b)(ii) | “taken int consideration” | Corrected line-wrap/transcription defect to “taken into consideration”. | `section-5b-transcription-correction.md`; `section-5a-5c-gazette-page-image-collation.md` |
+| s 7(1)(c) | “subsection 1(c)” | Restored enacted parenthesised cross-reference “subsection (1)(c)”. | `sections-7-to-9-gazette-transcription-audit.md` |
+| s 7(5)(a), (c) | Spurious spaces before comma/full stop | Corrected punctuation spacing. | Same |
+| s 7(4A)(a) | “a specifies magistrate’s court” | Corrected to “a specified magistrate’s court”. | `sections-7-to-12-historical-text-lineage-audit.md` |
+| s 8(4)(c) | Omitted “, in the prescribed form,” | Restored the enacted qualification to the written-notice duty. | `sections-7-to-9-gazette-transcription-audit.md` |
+| s 8(5)(d) | Missing full stop | Restored the enacted terminal punctuation. | `section-8-exact-gazette-collation.md` |
+| s 8(6) | Added “criminal” before “charge” | Removed the extra word; enacted phrase is “lay a charge”. | Same |
+| s 9 heading | Retained old “Seizure of arms and dangerous weapons” | Corrected to substituted heading “Seizure of weapons”. | `section-9-exact-gazette-collation.md`; `sections-7-to-12-historical-text-lineage-audit.md` |
+| s 9(1)(a) | Incorrect coordination and related-person phrase | Restored enacted distinct categories and conjunctions. | `sections-7-to-9-gazette-transcription-audit.md` |
+| s 9(1)(b) | Omitted “or a related person” | Restored the related-person category in the best-interests limb. | Same |
+| s 16 | Omitted “(Act 32 of 1944)” and rendered “(Act 10 of 2013)” | Corrected to enacted “(Act 32 of 1944)” and “(Act No. 10 of 2013)”. | `section-16-exact-gazette-collation.md` |
+| s 18(4)(a) | Missing space in source transcription | Corrected in the current text and recorded in the sections 13–22 lineage audit. | `sections-13-to-22-historical-text-lineage-audit.md` |
+| s 18(5)(d) | Retained original subparagraphs (i) and (ii) alongside 2011 replacement | Removed (i) and (ii): Act 1/2011 Schedule 1 item 1(b) substitutes paragraph (d) as a whole; replacement contains only subparagraph (iii). | `section-18-5d-gazette-substitution-correction.md` |
+| s 18B(2)(e) | “South African Police Services” | Corrected to enacted singular “South African Police Service”. | `sections-18a-18b-exact-gazette-collation.md` |
+| s 20 / Schedule table | Malformed/truncated and duplicated Markdown table headings | Repaired the comparison transcription's table structure to reflect the enacted three-column Schedule; no statutory wording change claimed. | `section-20-schedule-exact-gazette-collation.md` |
+| s 22 heading | “Short title” | Corrected to Gazette heading “Short title and commencement”; operative sentence was already transcribed correctly. | `sections-21-to-22-retained-text-collation.md` |
+
+## 2. PDF/text-layer artefacts — no statutory-text correction required
+
+| Locator | Extracted-text anomaly | Printed-source disposition | Evidence |
+|---|---|---|---|
+| s 9(2), Act 14/2021 GG 45824 p. 50 | PDF text layer duplicated “be” (“must be be kept”). | Printed page image shows one “be”; current working transcription is correct. Classified as PDF text-layer artefact, not Gazette defect. | `section-9-exact-gazette-collation.md` |
+| Schedule, Act 14/2021 GG 45824 p. 66 | OCR/text extraction initially suggested item “(g)”. | Printed image check established enacted target “(q)”; working transcription follows enacted target. | `act14-2021-s20-schedule-audit.md`; `section-20-schedule-exact-gazette-collation.md` |
+
+## 3. Consolidated-publication variances — Gazette wording controls
+
+| Locator | Secondary publication variance | Controlling disposition | Evidence |
+|---|---|---|---|
+| s 16 | DOJ consolidated PDF updated to GG 48419 omits “(Act 32 of 1944)” after the Magistrates’ Courts Act citation. | Act 14/2021 s 21 expressly includes the citation. Current working text follows the enacted amending Act. | `section-16-exact-gazette-collation.md` |
+| s 18(5)(d) | DOJ consolidated text and another secondary display retain original subparagraphs (i) and (ii). | Act 1/2011 Schedule 1 item 1(b) substitutes paragraph (d) as a whole. Current text follows the enacted replacement, which contains only subparagraph (iii). | `section-18-5d-gazette-substitution-correction.md` |
+| s 1 definitions / domestic-violence list | The 3 April 2024 SAFLII comparison differs from enacted Gazette wording in identified terms, including “educator”, “electronic communications identity number”, “residence” and the “health care personnel” directive phrase; it also presents the stalking-list issue. | The working transcription follows the Gazette collation where the difference is established. U-053 remains open: no Gazette erratum was located in the bounded search; do not silently alter enacted text or infer that no erratum exists. | `section-1-lineage-audit.md`; `section-1-statutory-text-collation.md` |
+
+## 4. Disclosed editorial normalisations
+
+| Locator | Difference | Disposition |
+|---|---|---|
+| s 5(2)(b), Act 14/2021 p. 28 | Gazette typography “paragraph (a)(ii)” versus transcription “paragraph (a) (ii)”. | Spacing normalisation disclosed; statutory reference is the same. |
+| s 5(5)(a), Act 14/2021 p. 28 | Gazette curly apostrophe versus transcription straight apostrophe in “24 hours’ written notice”. | Typography normalisation disclosed; no statutory word change. |
+
+These are not marked as enacted-wording discrepancies and are not silently represented as exact glyph identity.
+
+## 5. Register reconciliation and stale-record corrections
+
+The section 3 exact-collation note previously quoted “who they” and stated that no transcription correction was required. That was stale and contradicted the focused 20 December comparison. It has now been corrected: the Gazette and current transcription read “whom they”, and the paragraph (c) boundary correction is recorded.
+
+The page-image register contains earlier s 9 entries stating that the “be be” image status was unresolved. Those entries are superseded by the later direct inspection recorded in `section-9-exact-gazette-collation.md`, which establishes that the printed image has one “be” and the duplication is a text-layer artefact. The older chronology is retained as audit history, not as the current status.
+
+The current Act-to-source crosswalk is `a1-current-act-to-source-register-crosswalk-2026-12-23.md`. The source-unit hierarchy is separately controlled by the B1 ledger; a component-level source link does not prove nested paragraph completeness.
+
+## 6. Remaining A1 acceptance work
+
+1. Resolve U-053 through authoritative clarification/erratum evidence or preserve it as an explicit unresolved source question; do not editorially repair Gazette wording.
+2. Reconcile the B1 nested source-unit ledger to the 35 current components and to the provision-version register. Resolve unnumbered operative prose, repeated local labels and parent-child hierarchy.
+3. Complete the bounded currency check against the official principal-Act and amending-Act indexes, with a dated list of sources searched and any later instrument found. The five-Act corpus is a bounded result, not universal absence proof.
+4. Confirm no remaining source discrepancy is left without a disposition in the provision-level collations; focus only on known ambiguous, partial-amendment and retained-text boundaries.
+5. Obtain independent South African legal review. This cannot be self-certified by the repository author or Lean proofs.
+
+**Prohibited interpretation of this register:** it is not a universal certificate that every character or every Gazette page has been re-compared. The project's proportionate source-verification standard applies; no blanket character-by-character comparison is required.
+
+## Authorities and linked records
+
+- `source/primary-source-instrument-manifest.md`
+- `source/dva-provision-version-interval-register.md`
+- `source/a1-gazette-page-image-coverage-register.md`
+- `source/a1-master-collation-ledger.md`
+- `source/a1-current-act-to-source-register-crosswalk-2026-12-23.md`
+- `source/section-1-lineage-audit.md`
+- `source/sections-2-and-3-historical-text-lineage-audit.md`
+- `source/sections-7-to-12-historical-text-lineage-audit.md`
+- `source/sections-13-to-22-historical-text-lineage-audit.md`
