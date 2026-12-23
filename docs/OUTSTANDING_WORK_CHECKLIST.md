@@ -1201,3 +1201,8 @@ The provider-application decision model previously required notification of the 
 Regressions accept a qualified same-identity functionary, reject an unsupported functionary qualification and identity substitution, and preserve the material-interest route without inventing a functionary identity. Exact-head Lean CI passed in [run 51337315433](https://github.com/zharia/legal-za-domestic-violence-act) for code head `90e12c446b42f53dc9c4057398e054b08d118775`, including the full build and executable model inventory.
 
 **Boundary:** model identity is not proof of actual registration/status or identity. This closes only the s 4(3) functionary definition-use link; B5 remains partial.
+
+
+### A5 — Regulation 4(1) functionary definition-use link — 23 December 2026
+
+The regulation 4(1) functionary who makes the reasonable-grounds assessment and Form 2 report is now linked to FunctionaryQualification / IsFunctionary through Regulation4FunctionaryDefinitionLink, with same-identity correspondence. Regressions cover qualified/unqualified reporter, identity mismatch and the no-trigger boundary. Code head 4b1cca412a0a01c772db4ef0d7fa5c764bea25da. Exact-head workflow [51338117126](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51338117126): pinned setup, whitespace, proof-hole, Lake resolution and full build passed; executable inventory was still running. Keep this item pending until the workflow completes. This is one bounded definition-use link, not A5 closure.
