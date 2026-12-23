@@ -180,3 +180,27 @@ This verifies the bounded harassment question route only. It does not establish 
 A review of the actual Chromium screenshot confirmed the answer reads as an explanation rather than a list of lexical hits. It also exposed repeated provision labels where the corpus path and heading are identical. The synthesis citations and full-provision reader now use one canonical title when those fields match.
 
 This runtime refinement was built, exercised in Chromium and deployed successfully in [Pages workflow 51169623982](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51169623982), commit `80603061cbb01f65d5a59ca727b5922c47946a70`. The screenshot artifact is [17592544306](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51169623982/artifacts/17592544306). The later acceptance increment adds explicit assertions against duplicated citation and detail headings; its exact-head run is separate from this deployment.
+
+
+## Search-and-answer product priority — 23 December 2026
+
+The governing product objective is a polished public search-and-answer interface. Reviewer-management infrastructure is not on the critical path and must not displace this work.
+
+### Primary user journey
+
+1. A visitor immediately understands that this is a way to search and understand the South African Domestic Violence Act.
+2. The visitor can type an ordinary-language question or a statutory section, topic or phrase without learning a query syntax.
+3. The application presents a direct, readable answer where a grounded answer route exists; otherwise it presents useful ranked provisions with pinpoint extracts and highlighted matches.
+4. Each answer or result makes its supporting statutory provisions obvious and opens the exact full provision and available source records.
+5. The visitor can refine the query, recover from no results and use the experience comfortably on mobile and with a keyboard.
+
+### Product constraints
+
+- Search and answer content must dominate the landing page. The reviewer workbench must not appear in the main navigation.
+- The optional experimental SLM is secondary and collapsed by default; ordinary search and curated grounded answers must work without it.
+- Keep legal-source maturity and urgent-safety limitations accurate but concise and visually subordinate to the task.
+- Do not add reviewer accounts, assignments, scoring, collaboration or sign-off infrastructure as part of this milestone.
+
+### Acceptance
+
+A milestone is not complete merely because the page builds. The Chromium walkthrough must demonstrate a natural-language question, exact-section search, concept search with pinpoint extracts, full-provision/source navigation, no-result recovery, keyboard use and mobile layout. Verify accessibility and absence of third-party requests on the deterministic path.
