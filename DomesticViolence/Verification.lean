@@ -1358,7 +1358,8 @@ example :
         returnDateExtended := True
         complainantNotifiedOfExtendedDate := True
         respondentNotifiedOfExtendedDate := False
-        noticeInPrescribedFormAndManner := True } := by
+        noticeInPrescribedFormAndManner := True notificationClerkIdentity := 0
+      } := by
   simp [Section6MandatoryExtensionNoticeCompliant]
 
 /-- Section 6(2A)(a): where both parties are absent, both must be notified. -/
@@ -1370,7 +1371,8 @@ example :
         returnDateExtended := True
         complainantNotifiedOfExtendedDate := True
         respondentNotifiedOfExtendedDate := True
-        noticeInPrescribedFormAndManner := True } := by
+        noticeInPrescribedFormAndManner := True notificationClerkIdentity := 0
+      } := by
   simp [Section6MandatoryExtensionNoticeCompliant]
 
 /-- Section 6(2A)(a): if both parties were absent, omitting respondent
@@ -1383,7 +1385,8 @@ example :
         returnDateExtended := True
         complainantNotifiedOfExtendedDate := True
         respondentNotifiedOfExtendedDate := False
-        noticeInPrescribedFormAndManner := True } := by
+        noticeInPrescribedFormAndManner := True notificationClerkIdentity := 0
+      } := by
   simp [Section6MandatoryExtensionNoticeCompliant]
 
 /-- Section 6(2A)(a): the mandatory extension/notification duties are not
@@ -1396,7 +1399,8 @@ example :
         returnDateExtended := False
         complainantNotifiedOfExtendedDate := False
         respondentNotifiedOfExtendedDate := False
-        noticeInPrescribedFormAndManner := False } := by
+        noticeInPrescribedFormAndManner := False notificationClerkIdentity := 0
+      } := by
   simp [Section6MandatoryExtensionNoticeCompliant]
 
 /-- The section 6(2A) notice must be attributable to a qualified clerk
@@ -1418,7 +1422,8 @@ example :
         previouslyReceivedEvidenceConsidered := True
         complainantNotifiedOfNewDate := True
         respondentNotifiedOfNewDate := True
-        noticeInPrescribedFormAndManner := True } := by
+        noticeInPrescribedFormAndManner := True notificationClerkIdentity := 0
+      } := by
   simp [Section6DiscretionaryNewDateNoticeCompliant]
 
 /-- Section 6(2B): discharge after consideration does not create a
@@ -1431,7 +1436,8 @@ example :
         previouslyReceivedEvidenceConsidered := True
         complainantNotifiedOfNewDate := False
         respondentNotifiedOfNewDate := False
-        noticeInPrescribedFormAndManner := False } := by
+        noticeInPrescribedFormAndManner := False notificationClerkIdentity := 0
+      } := by
   simp [Section6DiscretionaryNewDateNoticeCompliant]
 
 /-- Section 6(2B): a new date without notification to both parties fails. -/
@@ -1443,7 +1449,8 @@ example :
         previouslyReceivedEvidenceConsidered := True
         complainantNotifiedOfNewDate := True
         respondentNotifiedOfNewDate := False
-        noticeInPrescribedFormAndManner := True } := by
+        noticeInPrescribedFormAndManner := True notificationClerkIdentity := 0
+      } := by
   simp [Section6DiscretionaryNewDateNoticeCompliant]
 
 /-- Section 6(2B)(b): the new-date notice route retains the statutory
