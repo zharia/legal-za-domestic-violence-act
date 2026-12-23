@@ -3,7 +3,7 @@
 **Last reconciled:** 23 December 2026  
 **Repository:** `zharia/legal-za-domestic-violence-act`  
 **Branch:** `main` only. Do not create branches or pull requests.  
-**Current main documentation head before this handoff refresh:** `54a8cfa6a8823eea6adcbfb05e0b0697b24694d2` (this handoff refresh is documentation-only). **Current verified code head:** `b5be079c43eab634a6ae69329b71a12f6f6bb96a`  
+**Current main documentation head before this handoff refresh:** `e93058fad2714208ece0c7b8ccdf3c340715470b` (this handoff refresh is documentation-only). **Current verified code head:** `b5be079c43eab634a6ae69329b71a12f6f6bb96a`  
 **Exact-head CI for code:** [run 51425699968](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51425699968) — completed, **success**, exact match to the verified code head. Subsequent commits are documentation-only.  
 **Mission status:** INCOMPLETE. The required outcome is a complete, source-traceable Lean formalisation of the whole Domestic Violence Act 116 of 1998, including amendments, inserted provisions, Schedule, exceptions, discretion, actors, duties, remedies, offences, penalties and commencement/version effects. Do not stop after a progress report or a passing build.
 
@@ -81,6 +81,12 @@ Recent operative increments recorded in the repository:
 - Source note: `source/section-15-1-discretionary-costs-party-identity-link.md`.
 - B2 crosswalk update commit `424361ff07c8c0157b922efc4c58b48df02dfc92`.
 - Note: progress records created before the successful final run may still describe CI as pending. Reconcile those stale statuses to run 51424260633.
+
+### B1/B2 candidate source-unit ID join
+- Generated `source/b1-b2-candidate-source-unit-id-join-2026-12-23.md` and linked it from the B2 crosswalk.
+- All 93 ActRule anchors now have at least one candidate B1 source-unit ID: 458 distinct candidate IDs; 19 IDs are shared by multiple AR entries.
+- This is a locator join from the 3 April 2024 comparison transcription, not Gazette validation or semantic closure. Do not claim B1/B2 complete.
+- Next: validate the 458 joined IDs' hierarchy, exact legal-unit extent, authoritative Gazette locator, effective interval and legal-effect class. Then compare each statutory unit's elements to Lean predicates/tests. Keep the 52 s 1 definition parents and Preamble/Schedule units in their separate queues.
 
 ### Section 11(1)(a) support-person count boundary
 - The support-person route now requires the attending support person to be included in the corresponding party's count: 1–3 complainant support persons or 1–3 respondent support persons.
