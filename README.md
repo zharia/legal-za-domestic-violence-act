@@ -554,3 +554,6 @@ The medical-practitioner, social-worker, educator and care-giver branches of `Is
 
 
 **Source transcription correction:** removed the standalone “S” between the Preamble and purpose clause; original Gazette image confirms it was the marginal line number 5, not statutory text. B1 line locators have been regenerated.
+
+
+**B1 Preamble/Schedule structural increment:** the long title, Preamble units, Arrangement of Sections index and five Schedule amendment limbs now have explicit source-unit IDs and candidate Lean anchors. The spurious “S” OCR character was removed after image confirmation as marginal line number 5. See [Preamble and Schedule source-unit register](source/b1-preamble-and-schedule-source-units-2026-12-23.md). Gazette/legal-effect review remains open.
