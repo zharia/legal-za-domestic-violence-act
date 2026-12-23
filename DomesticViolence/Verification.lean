@@ -35,6 +35,45 @@ example : subsectionCoverage.length = 35 := by decide
 /-- The statutory rule catalogue is substantive, not an empty section index. -/
 example : wholeActRules.length > 80 := whole_act_rule_catalogue_nonempty
 
+/-- Section 21(1): the five and only five specified predecessor-Act
+provisions are enumerated for repeal. -/
+example : section21RepealedProvisions.length = 5 :=
+  section21_repeal_inventory_is_exactly_five
+
+/-- Section 21(2): the savings model retains all three distinct classes. -/
+example : section21SavedMatterClasses.length = 3 := by decide
+
+/-- Section 21(2): an application originating under the predecessor Act
+must be deemed an application under the DVA. -/
+example (f : Section21SavingsFacts) (h : Section21SavingsRule f)
+    (hOrigin : f.matter = .application ∧
+      f.madeInstitutedOrGrantedUnderPreventionFamilyViolenceAct) :
+    f.deemedMadeInstitutedOrGrantedUnderDomesticViolenceAct :=
+  section21_savings_requires_predecessor_act_origin f h hOrigin.2
+
+/-- Section 21 savings does not manufacture a deeming result for unrelated
+matters. -/
+example (f : Section21SavingsFacts)
+    (h : ¬ f.madeInstitutedOrGrantedUnderPreventionFamilyViolenceAct) :
+    Section21SavingsRule f :=
+  section21_savings_does_not_deem_unrelated_matter f h
+
+/-- Section 22: commencement requires presidential proclamation,
+publication in the Gazette and an identified commencement date. -/
+example (f : Section22CommencementFacts)
+    (h : Section22CommencementAuthorised f) :
+    f.dateFixedByPresidentByProclamation ∧
+      f.proclamationPublishedInGazette ∧
+      f.commencementDateIdentified :=
+  ⟨h.1,h.2.1,h.2.2⟩
+
+/-- Section 22: Gazette publication without a presidential proclamation
+cannot satisfy the complete commencement gateway. -/
+example (f : Section22CommencementFacts)
+    (h : ¬ f.dateFixedByPresidentByProclamation) :
+    ¬ Section22CommencementAuthorised f :=
+  section22_no_proclamation_no_authorised_commencement f h
+
 /-- The four Schedule amendments are represented independently. -/
 example : scheduleAmendments.length = 4 := schedule_amendments_count
 
