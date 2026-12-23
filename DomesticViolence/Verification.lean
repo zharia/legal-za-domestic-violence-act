@@ -1322,6 +1322,135 @@ example (link : Section6ClerkForwardingDefinitionLink)
   hUnqualified h.1
 
 
+/-! ## Section 6(2A)–(2B): clerk notification after non-appearance -/
+
+/-- Section 6(2A)(a): if the respondent appeared but the complainant did
+not, the complainant is notified; the respondent is not added to the notice. -/
+example :
+    Section6MandatoryExtensionNoticeCompliant
+      { complainantAppeared := False
+        respondentAppeared := True
+        interimOrderExtended := True
+        returnDateExtended := True
+        complainantNotifiedOfExtendedDate := True
+        respondentNotifiedOfExtendedDate := False
+        noticeInPrescribedFormAndManner := True } := by
+  simp [Section6MandatoryExtensionNoticeCompliant]
+
+/-- Section 6(2A)(a): where both parties are absent, both must be notified. -/
+example :
+    Section6MandatoryExtensionNoticeCompliant
+      { complainantAppeared := False
+        respondentAppeared := False
+        interimOrderExtended := True
+        returnDateExtended := True
+        complainantNotifiedOfExtendedDate := True
+        respondentNotifiedOfExtendedDate := True
+        noticeInPrescribedFormAndManner := True } := by
+  simp [Section6MandatoryExtensionNoticeCompliant]
+
+/-- Section 6(2A)(a): if both parties were absent, omitting respondent
+notification is non-compliant. -/
+example :
+    ¬ Section6MandatoryExtensionNoticeCompliant
+      { complainantAppeared := False
+        respondentAppeared := False
+        interimOrderExtended := True
+        returnDateExtended := True
+        complainantNotifiedOfExtendedDate := True
+        respondentNotifiedOfExtendedDate := False
+        noticeInPrescribedFormAndManner := True } := by
+  simp [Section6MandatoryExtensionNoticeCompliant]
+
+/-- Section 6(2A)(a): the mandatory extension/notification duties are not
+activated when the complainant appears on the return date. -/
+example :
+    Section6MandatoryExtensionNoticeCompliant
+      { complainantAppeared := True
+        respondentAppeared := False
+        interimOrderExtended := False
+        returnDateExtended := False
+        complainantNotifiedOfExtendedDate := False
+        respondentNotifiedOfExtendedDate := False
+        noticeInPrescribedFormAndManner := False } := by
+  simp [Section6MandatoryExtensionNoticeCompliant]
+
+/-- The section 6(2A) notice must be attributable to a qualified clerk
+when the non-appearance trigger activates the duty. -/
+example (link : Section6MandatoryExtensionClerkDefinitionLink)
+    (h : Section6MandatoryExtensionClerkDefinitionLinkedCompliant link)
+    (hTriggered : ¬ link.facts.complainantAppeared) :
+    IsDvaClerkOfCourt link.qualification :=
+  section6_mandatory_extension_notice_requires_qualified_clerk
+    link h hTriggered
+
+/-- Section 6(2B): a new oral-evidence date requires consideration of
+previous evidence and prescribed notice to both parties. -/
+example :
+    Section6DiscretionaryNewDateNoticeCompliant
+      { complainantAppeared := False
+        respondentAppeared := True
+        disposition := some .newReturnDateForOralEvidence
+        previouslyReceivedEvidenceConsidered := True
+        complainantNotifiedOfNewDate := True
+        respondentNotifiedOfNewDate := True
+        noticeInPrescribedFormAndManner := True } := by
+  simp [Section6DiscretionaryNewDateNoticeCompliant]
+
+/-- Section 6(2B): discharge after consideration does not create a
+fictional new-date notification duty. -/
+example :
+    Section6DiscretionaryNewDateNoticeCompliant
+      { complainantAppeared := False
+        respondentAppeared := False
+        disposition := some .matterDischarged
+        previouslyReceivedEvidenceConsidered := True
+        complainantNotifiedOfNewDate := False
+        respondentNotifiedOfNewDate := False
+        noticeInPrescribedFormAndManner := False } := by
+  simp [Section6DiscretionaryNewDateNoticeCompliant]
+
+/-- Section 6(2B): a new date without notification to both parties fails. -/
+example :
+    ¬ Section6DiscretionaryNewDateNoticeCompliant
+      { complainantAppeared := False
+        respondentAppeared := False
+        disposition := some .newReturnDateForOralEvidence
+        previouslyReceivedEvidenceConsidered := True
+        complainantNotifiedOfNewDate := True
+        respondentNotifiedOfNewDate := False
+        noticeInPrescribedFormAndManner := True } := by
+  simp [Section6DiscretionaryNewDateNoticeCompliant]
+
+/-- Section 6(2B)(b): the new-date notice route retains the statutory
+assistant-clerk alternative. -/
+example :
+    Section6DiscretionaryNewDateClerkDefinitionLinkedCompliant
+      { qualification := {
+          appointedUnderMagistratesCourtsActSection13 := False
+          isAssistantClerkSoAppointed := True }
+        facts := {
+          complainantAppeared := False
+          respondentAppeared := False
+          disposition := some .newReturnDateForOralEvidence
+          previouslyReceivedEvidenceConsidered := True
+          complainantNotifiedOfNewDate := True
+          respondentNotifiedOfNewDate := True
+          noticeInPrescribedFormAndManner := True }
+        sameQualifiedClerkPerformsNotification := True } := by
+  simp [Section6DiscretionaryNewDateClerkDefinitionLinkedCompliant,
+    Section6DiscretionaryNewDateNoticeCompliant, IsDvaClerkOfCourt]
+
+/-- A new-date notification cannot be attributed to an unqualified clerk. -/
+example (link : Section6DiscretionaryNewDateClerkDefinitionLink)
+    (h : Section6DiscretionaryNewDateClerkDefinitionLinkedCompliant link)
+    (hNewDate :
+      link.facts.disposition = some .newReturnDateForOralEvidence)
+    (hUnqualified : ¬ IsDvaClerkOfCourt link.qualification) : False :=
+  hUnqualified
+    (section6_new_return_date_notice_requires_qualified_clerk link h hNewDate)
+
+
 /-- Section 7(1)(c): a shared-residence exclusion is available only if
 the court finds it to be in the complainant's best interests. -/
 example (f : Section7ProhibitionFacts)
