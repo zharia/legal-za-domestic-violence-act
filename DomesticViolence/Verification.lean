@@ -14454,4 +14454,105 @@ example : ¬ RelatedPersonAbuseQualifies
       capableInCircumstancesOfHarmingComplainant := True } := by
   simp [RelatedPersonAbuseQualifies, IsRelatedPersonByStatutoryDefinition]
 
+
+/- Section 18(3)–(5): national instructions, SAPS accountability and
+parliamentary reporting regressions. -/
+
+example (f : Section18NationalInstructionsFacts)
+    (h : Section18NationalInstructionsCompliant f) :
+    f.instructionsPublishedInGazette :=
+  section18_3_requires_gazette_publication f h
+
+example (f : Section18NationalInstructionsFacts)
+    (hNoGazette : ¬ f.instructionsPublishedInGazette) :
+    ¬ Section18NationalInstructionsCompliant f := by
+  intro h
+  exact hNoGazette (section18_3_requires_gazette_publication f h)
+
+example (f : Section18MemberInstructionFacts)
+    (h : Section18MemberInstructionCompliant f)
+    (hApplies : f.instructionAppliesToMember) :
+    f.memberCompliesWithInstruction :=
+  section18_3_members_must_comply_when_instruction_applies f h hApplies
+
+example (f : Section18SAPSNonComplianceFacts)
+    (h : Section18SAPSNonComplianceCompliant f)
+    (hFailure : Section18SAPSFailureIsMisconduct f)
+    (hReported : f.failureReportedToSAPS) :
+    f.secretariatInformedImmediately :=
+  section18_4_reported_failure_requires_immediate_secretariat_notice
+    f h hFailure hReported
+
+example (f : Section18SAPSNonComplianceFacts)
+    (h : Section18SAPSNonComplianceCompliant f)
+    (hMember : f.memberIsSAPS)
+    (hAlleged : f.allegedFailure)
+    (hNoDirection : ¬ f.secretariatDirectedOtherwise) :
+    f.disciplinaryProceedingsInstituted :=
+  (section18_4_alleged_failure_requires_discipline_unless_secretariat_directs_otherwise
+    f h hMember hAlleged).resolve_left hNoDirection
+
+example (f : Section18SAPSNonComplianceFacts)
+    (h : Section18SAPSNonComplianceCompliant f)
+    (hFailure : Section18SAPSFailureIsMisconduct f)
+    (hReported : f.failureReportedToSAPS)
+    (hNoImmediateNotice : ¬ f.secretariatInformedImmediately) :
+    ¬ Section18SAPSNonComplianceCompliant f := by
+  intro hCompliant
+  exact hNoImmediateNotice
+    (section18_4_reported_failure_requires_immediate_secretariat_notice
+      f hCompliant hFailure hReported)
+
+example : Section18SubmissionOfficeMatches
+    .nationalInstructions .nationalCommissionerOfSAPS := by
+  simp [Section18SubmissionOfficeMatches]
+
+example : ¬ Section18SubmissionOfficeMatches
+    .nationalInstructions .nationalDirectorOfPublicProsecutions := by
+  simp [Section18SubmissionOfficeMatches]
+
+example (f : Section18ParliamentarySubmissionFacts)
+    (h : Section18ParliamentarySubmissionCompliant f)
+    (hIssued : f.instrumentIssued) :
+    f.submittedToParliament :=
+  section18_5_issued_instrument_must_be_submitted f h hIssued
+
+example (f : Section18ParliamentarySubmissionFacts)
+    (h : Section18ParliamentarySubmissionCompliant f)
+    (hIssued : f.instrumentIssued)
+    (hFirst : f.isFirstInstrument) :
+    f.firstInstrumentSubmittedWithinSixMonthsOfCommencement :=
+  section18_5_first_instrument_has_six_month_deadline f h hIssued hFirst
+
+example (f : Section18ParliamentarySubmissionFacts)
+    (hIssued : f.instrumentIssued)
+    (hFirst : f.isFirstInstrument)
+    (hLate : ¬ f.firstInstrumentSubmittedWithinSixMonthsOfCommencement) :
+    ¬ Section18ParliamentarySubmissionCompliant f := by
+  intro h
+  exact hLate
+    (section18_5_first_instrument_has_six_month_deadline f h hIssued hFirst)
+
+example (f : Section18SecretariatSixMonthlyReportFacts)
+    (h : Section18SecretariatSixMonthlyReportCompliant f) :
+    f.reportingIntervalMonths = 6 :=
+  section18_5c_secretariat_reports_every_six_months f h
+
+example (f : Section18SecretariatSixMonthlyReportFacts)
+    (h : Section18SecretariatSixMonthlyReportCompliant f) :
+    f.numberOfReportedMattersIncluded ∧
+      f.particularsOfReportedMattersIncluded ∧
+      f.recommendationsIncluded :=
+  section18_5c_secretariat_report_contains_required_matter f h
+
+example (f : Section18NationalCommissionerSixMonthlyReportFacts)
+    (h : Section18NationalCommissionerSixMonthlyReportCompliant f) :
+    f.reportingIntervalMonths = 6 :=
+  section18_5d_national_commissioner_reports_every_six_months f h
+
+example (f : Section18NationalCommissionerSixMonthlyReportFacts)
+    (h : Section18NationalCommissionerSixMonthlyReportCompliant f) :
+    f.stepsTakenAsResultOfSecretariatRecommendationsIncluded :=
+  section18_5d_report_includes_steps_taken_on_recommendations f h
+
 end DomesticViolenceAct
