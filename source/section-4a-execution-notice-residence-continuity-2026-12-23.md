@@ -1,0 +1,37 @@
+# Section 4A(10) — execution continuity to the issued notice and joint residence
+
+**Date:** 23 December 2026  
+**Source:** DVA s 4A(7)(b)–(c) and s 4A(10), inserted by Domestic Violence Amendment Act 14 of 2021 s 8, Government Gazette 45824, printed pp. 24–26; commencement 14 April 2023 under Proclamation R.117 of 2023, Government Gazette 48419. Exact enacted text: `source/section-4a-exact-gazette-collation.md`.  
+**Lean:** `Application.lean` — `Section4ANoticeIssuanceFacts.noticeIdentity`, `Section4AExecutionFacts.noticeIdentity`, `Section4AExecutionFacts.residenceIdentity`, `Section4AExecutionResidenceDefinitionLink`, `Section4AExecutionResidenceDefinitionLinkedCompliant`, `section4a_execution_requires_same_notice_and_defined_residence`; `Verification.lean` — positive and mismatch regressions.  
+**Status:** exact-head CI passed in [run 51414443607](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51414443607), code head `d9d3f6b4a82aeb259bedf46ac45d31e067cd4312`.
+
+## 1. Gap addressed
+
+The existing s 4A(10) model required the member executing a directed visit/entry to be the same qualified SAPS member assigned in the monitoring terms. The s 4A(1), (5)–(6) residence-definition link separately established a qualifying joint residence and tied it to the complainant/respondent identities and sworn-information assessment.
+
+Those two links were not yet joined at execution. The model could therefore establish the correct member and separately establish the correct residence, without proving that the execution event concerned that same notice and that same joint residence.
+
+## 2. New execution join
+
+The notice-issuance record and execution record now carry optional correlation IDs:
+- `noticeIdentity` identifies the issued notice;
+- `residenceIdentity` identifies the joint residence visited or entered.
+
+`Section4AExecutionResidenceDefinitionLink` composes the existing qualified-member continuity predicate with the notice's `Section4ANoticeResidenceDefinitionLink`. Whenever the notice directs a visit or entry, compliance now requires:
+1. the notice's court-assessed joint residence is a qualifying `IsDvaResidence`;
+2. the relation record binds that residence to the same complainant and respondent;
+3. the execution notice ID matches the issued notice ID; and
+4. the execution residence ID matches the residence established in that notice.
+
+The requirement is conditional on a directed visit/entry. It does not invent an execution event where the notice contains no such direction. Existing prescribed-manner, actual-entry, prevention and same-qualified-member conditions remain in force.
+
+## 3. Regressions
+
+- Positive: the executing member is qualified and continuous; the execution notice ID matches; the executed residence ID matches the same qualifying joint residence and parties.
+- Negative: execution under a different notice ID is rejected.
+- Negative: execution at a different residence ID is rejected.
+- Existing tests continue to reject a different or missing executing-member identity and preserve the no-visit/no-entry boundary.
+
+## 4. Limits
+
+The IDs are formal correlation tokens, not proof of real-world identity or occupancy. The source's prescribed execution manner and the relevant National Instructions remain external legal/instrument dependencies. This closes only the s 4A execution-to-notice/residence join; it does not close all s 4A source/instrument questions or the Act-wide A5 definition-use reconciliation.
