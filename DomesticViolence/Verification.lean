@@ -1475,7 +1475,7 @@ example :
           complainantNotifiedOfNewDate := True
           respondentNotifiedOfNewDate := True
           noticeInPrescribedFormAndManner := True
-           notificationClerkIdentity := 7 }
+          notificationClerkIdentity := 7 }
         qualificationClerkIdentity := 7 } := by
   simp [Section6DiscretionaryNewDateClerkDefinitionLinkedCompliant,
     Section6DiscretionaryNewDateNoticeCompliant, IsDvaClerkOfCourt]
