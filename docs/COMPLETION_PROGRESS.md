@@ -4654,3 +4654,20 @@ The combined source, traceability, checklist, unresolved-issue and README record
 **Verification:** initial regression run [51370672968](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51370672968) failed in Verification because the appended examples were outside `DomesticViolenceAct`; the aggregate build before Verification succeeded. The regression block was wrapped in the intended namespace. Corrected code head `4149c0e8eea8491f93d6d745e4d88a77c5005f8d` passed exact-head CI in [run 51371084253](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51371084253): pinned Lean 4.19.0, whitespace validation, proof-hole scan, Lake resolution, full formalisation build and executable model inventory all succeeded. The intermediate commit runs are not treated as verification of the final regression head.
 
 **Boundary:** registration and identity remain evidence inputs. This does not formalise the Health Professions Act generally, prove an individual's real-world registration, or close A5. The 52-term consumer reconciliation, incorporated-enactment version intervals, historical definitions and A1/A2/A3 dependencies remain open.
+
+
+## A5 — Social-worker registration consumed by functionary routes — 23 December 2026
+
+**Gap:** the DVA s 1(1) “social worker” definition requires registration under s 17 of the Social Service Professions Act 1978. The typed `SocialWorkerQualification` / `IsDvaSocialWorker` model already existed and was used by other consumers, but `FunctionaryQualification.qualifiesAsSocialWorker` remained an independent proposition. The s 2A and s 4(3) aggregate functionary bridges did not constrain that direct functionary branch.
+
+**Implementation:** added `FunctionarySocialWorkerRouteCoherent`, requiring the typed registration predicate whenever the social-worker functionary route is asserted. Added `Section2AFunctionarySocialWorkerDefinitionLink` and `Section4RepresentativeSocialWorkerDefinitionLink` to carry the requirement through the existing s 2A reporter and s 4(3) representative-applicant consumers. The s 4(3) material-interest alternative and other functionary routes remain unchanged.
+
+**Regressions:** positive route projection; negative asserted-but-unregistered social-worker route; projection through both operative consumers.
+
+**Source:** `source/section-1-social-worker-functionary-consumer-link.md`; exact wording record `source/section-1-new-definitions-social-worker-through-weapon-exact-collation.md`; Act 14 of 2021 s 2, GG 45824 printed p. 16; effective 14 April 2023 under Proclamation R.117/2023.
+
+**Code commits:** `7911e5845fc7a6e1731ebbe4e499316ec0e01e97` (consumer predicates and projections); `ec2764228e05c3aea83db557c8242898647a89d1` (regressions).
+
+**Verification:** exact-head CI pending for regression head `ec2764228e05c3aea83db557c8242898647a89d1`.
+
+**Boundary:** registration and identity remain evidence inputs. This does not formalise the Social Service Professions Act generally or close A5; incorporated-enactment version intervals, historical definitions, the 52-term consumer reconciliation and A1/A2/A3 dependencies remain open.
