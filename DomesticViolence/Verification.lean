@@ -6217,7 +6217,7 @@ example : Section13AlternativeServiceJudiciallyLinkedPermitted
   simp [Section13AlternativeServiceJudiciallyLinkedPermitted,
     Section13AlternativeServicePermitted,
     Section13AlternativeServiceAssessment.CourtDetermined,
-    OpenTexturedEvidenceBasis.Supported]
+    OpenTexturedEvidenceBasis.Supported, IsDvaCourt]
 
 /-- A service alternative cannot be ordered on a purported finding made by
 an applicant rather than the court. -/
@@ -6242,7 +6242,7 @@ example : ¬ Section13AlternativeServiceJudiciallyLinkedPermitted
   simp [Section13AlternativeServiceJudiciallyLinkedPermitted,
     Section13AlternativeServicePermitted,
     Section13AlternativeServiceAssessment.CourtDetermined,
-    OpenTexturedEvidenceBasis.Supported]
+    OpenTexturedEvidenceBasis.Supported, IsDvaCourt]
 
 /-- The evidence basis cannot be empty merely because the court-order flag
 is asserted. -/
@@ -6267,7 +6267,7 @@ example : ¬ Section13AlternativeServiceJudiciallyLinkedPermitted
   simp [Section13AlternativeServiceJudiciallyLinkedPermitted,
     Section13AlternativeServicePermitted,
     Section13AlternativeServiceAssessment.CourtDetermined,
-    OpenTexturedEvidenceBasis.Supported]
+    OpenTexturedEvidenceBasis.Supported, IsDvaCourt]
 
 /-- An otherwise supported alternative-service assessment cannot
 be attributed to a non-Magistrates' Court. -/
@@ -6317,7 +6317,7 @@ example : Section13AlternativeServiceJudiciallyLinkedPermitted
   simp [Section13AlternativeServiceJudiciallyLinkedPermitted,
     Section13AlternativeServicePermitted,
     Section13AlternativeServiceAssessment.CourtDetermined,
-    OpenTexturedEvidenceBasis.Supported]
+    OpenTexturedEvidenceBasis.Supported, IsDvaCourt]
 
 /-- Section 13(1)(b): both personal-hand-service branches are tied
 to the same qualifying residence and same complainant/respondent pair. -/
