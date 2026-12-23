@@ -1226,7 +1226,6 @@ theorem section12_amended_version_admits_study_connection
     (hDate : f.date = ⟨2023,4,14⟩)
     (connection : Section12TerritorialConnection)
     (hMember : connection ∈ f.territorialConnections)
-    (hStudy : connection.basis = .study)
     (hArea : connection.area = f.courtArea) :
     Section12VersionedHasTerritorialJurisdiction f := by
   have hNotBefore : ¬ Section12DateBefore f.date ⟨2023,4,14⟩ := by
@@ -1248,7 +1247,7 @@ theorem section12_original_no_minimum_period_not_extended_to_respondent
   intro h
   rcases h with ⟨_, hParty⟩ | ⟨hNotBefore, hParty⟩
   · cases hParty
-  · exact hDate hNotBefore
+  · exact False.elim (hNotBefore hDate)
 
 theorem section12_amended_no_minimum_period_covers_respondent
     (date : Section12EffectiveDate)
