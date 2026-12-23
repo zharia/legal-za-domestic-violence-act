@@ -1559,3 +1559,10 @@ Final code/regression commit [12198e8cf1ed83f07cddd81698c6c669473f4573](https://
 | DVA provision | Source → model | Consumer / regression | Boundary |
 |---|---|---|---|
 | s 5B(2); s 5B(3)(a)–(b) | Act 14/2021 s 10, GG 45824, printed pp. 34–36; Section5BDirectionServiceCompletion and Section5BDirectionServed in DomesticViolence/Section5BServiceTiming.lean | Section5BServiceLinkedDefaultResponseCompliant, Section5BServiceLinkedExtensionPermitted and Section5BServiceLinkedCancellationPermitted; regressions for direct service, unserved directions, authorised alternative service, missing court satisfaction, incomplete alternative service and prescribed-form affidavit gateway | The response clock is linked to a modelled service-completion event. Ordinary-court-day calculation and factual proof/authentication of service remain external inputs. Base timing predicates remain component abstractions; the new service-linked predicates are the complete linked route. Exact-head CI passed in run [51314594496](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51314594496) for documented head `475431e47e4b16b054d8600e7c1d5bb00305bc2a`. |
+
+
+## Section 5B(11)(a) failure-to-furnish → section 17(3) — 23 December 2026
+
+| DVA provision | Source → model | Consumer / regression | Boundary |
+|---|---|---|---|
+| ss 5B(3)(a)–(b), 5B(11)(a); s 17(3) | Act 14/2021 s 10, GG 45824, printed pp. 34–38; Section5BFailureToFurnishAssessment / Section5BFailureToFurnishInTime in DomesticViolence/Section5BServiceTiming.lean | Projects to Section17ECSPOffenceFacts / Section17ECSPOffenceCommitted; day-five/day-six and day-ten/day-eleven boundaries, valid/invalid extension, cancellation and furnishing cases | Consumes completed service and explicit cancellation/non-furnishing facts. Ordinary-court-day count and factual findings remain inputs. Initial CI attempt failed on a tuple projection; corrected head b6620db passed aggregate build, with executable inventory pending in run 51315251205. |
