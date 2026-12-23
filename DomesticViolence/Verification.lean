@@ -8467,6 +8467,134 @@ example (f : Section18BOperationalContent)
     (h : Section18BOperationalContentComplete f) :
     Section18BDisciplineComplete f.discipline := h.2.2.2.2.2.2
 
+/-- Complete section 18B operational-content fixture. Each statutory
+content cluster is independently represented; this is a proof fixture,
+not an assertion that the directives have in fact been issued. -/
+def section18bTestOperationalContent : Section18BOperationalContent :=
+  { vulnerableServices := {
+      servicesForChildComplainantSpecified := True
+      servicesForComplainantWithDisabilitySpecified := True
+      servicesForOlderComplainantSpecified := True
+      protectiveMannerForThoseComplainantsSpecified := True }
+    adultServices := { servicesForAdultComplainantSpecified := True }
+    sceneAssistance := {
+      sapsAssistanceToComplainantSpecified := True
+      sapsAssistanceToAffectedChildrenSpecified := True
+      peaceOfficerAssistanceToComplainantSpecified := True
+      peaceOfficerAssistanceToAffectedChildrenSpecified := True }
+    publicEducation := {
+      provisionsOfActExplained := True
+      relevantFunctionaryObligationsExplained := True
+      sapsObligationsIncluded := True
+      institutionsForComplaintsAgainstFunctionariesIdentified := True
+      institutionsForComplaintsAgainstSapsMembersIdentified := True
+      institutionsForComplaintsAgainstPeaceOfficersIdentified := True }
+    shelterGovernance := {
+      designationOfAccreditedSheltersSpecified := True
+      standardsForAccreditedShelterServicesSpecified := True
+      minimumConditionsForAccreditedShelterServicesSpecified := True }
+    riskAssessment := {
+      mannerOfRiskAssessmentSpecified := True
+      riskAssessmentInRespectOfComplainantSpecified := True
+      provisionOrReferralForFurtherServicesLinked := True }
+    discipline := {
+      adequateStepsForFunctionaryNonComplianceSpecified := True
+      adequateStepsForOtherPersonNonComplianceSpecified := True } }
+
+example : Section18BOperationalContentComplete section18bTestOperationalContent := by
+  simp [Section18BOperationalContentComplete,
+    Section18BVulnerableServicesComplete, Section18BAdultServicesComplete,
+    Section18BSceneAssistanceComplete, Section18BPublicEducationComplete,
+    Section18BShelterGovernanceComplete, Section18BRiskAssessmentComplete,
+    Section18BDisciplineComplete, section18bTestOperationalContent]
+
+/-- Missing the child-service specification defeats s 18B(2)(a) content. -/
+example : ¬ Section18BOperationalContentComplete
+    { section18bTestOperationalContent with
+      vulnerableServices := {
+        section18bTestOperationalContent.vulnerableServices with
+        servicesForChildComplainantSpecified := False } } := by
+  simp [Section18BOperationalContentComplete,
+    Section18BVulnerableServicesComplete, Section18BAdultServicesComplete,
+    Section18BSceneAssistanceComplete, Section18BPublicEducationComplete,
+    Section18BShelterGovernanceComplete, Section18BRiskAssessmentComplete,
+    Section18BDisciplineComplete, section18bTestOperationalContent]
+
+/-- Missing the adult-service specification defeats s 18B(2)(c) content. -/
+example : ¬ Section18BOperationalContentComplete
+    { section18bTestOperationalContent with
+      adultServices := { servicesForAdultComplainantSpecified := False } } := by
+  simp [Section18BOperationalContentComplete,
+    Section18BVulnerableServicesComplete, Section18BAdultServicesComplete,
+    Section18BSceneAssistanceComplete, Section18BPublicEducationComplete,
+    Section18BShelterGovernanceComplete, Section18BRiskAssessmentComplete,
+    Section18BDisciplineComplete, section18bTestOperationalContent]
+
+/-- Missing peace-officer assistance to affected children defeats
+s 18B(2)(d) content. -/
+example : ¬ Section18BOperationalContentComplete
+    { section18bTestOperationalContent with
+      sceneAssistance := {
+        section18bTestOperationalContent.sceneAssistance with
+        peaceOfficerAssistanceToAffectedChildrenSpecified := False } } := by
+  simp [Section18BOperationalContentComplete,
+    Section18BVulnerableServicesComplete, Section18BAdultServicesComplete,
+    Section18BSceneAssistanceComplete, Section18BPublicEducationComplete,
+    Section18BShelterGovernanceComplete, Section18BRiskAssessmentComplete,
+    Section18BDisciplineComplete, section18bTestOperationalContent]
+
+/-- Missing the complaints institution for SAPS members defeats
+s 18B(2)(e) content. -/
+example : ¬ Section18BOperationalContentComplete
+    { section18bTestOperationalContent with
+      publicEducation := {
+        section18bTestOperationalContent.publicEducation with
+        institutionsForComplaintsAgainstSapsMembersIdentified := False } } := by
+  simp [Section18BOperationalContentComplete,
+    Section18BVulnerableServicesComplete, Section18BAdultServicesComplete,
+    Section18BSceneAssistanceComplete, Section18BPublicEducationComplete,
+    Section18BShelterGovernanceComplete, Section18BRiskAssessmentComplete,
+    Section18BDisciplineComplete, section18bTestOperationalContent]
+
+/-- Missing minimum shelter-service conditions defeats s 18B(2)(g)
+content. -/
+example : ¬ Section18BOperationalContentComplete
+    { section18bTestOperationalContent with
+      shelterGovernance := {
+        section18bTestOperationalContent.shelterGovernance with
+        minimumConditionsForAccreditedShelterServicesSpecified := False } } := by
+  simp [Section18BOperationalContentComplete,
+    Section18BVulnerableServicesComplete, Section18BAdultServicesComplete,
+    Section18BSceneAssistanceComplete, Section18BPublicEducationComplete,
+    Section18BShelterGovernanceComplete, Section18BRiskAssessmentComplete,
+    Section18BDisciplineComplete, section18bTestOperationalContent]
+
+/-- Missing the link between risk assessment and further services defeats
+s 18B(2)(h) content. -/
+example : ¬ Section18BOperationalContentComplete
+    { section18bTestOperationalContent with
+      riskAssessment := {
+        section18bTestOperationalContent.riskAssessment with
+        provisionOrReferralForFurtherServicesLinked := False } } := by
+  simp [Section18BOperationalContentComplete,
+    Section18BVulnerableServicesComplete, Section18BAdultServicesComplete,
+    Section18BSceneAssistanceComplete, Section18BPublicEducationComplete,
+    Section18BShelterGovernanceComplete, Section18BRiskAssessmentComplete,
+    Section18BDisciplineComplete, section18bTestOperationalContent]
+
+/-- Omitting adequate steps for an ordinary non-functionary who breaches
+a directive defeats s 18B(3) content. -/
+example : ¬ Section18BOperationalContentComplete
+    { section18bTestOperationalContent with
+      discipline := {
+        section18bTestOperationalContent.discipline with
+        adequateStepsForOtherPersonNonComplianceSpecified := False } } := by
+  simp [Section18BOperationalContentComplete,
+    Section18BVulnerableServicesComplete, Section18BAdultServicesComplete,
+    Section18BSceneAssistanceComplete, Section18BPublicEducationComplete,
+    Section18BShelterGovernanceComplete, Section18BRiskAssessmentComplete,
+    Section18BDisciplineComplete, section18bTestOperationalContent]
+
 end DomesticViolenceAct
 
 
