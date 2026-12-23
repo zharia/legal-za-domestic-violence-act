@@ -777,3 +777,8 @@ The first section 8 corpus run failed only because the original Gazette transcri
 ### Section 8 arrest-wording line-wrap assertion correction
 
 The next section 8 corpus run reached the arrest provision and found another printed line wrap: “must immediately” and “arrest” are separated by a line boundary in the source transcription. The test now allows that line break; the operative wording is unchanged.
+
+
+### Section 8 charge-information line-wrap assertion correction
+
+The next section 8 corpus run confirmed that the final remaining assertion issue was another printed line wrap: “lay” and “a charge” are split across lines in the Gazette transcription. The test now permits that line boundary while preserving the exact enacted wording and rejecting the spurious word “criminal”.
