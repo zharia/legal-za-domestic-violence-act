@@ -14543,7 +14543,6 @@ example (report : Section2AReportFacts) (protection : ReportingProtectionFacts)
     (hProtectionId : protection.reportIdentity = 101)
     (hReporterId : report.reporterIdentity = some 7)
     (hProtectionReporterId : protection.reporterIdentity = 7)
-    (hCompleted : report.reportCompletedWithoutDelay)
     (hMade : protection.reportMade) :
     Section2AReportingProtectionLinked ⟨report, protection⟩ := by
   refine ⟨⟨101, hReportId, hProtectionId⟩, ?_, ?_⟩
@@ -14556,13 +14555,16 @@ example (report : Section2AReportFacts) (protection : ReportingProtectionFacts)
     ¬ Section2AReportingProtectionLinked ⟨report, protection⟩ := by
   intro h
   rcases h.1 with ⟨identity, hReport, hProtection⟩
-  have hDifferent : (some 101 : Option Nat) = some 102 := by
-    calc
-      some 101 = report.reportIdentity := hReportId.symm
-      _ = some identity := hReport
-      _ = protection.reportIdentity := hProtection.symm
-      _ = some 102 := hProtectionId
-  cases hDifferent
+  have hReportIdentity : identity = 101 := by
+    have hSome : (some 101 : Option Nat) = some identity :=
+      hReportId.symm.trans hReport
+    injection hSome with hIdentity
+    exact hIdentity
+  have hProtectionIdentity : 102 = identity :=
+    hProtectionId.symm.trans hProtection
+  have hImpossible : 102 = 101 :=
+    hProtectionIdentity.trans hReportIdentity
+  cases hImpossible
 
 example (report : Section2AReportFacts) (protection : ReportingProtectionFacts)
     (hNoReporterId : report.reporterIdentity = none) :
@@ -14589,7 +14591,6 @@ example (report : Section2BReportFacts) (protection : ReportingProtectionFacts)
     (hProtectionId : protection.reportIdentity = 201)
     (hReporterId : report.reporterIdentity = some 9)
     (hProtectionReporterId : protection.reporterIdentity = 9)
-    (hTimely : report.reportMadeAsSoonAsPossible)
     (hMade : protection.reportMade) :
     Section2BReportingProtectionLinked ⟨report, protection⟩ := by
   refine ⟨⟨201, hReportId, hProtectionId⟩, ?_, ?_⟩
@@ -14602,13 +14603,16 @@ example (report : Section2BReportFacts) (protection : ReportingProtectionFacts)
     ¬ Section2BReportingProtectionLinked ⟨report, protection⟩ := by
   intro h
   rcases h.1 with ⟨identity, hReport, hProtection⟩
-  have hDifferent : (some 201 : Option Nat) = some 202 := by
-    calc
-      some 201 = report.reportIdentity := hReportId.symm
-      _ = some identity := hReport
-      _ = protection.reportIdentity := hProtection.symm
-      _ = some 202 := hProtectionId
-  cases hDifferent
+  have hReportIdentity : identity = 201 := by
+    have hSome : (some 201 : Option Nat) = some identity :=
+      hReportId.symm.trans hReport
+    injection hSome with hIdentity
+    exact hIdentity
+  have hProtectionIdentity : 202 = identity :=
+    hProtectionId.symm.trans hProtection
+  have hImpossible : 202 = 201 :=
+    hProtectionIdentity.trans hReportIdentity
+  cases hImpossible
 
 example (report : Section2BReportFacts) (protection : ReportingProtectionFacts)
     (hNoReporterId : report.reporterIdentity = none) :
