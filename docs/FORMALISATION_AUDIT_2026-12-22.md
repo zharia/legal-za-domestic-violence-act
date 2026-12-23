@@ -611,3 +611,10 @@ The existing generic failure flag was too coarse to show the four distinct offen
 The section 5B(7) model enforced the 48-hour upper bound and required the notification method and contents, but allowed the notification time to precede the information-furnishing event. Added the missing temporal lower bound: information furnished to the court at or before respondent notification. Added a negative Verification regression for a premature notification. The 48-hour upper bound and all content requirements remain unchanged.
 
 **Commits:** model `e0d260155a3d4029226d0aa1182766228b407f4c`; Verification `7f81c9a7df1e08ef10574940bee6f22f16a9c067`. Documentation updates follow. Exact-head CI pending; relative-hour modelling does not prove factual timestamps or handle calendar/time-zone conversion.
+
+
+## A5 semantic refinement — section 5A(1) subpoena power (23 December 2026)
+
+The previous subpoena predicate enforced essentiality to a just decision but omitted two express constraints in s 5A(1): the power operates in proceedings under the Domestic Violence Act and the subpoena is issued in the prescribed manner. Added both to the facts and permitted-power predicate. Verification projects the two conditions and rejects a non-DVA proceeding and non-prescribed issuance. Prescribed procedural content remains an external rule dependency.
+
+**Commits:** model `a3bb358679d319519130d9fa3ec6442980710cf9`; Verification `8d3b84fdfa37f2b1e609300347de8fed7e129a15`. Exact-head CI pending.
