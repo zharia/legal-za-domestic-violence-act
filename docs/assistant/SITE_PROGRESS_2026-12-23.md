@@ -556,3 +556,12 @@ This is a transparency improvement, not a historical consolidation or legal-curr
 
 ### Linked-evidence assertion correction — 23 December 2026
 The subsequent Chromium run exposed one further stale assertion: the test still searched for the former plain-text phrase “Repository evidence reference:”, while the source record now renders a navigable “Open repository evidence:” link. The acceptance test was updated to match the actual link label. This was a test-only correction; the evidence link itself was present and rendered. The temporal-boundary UI and its new browser assertions are in the later exact-head run, which remains the deployment gate.
+
+
+## Public-site temporal-boundary audit — 23 December 2026
+
+The 34 undated records were classified rather than mechanically assigned dates. One record is descriptive enactment/long-title metadata; section 6A remains uncommenced/unknown because Proclamation R.117 expressly excluded it and no later commencement is verified in the bounded source review; the remaining 32 substantive/structural records have candidate version anchors in the documentary interval register but require site-level primary-source and event links. Several records combine text units with different historical amendment lineages, so the secondary consolidation's 3 April 2024 update date is not a valid commencement date.
+
+Added a corpus-validator rule rejecting any dated `effective_from` for a `consolidated_comparison` operation, plus a regression test attempting the invalid assignment. This is a deliberate provenance guard, not a legal-currentness certification. The seed remains experimental and the 34 records remain undated until their source/event graph and provision-version granularity are improved.
+
+Detailed classification and next implementation increment: `docs/assistant/PUBLIC_SITE_TEMPORAL_BOUNDARY_AUDIT_2026-12-23.md`.
