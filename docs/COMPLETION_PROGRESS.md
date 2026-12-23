@@ -4073,3 +4073,10 @@ Added a deterministic `protection-order-variation` answer for questions about ch
 
 The answer cites section 10 only and gives practical next steps without implying that an application will succeed. Unit tests cover both common question phrasings, the notice period, statutory grounds, voluntariness and notice of the result. Chromium acceptance checks the answer, section 10 navigation and accessibility. Commits: `b7cefd31740bdc6602b670a3cb17219cf3f480b8` (route), `2d36d602538e29120e2d221e6bf699b095f78417` (matcher), `a6589fdc803ac1b79a5009b62184ed2637551980` (unit tests), `8ab545f634fef6ab95c57e0e97caa90774a539e4` (browser acceptance). Exact-head CI and deployment are pending.
 
+
+
+## Section 10(3) clerk-qualification activation boundary — 23 December 2026
+
+The semantic-vacuity/actor-use audit found that `Section10ClerkDefinitionLinkedCompliant` required `IsDvaClerkOfCourt` unconditionally, although `Section10OutcomeAdministrationDuty` activates only when the order is varied or set aside. This over-constrained the no-outcome branch. The Whole-Act wrapper now requires the notification duty and conditionally requires the clerk qualification only when `orderVariedOrSetAside` is true. Verification adds a compliant no-outcome case with no qualification or notices, and a negative actual-outcome case rejecting an unqualified clerk despite both notices being recorded.
+
+Code commits: [`bd61d6f`](https://github.com/zharia/legal-za-domestic-violence-act/commit/bd61d6fe881325015841b43a424a8acf524066a2) (conditional actor link) and [`e9802c4`](https://github.com/zharia/legal-za-domestic-violence-act/commit/e9802c4c069125ddb4c97d86795b458767368080) (boundary regressions). Exact-head Lean CI is pending; do not describe the change as verified until the workflow for the final head passes. The wider Act/instrument clerk-use inventory and remaining proposition-valued actor-identity links remain open.
