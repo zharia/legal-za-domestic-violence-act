@@ -17,3 +17,8 @@ The statutory Schedule has four target enactments, with the Protection from Hara
 ## Limitations
 
 The external Acts are represented only at the DVA Schedule interface; their full current consolidated semantics and later amendments are not imported. A separate cross-statute version/commencement audit remains required. Regression examples are in `DomesticViolence/Verification.lean`; exact-code CI is pending.
+
+
+## Schedule inventory correction — 23 December 2026
+
+The Schedule contains **five amended statutory provisions across four external enactments**. The four enactment-level groupings are Criminal Procedure Act s 40(1)(q); Firearms Control Act Schedule 2 item 7(e); Protection from Harassment Act ss 1(2) and 10(5)(a); and Superior Courts Act s 47(1). The Lean `scheduleAmendments` list has four enactment groupings; `allScheduleAmendmentTargets` has five provision-level targets. The earlier phrase “four consequential amendment targets” was imprecise and is corrected here. The distinctness theorem and Verification examples now assert five unique provision-level targets. This proves inventory consistency only, not the correctness or completeness of the Schedule semantics.
