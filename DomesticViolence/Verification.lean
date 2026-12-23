@@ -1323,7 +1323,8 @@ example :
             finalOrderCaptured := False
             warrantCaptured := False
             respondentServiceReturnCaptured := False
-            complainantServiceReturnsCaptured := False } } := by
+            complainantServiceReturnsCaptured := False }
+        sameQualifiedClerkPerformsForwarding := False } := by
   simp [Section6ClerkForwardingDefinitionLinkedCompliant,
     Section6FinalOrderAdministrationCompliant, IsDvaClerkOfCourt]
 
@@ -1339,8 +1340,9 @@ example (link : Section6ClerkForwardingDefinitionLink)
 /-- Section 6(6)(a): an unqualified person cannot satisfy the clerk link. -/
 example (link : Section6ClerkForwardingDefinitionLink)
     (h : Section6ClerkForwardingDefinitionLinkedCompliant link)
+    (hIssued : link.administration.finalOrderIssued)
     (hUnqualified : ¬ IsDvaClerkOfCourt link.qualification) : False :=
-  hUnqualified h.1
+  hUnqualified ((h.2 hIssued).2.1)
 
 
 /-! ## Section 6(2A)–(2B): clerk notification after non-appearance -/
