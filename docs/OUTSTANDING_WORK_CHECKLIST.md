@@ -1511,3 +1511,6 @@ Some earlier tranche notes above say AR-004/006 are partial or AR-075–093 unas
 
 
 **Section 15(2) costs recipient identity (23 Dec 2026):** the mandatory respondent costs order is now tied to the same respondent identity named in the final protection order. Positive, wrong-respondent and missing-identity regressions passed exact-head CI [51417201081](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51417201081). See `source/section-15-mandatory-costs-respondent-identity-link-2026-12-23.md`.
+
+
+**U-076 — s 15(2) to s 5B(6)/(7) cross-reference anomaly (23 Dec 2026):** the enacted s 15(2)(c) refers to information in s 5B(6), and s 15(2)(d) refers to removal/disabling under s 5B(7), but the enacted s 5B(6) is the removal order and s 5B(7) is respondent notification. The exact cross-references are preserved in the source transcription and Lean field labels; no silent correction is made. Independent South African legal interpretation is required. See U-076, source/section-15-exact-gazette-collation.md, and source/sections-5b-5c-electronic-communications.md.
