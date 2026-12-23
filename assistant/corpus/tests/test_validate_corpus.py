@@ -262,8 +262,17 @@ class CorpusValidationTests(unittest.TestCase):
                 )
                 self.assertEqual(event["event_type"], "commencement")
                 self.assertEqual(event["authority_source_id"], "DVA-PROC-R117-2023")
-                self.assertTrue(any("secondary consolidation" in note
+                self.assertTrue(any("bounded text-layer collation" in note
                                     for note in provision["limitations"]))
+                self.assertTrue(any("no fresh page-image inspection" in note
+                                    for note in provision["limitations"]))
+                self.assertEqual(
+                    provision["repository_evidence_path"],
+                    "source/sections-18a-18b-exact-gazette-collation.md",
+                )
+                if suffix == "18B":
+                    self.assertIn("South African Police Service", provision["text"])
+                    self.assertNotIn("South African Police Services", provision["text"])
         source = next(
             item for item in CORPUS["sources"]
             if item["id"] == "DVA-AA-14-2021-S24"
