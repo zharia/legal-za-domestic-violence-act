@@ -249,7 +249,7 @@ try {
     const enactedText = await page.locator("#detail-content .provision-text").innerText();
     assert.match(enactedText, /may without a warrant/i);
     assert.match(enactedText, /must, without a warrant/i);
-    assert.match(enactedText, /who they on reasonable grounds believe/i);
+    assert.match(enactedText, /whom they on reasonable grounds believe/i);
     assert.match(enactedText, /who is not a member of the South African Police Service/i);
     await scanAccessibility(page, "section 3 full substitution detail");
     await page.keyboard.press("Escape");
