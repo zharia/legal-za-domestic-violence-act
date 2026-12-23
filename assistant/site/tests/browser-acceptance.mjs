@@ -235,6 +235,31 @@ try {
     }
   });
 
+  await check("section 5 exposes its complete 2023 interim-order substitution", async () => {
+    await page.getByLabel("Ask a question, or search by section, topic or phrase").fill("section 5");
+    await page.getByRole("button", { name: /^Search/ }).click();
+    await page.locator("#results .result").first().waitFor();
+    assert.match(await page.locator("#results .result h3").first().innerText(), /^5\. Consideration of application and issuing of interim protection order/i);
+    await page.getByRole("button", { name: /Open full provision/ }).first().click();
+    await page.locator("#detail").waitFor({ state: "visible" });
+    const detail = await page.locator("#detail-content").innerText();
+    assert.match(detail, /DVA-116-1998-s5-v2023-04-14/);
+    assert.match(detail, /Act 14 of 2021 s 9.*printed pages 28 and 30/i);
+    assert.match(detail, /commencement · 2023-04-14/i);
+    const enactedText = await page.locator("#detail-content .provision-text").innerText();
+    assert.match(enactedText, /designated social worker/i);
+    assert.match(enactedText, /prima facie evidence/i);
+    assert.match(enactedText, /immediately necessary/i);
+    assert.match(enactedText, /may not be less than 10 days/i);
+    assert.match(enactedText, /24 hours' written notice/i);
+    assert.match(enactedText, /integrated\s+electronic repository/i);
+    assert.match(enactedText, /remains in force until it is set aside/i);
+    assert.doesNotMatch(enactedText, /\[S 5 amended/);
+    await scanAccessibility(page, "section 5 full substitution detail");
+    await page.keyboard.press("Escape");
+    await page.locator("#detail").waitFor({ state: "hidden" });
+  });
+
   await check("section 4 exposes its complete 2023 application substitution", async () => {
     await page.getByLabel("Ask a question, or search by section, topic or phrase").fill("section 4");
     await page.getByRole("button", { name: /^Search/ }).click();
