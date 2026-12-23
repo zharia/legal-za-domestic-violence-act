@@ -1455,3 +1455,6 @@ Created `source/a1-current-act-to-source-register-crosswalk-2026-12-23.md`. It m
 
 
 **B1 Preamble/Schedule supplement (23 Dec 2026):** explicit units are now registered for the long title, 6/2/4/3 Preamble inventories, enacting formula, Arrangement of Sections and all four Schedule parent rows/five amendment limbs. See `source/b1-preamble-and-schedule-source-units-2026-12-23.md`. Also removed a stray “S” that the original Gazette image shows to be marginal line number 5, not statutory text; B1 source locators were regenerated. Structural identification is advanced; Gazette/legal-effect validation remains open.
+
+
+**B2 tranche 1 — AR-001 to AR-007 (23 Dec 2026):** the first seven ActRule entries now have declaration-level dispositions. AR-001/002/003/005 have substantive predicates or definition links; AR-004/006 remain partial because shared good-faith/confidentiality facts are not linked to the exact report/actor; AR-007 now directly reuses the full s 2B failure predicate for s 17(4), with negative regressions. Source: `source/section-2b-17-4-offence-link.md`. Exact-head CI pending. AR-008–AR-093 still require semantic reconciliation.
