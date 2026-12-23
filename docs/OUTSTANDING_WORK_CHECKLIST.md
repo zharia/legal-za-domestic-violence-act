@@ -1449,3 +1449,6 @@ Created `source/a1-current-act-to-source-register-crosswalk-2026-12-23.md`. It m
 
 
 **B1 hierarchy correction (23 Dec 2026):** the first automated pass produced false duplicate paths because Roman numerals were treated as letters and two provisions contain nested repeated-letter lists. Those rules are corrected. The current nested register now has 35 components, 52 definition parents, 589 labelled candidates, four excluded cross-reference continuations and zero repeated candidate paths. It remains provisional pending primary-source validation, legal-effect classification and semantic/test links. B1 remains open.
+
+
+**Original Preamble OCR artefact corrected (23 Dec 2026):** removed a stray “S” that was the printed folio number 5, confirmed against the original Gazette page image. No Preamble words were removed. The B1 line locators were regenerated after the one-line correction.
