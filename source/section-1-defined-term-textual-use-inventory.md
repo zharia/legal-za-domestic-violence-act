@@ -154,7 +154,7 @@ Section 8(6), as substituted by Act 14 of 2021 s 14(c), requires a SAPS member r
 
 `Section8SAPSMemberDefinitionLink` now joins the handover event to `SAPSMemberQualification` / `IsDvaSAPSMember`, requiring the same identity on the handover facts and qualification. The gate applies whenever the warrant is handed to the member, even where no simultaneous charge is applicable. It does not force a member qualification where the handover event does not occur. Exact-head CI passed in [run 51328278670](https://github.com/zharia/legal-za-domestic-violence-act).
 
-**Residual uses:** s 9(1), s 3A(1), s 8(4)–(5) and s 4A(6)–(7) now have separate actor links. This s 8(6) link does not close the remaining SAPS-member uses in s 18 and s 18B. Actual SAPS membership and actor identity remain evidence inputs.
+**Residual uses:** s 9(1), s 3A(1), s 8(4)–(5), s 4A(6)–(7) and s 18(4)(a)–(b) now have separate actor links. Section 18(3) and s 18B contain class-level instruction/directive audience uses; they do not identify an individual event actor at the instrument-content layer. Actual SAPS membership and identity remain evidence inputs.
 
 
 ## Minister — sections 5B(9), 9(3)(b)(i) and 19(1) — 23 December 2026
@@ -215,3 +215,12 @@ Regressions cover a qualified same-identity member, unqualified person, identity
 Regressions cover qualified/unqualified arrest actor, identity mismatch and no-arrest boundary; the existing s 3(3) link has qualification/identity projections and mismatch rejection. Exact-head Lean CI passed in [run 51333904162](https://github.com/zharia/legal-za-domestic-violence-act) for code head `5affaca961b210cb5938b74fcd13d00aae0cf507`, including the full 74-target build and executable inventory.
 
 **CI correction history:** run 51333537939 exposed declaration-order errors; the link was moved after `Section3MayArrest` / `Section3MustArrest`. Run 51333624187 exposed a duplicate s 3(3) assistance theorem because `WholeAct.lean` already contained the generic link. The duplicate assistance model/tests were removed; the existing link was retained. Run 51333904162 passed.
+
+
+## SAPS member — section 18(4)(a)–(b) misconduct subject — 23 December 2026
+
+`Section18SAPSMemberMisconductFacts` and `Section18SAPSMemberMisconductDefinitionLink` in `Instruments.lean` connect a member who allegedly failed to comply with the Act or National Instructions to `SAPSMemberQualification` / `IsDvaSAPSMember` and the same identity. The model distinguishes a failure reported to SAPS (requiring immediate Secretariat notification) from an alleged failure (requiring disciplinary proceedings unless the Secretariat directs otherwise in the specific case).
+
+Regressions cover notification, proceedings, the directed-otherwise exception, unqualified member, identity mismatch, missing identity, report-without-allegation rejection and the no-allegation boundary. Exact-head Lean CI passed in [run 51335217245](https://github.com/zharia/legal-za-domestic-violence-act) for code head `5653adaac449d1b940540340f96a3ada92a3dcf3`, including the full 74-target build and executable inventory.
+
+**Class-level dispositions:** s 18(3) makes National Instructions binding on SAPS members as a class; s 18B(2)(d)–(e) requires departmental directives to address assistance/complaint/discipline content for member classes. These are instruction/directive audience descriptions, not individual actor events. Task-specific actor links in ss 3A, 4A, 8 and 9 qualify members when an individual performs the corresponding operational function.
