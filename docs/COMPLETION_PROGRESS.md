@@ -4104,3 +4104,11 @@ Added `third-party-protection-application` for questions about applying for a pr
 
 Added unit coverage for both ordinary question phrasings and the material-interest, written-consent, child and clerk-assistance rules. Added Chromium acceptance for the answer, section 4 navigation and accessibility. Commits: `bd6ff48577dd1757a3ac17a9ddabd25a62f33c04` (route), `f2d7caee189d273a30a8cb4028fc0e1d324ee4c9` (unit tests), `77fb74faf887a74e2ed2d9382887da3b49653443` (browser acceptance). Exact-head CI and deployment are pending.
 
+### Third-party route precedence correction and successful deployment — 23 December 2026
+
+The first exact-head run exposed a genuine routing-priority issue: the generic “apply for a protection order” route matched the words inside a third-party question before the more specific on-behalf route. The specific route was moved ahead of the generic application route. That edit initially left an empty array entry, which the next CI run caught as a missing `matches` property. Removed the empty entry; the final exact-head suite then passed. This sequence is recorded because the failure affected route selection, not merely test wording.
+
+Exact-head Pages workflow [run 51264704356](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51264704356) passed on `cb78b1cc67c5a1de1bf7b890254e3a15679a8632`. All ten deterministic legal-guidance tests passed. Chromium passed all 17 acceptance checks, including the third-party/child application answer, with 11 accessibility states scanned and no reported violations. Production build, asset provenance, cross-runtime parity, retrieval benchmark, reviewer acceptance smoke test, artifact uploads and Pages deployment all succeeded.
+
+The third-party and child application answer is now live at https://zharia.github.io/legal-za-domestic-violence-act/. Workflow evidence: [run 51264704356](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51264704356).
+
