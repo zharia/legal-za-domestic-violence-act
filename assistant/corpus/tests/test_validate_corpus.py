@@ -421,5 +421,33 @@ class CorpusValidationTests(unittest.TestCase):
         self.assertEqual(validate_data(SCHEMA, CORPUS), [])
 
 
+    def test_sections_12_and_13_split_amended_and_retained_subsections(self):
+        cases = [
+            ("DVA-116-1998-s12-1-2-v2023-04-14", "DVA-AA-14-2021-S18", "2023-04-14"),
+            ("DVA-116-1998-s13-1-v2023-04-14", "DVA-AA-14-2021-S19", "2023-04-14"),
+            ("DVA-116-1998-s12-3-v1999-12-15", "DVA-116-1998-S12-3", "1999-12-15"),
+            ("DVA-116-1998-s13-2-v1999-12-15", "DVA-116-1998-S13-2", "1999-12-15"),
+        ]
+        for provision_id, authority_id, effective_from in cases:
+            with self.subTest(provision=provision_id):
+                provision = next(item for item in CORPUS["provisions"] if item["id"] == provision_id)
+                self.assertEqual(provision["temporal_status"]["effective_from"], effective_from)
+                self.assertEqual(provision["legal_operation"]["authority_source_id"], authority_id)
+                event = next(event for event in CORPUS["legal_events"] if event["provision_id"] == provision_id)
+                self.assertEqual(event["effective_on"], effective_from)
+        s12 = next(item for item in CORPUS["provisions"] if item["id"] == "DVA-116-1998-s12-1-2-v2023-04-14")
+        self.assertNotIn("(3)", s12["text"])
+        self.assertIn("has jurisdiction to grant a protection order", s12["text"])
+        s12_retained = next(item for item in CORPUS["provisions"] if item["id"] == "DVA-116-1998-s12-3-v1999-12-15")
+        self.assertIn("enforceable throughout the Republic", s12_retained["text"])
+        s13 = next(item for item in CORPUS["provisions"] if item["id"] == "DVA-116-1998-s13-1-v2023-04-14")
+        self.assertIn("must be effected immediately", s13["text"])
+        self.assertNotIn("[forthwith]", s13["text"])
+        self.assertNotIn("(2)", s13["text"])
+        s13_retained = next(item for item in CORPUS["provisions"] if item["id"] == "DVA-116-1998-s13-2-v1999-12-15")
+        self.assertIn("financial assistance by the State", s13_retained["text"])
+        self.assertEqual(validate_data(SCHEMA, CORPUS), [])
+
+
 if __name__ == "__main__":
     unittest.main()
