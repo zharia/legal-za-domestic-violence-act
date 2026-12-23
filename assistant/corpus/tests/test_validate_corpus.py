@@ -537,7 +537,7 @@ class CorpusValidationTests(unittest.TestCase):
         self.assertNotIn("imminent harm", s8_45["text"])
         self.assertIn("related person.", s8_45["text"])
         s8_6 = next(item for item in CORPUS["provisions"] if item["id"] == "DVA-116-1998-s8-6-v2023-04-14")
-        self.assertRegex(s8_6["text"], r"lay\\s+a charge")
+        self.assertRegex(s8_6["text"], r"lay\s+a charge")
         self.assertNotIn("lay a criminal charge", s8_6["text"])
         act_source = next(item for item in CORPUS["sources"] if item["id"] == "DVA-AA-14-2021-S14")
         self.assertEqual(act_source["source_review_status"], "source_image_checked")
