@@ -1224,6 +1224,70 @@ example : ¬ Section18MinisterConsultationDefinitionLinkedCompliant
     section18TestMinisterConsultationLink]
 
 
+/- Section 18(2): the consultation record must cover every DPP in the
+source-backed required set; no hard-coded number or officeholder list is used. -/
+
+def section18TestCompleteDPPConsultationLink :
+    Section18PolicyDirectiveCompleteConsultationLink :=
+  { ministerLink := section18TestMinisterConsultationLink
+    dppCoverage := {
+      requiredDPPIdentities := [101,102,103]
+      consultedDPPIdentities := [101,102,103]
+      requiredDPPSetComplete := True } }
+
+example : Section18PolicyDirectiveCompleteConsultationLinkedCompliant
+    section18TestCompleteDPPConsultationLink := by
+  simp [Section18PolicyDirectiveCompleteConsultationLinkedCompliant,
+    Section18DPPConsultationCoverageComplete,
+    Section18MinisterConsultationDefinitionLinkedCompliant,
+    Section18PolicyDirectiveDutySatisfied, IsDvaMinister,
+    section18TestCompleteDPPConsultationLink,
+    section18TestMinisterConsultationLink]
+
+def section18TestMissingOneDPPConsultation :
+    Section18PolicyDirectiveCompleteConsultationLink :=
+  { section18TestCompleteDPPConsultationLink with
+    dppCoverage := {
+      requiredDPPIdentities := [101,102,103]
+      consultedDPPIdentities := [101,102]
+      requiredDPPSetComplete := True } }
+
+example : ¬ Section18PolicyDirectiveCompleteConsultationLinkedCompliant
+    section18TestMissingOneDPPConsultation := by
+  simp [Section18PolicyDirectiveCompleteConsultationLinkedCompliant,
+    Section18DPPConsultationCoverageComplete,
+    Section18MinisterConsultationDefinitionLinkedCompliant,
+    Section18PolicyDirectiveDutySatisfied, IsDvaMinister,
+    section18TestMissingOneDPPConsultation,
+    section18TestCompleteDPPConsultationLink,
+    section18TestMinisterConsultationLink]
+
+def section18TestIncompleteDPPUniverse :
+    Section18PolicyDirectiveCompleteConsultationLink :=
+  { section18TestCompleteDPPConsultationLink with
+    dppCoverage := {
+      requiredDPPIdentities := [101,102,103]
+      consultedDPPIdentities := [101,102,103]
+      requiredDPPSetComplete := False } }
+
+example : ¬ Section18PolicyDirectiveCompleteConsultationLinkedCompliant
+    section18TestIncompleteDPPUniverse := by
+  simp [Section18PolicyDirectiveCompleteConsultationLinkedCompliant,
+    Section18DPPConsultationCoverageComplete,
+    Section18MinisterConsultationDefinitionLinkedCompliant,
+    Section18PolicyDirectiveDutySatisfied, IsDvaMinister,
+    section18TestIncompleteDPPUniverse,
+    section18TestCompleteDPPConsultationLink,
+    section18TestMinisterConsultationLink]
+
+example (link : Section18PolicyDirectiveCompleteConsultationLink)
+    (h : Section18PolicyDirectiveCompleteConsultationLinkedCompliant link)
+    (dppIdentity : Person)
+    (hRequired : dppIdentity ∈ link.dppCoverage.requiredDPPIdentities) :
+    dppIdentity ∈ link.dppCoverage.consultedDPPIdentities :=
+  section18_2_requires_every_dpp_in_scope_to_be_consulted
+    link h dppIdentity hRequired
+
 /-- Section 4(1): an application is ex parte and follows the prescribed
 form and manner before a court with jurisdiction. -/
 example (f : Section4ApplicationFacts)
