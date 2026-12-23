@@ -136,3 +136,8 @@ The instrument source record identifies directive 9(1)–(2) and the statutory d
 The section 1 “clerk of the court” qualification is now connected to the clerk's duty under s 6(6)(a) to forward certified copies of the final protection order and original warrant immediately to the police station chosen by the complainant. Section6ClerkForwardingDefinitionLink in DomesticViolence/WholeAct.lean ties the qualified clerk record to the section 6 final-order administration facts and expressly records that the same qualified clerk performs the forwarding. The link is activated only when a final order has issued.
 
 This duty is kept distinct from service of the original order on the respondent and service of the certified copy and warrant on the complainant. The link does not extend to s 6(6)(b)'s integrated-repository capture duties, and does not imply that s 6A has commenced. Positive projection and negative unqualified-clerk regressions are recorded in Verification.lean.
+
+
+## Section 10(3) conditional clerk-use boundary — 23 December 2026
+
+The Whole-Act clerk-definition wrapper now follows the statutory trigger: the section 1 clerk qualification is required only when the court has varied or set aside the order and the section 10(3) notice duty is active. The no-outcome branch remains compliant without fictional clerk appointment or notification evidence. Verification rejects an unqualified clerk on the triggered branch even where both prescribed notices are asserted. This is a targeted actor-use correction; it does not close the Act-wide clerk-use inventory or the broader A5 definition-use reconciliation. Exact-head CI pending.
