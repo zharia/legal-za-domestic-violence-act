@@ -629,3 +629,10 @@ The previous subpoena predicate enforced essentiality to a just decision but omi
 **Intermediate failures retained:** runs 51312250377, 51312438921 and 51312715114 failed at Verification compilation because each workflow ran on an intermediate model-only commit before its corresponding Verification update had landed. The errors were stale field/projection references; the follow-on combined heads passed. These are recorded as genuine intermediate failures and recoveries, not omitted from the CI history.
 
 The A1 status corrections and s 5A/s 5B source-note updates made after head `5efcbe7` trigger a new workflow; verify the new documentation head before claiming it green.
+
+
+## A1 method refinement — proportionate source verification (23 December 2026)
+
+Refined the A1 master-ledger acceptance standard to use provision-level amendment/version mapping, exact collation of amended/inserted units, targeted retained-text checks at partial-amendment boundaries, and image inspection where ambiguity or OCR risk warrants it. A blanket character-by-character redline of every statutory paragraph and fresh image inspection of every Gazette page are expressly not required. Existing section audits and exact-collation records are reused; only genuine coverage gaps or known ambiguities are expanded.
+
+This preserves source accuracy while avoiding duplication of completed work. Remaining A1 tasks are a final current-Act-to-ledger coverage crosswalk, any actual uncovered retained fragment/source ambiguity, consolidated discrepancy and bounded currency disposition, and independent South African legal review.
