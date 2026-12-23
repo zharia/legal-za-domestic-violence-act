@@ -632,3 +632,8 @@ Added corpus and Chromium acceptance coverage for both versions, their commencem
 ### Section 18A/18B regression alignment
 
 The first corpus test run caught a mismatch between the test's expected limitation phrase and the actual corpus wording (`secondary consolidation`); the assertion has been aligned to the recorded limitation. The search benchmark also retained the former comparison-record ID for its `ref-18b` case; updated it to the new version ID. The subsequent exact-head corpus validation passed, including the 18A/18B source and commencement checks.
+
+
+### Correction: sections 18A and 18B collation status
+
+A review of the existing A1 master collation ledger and `source/sections-18a-18b-exact-gazette-collation.md` showed that the bounded provision-specific Gazette text-layer collation had already been completed before the public-site versioning increment. The previous progress entry overstated the gap by saying exact collation was outstanding. The record checks the inserted text against the official Gazette text layer and current transcription, and records the s 18B(2)(e) correction from “South African Police Services” to “South African Police Service”. It relies on existing page-image coverage but does not claim fresh page-image inspection. The corpus source record, provision locators, limitations, README, temporal audit, and browser/corpus assertions have now been corrected to link and describe that existing evidence accurately. The source remains `source_text_checked`, not `source_image_checked`.
