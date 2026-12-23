@@ -204,3 +204,10 @@ The governing product objective is a polished public search-and-answer interface
 ### Acceptance
 
 A milestone is not complete merely because the page builds. The Chromium walkthrough must demonstrate a natural-language question, exact-section search, concept search with pinpoint extracts, full-provision/source navigation, no-result recovery, keyboard use and mobile layout. Verify accessibility and absence of third-party requests on the deterministic path.
+
+
+### Additional grounded answer route — protection-order application
+
+Added a second deterministic natural-language answer route for questions such as **“How do I apply for a protection order?”**. The answer is organised around relationship eligibility, making the application, the interim-order stage and the final-order stage. Each step links to the relevant DVA provisions (ss 1, 2, 4, 5, 6 and 7), and practical next steps point the visitor towards the clerk of a court with jurisdiction.
+
+The route is intentionally narrow and evidence-bounded. It does not decide whether a particular relationship qualifies, predict the court's decision or imply that every applicant will receive an interim order. A unit test verifies route selection, evidence mapping and key process statements; the Chromium acceptance suite now exercises the visible answer and citation-to-provision navigation. This is an engineering route specification, not independent legal approval.
