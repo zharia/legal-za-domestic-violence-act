@@ -1443,3 +1443,6 @@ Created `source/a1-current-act-to-source-register-crosswalk-2026-12-23.md`. It m
 
 
 **A1/A3 official currency refresh (23 Dec 2026):** the current official Government DVA record still lists the same five principal-Act amending Acts. GN R.7372/2026 is classified as a delegated Regulations amendment. The DOJ consolidated Act remains updated to GG 48419 (2023), and Act 15/2023 s 19 remains separately sourced for the 2024 s 17(1)(d) text. The 2025 Justice Ministerial reply identifies s 6A as the unoperationalised section; no later commencement proclamation was located in the targeted refresh. Evidence: `source/primary-act-currency-review-2026-12-23.md`. Bounded currency refresh complete; A1/A3 are not closed.
+
+
+**B1 nested source-unit extraction (23 Dec 2026):** added `source/b1-nested-source-unit-register-2026-12-23.md`. The current comparison transcription yields 35 components, 52 s 1 defined-term parents and 590 labelled candidates, excluding three compound cross-reference continuations. Provisional parent paths are supplied; ten repeated paths and the 589-to-590 delta are flagged for manual reconciliation. Preamble recital clauses and Schedule table rows remain to be added. This is structural progress only; B1/B2 remain open.
