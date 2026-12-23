@@ -12202,3 +12202,26 @@ example : Section18SAPSMemberMisconductDefinitionLinked
     Section18SAPSMemberMisconductCompliant]
 
 end DomesticViolenceAct
+
+
+namespace DomesticViolenceAct
+
+/-- A failure reported to SAPS must be an alleged member failure and must
+trigger immediate Secretariat notification under s 18(4)(a). -/
+example : ¬ Section18SAPSMemberMisconductCompliant
+    { section18TestSAPSMemberMisconductLink.facts with
+      memberAllegedlyFailedToComplyWithActOrNationalInstructions := False } := by
+  simp [Section18SAPSMemberMisconductCompliant,
+    section18TestSAPSMemberMisconductLink]
+
+/-- A reported or alleged member failure cannot be detached from the
+identity/qualification record. -/
+example : ¬ Section18SAPSMemberMisconductDefinitionLinked
+    { section18TestSAPSMemberMisconductLink with
+      facts := { section18TestSAPSMemberMisconductLink.facts with
+        memberIdentity := none } } := by
+  simp [Section18SAPSMemberMisconductDefinitionLinked,
+    Section18SAPSMemberMisconductCompliant, IsDvaSAPSMember,
+    section18TestSAPSMemberMisconductLink]
+
+end DomesticViolenceAct
