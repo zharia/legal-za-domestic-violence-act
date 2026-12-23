@@ -83,3 +83,7 @@ The separate commencement dates are grounded in Act 14/2021 section 28(1)–(2),
 - No Lean source, ontology, executable code or tests were changed.
 
 This closes only the bounded source-text collation of sections 19 and 19A. A1 remains **OPEN**.
+
+## 7. Subsequent A5 Minister-definition consumer link — section 19(1)
+
+The bounded A1 source collation above remains unchanged. A separate A5 actor link connects an actual s 19(1) regulation-making event to the section 1 Minister qualification, same-person identity and the portfolio responsible on the regulation date. The predicate is conditional on a regulation actually being made and does not compel exercise of the discretionary power. The separate s 19(2) submission and finance-consultation requirements are not collapsed into this link. See `Section19MinisterRegulationDefinitionLink` and `Section19MinisterialRegulationMakerFacts` in `DomesticViolence/Instruments.lean`. Explicit positive and negative regressions passed in [run 51329373385](https://github.com/zharia/legal-za-domestic-violence-act).
