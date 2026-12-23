@@ -6325,6 +6325,7 @@ example (scheme : Section13FinancialAssistanceScheme)
     (facts : Section13ServiceFeeAssistanceFacts)
     (hScheme : Section13FinancialAssistanceProvisionRequired scheme)
     (hService : facts.serviceUnderAct)
+    (hFeeCharged : facts.serviceFeeCharged)
     (hNoMeans : facts.beneficiaryLacksMeans)
     (hState : Section13StateFeeBearingRequired facts) :
     Section13FeeAssistanceOperationallyCompliant scheme facts := by
@@ -6346,13 +6347,21 @@ example (facts : Section13ServiceFeeAssistanceFacts)
   intro h
   exact False.elim (hNoService h.1)
 
+/-- Section 13(2) assistance is not triggered by a service for which
+no fee is charged, even if the beneficiary lacks means. -/
+example (facts : Section13ServiceFeeAssistanceFacts)
+    (hNoFee : ¬ facts.serviceFeeCharged) :
+    Section13StateFeeBearingRequired facts := by
+  intro h
+  exact False.elim (hNoFee h.2.1)
+
 /-- The State-bearing rule is not triggered merely by an Act service where
 the beneficiary does not lack means. -/
 example (facts : Section13ServiceFeeAssistanceFacts)
     (hHasMeans : ¬ facts.beneficiaryLacksMeans) :
     Section13StateFeeBearingRequired facts := by
   intro h
-  exact False.elim (hHasMeans h.2)
+  exact False.elim (hHasMeans h.2.2)
 
 /-- The respondent branch is independently represented, not inferred from
 the complainant branch. -/
