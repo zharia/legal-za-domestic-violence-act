@@ -4189,3 +4189,20 @@ Code head `86753974b412d0dbde7e3027f8e3cfc9396b421d` passed exact-head CI [51269
 **Stop-word search correction — exact-head validation and deployment complete — 23 December 2026:** the corrected Pages workflow [51269211596](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51269211596) completed successfully on code commit `830063ac13d13a5fdf8301114faf3faaa22a2b83`. Both the validation/build job and GitHub Pages deployment job passed. Chromium reported **19 passing public-site acceptance checks** and **12 accessibility states**; these included desktop readiness, section-reference search, definition and clause extraction, the respondent-notice route, the protection-order breach route, stop-word filtering and highlighting, stop-word-only recovery, offline deterministic search, optional local-SLM failure recovery, historical-date filtering, and mobile keyboard navigation. Reviewer-workbench browser acceptance also passed. The labelled retrieval benchmark reported recall@1 1.0, MRR 1.0 and zero false positives across its 10 cases. The production artifact and published asset provenance checks passed, and the Pages artifact was deployed.
 
 The stop-word correction is now live at https://zharia.github.io/legal-za-domestic-violence-act/. The deployment is from code commit `830063ac13d13a5fdf8301114faf3faaa22a2b83`; the subsequent documentation-only commit records this completed validation. This closes the stop-word filtering increment. It does not close the repository's broader independent legal-review or corpus-currentness gates.
+
+
+## Search-result clarity and query-centred fallback — 23 December 2026
+
+The pinpoint-results path has been tightened without expanding the curated answer-route set.
+
+- Removed the raw BM25 retrieval score from public result cards. Cards now say where a match was found (provision heading, section path or provision text) and explain that ranking is by text similarity, not legal relevance.
+- Replaced the old “first 420 characters” fallback with a query-centred excerpt around the first body-text match. The excerpt respects word boundaries and marks omitted text. If the search hit is only in the heading/path, the card honestly labels the body text as the “Provision opening”.
+- Added three Node regressions for late-body matching, heading-only fallback and excerpt-window validation.
+- Added Chromium assertions for plain-language match explanation and the absence of raw retrieval scores.
+- Added a source-tree adapter for the canonical search-term normaliser so the new module tests run directly under Node; the Pages builder still packages the canonical browser implementation.
+
+Code commits: `3339e9b079f494d76a556086ed97bd2da58b3957` (result rendering), `78057a5e4240be231921ddc77b1facba5a8477ac` (fallback selection), `ee31cb30ff5c3ea73ad7c8475aa06f16437d5f72` (Unicode token boundary), `a4e89f2e6665569f60330a02823b248a9de70321` (unit regressions), `376489f908f35bc051924a2089abf76a4a87dc29` (browser assertions), and `3cab6448e5321dfdcfd24fda64db12761f448609` (test adapter).
+
+The first integrated run [51270122898](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51270122898) caught a source-tree import gap: the Pages builder copied `search-terms.mjs` into the built site, but direct Node tests had no module at the source path. Added the test-only adapter; no production asset-path change was required. Corrected exact-head Pages run [51270358148](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51270358148) passed all validation/build steps, all 19 Chromium checks, 12 accessibility states, and GitHub Pages deployment. Timings: desktop ready 703.49 ms; exact search 99.41 ms. Fourteen cross-runtime parity requests passed; the 10-case retrieval benchmark reported recall@1 1.0, MRR 1.0 and zero false positives.
+
+**Status:** this search-result clarity increment is deployed at https://zharia.github.io/legal-za-domestic-violence-act/. It improves excerpt usefulness and explains ranking; it does not establish legal relevance or legal correctness. No additional answer routes or FAQ corpus were added.
