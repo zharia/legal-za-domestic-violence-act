@@ -692,3 +692,8 @@ The section 17 temporal model now separates the Act 14 of 2021 s 22 whole-sectio
 ## Section 10 subsection-level version split — 23 December 2026
 
 Section 10 is now represented by two version units: subsections (1) and (2), substituted by Act 14 of 2021 section 16 and commenced 14 April 2023 under Proclamation R.117; and subsection (3), retained from the original Act, text-checked against GG 19537 printed folio 16 and effective from 15 December 1999 under Proclamation 97. The separate retained record preserves the clerk's notice duty without assigning the 2023 substitution date to it. Added primary source records, commencement event, corpus tests, browser acceptance and exact-reference benchmark cases. The corpus now has 39 units; sixteen have known effective-from dates and 23 remain unknown/not-applicable (one descriptive unit, s 6A, and 21 other substantive/structural units).
+
+
+### Section 10 commencement-event correction
+
+The first section 10 corpus run correctly rejected the new 10(1)–(2) version because its known 14 April 2023 effective-from date lacked its own commencement event. The retained 10(3) event was already present. Added the missing separate event linking Act 14 of 2021 s 16 as the enacted source and Proclamation R.117 as the commencement authority. This keeps the two temporal lineages distinct and satisfies the validator's one-event-per-known-start invariant.
