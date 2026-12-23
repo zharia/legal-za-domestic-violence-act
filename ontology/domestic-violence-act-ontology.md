@@ -1015,3 +1015,6 @@ The model distinguishes the mandatory s 6(2A)(a) extension route from the discre
 
 
 - **Section 13(1)(b) shared-residence service:** `Section13SharedResidenceDefinitionLink` binds the qualifying s 1 residence and same complainant/respondent pair to the two separate hand-service branches. Positive, wrong-party and no-shared-residence regressions passed exact-head CI [51415179515](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51415179515). Detailed source note: `source/section-13-shared-residence-service-definition-link-2026-12-23.md`.
+
+
+- **Section 13(1)(a) recipient identity:** `Section13ServiceRecipientIdentityLink` binds the document's affected person to the same identity recorded as served. Mismatch and missing-identity regressions passed exact-head CI [51416087730](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51416087730). This is identity consistency, not proof of physical service.
