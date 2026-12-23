@@ -7944,10 +7944,12 @@ example (f : Section12VersionedJurisdictionFacts)
     (hDate : f.date = ⟨2023,4,14⟩)
     (connection : Section12TerritorialConnection)
     (hMember : connection ∈ f.territorialConnections)
+    (hStudy : connection.basis = .study)
     (hArea : connection.area = f.courtArea) :
-    Section12VersionedHasTerritorialJurisdiction f :=
+    Section12VersionedHasTerritorialJurisdiction f ∧
+      connection.basis = .study :=
   section12_amended_version_admits_study_connection
-    f hDate connection hMember hArea
+    f hDate connection hMember hStudy hArea
 
 /-- Original s 12(2) expressly removed a minimum-period requirement only
 for the complainant's subsection (1)(a) connections. -/
