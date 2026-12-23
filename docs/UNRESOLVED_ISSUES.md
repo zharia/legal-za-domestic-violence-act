@@ -338,3 +338,16 @@ Boundary: this resolves the s 4(4) capacity link only, not the full application 
 **Implemented:** `FunctionarySocialWorkerRouteCoherent` requires the typed registration qualification when the direct social-worker functionary route is asserted. `Section2AFunctionarySocialWorkerDefinitionLink` and `Section4RepresentativeSocialWorkerDefinitionLink` carry the condition through the two consumers. Regressions cover positive/negative route qualification and both consumers. Source: `source/section-1-social-worker-functionary-consumer-link.md`.
 
 **Disposition:** resolved narrowly at model/traceability level. Exact-head CI passed in [run 51371759766](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51371759766) for regression commit `ec2764228e05c3aea83db557c8242898647a89d1`, including the full executable model inventory. The technical-verification subtask is closed. Registration and identity remain evidence inputs; the external Act is not formalised generally. This issue does not close A5 or E2.
+
+
+## U-067 — Educator functionary route must consume the DVA educator qualification — 23 December 2026
+
+**Severity:** Medium  
+**Category:** A5 definition-to-use traceability  
+**Anchors:** DVA s 1(1), definitions of “educator” and “functionary”; ss 2A(2) and 4(3).
+
+**Prior gap:** the DVA educator definition was typed as `EducatorQualification` / `IsDvaEducator`, but `FunctionaryQualification.educator` remained a bare proposition. The aggregate functionary links at ss 2A(2) and 4(3) did not bind the direct educator branch to the defined institution/activity scope.
+
+**Implemented:** `FunctionaryEducatorRouteCoherent` requires the typed educator qualification whenever the educator branch is asserted. `Section2AFunctionaryEducatorDefinitionLink` and `Section4RepresentativeEducatorDefinitionLink` carry that condition through the two consumers. Regressions cover positive/negative route qualification and both consumer projections. Source: `source/section-1-educator-functionary-consumer-link.md`.
+
+**Disposition:** implementation recorded; exact-head CI pending for regression commit `d1fad4796ff381c25c55c4a8ea4fc7699c0166c4`. Do not mark technical verification closed until that exact head passes. The institution and activity facts remain evidence inputs; the external education statutes are not formalised generally. This issue does not close A5 or E2.
