@@ -36,3 +36,8 @@ Extend the site corpus contract and resolver to represent publication-based comm
 ## Evidence boundary
 
 The candidate anchors are drawn from `source/dva-provision-version-interval-register.md`, `source/primary-source-instrument-manifest.md` and `source/transitional-and-savings-effects-register.md`. Those records describe a bounded five-amending-Act source set; they do not certify exhaustive Gazette discovery, complete retained-text reconciliation, independent legal review or currentness of every displayed provision.
+
+
+## Implementation update — section 19A
+
+The site corpus's former comparison-only s 19A record has been replaced by a versioned insertion effective 28 January 2022. It points to a provision-specific Act 14/2021 s 26 source record, keeps the 2024 consolidation only as comparison evidence, and links a `publication_commencement` event to Act s 28(2). The source review status is intentionally `source_text_checked`; the underlying bounded collation expressly says the printed page image was not freshly inspected in that tranche. This change closes the corpus's s 19A commencement representation, not its later amendment/currentness history or independent legal review.
