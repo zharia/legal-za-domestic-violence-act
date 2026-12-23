@@ -116,6 +116,26 @@ test("respondent notice route recognises direct interim-order service wording", 
   }
 });
 
+test("respondent notice route requires an identifiable DVA protection-order context", () => {
+  for (const question of [
+    "I received a notice to show cause about a protection order.",
+    "I am the respondent in a domestic violence protection order application and my return date is next week.",
+    "I have been served with papers for a protection order. What must I do?",
+  ]) {
+    const answer = buildLegalGuidance(question, corpus);
+    assert.ok(answer, question);
+    assert.equal(answer.id, "respondent-received-protection-order-notice");
+  }
+  for (const question of [
+    "I received a notice to show cause in an employment matter.",
+    "I was served with a notice to show cause in a civil claim.",
+    "I am the respondent and my return date is next week.",
+    "The respondent in my contract dispute has a return date.",
+  ]) {
+    assert.equal(buildLegalGuidance(question, corpus), null, question);
+  }
+});
+
 test("variation route recognises ordinary-language removal wording", () => {
   const variationCorpus = { provisions: [
     ...corpus.provisions,
