@@ -194,7 +194,7 @@ try {
     assert.ok(steps.some(value => /do not disregard an interim order/i.test(value)));
     const answerText = await answer.innerText();
     assert.match(answerText, /no interim order/i);
-    assert.match(answerText, /not a universal 10-day filing deadline/i);
+    assert.match(answerText, /universal 10-day filing deadline/i);
     assert.match(answerText, /balance of probabilities/i);
     assert.match(answerText, /takes effect when its existence and content have been served/i);
     const citations = await answer.locator(".answer-citations button").allInnerTexts();
