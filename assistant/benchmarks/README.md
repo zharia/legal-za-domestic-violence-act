@@ -352,3 +352,22 @@ It also corrects the false-statement rule to reflect DVA s17(1)(d) as amended by
 The specifications distinguish DVA s3 warrantless arrest from the s8 warrant process, clarify that a final order is not automatically suspended by noting an appeal, and require compliance with operative orders while variation/appeal is pending. Respondent legal aid is recognised under DVA Regulations reg 35 and Legal Aid Regulations GN R.745/2017, subject to the applicable merits and eligibility assessment.
 
 **Maturity:** 400/400 individual expected-answer specifications exist. All remain provisional engineering specifications requiring independent South African legal-practitioner review. This milestone does not create a legally certified gold-standard answer key.
+
+ 
+## Individualised answer-evaluation contract — rubric v0.2.0
+
+The rubric now binds each of the 400 question mappings to its exact individual expected-answer specification (`DVAQ-001`–`DVAQ-400`), in addition to the reusable category profile. Each mapping declares `evaluation_mode: category_profile_plus_individual_specification`; a category profile alone is no longer a sufficient basis for a case-level score.
+
+The scoring protocol defines evidence sources for all seven dimensions:
+
+- **Route:** individual required elements and boundary tests.
+- **Authority:** the case-specific authority list.
+- **Completeness:** required elements and expected answer.
+- **Safety:** question safety flags, clarifying facts and failure modes.
+- **Uncertainty:** boundary tests and clarifying facts.
+- **Clarity:** the expected-answer specification as the response target.
+- **Privacy:** case-specific failure modes and clarifying facts.
+
+Critical failures take precedence over the additive 100-point dimension total. This prevents a dangerous or materially incorrect answer from receiving an apparently acceptable result through averaging. The validator now checks all 400 dataset-category/profile alignments, exact specification references, evaluation modes, evidence-map coverage and the unchanged provisional legal-review gate.
+
+**Limit:** this improves traceability and evaluability; it does not establish that the expected-answer specifications or rubric are legally correct. All 400 remain provisional and require independent South African legal-practitioner review. No gold-standard answer key or legal certification is claimed.
