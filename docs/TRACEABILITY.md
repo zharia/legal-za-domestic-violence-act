@@ -1113,6 +1113,10 @@ This closes the identified modelling gap between the section 1 occupational defi
 The linked predicates preserve the existing provision-specific duty predicates and add the section 1 identity gate. Exact-head CI passed in run 50563683601 for code commit `7a1b76eecc2b69fb80f39c880a3a3f8d2b88d11f`. They do not formalise the Magistrates' Courts Act itself or claim exhaustive reconciliation of every “clerk” occurrence in the Act/instruments.
 
 
+
+
+**Section 10(3) conditional actor-qualification correction — 23 December 2026:** the prior Whole-Act wrapper required a qualified clerk even when no variation or setting-aside order existed. It now requires the s 10(3) outcome-administration duty and activates the section 1 clerk qualification only when `orderVariedOrSetAside` is true. Verification includes (i) a no-outcome case with no clerk qualification and no notifications, which remains compliant, and (ii) an actual outcome with both notices but an unqualified clerk, which is rejected. This corrects the trigger boundary without weakening either mandatory notification. Exact-head CI is pending.
+
 ## Section 1 electronic disclosure → section 5B provider direction — 20 December 2026
 
 | DVA anchor | Source → model | Regression / boundary |
