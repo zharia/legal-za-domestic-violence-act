@@ -79,7 +79,7 @@ The resolver now preserves the source order explicitly declared on each provisio
 
 Sections 18A and 18B are now represented as separate insertions under Act 14 of 2021 section 24, each commencing on 14 April 2023 under Proclamation R.117 of 2023. Their source record is deliberately classified `source_text_checked`, not `source_image_checked`; it links the Act 14 sections 19–28 amendment audit, but does not claim a provision-specific exact Gazette text collation. The provision reader retains the secondary consolidated transcription as the displayed text basis and explicitly exposes that limitation. Each section has its own commencement event. Corpus and browser tests check the insertion authority, commencement authority, text-review status and outstanding exact-collation limitation.
 
-The current count is thirty-five provision-version units with known effective-from dates out of 52; 17 remain unknown/not-applicable (one descriptive unit, s 6A, and 15 other substantive/structural units).
+The current count is thirty-six provision-version units with known effective-from dates out of 52; 16 remain unknown/not-applicable (one descriptive unit, s 6A, and 14 other substantive/structural units).
 
 
 ## Implementation update — section 15 version and provenance
@@ -105,3 +105,8 @@ DVA s 14, legal representation, is now represented as a separate original-enactm
 ## Current corpus state after section 7 version split — 23 December 2026
 
 The current 52-unit corpus has 35 units with known effective-from dates. The section 7 units now included in that count are: 7(1)–(2) (substituted 14 April 2023); 7(3), 7(4) and 7(6) (retained original text from 15 December 1999); 7(4A) (inserted 14 April 2023); 7(5) and 7(7) (substituted 14 April 2023). The other 17 unknown/not-applicable units remain one descriptive enactment/long-title unit, s 6A, and 15 substantive/structural units. These counts describe the experimental site's provision-version records, not a legal conclusion that every listed version remains in force.
+
+
+## Section 6 whole-section substitution version — 23 December 2026
+
+DVA s 6 is now represented by a separate whole-section substitution record under Act 14 of 2021 s 11, effective 14 April 2023 under Proclamation R.117. The section-specific collation inspected the official Gazette page images at printed pages 40 and 42 and records no operative-text discrepancy. The corpus preserves the Gazette's duplicated internal paragraph labels in s 6(3)(b) but excludes the repository's explanatory numbering note from the enacted-text field. Added a provision-specific source record, commencement event, corpus test, browser provision-reader acceptance and exact-reference benchmark case. The 52-unit corpus now has 36 known effective-from dates and 16 unknown/not-applicable units (one descriptive unit, s 6A, and 14 other substantive/structural units).
