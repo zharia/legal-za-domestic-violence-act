@@ -8906,6 +8906,107 @@ example (f : Section18BPublicEducation)
       f.institutionsForComplaintsAgainstPeaceOfficersIdentified :=
   h
 
+/-! ## Integrated section 18B acceptance regressions
+
+The issuer set, consultation record and prescribed content must all refer
+to the same joint directive set and lifecycle record. -/
+
+def section18bTestFullDirectiveComplianceLink :
+    Section18BFullDirectiveComplianceLink :=
+  { issuanceIdentity := section18bTestJointIssuanceIdentityLink
+    consultationIdentity := section18bTestConsultationIdentityLink
+    operationalContent := section18bTestOperationalContent }
+
+example : Section18BFullDirectiveCompliant
+    section18bTestFullDirectiveComplianceLink := by
+  simp [Section18BFullDirectiveCompliant,
+    Section18BJointIssuanceIdentityLinkedCompliant,
+    Section18BConsultationIdentityLinkedCompliant,
+    Section18BInstrumentLifecycleEstablished,
+    Section18BDepartmentIssuedInEvidence,
+    Section18BCabinetConsultationCoverageComplete,
+    Section18BAdditionalOfficeConsultationCoverageComplete,
+    Section18BOperationalContentComplete,
+    Section18BVulnerableServicesComplete, Section18BAdultServicesComplete,
+    Section18BSceneAssistanceComplete, Section18BPublicEducationComplete,
+    Section18BShelterGovernanceComplete, Section18BRiskAssessmentComplete,
+    Section18BDisciplineComplete,
+    section18BJointIssuingDepartments, section18BRequiredCabinetPortfolios,
+    section18BRequiredAdditionalConsultedOffices,
+    section18bTestFullDirectiveComplianceLink,
+    section18bTestJointIssuanceIdentityLink,
+    section18bTestConsultationIdentityLink,
+    section18bTestOperationalContent,
+    section18bTestIssuer,
+    section18bTestCabinetConsultationRecord,
+    section18bTestAdditionalOfficeConsultationRecord]
+
+def section18bTestConsultationForDifferentDirectiveSet :
+    Section18BFullDirectiveComplianceLink :=
+  { section18bTestFullDirectiveComplianceLink with
+    consultationIdentity := {
+      section18bTestConsultationIdentityLink with
+      jointDirectiveSetIdentity := 1801 } }
+
+example : ¬ Section18BFullDirectiveCompliant
+    section18bTestConsultationForDifferentDirectiveSet := by
+  simp [Section18BFullDirectiveCompliant,
+    Section18BJointIssuanceIdentityLinkedCompliant,
+    Section18BConsultationIdentityLinkedCompliant,
+    Section18BInstrumentLifecycleEstablished,
+    Section18BDepartmentIssuedInEvidence,
+    Section18BCabinetConsultationCoverageComplete,
+    Section18BAdditionalOfficeConsultationCoverageComplete,
+    Section18BOperationalContentComplete,
+    Section18BVulnerableServicesComplete, Section18BAdultServicesComplete,
+    Section18BSceneAssistanceComplete, Section18BPublicEducationComplete,
+    Section18BShelterGovernanceComplete, Section18BRiskAssessmentComplete,
+    Section18BDisciplineComplete,
+    section18BJointIssuingDepartments, section18BRequiredCabinetPortfolios,
+    section18BRequiredAdditionalConsultedOffices,
+    section18bTestConsultationForDifferentDirectiveSet,
+    section18bTestFullDirectiveComplianceLink,
+    section18bTestJointIssuanceIdentityLink,
+    section18bTestConsultationIdentityLink,
+    section18bTestOperationalContent,
+    section18bTestIssuer,
+    section18bTestCabinetConsultationRecord,
+    section18bTestAdditionalOfficeConsultationRecord]
+
+def section18bTestIncompleteFullDirectiveContent :
+    Section18BFullDirectiveComplianceLink :=
+  { section18bTestFullDirectiveComplianceLink with
+    operationalContent := {
+      section18bTestOperationalContent with
+      discipline := {
+        section18bTestOperationalContent.discipline with
+        adequateStepsForOtherPersonNonComplianceSpecified := False } } }
+
+example : ¬ Section18BFullDirectiveCompliant
+    section18bTestIncompleteFullDirectiveContent := by
+  simp [Section18BFullDirectiveCompliant,
+    Section18BJointIssuanceIdentityLinkedCompliant,
+    Section18BConsultationIdentityLinkedCompliant,
+    Section18BInstrumentLifecycleEstablished,
+    Section18BDepartmentIssuedInEvidence,
+    Section18BCabinetConsultationCoverageComplete,
+    Section18BAdditionalOfficeConsultationCoverageComplete,
+    Section18BOperationalContentComplete,
+    Section18BVulnerableServicesComplete, Section18BAdultServicesComplete,
+    Section18BSceneAssistanceComplete, Section18BPublicEducationComplete,
+    Section18BShelterGovernanceComplete, Section18BRiskAssessmentComplete,
+    Section18BDisciplineComplete,
+    section18BJointIssuingDepartments, section18BRequiredCabinetPortfolios,
+    section18BRequiredAdditionalConsultedOffices,
+    section18bTestIncompleteFullDirectiveContent,
+    section18bTestFullDirectiveComplianceLink,
+    section18bTestJointIssuanceIdentityLink,
+    section18bTestConsultationIdentityLink,
+    section18bTestOperationalContent,
+    section18bTestIssuer,
+    section18bTestCabinetConsultationRecord,
+    section18bTestAdditionalOfficeConsultationRecord]
+
 end DomesticViolenceAct
 
 
