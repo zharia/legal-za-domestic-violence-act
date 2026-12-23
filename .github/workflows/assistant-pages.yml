@@ -36,7 +36,7 @@ jobs:
         run: python -c "from pathlib import Path; p=Path('assistant/site/build_site.py').read_text(); h=Path('assistant/site/reviewer.html').read_text(); j=Path('assistant/site/reviewer.mjs').read_text(); assert 'reviewer.html' in p and 'data/reviewer' in p and 'REVIEW WORKBENCH' in h and 'crypto.subtle.digest' in j"
       - name: Syntax-check reviewer workbench module
         run: node --check assistant/site/reviewer.mjs
-      - name: Run deterministic answer evaluator tests
+      - name: Syntax-check reviewer browser acceptance test\n        run: node --check assistant/site/tests/reviewer-acceptance.mjs\n      - name: Run deterministic answer evaluator tests
         run: python -m unittest discover -s assistant/benchmarks/tests -v
       - name: Smoke-test candidate answer report generation
         run: |
