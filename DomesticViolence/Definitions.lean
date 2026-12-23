@@ -380,19 +380,11 @@ theorem functionary_health_care_personnel_requires_both_conditions
       ¬ f.otherPersonEmployedByGazettedMinisterialClassOrCategoryOfEntitiesUnder2A1) :
     f.healthCarePersonnelUnderNationalHealthAct ∧
       f.healthCarePersonnelCategoryDesignatedByDGHealthUnder18B := by
-  rcases h with ⟨hp, _⟩ | ⟨hs, _⟩ | ⟨he, _⟩ | ⟨hc, _⟩ | hh | ho | hm1 | hm2
-  · exact False.elim (not_other_routes.1 ⟨hp, by
-      obtain ⟨m, hEvidence, hQualified⟩ := ‹∃ m, f.medicalPractitionerEvidence = some m ∧ IsDvaMedicalPractitioner m›
-      exact ⟨m, hEvidence, hQualified⟩⟩)
-  · exact False.elim (not_other_routes.2.1 ⟨hs, by
-      obtain ⟨sw, hEvidence, hQualified⟩ := ‹∃ sw, f.socialWorkerEvidence = some sw ∧ IsDvaSocialWorker sw›
-      exact ⟨sw, hEvidence, hQualified⟩⟩)
-  · exact False.elim (not_other_routes.2.2.1 ⟨he, by
-      obtain ⟨e, hEvidence, hQualified⟩ := ‹∃ e, f.educatorEvidence = some e ∧ IsDvaEducator e›
-      exact ⟨e, hEvidence, hQualified⟩⟩)
-  · exact False.elim (not_other_routes.2.2.2.1 ⟨hc, by
-      obtain ⟨c, hEvidence, hQualified⟩ := ‹∃ c, f.careGiverEvidence = some c ∧ IsDvaCareGiver c›
-      exact ⟨c, hEvidence, hQualified⟩⟩)
+  rcases h with hmp | hsw | he | hc | hh | ho | hm1 | hm2
+  · exact False.elim (not_other_routes.1 hmp)
+  · exact False.elim (not_other_routes.2.1 hsw)
+  · exact False.elim (not_other_routes.2.2.1 he)
+  · exact False.elim (not_other_routes.2.2.2.1 hc)
   · exact ⟨route, hh.2⟩
   · exact False.elim (not_other_routes.2.2.2.2.1 ⟨ho.1, ho.2⟩)
   · exact False.elim (not_other_routes.2.2.2.2.2.1 hm1)
