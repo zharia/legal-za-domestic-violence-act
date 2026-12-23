@@ -96,13 +96,17 @@ class CorpusValidationTests(unittest.TestCase):
             item for item in corpus["provisions"]
             if item["logical_id"].endswith("s19A")
         )
+        corpus["legal_events"] = [
+            event for event in corpus["legal_events"]
+            if event["provision_id"] != provision["id"]
+        ]
         provision["legal_operation"] = {
             "operation": "insert",
-            "authority_source_id": "DVA-AA-14-2021",
+            "authority_source_id": "DVA-AA-14-2021-S26",
             "effective_from": "2022-01-28",
             "effective_from_status": "known",
         }
-        provision["source_ids"].append("DVA-AA-14-2021")
+        provision["source_ids"] = ["DVA-AA-14-2021-S26"]
         provision["temporal_status"]["effective_from"] = "2022-01-28"
         provision["temporal_status"]["effective_from_status"] = "known"
         corpus["legal_events"].append({
@@ -110,8 +114,8 @@ class CorpusValidationTests(unittest.TestCase):
             "provision_id": provision["id"],
             "event_type": "publication_commencement",
             "effective_on": "2022-01-28",
-            "authority_source_id": "DVA-AA-14-2021",
-            "enacted_source_id": "DVA-AA-14-2021",
+            "authority_source_id": "DVA-AA-14-2021-S26",
+            "enacted_source_id": "DVA-AA-14-2021-S26",
             "description": "Act 14 of 2021 section 28(2) brought section 19A into force on publication.",
         })
         self.assertEqual(validate_data(SCHEMA, corpus), [])
@@ -136,8 +140,8 @@ class CorpusValidationTests(unittest.TestCase):
             "provision_id": provision["id"],
             "event_type": "publication_commencement",
             "effective_on": "2022-01-29",
-            "authority_source_id": "DVA-AA-14-2021",
-            "enacted_source_id": "DVA-AA-14-2021",
+            "authority_source_id": "DVA-AA-14-2021-S26",
+            "enacted_source_id": "DVA-AA-14-2021-S26",
             "description": "Invalid date must be rejected.",
         })
         self.assertTrue(any(
