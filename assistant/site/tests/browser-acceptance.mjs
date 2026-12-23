@@ -267,7 +267,8 @@ try {
     assert.match(await page.locator("#detail-content .temporal-effective-from").innerText(), /2023-04-14.*known/i);
     assert.match(await page.locator("#detail-content .provision-source-locator").innerText(), /Act 14 of 2021 section 20.*printed folio 54/i);
     assert.match(await page.locator("#detail-content .source-review").first().innerText(), /source text checked/i);
-    assert.match(await page.locator("#detail-content").innerText(), /section 15 exact Gazette collation/i);
+    assert.match(await page.locator("#detail-content").innerText(), /bounded Gazette text collation/i);
+    assert.match(await page.locator("#detail-content").innerText(), /source\/section-15-exact-gazette-collation\.md/i);
     assert.match(await page.locator("#detail-content").innerText(), /commencement · 2023-04-14/i);
     assert.match(await page.locator("#detail-content").innerText(), /does not claim fresh page-image inspection/i);
     assert.doesNotMatch(await page.locator("#detail-content").innerText(), /\[S 15 substituted by/);
