@@ -72,6 +72,9 @@ test("variation route recognises ordinary-language removal wording", () => {
   for (const question of [
     "How do I get a protection order removed?",
     "Can a protection order be removed?",
+    "I want to cancel a protection order.",
+    "I need to remove the protection order.",
+    "How do I have a protection order set aside?",
   ]) {
     const answer = buildLegalGuidance(question, variationCorpus);
     assert.ok(answer, question);
@@ -85,6 +88,8 @@ test("protection-order application question recognises ordinary-language paraphr
     "I need a protection order.",
     "How do I get a restraining order?",
     "Can I get a protection order?",
+    "I want a protection order.",
+    "I need to apply for a protection order.",
   ]) {
     const answer = buildLegalGuidance(question, corpus);
     assert.ok(answer, question);
