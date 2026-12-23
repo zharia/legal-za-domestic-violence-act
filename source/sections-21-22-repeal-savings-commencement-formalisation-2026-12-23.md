@@ -1,0 +1,54 @@
+# Sections 21–22 — repeal, savings and commencement formalisation (23 December 2026)
+
+## Source basis
+
+The operative wording used for this bounded model was checked against the Department of Justice consolidated English Act, updated to Government Gazette 48419 of 14 April 2023, and the original Act 116 of 1998, Government Gazette 19537 of 2 December 1998.
+
+- Department of Justice consolidated Act: https://justice.gov.za/legislation/acts/1998-116.pdf
+- Original promulgated Act: https://www.gov.za/sites/default/files/gcis_document/201409/a116-980.pdf
+- South African Government legislation record and amendment history: https://www.gov.za/documents/domestic-violence-act
+
+The consolidation states that the 2021 Amendment Act generally commenced on 14 April 2023, with section 19A commencing on 28 January 2022 and section 6A excepted from the 14 April 2023 commencement proclamation. Section 22's original commencement mechanism must not be confused with the commencement instruments for later amending Acts.
+
+## Section 21 — repeal and savings
+
+### Section 21(1)
+
+The model enumerates the five provisions repealed from the Prevention of Family Violence Act 133 of 1993: sections 1, 2, 3, 6 and 7. The enumeration is typed and machine-checked for cardinality.
+
+### Section 21(2)
+
+The savings rule preserves three distinct kinds of predecessor-Act matter:
+- an application made under the Prevention of Family Violence Act;
+- proceedings instituted under that Act; and
+- an interdict granted under that Act.
+
+For each class, the model requires predecessor-Act origin before applying the statutory deeming consequence under the Domestic Violence Act. It does not invent the procedural history or merits of any saved matter, and it does not purport to formalise the repealed Act's substantive law.
+
+## Section 22 — short title and commencement
+
+The short title is represented as the constant Domestic Violence Act, 1998. The commencement predicate requires (i) a date fixed by the President by proclamation, (ii) publication of that proclamation in the Gazette, and (iii) an identified commencement date. The historical date is deliberately an input rather than hard-coded into the general rule.
+
+## Lean implementation and regressions
+
+- DomesticViolence/TransitionAndCommencement.lean
+  - PreventionFamilyViolenceProvision
+  - section21RepealedProvisions
+  - Section21SavedMatter
+  - Section21SavingsFacts and Section21SavingsRule
+  - Section22CommencementFacts and Section22CommencementAuthorised
+- DomesticViolence/WholeAct.lean imports the new module.
+- DomesticViolence/Verification.lean tests the repeal inventory, three savings classes, predecessor-origin condition, non-origin boundary, complete commencement gateway and absence-of-proclamation boundary.
+
+The regressions prove the encoded implications and exclusions. They do not prove historical facts about any individual saved proceeding, and they do not decide the legality or merits of a specific proclamation.
+
+## Status and remaining dependencies
+
+Sections 21 and 22 now have typed semantic predicates and focused regressions. This closes a previously catalogue-only semantic gap for these two sections, subject to exact-head CI and independent legal review.
+
+This is not whole-Act completion. A1 source reconstruction, A3 commencement/version qualification, B1 paragraph-level disposition and B2 semantics for every remaining operative paragraph remain open. The Preamble, all remaining sections, the complete Schedule, and cross-cutting definition-to-use links still require the whole-Act acceptance criteria in the whole-Act formalisation gap audit.
+
+## Primary-source references
+
+- Department of Justice consolidated DVA 116 of 1998, sections 21–22 and amendment/commencement notes.
+- Government Gazette 19537, 2 December 1998, Act 116 of 1998, sections 21–22.
