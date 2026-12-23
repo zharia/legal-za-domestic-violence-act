@@ -4961,3 +4961,8 @@ Added `Section4AExecutionResidenceDefinitionLink` to compose the existing same-q
 ### Section 13(1)(b) shared-residence hand service — 23 December 2026
 
 The new `Section13SharedResidenceDefinitionLink` binds the two personal-hand-service branches to a qualifying s 1 residence and the same complainant/respondent pair. Regressions cover the positive same-party case, wrong-respondent rejection and the boundary where no shared residence exists. Exact-head Lean CI passed [51415179515](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51415179515). This closes the bounded s 13(1)(b) residence join, not the full service/document workflow or A5.
+
+
+### Section 1 defined-term consumer closure — “residence” — 23 December 2026
+
+Completed the identified consumer links for the “residence” term across s 3A, s 4A (including execution), s 7, s 13(1)(a) and (b), and the s 1 close-relationship route. Each tranche has exact-head CI. The source inventory now records this as a term-level closure for the current comparison snapshot, while retaining A1/B1 source-version and canonical locator work. A5 remains open for the other 51 defined terms and whole-register reconciliation.
