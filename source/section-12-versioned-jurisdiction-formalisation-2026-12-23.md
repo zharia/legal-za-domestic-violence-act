@@ -1,0 +1,50 @@
+# Section 12(1)–(3) — source-versioned territorial jurisdiction
+
+**Date:** 23 December 2026  
+**Primary enactments:**
+- Domestic Violence Act 116 of 1998, GG 19537, 2 December 1998, s 12, printed p. 16 (official PDF: https://www.gov.za/sites/default/files/gcis_document/201409/a116-980.pdf).
+- Domestic Violence Amendment Act 14 of 2021, s 18, GG 45824, 28 January 2022, printed p. 54 (official PDF: https://www.justice.gov.za/legislation/acts/2021-014.pdf).
+- Proclamation R.117, GG 48419, 14 April 2023; s 18 substitution effective 14 April 2023.
+
+## 1. Amendment operation and legal versions
+
+Original s 12(1) gave jurisdiction to a court in the area where (a) the complainant resides, carries on business or is employed; (b) the respondent resides, carries on business or is employed; or (c) the cause of action arose. Original s 12(2) expressly removed any specific minimum-period requirement only in relation to subsection (1)(a). Original s 12(3) made a protection order enforceable throughout the Republic.
+
+Act 14/2021 s 18 substitutes subsections (1) and (2), not subsection (3). The replacement adds study as a connection for both parties and expressly includes permanent or temporary residence for both parties. The substituted s 12(2) extends the no-specific-minimum-period rule to both subsection (1)(a) and (b). The cause-of-action gateway remains. Subsection (3), nationwide enforceability, remains the original rule.
+
+## 2. Lean implementation
+
+DomesticViolence/ProceedingsAndCosts.lean adds:
+- Section12EffectiveDate / Section12DateBefore;
+- Section12VersionedConnectionBasisAllowed;
+- Section12VersionedJurisdictionFacts / Section12VersionedHasTerritorialJurisdiction;
+- Section12NoMinimumPeriodRuleApplies.
+
+Before 14 April 2023, a study-only connection is excluded; from 14 April 2023, study is admitted as a connection. The original no-minimum-period rule applies only to complainant connections; the substituted rule applies to complainant and respondent connections. The cause-of-action gateway is preserved independently. The existing nationwide-enforceability rule under s 12(3) remains distinct from the territorial-jurisdiction test.
+
+The model reuses the existing Section12TerritorialBasis and Section12TerritorialConnection types. It does not invent a minimum duration or a minimum-period test for respondent connections under the original version; it records only which party class receives the statutory no-minimum-period rule in each version.
+
+## 3. Regression coverage
+
+DomesticViolence/Verification.lean now tests:
+- exclusion of study-only connection under the original version;
+- acceptance of study as a connection from 14 April 2023;
+- original no-minimum-period rule for complainant only;
+- no extension of that original rule to respondent connections;
+- substituted no-minimum-period rule for respondent connections from 14 April 2023.
+
+## 4. B1/B2 disposition
+
+B1 candidates:
+- DVA:s-12:L1804:1 — s 12(1);
+- DVA:s-12:L1806:a — s 12(1)(a);
+- DVA:s-12:L1809:b — s 12(1)(b);
+- DVA:s-12:L1812:c — s 12(1)(c);
+- DVA:s-12:L1817:2 — s 12(2);
+- DVA:s-12:L1820:3 — retained s 12(3).
+
+Act 14/2021 s 18, GG 45824, printed p. 54, confirms the substitution of (1) and (2) only. AR-068 remains partial pending full source-unit and semantic review.
+
+## 5. Verification
+
+Exact-head full CI is pending for the temporal model and regressions. Record the successful code SHA and workflow run before treating this increment as verified.
