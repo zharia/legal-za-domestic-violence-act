@@ -215,3 +215,9 @@ When a visitor selects an “as at” date, the site suppresses present-day cura
 ### Search-result source classification
 
 Search result cards display the number and recorded authority classes of linked source records (primary official and/or secondary comparison). The label is explicitly a provenance classification, not proof of legal correctness; the full provision reader retains individual source review statuses and links. Chromium acceptance covers primary-only and mixed-source examples. See the [site progress record](../docs/assistant/SITE_PROGRESS_2026-12-23.md).
+
+## Provision-reader source evidence
+
+The provision reader presents each linked source's **authority classification** separately from its **source review status**. It also exposes the recorded locator, Gazette/publication and review dates, repository evidence reference and source URL where available. Missing classification, review status, locator or URL is stated neutrally; unresolved declared source IDs produce an explicit incomplete-evidence warning. These fields describe recorded provenance and review activity, not legal correctness or independent legal approval.
+
+Chromium acceptance checks the distinction between a primary-official source classification and its image-review status, as well as the exact locator and recorded source URL. This UI improvement does not certify the corpus as current or independently legally reviewed.
