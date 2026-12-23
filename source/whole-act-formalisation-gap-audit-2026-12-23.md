@@ -121,3 +121,8 @@ The Schedule inventory was clarified to five provision-level amendment targets a
 ### B1/B2 provisional join and exact-head verification — 23 December 2026
 
 The B2 crosswalk now joins all 93 ActRule anchors to at least one candidate section/label row in the B1 extraction (93/93 coarse matches). This is a syntactic locator join only; nested paragraph structure, source authority and substantive semantics remain unverified. The B1 ledger's 624 rows remain Unassessed. Schedule negative/boundary regressions were added for CPA actor and subject gates and the Superior Courts Act exception. Exact-head CI run [51393151162](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51393151162) passed for code head `ff2954cd57b791a18e808423f328cefe6d664e51`, including Lean build and executable inventory. This closes the narrow CI acceptance for this increment only; it does not close A1, A3, B1 or B2.
+
+
+### Section 21(2) material condition found and corrected — 23 December 2026
+
+The first B1/B2 source-to-rule pass exposed a substantive omission in the transition model: it captured predecessor-Act origin but not the additional statutory condition that the matter be pending when the DVA commenced. The typed facts now represent `pendingAtCommencementOfDomesticViolenceAct`, and the rule requires both conditions. Negative regressions reject non-pending matters; positive regressions exercise each of the three statutory matter classes. The whole-Act descriptive rule row was aligned. This is a legal-semantics correction and demonstrates why the catalogue crosswalk must not be treated as completion. Final integrated exact-head CI is pending; A1/A3/B1/B2 remain open.
