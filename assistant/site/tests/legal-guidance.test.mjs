@@ -309,6 +309,13 @@ test("protection-order breach question explains the police process and offence",
     buildLegalGuidance("My ex keeps contacting me.", breachCorpus),
     null,
   );
+  for (const question of [
+    "My ex keeps contacting me even though my bail conditions say no contact.",
+    "My ex keeps contacting me despite a no-contact condition in my criminal case.",
+    "What happens if someone breaches a no-contact condition imposed as part of bail?",
+  ]) {
+    assert.equal(buildLegalGuidance(question, breachCorpus), null, question);
+  }
 });
 test("court-jurisdiction question explains the alternative territorial connections", () => {
   const jurisdictionCorpus = { provisions: [
