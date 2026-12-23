@@ -971,6 +971,56 @@ example (f : Section18PolicyDirectiveFacts)
   section18_2_directives_cover_domestic_violence_offences f h
 
 
+/-! ## Section 18(2) — section 1 Minister definition-use regressions -/
+
+def section18TestMinisterConsultationLink :
+    Section18MinisterConsultationDefinitionLink :=
+  { qualification := {
+      cabinetMemberResponsibleForAdministrationOfJustice := True }
+    qualificationIdentity := 42
+    facts := {
+      ndppDeterminesProsecutionPolicy := True
+      ministerConsulted := True
+      ministerConsultationMinisterIdentity := 42
+      directorsOfPublicProsecutionsConsulted := True
+      policyDirectivesIssued := True
+      directivesAddressAnyOffenceArisingFromDomesticViolenceIncident := True } }
+
+/-- A compliant s 18(2) route joins the consultation to the defined Minister. -/
+example : Section18MinisterConsultationDefinitionLinkedCompliant
+    section18TestMinisterConsultationLink := by
+  simp [Section18MinisterConsultationDefinitionLinkedCompliant,
+    Section18PolicyDirectiveDutySatisfied, section18TestMinisterConsultationLink]
+
+example (link : Section18MinisterConsultationDefinitionLink)
+    (h : Section18MinisterConsultationDefinitionLinkedCompliant link) :
+    IsDvaMinister link.qualification :=
+  section18_2_consultation_requires_statutory_minister link h
+
+/-- A consultation attributed to an unqualified office-holder is rejected. -/
+example : ¬ Section18MinisterConsultationDefinitionLinkedCompliant
+    { section18TestMinisterConsultationLink with
+      qualification := {
+        cabinetMemberResponsibleForAdministrationOfJustice := False } } := by
+  simp [Section18MinisterConsultationDefinitionLinkedCompliant,
+    Section18PolicyDirectiveDutySatisfied, section18TestMinisterConsultationLink]
+
+/-- A different identity token cannot be substituted for the consulted Minister. -/
+example : ¬ Section18MinisterConsultationDefinitionLinkedCompliant
+    { section18TestMinisterConsultationLink with
+      qualificationIdentity := 41 } := by
+  simp [Section18MinisterConsultationDefinitionLinkedCompliant,
+    Section18PolicyDirectiveDutySatisfied, section18TestMinisterConsultationLink]
+
+/-- The linked route does not excuse omission of the statutory consultation. -/
+example : ¬ Section18MinisterConsultationDefinitionLinkedCompliant
+    { section18TestMinisterConsultationLink with
+      facts := { section18TestMinisterConsultationLink.facts with
+        ministerConsulted := False } } := by
+  simp [Section18MinisterConsultationDefinitionLinkedCompliant,
+    Section18PolicyDirectiveDutySatisfied, section18TestMinisterConsultationLink]
+
+
 /-- Section 4(1): an application is ex parte and follows the prescribed
 form and manner before a court with jurisdiction. -/
 example (f : Section4ApplicationFacts)

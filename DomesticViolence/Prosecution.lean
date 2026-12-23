@@ -1,4 +1,5 @@
 import DomesticViolence.Model
+import DomesticViolence.Definitions
 
 /-!
 # Section 18 prosecutorial safeguards
@@ -133,6 +134,8 @@ the Part 28 directive instrument. -/
 structure Section18PolicyDirectiveFacts where
   ndppDeterminesProsecutionPolicy : Prop
   ministerConsulted : Prop
+  /-- Identity token of the Minister actually consulted under s 18(2). -/
+  ministerConsultationMinisterIdentity : Nat
   directorsOfPublicProsecutionsConsulted : Prop
   policyDirectivesIssued : Prop
   directivesAddressAnyOffenceArisingFromDomesticViolenceIncident : Prop
@@ -162,6 +165,50 @@ theorem section18_2_directives_cover_domestic_violence_offences
     (h : Section18PolicyDirectiveDutySatisfied f) :
     f.directivesAddressAnyOffenceArisingFromDomesticViolenceIncident :=
   h.2.2.2.2
+
+
+
+/-- Section 18(2): the person consulted by the NDPP as “the Minister” must
+satisfy the section 1 definition. The identity token is carried on the
+consultation facts and joined to the qualification record; it is not inferred
+from the office label. -/
+structure Section18MinisterConsultationDefinitionLink where
+  qualification : MinisterQualification
+  qualificationIdentity : Nat
+  facts : Section18PolicyDirectiveFacts
+
+def Section18MinisterConsultationDefinitionLinkedCompliant
+    (link : Section18MinisterConsultationDefinitionLink) : Prop :=
+  Section18PolicyDirectiveDutySatisfied link.facts ∧
+    (link.facts.ministerConsulted →
+      (link.qualificationIdentity =
+        link.facts.ministerConsultationMinisterIdentity ∧
+        IsDvaMinister link.qualification))
+
+theorem section18_2_consultation_requires_statutory_minister
+    (link : Section18MinisterConsultationDefinitionLink)
+    (h : Section18MinisterConsultationDefinitionLinkedCompliant link) :
+    IsDvaMinister link.qualification := by
+  have hConsulted : link.facts.ministerConsulted :=
+    (section18_2_requires_both_consultation_stages link.facts h.1).1
+  exact (h.2 hConsulted).2
+
+theorem section18_2_consultation_requires_same_minister_identity
+    (link : Section18MinisterConsultationDefinitionLink)
+    (h : Section18MinisterConsultationDefinitionLinkedCompliant link) :
+    link.qualificationIdentity =
+      link.facts.ministerConsultationMinisterIdentity := by
+  have hConsulted : link.facts.ministerConsulted :=
+    (section18_2_requires_both_consultation_stages link.facts h.1).1
+  exact (h.2 hConsulted).1
+
+theorem section18_2_consultation_rejects_identity_mismatch
+    (link : Section18MinisterConsultationDefinitionLink)
+    (h : Section18MinisterConsultationDefinitionLinkedCompliant link)
+    (hMismatch :
+      link.qualificationIdentity ≠
+        link.facts.ministerConsultationMinisterIdentity) : False :=
+  hMismatch (section18_2_consultation_requires_same_minister_identity link h)
 
 
 /-!
