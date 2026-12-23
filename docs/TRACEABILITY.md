@@ -1834,3 +1834,6 @@ New models now cover s 18(3) national instructions/member compliance; s 18(4) mi
 ## B2 declaration-level map — all 93 ActRules
 
 Every `wholeActRules` entry now has a candidate Lean declaration/proof mapping. AR-004 and AR-006 remain partial due to the missing same-report/actor link in the generic reporting-protection model. The exact B1 source-unit join and unit-by-unit legal-effect reconciliation remain open. The new s 18(3)–(5) and s 18A code models passed exact-head CI in runs 51402859086 and 51403008586. See the B2 crosswalk.
+
+
+| s 13(1)(b) | DVA s 1(1) “residence” and s 13(1)(b), substituted by Act 14/2021 s 19 | `Section13SharedResidenceDefinitionLink` / `Section13SharedResidenceDefinitionLinkedCompliant` binds a qualifying `IsDvaResidence` to the same complainant/respondent and the two separate personal-hand-service branches. | Positive same-party case; wrong-respondent rejection; no-shared-residence boundary. Exact-head CI [51415179515](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51415179515). | Bounded definition/consumer join complete; packet schema and service execution remain separate. |
