@@ -4617,6 +4617,6 @@ Files: DomesticViolence/Application.lean; DomesticViolence/Verification.lean; so
 
 Code commits: 38f854a6884b2a51da2ae7fb818891a95da7e2bb (capacity model); 04df62a5ab808621a7ee9e07f18f90ce2d430a25 (regressions).
 
-Verification: exact-head CI pending.
+Exact-head Lean CI passed in [run 51354970097](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51354970097) for code head `04df62a5ab808621a7ee9e07f18f90ce2d430a25`, including pinned Lean 4.19.0, whitespace/proof-hole checks, full 74-target build and executable inventory.
 
 Boundary: this closes the s 4(4) child-definition capacity link only. It does not model the full s 4(4) application process, s 4(3) representative-applicant rules, or the wider A5 52-term reconciliation and incorporated/historical definition versions.
