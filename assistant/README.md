@@ -123,7 +123,7 @@ A minimal static application now lives in `assistant/site/`. It uses the existin
 
 ## Current browser preview coverage
 
-The browser research preview now indexes the complete Act structure represented in `source/domestic-violence-act-116-of-1998.md`: long-title/enactment particulars, preamble, arrangement, ss 1–22 (including inserted sections), and Schedule, as 42 searchable provision-version units. The corpus seed is `assistant/corpus/seed/dva-full-act-comparison.json`; the former three-provision seed remains as historical source-collation evidence, not the site default. 34 units originated as transcriptions from the SAFLII secondary comparison updated 3 April 2024; a growing subset now has provision-specific primary-source version and commencement records. This is complete searchable coverage of the source transcription, not an authoritative or certified consolidation. The A1 master collation remains open. The production-clearance warning is a governance warning and does not disable retrieval. The corpus remains unreviewed and currentness-uncertified; do not rely on it as operative law or legal advice.
+The browser research preview now indexes the complete Act structure represented in `source/domestic-violence-act-116-of-1998.md`: long-title/enactment particulars, preamble, arrangement, ss 1–22 (including inserted sections), and Schedule, as 46 searchable provision-version units. The corpus seed is `assistant/corpus/seed/dva-full-act-comparison.json`; the former three-provision seed remains as historical source-collation evidence, not the site default. 34 units originated as transcriptions from the SAFLII secondary comparison updated 3 April 2024; a growing subset now has provision-specific primary-source version and commencement records. This is complete searchable coverage of the source transcription, not an authoritative or certified consolidation. The A1 master collation remains open. The production-clearance warning is a governance warning and does not disable retrieval. The corpus remains unreviewed and currentness-uncertified; do not rely on it as operative law or legal advice.
 
 
 **Current Pages deployment:** exact-head workflow [51356929851](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51356929851) deployed source revision `effb22a7163464b840d730bbec03a524e74001d0` to GitHub Pages. Corpus validation and all 31 Chromium acceptance checks passed; deployment succeeded. The artifact contains 42 provision-version units, 24 source records and 24 legal events. Section 9 is now a fully source-linked 2023 whole-section substitution, with its amended Gazette page images visually checked; the corrected section 9(1)(a)–(b) wording preserves the distinct related-person category. Section 14 is separately represented as an original-enactment version. The deployment also carries the section 10–13 subsection histories, the section 17 paragraph overlay, and prior source-linked versions for sections 15, 16, 18A and 18B. These are provenance/versioning improvements, not independent legal review or a currentness certification. Public site: https://zharia.github.io/legal-za-domestic-violence-act/ .
@@ -229,7 +229,7 @@ The provision reader presents a provision-specific Gazette/instrument locator se
 
 ## Temporal-boundary visibility
 
-The provision reader displays effective-from and effective-to dates alongside their recorded certainty/status. An unestablished effective-to date is explicitly not treated as proof that a provision remains in force. In the current experimental corpus, 24 of 42 provision-version units have a provision-specific known effective-from date and none has an established effective-to date. This is not a currentness certification.
+The provision reader displays effective-from and effective-to dates alongside their recorded certainty/status. An unestablished effective-to date is explicitly not treated as proof that a provision remains in force. In the current experimental corpus, 29 of 46 provision-version units have a provision-specific known effective-from date and none has an established effective-to date. This is not a currentness certification.
 
 
 ## Public-site temporal metadata guard
@@ -259,7 +259,7 @@ DVA s 4A is represented as an Act 14 of 2021 s 8 insertion effective 14 April 20
 
 ### Current temporal coverage snapshot
 
-Of the 42 searchable provision-version units, twenty-four have provision-specific known effective-from dates (ss 2A, 2B, 3A, 4A, 5A, 5B, 5C, 9, 10(1)–(2), 10(3), 11(1), 11(2), 12(1)–(2), 12(3), 13(1), 13(2), 14, 15, 16, 17, 17(1)(d), 18A, 18B and 19A). Section 6A is represented as enacted but not commenced, with no commencement event. The remaining 16 substantive/structural units and one descriptive enactment/long-title unit still require source-linked version records or finer-grained temporal treatment. See [the public-site temporal-boundary audit](../../docs/assistant/PUBLIC_SITE_TEMPORAL_BOUNDARY_AUDIT_2026-12-23.md).
+Of the 46 searchable provision-version units, twenty-nine have provision-specific known effective-from dates (ss 2A, 2B, 3A, 4A, 5A, 5B, 5C, 8(1), 8(2), 8(3), 8(4)–(5), 8(6), 9, 10(1)–(2), 10(3), 11(1), 11(2), 12(1)–(2), 12(3), 13(1), 13(2), 14, 15, 16, 17, 17(1)(d), 18A, 18B and 19A). Section 6A is represented as enacted but not commenced, with no commencement event. The remaining 15 substantive/structural units and one descriptive enactment/long-title unit still require source-linked version records or finer-grained temporal treatment. See [the public-site temporal-boundary audit](../../docs/assistant/PUBLIC_SITE_TEMPORAL_BOUNDARY_AUDIT_2026-12-23.md).
 
 
 ### Sections 5A–5C source-linked versions
@@ -315,3 +315,8 @@ Section 14 is represented as a separate original-enactment version, effective fr
 ### Section 9 whole-section substitution
 
 Section 9 is now represented as the complete substitution made by Act 14 of 2021 section 15, effective 14 April 2023. The provision record links the official Gazette, the section-specific collation and the visually inspected amended page images. The corrected section 9(1)(a)–(b) wording preserves the distinct “related person” category and the coordinated alternative application route. This does not certify later amendment history or current force.
+
+
+### Section 8 subsection-level version history
+
+Section 8 is now split into five provision-version units: amended subsection (1); retained subsections (2) and (3); amended subsections (4) and (5) as one joint amendment operation; and amended subsection (6). This preserves the original 1999 warrant-duration and further-warrant rules separately from the 2023 amendments. The source audit records visual inspection of the amended Gazette pages and the corrections to subsection 4(c) and subsection 6. The enacted wording is “lay a charge”, not “lay a criminal charge”.
