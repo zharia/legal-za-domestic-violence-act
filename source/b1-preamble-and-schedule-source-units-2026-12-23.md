@@ -1,0 +1,68 @@
+# B1 Preamble and Schedule source-unit register — 23 December 2026
+
+**Source:** `source/domestic-violence-act-116-of-1998.md`, lines 34–57 and 2151–2229.  
+**A1 authority:** original Act 116/1998, GG 19537 (Preamble/long title); Act 14/2021 s 27, GG 45824 (Schedule insertion).  
+**Status:** explicit unnumbered source units identified and assigned candidate legal-effect classes. Gazette/version validation remains subject to the A1 crosswalk; this supplement closes a structural omission in the parenthesised-label parser only.
+
+## 1. Long title, Preamble and enacting formula
+
+| Source-unit ID | Locator | Source line(s) | Enacted content unit | Candidate legal-effect class | Lean anchor / disposition |
+|---|---|---:|---|---|---|
+| DVA:long-title:L34 | Long title | 34–35 | Purpose descriptor: issuing protection orders regarding domestic violence and connected matters. | Interpretive scope descriptor; not a standalone operative rule. | No separate predicate; retained as Act identity/context. |
+| DVA:preamble:recognition:01:L39 | Preamble — Recognition 1 | 39–43 | Domestic violence is a serious social evil. | Interpretive recognition. | `PreambleRecognition.domesticViolenceIsSeriousSocialEvil` |
+| DVA:preamble:recognition:02:L39 | Preamble — Recognition 2 | 39–43 | High incidence of domestic violence within South African society. | Interpretive recognition. | `PreambleRecognition.highIncidenceInSouthAfricanSociety` |
+| DVA:preamble:recognition:03:L39 | Preamble — Recognition 3 | 39–43 | Victims are among the most vulnerable members of society. | Interpretive recognition. | `PreambleRecognition.victimsAmongMostVulnerable` |
+| DVA:preamble:recognition:04:L39 | Preamble — Recognition 4 | 39–43 | Domestic violence takes many forms. | Interpretive recognition. | `PreambleRecognition.domesticViolenceTakesManyForms` |
+| DVA:preamble:recognition:05:L39 | Preamble — Recognition 5 | 39–43 | Acts may be committed across a wide range of domestic relationships. | Interpretive recognition. | `PreambleRecognition.actsOccurAcrossWideRangeOfDomesticRelationships` |
+| DVA:preamble:recognition:06:L39 | Preamble — Recognition 6 | 39–43 | Remedies previously available to victims proved ineffective. | Interpretive recognition. | `PreambleRecognition.existingRemediesProvedIneffective` |
+| DVA:preamble:constitutional:01:L44 | Preamble — Constitutional regard 1 | 44–45 | Right to equality. | Constitutional interpretive regard. | `PreambleConstitutionalRegard.equality` |
+| DVA:preamble:constitutional:02:L44 | Preamble — Constitutional regard 2 | 44–45 | Right to freedom and security of the person. | Constitutional interpretive regard. | `PreambleConstitutionalRegard.freedomAndSecurityOfPerson` |
+| DVA:preamble:international:01:L45 | Preamble — International regard 1 | 45–48 | State commitments and obligations towards ending violence against women. | International interpretive regard. | `PreambleInternationalRegard.endingViolenceAgainstWomen` |
+| DVA:preamble:international:02:L45 | Preamble — International regard 2 | 45–48 | State commitments and obligations towards ending violence against children. | International interpretive regard. | `PreambleInternationalRegard.endingViolenceAgainstChildren` |
+| DVA:preamble:international:03:L46 | Preamble — International regard 3 | 46–48 | UN Convention on the Elimination of All Forms of Discrimination Against Women. | Treaty commitment named in Preamble. | `PreambleInternationalRegard.cedawCommitment` |
+| DVA:preamble:international:04:L46 | Preamble — International regard 4 | 46–48 | UN Convention on the Rights of the Child. | Treaty commitment named in Preamble. | `PreambleInternationalRegard.conventionOnRightsOfChildCommitment` |
+| DVA:preamble:purpose:01:L52 | Preamble — Purpose 1 | 52–55 | Afford victims maximum protection from domestic abuse that law can provide. | Statutory purpose; interpretive context, not a free-standing remedy. | `PreamblePurpose.maximumProtectionFromDomesticAbuse` |
+| DVA:preamble:purpose:02:L52 | Preamble — Purpose 2 | 52–55 | Introduce measures ensuring relevant organs of State give full effect to the Act. | State-implementation purpose. | `PreamblePurpose.measuresForOrgansOfStateToGiveFullEffect` |
+| DVA:preamble:purpose:03:L52 | Preamble — Purpose 3 | 52–55 | Convey State commitment to elimination of domestic violence. | Statutory purpose. | `PreamblePurpose.stateCommitmentToEliminationOfDomesticViolence` |
+| DVA:enacting-formula:L57 | Enacting formula | 57 | Parliament enacts the Act. | Formal enactment formula; not an independent duty or offence. | No separate predicate. |
+
+**Inventory reconciliation:** the existing `DomesticViolence/Preamble.lean` contains 6 recognitions, 2 constitutional regards, 4 international regards and 3 purposes, with cardinality proofs and a distinctness proof for the three purposes. The source-unit count now aligns with those typed inventories. The Preamble is not converted into independent arrest powers, offences, deadlines or remedies.
+
+## 2. Arrangement of Sections — informational index
+
+| Source-unit ID | Locator | Source line(s) | Disposition |
+|---|---|---:|---|
+| DVA:arrangement-of-sections:L59 | Arrangement of Sections | 59–96 | Inserted by Act 14/2021 s 1 from 14 April 2023. It is a navigation/arrangement index. Its titles help identify the current 35 components but do not independently create the duties, powers, offences or remedies described by those headings. |
+
+The arrangement list is kept separate from the operative source-unit count. It is checked against the 35-component inventory, not modelled as 35 additional legal rules.
+
+## 3. Schedule table — parent enactment groups
+
+| Parent source-unit ID | DVA Schedule row | Source line(s) | Amended enactment | Amendment children |
+|---|---|---:|---|---|
+| DVA:schedule:group:CPA:L2160 | Schedule row 1 | 2160–2170 | Criminal Procedure Act 51 of 1977 | CPA s 40(1)(q) replacement |
+| DVA:schedule:group:FCA:L2171 | Schedule row 2 | 2171–2179 | Firearms Control Act 60 of 2000 | Schedule 2 item 7(e) replacement |
+| DVA:schedule:group:PHA:L2180 | Schedule row 3 | 2180–2209 | Protection from Harassment Act 17 of 2011 | PHA s 1(2) replacement; PHA s 10(5)(a) replacement |
+| DVA:schedule:group:SCA:L2210 | Schedule row 4 | 2210–2229 | Superior Courts Act 10 of 2013 | SCA s 47(1) replacement |
+
+## 4. Schedule operative amendment units
+
+| Source-unit ID | Canonical candidate locator | Source line(s) | Operative amendment | Candidate legal-effect class | Lean anchor |
+|---|---|---:|---|---|---|
+| DVA:schedule:CPA:s40(1)(q):L2160 | Schedule / CPA s 40(1)(q) | 2160–2170 | Replaces CPA s 40(1)(q) with the domestic-violence reasonable-suspicion arrest ground. | External-statute amendment made by DVA s 20; DVA Schedule interface. | `ScheduleCPASection40Facts`, `ScheduleCPASection40Ground` |
+| DVA:schedule:FCA:Sch2:item7(e):L2171 | Schedule / FCA Schedule 2 item 7(e) | 2171–2179 | Replaces the firearms disqualification item to include an order under the DVA or Protection from Harassment Act. | External-statute amendment made by DVA s 20; order-source interface. | `ScheduleFirearmsDisqualificationFacts`, `ScheduleFirearmsDisqualificationGround` |
+| DVA:schedule:PHA:s1(2):L2180 | Schedule / PHA s 1(2) | 2180–2190 | Replaces the PHA provision so that a person who may apply for DVA relief is not prevented from applying under the PHA. | Non-exclusion / alternative-remedy interface. | `ScheduleProtectionFromHarassmentSection1Facts` |
+| DVA:schedule:PHA:s10(5)(a):L2191 | Schedule / PHA s 10(5)(a) | 2191–2209 | Replaces the PHA refusal safeguard, preserving the two distinct outcomes: refusal to issue a protection order and refusal to impose a condition or make an order merely because other legal remedies are available. | Non-refusal safeguard with two distinct protected outcomes. | `ScheduleProtectionFromHarassmentSection10Facts` |
+| DVA:schedule:SCA:s47(1):L2210 | Schedule / SCA s 47(1) | 2210–2229 | Replaces SCA s 47(1), excluding a DVA application from the general prohibition on civil process against a judge and preserving the specified consent requirement for civil subpoenas. | Procedural exception and consent interface. | `ScheduleSuperiorCourtsActSection47Facts`, `ScheduleSuperiorCourtsActProceedingPermitted` |
+
+**Schedule reconciliation:** four parent enactment rows contain five amendment units. The fifth unit is the second distinct Protection from Harassment Act amendment. The Schedule is an operative part of DVA s 20; the external Acts themselves remain outside this project's scope except for these exact DVA-created interfaces.
+
+## 5. Acceptance and remaining work
+
+- The Preamble's 6/2/4/3 inventories now have explicit source-unit locators and matching Lean declaration names.
+- The enacting formula and long title have explicit non-operative dispositions.
+- The Arrangement of Sections is separated from substantive provisions.
+- The Schedule's four parent enactment rows and five operative amendment units have explicit source-unit IDs and candidate Lean anchors.
+- The Schedule source register is cross-linked to `section-20-schedule-formalisation-audit-2026-12-23.md` and the five Schedule regressions in `DomesticViolence/Verification.lean`.
+
+This supplement closes the **structural identification** of the previously unnumbered Preamble and Schedule units. It does not itself establish that every Preamble recital has independent legal effect (it does not), that the Schedule's external statutory interfaces are fully modelled beyond the identified DVA amendment scope, or that the whole Act is complete. The source-unit IDs and candidate locators still require primary-source/legal review.
