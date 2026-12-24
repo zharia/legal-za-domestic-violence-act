@@ -1830,23 +1830,89 @@ def Regulation28IntegratedNoticeCompliant
   Regulation28IdentityLinked j ∧
   Regulation28WarrantIssueLawful j.warrant
 
-/-- Regulation 29: Form 37 notification to the station commander for the
-respondent's relevant area and the National Commissioner within 24 hours. -/
+inductive Regulation29RespondentAreaBasis
+  | residence
+  | study
+  | business
+  | employment
+  deriving DecidableEq, Repr
+
+/-- The Form 37 information fields and its final-order reference. -/
+structure Regulation29Form37Content where
+  identifiesCourtDistrictAndSittingPlace : Prop
+  identifiesApplicationCaseNumber : Prop
+  identifiesComplainant : Prop
+  identifiesRespondent : Prop
+  identifiesStationCommanderAndPoliceStation : Prop
+  identifiesNationalCommissioner : Prop
+  statesFinalOrderWasGranted : Prop
+  statesFinalOrderIssueDateAndCourt : Prop
+  drawsAttentionToSection9_4 : Prop
+  completedAndSignedByClerk : Prop
+
+def Regulation29Form37ContentComplete (f : Regulation29Form37Content) : Prop :=
+  f.identifiesCourtDistrictAndSittingPlace ∧
+  f.identifiesApplicationCaseNumber ∧
+  f.identifiesComplainant ∧
+  f.identifiesRespondent ∧
+  f.identifiesStationCommanderAndPoliceStation ∧
+  f.identifiesNationalCommissioner ∧
+  f.statesFinalOrderWasGranted ∧
+  f.statesFinalOrderIssueDateAndCourt ∧
+  f.drawsAttentionToSection9_4 ∧
+  f.completedAndSignedByClerk
+
+/-- Regulation 32 service as incorporated by Regulation 29(2). The clerk
+must serve each recipient; hand service requires a certified copy, while
+electronic service is an independent permitted mode. The service return
+must satisfy the common Regulation 32 return requirements. -/
+structure Regulation29RecipientService where
+  serviceMode : RegulationServiceMode
+  effectedByClerkOfCourt : Prop
+  certifiedCopyHandedIfInPerson : Prop
+  returnOfService : Regulation32ServiceReturn
+
+def Regulation29RecipientServiceCompliant
+    (s : Regulation29RecipientService) : Prop :=
+  s.effectedByClerkOfCourt ∧
+  (s.serviceMode = .inPerson → s.certifiedCopyHandedIfInPerson) ∧
+  s.returnOfService.serviceOccurred ∧
+  (s.serviceMode = .inPerson → s.returnOfService.serviceWasByHand) ∧
+  (s.serviceMode = .electronic → ¬ s.returnOfService.serviceWasByHand) ∧
+  Regulation32ReturnCompliant s.returnOfService
+
+/-- Regulation 29(1)–(3): notice to the area-relevant station commander and
+the National Commissioner; service on both under Regulation 32; then
+capture of Form 37 and both service returns on ICMS. -/
 structure Regulation29FinalOrderNotification where
+  form37 : Regulation29Form37Content
   form37CorrespondsSubstantially : Prop
-  stationCommanderAreaMatchesRespondentResidenceStudyBusinessOrEmployment : Prop
-  nationalCommissionerNotified : Prop
-  notificationWithin24HoursOfIssue : Prop
-  servedInRegulation32Manner : Prop
-  formAndReturnCapturedOnICMS : Prop
+  respondentAreaBasis : Regulation29RespondentAreaBasis
+  stationServesSelectedRespondentArea : Prop
+  nationalCommissionerIsCorrectRecipient : Prop
+  notificationAsSoonAsReasonablyPossible : Prop
+  protectionOrderIssueTimeHours : Nat
+  notificationTimeHours : Nat
+  stationCommanderService : Regulation29RecipientService
+  nationalCommissionerService : Regulation29RecipientService
+  bothServicesCompletedBeforeCapture : Prop
+  formAndBothReturnsCapturedOnICMS : Prop
+
+def Regulation29Within24Hours (n : Regulation29FinalOrderNotification) : Prop :=
+  n.protectionOrderIssueTimeHours ≤ n.notificationTimeHours ∧
+  n.notificationTimeHours ≤ n.protectionOrderIssueTimeHours + 24
 
 def Regulation29Compliant (n : Regulation29FinalOrderNotification) : Prop :=
+  Regulation29Form37ContentComplete n.form37 ∧
   n.form37CorrespondsSubstantially ∧
-  n.stationCommanderAreaMatchesRespondentResidenceStudyBusinessOrEmployment ∧
-  n.nationalCommissionerNotified ∧
-  n.notificationWithin24HoursOfIssue ∧
-  n.servedInRegulation32Manner ∧
-  n.formAndReturnCapturedOnICMS
+  n.stationServesSelectedRespondentArea ∧
+  n.nationalCommissionerIsCorrectRecipient ∧
+  n.notificationAsSoonAsReasonablyPossible ∧
+  Regulation29Within24Hours n ∧
+  Regulation29RecipientServiceCompliant n.stationCommanderService ∧
+  Regulation29RecipientServiceCompliant n.nationalCommissionerService ∧
+  n.bothServicesCompletedBeforeCapture ∧
+  n.formAndBothReturnsCapturedOnICMS
 
 /-- Regulations 30–31: Form 38 application and Form 39 notice are separate
 documents with different filing/forwarding obligations. -/

@@ -11912,15 +11912,124 @@ example : ¬ Regulation28Compliant regulation28NoICMSCapture := by
 
 
 
-example :
-    Regulation29Compliant
-      { form37CorrespondsSubstantially := True
-        stationCommanderAreaMatchesRespondentResidenceStudyBusinessOrEmployment := True
-        nationalCommissionerNotified := True
-        notificationWithin24HoursOfIssue := True
-        servedInRegulation32Manner := True
-        formAndReturnCapturedOnICMS := True } := by
-  simp [Regulation29Compliant]
+def regulation29ValidForm37 : Regulation29Form37Content :=
+  { identifiesCourtDistrictAndSittingPlace := True
+    identifiesApplicationCaseNumber := True
+    identifiesComplainant := True
+    identifiesRespondent := True
+    identifiesStationCommanderAndPoliceStation := True
+    identifiesNationalCommissioner := True
+    statesFinalOrderWasGranted := True
+    statesFinalOrderIssueDateAndCourt := True
+    drawsAttentionToSection9_4 := True
+    completedAndSignedByClerk := True }
+
+def regulation29ValidServiceReturn : Regulation32ServiceReturn :=
+  { serviceOccurred := True
+    returnOfServiceFiledByHandOrElectronically := True
+    serviceDateAndTimeRecorded := True
+    emailPhysicalAddressOrSocialMediaDestinationRecorded := True
+    serviceWasByHand := True
+    fullNamesAndAgeOfPersonServedRecorded := True
+    personServedWasNotIntendedRecipient := False
+    relationshipToIntendedRecipientRecorded := False
+    nonServiceOccurred := False
+    returnOfNonServiceStatesReason := False
+    returnOfNonServiceStatesAttemptsMade := False
+    returnFiledAsSoonAsPossible := True
+    returnFiledWithin24HoursOfServiceOrAttempt := True }
+
+def regulation29ValidHandService : Regulation29RecipientService :=
+  { serviceMode := .inPerson
+    effectedByClerkOfCourt := True
+    certifiedCopyHandedIfInPerson := True
+    returnOfService := regulation29ValidServiceReturn }
+
+def regulation29ValidElectronicService : Regulation29RecipientService :=
+  { serviceMode := .electronic
+    effectedByClerkOfCourt := True
+    certifiedCopyHandedIfInPerson := False
+    returnOfService := {
+      regulation29ValidServiceReturn with
+      serviceWasByHand := False
+      fullNamesAndAgeOfPersonServedRecorded := False
+    } }
+
+def regulation29ValidNotification : Regulation29FinalOrderNotification :=
+  { form37 := regulation29ValidForm37
+    form37CorrespondsSubstantially := True
+    respondentAreaBasis := .residence
+    stationServesSelectedRespondentArea := True
+    nationalCommissionerIsCorrectRecipient := True
+    notificationAsSoonAsReasonablyPossible := True
+    protectionOrderIssueTimeHours := 100
+    notificationTimeHours := 124
+    stationCommanderService := regulation29ValidHandService
+    nationalCommissionerService := regulation29ValidElectronicService
+    bothServicesCompletedBeforeCapture := True
+    formAndBothReturnsCapturedOnICMS := True }
+
+example : Regulation29Compliant regulation29ValidNotification := by
+  simp [Regulation29Compliant, Regulation29Form37ContentComplete,
+    Regulation29Within24Hours, Regulation29RecipientServiceCompliant,
+    Regulation32ReturnCompliant, regulation29ValidNotification,
+    regulation29ValidForm37, regulation29ValidHandService,
+    regulation29ValidElectronicService, regulation29ValidServiceReturn]
+
+def regulation29LateNotification : Regulation29FinalOrderNotification :=
+  { regulation29ValidNotification with notificationTimeHours := 125 }
+
+example : ¬ Regulation29Within24Hours regulation29LateNotification := by
+  simp [Regulation29Within24Hours, regulation29LateNotification,
+    regulation29ValidNotification]
+
+def regulation29WrongAreaStation : Regulation29FinalOrderNotification :=
+  { regulation29ValidNotification with stationServesSelectedRespondentArea := False }
+
+example : ¬ Regulation29Compliant regulation29WrongAreaStation := by
+  simp [Regulation29Compliant, regulation29WrongAreaStation,
+    regulation29ValidNotification, Regulation29Form37ContentComplete,
+    Regulation29Within24Hours, Regulation29RecipientServiceCompliant,
+    Regulation32ReturnCompliant, regulation29ValidForm37,
+    regulation29ValidHandService, regulation29ValidElectronicService,
+    regulation29ValidServiceReturn]
+
+def regulation29NoNationalCommissionerService : Regulation29FinalOrderNotification :=
+  { regulation29ValidNotification with
+      nationalCommissionerService := {
+        regulation29ValidElectronicService with effectedByClerkOfCourt := False } }
+
+example : ¬ Regulation29Compliant regulation29NoNationalCommissionerService := by
+  simp [Regulation29Compliant, regulation29NoNationalCommissionerService,
+    regulation29ValidNotification, Regulation29Form37ContentComplete,
+    Regulation29Within24Hours, Regulation29RecipientServiceCompliant,
+    Regulation32ReturnCompliant, regulation29ValidForm37,
+    regulation29ValidHandService, regulation29ValidElectronicService,
+    regulation29ValidServiceReturn]
+
+def regulation29ICMSCapturedBeforeService : Regulation29FinalOrderNotification :=
+  { regulation29ValidNotification with bothServicesCompletedBeforeCapture := False }
+
+example : ¬ Regulation29Compliant regulation29ICMSCapturedBeforeService := by
+  simp [Regulation29Compliant, regulation29ICMSCapturedBeforeService,
+    regulation29ValidNotification, Regulation29Form37ContentComplete,
+    Regulation29Within24Hours, Regulation29RecipientServiceCompliant,
+    Regulation32ReturnCompliant, regulation29ValidForm37,
+    regulation29ValidHandService, regulation29ValidElectronicService,
+    regulation29ValidServiceReturn]
+
+def regulation29MissingForm37OrderDate : Regulation29FinalOrderNotification :=
+  { regulation29ValidNotification with
+      form37 := { regulation29ValidForm37 with
+        statesFinalOrderIssueDateAndCourt := False } }
+
+example : ¬ Regulation29Compliant regulation29MissingForm37OrderDate := by
+  simp [Regulation29Compliant, regulation29MissingForm37OrderDate,
+    regulation29ValidNotification, Regulation29Form37ContentComplete,
+    Regulation29Within24Hours, Regulation29RecipientServiceCompliant,
+    Regulation32ReturnCompliant, regulation29ValidForm37,
+    regulation29ValidHandService, regulation29ValidElectronicService,
+    regulation29ValidServiceReturn]
 
 example :
     Regulation30Compliant
