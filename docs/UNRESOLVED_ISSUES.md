@@ -786,3 +786,15 @@ The source audit `source/section-4-6-evidence-lifecycle-source-boundary-audit-20
 - Form 6 application, separate office-use Form 6A and Form 3 adult reporter affidavit without inventing a universal Form 3 = s 4(6) supporting-affidavit mapping.
 
 No provenance code was added from this audit. In particular, the model must not infer authenticity, admissibility, truth, judicial weight or actual repository operation from an identity token or capture duty. U-087 remains OPEN pending staged source-grounded lifecycle modelling, A1/A3 source/commencement verification and regression coverage for wrong-stage substitution, optional affidavits, oral evidence and court discretion.
+
+
+## U-087 — staged evidence lifecycle implementation increment (24 December 2026)
+
+The earlier source-boundary audit is now followed by a bounded implementation in `DomesticViolence/InterimOrders.lean` and `DomesticViolence/FinalOrders.lean`:
+
+- `DvaEvidenceForm` `DvaEvidenceLifecycleStage` explicitly distinguish affidavit/oral evidence and application accompaniment/s 5 initial consideration/s 6 hearing.
+- `Section5AdditionalEvidenceLifecycleLink` binds evidence received under s 5(1) to the same record item and stage, while leaving receipt discretionary.
+- `Section6FurtherEvidenceLifecycleLink` binds court-directed further hearing evidence, when adduced, to the same item in the proceedings record at the s 6 hearing stage.
+- `Verification.lean` contains positive oral/affidavit examples, wrong-stage and wrong-item negatives, and inactive-trigger examples for absent s 5 receipt and absent s 6 direction.
+
+This does not establish source authenticity, admissibility, truth, judicial weight or merits. Exact-head CI for code head `a9ca8d111efc92afadecdb31ce844cbcb3f9e867` has not yet been returned; acceptance is withheld. U-087 remains OPEN.
