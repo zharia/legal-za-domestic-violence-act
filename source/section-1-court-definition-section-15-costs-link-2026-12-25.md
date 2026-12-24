@@ -25,3 +25,8 @@ Added positive qualified-court cases for both subsections; rejection of a non-Ma
 ## Verification
 
 Code head: `4f6b1c5c31a83abd60cb1d693bfda8caed1c2391`. Exact-head CI pending. The source cross-reference anomaly and independent legal interpretation remain open.
+
+
+## Exact-head verification — accepted bounded increment
+
+Code head `4f6b1c5c31a83abd60cb1d693bfda8caed1c2391` passed exact-head full CI [51686104347](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51686104347), including whitespace validation, proof-hole scan, Lake workspace resolution, full Lean build and executable model inventory. This accepts the s 15(1)–(2) court-definition links only. The literal cross-reference discrepancy U-076 remains unresolved.
