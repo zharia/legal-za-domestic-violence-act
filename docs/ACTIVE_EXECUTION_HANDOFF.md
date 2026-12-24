@@ -889,3 +889,17 @@ Completed source-boundary audit `source/section-4-6-evidence-lifecycle-source-bo
 No provenance code was added. Next U-087 implementation should represent lifecycle stage and evidence form without forcing affidavits, preserve oral evidence and court discretion, and bind each record entry to the same item and stage. Authentication, admissibility, judicial weight and merits findings must remain separate. Keep s 6A commencement/operability distinct.
 
 The child identity/age code tranche passed exact-head full CI [51662262757](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51662262757) at code head `3eb4f70392becf8afb8f82eb2e3e4ef55f072835`, including executable model inventory. Current code work is accepted for the bounded s 4(4)/s 5(1A) child links. U-088 remains open for E2 Children’s Act version/s 47 verification and wider consumer review.
+
+
+## U-087 implementation tranche — evidence stage and form (24 December 2026)
+
+**Code changes on main:**
+1. `InterimOrders.lean` adds `DvaEvidenceForm`, `DvaEvidenceLifecycleStage` and `Section5AdditionalEvidenceLifecycleLink`. s 5(1) additional evidence remains discretionary; if received, its form is recorded and the same item is included at the s 5(1) stage.
+2. `FinalOrders.lean` adds `Section6FurtherEvidenceLifecycleLink`. Court-directed further oral/affidavit evidence, when adduced, must be linked to the same item in the proceedings record at the s 6 hearing stage.
+3. `Verification.lean` adds positive oral and affidavit cases, wrong-stage and wrong-item rejection cases, and absent-trigger cases for no s 5 receipt and no s 6 direction.
+
+The model deliberately does not infer authentication, admissibility, truth, judicial weight, prima facie sufficiency or a final finding. The evidence-form type does not identify Form 3 as a universal affidavit. The source audit remains `source/section-4-6-evidence-lifecycle-source-boundary-audit-2026-12-24.md`.
+
+**Verification:** code head `a9ca8d111efc92afadecdb31ce844cbcb3f9e867` has been pushed to main. No workflow run was returned for that exact SHA at the time of this update. The tranche is implemented but NOT CI-accepted; obtain exact-head proof-hole scan, Lake resolution, full Lean build and executable inventory before acceptance.
+
+**Next parallel tasks:** verify the s 6(1A)/s 6(2) source-to-model coverage against all existing hearing paths; continue A5 child/definition consumer reconciliation; and advance A1/A3 source authority/commencement checks without conflating s 6A commencement with the extant capture duties. Continue directly on main; no branches or PRs.
