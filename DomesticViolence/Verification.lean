@@ -14653,6 +14653,24 @@ example : HarassmentQualifies
       repeatedSendingOrDeliveringOccurred := True } := by
   simp [HarassmentQualifies, HarassmentQualifiesUnder, harassmentBaseFacts]
 
+/-- A delivered non-electronic communication is separately typed under
+the repeated-delivery limb. -/
+example : HarassmentQualifies
+    { harassmentBaseFacts with
+      mechanism := .repeatedDeliveryOrPlacement
+      communicationEvidence := some {
+        identity := 4410
+        content := .nonElectronic {
+          content := .text
+          usedToImpartInformationOrIdeas := True
+          isElectronicCommunication := False }
+        event := .repeatedDeliveryOrPlacement }
+      communicationEventIdentity := some 4410 } := by
+  simp [HarassmentQualifies, HarassmentQualifiesUnder,
+    HarassmentCommunicationEvidenceLinked,
+    HarassmentCommunicationEvidence.QualifiesFor, harassmentBaseFacts]
+
+
 /-- Leaving objects where the complainant may find them is a separate
 alternative and does not inherit a repetition requirement. -/
 example : HarassmentQualifies
@@ -14689,6 +14707,24 @@ example : ¬ HarassmentQualifies
     { harassmentBaseFacts with
       mechanism := .unauthorisedCommunicationAccess } := by
   simp [HarassmentQualifies, HarassmentQualifiesUnder, harassmentBaseFacts]
+
+/-- Unauthorised access to an electronic communication is the distinct
+electronic alternative under paragraph (d). -/
+example : HarassmentQualifies
+    { harassmentBaseFacts with
+      mechanism := .unauthorisedCommunicationAccess
+      unauthorisedAccessToComplainantCommunicationOccurred := True
+      communicationEvidence := some {
+        identity := 4411
+        content := .electronic {
+          payload := .text
+          disclosedByMeansOfDvaElectronicCommunicationsService := True }
+        event := .unauthorisedAccess }
+      communicationEventIdentity := some 4411 } := by
+  simp [HarassmentQualifies, HarassmentQualifiesUnder,
+    HarassmentCommunicationEvidenceLinked,
+    HarassmentCommunicationEvidence.QualifiesFor, harassmentBaseFacts]
+
 
 /-- Monitoring/tracking qualifies only when it occurs without consent. -/
 example : HarassmentQualifies
