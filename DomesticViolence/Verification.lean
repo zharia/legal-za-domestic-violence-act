@@ -1844,6 +1844,85 @@ example (f : Section5InterimThresholdFacts)
       f.orderImmediatelyNecessaryToProtectAgainstHarm :=
   section5_interim_order_requires_all_three_findings f h
 
+
+/-! ## Section 1 “court” definition → section 5(1)–(2) judicial consumer -/
+
+def section5QualifiedCourtLink : Section5CourtDefinitionLink :=
+  { applicationCourtIdentity := 501
+    decisionCourtIdentity := 501
+    qualificationIdentity := 501
+    courtQualification := {
+      isMagistratesCourt := True
+      isForDistrict := True
+      contemplatedByMagistratesCourtsAct := True
+      districtIdentity := 50 } }
+
+example :
+    Section5CourtDefinitionLinked section5QualifiedCourtLink := by
+  simp [Section5CourtDefinitionLinked, section5QualifiedCourtLink,
+    IsDvaCourt]
+
+example (facts : Section5ConsiderationFacts)
+    (h : Section5ConsiderationCompliant facts) :
+    Section5CourtDefinitionLinkedConsiderationCompliant
+      section5QualifiedCourtLink facts := by
+  exact ⟨by simp [Section5CourtDefinitionLinked, section5QualifiedCourtLink,
+    IsDvaCourt], h⟩
+
+def section5NonMagistratesCourtLink : Section5CourtDefinitionLink :=
+  { section5QualifiedCourtLink with
+      courtQualification := {
+        section5QualifiedCourtLink.courtQualification with
+        isMagistratesCourt := False } }
+
+example :
+    ¬ Section5CourtDefinitionLinked section5NonMagistratesCourtLink := by
+  simp [Section5CourtDefinitionLinked, section5NonMagistratesCourtLink,
+    section5QualifiedCourtLink, IsDvaCourt]
+
+def section5WrongDecisionCourtLink : Section5CourtDefinitionLink :=
+  { section5QualifiedCourtLink with decisionCourtIdentity := 502 }
+
+example :
+    ¬ Section5CourtDefinitionLinked section5WrongDecisionCourtLink := by
+  simp [Section5CourtDefinitionLinked, section5WrongDecisionCourtLink,
+    section5QualifiedCourtLink, IsDvaCourt]
+
+def section5CourtNotForDistrictLink : Section5CourtDefinitionLink :=
+  { section5QualifiedCourtLink with
+      courtQualification := {
+        section5QualifiedCourtLink.courtQualification with
+        isForDistrict := False } }
+
+example :
+    ¬ Section5CourtDefinitionLinked section5CourtNotForDistrictLink := by
+  simp [Section5CourtDefinitionLinked, section5CourtNotForDistrictLink,
+    section5QualifiedCourtLink, IsDvaCourt]
+
+def section5CourtOutsideMagistratesCourtsActLink : Section5CourtDefinitionLink :=
+  { section5QualifiedCourtLink with
+      courtQualification := {
+        section5QualifiedCourtLink.courtQualification with
+        contemplatedByMagistratesCourtsAct := False } }
+
+example :
+    ¬ Section5CourtDefinitionLinked section5CourtOutsideMagistratesCourtsActLink := by
+  simp [Section5CourtDefinitionLinked, section5CourtOutsideMagistratesCourtsActLink,
+    section5QualifiedCourtLink, IsDvaCourt]
+
+example (facts : Section5InterimThresholdFacts)
+    (h : Section5InterimOrderMustIssue facts) :
+    Section5CourtDefinitionLinkedInterimOrderMustIssue
+      section5QualifiedCourtLink facts := by
+  exact ⟨by simp [Section5CourtDefinitionLinked, section5QualifiedCourtLink, IsDvaCourt], h⟩
+
+example (link : Section5CourtDefinitionLink)
+    (facts : Section5InterimThresholdFacts)
+    (h : Section5CourtDefinitionLinkedInterimOrderMustIssue link facts) :
+    Section5InterimOrderMustIssue facts :=
+  section5_linked_interim_order_preserves_all_three_findings
+    link facts h
+
 /-- Section 5(5): the ordinary return date cannot be less than ten days
 after service. -/
 example (f : Section5ReturnDateFacts)
