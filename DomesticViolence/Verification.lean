@@ -11547,9 +11547,21 @@ example :
 example :
     Regulation18Compliant
       { requestCorrespondsSubstantiallyWithForm20 := True
+        requestMarkedConfidential := True
+        requestIdentifiesApplicationAndDirection := True
+        requestIdentifiesProviderAndCourtContactChannels := True
+        requestStatesAdditionalEvidenceSought := True
+        requestSpecifiesAffidavitFilingDeadline := True
+        requestIdentifiesCourtDirectedClerkAndServiceAddress := True
         requestServedOnProviderByHandOrElectronically := True
         requestAndReturnCapturedOnICMSAndRepository := True
         providerAffidavitCorrespondsSubstantiallyWithForm21 := True
+        providerAffidavitMarkedConfidential := True
+        providerAffidavitIdentifiesApplicationAndDirection := True
+        providerAffidavitIdentifiesClerkAndProviderDeponent := True
+        providerAffidavitRespondsToRequestedEvidence := True
+        providerAffidavitProperlySwornOrAffirmed := True
+        providerAffidavitSubmittedBySpecifiedDeadline := True
         providerAffidavitSubmittedToClerkByHandOrElectronically := True
         clerkCapturesAdditionalEvidenceOnICMS := True
         clerkSubmitsAdditionalEvidenceToCourt := True } := by
@@ -11558,6 +11570,10 @@ example :
 example :
     Regulation19Compliant
       { outcomeCorrespondsSubstantiallyWithForm22 := True
+        requestedRelief := .extension
+        outcomeMarkedSuccessful := True
+        outcomeMarkedUnsuccessful := False
+        reasonsForUnsuccessfulOutcomeRecorded := False
         outcomeServedOnProviderByHandOrElectronically := True
         outcomeAndReturnCapturedOnICMSAndRepository := True } := by
   simp [Regulation19Compliant]
@@ -19392,7 +19408,10 @@ def regulation19To32ValidInPersonJoin : Regulation19To32ServiceJoin :=
 example : Regulation19To32ServiceJoinCompliant regulation19To32ValidInPersonJoin := by
   simp [Regulation19To32ServiceJoinCompliant, Regulation19Compliant,
     Regulation19To32IdentityLinked, regulation19To32ValidInPersonJoin,
-    regulation19ValidProviderOutcome, regulation15ClerkHandAuthority,
+    regulation19ValidProviderOutcome, regulation17ValidExtensionJoin,
+    regulation17ValidProviderApplication, Regulation17FilingJoinCompliant,
+    Regulation17Compliant, Regulation17FilingIdentityLinked,
+    regulation15ClerkHandAuthority,
     Regulation32Compliant, Regulation32AuthorityCompliant,
     Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
     Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
@@ -19423,7 +19442,9 @@ example : Regulation19To32ServiceJoinCompliant regulation19To32ValidElectronicJo
   simp [Regulation19To32ServiceJoinCompliant, Regulation19Compliant,
     Regulation19To32IdentityLinked, regulation19To32ValidElectronicJoin,
     regulation19To32ValidInPersonJoin, regulation19ValidProviderOutcome,
-    regulation15ClerkHandAuthority, Regulation32Compliant,
+    regulation17ValidExtensionJoin, regulation17ValidProviderApplication,
+    Regulation17FilingJoinCompliant, Regulation17Compliant,
+    Regulation17FilingIdentityLinked, regulation15ClerkHandAuthority, Regulation32Compliant,
     Regulation32AuthorityCompliant, Regulation32ReturnCompliant,
     Regulation32ElectronicCompliant, Regulation32NonServiceCompliant,
     Regulation32AmendedDocumentCompliant, IsRegulation32HandServiceActor,
