@@ -12942,17 +12942,27 @@ example (f : ScheduleCPASection40Facts)
   rcases h with ⟨_, _, _, _, _, hOffence⟩
   exact hNoOffence hOffence
 
-/-- FCA Schedule 2 item 7(e): either statutory order basis is represented,
-but an order against the person remains necessary. -/
+/-- FCA Schedule 2 item 7(e): the qualifying order must be against
+the same person whose firearms disqualification is assessed. -/
 example (f : ScheduleFirearmsDisqualificationFacts)
     (h : ScheduleFirearmsDisqualificationGround f) :
-    f.orderIssuedAgainstPerson := h
+    f.orderIssuedAgainstPerson ∧
+      f.orderSubjectIdentity = f.disqualifiedPersonIdentity := h
 
 /-- FCA Schedule 2 item 7(e): no order against the person means this
 Schedule disqualification ground is not established. -/
 example (f : ScheduleFirearmsDisqualificationFacts)
     (hNoOrder : ¬ f.orderIssuedAgainstPerson) :
-    ¬ ScheduleFirearmsDisqualificationGround f := hNoOrder
+    ¬ ScheduleFirearmsDisqualificationGround f := by
+  intro h
+  exact hNoOrder h.1
+
+/-- FCA Schedule 2 item 7(e): an order against another person cannot
+establish the assessed person's disqualification. -/
+example (f : ScheduleFirearmsDisqualificationFacts)
+    (hMismatch : f.orderSubjectIdentity ≠ f.disqualifiedPersonIdentity) :
+    ¬ ScheduleFirearmsDisqualificationGround f :=
+  schedule_firearms_rejects_substituted_order_subject f hMismatch
 
 /-- FCA Schedule 2 item 7(e): the model admits only the two order sources
 named by the DVA Schedule. -/
