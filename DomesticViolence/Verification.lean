@@ -9676,6 +9676,104 @@ example :
     Section5InterimActAttributedToRespondent,
     DomesticViolenceFormEvidence.form]
 
+
+/-- Section 4 accepts an alleged third-party act only when the actor is
+outside the complainant's domestic relationship and the respondent's
+conspiracy/procurement/use and commission/aiding alternatives are joined. -/
+example :
+    Section4ComplainantAllegationLinkedCompliant {
+      complainantLink := {
+        application := {
+          applicantIsComplainant := True
+          exParte := True
+          prescribedForm := True
+          prescribedManner := True
+          courtHasJurisdiction := True }
+        applicantIdentity := 1
+        complainantAssessment := {
+          person := 1
+          personAgeInYears := 30
+          principalComplainant := 1
+          principalRelationship := {
+            complainant := 1
+            respondent := 2
+            basis := .marriage }
+          principalSubjectedOrAllegedlySubjected := True
+          personIsChildInCareOfPrincipal := False }
+        principalRelationshipEvidence := s4MarriageRelationshipLink }
+      allegation := {
+        relationship := {
+          complainant := 1
+          respondent := 2
+          basis := .marriage }
+        allegedAct := {
+          incident := 8
+          actor := 3
+          target := 1
+          form := .controllingBehaviour
+          harmBasis := .actualHarm } }
+      allegationSupportsPrincipalComplainantStatus := True
+      thirdPartyAttribution := some {
+        respondent := 2
+        actor := 3
+        actorIsOrWasInDomesticRelationshipWithComplainant := False
+        conspiredWithRespondent := True
+        procuredByRespondent := False
+        usedByRespondent := False
+        committedOrAllegedlyCommitted := True
+        aidedOrAllegedlyAided := False } } := by
+  simp [Section4ComplainantAllegationLinkedCompliant,
+    Section4ComplainantDefinitionLinkedCompliant, Section4ApplicationPermitted,
+    ComplainantDefinitionAssessment.Qualifies, IsChild,
+    DomesticRelationshipResidenceDefinitionLinked, DomesticRelationshipEstablished,
+    RelationshipBasis.toStatutoryRoute, Section4AllegedActAttributedToRespondent,
+    violenceForms, RespondentAttributed, s4MarriageRelationshipLink]
+
+/-- Section 5 accepts a third-party actor only through the same respondent
+attribution alternatives, and preserves the complainant-target join. -/
+example :
+    Section5InterimDomesticViolenceEvidenceLinkedCompliant {
+      threshold := {
+        primaFacieEvidenceRespondentCommittedOrIsCommittingDomesticViolence := True
+        complainantSuffersOrMaySufferHarmAsResult := True
+        orderImmediatelyNecessaryToProtectAgainstHarm := True }
+      classification := {
+        incident := 8
+        actor := 3
+        target := 1
+        form := .controllingBehaviour
+        harmBasis := .actualHarm }
+      formEvidence := .controllingBehaviour {
+        makesComplainantDependentOnRespondent := True
+        makesComplainantSubservientToRespondent := False
+        mechanisms := [] }
+      complainantIdentity := 1
+      respondentIdentity := 2
+      primaFacieEvidenceOfConstituentForm := True
+      primaFacieEvidenceOfUmbrellaHarmCondition := True
+      thirdPartyAttribution := some {
+        respondent := 2
+        actor := 3
+        actorIsOrWasInDomesticRelationshipWithComplainant := False
+        conspiredWithRespondent := False
+        procuredByRespondent := True
+        usedByRespondent := False
+        committedOrAllegedlyCommitted := False
+        aidedOrAllegedlyAided := True } } := by
+  simp [Section5InterimDomesticViolenceEvidenceLinkedCompliant,
+    Section5InterimActAttributedToRespondent, RespondentAttributed,
+    DomesticViolenceFormEvidence.form]
+
+/-- The section 5 form link does not make the four inclusive controlling
+examples exhaustive: the dependent-effect route can be represented with no
+listed mechanism. -/
+example :
+    ControllingBehaviourQualifies {
+      makesComplainantDependentOnRespondent := True
+      makesComplainantSubservientToRespondent := False
+      mechanisms := [] } := by
+  simp [ControllingBehaviourQualifies]
+
 end DomesticViolenceAct
 
 
