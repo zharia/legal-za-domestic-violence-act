@@ -2143,7 +2143,58 @@ def Regulation29RecipientServiceCompliant
 /-- Regulation 29(1)–(3): notice to the area-relevant station commander and
 the National Commissioner; service on both under Regulation 32; then
 capture of Form 37 and both service returns on ICMS. -/
+structure Regulation29IdentityLink where
+  caseIdentity : Nat
+  caseIdentityInForm37 : Nat
+  complainantIdentity : Nat
+  complainantIdentityInForm37 : Nat
+  respondentIdentity : Nat
+  respondentIdentityInForm37 : Nat
+  respondentIdentityInFinalOrder : Nat
+  finalOrderIdentity : Nat
+  finalOrderIdentityInForm37 : Nat
+  finalOrderIdentityInStationNotification : Nat
+  finalOrderIdentityInCommissionerNotification : Nat
+  stationCommanderIdentity : Nat
+  stationCommanderIdentityInForm37 : Nat
+  stationCommanderIdentityInService : Nat
+  policeStationIdentity : Nat
+  policeStationIdentityInForm37 : Nat
+  respondentAreaIdentity : Nat
+  respondentAreaIdentityUsedForStationSelection : Nat
+  nationalCommissionerIdentity : Nat
+  nationalCommissionerIdentityInForm37 : Nat
+  nationalCommissionerIdentityInService : Nat
+  clerkIdentity : Nat
+  clerkIdentityInForm37 : Nat
+  clerkIdentityInStationService : Nat
+  clerkIdentityInCommissionerService : Nat
+  form37Identity : Nat
+  form37IdentityInStationService : Nat
+  form37IdentityInCommissionerService : Nat
+
+def Regulation29IdentityLinked (i : Regulation29IdentityLink) : Prop :=
+  i.caseIdentity = i.caseIdentityInForm37 ∧
+  i.complainantIdentity = i.complainantIdentityInForm37 ∧
+  i.respondentIdentity = i.respondentIdentityInForm37 ∧
+  i.respondentIdentity = i.respondentIdentityInFinalOrder ∧
+  i.finalOrderIdentity = i.finalOrderIdentityInForm37 ∧
+  i.finalOrderIdentity = i.finalOrderIdentityInStationNotification ∧
+  i.finalOrderIdentity = i.finalOrderIdentityInCommissionerNotification ∧
+  i.stationCommanderIdentity = i.stationCommanderIdentityInForm37 ∧
+  i.stationCommanderIdentity = i.stationCommanderIdentityInService ∧
+  i.policeStationIdentity = i.policeStationIdentityInForm37 ∧
+  i.respondentAreaIdentity = i.respondentAreaIdentityUsedForStationSelection ∧
+  i.nationalCommissionerIdentity = i.nationalCommissionerIdentityInForm37 ∧
+  i.nationalCommissionerIdentity = i.nationalCommissionerIdentityInService ∧
+  i.clerkIdentity = i.clerkIdentityInForm37 ∧
+  i.clerkIdentity = i.clerkIdentityInStationService ∧
+  i.clerkIdentity = i.clerkIdentityInCommissionerService ∧
+  i.form37Identity = i.form37IdentityInStationService ∧
+  i.form37Identity = i.form37IdentityInCommissionerService
+
 structure Regulation29FinalOrderNotification where
+  identity : Regulation29IdentityLink
   form37 : Regulation29Form37Content
   form37CorrespondsSubstantially : Prop
   respondentAreaBasis : Regulation29RespondentAreaBasis
@@ -2162,6 +2213,7 @@ def Regulation29Within24Hours (n : Regulation29FinalOrderNotification) : Prop :=
   n.notificationTimeHours ≤ n.protectionOrderIssueTimeHours + 24
 
 def Regulation29Compliant (n : Regulation29FinalOrderNotification) : Prop :=
+  Regulation29IdentityLinked n.identity ∧
   Regulation29Form37ContentComplete n.form37 ∧
   n.form37CorrespondsSubstantially ∧
   n.stationServesSelectedRespondentArea ∧

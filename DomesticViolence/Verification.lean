@@ -11956,7 +11956,36 @@ def regulation29ValidElectronicService : Regulation29RecipientService :=
     } }
 
 def regulation29ValidNotification : Regulation29FinalOrderNotification :=
-  { form37 := regulation29ValidForm37
+  { identity := {
+      caseIdentity := 290
+      caseIdentityInForm37 := 290
+      complainantIdentity := 291
+      complainantIdentityInForm37 := 291
+      respondentIdentity := 292
+      respondentIdentityInForm37 := 292
+      respondentIdentityInFinalOrder := 292
+      finalOrderIdentity := 293
+      finalOrderIdentityInForm37 := 293
+      finalOrderIdentityInStationNotification := 293
+      finalOrderIdentityInCommissionerNotification := 293
+      stationCommanderIdentity := 294
+      stationCommanderIdentityInForm37 := 294
+      stationCommanderIdentityInService := 294
+      policeStationIdentity := 295
+      policeStationIdentityInForm37 := 295
+      respondentAreaIdentity := 296
+      respondentAreaIdentityUsedForStationSelection := 296
+      nationalCommissionerIdentity := 297
+      nationalCommissionerIdentityInForm37 := 297
+      nationalCommissionerIdentityInService := 297
+      clerkIdentity := 298
+      clerkIdentityInForm37 := 298
+      clerkIdentityInStationService := 298
+      clerkIdentityInCommissionerService := 298
+      form37Identity := 299
+      form37IdentityInStationService := 299
+      form37IdentityInCommissionerService := 299 }
+    form37 := regulation29ValidForm37
     form37CorrespondsSubstantially := True
     respondentAreaBasis := .residence
     stationServesSelectedRespondentArea := True
@@ -11970,11 +11999,12 @@ def regulation29ValidNotification : Regulation29FinalOrderNotification :=
     formAndBothReturnsCapturedOnICMS := True }
 
 example : Regulation29Compliant regulation29ValidNotification := by
-  simp [Regulation29Compliant, Regulation29Form37ContentComplete,
-    Regulation29Within24Hours, Regulation29RecipientServiceCompliant,
-    Regulation32ReturnCompliant, regulation29ValidNotification,
-    regulation29ValidForm37, regulation29ValidHandService,
-    regulation29ValidElectronicService, regulation29ValidServiceReturn]
+  simp [Regulation29Compliant, Regulation29IdentityLinked,
+    Regulation29Form37ContentComplete, Regulation29Within24Hours,
+    Regulation29RecipientServiceCompliant, Regulation32ReturnCompliant,
+    regulation29ValidNotification, regulation29ValidForm37,
+    regulation29ValidHandService, regulation29ValidElectronicService,
+    regulation29ValidServiceReturn]
 
 def regulation29LateNotification : Regulation29FinalOrderNotification :=
   { regulation29ValidNotification with notificationTimeHours := 125 }
@@ -12017,6 +12047,18 @@ example : ¬ Regulation29Compliant regulation29ICMSCapturedBeforeService := by
     Regulation32ReturnCompliant, regulation29ValidForm37,
     regulation29ValidHandService, regulation29ValidElectronicService,
     regulation29ValidServiceReturn]
+
+
+def regulation29SubstitutedRespondent : Regulation29FinalOrderNotification :=
+  { regulation29ValidNotification with
+      identity := {
+        regulation29ValidNotification.identity with
+        respondentIdentityInFinalOrder := 999 } }
+
+example : ¬ Regulation29IdentityLinked
+    regulation29SubstitutedRespondent.identity := by
+  simp [Regulation29IdentityLinked, regulation29SubstitutedRespondent,
+    regulation29ValidNotification]
 
 def regulation29MissingForm37OrderDate : Regulation29FinalOrderNotification :=
   { regulation29ValidNotification with
