@@ -781,3 +781,6 @@ Implemented on `main`:
 Source note: `source/section-1-third-party-actor-outsider-evidence-2026-12-24.md`. U-086 remains open pending exact-head full CI for code head `a121292ab100ba58976346fad91c53b5d07cce02`, including executable model inventory. The linked propositions are formal evidence inputs, not proof of real-world truth.
 
 **Immediate next task:** verify the exact-head run for `a121292ab100ba58976346fad91c53b5d07cce02`. If green, close U-086 only for this bounded definition-level/attribution-level contract. Then continue the remaining section 1 definition-use audit, prioritising definitions whose operative consumers still accept untyped or identity-unbound propositions. Keep A1, A3, wider A5 and independent legal review open. Continue directly on `main`; no branches or PRs.
+
+
+**U-086 verification correction — 24 December 2026:** CI exposed that the appended evidence definitions and verification examples had been placed outside `DomesticViolenceAct`. Both have now been moved inside the namespace. Corrected code head `6e78a2820de497e853e61c113f2641cfe416dcbd` is pending exact-head full CI. The next action remains verification, not further scope expansion.
