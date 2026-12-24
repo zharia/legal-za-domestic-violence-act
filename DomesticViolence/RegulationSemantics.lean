@@ -1101,146 +1101,6 @@ def Regulation15Compliant (d : Regulation15ProviderDirection) : Prop :=
     (d.tariffOrderCorrespondsSubstantiallyWithForm17 ∧
      d.tariffOrderServedOnPersonLiableToPay))
 
-/-- Regulation 15(2) direction service: the clerk serves Form 16 on the
-identified electronic communications service provider; the form and return
-are captured on ICMS. -/
-structure Regulation15DirectionTo32IdentityLink where
-  serviceEventIdentity : Nat
-  directionServiceEventIdentity : Nat
-  serviceReturnEventIdentity : Nat
-  electronicProofServiceEventIdentity : Option Nat
-  caseReferenceInDirection : String
-  caseReferenceInReturn : String
-  caseReferenceInCapture : String
-  directionIdentity : Nat
-  directionIdentityInReturn : Nat
-  directionIdentityInCapture : Nat
-  providerIdentityInDirection : Nat
-  intendedProviderIdentityInReturn : Nat
-  actualPersonServedIdentity : Nat
-
-structure Regulation15DirectionTo32ServiceJoin where
-  direction : Regulation15ProviderDirection
-  serviceMode : RegulationServiceMode
-  authority : Regulation32ServiceAuthority
-  serviceReturn : Regulation32ServiceReturn
-  electronicProof : Regulation32ElectronicProof
-  nonServiceAndAlternative : Regulation32NonServiceAndAlternative
-  amendedDocument : Regulation32AmendedDocument
-  identityLink : Regulation15DirectionTo32IdentityLink
-
-def Regulation15DirectionTo32IdentityLinked
-    (j : Regulation15DirectionTo32ServiceJoin) : Prop :=
-  let l := j.identityLink
-  l.caseReferenceInDirection = l.caseReferenceInReturn ∧
-  l.caseReferenceInDirection = l.caseReferenceInCapture ∧
-  l.directionIdentity = l.directionIdentityInReturn ∧
-  l.directionIdentity = l.directionIdentityInCapture ∧
-  l.providerIdentityInDirection = l.intendedProviderIdentityInReturn ∧
-  (j.serviceReturn.personServedWasNotIntendedRecipient →
-    l.actualPersonServedIdentity ≠ l.providerIdentityInDirection) ∧
-  (¬ j.serviceReturn.personServedWasNotIntendedRecipient →
-    l.actualPersonServedIdentity = l.providerIdentityInDirection) ∧
-  (j.serviceMode = .electronic →
-    ¬ j.serviceReturn.personServedWasNotIntendedRecipient) ∧
-  l.directionServiceEventIdentity = l.serviceEventIdentity ∧
-  l.serviceReturnEventIdentity = l.serviceEventIdentity ∧
-  ((j.electronicProof.electronicTransmissionUsed ∨
-    j.electronicProof.electronicFilingUsed) →
-      l.electronicProofServiceEventIdentity = some l.serviceEventIdentity) ∧
-  (¬ (j.electronicProof.electronicTransmissionUsed ∨
-      j.electronicProof.electronicFilingUsed) →
-        l.electronicProofServiceEventIdentity = none)
-
-def Regulation15DirectionTo32ServiceJoinCompliant
-    (j : Regulation15DirectionTo32ServiceJoin) : Prop :=
-  j.direction.directionCorrespondsSubstantiallyWithForm16 ∧
-  j.direction.directionServedOnProviderByHandOrElectronically ∧
-  j.direction.directionAndReturnCapturedOnICMS ∧
-  Regulation32Compliant j.authority j.serviceReturn j.electronicProof
-    j.nonServiceAndAlternative j.amendedDocument ∧
-  j.authority.actor = .clerkOfCourt ∧
-  j.authority.serviceMode = j.serviceMode ∧
-  j.serviceReturn.serviceOccurred ∧
-  ¬ j.serviceReturn.nonServiceOccurred ∧
-  (j.serviceMode = .inPerson →
-    (j.authority.certifiedCopyHandedToPersonServed ∧
-     j.serviceReturn.serviceWasByHand ∧
-     ¬ j.electronicProof.documentServedElectronically)) ∧
-  (j.serviceMode = .electronic →
-    (¬ j.serviceReturn.serviceWasByHand ∧
-     j.electronicProof.electronicTransmissionUsed ∧
-     j.electronicProof.documentServedElectronically)) ∧
-  Regulation15DirectionTo32IdentityLinked j
-
-/-- Regulation 15(4)(b) is a second service event with a different statutory
-recipient: the person liable to pay the ECSP tariff, not the provider. -/
-structure Regulation15TariffOrderTo32IdentityLink where
-  serviceEventIdentity : Nat
-  tariffOrderServiceEventIdentity : Nat
-  serviceReturnEventIdentity : Nat
-  electronicProofServiceEventIdentity : Option Nat
-  caseReferenceInTariffOrder : String
-  caseReferenceInReturn : String
-  tariffOrderIdentity : Nat
-  tariffOrderIdentityInReturn : Nat
-  liablePersonIdentityInTariffOrder : Nat
-  intendedLiablePersonIdentityInReturn : Nat
-  actualPersonServedIdentity : Nat
-
-structure Regulation15TariffOrderTo32ServiceJoin where
-  direction : Regulation15ProviderDirection
-  serviceMode : RegulationServiceMode
-  authority : Regulation32ServiceAuthority
-  serviceReturn : Regulation32ServiceReturn
-  electronicProof : Regulation32ElectronicProof
-  nonServiceAndAlternative : Regulation32NonServiceAndAlternative
-  amendedDocument : Regulation32AmendedDocument
-  identityLink : Regulation15TariffOrderTo32IdentityLink
-
-def Regulation15TariffOrderTo32IdentityLinked
-    (j : Regulation15TariffOrderTo32ServiceJoin) : Prop :=
-  let l := j.identityLink
-  l.caseReferenceInTariffOrder = l.caseReferenceInReturn ∧
-  l.tariffOrderIdentity = l.tariffOrderIdentityInReturn ∧
-  l.liablePersonIdentityInTariffOrder =
-    l.intendedLiablePersonIdentityInReturn ∧
-  (j.serviceReturn.personServedWasNotIntendedRecipient →
-    l.actualPersonServedIdentity ≠ l.liablePersonIdentityInTariffOrder) ∧
-  (¬ j.serviceReturn.personServedWasNotIntendedRecipient →
-    l.actualPersonServedIdentity = l.liablePersonIdentityInTariffOrder) ∧
-  (j.serviceMode = .electronic →
-    ¬ j.serviceReturn.personServedWasNotIntendedRecipient) ∧
-  l.tariffOrderServiceEventIdentity = l.serviceEventIdentity ∧
-  l.serviceReturnEventIdentity = l.serviceEventIdentity ∧
-  ((j.electronicProof.electronicTransmissionUsed ∨
-    j.electronicProof.electronicFilingUsed) →
-      l.electronicProofServiceEventIdentity = some l.serviceEventIdentity) ∧
-  (¬ (j.electronicProof.electronicTransmissionUsed ∨
-      j.electronicProof.electronicFilingUsed) →
-        l.electronicProofServiceEventIdentity = none)
-
-def Regulation15TariffOrderTo32ServiceJoinCompliant
-    (j : Regulation15TariffOrderTo32ServiceJoin) : Prop :=
-  j.direction.tariffOrderMade ∧
-  j.direction.tariffOrderCorrespondsSubstantiallyWithForm17 ∧
-  j.direction.tariffOrderServedOnPersonLiableToPay ∧
-  Regulation32Compliant j.authority j.serviceReturn j.electronicProof
-    j.nonServiceAndAlternative j.amendedDocument ∧
-  j.authority.actor = .clerkOfCourt ∧
-  j.authority.serviceMode = j.serviceMode ∧
-  j.serviceReturn.serviceOccurred ∧
-  ¬ j.serviceReturn.nonServiceOccurred ∧
-  (j.serviceMode = .inPerson →
-    (j.authority.certifiedCopyHandedToPersonServed ∧
-     j.serviceReturn.serviceWasByHand ∧
-     ¬ j.electronicProof.documentServedElectronically)) ∧
-  (j.serviceMode = .electronic →
-    (¬ j.serviceReturn.serviceWasByHand ∧
-     j.electronicProof.electronicTransmissionUsed ∧
-     j.electronicProof.documentServedElectronically)) ∧
-  Regulation15TariffOrderTo32IdentityLinked j
-
 /-- Regulation 16: provider Form 18 affidavit and clerk submission workflow. -/
 structure Regulation16ProviderAffidavit where
   affidavitCorrespondsSubstantiallyWithForm18 : Prop
@@ -2197,6 +2057,147 @@ theorem regulation14_to_regulation32_requires_clerk_service
     (h : Regulation14To32ServiceJoinCompliant j) :
     j.authority.actor = .clerkOfCourt := by
   exact h.2.1.1
+
+/-- Regulation 15(2) direction service: the clerk serves Form 16 on the
+identified electronic communications service provider; the form and return
+are captured on ICMS. -/
+structure Regulation15DirectionTo32IdentityLink where
+  serviceEventIdentity : Nat
+  directionServiceEventIdentity : Nat
+  serviceReturnEventIdentity : Nat
+  electronicProofServiceEventIdentity : Option Nat
+  caseReferenceInDirection : String
+  caseReferenceInReturn : String
+  caseReferenceInCapture : String
+  directionIdentity : Nat
+  directionIdentityInReturn : Nat
+  directionIdentityInCapture : Nat
+  providerIdentityInDirection : Nat
+  intendedProviderIdentityInReturn : Nat
+  actualPersonServedIdentity : Nat
+
+structure Regulation15DirectionTo32ServiceJoin where
+  direction : Regulation15ProviderDirection
+  serviceMode : RegulationServiceMode
+  authority : Regulation32ServiceAuthority
+  serviceReturn : Regulation32ServiceReturn
+  electronicProof : Regulation32ElectronicProof
+  nonServiceAndAlternative : Regulation32NonServiceAndAlternative
+  amendedDocument : Regulation32AmendedDocument
+  identityLink : Regulation15DirectionTo32IdentityLink
+
+def Regulation15DirectionTo32IdentityLinked
+    (j : Regulation15DirectionTo32ServiceJoin) : Prop :=
+  let l := j.identityLink
+  l.caseReferenceInDirection = l.caseReferenceInReturn ∧
+  l.caseReferenceInDirection = l.caseReferenceInCapture ∧
+  l.directionIdentity = l.directionIdentityInReturn ∧
+  l.directionIdentity = l.directionIdentityInCapture ∧
+  l.providerIdentityInDirection = l.intendedProviderIdentityInReturn ∧
+  (j.serviceReturn.personServedWasNotIntendedRecipient →
+    l.actualPersonServedIdentity ≠ l.providerIdentityInDirection) ∧
+  (¬ j.serviceReturn.personServedWasNotIntendedRecipient →
+    l.actualPersonServedIdentity = l.providerIdentityInDirection) ∧
+  (j.serviceMode = .electronic →
+    ¬ j.serviceReturn.personServedWasNotIntendedRecipient) ∧
+  l.directionServiceEventIdentity = l.serviceEventIdentity ∧
+  l.serviceReturnEventIdentity = l.serviceEventIdentity ∧
+  ((j.electronicProof.electronicTransmissionUsed ∨
+    j.electronicProof.electronicFilingUsed) →
+      l.electronicProofServiceEventIdentity = some l.serviceEventIdentity) ∧
+  (¬ (j.electronicProof.electronicTransmissionUsed ∨
+      j.electronicProof.electronicFilingUsed) →
+        l.electronicProofServiceEventIdentity = none)
+
+def Regulation15DirectionTo32ServiceJoinCompliant
+    (j : Regulation15DirectionTo32ServiceJoin) : Prop :=
+  j.direction.directionCorrespondsSubstantiallyWithForm16 ∧
+  j.direction.directionServedOnProviderByHandOrElectronically ∧
+  j.direction.directionAndReturnCapturedOnICMS ∧
+  Regulation32Compliant j.authority j.serviceReturn j.electronicProof
+    j.nonServiceAndAlternative j.amendedDocument ∧
+  j.authority.actor = .clerkOfCourt ∧
+  j.authority.serviceMode = j.serviceMode ∧
+  j.serviceReturn.serviceOccurred ∧
+  ¬ j.serviceReturn.nonServiceOccurred ∧
+  (j.serviceMode = .inPerson →
+    (j.authority.certifiedCopyHandedToPersonServed ∧
+     j.serviceReturn.serviceWasByHand ∧
+     ¬ j.electronicProof.documentServedElectronically)) ∧
+  (j.serviceMode = .electronic →
+    (¬ j.serviceReturn.serviceWasByHand ∧
+     j.electronicProof.electronicTransmissionUsed ∧
+     j.electronicProof.documentServedElectronically)) ∧
+  Regulation15DirectionTo32IdentityLinked j
+
+/-- Regulation 15(4)(b) is a second service event with a different statutory
+recipient: the person liable to pay the ECSP tariff, not the provider. -/
+structure Regulation15TariffOrderTo32IdentityLink where
+  serviceEventIdentity : Nat
+  tariffOrderServiceEventIdentity : Nat
+  serviceReturnEventIdentity : Nat
+  electronicProofServiceEventIdentity : Option Nat
+  caseReferenceInTariffOrder : String
+  caseReferenceInReturn : String
+  tariffOrderIdentity : Nat
+  tariffOrderIdentityInReturn : Nat
+  liablePersonIdentityInTariffOrder : Nat
+  intendedLiablePersonIdentityInReturn : Nat
+  actualPersonServedIdentity : Nat
+
+structure Regulation15TariffOrderTo32ServiceJoin where
+  direction : Regulation15ProviderDirection
+  serviceMode : RegulationServiceMode
+  authority : Regulation32ServiceAuthority
+  serviceReturn : Regulation32ServiceReturn
+  electronicProof : Regulation32ElectronicProof
+  nonServiceAndAlternative : Regulation32NonServiceAndAlternative
+  amendedDocument : Regulation32AmendedDocument
+  identityLink : Regulation15TariffOrderTo32IdentityLink
+
+def Regulation15TariffOrderTo32IdentityLinked
+    (j : Regulation15TariffOrderTo32ServiceJoin) : Prop :=
+  let l := j.identityLink
+  l.caseReferenceInTariffOrder = l.caseReferenceInReturn ∧
+  l.tariffOrderIdentity = l.tariffOrderIdentityInReturn ∧
+  l.liablePersonIdentityInTariffOrder =
+    l.intendedLiablePersonIdentityInReturn ∧
+  (j.serviceReturn.personServedWasNotIntendedRecipient →
+    l.actualPersonServedIdentity ≠ l.liablePersonIdentityInTariffOrder) ∧
+  (¬ j.serviceReturn.personServedWasNotIntendedRecipient →
+    l.actualPersonServedIdentity = l.liablePersonIdentityInTariffOrder) ∧
+  (j.serviceMode = .electronic →
+    ¬ j.serviceReturn.personServedWasNotIntendedRecipient) ∧
+  l.tariffOrderServiceEventIdentity = l.serviceEventIdentity ∧
+  l.serviceReturnEventIdentity = l.serviceEventIdentity ∧
+  ((j.electronicProof.electronicTransmissionUsed ∨
+    j.electronicProof.electronicFilingUsed) →
+      l.electronicProofServiceEventIdentity = some l.serviceEventIdentity) ∧
+  (¬ (j.electronicProof.electronicTransmissionUsed ∨
+      j.electronicProof.electronicFilingUsed) →
+        l.electronicProofServiceEventIdentity = none)
+
+def Regulation15TariffOrderTo32ServiceJoinCompliant
+    (j : Regulation15TariffOrderTo32ServiceJoin) : Prop :=
+  j.direction.tariffOrderMade ∧
+  j.direction.tariffOrderCorrespondsSubstantiallyWithForm17 ∧
+  j.direction.tariffOrderServedOnPersonLiableToPay ∧
+  Regulation32Compliant j.authority j.serviceReturn j.electronicProof
+    j.nonServiceAndAlternative j.amendedDocument ∧
+  j.authority.actor = .clerkOfCourt ∧
+  j.authority.serviceMode = j.serviceMode ∧
+  j.serviceReturn.serviceOccurred ∧
+  ¬ j.serviceReturn.nonServiceOccurred ∧
+  (j.serviceMode = .inPerson →
+    (j.authority.certifiedCopyHandedToPersonServed ∧
+     j.serviceReturn.serviceWasByHand ∧
+     ¬ j.electronicProof.documentServedElectronically)) ∧
+  (j.serviceMode = .electronic →
+    (¬ j.serviceReturn.serviceWasByHand ∧
+     j.electronicProof.electronicTransmissionUsed ∧
+     j.electronicProof.documentServedElectronically)) ∧
+  Regulation15TariffOrderTo32IdentityLinked j
+
 
 theorem regulation32_return_deadline_is_24_hours
     (r : Regulation32ServiceReturn)
