@@ -6,6 +6,11 @@
 
 ## Current result
 
+## B1 — Section 1 “clerk of the court” parent validated (25 December 2026)
+
+The canonical source parent DVA:s1-def:L117:clerk-of-the-court is validated as one unnumbered definition. The assistant-clerk inclusion is internal text, not a separate enacted child. The original appointment-based definition is unchanged by Act 31/2008 Schedule 1 item 1 and is retained without substantive amendment marking by Act 14/2021 s 2. The existing IsDvaClerkOfCourt predicate represents appointment under Magistrates’ Courts Act s 13 and the assistant-clerk-so-appointed alternative. No Lean code changed and no new CI claim is made. Source note: source/b1-primary-source-reconciliation-section-1-clerk-of-the-court-2026-12-25.md.
+
+
 ## A5 — Section 1 capture definition → section 5(5)(b) anticipated-return notice capture (25 December 2026)
 
 Added Section5AnticipatedNoticeCaptureDefinitionLink and Section5AnticipatedNoticeCaptureDefinitionLinkedCompliant in DomesticViolence/InterimOrders.lean. On the anticipated-date branch, the clerk's capture of the respondent's written notice is now joined to DvaCaptureEventEvidence and IsDvaCapture, with same-section, clerk, notice-document, repository, prescribed-manner, prescribed-format and storage conditions. The existing 24-hour minimum and notice-to-both-recipient requirements remain separately enforced by Section5ReturnDateCompliant. The ordinary ten-day branch remains outside the notice-capture trigger.

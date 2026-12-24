@@ -2367,3 +2367,7 @@ This is a bounded consumer link. It does not close U-082's document-universe ass
 DVA s 1(1), “capture”, is connected to the clerk's s 5(4)(c) duty to capture the return of service on the no-interim-order route. Section5NoInterimServiceReturnCaptureDefinitionLink in DomesticViolence/InterimOrders.lean binds the same section 5 event, clerk and return document to DvaCaptureEventEvidence / IsDvaCapture. DomesticViolence/Verification.lean tests positive same-document capture, wrong document, missing format and the interim-order/no-capture boundary. Source: Act 14 of 2021 s 9, GG 45824, printed folio 28; source note source/section-1-capture-definition-section-5-4c-service-return-link-2026-12-25.md.
 
 This remains a bounded consumer link; U-082's inventory, provenance and s 6A operational-evidence requirements remain open.
+
+## B1 source hierarchy — section 1 “clerk of the court” (25 December 2026)
+
+The canonical source parent DVA:s1-def:L117:clerk-of-the-court is validated as one unnumbered definition parent. Its assistant-clerk inclusion remains part of the parent sentence. The appointment-based definition is retained from the original Act; Act 31/2008 Schedule 1 item 1 affects only the “court” definition, and Act 14/2021 s 2 makes no substantive amendment to this term. The existing IsDvaClerkOfCourt predicate maps the clerk and assistant-clerk-so-appointed alternatives. Source note: source/b1-primary-source-reconciliation-section-1-clerk-of-the-court-2026-12-25.md. No new Lean verification is claimed.

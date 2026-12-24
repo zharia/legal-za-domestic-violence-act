@@ -893,3 +893,8 @@ The s 1(1) “communication” term is one unnumbered definition parent with no 
 ## Section 1 “complainant” — B1 hierarchy validated (24 December 2026)
 
 The “complainant” definition is one unnumbered parent with no enacted paragraph children. The phrase including a child in the care of the complainant remains internal to the same parent. Existing historical exact-text collation confirms the original Act and Act 14/2021 wording are retained; the canonical parent is validated and no source-unit rows are added. The child-in-care age condition and section 4 applicant link are documented separately from this source hierarchy. See `source/b1-primary-source-reconciliation-section-1-complainant-2026-12-24.md`.
+
+
+## Section 1 “clerk of the court” — B1 hierarchy validated (25 December 2026)
+
+The canonical parent `DVA:s1-def:L117:clerk-of-the-court` is one unnumbered definition parent. The assistant-clerk inclusion is part of the same sentence, not a fabricated child unit. The appointment rule is retained from the original Act through the Act 14/2021 whole-section replacement; Act 31/2008 item 1 changes only “court”. See `source/b1-primary-source-reconciliation-section-1-clerk-of-the-court-2026-12-25.md`.

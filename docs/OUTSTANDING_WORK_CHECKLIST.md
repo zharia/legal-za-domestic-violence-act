@@ -1,5 +1,9 @@
 # Outstanding work checklist — Domestic Violence Act formalisation
 
+## Latest B1 tranche — section 1 “clerk of the court” parent validation (25 December 2026)
+
+Validated the canonical s 1(1) parent DVA:s1-def:L117:clerk-of-the-court against the existing original-Act and Act 14/2021 source collations. The assistant-clerk inclusion remains internal to the same unnumbered definition. Act 31/2008 Schedule 1 item 1 changes “court”, not this term. No locator count or Lean code changed. Source note: source/b1-primary-source-reconciliation-section-1-clerk-of-the-court-2026-12-25.md. This is a bounded B1 source-hierarchy increment; the wider A1 redline and A5 consumer audit remain open.
+
 ## Latest A5 implementation tranche — section 1 capture consumed by section 5(4)(c) (25 December 2026)
 
 Section5NoInterimServiceReturnCaptureDefinitionLink now connects the defined capture qualification to the clerk's s 5(4)(c) return-of-service capture duty on the no-interim-order route. The same section 5 event, clerk and service-return document are bound to the integrated repository, prescribed manner, prescribed format and storage predicates. The interim-order route does not acquire this capture event. Positive, wrong-document, missing-format and interim-route boundary regressions are in DomesticViolence/Verification.lean.
