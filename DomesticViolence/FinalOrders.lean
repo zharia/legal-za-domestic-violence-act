@@ -354,4 +354,84 @@ def Section6OpposedHearingEvidenceLifecycleLinkedCompliant
       facts.furtherAffidavitOrOralEvidenceConsidered)
 
 
+
+/-- Section 6 prior-evidence continuity. An item received under s 5(1)
+remains the same item when the court considers previously received evidence
+at the s 6 hearing. This link is conditional on actual s 5(1) additional-
+evidence receipt: it does not invent an item or impose a consideration
+condition for a dormant evidence route. -/
+structure Section6PriorEvidenceContinuityLink where
+  section5Evidence : Section5AdditionalEvidenceLifecycleLink
+  hearingEvidenceIdentity : Nat
+  hearingEvidenceStage : DvaEvidenceLifecycleStage
+  hearingEvidenceConsidered : Prop
+
+def Section6PriorEvidenceContinuityCompliant
+    (link : Section6PriorEvidenceContinuityLink) : Prop :=
+  Section5AdditionalEvidenceLifecycleCompliant link.section5Evidence ∧
+    (link.section5Evidence.facts.additionalEvidenceReceived →
+      (link.hearingEvidenceConsidered ∧
+        link.hearingEvidenceIdentity =
+          link.section5Evidence.receivedEvidenceIdentity ∧
+        link.hearingEvidenceStage = .section6Hearing))
+
+theorem section6_prior_evidence_requires_same_item_at_hearing
+    (link : Section6PriorEvidenceContinuityLink)
+    (h : Section6PriorEvidenceContinuityCompliant link)
+    (hReceived : link.section5Evidence.facts.additionalEvidenceReceived) :
+    link.hearingEvidenceConsidered ∧
+      link.hearingEvidenceIdentity =
+        link.section5Evidence.receivedEvidenceIdentity ∧
+      link.hearingEvidenceStage = .section6Hearing :=
+  h.2 hReceived
+
+/-- Joined s 6(1A) no-interim route. The route's existing prior-evidence
+consideration condition is retained; if s 5(1) additional evidence was
+received, this selected item must be among the evidence considered at the
+hearing, with its identity preserved across stages. -/
+def Section6NoAppearancePriorEvidenceContinuityLinkedCompliant
+    (facts : Section6NoAppearanceWithoutInterim)
+    (link : Section6PriorEvidenceContinuityLink) : Prop :=
+  Section6FinalOrderMustIssueWithoutInterimNonAppearance facts ∧
+    Section6PriorEvidenceContinuityCompliant link ∧
+    (link.section5Evidence.facts.additionalEvidenceReceived →
+      facts.priorSection5_1EvidenceConsidered ∧
+        link.hearingEvidenceConsidered)
+
+/-- Joined s 6(2) opposed-hearing route. The same selected s 5(1) item
+must be considered as prior evidence when that item was actually received;
+the opposed-hearing and further-evidence rules remain separate. -/
+def Section6OpposedHearingPriorEvidenceContinuityLinkedCompliant
+    (facts : Section6OpposedHearing)
+    (link : Section6PriorEvidenceContinuityLink) : Prop :=
+  Section6OpposedHearingCompliant facts ∧
+    Section6PriorEvidenceContinuityCompliant link ∧
+    (facts.respondentAppearsToOppose ∧
+      link.section5Evidence.facts.additionalEvidenceReceived →
+        facts.priorSection5_1EvidenceConsidered ∧
+          link.hearingEvidenceConsidered)
+
+theorem section6_no_appearance_route_preserves_prior_evidence_identity
+    (facts : Section6NoAppearanceWithoutInterim)
+    (link : Section6PriorEvidenceContinuityLink)
+    (h : Section6NoAppearancePriorEvidenceContinuityLinkedCompliant facts link)
+    (hReceived : link.section5Evidence.facts.additionalEvidenceReceived) :
+    link.hearingEvidenceConsidered ∧
+      link.hearingEvidenceIdentity =
+        link.section5Evidence.receivedEvidenceIdentity ∧
+      link.hearingEvidenceStage = .section6Hearing :=
+  section6_prior_evidence_requires_same_item_at_hearing link h.2.1 hReceived
+
+theorem section6_opposed_hearing_preserves_prior_evidence_identity
+    (facts : Section6OpposedHearing)
+    (link : Section6PriorEvidenceContinuityLink)
+    (h : Section6OpposedHearingPriorEvidenceContinuityLinkedCompliant facts link)
+    (hRespondentOpposes : facts.respondentAppearsToOppose)
+    (hReceived : link.section5Evidence.facts.additionalEvidenceReceived) :
+    link.hearingEvidenceConsidered ∧
+      link.hearingEvidenceIdentity =
+        link.section5Evidence.receivedEvidenceIdentity ∧
+      link.hearingEvidenceStage = .section6Hearing :=
+  section6_prior_evidence_requires_same_item_at_hearing link h.2.1 hReceived
+
 end DomesticViolenceAct
