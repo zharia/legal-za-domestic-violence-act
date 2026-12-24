@@ -127,3 +127,11 @@ A document is regarded as original if scanned from an original, created electron
 Government Notice R.7372, Government Gazette 54519, 17 April 2026, amended regulation 1(1) by inserting a definition of “sign”. A sign means affixing/appending a signature, including an electronic signature comprising the signer's initial or name in any font, style or size intended by that person to serve as a signature, and including an advanced electronic signature under the Electronic Communications and Transactions Act 25 of 2002; “signed” has the corresponding meaning. The model now requires an affixed/appended mark and then either (a) an initial/name intended as a signature, or (b) an advanced electronic signature meeting the incorporated ECTA definition. The model does not infer identity, authority, integrity, authenticity or evidential admissibility from the mark alone.
 
 Official instrument: https://www.gov.za/sites/default/files/gcis_document/202604/54519rg11932gon7372.pdf
+
+## Regulation 7(1A) — integrated Form 6A information flow (24 December 2026)
+
+The 2025 R.5966 amendment is now modelled not only as a versioned prohibition on serving Form 6A, but as an identity-linked information flow. `Regulation7Form6AInformationFlow` joins the application, office-use record and respondent-service bundle to the same application identity. The office-use record has the office-use destination; the respondent-facing bundle has the respondent-service destination and must contain no Form 6A fields. The amendment is applied prospectively from 7 March 2025.
+
+Positive and negative regressions include a concrete same-application flow, a substituted respondent-service application identity and a non-empty respondent-facing Form 6A bundle. This closes a typed model gap between the previously separate application and bundle predicates; it does not establish that the production ICMS/service-bundle implementation has been integration-tested.
+
+Source note: `source/regulation-7-form6a-integrated-information-flow-2026-12-24.md`. Exact-head full CI for the code head is pending; do not count this as verified until the run succeeds. R.5966/D4 remains partial for field-level required/optional and conditional semantics, actual capture/storage/service integration, and independent legal review.
