@@ -546,3 +546,14 @@ The B1 register now records primary Gazette source, amendment operation and pare
 Source note: `source/b1-primary-source-reconciliation-sections-2-to-3a-2026-12-24.md`. B1 register update: `42c0027b8863d4e2727aedf9af96cf5f3beaa100`. This is a bounded source tranche; A1 and the remaining 589-unit B1 reconciliation remain open.
 
 **Next executable source tranche:** ss 4 and 4A. Reconcile the application hierarchy and legal effects, especially s 4(3) representative-applicant consent exceptions, electronic lodgement, and the distinct safety-monitoring notice application/issuance/service/ICMS stages in s 4A.
+
+
+## B1 primary-source reconciliation — sections 4 and 4A (24 December 2026)
+
+The B1 register now records primary Gazette references and parent-child hierarchy for **49 labelled units plus two section-component headings** in ss 4 and 4A. Section 4 is substituted by Act 14/2021 s 7; s 4A is inserted by s 8. The tranche preserves the nested s 4(1)(b)(i)(aa)/(bb) filing alternatives, the separate s 4(3) consent exceptions and s 4(4) child-application route, and the multi-stage s 4A notice process. It explicitly distinguishes s 4A(6)'s cumulative grounds from s 4A(7)'s discretionary station-commander directions, and preserves the separate s 4A(9)(a) notification/forwarding duties and repository capture duty.
+
+The repository capture duties in ss 4(7)(a) and 4A(9)(b) are retained as commenced statutory text, without assuming that the separate s 6A repository-establishment provision has commenced or is operational.
+
+Source note: `source/b1-primary-source-reconciliation-sections-4-and-4a-2026-12-24.md`. B1 register update: `9570b3b65f7a8795e2c5369a63e08c37d7619160`. A1/B1 remain open.
+
+**Next executable source tranche:** ss 5 and 5A — reconcile the interim-order process, evidentiary stages, service/return-date sequence and separate witness-attendance process, preserving Act 55/2003 and Act 14/2021 version intervals.
