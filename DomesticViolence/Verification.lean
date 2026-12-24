@@ -10718,6 +10718,37 @@ example :
     assessment.Valid := by
   simp [CloseRelationshipJudicialAssessment.Valid]
 
+
+/-- The statutory criteria are not five cumulative prerequisites: one
+considered criterion can inform the court's evaluative conclusion. -/
+example :
+    let assessment : CloseRelationshipJudicialAssessment :=
+      { evidence := ⟨False, False, False, False, False⟩
+        trustCriterionConsidered := False
+        dependenceAndCommitmentCriterionConsidered := False
+        durationCriterionConsidered := False
+        contactFrequencyCriterionConsidered := False
+        intimacyCriterionConsidered := True
+        courtDeterminesRelationshipClose := True }
+    assessment.Valid := by
+  simp [CloseRelationshipJudicialAssessment.Valid,
+    CloseRelationshipJudicialAssessment.CriteriaConsidered]
+
+/-- A court conclusion with no recorded consideration of any listed
+criterion does not satisfy the model's provisional assessment gateway. -/
+example :
+    let assessment : CloseRelationshipJudicialAssessment :=
+      { evidence := ⟨False, False, False, False, False⟩
+        trustCriterionConsidered := False
+        dependenceAndCommitmentCriterionConsidered := False
+        durationCriterionConsidered := False
+        contactFrequencyCriterionConsidered := False
+        intimacyCriterionConsidered := False
+        courtDeterminesRelationshipClose := True }
+    ¬ assessment.Valid := by
+  simp [CloseRelationshipJudicialAssessment.Valid,
+    CloseRelationshipJudicialAssessment.CriteriaConsidered]
+
 example (r : CloseRelationshipDomesticRoute) (h : r.Qualifies) :
     r.sharedOrFormerSharedResidence :=
   close_relationship_route_requires_shared_residence r h
