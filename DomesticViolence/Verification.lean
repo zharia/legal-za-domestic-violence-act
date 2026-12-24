@@ -9308,7 +9308,9 @@ private def section4CaptureFixture : Section4ClerkCaptureDefinitionLink :=
         eventOccurred := True
         captureDutySatisfied := True
         actorIdentityEstablished := True }
+      supportingAffidavitDocumentCount := 0
       supportingAffidavits := []
+      prescribedInformationDocumentCount := 0
       prescribedInformation := [] } }
 
 example : Section4ClerkCaptureDefinitionLinkedCompliant section4CaptureFixture := by
