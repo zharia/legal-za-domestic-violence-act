@@ -430,4 +430,67 @@ theorem section5b_no_adjournment_no_court_power_activation
   exact False.elim (h hAdjourn)
 
 
+
+/-- Section 5(2): typed prima facie evidence for the domestic-violence
+limb. It binds the alleged incident, target complainant, statutory form and
+respondent attribution. It does not require the constituent facts to be
+finally proved: prima facie evidence remains distinct from a finding on
+the merits. The separate harm and immediate-necessity limbs remain in
+Section5InterimThresholdFacts. -/
+structure Section5InterimDomesticViolenceEvidenceLink where
+  threshold : Section5InterimThresholdFacts
+  classification : DomesticViolenceAct
+  formEvidence : DomesticViolenceFormEvidence
+  complainantIdentity : Person
+  respondentIdentity : Person
+  primaFacieEvidenceOfConstituentForm : Prop
+  primaFacieEvidenceOfUmbrellaHarmCondition : Prop
+  thirdPartyAttribution : Option ThirdPartyAttribution := none
+
+def Section5InterimActAttributedToRespondent
+    (classification : DomesticViolenceAct) (respondent : Person)
+    (complainant : Person)
+    (thirdPartyAttribution : Option ThirdPartyAttribution) : Prop :=
+  classification.actor = respondent ∧ thirdPartyAttribution = none ∨
+    ∃ attribution, thirdPartyAttribution = some attribution ∧
+      attribution.respondent = respondent ∧
+      attribution.actor = classification.actor ∧
+      RespondentAttributed attribution ∧
+      classification.target = complainant
+
+def Section5InterimDomesticViolenceEvidenceLinkedCompliant
+    (link : Section5InterimDomesticViolenceEvidenceLink) : Prop :=
+  link.classification.target = link.complainantIdentity ∧
+  link.classification.form = link.formEvidence.form ∧
+  Section5InterimActAttributedToRespondent
+    link.classification link.respondentIdentity link.complainantIdentity
+    link.thirdPartyAttribution ∧
+  (link.threshold.primaFacieEvidenceRespondentCommittedOrIsCommittingDomesticViolence ↔
+    (link.primaFacieEvidenceOfConstituentForm ∧
+      link.primaFacieEvidenceOfUmbrellaHarmCondition))
+
+theorem section5_interim_domestic_violence_evidence_requires_same_target_and_form
+    (link : Section5InterimDomesticViolenceEvidenceLink)
+    (h : Section5InterimDomesticViolenceEvidenceLinkedCompliant link) :
+    link.classification.target = link.complainantIdentity ∧
+      link.classification.form = link.formEvidence.form :=
+  ⟨h.1, h.2.1⟩
+
+theorem section5_interim_domestic_violence_evidence_preserves_prima_facie_standard
+    (link : Section5InterimDomesticViolenceEvidenceLink)
+    (h : Section5InterimDomesticViolenceEvidenceLinkedCompliant link)
+    (hPrimaFacie :
+      link.threshold.primaFacieEvidenceRespondentCommittedOrIsCommittingDomesticViolence) :
+    link.primaFacieEvidenceOfConstituentForm ∧
+      link.primaFacieEvidenceOfUmbrellaHarmCondition :=
+  h.2.2.2.mp hPrimaFacie
+
+theorem section5_interim_link_keeps_harm_and_necessity_separate
+    (link : Section5InterimDomesticViolenceEvidenceLink)
+    (h : Section5InterimDomesticViolenceEvidenceLinkedCompliant link)
+    (hOrder : Section5InterimOrderMustIssue link.threshold) :
+    link.threshold.complainantSuffersOrMaySufferHarmAsResult ∧
+      link.threshold.orderImmediatelyNecessaryToProtectAgainstHarm :=
+  ⟨hOrder.2.1, hOrder.2.2⟩
+
 end DomesticViolenceAct
