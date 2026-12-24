@@ -10964,6 +10964,7 @@ def regulation10SuccessfulService : Regulation10SafetyMonitoringWorkflow :=
     reportRecordsPropertyDamageOrThreat := True
     reportRecordsAnimalHarmOrThreat := True
     complainantAppearedHurtOrThreatened := False
+    relatedPersonAppearedHurtOrThreatened := False
     reportRecordsInformationGivenWhenHurtOrThreatened := False
     medicalAssistanceReferralInformationGiven := False
     reportRecordsMedicalAssistanceReferralInformation := False
@@ -11003,6 +11004,19 @@ example : Regulation10Compliant regulation10SuccessfulService := by
   simp [Regulation10Compliant, Regulation10OperationalCompliant,
     Regulation10ReportCompliant, Regulation10IdentityLinked, regulation10SuccessfulService]
 
+/-- Regulation 10(7)(b)(ii)(aa): the report records whether a related
+person appeared hurt or threatened. The separate referral-information duty
+in subparagraph (iii) is triggered by the complainant's condition, not by a
+related person's condition alone. -/
+def regulation10RelatedPersonAppearedHurt : Regulation10SafetyMonitoringWorkflow :=
+  { regulation10SuccessfulService with
+      relatedPersonAppearedHurtOrThreatened := True }
+
+example : Regulation10Compliant regulation10RelatedPersonAppearedHurt := by
+  simp [Regulation10Compliant, Regulation10OperationalCompliant,
+    Regulation10ReportCompliant, Regulation10IdentityLinked,
+    regulation10RelatedPersonAppearedHurt, regulation10SuccessfulService]
+
 /-- Regulation 10(5)(b)(iii): initial inability to serve triggers the
 whereabouts contact even when the member subsequently succeeds in serving
 the respondent. -/
@@ -11033,6 +11047,7 @@ def regulation10InitialFailureThenService : Regulation10SafetyMonitoringWorkflow
     reportRecordsPropertyDamageOrThreat := True
     reportRecordsAnimalHarmOrThreat := True
     complainantAppearedHurtOrThreatened := False
+    relatedPersonAppearedHurtOrThreatened := False
     reportRecordsInformationGivenWhenHurtOrThreatened := False
     medicalAssistanceReferralInformationGiven := False
     reportRecordsMedicalAssistanceReferralInformation := False
@@ -11101,6 +11116,7 @@ def regulation10UnservedDespiteAssistance : Regulation10SafetyMonitoringWorkflow
     reportRecordsPropertyDamageOrThreat := True
     reportRecordsAnimalHarmOrThreat := True
     complainantAppearedHurtOrThreatened := False
+    relatedPersonAppearedHurtOrThreatened := False
     reportRecordsInformationGivenWhenHurtOrThreatened := False
     medicalAssistanceReferralInformationGiven := False
     reportRecordsMedicalAssistanceReferralInformation := False

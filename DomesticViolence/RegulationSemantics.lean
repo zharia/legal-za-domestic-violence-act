@@ -520,6 +520,7 @@ structure Regulation10SafetyMonitoringWorkflow where
   reportRecordsPropertyDamageOrThreat : Prop
   reportRecordsAnimalHarmOrThreat : Prop
   complainantAppearedHurtOrThreatened : Prop
+  relatedPersonAppearedHurtOrThreatened : Prop
   reportRecordsInformationGivenWhenHurtOrThreatened : Prop
   medicalAssistanceReferralInformationGiven : Prop
   reportRecordsMedicalAssistanceReferralInformation : Prop
