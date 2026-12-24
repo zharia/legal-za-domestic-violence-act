@@ -13922,6 +13922,39 @@ example : ¬ HarassmentQualifies
   simp [HarassmentQualifies, HarassmentTargetDefinitionLinked,
     harassmentBaseFacts]
 
+/-- Under the narrower syntactic reading, unreasonable following
+qualifies without importing the belief condition that immediately follows
+the loitering subparagraph. -/
+example : HarassmentQualifiesUnder .loiteringOnly
+    { harassmentBaseFacts with
+      followingOrLoiteringIsUnreasonable := True } := by
+  simp [HarassmentQualifiesUnder, HarassmentTargetDefinitionLinked,
+    harassmentBaseFacts]
+
+/-- Under the retained default reading, following also requires the
+paragraph (a) belief condition. -/
+example : ¬ HarassmentQualifiesUnder .bothFollowingAndLoitering
+    { harassmentBaseFacts with
+      followingOrLoiteringIsUnreasonable := True } := by
+  simp [HarassmentQualifiesUnder, HarassmentTargetDefinitionLinked,
+    harassmentBaseFacts]
+
+/-- The belief condition remains necessary for loitering under both
+interpretations. -/
+example : ¬ HarassmentQualifies
+    { harassmentBaseFacts with
+      mechanism := .loiteringNearRelevantPlace
+      followingOrLoiteringIsUnreasonable := True } := by
+  simp [HarassmentQualifies, HarassmentQualifiesUnder,
+    HarassmentTargetDefinitionLinked, harassmentBaseFacts]
+
+/-- Following/loitering without the belief consequence does not qualify. -/
+example : ¬ HarassmentQualifies
+    { harassmentBaseFacts with
+      followingOrLoiteringIsUnreasonable := True } := by
+  simp [HarassmentQualifies, HarassmentTargetDefinitionLinked,
+    harassmentBaseFacts]
+
 /-- Repeated electronic contact by an electronic communications service
 qualifies without requiring a conversation or information to be conveyed. -/
 example : HarassmentQualifies
