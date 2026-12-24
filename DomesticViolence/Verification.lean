@@ -18164,9 +18164,8 @@ example : Section8BreachSAPSMemberDefinitionLinkedCompliant
 /-! ## Section 1 related-person definition in harassment and related-person abuse -/
 
 example : HarassmentQualifies
-    { mechanism := .followingWatchingStalkingPursuingAccosting
+    { harassmentBaseFacts with
       target := .relatedPerson
-      complainantIdentity := 10
       relatedPersonEvidence := some
         { complainant := 10
           person := 90
@@ -18174,16 +18173,14 @@ example : HarassmentQualifies
           memberOfComplainantHousehold := False
           closeRelationshipAssessment := none }
       followingOrLoiteringIsUnreasonable := True
-      followingOrLoiteringInspiresBeliefOfHarmOrPropertyDamage := True
-      propertyInterferenceIsUnreasonable := False
-      disclosureEffect := none } := by
+      followingOrLoiteringInspiresBeliefOfHarmOrPropertyDamage := True } := by
   simp [HarassmentQualifies, HarassmentTargetDefinitionLinked,
-    IsRelatedPersonByStatutoryDefinition]
+    IsRelatedPersonByStatutoryDefinition, harassmentBaseFacts]
 
 example : HarassmentQualifies
-    { mechanism := .loiteringNearRelevantPlace
+    { harassmentBaseFacts with
+      mechanism := .loiteringNearRelevantPlace
       target := .relatedPerson
-      complainantIdentity := 10
       relatedPersonEvidence := some
         { complainant := 10
           person := 91
@@ -18191,27 +18188,21 @@ example : HarassmentQualifies
           memberOfComplainantHousehold := True
           closeRelationshipAssessment := none }
       followingOrLoiteringIsUnreasonable := True
-      followingOrLoiteringInspiresBeliefOfHarmOrPropertyDamage := True
-      propertyInterferenceIsUnreasonable := False
-      disclosureEffect := none } := by
+      followingOrLoiteringInspiresBeliefOfHarmOrPropertyDamage := True } := by
   simp [HarassmentQualifies, HarassmentTargetDefinitionLinked,
-    IsRelatedPersonByStatutoryDefinition]
+    IsRelatedPersonByStatutoryDefinition, harassmentBaseFacts]
 
 example : ¬ HarassmentQualifies
-    { mechanism := .followingWatchingStalkingPursuingAccosting
+    { harassmentBaseFacts with
       target := .relatedPerson
-      complainantIdentity := 10
-      relatedPersonEvidence := none
       followingOrLoiteringIsUnreasonable := True
-      followingOrLoiteringInspiresBeliefOfHarmOrPropertyDamage := True
-      propertyInterferenceIsUnreasonable := False
-      disclosureEffect := none } := by
-  simp [HarassmentQualifies, HarassmentTargetDefinitionLinked]
+      followingOrLoiteringInspiresBeliefOfHarmOrPropertyDamage := True } := by
+  simp [HarassmentQualifies, HarassmentTargetDefinitionLinked,
+    harassmentBaseFacts]
 
 example : ¬ HarassmentQualifies
-    { mechanism := .followingWatchingStalkingPursuingAccosting
+    { harassmentBaseFacts with
       target := .relatedPerson
-      complainantIdentity := 10
       relatedPersonEvidence := some
         { complainant := 11
           person := 92
@@ -18219,38 +18210,31 @@ example : ¬ HarassmentQualifies
           memberOfComplainantHousehold := False
           closeRelationshipAssessment := none }
       followingOrLoiteringIsUnreasonable := True
-      followingOrLoiteringInspiresBeliefOfHarmOrPropertyDamage := True
-      propertyInterferenceIsUnreasonable := False
-      disclosureEffect := none } := by
+      followingOrLoiteringInspiresBeliefOfHarmOrPropertyDamage := True } := by
   simp [HarassmentQualifies, HarassmentTargetDefinitionLinked,
-    IsRelatedPersonByStatutoryDefinition]
+    IsRelatedPersonByStatutoryDefinition, harassmentBaseFacts]
 
 example : HarassmentQualifies
-    { mechanism := .followingWatchingStalkingPursuingAccosting
-      target := .complainant
-      complainantIdentity := 10
-      relatedPersonEvidence := none
+    { harassmentBaseFacts with
       followingOrLoiteringIsUnreasonable := True
-      followingOrLoiteringInspiresBeliefOfHarmOrPropertyDamage := True
-      propertyInterferenceIsUnreasonable := False
-      disclosureEffect := none } := by
-  simp [HarassmentQualifies, HarassmentTargetDefinitionLinked]
+      followingOrLoiteringInspiresBeliefOfHarmOrPropertyDamage := True } := by
+  simp [HarassmentQualifies, HarassmentTargetDefinitionLinked,
+    harassmentBaseFacts]
 
 example : ¬ HarassmentQualifies
-    { mechanism := .interferenceWithExclusiveProperty
+    { harassmentBaseFacts with
+      mechanism := .interferenceWithExclusiveProperty
       target := .relatedPerson
-      complainantIdentity := 10
       relatedPersonEvidence := some
         { complainant := 10
           person := 93
           familyMemberOfComplainant := True
           memberOfComplainantHousehold := False
           closeRelationshipAssessment := none }
-      followingOrLoiteringIsUnreasonable := False
-      followingOrLoiteringInspiresBeliefOfHarmOrPropertyDamage := False
-      propertyInterferenceIsUnreasonable := True
-      disclosureEffect := none } := by
-  simp [HarassmentQualifies]
+      propertyInterferenceOccurred := True
+      propertyIsExclusivelyUsedOrPossessedByComplainant := True
+      propertyInterferenceIsUnreasonable := True } := by
+  simp [HarassmentQualifies, harassmentBaseFacts]
 
 example : RelatedPersonAbuseQualifies
     { complainantIdentity := 10
