@@ -956,3 +956,10 @@ The model binds record identities and supplied qualification evidence; it does n
 
 
 **U-090 verification expansion:** a positive force-use case now demonstrates that supported, member-attributed necessity following refusal and resistance is accepted; no-force remains free of an artificial necessity requirement. The negative unsupported-basis cases remain. Exact-head CI [51682001245](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51682001245) is queued; do not close U-090 until the executable inventory passes.
+
+
+## U-091 — Section 17(1)(a) contravention-to-issued-order integration
+
+**Status:** bounded linkage implemented; exact-head CI pending. `Section17Section7OrderBreachLink` now requires an issued s 7 protection order, an order term included in that order, same protection-order and term identities across order/breach records, the same respondent, and the selected s 17(1)(a) offence constructor. Negative regressions reject unissued orders, wrong order, wrong term, wrong respondent and wrong offence class. Source: `source/section-17-1-a-issued-order-term-breach-link-2026-12-25.md`.
+
+**Remaining:** exact-head full CI; formalisation of the full s 7 order-term content and event evidence; the applicable criminal fault and proof standards; evidential admissibility and reliability; independent legal review. This linkage does not itself prove that a real breach occurred and does not modify the elements of s 17(1)(b)–(d).
