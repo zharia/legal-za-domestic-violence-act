@@ -1998,9 +1998,9 @@ Exact-head full CI [51652300281](https://github.com/zharia/legal-za-domestic-vio
 
 The Act 14/2021 s 2 substitution defines “child” as a person under 18. The existing `IsChild` predicate uses the strict inequality `ageInYears < 18`; the boundary is therefore 17 qualifies and 18 does not. Identified consumers include the complainant child-in-care extension, section 4(4) child application capacity, section 7(5) child-address protection, and the National Instruction defined-term alias. These consumers do not collapse into one legal effect: age qualification, application capacity and address non-disclosure remain distinct. The age predicate and consumer regressions do not establish actual age or identity; those remain evidence inputs. See `source/section-1-child-definition-use-audit-2026-12-24.md`. This is a bounded audit, not closure of every child-related provision or external enactment.
 
-## U-082 — section 1 “capture” operative-use gap confirmed (24 December 2026)
+## U-082 — section 1 “capture” operative-use audit (24 December 2026)
 
-A repository code search confirms no operative consumer of `CaptureQualification`/`IsDvaCapture`. Section 4(7)(a), 4A(9), 5(7)–(8), and 6(6)(b) continue to use separate capture propositions. The present model therefore does not prove that the document captured at each event is the same document satisfying the section 1 repository/manner/format definition. U-082 remains open. The next implementation must model distinct document instances and preserve each section's actor, record class and trigger; it must not reuse one generic capture proof for unrelated documents. Section 6A's commencement exception remains separate.
+The initial no-consumer finding is superseded. `DvaCaptureEventEvidence` and document-specific wrappers now link s 4(7)(a), s 4A(9), ss 5(7)–(8) and s 6(6)(b) to event triggers, document identities and clerk qualification. Exact-head full CI passed in run 51655691226 at code head `20c983461e9a83604d9fe38384dc367f8bdc2268`, including the executable inventory. U-082 remains open for complete document-universe assurance, omission/duplication resistance, provenance and external repository/directive evidence. Section 6A commencement remains separate under U-010/A3.
 
 
 ## Section 1 “care giver” — definition and consumer audit (24 December 2026)
@@ -2014,7 +2014,7 @@ Added `DvaCaptureEventEvidence`: the capture qualification's `DocumentId` must e
 
 ## Latest formalisation increment — capture consumers and typed close-relationship assessment (24 December 2026)
 
-The section 4A(9), 5(7)–(8) and 6(6)(b) capture links have been added to the previously integrated section 4(7)(a) capture model. `Section4ANoticeLifecycleCaptureLink`, `Section5ClerkDefinitionAndCaptureLink` and `Section6ClerkDefinitionAndCaptureLink` bind event records to clerk identity and qualification. Section 4 aggregate capture facts are now explicitly equated to the document-level application and enumerated affidavit/prescribed-information evidence. Verification examples exercise the section 4A notice trigger, section 5 respondent-return trigger, section 6 final-order trigger and section 4 aggregate/document correspondence. Current exact-head CI remains pending; U-082 stays open.
+The section 4A(9), 5(7)–(8) and 6(6)(b) capture links were added to the section 4(7)(a) model. `Section4ANoticeLifecycleCaptureLink`, `Section5ClerkDefinitionAndCaptureLink` and `Section6ClerkDefinitionAndCaptureLink` bind event records to clerk identity and qualification. Section 4 aggregate capture facts are explicitly equated to the document-level application and enumerated affidavit/prescribed-information evidence. Exact-head full CI passed in run 51655691226; U-082 stays open for document-universe and external evidence assurance.
 
 `DomesticRelationshipEvidence` now carries an optional `CloseRelationshipJudicialAssessment`; s 1(1)(f) cannot qualify without a present valid assessment. A new negative regression rejects a missing typed assessment despite otherwise valid residence evidence. The related-person alternative continues not to require shared residence. U-083 remains open.
 
