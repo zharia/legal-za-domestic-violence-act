@@ -71,3 +71,8 @@ This supplement closes the **structural identification** of the previously unnum
 ## Schedule SCA s 47(1) semantic anchor update — 24 December 2026
 
 The SCA s 47(1) interface now uses `ScheduleSuperiorCourtsActSection47Compliant` and typed judge-capacity/consent-authority mappings. The previous name `ScheduleSuperiorCourtsActProceedingPermitted` was withdrawn because it suggested that compliance with s 47(1) independently authorises a proceeding. The source-unit ID remains `DVA:schedule:SCA:s47(1):L2209`; source and tests are documented in `source/schedule-sca-s47-1-role-specific-consent-2026-12-24.md`. The B1 locator is still a candidate pending full A1/B1 authoritative reconciliation.
+
+
+## PHA s 10(5)(a) semantic anchor update — 24 December 2026
+
+The Schedule unit `DVA:schedule:PHA:s10(5)(a):L2191` now maps to `SchedulePHASection10Facts`, `SchedulePHASection10ComplainantLinked` and `SchedulePHARefusalProhibited`. The model distinguishes the condition/order competence qualifier from the protection-order limb and preserves same-complainant referential continuity. Detailed note: `source/schedule-pha-s10-5a-competence-and-identity-2026-12-24.md`. This is a semantic-anchor update; the B1 locator remains provisional pending authoritative source/version review.

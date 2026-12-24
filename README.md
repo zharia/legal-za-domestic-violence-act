@@ -632,6 +632,10 @@ The medical-practitioner, social-worker, educator and care-giver branches of `Is
 
 - [SCA s 47(1) role-specific subpoena consent formalisation](source/schedule-sca-s47-1-role-specific-consent-2026-12-24.md) — distinguishes the DVA summons/notice-of-motion exception from the separate subpoena-consent requirement and models the three statutory consent authorities. Positive/negative regressions passed exact-head full CI [51553349213](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51553349213) against semantic code head `0c23db3777bcb43a0ddbd16c33298b08109b7959`. PHA s 10(5)(a) remains the next Schedule semantic tranche.
 
+## Latest Schedule increment — PHA s 10(5)(a), 24 December 2026
+
+- [PHA s 10(5)(a) competence and complainant-identity formalisation](source/schedule-pha-s10-5a-competence-and-identity-2026-12-24.md) — preserves the separate protection-order and competent-condition/order outcomes, both disjunctive DVA-order gateway alternatives, and same-complainant identity continuity. Exact-head full CI [51554013413](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51554013413) passed against code head `4edf9bb1b87485235fa51356fdac7fa6b21e97c8`. All five Schedule limbs now have bounded Lean interfaces; complete source/version and legal-effect reconciliation remains open.
+
 ## Active execution handoff
 
 The authoritative continuation instructions, exact current commit/CI state, completed increments, unresolved source issues, operating constraints and immediate next tasks are maintained in [`docs/ACTIVE_EXECUTION_HANDOFF.md`](docs/ACTIVE_EXECUTION_HANDOFF.md). **Read that file first before continuing work.** The Act is not complete.

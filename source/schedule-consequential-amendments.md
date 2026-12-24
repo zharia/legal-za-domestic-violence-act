@@ -41,3 +41,12 @@ The DVA Schedule interface now models the separate s 47(1) clauses. A DVA applic
 The Lean predicate is `ScheduleSuperiorCourtsActSection47Compliant`, deliberately named as a subsection-compliance constraint rather than a proceeding-permission grant. Positive and negative tests cover each consent route, a non-DVA summons/notice-of-motion process, wrong/missing consent and the no-waiver boundary. Source unit `DVA:schedule:SCA:s47(1):L2209`; source note `source/schedule-sca-s47-1-role-specific-consent-2026-12-24.md`; exact-head full CI [51553349213](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51553349213) passed against semantic code head `0c23db3777bcb43a0ddbd16c33298b08109b7959`.
 
 The Schedule is still partial. PHA s 10(5)(a) remains the next semantic tranche; all five units require complete A1/B1/B2 source-version and legal-effect reconciliation, and independent legal review remains outstanding.
+
+
+## PHA s 10(5)(a) — competence qualifier and complainant identity (24 December 2026)
+
+The revised interface distinguishes the two statutory refusal outcomes. The protection-order limb is not made subject to an additional competence qualifier; the condition/other-order limb applies only where the court is competent to impose or make the relief under PHA s 10. The two DVA-order gateway alternatives remain disjunctive, and the refusal must be merely on the ground that other legal remedies are available to the complainant.
+
+The model binds the same complainant across DVA-order status, the other-remedy beneficiary and both refusal decisions. Positive and negative regressions cover both gateway alternatives, trigger boundaries, the competence qualifier and substituted-person mismatches. Source unit `DVA:schedule:PHA:s10(5)(a):L2191`; detailed note `source/schedule-pha-s10-5a-competence-and-identity-2026-12-24.md`; exact-head full CI [51554013413](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51554013413) passed against code head `4edf9bb1b87485235fa51356fdac7fa6b21e97c8`.
+
+All five Schedule limbs now have bounded Lean interfaces. Section 20/Schedule remains incomplete pending authoritative source/version/effective-date and B1/B2 legal-effect reconciliation, plus independent legal review.

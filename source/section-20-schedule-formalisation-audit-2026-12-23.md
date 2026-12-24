@@ -73,3 +73,12 @@ The prior generic consent Boolean has been replaced by typed judge-capacity and 
 Source unit `DVA:schedule:SCA:s47(1):L2209`; detailed source note `source/schedule-sca-s47-1-role-specific-consent-2026-12-24.md`. Positive regressions cover all three role/authority mappings. Negative regressions reject non-DVA summons/notice-of-motion process, wrong/absent subpoena consent, and an attempted DVA-exception waiver of subpoena consent. Exact-head full CI [51553349213](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51553349213) passed against semantic code head `0c23db3777bcb43a0ddbd16c33298b08109b7959`.
 
 The PHA s 10(5)(a) limb and the full source-unit/effective-date audit remain open. The Schedule and section 20 are not complete.
+
+
+## PHA s 10(5)(a) — competence and complainant continuity (24 December 2026)
+
+The revised PHA s 10(5)(a) predicate applies the competence qualifier only to refusal to impose a condition or make another order under PHA s 10; refusal to issue a protection order remains a separate protected outcome. The two DVA-order gateway alternatives are disjunctive. The same complainant identity is bound across DVA-order status, the other-remedy beneficiary and both refusal outcomes. “Merely on the grounds” remains a causal limitation, not a general bar to refusal on any other lawful ground.
+
+Source unit `DVA:schedule:PHA:s10(5)(a):L2191`; model `SchedulePHASection10ComplainantLinked` / `SchedulePHARefusalProhibited`; detailed note `source/schedule-pha-s10-5a-competence-and-identity-2026-12-24.md`. Positive, negative and boundary regressions passed exact-head full CI [51554013413](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51554013413), code head `4edf9bb1b87485235fa51356fdac7fa6b21e97c8`.
+
+All five amendment units now have bounded Lean interfaces. A1/B1/B2 source-unit hierarchy, authoritative effective intervals and complete legal-effect disposition remain open; the Schedule is not declared complete.

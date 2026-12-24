@@ -1691,3 +1691,15 @@ Exact-head full CI [51482184601](https://github.com/zharia/legal-za-domestic-vio
 The DVA Schedule's s 47(1) interface now distinguishes the DVA application exception from the independent subpoena-consent restriction. Subpoena consent is typed by the judge's capacity: head of court for an ordinary judge, Chief Justice for a head of court, and President of the Supreme Court of Appeal for the Chief Justice. The model does not treat s 47 compliance as a general grant of authority. Positive and negative regressions cover all three authority mappings, non-DVA summons/notice-of-motion process, incorrect/absent consent and the fact that a DVA application does not waive subpoena consent.
 
 Exact-head full CI [51553349213](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51553349213) passed against semantic code head `0c23db3777bcb43a0ddbd16c33298b08109b7959`. Source unit `DVA:schedule:SCA:s47(1):L2209`; source note `source/schedule-sca-s47-1-role-specific-consent-2026-12-24.md`. PHA s 10(5)(a) remains the next Schedule semantic tranche. Section 20/Schedule remains partial.
+
+
+## Latest verified Schedule increment — PHA s 10(5)(a) competence and complainant continuity (24 December 2026)
+
+The PHA s 10(5)(a) interface now preserves the statute's distinct protected outcomes. Refusal to issue a protection order is protected without an additional competence qualifier; refusal to impose a condition or make another order is protected only where the court is competent to impose or make that relief under PHA s 10. The two gateway alternatives remain disjunctive: the complainant is not in possession of a DVA harassment protection order, or is not in the process of applying for one. The causal limit remains refusal merely because other legal remedies are available to the complainant.
+
+The model binds the same complainant across DVA-order status, the other-remedy beneficiary and both PHA refusal outcomes. Positive and negative regressions cover both gateway alternatives, no-trigger/no-other-remedy boundaries, the competence qualifier and four substituted-person mismatches. Source unit `DVA:schedule:PHA:s10(5)(a):L2191`; source note `source/schedule-pha-s10-5a-competence-and-identity-2026-12-24.md`.
+
+Exact-head full CI [51554013413](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51554013413) passed against code head `4edf9bb1b87485235fa51356fdac7fa6b21e97c8`, including the executable model inventory. PHA s 10(5)(a) is now substantively modelled at the bounded DVA Schedule interface; Schedule-wide A1/B1/B2 source-version reconciliation and independent legal review remain open.
+
+
+**Next Schedule acceptance work:** reconcile all five provision-level amendment units to authoritative source/version/effective-date records and complete the B1/B2 legal-effect and semantic disposition. The bounded Lean interfaces exist for CPA s 40(1)(q), FCA Schedule 2 item 7(e), PHA ss 1(2) and 10(5)(a), and SCA s 47(1); this does not close the Schedule or section 20.

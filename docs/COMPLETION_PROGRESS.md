@@ -5233,7 +5233,7 @@ The Lean model is corrected to `ScheduleFirearmsOffenceBasis`, `ScheduleFirearms
 
 Source note: `source/schedule-fca-item-7e-offence-class-correction-2026-12-24.md`; B1 Schedule source-unit and B2 AR-091 descriptions corrected. Exact-head full CI [51480728687](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51480728687) passed against code head `8d4fdd5418868d7aec5fc2db9be571960d897dcc`.
 
-The former order-based model is superseded. The Schedule remains partial: PHA s 1(2), PHA s 10(5)(a), and Superior Courts Act s 47(1) still require further source/semantic review; independent legal review remains outstanding.
+The former order-based model is superseded. The Schedule remains partial pending complete source-version/effective-date and B1/B2 reconciliation across all five units, plus independent legal review.
 ## FCA Schedule 2 item 7(e) — s 103(2) conviction and exclusion gates (24 December 2026)
 
 The corrected offence-class model now also represents the surrounding s 103(2)(a) gateway: there must be a conviction for the DVA/PHA crime or offence; the offence must not already be contemplated in s 103(1); and the convicted person must be the person subject to the enquiry. The s 103(1) overlap is an explicit input, not a claim to formalise the whole FCA. This avoids treating every DVA/PHA offence as automatically entering the s 103(2) enquiry route.
@@ -5256,3 +5256,12 @@ The DVA Schedule's SCA s 47(1) interface is now more precisely formalised. The s
 Positive regressions cover all three role/authority combinations. Negative regressions reject a non-DVA summons/notice-of-motion process against a judge, an incorrect or absent subpoena consent authority, and a subpoena without consent even in a DVA application. Source unit: `DVA:schedule:SCA:s47(1):L2209`; Act 14/2021 s 27 and Schedule, GG 45824, printed folio 66; effective 14 April 2023 under Proclamation R.117/2023. Source note: `source/schedule-sca-s47-1-role-specific-consent-2026-12-24.md`.
 
 Exact-head full CI [51553349213](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51553349213) passed against semantic code head `0c23db3777bcb43a0ddbd16c33298b08109b7959`. A follow-on source-unit comment commit `c6e2179598811850f430d41b3c89aa9e0f048c7b` is awaiting its own exact-head workflow. PHA s 10(5)(a) remains the outstanding Schedule semantic tranche; full Schedule source/version reconciliation and independent legal review remain open.
+
+
+## Latest verified Schedule increment — PHA s 10(5)(a) competence and complainant continuity (24 December 2026)
+
+The PHA s 10(5)(a) interface now preserves the statute's distinct protected outcomes. Refusal to issue a protection order is protected without an additional competence qualifier; refusal to impose a condition or make another order is protected only where the court is competent to impose or make that relief under PHA s 10. The two gateway alternatives remain disjunctive: the complainant is not in possession of a DVA harassment protection order, or is not in the process of applying for one. The causal limit remains refusal merely because other legal remedies are available to the complainant.
+
+The model binds the same complainant across DVA-order status, the other-remedy beneficiary and both PHA refusal outcomes. Positive and negative regressions cover both gateway alternatives, no-trigger/no-other-remedy boundaries, the competence qualifier and four substituted-person mismatches. Source unit `DVA:schedule:PHA:s10(5)(a):L2191`; source note `source/schedule-pha-s10-5a-competence-and-identity-2026-12-24.md`.
+
+Exact-head full CI [51554013413](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51554013413) passed against code head `4edf9bb1b87485235fa51356fdac7fa6b21e97c8`, including the executable model inventory. PHA s 10(5)(a) is now substantively modelled at the bounded DVA Schedule interface; Schedule-wide A1/B1/B2 source-version reconciliation and independent legal review remain open.
