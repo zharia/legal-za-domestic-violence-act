@@ -1631,6 +1631,82 @@ def Regulation32Compliant
   Regulation32NonServiceCompliant nonService ∧
   Regulation32AmendedDocumentCompliant amended
 
+/-- Identity continuity across Regulation 11's service bundle and the
+common Regulation 32 return/proof records. The intended respondent remains
+the same person across the interim order, application, supporting affidavit
+and return; a different person may be the actual recipient only where the
+return records that distinction. -/
+structure Regulation11To32ServiceIdentityLink where
+  serviceEventIdentity : Nat
+  interimOrderServiceEventIdentity : Nat
+  applicationServiceEventIdentity : Nat
+  supportingAffidavitServiceEventIdentity : Nat
+  serviceReturnEventIdentity : Nat
+  electronicProofServiceEventIdentity : Option Nat
+  intendedRespondentIdentityInOrder : Nat
+  intendedRespondentIdentityInApplication : Nat
+  intendedRespondentIdentityInSupportingAffidavit : Nat
+  intendedRespondentIdentityInReturn : Nat
+  actualPersonServedIdentity : Nat
+
+structure Regulation11To32ServiceJoin where
+  interimOrderService : Regulation11InterimOrderService
+  authority : Regulation32ServiceAuthority
+  serviceReturn : Regulation32ServiceReturn
+  electronicProof : Regulation32ElectronicProof
+  nonServiceAndAlternative : Regulation32NonServiceAndAlternative
+  amendedDocument : Regulation32AmendedDocument
+  identityLink : Regulation11To32ServiceIdentityLink
+
+def Regulation11To32ServiceIdentityLinked
+    (j : Regulation11To32ServiceJoin) : Prop :=
+  let l := j.identityLink
+  l.intendedRespondentIdentityInOrder =
+    l.intendedRespondentIdentityInApplication ∧
+  l.intendedRespondentIdentityInOrder =
+    l.intendedRespondentIdentityInSupportingAffidavit ∧
+  l.intendedRespondentIdentityInOrder =
+    l.intendedRespondentIdentityInReturn ∧
+  (j.serviceReturn.personServedWasNotIntendedRecipient →
+    l.actualPersonServedIdentity ≠ l.intendedRespondentIdentityInOrder) ∧
+  (¬ j.serviceReturn.personServedWasNotIntendedRecipient →
+    l.actualPersonServedIdentity = l.intendedRespondentIdentityInOrder) ∧
+  l.interimOrderServiceEventIdentity = l.serviceEventIdentity ∧
+  l.applicationServiceEventIdentity = l.serviceEventIdentity ∧
+  l.supportingAffidavitServiceEventIdentity = l.serviceEventIdentity ∧
+  l.serviceReturnEventIdentity = l.serviceEventIdentity ∧
+  ((j.electronicProof.electronicTransmissionUsed ∨
+    j.electronicProof.electronicFilingUsed) →
+      l.electronicProofServiceEventIdentity = some l.serviceEventIdentity) ∧
+  (¬ (j.electronicProof.electronicTransmissionUsed ∨
+      j.electronicProof.electronicFilingUsed) →
+        l.electronicProofServiceEventIdentity = none)
+
+def Regulation11To32ServiceJoinCompliant
+    (j : Regulation11To32ServiceJoin) : Prop :=
+  Regulation11Compliant j.interimOrderService ∧
+  Regulation32Compliant j.authority j.serviceReturn j.electronicProof
+    j.nonServiceAndAlternative j.amendedDocument ∧
+  j.interimOrderService.serviceMode = j.authority.serviceMode ∧
+  j.serviceReturn.serviceOccurred ∧
+  ¬ j.serviceReturn.nonServiceOccurred ∧
+  (j.interimOrderService.serviceMode = .inPerson →
+    (j.serviceReturn.serviceWasByHand ∧
+     ¬ j.electronicProof.documentServedElectronically)) ∧
+  (j.interimOrderService.serviceMode = .electronic →
+    (¬ j.serviceReturn.serviceWasByHand ∧
+     j.electronicProof.electronicTransmissionUsed ∧
+     j.electronicProof.documentServedElectronically)) ∧
+  Regulation11To32ServiceIdentityLinked j
+
+theorem regulation11_to_regulation32_preserves_respondent_identity
+    (j : Regulation11To32ServiceJoin)
+    (h : Regulation11To32ServiceJoinCompliant j) :
+    j.identityLink.intendedRespondentIdentityInOrder =
+      j.identityLink.intendedRespondentIdentityInReturn := by
+  rcases h with ⟨_, _, _, _, _, _, _, hIdentity⟩
+  exact hIdentity.2.2.2.1
+
 theorem regulation32_return_deadline_is_24_hours
     (r : Regulation32ServiceReturn)
     (h : Regulation32ReturnCompliant r)
