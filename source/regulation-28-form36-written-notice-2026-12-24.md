@@ -4,7 +4,7 @@
 **Primary source:** [Official Gazette PDF](https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf), printed pp. 281–282 (Regulation 28) and pp. 353–354 (Form 36).  
 **Act dependency:** DVA s 8(4)(c)–(d); offence is stated in the Regulation itself and relates to the notice issued in the s 8(4)(c) process.  
 **Lean:** `DomesticViolence/RegulationSemantics.lean`; regressions in `DomesticViolence/Verification.lean`.  
-**Code head:** `ffd4426e17ed37749a7a7c79c0076f46c14168d3`; exact-head CI run [51602597808](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51602597808) was queued when this note was written. Do not treat this increment as CI-verified until that exact-head run succeeds.
+**Verified code head:** `035f053b4a4848fa124a8dec9a9eb982fd176dec`; Exact-head full CI [51603643867](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51603643867) passed against `035f053b4a4848fa124a8dec9a9eb982fd176dec`, including Lean build, proof-hole checks and executable model inventory.
 
 ## Regulation 28(1): Form 36 and ICMS
 
@@ -30,7 +30,7 @@ The court **may**, rather than must, issue a warrant. The model represents a dis
 
 `Regulation28IdentityLink` joins the same case, respondent, police member, hearing and notice across Form 36, the ICMS record, docket, clerk copy, handing/explanation certificate and duplicate notice. Regressions cover a valid notice; a missing hearing time; missing ICMS capture; either attendance-failure limb; the one-year imprisonment boundary and an overlong sentence; lawful discretionary non-issuance; a substituted duplicate notice; missing proof of handing; and a substituted respondent in the duplicate.
 
-Exact-head full CI remains pending at the time of writing. Once complete, update this note and the handoff with its conclusion.
+Exact-head full CI [51603643867](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51603643867) passed against `035f053b4a4848fa124a8dec9a9eb982fd176dec`, including Lean build, proof-hole checks and executable model inventory. The earlier failed proof runs [51602597808](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51602597808) and [51603285514](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51603285514) were corrected; their failures are retained as part of the audit trail.
 
 ## Limitations
 

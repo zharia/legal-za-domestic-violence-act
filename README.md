@@ -14,7 +14,7 @@ The next task must be selected from the [controlling checklist](docs/OUTSTANDING
 
 ## Latest execution — Regulation 28 (24 December 2026)
 
-Regulation 28 now models Form 36's substantive content, ICMS capture, the two distinct SAPS copy routes, failure-to-appear/remain offence conditions and sentence boundary, and the court's discretionary warrant power on the duplicate-notice evidence. Case/respondent/member/hearing/notice identities are joined across the relevant records. Exact-head CI [51602597808](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51602597808) was queued at documentation time; verification remains pending.
+Regulation 28 now models Form 36's substantive content, ICMS capture, the two distinct SAPS copy routes, failure-to-appear/remain offence conditions and sentence boundary, and the court's discretionary warrant power on the duplicate-notice evidence. Case/respondent/member/hearing/notice identities are joined across the relevant records. Exact-head full CI [51603643867](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51603643867) passed against code head `035f053b4a4848fa124a8dec9a9eb982fd176dec`.
 
 Source note: [Regulation 28 Form 36 notice](source/regulation-28-form36-written-notice-2026-12-24.md). Next: Regulation 29 Form 37 final-order notification and Regulation 32 service/capture integration.
 

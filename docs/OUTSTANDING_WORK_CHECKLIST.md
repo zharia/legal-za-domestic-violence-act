@@ -1856,3 +1856,10 @@ Regulation 26 now models the Form 34 affidavit, protection ground, executed-and-
 Regulation 28 now has typed Form 36 content, ICMS and police-copy duties, separate failure-to-appear/remain offence conditions, conviction/sentence constraints, and a discretionary warrant gateway requiring the same duplicate notice, proof of handing, failure and court satisfaction. Exact-head CI [51602597808](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51602597808) was queued at documentation time.
 
 **Next:** Regulation 29 Form 37 notification, area-specific station commander, National Commissioner, 24-hour limit, Regulation 32 service and post-service ICMS capture.
+
+
+### Regulation 28 — verified
+
+Exact-head full CI [51603643867](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51603643867) passed against `035f053b4a4848fa124a8dec9a9eb982fd176dec`, including executable model inventory. Earlier failed proof runs were corrected; see the Active Execution Handoff verification correction record.
+
+**Next executable task:** Regulation 29 Form 37 final-order notification and its area-specific station commander, National Commissioner, 24-hour deadline, Regulation 32 service and post-service ICMS capture.

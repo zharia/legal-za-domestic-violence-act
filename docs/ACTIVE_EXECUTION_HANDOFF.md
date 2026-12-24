@@ -7,8 +7,8 @@
 **Verified SCA source-anchor code head:** `c6e2179598811850f430d41b3c89aa9e0f048c7b` — exact-head full CI [51553602565](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51553602565) passed.  
 **Verified PHA s 10(5)(a) semantic code head:** `4edf9bb1b87485235fa51356fdac7fa6b21e97c8` — exact-head full CI [51554013413](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51554013413) passed.  
 **Latest verified code head:** `a490265c022c4fce665a648c7828df6b2f683e31` — Regulation 27 Form 35 breach affidavit and police bundle; exact-head full CI [51592354997](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51592354997) passed.  
-**Current code head (verification pending):** `ffd4426e17ed37749a7a7c79c0076f46c14168d3` — Regulation 28 Form 36 written notice, typed content, identity joins, offence/sentence boundaries and discretionary warrant gateway; exact-head CI [51602597808](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51602597808) was queued at handoff update.  
-**Main branch continuity:** current `main` is `ffd4426e17ed37749a7a7c79c0076f46c14168d3`; fetch current `main` before the next write.  
+**Latest verified code head:** `035f053b4a4848fa124a8dec9a9eb982fd176dec` — Regulation 28 Form 36 notice, typed content, identity continuity, offence/sentence boundaries and discretionary warrant gateway; exact-head full CI [51603643867](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51603643867) passed, including the executable model inventory.  
+**Main branch continuity:** latest verified code head `035f053b4a4848fa124a8dec9a9eb982fd176dec` is current `main` at reconciliation. Fetch current `main` before the next write.  
 **Mission status:** INCOMPLETE. The required outcome is a complete, source-traceable Lean formalisation of the whole Domestic Violence Act 116 of 1998, including amendments, inserted provisions, Schedule, exceptions, discretion, actors, duties, remedies, offences, penalties and commencement/version effects. Do not stop after a progress report or a passing build.
 
 ## 1. Exact task
@@ -488,3 +488,8 @@ Identity continuity joins case, respondent, police member, hearing and notice ac
 Source note: `source/regulation-28-form36-written-notice-2026-12-24.md`. Code head `ffd4426e17ed37749a7a7c79c0076f46c14168d3`; exact-head CI [51602597808](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51602597808) was queued at time of update. Verification must be reconciled before marking complete.
 
 **Next executable task:** Regulation 29 Form 37 final-order notification, area-specific station commander, National Commissioner, 24-hour limit, Regulation 32 service and ICMS capture-after-service; then Regulations 30–31. Reconcile Reg 27–28 source units and update the B2 crosswalk.
+
+
+### Verification correction record
+
+The first Regulation 28 CI run [51602597808](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51602597808) correctly failed on proof obligations in the new concrete regressions. A first repair attempt also failed because `decide` could not synthesise decidability for the model's Prop-valued fields. The final correction restored all unrelated verification proofs, unfolded the base structures in record-update counterexamples, and corrected the duplicate-notice fixture to carry the same notice identity. Exact-head full CI [51603643867](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51603643867) passed, including Lean build, proof-hole scan and executable model inventory. The failed attempts remain visible in CI and are not represented as passing evidence.
