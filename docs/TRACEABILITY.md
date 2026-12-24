@@ -1970,3 +1970,8 @@ The existing `CaptureQualification`/`IsDvaCapture` predicate represents reposito
 
 
 **Disposition — RESOLVED (bounded communication-to-harassment tranche), 24 December 2026.** Exact-head CI [51647544684](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51647544684) passed at code head `f0024a42b079b4cb1e3005c1ac5131c08371632c`, including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The typed event/content classes and identity join are now accepted for the identified paragraph (c), (d), (h) and (i) routes. This closes U-084 only; it does not close all harassment semantics or the wider A5 52-term consumer audit.
+
+
+## Complainant definition — domestic-relationship input boundary (24 December 2026)
+
+The section 1 “complainant” definition is B1-validated as one unnumbered parent; its child-in-care extension is age-qualified through `IsChild`, and the s 4(1) applicant link binds applicant identity to the assessed person. U-085 records a separate dependency question: `ComplainantDefinitionAssessment` receives an abstract `DomesticRelationship` record from `Model.lean` but does not consume the route-specific `DomesticRelationshipEvidence` / `DomesticRelationshipEstablished` predicate in `Definitions.lean`. The close-relationship-and-shared-residence route therefore needs either an explicit upstream prequalification contract or a direct same-party evidence link. This does not reopen the existing child-in-care age or s 4 applicant-identity regressions. Source: `source/b1-primary-source-reconciliation-section-1-complainant-2026-12-24.md`.
