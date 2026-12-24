@@ -950,3 +950,6 @@ The section 4(1) complainant link now requires route-specific DomesticRelationsh
 
 
 **U-085 acceptance — 24 December 2026:** exact-head full CI [51650965786](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51650965786) passed against code head `83f370734b3e3d0d7d2e1ed8812ed1bc47c79cf2`, including full Lean build and executable model inventory. The s 4(1) complainant consumer now requires same-party, route-matched domestic-relationship evidence across all six statutory routes. The adjacent respondent definition has the corresponding evidence-backed relationship link. U-085 is resolved for this bounded scope; U-086 remains open for third-party actor outsider-status evidence.
+
+
+**Verification correction (25 December 2026):** workflow 51675242674 failed in executable inventory after the Lean build succeeded; its log identified two malformed tactic-proof blocks in the new section 6 projection theorems. Corrected in code commit `c1b62083e1c1bb651caaece514ba234387de0f83`. Exact-head workflow [51675417813](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51675417813) is pending. The earlier run is not acceptance evidence.
