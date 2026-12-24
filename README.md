@@ -12,7 +12,11 @@ The next task must be selected from the [controlling checklist](docs/OUTSTANDING
 
 
 
-## Latest formalisation correction — section 17(3) cross-reference (24 December 2026)
+## Latest A1/B1 source increment — section 18 hierarchy (24 December 2026)
+
+The B1 ledger now reconciles s 18's component-specific history across Act 1/2011 and Act 14/2021. It distinguishes the current 2021 text in s 18(1), (2) and (4)(a), retained 2011 text in s 18(4)(b) and s 18(5)(c)–(d), and original text in s 18(3) and s 18(5)(a)–(b). The two unnumbered s 18(1) scope and authorisation clauses are separate B1 units. The enacted s 18(5)(d)(iii)-only text is preserved against the later display variance. Source note: [section 18 B1 source reconciliation](source/b1-primary-source-reconciliation-section-18-2026-12-24.md). No Lean code changed in this source tranche.
+
+## Previous formalisation correction — section 17(3) cross-reference (24 December 2026)
 
 The official Act 14/2021 Gazette and Department of Justice consolidation both confirm that s 17(3) cites s 5B(11)(a)–(d), matching the four offence paragraphs. The former U-077 discrepancy was a source-note/model error. `Offences.lean` and `Verification.lean` now encode and prove the exact correspondence. Source record: [U-077 correction](source/section-17-s5b-cross-reference-verification-correction-2026-12-24.md). Exact-head full CI [51634289768](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51634289768) passed, including the full Lean build and executable model inventory; a preceding s 5B verification-proof defect was corrected before this accepted head.
 
