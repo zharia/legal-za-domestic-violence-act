@@ -5286,3 +5286,8 @@ The model now explicitly records whether a related person appeared hurt or threa
 The prescribed Form 10 court-order terms under regulation 10(2) are now modelled and included in `Regulation10Compliant`. The model includes the court's preconditions, immediate post-receipt complainant contact using an Annexure means, shared-residence hand-service attempt, private communication and wellbeing ascertainment, conditional entry/force threshold, unserved-notice contact with complainant or representative, and six-hour return by hand/electronically.
 
 The six-hour Form 10 return and the regulation 10(5)(b)(iv)–(v) 12-hour post-service/post-inability return periods are represented separately. Their legal relationship remains unresolved and must be reviewed independently. The Form 9–10 join already links application and notice captures to the same workflow case reference; respondent and station-commander returns and Form 11/ICMS capture remain to be joined. Exact-head CI [51560401298](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51560401298) passed.
+
+
+## Form 10 validity and expiry-report addendum — 24 December 2026
+
+The Form 10 model now includes service/expiry dates, the condition that expiry not precede service, the station-commander/delegate expiry-report actor category, and the requirement to report to court within 48 hours after expiry. This is distinct from Form 11's member-to-clerk report within 48 hours after expiry of the notice period. Case-specific identity linkage for the expiry-report actor remains outstanding. Verified by exact-head CI [51562142803](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51562142803).

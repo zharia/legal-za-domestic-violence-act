@@ -6,7 +6,7 @@
 **Verified SCA semantic code head:** `0c23db3777bcb43a0ddbd16c33298b08109b7959` — exact-head full CI [51553349213](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51553349213) passed.  
 **Verified SCA source-anchor code head:** `c6e2179598811850f430d41b3c89aa9e0f048c7b` — exact-head full CI [51553602565](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51553602565) passed.  
 **Verified PHA s 10(5)(a) semantic code head:** `4edf9bb1b87485235fa51356fdac7fa6b21e97c8` — exact-head full CI [51554013413](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51554013413) passed.  
-**Latest verified code head:** `e2339da47f3232ab0c7444af69d9c83ae30d6689` — prescribed Form 10 court-order conditions integrated into Regulation 10 compliance; exact-head full CI [51560401298](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51560401298) passed, including executable model inventory.  
+**Latest verified code head:** `e8dddca73914344f82846f0e09e5df6852ab0c70` — Form 10 validity/expiry reporting and distinct service semantics integrated; exact-head full CI [51562142803](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51562142803) passed, including executable model inventory.  
 **Main branch continuity:** the latest verified code head is `bc426b8c000bcf404526401191bb7e6412fdf453`; subsequent commits in this handoff tranche are documentation-only descendants. Fetch current `main` before the next write.  
 **Mission status:** INCOMPLETE. The required outcome is a complete, source-traceable Lean formalisation of the whole Domestic Violence Act 116 of 1998, including amendments, inserted provisions, Schedule, exceptions, discretion, actors, duties, remedies, offences, penalties and commencement/version effects. Do not stop after a progress report or a passing build.
 
@@ -319,3 +319,10 @@ Form 10's regulation 10(2) terms are now modelled within Regulation 10 complianc
 The Form 9–10 repository join is no longer wholly outstanding: application and notice capture records are bound to the same case/unique reference as the Regulation 10 workflow. Extend it to the respondent and station-commander return captures and Form 11/ICMS capture.
 
 Exact-head full CI [51560401298](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51560401298) passed against `e2339da47f3232ab0c7444af69d9c83ae30d6689`.
+
+
+### Form 10 validity and expiry reporting — 24 December 2026
+
+The verified model now records the Form 10 order's service and expiry dates, requires expiry not to precede service, constrains the expiry-report actor to station commander or delegate, and requires the expiry report to court within 48 hours. This is distinct from Form 11, which the assigned member files with the clerk within 48 hours after expiry of the notice period. The expiry-report actor's case-specific person identity is still not linked.
+
+Exact-head full CI [51562142803](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51562142803) passed against `e8dddca73914344f82846f0e09e5df6852ab0c70`.
