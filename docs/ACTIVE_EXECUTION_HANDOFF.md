@@ -903,3 +903,12 @@ The model deliberately does not infer authentication, admissibility, truth, judi
 **Verification:** code head `a9ca8d111efc92afadecdb31ce844cbcb3f9e867` has been pushed to main. No workflow run was returned for that exact SHA at the time of this update. The tranche is implemented but NOT CI-accepted; obtain exact-head proof-hole scan, Lake resolution, full Lean build and executable inventory before acceptance.
 
 **Next parallel tasks:** verify the s 6(1A)/s 6(2) source-to-model coverage against all existing hearing paths; continue A5 child/definition consumer reconciliation; and advance A1/A3 source authority/commencement checks without conflating s 6A commencement with the extant capture duties. Continue directly on main; no branches or PRs.
+
+
+## Latest implementation correction — section 6 evidence discretion (24 December 2026)
+
+The U-087 lifecycle implementation is now integrated with the section 6 hearing routes. During the integration review, an existing semantic overconstraint was identified: `Section6NoAppearanceWithoutInterim` and `Section6OpposedHearing` treated further oral/affidavit evidence as mandatory in every hearing. The enacted provisions make further evidence a matter the court may direct. Both predicates now require prior s 5(1) evidence to be considered, and condition further-evidence consideration on an express court direction.
+
+The new wrappers `Section6NoAppearanceEvidenceLifecycleLinkedCompliant` and `Section6OpposedHearingEvidenceLifecycleLinkedCompliant` ensure that the route-level direction proposition matches the per-item evidence lifecycle record. Regressions accept no-direction/no-further-evidence cases, reject directed-but-unconsidered evidence, and test positive item/stage linkage and mismatched direction flags.
+
+**Code head:** `e94c00ee7070e4de2ef114362187cc156ef17fa4`. No exact-head workflow run has yet been returned. This work is implemented but NOT CI-accepted. Continue on main; no branches or PRs.
