@@ -1,0 +1,32 @@
+# Section 1 “complainant” — B1 source hierarchy and model boundary
+
+**Date:** 24 December 2026  
+**Primary sources:** Domestic Violence Act 116 of 1998, GG 19537, printed p. 2; Domestic Violence Amendment Act 14 of 2021, s 2, GG 45824, printed p. 6.  
+**Existing exact-text record:** `source/section-1-historical-definition-identity-ledger.md`; existing model/consumer note: `source/section-1-child-and-caregiver-definitions.md`.
+
+## 1. B1 hierarchy
+
+Canonical parent: `DVA:s1-def:L142:complainant`.
+
+The “complainant” definition is one unnumbered definition parent under s 1(1). It has no enacted lettered paragraph children. The closing phrase “including any child in the care of the complainant” is part of the same definition parent; it is not a separately labelled source unit. The existing historical identity ledger records the original Act text at GG 19537, printed p. 2, and the 2021 substituted-section text at GG 45824, printed p. 6, as word-for-word retained for this defined-term identity. The definition was not amended by Act 31 of 2008 and has no substantive 2021 amendment marking.
+
+The existing B1 locator is validated; no new source-unit rows are added. No fresh page-image inspection is claimed; this note relies on the existing original-Gazette and Act 14 page-image collation recorded in the historical identity ledger.
+
+## 2. Existing B2 model and section 4 consumer
+
+`ComplainantDefinitionAssessment.Qualifies` in `DomesticViolence/Model.lean` requires:
+- the principal complainant identity to match the complainant in the supplied domestic-relationship record;
+- the assessed person to be the principal complainant, OR a child in that complainant’s care who is under 18; and
+- the principal complainant to have been or allegedly been subjected to an act of domestic violence.
+
+The child-in-care extension therefore does not require the child independently to satisfy the subjected/allegedly-subjected limb, but it does consume the strict under-18 `IsChild` predicate. The s 4(1) link in `DomesticViolence/Application.lean` binds the applicant identity to the assessed person and preserves the ordinary ex parte, prescribed-form, prescribed-manner and jurisdiction conditions. Existing regressions cover the principal complainant, a 17-year-old child in care, mismatched applicant identity, age 18 and missing principal-complainant status. This is a bounded existing model/consumer result; no Lean changes are made in this source-hierarchy tranche.
+
+## 3. U-085 — relationship qualification boundary
+
+The current complainant assessment accepts a `DomesticRelationship` record from `Model.lean`, whose `basis` is one of six statutory route labels. It does not itself consume `DomesticRelationshipEvidence` / `DomesticRelationshipEstablished` from `Definitions.lean`. In particular, the close-relationship-and-shared-residence basis can be represented without requiring the court-evaluative close-relationship condition and shared/former-shared residence in the same assessment. It is not yet clear whether `principalRelationship` is intended as an already-established legal fact supplied by a prior process, or whether the complainant-definition predicate is meant to validate the underlying relationship.
+
+U-085 records this model boundary. If the relationship is an assumed prequalified input, document that contract and ensure the producer supplies a valid statutory relationship. Otherwise, link the complainant assessment to same-party `DomesticRelationshipEvidence` and `DomesticRelationshipEstablished`, preserving the court-assessment and shared-residence requirements for route (f). Do not duplicate or weaken the six statutory routes.
+
+## 4. Scope
+
+This note validates the complainant definition’s B1 parent and records the existing child-in-care semantics. It does not close U-085, the full 52-term A5 use audit, A1 source currency, A3 s 6A commencement evidence or independent South African legal review.
