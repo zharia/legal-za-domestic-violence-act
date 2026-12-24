@@ -5447,3 +5447,10 @@ The earliest incomplete checklist gate remains A1. The bounded official-copy/cor
 Source records updated: `source/act14-section-1-official-copy-corrigendum-check.md`, `source/section-1-statutory-text-collation.md`, `docs/UNRESOLVED_ISSUES.md`, `docs/OUTSTANDING_WORK_CHECKLIST.md` and `README.md`.
 
 **Disposition:** this closes only the 24 December bounded official-source recheck. U-053 remains open for formal Department/Government Printer clarification or a later promulgated correction. A1 remains open; A3's s 6A commencement evidence, B1/B2 paragraph-level disposition, the rest of the operative Act semantics and independent South African legal review remain outstanding. No Lean code changed. The documentation commit's CI must be checked against its exact resulting head; the prior code-head run is not CI for this documentation commit.
+
+
+## Supplementary delegated-instrument increment — Regulations 30–34 (24 December 2026)
+
+The exact-head code increment `5bbda98a6ccbf8960b637ba1062cea9940415a05` passed full CI [51610978458](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51610978458). Regulation 30 Form 38 and Regulation 31 Form 39 now link the same case, application, parties, applicant, existing order and requested relief. Regulation 33 distinguishes the appeal/review register from ICMS and repository capture. Regulation 34 preserves discretion in State payment of service costs and models the one-or-both-party means test and witness-assistance reference.
+
+Source note: `source/regulations-30-34-variation-appeal-assistance-2026-12-24.md`. This is supplementary C/D progress only. **A1 remains the earliest incomplete gate and the controlling execution priority.** The whole Act and the complete delegated-instrument source-unit audit remain open.

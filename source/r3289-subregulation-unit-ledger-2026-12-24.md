@@ -192,3 +192,21 @@ Form 36's certificate content is represented: the SAPS member certifies handing 
 | R3289:29(3) | Regulation 29(3) | After service, clerk captures Form 37 and return of service on ICMS. | Both services must precede capture; Form 37 and both returns must be captured. |
 
 Form 37 fields and the case/party/order/recipient/station/area/clerk/form identity chain are represented. Exact-head full CI [51605267944](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51605267944) passed against `b4a0d2a5a6dd9372f36282ea8f5e0268f6f67d51`. The forward-reference failure in run [51604410476](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51604410476) was corrected by placing the Regulation 29 model after the Regulation 32 definitions it consumes.
+
+
+## Regulations 30–34 source-unit disposition — 24 December 2026
+
+| Source-unit ID | Enacted unit | Semantic content | Lean disposition at code head 5bbda98a6ccbf8960b637ba1062cea9940415a05 |
+|---|---|---|---|
+| R3289:30(1) | Regulation 30(1) | Form 38 application for variation or setting aside. | Typed Form 38 affidavit/content predicate; applicant role and party identity linked; existing order and Form 38 identities joined. |
+| R3289:30(2) | Regulation 30(2) | Submit application by hand or electronically to clerk. | Typed submission channel; filing required; Form 38 annexure copy-to-other-party instruction represented with recipient identity continuity. |
+| R3289:31(1) | Regulation 31(1) | Form 39 notice of variation or setting aside. | Typed Form 39 content, applicant role and requested relief; variation particulars conditional on court outcome. |
+| R3289:31(2)(a)–(b) | Regulation 31(2) | Clerk forwards notice to complainant and respondent personally or electronically. | Separate party forwarding records; hand route requires certified copy under Reg 32(2)(b)(ii); electronic route remains distinct. |
+| R3289:33(1) | Regulation 33(1) | Clerk maintains appeal/review register. | Clerk-maintainer identity and register maintenance represented. |
+| R3289:33(2)(a)–(c) | Regulation 33(2) | Register all appeal/review notices, outcomes and related court orders. | Notice/outcome and conditional related-order register entries represented. |
+| R3289:33(3)(a) | Regulation 33(3)(a) | Capture notices and court orders on outcome on ICMS. | Notice ICMS capture required; outcome court-order capture required when such order exists. |
+| R3289:33(3)(b) | Regulation 33(3)(b) | Upload and capture notices and outcomes on integrated electronic repository. | Notice and outcome repository uploads required; identities joined to matter/register. |
+| R3289:34(1) | Regulation 34(1) | Court may direct State to pay service costs after considering proof if complainant/respondent/both lack means at time service is required. | Discretion preserved; order implies one or both party means conditions, proof considered, court satisfaction, costs identified and State-payment direction. |
+| R3289:34(2) | Regulation 34(2) | Magistrates' Courts Act provisions apply to financial assistance for witnesses. | Separate conditional witness-assistance reference represented; no external tariff machinery imported. |
+
+Exact-head full CI [51610978458](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51610978458) passed against `5bbda98a6ccbf8960b637ba1062cea9940415a05`. This supplementary delegated-instrument work does not close A1 or change the principal-Act-first execution priority. See `source/regulations-30-34-variation-appeal-assistance-2026-12-24.md`.

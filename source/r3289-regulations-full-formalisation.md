@@ -261,3 +261,12 @@ Source note: `source/regulation-28-form36-written-notice-2026-12-24.md`. Exact-h
 Regulation 29 now has typed Form 37 content, a closed four-way respondent-area basis, separate National Commissioner and area-specific station commander recipients, the "as soon as reasonably possible" predicate and the 24-hour outer limit. Both recipient services are separately represented and consume Regulation 32 return semantics. The ICMS capture predicate requires service to both recipients first. The identity link joins the case, parties, final order, station commander, station, respondent area, National Commissioner, clerk and Form 37 across the chain.
 
 Source note: `source/regulation-29-form37-final-order-notification-2026-12-24.md`. Exact-head full CI [51605267944](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51605267944) passed against `b4a0d2a5a6dd9372f36282ea8f5e0268f6f67d51`.
+
+
+## Regulations 30–34 — Form 38/Form 39, appeals and assistance
+
+The Regulation 30–31 model joins the Form 38 filing and Form 39 notice to the same case, application, parties, applicant, existing protection order and requested relief. Each recipient's Form 39 forwarding is separate and applies the Reg 32 hand/electronic requirements. Regulation 33 distinguishes register entries from ICMS and repository capture, and conditionally captures outcome court orders. Regulation 34 models the discretionary State service-cost order and the complainant/respondent/both means test, with the witness-assistance Magistrates' Courts Act reference kept separate.
+
+Source note: `source/regulations-30-34-variation-appeal-assistance-2026-12-24.md`. Exact-head full CI [51610978458](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51610978458) passed against `5bbda98a6ccbf8960b637ba1062cea9940415a05`.
+
+This is supplementary delegated-instrument progress; it does not displace the principal-Act A1 source-authority gate.

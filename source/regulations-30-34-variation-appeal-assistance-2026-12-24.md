@@ -1,0 +1,34 @@
+# Regulations 30–34 — variation, appeal/review register and financial assistance
+
+**Instrument:** Domestic Violence Regulations, 2022, GN R.3289, Government Gazette 48428, RG 11572, 14 April 2023.  
+**Primary source:** [Official Gazette PDF](https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf), Regulations 30–31 at printed p. 19; Regulations 33–35 at printed p. 22; Forms 38–39 at printed pp. 91–94.  
+**Lean:** `DomesticViolence/RegulationSemantics.lean`; regressions in `DomesticViolence/Verification.lean`.  
+**Verified code head:** `5bbda98a6ccbf8960b637ba1062cea9940415a05`; exact-head full CI [51610978458](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51610978458) passed, including pinned Lean build, proof-hole scan and executable model inventory.
+
+## Regulation 30 — Form 38 application
+
+The application must substantially correspond with Form 38 and be submitted to the clerk by hand or electronically. The Form 38 annexure directs that a copy be forwarded to the other party. The typed model records the applicant's role (complainant or respondent), binds the applicant to that party, links the existing protection order and applicant to Form 38, and binds the other-party identity to the forwarded copy. It represents the affidavit/declaration, reasons, signature/date and oath/affirmation certification, including commissioner-of-oaths particulars. Variation terms are conditional on variation being requested; they are not imposed on an application solely seeking to set aside the order.
+
+## Regulation 31 — Form 39 notice and forwarding
+
+The notice must substantially correspond with Form 39. The clerk must forward it separately to the complainant and respondent, either by handing it to them personally or sending it electronically. The model gives each recipient a separate forwarding event. Hand forwarding requires a certified copy under Regulation 32(2)(b)(ii); electronic forwarding is a separate permitted mode. Form 39 records the applicant's role and requested relief separately from the court's outcome; variation terms are required only where the court varies the order.
+
+## End-to-end Regulation 30–31 continuity
+
+`Regulation30To31Workflow` binds the Form 38 application and Form 39 notice to the same case, application, complainant, respondent, applicant, existing protection order and requested relief. The court's actual outcome remains independent of the relief requested. Regressions reject a substituted case, substituted applicant and altered relief in Form 39. Additional Reg 31 regressions reject wrong-party forwarding, uncertified hand forwarding and failure to forward to the respondent; the set-aside branch is accepted without variation terms.
+
+## Regulation 33 — appeals and reviews
+
+The model distinguishes the clerk-maintained register from the ICMS and repository capture duties. It binds one appeal/review matter, notice, outcome, related order and clerk across records. It requires notice and outcome register entries, registration of a related court order when one exists, ICMS capture of the notice and any court order made on the outcome, and repository upload of the notice and outcome. Regressions reject matter substitution, omitted related-order register entry and missing outcome repository upload; an outcome without an outcome court order does not acquire an invented ICMS order-capture duty.
+
+## Regulation 34 — financial assistance
+
+The court's power to direct the State to pay service costs is discretionary, not mandatory merely because a party lacks means. If an order is made, the model requires the complainant, respondent or both to lack means at the time service is required; the court must have considered such proof as it requires, be satisfied of the lack of means, identify the service costs and direct the State to pay. Separate regressions cover complainant-only, respondent-only and both-party cases, and reject an order without a means finding. Witness financial assistance is treated separately: where it is in issue, the Magistrates' Courts Act provisions must govern it.
+
+## Verification history and limitations
+
+An intermediate Regulation 33/34 build passed but its executable inventory exposed a stale Form 39 fixture field; the fixture was corrected. A later end-to-end Reg 30–31 run exposed omitted case/application identity values in the Form 38 fixture; the Form 38 and Form 39 fixtures were aligned to the same case and application. Exact-head full CI [51610978458](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51610978458) passed at `5bbda98a6ccbf8960b637ba1062cea9940415a05`. Failed runs [51609350910](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51609350910), [51610266398](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51610266398) and [51610701126](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51610701126) remain in the audit trail and are not represented as successful verification.
+
+Form 38/Form 39 content predicates remain typed completeness summaries rather than a field-by-field data schema for every printed annexure field. Regulation 33 currently formalises one appeal/review record shape; universal completeness over an actual finite register remains a further data-model obligation. Regulation 34 does not formalise the separate Magistrates' Courts Act tariff/administrative machinery. These are explicit remaining tasks, not grounds to overstate whole-instrument closure.
+
+**Execution priority:** this supplementary delegated-instrument increment does not displace the controlling A1 source-authority gate. A1 remains the earliest incomplete gate; continue its outstanding source/version/discrepancy disposition before resuming downstream delegated-instrument expansion.

@@ -1872,3 +1872,12 @@ Exact-head full CI [51603643867](https://github.com/zharia/legal-za-domestic-vio
 Exact-head full CI [51605267944](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51605267944) passed against `b4a0d2a5a6dd9372f36282ea8f5e0268f6f67d51`. Regulation 29 now covers Form 37, area-specific station commander, National Commissioner, 24-hour limit, Regulation 32 service returns, post-service ICMS capture and identity continuity.
 
 **Next executable task:** Regulations 30–31 — Form 38 application and Form 39 notice, followed by B1/B2 source-unit reconciliation for Regulations 1–37.
+
+
+## Supplementary verified increment — Regulations 30–34 (24 December 2026)
+
+Exact-head full CI [51610978458](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51610978458) passed against `5bbda98a6ccbf8960b637ba1062cea9940415a05`. Form 38/Form 39 are joined end-to-end across case, application, parties, applicant, existing order and requested relief. Regulation 33 separates register, ICMS and repository obligations. Regulation 34 models discretionary State service-cost assistance and witness assistance under the Magistrates' Courts Act.
+
+Source note: `source/regulations-30-34-variation-appeal-assistance-2026-12-24.md`.
+
+**Controlling next task remains A1:** resolve the remaining principal-Act source-authority/version/discrepancy items, including U-053 and any specific uncovered source fragment. This supplementary C/D increment does not authorise proceeding to Regulation 35 ahead of A1.

@@ -8,7 +8,7 @@
 **Verified PHA s 10(5)(a) semantic code head:** `4edf9bb1b87485235fa51356fdac7fa6b21e97c8` — exact-head full CI [51554013413](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51554013413) passed.  
 **Latest verified code head:** `a490265c022c4fce665a648c7828df6b2f683e31` — Regulation 27 Form 35 breach affidavit and police bundle; exact-head full CI [51592354997](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51592354997) passed.  
 **Latest verified code head:** `b4a0d2a5a6dd9372f36282ea8f5e0268f6f67d51` — Regulation 29 Form 37 final-order notification, recipient-specific Regulation 32 service/returns, 24-hour deadline, post-service ICMS capture and identity continuity; exact-head full CI [51605267944](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51605267944) passed, including executable model inventory.  
-**Main branch continuity:** latest verified code head `b4a0d2a5a6dd9372f36282ea8f5e0268f6f67d51` is current `main` at reconciliation. Fetch current `main` before the next write.  
+**Main branch continuity:** supplementary verified code head `5bbda98a6ccbf8960b637ba1062cea9940415a05` is current `main` at reconciliation. Fetch current `main` before the next write.  
 **Mission status:** INCOMPLETE. The required outcome is a complete, source-traceable Lean formalisation of the whole Domestic Violence Act 116 of 1998, including amendments, inserted provisions, Schedule, exceptions, discretion, actors, duties, remedies, offences, penalties and commencement/version effects. Do not stop after a progress report or a passing build.
 
 ## 1. Exact task
@@ -504,3 +504,12 @@ Source note: `source/regulation-29-form37-final-order-notification-2026-12-24.md
 The earlier Reg29 CI failure [51604410476](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51604410476) was a genuine Lean forward-reference error. The Reg29 model was relocated after Reg32 definitions; the corrected exact-head run passed. This is retained as an audit trail.
 
 **Next executable task:** Regulations 30–31 — Form 38 variation/set-aside application and Form 39 notice; link applicant, existing order, requested relief, clerk filing and separate complainant/respondent forwarding. Then reconcile all Regulation 1–37 source units against the B1/B2 registers.
+
+
+## Supplementary delegated-instrument increment — Regulations 30–34 (24 December 2026)
+
+Code head `5bbda98a6ccbf8960b637ba1062cea9940415a05`; exact-head full CI [51610978458](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51610978458) passed, including executable model inventory. Regulations 30–31 now formalise Form 38 filing and Form 39 notice/forwarding, with end-to-end identity continuity across the same case, application, parties, applicant, existing protection order and requested relief. Regulation 33 separates register, ICMS and repository duties. Regulation 34 models the discretionary State service-cost assistance gateway, the one-or-both-party means test and the witness-assistance reference.
+
+Source note: `source/regulations-30-34-variation-appeal-assistance-2026-12-24.md`. The exact-head fixture corrections and limitations are recorded there.
+
+**Priority reminder:** this C/D increment does not supersede the principal-Act source-authority gate. A1 remains the earliest incomplete gate. Do not proceed to Regulation 35 merely because the delegated-instrument sequence is next numerically; resume A1 source/version/discrepancy disposition first.
