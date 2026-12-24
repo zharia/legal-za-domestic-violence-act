@@ -5695,3 +5695,23 @@ The s 17(3) reference model and regression were corrected in Offences.lean and V
 **Residual boundary:** B2 semantic review, A1 global source-currency/discrepancy work and independent South African legal review remain open. No Lean code changed and no Lean CI was run.
 
 **Next source task:** reconcile the next unvalidated B1 source-unit hierarchy, beginning with s 18B. Do not begin s 18B Lean changes as part of this source-only tranche.
+
+
+## 24 December 2026 — A1/B1 section 18B source-unit hierarchy reconciliation
+
+**Scope:** A1 source authority / B1 nested source-unit hierarchy; DVA s 18B; Act 14/2021 s 24, GG 45824, printed folios 58–60; Proclamation R.117/2023.
+
+**Work completed:**
+- Reconciled the inserted heading and all 14 labelled source units against the existing bounded Gazette collation.
+- Classified the five-Director-General subsection (1) framework, both consultation limbs, Gazette publication and purpose gateway, the subsection (2) connector and eight mandatory minimum-content siblings, the disciplinary-content safeguard and pre-effect Parliamentary submission separately.
+- Preserved the “without limiting” wording as non-exhaustive mandatory minimum content; no extra unnumbered operative unit was invented.
+- Mapped current canonical B1 source IDs to the older locator-ledger snapshot IDs and documented the one-line locator offset.
+- Preserved the s 18B(2)(e) enacted singular “South African Police Service” correction.
+- Kept s 19A's 28 January 2022 commencement and 12-month submission/reporting framework distinct from s 18B's 14 April 2023 commencement.
+- Recorded the existing Lean correspondence without claiming B2 closure; retained U-003's actual directive, consultation, Gazette and Parliamentary evidence gate.
+
+**Source record:** `source/b1-primary-source-reconciliation-section-18b-2026-12-24.md`. Updated the B1 locator ledger, A1 crosswalk, A1 master ledger, checklist and README. No Lean source or tests changed; no CI was run because this was a source-only increment.
+
+**Residual boundary:** B2 semantic review, actual five-department directive evidence under U-003, A1 global source-currency/discrepancy disposition and independent South African legal review remain open.
+
+**Next source task:** reconcile s 19 and s 19A as separate units, preserving s 19's 14 April 2023 substitution and s 19A's 28 January 2022 insertion/12-month reporting framework.
