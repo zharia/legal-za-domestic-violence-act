@@ -41,6 +41,9 @@ structure Section2AReportFacts where
   /-- Stable report and functionary identities for cross-section protection links. -/
   reportIdentity : Option Nat := none
   reporterIdentity : Option Nat := none
+  /-- Incident and complainant referenced by this report. -/
+  incidentIdentity : Option Nat := none
+  complainantIdentity : Option Nat := none
 
 /-- The section 2A(2) mandatory core. Further services under paragraph (c)
 remain discretionary and are not made a condition of compliance. -/
@@ -66,6 +69,59 @@ theorem section2a_compliance_requires_all_mandatory_steps
     f.reasonsRecorded ∧
     f.submittedInPrescribedManner ∧
     f.riskAssessmentConducted := h
+
+
+/-- Section 2A report-to-definition join: the incident and complainant
+identities in the report must be the ones whose section 1 definition evidence
+qualifies. The model does not treat a report as a judicial finding. -/
+structure Section2AReportDefinitionLink where
+  reportFacts : Section2AReportFacts
+  definitionFacts : DomesticViolenceDefinitionFacts
+
+def Section2AReportDefinitionLinkedCompliant
+    (link : Section2AReportDefinitionLink) : Prop :=
+  Section2ACompliant link.reportFacts ∧
+    DomesticViolenceDefinitionQualifies link.definitionFacts ∧
+    link.reportFacts.incidentIdentity = some link.definitionFacts.classification.incident ∧
+    link.reportFacts.complainantIdentity = some link.definitionFacts.classification.target
+
+theorem section2a_report_definition_requires_same_incident
+    (link : Section2AReportDefinitionLink)
+    (h : Section2AReportDefinitionLinkedCompliant link) :
+    link.reportFacts.incidentIdentity =
+      some link.definitionFacts.classification.incident := h.2.2.1
+
+theorem section2a_report_definition_requires_same_complainant
+    (link : Section2AReportDefinitionLink)
+    (h : Section2AReportDefinitionLinkedCompliant link) :
+    link.reportFacts.complainantIdentity =
+      some link.definitionFacts.classification.target := h.2.2.2
+
+/-- Section 2B has the same incident/complainant join, independently of the
+residual adult-reporter and recipient-stage conditions. -/
+structure Section2BReportDefinitionLink where
+  reportFacts : Section2BReportFacts
+  definitionFacts : DomesticViolenceDefinitionFacts
+
+def Section2BReportDefinitionLinkedCompliant
+    (link : Section2BReportDefinitionLink) : Prop :=
+  Section2BCompliant link.reportFacts ∧
+    DomesticViolenceDefinitionQualifies link.definitionFacts ∧
+    link.reportFacts.incidentIdentity = some link.definitionFacts.classification.incident ∧
+    link.reportFacts.complainantIdentity = some link.definitionFacts.classification.target
+
+theorem section2b_report_definition_requires_same_incident
+    (link : Section2BReportDefinitionLink)
+    (h : Section2BReportDefinitionLinkedCompliant link) :
+    link.reportFacts.incidentIdentity =
+      some link.definitionFacts.classification.incident := h.2.2.1
+
+theorem section2b_report_definition_requires_same_complainant
+    (link : Section2BReportDefinitionLink)
+    (h : Section2BReportDefinitionLinkedCompliant link) :
+    link.reportFacts.complainantIdentity =
+      some link.definitionFacts.classification.target := h.2.2.2
+
 
 /-- Section 2A(2)(c) is a power after risk-assessment evaluation, not an
 additional mandatory element of the reporting duty. -/
@@ -194,6 +250,9 @@ structure Section2BReportFacts where
   /-- Stable report and adult-reporter identities for s 2B(3) protections. -/
   reportIdentity : Option Nat := none
   reporterIdentity : Option Nat := none
+  /-- Incident and complainant referenced by this report. -/
+  incidentIdentity : Option Nat := none
+  complainantIdentity : Option Nat := none
 
 def Section2BReportingEpistemicTrigger (f : Section2BReportFacts) : Prop :=
   f.knows ∨ f.reasonableGroundsAssessment.AdultReporterDetermined
