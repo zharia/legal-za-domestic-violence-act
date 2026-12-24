@@ -26,3 +26,9 @@ The 53 constructors are enumerated in Regulations.lean. Each is assigned a group
 ## Remaining schema work
 
 The field inventory is now more precise, but D4 remains partial until every field is reconciled against the PDF image, exact field datatype and choice list are typed, required/optional status is established from the instrument (not guessed), conditional visibility and validation are formalised, and end-to-end capture/storage/service tests verify that no Form 6A field enters the respondent service bundle. The form's sensitive contents do not justify inferring additional legal restrictions beyond the prescribed non-service rule without authority.
+
+## Application-to-service information-flow join (24 December 2026)
+
+The typed field inventory and respondent-bundle exclusion have now been joined to the actual Regulation 7 application identity. The new `Regulation7Form6AInformationFlow` requires the office-use Form 6A record and respondent-service bundle to refer to the same application identity as the application itself. It requires the office-use destination for Form 6A and an empty Form 6A field list in the respondent-service bundle. Negative regressions reject a substituted application identity and any non-empty respondent-service bundle.
+
+This is a formal model of the R.5966 regulation 7(1A) handling boundary, not proof that the deployed ICMS and service-bundle assembly path enforces it. The actual application/storage/service integration tests remain outstanding. Source note: `source/regulation-7-form6a-integrated-information-flow-2026-12-24.md`. Exact-head CI is pending for code head `372113da7eb9e3c0f919762588cfb81900bd0014`.
