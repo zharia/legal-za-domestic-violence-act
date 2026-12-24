@@ -12,7 +12,13 @@ The next task must be selected from the [controlling checklist](docs/OUTSTANDING
 
 
 
-## Latest A1/B1 source increment — sections 21 and 22 hierarchy (24 December 2026)
+## Latest A1/B1 source increment — long title, Preamble and Arrangement (24 December 2026)
+
+The original long title, 15 Preamble propositions and enacting formula are anchored to Act 116/1998, GG 19537, printed folio 2. The existing page-image checked collation is reused; no fresh image inspection is claimed. The Preamble's six recognitions, two constitutional regards, four international regards/named referents and three purposes are classified without turning them into free-standing duties, offences or remedies. The Arrangement was inserted by Act 14/2021 s 1, GG 45824, printed folios 2 and 4, and commenced 14 April 2023 under Proclamation R.117/2023. It contains 34 entries (33 numbered headings plus Schedule), not 35; the Preamble is separately included in the 35-component inventory. Source note: [front-matter and Arrangement B1 reconciliation](source/b1-primary-source-reconciliation-preamble-and-arrangement-2026-12-24.md). No Lean code changed.
+
+## Previous A1/B1 source increment — sections 21 and 22 hierarchy (24 December 2026)
+
+sections 21 and 22 hierarchy (24 December 2026)
 
 Section 21's limited repeal of five PFVA provisions is distinguished from its three-class deeming/savings rule. Section 22's single sentence is split into the short-title designation and proclamation-based commencement mechanism; Proclamation R.97 fixed the actual commencement at 15 December 1999. The B1 note flags U-081: the current s 21 model adds a pending-at-commencement condition not expressly stated in s 21(2), and no code change is made pending legal interpretation. Source note: [sections 21 and 22 B1 reconciliation](source/b1-primary-source-reconciliation-sections-21-and-22-2026-12-24.md). No Lean code changed in this source-only tranche.
 
