@@ -307,3 +307,8 @@ Refreshed the official South African Government DVA Act page and the Department 
 ### Original Preamble marginal-line-number artefact corrected — 23 December 2026
 
 The original Act Gazette page image was checked after the B1 source-unit pass identified a standalone “S” between the Preamble and purpose clause in the comparison transcription. The image shows a marginal line number 5 in the page's side column at that position. The stray OCR character was removed; no statutory words were removed. The B1 nested ledger and Preamble/Schedule supplement have been refreshed to the corrected source line numbers.
+
+
+### A1/B1 source-unit hierarchy reconciliation — section 11 (24 December 2026)
+
+The B1 ledger's section 11 rows are now reconciled against the original Act 116/1998, GG 19537, printed p. 16, and the version operation in Act 14/2021 s 17, GG 45824, printed p. 52. The original s 11(1) is retained; only s 11(2) is substituted, effective 14 April 2023 under Proclamation R.117/2023. The hierarchy distinguishes s 11(1)(a)'s attendance prohibition, its eight nested attendee classes, its unnumbered interests-of-justice exclusion proviso, and sibling s 11(1)(b)'s non-derogation clause. The s 11(2)(a) identity-publication prohibition is separate from the s 11(2)(b) discretionary non-publication direction and its bona fide law-report proviso. The unnumbered s 11(1)(a) proviso has been added as a distinct B1 ledger row rather than omitted by the label-based extraction. Source note: `b1-primary-source-reconciliation-section-11-2026-12-24.md`. This closes only the section 11 B1 hierarchy/version slice; B2 AR-066–067, A1 global currency/discrepancy work and independent review remain open.
