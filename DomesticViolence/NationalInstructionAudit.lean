@@ -81,11 +81,13 @@ def niEntryBroaderOffenceWitness : NIEntryThresholdFacts :=
 
 example : NIParagraph10_2EntryThreshold niEntryBroaderOffenceWitness := by
   simp [NIParagraph10_2EntryThreshold, niEntryBroaderOffenceWitness,
-    ReasonableSuspicionAssessment.SAPSMemberDetermined]
+    ReasonableSuspicionAssessment.SAPSMemberDetermined,
+    OpenTexturedEvidenceBasis.Supported]
 
 example : ¬ ActSection3AEntryThreshold niEntryBroaderOffenceWitness := by
   simp [ActSection3AEntryThreshold, niEntryBroaderOffenceWitness,
-    ReasonableSuspicionAssessment.SAPSMemberDetermined]
+    ReasonableSuspicionAssessment.SAPSMemberDetermined,
+    OpenTexturedEvidenceBasis.Supported]
 
 /-- A second witness isolates the evidential-support difference: the
 Instruction's member-suspicion predicate does not itself require the
@@ -104,11 +106,13 @@ def niEntryUnsupportedBasisWitness : NIEntryThresholdFacts :=
 
 example : NIParagraph10_2EntryThreshold niEntryUnsupportedBasisWitness := by
   simp [NIParagraph10_2EntryThreshold, niEntryUnsupportedBasisWitness,
-    ReasonableSuspicionAssessment.SAPSMemberDetermined]
+    ReasonableSuspicionAssessment.SAPSMemberDetermined,
+    OpenTexturedEvidenceBasis.Supported]
 
 example : ¬ ActSection3AEntryThreshold niEntryUnsupportedBasisWitness := by
   simp [ActSection3AEntryThreshold, niEntryUnsupportedBasisWitness,
-    ReasonableSuspicionAssessment.SAPSMemberDetermined]
+    ReasonableSuspicionAssessment.SAPSMemberDetermined,
+    OpenTexturedEvidenceBasis.Supported]
 
 theorem ni_entry_threshold_can_be_satisfied_without_act_threshold
     (f : NIEntryThresholdFacts)
