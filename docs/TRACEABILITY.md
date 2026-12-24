@@ -2318,3 +2318,8 @@ Exact-head full CI [51683788876](https://github.com/zharia/legal-za-domestic-vio
 ### DVA section 1 “court” — date-versioned section 12 jurisdiction
 
 `Section12VersionedCourtDefinitionLink` composes the original/amended date-sensitive s 12 jurisdiction predicate with the section 1 DVA-court qualification and same-district requirement. It preserves the pre-14 April 2023 exclusion of study, the amended study gateway, and the alternative cause-of-action route. Source: `source/section-1-court-definition-section-12-versioned-jurisdiction-link-2026-12-25.md`. Exact-head CI pending.
+
+
+### DVA section 1 “court” — section 15(1)–(2) costs powers
+
+The discretionary s 15(1) costs route now requires a qualified DVA court only when exercised. The mandatory s 15(2) route joins the final-order court and costs-order court to the same qualification when a final order issues. Party-target identity and the four statutory cost heads remain unchanged; literal s 5B cross-reference anomalies remain open under U-076. Source: `source/section-1-court-definition-section-15-costs-link-2026-12-25.md`. Exact-head CI pending.
