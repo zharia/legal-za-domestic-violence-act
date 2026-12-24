@@ -938,3 +938,9 @@ The following remain unresolved and must not be inferred from that pass:
 - independent legal review.
 
 The model binds record identities and supplied qualification evidence; it does not authenticate real-world persons, appointments, registration, age, actual delivery/receipt or the truth of a report. See `source/section-2a-2b-occupational-and-identity-safeguards-2026-12-25.md`.
+
+## U-089 — Section 3(3) actor-to-arrest event continuity
+
+**Status:** bounded implementation added; exact-head CI pending. Section 3(3) assistance must be attributed to the peace officer contemplated in subsection (1) or (2), not merely to an independently qualified non-SAPS peace officer. `Section3AssistanceArrestLink` now joins the assistance record to either arrest route and requires the same officer identity. The two arrest thresholds remain distinct. Source/implementation record: `source/section-3-assistance-arrest-actor-continuity-2026-12-25.md`.
+
+**Remaining:** exact-head full CI; primary-source and commencement assurance; Criminal Procedure Act qualification/version evidence; full section 18B operational requirements; independent legal review. The model does not establish real-world arrest or assistance events.
