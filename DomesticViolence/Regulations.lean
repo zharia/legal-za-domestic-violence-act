@@ -280,6 +280,28 @@ inductive RegulationDefinedAct
 def RegulationTheAct : RegulationDefinedAct :=
   .domesticViolenceAct116Of1998
 
+
+/-- Regulation 1(1) imports meanings assigned by the Act unless context
+otherwise indicates. This models the default rule without suppressing
+context-sensitive interpretation. -/
+structure Regulation1ActDefinedTermUseFacts where
+  actMeaningAssigned : Prop
+  contextOtherwiseIndicates : Prop
+  actMeaningApplied : Prop
+
+def Regulation1ActDefinedTermUseCompliant
+    (f : Regulation1ActDefinedTermUseFacts) : Prop :=
+  f.contextOtherwiseIndicates ∨ f.actMeaningApplied
+
+theorem regulation1_act_meaning_applies_without_context_override
+    (f : Regulation1ActDefinedTermUseFacts)
+    (h : Regulation1ActDefinedTermUseCompliant f)
+    (hNoOverride : ¬ f.contextOtherwiseIndicates) :
+    f.actMeaningApplied := by
+  rcases h with hOverride | hMeaning
+  · exact False.elim (hNoOverride hOverride)
+  · exact hMeaning
+
 /-- Regulation 1(1): the prescribed official-language list. -/
 inductive RegulationOfficialLanguage
   | sepedi | sesotho | setswana | siSwati | tshivenda | xitsonga
