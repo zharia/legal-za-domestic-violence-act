@@ -995,3 +995,11 @@ Run 51669590940 for code head 3ac97ac80cacbf8b326ac76969a403331077e21f again pas
 ## Latest exact-head CI — section 4 projection correction (24 December 2026)
 
 Corrected code head 996911f0f21b0758946602dc3b2402d6d5e5da14 is under exact-head workflow [51669715985](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51669715985). Whitespace validation, proof-hole scan, Lake resolution and full Lean build have passed. Executable model inventory is still running. Full acceptance remains withheld.
+
+## Current tranche — U-087 s 6 trigger precision (24 December 2026)
+
+The preceding code head 996911f0f21b0758946602dc3b2402d6d5e5da14 passed exact-head workflow [51669715985](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51669715985), including executable model inventory. This confirms the s 4(7) route-bound capture/submission work and s 1 close-relationship regressions.
+
+New code refinement in FinalOrders.lean: s 6 further evidence is now modelled as a two-stage event. A direction without adduction does not require a form or record entry; adduction under this route requires a court direction and then oral/affidavit form, same-item record identity and hearing-stage linkage. Verification.lean adds both positive and negative regressions. Source and traceability records updated. New code is NOT yet CI-accepted; obtain exact-head full workflow including executable model inventory.
+
+Next parallel targets: (1) reconcile the s 5(1) received-evidence record contract with the s 6 stage contract; (2) continue U-082 document-inventory omission/duplication assurance without asserting live repository operation; (3) continue A5 definition-consumer coverage from the remaining section 1 terms. Stay within DVA 116/1998 and amending Acts; work directly on main, no branches or PRs.
