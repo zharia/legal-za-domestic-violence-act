@@ -449,6 +449,25 @@ def Section11AttendancePermitted (f : Section11AttendanceFacts) : Prop :=
       Section11SupportAttendancePermitted f ∨
       f.otherAttendeePermittedByCourt)
 
+/-- Section 11(1)(a): court-permitted additional attendance and
+interests-of-justice exclusion are linked to the section 1 DVA-court class.
+The statutory attendee categories remain separate from discretionary court
+decisions. -/
+structure Section11AttendanceCourtDefinitionLink where
+  facts : Section11AttendanceFacts
+  courtQualification : CourtQualification
+
+def Section11AttendanceCourtLinkedPermitted
+    (link : Section11AttendanceCourtDefinitionLink) : Prop :=
+  Section11AttendancePermitted link.facts ∧
+    (link.facts.otherAttendeePermittedByCourt →
+      IsDvaCourt link.courtQualification)
+
+def Section11AttendanceCourtLinkedExclusion
+    (link : Section11AttendanceCourtDefinitionLink) : Prop :=
+  link.facts.attendeeExcludedByCourtInInterestsOfJustice →
+    IsDvaCourt link.courtQualification
+
 /-- Section 11(2): publication that may directly or indirectly identify a
 party is prohibited. A court may prohibit other information in the
 interests of justice, but that direction cannot prohibit a bona fide,
