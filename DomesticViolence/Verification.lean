@@ -10716,7 +10716,8 @@ example :
         intimacyCriterionConsidered := True
         courtDeterminesRelationshipClose := True }
     assessment.Valid := by
-  simp [CloseRelationshipJudicialAssessment.Valid]
+  simp [CloseRelationshipJudicialAssessment.Valid,
+    CloseRelationshipJudicialAssessment.CriteriaConsidered]
 
 
 /-- The statutory criteria are not five cumulative prerequisites: one
@@ -10778,7 +10779,8 @@ example :
     DomesticRelationshipCloseBasisSupported relationship route := by
   simp [DomesticRelationshipCloseBasisSupported,
     CloseRelationshipDomesticRoute.Qualifies,
-    CloseRelationshipJudicialAssessment.Valid]
+    CloseRelationshipJudicialAssessment.Valid,
+    CloseRelationshipJudicialAssessment.CriteriaConsidered]
 
 example (relationship : DomesticRelationship)
     (route : CloseRelationshipDomesticRoute)
@@ -13607,7 +13609,8 @@ example :
             intimacyCriterionConsidered := True
             courtDeterminesRelationshipClose := True } } := by
   simp [IsRelatedPersonByStatutoryDefinition,
-    CloseRelationshipJudicialAssessment.Valid]
+    CloseRelationshipJudicialAssessment.Valid,
+    CloseRelationshipJudicialAssessment.CriteriaConsidered]
 
 example :
     ¬ IsRelatedPersonByStatutoryDefinition
