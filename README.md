@@ -1074,3 +1074,6 @@ The s 1 “court” definition is now linked to the three mandatory final-order 
 
 
 **Section 15 court-definition consumers:** exercised discretionary costs under s 15(1) and mandatory respondent costs under s 15(2) are now linked to the defined DVA court. The mandatory route binds the final-order and costs-order court identities; existing party-target and cost-head rules remain. Source: [section 15 costs court-definition link](source/section-1-court-definition-section-15-costs-link-2026-12-25.md). Code head `4f6b1c5c31a83abd60cb1d693bfda8caed1c2391`; exact-head CI pending.
+
+
+**Section 17(1)(a) offence linkage:** the s 7 contravention offence now requires continuity to an issued protection order, the included term, and the same respondent and breach identities. This does not resolve criminal proof or the remaining s 7 semantic work. Source: [section 17(1)(a) order-term link](source/section-17-1-a-issued-order-term-breach-link-2026-12-25.md). Code head `97b4d8af63d62fe9716ef94eac9dc4cd98d9736e`; exact-head CI pending.
