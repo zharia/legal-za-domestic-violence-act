@@ -1830,25 +1830,151 @@ def Regulation28IntegratedNoticeCompliant
   Regulation28IdentityLinked j ∧
   Regulation28WarrantIssueLawful j.warrant
 
-/-- Regulations 30–31: Form 38 application and Form 39 notice are separate
-documents with different filing/forwarding obligations. -/
+inductive Regulation30ApplicantRole
+  | complainant
+  | respondent
+  deriving DecidableEq, Repr
+
+inductive Regulation30RequestedRelief
+  | setAside
+  | vary
+  deriving DecidableEq, Repr
+
+inductive Regulation30SubmissionMode
+  | hand
+  | electronic
+  deriving DecidableEq, Repr
+
+structure Regulation30Form38Content where
+  identifiesCourtAndCase : Prop
+  identifiesApplicantAndRespondent : Prop
+  identifiesExistingProtectionOrderAndCourtDate : Prop
+  identifiesRequestedRelief : Prop
+  variationTermsProvidedWhenVariationRequested : Prop
+  reasonsForRequestedReliefProvided : Prop
+  applicantDeclarationSignedAndDated : Prop
+  oathOrAffirmationCertificationCompleted : Prop
+  commissionerOfOathsParticularsRecorded : Prop
+
+def Regulation30Form38ContentComplete (f : Regulation30Form38Content) : Prop :=
+  f.identifiesCourtAndCase ∧ f.identifiesApplicantAndRespondent ∧
+  f.identifiesExistingProtectionOrderAndCourtDate ∧ f.identifiesRequestedRelief ∧
+  f.variationTermsProvidedWhenVariationRequested ∧
+  f.reasonsForRequestedReliefProvided ∧ f.applicantDeclarationSignedAndDated ∧
+  f.oathOrAffirmationCertificationCompleted ∧ f.commissionerOfOathsParticularsRecorded
+
+structure Regulation30IdentityLink where
+  applicantRole : Regulation30ApplicantRole
+  applicantIdentity : Nat
+  complainantIdentity : Nat
+  respondentIdentity : Nat
+  existingProtectionOrderIdentity : Nat
+  orderIdentityInForm38 : Nat
+  applicantIdentityInForm38 : Nat
+  otherPartyIdentity : Nat
+  otherPartyIdentityInForwardedCopy : Nat
+
+def Regulation30IdentityLinked (i : Regulation30IdentityLink) : Prop :=
+  i.applicantIdentity = i.applicantIdentityInForm38 ∧
+  i.existingProtectionOrderIdentity = i.orderIdentityInForm38 ∧
+  (match i.applicantRole with
+   | .complainant => i.applicantIdentity = i.complainantIdentity ∧
+       i.otherPartyIdentity = i.respondentIdentity
+   | .respondent => i.applicantIdentity = i.respondentIdentity ∧
+       i.otherPartyIdentity = i.complainantIdentity) ∧
+  i.otherPartyIdentity = i.otherPartyIdentityInForwardedCopy
+
 structure Regulation30VariationApplication where
+  identity : Regulation30IdentityLink
+  form38 : Regulation30Form38Content
+  requestedRelief : Regulation30RequestedRelief
   applicationCorrespondsSubstantiallyWithForm38 : Prop
-  submittedToClerkByHandOrElectronically : Prop
+  submittedToClerkMode : Regulation30SubmissionMode
+  submittedToClerk : Prop
+  copyForwardedToOtherParty : Prop
 
 def Regulation30Compliant (a : Regulation30VariationApplication) : Prop :=
+  Regulation30IdentityLinked a.identity ∧
+  Regulation30Form38ContentComplete a.form38 ∧
   a.applicationCorrespondsSubstantiallyWithForm38 ∧
-  a.submittedToClerkByHandOrElectronically
+  a.submittedToClerk ∧ a.copyForwardedToOtherParty
+
+inductive Regulation31CourtOutcome
+  | setAside
+  | vary
+  deriving DecidableEq, Repr
+
+structure Regulation31Form39Content where
+  identifiesCourtAndCase : Prop
+  identifiesComplainantAndRespondent : Prop
+  identifiesExistingProtectionOrderAndDate : Prop
+  identifiesApplicantRole : Prop
+  identifiesWhetherSetAsideOrVaried : Prop
+  variationTermsRecordedWhenVaried : Prop
+  statesCourtOrderDate : Prop
+  magistrateSignsOrder : Prop
+
+def Regulation31Form39ContentComplete (f : Regulation31Form39Content) : Prop :=
+  f.identifiesCourtAndCase ∧ f.identifiesComplainantAndRespondent ∧
+  f.identifiesExistingProtectionOrderAndDate ∧ f.identifiesApplicantRole ∧
+  f.identifiesWhetherSetAsideOrVaried ∧ f.variationTermsRecordedWhenVaried ∧
+  f.statesCourtOrderDate ∧ f.magistrateSignsOrder
+
+structure Regulation31PartyForwarding where
+  recipientIdentity : Nat
+  recipientIsIntendedParty : Prop
+  noticeIdentity : Nat
+  clerkIdentity : Nat
+  clerkForwardsNotice : Prop
+  deliveryMode : RegulationServiceMode
+  certifiedCopyHandedIfInPerson : Prop
+
+def Regulation31PartyForwardingCompliant (f : Regulation31PartyForwarding) : Prop :=
+  f.recipientIsIntendedParty ∧ f.clerkForwardsNotice ∧
+  (f.deliveryMode = .inPerson → f.certifiedCopyHandedIfInPerson)
+
+structure Regulation31IdentityLink where
+  complainantIdentity : Nat
+  complainantIdentityInForm39 : Nat
+  respondentIdentity : Nat
+  respondentIdentityInForm39 : Nat
+  existingProtectionOrderIdentity : Nat
+  orderIdentityInForm39 : Nat
+  form39Identity : Nat
+  form39IdentityInComplainantForwarding : Nat
+  form39IdentityInRespondentForwarding : Nat
+  clerkIdentity : Nat
+  clerkIdentityInComplainantForwarding : Nat
+  clerkIdentityInRespondentForwarding : Nat
+
+def Regulation31IdentityLinked (i : Regulation31IdentityLink) : Prop :=
+  i.complainantIdentity = i.complainantIdentityInForm39 ∧
+  i.respondentIdentity = i.respondentIdentityInForm39 ∧
+  i.existingProtectionOrderIdentity = i.orderIdentityInForm39 ∧
+  i.form39Identity = i.form39IdentityInComplainantForwarding ∧
+  i.form39Identity = i.form39IdentityInRespondentForwarding ∧
+  i.clerkIdentity = i.clerkIdentityInComplainantForwarding ∧
+  i.clerkIdentity = i.clerkIdentityInRespondentForwarding
 
 structure Regulation31VariationNotice where
+  identity : Regulation31IdentityLink
+  form39 : Regulation31Form39Content
   noticeCorrespondsSubstantiallyWithForm39 : Prop
-  clerkForwardsToComplainantByHandOrElectronically : Prop
-  clerkForwardsToRespondentByHandOrElectronically : Prop
+  complainantForwarding : Regulation31PartyForwarding
+  respondentForwarding : Regulation31PartyForwarding
 
 def Regulation31Compliant (n : Regulation31VariationNotice) : Prop :=
+  Regulation31IdentityLinked n.identity ∧
+  Regulation31Form39ContentComplete n.form39 ∧
   n.noticeCorrespondsSubstantiallyWithForm39 ∧
-  n.clerkForwardsToComplainantByHandOrElectronically ∧
-  n.clerkForwardsToRespondentByHandOrElectronically
+  n.complainantForwarding.recipientIdentity = n.identity.complainantIdentity ∧
+  n.respondentForwarding.recipientIdentity = n.identity.respondentIdentity ∧
+  n.complainantForwarding.noticeIdentity = n.identity.form39Identity ∧
+  n.respondentForwarding.noticeIdentity = n.identity.form39Identity ∧
+  n.complainantForwarding.clerkIdentity = n.identity.clerkIdentity ∧
+  n.respondentForwarding.clerkIdentity = n.identity.clerkIdentity ∧
+  Regulation31PartyForwardingCompliant n.complainantForwarding ∧
+  Regulation31PartyForwardingCompliant n.respondentForwarding
 
 /-- Regulation 33: appeal/review register contains notices, outcomes and
 orders, with ICMS and repository capture. -/
