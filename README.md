@@ -1015,3 +1015,5 @@ The section 2A occupational reporter is linked to an evidence-backed section 1 f
 Implementation detail and remaining limits: [section 2A–2B occupational and identity safeguards](source/section-2a-2b-occupational-and-identity-safeguards-2026-12-25.md). This is a bounded reporting increment, not a claim that the Act is fully formalised or that A1, A3 or independent legal review is complete.
 
 **Section 3(3) actor continuity:** the non-SAPS assistance event is now linked to the same peace officer's qualifying section 3(1) or 3(2) arrest-route event, with an explicit same-identity condition and a mismatch regression. Exact-head CI is pending. See `source/section-3-assistance-arrest-actor-continuity-2026-12-25.md`.
+
+**Section 3A evidence gate:** the entry suspicion and any force-necessity assessment now require a supported evidential basis; unsupported assertions are rejected by regression tests. Exact-head CI is pending. See `source/section-3a-supported-evidence-gate-2026-12-25.md`.
