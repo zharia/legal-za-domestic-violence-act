@@ -64,3 +64,6 @@ It does **not** yet model the separate Protection from Harassment Act remedy in 
 ## Respondent relationship evidence link — 24 December 2026
 
 The core RespondentDefinitionAssessment still represents personal commission and third-party use as alternatives. A new RespondentDefinitionRelationshipLink in DomesticViolence/Definitions.lean composes that assessment with DomesticRelationshipResidenceDefinitionLink. It requires the evidence to identify the same complainant and respondent, match the selected statutory route, and satisfy the route-specific facts. The close-relationship-and-shared-residence route therefore retains the court assessment and same-party shared-residence conditions. Regressions accept a qualifying marriage route and reject evidence naming a different respondent. This is a definition-level evidence contract; no unsupported claim is made that every downstream respondent consumer is already linked.
+
+
+**Verification update:** the initial respondent/complainant integration run exposed malformed nested record notation in the s 4 regression fixtures. The fixtures were rewritten using explicit typed evidence-link definitions and the redundant braces were removed. Exact-head CI [51650628753](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51650628753) is running; no acceptance is claimed pending its full result.
