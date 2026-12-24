@@ -5755,3 +5755,22 @@ The s 17(3) reference model and regression were corrected in Offences.lean and V
 **Residual boundary:** B2 semantic review, full current-version histories of external statutes, A1 global source-currency/discrepancy disposition and independent South African legal review remain open.
 
 **Next source task:** reconcile ss 21–22 against the original Act and existing retained-text collation, preserving the repeal/savings rule and the separate proclamation-based commencement provision.
+
+
+## 24 December 2026 — A1/B1 sections 21 and 22 source-unit hierarchy reconciliation
+
+**Scope:** A1 source authority / B1 nested source-unit hierarchy; DVA ss 21–22; original Act 116/1998, GG 19537, printed folio 20; Proclamation R.97.
+
+**Work completed:**
+- Reconciled s 21(1)'s limited repeal of PFVA ss 1, 2, 3, 6 and 7 separately from s 21(2)'s deeming/savings rule for applications, instituted proceedings and granted interdicts under those provisions.
+- Split s 22's single sentence into distinct short-title and proclamation-based commencement source units.
+- Preserved Proclamation R.97 as the actual commencement evidence fixing 15 December 1999.
+- Confirmed no amendment to ss 21–22 in the bounded five-Act corpus.
+- Added two manually identified unnumbered source units to the B1 locator ledger, bringing the total to 644 rows; updated the nested-source register, A1 crosswalk/master ledger, combined source status, checklist, README and traceability.
+- Identified U-081: the existing s 21 model adds a pending-at-commencement condition not expressly stated in s 21(2). This is reserved for legal interpretation; no Lean code was changed.
+
+**Source record:** `source/b1-primary-source-reconciliation-sections-21-and-22-2026-12-24.md`. No Lean source or tests changed; no CI was run because this was a source-only increment.
+
+**Residual boundary:** U-081, B2 semantics, A1 global source-currency/discrepancy disposition and independent South African legal review remain open.
+
+**Next source task:** reconcile the Preamble, long title, enacting formula and Arrangement of Sections as distinct interpretive, formal-enactment and navigation source units.
