@@ -137,23 +137,60 @@ structure Section6AProclamationEvidence where
   officialGazetteSource : String
   deriving Repr
 
-/-- A commencement status is derived from the existence of the specific
-presidential proclamation evidence, not from repository readiness or a
-general statement that the 2021 Amendment Act is operational. -/
+/-- A proclamation record is usable only when every required locator is
+present. Non-empty strings are a minimum completeness gate; the source
+audit must still establish that the values identify a genuine Presidential
+proclamation expressly commencing section 6A. -/
+def Section6AProclamationEvidenceComplete
+    (evidence : Section6AProclamationEvidence) : Prop :=
+  evidence.proclamationNoticeNumber ≠ "" ∧
+  evidence.governmentGazetteNumber ≠ "" ∧
+  evidence.gazettePublicationDate ≠ "" ∧
+  evidence.expressSection6ACommencementDate ≠ "" ∧
+  evidence.officialGazetteSource ≠ ""
+
+/-- A commencement status is derived from complete, specific Presidential
+proclamation evidence, not merely from the presence of an evidence-shaped
+record or from repository readiness/general operational statements. -/
 def section6AStatusFromEvidence
     (evidence : Option Section6AProclamationEvidence) :
     Section6ACommencementStatus :=
   match evidence with
   | none => .awaitingPresidentialProclamation
-  | some _ => .commenced
+  | some record =>
+      if Section6AProclamationEvidenceComplete record then
+        .commenced
+      else
+        .awaitingPresidentialProclamation
 
 theorem section6a_no_proclamation_evidence_means_not_commenced :
     section6AStatusFromEvidence none =
       .awaitingPresidentialProclamation := rfl
 
-theorem section6a_proclamation_evidence_changes_status
-    (evidence : Section6AProclamationEvidence) :
-    section6AStatusFromEvidence (some evidence) = .commenced := rfl
+theorem section6a_incomplete_proclamation_evidence_does_not_commence
+    (evidence : Section6AProclamationEvidence)
+    (h : ¬ Section6AProclamationEvidenceComplete evidence) :
+    section6AStatusFromEvidence (some evidence) =
+      .awaitingPresidentialProclamation := by
+  simp [section6AStatusFromEvidence, h]
+
+theorem section6a_complete_proclamation_evidence_changes_status
+    (evidence : Section6AProclamationEvidence)
+    (h : Section6AProclamationEvidenceComplete evidence) :
+    section6AStatusFromEvidence (some evidence) = .commenced := by
+  simp [section6AStatusFromEvidence, h]
+
+/-- A record missing its Gazette source cannot change the legal status. -/
+example :
+    section6AStatusFromEvidence
+      (some
+        { proclamationNoticeNumber := "R.999"
+          governmentGazetteNumber := "GG 99999"
+          gazettePublicationDate := "1 January 2030"
+          expressSection6ACommencementDate := "1 January 2030"
+          officialGazetteSource := "" }) =
+      .awaitingPresidentialProclamation := by
+  simp [section6AStatusFromEvidence, Section6AProclamationEvidenceComplete]
 
 /-- The existing current-state constant is an explicit evidence snapshot:
 no section 6A proclamation was verified in the official-source audit dated
