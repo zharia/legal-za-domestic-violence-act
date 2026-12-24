@@ -304,3 +304,8 @@ The section 1 definition of “court” is now consumed by s 12 through `Section
 
 
 **Court definition — section 13(1)(c) consumer link (23 Dec 2026):** alternative service now requires both a supported court-made finding and a DVA court satisfying `IsDvaCourt`, but only when an alternative order is actually made. The no-order boundary remains valid without a qualified court. Exact-head CI passed [51422529786](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51422529786). This is a third direct court-definition consumer link (ss 11, 12 and 13); other judicial powers remain open.
+
+
+## Weapon definition: section 7(2)(a)(i) operative-use disposition — 24 December 2026
+
+The s 7(2)(a)(i) reference to “any weapon” is an operative use of the s 1 defined term, not an ordinary-language use. The court's condition is discretionary and subject to reasonable necessity. If imposed, it concerns a weapon in the respondent's possession or control. The new `Section7WeaponDefinitionLink` requires the condition's weapon to satisfy the appropriate s 1 limb and correlates the item and respondent identities. Both the FCA-referenced paragraph (a) route and residual-object paragraph (b) route are tested. The condition remains prospective; actual seizure and the s 9 custody process are not inferred. Source: `source/section-1-weapon-definition-section-7-seizure-condition-link-2026-12-24.md`. Exact-head CI pending.
