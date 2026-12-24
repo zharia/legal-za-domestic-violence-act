@@ -2348,4 +2348,4 @@ Section 15(1)–(2) court-definition composition is accepted at exact code head 
 
 ### Section 17(1)(d) — declaration/application/declarant continuity
 
-`Section17ApplicationDeclarationFalseStatementLink` binds the post-3-April-2024 declaration alternative to the same DVA application and declarant, inheriting material-falsity and wilfulness from the versioned offence predicate. The affidavit route is separately joined to the s 8(4)(a) presented affidavit and complainant. Source: `source/section-17-1-d-declaration-application-identity-link-2026-12-25.md`. Combined code head `7a04203c82cfdd08350a0ca40e49d426addf2f39`; exact-head CI pending.
+`Section17ApplicationDeclarationFalseStatementLink` binds the post-3-April-2024 declaration alternative to the same DVA application and declarant, inheriting material-falsity and wilfulness from the versioned offence predicate. The affidavit route is separately joined to the s 8(4)(a) presented affidavit and complainant. Source: `source/section-17-1-d-declaration-application-identity-link-2026-12-25.md`. Combined code head `19eb7bb8a33a1ce57a6f5c084d6a3408ed080c17`; exact-head CI pending.
