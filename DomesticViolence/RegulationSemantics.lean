@@ -315,7 +315,7 @@ theorem regulation7_form6a_flow_excludes_fields_from_respondent_service
     flow.respondentServiceBundle.fields = [] := by
   have hFlow := h.2 hCurrent
   exact compliant_respondent_bundle_contains_no_form6a_fields
-    flow.respondentServiceBundle hFlow.2.2.2.2.2.2 hFlow.2.2.2.2
+    flow.respondentServiceBundle hFlow.2.2.2.2.2 hFlow.2.2.2
 
 theorem regulation7_form6a_flow_requires_office_use_destination
     (flow : Regulation7Form6AInformationFlow)
@@ -323,7 +323,7 @@ theorem regulation7_form6a_flow_requires_office_use_destination
     (hCurrent : RegulationDateOnOrAfter
       flow.application.applicationDate ⟨2025,3,7⟩) :
     flow.officeUseRecord.destination = .officeUseRecord :=
-  (h.2 hCurrent).2.2.1
+  (h.2 hCurrent).2.1
 
 theorem regulation7_form6a_flow_rejects_substituted_respondent_application
     (flow : Regulation7Form6AInformationFlow)
@@ -344,7 +344,7 @@ theorem regulation7_form6a_flow_rejects_nonempty_respondent_bundle
   intro h
   have hFlow := h.2 hCurrent
   have hEmpty := compliant_respondent_bundle_contains_no_form6a_fields
-    flow.respondentServiceBundle hFlow.2.2.2.2.2.2 hFlow.2.2.2.2
+    flow.respondentServiceBundle hFlow.2.2.2.2.2 hFlow.2.2.2
   exact hField hEmpty
 
 /-- Regulation 8 adds an auditable information/confirmation workflow for
