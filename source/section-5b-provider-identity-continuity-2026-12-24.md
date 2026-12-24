@@ -22,6 +22,7 @@ The implementation below is confined to the Act and its amendments. It does not 
 
 - `Section5BDirectionProviderIdentityLink` links the provider believed able to furnish particulars, the provider named as direction target, and the provider identity represented as responding.
 - `Section5BServiceProviderIdentityLink` ties completed service—and therefore the start of the response clock—to the provider actually named in the direction.
+- `Section5BDirectionAndServiceProviderIdentityChain` joins the direction and service links, proving that the response clock belongs to the provider selected by the court. It deliberately does not force the separate hosting/disclosure provider under s 5B(6) to be the same entity.
 - `Section5BRemovalOrderProviderIdentityLink` links the removal/disable-access order recipient to the provider whose service hosts or discloses the communication.
 - Verification examples accept matching identities and reject a different direction target, a different served provider, and a different removal-order recipient.
 
