@@ -18509,7 +18509,8 @@ example : Section7RelatedPersonAddressProtectionDefinitionLinkedCompliant
     Section7AddressProtectionDefinitionLinkedCompliant,
     Section7AddressProtectionCompliant,
     IsRelatedPersonByStatutoryDefinition,
-    CloseRelationshipJudicialAssessment.Valid]
+    CloseRelationshipJudicialAssessment.Valid,
+    CloseRelationshipJudicialAssessment.CriteriaConsidered]
 
 example : ¬ Section7RelatedPersonAddressProtectionDefinitionLinkedCompliant
     { addressProtection :=
@@ -18708,7 +18709,8 @@ example : Section9RelatedPersonSeizureDefinitionLinkedCompliant
   simp [Section9RelatedPersonSeizureDefinitionLinkedCompliant,
     Section9SeizureDuty, Section9RelatedPersonEvidenceMatchesComplainant,
     IsRelatedPersonByStatutoryDefinition,
-    CloseRelationshipJudicialAssessment.Valid]
+    CloseRelationshipJudicialAssessment.Valid,
+    CloseRelationshipJudicialAssessment.CriteriaConsidered]
 
 example : ¬ Section9RelatedPersonSeizureDefinitionLinkedCompliant
     { facts :=
