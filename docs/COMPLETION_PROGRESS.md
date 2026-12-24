@@ -5274,3 +5274,8 @@ The source-to-model audit identified several material distinctions missing from 
 The assigned member is identity-linked across the service attempt, contact on receipt, post-service/whereabouts contacts, applicable return and Form 11. The same complainant and safety-monitoring notice remain linked across the workflow. Form 11 now models contact-time/method reporting, injury/property/animal information, conditional information given where the complainant appeared hurt or threatened, one Form 11 for every complainant contact and the monitoring outcome, the 48-hour deadline after expiry of the notice period, and clerk capture on ICMS. Medical/shelter/criminal-complaint information is recorded when actually given; the model does not invent a universal referral duty.
 
 Source note: `source/regulation-10-safety-monitoring-identity-and-report-2026-12-24.md`. Exact-head full CI [51557013821](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51557013821) passed against code head `a160c851ef381561e1a3b26c0e5e91b97da440fa`, including the Lean build and executable model inventory. The Reg 9–10 repository case-reference join and the full Regulations 1–37 source-to-predicate audit remain open.
+
+
+## Regulation 10 related-person reporting addendum — 24 December 2026
+
+The model now explicitly records whether a related person appeared hurt or threatened under regulation 10(7)(b)(ii)(aa). This is distinguished from regulation 10(7)(b)(iii), whose conditional information/referral record is triggered by the complainant's condition. The boundary regression passes exact-head full CI [51558006071](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51558006071), code head `bc426b8c000bcf404526401191bb7e6412fdf453`.

@@ -1715,3 +1715,6 @@ Source note: `source/regulation-10-safety-monitoring-identity-and-report-2026-12
 
 
 **Next Regulation 10 integration check:** join the Reg 9 repository case number/unique reference to the Reg 10 notice and return uploads; do not treat the separate Boolean that a clerk uploaded information as proof that the correct case record was updated. Continue the remaining R.3289 regulations 1–37 source-unit and legal-effect audit after this cross-regulation join.
+
+
+**Regulation 10 source refinement:** include the related-person harm/threat fact in the Form 11 report audit, and preserve the distinction between that reporting item and the complainant-only referral-information trigger in 10(7)(b)(iii). Exact-head CI [51558006071](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51558006071) passed.

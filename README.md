@@ -638,7 +638,7 @@ The medical-practitioner, social-worker, educator and care-giver branches of `Is
 
 ## Latest Regulations increment — Regulation 10 safety monitoring, 24 December 2026
 
-- [Regulation 10 safety-monitoring identity and Form 11 audit](source/regulation-10-safety-monitoring-identity-and-report-2026-12-24.md) — distinguishes initial inability to serve from inability persisting despite complainant assistance; links the assigned member, complainant and notice; models Form 11 content, the 48-hour filing period, one-form-per-contact rule and ICMS capture. Exact-head full CI [51557013821](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51557013821) passed against code head `a160c851ef381561e1a3b26c0e5e91b97da440fa`.
+- [Regulation 10 safety-monitoring identity and Form 11 audit](source/regulation-10-safety-monitoring-identity-and-report-2026-12-24.md) — distinguishes initial inability to serve from inability persisting despite complainant assistance; links the assigned member, complainant and notice; records whether the complainant or a related person appeared hurt or threatened; models Form 11 content, the 48-hour filing period, one-form-per-contact rule and ICMS capture. Exact-head full CI [51558006071](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51558006071) passed against code head `bc426b8c000bcf404526401191bb7e6412fdf453`.
 
 **Regulations status:** typed models exist for regulations 1–37, including regulations 9 and 32; full source-to-model reconciliation and cross-regulation integration remain incomplete. The R.3289 formalisation note has been corrected to remove stale claims that regulations 9–37 are unmodelled.
 

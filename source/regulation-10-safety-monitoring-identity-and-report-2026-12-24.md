@@ -45,8 +45,8 @@ The same complainant is bound across the contact events and report. The same saf
 Regulation 10(7) requires more than a report that merely resembles Form 11. The revised `Regulation10ReportCompliant` separately represents:
 
 - the member's report of when and how the complainant was contacted upon receipt of the notice;
-- injury/threat, property-damage/threat and animal-harm/threat information;
-- where the complainant appeared hurt or threatened, recording what information was given, including medical-assistance, shelter and criminal-complaint information where those items were given;
+- whether the complainant or a related person appeared hurt or threatened, property-damage/threat and animal-harm/threat information;
+- where the complainant appeared hurt or threatened, recording what information was given, including medical-assistance, shelter and criminal-complaint information where those items were given. The related-person harm/threat status is recorded under regulation 10(7)(b)(ii)(aa), but that fact alone does not trigger the separate referral-information condition in subparagraph (iii);
 - filing within **48 hours after expiry of the period stated in the notice**;
 - one Form 11 for every contact made with the complainant and the outcome of the safety monitoring; and
 - the clerk's capture of the report on ICMS.
@@ -75,6 +75,8 @@ The current model separates:
 - `Regulation10IdentityLinked`; and
 - `Regulation10Compliant`, which requires all three dimensions.
 
+The workflow now includes the explicit `relatedPersonAppearedHurtOrThreatened` fact. A positive boundary case verifies that a related person's apparent harm is reported while the conditional referral-information rule remains tied to the complainant's condition.
+
 The regression set includes:
 1. ordinary successful service;
 2. initial inability followed by successful service;
@@ -90,7 +92,7 @@ The regression set includes:
 
 ## Verification
 
-Exact-head full CI [51557013821](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51557013821) passed against code head `a160c851ef381561e1a3b26c0e5e91b97da440fa`. The workflow passed the Lean build, proof-hole check and executable model-inventory check.
+The related-person reporting refinement then passed exact-head full CI [51558006071](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51558006071) against code head `bc426b8c000bcf404526401191bb7e6412fdf453`, including the Lean build, proof-hole check and executable model inventory. The workflow passed the Lean build, proof-hole check and executable model-inventory check.
 
 ## Limits and remaining work
 
