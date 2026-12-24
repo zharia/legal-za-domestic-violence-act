@@ -5774,3 +5774,23 @@ The s 17(3) reference model and regression were corrected in Offences.lean and V
 **Residual boundary:** U-081, B2 semantics, A1 global source-currency/discrepancy disposition and independent South African legal review remain open.
 
 **Next source task:** reconcile the Preamble, long title, enacting formula and Arrangement of Sections as distinct interpretive, formal-enactment and navigation source units.
+
+
+## 24 December 2026 — A1/B1 long title, Preamble, enacting formula and Arrangement reconciliation
+
+**Scope:** Checklist A1/B1; front-matter source authority and legal-effect classification; original DVA 116/1998, GG 19537, printed folio 2; Act 14/2021 s 1, GG 45824, printed folios 2 and 4; Proclamation R.117/2023, GG 48419, printed folio 3.
+
+**Work completed:**
+- Reused the existing page-image checked retained-text collation for the original long title, three Preamble recitals and enacting formula; no fresh page-image inspection is claimed.
+- Classified all 15 Preamble propositions: six recognitions, two constitutional regards, four international regards/named referents and three statutory purposes. Kept the named UN Conventions as Preamble referents without deciding treaty status, direct effect or incorporation.
+- Confirmed the long title is a broad subject/purpose descriptor and the enacting formula is formal enactment text; neither creates an independent operational predicate.
+- Reconciled the Arrangement insertion to Act 14/2021 s 1 and its commencement to Proclamation R.117/2023 on 14 April 2023, except s 6A.
+- Corrected the count boundary: the Arrangement contains 34 entries (33 numbered headings plus Schedule); the 35-component Whole-Act inventory separately includes the Preamble.
+- Added 18 manually registered front-matter source units to the B1 locator ledger, increasing it from 644 to **662 rows** (624 original extraction rows plus 38 manually registered units).
+- Updated the Preamble/Schedule supplement, B1 locator ledger, A1 crosswalk, retained-text collation cross-link, traceability, ontology, README and checklist.
+
+**Source record:** `source/b1-primary-source-reconciliation-preamble-and-arrangement-2026-12-24.md`. No Lean source or tests changed. The existing `DomesticViolence/Preamble.lean` inventory was inspected; this source-only tranche does not claim a new build or semantic closure.
+
+**Residual boundary:** A1 global source-currency/discrepancy disposition, remaining s 1 definition hierarchy, B1/B2 semantic review, A3 s 6A commencement evidence and independent legal review remain open.
+
+**Next source task:** reconcile the remaining s 1 definition source-unit hierarchy and legal-effect boundaries, reusing the already-completed definition-level source collations rather than repeating them.
