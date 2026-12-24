@@ -734,3 +734,11 @@ The audit exposed U-084: the definition is expressly referred to in harassment, 
 This increment validates the communication B1 parent and opens a specific A5 consumer task; it does not complete the 31-new-definition collation, the full 52-term consumer audit, A1/A3 or independent legal review.
 
 **Immediate next task:** check exact-head CI 51646792517. If green, implement U-084's typed communication/electronic-communication event evidence for harassment (c), (d), (h) and (i), preserving the alternatives and same-item identity. Continue on main; no branches or PRs.
+
+## U-084 — typed communication evidence in harassment (24 December 2026)
+
+The section 1 “communication” B1 parent is validated. Its four identified harassment consumers now have typed evidence and same-item identity joins. Paragraph (c) preserves the separate repeated sending/delivery and leaving-for-discovery communication alternatives, with package/other-object routes separate. Paragraph (d) distinguishes non-electronic communication from electronic communication for unauthorised access. Paragraph (h) preserves electronic disclosure to the complainant OR causing receipt of a non-electronic communication. Paragraph (i) preserves electronic disclosure to another person OR making a non-electronic communication available. Regressions cover each alternative, wrong class, missing evidence and identity mismatch.
+
+The earlier CI attempts failed because the regression simplification sets did not unfold the new typed qualification predicates. The proof lists were corrected at code head f0024a42b079b4cb1e3005c1ac5131c08371632c. Exact-head CI [51647544684](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51647544684) was queued at this update. Do not close U-084 until the full model inventory passes.
+
+**Immediate next task:** inspect exact-head CI 51647544684. If it passes, close U-084 as a bounded s 1 communication → harassment consumer tranche, then continue to the next unvalidated s 1 definition. Keep the 52-term A5 audit, A1/A3 gates and independent legal review open. Continue on main; no branches or PRs.
