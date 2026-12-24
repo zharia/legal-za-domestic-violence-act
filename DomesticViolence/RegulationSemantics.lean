@@ -2728,6 +2728,96 @@ def Regulation20VariationOrderTo32ServiceJoinCompliant
   Regulation20VariationOrderIdentityLinked j
 
 
+/-! ## Regulations 21–22 — ECSP list governance and State tariff refund -/
+
+inductive Regulation21ListDistributionMode
+  | email
+  | byHand
+  deriving DecidableEq, Repr
+
+structure Regulation21ProviderListIdentityLink where
+  providerIdentity : Nat
+  providerIdentityInChangeNotice : Nat
+  changedParticularsIdentity : Nat
+  changedParticularsIdentityInNotice : Nat
+  listIdentity : Nat
+  listIdentityOnDepartmentWebsite : Nat
+  listIdentityDeliveredToJustice : Nat
+  listVersionIdentity : Nat
+  listVersionOnDepartmentWebsite : Nat
+  listVersionDeliveredToJustice : Nat
+  communicationsDGIdentity : Nat
+  justiceDGRecipientIdentity : Nat
+  amendmentIdentity : Nat
+  amendmentIdentityInPublishedList : Nat
+
+structure Regulation21ProviderListJoin where
+  providerList : Regulation21ProviderList
+  distributionMode : Regulation21ListDistributionMode
+  identityLink : Regulation21ProviderListIdentityLink
+
+def Regulation21ProviderListIdentityLinked
+    (j : Regulation21ProviderListJoin) : Prop :=
+  let l := j.identityLink
+  (j.providerList.providerParticularsChanged →
+    (l.providerIdentity = l.providerIdentityInChangeNotice ∧
+     l.changedParticularsIdentity = l.changedParticularsIdentityInNotice ∧
+     l.amendmentIdentity = l.amendmentIdentityInPublishedList)) ∧
+  l.listIdentity = l.listIdentityOnDepartmentWebsite ∧
+  l.listIdentity = l.listIdentityDeliveredToJustice ∧
+  l.listVersionIdentity = l.listVersionOnDepartmentWebsite ∧
+  l.listVersionIdentity = l.listVersionDeliveredToJustice ∧
+  l.communicationsDGIdentity = l.justiceDGRecipientIdentity
+
+def Regulation21ProviderListJoinCompliant
+    (j : Regulation21ProviderListJoin) : Prop :=
+  Regulation21Compliant j.providerList ∧
+  Regulation21ProviderListIdentityLinked j
+
+inductive Regulation22RefundDecision
+  | refundToComplainant
+  | refundToRepresentative
+  | refundToRespondent
+  | noRefundToState
+  deriving DecidableEq, Repr
+
+/-- Form 28 links the refund order to the prior State payment, the same
+matter and the eligible recipient. Amounts are represented in cents to
+avoid floating-point currency semantics. -/
+structure Regulation22RefundOrderDetails where
+  orderCorrespondsSubstantiallyWithForm28 : Prop
+  courtAndDateRecorded : Prop
+  statePaymentDateRecorded : Prop
+  caseReferenceInOrder : String
+  caseReferenceInStatePayment : String
+  applicationIdentityInOrder : Nat
+  applicationIdentityInStatePayment : Nat
+  statePaymentIdentity : Nat
+  statePaymentIdentityInOrder : Nat
+  providerIdentityInStatePayment : Nat
+  providerIdentityInPaymentRecord : Nat
+  statePaidAmountCents : Nat
+  refundAmountCents : Nat
+  refundDecision : Regulation22RefundDecision
+  refundRecipientIdentityInOrder : Nat
+  eligibleRecipientIdentityInMatter : Nat
+
+def Regulation22RefundOrderDetailsCompliant
+    (d : Regulation22RefundOrderDetails) : Prop :=
+  d.orderCorrespondsSubstantiallyWithForm28 ∧
+  d.courtAndDateRecorded ∧
+  d.statePaymentDateRecorded ∧
+  d.caseReferenceInOrder = d.caseReferenceInStatePayment ∧
+  d.applicationIdentityInOrder = d.applicationIdentityInStatePayment ∧
+  d.statePaymentIdentity = d.statePaymentIdentityInOrder ∧
+  d.providerIdentityInStatePayment = d.providerIdentityInPaymentRecord ∧
+  (match d.refundDecision with
+   | .noRefundToState => d.refundAmountCents = 0
+   | .refundToComplainant | .refundToRepresentative | .refundToRespondent =>
+       d.refundAmountCents = d.statePaidAmountCents ∧
+       d.refundRecipientIdentityInOrder = d.eligibleRecipientIdentityInMatter)
+
+
 structure Regulation22RefundOrderJoin where
   refund : Regulation22StateTariffRefund
   details : Regulation22RefundOrderDetails
