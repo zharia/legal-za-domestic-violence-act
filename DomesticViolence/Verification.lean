@@ -9012,36 +9012,31 @@ example : ¬ Section5BDirectionCourtLinkedPermitted
 
 
 
+
 /-! ## Section 1 coercive and controlling behaviour definition regressions -/
 
 example : CoerciveBehaviourQualifies
-    { compelledOrForced := True
-      compelledToAbstainFromConductTheyHaveLawfulRightToDo := True
-      compelledToDoConductTheyHaveLawfulRightToAbstainFrom := False } := by
+    { route := .forcedAbstention True True } := by
   simp [CoerciveBehaviourQualifies]
 
 example : CoerciveBehaviourQualifies
-    { compelledOrForced := True
-      compelledToAbstainFromConductTheyHaveLawfulRightToDo := False
-      compelledToDoConductTheyHaveLawfulRightToAbstainFrom := True } := by
-  simp [CoerciveBehaviourQualifies]
-
-example : CoerciveBehaviourQualifies
-    { compelledOrForced := True
-      compelledToAbstainFromConductTheyHaveLawfulRightToDo := True
-      compelledToDoConductTheyHaveLawfulRightToAbstainFrom := True } := by
+    { route := .forcedAction True True } := by
   simp [CoerciveBehaviourQualifies]
 
 example : ¬ CoerciveBehaviourQualifies
-    { compelledOrForced := True
-      compelledToAbstainFromConductTheyHaveLawfulRightToDo := False
-      compelledToDoConductTheyHaveLawfulRightToAbstainFrom := False } := by
+    { route := .forcedAbstention False True } := by
   simp [CoerciveBehaviourQualifies]
 
 example : ¬ CoerciveBehaviourQualifies
-    { compelledOrForced := False
-      compelledToAbstainFromConductTheyHaveLawfulRightToDo := True
-      compelledToDoConductTheyHaveLawfulRightToAbstainFrom := False } := by
+    { route := .forcedAbstention True False } := by
+  simp [CoerciveBehaviourQualifies]
+
+example : ¬ CoerciveBehaviourQualifies
+    { route := .forcedAction False True } := by
+  simp [CoerciveBehaviourQualifies]
+
+example : ¬ CoerciveBehaviourQualifies
+    { route := .forcedAction True False } := by
   simp [CoerciveBehaviourQualifies]
 
 example : ControllingBehaviourQualifies
