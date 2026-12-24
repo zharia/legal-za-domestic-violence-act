@@ -5,7 +5,7 @@
 **Branch:** `main` only. Do not create branches or pull requests.  
 **Current verified code head:** `03344c1420eef205dd5e69aebd0214f53758d00a`  
 **Exact-head CI for code:** [run 51479331611](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51479331611) — completed, **success**, exact match to the verified code head. Subsequent commits in this turn are documentation-only.  
-**Current main tip at handoff refresh:** pending final documentation commit; reconcile the branch before the next write.  
+**Current main tip immediately before this handoff refresh:** `4650e52f84ad27213d9672a1c4b825a6ede360ca` (README and delegated-register updates included). This handoff update will itself advance `main`; fetch the branch tip before the next write.  
 **Mission status:** INCOMPLETE. The required outcome is a complete, source-traceable Lean formalisation of the whole Domestic Violence Act 116 of 1998, including amendments, inserted provisions, Schedule, exceptions, discretion, actors, duties, remedies, offences, penalties and commencement/version effects. Do not stop after a progress report or a passing build.
 
 ## 1. Exact task
