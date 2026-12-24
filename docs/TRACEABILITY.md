@@ -2277,3 +2277,8 @@ The s 1 “court” qualification is now consumed by the three mandatory final-o
 ### DVA section 1 “court” — section 8(1) warrant authorisation
 
 `Section8WarrantCourtDefinitionLink` joins the court issuing the underlying s 5(2)/s 6 protection order, the court making the warrant authorisation/suspension order and the section 1 qualification record. It activates only when the underlying protection order has issued; the prescribed-form and suspension conditions remain. Regressions reject non-Magistrates' and mismatched courts and preserve the no-order boundary. Source: `source/section-1-court-definition-section-8-warrant-link-2026-12-25.md`. Exact-head CI pending.
+
+
+### DVA section 1 “court” — section 9 seizure, custody and return
+
+`Section9CourtDefinitionLink` joins the s 9(1) seizure decision, the other-weapon custody-period decision and a court-ordered return to the same qualified DVA court. Each gate activates only for the relevant decision; the firearm/other-weapon routes and existing evidence, retention, item-identity and return conditions remain separate. Source: `source/section-1-court-definition-section-9-seizure-return-link-2026-12-25.md`. Exact-head CI pending.
