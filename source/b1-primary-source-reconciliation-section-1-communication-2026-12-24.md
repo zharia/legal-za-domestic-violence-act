@@ -1,7 +1,7 @@
 # Section 1 “communication” — B1 source reconciliation and A5 use gap
 
 **Date:** 24 December 2026  
-**Primary authority:** Domestic Violence Amendment Act 14 of 2021, s 2, Government Gazette 45824, printed folio 4; existing exact Gazette collation.  
+**Primary authority:** Domestic Violence Amendment Act 14 of 2021, s 2, Government Gazette 45824, printed p. 6; existing exact Gazette collation.  
 **Exact-text record:** `source/section-1-new-definitions-capture-through-controlling-behaviour-exact-collation.md`.
 
 ## 1. B1 hierarchy
