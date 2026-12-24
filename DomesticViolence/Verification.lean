@@ -3105,6 +3105,59 @@ example (f : Section8WarrantIssueFacts)
       f.executionSuspendedSubjectToCompliance :=
   h hIssued
 
+/-! ## Section 1 court definition ↔ section 8(1) warrant authorisation -/
+
+def section8QualifiedWarrantCourtLink : Section8WarrantCourtDefinitionLink :=
+  { facts := {
+      section5_2OrSection6ProtectionOrderIssued := True
+      warrantIssueAuthorisedInPrescribedForm := True
+      executionSuspendedSubjectToCompliance := True }
+    protectionOrderCourtIdentity := 801
+    warrantOrderCourtIdentity := 801
+    qualificationCourtIdentity := 801
+    courtQualification := {
+      isMagistratesCourt := True
+      isForDistrict := True
+      contemplatedByMagistratesCourtsAct := True
+      districtIdentity := 80 } }
+
+example : Section8WarrantCourtDefinitionLinkedCompliant
+    section8QualifiedWarrantCourtLink := by
+  simp [Section8WarrantCourtDefinitionLinkedCompliant,
+    Section8WarrantIssueDuty, section8QualifiedWarrantCourtLink, IsDvaCourt]
+
+example : ¬ Section8WarrantCourtDefinitionLinkedCompliant
+    { section8QualifiedWarrantCourtLink with
+      courtQualification := {
+        section8QualifiedWarrantCourtLink.courtQualification with
+        isMagistratesCourt := False } } := by
+  simp [Section8WarrantCourtDefinitionLinkedCompliant,
+    Section8WarrantIssueDuty, section8QualifiedWarrantCourtLink, IsDvaCourt]
+
+example : ¬ Section8WarrantCourtDefinitionLinkedCompliant
+    { section8QualifiedWarrantCourtLink with
+      warrantOrderCourtIdentity := 802 } := by
+  simp [Section8WarrantCourtDefinitionLinkedCompliant,
+    Section8WarrantIssueDuty, section8QualifiedWarrantCourtLink, IsDvaCourt]
+
+/-- No warrant-issuing court qualification is fabricated when neither a
+section 5(2) nor a section 6 protection order has issued. -/
+example : Section8WarrantCourtDefinitionLinkedCompliant
+    { facts := {
+        section5_2OrSection6ProtectionOrderIssued := False
+        warrantIssueAuthorisedInPrescribedForm := False
+        executionSuspendedSubjectToCompliance := False }
+      protectionOrderCourtIdentity := 1
+      warrantOrderCourtIdentity := 2
+      qualificationCourtIdentity := 3
+      courtQualification := {
+        isMagistratesCourt := False
+        isForDistrict := False
+        contemplatedByMagistratesCourtsAct := False
+        districtIdentity := 0 } } := by
+  simp [Section8WarrantCourtDefinitionLinkedCompliant,
+    Section8WarrantIssueDuty, IsDvaCourt]
+
 /-! ## Section 1 clerk definition ↔ section 8(3) further warrant -/
 
 /-- Once the statutory affidavit and existing-warrant trigger are present,
