@@ -5976,3 +5976,6 @@ The accepted combined head includes:
 
 
 **Section 17(1)(a) CI correction:** initial run [51686519382](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51686519382) passed the full Lean build but failed executable inventory on two theorem projection paths. Corrected in `e23a443d2b5bcb258b6576c8de75b6a305b07568`; exact-head CI pending.
+
+
+**Section 17(1)(a) s 7 term-validity refinement:** the linkage now additionally consumes `Section7ProhibitionPermitted`; the negative shared-residence/best-interests regression is included. Latest code head `77abb81964436e7a4cd8b853d6a579894b7049c5`; exact-head CI pending.
