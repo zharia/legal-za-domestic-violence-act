@@ -2122,3 +2122,10 @@ Added a named projection theorem joining the conditional s 5(1) duties: given a 
 ## Exact-head CI checkpoint — 24 December 2026
 
 Section 4(7)(a) duplicate document-identity resistance passed full exact-head CI, including executable inventory, at `a5505aff02e06c40db39d96d472c7af69220904e` (run 51672647618). A subsequent section 5 evidence-form/record projection is present at `d13fa8c8fa5796652ce042cbad96d31451620e96`; its exact-head build and static checks passed, but executable inventory was still in progress at run 51672818537's last poll.
+
+## Section 5B(6) provider challenge and evidence continuity — 24 December 2026
+
+The s 5B(6) model now carries the provider identity chain from the removal-order recipient through service and the provider's challenge, and to outcome notification where the court varies or sets aside the order. Further affidavit evidence actually received on the challenge is correlated to the same record item. The corresponding implementation and limits are recorded in [the section 5B(6) continuity note](../source/section-5b-6-provider-challenge-and-evidence-continuity-2026-12-24.md).
+
+These additions close two specific identity/record-correlation gaps, not the entire s 5B semantic audit. They do not establish actual service, real-world identity, authorship, authenticity, admissibility or truth. Exact-head CI for code head `ef01425b9255bd62debe934d0d13ad37d8e20964` remains pending confirmation.
+
