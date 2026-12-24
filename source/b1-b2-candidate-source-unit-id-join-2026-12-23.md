@@ -202,3 +202,8 @@ The candidate IDs attached to AR-050–AR-054 now have primary-source hierarchy 
 ## B1 source-hierarchy reconciliation — section 8 (24 December 2026)
 
 The candidate IDs attached to AR-055–AR-058 now have primary-source hierarchy dispositions in `source/b1-primary-source-reconciliation-section-8-2026-12-24.md`. This validates locator and amendment-version structure only. B2/A5 remains open for the complete warrant lifecycle, including issue/suspension, duration/cancellation, replacement-warrant gateway, the SAPS arrest/notice alternatives, notice content and duplicate-original evidentiary effect, the four harm-assessment factors, and the distinct complainant charge-information duty.
+
+
+## B1 source validation — section 9 (24 December 2026)
+
+The candidate joins AR-059 (six IDs), AR-060 (seven IDs) and AR-061 (six IDs) map to 19 labelled section 9 source units. All 19 locators and their parent-child hierarchy have been reconciled against Act 14/2021 s 15, GG 45824, printed pp. 50–52, with effective date 14 April 2023. The source note distinguishes the two weapon-definition limbs, the three alternative forfeiture grounds, and the final-protection-order firearm-fitness workflow. This validates the B1 identities and version anchors only; AR-059–061 remain open for semantic assessment and Lean acceptance. See `source/b1-primary-source-reconciliation-section-9-2026-12-24.md`.
