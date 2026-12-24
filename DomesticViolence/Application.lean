@@ -241,6 +241,12 @@ structure Section4RepositoryCaptureEvidence where
   prescribedInformationDocumentCount : Nat
   prescribedInformation : List DvaCaptureEventEvidence
 
+def Section4RepositoryCaptureDocumentIdentities
+    (e : Section4RepositoryCaptureEvidence) : List DocumentId :=
+  e.application.documentIdentity ::
+    (e.supportingAffidavits ++ e.prescribedInformation).map
+      (fun item => item.documentIdentity)
+
 def Section4RepositoryCaptureEvidenceComplete
     (e : Section4RepositoryCaptureEvidence) : Prop :=
   e.application.statutorySection = sectionRef 4 ∧
@@ -256,7 +262,8 @@ def Section4RepositoryCaptureEvidenceComplete
   (∀ item ∈ e.prescribedInformation,
     item.statutorySection = sectionRef 4 ∧
     item.responsibleActor = e.clerkIdentity ∧
-    item.eventOccurred ∧ DvaCaptureEventEvidenceCompliant item)
+    item.eventOccurred ∧ DvaCaptureEventEvidenceCompliant item) ∧
+  (Section4RepositoryCaptureDocumentIdentities e).Nodup
 
 /-- Section 4(7)(b): the clerk immediately submits the ordinary-route
 application and its supporting affidavits to the court. -/
