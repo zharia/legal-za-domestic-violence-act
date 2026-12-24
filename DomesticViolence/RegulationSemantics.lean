@@ -644,7 +644,7 @@ theorem regulation10_clerk_captures_form11_on_icms
     (w : Regulation10SafetyMonitoringWorkflow)
     (h : Regulation10ReportCompliant w) :
     w.clerkCapturesReportOnICMS :=
-  h.2.2.2.2.2.2.2.2.2.1
+  h.2.2.2.2.2.2.2.2.2
 
 theorem regulation10_requires_24_hour_service_attempt
     (w : Regulation10SafetyMonitoringWorkflow)

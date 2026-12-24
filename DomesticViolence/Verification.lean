@@ -10997,7 +10997,7 @@ example :
           nonServiceReturnNoticeIdentity := none
           form11NoticeIdentity := 300 } } := by
   simp [Regulation10Compliant, Regulation10OperationalCompliant,
-    Regulation10IdentityLinked]
+    Regulation10ReportCompliant, Regulation10IdentityLinked]
 
 /-- Regulation 10(5)(b)(iii): initial inability to serve triggers the
 whereabouts contact even when the member subsequently succeeds in serving
@@ -11062,7 +11062,7 @@ example :
           nonServiceReturnNoticeIdentity := none
           form11NoticeIdentity := 300 } } := by
   simp [Regulation10Compliant, Regulation10OperationalCompliant,
-    Regulation10IdentityLinked]
+    Regulation10ReportCompliant, Regulation10IdentityLinked]
 
 /-- Regulation 10(5)(b)(v): a non-service return follows inability despite
 the complainant-assistance step, not merely an initial unsuccessful attempt. -/
@@ -11126,7 +11126,7 @@ example :
           nonServiceReturnNoticeIdentity := some 300
           form11NoticeIdentity := 300 } } := by
   simp [Regulation10Compliant, Regulation10OperationalCompliant,
-    Regulation10IdentityLinked]
+    Regulation10ReportCompliant, Regulation10IdentityLinked]
 
 /-- Regulation 10(7): the member's Form 11 report must be filed within
 48 hours after expiry of the period stated in the safety-monitoring notice. -/
