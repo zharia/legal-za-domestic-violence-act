@@ -53,3 +53,6 @@ Exact-head CI for the final code head is pending. Do not close U-086 until the f
 - Confirm exact-head CI for `a121292ab100ba58976346fad91c53b5d07cce02`.
 - Review the section 1 definition-use audit for other consumers that still rely on abstract route or status propositions.
 - Keep A1 source-authority reconciliation, A3 commencement evidence, the wider A5 consumer audit and independent South African legal review open.
+
+
+**Verification correction (24 December 2026):** initial CI exposed a namespace-placement error in the appended definitions; the Lean build also confirmed that the model additions must reside inside `DomesticViolenceAct`. The verification examples were likewise moved into that namespace. The full Lean build had passed before the namespace correction was identified as the build blocker. Corrected code head: `6e78a2820de497e853e61c113f2641cfe416dcbd`. Exact-head CI is pending; do not treat earlier failures as acceptance.
