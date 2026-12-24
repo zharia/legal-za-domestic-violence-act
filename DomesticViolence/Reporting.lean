@@ -73,9 +73,43 @@ structure Section2AFurtherServicesFacts where
   compliantReport : Prop
   riskAssessmentEvaluated : Prop
   servicesProvidedOrReferralMade : Prop
+  /-- The report to which the further-services decision relates. -/
+  reportIdentity : Option Nat := none
+  /-- The functionary whose report occasioned the further-services decision. -/
+  reporterIdentity : Option Nat := none
 
 def Section2AMayProvideFurtherServices (f : Section2AFurtherServicesFacts) : Prop :=
   f.compliantReport ∧ f.riskAssessmentEvaluated ∧ f.servicesProvidedOrReferralMade
+
+/-- Section 2A(2)(c): further services or referral are linked to the same
+completed, risk-assessed report and functionary. The discretionary service
+decision is not turned into a mandatory element of s 2A(2)(a)–(b). -/
+structure Section2AFurtherServicesReportLink where
+  reportFacts : Section2AReportFacts
+  furtherServicesFacts : Section2AFurtherServicesFacts
+  reportIdentity : Nat
+  reporterIdentity : Nat
+
+def Section2AFurtherServicesReportLinked
+    (link : Section2AFurtherServicesReportLink) : Prop :=
+  Section2ACompliant link.reportFacts ∧
+    Section2AMayProvideFurtherServices link.furtherServicesFacts ∧
+    link.reportFacts.reportIdentity = some link.reportIdentity ∧
+    link.furtherServicesFacts.reportIdentity = some link.reportIdentity ∧
+    link.reportFacts.reporterIdentity = some link.reporterIdentity ∧
+    link.furtherServicesFacts.reporterIdentity = some link.reporterIdentity
+
+theorem section2a_further_services_require_same_report
+    (link : Section2AFurtherServicesReportLink)
+    (h : Section2AFurtherServicesReportLinked link) :
+    link.reportFacts.reportIdentity = link.furtherServicesFacts.reportIdentity := by
+  rw [h.2.2.1, h.2.2.2.1]
+
+theorem section2a_further_services_require_same_functionary
+    (link : Section2AFurtherServicesReportLink)
+    (h : Section2AFurtherServicesReportLinked link) :
+    link.reportFacts.reporterIdentity = link.furtherServicesFacts.reporterIdentity := by
+  rw [h.2.2.2.2.1, h.2.2.2.2.2]
 
 /-- Section 2A(2): the person counted as the functionary reporter
 must be the same identified person whose qualification satisfies one of
