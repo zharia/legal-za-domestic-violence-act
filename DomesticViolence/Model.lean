@@ -943,6 +943,50 @@ theorem close_relationship_can_rely_on_one_considered_criterion
     a.Valid := by
   exact ⟨Or.inr (Or.inr (Or.inr (Or.inr hCriterion))), hCourt⟩
 
+theorem close_relationship_can_rely_on_trust_criterion
+    (a : CloseRelationshipJudicialAssessment)
+    (hCriterion : a.trustCriterionConsidered)
+    (hCourt : a.courtDeterminesRelationshipClose) :
+    a.Valid := by
+  exact ⟨Or.inl hCriterion, hCourt⟩
+
+theorem close_relationship_can_rely_on_dependence_commitment_criterion
+    (a : CloseRelationshipJudicialAssessment)
+    (hCriterion : a.dependenceAndCommitmentCriterionConsidered)
+    (hCourt : a.courtDeterminesRelationshipClose) :
+    a.Valid := by
+  exact ⟨Or.inr (Or.inl hCriterion), hCourt⟩
+
+theorem close_relationship_can_rely_on_duration_criterion
+    (a : CloseRelationshipJudicialAssessment)
+    (hCriterion : a.durationCriterionConsidered)
+    (hCourt : a.courtDeterminesRelationshipClose) :
+    a.Valid := by
+  exact ⟨Or.inr (Or.inr (Or.inl hCriterion)), hCourt⟩
+
+theorem close_relationship_can_rely_on_contact_frequency_criterion
+    (a : CloseRelationshipJudicialAssessment)
+    (hCriterion : a.contactFrequencyCriterionConsidered)
+    (hCourt : a.courtDeterminesRelationshipClose) :
+    a.Valid := by
+  exact ⟨Or.inr (Or.inr (Or.inr (Or.inl hCriterion))), hCourt⟩
+
+theorem close_relationship_rejects_no_criterion_considered
+    (a : CloseRelationshipJudicialAssessment)
+    (hNone : ¬ a.trustCriterionConsidered ∧
+      ¬ a.dependenceAndCommitmentCriterionConsidered ∧
+      ¬ a.durationCriterionConsidered ∧
+      ¬ a.contactFrequencyCriterionConsidered ∧
+      ¬ a.intimacyCriterionConsidered) :
+    ¬ a.Valid := by
+  intro hValid
+  rcases hValid.1 with hTrust | hDependence | hDuration | hContact | hIntimacy
+  · exact hNone.1 hTrust
+  · exact hNone.2.1 hDependence
+  · exact hNone.2.2.1 hDuration
+  · exact hNone.2.2.2.1 hContact
+  · exact hNone.2.2.2.2 hIntimacy
+
 theorem close_relationship_requires_some_criterion_considered
     (a : CloseRelationshipJudicialAssessment)
     (h : a.Valid) :
