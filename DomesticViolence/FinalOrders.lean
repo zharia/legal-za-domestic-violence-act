@@ -23,6 +23,7 @@ structure Section6NoAppearanceWithoutInterim where
   properServiceEffected : Prop
   hearingHeld : Prop
   priorSection5_1EvidenceConsidered : Prop
+  courtDirectsFurtherEvidence : Prop
   furtherAffidavitOrOralEvidenceConsidered : Prop
   balanceOfProbabilitiesDomesticViolenceFinding : Prop
 
@@ -31,7 +32,8 @@ def Section6FinalOrderMustIssueWithoutInterimNonAppearance
   f.respondentDidNotAppearOnSection5_4ReturnDate ∧
     f.properServiceEffected ∧ f.hearingHeld ∧
     f.priorSection5_1EvidenceConsidered ∧
-    f.furtherAffidavitOrOralEvidenceConsidered ∧
+    (f.courtDirectsFurtherEvidence →
+      f.furtherAffidavitOrOralEvidenceConsidered) ∧
     f.balanceOfProbabilitiesDomesticViolenceFinding
 
 /-- Section 6(2): an opposed return-date hearing considers prior and further
@@ -40,6 +42,7 @@ requires both adjournment and extension of the interim order. -/
 structure Section6OpposedHearing where
   respondentAppearsToOppose : Prop
   priorSection5_1EvidenceConsidered : Prop
+  courtDirectsFurtherEvidence : Prop
   furtherAffidavitOrOralEvidenceConsidered : Prop
   disputeOfFactExists : Prop
   partyAppliesForAdjournment : Prop
@@ -49,7 +52,8 @@ structure Section6OpposedHearing where
 def Section6OpposedHearingCompliant (f : Section6OpposedHearing) : Prop :=
   f.respondentAppearsToOppose →
     (f.priorSection5_1EvidenceConsidered ∧
-      f.furtherAffidavitOrOralEvidenceConsidered ∧
+      (f.courtDirectsFurtherEvidence →
+        f.furtherAffidavitOrOralEvidenceConsidered) ∧
       (f.disputeOfFactExists ∧ f.partyAppliesForAdjournment →
         (f.proceedingsAdjourned ∧ f.interimOrderExtended)))
 
