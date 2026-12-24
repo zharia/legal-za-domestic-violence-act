@@ -939,6 +939,39 @@ def Section9ReturnDecisionCompliant
       (f.courtImposedReturnConditions → f.returnConditionsSatisfied)))
 
 
+/-- Section 1 "court" qualification for the s 9 seizure, custody-period
+and return decisions. Each activated court action must be attributed to the
+same qualified DVA court. -/
+structure Section9CourtDefinitionLink where
+  proceedingCourtIdentity : Nat
+  decisionCourtIdentity : Nat
+  qualificationCourtIdentity : Nat
+  courtQualification : CourtQualification
+
+def Section9CourtDefinitionLinked
+    (link : Section9CourtDefinitionLink) : Prop :=
+  link.proceedingCourtIdentity = link.decisionCourtIdentity ∧
+    link.decisionCourtIdentity = link.qualificationCourtIdentity ∧
+    IsDvaCourt link.courtQualification
+
+def Section9SeizureCourtLinked
+    (link : Section9CourtDefinitionLink)
+    (facts : Section9SeizureGrounds) : Prop :=
+  Section9SeizureDuty facts ∧
+    (facts.courtOrdersSAPSSeizure → Section9CourtDefinitionLinked link)
+
+def Section9CustodyCourtLinked
+    (link : Section9CourtDefinitionLink)
+    (facts : Section9CustodyFacts) : Prop :=
+  Section9CustodyCompliant facts ∧
+    (facts.weaponClass = .otherWeapon → Section9CourtDefinitionLinked link)
+
+def Section9ReturnCourtLinked
+    (link : Section9CourtDefinitionLink)
+    (facts : Section9ReturnDecisionFacts) : Prop :=
+  Section9ReturnDecisionCompliant facts ∧
+    (facts.courtOrdersReturn → Section9CourtDefinitionLinked link)
+
 /-- Cross-stage identity continuity for the paragraph (b) route. Each
 representation—specified in the order, seized, marked, held in custody and
 subject to a later disposition—must refer to the same physical weapon. This
