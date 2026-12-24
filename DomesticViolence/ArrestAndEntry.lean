@@ -174,6 +174,7 @@ def Section3AMayEnter (f : Section3AEntryFacts) : Prop :=
   f.domesticViolenceIncident ∧
   f.personWhoMayFurnishInformationInPrivateResidence ∧
   f.reasonableSuspicionAssessment.Determined ∧
+  f.reasonableSuspicionAssessment.basis.Supported ∧
   f.reasonableSuspicionAssessment.decisionMaker = .sapsMember ∧
   f.warrantlessEntry ∧ f.purposeIsInterrogationAndStatement
 
@@ -185,6 +186,7 @@ def Section3AEntryProcedureCompliant (f : Section3AEntryFacts) : Prop :=
     (f.occupierRefusedAdmission ∧
       f.resistanceAgainstEntry ∧
       f.forceNecessityAssessment.Determined ∧
+      f.forceNecessityAssessment.basis.Supported ∧
       f.forceNecessityAssessment.decisionMaker = .sapsMember))
 
 
@@ -240,6 +242,7 @@ theorem section3a_force_requires_refusal_and_resistance
     (used : f.forceUsed) :
     f.occupierRefusedAdmission ∧ f.resistanceAgainstEntry ∧
       f.forceNecessityAssessment.Determined ∧
+      f.forceNecessityAssessment.basis.Supported ∧
       f.forceNecessityAssessment.decisionMaker = .sapsMember :=
   h.2.2 used
 
@@ -247,6 +250,7 @@ theorem section3a_force_is_limited_by_necessity
     (f : Section3AEntryFacts) (h : Section3AEntryProcedureCompliant f)
     (used : f.forceUsed) :
     f.forceNecessityAssessment.Determined ∧
+      f.forceNecessityAssessment.basis.Supported ∧
       f.forceNecessityAssessment.decisionMaker = .sapsMember :=
   (section3a_force_requires_refusal_and_resistance f h used).2.2
 
