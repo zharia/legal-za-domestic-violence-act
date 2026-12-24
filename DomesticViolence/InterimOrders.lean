@@ -415,6 +415,55 @@ def Section5IssueAdministrationCompliant
   f.interimOrderIssued →
     (f.complainantNotifiedImmediately ∧ f.orderCapturedInRepository)
 
+/-- A5 defined-term consumer: section 5(3)(c) requires the clerk's
+repository capture of the interim order when the order is issued. The
+capture event is tied to that order document, the section 5 trigger and the
+responsible clerk. The capture definition's repository, prescribed-manner
+and prescribed-format limbs remain cumulative. No capture evidence is
+required on the no-interim-order route. -/
+structure Section5InterimOrderCaptureDefinitionLink where
+  administration : Section5IssueAdministration
+  clerkIdentity : Person
+  orderDocumentIdentity : DocumentId
+  captureEvidence : Option DvaCaptureEventEvidence
+
+def Section5InterimOrderCaptureDefinitionLinkedCompliant
+    (link : Section5InterimOrderCaptureDefinitionLink) : Prop :=
+  Section5IssueAdministrationCompliant link.administration ∧
+    (link.administration.interimOrderIssued →
+      ∃ evidence, link.captureEvidence = some evidence ∧
+        evidence.statutorySection = sectionRef 5 ∧
+        evidence.responsibleActor = link.clerkIdentity ∧
+        evidence.documentIdentity = link.orderDocumentIdentity ∧
+        DvaCaptureEventEvidenceCompliant evidence ∧
+        evidence.eventOccurred ∧ evidence.captureDutySatisfied ∧
+        evidence.captureQualification.document = link.orderDocumentIdentity ∧
+        IsDvaCapture evidence.captureQualification ∧
+        link.administration.orderCapturedInRepository)
+
+theorem section5_interim_order_capture_uses_defined_capture
+    (link : Section5InterimOrderCaptureDefinitionLink)
+    (h : Section5InterimOrderCaptureDefinitionLinkedCompliant link)
+    (hIssued : link.administration.interimOrderIssued) :
+    ∃ evidence, link.captureEvidence = some evidence ∧
+      evidence.statutorySection = sectionRef 5 ∧
+      evidence.responsibleActor = link.clerkIdentity ∧
+      evidence.documentIdentity = link.orderDocumentIdentity ∧
+      IsDvaCapture evidence.captureQualification :=
+  let ⟨evidence, hSome, hSection, hActor, hDocument, hEvent, hOccurred,
+    hDuty, hCaptureDocument, hCapture, hRecorded⟩ := h.2 hIssued
+  ⟨evidence, hSome, hSection, hActor, hDocument, hCapture⟩
+
+theorem section5_no_interim_order_does_not_require_capture
+    (link : Section5InterimOrderCaptureDefinitionLink)
+    (hAdmin : Section5IssueAdministrationCompliant link.administration)
+    (hNoOrder : ¬ link.administration.interimOrderIssued) :
+    Section5InterimOrderCaptureDefinitionLinkedCompliant link := by
+  constructor
+  · exact hAdmin
+  · intro hIssued
+    exact False.elim (hNoOrder hIssued)
+
 /-- Section 5(4): if no interim order issues, the application and supporting
 affidavits plus prescribed show-cause notice must be served; complainant
 notification and service-return capture are distinct duties. -/
