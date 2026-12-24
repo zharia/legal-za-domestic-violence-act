@@ -111,5 +111,4 @@ CloseRelationshipJudicialAssessment` as its sole judicial-evaluation input.
 A present `Valid` assessment and shared/formerly-shared residence are both
 required. Verification now rejects absence of that typed assessment despite
 otherwise valid residence evidence. This removes the possibility of
-contradictory Boolean and typed-assessment inputs. Exact-head CI for this
-refinement is pending.
+contradictory Boolean and typed-assessment inputs. Exact-head full CI passed in [run 51655691226](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51655691226) for code head `20c983461e9a83604d9fe38384dc367f8bdc2268`, including the executable model inventory.
