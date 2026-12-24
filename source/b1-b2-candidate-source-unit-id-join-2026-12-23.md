@@ -167,3 +167,8 @@ The sole B1 candidate for AR-074, `DVA:component:s-16`, is confirmed as the unnu
 ## Bounded primary-source validation — section 17 (23 December 2026)
 
 The current s 17(1)–(4) source hierarchy is validated against Act 14/2021 s 22, GG 45824, printed p. 56. The original Act s 17 was unnumbered and had no subsections (2)–(4); the substituted section commenced 14 April 2023. The s 17(1)(d) unit has a further amendment interval from Act 15/2023 s 19, GG 50430, printed p. 22, effective 3 April 2024. All 17 candidate source units and their nested penalty branches are recorded in the B1 register under “Bounded primary-authority validation — section 17”. The offence-date/penalty version model is documented in source/section-17-versioned-offence-penalties-2026-12-23.md. This validates only the s 17 source slice; AR-075–081 remain partial pending full semantic review.
+
+
+## B1 source verification overlay — sections 2 to 3A (24 December 2026)
+
+The candidate join remains a navigation aid, not a semantic acceptance claim. The B1 register now has primary-Gazette and parent-child reconciliation for 41 labelled units plus five component headings across ss 2, 2A, 2B, 3 and 3A. Those same snapshot IDs are therefore source-validated for this bounded tranche, but the 93-row AR mapping still requires full semantic reconciliation. See `source/b1-primary-source-reconciliation-sections-2-to-3a-2026-12-24.md` and the updated B1 register.
