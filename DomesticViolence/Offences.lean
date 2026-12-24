@@ -697,4 +697,59 @@ theorem section17_3_employee_penalty_allows_both :
 theorem section17_3_employee_imprisonment_ceiling_is_six_months :
     (Section17_3PenaltyForActor .employee).imprisonmentMaximumMonths = some 6 := rfl
 
+/-- Section 17(3): an employee offence must be attributable to an employee
+of the service provider whose statutory duty/order is engaged. The service
+provider branch identifies the provider itself; neither branch conflates the
+employee with the provider as a legal actor. -/
+structure Section17ECSPActorIdentityLink where
+  actor : Section17ECSPActor
+  actorIdentity : Nat
+  relevantServiceProviderIdentity : Nat
+  employingServiceProviderIdentity : Nat
+
+def Section17ECSPActorIdentityLinked
+    (link : Section17ECSPActorIdentityLink) : Prop :=
+  match link.actor with
+  | .serviceProvider =>
+      link.actorIdentity = link.relevantServiceProviderIdentity
+  | .employee =>
+      link.employingServiceProviderIdentity = link.relevantServiceProviderIdentity
+
+theorem section17_3_service_provider_actor_identity
+    (link : Section17ECSPActorIdentityLink)
+    (h : Section17ECSPActorIdentityLinked link)
+    (hActor : link.actor = .serviceProvider) :
+    link.actorIdentity = link.relevantServiceProviderIdentity := by
+  simp [Section17ECSPActorIdentityLinked, hActor] at h
+  exact h
+
+theorem section17_3_employee_is_linked_to_relevant_provider
+    (link : Section17ECSPActorIdentityLink)
+    (h : Section17ECSPActorIdentityLinked link)
+    (hActor : link.actor = .employee) :
+    link.employingServiceProviderIdentity = link.relevantServiceProviderIdentity := by
+  simp [Section17ECSPActorIdentityLinked, hActor] at h
+  exact h
+
+example : Section17ECSPActorIdentityLinked
+    { actor := .serviceProvider
+      actorIdentity := 41
+      relevantServiceProviderIdentity := 41
+      employingServiceProviderIdentity := 0 } := by
+  decide
+
+example : Section17ECSPActorIdentityLinked
+    { actor := .employee
+      actorIdentity := 99
+      relevantServiceProviderIdentity := 41
+      employingServiceProviderIdentity := 41 } := by
+  decide
+
+example : ¬ Section17ECSPActorIdentityLinked
+    { actor := .employee
+      actorIdentity := 99
+      relevantServiceProviderIdentity := 41
+      employingServiceProviderIdentity := 42 } := by
+  decide
+
 end DomesticViolenceAct
