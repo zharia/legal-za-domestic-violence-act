@@ -8412,7 +8412,10 @@ example : ¬ Regulation23Compliant regulation23WrongCriminalRecordTransfer := by
 def regulation23RespondentJoin : Regulation23RespondentTo32ServiceJoin :=
   { finalOrder := regulation23ValidInterimOrder
     respondentWasPresentAtCourt := False
-    authority := regulation11To32ValidInPersonJoin.authority
+    authority := {
+      regulation11To32ValidInPersonJoin.authority with
+      certifiedCopyHandedToPersonServed := False
+    }
     serviceReturn := regulation11To32ValidInPersonJoin.serviceReturn
     electronicProof := regulation11To32ValidInPersonJoin.electronicProof
     nonServiceAndAlternative := regulation11To32ValidInPersonJoin.nonServiceAndAlternative
@@ -8448,7 +8451,7 @@ def regulation23ComplainantJoin : Regulation23ComplainantTo32ServiceJoin :=
       returnEventIdentity := 2302
       finalOrderIdentityInOrder := 230
       finalOrderIdentityInServiceBundle := 230
-      warrantIdentityInOrder := 231
+      warrantIdentityInWarrantRecord := 231
       warrantIdentityInServiceBundle := 231
       caseReferenceInOrder := "DVA-23-001"
       caseReferenceInReturn := "DVA-23-001"

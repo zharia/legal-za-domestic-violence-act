@@ -1815,7 +1815,7 @@ structure Regulation23ComplainantServiceIdentityLink where
   returnEventIdentity : Nat
   finalOrderIdentityInOrder : Nat
   finalOrderIdentityInServiceBundle : Nat
-  warrantIdentityInOrder : Nat
+  warrantIdentityInWarrantRecord : Nat
   warrantIdentityInServiceBundle : Nat
   caseReferenceInOrder : String
   caseReferenceInReturn : String
@@ -1837,7 +1837,7 @@ def Regulation23ComplainantServiceIdentityLinked
     (j : Regulation23ComplainantTo32ServiceJoin) : Prop :=
   let l := j.identityLink
   l.finalOrderIdentityInOrder = l.finalOrderIdentityInServiceBundle ∧
-  l.warrantIdentityInOrder = l.warrantIdentityInServiceBundle ∧
+  l.warrantIdentityInWarrantRecord = l.warrantIdentityInServiceBundle ∧
   l.caseReferenceInOrder = l.caseReferenceInReturn ∧
   l.complainantIdentityInOrder = l.complainantIdentityInServiceBundle ∧
   l.complainantIdentityInOrder = l.complainantIdentityInReturn ∧
@@ -1885,9 +1885,9 @@ theorem regulation23_respondent_service_preserves_final_order_identity
 theorem regulation23_complainant_service_preserves_warrant_identity
     (j : Regulation23ComplainantTo32ServiceJoin)
     (h : Regulation23ComplainantTo32ServiceJoinCompliant j) :
-    j.identityLink.warrantIdentityInOrder =
+    j.identityLink.warrantIdentityInWarrantRecord =
       j.identityLink.warrantIdentityInServiceBundle := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, hIdentity⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, hIdentity⟩
   exact hIdentity.2.1
 
 /-- Identity continuity across Regulation 11's service bundle and the
