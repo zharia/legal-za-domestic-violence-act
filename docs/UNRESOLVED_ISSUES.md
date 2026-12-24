@@ -852,3 +852,7 @@ The s 6 further-evidence contract has been tightened after source-to-model revie
 ## U-082 — section 4(7)(a) duplicate-identity resistance (24 December 2026)
 
 The section 4(7)(a) inventory now requires unique document identities across the application, all supporting affidavits and all prescribed-information records, in addition to list/count agreement and per-item capture qualification. A regression rejects reuse of the application identity as a separately enumerated affidavit. U-082 remains OPEN: this does not establish real-world inventory completeness, prevent upstream omission before model entry, verify repository operation, or resolve s 6A commencement/directive availability. Exact-head CI is pending.
+
+## U-082 verification correction — 24 December 2026
+
+The first exact-head run for the duplicate-identity increment failed only in the positive capture-fixture proof: the new identity-list helper was not unfolded, so Lean retained a `List.Nodup` goal. The model and all other modules compiled. The proof now unfolds `Section4RepositoryCaptureDocumentIdentities`; the corrected head is `a5505aff02e06c40db39d96d472c7af69220904e`. Re-run full CI including executable inventory before acceptance.
