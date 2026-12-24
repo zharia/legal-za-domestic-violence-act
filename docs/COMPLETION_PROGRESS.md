@@ -5225,3 +5225,12 @@ The CPA s 40(1)(q) Schedule model now binds the peace officer's reasonable-suspi
 Positive component projection and negative regressions reject a substituted suspected person and substituted suspected act, while retaining the existing wrong-actor, no-suspicion, non-DVA-act and non-offence boundaries. Source unit: `DVA:schedule:CPA:s40(1)(q):L2159`; source note: `source/schedule-cpa-s40-person-act-identity-link-2026-12-24.md`.
 
 Exact-head full CI [51480026364](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51480026364) passed against code head `f24dec479f1aeb55f15dcb156036f0a62090ea20`. Section 20/Schedule remains partial: the other four amendment units still require source-version and semantic gap review, and independent legal review remains outstanding.
+## DVA Schedule — correction of FCA Schedule 2 item 7(e) (24 December 2026)
+
+A source-context audit found that the former model incorrectly treated FCA Schedule 2 item 7(e) as a protection-order ground. The amended item is nested beneath item 7's “Any crime or offence—” chapeau and includes crimes/offences in terms of the DVA or PHA in the FCA Schedule 2 list for an unfitness enquiry under s 103(2). It is not the distinct final-protection-order ground in FCA s 102(1)(a).
+
+The Lean model is corrected to `ScheduleFirearmsOffenceBasis`, `ScheduleFirearmsUnfitnessEnquiryFacts` and `ScheduleFirearmsUnfitnessEnquiryGround`. It requires a DVA/PHA crime or offence and binds the offence accused to the person subject to the enquiry. It does not require a protection order or import the express sentencing qualifier used in item 7(a)–(d), which item 7(e) does not repeat. Verification now rejects absence of an offence and a substituted accused identity.
+
+Source note: `source/schedule-fca-item-7e-offence-class-correction-2026-12-24.md`; B1 Schedule source-unit and B2 AR-091 descriptions corrected. Exact-head full CI [51480728687](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51480728687) passed against code head `8d4fdd5418868d7aec5fc2db9be571960d897dcc`.
+
+The former order-based model is superseded. The Schedule remains partial: PHA s 1(2), PHA s 10(5)(a), and Superior Courts Act s 47(1) still require further source/semantic review; independent legal review remains outstanding.
