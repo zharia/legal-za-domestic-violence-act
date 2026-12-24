@@ -1608,22 +1608,88 @@ def Regulation26FurtherWarrantJoinCompliant
   Regulation26Compliant j.warrant ∧
   Regulation26FurtherWarrantIdentityLinked j
 
-/-- Regulation 27: Form 35 must identify the breached term and the manner
-or extent of breach; electronic order/warrant copies need not be certified. -/
+inductive Regulation27DocumentBundleMode
+  | paper
+  | electronic
+  deriving DecidableEq, Repr
+
+/-- Regulation 27(1)–(3): Form 35, precise breach particulars and the
+complainant's police-report bundle. The affidavit itself is handed to police;
+the order/warrant pair may be paper or electronic. -/
 structure Regulation27BreachAffidavit where
   affidavitCorrespondsSubstantiallyWithForm35 : Prop
   identifiesContravenedProhibitionConditionObligationOrOrder : Prop
   statesMannerOrExtentOfContravention : Prop
-  affidavitHandedToPoliceWithOrderAndOriginalWarrant : Prop
-  orderAndWarrantAreElectronic : Prop
+  affidavitHandedToPolice : Prop
+  orderAndWarrantSubmittedWithAffidavit : Prop
+  documentBundleMode : Regulation27DocumentBundleMode
+  certifiedCopyOfProtectionOrderSubmitted : Prop
+  originalWarrantSubmitted : Prop
   electronicCopiesNeedNotBeCertified : Prop
 
 def Regulation27Compliant (b : Regulation27BreachAffidavit) : Prop :=
   b.affidavitCorrespondsSubstantiallyWithForm35 ∧
   b.identifiesContravenedProhibitionConditionObligationOrOrder ∧
   b.statesMannerOrExtentOfContravention ∧
-  b.affidavitHandedToPoliceWithOrderAndOriginalWarrant ∧
-  (b.orderAndWarrantAreElectronic → b.electronicCopiesNeedNotBeCertified)
+  b.affidavitHandedToPolice ∧
+  b.orderAndWarrantSubmittedWithAffidavit ∧
+  (match b.documentBundleMode with
+   | .paper =>
+       b.certifiedCopyOfProtectionOrderSubmitted ∧
+       b.originalWarrantSubmitted
+   | .electronic => b.electronicCopiesNeedNotBeCertified)
+
+structure Regulation27BreachIdentityLink where
+  caseIdentity : Nat
+  caseIdentityInAffidavit : Nat
+  caseIdentityInPoliceReport : Nat
+  protectionOrderIdentity : Nat
+  protectionOrderIdentityInAffidavit : Nat
+  protectionOrderIdentityInBundle : Nat
+  warrantIdentity : Nat
+  warrantIdentityInWarrantRecord : Nat
+  warrantIdentityInPoliceBundle : Nat
+  complainantIdentity : Nat
+  complainantIdentityInAffidavit : Nat
+  complainantIdentityInPoliceReport : Nat
+  respondentIdentity : Nat
+  respondentIdentityInAffidavit : Nat
+  respondentIdentityInProtectionOrder : Nat
+  breachedTermIdentity : Nat
+  breachedTermIdentityInAffidavit : Nat
+  breachedTermIdentityInProtectionOrder : Nat
+  breachEventIdentity : Nat
+  breachEventIdentityInAffidavit : Nat
+  breachEventIdentityInPoliceReport : Nat
+  policeStationIdentity : Nat
+  policeStationIdentityInReceipt : Nat
+
+structure Regulation27BreachReportJoin where
+  affidavit : Regulation27BreachAffidavit
+  identityLink : Regulation27BreachIdentityLink
+
+def Regulation27BreachIdentityLinked (j : Regulation27BreachReportJoin) : Prop :=
+  let l := j.identityLink
+  l.caseIdentity = l.caseIdentityInAffidavit ∧
+  l.caseIdentity = l.caseIdentityInPoliceReport ∧
+  l.protectionOrderIdentity = l.protectionOrderIdentityInAffidavit ∧
+  l.protectionOrderIdentity = l.protectionOrderIdentityInBundle ∧
+  l.warrantIdentity = l.warrantIdentityInWarrantRecord ∧
+  l.warrantIdentity = l.warrantIdentityInPoliceBundle ∧
+  l.complainantIdentity = l.complainantIdentityInAffidavit ∧
+  l.complainantIdentity = l.complainantIdentityInPoliceReport ∧
+  l.respondentIdentity = l.respondentIdentityInAffidavit ∧
+  l.respondentIdentity = l.respondentIdentityInProtectionOrder ∧
+  l.breachedTermIdentity = l.breachedTermIdentityInAffidavit ∧
+  l.breachedTermIdentity = l.breachedTermIdentityInProtectionOrder ∧
+  l.breachEventIdentity = l.breachEventIdentityInAffidavit ∧
+  l.breachEventIdentity = l.breachEventIdentityInPoliceReport ∧
+  l.policeStationIdentity = l.policeStationIdentityInReceipt
+
+def Regulation27BreachReportJoinCompliant
+    (j : Regulation27BreachReportJoin) : Prop :=
+  Regulation27Compliant j.affidavit ∧
+  Regulation27BreachIdentityLinked j
 
 /-- Regulation 28: Form 36 notice, ICMS/docket filing and conditional
 offence/warrant consequences for failure to appear or remain. -/

@@ -11753,8 +11753,11 @@ example :
       { affidavitCorrespondsSubstantiallyWithForm35 := True
         identifiesContravenedProhibitionConditionObligationOrOrder := True
         statesMannerOrExtentOfContravention := True
-        affidavitHandedToPoliceWithOrderAndOriginalWarrant := True
-        orderAndWarrantAreElectronic := True
+        affidavitHandedToPolice := True
+        orderAndWarrantSubmittedWithAffidavit := True
+        documentBundleMode := .electronic
+        certifiedCopyOfProtectionOrderSubmitted := False
+        originalWarrantSubmitted := False
         electronicCopiesNeedNotBeCertified := True } := by
   simp [Regulation27Compliant]
 
@@ -21085,6 +21088,113 @@ def regulation26DestroyedExistingWarrant : Regulation26FurtherWarrant :=
 example : Regulation26Compliant regulation26DestroyedExistingWarrant := by
   simp [Regulation26Compliant, regulation26DestroyedExistingWarrant,
     regulation26ValidFurtherWarrant]
+
+
+
+
+/-! ## Regulation 27 Form 35 breach report and police bundle regressions -/
+
+def regulation27ValidPaperBreach : Regulation27BreachAffidavit :=
+  { affidavitCorrespondsSubstantiallyWithForm35 := True
+    identifiesContravenedProhibitionConditionObligationOrOrder := True
+    statesMannerOrExtentOfContravention := True
+    affidavitHandedToPolice := True
+    orderAndWarrantSubmittedWithAffidavit := True
+    documentBundleMode := .paper
+    certifiedCopyOfProtectionOrderSubmitted := True
+    originalWarrantSubmitted := True
+    electronicCopiesNeedNotBeCertified := False }
+
+def regulation27ValidElectronicBreach : Regulation27BreachAffidavit :=
+  { regulation27ValidPaperBreach with
+      documentBundleMode := .electronic
+      certifiedCopyOfProtectionOrderSubmitted := False
+      originalWarrantSubmitted := False
+      electronicCopiesNeedNotBeCertified := True }
+
+example : Regulation27Compliant regulation27ValidPaperBreach := by
+  simp [Regulation27Compliant, regulation27ValidPaperBreach]
+
+example : Regulation27Compliant regulation27ValidElectronicBreach := by
+  simp [Regulation27Compliant, regulation27ValidElectronicBreach,
+    regulation27ValidPaperBreach]
+
+def regulation27ValidBreachReportJoin : Regulation27BreachReportJoin :=
+  { affidavit := regulation27ValidPaperBreach
+    identityLink := {
+      caseIdentity := 2700
+      caseIdentityInAffidavit := 2700
+      caseIdentityInPoliceReport := 2700
+      protectionOrderIdentity := 270
+      protectionOrderIdentityInAffidavit := 270
+      protectionOrderIdentityInBundle := 270
+      warrantIdentity := 271
+      warrantIdentityInWarrantRecord := 271
+      warrantIdentityInPoliceBundle := 271
+      complainantIdentity := 100
+      complainantIdentityInAffidavit := 100
+      complainantIdentityInPoliceReport := 100
+      respondentIdentity := 200
+      respondentIdentityInAffidavit := 200
+      respondentIdentityInProtectionOrder := 200
+      breachedTermIdentity := 272
+      breachedTermIdentityInAffidavit := 272
+      breachedTermIdentityInProtectionOrder := 272
+      breachEventIdentity := 273
+      breachEventIdentityInAffidavit := 273
+      breachEventIdentityInPoliceReport := 273
+      policeStationIdentity := 274
+      policeStationIdentityInReceipt := 274
+    } }
+
+example : Regulation27BreachReportJoinCompliant
+    regulation27ValidBreachReportJoin := by
+  simp [Regulation27BreachReportJoinCompliant,
+    Regulation27BreachIdentityLinked, Regulation27Compliant,
+    regulation27ValidBreachReportJoin, regulation27ValidPaperBreach]
+
+def regulation27WrongBreachedTerm : Regulation27BreachReportJoin :=
+  { regulation27ValidBreachReportJoin with
+      identityLink := {
+        regulation27ValidBreachReportJoin.identityLink with
+        breachedTermIdentityInProtectionOrder := 999
+      } }
+
+example : ¬ Regulation27BreachReportJoinCompliant
+    regulation27WrongBreachedTerm := by
+  simp [Regulation27BreachReportJoinCompliant,
+    Regulation27BreachIdentityLinked, Regulation27Compliant,
+    regulation27WrongBreachedTerm, regulation27ValidBreachReportJoin,
+    regulation27ValidPaperBreach]
+
+def regulation27WrongWarrantInBundle : Regulation27BreachReportJoin :=
+  { regulation27ValidBreachReportJoin with
+      identityLink := {
+        regulation27ValidBreachReportJoin.identityLink with
+        warrantIdentityInPoliceBundle := 999
+      } }
+
+example : ¬ Regulation27BreachReportJoinCompliant
+    regulation27WrongWarrantInBundle := by
+  simp [Regulation27BreachReportJoinCompliant,
+    Regulation27BreachIdentityLinked, Regulation27Compliant,
+    regulation27WrongWarrantInBundle, regulation27ValidBreachReportJoin,
+    regulation27ValidPaperBreach]
+
+def regulation27PaperOrderNotCertified : Regulation27BreachAffidavit :=
+  { regulation27ValidPaperBreach with
+      certifiedCopyOfProtectionOrderSubmitted := False }
+
+example : ¬ Regulation27Compliant regulation27PaperOrderNotCertified := by
+  simp [Regulation27Compliant, regulation27PaperOrderNotCertified,
+    regulation27ValidPaperBreach]
+
+def regulation27AffidavitNotHandedToPolice : Regulation27BreachAffidavit :=
+  { regulation27ValidPaperBreach with affidavitHandedToPolice := False }
+
+example : ¬ Regulation27Compliant regulation27AffidavitNotHandedToPolice := by
+  simp [Regulation27Compliant, regulation27AffidavitNotHandedToPolice,
+    regulation27ValidPaperBreach]
 
 
 end DomesticViolenceAct
