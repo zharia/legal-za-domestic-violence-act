@@ -1894,3 +1894,8 @@ The s 7 condition is a prospective judicial order, not evidence of completed sei
 | DVA source | Lean consumer | Source record | Verification / boundary |
 |---|---|---|---|
 | s 1(1) “court”; s 5A(1), s 5A(2)(b), read with s 5A(3) | `Section5ACourtDefinitionLink`, `Section5ASubpoenaCourtLinkedPermitted`, `Section5AWitnessWarningCourtDefinitionCompliant` in `DomesticViolence/InterimOrders.lean` | Act 14/2021 s 10, GG 45824 p. 32; effective 14 Apr 2023; `source/section-1-court-definition-section-5a-witness-powers-link-2026-12-24.md` | Positive subpoena and warning cases; negative non-Magistrates’ Court, identity mismatch, non-district, outside-Act court, absent attendance and subpoenaed-person warning; no-subpoena/no-warning boundaries. Existing subpoena conditions preserved. s 5A(3) warning-to-offence person-identity join remains open. |
+
+
+## Section 5B court-definition traceability — 24 December 2026
+
+DVA s 1 “court” is now linked to both judicial powers in s 5B(1): adjournment under paragraph (a) and the provider direction under paragraph (b). `Section5BCourtDefinitionLink` binds the proceedings court, decision-making court and qualification record to the same `IsDvaCourt` instance. The adjournment trigger remains distinct from the provider-direction gateway; the latter preserves the s 4 application, necessity and provider-belief conditions. Regressions cover valid exercise, non-qualifying court, identity mismatch and the no-adjournment boundary. Source: `source/section-1-court-definition-section-5b-judicial-powers-link-2026-12-24.md`. This is a narrow consumer link, not complete s 5B or A5 closure.
