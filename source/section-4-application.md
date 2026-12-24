@@ -8,7 +8,7 @@
 
 | Provision | Legal effect | Formalisation |
 |---|---|---|
-| s 4(1)(a) | Any complainant may apply ex parte, in prescribed form and manner, to a court with jurisdiction. | `Section4ApplicationFacts`, `Section4ApplicationPermitted` |
+| s 4(1)(a), (b)(i) | Any complainant may apply ex parte in prescribed form/manner; ordinary filing is with the clerk or electronically to the court having jurisdiction. | `Section4ApplicationFacts`, `Section4ApplicationPermitted`, `Section4CourtDefinitionLink`, `Section4CourtDefinitionLinkedPermitted`; the wrapper requires a same-identity section 1 DVA court and same district while preserving the separate jurisdiction assessment. See `source/section-1-court-definition-section-4-application-link-2026-12-24.md`. |
 | s 4(1)(b)(i) | Ordinary filing is with the clerk or electronically to the court's electronic address. | `Section4OrdinaryLodgement` enumerates the two channels. |
 | s 4(1)(b)(ii) | Urgent out-of-hours/non-court-day filing may be submitted directly to court, subject to court direction. | `Section4UrgentDirectLodgement` and `Permitted`. |
 | s 4(2) | For an unrepresented complainant or s 4(3) applicant, the clerk must explain available relief and the right to lodge a criminal complaint where an offence has been committed. | `Section4ClerkInformationFacts` and conditional duty. |
