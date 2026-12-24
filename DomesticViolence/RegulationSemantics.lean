@@ -1896,6 +1896,7 @@ structure Regulation30VariationApplication where
 def Regulation30Compliant (a : Regulation30VariationApplication) : Prop :=
   Regulation30IdentityLinked a.identity ∧
   Regulation30Form38ContentComplete a.form38 ∧
+  (a.requestedRelief = .vary → a.form38.variationTermsProvidedWhenVariationRequested) ∧
   a.applicationCorrespondsSubstantiallyWithForm38 ∧
   a.submittedToClerk ∧ a.copyForwardedToOtherParty
 
@@ -1905,6 +1906,7 @@ inductive Regulation31CourtOutcome
   deriving DecidableEq, Repr
 
 structure Regulation31Form39Content where
+  courtOutcome : Regulation31CourtOutcome
   identifiesCourtAndCase : Prop
   identifiesComplainantAndRespondent : Prop
   identifiesExistingProtectionOrderAndDate : Prop
@@ -1917,7 +1919,8 @@ structure Regulation31Form39Content where
 def Regulation31Form39ContentComplete (f : Regulation31Form39Content) : Prop :=
   f.identifiesCourtAndCase ∧ f.identifiesComplainantAndRespondent ∧
   f.identifiesExistingProtectionOrderAndDate ∧ f.identifiesApplicantRole ∧
-  f.identifiesWhetherSetAsideOrVaried ∧ f.variationTermsRecordedWhenVaried ∧
+  f.identifiesWhetherSetAsideOrVaried ∧
+  (f.courtOutcome = .vary → f.variationTermsRecordedWhenVaried) ∧
   f.statesCourtOrderDate ∧ f.magistrateSignsOrder
 
 structure Regulation31PartyForwarding where
