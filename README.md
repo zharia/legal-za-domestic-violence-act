@@ -785,3 +785,6 @@ A cross-stage identity invariant now links the weapon specified in the seizure o
 
 
 CI correction: the section 9 regression proofs now use local simplification sets rather than classical decide or forward references to later declarations. At code head 76965bcb3271251de4c16f8cc2152ef1470c10f6, exact-head CI run [51622538370](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51622538370) has passed the formalisation build stage; model inventory remains in progress. Full CI acceptance is not yet claimed.
+
+
+Latest CI correction: the wrong-owner regression proof now unfolds its intermediate valid-owner record. Code head 5eeb7e09bf4fb0f87362da65d3505ebe55ee89ec; exact-head CI run [51622924166](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51622924166) has passed the formalisation build stage, with model inventory still running. No full CI pass is claimed.
