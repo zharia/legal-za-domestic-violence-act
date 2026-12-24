@@ -2267,3 +2267,8 @@ The s 1 “court” qualification is now consumed by the three mandatory final-o
 
 
 **Section 6 extension:** the court-definition link also composes with the s 6(2) opposed hearing, s 6(2A) interim non-appearance route, s 6(2B) no-interim route and s 6(3)(b) protected-questioning power. Qualification is conditional on each event; s 6(5)–(6) clerk/service/capture administration remains distinct. Source note: `source/section-1-court-definition-section-6-final-order-link-2026-12-25.md`. Expanded code head `eb55176700a621422919bcd640ecc62f3cdfb0b0`; exact-head CI pending.
+
+
+### DVA section 1 “court” — section 7 prohibition and additional-condition powers
+
+`Section7CourtDefinitionLink` binds the court issuing s 7(1) prohibition terms and the activated s 7(2) additional-condition, weapon-seizure and peace-officer-accompaniment routes to one qualified DVA court. Discretionary-condition gates activate only when exercised; the existing necessity, possession, identity, actor and purpose requirements remain. Regressions cover positive and negative court qualification and non-exercise. Source: `source/section-1-court-definition-section-7-order-powers-link-2026-12-25.md`. Exact-head CI pending.
