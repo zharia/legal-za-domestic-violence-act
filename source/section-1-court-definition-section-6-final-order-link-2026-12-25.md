@@ -39,3 +39,8 @@ The same court-definition record now also composes with the activated s 6(2) opp
 The implementation now covers the identified court-definition uses in s 6(1), (1A), (2), (2A), (2B), (3)(b) and (4). It does not claim that every administrative act in s 6(5)–(6) is a judicial decision; those remain distinct clerk/service/capture duties.
 
 **Expanded code head:** `eb55176700a621422919bcd640ecc62f3cdfb0b0`. Exact-head CI pending.
+
+
+## Combined exact-head verification — 25 December 2026
+
+The latest combined code head `fdb3d62d27d9795148f1541ac836620563b8da0c` passed the complete Lean formalisation workflow, including whitespace validation, proof-hole scan, Lake workspace resolution, full Lean build and executable model inventory: [CI run 51683788876](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51683788876). This verifies the code in this note as part of the combined repository head. The note's bounded scope and stated external/legal-review limitations remain unchanged.
