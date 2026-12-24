@@ -2047,3 +2047,10 @@ The current s 5 model now has per-instance identity links for the additional-evi
 Each link has a conditional same-identity theorem, a wrong-identity rejection theorem and a no-event/no-order proof showing that identity matching does not activate where the relevant event is absent. The two investigation routes remain distinct, discretionary and separately governed by their respective incorporated Acts. These are correlation tokens, not real-world identity verification.
 
 Source anchors: `source/section-5-1a-exact-gazette-collation.md` and the s 5(1) / s 5(1A) enacted wording. U-087 and U-088 remain open pending exact-head CI and further source/consumer review.
+## Child definition — section 4(4) and section 5(1A) identity/age continuity — 24 December 2026
+
+The s 4(4) child-capacity route now has Section4ChildApplicationSubjectLink, which binds the child whose under-18 status grounds capacity to the application subject and the child named in the application record. It preserves the applicant alternatives: the child may apply personally or another person may apply on the child's behalf. It does not equate the representative applicant with the child, or import s 4(1) complainant status or s 4(3) representative eligibility.
+
+Both s 5(1A) investigation links now also require the supplied child age to satisfy IsChild when the corresponding court investigation order is made. The Family Advocate and designated-social-worker routes remain separate and discretionary. Regressions reject age 18 and wrong-child identity under an order, while no-order examples demonstrate that neither age nor identity conditions are activated absent an order.
+
+Source and implementation detail: source/section-4-5-child-identity-age-continuity-2026-12-24.md. This is a formal age-input/identity-correlation contract, not authentication of real-world identity or age. E2 Children’s Act version verification remains open.
