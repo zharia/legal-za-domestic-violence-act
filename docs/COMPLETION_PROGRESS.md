@@ -6008,3 +6008,6 @@ The accepted combined head includes:
 
 
 **Section 17(1)(d) declaration-link CI correction:** run [51688120381](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51688120381) passed the full Lean build but executable inventory found a declaration-order error. The new evidence interface was moved below its versioned offence dependency in `19eb7bb8a33a1ce57a6f5c084d6a3408ed080c17`; exact-head CI [51688352232](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51688352232) is queued.
+
+
+**Section 17(1)(d) document links accepted:** exact-head full CI [51688352232](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51688352232) passed for combined code head `19eb7bb8a33a1ce57a6f5c084d6a3408ed080c17`, including executable model inventory. The bounded s 8(4)(a) affidavit and post-3-April-2024 declaration/application/declarant interfaces are accepted; criminal proof and independent legal review remain open.
