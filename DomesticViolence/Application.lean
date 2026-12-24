@@ -64,18 +64,21 @@ structure Section4CourtDefinitionLink where
   application : Section4ApplicationFacts
   applicationCourtIdentity : Nat
   qualifiedCourtIdentity : Nat
+  applicationCourtDistrictIdentity : Nat
   courtQualification : CourtQualification
 
 def Section4CourtDefinitionLinkedPermitted
     (link : Section4CourtDefinitionLink) : Prop :=
   Section4ApplicationPermitted link.application ∧
     link.applicationCourtIdentity = link.qualifiedCourtIdentity ∧
+    link.applicationCourtDistrictIdentity = link.courtQualification.districtIdentity ∧
     IsDvaCourt link.courtQualification
 
 theorem section4_application_requires_qualified_same_court
     (link : Section4CourtDefinitionLink)
     (h : Section4CourtDefinitionLinkedPermitted link) :
     link.applicationCourtIdentity = link.qualifiedCourtIdentity ∧
+      link.applicationCourtDistrictIdentity = link.courtQualification.districtIdentity ∧
       IsDvaCourt link.courtQualification := h.2
 
 /-- Section 4(4): a child may apply personally, or another person may
