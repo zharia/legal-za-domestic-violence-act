@@ -66,6 +66,7 @@ def Section17Section7OrderBreachLinkedOffenceCommitted
     link.facts.offence = .contraventionOfSection7OrderTerm ∧
     link.orderIssued ∧
     link.termIncludedInProtectionOrder ∧
+    Section7ProhibitionPermitted link.orderFacts ∧
     link.protectionOrderIdentity = link.breachProtectionOrderIdentity ∧
     link.orderTermIdentity = link.breachTermIdentity ∧
     link.breachRespondentIdentity = link.orderFacts.respondentIdentity ∧
