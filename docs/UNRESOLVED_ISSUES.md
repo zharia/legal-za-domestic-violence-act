@@ -978,3 +978,10 @@ The model binds record identities and supplied qualification evidence; it does n
 
 
 **U-091 acceptance:** exact-head full CI [51687213879](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51687213879) passed for code head `046e69a6b1ffe06f2b80e4a6b2f92bbb541e97ac`, including executable model inventory. The bounded s 17(1)(a) issued-order, term, respondent and s 7 validity linkage is accepted. The remaining criminal-proof, full s 7 semantics and legal-review boundaries remain open.
+
+
+## U-092 — Section 17(1)(b)–(c) section 11 event/direction integration
+
+**Status:** bounded implementation added; exact-head CI pending. Paragraph (b) is linked to the same section 11 identity-revealing publication event and affected-party identity. Paragraph (c) is linked to the same issued section 11(2)(b) direction and qualified court, with the original pre-14-April-2023 “further information” restriction and substituted broader scope preserved. Source: `source/section-17-1-b-c-section-11-publication-direction-links-2026-12-25.md`.
+
+**Remaining:** exact-head CI; full section 11 publication/direction semantics; criminal fault and proof standards; evidence admissibility/reliability; source-version reconciliation and independent legal review. The model does not authenticate a real publication, direction, affected person or breach.
