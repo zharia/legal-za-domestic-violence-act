@@ -604,7 +604,7 @@ Disposition: resolved narrowly. Exact-head CI passed in [run 51386327020](https:
 **Source record:** `source/b1-primary-source-reconciliation-sections-21-and-22-2026-12-24.md`. The B1 source hierarchy is complete for ss 21–22; U-081 remains open for B2/legal interpretation.
 
 
-## U-082 — Section 1 “capture” qualification is not connected to operative capture duties
+## U-082 — document-specific capture consumer links remain incomplete
 
 **Severity:** High  
 **Category:** A5 definition-use / B2 semantic coverage and document identity  
@@ -612,9 +612,9 @@ Disposition: resolved narrowly. Exact-head CI passed in [run 51386327020](https:
 
 **Source position:** The defined term “capture” means storing documents in the integrated electronic repository in both the manner and format that may be provided for in the directives contemplated in s 6A(3)(i). The two internal limbs (a) “manner” and (b) “format” are conjunctive. The definition is not itself a duty; the operative sections identify the actors, records and triggers for each capture duty.
 
-**Current model position:** `CaptureQualification` and `IsDvaCapture` represent repository establishment, prescribed manner, prescribed format and document storage. A repository-wide code search found no operative consumer of `CaptureQualification`/`IsDvaCapture` outside their declaration and verification examples. The existing capture duties in ss 4, 4A, 5 and 6 are represented by separate record/event fields, not yet linked to the defined-term qualification or a shared `DocumentId`.
+**Current model position:** `CaptureQualification` and `IsDvaCapture` represent repository establishment, prescribed manner, prescribed format and document storage. `DvaCaptureEventEvidence` now binds each capture event to its statutory section, responsible actor, document identity and qualification. Document-specific consumer wrappers have been added for s 4(7)(a), s 4A(9), ss 5(7)–(8) and s 6(6)(b), including conditional triggers and clerk continuity. The wrappers are not yet accepted as complete: exact-head CI is pending, and aggregate/document inventory correspondence and source-level acceptance still require review.
 
-**Required closure:** Connect each operative capture event to (1) the same document identity, (2) an integrated repository that is actually established under the relevant statutory framework, (3) both the manner and format requirements, and (4) the exact section-specific actor, document class and trigger. Add positive, negative and boundary regressions, including wrong-document identity and incomplete manner/format. Preserve the distinction between the operative capture duties and the repository/directive framework in s 6A.
+**Required closure:** Complete exact-head CI and review each document inventory against the statutory record classes and aggregate event facts. Retain positive and negative regressions for wrong-document identity, missing manner/format, actor mismatch, count mismatch and inactive triggers. Preserve the distinction between operative capture duties and the repository/directive framework in s 6A.
 
 **Commencement boundary:** s 1 was substituted with effect from 14 April 2023, but Proclamation R.117/2023 expressly excepted s 6A. Do not infer that the s 6A repository or directives commenced merely because the capture definition and the other amended sections commenced. U-010/A3 remains the separate commencement-evidence issue.
 
@@ -714,3 +714,8 @@ Disposition: resolved narrowly. Exact-head CI passed in [run 51386327020](https:
 
 
 **Integration refinement — 24 December 2026:** `Section4ClerkDefinitionAndCaptureLink` now composes the existing `Section4ClerkDefinitionLink` with the new document-specific capture link. It requires the same clerk qualification and exact equality of the existing section 4 capture-duty record, so the new evidence is no longer only a parallel standalone wrapper. The per-document inventory still needs richer correspondence to the aggregate affidavit/prescribed-information facts, and no s 4A/s 5/s 6 consumer has yet been linked. Exact-head CI for the integration code is pending; U-082 remains open.
+
+
+**Implementation update — 24 December 2026:** all four identified capture clusters now have document-specific model links. Section 4 maps aggregate application, affidavit and prescribed-information flags to its enumerated documents; section 4A maps application, notice and service-return records to their event triggers; section 5 separates respondent and complainant returns; section 6 enumerates final order, warrant and service returns and requires a non-empty complainant-return inventory when triggered. The wrappers retain the same clerk qualification/identity where the statutory administration path identifies a clerk. Exact-head CI for the current integration is pending; U-082 remains open until it passes and the remaining completeness limits are reviewed. Source: `source/b1-primary-source-reconciliation-section-1-capture-2026-12-24.md`.
+
+**Close-relationship consumer refinement — 24 December 2026:** `DomesticRelationshipEvidence` now requires a present, valid `CloseRelationshipJudicialAssessment` for s 1(1)(f), in addition to shared/formerly-shared residence. A bare Boolean assertion of court consideration is rejected even where residence evidence is complete. The related-person close-relationship route remains free of a shared-residence requirement. U-083 remains open for legal interpretation of the statutory criteria; this implementation does not settle it. Source: `source/section-1-close-relationship-definition-audit.md`.
