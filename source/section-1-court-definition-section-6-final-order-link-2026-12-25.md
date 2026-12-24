@@ -30,3 +30,12 @@ Identity values are model correlation tokens, not authentication of a real court
 ## Verification
 
 Code head: `e180623560b7bc69c45290f1b7667b7beb94ca0c`. Exact-head CI pending. This closes only the s 6(1), (1A) and (4) final-order court-definition link; other s 6 court powers and the broader A5 audit remain open.
+
+
+## Extension — other activated section 6 court powers
+
+The same court-definition record now also composes with the activated s 6(2) opposed-hearing route, s 6(2A) interim-order non-appearance extension/discharge route, s 6(2B) no-interim new-date/discharge route, and s 6(3)(b) protected-questioning power. The court qualification is conditional on the corresponding hearing, non-appearance or questioning event; s 6(2A) retains the corrected discretionary-discharge polarity. Regressions exercise each route and a no-trigger s 6(2A) boundary with mismatched/unqualified court data, demonstrating that no court qualification is fabricated when that event does not occur.
+
+The implementation now covers the identified court-definition uses in s 6(1), (1A), (2), (2A), (2B), (3)(b) and (4). It does not claim that every administrative act in s 6(5)–(6) is a judicial decision; those remain distinct clerk/service/capture duties.
+
+**Expanded code head:** `eb55176700a621422919bcd640ecc62f3cdfb0b0`. Exact-head CI pending.
