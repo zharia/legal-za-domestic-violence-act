@@ -89,13 +89,39 @@ applying for relief under the PHA. -/
 structure SchedulePHASection1Facts where
   mayApplyForHarassmentReliefUnderDVA : Prop
   notBarredFromApplyingForReliefUnderPHA : Prop
+  dvaEligiblePersonIdentity : Nat
+  phaApplicantIdentity : Nat
 
-/-- The amended PHA s 1(2) preserves eligibility to apply under the PHA;
-it does not compel a second application or deem one actually made. -/
+/-- The amended PHA s 1(2) preserves the same person's eligibility to apply
+under the PHA where that person may apply under the DVA. It neither compels
+a second application nor deems one actually made. -/
 def SchedulePHAConcurrentApplicationPermitted
     (f : SchedulePHASection1Facts) : Prop :=
   f.mayApplyForHarassmentReliefUnderDVA →
-    f.notBarredFromApplyingForReliefUnderPHA
+    (f.notBarredFromApplyingForReliefUnderPHA ∧
+      f.dvaEligiblePersonIdentity = f.phaApplicantIdentity)
+
+theorem schedule_pha_concurrent_application_is_permitted
+    (f : SchedulePHASection1Facts)
+    (hDVA : f.mayApplyForHarassmentReliefUnderDVA)
+    (h : SchedulePHAConcurrentApplicationPermitted f) :
+    f.notBarredFromApplyingForReliefUnderPHA :=
+  (h hDVA).1
+
+theorem schedule_pha_concurrent_application_preserves_same_person
+    (f : SchedulePHASection1Facts)
+    (hDVA : f.mayApplyForHarassmentReliefUnderDVA)
+    (h : SchedulePHAConcurrentApplicationPermitted f) :
+    f.dvaEligiblePersonIdentity = f.phaApplicantIdentity :=
+  (h hDVA).2
+
+theorem schedule_pha_concurrent_application_rejects_substituted_person
+    (f : SchedulePHASection1Facts)
+    (hDVA : f.mayApplyForHarassmentReliefUnderDVA)
+    (hMismatch : f.dvaEligiblePersonIdentity ≠ f.phaApplicantIdentity) :
+    ¬ SchedulePHAConcurrentApplicationPermitted f := by
+  intro h
+  exact hMismatch (h hDVA).2
 
 /-- Schedule amendment to PHA s 10(5)(a): where the complainant is not in
 possession of, or not in the process of applying for, a DVA harassment
