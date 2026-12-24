@@ -2242,3 +2242,7 @@ Implementation record: `source/section-2a-2b-occupational-and-identity-safeguard
 ## Section 3(3) assistance actor continuity — 25 December 2026
 
 Section 3(3) assistance is now joined to the subsection (1) or (2) arrest-route facts by `Section3AssistanceArrestLink` in `WholeAct.lean`. Compliance requires the existing non-SAPS assistance/qualification link, one of the two distinct arrest predicates, and the same peace-officer identity across the arrest and assistance records. Verification projects the statutory actor route and rejects identity mismatch. Source/implementation note: `source/section-3-assistance-arrest-actor-continuity-2026-12-25.md`. Exact-head CI is pending; this increment is not accepted until the complete workflow and executable inventory pass.
+
+## Section 3A — supported evidential basis for suspicion and force — 25 December 2026
+
+The section 3A entry predicate now requires a determined SAPS-member reasonable-suspicion assessment **and** a supported evidence basis. If force is used, the refusal/resistance gateway and a determined, SAPS-member-attributed necessity assessment with a supported evidence basis are required. The conditional force assessment does not apply when force is not used. Verification rejects unsupported suspicion and unsupported force-necessity bases. Implementation note: `source/section-3a-supported-evidence-gate-2026-12-25.md`. Exact-head CI pending.
