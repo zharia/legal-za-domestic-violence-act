@@ -52,14 +52,13 @@ The primary Gazette collation and canonical parent/child hierarchy are now recor
 
 The domestic-relationship evidence record now carries an optional
 `CloseRelationshipJudicialAssessment`. For the s 1(1)(f) route, the
-`DomesticRelationshipEstablished` predicate requires the court-consideration
-flag, a present assessment satisfying `CloseRelationshipJudicialAssessment.Valid`,
-and shared/formerly-shared residence. The section 4 complainant and respondent
+`DomesticRelationshipEstablished` predicate requires a present assessment satisfying `CloseRelationshipJudicialAssessment.Valid`
+and shared/formerly-shared residence. The former untyped Boolean field was
+removed so the route has one canonical judicial-assessment input. The section 4 complainant and respondent
 relationship links consume `DomesticRelationshipResidenceDefinitionLinked`,
 which also requires a qualifying residence and a same-party
-`ResidenceRelation` for that route. A bare Boolean assertion can no longer
-satisfy the close-relationship limb; a new regression rejects that shortcut
-even where the residence evidence is otherwise complete.
+`ResidenceRelation` for that route. A missing typed assessment fails even where the residence evidence is
+otherwise complete; a regression covers that boundary.
 
 The related-person close-relationship alternative continues to consume the
 same typed judicial assessment but does **not** inherit the s 1(1)(f)
