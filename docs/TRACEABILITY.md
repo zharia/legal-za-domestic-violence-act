@@ -2292,3 +2292,8 @@ Exact-head full CI [51683788876](https://github.com/zharia/legal-za-domestic-vio
 ### DVA section 1 “court” — section 10(1)(a) variation/set-aside application
 
 `Section10CourtDefinitionLink` composes with the existing order/application identity link and requires the final order's court and written-notice recipient to match a qualification satisfying `IsDvaCourt`. Existing applicant and recipient identity checks remain unchanged. Regressions reject a non-Magistrates' Court and a mismatched qualification identity. Source: `source/section-1-court-definition-section-10-application-link-2026-12-25.md`. Exact-head CI pending.
+
+
+### DVA section 1 “court” — section 11(1)(a) attendance decisions
+
+`Section11AttendanceCourtDefinitionLink` now requires a qualified DVA court for permission of an otherwise unlisted attendee and for an interests-of-justice exclusion. Enumerated statutory attendee classes remain independent of discretionary permission. The separate s 11(1)(b) non-derogation clause remains a preservation rule. Source: `source/section-1-court-definition-section-11-attendance-link-2026-12-25.md`. Exact-head CI pending.
