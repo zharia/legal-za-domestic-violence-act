@@ -12942,25 +12942,40 @@ example (f : ScheduleCPASection40Facts)
   rcases h with ⟨_, _, _, _, _, hOffence⟩
   exact hNoOffence hOffence
 
-/-- FCA Schedule 2 item 7(e): the DVA amendment places crimes and
-offences under either named Act within the Schedule 2 enquiry class. -/
+/-- FCA Schedule 2 item 7(e): a conviction for a DVA/PHA crime or
+offence outside FCA s 103(1) can enter the s 103(2) enquiry route, with
+the convicted person bound to the enquiry subject. -/
 example (f : ScheduleFirearmsUnfitnessEnquiryFacts)
     (h : ScheduleFirearmsUnfitnessEnquiryGround f) :
     f.offenceIsCrimeOrOffence ∧
-      f.offenceAccusedIdentity = f.personSubjectToEnquiryIdentity := h
+      f.personConvictedOfOffence ∧
+      f.convictedPersonIdentity = f.personSubjectToEnquiryIdentity ∧
+      f.offenceNotContemplatedInSection103Subsection1 := h
 
-/-- FCA Schedule 2 item 7(e): a mere reference to an Act is not enough
-without a crime or offence in terms of that Act. -/
+/-- FCA Schedule 2 item 7(e): no crime/offence is insufficient. -/
 example (f : ScheduleFirearmsUnfitnessEnquiryFacts)
     (hNoOffence : ¬ f.offenceIsCrimeOrOffence) :
     ¬ ScheduleFirearmsUnfitnessEnquiryGround f := by
   intro h
   exact hNoOffence h.1
 
-/-- FCA Schedule 2 item 7(e): the offence must be attributed to the same
-person who is the subject of the unfitness enquiry. -/
+/-- FCA s 103(2)(a): the enquiry route requires a conviction. -/
 example (f : ScheduleFirearmsUnfitnessEnquiryFacts)
-    (hMismatch : f.offenceAccusedIdentity ≠ f.personSubjectToEnquiryIdentity) :
+    (hNoConviction : ¬ f.personConvictedOfOffence) :
+    ¬ ScheduleFirearmsUnfitnessEnquiryGround f :=
+  schedule_firearms_rejects_without_conviction f hNoConviction
+
+/-- FCA s 103(2)(a): offences already contemplated in s 103(1) are
+outside the subsection (2) enquiry route. -/
+example (f : ScheduleFirearmsUnfitnessEnquiryFacts)
+    (hCoveredBy103_1 : ¬ f.offenceNotContemplatedInSection103Subsection1) :
+    ¬ ScheduleFirearmsUnfitnessEnquiryGround f :=
+  schedule_firearms_rejects_s103_1_offence f hCoveredBy103_1
+
+/-- FCA Schedule 2 item 7(e): the offence must be attributed to the same
+convicted person who is the subject of the unfitness enquiry. -/
+example (f : ScheduleFirearmsUnfitnessEnquiryFacts)
+    (hMismatch : f.convictedPersonIdentity ≠ f.personSubjectToEnquiryIdentity) :
     ¬ ScheduleFirearmsUnfitnessEnquiryGround f :=
   schedule_firearms_rejects_substituted_offence_accused f hMismatch
 
