@@ -2140,3 +2140,6 @@ The previous exact-head run 51676005079 failed in Verification.lean because fixt
 - [ ] Accept exact-head CI for `eb637f98db3bf00e6b8baeefcf1f1f68947945d1`; do not mark accepted until executable inventory succeeds.
 
 The previous section 2A/2B identity-and-consequence increment is accepted at exact-head workflow 51676576954. This new code increment is separate and remains pending CI.
+
+
+**Exact-head CI checkpoint:** workflow [51677340679](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51677340679) for code head `eb637f98db3bf00e6b8baeefcf1f1f68947945d1` has passed whitespace validation, proof-hole scan, Lake workspace resolution and full Lean build. The executable model inventory is still running; the tranche is not yet accepted.
