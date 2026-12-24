@@ -2220,3 +2220,8 @@ Corrected `Section6InterimDischargePermitted`: an exercised discharge must follo
 ## Combined exact-head acceptance — 25 December 2026
 
 Code head `fdb3d62d27d9795148f1541ac836620563b8da0c` passed full exact-head CI [51683788876](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51683788876), including executable model inventory. Accepted bounded increments in this combined head: section 3A supported-evidence gates and constructive National Instruction divergence tests; section 5C court-definition link; section 6 court-definition links and s 6(2A)(b) discretionary-discharge correction; section 7 court-definition links; section 8(1) warrant court-definition link; section 9 seizure/custody/return court-definition link. This is not completion of the full Act, A5, A1/B1/B2, A3 or external legal review.
+
+
+## A5 — Section 1 “court” definition → section 10(1)(a) application — 25 December 2026
+
+`Section10CourtDefinitionLink` composes with the existing final-order/application identity model. The court on the final s 6 order and the court receiving written notice must match the qualification record satisfying `IsDvaCourt`. Existing applicant, other-party recipient and final-order checks remain. Regressions cover positive qualification, non-Magistrates' Court and identity mismatch. Source note: `source/section-1-court-definition-section-10-application-link-2026-12-25.md`. Code head `d60f8d202eb93dc7b07eb5c04fd47b5ce7ceb818`; exact-head CI queued.
