@@ -77,3 +77,8 @@ The corresponding latest code commit is c5ea32dfa6ecb1ebb2b6c875028776b39ff6946c
 ## Regression proof correction
 
 Exact-head workflow 51668447468 for code head 21150761a1cca1bae3af0dc24d4a3d95f299cb87 passed the full Lean build but the executable inventory identified five additional regression fixtures in Section5BServiceTiming using decide without synthesized Decidable instances. They were rewritten as explicit simp proofs. Latest code head: 9d5418775c30380a9fabbfa9fecde2365aeb8123. Exact-head CI is pending.
+ 
+
+## Exact-head CI poll — 24 December 2026
+
+For code head 9d5418775c30380a9fabbfa9fecde2365aeb8123, exact-head workflow 51668639898 has passed whitespace validation, proof-hole scan, Lake resolution and the full Lean build. The executable model inventory remains in progress; full acceptance is withheld until it completes successfully.
