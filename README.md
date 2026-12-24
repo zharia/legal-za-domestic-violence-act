@@ -1020,3 +1020,6 @@ Implementation detail and remaining limits: [section 2A–2B occupational and id
 
 
 **Section 3A / National Instruction 7/1999 topic 10(2) audit:** the formalisation now has constructive examples showing why the Act's physical-violence offence condition and supported-evidence gateway must not be collapsed into the Instruction's broader "element of violence" and member-suspicion wording. The counterexamples preserve the source boundary rather than treating the Instruction as an amendment to the Act. See `source/section-3a-national-instruction-divergence-2026-12-25.md`. Exact-head CI is pending; the Section 3A increment is not yet accepted.
+
+
+**Section 3A regression expansion:** positive force-use is now exercised alongside unsupported-basis rejection and the no-force boundary. The National Instruction comparison also has concrete counterexamples for the different offence class and evidential-support gates. Exact-head CI [51682001245](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51682001245) is queued; this tranche is not accepted until the full executable inventory passes.
