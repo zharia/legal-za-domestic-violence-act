@@ -2197,3 +2197,6 @@ The previous s 1 definition-to-report increment passed full workflow 51678117508
 ## B2 — Section 6(2A)(b) discretionary discharge polarity correction — 25 December 2026
 
 Corrected `Section6InterimDischargePermitted`: an exercised discharge must follow the complainant's absence on the extended date, but that absence does not compel discharge. Added positive exercise, valid non-exercise and invalid-trigger regressions. The mandatory extension/notice duties in s 6(2A)(a) are unchanged. Source note: `source/section-6-2a-discretionary-discharge-correction-2026-12-25.md`. Code head `ff9a069d452e0662719f09d903d166453e60bc0c`; its exact-head CI must be superseded by the later combined code-head CI before acceptance.
+
+
+**Section 6 court-definition extension — 25 December 2026:** the same A5 link now covers s 6(2) opposed hearing, s 6(2A) interim non-appearance extension/discharge, s 6(2B) no-interim new-date/discharge and s 6(3)(b) protected questioning. Each route is event-conditional; the no-trigger s 6(2A) boundary is tested. Administrative duties under s 6(5)–(6) remain distinct. Expanded code head `eb55176700a621422919bcd640ecc62f3cdfb0b0`; exact-head CI pending.
