@@ -5735,3 +5735,23 @@ The s 17(3) reference model and regression were corrected in Offences.lean and V
 **Residual boundary:** B2 semantic assessment, actual regulation instruments, Parliamentary submission and failure-report evidence (U-004/U-014), A1 global source-currency/discrepancy disposition and independent South African legal review remain open.
 
 **Next source task:** reconcile section 20 and the Schedule against the existing exact Gazette collation, preserving the distinction between current DVA s 20 and original s 20's consequential amendment to CPA s 40(1).
+
+
+## 24 December 2026 — A1/B1 section 20 and Schedule source-unit hierarchy reconciliation
+
+**Scope:** A1 source authority / B1 nested source-unit hierarchy; current DVA s 20 and Schedule; Act 14/2021 s 27, GG 45824, printed folios 64 and 66; Proclamation R.117/2023.
+
+**Work completed:**
+- Registered the current s 20 operative sentence as a distinct unnumbered source unit: it is the operative Schedule-incorporation cross-reference.
+- Preserved original DVA s 20's former CPA s 40(1) consequential amendment as a superseded historical provision, distinct from current s 20 and the inserted Schedule.
+- Classified four Schedule parent enactment groups and five operative amendment units: CPA s 40(1)(q); FCA Schedule 2 Item 7(e); PHA s 1(2); PHA s 10(5)(a); and SCA s 47(1).
+- Preserved the two nested PHA s 10(5)(a) outcomes (i) and (ii), without treating them as separate top-level Schedule amendments.
+- Reused existing printed p. 66 page-image evidence confirming the CPA target paragraph is (q), resolving the OCR “(g)” variation; no fresh image inspection is claimed.
+- Added ten unnumbered B1 source units to the locator ledger (one s 20 sentence, four Schedule parent groups and five Schedule amendment units), bringing that ledger to 642 rows. Updated the per-component counts for s 20 and the Schedule.
+- Mapped the five DVA-created Schedule interfaces to existing Lean candidate anchors without claiming complete formalisation of the four external Acts.
+
+**Source record:** `source/b1-primary-source-reconciliation-section-20-and-schedule-2026-12-24.md`. Updated the B1 locator ledger and Preamble/Schedule source-unit supplement, A1 crosswalk/master ledger, combined source status, checklist, README and progress ledger. No Lean source or tests changed; no CI was run because this was a source-only increment.
+
+**Residual boundary:** B2 semantic review, full current-version histories of external statutes, A1 global source-currency/discrepancy disposition and independent South African legal review remain open.
+
+**Next source task:** reconcile ss 21–22 against the original Act and existing retained-text collation, preserving the repeal/savings rule and the separate proclamation-based commencement provision.
