@@ -1880,3 +1880,10 @@ The s 7 condition is a prospective judicial order, not evidence of completed sei
 | DVA source | Lean consumer | Source record | Verification | Residual boundary |
 |---|---|---|---|---|
 | s 1(1) “court”; s 4(1)(a), (b)(i) | DVA s 1 current definition; Act 14/2021 ss 2 and 7, GG 45824 pp. 6, 22–24; effective 14 Apr 2023 | `Section4CourtDefinitionLink` / `Section4CourtDefinitionLinkedPermitted` in `Application.lean` | Positive same court/same district; negative non-Magistrates' Court, court identity mismatch, district mismatch and missing jurisdiction. Source note `source/section-1-court-definition-section-4-application-link-2026-12-24.md`. Exact-head full CI [51625638007](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51625638007) passed for code head `99c5ee6512e78913770d035255f0eff8ec9457b8`, including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. | The DVA court class is connected to the s 4 application recipient; the separate territorial-jurisdiction assessment remains an explicit input. Other court consumers remain open. |
+
+
+## Court definition → section 5(1)–(2) interim-order process — 24 December 2026
+
+| DVA source | Lean consumer | Source record | Verification / boundary |
+|---|---|---|---|
+| s 1(1) “court”; s 5(1)–(2) | `Section5CourtDefinitionLink`, `Section5CourtDefinitionLinkedConsiderationCompliant`, `Section5CourtDefinitionLinkedInterimOrderMustIssue` in `DomesticViolence/InterimOrders.lean` | Act 14/2021 ss 2 and 9, GG 45824 pp. 6, 28–30; effective 14 Apr 2023; `source/section-1-court-definition-section-5-interim-process-link-2026-12-24.md` | Positive qualified-court and linked s 5(1) consideration cases; negative non-Magistrates’ Court, decision identity mismatch, non-district court and outside-Magistrates’ Courts Act cases. Existing s 5(2) three-findings threshold is preserved. Correlation tokens do not authenticate the court or establish territorial jurisdiction. |
