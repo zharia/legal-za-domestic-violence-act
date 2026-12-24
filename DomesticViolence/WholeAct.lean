@@ -647,6 +647,36 @@ def Section4ClerkDefinitionLinkedCompliant
   Section4ImmediateSubmissionCompliant link.immediateSubmission ∧
   (link.section4AProcessing.elim True Section4AProcessingCompliant)
 
+
+/-- Section 4(7)(a): ties the document-level capture evidence to the
+statutory clerk qualification and the existing capture-duty record. -/
+structure Section4ClerkCaptureDefinitionLink where
+  qualification : ClerkQualification
+  captureFacts : Section4RepositoryCaptureFacts
+  captureEvidence : Section4RepositoryCaptureEvidence
+  clerkIdentity : Person
+
+def Section4ClerkCaptureDefinitionLinkedCompliant
+    (link : Section4ClerkCaptureDefinitionLink) : Prop :=
+  IsDvaClerkOfCourt link.qualification ∧
+  Section4RepositoryCaptureComplete link.captureFacts ∧
+  link.captureEvidence.clerkIdentity = link.clerkIdentity ∧
+  Section4RepositoryCaptureEvidenceComplete link.captureEvidence ∧
+  link.captureEvidence.application.eventOccurred →
+    link.captureEvidence.application.captureDutySatisfied
+
+theorem section4_capture_link_requires_qualified_clerk
+    (link : Section4ClerkCaptureDefinitionLink)
+    (h : Section4ClerkCaptureDefinitionLinkedCompliant link) :
+    IsDvaClerkOfCourt link.qualification :=
+  h.1
+
+theorem section4_capture_link_requires_same_clerk_identity
+    (link : Section4ClerkCaptureDefinitionLink)
+    (h : Section4ClerkCaptureDefinitionLinkedCompliant link) :
+    link.captureEvidence.clerkIdentity = link.clerkIdentity :=
+  h.2.2.1
+
 /-- Section 4A(6)-(11): the notice lifecycle is consumed by the Whole-Act
 actor map. The clerk identity and qualification are repeated at the link
 boundary and must equal those carried by the lifecycle administration
