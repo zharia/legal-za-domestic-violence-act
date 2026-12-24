@@ -33,10 +33,10 @@ These context-specific rules prevent repeated labels from being collapsed into o
 |---|---|---:|---|---|---|---|---|
 | `DVA:component:preamble` | Preamble | 37 | Preamble | Preamble | Act | — | Component heading |
 | `DVA:component:s-1` | s 1 | 99 | s 1 | s 1 | Act | — | Component heading |
-| `DVA:s-1:L101:1` | s 1 | 101 | 1 | s 1(1) | s 1 | (1)    In this Act, unless the context indicates otherwise— | Provisional parent candidate; verify against primary source |
-| `DVA:s1-def:L103:capture` | s 1 | 103 | definition “capture” | s 1(1), definition “capture” | s 1(1) | “capture” means to store documents in the— | Definition parent; candidate locator |
-| `DVA:s-1:L105:a` | s 1 | 105 | a | s 1(1), definition “capture”(a) | s 1(1), definition “capture” | (a)    manner; and | Provisional parent candidate; verify against primary source |
-| `DVA:s-1:L107:b` | s 1 | 107 | b | s 1(1), definition “capture”(b) | s 1(1), definition “capture” | (b)    format, | Provisional parent candidate; verify against primary source |
+| `DVA:s-1:L101:1` | s 1 | 101 | 1 | s 1(1) | s 1 | (1)    In this Act, unless the context indicates otherwise— | **Validated: contextual definition-scope qualifier**; Act 14/2021 s 2, GG 45824, printed p. 4; see `b1-primary-source-reconciliation-section-1-capture-2026-12-24.md`. |
+| `DVA:s1-def:L103:capture` | s 1 | 103 | definition “capture” | s 1(1), definition “capture” | s 1(1) | “capture” means to store documents in the— | **Validated: definition parent with conjunctive children (a)/(b)**; Act 14/2021 s 2, GG 45824, printed p. 4; see `b1-primary-source-reconciliation-section-1-capture-2026-12-24.md`. |
+| `DVA:s-1:L105:a` | s 1 | 105 | a | s 1(1), definition “capture”(a) | s 1(1), definition “capture” | (a)    manner; and | **Validated: first conjunctive definition component**; see `b1-primary-source-reconciliation-section-1-capture-2026-12-24.md`. |
+| `DVA:s-1:L107:b` | s 1 | 107 | b | s 1(1), definition “capture”(b) | s 1(1), definition “capture” | (b)    format, | **Validated: second conjunctive definition component**; see `b1-primary-source-reconciliation-section-1-capture-2026-12-24.md`. |
 | `DVA:s1-def:L111:care-giver` | s 1 | 111 | definition “care giver” | s 1(1), definition “care giver” | s 1(1) | “care giver” means any person older than 18 years who, in relation to a child, a person with a disability | Definition parent; candidate locator |
 | `DVA:s1-def:L115:child` | s 1 | 115 | definition “child” | s 1(1), definition “child” | s 1(1) | “child” means a person under the age of 18 years; | Definition parent; candidate locator |
 | `DVA:s1-def:L117:clerk-of-the-court` | s 1 | 117 | definition “clerk of the court” | s 1(1), definition “clerk of the court” | s 1(1) | “clerk of the court” means a clerk of the court appointed in terms of section 13 of the Magistrates’ | Definition parent; candidate locator |
@@ -866,3 +866,8 @@ The current s 17 hierarchy is established by Act 14/2021 s 22, GG 45824, printed
 | `DVA:s-17:L1921:4` | s 17(4) | Act 14/2021 s 22, GG 45824, printed p. 56 | New offence/penalty linked to s 2B(4); from 14 Apr 2023. |
 
 The original s 17 penalty rule applies to offences committed before 14 April 2023: paragraph (a), maximum five years; paragraphs (b)–(d), maximum two years, with fine, imprisonment or both and no repeat-conviction band. The amendment's penalty version is keyed to offence date, not conviction date. The s 17(1)(d) source unit has a further interval split at 3 April 2024 due to Act 15/2023 s 19. Source note: source/section-17-versioned-offence-penalties-2026-12-23.md.
+
+
+## Section 1 “capture” definition — canonical hierarchy validated (24 December 2026)
+
+The s 1(1) lead-in is the contextual qualifier; “capture” is a definition parent; paragraphs (a) “manner” and (b) “format” are conjunctive children. The shared repository/directive phrase continues the definition and is not a third sibling. Primary authority: Act 14/2021 s 2, GG 45824, printed p. 4; commencement 14 April 2023 under Proclamation R.117/2023, except s 6A. See `source/b1-primary-source-reconciliation-section-1-capture-2026-12-24.md`.
