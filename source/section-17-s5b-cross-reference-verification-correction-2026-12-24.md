@@ -42,7 +42,7 @@ No correction is made to the enacted Act text. No s 17(3) penalty scope is infer
 - [x] Correct the Lean reference model and its regression.
 - [x] Correct the section 17 exact collation, B1 hierarchy note, AR-080 crosswalk and U-077 record.
 - [x] Add the two unnumbered s 17(1)/s 17(3) penalty connectors to the B1 source-unit ledger.
-- [ ] Run exact-head full CI for the corrected model and verification.
+- [x] Run exact-head full CI for the corrected model and verification: [run 51634289768](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51634289768), code head `5a9ec87848639f58846343d039df761b9dae46a9`; whitespace, proof-hole scan, Lake resolution, full Lean build and executable model inventory all passed.
 - [ ] Independent South African legal review remains outstanding.
 
 **Conclusion:** U-077 is resolved as a documentation/model error. There is no enacted s 17(3) cross-reference mismatch between s 5B(1) and s 5B(11). The section 17 penalty application to the four s 5B(11) offences is directly supported by the literal enacted cross-reference.
