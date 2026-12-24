@@ -348,3 +348,8 @@ The three mandatory final-order routes in s 6(1), (1A) and (4) now consume the s
 ## Court — section 8(1) warrant authorisation — 25 December 2026
 
 `Section8WarrantCourtDefinitionLink` now binds the court issuing the s 5(2)/s 6 protection order, the court making the s 8(1) warrant authorisation/suspension order and the section 1 qualification record to one identity satisfying `IsDvaCourt`. The qualification activates only when a triggering protection order has issued. The prescribed-form authorisation and suspension-subject-to-compliance conditions remain unchanged. Positive, non-Magistrates' Court, wrong-court and no-order regressions are recorded in `source/section-1-court-definition-section-8-warrant-link-2026-12-25.md`. Exact-head CI pending.
+
+
+## Court — section 9 seizure, custody and return decisions — 25 December 2026
+
+`Section9CourtDefinitionLink` now binds the proceeding court, decision court and qualification record to one `IsDvaCourt) identity. It is consumed by s 9(1) seizure when the court orders SAPS seizure on a statutory ground; by the other-weapon custody route where a court determines the retention period; and by s 9 return when the court orders return. Firearm and other-weapon custody routes remain distinct. Positive and negative court-qualification and no-seizure boundary regressions are recorded in `source/section-1-court-definition-section-9-seizure-return-link-2026-12-25.md`. Exact-head CI pending.
