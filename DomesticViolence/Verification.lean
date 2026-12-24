@@ -19253,6 +19253,7 @@ example : ¬ Regulation17FilingJoinCompliant regulation17WrongDirectionIdentity 
 
 def regulation18ValidAdditionalEvidence : Regulation18AdditionalEvidence :=
   { requestCorrespondsSubstantiallyWithForm20 := True
+    requestRelief := .extension
     requestMarkedConfidential := True
     requestIdentifiesApplicationAndDirection := True
     requestIdentifiesProviderAndCourtContactChannels := True
@@ -19273,7 +19274,8 @@ def regulation18ValidAdditionalEvidence : Regulation18AdditionalEvidence :=
     clerkSubmitsAdditionalEvidenceToCourt := True }
 
 def regulation18To32ValidInPersonJoin : Regulation18To32ServiceJoin :=
-  { additionalEvidence := regulation18ValidAdditionalEvidence
+  { application := regulation17ValidExtensionJoin
+    additionalEvidence := regulation18ValidAdditionalEvidence
     serviceMode := .inPerson
     providerAffidavitChannel := .electronically
     authority := regulation15ClerkHandAuthority
@@ -19288,13 +19290,16 @@ def regulation18To32ValidInPersonJoin : Regulation18To32ServiceJoin :=
       electronicProofServiceEventIdentity := none
       courtIdentifiedClerkIdentity := 77
       serviceActorIdentity := 77
-      caseReferenceInRequest := "DVA-2026-018"
-      caseReferenceInReturn := "DVA-2026-018"
-      caseReferenceInICMSRepositoryCapture := "DVA-2026-018"
-      caseReferenceInProviderAffidavit := "DVA-2026-018"
-      caseReferenceInAffidavitCapture := "DVA-2026-018"
-      caseReferenceInCourtSubmission := "DVA-2026-018"
+      caseReferenceInRequest := "DVA-2026-017"
+      caseReferenceInApplication := "DVA-2026-017"
+      caseReferenceInReturn := "DVA-2026-017"
+      caseReferenceInICMSRepositoryCapture := "DVA-2026-017"
+      caseReferenceInProviderAffidavit := "DVA-2026-017"
+      caseReferenceInAffidavitCapture := "DVA-2026-017"
+      caseReferenceInCourtSubmission := "DVA-2026-017"
       requestIdentity := 2001
+      applicationIdentityInRequest := 1901
+      directionIdentityInRequest := 1701
       requestIdentityInReturn := 2001
       requestIdentityInCapture := 2001
       requestIdentityInProviderAffidavit := 2001
@@ -19310,8 +19315,10 @@ def regulation18To32ValidInPersonJoin : Regulation18To32ServiceJoin :=
 example : Regulation18To32ServiceJoinCompliant regulation18To32ValidInPersonJoin := by
   simp [Regulation18To32ServiceJoinCompliant, Regulation18Compliant,
     Regulation18To32IdentityLinked, regulation18To32ValidInPersonJoin,
-    regulation18ValidAdditionalEvidence, regulation15ClerkHandAuthority,
-    Regulation32Compliant, Regulation32AuthorityCompliant,
+    regulation18ValidAdditionalEvidence, regulation17ValidExtensionJoin,
+    regulation17ValidProviderApplication, Regulation17FilingJoinCompliant,
+    Regulation17Compliant, Regulation17FilingIdentityLinked,
+    regulation15ClerkHandAuthority, Regulation32Compliant, Regulation32AuthorityCompliant,
     Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
     Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
     IsRegulation32HandServiceActor, regulation11To32ValidInPersonJoin]
@@ -19342,7 +19349,9 @@ example : Regulation18To32ServiceJoinCompliant regulation18To32ValidElectronicJo
   simp [Regulation18To32ServiceJoinCompliant, Regulation18Compliant,
     Regulation18To32IdentityLinked, regulation18To32ValidElectronicJoin,
     regulation18To32ValidInPersonJoin, regulation18ValidAdditionalEvidence,
-    regulation15ClerkHandAuthority, Regulation32Compliant,
+    regulation17ValidExtensionJoin, regulation17ValidProviderApplication,
+    Regulation17FilingJoinCompliant, Regulation17Compliant,
+    Regulation17FilingIdentityLinked, regulation15ClerkHandAuthority, Regulation32Compliant,
     Regulation32AuthorityCompliant, Regulation32ReturnCompliant,
     Regulation32ElectronicCompliant, Regulation32NonServiceCompliant,
     Regulation32AmendedDocumentCompliant, IsRegulation32HandServiceActor,
@@ -19487,6 +19496,29 @@ example : ¬ Regulation18To32ServiceJoinCompliant
     Regulation32ElectronicCompliant, Regulation32NonServiceCompliant,
     Regulation32AmendedDocumentCompliant, IsRegulation32HandServiceActor,
     regulation11To32ValidInPersonJoin]
+
+/-- Form 20 must request evidence in relation to the same Form 19
+extension/cancellation application; a substituted relief type is rejected. -/
+def regulation18WrongUnderlyingRelief : Regulation18To32ServiceJoin :=
+  { regulation18To32ValidInPersonJoin with
+      additionalEvidence := {
+        regulation18ValidAdditionalEvidence with
+        requestRelief := .cancellation
+      } }
+
+example : ¬ Regulation18To32ServiceJoinCompliant
+    regulation18WrongUnderlyingRelief := by
+  simp [Regulation18To32ServiceJoinCompliant, Regulation18Compliant,
+    Regulation18To32IdentityLinked, regulation18WrongUnderlyingRelief,
+    regulation18To32ValidInPersonJoin, regulation18ValidAdditionalEvidence,
+    regulation17ValidExtensionJoin, regulation17ValidProviderApplication,
+    Regulation17FilingJoinCompliant, Regulation17Compliant,
+    Regulation17FilingIdentityLinked, regulation15ClerkHandAuthority,
+    Regulation32Compliant, Regulation32AuthorityCompliant,
+    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
+    IsRegulation32HandServiceActor, regulation11To32ValidInPersonJoin]
+
 
 /-- Form 22 cannot mark an unsuccessful application without recording
 reasons in its prescribed reasons field. -/

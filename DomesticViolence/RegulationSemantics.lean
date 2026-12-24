@@ -1208,6 +1208,7 @@ def Regulation17FilingJoinCompliant (j : Regulation17FilingJoin) : Prop :=
 provider affidavit with court submission. -/
 structure Regulation18AdditionalEvidence where
   requestCorrespondsSubstantiallyWithForm20 : Prop
+  requestRelief : Regulation17RequestedRelief
   requestMarkedConfidential : Prop
   requestIdentifiesApplicationAndDirection : Prop
   requestIdentifiesProviderAndCourtContactChannels : Prop
@@ -2241,12 +2242,15 @@ structure Regulation18To32IdentityLink where
   courtIdentifiedClerkIdentity : Nat
   serviceActorIdentity : Nat
   caseReferenceInRequest : String
+  caseReferenceInApplication : String
   caseReferenceInReturn : String
   caseReferenceInICMSRepositoryCapture : String
   caseReferenceInProviderAffidavit : String
   caseReferenceInAffidavitCapture : String
   caseReferenceInCourtSubmission : String
   requestIdentity : Nat
+  applicationIdentityInRequest : Nat
+  directionIdentityInRequest : Nat
   requestIdentityInReturn : Nat
   requestIdentityInCapture : Nat
   requestIdentityInProviderAffidavit : Nat
@@ -2259,6 +2263,7 @@ structure Regulation18To32IdentityLink where
   providerAffidavitIdentityInCourtSubmission : Nat
 
 structure Regulation18To32ServiceJoin where
+  application : Regulation17FilingJoin
   additionalEvidence : Regulation18AdditionalEvidence
   serviceMode : RegulationServiceMode
   providerAffidavitChannel : RegulationECSPSubmissionChannel
@@ -2272,6 +2277,12 @@ structure Regulation18To32ServiceJoin where
 def Regulation18To32IdentityLinked (j : Regulation18To32ServiceJoin) : Prop :=
   let l := j.identityLink
   l.courtIdentifiedClerkIdentity = l.serviceActorIdentity ∧
+  Regulation17FilingJoinCompliant j.application ∧
+  l.caseReferenceInRequest = l.caseReferenceInApplication ∧
+  l.caseReferenceInRequest = j.application.identityLink.caseReferenceInApplication ∧
+  l.applicationIdentityInRequest = j.application.identityLink.applicationIdentity ∧
+  l.directionIdentityInRequest = j.application.identityLink.directionIdentity ∧
+  j.additionalEvidence.requestRelief = j.application.requestedRelief ∧
   l.caseReferenceInRequest = l.caseReferenceInReturn ∧
   l.caseReferenceInRequest = l.caseReferenceInICMSRepositoryCapture ∧
   l.caseReferenceInRequest = l.caseReferenceInProviderAffidavit ∧
