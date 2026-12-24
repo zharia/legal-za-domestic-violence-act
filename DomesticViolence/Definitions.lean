@@ -480,6 +480,44 @@ def IsDvaCapture (c : CaptureQualification) : Prop :=
   c.prescribedFormatUnder6A3i ∧
   c.documentStoredInRepository
 
+
+/-- A document-specific occurrence of a statutory capture duty. The actor
+and document are correlation identities; the capture qualification must
+refer to that same document. The event trigger is kept separate from the
+fact that capture was completed. -/
+structure DvaCaptureEventEvidence where
+  statutorySection : SectionRef
+  responsibleActor : Person
+  documentIdentity : DocumentId
+  captureQualification : CaptureQualification
+  eventOccurred : Prop
+  captureDutySatisfied : Prop
+  actorIdentityEstablished : Prop
+
+def DvaCaptureEventEvidenceCompliant
+    (e : DvaCaptureEventEvidence) : Prop :=
+  e.captureQualification.document = e.documentIdentity ∧
+    e.actorIdentityEstablished ∧
+    (e.eventOccurred →
+      (e.captureDutySatisfied ∧ IsDvaCapture e.captureQualification))
+
+theorem dva_capture_event_requires_same_document
+    (e : DvaCaptureEventEvidence)
+    (h : DvaCaptureEventEvidenceCompliant e) :
+    e.captureQualification.document = e.documentIdentity := h.1
+
+theorem dva_capture_event_requires_repository_manner_and_format
+    (e : DvaCaptureEventEvidence)
+    (h : DvaCaptureEventEvidenceCompliant e)
+    (hOccurred : e.eventOccurred) :
+    e.captureDutySatisfied ∧
+      (e.captureQualification.integratedRepositoryEstablishedUnder6A ∧
+       e.captureQualification.prescribedMannerUnder6A3i ∧
+       e.captureQualification.prescribedFormatUnder6A3i ∧
+       e.captureQualification.documentStoredInRepository) := by
+  rcases h.2.2 hOccurred with ⟨hDuty, hCapture⟩
+  exact ⟨hDuty, hCapture⟩
+
 structure IntegratedRepositoryQualification where
   establishedUnderSection6A : Prop
   forDomesticViolenceProtectionOrders : Prop
