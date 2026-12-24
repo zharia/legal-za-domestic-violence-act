@@ -69,4 +69,4 @@ of “with regard to the following criteria” and the terminal “or”.
 
 This is a consumer-strengthening refinement, not a new source collation and
 not a claim that a real court's assessment or underlying evidence has been
-authenticated. Exact-head CI for the revised typed link remains pending.
+authenticated. Exact-head full CI passed in [run 51655691226](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51655691226) for code head `20c983461e9a83604d9fe38384dc367f8bdc2268`, including the executable model inventory.
