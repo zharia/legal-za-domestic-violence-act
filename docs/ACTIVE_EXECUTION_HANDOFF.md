@@ -526,7 +526,7 @@ U-053 is resolved for controlling-text selection. Act 14/2021 s 2 retains “sta
 
 The trailing “which inspires the belief” clause in Act 14/2021 s 2 appears immediately after harassment subpara (a)(ii). Its scope is not assumed. The model now represents (1) a common-scope reading applying the belief condition to both following and loitering, and (2) a nearest-antecedent reading applying it only to loitering. `HarassmentQualifies` retains the common-scope reading as an explicit default pending independent legal review. Positive/negative regressions show the difference for following and preserve the belief condition for loitering.
 
-Candidate B1 IDs: `DVA:s-1:L363:a`, `DVA:s-1:L365:i`, `DVA:s-1:L368:ii`. Source note: `source/section-1-harassment-belief-clause-scope-2026-12-24.md`. Definitions commit `c482b4173c37a259620d98381151dc3c438f9301`; Verification commit `188887680756421441824ad640c20314404e27b5`. CI status: pending exact-head run. U-078 is open. A1/B1 remain incomplete.
+Candidate B1 IDs: `DVA:s-1:L363:a`, `DVA:s-1:L365:i`, `DVA:s-1:L368:ii`. Source note: `source/section-1-harassment-belief-clause-scope-2026-12-24.md`. Definitions commit `c482b4173c37a259620d98381151dc3c438f9301`; initial Verification commit `188887680756421441824ad640c20314404e27b5`; proof-unfolding repair `255c40e0809781a41fe6b27958f6c0f04e711e27`. Exact-head full CI [51615886231](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51615886231) passed. U-078 is open. A1/B1 remain incomplete.
 
 **Next:** reconcile the remaining B1 nested source-unit candidates against the primary-source/version crosswalk, starting with a complete status and legal-effect disposition for section 1's 52 definition parents and their nested labelled units; preserve this U-078 semantic issue for independent review.
 
@@ -537,3 +537,12 @@ The initial CI run [51615656314](https://github.com/zharia/legal-za-domestic-vio
 
 
 **Latest verified code increment:** `255c40e0809781a41fe6b27958f6c0f04e711e27`, exact-head full CI [51615886231](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51615886231) passed. This is a focused s 1 harassment interpretation formalisation, not completion of A1/B1/A5 or the Act.
+
+
+## B1 primary-source reconciliation — sections 2 to 3A (24 December 2026)
+
+The B1 register now records primary Gazette source, amendment operation and parent-child hierarchy for **41 labelled source units plus five section-component headings** across ss 2, 2A, 2B, 3 and 3A. Section 2(a)–(b) are retained from Act 116/1998; Act 14/2021 s 3 substitutes only s 2(c). Act 14/2021 s 4 inserts ss 2A and 2B; s 5 substitutes s 3; s 6 inserts s 3A. The source note records every parent-child relationship and preserves the distinction between the Arrangement heading “private dwelling” and the inserted s 3A body heading “private residence”.
+
+Source note: `source/b1-primary-source-reconciliation-sections-2-to-3a-2026-12-24.md`. B1 register update: `42c0027b8863d4e2727aedf9af96cf5f3beaa100`. This is a bounded source tranche; A1 and the remaining 589-unit B1 reconciliation remain open.
+
+**Next executable source tranche:** ss 4 and 4A. Reconcile the application hierarchy and legal effects, especially s 4(3) representative-applicant consent exceptions, electronic lodgement, and the distinct safety-monitoring notice application/issuance/service/ICMS stages in s 4A.
