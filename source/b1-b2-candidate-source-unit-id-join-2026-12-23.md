@@ -141,7 +141,7 @@ This validates only the s 15 source-unit slice. The overall 589-candidate B1 reg
 
 Eighteen B1 candidates across s 10(1)–(3), s 11(2)(a)–(b), and s 13(1)–(2) have now been checked against the principal Act and Act 14/2021. The principal Act commenced 15 December 1999 (Proc. R.97, GG 20469). Act 14/2021 s 16 substitutes s 10(1)–(2), s 17 substitutes s 11(2), and s 19 substitutes s 13(1) only; these operations commenced 14 April 2023 under Proc. R.117, GG 48419. Section 10(3) and s 13(2) remain the original Act text. Exact primary locators, hierarchy, effective intervals and legal-effect classes are recorded in the B1 register under “Bounded primary-authority validation — sections 10, 11(2) and 13”.
 
-This is a bounded validation slice only. It does not close s 11(1), every source unit in ss 10–13, the 589-unit B1 register, or B2 semantic acceptance. The candidate ID join remains a navigation layer; the primary source locator and legal-effect table are the source authority layer.
+This is a bounded validation slice only. It does not close s 11(1), every source unit in ss 10–13, the 589-unit B1 register, or B2 semantic acceptance. The candidate ID join remains a navigation layer; the primary source locator and legal-effect table are the source authority layer. The 11(1) unnumbered proviso is an additional operative source unit not counted among the 589 parenthesised candidates.
 
 
 ## Bounded primary-source validation — section 14 (23 December 2026)
@@ -151,7 +151,7 @@ The sole B1 candidate for AR-071, `DVA:component:s-14`, has been checked against
 
 ## Bounded primary-source validation — section 11(1) (23 December 2026)
 
-The 11 B1 candidates for s 11(1) have been checked against Act 116/1998, GG 19537, printed p. 16. Act 14/2021 s 17 substitutes s 11(2) only, leaving s 11(1) in its original form from 15 December 1999. The B1 hierarchy preserves the opening paragraph (a), its nested attendee list items (a)–(h), and the later sibling paragraph (b) as distinct legal units. The exact source locators, hierarchy and legal-effect classifications are in the B1 register under “Bounded primary-authority validation — section 11(1)”. This is a bounded source slice; AR-066 remains partial pending full semantic review.
+The 11 labelled B1 candidates for s 11(1) have been checked against Act 116/1998, GG 19537, printed p. 16. Act 14/2021 s 17 substitutes s 11(2) only, leaving s 11(1) in its original form from 15 December 1999. The B1 hierarchy preserves the opening paragraph (a), its nested attendee list items (a)–(h), the unnumbered interests-of-justice exclusion proviso attached to (a), and the later sibling paragraph (b) as distinct legal units. The unnumbered proviso is now recorded as a separate B1 ledger row, in addition to the 11 labelled candidates. Exact source locators, hierarchy and legal-effect classes are in `source/b1-primary-source-reconciliation-section-11-2026-12-24.md` and the B1 ledger. This is a bounded source slice; AR-066 remains partial pending full semantic review.
 
 
 ## Bounded primary-source validation — section 12 (23 December 2026)
