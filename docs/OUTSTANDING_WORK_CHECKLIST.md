@@ -2205,3 +2205,8 @@ Corrected `Section6InterimDischargePermitted`: an exercised discharge must follo
 ## A5 — Section 1 “court” definition → section 7 order powers — 25 December 2026
 
 `Section7CourtDefinitionLink` now binds s 7(1) prohibition terms and the activated s 7(2) additional-condition, weapon-seizure and peace-officer-accompaniment routes to the same proceeding court and `IsDvaCourt`. Discretionary conditions remain conditional on exercise; the underlying statutory necessity, possession, identity, actor and purpose gates are unchanged. Positive/negative court and no-exercise regressions added. Source note: `source/section-1-court-definition-section-7-order-powers-link-2026-12-25.md`. Code head `0763c8b5c4ca4ec6a96f2896965df8c8259a5149`; exact-head CI pending. Other s 7 court powers and A5 remain open.
+
+
+## A5 — Section 1 “court” definition → section 8(1) warrant authorisation — 25 December 2026
+
+`Section8WarrantCourtDefinitionLink` binds the s 5(2)/s 6 protection-order court, the s 8(1) warrant-authorisation court and the qualification record to one `IsDvaCourt) identity. The link is conditional on an underlying protection order having issued. Positive, non-Magistrates' Court, wrong-court and no-order regressions added. Source note: `source/section-1-court-definition-section-8-warrant-link-2026-12-25.md`. Code head `18a29631d45da9b3635c15695227812640f092cb`; exact-head CI pending. Other court uses and A5 remain open.
