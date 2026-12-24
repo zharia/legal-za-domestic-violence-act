@@ -620,6 +620,10 @@ The medical-practitioner, social-worker, educator and care-giver branches of `Is
 
 - [FCA Schedule 2 item 7(e) offence-class correction](source/schedule-fca-item-7e-offence-class-correction-2026-12-24.md) — corrects a prior misclassification: item 7(e) covers DVA/PHA crimes or offences in the FCA s 103(2) unfitness-enquiry list, not protection orders. Exact-head full CI [51480728687](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51480728687) passed. The former order-based model is superseded.
 
+## Latest FCA Schedule 2 item 7(e) refinement — 24 December 2026
+
+- The corrected offence-class model now includes the FCA s 103(2)(a) conviction gateway, the exclusion for offences already contemplated in s 103(1), and identity continuity between convicted person and enquiry subject. Exact-head full CI [51481440044](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51481440044) passed. See [the correction and formalisation note](source/schedule-fca-item-7e-offence-class-correction-2026-12-24.md).
+
 ## Active execution handoff
 
 The authoritative continuation instructions, exact current commit/CI state, completed increments, unresolved source issues, operating constraints and immediate next tasks are maintained in [`docs/ACTIVE_EXECUTION_HANDOFF.md`](docs/ACTIVE_EXECUTION_HANDOFF.md). **Read that file first before continuing work.** The Act is not complete.
