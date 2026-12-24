@@ -837,3 +837,10 @@ The latest Act-only increment adds respondent-notification identity and offence-
 - All three newly explicit offence routes project separately into the existing s 17(3) offence interface. The earlier s 5B(11)(a) response-time projection remains separate.
 
 The source-to-model note is source/section-5b-notification-and-section-17-offence-continuity-2026-12-24.md. Exact-head CI for the latest code head is pending; this increment is implemented but not yet CI-accepted. Continue U-087 and the broader Act-wide source/semantic audit.
+
+
+## U-082 / U-087 — section 4 route-bound capture and submission (24 December 2026)
+
+Added Section4BApplicationRoute and Section4CaptureSubmissionBoundaryLink in DomesticViolence/Application.lean. Both s 4(1)(b)(i) ordinary and s 4(1)(b)(ii) urgent direct routes remain subject to s 4(7)(a) repository capture. Only the ordinary (b)(i) route activates s 4(7)(b) immediate submission. The submitted application identity must equal the captured application identity. The urgent direct route requires its urgent/out-of-hours-or-non-court-day/court-direction gateway and does not activate the ordinary-route submission duty.
+
+This tightens the earlier aggregate capture/submission representation without asserting that a repository is operational or that external directives have been issued. The s 6A commencement and directive dependencies remain open. Source note: source/section-4-capture-submission-and-section-1-close-relationship-2026-12-24.md. Exact-head CI for the current code head is pending.
