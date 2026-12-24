@@ -325,3 +325,8 @@ Section 4(1)(a) and (b)(i) use the defined DVA term “court”. The current s 1
 ## Term-level consumer link — “court” in section 5B(1) (24 December 2026)
 
 The s 1 “court” definition now feeds both judicial powers in s 5B(1): the discretionary adjournment in paragraph (a) and the provider direction in paragraph (b). The same proceedings court, power-exercising court and qualification record must identify a magistrates’ court for a district contemplated by the Magistrates’ Courts Act. The direction route preserves the separate s 5B gateway and provider-belief requirement; provider qualification is not treated as court qualification. Regressions reject a non-Magistrates’ Court and judicial-actor identity mismatch, and preserve the no-adjournment boundary. Source note: `section-1-court-definition-section-5b-judicial-powers-link-2026-12-24.md`. A5 remains partial; other s 1 court consumers and the remaining definition-use inventory are open.
+
+
+## Court — section 5C operative-use disposition — 25 December 2026
+
+The section 5C insertion uses “court” for three linked functions: the prior-order inquiry before interim/final issue; direction and consolidation of pending same-party applications; and recording/non-contradiction or limited urgent override of existing orders. `Section5CCourtDefinitionLink` now binds each activated decision to the same proceeding court and a `CourtQualification` satisfying `IsDvaCourt`. Each identity/qualification requirement is conditional on its own statutory trigger. Positive, non-Magistrates' Court, wrong-court and no-trigger regressions are recorded in `source/section-1-court-definition-section-5c-existing-orders-link-2026-12-25.md`. Exact-head CI remains pending; this closes only the s 5C consumer link.
