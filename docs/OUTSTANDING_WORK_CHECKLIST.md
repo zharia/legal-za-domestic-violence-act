@@ -2154,3 +2154,6 @@ The previous section 2A/2B identity-and-consequence increment is accepted at exa
 - [ ] Accept exact-head CI for code head `eca78df44f301f3a8576472fadd4e2729b358fa0`; no workflow run has yet been returned.
 
 The preceding s 2A(2)(c)/s 2B recipient-stage increment passed all stages, including executable inventory, in workflow 51677340679. Do not infer acceptance of the new report-definition links from that earlier run.
+
+
+**Exact-head CI:** workflow [51677895741](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51677895741) is queued for the updated `main` head. The current section 1–2 report-definition increment remains unaccepted pending all checks, including executable model inventory.
