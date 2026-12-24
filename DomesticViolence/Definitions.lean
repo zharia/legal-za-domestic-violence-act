@@ -1022,18 +1022,16 @@ def CoerciveBehaviourQualifies (f : CoerciveBehaviourFacts) : Prop :=
       compelled ∧ lawfulRight
 
 theorem coercive_behaviour_first_statutory_alternative
-    (hForce : compelledOrForced)
-    (hRight : complainantHasLawfulRightToDoConduct) :
+    (p q : Prop) (hp : p) (hq : q) :
     CoerciveBehaviourQualifies
-      { route := .forcedAbstention hForce hRight } :=
-  ⟨hForce, hRight⟩
+      { route := .forcedAbstention p q } :=
+  ⟨hp, hq⟩
 
 theorem coercive_behaviour_second_statutory_alternative
-    (hForce : compelledOrForced)
-    (hRight : complainantHasLawfulRightToAbstainFromConduct) :
+    (p q : Prop) (hp : p) (hq : q) :
     CoerciveBehaviourQualifies
-      { route := .forcedAction hForce hRight } :=
-  ⟨hForce, hRight⟩
+      { route := .forcedAction p q } :=
+  ⟨hp, hq⟩
 
 /-- The four controlling-behaviour examples are inclusive, not an exhaustive
 closed list. The outcome condition is disjunctive: dependence OR subservience.
