@@ -2326,3 +2326,6 @@ The discretionary s 15(1) costs route now requires a qualified DVA court only wh
 
 
 Section 12 versioned court-definition composition is accepted at exact code head `8ab59e23a948434ebb5e68cfc4175fe6624cf9c4`; full build and executable inventory passed in [51685868291](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51685868291). This does not close the wider A5 audit.
+
+
+Section 15(1)–(2) court-definition composition is accepted at exact code head `4f6b1c5c31a83abd60cb1d693bfda8caed1c2391); full build and executable inventory passed in [51686104347](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51686104347). The s 15(2)(c)–(d) enacted-reference anomaly remains unresolved under U-076.
