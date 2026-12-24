@@ -775,3 +775,14 @@ The child consumer gap has been narrowed in code on main:
 - Regression examples cover valid 17-year-old routes, age-18 rejection, wrong-child rejection, both s 4(4) applicant modes, and no-order cases showing that discretionary s 5(1A) routes do not activate identity/age conditions absent an order.
 
 The supplied age remains an input, not independently authenticated age evidence. Identity tokens remain correlation values, not real-world identity verification. E2 Children's Act effective-version and s 47 designation review remains open. The bounded s 4/s 5 identity-and-age implementation passed exact-head full CI [51662262757](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51662262757) at code head `3eb4f70392becf8afb8f82eb2e3e4ef55f072835`, including the executable model inventory. The implementation tranche is accepted; U-088 remains OPEN only for E2 Children’s Act effective-version/s 47 designation verification and the wider child-consumer audit. Source: source/section-4-5-child-identity-age-continuity-2026-12-24.md.
+
+## U-087 source-boundary refinement — sections 4 to 6 evidence lifecycle (24 December 2026)
+
+The source audit `source/section-4-6-evidence-lifecycle-source-boundary-audit-2026-12-24.md` now distinguishes:
+- s 4(6) optional supporting affidavits by persons with knowledge (not a universal filing precondition);
+- s 4(7)(a) repository capture and s 4(7)(b) immediate submission as distinct sibling duties with different application scope;
+- s 5(1) application consideration, discretionary receipt of additional oral/affidavit evidence and conditional record inclusion;
+- s 5(3) service-packet record of evidence and s 6(1A)/6(2) hearing-stage further evidence as later, distinct lifecycle stages;
+- Form 6 application, separate office-use Form 6A and Form 3 adult reporter affidavit without inventing a universal Form 3 = s 4(6) supporting-affidavit mapping.
+
+No provenance code was added from this audit. In particular, the model must not infer authenticity, admissibility, truth, judicial weight or actual repository operation from an identity token or capture duty. U-087 remains OPEN pending staged source-grounded lifecycle modelling, A1/A3 source/commencement verification and regression coverage for wrong-stage substitution, optional affidavits, oral evidence and court discretion.
