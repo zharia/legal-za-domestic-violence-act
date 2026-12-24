@@ -1906,10 +1906,10 @@ inductive Regulation31CourtOutcome
 
 structure Regulation31Form39Content where
   courtOutcome : Regulation31CourtOutcome
+  applicantRole : Regulation30ApplicantRole
   identifiesCourtAndCase : Prop
   identifiesComplainantAndRespondent : Prop
   identifiesExistingProtectionOrderAndDate : Prop
-  identifiesApplicantRole : Prop
   identifiesWhetherSetAsideOrVaried : Prop
   variationTermsRecordedWhenVaried : Prop
   statesCourtOrderDate : Prop
@@ -1917,7 +1917,7 @@ structure Regulation31Form39Content where
 
 def Regulation31Form39ContentComplete (f : Regulation31Form39Content) : Prop :=
   f.identifiesCourtAndCase ∧ f.identifiesComplainantAndRespondent ∧
-  f.identifiesExistingProtectionOrderAndDate ∧ f.identifiesApplicantRole ∧
+  f.identifiesExistingProtectionOrderAndDate ∧
   f.identifiesWhetherSetAsideOrVaried ∧
   (f.courtOutcome = .vary → f.variationTermsRecordedWhenVaried) ∧
   f.statesCourtOrderDate ∧ f.magistrateSignsOrder
