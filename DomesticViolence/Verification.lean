@@ -11907,20 +11907,20 @@ example :
         notificationWithin24HoursOfIssue := True
         servedInRegulation32Manner := True
         formAndReturnCapturedOnICMS := True } := by
-  decide
+  simp [Regulation29Compliant]
 
 example :
     Regulation30Compliant
       { applicationCorrespondsSubstantiallyWithForm38 := True
         submittedToClerkByHandOrElectronically := True } := by
-  decide
+  simp [Regulation30Compliant]
 
 example :
     Regulation31Compliant
       { noticeCorrespondsSubstantiallyWithForm39 := True
         clerkForwardsToComplainantByHandOrElectronically := True
         clerkForwardsToRespondentByHandOrElectronically := True } := by
-  decide
+  simp [Regulation31Compliant]
 
 example :
     Regulation33Compliant
@@ -11930,7 +11930,7 @@ example :
         allRelatedCourtOrdersRecorded := True
         noticesAndOutcomesCapturedOnICMS := True
         noticesAndOutcomesUploadedToRepository := True } := by
-  decide
+  simp [Regulation33Compliant]
 
 example :
     Regulation34Compliant
@@ -11939,7 +11939,7 @@ example :
         financialAssistanceOrderMade := False
         courtOrdersStateToPayServiceCosts := False
         witnessAssistanceGovernedByMagistratesCourtsAct := True } := by
-  decide
+  simp [Regulation34Compliant]
 
 example :
     Regulation34Compliant
@@ -11948,7 +11948,7 @@ example :
         financialAssistanceOrderMade := True
         courtOrdersStateToPayServiceCosts := True
         witnessAssistanceGovernedByMagistratesCourtsAct := True } := by
-  decide
+  simp [Regulation34Compliant]
 
 example :
     Regulation35Compliant
@@ -11958,14 +11958,14 @@ example :
         olderPersonCovered := True
         childCovered := True
         legalAidRegulations2017ApplyInsofarRelevant := True } := by
-  decide
+  simp [Regulation35Compliant]
 
 example :
     Regulation36Compliant
       { priorRegulationsR1311Repealed := True
         priorActCouldHaveBeenDoneUnderCorrespondingNewProvision := True
         priorActTreatedAsDoneUnderNewProvision := True } := by
-  decide
+  simp [Regulation36Compliant]
 
 example : Regulation37CommencementDate = "2023-04-14" := rfl
 
@@ -12131,11 +12131,21 @@ def regulation11To32ValidElectronicJoin : Regulation11To32ServiceJoin :=
 
 example : Regulation11To32ServiceJoinCompliant
     regulation11To32ValidInPersonJoin := by
-  decide
+  simp [Regulation11To32ServiceJoinCompliant, Regulation11Compliant,
+    Regulation32Compliant, Regulation32AuthorityCompliant,
+    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
+    Regulation11To32ServiceIdentityLinked, IsRegulation32HandServiceActor,
+    regulation11To32ValidInPersonJoin]
 
 example : Regulation11To32ServiceJoinCompliant
     regulation11To32ValidElectronicJoin := by
-  decide
+  simp [Regulation11To32ServiceJoinCompliant, Regulation11Compliant,
+    Regulation32Compliant, Regulation32AuthorityCompliant,
+    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
+    Regulation11To32ServiceIdentityLinked, IsRegulation32HandServiceActor,
+    regulation11To32ValidElectronicJoin, regulation11To32ValidInPersonJoin]
 
 def regulation11To32WrongSupportingAffidavitRespondent : Regulation11To32ServiceJoin :=
   { regulation11To32ValidInPersonJoin with
@@ -12146,7 +12156,13 @@ def regulation11To32WrongSupportingAffidavitRespondent : Regulation11To32Service
 
 example : ¬ Regulation11To32ServiceJoinCompliant
     regulation11To32WrongSupportingAffidavitRespondent := by
-  decide
+  simp [Regulation11To32ServiceJoinCompliant, Regulation11Compliant,
+    Regulation32Compliant, Regulation32AuthorityCompliant,
+    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
+    Regulation11To32ServiceIdentityLinked, IsRegulation32HandServiceActor,
+    regulation11To32WrongSupportingAffidavitRespondent,
+    regulation11To32ValidInPersonJoin]
 
 def regulation11To32WrongServiceMode : Regulation11To32ServiceJoin :=
   { regulation11To32ValidInPersonJoin with
@@ -12157,7 +12173,12 @@ def regulation11To32WrongServiceMode : Regulation11To32ServiceJoin :=
 
 example : ¬ Regulation11To32ServiceJoinCompliant
     regulation11To32WrongServiceMode := by
-  decide
+  simp [Regulation11To32ServiceJoinCompliant, Regulation11Compliant,
+    Regulation32Compliant, Regulation32AuthorityCompliant,
+    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
+    Regulation11To32ServiceIdentityLinked, IsRegulation32HandServiceActor,
+    regulation11To32WrongServiceMode, regulation11To32ValidInPersonJoin]
 
 def regulation11To32WrongActualRecipient : Regulation11To32ServiceJoin :=
   { regulation11To32ValidInPersonJoin with
@@ -12168,7 +12189,12 @@ def regulation11To32WrongActualRecipient : Regulation11To32ServiceJoin :=
 
 example : ¬ Regulation11To32ServiceJoinCompliant
     regulation11To32WrongActualRecipient := by
-  decide
+  simp [Regulation11To32ServiceJoinCompliant, Regulation11Compliant,
+    Regulation32Compliant, Regulation32AuthorityCompliant,
+    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
+    Regulation11To32ServiceIdentityLinked, IsRegulation32HandServiceActor,
+    regulation11To32WrongActualRecipient, regulation11To32ValidInPersonJoin]
 
 example (j : Regulation11To32ServiceJoin)
     (h : Regulation11To32ServiceJoinCompliant j) :
@@ -12193,7 +12219,7 @@ example :
         serverIsNotSapsMember := True
         policeAssistanceRequested := True
         partyRequiringServiceBearsServiceCosts := True } := by
-  decide
+  simp [Regulation32AuthorityCompliant, IsRegulation32HandServiceActor]
 
 example :
     Regulation32AuthorityCompliant
@@ -12209,7 +12235,7 @@ example :
         serverIsNotSapsMember := False
         policeAssistanceRequested := False
         partyRequiringServiceBearsServiceCosts := True } := by
-  decide
+  simp [Regulation32AuthorityCompliant, IsRegulation32HandServiceActor]
 
 example :
     Regulation32ReturnCompliant
@@ -12226,7 +12252,7 @@ example :
         returnOfNonServiceStatesAttemptsMade := False
         returnFiledAsSoonAsPossible := True
         returnFiledWithin24HoursOfServiceOrAttempt := True } := by
-  decide
+  simp [Regulation32ReturnCompliant]
 
 example :
     Regulation32ReturnCompliant
@@ -12243,7 +12269,7 @@ example :
         returnOfNonServiceStatesAttemptsMade := True
         returnFiledAsSoonAsPossible := True
         returnFiledWithin24HoursOfServiceOrAttempt := True } := by
-  decide
+  simp [Regulation32ReturnCompliant]
 
 example :
     Regulation32ElectronicCompliant
@@ -12259,7 +12285,7 @@ example :
         deliveryReportAndReturnKeptAsProof := True
         documentServedElectronically := True
         electronicDocumentRegardedAsOriginalWithoutCertification := True } := by
-  decide
+  simp [Regulation32ElectronicCompliant]
 
 example :
     Regulation32NonServiceCompliant
@@ -12285,7 +12311,8 @@ example :
           harmOrEventLikely := True }
         courtAuthorisesAlternativeService := True
         courtOrderCorrespondsSubstantiallyWithForm42 := True } := by
-  decide
+  simp [Regulation32NonServiceCompliant,
+    LikelihoodAssessment.ServiceRequesterDetermined]
 
 
 /-- Regulation 32(15) requires the person seeking alternative service to
@@ -12314,7 +12341,8 @@ example :
           harmOrEventLikely := True }
         courtAuthorisesAlternativeService := False
         courtOrderCorrespondsSubstantiallyWithForm42 := False } := by
-  decide
+  simp [Regulation32NonServiceCompliant,
+    LikelihoodAssessment.ServiceRequesterDetermined]
 
 /-- The service requester's conclusion alone must still be positive; actor identity
 cannot substitute for the statutory likelihood assertion. -/
@@ -12342,7 +12370,8 @@ example :
           harmOrEventLikely := False }
         courtAuthorisesAlternativeService := False
         courtOrderCorrespondsSubstantiallyWithForm42 := False } := by
-  decide
+  simp [Regulation32NonServiceCompliant,
+    LikelihoodAssessment.ServiceRequesterDetermined]
 
 example :
     Regulation32AmendedDocumentCompliant
@@ -12352,7 +12381,7 @@ example :
         amendedDocumentCaptured := True
         icmsInformationUpdated := True
         repositoryInformationUpdated := True } := by
-  decide
+  simp [Regulation32AmendedDocumentCompliant]
 
 
 
@@ -12390,7 +12419,8 @@ example :
             contactFrequencyCriterionConsidered := True
             intimacyCriterionConsidered := True
             courtDeterminesRelationshipClose := True } } := by
-  decide
+  simp [IsRelatedPersonByStatutoryDefinition,
+    CloseRelationshipJudicialAssessment.Valid]
 
 example :
     ¬ IsRelatedPersonByStatutoryDefinition
@@ -12399,7 +12429,7 @@ example :
         familyMemberOfComplainant := False
         memberOfComplainantHousehold := False
         closeRelationshipAssessment := none } := by
-  decide
+  simp [IsRelatedPersonByStatutoryDefinition]
 
 example :
     ¬ IsRelatedPersonByStatutoryDefinition
@@ -12420,7 +12450,8 @@ example :
             contactFrequencyCriterionConsidered := True
             intimacyCriterionConsidered := True
             courtDeterminesRelationshipClose := True } } := by
-  decide
+  simp [IsRelatedPersonByStatutoryDefinition,
+    CloseRelationshipJudicialAssessment.Valid]
 
 example (e : RelatedPersonDefinitionEvidence)
     (h : IsRelatedPersonByStatutoryDefinition e)
@@ -12449,7 +12480,7 @@ example :
         unclearPartsExplained := True
         recipientSignatureThumbprintOrMark := True
         clerkIdentitySignatureAndStamp := True } := by
-  decide
+  simp [Form8ReceiptComplete]
 
 
 
@@ -12531,7 +12562,7 @@ example :
         SAPS308Relevant := True
         SAPS308Completed := True
         complainantInformedOfMedicalAndShelterOptions := True } := by
-  decide
+  simp [NIAssistanceDocumentationCompliant]
 
 example :
     NISafetyMonitoringReturnCompliant
@@ -12546,7 +12577,7 @@ example :
         serviceReturnFiledWithin12Hours := True
         nonServiceReturnFiledWithin12HoursOfInability := False
         expiryReportFiledWithin48Hours := True } := by
-  decide
+  simp [NISafetyMonitoringReturnCompliant]
 
 example :
     NISafetyMonitoringReturnCompliant
@@ -12561,7 +12592,7 @@ example :
         serviceReturnFiledWithin12Hours := False
         nonServiceReturnFiledWithin12HoursOfInability := True
         expiryReportFiledWithin48Hours := True } := by
-  decide
+  simp [NISafetyMonitoringReturnCompliant]
 
 example :
     ¬ NISafetyMonitoringReturnCompliant
@@ -12576,7 +12607,7 @@ example :
         serviceReturnFiledWithin12Hours := False
         nonServiceReturnFiledWithin12HoursOfInability := True
         expiryReportFiledWithin48Hours := True } := by
-  decide
+  simp [NISafetyMonitoringReturnCompliant]
 
 example :
     ¬ NISafetyMonitoringReturnCompliant
@@ -12591,7 +12622,7 @@ example :
         serviceReturnFiledWithin12Hours := True
         nonServiceReturnFiledWithin12HoursOfInability := False
         expiryReportFiledWithin48Hours := True } := by
-  decide
+  simp [NISafetyMonitoringReturnCompliant]
 
 example :
     NIIncidentMonthlyReportingCompliant
@@ -12599,7 +12630,7 @@ example :
         stationCountsAndParticularsIncluded := True
         districtConsolidationSubmitted := True
         provincialConsolidationSubmitted := True } := by
-  decide
+  simp [NIIncidentMonthlyReportingCompliant]
 
 example :
     NIProvincialImplementationCompliant
@@ -12608,7 +12639,7 @@ example :
         nonComplianceFound := True
         nonComplianceAddressedThroughDisciplineOrCriminalProcess := True
         stationAndMemberImplementationConfirmed := True } := by
-  decide
+  simp [NIProvincialImplementationCompliant]
 
 
 
@@ -12634,7 +12665,7 @@ example :
         personReassuredReportTakenSeriouslyAndInvestigated := False
         incidentReportedToService := True
         personTurnedAway := False } := by
-  decide
+  simp [NIComplaintIntakeDispatchCompliant]
 
 /-- Dispatch cannot be treated as compliant if the receiving official makes
 no endeavour to obtain the information needed for the response. -/
@@ -12655,7 +12686,7 @@ example :
         personReassuredReportTakenSeriouslyAndInvestigated := False
         incidentReportedToService := True
         personTurnedAway := False } := by
-  decide
+  simp [NIComplaintIntakeDispatchCompliant]
 
 
 /-- The Form 2 and Form 3 record-level route guarantees are constructive,
@@ -12776,7 +12807,7 @@ example :
         forceNecessityAssessment := {
           basis := niUnsupportedEvidenceBasis,
           decisionMaker := .sapsMember, necessityDetermined := False } } := by
-  decide
+  simp [NIPrivatePremisesEntryCompliant]
 
 /-- Entry requires both source gateways, a supported reasonable-suspicion
 assessment attributed to the SAPS member, the restricted purpose, and the
@@ -12796,7 +12827,11 @@ example :
         forceNecessityAssessment := {
           basis := niSupportedEvidenceBasis,
           decisionMaker := .sapsMember, necessityDetermined := True } } := by
-  decide
+  simp [NIPrivatePremisesEntryCompliant, NIParagraph10_2EntryPowerAvailable,
+    ReasonableSuspicionAssessment.Valid, ReasonableSuspicionAssessment.Determined,
+    OpenTexturedEvidenceBasis.Supported, NecessityAssessment.Valid,
+    NecessityAssessment.Determined, niUnsupportedEvidenceBasis,
+    niSupportedEvidenceBasis, niUnsupportedSourceEvidenceBasis]
 
 /-- A bare subjective assertion of suspicion, unsupported by identified
 evidence and available facts, does not authorise no-warrant entry. -/
@@ -12814,7 +12849,8 @@ example :
         forceNecessityAssessment := {
           basis := niSupportedEvidenceBasis,
           decisionMaker := .sapsMember, necessityDetermined := True } } := by
-  decide
+  simp [NIParagraph10_2EntryPowerAvailable, ReasonableSuspicionAssessment.Valid,
+    ReasonableSuspicionAssessment.Determined, OpenTexturedEvidenceBasis.Supported, niUnsupportedEvidenceBasis, niSupportedEvidenceBasis, niUnsupportedSourceEvidenceBasis]
 
 /-- Force after refusal still needs a supported necessity assessment; a
 member's unsupported conclusion does not suffice. -/
@@ -12832,7 +12868,11 @@ example :
         forceNecessityAssessment := {
           basis := niUnsupportedSourceEvidenceBasis,
           decisionMaker := .sapsMember, necessityDetermined := True } } := by
-  decide
+  simp [NIPrivatePremisesEntryCompliant, NIParagraph10_2EntryPowerAvailable,
+    ReasonableSuspicionAssessment.Valid, ReasonableSuspicionAssessment.Determined,
+    OpenTexturedEvidenceBasis.Supported, NecessityAssessment.Valid,
+    NecessityAssessment.Determined, niUnsupportedEvidenceBasis,
+    niSupportedEvidenceBasis, niUnsupportedSourceEvidenceBasis]
 
 
 /-! ## National Instruction topic 10(3): arrest thresholds and statutory cross-reference -/
@@ -12859,7 +12899,8 @@ example :
         allSuspectedRespondentsArrested := False,
         sceneSecured := True, separationNecessary := False,
         complainantAndRespondentSeparated := False } := by
-  decide
+  simp [DVASection3_2ArrestRequired, ReasonableBeliefAssessment.Valid,
+    ReasonableBeliefAssessment.Determined, OpenTexturedEvidenceBasis.Supported, niUnsupportedEvidenceBasis, niSupportedEvidenceBasis, niUnsupportedSourceEvidenceBasis]
 
 /-- Even where the Instruction's paragraph 10(3)(b) description is met,
 the discretionary statutory power is not available unless the Act's
@@ -12933,7 +12974,8 @@ example :
         allSuspectedRespondentsArrested := True,
         sceneSecured := True, separationNecessary := False,
         complainantAndRespondentSeparated := False } := by
-  decide
+  simp [DVASection3_2ArrestRequired, ReasonableBeliefAssessment.Valid,
+    ReasonableBeliefAssessment.Determined, OpenTexturedEvidenceBasis.Supported, niUnsupportedEvidenceBasis, niSupportedEvidenceBasis, niUnsupportedSourceEvidenceBasis]
 
 /-! ## National Instruction topic 10(4): Firearms Control Act s 110 and CPA Chapter 2 -/
 
@@ -12946,7 +12988,7 @@ example :
         consentToSearchAndSeizure := False,
         reasonableGroundsWarrantWouldIssue := True,
         delayWouldDefeatObjectOfSearch := False } := by
-  decide
+  simp [NIChapter2WarrantlessSearchAssessment.Available, NIChapter2ArticleGrounds.Satisfied, niArticleGroundOffence, niArticleGroundCondition, niNoArticleGround]
 
 example :
     NIChapter2WarrantlessSearchAssessment.Available
@@ -12955,7 +12997,7 @@ example :
         consentToSearchAndSeizure := False,
         reasonableGroundsWarrantWouldIssue := True,
         delayWouldDefeatObjectOfSearch := True } := by
-  decide
+  simp [NIChapter2WarrantlessSearchAssessment.Available, NIChapter2ArticleGrounds.Satisfied, niArticleGroundOffence, niArticleGroundCondition, niNoArticleGround]
 
 example :
     NIChapter2WarrantlessSearchAssessment.Available
@@ -12964,7 +13006,7 @@ example :
         consentToSearchAndSeizure := True,
         reasonableGroundsWarrantWouldIssue := False,
         delayWouldDefeatObjectOfSearch := False } := by
-  decide
+  simp [NIChapter2WarrantlessSearchAssessment.Available, NIChapter2ArticleGrounds.Satisfied, niArticleGroundOffence, niArticleGroundCondition, niNoArticleGround]
 
 /-- CPA s 27 permits the demand proviso to be omitted only on the stated
 destruction/disposal ground; necessity of force remains mandatory. -/
@@ -12974,7 +13016,7 @@ example :
         forceReasonablyNecessary := True,
         audibleDemandAndPurposeNotice := False,
         reasonableGroundsArticleMayBeDestroyedOrDisposed := True } := by
-  decide
+  simp [NIChapter2ForceAssessment.Compliant]
 
 example :
     ¬ NIChapter2ForceAssessment.Compliant
@@ -12982,7 +13024,7 @@ example :
         forceReasonablyNecessary := True,
         audibleDemandAndPurposeNotice := False,
         reasonableGroundsArticleMayBeDestroyedOrDisposed := False } := by
-  decide
+  simp [NIChapter2ForceAssessment.Compliant]
 
 example :
     ¬ NIChapter2ForceAssessment.Compliant
@@ -12990,7 +13032,7 @@ example :
         forceReasonablyNecessary := False,
         audibleDemandAndPurposeNotice := True,
         reasonableGroundsArticleMayBeDestroyedOrDisposed := False } := by
-  decide
+  simp [NIChapter2ForceAssessment.Compliant]
 
 /-- A no-warrant topic 10(4) action must have a valid CPA s 22
 warrantless-search basis or a valid CPA s 25 premises-entry basis. The
@@ -13021,7 +13063,8 @@ example :
         consentToSearchAndSeizure := True,
         reasonableGroundsWarrantWouldIssue := False,
         delayWouldDefeatObjectOfSearch := False } := by
-  decide
+  simp [NIChapter2WarrantlessSearchAssessment.Available,
+    NIChapter2ArticleGrounds.Satisfied, niArticleGroundOffence, niArticleGroundCondition, niNoArticleGround]
 
 /-- A firearm/ammunition article within the statutory list may meet the
 additional s 20(d) ground only where the person's physical or mental
@@ -13033,7 +13076,8 @@ example :
         consentToSearchAndSeizure := True,
         reasonableGroundsWarrantWouldIssue := False,
         delayWouldDefeatObjectOfSearch := False } := by
-  decide
+  simp [NIChapter2WarrantlessSearchAssessment.Available,
+    NIChapter2ArticleGrounds.Satisfied, niArticleGroundOffence, niArticleGroundCondition, niNoArticleGround]
 
 /-- The Instruction's lower suspicion formulation can be present without
 the statutory s 3(2) belief threshold. This is recorded as a source conflict,
@@ -13058,7 +13102,11 @@ example :
         allSuspectedRespondentsArrested := False,
         sceneSecured := True, separationNecessary := False,
         complainantAndRespondentSeparated := False } := by
-  decide
+  simp [NIParagraph10_3cInstructionStatutoryConflict,
+    NIParagraph10_3cInstructionThreshold, DVASection3_2ArrestRequired,
+    ReasonableSuspicionAssessment.Valid, ReasonableSuspicionAssessment.Determined,
+    ReasonableBeliefAssessment.Valid, ReasonableBeliefAssessment.Determined,
+    OpenTexturedEvidenceBasis.Supported, niUnsupportedEvidenceBasis, niSupportedEvidenceBasis, niUnsupportedSourceEvidenceBasis]
 
 /-- The Act's s 3(2) mandatory threshold is independently met by the
 supported reasonable-grounds belief; the Instruction's suspicion field is
@@ -13083,7 +13131,8 @@ example :
         allSuspectedRespondentsArrested := False,
         sceneSecured := True, separationNecessary := False,
         complainantAndRespondentSeparated := False } := by
-  decide
+  simp [DVASection3_2ArrestRequired, ReasonableBeliefAssessment.Valid,
+    ReasonableBeliefAssessment.Determined, OpenTexturedEvidenceBasis.Supported, niUnsupportedEvidenceBasis, niSupportedEvidenceBasis, niUnsupportedSourceEvidenceBasis]
 
 
 /-- Each express Firearms Control Act s 102(1)(a)-(e) category is retained
@@ -13096,7 +13145,7 @@ example :
         possessionNotInInterestsDueToConditionViolenceOrSubstance := False,
         failureToTakePrescribedFirearmSafekeepingSteps := True,
         falseOrMisleadingInformationProvidedUnderFirearmsControlAct := False } := by
-  decide
+  simp [NISection102PurposeGrounds.Satisfied]
 
 example :
     ¬ NISection102PurposeGrounds.Satisfied
@@ -13105,7 +13154,7 @@ example :
         possessionNotInInterestsDueToConditionViolenceOrSubstance := False,
         failureToTakePrescribedFirearmSafekeepingSteps := False,
         falseOrMisleadingInformationProvidedUnderFirearmsControlAct := False } := by
-  decide
+  simp [NISection102PurposeGrounds.Satisfied]
 
 
 /-! ## Section 1: physical and economic abuse qualification -/
@@ -13117,7 +13166,7 @@ example : PhysicalAbuseQualifies
       directedAtComplainant := True,
       substanceClass := none,
       substanceAdministrationWithoutConsent := False } := by
-  decide
+  simp [PhysicalAbuseQualifies]
 
 /-- A mechanism directed away from the complainant does not qualify. -/
 example : ¬ PhysicalAbuseQualifies
@@ -13125,7 +13174,7 @@ example : ¬ PhysicalAbuseQualifies
       directedAtComplainant := False,
       substanceClass := none,
       substanceAdministrationWithoutConsent := True } := by
-  decide
+  simp [PhysicalAbuseQualifies]
 
 /-- Attempted administration of a defined drug without consent qualifies. -/
 example : PhysicalAbuseQualifies
@@ -13133,7 +13182,7 @@ example : PhysicalAbuseQualifies
       directedAtComplainant := True,
       substanceClass := some .drugDefinedByDrugsAndDrugTraffickingAct,
       substanceAdministrationWithoutConsent := True } := by
-  decide
+  simp [PhysicalAbuseQualifies]
 
 /-- A scheduled substance route is represented only with its statutory
 effect-or-harm qualification and absence of consent. -/
@@ -13142,7 +13191,7 @@ example : PhysicalAbuseQualifies
       directedAtComplainant := True,
       substanceClass := some .scheduledSubstanceAffectingJudgementOrHarmful,
       substanceAdministrationWithoutConsent := True } := by
-  decide
+  simp [PhysicalAbuseQualifies]
 
 /-- Substance administration with consent does not satisfy the definition. -/
 example : ¬ PhysicalAbuseQualifies
@@ -13150,7 +13199,7 @@ example : ¬ PhysicalAbuseQualifies
       directedAtComplainant := True,
       substanceClass := some .harmfulChemicalOrOtherSubstance,
       substanceAdministrationWithoutConsent := False } := by
-  decide
+  simp [PhysicalAbuseQualifies]
 
 /-- A substance-administration route without a qualifying substance class
 is insufficient even where consent is absent. -/
@@ -13159,7 +13208,7 @@ example : ¬ PhysicalAbuseQualifies
       directedAtComplainant := True,
       substanceClass := none,
       substanceAdministrationWithoutConsent := True } := by
-  decide
+  simp [PhysicalAbuseQualifies]
 
 /-- Deprivation qualifies through legal entitlement. -/
 example : EconomicAbuseQualifies
@@ -13174,7 +13223,7 @@ example : EconomicAbuseQualifies
       useWithoutComplainantPermission := False,
       coercedRelinquishmentOfAssetOrIncomeControl := False,
       coercedSignatureOfFinancialManagementDocument := False } := by
-  decide
+  simp [EconomicAbuseQualifies]
 
 /-- Deprivation also qualifies through necessity without legal entitlement. -/
 example : EconomicAbuseQualifies
@@ -13189,7 +13238,7 @@ example : EconomicAbuseQualifies
       useWithoutComplainantPermission := False,
       coercedRelinquishmentOfAssetOrIncomeControl := False,
       coercedSignatureOfFinancialManagementDocument := False } := by
-  decide
+  simp [EconomicAbuseQualifies]
 
 /-- Deprivation without either statutory resource basis is insufficient. -/
 example : ¬ EconomicAbuseQualifies
@@ -13204,7 +13253,7 @@ example : ¬ EconomicAbuseQualifies
       useWithoutComplainantPermission := False,
       coercedRelinquishmentOfAssetOrIncomeControl := False,
       coercedSignatureOfFinancialManagementDocument := False } := by
-  decide
+  simp [EconomicAbuseQualifies]
 
 /-- Disposal of household effects without permission is a qualifying route. -/
 example : EconomicAbuseQualifies
@@ -13219,7 +13268,7 @@ example : EconomicAbuseQualifies
       useWithoutComplainantPermission := False,
       coercedRelinquishmentOfAssetOrIncomeControl := False,
       coercedSignatureOfFinancialManagementDocument := False } := by
-  decide
+  simp [EconomicAbuseQualifies]
 
 /-- Disposal of other property requires the complainant's property interest. -/
 example : EconomicAbuseQualifies
@@ -13234,7 +13283,7 @@ example : EconomicAbuseQualifies
       useWithoutComplainantPermission := False,
       coercedRelinquishmentOfAssetOrIncomeControl := False,
       coercedSignatureOfFinancialManagementDocument := False } := by
-  decide
+  simp [EconomicAbuseQualifies]
 
 /-- Disposal with permission does not satisfy the statutory limb. -/
 example : ¬ EconomicAbuseQualifies
@@ -13249,7 +13298,7 @@ example : ¬ EconomicAbuseQualifies
       useWithoutComplainantPermission := False,
       coercedRelinquishmentOfAssetOrIncomeControl := False,
       coercedSignatureOfFinancialManagementDocument := False } := by
-  decide
+  simp [EconomicAbuseQualifies]
 
 /-- Unauthorised use of the complainant's financial resources is distinct
 from disposal of property. -/
@@ -13265,7 +13314,7 @@ example : EconomicAbuseQualifies
       useWithoutComplainantPermission := True,
       coercedRelinquishmentOfAssetOrIncomeControl := False,
       coercedSignatureOfFinancialManagementDocument := False } := by
-  decide
+  simp [EconomicAbuseQualifies]
 
 /-- Coercion to relinquish asset or income control is its own alternative. -/
 example : EconomicAbuseQualifies
@@ -13280,7 +13329,7 @@ example : EconomicAbuseQualifies
       useWithoutComplainantPermission := False,
       coercedRelinquishmentOfAssetOrIncomeControl := True,
       coercedSignatureOfFinancialManagementDocument := False } := by
-  decide
+  simp [EconomicAbuseQualifies]
 
 /-- Coercion to sign a financial-management document is a separate route. -/
 example : EconomicAbuseQualifies
@@ -13295,7 +13344,7 @@ example : EconomicAbuseQualifies
       useWithoutComplainantPermission := False,
       coercedRelinquishmentOfAssetOrIncomeControl := False,
       coercedSignatureOfFinancialManagementDocument := True } := by
-  decide
+  simp [EconomicAbuseQualifies]
 
 
 /-! ## Section 1: harassment and spiritual-abuse qualification -/
@@ -13316,7 +13365,8 @@ example : HarassmentQualifies
       followingOrLoiteringInspiresBeliefOfHarmOrPropertyDamage := True,
       propertyInterferenceIsUnreasonable := False,
       disclosureEffect := none } := by
-  decide
+  simp [HarassmentQualifies, HarassmentTargetDefinitionLinked,
+    IsRelatedPersonByStatutoryDefinition]
 
 /-- Following/loitering without the belief consequence does not qualify. -/
 example : ¬ HarassmentQualifies
@@ -13328,7 +13378,8 @@ example : ¬ HarassmentQualifies
       followingOrLoiteringInspiresBeliefOfHarmOrPropertyDamage := False,
       propertyInterferenceIsUnreasonable := False,
       disclosureEffect := none } := by
-  decide
+  simp [HarassmentQualifies, HarassmentTargetDefinitionLinked,
+    IsRelatedPersonByStatutoryDefinition]
 
 /-- Repeated electronic-service contact is a separate complainant-directed
 route and does not require a conversation or conveyed information. -/
@@ -13341,7 +13392,8 @@ example : HarassmentQualifies
       followingOrLoiteringInspiresBeliefOfHarmOrPropertyDamage := False,
       propertyInterferenceIsUnreasonable := False,
       disclosureEffect := none } := by
-  decide
+  simp [HarassmentQualifies, HarassmentTargetDefinitionLinked,
+    IsRelatedPersonByStatutoryDefinition]
 
 /-- The repeated-contact limb is not broadened to contact with a related
 person where the enacted limb specifies the complainant. -/
@@ -13354,7 +13406,8 @@ example : ¬ HarassmentQualifies
       followingOrLoiteringInspiresBeliefOfHarmOrPropertyDamage := False,
       propertyInterferenceIsUnreasonable := False,
       disclosureEffect := none } := by
-  decide
+  simp [HarassmentQualifies, HarassmentTargetDefinitionLinked,
+    IsRelatedPersonByStatutoryDefinition]
 
 /-- Unreasonable interference with the complainant's exclusive property
 is a distinct harassment route. -/
@@ -13367,7 +13420,8 @@ example : HarassmentQualifies
       followingOrLoiteringInspiresBeliefOfHarmOrPropertyDamage := False,
       propertyInterferenceIsUnreasonable := True,
       disclosureEffect := none } := by
-  decide
+  simp [HarassmentQualifies, HarassmentTargetDefinitionLinked,
+    IsRelatedPersonByStatutoryDefinition]
 
 /-- Reasonable property interference does not satisfy the harassment limb. -/
 example : ¬ HarassmentQualifies
@@ -13379,7 +13433,8 @@ example : ¬ HarassmentQualifies
       followingOrLoiteringInspiresBeliefOfHarmOrPropertyDamage := False,
       propertyInterferenceIsUnreasonable := False,
       disclosureEffect := none } := by
-  decide
+  simp [HarassmentQualifies, HarassmentTargetDefinitionLinked,
+    IsRelatedPersonByStatutoryDefinition]
 
 /-- Abusive disclosure to the complainant is one of the permitted effects. -/
 example : HarassmentQualifies
@@ -13391,7 +13446,8 @@ example : HarassmentQualifies
       followingOrLoiteringInspiresBeliefOfHarmOrPropertyDamage := False,
       propertyInterferenceIsUnreasonable := False,
       disclosureEffect := some .abusiveDegradingOffensiveOrHumiliating } := by
-  decide
+  simp [HarassmentQualifies, HarassmentTargetDefinitionLinked,
+    IsRelatedPersonByStatutoryDefinition]
 
 /-- Private information alone is not one of the s 1(h) effects for a
 communication disclosed to the complainant. -/
@@ -13404,7 +13460,8 @@ example : ¬ HarassmentQualifies
       followingOrLoiteringInspiresBeliefOfHarmOrPropertyDamage := False,
       propertyInterferenceIsUnreasonable := False,
       disclosureEffect := some .containsPrivateInformation } := by
-  decide
+  simp [HarassmentQualifies, HarassmentTargetDefinitionLinked,
+    IsRelatedPersonByStatutoryDefinition]
 
 /-- Disclosure to another person has a separate private-information route. -/
 example : HarassmentQualifies
@@ -13416,7 +13473,8 @@ example : HarassmentQualifies
       followingOrLoiteringInspiresBeliefOfHarmOrPropertyDamage := False,
       propertyInterferenceIsUnreasonable := False,
       disclosureEffect := some .containsPrivateInformation } := by
-  decide
+  simp [HarassmentQualifies, HarassmentTargetDefinitionLinked,
+    IsRelatedPersonByStatutoryDefinition]
 
 /-- Advocacy of hatred requires both the religious/spiritual nexus and
 incitement to cause harm. -/
@@ -13427,7 +13485,7 @@ example : SpiritualAbuseQualifies
       advocacyConstitutesIncitementToCauseHarm := True,
       preventsConstitutionalFreedomOrExternalManifestation := False,
       manipulatesBeliefsToJustifyOrRationaliseAbuse := False } := by
-  decide
+  simp [SpiritualAbuseQualifies]
 
 /-- Advocacy without incitement does not satisfy that spiritual-abuse route. -/
 example : ¬ SpiritualAbuseQualifies
@@ -13437,7 +13495,7 @@ example : ¬ SpiritualAbuseQualifies
       advocacyConstitutesIncitementToCauseHarm := False,
       preventsConstitutionalFreedomOrExternalManifestation := False,
       manipulatesBeliefsToJustifyOrRationaliseAbuse := False } := by
-  decide
+  simp [SpiritualAbuseQualifies]
 
 /-- Preventing constitutional freedom, including external manifestation,
 is an independent spiritual-abuse alternative. -/
@@ -13448,7 +13506,7 @@ example : SpiritualAbuseQualifies
       advocacyConstitutesIncitementToCauseHarm := False,
       preventsConstitutionalFreedomOrExternalManifestation := True,
       manipulatesBeliefsToJustifyOrRationaliseAbuse := False } := by
-  decide
+  simp [SpiritualAbuseQualifies]
 
 /-- Manipulating beliefs to justify or rationalise abuse is a third route. -/
 example : SpiritualAbuseQualifies
@@ -13458,7 +13516,7 @@ example : SpiritualAbuseQualifies
       advocacyConstitutesIncitementToCauseHarm := False,
       preventsConstitutionalFreedomOrExternalManifestation := False,
       manipulatesBeliefsToJustifyOrRationaliseAbuse := True } := by
-  decide
+  simp [SpiritualAbuseQualifies]
 
 /-- Spiritual conduct not directed at the complainant is outside the
 defined category even where the mechanism's other conditions are present. -/
@@ -13469,7 +13527,7 @@ example : ¬ SpiritualAbuseQualifies
       advocacyConstitutesIncitementToCauseHarm := False,
       preventsConstitutionalFreedomOrExternalManifestation := False,
       manipulatesBeliefsToJustifyOrRationaliseAbuse := True } := by
-  decide
+  simp [SpiritualAbuseQualifies]
 
 
 
@@ -13487,7 +13545,10 @@ example : DomesticViolenceDefinitionQualifies
         substanceClass := none,
         substanceAdministrationWithoutConsent := False },
       harmOrReasonableBeliefOfHarm := True } := by
-  decide
+  simp [DomesticViolenceDefinitionQualifies,
+    DomesticViolenceFormEvidence.form,
+    DomesticViolenceFormEvidence.qualifies,
+    PhysicalAbuseQualifies]
 
 /-- A qualifying fact pattern cannot be attached to a different
 ViolenceForm classification. -/
@@ -13501,7 +13562,8 @@ example : ¬ DomesticViolenceDefinitionQualifies
         substanceClass := none,
         substanceAdministrationWithoutConsent := False },
       harmOrReasonableBeliefOfHarm := True } := by
-  decide
+  simp [DomesticViolenceDefinitionQualifies,
+    DomesticViolenceFormEvidence.form]
 
 /-- A qualifying constituent form without harm or reasonable belief of harm
 does not satisfy the umbrella definition. -/
@@ -13515,7 +13577,10 @@ example : ¬ DomesticViolenceDefinitionQualifies
         substanceClass := none,
         substanceAdministrationWithoutConsent := False },
       harmOrReasonableBeliefOfHarm := False } := by
-  decide
+  simp [DomesticViolenceDefinitionQualifies,
+    DomesticViolenceFormEvidence.form,
+    DomesticViolenceFormEvidence.qualifies,
+    PhysicalAbuseQualifies]
 
 /-- Every typed evidence constructor maps to one of the Act's sixteen
 enumerated ViolenceForm values. -/
@@ -13544,7 +13609,9 @@ example :
           electronicCommunicationUsedToCommitDomesticViolence := True
           necessaryToDetermineWhetherRespondentDisclosedCommunication := True
           providerBelievedAbleToFurnishParticulars := True } } := by
-  decide
+  simp [Section5BProviderDefinitionLinkedDirectionPermitted,
+    IsDvaElectronicCommunicationsServiceProvider,
+    Section5BDirectionPermitted]
 
 /-- A service provider with neither the required licence nor an exemption
 cannot satisfy the linked statutory provider route. -/
@@ -13560,7 +13627,9 @@ example :
           electronicCommunicationUsedToCommitDomesticViolence := True
           necessaryToDetermineWhetherRespondentDisclosedCommunication := True
           providerBelievedAbleToFurnishParticulars := True } } := by
-  decide
+  simp [Section5BProviderDefinitionLinkedDirectionPermitted,
+    IsDvaElectronicCommunicationsServiceProvider,
+    Section5BDirectionPermitted]
 
 /-- The defined-provider qualification does not replace the court's
 separate belief that the provider can furnish the required particulars. -/
@@ -13572,7 +13641,8 @@ example (p : ElectronicCommunicationsProviderQualification) :
           electronicCommunicationUsedToCommitDomesticViolence := True
           necessaryToDetermineWhetherRespondentDisclosedCommunication := True
           providerBelievedAbleToFurnishParticulars := False } } := by
-  decide
+  simp [Section5BProviderDefinitionLinkedDirectionPermitted,
+    Section5BDirectionPermitted]
 
 end DomesticViolenceAct
 
@@ -13749,7 +13819,7 @@ example : SchedulePHARefusalProhibited
       conditionOrOtherOrderWithinSection10Competence := True
       protectionOrderRefusedSolelyBecauseOtherRemedy := True
       conditionOrOtherOrderRefusedSolelyBecauseOtherRemedy := True } := by
-  decide
+  simp [SchedulePHARefusalProhibited, SchedulePHASection10ComplainantLinked]
 
 /-- PHA s 10(5)(a): the proviso is not triggered when no other legal remedy
 is available to the complainant. -/
@@ -13765,7 +13835,7 @@ example : SchedulePHARefusalProhibited
       conditionOrOtherOrderWithinSection10Competence := True
       protectionOrderRefusedSolelyBecauseOtherRemedy := True
       conditionOrOtherOrderRefusedSolelyBecauseOtherRemedy := True } := by
-  decide
+  simp [SchedulePHARefusalProhibited, SchedulePHASection10ComplainantLinked]
 
 /-- PHA s 10(5)(a): refusal of a condition/order is restricted only where
 the court is competent to impose that condition or make that order under
@@ -13782,7 +13852,7 @@ example : SchedulePHARefusalProhibited
       conditionOrOtherOrderWithinSection10Competence := False
       protectionOrderRefusedSolelyBecauseOtherRemedy := False
       conditionOrOtherOrderRefusedSolelyBecauseOtherRemedy := True } := by
-  decide
+  simp [SchedulePHARefusalProhibited, SchedulePHASection10ComplainantLinked]
 
 /-- PHA s 10(5)(a): the DVA-order status must concern the same complainant
 whose PHA refusal is assessed. -/
@@ -13827,7 +13897,8 @@ example : ScheduleSuperiorCourtsActSection47Compliant
       subpoenaInCivilProceedingsServedOnJudge := True
       judgeCapacity := .ordinaryJudge
       subpoenaConsentAuthority := some .headOfCourt } := by
-  decide
+  simp [ScheduleSuperiorCourtsActSection47Compliant,
+    ScheduleSuperiorCourtsActRequiredConsentAuthority]
 
 /-- A subpoena on a head of court is compliant with the Chief Justice's
 consent. -/
@@ -13837,7 +13908,8 @@ example : ScheduleSuperiorCourtsActSection47Compliant
       subpoenaInCivilProceedingsServedOnJudge := True
       judgeCapacity := .headOfCourt
       subpoenaConsentAuthority := some .chiefJustice } := by
-  decide
+  simp [ScheduleSuperiorCourtsActSection47Compliant,
+    ScheduleSuperiorCourtsActRequiredConsentAuthority]
 
 /-- A subpoena on the Chief Justice is compliant with the President of the
 Supreme Court of Appeal's consent. -/
@@ -13847,7 +13919,8 @@ example : ScheduleSuperiorCourtsActSection47Compliant
       subpoenaInCivilProceedingsServedOnJudge := True
       judgeCapacity := .chiefJustice
       subpoenaConsentAuthority := some .presidentOfSupremeCourtOfAppeal } := by
-  decide
+  simp [ScheduleSuperiorCourtsActSection47Compliant,
+    ScheduleSuperiorCourtsActRequiredConsentAuthority]
 
 /-- Superior Courts Act s 47(1): a DVA application falls outside
 the summons/notice-of-motion bar. This is not a general authorisation of
@@ -13944,7 +14017,9 @@ example : Section19A18AReportingDefinitionLinkedCompliant
         reportsAtEachParliamentDeterminedIntervalSubmitted := True
         instrumentLaterSubmitted := True
         instrumentThereafterIssuedOrMade := True } } := by
-  decide
+  simp [Section19A18AReportingDefinitionLinkedCompliant,
+    Section19AInitialFailureReportCompliant,
+    Section19AContinuingReportsCompliant, IsDvaDirectorGeneral]
 
 /-- An unqualified person cannot discharge the linked section 18A
 Director-General failure-report duty. -/
@@ -13963,7 +14038,8 @@ example :
           instrumentLaterSubmitted := True
           instrumentThereafterIssuedOrMade := True }
          } := by
-  decide
+  simp [Section19A18AReportingDefinitionLinkedCompliant,
+    Section19AInitialFailureReportCompliant, IsDvaDirectorGeneral]
 
 /-- The section 18A identity link cannot be populated with one of
 the separate section 18B reporting offices. -/
@@ -13982,7 +14058,7 @@ example :
           instrumentLaterSubmitted := True
           instrumentThereafterIssuedOrMade := True }
          } := by
-  decide
+  simp [Section19A18AReportingDefinitionLinkedCompliant]
 
 /-- Late submission and later issuance preserve the instrument's validity
 but do not erase the distinct initial failure-report duty. -/
@@ -14021,7 +14097,9 @@ example :
           instrumentLaterSubmitted := True
           instrumentThereafterIssuedOrMade := True }
          } := by
-  decide
+  simp [Section19A18AReportingDefinitionLinkedCompliant,
+    Section19AInitialFailureReportCompliant,
+    Section19AContinuingReportsCompliant]
 
 /-- The regulation-scope projection retains the entire alternative:
 timely submission, or the initial failure report plus any later reports at
@@ -14058,7 +14136,11 @@ example :
           instrumentLaterSubmitted := True
           instrumentThereafterIssuedOrMade := True }
          } := by
-  decide
+  simp [Section19A18BReportingDefinitionLinkedCompliant,
+    Section19AInitialFailureReportCompliant,
+    Section19AContinuingReportsCompliant,
+    Section19A18BOfficeQualificationMatches,
+    Section18BDepartmentalDirectorGeneralQualified]
 
 /-- A reusable fully qualified fixture: every departmental
 qualification is true, while the responsible office is selected explicitly. -/
@@ -14087,19 +14169,44 @@ def section19A18BAllQualifiedTestLink
 departmental Director-General route, not merely for the mapping function. -/
 example : Section19A18BReportingDefinitionLinkedCompliant
     (section19A18BAllQualifiedTestLink .directorGeneralHealth18B) := by
-  decide
+  simp [Section19A18BReportingDefinitionLinkedCompliant,
+    section19A18BAllQualifiedTestLink,
+    Section19AInitialFailureReportCompliant,
+    Section19AContinuingReportsCompliant,
+    Section19A18BOfficeQualificationMatches,
+    Section18BDepartmentalDirectorGeneralQualified]
 example : Section19A18BReportingDefinitionLinkedCompliant
     (section19A18BAllQualifiedTestLink .directorGeneralSocialDevelopment18B) := by
-  decide
+  simp [Section19A18BReportingDefinitionLinkedCompliant,
+    section19A18BAllQualifiedTestLink,
+    Section19AInitialFailureReportCompliant,
+    Section19AContinuingReportsCompliant,
+    Section19A18BOfficeQualificationMatches,
+    Section18BDepartmentalDirectorGeneralQualified]
 example : Section19A18BReportingDefinitionLinkedCompliant
     (section19A18BAllQualifiedTestLink .directorGeneralBasicEducation18B) := by
-  decide
+  simp [Section19A18BReportingDefinitionLinkedCompliant,
+    section19A18BAllQualifiedTestLink,
+    Section19AInitialFailureReportCompliant,
+    Section19AContinuingReportsCompliant,
+    Section19A18BOfficeQualificationMatches,
+    Section18BDepartmentalDirectorGeneralQualified]
 example : Section19A18BReportingDefinitionLinkedCompliant
     (section19A18BAllQualifiedTestLink .directorGeneralHigherEducation18B) := by
-  decide
+  simp [Section19A18BReportingDefinitionLinkedCompliant,
+    section19A18BAllQualifiedTestLink,
+    Section19AInitialFailureReportCompliant,
+    Section19AContinuingReportsCompliant,
+    Section19A18BOfficeQualificationMatches,
+    Section18BDepartmentalDirectorGeneralQualified]
 example : Section19A18BReportingDefinitionLinkedCompliant
     (section19A18BAllQualifiedTestLink .directorGeneralCommunications18B) := by
-  decide
+  simp [Section19A18BReportingDefinitionLinkedCompliant,
+    section19A18BAllQualifiedTestLink,
+    Section19AInitialFailureReportCompliant,
+    Section19AContinuingReportsCompliant,
+    Section19A18BOfficeQualificationMatches,
+    Section18BDepartmentalDirectorGeneralQualified]
 
 /-- Each of the five section 18B departmental roles maps to its own
 qualification field rather than to the Justice Director-General definition. -/
@@ -14157,7 +14264,8 @@ example :
         isDirectorGeneralHigherEducationAndTraining := True
         isDirectorGeneralCommunicationsAndDigitalTechnologies := True }
       .directorGeneralCommunications18B := by
-  decide
+  simp [Section19A18BOfficeQualificationMatches,
+    Section18BDepartmentalDirectorGeneralQualified]
 
 /-- A qualification for Social Development cannot stand in for the
 departmental Director-General responsible for Health. -/
@@ -14180,7 +14288,11 @@ example :
           instrumentLaterSubmitted := True
           instrumentThereafterIssuedOrMade := True }
          } := by
-  decide
+  simp [Section19A18BReportingDefinitionLinkedCompliant,
+    Section19AInitialFailureReportCompliant,
+    Section19AContinuingReportsCompliant,
+    Section19A18BOfficeQualificationMatches,
+    Section18BDepartmentalDirectorGeneralQualified]
 
 /-! ## Section 19A(2): Ministerial regulation-reporting regressions -/
 
@@ -14207,7 +14319,8 @@ example : Section19ARegulationReportingDefinitionLinkedCompliant
         reportsAtEachParliamentDeterminedIntervalSubmitted := False
         laterSubmittedToParliament := True
         thereafterMade := True } } := by
-  decide
+  simp [Section19ARegulationReportingDefinitionLinkedCompliant,
+    Section19ARegulationDutySatisfied, IsDvaMinister]
 
 /-- A necessary regulation cannot be reported through an unqualified
 Minister, even if the deadline/report facts are otherwise populated. -/
@@ -14226,7 +14339,8 @@ example :
           laterSubmittedToParliament := True
           thereafterMade := True }
          } := by
-  decide
+  simp [Section19ARegulationReportingDefinitionLinkedCompliant,
+    Section19ARegulationDutySatisfied, IsDvaMinister]
 
 /-- If the necessary regulation missed the deadline, a failure report alone
 does not discharge continuing reports after Parliament sets intervals. -/
@@ -14245,7 +14359,8 @@ example :
           laterSubmittedToParliament := True
           thereafterMade := True }
          } := by
-  decide
+  simp [Section19ARegulationReportingDefinitionLinkedCompliant,
+    Section19ARegulationDutySatisfied]
 
 
 
@@ -14265,7 +14380,9 @@ example :
           reportsAtEachParliamentDeterminedIntervalSubmitted := True
           instrumentLaterSubmitted := True
           instrumentThereafterIssuedOrMade := True } } := by
-  decide
+  simp [Section19A18AReportingDefinitionLinkedCompliant,
+    Section19AInitialFailureReportCompliant,
+    Section19AContinuingReportsCompliant]
 
 /-- Section 19A(1)(b): a qualified section 18B office-holder cannot satisfy
 the reporting link when the report actor token identifies somebody else. -/
@@ -14287,7 +14404,11 @@ example :
           reportsAtEachParliamentDeterminedIntervalSubmitted := True
           instrumentLaterSubmitted := True
           instrumentThereafterIssuedOrMade := True } } := by
-  decide
+  simp [Section19A18BReportingDefinitionLinkedCompliant,
+    Section19AInitialFailureReportCompliant,
+    Section19AContinuingReportsCompliant,
+    Section19A18BOfficeQualificationMatches,
+    Section18BDepartmentalDirectorGeneralQualified]
 
 /-- Section 19A(2): the Minister qualification and report actor must be
 joined by the same identity token, not a free-standing proposition. -/
@@ -14305,7 +14426,8 @@ example :
           reportsAtEachParliamentDeterminedIntervalSubmitted := True
           laterSubmittedToParliament := True
           thereafterMade := True } } := by
-  decide
+  simp [Section19ARegulationReportingDefinitionLinkedCompliant,
+    Section19ARegulationDutySatisfied, IsDvaMinister]
 
 
 /-! ## Section 19A actor-link activation boundaries -/
@@ -14325,7 +14447,9 @@ example : Section19A18AReportingDefinitionLinkedCompliant
         reportsAtEachParliamentDeterminedIntervalSubmitted := False
         instrumentLaterSubmitted := False
         instrumentThereafterIssuedOrMade := False } } := by
-  decide
+  simp [Section19A18AReportingDefinitionLinkedCompliant,
+    Section19AInitialFailureReportCompliant,
+    Section19AContinuingReportsCompliant]
 
 /-- Section 19A(1)(b): the section 18B identity and office qualification
 gates are inactive when the initial twelve-month deadline was met. -/
@@ -14346,7 +14470,9 @@ example : Section19A18BReportingDefinitionLinkedCompliant
         reportsAtEachParliamentDeterminedIntervalSubmitted := False
         instrumentLaterSubmitted := False
         instrumentThereafterIssuedOrMade := False } } := by
-  decide
+  simp [Section19A18BReportingDefinitionLinkedCompliant,
+    Section19AInitialFailureReportCompliant,
+    Section19AContinuingReportsCompliant]
 
 /-- Section 19A(2): where no regulation was necessary or required, the
 conditional Minister reporting and identity gates are inactive. -/
@@ -14363,7 +14489,8 @@ example : Section19ARegulationReportingDefinitionLinkedCompliant
         reportsAtEachParliamentDeterminedIntervalSubmitted := False
         laterSubmittedToParliament := False
         thereafterMade := False } } := by
-  decide
+  simp [Section19ARegulationReportingDefinitionLinkedCompliant,
+    Section19ARegulationDutySatisfied]
 
 /-- Section 4A(9): an application with no safety-monitoring notice issued
 does not require fictitious notice or service-return repository records. -/
@@ -14385,7 +14512,7 @@ example :
         respondentReturnOfServiceCaptured := False
         stationCommanderReturnOfServiceCaptured := False
         otherPrescribedInformationCaptured := True } := by
-  decide
+  simp [Section4AClerkAdministrationCompliant, IsDvaClerkOfCourt]
 
 /-- Section 4A(9): once a notice is issued, both the notice record and the
 certified copy to the complainant are required. -/
@@ -14407,7 +14534,7 @@ example :
         respondentReturnOfServiceCaptured := False
         stationCommanderReturnOfServiceCaptured := False
         otherPrescribedInformationCaptured := True } := by
-  decide
+  simp [Section4AClerkAdministrationCompliant, IsDvaClerkOfCourt]
 
 /-- Section 4A(9): receipt of each service return independently triggers
 capture of that return; complainant notification follows respondent service
@@ -14430,7 +14557,7 @@ example :
         respondentReturnOfServiceCaptured := True
         stationCommanderReturnOfServiceCaptured := True
         otherPrescribedInformationCaptured := True } := by
-  decide
+  simp [Section4AClerkAdministrationCompliant, IsDvaClerkOfCourt]
 
 
 
@@ -14455,14 +14582,14 @@ example :
         respondentReturnOfServiceCaptured := False
         stationCommanderReturnOfServiceCaptured := False
         otherPrescribedInformationCaptured := True } := by
-  decide
+  simp [Section4AClerkAdministrationCompliant, IsDvaClerkOfCourt]
 
 /-- The section 1 definition expressly includes an appointed assistant clerk. -/
 example :
     IsDvaClerkOfCourt
       { appointedUnderMagistratesCourtsActSection13 := False
         isAssistantClerkSoAppointed := True } := by
-  decide
+  simp [IsDvaClerkOfCourt]
 
 /-- Section 4A(6)-(9): if a notice is issued, it must pass the court's
 sworn-information gateway and the service duties must be satisfied. -/
@@ -14524,7 +14651,8 @@ example :
         section17_1_aChargeSpecified := False
         memberSignedCertificateOfHandingAndExplanation := False
         duplicateOriginalImmediatelyForwardedToClerk := False } := by
-  decide
+  simp [Section8BreachResponseCompliant,
+    Section8HarmSuspicionAssessment.SAPSMemberAssessmentMade]
 
 /-- Section 8(4)(c): the insufficient-grounds opinion belongs to the SAPS
 member; an applicant's or other actor's view cannot activate the notice path. -/
@@ -14552,7 +14680,8 @@ example :
         section17_1_aChargeSpecified := True
         memberSignedCertificateOfHandingAndExplanation := True
         duplicateOriginalImmediatelyForwardedToClerk := True } := by
-  decide
+  simp [Section8BreachResponseCompliant,
+    Section8HarmSuspicionAssessment.SAPSMemberAssessmentMade]
 
 /-- Section 8(4)(b): a suspicion attributed to an unrelated actor cannot
 satisfy the SAPS member's statutory arrest assessment. -/
@@ -14613,7 +14742,8 @@ example :
         section17_1_aChargeSpecified := True
         memberSignedCertificateOfHandingAndExplanation := True
         duplicateOriginalImmediatelyForwardedToClerk := True } := by
-  decide
+  simp [Section8BreachResponseCompliant,
+    Section8HarmSuspicionAssessment.SAPSMemberAssessmentMade]
 
 
 
@@ -14634,7 +14764,8 @@ example :
           route := .withCourtClerk
           lodgedWithCourtClerk := True
           submittedToCourtElectronicAddress := False } } := by
-  decide
+  simp [Section4AApplicationPermitted, Section4AWindowPermitted, Section4AFormAndMannerSatisfied,
+    Section4ALodgementCompliant]
 
 /-- Section 4A(2): electronic submission to the court's electronic address
 is an independent permitted lodgement route. -/
@@ -14653,7 +14784,8 @@ example :
           route := .electronicCourtAddress
           lodgedWithCourtClerk := False
           submittedToCourtElectronicAddress := True } } := by
-  decide
+  simp [Section4AApplicationPermitted, Section4AWindowPermitted, Section4AFormAndMannerSatisfied,
+    Section4ALodgementCompliant]
 
 /-- Section 4A(2): evidence of electronic submission cannot cure failure
 to lodge through the selected clerk-filing route. -/
@@ -14672,7 +14804,8 @@ example :
           route := .withCourtClerk
           lodgedWithCourtClerk := False
           submittedToCourtElectronicAddress := True } } := by
-  decide
+  simp [Section4AApplicationPermitted, Section4AWindowPermitted, Section4AFormAndMannerSatisfied,
+    Section4AFormAndMannerSatisfied, Section4ALodgementCompliant]
 
 /-- Section 4A(1)(a): the no-interim-order window before final order or
 discharge does not acquire the form/manner condition found only in (1)(b). -/
@@ -14691,7 +14824,8 @@ example :
           route := .withCourtClerk
           lodgedWithCourtClerk := True
           submittedToCourtElectronicAddress := False } } := by
-  decide
+  simp [Section4AApplicationPermitted, Section4AWindowPermitted, Section4AFormAndMannerSatisfied,
+    Section4AFormAndMannerSatisfied, Section4ALodgementCompliant]
 
 /-- Section 4A(1)(b): an application while an interim/final order is in
 force requires the prescribed form and manner. -/
@@ -14710,7 +14844,8 @@ example :
           route := .withCourtClerk
           lodgedWithCourtClerk := True
           submittedToCourtElectronicAddress := False } } := by
-  decide
+  simp [Section4AApplicationPermitted, Section4AWindowPermitted, Section4AFormAndMannerSatisfied,
+    Section4AFormAndMannerSatisfied, Section4ALodgementCompliant]
 
 /-- Section 4A(1): a person who is not the complainant cannot use the
 complainant-only application route. -/
@@ -14729,7 +14864,8 @@ example :
           route := .withCourtClerk
           lodgedWithCourtClerk := True
           submittedToCourtElectronicAddress := False } } := by
-  decide
+  simp [Section4AApplicationPermitted, Section4AWindowPermitted, Section4AFormAndMannerSatisfied,
+    Section4AFormAndMannerSatisfied, Section4ALodgementCompliant]
 
 
 /-- Section 4A(4)-(5): the clerk's submission precedes the court's
@@ -14743,7 +14879,7 @@ example :
         clerkSubmissionPrecedesCourtConsideration := True
         additionalEvidenceReceived := False
         additionalEvidenceFormsPartOfRecord := False } := by
-  decide
+  simp [Section4AProcessingCompliant]
 
 /-- Section 4A(4)-(5): court consideration cannot be treated as compliant
 if it precedes the clerk's statutory submission of the application. -/
@@ -14756,7 +14892,7 @@ example :
         clerkSubmissionPrecedesCourtConsideration := False
         additionalEvidenceReceived := False
         additionalEvidenceFormsPartOfRecord := False } := by
-  decide
+  simp [Section4AProcessingCompliant]
 
 
 /-- Section 4A(12): consultation remains mandatory even where no national
@@ -14767,7 +14903,7 @@ example :
         nationalInstructionsNecessary := False
         nationalCommissionerIssuedNecessaryInstructions := False
         consultationPrecedesIssuance := False } := by
-  decide
+  simp [Section4ANationalInstructionDuty]
 
 /-- Section 4A(12): where national instructions are necessary, the National
 Commissioner must issue them after consulting the Justice Director-General. -/
@@ -14777,7 +14913,7 @@ example :
         nationalInstructionsNecessary := True
         nationalCommissionerIssuedNecessaryInstructions := True
         consultationPrecedesIssuance := True } := by
-  decide
+  simp [Section4ANationalInstructionDuty]
 
 /-- Section 4A(12): necessary national instructions cannot be omitted. -/
 example :
@@ -14786,7 +14922,7 @@ example :
         nationalInstructionsNecessary := True
         nationalCommissionerIssuedNecessaryInstructions := False
         consultationPrecedesIssuance := False } := by
-  decide
+  simp [Section4ANationalInstructionDuty]
 
 
 /-- Section 4A(11): the station commander may file the expiry report with
@@ -14798,7 +14934,7 @@ example :
         reportFiled := True
         prescribedInformationIncluded := True
         filedWithClerkInPrescribedManner := True } := by
-  decide
+  simp [Section4AExpiryReportDuty]
 
 /-- Section 4A(11): a delegate is also a permitted report submitter. -/
 example :
@@ -14808,7 +14944,7 @@ example :
         reportFiled := True
         prescribedInformationIncluded := True
         filedWithClerkInPrescribedManner := True } := by
-  decide
+  simp [Section4AExpiryReportDuty]
 
 /-- Section 4A(11): expiry of the monitoring period activates the report
 duty; a report that is not filed is non-compliant. -/
@@ -14819,7 +14955,7 @@ example :
         reportFiled := False
         prescribedInformationIncluded := True
         filedWithClerkInPrescribedManner := True } := by
-  decide
+  simp [Section4AExpiryReportDuty]
 
 
 /-- Section 4A(7): a monitoring direction must assign a member under the
@@ -14838,7 +14974,7 @@ example :
         resistanceAgainstEntry := False
         forceUsedToOvercomeResistance := False
         forceWithinReasonableNecessity := False } := by
-  decide
+  simp [Section4AMonitoringTermsCompliant]
 
 /-- Section 4A(7): a member outside the station command cannot satisfy
 the monitoring direction, even where the other terms are complete. -/
@@ -14856,7 +14992,7 @@ example :
         resistanceAgainstEntry := False
         forceUsedToOvercomeResistance := False
         forceWithinReasonableNecessity := False } := by
-  decide
+  simp [Section4AMonitoringTermsCompliant]
 
 
 /-- Section 4A(7)(c): force may be used to overcome actual resistance
@@ -14876,7 +15012,7 @@ example :
         resistanceAgainstEntry := True
         forceUsedToOvercomeResistance := True
         forceWithinReasonableNecessity := True } := by
-  decide
+  simp [Section4AMonitoringTermsCompliant]
 
 /-- Section 4A(7)(c): force cannot be justified by reasonable extent alone
 when there is no resistance against entry to overcome. -/
@@ -14894,7 +15030,7 @@ example :
         resistanceAgainstEntry := False
         forceUsedToOvercomeResistance := True
         forceWithinReasonableNecessity := True } := by
-  decide
+  simp [Section4AMonitoringTermsCompliant]
 
 
 /-- Section 4A(8): service on both the station commander and respondent
@@ -14905,7 +15041,7 @@ example :
         servedOnRespondent := True
         servedInPrescribedManner := True
         annexureDisclosedToRespondent := False } := by
-  decide
+  simp [Section4ANoticeServiceCompliant]
 
 /-- Section 4A(8): service on both recipients is insufficient if the
 prescribed manner of service was not followed. -/
@@ -14915,7 +15051,7 @@ example :
         servedOnRespondent := True
         servedInPrescribedManner := False
         annexureDisclosedToRespondent := False } := by
-  decide
+  simp [Section4ANoticeServiceCompliant]
 
 /-- Section 4A(8): prescribed service cannot cure disclosure of the
 electronic-contact annexure to the respondent. -/
@@ -14925,7 +15061,7 @@ example :
         servedOnRespondent := True
         servedInPrescribedManner := True
         annexureDisclosedToRespondent := True } := by
-  decide
+  simp [Section4ANoticeServiceCompliant]
 
 
 /-- Section 8(6): if a warrant is handed to a SAPS member but no
@@ -14937,7 +15073,7 @@ example :
         criminalChargeApplicable := False
         rightToLayCriminalChargeExplained := False
         methodOfLayingChargeExplained := False } := by
-  decide
+  simp [Section8ComplainantInformationDuty]
 
 /-- Section 8(6): where a simultaneous criminal charge is applicable, the
 member must explain both the right and the method of laying the charge. -/
@@ -14947,7 +15083,7 @@ example :
         criminalChargeApplicable := True
         rightToLayCriminalChargeExplained := True
         methodOfLayingChargeExplained := True } := by
-  decide
+  simp [Section8ComplainantInformationDuty]
 
 /-- Section 8(6): where a charge is applicable, omission of the method
 explanation is non-compliant even if the right itself is explained. -/
@@ -14957,7 +15093,7 @@ example :
         criminalChargeApplicable := True
         rightToLayCriminalChargeExplained := True
         methodOfLayingChargeExplained := False } := by
-  decide
+  simp [Section8ComplainantInformationDuty]
 
 
 /-! ## Sections 2A and 2B — defined report-recipient regressions -/
@@ -14975,12 +15111,14 @@ def section2TestSAPSRecipientLink : ReportRecipientDefinitionLink :=
 /-- A registered social worker can be the defined recipient. -/
 example : ReportRecipientDefinitionLinked .socialWorker (some 201)
     section2TestSocialWorkerRecipientLink := by
-  decide
+  simp [ReportRecipientDefinitionLinked, ReportRecipientQualificationMatches,
+    IsDvaSocialWorker, section2TestSocialWorkerRecipientLink]
 
 /-- A qualified SAPS member can be the defined recipient. -/
 example : ReportRecipientDefinitionLinked .sapsMember (some 202)
     section2TestSAPSRecipientLink := by
-  decide
+  simp [ReportRecipientDefinitionLinked, ReportRecipientQualificationMatches,
+    IsDvaSAPSMember, section2TestSAPSRecipientLink]
 
 /-- A social-worker recipient must satisfy the DVA s 1 registration
 definition. -/
@@ -14988,31 +15126,36 @@ example : ¬ ReportRecipientDefinitionLinked .socialWorker (some 201)
     { qualificationIdentity := 201
       qualification := .socialWorker {
         registeredUnderSocialServiceProfessionsActSection17 := False } } := by
-  decide
+  simp [ReportRecipientDefinitionLinked, ReportRecipientQualificationMatches,
+    IsDvaSocialWorker]
 
 /-- A SAPS-member recipient must satisfy the defined SAPS membership route. -/
 example : ¬ ReportRecipientDefinitionLinked .sapsMember (some 202)
     { qualificationIdentity := 202
       qualification := .sapsMember {
         qualifiesAsMemberUnderSAPSActSection1 := False } } := by
-  decide
+  simp [ReportRecipientDefinitionLinked, ReportRecipientQualificationMatches,
+    IsDvaSAPSMember]
 
 /-- The social-worker and SAPS-member qualification constructors cannot be
 interchanged. -/
 example : ¬ ReportRecipientDefinitionLinked .socialWorker (some 201)
     section2TestSAPSRecipientLink := by
-  decide
+  simp [ReportRecipientDefinitionLinked, ReportRecipientQualificationMatches,
+    section2TestSAPSRecipientLink]
 
 /-- The qualification identity must match the identity on the report facts. -/
 example : ¬ ReportRecipientDefinitionLinked .socialWorker (some 203)
     section2TestSocialWorkerRecipientLink := by
-  decide
+  simp [ReportRecipientDefinitionLinked, ReportRecipientQualificationMatches,
+    section2TestSocialWorkerRecipientLink]
 
 /-- Missing recipient identity evidence cannot be silently treated as a
 qualified recipient. -/
 example : ¬ ReportRecipientDefinitionLinked .socialWorker none
     section2TestSocialWorkerRecipientLink := by
-  decide
+  simp [ReportRecipientDefinitionLinked, ReportRecipientQualificationMatches,
+    section2TestSocialWorkerRecipientLink]
 
 /-- The section 2A wrapper retains the base reporting duty and the recipient
 qualification link together. -/
@@ -15041,33 +15184,33 @@ example (link : Section2BRecipientDefinitionLink)
 example : Section2BInitialRecipientDefinitionLinked .socialWorker (some 211)
     (.socialWorker 211 {
       registeredUnderSocialServiceProfessionsActSection17 := True }) := by
-  decide
+  simp [Section2BInitialRecipientDefinitionLinked, IsDvaSocialWorker]
 
 /-- The initial social-worker route requires the DVA s 1 registration
 qualification and matching recipient identity. -/
 example : ¬ Section2BInitialRecipientDefinitionLinked .socialWorker (some 211)
     (.socialWorker 212 {
       registeredUnderSocialServiceProfessionsActSection17 := True }) := by
-  decide
+  simp [Section2BInitialRecipientDefinitionLinked]
 
 example : ¬ Section2BInitialRecipientDefinitionLinked .socialWorker (some 211)
     (.socialWorker 211 {
       registeredUnderSocialServiceProfessionsActSection17 := False }) := by
-  decide
+  simp [Section2BInitialRecipientDefinitionLinked, IsDvaSocialWorker]
 
 /-- The initial s 2B(1) institutional SAPS route is not misrepresented as
 an individual SAPS-member recipient. -/
 example : Section2BInitialRecipientDefinitionLinked .southAfricanPoliceService
     none .southAfricanPoliceService := by
-  decide
+  simp [Section2BInitialRecipientDefinitionLinked]
 
 example : ¬ Section2BInitialRecipientDefinitionLinked .southAfricanPoliceService
     (some 212) .southAfricanPoliceService := by
-  decide
+  simp [Section2BInitialRecipientDefinitionLinked]
 
 example : ¬ Section2BInitialRecipientDefinitionLinked .socialWorker (some 211)
     .southAfricanPoliceService := by
-  decide
+  simp [Section2BInitialRecipientDefinitionLinked]
 
 
 
@@ -15087,19 +15230,25 @@ def section8TestSAPSMemberLink : Section8SAPSMemberDefinitionLink :=
 with the same identity recorded on the handover facts. -/
 example : Section8SAPSMemberDefinitionLinkedCompliant
     section8TestSAPSMemberLink := by
-  decide
+  simp [Section8SAPSMemberDefinitionLinkedCompliant,
+    Section8ComplainantInformationDuty, IsDvaSAPSMember,
+    section8TestSAPSMemberLink]
 
 /-- An unqualified person cannot satisfy the section 8(6) member role. -/
 example : ¬ Section8SAPSMemberDefinitionLinkedCompliant
     { section8TestSAPSMemberLink with
       qualification := { qualifiesAsMemberUnderSAPSActSection1 := False } } := by
-  decide
+  simp [Section8SAPSMemberDefinitionLinkedCompliant,
+    Section8ComplainantInformationDuty, IsDvaSAPSMember,
+    section8TestSAPSMemberLink]
 
 /-- A different identity cannot be substituted for the member who received
 the warrant. -/
 example : ¬ Section8SAPSMemberDefinitionLinkedCompliant
     { section8TestSAPSMemberLink with qualificationIdentity := 82 } := by
-  decide
+  simp [Section8SAPSMemberDefinitionLinkedCompliant,
+    Section8ComplainantInformationDuty, IsDvaSAPSMember,
+    section8TestSAPSMemberLink]
 
 /-- Missing recipient identity evidence cannot pass the linked section 8(6)
 route. -/
@@ -15107,7 +15256,9 @@ example : ¬ Section8SAPSMemberDefinitionLinkedCompliant
     { section8TestSAPSMemberLink with
       facts := { section8TestSAPSMemberLink.facts with
         sapsMemberIdentity := none } } := by
-  decide
+  simp [Section8SAPSMemberDefinitionLinkedCompliant,
+    Section8ComplainantInformationDuty, IsDvaSAPSMember,
+    section8TestSAPSMemberLink]
 
 /-- If no warrant is handed to a SAPS member, this conditional link does
 not invent a member qualification or identity requirement. -/
@@ -15120,7 +15271,8 @@ example : Section8SAPSMemberDefinitionLinkedCompliant
         criminalChargeApplicable := False
         rightToLayCriminalChargeExplained := False
         methodOfLayingChargeExplained := False } } := by
-  decide
+  simp [Section8SAPSMemberDefinitionLinkedCompliant,
+    Section8ComplainantInformationDuty, IsDvaSAPSMember]
 
 
 end DomesticViolenceAct
@@ -15173,51 +15325,67 @@ Minister, the same issuer identity, Gazette publication and the recorded
 three-event schedule. Reasonableness remains an explicit assessment. -/
 example : Section5BMinisterialTariffDefinitionLinked
     section5BTestMinisterialTariffLink := by
-  decide
+  simp [Section5BMinisterialTariffDefinitionLinked,
+    IsDvaMinister, ministerResponsibleOn, ResponsibilityDate.code,
+    ministerialTransferEffectiveDate, section5BTestMinisterialTariffLink]
 
 /-- An unqualified office-holder cannot issue the section 5B(9) tariff notice. -/
 example : ¬ Section5BMinisterialTariffDefinitionLinked
     { section5BTestMinisterialTariffLink with
       qualification := {
         cabinetMemberResponsibleForAdministrationOfJustice := False } } := by
-  decide
+  simp [Section5BMinisterialTariffDefinitionLinked,
+    IsDvaMinister, ministerResponsibleOn, ResponsibilityDate.code,
+    ministerialTransferEffectiveDate, section5BTestMinisterialTariffLink]
 
 /-- A tariff notice cannot be attributed to a different Minister identity. -/
 example : ¬ Section5BMinisterialTariffDefinitionLinked
     { section5BTestMinisterialTariffLink with noticeIssuerIdentity := 502 } := by
-  decide
+  simp [Section5BMinisterialTariffDefinitionLinked,
+    IsDvaMinister, ministerResponsibleOn, ResponsibilityDate.code,
+    ministerialTransferEffectiveDate, section5BTestMinisterialTariffLink]
 
 /-- Section 9(3)(b)(i): the R.3283 R200 determination is linked to the
 qualified Minister and same issuer identity. -/
 example : Section9MinisterWeaponValueDefinitionLinked
     section9TestMinisterialWeaponValueLink := by
-  decide
+  simp [Section9MinisterWeaponValueDefinitionLinked,
+    IsDvaMinister, ministerResponsibleOn, ResponsibilityDate.code,
+    ministerialTransferEffectiveDate, section9TestMinisterialWeaponValueLink]
 
 /-- A non-Minister cannot supply the section 9(3)(b)(i) threshold. -/
 example : ¬ Section9MinisterWeaponValueDefinitionLinked
     { section9TestMinisterialWeaponValueLink with
       qualification := {
         cabinetMemberResponsibleForAdministrationOfJustice := False } } := by
-  decide
+  simp [Section9MinisterWeaponValueDefinitionLinked,
+    IsDvaMinister, ministerResponsibleOn, ResponsibilityDate.code,
+    ministerialTransferEffectiveDate, section9TestMinisterialWeaponValueLink]
 
 /-- A weapon-value determination cannot be substituted from a different
 Ministerial identity or an unpromulgated notice. -/
 example : ¬ Section9MinisterWeaponValueDefinitionLinked
     { section9TestMinisterialWeaponValueLink with
       determinationIssuerIdentity := 902 } := by
-  decide
+  simp [Section9MinisterWeaponValueDefinitionLinked,
+    IsDvaMinister, ministerResponsibleOn, ResponsibilityDate.code,
+    ministerialTransferEffectiveDate, section9TestMinisterialWeaponValueLink]
 
 example : ¬ Section9MinisterWeaponValueDefinitionLinked
     { section9TestMinisterialWeaponValueLink with
       determinationPublishedInGazette := False } := by
-  decide
+  simp [Section9MinisterWeaponValueDefinitionLinked,
+    IsDvaMinister, ministerResponsibleOn, ResponsibilityDate.code,
+    ministerialTransferEffectiveDate, section9TestMinisterialWeaponValueLink]
 
 /-- Section 19(1) is a power, not a duty to make every possible regulation.
 Where the power is exercised, the maker must be the defined Minister and
 match the effective-dated portfolio. -/
 example : Section19MinisterRegulationDefinitionLinked
     section19TestMinisterialRegulationLink := by
-  decide
+  simp [Section19MinisterRegulationDefinitionLinked,
+    IsDvaMinister, ministerResponsibleOn, ResponsibilityDate.code,
+    ministerialTransferEffectiveDate, section19TestMinisterialRegulationLink]
 
 /-- Section 19(1) rejects a regulation-making record attributed to an
 unqualified Minister. -/
@@ -15225,14 +15393,18 @@ example : ¬ Section19MinisterRegulationDefinitionLinked
     { section19TestMinisterialRegulationLink with
       qualification := {
         cabinetMemberResponsibleForAdministrationOfJustice := False } } := by
-  decide
+  simp [Section19MinisterRegulationDefinitionLinked,
+    IsDvaMinister, ministerResponsibleOn, ResponsibilityDate.code,
+    ministerialTransferEffectiveDate, section19TestMinisterialRegulationLink]
 
 /-- A section 19(1) regulation cannot be attributed to a different maker. -/
 example : ¬ Section19MinisterRegulationDefinitionLinked
     { section19TestMinisterialRegulationLink with
       facts := { section19TestMinisterialRegulationLink.facts with
         regulationMakerIdentity := some 1902 } } := by
-  decide
+  simp [Section19MinisterRegulationDefinitionLinked,
+    IsDvaMinister, ministerResponsibleOn, ResponsibilityDate.code,
+    ministerialTransferEffectiveDate, section19TestMinisterialRegulationLink]
 
 /-- When no regulation is made under section 19(1), the actor link imposes
 no fictitious exercise or identity requirement. -/
@@ -15246,7 +15418,7 @@ example : Section19MinisterRegulationDefinitionLinked
         regulationDate := ⟨2023,3,31⟩
         ministerialPortfolio := .justiceAndCorrectionalServices
         matter := .otherNecessaryOrExpedientMatter } } := by
-  decide
+  simp [Section19MinisterRegulationDefinitionLinked]
 
 /-- The post-transfer section 19 maker is attributed to the Justice and
 Constitutional Development portfolio from 19 June 2024. -/
@@ -15260,7 +15432,9 @@ example : Section19MinisterRegulationDefinitionLinked
         regulationDate := ⟨2026,4,10⟩
         ministerialPortfolio := .justiceAndConstitutionalDevelopment
         matter := .otherNecessaryOrExpedientMatter } } := by
-  decide
+  simp [Section19MinisterRegulationDefinitionLinked,
+    IsDvaMinister, ministerResponsibleOn, ResponsibilityDate.code,
+    ministerialTransferEffectiveDate]
 
 
 /-! ## Sections 9(3)(b)(i) and 19(1) — statutory Minister definition-use regressions -/
@@ -15280,7 +15454,9 @@ def section9TestMinisterWeaponValueLink :
 qualified statutory Minister holding the relevant portfolio on its date. -/
 example : Section9MinisterWeaponValueDefinitionLinked
     section9TestMinisterWeaponValueLink := by
-  decide
+  simp [Section9MinisterWeaponValueDefinitionLinked, IsDvaMinister,
+    ministerResponsibleOn, ResponsibilityDate.code,
+    ministerialTransferEffectiveDate, section9TestMinisterWeaponValueLink]
 
 /-- An unqualified cabinet member cannot satisfy the section 1 Minister
 definition for the section 9 determination. -/
@@ -15288,27 +15464,35 @@ example : ¬ Section9MinisterWeaponValueDefinitionLinked
     { section9TestMinisterWeaponValueLink with
       qualification := {
         cabinetMemberResponsibleForAdministrationOfJustice := False } } := by
-  decide
+  simp [Section9MinisterWeaponValueDefinitionLinked, IsDvaMinister,
+    ministerResponsibleOn, ResponsibilityDate.code,
+    ministerialTransferEffectiveDate, section9TestMinisterWeaponValueLink]
 
 /-- The determination issuer identity must match the qualified Minister. -/
 example : ¬ Section9MinisterWeaponValueDefinitionLinked
     { section9TestMinisterWeaponValueLink with
       determinationIssuerIdentity := 902 } := by
-  decide
+  simp [Section9MinisterWeaponValueDefinitionLinked, IsDvaMinister,
+    ministerResponsibleOn, ResponsibilityDate.code,
+    ministerialTransferEffectiveDate, section9TestMinisterWeaponValueLink]
 
 /-- The responsible portfolio is date-sensitive; the post-transfer portfolio
 cannot be attributed to the Minister on the 2023 determination date. -/
 example : ¬ Section9MinisterWeaponValueDefinitionLinked
     { section9TestMinisterWeaponValueLink with
       ministerialPortfolio := .justiceAndConstitutionalDevelopment } := by
-  decide
+  simp [Section9MinisterWeaponValueDefinitionLinked, IsDvaMinister,
+    ministerResponsibleOn, ResponsibilityDate.code,
+    ministerialTransferEffectiveDate, section9TestMinisterWeaponValueLink]
 
 /-- Gazette publication is a separate required condition for the
 section 9 weapon-value determination. -/
 example : ¬ Section9MinisterWeaponValueDefinitionLinked
     { section9TestMinisterWeaponValueLink with
       determinationPublishedInGazette := False } := by
-  decide
+  simp [Section9MinisterWeaponValueDefinitionLinked, IsDvaMinister,
+    ministerResponsibleOn, ResponsibilityDate.code,
+    ministerialTransferEffectiveDate, section9TestMinisterWeaponValueLink]
 
 def section19TestMinisterRegulationLink :
     Section19MinisterRegulationDefinitionLink :=
@@ -15326,7 +15510,9 @@ def section19TestMinisterRegulationLink :
 qualified Minister responsible on the date it is made. -/
 example : Section19MinisterRegulationDefinitionLinked
     section19TestMinisterRegulationLink := by
-  decide
+  simp [Section19MinisterRegulationDefinitionLinked, IsDvaMinister,
+    ministerResponsibleOn, ResponsibilityDate.code,
+    ministerialTransferEffectiveDate, section19TestMinisterRegulationLink]
 
 /-- An unqualified person cannot make regulations under section 19(1) as
 the statutory Minister. -/
@@ -15334,14 +15520,18 @@ example : ¬ Section19MinisterRegulationDefinitionLinked
     { section19TestMinisterRegulationLink with
       qualification := {
         cabinetMemberResponsibleForAdministrationOfJustice := False } } := by
-  decide
+  simp [Section19MinisterRegulationDefinitionLinked, IsDvaMinister,
+    ministerResponsibleOn, ResponsibilityDate.code,
+    ministerialTransferEffectiveDate, section19TestMinisterRegulationLink]
 
 /-- The regulation-maker identity must match the qualified Minister. -/
 example : ¬ Section19MinisterRegulationDefinitionLinked
     { section19TestMinisterRegulationLink with
       facts := { section19TestMinisterRegulationLink.facts with
         regulationMakerIdentity := some 1902 } } := by
-  decide
+  simp [Section19MinisterRegulationDefinitionLinked, IsDvaMinister,
+    ministerResponsibleOn, ResponsibilityDate.code,
+    ministerialTransferEffectiveDate, section19TestMinisterRegulationLink]
 
 /-- The ministerial portfolio must match the responsibility interval in
 force on the regulation date. -/
@@ -15349,7 +15539,9 @@ example : ¬ Section19MinisterRegulationDefinitionLinked
     { section19TestMinisterRegulationLink with
       facts := { section19TestMinisterRegulationLink.facts with
         ministerialPortfolio := .justiceAndCorrectionalServices } } := by
-  decide
+  simp [Section19MinisterRegulationDefinitionLinked, IsDvaMinister,
+    ministerResponsibleOn, ResponsibilityDate.code,
+    ministerialTransferEffectiveDate, section19TestMinisterRegulationLink]
 
 /-- The regulation-making power is discretionary: where no regulation is
 made under section 19(1), this actor link imposes no qualification,
@@ -15364,7 +15556,7 @@ example : Section19MinisterRegulationDefinitionLinked
         regulationDate := ⟨2026, 12, 23⟩
         ministerialPortfolio := .justiceAndCorrectionalServices
         matter := .legalAid } } := by
-  decide
+  simp [Section19MinisterRegulationDefinitionLinked]
 
 
 end DomesticViolenceAct
@@ -15389,19 +15581,22 @@ def section9TestSAPSSeizureLink : Section9SAPSMemberDefinitionLink :=
 the same identity recorded on the seizure-order facts. -/
 example : Section9SAPSMemberDefinitionLinkedCompliant
     section9TestSAPSSeizureLink := by
-  decide
+  simp [Section9SAPSMemberDefinitionLinkedCompliant,
+    Section9SeizureDuty, IsDvaSAPSMember, section9TestSAPSSeizureLink]
 
 /-- An unqualified person cannot satisfy the SAPS seizure actor route. -/
 example : ¬ Section9SAPSMemberDefinitionLinkedCompliant
     { section9TestSAPSSeizureLink with
       qualification := { qualifiesAsMemberUnderSAPSActSection1 := False } } := by
-  decide
+  simp [Section9SAPSMemberDefinitionLinkedCompliant,
+    Section9SeizureDuty, IsDvaSAPSMember, section9TestSAPSSeizureLink]
 
 /-- A different SAPS member cannot be substituted for the member named on
 the seizure-order facts. -/
 example : ¬ Section9SAPSMemberDefinitionLinkedCompliant
     { section9TestSAPSSeizureLink with qualificationIdentity := 902 } := by
-  decide
+  simp [Section9SAPSMemberDefinitionLinkedCompliant,
+    Section9SeizureDuty, IsDvaSAPSMember, section9TestSAPSSeizureLink]
 
 /-- Missing identity evidence cannot satisfy a section 9(1) seizure-order
 actor link. -/
@@ -15409,7 +15604,8 @@ example : ¬ Section9SAPSMemberDefinitionLinkedCompliant
     { section9TestSAPSSeizureLink with
       facts := { section9TestSAPSSeizureLink.facts with
         sapsMemberIdentity := none } } := by
-  decide
+  simp [Section9SAPSMemberDefinitionLinkedCompliant,
+    Section9SeizureDuty, IsDvaSAPSMember, section9TestSAPSSeizureLink]
 
 /-- Without a seizure order, the conditional link does not invent a SAPS
 member, qualification or identity requirement. -/
@@ -15423,7 +15619,8 @@ example : Section9SAPSMemberDefinitionLinkedCompliant
         possessionNotInBestInterestsDueToMentalStateOrViolenceOrIntoxicants := False
         courtOrdersSAPSSeizure := False
         sapsMemberIdentity := none } } := by
-  decide
+  simp [Section9SAPSMemberDefinitionLinkedCompliant,
+    Section9SeizureDuty, IsDvaSAPSMember]
 
 
 end DomesticViolenceAct
@@ -15471,32 +15668,47 @@ def section3ATestSAPSMemberLink : Section3ASAPSMemberDefinitionLink :=
 same member identity recorded on the entry facts. -/
 example : Section3ASAPSMemberDefinitionLinkedCompliant
     section3ATestSAPSMemberLink := by
-  decide
+  simp [Section3ASAPSMemberDefinitionLinkedCompliant,
+    Section3AMayEnter, Section3AEntryProcedureCompliant,
+    IsDvaSAPSMember, ReasonableSuspicionAssessment.Determined,
+    section3ATestSAPSMemberLink]
 
 /-- An unqualified person cannot exercise the section 3A entry power. -/
 example : ¬ Section3ASAPSMemberDefinitionLinkedCompliant
     { section3ATestSAPSMemberLink with
       qualification := { qualifiesAsMemberUnderSAPSActSection1 := False } } := by
-  decide
+  simp [Section3ASAPSMemberDefinitionLinkedCompliant,
+    Section3AMayEnter, Section3AEntryProcedureCompliant,
+    IsDvaSAPSMember, ReasonableSuspicionAssessment.Determined,
+    section3ATestSAPSMemberLink]
 
 /-- A different SAPS member cannot be substituted for the member who
 exercised the section 3A entry power. -/
 example : ¬ Section3ASAPSMemberDefinitionLinkedCompliant
     { section3ATestSAPSMemberLink with qualificationIdentity := 302 } := by
-  decide
+  simp [Section3ASAPSMemberDefinitionLinkedCompliant,
+    Section3AMayEnter, Section3AEntryProcedureCompliant,
+    IsDvaSAPSMember, ReasonableSuspicionAssessment.Determined,
+    section3ATestSAPSMemberLink]
 
 /-- Missing member identity cannot satisfy the section 3A actor link. -/
 example : ¬ Section3ASAPSMemberDefinitionLinkedCompliant
     { section3ATestSAPSMemberLink with
       facts := { section3ATestSAPSMemberLink.facts with
         sapsMemberIdentity := none } } := by
-  decide
+  simp [Section3ASAPSMemberDefinitionLinkedCompliant,
+    Section3AMayEnter, Section3AEntryProcedureCompliant,
+    IsDvaSAPSMember, ReasonableSuspicionAssessment.Determined,
+    section3ATestSAPSMemberLink]
 
 /-- The link cannot convert a non-SAPS actor into a section 3A member. -/
 example : ¬ Section3ASAPSMemberDefinitionLinkedCompliant
     { section3ATestSAPSMemberLink with
       facts := { section3ATestSAPSMemberLink.facts with sapsMember := False } } := by
-  decide
+  simp [Section3ASAPSMemberDefinitionLinkedCompliant,
+    Section3AMayEnter, Section3AEntryProcedureCompliant,
+    IsDvaSAPSMember, ReasonableSuspicionAssessment.Determined,
+    section3ATestSAPSMemberLink]
 
 
 /-- Section 2B's initial institutional recipient and prescribed-submission
@@ -15534,7 +15746,11 @@ def section2BTestDistinctRecipientStages : Section2BRecipientDefinitionLink :=
 
 example : Section2BRecipientDefinitionLinkedCompliant
     section2BTestDistinctRecipientStages := by
-  decide
+  simp [Section2BRecipientDefinitionLinkedCompliant, Section2BCompliant,
+    Section2BReportingEpistemicTrigger,
+    Section2BInitialRecipientDefinitionLinked,
+    ReportRecipientDefinitionLinked, ReportRecipientQualificationMatches,
+    IsDvaSAPSMember, section2BTestDistinctRecipientStages]
 
 end DomesticViolenceAct
 
@@ -15613,25 +15829,37 @@ def section8TestSAPSNoticeResponse : Section8BreachSAPSMemberDefinitionLink :=
 SAPS member and retains the member's risk assessment. -/
 example : Section8BreachSAPSMemberDefinitionLinkedCompliant
     section8TestSAPSArrestResponse := by
-  decide
+  simp [Section8BreachSAPSMemberDefinitionLinkedCompliant,
+    Section8BreachResponseCompliant, IsDvaSAPSMember,
+    Section8RelatedPersonEvidenceMatchesComplainant,
+    section8TestSAPSArrestResponse]
 
 /-- The insufficient-grounds notice branch under s 8(5) uses the same
 qualified, same-identity SAPS actor. -/
 example : Section8BreachSAPSMemberDefinitionLinkedCompliant
     section8TestSAPSNoticeResponse := by
-  decide
+  simp [Section8BreachSAPSMemberDefinitionLinkedCompliant,
+    Section8BreachResponseCompliant, IsDvaSAPSMember,
+    Section8RelatedPersonEvidenceMatchesComplainant,
+    section8TestSAPSNoticeResponse]
 
 /-- An unqualified actor cannot carry out the s 8(4)-(5) breach response. -/
 example : ¬ Section8BreachSAPSMemberDefinitionLinkedCompliant
     { section8TestSAPSArrestResponse with
       qualification := { qualifiesAsMemberUnderSAPSActSection1 := False } } := by
-  decide
+  simp [Section8BreachSAPSMemberDefinitionLinkedCompliant,
+    Section8BreachResponseCompliant, IsDvaSAPSMember,
+    Section8RelatedPersonEvidenceMatchesComplainant,
+    section8TestSAPSArrestResponse]
 
 /-- A different SAPS member cannot be substituted for the member recorded
 on the s 8 breach-response facts. -/
 example : ¬ Section8BreachSAPSMemberDefinitionLinkedCompliant
     { section8TestSAPSArrestResponse with qualificationIdentity := 806 } := by
-  decide
+  simp [Section8BreachSAPSMemberDefinitionLinkedCompliant,
+    Section8BreachResponseCompliant, IsDvaSAPSMember,
+    Section8RelatedPersonEvidenceMatchesComplainant,
+    section8TestSAPSArrestResponse]
 
 /-- Missing identity evidence cannot satisfy the triggered s 8(4)-(5)
 member-definition link. -/
@@ -15639,7 +15867,10 @@ example : ¬ Section8BreachSAPSMemberDefinitionLinkedCompliant
     { section8TestSAPSArrestResponse with
       facts := { section8TestSAPSArrestResponse.facts with
         sapsMemberIdentity := none } } := by
-  decide
+  simp [Section8BreachSAPSMemberDefinitionLinkedCompliant,
+    Section8BreachResponseCompliant, IsDvaSAPSMember,
+    Section8RelatedPersonEvidenceMatchesComplainant,
+    section8TestSAPSArrestResponse]
 
 /-- Without a presented breach affidavit, the conditional link does not
 invent a member, qualification or identity requirement. -/
@@ -15654,7 +15885,9 @@ example : Section8BreachSAPSMemberDefinitionLinkedCompliant
       facts := { section8TestSAPSArrestResponse.facts with
         warrantAndPrescribedBreachAffidavitPresented := False
         sapsMemberIdentity := none } } := by
-  decide
+  simp [Section8BreachSAPSMemberDefinitionLinkedCompliant,
+    Section8BreachResponseCompliant, IsDvaSAPSMember,
+    Section8RelatedPersonEvidenceMatchesComplainant]
 
 end DomesticViolenceAct
 
@@ -15685,20 +15918,26 @@ def section4ATestSAPSMonitoringLink : Section4ASAPSMemberDefinitionLink :=
 correct station command and the same member identity. -/
 example : Section4ASAPSMemberDefinitionLinkedCompliant
     section4ATestSAPSMonitoringLink := by
-  decide
+  simp [Section4ASAPSMemberDefinitionLinkedCompliant,
+    Section4AMonitoringTermsCompliant, IsDvaSAPSMember,
+    section4ATestSAPSMonitoringLink]
 
 /-- An unqualified person cannot be assigned as the section 4A monitoring
 member. -/
 example : ¬ Section4ASAPSMemberDefinitionLinkedCompliant
     { section4ATestSAPSMonitoringLink with
       qualification := { qualifiesAsMemberUnderSAPSActSection1 := False } } := by
-  decide
+  simp [Section4ASAPSMemberDefinitionLinkedCompliant,
+    Section4AMonitoringTermsCompliant, IsDvaSAPSMember,
+    section4ATestSAPSMonitoringLink]
 
 /-- The qualification must belong to the member identity on the notice
 monitoring terms. -/
 example : ¬ Section4ASAPSMemberDefinitionLinkedCompliant
     { section4ATestSAPSMonitoringLink with qualificationIdentity := 407 } := by
-  decide
+  simp [Section4ASAPSMemberDefinitionLinkedCompliant,
+    Section4AMonitoringTermsCompliant, IsDvaSAPSMember,
+    section4ATestSAPSMonitoringLink]
 
 /-- Missing member identity cannot satisfy the section 4A monitoring
 actor-definition link. -/
@@ -15706,7 +15945,9 @@ example : ¬ Section4ASAPSMemberDefinitionLinkedCompliant
     { section4ATestSAPSMonitoringLink with
       terms := { section4ATestSAPSMonitoringLink.terms with
         memberIdentity := none } } := by
-  decide
+  simp [Section4ASAPSMemberDefinitionLinkedCompliant,
+    Section4AMonitoringTermsCompliant, IsDvaSAPSMember,
+    section4ATestSAPSMonitoringLink]
 
 end DomesticViolenceAct
 
@@ -15768,7 +16009,9 @@ is informed immediately and proceedings are instituted absent contrary
 direction. -/
 example : Section18SAPSMemberMisconductDefinitionLinked
     section18TestSAPSMemberMisconductLink := by
-  decide
+  simp [Section18SAPSMemberMisconductDefinitionLinked,
+    Section18SAPSMemberMisconductCompliant, IsDvaSAPSMember,
+    section18TestSAPSMemberMisconductLink]
 
 /-- A specific Secretariat direction otherwise displaces the duty to
 institute disciplinary proceedings, but not the qualification link. -/
@@ -15777,26 +16020,33 @@ example : Section18SAPSMemberMisconductDefinitionLinked
       facts := { section18TestSAPSMemberMisconductLink.facts with
         secretariatDirectedOtherwiseInSpecificCase := True
         disciplinaryProceedingsInstituted := False } } := by
-  decide
+  simp [Section18SAPSMemberMisconductDefinitionLinked,
+    Section18SAPSMemberMisconductCompliant, IsDvaSAPSMember,
+    section18TestSAPSMemberMisconductLink]
 
 /-- An unqualified person cannot be the member subject to the s 18(4)
 member-misconduct route. -/
 example : ¬ Section18SAPSMemberMisconductDefinitionLinked
     { section18TestSAPSMemberMisconductLink with
       qualification := { qualifiesAsMemberUnderSAPSActSection1 := False } } := by
-  decide
+  simp [Section18SAPSMemberMisconductDefinitionLinked,
+    Section18SAPSMemberMisconductCompliant, IsDvaSAPSMember,
+    section18TestSAPSMemberMisconductLink]
 
 /-- The qualification must match the member identity on the misconduct
 record. -/
 example : ¬ Section18SAPSMemberMisconductDefinitionLinked
     { section18TestSAPSMemberMisconductLink with qualificationIdentity := 1805 } := by
-  decide
+  simp [Section18SAPSMemberMisconductDefinitionLinked,
+    Section18SAPSMemberMisconductCompliant, IsDvaSAPSMember,
+    section18TestSAPSMemberMisconductLink]
 
 /-- A reported established failure requires immediate Secretariat notice. -/
 example : ¬ Section18SAPSMemberMisconductCompliant
     { section18TestSAPSMemberMisconductLink.facts with
       secretariatInformedImmediately := False } := by
-  decide
+  simp [Section18SAPSMemberMisconductCompliant,
+    section18TestSAPSMemberMisconductLink]
 
 /-- An alleged failure requires disciplinary proceedings unless the
 Secretariat directs otherwise. -/
@@ -15804,7 +16054,8 @@ example : ¬ Section18SAPSMemberMisconductCompliant
     { section18TestSAPSMemberMisconductLink.facts with
       secretariatDirectedOtherwiseInSpecificCase := False
       disciplinaryProceedingsInstituted := False } := by
-  decide
+  simp [Section18SAPSMemberMisconductCompliant,
+    section18TestSAPSMemberMisconductLink]
 
 /-- Without an alleged member failure, no identity or qualification gate
 is invented by section 18(4). -/
@@ -15819,7 +16070,8 @@ example : Section18SAPSMemberMisconductDefinitionLinked
         secretariatInformedImmediately := False
         secretariatDirectedOtherwiseInSpecificCase := False
         disciplinaryProceedingsInstituted := False } } := by
-  decide
+  simp [Section18SAPSMemberMisconductDefinitionLinked,
+    Section18SAPSMemberMisconductCompliant]
 
 end DomesticViolenceAct
 
@@ -15831,7 +16083,8 @@ trigger immediate Secretariat notification under s 18(4)(a). -/
 example : ¬ Section18SAPSMemberMisconductCompliant
     { section18TestSAPSMemberMisconductLink.facts with
       memberAllegedlyFailedToComplyWithActOrNationalInstructions := False } := by
-  decide
+  simp [Section18SAPSMemberMisconductCompliant,
+    section18TestSAPSMemberMisconductLink]
 
 /-- A reported or alleged member failure cannot be detached from the
 identity/qualification record. -/
@@ -15839,7 +16092,9 @@ example : ¬ Section18SAPSMemberMisconductDefinitionLinked
     { section18TestSAPSMemberMisconductLink with
       facts := { section18TestSAPSMemberMisconductLink.facts with
         memberIdentity := none } } := by
-  decide
+  simp [Section18SAPSMemberMisconductDefinitionLinked,
+    Section18SAPSMemberMisconductCompliant, IsDvaSAPSMember,
+    section18TestSAPSMemberMisconductLink]
 
 end DomesticViolenceAct
 
@@ -15879,7 +16134,10 @@ def section4ATestExecutionContinuity : Section4AExecutionMemberContinuityLink :=
 /-- The executing member is the same qualified member assigned in the notice. -/
 example : Section4AExecutionMemberContinuityCompliant
     section4ATestExecutionContinuity := by
-  decide
+  simp [Section4AExecutionMemberContinuityCompliant,
+    Section4ASAPSMemberDefinitionLinkedCompliant,
+    Section4AMonitoringTermsCompliant, Section4AExecutionCompliant,
+    IsDvaSAPSMember, section4ATestExecutionContinuity]
 
 /-- Section 4A(10): the execution record is tied to the same issued
 notice and to the exact qualifying joint residence in that notice's
@@ -15924,7 +16182,16 @@ def section4ATestExecutionResidenceLink :
 the same place established as a qualifying shared residence. -/
 example : Section4AExecutionResidenceDefinitionLinkedCompliant
     section4ATestExecutionResidenceLink := by
-  decide
+  simp [Section4AExecutionResidenceDefinitionLinkedCompliant,
+    Section4AExecutionMemberContinuityCompliant,
+    Section4ANoticeResidenceDefinitionLinkedCompliant,
+    Section4ANoticeIssuanceGateway,
+    Section4ASAPSMemberDefinitionLinkedCompliant,
+    Section4AMonitoringTermsCompliant, Section4AExecutionCompliant,
+    IsDvaSAPSMember, IsDvaResidence,
+    ReasonableBeliefAssessment.CourtDetermined,
+    ReasonableSuspicionAssessment.CourtDetermined,
+    section4ATestExecutionResidenceLink, section4ATestExecutionContinuity]
 
 /-- Negative: execution cannot be attributed to another issued notice. -/
 example : ¬ Section4AExecutionResidenceDefinitionLinkedCompliant
@@ -15932,7 +16199,16 @@ example : ¬ Section4AExecutionResidenceDefinitionLinkedCompliant
       execution := { section4ATestExecutionResidenceLink.execution with
         execution := { section4ATestExecutionResidenceLink.execution.execution with
           noticeIdentity := some 901 } } } := by
-  decide
+  simp [Section4AExecutionResidenceDefinitionLinkedCompliant,
+    Section4AExecutionMemberContinuityCompliant,
+    Section4ANoticeResidenceDefinitionLinkedCompliant,
+    Section4ANoticeIssuanceGateway,
+    Section4ASAPSMemberDefinitionLinkedCompliant,
+    Section4AMonitoringTermsCompliant, Section4AExecutionCompliant,
+    IsDvaSAPSMember, IsDvaResidence,
+    ReasonableBeliefAssessment.CourtDetermined,
+    ReasonableSuspicionAssessment.CourtDetermined,
+    section4ATestExecutionResidenceLink, section4ATestExecutionContinuity]
 
 /-- Negative: execution cannot be attributed to a different residence. -/
 example : ¬ Section4AExecutionResidenceDefinitionLinkedCompliant
@@ -15940,21 +16216,36 @@ example : ¬ Section4AExecutionResidenceDefinitionLinkedCompliant
       execution := { section4ATestExecutionResidenceLink.execution with
         execution := { section4ATestExecutionResidenceLink.execution.execution with
           residenceIdentity := some 52 } } } := by
-  decide
+  simp [Section4AExecutionResidenceDefinitionLinkedCompliant,
+    Section4AExecutionMemberContinuityCompliant,
+    Section4ANoticeResidenceDefinitionLinkedCompliant,
+    Section4ANoticeIssuanceGateway,
+    Section4ASAPSMemberDefinitionLinkedCompliant,
+    Section4AMonitoringTermsCompliant, Section4AExecutionCompliant,
+    IsDvaSAPSMember, IsDvaResidence,
+    ReasonableBeliefAssessment.CourtDetermined,
+    ReasonableSuspicionAssessment.CourtDetermined,
+    section4ATestExecutionResidenceLink, section4ATestExecutionContinuity]
 
 /-- A different executing member cannot be substituted for the assigned member. -/
 example : ¬ Section4AExecutionMemberContinuityCompliant
     { section4ATestExecutionContinuity with
       execution := { section4ATestExecutionContinuity.execution with
         memberIdentity := some 411 } } := by
-  decide
+  simp [Section4AExecutionMemberContinuityCompliant,
+    Section4ASAPSMemberDefinitionLinkedCompliant,
+    Section4AMonitoringTermsCompliant, Section4AExecutionCompliant,
+    IsDvaSAPSMember, section4ATestExecutionContinuity]
 
 /-- Execution without an identity cannot satisfy the same-member link. -/
 example : ¬ Section4AExecutionMemberContinuityCompliant
     { section4ATestExecutionContinuity with
       execution := { section4ATestExecutionContinuity.execution with
         memberIdentity := none } } := by
-  decide
+  simp [Section4AExecutionMemberContinuityCompliant,
+    Section4ASAPSMemberDefinitionLinkedCompliant,
+    Section4AMonitoringTermsCompliant, Section4AExecutionCompliant,
+    IsDvaSAPSMember, section4ATestExecutionContinuity]
 
 /-- If the notice contains no visit/entry direction, this link does not
 invent a member-execution identity requirement. -/
@@ -15983,7 +16274,10 @@ example : Section4AExecutionMemberContinuityCompliant
         memberIdentity := none
         memberPreventedFromSeeingComplainant := False
         memberExecutesInPrescribedManner := False } } := by
-  decide
+  simp [Section4AExecutionMemberContinuityCompliant,
+    Section4ASAPSMemberDefinitionLinkedCompliant,
+    Section4AMonitoringTermsCompliant, Section4AExecutionCompliant,
+    IsDvaSAPSMember]
 
 end DomesticViolenceAct
 
@@ -16021,7 +16315,9 @@ def section4TestFunctionaryRepresentative :
 and match the identity recorded on the representative application. -/
 example : Section4RepresentativeFunctionaryDefinitionLinkedCompliant
     section4TestFunctionaryRepresentative := by
-  decide
+  simp [Section4RepresentativeFunctionaryDefinitionLinkedCompliant,
+    RepresentativeApplicationPermitted, IsFunctionary,
+    IsDvaSocialWorker, section4TestFunctionaryRepresentative]
 
 /-- An applicant cannot be treated as a functionary on an unsupported
 occupational qualification. -/
@@ -16038,14 +16334,18 @@ example : ¬ Section4RepresentativeFunctionaryDefinitionLinkedCompliant
         publicHealthOfficialCategoryDesignatedByDGHealthUnder18B := False
         otherPersonInGazettedMinisterialClassOrCategoryUnder2A1 := False
         otherPersonEmployedByGazettedMinisterialClassOrCategoryOfEntitiesUnder2A1 := False } } := by
-  decide
+  simp [Section4RepresentativeFunctionaryDefinitionLinkedCompliant,
+    RepresentativeApplicationPermitted, IsFunctionary,
+    section4TestFunctionaryRepresentative]
 
 /-- The qualification cannot be detached from the functionary applicant's
 identity. -/
 example : ¬ Section4RepresentativeFunctionaryDefinitionLinkedCompliant
     { section4TestFunctionaryRepresentative with
       qualificationIdentity := 404 } := by
-  decide
+  simp [Section4RepresentativeFunctionaryDefinitionLinkedCompliant,
+    RepresentativeApplicationPermitted, IsFunctionary,
+    section4TestFunctionaryRepresentative]
 
 /-- The alternative material-interest applicant route remains available
 without fabricating a functionary qualification or identity. -/
@@ -16078,7 +16378,8 @@ example : Section4RepresentativeFunctionaryDefinitionLinkedCompliant
         complainantIsChild := False
         childBestInterestsAssessment := none
         inabilityToConsentJudicialOpinion := none } } := by
-  decide
+  simp [Section4RepresentativeFunctionaryDefinitionLinkedCompliant,
+    RepresentativeApplicationPermitted, MaterialInterestAssessment.Determined]
 
 
 /-! ## A5: regulation 4(1) functionary qualification and identity link -/
@@ -16117,7 +16418,10 @@ example :
           otherPersonInGazettedMinisterialClassOrCategoryUnder2A1 := False
           otherPersonEmployedByGazettedMinisterialClassOrCategoryOfEntitiesUnder2A1 := False }
         qualificationIdentity := 41 } := by
-  decide
+  simp [Regulation4FunctionaryDefinitionLinkedCompliant,
+    Regulation4Compliant, Regulation4ReportingTrigger,
+    ReasonableGroundsAssessment.FunctionaryDetermined,
+    IsFunctionary, IsDvaMedicalPractitioner]
 
 /-- Regulation 4 rejects a reporter whose asserted functionary status has
 no qualifying section 1 route. -/
@@ -16151,7 +16455,10 @@ example :
           otherPersonInGazettedMinisterialClassOrCategoryUnder2A1 := False
           otherPersonEmployedByGazettedMinisterialClassOrCategoryOfEntitiesUnder2A1 := False }
         qualificationIdentity := 41 } := by
-  decide
+  simp [Regulation4FunctionaryDefinitionLinkedCompliant,
+    Regulation4Compliant, Regulation4ReportingTrigger,
+    ReasonableGroundsAssessment.FunctionaryDetermined,
+    IsFunctionary]
 
 /-- Regulation 4 rejects a qualification belonging to a different person
 from the functionary represented by the report. -/
@@ -16187,7 +16494,10 @@ example :
           otherPersonInGazettedMinisterialClassOrCategoryUnder2A1 := False
           otherPersonEmployedByGazettedMinisterialClassOrCategoryOfEntitiesUnder2A1 := False }
         qualificationIdentity := 41 } := by
-  decide
+  simp [Regulation4FunctionaryDefinitionLinkedCompliant,
+    Regulation4Compliant, Regulation4ReportingTrigger,
+    ReasonableGroundsAssessment.FunctionaryDetermined,
+    IsFunctionary]
 
 /-- If the regulation 4 assessment trigger is absent, the linked qualification
 is not activated and no functionary identity is fabricated. -/
@@ -16221,7 +16531,9 @@ example :
           otherPersonInGazettedMinisterialClassOrCategoryUnder2A1 := False
           otherPersonEmployedByGazettedMinisterialClassOrCategoryOfEntitiesUnder2A1 := False }
         qualificationIdentity := 0 } := by
-  decide
+  simp [Regulation4FunctionaryDefinitionLinkedCompliant,
+    Regulation4Compliant, Regulation4ReportingTrigger,
+    ReasonableGroundsAssessment.FunctionaryDetermined]
 
 end DomesticViolenceAct
 
@@ -16239,7 +16551,9 @@ example : ¬
         aggravating := {
           section18TestWeaponThreat.aggravating with
           weaponThreatEvidence := none } }).Qualifies := by
-  decide
+  simp [Section18ProtectedProsecution.Qualifies,
+    Section18AggravatingFacts.WeaponThreatDefinitionLinked,
+    section18TestWeaponThreat]
 
 /-- A typed weapon cannot be attached where the model denies that a weapon
 threat occurred; the two representations must remain coherent. -/
@@ -16248,12 +16562,15 @@ example : ¬
         aggravating := {
           section18TestWeaponThreat.aggravating with
           complainantThreatenedWithWeapon := False } }).Qualifies := by
-  decide
+  simp [Section18ProtectedProsecution.Qualifies,
+    Section18AggravatingFacts.WeaponThreatDefinitionLinked,
+    section18TestWeaponThreat]
 
 /-- The independent section 17(1)(a) offence class remains protected
 without importing the aggravating-feature/weapon-class requirements. -/
 example : section18TestS17Offence.Qualifies := by
-  decide
+  simp [Section18ProtectedProsecution.Qualifies,
+    section18TestS17Offence]
 
 
 end DomesticViolenceAct
@@ -16271,7 +16588,10 @@ example : ¬
             weaponClass := .airgun
             qualifiesUnderFirearmsControlActSection1 := False
             residualObjectLikelyToInflictGrievousBodilyHarmOrDangerousWoundIfUsedToCommitAssault := False } } }).Qualifies := by
-  decide
+  simp [Section18ProtectedProsecution.Qualifies,
+    Section18AggravatingFacts.WeaponThreatDefinitionLinked,
+    Section18AggravatingFacts.WeaponThreatEvidenceQualified,
+    IsDvaWeapon, section18TestWeaponThreat]
 
 /-- The residual-object route requires the likelihood condition in the
 DVA definition, not an FCA classification. -/
@@ -16283,7 +16603,10 @@ example : ¬
             weaponClass := .otherObjectLikelyToCauseGrievousBodilyHarmOrDangerousWound
             qualifiesUnderFirearmsControlActSection1 := False
             residualObjectLikelyToInflictGrievousBodilyHarmOrDangerousWoundIfUsedToCommitAssault := False } } }).Qualifies := by
-  decide
+  simp [Section18ProtectedProsecution.Qualifies,
+    Section18AggravatingFacts.WeaponThreatDefinitionLinked,
+    Section18AggravatingFacts.WeaponThreatEvidenceQualified,
+    IsDvaWeapon, section18TestWeaponThreat]
 
 /-- A residual object qualifies when the statutory likelihood condition
 is established, even though it is not within the FCA category limb. -/
@@ -16293,7 +16616,8 @@ example : Section18AggravatingFacts.WeaponThreatEvidenceQualified
         weaponClass := .otherObjectLikelyToCauseGrievousBodilyHarmOrDangerousWound
         qualifiesUnderFirearmsControlActSection1 := False
         residualObjectLikelyToInflictGrievousBodilyHarmOrDangerousWoundIfUsedToCommitAssault := True } } := by
-  decide
+  simp [Section18AggravatingFacts.WeaponThreatEvidenceQualified,
+    IsDvaWeapon]
 
 
 /-! ## Section 1 communication definitions ↔ section 7(1)(gA) -/
@@ -16309,7 +16633,9 @@ example : Section7CommunicationDefinitionLinkedCompliant {
       disclosedByMeansOfDvaElectronicCommunicationsService := True }
     specifiedCommunicationIdentity := 7101
     specifiedInProtectionOrder := True } := by
-  decide
+  simp [Section7CommunicationDefinitionLinkedCompliant,
+    Section7ProhibitionPermitted, Section7CommunicationEvidence.identity,
+    Section7CommunicationEvidence.Qualifies, IsDvaElectronicCommunication]
 
 /-- The alternative "making available any communication" limb consumes
 the separate non-electronic communication definition. -/
@@ -16323,7 +16649,9 @@ example : Section7CommunicationDefinitionLinkedCompliant {
       isElectronicCommunication := False }
     specifiedCommunicationIdentity := 7102
     specifiedInProtectionOrder := True } := by
-  decide
+  simp [Section7CommunicationDefinitionLinkedCompliant,
+    Section7ProhibitionPermitted, Section7CommunicationEvidence.identity,
+    Section7CommunicationEvidence.Qualifies, IsDvaCommunication]
 
 /-- A communication not specified in the protection order cannot be
 attached to the section 7(1)(gA) prohibition. -/
@@ -16336,7 +16664,9 @@ example : ¬ Section7CommunicationDefinitionLinkedCompliant {
       disclosedByMeansOfDvaElectronicCommunicationsService := True }
     specifiedCommunicationIdentity := 7103
     specifiedInProtectionOrder := False } := by
-  decide
+  simp [Section7CommunicationDefinitionLinkedCompliant,
+    Section7ProhibitionPermitted, Section7CommunicationEvidence.identity,
+    Section7CommunicationEvidence.Qualifies, IsDvaElectronicCommunication]
 
 /-- The order's specified communication and the evidence must refer to
 the same item. -/
@@ -16350,7 +16680,9 @@ example : ¬ Section7CommunicationDefinitionLinkedCompliant {
       isElectronicCommunication := False }
     specifiedCommunicationIdentity := 7105
     specifiedInProtectionOrder := True } := by
-  decide
+  simp [Section7CommunicationDefinitionLinkedCompliant,
+    Section7ProhibitionPermitted, Section7CommunicationEvidence.identity,
+    Section7CommunicationEvidence.Qualifies, IsDvaCommunication]
 
 /-- The general "communication" route cannot be used for an item that
 is itself an electronic communication. -/
@@ -16364,7 +16696,9 @@ example : ¬ Section7CommunicationDefinitionLinkedCompliant {
       isElectronicCommunication := True }
     specifiedCommunicationIdentity := 7106
     specifiedInProtectionOrder := True } := by
-  decide
+  simp [Section7CommunicationDefinitionLinkedCompliant,
+    Section7ProhibitionPermitted, Section7CommunicationEvidence.identity,
+    Section7CommunicationEvidence.Qualifies, IsDvaCommunication]
 
 /-- The definition link is active only for the communication prohibition,
 not for an unrelated section 7 prohibition. -/
@@ -16377,7 +16711,9 @@ example : ¬ Section7CommunicationDefinitionLinkedCompliant {
       disclosedByMeansOfDvaElectronicCommunicationsService := True }
     specifiedCommunicationIdentity := 7107
     specifiedInProtectionOrder := True } := by
-  decide
+  simp [Section7CommunicationDefinitionLinkedCompliant,
+    Section7ProhibitionPermitted, Section7CommunicationEvidence.identity,
+    Section7CommunicationEvidence.Qualifies, IsDvaElectronicCommunication]
 
 
 
@@ -16527,13 +16863,13 @@ example :
       { ageInYears := 19
         responsibleForDailyNeeds := False
         substantialContactWithProtectedPerson := True } := by
-  decide
+  simp [IsDvaCareGiver, IsCareGiver]
 
 /-- A person aged exactly eighteen cannot qualify as a DVA care giver. -/
 example (c : CareGiverQualification)
     (hAge : c.ageInYears = 18) :
     ¬ IsDvaCareGiver c := by
-  decide
+  simp [IsDvaCareGiver, IsCareGiver, hAge]
 
 /-- An asserted care-giver functionary route must carry the typed
 statutory care-giver qualification. -/
@@ -16583,7 +16919,7 @@ example :
         publicHealthOfficialCategoryDesignatedByDGHealthUnder18B := False
         otherPersonInGazettedMinisterialClassOrCategoryUnder2A1 := False
         otherPersonEmployedByGazettedMinisterialClassOrCategoryOfEntitiesUnder2A1 := False } := by
-  decide
+  simp [IsFunctionary]
 
 /-- A bare social-worker route flag cannot qualify without typed
 Social Service Professions Act registration evidence. -/
@@ -16599,7 +16935,7 @@ example :
         publicHealthOfficialCategoryDesignatedByDGHealthUnder18B := False
         otherPersonInGazettedMinisterialClassOrCategoryUnder2A1 := False
         otherPersonEmployedByGazettedMinisterialClassOrCategoryOfEntitiesUnder2A1 := False } := by
-  decide
+  simp [IsFunctionary]
 
 /-- A bare educator route flag cannot qualify without typed institution
 and educational-activity evidence. -/
@@ -16615,7 +16951,7 @@ example :
         publicHealthOfficialCategoryDesignatedByDGHealthUnder18B := False
         otherPersonInGazettedMinisterialClassOrCategoryUnder2A1 := False
         otherPersonEmployedByGazettedMinisterialClassOrCategoryOfEntitiesUnder2A1 := False } := by
-  decide
+  simp [IsFunctionary]
 
 /-- A bare care-giver route flag cannot qualify without typed age and
 care/contact evidence. -/
@@ -16631,7 +16967,7 @@ example :
         publicHealthOfficialCategoryDesignatedByDGHealthUnder18B := False
         otherPersonInGazettedMinisterialClassOrCategoryUnder2A1 := False
         otherPersonEmployedByGazettedMinisterialClassOrCategoryOfEntitiesUnder2A1 := False } := by
-  decide
+  simp [IsFunctionary]
 
 /-! ## Section 1 emergency monetary relief consumed by section 7(4) -/
 
@@ -16644,7 +16980,9 @@ example : Section7EmergencyReliefDefinitionLinkedCompliant
         { lossKind := .medicalOpticalDentalOrRelatedExpenses
           lossSufferedBeforeOrAtProtectionOrderIssue := True
           lossResultedFromDomesticViolence := True }) } := by
-  decide
+  simp [Section7EmergencyReliefDefinitionLinkedCompliant,
+    Section7EmergencyReliefPermitted, QualifiesAsEmergencyMonetaryRelief,
+    QualifiesAsEmergencyCompensation]
 
 example : Section7EmergencyReliefDefinitionLinkedCompliant
     { facts :=
@@ -16656,7 +16994,9 @@ example : Section7EmergencyReliefDefinitionLinkedCompliant
           beneficiaryInComplainantCare := True
           respondentHasDutyOfCare := True
           maintenanceProceedingsUnderMaintenanceActPendingFinalisation := True }) } := by
-  decide
+  simp [Section7EmergencyReliefDefinitionLinkedCompliant,
+    Section7EmergencyReliefPermitted, QualifiesAsEmergencyMonetaryRelief,
+    QualifiesAsEmergencyMaintenance]
 
 example : ¬ Section7EmergencyReliefDefinitionLinkedCompliant
     { facts :=
@@ -16667,7 +17007,9 @@ example : ¬ Section7EmergencyReliefDefinitionLinkedCompliant
         { lossKind := .lossOfEarnings
           lossSufferedBeforeOrAtProtectionOrderIssue := True
           lossResultedFromDomesticViolence := False }) } := by
-  decide
+  simp [Section7EmergencyReliefDefinitionLinkedCompliant,
+    Section7EmergencyReliefPermitted, QualifiesAsEmergencyMonetaryRelief,
+    QualifiesAsEmergencyCompensation]
 
 example : ¬ Section7EmergencyReliefDefinitionLinkedCompliant
     { facts :=
@@ -16679,7 +17021,9 @@ example : ¬ Section7EmergencyReliefDefinitionLinkedCompliant
           beneficiaryInComplainantCare := True
           respondentHasDutyOfCare := False
           maintenanceProceedingsUnderMaintenanceActPendingFinalisation := True }) } := by
-  decide
+  simp [Section7EmergencyReliefDefinitionLinkedCompliant,
+    Section7EmergencyReliefPermitted, QualifiesAsEmergencyMonetaryRelief,
+    QualifiesAsEmergencyMaintenance]
 
 example : ¬ Section7EmergencyReliefDefinitionLinkedCompliant
     { facts :=
@@ -16687,7 +17031,8 @@ example : ¬ Section7EmergencyReliefDefinitionLinkedCompliant
           financialNeedsAndResourcesOfBothConsidered := True
           hasEffectAsCivilJudgmentOfMagistratesCourt := True }
       reliefKind := none } := by
-  decide
+  simp [Section7EmergencyReliefDefinitionLinkedCompliant,
+    Section7EmergencyReliefPermitted]
 
 example : Section7EmergencyReliefDefinitionLinkedCompliant
     { facts :=
@@ -16695,7 +17040,8 @@ example : Section7EmergencyReliefDefinitionLinkedCompliant
           financialNeedsAndResourcesOfBothConsidered := False
           hasEffectAsCivilJudgmentOfMagistratesCourt := False }
       reliefKind := none } := by
-  decide
+  simp [Section7EmergencyReliefDefinitionLinkedCompliant,
+    Section7EmergencyReliefPermitted]
 
 
 /-! ## Section 1 child definition consumed by section 7(5)(c) -/
@@ -16712,7 +17058,8 @@ example : Section7AddressProtectionDefinitionLinkedCompliant
       childAgeInYears := some 17
       childSubjectIdentity := 71
       protectedAddressSubjectIdentity := 71 } := by
-  decide
+  simp [Section7AddressProtectionDefinitionLinkedCompliant,
+    Section7AddressProtectionCompliant, IsChild]
 
 example : ¬ Section7AddressProtectionDefinitionLinkedCompliant
     { facts :=
@@ -16726,7 +17073,8 @@ example : ¬ Section7AddressProtectionDefinitionLinkedCompliant
       childAgeInYears := some 18
       childSubjectIdentity := 72
       protectedAddressSubjectIdentity := 72 } := by
-  decide
+  simp [Section7AddressProtectionDefinitionLinkedCompliant,
+    Section7AddressProtectionCompliant, IsChild]
 
 example : ¬ Section7AddressProtectionDefinitionLinkedCompliant
     { facts :=
@@ -16740,7 +17088,8 @@ example : ¬ Section7AddressProtectionDefinitionLinkedCompliant
       childAgeInYears := some 17
       childSubjectIdentity := 73
       protectedAddressSubjectIdentity := 74 } := by
-  decide
+  simp [Section7AddressProtectionDefinitionLinkedCompliant,
+    Section7AddressProtectionCompliant, IsChild]
 
 example : ¬ Section7AddressProtectionDefinitionLinkedCompliant
     { facts :=
@@ -16754,7 +17103,8 @@ example : ¬ Section7AddressProtectionDefinitionLinkedCompliant
       childAgeInYears := none
       childSubjectIdentity := 75
       protectedAddressSubjectIdentity := 75 } := by
-  decide
+  simp [Section7AddressProtectionDefinitionLinkedCompliant,
+    Section7AddressProtectionCompliant]
 
 example : Section7AddressProtectionDefinitionLinkedCompliant
     { facts :=
@@ -16768,7 +17118,8 @@ example : Section7AddressProtectionDefinitionLinkedCompliant
       childAgeInYears := none
       childSubjectIdentity := 76
       protectedAddressSubjectIdentity := 76 } := by
-  decide
+  simp [Section7AddressProtectionDefinitionLinkedCompliant,
+    Section7AddressProtectionCompliant]
 
 
 
@@ -16796,7 +17147,10 @@ example : Section7RelatedPersonAddressProtectionDefinitionLinkedCompliant
           familyMemberOfComplainant := True
           memberOfComplainantHousehold := False
           closeRelationshipAssessment := none } } := by
-  decide
+  simp [Section7RelatedPersonAddressProtectionDefinitionLinkedCompliant,
+    Section7AddressProtectionDefinitionLinkedCompliant,
+    Section7AddressProtectionCompliant, IsChild,
+    IsRelatedPersonByStatutoryDefinition]
 
 example : Section7RelatedPersonAddressProtectionDefinitionLinkedCompliant
     { addressProtection :=
@@ -16820,7 +17174,10 @@ example : Section7RelatedPersonAddressProtectionDefinitionLinkedCompliant
           familyMemberOfComplainant := False
           memberOfComplainantHousehold := True
           closeRelationshipAssessment := none } } := by
-  decide
+  simp [Section7RelatedPersonAddressProtectionDefinitionLinkedCompliant,
+    Section7AddressProtectionDefinitionLinkedCompliant,
+    Section7AddressProtectionCompliant,
+    IsRelatedPersonByStatutoryDefinition]
 
 example : Section7RelatedPersonAddressProtectionDefinitionLinkedCompliant
     { addressProtection :=
@@ -16856,7 +17213,11 @@ example : Section7RelatedPersonAddressProtectionDefinitionLinkedCompliant
               contactFrequencyCriterionConsidered := True
               intimacyCriterionConsidered := True
               courtDeterminesRelationshipClose := True } } } := by
-  decide
+  simp [Section7RelatedPersonAddressProtectionDefinitionLinkedCompliant,
+    Section7AddressProtectionDefinitionLinkedCompliant,
+    Section7AddressProtectionCompliant,
+    IsRelatedPersonByStatutoryDefinition,
+    CloseRelationshipJudicialAssessment.Valid]
 
 example : ¬ Section7RelatedPersonAddressProtectionDefinitionLinkedCompliant
     { addressProtection :=
@@ -16875,7 +17236,9 @@ example : ¬ Section7RelatedPersonAddressProtectionDefinitionLinkedCompliant
       addressSubjectIdentity := 50
       addressSubjectIsRelatedPerson := True
       relatedPersonEvidence := none } := by
-  decide
+  simp [Section7RelatedPersonAddressProtectionDefinitionLinkedCompliant,
+    Section7AddressProtectionDefinitionLinkedCompliant,
+    Section7AddressProtectionCompliant]
 
 example : ¬ Section7RelatedPersonAddressProtectionDefinitionLinkedCompliant
     { addressProtection :=
@@ -16899,7 +17262,10 @@ example : ¬ Section7RelatedPersonAddressProtectionDefinitionLinkedCompliant
           familyMemberOfComplainant := True
           memberOfComplainantHousehold := False
           closeRelationshipAssessment := none } } := by
-  decide
+  simp [Section7RelatedPersonAddressProtectionDefinitionLinkedCompliant,
+    Section7AddressProtectionDefinitionLinkedCompliant,
+    Section7AddressProtectionCompliant,
+    IsRelatedPersonByStatutoryDefinition]
 
 example : ¬ Section7RelatedPersonAddressProtectionDefinitionLinkedCompliant
     { addressProtection :=
@@ -16923,7 +17289,10 @@ example : ¬ Section7RelatedPersonAddressProtectionDefinitionLinkedCompliant
           familyMemberOfComplainant := True
           memberOfComplainantHousehold := False
           closeRelationshipAssessment := none } } := by
-  decide
+  simp [Section7RelatedPersonAddressProtectionDefinitionLinkedCompliant,
+    Section7AddressProtectionDefinitionLinkedCompliant,
+    Section7AddressProtectionCompliant,
+    IsRelatedPersonByStatutoryDefinition]
 
 example : Section7RelatedPersonAddressProtectionDefinitionLinkedCompliant
     { addressProtection :=
@@ -16942,7 +17311,9 @@ example : Section7RelatedPersonAddressProtectionDefinitionLinkedCompliant
       addressSubjectIdentity := 10
       addressSubjectIsRelatedPerson := False
       relatedPersonEvidence := none } := by
-  decide
+  simp [Section7RelatedPersonAddressProtectionDefinitionLinkedCompliant,
+    Section7AddressProtectionDefinitionLinkedCompliant,
+    Section7AddressProtectionCompliant]
 
 example : ¬ Section7RelatedPersonAddressProtectionDefinitionLinkedCompliant
     { addressProtection :=
@@ -16961,7 +17332,9 @@ example : ¬ Section7RelatedPersonAddressProtectionDefinitionLinkedCompliant
       addressSubjectIdentity := 80
       addressSubjectIsRelatedPerson := False
       relatedPersonEvidence := none } := by
-  decide
+  simp [Section7RelatedPersonAddressProtectionDefinitionLinkedCompliant,
+    Section7AddressProtectionDefinitionLinkedCompliant,
+    Section7AddressProtectionCompliant]
 
 
 /-! ## Section 1 related-person definition consumed by section 9(1) seizure grounds -/
@@ -16984,7 +17357,9 @@ example : Section9RelatedPersonSeizureDefinitionLinkedCompliant
           closeRelationshipAssessment := none }
       relatedPersonBestInterestsGroundAsserted := False
       relatedPersonBestInterestsEvidence := none } := by
-  decide
+  simp [Section9RelatedPersonSeizureDefinitionLinkedCompliant,
+    Section9SeizureDuty, Section9RelatedPersonEvidenceMatchesComplainant,
+    IsRelatedPersonByStatutoryDefinition]
 
 example : Section9RelatedPersonSeizureDefinitionLinkedCompliant
     { facts :=
@@ -17004,7 +17379,9 @@ example : Section9RelatedPersonSeizureDefinitionLinkedCompliant
           familyMemberOfComplainant := False
           memberOfComplainantHousehold := True
           closeRelationshipAssessment := none } } := by
-  decide
+  simp [Section9RelatedPersonSeizureDefinitionLinkedCompliant,
+    Section9SeizureDuty, Section9RelatedPersonEvidenceMatchesComplainant,
+    IsRelatedPersonByStatutoryDefinition]
 
 example : Section9RelatedPersonSeizureDefinitionLinkedCompliant
     { facts :=
@@ -17036,7 +17413,10 @@ example : Section9RelatedPersonSeizureDefinitionLinkedCompliant
               courtDeterminesRelationshipClose := True } }
       relatedPersonBestInterestsGroundAsserted := False
       relatedPersonBestInterestsEvidence := none } := by
-  decide
+  simp [Section9RelatedPersonSeizureDefinitionLinkedCompliant,
+    Section9SeizureDuty, Section9RelatedPersonEvidenceMatchesComplainant,
+    IsRelatedPersonByStatutoryDefinition,
+    CloseRelationshipJudicialAssessment.Valid]
 
 example : ¬ Section9RelatedPersonSeizureDefinitionLinkedCompliant
     { facts :=
@@ -17051,7 +17431,8 @@ example : ¬ Section9RelatedPersonSeizureDefinitionLinkedCompliant
       relatedPersonThreatEvidence := none
       relatedPersonBestInterestsGroundAsserted := False
       relatedPersonBestInterestsEvidence := none } := by
-  decide
+  simp [Section9RelatedPersonSeizureDefinitionLinkedCompliant,
+    Section9SeizureDuty]
 
 example : ¬ Section9RelatedPersonSeizureDefinitionLinkedCompliant
     { facts :=
@@ -17071,7 +17452,9 @@ example : ¬ Section9RelatedPersonSeizureDefinitionLinkedCompliant
           closeRelationshipAssessment := none }
       relatedPersonBestInterestsGroundAsserted := False
       relatedPersonBestInterestsEvidence := none } := by
-  decide
+  simp [Section9RelatedPersonSeizureDefinitionLinkedCompliant,
+    Section9SeizureDuty, Section9RelatedPersonEvidenceMatchesComplainant,
+    IsRelatedPersonByStatutoryDefinition]
 
 example : ¬ Section9RelatedPersonSeizureDefinitionLinkedCompliant
     { facts :=
@@ -17091,7 +17474,9 @@ example : ¬ Section9RelatedPersonSeizureDefinitionLinkedCompliant
           closeRelationshipAssessment := none }
       relatedPersonBestInterestsGroundAsserted := False
       relatedPersonBestInterestsEvidence := none } := by
-  decide
+  simp [Section9RelatedPersonSeizureDefinitionLinkedCompliant,
+    Section9SeizureDuty, Section9RelatedPersonEvidenceMatchesComplainant,
+    IsRelatedPersonByStatutoryDefinition]
 
 example : Section9RelatedPersonSeizureDefinitionLinkedCompliant
     { facts :=
@@ -17106,7 +17491,8 @@ example : Section9RelatedPersonSeizureDefinitionLinkedCompliant
       relatedPersonThreatEvidence := none
       relatedPersonBestInterestsGroundAsserted := False
       relatedPersonBestInterestsEvidence := none } := by
-  decide
+  simp [Section9RelatedPersonSeizureDefinitionLinkedCompliant,
+    Section9SeizureDuty, Section9RelatedPersonEvidenceMatchesComplainant]
 
 
 /-! ## Section 1 related-person definition consumed by section 8(5)(a), (d) -/
@@ -17120,7 +17506,10 @@ example : Section8BreachSAPSMemberDefinitionLinkedCompliant
           familyMemberOfComplainant := True
           memberOfComplainantHousehold := False
           closeRelationshipAssessment := none } } := by
-  decide
+  simp [Section8BreachSAPSMemberDefinitionLinkedCompliant,
+    Section8BreachResponseCompliant, IsDvaSAPSMember,
+    Section8RelatedPersonEvidenceMatchesComplainant,
+    IsRelatedPersonByStatutoryDefinition, section8TestSAPSArrestResponse]
 
 example : Section8BreachSAPSMemberDefinitionLinkedCompliant
     { section8TestSAPSNoticeResponse with
@@ -17131,13 +17520,18 @@ example : Section8BreachSAPSMemberDefinitionLinkedCompliant
           familyMemberOfComplainant := False
           memberOfComplainantHousehold := True
           closeRelationshipAssessment := none } } := by
-  decide
+  simp [Section8BreachSAPSMemberDefinitionLinkedCompliant,
+    Section8BreachResponseCompliant, IsDvaSAPSMember,
+    Section8RelatedPersonEvidenceMatchesComplainant,
+    IsRelatedPersonByStatutoryDefinition, section8TestSAPSNoticeResponse]
 
 example : ¬ Section8BreachSAPSMemberDefinitionLinkedCompliant
     { section8TestSAPSArrestResponse with
       relatedPersonRiskConsidered := True
       relatedPersonRiskEvidence := none } := by
-  decide
+  simp [Section8BreachSAPSMemberDefinitionLinkedCompliant,
+    Section8BreachResponseCompliant, IsDvaSAPSMember,
+    section8TestSAPSArrestResponse]
 
 example : ¬ Section8BreachSAPSMemberDefinitionLinkedCompliant
     { section8TestSAPSArrestResponse with
@@ -17148,7 +17542,10 @@ example : ¬ Section8BreachSAPSMemberDefinitionLinkedCompliant
           familyMemberOfComplainant := True
           memberOfComplainantHousehold := False
           closeRelationshipAssessment := none } } := by
-  decide
+  simp [Section8BreachSAPSMemberDefinitionLinkedCompliant,
+    Section8BreachResponseCompliant, IsDvaSAPSMember,
+    Section8RelatedPersonEvidenceMatchesComplainant,
+    IsRelatedPersonByStatutoryDefinition, section8TestSAPSArrestResponse]
 
 example : ¬ Section8BreachSAPSMemberDefinitionLinkedCompliant
     { section8TestSAPSNoticeResponse with
@@ -17159,11 +17556,17 @@ example : ¬ Section8BreachSAPSMemberDefinitionLinkedCompliant
           familyMemberOfComplainant := False
           memberOfComplainantHousehold := False
           closeRelationshipAssessment := none } } := by
-  decide
+  simp [Section8BreachSAPSMemberDefinitionLinkedCompliant,
+    Section8BreachResponseCompliant, IsDvaSAPSMember,
+    Section8RelatedPersonEvidenceMatchesComplainant,
+    IsRelatedPersonByStatutoryDefinition, section8TestSAPSNoticeResponse]
 
 example : Section8BreachSAPSMemberDefinitionLinkedCompliant
     section8TestSAPSArrestResponse := by
-  decide
+  simp [Section8BreachSAPSMemberDefinitionLinkedCompliant,
+    Section8BreachResponseCompliant, IsDvaSAPSMember,
+    Section8RelatedPersonEvidenceMatchesComplainant,
+    section8TestSAPSArrestResponse]
 
 
 /-! ## Section 1 related-person definition in harassment and related-person abuse -/
@@ -17182,7 +17585,8 @@ example : HarassmentQualifies
       followingOrLoiteringInspiresBeliefOfHarmOrPropertyDamage := True
       propertyInterferenceIsUnreasonable := False
       disclosureEffect := none } := by
-  decide
+  simp [HarassmentQualifies, HarassmentTargetDefinitionLinked,
+    IsRelatedPersonByStatutoryDefinition]
 
 example : HarassmentQualifies
     { mechanism := .loiteringNearRelevantPlace
@@ -17198,7 +17602,8 @@ example : HarassmentQualifies
       followingOrLoiteringInspiresBeliefOfHarmOrPropertyDamage := True
       propertyInterferenceIsUnreasonable := False
       disclosureEffect := none } := by
-  decide
+  simp [HarassmentQualifies, HarassmentTargetDefinitionLinked,
+    IsRelatedPersonByStatutoryDefinition]
 
 example : ¬ HarassmentQualifies
     { mechanism := .followingWatchingStalkingPursuingAccosting
@@ -17209,7 +17614,7 @@ example : ¬ HarassmentQualifies
       followingOrLoiteringInspiresBeliefOfHarmOrPropertyDamage := True
       propertyInterferenceIsUnreasonable := False
       disclosureEffect := none } := by
-  decide
+  simp [HarassmentQualifies, HarassmentTargetDefinitionLinked]
 
 example : ¬ HarassmentQualifies
     { mechanism := .followingWatchingStalkingPursuingAccosting
@@ -17225,7 +17630,8 @@ example : ¬ HarassmentQualifies
       followingOrLoiteringInspiresBeliefOfHarmOrPropertyDamage := True
       propertyInterferenceIsUnreasonable := False
       disclosureEffect := none } := by
-  decide
+  simp [HarassmentQualifies, HarassmentTargetDefinitionLinked,
+    IsRelatedPersonByStatutoryDefinition]
 
 example : HarassmentQualifies
     { mechanism := .followingWatchingStalkingPursuingAccosting
@@ -17236,7 +17642,7 @@ example : HarassmentQualifies
       followingOrLoiteringInspiresBeliefOfHarmOrPropertyDamage := True
       propertyInterferenceIsUnreasonable := False
       disclosureEffect := none } := by
-  decide
+  simp [HarassmentQualifies, HarassmentTargetDefinitionLinked]
 
 example : ¬ HarassmentQualifies
     { mechanism := .interferenceWithExclusiveProperty
@@ -17252,7 +17658,7 @@ example : ¬ HarassmentQualifies
       followingOrLoiteringInspiresBeliefOfHarmOrPropertyDamage := False
       propertyInterferenceIsUnreasonable := True
       disclosureEffect := none } := by
-  decide
+  simp [HarassmentQualifies]
 
 example : RelatedPersonAbuseQualifies
     { complainantIdentity := 10
@@ -17265,7 +17671,7 @@ example : RelatedPersonAbuseQualifies
           closeRelationshipAssessment := none }
       specifiedThreatOrActForRoute := True
       capableInCircumstancesOfHarmingComplainant := True } := by
-  decide
+  simp [RelatedPersonAbuseQualifies, IsRelatedPersonByStatutoryDefinition]
 
 example : RelatedPersonAbuseQualifies
     { complainantIdentity := 10
@@ -17278,7 +17684,7 @@ example : RelatedPersonAbuseQualifies
           closeRelationshipAssessment := none }
       specifiedThreatOrActForRoute := True
       capableInCircumstancesOfHarmingComplainant := True } := by
-  decide
+  simp [RelatedPersonAbuseQualifies, IsRelatedPersonByStatutoryDefinition]
 
 example : RelatedPersonAbuseQualifies
     { complainantIdentity := 10
@@ -17291,7 +17697,7 @@ example : RelatedPersonAbuseQualifies
           closeRelationshipAssessment := none }
       specifiedThreatOrActForRoute := True
       capableInCircumstancesOfHarmingComplainant := True } := by
-  decide
+  simp [RelatedPersonAbuseQualifies, IsRelatedPersonByStatutoryDefinition]
 
 example : RelatedPersonAbuseQualifies
     { complainantIdentity := 10
@@ -17304,7 +17710,7 @@ example : RelatedPersonAbuseQualifies
           closeRelationshipAssessment := none }
       specifiedThreatOrActForRoute := True
       capableInCircumstancesOfHarmingComplainant := True } := by
-  decide
+  simp [RelatedPersonAbuseQualifies, IsRelatedPersonByStatutoryDefinition]
 
 example : ¬ RelatedPersonAbuseQualifies
     { complainantIdentity := 10
@@ -17317,7 +17723,7 @@ example : ¬ RelatedPersonAbuseQualifies
           closeRelationshipAssessment := none }
       specifiedThreatOrActForRoute := True
       capableInCircumstancesOfHarmingComplainant := True } := by
-  decide
+  simp [RelatedPersonAbuseQualifies, IsRelatedPersonByStatutoryDefinition]
 
 example : ¬ RelatedPersonAbuseQualifies
     { complainantIdentity := 10
@@ -17330,7 +17736,7 @@ example : ¬ RelatedPersonAbuseQualifies
           closeRelationshipAssessment := none }
       specifiedThreatOrActForRoute := True
       capableInCircumstancesOfHarmingComplainant := True } := by
-  decide
+  simp [RelatedPersonAbuseQualifies, IsRelatedPersonByStatutoryDefinition]
 
 
 /- Section 18(3)–(5): national instructions, SAPS accountability and
@@ -17377,7 +17783,9 @@ def section18TestNationalInstructionIdentityLink :
 
 example : Section18NationalInstructionIdentityLinkedCompliant
     section18TestNationalInstructionIdentityLink := by
-  decide
+  simp [Section18NationalInstructionIdentityLinkedCompliant,
+    Section18NationalInstructionsCompliant, Section18MemberInstructionCompliant,
+    IsDvaSAPSMember, section18TestNationalInstructionIdentityLink]
 
 def section18TestWrongAppliedInstruction :
     Section18NationalInstructionIdentityLink :=
@@ -17386,7 +17794,10 @@ def section18TestWrongAppliedInstruction :
 
 example : ¬ Section18NationalInstructionIdentityLinkedCompliant
     section18TestWrongAppliedInstruction := by
-  decide
+  simp [Section18NationalInstructionIdentityLinkedCompliant,
+    Section18NationalInstructionsCompliant, Section18MemberInstructionCompliant,
+    IsDvaSAPSMember, section18TestWrongAppliedInstruction,
+    section18TestNationalInstructionIdentityLink]
 
 def section18TestWrongIssuingCommissioner :
     Section18NationalInstructionIdentityLink :=
@@ -17395,7 +17806,10 @@ def section18TestWrongIssuingCommissioner :
 
 example : ¬ Section18NationalInstructionIdentityLinkedCompliant
     section18TestWrongIssuingCommissioner := by
-  decide
+  simp [Section18NationalInstructionIdentityLinkedCompliant,
+    Section18NationalInstructionsCompliant, Section18MemberInstructionCompliant,
+    IsDvaSAPSMember, section18TestWrongIssuingCommissioner,
+    section18TestNationalInstructionIdentityLink]
 
 def section18TestUnqualifiedInstructionAudience :
     Section18NationalInstructionIdentityLink :=
@@ -17404,7 +17818,10 @@ def section18TestUnqualifiedInstructionAudience :
 
 example : ¬ Section18NationalInstructionIdentityLinkedCompliant
     section18TestUnqualifiedInstructionAudience := by
-  decide
+  simp [Section18NationalInstructionIdentityLinkedCompliant,
+    Section18NationalInstructionsCompliant, Section18MemberInstructionCompliant,
+    IsDvaSAPSMember, section18TestUnqualifiedInstructionAudience,
+    section18TestNationalInstructionIdentityLink]
 
 /-- If no instruction applies to the individual, the member-definition
 link is dormant; the issuer's instruction-making duty remains independently
@@ -17419,7 +17836,10 @@ def section18TestNoInstructionApplies :
 
 example : Section18NationalInstructionIdentityLinkedCompliant
     section18TestNoInstructionApplies := by
-  decide
+  simp [Section18NationalInstructionIdentityLinkedCompliant,
+    Section18NationalInstructionsCompliant, Section18MemberInstructionCompliant,
+    IsDvaSAPSMember, section18TestNoInstructionApplies,
+    section18TestNationalInstructionIdentityLink]
 
 
 example (f : Section18SAPSNonComplianceFacts)
@@ -17474,21 +17894,27 @@ def section18TestSAPSFailureIdentityLink : Section18SAPSFailureIdentityLink :=
 
 example : Section18SAPSFailureIdentityLinkedCompliant
     section18TestSAPSFailureIdentityLink := by
-  decide
+  simp [Section18SAPSFailureIdentityLinkedCompliant,
+    Section18SAPSNonComplianceCompliant, Section18SAPSFailureIsMisconduct,
+    section18TestSAPSFailureIdentityLink]
 
 def section18TestWrongReferralMember : Section18SAPSFailureIdentityLink :=
   { section18TestSAPSFailureIdentityLink with referralMemberIdentity := 181 }
 
 example : ¬ Section18SAPSFailureIdentityLinkedCompliant
     section18TestWrongReferralMember := by
-  decide
+  simp [Section18SAPSFailureIdentityLinkedCompliant,
+    Section18SAPSNonComplianceCompliant, Section18SAPSFailureIsMisconduct,
+    section18TestWrongReferralMember, section18TestSAPSFailureIdentityLink]
 
 def section18TestWrongDisciplinaryFailure : Section18SAPSFailureIdentityLink :=
   { section18TestSAPSFailureIdentityLink with disciplinaryFailureIdentity := 1814 }
 
 example : ¬ Section18SAPSFailureIdentityLinkedCompliant
     section18TestWrongDisciplinaryFailure := by
-  decide
+  simp [Section18SAPSFailureIdentityLinkedCompliant,
+    Section18SAPSNonComplianceCompliant, Section18SAPSFailureIsMisconduct,
+    section18TestWrongDisciplinaryFailure, section18TestSAPSFailureIdentityLink]
 
 example (link : Section18SAPSFailureIdentityLink)
     (h : Section18SAPSFailureIdentityLinkedCompliant link)
@@ -17511,11 +17937,11 @@ example (link : Section18SAPSFailureIdentityLink)
 
 example : Section18SubmissionOfficeMatches
     .nationalInstructions .nationalCommissionerOfSAPS := by
-  decide
+  simp [Section18SubmissionOfficeMatches]
 
 example : ¬ Section18SubmissionOfficeMatches
     .nationalInstructions .nationalDirectorOfPublicProsecutions := by
-  decide
+  simp [Section18SubmissionOfficeMatches]
 
 example (f : Section18ParliamentarySubmissionFacts)
     (h : Section18ParliamentarySubmissionCompliant f)
@@ -17717,15 +18143,15 @@ example : ¬ IsOlderPersonUnderRegulations .female 59 := by simp [IsOlderPersonU
 
 example : IsMaterialInterestUnderRegulation1
     { dimension := .medical, interestInWellbeing := True } := by
-  decide
+  simp [IsMaterialInterestUnderRegulation1]
 
 example : IsMaterialInterestUnderRegulation1
     { dimension := .other, interestInWellbeing := True } := by
-  decide
+  simp [IsMaterialInterestUnderRegulation1]
 
 example : ¬ IsMaterialInterestUnderRegulation1
     { dimension := .financial, interestInWellbeing := False } := by
-  decide
+  simp [IsMaterialInterestUnderRegulation1]
 
 def regulation1TestOnlinePortal : RegulationOnlinePortalFacts :=
   { webBasedPlatform := True
@@ -17736,17 +18162,17 @@ def regulation1TestOnlinePortal : RegulationOnlinePortalFacts :=
     relatedDocumentsAccessible := True }
 
 example : RegulationOnlinePortalCompliant regulation1TestOnlinePortal := by
-  decide
+  simp [RegulationOnlinePortalCompliant, regulation1TestOnlinePortal]
 
 example : ¬ RegulationOnlinePortalCompliant
     { regulation1TestOnlinePortal with
       speciallyDesignedForDVAAccess := False } := by
-  decide
+  simp [RegulationOnlinePortalCompliant, regulation1TestOnlinePortal]
 
 example : ¬ RegulationOnlinePortalCompliant
     { regulation1TestOnlinePortal with
       relatedDocumentsAccessible := False } := by
-  decide
+  simp [RegulationOnlinePortalCompliant, regulation1TestOnlinePortal]
 
 def regulation1TestSocialMedia : RegulationSocialMediaFacts :=
   { internetBased := True
@@ -17755,17 +18181,17 @@ def regulation1TestSocialMedia : RegulationSocialMediaFacts :=
     supportsSharingInformationIdeasMessagesOrOtherContent := True }
 
 example : RegulationSocialMediaCompliant regulation1TestSocialMedia := by
-  decide
+  simp [RegulationSocialMediaCompliant, regulation1TestSocialMedia]
 
 example : ¬ RegulationSocialMediaCompliant
     { regulation1TestSocialMedia with
       internetBased := False } := by
-  decide
+  simp [RegulationSocialMediaCompliant, regulation1TestSocialMedia]
 
 example : ¬ RegulationSocialMediaCompliant
     { regulation1TestSocialMedia with
       usersCreateOnlineCommunities := False } := by
-  decide
+  simp [RegulationSocialMediaCompliant, regulation1TestSocialMedia]
 
 
 /-! ## Regulation 7 — R.5966 Form 6A version and identity regressions -/
@@ -17802,7 +18228,10 @@ def regulation7TestCurrentForm6AApplication :
 
 example : Regulation7VersionedApplicationCompliant
     regulation7TestCurrentForm6AApplication := by
-  decide
+  simp [Regulation7VersionedApplicationCompliant,
+    Regulation7Compliant, RegulationDateOnOrAfter, RegulationDateBefore,
+    Form6HandlingCompliant, regulation7TestCurrentForm6AApplication,
+    regulation7TestBaseApplication, regulation7TestForm6AHandling]
 
 /-- R.5966's new Form 6A obligation is not backdated to 6 March 2025. -/
 example : Regulation7VersionedApplicationCompliant
@@ -17815,24 +18244,36 @@ example : Regulation7VersionedApplicationCompliant
         personalParticularsRecordedOnForm6A := False
         form6AKeptForOfficeUse := False
         form6AServedOnRespondent := True } } := by
-  decide
+  simp [Regulation7VersionedApplicationCompliant,
+    Regulation7Compliant, RegulationDateOnOrAfter, RegulationDateBefore,
+    Form6HandlingCompliant, regulation7TestCurrentForm6AApplication,
+    regulation7TestBaseApplication, regulation7TestForm6AHandling]
 
 example : ¬ Regulation7VersionedApplicationCompliant
     { regulation7TestCurrentForm6AApplication with
       form6AApplicationIdentity := 7002 } := by
-  decide
+  simp [Regulation7VersionedApplicationCompliant,
+    Regulation7Compliant, RegulationDateOnOrAfter, RegulationDateBefore,
+    Form6HandlingCompliant, regulation7TestCurrentForm6AApplication,
+    regulation7TestBaseApplication, regulation7TestForm6AHandling]
 
 example : ¬ Regulation7VersionedApplicationCompliant
     { regulation7TestCurrentForm6AApplication with
       form6AHandling := {
         regulation7TestForm6AHandling with
         form6AServedOnRespondent := True } } := by
-  decide
+  simp [Regulation7VersionedApplicationCompliant,
+    Regulation7Compliant, RegulationDateOnOrAfter, RegulationDateBefore,
+    Form6HandlingCompliant, regulation7TestCurrentForm6AApplication,
+    regulation7TestBaseApplication, regulation7TestForm6AHandling]
 
 example : ¬ Regulation7VersionedApplicationCompliant
     { regulation7TestCurrentForm6AApplication with
       form6ACorrespondsSubstantiallyWithPrescribedForm := False } := by
-  decide
+  simp [Regulation7VersionedApplicationCompliant,
+    Regulation7Compliant, RegulationDateOnOrAfter, RegulationDateBefore,
+    Form6HandlingCompliant, regulation7TestCurrentForm6AApplication,
+    regulation7TestBaseApplication, regulation7TestForm6AHandling]
 
 
 /-! ## Regulation 1 — R.7372 versioned signature definition regressions -/
@@ -17848,14 +18289,18 @@ def regulation1TestCurrentOrdinarySignature :
 
 example : Regulation1VersionedSignatureCompliant
     regulation1TestCurrentOrdinarySignature := by
-  decide
+  simp [Regulation1VersionedSignatureCompliant,
+    QualifiesAsSignUnderRegulation1, RegulationDateOnOrAfter,
+    RegulationDateBefore, regulation1TestCurrentOrdinarySignature]
 
 example : ¬ Regulation1VersionedSignatureCompliant
     { regulation1TestCurrentOrdinarySignature with
       signature := {
         regulation1TestCurrentOrdinarySignature.signature with
         intendedAsSignature := false } } := by
-  decide
+  simp [Regulation1VersionedSignatureCompliant,
+    QualifiesAsSignUnderRegulation1, RegulationDateOnOrAfter,
+    RegulationDateBefore, regulation1TestCurrentOrdinarySignature]
 
 /-- The R.7372 definition is not backdated to 16 April 2026. -/
 example : Regulation1VersionedSignatureCompliant
@@ -17865,7 +18310,9 @@ example : Regulation1VersionedSignatureCompliant
         regulation1TestCurrentOrdinarySignature.signature with
         affixedOrAppended := False
         intendedAsSignature := false } } := by
-  decide
+  simp [Regulation1VersionedSignatureCompliant,
+    QualifiesAsSignUnderRegulation1, RegulationDateOnOrAfter,
+    RegulationDateBefore, regulation1TestCurrentOrdinarySignature]
 
 example : Regulation1VersionedSignatureCompliant
     { regulation1TestCurrentOrdinarySignature with
@@ -17874,7 +18321,9 @@ example : Regulation1VersionedSignatureCompliant
         affixedOrAppended := True
         intendedAsSignature := false
         advancedSignatureMeetsECTADefinition := True } } := by
-  decide
+  simp [Regulation1VersionedSignatureCompliant,
+    QualifiesAsSignUnderRegulation1, RegulationDateOnOrAfter,
+    RegulationDateBefore, regulation1TestCurrentOrdinarySignature]
 
 example : ¬ Regulation1VersionedSignatureCompliant
     { regulation1TestCurrentOrdinarySignature with
@@ -17883,7 +18332,9 @@ example : ¬ Regulation1VersionedSignatureCompliant
         affixedOrAppended := True
         intendedAsSignature := false
         advancedSignatureMeetsECTADefinition := False } } := by
-  decide
+  simp [Regulation1VersionedSignatureCompliant,
+    QualifiesAsSignUnderRegulation1, RegulationDateOnOrAfter,
+    RegulationDateBefore, regulation1TestCurrentOrdinarySignature]
 
 
 /-! Regulation 1(1) Act-defined-term default and context override. -/
@@ -17892,25 +18343,25 @@ example : Regulation1ActDefinedTermUseCompliant
     { actMeaningAssigned := True
       contextOtherwiseIndicates := False
       actMeaningApplied := True } := by
-  decide
+  simp [Regulation1ActDefinedTermUseCompliant]
 
 example : ¬ Regulation1ActDefinedTermUseCompliant
     { actMeaningAssigned := True
       contextOtherwiseIndicates := False
       actMeaningApplied := False } := by
-  decide
+  simp [Regulation1ActDefinedTermUseCompliant]
 
 example : Regulation1ActDefinedTermUseCompliant
     { actMeaningAssigned := True
       contextOtherwiseIndicates := True
       actMeaningApplied := False } := by
-  decide
+  simp [Regulation1ActDefinedTermUseCompliant]
 
 example : Regulation1ActDefinedTermUseCompliant
     { actMeaningAssigned := False
       contextOtherwiseIndicates := False
       actMeaningApplied := False } := by
-  decide
+  simp [Regulation1ActDefinedTermUseCompliant]
 
 end DomesticViolenceAct
 
@@ -17987,7 +18438,13 @@ def regulation9To10ValidRepositoryJoin : Regulation9To10RepositoryJoin :=
     workflow := regulation10SuccessfulService }
 example : Regulation9To10RepositoryJoinCompliant
     regulation9To10ValidRepositoryJoin := by
-  decide
+  simp [Regulation9To10RepositoryJoinCompliant, Regulation9Compliant,
+    Regulation9To10CaseReferenceLinked, Regulation9To10NoticeIdentityLinked,
+    Regulation9To10ReturnOutcomeMatchesWorkflow,
+    Regulation10Form11RepositoryCaptureLinked,
+    Regulation10Compliant, Regulation10OperationalCompliant,
+    Regulation10ReportCompliant, Regulation10Form10OrderCompliant, Regulation10IdentityLinked,
+    regulation9To10ValidRepositoryJoin, regulation10SuccessfulService, regulation10ValidForm10Order, regulation10UnservedForm10Order, regulation10ValidForm10Order, RegulationDateOnOrAfter, RegulationDateBefore]
 
 def regulation9To10WrongNoticeCase : Regulation9To10RepositoryJoin :=
   { regulation9To10ValidRepositoryJoin with
@@ -17998,7 +18455,14 @@ def regulation9To10WrongNoticeCase : Regulation9To10RepositoryJoin :=
 
 example : ¬ Regulation9To10RepositoryJoinCompliant
     regulation9To10WrongNoticeCase := by
-  decide
+  simp [Regulation9To10RepositoryJoinCompliant, Regulation9Compliant,
+    Regulation9To10CaseReferenceLinked, Regulation9To10NoticeIdentityLinked,
+    Regulation9To10ReturnOutcomeMatchesWorkflow,
+    Regulation10Form11RepositoryCaptureLinked,
+    Regulation10Compliant, Regulation10OperationalCompliant,
+    Regulation10ReportCompliant, Regulation10Form10OrderCompliant, Regulation10IdentityLinked,
+    regulation9To10WrongNoticeCase, regulation9To10ValidRepositoryJoin,
+    regulation10SuccessfulService, regulation10ValidForm10Order, regulation10UnservedForm10Order, regulation10ValidForm10Order, RegulationDateOnOrAfter, RegulationDateBefore]
 
 def regulation9To10WrongApplicationCase : Regulation9To10RepositoryJoin :=
   { regulation9To10ValidRepositoryJoin with
@@ -18009,7 +18473,14 @@ def regulation9To10WrongApplicationCase : Regulation9To10RepositoryJoin :=
 
 example : ¬ Regulation9To10RepositoryJoinCompliant
     regulation9To10WrongApplicationCase := by
-  decide
+  simp [Regulation9To10RepositoryJoinCompliant, Regulation9Compliant,
+    Regulation9To10CaseReferenceLinked, Regulation9To10NoticeIdentityLinked,
+    Regulation9To10ReturnOutcomeMatchesWorkflow,
+    Regulation10Form11RepositoryCaptureLinked,
+    Regulation10Compliant, Regulation10OperationalCompliant,
+    Regulation10ReportCompliant, Regulation10Form10OrderCompliant, Regulation10IdentityLinked,
+    regulation9To10WrongApplicationCase, regulation9To10ValidRepositoryJoin,
+    regulation10SuccessfulService, regulation10ValidForm10Order, regulation10UnservedForm10Order, regulation10ValidForm10Order, RegulationDateOnOrAfter, RegulationDateBefore]
 
 example (j : Regulation9To10RepositoryJoin)
     (h : Regulation9To10RepositoryJoinCompliant j) :
@@ -18029,7 +18500,13 @@ def regulation9To10WrongRespondentReturnCase : Regulation9To10RepositoryJoin :=
 
 example : ¬ Regulation9To10RepositoryJoinCompliant
     regulation9To10WrongRespondentReturnCase := by
-  decide
+  simp [Regulation9To10RepositoryJoinCompliant, Regulation9Compliant,
+    Regulation9To10CaseReferenceLinked, Regulation9To10NoticeIdentityLinked,
+    Regulation9To10ReturnOutcomeMatchesWorkflow,
+    Regulation10Form11RepositoryCaptureLinked,
+    regulation9To10WrongRespondentReturnCase, regulation9To10ValidRepositoryJoin,
+    regulation10SuccessfulService, regulation10ValidForm10Order,
+    RegulationDateOnOrAfter, RegulationDateBefore]
 
 /-- The station-commander service return must be linked to the same matter. -/
 def regulation9To10WrongStationReturnCase : Regulation9To10RepositoryJoin :=
@@ -18041,7 +18518,13 @@ def regulation9To10WrongStationReturnCase : Regulation9To10RepositoryJoin :=
 
 example : ¬ Regulation9To10RepositoryJoinCompliant
     regulation9To10WrongStationReturnCase := by
-  decide
+  simp [Regulation9To10RepositoryJoinCompliant, Regulation9Compliant,
+    Regulation9To10CaseReferenceLinked, Regulation9To10NoticeIdentityLinked,
+    Regulation9To10ReturnOutcomeMatchesWorkflow,
+    Regulation10Form11RepositoryCaptureLinked,
+    regulation9To10WrongStationReturnCase, regulation9To10ValidRepositoryJoin,
+    regulation10SuccessfulService, regulation10ValidForm10Order,
+    RegulationDateOnOrAfter, RegulationDateBefore]
 
 /-- The return must identify the same safety-monitoring notice, not merely
 share its case number. -/
@@ -18054,7 +18537,13 @@ def regulation9To10WrongRespondentReturnNotice : Regulation9To10RepositoryJoin :
 
 example : ¬ Regulation9To10RepositoryJoinCompliant
     regulation9To10WrongRespondentReturnNotice := by
-  decide
+  simp [Regulation9To10RepositoryJoinCompliant, Regulation9Compliant,
+    Regulation9To10CaseReferenceLinked, Regulation9To10NoticeIdentityLinked,
+    Regulation9To10ReturnOutcomeMatchesWorkflow,
+    Regulation10Form11RepositoryCaptureLinked,
+    regulation9To10WrongRespondentReturnNotice, regulation9To10ValidRepositoryJoin,
+    regulation10SuccessfulService, regulation10ValidForm10Order,
+    RegulationDateOnOrAfter, RegulationDateBefore]
 
 /-- A successful service workflow cannot be paired with a non-service return. -/
 def regulation9To10WrongReturnOutcome : Regulation9To10RepositoryJoin :=
@@ -18062,7 +18551,13 @@ def regulation9To10WrongReturnOutcome : Regulation9To10RepositoryJoin :=
 
 example : ¬ Regulation9To10RepositoryJoinCompliant
     regulation9To10WrongReturnOutcome := by
-  decide
+  simp [Regulation9To10RepositoryJoinCompliant, Regulation9Compliant,
+    Regulation9To10CaseReferenceLinked, Regulation9To10NoticeIdentityLinked,
+    Regulation9To10ReturnOutcomeMatchesWorkflow,
+    Regulation10Form11RepositoryCaptureLinked,
+    regulation9To10WrongReturnOutcome, regulation9To10ValidRepositoryJoin,
+    regulation10SuccessfulService, regulation10ValidForm10Order,
+    RegulationDateOnOrAfter, RegulationDateBefore]
 
 
 /-- Form 11 capture must use the same case/unique reference as the four
@@ -18076,7 +18571,13 @@ def regulation9To10WrongForm11Case : Regulation9To10RepositoryJoin :=
 
 example : ¬ Regulation9To10RepositoryJoinCompliant
     regulation9To10WrongForm11Case := by
-  decide
+  simp [Regulation9To10RepositoryJoinCompliant, Regulation9Compliant,
+    Regulation9To10CaseReferenceLinked, Regulation9To10NoticeIdentityLinked,
+    Regulation9To10ReturnOutcomeMatchesWorkflow,
+    Regulation10Form11RepositoryCaptureLinked,
+    regulation9To10WrongForm11Case, regulation9To10ValidRepositoryJoin,
+    regulation10SuccessfulService, regulation10ValidForm10Order,
+    RegulationDateOnOrAfter, RegulationDateBefore]
 
 /-- Form 11 must identify the same safety-monitoring notice. -/
 def regulation9To10WrongForm11Notice : Regulation9To10RepositoryJoin :=
@@ -18088,7 +18589,13 @@ def regulation9To10WrongForm11Notice : Regulation9To10RepositoryJoin :=
 
 example : ¬ Regulation9To10RepositoryJoinCompliant
     regulation9To10WrongForm11Notice := by
-  decide
+  simp [Regulation9To10RepositoryJoinCompliant, Regulation9Compliant,
+    Regulation9To10CaseReferenceLinked, Regulation9To10NoticeIdentityLinked,
+    Regulation9To10ReturnOutcomeMatchesWorkflow,
+    Regulation10Form11RepositoryCaptureLinked,
+    regulation9To10WrongForm11Notice, regulation9To10ValidRepositoryJoin,
+    regulation10SuccessfulService, regulation10ValidForm10Order,
+    RegulationDateOnOrAfter, RegulationDateBefore]
 
 /-- A report that is not captured on ICMS does not close the Form 11 record. -/
 def regulation9To10Form11NotCapturedOnICMS : Regulation9To10RepositoryJoin :=
@@ -18100,7 +18607,13 @@ def regulation9To10Form11NotCapturedOnICMS : Regulation9To10RepositoryJoin :=
 
 example : ¬ Regulation9To10RepositoryJoinCompliant
     regulation9To10Form11NotCapturedOnICMS := by
-  decide
+  simp [Regulation9To10RepositoryJoinCompliant, Regulation9Compliant,
+    Regulation9To10CaseReferenceLinked, Regulation9To10NoticeIdentityLinked,
+    Regulation9To10ReturnOutcomeMatchesWorkflow,
+    Regulation10Form11RepositoryCaptureLinked,
+    regulation9To10Form11NotCapturedOnICMS, regulation9To10ValidRepositoryJoin,
+    regulation10SuccessfulService, regulation10ValidForm10Order,
+    RegulationDateOnOrAfter, RegulationDateBefore]
 
 /-- The non-service branch is separately valid and records the non-service
 return outcome against the same case and notice identities. -/
@@ -18137,7 +18650,16 @@ def regulation9To10ValidNonServiceJoin : Regulation9To10RepositoryJoin :=
 
 example : Regulation9To10RepositoryJoinCompliant
     regulation9To10ValidNonServiceJoin := by
-  decide
+  simp [Regulation9To10RepositoryJoinCompliant, Regulation9Compliant,
+    Regulation9To10CaseReferenceLinked, Regulation9To10NoticeIdentityLinked,
+    Regulation9To10ReturnOutcomeMatchesWorkflow,
+    Regulation10Form11RepositoryCaptureLinked,
+    Regulation10Compliant, Regulation10OperationalCompliant,
+    Regulation10ReportCompliant, Regulation10Form10OrderCompliant,
+    Regulation10IdentityLinked, regulation9To10ValidNonServiceJoin,
+    regulation9To10ValidRepositoryJoin, regulation10UnservedDespiteAssistance,
+    regulation10UnservedForm10Order, regulation10ValidForm10Order, RegulationDateOnOrAfter,
+    RegulationDateBefore]
 
 end DomesticViolenceAct
 
@@ -18154,7 +18676,12 @@ def regulation9To10EmptyCaseReference : Regulation9To10RepositoryJoin :=
 
 example : ¬ Regulation9To10RepositoryJoinCompliant
     regulation9To10EmptyCaseReference := by
-  decide
+  simp [Regulation9To10RepositoryJoinCompliant, Regulation9Compliant,
+    Regulation9To10CaseReferenceLinked, Regulation9To10NoticeIdentityLinked,
+    Regulation9To10ReturnOutcomeMatchesWorkflow,
+    Regulation10Form11RepositoryCaptureLinked,
+    regulation9To10EmptyCaseReference, regulation9To10ValidRepositoryJoin,
+    regulation10SuccessfulService, regulation10ValidForm10Order, regulation10UnservedForm10Order, regulation10ValidForm10Order, RegulationDateOnOrAfter, RegulationDateBefore]
 
 /-- The repository case reference must also match the notice workflow itself,
 not merely agree between the application and notice capture records. -/
@@ -18170,7 +18697,12 @@ def regulation9To10WrongWorkflowCase : Regulation9To10RepositoryJoin :=
 
 example : ¬ Regulation9To10RepositoryJoinCompliant
     regulation9To10WrongWorkflowCase := by
-  decide
+  simp [Regulation9To10RepositoryJoinCompliant, Regulation9Compliant,
+    Regulation9To10CaseReferenceLinked, Regulation9To10NoticeIdentityLinked,
+    Regulation9To10ReturnOutcomeMatchesWorkflow,
+    Regulation10Form11RepositoryCaptureLinked,
+    regulation9To10WrongWorkflowCase, regulation9To10ValidRepositoryJoin,
+    regulation10SuccessfulService, regulation10ValidForm10Order, regulation10UnservedForm10Order, regulation10ValidForm10Order, RegulationDateOnOrAfter, RegulationDateBefore]
 
 
 /-! ## Regulation 12 and 13 integrated Regulation 32 service regressions -/
@@ -18220,7 +18752,12 @@ def regulation12To32ValidInPersonJoin : Regulation12To32ServiceJoin :=
   }
 
 example : Regulation12To32ServiceJoinCompliant regulation12To32ValidInPersonJoin := by
-  decide
+  simp [Regulation12To32ServiceJoinCompliant, Regulation12Compliant,
+    Regulation32Compliant, Regulation32AuthorityCompliant, IsRegulation32HandServiceActor,
+    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
+    Regulation12To32IdentityLinked, regulation12To32ValidInPersonJoin,
+    regulation11To32ValidInPersonJoin]
 
 def regulation12To32WrongAffidavitRespondent : Regulation12To32ServiceJoin :=
   { regulation12To32ValidInPersonJoin with
@@ -18231,7 +18768,12 @@ def regulation12To32WrongAffidavitRespondent : Regulation12To32ServiceJoin :=
 
 example : ¬ Regulation12To32ServiceJoinCompliant
     regulation12To32WrongAffidavitRespondent := by
-  decide
+  simp [Regulation12To32ServiceJoinCompliant, Regulation12Compliant,
+    Regulation32Compliant, Regulation32AuthorityCompliant, IsRegulation32HandServiceActor,
+    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
+    Regulation12To32IdentityLinked, regulation12To32WrongAffidavitRespondent,
+    regulation12To32ValidInPersonJoin, regulation11To32ValidInPersonJoin]
 
 def regulation12To32WrongNotifiedReturnDate : Regulation12To32ServiceJoin :=
   { regulation12To32ValidInPersonJoin with
@@ -18242,7 +18784,12 @@ def regulation12To32WrongNotifiedReturnDate : Regulation12To32ServiceJoin :=
 
 example : ¬ Regulation12To32ServiceJoinCompliant
     regulation12To32WrongNotifiedReturnDate := by
-  decide
+  simp [Regulation12To32ServiceJoinCompliant, Regulation12Compliant,
+    Regulation32Compliant, Regulation32AuthorityCompliant, IsRegulation32HandServiceActor,
+    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
+    Regulation12To32IdentityLinked, regulation12To32WrongNotifiedReturnDate,
+    regulation12To32ValidInPersonJoin, regulation11To32ValidInPersonJoin]
 
 /-- Regulation 13: the certified interim order and original warrant are
 served on the complainant, not the respondent, under Regulation 32. -/
@@ -18277,7 +18824,12 @@ def regulation13To32ValidInPersonJoin : Regulation13To32ServiceJoin :=
   }
 
 example : Regulation13To32ServiceJoinCompliant regulation13To32ValidInPersonJoin := by
-  decide
+  simp [Regulation13To32ServiceJoinCompliant, Regulation13Compliant,
+    Regulation32Compliant, Regulation32AuthorityCompliant, IsRegulation32HandServiceActor,
+    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
+    Regulation13To32IdentityLinked, regulation13To32ValidInPersonJoin,
+    regulation11To32ValidInPersonJoin]
 
 def regulation13To32WrongWarrantRecipient : Regulation13To32ServiceJoin :=
   { regulation13To32ValidInPersonJoin with
@@ -18288,7 +18840,12 @@ def regulation13To32WrongWarrantRecipient : Regulation13To32ServiceJoin :=
 
 example : ¬ Regulation13To32ServiceJoinCompliant
     regulation13To32WrongWarrantRecipient := by
-  decide
+  simp [Regulation13To32ServiceJoinCompliant, Regulation13Compliant,
+    Regulation32Compliant, Regulation32AuthorityCompliant, IsRegulation32HandServiceActor,
+    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
+    Regulation13To32IdentityLinked, regulation13To32WrongWarrantRecipient,
+    regulation13To32ValidInPersonJoin, regulation11To32ValidInPersonJoin]
 
 def regulation13To32WrongServiceMode : Regulation13To32ServiceJoin :=
   { regulation13To32ValidInPersonJoin with
@@ -18296,7 +18853,12 @@ def regulation13To32WrongServiceMode : Regulation13To32ServiceJoin :=
 
 example : ¬ Regulation13To32ServiceJoinCompliant
     regulation13To32WrongServiceMode := by
-  decide
+  simp [Regulation13To32ServiceJoinCompliant, Regulation13Compliant,
+    Regulation32Compliant, Regulation32AuthorityCompliant, IsRegulation32HandServiceActor,
+    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
+    Regulation13To32IdentityLinked, regulation13To32WrongServiceMode,
+    regulation13To32ValidInPersonJoin, regulation11To32ValidInPersonJoin]
 
 
 /-- When an interim order was issued, Regulation 12(3)'s three notices
@@ -18313,7 +18875,12 @@ def regulation12To32ValidWithInterimOrderIssued : Regulation12To32ServiceJoin :=
 
 example : Regulation12To32ServiceJoinCompliant
     regulation12To32ValidWithInterimOrderIssued := by
-  decide
+  simp [Regulation12To32ServiceJoinCompliant, Regulation12Compliant,
+    Regulation32Compliant, Regulation32AuthorityCompliant, IsRegulation32HandServiceActor,
+    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
+    Regulation12To32IdentityLinked, regulation12To32ValidWithInterimOrderIssued,
+    regulation12To32ValidInPersonJoin, regulation11To32ValidInPersonJoin]
 
 /-- Regulation 12 also admits electronic service through the clerk, with
 the delivery proof and return bound to the same case event. -/
@@ -18335,7 +18902,13 @@ def regulation12To32ValidElectronicJoin : Regulation12To32ServiceJoin :=
 
 example : Regulation12To32ServiceJoinCompliant
     regulation12To32ValidElectronicJoin := by
-  decide
+  simp [Regulation12To32ServiceJoinCompliant, Regulation12Compliant,
+    Regulation32Compliant, Regulation32AuthorityCompliant, IsRegulation32HandServiceActor,
+    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
+    Regulation12To32IdentityLinked, regulation12To32ValidElectronicJoin,
+    regulation12To32ValidInPersonJoin, regulation11To32ValidElectronicJoin,
+    regulation11To32ValidInPersonJoin]
 
 /-- Regulation 13's electronic route retains the same complainant recipient,
 interim-order/warrant relationship and service-event proof. -/
@@ -18356,7 +18929,13 @@ def regulation13To32ValidElectronicJoin : Regulation13To32ServiceJoin :=
 
 example : Regulation13To32ServiceJoinCompliant
     regulation13To32ValidElectronicJoin := by
-  decide
+  simp [Regulation13To32ServiceJoinCompliant, Regulation13Compliant,
+    Regulation32Compliant, Regulation32AuthorityCompliant, IsRegulation32HandServiceActor,
+    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
+    Regulation13To32IdentityLinked, regulation13To32ValidElectronicJoin,
+    regulation13To32ValidInPersonJoin, regulation11To32ValidElectronicJoin,
+    regulation11To32ValidInPersonJoin]
 
 
 /-! ## Regulation 14 subpoena-to-Regulation 32 service regressions -/
@@ -18425,7 +19004,12 @@ def regulation14To32ValidInPersonJoin : Regulation14To32ServiceJoin :=
   }
 
 example : Regulation14To32ServiceJoinCompliant regulation14To32ValidInPersonJoin := by
-  decide
+  simp [Regulation14To32ServiceJoinCompliant, Regulation14Compliant,
+    Regulation14To32AuthorityCompliant, Regulation32ReturnCompliant,
+    Regulation32ElectronicCompliant, Regulation32NonServiceCompliant,
+    Regulation32AmendedDocumentCompliant, Regulation14To32IdentityLinked,
+    regulation14To32ValidInPersonJoin, regulation14ValidInPersonWitnessSubpoena,
+    regulation11To32ValidInPersonJoin]
 
 /-- Electronic subpoena service is effected by the clerk and the proof is
 bound to the same subpoena, recipient, return and service event. -/
@@ -18454,7 +19038,13 @@ def regulation14To32ValidElectronicJoin : Regulation14To32ServiceJoin :=
 
 example : Regulation14To32ServiceJoinCompliant
     regulation14To32ValidElectronicJoin := by
-  decide
+  simp [Regulation14To32ServiceJoinCompliant, Regulation14Compliant,
+    Regulation14To32AuthorityCompliant, Regulation32ReturnCompliant,
+    Regulation32ElectronicCompliant, Regulation32NonServiceCompliant,
+    Regulation32AmendedDocumentCompliant, Regulation14To32IdentityLinked,
+    regulation14To32ValidElectronicJoin, regulation14To32ValidInPersonJoin,
+    regulation14ValidInPersonWitnessSubpoena, regulation11To32ValidElectronicJoin,
+    regulation11To32ValidInPersonJoin]
 
 /-- Production subpoenas activate the production deadline and objection
 branches; suitable audio-visual testimony activates the link safeguards. -/
@@ -18482,7 +19072,12 @@ def regulation14To32ProductionObjectionJoin : Regulation14To32ServiceJoin :=
 
 example : Regulation14To32ServiceJoinCompliant
     regulation14To32ProductionObjectionJoin := by
-  decide
+  simp [Regulation14To32ServiceJoinCompliant, Regulation14Compliant,
+    Regulation14To32AuthorityCompliant, Regulation32ReturnCompliant,
+    Regulation32ElectronicCompliant, Regulation32NonServiceCompliant,
+    Regulation32AmendedDocumentCompliant, Regulation14To32IdentityLinked,
+    regulation14To32ProductionObjectionJoin, regulation14To32ValidInPersonJoin,
+    regulation14ValidInPersonWitnessSubpoena, regulation11To32ValidInPersonJoin]
 
 def regulation14To32WrongAffectedPerson : Regulation14To32ServiceJoin :=
   { regulation14To32ValidInPersonJoin with
@@ -18493,7 +19088,12 @@ def regulation14To32WrongAffectedPerson : Regulation14To32ServiceJoin :=
 
 example : ¬ Regulation14To32ServiceJoinCompliant
     regulation14To32WrongAffectedPerson := by
-  decide
+  simp [Regulation14To32ServiceJoinCompliant, Regulation14Compliant,
+    Regulation14To32AuthorityCompliant, Regulation32ReturnCompliant,
+    Regulation32ElectronicCompliant, Regulation32NonServiceCompliant,
+    Regulation32AmendedDocumentCompliant, Regulation14To32IdentityLinked,
+    regulation14To32WrongAffectedPerson, regulation14To32ValidInPersonJoin,
+    regulation14ValidInPersonWitnessSubpoena, regulation11To32ValidInPersonJoin]
 
 def regulation14To32WrongServiceActor : Regulation14To32ServiceJoin :=
   { regulation14To32ValidInPersonJoin with
@@ -18504,7 +19104,12 @@ def regulation14To32WrongServiceActor : Regulation14To32ServiceJoin :=
 
 example : ¬ Regulation14To32ServiceJoinCompliant
     regulation14To32WrongServiceActor := by
-  decide
+  simp [Regulation14To32ServiceJoinCompliant, Regulation14Compliant,
+    Regulation14To32AuthorityCompliant, Regulation32ReturnCompliant,
+    Regulation32ElectronicCompliant, Regulation32NonServiceCompliant,
+    Regulation32AmendedDocumentCompliant, Regulation14To32IdentityLinked,
+    regulation14To32WrongServiceActor, regulation14To32ValidInPersonJoin,
+    regulation14ValidInPersonWitnessSubpoena, regulation11To32ValidInPersonJoin]
 
 def regulation14To32WrongCaptureCase : Regulation14To32ServiceJoin :=
   { regulation14To32ValidInPersonJoin with
@@ -18515,7 +19120,12 @@ def regulation14To32WrongCaptureCase : Regulation14To32ServiceJoin :=
 
 example : ¬ Regulation14To32ServiceJoinCompliant
     regulation14To32WrongCaptureCase := by
-  decide
+  simp [Regulation14To32ServiceJoinCompliant, Regulation14Compliant,
+    Regulation14To32AuthorityCompliant, Regulation32ReturnCompliant,
+    Regulation32ElectronicCompliant, Regulation32NonServiceCompliant,
+    Regulation32AmendedDocumentCompliant, Regulation14To32IdentityLinked,
+    regulation14To32WrongCaptureCase, regulation14To32ValidInPersonJoin,
+    regulation14ValidInPersonWitnessSubpoena, regulation11To32ValidInPersonJoin]
 
 
 /-! ## Regulation 15 direction and tariff-order service joins -/
@@ -18562,7 +19172,13 @@ def regulation15DirectionTo32ValidInPersonJoin : Regulation15DirectionTo32Servic
 
 example : Regulation15DirectionTo32ServiceJoinCompliant
     regulation15DirectionTo32ValidInPersonJoin := by
-  decide
+  simp [Regulation15DirectionTo32ServiceJoinCompliant,
+    Regulation15DirectionTo32IdentityLinked, regulation15DirectionTo32ValidInPersonJoin,
+    regulation15ValidDirection, regulation15ClerkHandAuthority,
+    Regulation32Compliant, Regulation32AuthorityCompliant,
+    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
+    IsRegulation32HandServiceActor, regulation11To32ValidInPersonJoin]
 
 def regulation15DirectionTo32ValidElectronicJoin : Regulation15DirectionTo32ServiceJoin :=
   { regulation15DirectionTo32ValidInPersonJoin with
@@ -18587,7 +19203,14 @@ def regulation15DirectionTo32ValidElectronicJoin : Regulation15DirectionTo32Serv
 
 example : Regulation15DirectionTo32ServiceJoinCompliant
     regulation15DirectionTo32ValidElectronicJoin := by
-  decide
+  simp [Regulation15DirectionTo32ServiceJoinCompliant,
+    Regulation15DirectionTo32IdentityLinked, regulation15DirectionTo32ValidElectronicJoin,
+    regulation15DirectionTo32ValidInPersonJoin, regulation15ValidDirection,
+    regulation15ClerkHandAuthority, Regulation32Compliant,
+    Regulation32AuthorityCompliant, Regulation32ReturnCompliant,
+    Regulation32ElectronicCompliant, Regulation32NonServiceCompliant,
+    Regulation32AmendedDocumentCompliant, IsRegulation32HandServiceActor,
+    regulation11To32ValidElectronicJoin, regulation11To32ValidInPersonJoin]
 
 def regulation15DirectionTo32WrongProvider : Regulation15DirectionTo32ServiceJoin :=
   { regulation15DirectionTo32ValidInPersonJoin with
@@ -18598,7 +19221,14 @@ def regulation15DirectionTo32WrongProvider : Regulation15DirectionTo32ServiceJoi
 
 example : ¬ Regulation15DirectionTo32ServiceJoinCompliant
     regulation15DirectionTo32WrongProvider := by
-  decide
+  simp [Regulation15DirectionTo32ServiceJoinCompliant,
+    Regulation15DirectionTo32IdentityLinked, regulation15DirectionTo32WrongProvider,
+    regulation15DirectionTo32ValidInPersonJoin, regulation15ValidDirection,
+    regulation15ClerkHandAuthority, Regulation32Compliant,
+    Regulation32AuthorityCompliant, Regulation32ReturnCompliant,
+    Regulation32ElectronicCompliant, Regulation32NonServiceCompliant,
+    Regulation32AmendedDocumentCompliant, IsRegulation32HandServiceActor,
+    regulation11To32ValidInPersonJoin]
 
 def regulation15TariffOrder : Regulation15ProviderDirection :=
   { regulation15ValidDirection with
@@ -18630,7 +19260,13 @@ def regulation15TariffOrderTo32ValidJoin : Regulation15TariffOrderTo32ServiceJoi
 
 example : Regulation15TariffOrderTo32ServiceJoinCompliant
     regulation15TariffOrderTo32ValidJoin := by
-  decide
+  simp [Regulation15TariffOrderTo32ServiceJoinCompliant,
+    Regulation15TariffOrderTo32IdentityLinked, regulation15TariffOrderTo32ValidJoin,
+    regulation15TariffOrder, regulation15ValidDirection, regulation15ClerkHandAuthority,
+    Regulation32Compliant, Regulation32AuthorityCompliant,
+    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
+    IsRegulation32HandServiceActor, regulation11To32ValidInPersonJoin]
 
 def regulation15TariffOrderWrongLiablePerson : Regulation15TariffOrderTo32ServiceJoin :=
   { regulation15TariffOrderTo32ValidJoin with
@@ -18641,7 +19277,14 @@ def regulation15TariffOrderWrongLiablePerson : Regulation15TariffOrderTo32Servic
 
 example : ¬ Regulation15TariffOrderTo32ServiceJoinCompliant
     regulation15TariffOrderWrongLiablePerson := by
-  decide
+  simp [Regulation15TariffOrderTo32ServiceJoinCompliant,
+    Regulation15TariffOrderTo32IdentityLinked, regulation15TariffOrderWrongLiablePerson,
+    regulation15TariffOrderTo32ValidJoin, regulation15TariffOrder,
+    regulation15ValidDirection, regulation15ClerkHandAuthority,
+    Regulation32Compliant, Regulation32AuthorityCompliant,
+    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
+    IsRegulation32HandServiceActor, regulation11To32ValidInPersonJoin]
 
 
 /-! ## Regulations 16–17 provider filing identity regressions -/
@@ -18674,7 +19317,9 @@ def regulation16ValidFilingJoin : Regulation16FilingJoin :=
     } }
 
 example : Regulation16FilingJoinCompliant regulation16ValidFilingJoin := by
-  decide
+  simp [Regulation16FilingJoinCompliant, Regulation16Compliant,
+    Regulation16FilingIdentityLinked, regulation16ValidFilingJoin,
+    regulation16ValidProviderAffidavit]
 
 def regulation16WrongProviderIdentity : Regulation16FilingJoin :=
   { regulation16ValidFilingJoin with
@@ -18684,7 +19329,9 @@ def regulation16WrongProviderIdentity : Regulation16FilingJoin :=
       } }
 
 example : ¬ Regulation16FilingJoinCompliant regulation16WrongProviderIdentity := by
-  decide
+  simp [Regulation16FilingJoinCompliant, Regulation16Compliant,
+    Regulation16FilingIdentityLinked, regulation16WrongProviderIdentity,
+    regulation16ValidFilingJoin, regulation16ValidProviderAffidavit]
 
 def regulation17ValidProviderApplication : Regulation17ProviderApplication :=
   { affidavitCorrespondsSubstantiallyWithForm19 := True
@@ -18711,13 +19358,17 @@ def regulation17ValidExtensionJoin : Regulation17FilingJoin :=
     } }
 
 example : Regulation17FilingJoinCompliant regulation17ValidExtensionJoin := by
-  decide
+  simp [Regulation17FilingJoinCompliant, Regulation17Compliant,
+    Regulation17FilingIdentityLinked, regulation17ValidExtensionJoin,
+    regulation17ValidProviderApplication]
 
 def regulation17ValidCancellationJoin : Regulation17FilingJoin :=
   { regulation17ValidExtensionJoin with requestedRelief := .cancellation }
 
 example : Regulation17FilingJoinCompliant regulation17ValidCancellationJoin := by
-  decide
+  simp [Regulation17FilingJoinCompliant, Regulation17Compliant,
+    Regulation17FilingIdentityLinked, regulation17ValidCancellationJoin,
+    regulation17ValidExtensionJoin, regulation17ValidProviderApplication]
 
 def regulation17WrongDirectionIdentity : Regulation17FilingJoin :=
   { regulation17ValidExtensionJoin with
@@ -18727,7 +19378,9 @@ def regulation17WrongDirectionIdentity : Regulation17FilingJoin :=
       } }
 
 example : ¬ Regulation17FilingJoinCompliant regulation17WrongDirectionIdentity := by
-  decide
+  simp [Regulation17FilingJoinCompliant, Regulation17Compliant,
+    Regulation17FilingIdentityLinked, regulation17WrongDirectionIdentity,
+    regulation17ValidExtensionJoin, regulation17ValidProviderApplication]
 
 
 /-! ## Regulations 18–19 court-identified clerk service and provider evidence -/
@@ -18794,7 +19447,15 @@ def regulation18To32ValidInPersonJoin : Regulation18To32ServiceJoin :=
     } }
 
 example : Regulation18To32ServiceJoinCompliant regulation18To32ValidInPersonJoin := by
-  decide
+  simp [Regulation18To32ServiceJoinCompliant, Regulation18Compliant,
+    Regulation18To32IdentityLinked, regulation18To32ValidInPersonJoin,
+    regulation18ValidAdditionalEvidence, regulation17ValidExtensionJoin,
+    regulation17ValidProviderApplication, Regulation17FilingJoinCompliant,
+    Regulation17Compliant, Regulation17FilingIdentityLinked,
+    regulation15ClerkHandAuthority, Regulation32Compliant, Regulation32AuthorityCompliant,
+    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
+    IsRegulation32HandServiceActor, regulation11To32ValidInPersonJoin]
 
 def regulation18To32ValidElectronicJoin : Regulation18To32ServiceJoin :=
   { regulation18To32ValidInPersonJoin with
@@ -18819,7 +19480,16 @@ def regulation18To32ValidElectronicJoin : Regulation18To32ServiceJoin :=
       } }
 
 example : Regulation18To32ServiceJoinCompliant regulation18To32ValidElectronicJoin := by
-  decide
+  simp [Regulation18To32ServiceJoinCompliant, Regulation18Compliant,
+    Regulation18To32IdentityLinked, regulation18To32ValidElectronicJoin,
+    regulation18To32ValidInPersonJoin, regulation18ValidAdditionalEvidence,
+    regulation17ValidExtensionJoin, regulation17ValidProviderApplication,
+    Regulation17FilingJoinCompliant, Regulation17Compliant,
+    Regulation17FilingIdentityLinked, regulation15ClerkHandAuthority, Regulation32Compliant,
+    Regulation32AuthorityCompliant, Regulation32ReturnCompliant,
+    Regulation32ElectronicCompliant, Regulation32NonServiceCompliant,
+    Regulation32AmendedDocumentCompliant, IsRegulation32HandServiceActor,
+    regulation11To32ValidElectronicJoin, regulation11To32ValidInPersonJoin]
 
 def regulation18WrongCourtIdentifiedClerk : Regulation18To32ServiceJoin :=
   { regulation18To32ValidInPersonJoin with
@@ -18830,7 +19500,14 @@ def regulation18WrongCourtIdentifiedClerk : Regulation18To32ServiceJoin :=
 
 example : ¬ Regulation18To32ServiceJoinCompliant
     regulation18WrongCourtIdentifiedClerk := by
-  decide
+  simp [Regulation18To32ServiceJoinCompliant, Regulation18Compliant,
+    Regulation18To32IdentityLinked, regulation18WrongCourtIdentifiedClerk,
+    regulation18To32ValidInPersonJoin, regulation18ValidAdditionalEvidence,
+    regulation15ClerkHandAuthority, Regulation32Compliant,
+    Regulation32AuthorityCompliant, Regulation32ReturnCompliant,
+    Regulation32ElectronicCompliant, Regulation32NonServiceCompliant,
+    Regulation32AmendedDocumentCompliant, IsRegulation32HandServiceActor,
+    regulation11To32ValidInPersonJoin]
 
 def regulation19ValidProviderOutcome : Regulation19ProviderOutcome :=
   { outcomeCorrespondsSubstantiallyWithForm22 := True
@@ -18872,7 +19549,16 @@ def regulation19To32ValidInPersonJoin : Regulation19To32ServiceJoin :=
     } }
 
 example : Regulation19To32ServiceJoinCompliant regulation19To32ValidInPersonJoin := by
-  decide
+  simp [Regulation19To32ServiceJoinCompliant, Regulation19Compliant,
+    Regulation19To32IdentityLinked, regulation19To32ValidInPersonJoin,
+    regulation19ValidProviderOutcome, regulation17ValidExtensionJoin,
+    regulation17ValidProviderApplication, Regulation17FilingJoinCompliant,
+    Regulation17Compliant, Regulation17FilingIdentityLinked,
+    regulation15ClerkHandAuthority,
+    Regulation32Compliant, Regulation32AuthorityCompliant,
+    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
+    IsRegulation32HandServiceActor, regulation11To32ValidInPersonJoin]
 
 def regulation19To32ValidElectronicJoin : Regulation19To32ServiceJoin :=
   { regulation19To32ValidInPersonJoin with
@@ -18896,7 +19582,16 @@ def regulation19To32ValidElectronicJoin : Regulation19To32ServiceJoin :=
       } }
 
 example : Regulation19To32ServiceJoinCompliant regulation19To32ValidElectronicJoin := by
-  decide
+  simp [Regulation19To32ServiceJoinCompliant, Regulation19Compliant,
+    Regulation19To32IdentityLinked, regulation19To32ValidElectronicJoin,
+    regulation19To32ValidInPersonJoin, regulation19ValidProviderOutcome,
+    regulation17ValidExtensionJoin, regulation17ValidProviderApplication,
+    Regulation17FilingJoinCompliant, Regulation17Compliant,
+    Regulation17FilingIdentityLinked, regulation15ClerkHandAuthority, Regulation32Compliant,
+    Regulation32AuthorityCompliant, Regulation32ReturnCompliant,
+    Regulation32ElectronicCompliant, Regulation32NonServiceCompliant,
+    Regulation32AmendedDocumentCompliant, IsRegulation32HandServiceActor,
+    regulation11To32ValidElectronicJoin, regulation11To32ValidInPersonJoin]
 
 def regulation19WrongProviderRecipient : Regulation19To32ServiceJoin :=
   { regulation19To32ValidInPersonJoin with
@@ -18907,7 +19602,14 @@ def regulation19WrongProviderRecipient : Regulation19To32ServiceJoin :=
 
 example : ¬ Regulation19To32ServiceJoinCompliant
     regulation19WrongProviderRecipient := by
-  decide
+  simp [Regulation19To32ServiceJoinCompliant, Regulation19Compliant,
+    Regulation19To32IdentityLinked, regulation19WrongProviderRecipient,
+    regulation19To32ValidInPersonJoin, regulation19ValidProviderOutcome,
+    regulation15ClerkHandAuthority, Regulation32Compliant,
+    Regulation32AuthorityCompliant, Regulation32ReturnCompliant,
+    Regulation32ElectronicCompliant, Regulation32NonServiceCompliant,
+    Regulation32AmendedDocumentCompliant, IsRegulation32HandServiceActor,
+    regulation11To32ValidInPersonJoin]
 
 /-- Form 21 must answer the same Form 20 request; an affidavit filed under
 a substituted request identity cannot satisfy Regulation 18(4). -/
@@ -18920,7 +19622,14 @@ def regulation18WrongRequestInAffidavit : Regulation18To32ServiceJoin :=
 
 example : ¬ Regulation18To32ServiceJoinCompliant
     regulation18WrongRequestInAffidavit := by
-  decide
+  simp [Regulation18To32ServiceJoinCompliant, Regulation18Compliant,
+    Regulation18To32IdentityLinked, regulation18WrongRequestInAffidavit,
+    regulation18To32ValidInPersonJoin, regulation18ValidAdditionalEvidence,
+    regulation15ClerkHandAuthority, Regulation32Compliant,
+    Regulation32AuthorityCompliant, Regulation32ReturnCompliant,
+    Regulation32ElectronicCompliant, Regulation32NonServiceCompliant,
+    Regulation32AmendedDocumentCompliant, IsRegulation32HandServiceActor,
+    regulation11To32ValidInPersonJoin]
 
 /-- Form 20 must request evidence in relation to the same Form 19
 extension/cancellation application; a substituted relief type is rejected. -/
@@ -18933,7 +19642,16 @@ def regulation18WrongUnderlyingRelief : Regulation18To32ServiceJoin :=
 
 example : ¬ Regulation18To32ServiceJoinCompliant
     regulation18WrongUnderlyingRelief := by
-  decide
+  simp [Regulation18To32ServiceJoinCompliant, Regulation18Compliant,
+    Regulation18To32IdentityLinked, regulation18WrongUnderlyingRelief,
+    regulation18To32ValidInPersonJoin, regulation18ValidAdditionalEvidence,
+    regulation17ValidExtensionJoin, regulation17ValidProviderApplication,
+    Regulation17FilingJoinCompliant, Regulation17Compliant,
+    Regulation17FilingIdentityLinked, regulation15ClerkHandAuthority,
+    Regulation32Compliant, Regulation32AuthorityCompliant,
+    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
+    IsRegulation32HandServiceActor, regulation11To32ValidInPersonJoin]
 
 
 /-- Form 22 cannot mark an unsuccessful application without recording
@@ -18949,7 +19667,16 @@ def regulation19UnreasonedUnsuccessfulOutcome : Regulation19To32ServiceJoin :=
 
 example : ¬ Regulation19To32ServiceJoinCompliant
     regulation19UnreasonedUnsuccessfulOutcome := by
-  decide
+  simp [Regulation19To32ServiceJoinCompliant, Regulation19Compliant,
+    Regulation19To32IdentityLinked, regulation19UnreasonedUnsuccessfulOutcome,
+    regulation19To32ValidInPersonJoin, regulation19ValidProviderOutcome,
+    regulation17ValidExtensionJoin, regulation17ValidProviderApplication,
+    Regulation17FilingJoinCompliant, Regulation17Compliant,
+    Regulation17FilingIdentityLinked, regulation15ClerkHandAuthority,
+    Regulation32Compliant, Regulation32AuthorityCompliant,
+    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
+    IsRegulation32HandServiceActor, regulation11To32ValidInPersonJoin]
 
 /-- Form 22's relief must be the same extension/cancellation application
 that the court is deciding. -/
@@ -18962,7 +19689,16 @@ def regulation19WrongUnderlyingApplication : Regulation19To32ServiceJoin :=
 
 example : ¬ Regulation19To32ServiceJoinCompliant
     regulation19WrongUnderlyingApplication := by
-  decide
+  simp [Regulation19To32ServiceJoinCompliant, Regulation19Compliant,
+    Regulation19To32IdentityLinked, regulation19WrongUnderlyingApplication,
+    regulation19To32ValidInPersonJoin, regulation19ValidProviderOutcome,
+    regulation17ValidExtensionJoin, regulation17ValidProviderApplication,
+    Regulation17FilingJoinCompliant, Regulation17Compliant,
+    Regulation17FilingIdentityLinked, regulation15ClerkHandAuthority,
+    Regulation32Compliant, Regulation32AuthorityCompliant,
+    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
+    IsRegulation32HandServiceActor, regulation11To32ValidInPersonJoin]
 
 
 /-! ## Regulation 20 — Form 23 service and Form 24 challenge filing -/
@@ -19028,7 +19764,13 @@ def regulation20ValidRemovalOrderJoin : Regulation20RemovalOrderTo32ServiceJoin 
 
 example : Regulation20RemovalOrderTo32ServiceJoinCompliant
     regulation20ValidRemovalOrderJoin := by
-  decide
+  simp [Regulation20RemovalOrderTo32ServiceJoinCompliant,
+    Regulation20RemovalOrderIdentityLinked, regulation20ValidRemovalOrderJoin,
+    regulation20ValidRemovalChallenge, GoodCauseAssessment.CourtDetermined, Regulation20Compliant,
+    regulation11To32ValidElectronicJoin, regulation11To32ValidInPersonJoin, Regulation32Compliant,
+    Regulation32AuthorityCompliant, Regulation32ReturnCompliant,
+    Regulation32ElectronicCompliant, Regulation32NonServiceCompliant,
+    Regulation32AmendedDocumentCompliant]
 
 
 /-- Form 23 service at two hours is outside Regulation 20(2)'s one-hour
@@ -19038,7 +19780,14 @@ def regulation20LateRemovalOrderService : Regulation20RemovalOrderTo32ServiceJoi
 
 example : ¬ Regulation20RemovalOrderTo32ServiceJoinCompliant
     regulation20LateRemovalOrderService := by
-  decide
+  simp [Regulation20RemovalOrderTo32ServiceJoinCompliant,
+    Regulation20RemovalOrderIdentityLinked, regulation20LateRemovalOrderService,
+    regulation20ValidRemovalOrderJoin, regulation20ValidRemovalChallenge,
+    GoodCauseAssessment.CourtDetermined, Regulation20Compliant,
+    regulation11To32ValidElectronicJoin, regulation11To32ValidInPersonJoin,
+    Regulation32Compliant, Regulation32AuthorityCompliant,
+    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant]
 
 def regulation20WrongRemovalOrderProvider : Regulation20RemovalOrderTo32ServiceJoin :=
   { regulation20ValidRemovalOrderJoin with
@@ -19049,7 +19798,13 @@ def regulation20WrongRemovalOrderProvider : Regulation20RemovalOrderTo32ServiceJ
 
 example : ¬ Regulation20RemovalOrderTo32ServiceJoinCompliant
     regulation20WrongRemovalOrderProvider := by
-  decide
+  simp [Regulation20RemovalOrderTo32ServiceJoinCompliant,
+    Regulation20RemovalOrderIdentityLinked, regulation20WrongRemovalOrderProvider,
+    regulation20ValidRemovalOrderJoin, regulation20ValidRemovalChallenge,
+    GoodCauseAssessment.CourtDetermined, Regulation20Compliant, regulation11To32ValidElectronicJoin,
+    Regulation32Compliant, Regulation32AuthorityCompliant,
+    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant]
 
 def regulation20ValidChallengeFiling : Regulation20ChallengeFilingJoin :=
   { removalOrder := regulation20ValidRemovalChallenge
@@ -19068,7 +19823,10 @@ def regulation20ValidChallengeFiling : Regulation20ChallengeFilingJoin :=
 
 example : Regulation20ChallengeFilingJoinCompliant
     regulation20ValidChallengeFiling := by
-  decide
+  simp [Regulation20ChallengeFilingJoinCompliant,
+    Regulation20ChallengeFilingIdentityLinked, regulation20ValidChallengeFiling,
+    regulation20ValidRemovalChallenge, GoodCauseAssessment.CourtDetermined,
+    Regulation20Compliant]
 
 def regulation20WrongChallengeOrderIdentity : Regulation20ChallengeFilingJoin :=
   { regulation20ValidChallengeFiling with
@@ -19079,7 +19837,10 @@ def regulation20WrongChallengeOrderIdentity : Regulation20ChallengeFilingJoin :=
 
 example : ¬ Regulation20ChallengeFilingJoinCompliant
     regulation20WrongChallengeOrderIdentity := by
-  decide
+  simp [Regulation20ChallengeFilingJoinCompliant,
+    Regulation20ChallengeFilingIdentityLinked, regulation20WrongChallengeOrderIdentity,
+    regulation20ValidChallengeFiling, regulation20ValidRemovalChallenge,
+    GoodCauseAssessment.CourtDetermined, Regulation20Compliant]
 
 
 
@@ -19090,7 +19851,10 @@ def regulation20LateChallengeFiling : Regulation20ChallengeFilingJoin :=
 
 example : ¬ Regulation20ChallengeFilingJoinCompliant
     regulation20LateChallengeFiling := by
-  decide
+  simp [Regulation20ChallengeFilingJoinCompliant,
+    Regulation20ChallengeFilingIdentityLinked, regulation20LateChallengeFiling,
+    regulation20ValidChallengeFiling, regulation20ValidRemovalChallenge,
+    GoodCauseAssessment.CourtDetermined, Regulation20Compliant]
 
 
 /-! ## Regulation 20 — Form 25/26 additional evidence and Form 27 outcome service -/
@@ -19164,7 +19928,18 @@ def regulation20ValidAdditionalEvidenceJoin : Regulation20AdditionalEvidenceTo32
 
 example : Regulation20AdditionalEvidenceTo32ServiceJoinCompliant
     regulation20ValidAdditionalEvidenceJoin := by
-  decide
+  simp [Regulation20AdditionalEvidenceTo32ServiceJoinCompliant,
+    Regulation20AdditionalEvidenceDetailsCompliant,
+    Regulation20AdditionalEvidenceIdentityLinked,
+    regulation20ValidAdditionalEvidenceJoin,
+    regulation20AdditionalEvidenceRequested,
+    regulation20ValidAdditionalEvidenceDetails,
+    regulation20ValidRemovalChallenge, GoodCauseAssessment.CourtDetermined,
+    Regulation20Compliant, regulation15ClerkHandAuthority,
+    regulation11To32ValidInPersonJoin, Regulation32Compliant,
+    Regulation32AuthorityCompliant, Regulation32ReturnCompliant,
+    Regulation32ElectronicCompliant, Regulation32NonServiceCompliant,
+    Regulation32AmendedDocumentCompliant, IsRegulation32HandServiceActor]
 
 def regulation20WrongEvidenceRequestIdentity : Regulation20AdditionalEvidenceTo32ServiceJoin :=
   { regulation20ValidAdditionalEvidenceJoin with
@@ -19175,7 +19950,19 @@ def regulation20WrongEvidenceRequestIdentity : Regulation20AdditionalEvidenceTo3
 
 example : ¬ Regulation20AdditionalEvidenceTo32ServiceJoinCompliant
     regulation20WrongEvidenceRequestIdentity := by
-  decide
+  simp [Regulation20AdditionalEvidenceTo32ServiceJoinCompliant,
+    Regulation20AdditionalEvidenceDetailsCompliant,
+    Regulation20AdditionalEvidenceIdentityLinked,
+    regulation20WrongEvidenceRequestIdentity,
+    regulation20ValidAdditionalEvidenceJoin,
+    regulation20AdditionalEvidenceRequested,
+    regulation20ValidAdditionalEvidenceDetails,
+    regulation20ValidRemovalChallenge, GoodCauseAssessment.CourtDetermined,
+    Regulation20Compliant, regulation15ClerkHandAuthority,
+    regulation11To32ValidInPersonJoin, Regulation32Compliant,
+    Regulation32AuthorityCompliant, Regulation32ReturnCompliant,
+    Regulation32ElectronicCompliant, Regulation32NonServiceCompliant,
+    Regulation32AmendedDocumentCompliant, IsRegulation32HandServiceActor]
 
 def regulation20GoodCauseVariationOrder : Regulation20RemovalAndChallenge :=
   { regulation20ValidRemovalChallenge with
@@ -19224,7 +20011,15 @@ def regulation20ValidVariationOrderJoin : Regulation20VariationOrderTo32ServiceJ
 
 example : Regulation20VariationOrderTo32ServiceJoinCompliant
     regulation20ValidVariationOrderJoin := by
-  decide
+  simp [Regulation20VariationOrderTo32ServiceJoinCompliant,
+    Regulation20VariationOrderIdentityLinked,
+    regulation20ValidVariationOrderJoin, regulation20GoodCauseVariationOrder,
+    regulation20ValidRemovalChallenge, GoodCauseAssessment.CourtDetermined,
+    Regulation20Compliant, regulation15ClerkHandAuthority,
+    regulation11To32ValidInPersonJoin, Regulation32Compliant,
+    Regulation32AuthorityCompliant, Regulation32ReturnCompliant,
+    Regulation32ElectronicCompliant, Regulation32NonServiceCompliant,
+    Regulation32AmendedDocumentCompliant, IsRegulation32HandServiceActor]
 
 def regulation20WrongVariationOrderProvider : Regulation20VariationOrderTo32ServiceJoin :=
   { regulation20ValidVariationOrderJoin with
@@ -19235,7 +20030,16 @@ def regulation20WrongVariationOrderProvider : Regulation20VariationOrderTo32Serv
 
 example : ¬ Regulation20VariationOrderTo32ServiceJoinCompliant
     regulation20WrongVariationOrderProvider := by
-  decide
+  simp [Regulation20VariationOrderTo32ServiceJoinCompliant,
+    Regulation20VariationOrderIdentityLinked,
+    regulation20WrongVariationOrderProvider, regulation20ValidVariationOrderJoin,
+    regulation20GoodCauseVariationOrder, regulation20ValidRemovalChallenge,
+    GoodCauseAssessment.CourtDetermined, Regulation20Compliant,
+    regulation15ClerkHandAuthority, regulation11To32ValidInPersonJoin,
+    Regulation32Compliant, Regulation32AuthorityCompliant,
+    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
+    IsRegulation32HandServiceActor]
 
 
 /-! ## Regulations 21–22 — provider-list governance and tariff refund -/
@@ -19279,7 +20083,9 @@ def regulation21ValidProviderListJoin : Regulation21ProviderListJoin :=
 
 example : Regulation21ProviderListJoinCompliant
     regulation21ValidProviderListJoin := by
-  decide
+  simp [Regulation21ProviderListJoinCompliant,
+    Regulation21ProviderListIdentityLinked, Regulation21Compliant,
+    Section5BProviderListCompliant, regulation21ValidProviderListJoin, regulation21ValidProviderList]
 
 def regulation21WrongProviderChangeNotice : Regulation21ProviderListJoin :=
   { regulation21ValidProviderListJoin with
@@ -19290,7 +20096,10 @@ def regulation21WrongProviderChangeNotice : Regulation21ProviderListJoin :=
 
 example : ¬ Regulation21ProviderListJoinCompliant
     regulation21WrongProviderChangeNotice := by
-  decide
+  simp [Regulation21ProviderListJoinCompliant,
+    Regulation21ProviderListIdentityLinked, Regulation21Compliant,
+    Section5BProviderListCompliant, regulation21WrongProviderChangeNotice, regulation21ValidProviderListJoin,
+    regulation21ValidProviderList]
 
 def regulation21WrongJusticeDGRecipient : Regulation21ProviderListJoin :=
   { regulation21ValidProviderListJoin with
@@ -19301,7 +20110,10 @@ def regulation21WrongJusticeDGRecipient : Regulation21ProviderListJoin :=
 
 example : ¬ Regulation21ProviderListJoinCompliant
     regulation21WrongJusticeDGRecipient := by
-  decide
+  simp [Regulation21ProviderListJoinCompliant,
+    Regulation21ProviderListIdentityLinked, Regulation21Compliant,
+    Section5BProviderListCompliant, regulation21WrongJusticeDGRecipient, regulation21ValidProviderListJoin,
+    regulation21ValidProviderList]
 
 /-- The Communications DG and Justice DG are distinct statutory recipients;
 the list workflow must not collapse their identities. -/
@@ -19325,7 +20137,10 @@ def regulation21IncompleteCourtAvailability : Regulation21ProviderListJoin :=
 
 example : ¬ Regulation21ProviderListJoinCompliant
     regulation21IncompleteCourtAvailability := by
-  decide
+  simp [Regulation21ProviderListJoinCompliant,
+    Regulation21ProviderListIdentityLinked, Regulation21Compliant,
+    Section5BProviderListCompliant, regulation21IncompleteCourtAvailability,
+    regulation21ValidProviderListJoin, regulation21ValidProviderList]
 
 
 
@@ -19359,7 +20174,8 @@ def regulation22ValidRefundJoin : Regulation22RefundOrderJoin :=
     } }
 
 example : Regulation22RefundOrderJoinCompliant regulation22ValidRefundJoin := by
-  decide
+  simp [Regulation22RefundOrderJoinCompliant, Regulation22Compliant,
+    Regulation22RefundOrderDetailsCompliant, regulation22ValidRefundJoin]
 
 def regulation22WrongRefundAmount : Regulation22RefundOrderJoin :=
   { regulation22ValidRefundJoin with
@@ -19370,7 +20186,9 @@ def regulation22WrongRefundAmount : Regulation22RefundOrderJoin :=
 
 example : ¬ Regulation22RefundOrderJoinCompliant
     regulation22WrongRefundAmount := by
-  decide
+  simp [Regulation22RefundOrderJoinCompliant, Regulation22Compliant,
+    Regulation22RefundOrderDetailsCompliant, regulation22WrongRefundAmount,
+    regulation22ValidRefundJoin]
 
 def regulation22WrongRefundRecipient : Regulation22RefundOrderJoin :=
   { regulation22ValidRefundJoin with
@@ -19381,7 +20199,9 @@ def regulation22WrongRefundRecipient : Regulation22RefundOrderJoin :=
 
 example : ¬ Regulation22RefundOrderJoinCompliant
     regulation22WrongRefundRecipient := by
-  decide
+  simp [Regulation22RefundOrderJoinCompliant, Regulation22Compliant,
+    Regulation22RefundOrderDetailsCompliant, regulation22WrongRefundRecipient,
+    regulation22ValidRefundJoin]
 
 def regulation22RefundToRepresentative : Regulation22RefundOrderJoin :=
   { regulation22ValidRefundJoin with
@@ -19393,7 +20213,9 @@ def regulation22RefundToRepresentative : Regulation22RefundOrderJoin :=
 
 example : Regulation22RefundOrderJoinCompliant
     regulation22RefundToRepresentative := by
-  decide
+  simp [Regulation22RefundOrderJoinCompliant, Regulation22Compliant,
+    Regulation22RefundOrderDetailsCompliant, regulation22RefundToRepresentative,
+    regulation22ValidRefundJoin]
 
 def regulation22RefundToRespondent : Regulation22RefundOrderJoin :=
   { regulation22ValidRefundJoin with
@@ -19405,7 +20227,9 @@ def regulation22RefundToRespondent : Regulation22RefundOrderJoin :=
 
 example : Regulation22RefundOrderJoinCompliant
     regulation22RefundToRespondent := by
-  decide
+  simp [Regulation22RefundOrderJoinCompliant, Regulation22Compliant,
+    Regulation22RefundOrderDetailsCompliant, regulation22RefundToRespondent,
+    regulation22ValidRefundJoin]
 
 def regulation22NoRefundToState : Regulation22RefundOrderJoin :=
   { regulation22ValidRefundJoin with
@@ -19416,7 +20240,9 @@ def regulation22NoRefundToState : Regulation22RefundOrderJoin :=
       } }
 
 example : Regulation22RefundOrderJoinCompliant regulation22NoRefundToState := by
-  decide
+  simp [Regulation22RefundOrderJoinCompliant, Regulation22Compliant,
+    Regulation22RefundOrderDetailsCompliant, regulation22NoRefundToState,
+    regulation22ValidRefundJoin]
 
 def regulation22UnpaidStateCosts : Regulation22RefundOrderJoin :=
   { regulation22ValidRefundJoin with
@@ -19427,7 +20253,9 @@ def regulation22UnpaidStateCosts : Regulation22RefundOrderJoin :=
 
 example : ¬ Regulation22RefundOrderJoinCompliant
     regulation22UnpaidStateCosts := by
-  decide
+  simp [Regulation22RefundOrderJoinCompliant, Regulation22Compliant,
+    Regulation22RefundOrderDetailsCompliant, regulation22UnpaidStateCosts,
+    regulation22ValidRefundJoin]
 
 def regulation22WrongPriorPaymentOrder : Regulation22RefundOrderJoin :=
   { regulation22ValidRefundJoin with
@@ -19438,7 +20266,9 @@ def regulation22WrongPriorPaymentOrder : Regulation22RefundOrderJoin :=
 
 example : ¬ Regulation22RefundOrderJoinCompliant
     regulation22WrongPriorPaymentOrder := by
-  decide
+  simp [Regulation22RefundOrderJoinCompliant, Regulation22Compliant,
+    Regulation22RefundOrderDetailsCompliant, regulation22WrongPriorPaymentOrder,
+    regulation22ValidRefundJoin]
 
 
 /-! ## Regulation 23 final-order and Regulation 32 service regressions -/
@@ -19590,7 +20420,17 @@ def regulation23ComplainantJoin : Regulation23ComplainantTo32ServiceJoin :=
 
 example : Regulation23To32ServiceBundleCompliant
     regulation23RespondentJoin regulation23ComplainantJoin := by
-  decide
+  simp [Regulation23To32ServiceBundleCompliant,
+    Regulation23RespondentTo32ServiceJoinCompliant,
+    Regulation23RespondentServiceIdentityLinked,
+    Regulation23ComplainantTo32ServiceJoinCompliant,
+    Regulation23ComplainantServiceIdentityLinked,
+    Regulation23Compliant, Regulation32ReturnCompliant,
+    Regulation32ElectronicCompliant, Regulation32NonServiceCompliant,
+    Regulation32AmendedDocumentCompliant, Regulation32Compliant,
+    Regulation32AuthorityCompliant, IsRegulation32HandServiceActor,
+    regulation23RespondentJoin, regulation23ComplainantJoin,
+    regulation23ValidInterimOrder, regulation11To32ValidInPersonJoin]
 
 def regulation23WrongRespondentIdentity : Regulation23RespondentTo32ServiceJoin :=
   { regulation23RespondentJoin with
@@ -19601,7 +20441,12 @@ def regulation23WrongRespondentIdentity : Regulation23RespondentTo32ServiceJoin 
 
 example : ¬ Regulation23RespondentTo32ServiceJoinCompliant
     regulation23WrongRespondentIdentity := by
-  decide
+  simp [Regulation23RespondentTo32ServiceJoinCompliant,
+    Regulation23RespondentServiceIdentityLinked, Regulation23Compliant,
+    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
+    regulation23WrongRespondentIdentity, regulation23RespondentJoin,
+    regulation23ValidInterimOrder, regulation11To32ValidInPersonJoin]
 
 def regulation23WrongRespondentActorWhenAbsent : Regulation23RespondentTo32ServiceJoin :=
   { regulation23RespondentJoin with
@@ -19612,7 +20457,13 @@ def regulation23WrongRespondentActorWhenAbsent : Regulation23RespondentTo32Servi
 
 example : ¬ Regulation23RespondentTo32ServiceJoinCompliant
     regulation23WrongRespondentActorWhenAbsent := by
-  decide
+  simp [Regulation23RespondentTo32ServiceJoinCompliant,
+    Regulation23RespondentServiceIdentityLinked, Regulation23Compliant,
+    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
+    IsRegulation32HandServiceActor, regulation23WrongRespondentActorWhenAbsent,
+    regulation23RespondentJoin, regulation23ValidInterimOrder,
+    regulation11To32ValidInPersonJoin]
 
 def regulation23WrongComplainantWarrant : Regulation23ComplainantTo32ServiceJoin :=
   { regulation23ComplainantJoin with
@@ -19623,7 +20474,14 @@ def regulation23WrongComplainantWarrant : Regulation23ComplainantTo32ServiceJoin
 
 example : ¬ Regulation23ComplainantTo32ServiceJoinCompliant
     regulation23WrongComplainantWarrant := by
-  decide
+  simp [Regulation23ComplainantTo32ServiceJoinCompliant,
+    Regulation23ComplainantServiceIdentityLinked, Regulation23Compliant,
+    Regulation32Compliant, Regulation32AuthorityCompliant,
+    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
+    regulation23WrongComplainantWarrant, regulation23ComplainantJoin,
+    regulation23ValidInterimOrder, regulation11To32ValidInPersonJoin,
+    IsRegulation32HandServiceActor]
 
 
 
@@ -19692,7 +20550,15 @@ def regulation23ValidRespondentAlternativeService : Regulation23AlternativeServi
 
 example : Regulation23AlternativeServiceJoinCompliant
     regulation23ValidRespondentAlternativeService := by
-  decide
+  simp [Regulation23AlternativeServiceJoinCompliant,
+    Regulation23AlternativeServiceIdentityLinked,
+    Regulation23Compliant, Regulation32ReturnCompliant,
+    Regulation32NonServiceCompliant, LikelihoodAssessment.ServiceRequesterDetermined,
+    IsRegulation32HandServiceActor,
+    regulation23ValidRespondentAlternativeService,
+    regulation23ValidAlternativeNonServiceReturn,
+    regulation23ValidAlternativeNonServiceFacts,
+    regulation23ValidInterimOrder, regulation11To32ValidInPersonJoin]
 
 def regulation23AlternativeWrongForm41Identity : Regulation23AlternativeServiceJoin :=
   { regulation23ValidRespondentAlternativeService with
@@ -19703,7 +20569,14 @@ def regulation23AlternativeWrongForm41Identity : Regulation23AlternativeServiceJ
 
 example : ¬ Regulation23AlternativeServiceJoinCompliant
     regulation23AlternativeWrongForm41Identity := by
-  decide
+  simp [Regulation23AlternativeServiceJoinCompliant,
+    Regulation23AlternativeServiceIdentityLinked, Regulation23Compliant,
+    Regulation32ReturnCompliant, Regulation32NonServiceCompliant,
+    IsRegulation32HandServiceActor, regulation23AlternativeWrongForm41Identity,
+    regulation23ValidRespondentAlternativeService,
+    regulation23ValidAlternativeNonServiceReturn,
+    regulation23ValidAlternativeNonServiceFacts,
+    regulation23ValidInterimOrder, regulation11To32ValidInPersonJoin]
 
 def regulation23AlternativeWrongServiceRequester : Regulation23AlternativeServiceJoin :=
   { regulation23ValidRespondentAlternativeService with
@@ -19714,7 +20587,14 @@ def regulation23AlternativeWrongServiceRequester : Regulation23AlternativeServic
 
 example : ¬ Regulation23AlternativeServiceJoinCompliant
     regulation23AlternativeWrongServiceRequester := by
-  decide
+  simp [Regulation23AlternativeServiceJoinCompliant,
+    Regulation23AlternativeServiceIdentityLinked, Regulation23Compliant,
+    Regulation32ReturnCompliant, Regulation32NonServiceCompliant,
+    IsRegulation32HandServiceActor, regulation23AlternativeWrongServiceRequester,
+    regulation23ValidRespondentAlternativeService,
+    regulation23ValidAlternativeNonServiceReturn,
+    regulation23ValidAlternativeNonServiceFacts,
+    regulation23ValidInterimOrder, regulation11To32ValidInPersonJoin]
 
 def regulation23AlternativeMissingForm42 : Regulation23AlternativeServiceJoin :=
   { regulation23ValidRespondentAlternativeService with
@@ -19725,7 +20605,14 @@ def regulation23AlternativeMissingForm42 : Regulation23AlternativeServiceJoin :=
 
 example : ¬ Regulation23AlternativeServiceJoinCompliant
     regulation23AlternativeMissingForm42 := by
-  decide
+  simp [Regulation23AlternativeServiceJoinCompliant,
+    Regulation23AlternativeServiceIdentityLinked, Regulation23Compliant,
+    Regulation32ReturnCompliant, Regulation32NonServiceCompliant,
+    IsRegulation32HandServiceActor, regulation23AlternativeMissingForm42,
+    regulation23ValidRespondentAlternativeService,
+    regulation23ValidAlternativeNonServiceReturn,
+    regulation23ValidAlternativeNonServiceFacts,
+    regulation23ValidInterimOrder, regulation11To32ValidInPersonJoin]
 
 
 
@@ -19745,7 +20632,7 @@ def regulation24NoChange : Regulation24ExtendedDateNotice :=
     forms40And41CapturedOnICMSAndRepositoryAfterService := False }
 
 example : Regulation24Compliant regulation24NoChange := by
-  decide
+  simp [Regulation24Compliant, Regulation24FormsRequired, regulation24NoChange]
 
 def regulation24DischargeOnly : Regulation24ExtendedDateNotice :=
   { regulation24NoChange with
@@ -19754,7 +20641,8 @@ def regulation24DischargeOnly : Regulation24ExtendedDateNotice :=
       formsServedOnComplainantAndRespondentByHandOrElectronically := True }
 
 example : Regulation24Compliant regulation24DischargeOnly := by
-  decide
+  simp [Regulation24Compliant, Regulation24FormsRequired,
+    regulation24DischargeOnly, regulation24NoChange]
 
 def regulation24Extended : Regulation24ExtendedDateNotice :=
   { regulation24DischargeOnly with
@@ -19762,7 +20650,8 @@ def regulation24Extended : Regulation24ExtendedDateNotice :=
       extendedDateNoticeCorrespondsSubstantiallyWithForm32 := True }
 
 example : Regulation24Compliant regulation24Extended := by
-  decide
+  simp [Regulation24Compliant, Regulation24FormsRequired,
+    regulation24Extended, regulation24DischargeOnly, regulation24NoChange]
 
 def regulation24ExtendedWithoutForm31Trigger : Regulation24ExtendedDateNotice :=
   { regulation24Extended with
@@ -19770,21 +20659,26 @@ def regulation24ExtendedWithoutForm31Trigger : Regulation24ExtendedDateNotice :=
       orderOrDischargeCorrespondsSubstantiallyWithForm31 := False }
 
 example : ¬ Regulation24Compliant regulation24ExtendedWithoutForm31Trigger := by
-  decide
+  simp [Regulation24Compliant, Regulation24FormsRequired,
+    regulation24ExtendedWithoutForm31Trigger, regulation24Extended,
+    regulation24DischargeOnly, regulation24NoChange]
 
 def regulation24ExtendedMissingForm32 : Regulation24ExtendedDateNotice :=
   { regulation24Extended with
       extendedDateNoticeCorrespondsSubstantiallyWithForm32 := False }
 
 example : ¬ Regulation24Compliant regulation24ExtendedMissingForm32 := by
-  decide
+  simp [Regulation24Compliant, Regulation24FormsRequired,
+    regulation24ExtendedMissingForm32, regulation24Extended,
+    regulation24DischargeOnly, regulation24NoChange]
 
 def regulation24UnableWithoutAnyForm : Regulation24ExtendedDateNotice :=
   { regulation24NoChange with
       clerkUnableToServeOneOrBothParties := True }
 
 example : ¬ Regulation24Compliant regulation24UnableWithoutAnyForm := by
-  decide
+  simp [Regulation24Compliant, Regulation24FormsRequired,
+    regulation24UnableWithoutAnyForm, regulation24NoChange]
 
 def regulation24ValidPartyServiceJoin : Regulation24PartyServiceJoin :=
   { notice := regulation24Extended
@@ -19820,7 +20714,15 @@ def regulation24ValidPartyServiceJoin : Regulation24PartyServiceJoin :=
 
 example : Regulation24PartyServiceJoinCompliant
     regulation24ValidPartyServiceJoin := by
-  decide
+  simp [Regulation24PartyServiceJoinCompliant,
+    Regulation24PartyServiceIdentityLinked, Regulation24Compliant,
+    Regulation24FormsRequired, Regulation32Compliant,
+    Regulation32AuthorityCompliant, Regulation32ReturnCompliant,
+    Regulation32ElectronicCompliant, Regulation32NonServiceCompliant,
+    Regulation32AmendedDocumentCompliant, IsRegulation32HandServiceActor,
+    regulation24ValidPartyServiceJoin, regulation24Extended,
+    regulation24DischargeOnly, regulation24NoChange,
+    regulation11To32ValidInPersonJoin]
 
 def regulation24ValidComplainantServiceJoin : Regulation24PartyServiceJoin :=
   { regulation24ValidPartyServiceJoin with
@@ -19835,7 +20737,15 @@ def regulation24ValidComplainantServiceJoin : Regulation24PartyServiceJoin :=
 
 example : Regulation24PartyServiceJoinCompliant
     regulation24ValidComplainantServiceJoin := by
-  decide
+  simp [Regulation24PartyServiceJoinCompliant,
+    Regulation24PartyServiceIdentityLinked, Regulation24Compliant,
+    Regulation24FormsRequired, Regulation32Compliant,
+    Regulation32AuthorityCompliant, Regulation32ReturnCompliant,
+    Regulation32ElectronicCompliant, Regulation32NonServiceCompliant,
+    Regulation32AmendedDocumentCompliant, IsRegulation32HandServiceActor,
+    regulation24ValidComplainantServiceJoin, regulation24ValidPartyServiceJoin,
+    regulation24Extended, regulation24DischargeOnly, regulation24NoChange,
+    regulation11To32ValidInPersonJoin]
 
 def regulation24WrongForm32Identity : Regulation24PartyServiceJoin :=
   { regulation24ValidPartyServiceJoin with
@@ -19846,7 +20756,15 @@ def regulation24WrongForm32Identity : Regulation24PartyServiceJoin :=
 
 example : ¬ Regulation24PartyServiceJoinCompliant
     regulation24WrongForm32Identity := by
-  decide
+  simp [Regulation24PartyServiceJoinCompliant,
+    Regulation24PartyServiceIdentityLinked, Regulation24Compliant,
+    Regulation24FormsRequired, Regulation32Compliant,
+    Regulation32AuthorityCompliant, Regulation32ReturnCompliant,
+    Regulation32ElectronicCompliant, Regulation32NonServiceCompliant,
+    Regulation32AmendedDocumentCompliant, IsRegulation32HandServiceActor,
+    regulation24WrongForm32Identity, regulation24ValidPartyServiceJoin,
+    regulation24Extended, regulation24DischargeOnly, regulation24NoChange,
+    regulation11To32ValidInPersonJoin]
 
 def regulation24WrongPartyIdentity : Regulation24PartyServiceJoin :=
   { regulation24ValidPartyServiceJoin with
@@ -19857,7 +20775,15 @@ def regulation24WrongPartyIdentity : Regulation24PartyServiceJoin :=
 
 example : ¬ Regulation24PartyServiceJoinCompliant
     regulation24WrongPartyIdentity := by
-  decide
+  simp [Regulation24PartyServiceJoinCompliant,
+    Regulation24PartyServiceIdentityLinked, Regulation24Compliant,
+    Regulation24FormsRequired, Regulation32Compliant,
+    Regulation32AuthorityCompliant, Regulation32ReturnCompliant,
+    Regulation32ElectronicCompliant, Regulation32NonServiceCompliant,
+    Regulation32AmendedDocumentCompliant, IsRegulation32HandServiceActor,
+    regulation24WrongPartyIdentity, regulation24ValidPartyServiceJoin,
+    regulation24Extended, regulation24DischargeOnly, regulation24NoChange,
+    regulation11To32ValidInPersonJoin]
 
 
 
@@ -19916,7 +20842,20 @@ def regulation24ValidAlternativeJoin : Regulation24AlternativeServiceJoin :=
 
 example : Regulation24AlternativeServiceJoinCompliant
     regulation24ValidAlternativeJoin := by
-  decide
+  simp [Regulation24AlternativeServiceJoinCompliant,
+    Regulation24AlternativeServiceIdentityLinked,
+    Regulation24Compliant, Regulation24FormsRequired,
+    Regulation32Compliant, Regulation32AuthorityCompliant,
+    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
+    LikelihoodAssessment.ServiceRequesterDetermined,
+    IsRegulation32HandServiceActor, regulation24ValidAlternativeJoin,
+    regulation24ValidAlternativeNotice, regulation24Extended,
+    regulation24DischargeOnly, regulation24NoChange,
+    regulation24ValidAlternativeFacts,
+    regulation23ValidAlternativeNonServiceReturn,
+    regulation23ValidAlternativeNonServiceFacts,
+    regulation11To32ValidInPersonJoin]
 
 def regulation24ValidComplainantAlternativeJoin : Regulation24AlternativeServiceJoin :=
   { regulation24ValidAlternativeJoin with
@@ -19930,7 +20869,20 @@ def regulation24ValidComplainantAlternativeJoin : Regulation24AlternativeService
 
 example : Regulation24AlternativeServiceJoinCompliant
     regulation24ValidComplainantAlternativeJoin := by
-  decide
+  simp [Regulation24AlternativeServiceJoinCompliant,
+    Regulation24AlternativeServiceIdentityLinked,
+    Regulation24Compliant, Regulation24FormsRequired,
+    Regulation32Compliant, Regulation32AuthorityCompliant,
+    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
+    LikelihoodAssessment.ServiceRequesterDetermined,
+    IsRegulation32HandServiceActor, regulation24ValidComplainantAlternativeJoin,
+    regulation24ValidAlternativeJoin, regulation24ValidAlternativeNotice,
+    regulation24Extended, regulation24DischargeOnly, regulation24NoChange,
+    regulation24ValidAlternativeFacts,
+    regulation23ValidAlternativeNonServiceReturn,
+    regulation23ValidAlternativeNonServiceFacts,
+    regulation11To32ValidInPersonJoin]
 
 def regulation24AlternativeWrongForm41Party : Regulation24AlternativeServiceJoin :=
   { regulation24ValidAlternativeJoin with
@@ -19941,7 +20893,20 @@ def regulation24AlternativeWrongForm41Party : Regulation24AlternativeServiceJoin
 
 example : ¬ Regulation24AlternativeServiceJoinCompliant
     regulation24AlternativeWrongForm41Party := by
-  decide
+  simp [Regulation24AlternativeServiceJoinCompliant,
+    Regulation24AlternativeServiceIdentityLinked,
+    Regulation24Compliant, Regulation24FormsRequired,
+    Regulation32Compliant, Regulation32AuthorityCompliant,
+    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
+    LikelihoodAssessment.ServiceRequesterDetermined,
+    IsRegulation32HandServiceActor, regulation24AlternativeWrongForm41Party,
+    regulation24ValidAlternativeJoin, regulation24ValidAlternativeNotice,
+    regulation24Extended, regulation24DischargeOnly, regulation24NoChange,
+    regulation24ValidAlternativeFacts,
+    regulation23ValidAlternativeNonServiceReturn,
+    regulation23ValidAlternativeNonServiceFacts,
+    regulation11To32ValidInPersonJoin]
 
 def regulation24AlternativeWrongRequester : Regulation24AlternativeServiceJoin :=
   { regulation24ValidAlternativeJoin with
@@ -19952,7 +20917,20 @@ def regulation24AlternativeWrongRequester : Regulation24AlternativeServiceJoin :
 
 example : ¬ Regulation24AlternativeServiceJoinCompliant
     regulation24AlternativeWrongRequester := by
-  decide
+  simp [Regulation24AlternativeServiceJoinCompliant,
+    Regulation24AlternativeServiceIdentityLinked,
+    Regulation24Compliant, Regulation24FormsRequired,
+    Regulation32Compliant, Regulation32AuthorityCompliant,
+    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
+    LikelihoodAssessment.ServiceRequesterDetermined,
+    IsRegulation32HandServiceActor, regulation24AlternativeWrongRequester,
+    regulation24ValidAlternativeJoin, regulation24ValidAlternativeNotice,
+    regulation24Extended, regulation24DischargeOnly, regulation24NoChange,
+    regulation24ValidAlternativeFacts,
+    regulation23ValidAlternativeNonServiceReturn,
+    regulation23ValidAlternativeNonServiceFacts,
+    regulation11To32ValidInPersonJoin]
 
 def regulation24AlternativeMissingForm41Capture : Regulation24AlternativeServiceJoin :=
   { regulation24ValidAlternativeJoin with
@@ -19963,7 +20941,20 @@ def regulation24AlternativeMissingForm41Capture : Regulation24AlternativeService
 
 example : ¬ Regulation24AlternativeServiceJoinCompliant
     regulation24AlternativeMissingForm41Capture := by
-  decide
+  simp [Regulation24AlternativeServiceJoinCompliant,
+    Regulation24AlternativeServiceIdentityLinked,
+    Regulation24Compliant, Regulation24FormsRequired,
+    Regulation32Compliant, Regulation32AuthorityCompliant,
+    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
+    LikelihoodAssessment.ServiceRequesterDetermined,
+    IsRegulation32HandServiceActor, regulation24AlternativeMissingForm41Capture,
+    regulation24ValidAlternativeJoin, regulation24ValidAlternativeNotice,
+    regulation24Extended, regulation24DischargeOnly, regulation24NoChange,
+    regulation24ValidAlternativeFacts,
+    regulation23ValidAlternativeNonServiceReturn,
+    regulation23ValidAlternativeNonServiceFacts,
+    regulation11To32ValidInPersonJoin]
 
 
 
@@ -20008,7 +20999,9 @@ def regulation25ValidWarrantJoin : Regulation25WarrantJoin :=
     } }
 
 example : Regulation25WarrantJoinCompliant regulation25ValidWarrantJoin := by
-  decide
+  simp [Regulation25WarrantJoinCompliant, Regulation25WarrantIdentityLinked,
+    Regulation25Compliant, regulation25ValidWarrantJoin,
+    regulation25ValidWarrantIssue]
 
 def regulation25WrongChosenStation : Regulation25WarrantJoin :=
   { regulation25ValidWarrantJoin with
@@ -20018,7 +21011,9 @@ def regulation25WrongChosenStation : Regulation25WarrantJoin :=
       } }
 
 example : ¬ Regulation25WarrantJoinCompliant regulation25WrongChosenStation := by
-  decide
+  simp [Regulation25WarrantJoinCompliant, Regulation25WarrantIdentityLinked,
+    Regulation25Compliant, regulation25WrongChosenStation,
+    regulation25ValidWarrantJoin, regulation25ValidWarrantIssue]
 
 def regulation25WrongWarrantInPoliceBundle : Regulation25WarrantJoin :=
   { regulation25ValidWarrantJoin with
@@ -20029,7 +21024,9 @@ def regulation25WrongWarrantInPoliceBundle : Regulation25WarrantJoin :=
 
 example : ¬ Regulation25WarrantJoinCompliant
     regulation25WrongWarrantInPoliceBundle := by
-  decide
+  simp [Regulation25WarrantJoinCompliant, Regulation25WarrantIdentityLinked,
+    Regulation25Compliant, regulation25WrongWarrantInPoliceBundle,
+    regulation25ValidWarrantJoin, regulation25ValidWarrantIssue]
 
 def regulation25NotSameDay : Regulation25WarrantJoin :=
   { regulation25ValidWarrantJoin with
@@ -20039,7 +21036,9 @@ def regulation25NotSameDay : Regulation25WarrantJoin :=
       } }
 
 example : ¬ Regulation25WarrantJoinCompliant regulation25NotSameDay := by
-  decide
+  simp [Regulation25WarrantJoinCompliant, Regulation25WarrantIdentityLinked,
+    Regulation25Compliant, regulation25NotSameDay,
+    regulation25ValidWarrantJoin, regulation25ValidWarrantIssue]
 
 def regulation25HandDeliveryWithoutCertifiedOrderCopy : Regulation25WarrantIssue :=
   { regulation25ValidWarrantIssue with
@@ -20047,7 +21046,9 @@ def regulation25HandDeliveryWithoutCertifiedOrderCopy : Regulation25WarrantIssue
 
 example : ¬ Regulation25Compliant
     regulation25HandDeliveryWithoutCertifiedOrderCopy := by
-  decide
+  simp [Regulation25Compliant,
+    regulation25HandDeliveryWithoutCertifiedOrderCopy,
+    regulation25ValidWarrantIssue]
 
 def regulation25ElectronicSubmission : Regulation25WarrantIssue :=
   { regulation25ValidWarrantIssue with
@@ -20055,7 +21056,8 @@ def regulation25ElectronicSubmission : Regulation25WarrantIssue :=
       protectionOrderCopyCertifiedIfHandDelivered := False }
 
 example : Regulation25Compliant regulation25ElectronicSubmission := by
-  decide
+  simp [Regulation25Compliant, regulation25ElectronicSubmission,
+    regulation25ValidWarrantIssue]
 
 
 
@@ -20113,7 +21115,9 @@ def regulation26ValidFurtherWarrantJoin : Regulation26FurtherWarrantJoin :=
 
 example : Regulation26FurtherWarrantJoinCompliant
     regulation26ValidFurtherWarrantJoin := by
-  decide
+  simp [Regulation26FurtherWarrantJoinCompliant,
+    Regulation26FurtherWarrantIdentityLinked, Regulation26Compliant,
+    regulation26ValidFurtherWarrantJoin, regulation26ValidFurtherWarrant]
 
 def regulation26WrongExistingWarrantIdentity : Regulation26FurtherWarrantJoin :=
   { regulation26ValidFurtherWarrantJoin with
@@ -20124,7 +21128,10 @@ def regulation26WrongExistingWarrantIdentity : Regulation26FurtherWarrantJoin :=
 
 example : ¬ Regulation26FurtherWarrantJoinCompliant
     regulation26WrongExistingWarrantIdentity := by
-  decide
+  simp [Regulation26FurtherWarrantJoinCompliant,
+    Regulation26FurtherWarrantIdentityLinked, Regulation26Compliant,
+    regulation26WrongExistingWarrantIdentity,
+    regulation26ValidFurtherWarrantJoin, regulation26ValidFurtherWarrant]
 
 def regulation26WrongChosenStation : Regulation26FurtherWarrantJoin :=
   { regulation26ValidFurtherWarrantJoin with
@@ -20135,7 +21142,10 @@ def regulation26WrongChosenStation : Regulation26FurtherWarrantJoin :=
 
 example : ¬ Regulation26FurtherWarrantJoinCompliant
     regulation26WrongChosenStation := by
-  decide
+  simp [Regulation26FurtherWarrantJoinCompliant,
+    Regulation26FurtherWarrantIdentityLinked, Regulation26Compliant,
+    regulation26WrongChosenStation,
+    regulation26ValidFurtherWarrantJoin, regulation26ValidFurtherWarrant]
 
 def regulation26LateNotification : Regulation26FurtherWarrantJoin :=
   { regulation26ValidFurtherWarrantJoin with
@@ -20146,7 +21156,10 @@ def regulation26LateNotification : Regulation26FurtherWarrantJoin :=
 
 example : ¬ Regulation26FurtherWarrantJoinCompliant
     regulation26LateNotification := by
-  decide
+  simp [Regulation26FurtherWarrantJoinCompliant,
+    Regulation26FurtherWarrantIdentityLinked, Regulation26Compliant,
+    regulation26LateNotification,
+    regulation26ValidFurtherWarrantJoin, regulation26ValidFurtherWarrant]
 
 def regulation26MissingExistingWarrantStatement : Regulation26FurtherWarrant :=
   { regulation26ValidFurtherWarrant with
@@ -20154,14 +21167,16 @@ def regulation26MissingExistingWarrantStatement : Regulation26FurtherWarrant :=
 
 example : ¬ Regulation26Compliant
     regulation26MissingExistingWarrantStatement := by
-  decide
+  simp [Regulation26Compliant, regulation26MissingExistingWarrantStatement,
+    regulation26ValidFurtherWarrant]
 
 def regulation26NotCourtIssued : Regulation26FurtherWarrant :=
   { regulation26ValidFurtherWarrant with
       furtherWarrantAuthorisedAndIssuedByCourt := False }
 
 example : ¬ Regulation26Compliant regulation26NotCourtIssued := by
-  decide
+  simp [Regulation26Compliant, regulation26NotCourtIssued,
+    regulation26ValidFurtherWarrant]
 
 def regulation26ElectronicSubmissionModes : Regulation26FurtherWarrant :=
   { regulation26ValidFurtherWarrant with
@@ -20169,21 +21184,24 @@ def regulation26ElectronicSubmissionModes : Regulation26FurtherWarrant :=
       policeSubmissionMode := .electronic }
 
 example : Regulation26Compliant regulation26ElectronicSubmissionModes := by
-  decide
+  simp [Regulation26Compliant, regulation26ElectronicSubmissionModes,
+    regulation26ValidFurtherWarrant]
 
 def regulation26LostExistingWarrant : Regulation26FurtherWarrant :=
   { regulation26ValidFurtherWarrant with
       existingWarrantDisposition := .lost }
 
 example : Regulation26Compliant regulation26LostExistingWarrant := by
-  decide
+  simp [Regulation26Compliant, regulation26LostExistingWarrant,
+    regulation26ValidFurtherWarrant]
 
 def regulation26DestroyedExistingWarrant : Regulation26FurtherWarrant :=
   { regulation26ValidFurtherWarrant with
       existingWarrantDisposition := .destroyed }
 
 example : Regulation26Compliant regulation26DestroyedExistingWarrant := by
-  decide
+  simp [Regulation26Compliant, regulation26DestroyedExistingWarrant,
+    regulation26ValidFurtherWarrant]
 
 
 
@@ -20209,10 +21227,11 @@ def regulation27ValidElectronicBreach : Regulation27BreachAffidavit :=
       electronicCopiesNeedNotBeCertified := True }
 
 example : Regulation27Compliant regulation27ValidPaperBreach := by
-  decide
+  simp [Regulation27Compliant, regulation27ValidPaperBreach]
 
 example : Regulation27Compliant regulation27ValidElectronicBreach := by
-  decide
+  simp [Regulation27Compliant, regulation27ValidElectronicBreach,
+    regulation27ValidPaperBreach]
 
 def regulation27ValidBreachReportJoin : Regulation27BreachReportJoin :=
   { affidavit := regulation27ValidPaperBreach
@@ -20244,7 +21263,9 @@ def regulation27ValidBreachReportJoin : Regulation27BreachReportJoin :=
 
 example : Regulation27BreachReportJoinCompliant
     regulation27ValidBreachReportJoin := by
-  decide
+  simp [Regulation27BreachReportJoinCompliant,
+    Regulation27BreachIdentityLinked, Regulation27Compliant,
+    regulation27ValidBreachReportJoin, regulation27ValidPaperBreach]
 
 def regulation27WrongBreachedTerm : Regulation27BreachReportJoin :=
   { regulation27ValidBreachReportJoin with
@@ -20255,7 +21276,10 @@ def regulation27WrongBreachedTerm : Regulation27BreachReportJoin :=
 
 example : ¬ Regulation27BreachReportJoinCompliant
     regulation27WrongBreachedTerm := by
-  decide
+  simp [Regulation27BreachReportJoinCompliant,
+    Regulation27BreachIdentityLinked, Regulation27Compliant,
+    regulation27WrongBreachedTerm, regulation27ValidBreachReportJoin,
+    regulation27ValidPaperBreach]
 
 def regulation27WrongWarrantInBundle : Regulation27BreachReportJoin :=
   { regulation27ValidBreachReportJoin with
@@ -20266,20 +21290,25 @@ def regulation27WrongWarrantInBundle : Regulation27BreachReportJoin :=
 
 example : ¬ Regulation27BreachReportJoinCompliant
     regulation27WrongWarrantInBundle := by
-  decide
+  simp [Regulation27BreachReportJoinCompliant,
+    Regulation27BreachIdentityLinked, Regulation27Compliant,
+    regulation27WrongWarrantInBundle, regulation27ValidBreachReportJoin,
+    regulation27ValidPaperBreach]
 
 def regulation27PaperOrderNotCertified : Regulation27BreachAffidavit :=
   { regulation27ValidPaperBreach with
       certifiedCopyOfProtectionOrderSubmitted := False }
 
 example : ¬ Regulation27Compliant regulation27PaperOrderNotCertified := by
-  decide
+  simp [Regulation27Compliant, regulation27PaperOrderNotCertified,
+    regulation27ValidPaperBreach]
 
 def regulation27AffidavitNotHandedToPolice : Regulation27BreachAffidavit :=
   { regulation27ValidPaperBreach with affidavitHandedToPolice := False }
 
 example : ¬ Regulation27Compliant regulation27AffidavitNotHandedToPolice := by
-  decide
+  simp [Regulation27Compliant, regulation27AffidavitNotHandedToPolice,
+    regulation27ValidPaperBreach]
 
 
 
