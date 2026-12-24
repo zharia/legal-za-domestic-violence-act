@@ -14649,7 +14649,7 @@ example : ¬ HarassmentQualifies
 /-- The repeated-delivery limb accepts repeated sending/delivery. -/
 example : HarassmentQualifies
     { harassmentBaseFacts with
-      mechanism := .repeatedSendingOrDeliveryOfCommunication
+      mechanism := .repeatedDeliveryOrPlacement
       repeatedSendingOrDeliveringPackageOrOtherObjectOccurred := True } := by
   simp [HarassmentQualifies, HarassmentQualifiesUnder, harassmentBaseFacts]
 
@@ -14657,7 +14657,7 @@ example : HarassmentQualifies
 the repeated-delivery limb. -/
 example : HarassmentQualifies
     { harassmentBaseFacts with
-      mechanism := .repeatedSendingOrDeliveryOfCommunication
+      mechanism := .repeatedDeliveryOrPlacement
       communicationEvidence := some {
         identity := 4410
         content := .nonElectronic {
@@ -14675,7 +14675,7 @@ example : HarassmentQualifies
 alternative and does not inherit a repetition requirement. -/
 example : HarassmentQualifies
     { harassmentBaseFacts with
-      mechanism := .repeatedSendingOrDeliveryOfCommunication
+      mechanism := .repeatedDeliveryOrPlacement
       packageOrOtherObjectLeftWhereTheyMayBeFoundByOrBroughtToComplainantAttention := True } := by
   simp [HarassmentQualifies, HarassmentQualifiesUnder, harassmentBaseFacts]
 
@@ -14683,7 +14683,7 @@ example : HarassmentQualifies
 does not satisfy the repeated-delivery route. -/
 example : ¬ HarassmentQualifies
     { harassmentBaseFacts with
-      mechanism := .repeatedSendingOrDeliveryOfCommunication } := by
+      mechanism := .repeatedDeliveryOrPlacement } := by
   simp [HarassmentQualifies, HarassmentQualifiesUnder, harassmentBaseFacts]
 
 /-- Unauthorised access to the complainant's communication is its own limb. -/
