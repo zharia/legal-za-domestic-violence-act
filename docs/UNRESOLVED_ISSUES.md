@@ -816,3 +816,10 @@ This is a substantive correction to the earlier AR-043/AR-044 description: furth
 The exact-head run 51663690246 for the section 6 lifecycle tranche failed at the verification theorem projection in `DomesticViolence/Verification.lean:2460`. The section 6 model files compiled; whitespace, proof-hole scan, Lake resolution and the full Lean build passed. The executable inventory step exposed an over-deep conjunction projection. Corrected in `428adf5551ce9a5d89401efb70ec1bcd36c3359f`; acceptance awaits exact-head CI for the current combined code.
 
 A second Act-only increment adds provider identity continuity for DVA s 5B: the believed-capable provider, direction target and responding provider; the provider actually served (which starts the five-ordinary-court-day clock); and the hosting/disclosing provider that receives the removal/disable-access order. Positive and mismatched-identity regressions are in `Verification.lean`. Source note: `source/section-5b-provider-identity-continuity-2026-12-24.md`. U-087 remains OPEN until exact-head CI succeeds and the evidence lifecycle coverage is reconciled. No regulations or forms are being formalised in this increment.
+
+
+## U-087 — section 6 correction verified; section 5B identity chain extended (24 December 2026)
+
+The section 6 projection correction at code commit `428adf5551ce9a5d89401efb70ec1bcd36c3359f` has exact-head workflow run 51666910424 completed successfully: whitespace, proof-hole scan, Lake resolution, full Lean build and executable model inventory all passed. This supersedes the earlier failed run 51663690246, whose sole blocking error was the over-deep projection at Verification.lean:2460.
+
+The subsequent section 5B identity increment now joins direction and service provider identities as one chain, while keeping the hosting/disclosure provider for a s 5B(6) removal order distinct where appropriate. Current code head: `2b0a24ec44740eabe0f8f518cacfb930731a18de`. Exact-head CI is not yet confirmed for this later head. U-087 remains OPEN.
