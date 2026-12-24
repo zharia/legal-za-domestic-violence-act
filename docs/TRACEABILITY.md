@@ -2228,3 +2228,13 @@ Implemented in `DomesticViolence/Reporting.lean`; regressions in `DomesticViolen
 
 
 **Second CI correction record:** corrected-head workflow [51678734363](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51678734363) built the project but executable inventory found an orphaned section 2B documentation comment left at the old insertion point after relocating the declaration. Removed that orphan in commit `36b7edf12e7955b3ba4d1ea71804c22e04ddb21e`. The actual s 2B protected-person predicate is now after its s 2B report-definition dependency. Exact-head CI for this cleanup is pending; acceptance remains withheld.
+
+
+## Section 2A occupational eligibility and section 2B identity boundaries — 25 December 2026
+
+| Provision | Source → Lean | Regression / boundary |
+|---|---|---|
+| s 2A(2), read with s 1 “functionary” | `Section2AFunctionaryDefinitionLink` / `Section2AFunctionaryDefinitionLinkedCompliant` in `Reporting.lean`; `FunctionaryQualification` / `IsFunctionary` in `Definitions.lean`. | Reporter identity is bound to a qualification satisfying an enacted section 1 route. Course-of-duties, evaluation, reasonable-grounds determination, timeliness and report mechanics remain separate mandatory conditions. Qualification projection and identity-mismatch regressions are in the executable inventory. |
+| s 2B(1)–(2), read with s 1 protected-person and recipient definitions | `Section2BAdultReporterDefinitionLink`, `Section2BProtectedComplainantLink`, `Section2BRecipientDefinitionLink` and their linked-compliance predicates in `Reporting.lean`. | Adult reporter is bound to age ≥18; protected complainant is separately bound to the protected class and section 1 target; initial and prescribed-submission recipients are independently qualified. No reporter/complainant or cross-stage recipient identity equality is invented. |
+
+Implementation record: `source/section-2a-2b-occupational-and-identity-safeguards-2026-12-25.md`. Exact-head workflow [51678849950](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51678849950) passed all stages, including executable model inventory, at code head `36b7edf12e7955b3ba4d1ea71804c22e04ddb21e`. This closes the stated bounded implementation checkpoint only; it does not close A1, A3, the complete s 2A–2B source audit or independent legal review.
