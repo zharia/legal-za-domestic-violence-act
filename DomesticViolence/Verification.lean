@@ -1466,7 +1466,7 @@ example :
           respondent := 2
           basis := .marriage }
         principalSubjectedOrAllegedlySubjected := True
-        personIsChildInCareOfPrincipal := False
+        personIsChildInCareOfPrincipal := False }
       principalRelationshipEvidence := s4MarriageRelationshipLink } } := by
   simp [Section4ComplainantDefinitionLinkedCompliant,
     Section4ApplicationPermitted, ComplainantDefinitionAssessment.Qualifies, IsChild,
@@ -1494,7 +1494,7 @@ example :
           respondent := 2
           basis := .marriage }
         principalSubjectedOrAllegedlySubjected := True
-        personIsChildInCareOfPrincipal := True
+        personIsChildInCareOfPrincipal := True }
       principalRelationshipEvidence := s4MarriageRelationshipLink } } := by
   simp [Section4ComplainantDefinitionLinkedCompliant,
     Section4ApplicationPermitted, ComplainantDefinitionAssessment.Qualifies, IsChild,
@@ -1521,7 +1521,7 @@ example :
           respondent := 2
           basis := .marriage }
         principalSubjectedOrAllegedlySubjected := True
-        personIsChildInCareOfPrincipal := False
+        personIsChildInCareOfPrincipal := False }
       principalRelationshipEvidence := s4MarriageRelationshipLink } } := by
   simp [Section4ComplainantDefinitionLinkedCompliant,
     Section4ApplicationPermitted, ComplainantDefinitionAssessment.Qualifies, IsChild,
@@ -1548,7 +1548,7 @@ example :
           respondent := 2
           basis := .marriage }
         principalSubjectedOrAllegedlySubjected := True
-        personIsChildInCareOfPrincipal := True
+        personIsChildInCareOfPrincipal := True }
       principalRelationshipEvidence := s4MarriageRelationshipLink } } := by
   simp [Section4ComplainantDefinitionLinkedCompliant,
     Section4ApplicationPermitted, ComplainantDefinitionAssessment.Qualifies,
@@ -1613,7 +1613,7 @@ example :
           respondent := 2
           basis := .marriage }
         principalSubjectedOrAllegedlySubjected := False
-        personIsChildInCareOfPrincipal := True
+        personIsChildInCareOfPrincipal := True }
       principalRelationshipEvidence := s4MarriageRelationshipLink } } := by
   simp [Section4ComplainantDefinitionLinkedCompliant,
     Section4ApplicationPermitted, ComplainantDefinitionAssessment.Qualifies, IsChild,
