@@ -5477,3 +5477,21 @@ Source note: `source/section-6a-proclamation-evidence-completeness-formalisation
 The signed Act 14/2021 Gazette retains “stalking” within harassment para (a)(i), while deleting the standalone definition and separate domestic-violence list item. The DOJ consolidated omission remains a tracked secondary-publication variance. The existing Lean mechanism and regressions already implement the Gazette wording; no code change was needed. U-053 is closed for controlling-text selection. Source note: `source/u-053-stalking-harassment-disposition-2026-12-24.md`.
 
 A1 remains the earliest incomplete gate because B1 nested source-unit reconciliation and independent legal review remain open. The separate A3 section 6A evidence-gate hardening is verified at exact head `d28c6f7bb874b1aacbf69b9c8ad2feb2d0d9e65e`, CI [51612370815](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51612370815).
+
+
+## 24 December 2026 — A1/B1 section 10 source hierarchy reconciliation
+
+**Scope:** A1 source-to-unit reconciliation; DVA s 10; Act 14/2021 s 16; GG 45824 printed p. 52; original Act 116/1998, GG 19537 printed p. 16.
+
+**Work completed:**
+- Created `source/b1-primary-source-reconciliation-section-10-2026-12-24.md`.
+- Reconciled the eight labelled B1 units into the correct hierarchy: s 10(1)(a)–(b), s 10(2)(a)–(c), and retained s 10(3).
+- Recorded the partial-substitution boundary and 14 April 2023 effective date; did not treat s 10(3) as replaced.
+- Updated all eight source-unit rows plus the component-heading row in `source/b1-source-unit-locator-ledger-2026-12-23.md`, including existing Lean correspondence.
+- Updated the 35-component A1 crosswalk and the controlling checklist.
+
+**Existing model pointers:** `Section10ApplicationFacts`, `Section10OppositionFacts`, `Section10VersionedOppositionFacts`, `Section10VersionedMeritsFacts`, `Section10ApplicationMeritsLink`, and `Section10OutcomeNoticeRecipientLink` in `DomesticViolence/ProceedingsAndCosts.lean`.
+
+**Verification:** documentation/source-only increment; no Lean declarations or proofs changed. The latest preceding exact-head Lean acceptance remains [run 51622924166](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51622924166) for code head `5eeb7e09bf4fb0f87362da65d3505ebe55ee89ec`. A CI run for the resulting documentation head is to be checked separately; no new Lean acceptance is claimed.
+
+**Residual boundary:** B2 AR-062–065 remain partial; A1 remains open; independent South African legal review remains outstanding. This tranche does not close s 10 or the Act. The next B1 source tranche is section 11, while downstream semantic work remains subject to the controlling A1 gate.
