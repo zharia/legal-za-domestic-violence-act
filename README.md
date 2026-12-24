@@ -719,3 +719,8 @@ Regulation 20 now has identity-linked joins for Form 23 electronic removal-order
 - [R.3289 subregulation source-unit ledger](source/r3289-subregulation-unit-ledger-2026-12-24.md)
 
 Exact-head full CI [51583375303](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51583375303) passed against code head `87f192e323b83a4e1454a6058c0d998ea5967c27`. The Act remains incomplete. Next: Regulations 21–22, then 23–31.
+
+
+## Latest formalisation increment — section 1 harassment threshold scope
+
+The model now represents both plausible readings of the trailing belief-of-harm clause in DVA s 1(1), “harassment”, para (a): applying to both following and loitering, or only to loitering. The prior common-scope reading remains the explicit default pending independent legal interpretation. Candidate source-unit IDs and positive/negative regressions are recorded in [the formalisation note](source/section-1-harassment-belief-clause-scope-2026-12-24.md). U-078 remains open; this is not a whole-Act completion claim.
