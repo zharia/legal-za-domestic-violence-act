@@ -287,4 +287,47 @@ def Section5CExistingOrdersCompliant (f : Section5CExistingOrdersFacts) : Prop :
           (¬ f.reliefIssuedNotwithstandingOtherOrder →
             f.newOrderDoesNotContradictExistingOrders))))
 
+
+/-- Section 5B(1)(b): the provider selected for a direction must be the
+same provider the court believes can furnish the particulars. Identity is
+kept explicit rather than inferred from the provider's role label. -/
+structure Section5BDirectionProviderIdentityLink where
+  gateway : Section5BDirectionGateway
+  believedCapableProviderIdentity : Nat
+  directionTargetProviderIdentity : Nat
+  respondingProviderIdentity : Nat
+
+def Section5BDirectionProviderIdentityLinked
+    (link : Section5BDirectionProviderIdentityLink) : Prop :=
+  Section5BDirectionPermitted link.gateway ∧
+    link.believedCapableProviderIdentity = link.directionTargetProviderIdentity ∧
+    link.directionTargetProviderIdentity = link.respondingProviderIdentity
+
+theorem section5b_direction_provider_identity_is_continuous
+    (link : Section5BDirectionProviderIdentityLink)
+    (h : Section5BDirectionProviderIdentityLinked link) :
+    link.believedCapableProviderIdentity = link.directionTargetProviderIdentity ∧
+      link.directionTargetProviderIdentity = link.respondingProviderIdentity :=
+  h.2
+
+/-- Section 5B(6)(a): a removal/disable-access order is directed to the
+provider whose service is actually used to host or disclose the relevant
+communication. The order recipient must be that same provider. -/
+structure Section5BRemovalOrderProviderIdentityLink where
+  facts : Section5BRemovalOrderFacts
+  hostingOrDisclosureProviderIdentity : Nat
+  removalOrderRecipientIdentity : Nat
+
+def Section5BRemovalOrderProviderIdentityLinked
+    (link : Section5BRemovalOrderProviderIdentityLink) : Prop :=
+  Section5BRemovalOrderDuty link.facts ∧
+    link.facts.providerHostsOrDisclosesCommunication ∧
+    link.hostingOrDisclosureProviderIdentity = link.removalOrderRecipientIdentity
+
+theorem section5b_removal_order_targets_hosting_or_disclosing_provider
+    (link : Section5BRemovalOrderProviderIdentityLink)
+    (h : Section5BRemovalOrderProviderIdentityLinked link) :
+    link.hostingOrDisclosureProviderIdentity = link.removalOrderRecipientIdentity :=
+  h.2.2
+
 end DomesticViolenceAct
