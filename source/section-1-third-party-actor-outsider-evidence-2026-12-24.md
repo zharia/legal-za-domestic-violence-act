@@ -59,3 +59,8 @@ Exact-head CI for the final code head is pending. Do not close U-086 until the f
 
 
 **Verification progress (24 December 2026):** corrected core implementation and initial regression suite at code head `6e78a2820de497e853e61c113f2641cfe416dcbd` passed exact-head CI [51652148213](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51652148213), including full Lean build and executable model inventory. Additional independent regressions were then added to demonstrate that each respondent-involvement limb (conspiracy, procurement, use) and each actor-conduct limb (commission, aiding) remains independently available. The final expanded code head is `d2b939206c1468cf29d05c7616a6e544f6852459`; its build stage has passed and executable inventory is still running in [51652300281](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51652300281). U-086 remains open pending that exact-head result.
+
+
+## Final exact-head acceptance — 24 December 2026
+
+The expanded code head `d2b939206c1468cf29d05c7616a6e544f6852459` passed exact-head full CI [51652300281](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51652300281), including Lean build and executable model inventory. This accepts the bounded definition-level and attribution-level links and the expanded regressions preserving all five attribution/conduct alternatives. U-086 is resolved within that scope. The six exclusion propositions remain formal evidence inputs; provenance, admissibility, factual assessment and judicial findings are not supplied by Lean.
