@@ -55,6 +55,29 @@ theorem section4_application_applicant_meets_complainant_definition
     link.applicantIdentity = link.complainantAssessment.person ∧
       link.complainantAssessment.Qualifies := h.2
 
+/-- Section 4(1)(a) and (b)(i): the court receiving the application
+must be the section 1 defined class of magistrates' court for a district.
+This identity link does not itself establish territorial jurisdiction:
+the separate courtHasJurisdiction assessment remains an independent
+application condition. -/
+structure Section4CourtDefinitionLink where
+  application : Section4ApplicationFacts
+  applicationCourtIdentity : Nat
+  qualifiedCourtIdentity : Nat
+  courtQualification : CourtQualification
+
+def Section4CourtDefinitionLinkedPermitted
+    (link : Section4CourtDefinitionLink) : Prop :=
+  Section4ApplicationPermitted link.application ∧
+    link.applicationCourtIdentity = link.qualifiedCourtIdentity ∧
+    IsDvaCourt link.courtQualification
+
+theorem section4_application_requires_qualified_same_court
+    (link : Section4CourtDefinitionLink)
+    (h : Section4CourtDefinitionLinkedPermitted link) :
+    link.applicationCourtIdentity = link.qualifiedCourtIdentity ∧
+      IsDvaCourt link.courtQualification := h.2
+
 /-- Section 4(4): a child may apply personally, or another person may
 apply on the child's behalf. This is a capacity gateway only; the statute
 does not make parental, guardian or other-person consent or assistance a
