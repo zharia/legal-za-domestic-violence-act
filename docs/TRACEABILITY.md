@@ -2097,3 +2097,9 @@ The s 5B(11)(b)-(d) routes now project independently into s 17(3): materially fa
 The offence projections preserve the distinct statutory offence routes and do not collapse them into one generic failure. The amendment chronology remains: Act 14 of 2021 substituted s 17 with effect from 14 April 2023; Act 15 of 2023 added the declaration alternative to s 17(1)(d) with effect from 3 April 2024. The existing date gate for subsections (2)-(4) remains applicable.
 
 Implementation note: source/section-5b-notification-and-section-17-offence-continuity-2026-12-24.md. Exact-head CI for this latest code head is pending.
+
+
+## Section 4(7) route and document traceability (24 December 2026)
+
+The s 4(7)(a) capture route now distinguishes both s 4(1)(b) filing classes: ordinary s 4(1)(b)(i) and urgent direct s 4(1)(b)(ii). Capture applies to both. The separate s 4(7)(b) immediate-submission duty is activated only for the ordinary route, and the submitted application must be the same document as the captured application. The urgent route requires the statutory urgency, timing and court-direction gateway but does not acquire the ordinary submission requirement. This does not certify actual repository availability or directive issuance.
+
