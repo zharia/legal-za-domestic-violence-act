@@ -19933,7 +19933,9 @@ def regulation21ValidProviderListJoin : Regulation21ProviderListJoin :=
       listVersionOnDepartmentWebsite := 4
       listVersionDeliveredToJustice := 4
       communicationsDGIdentity := 70
-      justiceDGRecipientIdentity := 70
+      changeNoticeRecipientDGIdentity := 70
+      justiceDGRecipientIdentity := 71
+      justiceDGTargetIdentity := 71
       amendmentIdentity := 212
       amendmentIdentityInPublishedList := 212
     } }
@@ -19962,7 +19964,7 @@ def regulation21WrongJusticeDGRecipient : Regulation21ProviderListJoin :=
   { regulation21ValidProviderListJoin with
       identityLink := {
         regulation21ValidProviderListJoin.identityLink with
-        justiceDGRecipientIdentity := 999
+        justiceDGTargetIdentity := 999
       } }
 
 example : ¬ Regulation21ProviderListJoinCompliant
@@ -19972,6 +19974,16 @@ example : ¬ Regulation21ProviderListJoinCompliant
     regulation21WrongJusticeDGRecipient, regulation21ValidProviderListJoin,
     regulation21ValidProviderList]
 
+/-- The Communications DG and Justice DG are distinct statutory recipients;
+the list workflow must not collapse their identities. -/
+example :
+    regulation21ValidProviderListJoin.identityLink.communicationsDGIdentity ≠
+      regulation21ValidProviderListJoin.identityLink.justiceDGRecipientIdentity ∧
+    Regulation21ProviderListJoinCompliant regulation21ValidProviderListJoin := by
+  constructor
+  · decide
+  · exact regulation21ValidProviderListJoinCompliant
+
 def regulation22ValidRefundJoin : Regulation22RefundOrderJoin :=
   { refund := {
       refundOrderMade := True
@@ -19979,20 +19991,26 @@ def regulation22ValidRefundJoin : Regulation22RefundOrderJoin :=
     details := {
       orderCorrespondsSubstantiallyWithForm28 := True
       courtAndDateRecorded := True
-      statePaymentDateRecorded := True
+      statePaymentOrderDateRecorded := True
+      stateWasOrderedToPay := True
+      stateCostsWerePaid := True
       caseReferenceInOrder := "DVA-2026-022"
       caseReferenceInStatePayment := "DVA-2026-022"
       applicationIdentityInOrder := 2201
       applicationIdentityInStatePayment := 2201
       statePaymentIdentity := 2801
       statePaymentIdentityInOrder := 2801
+      statePaymentOrderIdentity := 2802
+      statePaymentOrderIdentityInRefundOrder := 2802
       providerIdentityInStatePayment := 501
       providerIdentityInPaymentRecord := 501
       statePaidAmountCents := 15000
       refundAmountCents := 15000
       refundDecision := .refundToComplainant
       refundRecipientIdentityInOrder := 100
-      eligibleRecipientIdentityInMatter := 100
+      complainantIdentityInMatter := 100
+      representativeIdentityInMatter := 101
+      respondentIdentityInMatter := 200
     } }
 
 example : Regulation22RefundOrderJoinCompliant regulation22ValidRefundJoin := by
@@ -20023,6 +20041,73 @@ example : ¬ Regulation22RefundOrderJoinCompliant
     regulation22WrongRefundRecipient := by
   simp [Regulation22RefundOrderJoinCompliant, Regulation22Compliant,
     Regulation22RefundOrderDetailsCompliant, regulation22WrongRefundRecipient,
+    regulation22ValidRefundJoin]
+
+def regulation22RefundToRepresentative : Regulation22RefundOrderJoin :=
+  { regulation22ValidRefundJoin with
+      details := {
+        regulation22ValidRefundJoin.details with
+        refundDecision := .refundToRepresentative
+        refundRecipientIdentityInOrder := 101
+      } }
+
+example : Regulation22RefundOrderJoinCompliant
+    regulation22RefundToRepresentative := by
+  simp [Regulation22RefundOrderJoinCompliant, Regulation22Compliant,
+    Regulation22RefundOrderDetailsCompliant, regulation22RefundToRepresentative,
+    regulation22ValidRefundJoin]
+
+def regulation22RefundToRespondent : Regulation22RefundOrderJoin :=
+  { regulation22ValidRefundJoin with
+      details := {
+        regulation22ValidRefundJoin.details with
+        refundDecision := .refundToRespondent
+        refundRecipientIdentityInOrder := 200
+      } }
+
+example : Regulation22RefundOrderJoinCompliant
+    regulation22RefundToRespondent := by
+  simp [Regulation22RefundOrderJoinCompliant, Regulation22Compliant,
+    Regulation22RefundOrderDetailsCompliant, regulation22RefundToRespondent,
+    regulation22ValidRefundJoin]
+
+def regulation22NoRefundToState : Regulation22RefundOrderJoin :=
+  { regulation22ValidRefundJoin with
+      details := {
+        regulation22ValidRefundJoin.details with
+        refundDecision := .noRefundToState
+        refundAmountCents := 0
+      } }
+
+example : Regulation22RefundOrderJoinCompliant regulation22NoRefundToState := by
+  simp [Regulation22RefundOrderJoinCompliant, Regulation22Compliant,
+    Regulation22RefundOrderDetailsCompliant, regulation22NoRefundToState,
+    regulation22ValidRefundJoin]
+
+def regulation22UnpaidStateCosts : Regulation22RefundOrderJoin :=
+  { regulation22ValidRefundJoin with
+      details := {
+        regulation22ValidRefundJoin.details with
+        stateCostsWerePaid := False
+      } }
+
+example : ¬ Regulation22RefundOrderJoinCompliant
+    regulation22UnpaidStateCosts := by
+  simp [Regulation22RefundOrderJoinCompliant, Regulation22Compliant,
+    Regulation22RefundOrderDetailsCompliant, regulation22UnpaidStateCosts,
+    regulation22ValidRefundJoin]
+
+def regulation22WrongPriorPaymentOrder : Regulation22RefundOrderJoin :=
+  { regulation22ValidRefundJoin with
+      details := {
+        regulation22ValidRefundJoin.details with
+        statePaymentOrderIdentityInRefundOrder := 999
+      } }
+
+example : ¬ Regulation22RefundOrderJoinCompliant
+    regulation22WrongPriorPaymentOrder := by
+  simp [Regulation22RefundOrderJoinCompliant, Regulation22Compliant,
+    Regulation22RefundOrderDetailsCompliant, regulation22WrongPriorPaymentOrder,
     regulation22ValidRefundJoin]
 
 end DomesticViolenceAct

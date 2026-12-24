@@ -2747,7 +2747,9 @@ structure Regulation21ProviderListIdentityLink where
   listVersionOnDepartmentWebsite : Nat
   listVersionDeliveredToJustice : Nat
   communicationsDGIdentity : Nat
+  changeNoticeRecipientDGIdentity : Nat
   justiceDGRecipientIdentity : Nat
+  justiceDGTargetIdentity : Nat
   amendmentIdentity : Nat
   amendmentIdentityInPublishedList : Nat
 
@@ -2767,7 +2769,8 @@ def Regulation21ProviderListIdentityLinked
   l.listIdentity = l.listIdentityDeliveredToJustice ∧
   l.listVersionIdentity = l.listVersionOnDepartmentWebsite ∧
   l.listVersionIdentity = l.listVersionDeliveredToJustice ∧
-  l.communicationsDGIdentity = l.justiceDGRecipientIdentity
+  l.communicationsDGIdentity = l.changeNoticeRecipientDGIdentity ∧
+  l.justiceDGRecipientIdentity = l.justiceDGTargetIdentity
 
 def Regulation21ProviderListJoinCompliant
     (j : Regulation21ProviderListJoin) : Prop :=
@@ -2787,35 +2790,50 @@ avoid floating-point currency semantics. -/
 structure Regulation22RefundOrderDetails where
   orderCorrespondsSubstantiallyWithForm28 : Prop
   courtAndDateRecorded : Prop
-  statePaymentDateRecorded : Prop
+  statePaymentOrderDateRecorded : Prop
+  stateWasOrderedToPay : Prop
+  stateCostsWerePaid : Prop
   caseReferenceInOrder : String
   caseReferenceInStatePayment : String
   applicationIdentityInOrder : Nat
   applicationIdentityInStatePayment : Nat
   statePaymentIdentity : Nat
   statePaymentIdentityInOrder : Nat
+  statePaymentOrderIdentity : Nat
+  statePaymentOrderIdentityInRefundOrder : Nat
   providerIdentityInStatePayment : Nat
   providerIdentityInPaymentRecord : Nat
   statePaidAmountCents : Nat
   refundAmountCents : Nat
   refundDecision : Regulation22RefundDecision
   refundRecipientIdentityInOrder : Nat
-  eligibleRecipientIdentityInMatter : Nat
+  complainantIdentityInMatter : Nat
+  representativeIdentityInMatter : Nat
+  respondentIdentityInMatter : Nat
 
 def Regulation22RefundOrderDetailsCompliant
     (d : Regulation22RefundOrderDetails) : Prop :=
   d.orderCorrespondsSubstantiallyWithForm28 ∧
   d.courtAndDateRecorded ∧
-  d.statePaymentDateRecorded ∧
+  d.statePaymentOrderDateRecorded ∧
+  d.stateWasOrderedToPay ∧
+  d.stateCostsWerePaid ∧
   d.caseReferenceInOrder = d.caseReferenceInStatePayment ∧
   d.applicationIdentityInOrder = d.applicationIdentityInStatePayment ∧
   d.statePaymentIdentity = d.statePaymentIdentityInOrder ∧
+  d.statePaymentOrderIdentity = d.statePaymentOrderIdentityInRefundOrder ∧
   d.providerIdentityInStatePayment = d.providerIdentityInPaymentRecord ∧
   (match d.refundDecision with
    | .noRefundToState => d.refundAmountCents = 0
-   | .refundToComplainant | .refundToRepresentative | .refundToRespondent =>
+   | .refundToComplainant =>
        d.refundAmountCents = d.statePaidAmountCents ∧
-       d.refundRecipientIdentityInOrder = d.eligibleRecipientIdentityInMatter)
+       d.refundRecipientIdentityInOrder = d.complainantIdentityInMatter
+   | .refundToRepresentative =>
+       d.refundAmountCents = d.statePaidAmountCents ∧
+       d.refundRecipientIdentityInOrder = d.representativeIdentityInMatter
+   | .refundToRespondent =>
+       d.refundAmountCents = d.statePaidAmountCents ∧
+       d.refundRecipientIdentityInOrder = d.respondentIdentityInMatter)
 
 
 structure Regulation22RefundOrderJoin where
