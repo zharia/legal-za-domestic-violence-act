@@ -88,3 +88,6 @@ A decision is changed only when an authoritative source or a documented model de
 
 
 | DEC-018 | Keep the section 5A(1) subpoena and section 5A(2)(b) warning-to-remain routes distinct while applying the same defined DVA court qualification to each judicial act. | The statute gives separate routes for a subpoenaed witness and a person already attending who is not subpoenaed but is warned by the court. A warning is not a subpoena; no qualification requirement is activated merely because proceedings exist or no warning/subpoena is issued. | `DomesticViolence/InterimOrders.lean`; `source/section-1-court-definition-section-5a-witness-powers-link-2026-12-24.md` |
+
+
+| DEC-043 | Apply the section 1 defined DVA court qualification independently to both s 5B(1)(a) adjournment and s 5B(1)(b) provider-direction powers, while keeping their triggers and discretion distinct. | Section 5B(1)(a) and (b) share the s 4 application/necessity gateway, but paragraph (b) additionally requires the court to believe the provider can furnish particulars. A discretionary adjournment is not a provider direction, and provider qualification is not judicial qualification. | `Section5BCourtDefinitionLink`, `Section5BAdjournmentCourtDefinitionCompliant`, `Section5BDirectionCourtLinkedPermitted`; source `section-1-court-definition-section-5b-judicial-powers-link-2026-12-24.md` |
