@@ -10,7 +10,7 @@ It is a structured representation of that document, not an independent statement
 
 ### 1.1 Legislative purpose
 
-The Act's stated purpose is to afford victims of domestic violence the maximum protection that the law can provide and to introduce measures ensuring that relevant organs of state give full effect to the Act. Its operative centre is the application for, issue, content, service, recording and enforcement of protection orders, together with connected protective, procedural and institutional measures.
+The Act's stated purpose is to afford victims of domestic violence the maximum protection that the law can provide and to introduce measures ensuring that relevant organs of state give full effect to the Act. Its operative centre is the application for, issue, content, service, recording and enforcement of protection orders, together with connected protective, procedural and institutional measures. The long title and Preamble are interpretive context and Act-scope metadata, not free-standing powers, offences, remedies or actor-specific duties. The Preamble's references to the Constitution and named UN Conventions are recorded as interpretive referents; this ontology does not determine treaty status, direct effect or incorporation. The Arrangement of Sections is a navigation index inserted by Act 14 of 2021, not an additional set of operative rules.
 
 The preamble situates the Act in relation to:
 - domestic violence as a serious social evil occurring in a wide range of domestic relationships;
@@ -1044,3 +1044,8 @@ The current defined DVA court class governs both the discretionary s 5A(1) subpo
 ### Court qualification in section 5B(1) (24 December 2026)
 
 The section 1 defined DVA court class governs the separate s 5B(1)(a) adjournment and s 5B(1)(b) provider-direction powers. Both are tied to the same proceedings court and qualified judicial actor. The adjournment remains discretionary; both powers retain the shared s 4 application, qualifying electronic-communication and necessity gateway, while the provider direction additionally retains its separate provider-belief condition. Provider qualification and court qualification are distinct typed concepts. Source/model: `source/section-1-court-definition-section-5b-judicial-powers-link-2026-12-24.md`.
+
+
+### 1.2 Front-matter source and legal-effect boundary
+
+The long title, Preamble and enacting formula are original Act text at GG 19537, printed folio 2. The Arrangement of Sections was inserted by Act 14 of 2021 s 1, GG 45824, printed folios 2 and 4, and commenced on 14 April 2023 under Proclamation R.117/2023. The Arrangement lists 34 entries; the Preamble is a separate component in the 35-component Whole-Act inventory. See `source/b1-primary-source-reconciliation-preamble-and-arrangement-2026-12-24.md`.
