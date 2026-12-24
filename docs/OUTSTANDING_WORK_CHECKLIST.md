@@ -2210,3 +2210,8 @@ Corrected `Section6InterimDischargePermitted`: an exercised discharge must follo
 ## A5 — Section 1 “court” definition → section 8(1) warrant authorisation — 25 December 2026
 
 `Section8WarrantCourtDefinitionLink` binds the s 5(2)/s 6 protection-order court, the s 8(1) warrant-authorisation court and the qualification record to one `IsDvaCourt) identity. The link is conditional on an underlying protection order having issued. Positive, non-Magistrates' Court, wrong-court and no-order regressions added. Source note: `source/section-1-court-definition-section-8-warrant-link-2026-12-25.md`. Code head `18a29631d45da9b3635c15695227812640f092cb`; exact-head CI pending. Other court uses and A5 remain open.
+
+
+## A5 — Section 1 “court” definition → section 9 seizure/custody/return — 25 December 2026
+
+`Section9CourtDefinitionLink` now binds the proceeding court, decision court and qualification record to one `IsDvaCourt) identity for s 9(1) seizure, the other-weapon court-determined custody period and court-ordered return. Existing evidence grounds, weapon class, identity, retention and return conditions remain unchanged. Regressions cover qualified court, non-Magistrates' Court, wrong-court attribution and no-seizure boundary. Source note: `source/section-1-court-definition-section-9-seizure-return-link-2026-12-25.md`. Code head `fdb3d62d27d9795148f1541ac836620563b8da0c`; exact-head CI pending. Forfeiture and other s 9 judicial routes remain open.
