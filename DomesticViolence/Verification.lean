@@ -10925,6 +10925,7 @@ example (kind : Regulation9DocumentKind) :
 example :
     Regulation9Compliant
       { documentKind := .applicationAndSupportingAffidavit
+        caseOrUniqueReference := "DVA-2026-BASE"
         scannedOrConvertedToRepositoryCompatibleFormat := True
         uploadedUnderCaseOrUniqueReference := True
         partyNamesCaptured := True
