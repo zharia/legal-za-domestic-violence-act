@@ -5979,3 +5979,6 @@ The accepted combined head includes:
 
 
 **Section 17(1)(a) s 7 term-validity refinement:** the linkage now additionally consumes `Section7ProhibitionPermitted`; the negative shared-residence/best-interests regression is included. Latest code head `77abb81964436e7a4cd8b853d6a579894b7049c5`; exact-head CI pending.
+
+
+**Section 17(1)(a) second CI correction:** run [51686833651](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51686833651) passed the full Lean build but executable inventory found two projection paths stale after adding the section 7 validity gate. Corrected at `6fadd14ec813caf75f339ac2ab5f18106a432f14`; exact-head run [51686986680](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51686986680) is in progress.
