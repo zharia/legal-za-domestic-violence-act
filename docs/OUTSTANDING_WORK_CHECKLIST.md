@@ -1923,3 +1923,10 @@ Source note: `source/b1-primary-source-reconciliation-sections-4-and-4a-2026-12-
 36 labelled units in s 5 and 11 in s 5A now have primary-Gazette version and parent-child hierarchy dispositions, reusing the existing targeted page-image/exact-collation records. The source note distinguishes the historical Act 55/2003 former s 5(1A) from the current Act 14/2021 whole-section replacement, and records the separate interim-order, no-order, service-return, subpoena, attendance and offence routes. See `source/b1-primary-source-reconciliation-sections-5-and-5a-2026-12-24.md`.
 
 **Acceptance boundary:** B1 source hierarchy only. Do not mark AR-024–AR-030 semantically complete; B2/A5 must still establish actual Lean coverage and regressions. A1 remains globally open. Next source tranche: ss 5B–5C.
+
+
+## Latest B1 source-unit increment — sections 5B and 5C (24 December 2026)
+
+63 labelled units in s 5B and 9 in s 5C now have primary-Gazette version and parent-child hierarchy dispositions, reusing the existing Act 14/2021 s 10 page-image collation. The source note distinguishes all provider-information, response, order, notification, tariff/cost and offence stages, and preserves the three independent s 5C coordination mechanisms. The temporal application of s 5C to proceedings already pending on 14 April 2023 remains unresolved. See `source/b1-primary-source-reconciliation-sections-5b-and-5c-2026-12-24.md`.
+
+**Acceptance boundary:** B1 source hierarchy only; AR-031–AR-041 still require B2 semantic assessment and Lean coverage review. A1 remains globally open. Next source tranche: s 6.
