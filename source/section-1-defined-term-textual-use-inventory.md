@@ -343,3 +343,8 @@ The three mandatory final-order routes in s 6(1), (1A) and (4) now consume the s
 ## Court — section 7 prohibition and additional-condition powers — 25 December 2026
 
 `Section7CourtDefinitionLink` now binds the s 7(1) prohibition order and the activated s 7(2) additional-condition, weapon-seizure and peace-officer-accompaniment routes to the same proceeding court and a qualification satisfying `IsDvaCourt`. The s 7(2) condition links remain conditional on exercise; existing necessity, actor, item and purpose gates are preserved. Positive and negative regressions cover the qualified/non-Magistrates' court distinction and the non-exercise boundary. Source: `source/section-1-court-definition-section-7-order-powers-link-2026-12-25.md`. Exact-head CI pending; other s 7 judicial routes remain open.
+
+
+## Court — section 8(1) warrant authorisation — 25 December 2026
+
+`Section8WarrantCourtDefinitionLink` now binds the court issuing the s 5(2)/s 6 protection order, the court making the s 8(1) warrant authorisation/suspension order and the section 1 qualification record to one identity satisfying `IsDvaCourt`. The qualification activates only when a triggering protection order has issued. The prescribed-form authorisation and suspension-subject-to-compliance conditions remain unchanged. Positive, non-Magistrates' Court, wrong-court and no-order regressions are recorded in `source/section-1-court-definition-section-8-warrant-link-2026-12-25.md`. Exact-head CI pending.
