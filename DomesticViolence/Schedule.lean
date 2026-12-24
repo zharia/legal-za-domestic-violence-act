@@ -143,21 +143,71 @@ def SchedulePHARefusalProhibited (f : SchedulePHASection10Facts) : Prop :=
       (¬ f.protectionOrderRefusedSolelyBecauseOtherRemedy ∧
        ¬ f.conditionOrOtherOrderRefusedSolelyBecauseOtherRemedy)
 
-/-- Schedule amendment to Superior Courts Act s 47(1): a DVA application
-is excepted from the general summons/notice-of-motion restriction against
-a judge. The separate subpoena-consent requirement is preserved. -/
+/-- The capacity of the judge on whom civil process is to be served.
+The Schedule's consent authority differs for an ordinary judge, a head of
+court, and the Chief Justice. -/
+inductive ScheduleSuperiorCourtsActJudgeCapacity
+  | ordinaryJudge
+  | headOfCourt
+  | chiefJustice
+  deriving DecidableEq, Repr
+
+/-- The three consent authorities named by the substituted SCA s 47(1). -/
+inductive ScheduleSuperiorCourtsActConsentAuthority
+  | headOfCourt
+  | chiefJustice
+  | presidentOfSupremeCourtOfAppeal
+  deriving DecidableEq, Repr
+
+/-- The statutory consent authority for a civil subpoena served on the
+relevant judge: the head of that court for an ordinary judge; the Chief
+Justice for a head of court; and the President of the Supreme Court of
+Appeal for the Chief Justice. -/
+def ScheduleSuperiorCourtsActRequiredConsentAuthority
+    (capacity : ScheduleSuperiorCourtsActJudgeCapacity) :
+    ScheduleSuperiorCourtsActConsentAuthority :=
+  match capacity with
+  | .ordinaryJudge => .headOfCourt
+  | .headOfCourt => .chiefJustice
+  | .chiefJustice => .presidentOfSupremeCourtOfAppeal
+
+/-- Schedule amendment to Superior Courts Act s 47(1). The DVA exception
+qualifies only the summons/notice-of-motion prohibition. A civil subpoena
+remains subject to the role-specific consent requirement, even in a DVA
+application. -/
 structure ScheduleSuperiorCourtsActSection47Facts where
   proceedingIsDomesticViolenceActApplication : Prop
   civilSummonsOrNoticeOfMotionAgainstJudge : Prop
   subpoenaInCivilProceedingsServedOnJudge : Prop
-  requiredHeadOfCourtOrChiefJusticeConsentObtained : Prop
+  judgeCapacity : ScheduleSuperiorCourtsActJudgeCapacity
+  subpoenaConsentAuthority : Option ScheduleSuperiorCourtsActConsentAuthority
 
-def ScheduleSuperiorCourtsActProceedingPermitted
+/-- Section 47 compliance constraints only: this predicate identifies
+whether the process falls outside the statutory bar or has the required
+subpoena consent. It does not establish that a proceeding is otherwise
+authorised by law. The DVA exception does not waive subpoena consent. -/
+def ScheduleSuperiorCourtsActSection47Compliant
     (f : ScheduleSuperiorCourtsActSection47Facts) : Prop :=
   (f.civilSummonsOrNoticeOfMotionAgainstJudge →
     f.proceedingIsDomesticViolenceActApplication) ∧
   (f.subpoenaInCivilProceedingsServedOnJudge →
-    f.requiredHeadOfCourtOrChiefJusticeConsentObtained)
+    f.subpoenaConsentAuthority =
+      some (ScheduleSuperiorCourtsActRequiredConsentAuthority f.judgeCapacity))
+
+theorem schedule_sca_dva_application_is_excepted_from_summons_motion_bar
+    (f : ScheduleSuperiorCourtsActSection47Facts)
+    (h : ScheduleSuperiorCourtsActSection47Compliant f)
+    (hProcess : f.civilSummonsOrNoticeOfMotionAgainstJudge) :
+    f.proceedingIsDomesticViolenceActApplication :=
+  h.1 hProcess
+
+theorem schedule_sca_subpoena_requires_role_specific_consent
+    (f : ScheduleSuperiorCourtsActSection47Facts)
+    (h : ScheduleSuperiorCourtsActSection47Compliant f)
+    (hSubpoena : f.subpoenaInCivilProceedingsServedOnJudge) :
+    f.subpoenaConsentAuthority =
+      some (ScheduleSuperiorCourtsActRequiredConsentAuthority f.judgeCapacity) :=
+  h.2 hSubpoena
 
 theorem schedule_cpa40_requires_suspicion_actor_subject_act_and_legal_classification
     (f : ScheduleCPASection40Facts)

@@ -13090,10 +13090,44 @@ example :
         conditionOrOtherOrderRefusedSolelyBecauseOtherRemedy := True } := by
   simp [SchedulePHARefusalProhibited]
 
-/-- Superior Courts Act s 47(1): a civil summons or notice of motion against
-a judge is permitted only on the DVA-application exception. -/
+/-- A subpoena on an ordinary judge is compliant with the head of that
+court's consent. -/
+example : ScheduleSuperiorCourtsActSection47Compliant
+    { proceedingIsDomesticViolenceActApplication := False
+      civilSummonsOrNoticeOfMotionAgainstJudge := False
+      subpoenaInCivilProceedingsServedOnJudge := True
+      judgeCapacity := .ordinaryJudge
+      subpoenaConsentAuthority := some .headOfCourt } := by
+  simp [ScheduleSuperiorCourtsActSection47Compliant,
+    ScheduleSuperiorCourtsActRequiredConsentAuthority]
+
+/-- A subpoena on a head of court is compliant with the Chief Justice's
+consent. -/
+example : ScheduleSuperiorCourtsActSection47Compliant
+    { proceedingIsDomesticViolenceActApplication := False
+      civilSummonsOrNoticeOfMotionAgainstJudge := False
+      subpoenaInCivilProceedingsServedOnJudge := True
+      judgeCapacity := .headOfCourt
+      subpoenaConsentAuthority := some .chiefJustice } := by
+  simp [ScheduleSuperiorCourtsActSection47Compliant,
+    ScheduleSuperiorCourtsActRequiredConsentAuthority]
+
+/-- A subpoena on the Chief Justice is compliant with the President of the
+Supreme Court of Appeal's consent. -/
+example : ScheduleSuperiorCourtsActSection47Compliant
+    { proceedingIsDomesticViolenceActApplication := False
+      civilSummonsOrNoticeOfMotionAgainstJudge := False
+      subpoenaInCivilProceedingsServedOnJudge := True
+      judgeCapacity := .chiefJustice
+      subpoenaConsentAuthority := some .presidentOfSupremeCourtOfAppeal } := by
+  simp [ScheduleSuperiorCourtsActSection47Compliant,
+    ScheduleSuperiorCourtsActRequiredConsentAuthority]
+
+/-- Superior Courts Act s 47(1): a DVA application falls outside
+the summons/notice-of-motion bar. This is not a general authorisation of
+the proceeding. -/
 example (f : ScheduleSuperiorCourtsActSection47Facts)
-    (h : ScheduleSuperiorCourtsActProceedingPermitted f)
+    (h : ScheduleSuperiorCourtsActSection47Compliant f)
     (hProcess : f.civilSummonsOrNoticeOfMotionAgainstJudge) :
     f.proceedingIsDomesticViolenceActApplication :=
   h.1 hProcess
@@ -13101,26 +13135,44 @@ example (f : ScheduleSuperiorCourtsActSection47Facts)
 /-- Superior Courts Act s 47(1): the DVA exception does not remove the
 separate consent requirement for a civil subpoena served on a judge. -/
 example (f : ScheduleSuperiorCourtsActSection47Facts)
-    (h : ScheduleSuperiorCourtsActProceedingPermitted f)
+    (h : ScheduleSuperiorCourtsActSection47Compliant f)
     (hSubpoena : f.subpoenaInCivilProceedingsServedOnJudge) :
-    f.requiredHeadOfCourtOrChiefJusticeConsentObtained :=
-  h.2 hSubpoena
+    f.subpoenaConsentAuthority =
+      some (ScheduleSuperiorCourtsActRequiredConsentAuthority f.judgeCapacity) :=
+  schedule_sca_subpoena_requires_role_specific_consent f h hSubpoena
 
-/-- Superior Courts Act s 47(1): the DVA exception cannot be invoked for a
-non-DVA civil summons or notice of motion against a judge. -/
+/-- Superior Courts Act s 47(1): a non-DVA summons/notice-of-motion
+against a judge remains barred. -/
 example (f : ScheduleSuperiorCourtsActSection47Facts)
     (hNotDVA : ¬ f.proceedingIsDomesticViolenceActApplication)
     (hProcess : f.civilSummonsOrNoticeOfMotionAgainstJudge) :
-    ¬ ScheduleSuperiorCourtsActProceedingPermitted f := by
+    ¬ ScheduleSuperiorCourtsActSection47Compliant f := by
   intro h
   exact hNotDVA (h.1 hProcess)
 
-/-- Superior Courts Act s 47(1): serving a civil subpoena on a judge without
-the specified consent cannot satisfy the Schedule interface. -/
+/-- Superior Courts Act s 47(1): a subpoena served on an ordinary judge
+requires consent of the head of that court. -/
+example : ScheduleSuperiorCourtsActRequiredConsentAuthority .ordinaryJudge =
+    .headOfCourt := rfl
+
+/-- Superior Courts Act s 47(1): a subpoena served on a head of court
+requires consent of the Chief Justice. -/
+example : ScheduleSuperiorCourtsActRequiredConsentAuthority .headOfCourt =
+    .chiefJustice := rfl
+
+/-- Superior Courts Act s 47(1): a subpoena served on the Chief Justice
+requires consent of the President of the Supreme Court of Appeal. -/
+example : ScheduleSuperiorCourtsActRequiredConsentAuthority .chiefJustice =
+    .presidentOfSupremeCourtOfAppeal := rfl
+
+/-- The DVA application exception does not waive the separate subpoena
+consent requirement. -/
 example (f : ScheduleSuperiorCourtsActSection47Facts)
-    (hNoConsent : ¬ f.requiredHeadOfCourtOrChiefJusticeConsentObtained)
-    (hSubpoena : f.subpoenaInCivilProceedingsServedOnJudge) :
-    ¬ ScheduleSuperiorCourtsActProceedingPermitted f := by
+    (hDVA : f.proceedingIsDomesticViolenceActApplication)
+    (hSubpoena : f.subpoenaInCivilProceedingsServedOnJudge)
+    (hNoConsent : f.subpoenaConsentAuthority ≠
+      some (ScheduleSuperiorCourtsActRequiredConsentAuthority f.judgeCapacity)) :
+    ¬ ScheduleSuperiorCourtsActSection47Compliant f := by
   intro h
   exact hNoConsent (h.2 hSubpoena)
 
