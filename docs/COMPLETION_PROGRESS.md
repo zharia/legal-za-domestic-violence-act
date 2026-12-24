@@ -5241,3 +5241,10 @@ The corrected offence-class model now also represents the surrounding s 103(2)(a
 New positive and negative regressions cover conviction, the s 103(1) exclusion, and identity continuity. Exact-head full CI [51481440044](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51481440044) passed against code head `3351c81af65c111e1545f89c9e79a61449f2678c`. Source note: `source/schedule-fca-item-7e-offence-class-correction-2026-12-24.md`.
 
 AR-091 remains partial pending PHA s 1(2), PHA s 10(5)(a), Superior Courts Act s 47(1), remaining source-unit/effective-date review, and independent South African legal review.
+## DVA Schedule — PHA s 1(2) same-person concurrent-remedy link (24 December 2026)
+
+The PHA s 1(2) model now binds the person who may apply for harassment relief under the DVA to the same person applying under the PHA. This prevents another person's DVA eligibility from being used to support a different PHA applicant. The rule remains permissive: it neither compels nor deems an actual second application.
+
+Positive projection and negative substituted-person regression added. Exact-head full CI [51482184601](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51482184601) passed against code head `d37bf99c4039dd16233c339c1b8a297c71199bc6`. Source unit `DVA:schedule:PHA:s1(2):L2179`; source note `source/schedule-pha-s1-2-same-person-link-2026-12-24.md`.
+
+AR-091 remains partial pending PHA s 10(5)(a), Superior Courts Act s 47(1), full source/effective-date disposition and independent South African legal review.
