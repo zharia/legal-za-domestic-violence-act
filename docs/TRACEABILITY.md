@@ -1988,3 +1988,16 @@ The third-party actor outsider condition is now represented by `DomesticRelation
 
 
 **Verification correction — 24 December 2026:** the first U-086 implementation attempt failed at the Lean build because the appended model declarations were outside the `DomesticViolenceAct` namespace. The definitions and regression suite have been moved inside the namespace. Corrected code head `6e78a2820de497e853e61c113f2641cfe416dcbd` awaits exact-head CI; no acceptance is claimed.
+
+
+## Section 1 third-party actor — U-086 bounded acceptance (24 December 2026)
+
+Exact-head full CI [51652300281](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51652300281) passed for `d2b939206c1468cf29d05c7616a6e544f6852459`, including Lean build and executable model inventory. `DomesticRelationshipOutsiderEvidence` binds actor and complainant identities and requires all six domestic-relationship route exclusions. Definition-level and attribution-level links are tested. Conspiracy, procurement, use, commission and aiding remain separate alternatives. U-086 is closed for this bounded contract only; proposition-valued evidence does not authenticate real-world facts.
+
+## Section 1 “child” — B1 definition and A5 use audit (24 December 2026)
+
+The Act 14/2021 s 2 substitution defines “child” as a person under 18. The existing `IsChild` predicate uses the strict inequality `ageInYears < 18`; the boundary is therefore 17 qualifies and 18 does not. Identified consumers include the complainant child-in-care extension, section 4(4) child application capacity, section 7(5) child-address protection, and the National Instruction defined-term alias. These consumers do not collapse into one legal effect: age qualification, application capacity and address non-disclosure remain distinct. The age predicate and consumer regressions do not establish actual age or identity; those remain evidence inputs. See `source/section-1-child-definition-use-audit-2026-12-24.md`. This is a bounded audit, not closure of every child-related provision or external enactment.
+
+## U-082 — section 1 “capture” operative-use gap confirmed (24 December 2026)
+
+A repository code search confirms no operative consumer of `CaptureQualification`/`IsDvaCapture`. Section 4(7)(a), 4A(9), 5(7)–(8), and 6(6)(b) continue to use separate capture propositions. The present model therefore does not prove that the document captured at each event is the same document satisfying the section 1 repository/manner/format definition. U-082 remains open. The next implementation must model distinct document instances and preserve each section's actor, record class and trigger; it must not reuse one generic capture proof for unrelated documents. Section 6A's commencement exception remains separate.
