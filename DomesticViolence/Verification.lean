@@ -20410,6 +20410,7 @@ def regulation23ValidRespondentAlternativeService : Regulation23AlternativeServi
       caseReferenceInReturn := "DVA-23-001"
       intendedRecipientIdentityInOrder := 200
       intendedRecipientIdentityInReturn := 200
+      intendedRecipientIdentityInForm41 := 200
       serviceRequesterIdentityInRecord := 100
       serviceRequesterIdentityInNotification := 100
       serviceRequesterIdentityInForm41 := 100
@@ -20595,6 +20596,29 @@ example : Regulation24PartyServiceJoinCompliant
     regulation24DischargeOnly, regulation24NoChange,
     regulation11To32ValidInPersonJoin]
 
+def regulation24ValidComplainantServiceJoin : Regulation24PartyServiceJoin :=
+  { regulation24ValidPartyServiceJoin with
+      recipient := .complainant
+      identityLink := {
+        regulation24ValidPartyServiceJoin.identityLink with
+        partyIdentityInNotice := 100
+        partyIdentityInServiceRecord := 100
+        partyIdentityInReturn := 100
+        actualPersonServedIdentity := 100
+      } }
+
+example : Regulation24PartyServiceJoinCompliant
+    regulation24ValidComplainantServiceJoin := by
+  simp [Regulation24PartyServiceJoinCompliant,
+    Regulation24PartyServiceIdentityLinked, Regulation24Compliant,
+    Regulation24FormsRequired, Regulation32Compliant,
+    Regulation32AuthorityCompliant, Regulation32ReturnCompliant,
+    Regulation32ElectronicCompliant, Regulation32NonServiceCompliant,
+    Regulation32AmendedDocumentCompliant, IsRegulation32HandServiceActor,
+    regulation24ValidComplainantServiceJoin, regulation24ValidPartyServiceJoin,
+    regulation24Extended, regulation24DischargeOnly, regulation24NoChange,
+    regulation11To32ValidInPersonJoin]
+
 def regulation24WrongForm32Identity : Regulation24PartyServiceJoin :=
   { regulation24ValidPartyServiceJoin with
       identityLink := {
@@ -20678,6 +20702,7 @@ def regulation24ValidAlternativeJoin : Regulation24AlternativeServiceJoin :=
       form32IdentityInServiceRecord := some 242
       partyIdentityInNotice := 200
       partyIdentityInNonServiceReturn := 200
+      partyIdentityInForm41 := 200
       serviceRequesterIdentityInNotice := 100
       serviceRequesterIdentityInNotification := 100
       serviceRequesterIdentityInForm41 := 100
@@ -20699,6 +20724,57 @@ example : Regulation24AlternativeServiceJoinCompliant
     IsRegulation32HandServiceActor, regulation24ValidAlternativeJoin,
     regulation24ValidAlternativeNotice, regulation24Extended,
     regulation24DischargeOnly, regulation24NoChange,
+    regulation24ValidAlternativeFacts,
+    regulation23ValidAlternativeNonServiceReturn,
+    regulation23ValidAlternativeNonServiceFacts,
+    regulation11To32ValidInPersonJoin]
+
+def regulation24ValidComplainantAlternativeJoin : Regulation24AlternativeServiceJoin :=
+  { regulation24ValidAlternativeJoin with
+      recipient := .complainant
+      identityLink := {
+        regulation24ValidAlternativeJoin.identityLink with
+        partyIdentityInNotice := 100
+        partyIdentityInNonServiceReturn := 100
+        partyIdentityInForm41 := 100
+      } }
+
+example : Regulation24AlternativeServiceJoinCompliant
+    regulation24ValidComplainantAlternativeJoin := by
+  simp [Regulation24AlternativeServiceJoinCompliant,
+    Regulation24AlternativeServiceIdentityLinked,
+    Regulation24Compliant, Regulation24FormsRequired,
+    Regulation32Compliant, Regulation32AuthorityCompliant,
+    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
+    LikelihoodAssessment.ServiceRequesterDetermined,
+    IsRegulation32HandServiceActor, regulation24ValidComplainantAlternativeJoin,
+    regulation24ValidAlternativeJoin, regulation24ValidAlternativeNotice,
+    regulation24Extended, regulation24DischargeOnly, regulation24NoChange,
+    regulation24ValidAlternativeFacts,
+    regulation23ValidAlternativeNonServiceReturn,
+    regulation23ValidAlternativeNonServiceFacts,
+    regulation11To32ValidInPersonJoin]
+
+def regulation24AlternativeWrongForm41Party : Regulation24AlternativeServiceJoin :=
+  { regulation24ValidAlternativeJoin with
+      identityLink := {
+        regulation24ValidAlternativeJoin.identityLink with
+        partyIdentityInForm41 := 999
+      } }
+
+example : ¬ Regulation24AlternativeServiceJoinCompliant
+    regulation24AlternativeWrongForm41Party := by
+  simp [Regulation24AlternativeServiceJoinCompliant,
+    Regulation24AlternativeServiceIdentityLinked,
+    Regulation24Compliant, Regulation24FormsRequired,
+    Regulation32Compliant, Regulation32AuthorityCompliant,
+    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
+    LikelihoodAssessment.ServiceRequesterDetermined,
+    IsRegulation32HandServiceActor, regulation24AlternativeWrongForm41Party,
+    regulation24ValidAlternativeJoin, regulation24ValidAlternativeNotice,
+    regulation24Extended, regulation24DischargeOnly, regulation24NoChange,
     regulation24ValidAlternativeFacts,
     regulation23ValidAlternativeNonServiceReturn,
     regulation23ValidAlternativeNonServiceFacts,

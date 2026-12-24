@@ -1396,8 +1396,12 @@ def Regulation24Compliant (n : Regulation24ExtendedDateNotice) : Prop :=
     n.interimOrderExtendedOrDischarged) ∧
   (n.interimOrderExtendedOrDischarged →
     n.orderOrDischargeCorrespondsSubstantiallyWithForm31) ∧
+  (¬ n.interimOrderExtendedOrDischarged →
+    ¬ n.orderOrDischargeCorrespondsSubstantiallyWithForm31) ∧
   (n.interimOrderExtended →
     n.extendedDateNoticeCorrespondsSubstantiallyWithForm32) ∧
+  (¬ n.interimOrderExtended →
+    ¬ n.extendedDateNoticeCorrespondsSubstantiallyWithForm32) ∧
   (Regulation24FormsRequired n ∧ ¬ n.clerkUnableToServeOneOrBothParties →
     n.formsServedOnComplainantAndRespondentByHandOrElectronically) ∧
   (n.clerkUnableToServeOneOrBothParties →
@@ -1916,6 +1920,7 @@ structure Regulation23AlternativeServiceIdentityLink where
   caseReferenceInReturn : String
   intendedRecipientIdentityInOrder : Nat
   intendedRecipientIdentityInReturn : Nat
+  intendedRecipientIdentityInForm41 : Nat
   serviceRequesterIdentityInRecord : Nat
   serviceRequesterIdentityInNotification : Nat
   serviceRequesterIdentityInForm41 : Nat
@@ -1939,6 +1944,7 @@ def Regulation23AlternativeServiceIdentityLinked
   l.finalOrderIdentityInOrder = l.finalOrderIdentityInAlternativeRequest ∧
   l.caseReferenceInOrder = l.caseReferenceInReturn ∧
   l.intendedRecipientIdentityInOrder = l.intendedRecipientIdentityInReturn ∧
+  l.intendedRecipientIdentityInOrder = l.intendedRecipientIdentityInForm41 ∧
   l.serviceRequesterIdentityInRecord =
     l.serviceRequesterIdentityInNotification ∧
   l.serviceRequesterIdentityInRecord = l.serviceRequesterIdentityInForm41 ∧
@@ -2060,6 +2066,7 @@ structure Regulation24AlternativeServiceIdentityLink where
   form32IdentityInServiceRecord : Option Nat
   partyIdentityInNotice : Nat
   partyIdentityInNonServiceReturn : Nat
+  partyIdentityInForm41 : Nat
   serviceRequesterIdentityInNotice : Nat
   serviceRequesterIdentityInNotification : Nat
   serviceRequesterIdentityInForm41 : Nat
@@ -2096,6 +2103,7 @@ def Regulation24AlternativeServiceIdentityLinked
     (l.form32IdentityInNotice = none ∧
      l.form32IdentityInServiceRecord = none)) ∧
   l.partyIdentityInNotice = l.partyIdentityInNonServiceReturn ∧
+  l.partyIdentityInNotice = l.partyIdentityInForm41 ∧
   l.serviceRequesterIdentityInNotice =
     l.serviceRequesterIdentityInNotification ∧
   l.serviceRequesterIdentityInNotice = l.serviceRequesterIdentityInForm41 ∧
