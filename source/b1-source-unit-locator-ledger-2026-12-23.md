@@ -15,8 +15,8 @@ Rows in the original extraction began as **Unassessed**. Bounded primary-source 
 
 - Whole-provision heading rows: 35.
 - Parenthesised locator candidates in the first extraction: 589.
-- Additional manually identified unnumbered source units: 18 (eight prior operative units; the current s 20 operative sentence; four Schedule parent enactment groups; and five Schedule amendment units).
-- Total current ledger rows: 642 (the original 624-row extraction plus eighteen manually registered source units).
+- Additional manually identified unnumbered source units: 20 (eight prior operative units; the current s 20 operative sentence; four Schedule parent enactment groups; five Schedule amendment units; and the two distinct legal effects in s 22's single sentence).
+- Total current ledger rows: 644 (the original 624-row extraction plus twenty manually registered source units).
 
 | Act component | Rows (component heading + labelled and manually added unnumbered units) |
 |---|---:|
@@ -53,7 +53,7 @@ Rows in the original extraction began as **Unassessed**. Bounded primary-source 
 | 19A. Period within which directives and regulations must be submitted to Parliament | 9 |
 | 20. Amendment of laws | 2 |
 | 21. Repeal of laws and savings | 3 |
-| 22. Short title and commencement | 1 |
+| 22. Short title and commencement | 3 |
 | Schedule | 14 |
 
 ## Ledger
@@ -683,10 +683,12 @@ Rows in the original extraction began as **Unassessed**. Bounded primary-source 
 | `DVA:19a-period-within-which-directives-and-regulations-must-be-submitted-to-parliament:L2120:(b)` | (b) | 2120 | The Minister must, in the event of a failure to submit the regulations referred to in  | **Validated: conditional regulation failure/reasons reporting** | `Section19ARegulationScopeFacts; Section19ARegulationReportingDefinitionLink` | Missed qualifying submission triggers Ministerial failure/reasons report and later Parliament-determined intervals. |
 | `DVA:19a-period-within-which-directives-and-regulations-must-be-submitted-to-parliament:L2126:(c)` | (c) | 2126 | The failure to submit the regulations referred to in paragraph (a) to Parliament within 12  | **Validated: late-regulation validity saving** | `Section19ARegulationScopeFacts` | Late submission does not affect validity where regulations are later submitted and thereafter made. |
 | `DVA:20-amendment-of-laws:whole` | whole provision | 2132 | ## 20. Amendment of laws | **Validated: substituted component heading only** | `—` | Current s 20 heading; Act 14/2021 s 27 substituted the whole section. |
-| `DVA:21-repeal-of-laws-and-savings:whole` | whole provision | 2138 | ## 21. Repeal of laws and savings | **Unassessed** | — | — |
-| `DVA:21-repeal-of-laws-and-savings:L2140:(1)` | (1) | 2140 | Sections 1, 2, 3, 6 and 7 of the Prevention of Family Violence Act, 1993 (Act 133 of 1993), are  | **Unassessed** | — | — |
-| `DVA:21-repeal-of-laws-and-savings:L2143:(2)` | (2) | 2143 | Any application made, proceedings instituted or interdict granted in terms of the Act referred to  | **Unassessed** | — | — |
-| `DVA:22-short-title-and-commencement:whole` | whole provision | 2146 | ## 22. Short title and commencement | **Unassessed** | — | — |
+| `DVA:21-repeal-of-laws-and-savings:whole` | whole provision | 2138 | ## 21. Repeal of laws and savings | **Validated: retained component heading** | `—` | Original heading “Repeal of laws and savings”; no amendment identified in bounded five-Act corpus. |
+| `DVA:21-repeal-of-laws-and-savings:L2140:(1)` | (1) | 2140 | Sections 1, 2, 3, 6 and 7 of the Prevention of Family Violence Act, 1993 (Act 133 of 1993), are  | **Validated: express partial repeal** | `section21RepealedProvisions` | Repeals only PFVA Act 133/1993 ss 1, 2, 3, 6 and 7. |
+| `DVA:21-repeal-of-laws-and-savings:L2143:(2)` | (2) | 2143 | Any application made, proceedings instituted or interdict granted in terms of the Act referred to  | **Validated: predecessor-matter deeming/savings rule** | `Section21SavedMatter; Section21TransitionSavingsFacts; Section21TransitionSavingsRule` | Deems qualifying applications, instituted proceedings and granted interdicts under the repealed provisions to be under the DVA; the model's additional pending-at-commencement condition is reserved under U-081. |
+| `DVA:22-short-title-and-commencement:whole` | whole provision | 2146 | ## 22. Short title and commencement | **Validated: retained component heading** | `—` | Enacted heading is “Short title and commencement”; no amendment identified in bounded five-Act corpus. |
+| `DVA:s-22:short-title:L2147` | unnumbered clause | 2147 | This Act shall be called the Domestic Violence Act, 1998 | **Validated: statutory short-title designation** | `TransitionAndCommencement` | Short-title effect of the original s 22 sentence; no amendment identified in bounded five-Act corpus. |
+| `DVA:s-22:commencement-clause:L2147` | unnumbered clause | 2147 | comes into operation on a date fixed by the President by proclamation in the Gazette | **Validated: proclamation-based commencement mechanism** | `TransitionAndCommencement; AmendmentChronology` | Statutory mechanism is distinct from actual commencement fixed at 15 Dec 1999 by Proclamation R.97. |
 | `DVA:schedule:whole` | whole provision | 2151 | ## Schedule | **Validated: inserted Schedule heading** | `—` | Schedule inserted by Act 14/2021 s 27; heading identifies the enactments amended by current s 20. |
 | `DVA:s-20:operative-sentence:L2133` | unnumbered sentence | 2133 | The laws mentioned in the Schedule are amended to the extent indicated in the third column of the Schedule. | **Validated: operative Schedule-incorporation cross-reference** | `Schedule` (DVA Schedule interface) | Current s 20 is the operative connector to the five Schedule amendment units; original s 20 was a distinct CPA amendment and is superseded. |
 | `DVA:schedule:group:CPA:L2159` | Schedule row 1 | 2159 | Criminal Procedure Act 51 of 1977 | **Validated: parent enactment group** | `ScheduleCPASection40Facts; ScheduleCPASection40Ground` | Structural parent for the CPA s 40(1)(q) replacement; not an additional amendment beyond its child. |
@@ -772,3 +774,8 @@ Section 18A is a new provision inserted by Act 14/2021 s 24, GG 45824, printed f
 ## Bounded primary-authority validation — section 20 and Schedule (24 December 2026)
 
 The current s 20 operative sentence is now a separate B1 source unit; it is the Schedule-incorporation connector and must not be confused with original DVA s 20's direct amendment to CPA s 40(1). The Schedule's four parent enactment groups and five operative amendment units are registered separately. The five operations are CPA s 40(1)(q), FCA Schedule 2 Item 7(e), PHA s 1(2), PHA s 10(5)(a), and SCA s 47(1). The two nested PHA outcomes (i) and (ii) remain child outcomes beneath the PHA s 10(5)(a) replacement. The Schedule's CPA target is paragraph (q); existing page-image evidence at printed folio 66 confirms the target and resolves the OCR “(g)” variation. Source note: `b1-primary-source-reconciliation-section-20-and-schedule-2026-12-24.md`. The four external Acts' complete current texts and histories are outside this bounded DVA source disposition.
+
+
+## Bounded primary-authority validation — sections 21 and 22 (24 December 2026)
+
+Sections 21 and 22 are original Act text; no amendment was identified in the bounded five-Act corpus. Section 21(1) is the limited repeal of PFVA ss 1, 2, 3, 6 and 7; s 21(2) is the associated deeming rule for applications, proceedings and interdicts under those provisions. Section 22's single operative sentence is split into two source units by legal effect: short-title designation and proclamation-based commencement. Proclamation R.97 fixes the actual commencement date at 15 December 1999. The possible extra restriction created by the Lean model's pending-at-commencement field is recorded as U-081, not treated as enacted wording. Source note: `b1-primary-source-reconciliation-sections-21-and-22-2026-12-24.md`.
