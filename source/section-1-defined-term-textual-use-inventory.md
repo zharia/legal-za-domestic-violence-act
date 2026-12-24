@@ -330,3 +330,8 @@ The s 1 “court” definition now feeds both judicial powers in s 5B(1): the di
 ## Court — section 5C operative-use disposition — 25 December 2026
 
 The section 5C insertion uses “court” for three linked functions: the prior-order inquiry before interim/final issue; direction and consolidation of pending same-party applications; and recording/non-contradiction or limited urgent override of existing orders. `Section5CCourtDefinitionLink` now binds each activated decision to the same proceeding court and a `CourtQualification` satisfying `IsDvaCourt`. Each identity/qualification requirement is conditional on its own statutory trigger. Positive, non-Magistrates' Court, wrong-court and no-trigger regressions are recorded in `source/section-1-court-definition-section-5c-existing-orders-link-2026-12-25.md`. Exact-head CI remains pending; this closes only the s 5C consumer link.
+
+
+## Court — section 6 final-order decision uses — 25 December 2026
+
+The three mandatory final-order routes in s 6(1), (1A) and (4) now consume the section 1 DVA-court qualification through `Section6FinalOrderCourtDefinitionLink`. The link binds the court conducting the proceeding, the final-order decision-maker and the qualification record to one identity, and each route retains its distinct service/evidence/hearing threshold. Positive regressions cover all three routes; negative regressions reject a non-Magistrates' Court and a different decision court. Source: `source/section-1-court-definition-section-6-final-order-link-2026-12-25.md`. Exact-head CI pending. This does not close other section 6 court powers.
