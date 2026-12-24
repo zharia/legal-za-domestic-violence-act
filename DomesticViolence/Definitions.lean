@@ -788,11 +788,12 @@ inductive HarassmentDisclosureEffect
   | containsPrivateInformation
   deriving DecidableEq, Repr
 
-/-- Harassment retains the special reasonableness/belief threshold for
-following and loitering, the separate unreasonable-interference threshold,
-and the different communication effects for disclosure to the complainant
-and disclosure to another person. Repetition/unauthorised conduct is
-represented by the corresponding mechanism constructor. -/
+/-- Section 1 harassment facts are kept separate for each statutory
+mechanism. In particular, the repeated-contact limb, the two alternative
+delivery/placement routes, unauthorised access, non-consensual monitoring,
+entry into an exclusive area, exclusive-property interference and the two
+different communication-disclosure routes do not collapse into a generic
+"conduct occurred" fallback. -/
 structure HarassmentFacts where
   mechanism : HarassmentMechanism
   target : HarassmentTarget
@@ -800,7 +801,20 @@ structure HarassmentFacts where
   relatedPersonEvidence : Option RelatedPersonDefinitionEvidence
   followingOrLoiteringIsUnreasonable : Prop
   followingOrLoiteringInspiresBeliefOfHarmOrPropertyDamage : Prop
+  repeatedElectronicContactOccurred : Prop
+  contactByElectronicCommunicationsService : Prop
+  repeatedSendingOrDeliveringOccurred : Prop
+  objectsLeftWhereTheyMayBeFoundByOrBroughtToComplainantAttention : Prop
+  unauthorisedAccessToComplainantCommunicationOccurred : Prop
+  monitoringOrTrackingOfComplainantOccurred : Prop
+  complainantConsentToMonitoringOrTracking : Prop
+  entryIntoQualifyingJointResidenceAreaOrOtherPropertyOccurred : Prop
+  entryWithoutComplainantPermission : Prop
+  propertyInterferenceOccurred : Prop
+  propertyIsExclusivelyUsedOrPossessedByComplainant : Prop
   propertyInterferenceIsUnreasonable : Prop
+  communicationDisclosedToOrCausedToBeReceivedByComplainant : Prop
+  communicationMadeAvailableToAnotherPersonConcerningComplainant : Prop
   disclosureEffect : Option HarassmentDisclosureEffect
 
 /-- Only the following/loitering limb permits a related-person target. When
@@ -821,18 +835,40 @@ def HarassmentQualifies (f : HarassmentFacts) : Prop :=
       HarassmentTargetDefinitionLinked f ∧
       f.followingOrLoiteringIsUnreasonable ∧
       f.followingOrLoiteringInspiresBeliefOfHarmOrPropertyDamage
+  | .repeatedElectronicServiceContact =>
+      f.target = .complainant ∧ f.relatedPersonEvidence = none ∧
+      f.repeatedElectronicContactOccurred ∧
+      f.contactByElectronicCommunicationsService
+  | .repeatedDeliveryOrPlacement =>
+      f.target = .complainant ∧ f.relatedPersonEvidence = none ∧
+      (f.repeatedSendingOrDeliveringOccurred ∨
+       f.objectsLeftWhereTheyMayBeFoundByOrBroughtToComplainantAttention)
+  | .unauthorisedCommunicationAccess =>
+      f.target = .complainant ∧ f.relatedPersonEvidence = none ∧
+      f.unauthorisedAccessToComplainantCommunicationOccurred
+  | .nonConsensualMonitoringOrTracking =>
+      f.target = .complainant ∧ f.relatedPersonEvidence = none ∧
+      f.monitoringOrTrackingOfComplainantOccurred ∧
+      ¬ f.complainantConsentToMonitoringOrTracking
+  | .unauthorisedEntryIntoExclusiveArea =>
+      f.target = .complainant ∧ f.relatedPersonEvidence = none ∧
+      f.entryIntoQualifyingJointResidenceAreaOrOtherPropertyOccurred ∧
+      f.entryWithoutComplainantPermission
   | .interferenceWithExclusiveProperty =>
       f.target = .complainant ∧ f.relatedPersonEvidence = none ∧
-        f.propertyInterferenceIsUnreasonable
+      f.propertyInterferenceOccurred ∧
+      f.propertyIsExclusivelyUsedOrPossessedByComplainant ∧
+      f.propertyInterferenceIsUnreasonable
   | .abusiveCommunicationToComplainant =>
       f.target = .complainant ∧ f.relatedPersonEvidence = none ∧
-        (f.disclosureEffect = some .abusiveDegradingOffensiveOrHumiliating ∨
-          f.disclosureEffect = some .violatesSexualIntegrityOrDignity ∨
-          f.disclosureEffect = some .inspiresBeliefOfHarmOrPropertyDamage)
+      f.communicationDisclosedToOrCausedToBeReceivedByComplainant ∧
+      (f.disclosureEffect = some .abusiveDegradingOffensiveOrHumiliating ∨
+        f.disclosureEffect = some .violatesSexualIntegrityOrDignity ∨
+        f.disclosureEffect = some .inspiresBeliefOfHarmOrPropertyDamage)
   | .abusiveCommunicationMadeAvailableToAnother =>
       f.target = .complainant ∧ f.relatedPersonEvidence = none ∧
-        f.disclosureEffect.isSome
-  | _ => f.target = .complainant ∧ f.relatedPersonEvidence = none
+      f.communicationMadeAvailableToAnotherPersonConcerningComplainant ∧
+      f.disclosureEffect.isSome
 
 inductive SexualHarassmentMechanism
   | unwelcomeSexualAttention

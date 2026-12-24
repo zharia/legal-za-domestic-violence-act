@@ -13873,132 +13873,200 @@ example : EconomicAbuseQualifies
 
 /-! ## Section 1: harassment and spiritual-abuse qualification -/
 
-/-- Following/loitering requires both unreasonableness and the statutory
-belief-of-harm/property-damage consequence. -/
+/-- A compact false baseline keeps every mechanism's operative facts
+explicit in each regression. -/
+def harassmentBaseFacts : HarassmentFacts :=
+  { mechanism := .followingWatchingStalkingPursuingAccosting
+    target := .complainant
+    complainantIdentity := 10
+    relatedPersonEvidence := none
+    followingOrLoiteringIsUnreasonable := False
+    followingOrLoiteringInspiresBeliefOfHarmOrPropertyDamage := False
+    repeatedElectronicContactOccurred := False
+    contactByElectronicCommunicationsService := False
+    repeatedSendingOrDeliveringOccurred := False
+    objectsLeftWhereTheyMayBeFoundByOrBroughtToComplainantAttention := False
+    unauthorisedAccessToComplainantCommunicationOccurred := False
+    monitoringOrTrackingOfComplainantOccurred := False
+    complainantConsentToMonitoringOrTracking := False
+    entryIntoQualifyingJointResidenceAreaOrOtherPropertyOccurred := False
+    entryWithoutComplainantPermission := False
+    propertyInterferenceOccurred := False
+    propertyIsExclusivelyUsedOrPossessedByComplainant := False
+    propertyInterferenceIsUnreasonable := False
+    communicationDisclosedToOrCausedToBeReceivedByComplainant := False
+    communicationMadeAvailableToAnotherPersonConcerningComplainant := False
+    disclosureEffect := none }
+
+/-- The Gazette retains stalking within the following/watching mechanism.
+A related-person target must be linked to the complainant; no repetition
+condition is added because the former "repeatedly" qualifier is omitted. -/
 example : HarassmentQualifies
-    { mechanism := .followingWatchingStalkingPursuingAccosting,
-      target := .relatedPerson,
-      complainantIdentity := 10,
+    { harassmentBaseFacts with
+      target := .relatedPerson
       relatedPersonEvidence := some
         { complainant := 10
           person := 89
           familyMemberOfComplainant := True
           memberOfComplainantHousehold := False
-          closeRelationshipAssessment := none },
-      followingOrLoiteringIsUnreasonable := True,
-      followingOrLoiteringInspiresBeliefOfHarmOrPropertyDamage := True,
-      propertyInterferenceIsUnreasonable := False,
-      disclosureEffect := none } := by
+          closeRelationshipAssessment := none }
+      followingOrLoiteringIsUnreasonable := True
+      followingOrLoiteringInspiresBeliefOfHarmOrPropertyDamage := True } := by
   simp [HarassmentQualifies, HarassmentTargetDefinitionLinked,
-    IsRelatedPersonByStatutoryDefinition]
+    IsRelatedPersonByStatutoryDefinition, harassmentBaseFacts]
 
 /-- Following/loitering without the belief consequence does not qualify. -/
 example : ¬ HarassmentQualifies
-    { mechanism := .loiteringNearRelevantPlace,
-      target := .complainant,
-      complainantIdentity := 10,
-      relatedPersonEvidence := none,
-      followingOrLoiteringIsUnreasonable := True,
-      followingOrLoiteringInspiresBeliefOfHarmOrPropertyDamage := False,
-      propertyInterferenceIsUnreasonable := False,
-      disclosureEffect := none } := by
+    { harassmentBaseFacts with
+      followingOrLoiteringIsUnreasonable := True } := by
   simp [HarassmentQualifies, HarassmentTargetDefinitionLinked,
-    IsRelatedPersonByStatutoryDefinition]
+    harassmentBaseFacts]
 
-/-- Repeated electronic-service contact is a separate complainant-directed
-route and does not require a conversation or conveyed information. -/
+/-- Repeated electronic contact by an electronic communications service
+qualifies without requiring a conversation or information to be conveyed. -/
 example : HarassmentQualifies
-    { mechanism := .repeatedElectronicServiceContact,
-      target := .complainant,
-      complainantIdentity := 10,
-      relatedPersonEvidence := none,
-      followingOrLoiteringIsUnreasonable := False,
-      followingOrLoiteringInspiresBeliefOfHarmOrPropertyDamage := False,
-      propertyInterferenceIsUnreasonable := False,
-      disclosureEffect := none } := by
-  simp [HarassmentQualifies, HarassmentTargetDefinitionLinked,
-    IsRelatedPersonByStatutoryDefinition]
+    { harassmentBaseFacts with
+      mechanism := .repeatedElectronicServiceContact
+      repeatedElectronicContactOccurred := True
+      contactByElectronicCommunicationsService := True } := by
+  simp [HarassmentQualifies, harassmentBaseFacts]
 
-/-- The repeated-contact limb is not broadened to contact with a related
-person where the enacted limb specifies the complainant. -/
+/-- Contact that is not repeated does not satisfy the electronic-contact limb. -/
 example : ¬ HarassmentQualifies
-    { mechanism := .repeatedElectronicServiceContact,
-      target := .relatedPerson,
-      complainantIdentity := 10,
-      relatedPersonEvidence := none,
-      followingOrLoiteringIsUnreasonable := False,
-      followingOrLoiteringInspiresBeliefOfHarmOrPropertyDamage := False,
-      propertyInterferenceIsUnreasonable := False,
-      disclosureEffect := none } := by
-  simp [HarassmentQualifies, HarassmentTargetDefinitionLinked,
-    IsRelatedPersonByStatutoryDefinition]
+    { harassmentBaseFacts with
+      mechanism := .repeatedElectronicServiceContact
+      contactByElectronicCommunicationsService := True } := by
+  simp [HarassmentQualifies, harassmentBaseFacts]
 
-/-- Unreasonable interference with the complainant's exclusive property
-is a distinct harassment route. -/
-example : HarassmentQualifies
-    { mechanism := .interferenceWithExclusiveProperty,
-      target := .complainant,
-      complainantIdentity := 10,
-      relatedPersonEvidence := none,
-      followingOrLoiteringIsUnreasonable := False,
-      followingOrLoiteringInspiresBeliefOfHarmOrPropertyDamage := False,
-      propertyInterferenceIsUnreasonable := True,
-      disclosureEffect := none } := by
-  simp [HarassmentQualifies, HarassmentTargetDefinitionLinked,
-    IsRelatedPersonByStatutoryDefinition]
-
-/-- Reasonable property interference does not satisfy the harassment limb. -/
+/-- Repeated contact by a non-electronic means does not satisfy the
+electronic-communications-service limb. -/
 example : ¬ HarassmentQualifies
-    { mechanism := .interferenceWithExclusiveProperty,
-      target := .complainant,
-      complainantIdentity := 10,
-      relatedPersonEvidence := none,
-      followingOrLoiteringIsUnreasonable := False,
-      followingOrLoiteringInspiresBeliefOfHarmOrPropertyDamage := False,
-      propertyInterferenceIsUnreasonable := False,
-      disclosureEffect := none } := by
-  simp [HarassmentQualifies, HarassmentTargetDefinitionLinked,
-    IsRelatedPersonByStatutoryDefinition]
+    { harassmentBaseFacts with
+      mechanism := .repeatedElectronicServiceContact
+      repeatedElectronicContactOccurred := True } := by
+  simp [HarassmentQualifies, harassmentBaseFacts]
 
-/-- Abusive disclosure to the complainant is one of the permitted effects. -/
+/-- The repeated-delivery limb accepts repeated sending/delivery. -/
 example : HarassmentQualifies
-    { mechanism := .abusiveCommunicationToComplainant,
-      target := .complainant,
-      complainantIdentity := 10,
-      relatedPersonEvidence := none,
-      followingOrLoiteringIsUnreasonable := False,
-      followingOrLoiteringInspiresBeliefOfHarmOrPropertyDamage := False,
-      propertyInterferenceIsUnreasonable := False,
+    { harassmentBaseFacts with
+      mechanism := .repeatedDeliveryOrPlacement
+      repeatedSendingOrDeliveringOccurred := True } := by
+  simp [HarassmentQualifies, harassmentBaseFacts]
+
+/-- Leaving objects where the complainant may find them is a separate
+alternative and does not inherit a repetition requirement. -/
+example : HarassmentQualifies
+    { harassmentBaseFacts with
+      mechanism := .repeatedDeliveryOrPlacement
+      objectsLeftWhereTheyMayBeFoundByOrBroughtToComplainantAttention := True } := by
+  simp [HarassmentQualifies, harassmentBaseFacts]
+
+/-- A single sending event, without the separate leaving alternative,
+does not satisfy the repeated-delivery route. -/
+example : ¬ HarassmentQualifies
+    { harassmentBaseFacts with
+      mechanism := .repeatedDeliveryOrPlacement } := by
+  simp [HarassmentQualifies, harassmentBaseFacts]
+
+/-- Unauthorised access to the complainant's communication is its own limb. -/
+example : HarassmentQualifies
+    { harassmentBaseFacts with
+      mechanism := .unauthorisedCommunicationAccess
+      unauthorisedAccessToComplainantCommunicationOccurred := True } := by
+  simp [HarassmentQualifies, harassmentBaseFacts]
+
+example : ¬ HarassmentQualifies
+    { harassmentBaseFacts with
+      mechanism := .unauthorisedCommunicationAccess } := by
+  simp [HarassmentQualifies, harassmentBaseFacts]
+
+/-- Monitoring/tracking qualifies only when it occurs without consent. -/
+example : HarassmentQualifies
+    { harassmentBaseFacts with
+      mechanism := .nonConsensualMonitoringOrTracking
+      monitoringOrTrackingOfComplainantOccurred := True
+      complainantConsentToMonitoringOrTracking := False } := by
+  simp [HarassmentQualifies, harassmentBaseFacts]
+
+example : ¬ HarassmentQualifies
+    { harassmentBaseFacts with
+      mechanism := .nonConsensualMonitoringOrTracking
+      monitoringOrTrackingOfComplainantOccurred := True
+      complainantConsentToMonitoringOrTracking := True } := by
+  simp [HarassmentQualifies, harassmentBaseFacts]
+
+/-- Entry into a qualifying joint-residence area or other property of the
+complainant requires absence of the complainant's permission. -/
+example : HarassmentQualifies
+    { harassmentBaseFacts with
+      mechanism := .unauthorisedEntryIntoExclusiveArea
+      entryIntoQualifyingJointResidenceAreaOrOtherPropertyOccurred := True
+      entryWithoutComplainantPermission := True } := by
+  simp [HarassmentQualifies, harassmentBaseFacts]
+
+example : ¬ HarassmentQualifies
+    { harassmentBaseFacts with
+      mechanism := .unauthorisedEntryIntoExclusiveArea
+      entryIntoQualifyingJointResidenceAreaOrOtherPropertyOccurred := True
+      entryWithoutComplainantPermission := False } := by
+  simp [HarassmentQualifies, harassmentBaseFacts]
+
+/-- Unreasonable interference requires actual interference with property
+exclusively used by or possessed by the complainant. -/
+example : HarassmentQualifies
+    { harassmentBaseFacts with
+      mechanism := .interferenceWithExclusiveProperty
+      propertyInterferenceOccurred := True
+      propertyIsExclusivelyUsedOrPossessedByComplainant := True
+      propertyInterferenceIsUnreasonable := True } := by
+  simp [HarassmentQualifies, harassmentBaseFacts]
+
+example : ¬ HarassmentQualifies
+    { harassmentBaseFacts with
+      mechanism := .interferenceWithExclusiveProperty
+      propertyInterferenceOccurred := True
+      propertyInterferenceIsUnreasonable := True } := by
+  simp [HarassmentQualifies, harassmentBaseFacts]
+
+/-- Disclosure to the complainant qualifies only when the communication
+was disclosed/caused to be received and one of the three s 1(h) effects
+is established. -/
+example : HarassmentQualifies
+    { harassmentBaseFacts with
+      mechanism := .abusiveCommunicationToComplainant
+      communicationDisclosedToOrCausedToBeReceivedByComplainant := True
       disclosureEffect := some .abusiveDegradingOffensiveOrHumiliating } := by
-  simp [HarassmentQualifies, HarassmentTargetDefinitionLinked,
-    IsRelatedPersonByStatutoryDefinition]
+  simp [HarassmentQualifies, harassmentBaseFacts]
 
 /-- Private information alone is not one of the s 1(h) effects for a
 communication disclosed to the complainant. -/
 example : ¬ HarassmentQualifies
-    { mechanism := .abusiveCommunicationToComplainant,
-      target := .complainant,
-      complainantIdentity := 10,
-      relatedPersonEvidence := none,
-      followingOrLoiteringIsUnreasonable := False,
-      followingOrLoiteringInspiresBeliefOfHarmOrPropertyDamage := False,
-      propertyInterferenceIsUnreasonable := False,
+    { harassmentBaseFacts with
+      mechanism := .abusiveCommunicationToComplainant
+      communicationDisclosedToOrCausedToBeReceivedByComplainant := True
       disclosureEffect := some .containsPrivateInformation } := by
-  simp [HarassmentQualifies, HarassmentTargetDefinitionLinked,
-    IsRelatedPersonByStatutoryDefinition]
+  simp [HarassmentQualifies, harassmentBaseFacts]
 
-/-- Disclosure to another person has a separate private-information route. -/
+example : ¬ HarassmentQualifies
+    { harassmentBaseFacts with
+      mechanism := .abusiveCommunicationToComplainant
+      disclosureEffect := some .abusiveDegradingOffensiveOrHumiliating } := by
+  simp [HarassmentQualifies, harassmentBaseFacts]
+
+/-- Disclosure/making available to another person has its own four
+alternative effects, including information of a private nature. -/
 example : HarassmentQualifies
-    { mechanism := .abusiveCommunicationMadeAvailableToAnother,
-      target := .complainant,
-      complainantIdentity := 10,
-      relatedPersonEvidence := none,
-      followingOrLoiteringIsUnreasonable := False,
-      followingOrLoiteringInspiresBeliefOfHarmOrPropertyDamage := False,
-      propertyInterferenceIsUnreasonable := False,
+    { harassmentBaseFacts with
+      mechanism := .abusiveCommunicationMadeAvailableToAnother
+      communicationMadeAvailableToAnotherPersonConcerningComplainant := True
       disclosureEffect := some .containsPrivateInformation } := by
-  simp [HarassmentQualifies, HarassmentTargetDefinitionLinked,
-    IsRelatedPersonByStatutoryDefinition]
+  simp [HarassmentQualifies, harassmentBaseFacts]
+
+example : ¬ HarassmentQualifies
+    { harassmentBaseFacts with
+      mechanism := .abusiveCommunicationMadeAvailableToAnother
+      disclosureEffect := some .containsPrivateInformation } := by
+  simp [HarassmentQualifies, harassmentBaseFacts]
 
 /-- Advocacy of hatred requires both the religious/spiritual nexus and
 incitement to cause harm. -/
