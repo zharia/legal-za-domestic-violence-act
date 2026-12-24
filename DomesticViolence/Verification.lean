@@ -8394,18 +8394,21 @@ def section9ValidLowValueForfeiture : Section9ForfeitureDecisionFacts := {
 }
 
 example : Section9ForfeitureDecisionCompliant section9ValidLowValueForfeiture := by
+  classical
   decide
 
 def section9AtThresholdForfeiture : Section9ForfeitureDecisionFacts :=
   { section9ValidLowValueForfeiture with weaponValueRand := 200 }
 
 example : ¬ Section9ForfeitureDecisionCompliant section9AtThresholdForfeiture := by
+  classical
   decide
 
 def section9NoCourtOpinionForLowValue : Section9ForfeitureDecisionFacts :=
   { section9ValidLowValueForfeiture with courtConsidersValueBelowThreshold := False }
 
 example : ¬ Section9ForfeitureDecisionCompliant section9NoCourtOpinionForLowValue := by
+  classical
   decide
 
 def section9TwelveMonthForfeiture : Section9ForfeitureDecisionFacts :=
@@ -8415,6 +8418,7 @@ def section9TwelveMonthForfeiture : Section9ForfeitureDecisionFacts :=
       noReturnOrderWithinTwelveMonths := True }
 
 example : Section9ForfeitureDecisionCompliant section9TwelveMonthForfeiture := by
+  classical
   decide
 
 def section9SafetyForfeiture : Section9ForfeitureDecisionFacts :=
@@ -8424,12 +8428,14 @@ def section9SafetyForfeiture : Section9ForfeitureDecisionFacts :=
       forfeitureInInterestOfSafety := True }
 
 example : Section9ForfeitureDecisionCompliant section9SafetyForfeiture := by
+  classical
   decide
 
 def section9WrongWeaponForfeiture : Section9ForfeitureDecisionFacts :=
   { section9ValidLowValueForfeiture with seizedWeaponIdentity := 42 }
 
 example : ¬ Section9ForfeitureDecisionCompliant section9WrongWeaponForfeiture := by
+  classical
   decide
 
 def section9ForfeitureWithoutCourtOrder : Section9ForfeitureDecisionFacts :=
@@ -8439,6 +8445,7 @@ def section9ForfeitureWithoutCourtOrder : Section9ForfeitureDecisionFacts :=
       courtOrdersForfeitureToState := False }
 
 example : Section9ForfeitureDecisionCompliant section9ForfeitureWithoutCourtOrder := by
+  classical
   decide
 
 end DomesticViolenceAct
