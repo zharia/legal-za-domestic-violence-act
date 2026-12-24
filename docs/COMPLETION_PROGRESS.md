@@ -6,7 +6,7 @@
 
 ## Current result
 
-## A5 — Section 1 capture definition → section 5(3)(c) interim-order capture (25 December 2026)
+### A5 — Section 1 capture definition → section 5(3)(c) interim-order capture (25 December 2026)
 
 Added Section5InterimOrderCaptureDefinitionLink and Section5InterimOrderCaptureDefinitionLinkedCompliant in DomesticViolence/InterimOrders.lean. The section 5(3)(c) order-capture duty is now joined to DvaCaptureEventEvidence and IsDvaCapture, requiring the same statutory section, clerk identity and order-document identity, plus the integrated repository, prescribed manner, prescribed format and actual storage predicates. The evidence requirement activates only when the interim order issues. The no-interim route remains distinct.
 
