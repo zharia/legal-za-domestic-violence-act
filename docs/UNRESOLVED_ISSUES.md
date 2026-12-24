@@ -143,6 +143,10 @@ Source audit: `source/section-6a-commencement-status-update-2026-12-20.md`; also
 
 **Follow-up source check (22 December 2026):** a further targeted search of the official Justice and South African Government domains for a section 6A commencement proclamation located no later instrument. The official R.117/2023 Gazette remains explicit that 14 April 2023 commencement excludes section 6A. Current official consolidated material continues to label the section's commencement as “to be proclaimed”. This is an updated bounded negative search, not proof that no later proclamation exists. No effective date has been assigned.
 
+**Follow-up source and model check (24 December 2026):** the Justice Department's official Gazette notices index was refreshed. Its 2026 archive is labelled current as at 7 December 2026 and the displayed entries run through 4 December 2026 (GG 55824); none is a DVA s 6A commencement proclamation. The current South African Government DVA Act page continues to list the five identified amending Acts, and the Justice consolidated Act continues to state its update boundary as GG 48419 of 14 April 2023. This is a bounded index result, not universal absence proof. The source audit now records this refresh in `source/section-6a-commencement-audit-2026-12-19.md`.
+
+The Lean commencement evidence gate was also hardened: all five evidence locators must be non-empty before the evidence-derived status can become `commenced`; regressions reject missing Gazette-source and express commencement-date values. This is structural validation only, not authentication. Exact-head full CI [51612370815](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51612370815) passed. Formalisation record: `source/section-6a-proclamation-evidence-completeness-formalisation-2026-12-24.md`. U-055 remains open until a valid commencement proclamation is located and inspected.
+
 ## U-056 — Transitional application to pending DVA proceedings requires legal qualification (20 December 2026)
 
 **Severity:** High  
