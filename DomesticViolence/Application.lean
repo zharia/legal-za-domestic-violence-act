@@ -189,6 +189,31 @@ def Section4RepositoryCaptureComplete
   f.applicationCaptured ∧ f.supportingAffidavitsCaptured ∧
     f.otherPrescribedInformationCaptured
 
+
+/-- Section 4(7)(a): document-level repository evidence for the application
+and each supplied supporting affidavit / prescribed-information record.
+The lists enumerate document instances rather than asserting that one
+capture token covers an entire class. -/
+structure Section4RepositoryCaptureEvidence where
+  clerkIdentity : Person
+  application : DvaCaptureEventEvidence
+  supportingAffidavits : List DvaCaptureEventEvidence
+  prescribedInformation : List DvaCaptureEventEvidence
+
+def Section4RepositoryCaptureEvidenceComplete
+    (e : Section4RepositoryCaptureEvidence) : Prop :=
+  e.application.statutorySection = sectionRef 4 ∧
+  e.application.responsibleActor = e.clerkIdentity ∧
+  DvaCaptureEventEvidenceCompliant e.application ∧
+  (∀ item ∈ e.supportingAffidavits,
+    item.statutorySection = sectionRef 4 ∧
+    item.responsibleActor = e.clerkIdentity ∧
+    DvaCaptureEventEvidenceCompliant item) ∧
+  (∀ item ∈ e.prescribedInformation,
+    item.statutorySection = sectionRef 4 ∧
+    item.responsibleActor = e.clerkIdentity ∧
+    DvaCaptureEventEvidenceCompliant item)
+
 /-- Section 4(7)(b): the clerk immediately submits the ordinary-route
 application and its supporting affidavits to the court. -/
 structure Section4ImmediateSubmissionFacts where
