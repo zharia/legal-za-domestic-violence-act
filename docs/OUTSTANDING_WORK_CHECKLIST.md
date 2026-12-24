@@ -2071,3 +2071,9 @@ The earlier CI attempts failed because the regression simplification sets did no
 
 
 **U-084 acceptance:** exact-head CI [51647544684](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51647544684) passed at code head `f0024a42b079b4cb1e3005c1ac5131c08371632c`, including full executable model inventory. The typed communication/event evidence and identity joins for harassment paragraphs (c), (d), (h) and (i) are accepted. U-084 is resolved for this bounded tranche; the complete harassment audit and A5 remain open.
+
+## Section 1 “complainant” — B1 validation (24 December 2026)
+
+The “complainant” definition is validated as one unnumbered s 1(1) parent with no enacted paragraph children. Its child-in-care phrase remains internal to the parent. The historical definition ledger confirms exact wording retained between the original Act (GG 19537, p. 2) and Act 14/2021 s 2 (GG 45824, p. 6). Existing model work already age-qualifies the child-in-care extension and binds the s 4(1) applicant to the assessed complainant identity. No Lean code changed in this B1 tranche. Source note: `source/b1-primary-source-reconciliation-section-1-complainant-2026-12-24.md`.
+
+The audit also opened U-085: `ComplainantDefinitionAssessment` receives an abstract `DomesticRelationship` route record but does not itself consume the route-specific facts in `DomesticRelationshipEvidence` / `DomesticRelationshipEstablished`. The close-relationship-and-shared-residence route may therefore be supplied without its court-assessment and residence conditions unless an upstream prequalification contract is intended. U-085 requires that contract to be made explicit or the evidence to be linked. The existing child-in-care model and s 4 link remain accepted within their bounded scope; this issue does not reopen the exact complainant wording.
