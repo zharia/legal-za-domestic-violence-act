@@ -11931,6 +11931,102 @@ example :
   simp [Section5AnticipatedNoticeCaptureDefinitionLinkedCompliant,
     Section5ReturnDateCompliant]
 
+
+/-! ## A5: section 1 “capture” definition consumed by section 5(4)(c) -/
+
+private def section5NoInterimReturnCaptureFixture :
+    Section5NoInterimServiceReturnCaptureDefinitionLink :=
+  { route := {
+      noInterimOrderIssued := True
+      certifiedApplicationAndAffidavitsServed := True
+      prescribedShowCauseNoticeServed := True
+      respondentServed := True
+      complainantNotifiedNoInterimAndReturnDate := True
+      returnOfServiceCaptured := True }
+    clerkIdentity := 71
+    returnDocumentIdentity := 7201
+    captureEvidence := some {
+      statutorySection := sectionRef 5
+      responsibleActor := 71
+      documentIdentity := 7201
+      captureQualification := {
+        document := 7201
+        integratedRepositoryEstablishedUnder6A := True
+        prescribedMannerUnder6A3i := True
+        prescribedFormatUnder6A3i := True
+        documentStoredInRepository := True }
+      eventOccurred := True
+      captureDutySatisfied := True
+      actorIdentityEstablished := True } }
+
+/-- The no-interim route's captured service return is the same document
+recorded by the clerk under the defined capture requirements. -/
+example :
+    Section5NoInterimServiceReturnCaptureDefinitionLinkedCompliant
+      section5NoInterimReturnCaptureFixture := by
+  simp [Section5NoInterimServiceReturnCaptureDefinitionLinkedCompliant,
+    Section5NoInterimRouteCompliant, section5NoInterimReturnCaptureFixture,
+    DvaCaptureEventEvidenceCompliant, IsDvaCapture]
+
+/-- The no-interim service-return capture cannot refer to another document. -/
+example :
+    ¬ Section5NoInterimServiceReturnCaptureDefinitionLinkedCompliant
+      { section5NoInterimReturnCaptureFixture with
+        captureEvidence := some {
+          statutorySection := sectionRef 5
+          responsibleActor := 71
+          documentIdentity := 7202
+          captureQualification := {
+            document := 7202
+            integratedRepositoryEstablishedUnder6A := True
+            prescribedMannerUnder6A3i := True
+            prescribedFormatUnder6A3i := True
+            documentStoredInRepository := True }
+          eventOccurred := True
+          captureDutySatisfied := True
+          actorIdentityEstablished := True } } := by
+  simp [Section5NoInterimServiceReturnCaptureDefinitionLinkedCompliant,
+    Section5NoInterimRouteCompliant, section5NoInterimReturnCaptureFixture,
+    DvaCaptureEventEvidenceCompliant, IsDvaCapture]
+
+/-- A missing prescribed format invalidates the service-return capture. -/
+example :
+    ¬ Section5NoInterimServiceReturnCaptureDefinitionLinkedCompliant
+      { section5NoInterimReturnCaptureFixture with
+        captureEvidence := some {
+          statutorySection := sectionRef 5
+          responsibleActor := 71
+          documentIdentity := 7201
+          captureQualification := {
+            document := 7201
+            integratedRepositoryEstablishedUnder6A := True
+            prescribedMannerUnder6A3i := True
+            prescribedFormatUnder6A3i := False
+            documentStoredInRepository := True }
+          eventOccurred := True
+          captureDutySatisfied := True
+          actorIdentityEstablished := True } } := by
+  simp [Section5NoInterimServiceReturnCaptureDefinitionLinkedCompliant,
+    Section5NoInterimRouteCompliant, section5NoInterimReturnCaptureFixture,
+    DvaCaptureEventEvidenceCompliant, IsDvaCapture]
+
+/-- The interim-order route does not acquire the no-interim service-return
+capture event. -/
+example :
+    Section5NoInterimServiceReturnCaptureDefinitionLinkedCompliant
+      { route := {
+          noInterimOrderIssued := False
+          certifiedApplicationAndAffidavitsServed := False
+          prescribedShowCauseNoticeServed := False
+          respondentServed := False
+          complainantNotifiedNoInterimAndReturnDate := False
+          returnOfServiceCaptured := False }
+        clerkIdentity := 71
+        returnDocumentIdentity := 7201
+        captureEvidence := none } := by
+  simp [Section5NoInterimServiceReturnCaptureDefinitionLinkedCompliant,
+    Section5NoInterimRouteCompliant]
+
 end DomesticViolenceAct
 
 

@@ -2361,3 +2361,9 @@ This is one consumer-level traceability link only. The remaining s 4, 4A and 6 u
 DVA s 1(1), “capture”, is now connected to the clerk's s 5(5)(b) duty to capture the respondent's written notice on the anticipated-return-date route. Section5AnticipatedNoticeCaptureDefinitionLink in DomesticViolence/InterimOrders.lean binds the same section 5 event, responsible clerk and notice document to DvaCaptureEventEvidence / IsDvaCapture. The existing Section5ReturnDateCompliant predicate continues to enforce at least 24 hours' written notice to both complainant and court. DomesticViolence/Verification.lean tests positive capture, wrong document, wrong actor, missing prescribed manner and the ordinary ten-day/no-capture boundary. Source: Act 14 of 2021 s 9, GG 45824, printed folio 28; source note source/section-1-capture-definition-section-5-5b-notice-link-2026-12-25.md.
 
 This is a bounded consumer link. It does not close U-082's document-universe assurance, provenance or s 6A operational evidence.
+
+## A5 capture-definition consumer — section 5(4)(c), 25 December 2026
+
+DVA s 1(1), “capture”, is connected to the clerk's s 5(4)(c) duty to capture the return of service on the no-interim-order route. Section5NoInterimServiceReturnCaptureDefinitionLink in DomesticViolence/InterimOrders.lean binds the same section 5 event, clerk and return document to DvaCaptureEventEvidence / IsDvaCapture. DomesticViolence/Verification.lean tests positive same-document capture, wrong document, missing format and the interim-order/no-capture boundary. Source: Act 14 of 2021 s 9, GG 45824, printed folio 28; source note source/section-1-capture-definition-section-5-4c-service-return-link-2026-12-25.md.
+
+This remains a bounded consumer link; U-082's inventory, provenance and s 6A operational-evidence requirements remain open.

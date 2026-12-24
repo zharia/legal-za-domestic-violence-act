@@ -1,6 +1,12 @@
 # Outstanding work checklist — Domestic Violence Act formalisation
 
-## Latest A5 implementation tranche — section 1 capture consumed by section 5(5)(b) (25 December 2026)
+## Latest A5 implementation tranche — section 1 capture consumed by section 5(4)(c) (25 December 2026)
+
+Section5NoInterimServiceReturnCaptureDefinitionLink now connects the defined capture qualification to the clerk's s 5(4)(c) return-of-service capture duty on the no-interim-order route. The same section 5 event, clerk and service-return document are bound to the integrated repository, prescribed manner, prescribed format and storage predicates. The interim-order route does not acquire this capture event. Positive, wrong-document, missing-format and interim-route boundary regressions are in DomesticViolence/Verification.lean.
+
+Source note: source/section-1-capture-definition-section-5-4c-service-return-link-2026-12-25.md. Exact-head full CI pending. U-082 and A5 remain open for other consumers, inventory assurance, provenance and s 6A commencement/operability.
+
+## Previous A5 implementation tranche — section 1 capture consumed by section 5(5)(b) (25 December 2026)
 
 Section5AnticipatedNoticeCaptureDefinitionLink now connects the defined capture qualification to the clerk's s 5(5)(b) capture duty for the respondent's written anticipated-return-date notice. The link binds the same section 5 event, responsible clerk and notice document to the integrated-repository, prescribed-manner and prescribed-format limbs. It activates only on the anticipated-date route; the ordinary ten-day route does not acquire this notice-capture event. Positive, wrong-document, wrong-actor, missing-manner and ordinary-route regressions are in DomesticViolence/Verification.lean.
 

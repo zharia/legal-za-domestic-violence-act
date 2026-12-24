@@ -1010,3 +1010,5 @@ The model binds record identities and supplied qualification evidence; it does n
 
 
 **U-093 acceptance:** exact-head full CI [51688352232](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51688352232) passed for combined code head `19eb7bb8a33a1ce57a6f5c084d6a3408ed080c17`, including executable model inventory. The bounded s 8(4)(a) affidavit and post-3-April-2024 declaration/application/declarant links are accepted. Criminal proof, document authenticity, evidential reliability and independent legal review remain open.
+
+**A5 consumer increment — section 5(4)(c), 25 December 2026:** Section5NoInterimServiceReturnCaptureDefinitionLink now binds the no-interim-order service-return capture to the same clerk, statutory event and return document under the defined capture requirements. Positive, wrong-document, missing-format and interim-route boundary regressions were added. Exact-head CI pending. This supplements s 5(3)(c) and s 5(5)(b); U-082 remains open for document-universe assurance, provenance and s 6A commencement/operability.

@@ -6027,3 +6027,9 @@ The accepted combined head includes:
 
 
 **Section 17(1)(d) document links accepted:** exact-head full CI [51688352232](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51688352232) passed for combined code head `19eb7bb8a33a1ce57a6f5c084d6a3408ed080c17`, including executable model inventory. The bounded s 8(4)(a) affidavit and post-3-April-2024 declaration/application/declarant interfaces are accepted; criminal proof and independent legal review remain open.
+
+## A5 — Section 1 capture definition → section 5(4)(c) no-interim service-return capture (25 December 2026)
+
+Added Section5NoInterimServiceReturnCaptureDefinitionLink in DomesticViolence/InterimOrders.lean. On the no-interim-order route, the clerk's capture of the respondent's return of service is bound to the same statutory event and document through DvaCaptureEventEvidence / IsDvaCapture. The link retains repository establishment, prescribed manner, prescribed format and storage as cumulative defined-term conditions. It does not merge this return with the separate s 5(3)(c) interim-order capture or s 5(7)–(8) later service-return captures.
+
+DomesticViolence/Verification.lean adds positive, wrong-document, missing-format and interim-order/no-capture regressions. Source: source/section-1-capture-definition-section-5-4c-service-return-link-2026-12-25.md; Act 14 of 2021 s 9, GG 45824, printed folio 28. Exact-head CI pending. U-082 remains open for completeness/provenance and s 6A operational evidence.

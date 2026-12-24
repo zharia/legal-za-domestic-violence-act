@@ -482,6 +482,54 @@ def Section5NoInterimRouteCompliant (f : Section5NoInterimRoute) : Prop :=
       f.complainantNotifiedNoInterimAndReturnDate ∧
       f.returnOfServiceCaptured)
 
+/-- A5 defined-term consumer: after a no-interim-order application route is
+served on the respondent, the clerk captures the return of service under
+s 5(4)(c). The same return document, clerk and section 5 event must satisfy
+the statutory definition of capture. -/
+structure Section5NoInterimServiceReturnCaptureDefinitionLink where
+  route : Section5NoInterimRoute
+  clerkIdentity : Person
+  returnDocumentIdentity : DocumentId
+  captureEvidence : Option DvaCaptureEventEvidence
+
+def Section5NoInterimServiceReturnCaptureDefinitionLinkedCompliant
+    (link : Section5NoInterimServiceReturnCaptureDefinitionLink) : Prop :=
+  Section5NoInterimRouteCompliant link.route ∧
+    (link.route.noInterimOrderIssued ∧ link.route.respondentServed →
+      ∃ evidence, link.captureEvidence = some evidence ∧
+        evidence.statutorySection = sectionRef 5 ∧
+        evidence.responsibleActor = link.clerkIdentity ∧
+        evidence.documentIdentity = link.returnDocumentIdentity ∧
+        DvaCaptureEventEvidenceCompliant evidence ∧
+        evidence.eventOccurred ∧ evidence.captureDutySatisfied ∧
+        evidence.captureQualification.document = link.returnDocumentIdentity ∧
+        IsDvaCapture evidence.captureQualification)
+
+theorem section5_no_interim_service_return_uses_defined_capture
+    (link : Section5NoInterimServiceReturnCaptureDefinitionLink)
+    (h : Section5NoInterimServiceReturnCaptureDefinitionLinkedCompliant link)
+    (hNoOrder : link.route.noInterimOrderIssued)
+    (hServed : link.route.respondentServed) :
+    ∃ evidence, link.captureEvidence = some evidence ∧
+      evidence.statutorySection = sectionRef 5 ∧
+      evidence.responsibleActor = link.clerkIdentity ∧
+      evidence.documentIdentity = link.returnDocumentIdentity ∧
+      IsDvaCapture evidence.captureQualification :=
+  let ⟨evidence, hSome, hSection, hActor, hDocument, hEvent, hOccurred,
+    hDuty, hCaptureDocument, hCapture⟩ := h.2 ⟨hNoOrder, hServed⟩
+  ⟨evidence, hSome, hSection, hActor, hDocument, hCapture⟩
+
+theorem section5_interim_order_route_does_not_require_no_interim_return_capture
+    (link : Section5NoInterimServiceReturnCaptureDefinitionLink)
+    (hRoute : Section5NoInterimRouteCompliant link.route)
+    (hInterimOrder : ¬ link.route.noInterimOrderIssued) :
+    Section5NoInterimServiceReturnCaptureDefinitionLinkedCompliant link := by
+  constructor
+  · exact hRoute
+  · intro hTrigger
+    exact False.elim (hInterimOrder hTrigger.1)
+
+
 /-- Section 5(5): an ordinary return date is at least ten days after service.
 An anticipated date requires the respondent's written notice of at least
 24 hours to both complainant and court. -/

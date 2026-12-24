@@ -1094,3 +1094,7 @@ The interim-order capture duty now uses the actual defined capture predicate, bo
 ## Latest A5 increment — section 1 capture definition consumed by section 5(5)(b) (25 December 2026)
 
 The clerk's capture of the respondent's written notice on the anticipated-return-date route is now linked to the same notice document and the defined capture requirements. The 24-hour minimum and notice to both complainant and court remain distinct conditions; the ordinary ten-day route does not require this capture event. Positive and negative regressions cover document/actor mismatch, missing prescribed manner and the no-capture boundary. Source note: [section 1 capture definition → section 5(5)(b) notice link](source/section-1-capture-definition-section-5-5b-notice-link-2026-12-25.md). Exact-head full CI pending. U-082 and A5 remain open.
+
+## Latest A5 increment — section 1 capture definition consumed by section 5(4)(c) (25 December 2026)
+
+The clerk's capture of the return of service on the no-interim-order route is now bound to the same section 5 event and return document under the defined capture requirements. The interim-order route does not acquire this duty. Positive and negative regressions cover wrong-document identity, missing format and the no-capture boundary. Source note: [section 1 capture definition → section 5(4)(c) service-return link](source/section-1-capture-definition-section-5-4c-service-return-link-2026-12-25.md). Exact-head full CI pending. U-082 and A5 remain open.
