@@ -23299,9 +23299,6 @@ example :
   simp [DomesticRelationshipOutsiderEstablished, thirdPartyOutsiderEvidenceValid]
 
 
-end DomesticViolenceAct
-
-
 /-! The evidence link does not narrow the statutory attribution alternatives:
 each respondent-involvement and actor-conduct limb remains independently usable. -/
 
@@ -23349,3 +23346,6 @@ example :
         procuredByRespondent := False, usedByRespondent := False,
         committedOrAllegedlyCommitted := False, aidedOrAllegedlyAided := True } := by
   simp [RespondentAttributed]
+
+
+end DomesticViolenceAct
