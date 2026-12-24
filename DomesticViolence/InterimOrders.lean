@@ -115,6 +115,44 @@ theorem section5_interim_order_requires_all_three_findings
       f.complainantSuffersOrMaySufferHarmAsResult ∧
       f.orderImmediatelyNecessaryToProtectAgainstHarm := h
 
+
+/-- Section 1's defined “court” class applies to the court considering the
+application and exercising the section 5 interim-order power. The identity
+tokens correlate the application court, decision-maker and qualification
+record; they do not authenticate a real-world court. -/
+structure Section5CourtDefinitionLink where
+  applicationCourtIdentity : Nat
+  decisionCourtIdentity : Nat
+  qualificationIdentity : Nat
+  courtQualification : CourtQualification
+
+def Section5CourtDefinitionLinked (link : Section5CourtDefinitionLink) : Prop :=
+  link.applicationCourtIdentity = link.decisionCourtIdentity ∧
+    link.decisionCourtIdentity = link.qualificationIdentity ∧
+    IsDvaCourt link.courtQualification
+
+def Section5CourtDefinitionLinkedConsiderationCompliant
+    (link : Section5CourtDefinitionLink) (facts : Section5ConsiderationFacts) : Prop :=
+  Section5CourtDefinitionLinked link ∧ Section5ConsiderationCompliant facts
+
+def Section5CourtDefinitionLinkedInterimOrderMustIssue
+    (link : Section5CourtDefinitionLink)
+    (facts : Section5InterimThresholdFacts) : Prop :=
+  Section5CourtDefinitionLinked link ∧ Section5InterimOrderMustIssue facts
+
+theorem section5_court_definition_link_requires_qualified_same_court
+    (link : Section5CourtDefinitionLink)
+    (h : Section5CourtDefinitionLinked link) :
+    link.applicationCourtIdentity = link.decisionCourtIdentity ∧
+      link.decisionCourtIdentity = link.qualificationIdentity ∧
+      IsDvaCourt link.courtQualification := h
+
+theorem section5_linked_interim_order_preserves_all_three_findings
+    (link : Section5CourtDefinitionLink)
+    (facts : Section5InterimThresholdFacts)
+    (h : Section5CourtDefinitionLinkedInterimOrderMustIssue link facts) :
+    Section5InterimOrderMustIssue facts := h.2
+
 /-- Section 5(3)(a): the interim-order service packet is cumulative. -/
 structure Section5InterimServicePacket where
   certifiedApplicationAndSupportingAffidavits : Prop
