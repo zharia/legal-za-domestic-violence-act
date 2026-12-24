@@ -2191,3 +2191,13 @@ Source note: `source/section-2a-2b-recipient-and-further-services-2026-12-25.md`
 
 
 **Exact-head CI checkpoint:** workflow [51677340679](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51677340679) for code head `eb637f98db3bf00e6b8baeefcf1f1f68947945d1` has passed whitespace validation, proof-hole scan, Lake workspace resolution and full Lean build. The executable model inventory is still running; the tranche is not yet accepted.
+
+
+## Section 1 definition-to-report continuity — 25 December 2026
+
+| Provision | Formalisation | Regression / boundary |
+|---|---|---|
+| ss 1 and 2A | `Section2AReportDefinitionLink` joins a compliant functionary report to qualifying section 1 form evidence and requires exact incident and complainant/target identity continuity. | Positive join; wrong incident and wrong complainant rejected; separate harm-threshold failure rejected. A report remains an allegation/reporting record, not a finding. |
+| ss 1 and 2B | `Section2BReportDefinitionLink` joins the compliant residual adult-reporting route to the same section 1 definition evidence and exact incident/complainant identities. | Positive join and wrong complainant rejection. Reporter/recipient qualifications remain separately modelled. |
+
+Implementation: `DomesticViolence/Reporting.lean`; regressions: `DomesticViolence/Verification.lean`. Code head `eca78df44f301f3a8576472fadd4e2729b358fa0`. Exact-head workflow not yet returned; acceptance pending.
