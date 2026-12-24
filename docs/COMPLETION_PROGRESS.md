@@ -5234,3 +5234,10 @@ The Lean model is corrected to `ScheduleFirearmsOffenceBasis`, `ScheduleFirearms
 Source note: `source/schedule-fca-item-7e-offence-class-correction-2026-12-24.md`; B1 Schedule source-unit and B2 AR-091 descriptions corrected. Exact-head full CI [51480728687](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51480728687) passed against code head `8d4fdd5418868d7aec5fc2db9be571960d897dcc`.
 
 The former order-based model is superseded. The Schedule remains partial: PHA s 1(2), PHA s 10(5)(a), and Superior Courts Act s 47(1) still require further source/semantic review; independent legal review remains outstanding.
+## FCA Schedule 2 item 7(e) — s 103(2) conviction and exclusion gates (24 December 2026)
+
+The corrected offence-class model now also represents the surrounding s 103(2)(a) gateway: there must be a conviction for the DVA/PHA crime or offence; the offence must not already be contemplated in s 103(1); and the convicted person must be the person subject to the enquiry. The s 103(1) overlap is an explicit input, not a claim to formalise the whole FCA. This avoids treating every DVA/PHA offence as automatically entering the s 103(2) enquiry route.
+
+New positive and negative regressions cover conviction, the s 103(1) exclusion, and identity continuity. Exact-head full CI [51481440044](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51481440044) passed against code head `3351c81af65c111e1545f89c9e79a61449f2678c`. Source note: `source/schedule-fca-item-7e-offence-class-correction-2026-12-24.md`.
+
+AR-091 remains partial pending PHA s 1(2), PHA s 10(5)(a), Superior Courts Act s 47(1), remaining source-unit/effective-date review, and independent South African legal review.
