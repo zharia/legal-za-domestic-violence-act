@@ -2259,3 +2259,8 @@ The section 3A entry predicate now requires a determined SAPS-member reasonable-
 ### DVA section 1 “court” — section 5C existing/reciprocal-order powers
 
 The section 1 court qualification is now consumed by the three s 5C functions: prior-order inquiry, same-party pending-application directions, and existing-order recording/non-contradiction or urgent override. `Section5CCourtDefinitionLink` binds each activated decision to the same application court and `IsDvaCourt`; the identity gate is conditional on the relevant s 5C event. Positive, non-Magistrates' Court, wrong-court and no-trigger regressions are in `Verification.lean`. Source: `source/section-1-court-definition-section-5c-existing-orders-link-2026-12-25.md`. Exact-head CI pending.
+
+
+### DVA section 1 “court” — section 6 final-order decisions
+
+The s 1 “court” qualification is now consumed by the three mandatory final-order routes in s 6(1), (1A) and (4). `Section6FinalOrderCourtDefinitionLink` binds proceeding court, final-order decision-maker and qualification record to one identity satisfying `IsDvaCourt`. Separate wrappers preserve the three distinct statutory gateways. Positive and negative regressions are in `Verification.lean`. Source: `source/section-1-court-definition-section-6-final-order-link-2026-12-25.md`. Exact-head CI pending.
