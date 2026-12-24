@@ -1,0 +1,42 @@
+# Section 6A proclamation-evidence completeness formalisation — 24 December 2026
+
+**Checklist anchor:** A3 — commencement audit  
+**DVA provision:** section 6A, inserted by Act 14 of 2021 section 12; Act 14 section 28; Proclamation R.117 of 2023.  
+**Status:** Lean build passed; full executable model-inventory CI was still running at the time this note was prepared.
+
+## Source and legal boundary
+
+Act 14 of 2021 section 28(2) separately commenced DVA section 19A on publication, 28 January 2022. Proclamation R.117 of 2023, GG 48419, fixes 14 April 2023 for the Act except section 6A. The proclamation does not supply a commencement date for section 6A. The official Justice Gazette notices index, whose 2026 archive is labelled current as at 7 December 2026, lists notices through 4 December 2026 and contains no section 6A commencement proclamation in the displayed entries. The current South African Government DVA Act page continues to list the same five identified amending Acts; the Justice consolidated Act still states its update boundary as GG 48419 of 14 April 2023.
+
+This is a bounded official-source review. The absence of an entry in the reviewed index is not proof that no later proclamation exists outside that index or its displayed date range. No commencement date is inferred.
+
+## Defect identified
+
+The previous Lean function treated every `some Section6AProclamationEvidence` value as sufficient to commence section 6A. The evidence structure contained five fields, but the status function did not check that any field was populated. An empty or partial record could therefore change the legal state.
+
+## Formalisation change
+
+`DomesticViolence/Repository.lean` now defines executable Boolean predicate `Section6AProclamationEvidenceComplete`, requiring non-empty values for all five statutory evidence locators:
+
+1. proclamation notice number;
+2. Government Gazette number;
+3. Gazette publication date;
+4. express section 6A commencement date; and
+5. official Gazette source.
+
+`section6AStatusFromEvidence` now returns `commenced` only where that completeness predicate is true. Missing or incomplete evidence leaves the status `awaitingPresidentialProclamation`.
+
+`DomesticViolence/Verification.lean` adds negative regressions for (a) a record without an official Gazette source and (b) a record without an express commencement date. The existing no-evidence regression remains.
+
+## Limits
+
+Non-empty fields are a minimum structural completeness gate, not authentication. The predicate does not prove that the cited notice is genuinely presidential, that it was duly published, or that it expressly commences section 6A. Those remain source-review requirements. The date fields remain source locators represented as strings; this increment does not add date parsing or chronology validation. It does not establish administrator appointment, final section 6A(3) directives, repository deployment, production acceptance, or authorised access categories.
+
+## Code and verification
+
+- Model change: `391c4d6d41c29cefb9303907f70847e32415ecf2`.
+- Regression additions: `d45ee8c9cdec3df29d12172feedfa75e7468136c`.
+- Initial CI exposed a missing decidability instance because the completeness predicate was expressed as a proposition. That attempt was not accepted.
+- The predicate was changed to an executable Boolean and the proofs adjusted. The corrected exact-head workflow is [51611943866](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51611943866), run 4849. At note creation, the Lean build had passed and the executable model-inventory step was still in progress. Do not treat the earlier failed run [51611747521](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51611747521) as verification.
+
+This increment hardens the A3 evidence gate only. A1 remains the earliest incomplete controlling checklist gate; no A1 or whole-Act closure is claimed.
