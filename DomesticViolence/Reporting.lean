@@ -77,6 +77,31 @@ structure Section2AFurtherServicesFacts where
 def Section2AMayProvideFurtherServices (f : Section2AFurtherServicesFacts) : Prop :=
   f.compliantReport ∧ f.riskAssessmentEvaluated ∧ f.servicesProvidedOrReferralMade
 
+/-- Section 2A(2): the person counted as the functionary reporter
+must be the same identified person whose qualification satisfies one of
+the statutory functionary routes in section 1. -/
+structure Section2AFunctionaryDefinitionLink where
+  facts : Section2AReportFacts
+  reporterQualification : FunctionaryQualification
+
+def Section2AFunctionaryDefinitionLinkedCompliant
+    (link : Section2AFunctionaryDefinitionLink) : Prop :=
+  Section2ACompliant link.facts ∧
+    (∃ identity, link.facts.reporterIdentity = some identity) ∧
+    IsFunctionary link.reporterQualification
+
+theorem section2a_reporter_requires_defined_functionary_qualification
+    (link : Section2AFunctionaryDefinitionLink)
+    (h : Section2AFunctionaryDefinitionLinkedCompliant link) :
+    IsFunctionary link.reporterQualification :=
+  h.2.2
+
+theorem section2a_functionary_reporter_requires_identity
+    (link : Section2AFunctionaryDefinitionLink)
+    (h : Section2AFunctionaryDefinitionLinkedCompliant link) :
+    ∃ identity, link.facts.reporterIdentity = some identity :=
+  h.2.1
+
 /-- Section 2B(1) distinguishes an individual social worker from the South
 African Police Service as an institution. It does not say "a member" here. -/
 inductive Section2BInitialRecipient
@@ -101,6 +126,17 @@ def Section2BInitialRecipientDefinitionLinked
   | .southAfricanPoliceService, .southAfricanPoliceService =>
       recipientIdentity = none
   | _, _ => False
+
+/-- Section 2B's residual reporting duty is imposed on an adult
+person. The age threshold is inclusive: a person is an adult from age 18.
+This qualification is distinct from the reporter's knowledge/reasonable-
+grounds threshold and from the report-recipient qualifications. -/
+structure Section2BAdultReporterQualification where
+  reporterIdentity : Nat
+  ageInYears : Nat
+
+def IsDvaAdultReporter (qualification : Section2BAdultReporterQualification) : Prop :=
+  18 ≤ qualification.ageInYears
 
 /-- Evidence and process facts for the residual adult route in section 2B(1)-(2).
 The exclusion of section 2A(2) cases is explicit. -/
@@ -145,6 +181,39 @@ theorem section2b_compliance_requires_form_reasons_and_submission
     f.prescribedFormUsed ∧ f.reasonsRecorded ∧ f.submittedInPrescribedManner :=
   ⟨h.2.2.2.2.1, h.2.2.2.2.2.1, h.2.2.2.2.2.2⟩
 
+
+/-- Section 2B(1)-(2): bind the adult status asserted in the report
+record to an identified reporter whose age satisfies the statutory threshold.
+No identity equality is imposed between the initial recipient and the
+prescribed-submission recipient; those remain distinct procedural stages. -/
+structure Section2BAdultReporterDefinitionLink where
+  facts : Section2BReportFacts
+  qualification : Section2BAdultReporterQualification
+
+def Section2BAdultReporterDefinitionLinkedCompliant
+    (link : Section2BAdultReporterDefinitionLink) : Prop :=
+  Section2BCompliant link.facts ∧
+    link.facts.reporterIsAdult ∧
+    link.facts.reporterIdentity = some link.qualification.reporterIdentity ∧
+    IsDvaAdultReporter link.qualification
+
+theorem section2b_reporter_requires_adult_age_qualification
+    (link : Section2BAdultReporterDefinitionLink)
+    (h : Section2BAdultReporterDefinitionLinkedCompliant link) :
+    IsDvaAdultReporter link.qualification :=
+  h.2.2.2
+
+theorem section2b_reporter_identity_is_bound_to_age_evidence
+    (link : Section2BAdultReporterDefinitionLink)
+    (h : Section2BAdultReporterDefinitionLinkedCompliant link) :
+    link.facts.reporterIdentity = some link.qualification.reporterIdentity :=
+  h.2.2.1
+
+theorem section2b_adult_threshold_is_inclusive
+    (link : Section2BAdultReporterDefinitionLink)
+    (h : Section2BAdultReporterDefinitionLinkedCompliant link) :
+    18 ≤ link.qualification.ageInYears :=
+  section2b_reporter_requires_adult_age_qualification link h
 
 inductive ReportRecipientQualification
   | socialWorker (qualification : SocialWorkerQualification)
