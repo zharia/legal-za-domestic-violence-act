@@ -1321,6 +1321,51 @@ example (f : Section4ApplicationFacts)
     f.exParte ∧ f.prescribedForm ∧ f.prescribedManner :=
   section4_application_requires_ex_parte_and_prescribed_process f h
 
+/-- The six core relationship labels map one-to-one to the six
+statutory section 1 routes. -/
+example : RelationshipBasis.toStatutoryRoute .marriage =
+    .marriedUnderLawCustomOrReligion := rfl
+example : RelationshipBasis.toStatutoryRoute .maritalCohabitation =
+    .cohabitingInNatureOfMarriage := rfl
+example : RelationshipBasis.toStatutoryRoute .parenthoodOrParentalResponsibility =
+    .parentOrParentalResponsibility := rfl
+example : RelationshipBasis.toStatutoryRoute .familyByConsanguinityAffinityOrAdoption =
+    .familyConsanguinityAffinityAdoption := rfl
+example : RelationshipBasis.toStatutoryRoute .engagementDatingOrCustomaryRelationship =
+    .engagedDatingOrCustomaryOrIntimate := rfl
+example : RelationshipBasis.toStatutoryRoute .closeRelationshipAndSharedResidence =
+    .closeRelationshipAndSharedResidence := rfl
+
+/-- The close-relationship domestic route is not established merely by
+asserting closeness: the court-assessment condition remains necessary. -/
+example : ¬ DomesticRelationshipEstablished {
+    complainantIdentity := 1
+    respondentIdentity := 2
+    route := .closeRelationshipAndSharedResidence
+    marriedUnderLawCustomOrReligion := False
+    cohabitedInNatureOfMarriage := False
+    parentOrHadParentalResponsibility := False
+    familyRelatedByConsanguinityAffinityOrAdoption := False
+    engagementDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
+    courtConsidersCloseRelationship := False
+    sharedOrFormerlySharedResidence := True } := by
+  simp [DomesticRelationshipEstablished]
+
+/-- The close-relationship domestic route also requires shared or formerly
+shared residence; the related-person route's different rule is not imported. -/
+example : ¬ DomesticRelationshipEstablished {
+    complainantIdentity := 1
+    respondentIdentity := 2
+    route := .closeRelationshipAndSharedResidence
+    marriedUnderLawCustomOrReligion := False
+    cohabitedInNatureOfMarriage := False
+    parentOrHadParentalResponsibility := False
+    familyRelatedByConsanguinityAffinityOrAdoption := False
+    engagementDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
+    courtConsidersCloseRelationship := True
+    sharedOrFormerlySharedResidence := False } := by
+  simp [DomesticRelationshipEstablished]
+
 /-- Section 4(1): a principal complainant who satisfies the section 1
 definition may use the ordinary application route. -/
 example :
