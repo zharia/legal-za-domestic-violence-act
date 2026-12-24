@@ -2085,3 +2085,13 @@ The section 4(1) complainant link now requires route-specific DomesticRelationsh
 
 
 **U-085 acceptance — 24 December 2026:** exact-head full CI [51650965786](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51650965786) passed against code head `83f370734b3e3d0d7d2e1ed8812ed1bc47c79cf2`, including full Lean build and executable model inventory. The s 4(1) complainant consumer now requires same-party, route-matched domestic-relationship evidence across all six statutory routes. The adjacent respondent definition has the corresponding evidence-backed relationship link. U-085 is resolved for this bounded scope; U-086 remains open for third-party actor outsider-status evidence.
+
+## Latest implementation tranche — section 5B(6) and section 17(3) identity joins (24 December 2026)
+
+Two Act-only tasks are implemented on main:
+
+1. **s 5B(6) provider-chain composition:** Section5BRemovalChallengeContinuityLink composes the hosting/disclosing-provider-to-removal-order link with the removal-order-to-challenge link. The applicant must be the same provider whose service hosted/disclosed the communication and received the order. The actual-challenge trigger remains conditional. Positive and wrong-provider regressions were added.
+2. **s 17(3) employee identity separation:** the employee branch now requires the actor identity to match a distinct employee identity and the employer identity to match the relevant service provider. Section17ECSPOffenceActorRouteLink binds the offence actor class to the identity/penalty actor class. A mismatched actor-class regression was added.
+
+Source/implementation record: source/section-5b-provider-chain-and-section-17-actor-identity-2026-12-24.md. The preceding baseline 2c089476abfb868cd177e0cfe78b7ce732e0bde2 passed exact-head CI run [51673705126](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51673705126). The current combined code head is newer and is NOT yet CI-accepted; run exact-head whitespace, proof-hole, Lake, full Lean build and executable inventory before acceptance. These increments do not close U-087, the full s 5B audit, A1/A3 or independent legal review.
+
