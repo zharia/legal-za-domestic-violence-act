@@ -1418,6 +1418,19 @@ example : DomesticRelationshipEstablished {
     familyRelatedByConsanguinityAffinityOrAdoption := False
     engagementDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
     courtConsidersCloseRelationship := True
+          closeRelationshipAssessment := some {
+            evidence := {
+              trustEvidence := True
+              dependenceOrCommitmentEvidence := False
+              durationEvidence := False
+              contactFrequencyEvidence := False
+              intimacyEvidence := False }
+            trustCriterionConsidered := True
+            dependenceAndCommitmentCriterionConsidered := False
+            durationCriterionConsidered := False
+            contactFrequencyCriterionConsidered := False
+            intimacyCriterionConsidered := False
+            courtDeterminesRelationshipClose := True }
     sharedOrFormerlySharedResidence := True } := by
   simp [DomesticRelationshipEstablished]
 
@@ -1448,6 +1461,19 @@ example : ¬ DomesticRelationshipEstablished {
     familyRelatedByConsanguinityAffinityOrAdoption := False
     engagementDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
     courtConsidersCloseRelationship := True
+          closeRelationshipAssessment := some {
+            evidence := {
+              trustEvidence := True
+              dependenceOrCommitmentEvidence := False
+              durationEvidence := False
+              contactFrequencyEvidence := False
+              intimacyEvidence := False }
+            trustCriterionConsidered := True
+            dependenceAndCommitmentCriterionConsidered := False
+            durationCriterionConsidered := False
+            contactFrequencyCriterionConsidered := False
+            intimacyCriterionConsidered := False
+            courtDeterminesRelationshipClose := True }
     sharedOrFormerlySharedResidence := False } := by
   simp [DomesticRelationshipEstablished]
 
@@ -2774,6 +2800,19 @@ example :
           familyRelatedByConsanguinityAffinityOrAdoption := False
           engagementDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
           courtConsidersCloseRelationship := True
+          closeRelationshipAssessment := some {
+            evidence := {
+              trustEvidence := True
+              dependenceOrCommitmentEvidence := False
+              durationEvidence := False
+              contactFrequencyEvidence := False
+              intimacyEvidence := False }
+            trustCriterionConsidered := True
+            dependenceAndCommitmentCriterionConsidered := False
+            durationCriterionConsidered := False
+            contactFrequencyCriterionConsidered := False
+            intimacyCriterionConsidered := False
+            courtDeterminesRelationshipClose := True }
           sharedOrFormerlySharedResidence := True }
         residenceEvidence := some {
           id := 71, kind := .caravan, usedAsNaturalPersonResidence := True }
@@ -2796,6 +2835,19 @@ example :
           familyRelatedByConsanguinityAffinityOrAdoption := False
           engagementDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
           courtConsidersCloseRelationship := True
+          closeRelationshipAssessment := some {
+            evidence := {
+              trustEvidence := True
+              dependenceOrCommitmentEvidence := False
+              durationEvidence := False
+              contactFrequencyEvidence := False
+              intimacyEvidence := False }
+            trustCriterionConsidered := True
+            dependenceAndCommitmentCriterionConsidered := False
+            durationCriterionConsidered := False
+            contactFrequencyCriterionConsidered := False
+            intimacyCriterionConsidered := False
+            courtDeterminesRelationshipClose := True }
           sharedOrFormerlySharedResidence := True }
         residenceEvidence := none
         relationEvidence := none } := by
