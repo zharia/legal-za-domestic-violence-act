@@ -5715,3 +5715,23 @@ The s 17(3) reference model and regression were corrected in Offences.lean and V
 **Residual boundary:** B2 semantic review, actual five-department directive evidence under U-003, A1 global source-currency/discrepancy disposition and independent South African legal review remain open.
 
 **Next source task:** reconcile s 19 and s 19A as separate units, preserving s 19's 14 April 2023 substitution and s 19A's 28 January 2022 insertion/12-month reporting framework.
+
+
+## 24 December 2026 — A1/B1 sections 19 and 19A source-unit hierarchy reconciliation
+
+**Scope:** A1 source authority / B1 nested source-unit hierarchy; DVA ss 19 and 19A; Act 14/2021 ss 25–26, GG 45824, printed folios 60–62; Act 14 s 28 and Proclamation R.117/2023.
+
+**Work completed:**
+- Reconciled the s 19 whole-section substitution (14 Apr 2023) and s 19A insertion (publication commencement, 28 Jan 2022) as separate version events.
+- Classified the s 19 heading and 12 labelled units, including the nested State-assistance beneficiary classes, legal-aid subject, general regulation subjects, pre-Gazette Parliamentary submission, conditional finance consultation and permissive delegated offence-making power.
+- Classified the s 19A heading and eight labelled units, separating the directive and qualifying-regulation tracks, assent-based 12-month deadlines, conditional failure/reasons reporting, Parliament-determined later intervals and late-validity savings.
+- Preserved the 25 Jan 2022 assent date as the anchor for the 12-month period; did not use the later s 19 commencement date.
+- Kept the s 19(2) pre-publication rule and s 18A/s 18B pre-effect rules distinct from the s 19A deadline/reporting and late-validity clauses.
+- Mapped current canonical B1 IDs to older locator-ledger snapshot IDs; updated the s 19A nested source register and B1 locator ledger.
+- Recorded existing Lean candidate anchors without claiming B2 closure.
+
+**Source record:** `source/b1-primary-source-reconciliation-sections-19-and-19a-2026-12-24.md`. Updated the A1 crosswalk/master ledger, combined source status, checklist, README, progress ledger and source-unit registers. No Lean source or tests changed; no CI was run because this was a source-only increment.
+
+**Residual boundary:** B2 semantic assessment, actual regulation instruments, Parliamentary submission and failure-report evidence (U-004/U-014), A1 global source-currency/discrepancy disposition and independent South African legal review remain open.
+
+**Next source task:** reconcile section 20 and the Schedule against the existing exact Gazette collation, preserving the distinction between current DVA s 20 and original s 20's consequential amendment to CPA s 40(1).
