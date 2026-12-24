@@ -1980,6 +1980,140 @@ example (f : Section5AWitnessDutyFacts)
     f.personSubpoenaedUnderSubsection1 ∨ f.personWarnedUnderSubsection2 :=
   section5a_witness_offence_requires_subpoena_or_warning f h
 
+
+/-! ## Section 1 “court” definition → section 5A(1) subpoena and 5A(2)(b) warning -/
+
+def section5aQualifiedCourtLink : Section5ACourtDefinitionLink :=
+  { proceedingsCourtIdentity := 551
+    powerExercisingCourtIdentity := 551
+    qualificationIdentity := 551
+    courtQualification := {
+      isMagistratesCourt := True
+      isForDistrict := True
+      contemplatedByMagistratesCourtsAct := True
+      districtIdentity := 55 } }
+
+def section5aSubpoenaFacts : Section5ASubpoenaFacts :=
+  { proceedingsUnderThisAct := True
+    subpoenaIssuedInPrescribedManner := True
+    personOrMaterialEvidence := True
+    appearsEssentialToJustDecision := True
+    courtIssuesSubpoena := True }
+
+example :
+    Section5ASubpoenaCourtLinkedPermitted
+      section5aQualifiedCourtLink section5aSubpoenaFacts := by
+  exact ⟨by simp [Section5ASubpoenaPermitted, section5aSubpoenaFacts],
+    by simp [Section5ACourtDefinitionLinked, section5aQualifiedCourtLink,
+      IsDvaCourt]⟩
+
+example (link : Section5ACourtDefinitionLink)
+    (facts : Section5ASubpoenaFacts)
+    (h : Section5ASubpoenaCourtLinkedPermitted link facts) :
+    Section5ASubpoenaPermitted facts :=
+  section5a_subpoena_link_preserves_existing_conditions link facts h
+
+def section5aNonMagistratesCourtLink : Section5ACourtDefinitionLink :=
+  { section5aQualifiedCourtLink with
+      courtQualification := {
+        section5aQualifiedCourtLink.courtQualification with
+        isMagistratesCourt := False } }
+
+example :
+    ¬ Section5ASubpoenaCourtLinkedPermitted
+      section5aNonMagistratesCourtLink section5aSubpoenaFacts := by
+  simp [Section5ASubpoenaCourtLinkedPermitted, section5aSubpoenaFacts,
+    Section5ASubpoenaPermitted, Section5ACourtDefinitionLinked,
+    section5aNonMagistratesCourtLink, section5aQualifiedCourtLink, IsDvaCourt]
+
+def section5aWrongPowerCourtLink : Section5ACourtDefinitionLink :=
+  { section5aQualifiedCourtLink with powerExercisingCourtIdentity := 552 }
+
+example :
+    ¬ Section5ACourtDefinitionLinked section5aWrongPowerCourtLink := by
+  simp [Section5ACourtDefinitionLinked, section5aWrongPowerCourtLink,
+    section5aQualifiedCourtLink, IsDvaCourt]
+
+def section5aCourtNotForDistrictLink : Section5ACourtDefinitionLink :=
+  { section5aQualifiedCourtLink with
+      courtQualification := {
+        section5aQualifiedCourtLink.courtQualification with
+        isForDistrict := False } }
+
+example :
+    ¬ Section5ACourtDefinitionLinked section5aCourtNotForDistrictLink := by
+  simp [Section5ACourtDefinitionLinked, section5aCourtNotForDistrictLink,
+    section5aQualifiedCourtLink, IsDvaCourt]
+
+def section5aCourtOutsideMagistratesCourtsActLink : Section5ACourtDefinitionLink :=
+  { section5aQualifiedCourtLink with
+      courtQualification := {
+        section5aQualifiedCourtLink.courtQualification with
+        contemplatedByMagistratesCourtsAct := False } }
+
+example :
+    ¬ Section5ACourtDefinitionLinked
+      section5aCourtOutsideMagistratesCourtsActLink := by
+  simp [Section5ACourtDefinitionLinked,
+    section5aCourtOutsideMagistratesCourtsActLink,
+    section5aQualifiedCourtLink, IsDvaCourt]
+
+example (link : Section5ACourtDefinitionLink)
+    (facts : Section5ASubpoenaFacts)
+    (hNoSubpoena : ¬ facts.courtIssuesSubpoena) :
+    Section5ASubpoenaCourtDefinitionCompliant link facts := by
+  intro hSubpoena
+  exact hNoSubpoena hSubpoena
+
+def section5aWarningFacts : Section5AWitnessWarningFacts :=
+  { proceedingsUnderThisAct := True
+    personPresentAtProceedings := True
+    personSubpoenaedAsWitness := False
+    courtWarnsPersonToRemain := True }
+
+example :
+    Section5AWitnessWarningCourtDefinitionCompliant
+      section5aQualifiedCourtLink section5aWarningFacts := by
+  simp [Section5AWitnessWarningCourtDefinitionCompliant,
+    section5aWarningFacts, Section5ACourtDefinitionLinked,
+    section5aQualifiedCourtLink, IsDvaCourt]
+
+example :
+    ¬ Section5AWitnessWarningCourtDefinitionCompliant
+      section5aNonMagistratesCourtLink section5aWarningFacts := by
+  simp [Section5AWitnessWarningCourtDefinitionCompliant,
+    section5aWarningFacts, Section5ACourtDefinitionLinked,
+    section5aNonMagistratesCourtLink, section5aQualifiedCourtLink, IsDvaCourt]
+
+def section5aWarningWithoutAttendance : Section5AWitnessWarningFacts :=
+  { section5aWarningFacts with personPresentAtProceedings := False }
+
+example :
+    ¬ Section5AWitnessWarningCourtDefinitionCompliant
+      section5aQualifiedCourtLink section5aWarningWithoutAttendance := by
+  simp [Section5AWitnessWarningCourtDefinitionCompliant,
+    section5aWarningWithoutAttendance, section5aWarningFacts,
+    Section5ACourtDefinitionLinked, section5aQualifiedCourtLink, IsDvaCourt]
+
+def section5aWarningToSubpoenaedWitness : Section5AWitnessWarningFacts :=
+  { section5aWarningFacts with personSubpoenaedAsWitness := True }
+
+example :
+    ¬ Section5AWitnessWarningCourtDefinitionCompliant
+      section5aQualifiedCourtLink section5aWarningToSubpoenaedWitness := by
+  simp [Section5AWitnessWarningCourtDefinitionCompliant,
+    section5aWarningToSubpoenaedWitness, section5aWarningFacts,
+    Section5ACourtDefinitionLinked, section5aQualifiedCourtLink, IsDvaCourt]
+
+def section5aNoWarningFacts : Section5AWitnessWarningFacts :=
+  { section5aWarningFacts with courtWarnsPersonToRemain := False }
+
+example :
+    Section5AWitnessWarningCourtDefinitionCompliant
+      section5aNonMagistratesCourtLink section5aNoWarningFacts := by
+  simp [Section5AWitnessWarningCourtDefinitionCompliant,
+    section5aNoWarningFacts]
+
 /-- Section 5A(3): the offence is limited to the four enumerated failures. -/
 example (f : Section5AWitnessDutyFacts)
     (h : Section5AWitnessOffence f) :
