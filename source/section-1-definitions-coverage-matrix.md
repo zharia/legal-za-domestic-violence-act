@@ -15,7 +15,7 @@ All 52 defined terms in the repository's consolidated section 1 text now have a 
 | communication | `IsDvaCommunication` |
 | complainant | `ComplainantDefinitionAssessment.Qualifies` |
 | controlling behaviour | `ControllingBehaviourQualifies` |
-| court | `CourtQualification`; `IsDvaCourt`; `Section4CourtDefinitionLink` (s 4(1), same court/district); `Section12CourtDefinitionLink` (same district); `Section11CourtRestrictionDefinitionLink` (s 11(2)(b)); `Section13AlternativeServiceJudicialLink` (s 13(1)(c)); other judicial-power consumers remain open |
+| court | `CourtQualification`; `IsDvaCourt`; `Section4CourtDefinitionLink` (s 4(1), same court/district); `Section12CourtDefinitionLink` (same district); `Section11CourtRestrictionDefinitionLink` (s 11(2)(b)); `Section13AlternativeServiceJudicialLink` (s 13(1)(c)); `Section5CourtDefinitionLink` (s 5(1)–(2)); `Section5ACourtDefinitionLink` (s 5A(1)–(2)(b)); other judicial-power consumers remain open |
 | damage to property | `PropertyDamageQualifies` |
 | disclose by means of electronic communications service | `IsDvaElectronicDisclosure` |
 | Director-General | `IsDvaDirectorGeneral` |
@@ -108,3 +108,8 @@ The section 1 “residence” consumer audit has since advanced beyond the earli
 ## “Court” definition-use reconciliation — 24 December 2026
 
 The section 1 “court” definition now has an additional typed consumer link for s 5(1)–(2): `Section5CourtDefinitionLink` in `DomesticViolence/InterimOrders.lean`. It binds the court considering the application and exercising the interim-order duty to a same-identity `CourtQualification` satisfying `IsDvaCourt`. Positive and negative regressions are in `DomesticViolence/Verification.lean`; see `source/section-1-court-definition-section-5-interim-process-link-2026-12-24.md`. This closes only the s 5(1)–(2) court-definition tranche, not all judicial uses or A5.
+
+
+## “Court” definition-use reconciliation — section 5A (24 December 2026)
+
+The section 1 court definition is now consumed by both s 5A(1) subpoena issuance and s 5A(2)(b) warning-to-remain powers through `Section5ACourtDefinitionLink`. The same qualified DVA court must conduct the proceedings, exercise the power and match the qualification record. Regressions cover non-Magistrates’ Court, identity mismatch, non-district court, court outside the Magistrates’ Courts Act framework, and the no-subpoena/no-warning boundaries. Source: `source/section-1-court-definition-section-5a-witness-powers-link-2026-12-24.md`. The s 5A(3) warning-to-offence person-identity join remains open; this is not closure of s 5A or A5.
