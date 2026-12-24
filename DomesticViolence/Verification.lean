@@ -18787,4 +18787,194 @@ example : Regulation13To32ServiceJoinCompliant
     regulation13To32ValidInPersonJoin, regulation11To32ValidElectronicJoin,
     regulation11To32ValidInPersonJoin]
 
+
+/-! ## Regulation 14 subpoena-to-Regulation 32 service regressions -/
+
+/-- A witness subpoena with the prescribed content, hand-service copy,
+return/duplicate capture and ten-day hearing interval. -/
+def regulation14ValidInPersonWitnessSubpoena : Regulation14Subpoena :=
+  { purpose := .witnessAppearance
+    form14Or15CorrespondsSubstantially := True
+    appearanceDateAndTimeIncluded := True
+    physicalCourtAddressAndCourtroomIncluded := True
+    audiovisualTestimonySuitable := False
+    audiovisualContactIncludedWhenSuitable := False
+    consequencesOfNonComplianceIncluded := True
+    serviceMode := .inPerson
+    copyGivenIfServedByHand := True
+    purposeExplainedToPersonServed := True
+    consequencesExplainedToPersonServed := True
+    rightToObjectExplainedForProductionSubpoena := False
+    returnOfServiceAndDuplicateSubmittedToClerk := True
+    returnAndDuplicateCapturedOnICMSAndRepository := True
+    servedAtLeast10DaysBeforeHearing := True
+    productionChannel := .byHand
+    producedBeforeNoonDayBeforeHearing := False
+    objectionRaised := False
+    objectionWrittenBeforeNoonDayBeforeHearing := False
+    objectionNotifiedToClerkInPersonOrElectronically := False
+    objectionGroundsStated := False
+    objectorAttendsHearingToRaiseObjection := False
+    audiovisualTestimonyUsed := False
+    audiovisualLinkSentBeforeHearing := False
+    witnessFailsToAttendAudiovisualHearing := False
+    proofOfLinkAndAnyResponseSubmittedToCourt := False
+    witnessUnableToConnect := False
+    inabilityReportedToClerkForAssistance := False }
+
+def regulation14To32ValidInPersonJoin : Regulation14To32ServiceJoin :=
+  { subpoena := regulation14ValidInPersonWitnessSubpoena
+    authority := {
+      regulation11To32ValidInPersonJoin.authority with
+      actor := .clerkOfCourt
+      specialHandServiceDocument := False
+      otherwiseSpecifiedByActOrRegulations := True
+      clerkServesByCertifiedCopyOrElectronicService := False
+      certifiedCopyHandedToPersonServed := False
+    }
+    serviceReturn := regulation11To32ValidInPersonJoin.serviceReturn
+    electronicProof := regulation11To32ValidInPersonJoin.electronicProof
+    nonServiceAndAlternative := regulation11To32ValidInPersonJoin.nonServiceAndAlternative
+    amendedDocument := regulation11To32ValidInPersonJoin.amendedDocument
+    identityLink := {
+      serviceEventIdentity := 730
+      subpoenaServiceEventIdentity := 730
+      serviceReturnEventIdentity := 730
+      electronicProofServiceEventIdentity := none
+      caseReferenceInSubpoena := "DVA-2026-014"
+      caseReferenceInReturn := "DVA-2026-014"
+      caseReferenceInCapture := "DVA-2026-014"
+      subpoenaIdentity := 701
+      duplicateSubpoenaIdentityInReturn := 701
+      subpoenaIdentityInCapture := 701
+      intendedPersonIdentityInSubpoena := 301
+      intendedPersonIdentityInReturn := 301
+      actualPersonServedIdentity := 301
+    }
+  }
+
+example : Regulation14To32ServiceJoinCompliant regulation14To32ValidInPersonJoin := by
+  simp [Regulation14To32ServiceJoinCompliant, Regulation14Compliant,
+    Regulation14To32AuthorityCompliant, Regulation32ReturnCompliant,
+    Regulation32ElectronicCompliant, Regulation32NonServiceCompliant,
+    Regulation32AmendedDocumentCompliant, Regulation14To32IdentityLinked,
+    regulation14To32ValidInPersonJoin, regulation14ValidInPersonWitnessSubpoena,
+    regulation11To32ValidInPersonJoin]
+
+/-- Electronic subpoena service is effected by the clerk and the proof is
+bound to the same subpoena, recipient, return and service event. -/
+def regulation14To32ValidElectronicJoin : Regulation14To32ServiceJoin :=
+  { regulation14To32ValidInPersonJoin with
+      subpoena := {
+        regulation14ValidInPersonWitnessSubpoena with
+        serviceMode := .electronic
+        copyGivenIfServedByHand := False
+      }
+      authority := {
+        regulation11To32ValidElectronicJoin.authority with
+        actor := .clerkOfCourt
+        specialHandServiceDocument := False
+        partyRequiringServiceBearsServiceCosts := True
+      }
+      serviceReturn := regulation11To32ValidElectronicJoin.serviceReturn
+      electronicProof := regulation11To32ValidElectronicJoin.electronicProof
+      identityLink := {
+        regulation14To32ValidInPersonJoin.identityLink with
+        serviceEventIdentity := 731
+        subpoenaServiceEventIdentity := 731
+        serviceReturnEventIdentity := 731
+        electronicProofServiceEventIdentity := some 731
+      } }
+
+example : Regulation14To32ServiceJoinCompliant
+    regulation14To32ValidElectronicJoin := by
+  simp [Regulation14To32ServiceJoinCompliant, Regulation14Compliant,
+    Regulation14To32AuthorityCompliant, Regulation32ReturnCompliant,
+    Regulation32ElectronicCompliant, Regulation32NonServiceCompliant,
+    Regulation32AmendedDocumentCompliant, Regulation14To32IdentityLinked,
+    regulation14To32ValidElectronicJoin, regulation14To32ValidInPersonJoin,
+    regulation14ValidInPersonWitnessSubpoena, regulation11To32ValidElectronicJoin,
+    regulation11To32ValidInPersonJoin]
+
+/-- Production subpoenas activate the production deadline and objection
+branches; suitable audio-visual testimony activates the link safeguards. -/
+def regulation14To32ProductionObjectionJoin : Regulation14To32ServiceJoin :=
+  { regulation14To32ValidInPersonJoin with
+      subpoena := {
+        regulation14ValidInPersonWitnessSubpoena with
+        purpose := .produceBookDocumentOrObject
+        audiovisualTestimonySuitable := True
+        audiovisualContactIncludedWhenSuitable := True
+        rightToObjectExplainedForProductionSubpoena := True
+        producedBeforeNoonDayBeforeHearing := True
+        objectionRaised := True
+        objectionWrittenBeforeNoonDayBeforeHearing := True
+        objectionNotifiedToClerkInPersonOrElectronically := True
+        objectionGroundsStated := True
+        objectorAttendsHearingToRaiseObjection := True
+        audiovisualTestimonyUsed := True
+        audiovisualLinkSentBeforeHearing := True
+        witnessFailsToAttendAudiovisualHearing := True
+        proofOfLinkAndAnyResponseSubmittedToCourt := True
+        witnessUnableToConnect := True
+        inabilityReportedToClerkForAssistance := True
+      } }
+
+example : Regulation14To32ServiceJoinCompliant
+    regulation14To32ProductionObjectionJoin := by
+  simp [Regulation14To32ServiceJoinCompliant, Regulation14Compliant,
+    Regulation14To32AuthorityCompliant, Regulation32ReturnCompliant,
+    Regulation32ElectronicCompliant, Regulation32NonServiceCompliant,
+    Regulation32AmendedDocumentCompliant, Regulation14To32IdentityLinked,
+    regulation14To32ProductionObjectionJoin, regulation14To32ValidInPersonJoin,
+    regulation14ValidInPersonWitnessSubpoena, regulation11To32ValidInPersonJoin]
+
+def regulation14To32WrongAffectedPerson : Regulation14To32ServiceJoin :=
+  { regulation14To32ValidInPersonJoin with
+      identityLink := {
+        regulation14To32ValidInPersonJoin.identityLink with
+        intendedPersonIdentityInReturn := 999
+      } }
+
+example : ¬ Regulation14To32ServiceJoinCompliant
+    regulation14To32WrongAffectedPerson := by
+  simp [Regulation14To32ServiceJoinCompliant, Regulation14Compliant,
+    Regulation14To32AuthorityCompliant, Regulation32ReturnCompliant,
+    Regulation32ElectronicCompliant, Regulation32NonServiceCompliant,
+    Regulation32AmendedDocumentCompliant, Regulation14To32IdentityLinked,
+    regulation14To32WrongAffectedPerson, regulation14To32ValidInPersonJoin,
+    regulation14ValidInPersonWitnessSubpoena, regulation11To32ValidInPersonJoin]
+
+def regulation14To32WrongServiceActor : Regulation14To32ServiceJoin :=
+  { regulation14To32ValidInPersonJoin with
+      authority := {
+        regulation14To32ValidInPersonJoin.authority with
+        actor := .sheriff
+      } }
+
+example : ¬ Regulation14To32ServiceJoinCompliant
+    regulation14To32WrongServiceActor := by
+  simp [Regulation14To32ServiceJoinCompliant, Regulation14Compliant,
+    Regulation14To32AuthorityCompliant, Regulation32ReturnCompliant,
+    Regulation32ElectronicCompliant, Regulation32NonServiceCompliant,
+    Regulation32AmendedDocumentCompliant, Regulation14To32IdentityLinked,
+    regulation14To32WrongServiceActor, regulation14To32ValidInPersonJoin,
+    regulation14ValidInPersonWitnessSubpoena, regulation11To32ValidInPersonJoin]
+
+def regulation14To32WrongCaptureCase : Regulation14To32ServiceJoin :=
+  { regulation14To32ValidInPersonJoin with
+      identityLink := {
+        regulation14To32ValidInPersonJoin.identityLink with
+        caseReferenceInCapture := "DVA-2026-099"
+      } }
+
+example : ¬ Regulation14To32ServiceJoinCompliant
+    regulation14To32WrongCaptureCase := by
+  simp [Regulation14To32ServiceJoinCompliant, Regulation14Compliant,
+    Regulation14To32AuthorityCompliant, Regulation32ReturnCompliant,
+    Regulation32ElectronicCompliant, Regulation32NonServiceCompliant,
+    Regulation32AmendedDocumentCompliant, Regulation14To32IdentityLinked,
+    regulation14To32WrongCaptureCase, regulation14To32ValidInPersonJoin,
+    regulation14ValidInPersonWitnessSubpoena, regulation11To32ValidInPersonJoin]
+
 end DomesticViolenceAct

@@ -1889,6 +1889,101 @@ theorem regulation13_to_regulation32_preserves_complainant_identity
 /-- Regulation 12's show-cause notice, application and supporting affidavits
 must be served on the respondent under Regulation 32. The clerk's three
 complainant notifications arise only when no interim order was issued. -/
+/-- Regulation 14's subpoena is served by the clerk under the general
+Regulation 32(2)(a) rule. Regulation 14(3)(a) specifically requires the
+original subpoena to be served and, for hand service, a copy to be given;
+the generic certified-copy handover predicate is therefore not substituted
+for Regulation 14's more specific original-plus-copy requirement. -/
+structure Regulation14To32IdentityLink where
+  serviceEventIdentity : Nat
+  subpoenaServiceEventIdentity : Nat
+  serviceReturnEventIdentity : Nat
+  electronicProofServiceEventIdentity : Option Nat
+  caseReferenceInSubpoena : String
+  caseReferenceInReturn : String
+  caseReferenceInCapture : String
+  subpoenaIdentity : Nat
+  duplicateSubpoenaIdentityInReturn : Nat
+  subpoenaIdentityInCapture : Nat
+  intendedPersonIdentityInSubpoena : Nat
+  intendedPersonIdentityInReturn : Nat
+  actualPersonServedIdentity : Nat
+
+structure Regulation14To32ServiceJoin where
+  subpoena : Regulation14Subpoena
+  authority : Regulation32ServiceAuthority
+  serviceReturn : Regulation32ServiceReturn
+  electronicProof : Regulation32ElectronicProof
+  nonServiceAndAlternative : Regulation32NonServiceAndAlternative
+  amendedDocument : Regulation32AmendedDocument
+  identityLink : Regulation14To32IdentityLink
+
+def Regulation14To32AuthorityCompliant
+    (a : Regulation32ServiceAuthority) : Prop :=
+  a.actor = .clerkOfCourt ∧
+  a.partyRequiringServiceBearsServiceCosts ∧
+  ¬ a.specialHandServiceDocument ∧
+  (a.serviceMode = .electronic →
+    a.clerkServesByCertifiedCopyOrElectronicService)
+
+def Regulation14To32IdentityLinked (j : Regulation14To32ServiceJoin) : Prop :=
+  let l := j.identityLink
+  l.caseReferenceInSubpoena = l.caseReferenceInReturn ∧
+  l.caseReferenceInSubpoena = l.caseReferenceInCapture ∧
+  l.subpoenaIdentity = l.duplicateSubpoenaIdentityInReturn ∧
+  l.subpoenaIdentity = l.subpoenaIdentityInCapture ∧
+  l.intendedPersonIdentityInSubpoena =
+    l.intendedPersonIdentityInReturn ∧
+  (j.serviceReturn.personServedWasNotIntendedRecipient →
+    l.actualPersonServedIdentity ≠ l.intendedPersonIdentityInSubpoena) ∧
+  (¬ j.serviceReturn.personServedWasNotIntendedRecipient →
+    l.actualPersonServedIdentity = l.intendedPersonIdentityInSubpoena) ∧
+  (j.subpoena.serviceMode = .electronic →
+    ¬ j.serviceReturn.personServedWasNotIntendedRecipient) ∧
+  l.subpoenaServiceEventIdentity = l.serviceEventIdentity ∧
+  l.serviceReturnEventIdentity = l.serviceEventIdentity ∧
+  ((j.electronicProof.electronicTransmissionUsed ∨
+    j.electronicProof.electronicFilingUsed) →
+      l.electronicProofServiceEventIdentity = some l.serviceEventIdentity) ∧
+  (¬ (j.electronicProof.electronicTransmissionUsed ∨
+      j.electronicProof.electronicFilingUsed) →
+        l.electronicProofServiceEventIdentity = none)
+
+def Regulation14To32ServiceJoinCompliant
+    (j : Regulation14To32ServiceJoin) : Prop :=
+  Regulation14Compliant j.subpoena ∧
+  Regulation14To32AuthorityCompliant j.authority ∧
+  Regulation32ReturnCompliant j.serviceReturn ∧
+  Regulation32ElectronicCompliant j.electronicProof ∧
+  Regulation32NonServiceCompliant j.nonServiceAndAlternative ∧
+  Regulation32AmendedDocumentCompliant j.amendedDocument ∧
+  j.subpoena.serviceMode = j.authority.serviceMode ∧
+  j.serviceReturn.serviceOccurred ∧
+  ¬ j.serviceReturn.nonServiceOccurred ∧
+  (j.subpoena.serviceMode = .inPerson →
+    (j.subpoena.copyGivenIfServedByHand ∧
+     j.serviceReturn.serviceWasByHand ∧
+     ¬ j.electronicProof.documentServedElectronically)) ∧
+  (j.subpoena.serviceMode = .electronic →
+    (¬ j.serviceReturn.serviceWasByHand ∧
+     j.electronicProof.electronicTransmissionUsed ∧
+     j.electronicProof.documentServedElectronically)) ∧
+  Regulation14To32IdentityLinked j
+
+theorem regulation14_to_regulation32_preserves_affected_person_identity
+    (j : Regulation14To32ServiceJoin)
+    (h : Regulation14To32ServiceJoinCompliant j) :
+    j.identityLink.intendedPersonIdentityInSubpoena =
+      j.identityLink.intendedPersonIdentityInReturn := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, hIdentity⟩
+  exact hIdentity.2.2.2.2.1
+
+theorem regulation14_to_regulation32_requires_clerk_service
+    (j : Regulation14To32ServiceJoin)
+    (h : Regulation14To32ServiceJoinCompliant j) :
+    j.authority.actor = .clerkOfCourt := by
+  exact h.2.1.1
+
 theorem regulation32_return_deadline_is_24_hours
     (r : Regulation32ServiceReturn)
     (h : Regulation32ReturnCompliant r)
