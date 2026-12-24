@@ -40,7 +40,8 @@ The initial offence-class correction passed exact-head CI [run 51480728687](http
 - Initial corrected model commit: `52523c73def58b5fdd88646b8b17329d4cca0a94`.
 - Initial corrected regression commit: `6d34d6ca19169ec4514956742d1d100af44811a3`.
 - Conviction and s 103(1) boundary refinement: model `48cf0e23e67e15b69e1d8a1462f947d18d9b310f`, projection repair `fb6ded03b17c718589e88933a0bc3adf5a16e49f`, regressions `3351c81af65c111e1545f89c9e79a61449f2678c`.
-- Exact-head full CI for the final refinement: pending.
+- Verified final code head: `3351c81af65c111e1545f89c9e79a61449f2678c`.
+- Exact-head full CI: [run 51481440044](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51481440044) — **success**, including pinned toolchain, proof-hole scan, full aggregate build and executable model inventory.
 - The prior order-based model and its tests are superseded.
 
 ## Remaining boundary
