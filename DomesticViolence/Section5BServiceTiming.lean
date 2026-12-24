@@ -457,11 +457,13 @@ duty is the fourth, independent s 17(3) offence route. -/
 structure Section5BNotificationFailureAssessment where
   actor : Section17ECSPActor
   informationFurnishedToCourt : Prop
+  notificationOccurred : Prop
   notification : Section5BRespondentNotification
 
 def Section5BNotificationFailure (f : Section5BNotificationFailureAssessment) : Prop :=
   f.informationFurnishedToCourt ∧
-    ¬ Section5BRespondentNotificationCompliant f.notification
+    (¬ f.notificationOccurred ∨
+      ¬ Section5BRespondentNotificationCompliant f.notification)
 
 def section5BNotificationFailureSection17OffenceFacts
     (f : Section5BNotificationFailureAssessment) : Section17ECSPOffenceFacts :=
@@ -531,6 +533,7 @@ example : ¬ Section5BRespondentNotificationIdentityLinked
 example : Section5BNotificationFailure
     { actor := .serviceProvider
       informationFurnishedToCourt := True
+      notificationOccurred := True
       notification := {
         informationFurnishedToCourtAtHour := 100
         respondentNotifiedAtHour := 149
@@ -575,5 +578,18 @@ example : ¬ Section5BProviderListIdentityLinked
       listEntryProviderIdentity := 42
       changeNotifierProviderIdentity := 41 } := by
   decide
+
+example : Section5BNotificationFailure
+    { actor := .employee
+      informationFurnishedToCourt := True
+      notificationOccurred := False
+      notification := {
+        informationFurnishedToCourtAtHour := 100
+        respondentNotifiedAtHour := 100
+        electronicCommunicationUsed := False
+        informationProvidedToCourtDisclosed := False
+        directionReferenceNumberIncluded := False
+        issuingCourtAddressIncluded := False } } := by
+  simp [Section5BNotificationFailure, Section5BRespondentNotificationCompliant]
 
 end DomesticViolenceAct
