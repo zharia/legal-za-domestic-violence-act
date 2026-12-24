@@ -1320,6 +1320,26 @@ def Section12NoMinimumPeriodRuleApplies
   (¬ Section12DateBefore date ⟨2023,4,14⟩ ∧
     (party = .complainant ∨ party = .respondent))
 
+/-- Section 1 "court" qualification consumed by the date-versioned
+section 12 jurisdiction rule. The qualified court's district must be the
+same district used by the date-sensitive territorial gateway. -/
+structure Section12VersionedCourtDefinitionLink where
+  jurisdiction : Section12VersionedJurisdictionFacts
+  courtQualification : CourtQualification
+
+def Section12VersionedCourtDefinitionLinkedJurisdiction
+    (link : Section12VersionedCourtDefinitionLink) : Prop :=
+  IsDvaCourt link.courtQualification ∧
+    link.courtQualification.districtIdentity = link.jurisdiction.courtArea ∧
+    Section12VersionedHasTerritorialJurisdiction link.jurisdiction
+
+theorem section12_versioned_jurisdiction_requires_defined_court_for_same_district
+    (link : Section12VersionedCourtDefinitionLink)
+    (h : Section12VersionedCourtDefinitionLinkedJurisdiction link) :
+    IsDvaCourt link.courtQualification ∧
+      link.courtQualification.districtIdentity = link.jurisdiction.courtArea :=
+  ⟨h.1, h.2.1⟩
+
 theorem section12_original_version_excludes_study_as_connection
     (f : Section12VersionedJurisdictionFacts)
     (hDate : f.date = ⟨2023,4,13⟩)
