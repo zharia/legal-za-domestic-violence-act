@@ -60,3 +60,9 @@ Run 51669459258 for code head 1d1305d2c9a39c73d3bbf072da3933d227c546cf passed th
 ## Latest exact-head CI — section 4 projection correction
 
 Corrected code head 996911f0f21b0758946602dc3b2402d6d5e5da14 is under exact-head workflow 51669715985. Whitespace validation, proof-hole scan, Lake resolution and full Lean build have passed; executable model inventory remains in progress. Full acceptance remains withheld.
+
+## Section 4(7)(a) document-identity uniqueness refinement
+
+The document inventory already count-checks the supplied supporting-affidavit and prescribed-information lists and checks each listed capture event's section, clerk and capture qualification. That did not prevent the same document identity from being repeated across the application and a separately enumerated attachment, or across the two attachment classes. Added a combined identity sequence comprising the application, every supporting affidavit and every prescribed-information item, with a no-duplicates condition across the entire sequence. A regression reuses the application's identity as an affidavit and is rejected.
+
+This closes one model-level omission/duplication avenue. It does not prove that the inventory is complete against the real-world repository, that no document was omitted before the model was populated, or that a capture event actually occurred. Source completeness, actual repository operation and s 6A(3)(i) commencement/directive dependencies remain separate.
