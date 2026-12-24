@@ -782,3 +782,6 @@ The paragraph (b) weapon workflow now has a typed retention/return decision mode
 ### Section 9 — weapon identity continuity
 
 A cross-stage identity invariant now links the weapon specified in the seizure order to the item seized, marked, held in custody and later disposed of. The model rejects mismatched identities at the marking and disposition stages; it does not yet claim a complete event/actor/timestamp graph. Regression tests have been added and exact-head CI remains pending. Section 9 remains incomplete. See [the section 9 semantic note](source/b1-primary-source-reconciliation-section-9-2026-12-24.md).
+
+
+CI correction: the section 9 regression proofs now use local simplification sets rather than classical decide or forward references to later declarations. At code head 76965bcb3271251de4c16f8cc2152ef1470c10f6, exact-head CI run [51622538370](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51622538370) has passed the formalisation build stage; model inventory remains in progress. Full CI acceptance is not yet claimed.
