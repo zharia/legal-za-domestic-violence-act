@@ -530,7 +530,8 @@ example : ¬ Section5BRespondentNotificationIdentityLinked
       notifiedRespondentIdentity := 22
       furnishedInformationIdentity := 33
       notifiedInformationIdentity := 33 } := by
-  decide
+  simp [Section5BRespondentNotificationIdentityLinked,
+    Section5BRespondentNotificationCompliant]
 
 example : Section5BNotificationFailure
     { actor := .serviceProvider
@@ -548,6 +549,7 @@ example : Section5BNotificationFailure
 example : ¬ Section5BNotificationFailure
     { actor := .employee
       informationFurnishedToCourt := True
+      notificationOccurred := True
       notification := {
         informationFurnishedToCourtAtHour := 100
         respondentNotifiedAtHour := 148
