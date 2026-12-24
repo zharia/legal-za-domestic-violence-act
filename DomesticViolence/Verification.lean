@@ -18040,12 +18040,24 @@ def regulation9To10ValidRepositoryJoin : Regulation9To10RepositoryJoin :=
       uploadedAsSoonAsPossibleAfterSubmissionOrFiling := True
     }
     respondentReturnOutcome := .service
+    form11Capture := {
+      caseOrUniqueReference := "DVA-2026-001"
+      noticeIdentity := 300
+      complainantIdentity := 200
+      reportingMemberIdentity := 100
+      reportCorrespondsSubstantiallyWithForm11 := True
+      reportFiledWithin48HoursAfterNoticePeriodExpires := True
+      singleForm11UsedForEveryComplainantContact := True
+      singleForm11RecordsOutcomeOfSafetyMonitoring := True
+      clerkCapturesReportOnICMS := True
+    }
     workflow := regulation10SuccessfulService }
 example : Regulation9To10RepositoryJoinCompliant
     regulation9To10ValidRepositoryJoin := by
   simp [Regulation9To10RepositoryJoinCompliant, Regulation9Compliant,
     Regulation9To10CaseReferenceLinked, Regulation9To10NoticeIdentityLinked,
     Regulation9To10ReturnOutcomeMatchesWorkflow,
+    Regulation10Form11RepositoryCaptureLinked,
     Regulation10Compliant, Regulation10OperationalCompliant,
     Regulation10ReportCompliant, Regulation10Form10OrderCompliant, Regulation10IdentityLinked,
     regulation9To10ValidRepositoryJoin, regulation10SuccessfulService, regulation10ValidForm10Order, regulation10UnservedForm10Order, regulation10ValidForm10Order, RegulationDateOnOrAfter, RegulationDateBefore]
@@ -18062,6 +18074,7 @@ example : ¬ Regulation9To10RepositoryJoinCompliant
   simp [Regulation9To10RepositoryJoinCompliant, Regulation9Compliant,
     Regulation9To10CaseReferenceLinked, Regulation9To10NoticeIdentityLinked,
     Regulation9To10ReturnOutcomeMatchesWorkflow,
+    Regulation10Form11RepositoryCaptureLinked,
     Regulation10Compliant, Regulation10OperationalCompliant,
     Regulation10ReportCompliant, Regulation10Form10OrderCompliant, Regulation10IdentityLinked,
     regulation9To10WrongNoticeCase, regulation9To10ValidRepositoryJoin,
@@ -18079,6 +18092,7 @@ example : ¬ Regulation9To10RepositoryJoinCompliant
   simp [Regulation9To10RepositoryJoinCompliant, Regulation9Compliant,
     Regulation9To10CaseReferenceLinked, Regulation9To10NoticeIdentityLinked,
     Regulation9To10ReturnOutcomeMatchesWorkflow,
+    Regulation10Form11RepositoryCaptureLinked,
     Regulation10Compliant, Regulation10OperationalCompliant,
     Regulation10ReportCompliant, Regulation10Form10OrderCompliant, Regulation10IdentityLinked,
     regulation9To10WrongApplicationCase, regulation9To10ValidRepositoryJoin,
@@ -18105,6 +18119,7 @@ example : ¬ Regulation9To10RepositoryJoinCompliant
   simp [Regulation9To10RepositoryJoinCompliant, Regulation9Compliant,
     Regulation9To10CaseReferenceLinked, Regulation9To10NoticeIdentityLinked,
     Regulation9To10ReturnOutcomeMatchesWorkflow,
+    Regulation10Form11RepositoryCaptureLinked,
     regulation9To10WrongRespondentReturnCase, regulation9To10ValidRepositoryJoin,
     regulation10SuccessfulService, regulation10ValidForm10Order,
     RegulationDateOnOrAfter, RegulationDateBefore]
@@ -18122,6 +18137,7 @@ example : ¬ Regulation9To10RepositoryJoinCompliant
   simp [Regulation9To10RepositoryJoinCompliant, Regulation9Compliant,
     Regulation9To10CaseReferenceLinked, Regulation9To10NoticeIdentityLinked,
     Regulation9To10ReturnOutcomeMatchesWorkflow,
+    Regulation10Form11RepositoryCaptureLinked,
     regulation9To10WrongStationReturnCase, regulation9To10ValidRepositoryJoin,
     regulation10SuccessfulService, regulation10ValidForm10Order,
     RegulationDateOnOrAfter, RegulationDateBefore]
@@ -18140,6 +18156,7 @@ example : ¬ Regulation9To10RepositoryJoinCompliant
   simp [Regulation9To10RepositoryJoinCompliant, Regulation9Compliant,
     Regulation9To10CaseReferenceLinked, Regulation9To10NoticeIdentityLinked,
     Regulation9To10ReturnOutcomeMatchesWorkflow,
+    Regulation10Form11RepositoryCaptureLinked,
     regulation9To10WrongRespondentReturnNotice, regulation9To10ValidRepositoryJoin,
     regulation10SuccessfulService, regulation10ValidForm10Order,
     RegulationDateOnOrAfter, RegulationDateBefore]
@@ -18153,7 +18170,64 @@ example : ¬ Regulation9To10RepositoryJoinCompliant
   simp [Regulation9To10RepositoryJoinCompliant, Regulation9Compliant,
     Regulation9To10CaseReferenceLinked, Regulation9To10NoticeIdentityLinked,
     Regulation9To10ReturnOutcomeMatchesWorkflow,
+    Regulation10Form11RepositoryCaptureLinked,
     regulation9To10WrongReturnOutcome, regulation9To10ValidRepositoryJoin,
+    regulation10SuccessfulService, regulation10ValidForm10Order,
+    RegulationDateOnOrAfter, RegulationDateBefore]
+
+
+/-- Form 11 capture must use the same case/unique reference as the four
+Regulation 9 repository documents and the Regulation 10 workflow. -/
+def regulation9To10WrongForm11Case : Regulation9To10RepositoryJoin :=
+  { regulation9To10ValidRepositoryJoin with
+      form11Capture := {
+        regulation9To10ValidRepositoryJoin.form11Capture with
+        caseOrUniqueReference := "DVA-2026-008"
+      } }
+
+example : ¬ Regulation9To10RepositoryJoinCompliant
+    regulation9To10WrongForm11Case := by
+  simp [Regulation9To10RepositoryJoinCompliant, Regulation9Compliant,
+    Regulation9To10CaseReferenceLinked, Regulation9To10NoticeIdentityLinked,
+    Regulation9To10ReturnOutcomeMatchesWorkflow,
+    Regulation10Form11RepositoryCaptureLinked,
+    regulation9To10WrongForm11Case, regulation9To10ValidRepositoryJoin,
+    regulation10SuccessfulService, regulation10ValidForm10Order,
+    RegulationDateOnOrAfter, RegulationDateBefore]
+
+/-- Form 11 must identify the same safety-monitoring notice. -/
+def regulation9To10WrongForm11Notice : Regulation9To10RepositoryJoin :=
+  { regulation9To10ValidRepositoryJoin with
+      form11Capture := {
+        regulation9To10ValidRepositoryJoin.form11Capture with
+        noticeIdentity := 301
+      } }
+
+example : ¬ Regulation9To10RepositoryJoinCompliant
+    regulation9To10WrongForm11Notice := by
+  simp [Regulation9To10RepositoryJoinCompliant, Regulation9Compliant,
+    Regulation9To10CaseReferenceLinked, Regulation9To10NoticeIdentityLinked,
+    Regulation9To10ReturnOutcomeMatchesWorkflow,
+    Regulation10Form11RepositoryCaptureLinked,
+    regulation9To10WrongForm11Notice, regulation9To10ValidRepositoryJoin,
+    regulation10SuccessfulService, regulation10ValidForm10Order,
+    RegulationDateOnOrAfter, RegulationDateBefore]
+
+/-- A report that is not captured on ICMS does not close the Form 11 record. -/
+def regulation9To10Form11NotCapturedOnICMS : Regulation9To10RepositoryJoin :=
+  { regulation9To10ValidRepositoryJoin with
+      form11Capture := {
+        regulation9To10ValidRepositoryJoin.form11Capture with
+        clerkCapturesReportOnICMS := False
+      } }
+
+example : ¬ Regulation9To10RepositoryJoinCompliant
+    regulation9To10Form11NotCapturedOnICMS := by
+  simp [Regulation9To10RepositoryJoinCompliant, Regulation9Compliant,
+    Regulation9To10CaseReferenceLinked, Regulation9To10NoticeIdentityLinked,
+    Regulation9To10ReturnOutcomeMatchesWorkflow,
+    Regulation10Form11RepositoryCaptureLinked,
+    regulation9To10Form11NotCapturedOnICMS, regulation9To10ValidRepositoryJoin,
     regulation10SuccessfulService, regulation10ValidForm10Order,
     RegulationDateOnOrAfter, RegulationDateBefore]
 
@@ -18178,6 +18252,10 @@ def regulation9To10ValidNonServiceJoin : Regulation9To10RepositoryJoin :=
         caseOrUniqueReference := "DVA-2026-005"
       }
       respondentReturnOutcome := .nonService
+      form11Capture := {
+        regulation9To10ValidRepositoryJoin.form11Capture with
+        caseOrUniqueReference := "DVA-2026-005"
+      }
       workflow := {
         regulation10UnservedDespiteAssistance with
         identityLink := {
@@ -18191,6 +18269,7 @@ example : Regulation9To10RepositoryJoinCompliant
   simp [Regulation9To10RepositoryJoinCompliant, Regulation9Compliant,
     Regulation9To10CaseReferenceLinked, Regulation9To10NoticeIdentityLinked,
     Regulation9To10ReturnOutcomeMatchesWorkflow,
+    Regulation10Form11RepositoryCaptureLinked,
     Regulation10Compliant, Regulation10OperationalCompliant,
     Regulation10ReportCompliant, Regulation10Form10OrderCompliant,
     Regulation10IdentityLinked, regulation9To10ValidNonServiceJoin,
@@ -18216,6 +18295,7 @@ example : ¬ Regulation9To10RepositoryJoinCompliant
   simp [Regulation9To10RepositoryJoinCompliant, Regulation9Compliant,
     Regulation9To10CaseReferenceLinked, Regulation9To10NoticeIdentityLinked,
     Regulation9To10ReturnOutcomeMatchesWorkflow,
+    Regulation10Form11RepositoryCaptureLinked,
     regulation9To10EmptyCaseReference, regulation9To10ValidRepositoryJoin,
     regulation10SuccessfulService, regulation10ValidForm10Order, regulation10UnservedForm10Order, regulation10ValidForm10Order, RegulationDateOnOrAfter, RegulationDateBefore]
 
@@ -18236,6 +18316,7 @@ example : ¬ Regulation9To10RepositoryJoinCompliant
   simp [Regulation9To10RepositoryJoinCompliant, Regulation9Compliant,
     Regulation9To10CaseReferenceLinked, Regulation9To10NoticeIdentityLinked,
     Regulation9To10ReturnOutcomeMatchesWorkflow,
+    Regulation10Form11RepositoryCaptureLinked,
     regulation9To10WrongWorkflowCase, regulation9To10ValidRepositoryJoin,
     regulation10SuccessfulService, regulation10ValidForm10Order, regulation10UnservedForm10Order, regulation10ValidForm10Order, RegulationDateOnOrAfter, RegulationDateBefore]
 
