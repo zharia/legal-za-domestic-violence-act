@@ -2308,3 +2308,8 @@ Exact-head full CI [51683788876](https://github.com/zharia/legal-za-domestic-vio
 ### DVA section 1 “respondent” — issued protection-order identity
 
 `RespondentDefinitionProtectionOrderLink` composes the respondent's existing evidence-backed relationship qualification with an actually issued interim or final protection order. It binds the order's complainant and respondent to the same relationship evidence. An application/allegation alone does not activate the defined status. Regressions reject wrong respondent, unissued order and wrong complainant. Source: `source/section-1-respondent-definition-issued-order-link-2026-12-25.md`. Exact-head CI pending.
+
+
+### DVA section 1 “respondent” — issued protection-order identity
+
+`RespondentDefinitionProtectionOrderLink` binds the evidence-backed respondent assessment to an actually issued interim or final protection order for the same complainant/respondent pair. Exact-head full CI [51685214684](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51685214684) passed, including executable model inventory. This closes only the issued-order consumer; broader respondent consumer/source review remains open.
