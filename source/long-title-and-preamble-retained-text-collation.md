@@ -34,3 +34,8 @@ This closes only the long-title/preamble/enacting-formula collation tranche. It 
 
 - Parliament-hosted Government Gazette 19537 facsimile, Act 116 of 1998, printed folio 2: https://www.parliament.gov.za/storage/app/media/Acts/1998/Act_116_of_1998_Domestic_Violence_Act.pdf
 - South African Government Act record and original Gazette attachment: https://www.gov.za/documents/domestic-violence-act
+
+
+## B1 source-unit/legal-effect disposition — 24 December 2026
+
+The retained-text comparison above is reused as primary-source text evidence. The separate B1 classification of the long title, all 15 Preamble propositions, enacting formula and inserted Arrangement of Sections is recorded in `b1-primary-source-reconciliation-preamble-and-arrangement-2026-12-24.md`. No new page-image inspection is claimed in that later note. The Arrangement is not part of the original 1998 Act: it was inserted by Act 14/2021 s 1 and commenced 14 April 2023 under Proclamation R.117/2023.
