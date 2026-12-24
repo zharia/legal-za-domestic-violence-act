@@ -65,7 +65,7 @@ Regression coverage:
 - The model is a structured semantic representation, not an automated factual finding that a person was coerced, dependent or subservient.
 - Whether a particular act is a lawful right or a lawful abstention remains a fact-and-law determination supplied to the model; this increment does not decide contested substantive rights.
 - The definition-level predicates remain distinct from the umbrella domestic-violence harm/reasonable-belief condition.
-- No new operative consumer link is claimed. The cross-section use audit for these constituent forms remains part of A5.
+- At the time of this initial B1/B2 note, no operative consumer link was claimed. A subsequent A5 increment now links the typed allegation to s 4(1) and the typed prima facie evidence to s 5(2), including direct-respondent and third-party attribution. See `source/section-1-domestic-violence-consumer-links-sections-4-and-5-2026-12-24.md`. Wider cross-section use reconciliation remains part of A5.
 - The four controlling examples are preserved as statutory examples; this note does not claim that every real-world mechanism has been exhaustively catalogued.
 - Existing Gazette page-image collation is relied upon; no fresh page-image inspection is claimed in this increment.
 
