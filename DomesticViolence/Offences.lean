@@ -155,6 +155,38 @@ def Section17FalseStatementOffenceCommitted
     f.declarationRelatingToAnyApplicationUnderAct) ∧
     f.falseInMaterialRespect ∧ f.madeWilfully
 
+/-- Section 17(1)(d): bind the false-statement offence's section 8(4)(a)
+affidavit alternative to the same affidavit presented with the warrant and
+to the complainant who made it. The existing material-falsity and wilfulness
+requirements remain cumulative. -/
+structure Section17Section8AffidavitFalseStatementLink where
+  facts : Section17FalseStatementFacts
+  breachAssessment : Section8BreachAssessmentFacts
+  offenceAffidavitIdentity : Nat
+  section8AffidavitIdentity : Nat
+  complainantIdentity : Person
+  affidavitMakerIdentity : Person
+
+def Section17Section8AffidavitFalseStatementLinkedOffenceCommitted
+    (link : Section17Section8AffidavitFalseStatementLink) : Prop :=
+  Section17FalseStatementOffenceCommitted link.facts ∧
+    link.facts.affidavitUnderSection8_4_a ∧
+    link.breachAssessment.warrantAndPrescribedBreachAffidavitPresented ∧
+    link.offenceAffidavitIdentity = link.section8AffidavitIdentity ∧
+    link.affidavitMakerIdentity = link.complainantIdentity
+
+theorem section17_section8_affidavit_offence_requires_same_affidavit
+    (link : Section17Section8AffidavitFalseStatementLink)
+    (h : Section17Section8AffidavitFalseStatementLinkedOffenceCommitted link) :
+    link.offenceAffidavitIdentity = link.section8AffidavitIdentity :=
+  h.2.2.2.1
+
+theorem section17_section8_affidavit_offence_requires_complainant_maker
+    (link : Section17Section8AffidavitFalseStatementLink)
+    (h : Section17Section8AffidavitFalseStatementLinkedOffenceCommitted link) :
+    link.affidavitMakerIdentity = link.complainantIdentity :=
+  h.2.2.2.2
+
 /-- Section 17(2): the section 5A(3) witness offence. -/
 def Section17WitnessOffence (f : Section5AWitnessDutyFacts) : Prop :=
   Section5AWitnessOffence f
