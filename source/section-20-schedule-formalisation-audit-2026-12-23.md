@@ -9,7 +9,7 @@ The current comparison consolidation is the SAFLII text updated to 3 April 2024,
 | Schedule target | Lean model |
 |---|---|
 | Criminal Procedure Act 51 of 1977, s 40(1)(q) | `ScheduleCPASection40Facts`, `ScheduleCPASection40Ground` |
-| Firearms Control Act 60 of 2000, Schedule 2 item 7(e) | `ScheduleFirearmsOrderBasis`, `ScheduleFirearmsDisqualificationFacts`, `ScheduleFirearmsDisqualificationGround` |
+| Firearms Control Act 60 of 2000, Schedule 2 item 7(e) | `ScheduleFirearmsOffenceBasis`, `ScheduleFirearmsUnfitnessEnquiryFacts`, `ScheduleFirearmsUnfitnessEnquiryGround` |
 | Protection from Harassment Act 17 of 2011, s 1(2) | `SchedulePHASection1Facts`, `SchedulePHAConcurrentApplicationPermitted` |
 | Protection from Harassment Act 17 of 2011, s 10(5)(a) | `SchedulePHASection10Facts`, `SchedulePHARefusalProhibited` |
 | Superior Courts Act 10 of 2013, s 47(1) | `ScheduleSuperiorCourtsActSection47Facts`, `ScheduleSuperiorCourtsActProceedingPermitted` |
