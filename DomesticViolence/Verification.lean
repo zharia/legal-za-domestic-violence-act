@@ -14551,8 +14551,8 @@ def harassmentBaseFacts : HarassmentFacts :=
     followingOrLoiteringInspiresBeliefOfHarmOrPropertyDamage := False
     repeatedElectronicContactOccurred := False
     contactByElectronicCommunicationsService := False
-    repeatedSendingOrDeliveringOccurred := False
-    objectsLeftWhereTheyMayBeFoundByOrBroughtToComplainantAttention := False
+    repeatedSendingOrDeliveringPackageOrOtherObjectOccurred := False
+    packageOrOtherObjectLeftWhereTheyMayBeFoundByOrBroughtToComplainantAttention := False
     unauthorisedAccessToComplainantCommunicationOccurred := False
     monitoringOrTrackingOfComplainantOccurred := False
     complainantConsentToMonitoringOrTracking := False
@@ -14649,22 +14649,22 @@ example : ¬ HarassmentQualifies
 /-- The repeated-delivery limb accepts repeated sending/delivery. -/
 example : HarassmentQualifies
     { harassmentBaseFacts with
-      mechanism := .repeatedDeliveryOrPlacement
-      repeatedSendingOrDeliveringOccurred := True } := by
+      mechanism := .repeatedSendingOrDeliveryOfCommunication
+      repeatedSendingOrDeliveringPackageOrOtherObjectOccurred := True } := by
   simp [HarassmentQualifies, HarassmentQualifiesUnder, harassmentBaseFacts]
 
 /-- A delivered non-electronic communication is separately typed under
 the repeated-delivery limb. -/
 example : HarassmentQualifies
     { harassmentBaseFacts with
-      mechanism := .repeatedDeliveryOrPlacement
+      mechanism := .repeatedSendingOrDeliveryOfCommunication
       communicationEvidence := some {
         identity := 4410
         content := .nonElectronic {
           content := .text
           usedToImpartInformationOrIdeas := True
           isElectronicCommunication := False }
-        event := .repeatedDeliveryOrPlacement }
+        event := .repeatedSendingOrDeliveryOfCommunication }
       communicationEventIdentity := some 4410 } := by
   simp [HarassmentQualifies, HarassmentQualifiesUnder,
     HarassmentCommunicationEvidenceLinked,
@@ -14675,15 +14675,15 @@ example : HarassmentQualifies
 alternative and does not inherit a repetition requirement. -/
 example : HarassmentQualifies
     { harassmentBaseFacts with
-      mechanism := .repeatedDeliveryOrPlacement
-      objectsLeftWhereTheyMayBeFoundByOrBroughtToComplainantAttention := True } := by
+      mechanism := .repeatedSendingOrDeliveryOfCommunication
+      packageOrOtherObjectLeftWhereTheyMayBeFoundByOrBroughtToComplainantAttention := True } := by
   simp [HarassmentQualifies, HarassmentQualifiesUnder, harassmentBaseFacts]
 
 /-- A single sending event, without the separate leaving alternative,
 does not satisfy the repeated-delivery route. -/
 example : ¬ HarassmentQualifies
     { harassmentBaseFacts with
-      mechanism := .repeatedDeliveryOrPlacement } := by
+      mechanism := .repeatedSendingOrDeliveryOfCommunication } := by
   simp [HarassmentQualifies, HarassmentQualifiesUnder, harassmentBaseFacts]
 
 /-- Unauthorised access to the complainant's communication is its own limb. -/
