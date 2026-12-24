@@ -946,3 +946,8 @@ The DVA-only section 5B work has since added provider identity continuity from b
 The first exact-head run for the notification/offence increment, [51668291401](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51668291401), passed whitespace, proof-hole scan, Lake resolution and the full Lean build, but the executable inventory found five proof fixtures using decide where the predicates did not expose a synthesized Decidable instance. The predicates themselves compiled; the defect was confined to the regression proof method.
 
 The fixtures now use explicit simplification against the definitions. Corrected code head: 21150761a1cca1bae3af0dc24d4a3d95f299cb87. Exact-head workflow [51668447468](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51668447468) has passed whitespace, proof-hole scan, Lake resolution and full Lean build; executable model inventory is running. Do not accept the tranche until that final stage completes successfully.
+
+
+## Section 5B(7) absent-notification refinement — 24 December 2026
+
+The s 5B(11)(d) route now distinguishes a missing notification event from a notification event that is late or deficient. The offence remains conditional on the provider first having furnished information to the court. Added an explicit absent-notice regression. Latest code head: c5ea32dfa6ecb1ebb2b6c875028776b39ff6946c. Exact-head CI has not yet been returned for this refinement. Run 51668447468 concerns the preceding code head 21150761a1cca1bae3af0dc24d4a3d95f299cb87 and must not be treated as verification of the latest code.
