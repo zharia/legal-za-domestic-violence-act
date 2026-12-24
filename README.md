@@ -884,3 +884,8 @@ Latest CI correction: the wrong-owner regression proof now unfolds its intermedi
 
 
 CI acceptance: [run 51622924166](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51622924166) passed at exact code head 5eeb7e09bf4fb0f87362da65d3505ebe55ee89ec, including the formalisation build and model inventory. This validates the current section 9 forfeiture, retention/return and identity-chain regressions. Section 9 remains incomplete; the paragraph (a) referral path, s 9(4) FCA interface, B2 and A1 work remain open.
+
+
+## Latest B1 source tranche — section 1 “child” definition (24 December 2026)
+
+The “child” definition is now validated as one unnumbered s 1(1) definition parent against Act 14/2021 s 2, GG 45824, printed p. 4. Its strict under-18 threshold is preserved; exactly 18 does not qualify. Existing IsChild formalisation and separate s 4(1)(a), s 4(4) and s 7 consumer links are recorded without conflating those operative routes with the definition itself. The source-unit register and exact-collation record are updated. See [the B1 reconciliation note](source/b1-primary-source-reconciliation-section-1-child-2026-12-24.md). No Lean code changed and no CI was run for this documentation-only increment. A1/B1/B2/A5 and independent legal review remain open. Next section 1 definition: “close relationship”.
