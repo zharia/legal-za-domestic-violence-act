@@ -5649,4 +5649,13 @@ A direct primary-source check of Act 14/2021 s 22, printed p. 56, and the curren
 
 Corrected `DomesticViolence/Offences.lean` so the enacted-reference type now names s 5B(11)(a)–(d), and added a theorem plus `Verification.lean` regression proving that the four enacted references map exactly to the four offence-unit locators. Updated the exact Gazette collation, B1 hierarchy note, versioned offence note, nested source register, AR-080 crosswalk, README, active handoff and unresolved-issues register. U-077 is resolved; no legal interpretive anomaly remains for this cross-reference.
 
-Source record: `source/section-17-s5b-cross-reference-verification-correction-2026-12-24.md`. Corrected model commit `1948666a24cabfd8b30089d136e879b8b3212b96`; corrected regression commit `0ab04fd0bf22963ab9b9d9d01e709e46f8a8b7fd`. Exact-head full CI is pending. Independent South African legal review of the overall offence model remains outstanding.
+Source record: `source/section-17-s5b-cross-reference-verification-correction-2026-12-24.md`. Corrected model commit `1948666a24cabfd8b30089d136e879b8b3212b96`; corrected regression commit `0ab04fd0bf22963ab9b9d9d01e709e46f8a8b7fd`. Exact-head full CI [51634289768](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51634289768) passed all stages, including executable model inventory, against code head `5a9ec87848639f58846343d039df761b9dae46a9`. Independent South African legal review of the overall offence model remains outstanding.
+
+
+## 24 December 2026 — B1 section 17 source-unit reconciliation
+
+The B1 locator ledger now marks the 16 labelled s 17 units as source-reconciled and adds two unnumbered operative connectors: the s 17(1) offence/penalty consequence phrase and the s 17(3) actor-specific penalty connector. The current B1 ledger has 630 rows, comprising the original 624 extraction rows plus six manually identified unnumbered operative units across ss 11, 12, 14, 16 and 17.
+
+The section 17 source note and current B1 ledger distinguish the four s 17(1) offence routes, the two penalty classes and their first/repeat conviction subbranches, the separate witness offence in s 17(2), provider/employee offences and penalty branches in s 17(3), and adult-reporting offence in s 17(4). The s 17(3) reference is verified as s 5B(11)(a)–(d); U-077 is resolved as a source-note/model error.
+
+The s 17(3) reference model and regression were corrected in Offences.lean and Verification.lean. Exact-head full CI [51634289768](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51634289768) passed whitespace, proof-hole scanning, Lake resolution, full Lean build and executable model inventory at code head `5a9ec87848639f58846343d039df761b9dae46a9`. The same run also verified the correction to the prior s 5B adjournment regression proof. B2 AR-075–081 remain partial pending full semantic review; independent South African legal review remains outstanding.
