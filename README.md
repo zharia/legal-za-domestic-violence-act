@@ -777,3 +777,8 @@ CI note: the first exact-head run for the new section 9 forfeiture tests failed 
 ### Section 9 — retention and return semantics
 
 The paragraph (b) weapon workflow now has a typed retention/return decision model. It preserves the identity of the seized item, selects the correct return recipient (respondent or, where the respondent is not the owner, the owner), requires the court-determined retention period to elapse before release, and requires a court order for actual return. Court-imposed conditions must be satisfied. Expiry alone is not treated as authority to return, and no fixed retention period is invented. Positive/negative regressions cover the recipient, timing, court-order, conditions and item-identity boundaries. Exact-head CI remains to be verified; section 9 and the whole Act remain incomplete. See [the section 9 semantic and source note](source/b1-primary-source-reconciliation-section-9-2026-12-24.md).
+
+
+### Section 9 — weapon identity continuity
+
+A cross-stage identity invariant now links the weapon specified in the seizure order to the item seized, marked, held in custody and later disposed of. The model rejects mismatched identities at the marking and disposition stages; it does not yet claim a complete event/actor/timestamp graph. Regression tests have been added and exact-head CI remains pending. Section 9 remains incomplete. See [the section 9 semantic note](source/b1-primary-source-reconciliation-section-9-2026-12-24.md).
