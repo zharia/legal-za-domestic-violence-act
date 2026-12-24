@@ -140,3 +140,7 @@ The “child” wording collated above is assigned canonical hierarchy in `sourc
 ## B1 hierarchy and semantic disposition — 24 December 2026
 
 The parent/child hierarchy for the close-relationship definition is validated in `source/b1-primary-source-reconciliation-section-1-close-relationship-2026-12-24.md`: one definition parent with five enacted paragraph children (a)–(e). The exact punctuation, unusual “which the court … may consider” construction and terminal “or” between (d) and (e) are preserved. The Lean model no longer requires all five criteria to be considered cumulatively; its provisional non-empty-selection interpretation is tracked as U-083 pending legal review.
+
+## B1/B2 disposition — coercive and controlling behaviour (24 December 2026)
+
+The “coercive behaviour” definition is one unnumbered parent with two sentence-level alternatives joined by “or”; the corresponding lawful-right condition is bound to its own direction of compulsion. The “controlling behaviour” definition is one parent with four enacted paragraph children (a)–(d). Its parent effect condition is dependence **or** subservience, and the word “includes” makes the four examples non-exhaustive. The Lean model and positive/negative regressions are documented in `source/b1-primary-source-reconciliation-section-1-coercive-and-controlling-behaviour-2026-12-24.md`. The earlier exact-text match remains unchanged; no transcription correction was needed.
