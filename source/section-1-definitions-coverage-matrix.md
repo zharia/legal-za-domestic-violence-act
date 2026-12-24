@@ -57,7 +57,7 @@ All 52 defined terms in the repository's consolidated section 1 text now have a 
 | spiritual abuse | `SpiritualAbuseMechanism` |
 | third party actor | `ThirdPartyActorDefinitionAssessment.Qualifies` |
 | this Act | `DvaActIncludesRegulations` |
-| weapon | `WeaponClass`; `ConductClassification` |
+| weapon | `WeaponClass`; `ConductClassification`; `Section7WeaponDefinitionLink` (s 7(2)(a)(i)); `Section9WeaponDefinitionLink` (ss 9(2)–(3)); s 18(1) weapon-threat use |
 
 ## Remaining qualification
 
