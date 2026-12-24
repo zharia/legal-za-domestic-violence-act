@@ -38,7 +38,7 @@ These context-specific rules prevent repeated labels from being collapsed into o
 | `DVA:s-1:L105:a` | s 1 | 105 | a | s 1(1), definition “capture”(a) | s 1(1), definition “capture” | (a)    manner; and | **Validated: first conjunctive definition component**; see `b1-primary-source-reconciliation-section-1-capture-2026-12-24.md`. |
 | `DVA:s-1:L107:b` | s 1 | 107 | b | s 1(1), definition “capture”(b) | s 1(1), definition “capture” | (b)    format, | **Validated: second conjunctive definition component**; see `b1-primary-source-reconciliation-section-1-capture-2026-12-24.md`. |
 | `DVA:s1-def:L111:care-giver` | s 1 | 111 | definition “care giver” | s 1(1), definition “care giver” | s 1(1) | “care giver” means any person older than 18 years who, in relation to a child, a person with a disability | **Validated: unnumbered definition parent; no enacted child units**; Act 14/2021 s 2, GG 45824, printed p. 4; see `source/b1-primary-source-reconciliation-section-1-care-giver-2026-12-24.md`. |
-| `DVA:s1-def:L115:child` | s 1 | 115 | definition “child” | s 1(1), definition “child” | s 1(1) | “child” means a person under the age of 18 years; | Definition parent; candidate locator |
+| `DVA:s1-def:L115:child` | s 1 | 115 | definition “child” | s 1(1), definition “child” | s 1(1) | “child” means a person under the age of 18 years; | **Validated: unnumbered definition parent; no enacted child units**; Act 14/2021 s 2, GG 45824, printed p. 4; see `source/b1-primary-source-reconciliation-section-1-child-2026-12-24.md`. |
 | `DVA:s1-def:L117:clerk-of-the-court` | s 1 | 117 | definition “clerk of the court” | s 1(1), definition “clerk of the court” | s 1(1) | “clerk of the court” means a clerk of the court appointed in terms of section 13 of the Magistrates’ | Definition parent; candidate locator |
 | `DVA:s1-def:L120:close-relationship` | s 1 | 120 | definition “close relationship” | s 1(1), definition “close relationship” | s 1(1) | “close relationship” means a relationship between the complainant and any other person, which the | Definition parent; candidate locator |
 | `DVA:s-1:L123:a` | s 1 | 123 | a | s 1(1), definition “close relationship”(a) | s 1(1), definition “close relationship” | (a)    The degree of trust between the persons; | Provisional parent candidate; verify against primary source |
@@ -871,3 +871,8 @@ The original s 17 penalty rule applies to offences committed before 14 April 202
 ## Section 1 “capture” definition — canonical hierarchy validated (24 December 2026)
 
 The s 1(1) lead-in is the contextual qualifier; “capture” is a definition parent; paragraphs (a) “manner” and (b) “format” are conjunctive children. The shared repository/directive phrase continues the definition and is not a third sibling. Primary authority: Act 14/2021 s 2, GG 45824, printed p. 4; commencement 14 April 2023 under Proclamation R.117/2023, except s 6A. See `source/b1-primary-source-reconciliation-section-1-capture-2026-12-24.md`.
+
+
+## Section 1 “child” definition — canonical hierarchy validated (24 December 2026)
+
+The s 1(1) lead-in is the contextual qualifier; “child” is one unnumbered definition parent with no enacted paragraph children. Its strict under-18 condition is semantic content of the parent, not a separate B1 source unit. Primary authority: Act 14/2021 s 2, GG 45824, printed p. 4; commencement 14 April 2023 under Proclamation R.117/2023. See `source/b1-primary-source-reconciliation-section-1-child-2026-12-24.md`.
