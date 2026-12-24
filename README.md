@@ -724,3 +724,8 @@ Exact-head full CI [51583375303](https://github.com/zharia/legal-za-domestic-vio
 ## Latest formalisation increment — section 1 harassment threshold scope
 
 The model now represents both plausible readings of the trailing belief-of-harm clause in DVA s 1(1), “harassment”, para (a): applying to both following and loitering, or only to loitering. The prior common-scope reading remains the explicit default pending independent legal interpretation. Candidate source-unit IDs and positive/negative regressions are recorded in [the formalisation note](source/section-1-harassment-belief-clause-scope-2026-12-24.md). Exact-head full CI [51615886231](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51615886231) passed against `255c40e0809781a41fe6b27958f6c0f04e711e27`. U-078 remains open for independent legal interpretation; this is not a whole-Act completion claim.
+
+
+## Latest source formalisation tranche — sections 2 to 3A
+
+The B1 source-unit register has been reconciled to the enacted 1998 Act and Act 14/2021 Gazette for 41 labelled units plus five component headings across ss 2, 2A, 2B, 3 and 3A. The amendment effects and nested hierarchy are recorded, including the distinction between the Arrangement title and operative heading for s 3A. See [the primary-source reconciliation note](source/b1-primary-source-reconciliation-sections-2-to-3a-2026-12-24.md). The broader A1/B1 audit remains open. Next: ss 4 and 4A.
