@@ -9364,6 +9364,54 @@ example : ¬ Section4ClerkCaptureDefinitionLinkedCompliant
     IsDvaClerkOfCourt, IsDvaCapture]
 
 
+
+
+/-! ## Document-specific repository capture consumer regressions -/
+
+/-- Section 4A(9): when a notice is issued, its own document event must be
+present, attributable to the identified clerk, and fully capture-qualified. -/
+example (facts : Section4AClerkAdministrationFacts)
+    (e : Section4ACaptureEvidence)
+    (h : Section4ACaptureEvidenceComplete facts e)
+    (hNotice : facts.noticeIssued) :
+    e.notice.statutorySection = sectionRef 4 ∧
+      e.notice.responsibleActor = e.clerkIdentity ∧
+      e.notice.eventOccurred ∧
+      DvaCaptureEventEvidenceCompliant e.notice ∧
+      facts.noticeCaptured = e.notice.captureDutySatisfied := by
+  rcases h with ⟨_, _, _, _, _, hNoticeCapture, _, _, _⟩
+  exact hNoticeCapture hNotice
+
+/-- Sections 5(7)-(8): the post-service capture evidence remains separate
+for the respondent return and complainant return. -/
+example (respondent : Section5PostRespondentService)
+    (complainant : Section5PoliceForwarding)
+    (e : Section5CaptureEvidence)
+    (h : Section5CaptureEvidenceComplete respondent complainant e)
+    (hRespondent : respondent.respondentServiceCompletedOrReturnReceived) :
+    e.respondentReturn.statutorySection = sectionRef 5 ∧
+      e.respondentReturn.responsibleActor = e.clerkIdentity ∧
+      e.respondentReturn.eventOccurred ∧
+      DvaCaptureEventEvidenceCompliant e.respondentReturn ∧
+      respondent.returnOfServiceCaptured =
+        e.respondentReturn.captureDutySatisfied := by
+  exact h.1 hRespondent
+
+/-- Section 6(6)(b): the issued-order trigger requires separately qualified
+order, warrant and respondent-return documents, plus an enumerated
+complainant-return inventory. -/
+example (administration : Section6FinalOrderAdministration)
+    (e : Section6CaptureEvidence)
+    (h : Section6CaptureEvidenceComplete administration e)
+    (hIssued : administration.finalOrderIssued) :
+    e.finalOrder.statutorySection = sectionRef 6 ∧
+      e.finalOrder.responsibleActor = e.clerkIdentity ∧
+      e.finalOrder.eventOccurred ∧
+      DvaCaptureEventEvidenceCompliant e.finalOrder ∧
+      administration.finalOrderCaptured =
+        e.finalOrder.captureDutySatisfied := by
+  exact (h hIssued).1
+
 end DomesticViolenceAct
 
 
