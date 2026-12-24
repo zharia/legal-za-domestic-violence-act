@@ -537,3 +537,18 @@ Disposition: resolved narrowly. Exact-head CI passed in [run 51386327020](https:
 **Required closure:** independent South African legal interpretation of the enacted cross-reference, with a reasoned determination whether the textual reference is a drafting error, whether a court may read it as s 5B(11), and the consequence for prosecution/penalty application. Preserve both the original Gazette text and the interpreted position if resolved.
 
 **Sources:** `source/section-17-exact-gazette-collation.md`; Act 14/2021 s 8 and s 22, GG 45824; official consolidated DVA s 17(3): https://www.justice.gov.za/legislation/acts/1998-116.pdf.
+
+
+## U-078 — Section 1(1)(a) harassment belief-clause scope — OPEN
+
+**Severity:** High  
+**Category:** A1 source interpretation / B1 nested source-unit hierarchy / A5 definition semantics  
+**Anchors:** DVA s 1(1), “harassment” definition, para (a)(i)–(ii); Act 14 of 2021 s 2, GG 45824 printed pp. 10–12; effective 14 April 2023.
+
+**Observed source facts:** Paragraph (a) begins “the unreasonable—”, contains following/watching/stalking/pursuing/accosting in subpara (i), and loitering in subpara (ii). The trailing “which inspires the belief…” clause appears immediately after the subpara (ii) place description. Candidate B1 IDs: `DVA:s-1:L363:a`, `DVA:s-1:L365:i`, `DVA:s-1:L368:ii`. The trailing clause is an unnumbered continuation.
+
+**Interpretive issue:** The relative clause may qualify both alternatives under paragraph (a), or only the immediately preceding loitering alternative. No authoritative interpretation resolving this precise scope question was identified in this increment.
+
+**Formalisation disposition:** `HarassmentParagraphABeliefScope` and `HarassmentQualifiesUnder` now represent both readings. `HarassmentQualifies` retains the common-scope reading as its explicit default pending independent legal review. Regressions prove the readings diverge for unreasonable following without a belief finding, while loitering requires the belief condition under both readings. Source note: `source/section-1-harassment-belief-clause-scope-2026-12-24.md`.
+
+**Required closure:** independent South African legal interpretation of the relative clause's scope. Do not silently alter the source transcription or treat either interpretation as settled before review.
