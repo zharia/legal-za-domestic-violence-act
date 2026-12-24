@@ -12,8 +12,8 @@ All 52 defined terms in the repository's consolidated section 1 text now have a 
 | clerk of court | `IsDvaClerkOfCourt` |
 | close relationship | `CloseRelationshipJudicialAssessment.Valid`; `CloseRelationshipDomesticRoute.Qualifies` |
 | coercive behaviour | `CoerciveBehaviourRoute`; `CoerciveBehaviourFacts`; `CoerciveBehaviourQualifies` (direction-bound lawful-right alternatives) |
-| communication | `NonElectronicCommunicationContent`; `CommunicationQualification`; `IsDvaCommunication`; harassment consumer gap U-084 |
-| complainant | `ComplainantDefinitionAssessment.Qualifies` |
+| communication | `NonElectronicCommunicationContent`; `CommunicationQualification`; `IsDvaCommunication`; `HarassmentCommunicationContent`; `HarassmentCommunicationEvent`; `HarassmentCommunicationEvidence`; `HarassmentCommunicationEvidenceLinked` (paragraphs (c), (d), (h), (i) typed and identity-joined; U-084 resolved) |
+| complainant | `ComplainantDefinitionAssessment.Qualifies`; `Section4ComplainantDefinitionLinkedCompliant` (child-in-care age-qualified; U-085 relationship-input boundary open) |
 | controlling behaviour | `ControllingBehaviourMechanism`; `ControllingBehaviourFacts`; `ControllingBehaviourQualifies` (dependent OR subservient; inclusive examples optional) |
 | court | `CourtQualification`; `IsDvaCourt`; `Section4CourtDefinitionLink` (s 4(1), same court/district); `Section12CourtDefinitionLink` (same district); `Section11CourtRestrictionDefinitionLink` (s 11(2)(b)); `Section13AlternativeServiceJudicialLink` (s 13(1)(c)); `Section5CourtDefinitionLink` (s 5(1)–(2)); `Section5ACourtDefinitionLink` (s 5A(1)–(2)(b)); `Section5BCourtDefinitionLink` (s 5B(1)(a)–(b)); other judicial-power consumers remain open |
 | damage to property | `PropertyDamageQualifies` |
