@@ -654,4 +654,47 @@ theorem section17_1_d_temporal_model_does_not_restate_pre_act14_version
   intro h
   exact hNotStart h.1
 
+
+/-! ## Section 17(3): actor-specific penalty boundaries and offence coverage -/
+
+/-- The two actor classes have deliberately asymmetric statutory penalties:
+a service provider is subject to a fine not exceeding R10,000, while an
+employee is subject to a fine or imprisonment up to six months or both.
+The absence of a numeric employee fine ceiling is represented as an absent
+value, not as an invented amount or an assertion of unlimited liability. -/
+def Section17ECSPPenaltyWithinStatutoryBoundary
+    (actor : Section17ECSPActor) (penalty : Section17ECSPPenalty) : Prop :=
+  match actor with
+  | .serviceProvider =>
+      penalty.fineMaximumRand = some 10000 ∧
+      penalty.imprisonmentMaximumMonths = none ∧
+      penalty.fineMayBeImposed = true ∧
+      penalty.imprisonmentMayBeImposed = false ∧
+      penalty.bothFineAndImprisonmentMayBeImposed = false
+  | .employee =>
+      penalty.fineMaximumRand = none ∧
+      penalty.imprisonmentMaximumMonths = some 6 ∧
+      penalty.fineMayBeImposed = true ∧
+      penalty.imprisonmentMayBeImposed = true ∧
+      penalty.bothFineAndImprisonmentMayBeImposed = true
+
+theorem section17_3_provider_penalty_matches_statutory_boundary :
+    Section17ECSPPenaltyWithinStatutoryBoundary .serviceProvider
+      (Section17_3PenaltyForActor .serviceProvider) := by
+  decide
+
+theorem section17_3_employee_penalty_matches_statutory_boundary :
+    Section17ECSPPenaltyWithinStatutoryBoundary .employee
+      (Section17_3PenaltyForActor .employee) := by
+  decide
+
+theorem section17_3_provider_penalty_excludes_imprisonment :
+    (Section17_3PenaltyForActor .serviceProvider).imprisonmentMayBeImposed = false := rfl
+
+theorem section17_3_employee_penalty_allows_both :
+    (Section17_3PenaltyForActor .employee).bothFineAndImprisonmentMayBeImposed = true := rfl
+
+theorem section17_3_employee_imprisonment_ceiling_is_six_months :
+    (Section17_3PenaltyForActor .employee).imprisonmentMaximumMonths = some 6 := rfl
+
 end DomesticViolenceAct
