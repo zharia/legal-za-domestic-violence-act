@@ -5839,3 +5839,19 @@ The exact-head run [51630188035](https://github.com/zharia/legal-za-domestic-vio
 **Exact-head CI:** [51682418882](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51682418882) — whitespace, proof-hole scan, Lake resolution and full Lean build passed; executable model inventory is still running. Do not mark accepted until that final stage succeeds.
 
 **Boundary:** this closes only the s 5C court-definition consumer link. The correlation values do not authenticate a real court or establish territorial jurisdiction. A5, A1/B1/B2, A3 and independent South African legal review remain open.
+
+
+## 25 December 2026 — section 6 court-definition link and discretionary discharge correction
+
+**Scope:** A5 section 1 “court” use in s 6(1), (1A), (4); B2 modality correction in s 6(2A)(b).
+
+**Work completed:**
+- Added `Section6FinalOrderCourtDefinitionLink` and three route-specific wrappers for the interim-order non-appearance, no-interim non-appearance and opposed-hearing final-order routes.
+- Added positive regressions for all three routes, plus rejection of a non-Magistrates' Court and a mismatched final-order decision court.
+- Corrected `Section6InterimDischargePermitted` from trigger-implies-discharge to discharge-implies-trigger, preserving the statutory “may” and allowing non-exercise.
+- Added regressions for valid discharge, valid non-exercise and discharge without the statutory trigger.
+- Updated the coverage matrix, textual-use inventory, traceability, checklist and README.
+
+**Source records:** `source/section-1-court-definition-section-6-final-order-link-2026-12-25.md`; `source/section-6-2a-discretionary-discharge-correction-2026-12-25.md`.
+
+**Combined code head:** `e180623560b7bc69c45290f1b7667b7beb94ca0c`. Exact-head CI pending; do not accept either increment until the executable model inventory passes. This remains a bounded increment, not completion of s 6 or A5.
