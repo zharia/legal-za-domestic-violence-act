@@ -9559,7 +9559,7 @@ example :
     ComplainantDefinitionAssessment.Qualifies, IsChild,
     DomesticRelationshipResidenceDefinitionLinked, DomesticRelationshipEstablished,
     RelationshipBasis.toStatutoryRoute, Section4AllegedActAttributedToRespondent,
-    s4MarriageRelationshipLink]
+    violenceForms, s4MarriageRelationshipLink]
 
 /-- A section 4 allegation about another target cannot establish the
 principal complainant's status merely because the relationship parties match. -/
@@ -9601,7 +9601,7 @@ example :
     ComplainantDefinitionAssessment.Qualifies, IsChild,
     DomesticRelationshipResidenceDefinitionLinked, DomesticRelationshipEstablished,
     RelationshipBasis.toStatutoryRoute, Section4AllegedActAttributedToRespondent,
-    s4MarriageRelationshipLink]
+    violenceForms, s4MarriageRelationshipLink]
 
 /-- The s 5(2) prima facie domestic-violence limb is linked to the same
 incident, respondent and complainant, while the harm and immediate-necessity
@@ -9625,7 +9625,8 @@ example :
       primaFacieEvidenceOfConstituentForm := True
       primaFacieEvidenceOfUmbrellaHarmCondition := True } := by
   simp [Section5InterimDomesticViolenceEvidenceLinkedCompliant,
-    Section5InterimActAttributedToRespondent]
+    Section5InterimActAttributedToRespondent,
+    DomesticViolenceFormEvidence.form]
 
 /-- The s 5(2) prima facie route rejects a classification directed at
 someone other than the complainant, even when its form and respondent match. -/
@@ -9648,7 +9649,8 @@ example :
       primaFacieEvidenceOfConstituentForm := True
       primaFacieEvidenceOfUmbrellaHarmCondition := True } := by
   simp [Section5InterimDomesticViolenceEvidenceLinkedCompliant,
-    Section5InterimActAttributedToRespondent]
+    Section5InterimActAttributedToRespondent,
+    DomesticViolenceFormEvidence.form]
 
 /-- A third-party actor must be tied to the respondent through the
 statutory attribution alternatives; actor identity alone is insufficient. -/
@@ -9671,7 +9673,8 @@ example :
       primaFacieEvidenceOfConstituentForm := True
       primaFacieEvidenceOfUmbrellaHarmCondition := True } := by
   simp [Section5InterimDomesticViolenceEvidenceLinkedCompliant,
-    Section5InterimActAttributedToRespondent]
+    Section5InterimActAttributedToRespondent,
+    DomesticViolenceFormEvidence.form]
 
 end DomesticViolenceAct
 
