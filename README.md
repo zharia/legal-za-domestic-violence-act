@@ -12,7 +12,11 @@ The next task must be selected from the [controlling checklist](docs/OUTSTANDING
 
 
 
-## Latest A1/B1 source increment — section 11 hierarchy (24 December 2026)
+## Latest A1/B1 source increment — section 12 hierarchy (24 December 2026)
+
+The B1 source ledger now reconciles s 12(1)–(3) against the original Act, Act 14/2021 s 18 and Proclamation R.117/2023. It distinguishes the three alternative territorial connections, the unnumbered conclusion that a court in any qualifying area has jurisdiction to grant a DVA protection order, the no-specific-minimum-period rule and the retained nationwide-enforceability rule. The unnumbered conclusion is now a separate B1 ledger row. Source note: [section 12 B1 source reconciliation](source/b1-primary-source-reconciliation-section-12-2026-12-24.md). B2 AR-068 remains partial; no Lean code changed and no CI pass is claimed.
+
+## Previous A1/B1 source increment — section 11 hierarchy (24 December 2026)
 
 The B1 source ledger now reconciles the retained s 11(1) and substituted s 11(2) hierarchy against the original Act and Act 14/2021 s 17. It distinguishes the s 11(1)(a) attendance prohibition, eight nested attendee classes, the unnumbered interests-of-justice exclusion proviso, and the sibling s 11(1)(b) non-derogation clause. The s 11(2)(a) identity-publication prohibition remains distinct from the s 11(2)(b) discretionary non-publication power and its bona fide law-report proviso. The previously unrecorded unnumbered proviso is now a separate B1 ledger row. Source note: [section 11 B1 source reconciliation](source/b1-primary-source-reconciliation-section-11-2026-12-24.md). B2 AR-066–067 remain partial; A1 remains the active source gate. No Lean code changed and no CI run is claimed.
 
