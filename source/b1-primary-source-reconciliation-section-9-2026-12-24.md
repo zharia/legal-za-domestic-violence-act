@@ -111,3 +111,8 @@ The previous model represented the three alternative grounds but did not bind a 
 This increment closes those specific semantic gaps only. It does not complete return-condition semantics, retention-period modelling, all FCA s 102 consequences, or AR-059–061 as a whole. The R200 threshold remains versioned source data and must be rechecked for later Gazette supersession before any present-day legal deployment.
 
 **CI:** workflow runs were triggered by the two code commits and were queued at documentation time: Sanctions commit `7fea121d374ca3fe73ff381fe683a6977af0ede6`; verification commit `2e36d71f4865bc42c9d48bace3ce5e9747338edf`. Exact-head success is not yet claimed.
+
+
+### CI correction record
+
+The first full workflow at verification commit `2e36d71f4865bc42c9d48bace3ce5e9747338edf` built all formalisation modules successfully, including `DomesticViolence.Sanctions`, but failed while compiling `DomesticViolence.Verification`: the repository does not import the `norm_num` tactic used in the newly added examples. This was a proof-script/tactic availability defect, not a failed semantic declaration. The examples were changed to kernel-reduced `by decide` proofs in commit `44408b61124fb12c096f70713ec6240f3c077f91`. Exact-head CI run `51620587027` is pending; no pass is claimed until it completes.
