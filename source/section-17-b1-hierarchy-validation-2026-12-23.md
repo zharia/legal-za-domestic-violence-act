@@ -50,3 +50,12 @@ This validation does not:
 - resolve general criminal fault/defence questions;
 - substitute for independent South African legal review.
 
+
+
+## Unnumbered consequence connectors added to the B1 locator ledger — 24 December 2026
+
+The B1 source-unit locator ledger now records two unnumbered operative connectors separately:
+- current-text line 1890, “is guilty of an offence and liable on conviction—”, which connects the s 17(1)(a)–(d) offence routes to penalty classes (i) and (ii); and
+- current-text line 1914, “liable on conviction, in the case of—”, which introduces the distinct provider and employee penalty branches under s 17(3)(a)–(b).
+
+These are not additional offence paragraphs or new penalty classes. They are connective operative text that must remain visible in the source-unit inventory. The current B1 locator ledger now includes both as unnumbered source units. The s 17(3) cross-reference is s 5B(11)(a)–(d), matching the offence paragraphs; U-077 is resolved as a source-note/model error.
