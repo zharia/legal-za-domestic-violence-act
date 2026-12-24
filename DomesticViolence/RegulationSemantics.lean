@@ -783,7 +783,7 @@ theorem regulation10_initial_failure_requires_whereabouts_contact
     (h : Regulation10Compliant w)
     (hInitialFailure : w.applicationOrNoticeCouldNotBeServed) :
     w.memberContactsComplainantForRespondentWhereaboutsIfUnserved :=
-  h.1.2.2.2.2.2.2.2.2.2.1 hInitialFailure
+  h.1.2.2.2.2.2.2.2.2.1 hInitialFailure
 
 theorem regulation10_requires_receipt_contact
     (w : Regulation10SafetyMonitoringWorkflow)
