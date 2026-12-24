@@ -953,3 +953,6 @@ The model binds record identities and supplied qualification evidence; it does n
 
 
 **U-090 refinement — National Instruction 7/1999 topic 10(2):** the source/model boundary is now tested constructively. The Instruction's "element of violence" and SAPS-member suspicion predicate can pass where the Act-level model rejects either the absence of a physical-violence element or an unsupported evidence basis. The two witnesses are recorded in `source/section-3a-national-instruction-divergence-2026-12-25.md`. This does not resolve the legal hierarchy/interpretation question; no Instruction wording is imported into the Act. Exact-head CI remains pending.
+
+
+**U-090 verification expansion:** a positive force-use case now demonstrates that supported, member-attributed necessity following refusal and resistance is accepted; no-force remains free of an artificial necessity requirement. The negative unsupported-basis cases remain. Exact-head CI [51682001245](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51682001245) is queued; do not close U-090 until the executable inventory passes.
