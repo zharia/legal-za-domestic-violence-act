@@ -663,7 +663,7 @@ Disposition: resolved narrowly. Exact-head CI passed in [run 51386327020](https:
 **Disposition — RESOLVED (bounded communication-to-harassment tranche), 24 December 2026.** Exact-head CI [51647544684](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51647544684) passed at code head `f0024a42b079b4cb1e3005c1ac5131c08371632c`, including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The typed event/content classes and identity join are now accepted for the identified paragraph (c), (d), (h) and (i) routes. This closes U-084 only; it does not close all harassment semantics or the wider A5 52-term consumer audit.
 
 
-## U-085 — Domestic-relationship qualification inside the complainant definition
+## U-085 — Domestic-relationship qualification inside the complainant definition (implementation pending final CI)
 
 **Severity:** Medium  
 **Category:** B2 semantic formalisation / A5 definition dependency  
@@ -676,3 +676,18 @@ Disposition: resolved narrowly. Exact-head CI passed in [run 51386327020](https:
 **Required closure:** Decide and document whether the complainant assessment receives a prequalified domestic relationship or must establish one itself. If prequalified, define the producer contract and require the upstream value to originate from `DomesticRelationshipEstablished`. Otherwise, connect the complainant assessment to same-party `DomesticRelationshipEvidence` and `DomesticRelationshipEstablished`, preserving the six statutory routes and the close-relationship/shared-residence conjunction. Add regressions for mismatched complainant/respondent identity, each route's required facts, and the close-relationship route without court assessment or shared residence.
 
 **Source record:** `source/b1-primary-source-reconciliation-section-1-complainant-2026-12-24.md`; the existing s 4(1) applicant link and child-in-care regressions remain documented in `source/section-1-child-and-caregiver-definitions.md`. This issue does not dispute the enacted wording.
+
+
+**Implementation update (24 December 2026):** Section4ComplainantDefinitionLinkedCompliant now consumes DomesticRelationshipResidenceDefinitionLink, requires same complainant/respondent identities and exact route correspondence via RelationshipBasis.toStatutoryRoute, and requires DomesticRelationshipResidenceDefinitionLinked. This makes all six statutory relationship routes evidence-backed at the s 4(1) complainant consumer; route (f) retains court assessment, shared/formerly-shared residence, qualifying residence and same-party residence relation. The adjacent RespondentDefinitionRelationshipLink applies the same route/identity/evidence contract to the respondent definition. Regressions cover all six mappings, the close-route court and residence conditions, and respondent identity mismatch. Exact-head run [51649921192](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51649921192) passed full Lean build but was still running executable inventory. Keep U-085 open until the exact-head run succeeds.
+
+## U-086 — third-party actor outsider status lacks route-specific identity evidence
+
+**Severity:** Medium  
+**Category:** B2 semantic formalisation / definition dependency  
+**Anchors:** DVA s 1(1), definition “third-party actor”; ThirdPartyActorDefinitionAssessment and ThirdPartyAttribution in DomesticViolence/Model.lean.
+
+**Current model position:** Both structures represent the outsider condition as a single proposition (isOrWasInDomesticRelationshipWithComplainant / actorIsOrWasInDomesticRelationshipWithComplainant). ThirdPartyAttribution separately models the respondent-link alternatives (conspired, procured or used) and conduct alternatives (committed or aided), but the outsider proposition is not tied to the actor/complainant identities or to the six route-specific DomesticRelationshipEvidence alternatives.
+
+**Required closure:** Introduce an identity-bound outsider qualification contract that accounts for all six domestic-relationship routes for the same actor/complainant pair, while preserving the existing OR alternatives for respondent involvement and actor conduct. Add positive outsider, negative qualifying relationship on each route, wrong-identity, and route-completeness regressions. Do not infer outsider status merely from absence of a supplied positive relationship record.
+
+**Source record:** source/section-1-complainant-respondent-third-party-definitions.md. This is a model-evidence issue, not a dispute about the statutory wording.
