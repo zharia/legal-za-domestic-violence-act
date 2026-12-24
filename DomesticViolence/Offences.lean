@@ -1,4 +1,5 @@
 import DomesticViolence.ProceedingsAndCosts
+import DomesticViolence.ProtectionOrders
 import DomesticViolence.Reporting
 
 namespace DomesticViolenceAct
@@ -42,6 +43,52 @@ def Section17Subsection1OffenceCommitted
       (f.affidavitMadeUnderSection8_4_a ∨
         f.declarationRelatingToAnyApplicationUnderAct) ∧
         f.statementFalseInMaterialRespect ∧ f.statementMadeWilfully
+
+/-- Section 17(1)(a): an offence allegation must identify an issued
+section 7 protection-order term and the actual contravention of that same
+term by the same respondent. The offence constructor and order-term link
+remain distinct from penalty determination. -/
+structure Section17Section7OrderBreachLink where
+  facts : Section17Subsection1Facts
+  orderFacts : Section7ProhibitionFacts
+  protectionOrderIdentity : Nat
+  breachProtectionOrderIdentity : Nat
+  orderTermIdentity : Nat
+  breachTermIdentity : Nat
+  orderIssued : Prop
+  termIncludedInProtectionOrder : Prop
+  breachRespondentIdentity : Person
+  breachContravenesOrderTerm : Prop
+
+def Section17Section7OrderBreachLinkedOffenceCommitted
+    (link : Section17Section7OrderBreachLink) : Prop :=
+  Section17Subsection1OffenceCommitted link.facts ∧
+    link.facts.offence = .contraventionOfSection7OrderTerm ∧
+    link.orderIssued ∧
+    link.termIncludedInProtectionOrder ∧
+    link.protectionOrderIdentity = link.breachProtectionOrderIdentity ∧
+    link.orderTermIdentity = link.breachTermIdentity ∧
+    link.breachRespondentIdentity = link.orderFacts.respondentIdentity ∧
+    link.breachContravenesOrderTerm
+
+theorem section17_section7_offence_requires_issued_order
+    (link : Section17Section7OrderBreachLink)
+    (h : Section17Section7OrderBreachLinkedOffenceCommitted link) :
+    link.orderIssued :=
+  h.2.2.1
+
+theorem section17_section7_offence_requires_same_order_and_term
+    (link : Section17Section7OrderBreachLink)
+    (h : Section17Section7OrderBreachLinkedOffenceCommitted link) :
+    link.protectionOrderIdentity = link.breachProtectionOrderIdentity ∧
+      link.orderTermIdentity = link.breachTermIdentity :=
+  ⟨h.2.2.2.2.2.1, h.2.2.2.2.2.2.1⟩
+
+theorem section17_section7_offence_requires_same_respondent
+    (link : Section17Section7OrderBreachLink)
+    (h : Section17Section7OrderBreachLinkedOffenceCommitted link) :
+    link.breachRespondentIdentity = link.orderFacts.respondentIdentity :=
+  h.2.2.2.2.2.2.2.1
 
 /-- The false-statement document route and fault/materiality elements,
 separated as a reusable proof surface for the amended s 17(1)(d). -/
