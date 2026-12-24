@@ -323,7 +323,7 @@ theorem regulation7_form6a_flow_requires_office_use_destination
     (hCurrent : RegulationDateOnOrAfter
       flow.application.applicationDate ⟨2025,3,7⟩) :
     flow.officeUseRecord.destination = .officeUseRecord :=
-  (h.2 hCurrent).2.1
+  (h.2 hCurrent).2.2.1
 
 theorem regulation7_form6a_flow_rejects_substituted_respondent_application
     (flow : Regulation7Form6AInformationFlow)
