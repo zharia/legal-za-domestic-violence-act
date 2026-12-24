@@ -1,5 +1,19 @@
 # Active execution handoff — complete formalisation of the Domestic Violence Act
 
+## Latest continuation tranche — child consumers and allegation/evidence provenance (24 December 2026)
+
+This documentation tranche was committed directly to `main`, with no branches or pull requests:
+
+- `source/section-1-child-consumer-audit-sections-4-and-5-2026-12-24.md`: reviewed the existing s 4(4) under-18 application-capacity predicate and both s 5(1A) discretionary investigation routes. The audit identifies the missing child-subject identity joins in s 5(1A)(a) and (b), and keeps the court's “appears to be in need of care and protection” assessment distinct from age and any final Children's Act finding.
+- `source/section-4-5-allegation-prima-facie-provenance-audit-2026-12-24.md`: mapped the allegation, permissive supporting affidavit, application capture, additional-evidence receipt/record inclusion and s 5(2) prima facie threshold as separate objects. It specifies a staged provenance design while separating source/origin, receipt, authentication, admissibility, judicial weight and final findings. No unsupported provenance code was added.
+- `docs/TRACEABILITY.md`: recorded both bounded audits and their outstanding links.
+- `docs/UNRESOLVED_ISSUES.md`: refined U-087's closure criteria and opened U-088 for child identity continuity across s 5(1A).
+
+Documentation commits: `e49137b539174cf6b681d50f4fbc019197c1ed28`, `e2b874fd941862136b56a637daf1f28bd652698c`, `cbeb26e3132bb686b00aeac31b5ee4de359f3bc2`, `25fc3f4d4141411a1094c390cc20e53ee81afdbd`. These are documentation-only commits; they do not constitute Lean verification. Documentation CI status must be checked against the exact documentation head before acceptance.
+
+**Next implementation targets:** (1) source-anchor the actual s 4 and s 5 record lifecycle before adding typed evidence provenance; (2) implement the s 5(1A) same-child identity links for the two independent discretionary routes, with wrong-child and route-independence regressions; (3) continue the remaining 52-term A5 consumer reconciliation. A1/B1 source authority and E2 incorporated-law currency remain independent gates; do not claim they are closed.
+
+
 ## Latest A1/B1 source increment — section 1 “care giver” definition (24 December 2026)
 
 The next current s 1 definition after “capture” is reconciled against Act 14/2021 s 2, GG 45824, printed folio 4, reusing the existing exact-text collation. Canonical source unit `DVA:s1-def:L111:care-giver` is validated as one unnumbered definition parent with no enacted internal child units. The legal-effect classification is a defined-person/status rule. Its semantic conditions are strict age greater than 18, relation to a child/person with a disability/older person, and either daily-needs responsibility or substantial contact. The existing A5 consumer link to ss 2A(2) and 4(3) is separately documented. No locator row was added; the B1 ledger remains 663 rows. No Lean source changed and no CI run was required. Source note: `source/b1-primary-source-reconciliation-section-1-care-giver-2026-12-24.md`.
