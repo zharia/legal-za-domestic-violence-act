@@ -120,3 +120,8 @@ All seven definitions in this tranche match the enacted Act 14 of 2021 s 2 wordi
 This records exact-text collation for **7 of the 31 new defined-term identities** introduced in 2021. The 24 original identities are tracked separately in section-1-historical-definition-identity-ledger.md; this tranche does not alter that 24/24 result. The remaining 24 new definitions require the same exact-text comparison, unless a prior exact-text record can be shown to satisfy the same standard. Existing topical audits and Lean declarations are not substitutes for that comparison.
 
 The full token-level comparison of all 52 current definitions and s 1(2), the Act-wide retained-text redline, discrepancy disposition and independent South African legal review remain open. No Lean source, ontology, executable code or tests were changed.
+
+
+## B1 source hierarchy disposition — 24 December 2026
+
+The exact wording and paragraph structure collated above are now assigned canonical B1 hierarchy in `source/b1-primary-source-reconciliation-section-1-capture-2026-12-24.md`: the s 1(1) lead-in is the contextual qualifier; “capture” is the definition parent; (a) “manner” and (b) “format” are conjunctive children; the repository/directive phrase is a shared continuation, not a third sibling. The s 6A commencement exception remains separate. The definition's operative capture consumers in ss 4, 4A, 5 and 6 are not yet linked to `IsDvaCapture`; see U-082.
