@@ -876,3 +876,16 @@ Latest code head: 3eb4f70392becf8afb8f82eb2e3e4ef55f072835.
 Verification correction: the initial age-link build exposed two projection errors: the same-child extraction theorems returned the new (identity equality ∧ IsChild) pair where the prior theorem signatures expected identity equality alone. Both now project the first conjunct explicitly. Exact-head full CI [51662262757](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51662262757) passed for code head `3eb4f70392becf8afb8f82eb2e3e4ef55f072835`, including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The earlier projection-error runs are superseded. The bounded s 4/s 5 identity-and-age implementation is accepted; U-088 remains open for E2 Children’s Act version verification and wider child-consumer review.
 
 Source record: source/section-4-5-child-identity-age-continuity-2026-12-24.md.
+
+## U-087 source lifecycle audit — 24 December 2026
+
+Completed source-boundary audit `source/section-4-6-evidence-lifecycle-source-boundary-audit-2026-12-24.md`:
+- s 4(6) supporting affidavits are optional;
+- s 4(7)(a) capture and s 4(7)(b) immediate submission are distinct, with different scope;
+- s 5(1) additional evidence may be oral or affidavit and only becomes a record-inclusion obligation when received;
+- s 6(1A)/s 6(2) hearing-stage evidence is distinct from s 5(1) initial consideration;
+- Form 6, Form 6A and Form 3 are not conflated, and no unsupported universal Form 3 mapping is asserted.
+
+No provenance code was added. Next U-087 implementation should represent lifecycle stage and evidence form without forcing affidavits, preserve oral evidence and court discretion, and bind each record entry to the same item and stage. Authentication, admissibility, judicial weight and merits findings must remain separate. Keep s 6A commencement/operability distinct.
+
+The child identity/age code tranche passed exact-head full CI [51662262757](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51662262757) at code head `3eb4f70392becf8afb8f82eb2e3e4ef55f072835`, including executable model inventory. Current code work is accepted for the bounded s 4(4)/s 5(1A) child links. U-088 remains open for E2 Children’s Act version/s 47 verification and wider consumer review.
