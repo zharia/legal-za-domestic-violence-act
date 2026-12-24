@@ -2,20 +2,21 @@
 
 **Generated from:** `source/domestic-violence-act-116-of-1998.md` on 23 December 2026.  
 **Comparison text:** SAFLII consolidation updated 3 April 2024. It is a secondary comparison transcription, not the authoritative primary instrument.  
-**Purpose:** establish snapshot paragraph/subparagraph locator candidates for the B1 disposition audit.  
-**Status:** structural extraction only; not legal reconciliation, not proof of completeness, and not a formalisation claim.
+**Purpose:** establish snapshot paragraph/subparagraph locator candidates for the B1 disposition audit, with subsequent bounded primary-source dispositions recorded below.  
+**Status:** structural extraction plus selected bounded source reconciliations; not proof of completeness or formalisation closure.
 
 ## Method and limits
 
 This ledger records each section heading as a whole-provision row and each source line beginning with a parenthesised alphanumeric label as a separate locator candidate. The source line number is relative to the current Markdown transcription. Nested labels are retained as encountered, but their parent-child hierarchy is not yet reconstructed. Text excerpts are intentionally abbreviated; the source file remains authoritative for this extraction. Provisions expressed in unnumbered prose, table cells, the Preamble's recital clauses, and any paragraphs whose label is not at line start require separate manual disposition. A line can contain a clause continuing across multiple source lines; this ledger is not a substitute for the full text.
 
-All rows are initially **Unassessed**. No model, test or theorem is inferred merely from a matching section name. The next pass must add primary Gazette/amendment locators, version intervals, legal-effect classes, Lean anchors, regressions/proofs, issues and reviewer status. The current B2 crosswalk provides provisional links from all 93 ActRule anchors to these source-line candidates, but does not resolve their legal hierarchy or semantics: see [B2 crosswalk](b2-actrule-93-row-crosswalk-2026-12-23.md). Do not close a row until those fields are supported.
+Rows in the original extraction began as **Unassessed**. Bounded primary-source reconciliations have since been applied to selected sections; all other rows remain subject to the original assessment requirements. No model, test or theorem is inferred merely from a matching section name. Each remaining row requires primary Gazette/amendment locators, version intervals, legal-effect classes, Lean anchors, regressions/proofs where applicable, issues and reviewer status. The current B2 crosswalk provides provisional links from all 93 ActRule anchors to these source-line candidates, but does not resolve their legal hierarchy or semantics: see [B2 crosswalk](b2-actrule-93-row-crosswalk-2026-12-23.md). Do not close a row until those fields are supported.
 
 ## Structural totals
 
 - Whole-provision heading rows: 35.
-- Parenthesised locator candidates: 589.
-- Total rows: 624.
+- Parenthesised locator candidates in the first extraction: 589.
+- Additional manually identified unnumbered operative source units: 2 (s 11(1)(a) exclusion proviso; s 12(1) jurisdictional conclusion).
+- Total current ledger rows: 626 (the original 624-row extraction plus two unnumbered units).
 
 | Act component | Rows (whole provision + labelled candidates) |
 |---|---:|
@@ -38,8 +39,8 @@ All rows are initially **Unassessed**. No model, test or theorem is inferred mer
 | 8. Warrant of arrest upon issuing of protection order | 22 |
 | 9. Seizure of weapons | 20 |
 | 10. Variation or setting aside of protection order | 9 |
-| 11. Attendance of proceedings and prohibition of publication of certain information | 15 |
-| 12. Jurisdiction | 7 |
+| 11. Attendance of proceedings and prohibition of publication of certain information | 16 |
+| 12. Jurisdiction | 8 |
 | 13. Service of documents | 8 |
 | 14. Legal representation | 1 |
 | 15. Orders as to costs of service and directions | 7 |
