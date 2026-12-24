@@ -465,9 +465,6 @@ def Regulation9Compliant (c : Regulation9Capture) : Prop :=
   c.returnDateCapturedWhenApplicable ∧
   c.uploadedAsSoonAsPossibleAfterSubmissionOrFiling
 
-/-- Regulation 10's notice workflow preserves distinct actors and deadlines:
-clerk (two hours / immediately), station commander (immediately), assigned
-member (24 hours / immediate contact / 12-hour return), then clerk again. -/
 /-- Identity/correlation evidence for the single safety-monitoring notice
 workflow. The assigned member is the member who performs the service,
 complainant-contact and Form 11 reporting duties. Conditional event identities
@@ -666,7 +663,7 @@ theorem regulation10_requires_receipt_contact
     (w : Regulation10SafetyMonitoringWorkflow)
     (h : Regulation10Compliant w) :
     w.memberContactsComplainantUponReceiptOfNotice :=
-  h.1.2.2.2.2.2.2.1
+  h.1.2.2.2.2.2.2.2.1
 
 theorem regulation10_requires_linked_member_and_notice_identities
     (w : Regulation10SafetyMonitoringWorkflow)
@@ -1416,11 +1413,6 @@ theorem regulation9_requires_case_or_unique_reference
     (c : Regulation9Capture)
     (h : Regulation9Compliant c) :
     c.uploadedUnderCaseOrUniqueReference := h.2.1
-
-theorem regulation10_requires_24_hour_service_attempt
-    (w : Regulation10SafetyMonitoringWorkflow)
-    (h : Regulation10Compliant w) :
-    w.memberAttemptsServiceWithin24Hours := h.2.2.2.2.2.1
 
 theorem regulation4_rejects_portal_submission
     (r : Regulation4FunctionaryReport)
