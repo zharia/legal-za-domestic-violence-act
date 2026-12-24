@@ -137,6 +137,47 @@ def Section6FinalOrderMustIssueAfterHearing
   f.hearingUnderSection6_2Completed ∧
     f.balanceOfProbabilitiesDomesticViolenceFinding
 
+/-- Section 1 "court" qualification for the three final-order decision
+routes in section 6(1), (1A) and (4). Identity tokens correlate the court
+conducting the proceeding, the court issuing the final order and the
+qualification record. -/
+structure Section6FinalOrderCourtDefinitionLink where
+  proceedingsCourtIdentity : Nat
+  finalOrderDecisionCourtIdentity : Nat
+  qualificationCourtIdentity : Nat
+  courtQualification : CourtQualification
+
+def Section6FinalOrderCourtDefinitionLinked
+    (link : Section6FinalOrderCourtDefinitionLink) : Prop :=
+  link.proceedingsCourtIdentity = link.finalOrderDecisionCourtIdentity ∧
+    link.finalOrderDecisionCourtIdentity = link.qualificationCourtIdentity ∧
+    IsDvaCourt link.courtQualification
+
+def Section6InterimNonAppearanceFinalOrderCourtLinked
+    (link : Section6FinalOrderCourtDefinitionLink)
+    (facts : Section6NoAppearanceAfterInterim) : Prop :=
+  Section6FinalOrderMustIssueAfterInterimNonAppearance facts ∧
+    Section6FinalOrderCourtDefinitionLinked link
+
+def Section6NoInterimNonAppearanceFinalOrderCourtLinked
+    (link : Section6FinalOrderCourtDefinitionLink)
+    (facts : Section6NoAppearanceWithoutInterim) : Prop :=
+  Section6FinalOrderMustIssueWithoutInterimNonAppearance facts ∧
+    Section6FinalOrderCourtDefinitionLinked link
+
+def Section6HearingFinalOrderCourtLinked
+    (link : Section6FinalOrderCourtDefinitionLink)
+    (facts : Section6FinalFinding) : Prop :=
+  Section6FinalOrderMustIssueAfterHearing facts ∧
+    Section6FinalOrderCourtDefinitionLinked link
+
+theorem section6_final_order_decision_requires_same_defined_court
+    (link : Section6FinalOrderCourtDefinitionLink)
+    (h : Section6FinalOrderCourtDefinitionLinked link) :
+    link.proceedingsCourtIdentity = link.finalOrderDecisionCourtIdentity ∧
+      link.finalOrderDecisionCourtIdentity = link.qualificationCourtIdentity ∧
+      IsDvaCourt link.courtQualification := h
+
 /-- Section 6(5)-(6): service, forwarding and repository duties after
 issuance of a final protection order. -/
 structure Section6FinalOrderAdministration where
