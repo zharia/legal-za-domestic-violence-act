@@ -496,7 +496,8 @@ example : Section5BRespondentNotificationIdentityLinked
       notifiedRespondentIdentity := 22
       furnishedInformationIdentity := 33
       notifiedInformationIdentity := 33 } := by
-  decide
+  simp [Section5BRespondentNotificationIdentityLinked,
+    Section5BRespondentNotificationCompliant]
 
 example : ¬ Section5BRespondentNotificationIdentityLinked
     { notification := {
@@ -512,7 +513,8 @@ example : ¬ Section5BRespondentNotificationIdentityLinked
       notifiedRespondentIdentity := 22
       furnishedInformationIdentity := 33
       notifiedInformationIdentity := 33 } := by
-  decide
+  simp [Section5BRespondentNotificationIdentityLinked,
+    Section5BRespondentNotificationCompliant]
 
 example : ¬ Section5BRespondentNotificationIdentityLinked
     { notification := {
@@ -541,7 +543,7 @@ example : Section5BNotificationFailure
         informationProvidedToCourtDisclosed := True
         directionReferenceNumberIncluded := True
         issuingCourtAddressIncluded := True } } := by
-  decide
+  simp [Section5BNotificationFailure, Section5BRespondentNotificationCompliant]
 
 example : ¬ Section5BNotificationFailure
     { actor := .employee
@@ -553,7 +555,7 @@ example : ¬ Section5BNotificationFailure
         informationProvidedToCourtDisclosed := True
         directionReferenceNumberIncluded := True
         issuingCourtAddressIncluded := True } } := by
-  decide
+  simp [Section5BNotificationFailure, Section5BRespondentNotificationCompliant]
 
 /-! Provider-list positive and wrong-provider regressions. -/
 def section5BValidProviderListFacts : Section5BProviderListFacts :=
@@ -570,14 +572,16 @@ example : Section5BProviderListIdentityLinked
       providerIdentity := 41
       listEntryProviderIdentity := 41
       changeNotifierProviderIdentity := 41 } := by
-  decide
+  simp [Section5BProviderListIdentityLinked, Section5BProviderListCompliant,
+    section5BValidProviderListFacts]
 
 example : ¬ Section5BProviderListIdentityLinked
     { facts := section5BValidProviderListFacts
       providerIdentity := 41
       listEntryProviderIdentity := 42
       changeNotifierProviderIdentity := 41 } := by
-  decide
+  simp [Section5BProviderListIdentityLinked, Section5BProviderListCompliant,
+    section5BValidProviderListFacts]
 
 example : Section5BNotificationFailure
     { actor := .employee
