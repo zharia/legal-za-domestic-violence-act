@@ -2183,3 +2183,8 @@ The previous s 1 definition-to-report increment passed full workflow 51678117508
 
 
 **Second CI correction record:** corrected-head workflow [51678734363](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51678734363) built the project but executable inventory found an orphaned section 2B documentation comment left at the old insertion point after relocating the declaration. Removed that orphan in commit `36b7edf12e7955b3ba4d1ea71804c22e04ddb21e`. The actual s 2B protected-person predicate is now after its s 2B report-definition dependency. Exact-head CI for this cleanup is pending; acceptance remains withheld.
+
+
+## A5 — Section 1 “court” definition → section 5C existing/reciprocal-order powers — 25 December 2026
+
+`Section5CCourtDefinitionLink` now binds each activated s 5C court function (prior-order inquiry, same-party pending-application directions, and existing-order recording/non-contradiction or urgent override) to the same application court and a `CourtQualification` satisfying `IsDvaCourt`. Regressions cover a positive qualified court, a non-Magistrates' Court, a different court for the pending-application direction, and the no-trigger boundary. Source note: `source/section-1-court-definition-section-5c-existing-orders-link-2026-12-25.md`. Code head `ebb057e9126471f9ee3b3cf6640a58ae83a175c8`; exact-head CI pending. This closes only the s 5C court-definition consumer, not all judicial-power consumers or A5.
