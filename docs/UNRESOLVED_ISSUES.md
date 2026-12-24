@@ -995,3 +995,6 @@ The model binds record identities and supplied qualification evidence; it does n
 **Status:** bounded s 8(4)(a) affidavit link implemented; exact-head CI queued. `Section17Section8AffidavitFalseStatementLink` joins the offence to the same breach affidavit presented with the warrant and to the complainant who made it. Material falsity and wilfulness remain cumulative. Source: `source/section-17-1-d-section-8-affidavit-identity-link-2026-12-25.md`.
 
 **Remaining:** exact-head CI; document/application identity for the alternative declaration relating to any application under the Act; full temporal source-unit reconciliation; criminal fault/proof standards, admissibility and reliability; independent legal review. The model does not infer falsity from affidavit presentation.
+
+
+**U-093 declaration companion:** `Section17ApplicationDeclarationFalseStatementLink` now joins the declaration to the same DVA application and declarant and requires conduct on or after 3 April 2024. Negative regressions cover declaration/application/declarant mismatch, non-DVA application and pre-commencement conduct. Combined code head `7a04203c82cfdd08350a0ca40e49d426addf2f39`; exact-head CI pending. This remains a typed evidence interface, not authentication or proof of falsity.
