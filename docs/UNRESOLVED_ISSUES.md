@@ -663,7 +663,7 @@ Disposition: resolved narrowly. Exact-head CI passed in [run 51386327020](https:
 **Disposition — RESOLVED (bounded communication-to-harassment tranche), 24 December 2026.** Exact-head CI [51647544684](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51647544684) passed at code head `f0024a42b079b4cb1e3005c1ac5131c08371632c`, including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The typed event/content classes and identity join are now accepted for the identified paragraph (c), (d), (h) and (i) routes. This closes U-084 only; it does not close all harassment semantics or the wider A5 52-term consumer audit.
 
 
-## U-085 — Domestic-relationship qualification inside the complainant definition (implementation pending final CI)
+## U-085 — Domestic-relationship qualification inside the complainant definition — RESOLVED (bounded section 4 consumer)
 
 **Severity:** Medium  
 **Category:** B2 semantic formalisation / A5 definition dependency  
@@ -691,3 +691,6 @@ Disposition: resolved narrowly. Exact-head CI passed in [run 51386327020](https:
 **Required closure:** Introduce an identity-bound outsider qualification contract that accounts for all six domestic-relationship routes for the same actor/complainant pair, while preserving the existing OR alternatives for respondent involvement and actor conduct. Add positive outsider, negative qualifying relationship on each route, wrong-identity, and route-completeness regressions. Do not infer outsider status merely from absence of a supplied positive relationship record.
 
 **Source record:** source/section-1-complainant-respondent-third-party-definitions.md. This is a model-evidence issue, not a dispute about the statutory wording.
+
+
+**Disposition — RESOLVED (bounded section 4 complainant consumer), 24 December 2026.** Exact-head full CI [51650965786](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51650965786) passed at code head `83f370734b3e3d0d7d2e1ed8812ed1bc47c79cf2`, including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The section 4(1) complainant consumer now requires a same-party, route-matched, evidence-backed domestic relationship; all six statutory route branches have positive evidence regressions, and the close-relationship route has negative court-assessment and shared-residence boundary regressions. U-085 is closed for this bounded consumer. This does not close the full s 1 consumer audit, independent legal review or the distinct third-party actor outsider-evidence issue U-086.
