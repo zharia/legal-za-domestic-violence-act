@@ -179,3 +179,8 @@ A separate `Regulation10Form11RepositoryCapture` now models the Form 11 report a
 Regression coverage includes rejection of a Form 11 record with a substituted case reference, a substituted notice identity and a missing ICMS capture. The positive service and non-service repository joins both include Form 11 capture. Exact-head full CI [51564262344](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51564262344) passed against code head `df7b8c2d1a1aeb11132e5fd0dad391f9e3373c52`, including the Lean build, proof-hole check and executable model inventory.
 
 This is a typed model of the required record linkage, not proof that the deployed ICMS stores or enforces those identities correctly. The next tranche is the Regulation 11–32 service join, beginning with interim-order service and the common service authority/return/electronic-proof rules.
+
+
+## Regulation 11–32 integration — 24 December 2026
+
+Regulation 11 interim-order service is now joined to Regulation 32 authority, return and electronic-proof predicates, with intended-respondent and service-event identity continuity. Exact-head full CI [51565390070](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51565390070) passed against `742dd553ff488190c1295684b52b372bf7dbff90`. Regulations 12–31 remain to be integrated in source order.

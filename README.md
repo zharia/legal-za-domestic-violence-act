@@ -650,6 +650,12 @@ The Reg 9–10 repository join now covers the safety-monitoring application, iss
 
 **Next:** integrate Regulations 11–31 with Regulation 32 service authority, return and electronic-proof predicates, beginning with interim-order service.
 
+## Latest verified Regulation 11–32 service integration — 24 December 2026
+
+- [Regulation 11 interim-order service joined to Regulation 32](source/regulation-11-regulation-32-interim-order-service-join-2026-12-24.md) — binds the intended respondent across the order, application, affidavit and service return; joins in-person/electronic service mode, authority and proof. Exact-head full CI [51565390070](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51565390070) passed against `742dd553ff488190c1295684b52b372bf7dbff90`.
+
+**Remaining regulations:** Regulations 12–31 still require their provision-specific joins to Regulation 32 and complete source-to-model reconciliation.
+
 ## Active execution handoff
 
 The authoritative continuation instructions, exact current commit/CI state, completed increments, unresolved source issues, operating constraints and immediate next tasks are maintained in [`docs/ACTIVE_EXECUTION_HANDOFF.md`](docs/ACTIVE_EXECUTION_HANDOFF.md). **Read that file first before continuing work.** The Act is not complete.

@@ -1746,3 +1746,15 @@ Next: integrate Regulations 11–31 with Regulation 32 service authority, servic
 
 
 **Next executable task:** create a Regulation 11–32 service join. Bind the intended respondent identity across the interim order, application, supporting affidavit and return; require service mode and actor to satisfy Regulation 32 authority; bind the return and electronic proof to the same service event; retain the 24-hour in-person rule and Reg 32's conditional 24-hour return requirement.
+
+
+## Regulation 11–32 interim-order service integration — 24 December 2026
+
+Regulation 11 is now joined to the shared Regulation 32 service framework. The model combines the Form 12 interim-order service, Reg 32 service authority, return, electronic proof, non-service/alternative-service and amended-document predicates. It enforces agreement between Reg 11 and Reg 32 service modes; binds the intended respondent across the interim order, application, supporting affidavit and return; and binds those records to one service-event identity. The actual recipient may differ only where the return records that the person served was not the intended recipient, with the Reg 32 relationship-recording condition retained.
+
+Positive in-person and electronic service joins and negative respondent-identity, mode-mismatch and actual-recipient regressions pass exact-head full CI [51565390070](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51565390070) against `742dd553ff488190c1295684b52b372bf7dbff90`, including executable model inventory.
+
+This is one provision-level integration only. Regulations 12–31 still need their service, actor, recipient, deadline and return semantics joined to Regulation 32; the full Regulations 1–37 source-to-predicate audit remains open.
+
+
+**Next executable task:** add the Regulation 12 show-cause notice and Regulation 13 complainant-service joins to Regulation 32, then continue Regulations 14–31 in source order. Keep each provision's distinct service recipient, actor, timing and return obligations explicit.

@@ -5307,3 +5307,12 @@ The `Regulation10Form11RepositoryCapture` model now binds Form 11's case/unique 
 Positive service and non-service joins now include Form 11 capture. Negative regressions reject a substituted Form 11 case reference, substituted notice identity and missing ICMS capture. Exact-head full CI [51564262344](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51564262344) passed against `df7b8c2d1a1aeb11132e5fd0dad391f9e3373c52`, including executable model inventory. This remains a model-level linkage, not proof of deployed ICMS enforcement.
 
 Next: integrate Regulations 11–31 with Regulation 32 service authority, service returns and electronic-proof semantics, beginning with Regulation 11 interim-order service.
+
+
+## Regulation 11–32 interim-order service integration — 24 December 2026
+
+Regulation 11 is now joined to the shared Regulation 32 service framework. The model combines the Form 12 interim-order service, Reg 32 service authority, return, electronic proof, non-service/alternative-service and amended-document predicates. It enforces agreement between Reg 11 and Reg 32 service modes; binds the intended respondent across the interim order, application, supporting affidavit and return; and binds those records to one service-event identity. The actual recipient may differ only where the return records that the person served was not the intended recipient, with the Reg 32 relationship-recording condition retained.
+
+Positive in-person and electronic service joins and negative respondent-identity, mode-mismatch and actual-recipient regressions pass exact-head full CI [51565390070](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51565390070) against `742dd553ff488190c1295684b52b372bf7dbff90`, including executable model inventory.
+
+This is one provision-level integration only. Regulations 12–31 still need their service, actor, recipient, deadline and return semantics joined to Regulation 32; the full Regulations 1–37 source-to-predicate audit remains open.
