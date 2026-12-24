@@ -102,3 +102,14 @@ without importing the domestic-relationship residence condition.
 
 This is a B2/A5 consumer refinement; it does not alter the exact B1 hierarchy
 or settle U-083. Exact-head CI remains pending.
+
+
+**Model refinement:** the former `courtConsidersCloseRelationship : Prop` field
+has now been removed from `DomesticRelationshipEvidence`. The close route
+uses the typed `closeRelationshipAssessment : Option
+CloseRelationshipJudicialAssessment` as its sole judicial-evaluation input.
+A present `Valid` assessment and shared/formerly-shared residence are both
+required. Verification now rejects absence of that typed assessment despite
+otherwise valid residence evidence. This removes the possibility of
+contradictory Boolean and typed-assessment inputs. Exact-head CI for this
+refinement is pending.
