@@ -10308,6 +10308,52 @@ example : Section5BRemovalChallengeProviderIdentityLinked
     section5BRemovalChallengeBaseFacts,
     GoodCauseAssessment.CourtDetermined]
 
+/-- The challenge applicant remains the provider whose service hosted or
+disclosed the communication and to whom the removal order was directed. -/
+example : Section5BRemovalChallengeContinuityLinked
+    { removalOrderLink := {
+        facts := {
+          protectionOrderIssued := True
+          providerHostsOrDisclosesCommunication := True
+          removalOrDisablingOrderIssuedAtSameTime := True
+          providerServedWithOrder := True }
+        hostingOrDisclosureProviderIdentity := 800
+        removalOrderRecipientIdentity := 800 }
+      challengeLink := {
+        facts := section5BRemovalChallengeBaseFacts
+        removalOrderRecipientIdentity := 800
+        providerServedWithOrderIdentity := 800
+        challengeApplicantProviderIdentity := 800
+        outcomeNotifiedProviderIdentity := 800 } } := by
+  simp [Section5BRemovalChallengeContinuityLinked,
+    Section5BRemovalOrderProviderIdentityLinked, Section5BRemovalOrderDuty,
+    Section5BRemovalChallengeProviderIdentityLinked,
+    Section5BRemovalChallengeInTime, Section5BRemovalChallengeCompliant,
+    section5BRemovalChallengeBaseFacts, GoodCauseAssessment.CourtDetermined]
+
+/-- A challenge against an order addressed to another provider cannot be
+joined to the hosting/disclosing provider's removal-order identity. -/
+example : ¬ Section5BRemovalChallengeContinuityLinked
+    { removalOrderLink := {
+        facts := {
+          protectionOrderIssued := True
+          providerHostsOrDisclosesCommunication := True
+          removalOrDisablingOrderIssuedAtSameTime := True
+          providerServedWithOrder := True }
+        hostingOrDisclosureProviderIdentity := 800
+        removalOrderRecipientIdentity := 800 }
+      challengeLink := {
+        facts := section5BRemovalChallengeBaseFacts
+        removalOrderRecipientIdentity := 801
+        providerServedWithOrderIdentity := 801
+        challengeApplicantProviderIdentity := 801
+        outcomeNotifiedProviderIdentity := 801 } } := by
+  simp [Section5BRemovalChallengeContinuityLinked,
+    Section5BRemovalOrderProviderIdentityLinked, Section5BRemovalOrderDuty,
+    Section5BRemovalChallengeProviderIdentityLinked,
+    Section5BRemovalChallengeInTime, Section5BRemovalChallengeCompliant,
+    section5BRemovalChallengeBaseFacts, GoodCauseAssessment.CourtDetermined]
+
 end DomesticViolenceAct
 
 
