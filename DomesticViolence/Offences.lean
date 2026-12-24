@@ -91,6 +91,56 @@ theorem section17_section7_offence_requires_same_respondent
     link.breachRespondentIdentity = link.orderFacts.respondentIdentity :=
   h.2.2.2.2.2.2.2.1
 
+/-- Section 17(1)(b): bind the identity-revealing publication offence
+to the same publication event and the same party whose identity may be
+revealed under the section 11(2)(a) prohibition. -/
+structure Section17IdentityPublicationLink where
+  facts : Section17Subsection1Facts
+  publicationFacts : Section11VersionedPublicationFacts
+  offencePublicationIdentity : Nat
+  section11PublicationIdentity : Nat
+  offencePartyIdentity : Person
+  publicationPartyIdentity : Person
+
+def Section17IdentityPublicationLinkedOffenceCommitted
+    (link : Section17IdentityPublicationLink) : Prop :=
+  Section17Subsection1OffenceCommitted link.facts ∧
+    link.facts.offence = .identityRevealingPublicationUnderSection11_2_a ∧
+    Section11VersionedPublicationProhibited link.publicationFacts ∧
+    link.publicationFacts.publicationMayIdentifyParty ∧
+    link.publicationFacts.publicationOccurs ∧
+    link.offencePublicationIdentity = link.section11PublicationIdentity ∧
+    link.offencePartyIdentity = link.publicationPartyIdentity
+
+/-- Section 17(1)(c): bind non-compliance to the same issued section 11(2)(b)
+court direction. The court must be qualified and the direction must satisfy
+the interests-of-justice requirement. The original statutory version only
+permits directions concerning information further to the identity prohibition;
+the substituted version removes that limitation from 14 April 2023. -/
+structure Section17CourtDirectionBreachLink where
+  facts : Section17Subsection1Facts
+  direction : Section11VersionedCourtRestrictionLink
+  directionDate : Section11EffectiveDate
+  directionIdentity : Nat
+  breachDirectionIdentity : Nat
+  directionCourtIdentity : Nat
+  qualificationCourtIdentity : Nat
+  directionIssued : Prop
+
+def Section17CourtDirectionBreachLinkedOffenceCommitted
+    (link : Section17CourtDirectionBreachLink) : Prop :=
+  Section17Subsection1OffenceCommitted link.facts ∧
+    link.facts.offence = .failureToComplyWithSection11_2_bDirection ∧
+    link.facts.courtDirectionUnderSection11_2_bIssued ∧
+    link.facts.failsToComplyWithCourtPublicationDirection ∧
+    Section11VersionedCourtRestrictionLinkedPermitted link.direction ∧
+    link.direction.facts.courtDirectionProhibitsInformation ∧
+    link.directionIssued ∧
+    link.directionIdentity = link.breachDirectionIdentity ∧
+    link.directionCourtIdentity = link.qualificationCourtIdentity ∧
+    (¬ Section11DateBefore link.directionDate ⟨2023,4,14⟩ ∨
+      link.direction.facts.informationIsFurtherToIdentityProhibition)
+
 /-- The false-statement document route and fault/materiality elements,
 separated as a reusable proof surface for the amended s 17(1)(d). -/
 structure Section17FalseStatementFacts where
