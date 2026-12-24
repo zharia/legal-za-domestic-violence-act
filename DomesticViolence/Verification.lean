@@ -24019,4 +24019,34 @@ example : ¬ Section4ChildApplicationSubjectLinked
     Section4ChildApplicationCapacityAvailable,
     section4ChildOnBehalfSubjectLink, IsChild]
 
+
+/- The age and identity conditions are conditional on an investigation order;
+they do not convert either discretionary s 5(1A) route into a compulsory one. -/
+example : Section5FamilyAdvocateChildIdentityLinked
+    { facts := {
+        circumstancesPermit := False
+        childAffectedByProceedings := False
+        courtOrdersWelfareInvestigation := False
+        MediationInCertainDivorceMattersActAppliedWithContextualChanges := False }
+      affectedChildIdentity := 1
+      investigationSubjectChildIdentity := 99
+      childAgeInYears := 18 } := by
+  simp [Section5FamilyAdvocateChildIdentityLinked,
+    Section5FamilyAdvocateInvestigationPermitted]
+
+example : Section5DesignatedSocialWorkerChildIdentityLinked
+    { facts := {
+        circumstancesPermit := False
+        childInvolvedOrAffectedByProceedings := False
+        childAppearsInNeedOfCareAndProtection := False
+        courtOrdersSocialWorkerInvestigation := False
+        designatedUnderChildrensActSection47 := False
+        socialWorkerIdentity := 700
+        ChildrensActAppliedWithContextualChanges := False }
+      proceedingsChildIdentity := 1
+      careProtectionAssessmentChildIdentity := 99
+      childAgeInYears := 18 } := by
+  simp [Section5DesignatedSocialWorkerChildIdentityLinked,
+    Section5DesignatedSocialWorkerInvestigationPermitted]
+
 end DomesticViolenceAct
