@@ -808,3 +808,6 @@ Source note: `source/section-1-third-party-actor-outsider-evidence-2026-12-24.md
 - U-082 remains open: finish document-identity links for s 4A(9), s 5(7)-(8), and s 6(6)(b); tighten correspondence between existing event flags and the document evidence; preserve s 6A commencement/directive uncertainty.
 
 Continue on `main`; no branches or PRs. Next section 1 definition after “care giver” is “child” (bounded audit already documented); then “close relationship”.
+
+
+**U-082 implementation update:** first section 4(7)(a) capture evidence tranche is now in code. It introduces per-document capture identity, section and actor correlation, count-checked document inventories, and a qualified-clerk wrapper. Exact-head CI [51653635482](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51653635482) is pending for code head `77c1b7304438d0e7ee2ab185f49fb3a49d4d89bf`. The new wrapper is not yet substituted into the existing `Section4ClerkDefinitionLink` path; sections 4A, 5 and 6 remain outstanding. Do not close U-082. Next: obtain exact-head CI, integrate the s 4 wrapper into the canonical clerk link without breaking existing consumer contracts, then implement s 4A and s 5/6 document-instance links.
