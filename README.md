@@ -12,6 +12,10 @@ The next task must be selected from the [controlling checklist](docs/OUTSTANDING
 
 
 
+## Latest model increment — section 6A commencement evidence gate (24 December 2026)
+
+The section 6A evidence-derived commencement status now requires all five evidence locators to be non-empty before returning `commenced`. Regressions reject records missing the Gazette source or express commencement date. This is structural completeness validation, not document authentication or date validation. Corrected exact-head CI [51611943866](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51611943866) had passed the Lean build; model-inventory execution was still in progress when this note was prepared. See [the formalisation note](source/section-6a-proclamation-evidence-completeness-formalisation-2026-12-24.md). A1 remains the earliest incomplete controlling gate; this A3 increment is dependency-independent commencement hardening and does not change the execution order.
+
 ## Latest execution — A1 / U-053 official-source refresh (24 December 2026)
 
 The bounded official-copy/corrigendum check for Act 14 of 2021 s 2 was repeated against the Justice and OCJ Gazette-hosted copies and the South African Government Act entry/index. No separate official correction notice surfaced. The enacted Gazette wording remains controlling: “stalking” remains within harassment despite deletion as a standalone definition; “education psychological services”, singular “electronic communication”, “irrespective of whether” and “a directive” are preserved. The working transcription and corresponding Lean anchors were checked and remain aligned. Source note: [Act 14 s 2 official-copy/corrigendum check](source/act14-section-1-official-copy-corrigendum-check.md).
