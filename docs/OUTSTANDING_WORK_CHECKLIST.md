@@ -2270,3 +2270,8 @@ Added `Section17Section7OrderBreachLink` / `Section17Section7OrderBreachLinkedOf
 ## Section 17(1)(b)–(c) — section 11 publication/direction integration — 25 December 2026
 
 Added `Section17IdentityPublicationLink` for same-publication/same-party continuity under s 11(2)(a), and `Section17CourtDirectionBreachLink` for same issued s 11(2)(b) direction and qualified court. The original and substituted direction scope is preserved across 14 April 2023. Regressions cover publication/party mismatch, direction/court mismatch and pre-commencement “further information” boundary. Source: `source/section-17-1-b-c-section-11-publication-direction-links-2026-12-25.md`. Code head `dae4359c62dbbdf4de920ed420eaade3045c6ebb`; exact-head full CI [51687464001](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51687464001) passed, including executable model inventory. Criminal proof/fault and independent review remain open.
+
+
+## Section 17(1)(d) — section 8(4)(a) affidavit continuity — 25 December 2026
+
+Added `Section17Section8AffidavitFalseStatementLink`: the s 17(1)(d) affidavit alternative now joins to the same affidavit presented with the warrant under s 8(4) and to the complainant who made it. Material falsity and wilfulness remain cumulative; declaration and historical-version routes remain distinct. Positive, wrong-affidavit, wrong-maker and non-presentation regressions added. Source: `source/section-17-1-d-section-8-affidavit-identity-link-2026-12-25.md`. Code head `314e56d903f939761ea23a91aead63d1b1746935`; exact-head CI queued. Declaration document/application identity remains open.
