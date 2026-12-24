@@ -1968,3 +1968,12 @@ Source note: `source/b1-primary-source-reconciliation-section-9-2026-12-24.md`. 
 ### CI correction — section 9 forfeiture regressions
 
 The first full run failed only in `Verification.lean` because `norm_num` was unavailable; all formalisation modules, including `Sanctions.lean`, built. The regression proofs now use `by decide` in commit `44408b61124fb12c096f70713ec6240f3c077f91`. Exact-head run [51620587027](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51620587027) is pending. Do not mark this item CI-accepted until the run passes. Next semantic item: same-item retention and court-ordered return conditions under s 9(3).
+
+
+### Section 9(3)(a)-(b) — retention and return decision model (24 December 2026)
+
+**Status: IMPLEMENTED; exact-head CI pending.** Added Section9ReturnDecisionFacts in DomesticViolence/ProtectionOrders.lean. The model binds disposition to the seized item; distinguishes return to the respondent from return to the owner where the respondent is not the owner; requires the court-determined retention period to elapse before custody release; requires a court order for actual return; and enforces any court-imposed conditions. The retention period remains court-determined and abstract—no fixed duration or unit is invented.
+
+Regression coverage: valid respondent return, valid owner return, premature release, return without court order, wrong recipient, unsatisfied imposed condition, and different weapon identity. Source/semantic detail: source/b1-primary-source-reconciliation-section-9-2026-12-24.md.
+
+Outstanding: exact-head CI acceptance; full identity/event continuity from s 9(1) seizure through marking/custody and each disposition; complete FCA s 102 interface; AR-059–061 full audit; A1; independent legal review. This increment does not close section 9.
