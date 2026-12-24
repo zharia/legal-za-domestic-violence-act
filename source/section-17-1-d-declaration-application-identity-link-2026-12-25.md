@@ -23,3 +23,8 @@ Positive post-commencement declaration/application/declarant case. Negative case
 ## Verification
 
 Code head: `19eb7bb8a33a1ce57a6f5c084d6a3408ed080c17`. Exact-head CI pending. This closes the bounded declaration/application identity interface only; criminal proof, source-unit reconciliation and independent legal review remain open.
+
+
+## Exact-head verification — accepted bounded increment
+
+Combined code head `19eb7bb8a33a1ce57a6f5c084d6a3408ed080c17` passed exact-head full CI [51688352232](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51688352232), including executable model inventory. This accepts only the typed declaration/application/declarant identity interface and commencement gate.
