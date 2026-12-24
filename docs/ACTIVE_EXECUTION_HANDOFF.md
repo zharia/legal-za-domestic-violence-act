@@ -1137,3 +1137,8 @@ Code head `1c9f61f235b2405c5514d305edefffa885b99163`. Exact-head CI pending. Pre
 The latest combined code head is `fdb3d62d27d9795148f1541ac836620563b8da0c`. Exact-head full CI [51683788876](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51683788876) passed, including the executable model inventory. This head includes the s 3A evidence-support and Instruction-divergence regressions; s 5C–9 court-definition consumer links; and the s 6(2A)(b) discretionary-discharge polarity correction. See the dated source notes under `source/section-1-court-definition-section-*` and `source/section-6-2a-discretionary-discharge-correction-2026-12-25.md`.
 
 **Next controlling work:** continue A5 in enacted order after the s 9 court-use increment, while respecting the still-open A1/A2 source gate and not expanding into adjacent statutes/instruments. The current tranche is not full-Act completion; A1/B1/B2, A3, external-version assurance and independent legal review remain open.
+
+
+## 25 December 2026 — latest exact-head CI
+
+The latest code head is `29790f84a120e7b3559e5b6e865f0d195e92a121`. Full exact-head CI [51684514577](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51684514577) passed, including the executable model inventory. This includes the prior verified s 3A and s 5C–10 increments plus the s 11(1)(a) attendance court-definition link. The latest batch does not close all of s 11 or A5.
