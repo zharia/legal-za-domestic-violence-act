@@ -19678,7 +19678,7 @@ example (link : Section4RepresentativeMedicalPractitionerDefinitionLink)
     (h : Section4RepresentativeMedicalPractitionerDefinitionLinkedCompliant link)
     (hFunctionary : link.functionaryLink.facts.applicantIsFunctionary)
     (hRoute :
-      link.functionaryLink.reporterQualification.registeredMedicalPractitioner) :
+      link.functionaryLink.qualification.registeredMedicalPractitioner) :
     IsDvaMedicalPractitioner link.medicalPractitioner :=
   section4_medical_practitioner_functionary_requires_hpa_registration
     link h hFunctionary hRoute
@@ -19721,7 +19721,7 @@ registration; the separate material-interest alternative is unchanged. -/
 example (link : Section4RepresentativeSocialWorkerDefinitionLink)
     (h : Section4RepresentativeSocialWorkerDefinitionLinkedCompliant link)
     (hFunctionary : link.functionaryLink.facts.applicantIsFunctionary)
-    (hRoute : link.functionaryLink.reporterQualification.qualifiesAsSocialWorker) :
+    (hRoute : link.functionaryLink.qualification.qualifiesAsSocialWorker) :
     IsDvaSocialWorker link.socialWorker :=
   section4_social_worker_functionary_requires_registration
     link h hFunctionary hRoute
@@ -19764,7 +19764,7 @@ definition; the material-interest alternative remains independent. -/
 example (link : Section4RepresentativeEducatorDefinitionLink)
     (h : Section4RepresentativeEducatorDefinitionLinkedCompliant link)
     (hFunctionary : link.functionaryLink.facts.applicantIsFunctionary)
-    (hRoute : link.functionaryLink.reporterQualification.educator) :
+    (hRoute : link.functionaryLink.qualification.educator) :
     IsDvaEducator link.educator :=
   section4_educator_functionary_requires_statutory_qualification
     link h hFunctionary hRoute
@@ -19813,7 +19813,7 @@ qualification; the material-interest alternative remains independent. -/
 example (link : Section4RepresentativeCareGiverDefinitionLink)
     (h : Section4RepresentativeCareGiverDefinitionLinkedCompliant link)
     (hFunctionary : link.functionaryLink.facts.applicantIsFunctionary)
-    (hRoute : link.functionaryLink.reporterQualification.careGiver) :
+    (hRoute : link.functionaryLink.qualification.careGiver) :
     IsDvaCareGiver link.careGiver :=
   section4_care_giver_functionary_requires_statutory_qualification
     link h hFunctionary hRoute
