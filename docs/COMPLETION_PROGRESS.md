@@ -5982,3 +5982,6 @@ The accepted combined head includes:
 
 
 **Section 17(1)(a) second CI correction:** run [51686833651](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51686833651) passed the full Lean build but executable inventory found two projection paths stale after adding the section 7 validity gate. Corrected at `6fadd14ec813caf75f339ac2ab5f18106a432f14`; exact-head run [51686986680](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51686986680) is in progress.
+
+
+**Section 17(1)(a) accepted:** exact-head full CI [51687213879](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51687213879) passed for code head `046e69a6b1ffe06f2b80e4a6b2f92bbb541e97ac`, including executable model inventory. The bounded s 17(1)(a) order-term/identity integration is accepted; full criminal proof and s 7 semantic work remain open.
