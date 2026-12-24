@@ -1,3 +1,12 @@
+## Latest implementation tranche — sections 4–6 evidence continuity (25 December 2026)
+
+Implemented directly on `main`, no branch or pull request:
+1. `FinalOrders.lean`: bound a selected s 5(1) additional-evidence item to the same item when considered as prior evidence at the s 6 hearing; joined both s 6(1A) no-interim and s 6(2) opposed routes; preserved the discretionary further-evidence route as distinct.
+2. `Application.lean`: required the complete captured supporting-affidavit identity set to match the set submitted under the ordinary s 4(1)(b)(i) route; preserved the urgent direct-route boundary.
+3. `Verification.lean`: added positive route cases, wrong-item and omission/substitution negatives, and inactive-trigger cases.
+
+Source note: `source/section-4-to-6-evidence-continuity-2026-12-25.md`. Exact-head CI for `24900931046ddc8f01f6598b1bcc483faad31411` is running as [51675242674](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51675242674); do not accept this tranche until every workflow stage, including executable inventory, passes. U-082 and U-087 remain open.
+
 # Active execution handoff — complete formalisation of the Domestic Violence Act
 
 ## Latest continuation tranche — child consumers and allegation/evidence provenance (24 December 2026)
