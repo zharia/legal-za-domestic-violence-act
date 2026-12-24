@@ -4778,6 +4778,79 @@ example : ¬ Section17Section8AffidavitFalseStatementLinkedOffenceCommitted
     Section17FalseStatementOffenceCommitted,
     section17Section8AffidavitFalseStatementLink]
 
+/-! ## Section 17(1)(d) — declaration/application/declarant continuity -/
+
+def section17ApplicationDeclarationLink :
+    Section17ApplicationDeclarationFalseStatementLink :=
+  { facts := {
+      conductDate := ⟨2024,4,3⟩
+      affidavitUnderSection8_4_a := False
+      declarationRelatingToAnyActApplication := True
+      falseInMaterialRespect := True
+      madeWilfully := True }
+    evidence := {
+      declarationIdentity := 1721
+      applicationIdentity := 1722
+      declarantIdentity := 1723
+      applicationUnderAct := True
+      declarationRelatesToApplication := True }
+    offenceDeclarationIdentity := 1721
+    offenceApplicationIdentity := 1722
+    offenceDeclarantIdentity := 1723 }
+
+example : Section17ApplicationDeclarationLinkedOffenceCommitted
+    section17ApplicationDeclarationLink := by
+  simp [Section17ApplicationDeclarationLinkedOffenceCommitted,
+    Section17FalseStatementVersionedOffenceCommitted,
+    LegalDateOnOrAfter, LegalDateBefore,
+    section17ApplicationDeclarationLink]
+
+example : ¬ Section17ApplicationDeclarationLinkedOffenceCommitted
+    { section17ApplicationDeclarationLink with
+      offenceDeclarationIdentity := 1791 } := by
+  simp [Section17ApplicationDeclarationLinkedOffenceCommitted,
+    Section17FalseStatementVersionedOffenceCommitted,
+    LegalDateOnOrAfter, LegalDateBefore,
+    section17ApplicationDeclarationLink]
+
+example : ¬ Section17ApplicationDeclarationLinkedOffenceCommitted
+    { section17ApplicationDeclarationLink with
+      offenceApplicationIdentity := 1792 } := by
+  simp [Section17ApplicationDeclarationLinkedOffenceCommitted,
+    Section17FalseStatementVersionedOffenceCommitted,
+    LegalDateOnOrAfter, LegalDateBefore,
+    section17ApplicationDeclarationLink]
+
+example : ¬ Section17ApplicationDeclarationLinkedOffenceCommitted
+    { section17ApplicationDeclarationLink with
+      offenceDeclarantIdentity := 1793 } := by
+  simp [Section17ApplicationDeclarationLinkedOffenceCommitted,
+    Section17FalseStatementVersionedOffenceCommitted,
+    LegalDateOnOrAfter, LegalDateBefore,
+    section17ApplicationDeclarationLink]
+
+example : ¬ Section17ApplicationDeclarationLinkedOffenceCommitted
+    { section17ApplicationDeclarationLink with
+      evidence := {
+        section17ApplicationDeclarationLink.evidence with
+        applicationUnderAct := False } } := by
+  simp [Section17ApplicationDeclarationLinkedOffenceCommitted,
+    Section17FalseStatementVersionedOffenceCommitted,
+    LegalDateOnOrAfter, LegalDateBefore,
+    section17ApplicationDeclarationLink]
+
+/-- The declaration route is not backdated before Act 15 of 2023's
+3 April 2024 commencement. -/
+example : ¬ Section17ApplicationDeclarationLinkedOffenceCommitted
+    { section17ApplicationDeclarationLink with
+      facts := {
+        section17ApplicationDeclarationLink.facts with
+        conductDate := ⟨2024,4,2⟩ } } := by
+  simp [Section17ApplicationDeclarationLinkedOffenceCommitted,
+    Section17FalseStatementVersionedOffenceCommitted,
+    LegalDateOnOrAfter, LegalDateBefore,
+    section17ApplicationDeclarationLink]
+
 /-! ## Section 17(1)(b)-(c): incorporated publication offence elements -/
 
 /-- Section 17(1)(b): publication must both occur and be capable of
