@@ -1,0 +1,71 @@
+# B1 primary-source reconciliation — sections 4 and 4A
+
+**Review date:** 24 December 2026  
+**Gate:** A1 source authority / B1 nested source-unit hierarchy  
+**Coverage:** DVA ss 4 and 4A  
+**Status:** focused source-unit tranche reconciled; repository implementation dependency remains explicit.
+
+## 1. Controlling instrument and commencement
+
+Act 14 of 2021, section 7 substitutes section 4 of the principal Act; section 8 inserts section 4A after section 4. Both provisions fall within the general commencement proclamation of 14 April 2023. The enacted amendment is in GG 45824, printed pp. 22–28.
+
+Primary source: [Act 14 of 2021, official Gazette PDF](https://www.justice.gov.za/legislation/acts/2021-014.pdf), especially s 7 at printed pp. 22–24 and s 8 at pp. 24–28.
+
+## 2. Section 4 hierarchy and legal-effect disposition
+
+The B1 register records the parent-child structure for all 21 labelled units in s 4.
+
+- **s 4(1):** paragraphs (a) and (b) are siblings. Paragraph (b) contains subparagraphs (i) and (ii); subparagraph (i) contains (aa) and (bb). The two (aa)/(bb) units are the clerk and electronic filing routes; the urgent out-of-hours/day route is the sibling subparagraph (ii), not a child of (i).
+- **s 4(2):** paragraphs (a) and (b) separately require information about available relief and the right to lodge a criminal complaint, where applicable. The trigger is an unrepresented complainant or a person referred to in subsection (3).
+- **s 4(3):** paragraph (a) identifies who may bring an application on behalf of the complainant: a functionary or another person with a material interest in the complainant's wellbeing. Paragraph (b) establishes written consent as the default and lists two court-assessed exceptions in (i) and (ii). The child exception requires the court to consider the application to be in that child's best interests; the other exception turns on the court's opinion that the person cannot provide the required consent.
+- **s 4(4):** separate subsection; any child, or a person on behalf of a child, may apply without consent or assistance of a parent, guardian or any other person. It is not nested under s 4(3)(b).
+- **s 4(5):** out-of-hours consideration is discretionary and requires the court's reasonable belief that the complainant is suffering or may suffer harm if the application is not dealt with immediately.
+- **s 4(6):** supporting affidavits may accompany the application; this is permissive.
+- **s 4(7):** paragraphs (a) and (b) are siblings. Paragraph (a) requires the clerk to capture applications, supporting affidavits and prescribed information in the repository. Paragraph (b) requires immediate submission to the court of the application lodged under s 4(1)(b)(i) and supporting affidavits.
+
+The repository capture duties in s 4(7)(a) are part of the commenced section 4 text. Their technical implementation must nevertheless be read alongside the separate commencement and operational status of s 6A; this source note does not treat an uncommenced repository-establishment provision as if it had commenced.
+
+## 3. Section 4A hierarchy and legal-effect disposition
+
+The B1 register records the parent-child structure for all 28 labelled units in s 4A.
+
+- **s 4A(1):** paragraphs (a) and (b) are alternative temporal routes for a complainant sharing a joint residence with the respondent to apply for a safety-monitoring notice.
+- **s 4A(2):** paragraphs (a) and (b) are alternative filing routes: clerk of the court or electronic lodgement.
+- **s 4A(3)–(5):** separate subsections for supporting affidavits, clerk submission and prompt judicial consideration/evidence.
+- **s 4A(6):** paragraphs (a) and (b) are cumulative grounds: reasonable grounds for believing the parties share a joint residence, and reasonable grounds to suspect that the respondent poses a threat to personal safety. The court may issue a notice when satisfied of both.
+- **s 4A(7):** court discretion to direct the station commander to arrange any or all of the listed actions. Paragraphs (a), (b) and (c) are siblings. Paragraph (c) contains (i) entry and private communication, and (ii) reasonably required force to overcome resistance.
+- **s 4A(8):** notice service on the station commander and respondent; the Annexure referred to in subsection (7)(a) is not disclosed to the respondent.
+- **s 4A(9):** paragraph (a) contains three separate clerk duties: outcome notification, notification following service/return, and forwarding a certified copy. Paragraph (b) separately requires repository capture of the application, notice, service returns and station commander information.
+- **s 4A(10)–(12):** separate subsections for execution in the prescribed manner, expiry reporting by the station commander or delegate, and national instructions by the National Commissioner in consultation with the Director-General.
+
+The repository capture duty in s 4A(9)(b) is preserved as enacted text. Its implementation dependency on s 6A is not collapsed into an assumption that the repository has been legally commenced or made operational.
+
+## 4. Formalisation implications
+
+This tranche identifies several semantic boundaries that must remain explicit in the model:
+
+1. The s 4(3)(b)(i) best-interests exception is not interchangeable with the s 4(3)(b)(ii) inability-to-consent exception.
+2. Section 4(4) is an independent child-application route and must not inherit the s 4(3) representative-applicant material-interest/consent requirements.
+3. Section 4(7)(a) repository capture and s 4(7)(b) court submission are different clerk actions and have different destinations.
+4. Section 4A(6)(a) and (b) are cumulative judicial grounds, whereas s 4A(7)(a)–(c) describe discretionary operational directions.
+5. Section 4A(7)(c) entry/force powers are conditional; force is bounded by what is reasonably required to overcome resistance.
+6. Section 4A(8)'s Annexure non-disclosure rule is distinct from service of the notice itself.
+7. Section 4A(9)(a)(ii) notification follows service or receipt of a return; it is not the same event as the initial outcome notification in (i).
+8. Section 4A(9)(b) repository capture remains distinct from service and notification.
+
+These are source-derived semantic boundaries for later B2 and Lean review, not a declaration that all corresponding model paths have been independently accepted.
+
+## 5. Reconciliation result
+
+- Section 4 B1 labelled units checked: **21**.
+- Section 4A B1 labelled units checked: **28**.
+- Section-component headings checked: **2**.
+- Total rows updated: **51**.
+- Nested hierarchies (aa)/(bb), Roman subparagraphs and multi-stage s 4A duties reconciled to the enacted amendment.
+- The two repository capture duties are recorded without assuming s 6A commencement or operational readiness.
+
+B1 register update commit: `9570b3b65f7a8795e2c5369a63e08c37d7619160`.
+
+## 6. Next work
+
+Continue in provision order with sections 5 and 5A. Preserve the multi-stage s 5 application consideration, interim-order issuance, service and return-date architecture; distinguish the separate witness-attendance process in s 5A. The s 5 source history includes Act 55/2003 and Act 14/2021 and requires the version register to control each operative interval.
