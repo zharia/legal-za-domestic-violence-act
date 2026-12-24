@@ -959,3 +959,12 @@ The section 4(1) complainant link now requires route-specific DomesticRelationsh
 Two further links are implemented on `main`: section 2A's functionary reporter identity is bound to a qualification satisfying the section 1 functionary definition; section 2B's residual adult reporter is bound to the same reporter identity and an age of at least 18. Regressions cover wrong identities and an under-age reporter. Implementation record: [section 2A–2B reporter qualification](source/section-2a-2b-reporter-qualification-2026-12-25.md). Exact-head CI for code head `30fded1e769aeda2891b754697da4a678d790a5c` is [run 51675816001](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51675816001), currently queued; acceptance is withheld pending every stage.
 
 **CI correction:** run 51675816001 failed in executable inventory because `WholeAct.lean` still consumed the former s 2A link field names. The whole-Act consumers were reconciled to the canonical identity-linked structure in `272e3a629ec7d96fae31029032149c3d313d5aa1`. Corrected exact-head run [51676005079](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51676005079) is queued. The tranche is not accepted yet.
+
+## Section 2A–2B reporter identity and consequence-path increment — 25 December 2026
+
+The next reporting increment completes two additional bounded tasks:
+
+- Section 2A consumer reconciliation: Verification.lean now uses the canonical facts, reporterIdentity and reporterQualification fields. The stale verification fixture and obsolete coherence predicate were removed; occupational-route consumers now refer to the qualification actually carried by the link.
+- Section 2B identity continuity: Section2BReportingProtectionAdultReporterLink binds the good-faith protection/confidentiality record to the same identified adult reporter and the age ≥18 witness. Section2BFailureOffenceIdentityLink binds the s 2B(4) offence-condition model to that same identified adult reporter.
+
+Regressions cover valid protection and offence paths, wrong reporter identity, and age 17 in both consequence paths. The offence predicate remains a model of statutory conditions, not a criminal finding. Exact-head workflow [51676394246](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51676394246) for code head 0150674cf111d196c227ce48c0dd235c0a9bc3c2 is queued. Acceptance is withheld until the executable model inventory passes. The earlier run 51676005079 failed in verification fixtures and is not acceptance evidence.
