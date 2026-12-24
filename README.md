@@ -12,7 +12,11 @@ The next task must be selected from the [controlling checklist](docs/OUTSTANDING
 
 
 
-## Latest A1/B1 source increment — section 16 disposition (24 December 2026)
+## Latest formalisation correction — section 17(3) cross-reference (24 December 2026)
+
+The official Act 14/2021 Gazette and Department of Justice consolidation both confirm that s 17(3) cites s 5B(11)(a)–(d), matching the four offence paragraphs. The former U-077 discrepancy was a source-note/model error. `Offences.lean` and `Verification.lean` now encode and prove the exact correspondence. Source record: [U-077 correction](source/section-17-s5b-cross-reference-verification-correction-2026-12-24.md). Exact-head CI remains pending after a separate s 5B verification-proof correction.
+
+## Previous A1/B1 source increment — section 16 disposition (24 December 2026)
 
 Section 16's sole unnumbered sentence is now a distinct B1 source unit, classified as a versioned external-law incorporation rule. Act 14/2021 s 21 substitutes the whole section, replacing the original Supreme Court Act 1959 reference with the Superior Courts Act 2013 reference while retaining the Magistrates' Courts Act reference. The Gazette's “Act 32 of 1944” citation is preserved and its omission in the Department of Justice consolidation recorded. Source note: [section 16 B1 source reconciliation](source/b1-primary-source-reconciliation-section-16-2026-12-24.md). B2 AR-074 remains partial; no Lean code changed and no CI pass is claimed.
 
@@ -22,7 +26,7 @@ The B1 source ledger now reconciles the whole-section substitution of s 15 by Ac
 
 ## Previous A1/B1 source increment — section 14 disposition (24 December 2026)
 
-Section 14's sole unnumbered sentence is now a distinct B1 source unit, classified as a permissive entitlement for any party to DVA proceedings. The bounded five-instrument amendment map identifies no amendment to s 14; the sentence does not compel retention of counsel or itself create public funding. Source note: [section 14 B1 source reconciliation](source/b1-primary-source-reconciliation-section-14-2026-12-24.md). B1 ledger total: 627 rows, including three manually identified unnumbered operative units. No Lean code changed and no CI pass is claimed.
+Section 14's sole unnumbered sentence is now a distinct B1 source unit, classified as a permissive entitlement for any party to DVA proceedings. The bounded five-instrument amendment map identifies no amendment to s 14; the sentence does not compel retention of counsel or itself create public funding. Source note: [section 14 B1 source reconciliation](source/b1-primary-source-reconciliation-section-14-2026-12-24.md). B1 ledger total: 630 rows, including six manually identified unnumbered operative units. No Lean code changed in the s 14 source tranche; later s 17 model corrections are documented separately.
 
 ## Previous A1/B1 source increment — section 13 hierarchy (24 December 2026)
 
