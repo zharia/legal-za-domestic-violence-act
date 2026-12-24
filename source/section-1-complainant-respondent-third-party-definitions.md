@@ -67,3 +67,6 @@ The core RespondentDefinitionAssessment still represents personal commission and
 
 
 **Verification update:** the initial respondent/complainant integration run exposed malformed nested record notation in the s 4 regression fixtures. The fixtures were rewritten using explicit typed evidence-link definitions and the redundant braces were removed. Exact-head CI [51650965786](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51650965786) is running against code head `83f370734b3e3d0d7d2e1ed8812ed1bc47c79cf2`; the full Lean build passed and executable model inventory is still running. No acceptance is claimed pending its full result.
+
+
+**Exact-head acceptance:** full CI [51650965786](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51650965786) passed against code head `83f370734b3e3d0d7d2e1ed8812ed1bc47c79cf2`, including the executable model inventory. The evidence-backed s 4 complainant link and respondent definition relationship link are accepted at that code revision. The separate third-party actor outsider-status evidence gap remains U-086.
