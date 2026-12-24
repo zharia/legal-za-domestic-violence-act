@@ -80,12 +80,29 @@ structure Section5FamilyAdvocateChildIdentityLink where
   facts : Section5FamilyAdvocateInvestigationFacts
   affectedChildIdentity : Nat
   investigationSubjectChildIdentity : Nat
+  childAgeInYears : Nat
 
 def Section5FamilyAdvocateChildIdentityLinked
     (link : Section5FamilyAdvocateChildIdentityLink) : Prop :=
   Section5FamilyAdvocateInvestigationPermitted link.facts ∧
     (link.facts.courtOrdersWelfareInvestigation →
-      link.affectedChildIdentity = link.investigationSubjectChildIdentity)
+      (link.affectedChildIdentity = link.investigationSubjectChildIdentity ∧
+        IsChild link.childAgeInYears))
+
+theorem section5_family_advocate_requires_child_under_eighteen
+    (link : Section5FamilyAdvocateChildIdentityLink)
+    (h : Section5FamilyAdvocateChildIdentityLinked link)
+    (hOrder : link.facts.courtOrdersWelfareInvestigation) :
+    IsChild link.childAgeInYears :=
+  (h.2 hOrder).2
+
+theorem section5_family_advocate_rejects_age_eighteen
+    (link : Section5FamilyAdvocateChildIdentityLink)
+    (h : Section5FamilyAdvocateChildIdentityLinked link)
+    (hOrder : link.facts.courtOrdersWelfareInvestigation)
+    (hAdult : link.childAgeInYears = 18) : False := by
+  have hChild := section5_family_advocate_requires_child_under_eighteen link h hOrder
+  simp [IsChild, hAdult] at hChild
 
 theorem section5_family_advocate_requires_same_child
     (link : Section5FamilyAdvocateChildIdentityLink)
@@ -143,12 +160,30 @@ structure Section5DesignatedSocialWorkerChildIdentityLink where
   facts : Section5DesignatedSocialWorkerInvestigationFacts
   proceedingsChildIdentity : Nat
   careProtectionAssessmentChildIdentity : Nat
+  childAgeInYears : Nat
 
 def Section5DesignatedSocialWorkerChildIdentityLinked
     (link : Section5DesignatedSocialWorkerChildIdentityLink) : Prop :=
   Section5DesignatedSocialWorkerInvestigationPermitted link.facts ∧
     (link.facts.courtOrdersSocialWorkerInvestigation →
-      link.proceedingsChildIdentity = link.careProtectionAssessmentChildIdentity)
+      (link.proceedingsChildIdentity = link.careProtectionAssessmentChildIdentity ∧
+        IsChild link.childAgeInYears))
+
+theorem section5_designated_social_worker_requires_child_under_eighteen
+    (link : Section5DesignatedSocialWorkerChildIdentityLink)
+    (h : Section5DesignatedSocialWorkerChildIdentityLinked link)
+    (hOrder : link.facts.courtOrdersSocialWorkerInvestigation) :
+    IsChild link.childAgeInYears :=
+  (h.2 hOrder).2
+
+theorem section5_designated_social_worker_rejects_age_eighteen
+    (link : Section5DesignatedSocialWorkerChildIdentityLink)
+    (h : Section5DesignatedSocialWorkerChildIdentityLinked link)
+    (hOrder : link.facts.courtOrdersSocialWorkerInvestigation)
+    (hAdult : link.childAgeInYears = 18) : False := by
+  have hChild := section5_designated_social_worker_requires_child_under_eighteen
+    link h hOrder
+  simp [IsChild, hAdult] at hChild
 
 theorem section5_designated_social_worker_requires_same_child
     (link : Section5DesignatedSocialWorkerChildIdentityLink)
