@@ -99,6 +99,74 @@ theorem section2a_report_definition_requires_same_complainant
 
 
 
+
+/-! ## Section 1 protected-person status consumed by sections 2A and 2B -/
+
+/-- The section 2A/2B protected-person labels are supported by the corresponding
+section 1 status evidence. Older-person status is imported from the Older
+Persons Act; this model deliberately supplies no substitute age threshold. -/
+structure VulnerableComplainantQualification where
+  protectedClass : VulnerableComplainantClass
+  personIdentity : Person
+  ageInYears : Option Nat := none
+  disabilityEvidence : Option DisabilityStatus := none
+  olderPersonEvidence : Option OlderPersonStatus := none
+
+def VulnerableComplainantQualification.Qualifies
+    (q : VulnerableComplainantQualification) : Prop :=
+  match q.protectedClass with
+  | .child => ∃ age, q.ageInYears = some age ∧ IsChild age
+  | .personWithDisability =>
+      ∃ evidence, q.disabilityEvidence = some evidence ∧
+        evidence.moderatelyToSeverelyLimited
+  | .olderPerson =>
+      ∃ evidence, q.olderPersonEvidence = some evidence ∧
+        evidence.qualifiesUnderOlderPersonsAct
+
+/-- The section 2A report's protected class and complainant must be the
+qualified person whose identity is also the section 1 definition target. -/
+structure Section2AProtectedComplainantLink where
+  reportLink : Section2AReportDefinitionLink
+  qualification : VulnerableComplainantQualification
+
+def Section2AProtectedComplainantLinkedCompliant
+    (link : Section2AProtectedComplainantLink) : Prop :=
+  Section2AReportDefinitionLinkedCompliant link.reportLink ∧
+    link.qualification.Qualifies ∧
+    link.reportLink.reportFacts.protectedClass = link.qualification.protectedClass ∧
+    link.reportLink.reportFacts.complainantIdentity =
+      some link.qualification.personIdentity ∧
+    link.reportLink.definitionFacts.classification.target =
+      link.qualification.personIdentity
+
+/-- The section 2B route consumes the same protected-person status relation,
+without changing its independent adult-reporter or recipient requirements. -/
+structure Section2BProtectedComplainantLink where
+  reportLink : Section2BReportDefinitionLink
+  qualification : VulnerableComplainantQualification
+
+def Section2BProtectedComplainantLinkedCompliant
+    (link : Section2BProtectedComplainantLink) : Prop :=
+  Section2BReportDefinitionLinkedCompliant link.reportLink ∧
+    link.qualification.Qualifies ∧
+    link.reportLink.reportFacts.protectedClass = link.qualification.protectedClass ∧
+    link.reportLink.reportFacts.complainantIdentity =
+      some link.qualification.personIdentity ∧
+    link.reportLink.definitionFacts.classification.target =
+      link.qualification.personIdentity
+
+theorem section2a_protected_complainant_requires_qualified_status
+    (link : Section2AProtectedComplainantLink)
+    (h : Section2AProtectedComplainantLinkedCompliant link) :
+    link.qualification.Qualifies := h.2.1
+
+theorem section2b_protected_complainant_requires_qualified_status
+    (link : Section2BProtectedComplainantLink)
+    (h : Section2BProtectedComplainantLinkedCompliant link) :
+    link.qualification.Qualifies := h.2.1
+
+
+
 /-- Section 2A(2)(c) is a power after risk-assessment evaluation, not an
 additional mandatory element of the reporting duty. -/
 structure Section2AFurtherServicesFacts where
