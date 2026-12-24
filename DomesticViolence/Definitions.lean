@@ -1,5 +1,34 @@
 import DomesticViolence.Model
 
+/-- The defined term "respondent" is activated only for a person against
+whom a protection order has actually been issued. The order's complainant
+and respondent must be the same parties as the evidence-backed relationship
+and the respondent-definition assessment. Interim and final orders remain
+distinct order kinds; both are protection orders for this definition. -/
+structure RespondentDefinitionProtectionOrderLink where
+  relationshipLink : RespondentDefinitionRelationshipLink
+  protectionOrder : ProtectionOrder
+
+def RespondentDefinitionProtectionOrderLinked
+    (link : RespondentDefinitionProtectionOrderLink) : Prop :=
+  RespondentDefinitionRelationshipLinked link.relationshipLink ∧
+    link.protectionOrder.issued ∧
+    link.protectionOrder.respondent =
+      link.relationshipLink.assessment.person ∧
+    link.protectionOrder.complainant =
+      link.relationshipLink.relationshipEvidence.evidence.complainantIdentity
+
+theorem respondent_definition_requires_issued_order_and_same_parties
+    (link : RespondentDefinitionProtectionOrderLink)
+    (h : RespondentDefinitionProtectionOrderLinked link) :
+    link.protectionOrder.issued ∧
+      link.protectionOrder.respondent =
+        link.relationshipLink.assessment.person ∧
+      link.protectionOrder.complainant =
+        link.relationshipLink.relationshipEvidence.evidence.complainantIdentity :=
+  ⟨h.2.1, h.2.2.1, h.2.2.2⟩
+
+
 namespace DomesticViolenceAct
 
 /-- The caregiver definition requires adulthood and either stated care connection. -/
