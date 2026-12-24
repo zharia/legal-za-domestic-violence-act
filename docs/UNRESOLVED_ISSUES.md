@@ -736,4 +736,21 @@ Disposition: resolved narrowly. Exact-head CI passed in [run 51386327020](https:
 
 **Verification:** the first integrated head exposed two missing simplification unfoldings; these were corrected. Positive third-party-attribution fixtures were added for both consumers, including the controlling-behaviour no-listed-example boundary. Exact-head full CI passed at code head `1438c95f6ed2ba375e90d43af35790d68cc96413` in [run 51657087659](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51657087659), including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
 
-**Required closure:** review whether evidence provenance and assessment records need explicit source/document identifiers; verify the section 4 allegation and section 5 prima facie distinctions against the authoritative source and procedural framework; retain the 52-term cross-section A5 audit. This issue does not reopen the bounded definition-level closure recorded under U-057.
+**Required closure:** anchor the prescribed application/affidavit and court-record lifecycle to authoritative Act/Regulations/forms source units; add provenance/receipt links only where those sources support them; keep authentication, admissibility, judicial weight and final findings separately represented; add source-grounded positive/negative/boundary regressions. The 24 December audit is `source/section-4-5-allegation-prima-facie-provenance-audit-2026-12-24.md`. No provenance code has yet been added. U-087 remains OPEN. This issue does not reopen the bounded definition-level closure recorded under U-057.
+
+
+## U-088 — Child identity continuity across section 5(1A) investigation routes
+
+**Severity:** Medium  
+**Category:** A5 definition-use / actor and subject identity  
+**Anchors:** DVA s 1(1), “child”; s 4(4); s 5(1A)(a)–(b).
+
+**Current model:** s 4(4) has `Section4ChildApplicationCapacityFacts` / `Section4ChildApplicationCapacityAvailable`, using the under-18 predicate and allowing personal or on-behalf application without importing parental consent. Section 5(1A)(a) and (b) have separate discretionary predicates for Family Advocate and designated social-worker investigations. The social-worker identity/qualification link is separately represented.
+
+**Gap:** the s 5(1A) `childAffectedByProceedings` and `childInvolvedOrAffectedByProceedings` propositions are not joined to a typed child identity; the “appears to be in need of care and protection” assessment is also not bound to the same child. A generic truth-valued proposition can therefore be supplied without proving subject continuity.
+
+**Audit:** `source/section-1-child-consumer-audit-sections-4-and-5-2026-12-24.md`.
+
+**Required closure:** introduce a source-grounded child identity record; bind each route's subject to the relevant proceeding; bind the care/protection appearance assessment to that same child; preserve the two discretionary routes independently; do not reduce the court's evaluative “appears” threshold to age or a final Children's Act finding. Verify the imported Children's Act definition/version under E2. Add positive, wrong-child, route-independence and relevant age-boundary regressions.
+
+**Disposition:** OPEN. This is a bounded consumer gap, not a claim that the child definition itself is absent from Lean.
