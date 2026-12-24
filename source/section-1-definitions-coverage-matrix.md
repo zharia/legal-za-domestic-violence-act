@@ -8,7 +8,7 @@ All 52 defined terms in the repository's consolidated section 1 text now have a 
 |---|---|
 | capture | `IsDvaCapture` |
 | care giver | `IsCareGiver`; `CareGiverDefinitionAssessment.Qualifies` |
-| child | `IsChild`; `IsChildByAge`; `IsChildInCare` |
+| child | `IsChild`; `IsChildByAge`; `IsChildInCare`; `Section4ChildApplicationSubjectLink` (s 4(4)); `Section5FamilyAdvocateChildIdentityLink`; `Section5DesignatedSocialWorkerChildIdentityLink` (s 5(1A)(a)–(b), same-child and under-18 gates; bounded CI 51662262757, E2 version/designation review remains open) |
 | clerk of court | `IsDvaClerkOfCourt` |
 | close relationship | `CloseRelationshipJudicialAssessment.Valid`; `CloseRelationshipDomesticRoute.Qualifies` |
 | coercive behaviour | `CoerciveBehaviourRoute`; `CoerciveBehaviourFacts`; `CoerciveBehaviourQualifies` (direction-bound lawful-right alternatives); `Section4ComplainantAllegationLinkedCompliant`; `Section5InterimDomesticViolenceEvidenceLinkedCompliant` (typed A5 consumers; s 4 allegation / s 5 prima facie threshold) |
@@ -49,7 +49,7 @@ All 52 defined terms in the repository's consolidated section 1 text now have a 
 | related person | `IsRelatedPersonByStatutoryDefinition` |
 | related person abuse | `RelatedPersonAbuseQualifies` |
 | residence | **Consumer links covered for all identified snapshot hits:** `Residence`; `IsDvaResidence`; `ResidenceRelation`; s 3A private-residence evidence; s 4A application, notice and execution; s 7 residence prohibitions; s 13(1)(a) ordinary service and s 13(1)(b) shared-residence hand service; s 1 close-relationship/shared-or-formerly-shared route. See the dated consumer-closure note in the textual-use inventory. |
-| respondent | `RespondentDefinitionAssessment.Qualifies`; `RespondentDefinitionRelationshipLinked` (same-party, route-matched, evidence-backed domestic relationship); `RespondentDefinitionProtectionOrderLink` / `RespondentDefinitionProtectionOrderLinked` (same complainant/respondent pair on an issued interim or final protection order; exact-head CI pending) |
+| respondent | `RespondentDefinitionAssessment.Qualifies`; `RespondentDefinitionRelationshipLinked` (same-party, route-matched, evidence-backed domestic relationship); `RespondentDefinitionProtectionOrderLink` / `RespondentDefinitionProtectionOrderLinked` (same complainant/respondent pair on an issued interim or final protection order; exact-head CI 51685214684 passed) |
 | sexual abuse | `SexualAbuseQualifies` |
 | sexual harassment | `SexualHarassmentQualifies` |
 | sheriff | `IsDvaSheriff` |
