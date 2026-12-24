@@ -701,7 +701,7 @@ theorem regulation9_to_regulation10_same_case_reference
     (h : Regulation9To10RepositoryJoinCompliant j) :
     j.applicationCapture.caseOrUniqueReference =
       j.workflow.identityLink.caseOrUniqueReference := by
-  exact h.2.2.2.2.2.1.trans h.2.2.2.2.2.2
+  exact h.2.2.2.2.1.trans h.2.2.2.2.2.1
 
 
 inductive RegulationServiceMode
