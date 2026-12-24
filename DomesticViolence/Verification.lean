@@ -10062,9 +10062,10 @@ example :
       .awaitingPresidentialProclamation :=
   section6a_no_proclamation_evidence_means_not_commenced
 
-example (e : Section6AProclamationEvidence) :
+example (e : Section6AProclamationEvidence)
+    (h : Section6AProclamationEvidenceComplete e = true) :
     section6AStatusFromEvidence (some e) = .commenced :=
-  section6a_proclamation_evidence_changes_status e
+  section6a_complete_proclamation_evidence_changes_status e h
 
 end DomesticViolenceAct
 
