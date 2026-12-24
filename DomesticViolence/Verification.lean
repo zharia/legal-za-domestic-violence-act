@@ -9011,76 +9011,6 @@ example : ¬ Section5BDirectionCourtLinkedPermitted
     section5bValidProviderLink, section5bValidDirectionGateway]
 
 
-
-
-/-! ## Section 1 coercive and controlling behaviour definition regressions -/
-
-example : CoerciveBehaviourQualifies
-    { route := .forcedAbstention True True } := by
-  simp [CoerciveBehaviourQualifies]
-
-example : CoerciveBehaviourQualifies
-    { route := .forcedAction True True } := by
-  simp [CoerciveBehaviourQualifies]
-
-example : ¬ CoerciveBehaviourQualifies
-    { route := .forcedAbstention False True } := by
-  simp [CoerciveBehaviourQualifies]
-
-example : ¬ CoerciveBehaviourQualifies
-    { route := .forcedAbstention True False } := by
-  simp [CoerciveBehaviourQualifies]
-
-example : ¬ CoerciveBehaviourQualifies
-    { route := .forcedAction False True } := by
-  simp [CoerciveBehaviourQualifies]
-
-example : ¬ CoerciveBehaviourQualifies
-    { route := .forcedAction True False } := by
-  simp [CoerciveBehaviourQualifies]
-
-example : ControllingBehaviourQualifies
-    { makesComplainantDependentOnRespondent := True
-      makesComplainantSubservientToRespondent := False
-      mechanisms := [] } := by
-  simp [ControllingBehaviourQualifies]
-
-example : ControllingBehaviourQualifies
-    { makesComplainantDependentOnRespondent := False
-      makesComplainantSubservientToRespondent := True
-      mechanisms := [] } := by
-  simp [ControllingBehaviourQualifies]
-
-example : ControllingBehaviourQualifies
-    { makesComplainantDependentOnRespondent := False
-      makesComplainantSubservientToRespondent := False
-      mechanisms := [.isolationFromSupport] } := by
-  simp [ControllingBehaviourQualifies]
-
-example : ControllingBehaviourQualifies
-    { makesComplainantDependentOnRespondent := True
-      makesComplainantSubservientToRespondent := False
-      mechanisms := [.exploitationForPersonalGain] } := by
-  simp [ControllingBehaviourQualifies]
-
-example : ControllingBehaviourQualifies
-    { makesComplainantDependentOnRespondent := False
-      makesComplainantSubservientToRespondent := True
-      mechanisms := [.deprivationOfIndependenceResistanceOrEscape] } := by
-  simp [ControllingBehaviourQualifies]
-
-example : ControllingBehaviourQualifies
-    { makesComplainantDependentOnRespondent := True
-      makesComplainantSubservientToRespondent := False
-      mechanisms := [.regulationOfEverydayBehaviour] } := by
-  simp [ControllingBehaviourQualifies]
-
-example : ¬ ControllingBehaviourQualifies
-    { makesComplainantDependentOnRespondent := False
-      makesComplainantSubservientToRespondent := False
-      mechanisms := [.isolationFromSupport] } := by
-  simp [ControllingBehaviourQualifies]
-
 end DomesticViolenceAct
 
 
@@ -22661,5 +22591,74 @@ example : ¬ Regulation27Compliant regulation27AffidavitNotHandedToPolice := by
 
 
 /-! ## Regulation 28 Form 36 and warrant-discretion regressions -/
+
+
+/-! ## Section 1 coercive and controlling behaviour definition regressions -/
+
+example : CoerciveBehaviourQualifies
+    { route := .forcedAbstention True True } := by
+  simp [CoerciveBehaviourQualifies]
+
+example : CoerciveBehaviourQualifies
+    { route := .forcedAction True True } := by
+  simp [CoerciveBehaviourQualifies]
+
+example : ¬ CoerciveBehaviourQualifies
+    { route := .forcedAbstention False True } := by
+  simp [CoerciveBehaviourQualifies]
+
+example : ¬ CoerciveBehaviourQualifies
+    { route := .forcedAbstention True False } := by
+  simp [CoerciveBehaviourQualifies]
+
+example : ¬ CoerciveBehaviourQualifies
+    { route := .forcedAction False True } := by
+  simp [CoerciveBehaviourQualifies]
+
+example : ¬ CoerciveBehaviourQualifies
+    { route := .forcedAction True False } := by
+  simp [CoerciveBehaviourQualifies]
+
+example : ControllingBehaviourQualifies
+    { makesComplainantDependentOnRespondent := True
+      makesComplainantSubservientToRespondent := False
+      mechanisms := [] } := by
+  simp [ControllingBehaviourQualifies]
+
+example : ControllingBehaviourQualifies
+    { makesComplainantDependentOnRespondent := False
+      makesComplainantSubservientToRespondent := True
+      mechanisms := [] } := by
+  simp [ControllingBehaviourQualifies]
+
+example : ControllingBehaviourQualifies
+    { makesComplainantDependentOnRespondent := False
+      makesComplainantSubservientToRespondent := False
+      mechanisms := [.isolationFromSupport] } := by
+  simp [ControllingBehaviourQualifies]
+
+example : ControllingBehaviourQualifies
+    { makesComplainantDependentOnRespondent := True
+      makesComplainantSubservientToRespondent := False
+      mechanisms := [.exploitationForPersonalGain] } := by
+  simp [ControllingBehaviourQualifies]
+
+example : ControllingBehaviourQualifies
+    { makesComplainantDependentOnRespondent := False
+      makesComplainantSubservientToRespondent := True
+      mechanisms := [.deprivationOfIndependenceResistanceOrEscape] } := by
+  simp [ControllingBehaviourQualifies]
+
+example : ControllingBehaviourQualifies
+    { makesComplainantDependentOnRespondent := True
+      makesComplainantSubservientToRespondent := False
+      mechanisms := [.regulationOfEverydayBehaviour] } := by
+  simp [ControllingBehaviourQualifies]
+
+example : ¬ ControllingBehaviourQualifies
+    { makesComplainantDependentOnRespondent := False
+      makesComplainantSubservientToRespondent := False
+      mechanisms := [.isolationFromSupport] } := by
+  simp [ControllingBehaviourQualifies]
 
 end DomesticViolenceAct
