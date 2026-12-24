@@ -19,3 +19,6 @@ The preceding s 2A(2)(c)/s 2B recipient-stage increment passed exact-head workfl
 ## Boundaries
 
 The identity fields are model correlation keys, not authenticated identities. A report-to-definition link does not establish the truth of the report, admissibility or sufficiency of evidence, or a judicial finding. The section 1 harm/reasonable-belief condition remains separate from the constituent-form qualification. A1 source authority, A3 section 6A commencement and independent legal review remain open.
+
+
+**Exact-head CI:** workflow [51677895741](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51677895741) is queued for the updated `main` head. The current section 1–2 report-definition increment remains unaccepted pending all checks, including executable model inventory.
