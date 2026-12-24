@@ -2246,3 +2246,8 @@ Section 3(3) assistance is now joined to the subsection (1) or (2) arrest-route 
 ## Section 3A — supported evidential basis for suspicion and force — 25 December 2026
 
 The section 3A entry predicate now requires a determined SAPS-member reasonable-suspicion assessment **and** a supported evidence basis. If force is used, the refusal/resistance gateway and a determined, SAPS-member-attributed necessity assessment with a supported evidence basis are required. The conditional force assessment does not apply when force is not used. Verification rejects unsupported suspicion and unsupported force-necessity bases. Implementation note: `source/section-3a-supported-evidence-gate-2026-12-25.md`. Exact-head CI pending.
+
+
+## Section 3A / National Instruction paragraph 10(2) — constructive divergence witnesses — 25 December 2026
+
+`NationalInstructionAudit.lean` now makes the Act-side comparison predicate reflect the current s 3A entry gateway: physical-violence offence element, SAPS-member-attributed suspicion and a supported evidence basis. Two concrete Lean witnesses separately demonstrate (1) the Instruction's broader "element of violence" wording passing without the Act's physical-violence condition, even with supported suspicion, and (2) the Instruction's member-suspicion predicate passing despite an unsupported evidence basis rejected by the Act-level model. These are counterexamples to predicate equivalence, not a legal ruling on enforceability or hierarchy. The Instruction is not imported as an amendment to the Act. Implementation note: `source/section-3a-national-instruction-divergence-2026-12-25.md`. Exact-head CI pending.
