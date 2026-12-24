@@ -2812,6 +2812,84 @@ example : ¬ Section7PeaceOfficerAccompanimentConditionPermitted
       peaceOfficerIdentity := 73 } := by
   simp [Section7PeaceOfficerAccompanimentConditionPermitted]
 
+/-! ## Section 7 court-definition consumer regressions -/
+
+def section7QualifiedCourtLink : Section7CourtDefinitionLink :=
+  { proceedingsCourtIdentity := 701
+    orderDecisionCourtIdentity := 701
+    qualificationCourtIdentity := 701
+    courtQualification := {
+      isMagistratesCourt := True
+      isForDistrict := True
+      contemplatedByMagistratesCourtsAct := True
+      districtIdentity := 70 } }
+
+example : Section7CourtDefinitionLinked section7QualifiedCourtLink := by
+  simp [Section7CourtDefinitionLinked, section7QualifiedCourtLink, IsDvaCourt]
+
+example : Section7ProhibitionCourtLinked section7QualifiedCourtLink
+    { complainantIdentity := 1
+      respondentIdentity := 2
+      prohibition := .enteringSharedResidence
+      bestInterestsOfComplainant := True } := by
+  simp [Section7ProhibitionCourtLinked, Section7ProhibitionPermitted,
+    Section7CourtDefinitionLinked, section7QualifiedCourtLink, IsDvaCourt]
+
+example : ¬ Section7ProhibitionCourtLinked
+    { section7QualifiedCourtLink with
+      courtQualification := {
+        section7QualifiedCourtLink.courtQualification with
+        isMagistratesCourt := False } }
+    { complainantIdentity := 1
+      respondentIdentity := 2
+      prohibition := .otherSpecifiedAct
+      bestInterestsOfComplainant := False } := by
+  simp [Section7ProhibitionCourtLinked, Section7ProhibitionPermitted,
+    Section7CourtDefinitionLinked, section7QualifiedCourtLink, IsDvaCourt]
+
+example : Section7AdditionalConditionCourtLinked section7QualifiedCourtLink
+    { courtImposesAdditionalCondition := True
+      reasonablyNecessaryForSafetyHealthOrWellbeing := True } := by
+  simp [Section7AdditionalConditionCourtLinked,
+    Section7AdditionalConditionPermitted, Section7CourtDefinitionLinked,
+    section7QualifiedCourtLink, IsDvaCourt]
+
+/-- A court that does not impose an additional condition need not satisfy
+the actor/qualification link for that unexercised power. -/
+example : Section7AdditionalConditionCourtLinked
+    { section7QualifiedCourtLink with
+      courtQualification := {
+        section7QualifiedCourtLink.courtQualification with
+        isMagistratesCourt := False }
+      proceedingsCourtIdentity := 1
+      orderDecisionCourtIdentity := 2
+      qualificationCourtIdentity := 3 }
+    { courtImposesAdditionalCondition := False
+      reasonablyNecessaryForSafetyHealthOrWellbeing := False } := by
+  simp [Section7AdditionalConditionCourtLinked,
+    Section7AdditionalConditionPermitted, Section7CourtDefinitionLinked,
+    IsDvaCourt]
+
+example : Section7PeaceOfficerConditionCourtLinked
+    section7QualifiedCourtLink section7TestPeaceOfficerAccompanimentLink := by
+  simp [Section7PeaceOfficerConditionCourtLinked,
+    Section7PeaceOfficerDefinitionLinkedCompliant,
+    Section7PeaceOfficerAccompanimentConditionPermitted,
+    Section7CourtDefinitionLinked, section7QualifiedCourtLink,
+    section7TestPeaceOfficerAccompanimentLink, IsDvaCourt]
+
+example : ¬ Section7PeaceOfficerConditionCourtLinked
+    { section7QualifiedCourtLink with
+      courtQualification := {
+        section7QualifiedCourtLink.courtQualification with
+        isMagistratesCourt := False } }
+    section7TestPeaceOfficerAccompanimentLink := by
+  simp [Section7PeaceOfficerConditionCourtLinked,
+    Section7PeaceOfficerDefinitionLinkedCompliant,
+    Section7PeaceOfficerAccompanimentConditionPermitted,
+    Section7CourtDefinitionLinked, section7QualifiedCourtLink,
+    section7TestPeaceOfficerAccompanimentLink, IsDvaCourt]
+
 /- Section 1 domestic-relationship paragraph (f): the close-relationship
 route must be tied to a qualifying place and the same parties' shared or
 formerly shared residence. -/
