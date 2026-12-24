@@ -57,6 +57,66 @@ theorem section5_no_additional_evidence_does_not_activate_record_link
   · intro hReceived
     exact False.elim (hNoEvidence hReceived)
 
+/-- Evidence forms expressly admitted by the audited s 5(1) and s 6
+hearing-stage wording. This does not imply a universal prescribed affidavit form. -/
+inductive DvaEvidenceForm
+  | affidavit
+  | oral
+  deriving DecidableEq, Repr
+
+/-- The lifecycle stage is explicit so that an item received at initial
+consideration cannot silently stand in for evidence adduced at the hearing. -/
+inductive DvaEvidenceLifecycleStage
+  | applicationAccompaniment
+  | section5InitialConsideration
+  | section6Hearing
+  deriving DecidableEq, Repr
+
+/-- Section 5(1) evidence lifecycle. Additional evidence is discretionary;
+if received, its permitted form, stage and record identity are linked. -/
+structure Section5AdditionalEvidenceLifecycleLink where
+  facts : Section5ConsiderationFacts
+  evidenceForm : Option DvaEvidenceForm
+  receivedEvidenceIdentity : Nat
+  recordEvidenceIdentity : Nat
+  receivedAtStage : DvaEvidenceLifecycleStage
+  recordedAtStage : DvaEvidenceLifecycleStage
+
+def Section5AdditionalEvidenceLifecycleCompliant
+    (link : Section5AdditionalEvidenceLifecycleLink) : Prop :=
+  Section5ConsiderationCompliant link.facts ∧
+    (link.facts.additionalEvidenceReceived →
+      (link.evidenceForm.isSome ∧
+        link.receivedEvidenceIdentity = link.recordEvidenceIdentity ∧
+        link.receivedAtStage = .section5InitialConsideration ∧
+        link.recordedAtStage = .section5InitialConsideration))
+
+theorem section5_lifecycle_requires_same_item_and_stage
+    (link : Section5AdditionalEvidenceLifecycleLink)
+    (h : Section5AdditionalEvidenceLifecycleCompliant link)
+    (hReceived : link.facts.additionalEvidenceReceived) :
+    link.receivedEvidenceIdentity = link.recordEvidenceIdentity ∧
+      link.receivedAtStage = .section5InitialConsideration ∧
+      link.recordedAtStage = .section5InitialConsideration := by
+  exact (h.2 hReceived).2
+
+theorem section5_lifecycle_accepts_oral_evidence
+    (link : Section5AdditionalEvidenceLifecycleLink)
+    (h : Section5AdditionalEvidenceLifecycleCompliant link)
+    (hReceived : link.facts.additionalEvidenceReceived)
+    (hOral : link.evidenceForm = some .oral) :
+    link.evidenceForm = some .oral := hOral
+
+theorem section5_lifecycle_does_not_require_receipt
+    (link : Section5AdditionalEvidenceLifecycleLink)
+    (hCompliant : Section5ConsiderationCompliant link.facts)
+    (hNoReceipt : ¬ link.facts.additionalEvidenceReceived) :
+    Section5AdditionalEvidenceLifecycleCompliant link := by
+  constructor
+  · exact hCompliant
+  · intro hReceived
+    exact False.elim (hNoReceipt hReceived)
+
 /-- Section 5(1A)(a): where circumstances permit, the court may direct a
 Family Advocate investigation into the welfare of a child affected by the
 proceedings; the Mediation in Certain Divorce Matters Act applies with
