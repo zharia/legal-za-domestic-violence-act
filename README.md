@@ -769,3 +769,6 @@ The B1 source-unit register now records primary-Gazette version and hierarchy re
 ## Latest substantive formalisation — section 9 forfeiture
 
 Section 9(3)(b) now has a typed decision model joining the item to the same weapon seized, restricting the power to the DVA definition paragraph (b) weapon class, and requiring one of the three statutory grounds if forfeiture is ordered. The low-value limb includes the court opinion and a strict comparison below the currently modelled R200 threshold; the twelve-month and safety limbs remain independent. The court is not compelled to order forfeiture. Boundary and identity regressions have been added. See [the section 9 source and semantic note](source/b1-primary-source-reconciliation-section-9-2026-12-24.md). Exact-head CI was queued for the code commits and remains to be verified. Section 9 and the whole Act remain incomplete.
+
+
+CI note: the first exact-head run for the new section 9 forfeiture tests failed because the tests used an unavailable `norm_num` tactic; the Lean model modules themselves built. The tests were corrected to `by decide` and rerun in [CI run 51620587027](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51620587027), pending. No success claim is made until completion.
