@@ -2257,3 +2257,6 @@ Added `Section15DiscretionaryCostsCourtLink` for exercised s 15(1) costs orders 
 
 
 **Section 12 versioned court-definition link accepted:** exact-head full CI [51685868291](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51685868291) passed for code head `8ab59e23a948434ebb5e68cfc4175fe6624cf9c4`, including executable model inventory. Bounded A5 increment accepted; wider A5 remains open.
+
+
+**Section 15 costs court-definition links accepted:** exact-head full CI [51686104347](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51686104347) passed for code head `4f6b1c5c31a83abd60cb1d693bfda8caed1c2391`, including executable model inventory. This accepts the two bounded court-definition links; U-076 and wider A5 remain open.
