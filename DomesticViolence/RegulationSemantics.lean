@@ -2048,21 +2048,31 @@ def Regulation33Compliant (r : Regulation33AppealReviewRegister) : Prop :=
   r.noticeUploadedToRepository ∧
   r.outcomeUploadedToRepository
 
-/-- Regulation 34: financial assistance is discretionary, evidence-based,
-and available where a party lacks means to pay service costs at the relevant time. -/
+/-- Regulation 34(1) is a discretionary power: after considering such
+proof as it requires, the court may direct the State to pay service costs
+where the complainant, respondent or both lack means at the time service
+is required. Eligibility does not compel an order. -/
 structure Regulation34FinancialAssistance where
+  complainantLacksMeansAtTimeServiceRequired : Prop
+  respondentLacksMeansAtTimeServiceRequired : Prop
   courtConsidersProofItRequires : Prop
-  partyLacksMeansAtTimeServiceRequired : Prop
+  courtSatisfiedPartyLacksMeans : Prop
+  serviceCostsIdentified : Prop
   financialAssistanceOrderMade : Prop
   courtOrdersStateToPayServiceCosts : Prop
+  witnessFinancialAssistanceInIssue : Prop
   witnessAssistanceGovernedByMagistratesCourtsAct : Prop
 
 def Regulation34Compliant (a : Regulation34FinancialAssistance) : Prop :=
   (a.financialAssistanceOrderMade →
-    (a.partyLacksMeansAtTimeServiceRequired ∧
+    ((a.complainantLacksMeansAtTimeServiceRequired ∨
+      a.respondentLacksMeansAtTimeServiceRequired) ∧
      a.courtConsidersProofItRequires ∧
+     a.courtSatisfiedPartyLacksMeans ∧
+     a.serviceCostsIdentified ∧
      a.courtOrdersStateToPayServiceCosts)) ∧
-  a.witnessAssistanceGovernedByMagistratesCourtsAct
+  (a.witnessFinancialAssistanceInIssue →
+    a.witnessAssistanceGovernedByMagistratesCourtsAct)
 
 /-- Regulation 35 imports the 2017 legal-aid regulations for the listed
 protected classes, insofar as applicable to DVA proceedings. -/

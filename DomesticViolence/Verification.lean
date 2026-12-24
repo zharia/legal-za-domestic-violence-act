@@ -12312,23 +12312,76 @@ example : Regulation33Compliant regulation33NoOutcomeCourtOrder := by
   simp [Regulation33Compliant, Regulation33RecordIdentityLinked,
     regulation33NoOutcomeCourtOrder, regulation33ValidRegister]
 
-example :
-    Regulation34Compliant
-      { courtConsidersProofItRequires := False
-        partyLacksMeansAtTimeServiceRequired := False
-        financialAssistanceOrderMade := False
-        courtOrdersStateToPayServiceCosts := False
-        witnessAssistanceGovernedByMagistratesCourtsAct := True } := by
-  simp [Regulation34Compliant]
+def regulation34NoOrderDespiteEligibility : Regulation34FinancialAssistance :=
+  { complainantLacksMeansAtTimeServiceRequired := True
+    respondentLacksMeansAtTimeServiceRequired := False
+    courtConsidersProofItRequires := False
+    courtSatisfiedPartyLacksMeans := False
+    serviceCostsIdentified := False
+    financialAssistanceOrderMade := False
+    courtOrdersStateToPayServiceCosts := False
+    witnessFinancialAssistanceInIssue := False
+    witnessAssistanceGovernedByMagistratesCourtsAct := False }
 
-example :
-    Regulation34Compliant
-      { courtConsidersProofItRequires := True
-        partyLacksMeansAtTimeServiceRequired := True
-        financialAssistanceOrderMade := True
-        courtOrdersStateToPayServiceCosts := True
-        witnessAssistanceGovernedByMagistratesCourtsAct := True } := by
-  simp [Regulation34Compliant]
+example : Regulation34Compliant regulation34NoOrderDespiteEligibility := by
+  simp [Regulation34Compliant, regulation34NoOrderDespiteEligibility]
+
+def regulation34ComplainantOnlyOrder : Regulation34FinancialAssistance :=
+  { complainantLacksMeansAtTimeServiceRequired := True
+    respondentLacksMeansAtTimeServiceRequired := False
+    courtConsidersProofItRequires := True
+    courtSatisfiedPartyLacksMeans := True
+    serviceCostsIdentified := True
+    financialAssistanceOrderMade := True
+    courtOrdersStateToPayServiceCosts := True
+    witnessFinancialAssistanceInIssue := False
+    witnessAssistanceGovernedByMagistratesCourtsAct := False }
+
+example : Regulation34Compliant regulation34ComplainantOnlyOrder := by
+  simp [Regulation34Compliant, regulation34ComplainantOnlyOrder]
+
+def regulation34RespondentOnlyOrder : Regulation34FinancialAssistance :=
+  { regulation34ComplainantOnlyOrder with
+      complainantLacksMeansAtTimeServiceRequired := False
+      respondentLacksMeansAtTimeServiceRequired := True }
+
+example : Regulation34Compliant regulation34RespondentOnlyOrder := by
+  simp [Regulation34Compliant, regulation34RespondentOnlyOrder,
+    regulation34ComplainantOnlyOrder]
+
+def regulation34BothPartiesOrder : Regulation34FinancialAssistance :=
+  { regulation34ComplainantOnlyOrder with
+      respondentLacksMeansAtTimeServiceRequired := True }
+
+example : Regulation34Compliant regulation34BothPartiesOrder := by
+  simp [Regulation34Compliant, regulation34BothPartiesOrder,
+    regulation34ComplainantOnlyOrder]
+
+def regulation34OrderWithoutMeansFinding : Regulation34FinancialAssistance :=
+  { regulation34ComplainantOnlyOrder with
+      complainantLacksMeansAtTimeServiceRequired := False
+      courtSatisfiedPartyLacksMeans := False }
+
+example : ¬ Regulation34Compliant regulation34OrderWithoutMeansFinding := by
+  simp [Regulation34Compliant, regulation34OrderWithoutMeansFinding,
+    regulation34ComplainantOnlyOrder]
+
+def regulation34WitnessAssistance : Regulation34FinancialAssistance :=
+  { regulation34NoOrderDespiteEligibility with
+      witnessFinancialAssistanceInIssue := True
+      witnessAssistanceGovernedByMagistratesCourtsAct := True }
+
+example : Regulation34Compliant regulation34WitnessAssistance := by
+  simp [Regulation34Compliant, regulation34WitnessAssistance,
+    regulation34NoOrderDespiteEligibility]
+
+def regulation34WitnessRuleNotApplied : Regulation34FinancialAssistance :=
+  { regulation34WitnessAssistance with
+      witnessAssistanceGovernedByMagistratesCourtsAct := False }
+
+example : ¬ Regulation34Compliant regulation34WitnessRuleNotApplied := by
+  simp [Regulation34Compliant, regulation34WitnessRuleNotApplied,
+    regulation34WitnessAssistance, regulation34NoOrderDespiteEligibility]
 
 example :
     Regulation35Compliant
