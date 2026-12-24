@@ -34,3 +34,16 @@
 ## 5. A5 disposition
 
 This audit advances the child-term consumer inventory but does **not** close A5. Section 4(4) has a bounded capacity predicate; s 5(1A)(a) and (b) retain open identity/evidence links. Other child uses across the Act, Regulations, forms and delegated instruments remain subject to the full consumer reconciliation.
+
+## 6. Implementation update — identity and age continuity
+
+The previously identified s 5 identity gaps are now addressed at the formal model boundary:
+
+- `Section5FamilyAdvocateChildIdentityLink` binds the affected child to the investigation subject and requires `IsChild` under an investigation order.
+- `Section5DesignatedSocialWorkerChildIdentityLink` binds the proceedings child to the care/protection-assessment subject and requires `IsChild` under an investigation order.
+- Both links preserve the conditional nature of the court's power. No investigation order means no identity or age requirement is activated by these wrappers.
+- `Section4ChildApplicationSubjectLink` binds the s 4(4) child to the application subject and the child named in the application record. The applicant may still be a different person acting on the child's behalf.
+
+The executable regression suite includes valid age-17 cases, age-18 negatives, wrong-child negatives, both s 4(4) applicant modes and no-order s 5(1A) boundary cases. The implementation record is `source/section-4-5-child-identity-age-continuity-2026-12-24.md`.
+
+**Residual limitation:** age remains a supplied model input, and identity tokens remain correlation values; neither authenticates a real person's age or identity. The designated-worker route still requires E2 verification of the incorporated Children's Act version and s 47 designation regime. U-088 remains open pending exact-head CI and broader consumer review.
