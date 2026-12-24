@@ -2129,3 +2129,5 @@ The s 5B(6) model now carries the provider identity chain from the removal-order
 
 These additions close two specific identity/record-correlation gaps, not the entire s 5B semantic audit. They do not establish actual service, real-world identity, authorship, authenticity, admissibility or truth. Exact-head CI for code head `ef01425b9255bd62debe934d0d13ad37d8e20964` remains pending confirmation.
 
+The s 5B(6) provider identity join is conditional on an actual application to vary or set aside; when no challenge is made, the identity fields do not activate. Notification identity is conditional on a variation/set-aside order being made. This avoids converting dormant procedural facts into mandatory conditions. See the updated [section 5B(6) implementation note](../source/section-5b-6-provider-challenge-and-evidence-continuity-2026-12-24.md). Exact-head CI for the refined code is pending.
+
