@@ -981,3 +981,8 @@ Code commits: `e9c5a2feadd5428b3930a44441626c2d0e87362f` (Reporting) and `eb637f
 
 
 **Exact-head CI checkpoint:** workflow [51677340679](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51677340679) for code head `eb637f98db3bf00e6b8baeefcf1f1f68947945d1` has passed whitespace validation, proof-hole scan, Lake workspace resolution and full Lean build. The executable model inventory is still running; the tranche is not yet accepted.
+
+
+## Section 1 definition-to-report continuity — 25 December 2026
+
+Added incident and complainant identity fields to the section 2A and section 2B report facts. Added `Section2AReportDefinitionLink` and `Section2BReportDefinitionLink`, each requiring the relevant reporting route to be compliant, the section 1 domestic-violence definition to qualify, and the report's incident and complainant identities to match the classification's incident and target. Regression coverage includes valid s 2A and s 2B joins, wrong incident, wrong complainant, and a s 2A definition failing the separate harm/reasonable-belief threshold. This joins a report to the definition evidence it references; it does not turn a report into a judicial finding. Code commits: `520acd2d418302f121888b4e3dd89613007c9580` and `eca78df44f301f3a8576472fadd4e2729b358fa0`. The preceding increment passed exact-head workflow [51677340679](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51677340679). No workflow run is yet returned for this newer code head; acceptance withheld pending exact-head CI.
