@@ -14,7 +14,7 @@ The next task must be selected from the [controlling checklist](docs/OUTSTANDING
 
 ## Latest formalisation correction — section 17(3) cross-reference (24 December 2026)
 
-The official Act 14/2021 Gazette and Department of Justice consolidation both confirm that s 17(3) cites s 5B(11)(a)–(d), matching the four offence paragraphs. The former U-077 discrepancy was a source-note/model error. `Offences.lean` and `Verification.lean` now encode and prove the exact correspondence. Source record: [U-077 correction](source/section-17-s5b-cross-reference-verification-correction-2026-12-24.md). Exact-head CI remains pending after a separate s 5B verification-proof correction.
+The official Act 14/2021 Gazette and Department of Justice consolidation both confirm that s 17(3) cites s 5B(11)(a)–(d), matching the four offence paragraphs. The former U-077 discrepancy was a source-note/model error. `Offences.lean` and `Verification.lean` now encode and prove the exact correspondence. Source record: [U-077 correction](source/section-17-s5b-cross-reference-verification-correction-2026-12-24.md). Exact-head full CI [51634289768](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51634289768) passed, including the full Lean build and executable model inventory; a preceding s 5B verification-proof defect was corrected before this accepted head.
 
 ## Previous A1/B1 source increment — section 16 disposition (24 December 2026)
 
