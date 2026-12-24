@@ -1357,7 +1357,9 @@ example :
         residenceEvidence := none
         relationEvidence := none } } } := by
   simp [Section4ComplainantDefinitionLinkedCompliant,
-    Section4ApplicationPermitted, ComplainantDefinitionAssessment.Qualifies, IsChild]
+    Section4ApplicationPermitted, ComplainantDefinitionAssessment.Qualifies, IsChild,
+    DomesticRelationshipResidenceDefinitionLinked,
+    DomesticRelationshipEstablished, RelationshipBasis.toStatutoryRoute]
 
 /-- Section 1's child-in-care extension permits the child to be the
 identified complainant-applicant without requiring the child independently
@@ -1396,7 +1398,9 @@ example :
         residenceEvidence := none
         relationEvidence := none } } } := by
   simp [Section4ComplainantDefinitionLinkedCompliant,
-    Section4ApplicationPermitted, ComplainantDefinitionAssessment.Qualifies, IsChild]
+    Section4ApplicationPermitted, ComplainantDefinitionAssessment.Qualifies, IsChild,
+    DomesticRelationshipResidenceDefinitionLinked,
+    DomesticRelationshipEstablished, RelationshipBasis.toStatutoryRoute]
 
 /-- A different person's complainant assessment cannot qualify the
 identified section 4(1) applicant. -/
@@ -1434,7 +1438,9 @@ example :
         residenceEvidence := none
         relationEvidence := none } } } := by
   simp [Section4ComplainantDefinitionLinkedCompliant,
-    Section4ApplicationPermitted, ComplainantDefinitionAssessment.Qualifies, IsChild]
+    Section4ApplicationPermitted, ComplainantDefinitionAssessment.Qualifies, IsChild,
+    DomesticRelationshipResidenceDefinitionLinked,
+    DomesticRelationshipEstablished, RelationshipBasis.toStatutoryRoute]
 
 /-- A person aged eighteen is not a "child" for the section 1
 child-in-care extension, even where the care relationship exists. -/
@@ -1550,7 +1556,9 @@ example :
         residenceEvidence := none
         relationEvidence := none } } } := by
   simp [Section4ComplainantDefinitionLinkedCompliant,
-    Section4ApplicationPermitted, ComplainantDefinitionAssessment.Qualifies, IsChild]
+    Section4ApplicationPermitted, ComplainantDefinitionAssessment.Qualifies, IsChild,
+    DomesticRelationshipResidenceDefinitionLinked,
+    DomesticRelationshipEstablished, RelationshipBasis.toStatutoryRoute]
 
 /-- Section 4(2): both available relief and the criminal-complaint right
 must be explained to the unrepresented applicant. -/
