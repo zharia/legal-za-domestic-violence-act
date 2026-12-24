@@ -31,3 +31,8 @@ Positive issued-order/same-term/same-respondent case. Negative cases reject an u
 ## Verification
 
 Code head: `046e69a6b1ffe06f2b80e4a6b2f92bbb541e97ac`. Exact-head CI pending. The initial theorem-projection correction and subsequent s 7 term-validity refinement are both included in this head. This closes only the identified s 17(1)(a) linkage gap; full order-term semantics, criminal proof and independent legal review remain open.
+
+
+## Exact-head verification — accepted bounded increment
+
+Latest code head `046e69a6b1ffe06f2b80e4a6b2f92bbb541e97ac` passed exact-head full CI [51687213879](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51687213879), including whitespace validation, proof-hole scan, Lake workspace resolution, full Lean build and executable model inventory. This accepts only the s 17(1)(a) issued-order/term/respondent linkage and modeled s 7 prohibition validity gate.
