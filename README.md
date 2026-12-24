@@ -1086,3 +1086,7 @@ The s 1 “court” definition is now linked to the three mandatory final-order 
 
 
 **Section 17(1)(d) declaration link:** the declaration alternative is now bound to the same DVA application and declarant and remains gated to conduct on or after 3 April 2024. The s 8(4)(a) affidavit route is separately linked to the affidavit presented with the warrant. Source: [declaration/application identity link](source/section-17-1-d-declaration-application-identity-link-2026-12-25.md). Combined code head `19eb7bb8a33a1ce57a6f5c084d6a3408ed080c17`; exact-head CI pending.
+
+## Latest A5 increment — section 1 capture definition consumed by section 5(3)(c) (25 December 2026)
+
+The interim-order capture duty now uses the actual defined capture predicate, bound to the same order document and responsible clerk. The model requires the integrated repository, prescribed manner, prescribed format and storage, and activates only when an interim order is issued. Positive and negative regressions cover document/actor mismatch, missing format and the no-order boundary. Source note: [section 1 capture definition → section 5 order link](source/section-1-capture-definition-section-5-order-link-2026-12-25.md). Code head d3d058ed0960c9ea6f519c71dac9ca6cbfbea424 CI [51689552942](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51689552942) was in progress; the documentation-head run [51689572127](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51689572127) was queued. A5 and the whole Act remain incomplete.
