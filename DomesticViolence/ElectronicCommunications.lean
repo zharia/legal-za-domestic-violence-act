@@ -383,4 +383,33 @@ theorem section5b_removal_challenge_evidence_requires_same_record_item
       link.additionalAffidavitIdentity = link.recordEvidenceIdentity :=
   h.2 hReceived
 
+/-- The s 5B(6) challenge is the continuation of the same provider-specific
+removal process: the service hosting/disclosing the communication, removal
+order recipient, provider served, and challenge applicant must remain one
+provider identity. The challenge branch remains inactive unless an
+application is actually made. -/
+structure Section5BRemovalChallengeContinuityLink where
+  removalOrderLink : Section5BRemovalOrderProviderIdentityLink
+  challengeLink : Section5BRemovalChallengeProviderIdentityLink
+
+def Section5BRemovalChallengeContinuityLinked
+    (link : Section5BRemovalChallengeContinuityLink) : Prop :=
+  Section5BRemovalOrderProviderIdentityLinked link.removalOrderLink ∧
+    Section5BRemovalChallengeProviderIdentityLinked link.challengeLink ∧
+    link.removalOrderLink.removalOrderRecipientIdentity =
+      link.challengeLink.removalOrderRecipientIdentity
+
+theorem section5b_removal_challenge_continues_host_provider_identity
+    (link : Section5BRemovalChallengeContinuityLink)
+    (h : Section5BRemovalChallengeContinuityLinked link)
+    (hApplies : link.challengeLink.facts.providerAppliesToVaryOrSetAside) :
+    link.removalOrderLink.hostingOrDisclosureProviderIdentity =
+      link.challengeLink.challengeApplicantProviderIdentity := by
+  calc
+    link.removalOrderLink.hostingOrDisclosureProviderIdentity =
+        link.removalOrderLink.removalOrderRecipientIdentity := h.1.2.2
+    _ = link.challengeLink.removalOrderRecipientIdentity := h.2.2
+    _ = link.challengeLink.challengeApplicantProviderIdentity :=
+      (h.2.1.2.2 hApplies).2.1
+
 end DomesticViolenceAct
