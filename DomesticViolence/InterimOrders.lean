@@ -109,7 +109,7 @@ theorem section5_family_advocate_requires_same_child
     (h : Section5FamilyAdvocateChildIdentityLinked link)
     (hOrder : link.facts.courtOrdersWelfareInvestigation) :
     link.affectedChildIdentity = link.investigationSubjectChildIdentity :=
-  h.2 hOrder
+  (h.2 hOrder).1
 
 theorem section5_family_advocate_rejects_wrong_child
     (link : Section5FamilyAdvocateChildIdentityLink)
@@ -190,7 +190,7 @@ theorem section5_designated_social_worker_requires_same_child
     (h : Section5DesignatedSocialWorkerChildIdentityLinked link)
     (hOrder : link.facts.courtOrdersSocialWorkerInvestigation) :
     link.proceedingsChildIdentity = link.careProtectionAssessmentChildIdentity :=
-  h.2 hOrder
+  (h.2 hOrder).1
 
 theorem section5_designated_social_worker_rejects_wrong_child
     (link : Section5DesignatedSocialWorkerChildIdentityLink)
