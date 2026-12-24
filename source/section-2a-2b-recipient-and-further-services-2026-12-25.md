@@ -15,3 +15,6 @@ Code commits: `e9c5a2feadd5428b3930a44441626c2d0e87362f` (Reporting) and `eb637f
 ## Boundaries
 
 Identity keys are correlation inputs, not authentication. The model does not prove that services were actually provided, that risk assessment was substantively adequate, or that the report's contents were true. The s 2B recipient-stage example is a structural demonstration, not evidence of a particular real-world report. Broader source reconciliation, A1/A3 and independent legal review remain open.
+
+
+**Exact-head CI checkpoint:** workflow [51677340679](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51677340679) for code head `eb637f98db3bf00e6b8baeefcf1f1f68947945d1` has passed whitespace validation, proof-hole scan, Lake workspace resolution and full Lean build. The executable model inventory is still running; the tranche is not yet accepted.
