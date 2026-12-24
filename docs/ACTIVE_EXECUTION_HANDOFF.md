@@ -873,6 +873,6 @@ Added to main:
 
 Latest code head: 3eb4f70392becf8afb8f82eb2e3e4ef55f072835.
 
-Verification correction: the initial age-link build exposed two projection errors: the same-child extraction theorems returned the new (identity equality ∧ IsChild) pair where the prior theorem signatures expected identity equality alone. Both now project the first conjunct explicitly. Exact-head CI for the corrected code is pending; the earlier failed runs are not acceptance evidence. Do not close U-088 until full CI, including executable model inventory, passes.
+Verification correction: the initial age-link build exposed two projection errors: the same-child extraction theorems returned the new (identity equality ∧ IsChild) pair where the prior theorem signatures expected identity equality alone. Both now project the first conjunct explicitly. Exact-head full CI [51662262757](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51662262757) passed for code head `3eb4f70392becf8afb8f82eb2e3e4ef55f072835`, including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The earlier projection-error runs are superseded. The bounded s 4/s 5 identity-and-age implementation is accepted; U-088 remains open for E2 Children’s Act version verification and wider child-consumer review.
 
 Source record: source/section-4-5-child-identity-age-continuity-2026-12-24.md.
