@@ -734,3 +734,8 @@ The B1 source-unit register has been reconciled to the enacted 1998 Act and Act 
 ## Latest source formalisation tranche — sections 4 and 4A
 
 The B1 register now has primary-Gazette and parent-child reconciliation for 49 labelled units plus two component headings across ss 4 and 4A. The audit preserves representative-applicant consent exceptions, the independent child application route, and the distinct judicial, service, notification and repository stages of safety-monitoring notices. See [the reconciliation note](source/b1-primary-source-reconciliation-sections-4-and-4a-2026-12-24.md). Repository capture duties are recorded without presuming commencement or operational readiness of s 6A. Next: ss 5 and 5A.
+
+
+## Latest source formalisation tranche — sections 5 and 5A
+
+The B1 register now records primary-source version and hierarchy reconciliation for 36 labelled units in s 5 and 11 labelled units in s 5A. The note preserves the historical 2003 s 5(1A) versus the current 2021 whole-section replacement, the cumulative interim-order threshold, the issued-order/no-order branches, separate service-return stages, and s 5A's subpoena, attendance and offence conditions. See [the reconciliation note](source/b1-primary-source-reconciliation-sections-5-and-5a-2026-12-24.md). B2 semantic acceptance remains outstanding. Next: ss 5B and 5C.
