@@ -17344,4 +17344,31 @@ example : ¬ Regulation1VersionedSignatureCompliant
     QualifiesAsSignUnderRegulation1, RegulationDateOnOrAfter,
     RegulationDateBefore, regulation1TestCurrentOrdinarySignature]
 
+
+/-! Regulation 1(1) Act-defined-term default and context override. -/
+
+example : Regulation1ActDefinedTermUseCompliant
+    { actMeaningAssigned := True
+      contextOtherwiseIndicates := False
+      actMeaningApplied := True } := by
+  simp [Regulation1ActDefinedTermUseCompliant]
+
+example : ¬ Regulation1ActDefinedTermUseCompliant
+    { actMeaningAssigned := True
+      contextOtherwiseIndicates := False
+      actMeaningApplied := False } := by
+  simp [Regulation1ActDefinedTermUseCompliant]
+
+example : Regulation1ActDefinedTermUseCompliant
+    { actMeaningAssigned := True
+      contextOtherwiseIndicates := True
+      actMeaningApplied := False } := by
+  simp [Regulation1ActDefinedTermUseCompliant]
+
+example : Regulation1ActDefinedTermUseCompliant
+    { actMeaningAssigned := False
+      contextOtherwiseIndicates := False
+      actMeaningApplied := False } := by
+  simp [Regulation1ActDefinedTermUseCompliant]
+
 end DomesticViolenceAct
