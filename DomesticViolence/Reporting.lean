@@ -139,8 +139,6 @@ def Section2AProtectedComplainantLinkedCompliant
     link.reportLink.definitionFacts.classification.target =
       link.qualification.personIdentity
 
-/-- The section 2B route consumes the same protected-person status relation,
-without changing its independent adult-reporter or recipient requirements. -/
 
 
 
