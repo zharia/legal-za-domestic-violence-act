@@ -2264,3 +2264,6 @@ The section 1 court qualification is now consumed by the three s 5C functions: p
 ### DVA section 1 “court” — section 6 final-order decisions
 
 The s 1 “court” qualification is now consumed by the three mandatory final-order routes in s 6(1), (1A) and (4). `Section6FinalOrderCourtDefinitionLink` binds proceeding court, final-order decision-maker and qualification record to one identity satisfying `IsDvaCourt`. Separate wrappers preserve the three distinct statutory gateways. Positive and negative regressions are in `Verification.lean`. Source: `source/section-1-court-definition-section-6-final-order-link-2026-12-25.md`. Exact-head CI pending.
+
+
+**Section 6 extension:** the court-definition link also composes with the s 6(2) opposed hearing, s 6(2A) interim non-appearance route, s 6(2B) no-interim route and s 6(3)(b) protected-questioning power. Qualification is conditional on each event; s 6(5)–(6) clerk/service/capture administration remains distinct. Source note: `source/section-1-court-definition-section-6-final-order-link-2026-12-25.md`. Expanded code head `eb55176700a621422919bcd640ecc62f3cdfb0b0`; exact-head CI pending.
