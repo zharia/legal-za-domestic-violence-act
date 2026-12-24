@@ -9227,6 +9227,96 @@ example : Section12CourtDefinitionLinkedJurisdiction
   simp [Section12CourtDefinitionLinkedJurisdiction,
     IsDvaCourt, Section12HasTerritorialJurisdiction]
 
+/-- The date-sensitive s 12 route also requires the section 1 DVA-court
+qualification and the same territorial district. The amended study gateway
+is retained; the original version's exclusion remains in the underlying
+date-sensitive predicate. -/
+example : Section12VersionedCourtDefinitionLinkedJurisdiction
+    { jurisdiction := {
+        date := ⟨2023,4,14⟩
+        courtArea := 12
+        territorialConnections := [{
+          party := .respondent
+          basis := .study
+          area := 12
+          durationDays := 0 }]
+        causeOfActionArea := 13 }
+      courtQualification := {
+        isMagistratesCourt := True
+        isForDistrict := True
+        contemplatedByMagistratesCourtsAct := True
+        districtIdentity := 12 } } := by
+  simp [Section12VersionedCourtDefinitionLinkedJurisdiction,
+    Section12VersionedHasTerritorialJurisdiction,
+    Section12VersionedConnectionBasisAllowed,
+    Section12DateBefore, IsDvaCourt]
+
+/-- The date-sensitive study gateway cannot bypass the district identity
+of the qualified DVA court. -/
+example : ¬ Section12VersionedCourtDefinitionLinkedJurisdiction
+    { jurisdiction := {
+        date := ⟨2023,4,14⟩
+        courtArea := 12
+        territorialConnections := [{
+          party := .respondent
+          basis := .study
+          area := 12
+          durationDays := 0 }]
+        causeOfActionArea := 13 }
+      courtQualification := {
+        isMagistratesCourt := True
+        isForDistrict := True
+        contemplatedByMagistratesCourtsAct := True
+        districtIdentity := 99 } } := by
+  simp [Section12VersionedCourtDefinitionLinkedJurisdiction,
+    Section12VersionedHasTerritorialJurisdiction,
+    Section12VersionedConnectionBasisAllowed,
+    Section12DateBefore, IsDvaCourt]
+
+/-- A non-Magistrates' Court cannot invoke the date-versioned territorial
+gateway, even when the connection and district otherwise match. -/
+example : ¬ Section12VersionedCourtDefinitionLinkedJurisdiction
+    { jurisdiction := {
+        date := ⟨2023,4,14⟩
+        courtArea := 12
+        territorialConnections := [{
+          party := .complainant
+          basis := .residenceTemporary
+          area := 12
+          durationDays := 0 }]
+        causeOfActionArea := 13 }
+      courtQualification := {
+        isMagistratesCourt := False
+        isForDistrict := True
+        contemplatedByMagistratesCourtsAct := True
+        districtIdentity := 12 } } := by
+  simp [Section12VersionedCourtDefinitionLinkedJurisdiction,
+    Section12VersionedHasTerritorialJurisdiction,
+    Section12VersionedConnectionBasisAllowed,
+    Section12DateBefore, IsDvaCourt]
+
+/-- The original statutory version still excludes study as a territorial
+connection even when the court itself is correctly qualified. -/
+example : ¬ Section12VersionedCourtDefinitionLinkedJurisdiction
+    { jurisdiction := {
+        date := ⟨2023,4,13⟩
+        courtArea := 12
+        territorialConnections := [{
+          party := .respondent
+          basis := .study
+          area := 12
+          durationDays := 0 }]
+        causeOfActionArea := 13 }
+      courtQualification := {
+        isMagistratesCourt := True
+        isForDistrict := True
+        contemplatedByMagistratesCourtsAct := True
+        districtIdentity := 12 } } := by
+  simp [Section12VersionedCourtDefinitionLinkedJurisdiction,
+    Section12VersionedHasTerritorialJurisdiction,
+    Section12VersionedConnectionBasisAllowed,
+    Section12DateBefore, IsDvaCourt]
+
  each territorial gateway is alternative,
 zero-duration connections are not excluded, and national enforceability is
 separate from the granting court's territorial jurisdiction. -/
