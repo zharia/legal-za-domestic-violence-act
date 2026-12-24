@@ -40,9 +40,10 @@ The model deliberately does not impose the Form 6A non-service rule retrospectiv
 
 The first implementation exposed incorrect Lean conjunction projections in the proof layer. CI failures were inspected and the projections repaired; no failed build was treated as success. The exact-head full CI run for the final code head is pending and must be recorded below before this increment is considered verified.
 
-- Code head: `372113da7eb9e3c0f919762588cfb81900bd0014`
-- Exact-head run: pending
-- Required checks: pinned Lean toolchain, full aggregate build, proof-hole scan and executable model inventory.
+- Verified code head: `03344c1420eef205dd5e69aebd0214f53758d00a`
+- Exact-head full CI: [run 51479331611](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51479331611) — **success**.
+- Checks passed: pinned Lean toolchain, patch whitespace, admitted-proof/proof-hole scan, Lake workspace resolution, full aggregate Lean build and executable model inventory.
+- The failed intermediate runs are retained in Actions history: initial proof-projection errors and then a missing `norm_num` tactic/unsynthesised `Decidable` in the concrete regression. The final proof explicitly unfolds the predicates with `simp`; the successful run is exact-head and supersedes those failures.
 
 ## Remaining Form 6A work
 
