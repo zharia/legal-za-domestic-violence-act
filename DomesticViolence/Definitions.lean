@@ -828,9 +828,27 @@ def HarassmentTargetDefinitionLinked (f : HarassmentFacts) : Prop :=
         evidence.complainant = f.complainantIdentity ∧
         IsRelatedPersonByStatutoryDefinition evidence
 
-def HarassmentQualifies (f : HarassmentFacts) : Prop :=
+/-- The trailing "which inspires the belief" clause in section 1(1)(a)
+admits two syntactic scopes: it may qualify both listed alternatives, or
+only the immediately preceding loitering alternative. Keep that choice
+explicit until independent legal interpretation resolves it. -/
+inductive HarassmentParagraphABeliefScope
+  | bothFollowingAndLoitering
+  | loiteringOnly
+  deriving DecidableEq, Repr
+
+/-- Evaluate harassment while making the disputed scope of the paragraph
+1(1)(a) belief clause an explicit parameter. The loitering limb requires
+the belief condition under either reading. -/
+def HarassmentQualifiesUnder
+    (beliefScope : HarassmentParagraphABeliefScope)
+    (f : HarassmentFacts) : Prop :=
   match f.mechanism with
-  | .followingWatchingStalkingPursuingAccosting
+  | .followingWatchingStalkingPursuingAccosting =>
+      HarassmentTargetDefinitionLinked f ∧
+      f.followingOrLoiteringIsUnreasonable ∧
+      (beliefScope = .loiteringOnly ∨
+        f.followingOrLoiteringInspiresBeliefOfHarmOrPropertyDamage)
   | .loiteringNearRelevantPlace =>
       HarassmentTargetDefinitionLinked f ∧
       f.followingOrLoiteringIsUnreasonable ∧
@@ -869,6 +887,12 @@ def HarassmentQualifies (f : HarassmentFacts) : Prop :=
       f.target = .complainant ∧ f.relatedPersonEvidence = none ∧
       f.communicationMadeAvailableToAnotherPersonConcerningComplainant ∧
       f.disclosureEffect.isSome
+
+/-- Existing default interpretation: the paragraph 1(1)(a) belief clause
+applies to both following and loitering. This is retained as the default
+until the statutory scope question receives independent legal review. -/
+def HarassmentQualifies (f : HarassmentFacts) : Prop :=
+  HarassmentQualifiesUnder .bothFollowingAndLoitering f
 
 inductive SexualHarassmentMechanism
   | unwelcomeSexualAttention
