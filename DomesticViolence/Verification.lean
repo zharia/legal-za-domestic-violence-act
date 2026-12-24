@@ -214,9 +214,9 @@ example :
         personWhoMayFurnishInformationInPrivateResidence := True
         reasonableSuspicionAssessment := {
           basis := {
-            evidenceSourceIdentified := False
-            factsAvailableAtDecision := False
-            relevantFactorsConsidered := False
+            evidenceSourceIdentified := True
+            factsAvailableAtDecision := True
+            relevantFactorsConsidered := True
             reasonsRecorded := False }
           decisionMaker := .sapsMember
           reasonableSuspicionFound := True }
@@ -501,8 +501,11 @@ example (f : Section3AEntryFacts) (h : Section3AMayEnter f) :
     f.reportReceived ∧ f.allegedOffenceContainsPhysicalViolenceElement ∧
     f.personWhoMayFurnishInformationInPrivateResidence ∧
     f.reasonableSuspicionAssessment.Determined ∧
-    f.reasonableSuspicionAssessment.decisionMaker = .sapsMember :=
-  ⟨h.2.1,h.2.2.1,h.2.2.2.2.1,h.2.2.2.2.2.1,h.2.2.2.2.2.2.1⟩
+    f.reasonableSuspicionAssessment.basis.Supported ∧
+    f.reasonableSuspicionAssessment.decisionMaker = .sapsMember := by
+  rcases h with ⟨member, report, offence, incident, personInResidence,
+    suspicion, supported, actor, warrantless, purpose⟩
+  exact ⟨report, offence, personInResidence, suspicion, supported, actor⟩
 
 /-- Regression: the section 3A entry gateway cannot be satisfied
 without the person-who-may-furnish-information being in a private residence. -/
@@ -523,8 +526,11 @@ example (f : Section3AEntryFacts) (h : Section3AEntryProcedureCompliant f)
     (used : f.forceUsed) :
     f.occupierRefusedAdmission ∧ f.resistanceAgainstEntry ∧
       f.forceNecessityAssessment.Determined ∧
-      f.forceNecessityAssessment.decisionMaker = .sapsMember :=
-  section3a_force_requires_refusal_and_resistance f h used
+      f.forceNecessityAssessment.basis.Supported ∧
+      f.forceNecessityAssessment.decisionMaker = .sapsMember := by
+  rcases section3a_force_requires_refusal_and_resistance f h used with
+    ⟨refused, resisted, determined, supported, actor⟩
+  exact ⟨refused, resisted, determined, supported, actor⟩
 
 /-- Regression: force cannot be treated as section 3A-compliant where
 admission was not refused. -/
@@ -543,6 +549,7 @@ subject to a necessity assessment by the SAPS member. -/
 example (f : Section3AEntryFacts) (h : Section3AEntryProcedureCompliant f)
     (used : f.forceUsed) :
     f.forceNecessityAssessment.Determined ∧
+      f.forceNecessityAssessment.basis.Supported ∧
       f.forceNecessityAssessment.decisionMaker = .sapsMember :=
   section3a_force_is_limited_by_necessity f h used
 
