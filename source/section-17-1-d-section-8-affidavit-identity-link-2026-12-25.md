@@ -33,3 +33,8 @@ Code head: `314e56d903f939761ea23a91aead63d1b1746935`. Exact-head CI queued. Thi
 ## Companion declaration route
 
 The declaration alternative is now separately represented by `Section17ApplicationDeclarationEvidence`, `Section17ApplicationDeclarationFalseStatementLink` and `Section17ApplicationDeclarationLinkedOffenceCommitted`. It joins a post-3-April-2024 declaration to the same DVA application and declarant, while inheriting material-falsity and wilfulness from the versioned offence predicate. See `source/section-17-1-d-declaration-application-identity-link-2026-12-25.md`. Combined code head: `19eb7bb8a33a1ce57a6f5c084d6a3408ed080c17`; exact-head CI pending.
+
+
+## Combined exact-head verification — accepted bounded increment
+
+Combined code head `19eb7bb8a33a1ce57a6f5c084d6a3408ed080c17` passed exact-head full CI [51688352232](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51688352232), including whitespace validation, proof-hole scan, Lake workspace resolution, full Lean build and executable model inventory. This accepts the affidavit and declaration identity interfaces within their stated limits; it does not establish real-world document authenticity or criminal proof.
