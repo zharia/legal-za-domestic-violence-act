@@ -171,10 +171,11 @@ def ScheduleSuperiorCourtsActRequiredConsentAuthority
   | .headOfCourt => .chiefJustice
   | .chiefJustice => .presidentOfSupremeCourtOfAppeal
 
-/-- Schedule amendment to Superior Courts Act s 47(1). The DVA exception
-qualifies only the summons/notice-of-motion prohibition. A civil subpoena
-remains subject to the role-specific consent requirement, even in a DVA
-application. -/
+/-- Schedule amendment to Superior Courts Act s 47(1), DVA Schedule
+source unit DVA:schedule:SCA:s47(1):L2209 (Act 14/2021 s 27, effective
+14 April 2023). The DVA exception qualifies only the summons/notice-of-motion
+prohibition. A civil subpoena remains subject to the role-specific consent
+requirement, even in a DVA application. -/
 structure ScheduleSuperiorCourtsActSection47Facts where
   proceedingIsDomesticViolenceActApplication : Prop
   civilSummonsOrNoticeOfMotionAgainstJudge : Prop
