@@ -8448,6 +8448,83 @@ example : Section9ForfeitureDecisionCompliant section9ForfeitureWithoutCourtOrde
   classical
   decide
 
+
+/-! ## Section 9(3)(a)-(b) retention and return regressions -/
+
+def section9ValidRespondentReturn : Section9ReturnDecisionFacts := {
+  weaponIdentity := 71
+  seizedWeaponIdentity := 71
+  respondentIdentity := 10
+  ownerIdentity := 10
+  respondentIsOwner := True
+  returnRecipientIdentity := 10
+  courtDeterminedRetentionPeriodUnits := 12
+  elapsedRetentionPeriodUnits := 12
+  courtOrdersReturn := True
+  courtImposedReturnConditions := True
+  returnConditionsSatisfied := True
+  weaponReleasedFromCustody := True
+  weaponActuallyReturned := True
+}
+
+example : Section9ReturnDecisionCompliant section9ValidRespondentReturn := by
+  classical
+  decide
+
+def section9ValidOwnerReturn : Section9ReturnDecisionFacts :=
+  { section9ValidRespondentReturn with
+      respondentIdentity := 10
+      ownerIdentity := 20
+      respondentIsOwner := False
+      returnRecipientIdentity := 20 }
+
+example : Section9ReturnDecisionCompliant section9ValidOwnerReturn := by
+  classical
+  decide
+
+/-- The court-determined retention period must have elapsed before release;
+no fixed number or unit is imposed by the model. -/
+def section9PrematureRelease : Section9ReturnDecisionFacts :=
+  { section9ValidRespondentReturn with elapsedRetentionPeriodUnits := 11 }
+
+example : ¬ Section9ReturnDecisionCompliant section9PrematureRelease := by
+  classical
+  decide
+
+/-- Expiry of retention alone does not authorise a return without a court
+order. -/
+def section9ReturnWithoutCourtOrder : Section9ReturnDecisionFacts :=
+  { section9ValidRespondentReturn with courtOrdersReturn := False }
+
+example :
+    ¬ Section9ReturnDecisionCompliant section9ReturnWithoutCourtOrder := by
+  classical
+  decide
+
+def section9ReturnToWrongOwner : Section9ReturnDecisionFacts :=
+  { section9ValidOwnerReturn with returnRecipientIdentity := 10 }
+
+example : ¬ Section9ReturnDecisionCompliant section9ReturnToWrongOwner := by
+  classical
+  decide
+
+def section9ReturnWithUnmetCondition : Section9ReturnDecisionFacts :=
+  { section9ValidRespondentReturn with returnConditionsSatisfied := False }
+
+example :
+    ¬ Section9ReturnDecisionCompliant section9ReturnWithUnmetCondition := by
+  classical
+  decide
+
+def section9ReturnForDifferentWeapon : Section9ReturnDecisionFacts :=
+  { section9ValidRespondentReturn with weaponIdentity := 72 }
+
+example :
+    ¬ Section9ReturnDecisionCompliant section9ReturnForDifferentWeapon := by
+  classical
+  decide
+
+
 end DomesticViolenceAct
 
 
