@@ -11131,7 +11131,7 @@ example : Regulation10Compliant regulation10InitialFailureThenService := by
   simp [Regulation10Compliant, Regulation10OperationalCompliant,
     Regulation10ReportCompliant, Regulation10Form10OrderCompliant,
     Regulation10IdentityLinked, regulation10ValidForm10Order,
-    regulation10UnservedForm10Order, regulation10InitialFailureThenService]
+    regulation10UnservedForm10Order, regulation10InitialFailureThenService, RegulationDateOnOrAfter, RegulationDateBefore]
 
 /-- Regulation 10(5)(b)(v): a non-service return follows inability despite
 the complainant-assistance step, not merely an initial unsuccessful attempt. -/
@@ -11210,7 +11210,7 @@ example : Regulation10Compliant regulation10UnservedDespiteAssistance := by
   simp [Regulation10Compliant, Regulation10OperationalCompliant,
     Regulation10ReportCompliant, Regulation10Form10OrderCompliant,
     Regulation10IdentityLinked, regulation10ValidForm10Order,
-    regulation10UnservedForm10Order, regulation10UnservedDespiteAssistance]
+    regulation10UnservedForm10Order, regulation10UnservedDespiteAssistance, RegulationDateOnOrAfter, RegulationDateBefore]
 
 /-- Form 10 requires entry into the joint residence and reasonable force
 only when the assigned member is prevented from seeing the complainant. -/
