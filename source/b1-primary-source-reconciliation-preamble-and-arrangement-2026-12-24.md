@@ -77,7 +77,7 @@ The earlier supplement described the Arrangement titles as identifying “35 com
 - Domestic Violence Act 116 of 1998, GG 19537, 2 December 1998, printed folio 2: https://www.gov.za/sites/default/files/gcis_document/201409/a116-980.pdf
 - Parliament-hosted facsimile of the same original Gazette: https://www.parliament.gov.za/storage/app/media/Acts/1998/Act_116_of_1998_Domestic_Violence_Act.pdf
 - Domestic Violence Amendment Act 14 of 2021, GG 45824, 28 January 2022, s 1, printed folios 2 and 4: https://www.justice.gov.za/legislation/acts/2021-014.pdf
-- Proclamation R.117 of 2023, GG 48419, 14 April 2023, printed folio 3: https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571proc117-DVAA-Commencement.pdf
+- Proclamation R.117 of 2023, GG 48419, 14 April 2023, printed folio 3: https://www.gov.za/sites/default/files/gcis_document/202304/48419rg11571proc117.pdf
 - Existing page-image checked retained-text collation: `source/long-title-and-preamble-retained-text-collation.md`
 - Existing original instrument folio index: `source/original-act-gazette-reconciliation.md`
 - Existing structural inventory: `source/b1-preamble-and-schedule-source-units-2026-12-23.md`
