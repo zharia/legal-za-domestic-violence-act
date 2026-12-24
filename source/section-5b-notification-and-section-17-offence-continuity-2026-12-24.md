@@ -72,3 +72,8 @@ The new code added after that passing head is not yet accepted. Obtain and inspe
 The respondent-notification failure model now represents absence of a notification event explicitly, rather than relying only on a malformed or late timestamp. The offence trigger remains conditional on information first having been furnished to the court. A positive late-notice case and an absent-notice case are separately represented.
 
 The corresponding latest code commit is c5ea32dfa6ecb1ebb2b6c875028776b39ff6946c. The earlier exact-head run 51668447468 applies to code head 21150761a1cca1bae3af0dc24d4a3d95f299cb87, not this subsequent refinement. Exact-head verification of c5ea32dfa6ecb1ebb2b6c875028776b39ff6946c remains outstanding.
+
+
+## Regression proof correction
+
+Exact-head workflow 51668447468 for code head 21150761a1cca1bae3af0dc24d4a3d95f299cb87 passed the full Lean build but the executable inventory identified five additional regression fixtures in Section5BServiceTiming using decide without synthesized Decidable instances. They were rewritten as explicit simp proofs. Latest code head: 9d5418775c30380a9fabbfa9fecde2365aeb8123. Exact-head CI is pending.
