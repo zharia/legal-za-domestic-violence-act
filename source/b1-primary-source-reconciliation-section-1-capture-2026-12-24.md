@@ -38,7 +38,7 @@ Existing candidate model:
 
 The conjunction in `IsDvaCapture` corresponds to the definition's cumulative manner/format structure. The qualification record also carries a `DocumentId`.
 
-**A5/B2 residual:** repository-wide code search finds no operative consumer of `CaptureQualification` or `IsDvaCapture` outside their definition and verification examples. The actual capture duties in ss 4, 4A, 5 and 6 are represented by their own record/event fields; they are not yet linked to the s 1 qualification. The presence of `DocumentId` in the qualification record also does not by itself establish identity continuity between each statutory capture duty and the document asserted to have been stored. This is an A5 consumer/identity task, not a reason to add an extra element to the statutory definition.
+**A5/B2 residual at initial audit:** repository-wide code search found no operative consumer of `CaptureQualification` or `IsDvaCapture` outside their definition and verification examples. Subsequent implementation progress is recorded in section 6 below: document-specific links now cover ss 4, 4A, 5 and 6, but exact-head CI and completeness review remain open. The presence of `DocumentId` in the qualification record does not by itself establish identity continuity; each event/document/actor join must be explicit. This is an A5 consumer/identity task, not a reason to add an extra element to the statutory definition.
 
 The s 6A commencement exception remains separate. Do not infer from the s 1 definition's commencement that the repository or directives contemplated by s 6A(3)(i) are in force.
 
@@ -59,7 +59,7 @@ The missing definition-parent unit is added as `DVA:s1-def:L103:capture`. The B1
 - [x] Preserve the cumulative “manner; and format” relationship and the shared s 6A(3)(i) qualifier.
 - [x] Distinguish the definition from operative duties in ss 4, 4A, 5 and 6.
 - [x] Record the s 6A commencement/operability boundary and the missing A5 consumer/identity links.
-- [ ] Connect each operative capture duty to a qualified capture event and the same document identity (A5/B2).
+- [ ] Complete exact-head CI and review the document-specific links added for each operative capture duty (A5/B2); implementation exists but acceptance remains pending.
 - [ ] Complete the remaining 51 current s 1 definition parent/child dispositions and their version/use boundaries.
 - [ ] Resolve s 6A commencement evidence and independent legal review.
 
