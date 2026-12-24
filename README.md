@@ -12,7 +12,11 @@ The next task must be selected from the [controlling checklist](docs/OUTSTANDING
 
 
 
-## Latest A1/B1 source increment — section 13 hierarchy (24 December 2026)
+## Latest A1/B1 source increment — section 14 disposition (24 December 2026)
+
+Section 14's sole unnumbered sentence is now a distinct B1 source unit, classified as a permissive entitlement for any party to DVA proceedings. The bounded five-instrument amendment map identifies no amendment to s 14; the sentence does not compel retention of counsel or itself create public funding. Source note: [section 14 B1 source reconciliation](source/b1-primary-source-reconciliation-section-14-2026-12-24.md). B1 ledger total: 627 rows, including three manually identified unnumbered operative units. No Lean code changed and no CI pass is claimed.
+
+## Previous A1/B1 source increment — section 13 hierarchy (24 December 2026)
 
 The B1 source ledger now reconciles s 13(1) and retained s 13(2) against the original Act, Act 14/2021 s 19 and Proclamation R.117/2023. It distinguishes ordinary immediate service, the shared-residence trigger with nested respondent/complainant personal-hand-service branches, the conditional judicial alternative-service power, and the retained regulation-making duty for State fee assistance. Source note: [section 13 B1 source reconciliation](source/b1-primary-source-reconciliation-section-13-2026-12-24.md). B2 AR-069–070 remain partial; no Lean code changed and no CI pass is claimed.
 
