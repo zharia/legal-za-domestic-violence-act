@@ -2457,7 +2457,7 @@ balance-of-probabilities finding after evidence is considered. -/
 example (f : Section6NoAppearanceWithoutInterim)
     (h : Section6FinalOrderMustIssueWithoutInterimNonAppearance f) :
     f.hearingHeld ∧ f.balanceOfProbabilitiesDomesticViolenceFinding :=
-  ⟨h.2.2.1, h.2.2.2.2.2.2⟩
+  ⟨h.2.2.1, h.2.2.2.2.2⟩
 
 /-- Section 6(2): a factual dispute plus a party's adjournment application
 requires both adjournment and extension of the interim order. -/
