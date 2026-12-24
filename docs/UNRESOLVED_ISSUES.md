@@ -530,7 +530,7 @@ Disposition: resolved narrowly. Exact-head CI passed in [run 51386327020](https:
 
 **Source record:** `source/section-17-s5b-cross-reference-verification-correction-2026-12-24.md`; corrected collation `source/section-17-exact-gazette-collation.md`; corrected B1 note `source/section-17-b1-hierarchy-validation-2026-12-23.md`.
 
-**Remaining work:** Exact-head full CI for the corrected model/verification is pending. Independent South African legal review of the overall s 17 offence/penalty formalisation remains outstanding, but no separate legal interpretation is required to resolve this particular cross-reference.
+**Verification:** Exact-head full CI [51634289768](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51634289768) passed whitespace, proof-hole scanning, Lake resolution, full Lean build and executable model inventory against code head `5a9ec87848639f58846343d039df761b9dae46a9`. Independent South African legal review of the overall s 17 offence/penalty formalisation remains outstanding, but no separate legal interpretation is required to resolve this particular cross-reference.
 
 **Primary authorities:**
 - Act 14 of 2021, ss 8 and 22, GG 45824, printed pp. 34–38 and 56: https://www.justice.gov.za/legislation/acts/2021-014.pdf
