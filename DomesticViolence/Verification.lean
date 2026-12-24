@@ -9844,6 +9844,105 @@ example :
     Section5InterimActAttributedToRespondent,
     DomesticViolenceFormEvidence.form]
 
+
+/-! ## U-087: stage- and form-specific evidence lifecycle regressions -/
+
+def section5OralAdditionalEvidenceLifecycle : Section5AdditionalEvidenceLifecycleLink :=
+  { facts := {
+      section4ApplicationSubmitted := True
+      consideredAsSoonAsReasonablyPossible := True
+      additionalEvidenceReceived := True
+      additionalEvidenceFormsPartOfRecord := True }
+    evidenceForm := some .oral
+    receivedEvidenceIdentity := 510
+    recordEvidenceIdentity := 510
+    receivedAtStage := .section5InitialConsideration
+    recordedAtStage := .section5InitialConsideration }
+
+example : Section5AdditionalEvidenceLifecycleCompliant
+    section5OralAdditionalEvidenceLifecycle := by
+  simp [Section5AdditionalEvidenceLifecycleCompliant,
+    Section5ConsiderationCompliant, section5OralAdditionalEvidenceLifecycle]
+
+example : ¬ Section5AdditionalEvidenceLifecycleCompliant
+    { section5OralAdditionalEvidenceLifecycle with
+      recordedAtStage := .section6Hearing } := by
+  simp [Section5AdditionalEvidenceLifecycleCompliant,
+    Section5ConsiderationCompliant, section5OralAdditionalEvidenceLifecycle]
+
+example : ¬ Section5AdditionalEvidenceLifecycleCompliant
+    { section5OralAdditionalEvidenceLifecycle with
+      recordEvidenceIdentity := 511 } := by
+  simp [Section5AdditionalEvidenceLifecycleCompliant,
+    Section5ConsiderationCompliant, section5OralAdditionalEvidenceLifecycle]
+
+/-- The court may receive no additional evidence; the model does not turn
+that discretionary possibility into a mandatory receipt condition. -/
+example : Section5AdditionalEvidenceLifecycleCompliant
+    { facts := {
+        section4ApplicationSubmitted := True
+        consideredAsSoonAsReasonablyPossible := True
+        additionalEvidenceReceived := False
+        additionalEvidenceFormsPartOfRecord := False }
+      evidenceForm := none
+      receivedEvidenceIdentity := 1
+      recordEvidenceIdentity := 2
+      receivedAtStage := .applicationAccompaniment
+      recordedAtStage := .section6Hearing } := by
+  simp [Section5AdditionalEvidenceLifecycleCompliant,
+    Section5ConsiderationCompliant]
+
+def section6FurtherOralEvidenceLifecycle : Section6FurtherEvidenceLifecycleLink :=
+  { courtDirectsFurtherEvidence := True
+    furtherEvidenceAdduced := True
+    evidenceForm := some .oral
+    evidenceIdentity := 610
+    proceedingsRecordEvidenceIdentity := 610
+    evidenceAtStage := .section6Hearing
+    recordedAtStage := .section6Hearing
+    evidenceFormsPartOfProceedingsRecord := True }
+
+example : Section6FurtherEvidenceLifecycleCompliant
+    section6FurtherOralEvidenceLifecycle := by
+  simp [Section6FurtherEvidenceLifecycleCompliant,
+    section6FurtherOralEvidenceLifecycle]
+
+example : ¬ Section6FurtherEvidenceLifecycleCompliant
+    { section6FurtherOralEvidenceLifecycle with
+      recordedAtStage := .section5InitialConsideration } := by
+  simp [Section6FurtherEvidenceLifecycleCompliant,
+    section6FurtherOralEvidenceLifecycle]
+
+example : ¬ Section6FurtherEvidenceLifecycleCompliant
+    { section6FurtherOralEvidenceLifecycle with
+      proceedingsRecordEvidenceIdentity := 611 } := by
+  simp [Section6FurtherEvidenceLifecycleCompliant,
+    section6FurtherOralEvidenceLifecycle]
+
+def section6FurtherAffidavitEvidenceLifecycle : Section6FurtherEvidenceLifecycleLink :=
+  { section6FurtherOralEvidenceLifecycle with
+      evidenceForm := some .affidavit }
+
+example : Section6FurtherEvidenceLifecycleCompliant
+    section6FurtherAffidavitEvidenceLifecycle := by
+  simp [Section6FurtherEvidenceLifecycleCompliant,
+    section6FurtherAffidavitEvidenceLifecycle,
+    section6FurtherOralEvidenceLifecycle]
+
+/-- Without a court direction, the hearing-stage evidence conditions do not
+create an independent obligation to adduce evidence or populate the record. -/
+example : Section6FurtherEvidenceLifecycleCompliant
+    { courtDirectsFurtherEvidence := False
+      furtherEvidenceAdduced := False
+      evidenceForm := none
+      evidenceIdentity := 1
+      proceedingsRecordEvidenceIdentity := 2
+      evidenceAtStage := .applicationAccompaniment
+      recordedAtStage := .section5InitialConsideration
+      evidenceFormsPartOfProceedingsRecord := False } := by
+  simp [Section6FurtherEvidenceLifecycleCompliant]
+
+
 end DomesticViolenceAct
 
 
