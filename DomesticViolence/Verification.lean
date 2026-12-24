@@ -23173,7 +23173,7 @@ example :
     ThirdPartyActorOutsiderDefinitionLinked
       { actorAssessment :=
           { actor := 3
-            isOrWasInDomesticRelationshipWithComplainant := True
+            isOrWasInDomesticRelationshipWithComplainant := False
             conspiredOrProcuredOrUsedByRespondent := True
             committedOrAllegedlyCommittedOrAidedAct := True }
         complainantIdentity := 1
@@ -23210,7 +23210,7 @@ example :
     ¬ ThirdPartyActorOutsiderDefinitionLinked
       { actorAssessment :=
           { actor := 3
-            isOrWasInDomesticRelationshipWithComplainant := True
+            isOrWasInDomesticRelationshipWithComplainant := False
             conspiredOrProcuredOrUsedByRespondent := True
             committedOrAllegedlyCommittedOrAidedAct := True }
         complainantIdentity := 1
@@ -23224,7 +23224,7 @@ example :
     ¬ ThirdPartyActorOutsiderDefinitionLinked
       { actorAssessment :=
           { actor := 3
-            isOrWasInDomesticRelationshipWithComplainant := True
+            isOrWasInDomesticRelationshipWithComplainant := False
             conspiredOrProcuredOrUsedByRespondent := True
             committedOrAllegedlyCommittedOrAidedAct := True }
         complainantIdentity := 1
