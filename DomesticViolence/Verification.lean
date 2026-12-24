@@ -5955,10 +5955,7 @@ example :
         respondentServiceBundle :=
           { destination := .respondentServiceBundle
             fields := [] } } := by
-  norm_num [Regulation7Form6AInformationFlowCompliant,
-    Regulation7VersionedApplicationCompliant, Regulation7Compliant,
-    RegulationDateOnOrAfter, RegulationDateBefore,
-    Form6HandlingCompliant, Form6AInformationBundle.Compliant]
+  decide
 
 /-- A Form 6A bundle belonging to a different application cannot be
 substituted even if it is otherwise empty and correctly labelled. -/
