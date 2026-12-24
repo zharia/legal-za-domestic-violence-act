@@ -700,3 +700,6 @@ Disposition: resolved narrowly. Exact-head CI passed in [run 51386327020](https:
 
 
 **Verification correction (24 December 2026):** CI for `a121292ab100ba58976346fad91c53b5d07cce02` showed a namespace-placement error in `Definitions.lean`; the model declarations were outside `DomesticViolenceAct`, so the imported model types/predicates were not resolved. The declarations and appended verification suite have now been placed inside the namespace. Corrected code head `6e78a2820de497e853e61c113f2641cfe416dcbd` is pending exact-head CI. U-086 remains open.
+
+
+**Verification progress (24 December 2026):** exact-head full CI [51652148213](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51652148213) passed for the corrected core U-086 model and initial identity/route regressions at `6e78a2820de497e853e61c113f2641cfe416dcbd`. Further independent regressions now cover conspiracy, procurement, use, commission and aiding without changing the statutory alternatives. Expanded code head `d2b939206c1468cf29d05c7616a6e544f6852459` has passed the Lean build; executable model inventory remains in progress in [51652300281](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51652300281). U-086 remains open pending that exact-head result.
