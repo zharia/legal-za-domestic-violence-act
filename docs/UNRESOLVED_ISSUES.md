@@ -895,3 +895,6 @@ Remaining boundaries are deliberate: no authentication of real-world identity or
 ## Section 2A–2B follow-up — 25 December 2026
 
 The s 2A(2)(c) further-services record is now bound to the same report and functionary identities as the originating compliant report. The model keeps service/referral provision discretionary and does not make it a reporting-duty prerequisite. Section 2B now has a full recipient-stage example in which a social worker receives the initial report and a separately qualified SAPS member receives prescribed submission; the identities may differ, and a wrong initial-recipient identity is rejected. Exact-head CI for `eb637f98db3bf00e6b8baeefcf1f1f68947945d1` is pending. The preceding tranche passed exact-head CI 51676576954; this newer increment is not yet accepted.
+
+
+**Exact-head CI checkpoint:** workflow [51677340679](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51677340679) for code head `eb637f98db3bf00e6b8baeefcf1f1f68947945d1` has passed whitespace validation, proof-hole scan, Lake workspace resolution and full Lean build. The executable model inventory is still running; the tranche is not yet accepted.
