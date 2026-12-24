@@ -5925,3 +5925,6 @@ The accepted combined head includes:
 
 
 **Section 10(1)(a) verification:** exact-head CI [51684261580](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51684261580) passed for code head `d60f8d202eb93dc7b07eb5c04fd47b5ce7ceb818`, including the executable model inventory. The bounded section 10 court-definition link is accepted; the remainder of s 10 remains partial.
+
+
+**Section 11(1)(a) verification:** exact-head full CI [51684514577](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51684514577) passed for code head `29790f84a120e7b3559e5b6e865f0d195e92a121`, including the executable model inventory. The bounded attendance court-definition link is accepted; the remainder of s 11 remains partial.
