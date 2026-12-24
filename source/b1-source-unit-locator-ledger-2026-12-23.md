@@ -15,8 +15,8 @@ Rows in the original extraction began as **Unassessed**. Bounded primary-source 
 
 - Whole-provision heading rows: 35.
 - Parenthesised locator candidates in the first extraction: 589.
-- Additional manually identified unnumbered operative source units: 6 (s 11(1)(a) exclusion proviso; s 12(1) jurisdictional conclusion; s 14 representation entitlement; s 16 appeal/review incorporation sentence; s 17(1) offence/penalty consequence connector; s 17(3) actor-specific penalty connector).
-- Total current ledger rows: 630 (the original 624-row extraction plus six unnumbered units).
+- Additional manually identified unnumbered operative source units: 8 (s 11(1)(a) exclusion proviso; s 12(1) jurisdictional conclusion; s 14 representation entitlement; s 16 appeal/review incorporation sentence; s 17(1) offence/penalty consequence connector; s 17(3) actor-specific penalty connector; s 18(1) scope condition; s 18(1) authorisation exception).
+- Total current ledger rows: 632 (the original 624-row extraction plus eight unnumbered units).
 
 | Act component | Rows (component heading + labelled and manually added unnumbered units) |
 |---|---:|
@@ -46,7 +46,7 @@ Rows in the original extraction began as **Unassessed**. Bounded primary-source 
 | 15. Orders as to costs of service and directions | 7 |
 | 16. Appeal and review | 2 |
 | 17. Offences | 19 |
-| 18. Application of Act by prosecuting authority and members of South African Police Service | 17 |
+| 18. Application of Act by prosecuting authority and members of South African Police Service | 19 |
 | 18A. Directives for clerks of court | 5 |
 | 18B. Directives by Departments of Health, Social Development, Basic Education, Higher | 15 |
 | 19. Regulations | 13 |
