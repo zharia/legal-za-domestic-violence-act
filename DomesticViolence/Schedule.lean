@@ -123,25 +123,61 @@ theorem schedule_pha_concurrent_application_rejects_substituted_person
   intro h
   exact hMismatch (h hDVA).2
 
-/-- Schedule amendment to PHA s 10(5)(a): where the complainant is not in
-possession of, or not in the process of applying for, a DVA harassment
-protection order, other available remedies alone cannot justify refusing
-PHA relief. -/
+/-- Schedule amendment to PHA s 10(5)(a). The identity fields preserve
+the statutory referent "the complainant" across the DVA-order status, the
+other-remedy fact and both PHA refusal outcomes. -/
 structure SchedulePHASection10Facts where
+  complainantIdentity : Nat
+  dvaOrderStatusComplainantIdentity : Nat
+  otherLegalRemedyComplainantIdentity : Nat
+  protectionOrderRefusalComplainantIdentity : Nat
+  conditionOrOrderRefusalComplainantIdentity : Nat
   notInPossessionOfDVAHarassmentOrder : Prop
   notInProcessOfApplyingForDVAHarassmentOrder : Prop
-  otherLegalRemedyAvailable : Prop
+  otherLegalRemedyAvailableToComplainant : Prop
+  conditionOrOtherOrderWithinSection10Competence : Prop
   protectionOrderRefusedSolelyBecauseOtherRemedy : Prop
   conditionOrOtherOrderRefusedSolelyBecauseOtherRemedy : Prop
 
-/-- The proviso separately protects both the issue of a PHA protection order
-and the imposition of a condition or other order. -/
+/-- All uses of "the complainant" in the substituted PHA s 10(5)(a) refer
+to the same person: the DVA-order status, other-remedy beneficiary, and
+both PHA refusal decisions cannot be borrowed from different persons. -/
+def SchedulePHASection10ComplainantLinked
+    (f : SchedulePHASection10Facts) : Prop :=
+  f.dvaOrderStatusComplainantIdentity = f.complainantIdentity ∧
+  f.otherLegalRemedyComplainantIdentity = f.complainantIdentity ∧
+  f.protectionOrderRefusalComplainantIdentity = f.complainantIdentity ∧
+  f.conditionOrOrderRefusalComplainantIdentity = f.complainantIdentity
+
+/-- The proviso separately protects refusal to issue a PHA protection order
+and refusal to impose a condition or make another order within the court's
+competence under PHA s 10. The competence qualifier is not extended to the
+protection-order limb. -/
 def SchedulePHARefusalProhibited (f : SchedulePHASection10Facts) : Prop :=
-  ((f.notInPossessionOfDVAHarassmentOrder ∨
-    f.notInProcessOfApplyingForDVAHarassmentOrder) ∧
-    f.otherLegalRemedyAvailable) →
-      (¬ f.protectionOrderRefusedSolelyBecauseOtherRemedy ∧
-       ¬ f.conditionOrOtherOrderRefusedSolelyBecauseOtherRemedy)
+  SchedulePHASection10ComplainantLinked f ∧
+    (((f.notInPossessionOfDVAHarassmentOrder ∨
+      f.notInProcessOfApplyingForDVAHarassmentOrder) ∧
+      f.otherLegalRemedyAvailableToComplainant) →
+        (¬ f.protectionOrderRefusedSolelyBecauseOtherRemedy ∧
+          (f.conditionOrOtherOrderWithinSection10Competence →
+            ¬ f.conditionOrOtherOrderRefusedSolelyBecauseOtherRemedy)))
+
+theorem schedule_pha_refusal_requires_same_complainant
+    (f : SchedulePHASection10Facts)
+    (h : SchedulePHARefusalProhibited f) :
+    SchedulePHASection10ComplainantLinked f := h.1
+
+theorem schedule_pha_refusal_protection_applies_to_both_outcomes
+    (f : SchedulePHASection10Facts)
+    (h : SchedulePHARefusalProhibited f)
+    (hDvaOrderGateway :
+      f.notInPossessionOfDVAHarassmentOrder ∨
+      f.notInProcessOfApplyingForDVAHarassmentOrder)
+    (hOtherRemedy : f.otherLegalRemedyAvailableToComplainant) :
+    ¬ f.protectionOrderRefusedSolelyBecauseOtherRemedy ∧
+      (f.conditionOrOtherOrderWithinSection10Competence →
+        ¬ f.conditionOrOtherOrderRefusedSolelyBecauseOtherRemedy) :=
+  h.2 ⟨hDvaOrderGateway, hOtherRemedy⟩
 
 /-- The capacity of the judge on whom civil process is to be served.
 The Schedule's consent authority differs for an ordinary judge, a head of

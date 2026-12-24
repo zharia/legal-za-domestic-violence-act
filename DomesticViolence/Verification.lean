@@ -13046,49 +13046,117 @@ example (f : SchedulePHASection1Facts)
   schedule_pha_concurrent_application_rejects_substituted_person
     f hDVA hMismatch
 
-/-- PHA s 10(5)(a): the non-possession route prohibits refusal both to issue
-a protection order and to impose a condition or other order solely because
-another legal remedy is available. -/
+/-- PHA s 10(5)(a): the non-possession route prohibits refusal both
+to issue a protection order and, where the court is competent, to impose a
+condition or make another order solely because another remedy is available. -/
 example (f : SchedulePHASection10Facts)
     (h : SchedulePHARefusalProhibited f)
     (hNoDVAOrder : f.notInPossessionOfDVAHarassmentOrder)
-    (hOtherRemedy : f.otherLegalRemedyAvailable) :
+    (hOtherRemedy : f.otherLegalRemedyAvailableToComplainant)
+    (hCompetent : f.conditionOrOtherOrderWithinSection10Competence) :
     ¬ f.protectionOrderRefusedSolelyBecauseOtherRemedy ∧
-      ¬ f.conditionOrOtherOrderRefusedSolelyBecauseOtherRemedy :=
-  h ⟨Or.inl hNoDVAOrder, hOtherRemedy⟩
+      ¬ f.conditionOrOtherOrderRefusedSolelyBecauseOtherRemedy := by
+  have hOut := schedule_pha_refusal_protection_applies_to_both_outcomes
+    f h (Or.inl hNoDVAOrder) hOtherRemedy
+  exact ⟨hOut.1, hOut.2 hCompetent⟩
 
 /-- PHA s 10(5)(a): the separate non-application route has the same two
 protected refusal outcomes. -/
 example (f : SchedulePHASection10Facts)
     (h : SchedulePHARefusalProhibited f)
     (hNotApplying : f.notInProcessOfApplyingForDVAHarassmentOrder)
-    (hOtherRemedy : f.otherLegalRemedyAvailable) :
+    (hOtherRemedy : f.otherLegalRemedyAvailableToComplainant)
+    (hCompetent : f.conditionOrOtherOrderWithinSection10Competence) :
     ¬ f.protectionOrderRefusedSolelyBecauseOtherRemedy ∧
-      ¬ f.conditionOrOtherOrderRefusedSolelyBecauseOtherRemedy :=
-  h ⟨Or.inr hNotApplying, hOtherRemedy⟩
+      ¬ f.conditionOrOtherOrderRefusedSolelyBecauseOtherRemedy := by
+  have hOut := schedule_pha_refusal_protection_applies_to_both_outcomes
+    f h (Or.inr hNotApplying) hOtherRemedy
+  exact ⟨hOut.1, hOut.2 hCompetent⟩
 
-/-- PHA s 10(5)(a): the special refusal restriction is not triggered
-when the complainant both has a DVA harassment order and is not in the
-statutory non-application alternative. -/
-example :
-    SchedulePHARefusalProhibited
-      { notInPossessionOfDVAHarassmentOrder := False
-        notInProcessOfApplyingForDVAHarassmentOrder := False
-        otherLegalRemedyAvailable := True
-        protectionOrderRefusedSolelyBecauseOtherRemedy := True
-        conditionOrOtherOrderRefusedSolelyBecauseOtherRemedy := True } := by
-  simp [SchedulePHARefusalProhibited]
+/-- PHA s 10(5)(a): the restriction is not triggered when the complainant
+both has a DVA harassment order and is not in the process of applying for
+another one. -/
+example : SchedulePHARefusalProhibited
+    { complainantIdentity := 1
+      dvaOrderStatusComplainantIdentity := 1
+      otherLegalRemedyComplainantIdentity := 1
+      protectionOrderRefusalComplainantIdentity := 1
+      conditionOrOrderRefusalComplainantIdentity := 1
+      notInPossessionOfDVAHarassmentOrder := False
+      notInProcessOfApplyingForDVAHarassmentOrder := False
+      otherLegalRemedyAvailableToComplainant := True
+      conditionOrOtherOrderWithinSection10Competence := True
+      protectionOrderRefusedSolelyBecauseOtherRemedy := True
+      conditionOrOtherOrderRefusedSolelyBecauseOtherRemedy := True } := by
+  simp [SchedulePHARefusalProhibited, SchedulePHASection10ComplainantLinked]
 
-/-- PHA s 10(5)(a): the proviso does not apply where no other legal remedy
-is available. -/
-example :
-    SchedulePHARefusalProhibited
-      { notInPossessionOfDVAHarassmentOrder := True
-        notInProcessOfApplyingForDVAHarassmentOrder := False
-        otherLegalRemedyAvailable := False
-        protectionOrderRefusedSolelyBecauseOtherRemedy := True
-        conditionOrOtherOrderRefusedSolelyBecauseOtherRemedy := True } := by
-  simp [SchedulePHARefusalProhibited]
+/-- PHA s 10(5)(a): the proviso is not triggered when no other legal remedy
+is available to the complainant. -/
+example : SchedulePHARefusalProhibited
+    { complainantIdentity := 1
+      dvaOrderStatusComplainantIdentity := 1
+      otherLegalRemedyComplainantIdentity := 1
+      protectionOrderRefusalComplainantIdentity := 1
+      conditionOrOrderRefusalComplainantIdentity := 1
+      notInPossessionOfDVAHarassmentOrder := True
+      notInProcessOfApplyingForDVAHarassmentOrder := False
+      otherLegalRemedyAvailableToComplainant := False
+      conditionOrOtherOrderWithinSection10Competence := True
+      protectionOrderRefusedSolelyBecauseOtherRemedy := True
+      conditionOrOtherOrderRefusedSolelyBecauseOtherRemedy := True } := by
+  simp [SchedulePHARefusalProhibited, SchedulePHASection10ComplainantLinked]
+
+/-- PHA s 10(5)(a): refusal of a condition/order is restricted only where
+the court is competent to impose that condition or make that order under
+PHA s 10; the protection-order limb remains independently protected. -/
+example : SchedulePHARefusalProhibited
+    { complainantIdentity := 1
+      dvaOrderStatusComplainantIdentity := 1
+      otherLegalRemedyComplainantIdentity := 1
+      protectionOrderRefusalComplainantIdentity := 1
+      conditionOrOrderRefusalComplainantIdentity := 1
+      notInPossessionOfDVAHarassmentOrder := True
+      notInProcessOfApplyingForDVAHarassmentOrder := False
+      otherLegalRemedyAvailableToComplainant := True
+      conditionOrOtherOrderWithinSection10Competence := False
+      protectionOrderRefusedSolelyBecauseOtherRemedy := False
+      conditionOrOtherOrderRefusedSolelyBecauseOtherRemedy := True } := by
+  simp [SchedulePHARefusalProhibited, SchedulePHASection10ComplainantLinked]
+
+/-- PHA s 10(5)(a): the DVA-order status must concern the same complainant
+whose PHA refusal is assessed. -/
+example (f : SchedulePHASection10Facts)
+    (hMismatch :
+      f.dvaOrderStatusComplainantIdentity ≠ f.complainantIdentity) :
+    ¬ SchedulePHARefusalProhibited f := by
+  intro h
+  exact hMismatch h.1.1
+
+/-- PHA s 10(5)(a): the other-remedy fact must concern the same complainant. -/
+example (f : SchedulePHASection10Facts)
+    (hMismatch :
+      f.otherLegalRemedyComplainantIdentity ≠ f.complainantIdentity) :
+    ¬ SchedulePHARefusalProhibited f := by
+  intro h
+  exact hMismatch h.1.2.1
+
+/-- PHA s 10(5)(a): the protection-order refusal cannot concern a different
+complainant. -/
+example (f : SchedulePHASection10Facts)
+    (hMismatch :
+      f.protectionOrderRefusalComplainantIdentity ≠ f.complainantIdentity) :
+    ¬ SchedulePHARefusalProhibited f := by
+  intro h
+  exact hMismatch h.1.2.2.1
+
+/-- PHA s 10(5)(a): the condition/order refusal cannot concern a different
+complainant. -/
+example (f : SchedulePHASection10Facts)
+    (hMismatch :
+      f.conditionOrOrderRefusalComplainantIdentity ≠ f.complainantIdentity) :
+    ¬ SchedulePHARefusalProhibited f := by
+  intro h
+  exact hMismatch h.1.2.2.2
 
 /-- A subpoena on an ordinary judge is compliant with the head of that
 court's consent. -/
