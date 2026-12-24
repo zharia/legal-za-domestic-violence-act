@@ -64,4 +64,4 @@ Primary confirmation: Act 14/2021 s 27 and Schedule, GG 45824, printed folio 66;
 
 The PHA s 1(2) model now binds the person who may apply for harassment relief under the DVA to the same person applying under the PHA. This prevents a substituted applicant while retaining the statutory permissive effect: no second application is compelled or deemed to have been made. The positive projection and negative substituted-person regression are in `DomesticViolence/Verification.lean`.
 
-Source unit `DVA:schedule:PHA:s1(2):L2179`; source note `source/schedule-pha-s1-2-same-person-link-2026-12-24.md`. Exact-head full CI is pending for the combined code/regression head. PHA s 10(5)(a) and Superior Courts Act s 47(1) remain for further review.
+Source unit `DVA:schedule:PHA:s1(2):L2179`; source note `source/schedule-pha-s1-2-same-person-link-2026-12-24.md`. Exact-head full CI [run 51482184601](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51482184601) passed against code head `d37bf99c4039dd16233c339c1b8a297c71199bc6`. PHA s 10(5)(a) and Superior Courts Act s 47(1) remain for further review.
