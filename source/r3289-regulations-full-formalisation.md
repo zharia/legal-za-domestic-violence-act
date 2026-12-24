@@ -157,3 +157,14 @@ The six-hour Form 10 return and regulation 10(5)(b)(iv)–(v)'s 12-hour post-ser
 The Form 10 model now includes the order's service date and stated expiry date, requires the expiry not to precede service, constrains the expiry-report actor to the station commander or delegate, and represents submission of that report to court within 48 hours after expiry. This is a separate report from Form 11: Form 11 is completed by the assigned member and filed with the clerk within 48 hours after expiry of the safety-monitoring notice period. The actor category is represented, but the expiry-report actor is not yet linked to a case-specific person identity.
 
 Exact-head CI [51562142803](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51562142803) passed against `e8dddca73914344f82846f0e09e5df6852ab0c70`.
+
+
+## Regulation 9–10 return-record integration — 24 December 2026
+
+The repository join has been extended beyond the application and notice. It now includes separate Regulation 9 capture records for (i) the respondent service/non-service return and (ii) the station-commander service return. Each of the four records is bound both to the same non-empty case/unique reference and to the same safety-monitoring notice identity carried by the Regulation 10 workflow.
+
+The model distinguishes a respondent service return from a respondent non-service return and requires the recorded outcome to match the workflow branch: successful service pairs with a service return; inability persisting despite complainant assistance pairs with a non-service return. The station-commander return remains a separate prescribed record.
+
+Regression coverage now includes valid service and non-service joins, mismatched application/notice/respondent-return/station-return case references, mismatched notice identity, empty case reference, substituted Regulation 10 workflow reference and an outcome mismatch. Exact-head full CI [51563386198](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51563386198) passed against code head `7620ca804fa5246aa9c776ea24a84f70838cd9a9`, including Lean build, proof-hole check and executable model inventory.
+
+The remaining Reg 9–10 gap is Form 11/ICMS capture integration: the Form 11 report is modelled in Regulation 10, but the report and the clerk's ICMS capture are not yet joined as a repository record to the same case and notice identity. This model still does not prove the deployed ICMS implementation.

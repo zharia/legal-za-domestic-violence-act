@@ -1724,3 +1724,13 @@ Source note: `source/regulation-10-safety-monitoring-identity-and-report-2026-12
 
 
 **Form 10 expiry:** preserve the order's service/expiry date relation and station-commander/delegate report to court within 48 hours of expiry. Do not conflate it with Form 11's separate 48-hour member-to-clerk deadline. Add case-specific identity linkage for the expiry-report actor.
+
+
+## Regulation 9–10 return-record integration — 24 December 2026
+
+The repository join now covers four distinct Regulation 9 records: the safety-monitoring application, issued notice, respondent service/non-service return and station-commander service return. All four must carry the same non-empty case/unique reference and the same safety-monitoring notice identity as the Regulation 10 workflow. A service outcome must pair with a service return; a persistent inability-to-serve outcome must pair with a non-service return. Exact-head full CI [51563386198](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51563386198) passed against `7620ca804fa5246aa9c776ea24a84f70838cd9a9`, including executable model inventory.
+
+The next integration item is to join Form 11 and the clerk's ICMS capture to the same case and notice identity. The Regulations 1–37 paragraph-level source-to-predicate audit and Regulations 11–31 to Regulation 32 service/return integration remain open.
+
+
+**Next executable task:** extend `Regulation9To10RepositoryJoin` with a Form 11 capture record, require the Form 11 notice/case identity to match the same workflow, and model the clerk's ICMS capture as the same record's persistence event. Then integrate Regulations 11–31 with Regulation 32.

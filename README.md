@@ -642,6 +642,12 @@ The medical-practitioner, social-worker, educator and care-giver branches of `Is
 
 **Regulations status:** typed models exist for regulations 1–37, including regulations 9 and 32; full source-to-model reconciliation and cross-regulation integration remain incomplete. The R.3289 formalisation note has been corrected to remove stale claims that regulations 9–37 are unmodelled.
 
+## Latest verified Regulation 9–10 increment — return-record identity join, 24 December 2026
+
+The Reg 9–10 repository join now covers the safety-monitoring application, issued notice, respondent service/non-service return and station-commander service return. All four records are linked to the same non-empty case/unique reference and safety-monitoring notice identity; the respondent return outcome must match the service/non-service branch. Exact-head full CI [51563386198](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51563386198) passed against `7620ca804fa5246aa9c776ea24a84f70838cd9a9`.
+
+**Remaining Reg 9–10 integration:** Form 11/ICMS repository capture is not yet linked to the same case and notice identity. Regulations 11–31 also require cross-reference integration with Regulation 32 service/return rules.
+
 ## Active execution handoff
 
 The authoritative continuation instructions, exact current commit/CI state, completed increments, unresolved source issues, operating constraints and immediate next tasks are maintained in [`docs/ACTIVE_EXECUTION_HANDOFF.md`](docs/ACTIVE_EXECUTION_HANDOFF.md). **Read that file first before continuing work.** The Act is not complete.

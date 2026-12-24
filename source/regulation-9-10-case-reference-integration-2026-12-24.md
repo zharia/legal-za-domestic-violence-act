@@ -48,3 +48,14 @@ The non-empty-reference and workflow-mismatch refinements in the current commit 
 This is a bounded cross-regulation join, not proof of the deployed ICMS implementation. It currently links the application and notice captures to the Regulation 10 workflow. It does not yet join the Regulation 9 respondent/station-commander return records to the same notice identity and matter reference, nor prove that actual ICMS writes preserve those values.
 
 The next task is to extend the join to the respondent service/non-service return and station-commander service return, then connect Regulations 11–31 service events to the shared Regulation 32 service rules and returns. The complete Regulations 1–37 paragraph-level source-to-predicate audit remains open.
+
+
+## Regulation 9–10 return-record integration — 24 December 2026
+
+The repository join has been extended beyond the application and notice. It now includes separate Regulation 9 capture records for (i) the respondent service/non-service return and (ii) the station-commander service return. Each of the four records is bound both to the same non-empty case/unique reference and to the same safety-monitoring notice identity carried by the Regulation 10 workflow.
+
+The model distinguishes a respondent service return from a respondent non-service return and requires the recorded outcome to match the workflow branch: successful service pairs with a service return; inability persisting despite complainant assistance pairs with a non-service return. The station-commander return remains a separate prescribed record.
+
+Regression coverage now includes valid service and non-service joins, mismatched application/notice/respondent-return/station-return case references, mismatched notice identity, empty case reference, substituted Regulation 10 workflow reference and an outcome mismatch. Exact-head full CI [51563386198](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51563386198) passed against code head `7620ca804fa5246aa9c776ea24a84f70838cd9a9`, including Lean build, proof-hole check and executable model inventory.
+
+The remaining Reg 9–10 gap is Form 11/ICMS capture integration: the Form 11 report is modelled in Regulation 10, but the report and the clerk's ICMS capture are not yet joined as a repository record to the same case and notice identity. This model still does not prove the deployed ICMS implementation.

@@ -78,3 +78,10 @@ Form 10's prescribed court-order terms are now included in Regulation 10 complia
 
 
 Form 10's stated validity period and the station commander/delegate's report to court within 48 hours after expiry are now modelled. This expiry report is distinct from Form 11's member-to-clerk report within 48 hours after expiry of the notice period. The expiry-report actor is category-constrained but not yet case-person-identity-linked.
+
+
+## Regulation 9–10 return-record integration — 24 December 2026
+
+The repository join now covers four distinct Regulation 9 records: the safety-monitoring application, issued notice, respondent service/non-service return and station-commander service return. All four must carry the same non-empty case/unique reference and the same safety-monitoring notice identity as the Regulation 10 workflow. A service outcome must pair with a service return; a persistent inability-to-serve outcome must pair with a non-service return. Exact-head full CI [51563386198](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51563386198) passed against `7620ca804fa5246aa9c776ea24a84f70838cd9a9`, including executable model inventory.
+
+The next integration item is to join Form 11 and the clerk's ICMS capture to the same case and notice identity. The Regulations 1–37 paragraph-level source-to-predicate audit and Regulations 11–31 to Regulation 32 service/return integration remain open.
