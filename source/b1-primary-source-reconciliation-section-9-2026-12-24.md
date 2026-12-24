@@ -134,3 +134,10 @@ The distinction between expiry and authority is explicit: expiry of the retentio
 Projection theorems expose the same-item, recipient, retention, court-order and imposed-condition requirements. DomesticViolence/Verification.lean now tests valid respondent return, valid third-party-owner return, premature release, return without an order, wrong recipient, unmet court condition, and mismatched weapon identity.
 
 **Model boundary:** this increment does not join every custody actor/event to the original s 9(1) order, does not model the paragraph (a) SAPS/FCA record route, and does not complete FCA s 102. The existing Section9CustodyFacts abstraction remains in place; the new return decision structure adds an explicit identity-linked semantic layer without changing its existing constructors. Section 9 B2 AR-059–061 remain open pending full semantic audit, successful exact-head CI, and legal review.
+
+
+## 9. Cross-stage weapon identity continuity (24 December 2026)
+
+A further identity-chain layer has been added in DomesticViolence/ProtectionOrders.lean. Section9WeaponIdentityChain records the weapon identity as specified in the s 9(1) order, seized by SAPS, marked, held in custody, and later subject to disposition. Section9WeaponIdentityChainCompliant requires continuity across each adjacent stage. It does not assert that a later disposition must already have occurred.
+
+Verification regressions establish a valid continuous chain and reject mismatches at the marking and disposition stages. This closes a structural identity gap between the previously separate custody and return/forfeiture abstractions, but it does not yet join actor qualifications, timestamps, evidence records or the s 9(2) paragraph (a) FCA referral pathway into one event graph. Exact-head CI remains pending for the latest code.
