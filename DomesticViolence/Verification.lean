@@ -11898,7 +11898,8 @@ def regulation11To32ValidInPersonJoin : Regulation11To32ServiceJoin :=
           relevantFactorsConsidered := False
           reasonsRecorded := False
         }
-        ServiceRequesterDetermined := False
+        decisionMaker := .serviceRequester
+        harmOrEventLikely := False
       }
       courtAuthorisesAlternativeService := False
       courtOrderCorrespondsSubstantiallyWithForm42 := False
@@ -11907,6 +11908,9 @@ def regulation11To32ValidInPersonJoin : Regulation11To32ServiceJoin :=
       amendedDocumentExists := False
       amendedDocumentListedInRegulation9 := False
       listedDocumentCapturedInIntegratedRepository := False
+      amendedDocumentCaptured := False
+      icmsInformationUpdated := False
+      repositoryInformationUpdated := False
     }
     identityLink := {
       serviceEventIdentity := 700
