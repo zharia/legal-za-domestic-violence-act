@@ -24627,4 +24627,102 @@ example : Section5DesignatedSocialWorkerChildIdentityLinked
   simp [Section5DesignatedSocialWorkerChildIdentityLinked,
     Section5DesignatedSocialWorkerInvestigationPermitted]
 
+
+/-! ## U-087: section 5(1) prior evidence remains the same item at section 6 -/
+
+def section6PriorEvidenceValidLink : Section6PriorEvidenceContinuityLink :=
+  { section5Evidence := {
+      facts := {
+        section4ApplicationSubmitted := True
+        consideredAsSoonAsReasonablyPossible := True
+        additionalEvidenceReceived := True
+        additionalEvidenceFormsPartOfRecord := True }
+      evidenceForm := some .oral
+      receivedEvidenceIdentity := 5101
+      recordEvidenceIdentity := 5101
+      receivedAtStage := .section5InitialConsideration
+      recordedAtStage := .section5InitialConsideration }
+    hearingEvidenceIdentity := 5101
+    hearingEvidenceStage := .section6Hearing
+    hearingEvidenceConsidered := True }
+
+def section6PriorEvidenceNoInterimFacts : Section6NoAppearanceWithoutInterim :=
+  { respondentDidNotAppearOnSection5_4ReturnDate := True
+    properServiceEffected := True
+    hearingHeld := True
+    priorSection5_1EvidenceConsidered := True
+    courtDirectsFurtherEvidence := False
+    furtherAffidavitOrOralEvidenceConsidered := False
+    balanceOfProbabilitiesDomesticViolenceFinding := True }
+
+def section6PriorEvidenceOpposedFacts : Section6OpposedHearing :=
+  { respondentAppearsToOppose := True
+    priorSection5_1EvidenceConsidered := True
+    courtDirectsFurtherEvidence := False
+    furtherAffidavitOrOralEvidenceConsidered := False
+    disputeOfFactExists := False
+    partyAppliesForAdjournment := False
+    proceedingsAdjourned := False
+    interimOrderExtended := False }
+
+example :
+    Section6NoAppearancePriorEvidenceContinuityLinkedCompliant
+      section6PriorEvidenceNoInterimFacts section6PriorEvidenceValidLink := by
+  simp [Section6NoAppearancePriorEvidenceContinuityLinkedCompliant,
+    Section6FinalOrderMustIssueWithoutInterimNonAppearance,
+    Section6PriorEvidenceContinuityCompliant,
+    Section5AdditionalEvidenceLifecycleCompliant,
+    Section5ConsiderationCompliant,
+    section6PriorEvidenceNoInterimFacts, section6PriorEvidenceValidLink]
+
+example :
+    Section6OpposedHearingPriorEvidenceContinuityLinkedCompliant
+      section6PriorEvidenceOpposedFacts section6PriorEvidenceValidLink := by
+  simp [Section6OpposedHearingPriorEvidenceContinuityLinkedCompliant,
+    Section6OpposedHearingCompliant,
+    Section6PriorEvidenceContinuityCompliant,
+    Section5AdditionalEvidenceLifecycleCompliant,
+    Section5ConsiderationCompliant,
+    section6PriorEvidenceOpposedFacts, section6PriorEvidenceValidLink]
+
+/-- Reusing a different s 5 evidence item at the s 6 hearing is rejected. -/
+example :
+    ¬ Section6NoAppearancePriorEvidenceContinuityLinkedCompliant
+      section6PriorEvidenceNoInterimFacts
+      { section6PriorEvidenceValidLink with hearingEvidenceIdentity := 9999 } := by
+  simp [Section6NoAppearancePriorEvidenceContinuityLinkedCompliant,
+    Section6FinalOrderMustIssueWithoutInterimNonAppearance,
+    Section6PriorEvidenceContinuityCompliant,
+    Section5AdditionalEvidenceLifecycleCompliant,
+    Section5ConsiderationCompliant,
+    section6PriorEvidenceNoInterimFacts, section6PriorEvidenceValidLink]
+
+/-- No s 5(1) additional evidence means this selected-item continuity
+contract remains dormant; the route's independent prior-evidence duty is
+not weakened or replaced. -/
+example :
+    Section6NoAppearancePriorEvidenceContinuityLinkedCompliant
+      section6PriorEvidenceNoInterimFacts
+      { section6PriorEvidenceValidLink with
+        section5Evidence := {
+          facts := {
+            section4ApplicationSubmitted := True
+            consideredAsSoonAsReasonablyPossible := True
+            additionalEvidenceReceived := False
+            additionalEvidenceFormsPartOfRecord := False }
+          evidenceForm := none
+          receivedEvidenceIdentity := 5101
+          recordEvidenceIdentity := 5101
+          receivedAtStage := .applicationAccompaniment
+          recordedAtStage := .applicationAccompaniment }
+        hearingEvidenceIdentity := 9999
+        hearingEvidenceStage := .applicationAccompaniment
+        hearingEvidenceConsidered := False } := by
+  simp [Section6NoAppearancePriorEvidenceContinuityLinkedCompliant,
+    Section6FinalOrderMustIssueWithoutInterimNonAppearance,
+    Section6PriorEvidenceContinuityCompliant,
+    Section5AdditionalEvidenceLifecycleCompliant,
+    Section5ConsiderationCompliant,
+    section6PriorEvidenceNoInterimFacts, section6PriorEvidenceValidLink]
+
 end DomesticViolenceAct
