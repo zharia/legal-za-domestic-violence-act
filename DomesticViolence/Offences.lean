@@ -761,6 +761,15 @@ example : ¬ Section17ECSPActorIdentityLinked
       employingServiceProviderIdentity := 42 } := by
   simp [Section17ECSPActorIdentityLinked]
 
+/-- Correct employer attribution cannot cure an employee-identity mismatch. -/
+example : ¬ Section17ECSPActorIdentityLinked
+    { actor := .employee
+      actorIdentity := 98
+      relevantServiceProviderIdentity := 41
+      relevantEmployeeIdentity := 99
+      employingServiceProviderIdentity := 41 } := by
+  simp [Section17ECSPActorIdentityLinked]
+
 /-- An offence route and its penalty actor must refer to the same actor
 class; the employee identity must not be replaced by the employer's
 provider identity (or vice versa). -/
