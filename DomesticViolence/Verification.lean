@@ -11372,6 +11372,7 @@ example :
     Regulation12Compliant
       { noticeCorrespondsSubstantiallyWithForm13 := True
         returnDateSpecifiedInNotice := True
+        applicationAndSupportingAffidavitsAreCertifiedCopies := True
         noticeApplicationAndSupportingAffidavitsServed := True
         serviceCompliesWithRegulation32 := True
         interimProtectionOrderWasNotIssued := True
@@ -18562,6 +18563,7 @@ def regulation12To32ValidInPersonJoin : Regulation12To32ServiceJoin :=
   { showCauseNotice := {
       noticeCorrespondsSubstantiallyWithForm13 := True
       returnDateSpecifiedInNotice := True
+      applicationAndSupportingAffidavitsAreCertifiedCopies := True
       noticeApplicationAndSupportingAffidavitsServed := True
       serviceCompliesWithRegulation32 := True
       interimProtectionOrderWasNotIssued := True
