@@ -619,3 +619,22 @@ Disposition: resolved narrowly. Exact-head CI passed in [run 51386327020](https:
 **Commencement boundary:** s 1 was substituted with effect from 14 April 2023, but Proclamation R.117/2023 expressly excepted s 6A. Do not infer that the s 6A repository or directives commenced merely because the capture definition and the other amended sections commenced. U-010/A3 remains the separate commencement-evidence issue.
 
 **Source record:** `source/b1-primary-source-reconciliation-section-1-capture-2026-12-24.md`; exact-text collation `source/section-1-new-definitions-capture-through-controlling-behaviour-exact-collation.md`. B1 hierarchy is reconciled for this term; U-082 remains open for A5/B2 consumer and identity work.
+
+
+## U-083 — Scope of judicial consideration in the s 1(1) “close relationship” definition
+
+**Severity:** Medium  
+**Category:** B2 semantic interpretation / legal review  
+**Anchors:** DVA s 1(1), definition “close relationship”, paragraphs (a)–(e); Act 14 of 2021, s 2, GG 45824, printed folio 4; `CloseRelationshipJudicialAssessment.CriteriaConsidered` and `.Valid` in `DomesticViolence/Model.lean`.
+
+**Enacted wording:** The court, “with regard to the following criteria”, may consider the relationship as a close relationship. The five criteria are degree of trust; each person's dependence on and commitment to the other; duration; frequency of contact; and intimacy. The text places “or” between paragraphs (d) and (e).
+
+**Previous model:** `Valid` required all five criteria to have been considered. This imposed a cumulative five-factor consideration gateway not stated expressly in the enacted wording.
+
+**Current provisional model:** `CriteriaConsidered` is a disjunction over the five listed criteria; `Valid` requires at least one criterion to inform the assessment and a positive court evaluation. Evidence for all five factors is not required. The model preserves the court's evaluative role and the exact statutory list.
+
+**Interpretive reservation:** The phrase “with regard to the following criteria” may be argued to require the court to consider the list more collectively than the current minimum one-or-more predicate. The terminal “or” is relevant but does not, by itself, settle every question about the list's legal operation. The provisional model is deliberately less restrictive than the former all-five gateway; it is not a final legal conclusion.
+
+**Required closure:** Obtain a reasoned South African legal opinion on whether the court must consider all five criteria, some relevant subset, or whether the criteria operate as alternative considerations. Then either retain the non-empty subset predicate with its interpretive basis or revise it and its regressions. Do not silently reinstate an all-five condition or treat this issue as settled by Lean compilation.
+
+**Source record:** `source/b1-primary-source-reconciliation-section-1-close-relationship-2026-12-24.md`; exact wording in `source/section-1-new-definitions-capture-through-controlling-behaviour-exact-collation.md`.
