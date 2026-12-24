@@ -11704,6 +11704,116 @@ example : ¬ Section5BRemovalChallengeContinuityLinked
     Section5BRemovalChallengeInTime, Section5BRemovalChallengeCompliant,
     section5BRemovalChallengeBaseFacts, GoodCauseAssessment.CourtDetermined]
 
+
+/-! ## A5: section 1 “capture” definition consumed by section 5(3)(c) -/
+
+private def section5CaptureFixture : Section5InterimOrderCaptureDefinitionLink :=
+  { administration := {
+      interimOrderIssued := True
+      complainantNotifiedImmediately := True
+      orderCapturedInRepository := True }
+    clerkIdentity := 51
+    orderDocumentIdentity := 7001
+    captureEvidence := some {
+      statutorySection := sectionRef 5
+      responsibleActor := 51
+      documentIdentity := 7001
+      captureQualification := {
+        document := 7001
+        integratedRepositoryEstablishedUnder6A := True
+        prescribedMannerUnder6A3i := True
+        prescribedFormatUnder6A3i := True
+        documentStoredInRepository := True }
+      eventOccurred := True
+      captureDutySatisfied := True
+      actorIdentityEstablished := True } }
+
+/-- A valid issued interim order is captured as the same section 5 document
+by the responsible clerk under the defined capture requirements. -/
+example :
+    Section5InterimOrderCaptureDefinitionLinkedCompliant
+      section5CaptureFixture := by
+  simp [Section5InterimOrderCaptureDefinitionLinkedCompliant,
+    Section5IssueAdministrationCompliant, section5CaptureFixture,
+    DvaCaptureEventEvidenceCompliant, IsDvaCapture]
+
+/-- Section 5(3)(c) cannot use capture evidence for a different document. -/
+example :
+    ¬ Section5InterimOrderCaptureDefinitionLinkedCompliant
+      { section5CaptureFixture with
+        captureEvidence := some {
+          statutorySection := sectionRef 5
+          responsibleActor := 51
+          documentIdentity := 7002
+          captureQualification := {
+            document := 7002
+            integratedRepositoryEstablishedUnder6A := True
+            prescribedMannerUnder6A3i := True
+            prescribedFormatUnder6A3i := True
+            documentStoredInRepository := True }
+          eventOccurred := True
+          captureDutySatisfied := True
+          actorIdentityEstablished := True } } := by
+  simp [Section5InterimOrderCaptureDefinitionLinkedCompliant,
+    Section5IssueAdministrationCompliant, section5CaptureFixture,
+    DvaCaptureEventEvidenceCompliant, IsDvaCapture]
+
+/-- The issued-order capture event must be attributed to the responsible
+clerk, not a substituted actor. -/
+example :
+    ¬ Section5InterimOrderCaptureDefinitionLinkedCompliant
+      { section5CaptureFixture with
+        captureEvidence := some {
+          statutorySection := sectionRef 5
+          responsibleActor := 52
+          documentIdentity := 7001
+          captureQualification := {
+            document := 7001
+            integratedRepositoryEstablishedUnder6A := True
+            prescribedMannerUnder6A3i := True
+            prescribedFormatUnder6A3i := True
+            documentStoredInRepository := True }
+          eventOccurred := True
+          captureDutySatisfied := True
+          actorIdentityEstablished := True } } := by
+  simp [Section5InterimOrderCaptureDefinitionLinkedCompliant,
+    Section5IssueAdministrationCompliant, section5CaptureFixture,
+    DvaCaptureEventEvidenceCompliant, IsDvaCapture]
+
+/-- Missing prescribed format cannot satisfy the defined capture term. -/
+example :
+    ¬ Section5InterimOrderCaptureDefinitionLinkedCompliant
+      { section5CaptureFixture with
+        captureEvidence := some {
+          statutorySection := sectionRef 5
+          responsibleActor := 51
+          documentIdentity := 7001
+          captureQualification := {
+            document := 7001
+            integratedRepositoryEstablishedUnder6A := True
+            prescribedMannerUnder6A3i := True
+            prescribedFormatUnder6A3i := False
+            documentStoredInRepository := True }
+          eventOccurred := True
+          captureDutySatisfied := True
+          actorIdentityEstablished := True } } := by
+  simp [Section5InterimOrderCaptureDefinitionLinkedCompliant,
+    Section5IssueAdministrationCompliant, section5CaptureFixture,
+    DvaCaptureEventEvidenceCompliant, IsDvaCapture]
+
+/-- The no-interim-order branch does not acquire an order-capture duty. -/
+example :
+    Section5InterimOrderCaptureDefinitionLinkedCompliant
+      { administration := {
+          interimOrderIssued := False
+          complainantNotifiedImmediately := False
+          orderCapturedInRepository := False }
+        clerkIdentity := 51
+        orderDocumentIdentity := 7001
+        captureEvidence := none } := by
+  simp [Section5InterimOrderCaptureDefinitionLinkedCompliant,
+    Section5IssueAdministrationCompliant]
+
 end DomesticViolenceAct
 
 
