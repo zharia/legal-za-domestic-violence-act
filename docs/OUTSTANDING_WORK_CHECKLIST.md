@@ -1,5 +1,11 @@
 # Outstanding work checklist — Domestic Violence Act formalisation
 
+## Latest A5 implementation tranche — section 1 capture consumed by section 5(3)(c) (25 December 2026)
+
+Section5InterimOrderCaptureDefinitionLink now connects the defined capture qualification to the clerk's s 5(3)(c) interim-order capture duty. The link binds the same section 5 event, responsible clerk and order document to the integrated-repository, prescribed-manner and prescribed-format limbs. It activates only when an interim order is issued; the no-interim route does not acquire this order-capture event. Positive, wrong-document, wrong-actor, missing-format and no-order regressions are in DomesticViolence/Verification.lean.
+
+Source note: source/section-1-capture-definition-section-5-order-link-2026-12-25.md. The exact code head d3d058ed0960c9ea6f519c71dac9ca6cbfbea424 is under full CI [run 51689552942](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51689552942); documentation head 16463034fd660eb2889b6d99e8d5675b7df671a1 has CI [run 51689572127](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51689572127) queued. This closes only the bounded s 5 consumer link. A5 and U-082 remain partial; s 4, 4A and 6 capture consumers, s 6A commencement/operability, source completeness and independent legal review remain open.
+
 ## Latest implementation tranche — U-082/U-087 evidence continuity (25 December 2026)
 
 Two model tasks completed; acceptance awaits exact-head CI:
