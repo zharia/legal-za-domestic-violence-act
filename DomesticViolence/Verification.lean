@@ -10170,6 +10170,34 @@ example : ¬ Section5BDirectionAndServiceProviderIdentityChainLinked
     Section5BDirectionServed, Section5BDirectionServiceCompliant]
 
 
+
+/-- A direction alone does not mean that evidence was adduced; no evidence
+form or proceedings-record item is required in that case. -/
+example : Section6FurtherEvidenceLifecycleCompliant
+    { courtDirectsFurtherEvidence := True
+      furtherEvidenceAdduced := False
+      evidenceForm := none
+      evidenceIdentity := 630
+      proceedingsRecordEvidenceIdentity := 631
+      evidenceAtStage := .applicationAccompaniment
+      recordedAtStage := .section5InitialConsideration
+      evidenceFormsPartOfProceedingsRecord := False } := by
+  simp [Section6FurtherEvidenceLifecycleCompliant]
+
+/-- Evidence cannot be treated as s 6 court-directed further evidence when
+no direction was made. -/
+example : ¬ Section6FurtherEvidenceLifecycleCompliant
+    { courtDirectsFurtherEvidence := False
+      furtherEvidenceAdduced := True
+      evidenceForm := some .oral
+      evidenceIdentity := 632
+      proceedingsRecordEvidenceIdentity := 632
+      evidenceAtStage := .section6Hearing
+      recordedAtStage := .section6Hearing
+      evidenceFormsPartOfProceedingsRecord := True } := by
+  simp [Section6FurtherEvidenceLifecycleCompliant]
+
+
 end DomesticViolenceAct
 
 
