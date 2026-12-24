@@ -9516,6 +9516,163 @@ example (link : Section4ClerkCaptureDefinitionLink)
         item.captureDutySatisfied) :=
   section4_capture_link_matches_aggregate_document_flags link h
 
+
+/-! ## A5: section 4 complainant allegation and section 5 prima facie evidence links -/
+
+/-- A direct respondent allegation is joined to the principal complainant
+and the same domestic-relationship parties for section 4 complainant status. -/
+example :
+    Section4ComplainantAllegationLinkedCompliant {
+      complainantLink := {
+        application := {
+          applicantIsComplainant := True
+          exParte := True
+          prescribedForm := True
+          prescribedManner := True
+          courtHasJurisdiction := True }
+        applicantIdentity := 1
+        complainantAssessment := {
+          person := 1
+          personAgeInYears := 30
+          principalComplainant := 1
+          principalRelationship := {
+            complainant := 1
+            respondent := 2
+            basis := .marriage }
+          principalSubjectedOrAllegedlySubjected := True
+          personIsChildInCareOfPrincipal := False }
+        principalRelationshipEvidence := s4MarriageRelationshipLink }
+      allegation := {
+        relationship := {
+          complainant := 1
+          respondent := 2
+          basis := .marriage }
+        allegedAct := {
+          incident := 7
+          actor := 2
+          target := 1
+          form := .coerciveBehaviour
+          harmBasis := .actualHarm } }
+      allegationSupportsPrincipalComplainantStatus := True } := by
+  simp [Section4ComplainantAllegationLinkedCompliant,
+    Section4ComplainantDefinitionLinkedCompliant, Section4ApplicationPermitted,
+    ComplainantDefinitionAssessment.Qualifies, IsChild,
+    DomesticRelationshipResidenceDefinitionLinked, DomesticRelationshipEstablished,
+    RelationshipBasis.toStatutoryRoute, Section4AllegedActAttributedToRespondent,
+    s4MarriageRelationshipLink]
+
+/-- A section 4 allegation about another target cannot establish the
+principal complainant's status merely because the relationship parties match. -/
+example :
+    ¬ Section4ComplainantAllegationLinkedCompliant {
+      complainantLink := {
+        application := {
+          applicantIsComplainant := True
+          exParte := True
+          prescribedForm := True
+          prescribedManner := True
+          courtHasJurisdiction := True }
+        applicantIdentity := 1
+        complainantAssessment := {
+          person := 1
+          personAgeInYears := 30
+          principalComplainant := 1
+          principalRelationship := {
+            complainant := 1
+            respondent := 2
+            basis := .marriage }
+          principalSubjectedOrAllegedlySubjected := True
+          personIsChildInCareOfPrincipal := False }
+        principalRelationshipEvidence := s4MarriageRelationshipLink }
+      allegation := {
+        relationship := {
+          complainant := 1
+          respondent := 2
+          basis := .marriage }
+        allegedAct := {
+          incident := 7
+          actor := 2
+          target := 3
+          form := .coerciveBehaviour
+          harmBasis := .actualHarm } }
+      allegationSupportsPrincipalComplainantStatus := True } := by
+  simp [Section4ComplainantAllegationLinkedCompliant,
+    Section4ComplainantDefinitionLinkedCompliant, Section4ApplicationPermitted,
+    ComplainantDefinitionAssessment.Qualifies, IsChild,
+    DomesticRelationshipResidenceDefinitionLinked, DomesticRelationshipEstablished,
+    RelationshipBasis.toStatutoryRoute, Section4AllegedActAttributedToRespondent,
+    s4MarriageRelationshipLink]
+
+/-- The s 5(2) prima facie domestic-violence limb is linked to the same
+incident, respondent and complainant, while the harm and immediate-necessity
+findings remain independent. -/
+example :
+    Section5InterimDomesticViolenceEvidenceLinkedCompliant {
+      threshold := {
+        primaFacieEvidenceRespondentCommittedOrIsCommittingDomesticViolence := True
+        complainantSuffersOrMaySufferHarmAsResult := True
+        orderImmediatelyNecessaryToProtectAgainstHarm := True }
+      classification := {
+        incident := 7
+        actor := 2
+        target := 1
+        form := .coerciveBehaviour
+        harmBasis := .actualHarm }
+      formEvidence := .coerciveBehaviour {
+        route := .forcedAbstention True True }
+      complainantIdentity := 1
+      respondentIdentity := 2
+      primaFacieEvidenceOfConstituentForm := True
+      primaFacieEvidenceOfUmbrellaHarmCondition := True } := by
+  simp [Section5InterimDomesticViolenceEvidenceLinkedCompliant,
+    Section5InterimActAttributedToRespondent]
+
+/-- The s 5(2) prima facie route rejects a classification directed at
+someone other than the complainant, even when its form and respondent match. -/
+example :
+    ¬ Section5InterimDomesticViolenceEvidenceLinkedCompliant {
+      threshold := {
+        primaFacieEvidenceRespondentCommittedOrIsCommittingDomesticViolence := True
+        complainantSuffersOrMaySufferHarmAsResult := True
+        orderImmediatelyNecessaryToProtectAgainstHarm := True }
+      classification := {
+        incident := 7
+        actor := 2
+        target := 3
+        form := .coerciveBehaviour
+        harmBasis := .actualHarm }
+      formEvidence := .coerciveBehaviour {
+        route := .forcedAbstention True True }
+      complainantIdentity := 1
+      respondentIdentity := 2
+      primaFacieEvidenceOfConstituentForm := True
+      primaFacieEvidenceOfUmbrellaHarmCondition := True } := by
+  simp [Section5InterimDomesticViolenceEvidenceLinkedCompliant,
+    Section5InterimActAttributedToRespondent]
+
+/-- A third-party actor must be tied to the respondent through the
+statutory attribution alternatives; actor identity alone is insufficient. -/
+example :
+    ¬ Section5InterimDomesticViolenceEvidenceLinkedCompliant {
+      threshold := {
+        primaFacieEvidenceRespondentCommittedOrIsCommittingDomesticViolence := True
+        complainantSuffersOrMaySufferHarmAsResult := True
+        orderImmediatelyNecessaryToProtectAgainstHarm := True }
+      classification := {
+        incident := 7
+        actor := 3
+        target := 1
+        form := .coerciveBehaviour
+        harmBasis := .actualHarm }
+      formEvidence := .coerciveBehaviour {
+        route := .forcedAbstention True True }
+      complainantIdentity := 1
+      respondentIdentity := 2
+      primaFacieEvidenceOfConstituentForm := True
+      primaFacieEvidenceOfUmbrellaHarmCondition := True } := by
+  simp [Section5InterimDomesticViolenceEvidenceLinkedCompliant,
+    Section5InterimActAttributedToRespondent]
+
 end DomesticViolenceAct
 
 
