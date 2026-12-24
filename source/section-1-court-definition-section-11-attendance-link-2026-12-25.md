@@ -28,3 +28,8 @@ Enumerated statutory attendee classes do not acquire an artificial court-permiss
 ## Verification
 
 Code head: `29790f84a120e7b3559e5b6e865f0d195e92a121`. Exact-head CI pending. This closes only the discretionary s 11(1)(a) court-definition uses; s 11(2), other court powers and the full s 11 subunit audit remain separate.
+
+
+## Exact-head verification — 25 December 2026
+
+The combined code head `29790f84a120e7b3559e5b6e865f0d195e92a121` passed full exact-head CI [51684514577](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51684514577), including the executable model inventory. This verifies the s 11 attendance link together with the preceding s 3A and s 5C–10 increments. It accepts only the bounded s 11(1)(a) consumer; the remaining s 11 publication and source/legal-review work remains separate.
