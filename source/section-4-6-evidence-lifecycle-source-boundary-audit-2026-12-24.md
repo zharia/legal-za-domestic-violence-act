@@ -101,3 +101,14 @@ The first staged evidence model has now been integrated with the actual s 6 hear
 `Section6NoAppearanceEvidenceLifecycleLinkedCompliant` and `Section6OpposedHearingEvidenceLifecycleLinkedCompliant` bind the direction flag in each route to the same direction in `Section6FurtherEvidenceLifecycleLink`. If further evidence is adduced, it must be recorded as the same item at the s 6 hearing stage. Regression cases demonstrate that absence of a direction does not force further evidence, while directed evidence cannot be omitted from consideration or silently substituted from another stage.
 
 This corrects the earlier overconstraint and refines U-087. Exact-head CI remains outstanding for `e94c00ee7070e4de2ef114362187cc156ef17fa4`. No claim of CI acceptance is made.
+
+## Section 6 direction/adduction refinement
+
+The source-to-model review exposed an asymmetry in the first lifecycle predicate: it required an evidence-form value whenever the court directed further evidence, even if no evidence was ultimately adduced; conversely, it did not prohibit an item from being marked as s 6 further evidence when no court direction existed. The revised contract makes the trigger precise:
+
+- a court direction does not itself establish that further evidence was adduced;
+- where the court directs further evidence but none is adduced, no evidence-form or record-entry obligation is activated;
+- if further evidence is adduced under this s 6 route, the direction must exist, the form must be oral or affidavit (the only constructors in DvaEvidenceForm), and the same item must enter the proceedings record at the s 6 hearing stage;
+- the route-level s 6(1A)/s 6(2) wrappers continue to require their direction flags to match and, where evidence is adduced, require consideration.
+
+This is a lifecycle correction, not a claim that evidence outside a direction can never be received under another procedural power. It concerns only the modelled s 6 further-evidence route. Authentication, admissibility, truth, weight and merits remain outside this identity/stage contract.
