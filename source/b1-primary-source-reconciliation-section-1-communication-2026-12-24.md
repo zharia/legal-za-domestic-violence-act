@@ -61,3 +61,10 @@ The harassment routes now preserve:
 Regressions now exercise the paragraph (c) alternatives, both paragraph (d) content classes, both paragraph (h) alternatives, both paragraph (i) alternatives, missing evidence, wrong event identity and a wrong content/event-class pairing. The broad delivery booleans have been renamed to make clear that they represent package/other-object events, not an untyped communication bypass.
 
 **Verification:** code head `589b32077c2cf98d12295769a150f732fbb356b7` has passed whitespace, proof-hole, Lake and full formalisation build stages in exact-head CI [51647360579](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51647360579); the executable model inventory was still running at this note update. Do not close U-084 until the complete job passes.
+
+
+## Final U-084 code state — 24 December 2026
+
+The final implementation distinguishes the statutory harassment paragraph (c) delivery alternatives as separate events: repeated sending/delivery of a non-electronic communication, and leaving a non-electronic communication for discovery. Package/other-object events remain independent booleans explicitly named for those item classes. Paragraph (d) accepts typed non-electronic or electronic communication access. Paragraph (h) accepts electronic disclosure to the complainant OR non-electronic receipt by the complainant. Paragraph (i) accepts electronic disclosure to another person OR non-electronic availability to another person. Every typed event is linked to a matching communication item identity.
+
+The first CI attempts exposed incomplete simplification sets: the regressions had not unfolded the typed communication qualification predicates. Those proof lists were corrected in code head `f0024a42b079b4cb1e3005c1ac5131c08371632c`. Exact-head CI [51647544684](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51647544684) was queued at this update; U-084 remains open until its full model inventory passes.
