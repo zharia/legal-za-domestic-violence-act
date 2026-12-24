@@ -5820,3 +5820,22 @@ The exact-head run [51630188035](https://github.com/zharia/legal-za-domestic-vio
 **Residual boundary:** U-082 records that `CaptureQualification`/`IsDvaCapture` is not yet connected to the operative capture duties in ss 4, 4A, 5 and 6, and same-document identity is not yet linked. U-010/A3 continues to hold the s 6A commencement question open. A1, B1, B2, A5 and independent legal review remain partial/open.
 
 **Next source task:** reconcile the next current s 1 definition, “care giver”, against its existing exact-text collation; classify the parent definition and legal-effect boundary without inventing internal children.
+
+
+## 25 December 2026 — A5 section 1 “court” definition consumed by section 5C
+
+**Scope:** Checklist A5; DVA s 1(1) “court” definition and s 5C(1)–(3); Act 14 of 2021 s 10, GG 45824, printed p. 38; commencement 14 April 2023.
+
+**Work completed:**
+- Audited the existing s 5C(1) prior-order inquiry, s 5C(2) pending-application direction and s 5C(3) existing-order/non-contradiction/urgent-override predicates. They encoded the statutory duties but did not consume the section 1 DVA-court qualification.
+- Added `Section5CCourtDefinitionLink` and `Section5CCourtDefinitionLinkedCompliant` in `DomesticViolence/ElectronicCommunications.lean`.
+- Bound each activated s 5C court function to the same application-court identity and a `CourtQualification` satisfying `IsDvaCourt`; kept each link conditional on its own event.
+- Added positive, non-Magistrates' Court, wrong-court and no-trigger regressions.
+- Updated the section 1 coverage matrix, 52-term use inventory, traceability, controlling checklist and README.
+
+**Source record:** `source/section-1-court-definition-section-5c-existing-orders-link-2026-12-25.md`.
+
+**Code head:** `ebb057e9126471f9ee3b3cf6640a58ae83a175c8`.  
+**Exact-head CI:** [51682418882](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51682418882) — whitespace, proof-hole scan, Lake resolution and full Lean build passed; executable model inventory is still running. Do not mark accepted until that final stage succeeds.
+
+**Boundary:** this closes only the s 5C court-definition consumer link. The correlation values do not authenticate a real court or establish territorial jurisdiction. A5, A1/B1/B2, A3 and independent South African legal review remain open.
