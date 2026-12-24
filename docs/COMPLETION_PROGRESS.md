@@ -5507,3 +5507,14 @@ A1 remains the earliest incomplete gate because B1 nested source-unit reconcilia
 **Verification:** documentation/source-only increment; no Lean declarations or proofs changed. The latest preceding exact-head Lean acceptance remains [run 51622924166](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51622924166) for code head `5eeb7e09bf4fb0f87362da65d3505ebe55ee89ec`. A CI run for the resulting documentation head is to be checked separately; no new Lean acceptance is claimed.
 
 **Residual boundary:** B2 AR-062–065 remain partial; A1 remains open; independent South African legal review remains outstanding. This tranche does not close s 10 or the Act. The next B1 source tranche is section 11, while downstream semantic work remains subject to the controlling A1 gate.
+
+
+## 24 December 2026 — A5 court definition consumer: section 5(1)–(2)
+
+**Scope:** DVA s 1(1) “court”; ss 5(1)–(2); Act 14/2021 ss 2 and 9, GG 45824, printed pp. 6 and 28–30; effective 14 April 2023 under Proclamation R.117/2023.
+
+**Work completed:** Added `Section5CourtDefinitionLink` and linked consideration/interim-order predicates in `DomesticViolence/InterimOrders.lean`; required identity continuity between the court receiving the application, the decision-maker and its qualification record; required `IsDvaCourt`; preserved the existing s 5(2) three-findings threshold without adding notice or jurisdiction requirements; and added positive/negative regressions for a qualified court, non-Magistrates’ Court, identity mismatch, non-district court and failure of the Magistrates’ Courts Act qualification. Added source note `source/section-1-court-definition-section-5-interim-process-link-2026-12-24.md` and updated the defined-term inventory, coverage matrix, ontology, traceability, checklist, README and active handoff.
+
+**Verification:** exact-head CI will run against the resulting commit. No build success is claimed before that run completes.
+
+**Residual boundary:** A5 remains partial. Other judicial consumers, A1/A2 source dependencies, A3 s 6A commencement evidence and independent South African legal review remain open. This increment does not close s 5 or s 5A.
