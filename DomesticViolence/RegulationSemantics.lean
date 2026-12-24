@@ -468,6 +468,35 @@ def Regulation9Compliant (c : Regulation9Capture) : Prop :=
 /-- Regulation 10's notice workflow preserves distinct actors and deadlines:
 clerk (two hours / immediately), station commander (immediately), assigned
 member (24 hours / immediate contact / 12-hour return), then clerk again. -/
+/-- Identity/correlation evidence for the single safety-monitoring notice
+workflow. The assigned member is the member who performs the service,
+complainant-contact and Form 11 reporting duties. Conditional event identities
+are present only for the outcome branches that actually occur. -/
+structure Regulation10IdentityLink where
+  assignedMemberIdentity : Nat
+  memberWhoAttemptsServiceIdentity : Nat
+  memberWhoContactsOnReceiptIdentity : Nat
+  memberWhoContactsAfterServiceIdentity : Option Nat
+  memberWhoContactsForWhereaboutsIdentity : Option Nat
+  memberWhoFilesServiceReturnIdentity : Option Nat
+  memberWhoFilesNonServiceReturnIdentity : Option Nat
+  memberWhoWritesForm11Identity : Nat
+  complainantIdentity : Nat
+  complainantContactedOnReceiptIdentity : Nat
+  complainantContactedAfterServiceIdentity : Option Nat
+  complainantContactedForWhereaboutsIdentity : Option Nat
+  form11ComplainantIdentity : Nat
+  noticeIdentity : Nat
+  noticeServedOnStationCommanderIdentity : Nat
+  noticeAssignedToMemberIdentity : Nat
+  noticeSubmittedForRespondentServiceIdentity : Nat
+  serviceReturnNoticeIdentity : Option Nat
+  nonServiceReturnNoticeIdentity : Option Nat
+  form11NoticeIdentity : Nat
+
+/-- Regulation 10's notice workflow preserves distinct actors and deadlines:
+clerk (two hours / immediately), station commander (immediately), assigned
+member (24 hours / contact / 12-hour return), then clerk again. -/
 structure Regulation10SafetyMonitoringWorkflow where
   applicationCorrespondsSubstantiallyWithForm9 : Prop
   issuedNoticeCorrespondsSubstantiallyWithForm10 : Prop
@@ -476,7 +505,10 @@ structure Regulation10SafetyMonitoringWorkflow where
   stationCommanderAssignsSapsMemberImmediately : Prop
   memberAttemptsServiceWithin24Hours : Prop
   respondentCopyExcludesAnnexure : Prop
+  memberContactsComplainantUponReceiptOfNotice : Prop
+  applicationOrNoticeCouldNotBeServed : Prop
   respondentWasServed : Prop
+  respondentStillCouldNotBeServedDespiteAssistance : Prop
   memberContactsComplainantImmediatelyAfterService : Prop
   memberContactsComplainantForRespondentWhereaboutsIfUnserved : Prop
   returnOfServiceSubmittedAsSoonAsReasonablyPossible : Prop
@@ -491,8 +523,42 @@ structure Regulation10SafetyMonitoringWorkflow where
   reportRecordsPropertyDamageOrThreat : Prop
   reportRecordsAnimalHarmOrThreat : Prop
   reportRecordsMedicalAndShelterReferrals : Prop
+  identityLink : Regulation10IdentityLink
 
-def Regulation10Compliant (w : Regulation10SafetyMonitoringWorkflow) : Prop :=
+/-- Regulation 10(5)(b) and (7): the assigned member remains the actor for
+the service attempt, receipt/post-service/whereabouts contacts, applicable
+return and Form 11. The complainant and the safety-monitoring notice remain
+the same referents throughout the workflow. -/
+def Regulation10IdentityLinked
+    (w : Regulation10SafetyMonitoringWorkflow) : Prop :=
+  let l := w.identityLink
+  l.assignedMemberIdentity = l.memberWhoAttemptsServiceIdentity ∧
+  l.assignedMemberIdentity = l.memberWhoContactsOnReceiptIdentity ∧
+  (w.respondentWasServed →
+    (l.memberWhoContactsAfterServiceIdentity = some l.assignedMemberIdentity ∧
+     l.memberWhoFilesServiceReturnIdentity = some l.assignedMemberIdentity ∧
+     l.complainantContactedAfterServiceIdentity = some l.complainantIdentity ∧
+     l.serviceReturnNoticeIdentity = some l.noticeIdentity)) ∧
+  (w.applicationOrNoticeCouldNotBeServed →
+    (l.memberWhoContactsForWhereaboutsIdentity = some l.assignedMemberIdentity ∧
+     l.complainantContactedForWhereaboutsIdentity = some l.complainantIdentity)) ∧
+  (w.respondentStillCouldNotBeServedDespiteAssistance →
+    (l.memberWhoFilesNonServiceReturnIdentity = some l.assignedMemberIdentity ∧
+     l.nonServiceReturnNoticeIdentity = some l.noticeIdentity)) ∧
+  l.assignedMemberIdentity = l.memberWhoWritesForm11Identity ∧
+  l.complainantIdentity = l.complainantContactedOnReceiptIdentity ∧
+  l.complainantIdentity = l.form11ComplainantIdentity ∧
+  l.noticeIdentity = l.noticeServedOnStationCommanderIdentity ∧
+  l.noticeIdentity = l.noticeAssignedToMemberIdentity ∧
+  l.noticeIdentity = l.noticeSubmittedForRespondentServiceIdentity ∧
+  l.noticeIdentity = l.form11NoticeIdentity
+
+/-- The operational duties in regulation 10(1)–(7). Initial inability to
+serve the application or notice triggers a whereabouts contact even if
+service later succeeds. A non-service return is due only if the respondent
+remains unserved despite that assistance. -/
+def Regulation10OperationalCompliant
+    (w : Regulation10SafetyMonitoringWorkflow) : Prop :=
   w.applicationCorrespondsSubstantiallyWithForm9 ∧
   w.issuedNoticeCorrespondsSubstantiallyWithForm10 ∧
   w.clerkNotifiesComplainantWithinTwoHoursAfterDecision ∧
@@ -500,14 +566,20 @@ def Regulation10Compliant (w : Regulation10SafetyMonitoringWorkflow) : Prop :=
   w.stationCommanderAssignsSapsMemberImmediately ∧
   w.memberAttemptsServiceWithin24Hours ∧
   w.respondentCopyExcludesAnnexure ∧
+  w.memberContactsComplainantUponReceiptOfNotice ∧
+  (w.applicationOrNoticeCouldNotBeServed →
+    w.memberContactsComplainantForRespondentWhereaboutsIfUnserved) ∧
   (w.respondentWasServed →
     (w.memberContactsComplainantImmediatelyAfterService ∧
      w.returnOfServiceSubmittedAsSoonAsReasonablyPossible ∧
      w.returnOfServiceSubmittedWithin12HoursAfterService)) ∧
-  (¬ w.respondentWasServed →
-    (w.memberContactsComplainantForRespondentWhereaboutsIfUnserved ∧
+  (w.respondentStillCouldNotBeServedDespiteAssistance →
+    (w.applicationOrNoticeCouldNotBeServed ∧
+     ¬ w.respondentWasServed ∧
      w.returnOfNonServiceFiledWithin12HoursOfInability ∧
      w.returnOfNonServiceStatesReason)) ∧
+  (w.respondentWasServed ↔
+    ¬ w.respondentStillCouldNotBeServedDespiteAssistance) ∧
   w.clerkNotifiesComplainantImmediatelyOfServiceOrNonService ∧
   w.clerkUploadsNoticeAndReturnInformationToRepository ∧
   w.reportCorrespondsSubstantiallyWithForm11 ∧
@@ -516,6 +588,33 @@ def Regulation10Compliant (w : Regulation10SafetyMonitoringWorkflow) : Prop :=
   w.reportRecordsPropertyDamageOrThreat ∧
   w.reportRecordsAnimalHarmOrThreat ∧
   w.reportRecordsMedicalAndShelterReferrals
+
+def Regulation10Compliant (w : Regulation10SafetyMonitoringWorkflow) : Prop :=
+  Regulation10OperationalCompliant w ∧ Regulation10IdentityLinked w
+
+theorem regulation10_requires_24_hour_service_attempt
+    (w : Regulation10SafetyMonitoringWorkflow)
+    (h : Regulation10Compliant w) :
+    w.memberAttemptsServiceWithin24Hours :=
+  h.1.2.2.2.2.2.1
+
+theorem regulation10_initial_failure_requires_whereabouts_contact
+    (w : Regulation10SafetyMonitoringWorkflow)
+    (h : Regulation10Compliant w)
+    (hInitialFailure : w.applicationOrNoticeCouldNotBeServed) :
+    w.memberContactsComplainantForRespondentWhereaboutsIfUnserved :=
+  h.1.2.2.2.2.2.2.2.2.1 hInitialFailure
+
+theorem regulation10_requires_receipt_contact
+    (w : Regulation10SafetyMonitoringWorkflow)
+    (h : Regulation10Compliant w) :
+    w.memberContactsComplainantUponReceiptOfNotice :=
+  h.1.2.2.2.2.2.2.1
+
+theorem regulation10_requires_linked_member_and_notice_identities
+    (w : Regulation10SafetyMonitoringWorkflow)
+    (h : Regulation10Compliant w) :
+    Regulation10IdentityLinked w := h.2
 
 
 inductive RegulationServiceMode

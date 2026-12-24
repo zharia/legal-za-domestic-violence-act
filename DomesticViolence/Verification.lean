@@ -10935,16 +10935,21 @@ example :
         uploadedAsSoonAsPossibleAfterSubmissionOrFiling := True } := by
   simp [Regulation9Compliant]
 
+/-- Regulation 10: ordinary successful service requires the receipt
+contact, immediate post-service contact and the service return. -/
 example :
     Regulation10Compliant
-      { applicationCorrespondsSubstantiallyWithForm9 := True
+      {         applicationCorrespondsSubstantiallyWithForm9 := True
         issuedNoticeCorrespondsSubstantiallyWithForm10 := True
         clerkNotifiesComplainantWithinTwoHoursAfterDecision := True
         clerkServesStationCommanderImmediately := True
         stationCommanderAssignsSapsMemberImmediately := True
         memberAttemptsServiceWithin24Hours := True
         respondentCopyExcludesAnnexure := True
+        memberContactsComplainantUponReceiptOfNotice := True
+        applicationOrNoticeCouldNotBeServed := False
         respondentWasServed := True
+        respondentStillCouldNotBeServedDespiteAssistance := False
         memberContactsComplainantImmediatelyAfterService := True
         memberContactsComplainantForRespondentWhereaboutsIfUnserved := False
         returnOfServiceSubmittedAsSoonAsReasonablyPossible := True
@@ -10958,19 +10963,100 @@ example :
         reportRecordsInjuryOrThreat := True
         reportRecordsPropertyDamageOrThreat := True
         reportRecordsAnimalHarmOrThreat := True
-        reportRecordsMedicalAndShelterReferrals := True } := by
-  simp [Regulation10Compliant]
+        reportRecordsMedicalAndShelterReferrals := True
+        identityLink := {
+          assignedMemberIdentity := 100
+          memberWhoAttemptsServiceIdentity := 100
+          memberWhoContactsOnReceiptIdentity := 100
+          memberWhoContactsAfterServiceIdentity := some 100
+          memberWhoContactsForWhereaboutsIdentity := none
+          memberWhoFilesServiceReturnIdentity := some 100
+          memberWhoFilesNonServiceReturnIdentity := none
+          memberWhoWritesForm11Identity := 100
+          complainantIdentity := 200
+          complainantContactedOnReceiptIdentity := 200
+          complainantContactedAfterServiceIdentity := some 200
+          complainantContactedForWhereaboutsIdentity := none
+          form11ComplainantIdentity := 200
+          noticeIdentity := 300
+          noticeServedOnStationCommanderIdentity := 300
+          noticeAssignedToMemberIdentity := 300
+          noticeSubmittedForRespondentServiceIdentity := 300
+          serviceReturnNoticeIdentity := some 300
+          nonServiceReturnNoticeIdentity := none
+          form11NoticeIdentity := 300 } } := by
+  simp [Regulation10Compliant, Regulation10OperationalCompliant,
+    Regulation10IdentityLinked]
 
+/-- Regulation 10(5)(b)(iii): initial inability to serve triggers the
+whereabouts contact even when the member subsequently succeeds in serving
+the respondent. -/
 example :
     Regulation10Compliant
-      { applicationCorrespondsSubstantiallyWithForm9 := True
+      {         applicationCorrespondsSubstantiallyWithForm9 := True
         issuedNoticeCorrespondsSubstantiallyWithForm10 := True
         clerkNotifiesComplainantWithinTwoHoursAfterDecision := True
         clerkServesStationCommanderImmediately := True
         stationCommanderAssignsSapsMemberImmediately := True
         memberAttemptsServiceWithin24Hours := True
         respondentCopyExcludesAnnexure := True
+        memberContactsComplainantUponReceiptOfNotice := True
+        applicationOrNoticeCouldNotBeServed := True
+        respondentWasServed := True
+        respondentStillCouldNotBeServedDespiteAssistance := False
+        memberContactsComplainantImmediatelyAfterService := True
+        memberContactsComplainantForRespondentWhereaboutsIfUnserved := True
+        returnOfServiceSubmittedAsSoonAsReasonablyPossible := True
+        returnOfServiceSubmittedWithin12HoursAfterService := True
+        returnOfNonServiceFiledWithin12HoursOfInability := False
+        returnOfNonServiceStatesReason := False
+        clerkNotifiesComplainantImmediatelyOfServiceOrNonService := True
+        clerkUploadsNoticeAndReturnInformationToRepository := True
+        reportCorrespondsSubstantiallyWithForm11 := True
+        reportRecordsContactTimeAndMethod := True
+        reportRecordsInjuryOrThreat := True
+        reportRecordsPropertyDamageOrThreat := True
+        reportRecordsAnimalHarmOrThreat := True
+        reportRecordsMedicalAndShelterReferrals := True
+        identityLink := {
+          assignedMemberIdentity := 100
+          memberWhoAttemptsServiceIdentity := 100
+          memberWhoContactsOnReceiptIdentity := 100
+          memberWhoContactsAfterServiceIdentity := some 100
+          memberWhoContactsForWhereaboutsIdentity := some 100
+          memberWhoFilesServiceReturnIdentity := some 100
+          memberWhoFilesNonServiceReturnIdentity := none
+          memberWhoWritesForm11Identity := 100
+          complainantIdentity := 200
+          complainantContactedOnReceiptIdentity := 200
+          complainantContactedAfterServiceIdentity := some 200
+          complainantContactedForWhereaboutsIdentity := some 200
+          form11ComplainantIdentity := 200
+          noticeIdentity := 300
+          noticeServedOnStationCommanderIdentity := 300
+          noticeAssignedToMemberIdentity := 300
+          noticeSubmittedForRespondentServiceIdentity := 300
+          serviceReturnNoticeIdentity := some 300
+          nonServiceReturnNoticeIdentity := none
+          form11NoticeIdentity := 300 } } := by
+  simp [Regulation10Compliant, Regulation10OperationalCompliant,
+    Regulation10IdentityLinked]
+
+/-- Regulation 10(5)(b)(v): a non-service return follows inability despite
+the complainant-assistance step, not merely an initial unsuccessful attempt. -/
+example :
+    Regulation10Compliant
+      {         applicationCorrespondsSubstantiallyWithForm9 := True
+        issuedNoticeCorrespondsSubstantiallyWithForm10 := True
+        clerkNotifiesComplainantWithinTwoHoursAfterDecision := True
+        clerkServesStationCommanderImmediately := True
+        stationCommanderAssignsSapsMemberImmediately := True
+        memberAttemptsServiceWithin24Hours := True
+        respondentCopyExcludesAnnexure := True
+        memberContactsComplainantUponReceiptOfNotice := True
+        applicationOrNoticeCouldNotBeServed := True
         respondentWasServed := False
+        respondentStillCouldNotBeServedDespiteAssistance := True
         memberContactsComplainantImmediatelyAfterService := False
         memberContactsComplainantForRespondentWhereaboutsIfUnserved := True
         returnOfServiceSubmittedAsSoonAsReasonablyPossible := False
@@ -10984,10 +11070,73 @@ example :
         reportRecordsInjuryOrThreat := True
         reportRecordsPropertyDamageOrThreat := True
         reportRecordsAnimalHarmOrThreat := True
-        reportRecordsMedicalAndShelterReferrals := True } := by
-  simp [Regulation10Compliant]
+        reportRecordsMedicalAndShelterReferrals := True
+        identityLink := {
+          assignedMemberIdentity := 100
+          memberWhoAttemptsServiceIdentity := 100
+          memberWhoContactsOnReceiptIdentity := 100
+          memberWhoContactsAfterServiceIdentity := none
+          memberWhoContactsForWhereaboutsIdentity := some 100
+          memberWhoFilesServiceReturnIdentity := none
+          memberWhoFilesNonServiceReturnIdentity := some 100
+          memberWhoWritesForm11Identity := 100
+          complainantIdentity := 200
+          complainantContactedOnReceiptIdentity := 200
+          complainantContactedAfterServiceIdentity := none
+          complainantContactedForWhereaboutsIdentity := some 200
+          form11ComplainantIdentity := 200
+          noticeIdentity := 300
+          noticeServedOnStationCommanderIdentity := 300
+          noticeAssignedToMemberIdentity := 300
+          noticeSubmittedForRespondentServiceIdentity := 300
+          serviceReturnNoticeIdentity := none
+          nonServiceReturnNoticeIdentity := some 300
+          form11NoticeIdentity := 300 } } := by
+  simp [Regulation10Compliant, Regulation10OperationalCompliant,
+    Regulation10IdentityLinked]
 
+/-- Regulation 10: the assigned member must contact the complainant for
+whereabouts assistance whenever the application or notice could not be
+served, regardless of the eventual service outcome. -/
+example (w : Regulation10SafetyMonitoringWorkflow)
+    (h : Regulation10Compliant w)
+    (hInitialFailure : w.applicationOrNoticeCouldNotBeServed) :
+    w.memberContactsComplainantForRespondentWhereaboutsIfUnserved :=
+  regulation10_initial_failure_requires_whereabouts_contact w h hInitialFailure
 
+/-- Regulation 10: a different member cannot perform the service attempt
+in place of the assigned member. -/
+example (w : Regulation10SafetyMonitoringWorkflow)
+    (hMismatch :
+      w.identityLink.assignedMemberIdentity ≠
+        w.identityLink.memberWhoAttemptsServiceIdentity) :
+    ¬ Regulation10Compliant w := by
+  intro h
+  exact hMismatch h.2.1
+
+/-- Regulation 10: the Form 11 report must concern the same complainant
+who was contacted on receipt of the notice. -/
+example (w : Regulation10SafetyMonitoringWorkflow)
+    (hMismatch :
+      w.identityLink.complainantIdentity ≠
+        w.identityLink.complainantContactedOnReceiptIdentity) :
+    ¬ Regulation10Compliant w := by
+  intro h
+  have hLinked := h.2
+  rcases hLinked with ⟨_, _, _, _, _, _, hComplainant, _, _, _, _, _⟩
+  exact hMismatch hComplainant
+
+/-- Regulation 10: the Form 11 report must concern the same notice that
+was served on the station commander and assigned for respondent service. -/
+example (w : Regulation10SafetyMonitoringWorkflow)
+    (hMismatch :
+      w.identityLink.noticeIdentity ≠
+        w.identityLink.form11NoticeIdentity) :
+    ¬ Regulation10Compliant w := by
+  intro h
+  have hLinked := h.2
+  rcases hLinked with ⟨_, _, _, _, _, _, _, _, _, _, _, hNotice⟩
+  exact hMismatch hNotice
 
 /-! ## R.3289 regulations 11–13: interim order and notice service -/
 
