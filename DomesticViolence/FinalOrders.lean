@@ -417,7 +417,7 @@ theorem section6_no_appearance_route_preserves_prior_evidence_identity
     link.hearingEvidenceConsidered ∧
       link.hearingEvidenceIdentity =
         link.section5Evidence.receivedEvidenceIdentity ∧
-      link.hearingEvidenceStage = .section6Hearing :=
+      link.hearingEvidenceStage = .section6Hearing := by
   have hItemConsidered := (h.2.2 hReceived).2
   exact ⟨hItemConsidered, (h.2.1).2 hItemConsidered⟩
 
@@ -430,7 +430,7 @@ theorem section6_opposed_hearing_preserves_prior_evidence_identity
     link.hearingEvidenceConsidered ∧
       link.hearingEvidenceIdentity =
         link.section5Evidence.receivedEvidenceIdentity ∧
-      link.hearingEvidenceStage = .section6Hearing :=
+      link.hearingEvidenceStage = .section6Hearing := by
   have hItemConsidered := (h.2.2 ⟨hRespondentOpposes, hReceived⟩).2
   exact ⟨hItemConsidered, (h.2.1).2 hItemConsidered⟩
 
