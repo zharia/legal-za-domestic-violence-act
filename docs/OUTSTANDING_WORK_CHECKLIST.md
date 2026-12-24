@@ -1985,3 +1985,6 @@ Outstanding: exact-head CI acceptance; full identity/event continuity from s 9(1
 
 
 **CI proof correction:** the initial classical decide tactic failed to reduce proposition-valued fields; a broad simp list then referenced later declarations. The latest verification proofs use local simp sets and declaration-order-safe references. Latest code head: 76965bcb3271251de4c16f8cc2152ef1470c10f6. Exact-head run 51622538370: formalisation build passed; model inventory still running. Full CI acceptance remains open.
+
+
+Latest proof correction: wrong-owner regression now unfolds its intermediate owner-return base record. Code head 5eeb7e09bf4fb0f87362da65d3505ebe55ee89ec; exact-head CI run 51622924166 has passed formalisation build and is still executing model inventory. Full CI acceptance remains pending.
