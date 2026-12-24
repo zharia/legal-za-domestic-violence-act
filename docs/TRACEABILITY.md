@@ -2334,3 +2334,8 @@ Section 15(1)–(2) court-definition composition is accepted at exact code head 
 ### Section 17(1)(a) — issued section 7 order-term breach continuity
 
 `Section17Section7OrderBreachLink` now composes the s 17(1)(a) offence predicate with an issued s 7 protection order, the included order term, the same protection-order identity, the same term identity and the same respondent identity. It does not import this linkage into s 17(1)(b)–(d), determine criminal fault or resolve the proof standard. Source: `source/section-17-1-a-issued-order-term-breach-link-2026-12-25.md`. Exact-head CI pending.
+
+
+### Section 17(1)(b)–(c) — section 11 publication and court-direction continuity
+
+`Section17IdentityPublicationLink` joins the identity-publication offence to the same section 11 publication and affected party. `Section17CourtDirectionBreachLink` joins failure to comply with a court direction to the same issued direction and qualified court, preserving the original pre-14-April-2023 “further information” scope and the substituted broader scope. The identity-publication prohibition remains distinct from discretionary direction conditions. Source: `source/section-17-1-b-c-section-11-publication-direction-links-2026-12-25.md`. Exact-head CI pending.
