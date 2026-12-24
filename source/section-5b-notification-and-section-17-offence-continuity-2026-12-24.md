@@ -65,3 +65,10 @@ The new code added after that passing head is not yet accepted. Obtain and inspe
 - “Without undue delay” remains an open-textured statutory standard; this increment does not invent a numerical deadline.
 - Prescribed service, prescribed affidavit forms and tariff amounts remain external dependencies and are not formalised here.
 - Continue s 5B(6)-(11) source-to-model reconciliation, s 4–6 evidence lifecycle review (U-087), s 1 close-relationship review (U-083), A1/A3 source authority and commencement work, and whole-Act semantic traceability.
+
+
+## No-notice event refinement
+
+The respondent-notification failure model now represents absence of a notification event explicitly, rather than relying only on a malformed or late timestamp. The offence trigger remains conditional on information first having been furnished to the court. A positive late-notice case and an absent-notice case are separately represented.
+
+The corresponding latest code commit is c5ea32dfa6ecb1ebb2b6c875028776b39ff6946c. The earlier exact-head run 51668447468 applies to code head 21150761a1cca1bae3af0dc24d4a3d95f299cb87, not this subsequent refinement. Exact-head verification of c5ea32dfa6ecb1ebb2b6c875028776b39ff6946c remains outstanding.
