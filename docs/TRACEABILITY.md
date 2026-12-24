@@ -2210,3 +2210,15 @@ Implementation: `DomesticViolence/Reporting.lean`; regressions: `DomesticViolenc
 
 
 **CI status correction:** run [51677977398](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51677977398) also checked out the pre-relocation source and failed in executable inventory with the same declaration-order error (`Section2BCompliant` referenced before declaration). The source relocation is in commit `495179ae33f1151852664bff8f64c28653869e06`. Corrected-head workflow [51678117508](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51678117508), triggered after that correction, is queued. Acceptance remains withheld pending this run's full success.
+
+
+## Protected complainant qualification — ss 1, 2A and 2B (25 December 2026)
+
+| Requirement | Lean representation | Regression boundary |
+|---|---|---|
+| Child | `ageInYears` plus `IsChild` (strictly under 18). | 17 accepted; 18 rejected. |
+| Person with disability | `DisabilityStatus.moderatelyToSeverelyLimited` with typed impairment domain. | Moderate/severe limitation accepted; false limitation rejected. |
+| Older person | `OlderPersonStatus.qualifiesUnderOlderPersonsAct`. | Imported qualification accepted/rejected explicitly; no DVA-specific age is fabricated. |
+| s 2A/2B consumption | Report protected class, report complainant identity and section 1 classification target must match the same qualified person. | Positive route tests and mismatched identity/class rejection. |
+
+Implemented in `DomesticViolence/Reporting.lean`; regressions in `DomesticViolence/Verification.lean`. Code head `1c9f61f235b2405c5514d305edefffa885b99163`. Exact-head CI pending. Previous increment passed workflow 51678117508.
