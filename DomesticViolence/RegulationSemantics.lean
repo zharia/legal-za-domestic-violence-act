@@ -991,7 +991,7 @@ theorem regulation12_no_interim_order_requires_three_notices
     n.complainantNotifiedNoInterimOrder ∧
       n.complainantNotifiedNoticeToShowCauseIssued ∧
       n.complainantNotifiedHearingDate :=
-  h.2.2.2.2 hNoInterim
+  h.2.2.2.2.2 hNoInterim
 
 
 inductive Regulation14SubpoenaPurpose
