@@ -202,3 +202,10 @@ The full Regulations 1–37 source-to-model reconciliation remains open; Regulat
 Regulation 14's existing semantic model is now joined to Regulation 32. The join binds Form 14/Form 15 subpoena identity, affected person, duplicate return, case reference and ICMS/repository capture; requires clerk service; preserves the original subpoena and copy-given hand-service rule; and binds service return/electronic proof to the same service event. It retains the 10-day-before-hearing condition, while Regulation 32 supplies the separate 24-hour return deadline. Positive in-person/electronic service and production/objection/audio-visual branches, plus negative recipient/actor/capture regressions, passed exact-head CI [51575534104](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51575534104) against `32266c356de896f2c197ac67a8e86bfa8c1fdba5`.
 
 Source note: `source/regulation-14-regulation-32-subpoena-service-join-2026-12-24.md`. Next: Regulations 15–22 ECSP procedures, then 23–31. The full source-to-model reconciliation remains open.
+
+
+## Regulations 15–17 ECSP procedure — 24 December 2026
+
+Regulation 15 now models two distinct service events: the Form 16 direction to the ECSP and, if made, the Form 17 tariff order to the person liable to pay. Each event is joined to Regulation 32; the direction and its return are also linked to the ICMS capture. Regulations 16 and 17 model Form 18 and Form 19 as provider filings to the clerk, with direction/provider/case/document identity continuity through ICMS capture and court submission. The filing channel is explicitly restricted to hand or electronic submission, not an unmentioned portal route.
+
+Exact-head full CI [51576652986](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51576652986) passed against `5128ae5ff085f6664908faa8e1ea3a1750c38660`. Source note: `source/regulations-15-17-ecsp-procedure-2026-12-24.md`. Regulations 18–31 and the full source-to-model audit remain open.

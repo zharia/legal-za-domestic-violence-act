@@ -117,3 +117,10 @@ See `source/regulation-12-13-regulation-32-service-join-2026-12-24.md` and `sour
 The delegated subregulation ledger now records Regulation 14(1)–(8) and the Regulation 32 service/return/proof clauses consumed by the subpoena join. The model binds the prescribed form, service actor, affected person, subpoena/duplicate, return, case and capture identities while retaining production, objection, audio-visual and deadline branches. This is a bounded semantic increment, not completion of the full Regulations 1–37 audit.
 
 See `source/regulation-14-regulation-32-subpoena-service-join-2026-12-24.md` and `source/r3289-subregulation-unit-ledger-2026-12-24.md`. Exact-head CI [51575534104](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51575534104) passed against `32266c356de896f2c197ac67a8e86bfa8c1fdba5`.
+
+
+## Regulations 15–17 semantic disposition — 24 December 2026
+
+The subregulation ledger is extended to Regulations 15–17. The model separates the Form 16 direction recipient (ECSP) from the Form 17 tariff-order recipient (person liable to pay), and joins both service events to Regulation 32. Form 18 and Form 19 provider filings are linked to their originating direction, provider, case, ICMS capture and court submission. The complete delegated-instrument audit remains open.
+
+See `source/regulations-15-17-ecsp-procedure-2026-12-24.md` and `source/r3289-subregulation-unit-ledger-2026-12-24.md`. Exact-head CI [51576652986](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51576652986) passed against `5128ae5ff085f6664908faa8e1ea3a1750c38660`.

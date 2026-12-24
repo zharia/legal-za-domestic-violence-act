@@ -5336,3 +5336,12 @@ The Regulation 14 model now joins the Form 14/Form 15 subpoena workflow to Regul
 Positive hand/electronic witness subpoena joins, a production/objection/audio-visual case and negative recipient/actor/capture regressions pass exact-head full CI [51575534104](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51575534104) against `32266c356de896f2c197ac67a8e86bfa8c1fdba5`.
 
 Source note: `source/regulation-14-regulation-32-subpoena-service-join-2026-12-24.md`. Next: Regulations 15–22 ECSP workflows, then 23–31. Whole-Act completion remains open.
+
+
+## Regulations 15–17 ECSP workflows — 24 December 2026
+
+Regulation 15 now separates Form 16 direction service on the ECSP from Form 17 tariff-order service on the person liable to pay, joining each to Regulation 32 and binding recipient, case, document, return and event identities. The direction and return are also bound to the ICMS capture. Regulations 16 and 17 now have typed filing joins for Form 18 and Form 19, respectively, binding the direction, provider, case, affidavit/application, ICMS capture and court submission. Filing channels are limited to hand/electronic, as specified in those provisions; the portal route is not imported without authority.
+
+Positive hand/electronic service, distinct tariff liable-person, Form 18, Form 19 extension/cancellation and negative identity regressions pass exact-head full CI [51576652986](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51576652986) against `5128ae5ff085f6664908faa8e1ea3a1750c38660`.
+
+Source note: `source/regulations-15-17-ecsp-procedure-2026-12-24.md`. Exact Form 18/Form 19 field-level source reconciliation remains open. Next: Regulations 18–20.

@@ -42,3 +42,20 @@ This ledger assesses only the subregulations required for this bounded integrati
 | R3289:32(11)–(12) | Regulation 32(11)–(12) | Electronic delivery/f filing proof and retention. | Consumed by shared electronic-proof predicate and event binding. |
 
 The complete Regulations 1–37 source-to-model audit remains open. The next units are Regulations 15–22, followed by 23–31.
+
+
+## Regulations 15–17 source-unit disposition — 24 December 2026
+
+| Source-unit ID | Enacted unit | Semantic content | Lean disposition at code head 5128ae5ff085f6664908faa8e1ea3a1750c38660 |
+|---|---|---|---|
+| R3289:15(1) | Regulation 15(1) | Form 16 direction substantially corresponds. | Required by the Reg 15 direction join. |
+| R3289:15(2) | Regulation 15(2) | Clerk serves Form 16 on ECSP by hand/electronic. | Joined to Reg 32 actor, service mode, return and proof; provider identity bound. |
+| R3289:15(3) | Regulation 15(3) | Form 16 and return captured on ICMS. | Case/direction identity bound to capture. |
+| R3289:15(4)(a) | Regulation 15(4)(a) | Conditional Form 17 tariff order. | Conditional on `tariffOrderMade`; Form 17 correspondence required. |
+| R3289:15(4)(b) | Regulation 15(4)(b) | Clerk serves tariff order on person liable to pay by hand/electronic. | Separate Reg 32 join with liable-person identity, distinct from ECSP identity. |
+| R3289:16(1)–(2) | Regulation 16 | Provider Form 18 affidavit by hand/electronic; clerk captures ICMS and submits to court. | Filing join binds direction/provider/case/affidavit/capture/court submission. |
+| R3289:17(1)–(2) | Regulation 17 | Provider Form 19 extension/cancellation application by hand/electronic; clerk captures and submits. | Filing join binds direction/provider/case/application/capture/court submission; relief is typed extension/cancellation. |
+| R3289:32(2)(a) | Regulation 32(2)(a) | Clerk service by certified copy or electronic service. | Consumed by Form 16/Form 17 service joins. |
+| R3289:32(7)–(12) | Regulation 32(7)–(12) | Return, deadline and electronic proof. | Consumed by both Regulation 15 service joins. |
+
+The exact individual Form 18/Form 19 field semantics remain open; this ledger records only the source units consumed by the present joins. Regulations 18–31 and full Regulations 1–37 reconciliation remain outstanding.

@@ -681,3 +681,12 @@ Regulation 14 subpoenas are now joined to Regulation 32 service authority, retur
 - [R.3289 subregulation source-unit ledger](source/r3289-subregulation-unit-ledger-2026-12-24.md)
 
 Exact-head full CI [51575534104](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51575534104) passed against `32266c356de896f2c197ac67a8e86bfa8c1fdba5`. The Act remains incomplete. Next: Regulations 15–22, then 23–31.
+
+
+## Latest verified execution — Regulations 15–17 (24 December 2026)
+
+Regulation 15 now separates the Form 16 direction served on the ECSP from a conditional Form 17 tariff order served on the person liable to pay, with each event joined to Regulation 32. Regulations 16 and 17 now have typed hand/electronic filing joins for Form 18 and Form 19, binding direction, provider, case, document, ICMS capture and court submission identities. Regulation 17 distinguishes extension and cancellation.
+
+- [Regulations 15–17 source-to-model note](`source/regulations-15-17-ecsp-procedure-2026-12-24.md`)
+
+Exact-head full CI [51576652986](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51576652986) passed against `5128ae5ff085f6664908faa8e1ea3a1750c38660`. The Act remains incomplete. Next: Regulations 18–20, then 21–31.

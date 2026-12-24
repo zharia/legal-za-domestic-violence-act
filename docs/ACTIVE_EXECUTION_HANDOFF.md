@@ -6,8 +6,8 @@
 **Verified SCA semantic code head:** `0c23db3777bcb43a0ddbd16c33298b08109b7959` — exact-head full CI [51553349213](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51553349213) passed.  
 **Verified SCA source-anchor code head:** `c6e2179598811850f430d41b3c89aa9e0f048c7b` — exact-head full CI [51553602565](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51553602565) passed.  
 **Verified PHA s 10(5)(a) semantic code head:** `4edf9bb1b87485235fa51356fdac7fa6b21e97c8` — exact-head full CI [51554013413](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51554013413) passed.  
-**Latest verified code head:** `32266c356de896f2c197ac67a8e86bfa8c1fdba5` — Regulation 14 subpoenas joined to Regulation 32 service authority, return, electronic proof, affected-person identity and capture; exact-head full CI [51575534104](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51575534104) passed, including executable model inventory.  
-**Main branch continuity:** verified code head `32266c356de896f2c197ac67a8e86bfa8c1fdba5` is the current code head at this reconciliation. Fetch current `main` before the next write.  
+**Latest verified code head:** `5128ae5ff085f6664908faa8e1ea3a1750c38660` — Regulations 15–17 ECSP service and filing workflows formalised with provider, direction, liable-person, application and capture identity links; exact-head full CI [51576652986](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51576652986) passed, including executable model inventory.  
+**Main branch continuity:** verified code head `5128ae5ff085f6664908faa8e1ea3a1750c38660` is the current code head at this reconciliation. Fetch current `main` before the next write.  
 **Mission status:** INCOMPLETE. The required outcome is a complete, source-traceable Lean formalisation of the whole Domestic Violence Act 116 of 1998, including amendments, inserted provisions, Schedule, exceptions, discretion, actors, duties, remedies, offences, penalties and commencement/version effects. Do not stop after a progress report or a passing build.
 
 ## 1. Exact task
@@ -381,3 +381,14 @@ Positive in-person and electronic witness-subpoena joins, a production/objection
 Source note: `source/regulation-14-regulation-32-subpoena-service-join-2026-12-24.md`; the delegated subregulation locator ledger is `source/r3289-subregulation-unit-ledger-2026-12-24.md`.
 
 **Next executable task:** audit Regulations 15–22 (ECSP procedure) in source order and bind each service/filing/capture workflow to the precise Regulation 32 actor, recipient, return, proof, deadline and case/provider identity. Then proceed to Regulations 23–31. The full Regulations 1–37 and whole-Act source-to-model reconciliation remain open.
+
+
+## Regulations 15–17 ECSP workflows — 24 December 2026
+
+Regulation 15 now has two distinct Regulation 32 service joins: Form 16 direction to the ECSP/provider, with ICMS form/return capture, and conditional Form 17 tariff order to the person liable to pay. Provider and liable-person recipient identities are deliberately distinct. Both joins bind case/document/return/service-event identities and consume the common Reg 32 authority, return, electronic proof, non-service/alternative-service and amended-document predicates.
+
+Regulation 16 Form 18 and Regulation 17 Form 19 are modelled as filings to the clerk, not service events. The dedicated submission-channel type permits only hand or electronic filing. Both joins bind the direction, provider, case, affidavit/application, ICMS capture and court-submission identities. Regulation 17 distinguishes extension from cancellation.
+
+Exact-head full CI [51576652986](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51576652986) passed against code head `5128ae5ff085f6664908faa8e1ea3a1750c38660`, including executable model inventory. Source note: `source/regulations-15-17-ecsp-procedure-2026-12-24.md`.
+
+**Next executable task:** Regulation 18 request/affidavit service-and-filing integration, then Regulation 19 outcome service; proceed to Regulation 20's urgent removal/challenge workflow. Exact Form 18/Form 19 field-level reconciliation remains open.

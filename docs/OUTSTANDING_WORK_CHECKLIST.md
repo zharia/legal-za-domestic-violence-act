@@ -1778,3 +1778,12 @@ Source note: `source/regulation-12-13-regulation-32-service-join-2026-12-24.md`;
 Exact-head full CI [51575534104](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51575534104) passed against `32266c356de896f2c197ac67a8e86bfa8c1fdba5`. Source note: `source/regulation-14-regulation-32-subpoena-service-join-2026-12-24.md`.
 
 **Next executable task:** Regulations 15–22 ECSP procedures in source order, followed by Regulations 23–31. Whole-Act source-to-model reconciliation remains open.
+
+
+## Regulations 15–17 ECSP source-to-model increment — 24 December 2026
+
+**Completed bounded increment:** Regulation 15's Form 16 direction and Form 17 tariff order are separate service events, with the provider distinguished from the person liable to pay. Both are joined to Regulation 32. Regulation 16 Form 18 and Regulation 17 Form 19 are modelled as hand/electronic filings to the clerk with direction/provider/case/document/capture/court-submission continuity. Regulation 17 distinguishes extension and cancellation.
+
+Exact-head full CI [51576652986](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51576652986) passed against `5128ae5ff085f6664908faa8e1ea3a1750c38660`. Source note: `source/regulations-15-17-ecsp-procedure-2026-12-24.md`.
+
+**Next executable task:** Regulation 18 and 19 service/filing joins, then Regulation 20 urgent removal/challenge. Exact Form 18/Form 19 field-level reconciliation remains open.
