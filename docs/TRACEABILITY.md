@@ -2155,3 +2155,12 @@ Implementation record: source/section-5b-provider-chain-and-section-17-actor-ide
 Implementation record: `source/section-4-to-6-evidence-continuity-2026-12-25.md`. Exact-head CI for `24900931046ddc8f01f6598b1bcc483faad31411` is pending in [run 51675242674](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51675242674). These are identity/stage contracts, not proof of actual document completeness, submission, repository operation, authenticity, admissibility or truth. U-082 and U-087 remain open.
 
 **Verification correction — 25 December 2026:** the first exact-head run 51675242674 failed during executable inventory due to two malformed tactic-proof blocks in the new section 6 projection theorems; the full Lean build had succeeded. The proofs were corrected in `c1b62083e1c1bb651caaece514ba234387de0f83`. Corrected exact-head CI is pending in [run 51675417813](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51675417813).
+
+## Section 2A–2B reporter qualification links — 25 December 2026
+
+| Provision | Lean link | Regression / limit |
+|---|---|---|
+| s 2A(2), read with s 1 functionary definition | `Section2AFunctionaryDefinitionLink` in `DomesticViolence/Reporting.lean` | Same reporter identity is bound to a `FunctionaryQualification` satisfying `IsFunctionary`; mismatched identity rejected. Does not infer course-of-duties or reasonable-grounds facts. |
+| s 2B(1)–(2) adult reporter | `Section2BAdultReporterDefinitionLink` and `IsDvaAdultReporter` | Same reporter identity is bound to age ≥18; wrong identity and age 17 rejected. Does not merge initial and submission recipient stages. |
+
+Implementation record: `source/section-2a-2b-reporter-qualification-2026-12-25.md`. Exact-head CI for `30fded1e769aeda2891b754697da4a678d790a5c` is pending in [run 51675816001](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51675816001).
