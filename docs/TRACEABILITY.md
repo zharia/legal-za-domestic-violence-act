@@ -2035,3 +2035,15 @@ The bounded A5 audit in `source/section-1-child-consumer-audit-sections-4-and-5-
 ## Sections 4 and 5 allegation/evidence provenance boundary — 24 December 2026
 
 The audit `source/section-4-5-allegation-prima-facie-provenance-audit-2026-12-24.md` maps the s 4 allegation, permissive supporting affidavit, application capture, s 5 receipt/record inclusion and s 5(2) prima facie threshold as separate legal/process objects. It specifies a staged provenance design and expressly separates origin, receipt, authentication, admissibility, judicial weight and final findings. No provenance predicate has yet been added to Lean: the prescribed process and source-document identifiers must first be anchored, and opaque ID equality must not be treated as authentication. U-087 remains open.
+
+## Section 5(1) and 5(1A) identity continuity — 24 December 2026
+
+The current s 5 model now has per-instance identity links for the additional-evidence record and for each distinct child-investigation route:
+
+- `Section5AdditionalEvidenceRecordLink` binds a received additional-evidence item to the same item included in the court record. This models receipt-to-record continuity only; it does not assert authenticity, admissibility, truth or judicial weight.
+- `Section5FamilyAdvocateChildIdentityLink` binds the child affected by proceedings to the child whose welfare is investigated under s 5(1A)(a).
+- `Section5DesignatedSocialWorkerChildIdentityLink` binds the child involved in or affected by proceedings to the child to whom the s 5(1A)(b) care-and-protection appearance relates.
+
+Each link has a conditional same-identity theorem, a wrong-identity rejection theorem and a no-event/no-order proof showing that identity matching does not activate where the relevant event is absent. The two investigation routes remain distinct, discretionary and separately governed by their respective incorporated Acts. These are correlation tokens, not real-world identity verification.
+
+Source anchors: `source/section-5-1a-exact-gazette-collation.md` and the s 5(1) / s 5(1A) enacted wording. U-087 and U-088 remain open pending exact-head CI and further source/consumer review.
