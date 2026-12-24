@@ -74,3 +74,10 @@ The source register and version register remain the source of truth for Gazette 
 - `source/original-act-gazette-reconciliation.md`
 - `source/b1-source-unit-locator-ledger-2026-12-23.md`
 - `source/whole-act-formalisation-gap-audit-2026-12-23.md`
+
+
+## Bounded primary-source validation — sections 2 to 3A (24 December 2026)
+
+The B1 register's 41 labelled units plus five component headings for ss 2, 2A, 2B, 3 and 3A have been reconciled against the original Act 116/1998 Gazette and Act 14/2021, GG 45824. The note records the exact amendment operations: s 2(c) alone substituted by Act 14/2021 s 3; ss 2A/2B inserted by s 4; s 3 substituted by s 5; s 3A inserted by s 6. Parent-child hierarchy is checked, including nested s 2A(2)(a)(ii)(aa)/(bb), s 3(3)(b)(i)–(iii), and s 3A(1)/(2) limbs. The two s 3A titles in the Arrangement and operative section heading are retained separately. This validates only the bounded tranche; remaining A1/B1 items and B2 semantics remain open.
+
+Source note: `source/b1-primary-source-reconciliation-sections-2-to-3a-2026-12-24.md`.
