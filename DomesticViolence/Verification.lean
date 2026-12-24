@@ -2876,7 +2876,7 @@ example : Section7PeaceOfficerConditionCourtLinked
     Section7PeaceOfficerDefinitionLinkedCompliant,
     Section7PeaceOfficerAccompanimentConditionPermitted,
     Section7CourtDefinitionLinked, section7QualifiedCourtLink,
-    section7TestPeaceOfficerAccompanimentLink, IsDvaCourt]
+    section7TestPeaceOfficerAccompanimentLink, IsDvaCourt, IsDvaPeaceOfficer]
 
 example : ¬ Section7PeaceOfficerConditionCourtLinked
     { section7QualifiedCourtLink with
@@ -2888,7 +2888,7 @@ example : ¬ Section7PeaceOfficerConditionCourtLinked
     Section7PeaceOfficerDefinitionLinkedCompliant,
     Section7PeaceOfficerAccompanimentConditionPermitted,
     Section7CourtDefinitionLinked, section7QualifiedCourtLink,
-    section7TestPeaceOfficerAccompanimentLink, IsDvaCourt]
+    section7TestPeaceOfficerAccompanimentLink, IsDvaCourt, IsDvaPeaceOfficer]
 
 /- Section 1 domestic-relationship paragraph (f): the close-relationship
 route must be tied to a qualifying place and the same parties' shared or
