@@ -9895,6 +9895,15 @@ example : ¬ Section5AdditionalEvidenceLifecycleCompliant
   simp [Section5AdditionalEvidenceLifecycleCompliant,
     Section5ConsiderationCompliant, section5OralAdditionalEvidenceLifecycle]
 
+
+/-- Receipt of additional evidence without identifying an oral or affidavit
+form cannot satisfy the s 5(1) evidence lifecycle. -/
+example : ¬ Section5AdditionalEvidenceLifecycleCompliant
+    { section5OralAdditionalEvidenceLifecycle with
+      evidenceForm := none } := by
+  simp [Section5AdditionalEvidenceLifecycleCompliant,
+    Section5ConsiderationCompliant, section5OralAdditionalEvidenceLifecycle]
+
 /-- The court may receive no additional evidence; the model does not turn
 that discretionary possibility into a mandatory receipt condition. -/
 example : Section5AdditionalEvidenceLifecycleCompliant
