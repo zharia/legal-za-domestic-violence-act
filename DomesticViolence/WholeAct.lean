@@ -1217,6 +1217,25 @@ def Section5BProviderDefinitionLinkedDirectionPermitted
   IsDvaElectronicCommunicationsServiceProvider link.provider ∧
   Section5BDirectionPermitted link.directionGateway
 
+
+/-- Section 5B(1)(b): provider qualification and the provider-direction
+gateway remain distinct from the judicial actor's defined-court
+qualification. -/
+def Section5BDirectionCourtLinkedPermitted
+    (providerLink : Section5BProviderDefinitionLink)
+    (courtLink : Section5BCourtDefinitionLink) : Prop :=
+  Section5BProviderDefinitionLinkedDirectionPermitted providerLink ∧
+    Section5BCourtDefinitionLinked courtLink
+
+theorem section5b_direction_link_requires_qualified_court
+    (providerLink : Section5BProviderDefinitionLink)
+    (courtLink : Section5BCourtDefinitionLink)
+    (h : Section5BDirectionCourtLinkedPermitted providerLink courtLink) :
+    IsDvaElectronicCommunicationsServiceProvider providerLink.provider ∧
+      Section5BDirectionPermitted providerLink.directionGateway ∧
+      Section5BCourtDefinitionLinked courtLink := by
+  exact ⟨h.1.1, h.1.2, h.2⟩
+
 theorem section5b_linked_direction_requires_defined_provider
     (link : Section5BProviderDefinitionLink)
     (h : Section5BProviderDefinitionLinkedDirectionPermitted link) :
