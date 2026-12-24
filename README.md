@@ -14,7 +14,7 @@ The next task must be selected from the [controlling checklist](docs/OUTSTANDING
 
 ## Latest A5 definition-use increment — section 4(1) application court qualification (24 December 2026)
 
-The section 1 “court” definition now feeds the s 4(1) application gateway through `Section4CourtDefinitionLink`. The application court must match the qualified DVA magistrates' court and district; the separate jurisdiction assessment remains independent. Negative regressions reject a non-Magistrates' Court, court/district mismatch and missing jurisdiction. Source note: [section 4 court-definition consumer link](source/section-1-court-definition-section-4-application-link-2026-12-24.md). Exact-head CI pending; A5 remains partial.
+The section 1 “court” definition now feeds the s 4(1) application gateway through `Section4CourtDefinitionLink`. The application court must match the qualified DVA magistrates' court and district; the separate jurisdiction assessment remains independent. Negative regressions reject a non-Magistrates' Court, court/district mismatch and missing jurisdiction. Source note: [section 4 court-definition consumer link](source/section-1-court-definition-section-4-application-link-2026-12-24.md). Exact-head full CI [51625638007](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51625638007) passed for code head `99c5ee6512e78913770d035255f0eff8ec9457b8`, including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. A5 remains partial.
 
 ## Previous A5 definition-use increment — section 7(2)(a)(i) weapon seizure condition (24 December 2026)
 
