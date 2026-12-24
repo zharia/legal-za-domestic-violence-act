@@ -1661,3 +1661,10 @@ R.5966's office-use-only Form 6A handling is now joined to the same application 
 Exact-head full CI [51479331611](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51479331611) passed against code head `03344c1420eef205dd5e69aebd0214f53758d00a`. Source note: `source/regulation-7-form6a-integrated-information-flow-2026-12-24.md`.
 
 **D4 remains partial:** determine required/optional and conditional fields from the prescribed instrument, complete field-level source reconciliation, and test the actual capture/storage/service-bundle integration. Do not infer additional privacy restrictions or treat the model-level bundle as evidence of deployed enforcement.
+## Latest verified increment — DVA Schedule CPA s 40(1)(q) identity join (24 December 2026)
+
+The warrantless-arrest suspicion assessment is now tied to the same person and same alleged act as the DVA-definition and offence-under-any-law classifications. This prevents a mismatched person/incident join without turning the suspicion-based trigger into proof of actual commission. Regressions cover substituted person and act identities plus existing actor, suspicion, DVA-act and offence boundaries.
+
+Exact-head full CI [51480026364](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51480026364) passed, code head `f24dec479f1aeb55f15dcb156036f0a62090ea20`. Source unit `DVA:schedule:CPA:s40(1)(q):L2159`; source note `source/schedule-cpa-s40-person-act-identity-link-2026-12-24.md`.
+
+**Section 20/Schedule remains partial:** complete the corresponding semantic/source-version audits for FCA Schedule 2 item 7(e), PHA s 1(2), PHA s 10(5)(a) and Superior Courts Act s 47(1), then complete B1/B2 disposition and legal review.
