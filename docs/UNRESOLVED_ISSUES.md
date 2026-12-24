@@ -661,3 +661,18 @@ Disposition: resolved narrowly. Exact-head CI passed in [run 51386327020](https:
 
 
 **Disposition — RESOLVED (bounded communication-to-harassment tranche), 24 December 2026.** Exact-head CI [51647544684](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51647544684) passed at code head `f0024a42b079b4cb1e3005c1ac5131c08371632c`, including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The typed event/content classes and identity join are now accepted for the identified paragraph (c), (d), (h) and (i) routes. This closes U-084 only; it does not close all harassment semantics or the wider A5 52-term consumer audit.
+
+
+## U-085 — Domestic-relationship qualification inside the complainant definition
+
+**Severity:** Medium  
+**Category:** B2 semantic formalisation / A5 definition dependency  
+**Anchors:** DVA s 1(1), definitions “complainant” and “domestic relationship”; `ComplainantDefinitionAssessment` in `DomesticViolence/Model.lean`; `DomesticRelationshipEvidence` / `DomesticRelationshipEstablished` and `DomesticRelationshipResidenceDefinitionLink` in `DomesticViolence/Definitions.lean`; `Section4ComplainantDefinitionLinkedCompliant` in `DomesticViolence/Application.lean`.
+
+**Current model position:** `ComplainantDefinitionAssessment.Qualifies` requires the principal complainant identity to match the supplied `DomesticRelationship.complainant`, requires the assessed person to be the principal complainant or a child in that complainant’s care under 18, and requires the principal complainant to have been or allegedly been subjected to domestic violence. The `DomesticRelationship` record, however, is an abstract route-labelled value in `Model.lean`; the assessment does not consume the route-specific facts in `DomesticRelationshipEvidence` or `DomesticRelationshipEstablished` in `Definitions.lean`.
+
+**Potential gap:** the close-relationship-and-shared-residence route can be supplied as a `DomesticRelationship.basis` without the complainant assessment itself requiring the court's close-relationship evaluation and shared/former-shared residence. The model may intend `principalRelationship` as an already-established legal fact supplied by an upstream process, but that contract is not explicit at this consumer boundary.
+
+**Required closure:** Decide and document whether the complainant assessment receives a prequalified domestic relationship or must establish one itself. If prequalified, define the producer contract and require the upstream value to originate from `DomesticRelationshipEstablished`. Otherwise, connect the complainant assessment to same-party `DomesticRelationshipEvidence` and `DomesticRelationshipEstablished`, preserving the six statutory routes and the close-relationship/shared-residence conjunction. Add regressions for mismatched complainant/respondent identity, each route's required facts, and the close-relationship route without court assessment or shared residence.
+
+**Source record:** `source/b1-primary-source-reconciliation-section-1-complainant-2026-12-24.md`; the existing s 4(1) applicant link and child-in-care regressions remain documented in `source/section-1-child-and-caregiver-definitions.md`. This issue does not dispute the enacted wording.
