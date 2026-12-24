@@ -638,3 +638,17 @@ Disposition: resolved narrowly. Exact-head CI passed in [run 51386327020](https:
 **Required closure:** Obtain a reasoned South African legal opinion on whether the court must consider all five criteria, some relevant subset, or whether the criteria operate as alternative considerations. Then either retain the non-empty subset predicate with its interpretive basis or revise it and its regressions. Do not silently reinstate an all-five condition or treat this issue as settled by Lean compilation.
 
 **Source record:** `source/b1-primary-source-reconciliation-section-1-close-relationship-2026-12-24.md`; exact wording in `source/section-1-new-definitions-capture-through-controlling-behaviour-exact-collation.md`.
+
+## U-084 — Typed communication evidence in the harassment definition
+
+**Severity:** Medium  
+**Category:** A5 operative-use traceability / B2 semantic formalisation  
+**Anchors:** DVA s 1(1), definitions “communication” and “electronic communication”; definition “harassment”, paragraphs (c), (d), (h) and (i); `CommunicationQualification`, `ElectronicCommunicationQualification`, `HarassmentFacts` and `HarassmentQualifiesUnder` in `DomesticViolence/Definitions.lean`.
+
+**Enacted structure:** The defined “communication” is anything used to impart information or ideas, includes specified examples, and expressly excludes an “electronic communication”. Harassment paragraph (c) refers to repeated sending/delivery of communications; paragraph (d) distinguishes access to a complainant’s communication or electronic communication; paragraph (h) distinguishes disclosure of an electronic communication to the complainant from causing the complainant to receive a communication; paragraph (i) distinguishes disclosure of an electronic communication from making a communication available to another person concerning the complainant.
+
+**Current model position:** `CommunicationQualification` and `IsDvaCommunication` correctly model information/idea use and the electronic exclusion at definition level. `HarassmentFacts`, however, represents the relevant event and disclosure routes using untyped proposition fields. The paragraph (h) and (i) alternatives are not joined to the corresponding typed communication classes; paragraph (d) similarly does not distinguish the two access classes; paragraph (c) does not consume typed non-electronic communication evidence. The separate s 7(1)(gA) communication link does not close these harassment consumers.
+
+**Required closure:** Add typed, same-item evidence to the relevant harassment routes. Preserve the separate alternatives for electronic disclosure versus non-electronic receipt/making-available, and communication versus electronic communication in unauthorised access. Link repeated-delivery communication evidence in paragraph (c). Add positive/negative regressions for wrong class, missing evidence, wrong item identity and each independent alternative. Do not collapse the alternatives or add electronic-service conditions to the non-electronic route.
+
+**Source record:** `source/b1-primary-source-reconciliation-section-1-communication-2026-12-24.md`; exact harassment collation: `source/section-1-harassment-intimidation-physical-abuse-exact-collation.md`. This issue does not dispute the enacted source text; it records a model-to-operative-use gap. A5 remains partial.
