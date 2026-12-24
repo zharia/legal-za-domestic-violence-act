@@ -143,6 +143,64 @@ def Section7AdditionalConditionPermitted
   f.courtImposesAdditionalCondition →
     f.reasonablyNecessaryForSafetyHealthOrWellbeing
 
+/-- Section 7(2)(a)(i): a weapon-seizure condition is discretionary,
+and when imposed it must be reasonably necessary and concern a weapon in
+the possession or under the control of the respondent. The definition
+evidence, possession record and order must identify the same weapon and
+respondent. Actual seizure and the subsequent s 9 custody process remain
+separate events. -/
+structure Section7WeaponSeizureConditionFacts where
+  courtImposesWeaponSeizureCondition : Prop
+  reasonablyNecessaryForSafetyHealthOrWellbeing : Prop
+  weaponInRespondentPossessionOrControl : Prop
+  orderRespondentIdentity : Nat
+  possessionRespondentIdentity : Nat
+  weaponIdentity : Nat
+
+structure Section7WeaponDefinitionLink where
+  facts : Section7WeaponSeizureConditionFacts
+  definitionEvidence : WeaponDefinitionEvidence
+  definitionWeaponIdentity : Nat
+
+def Section7WeaponDefinitionLinkedCompliant
+    (link : Section7WeaponDefinitionLink) : Prop :=
+  link.facts.courtImposesWeaponSeizureCondition →
+    (link.facts.reasonablyNecessaryForSafetyHealthOrWellbeing ∧
+      link.facts.weaponInRespondentPossessionOrControl ∧
+      link.facts.orderRespondentIdentity =
+        link.facts.possessionRespondentIdentity ∧
+      link.definitionWeaponIdentity = link.facts.weaponIdentity ∧
+      IsDvaWeapon link.definitionEvidence)
+
+theorem section7_weapon_seizure_link_requires_defined_weapon
+    (link : Section7WeaponDefinitionLink)
+    (h : Section7WeaponDefinitionLinkedCompliant link)
+    (hImposed : link.facts.courtImposesWeaponSeizureCondition) :
+    IsDvaWeapon link.definitionEvidence :=
+  (h hImposed).2.2.2.2
+
+theorem section7_weapon_seizure_link_requires_same_item
+    (link : Section7WeaponDefinitionLink)
+    (h : Section7WeaponDefinitionLinkedCompliant link)
+    (hImposed : link.facts.courtImposesWeaponSeizureCondition) :
+    link.definitionWeaponIdentity = link.facts.weaponIdentity :=
+  (h hImposed).2.2.2.1
+
+theorem section7_weapon_seizure_link_requires_respondent_possession
+    (link : Section7WeaponDefinitionLink)
+    (h : Section7WeaponDefinitionLinkedCompliant link)
+    (hImposed : link.facts.courtImposesWeaponSeizureCondition) :
+    link.facts.weaponInRespondentPossessionOrControl :=
+  (h hImposed).2.1
+
+theorem section7_weapon_seizure_link_requires_same_respondent
+    (link : Section7WeaponDefinitionLink)
+    (h : Section7WeaponDefinitionLinkedCompliant link)
+    (hImposed : link.facts.courtImposesWeaponSeizureCondition) :
+    link.facts.orderRespondentIdentity =
+      link.facts.possessionRespondentIdentity :=
+  (h hImposed).2.2.1
+
 /-- Section 7(2)(a)(ii): the court may impose a condition requiring a peace
 officer to accompany the complainant to a specified place to assist with
 arrangements for collecting personal property. The condition remains
