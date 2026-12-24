@@ -1017,3 +1017,6 @@ Implementation detail and remaining limits: [section 2A–2B occupational and id
 **Section 3(3) actor continuity:** the non-SAPS assistance event is now linked to the same peace officer's qualifying section 3(1) or 3(2) arrest-route event, with an explicit same-identity condition and a mismatch regression. Exact-head CI is pending. See `source/section-3-assistance-arrest-actor-continuity-2026-12-25.md`.
 
 **Section 3A evidence gate:** the entry suspicion and any force-necessity assessment now require a supported evidential basis; unsupported assertions are rejected by regression tests. Exact-head CI is pending. See `source/section-3a-supported-evidence-gate-2026-12-25.md`.
+
+
+**Section 3A / National Instruction 7/1999 topic 10(2) audit:** the formalisation now has constructive examples showing why the Act's physical-violence offence condition and supported-evidence gateway must not be collapsed into the Instruction's broader "element of violence" and member-suspicion wording. The counterexamples preserve the source boundary rather than treating the Instruction as an amendment to the Act. See `source/section-3a-national-instruction-divergence-2026-12-25.md`. Exact-head CI is pending; the Section 3A increment is not yet accepted.
