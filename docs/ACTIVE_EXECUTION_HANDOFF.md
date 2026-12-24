@@ -1037,3 +1037,13 @@ Code commits: `e5e9adc0de69d8024dc4a5b237f84f39a05697b0`, `ef01425b9255bd62debe9
 
 A follow-up semantic-boundary correction made the challenge identity equalities conditional on an actual provider application. If no application is made, identity tokens remain inactive; outcome-recipient continuity is additionally conditional on the court granting variation/set-aside. A negative-boundary regression protects against imposing duties on an uninvoked route. Code commits: `d95066c9f3797ed7e5b0f890dff6aedcdfb5f925`, `21ac9eaf39fe161a3ed08cb1a54daf60bfad4710`; source-note update: `433138c3bc4e48ec6798df1989e9f58f4ac48a31`. Exact-head CI remains pending.
 
+
+
+
+## Latest implementation handoff — section 5B(6) provider chain and section 17(3) actor identity (24 December 2026)
+
+The latest code increment composes the s 5B(6) hosting/disclosing provider, removal-order recipient and challenge applicant identities; challenge identity remains conditional on an actual application. It also requires an employee's own identity to be distinct from and linked to the employing service provider, and binds the s 17(3) offence actor class to the identity/penalty actor class. Regressions cover a valid provider chain, wrong-provider challenge and employee/provider actor mismatch.
+
+Source note: source/section-5b-provider-chain-and-section-17-actor-identity-2026-12-24.md. Code changes: DomesticViolence/ElectronicCommunications.lean, DomesticViolence/Offences.lean and DomesticViolence/Verification.lean. The last accepted baseline was 2c089476abfb868cd177e0cfe78b7ce732e0bde2, workflow [51673705126](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51673705126). The current head is newer; exact-head CI is required and acceptance is withheld until executable model inventory passes.
+
+Next work remains DVA-only: continue the s 5B(1)–(11) source/semantic audit and U-087 evidence lifecycle reconciliation, then continue section 1 definition-consumer coverage. A1 source authority and A3 s 6A commencement remain open. Work directly on main; no branches or PRs.
