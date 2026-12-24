@@ -2063,7 +2063,7 @@ example (link : Section5ACourtDefinitionLink)
     (hNoSubpoena : ¬ facts.courtIssuesSubpoena) :
     Section5ASubpoenaCourtDefinitionCompliant link facts := by
   intro hSubpoena
-  exact hNoSubpoena hSubpoena
+  exact False.elim (hNoSubpoena hSubpoena)
 
 def section5aWarningFacts : Section5AWitnessWarningFacts :=
   { proceedingsUnderThisAct := True
