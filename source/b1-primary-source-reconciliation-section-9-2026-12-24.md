@@ -151,3 +151,8 @@ The initial regression tactic correction was insufficient: by decide under class
 ### Latest regression correction — owner-return negative case
 
 The declaration-local proof pass exposed one remaining missing unfolding: the wrong-owner regression was based on the valid-owner scenario but its simp set did not unfold that intermediate scenario. The proof now unfolds both the wrong-recipient case and its owner-return base record. Latest code commit: 5eeb7e09bf4fb0f87362da65d3505ebe55ee89ec. Exact-head run [51622924166](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51622924166) has passed the formalisation build stage; model inventory remains in progress. No full CI pass is claimed.
+
+
+### Exact-head CI acceptance — 24 December 2026
+
+**PASS:** [workflow run 51622924166](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51622924166), exact code head 5eeb7e09bf4fb0f87362da65d3505ebe55ee89ec. All steps passed, including formalisation build and model inventory. This accepts the current forfeiture, retention/return and cross-stage identity regressions at that code head. It does not close section 9, AR-059–061, A1, FCA s 102 formalisation or independent legal review.
