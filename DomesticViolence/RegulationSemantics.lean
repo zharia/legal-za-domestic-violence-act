@@ -1491,28 +1491,116 @@ def Regulation25WarrantJoinCompliant (j : Regulation25WarrantJoin) : Prop :=
   Regulation25Compliant j.warrant ∧
   Regulation25WarrantIdentityLinked j
 
-/-- Regulation 26: second/further warrant requires Form 34 affidavit grounds;
-the clerk then captures, sends the warrant/order to the chosen station and
-electronically notifies the complainant. -/
+/-- Regulation 26(2)(b): the existing warrant must have been executed
+and cancelled, or lost, or destroyed. -/
+inductive Regulation26ExistingWarrantDisposition
+  | executedAndCancelled
+  | lost
+  | destroyed
+  deriving DecidableEq, Repr
+
+inductive Regulation26AffidavitSubmissionMode
+  | handDelivery
+  | electronic
+  deriving DecidableEq, Repr
+
+inductive Regulation26PoliceSubmissionMode
+  | handDelivery
+  | electronic
+  deriving DecidableEq, Repr
+
+/-- Regulation 26: Form 34 affidavit, further warrant, repository capture,
+police delivery and electronic complainant notice. Unlike Regulation 25,
+the express capture destination here is the integrated repository; no ICMS
+capture condition is imported. -/
 structure Regulation26FurtherWarrant where
   affidavitCorrespondsSubstantiallyWithForm34 : Prop
   affidavitStatesWarrantRequiredForComplainantProtection : Prop
-  affidavitStatesExistingWarrantExecutedCancelledLostOrDestroyed : Prop
-  affidavitSubmittedByHandOrElectronically : Prop
-  warrantCapturedOnDayOfIssue : Prop
-  warrantAndRelevantInformationUploadedToRepository : Prop
-  certifiedWarrantAndProtectionOrderSentToChosenPoliceStation : Prop
+  existingWarrantDisposition : Regulation26ExistingWarrantDisposition
+  affidavitSubmissionMode : Regulation26AffidavitSubmissionMode
+  warrantUploadedAndCapturedOnRepositoryOnDayOfIssue : Prop
+  warrantAndRelevantInformationUploadedAndCapturedOnRepositoryOnDayOfIssue : Prop
+  certifiedCopyOfFurtherWarrantSentToChosenPoliceStation : Prop
+  copyOfProtectionOrderSentToChosenPoliceStation : Prop
+  policeSubmissionMode : Regulation26PoliceSubmissionMode
   complainantNotifiedElectronicallyOfSubmission : Prop
+  complainantNotificationOnDayOfIssue : Prop
 
 def Regulation26Compliant (w : Regulation26FurtherWarrant) : Prop :=
   w.affidavitCorrespondsSubstantiallyWithForm34 ∧
   w.affidavitStatesWarrantRequiredForComplainantProtection ∧
-  w.affidavitStatesExistingWarrantExecutedCancelledLostOrDestroyed ∧
-  w.affidavitSubmittedByHandOrElectronically ∧
-  w.warrantCapturedOnDayOfIssue ∧
-  w.warrantAndRelevantInformationUploadedToRepository ∧
-  w.certifiedWarrantAndProtectionOrderSentToChosenPoliceStation ∧
-  w.complainantNotifiedElectronicallyOfSubmission
+  (match w.existingWarrantDisposition with
+   | .executedAndCancelled | .lost | .destroyed => True) ∧
+  w.warrantUploadedAndCapturedOnRepositoryOnDayOfIssue ∧
+  w.warrantAndRelevantInformationUploadedAndCapturedOnRepositoryOnDayOfIssue ∧
+  w.certifiedCopyOfFurtherWarrantSentToChosenPoliceStation ∧
+  w.copyOfProtectionOrderSentToChosenPoliceStation ∧
+  w.complainantNotifiedElectronicallyOfSubmission ∧
+  w.complainantNotificationOnDayOfIssue
+
+structure Regulation26FurtherWarrantIdentityLink where
+  caseIdentity : Nat
+  caseIdentityInAffidavit : Nat
+  caseIdentityInWarrant : Nat
+  caseIdentityInRepository : Nat
+  caseIdentityInPoliceBundle : Nat
+  caseIdentityInNotification : Nat
+  protectionOrderIdentity : Nat
+  protectionOrderIdentityInWarrant : Nat
+  protectionOrderIdentityInRepository : Nat
+  protectionOrderIdentityInPoliceBundle : Nat
+  existingWarrantIdentity : Nat
+  existingWarrantIdentityInAffidavit : Nat
+  furtherWarrantIdentity : Nat
+  furtherWarrantIdentityInRepository : Nat
+  furtherWarrantIdentityInRelevantInfo : Nat
+  furtherWarrantIdentityInPoliceBundle : Nat
+  furtherWarrantIdentityInNotification : Nat
+  complainantIdentity : Nat
+  complainantIdentityInAffidavit : Nat
+  complainantIdentityInOrder : Nat
+  complainantIdentityInNotification : Nat
+  chosenPoliceStationIdentity : Nat
+  chosenPoliceStationIdentityInSubmission : Nat
+  issueDay : Nat
+  warrantRepositoryCaptureDay : Nat
+  relevantInfoCaptureDay : Nat
+  policeSubmissionDay : Nat
+  complainantNotificationDay : Nat
+
+structure Regulation26FurtherWarrantJoin where
+  warrant : Regulation26FurtherWarrant
+  identityLink : Regulation26FurtherWarrantIdentityLink
+
+def Regulation26FurtherWarrantIdentityLinked
+    (j : Regulation26FurtherWarrantJoin) : Prop :=
+  let l := j.identityLink
+  l.caseIdentity = l.caseIdentityInAffidavit ∧
+  l.caseIdentity = l.caseIdentityInWarrant ∧
+  l.caseIdentity = l.caseIdentityInRepository ∧
+  l.caseIdentity = l.caseIdentityInPoliceBundle ∧
+  l.caseIdentity = l.caseIdentityInNotification ∧
+  l.protectionOrderIdentity = l.protectionOrderIdentityInWarrant ∧
+  l.protectionOrderIdentity = l.protectionOrderIdentityInRepository ∧
+  l.protectionOrderIdentity = l.protectionOrderIdentityInPoliceBundle ∧
+  l.existingWarrantIdentity = l.existingWarrantIdentityInAffidavit ∧
+  l.furtherWarrantIdentity = l.furtherWarrantIdentityInRepository ∧
+  l.furtherWarrantIdentity = l.furtherWarrantIdentityInRelevantInfo ∧
+  l.furtherWarrantIdentity = l.furtherWarrantIdentityInPoliceBundle ∧
+  l.furtherWarrantIdentity = l.furtherWarrantIdentityInNotification ∧
+  l.complainantIdentity = l.complainantIdentityInAffidavit ∧
+  l.complainantIdentity = l.complainantIdentityInOrder ∧
+  l.complainantIdentity = l.complainantIdentityInNotification ∧
+  l.chosenPoliceStationIdentity = l.chosenPoliceStationIdentityInSubmission ∧
+  l.issueDay = l.warrantRepositoryCaptureDay ∧
+  l.issueDay = l.relevantInfoCaptureDay ∧
+  l.issueDay = l.policeSubmissionDay ∧
+  l.issueDay = l.complainantNotificationDay
+
+def Regulation26FurtherWarrantJoinCompliant
+    (j : Regulation26FurtherWarrantJoin) : Prop :=
+  Regulation26Compliant j.warrant ∧
+  Regulation26FurtherWarrantIdentityLinked j
 
 /-- Regulation 27: Form 35 must identify the breached term and the manner
 or extent of breach; electronic order/warrant copies need not be certified. -/

@@ -11734,12 +11734,15 @@ example :
     Regulation26Compliant
       { affidavitCorrespondsSubstantiallyWithForm34 := True
         affidavitStatesWarrantRequiredForComplainantProtection := True
-        affidavitStatesExistingWarrantExecutedCancelledLostOrDestroyed := True
-        affidavitSubmittedByHandOrElectronically := True
-        warrantCapturedOnDayOfIssue := True
-        warrantAndRelevantInformationUploadedToRepository := True
-        certifiedWarrantAndProtectionOrderSentToChosenPoliceStation := True
-        complainantNotifiedElectronicallyOfSubmission := True } := by
+        existingWarrantDisposition := .executedAndCancelled
+        affidavitSubmissionMode := .handDelivery
+        warrantUploadedAndCapturedOnRepositoryOnDayOfIssue := True
+        warrantAndRelevantInformationUploadedAndCapturedOnRepositoryOnDayOfIssue := True
+        certifiedCopyOfFurtherWarrantSentToChosenPoliceStation := True
+        copyOfProtectionOrderSentToChosenPoliceStation := True
+        policeSubmissionMode := .handDelivery
+        complainantNotifiedElectronicallyOfSubmission := True
+        complainantNotificationOnDayOfIssue := True } := by
   simp [Regulation26Compliant]
 
 example :
@@ -20935,6 +20938,121 @@ def regulation25ElectronicSubmission : Regulation25WarrantIssue :=
 example : Regulation25Compliant regulation25ElectronicSubmission := by
   simp [Regulation25Compliant, regulation25ElectronicSubmission,
     regulation25ValidWarrantIssue]
+
+
+
+
+/-! ## Regulation 26 Form 34 and further-warrant integration -/
+
+def regulation26ValidFurtherWarrant : Regulation26FurtherWarrant :=
+  { affidavitCorrespondsSubstantiallyWithForm34 := True
+    affidavitStatesWarrantRequiredForComplainantProtection := True
+    existingWarrantDisposition := .executedAndCancelled
+    affidavitSubmissionMode := .handDelivery
+    warrantUploadedAndCapturedOnRepositoryOnDayOfIssue := True
+    warrantAndRelevantInformationUploadedAndCapturedOnRepositoryOnDayOfIssue := True
+    certifiedCopyOfFurtherWarrantSentToChosenPoliceStation := True
+    copyOfProtectionOrderSentToChosenPoliceStation := True
+    policeSubmissionMode := .handDelivery
+    complainantNotifiedElectronicallyOfSubmission := True
+    complainantNotificationOnDayOfIssue := True }
+
+def regulation26ValidFurtherWarrantJoin : Regulation26FurtherWarrantJoin :=
+  { warrant := regulation26ValidFurtherWarrant
+    identityLink := {
+      caseIdentity := 2600
+      caseIdentityInAffidavit := 2600
+      caseIdentityInWarrant := 2600
+      caseIdentityInRepository := 2600
+      caseIdentityInPoliceBundle := 2600
+      caseIdentityInNotification := 2600
+      protectionOrderIdentity := 260
+      protectionOrderIdentityInWarrant := 260
+      protectionOrderIdentityInRepository := 260
+      protectionOrderIdentityInPoliceBundle := 260
+      existingWarrantIdentity := 259
+      existingWarrantIdentityInAffidavit := 259
+      furtherWarrantIdentity := 261
+      furtherWarrantIdentityInRepository := 261
+      furtherWarrantIdentityInRelevantInfo := 261
+      furtherWarrantIdentityInPoliceBundle := 261
+      furtherWarrantIdentityInNotification := 261
+      complainantIdentity := 100
+      complainantIdentityInAffidavit := 100
+      complainantIdentityInOrder := 100
+      complainantIdentityInNotification := 100
+      chosenPoliceStationIdentity := 262
+      chosenPoliceStationIdentityInSubmission := 262
+      issueDay := 20261224
+      warrantRepositoryCaptureDay := 20261224
+      relevantInfoCaptureDay := 20261224
+      policeSubmissionDay := 20261224
+      complainantNotificationDay := 20261224
+    } }
+
+example : Regulation26FurtherWarrantJoinCompliant
+    regulation26ValidFurtherWarrantJoin := by
+  simp [Regulation26FurtherWarrantJoinCompliant,
+    Regulation26FurtherWarrantIdentityLinked, Regulation26Compliant,
+    regulation26ValidFurtherWarrantJoin, regulation26ValidFurtherWarrant]
+
+def regulation26WrongExistingWarrantIdentity : Regulation26FurtherWarrantJoin :=
+  { regulation26ValidFurtherWarrantJoin with
+      identityLink := {
+        regulation26ValidFurtherWarrantJoin.identityLink with
+        existingWarrantIdentityInAffidavit := 999
+      } }
+
+example : ¬ Regulation26FurtherWarrantJoinCompliant
+    regulation26WrongExistingWarrantIdentity := by
+  simp [Regulation26FurtherWarrantJoinCompliant,
+    Regulation26FurtherWarrantIdentityLinked, Regulation26Compliant,
+    regulation26WrongExistingWarrantIdentity,
+    regulation26ValidFurtherWarrantJoin, regulation26ValidFurtherWarrant]
+
+def regulation26WrongChosenStation : Regulation26FurtherWarrantJoin :=
+  { regulation26ValidFurtherWarrantJoin with
+      identityLink := {
+        regulation26ValidFurtherWarrantJoin.identityLink with
+        chosenPoliceStationIdentityInSubmission := 999
+      } }
+
+example : ¬ Regulation26FurtherWarrantJoinCompliant
+    regulation26WrongChosenStation := by
+  simp [Regulation26FurtherWarrantJoinCompliant,
+    Regulation26FurtherWarrantIdentityLinked, Regulation26Compliant,
+    regulation26WrongChosenStation,
+    regulation26ValidFurtherWarrantJoin, regulation26ValidFurtherWarrant]
+
+def regulation26LateNotification : Regulation26FurtherWarrantJoin :=
+  { regulation26ValidFurtherWarrantJoin with
+      identityLink := {
+        regulation26ValidFurtherWarrantJoin.identityLink with
+        complainantNotificationDay := 20261225
+      } }
+
+example : ¬ Regulation26FurtherWarrantJoinCompliant
+    regulation26LateNotification := by
+  simp [Regulation26FurtherWarrantJoinCompliant,
+    Regulation26FurtherWarrantIdentityLinked, Regulation26Compliant,
+    regulation26LateNotification,
+    regulation26ValidFurtherWarrantJoin, regulation26ValidFurtherWarrant]
+
+def regulation26LostExistingWarrant : Regulation26FurtherWarrant :=
+  { regulation26ValidFurtherWarrant with
+      existingWarrantDisposition := .lost }
+
+example : Regulation26Compliant regulation26LostExistingWarrant := by
+  simp [Regulation26Compliant, regulation26LostExistingWarrant,
+    regulation26ValidFurtherWarrant]
+
+def regulation26DestroyedExistingWarrant : Regulation26FurtherWarrant :=
+  { regulation26ValidFurtherWarrant with
+      existingWarrantDisposition := .destroyed }
+
+example : Regulation26Compliant regulation26DestroyedExistingWarrant := by
+  simp [Regulation26Compliant, regulation26DestroyedExistingWarrant,
+    regulation26ValidFurtherWarrant]
 
 
 end DomesticViolenceAct
