@@ -764,3 +764,8 @@ The B1 register now records primary-source amendment-version and hierarchy recon
 ## Latest source formalisation tranche — section 9
 
 The B1 source-unit register now records primary-Gazette version and hierarchy reconciliation for all 19 labelled units in s 9. The audit distinguishes the DVA-defined weapon categories and their separate custody, record-referral, return and forfeiture paths from the firearm-specific station-commander fitness process triggered by a final protection order. It also preserves the three alternative forfeiture grounds and the court's discretion. See [the section 9 reconciliation note](source/b1-primary-source-reconciliation-section-9-2026-12-24.md). B2 AR-059–061 remains outstanding; the whole Act is incomplete. Next B1 tranche: s 10.
+
+
+## Latest substantive formalisation — section 9 forfeiture
+
+Section 9(3)(b) now has a typed decision model joining the item to the same weapon seized, restricting the power to the DVA definition paragraph (b) weapon class, and requiring one of the three statutory grounds if forfeiture is ordered. The low-value limb includes the court opinion and a strict comparison below the currently modelled R200 threshold; the twelve-month and safety limbs remain independent. The court is not compelled to order forfeiture. Boundary and identity regressions have been added. See [the section 9 source and semantic note](source/b1-primary-source-reconciliation-section-9-2026-12-24.md). Exact-head CI was queued for the code commits and remains to be verified. Section 9 and the whole Act remain incomplete.
