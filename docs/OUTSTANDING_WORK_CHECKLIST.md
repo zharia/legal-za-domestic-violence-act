@@ -1,5 +1,13 @@
 # Outstanding work checklist — Domestic Violence Act formalisation
 
+## Latest implementation tranche — U-082/U-087 evidence continuity (25 December 2026)
+
+Two model tasks completed; acceptance awaits exact-head CI:
+- **U-087 / DVA ss 5(1), 6(1A)(b), 6(2)(b):** same-item continuity from s 5(1) additional evidence to its consideration as prior evidence at the s 6 hearing, for both no-interim and opposed routes. Further evidence newly directed at the hearing remains a distinct stage.
+- **U-082 / DVA s 4(7)(a)–(b):** ordinary-route submission identity now covers the complete captured supporting-affidavit set, not merely a Boolean submission flag. The urgent direct route remains outside the s 4(7)(b) submission trigger.
+
+Source and regression record: `source/section-4-to-6-evidence-continuity-2026-12-25.md`. Exact-head full CI for code head `24900931046ddc8f01f6598b1bcc483faad31411` is [run 51675242674](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51675242674). Do not mark either issue closed until the full build and executable inventory pass. Real-world inventory completeness, repository operation, source authority and independent legal review remain open.
+
 ## Latest A1/B1 source increment — section 1 “care giver” definition hierarchy (24 December 2026)
 
 The second current s 1 definition is reconciled against Act 14/2021 s 2, GG 45824, printed p. 4, reusing the existing exact-text collation. The canonical parent `DVA:s1-def:L111:care-giver` is validated as one unnumbered definition sentence; no internal B1 child units are invented. Its semantic conditions are strict age greater than 18, relation to one of the three stated protected-person classes, and either daily-needs responsibility or substantial contact. This is a defined-person/status rule, not an independent duty or remedy. The existing A5 functionary consumer linkage in ss 2A(2) and 4(3) remains separately documented. No locator row was added; the ledger remains 663 rows. No Lean code changed and no CI run was required. Source note: [section 1 “care giver” B1 reconciliation](source/b1-primary-source-reconciliation-section-1-care-giver-2026-12-24.md).
