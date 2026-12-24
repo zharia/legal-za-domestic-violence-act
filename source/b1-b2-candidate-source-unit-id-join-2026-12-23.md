@@ -182,3 +182,8 @@ The B1 register now records primary-source and hierarchy validation for 49 label
 ## B1 source-hierarchy reconciliation — sections 5 and 5A (24 December 2026)
 
 The candidate IDs attached to AR-024–AR-030 now have primary-source hierarchy dispositions in `source/b1-primary-source-reconciliation-sections-5-and-5a-2026-12-24.md`. This validates the locator/parent-child layer for s 5 and s 5A only. It does not convert the candidate join into semantic evidence: AR-024–AR-030 remain subject to B2 assessment of actors, triggers, cumulative conditions, exceptions, consequences, temporal rules and Lean regressions. The 2003 former s 5(1A) interval is distinct from the current 2021 subsection (1A).
+
+
+## B1 source-hierarchy reconciliation — sections 5B and 5C (24 December 2026)
+
+The candidate IDs attached to AR-031–AR-041 now have primary-source hierarchy dispositions in `source/b1-primary-source-reconciliation-sections-5b-and-5c-2026-12-24.md`. This validates source-unit identity and parent-child structure only. B2 semantic acceptance remains open, particularly for the provider direction/response and removal process, provider and court deadlines, tariff/cost allocation, four offence routes, same-party application identity, existing-order consistency, and the limited urgent-relief exception. The s 5C pending-proceedings temporal question remains unresolved.
