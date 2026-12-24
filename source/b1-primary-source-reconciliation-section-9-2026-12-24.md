@@ -116,3 +116,21 @@ This increment closes those specific semantic gaps only. It does not complete re
 ### CI correction record
 
 The first full workflow at verification commit `2e36d71f4865bc42c9d48bace3ce5e9747338edf` built all formalisation modules successfully, including `DomesticViolence.Sanctions`, but failed while compiling `DomesticViolence.Verification`: the repository does not import the `norm_num` tactic used in the newly added examples. This was a proof-script/tactic availability defect, not a failed semantic declaration. The examples were changed to kernel-reduced `by decide` proofs in commit `44408b61124fb12c096f70713ec6240f3c077f91`. Exact-head CI run `51620587027` is pending; no pass is claimed until it completes.
+
+
+## 8. Substantive Lean increment — paragraph (b) retention and return (24 December 2026)
+
+DomesticViolence/ProtectionOrders.lean now adds Section9ReturnDecisionFacts and the associated compliance predicates. The model is deliberately limited to paragraph (b) weapons and treats the period selected by the court as an abstract count of period units; it does not invent a number of days or another statutory unit.
+
+The new model requires:
+- the item being released/returned to be the same identified item seized under the order;
+- the recipient to be the respondent where the respondent owns the item, or the owner where the respondent is not the owner;
+- release from police custody to occur only after the court-determined retention period has elapsed;
+- actual return to follow a court order; and
+- any conditions imposed by the court to be satisfied before actual return.
+
+The distinction between expiry and authority is explicit: expiry of the retention period can satisfy the temporal custody condition, but cannot itself substitute for a court order. The model does not prescribe the court's retention period or invent return conditions.
+
+Projection theorems expose the same-item, recipient, retention, court-order and imposed-condition requirements. DomesticViolence/Verification.lean now tests valid respondent return, valid third-party-owner return, premature release, return without an order, wrong recipient, unmet court condition, and mismatched weapon identity.
+
+**Model boundary:** this increment does not join every custody actor/event to the original s 9(1) order, does not model the paragraph (a) SAPS/FCA record route, and does not complete FCA s 102. The existing Section9CustodyFacts abstraction remains in place; the new return decision structure adds an explicit identity-linked semantic layer without changing its existing constructors. Section 9 B2 AR-059–061 remain open pending full semantic audit, successful exact-head CI, and legal review.
