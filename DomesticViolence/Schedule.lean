@@ -37,11 +37,28 @@ inductive ScheduleFirearmsOrderBasis
 
 structure ScheduleFirearmsDisqualificationFacts where
   orderBasis : ScheduleFirearmsOrderBasis
+  disqualifiedPersonIdentity : Nat
+  orderSubjectIdentity : Nat
   orderIssuedAgainstPerson : Prop
 
+/-- The amended firearms category requires the qualifying DVA/PHA order to
+be issued against the same person whose disqualification is being assessed. -/
 def ScheduleFirearmsDisqualificationGround
     (f : ScheduleFirearmsDisqualificationFacts) : Prop :=
-  f.orderIssuedAgainstPerson
+  f.orderIssuedAgainstPerson ∧
+    f.orderSubjectIdentity = f.disqualifiedPersonIdentity
+
+theorem schedule_firearms_order_subject_is_disqualified_person
+    (f : ScheduleFirearmsDisqualificationFacts)
+    (h : ScheduleFirearmsDisqualificationGround f) :
+    f.orderSubjectIdentity = f.disqualifiedPersonIdentity := h.2
+
+theorem schedule_firearms_rejects_substituted_order_subject
+    (f : ScheduleFirearmsDisqualificationFacts)
+    (hMismatch : f.orderSubjectIdentity ≠ f.disqualifiedPersonIdentity) :
+    ¬ ScheduleFirearmsDisqualificationGround f := by
+  intro h
+  exact hMismatch h.2
 
 /-- Schedule amendment to Protection from Harassment Act s 1(2): a person
 who may apply for harassment relief under the DVA is not barred from also
