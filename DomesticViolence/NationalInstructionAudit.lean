@@ -61,7 +61,54 @@ def NIParagraph10_2EntryThreshold
 def ActSection3AEntryThreshold
     (f : NIEntryThresholdFacts) : Prop :=
   f.reportedOffenceContainsElementOfPhysicalViolence ∧
-    f.informationHolderSuspicionAssessment.SAPSMemberDetermined
+    f.informationHolderSuspicionAssessment.SAPSMemberDetermined ∧
+    f.informationHolderSuspicionAssessment.basis.Supported
+
+/-- Concrete witness: the Instruction's broader "element of violence" route
+can pass where the Act's physical-violence condition fails, even when the
+suspicion evidence basis is supported. -/
+def niEntryBroaderOffenceWitness : NIEntryThresholdFacts :=
+  { reportedOffenceContainsElementOfViolence := True
+    reportedOffenceContainsElementOfPhysicalViolence := False
+    informationHolderSuspicionAssessment := {
+      basis := {
+        evidenceSourceIdentified := True
+        factsAvailableAtDecision := True
+        relevantFactorsConsidered := True
+        reasonsRecorded := False }
+      decisionMaker := .sapsMember
+      reasonableSuspicionFound := True } }
+
+example : NIParagraph10_2EntryThreshold niEntryBroaderOffenceWitness := by
+  simp [NIParagraph10_2EntryThreshold, niEntryBroaderOffenceWitness,
+    ReasonableSuspicionAssessment.SAPSMemberDetermined]
+
+example : ¬ ActSection3AEntryThreshold niEntryBroaderOffenceWitness := by
+  simp [ActSection3AEntryThreshold, niEntryBroaderOffenceWitness,
+    ReasonableSuspicionAssessment.SAPSMemberDetermined]
+
+/-- A second witness isolates the evidential-support difference: the
+Instruction's member-suspicion predicate does not itself require the
+structured support now required by the Act-level model. -/
+def niEntryUnsupportedBasisWitness : NIEntryThresholdFacts :=
+  { reportedOffenceContainsElementOfViolence := True
+    reportedOffenceContainsElementOfPhysicalViolence := True
+    informationHolderSuspicionAssessment := {
+      basis := {
+        evidenceSourceIdentified := False
+        factsAvailableAtDecision := False
+        relevantFactorsConsidered := False
+        reasonsRecorded := False }
+      decisionMaker := .sapsMember
+      reasonableSuspicionFound := True } }
+
+example : NIParagraph10_2EntryThreshold niEntryUnsupportedBasisWitness := by
+  simp [NIParagraph10_2EntryThreshold, niEntryUnsupportedBasisWitness,
+    ReasonableSuspicionAssessment.SAPSMemberDetermined]
+
+example : ¬ ActSection3AEntryThreshold niEntryUnsupportedBasisWitness := by
+  simp [ActSection3AEntryThreshold, niEntryUnsupportedBasisWitness,
+    ReasonableSuspicionAssessment.SAPSMemberDetermined]
 
 theorem ni_entry_threshold_can_be_satisfied_without_act_threshold
     (f : NIEntryThresholdFacts)
