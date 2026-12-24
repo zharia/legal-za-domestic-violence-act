@@ -930,3 +930,12 @@ The new wrappers `Section6NoAppearanceEvidenceLifecycleLinkedCompliant` and `Sec
 The section 6 theorem projection defect exposed by run 51663690246 was corrected at `428adf5551ce9a5d89401efb70ec1bcd36c3359f`. Exact-head run 51666910424 completed successfully, including executable model inventory.
 
 The DVA-only section 5B work has since added provider identity continuity from believed-capable provider to direction target to served provider, plus a separate host/disclosure-provider to removal-order-recipient link. Composite direction/service regressions ensure a different served provider cannot start the response clock. Current code head: `2b0a24ec44740eabe0f8f518cacfb930731a18de`. Do not treat the earlier passing run as verification of this later code head; obtain exact-head CI before acceptance.
+
+
+## Current execution handoff — 24 December 2026 (late tranche)
+
+**Latest accepted baseline:** code head 2b0a24ec44740eabe0f8f518cacfb930731a18de passed exact-head workflow 51667199993, including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
+
+**New implementation, not yet CI-accepted:** section 5B(7) notification identity; section 5B(8) provider-list identity; s 5B(11)(b)-(d) offence projections and statutory trigger/identity refinements; section 17(3) actor-specific penalty-boundary theorems and provider/employee identity continuity. Source note: source/section-5b-notification-and-section-17-offence-continuity-2026-12-24.md. Current code head after the latest refinements: eaf4d4cd163305dccf1abca9d04e6758915fb223 (verify against the current main head before acceptance). The exact-head workflow must pass all stages, including executable inventory.
+
+**Next work:** (1) exact-head CI and repair any Lean issues; (2) finish s 5B(6)-(11) source-to-model review, especially actor/service continuity and the exact statutory affidavit contexts; (3) continue U-087 s 5/s 6 evidence lifecycle reconciliation; (4) continue U-083 close-relationship criteria and whole-Act definition consumers. Remain confined to DVA 116/1998 and its amending Acts. Continue directly on main; no branches or PRs.
