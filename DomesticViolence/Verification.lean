@@ -10926,6 +10926,7 @@ example :
     Regulation9Compliant
       { documentKind := .applicationAndSupportingAffidavit
         caseOrUniqueReference := "DVA-2026-BASE"
+        relatedSafetyMonitoringNoticeIdentity := none
         scannedOrConvertedToRepositoryCompatibleFormat := True
         uploadedUnderCaseOrUniqueReference := True
         partyNamesCaptured := True
@@ -17989,6 +17990,7 @@ def regulation9To10ValidRepositoryJoin : Regulation9To10RepositoryJoin :=
   { applicationCapture := {
       documentKind := .safetyMonitoringApplication
       caseOrUniqueReference := "DVA-2026-001"
+      relatedSafetyMonitoringNoticeIdentity := some 300
       scannedOrConvertedToRepositoryCompatibleFormat := True
       uploadedUnderCaseOrUniqueReference := True
       partyNamesCaptured := True
@@ -18001,6 +18003,7 @@ def regulation9To10ValidRepositoryJoin : Regulation9To10RepositoryJoin :=
     noticeCapture := {
       documentKind := .safetyMonitoringNotice
       caseOrUniqueReference := "DVA-2026-001"
+      relatedSafetyMonitoringNoticeIdentity := some 300
       scannedOrConvertedToRepositoryCompatibleFormat := True
       uploadedUnderCaseOrUniqueReference := True
       partyNamesCaptured := True
@@ -18010,11 +18013,39 @@ def regulation9To10ValidRepositoryJoin : Regulation9To10RepositoryJoin :=
       returnDateCapturedWhenApplicable := True
       uploadedAsSoonAsPossibleAfterSubmissionOrFiling := True
     }
+    respondentReturnCapture := {
+      documentKind := .safetyMonitoringReturnOnRespondent
+      caseOrUniqueReference := "DVA-2026-001"
+      relatedSafetyMonitoringNoticeIdentity := some 300
+      scannedOrConvertedToRepositoryCompatibleFormat := True
+      uploadedUnderCaseOrUniqueReference := True
+      partyNamesCaptured := True
+      partyIdentityNumbersCaptured := True
+      partyDatesOfBirthCaptured := True
+      legalPractitionerParticularsCaptured := True
+      returnDateCapturedWhenApplicable := True
+      uploadedAsSoonAsPossibleAfterSubmissionOrFiling := True
+    }
+    stationCommanderReturnCapture := {
+      documentKind := .safetyMonitoringReturnOnStationCommander
+      caseOrUniqueReference := "DVA-2026-001"
+      relatedSafetyMonitoringNoticeIdentity := some 300
+      scannedOrConvertedToRepositoryCompatibleFormat := True
+      uploadedUnderCaseOrUniqueReference := True
+      partyNamesCaptured := True
+      partyIdentityNumbersCaptured := True
+      partyDatesOfBirthCaptured := True
+      legalPractitionerParticularsCaptured := True
+      returnDateCapturedWhenApplicable := True
+      uploadedAsSoonAsPossibleAfterSubmissionOrFiling := True
+    }
+    respondentReturnOutcome := .service
     workflow := regulation10SuccessfulService }
-
 example : Regulation9To10RepositoryJoinCompliant
     regulation9To10ValidRepositoryJoin := by
   simp [Regulation9To10RepositoryJoinCompliant, Regulation9Compliant,
+    Regulation9To10CaseReferenceLinked, Regulation9To10NoticeIdentityLinked,
+    Regulation9To10ReturnOutcomeMatchesWorkflow,
     Regulation10Compliant, Regulation10OperationalCompliant,
     Regulation10ReportCompliant, Regulation10Form10OrderCompliant, Regulation10IdentityLinked,
     regulation9To10ValidRepositoryJoin, regulation10SuccessfulService, regulation10ValidForm10Order, regulation10UnservedForm10Order, RegulationDateOnOrAfter, RegulationDateBefore]
@@ -18029,6 +18060,8 @@ def regulation9To10WrongNoticeCase : Regulation9To10RepositoryJoin :=
 example : ¬ Regulation9To10RepositoryJoinCompliant
     regulation9To10WrongNoticeCase := by
   simp [Regulation9To10RepositoryJoinCompliant, Regulation9Compliant,
+    Regulation9To10CaseReferenceLinked, Regulation9To10NoticeIdentityLinked,
+    Regulation9To10ReturnOutcomeMatchesWorkflow,
     Regulation10Compliant, Regulation10OperationalCompliant,
     Regulation10ReportCompliant, Regulation10Form10OrderCompliant, Regulation10IdentityLinked,
     regulation9To10WrongNoticeCase, regulation9To10ValidRepositoryJoin,
@@ -18044,6 +18077,8 @@ def regulation9To10WrongApplicationCase : Regulation9To10RepositoryJoin :=
 example : ¬ Regulation9To10RepositoryJoinCompliant
     regulation9To10WrongApplicationCase := by
   simp [Regulation9To10RepositoryJoinCompliant, Regulation9Compliant,
+    Regulation9To10CaseReferenceLinked, Regulation9To10NoticeIdentityLinked,
+    Regulation9To10ReturnOutcomeMatchesWorkflow,
     Regulation10Compliant, Regulation10OperationalCompliant,
     Regulation10ReportCompliant, Regulation10Form10OrderCompliant, Regulation10IdentityLinked,
     regulation9To10WrongApplicationCase, regulation9To10ValidRepositoryJoin,
@@ -18054,6 +18089,114 @@ example (j : Regulation9To10RepositoryJoin)
     j.applicationCapture.caseOrUniqueReference =
       j.workflow.identityLink.caseOrUniqueReference :=
   regulation9_to_regulation10_same_case_reference j h
+
+
+/-- A successful service return is a distinct Reg 9 repository record and
+must be attached to the same notice and matter as the application. -/
+def regulation9To10WrongRespondentReturnCase : Regulation9To10RepositoryJoin :=
+  { regulation9To10ValidRepositoryJoin with
+      respondentReturnCapture := {
+        regulation9To10ValidRepositoryJoin.respondentReturnCapture with
+        caseOrUniqueReference := "DVA-2026-006"
+      } }
+
+example : ¬ Regulation9To10RepositoryJoinCompliant
+    regulation9To10WrongRespondentReturnCase := by
+  simp [Regulation9To10RepositoryJoinCompliant, Regulation9Compliant,
+    Regulation9To10CaseReferenceLinked, Regulation9To10NoticeIdentityLinked,
+    Regulation9To10ReturnOutcomeMatchesWorkflow,
+    regulation9To10WrongRespondentReturnCase, regulation9To10ValidRepositoryJoin,
+    regulation10SuccessfulService, regulation10ValidForm10Order,
+    RegulationDateOnOrAfter, RegulationDateBefore]
+
+/-- The station-commander service return must be linked to the same matter. -/
+def regulation9To10WrongStationReturnCase : Regulation9To10RepositoryJoin :=
+  { regulation9To10ValidRepositoryJoin with
+      stationCommanderReturnCapture := {
+        regulation9To10ValidRepositoryJoin.stationCommanderReturnCapture with
+        caseOrUniqueReference := "DVA-2026-007"
+      } }
+
+example : ¬ Regulation9To10RepositoryJoinCompliant
+    regulation9To10WrongStationReturnCase := by
+  simp [Regulation9To10RepositoryJoinCompliant, Regulation9Compliant,
+    Regulation9To10CaseReferenceLinked, Regulation9To10NoticeIdentityLinked,
+    Regulation9To10ReturnOutcomeMatchesWorkflow,
+    regulation9To10WrongStationReturnCase, regulation9To10ValidRepositoryJoin,
+    regulation10SuccessfulService, regulation10ValidForm10Order,
+    RegulationDateOnOrAfter, RegulationDateBefore]
+
+/-- The return must identify the same safety-monitoring notice, not merely
+share its case number. -/
+def regulation9To10WrongRespondentReturnNotice : Regulation9To10RepositoryJoin :=
+  { regulation9To10ValidRepositoryJoin with
+      respondentReturnCapture := {
+        regulation9To10ValidRepositoryJoin.respondentReturnCapture with
+        relatedSafetyMonitoringNoticeIdentity := some 301
+      } }
+
+example : ¬ Regulation9To10RepositoryJoinCompliant
+    regulation9To10WrongRespondentReturnNotice := by
+  simp [Regulation9To10RepositoryJoinCompliant, Regulation9Compliant,
+    Regulation9To10CaseReferenceLinked, Regulation9To10NoticeIdentityLinked,
+    Regulation9To10ReturnOutcomeMatchesWorkflow,
+    regulation9To10WrongRespondentReturnNotice, regulation9To10ValidRepositoryJoin,
+    regulation10SuccessfulService, regulation10ValidForm10Order,
+    RegulationDateOnOrAfter, RegulationDateBefore]
+
+/-- A successful service workflow cannot be paired with a non-service return. -/
+def regulation9To10WrongReturnOutcome : Regulation9To10RepositoryJoin :=
+  { regulation9To10ValidRepositoryJoin with respondentReturnOutcome := .nonService }
+
+example : ¬ Regulation9To10RepositoryJoinCompliant
+    regulation9To10WrongReturnOutcome := by
+  simp [Regulation9To10RepositoryJoinCompliant, Regulation9Compliant,
+    Regulation9To10CaseReferenceLinked, Regulation9To10NoticeIdentityLinked,
+    Regulation9To10ReturnOutcomeMatchesWorkflow,
+    regulation9To10WrongReturnOutcome, regulation9To10ValidRepositoryJoin,
+    regulation10SuccessfulService, regulation10ValidForm10Order,
+    RegulationDateOnOrAfter, RegulationDateBefore]
+
+/-- The non-service branch is separately valid and records the non-service
+return outcome against the same case and notice identities. -/
+def regulation9To10ValidNonServiceJoin : Regulation9To10RepositoryJoin :=
+  { regulation9To10ValidRepositoryJoin with
+      applicationCapture := {
+        regulation9To10ValidRepositoryJoin.applicationCapture with
+        caseOrUniqueReference := "DVA-2026-005"
+      }
+      noticeCapture := {
+        regulation9To10ValidRepositoryJoin.noticeCapture with
+        caseOrUniqueReference := "DVA-2026-005"
+      }
+      respondentReturnCapture := {
+        regulation9To10ValidRepositoryJoin.respondentReturnCapture with
+        caseOrUniqueReference := "DVA-2026-005"
+      }
+      stationCommanderReturnCapture := {
+        regulation9To10ValidRepositoryJoin.stationCommanderReturnCapture with
+        caseOrUniqueReference := "DVA-2026-005"
+      }
+      respondentReturnOutcome := .nonService
+      workflow := {
+        regulation10UnservedDespiteAssistance with
+        identityLink := {
+          regulation10UnservedDespiteAssistance.identityLink with
+          caseOrUniqueReference := "DVA-2026-005"
+        }
+      } }
+
+example : Regulation9To10RepositoryJoinCompliant
+    regulation9To10ValidNonServiceJoin := by
+  simp [Regulation9To10RepositoryJoinCompliant, Regulation9Compliant,
+    Regulation9To10CaseReferenceLinked, Regulation9To10NoticeIdentityLinked,
+    Regulation9To10ReturnOutcomeMatchesWorkflow,
+    Regulation10Compliant, Regulation10OperationalCompliant,
+    Regulation10ReportCompliant, Regulation10Form10OrderCompliant,
+    Regulation10IdentityLinked, regulation9To10ValidNonServiceJoin,
+    regulation9To10ValidRepositoryJoin, regulation10UnservedDespiteAssistance,
+    regulation10UnservedForm10Order, RegulationDateOnOrAfter,
+    RegulationDateBefore]
 
 end DomesticViolenceAct
 
@@ -18071,6 +18214,8 @@ def regulation9To10EmptyCaseReference : Regulation9To10RepositoryJoin :=
 example : ¬ Regulation9To10RepositoryJoinCompliant
     regulation9To10EmptyCaseReference := by
   simp [Regulation9To10RepositoryJoinCompliant, Regulation9Compliant,
+    Regulation9To10CaseReferenceLinked, Regulation9To10NoticeIdentityLinked,
+    Regulation9To10ReturnOutcomeMatchesWorkflow,
     regulation9To10EmptyCaseReference, regulation9To10ValidRepositoryJoin,
     regulation10SuccessfulService, regulation10ValidForm10Order, regulation10UnservedForm10Order, RegulationDateOnOrAfter, RegulationDateBefore]
 
@@ -18089,6 +18234,8 @@ def regulation9To10WrongWorkflowCase : Regulation9To10RepositoryJoin :=
 example : ¬ Regulation9To10RepositoryJoinCompliant
     regulation9To10WrongWorkflowCase := by
   simp [Regulation9To10RepositoryJoinCompliant, Regulation9Compliant,
+    Regulation9To10CaseReferenceLinked, Regulation9To10NoticeIdentityLinked,
+    Regulation9To10ReturnOutcomeMatchesWorkflow,
     regulation9To10WrongWorkflowCase, regulation9To10ValidRepositoryJoin,
     regulation10SuccessfulService, regulation10ValidForm10Order, regulation10UnservedForm10Order, RegulationDateOnOrAfter, RegulationDateBefore]
 
