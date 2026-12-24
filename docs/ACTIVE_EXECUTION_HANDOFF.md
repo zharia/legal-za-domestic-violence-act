@@ -1071,3 +1071,14 @@ Workflow 51675242674 failed in executable inventory after a successful Lean buil
 Source note: `source/section-2a-2b-reporter-qualification-2026-12-25.md`. Code head `30fded1e769aeda2891b754697da4a678d790a5c`; exact-head full CI [51675816001](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51675816001) is queued. Do not accept until executable inventory passes.
 
 **CI correction:** first run 51675816001 failed in executable inventory because `WholeAct.lean` still referenced the old section 2A link fields. Updated the whole-Act consumers in `272e3a629ec7d96fae31029032149c3d313d5aa1`. Corrected exact-head CI [51676005079](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51676005079) is queued; acceptance withheld.
+
+## Current execution — section 2A verification and section 2B protection/offence identity (25 December 2026)
+
+Two tasks have been added to the prior reporter-qualification work:
+
+1. The stale section 2A verification fixture was rewritten against the canonical Section2AFunctionaryDefinitionLink shape. All occupational consumer regressions now read functionaryLink.reporterQualification; the medical practitioner, social worker, educator and care-giver route checks remain distinct.
+2. Section2BReportingProtectionAdultReporterLink joins s 2B(3) protection to the same adult reporter identity and age qualification. Section2BFailureOffenceIdentityLink joins s 2B(4) offence conditions to the same adult identity and age qualification. Positive, identity-mismatch and age-17 regressions were added for both paths.
+
+Code commits: 5649394a67360d3d7c2a9819fe3ac1a64a64f5f0 (Reporting) and 0150674cf111d196c227ce48c0dd235c0a9bc3c2 (Verification). Exact-head workflow [51676394246](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51676394246) is queued. Run 51676005079 failed in verification after the full build; its stale-field failures have been addressed. Acceptance remains withheld pending full exact-head CI including executable inventory.
+
+Boundaries: the age witness is not authenticated age documentation; identity values are correlation keys; the protection link does not prove good faith as a real-world fact; and the offence-condition link does not establish guilt or a criminal conviction. Continue source reconciliation, occupational route audit, and A1/A3 gates. Work directly on main; no branches or PRs.
