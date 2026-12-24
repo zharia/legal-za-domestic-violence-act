@@ -8494,7 +8494,7 @@ def section9ReturnToWrongOwner : Section9ReturnDecisionFacts :=
   { section9ValidOwnerReturn with returnRecipientIdentity := 10 }
 
 example : ¬ Section9ReturnDecisionCompliant section9ReturnToWrongOwner := by
-  simp [Section9ReturnDecisionCompliant, Section9ReturnRecipientCorrect, Section9RetentionPeriodElapsed, section9ReturnToWrongOwner, section9ValidRespondentReturn]
+  simp [Section9ReturnDecisionCompliant, Section9ReturnRecipientCorrect, Section9RetentionPeriodElapsed, section9ReturnToWrongOwner, section9ValidOwnerReturn, section9ValidRespondentReturn]
 
 def section9ReturnWithUnmetCondition : Section9ReturnDecisionFacts :=
   { section9ValidRespondentReturn with returnConditionsSatisfied := False }
