@@ -2072,3 +2072,10 @@ The s 4–6 source audit now has corresponding Lean stage links. `DvaEvidenceFor
 The s 6(1A) no-interim route and s 6(2) opposed-hearing route now preserve two distinct propositions: prior s 5(1) evidence must be considered; further oral/affidavit evidence is considered only when the court directs it. The earlier model had made further evidence unconditionally mandatory and has been corrected.
 
 `Section6NoAppearanceEvidenceLifecycleLinkedCompliant` and `Section6OpposedHearingEvidenceLifecycleLinkedCompliant` bind the route-level direction trigger to `Section6FurtherEvidenceLifecycleLink`. Where further evidence is adduced, the same item must be recorded at the s 6 hearing stage. The underlying evidence form remains oral or affidavit; no universal prescribed form is inferred. Regression coverage includes absence of a direction, direction without consideration, positive same-item linkage, wrong stage/item and direction-flag mismatch. This does not establish authentication, admissibility, truth, weight or merits.
+
+
+## Section 5B provider identity continuity — Act 14 of 2021 (24 December 2026)
+
+The DVA s 5B model now has explicit identity links across three points in the statutory sequence: (1) the provider believed able to furnish particulars and the provider named in the direction; (2) the provider actually served, which is the event from which the five ordinary court-day response period runs; and (3) the provider whose service hosts or discloses the communication and the recipient of the removal/disable-access order under s 5B(6). Regression fixtures accept identity continuity and reject mismatched providers at each boundary.
+
+This is identity correlation, not proof of provider record accuracy, authorship, disclosure, admissibility or truth. The s 5B(1) direction remains discretionary. The increment is limited to the Act and amendments; it does not formalise regulations, forms, tariffs or administrative systems. Detail: `source/section-5b-provider-identity-continuity-2026-12-24.md`.
