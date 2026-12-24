@@ -85,8 +85,8 @@ def Section6InterimRouteNonAppearanceCompliant
 does not appear; discharge is not encoded as mandatory. -/
 def Section6InterimDischargePermitted
     (f : Section6InterimRouteNonAppearance) : Prop :=
-  f.complainantAbsentOnExtendedDate →
-    f.interimOrderDischargedOnExtendedDate
+  f.interimOrderDischargedOnExtendedDate →
+    f.complainantAbsentOnExtendedDate
 
 /-- Section 6(2B): on the no-interim route, after due consideration of
 previous evidence, the court may set a new oral-evidence date or discharge
