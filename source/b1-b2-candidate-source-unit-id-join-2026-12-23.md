@@ -222,3 +222,8 @@ Section 14's sole operative sentence is unnumbered and is now separately represe
 ## Bounded primary-source validation — section 15 (24 December 2026)
 
 The B1 hierarchy for s 15 is reconciled in `source/b1-primary-source-reconciliation-section-15-2026-12-24.md`. Act 14/2021 s 20 substitutes the whole section: the discretionary conduct-based s 15(1) and the mandatory respondent-cost rule in s 15(2) are distinct, with four sibling cost heads. The enacted s 5B(6)/(7) references in s 15(2)(c)/(d) are preserved despite their apparent subject-matter mismatch; U-076 remains unresolved. AR-072–073 remain partial pending B2 semantic review and legal interpretation.
+
+
+## Bounded primary-source validation — section 16 (24 December 2026)
+
+Section 16's sole unnumbered operative sentence is now separately represented in the B1 ledger as `DVA:16-appeal-and-review:L1872:incorporation`. Act 14/2021 s 21 substitutes the whole section, effective 14 April 2023: the original Supreme Court Act 1959 reference is replaced by the Superior Courts Act 2013 reference, while the Magistrates' Courts Act reference remains. The Gazette's express “Act 32 of 1944” citation and its omission in the Department of Justice consolidation are preserved as a source variance. Source note: `source/b1-primary-source-reconciliation-section-16-2026-12-24.md`. AR-074 remains partial pending B2 and external-procedure assessment.
