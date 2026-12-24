@@ -15,7 +15,7 @@ All 52 defined terms in the repository's consolidated section 1 text now have a 
 | communication | `IsDvaCommunication` |
 | complainant | `ComplainantDefinitionAssessment.Qualifies` |
 | controlling behaviour | `ControllingBehaviourQualifies` |
-| court | `CourtQualification`; `IsDvaCourt`; `Section4CourtDefinitionLink` (s 4(1), same court/district); `Section12CourtDefinitionLink` (same district); `Section11CourtRestrictionDefinitionLink` (s 11(2)(b)); `Section13AlternativeServiceJudicialLink` (s 13(1)(c)); `Section5CourtDefinitionLink` (s 5(1)–(2)); `Section5ACourtDefinitionLink` (s 5A(1)–(2)(b)); other judicial-power consumers remain open |
+| court | `CourtQualification`; `IsDvaCourt`; `Section4CourtDefinitionLink` (s 4(1), same court/district); `Section12CourtDefinitionLink` (same district); `Section11CourtRestrictionDefinitionLink` (s 11(2)(b)); `Section13AlternativeServiceJudicialLink` (s 13(1)(c)); `Section5CourtDefinitionLink` (s 5(1)–(2)); `Section5ACourtDefinitionLink` (s 5A(1)–(2)(b)); `Section5BCourtDefinitionLink` (s 5B(1)(a)–(b)); other judicial-power consumers remain open |
 | damage to property | `PropertyDamageQualifies` |
 | disclose by means of electronic communications service | `IsDvaElectronicDisclosure` |
 | Director-General | `IsDvaDirectorGeneral` |
@@ -113,3 +113,8 @@ The section 1 “court” definition now has an additional typed consumer link f
 ## “Court” definition-use reconciliation — section 5A (24 December 2026)
 
 The section 1 court definition is now consumed by both s 5A(1) subpoena issuance and s 5A(2)(b) warning-to-remain powers through `Section5ACourtDefinitionLink`. The same qualified DVA court must conduct the proceedings, exercise the power and match the qualification record. Regressions cover non-Magistrates’ Court, identity mismatch, non-district court, court outside the Magistrates’ Courts Act framework, and the no-subpoena/no-warning boundaries. Source: `source/section-1-court-definition-section-5a-witness-powers-link-2026-12-24.md`. The s 5A(3) warning-to-offence person-identity join remains open; this is not closure of s 5A or A5.
+
+ 
+## “Court” definition-use reconciliation — section 5B(1) (24 December 2026)
+
+`Section5BCourtDefinitionLink` now applies the section 1 defined court class to the discretionary adjournment and provider-direction powers. It binds proceedings, judicial actor and qualification identities. The provider-direction gateway retains its independent provider-belief condition. Positive and negative regressions include a qualified court, non-Magistrates’ Court, identity mismatch and no-adjournment boundary. Source: `source/section-1-court-definition-section-5b-judicial-powers-link-2026-12-24.md`. This closes only the s 5B(1) court-definition consumer link; s 5B and A5 remain incomplete.
