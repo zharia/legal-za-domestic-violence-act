@@ -8351,180 +8351,6 @@ example (link : Section14RepresentationIdentityLink)
   exact hNotLegalRepresentative h.2.2
 
 
-/-! ## Regulation 23 final-order and Regulation 32 service regressions -/
-
-def regulation23ValidInterimOrder : Regulation23FinalProtectionOrder :=
-  { interimOrderWasIssued := True
-    issuedUnderCriminalProcedureActSection60_12 := False
-    finalOrderForm29CorrespondsSubstantially := True
-    finalOrderForm30CorrespondsSubstantially := False
-    criminalCourtRecordSubmittedToProtectionOrderClerk := False
-    originalFinalOrderServedOnRespondent := True
-    certifiedFinalOrderCopyServedOnComplainant := True
-    originalWarrantServedOnComplainant := True }
-
-example : Regulation23Compliant regulation23ValidInterimOrder := by
-  simp [Regulation23Compliant, regulation23ValidInterimOrder]
-
-def regulation23ValidNoInterimOrder : Regulation23FinalProtectionOrder :=
-  { regulation23ValidInterimOrder with
-      interimOrderWasIssued := False
-      finalOrderForm29CorrespondsSubstantially := False
-      finalOrderForm30CorrespondsSubstantially := True }
-
-example : Regulation23Compliant regulation23ValidNoInterimOrder := by
-  simp [Regulation23Compliant, regulation23ValidNoInterimOrder]
-
-def regulation23ValidCriminalCourtOrder : Regulation23FinalProtectionOrder :=
-  { regulation23ValidInterimOrder with
-      issuedUnderCriminalProcedureActSection60_12 := True
-      finalOrderForm29CorrespondsSubstantially := False
-      finalOrderForm30CorrespondsSubstantially := True
-      criminalCourtRecordSubmittedToProtectionOrderClerk := True }
-
-example : Regulation23Compliant regulation23ValidCriminalCourtOrder := by
-  simp [Regulation23Compliant, regulation23ValidCriminalCourtOrder]
-
-def regulation23WrongFormForNoInterim : Regulation23FinalProtectionOrder :=
-  { regulation23ValidNoInterimOrder with
-      finalOrderForm30CorrespondsSubstantially := False }
-
-example : ¬ Regulation23Compliant regulation23WrongFormForNoInterim := by
-  simp [Regulation23Compliant, regulation23WrongFormForNoInterim,
-    regulation23ValidNoInterimOrder]
-
-def regulation23WrongFormForInterim : Regulation23FinalProtectionOrder :=
-  { regulation23ValidInterimOrder with
-      finalOrderForm29CorrespondsSubstantially := False }
-
-example : ¬ Regulation23Compliant regulation23WrongFormForInterim := by
-  simp [Regulation23Compliant, regulation23WrongFormForInterim,
-    regulation23ValidInterimOrder]
-
-def regulation23WrongCriminalRecordTransfer : Regulation23FinalProtectionOrder :=
-  { regulation23ValidCriminalCourtOrder with
-      criminalCourtRecordSubmittedToProtectionOrderClerk := False }
-
-example : ¬ Regulation23Compliant regulation23WrongCriminalRecordTransfer := by
-  simp [Regulation23Compliant, regulation23WrongCriminalRecordTransfer,
-    regulation23ValidCriminalCourtOrder]
-
-def regulation23RespondentJoin : Regulation23RespondentTo32ServiceJoin :=
-  { finalOrder := regulation23ValidInterimOrder
-    respondentWasPresentAtCourt := False
-    authority := {
-      regulation11To32ValidInPersonJoin.authority with
-      certifiedCopyHandedToPersonServed := False
-    }
-    serviceReturn := regulation11To32ValidInPersonJoin.serviceReturn
-    electronicProof := regulation11To32ValidInPersonJoin.electronicProof
-    nonServiceAndAlternative := regulation11To32ValidInPersonJoin.nonServiceAndAlternative
-    amendedDocument := regulation11To32ValidInPersonJoin.amendedDocument
-    identityLink := {
-      serviceEventIdentity := 2301
-      returnEventIdentity := 2301
-      finalOrderIdentityInOrder := 230
-      finalOrderIdentityInServiceEvent := 230
-      caseReferenceInOrder := "DVA-23-001"
-      caseReferenceInReturn := "DVA-23-001"
-      respondentIdentityInOrder := 200
-      intendedRespondentIdentityInReturn := 200
-      actualPersonServedIdentity := 200
-    } }
-
-def regulation23ComplainantJoin : Regulation23ComplainantTo32ServiceJoin :=
-  { finalOrder := regulation23ValidInterimOrder
-    authority := {
-      regulation11To32ValidInPersonJoin.authority with
-      actor := .clerkOfCourt
-      specialHandServiceDocument := False
-      otherwiseSpecifiedByActOrRegulations := False
-      clerkServesByCertifiedCopyOrElectronicService := True
-      certifiedCopyHandedToPersonServed := True
-    }
-    serviceReturn := regulation11To32ValidInPersonJoin.serviceReturn
-    electronicProof := regulation11To32ValidInPersonJoin.electronicProof
-    nonServiceAndAlternative := regulation11To32ValidInPersonJoin.nonServiceAndAlternative
-    amendedDocument := regulation11To32ValidInPersonJoin.amendedDocument
-    identityLink := {
-      serviceEventIdentity := 2302
-      returnEventIdentity := 2302
-      finalOrderIdentityInOrder := 230
-      finalOrderIdentityInServiceBundle := 230
-      warrantIdentityInWarrantRecord := 231
-      warrantIdentityInServiceBundle := 231
-      caseReferenceInOrder := "DVA-23-001"
-      caseReferenceInReturn := "DVA-23-001"
-      complainantIdentityInOrder := 100
-      complainantIdentityInServiceBundle := 100
-      complainantIdentityInReturn := 100
-      actualPersonServedIdentity := 100
-    } }
-
-example : Regulation23To32ServiceBundleCompliant
-    regulation23RespondentJoin regulation23ComplainantJoin := by
-  simp [Regulation23To32ServiceBundleCompliant,
-    Regulation23RespondentTo32ServiceJoinCompliant,
-    Regulation23RespondentServiceIdentityLinked,
-    Regulation23ComplainantTo32ServiceJoinCompliant,
-    Regulation23ComplainantServiceIdentityLinked,
-    Regulation23Compliant, Regulation32ReturnCompliant,
-    Regulation32ElectronicCompliant, Regulation32NonServiceCompliant,
-    Regulation32AmendedDocumentCompliant, Regulation32Compliant,
-    Regulation32AuthorityCompliant, IsRegulation32HandServiceActor,
-    regulation23RespondentJoin, regulation23ComplainantJoin,
-    regulation23ValidInterimOrder, regulation11To32ValidInPersonJoin]
-
-def regulation23WrongRespondentIdentity : Regulation23RespondentTo32ServiceJoin :=
-  { regulation23RespondentJoin with
-      identityLink := {
-        regulation23RespondentJoin.identityLink with
-        intendedRespondentIdentityInReturn := 999
-      } }
-
-example : ¬ Regulation23RespondentTo32ServiceJoinCompliant
-    regulation23WrongRespondentIdentity := by
-  simp [Regulation23RespondentTo32ServiceJoinCompliant,
-    Regulation23RespondentServiceIdentityLinked, Regulation23Compliant,
-    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
-    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
-    regulation23WrongRespondentIdentity, regulation23RespondentJoin,
-    regulation23ValidInterimOrder, regulation11To32ValidInPersonJoin]
-
-def regulation23WrongRespondentActorWhenAbsent : Regulation23RespondentTo32ServiceJoin :=
-  { regulation23RespondentJoin with
-      authority := {
-        regulation23RespondentJoin.authority with
-        actor := .otherActorAuthorisedByActOrRegulations
-      } }
-
-example : ¬ Regulation23RespondentTo32ServiceJoinCompliant
-    regulation23WrongRespondentActorWhenAbsent := by
-  simp [Regulation23RespondentTo32ServiceJoinCompliant,
-    Regulation23RespondentServiceIdentityLinked, Regulation23Compliant,
-    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
-    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
-    IsRegulation32HandServiceActor, regulation23WrongRespondentActorWhenAbsent,
-    regulation23RespondentJoin, regulation23ValidInterimOrder,
-    regulation11To32ValidInPersonJoin]
-
-def regulation23WrongComplainantWarrant : Regulation23ComplainantTo32ServiceJoin :=
-  { regulation23ComplainantJoin with
-      identityLink := {
-        regulation23ComplainantJoin.identityLink with
-        warrantIdentityInServiceBundle := 999
-      } }
-
-example : ¬ Regulation23ComplainantTo32ServiceJoinCompliant
-    regulation23WrongComplainantWarrant := by
-  simp [Regulation23ComplainantTo32ServiceJoinCompliant,
-    Regulation23ComplainantServiceIdentityLinked, Regulation23Compliant,
-    Regulation32Compliant, Regulation32AuthorityCompliant,
-    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
-    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
-    regulation23WrongComplainantWarrant, regulation23ComplainantJoin,
-    regulation23ValidInterimOrder, regulation11To32ValidInPersonJoin,
-    IsRegulation32HandServiceActor]
 
 
 end DomesticViolenceAct
@@ -20313,5 +20139,184 @@ example : ¬ Regulation22RefundOrderJoinCompliant
   simp [Regulation22RefundOrderJoinCompliant, Regulation22Compliant,
     Regulation22RefundOrderDetailsCompliant, regulation22WrongPriorPaymentOrder,
     regulation22ValidRefundJoin]
+
+
+/-! ## Regulation 23 final-order and Regulation 32 service regressions -/
+
+def regulation23ValidInterimOrder : Regulation23FinalProtectionOrder :=
+  { interimOrderWasIssued := True
+    issuedUnderCriminalProcedureActSection60_12 := False
+    finalOrderForm29CorrespondsSubstantially := True
+    finalOrderForm30CorrespondsSubstantially := False
+    criminalCourtRecordSubmittedToProtectionOrderClerk := False
+    originalFinalOrderServedOnRespondent := True
+    certifiedFinalOrderCopyServedOnComplainant := True
+    originalWarrantServedOnComplainant := True }
+
+example : Regulation23Compliant regulation23ValidInterimOrder  := by
+  unfold Regulation23Compliant
+  decide
+
+def regulation23ValidNoInterimOrder : Regulation23FinalProtectionOrder :=
+  { regulation23ValidInterimOrder with
+      interimOrderWasIssued := False
+      finalOrderForm29CorrespondsSubstantially := False
+      finalOrderForm30CorrespondsSubstantially := True }
+
+example : Regulation23Compliant regulation23ValidNoInterimOrder  := by
+  unfold Regulation23Compliant
+  decide
+
+def regulation23ValidCriminalCourtOrder : Regulation23FinalProtectionOrder :=
+  { regulation23ValidInterimOrder with
+      issuedUnderCriminalProcedureActSection60_12 := True
+      finalOrderForm29CorrespondsSubstantially := False
+      finalOrderForm30CorrespondsSubstantially := True
+      criminalCourtRecordSubmittedToProtectionOrderClerk := True }
+
+example : Regulation23Compliant regulation23ValidCriminalCourtOrder  := by
+  unfold Regulation23Compliant
+  decide
+
+def regulation23WrongFormForNoInterim : Regulation23FinalProtectionOrder :=
+  { regulation23ValidNoInterimOrder with
+      finalOrderForm30CorrespondsSubstantially := False }
+
+example : ¬ Regulation23Compliant regulation23WrongFormForNoInterim  := by
+  unfold Regulation23Compliant
+  decide
+
+def regulation23WrongFormForInterim : Regulation23FinalProtectionOrder :=
+  { regulation23ValidInterimOrder with
+      finalOrderForm29CorrespondsSubstantially := False }
+
+example : ¬ Regulation23Compliant regulation23WrongFormForInterim  := by
+  unfold Regulation23Compliant
+  decide
+
+def regulation23WrongCriminalRecordTransfer : Regulation23FinalProtectionOrder :=
+  { regulation23ValidCriminalCourtOrder with
+      criminalCourtRecordSubmittedToProtectionOrderClerk := False }
+
+example : ¬ Regulation23Compliant regulation23WrongCriminalRecordTransfer  := by
+  unfold Regulation23Compliant
+  decide
+
+def regulation23RespondentJoin : Regulation23RespondentTo32ServiceJoin :=
+  { finalOrder := regulation23ValidInterimOrder
+    respondentWasPresentAtCourt := False
+    authority := {
+      regulation11To32ValidInPersonJoin.authority with
+      certifiedCopyHandedToPersonServed := False
+    }
+    serviceReturn := regulation11To32ValidInPersonJoin.serviceReturn
+    electronicProof := regulation11To32ValidInPersonJoin.electronicProof
+    nonServiceAndAlternative := regulation11To32ValidInPersonJoin.nonServiceAndAlternative
+    amendedDocument := regulation11To32ValidInPersonJoin.amendedDocument
+    identityLink := {
+      serviceEventIdentity := 2301
+      returnEventIdentity := 2301
+      finalOrderIdentityInOrder := 230
+      finalOrderIdentityInServiceEvent := 230
+      caseReferenceInOrder := "DVA-23-001"
+      caseReferenceInReturn := "DVA-23-001"
+      respondentIdentityInOrder := 200
+      intendedRespondentIdentityInReturn := 200
+      actualPersonServedIdentity := 200
+    } }
+
+def regulation23ComplainantJoin : Regulation23ComplainantTo32ServiceJoin :=
+  { finalOrder := regulation23ValidInterimOrder
+    authority := {
+      regulation11To32ValidInPersonJoin.authority with
+      actor := .clerkOfCourt
+      specialHandServiceDocument := False
+      otherwiseSpecifiedByActOrRegulations := False
+      clerkServesByCertifiedCopyOrElectronicService := True
+      certifiedCopyHandedToPersonServed := True
+    }
+    serviceReturn := regulation11To32ValidInPersonJoin.serviceReturn
+    electronicProof := regulation11To32ValidInPersonJoin.electronicProof
+    nonServiceAndAlternative := regulation11To32ValidInPersonJoin.nonServiceAndAlternative
+    amendedDocument := regulation11To32ValidInPersonJoin.amendedDocument
+    identityLink := {
+      serviceEventIdentity := 2302
+      returnEventIdentity := 2302
+      finalOrderIdentityInOrder := 230
+      finalOrderIdentityInServiceBundle := 230
+      warrantIdentityInWarrantRecord := 231
+      warrantIdentityInServiceBundle := 231
+      caseReferenceInOrder := "DVA-23-001"
+      caseReferenceInReturn := "DVA-23-001"
+      complainantIdentityInOrder := 100
+      complainantIdentityInServiceBundle := 100
+      complainantIdentityInReturn := 100
+      actualPersonServedIdentity := 100
+    } }
+
+example : Regulation23To32ServiceBundleCompliant
+    regulation23RespondentJoin regulation23ComplainantJoin := by
+  simp [Regulation23To32ServiceBundleCompliant,
+    Regulation23RespondentTo32ServiceJoinCompliant,
+    Regulation23RespondentServiceIdentityLinked,
+    Regulation23ComplainantTo32ServiceJoinCompliant,
+    Regulation23ComplainantServiceIdentityLinked,
+    Regulation23Compliant, Regulation32ReturnCompliant,
+    Regulation32ElectronicCompliant, Regulation32NonServiceCompliant,
+    Regulation32AmendedDocumentCompliant, Regulation32Compliant,
+    Regulation32AuthorityCompliant, IsRegulation32HandServiceActor,
+    regulation23RespondentJoin, regulation23ComplainantJoin,
+    regulation23ValidInterimOrder, regulation11To32ValidInPersonJoin]
+
+def regulation23WrongRespondentIdentity : Regulation23RespondentTo32ServiceJoin :=
+  { regulation23RespondentJoin with
+      identityLink := {
+        regulation23RespondentJoin.identityLink with
+        intendedRespondentIdentityInReturn := 999
+      } }
+
+example : ¬ Regulation23RespondentTo32ServiceJoinCompliant
+    regulation23WrongRespondentIdentity := by
+  simp [Regulation23RespondentTo32ServiceJoinCompliant,
+    Regulation23RespondentServiceIdentityLinked, Regulation23Compliant,
+    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
+    regulation23WrongRespondentIdentity, regulation23RespondentJoin,
+    regulation23ValidInterimOrder, regulation11To32ValidInPersonJoin]
+
+def regulation23WrongRespondentActorWhenAbsent : Regulation23RespondentTo32ServiceJoin :=
+  { regulation23RespondentJoin with
+      authority := {
+        regulation23RespondentJoin.authority with
+        actor := .otherActorAuthorisedByActOrRegulations
+      } }
+
+example : ¬ Regulation23RespondentTo32ServiceJoinCompliant
+    regulation23WrongRespondentActorWhenAbsent := by
+  simp [Regulation23RespondentTo32ServiceJoinCompliant,
+    Regulation23RespondentServiceIdentityLinked, Regulation23Compliant,
+    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
+    IsRegulation32HandServiceActor, regulation23WrongRespondentActorWhenAbsent,
+    regulation23RespondentJoin, regulation23ValidInterimOrder,
+    regulation11To32ValidInPersonJoin]
+
+def regulation23WrongComplainantWarrant : Regulation23ComplainantTo32ServiceJoin :=
+  { regulation23ComplainantJoin with
+      identityLink := {
+        regulation23ComplainantJoin.identityLink with
+        warrantIdentityInServiceBundle := 999
+      } }
+
+example : ¬ Regulation23ComplainantTo32ServiceJoinCompliant
+    regulation23WrongComplainantWarrant := by
+  simp [Regulation23ComplainantTo32ServiceJoinCompliant,
+    Regulation23ComplainantServiceIdentityLinked, Regulation23Compliant,
+    Regulation32Compliant, Regulation32AuthorityCompliant,
+    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
+    regulation23WrongComplainantWarrant, regulation23ComplainantJoin,
+    regulation23ValidInterimOrder, regulation11To32ValidInPersonJoin,
+    IsRegulation32HandServiceActor]
 
 end DomesticViolenceAct
