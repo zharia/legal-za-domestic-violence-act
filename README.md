@@ -650,7 +650,7 @@ The medical-practitioner, social-worker, educator and care-giver branches of `Is
 
 - [Section 17 versioned offences and penalties](source/section-17-versioned-offence-penalties-2026-12-23.md) — original/amended penalty bands and offence-date versioning; exact-head CI [51446739659](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51446739659).
 - [Section 17 B1 hierarchy validation](source/section-17-b1-hierarchy-validation-2026-12-23.md) — 16 nested source-unit locators checked against primary Gazette folios.
-- [Section 17 exact Gazette collation](source/section-17-exact-gazette-collation.md) — includes the s 17(3) cross-reference anomaly U-077 (enacted s 5B(1)(a)–(d) versus offence-creating s 5B(11)(a)–(d)).
+- [Section 17 exact Gazette collation](source/section-17-exact-gazette-collation.md) — includes the 24 December 2026 correction of U-077: s 17(3) correctly refers to s 5B(11)(a)–(d); the former anomaly was a repository source-note/model error. See [the correction record](source/section-17-s5b-cross-reference-verification-correction-2026-12-24.md).
 - [Section 18(4) same-member/same-failure linkage](source/section-18-4-saps-failure-identity-link-2026-12-23.md) — actual-failure reporting and alleged-failure discipline are distinct; exact-head CI [51447120248](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51447120248).
 
 - [Section 18(1) authorisation identity linkage](source/section-18-1-authorisation-identity-link-2026-12-23.md) — same-prosecutor/DPP or designated-senior/DPP identity continuity; exact-head CI [51447621686](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51447621686).
