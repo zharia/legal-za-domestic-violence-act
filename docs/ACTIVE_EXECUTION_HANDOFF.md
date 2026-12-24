@@ -571,3 +571,10 @@ The B1 register now marks 36 labelled source units in s 5 and 11 in s 5A as reco
 The B1 register now marks 63 labelled source units in s 5B and 9 in s 5C as reconciled against Act 14/2021 s 10 and the existing targeted Gazette page-image collation. The audit separates the provider-direction/information process, response and extension/cancellation applications, removal/disablement orders, provider notification/list/tariff/cost duties, four offence routes, and s 5C's prior-order inquiry, same-party pending-application coordination and limited urgent-relief override. Source note: `source/b1-primary-source-reconciliation-sections-5b-and-5c-2026-12-24.md`.
 
 **Next controlling source tranche:** section 6. Reconcile the final protection-order hearing/decision sequence and its interaction with the interim-order process, without collapsing the court's distinct findings, conditions, evidence and service consequences. Keep s 6A's commencement status separate.
+
+
+## Latest source formalisation tranche — section 6 (24 December 2026)
+
+The B1 register now marks 42 labelled units in s 6 as reconciled against Act 14/2021 s 11, using the existing complete replacement/page-image collation. The hierarchy preserves the different prima facie and balance-of-probabilities routes, s 5(3)/s 5(4) return-date tracks, respondent/complainant non-appearance branches, duplicated inner lettering in s 6(3)(b), distinct service recipients and repository capture objects, and the qualified effect/appeal rule. Source note: `source/b1-primary-source-reconciliation-section-6-2026-12-24.md`.
+
+**Next controlling source tranche:** section 7. Reconcile retained, substituted and inserted subsection versions separately; preserve the distinct prohibitions, conditions, exceptions, order variations and the cross-reference to s 6A without assuming repository commencement.
