@@ -5,7 +5,7 @@
 **Code:** `DomesticViolence/InterimOrders.lean`  
 **Status:** Implemented; corrected code head `7d08ebf56fcef6b241fd0d6837b6971e9b260b00`; exact-head CI pending.
 
-The first evidence-record code run [51660755975](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51660755975) stopped at the repository proof-hole scan because the no-evidence proof used the prohibited `by assumption` shorthand. This was not a Lean compiler failure. The proof now uses the explicit `hApplication` hypothesis. The corrected code head must still pass the complete workflow and executable model inventory.
+The first evidence-record code run [51660755975](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51660755975) stopped at the repository proof-hole scan because the no-evidence proof used the prohibited `by assumption` shorthand. This was not a Lean compiler failure. The first correction removed the prohibited shorthand but CI run [51660869241](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51660869241) then exposed an invalid inference in the no-evidence theorem: absence of additional evidence does not establish that the court considered the application promptly. The theorem was strengthened to require the existing `Section5ConsiderationCompliant` proposition explicitly and proves only conditional non-activation of the evidence-identity link. Latest corrected code head: `6766945f09b47af0b2567efd95e9b2ce16aff143`. This head still requires full exact-head CI.
 
 ## 1. Section 5(1): additional evidence item to record
 
