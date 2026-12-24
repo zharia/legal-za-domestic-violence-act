@@ -48,7 +48,7 @@ The exact collation and existing Lean source map preserve these literal referenc
 
 Existing model anchors include:
 - discretionary s 15(1) costs rule: `Section15DiscretionaryCostsFacts` and its permission predicate;
-- mandatory s 15(2) rule and four heads: `Section15MandatoryCostsFacts`, `Section15MandatoryCostHead` and associated predicates;
+- mandatory s 15(2) rule and four heads: `Section15MandatoryFinalOrderCosts`, `Section15MandatoryCostsDuty`, `Section15MandatoryCostHead` and associated predicates;
 - respondent identity continuity: `Section15MandatoryCostsRespondentLink`;
 - literal cross-reference and described-operation separation: `Section15CostHeadLiteralCrossReference`, `Section15CostHeadDescribedOperation`, `Section5BSubsectionEnactedOperation` and `Section15CostHeadReferenceMatchesDescribedOperation`.
 
