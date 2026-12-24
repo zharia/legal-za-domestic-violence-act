@@ -12,7 +12,11 @@ The next task must be selected from the [controlling checklist](docs/OUTSTANDING
 
 
 
-## Latest A1/B1 source increment — section 14 disposition (24 December 2026)
+## Latest A1/B1 source increment — section 15 hierarchy (24 December 2026)
+
+The B1 source ledger now reconciles the whole-section substitution of s 15 by Act 14/2021 s 20. It distinguishes discretionary conduct-based costs under s 15(1) from mandatory respondent costs following a final s 6 order under s 15(2), with four sibling cost heads. The apparent s 5B(6)/(7) cross-reference mismatch in heads (c) and (d) remains recorded without correction under U-076. Source note: [section 15 B1 source reconciliation](source/b1-primary-source-reconciliation-section-15-2026-12-24.md). B2 AR-072–073 remain partial; no Lean code changed and no CI pass is claimed.
+
+## Previous A1/B1 source increment — section 14 disposition (24 December 2026)
 
 Section 14's sole unnumbered sentence is now a distinct B1 source unit, classified as a permissive entitlement for any party to DVA proceedings. The bounded five-instrument amendment map identifies no amendment to s 14; the sentence does not compel retention of counsel or itself create public funding. Source note: [section 14 B1 source reconciliation](source/b1-primary-source-reconciliation-section-14-2026-12-24.md). B1 ledger total: 627 rows, including three manually identified unnumbered operative units. No Lean code changed and no CI pass is claimed.
 
