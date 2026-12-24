@@ -172,3 +172,8 @@ The current s 17(1)–(4) source hierarchy is validated against Act 14/2021 s 22
 ## B1 source verification overlay — sections 2 to 3A (24 December 2026)
 
 The candidate join remains a navigation aid, not a semantic acceptance claim. The B1 register now has primary-Gazette and parent-child reconciliation for 41 labelled units plus five component headings across ss 2, 2A, 2B, 3 and 3A. Those same snapshot IDs are therefore source-validated for this bounded tranche, but the 93-row AR mapping still requires full semantic reconciliation. See `source/b1-primary-source-reconciliation-sections-2-to-3a-2026-12-24.md` and the updated B1 register.
+
+
+## B1 source verification overlay — sections 4 and 4A (24 December 2026)
+
+The B1 register now records primary-source and hierarchy validation for 49 labelled source units plus two component headings in ss 4 and 4A. The 93-row AR mapping remains a candidate join pending full semantic reconciliation. The source note identifies the nested filing/consent structure and separate s 4A notice stages; it also preserves the s 6A dependency for repository capture without treating that provision as commenced.
