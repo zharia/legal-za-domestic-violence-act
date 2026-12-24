@@ -2086,3 +2086,14 @@ This is identity correlation, not proof of provider record accuracy, authorship,
 Section 5B(1)-(3) now links the provider believed able to furnish particulars, the direction target and the provider actually served. The joined `Section5BDirectionAndServiceProviderIdentityChain` ensures that service—and the five ordinary court-day response clock—belongs to the provider named in the direction. Section 5B(6) separately links the removal/disable-access order recipient to the provider whose service hosts or discloses the communication. The latter is not forced to be the same entity as the information provider. Positive and mismatched-provider regression cases are in `Verification.lean`. Source boundary: `source/section-5b-provider-identity-continuity-2026-12-24.md`.
 
 The earlier section 6 lifecycle projection correction passed exact-head full CI in run 51666910424. The later combined section 5B code head is `2b0a24ec44740eabe0f8f518cacfb930731a18de`; exact-head CI remains to be confirmed.
+
+
+## Section 5B(7)-(8) and section 17(3) — notification, provider-list and offence continuity (24 December 2026)
+
+The model now binds the s 5B(7) respondent notification to the same provider, respondent and information item, while preserving the continuous 48-hour window and all statutory notice-content conditions. A separate s 5B(8) identity link ties the provider to its maintained-list entry and change notification. These are identity/correlation constraints, not proof of actual notice transmission or administrative list operation.
+
+The s 5B(11)(b)-(d) routes now project independently into s 17(3): materially false statements in either statutorily specified affidavit context; non-compliance with a removal/disable-access order linked to its proper provider recipient; and failure to notify after information has been furnished. The actor-specific s 17(3) penalty model is now guarded by explicit boundary theorems: service provider fine ceiling R10,000 and no imprisonment; employee fine, imprisonment up to six months, or both. The employee fine ceiling is not numerically specified in the model and is not inferred to be unlimited. Actor identity is separately linked to the relevant service provider, distinguishing the provider as actor from an employee of that provider.
+
+The offence projections preserve the distinct statutory offence routes and do not collapse them into one generic failure. The amendment chronology remains: Act 14 of 2021 substituted s 17 with effect from 14 April 2023; Act 15 of 2023 added the declaration alternative to s 17(1)(d) with effect from 3 April 2024. The existing date gate for subsections (2)-(4) remains applicable.
+
+Implementation note: source/section-5b-notification-and-section-17-offence-continuity-2026-12-24.md. Exact-head CI for this latest code head is pending.
