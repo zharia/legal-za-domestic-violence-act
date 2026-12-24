@@ -330,4 +330,55 @@ theorem section5b_removal_order_targets_hosting_or_disclosing_provider
     link.hostingOrDisclosureProviderIdentity = link.removalOrderRecipientIdentity :=
   h.2.2
 
+/-- Section 5B(6)(b)-(d): the provider challenging a removal order, the
+provider on whom it was served, and the provider notified of the outcome
+must be the same provider to whom the order was directed. The challenge
+must also satisfy the statutory time and decision conditions. -/
+structure Section5BRemovalChallengeProviderIdentityLink where
+  facts : Section5BRemovalChallengeFacts
+  removalOrderRecipientIdentity : Nat
+  providerServedWithOrderIdentity : Nat
+  challengeApplicantProviderIdentity : Nat
+  outcomeNotifiedProviderIdentity : Nat
+
+def Section5BRemovalChallengeProviderIdentityLinked
+    (link : Section5BRemovalChallengeProviderIdentityLink) : Prop :=
+  Section5BRemovalChallengeInTime link.facts ∧
+    Section5BRemovalChallengeCompliant link.facts ∧
+    link.removalOrderRecipientIdentity = link.providerServedWithOrderIdentity ∧
+    link.removalOrderRecipientIdentity = link.challengeApplicantProviderIdentity ∧
+    (link.facts.courtVariesOrSetsAside →
+      link.removalOrderRecipientIdentity = link.outcomeNotifiedProviderIdentity)
+
+theorem section5b_removal_challenge_preserves_provider_identity
+    (link : Section5BRemovalChallengeProviderIdentityLink)
+    (h : Section5BRemovalChallengeProviderIdentityLinked link) :
+    link.removalOrderRecipientIdentity = link.providerServedWithOrderIdentity ∧
+      link.removalOrderRecipientIdentity = link.challengeApplicantProviderIdentity :=
+  ⟨h.2.2.1, h.2.2.2.1⟩
+
+/-- Section 5B(6)(c): where further affidavit evidence is received on a
+provider's challenge, the record entry must identify that same affidavit.
+This identity contract does not establish authorship, authenticity or
+truth. -/
+structure Section5BRemovalChallengeEvidenceLink where
+  facts : Section5BRemovalChallengeFacts
+  additionalAffidavitIdentity : Nat
+  recordEvidenceIdentity : Nat
+
+def Section5BRemovalChallengeEvidenceLinkedCompliant
+    (link : Section5BRemovalChallengeEvidenceLink) : Prop :=
+  Section5BRemovalChallengeCompliant link.facts ∧
+    (link.facts.additionalAffidavitReceived →
+      (link.facts.additionalAffidavitFormsPartOfRecord ∧
+        link.additionalAffidavitIdentity = link.recordEvidenceIdentity))
+
+theorem section5b_removal_challenge_evidence_requires_same_record_item
+    (link : Section5BRemovalChallengeEvidenceLink)
+    (h : Section5BRemovalChallengeEvidenceLinkedCompliant link)
+    (hReceived : link.facts.additionalAffidavitReceived) :
+    link.facts.additionalAffidavitFormsPartOfRecord ∧
+      link.additionalAffidavitIdentity = link.recordEvidenceIdentity :=
+  h.2 hReceived
+
 end DomesticViolenceAct
