@@ -630,7 +630,7 @@ The medical-practitioner, social-worker, educator and care-giver branches of `Is
 
 ## Latest Schedule increment — Superior Courts Act s 47(1), 24 December 2026
 
-- [SCA s 47(1) role-specific subpoena consent formalisation](source/schedule-sca-s47-1-role-specific-consent-2026-12-24.md) — distinguishes the DVA summons/notice-of-motion exception from the separate subpoena-consent requirement and models the three statutory consent authorities. Positive/negative regressions passed exact-head full CI [51553349213](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51553349213) against semantic code head `0c23db3777bcb43a0ddbd16c33298b08109b7959`. PHA s 10(5)(a) remains the next Schedule semantic tranche.
+- [SCA s 47(1) role-specific subpoena consent formalisation](source/schedule-sca-s47-1-role-specific-consent-2026-12-24.md) — distinguishes the DVA summons/notice-of-motion exception from the separate subpoena-consent requirement and models the three statutory consent authorities. Positive/negative regressions passed exact-head full CI [51553349213](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51553349213) against semantic code head `0c23db3777bcb43a0ddbd16c33298b08109b7959`. PHA s 10(5)(a) is now substantively modelled; full Schedule source/version reconciliation remains open.
 
 ## Latest Schedule increment — PHA s 10(5)(a), 24 December 2026
 

@@ -5255,7 +5255,7 @@ The DVA Schedule's SCA s 47(1) interface is now more precisely formalised. The s
 
 Positive regressions cover all three role/authority combinations. Negative regressions reject a non-DVA summons/notice-of-motion process against a judge, an incorrect or absent subpoena consent authority, and a subpoena without consent even in a DVA application. Source unit: `DVA:schedule:SCA:s47(1):L2209`; Act 14/2021 s 27 and Schedule, GG 45824, printed folio 66; effective 14 April 2023 under Proclamation R.117/2023. Source note: `source/schedule-sca-s47-1-role-specific-consent-2026-12-24.md`.
 
-Exact-head full CI [51553349213](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51553349213) passed against semantic code head `0c23db3777bcb43a0ddbd16c33298b08109b7959`. A follow-on source-unit comment commit `c6e2179598811850f430d41b3c89aa9e0f048c7b` is awaiting its own exact-head workflow. PHA s 10(5)(a) remains the outstanding Schedule semantic tranche; full Schedule source/version reconciliation and independent legal review remain open.
+Exact-head full CI [51553349213](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51553349213) passed against semantic code head `0c23db3777bcb43a0ddbd16c33298b08109b7959`. The follow-on source-unit comment commit `c6e2179598811850f430d41b3c89aa9e0f048c7b` passed exact-head CI [51553602565](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51553602565). PHA s 10(5)(a) is now substantively modelled; full Schedule source/version reconciliation remains open; full Schedule source/version reconciliation and independent legal review remain open.
 
 
 ## Latest verified Schedule increment — PHA s 10(5)(a) competence and complainant continuity (24 December 2026)

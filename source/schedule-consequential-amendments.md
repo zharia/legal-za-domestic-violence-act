@@ -40,7 +40,7 @@ The DVA Schedule interface now models the separate s 47(1) clauses. A DVA applic
 
 The Lean predicate is `ScheduleSuperiorCourtsActSection47Compliant`, deliberately named as a subsection-compliance constraint rather than a proceeding-permission grant. Positive and negative tests cover each consent route, a non-DVA summons/notice-of-motion process, wrong/missing consent and the no-waiver boundary. Source unit `DVA:schedule:SCA:s47(1):L2209`; source note `source/schedule-sca-s47-1-role-specific-consent-2026-12-24.md`; exact-head full CI [51553349213](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51553349213) passed against semantic code head `0c23db3777bcb43a0ddbd16c33298b08109b7959`.
 
-The Schedule is still partial. PHA s 10(5)(a) remains the next semantic tranche; all five units require complete A1/B1/B2 source-version and legal-effect reconciliation, and independent legal review remains outstanding.
+The Schedule is still partial. PHA s 10(5)(a) is now substantively modelled; full Schedule source/version reconciliation remains open; all five units require complete A1/B1/B2 source-version and legal-effect reconciliation, and independent legal review remains outstanding.
 
 
 ## PHA s 10(5)(a) — competence qualifier and complainant identity (24 December 2026)

@@ -7,7 +7,7 @@
 **Verified SCA source-anchor code head:** `c6e2179598811850f430d41b3c89aa9e0f048c7b` — exact-head full CI [51553602565](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51553602565) passed.  
 **Verified PHA s 10(5)(a) semantic code head:** `4edf9bb1b87485235fa51356fdac7fa6b21e97c8` — exact-head full CI [51554013413](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51554013413) passed.  
 **Latest verified code head:** `a160c851ef381561e1a3b26c0e5e91b97da440fa` — Regulation 10 safety-monitoring, assigned-member identity and Form 11 reporting refinement; exact-head full CI [51557013821](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51557013821) passed, including executable model inventory.  
-**Current main tip at last reconciliation:** `ec74a89b4ed946f79aa5a353a4e515af7eb5b298` (Regulation 10 source note added).  
+**Main tip at the last code/source reconciliation:** `ec74a89b4ed946f79aa5a353a4e515af7eb5b298` (Regulation 10 source note added); subsequent commits `cbcf423886698e66a92f2b76f372ddad5eec909e` and this documentation reconciliation are documentation-only. Fetch current `main` before the next write.  
 **Mission status:** INCOMPLETE. The required outcome is a complete, source-traceable Lean formalisation of the whole Domestic Violence Act 116 of 1998, including amendments, inserted provisions, Schedule, exceptions, discretion, actors, duties, remedies, offences, penalties and commencement/version effects. Do not stop after a progress report or a passing build.
 
 ## 1. Exact task

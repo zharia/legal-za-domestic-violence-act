@@ -275,7 +275,7 @@ Generated `source/b1-b2-candidate-source-unit-id-join-2026-12-23.md`. All 93 Act
 
 ## AR-091 / Schedule SCA s 47(1) semantic refinement — 24 December 2026
 
-The SCA interface now distinguishes the DVA summons/notice-of-motion exception from the independent civil-subpoena consent rule, with three typed consent authorities keyed to the judge's statutory capacity. The candidate Lean anchor is `ScheduleSuperiorCourtsActSection47Compliant`; source unit `DVA:schedule:SCA:s47(1):L2209`. Exact-head full CI [51553349213](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51553349213) passed against semantic code head `0c23db3777bcb43a0ddbd16c33298b08109b7959`. AR-091 remains partial: PHA s 10(5)(a), full five-unit source/version reconciliation, B1 canonicalisation, complete semantic coverage and independent legal review remain open.
+The SCA interface now distinguishes the DVA summons/notice-of-motion exception from the independent civil-subpoena consent rule, with three typed consent authorities keyed to the judge's statutory capacity. The candidate Lean anchor is `ScheduleSuperiorCourtsActSection47Compliant`; source unit `DVA:schedule:SCA:s47(1):L2209`. Exact-head full CI [51553349213](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51553349213) passed against semantic code head `0c23db3777bcb43a0ddbd16c33298b08109b7959`. PHA s 10(5)(a) is now substantively modelled. AR-091 remains partial pending full five-unit source/version reconciliation, B1 canonicalisation, complete semantic coverage and independent legal review.
 
 
 ## AR-091 / Schedule PHA s 10(5)(a) semantic refinement — 24 December 2026
