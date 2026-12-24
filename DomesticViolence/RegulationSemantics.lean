@@ -802,10 +802,6 @@ theorem regulation10_requires_linked_member_and_notice_identities
 
 
 
-/-- The Reg 9 repository record and Reg 10 safety-monitoring workflow must
-refer to the same court case/unique reference. The application and notice are
-separate prescribed document records, but neither may be attached to a
-different repository case from the notice being served and monitored. -/
 /-- Regulation 10(7) Form 11 report and the clerk's ICMS capture are
 linked to the same court matter, notice, complainant and assigned member. This
 is an ICMS record model, not an assertion that the deployed system enforces it. -/
