@@ -29,3 +29,8 @@ The model does not activate the defined “respondent” status merely because a
 ## Verification
 
 Code head: `510e145c5233b70ca944efa858fe4474f8d3b2c4`. Exact-head CI pending. This closes only the issued-order consumer link; the broader respondent definition's source/effective-version and all downstream consumer audits remain open.
+
+
+## Exact-head verification — 25 December 2026
+
+The exact code head `510e145c5233b70ca944efa858fe4474f8d3b2c4` passed full CI [51685214684](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51685214684), including the executable model inventory. This accepts the bounded issued-order respondent-definition link; the wider respondent consumer audit and incorporated source-version questions remain open.
