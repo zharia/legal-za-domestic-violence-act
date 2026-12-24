@@ -1341,7 +1341,21 @@ example :
           respondent := 2
           basis := .marriage }
         principalSubjectedOrAllegedlySubjected := True
-        personIsChildInCareOfPrincipal := False } } := by
+        personIsChildInCareOfPrincipal := False
+      principalRelationshipEvidence := {
+        evidence := {
+          complainantIdentity := 1
+          respondentIdentity := 2
+          route := .marriedUnderLawCustomOrReligion
+          marriedUnderLawCustomOrReligion := True
+          cohabitedInNatureOfMarriage := False
+          parentOrHadParentalResponsibility := False
+          familyRelatedByConsanguinityAffinityOrAdoption := False
+          engagementDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
+          courtConsidersCloseRelationship := False
+          sharedOrFormerlySharedResidence := False }
+        residenceEvidence := none
+        relationEvidence := none } } } := by
   simp [Section4ComplainantDefinitionLinkedCompliant,
     Section4ApplicationPermitted, ComplainantDefinitionAssessment.Qualifies, IsChild]
 
@@ -1366,7 +1380,21 @@ example :
           respondent := 2
           basis := .marriage }
         principalSubjectedOrAllegedlySubjected := True
-        personIsChildInCareOfPrincipal := True } } := by
+        personIsChildInCareOfPrincipal := True
+      principalRelationshipEvidence := {
+        evidence := {
+          complainantIdentity := 1
+          respondentIdentity := 2
+          route := .marriedUnderLawCustomOrReligion
+          marriedUnderLawCustomOrReligion := True
+          cohabitedInNatureOfMarriage := False
+          parentOrHadParentalResponsibility := False
+          familyRelatedByConsanguinityAffinityOrAdoption := False
+          engagementDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
+          courtConsidersCloseRelationship := False
+          sharedOrFormerlySharedResidence := False }
+        residenceEvidence := none
+        relationEvidence := none } } } := by
   simp [Section4ComplainantDefinitionLinkedCompliant,
     Section4ApplicationPermitted, ComplainantDefinitionAssessment.Qualifies, IsChild]
 
@@ -1390,7 +1418,21 @@ example :
           respondent := 2
           basis := .marriage }
         principalSubjectedOrAllegedlySubjected := True
-        personIsChildInCareOfPrincipal := False } } := by
+        personIsChildInCareOfPrincipal := False
+      principalRelationshipEvidence := {
+        evidence := {
+          complainantIdentity := 1
+          respondentIdentity := 2
+          route := .marriedUnderLawCustomOrReligion
+          marriedUnderLawCustomOrReligion := True
+          cohabitedInNatureOfMarriage := False
+          parentOrHadParentalResponsibility := False
+          familyRelatedByConsanguinityAffinityOrAdoption := False
+          engagementDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
+          courtConsidersCloseRelationship := False
+          sharedOrFormerlySharedResidence := False }
+        residenceEvidence := none
+        relationEvidence := none } } } := by
   simp [Section4ComplainantDefinitionLinkedCompliant,
     Section4ApplicationPermitted, ComplainantDefinitionAssessment.Qualifies, IsChild]
 
@@ -1414,7 +1456,21 @@ example :
           respondent := 2
           basis := .marriage }
         principalSubjectedOrAllegedlySubjected := True
-        personIsChildInCareOfPrincipal := True } } := by
+        personIsChildInCareOfPrincipal := True
+      principalRelationshipEvidence := {
+        evidence := {
+          complainantIdentity := 1
+          respondentIdentity := 2
+          route := .marriedUnderLawCustomOrReligion
+          marriedUnderLawCustomOrReligion := True
+          cohabitedInNatureOfMarriage := False
+          parentOrHadParentalResponsibility := False
+          familyRelatedByConsanguinityAffinityOrAdoption := False
+          engagementDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
+          courtConsidersCloseRelationship := False
+          sharedOrFormerlySharedResidence := False }
+        residenceEvidence := none
+        relationEvidence := none } } } := by
   simp [Section4ComplainantDefinitionLinkedCompliant,
     Section4ApplicationPermitted, ComplainantDefinitionAssessment.Qualifies,
     IsChild]
@@ -1478,7 +1534,21 @@ example :
           respondent := 2
           basis := .marriage }
         principalSubjectedOrAllegedlySubjected := False
-        personIsChildInCareOfPrincipal := True } } := by
+        personIsChildInCareOfPrincipal := True
+      principalRelationshipEvidence := {
+        evidence := {
+          complainantIdentity := 1
+          respondentIdentity := 2
+          route := .marriedUnderLawCustomOrReligion
+          marriedUnderLawCustomOrReligion := True
+          cohabitedInNatureOfMarriage := False
+          parentOrHadParentalResponsibility := False
+          familyRelatedByConsanguinityAffinityOrAdoption := False
+          engagementDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
+          courtConsidersCloseRelationship := False
+          sharedOrFormerlySharedResidence := False }
+        residenceEvidence := none
+        relationEvidence := none } } } := by
   simp [Section4ComplainantDefinitionLinkedCompliant,
     Section4ApplicationPermitted, ComplainantDefinitionAssessment.Qualifies, IsChild]
 
