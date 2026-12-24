@@ -1056,3 +1056,6 @@ The s 1 “court” definition is now linked to the three mandatory final-order 
 
 
 **Section 11(1)(a) court-definition consumer:** discretionary permission for an otherwise unlisted attendee and interests-of-justice exclusion now require a court satisfying the section 1 DVA-court definition. Enumerated attendee classes remain independent of that discretionary gate. Source: [section 11 attendance court-definition link](source/section-1-court-definition-section-11-attendance-link-2026-12-25.md). Code head `29790f84a120e7b3559e5b6e865f0d195e92a121`; exact-head CI pending.
+
+
+**Section 10(1)(a) link verified:** exact-head CI [51684261580](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51684261580) passed, including the executable model inventory. The s 10(1)(a) court-definition link is accepted; s 10 remains partial.
