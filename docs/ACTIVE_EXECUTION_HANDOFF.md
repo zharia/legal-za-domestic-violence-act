@@ -626,3 +626,8 @@ DomesticViolence/Verification.lean adds positive and negative regressions for re
 **CI state:** the preceding forfeiture regression run exposed missing Decidable instances in its by decide examples; those examples now explicitly enter classical before decide (commit e9fe0a38d9976ac3128164df7a956ff1fc53518b). The retention/return model and tests were added in commits 8d7d59aab01f318aab542edc24c374b72e8a6bcc, da64a322a3c7468b50423903c6f4cb8659964dc2, and the recipient-definition correction d8b04cf284329f69e684e338de52cddce09890fa. Exact-head CI for the latest code must be checked; no pass is claimed here.
 
 **Next:** inspect the latest exact-head build and model-inventory result, repair any failures, then extend the item-identity chain across s 9(1) seizure → s 9(3) marking/custody → release/return/forfeiture. Keep s 9(4) final-order FCA review distinct. Do not mark section 9 or AR-059–061 complete.
+
+
+## Section 9 — cross-stage identity continuity added
+
+A further typed layer, Section9WeaponIdentityChain, now connects the weapon identity specified in the s 9(1) order, the seized item, the marked item, the custody record and the later disposition. Its compliance predicate requires all stages to refer to the same item. Tests cover a valid chain and mismatches at marking and disposition. This is an identity-continuity invariant, not yet a complete event/actor/timestamp graph. Code commits: 4cc43c0002f8cdeae6014efafecd07cbf496c108 and a52ef7493c90a7a19733ccb2aafd1a2991b3e6cc. Latest exact-head CI must be checked before acceptance.
