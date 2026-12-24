@@ -18,6 +18,10 @@ For each item, record (1) authoritative source and version, (2) paragraph-level 
 
 
 
+## Latest A1/B1 source increment — section 10 hierarchy (24 December 2026)
+
+The next B1 source tranche after section 9 has been completed for section 10. Act 14/2021 s 16 substitutes only s 10(1)–(2), effective 14 April 2023; s 10(3) is retained. The B1 ledger now records the parent-child hierarchy for all eight labelled units and maps them to existing Lean anchors without treating those pointers as semantic closure. Source note: `source/b1-primary-source-reconciliation-section-10-2026-12-24.md`; crosswalk updated. B2 AR-062–065 remain partial. No Lean code changed. A1 remains open.
+
 ## Latest verified increment — 23 December 2026
 
 **Section 17(1)(d) temporal document-route refinement:** `DomesticViolence/Offences.lean` now distinguishes the Act 14/2021 affidavit-only version effective 14 April 2023 from the Act 15/2023 declaration alternative effective 3 April 2024. Material falsity and wilfulness remain required. Positive and negative boundary regressions passed exact-head full CI [51431760701](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51431760701), code head `229abc06062708004832e805651aef015d8a81b0`. Source note: `source/section-17-1d-versioned-document-route-2026-12-23.md`. B2 AR-078 remains partial until the exact B1 source-unit and original historical wording are reconciled. The overall A and B gates remain open.
