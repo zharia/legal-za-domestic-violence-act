@@ -135,3 +135,8 @@ The “care giver” wording collated above is assigned canonical hierarchy in `
 ## B1 source hierarchy disposition — 24 December 2026
 
 The “child” wording collated above is assigned canonical hierarchy in `source/b1-primary-source-reconciliation-section-1-child-2026-12-24.md`: one unnumbered definition parent beneath the s 1(1) contextual qualifier, with no enacted paragraph children. The strict under-18 condition is a semantic property of the parent, not a fabricated B1 child unit. The definition's use in ss 4(1)(a), 4(4) and child-related s 7 safeguards remains distinct from the definition's own legal effect. Existing `IsChild` and consumer links are documented; no Lean code or tests changed.
+
+
+## B1 hierarchy and semantic disposition — 24 December 2026
+
+The parent/child hierarchy for the close-relationship definition is validated in `source/b1-primary-source-reconciliation-section-1-close-relationship-2026-12-24.md`: one definition parent with five enacted paragraph children (a)–(e). The exact punctuation, unusual “which the court … may consider” construction and terminal “or” between (d) and (e) are preserved. The Lean model no longer requires all five criteria to be considered cumulatively; its provisional non-empty-selection interpretation is tracked as U-083 pending legal review.
