@@ -12246,15 +12246,71 @@ example : Regulation31Compliant regulation31SetAsideWithoutVariationTerms := by
     regulation31ValidForm39]
 
 
-example :
-    Regulation33Compliant
-      { registerMaintainedByClerk := True
-        allAppealAndReviewNoticesRecorded := True
-        allOutcomesRecorded := True
-        allRelatedCourtOrdersRecorded := True
-        noticesAndOutcomesCapturedOnICMS := True
-        noticesAndOutcomesUploadedToRepository := True } := by
-  simp [Regulation33Compliant]
+def regulation33ValidRegister : Regulation33AppealReviewRegister :=
+  { identity := {
+      matterIdentity := 330
+      matterIdentityInNotice := 330
+      matterIdentityInOutcome := 330
+      noticeIdentity := 331
+      noticeIdentityInRegister := 331
+      noticeIdentityOnICMS := 331
+      noticeIdentityInRepository := 331
+      outcomeIdentity := 332
+      outcomeIdentityInRegister := 332
+      outcomeIdentityInRepository := 332
+      relatedOrderIdentity := some 333
+      relatedOrderIdentityInRegister := some 333
+      outcomeOrderIdentity := some 333
+      outcomeOrderIdentityOnICMS := some 333
+      clerkIdentity := 334
+      registerMaintainerIdentity := 334 }
+    noticeIsAppealOrReviewNotice := True
+    registerMaintainedByClerk := True
+    noticeRecordedInRegister := True
+    outcomeRecordedInRegister := True
+    relatedCourtOrderRecordedInRegister := True
+    noticeCapturedOnICMS := True
+    outcomeCourtOrderCapturedOnICMS := True
+    noticeUploadedToRepository := True
+    outcomeUploadedToRepository := True }
+
+example : Regulation33Compliant regulation33ValidRegister := by
+  simp [Regulation33Compliant, Regulation33RecordIdentityLinked,
+    regulation33ValidRegister]
+
+def regulation33WrongMatterOnOutcome : Regulation33AppealReviewRegister :=
+  { regulation33ValidRegister with
+      identity := { regulation33ValidRegister.identity with
+        matterIdentityInOutcome := 999 } }
+
+example : ¬ Regulation33Compliant regulation33WrongMatterOnOutcome := by
+  simp [Regulation33Compliant, Regulation33RecordIdentityLinked,
+    regulation33WrongMatterOnOutcome, regulation33ValidRegister]
+
+def regulation33MissingRelatedOrderEntry : Regulation33AppealReviewRegister :=
+  { regulation33ValidRegister with relatedCourtOrderRecordedInRegister := False }
+
+example : ¬ Regulation33Compliant regulation33MissingRelatedOrderEntry := by
+  simp [Regulation33Compliant, Regulation33RecordIdentityLinked,
+    regulation33MissingRelatedOrderEntry, regulation33ValidRegister]
+
+def regulation33MissingOutcomeRepositoryUpload : Regulation33AppealReviewRegister :=
+  { regulation33ValidRegister with outcomeUploadedToRepository := False }
+
+example : ¬ Regulation33Compliant regulation33MissingOutcomeRepositoryUpload := by
+  simp [Regulation33Compliant, Regulation33RecordIdentityLinked,
+    regulation33MissingOutcomeRepositoryUpload, regulation33ValidRegister]
+
+def regulation33NoOutcomeCourtOrder : Regulation33AppealReviewRegister :=
+  { regulation33ValidRegister with
+      identity := { regulation33ValidRegister.identity with
+        outcomeOrderIdentity := none
+        outcomeOrderIdentityOnICMS := none }
+      outcomeCourtOrderCapturedOnICMS := False }
+
+example : Regulation33Compliant regulation33NoOutcomeCourtOrder := by
+  simp [Regulation33Compliant, Regulation33RecordIdentityLinked,
+    regulation33NoOutcomeCourtOrder, regulation33ValidRegister]
 
 example :
     Regulation34Compliant

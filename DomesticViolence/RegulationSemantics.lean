@@ -1986,23 +1986,67 @@ def Regulation31Compliant (n : Regulation31VariationNotice) : Prop :=
   Regulation31PartyForwardingCompliant n.complainantForwarding ∧
   Regulation31PartyForwardingCompliant n.respondentForwarding
 
-/-- Regulation 33: appeal/review register contains notices, outcomes and
-orders, with ICMS and repository capture. -/
+/-- Identity continuity for one appeal/review record. Regulation 33
+requires a register entry for notices, outcomes and related court orders;
+the same notice and outcome must be captured in the systems specified by
+subregulation (3). -/
+structure Regulation33RecordIdentityLink where
+  matterIdentity : Nat
+  matterIdentityInNotice : Nat
+  matterIdentityInOutcome : Nat
+  noticeIdentity : Nat
+  noticeIdentityInRegister : Nat
+  noticeIdentityOnICMS : Nat
+  noticeIdentityInRepository : Nat
+  outcomeIdentity : Nat
+  outcomeIdentityInRegister : Nat
+  outcomeIdentityInRepository : Nat
+  relatedOrderIdentity : Option Nat
+  relatedOrderIdentityInRegister : Option Nat
+  outcomeOrderIdentity : Option Nat
+  outcomeOrderIdentityOnICMS : Option Nat
+  clerkIdentity : Nat
+  registerMaintainerIdentity : Nat
+
+def Regulation33RecordIdentityLinked (i : Regulation33RecordIdentityLink) : Prop :=
+  i.matterIdentity = i.matterIdentityInNotice ∧
+  i.matterIdentity = i.matterIdentityInOutcome ∧
+  i.noticeIdentity = i.noticeIdentityInRegister ∧
+  i.noticeIdentity = i.noticeIdentityOnICMS ∧
+  i.noticeIdentity = i.noticeIdentityInRepository ∧
+  i.outcomeIdentity = i.outcomeIdentityInRegister ∧
+  i.outcomeIdentity = i.outcomeIdentityInRepository ∧
+  i.relatedOrderIdentity = i.relatedOrderIdentityInRegister ∧
+  (i.outcomeOrderIdentity.isSome → i.outcomeOrderIdentityOnICMS = i.outcomeOrderIdentity) ∧
+  i.clerkIdentity = i.registerMaintainerIdentity
+
+/-- Regulation 33(1)–(3): the clerk maintains a register; notices, outcomes
+and related orders are entered; notices and outcome records are captured
+on ICMS and the repository; court orders on outcomes are also captured
+on ICMS. The model distinguishes the register, ICMS and repository duties. -/
 structure Regulation33AppealReviewRegister where
+  identity : Regulation33RecordIdentityLink
+  noticeIsAppealOrReviewNotice : Prop
   registerMaintainedByClerk : Prop
-  allAppealAndReviewNoticesRecorded : Prop
-  allOutcomesRecorded : Prop
-  allRelatedCourtOrdersRecorded : Prop
-  noticesAndOutcomesCapturedOnICMS : Prop
-  noticesAndOutcomesUploadedToRepository : Prop
+  noticeRecordedInRegister : Prop
+  outcomeRecordedInRegister : Prop
+  relatedCourtOrderRecordedInRegister : Prop
+  noticeCapturedOnICMS : Prop
+  outcomeCourtOrderCapturedOnICMS : Prop
+  noticeUploadedToRepository : Prop
+  outcomeUploadedToRepository : Prop
 
 def Regulation33Compliant (r : Regulation33AppealReviewRegister) : Prop :=
+  Regulation33RecordIdentityLinked r.identity ∧
+  r.noticeIsAppealOrReviewNotice ∧
   r.registerMaintainedByClerk ∧
-  r.allAppealAndReviewNoticesRecorded ∧
-  r.allOutcomesRecorded ∧
-  r.allRelatedCourtOrdersRecorded ∧
-  r.noticesAndOutcomesCapturedOnICMS ∧
-  r.noticesAndOutcomesUploadedToRepository
+  r.noticeRecordedInRegister ∧
+  r.outcomeRecordedInRegister ∧
+  (r.identity.relatedOrderIdentity.isSome → r.relatedCourtOrderRecordedInRegister) ∧
+  r.noticeCapturedOnICMS ∧
+  (r.identity.outcomeOrderIdentity.isSome → r.outcomeCourtOrderCapturedOnICMS) ∧
+  r.noticeUploadedToRepository ∧
+  r.outcomeUploadedToRepository
 
 /-- Regulation 34: financial assistance is discretionary, evidence-based,
 and available where a party lacks means to pay service costs at the relevant time. -/
