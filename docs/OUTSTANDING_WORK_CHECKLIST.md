@@ -1916,3 +1916,10 @@ Primary-source hierarchy reconciled for 49 labelled B1 units plus two section-co
 Source note: `source/b1-primary-source-reconciliation-sections-4-and-4a-2026-12-24.md`. Register commit: `9570b3b65f7a8795e2c5369a63e08c37d7619160`. A1 remains open.
 
 **Next:** sections 5 and 5A, with version control for Act 55/2003 and Act 14/2021.
+
+
+## Latest B1 source-unit increment — sections 5 and 5A (24 December 2026)
+
+36 labelled units in s 5 and 11 in s 5A now have primary-Gazette version and parent-child hierarchy dispositions, reusing the existing targeted page-image/exact-collation records. The source note distinguishes the historical Act 55/2003 former s 5(1A) from the current Act 14/2021 whole-section replacement, and records the separate interim-order, no-order, service-return, subpoena, attendance and offence routes. See `source/b1-primary-source-reconciliation-sections-5-and-5a-2026-12-24.md`.
+
+**Acceptance boundary:** B1 source hierarchy only. Do not mark AR-024–AR-030 semantically complete; B2/A5 must still establish actual Lean coverage and regressions. A1 remains globally open. Next source tranche: ss 5B–5C.
