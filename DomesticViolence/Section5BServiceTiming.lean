@@ -313,4 +313,28 @@ theorem section5b_response_clock_requires_service_on_directed_provider
     link.directionTargetProviderIdentity = link.servedProviderIdentity :=
   h.2
 
+
+/-- Combined section 5B(1)-(3) chain: the provider believed capable,
+the provider named in the direction, and the provider actually served are
+one and the same. The separate s 5B(6) hosting/disclosure provider is not
+forced to be identical; the Act permits that role to be distinct. -/
+structure Section5BDirectionAndServiceProviderIdentityChain where
+  directionLink : Section5BDirectionProviderIdentityLink
+  serviceLink : Section5BServiceProviderIdentityLink
+
+def Section5BDirectionAndServiceProviderIdentityChainLinked
+    (link : Section5BDirectionAndServiceProviderIdentityChain) : Prop :=
+  Section5BDirectionProviderIdentityLinked link.directionLink ∧
+    Section5BServiceProviderIdentityLinked link.serviceLink ∧
+    link.directionLink.directionTargetProviderIdentity =
+      link.serviceLink.directionTargetProviderIdentity
+
+theorem section5b_direction_and_service_share_provider
+    (link : Section5BDirectionAndServiceProviderIdentityChain)
+    (h : Section5BDirectionAndServiceProviderIdentityChainLinked link) :
+    link.directionLink.directionTargetProviderIdentity =
+      link.serviceLink.servedProviderIdentity := by
+  rw [h.2.2]
+  exact h.2.1.2
+
 end DomesticViolenceAct
