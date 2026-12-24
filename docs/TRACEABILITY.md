@@ -2143,3 +2143,13 @@ The s 5B(6) provider identity join is conditional on an actual application to va
 | s 5B(6)(c) | Act 14/2021 s 10, GG 45824, printed pp. 34–38; Section5BRemovalChallengeEvidenceLinkedCompliant in DomesticViolence/ElectronicCommunications.lean | Same-affidavit/record identity applies only when a provider challenge is made and further affidavit evidence is received; regression confirms an uninvoked challenge does not activate it | Correlation only; no authorship, authenticity, admissibility, truth or weight finding. |
 
 Implementation record: source/section-5b-provider-chain-and-section-17-actor-identity-2026-12-24.md. Current-head CI is pending; do not extend the preceding baseline run to this code increment.
+
+
+## Section 4–6 evidence continuity — 25 December 2026
+
+| DVA provision | Source → Lean | Regression / boundary |
+|---|---|---|
+| ss 5(1), 6(1A)(b), 6(2)(b) | `Section6PriorEvidenceContinuityLink` in `DomesticViolence/FinalOrders.lean`; joined to the no-interim and opposed-hearing routes | Positive continuity on both routes; rejects a substituted s 6 hearing item; no-receipt boundary remains dormant. Identity and hearing-stage constraints apply only where the selected s 5(1) item is actually considered. |
+| ss 4(7)(a)–(b) | `Section4SupportingAffidavitSubmissionIdentityLink` in `DomesticViolence/Application.lean`; uses the captured per-document affidavit inventory | Ordinary s 4(1)(b)(i) route requires a permutation-equal submitted set; omission/substitution fails. Urgent direct s 4(1)(b)(ii) route does not activate the immediate-submission condition. |
+
+Implementation record: `source/section-4-to-6-evidence-continuity-2026-12-25.md`. Exact-head CI for `24900931046ddc8f01f6598b1bcc483faad31411` is pending in [run 51675242674](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51675242674). These are identity/stage contracts, not proof of actual document completeness, submission, repository operation, authenticity, admissibility or truth. U-082 and U-087 remain open.
