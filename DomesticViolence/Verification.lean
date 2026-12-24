@@ -1446,6 +1446,49 @@ example : ¬ RespondentDefinitionRelationshipLinked {
     DomesticRelationshipEstablished, RelationshipBasis.toStatutoryRoute,
     wrongRespondentMarriageRelationshipLink]
 
+/-- A relationship evidence record naming a different complainant cannot
+satisfy the s 4(1) principal complainant relationship. -/
+def s4WrongComplainantRelationshipLink : DomesticRelationshipResidenceDefinitionLink :=
+  ⟨
+    { complainantIdentity := 99
+      respondentIdentity := 2
+      route := .marriedUnderLawCustomOrReligion
+      marriedUnderLawCustomOrReligion := True
+      cohabitedInNatureOfMarriage := False
+      parentOrHadParentalResponsibility := False
+      familyRelatedByConsanguinityAffinityOrAdoption := False
+      engagementDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
+      courtConsidersCloseRelationship := False
+      sharedOrFormerlySharedResidence := False },
+    none,
+    none
+  ⟩
+
+example : ¬ Section4ComplainantDefinitionLinkedCompliant {
+    application := {
+      applicantIsComplainant := True
+      exParte := True
+      prescribedForm := True
+      prescribedManner := True
+      courtHasJurisdiction := True }
+    applicantIdentity := 1
+    complainantAssessment := {
+      person := 1
+      personAgeInYears := 30
+      principalComplainant := 1
+      principalRelationship := {
+        complainant := 1
+        respondent := 2
+        basis := .marriage }
+      principalSubjectedOrAllegedlySubjected := True
+      personIsChildInCareOfPrincipal := False }
+    principalRelationshipEvidence := s4WrongComplainantRelationshipLink } := by
+  simp [Section4ComplainantDefinitionLinkedCompliant,
+    Section4ApplicationPermitted, ComplainantDefinitionAssessment.Qualifies,
+    IsChild, DomesticRelationshipResidenceDefinitionLinked,
+    DomesticRelationshipEstablished, RelationshipBasis.toStatutoryRoute,
+    s4WrongComplainantRelationshipLink]
+
 /-- Section 4(1): a principal complainant who satisfies the section 1
 definition may use the ordinary application route. -/
 example :
