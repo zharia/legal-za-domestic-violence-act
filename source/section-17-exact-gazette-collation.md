@@ -63,10 +63,10 @@ The penalty bands distinguish the first route from the other three: section 17(1
 
 Subsections (2), (3) and (4) establish separate offence/penalty routes respectively for:
 - an offence under section 5A(3);
-- a textual reference to section 5B(1)(a)–(d), with different consequences for an electronic communications service provider and its employee. The four offence-creating paragraphs are in section 5B(11)(a)–(d); this apparent mismatch is recorded as U-077 and is not silently corrected; and
+- a reference to section 5B(11)(a)–(d), which are the four offence-creating paragraphs for electronic communications service providers and their employees; and
 - an offence under section 2B(4).
 
-The defendant class and penalty in subsection (3) must not be collapsed: the service provider is liable to a fine not exceeding R10 000; an employee is liable to a fine or imprisonment up to six months, or both. The enacted cross-reference in s 17(3) is to s 5B(1)(a)–(d), although the four offences appear in s 5B(11)(a)–(d). The model preserves both locator sets; see U-077.
+The defendant class and penalty in subsection (3) must not be collapsed: the service provider is liable to a fine not exceeding R10 000; an employee is liable to a fine or imprisonment up to six months, or both. The enacted cross-reference in s 17(3) is to s 5B(11)(a)–(d), matching the four offence-creating paragraphs. A prior source-note claim that the reference was to s 5B(1) was erroneous and is corrected in `section-17-s5b-cross-reference-verification-correction-2026-12-24.md`.
 
 ## Subsequent overlay — Act 15 of 2023 section 19
 
@@ -100,14 +100,16 @@ This is a bounded whole-section collation and temporal overlay, not a complete t
 The exact s 19 amendment clause and the printed p. 22 Gazette image were freshly inspected. The dedicated comparison is `source/section-17-1d-act15-exact-gazette-collation.md`. It confirms the paragraph-only substitution, underlined declaration insertion, retained affidavit route, cumulative wilfulness/material-respect language, terminal comma and 3 April 2024 effective boundary. The current transcription matches. This upgrades the evidence from reliance on the previous page-image coverage note to a fresh image-level check; no Lean code changed.
 
 
-## Section 17(3) cross-reference discrepancy — 23 December 2026
+## Correction of the U-077 source-note error — 24 December 2026
 
-A fresh check of the official Act 14/2021 Gazette text, s 22, printed p. 56, confirms that the enacted s 17(3) wording refers to “an offence referred to in section 5B(1)(a), (b), (c) or (d)”. The official consolidated DVA text updated to GG 48419 reproduces the same s 5B(1) reference. The four offence-creating paragraphs, however, are located at s 5B(11)(a)–(d), as is explicit in the inserted s 5B text in Act 14/2021.
+The official Act 14/2021 Gazette, s 22, printed p. 56, and the Department of Justice consolidation updated to GG 48419 both state that s 17(3) refers to **s 5B(11)(a)–(d)**. Those are exactly the four provider/employee offence paragraphs in s 5B(11). The current working transcription already carries this correct reference.
 
-The prior paragraph in this collation incorrectly transcribed the s 17(3) cross-reference as s 5B(11). That was a source-note transcription error and has been corrected here. The enacted Act text itself has not been altered.
+The contrary statement in the earlier 23 December source-note paragraph—that s 17(3) referred to s 5B(1)—was a source-note reading error. It has been corrected. The false discrepancy U-077 is resolved as a repository documentation/model error, not an enacted statutory anomaly. The Lean reference model and regression now map the s 17(3) reference directly to the four s 5B(11) offence units.
 
-Lean now records the literal s 17(3) references (s 5B(1)(a)–(d)) separately from the offence-creating s 5B(11)(a)–(d) locator set. This is an unresolved statutory cross-reference anomaly, U-077. No conclusion is encoded that the penalty provision necessarily reaches the s 5B(11) offences; independent legal interpretation is required.
+Detailed correction record: `source/section-17-s5b-cross-reference-verification-correction-2026-12-24.md`.
 
-Authorities:
-- Act 14 of 2021, s 8 (insertion of s 5B) and s 22 (substitution of s 17), GG 45824, printed pp. 34–38 and 56: https://www.justice.gov.za/legislation/acts/2021-014.pdf
+Primary authorities:
+- Act 14 of 2021, s 22, printed p. 56: https://www.justice.gov.za/legislation/acts/2021-014.pdf
+- Department of Justice consolidated DVA, updated to GG 48419: https://www.justice.gov.za/legislation/acts/1998-116.pdf
+
 - Official consolidated DVA, s 17(3), updated to GG 48419: https://www.justice.gov.za/legislation/acts/1998-116.pdf
