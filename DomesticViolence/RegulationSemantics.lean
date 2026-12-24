@@ -1940,6 +1940,9 @@ structure Regulation31IdentityLink where
   complainantIdentityInForm39 : Nat
   respondentIdentity : Nat
   respondentIdentityInForm39 : Nat
+  applicantRole : Regulation30ApplicantRole
+  applicantIdentity : Nat
+  applicantIdentityInForm39 : Nat
   existingProtectionOrderIdentity : Nat
   orderIdentityInForm39 : Nat
   form39Identity : Nat
@@ -1952,6 +1955,10 @@ structure Regulation31IdentityLink where
 def Regulation31IdentityLinked (i : Regulation31IdentityLink) : Prop :=
   i.complainantIdentity = i.complainantIdentityInForm39 ∧
   i.respondentIdentity = i.respondentIdentityInForm39 ∧
+  i.applicantIdentity = i.applicantIdentityInForm39 ∧
+  (match i.applicantRole with
+   | .complainant => i.applicantIdentity = i.complainantIdentity
+   | .respondent => i.applicantIdentity = i.respondentIdentity) ∧
   i.existingProtectionOrderIdentity = i.orderIdentityInForm39 ∧
   i.form39Identity = i.form39IdentityInComplainantForwarding ∧
   i.form39Identity = i.form39IdentityInRespondentForwarding ∧
@@ -1968,6 +1975,7 @@ structure Regulation31VariationNotice where
 def Regulation31Compliant (n : Regulation31VariationNotice) : Prop :=
   Regulation31IdentityLinked n.identity ∧
   Regulation31Form39ContentComplete n.form39 ∧
+  n.form39.applicantRole = n.identity.applicantRole ∧
   n.noticeCorrespondsSubstantiallyWithForm39 ∧
   n.complainantForwarding.recipientIdentity = n.identity.complainantIdentity ∧
   n.respondentForwarding.recipientIdentity = n.identity.respondentIdentity ∧
