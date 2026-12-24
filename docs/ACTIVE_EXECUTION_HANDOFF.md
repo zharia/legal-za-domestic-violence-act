@@ -784,3 +784,6 @@ Source note: `source/section-1-third-party-actor-outsider-evidence-2026-12-24.md
 
 
 **U-086 verification correction — 24 December 2026:** CI exposed that the appended evidence definitions and verification examples had been placed outside `DomesticViolenceAct`. Both have now been moved inside the namespace. Corrected code head `6e78a2820de497e853e61c113f2641cfe416dcbd` is pending exact-head full CI. The next action remains verification, not further scope expansion.
+
+
+**Latest U-086 verification (24 December 2026):** the corrected core model passed full exact-head CI [51652148213](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51652148213) at `6e78a2820de497e853e61c113f2641cfe416dcbd`. The expanded attribution-alternative regressions are now included in code head `d2b939206c1468cf29d05c7616a6e544f6852459`; its Lean build passed and executable model inventory is still running [51652300281](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51652300281). Do not close U-086 until that run completes successfully.
