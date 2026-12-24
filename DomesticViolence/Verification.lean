@@ -13029,12 +13029,22 @@ example (f : ScheduleCPASection40Facts)
   schedule_cpa40_rejects_substituted_suspected_act f hMismatch
 
 
-/-- PHA s 1(2): DVA eligibility preserves the right to apply under
-the PHA; it does not require an actual second application. -/
+/-- PHA s 1(2): the same person who may apply under the DVA is not
+barred from applying under the PHA; no second application is compelled. -/
 example (f : SchedulePHASection1Facts)
     (hDVA : f.mayApplyForHarassmentReliefUnderDVA)
     (h : SchedulePHAConcurrentApplicationPermitted f) :
-    f.notBarredFromApplyingForReliefUnderPHA := h hDVA
+    f.notBarredFromApplyingForReliefUnderPHA :=
+  schedule_pha_concurrent_application_is_permitted f hDVA h
+
+/-- PHA s 1(2): DVA eligibility cannot be borrowed by a different PHA
+applicant. -/
+example (f : SchedulePHASection1Facts)
+    (hDVA : f.mayApplyForHarassmentReliefUnderDVA)
+    (hMismatch : f.dvaEligiblePersonIdentity ≠ f.phaApplicantIdentity) :
+    ¬ SchedulePHAConcurrentApplicationPermitted f :=
+  schedule_pha_concurrent_application_rejects_substituted_person
+    f hDVA hMismatch
 
 /-- PHA s 10(5)(a): the non-possession route prohibits refusal both to issue
 a protection order and to impose a condition or other order solely because
