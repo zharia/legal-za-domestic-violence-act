@@ -277,6 +277,63 @@ theorem section4_clerk_must_immediately_submit_application_and_affidavits
     f.applicationSubmittedToCourt ∧ f.supportingAffidavitsSubmitted :=
   h hOrdinary
 
+
+/-- Section 4(1)(b) has two distinct application routes. Section 4(7)(a)
+capture covers both; the sibling immediate-submission duty in s 4(7)(b)
+applies only to the ordinary s 4(1)(b)(i) route. -/
+inductive Section4BApplicationRoute
+  | ordinaryUnder4b1
+  | urgentDirectUnder4b2
+  deriving DecidableEq, Repr
+
+/-- A route-bound s 4(7) lifecycle link. The captured application is the
+same application submitted under s 4(7)(b). For the urgent direct route,
+capture remains required but the ordinary-route immediate-submission duty
+does not activate. -/
+structure Section4CaptureSubmissionBoundaryLink where
+  capture : Section4RepositoryCaptureEvidence
+  applicationRoute : Section4BApplicationRoute
+  urgentDirectPermission : Option Section4UrgentDirectLodgement
+  immediateSubmission : Section4ImmediateSubmissionFacts
+
+def Section4CaptureSubmissionBoundaryCompliant
+    (link : Section4CaptureSubmissionBoundaryLink) : Prop :=
+  Section4RepositoryCaptureEvidenceComplete link.capture ∧
+    (match link.applicationRoute with
+     | .ordinaryUnder4b1 =>
+         link.urgentDirectPermission = none ∧
+           link.immediateSubmission.ordinarySection4Lodgement ∧
+           Section4ImmediateSubmissionCompliant link.immediateSubmission ∧
+           link.capture.application.documentIdentity =
+             link.capture.application.captureQualification.document
+     | .urgentDirectUnder4b2 =>
+         (∃ permission, link.urgentDirectPermission = some permission ∧
+           permission.Permitted) ∧
+           ¬ link.immediateSubmission.ordinarySection4Lodgement)
+
+theorem section4_capture_covers_both_b_routes
+    (link : Section4CaptureSubmissionBoundaryLink)
+    (h : Section4CaptureSubmissionBoundaryCompliant link) :
+    Section4RepositoryCaptureEvidenceComplete link.capture :=
+  h.1
+
+theorem section4_ordinary_b1_route_requires_immediate_submission
+    (link : Section4CaptureSubmissionBoundaryLink)
+    (h : Section4CaptureSubmissionBoundaryCompliant link)
+    (hRoute : link.applicationRoute = .ordinaryUnder4b1) :
+    link.immediateSubmission.applicationSubmittedToCourt ∧
+      link.immediateSubmission.supportingAffidavitsSubmitted := by
+  subst link.applicationRoute
+  exact h.2.2.2.2.1 (by assumption)
+
+theorem section4_urgent_b2_route_does_not_activate_b1_submission
+    (link : Section4CaptureSubmissionBoundaryLink)
+    (h : Section4CaptureSubmissionBoundaryCompliant link)
+    (hRoute : link.applicationRoute = .urgentDirectUnder4b2) :
+    ¬ link.immediateSubmission.ordinarySection4Lodgement := by
+  subst link.applicationRoute
+  exact h.2.2.2
+
 /-- Section 4A(1): the complainant and respondent must share a joint
 residence, and the application must fall within one of the three statutory
 procedural windows. -/
