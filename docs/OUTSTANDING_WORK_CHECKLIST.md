@@ -1951,3 +1951,8 @@ Source note: `source/b1-primary-source-reconciliation-sections-4-and-4a-2026-12-
 21 labelled units in s 8 now have primary-Gazette amendment-version and parent-child hierarchy dispositions. The tranche separates the mandatory warrant order and suspension, retained warrant-duration and replacement rules, arrest and notice alternatives, notice contents and evidentiary effect, harm-assessment factors, and the separate complainant charge-information duty. See `source/b1-primary-source-reconciliation-section-8-2026-12-24.md`.
 
 **Acceptance boundary:** B1 hierarchy only; B2/A5 must still verify the complete warrant lifecycle and event/actor links. No Lean source changed. Next source tranche: s 9.
+
+
+## Latest source formalisation tranche — section 9 (24 December 2026)
+
+B1 validation complete: 19 labelled source units plus the section component heading reconciled to Act 14/2021 s 15, GG 45824, printed pp. 50–52, effective 14 April 2023. The note preserves the two DVA weapon-definition branches, mandatory seizure-order gateways, distinct custody/record routing, court-controlled return and discretionary forfeiture, and the separate final-order-triggered FCA s 102 firearm-fitness process. The s 9(2) text-layer duplication is resolved against the Gazette page image. Source note: `source/b1-primary-source-reconciliation-section-9-2026-12-24.md`. B2 AR-059–061 remain open for semantic formalisation, tests and CI. A1 remains open. No Lean code changed and no CI was run for this documentation-only increment. **Next B1 tranche: section 10.**
