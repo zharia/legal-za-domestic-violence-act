@@ -12,7 +12,7 @@ Added Section5InterimOrderCaptureDefinitionLink and Section5InterimOrderCaptureD
 
 Regression examples in DomesticViolence/Verification.lean cover a valid capture, substituted document, substituted actor, missing prescribed format and no-order/no-capture boundary. The source record is source/section-1-capture-definition-section-5-order-link-2026-12-25.md, grounded in Act 14 of 2021 s 9, GG 45824, printed folio 28, effective 14 April 2023.
 
-Code commit: d3d058ed0960c9ea6f519c71dac9ca6cbfbea424; exact-head full CI [51689552942](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51689552942) was in progress at documentation time. Source-note commit: 16463034fd660eb2889b6d99e8d5675b7df671a1; its full CI [51689572127](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51689572127) was queued. This is a bounded A5 increment, not completion of A5 or the Act. The model's identity values are correlation tokens, not real-world authentication; actual repository operation and s 6A commencement remain separate issues.
+Code commit: d3d058ed0960c9ea6f519c71dac9ca6cbfbea424; exact-head full CI [51689552942](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51689552942) passed. Source-note commit: 16463034fd660eb2889b6d99e8d5675b7df671a1; its full CI [51689572127](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51689572127) was queued. This is a bounded A5 increment, not completion of A5 or the Act. The model's identity values are correlation tokens, not real-world authentication; actual repository operation and s 6A commencement remain separate issues.
 
 ## Current result
 
