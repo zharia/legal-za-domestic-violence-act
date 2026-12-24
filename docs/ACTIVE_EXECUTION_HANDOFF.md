@@ -520,3 +520,12 @@ Source note: `source/regulations-30-34-variation-appeal-assistance-2026-12-24.md
 U-053 is resolved for controlling-text selection. Act 14/2021 s 2 retains “stalking” in harassment para (a)(i); it deletes the standalone stalking definition and separate domestic-violence list item. The DOJ consolidated omission is retained as a secondary-publication variance, not treated as an enacted amendment. The existing Lean mechanism and regressions already reflect the Gazette. Source note: `source/u-053-stalking-harassment-disposition-2026-12-24.md`.
 
 **Next controlling task:** A1/B1 nested source-unit reconciliation to the 35-component crosswalk and version register. A1 remains open; no whole-Act completion is claimed.
+
+
+## Section 1 harassment paragraph (a) — explicit interpretive alternatives (24 December 2026)
+
+The trailing “which inspires the belief” clause in Act 14/2021 s 2 appears immediately after harassment subpara (a)(ii). Its scope is not assumed. The model now represents (1) a common-scope reading applying the belief condition to both following and loitering, and (2) a nearest-antecedent reading applying it only to loitering. `HarassmentQualifies` retains the common-scope reading as an explicit default pending independent legal review. Positive/negative regressions show the difference for following and preserve the belief condition for loitering.
+
+Candidate B1 IDs: `DVA:s-1:L363:a`, `DVA:s-1:L365:i`, `DVA:s-1:L368:ii`. Source note: `source/section-1-harassment-belief-clause-scope-2026-12-24.md`. Definitions commit `c482b4173c37a259620d98381151dc3c438f9301`; Verification commit `188887680756421441824ad640c20314404e27b5`. CI status: pending exact-head run. U-078 is open. A1/B1 remain incomplete.
+
+**Next:** reconcile the remaining B1 nested source-unit candidates against the primary-source/version crosswalk, starting with a complete status and legal-effect disposition for section 1's 52 definition parents and their nested labelled units; preserve this U-078 semantic issue for independent review.
