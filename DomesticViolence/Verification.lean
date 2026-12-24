@@ -10937,226 +10937,202 @@ example :
 
 /-- Regulation 10: ordinary successful service requires the receipt
 contact, immediate post-service contact and the service return. -/
-example :
-    Regulation10Compliant
-      ({ applicationCorrespondsSubstantiallyWithForm9 := True
-        issuedNoticeCorrespondsSubstantiallyWithForm10 := True
-        clerkNotifiesComplainantWithinTwoHoursAfterDecision := True
-        clerkServesStationCommanderImmediately := True
-        stationCommanderAssignsSapsMemberImmediately := True
-        memberAttemptsServiceWithin24Hours := True
-        respondentCopyExcludesAnnexure := True
-        memberContactsComplainantUponReceiptOfNotice := True
-        applicationOrNoticeCouldNotBeServed := False
-        respondentWasServed := True
-        respondentStillCouldNotBeServedDespiteAssistance := False
-        memberContactsComplainantImmediatelyAfterService := True
-        memberContactsComplainantForRespondentWhereaboutsIfUnserved := False
-        returnOfServiceSubmittedAsSoonAsReasonablyPossible := True
-        returnOfServiceSubmittedWithin12HoursAfterService := True
-        returnOfNonServiceFiledWithin12HoursOfInability := False
-        returnOfNonServiceStatesReason := False
-        clerkNotifiesComplainantImmediatelyOfServiceOrNonService := True
-        clerkUploadsNoticeAndReturnInformationToRepository := True
-        reportCorrespondsSubstantiallyWithForm11 := True
-        reportRecordsContactTimeAndMethod := True
-        reportRecordsInjuryOrThreat := True
-        reportRecordsPropertyDamageOrThreat := True
-        reportRecordsAnimalHarmOrThreat := True
-        complainantAppearedHurtOrThreatened := False
-        reportRecordsInformationGivenWhenHurtOrThreatened := False
-        medicalAssistanceReferralInformationGiven := False
-        reportRecordsMedicalAssistanceReferralInformation := False
-        shelterReferralInformationGiven := False
-        reportRecordsShelterReferralInformation := False
-        criminalComplaintOpeningInformationGiven := False
-        reportRecordsCriminalComplaintOpeningInformation := False
-        reportFiledWithin48HoursAfterNoticePeriodExpires := True
-        singleForm11UsedForEveryComplainantContact := True
-        singleForm11RecordsOutcomeOfSafetyMonitoring := True
-        clerkCapturesReportOnICMS := True
-        identityLink := {
-          assignedMemberIdentity := 100
-          memberWhoAttemptsServiceIdentity := 100
-          memberWhoContactsOnReceiptIdentity := 100
-          memberWhoContactsAfterServiceIdentity := some 100
-          memberWhoContactsForWhereaboutsIdentity := none
-          memberWhoFilesServiceReturnIdentity := some 100
-          memberWhoFilesNonServiceReturnIdentity := none
-          memberWhoWritesForm11Identity := 100
-          complainantIdentity := 200
-          complainantContactedOnReceiptIdentity := 200
-          complainantContactedAfterServiceIdentity := some 200
-          complainantContactedForWhereaboutsIdentity := none
-          form11ComplainantIdentity := 200
-          noticeIdentity := 300
-          noticeServedOnStationCommanderIdentity := 300
-          noticeAssignedToMemberIdentity := 300
-          noticeSubmittedForRespondentServiceIdentity := 300
-          serviceReturnNoticeIdentity := some 300
-          nonServiceReturnNoticeIdentity := none
-          form11NoticeIdentity := 300 } } : Regulation10SafetyMonitoringWorkflow) := by
+def regulation10SuccessfulService : Regulation10SafetyMonitoringWorkflow :=
+{   applicationCorrespondsSubstantiallyWithForm9 := True
+  issuedNoticeCorrespondsSubstantiallyWithForm10 := True
+  clerkNotifiesComplainantWithinTwoHoursAfterDecision := True
+  clerkServesStationCommanderImmediately := True
+  stationCommanderAssignsSapsMemberImmediately := True
+  memberAttemptsServiceWithin24Hours := True
+  respondentCopyExcludesAnnexure := True
+  memberContactsComplainantUponReceiptOfNotice := True
+  applicationOrNoticeCouldNotBeServed := False
+  respondentWasServed := True
+  respondentStillCouldNotBeServedDespiteAssistance := False
+  memberContactsComplainantImmediatelyAfterService := True
+  memberContactsComplainantForRespondentWhereaboutsIfUnserved := False
+  returnOfServiceSubmittedAsSoonAsReasonablyPossible := True
+  returnOfServiceSubmittedWithin12HoursAfterService := True
+  returnOfNonServiceFiledWithin12HoursOfInability := False
+  returnOfNonServiceStatesReason := False
+  clerkNotifiesComplainantImmediatelyOfServiceOrNonService := True
+  clerkUploadsNoticeAndReturnInformationToRepository := True
+  reportCorrespondsSubstantiallyWithForm11 := True
+  reportRecordsContactTimeAndMethod := True
+  reportRecordsInjuryOrThreat := True
+  reportRecordsPropertyDamageOrThreat := True
+  reportRecordsAnimalHarmOrThreat := True
+  complainantAppearedHurtOrThreatened := False
+  reportRecordsInformationGivenWhenHurtOrThreatened := False
+  medicalAssistanceReferralInformationGiven := False
+  reportRecordsMedicalAssistanceReferralInformation := False
+  shelterReferralInformationGiven := False
+  reportRecordsShelterReferralInformation := False
+  criminalComplaintOpeningInformationGiven := False
+  reportRecordsCriminalComplaintOpeningInformation := False
+  reportFiledWithin48HoursAfterNoticePeriodExpires := True
+  singleForm11UsedForEveryComplainantContact := True
+  singleForm11RecordsOutcomeOfSafetyMonitoring := True
+  clerkCapturesReportOnICMS := True
+  identityLink := {
+    assignedMemberIdentity := 100
+    memberWhoAttemptsServiceIdentity := 100
+    memberWhoContactsOnReceiptIdentity := 100
+    memberWhoContactsAfterServiceIdentity := some 100
+    memberWhoContactsForWhereaboutsIdentity := none
+    memberWhoFilesServiceReturnIdentity := some 100
+    memberWhoFilesNonServiceReturnIdentity := none
+    memberWhoWritesForm11Identity := 100
+    complainantIdentity := 200
+    complainantContactedOnReceiptIdentity := 200
+    complainantContactedAfterServiceIdentity := some 200
+    complainantContactedForWhereaboutsIdentity := none
+    form11ComplainantIdentity := 200
+    noticeIdentity := 300
+    noticeServedOnStationCommanderIdentity := 300
+    noticeAssignedToMemberIdentity := 300
+    noticeSubmittedForRespondentServiceIdentity := 300
+    serviceReturnNoticeIdentity := some 300
+    nonServiceReturnNoticeIdentity := none
+    form11NoticeIdentity := 300 } }
+
+example : Regulation10Compliant regulation10SuccessfulService := by
   simp [Regulation10Compliant, Regulation10OperationalCompliant,
-    Regulation10ReportCompliant, Regulation10IdentityLinked]
+    Regulation10ReportCompliant, Regulation10IdentityLinked,
+    regulation10SuccessfulService]
 
 /-- Regulation 10(5)(b)(iii): initial inability to serve triggers the
 whereabouts contact even when the member subsequently succeeds in serving
 the respondent. -/
-example :
-    Regulation10Compliant
-      ({ applicationCorrespondsSubstantiallyWithForm9 := True
-        issuedNoticeCorrespondsSubstantiallyWithForm10 := True
-        clerkNotifiesComplainantWithinTwoHoursAfterDecision := True
-        clerkServesStationCommanderImmediately := True
-        stationCommanderAssignsSapsMemberImmediately := True
-        memberAttemptsServiceWithin24Hours := True
-        respondentCopyExcludesAnnexure := True
-        memberContactsComplainantUponReceiptOfNotice := True
-        applicationOrNoticeCouldNotBeServed := True
-        respondentWasServed := True
-        respondentStillCouldNotBeServedDespiteAssistance := False
-        memberContactsComplainantImmediatelyAfterService := True
-        memberContactsComplainantForRespondentWhereaboutsIfUnserved := True
-        returnOfServiceSubmittedAsSoonAsReasonablyPossible := True
-        returnOfServiceSubmittedWithin12HoursAfterService := True
-        returnOfNonServiceFiledWithin12HoursOfInability := False
-        returnOfNonServiceStatesReason := False
-        clerkNotifiesComplainantImmediatelyOfServiceOrNonService := True
-        clerkUploadsNoticeAndReturnInformationToRepository := True
-        reportCorrespondsSubstantiallyWithForm11 := True
-        reportRecordsContactTimeAndMethod := True
-        reportRecordsInjuryOrThreat := True
-        reportRecordsPropertyDamageOrThreat := True
-        reportRecordsAnimalHarmOrThreat := True
-        complainantAppearedHurtOrThreatened := False
-        reportRecordsInformationGivenWhenHurtOrThreatened := False
-        medicalAssistanceReferralInformationGiven := False
-        reportRecordsMedicalAssistanceReferralInformation := False
-        shelterReferralInformationGiven := False
-        reportRecordsShelterReferralInformation := False
-        criminalComplaintOpeningInformationGiven := False
-        reportRecordsCriminalComplaintOpeningInformation := False
-        reportFiledWithin48HoursAfterNoticePeriodExpires := True
-        singleForm11UsedForEveryComplainantContact := True
-        singleForm11RecordsOutcomeOfSafetyMonitoring := True
-        clerkCapturesReportOnICMS := True
-        identityLink := {
-          assignedMemberIdentity := 100
-          memberWhoAttemptsServiceIdentity := 100
-          memberWhoContactsOnReceiptIdentity := 100
-          memberWhoContactsAfterServiceIdentity := some 100
-          memberWhoContactsForWhereaboutsIdentity := some 100
-          memberWhoFilesServiceReturnIdentity := some 100
-          memberWhoFilesNonServiceReturnIdentity := none
-          memberWhoWritesForm11Identity := 100
-          complainantIdentity := 200
-          complainantContactedOnReceiptIdentity := 200
-          complainantContactedAfterServiceIdentity := some 200
-          complainantContactedForWhereaboutsIdentity := some 200
-          form11ComplainantIdentity := 200
-          noticeIdentity := 300
-          noticeServedOnStationCommanderIdentity := 300
-          noticeAssignedToMemberIdentity := 300
-          noticeSubmittedForRespondentServiceIdentity := 300
-          serviceReturnNoticeIdentity := some 300
-          nonServiceReturnNoticeIdentity := none
-          form11NoticeIdentity := 300 } } : Regulation10SafetyMonitoringWorkflow) := by
+def regulation10InitialFailureThenService : Regulation10SafetyMonitoringWorkflow :=
+{   applicationCorrespondsSubstantiallyWithForm9 := True
+  issuedNoticeCorrespondsSubstantiallyWithForm10 := True
+  clerkNotifiesComplainantWithinTwoHoursAfterDecision := True
+  clerkServesStationCommanderImmediately := True
+  stationCommanderAssignsSapsMemberImmediately := True
+  memberAttemptsServiceWithin24Hours := True
+  respondentCopyExcludesAnnexure := True
+  memberContactsComplainantUponReceiptOfNotice := True
+  applicationOrNoticeCouldNotBeServed := True
+  respondentWasServed := True
+  respondentStillCouldNotBeServedDespiteAssistance := False
+  memberContactsComplainantImmediatelyAfterService := True
+  memberContactsComplainantForRespondentWhereaboutsIfUnserved := True
+  returnOfServiceSubmittedAsSoonAsReasonablyPossible := True
+  returnOfServiceSubmittedWithin12HoursAfterService := True
+  returnOfNonServiceFiledWithin12HoursOfInability := False
+  returnOfNonServiceStatesReason := False
+  clerkNotifiesComplainantImmediatelyOfServiceOrNonService := True
+  clerkUploadsNoticeAndReturnInformationToRepository := True
+  reportCorrespondsSubstantiallyWithForm11 := True
+  reportRecordsContactTimeAndMethod := True
+  reportRecordsInjuryOrThreat := True
+  reportRecordsPropertyDamageOrThreat := True
+  reportRecordsAnimalHarmOrThreat := True
+  complainantAppearedHurtOrThreatened := False
+  reportRecordsInformationGivenWhenHurtOrThreatened := False
+  medicalAssistanceReferralInformationGiven := False
+  reportRecordsMedicalAssistanceReferralInformation := False
+  shelterReferralInformationGiven := False
+  reportRecordsShelterReferralInformation := False
+  criminalComplaintOpeningInformationGiven := False
+  reportRecordsCriminalComplaintOpeningInformation := False
+  reportFiledWithin48HoursAfterNoticePeriodExpires := True
+  singleForm11UsedForEveryComplainantContact := True
+  singleForm11RecordsOutcomeOfSafetyMonitoring := True
+  clerkCapturesReportOnICMS := True
+  identityLink := {
+    assignedMemberIdentity := 100
+    memberWhoAttemptsServiceIdentity := 100
+    memberWhoContactsOnReceiptIdentity := 100
+    memberWhoContactsAfterServiceIdentity := some 100
+    memberWhoContactsForWhereaboutsIdentity := some 100
+    memberWhoFilesServiceReturnIdentity := some 100
+    memberWhoFilesNonServiceReturnIdentity := none
+    memberWhoWritesForm11Identity := 100
+    complainantIdentity := 200
+    complainantContactedOnReceiptIdentity := 200
+    complainantContactedAfterServiceIdentity := some 200
+    complainantContactedForWhereaboutsIdentity := some 200
+    form11ComplainantIdentity := 200
+    noticeIdentity := 300
+    noticeServedOnStationCommanderIdentity := 300
+    noticeAssignedToMemberIdentity := 300
+    noticeSubmittedForRespondentServiceIdentity := 300
+    serviceReturnNoticeIdentity := some 300
+    nonServiceReturnNoticeIdentity := none
+    form11NoticeIdentity := 300 } }
+
+example : Regulation10Compliant regulation10InitialFailureThenService := by
   simp [Regulation10Compliant, Regulation10OperationalCompliant,
-    Regulation10ReportCompliant, Regulation10IdentityLinked]
+    Regulation10ReportCompliant, Regulation10IdentityLinked,
+    regulation10InitialFailureThenService]
 
 /-- Regulation 10(5)(b)(v): a non-service return follows inability despite
 the complainant-assistance step, not merely an initial unsuccessful attempt. -/
-example :
-    Regulation10Compliant
-      ({ applicationCorrespondsSubstantiallyWithForm9 := True
-        issuedNoticeCorrespondsSubstantiallyWithForm10 := True
-        clerkNotifiesComplainantWithinTwoHoursAfterDecision := True
-        clerkServesStationCommanderImmediately := True
-        stationCommanderAssignsSapsMemberImmediately := True
-        memberAttemptsServiceWithin24Hours := True
-        respondentCopyExcludesAnnexure := True
-        memberContactsComplainantUponReceiptOfNotice := True
-        applicationOrNoticeCouldNotBeServed := True
-        respondentWasServed := False
-        respondentStillCouldNotBeServedDespiteAssistance := True
-        memberContactsComplainantImmediatelyAfterService := False
-        memberContactsComplainantForRespondentWhereaboutsIfUnserved := True
-        returnOfServiceSubmittedAsSoonAsReasonablyPossible := False
-        returnOfServiceSubmittedWithin12HoursAfterService := False
-        returnOfNonServiceFiledWithin12HoursOfInability := True
-        returnOfNonServiceStatesReason := True
-        clerkNotifiesComplainantImmediatelyOfServiceOrNonService := True
-        clerkUploadsNoticeAndReturnInformationToRepository := True
-        reportCorrespondsSubstantiallyWithForm11 := True
-        reportRecordsContactTimeAndMethod := True
-        reportRecordsInjuryOrThreat := True
-        reportRecordsPropertyDamageOrThreat := True
-        reportRecordsAnimalHarmOrThreat := True
-        complainantAppearedHurtOrThreatened := False
-        reportRecordsInformationGivenWhenHurtOrThreatened := False
-        medicalAssistanceReferralInformationGiven := False
-        reportRecordsMedicalAssistanceReferralInformation := False
-        shelterReferralInformationGiven := False
-        reportRecordsShelterReferralInformation := False
-        criminalComplaintOpeningInformationGiven := False
-        reportRecordsCriminalComplaintOpeningInformation := False
-        reportFiledWithin48HoursAfterNoticePeriodExpires := True
-        singleForm11UsedForEveryComplainantContact := True
-        singleForm11RecordsOutcomeOfSafetyMonitoring := True
-        clerkCapturesReportOnICMS := True
-        identityLink := {
-          assignedMemberIdentity := 100
-          memberWhoAttemptsServiceIdentity := 100
-          memberWhoContactsOnReceiptIdentity := 100
-          memberWhoContactsAfterServiceIdentity := none
-          memberWhoContactsForWhereaboutsIdentity := some 100
-          memberWhoFilesServiceReturnIdentity := none
-          memberWhoFilesNonServiceReturnIdentity := some 100
-          memberWhoWritesForm11Identity := 100
-          complainantIdentity := 200
-          complainantContactedOnReceiptIdentity := 200
-          complainantContactedAfterServiceIdentity := none
-          complainantContactedForWhereaboutsIdentity := some 200
-          form11ComplainantIdentity := 200
-          noticeIdentity := 300
-          noticeServedOnStationCommanderIdentity := 300
-          noticeAssignedToMemberIdentity := 300
-          noticeSubmittedForRespondentServiceIdentity := 300
-          serviceReturnNoticeIdentity := none
-          nonServiceReturnNoticeIdentity := some 300
-          form11NoticeIdentity := 300 } } : Regulation10SafetyMonitoringWorkflow) := by
+def regulation10UnservedDespiteAssistance : Regulation10SafetyMonitoringWorkflow :=
+{   applicationCorrespondsSubstantiallyWithForm9 := True
+  issuedNoticeCorrespondsSubstantiallyWithForm10 := True
+  clerkNotifiesComplainantWithinTwoHoursAfterDecision := True
+  clerkServesStationCommanderImmediately := True
+  stationCommanderAssignsSapsMemberImmediately := True
+  memberAttemptsServiceWithin24Hours := True
+  respondentCopyExcludesAnnexure := True
+  memberContactsComplainantUponReceiptOfNotice := True
+  applicationOrNoticeCouldNotBeServed := True
+  respondentWasServed := False
+  respondentStillCouldNotBeServedDespiteAssistance := True
+  memberContactsComplainantImmediatelyAfterService := False
+  memberContactsComplainantForRespondentWhereaboutsIfUnserved := True
+  returnOfServiceSubmittedAsSoonAsReasonablyPossible := False
+  returnOfServiceSubmittedWithin12HoursAfterService := False
+  returnOfNonServiceFiledWithin12HoursOfInability := True
+  returnOfNonServiceStatesReason := True
+  clerkNotifiesComplainantImmediatelyOfServiceOrNonService := True
+  clerkUploadsNoticeAndReturnInformationToRepository := True
+  reportCorrespondsSubstantiallyWithForm11 := True
+  reportRecordsContactTimeAndMethod := True
+  reportRecordsInjuryOrThreat := True
+  reportRecordsPropertyDamageOrThreat := True
+  reportRecordsAnimalHarmOrThreat := True
+  complainantAppearedHurtOrThreatened := False
+  reportRecordsInformationGivenWhenHurtOrThreatened := False
+  medicalAssistanceReferralInformationGiven := False
+  reportRecordsMedicalAssistanceReferralInformation := False
+  shelterReferralInformationGiven := False
+  reportRecordsShelterReferralInformation := False
+  criminalComplaintOpeningInformationGiven := False
+  reportRecordsCriminalComplaintOpeningInformation := False
+  reportFiledWithin48HoursAfterNoticePeriodExpires := True
+  singleForm11UsedForEveryComplainantContact := True
+  singleForm11RecordsOutcomeOfSafetyMonitoring := True
+  clerkCapturesReportOnICMS := True
+  identityLink := {
+    assignedMemberIdentity := 100
+    memberWhoAttemptsServiceIdentity := 100
+    memberWhoContactsOnReceiptIdentity := 100
+    memberWhoContactsAfterServiceIdentity := none
+    memberWhoContactsForWhereaboutsIdentity := some 100
+    memberWhoFilesServiceReturnIdentity := none
+    memberWhoFilesNonServiceReturnIdentity := some 100
+    memberWhoWritesForm11Identity := 100
+    complainantIdentity := 200
+    complainantContactedOnReceiptIdentity := 200
+    complainantContactedAfterServiceIdentity := none
+    complainantContactedForWhereaboutsIdentity := some 200
+    form11ComplainantIdentity := 200
+    noticeIdentity := 300
+    noticeServedOnStationCommanderIdentity := 300
+    noticeAssignedToMemberIdentity := 300
+    noticeSubmittedForRespondentServiceIdentity := 300
+    serviceReturnNoticeIdentity := none
+    nonServiceReturnNoticeIdentity := some 300
+    form11NoticeIdentity := 300 } }
+
+example : Regulation10Compliant regulation10UnservedDespiteAssistance := by
   simp [Regulation10Compliant, Regulation10OperationalCompliant,
-    Regulation10ReportCompliant, Regulation10IdentityLinked]
-
-/-- Regulation 10(7): the member's Form 11 report must be filed within
-48 hours after expiry of the period stated in the safety-monitoring notice. -/
-example (w : Regulation10SafetyMonitoringWorkflow)
-    (h : Regulation10Compliant w) :
-    w.reportFiledWithin48HoursAfterNoticePeriodExpires :=
-  regulation10_report_filing_deadline_is_48_hours_after_notice_period
-    w h.2.1
-
-/-- Regulation 10(7)(c)–(d): one Form 11 covers every complainant contact
-and the safety-monitoring outcome, and the clerk captures it on ICMS. -/
-example (w : Regulation10SafetyMonitoringWorkflow)
-    (h : Regulation10Compliant w) :
-    w.singleForm11UsedForEveryComplainantContact ∧
-      w.singleForm11RecordsOutcomeOfSafetyMonitoring ∧
-      w.clerkCapturesReportOnICMS := by
-  have hSingle := regulation10_single_form11_covers_every_contact_and_outcome
-    w h.2.1
-  exact ⟨hSingle.1, hSingle.2,
-    regulation10_clerk_captures_form11_on_icms w h.2.1⟩
-
-/-- Regulation 10(7)(b)(iii): if the complainant appeared hurt or threatened,
-the report records what information was given. It does not assume every
-possible referral was made. -/
-example (w : Regulation10SafetyMonitoringWorkflow)
-    (h : Regulation10Compliant w)
-    (hHurtOrThreatened : w.complainantAppearedHurtOrThreatened) :
-    w.reportRecordsInformationGivenWhenHurtOrThreatened :=
-  regulation10_report_records_information_when_hurt_or_threatened
-    w h.2.1 hHurtOrThreatened
+    Regulation10ReportCompliant, Regulation10IdentityLinked,
+    regulation10UnservedDespiteAssistance]
 
 /-- Regulation 10: the assigned member must contact the complainant for
 whereabouts assistance whenever the application or notice could not be
