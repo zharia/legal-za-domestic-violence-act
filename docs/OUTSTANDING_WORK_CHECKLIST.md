@@ -1888,3 +1888,10 @@ Source note: `source/regulations-30-34-variation-appeal-assistance-2026-12-24.md
 **Resolved for controlling-text selection.** The signed Act 14/2021 Gazette retains “stalking” in harassment para (a)(i), while deleting the standalone stalking definition and separate domestic-violence list item. The DOJ consolidated PDF omits “stalking” from harassment; this is retained as a secondary-publication variance, not treated as a later amendment. No corrigendum was located in the bounded official-source search. The existing Lean mechanism and positive/negative regressions are aligned. Source note: `source/u-053-stalking-harassment-disposition-2026-12-24.md`.
 
 **A1 remains OPEN. Next task:** reconcile every B1 nested source-unit locator to the 35-component source crosswalk and provision-version register, resolving unnumbered operative prose, parent-child hierarchy and any remaining unlinked retained fragment. Independent South African legal review remains outstanding.
+
+
+## Latest semantic/source-unit increment — section 1 harassment paragraph (a) (24 December 2026)
+
+The amended harassment definition's final “which inspires the belief” clause follows subparagraph (ii), loitering. Its scope may be read as applying to both paragraph (a) alternatives or only to loitering. The Lean model now exposes both readings through `HarassmentParagraphABeliefScope` and `HarassmentQualifiesUnder`; the existing common-scope reading remains the explicit default pending independent legal interpretation. Regressions cover unreasonable following without a belief condition under both readings and loitering without that condition. Candidate B1 IDs: `DVA:s-1:L363:a`, `DVA:s-1:L365:i`, `DVA:s-1:L368:ii`.
+
+Source note: `source/section-1-harassment-belief-clause-scope-2026-12-24.md`. Definitions commit `c482b4173c37a259620d98381151dc3c438f9301`; verification commit `188887680756421441824ad640c20314404e27b5`. Exact-head full CI is pending; do not mark verified until the run for the verification head succeeds. U-078 remains open. This is a focused B1/A5 tranche, not completion of the 589-unit source reconciliation or A1.
