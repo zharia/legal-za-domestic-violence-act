@@ -9042,43 +9042,43 @@ example : ¬ CoerciveBehaviourQualifies
 example : ControllingBehaviourQualifies
     { makesComplainantDependentOnRespondent := True
       makesComplainantSubservientToRespondent := False
-      mechanism := none } := by
+      mechanisms := [] } := by
   simp [ControllingBehaviourQualifies]
 
 example : ControllingBehaviourQualifies
     { makesComplainantDependentOnRespondent := False
       makesComplainantSubservientToRespondent := True
-      mechanism := none } := by
+      mechanisms := [] } := by
   simp [ControllingBehaviourQualifies]
 
 example : ControllingBehaviourQualifies
     { makesComplainantDependentOnRespondent := False
       makesComplainantSubservientToRespondent := False
-      mechanism := some .isolationFromSupport } := by
+      mechanisms := [.isolationFromSupport] } := by
   simp [ControllingBehaviourQualifies]
 
 example : ControllingBehaviourQualifies
     { makesComplainantDependentOnRespondent := True
       makesComplainantSubservientToRespondent := False
-      mechanism := some .exploitationForPersonalGain } := by
+      mechanisms := [.exploitationForPersonalGain] } := by
   simp [ControllingBehaviourQualifies]
 
 example : ControllingBehaviourQualifies
     { makesComplainantDependentOnRespondent := False
       makesComplainantSubservientToRespondent := True
-      mechanism := some .deprivationOfIndependenceResistanceOrEscape } := by
+      mechanisms := [.deprivationOfIndependenceResistanceOrEscape] } := by
   simp [ControllingBehaviourQualifies]
 
 example : ControllingBehaviourQualifies
     { makesComplainantDependentOnRespondent := True
       makesComplainantSubservientToRespondent := False
-      mechanism := some .regulationOfEverydayBehaviour } := by
+      mechanisms := [.regulationOfEverydayBehaviour] } := by
   simp [ControllingBehaviourQualifies]
 
 example : ¬ ControllingBehaviourQualifies
     { makesComplainantDependentOnRespondent := False
       makesComplainantSubservientToRespondent := False
-      mechanism := some .isolationFromSupport } := by
+      mechanisms := [.isolationFromSupport] } := by
   simp [ControllingBehaviourQualifies]
 
 end DomesticViolenceAct
