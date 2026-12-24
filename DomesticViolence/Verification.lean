@@ -24725,4 +24725,44 @@ example :
     Section5ConsiderationCompliant,
     section6PriorEvidenceNoInterimFacts, section6PriorEvidenceValidLink]
 
+
+/-! ## U-082/U-087: captured supporting affidavits reach the ordinary court filing -/
+
+example (link : Section4SupportingAffidavitSubmissionIdentityLink)
+    (h : Section4SupportingAffidavitSubmissionIdentityLinked link)
+    (hOrdinary :
+      link.captureSubmission.applicationRoute = .ordinaryUnder4b1) :
+    List.Perm
+      (link.captureSubmission.capture.supportingAffidavits.map
+        (fun item => item.documentIdentity))
+      link.submittedSupportingAffidavitIdentities :=
+  section4_ordinary_route_submits_same_supporting_affidavits
+    link h hOrdinary
+
+example (link : Section4SupportingAffidavitSubmissionIdentityLink)
+    (h : Section4SupportingAffidavitSubmissionIdentityLinked link)
+    (hOrdinary :
+      link.captureSubmission.applicationRoute = .ordinaryUnder4b1)
+    (hOmissionOrSubstitution :
+      ¬ List.Perm
+        (link.captureSubmission.capture.supportingAffidavits.map
+          (fun item => item.documentIdentity))
+        link.submittedSupportingAffidavitIdentities) : False :=
+  section4_ordinary_route_rejects_omitted_or_substituted_affidavit
+    link h hOrdinary hOmissionOrSubstitution
+
+/-- Urgent direct lodgement does not acquire the ordinary-route affidavit
+submission identity condition merely because capture remains required. -/
+example (link : Section4SupportingAffidavitSubmissionIdentityLink)
+    (hCapture :
+      Section4CaptureSubmissionBoundaryCompliant link.captureSubmission)
+    (hUrgent :
+      link.captureSubmission.applicationRoute = .urgentDirectUnder4b2) :
+    Section4SupportingAffidavitSubmissionIdentityLinked link := by
+  constructor
+  · exact hCapture
+  · intro hOrdinary
+    rw [hUrgent] at hOrdinary
+    cases hOrdinary
+
 end DomesticViolenceAct
