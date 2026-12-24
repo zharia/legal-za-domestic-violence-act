@@ -969,3 +969,6 @@ The model binds record identities and supplied qualification evidence; it does n
 
 
 **U-091 section 7 term-validity refinement:** the linked offence predicate now additionally requires the modeled order term to satisfy `Section7ProhibitionPermitted`. A negative regression rejects a shared-residence exclusion where the s 7 best-interests condition is absent. Latest code head: `77abb81964436e7a4cd8b853d6a579894b7049c5`; exact-head CI pending.
+
+
+**U-091 second CI correction:** run [51686833651](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51686833651) passed the full Lean build but executable inventory identified two projection paths that were not updated after the s 7 validity conjunct was added. Corrected in code commit `6fadd14ec813caf75f339ac2ab5f18106a432f14`; latest exact-head run [51686986680](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51686986680) is in progress. No statutory condition was removed.
