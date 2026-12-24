@@ -557,3 +557,10 @@ The repository capture duties in ss 4(7)(a) and 4A(9)(b) are retained as commenc
 Source note: `source/b1-primary-source-reconciliation-sections-4-and-4a-2026-12-24.md`. B1 register update: `9570b3b65f7a8795e2c5369a63e08c37d7619160`. A1/B1 remain open.
 
 **Next executable source tranche:** ss 5 and 5A — reconcile the interim-order process, evidentiary stages, service/return-date sequence and separate witness-attendance process, preserving Act 55/2003 and Act 14/2021 version intervals.
+
+
+## Latest source formalisation tranche — sections 5 and 5A (24 December 2026)
+
+The B1 register now marks 36 labelled source units in s 5 and 11 in s 5A as reconciled against the enacted version sequence and existing targeted Gazette collation. The audit preserves the 2003 former s 5(1A) interval separately from the 2021 whole-section substitution; it distinguishes the cumulative interim-order gateway, issued-order/no-order branches, respondent/complainant service-return stages, and s 5A subpoena/attendance/offence routes. Source note: `source/b1-primary-source-reconciliation-sections-5-and-5a-2026-12-24.md`.
+
+**Next controlling source tranche:** sections 5B and 5C. Reconcile the provider-information categories, application/response deadlines, court decision branches, post-order duties, offence limbs, and the three distinct s 5C coordination routes. Do not infer a legal answer to the pending-proceedings temporal question without an explicit disposition.
