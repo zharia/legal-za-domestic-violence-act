@@ -731,6 +731,30 @@ theorem section4a_notice_lifecycle_requires_qualified_identified_clerk
   rcases h with ⟨_, hQualified, hQualificationSame, hIdentitySame⟩
   exact ⟨by rw [hQualificationSame]; exact hQualified, hIdentitySame⟩
 
+
+/-- Section 4A(9) capture is joined to the same lifecycle and clerk
+identity as the notice-administration duties. -/
+structure Section4ANoticeLifecycleCaptureLink where
+  lifecycleLink : Section4ANoticeLifecycleClerkDefinitionLink
+  captureEvidence : Section4ACaptureEvidence
+
+def Section4ANoticeLifecycleCaptureLinkedCompliant
+    (link : Section4ANoticeLifecycleCaptureLink) : Prop :=
+  Section4ANoticeLifecycleClerkDefinitionLinkedCompliant
+    link.lifecycleLink ∧
+  Section4ACaptureEvidenceComplete
+    link.lifecycleLink.lifecycle.clerkAdministration
+    link.captureEvidence ∧
+  link.captureEvidence.clerkIdentity = link.lifecycleLink.clerkIdentity
+
+theorem section4a_capture_link_preserves_lifecycle_clerk
+    (link : Section4ANoticeLifecycleCaptureLink)
+    (h : Section4ANoticeLifecycleCaptureLinkedCompliant link) :
+    IsDvaClerkOfCourt
+      link.lifecycleLink.lifecycle.clerkAdministration.qualification :=
+  h.1.2.1
+
+
 /-- Section 4A(4)-(11): the same statutory clerk performs the
 subsection (4) application submission and the later notice-administration
 duties. This composite link preserves the existing section 4 and notice
@@ -782,6 +806,7 @@ complainant service and police-forwarding duties retain the s 1 actor
 qualification, including the assistant-clerk alternative. -/
 structure Section5ClerkDefinitionLink where
   qualification : ClerkQualification
+  clerkIdentity : Person
   respondentService : Section5PostRespondentService
   policeForwarding : Section5PoliceForwarding
 
@@ -790,6 +815,54 @@ def Section5ClerkDefinitionLinkedCompliant
   IsDvaClerkOfCourt link.qualification ∧
   Section5PostRespondentServiceCompliant link.respondentService ∧
   Section5PoliceForwardingCompliant link.policeForwarding
+
+
+/-- Sections 5(7)-(8): each post-service return is a separate repository
+event, attributable to the same identified, qualified clerk. -/
+structure Section5CaptureEvidence where
+  clerkIdentity : Person
+  respondentReturn : DvaCaptureEventEvidence
+  complainantReturn : DvaCaptureEventEvidence
+
+def Section5CaptureEvidenceComplete
+    (respondentService : Section5PostRespondentService)
+    (policeForwarding : Section5PoliceForwarding)
+    (e : Section5CaptureEvidence) : Prop :=
+  (respondentService.respondentServiceCompletedOrReturnReceived →
+    (e.respondentReturn.statutorySection = sectionRef 5 ∧
+      e.respondentReturn.responsibleActor = e.clerkIdentity ∧
+      e.respondentReturn.eventOccurred ∧
+      DvaCaptureEventEvidenceCompliant e.respondentReturn ∧
+      respondentService.returnOfServiceCaptured =
+        e.respondentReturn.captureDutySatisfied)) ∧
+  (policeForwarding.complainantServiceCompletedOrReturnReceived →
+    (e.complainantReturn.statutorySection = sectionRef 5 ∧
+      e.complainantReturn.responsibleActor = e.clerkIdentity ∧
+      e.complainantReturn.eventOccurred ∧
+      DvaCaptureEventEvidenceCompliant e.complainantReturn ∧
+      policeForwarding.complainantServiceReturnCaptured =
+        e.complainantReturn.captureDutySatisfied))
+
+structure Section5ClerkDefinitionAndCaptureLink where
+  existingDefinitionLink : Section5ClerkDefinitionLink
+  captureEvidence : Section5CaptureEvidence
+
+def Section5ClerkDefinitionAndCaptureLinkedCompliant
+    (link : Section5ClerkDefinitionAndCaptureLink) : Prop :=
+  Section5ClerkDefinitionLinkedCompliant link.existingDefinitionLink ∧
+  Section5CaptureEvidenceComplete
+    link.existingDefinitionLink.respondentService
+    link.existingDefinitionLink.policeForwarding
+    link.captureEvidence ∧
+  link.captureEvidence.clerkIdentity =
+    link.existingDefinitionLink.clerkIdentity
+
+theorem section5_capture_link_preserves_clerk_qualification
+    (link : Section5ClerkDefinitionAndCaptureLink)
+    (h : Section5ClerkDefinitionAndCaptureLinkedCompliant link) :
+    IsDvaClerkOfCourt link.existingDefinitionLink.qualification :=
+  h.1.1
+
 
 /-- The Nat fields below are opaque correlation tokens, not real-world identity proof.
 Section 8(3): the clerk who issues a second or further warrant
@@ -1190,6 +1263,67 @@ theorem section6_clerk_forwarding_is_linked_to_issued_final_order
     link.qualificationClerkIdentity = link.administration.forwardingClerkIdentity ∧
       link.administration.orderAndWarrantForwardedImmediatelyToChosenPoliceStation :=
   ⟨(h.2 hIssued).1, (h.2 hIssued).2.2⟩
+
+
+/-- Section 6(6)(b): final order, warrant and each service-return document
+are separately tied to the final-order event and the same qualified clerk
+who administers the section 6(6) forwarding record. -/
+structure Section6CaptureEvidence where
+  clerkIdentity : Person
+  finalOrder : DvaCaptureEventEvidence
+  warrant : DvaCaptureEventEvidence
+  respondentServiceReturn : DvaCaptureEventEvidence
+  complainantServiceReturnCount : Nat
+  complainantServiceReturns : List DvaCaptureEventEvidence
+
+def Section6CaptureEvidenceComplete
+    (administration : Section6FinalOrderAdministration)
+    (e : Section6CaptureEvidence) : Prop :=
+  administration.finalOrderIssued →
+    (e.finalOrder.statutorySection = sectionRef 6 ∧
+      e.finalOrder.responsibleActor = e.clerkIdentity ∧
+      e.finalOrder.eventOccurred ∧ DvaCaptureEventEvidenceCompliant e.finalOrder ∧
+      administration.finalOrderCaptured =
+        e.finalOrder.captureDutySatisfied ∧
+      e.warrant.statutorySection = sectionRef 6 ∧
+      e.warrant.responsibleActor = e.clerkIdentity ∧
+      e.warrant.eventOccurred ∧ DvaCaptureEventEvidenceCompliant e.warrant ∧
+      administration.warrantCaptured = e.warrant.captureDutySatisfied ∧
+      e.respondentServiceReturn.statutorySection = sectionRef 6 ∧
+      e.respondentServiceReturn.responsibleActor = e.clerkIdentity ∧
+      e.respondentServiceReturn.eventOccurred ∧
+      DvaCaptureEventEvidenceCompliant e.respondentServiceReturn ∧
+      administration.respondentServiceReturnCaptured =
+        e.respondentServiceReturn.captureDutySatisfied ∧
+      e.complainantServiceReturns.length =
+        e.complainantServiceReturnCount ∧
+      (∀ item ∈ e.complainantServiceReturns,
+        item.statutorySection = sectionRef 6 ∧
+        item.responsibleActor = e.clerkIdentity ∧
+        item.eventOccurred ∧ DvaCaptureEventEvidenceCompliant item) ∧
+      (administration.complainantServiceReturnsCaptured ↔
+        (∀ item ∈ e.complainantServiceReturns,
+          item.captureDutySatisfied)))
+
+structure Section6ClerkDefinitionAndCaptureLink where
+  forwardingLink : Section6ClerkForwardingDefinitionLink
+  captureEvidence : Section6CaptureEvidence
+
+def Section6ClerkDefinitionAndCaptureLinkedCompliant
+    (link : Section6ClerkDefinitionAndCaptureLink) : Prop :=
+  Section6ClerkForwardingDefinitionLinkedCompliant link.forwardingLink ∧
+  Section6CaptureEvidenceComplete
+    link.forwardingLink.administration link.captureEvidence ∧
+  link.captureEvidence.clerkIdentity =
+    link.forwardingLink.administration.forwardingClerkIdentity
+
+theorem section6_capture_link_preserves_clerk_qualification
+    (link : Section6ClerkDefinitionAndCaptureLink)
+    (h : Section6ClerkDefinitionAndCaptureLinkedCompliant link)
+    (hIssued : link.forwardingLink.administration.finalOrderIssued) :
+    IsDvaClerkOfCourt link.forwardingLink.qualification :=
+  (h.1.2 hIssued).2.1
+
 
 
 /-- The Nat fields below are opaque correlation tokens, not real-world identity proof.
