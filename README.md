@@ -1006,3 +1006,10 @@ Added `VulnerableComplainantQualification` and report links for both s 2A and s 
 
 
 **Second CI correction record:** corrected-head workflow [51678734363](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51678734363) built the project but executable inventory found an orphaned section 2B documentation comment left at the old insertion point after relocating the declaration. Removed that orphan in commit `36b7edf12e7955b3ba4d1ea71804c22e04ddb21e`. The actual s 2B protected-person predicate is now after its s 2B report-definition dependency. Exact-head CI for this cleanup is pending; acceptance remains withheld.
+
+
+## Latest reporting formalisation checkpoint — 25 December 2026
+
+The section 2A occupational reporter is linked to an evidence-backed section 1 functionary qualification; section 2B separately links the adult reporter, protected complainant and each recipient stage without imposing unsupported cross-person identity conditions. The protected-person qualification and declaration-order corrections passed exact-head CI, including executable model inventory, in [workflow 51678849950](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51678849950).
+
+Implementation detail and remaining limits: [section 2A–2B occupational and identity safeguards](source/section-2a-2b-occupational-and-identity-safeguards-2026-12-25.md). This is a bounded reporting increment, not a claim that the Act is fully formalised or that A1, A3 or independent legal review is complete.
