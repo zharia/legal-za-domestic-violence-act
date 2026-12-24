@@ -68,6 +68,6 @@ The missing definition-parent unit is added as `DVA:s1-def:L103:capture`. The B1
 ## 6. Primary sources
 
 - Domestic Violence Amendment Act 14 of 2021, s 2, GG 45824, printed folio 4: https://www.justice.gov.za/legislation/acts/2021-014.pdf
-- Proclamation R.117 of 2023, GG 48419, 14 April 2023: https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571proc117-DVAA-Commencement.pdf
+- Proclamation R.117 of 2023, GG 48419, 14 April 2023: https://www.gov.za/sites/default/files/gcis_document/202304/48419rg11571proc117.pdf
 - Exact-text collation: `source/section-1-new-definitions-capture-through-controlling-behaviour-exact-collation.md`
 - Corrected hierarchy extraction: `source/b1-nested-source-unit-register-2026-12-23.md`
