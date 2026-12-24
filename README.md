@@ -1068,3 +1068,6 @@ The s 1 “court” definition is now linked to the three mandatory final-order 
 
 
 **Respondent definition link verified:** exact-head full CI [51685214684](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51685214684) passed, including the executable model inventory. The link now binds the same respondent and complainant to an actually issued interim or final protection order. Wider A5 review remains open.
+
+
+**Section 12 versioned court-definition consumer:** the original and amended territorial-jurisdiction rules are now linked to a qualified DVA Magistrates' Court for the same district. The pre-2023 exclusion of study and post-commencement study gateway remain distinct. Source: [section 12 versioned court-definition link](source/section-1-court-definition-section-12-versioned-jurisdiction-link-2026-12-25.md). Code head `8ab59e23a948434ebb5e68cfc4175fe6624cf9c4`; exact-head CI pending.
