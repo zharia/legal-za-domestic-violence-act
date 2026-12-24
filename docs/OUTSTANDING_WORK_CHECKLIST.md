@@ -2177,3 +2177,6 @@ The preceding s 2A(2)(c)/s 2B recipient-stage increment passed all stages, inclu
 - [ ] Exact-head CI for `1c9f61f235b2405c5514d305edefffa885b99163`.
 
 The previous s 1 definition-to-report increment passed full workflow 51678117508, including executable model inventory. The current increment is not accepted until its own build and inventory pass.
+
+
+**CI correction record:** workflow [51678589072](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51678589072) passed the Lean build but failed executable inventory because the new s 2B protected-complainant predicate preceded the s 2B report-definition predicate it consumes. Relocated that block after the s 2B report-definition declaration in commit `cb4c79ef1918a09642326dcbf2b3a19309a16f52`. Exact-head CI for the corrected source is pending; do not treat the earlier build as acceptance.
