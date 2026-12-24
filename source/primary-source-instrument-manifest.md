@@ -1,6 +1,6 @@
 # Primary-source instrument manifest — Domestic Violence Act 116 of 1998
 
-**Review date:** 20 December 2026  
+**Review date:** 24 December 2026  
 **Checklist anchors:** A1 (source authority), A2 (commencement chronology)  
 **Purpose:** inventory the enactment and every identified instrument that changes the principal Act, together with the commencement instruments needed to establish effective dates. This is a source-control manifest, not a claim that every page has been visually collated or every Gazette in the Republic has been exhaustively searched.
 
@@ -75,3 +75,10 @@ Known transcription defects, PDF/OCR artefacts, secondary-publication variances,
 ## Official currency refresh — 23 December 2026
 
 The South African Government's official DVA Act record was refreshed on 23 December 2026 and still lists the same five principal-Act amending Acts: 55/2003, 31/2008, 1/2011, 14/2021 and 15/2023. No sixth principal-Act amending Act was listed. GN R.7372, GG 54519 (17 April 2026), remains a regulation amendment under DVA s 19(1), not an amendment to Act 116/1998. The Department of Justice consolidated PDF still identifies its update boundary as GG 48419 (14 April 2023) and does not include the 2024 s 17(1)(d) overlay; the separate Act 15/2023 collation remains controlling for that paragraph. The 3 December 2025 Justice Ministerial reply identifies s 6A as the one section not yet operationalised; no later s 6A commencement proclamation was located in this targeted refresh. The 29 September 2026 general implementation speech does not provide a s 6A commencement date. Full record: `primary-act-currency-review-2026-12-23.md`. This is a bounded official-index check, not universal absence proof.
+
+
+## Official currency refresh — 24 December 2026
+
+The South African Government DVA Act landing page was rechecked on 24 December 2026 and continues to list the same five identified principal-Act amending Acts (55/2003, 31/2008, 1/2011, 14/2021 and 15/2023). The Justice consolidated Act remains expressly updated to GG 48419 dated 14 April 2023; Act 15/2023's later s 17(1)(d) substitution therefore remains separately controlled by its promulgated source audit. The Justice Gazette notices index's displayed 2026 archive is labelled current as at 7 December 2026 and displays entries through 4 December 2026. No DVA s 6A commencement proclamation appears in those displayed entries. No sixth principal-Act amendment was identified in these bounded official surfaces.
+
+This is a source-index refresh, not universal absence certification. GN R.7372, GG 54519 (17 April 2026), remains a delegated regulation amendment under s 19(1), not a principal-Act amending Act. Sources: https://www.gov.za/documents/domestic-violence-act ; https://www.justice.gov.za/legislation/acts/1998-116.pdf ; https://www.justice.gov.za/legislation/notices/notice_list.html .
