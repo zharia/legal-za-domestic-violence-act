@@ -1,0 +1,73 @@
+# B1 primary-source reconciliation — section 1(1) “capture” definition
+
+**Review date:** 24 December 2026  
+**Checklist anchors:** A1 source authority; B1 definition parent/child hierarchy and legal-effect disposition  
+**DVA anchor:** s 1(1), defined term “capture”, internal paragraphs (a) and (b)  
+**Amending authority:** Domestic Violence Amendment Act 14 of 2021, s 2, GG 45824, 28 January 2022, printed folio 4  
+**Commencement:** 14 April 2023 under Proclamation R.117 of 2023, GG 48419; s 6A was expressly excepted  
+**Exact-text collation:** `source/section-1-new-definitions-capture-through-controlling-behaviour-exact-collation.md`  
+**Status:** B1 hierarchy and legal-effect disposition reconciled for the first current s 1 definition and its two internal list limbs. No Lean code changed. The full s 1 definition audit and A5 consumer reconciliation remain open.
+
+## 1. Source and version
+
+Act 14 of 2021 s 2 substitutes s 1 of the principal Act, including the “capture” definition. The exact enacted wording appears in GG 45824, printed folio 4. The existing dedicated exact-text collation compares the complete wording and paragraph structure with the current transcription and records no discrepancy. It relies on the existing page-image coverage register; this note claims no fresh page-image inspection.
+
+The substituted s 1 definition commenced on 14 April 2023 under Proclamation R.117/2023. The commencement proclamation expressly excepted s 6A. The definition is therefore part of the operative s 1 text from that date, but this does not prove that the s 6A repository or its contemplated directives have commenced or are operational. U-010/A3 remains the controlling commencement evidence boundary.
+
+## 2. Hierarchy and legal effect
+
+The source hierarchy is:
+
+`s 1(1) lead-in` → `definition “capture”` → `(a) manner` and `(b) format` → shared repository/directive qualifier.
+
+| Canonical source unit | Parent | Enacted unit | B1 classification |
+|---|---|---|---|
+| `DVA:s-1:L101:1` | s 1 | “In this Act, unless the context indicates otherwise—” | General interpretive qualifier governing the definitions; context may displace a defined meaning where the Act's context indicates otherwise. |
+| `DVA:s1-def:L103:capture` | s 1(1) | “capture” means to store documents in the— | Definition parent; the term denotes a document-storage act in the defined repository under the stated manner/format conditions. It is not itself a duty to capture. |
+| `DVA:s-1:L105:a` | definition “capture” | “manner; and” | First coordinate component of the definition; conjunctive with paragraph (b). |
+| `DVA:s-1:L107:b` | definition “capture” | “format,” | Second coordinate component of the definition; conjunctive with paragraph (a). |
+| unlabelled continuation | definition “capture” | “in the integrated electronic repository, as may be provided for in the directives contemplated in section 6A(3)(i);” | Shared qualifier applying to the manner and format of the storage act. It is not a third sibling list limb. |
+
+The enacted “and” between (a) and (b) makes manner and format cumulative, not alternatives. The concluding phrase applies to both. The definition itself does not impose a universal obligation on every person to capture documents; the operative sections determine who must capture which records, when and in what circumstances.
+
+## 3. Lean correspondence and semantic boundary
+
+Existing candidate model:
+- `CaptureQualification` in `DomesticViolence/Definitions.lean`;
+- `IsDvaCapture`, requiring an established s 6A integrated repository, a prescribed manner, a prescribed format and storage in that repository.
+
+The conjunction in `IsDvaCapture` corresponds to the definition's cumulative manner/format structure. The qualification record also carries a `DocumentId`.
+
+**A5/B2 residual:** repository-wide code search finds no operative consumer of `CaptureQualification` or `IsDvaCapture` outside their definition and verification examples. The actual capture duties in ss 4, 4A, 5 and 6 are represented by their own record/event fields; they are not yet linked to the s 1 qualification. The presence of `DocumentId` in the qualification record also does not by itself establish identity continuity between each statutory capture duty and the document asserted to have been stored. This is an A5 consumer/identity task, not a reason to add an extra element to the statutory definition.
+
+The s 6A commencement exception remains separate. Do not infer from the s 1 definition's commencement that the repository or directives contemplated by s 6A(3)(i) are in force.
+
+## 4. Locator-ledger reconciliation
+
+The corrected nested register already contains the current canonical candidates at source lines 101, 103, 105 and 107. The earlier B1 locator ledger retains its original snapshot IDs and line references; those IDs are not silently rewritten. This note maps the old snapshot rows to the canonical current-source IDs:
+
+- snapshot `DVA:1-definitions:L102:(1)` → canonical `DVA:s-1:L101:1`;
+- snapshot `DVA:1-definitions:L106:(a)` → canonical `DVA:s-1:L105:a`;
+- snapshot `DVA:1-definitions:L108:(b)` → canonical `DVA:s-1:L107:b`.
+
+The missing definition-parent unit is added as `DVA:s1-def:L103:capture`. The B1 locator ledger increases by one row, from 662 to **663**. The section 1 component row count increases from 128 to 129. The ledger now has 39 manually registered units: 38 front-matter/unnumbered units plus this definition parent.
+
+## 5. Acceptance and remaining work
+
+- [x] Verify the enacted definition and internal list against Act 14/2021 s 2, GG 45824, printed folio 4, using the existing exact-text/page-image record.
+- [x] Classify the s 1(1) contextual lead-in, capture parent, manner child and format child.
+- [x] Preserve the cumulative “manner; and format” relationship and the shared s 6A(3)(i) qualifier.
+- [x] Distinguish the definition from operative duties in ss 4, 4A, 5 and 6.
+- [x] Record the s 6A commencement/operability boundary and the missing A5 consumer/identity links.
+- [ ] Connect each operative capture duty to a qualified capture event and the same document identity (A5/B2).
+- [ ] Complete the remaining 51 current s 1 definition parent/child dispositions and their version/use boundaries.
+- [ ] Resolve s 6A commencement evidence and independent legal review.
+
+**This closes one bounded s 1 B1 source-unit tranche only. It does not close the capture A5 consumer links, A1, B1, B2 or the whole Act.**
+
+## 6. Primary sources
+
+- Domestic Violence Amendment Act 14 of 2021, s 2, GG 45824, printed folio 4: https://www.justice.gov.za/legislation/acts/2021-014.pdf
+- Proclamation R.117 of 2023, GG 48419, 14 April 2023: https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571proc117-DVAA-Commencement.pdf
+- Exact-text collation: `source/section-1-new-definitions-capture-through-controlling-behaviour-exact-collation.md`
+- Corrected hierarchy extraction: `source/b1-nested-source-unit-register-2026-12-23.md`
