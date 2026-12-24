@@ -47,3 +47,27 @@ The route object is also bound to the complainant and respondent identities in t
 ## Updated B1/B2 disposition — 24 December 2026
 
 The primary Gazette collation and canonical parent/child hierarchy are now recorded in `source/b1-primary-source-reconciliation-section-1-close-relationship-2026-12-24.md`. The five paragraph labels (a)–(e) are children of the one definition parent. The earlier implementation's `Valid` predicate required every `*CriterionConsidered` field to be true. That was stronger than the enacted text expressly states and has been replaced by a provisional non-empty selection from the listed criteria plus the court's evaluative conclusion. No positive evidence for every factor is required. The exact legal scope of “with regard to the following criteria” and the terminal “or” remains reserved under U-083; independent South African legal review is required. The shared/former-shared-residence condition remains confined to s 1(1)(f), not imported into the related-person close-relationship alternative.
+
+## Consumer-boundary refinement — 24 December 2026
+
+The domestic-relationship evidence record now carries an optional
+`CloseRelationshipJudicialAssessment`. For the s 1(1)(f) route, the
+`DomesticRelationshipEstablished` predicate requires the court-consideration
+flag, a present assessment satisfying `CloseRelationshipJudicialAssessment.Valid`,
+and shared/formerly-shared residence. The section 4 complainant and respondent
+relationship links consume `DomesticRelationshipResidenceDefinitionLinked`,
+which also requires a qualifying residence and a same-party
+`ResidenceRelation` for that route. A bare Boolean assertion can no longer
+satisfy the close-relationship limb; a new regression rejects that shortcut
+even where the residence evidence is otherwise complete.
+
+The related-person close-relationship alternative continues to consume the
+same typed judicial assessment but does **not** inherit the s 1(1)(f)
+shared-residence condition. Its family and household alternatives remain
+independent. The definition's five criteria remain a provisional non-empty
+consideration model; U-083 remains open for legal review of the exact scope
+of “with regard to the following criteria” and the terminal “or”.
+
+This is a consumer-strengthening refinement, not a new source collation and
+not a claim that a real court's assessment or underlying evidence has been
+authenticated. Exact-head CI for the revised typed link remains pending.
