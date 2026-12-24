@@ -5879,3 +5879,12 @@ The exact-head run [51630188035](https://github.com/zharia/legal-za-domestic-vio
 
 
 **CI correction note — 25 December 2026:** the combined exact-head run [51683420447](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51683420447) passed whitespace validation, proof-hole scan, Lake resolution and the full Lean build, then failed in the executable inventory at the positive s 7 peace-officer/court-definition regression because the simplifier was not unfolding `IsDvaPeaceOfficer`. The regression's simp set has been corrected; no statutory predicate was weakened. Corrected code head: `34f56b5e8d0d7bbba2d4fb00cd95d928feb05f2e`. A new exact-head full CI run is required; no acceptance claim is made.
+
+
+## 25 December 2026 — A5 section 1 “court” definition consumed by section 9
+
+**Scope:** DVA s 1(1) “court”; s 9(1), s 9(3) custody and return decisions.
+
+**Work completed:** Added `Section9CourtDefinitionLink` and wrappers for the s 9(1) seizure order, other-weapon court-determined custody period and court-ordered return. The proceeding court, decision court and qualification record must identify the same `IsDvaCourt). Existing evidence grounds, weapon class, identity, retention and return conditions remain distinct. Regressions cover positive qualification, non-Magistrates' Court, mismatched return court and no-seizure boundary.
+
+**Source:** `source/section-1-court-definition-section-9-seizure-return-link-2026-12-25.md`. **Code head:** `fdb3d62d27d9795148f1541ac836620563b8da0c`. Exact-head CI pending; do not mark accepted until the executable inventory passes. Forfeiture and other s 9 court uses remain open.
