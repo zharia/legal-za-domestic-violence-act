@@ -4,7 +4,7 @@
 **Base Act source:** https://justice.gov.za/legislation/acts/1998-116.pdf  
 **Amending Act:** https://justice.gov.za/legislation/acts/2021-014.pdf
 
-The Schedule contains four consequential amendment targets, all now separately represented in `DomesticViolence/Schedule.lean`:
+The Schedule contains five provision-level amendment units across four amended enactments. All five have distinct inventory entries in `DomesticViolence/Schedule.lean`; their semantic coverage remains uneven.
 
 1. **Criminal Procedure Act 51 of 1977, section 40(1)(q):** warrantless arrest ground where a person is reasonably suspected of committing a domestic-violence act as contemplated in section 1 of the DVA and the act constitutes an offence under any law. This is kept distinct from DVA section 3(1)/(2) arrest.
 2. **Firearms Control Act 60 of 2000, Schedule 2 item 7(e):** includes any crime or offence in terms of the DVA or Protection from Harassment Act 17 of 2011 in the Schedule 2 list of offences giving rise to an unfitness enquiry by court. Item 7(e) is an offence-category limb, not a protection-order ground; unlike item 7(a)–(d), its wording does not carry the same express sentence-without-option-of-fine qualifier.
@@ -12,7 +12,7 @@ The Schedule contains four consequential amendment targets, all now separately r
 4. **Protection from Harassment Act, section 10(5)(a):** preserves the restriction on refusing PHA relief solely because other remedies are available where the complainant is not in possession of, or not in the process of applying for, a DVA harassment protection order.
 5. **Superior Courts Act 10 of 2013, section 47(1):** DVA applications are excepted from the general summons/notice-of-motion restriction against a judge; subpoena service retains its separate consent requirement.
 
-The statutory Schedule has four target enactments, with the Protection from Harassment Act amended in two provisions. The Lean inventory preserves four Schedule amendment categories, and the new predicates model the operative changes.
+The statutory Schedule has four parent enactment rows and five provision-level amendment units, with the Protection from Harassment Act amended in two provisions. The Lean inventory preserves four enactment groupings and five distinct amendment targets.
 
 ## Limitations
 
@@ -33,3 +33,11 @@ Correction note: `source/schedule-fca-item-7e-offence-class-correction-2026-12-2
 The FCA interface now models the s 103(2)(a) gateway in addition to the DVA Schedule's offence-class amendment: the person must have been convicted of the offence, the offence must not already be contemplated in s 103(1), and the convicted person must be the subject of the enquiry. The s 103(1) overlap is an explicit external-law input rather than an attempted formalisation of all FCA offences. This avoids treating every DVA/PHA offence as automatically entering the s 103(2) route.
 
 Exact-head full CI [51481440044](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51481440044) passed against code head `3351c81af65c111e1545f89c9e79a61449f2678c`. Source note: `source/schedule-fca-item-7e-offence-class-correction-2026-12-24.md`.
+
+## Superior Courts Act s 47(1) — role-specific subpoena consent (24 December 2026)
+
+The DVA Schedule interface now models the separate s 47(1) clauses. A DVA application is excepted from the summons/notice-of-motion prohibition against a judge; this is not treated as a general grant of procedural authority. A civil subpoena remains subject to role-specific consent: head of that court for an ordinary judge, Chief Justice for a head of court, and President of the Supreme Court of Appeal for the Chief Justice. The DVA application exception does not waive this subpoena requirement.
+
+The Lean predicate is `ScheduleSuperiorCourtsActSection47Compliant`, deliberately named as a subsection-compliance constraint rather than a proceeding-permission grant. Positive and negative tests cover each consent route, a non-DVA summons/notice-of-motion process, wrong/missing consent and the no-waiver boundary. Source unit `DVA:schedule:SCA:s47(1):L2209`; source note `source/schedule-sca-s47-1-role-specific-consent-2026-12-24.md`; exact-head full CI [51553349213](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51553349213) passed against semantic code head `0c23db3777bcb43a0ddbd16c33298b08109b7959`.
+
+The Schedule is still partial. PHA s 10(5)(a) remains the next semantic tranche; all five units require complete A1/B1/B2 source-version and legal-effect reconciliation, and independent legal review remains outstanding.

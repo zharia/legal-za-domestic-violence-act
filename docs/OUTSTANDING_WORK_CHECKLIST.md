@@ -1,6 +1,6 @@
 # Outstanding work checklist — Domestic Violence Act formalisation
 
-**Review date:** 20 December 2026  
+**Review date:** 24 December 2026  
 **Branch:** `main`  
 **Status:** OPEN — this checklist is the controlling execution register. No item may be marked complete merely because a catalogue entry exists, a source is mentioned, or Lean compiles.
 
@@ -1685,3 +1685,9 @@ Exact-head full CI [51481440044](https://github.com/zharia/legal-za-domestic-vio
 The person who may apply for DVA harassment relief is now explicitly the same person applying under the PHA. This prevents cross-person borrowing of eligibility without compelling a second application. Regressions cover positive same-person entitlement and rejection of a substituted PHA applicant.
 
 Exact-head full CI [51482184601](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51482184601) passed, code head `d37bf99c4039dd16233c339c1b8a297c71199bc6`. Source note: `source/schedule-pha-s1-2-same-person-link-2026-12-24.md`. Remaining Schedule limbs: PHA s 10(5)(a) and Superior Courts Act s 47(1).
+
+## Latest verified Schedule increment — Superior Courts Act s 47(1) (24 December 2026)
+
+The DVA Schedule's s 47(1) interface now distinguishes the DVA application exception from the independent subpoena-consent restriction. Subpoena consent is typed by the judge's capacity: head of court for an ordinary judge, Chief Justice for a head of court, and President of the Supreme Court of Appeal for the Chief Justice. The model does not treat s 47 compliance as a general grant of authority. Positive and negative regressions cover all three authority mappings, non-DVA summons/notice-of-motion process, incorrect/absent consent and the fact that a DVA application does not waive subpoena consent.
+
+Exact-head full CI [51553349213](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51553349213) passed against semantic code head `0c23db3777bcb43a0ddbd16c33298b08109b7959`. Source unit `DVA:schedule:SCA:s47(1):L2209`; source note `source/schedule-sca-s47-1-role-specific-consent-2026-12-24.md`. PHA s 10(5)(a) remains the next Schedule semantic tranche. Section 20/Schedule remains partial.

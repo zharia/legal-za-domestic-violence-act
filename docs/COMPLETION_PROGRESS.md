@@ -1,6 +1,6 @@
 # Completion progress ledger
 
-**Last updated:** 23 December 2026  
+**Last updated:** 24 December 2026  
 **Current branch:** main  
 **Purpose:** Out-of-band record of verified implementation progress and outstanding work under [COMPLETION_SPECIFICATION.md](COMPLETION_SPECIFICATION.md).
 
@@ -5248,3 +5248,11 @@ The PHA s 1(2) model now binds the person who may apply for harassment relief un
 Positive projection and negative substituted-person regression added. Exact-head full CI [51482184601](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51482184601) passed against code head `d37bf99c4039dd16233c339c1b8a297c71199bc6`. Source unit `DVA:schedule:PHA:s1(2):L2179`; source note `source/schedule-pha-s1-2-same-person-link-2026-12-24.md`.
 
 AR-091 remains partial pending PHA s 10(5)(a), Superior Courts Act s 47(1), full source/effective-date disposition and independent South African legal review.
+
+## Latest Schedule increment — Superior Courts Act s 47(1) role-specific subpoena consent (24 December 2026)
+
+The DVA Schedule's SCA s 47(1) interface is now more precisely formalised. The summons/notice-of-motion exception for a DVA application is kept distinct from the civil-subpoena rule. The subpoena rule now requires the consent authority appropriate to the judge's capacity: head of that court for an ordinary judge, Chief Justice for a head of court, and President of the Supreme Court of Appeal for the Chief Justice. The DVA application exception does not waive subpoena consent. The predicate is named `ScheduleSuperiorCourtsActSection47Compliant` because it expresses compliance with this subsection's restrictions, not an independent grant of procedural authority.
+
+Positive regressions cover all three role/authority combinations. Negative regressions reject a non-DVA summons/notice-of-motion process against a judge, an incorrect or absent subpoena consent authority, and a subpoena without consent even in a DVA application. Source unit: `DVA:schedule:SCA:s47(1):L2209`; Act 14/2021 s 27 and Schedule, GG 45824, printed folio 66; effective 14 April 2023 under Proclamation R.117/2023. Source note: `source/schedule-sca-s47-1-role-specific-consent-2026-12-24.md`.
+
+Exact-head full CI [51553349213](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51553349213) passed against semantic code head `0c23db3777bcb43a0ddbd16c33298b08109b7959`. A follow-on source-unit comment commit `c6e2179598811850f430d41b3c89aa9e0f048c7b` is awaiting its own exact-head workflow. PHA s 10(5)(a) remains the outstanding Schedule semantic tranche; full Schedule source/version reconciliation and independent legal review remain open.

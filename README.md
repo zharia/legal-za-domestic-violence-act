@@ -628,6 +628,10 @@ The medical-practitioner, social-worker, educator and care-giver branches of `Is
 
 - [PHA s 1(2) same-person concurrent-remedy formalisation](source/schedule-pha-s1-2-same-person-link-2026-12-24.md) — binds DVA eligibility to the same PHA applicant without compelling a second application. Exact-head full CI [51482184601](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51482184601) passed.
 
+## Latest Schedule increment — Superior Courts Act s 47(1), 24 December 2026
+
+- [SCA s 47(1) role-specific subpoena consent formalisation](source/schedule-sca-s47-1-role-specific-consent-2026-12-24.md) — distinguishes the DVA summons/notice-of-motion exception from the separate subpoena-consent requirement and models the three statutory consent authorities. Positive/negative regressions passed exact-head full CI [51553349213](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51553349213) against semantic code head `0c23db3777bcb43a0ddbd16c33298b08109b7959`. PHA s 10(5)(a) remains the next Schedule semantic tranche.
+
 ## Active execution handoff
 
 The authoritative continuation instructions, exact current commit/CI state, completed increments, unresolved source issues, operating constraints and immediate next tasks are maintained in [`docs/ACTIVE_EXECUTION_HANDOFF.md`](docs/ACTIVE_EXECUTION_HANDOFF.md). **Read that file first before continuing work.** The Act is not complete.

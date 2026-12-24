@@ -12,7 +12,7 @@ The current comparison consolidation is the SAFLII text updated to 3 April 2024,
 | Firearms Control Act 60 of 2000, Schedule 2 item 7(e) | `ScheduleFirearmsOffenceBasis`, `ScheduleFirearmsUnfitnessEnquiryFacts`, `ScheduleFirearmsUnfitnessEnquiryGround` |
 | Protection from Harassment Act 17 of 2011, s 1(2) | `SchedulePHASection1Facts`, `SchedulePHAConcurrentApplicationPermitted` |
 | Protection from Harassment Act 17 of 2011, s 10(5)(a) | `SchedulePHASection10Facts`, `SchedulePHARefusalProhibited` |
-| Superior Courts Act 10 of 2013, s 47(1) | `ScheduleSuperiorCourtsActSection47Facts`, `ScheduleSuperiorCourtsActProceedingPermitted` |
+| Superior Courts Act 10 of 2013, s 47(1) | `ScheduleSuperiorCourtsActSection47Facts`, `ScheduleSuperiorCourtsActSection47Compliant` |
 
 ## Change made
 
@@ -65,3 +65,11 @@ Primary confirmation: Act 14/2021 s 27 and Schedule, GG 45824, printed folio 66;
 The PHA s 1(2) model now binds the person who may apply for harassment relief under the DVA to the same person applying under the PHA. This prevents a substituted applicant while retaining the statutory permissive effect: no second application is compelled or deemed to have been made. The positive projection and negative substituted-person regression are in `DomesticViolence/Verification.lean`.
 
 Source unit `DVA:schedule:PHA:s1(2):L2179`; source note `source/schedule-pha-s1-2-same-person-link-2026-12-24.md`. Exact-head full CI [run 51482184601](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51482184601) passed against code head `d37bf99c4039dd16233c339c1b8a297c71199bc6`. PHA s 10(5)(a) and Superior Courts Act s 47(1) remain for further review.
+
+## Superior Courts Act s 47(1) — role-specific subpoena consent (24 December 2026)
+
+The prior generic consent Boolean has been replaced by typed judge-capacity and consent-authority alternatives. The statutory mapping is: ordinary judge → head of that court; head of court → Chief Justice; Chief Justice → President of the Supreme Court of Appeal. The DVA application exception applies to the summons/notice-of-motion prohibition only; the subpoena-consent clause remains independent. The compliance predicate is not a general authorisation of proceedings.
+
+Source unit `DVA:schedule:SCA:s47(1):L2209`; detailed source note `source/schedule-sca-s47-1-role-specific-consent-2026-12-24.md`. Positive regressions cover all three role/authority mappings. Negative regressions reject non-DVA summons/notice-of-motion process, wrong/absent subpoena consent, and an attempted DVA-exception waiver of subpoena consent. Exact-head full CI [51553349213](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51553349213) passed against semantic code head `0c23db3777bcb43a0ddbd16c33298b08109b7959`.
+
+The PHA s 10(5)(a) limb and the full source-unit/effective-date audit remain open. The Schedule and section 20 are not complete.

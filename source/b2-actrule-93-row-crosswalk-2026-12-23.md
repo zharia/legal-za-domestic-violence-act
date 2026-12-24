@@ -271,3 +271,8 @@ AR-001–AR-093 now all have candidate declaration/proof mappings. AR-004 and AR
 ### B1/B2 candidate source-unit ID join — 23 December 2026
 
 Generated `source/b1-b2-candidate-source-unit-id-join-2026-12-23.md`. All 93 ActRule anchors now have at least one candidate B1 source-unit ID; 458 distinct IDs are linked, with 19 IDs shared by multiple AR entries. The mapping is deliberately marked as a candidate join: source IDs remain snapshot locators, nested hierarchy and Gazette authority still require validation, and no semantic closure is inferred. Section 1 definition parents and unnumbered Preamble/Schedule units remain separate A5/B1 work.
+
+
+## AR-091 / Schedule SCA s 47(1) semantic refinement — 24 December 2026
+
+The SCA interface now distinguishes the DVA summons/notice-of-motion exception from the independent civil-subpoena consent rule, with three typed consent authorities keyed to the judge's statutory capacity. The candidate Lean anchor is `ScheduleSuperiorCourtsActSection47Compliant`; source unit `DVA:schedule:SCA:s47(1):L2209`. Exact-head full CI [51553349213](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51553349213) passed against semantic code head `0c23db3777bcb43a0ddbd16c33298b08109b7959`. AR-091 remains partial: PHA s 10(5)(a), full five-unit source/version reconciliation, B1 canonicalisation, complete semantic coverage and independent legal review remain open.
