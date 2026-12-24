@@ -18139,6 +18139,116 @@ example : ¬ Section2BReportDefinitionLinkedCompliant
 
 
 
+
+/-! ## Sections 1, 2A and 2B: evidence-backed protected complainant class -/
+
+def section1ChildProtectedQualification : VulnerableComplainantQualification :=
+  { protectedClass := .child, personIdentity := 6103, ageInYears := some 17 }
+
+def section1DisabilityProtectedQualification : VulnerableComplainantQualification :=
+  { protectedClass := .personWithDisability, personIdentity := 6103,
+    disabilityEvidence := some {
+      moderatelyToSeverelyLimited := True,
+      impairmentDomain := .communication } }
+
+def section1OlderPersonProtectedQualification : VulnerableComplainantQualification :=
+  { protectedClass := .olderPerson, personIdentity := 6103,
+    olderPersonEvidence := some { qualifiesUnderOlderPersonsAct := True } }
+
+example : section1ChildProtectedQualification.Qualifies := by
+  simp [VulnerableComplainantQualification.Qualifies,
+    section1ChildProtectedQualification, IsChild]
+
+example : section1DisabilityProtectedQualification.Qualifies := by
+  simp [VulnerableComplainantQualification.Qualifies,
+    section1DisabilityProtectedQualification]
+
+example : section1OlderPersonProtectedQualification.Qualifies := by
+  simp [VulnerableComplainantQualification.Qualifies,
+    section1OlderPersonProtectedQualification]
+
+/-- Eighteen is not a child under the Act's under-eighteen definition. -/
+example : ¬
+    ({ protectedClass := .child, personIdentity := 6103,
+       ageInYears := some 18 } : VulnerableComplainantQualification).Qualifies := by
+  simp [VulnerableComplainantQualification.Qualifies, IsChild]
+
+example : ¬
+    ({ protectedClass := .personWithDisability, personIdentity := 6103,
+       disabilityEvidence := some {
+         moderatelyToSeverelyLimited := False,
+         impairmentDomain := .physical } } :
+       VulnerableComplainantQualification).Qualifies := by
+  simp [VulnerableComplainantQualification.Qualifies]
+
+example : ¬
+    ({ protectedClass := .olderPerson, personIdentity := 6103,
+       olderPersonEvidence := some {
+         qualifiesUnderOlderPersonsAct := False } } :
+       VulnerableComplainantQualification).Qualifies := by
+  simp [VulnerableComplainantQualification.Qualifies]
+
+def section2aProtectedComplainantExample : Section2AProtectedComplainantLink :=
+  { reportLink := section2aReportDefinitionExample
+    qualification := section1ChildProtectedQualification }
+
+example : Section2AProtectedComplainantLinkedCompliant
+    section2aProtectedComplainantExample := by
+  simp [Section2AProtectedComplainantLinkedCompliant,
+    Section2AReportDefinitionLinkedCompliant, Section2ACompliant,
+    VulnerableComplainantQualification.Qualifies,
+    section2aProtectedComplainantExample, section2aReportDefinitionExample,
+    section1ChildProtectedQualification, section1PhysicalAbuseDefinitionExample,
+    DomesticViolenceDefinitionQualifies, DomesticViolenceFormEvidence.form,
+    DomesticViolenceFormEvidence.qualifies, PhysicalAbuseQualifies,
+    ReasonableGroundsAssessment.FunctionaryDetermined, IsChild]
+
+example : ¬ Section2AProtectedComplainantLinkedCompliant
+    { section2aProtectedComplainantExample with
+      qualification := { section1ChildProtectedQualification with
+        personIdentity := 9991 } } := by
+  simp [Section2AProtectedComplainantLinkedCompliant,
+    Section2AReportDefinitionLinkedCompliant, Section2ACompliant,
+    VulnerableComplainantQualification.Qualifies,
+    section2aProtectedComplainantExample, section2aReportDefinitionExample,
+    section1ChildProtectedQualification, section1PhysicalAbuseDefinitionExample,
+    DomesticViolenceDefinitionQualifies, DomesticViolenceFormEvidence.form,
+    DomesticViolenceFormEvidence.qualifies, PhysicalAbuseQualifies,
+    ReasonableGroundsAssessment.FunctionaryDetermined, IsChild]
+
+def section2bProtectedComplainantExample : Section2BProtectedComplainantLink :=
+  { reportLink := section2bReportDefinitionExample
+    qualification := section1ChildProtectedQualification }
+
+example : Section2BProtectedComplainantLinkedCompliant
+    section2bProtectedComplainantExample := by
+  simp [Section2BProtectedComplainantLinkedCompliant,
+    Section2BReportDefinitionLinkedCompliant, Section2BCompliant,
+    Section2BReportingEpistemicTrigger,
+    VulnerableComplainantQualification.Qualifies,
+    section2bProtectedComplainantExample, section2bReportDefinitionExample,
+    section1ChildProtectedQualification, section1PhysicalAbuseDefinitionExample,
+    DomesticViolenceDefinitionQualifies, DomesticViolenceFormEvidence.form,
+    DomesticViolenceFormEvidence.qualifies, PhysicalAbuseQualifies,
+    ReasonableGroundsAssessment.AdultReporterDetermined, IsChild]
+
+example : ¬ Section2BProtectedComplainantLinkedCompliant
+    { section2bProtectedComplainantExample with
+      reportLink := { section2bReportDefinitionExample with
+        reportFacts := { section2bReportDefinitionExample.reportFacts with
+          protectedClass := .olderPerson } } } := by
+  simp [Section2BProtectedComplainantLinkedCompliant,
+    Section2BReportDefinitionLinkedCompliant, Section2BCompliant,
+    Section2BReportingEpistemicTrigger,
+    VulnerableComplainantQualification.Qualifies,
+    section2bProtectedComplainantExample, section2bReportDefinitionExample,
+    section1ChildProtectedQualification, section1PhysicalAbuseDefinitionExample,
+    DomesticViolenceDefinitionQualifies, DomesticViolenceFormEvidence.form,
+    DomesticViolenceFormEvidence.qualifies, PhysicalAbuseQualifies,
+    ReasonableGroundsAssessment.AdultReporterDetermined, IsChild]
+
+
+
 /-! ## Section 2A(2)(c): further-services report continuity -/
 
 def section2aFurtherServicesIdentityExample : Section2AFurtherServicesReportLink :=
