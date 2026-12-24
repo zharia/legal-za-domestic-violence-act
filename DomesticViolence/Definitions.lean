@@ -767,7 +767,7 @@ inductive HarassmentMechanism
   | followingWatchingStalkingPursuingAccosting
   | loiteringNearRelevantPlace
   | repeatedElectronicServiceContact
-  | repeatedDeliveryOrPlacement
+  | repeatedSendingOrDeliveryOfCommunication
   | unauthorisedCommunicationAccess
   | nonConsensualMonitoringOrTracking
   | unauthorisedEntryIntoExclusiveArea
@@ -796,7 +796,8 @@ inductive HarassmentCommunicationContent
   | electronic (qualification : ElectronicCommunicationQualification)
 
 inductive HarassmentCommunicationEvent
-  | repeatedDeliveryOrPlacement
+  | repeatedSendingOrDeliveryOfCommunication
+  | communicationLeftForDiscovery
   | unauthorisedAccess
   | electronicDisclosureToComplainant
   | nonElectronicReceiptByComplainant
@@ -814,7 +815,9 @@ def HarassmentCommunicationEvidence.QualifiesFor
     (expected : HarassmentCommunicationEvent) : Prop :=
   e.event = expected ∧
     match expected, e.content with
-    | .repeatedDeliveryOrPlacement, .nonElectronic q =>
+    | .repeatedSendingOrDeliveryOfCommunication, .nonElectronic q =>
+        IsDvaCommunication q
+    | .communicationLeftForDiscovery, .nonElectronic q =>
         IsDvaCommunication q
     | .unauthorisedAccess, .nonElectronic q =>
         IsDvaCommunication q
@@ -842,8 +845,8 @@ structure HarassmentFacts where
   followingOrLoiteringInspiresBeliefOfHarmOrPropertyDamage : Prop
   repeatedElectronicContactOccurred : Prop
   contactByElectronicCommunicationsService : Prop
-  repeatedSendingOrDeliveringOccurred : Prop
-  objectsLeftWhereTheyMayBeFoundByOrBroughtToComplainantAttention : Prop
+  repeatedSendingOrDeliveringPackageOrOtherObjectOccurred : Prop
+  packageOrOtherObjectLeftWhereTheyMayBeFoundByOrBroughtToComplainantAttention : Prop
   unauthorisedAccessToComplainantCommunicationOccurred : Prop
   monitoringOrTrackingOfComplainantOccurred : Prop
   complainantConsentToMonitoringOrTracking : Prop
@@ -909,11 +912,12 @@ def HarassmentQualifiesUnder
       f.target = .complainant ∧ f.relatedPersonEvidence = none ∧
       f.repeatedElectronicContactOccurred ∧
       f.contactByElectronicCommunicationsService
-  | .repeatedDeliveryOrPlacement =>
+  | .repeatedSendingOrDeliveryOfCommunication =>
       f.target = .complainant ∧ f.relatedPersonEvidence = none ∧
-      (f.repeatedSendingOrDeliveringOccurred ∨
-       f.objectsLeftWhereTheyMayBeFoundByOrBroughtToComplainantAttention ∨
-       HarassmentCommunicationEvidenceLinked f .repeatedDeliveryOrPlacement)
+      (f.repeatedSendingOrDeliveringPackageOrOtherObjectOccurred ∨
+       f.packageOrOtherObjectLeftWhereTheyMayBeFoundByOrBroughtToComplainantAttention ∨
+       HarassmentCommunicationEvidenceLinked f .repeatedSendingOrDeliveryOfCommunication ∨
+       HarassmentCommunicationEvidenceLinked f .communicationLeftForDiscovery)
   | .unauthorisedCommunicationAccess =>
       f.target = .complainant ∧ f.relatedPersonEvidence = none ∧
       f.unauthorisedAccessToComplainantCommunicationOccurred ∧
