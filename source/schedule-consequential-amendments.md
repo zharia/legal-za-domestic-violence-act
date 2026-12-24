@@ -22,3 +22,9 @@ The external Acts are represented only at the DVA Schedule interface; their full
 ## Schedule inventory correction — 23 December 2026
 
 The Schedule contains **five amended statutory provisions across four external enactments**. The four enactment-level groupings are Criminal Procedure Act s 40(1)(q); Firearms Control Act Schedule 2 item 7(e); Protection from Harassment Act ss 1(2) and 10(5)(a); and Superior Courts Act s 47(1). The Lean `scheduleAmendments` list has four enactment groupings; `allScheduleAmendmentTargets` has five provision-level targets. The earlier phrase “four consequential amendment targets” was imprecise and is corrected here. The distinctness theorem and Verification examples now assert five unique provision-level targets. This proves inventory consistency only, not the correctness or completeness of the Schedule semantics.
+
+## Firearms Control Act Schedule 2 item 7(e) source-context correction (24 December 2026)
+
+A previous repository model incorrectly treated item 7(e) as a protection-order ground. The enacted Schedule places it beneath item 7's “Any crime or offence—” chapeau. The DVA amendment substitutes item 7(e) to include crimes/offences in terms of the DVA or PHA. It is part of the FCA s 103(2) Schedule 2 unfitness-enquiry list, not the distinct FCA s 102(1)(a) final-protection-order ground. The corrected Lean model requires a DVA/PHA offence and binds the offence accused to the person subject to the enquiry. It does not add a protection-order requirement or import the item 7(a)–(d) sentencing qualifier into item 7(e).
+
+Correction note: `source/schedule-fca-item-7e-offence-class-correction-2026-12-24.md`. Exact-head full CI [51480728687](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51480728687) passed against code head `8d4fdd5418868d7aec5fc2db9be571960d897dcc`.
