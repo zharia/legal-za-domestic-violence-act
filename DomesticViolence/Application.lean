@@ -324,7 +324,7 @@ theorem section4_ordinary_b1_route_requires_immediate_submission
     (hRoute : link.applicationRoute = .ordinaryUnder4b1) :
     link.immediateSubmission.applicationSubmittedToCourt ∧
       link.immediateSubmission.supportingAffidavitsSubmitted := by
-  subst link.applicationRoute
+  cases hRoute
   exact h.2.2.1 h.2.2.1
 
 theorem section4_urgent_b2_route_does_not_activate_b1_submission
