@@ -2323,3 +2323,6 @@ Exact-head full CI [51683788876](https://github.com/zharia/legal-za-domestic-vio
 ### DVA section 1 “court” — section 15(1)–(2) costs powers
 
 The discretionary s 15(1) costs route now requires a qualified DVA court only when exercised. The mandatory s 15(2) route joins the final-order court and costs-order court to the same qualification when a final order issues. Party-target identity and the four statutory cost heads remain unchanged; literal s 5B cross-reference anomalies remain open under U-076. Source: `source/section-1-court-definition-section-15-costs-link-2026-12-25.md`. Exact-head CI pending.
+
+
+Section 12 versioned court-definition composition is accepted at exact code head `8ab59e23a948434ebb5e68cfc4175fe6624cf9c4`; full build and executable inventory passed in [51685868291](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51685868291). This does not close the wider A5 audit.
