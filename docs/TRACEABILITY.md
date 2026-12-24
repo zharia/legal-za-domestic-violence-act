@@ -2272,3 +2272,8 @@ The s 1 “court” qualification is now consumed by the three mandatory final-o
 ### DVA section 1 “court” — section 7 prohibition and additional-condition powers
 
 `Section7CourtDefinitionLink` binds the court issuing s 7(1) prohibition terms and the activated s 7(2) additional-condition, weapon-seizure and peace-officer-accompaniment routes to one qualified DVA court. Discretionary-condition gates activate only when exercised; the existing necessity, possession, identity, actor and purpose requirements remain. Regressions cover positive and negative court qualification and non-exercise. Source: `source/section-1-court-definition-section-7-order-powers-link-2026-12-25.md`. Exact-head CI pending.
+
+
+### DVA section 1 “court” — section 8(1) warrant authorisation
+
+`Section8WarrantCourtDefinitionLink` joins the court issuing the underlying s 5(2)/s 6 protection order, the court making the warrant authorisation/suspension order and the section 1 qualification record. It activates only when the underlying protection order has issued; the prescribed-form and suspension conditions remain. Regressions reject non-Magistrates' and mismatched courts and preserve the no-order boundary. Source: `source/section-1-court-definition-section-8-warrant-link-2026-12-25.md`. Exact-head CI pending.
