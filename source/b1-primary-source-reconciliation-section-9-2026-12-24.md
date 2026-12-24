@@ -141,3 +141,8 @@ Projection theorems expose the same-item, recipient, retention, court-order and 
 A further identity-chain layer has been added in DomesticViolence/ProtectionOrders.lean. Section9WeaponIdentityChain records the weapon identity as specified in the s 9(1) order, seized by SAPS, marked, held in custody, and later subject to disposition. Section9WeaponIdentityChainCompliant requires continuity across each adjacent stage. It does not assert that a later disposition must already have occurred.
 
 Verification regressions establish a valid continuous chain and reject mismatches at the marking and disposition stages. This closes a structural identity gap between the previously separate custody and return/forfeiture abstractions, but it does not yet join actor qualifications, timestamps, evidence records or the s 9(2) paragraph (a) FCA referral pathway into one event graph. Exact-head CI remains pending for the latest code.
+
+
+### Regression proof correction and CI record
+
+The initial regression tactic correction was insufficient: by decide under classical proposition fields could not reduce the resulting Classical.choice, and a subsequent broad simplifier list referenced later declarations before they were in scope. The verification examples have now been rewritten with declaration-local simp sets, using only definitions already introduced at each proof site. This also removes the unnecessary classical-decision dependency from these regressions. The latest code commit is 76965bcb3271251de4c16f8cc2152ef1470c10f6. Exact-head run [51622538370](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51622538370) has passed the formalisation build stage; model inventory remains in progress. No full CI pass is claimed.
