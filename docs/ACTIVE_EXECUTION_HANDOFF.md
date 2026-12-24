@@ -1117,3 +1117,10 @@ Regressions: valid s 2A and s 2B joins; wrong incident; wrong complainant; and f
 
 
 **CI status correction:** run [51677977398](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51677977398) also checked out the pre-relocation source and failed in executable inventory with the same declaration-order error (`Section2BCompliant` referenced before declaration). The source relocation is in commit `495179ae33f1151852664bff8f64c28653869e06`. Corrected-head workflow [51678117508](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51678117508), triggered after that correction, is queued. Acceptance remains withheld pending this run's full success.
+
+
+## Current execution — protected complainant status (25 December 2026)
+
+Two tasks are implemented. First, `VulnerableComplainantQualification` supplies typed evidence for child, person-with-disability and older-person routes. Second, `Section2AProtectedComplainantLink` and `Section2BProtectedComplainantLink` require the report's protected-class label and complainant identity to agree with the qualification and the section 1 classification target. The child threshold is under 18; disability uses the existing moderate-to-severe limitation predicate; older-person qualification remains imported from the Older Persons Act. Regressions cover all three categories, the age-18 boundary, insufficient disability evidence, failed older-person qualification, s 2A identity mismatch, s 2B class mismatch and positive links.
+
+Code head `1c9f61f235b2405c5514d305edefffa885b99163`. Exact-head CI pending. Previous increment passed workflow 51678117508.
