@@ -9491,6 +9491,22 @@ example :
   simp [DomesticRelationshipResidenceDefinitionLinked,
     DomesticRelationshipEstablished, IsDvaResidence]
 
+
+
+/-- Section 4(7)(a): aggregate capture flags are exact projections of the
+application and enumerated affidavit/prescribed-information documents. -/
+example (link : Section4ClerkCaptureDefinitionLink)
+    (h : Section4ClerkCaptureDefinitionLinkedCompliant link) :
+    link.captureFacts.applicationCaptured =
+      link.captureEvidence.application.captureDutySatisfied ∧
+    link.captureFacts.supportingAffidavitsCaptured =
+      (∀ item ∈ link.captureEvidence.supportingAffidavits,
+        item.captureDutySatisfied) ∧
+    link.captureFacts.otherPrescribedInformationCaptured =
+      (∀ item ∈ link.captureEvidence.prescribedInformation,
+        item.captureDutySatisfied) :=
+  section4_capture_link_matches_aggregate_document_flags link h
+
 end DomesticViolenceAct
 
 
