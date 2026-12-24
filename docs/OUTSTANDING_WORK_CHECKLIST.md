@@ -1963,3 +1963,8 @@ B1 validation complete: 19 labelled source units plus the section component head
 **Status: IMPLEMENTED; CI PENDING.** In `DomesticViolence/Sanctions.lean`, `Section9ForfeitureDecisionFacts` binds the weapon subject to forfeiture to the weapon seized, requires the DVA definition paragraph (b) class, and makes an actual forfeiture order lawful only where at least one statutory ground is met. The low-value ground requires both the court opinion and a strict value below the currently sourced R200 determination; the twelve-month and safety grounds are alternatives. Non-exercise of discretion remains compliant. Regressions cover R199/R200 boundary, absent opinion, both independent alternatives, wrong item identity and no order.
 
 Source note: `source/b1-primary-source-reconciliation-section-9-2026-12-24.md`. Code commits: `7fea121d374ca3fe73ff381fe683a6977af0ede6` and `2e36d71f4865bc42c9d48bace3ce5e9747338edf`. Exact-head Lean CI was queued; success is not yet established. Outstanding: retention and return condition semantics, full seized-item identity chain, FCA s 102 interface completion, and independent legal review. This does not close AR-059–061 or the Act-wide B2 gate.
+
+
+### CI correction — section 9 forfeiture regressions
+
+The first full run failed only in `Verification.lean` because `norm_num` was unavailable; all formalisation modules, including `Sanctions.lean`, built. The regression proofs now use `by decide` in commit `44408b61124fb12c096f70713ec6240f3c077f91`. Exact-head run [51620587027](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51620587027) is pending. Do not mark this item CI-accepted until the run passes. Next semantic item: same-item retention and court-ordered return conditions under s 9(3).
