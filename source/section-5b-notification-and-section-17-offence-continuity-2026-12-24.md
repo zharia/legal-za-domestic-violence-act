@@ -82,3 +82,8 @@ Exact-head workflow 51668447468 for code head 21150761a1cca1bae3af0dc24d4a3d95f2
 ## Exact-head CI poll — 24 December 2026
 
 For code head 9d5418775c30380a9fabbfa9fecde2365aeb8123, exact-head workflow 51668639898 has passed whitespace validation, proof-hole scan, Lake resolution and the full Lean build. The executable model inventory remains in progress; full acceptance is withheld until it completes successfully.
+ 
+
+## Regression fixture correction — notification presence and late notice
+
+Exact-head run 51668639898 for code head 9d5418775c30380a9fabbfa9fecde2365aeb8123 passed the full Lean build but executable inventory identified three remaining fixture defects: one late-notice negative still used decide, and one notification-failure fixture omitted the newly required notificationOccurred field. Both have been corrected. Latest code head: c14787bdf5189b06232a363c316520f678651e92. Exact-head CI is pending.
