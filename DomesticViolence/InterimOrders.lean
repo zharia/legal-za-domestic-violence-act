@@ -299,6 +299,60 @@ def Section5ASubpoenaPermitted (f : Section5ASubpoenaFacts) : Prop :=
     f.personOrMaterialEvidence ∧ f.appearsEssentialToJustDecision ∧
     f.courtIssuesSubpoena
 
+
+/-- Section 1's defined “court” class governs both judicial acts in s 5A:
+issuing a subpoena under subsection (1) and warning an attendee under
+subsection (2)(b). The identity tokens correlate the proceedings, judicial
+actor and qualification record; they do not authenticate a real-world court. -/
+structure Section5ACourtDefinitionLink where
+  proceedingsCourtIdentity : Nat
+  powerExercisingCourtIdentity : Nat
+  qualificationIdentity : Nat
+  courtQualification : CourtQualification
+
+def Section5ACourtDefinitionLinked (link : Section5ACourtDefinitionLink) : Prop :=
+  link.proceedingsCourtIdentity = link.powerExercisingCourtIdentity ∧
+    link.powerExercisingCourtIdentity = link.qualificationIdentity ∧
+    IsDvaCourt link.courtQualification
+
+def Section5ASubpoenaCourtLinkedPermitted
+    (link : Section5ACourtDefinitionLink) (facts : Section5ASubpoenaFacts) : Prop :=
+  Section5ASubpoenaPermitted facts ∧ Section5ACourtDefinitionLinked link
+
+/-- The qualification is required when the court actually exercises the
+subpoena power, not merely because proceedings exist. -/
+def Section5ASubpoenaCourtDefinitionCompliant
+    (link : Section5ACourtDefinitionLink) (facts : Section5ASubpoenaFacts) : Prop :=
+  facts.courtIssuesSubpoena → Section5ACourtDefinitionLinked link
+
+/-- Section 5A(2)(b): the warning route applies to a person attending DVA
+proceedings who was not subpoenaed as a witness and whom the court warns
+to remain. The warning event is kept distinct from the subpoena route. -/
+structure Section5AWitnessWarningFacts where
+  proceedingsUnderThisAct : Prop
+  personPresentAtProceedings : Prop
+  personSubpoenaedAsWitness : Prop
+  courtWarnsPersonToRemain : Prop
+
+def Section5AWitnessWarningCourtDefinitionCompliant
+    (link : Section5ACourtDefinitionLink)
+    (facts : Section5AWitnessWarningFacts) : Prop :=
+  facts.courtWarnsPersonToRemain →
+    (facts.proceedingsUnderThisAct ∧ facts.personPresentAtProceedings ∧
+      ¬ facts.personSubpoenaedAsWitness ∧ Section5ACourtDefinitionLinked link)
+
+theorem section5a_subpoena_link_requires_qualified_same_court
+    (link : Section5ACourtDefinitionLink)
+    (facts : Section5ASubpoenaFacts)
+    (h : Section5ASubpoenaCourtLinkedPermitted link facts) :
+    Section5ACourtDefinitionLinked link := h.2
+
+theorem section5a_subpoena_link_preserves_existing_conditions
+    (link : Section5ACourtDefinitionLink)
+    (facts : Section5ASubpoenaFacts)
+    (h : Section5ASubpoenaCourtLinkedPermitted link facts) :
+    Section5ASubpoenaPermitted facts := h.1
+
 /-- Sections 5A(2)-(3): the offence requires a person subpoenaed under
 subsection (1), or warned under subsection (2), and at least one of the
 four separately enacted failures in subsection (3)(a)-(d). -/
