@@ -1388,18 +1388,24 @@ structure Regulation24ExtendedDateNotice where
   clerkApproachesCourtForAlternativeService : Prop
   forms40And41CapturedOnICMSAndRepositoryAfterService : Prop
 
+def Regulation24FormsRequired (n : Regulation24ExtendedDateNotice) : Prop :=
+  n.interimOrderExtendedOrDischarged ∨ n.interimOrderExtended
+
 def Regulation24Compliant (n : Regulation24ExtendedDateNotice) : Prop :=
+  (n.interimOrderExtended →
+    n.interimOrderExtendedOrDischarged) ∧
   (n.interimOrderExtendedOrDischarged →
     n.orderOrDischargeCorrespondsSubstantiallyWithForm31) ∧
   (n.interimOrderExtended →
     n.extendedDateNoticeCorrespondsSubstantiallyWithForm32) ∧
-  n.formsServedOnComplainantAndRespondentByHandOrElectronically ∧
+  (Regulation24FormsRequired n ∧ ¬ n.clerkUnableToServeOneOrBothParties →
+    n.formsServedOnComplainantAndRespondentByHandOrElectronically) ∧
   (n.clerkUnableToServeOneOrBothParties →
-    (n.form40NonServiceReturnCompleted ∧
+    (Regulation24FormsRequired n ∧
+     n.form40NonServiceReturnCompleted ∧
      n.form41AlternativeServiceRequestCompleted ∧
-     n.clerkApproachesCourtForAlternativeService)) ∧
-  (n.clerkUnableToServeOneOrBothParties →
-    n.forms40And41CapturedOnICMSAndRepositoryAfterService)
+     n.clerkApproachesCourtForAlternativeService ∧
+     n.forms40And41CapturedOnICMSAndRepositoryAfterService))
 
 /-- Regulation 25: Form 33 warrant and same-day ICMS/repository capture and
 delivery to the police station selected by the complainant. -/
@@ -1969,6 +1975,77 @@ def Regulation23AlternativeServiceJoinCompliant
   j.nonServiceAndAlternative.courtOrderCorrespondsSubstantiallyWithForm42 ∧
   Regulation32NonServiceCompliant j.nonServiceAndAlternative ∧
   Regulation23AlternativeServiceIdentityLinked j
+
+/-- A Regulation 24 party-specific service event. Form 31 is present
+when the interim order is extended or discharged; Form 32 is present only
+when the return date is extended. -/
+inductive Regulation24ServiceRecipient
+  | complainant
+  | respondent
+  deriving DecidableEq, Repr
+
+structure Regulation24PartyServiceIdentityLink where
+  serviceEventIdentity : Nat
+  returnEventIdentity : Nat
+  caseReferenceInNotice : String
+  caseReferenceInReturn : String
+  interimOrderIdentityInNotice : Nat
+  interimOrderIdentityInServiceRecord : Nat
+  form31IdentityInNotice : Option Nat
+  form31IdentityInServiceRecord : Option Nat
+  form32IdentityInNotice : Option Nat
+  form32IdentityInServiceRecord : Option Nat
+  partyIdentityInNotice : Nat
+  partyIdentityInServiceRecord : Nat
+  partyIdentityInReturn : Nat
+  actualPersonServedIdentity : Nat
+
+structure Regulation24PartyServiceJoin where
+  notice : Regulation24ExtendedDateNotice
+  recipient : Regulation24ServiceRecipient
+  authority : Regulation32ServiceAuthority
+  serviceReturn : Regulation32ServiceReturn
+  electronicProof : Regulation32ElectronicProof
+  nonServiceAndAlternative : Regulation32NonServiceAndAlternative
+  amendedDocument : Regulation32AmendedDocument
+  identityLink : Regulation24PartyServiceIdentityLink
+
+def Regulation24PartyServiceIdentityLinked
+    (j : Regulation24PartyServiceJoin) : Prop :=
+  let l := j.identityLink
+  l.caseReferenceInNotice = l.caseReferenceInReturn ∧
+  l.interimOrderIdentityInNotice = l.interimOrderIdentityInServiceRecord ∧
+  (j.notice.interimOrderExtendedOrDischarged →
+    (l.form31IdentityInNotice.isSome ∧
+     l.form31IdentityInNotice = l.form31IdentityInServiceRecord)) ∧
+  (¬ j.notice.interimOrderExtendedOrDischarged →
+    (l.form31IdentityInNotice = none ∧
+     l.form31IdentityInServiceRecord = none)) ∧
+  (j.notice.interimOrderExtended →
+    (l.form32IdentityInNotice.isSome ∧
+     l.form32IdentityInNotice = l.form32IdentityInServiceRecord)) ∧
+  (¬ j.notice.interimOrderExtended →
+    (l.form32IdentityInNotice = none ∧
+     l.form32IdentityInServiceRecord = none)) ∧
+  l.partyIdentityInNotice = l.partyIdentityInServiceRecord ∧
+  l.partyIdentityInNotice = l.partyIdentityInReturn ∧
+  (j.serviceReturn.personServedWasNotIntendedRecipient →
+    (l.actualPersonServedIdentity ≠ l.partyIdentityInNotice ∧
+     j.serviceReturn.relationshipToIntendedRecipientRecorded)) ∧
+  (¬ j.serviceReturn.personServedWasNotIntendedRecipient →
+    l.actualPersonServedIdentity = l.partyIdentityInNotice) ∧
+  l.serviceEventIdentity = l.returnEventIdentity
+
+def Regulation24PartyServiceJoinCompliant
+    (j : Regulation24PartyServiceJoin) : Prop :=
+  Regulation24Compliant j.notice ∧
+  Regulation24FormsRequired j.notice ∧
+  j.authority.actor = .clerkOfCourt ∧
+  Regulation32Compliant j.authority j.serviceReturn j.electronicProof
+    j.nonServiceAndAlternative j.amendedDocument ∧
+  j.serviceReturn.serviceOccurred ∧
+  ¬ j.serviceReturn.nonServiceOccurred ∧
+  Regulation24PartyServiceIdentityLinked j
 
 /-- Identity continuity across Regulation 11's service bundle and the
 common Regulation 32 return/proof records. The intended respondent remains

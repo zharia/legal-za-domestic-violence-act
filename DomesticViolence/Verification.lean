@@ -20486,4 +20486,152 @@ example : ¬ Regulation23AlternativeServiceJoinCompliant
     regulation23ValidInterimOrder, regulation11To32ValidInPersonJoin]
 
 
+
+
+/-! ## Regulation 24 Form 31/Form 32 conditional service regressions -/
+
+def regulation24NoChange : Regulation24ExtendedDateNotice :=
+  { interimOrderExtendedOrDischarged := False
+    orderOrDischargeCorrespondsSubstantiallyWithForm31 := False
+    interimOrderExtended := False
+    extendedDateNoticeCorrespondsSubstantiallyWithForm32 := False
+    formsServedOnComplainantAndRespondentByHandOrElectronically := False
+    clerkUnableToServeOneOrBothParties := False
+    form40NonServiceReturnCompleted := False
+    form41AlternativeServiceRequestCompleted := False
+    clerkApproachesCourtForAlternativeService := False
+    forms40And41CapturedOnICMSAndRepositoryAfterService := False }
+
+example : Regulation24Compliant regulation24NoChange := by
+  simp [Regulation24Compliant, Regulation24FormsRequired, regulation24NoChange]
+
+def regulation24DischargeOnly : Regulation24ExtendedDateNotice :=
+  { regulation24NoChange with
+      interimOrderExtendedOrDischarged := True
+      orderOrDischargeCorrespondsSubstantiallyWithForm31 := True
+      formsServedOnComplainantAndRespondentByHandOrElectronically := True }
+
+example : Regulation24Compliant regulation24DischargeOnly := by
+  simp [Regulation24Compliant, Regulation24FormsRequired,
+    regulation24DischargeOnly, regulation24NoChange]
+
+def regulation24Extended : Regulation24ExtendedDateNotice :=
+  { regulation24DischargeOnly with
+      interimOrderExtended := True
+      extendedDateNoticeCorrespondsSubstantiallyWithForm32 := True }
+
+example : Regulation24Compliant regulation24Extended := by
+  simp [Regulation24Compliant, Regulation24FormsRequired,
+    regulation24Extended, regulation24DischargeOnly, regulation24NoChange]
+
+def regulation24ExtendedWithoutForm31Trigger : Regulation24ExtendedDateNotice :=
+  { regulation24Extended with
+      interimOrderExtendedOrDischarged := False
+      orderOrDischargeCorrespondsSubstantiallyWithForm31 := False }
+
+example : ¬ Regulation24Compliant regulation24ExtendedWithoutForm31Trigger := by
+  simp [Regulation24Compliant, Regulation24FormsRequired,
+    regulation24ExtendedWithoutForm31Trigger, regulation24Extended,
+    regulation24DischargeOnly, regulation24NoChange]
+
+def regulation24ExtendedMissingForm32 : Regulation24ExtendedDateNotice :=
+  { regulation24Extended with
+      extendedDateNoticeCorrespondsSubstantiallyWithForm32 := False }
+
+example : ¬ Regulation24Compliant regulation24ExtendedMissingForm32 := by
+  simp [Regulation24Compliant, Regulation24FormsRequired,
+    regulation24ExtendedMissingForm32, regulation24Extended,
+    regulation24DischargeOnly, regulation24NoChange]
+
+def regulation24UnableWithoutAnyForm : Regulation24ExtendedDateNotice :=
+  { regulation24NoChange with
+      clerkUnableToServeOneOrBothParties := True }
+
+example : ¬ Regulation24Compliant regulation24UnableWithoutAnyForm := by
+  simp [Regulation24Compliant, Regulation24FormsRequired,
+    regulation24UnableWithoutAnyForm, regulation24NoChange]
+
+def regulation24ValidPartyServiceJoin : Regulation24PartyServiceJoin :=
+  { notice := regulation24Extended
+    recipient := .respondent
+    authority := {
+      regulation11To32ValidInPersonJoin.authority with
+      actor := .clerkOfCourt
+      specialHandServiceDocument := False
+      otherwiseSpecifiedByActOrRegulations := False
+      clerkServesByCertifiedCopyOrElectronicService := True
+      certifiedCopyHandedToPersonServed := True
+    }
+    serviceReturn := regulation11To32ValidInPersonJoin.serviceReturn
+    electronicProof := regulation11To32ValidInPersonJoin.electronicProof
+    nonServiceAndAlternative := regulation11To32ValidInPersonJoin.nonServiceAndAlternative
+    amendedDocument := regulation11To32ValidInPersonJoin.amendedDocument
+    identityLink := {
+      serviceEventIdentity := 2401
+      returnEventIdentity := 2401
+      caseReferenceInNotice := "DVA-24-001"
+      caseReferenceInReturn := "DVA-24-001"
+      interimOrderIdentityInNotice := 240
+      interimOrderIdentityInServiceRecord := 240
+      form31IdentityInNotice := some 241
+      form31IdentityInServiceRecord := some 241
+      form32IdentityInNotice := some 242
+      form32IdentityInServiceRecord := some 242
+      partyIdentityInNotice := 200
+      partyIdentityInServiceRecord := 200
+      partyIdentityInReturn := 200
+      actualPersonServedIdentity := 200
+    } }
+
+example : Regulation24PartyServiceJoinCompliant
+    regulation24ValidPartyServiceJoin := by
+  simp [Regulation24PartyServiceJoinCompliant,
+    Regulation24PartyServiceIdentityLinked, Regulation24Compliant,
+    Regulation24FormsRequired, Regulation32Compliant,
+    Regulation32AuthorityCompliant, Regulation32ReturnCompliant,
+    Regulation32ElectronicCompliant, Regulation32NonServiceCompliant,
+    Regulation32AmendedDocumentCompliant, IsRegulation32HandServiceActor,
+    regulation24ValidPartyServiceJoin, regulation24Extended,
+    regulation24DischargeOnly, regulation24NoChange,
+    regulation11To32ValidInPersonJoin]
+
+def regulation24WrongForm32Identity : Regulation24PartyServiceJoin :=
+  { regulation24ValidPartyServiceJoin with
+      identityLink := {
+        regulation24ValidPartyServiceJoin.identityLink with
+        form32IdentityInServiceRecord := some 999
+      } }
+
+example : ¬ Regulation24PartyServiceJoinCompliant
+    regulation24WrongForm32Identity := by
+  simp [Regulation24PartyServiceJoinCompliant,
+    Regulation24PartyServiceIdentityLinked, Regulation24Compliant,
+    Regulation24FormsRequired, Regulation32Compliant,
+    Regulation32AuthorityCompliant, Regulation32ReturnCompliant,
+    Regulation32ElectronicCompliant, Regulation32NonServiceCompliant,
+    Regulation32AmendedDocumentCompliant, IsRegulation32HandServiceActor,
+    regulation24WrongForm32Identity, regulation24ValidPartyServiceJoin,
+    regulation24Extended, regulation24DischargeOnly, regulation24NoChange,
+    regulation11To32ValidInPersonJoin]
+
+def regulation24WrongPartyIdentity : Regulation24PartyServiceJoin :=
+  { regulation24ValidPartyServiceJoin with
+      identityLink := {
+        regulation24ValidPartyServiceJoin.identityLink with
+        partyIdentityInReturn := 999
+      } }
+
+example : ¬ Regulation24PartyServiceJoinCompliant
+    regulation24WrongPartyIdentity := by
+  simp [Regulation24PartyServiceJoinCompliant,
+    Regulation24PartyServiceIdentityLinked, Regulation24Compliant,
+    Regulation24FormsRequired, Regulation32Compliant,
+    Regulation32AuthorityCompliant, Regulation32ReturnCompliant,
+    Regulation32ElectronicCompliant, Regulation32NonServiceCompliant,
+    Regulation32AmendedDocumentCompliant, IsRegulation32HandServiceActor,
+    regulation24WrongPartyIdentity, regulation24ValidPartyServiceJoin,
+    regulation24Extended, regulation24DischargeOnly, regulation24NoChange,
+    regulation11To32ValidInPersonJoin]
+
+
 end DomesticViolenceAct
