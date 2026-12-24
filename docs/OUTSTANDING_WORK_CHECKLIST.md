@@ -2265,3 +2265,8 @@ Added `Section15DiscretionaryCostsCourtLink` for exercised s 15(1) costs orders 
 ## Section 17(1)(a) — issued s 7 order-term breach continuity — 25 December 2026
 
 Added `Section17Section7OrderBreachLink` / `Section17Section7OrderBreachLinkedOffenceCommitted`. The offence now links to an issued protection order, a term included in that order, the same order and term identities, and the respondent named in the s 7 order. Regressions reject unissued order, wrong order, wrong term, wrong respondent and wrong offence constructor. Source: `source/section-17-1-a-issued-order-term-breach-link-2026-12-25.md`. Code head `046e69a6b1ffe06f2b80e4a6b2f92bbb541e97ac`; exact-head CI pending. Full s 7 term semantics and criminal proof remain open.
+
+
+## Section 17(1)(b)–(c) — section 11 publication/direction integration — 25 December 2026
+
+Added `Section17IdentityPublicationLink` for same-publication/same-party continuity under s 11(2)(a), and `Section17CourtDirectionBreachLink` for same issued s 11(2)(b) direction and qualified court. The original and substituted direction scope is preserved across 14 April 2023. Regressions cover publication/party mismatch, direction/court mismatch and pre-commencement “further information” boundary. Source: `source/section-17-1-b-c-section-11-publication-direction-links-2026-12-25.md`. Code head `dae4359c62dbbdf4de920ed420eaade3045c6ebb`; exact-head CI pending. Criminal proof/fault and independent review remain open.
