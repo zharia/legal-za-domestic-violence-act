@@ -59,3 +59,20 @@ The complete Regulations 1–37 source-to-model audit remains open. The next uni
 | R3289:32(7)–(12) | Regulation 32(7)–(12) | Return, deadline and electronic proof. | Consumed by both Regulation 15 service joins. |
 
 The exact individual Form 18/Form 19 field semantics remain open; this ledger records only the source units consumed by the present joins. Regulations 18–31 and full Regulations 1–37 reconciliation remain outstanding.
+
+
+## Regulations 18–19 source-unit disposition — 24 December 2026
+
+| Source-unit ID | Enacted unit | Semantic content | Lean disposition at code head b51ef47d2969a9a583e34c8e1327515e562eaba9 |
+|---|---|---|---|
+| R3289:18(1) | Regulation 18(1) | Form 20 request substantially corresponds. | Form 20 semantic fields separately model confidentiality, application/direction/provider/court contacts, evidence sought, deadline and clerk/service particulars. |
+| R3289:18(2) | Regulation 18(2) | Court-identified clerk serves ECSP by hand/electronic. | Clerk identity bound to service actor; service joined to Reg 32 authority, mode, return and proof. |
+| R3289:18(3) | Regulation 18(3) | Request and return captured on ICMS and repository. | Same request/case identity bound across return and capture. |
+| R3289:18(4) | Regulation 18(4) | Provider Form 21 affidavit filed by hand/electronic. | Confidential affidavit, application/direction/clerk/provider deponent, requested-evidence response, oath/affirmation and Form 20 deadline represented. Request identity and provider/case continuity required. |
+| R3289:18(5) | Regulation 18(5) | Clerk captures additional evidence on ICMS and submits to court. | Both duties required and affidavit/capture/court-submission identities joined. |
+| R3289:19(1) | Regulation 19(1) | Court informs ECSP of Form 19 application outcome on Form 22. | Outcome tied to the same underlying Form 19 application, direction, provider and relief; success/unsuccessful selection and conditional reasons represented. |
+| R3289:19(2) | Regulation 19(2) | Court-identified clerk serves completed Form 22 by hand/electronic. | Clerk identity bound to service actor; service joined to Reg 32. |
+| R3289:19(3) | Regulation 19(3) | Form 22 and return captured on ICMS and repository. | Same outcome/case identity bound across return and capture. |
+| R3289:32(2), (7)–(12) | Regulation 32 service and proof | Clerk authority, return, electronic proof and retention. | Consumed by Reg 18 and Reg 19 service joins. |
+
+The model does not yet calculate court-day deadlines or establish evidential truth. Detailed Form 18/Form 19 field reconciliation remains open. Regulations 20–31 and the complete Regulations 1–37 audit remain outstanding. Source note: `source/regulations-18-19-ecsp-evidence-outcome-2026-12-24.md`.

@@ -5345,3 +5345,14 @@ Regulation 15 now separates Form 16 direction service on the ECSP from Form 17 t
 Positive hand/electronic service, distinct tariff liable-person, Form 18, Form 19 extension/cancellation and negative identity regressions pass exact-head full CI [51576652986](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51576652986) against `5128ae5ff085f6664908faa8e1ea3a1750c38660`.
 
 Source note: `source/regulations-15-17-ecsp-procedure-2026-12-24.md`. Exact Form 18/Form 19 field-level source reconciliation remains open. Next: Regulations 18–20.
+
+
+## Regulations 18–19 — ECSP additional evidence and outcome — 24 December 2026
+
+Regulation 18 now models the Form 20 request's confidentiality, underlying application/direction/provider/court contact, requested evidence, specified Form 21 deadline, court-identified clerk/service address, service, and ICMS/repository capture. The Form 20 request is joined to the underlying Form 19 application by case reference, application identity, direction identity, provider identity and extension/cancellation relief. Form 21 must be confidential, identify the same application/direction/clerk/provider deponent, answer the requested evidence, be sworn/affirmed and be submitted by the Form 20 deadline. Request identity is continuous across service, return, capture and affidavit.
+
+Regulation 19 Form 22 is joined to the underlying Form 19 application by case, application, direction, provider and relief identities. It requires exactly one successful/unsuccessful outcome selection and reasons where unsuccessful. The court-identified clerk is bound to the service actor; the outcome and return are captured on ICMS and in the integrated electronic repository. Both service paths consume Regulation 32 authority, return and electronic-proof semantics.
+
+Regression coverage includes substituted Form 20 request identity, inconsistent Form 20 relief, substituted Form 22 provider, unreasoned unsuccessful outcome and in-person/electronic service. Exact-head full CI [51580676451](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51580676451) passed against `b51ef47d2969a9a583e34c8e1327515e562eaba9`.
+
+Source note: `source/regulations-18-19-ecsp-evidence-outcome-2026-12-24.md`. The complete Regulations 1–37 source-to-model audit and whole-Act formalisation remain open.

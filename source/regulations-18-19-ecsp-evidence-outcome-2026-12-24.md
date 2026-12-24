@@ -1,0 +1,67 @@
+# Regulations 18–19 — ECSP additional evidence and application outcome
+
+**Primary instrument:** Domestic Violence Regulations, 2022, GN R.3289, Government Gazette 48428, Regulation Gazette 11572, 14 April 2023.  
+**Official source:** https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf  
+**Relevant provisions:** Regulations 18(1)–(5), 19(1)–(3), and 32(2), (7)–(12).  
+**Lean model:** `DomesticViolence/RegulationSemantics.lean`  
+**Regression suite:** `DomesticViolence/Verification.lean`
+
+## Regulation 18 — Form 20 request and Form 21 affidavit
+
+The Form 20 request is no longer represented merely by a form-correspondence assertion. The predicate now separately requires the request to:
+
+- be marked confidential;
+- identify the underlying application and direction;
+- identify the ECSP and provide the court contact channels;
+- state the additional evidence sought;
+- specify the deadline by which the affidavit must be furnished;
+- identify the clerk directed by the court and the service address; and
+- be served by hand or electronically, with the request and return captured on ICMS and in the integrated electronic repository.
+
+The request is joined to the underlying Regulation 17/Form 19 application. The join binds the same case reference, application identity, direction identity, provider identity and requested relief (extension or cancellation). This prevents a Form 20 request concerning one application or relief type from being paired with a different Form 19 application.
+
+The Form 21 response predicate separately requires that the affidavit:
+
+- correspond substantially with Form 21 and remain marked confidential;
+- identify the same application and direction;
+- identify the clerk and provider deponent;
+- respond to the additional evidence actually requested;
+- be properly sworn or affirmed;
+- be submitted by the deadline specified in Form 20 and by hand or electronically; and
+- be captured on ICMS and submitted by the clerk to the court.
+
+The same Form 20 request identity is bound across service return, ICMS/repository capture and the Form 21 affidavit. The provider identity and case reference are continuous across request, service return, affidavit, capture and court submission.
+
+## Regulation 19 — Form 22 outcome
+
+Form 22 is joined to the underlying Regulation 17/Form 19 application rather than modelled as an independent provider notification. The join binds:
+
+- the same case reference;
+- the application identity and original direction identity;
+- the ECSP identity;
+- the same extension/cancellation relief type; and
+- the outcome document, service return, ICMS capture and service event.
+
+The Form 22 outcome predicate requires exactly one of the successful/unsuccessful outcome selections. If unsuccessful, the reasons for the unsuccessful outcome must be recorded. The court-identified clerk identity is bound to the serving clerk, and service is joined to Regulation 32 authority, return and electronic-proof conditions. The form and return are captured on ICMS and in the integrated electronic repository.
+
+## Regression coverage
+
+The suite exercises:
+
+- Form 20/21 request and response with same-request identity;
+- rejection of a substituted request identity in Form 21;
+- rejection of a Form 20 request that names relief inconsistent with the underlying Form 19 application;
+- valid Form 22 outcome tied to the same Form 19 application;
+- rejection of a Form 22 outcome associated with the wrong Form 19 relief;
+- rejection of an unsuccessful Form 22 outcome without reasons;
+- provider-recipient substitution rejection;
+- court-identified clerk substitution rejection; and
+- in-person and electronic service paths.
+
+Exact-head full CI [51580676451](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51580676451) passed against code head `b51ef47d2969a9a583e34c8e1327515e562eaba9`, including Lean build, admitted-proof/proof-hole checks and executable model inventory.
+
+## Limits and remaining work
+
+The model is source-bounded and still abstracts individual Form 20/21/22 particulars into semantic predicates. It does not prove the truth or sufficiency of provider evidence, the correctness of a court's decision, or the operation of deployed ICMS/repository systems. The Form 20 deadline is represented as a compliance condition; this model does not yet calculate court-day deadlines or resolve all section 5B timing questions.
+
+The detailed field-level reconciliation of Forms 18 and 19 remains open. Regulations 20–31 and the complete Regulations 1–37 source-to-model audit remain outstanding. Independent South African legal review is required.

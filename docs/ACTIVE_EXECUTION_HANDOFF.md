@@ -392,3 +392,14 @@ Regulation 16 Form 18 and Regulation 17 Form 19 are modelled as filings to the c
 Exact-head full CI [51576652986](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51576652986) passed against code head `5128ae5ff085f6664908faa8e1ea3a1750c38660`, including executable model inventory. Source note: `source/regulations-15-17-ecsp-procedure-2026-12-24.md`.
 
 **Next executable task:** Regulation 18 request/affidavit service-and-filing integration, then Regulation 19 outcome service; proceed to Regulation 20's urgent removal/challenge workflow. Exact Form 18/Form 19 field-level reconciliation remains open.
+
+
+## Regulations 18–19 — Form 20/21 additional evidence and Form 22 outcome — 24 December 2026
+
+Regulation 18 now models Form 20 confidentiality, application/direction/provider and court-contact particulars, the requested evidence, the specified affidavit deadline, the court-identified clerk/service address, service, and ICMS/repository capture. The Form 20 request is joined to the underlying Regulation 17/Form 19 application by case, application, direction, provider and extension/cancellation relief identity. Form 21 is required to remain confidential, identify the same application/direction/clerk/provider deponent, answer the requested evidence, be sworn/affirmed and be filed by the Form 20 deadline; its request identity is bound to the served request and its capture/court submission.
+
+Regulation 19 Form 22 is joined to the same Form 19 application and binds case, application, direction, provider and relief identities. It requires exactly one successful/unsuccessful selection and reasons where unsuccessful. The court-identified clerk is bound to the service actor; the Form 22 and return are captured on ICMS and in the repository. Both Regulations 18 and 19 consume Regulation 32 service authority, return and electronic-proof predicates.
+
+Regression coverage includes substituted request identity, inconsistent underlying relief, wrong Form 22 provider, unsuccessful outcome without reasons, and in-person/electronic service. Exact-head full CI [51580676451](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51580676451) passed against code head `b51ef47d2969a9a583e34c8e1327515e562eaba9`, including Lean build, proof-hole checks and executable model inventory.
+
+Source note: `source/regulations-18-19-ecsp-evidence-outcome-2026-12-24.md`. Next: strengthen Regulation 20's urgent removal/challenge workflow with the same case/provider/document/service-event identity and Regulation 32 joins, then Regulations 21–22 and 23–31. Whole-Act completion remains open.

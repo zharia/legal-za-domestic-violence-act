@@ -690,3 +690,13 @@ Regulation 15 now separates the Form 16 direction served on the ECSP from a cond
 - [Regulations 15–17 source-to-model note](`source/regulations-15-17-ecsp-procedure-2026-12-24.md`)
 
 Exact-head full CI [51576652986](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51576652986) passed against `5128ae5ff085f6664908faa8e1ea3a1750c38660`. The Act remains incomplete. Next: Regulations 18–20, then 21–31.
+
+
+## Latest verified execution — Regulations 18–19 (24 December 2026)
+
+Regulation 18 now binds Form 20 requests and Form 21 affidavits to the underlying Form 19 application, including case, application, direction, provider and relief identity. It models confidentiality, requested evidence, the specified filing deadline, court-identified clerk/service details, oath/affirmation, ICMS capture and court submission. Regulation 19 Form 22 is bound to that same application and requires an explicit successful/unsuccessful outcome, with reasons for an unsuccessful result. Both service workflows are joined to Regulation 32 service authority, return and electronic proof.
+
+- [Regulations 18–19 source-to-model note](source/regulations-18-19-ecsp-evidence-outcome-2026-12-24.md)
+- [R.3289 subregulation source-unit ledger](source/r3289-subregulation-unit-ledger-2026-12-24.md)
+
+Exact-head full CI [51580676451](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51580676451) passed against code head `b51ef47d2969a9a583e34c8e1327515e562eaba9`. The Act remains incomplete. Next: Regulation 20, then 21–22 and 23–31.

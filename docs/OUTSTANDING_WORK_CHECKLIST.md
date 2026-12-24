@@ -1787,3 +1787,12 @@ Exact-head full CI [51575534104](https://github.com/zharia/legal-za-domestic-vio
 Exact-head full CI [51576652986](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51576652986) passed against `5128ae5ff085f6664908faa8e1ea3a1750c38660`. Source note: `source/regulations-15-17-ecsp-procedure-2026-12-24.md`.
 
 **Next executable task:** Regulation 18 and 19 service/filing joins, then Regulation 20 urgent removal/challenge. Exact Form 18/Form 19 field-level reconciliation remains open.
+
+
+## Regulations 18–19 — ECSP evidence and outcome closure — 24 December 2026
+
+**Completed bounded increment:** Form 20/21 now binds the additional-evidence request to the underlying Form 19 application, including case, application, direction, provider and relief identities. Confidentiality, requested evidence, Form 20 deadline, court-identified clerk/service address, Form 21 deponent/clerk, sworn/affirmed response, filing, ICMS capture and court submission are represented. Form 22 binds the outcome to the same Form 19 application and provider; it requires one successful/unsuccessful selection and reasons for an unsuccessful result. Both Reg 18 and Reg 19 service joins consume Regulation 32 authority, return and electronic-proof conditions.
+
+Exact-head full CI [51580676451](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51580676451) passed against `b51ef47d2969a9a583e34c8e1327515e562eaba9`. Source note: `source/regulations-18-19-ecsp-evidence-outcome-2026-12-24.md`.
+
+**Next executable task:** strengthen Regulation 20's urgent removal order, provider challenge, additional-evidence and variation/set-aside branches with explicit Regulation 32 service joins and case/provider/order/application identities. Then audit Regulations 21–22 and continue 23–31.
