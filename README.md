@@ -12,6 +12,10 @@ The next task must be selected from the [controlling checklist](docs/OUTSTANDING
 
 
 
+## Latest A1/B1 source increment — section 10 (24 December 2026)
+
+The B1 source hierarchy for section 10 is reconciled: Act 14/2021 s 16 substitutes subsections (1)–(2) from 14 April 2023, while subsection (3) is retained. All eight labelled source units are mapped to their parent hierarchy and existing Lean anchors. This is source-structure progress, not a claim of complete section 10 semantics. B2 AR-062–065 and A1 remain open. See [the section 10 B1 reconciliation](source/b1-primary-source-reconciliation-section-10-2026-12-24.md).
+
 ## Latest model increment — section 6A commencement evidence gate (24 December 2026)
 
 The section 6A evidence-derived commencement status now requires all five evidence locators to be non-empty before returning `commenced`. Regressions reject records missing the Gazette source or express commencement date. This is structural completeness validation, not document authentication or date validation. Corrected exact-head full CI [51612370815](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51612370815), run 4856, passed the whitespace check, proof-hole scan, Lake resolution, full Lean build and executable model inventory. See [the formalisation note](source/section-6a-proclamation-evidence-completeness-formalisation-2026-12-24.md). A1 remains the earliest incomplete controlling gate; this A3 increment is dependency-independent commencement hardening and does not change the execution order.
