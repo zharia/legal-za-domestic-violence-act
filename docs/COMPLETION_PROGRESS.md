@@ -5387,3 +5387,10 @@ The respondent's original final order and the complainant's certified copy plus 
 The original-order/certified-copy wording tension between Reg 23(3)(a) and Reg 32(2)(a)(i) remains explicit; the model does not silently rewrite either provision. The respondent join preserves the express original-order requirement; the complainant join preserves the certified-copy-plus-original-warrant requirement.
 
 Source note: `source/regulation-23-final-order-reg32-service-join-2026-12-24.md`; source-unit ledger updated. Exact-head full CI [51587755270](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51587755270) passed against `8a79f70154c47bb820dfa40a96b587d7f9feb1c7`. The successful-service path is verified; non-service/alternative-service integration for Regulation 23 remains open.
+
+
+## Regulation 23 — non-service and alternative service (24 December 2026)
+
+The respondent's unsuccessful-service route is now joined to Regulation 32: Form 40-compliant non-service return; immediate clerk notification to the person requiring service; Form 41 alternative-service request; positive likelihood assessment attributed to the service requester; and Form 42 court authorisation. The model links the final order, case, intended respondent, service requester, request and authorisation identities. Regressions reject a substituted Form 41 identity, substituted requester and missing Form 42 correspondence. This models authorisation, not successful execution of the alternative method.
+
+Exact-head full CI [51588656367](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51588656367) passed against `37861e4b724ae1d77779ad60ce152a335510b9ee`. The complainant-specific alternative-service scenario remains to be expanded.

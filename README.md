@@ -12,11 +12,11 @@ The next task must be selected from the [controlling checklist](docs/OUTSTANDING
 
 
 
-## Latest execution — Regulation 23 (24 December 2026)
+## Latest execution — Regulation 23 alternative-service integration (24 December 2026)
 
-Regulation 23 now has mutually exclusive Form 29/Form 30 selection, the CPA s 60(12) handling and criminal-record transfer duties, and separate Regulation 32 hand-service joins for the respondent's original final order and the complainant's certified final-order copy plus original warrant. The joins preserve order, case, party, warrant and return identity. The original-order/certified-copy textual tension is retained for legal review. Exact-head full CI [51587755270](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51587755270) passed against code head `8a79f70154c47bb820dfa40a96b587d7f9feb1c7`.
+The Regulation 23 respondent non-service path now joins Regulation 32's Form 40 return, immediate clerk notification, Form 41 request, requester-attributed likelihood assessment and Form 42 court authorisation. The final order, case, intended respondent, service requester, request and authorisation identities are linked. Exact-head full CI [51588656367](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51588656367) passed against code head `37861e4b724ae1d77779ad60ce152a335510b9ee`.
 
-Source note: [Regulation 23 final-order and service join](source/regulation-23-final-order-reg32-service-join-2026-12-24.md). The non-service/alternative-service branch for Regulation 23 remains open; next is Regulation 24 service integration, then Regulations 25–31.
+The model does not claim that alternative service was subsequently successful. Next: Regulation 24 Form 31/Form 32 service and identity joins, then Regulations 25–31.
 
 
 ## Whole-Act completion status — 23 December 2026

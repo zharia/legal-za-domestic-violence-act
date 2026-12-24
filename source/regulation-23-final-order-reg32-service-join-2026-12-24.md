@@ -63,3 +63,12 @@ The corrected code passed exact-head full CI [51587755270](https://github.com/zh
 - Regulations 24–31 and the complete Regulations 1–37 source-unit and legal-effect reconciliation remain open.
 
 **Next:** complete the Regulation 23 non-service/alternative-service branch, then join Regulation 24 Form 31/Form 32 notices and each party's service/return/capture to Regulation 32.
+
+
+## 7. Regulation 23 non-service and alternative-service branch
+
+The model now also includes an identity-linked unsuccessful-service path for the two Regulation 23 bundles. It requires a hand-service attempt, a Form 40-compliant non-service return stating the reason and attempts, inability to serve by any permitted means, immediate clerk notification to the person requiring service, a Form 41 request, the service requester's positive likelihood assessment, and the court's Form 42 authorisation. It links the original final-order/case/recipient, non-service return, service requester, Form 41 request and Form 42 order identities.
+
+Regressions cover a valid respondent alternative-service route, a substituted Form 41 request identity, a substituted service-requester identity and missing Form 42 correspondence. The alternative-service model represents the request and authorisation path; it does not assert that the alternative method was subsequently carried out successfully.
+
+Exact-head full CI [51588656367](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51588656367) passed against code head `37861e4b724ae1d77779ad60ce152a335510b9ee`, including the Lean build, proof-hole checks and executable model inventory.

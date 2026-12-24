@@ -6,8 +6,8 @@
 **Verified SCA semantic code head:** `0c23db3777bcb43a0ddbd16c33298b08109b7959` — exact-head full CI [51553349213](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51553349213) passed.  
 **Verified SCA source-anchor code head:** `c6e2179598811850f430d41b3c89aa9e0f048c7b` — exact-head full CI [51553602565](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51553602565) passed.  
 **Verified PHA s 10(5)(a) semantic code head:** `4edf9bb1b87485235fa51356fdac7fa6b21e97c8` — exact-head full CI [51554013413](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51554013413) passed.  
-**Latest verified code head:** `8a79f70154c47bb820dfa40a96b587d7f9feb1c7` — Regulation 23 Form 29/Form 30 selection, CPA route and separate Regulation 32 hand-service joins formalised; exact-head full CI [51587755270](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51587755270) passed, including executable model inventory.  
-**Main branch continuity:** verified code head `8a79f70154c47bb820dfa40a96b587d7f9feb1c7` is the current code head at this reconciliation. Fetch current `main` before the next write.  
+**Latest verified code head:** `37861e4b724ae1d77779ad60ce152a335510b9ee` — Regulation 23 successful hand-service and respondent non-service/alternative-service paths integrated with Regulation 32; exact-head full CI [51588656367](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51588656367) passed, including executable model inventory.  
+**Main branch continuity:** verified code head `37861e4b724ae1d77779ad60ce152a335510b9ee` is the current code head at this reconciliation. Fetch current `main` before the next write.  
 **Mission status:** INCOMPLETE. The required outcome is a complete, source-traceable Lean formalisation of the whole Domestic Violence Act 116 of 1998, including amendments, inserted provisions, Schedule, exceptions, discretion, actors, duties, remedies, offences, penalties and commencement/version effects. Do not stop after a progress report or a passing build.
 
 ## 1. Exact task
@@ -436,3 +436,12 @@ The text tension between Regulation 23(3)(a)'s “original” final order and Re
 Source note: `source/regulation-23-final-order-reg32-service-join-2026-12-24.md`; source-unit ledger updated. Exact-head full CI [51587755270](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51587755270) passed against `8a79f70154c47bb820dfa40a96b587d7f9feb1c7`, including build, proof-hole checks and executable model inventory.
 
 **Remaining Regulation 23 work:** join the non-service and alternative-service branches (Forms 40–42) to the same case/order/party identities. Then formalise Regulation 24 Form 31/Form 32 service on both parties and continue Regulations 25–31. Whole-Act completion remains open.
+
+
+## Regulation 23 — non-service and alternative-service path (24 December 2026)
+
+The Regulation 23/32 model now covers both successful hand service and the respondent's unsuccessful-service/alternative-service path. The latter requires the non-service return, immediate clerk notice, Form 41 request, requester-attributed positive likelihood assessment and Form 42 court authorisation. Order, case, intended recipient, service requester, Form 41 request and Form 42 order identities are linked. Regressions reject substituted request and requester identities and a missing Form 42 order. The model does not claim that substituted service was subsequently carried out successfully.
+
+Exact-head full CI [51588656367](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51588656367) passed against `37861e4b724ae1d77779ad60ce152a335510b9ee`, including build, proof-hole checks and executable model inventory.
+
+**Next:** Regulation 24 Form 31/Form 32 service conditions and party-specific Regulation 32 joins; preserve the conditional Form 40/Form 41 route and the wording of Regulation 24(5). Then continue Regulations 25–31.
