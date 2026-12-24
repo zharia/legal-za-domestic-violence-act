@@ -4497,6 +4497,100 @@ example (f : Section5CExistingOrdersFacts)
   exact hForNewOrder.1 hOverride
 
 
+/-- Positive s 5C court-definition consumer: the inquiry, pending-application
+direction and existing-order decision all remain on the same qualified DVA
+court as the underlying application. -/
+def section5CQualifiedCourtLink : Section5CCourtDefinitionLink :=
+  { inquiry := {
+      beforeInterimOrFinalOrder := True
+      courtEstablishesWhetherRelevantPriorOrderExists := True }
+    pendingApplications := {
+      anotherSection5_1ApplicationPendingBetweenSameParties := True
+      bothApplicationsDealtWithTogether := True
+      matterAdjournedForSection6Hearing := True
+      directionsForPartyNotificationAndDocumentService := True }
+    existingOrders := {
+      existingOrdersInPlace := True
+      existingOrdersRecordedOnCourtFile := True
+      newProtectionOrderOrSection7ConditionIssued := True
+      newOrderDoesNotContradictExistingOrders := True
+      urgentReliefNecessary := False
+      reliefIssuedNotwithstandingOtherOrder := False
+      limitedPeriodDeterminedByCourt := False
+      opportunityToApplyToAmendVaryOrSetAsideOtherOrder := False }
+    applicationCourtIdentity := 41
+    inquiryCourtIdentity := 41
+    pendingDirectionCourtIdentity := 41
+    existingOrderDecisionCourtIdentity := 41
+    qualificationCourtIdentity := 41
+    courtQualification := {
+      isMagistratesCourt := True
+      isForDistrict := True
+      contemplatedByMagistratesCourtsAct := True
+      districtIdentity := 9 } }
+
+example : Section5CCourtDefinitionLinkedCompliant
+    section5CQualifiedCourtLink := by
+  simp [Section5CCourtDefinitionLinkedCompliant,
+    Section5CExistingOrderInquiryDuty, Section5CPendingApplicationsDuty,
+    Section5CExistingOrdersCompliant, section5CQualifiedCourtLink,
+    IsDvaCourt]
+
+/-- A non-Magistrates' Court cannot perform the activated s 5C inquiry. -/
+example : ¬ Section5CCourtDefinitionLinkedCompliant
+    { section5CQualifiedCourtLink with
+      courtQualification := {
+        section5CQualifiedCourtLink.courtQualification with
+        isMagistratesCourt := False } } := by
+  simp [Section5CCourtDefinitionLinkedCompliant,
+    Section5CExistingOrderInquiryDuty, Section5CPendingApplicationsDuty,
+    Section5CExistingOrdersCompliant, section5CQualifiedCourtLink,
+    IsDvaCourt]
+
+/-- The pending-application direction cannot be attributed to a different
+court from the application court. -/
+example : ¬ Section5CCourtDefinitionLinkedCompliant
+    { section5CQualifiedCourtLink with
+      pendingDirectionCourtIdentity := 42 } := by
+  simp [Section5CCourtDefinitionLinkedCompliant,
+    Section5CExistingOrderInquiryDuty, Section5CPendingApplicationsDuty,
+    Section5CExistingOrdersCompliant, section5CQualifiedCourtLink,
+    IsDvaCourt]
+
+/-- With no s 5C trigger, the link does not impose a fictitious court
+qualification or identity event. -/
+example : Section5CCourtDefinitionLinkedCompliant
+    { inquiry := {
+        beforeInterimOrFinalOrder := False
+        courtEstablishesWhetherRelevantPriorOrderExists := False }
+      pendingApplications := {
+        anotherSection5_1ApplicationPendingBetweenSameParties := False
+        bothApplicationsDealtWithTogether := False
+        matterAdjournedForSection6Hearing := False
+        directionsForPartyNotificationAndDocumentService := False }
+      existingOrders := {
+        existingOrdersInPlace := False
+        existingOrdersRecordedOnCourtFile := False
+        newProtectionOrderOrSection7ConditionIssued := False
+        newOrderDoesNotContradictExistingOrders := False
+        urgentReliefNecessary := False
+        reliefIssuedNotwithstandingOtherOrder := False
+        limitedPeriodDeterminedByCourt := False
+        opportunityToApplyToAmendVaryOrSetAsideOtherOrder := False }
+      applicationCourtIdentity := 1
+      inquiryCourtIdentity := 2
+      pendingDirectionCourtIdentity := 3
+      existingOrderDecisionCourtIdentity := 4
+      qualificationCourtIdentity := 5
+      courtQualification := {
+        isMagistratesCourt := False
+        isForDistrict := False
+        contemplatedByMagistratesCourtsAct := False
+        districtIdentity := 0 } } := by
+  simp [Section5CCourtDefinitionLinkedCompliant,
+    Section5CExistingOrderInquiryDuty, Section5CPendingApplicationsDuty,
+    Section5CExistingOrdersCompliant, IsDvaCourt]
+
 /-- Section 6A is separately uncommenced; repository implementation duties
 are not treated as operative before a commencement proclamation. -/
 example (f : Section6AImplementationFacts) :
