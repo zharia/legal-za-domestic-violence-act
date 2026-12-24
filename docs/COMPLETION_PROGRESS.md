@@ -5659,3 +5659,22 @@ The B1 locator ledger now marks the 16 labelled s 17 units as source-reconciled 
 The section 17 source note and current B1 ledger distinguish the four s 17(1) offence routes, the two penalty classes and their first/repeat conviction subbranches, the separate witness offence in s 17(2), provider/employee offences and penalty branches in s 17(3), and adult-reporting offence in s 17(4). The s 17(3) reference is verified as s 5B(11)(a)–(d); U-077 is resolved as a source-note/model error.
 
 The s 17(3) reference model and regression were corrected in Offences.lean and Verification.lean. Exact-head full CI [51634289768](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51634289768) passed whitespace, proof-hole scanning, Lake resolution, full Lean build and executable model inventory at code head `5a9ec87848639f58846343d039df761b9dae46a9`. The same run also verified the correction to the prior s 5B adjournment regression proof. B2 AR-075–081 remain partial pending full semantic review; independent South African legal review remains outstanding.
+
+
+## 24 December 2026 — A1/B1 section 18 source-unit hierarchy reconciliation
+
+**Scope:** A1 source authority / B1 nested source-unit hierarchy; DVA s 18; Act 1/2011 Schedule 1 item 1, GG 34298, printed pp. 34 and 36; Act 14/2021 s 23(a)–(b), GG 45824, printed pp. 56–58; Proclamations R.3/2012 and R.117/2023.
+
+**Work completed:**
+- Reconciled the component-specific amendment history rather than treating s 18 as a single 2021 replacement.
+- Preserved 2011 text for s 18(4)(b) and s 18(5)(c)–(d); 2021 text for s 18(1), (2) and (4)(a); and original text for s 18(3) and s 18(5)(a)–(b).
+- Validated the nested hierarchy for the prosecutorial prohibition, offence-scope categories, policy and instruction duties, misconduct/disciplinary response, and parliamentary reporting obligations.
+- Added two unnumbered s 18(1) source units: the shared offence-scope condition and the authorisation exception.
+- Preserved the s 18(5)(d)(iii)-only 2011 enacted replacement and the later Acts Online display variance without importing (i) or (ii).
+- Linked existing Lean model anchors as candidate consumers; no model code changed.
+
+**Source record:** `source/b1-primary-source-reconciliation-section-18-2026-12-24.md`. The B1 locator ledger, A1 current-component crosswalk, A1 master ledger and checklist now point to this reconciliation.
+
+**Residual boundary:** B2 semantic work, A1 global source-currency/discrepancy work and independent South African legal review remain open. No Lean code changed and no Lean CI was run.
+
+**Next source task:** reconcile the next unvalidated B1 source-unit hierarchy, beginning with s 18A. Do not begin s 18A Lean changes as part of this source-only tranche.
