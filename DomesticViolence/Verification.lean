@@ -12922,11 +12922,14 @@ namespace DomesticViolenceAct
 These tests cover the operative effects of the four Schedule rows without
 formalising the surrounding external enactments. -/
 
-/-- CPA s 40(1)(q): the amended arrest ground retains all statutory gates. -/
+/-- CPA s 40(1)(q): the suspicion must concern the same person and act
+to which the DVA-definition and offence classifications apply. -/
 example (f : ScheduleCPASection40Facts)
     (h : ScheduleCPASection40Ground f) :
     f.reasonableSuspicionAssessment.Determined ∧
       f.reasonableSuspicionAssessment.decisionMaker = .peaceOfficer ∧
+      f.assessmentSubjectIdentity = f.suspectedPersonIdentity ∧
+      f.assessmentActIdentity = f.suspectedActIdentity ∧
       f.actContemplatedInSection1OfDomesticViolenceAct ∧
       f.actConstitutesOffenceUnderAnyLaw := h
 
@@ -12936,7 +12939,8 @@ example (f : ScheduleCPASection40Facts)
     (hNoOffence : ¬ f.actConstitutesOffenceUnderAnyLaw) :
     ¬ ScheduleCPASection40Ground f := by
   intro h
-  exact hNoOffence h.2.2.2
+  rcases h with ⟨_, _, _, _, _, hOffence⟩
+  exact hNoOffence hOffence
 
 /-- FCA Schedule 2 item 7(e): either statutory order basis is represented,
 but an order against the person remains necessary. -/
@@ -12964,7 +12968,8 @@ example (f : ScheduleCPASection40Facts)
       f.reasonableSuspicionAssessment.decisionMaker ≠ .peaceOfficer) :
     ¬ ScheduleCPASection40Ground f := by
   intro h
-  exact hWrongActor h.2.1
+  rcases h with ⟨_, hActor, _, _, _, _⟩
+  exact hWrongActor hActor
 
 /-- CPA s 40(1)(q): an unmade or unsupported reasonable-suspicion
 determination cannot satisfy the amended arrest ground. -/
@@ -12972,7 +12977,8 @@ example (f : ScheduleCPASection40Facts)
     (hNoDetermination : ¬ f.reasonableSuspicionAssessment.Determined) :
     ¬ ScheduleCPASection40Ground f := by
   intro h
-  exact hNoDetermination h.1
+  rcases h with ⟨hDetermined, _, _, _, _, _⟩
+  exact hNoDetermination hDetermined
 
 /-- CPA s 40(1)(q): a suspected act outside the DVA definition cannot
 satisfy the Schedule ground, even if it is an offence. -/
@@ -12980,7 +12986,22 @@ example (f : ScheduleCPASection40Facts)
     (hNotDVAAct : ¬ f.actContemplatedInSection1OfDomesticViolenceAct) :
     ¬ ScheduleCPASection40Ground f := by
   intro h
-  exact hNotDVAAct h.2.2.1
+  rcases h with ⟨_, _, _, _, hDVAAct, _⟩
+  exact hNotDVAAct hDVAAct
+
+/-- CPA s 40(1)(q): a suspicion about a different person cannot justify
+arresting the person identified in the statutory ground. -/
+example (f : ScheduleCPASection40Facts)
+    (hMismatch : f.assessmentSubjectIdentity ≠ f.suspectedPersonIdentity) :
+    ¬ ScheduleCPASection40Ground f :=
+  schedule_cpa40_rejects_substituted_suspected_person f hMismatch
+
+/-- CPA s 40(1)(q): a suspicion about a different alleged act cannot be
+joined to the DVA/offence classification of another act. -/
+example (f : ScheduleCPASection40Facts)
+    (hMismatch : f.assessmentActIdentity ≠ f.suspectedActIdentity) :
+    ¬ ScheduleCPASection40Ground f :=
+  schedule_cpa40_rejects_substituted_suspected_act f hMismatch
 
 
 /-- PHA s 1(2): DVA eligibility preserves the right to apply under
