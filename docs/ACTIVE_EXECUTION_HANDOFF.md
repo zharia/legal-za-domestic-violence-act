@@ -1108,3 +1108,6 @@ Implemented two parallel links:
 2. `Section2BReportDefinitionLink` applies the same definition/identity join to the compliant residual adult-reporting route, without changing its independent reporter and recipient rules.
 
 Regressions: valid s 2A and s 2B joins; wrong incident; wrong complainant; and failure of the separate harm/reasonable-belief threshold. Code commits `520acd2d418302f121888b4e3dd89613007c9580` (Reporting) and `eca78df44f301f3a8576472fadd4e2729b358fa0` (Verification). No exact-head workflow has yet been returned for this code head. Keep acceptance pending.
+
+
+**Exact-head CI:** workflow [51677895741](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51677895741) is queued for the updated `main` head. The current section 1–2 report-definition increment remains unaccepted pending all checks, including executable model inventory.
