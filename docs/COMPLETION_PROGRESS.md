@@ -5973,3 +5973,6 @@ The accepted combined head includes:
 **Work completed:** Added `Section17Section7OrderBreachLink` and its composed offence predicate. A s 17(1)(a) contravention now links to an issued s 7 protection order, a term included in that order, the same order/term identities and the respondent named in the order. Added positive and negative regressions for issuance, order identity, term identity, respondent identity and offence constructor.
 
 **Source:** `source/section-17-1-a-issued-order-term-breach-link-2026-12-25.md`. **Code head:** `97b4d8af63d62fe9716ef94eac9dc4cd98d9736e`. Exact-head CI pending. Full s 7 term semantics, criminal fault/proof and independent legal review remain open.
+
+
+**Section 17(1)(a) CI correction:** initial run [51686519382](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51686519382) passed the full Lean build but failed executable inventory on two theorem projection paths. Corrected in `e23a443d2b5bcb258b6576c8de75b6a305b07568`; exact-head CI pending.
