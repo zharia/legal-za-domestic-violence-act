@@ -12,7 +12,13 @@ The next task must be selected from the [controlling checklist](docs/OUTSTANDING
 
 
 
-## Latest A1/B1 source increment — section 20 and Schedule hierarchy (24 December 2026)
+## Latest A1/B1 source increment — sections 21 and 22 hierarchy (24 December 2026)
+
+Section 21's limited repeal of five PFVA provisions is distinguished from its three-class deeming/savings rule. Section 22's single sentence is split into the short-title designation and proclamation-based commencement mechanism; Proclamation R.97 fixed the actual commencement at 15 December 1999. The B1 note flags U-081: the current s 21 model adds a pending-at-commencement condition not expressly stated in s 21(2), and no code change is made pending legal interpretation. Source note: [sections 21 and 22 B1 reconciliation](source/b1-primary-source-reconciliation-sections-21-and-22-2026-12-24.md). No Lean code changed in this source-only tranche.
+
+## Previous A1/B1 source increment — section 20 and Schedule hierarchy (24 December 2026)
+
+section 20 and Schedule hierarchy (24 December 2026)
 
 Current s 20's operative sentence is separately classified as the cross-reference that gives effect to the Schedule; original s 20's former CPA amendment remains a superseded historical version. The Schedule's four parent enactment groups and five operative amendment units are reconciled, with the two PHA s 10(5)(a) outcomes retained as nested children. Existing printed p. 66 image evidence confirms the CPA target is paragraph (q), not OCR (g). The five DVA Schedule interfaces are identified without formalising the complete external Acts. Source note: [section 20 and Schedule B1 reconciliation](source/b1-primary-source-reconciliation-section-20-and-schedule-2026-12-24.md). No Lean code changed in this source-only tranche; B2 and external-statute currency work remain open.
 
