@@ -19006,6 +19006,29 @@ example : ¬ Section3AEntryProcedureCompliant
   simp [Section3AEntryProcedureCompliant, NecessityAssessment.Determined,
     OpenTexturedEvidenceBasis.Supported, section3ATestSAPSMemberLink]
 
+/-- Positive force-path regression: force is permitted by the model
+only when refusal, resistance and a supported SAPS-member necessity
+assessment are all present. -/
+example : Section3ASAPSMemberDefinitionLinkedCompliant
+    { section3ATestSAPSMemberLink with
+      facts := { section3ATestSAPSMemberLink.facts with
+        occupierRefusedAdmission := True
+        resistanceAgainstEntry := True
+        forceUsed := True
+        forceNecessityAssessment := {
+          basis := {
+            evidenceSourceIdentified := True
+            factsAvailableAtDecision := True
+            relevantFactorsConsidered := True
+            reasonsRecorded := False }
+          decisionMaker := .sapsMember
+          necessityDetermined := True } } } := by
+  simp [Section3ASAPSMemberDefinitionLinkedCompliant,
+    Section3AMayEnter, Section3AEntryProcedureCompliant,
+    IsDvaSAPSMember, ReasonableSuspicionAssessment.Determined,
+    NecessityAssessment.Determined, OpenTexturedEvidenceBasis.Supported,
+    section3ATestSAPSMemberLink]
+
 /-- A different SAPS member cannot be substituted for the member who
 exercised the section 3A entry power. -/
 example : ¬ Section3ASAPSMemberDefinitionLinkedCompliant
