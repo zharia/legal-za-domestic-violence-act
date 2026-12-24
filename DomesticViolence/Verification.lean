@@ -11547,6 +11547,7 @@ example :
 example :
     Regulation18Compliant
       { requestCorrespondsSubstantiallyWithForm20 := True
+        requestRelief := .extension
         requestMarkedConfidential := True
         requestIdentifiesApplicationAndDirection := True
         requestIdentifiesProviderAndCourtContactChannels := True
