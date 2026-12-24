@@ -115,3 +115,12 @@ Typed communication evidence has now been added to the four identified harassmen
 
 
 **Disposition — RESOLVED (bounded communication-to-harassment tranche), 24 December 2026.** Exact-head CI [51647544684](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51647544684) passed at code head `f0024a42b079b4cb1e3005c1ac5131c08371632c`, including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The typed event/content classes and identity join are now accepted for the identified paragraph (c), (d), (h) and (i) routes. This closes U-084 only; it does not close all harassment semantics or the wider A5 52-term consumer audit.
+
+
+## Section 4 / section 5 consumer links — 24 December 2026
+
+The umbrella domestic-violence composition is now consumed in two distinct evidentiary settings:
+- Section 4(1): `Section4ComplainantAllegationLink` binds the complainant assessment to a typed allegation with matching principal parties and target, and a respondent/direct or statutory third-party actor route. It preserves allegation status; it does not require a final finding.
+- Section 5(2): `Section5InterimDomesticViolenceEvidenceLink` binds the incident classification and typed form evidence to the prima facie limb. It keeps the s 1 umbrella harm/reasonable-belief evidence separate from s 5(2)'s additional complainant-harm and immediate-necessity findings. It does not turn the prima facie threshold into a final merits test.
+
+Exact-head CI for these new consumers is pending. The model does not authenticate source evidence or decide admissibility / prima facie sufficiency. See `source/section-1-domestic-violence-consumer-links-sections-4-and-5-2026-12-24.md`.
