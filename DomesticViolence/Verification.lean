@@ -8963,18 +8963,31 @@ def section5bValidDirectionGateway : Section5BDirectionGateway :=
     necessaryToDetermineWhetherRespondentDisclosedCommunication := True
     providerBelievedAbleToFurnishParticulars := True }
 
+def section5bValidProviderLink : Section5BProviderDefinitionLink :=
+  { provider := {
+      personhood := .entity
+      licensedUnderEcaChapter3 := True
+      exemptedFromEcaChapter3Licensing := False
+      providesDvaElectronicCommunicationsService := True }
+    directionGateway := section5bValidDirectionGateway }
+
 example : Section5BDirectionCourtLinkedPermitted
-    section5bValidCourtLink section5bValidDirectionGateway := by
+    section5bValidProviderLink section5bValidCourtLink := by
   simp [Section5BDirectionCourtLinkedPermitted,
+    Section5BProviderDefinitionLinkedDirectionPermitted,
+    IsDvaElectronicCommunicationsServiceProvider,
     Section5BDirectionPermitted, Section5BCourtDefinitionLinked,
-    IsDvaCourt, section5bValidCourtLink, section5bValidDirectionGateway]
+    IsDvaCourt, section5bValidCourtLink, section5bValidProviderLink,
+    section5bValidDirectionGateway]
 
 example : ¬ Section5BDirectionCourtLinkedPermitted
-    section5bNonMagistratesCourtLink section5bValidDirectionGateway := by
+    section5bValidProviderLink section5bNonMagistratesCourtLink := by
   simp [Section5BDirectionCourtLinkedPermitted,
+    Section5BProviderDefinitionLinkedDirectionPermitted,
+    IsDvaElectronicCommunicationsServiceProvider,
     Section5BDirectionPermitted, Section5BCourtDefinitionLinked,
     IsDvaCourt, section5bNonMagistratesCourtLink,
-    section5bValidDirectionGateway]
+    section5bValidProviderLink, section5bValidDirectionGateway]
 
 
 end DomesticViolenceAct
