@@ -1912,3 +1912,14 @@ DVA s 1 “court” is now linked to both judicial powers in s 5B(1): adjournmen
 | s 18B(4) | Same | Mandatory prior Parliamentary submission before effect | `Section18BInstrumentLifecycleEstablished` / `Section18BFullDirectiveCompliant` | Distinct from s 19A's 12-month deadline and failure-reporting rules. |
 
 Source record: `source/b1-primary-source-reconciliation-section-18b-2026-12-24.md`. The older locator-ledger IDs are retained as extraction snapshots and are not interchangeable with the current canonical nested-register IDs. The plural statutory subject does not by itself settle whether compliance is evidenced by one combined Gazette notice or multiple coordinated instruments; the shared directive-set identity in the existing model remains a model-level assumption, not a B1 conclusion. No Lean code changed and no CI was run in this source-only increment.
+
+
+## Sections 19 and 19A — B1 source hierarchy and existing model anchors (24 December 2026)
+
+| Provision/source unit | Primary source/version | B1 hierarchy/legal effect | Existing Lean correspondence | Acceptance boundary |
+|---|---|---|---|---|
+| s 19 | Act 14/2021 s 25, GG 45824, folios 60–62; whole-section substitution effective 14 Apr 2023 | Permissive regulation-making power across the enumerated subjects; separate mandatory/conditional controls in subsection (2) | `Section19RegulationMatter`, `Section19MinisterialRegulationMakerFacts`, `Section19MinisterRegulationDefinitionLink` | Subject and Minister identity anchors exist; the full s 19(2) submission, finance-consultation and delegated offence semantics remain B2 gaps. |
+| s 19A(1) | Act 14/2021 s 26; insertion effective on publication 28 Jan 2022 | Separate directive submission, failure/reasons reporting and late-validity saving track; 12 months run from assent 25 Jan 2022 | `Section19AComplianceFacts`, `Section19AFailureReportFacts`, `Section19AInitialFailureReportCompliant`, `Section19AContinuingReportsCompliant`, `Section19ALateInstrumentValidityPreserved` | Actual directive submissions, reports and Parliament-determined later intervals remain unverified. |
+| s 19A(2) | Same | Separate scope-conditioned implementation-regulation submission, failure/reasons reporting and late-validity saving track | `Section19ARegulationScopeFacts`, `Section19ARegulationDutySatisfied`, `Section19ARegulationReportingDefinitionLink` | Actual qualifying regulations, Ministerial reports and intervals remain unverified. |
+
+Source record: `source/b1-primary-source-reconciliation-sections-19-and-19a-2026-12-24.md`. The s 19A assent-based 12-month submission/reporting framework is not collapsed into s 19's 14 April 2023 commencement or its pre-Gazette submission rule. The s 19A late-validity savings are not treated as deleting s 19(2)(a) or the s 18A/s 18B prior-effect conditions. Existing Lean anchors are candidate correspondences, not B2 closure. No Lean code changed and no CI was run in this source-only increment.
