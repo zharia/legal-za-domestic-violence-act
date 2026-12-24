@@ -951,3 +951,8 @@ The fixtures now use explicit simplification against the definitions. Corrected 
 ## Section 5B(7) absent-notification refinement — 24 December 2026
 
 The s 5B(11)(d) route now distinguishes a missing notification event from a notification event that is late or deficient. The offence remains conditional on the provider first having furnished information to the court. Added an explicit absent-notice regression. Latest code head: c5ea32dfa6ecb1ebb2b6c875028776b39ff6946c. Exact-head CI has not yet been returned for this refinement. Run 51668447468 concerns the preceding code head 21150761a1cca1bae3af0dc24d4a3d95f299cb87 and must not be treated as verification of the latest code.
+
+
+## Verification correction — section 5B regression proof fixtures (24 December 2026)
+
+Exact-head workflow 51668447468 for code head 21150761a1cca1bae3af0dc24d4a3d95f299cb87 passed the full Lean build but failed in executable model inventory on five section 5B regression fixtures using decide without synthesized Decidable instances. The fixtures now use explicit simp proofs against the relevant predicates. Latest code head: 9d5418775c30380a9fabbfa9fecde2365aeb8123. Exact-head CI for this latest head is pending; do not accept the tranche yet.
