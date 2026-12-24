@@ -5208,3 +5208,13 @@ Regressions cover the 13/14 April 2023 boundary, complainant/respondent/witness 
 Twelve s 19 statutory B1 units were checked against Act 116/1998, GG 19537 p. 20 and Act 14/2021 s 25, GG 45824 pp. 60–62. Source note: \`source/section-19-versioned-regulation-power-2026-12-24.md\`. Exact-head full CI passed [run 51466728868](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51466728868) against code head \`aaeb3f1a700f7d5859b254e857ddbc79c8680e10\`.
 
 AR-089 remains partial: the separate 2022/2025 delegated-instrument register and its complete source-version/legal-effect assessment remain open, as do full B1/B2 completion and independent legal review. The s 19 regulation-making power is not an assertion that every delegated regulation has been independently formalised.
+
+## Regulation 7(1A) — integrated Form 6A application-to-service information flow (24 December 2026)
+
+The prior model separately required a same-application Form 6A identity and prohibited Form 6A fields in a respondent-service bundle. This increment joins those facts into one `Regulation7Form6AInformationFlow`: the application, office-use record and respondent-service bundle share the same application identity; the office-use record is assigned to the office-use destination; the respondent bundle is assigned to the respondent-service destination and contains no Form 6A fields. The rule is applied prospectively from R.5966 publication on 7 March 2025.
+
+Positive/negative regressions include a concrete valid flow, a substituted respondent-bundle application identity and a non-empty respondent-facing Form 6A bundle. This closes the typed model join between application and information bundles; it does not prove the production ICMS/service-bundle assembly path enforces the rule.
+
+Source note: `source/regulation-7-form6a-integrated-information-flow-2026-12-24.md`; the R.3289 and Form 6A audit notes were updated. Exact-head full CI [51479331611](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51479331611) passed against code head `03344c1420eef205dd5e69aebd0214f53758d00a`, including pinned Lean build, proof-hole scan and executable model inventory.
+
+**Still open:** D4 required/optional and conditional field semantics; exact field-level source reconciliation; actual capture/storage/service integration; full delegated-instrument source/effect assessment; and independent legal review. R.5966 and AR-089 remain partial.
