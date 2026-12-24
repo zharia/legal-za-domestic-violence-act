@@ -18016,6 +18016,122 @@ example :
   simp [Section8ComplainantInformationDuty]
 
 
+/-! ## Section 2A(2)(c): further-services report continuity -/
+
+def section2aFurtherServicesIdentityExample : Section2AFurtherServicesReportLink :=
+  { reportFacts := {
+      protectedClass := .child
+      reporterIsFunctionary := True
+      obtainedInCourseOfDuties := True
+      informationEvaluated := True
+      reasonableGroundsBeliefOrSuspicion := {
+        basis := {
+          evidenceSourceIdentified := True
+          factsAvailableAtDecision := True
+          relevantFactorsConsidered := True
+          reasonsRecorded := True }
+        decisionMaker := .functionary
+        beliefOnReasonableGrounds := True
+        suspicionOnReasonableGrounds := False }
+      reportCompletedWithoutDelay := True
+      prescribedFormUsed := True
+      reasonsRecorded := True
+      recipient := .socialWorker
+      submittedInPrescribedManner := True
+      riskAssessmentConducted := True
+      reportIdentity := some 2401
+      reporterIdentity := some 2402 }
+    furtherServicesFacts := {
+      compliantReport := True
+      riskAssessmentEvaluated := True
+      servicesProvidedOrReferralMade := True
+      reportIdentity := some 2401
+      reporterIdentity := some 2402 }
+    reportIdentity := 2401
+    reporterIdentity := 2402 }
+
+/-- Further services remain linked to the very report and functionary that
+satisfied the mandatory section 2A reporting route. -/
+example : Section2AFurtherServicesReportLinked
+    section2aFurtherServicesIdentityExample := by
+  simp [Section2AFurtherServicesReportLinked, Section2AMayProvideFurtherServices,
+    Section2ACompliant, section2aFurtherServicesIdentityExample,
+    ReasonableGroundsAssessment.FunctionaryDetermined]
+
+/-- A service/referral record for a different report cannot be attached to
+the completed report merely because both records otherwise qualify. -/
+example : ¬ Section2AFurtherServicesReportLinked
+    { section2aFurtherServicesIdentityExample with
+      furtherServicesFacts := {
+        compliantReport := True
+        riskAssessmentEvaluated := True
+        servicesProvidedOrReferralMade := True
+        reportIdentity := some 999
+        reporterIdentity := some 2402 } } := by
+  simp [Section2AFurtherServicesReportLinked, Section2AMayProvideFurtherServices,
+    Section2ACompliant, section2aFurtherServicesIdentityExample,
+    ReasonableGroundsAssessment.FunctionaryDetermined]
+
+/-! ## Section 2B(1)–(2): independent recipient-stage identities -/
+
+def section2bDistinctRecipientStagesExample : Section2BRecipientDefinitionLink :=
+  { facts := {
+      notSection2AFunctionaryCircumstances := True
+      reporterIsAdult := True
+      protectedClass := .child
+      knows := True
+      reasonableGroundsAssessment := {
+        basis := {
+          evidenceSourceIdentified := True
+          factsAvailableAtDecision := True
+          relevantFactorsConsidered := True
+          reasonsRecorded := True }
+        decisionMaker := .adultReporter
+        beliefOnReasonableGrounds := True
+        suspicionOnReasonableGrounds := False }
+      reportMadeAsSoonAsPossible := True
+      prescribedFormUsed := True
+      reasonsRecorded := True
+      initialRecipient := .socialWorker
+      initialRecipientIdentity := some 2501
+      submissionRecipient := .sapsMember
+      submissionRecipientIdentity := some 2502
+      submittedInPrescribedManner := True }
+    initialRecipientEvidence := .socialWorker 2501 {
+      registeredUnderSocialServiceProfessionsActSection17 := True }
+    submissionRecipientLink := {
+      qualificationIdentity := 2502
+      qualification := .sapsMember {
+        qualifiesAsMemberUnderSAPSActSection1 := True } } }
+
+/-- The initial social-worker recipient and later SAPS-member submission
+recipient are each independently qualified. Their identities may differ;
+the model does not invent a same-person requirement across the stages. -/
+example : Section2BRecipientDefinitionLinkedCompliant
+    section2bDistinctRecipientStagesExample := by
+  simp [Section2BRecipientDefinitionLinkedCompliant,
+    Section2BCompliant, Section2BReportingEpistemicTrigger,
+    Section2BInitialRecipientDefinitionLinked,
+    ReportRecipientDefinitionLinked, ReportRecipientQualificationMatches,
+    IsDvaSocialWorker, IsDvaSAPSMember,
+    section2bDistinctRecipientStagesExample,
+    ReasonableGroundsAssessment.AdultReporterDetermined]
+
+/-- A mismatched initial social-worker identity is rejected even where the
+later submission recipient remains correctly qualified. -/
+example : ¬ Section2BRecipientDefinitionLinkedCompliant
+    { section2bDistinctRecipientStagesExample with
+      initialRecipientEvidence := .socialWorker 2509 {
+        registeredUnderSocialServiceProfessionsActSection17 := True } } := by
+  simp [Section2BRecipientDefinitionLinkedCompliant,
+    Section2BCompliant, Section2BReportingEpistemicTrigger,
+    Section2BInitialRecipientDefinitionLinked,
+    ReportRecipientDefinitionLinked, ReportRecipientQualificationMatches,
+    IsDvaSocialWorker, IsDvaSAPSMember,
+    section2bDistinctRecipientStagesExample,
+    ReasonableGroundsAssessment.AdultReporterDetermined]
+
+
 /-! ## Sections 2A and 2B — defined report-recipient regressions -/
 
 def section2TestSocialWorkerRecipientLink : ReportRecipientDefinitionLink :=
