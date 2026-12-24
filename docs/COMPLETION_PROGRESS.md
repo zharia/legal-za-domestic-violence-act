@@ -5454,3 +5454,10 @@ Source records updated: `source/act14-section-1-official-copy-corrigendum-check.
 The exact-head code increment `5bbda98a6ccbf8960b637ba1062cea9940415a05` passed full CI [51610978458](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51610978458). Regulation 30 Form 38 and Regulation 31 Form 39 now link the same case, application, parties, applicant, existing order and requested relief. Regulation 33 distinguishes the appeal/review register from ICMS and repository capture. Regulation 34 preserves discretion in State payment of service costs and models the one-or-both-party means test and witness-assistance reference.
 
 Source note: `source/regulations-30-34-variation-appeal-assistance-2026-12-24.md`. This is supplementary C/D progress only. **A1 remains the earliest incomplete gate and the controlling execution priority.** The whole Act and the complete delegated-instrument source-unit audit remain open.
+
+
+## A3 section 6A evidence-gate hardening — 24 December 2026
+
+The commencement evidence model was tightened after review showed that the previous evidence-derived status function accepted any populated `Option` constructor, including records with empty locators. `Section6AProclamationEvidenceComplete` now checks that all five required locator fields are non-empty; `section6AStatusFromEvidence` remains awaiting proclamation for incomplete records. Two negative regressions cover missing Gazette-source and missing express commencement-date values.
+
+The first implementation used a proposition-valued conditional and failed CI because Lean could not synthesize the required `Decidable` instance. This was corrected by expressing the completeness check as an executable `Bool`. The corrected code is at `391c4d6d41c29cefb9303907f70847e32415ecf2`, with regressions at `d45ee8c9cdec3df29d12172feedfa75e7468136c`. Corrected exact-head workflow [51611943866](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51611943866) had passed the Lean build; model-inventory execution was still in progress when recorded. No whole-Act or A1 closure is claimed.
