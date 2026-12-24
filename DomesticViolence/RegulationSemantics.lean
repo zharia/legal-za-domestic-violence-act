@@ -1863,6 +1863,10 @@ def Regulation30Form38ContentComplete (f : Regulation30Form38Content) : Prop :=
   f.oathOrAffirmationCertificationCompleted ∧ f.commissionerOfOathsParticularsRecorded
 
 structure Regulation30IdentityLink where
+  caseIdentity : Nat
+  caseIdentityInForm38 : Nat
+  applicationIdentity : Nat
+  applicationIdentityInForm38 : Nat
   applicantRole : Regulation30ApplicantRole
   applicantIdentity : Nat
   complainantIdentity : Nat
@@ -1874,6 +1878,8 @@ structure Regulation30IdentityLink where
   otherPartyIdentityInForwardedCopy : Nat
 
 def Regulation30IdentityLinked (i : Regulation30IdentityLink) : Prop :=
+  i.caseIdentity = i.caseIdentityInForm38 ∧
+  i.applicationIdentity = i.applicationIdentityInForm38 ∧
   i.applicantIdentity = i.applicantIdentityInForm38 ∧
   i.existingProtectionOrderIdentity = i.orderIdentityInForm38 ∧
   (match i.applicantRole with
@@ -1907,6 +1913,7 @@ inductive Regulation31CourtOutcome
 structure Regulation31Form39Content where
   courtOutcome : Regulation31CourtOutcome
   applicantRole : Regulation30ApplicantRole
+  requestedRelief : Regulation30RequestedRelief
   identifiesCourtAndCase : Prop
   identifiesComplainantAndRespondent : Prop
   identifiesExistingProtectionOrderAndDate : Prop
@@ -1936,6 +1943,10 @@ def Regulation31PartyForwardingCompliant (f : Regulation31PartyForwarding) : Pro
   (f.deliveryMode = .inPerson → f.certifiedCopyHandedIfInPerson)
 
 structure Regulation31IdentityLink where
+  caseIdentity : Nat
+  caseIdentityInForm39 : Nat
+  applicationIdentity : Nat
+  applicationIdentityInForm39 : Nat
   complainantIdentity : Nat
   complainantIdentityInForm39 : Nat
   respondentIdentity : Nat
@@ -1953,6 +1964,8 @@ structure Regulation31IdentityLink where
   clerkIdentityInRespondentForwarding : Nat
 
 def Regulation31IdentityLinked (i : Regulation31IdentityLink) : Prop :=
+  i.caseIdentity = i.caseIdentityInForm39 ∧
+  i.applicationIdentity = i.applicationIdentityInForm39 ∧
   i.complainantIdentity = i.complainantIdentityInForm39 ∧
   i.respondentIdentity = i.respondentIdentityInForm39 ∧
   i.applicantIdentity = i.applicantIdentityInForm39 ∧
@@ -1985,6 +1998,28 @@ def Regulation31Compliant (n : Regulation31VariationNotice) : Prop :=
   n.respondentForwarding.clerkIdentity = n.identity.clerkIdentity ∧
   Regulation31PartyForwardingCompliant n.complainantForwarding ∧
   Regulation31PartyForwardingCompliant n.respondentForwarding
+
+/-- End-to-end Regulation 30–31 continuity: the Form 39 notice concerns
+the same case, application, parties, applicant and protection order as
+the Form 38 filing, and records the relief for which that applicant applied.
+The court's actual outcome remains a separate field and need not equal the
+requested relief. -/
+structure Regulation30To31Workflow where
+  application : Regulation30VariationApplication
+  notice : Regulation31VariationNotice
+
+def Regulation30To31WorkflowCompliant (w : Regulation30To31Workflow) : Prop :=
+  Regulation30Compliant w.application ∧
+  Regulation31Compliant w.notice ∧
+  w.application.identity.caseIdentity = w.notice.identity.caseIdentity ∧
+  w.application.identity.applicationIdentity = w.notice.identity.applicationIdentity ∧
+  w.application.identity.complainantIdentity = w.notice.identity.complainantIdentity ∧
+  w.application.identity.respondentIdentity = w.notice.identity.respondentIdentity ∧
+  w.application.identity.applicantRole = w.notice.identity.applicantRole ∧
+  w.application.identity.applicantIdentity = w.notice.identity.applicantIdentity ∧
+  w.application.identity.existingProtectionOrderIdentity =
+    w.notice.identity.existingProtectionOrderIdentity ∧
+  w.application.requestedRelief = w.notice.form39.requestedRelief
 
 /-- Identity continuity for one appeal/review record. Regulation 33
 requires a register entry for notices, outcomes and related court orders;
