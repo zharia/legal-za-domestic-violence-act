@@ -10226,6 +10226,72 @@ example : ¬ Section6FurtherEvidenceLifecycleCompliant
   simp [Section6FurtherEvidenceLifecycleCompliant]
 
 
+
+/-! ## Section 5B(6): provider challenge identity and evidence-record continuity -/
+
+def section5BRemovalChallengeBaseFacts : Section5BRemovalChallengeFacts :=
+  { removalOrderServedOnProvider := True
+    daysFromService := 14
+    providerAppliesToVaryOrSetAside := True
+    prescribedAffidavitFiled := True
+    courtConsidersAsSoonAsReasonablyPossible := True
+    courtRequestsAdditionalAffidavit := True
+    additionalAffidavitReceived := True
+    additionalAffidavitFormsPartOfRecord := True
+    goodCauseAssessment := {
+      basis := {
+        evidenceSourceIdentified := True
+        factsAvailableAtDecision := True
+        relevantFactorsConsidered := True
+        reasonsRecorded := True }
+      decisionMaker := .court
+      goodCauseFound := False }
+    courtVariesOrSetsAside := False
+    providerInformedOfOutcome := False }
+
+def section5BRemovalChallengeIdentityExample :
+    Section5BRemovalChallengeProviderIdentityLink :=
+  { facts := section5BRemovalChallengeBaseFacts
+    removalOrderRecipientIdentity := 501
+    providerServedWithOrderIdentity := 501
+    challengeApplicantProviderIdentity := 501
+    outcomeNotifiedProviderIdentity := 501 }
+
+example : Section5BRemovalChallengeProviderIdentityLinked
+    section5BRemovalChallengeIdentityExample := by
+  simp [Section5BRemovalChallengeProviderIdentityLinked,
+    Section5BRemovalChallengeInTime, Section5BRemovalChallengeCompliant,
+    section5BRemovalChallengeIdentityExample,
+    section5BRemovalChallengeBaseFacts,
+    GoodCauseAssessment.CourtDetermined]
+
+example : ¬ Section5BRemovalChallengeProviderIdentityLinked
+    { section5BRemovalChallengeIdentityExample with
+        challengeApplicantProviderIdentity := 777 } := by
+  simp [Section5BRemovalChallengeProviderIdentityLinked,
+    Section5BRemovalChallengeInTime, Section5BRemovalChallengeCompliant,
+    section5BRemovalChallengeIdentityExample,
+    section5BRemovalChallengeBaseFacts,
+    GoodCauseAssessment.CourtDetermined]
+
+example : Section5BRemovalChallengeEvidenceLinkedCompliant
+    { facts := section5BRemovalChallengeBaseFacts
+      additionalAffidavitIdentity := 601
+      recordEvidenceIdentity := 601 } := by
+  simp [Section5BRemovalChallengeEvidenceLinkedCompliant,
+    Section5BRemovalChallengeCompliant,
+    section5BRemovalChallengeBaseFacts,
+    GoodCauseAssessment.CourtDetermined]
+
+example : ¬ Section5BRemovalChallengeEvidenceLinkedCompliant
+    { facts := section5BRemovalChallengeBaseFacts
+      additionalAffidavitIdentity := 601
+      recordEvidenceIdentity := 602 } := by
+  simp [Section5BRemovalChallengeEvidenceLinkedCompliant,
+    Section5BRemovalChallengeCompliant,
+    section5BRemovalChallengeBaseFacts,
+    GoodCauseAssessment.CourtDetermined]
+
 end DomesticViolenceAct
 
 
