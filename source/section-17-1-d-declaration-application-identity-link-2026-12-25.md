@@ -22,4 +22,4 @@ Positive post-commencement declaration/application/declarant case. Negative case
 
 ## Verification
 
-Code head: `7a04203c82cfdd08350a0ca40e49d426addf2f39`. Exact-head CI pending. This closes the bounded declaration/application identity interface only; criminal proof, source-unit reconciliation and independent legal review remain open.
+Code head: `19eb7bb8a33a1ce57a6f5c084d6a3408ed080c17`. Exact-head CI pending. This closes the bounded declaration/application identity interface only; criminal proof, source-unit reconciliation and independent legal review remain open.
