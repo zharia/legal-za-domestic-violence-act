@@ -1053,3 +1053,6 @@ The s 1 “court” definition is now linked to the three mandatory final-order 
 
 
 **Section 10(1)(a) court-definition consumer:** the court holding the final s 6 order and receiving written notice is now linked to the section 1 DVA-court qualification. The existing applicant, order and notice-recipient identity checks are preserved. Source: [section 10 court-definition link](source/section-1-court-definition-section-10-application-link-2026-12-25.md). Code head `d60f8d202eb93dc7b07eb5c04fd47b5ce7ceb818`; exact-head CI queued.
+
+
+**Section 11(1)(a) court-definition consumer:** discretionary permission for an otherwise unlisted attendee and interests-of-justice exclusion now require a court satisfying the section 1 DVA-court definition. Enumerated attendee classes remain independent of that discretionary gate. Source: [section 11 attendance court-definition link](source/section-1-court-definition-section-11-attendance-link-2026-12-25.md). Code head `29790f84a120e7b3559e5b6e865f0d195e92a121`; exact-head CI pending.
