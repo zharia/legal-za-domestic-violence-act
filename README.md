@@ -1,3 +1,12 @@
+## Latest formalisation increment — sections 4–6 evidence continuity (25 December 2026)
+
+Two further Act-level links have been implemented directly on `main`:
+
+- Section 5(1) additional evidence now remains the same selected item when considered as prior evidence at the section 6 hearing, across both the section 6(1A) no-interim route and section 6(2) opposed hearing. The link activates only when additional evidence was actually received and considered.
+- Section 4(7)(b) ordinary-route submission now correlates the complete set of captured supporting affidavits with the set submitted to court. The urgent direct route does not acquire the ordinary submission duty.
+
+Source note: [section 4–6 evidence continuity](source/section-4-to-6-evidence-continuity-2026-12-25.md). Exact-head full CI for code head `24900931046ddc8f01f6598b1bcc483faad31411` is [workflow 51675242674](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51675242674); its result is pending. These increments do not close U-082 or U-087. Formalisation remains incomplete.
+
 # Lean formalisation application
 
 ## Latest Act-level identity tranche — section 5B(6) and section 17(3) (24 December 2026)
