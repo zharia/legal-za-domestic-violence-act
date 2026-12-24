@@ -742,3 +742,8 @@ The section 1 “communication” B1 parent is validated. Its four identified ha
 The earlier CI attempts failed because the regression simplification sets did not unfold the new typed qualification predicates. The proof lists were corrected at code head f0024a42b079b4cb1e3005c1ac5131c08371632c. Exact-head CI [51647544684](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51647544684) was queued at this update. Do not close U-084 until the full model inventory passes.
 
 **Immediate next task:** inspect exact-head CI 51647544684. If it passes, close U-084 as a bounded s 1 communication → harassment consumer tranche, then continue to the next unvalidated s 1 definition. Keep the 52-term A5 audit, A1/A3 gates and independent legal review open. Continue on main; no branches or PRs.
+
+
+**U-084 acceptance:** exact-head CI [51647544684](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51647544684) passed at code head `f0024a42b079b4cb1e3005c1ac5131c08371632c`, including full executable model inventory. The typed communication/event evidence and identity joins for harassment paragraphs (c), (d), (h) and (i) are accepted. U-084 is resolved for this bounded tranche; the complete harassment audit and A5 remain open.
+
+**Next task:** continue the section 1 B1 sequence with the “complainant” definition (canonical parent candidate DVA:s1-def:L142:complainant). Verify its enacted wording and parent hierarchy against the existing exact collation, then audit its current Lean predicate and actual consumers before changing code. Keep A1/B1/B2/A5 boundaries explicit. Continue on main; no branches or PRs.
