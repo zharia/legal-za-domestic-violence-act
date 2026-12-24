@@ -12,6 +12,12 @@ The next task must be selected from the [controlling checklist](docs/OUTSTANDING
 
 
 
+## Latest execution — Regulations 21–22 (24 December 2026)
+
+Regulation 21 now composes its provider-change notice and list-distribution requirements with the Act's s 5B(8) provider-list content, maintenance and all-courts availability predicates. The model links provider/change notice, list/version, amendments and recipient identities, while preserving the distinction between the Communications DG and Justice DG. Regulation 22 now models the Form 28 State refund order, prior payment order, actual State payment, amount and each prescribed recipient/no-refund outcome. Exact-head full CI [51584964736](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51584964736) passed against code head `7af61400a28f643aec2d0caf3d41c69557229291`.
+
+Source audit and limitations: [Regulations 21–22 source/model record](source/regulations-21-22-ecsp-list-refund-2026-12-24.md) and [subregulation unit ledger](source/r3289-subregulation-unit-ledger-2026-12-24.md). **Next:** Regulation 23 final-order route and Regulation 32 service integration, then Regulations 24–31. Whole-Act completion remains open.
+
 ## Whole-Act completion status — 23 December 2026
 
 A repository-wide coverage audit has confirmed that the structural inventories and definition anchors are not equivalent to complete paragraph-level legal formalisation. **The Act is not yet fully formalised.** A1 and B1/B2 remain open; A3/A5 and B3–B10 remain partial. The required paragraph-level ledger and source-unit-to-semantic-rule reconciliation are now the next controlling tasks. See [the whole-Act formalisation gap audit](source/whole-act-formalisation-gap-audit-2026-12-23.md) and [the controlling checklist](docs/OUTSTANDING_WORK_CHECKLIST.md).

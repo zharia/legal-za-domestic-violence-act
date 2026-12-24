@@ -5365,3 +5365,14 @@ Regulation 20 now has explicit joins for the Form 23 removal order, Form 24 prov
 The model preserves Form 24 filing as a filing with the clerk rather than misclassifying it as third-party service. Form 25/26 confidentiality is not assumed: those forms are not labelled confidential in the Annexure, unlike Forms 20/21.
 
 Exact-head full CI [51583375303](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51583375303) passed against `87f192e323b83a4e1454a6058c0d998ea5967c27`. Source note: `source/regulation-20-removal-challenge-evidence-2026-12-24.md`. Whole-Act formalisation remains incomplete.
+
+
+## Regulations 21–22 — ECSP list governance and State refund (24 December 2026)
+
+Regulation 21's provider-change notice and list-distribution rules are now joined to the Act-level s 5B(8) provider-list predicate. The joined compliance requires the list compilation/maintenance and all required particulars (provider name and physical/postal addresses, email, telephone/facsimile, responsible persons), change notification without undue delay, and availability to all courts without undue delay. The identity model links the same provider and changed particulars to the written notice; the same list/version and amendments to the internal website and Justice DG delivery; and the correct recipient at each stage. It preserves distinct Communications DG and Justice DG identities rather than equating the two offices.
+
+Regulation 22's Form 28 join now models the prior State payment order and actual payment, matter/provider/payment identity continuity, amount, and each form choice: complainant, person acting on behalf of complainant, respondent, or no refund to State. It requires the refund amount to correspond to State-paid costs and the recipient to match the selected matter participant. Tests cover four positive outcomes and negative amount, recipient, unpaid-cost and prior-order mismatch cases.
+
+Source note: `source/regulations-21-22-ecsp-list-refund-2026-12-24.md`; source-unit ledger updated. Exact-head full CI [51584964736](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51584964736) passed against `7af61400a28f643aec2d0caf3d41c69557229291`, including build, proof-hole checks and executable model inventory. The earlier intermediate run [51584588186](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51584588186) failed on a nonexistent test helper identifier; corrected before the successful run.
+
+**Next:** Regulation 23 Form 29/Form 30 final-order route and Regulation 32 respondent/complainant service joins, then Regulations 24–31. Whole-Act completion remains open.

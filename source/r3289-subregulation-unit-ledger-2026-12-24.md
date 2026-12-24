@@ -91,3 +91,19 @@ The model does not yet calculate court-day deadlines or establish evidential tru
 | R3289:32(2), (7)–(12) | Regulation 32 service and proof | Clerk authority, return, electronic proof and retention. | Consumed by Form 23, Form 25 and Form 27 service joins. |
 
 Form 24 remains a filing to the clerk, not a Regulation 32 service event. The numeric deadline predicates do not calculate actual calendar timestamps. Form-level field-by-field reconciliation remains open. Regulations 21–31 and full Regulations 1–37 reconciliation remain outstanding. Source note: `source/regulation-20-removal-challenge-evidence-2026-12-24.md`.
+
+
+## Regulations 21–22 source-unit disposition — 24 December 2026
+
+| Source-unit ID | Enacted unit | Semantic content | Lean disposition at code head 7af61400a28f643aec2d0caf3d41c69557229291 |
+|---|---|---|---|
+| R3289:21(1) | Regulation 21(1) | Provider notifies Communications and Digital Technologies DG in writing when particulars change. | Conditional written-notice duty; provider and changed-particulars identities are linked to the notice. |
+| R3289:21(2)(a) | Regulation 21(2)(a) | Provider list and subsequent amendments available on the department's internal website. | List/version and amendment identity are linked to the published list; joined to the Act s 5B(8) list-content/maintenance predicate. |
+| R3289:21(2)(b) | Regulation 21(2)(b) | Communications DG emails or hand-delivers the list to the Justice DG. | Email/hand delivery mode represented; list/version continuity and intended recipient identity are linked. Communications DG and Justice DG identities remain distinct. |
+| R3289:22 | Regulation 22 | State tariff refund order substantially corresponds with Form 28. | Form 28 join models prior State payment order, actual State payment, matter/payment identities, provider, amount and each recipient/no-refund alternative. |
+
+The Regulation 21 join consumes `Section5BProviderListFacts`/`Section5BProviderListCompliant` from `ElectronicCommunications.lean`, so the same list workflow is subject to the Act's s 5B(8) requirements for compilation/maintenance, provider particulars (name, physical/postal addresses, email, telephone/facsimile, responsible persons), change notification without undue delay and availability to all courts without undue delay. The identity join distinguishes the Communications DG's receipt of the provider's change notice from the separate Justice DG destination for the distributed list.
+
+Regulation 22 tests include positive complainant, representative, respondent and no-refund branches, plus negative amount, recipient, unpaid-State-costs and prior-payment-order mismatch cases. This remains a bounded model increment; it does not verify a real-world provider list, departmental distribution or payment evidence.
+
+Source note: `source/regulations-21-22-ecsp-list-refund-2026-12-24.md`. Exact-head full CI [51584964736](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51584964736) passed against `7af61400a28f643aec2d0caf3d41c69557229291`. Regulations 23–31 and the full Regulations 1–37 source-to-predicate reconciliation remain outstanding.

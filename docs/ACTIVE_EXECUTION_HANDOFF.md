@@ -6,8 +6,8 @@
 **Verified SCA semantic code head:** `0c23db3777bcb43a0ddbd16c33298b08109b7959` — exact-head full CI [51553349213](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51553349213) passed.  
 **Verified SCA source-anchor code head:** `c6e2179598811850f430d41b3c89aa9e0f048c7b` — exact-head full CI [51553602565](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51553602565) passed.  
 **Verified PHA s 10(5)(a) semantic code head:** `4edf9bb1b87485235fa51356fdac7fa6b21e97c8` — exact-head full CI [51554013413](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51554013413) passed.  
-**Latest verified code head:** `5128ae5ff085f6664908faa8e1ea3a1750c38660` — Regulations 15–17 ECSP service and filing workflows formalised with provider, direction, liable-person, application and capture identity links; exact-head full CI [51576652986](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51576652986) passed, including executable model inventory.  
-**Main branch continuity:** verified code head `5128ae5ff085f6664908faa8e1ea3a1750c38660` is the current code head at this reconciliation. Fetch current `main` before the next write.  
+**Latest verified code head:** `7af61400a28f643aec2d0caf3d41c69557229291` — Regulations 21–22 joined to Act s 5B(8) provider-list duties and Form 28 State refund semantics; exact-head full CI [51584964736](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51584964736) passed, including executable model inventory.  
+**Main branch continuity:** verified code head `7af61400a28f643aec2d0caf3d41c69557229291` is the current code head at this reconciliation. Fetch current `main` before the next write.  
 **Mission status:** INCOMPLETE. The required outcome is a complete, source-traceable Lean formalisation of the whole Domestic Violence Act 116 of 1998, including amendments, inserted provisions, Schedule, exceptions, discretion, actors, duties, remedies, offences, penalties and commencement/version effects. Do not stop after a progress report or a passing build.
 
 ## 1. Exact task
@@ -412,3 +412,16 @@ Form 23 is now joined to Regulation 32 electronic service by the court-identifie
 Regression coverage includes wrong provider, substituted order/request identity, late Form 23 service, late Form 24 challenge, and wrong Form 27 recipient. Exact-head full CI [51583375303](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51583375303) passed against code head `87f192e323b83a4e1454a6058c0d998ea5967c27`, including executable model inventory.
 
 Source note: `source/regulation-20-removal-challenge-evidence-2026-12-24.md`. Next: complete Regulations 21–22 and then continue Regulations 23–31. Whole-Act completion remains open.
+
+
+## Regulations 21–22 — provider-list governance and Form 28 refund semantics (24 December 2026)
+
+**Completed bounded increment:** Regulation 21 now composes its written provider-change notice, internal-website list and DG-to-DG distribution rules with the existing Act s 5B(8) provider-list predicate. The model consumes list compilation/maintenance, the five required categories of provider particulars, notification without undue delay and availability to all courts without undue delay. It links provider/change-notice, changed particulars, list/version, amendments and destinations. It explicitly distinguishes the Communications DG from the Justice DG; an initial incorrect equality between those offices was removed and replaced with role-specific recipient links. A positive regression proves that distinct DG identities are accepted; negative regressions reject substituted identities and missing all-courts availability.
+
+Regulation 22's Form 28 join now records the prior State payment order, actual State payment, same case/application/payment/provider identity, amount, and the four prescribed outcomes: refund to complainant, person acting on behalf of complainant, respondent, or no refund to State. It requires amount consistency and decision-specific recipient identity. Regressions cover all four positive outcomes and negative amount, recipient, unpaid-cost and prior-order mismatch cases.
+
+Source note: `source/regulations-21-22-ecsp-list-refund-2026-12-24.md`; source-unit ledger: `source/r3289-subregulation-unit-ledger-2026-12-24.md`. Exact-head full CI [51584964736](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51584964736) passed against code head `7af61400a28f643aec2d0caf3d41c69557229291`, including Lean build, proof-hole checks and executable model inventory.
+
+An intermediate code run [51584588186](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51584588186) failed because a new positive regression referred to a nonexistent helper theorem. The proof was corrected to unfold and establish the compliance predicate directly. The corrected exact-head run above passed.
+
+**Next executable task:** Regulation 23 final-order and service integration. Distinguish Form 29 (interim order previously issued) from Form 30 (no interim order or Criminal Procedure Act s 60(12) route), then join respondent and complainant instruments/returns to Regulation 32, preserving distinct recipients, case/order identity and capture. Continue Regulations 24–31 in source order. The complete Regulations 1–37 source-unit audit and whole-Act formalisation remain incomplete.

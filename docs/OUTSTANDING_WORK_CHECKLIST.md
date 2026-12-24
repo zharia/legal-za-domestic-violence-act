@@ -1805,3 +1805,12 @@ Exact-head full CI [51580676451](https://github.com/zharia/legal-za-domestic-vio
 Exact-head full CI [51583375303](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51583375303) passed against `87f192e323b83a4e1454a6058c0d998ea5967c27`. Source note: `source/regulation-20-removal-challenge-evidence-2026-12-24.md`.
 
 **Next executable task:** Regulations 21–22 source-to-model audit and joins; then Regulations 23–31. Whole-Act completion remains open.
+
+
+## Latest verified increment — Regulations 21–22 (24 December 2026)
+
+Regulation 21 now composes with Act s 5B(8): required provider-list particulars, compilation/maintenance, provider change notice without undue delay and availability to all courts are part of the joined predicate. The change notice is linked to the provider and changed particulars; website and Justice DG copies share list/version and amendment identity. The Communications DG and Justice DG are distinct statutory offices and are not equated. Regulation 22's Form 28 model binds the prior State payment order, actual payment, matter/provider/payment identities, amount and the complainant/representative/respondent/no-refund alternatives. Positive and negative regressions cover the four outcomes and mismatched amount, recipient, unpaid State costs and prior payment order.
+
+Exact-head full CI [51584964736](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51584964736) passed against code head `7af61400a28f643aec2d0caf3d41c69557229291`. Source note: `source/regulations-21-22-ecsp-list-refund-2026-12-24.md`; source-unit ledger updated. An intermediate run [51584588186](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51584588186) caught a nonexistent helper identifier in a regression; corrected and reverified.
+
+**Next executable task:** Regulation 23 Form 29/Form 30 route and Regulation 32 service joins; then Regulations 24–31 in source order. The complete R.3289 source-unit audit and whole-Act completion remain open.
