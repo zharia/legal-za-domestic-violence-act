@@ -2188,3 +2188,12 @@ The previous s 1 definition-to-report increment passed full workflow 51678117508
 ## A5 — Section 1 “court” definition → section 5C existing/reciprocal-order powers — 25 December 2026
 
 `Section5CCourtDefinitionLink` now binds each activated s 5C court function (prior-order inquiry, same-party pending-application directions, and existing-order recording/non-contradiction or urgent override) to the same application court and a `CourtQualification` satisfying `IsDvaCourt`. Regressions cover a positive qualified court, a non-Magistrates' Court, a different court for the pending-application direction, and the no-trigger boundary. Source note: `source/section-1-court-definition-section-5c-existing-orders-link-2026-12-25.md`. Code head `ebb057e9126471f9ee3b3cf6640a58ae83a175c8`; exact-head CI pending. This closes only the s 5C court-definition consumer, not all judicial-power consumers or A5.
+
+
+## A5 — Section 1 “court” definition → section 6 final-order decisions — 25 December 2026
+
+`Section6FinalOrderCourtDefinitionLink` now joins the proceeding court, final-order decision-maker and section 1 qualification record for the three mandatory final-order routes in s 6(1), (1A) and (4). The distinct prima facie and balance-of-probabilities thresholds remain unchanged. Regressions cover all three positive routes, a non-Magistrates' Court and decision-court identity mismatch. Source note: `source/section-1-court-definition-section-6-final-order-link-2026-12-25.md`. Code head `e180623560b7bc69c45290f1b7667b7beb94ca0c`; exact-head CI pending. Other s 6 court powers and A5 remain open.
+
+## B2 — Section 6(2A)(b) discretionary discharge polarity correction — 25 December 2026
+
+Corrected `Section6InterimDischargePermitted`: an exercised discharge must follow the complainant's absence on the extended date, but that absence does not compel discharge. Added positive exercise, valid non-exercise and invalid-trigger regressions. The mandatory extension/notice duties in s 6(2A)(a) are unchanged. Source note: `source/section-6-2a-discretionary-discharge-correction-2026-12-25.md`. Code head `ff9a069d452e0662719f09d903d166453e60bc0c`; its exact-head CI must be superseded by the later combined code-head CI before acceptance.
