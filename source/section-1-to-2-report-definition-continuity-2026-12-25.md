@@ -1,0 +1,21 @@
+# Section 1 definition-to-report continuity — 25 December 2026
+
+## Task 1 — section 2A report-to-definition join
+
+Added incident and complainant identity keys to `Section2AReportFacts` and introduced `Section2AReportDefinitionLink`. A linked s 2A report must satisfy the existing functionary reporting duty, its section 1 `DomesticViolenceDefinitionFacts` must qualify, and the report's incident and complainant identity keys must match the classification's incident and target. Theorems expose both identity requirements. Regressions cover a valid link, a different incident, a different complainant, and definition evidence that fails the separate harm/reasonable-belief threshold.
+
+## Task 2 — section 2B report-to-definition join
+
+Added the equivalent incident and complainant identity keys to `Section2BReportFacts` and introduced `Section2BReportDefinitionLink`. The residual adult route must remain compliant, the same section 1 definition must qualify, and the report's incident and complainant identities must match the definition classification. A valid path and wrong-complainant rejection are tested. This does not alter the adult reporter or the distinct recipient-stage qualifications.
+
+## Verification
+
+Code commits:
+- `520acd2d418302f121888b4e3dd89613007c9580` — reporting structures and links.
+- `eca78df44f301f3a8576472fadd4e2729b358fa0` — regressions.
+
+The preceding s 2A(2)(c)/s 2B recipient-stage increment passed exact-head workflow [51677340679](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51677340679), including executable model inventory. No workflow run has yet been returned for the present code head; acceptance is withheld until exact-head CI passes.
+
+## Boundaries
+
+The identity fields are model correlation keys, not authenticated identities. A report-to-definition link does not establish the truth of the report, admissibility or sufficiency of evidence, or a judicial finding. The section 1 harm/reasonable-belief condition remains separate from the constituent-form qualification. A1 source authority, A3 section 6A commencement and independent legal review remain open.
