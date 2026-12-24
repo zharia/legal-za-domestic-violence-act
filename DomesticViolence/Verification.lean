@@ -16,6 +16,32 @@ example : domainForInsertedLabel "6A" = some .integratedRepository := by decide
 /-- Regression: the source's section 6A commencement caveat is preserved. -/
 example : SourceSection6AStatus = .awaitingProclamation := rfl
 
+/-- Section 6A: a purported proclamation record without its Gazette source
+cannot activate commencement. -/
+example :
+    section6AStatusFromEvidence
+      (some
+        { proclamationNoticeNumber := "R.999"
+          governmentGazetteNumber := "GG 99999"
+          gazettePublicationDate := "1 January 2030"
+          expressSection6ACommencementDate := "1 January 2030"
+          officialGazetteSource := "" }) =
+      .awaitingPresidentialProclamation := by
+  simp [section6AStatusFromEvidence, Section6AProclamationEvidenceComplete]
+
+/-- Section 6A: an evidence record missing its express commencement date
+cannot activate commencement even if its other locators are populated. -/
+example :
+    section6AStatusFromEvidence
+      (some
+        { proclamationNoticeNumber := "R.999"
+          governmentGazetteNumber := "GG 99999"
+          gazettePublicationDate := "1 January 2030"
+          expressSection6ACommencementDate := ""
+          officialGazetteSource := "https://www.gov.za/example.pdf" }) =
+      .awaitingPresidentialProclamation := by
+  simp [section6AStatusFromEvidence, Section6AProclamationEvidenceComplete]
+
 /-- Regression: order effectiveness requires both issuance and respondent service. -/
 example (o : ProtectionOrder) (h : o.effective) :
     o.issued ∧ o.respondentServed := order_effect_requires_issue_and_service o h
