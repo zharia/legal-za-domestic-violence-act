@@ -23911,4 +23911,69 @@ example :
   simp [RespondentAttributed]
 
 
+
+/-! ## Section 5(1A): child identity and statutory age boundary regressions -/
+
+def section5FamilyAdvocateValidChildLink : Section5FamilyAdvocateChildIdentityLink :=
+  { facts := {
+      circumstancesPermit := True
+      childAffectedByProceedings := True
+      courtOrdersWelfareInvestigation := True
+      MediationInCertainDivorceMattersActAppliedWithContextualChanges := True }
+    affectedChildIdentity := 501
+    investigationSubjectChildIdentity := 501
+    childAgeInYears := 17 }
+
+example : Section5FamilyAdvocateChildIdentityLinked
+    section5FamilyAdvocateValidChildLink := by
+  simp [Section5FamilyAdvocateChildIdentityLinked,
+    Section5FamilyAdvocateInvestigationPermitted,
+    section5FamilyAdvocateValidChildLink, IsChild]
+
+example : ¬ Section5FamilyAdvocateChildIdentityLinked
+    { section5FamilyAdvocateValidChildLink with childAgeInYears := 18 } := by
+  simp [Section5FamilyAdvocateChildIdentityLinked,
+    Section5FamilyAdvocateInvestigationPermitted,
+    section5FamilyAdvocateValidChildLink, IsChild]
+
+example : ¬ Section5FamilyAdvocateChildIdentityLinked
+    { section5FamilyAdvocateValidChildLink with
+      investigationSubjectChildIdentity := 999 } := by
+  simp [Section5FamilyAdvocateChildIdentityLinked,
+    Section5FamilyAdvocateInvestigationPermitted,
+    section5FamilyAdvocateValidChildLink, IsChild]
+
+def section5DesignatedWorkerValidChildLink :
+    Section5DesignatedSocialWorkerChildIdentityLink :=
+  { facts := {
+      circumstancesPermit := True
+      childInvolvedOrAffectedByProceedings := True
+      childAppearsInNeedOfCareAndProtection := True
+      courtOrdersSocialWorkerInvestigation := True
+      designatedUnderChildrensActSection47 := True
+      socialWorkerIdentity := 700
+      ChildrensActAppliedWithContextualChanges := True }
+    proceedingsChildIdentity := 502
+    careProtectionAssessmentChildIdentity := 502
+    childAgeInYears := 17 }
+
+example : Section5DesignatedSocialWorkerChildIdentityLinked
+    section5DesignatedWorkerValidChildLink := by
+  simp [Section5DesignatedSocialWorkerChildIdentityLinked,
+    Section5DesignatedSocialWorkerInvestigationPermitted,
+    section5DesignatedWorkerValidChildLink, IsChild]
+
+example : ¬ Section5DesignatedSocialWorkerChildIdentityLinked
+    { section5DesignatedWorkerValidChildLink with childAgeInYears := 18 } := by
+  simp [Section5DesignatedSocialWorkerChildIdentityLinked,
+    Section5DesignatedSocialWorkerInvestigationPermitted,
+    section5DesignatedWorkerValidChildLink, IsChild]
+
+example : ¬ Section5DesignatedSocialWorkerChildIdentityLinked
+    { section5DesignatedWorkerValidChildLink with
+      careProtectionAssessmentChildIdentity := 999 } := by
+  simp [Section5DesignatedSocialWorkerChildIdentityLinked,
+    Section5DesignatedSocialWorkerInvestigationPermitted,
+    section5DesignatedWorkerValidChildLink, IsChild]
+
 end DomesticViolenceAct
