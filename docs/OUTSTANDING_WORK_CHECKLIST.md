@@ -2000,3 +2000,14 @@ Latest proof correction: wrong-owner regression now unfolds its intermediate own
 
 
 **CI acceptance:** PASS at exact code head 5eeb7e09bf4fb0f87362da65d3505ebe55ee89ec; [run 51622924166](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51622924166) passed all steps including model inventory. Accepted scope: section 9 forfeiture, retention/return and cross-stage weapon identity regressions. Outstanding: paragraph (a) SAPS/FCA record-referral event chain, s 9(4) FCA s 102 interface, AR-059–061 full audit, A1 and legal review.
+
+
+## A5 — Section 1 “court” definition → section 5A witness powers (24 December 2026)
+
+**DVA anchors:** s 1(1), definition of “court”; s 5A(1), s 5A(2)(b), read with s 5A(3). **Source:** Act 14 of 2021 s 10, GG 45824 printed p. 32; effective 14 April 2023 under Proclamation R.117/2023. The inserted text and paragraph structure were checked in the existing Gazette page-image collation `source/section-5a-5c-gazette-page-image-collation.md`.
+
+**Implementation:** `Section5ACourtDefinitionLink` now connects the proceedings court, subpoena/warning decision-maker and qualification record to `IsDvaCourt`. It is consumed by the s 5A(1) subpoena gateway and the separate s 5A(2)(b) warning-to-remain route. The existing s 5A(1) conditions (proceedings under the Act, prescribed manner, material evidence and essentiality to a just decision) are preserved. The warning route requires a person present at DVA proceedings, not subpoenaed as a witness, and warned by the qualified court.
+
+**Regressions:** positive subpoena and warning; negative non-Magistrates’ Court, identity mismatch, non-district court, court outside the Magistrates’ Courts Act framework, absent attendee and already-subpoenaed attendee; no-subpoena and no-warning boundaries. Source note: `source/section-1-court-definition-section-5a-witness-powers-link-2026-12-24.md`.
+
+**Status:** exact-head code CI pending at record time. This closes only the s 5A(1)–(2)(b) court-definition consumer link. The s 5A(3) warning-to-offence person-identity join, remaining court consumers, A1/A2 source dependencies, A3 s 6A commencement evidence and independent legal review remain open. A5 remains partial.
