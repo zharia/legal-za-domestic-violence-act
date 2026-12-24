@@ -8649,6 +8649,7 @@ def section4ValidCourtDefinitionLink : Section4CourtDefinitionLink :=
     }
     applicationCourtIdentity := 401
     qualifiedCourtIdentity := 401
+    applicationCourtDistrictIdentity := 40
     courtQualification := {
       isMagistratesCourt := True
       isForDistrict := True
@@ -8682,6 +8683,12 @@ example : ¬ Section4CourtDefinitionLinkedPermitted
           section4ValidCourtDefinitionLink.application with
           courtHasJurisdiction := False
         } } := by
+  simp [Section4CourtDefinitionLinkedPermitted, Section4ApplicationPermitted,
+    section4ValidCourtDefinitionLink, IsDvaCourt]
+
+example : ¬ Section4CourtDefinitionLinkedPermitted
+    { section4ValidCourtDefinitionLink with
+        applicationCourtDistrictIdentity := 41 } := by
   simp [Section4CourtDefinitionLinkedPermitted, Section4ApplicationPermitted,
     section4ValidCourtDefinitionLink, IsDvaCourt]
 
