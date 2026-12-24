@@ -2201,3 +2201,6 @@ Source note: `source/section-2a-2b-recipient-and-further-services-2026-12-25.md`
 | ss 1 and 2B | `Section2BReportDefinitionLink` joins the compliant residual adult-reporting route to the same section 1 definition evidence and exact incident/complainant identities. | Positive join and wrong complainant rejection. Reporter/recipient qualifications remain separately modelled. |
 
 Implementation: `DomesticViolence/Reporting.lean`; regressions: `DomesticViolence/Verification.lean`. Code head `eca78df44f301f3a8576472fadd4e2729b358fa0`. Exact-head workflow not yet returned; acceptance pending.
+
+
+**Exact-head CI:** workflow [51677895741](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51677895741) is queued for the updated `main` head. The current section 1–2 report-definition increment remains unaccepted pending all checks, including executable model inventory.
