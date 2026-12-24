@@ -759,3 +759,8 @@ The B1 register now records primary-source amendment-version and hierarchy recon
 ## Latest source formalisation tranche — section 8
 
 The B1 register now records primary-source amendment-version and hierarchy reconciliation for 21 labelled units in s 8. The audit preserves the warrant lifecycle, replacement-warrant conditions, SAPS arrest/notice alternatives, four harm-assessment factors, notice evidentiary effect and the separate duty to explain the complainant's right to lay a charge. See [the reconciliation note](source/b1-primary-source-reconciliation-section-8-2026-12-24.md). B2 semantic acceptance remains outstanding. Next: s 9.
+
+
+## Latest source formalisation tranche — section 9
+
+The B1 source-unit register now records primary-Gazette version and hierarchy reconciliation for all 19 labelled units in s 9. The audit distinguishes the DVA-defined weapon categories and their separate custody, record-referral, return and forfeiture paths from the firearm-specific station-commander fitness process triggered by a final protection order. It also preserves the three alternative forfeiture grounds and the court's discretion. See [the section 9 reconciliation note](source/b1-primary-source-reconciliation-section-9-2026-12-24.md). B2 AR-059–061 remains outstanding; the whole Act is incomplete. Next B1 tranche: s 10.
