@@ -23153,6 +23153,9 @@ example : ¬ ControllingBehaviourQualifies
 end DomesticViolenceAct
 
 
+namespace DomesticViolenceAct
+
+
 /-! ## Section 1(1): third-party actor outsider evidence regressions -/
 
 def thirdPartyOutsiderEvidenceValid : DomesticRelationshipOutsiderEvidence :=
@@ -23294,3 +23297,6 @@ example :
     ¬ DomesticRelationshipOutsiderEstablished
       { thirdPartyOutsiderEvidenceValid with noEngagementDatingCustomaryOrIntimateRelationship := False } := by
   simp [DomesticRelationshipOutsiderEstablished, thirdPartyOutsiderEvidenceValid]
+
+
+end DomesticViolenceAct
