@@ -5855,3 +5855,6 @@ The exact-head run [51630188035](https://github.com/zharia/legal-za-domestic-vio
 **Source records:** `source/section-1-court-definition-section-6-final-order-link-2026-12-25.md`; `source/section-6-2a-discretionary-discharge-correction-2026-12-25.md`.
 
 **Combined code head:** `e180623560b7bc69c45290f1b7667b7beb94ca0c`. Exact-head CI pending; do not accept either increment until the executable model inventory passes. This remains a bounded increment, not completion of s 6 or A5.
+
+
+**Extension to the same 25 December 2026 increment:** the section 6 court-definition link was extended to the s 6(2) opposed hearing, s 6(2A) interim non-appearance extension/discharge, s 6(2B) no-interim new-date/discharge and s 6(3)(b) protected-questioning power. Each gate is conditional on its own event; a no-trigger s 6(2A) regression confirms that no court qualification is fabricated. The s 6(5)–(6) clerk/service/capture duties remain separate. Expanded code head `eb55176700a621422919bcd640ecc62f3cdfb0b0`; exact-head CI pending.
