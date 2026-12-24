@@ -33,6 +33,45 @@ def Section5FamilyAdvocateInvestigationPermitted
     (f.circumstancesPermit ∧ f.childAffectedByProceedings ∧
       f.MediationInCertainDivorceMattersActAppliedWithContextualChanges)
 
+/-- Identity-bound section 5(1A)(a) route. The child whose welfare is
+said to be affected must be the same child whose welfare is investigated.
+The identity condition activates only when the court orders the investigation. -/
+structure Section5FamilyAdvocateChildIdentityLink where
+  facts : Section5FamilyAdvocateInvestigationFacts
+  affectedChildIdentity : Nat
+  investigationSubjectChildIdentity : Nat
+
+def Section5FamilyAdvocateChildIdentityLinked
+    (link : Section5FamilyAdvocateChildIdentityLink) : Prop :=
+  Section5FamilyAdvocateInvestigationPermitted link.facts ∧
+    (link.facts.courtOrdersWelfareInvestigation →
+      link.affectedChildIdentity = link.investigationSubjectChildIdentity)
+
+theorem section5_family_advocate_requires_same_child
+    (link : Section5FamilyAdvocateChildIdentityLink)
+    (h : Section5FamilyAdvocateChildIdentityLinked link)
+    (hOrder : link.facts.courtOrdersWelfareInvestigation) :
+    link.affectedChildIdentity = link.investigationSubjectChildIdentity :=
+  h.2 hOrder
+
+theorem section5_family_advocate_rejects_wrong_child
+    (link : Section5FamilyAdvocateChildIdentityLink)
+    (h : Section5FamilyAdvocateChildIdentityLinked link)
+    (hOrder : link.facts.courtOrdersWelfareInvestigation)
+    (hMismatch : link.affectedChildIdentity ≠ link.investigationSubjectChildIdentity) :
+    False :=
+  hMismatch (section5_family_advocate_requires_same_child link h hOrder)
+
+theorem section5_family_advocate_no_order_does_not_activate_child_link
+    (link : Section5FamilyAdvocateChildIdentityLink)
+    (hNoOrder : ¬ link.facts.courtOrdersWelfareInvestigation) :
+    Section5FamilyAdvocateChildIdentityLinked link := by
+  constructor
+  · intro hOrder
+    exact False.elim (hNoOrder hOrder)
+  · intro hOrder
+    exact False.elim (hNoOrder hOrder)
+
 /-- Section 5(1A)(b): where it appears that a child involved in or affected
 by the proceedings is in need of care and protection, the court may direct
 a designated social-worker investigation under the Children's Act. -/
@@ -55,6 +94,46 @@ def Section5DesignatedSocialWorkerInvestigationPermitted
       f.childAppearsInNeedOfCareAndProtection ∧
       f.designatedUnderChildrensActSection47 ∧
       f.ChildrensActAppliedWithContextualChanges)
+
+/-- Identity-bound section 5(1A)(b) route. The child whose involvement or
+effect on the proceedings grounds the route must be the same child to whom
+the care-and-protection appearance relates. This does not convert the
+statutory appearance threshold into a final Children’s Act finding. -/
+structure Section5DesignatedSocialWorkerChildIdentityLink where
+  facts : Section5DesignatedSocialWorkerInvestigationFacts
+  proceedingsChildIdentity : Nat
+  careProtectionAssessmentChildIdentity : Nat
+
+def Section5DesignatedSocialWorkerChildIdentityLinked
+    (link : Section5DesignatedSocialWorkerChildIdentityLink) : Prop :=
+  Section5DesignatedSocialWorkerInvestigationPermitted link.facts ∧
+    (link.facts.courtOrdersSocialWorkerInvestigation →
+      link.proceedingsChildIdentity = link.careProtectionAssessmentChildIdentity)
+
+theorem section5_designated_social_worker_requires_same_child
+    (link : Section5DesignatedSocialWorkerChildIdentityLink)
+    (h : Section5DesignatedSocialWorkerChildIdentityLinked link)
+    (hOrder : link.facts.courtOrdersSocialWorkerInvestigation) :
+    link.proceedingsChildIdentity = link.careProtectionAssessmentChildIdentity :=
+  h.2 hOrder
+
+theorem section5_designated_social_worker_rejects_wrong_child
+    (link : Section5DesignatedSocialWorkerChildIdentityLink)
+    (h : Section5DesignatedSocialWorkerChildIdentityLinked link)
+    (hOrder : link.facts.courtOrdersSocialWorkerInvestigation)
+    (hMismatch : link.proceedingsChildIdentity ≠ link.careProtectionAssessmentChildIdentity) :
+    False :=
+  hMismatch (section5_designated_social_worker_requires_same_child link h hOrder)
+
+theorem section5_designated_social_worker_no_order_does_not_activate_child_link
+    (link : Section5DesignatedSocialWorkerChildIdentityLink)
+    (hNoOrder : ¬ link.facts.courtOrdersSocialWorkerInvestigation) :
+    Section5DesignatedSocialWorkerChildIdentityLinked link := by
+  constructor
+  · intro hOrder
+    exact False.elim (hNoOrder hOrder)
+  · intro hOrder
+    exact False.elim (hNoOrder hOrder)
 
 /-- Section 5(1A)(b): the designated social worker must also satisfy the
 section 1 DVA definition (registration under the Social Service Professions
