@@ -988,3 +988,10 @@ The model binds record identities and supplied qualification evidence; it does n
 
 
 **U-092 acceptance:** exact-head full CI [51687464001](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51687464001) passed for code head `dae4359c62dbbdf4de920ed420eaade3045c6ebb`, including executable model inventory. The bounded publication-event and direction-event integration is accepted; criminal proof, source reconciliation and independent legal review remain open.
+
+
+## U-093 — Section 17(1)(d) affidavit/declaration document integration
+
+**Status:** bounded s 8(4)(a) affidavit link implemented; exact-head CI queued. `Section17Section8AffidavitFalseStatementLink` joins the offence to the same breach affidavit presented with the warrant and to the complainant who made it. Material falsity and wilfulness remain cumulative. Source: `source/section-17-1-d-section-8-affidavit-identity-link-2026-12-25.md`.
+
+**Remaining:** exact-head CI; document/application identity for the alternative declaration relating to any application under the Act; full temporal source-unit reconciliation; criminal fault/proof standards, admissibility and reliability; independent legal review. The model does not infer falsity from affidavit presentation.
