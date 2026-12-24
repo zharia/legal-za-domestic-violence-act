@@ -2166,3 +2166,12 @@ Implementation record: `source/section-4-to-6-evidence-continuity-2026-12-25.md`
 Implementation record: `source/section-2a-2b-reporter-qualification-2026-12-25.md`. Exact-head CI for `30fded1e769aeda2891b754697da4a678d790a5c` is pending in [run 51675816001](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51675816001).
 
 **Consumer reconciliation:** initial exact-head run 51675816001 failed during executable inventory because the whole-Act section 2A consumers retained the previous `report` / `qualification` field names. Reconciled in code commit `272e3a629ec7d96fae31029032149c3d313d5aa1`; corrected exact-head CI [51676005079](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51676005079) is queued.
+
+## Section 2B protection and offence identity joins — 25 December 2026
+
+| Provision | Lean link | Regression / limit |
+|---|---|---|
+| s 2B(3), read with s 2B(1)–(2) | Section2BReportingProtectionAdultReporterLink in DomesticViolence/Reporting.lean | Joins the report identity and adult reporter identity in the protection record to the age-qualified reporter; wrong identity and age 17 rejected. It does not establish actual good faith, identity or age documentation. |
+| s 2B(4), read with s 2B(1) | Section2BFailureOffenceIdentityLink in DomesticViolence/Reporting.lean | Joins the failure-offence conditions to the same identified adult reporter and age witness; wrong identity and age 17 rejected. Models statutory conditions only, not guilt or conviction. |
+
+The section 2A verification fixtures and occupational route tests were reconciled to facts, reporterIdentity and reporterQualification; this removes stale references to the former link shape without weakening medical-practitioner, social-worker, educator or care-giver qualification checks. Implementation record: source/section-2a-2b-reporter-qualification-2026-12-25.md. Exact-head workflow [51676394246](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51676394246) for code head 0150674cf111d196c227ce48c0dd235c0a9bc3c2 is queued.
