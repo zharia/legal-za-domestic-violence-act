@@ -71,3 +71,39 @@ The missing definition-parent unit is added as `DVA:s1-def:L103:capture`. The B1
 - Proclamation R.117 of 2023, GG 48419, 14 April 2023: https://www.gov.za/sites/default/files/gcis_document/202304/48419rg11571proc117.pdf
 - Exact-text collation: `source/section-1-new-definitions-capture-through-controlling-behaviour-exact-collation.md`
 - Corrected hierarchy extraction: `source/b1-nested-source-unit-register-2026-12-23.md`
+
+
+## A5/B2 implementation progress — 24 December 2026
+
+The original no-consumer gap has been reduced through document-specific
+wrappers, while U-082 remains open pending exact-head acceptance and a
+complete event/document inventory.
+
+- **s 4(7)(a):** `DvaCaptureEventEvidence` binds section, actor, document
+  identity and `CaptureQualification`; `Section4RepositoryCaptureEvidence`
+  enumerates the application, each supplied affidavit and each prescribed-
+  information item with explicit counts. The clerk wrapper now maps the
+  existing aggregate application/affidavit/prescribed-information capture
+  facts back to the corresponding document evidence, and composes with the
+  existing clerk-definition link.
+- **s 4A(9):** separate evidence is required for the application, notice,
+  respondent return, station-commander return and other prescribed
+  information. Conditional records are activated by the corresponding
+  notice/return event; the lifecycle wrapper binds the same clerk identity
+  and qualification.
+- **ss 5(7)-(8):** respondent and complainant service returns are separate
+  document events, each activated by its own service/return trigger and
+  attributed to the same qualified clerk.
+- **s 6(6)(b):** final order, warrant, respondent service return and each
+  enumerated complainant service return are separate documents, bound to
+  the final-order trigger and the same clerk identity as the forwarding
+  record. The complainant-return inventory is count-checked and cannot be
+  empty when the final-order capture obligation is active.
+
+The capture qualification still requires an established integrated
+repository, prescribed manner, prescribed format and storage. These
+conditions are deliberately not inferred from s 1's commencement. Section
+6A's commencement and directive availability remain unresolved under
+U-010/A3. Model identity propositions are correlation inputs, not
+real-world authentication. Full aggregate/document completeness and
+operative legal acceptance remain open pending exact-head CI and review.
