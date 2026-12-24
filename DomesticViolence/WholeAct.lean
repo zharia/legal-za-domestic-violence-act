@@ -663,7 +663,15 @@ def Section4ClerkCaptureDefinitionLinkedCompliant
   link.captureEvidence.clerkIdentity = link.clerkIdentity ∧
   Section4RepositoryCaptureEvidenceComplete link.captureEvidence ∧
   (link.captureEvidence.application.eventOccurred →
-    link.captureEvidence.application.captureDutySatisfied)
+    link.captureEvidence.application.captureDutySatisfied) ∧
+  link.captureFacts.applicationCaptured =
+    link.captureEvidence.application.captureDutySatisfied ∧
+  link.captureFacts.supportingAffidavitsCaptured =
+    (∀ item ∈ link.captureEvidence.supportingAffidavits,
+      item.captureDutySatisfied) ∧
+  link.captureFacts.otherPrescribedInformationCaptured =
+    (∀ item ∈ link.captureEvidence.prescribedInformation,
+      item.captureDutySatisfied)
 
 theorem section4_capture_link_requires_qualified_clerk
     (link : Section4ClerkCaptureDefinitionLink)
@@ -676,6 +684,21 @@ theorem section4_capture_link_requires_same_clerk_identity
     (h : Section4ClerkCaptureDefinitionLinkedCompliant link) :
     link.captureEvidence.clerkIdentity = link.clerkIdentity :=
   h.2.2.1
+
+
+theorem section4_capture_link_matches_aggregate_document_flags
+    (link : Section4ClerkCaptureDefinitionLink)
+    (h : Section4ClerkCaptureDefinitionLinkedCompliant link) :
+    link.captureFacts.applicationCaptured =
+      link.captureEvidence.application.captureDutySatisfied ∧
+    link.captureFacts.supportingAffidavitsCaptured =
+      (∀ item ∈ link.captureEvidence.supportingAffidavits,
+        item.captureDutySatisfied) ∧
+    link.captureFacts.otherPrescribedInformationCaptured =
+      (∀ item ∈ link.captureEvidence.prescribedInformation,
+        item.captureDutySatisfied) := by
+  rcases h with ⟨_, _, _, _, _, hApplication, hAffidavits, hInformation⟩
+  exact ⟨hApplication, hAffidavits, hInformation⟩
 
 
 /-- Combined section 4 clerk link: the existing application/information/
