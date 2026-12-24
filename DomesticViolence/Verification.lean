@@ -14672,8 +14672,18 @@ example : ¬ HarassmentQualifies
 example : HarassmentQualifies
     { harassmentBaseFacts with
       mechanism := .unauthorisedCommunicationAccess
-      unauthorisedAccessToComplainantCommunicationOccurred := True } := by
-  simp [HarassmentQualifies, HarassmentQualifiesUnder, harassmentBaseFacts]
+      unauthorisedAccessToComplainantCommunicationOccurred := True
+      communicationEvidence := some {
+        identity := 4401
+        content := .nonElectronic {
+          content := .letter
+          usedToImpartInformationOrIdeas := True
+          isElectronicCommunication := False }
+        event := .unauthorisedAccess }
+      communicationEvidenceIdentity := some 4401 } := by
+  simp [HarassmentQualifies, HarassmentQualifiesUnder,
+    HarassmentCommunicationEvidenceLinked,
+    HarassmentCommunicationEvidence.QualifiesFor, harassmentBaseFacts]
 
 example : ¬ HarassmentQualifies
     { harassmentBaseFacts with
@@ -14735,8 +14745,18 @@ example : HarassmentQualifies
     { harassmentBaseFacts with
       mechanism := .abusiveCommunicationToComplainant
       communicationDisclosedToOrCausedToBeReceivedByComplainant := True
-      disclosureEffect := some .abusiveDegradingOffensiveOrHumiliating } := by
-  simp [HarassmentQualifies, HarassmentQualifiesUnder, harassmentBaseFacts]
+      disclosureEffect := some .abusiveDegradingOffensiveOrHumiliating
+      communicationEvidence := some {
+        identity := 4402
+        content := .nonElectronic {
+          content := .audioRecording
+          usedToImpartInformationOrIdeas := True
+          isElectronicCommunication := False }
+        event := .nonElectronicReceiptByComplainant }
+      communicationEvidenceIdentity := some 4402 } := by
+  simp [HarassmentQualifies, HarassmentQualifiesUnder,
+    HarassmentCommunicationEvidenceLinked,
+    HarassmentCommunicationEvidence.QualifiesFor, harassmentBaseFacts]
 
 /-- Private information alone is not one of the s 1(h) effects for a
 communication disclosed to the complainant. -/
@@ -14759,14 +14779,98 @@ example : HarassmentQualifies
     { harassmentBaseFacts with
       mechanism := .abusiveCommunicationMadeAvailableToAnother
       communicationMadeAvailableToAnotherPersonConcerningComplainant := True
-      disclosureEffect := some .containsPrivateInformation } := by
-  simp [HarassmentQualifies, HarassmentQualifiesUnder, harassmentBaseFacts]
+      disclosureEffect := some .containsPrivateInformation
+      communicationEvidence := some {
+        identity := 4403
+        content := .nonElectronic {
+          content := .letter
+          usedToImpartInformationOrIdeas := True
+          isElectronicCommunication := False }
+        event := .nonElectronicAvailabilityToAnotherPerson }
+      communicationEvidenceIdentity := some 4403 } := by
+  simp [HarassmentQualifies, HarassmentQualifiesUnder,
+    HarassmentCommunicationEvidenceLinked,
+    HarassmentCommunicationEvidence.QualifiesFor, harassmentBaseFacts]
 
 example : ¬ HarassmentQualifies
     { harassmentBaseFacts with
       mechanism := .abusiveCommunicationMadeAvailableToAnother
       disclosureEffect := some .containsPrivateInformation } := by
   simp [HarassmentQualifies, HarassmentQualifiesUnder, harassmentBaseFacts]
+
+/-- Electronic disclosure to the complainant is distinct from causing a
+non-electronic communication to be received. -/
+example : HarassmentQualifies
+    { harassmentBaseFacts with
+      mechanism := .abusiveCommunicationToComplainant
+      communicationDisclosedToOrCausedToBeReceivedByComplainant := True
+      disclosureEffect := some .abusiveDegradingOffensiveOrHumiliating
+      communicationEvidence := some {
+        identity := 4404
+        content := .electronic {
+          payload := .text
+          disclosedByMeansOfDvaElectronicCommunicationsService := True }
+        event := .electronicDisclosureToComplainant }
+      communicationEvidenceIdentity := some 4404 } := by
+  simp [HarassmentQualifies, HarassmentQualifiesUnder,
+    HarassmentCommunicationEvidenceLinked,
+    HarassmentCommunicationEvidence.QualifiesFor, harassmentBaseFacts]
+
+/-- Paragraph (i)'s electronic-disclosure alternative is also typed
+separately from making a non-electronic communication available. -/
+example : HarassmentQualifies
+    { harassmentBaseFacts with
+      mechanism := .abusiveCommunicationMadeAvailableToAnother
+      communicationMadeAvailableToAnotherPersonConcerningComplainant := True
+      disclosureEffect := some .containsPrivateInformation
+      communicationEvidence := some {
+        identity := 4405
+        content := .electronic {
+          payload := .video
+          disclosedByMeansOfDvaElectronicCommunicationsService := True }
+        event := .electronicDisclosureToAnotherPerson }
+      communicationEvidenceIdentity := some 4405 } := by
+  simp [HarassmentQualifies, HarassmentQualifiesUnder,
+    HarassmentCommunicationEvidenceLinked,
+    HarassmentCommunicationEvidence.QualifiesFor, harassmentBaseFacts]
+
+/-- A typed communication record cannot be cross-matched to a different
+event identity. -/
+example : ¬ HarassmentQualifies
+    { harassmentBaseFacts with
+      mechanism := .abusiveCommunicationToComplainant
+      communicationDisclosedToOrCausedToBeReceivedByComplainant := True
+      disclosureEffect := some .abusiveDegradingOffensiveOrHumiliating
+      communicationEvidence := some {
+        identity := 4406
+        content := .nonElectronic {
+          content := .letter
+          usedToImpartInformationOrIdeas := True
+          isElectronicCommunication := False }
+        event := .nonElectronicReceiptByComplainant }
+      communicationEvidenceIdentity := some 9999 } := by
+  simp [HarassmentQualifies, HarassmentQualifiesUnder,
+    HarassmentCommunicationEvidenceLinked,
+    HarassmentCommunicationEvidence.QualifiesFor, harassmentBaseFacts]
+
+/-- A non-electronic item cannot satisfy the electronic-disclosure route. -/
+example : ¬ HarassmentQualifies
+    { harassmentBaseFacts with
+      mechanism := .abusiveCommunicationToComplainant
+      communicationDisclosedToOrCausedToBeReceivedByComplainant := True
+      disclosureEffect := some .abusiveDegradingOffensiveOrHumiliating
+      communicationEvidence := some {
+        identity := 4407
+        content := .nonElectronic {
+          content := .letter
+          usedToImpartInformationOrIdeas := True
+          isElectronicCommunication := False }
+        event := .electronicDisclosureToComplainant }
+      communicationEvidenceIdentity := some 4407 } := by
+  simp [HarassmentQualifies, HarassmentQualifiesUnder,
+    HarassmentCommunicationEvidenceLinked,
+    HarassmentCommunicationEvidence.QualifiesFor, harassmentBaseFacts]
+
 
 /-- Advocacy of hatred requires both the religious/spiritual nexus and
 incitement to cause harm. -/
