@@ -1299,6 +1299,9 @@ theorem related_person_abuse_requires_defined_related_person
 end DomesticViolenceAct
 
 
+namespace DomesticViolenceAct
+
+
 /-! ## Section 1(1): evidence-backed third-party outsider status
 
 The third-party actor definition requires that the actor is not and has not
@@ -1369,3 +1372,6 @@ theorem third_party_outsider_link_requires_all_six_routes
     e.noFamilyConsanguinityAffinityOrAdoptionRelationship ∧
     e.noEngagementDatingCustomaryOrIntimateRelationship ∧
     e.noCourtAssessedCloseRelationshipWithSharedResidence := h
+
+
+end DomesticViolenceAct
