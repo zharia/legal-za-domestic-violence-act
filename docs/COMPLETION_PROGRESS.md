@@ -5963,3 +5963,6 @@ The accepted combined head includes:
 
 
 **Section 12 date-versioned court-definition link accepted:** exact-head full CI [51685868291](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51685868291) passed for `8ab59e23a948434ebb5e68cfc4175fe6624cf9c4`, including executable model inventory. This accepts the qualified-court/same-district composition for the original and substituted s 12 territorial gateways; AR-068 and A5 remain partial.
+
+
+**Section 15 costs court-definition links accepted:** exact-head full CI [51686104347](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51686104347) passed for `4f6b1c5c31a83abd60cb1d693bfda8caed1c2391`, including executable model inventory. Both discretionary s 15(1) and mandatory s 15(2) links are accepted within their stated boundaries; U-076 and A5 remain partial.
