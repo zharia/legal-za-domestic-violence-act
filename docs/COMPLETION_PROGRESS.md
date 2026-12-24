@@ -6,6 +6,13 @@
 
 ## Current result
 
+## A5 — section 1 weapon definition consumed by section 7(2)(a)(i) (24 December 2026)
+
+The s 1 defined term “weapon” is now linked to the discretionary seizure condition in s 7(2)(a)(i). `Section7WeaponSeizureConditionFacts`, `Section7WeaponDefinitionLink` and `Section7WeaponDefinitionLinkedCompliant` require, when the condition is imposed, reasonable necessity, respondent possession/control, the same respondent, the same weapon identity and qualification under the correct s 1 definition limb. The six FCA-referenced categories and the residual-object likelihood alternative both have positive examples. Negative regressions reject missing FCA qualification, absent respondent possession/control, respondent mismatch, item mismatch and lack of reasonable necessity. The no-condition boundary remains inactive. The model deliberately separates the court's s 7 condition from actual seizure and the subsequent s 9 custody process.
+
+Source: `source/section-1-weapon-definition-section-7-seizure-condition-link-2026-12-24.md`; primary source Act 14/2021 ss 2 and 13(a), GG 45824 printed pp. 16 and 44–48, effective 14 April 2023 under Proclamation R.117/2023. Code commits: `2887eebf3abb56913cd1e23c2c86ebb6dfba10ae` (model), `7beb3115037bf457a16c2f5039d36b9f1730a803` (initial regressions), `d5d58a7a91e0bcae77bdea579c082637c1328d98` (both definition branches and necessity boundary). Exact-head full CI is pending; no pass is claimed. A5 remains partial. This increment does not close A1/A2/A3, s 9 or independent legal review.
+
+
 ## Section 10 — source-versioned application, opposition and merits formalisation (23 December 2026)
 
 The primary-source review confirmed Act 14/2021 s 16 substitutes s 10(1) and (2), effective 14 April 2023, while s 10(3) is retained. The original Act 116/1998 text is at GG 19537, printed p. 16; the substitution is at GG 45824, printed p. 52; commencement is under Proclamation R.117, GG 48419.
