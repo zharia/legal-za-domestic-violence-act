@@ -447,6 +447,7 @@ theorem every_regulation9_document_kind_is_registered
 structure Regulation9Capture where
   documentKind : Regulation9DocumentKind
   caseOrUniqueReference : String
+  relatedSafetyMonitoringNoticeIdentity : Option Nat
   scannedOrConvertedToRepositoryCompatibleFormat : Prop
   uploadedUnderCaseOrUniqueReference : Prop
   partyNamesCaptured : Prop
@@ -805,21 +806,65 @@ theorem regulation10_requires_linked_member_and_notice_identities
 refer to the same court case/unique reference. The application and notice are
 separate prescribed document records, but neither may be attached to a
 different repository case from the notice being served and monitored. -/
+inductive Regulation9SafetyMonitoringReturnOutcome
+  | service
+  | nonService
+  deriving DecidableEq, Repr
+
+/-- Regulation 9(1)(b)–(e) records are joined to the single notice and matter
+that Regulation 10(4)–(6) executes. The two return records are separate
+documents: the station-commander service return and the respondent service or
+non-service return. -/
 structure Regulation9To10RepositoryJoin where
   applicationCapture : Regulation9Capture
   noticeCapture : Regulation9Capture
+  respondentReturnCapture : Regulation9Capture
+  stationCommanderReturnCapture : Regulation9Capture
+  respondentReturnOutcome : Regulation9SafetyMonitoringReturnOutcome
   workflow : Regulation10SafetyMonitoringWorkflow
+
+def Regulation9To10CaseReferenceLinked
+    (j : Regulation9To10RepositoryJoin) : Prop :=
+  j.applicationCapture.caseOrUniqueReference =
+    j.noticeCapture.caseOrUniqueReference ∧
+  j.noticeCapture.caseOrUniqueReference =
+    j.respondentReturnCapture.caseOrUniqueReference ∧
+  j.respondentReturnCapture.caseOrUniqueReference =
+    j.stationCommanderReturnCapture.caseOrUniqueReference ∧
+  j.stationCommanderReturnCapture.caseOrUniqueReference =
+    j.workflow.identityLink.caseOrUniqueReference
+
+def Regulation9To10NoticeIdentityLinked
+    (j : Regulation9To10RepositoryJoin) : Prop :=
+  j.applicationCapture.relatedSafetyMonitoringNoticeIdentity =
+    some j.workflow.identityLink.noticeIdentity ∧
+  j.noticeCapture.relatedSafetyMonitoringNoticeIdentity =
+    some j.workflow.identityLink.noticeIdentity ∧
+  j.respondentReturnCapture.relatedSafetyMonitoringNoticeIdentity =
+    some j.workflow.identityLink.noticeIdentity ∧
+  j.stationCommanderReturnCapture.relatedSafetyMonitoringNoticeIdentity =
+    some j.workflow.identityLink.noticeIdentity
+
+def Regulation9To10ReturnOutcomeMatchesWorkflow
+    (j : Regulation9To10RepositoryJoin) : Prop :=
+  (j.workflow.respondentWasServed →
+    j.respondentReturnOutcome = .service) ∧
+  (j.workflow.respondentStillCouldNotBeServedDespiteAssistance →
+    j.respondentReturnOutcome = .nonService)
 
 def Regulation9To10RepositoryJoinCompliant
     (j : Regulation9To10RepositoryJoin) : Prop :=
   Regulation9Compliant j.applicationCapture ∧
   Regulation9Compliant j.noticeCapture ∧
+  Regulation9Compliant j.respondentReturnCapture ∧
+  Regulation9Compliant j.stationCommanderReturnCapture ∧
   j.applicationCapture.documentKind = .safetyMonitoringApplication ∧
   j.noticeCapture.documentKind = .safetyMonitoringNotice ∧
-  j.applicationCapture.caseOrUniqueReference =
-    j.noticeCapture.caseOrUniqueReference ∧
-  j.noticeCapture.caseOrUniqueReference =
-    j.workflow.identityLink.caseOrUniqueReference ∧
+  j.respondentReturnCapture.documentKind = .safetyMonitoringReturnOnRespondent ∧
+  j.stationCommanderReturnCapture.documentKind = .safetyMonitoringReturnOnStationCommander ∧
+  Regulation9To10CaseReferenceLinked j ∧
+  Regulation9To10NoticeIdentityLinked j ∧
+  Regulation9To10ReturnOutcomeMatchesWorkflow j ∧
   Regulation10Compliant j.workflow
 
 theorem regulation9_to_regulation10_same_case_reference
@@ -827,7 +872,12 @@ theorem regulation9_to_regulation10_same_case_reference
     (h : Regulation9To10RepositoryJoinCompliant j) :
     j.applicationCapture.caseOrUniqueReference =
       j.workflow.identityLink.caseOrUniqueReference := by
-  exact h.2.2.2.2.1.trans h.2.2.2.2.2.1
+  rcases h with ⟨_, _, _, _, _, _, _, _, hReferences, _, _, _⟩
+  rcases hReferences with ⟨hApplicationNotice, hNoticeRespondent,
+    hRespondentStationCommander, hStationCommanderWorkflow⟩
+  exact hApplicationNotice.trans
+    (hNoticeRespondent.trans
+      (hRespondentStationCommander.trans hStationCommanderWorkflow))
 
 
 inductive RegulationServiceMode
