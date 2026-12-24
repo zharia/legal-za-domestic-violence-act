@@ -21,27 +21,27 @@ This must not be confused with FCA s 102(1)(a), which separately refers to a fin
 
 `DomesticViolence/Schedule.lean` now uses:
 - `ScheduleFirearmsOffenceBasis`, with the two permitted source classes: DVA and PHA;
-- `ScheduleFirearmsUnfitnessEnquiryFacts`, recording that a crime/offence exists and identifying the accused and the person subject to the enquiry;
+- `ScheduleFirearmsUnfitnessEnquiryFacts`, recording the DVA/PHA offence class, a crime/offence, the conviction, the convicted person, the enquiry subject and whether the offence is outside FCA s 103(1);
 - `ScheduleFirearmsUnfitnessEnquiryGround`, requiring a crime/offence in the named class and identity continuity between the accused and enquiry subject.
 
-The model no longer requires a protection order. It does not import the express sentencing limitation in item 7(a)–(d) into item 7(e), because item 7(e)'s own wording contains no such limitation. It models only the DVA-created interface, not the complete FCA s 103 process.
+The model no longer requires a protection order. It also reflects the s 103(2)(a) gateway: a court conviction and that the offence is not already contemplated in s 103(1). Item 7(e) does not import the express sentencing limitation in item 7(a)–(d), because its own wording contains no such limitation. The s 103(1) overlap is an explicit external-law input; this project does not formalise every s 103(1) category.
 
 `DomesticViolence/Verification.lean` replaces the erroneous order regressions with:
-- positive projection of the offence category and same-accused identity;
-- rejection where no crime/offence is established;
-- rejection where the offence accused and enquiry subject are different persons;
+- positive projection of the offence category, conviction and same-person link;
+- rejection where no crime/offence is established or no conviction occurred;
+- rejection where the offence is already contemplated by s 103(1);
+- rejection where the convicted person and enquiry subject are different persons;
 - exhaustive restriction to the DVA/PHA offence-source alternatives.
 
 ## Verification
 
-Exact-head full CI is pending for the final corrected code and regression head. The prior order-based model and its tests are superseded and must not be cited as verified semantics.
+The initial offence-class correction passed exact-head CI [run 51480728687](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51480728687), code head `8d4fdd5418868d7aec5fc2db9be571960d897dcc`. The conviction and s 103(1) boundary is a subsequent semantic refinement and requires its own exact-head run; do not treat the earlier run as verification of that later refinement.
 
-- Corrected model commit: `52523c73def58b5fdd88646b8b17329d4cca0a94`.
-- Corrected regression commit: `6d34d6ca19169ec4514956742d1d100af44811a3`.
-- Comment correction commit: `8d4fdd5418868d7aec5fc2db9be571960d897dcc`.
-- Verified code head: `8d4fdd5418868d7aec5fc2db9be571960d897dcc`.
-- Exact-head full CI: [run 51480728687](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51480728687) — **success**, including pinned toolchain, proof-hole scan, full aggregate build and executable model inventory.
-- The run covers the corrected model, the replacement Verification regressions and the source-comment correction. The prior order-based model is superseded.
+- Initial corrected model commit: `52523c73def58b5fdd88646b8b17329d4cca0a94`.
+- Initial corrected regression commit: `6d34d6ca19169ec4514956742d1d100af44811a3`.
+- Conviction and s 103(1) boundary refinement: model `48cf0e23e67e15b69e1d8a1462f947d18d9b310f`, projection repair `fb6ded03b17c718589e88933a0bc3adf5a16e49f`, regressions `3351c81af65c111e1545f89c9e79a61449f2678c`.
+- Exact-head full CI for the final refinement: pending.
+- The prior order-based model and its tests are superseded.
 
 ## Remaining boundary
 
