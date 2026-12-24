@@ -637,6 +637,36 @@ def DomesticRelationshipResidenceDefinitionLinked
      | _ => True)
 
 
+/-- The respondent definition consumes the same evidence-backed statutory
+relationship as the complainant definition. A route label in the core record
+is not, by itself, proof of a domestic relationship. -/
+structure RespondentDefinitionRelationshipLink where
+  assessment : RespondentDefinitionAssessment
+  relationshipEvidence : DomesticRelationshipResidenceDefinitionLink
+
+def RespondentDefinitionRelationshipLinked
+    (link : RespondentDefinitionRelationshipLink) : Prop :=
+  let evidence := link.relationshipEvidence.evidence
+  link.assessment.Qualifies ∧
+  evidence.complainantIdentity = link.assessment.relationship.complainant ∧
+  evidence.respondentIdentity = link.assessment.relationship.respondent ∧
+  evidence.route = link.assessment.relationship.basis.toStatutoryRoute ∧
+  DomesticRelationshipResidenceDefinitionLinked link.relationshipEvidence
+
+theorem respondent_definition_requires_evidence_backed_relationship
+    (link : RespondentDefinitionRelationshipLink)
+    (h : RespondentDefinitionRelationshipLinked link) :
+    link.assessment.Qualifies ∧
+      link.relationshipEvidence.evidence.complainantIdentity =
+        link.assessment.relationship.complainant ∧
+      link.relationshipEvidence.evidence.respondentIdentity =
+        link.assessment.relationship.respondent ∧
+      link.relationshipEvidence.evidence.route =
+        link.assessment.relationship.basis.toStatutoryRoute ∧
+      DomesticRelationshipResidenceDefinitionLinked link.relationshipEvidence :=
+  h
+
+
 inductive PropertyInterest
   | ownership
   | possession
