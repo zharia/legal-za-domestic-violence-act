@@ -1899,3 +1899,16 @@ The s 7 condition is a prospective judicial order, not evidence of completed sei
 ## Section 5B court-definition traceability — 24 December 2026
 
 DVA s 1 “court” is now linked to both judicial powers in s 5B(1): adjournment under paragraph (a) and the provider direction under paragraph (b). `Section5BCourtDefinitionLink` binds the proceedings court, decision-making court and qualification record to the same `IsDvaCourt` instance. The adjournment and direction remain distinct powers but share all three statutory gateway facts: a s 4 application, an electronic communication used to commit domestic violence, and necessity to determine whether the respondent disclosed it. The direction additionally retains the provider-belief condition. Regressions cover valid exercise, non-qualifying court, identity mismatch and the no-adjournment boundary. Source: `source/section-1-court-definition-section-5b-judicial-powers-link-2026-12-24.md`. This is a narrow consumer link, not complete s 5B or A5 closure.
+
+
+## Section 18B — B1 source hierarchy and existing semantic anchors (24 December 2026)
+
+| Provision/source unit | Primary source/version | B1 hierarchy/legal effect | Existing Lean correspondence | Acceptance boundary |
+|---|---|---|---|---|
+| s 18B heading | Act 14/2021 s 24, GG 45824, folios 58–60; effective 14 Apr 2023 | Inserted component heading only | — | Navigation only; no independent rule. |
+| s 18B(1), (a)–(b) | Same | Five-DG mandatory framework; seven Cabinet consultations; three additional office consultations; Gazette publication and purpose gateway | `Section18BJointIssuanceIdentityLink`, `Section18BConsultationIdentityLink`, `Section18BInstrumentLifecycleEstablished` | B1 source hierarchy reconciled; actual issuance/consultation/publication/submission evidence remains U-003. |
+| s 18B(2), (a)–(h) | Same | Mandatory, non-exhaustive eight-part minimum content | `Section18BOperationalContentComplete` and the vulnerable-services, adult-services, scene-assistance, public-education, shelter-governance and risk-assessment predicates | B1 classification complete for these units; B2 adversarial semantic assessment remains open. |
+| s 18B(3) | Same | Mandatory disciplinary-content safeguard | `Section18BDisciplineComplete` | Does not prove any actual directive contains the safeguard. |
+| s 18B(4) | Same | Mandatory prior Parliamentary submission before effect | `Section18BInstrumentLifecycleEstablished` / `Section18BFullDirectiveCompliant` | Distinct from s 19A's 12-month deadline and failure-reporting rules. |
+
+Source record: `source/b1-primary-source-reconciliation-section-18b-2026-12-24.md`. The older locator-ledger IDs are retained as extraction snapshots and are not interchangeable with the current canonical nested-register IDs. The plural statutory subject does not by itself settle whether compliance is evidenced by one combined Gazette notice or multiple coordinated instruments; the shared directive-set identity in the existing model remains a model-level assumption, not a B1 conclusion. No Lean code changed and no CI was run in this source-only increment.
