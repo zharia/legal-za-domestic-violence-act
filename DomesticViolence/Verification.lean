@@ -1366,59 +1366,85 @@ example : ¬ DomesticRelationshipEstablished {
     sharedOrFormerlySharedResidence := False } := by
   simp [DomesticRelationshipEstablished]
 
+/-- Reusable evidence fixture for the section 4 marriage-route
+complainant regressions. -/
+def s4MarriageRelationshipLink : DomesticRelationshipResidenceDefinitionLink :=
+  ⟨
+    { complainantIdentity := 1
+      respondentIdentity := 2
+      route := .marriedUnderLawCustomOrReligion
+      marriedUnderLawCustomOrReligion := True
+      cohabitedInNatureOfMarriage := False
+      parentOrHadParentalResponsibility := False
+      familyRelatedByConsanguinityAffinityOrAdoption := False
+      engagementDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
+      courtConsidersCloseRelationship := False
+      sharedOrFormerlySharedResidence := False },
+    none,
+    none
+  ⟩
+
 /-- Respondent status requires a qualifying domestic-relationship route
 as well as personal commission or third-party attribution. -/
+def respondentMarriageRelationshipLink : DomesticRelationshipResidenceDefinitionLink :=
+  ⟨
+    { complainantIdentity := 1
+      respondentIdentity := 2
+      route := .marriedUnderLawCustomOrReligion
+      marriedUnderLawCustomOrReligion := True
+      cohabitedInNatureOfMarriage := False
+      parentOrHadParentalResponsibility := False
+      familyRelatedByConsanguinityAffinityOrAdoption := False
+      engagementDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
+      courtConsidersCloseRelationship := False
+      sharedOrFormerlySharedResidence := False },
+    none,
+    none
+  ⟩
+
 example : RespondentDefinitionRelationshipLinked {
     assessment := {
       person := 2
       relationship := { complainant := 1, respondent := 2, basis := .marriage }
       committedOrAllegedlyCommittedAct := True
       usedOrAllegedlyUsedThirdPartyActor := False }
-    relationshipEvidence := {
-      evidence := {
-        complainantIdentity := 1
-        respondentIdentity := 2
-        route := .marriedUnderLawCustomOrReligion
-        marriedUnderLawCustomOrReligion := True
-        cohabitedInNatureOfMarriage := False
-        parentOrHadParentalResponsibility := False
-        familyRelatedByConsanguinityAffinityOrAdoption := False
-        engagementDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
-        courtConsidersCloseRelationship := False
-        sharedOrFormerlySharedResidence := False }
-      residenceEvidence := none
-      relationEvidence := none } } := by
+    relationshipEvidence := respondentMarriageRelationshipLink } := by
   simp [RespondentDefinitionRelationshipLinked,
     RespondentDefinitionAssessment.Qualifies,
     DomesticRelationshipResidenceDefinitionLinked,
-    DomesticRelationshipEstablished, RelationshipBasis.toStatutoryRoute]
+    DomesticRelationshipEstablished, RelationshipBasis.toStatutoryRoute,
+    respondentMarriageRelationshipLink]
 
 /-- A respondent's abstract relationship label cannot qualify when the
 evidence identifies a different respondent. -/
+def wrongRespondentMarriageRelationshipLink : DomesticRelationshipResidenceDefinitionLink :=
+  ⟨
+    { complainantIdentity := 1
+      respondentIdentity := 99
+      route := .marriedUnderLawCustomOrReligion
+      marriedUnderLawCustomOrReligion := True
+      cohabitedInNatureOfMarriage := False
+      parentOrHadParentalResponsibility := False
+      familyRelatedByConsanguinityAffinityOrAdoption := False
+      engagementDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
+      courtConsidersCloseRelationship := False
+      sharedOrFormerlySharedResidence := False },
+    none,
+    none
+  ⟩
+
 example : ¬ RespondentDefinitionRelationshipLinked {
     assessment := {
       person := 2
       relationship := { complainant := 1, respondent := 2, basis := .marriage }
       committedOrAllegedlyCommittedAct := True
       usedOrAllegedlyUsedThirdPartyActor := False }
-    relationshipEvidence := {
-      evidence := {
-        complainantIdentity := 1
-        respondentIdentity := 99
-        route := .marriedUnderLawCustomOrReligion
-        marriedUnderLawCustomOrReligion := True
-        cohabitedInNatureOfMarriage := False
-        parentOrHadParentalResponsibility := False
-        familyRelatedByConsanguinityAffinityOrAdoption := False
-        engagementDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
-        courtConsidersCloseRelationship := False
-        sharedOrFormerlySharedResidence := False }
-      residenceEvidence := none
-      relationEvidence := none } } := by
+    relationshipEvidence := wrongRespondentMarriageRelationshipLink } := by
   simp [RespondentDefinitionRelationshipLinked,
     RespondentDefinitionAssessment.Qualifies,
     DomesticRelationshipResidenceDefinitionLinked,
-    DomesticRelationshipEstablished, RelationshipBasis.toStatutoryRoute]
+    DomesticRelationshipEstablished, RelationshipBasis.toStatutoryRoute,
+    wrongRespondentMarriageRelationshipLink]
 
 /-- Section 4(1): a principal complainant who satisfies the section 1
 definition may use the ordinary application route. -/
@@ -1441,20 +1467,7 @@ example :
           basis := .marriage }
         principalSubjectedOrAllegedlySubjected := True
         personIsChildInCareOfPrincipal := False
-      principalRelationshipEvidence := {
-        evidence := {
-          complainantIdentity := 1
-          respondentIdentity := 2
-          route := .marriedUnderLawCustomOrReligion
-          marriedUnderLawCustomOrReligion := True
-          cohabitedInNatureOfMarriage := False
-          parentOrHadParentalResponsibility := False
-          familyRelatedByConsanguinityAffinityOrAdoption := False
-          engagementDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
-          courtConsidersCloseRelationship := False
-          sharedOrFormerlySharedResidence := False }
-        residenceEvidence := none
-        relationEvidence := none } } } := by
+      principalRelationshipEvidence := s4MarriageRelationshipLink } } := by
   simp [Section4ComplainantDefinitionLinkedCompliant,
     Section4ApplicationPermitted, ComplainantDefinitionAssessment.Qualifies, IsChild,
     DomesticRelationshipResidenceDefinitionLinked,
@@ -1482,20 +1495,7 @@ example :
           basis := .marriage }
         principalSubjectedOrAllegedlySubjected := True
         personIsChildInCareOfPrincipal := True
-      principalRelationshipEvidence := {
-        evidence := {
-          complainantIdentity := 1
-          respondentIdentity := 2
-          route := .marriedUnderLawCustomOrReligion
-          marriedUnderLawCustomOrReligion := True
-          cohabitedInNatureOfMarriage := False
-          parentOrHadParentalResponsibility := False
-          familyRelatedByConsanguinityAffinityOrAdoption := False
-          engagementDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
-          courtConsidersCloseRelationship := False
-          sharedOrFormerlySharedResidence := False }
-        residenceEvidence := none
-        relationEvidence := none } } } := by
+      principalRelationshipEvidence := s4MarriageRelationshipLink } } := by
   simp [Section4ComplainantDefinitionLinkedCompliant,
     Section4ApplicationPermitted, ComplainantDefinitionAssessment.Qualifies, IsChild,
     DomesticRelationshipResidenceDefinitionLinked,
@@ -1522,20 +1522,7 @@ example :
           basis := .marriage }
         principalSubjectedOrAllegedlySubjected := True
         personIsChildInCareOfPrincipal := False
-      principalRelationshipEvidence := {
-        evidence := {
-          complainantIdentity := 1
-          respondentIdentity := 2
-          route := .marriedUnderLawCustomOrReligion
-          marriedUnderLawCustomOrReligion := True
-          cohabitedInNatureOfMarriage := False
-          parentOrHadParentalResponsibility := False
-          familyRelatedByConsanguinityAffinityOrAdoption := False
-          engagementDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
-          courtConsidersCloseRelationship := False
-          sharedOrFormerlySharedResidence := False }
-        residenceEvidence := none
-        relationEvidence := none } } } := by
+      principalRelationshipEvidence := s4MarriageRelationshipLink } } := by
   simp [Section4ComplainantDefinitionLinkedCompliant,
     Section4ApplicationPermitted, ComplainantDefinitionAssessment.Qualifies, IsChild,
     DomesticRelationshipResidenceDefinitionLinked,
@@ -1562,20 +1549,7 @@ example :
           basis := .marriage }
         principalSubjectedOrAllegedlySubjected := True
         personIsChildInCareOfPrincipal := True
-      principalRelationshipEvidence := {
-        evidence := {
-          complainantIdentity := 1
-          respondentIdentity := 2
-          route := .marriedUnderLawCustomOrReligion
-          marriedUnderLawCustomOrReligion := True
-          cohabitedInNatureOfMarriage := False
-          parentOrHadParentalResponsibility := False
-          familyRelatedByConsanguinityAffinityOrAdoption := False
-          engagementDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
-          courtConsidersCloseRelationship := False
-          sharedOrFormerlySharedResidence := False }
-        residenceEvidence := none
-        relationEvidence := none } } } := by
+      principalRelationshipEvidence := s4MarriageRelationshipLink } } := by
   simp [Section4ComplainantDefinitionLinkedCompliant,
     Section4ApplicationPermitted, ComplainantDefinitionAssessment.Qualifies,
     IsChild]
@@ -1640,20 +1614,7 @@ example :
           basis := .marriage }
         principalSubjectedOrAllegedlySubjected := False
         personIsChildInCareOfPrincipal := True
-      principalRelationshipEvidence := {
-        evidence := {
-          complainantIdentity := 1
-          respondentIdentity := 2
-          route := .marriedUnderLawCustomOrReligion
-          marriedUnderLawCustomOrReligion := True
-          cohabitedInNatureOfMarriage := False
-          parentOrHadParentalResponsibility := False
-          familyRelatedByConsanguinityAffinityOrAdoption := False
-          engagementDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
-          courtConsidersCloseRelationship := False
-          sharedOrFormerlySharedResidence := False }
-        residenceEvidence := none
-        relationEvidence := none } } } := by
+      principalRelationshipEvidence := s4MarriageRelationshipLink } } := by
   simp [Section4ComplainantDefinitionLinkedCompliant,
     Section4ApplicationPermitted, ComplainantDefinitionAssessment.Qualifies, IsChild,
     DomesticRelationshipResidenceDefinitionLinked,
