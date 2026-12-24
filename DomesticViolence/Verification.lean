@@ -4554,6 +4554,163 @@ example : ¬ Section17Section7OrderBreachLinkedOffenceCommitted
   simp [Section17Section7OrderBreachLinkedOffenceCommitted,
     Section17Subsection1OffenceCommitted, Section7ProhibitionPermitted, section17Section7OrderBreachFacts]
 
+/-! ## Section 17(1)(b) — identity-publication event continuity -/
+
+def section17IdentityPublicationLink : Section17IdentityPublicationLink :=
+  { facts := {
+      offence := .identityRevealingPublicationUnderSection11_2_a
+      contravenesSection7ProhibitionConditionObligationOrOrder := False
+      publicationMayIdentifyParty := True
+      publicationOccurs := True
+      courtDirectionUnderSection11_2_bIssued := False
+      failsToComplyWithCourtPublicationDirection := False
+      affidavitMadeUnderSection8_4_a := False
+      declarationRelatingToAnyApplicationUnderAct := False
+      statementFalseInMaterialRespect := False
+      statementMadeWilfully := False }
+    publicationFacts := {
+      publicationDate := ⟨2026,12,25⟩
+      publicationMayIdentifyParty := True
+      publicationOccurs := True
+      courtDirectionProhibitsInformation := False
+      informationIsFurtherToIdentityProhibition := False
+      interestsOfJustice := False
+      bonaFideLawReport := False
+      lawReportIdentifiesPartyOrWitness := False }
+    offencePublicationIdentity := 1711
+    section11PublicationIdentity := 1711
+    offencePartyIdentity := 1712
+    publicationPartyIdentity := 1712 }
+
+example : Section17IdentityPublicationLinkedOffenceCommitted
+    section17IdentityPublicationLink := by
+  simp [Section17IdentityPublicationLinkedOffenceCommitted,
+    Section17Subsection1OffenceCommitted,
+    Section11VersionedPublicationProhibited,
+    Section11DateBefore, section17IdentityPublicationLink]
+
+example : ¬ Section17IdentityPublicationLinkedOffenceCommitted
+    { section17IdentityPublicationLink with
+      section11PublicationIdentity := 1791 } := by
+  simp [Section17IdentityPublicationLinkedOffenceCommitted,
+    Section17Subsection1OffenceCommitted,
+    Section11VersionedPublicationProhibited,
+    Section11DateBefore, section17IdentityPublicationLink]
+
+example : ¬ Section17IdentityPublicationLinkedOffenceCommitted
+    { section17IdentityPublicationLink with
+      publicationPartyIdentity := 1792 } := by
+  simp [Section17IdentityPublicationLinkedOffenceCommitted,
+    Section17Subsection1OffenceCommitted,
+    Section11VersionedPublicationProhibited,
+    Section11DateBefore, section17IdentityPublicationLink]
+
+example : ¬ Section17IdentityPublicationLinkedOffenceCommitted
+    { section17IdentityPublicationLink with
+      publicationFacts := {
+        section17IdentityPublicationLink.publicationFacts with
+        publicationMayIdentifyParty := False } } := by
+  simp [Section17IdentityPublicationLinkedOffenceCommitted,
+    Section17Subsection1OffenceCommitted,
+    Section11VersionedPublicationProhibited,
+    Section11DateBefore, section17IdentityPublicationLink]
+
+/-! ## Section 17(1)(c) — court-direction identity and version continuity -/
+
+def section17QualifiedDirectionLink : Section11VersionedCourtRestrictionLink :=
+  { facts := {
+      publicationDate := ⟨2026,12,25⟩
+      publicationMayIdentifyParty := False
+      publicationOccurs := False
+      courtDirectionProhibitsInformation := True
+      informationIsFurtherToIdentityProhibition := False
+      interestsOfJustice := True
+      bonaFideLawReport := False
+      lawReportIdentifiesPartyOrWitness := False }
+    courtQualification := {
+      isMagistratesCourt := True
+      isForDistrict := True
+      contemplatedByMagistratesCourtsAct := True
+      districtIdentity := 17 } }
+
+def section17CourtDirectionBreachLink : Section17CourtDirectionBreachLink :=
+  { facts := {
+      offence := .failureToComplyWithSection11_2_bDirection
+      contravenesSection7ProhibitionConditionObligationOrOrder := False
+      publicationMayIdentifyParty := False
+      publicationOccurs := False
+      courtDirectionUnderSection11_2_bIssued := True
+      failsToComplyWithCourtPublicationDirection := True
+      affidavitMadeUnderSection8_4_a := False
+      declarationRelatingToAnyApplicationUnderAct := False
+      statementFalseInMaterialRespect := False
+      statementMadeWilfully := False }
+    direction := section17QualifiedDirectionLink
+    directionDate := ⟨2026,12,25⟩
+    directionIdentity := 1713
+    breachDirectionIdentity := 1713
+    directionCourtIdentity := 1714
+    qualificationCourtIdentity := 1714
+    directionIssued := True }
+
+example : Section17CourtDirectionBreachLinkedOffenceCommitted
+    section17CourtDirectionBreachLink := by
+  simp [Section17CourtDirectionBreachLinkedOffenceCommitted,
+    Section17Subsection1OffenceCommitted,
+    Section11VersionedCourtRestrictionLinkedPermitted,
+    Section11VersionedCourtRestrictionPermitted,
+    Section11DateBefore, section17CourtDirectionBreachLink,
+    section17QualifiedDirectionLink, IsDvaCourt]
+
+example : ¬ Section17CourtDirectionBreachLinkedOffenceCommitted
+    { section17CourtDirectionBreachLink with
+      breachDirectionIdentity := 1793 } := by
+  simp [Section17CourtDirectionBreachLinkedOffenceCommitted,
+    Section17Subsection1OffenceCommitted,
+    Section11VersionedCourtRestrictionLinkedPermitted,
+    Section11VersionedCourtRestrictionPermitted,
+    Section11DateBefore, section17CourtDirectionBreachLink,
+    section17QualifiedDirectionLink, IsDvaCourt]
+
+example : ¬ Section17CourtDirectionBreachLinkedOffenceCommitted
+    { section17CourtDirectionBreachLink with
+      directionCourtIdentity := 1794 } := by
+  simp [Section17CourtDirectionBreachLinkedOffenceCommitted,
+    Section17Subsection1OffenceCommitted,
+    Section11VersionedCourtRestrictionLinkedPermitted,
+    Section11VersionedCourtRestrictionPermitted,
+    Section11DateBefore, section17CourtDirectionBreachLink,
+    section17QualifiedDirectionLink, IsDvaCourt]
+
+/-- The original s 11(2)(b) version does not support a direction concerning
+information that is not further to the identity-publication prohibition. -/
+example : ¬ Section17CourtDirectionBreachLinkedOffenceCommitted
+    { section17CourtDirectionBreachLink with
+      directionDate := ⟨2023,4,13⟩ } := by
+  simp [Section17CourtDirectionBreachLinkedOffenceCommitted,
+    Section17Subsection1OffenceCommitted,
+    Section11VersionedCourtRestrictionLinkedPermitted,
+    Section11VersionedCourtRestrictionPermitted,
+    Section11DateBefore, section17CourtDirectionBreachLink,
+    section17QualifiedDirectionLink, IsDvaCourt]
+
+/-- Before commencement, the original further-information direction remains
+available where the statutory scope condition is met. -/
+example : Section17CourtDirectionBreachLinkedOffenceCommitted
+    { section17CourtDirectionBreachLink with
+      directionDate := ⟨2023,4,13⟩
+      direction := {
+        section17QualifiedDirectionLink with
+        facts := {
+          section17QualifiedDirectionLink.facts with
+          informationIsFurtherToIdentityProhibition := True } } } := by
+  simp [Section17CourtDirectionBreachLinkedOffenceCommitted,
+    Section17Subsection1OffenceCommitted,
+    Section11VersionedCourtRestrictionLinkedPermitted,
+    Section11VersionedCourtRestrictionPermitted,
+    Section11DateBefore, section17CourtDirectionBreachLink,
+    section17QualifiedDirectionLink, IsDvaCourt]
+
 /-! ## Section 17(1)(b)-(c): incorporated publication offence elements -/
 
 /-- Section 17(1)(b): publication must both occur and be capable of
