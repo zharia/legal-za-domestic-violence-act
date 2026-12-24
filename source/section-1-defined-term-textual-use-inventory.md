@@ -363,3 +363,8 @@ The three mandatory final-order routes in s 6(1), (1A) and (4) now consume the s
 ## Court — section 11(1)(a) discretionary attendance decisions — 25 December 2026
 
 `Section11AttendanceCourtDefinitionLink` now links court permission for an otherwise unlisted attendee and the interests-of-justice exclusion decision to `IsDvaCourt`. Enumerated attendee classes remain independently permitted and do not require discretionary court permission. The s 11(1)(b) non-derogation clause remains a preservation rule, not a new power. Positive/negative and no-discretion regressions are in `source/section-1-court-definition-section-11-attendance-link-2026-12-25.md`. Exact-head CI pending.
+
+
+## Respondent — issued protection-order identity consumer — 25 December 2026
+
+`RespondentDefinitionProtectionOrderLink` now composes the existing respondent assessment and evidence-backed relationship link with an actually issued protection order. It requires the order's respondent and complainant to match the same relationship parties. Both interim and final protection orders remain valid; an application or allegation without an issued order does not activate the defined respondent status. Positive, wrong-respondent, unissued-order and wrong-complainant regressions are recorded in `source/section-1-respondent-definition-issued-order-link-2026-12-25.md`. Exact-head CI pending.
