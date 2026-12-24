@@ -971,3 +971,12 @@ Exact-head run 51668639898 for code head 9d5418775c30380a9fabbfa9fecde2365aeb812
 ## Latest exact-head CI — 24 December 2026
 
 Code head c14787bdf5189b06232a363c316520f678651e92 is under exact-head workflow [51668821533](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51668821533). Whitespace validation, proof-hole scan, Lake resolution and full Lean build have passed. Executable model inventory is still running. Full acceptance remains withheld.
+
+
+## Current execution handoff — 24 December 2026 (section 4 and section 1 increment)
+
+Latest code head: 1d1305d2c9a39c73d3bbf072da3933d227c546cf. The preceding section 5B/17 head c14787bdf5189b06232a363c316520f678651e92 passed exact-head run 51668821533, including executable model inventory. The current code adds (1) route-bound s 4(7)(a)/(b) capture/submission distinction and same-application identity continuity; (2) individual section 1 close-relationship regressions for each of the five statutory criteria. Current-head CI is pending; do not attribute the preceding run's success to the new code.
+
+Source note: source/section-4-capture-submission-and-section-1-close-relationship-2026-12-24.md.
+
+Next: repair any exact-head CI issues; continue U-087 evidence lifecycle and U-082 capture-universe/source work; continue U-083 close-relationship interpretation without cumulative factor assumptions; maintain DVA/amending-Acts-only scope. Work directly on main, no branches or PRs.
