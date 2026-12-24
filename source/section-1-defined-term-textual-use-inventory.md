@@ -382,3 +382,8 @@ The bounded child-identity consumer work is accepted under exact-head full CI [5
 ## Respondent — issued protection-order identity acceptance
 
 The issued-order respondent-definition link passed exact-head full CI [51685214684](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51685214684), including the executable model inventory. An actually issued interim or final protection order must name the same complainant/respondent pair as the evidence-backed relationship. This closes only that consumer link; broader respondent-use and source-version review remain open.
+
+
+## Court — date-versioned section 12 territorial jurisdiction — 25 December 2026
+
+`Section12VersionedCourtDefinitionLink` now joins the date-sensitive s 12(1) territorial-jurisdiction model to a court satisfying `IsDvaCourt` and requires the qualified court's district identity to equal the territorial court area. The original-version exclusion of study and the amended-version study gateway are preserved; party-connection and cause-of-action gateways remain alternatives. Regression coverage includes amended study, wrong district, non-Magistrates' Court and pre-commencement study exclusion. Source: `source/section-1-court-definition-section-12-versioned-jurisdiction-link-2026-12-25.md`. Exact-head CI pending.
