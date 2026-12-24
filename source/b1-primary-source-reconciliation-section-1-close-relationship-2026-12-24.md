@@ -1,0 +1,88 @@
+# B1 primary-source reconciliation — section 1 “close relationship”
+
+**Date:** 24 December 2026  
+**Provision:** Domestic Violence Act 116 of 1998, s 1(1), definition of “close relationship”  
+**Amending authority:** Domestic Violence Amendment Act 14 of 2021, s 2, GG 45824, printed folio 4  
+**Commencement:** 14 April 2023 under Proclamation R.117 of 2023, GG 48419, subject to its express exception for s 6A  
+**Status:** B1 parent/child hierarchy validated against the official Gazette. The exact collation matches. B2 interpretation remains reserved under U-083.
+
+## 1. Primary-source wording and exact collation
+
+Act 14 of 2021, s 2 substitutes s 1 and inserts the following definition:
+
+> “close relationship” means a relationship between the complainant and any other person, which the court, with regard to the following criteria:
+>
+> (a) The degree of trust between the persons;
+>
+> (b) the level of each person’s dependence on, and commitment to, the other person;
+>
+> (c) length of time the relationship has existed;
+>
+> (d) frequency of contact between the persons; or
+>
+> (e) the degree of intimacy between the persons,
+>
+> may consider as a close relationship of a person with the complainant;
+
+Official source: https://www.gov.za/sites/default/files/gcis_document/202203/45824gen788.pdf (printed folio 4; Act 14/2021, s 2). The existing exact-text collation records identical wording, punctuation, capitalisation and paragraph structure. This tranche reuses that collation and its Gazette-page coverage; it does not claim a fresh page-image inspection.
+
+## 2. Canonical B1 hierarchy
+
+Parent source unit: `DVA:s1-def:L120:close-relationship`.
+
+The five labelled paragraphs are children of that definition parent, not independent definitions or five sibling parent-level rules:
+
+| Child | Existing locator ID | Enacted subject |
+|---|---|---|
+| (a) | `DVA:s-1:L123:a` | Degree of trust |
+| (b) | `DVA:s-1:L125:b` | Each person's dependence on, and commitment to, the other |
+| (c) | `DVA:s-1:L127:c` | Length of time the relationship has existed |
+| (d) | `DVA:s-1:L129:d` | Frequency of contact |
+| (e) | `DVA:s-1:L131:e` | Degree of intimacy |
+
+All five existing locator rows are retained and promoted from provisional parent candidates to validated children of `DVA:s1-def:L120:close-relationship`. No new locator rows are added; the B1 ledger remains 663 rows.
+
+The enacted “or” between paragraphs (d) and (e) is preserved. The unusual syntax “which the court, with regard to the following criteria: … may consider” is also preserved exactly. The criteria are internal components of the definition, not a statutory list of five separately provable factual elements.
+
+## 3. Legal-effect and route boundaries
+
+The definition supplies a judicially evaluative way of characterising a relationship between the complainant and another person. It does not, standing alone, establish every other statutory status or consequence.
+
+Two uses must remain distinct:
+
+1. **Domestic relationship, s 1(1)(f):** the close-relationship category additionally requires that the persons share or shared the same residence. The residence condition belongs to this domestic-relationship limb; it is not imported into the definition of “close relationship” itself.
+2. **Related person:** the “related person” definition separately includes a person in a close relationship with the complainant. Its close-relationship alternative does not acquire the s 1(1)(f) shared-residence condition. Family and household membership remain independent alternatives.
+
+The court's evaluation is an input to the model, not automated fact-finding. The model does not purport to decide whether the evidence justifies a judicial conclusion in a real case.
+
+## 4. Lean correction and regression coverage
+
+The existing model already separated evidence relating to the five criteria from whether criteria were considered and from the court's evaluative conclusion. It also correctly kept shared/former shared residence in the s 1(1)(f) domestic-relationship route.
+
+The audit identified one over-constraint: `CloseRelationshipJudicialAssessment.Valid` required all five `*CriterionConsidered` propositions to hold. The enacted wording does not expressly say that each of the five criteria must invariably be considered in every case. Treating all five as mandatory cumulative gates risks adding a condition not stated in the definition.
+
+The model has therefore been revised provisionally:
+- `CriteriaConsidered` records a non-empty selection from the five listed criteria;
+- `Valid` requires at least one criterion to inform the assessment and a positive court evaluation;
+- positive evidence for every criterion is not required;
+- the domestic-relationship route continues to require shared/former-shared residence;
+- the related-person route continues not to import that residence requirement.
+
+Regression examples now cover (i) a single considered criterion with the remaining four unconsidered, (ii) no criterion considered, (iii) no positive evidence for the criteria despite a recorded judicial evaluation, and (iv) the separate shared-residence and related-person boundaries.
+
+**Interpretive reservation:** “with regard to the following criteria” may be argued to require a broader collective consideration than the minimum one-or-more model. The final legal effect of the list and its terminal “or” must be resolved by reasoned South African legal review. U-083 records this. The revised predicate is a transparent provisional formalisation, not a claim that this interpretive question is settled.
+
+## 5. Acceptance and remaining work
+
+- [x] Confirm the definition in Act 14/2021 s 2, GG 45824, printed folio 4.
+- [x] Confirm the exact existing transcription/collation.
+- [x] Validate the definition parent and five labelled child units.
+- [x] Preserve the enacted “or” before paragraph (e) and the exact grammatical construction.
+- [x] Keep the court's evaluation distinct from positive evidence for each factor.
+- [x] Keep the s 1(1)(f) shared-residence condition separate from the close-relationship definition and the related-person route.
+- [x] Remove the unsupported all-five-considered model gateway and add positive/negative regressions.
+- [ ] Obtain legal disposition of U-083 on the required scope of judicial consideration.
+- [ ] Complete all remaining s 1 definition source parents, child hierarchies, temporal/version checks and operative consumer joins.
+- [ ] Complete A1 source-currency/discrepancy disposition, B2 semantic acceptance, A5 operative-use coverage and independent legal review.
+
+**This closes the bounded B1 source hierarchy tranche and corrects a provisional B2 model over-constraint. It does not close U-083, A1, B1, B2, A5 or the Act as a whole.**
