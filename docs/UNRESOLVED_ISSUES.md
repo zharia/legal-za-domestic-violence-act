@@ -823,3 +823,17 @@ A second Act-only increment adds provider identity continuity for DVA s 5B: the 
 The section 6 projection correction at code commit `428adf5551ce9a5d89401efb70ec1bcd36c3359f` has exact-head workflow run 51666910424 completed successfully: whitespace, proof-hole scan, Lake resolution, full Lean build and executable model inventory all passed. This supersedes the earlier failed run 51663690246, whose sole blocking error was the over-deep projection at Verification.lean:2460.
 
 The subsequent section 5B identity increment now joins direction and service provider identities as one chain, while keeping the hosting/disclosure provider for a s 5B(6) removal order distinct where appropriate. Current code head: `2b0a24ec44740eabe0f8f518cacfb930731a18de`. Exact-head CI is not yet confirmed for this later head. U-087 remains OPEN.
+
+
+## Section 5B(7)-(8) and section 17(3) implementation update — 24 December 2026
+
+The latest Act-only increment adds respondent-notification identity and offence-path continuity:
+
+- Section 5B(7): the provider furnishing information, the provider sending the electronic notice, the intended respondent, and the information item notified are separately identified and linked. The existing notification contract retains the 48-hour limit and required notice contents. A notice one hour beyond the limit is rejected.
+- Section 5B(8): the provider identity, maintained-list entry and provider submitting a change notice are linked. The existing list-content and “without undue delay” duties remain explicit. The model does not simulate the Director-General's administrative system or claim that list distribution actually occurred.
+- Section 5B(11)(b): the false-affidavit route is restricted to the two statutory affidavit contexts: the extension/cancellation application under s 5B(3)(b) and the removal-order challenge under s 5B(6)(b).
+- Section 5B(11)(c): the non-compliance offence now depends on the s 5B(6) removal-order provider identity link, rather than an unqualified Boolean.
+- Section 5B(11)(d): the notification-failure route is conditional on information having been furnished to the court; it does not create a notification offence before the statutory trigger.
+- All three newly explicit offence routes project separately into the existing s 17(3) offence interface. The earlier s 5B(11)(a) response-time projection remains separate.
+
+The source-to-model note is source/section-5b-notification-and-section-17-offence-continuity-2026-12-24.md. Exact-head CI for the latest code head is pending; this increment is implemented but not yet CI-accepted. Continue U-087 and the broader Act-wide source/semantic audit.
