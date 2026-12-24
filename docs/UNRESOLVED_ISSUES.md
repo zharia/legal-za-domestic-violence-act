@@ -555,3 +555,6 @@ Disposition: resolved narrowly. Exact-head CI passed in [run 51386327020](https:
 
 
 **CI correction trail:** exact-head run [51615656314](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51615656314) failed because existing regression proofs did not unfold the new parameterised predicate. Twenty-eight proof sites were corrected in commit `255c40e0809781a41fe6b27958f6c0f04e711e27`; exact-head run [51615886231](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51615886231) is pending. The source-unit audit itself is recorded in the B1 register; U-078 remains open.
+
+
+**Verification:** exact-head full CI [51615886231](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51615886231) passed against code head `255c40e0809781a41fe6b27958f6c0f04e711e27`, including Lean build, proof-hole scan and executable model inventory. The B1 register's four corresponding rows were updated in `ce07f060e26f66ae7b87f9b475cbb9f4c9c8ffdb`.
