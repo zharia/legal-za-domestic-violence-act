@@ -2,7 +2,7 @@
 
 **Date:** 24 December 2026  
 **Scope:** DVA s 1(1) “child”; ss 4(4), 5(1A)(a) and 5(1A)(b)  
-**Status:** Implemented on main; corrected exact-head CI pending.
+**Status:** Implemented and exact-head CI accepted. Code head `3eb4f70392becf8afb8f82eb2e3e4ef55f072835`; full CI [51662262757](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51662262757) passed, including whitespace, proof-hole scan, Lake resolution, Lean build and executable model inventory.
 
 ## 1. Section 5(1A)(a): Family Advocate
 
