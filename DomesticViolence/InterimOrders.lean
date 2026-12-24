@@ -100,13 +100,6 @@ theorem section5_lifecycle_requires_same_item_and_stage
       link.recordedAtStage = .section5InitialConsideration := by
   exact (h.2 hReceived).2
 
-theorem section5_lifecycle_accepts_oral_evidence
-    (link : Section5AdditionalEvidenceLifecycleLink)
-    (h : Section5AdditionalEvidenceLifecycleCompliant link)
-    (hReceived : link.facts.additionalEvidenceReceived)
-    (hOral : link.evidenceForm = some .oral) :
-    link.evidenceForm = some .oral := hOral
-
 theorem section5_lifecycle_does_not_require_receipt
     (link : Section5AdditionalEvidenceLifecycleLink)
     (hCompliant : Section5ConsiderationCompliant link.facts)
