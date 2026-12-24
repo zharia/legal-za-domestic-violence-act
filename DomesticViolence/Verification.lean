@@ -19920,6 +19920,15 @@ def regulation21ValidProviderList : Regulation21ProviderList :=
 
 def regulation21ValidProviderListJoin : Regulation21ProviderListJoin :=
   { providerList := regulation21ValidProviderList
+    actProviderList := {
+      directorGeneralCompilesAndMaintainsList := True
+      providerNameAndPhysicalPostalAddressesRecorded := True
+      emailAddressRecorded := True
+      telephoneAndFacsimileRecorded := True
+      responsiblePersonsRecorded := True
+      providerNotifiesChangesWithoutUndueDelay := True
+      directorGeneralMakesListAvailableToAllCourtsWithoutUndueDelay := True
+    }
     distributionMode := .email
     identityLink := {
       providerIdentity := 501
@@ -19944,7 +19953,7 @@ example : Regulation21ProviderListJoinCompliant
     regulation21ValidProviderListJoin := by
   simp [Regulation21ProviderListJoinCompliant,
     Regulation21ProviderListIdentityLinked, Regulation21Compliant,
-    regulation21ValidProviderListJoin, regulation21ValidProviderList]
+    Section5BProviderListCompliant, regulation21ValidProviderListJoin, regulation21ValidProviderList]
 
 def regulation21WrongProviderChangeNotice : Regulation21ProviderListJoin :=
   { regulation21ValidProviderListJoin with
@@ -19957,7 +19966,7 @@ example : ¬ Regulation21ProviderListJoinCompliant
     regulation21WrongProviderChangeNotice := by
   simp [Regulation21ProviderListJoinCompliant,
     Regulation21ProviderListIdentityLinked, Regulation21Compliant,
-    regulation21WrongProviderChangeNotice, regulation21ValidProviderListJoin,
+    Section5BProviderListCompliant, regulation21WrongProviderChangeNotice, regulation21ValidProviderListJoin,
     regulation21ValidProviderList]
 
 def regulation21WrongJusticeDGRecipient : Regulation21ProviderListJoin :=
@@ -19971,7 +19980,7 @@ example : ¬ Regulation21ProviderListJoinCompliant
     regulation21WrongJusticeDGRecipient := by
   simp [Regulation21ProviderListJoinCompliant,
     Regulation21ProviderListIdentityLinked, Regulation21Compliant,
-    regulation21WrongJusticeDGRecipient, regulation21ValidProviderListJoin,
+    Section5BProviderListCompliant, regulation21WrongJusticeDGRecipient, regulation21ValidProviderListJoin,
     regulation21ValidProviderList]
 
 /-- The Communications DG and Justice DG are distinct statutory recipients;
@@ -19982,7 +19991,26 @@ example :
     Regulation21ProviderListJoinCompliant regulation21ValidProviderListJoin := by
   constructor
   · decide
-  · exact regulation21ValidProviderListJoinCompliant
+  · simp [Regulation21ProviderListJoinCompliant,
+      Regulation21ProviderListIdentityLinked, Regulation21Compliant,
+      Section5BProviderListCompliant, regulation21ValidProviderListJoin,
+      regulation21ValidProviderList]
+
+def regulation21IncompleteCourtAvailability : Regulation21ProviderListJoin :=
+  { regulation21ValidProviderListJoin with
+      actProviderList := {
+        regulation21ValidProviderListJoin.actProviderList with
+        directorGeneralMakesListAvailableToAllCourtsWithoutUndueDelay := False
+      } }
+
+example : ¬ Regulation21ProviderListJoinCompliant
+    regulation21IncompleteCourtAvailability := by
+  simp [Regulation21ProviderListJoinCompliant,
+    Regulation21ProviderListIdentityLinked, Regulation21Compliant,
+    Section5BProviderListCompliant, regulation21IncompleteCourtAvailability,
+    regulation21ValidProviderListJoin, regulation21ValidProviderList]
+
+
 
 def regulation22ValidRefundJoin : Regulation22RefundOrderJoin :=
   { refund := {

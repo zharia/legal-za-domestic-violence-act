@@ -1,4 +1,5 @@
 import DomesticViolence.Regulations
+import DomesticViolence.ElectronicCommunications
 
 /-!
 # Domestic Violence Regulations 2022 — substantive rules for regulations 2–8
@@ -2755,6 +2756,10 @@ structure Regulation21ProviderListIdentityLink where
 
 structure Regulation21ProviderListJoin where
   providerList : Regulation21ProviderList
+  /-- The same provider-list duty under Act s 5B(8), whose content and
+  court-availability requirements are specified by the Act rather than
+  duplicated as regulation-only assertions. -/
+  actProviderList : Section5BProviderListFacts
   distributionMode : Regulation21ListDistributionMode
   identityLink : Regulation21ProviderListIdentityLink
 
@@ -2775,6 +2780,7 @@ def Regulation21ProviderListIdentityLinked
 def Regulation21ProviderListJoinCompliant
     (j : Regulation21ProviderListJoin) : Prop :=
   Regulation21Compliant j.providerList ∧
+  Section5BProviderListCompliant j.actProviderList ∧
   Regulation21ProviderListIdentityLinked j
 
 inductive Regulation22RefundDecision
