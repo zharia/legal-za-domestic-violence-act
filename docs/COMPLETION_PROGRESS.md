@@ -5417,3 +5417,10 @@ Source note: `source/regulation-25-form33-warrant-issue-police-delivery-2026-12-
 Regulation 26 now requires Form 34, the complainant-protection ground, an affidavit statement of the existing-warrant disposition (executed-and-cancelled, lost or destroyed), affidavit submission to the clerk and court authorisation/issue of the further warrant. The clerk's same-day repository capture, relevant-information capture, certified warrant copy plus protection-order copy to the complainant's chosen station, and electronic complainant notice are linked by case/warrant/order/station/party identity and issue-day equality. Regulation 25's ICMS requirement is not imported.
 
 Source note: `source/regulation-26-form34-further-warrant-2026-12-24.md`. Exact-head full CI [51591491206](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51591491206) passed against `650082af71a2b1f9e6d4b85f8323517e7f056e02`. Next: Regulation 27 cost order and service integration.
+
+
+## Regulation 28 — Form 36 written notice (24 December 2026)
+
+The Regulation 28 Lean model has been expanded to represent Form 36's operative particulars, the clerk's ICMS capture, separate SAPS docket/prosecutor and protection-order-clerk transmissions, the offence for failure to appear or remain, conviction and sentencing boundary, and the discretionary warrant gateway from the duplicate notice. The warrant branch is no longer encoded as a mandatory consequence of court satisfaction. Identity joins bind case, respondent, police member, hearing and notice across all records.
+
+Source note: `source/regulation-28-form36-written-notice-2026-12-24.md`. Exact-head CI [51602597808](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51602597808) was queued when recorded; verification is pending.

@@ -1849,3 +1849,10 @@ Regulation 25 now has court-authorised Form 33 warrant issue, same-day ICMS/repo
 Regulation 26 now models the Form 34 affidavit, protection ground, executed-and-cancelled/lost/destroyed existing-warrant alternatives, court-issued further warrant, same-day repository capture, chosen-station delivery and electronic complainant notification. It preserves the distinction from Regulation 25 by not importing ICMS capture. Exact-head full CI [51591491206](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51591491206) passed against `650082af71a2b1f9e6d4b85f8323517e7f056e02`.
 
 **Next executable task:** Regulation 27 cost order, ICMS/repository capture and Regulation 32 service/return join; then Regulations 28–31.
+
+
+## Latest increment — Regulation 28 (24 December 2026)
+
+Regulation 28 now has typed Form 36 content, ICMS and police-copy duties, separate failure-to-appear/remain offence conditions, conviction/sentence constraints, and a discretionary warrant gateway requiring the same duplicate notice, proof of handing, failure and court satisfaction. Exact-head CI [51602597808](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51602597808) was queued at documentation time.
+
+**Next:** Regulation 29 Form 37 notification, area-specific station commander, National Commissioner, 24-hour limit, Regulation 32 service and post-service ICMS capture.

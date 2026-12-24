@@ -12,12 +12,11 @@ The next task must be selected from the [controlling checklist](docs/OUTSTANDING
 
 
 
-## Latest execution — Regulation 26 (24 December 2026)
+## Latest execution — Regulation 28 (24 December 2026)
 
-Regulation 26 now models the Form 34 affidavit, protection ground, existing-warrant disposition, court-issued further warrant, same-day repository capture, chosen-station delivery and electronic complainant notice. It does not import Regulation 25's ICMS capture requirement. Exact-head full CI [51591491206](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51591491206) passed against code head `650082af71a2b1f9e6d4b85f8323517e7f056e02`.
+Regulation 28 now models Form 36's substantive content, ICMS capture, the two distinct SAPS copy routes, failure-to-appear/remain offence conditions and sentence boundary, and the court's discretionary warrant power on the duplicate-notice evidence. Case/respondent/member/hearing/notice identities are joined across the relevant records. Exact-head CI [51602597808](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51602597808) was queued at documentation time; verification remains pending.
 
-Source note: [Regulation 26 Form 34 and further warrant](source/regulation-26-form34-further-warrant-2026-12-24.md). Next: Regulation 27 cost order and service integration, then Regulations 28–31.
-
+Source note: [Regulation 28 Form 36 notice](source/regulation-28-form36-written-notice-2026-12-24.md). Next: Regulation 29 Form 37 final-order notification and Regulation 32 service/capture integration.
 
 ## Whole-Act completion status — 23 December 2026
 

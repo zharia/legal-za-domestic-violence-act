@@ -167,3 +167,17 @@ The model distinguishes the certified copy of the warrant from the copy of the p
 | R3289:26(4)(d) | Regulation 26(4)(d) | Complainant electronically notified of submission. | Electronic notice required on issue day and linked to complainant/warrant/station. |
 
 Unlike Regulation 25, Regulation 26 does not expressly require ICMS capture; the model does not import that condition. Source note: `source/regulation-26-form34-further-warrant-2026-12-24.md`. Exact-head full CI [51591491206](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51591491206) passed.
+
+
+## Regulation 28 source-unit disposition — 24 December 2026
+
+| Source-unit ID | Enacted unit | Semantic content | Lean disposition at code head ffd4426e17ed37749a7a7c79c0076f46c14168d3 |
+|---|---|---|---|
+| R3289:28(1)(a) | Regulation 28(1)(a) | Written notice substantially corresponds with Form 36. | Typed Form 36 content includes court/case, respondent, personal appearance, hearing place/date/time, s 17(1)(a) charge and alleged-offence particulars; substantial correspondence also required. |
+| R3289:28(1)(b) | Regulation 28(1)(b) | Clerk captures notice on ICMS. | Separate ICMS-capture duty. |
+| R3289:28(2)(a) | Regulation 28(2)(a) | SAPS member files copy in docket for prosecutor by hearing date. | Docket/prosecutor filing represented with hearing-date deadline. |
+| R3289:28(2)(b) | Regulation 28(2)(b) | SAPS member submits copy by hand/electronically to protection-order clerk. | Distinct clerk-copy duty; delivery mode typed. |
+| R3289:28(3) | Regulation 28(3) | Failure to appear at specified place/date/time or remain is offence; on conviction fine or imprisonment up to one year. | Two alternative failure limbs; conviction separated from offence; sentence is fine or imprisonment with one-year ceiling; no fine ceiling invented. |
+| R3289:28(4)(a)–(b) | Regulation 28(4)(a)–(b) | Court may issue arrest warrant if satisfied from duplicate notice of handing and failure to appear or remain. | Discretionary election; duplicate identity, handing proof, either failure limb and court satisfaction form gateway; no mandatory-issuance inference. |
+
+Form 36's certificate content is represented: the SAPS member certifies handing the original notice to the respondent and explaining its contents. The source note records the Form 36 anchor separately from the regulation text. Exact-head CI [51602597808](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51602597808) was queued at documentation time; verification status must be updated from the exact-head result.

@@ -1,0 +1,37 @@
+# Regulation 28 — Form 36 written notice to appear before court
+
+**Instrument:** Domestic Violence Regulations, 2022, GN R.3289, Government Gazette 48428, Regulation Gazette 11572, 14 April 2023.  
+**Primary source:** [Official Gazette PDF](https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf), printed pp. 281–282 (Regulation 28) and pp. 353–354 (Form 36).  
+**Act dependency:** DVA s 8(4)(c)–(d); offence is stated in the Regulation itself and relates to the notice issued in the s 8(4)(c) process.  
+**Lean:** `DomesticViolence/RegulationSemantics.lean`; regressions in `DomesticViolence/Verification.lean`.  
+**Code head:** `ffd4426e17ed37749a7a7c79c0076f46c14168d3`; exact-head CI run [51602597808](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51602597808) was queued when this note was written. Do not treat this increment as CI-verified until that exact-head run succeeds.
+
+## Regulation 28(1): Form 36 and ICMS
+
+The model gives Form 36 typed content rather than treating substantial correspondence as the only semantic condition. It requires identification of the court/case and respondent, personal appearance, the specified hearing place/date/time, the section 17(1)(a) charge, date/place/district and particulars of the alleged contravention, and the police member's certificate that the original notice was handed to the respondent and its contents explained. The clerk's ICMS capture remains a separate duty.
+
+## Regulation 28(2): two distinct police-member transmissions
+
+The SAPS member must:
+1. file a copy in the docket that is submitted to the prosecutor on or before the hearing date; and
+2. submit a copy, by hand or electronically, to the clerk dealing with protection orders.
+
+The model keeps the docket/prosecutor route distinct from the clerk-copy route.
+
+## Regulation 28(3): offence and sentence
+
+Failure to appear at the place and date/time specified, **or** failure to remain in attendance, establishes the offence condition. Conviction is a separate later event. On conviction the person is liable to a fine or imprisonment not exceeding one year. The Lean predicate does not invent a fine ceiling.
+
+## Regulation 28(4): discretionary warrant
+
+The court **may**, rather than must, issue a warrant. The model represents a discretionary election and a gateway requiring the court to be satisfied from the duplicate notice that (i) the original notice was handed to the respondent and (ii) the respondent failed to appear at the specified place/date/time or failed to remain. The duplicate is identity-linked to the notice. The model does not turn satisfaction into an automatic warrant duty.
+
+## Identity and regression coverage
+
+`Regulation28IdentityLink` joins the same case, respondent, police member, hearing and notice across Form 36, the ICMS record, docket, clerk copy, handing/explanation certificate and duplicate notice. Regressions cover a valid notice; a missing hearing time; missing ICMS capture; either attendance-failure limb; the one-year imprisonment boundary and an overlong sentence; lawful discretionary non-issuance; a substituted duplicate notice; missing proof of handing; and a substituted respondent in the duplicate.
+
+Exact-head full CI remains pending at the time of writing. Once complete, update this note and the handoff with its conclusion.
+
+## Limitations
+
+This is a formalisation of the Regulation 28 requirements and Form 36's principal operative content. It does not prove that an alleged s 17(1)(a) offence occurred, that the notice was in fact served/explained, that the respondent received it, or that a court's factual satisfaction is justified. Those are real-world evidence and adjudication questions. It also does not model prosecution/conviction procedure beyond the statutory offence and penalty boundary.

@@ -247,3 +247,10 @@ Source note: `source/regulation-25-form33-warrant-issue-police-delivery-2026-12-
 The model distinguishes the executed-and-cancelled, lost and destroyed existing-warrant dispositions; requires the affidavit to record the disposition and protection ground; and requires a court-authorised/issued further warrant. The clerk's same-day repository capture, police delivery and electronic complainant notice are separately represented and identity-linked. Regulation 25's ICMS capture duty is not imported. Exact-head full CI [51591491206](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51591491206) passed against `650082af71a2b1f9e6d4b85f8323517e7f056e02`.
 
 Source note: `source/regulation-26-form34-further-warrant-2026-12-24.md`.
+
+
+## Regulation 28 — Form 36 written notice (24 December 2026)
+
+The Regulation 28 model has been strengthened from a coarse Boolean summary into typed Form 36 content, separate ICMS and police-copy duties, alternative failure-to-appear/remain offence conditions, conviction/sentence boundary, and a discretionary warrant gateway based on the duplicate notice. It links the case, respondent, police member, hearing and notice identities across the notice, ICMS, docket, clerk copy, certificate and duplicate. The model explicitly preserves that the court may decline to issue a warrant even when the gateway is satisfied.
+
+Source note: `source/regulation-28-form36-written-notice-2026-12-24.md`. Exact-head CI [51602597808](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51602597808) was queued at time of writing; do not mark this increment verified until it passes.
