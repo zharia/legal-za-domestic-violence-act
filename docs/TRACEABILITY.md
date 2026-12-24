@@ -2065,3 +2065,10 @@ No additional provenance code was added. U-087 remains open. Authentication, adm
 ## Evidence lifecycle — stage-specific implementation (24 December 2026)
 
 The s 4–6 source audit now has corresponding Lean stage links. `DvaEvidenceForm` represents oral and affidavit forms; `DvaEvidenceLifecycleStage` keeps application accompaniment, s 5(1) initial consideration and s 6 hearing distinct. `Section5AdditionalEvidenceLifecycleLink` requires same-item/same-stage record inclusion only when s 5(1) additional evidence is received. `Section6FurtherEvidenceLifecycleLink` requires same-item/same-stage proceedings-record inclusion when court-directed s 6 further evidence is adduced. Regression fixtures cover oral and affidavit forms, wrong-stage substitution, wrong-item inclusion and inactive triggers. These identity/stage links do not prove authenticity, admissibility, truth, weight or findings. Exact-head CI is pending for the implementation head; U-087 remains open.
+
+
+## Section 6 hearing evidence — discretionary direction and per-item linkage (24 December 2026)
+
+The s 6(1A) no-interim route and s 6(2) opposed-hearing route now preserve two distinct propositions: prior s 5(1) evidence must be considered; further oral/affidavit evidence is considered only when the court directs it. The earlier model had made further evidence unconditionally mandatory and has been corrected.
+
+`Section6NoAppearanceEvidenceLifecycleLinkedCompliant` and `Section6OpposedHearingEvidenceLifecycleLinkedCompliant` bind the route-level direction trigger to `Section6FurtherEvidenceLifecycleLink`. Where further evidence is adduced, the same item must be recorded at the s 6 hearing stage. The underlying evidence form remains oral or affidavit; no universal prescribed form is inferred. Regression coverage includes absence of a direction, direction without consideration, positive same-item linkage, wrong stage/item and direction-flag mismatch. This does not establish authentication, admissibility, truth, weight or merits.
