@@ -72,6 +72,16 @@ def statutoryRelationshipRoutes : List DomesticRelationshipRoute :=
   , .engagedDatingOrCustomaryOrIntimate
   , .closeRelationshipAndSharedResidence ]
 
+/-- Exact correspondence between the core route label and the six
+evidence-backed statutory section 1 relationship alternatives. -/
+def RelationshipBasis.toStatutoryRoute : RelationshipBasis → DomesticRelationshipRoute
+  | .marriage => .marriedUnderLawCustomOrReligion
+  | .maritalCohabitation => .cohabitingInNatureOfMarriage
+  | .parenthoodOrParentalResponsibility => .parentOrParentalResponsibility
+  | .familyByConsanguinityAffinityOrAdoption => .familyConsanguinityAffinityAdoption
+  | .engagementDatingOrCustomaryRelationship => .engagedDatingOrCustomaryOrIntimate
+  | .closeRelationshipAndSharedResidence => .closeRelationshipAndSharedResidence
+
 def RelationshipRouteIsStatutory (r : DomesticRelationshipRoute) : Prop :=
   r ∈ statutoryRelationshipRoutes
 
