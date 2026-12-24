@@ -599,3 +599,14 @@ The B1 register now marks 21 labelled units in s 8 as reconciled against Act 14/
 ## Latest source formalisation tranche — section 9 (24 December 2026)
 
 B1 source-unit and hierarchy reconciliation is complete for the 19 labelled units in s 9, plus its component heading. Act 14/2021 s 15 substituted the section in full with effect from 14 April 2023. The source note distinguishes the s 1 “weapon” definition's paragraph (a) and (b) routes; SAPS custody and record referral; marking, retention, court-ordered return and three alternative forfeiture grounds; and the separate final-protection-order-triggered firearm authorisation/fitness process under FCA s 102. The Gazette page-image resolution of the subsection 9(2) PDF text-layer duplication is retained. Existing A5 Minister threshold consumer link is acknowledged but does not close the full external instrument or s 9 semantics. B2 AR-059–061 remains open; no Lean source or tests changed and no new CI was run in this source-only increment. See `source/b1-primary-source-reconciliation-section-9-2026-12-24.md`. **Next B1 tranche: section 10**, while the outstanding B2 work remains active.
+
+
+## Latest substantive Lean increment — section 9(3)(b) forfeiture (24 December 2026)
+
+`DomesticViolence/Sanctions.lean` now contains `Section9ForfeitureDecisionFacts`, `Section9ForfeitureGroundsSatisfied` and `Section9ForfeitureDecisionCompliant`. The model joins the disposition to the identity of the seized weapon, requires the DVA definition paragraph (b) weapon class, and encodes the low-value ground as court opinion plus strict value-below-R200, with the twelve-month and safety grounds as independent alternatives. An actual forfeiture order is constrained by a ground, but the model does not force the court to order forfeiture. Projection theorems and positive/negative boundary regressions were added to `DomesticViolence/Verification.lean`.
+
+Source/semantic note: `source/b1-primary-source-reconciliation-section-9-2026-12-24.md`. The new regressions cover R199, exactly R200, missing court opinion, each independent alternative, wrong seized-item identity, and non-exercise of discretion. Remaining section 9 work includes return conditions, retention-period semantics, full identity joins for the post-seizure workflow, and the bounded FCA s 102 process. AR-059–061 remain open; do not mark section 9 complete.
+
+Code commits: Sanctions `7fea121d374ca3fe73ff381fe683a6977af0ede6`; verification `2e36d71f4865bc42c9d48bace3ce5e9747338edf`. Exact-head CI runs were queued at handoff update; verify both runs before treating this increment as accepted. No branches or PRs were created.
+
+**Next executable task:** inspect the CI results, fix any Lean failures, then continue section 9 with court-controlled retention and return conditions and link those outcomes to the same seized item. Do not skip to section 10 while this directly dependent semantic work remains incomplete.
