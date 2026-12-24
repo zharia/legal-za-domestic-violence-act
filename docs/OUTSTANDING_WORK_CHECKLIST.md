@@ -2116,3 +2116,13 @@ Source/implementation record: source/section-5b-provider-chain-and-section-17-ac
 - [ ] Continue section 2A/2B source and consumer reconciliation; do not close the wider reporting audit or A1/A3 gates.
 
 **CI correction:** run 51675816001 failed during executable inventory because `WholeAct.lean` used the former section 2A reporter-link fields. Reconciled in `272e3a629ec7d96fae31029032149c3d313d5aa1`. Corrected exact-head CI [51676005079](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51676005079) is queued; keep acceptance unchecked until all stages pass.
+
+## Section 2A–2B identity continuity follow-up — 25 December 2026
+
+- [x] Reconcile stale section 2A verification fixtures to the canonical reporter-link fields and preserve route-specific occupational qualification checks.
+- [x] Bind section 2B good-faith protection/confidentiality to the same adult reporter identity and an age witness of at least 18.
+- [x] Bind the section 2B(4) failure-offence conditions to the same identified adult reporter and age witness.
+- [x] Add positive, wrong-identity and under-age regressions for protection and offence paths.
+- [ ] Accept exact-head CI including executable model inventory for code head 0150674cf111d196c227ce48c0dd235c0a9bc3c2; workflow [51676394246](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51676394246) is queued.
+
+The previous exact-head run 51676005079 failed in Verification.lean because fixtures and occupational consumer tests still used the old s 2A link fields. Those verification consumers are now reconciled. Do not mark the tranche accepted until the new exact-head workflow passes every stage.
