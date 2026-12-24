@@ -664,3 +664,12 @@ The local simp proof for the wrong-owner regression now unfolds both the wrong-r
 ### Section 9 exact-head CI acceptance
 
 **PASS:** [CI run 51622924166](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51622924166) at code head 5eeb7e09bf4fb0f87362da65d3505ebe55ee89ec. The full job passed, including the formalisation build and model inventory. This accepts the section 9 forfeiture, retention/return and weapon identity regression suite at that exact code head. It does not complete section 9 or AR-059–061. Next: continue with the paragraph (a) SAPS/FCA record-referral event chain, then the bounded s 9(4) FCA s 102 interface, without conflating the two.
+
+
+## Latest A5 increment — section 1 “court” → section 5(1)–(2) (24 December 2026)
+
+The current section 1 court definition is now linked to the s 5(1) consideration and s 5(2) interim-order decision process. `Section5CourtDefinitionLink` requires identity continuity between the application court, decision court and qualification record, plus `IsDvaCourt`. The existing s 5(2) three-part threshold is unchanged. Regressions reject a non-Magistrates’ Court, identity mismatch, non-district court and a court outside the Magistrates’ Courts Act framework. Source note: `source/section-1-court-definition-section-5-interim-process-link-2026-12-24.md`.
+
+**Verification status:** exact-head CI is pending; do not claim acceptance until the full Lean build and executable model inventory both pass.
+
+**Next A5 task:** continue the court-definition consumer audit at the next earliest uncovered operative judicial use, after reconciling it against the source inventory and the current s 1 version. Do not duplicate s 4, s 5, s 11, s 12 or s 13 links. A1/A2, A3 s 6A evidence and independent legal review remain open; A5 remains partial.
