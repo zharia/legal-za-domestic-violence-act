@@ -42,3 +42,8 @@ The consolidated Act's section 1 definition is source text; the model records a 
 
 
 The route object is also bound to the complainant and respondent identities in the underlying DomesticRelationship value. The Verification suite accepts a matching-party route and rejects a route whose respondent identity differs from the relationship record. This prevents a close-relationship finding for one pair from being reused to establish the statutory relationship for another pair.
+
+
+## Updated B1/B2 disposition — 24 December 2026
+
+The primary Gazette collation and canonical parent/child hierarchy are now recorded in `source/b1-primary-source-reconciliation-section-1-close-relationship-2026-12-24.md`. The five paragraph labels (a)–(e) are children of the one definition parent. The earlier implementation's `Valid` predicate required every `*CriterionConsidered` field to be true. That was stronger than the enacted text expressly states and has been replaced by a provisional non-empty selection from the listed criteria plus the court's evaluative conclusion. No positive evidence for every factor is required. The exact legal scope of “with regard to the following criteria” and the terminal “or” remains reserved under U-083; independent South African legal review is required. The shared/former-shared-residence condition remains confined to s 1(1)(f), not imported into the related-person close-relationship alternative.
