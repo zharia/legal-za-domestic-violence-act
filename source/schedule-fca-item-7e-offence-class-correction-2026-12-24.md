@@ -39,7 +39,9 @@ Exact-head full CI is pending for the final corrected code and regression head. 
 - Corrected model commit: `52523c73def58b5fdd88646b8b17329d4cca0a94`.
 - Corrected regression commit: `6d34d6ca19169ec4514956742d1d100af44811a3`.
 - Comment correction commit: `8d4fdd5418868d7aec5fc2db9be571960d897dcc`.
-- Exact-head full CI: pending.
+- Verified code head: `8d4fdd5418868d7aec5fc2db9be571960d897dcc`.
+- Exact-head full CI: [run 51480728687](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51480728687) — **success**, including pinned toolchain, proof-hole scan, full aggregate build and executable model inventory.
+- The run covers the corrected model, the replacement Verification regressions and the source-comment correction. The prior order-based model is superseded.
 
 ## Remaining boundary
 
