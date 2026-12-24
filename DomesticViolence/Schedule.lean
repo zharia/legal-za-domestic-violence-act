@@ -38,31 +38,50 @@ inductive ScheduleFirearmsOffenceBasis
 structure ScheduleFirearmsUnfitnessEnquiryFacts where
   offenceBasis : ScheduleFirearmsOffenceBasis
   offenceIsCrimeOrOffence : Prop
+  personConvictedOfOffence : Prop
+  convictedPersonIdentity : Nat
   personSubjectToEnquiryIdentity : Nat
-  offenceAccusedIdentity : Nat
+  offenceNotContemplatedInSection103Subsection1 : Prop
 
 /-- DVA Schedule 2 item 7(e) places a crime or offence under either the
-DVA or PHA within the Firearms Control Act Schedule 2 list of offences
-giving rise to an unfitness enquiry. The offence must concern the same
-accused person who is the subject of that enquiry. It is not a protection-
-order ground and does not import the separate sentencing qualification
-used in Schedule 2 item 7(a)–(d). -/
+DVA or PHA within the FCA Schedule 2 list. FCA s 103(2)(a) applies only
+where the court convicts the person of that offence and it is not already
+an offence contemplated by s 103(1). The convicted person and enquiry
+subject must be identical. This is not a protection-order ground and item
+7(e) does not import the separate sentence qualifier in Schedule 2
+item 7(a)–(d). -/
 def ScheduleFirearmsUnfitnessEnquiryGround
     (f : ScheduleFirearmsUnfitnessEnquiryFacts) : Prop :=
   f.offenceIsCrimeOrOffence ∧
-    f.offenceAccusedIdentity = f.personSubjectToEnquiryIdentity
+    f.personConvictedOfOffence ∧
+    f.convictedPersonIdentity = f.personSubjectToEnquiryIdentity ∧
+    f.offenceNotContemplatedInSection103Subsection1
 
 theorem schedule_firearms_offence_person_is_enquiry_subject
     (f : ScheduleFirearmsUnfitnessEnquiryFacts)
     (h : ScheduleFirearmsUnfitnessEnquiryGround f) :
-    f.offenceAccusedIdentity = f.personSubjectToEnquiryIdentity := h.2
+    f.convictedPersonIdentity = f.personSubjectToEnquiryIdentity := h.2.2.1
 
 theorem schedule_firearms_rejects_substituted_offence_accused
     (f : ScheduleFirearmsUnfitnessEnquiryFacts)
-    (hMismatch : f.offenceAccusedIdentity ≠ f.personSubjectToEnquiryIdentity) :
+    (hMismatch : f.convictedPersonIdentity ≠ f.personSubjectToEnquiryIdentity) :
     ¬ ScheduleFirearmsUnfitnessEnquiryGround f := by
   intro h
-  exact hMismatch h.2
+  exact hMismatch h.2.2.1
+
+theorem schedule_firearms_rejects_without_conviction
+    (f : ScheduleFirearmsUnfitnessEnquiryFacts)
+    (hNoConviction : ¬ f.personConvictedOfOffence) :
+    ¬ ScheduleFirearmsUnfitnessEnquiryGround f := by
+  intro h
+  exact hNoConviction h.2.1
+
+theorem schedule_firearms_rejects_s103_1_offence
+    (f : ScheduleFirearmsUnfitnessEnquiryFacts)
+    (hCoveredBy103_1 : ¬ f.offenceNotContemplatedInSection103Subsection1) :
+    ¬ ScheduleFirearmsUnfitnessEnquiryGround f := by
+  intro h
+  exact hCoveredBy103_1 h.2.2.2.2
 
 /-- Schedule amendment to Protection from Harassment Act s 1(2): a person
 who may apply for harassment relief under the DVA is not barred from also
