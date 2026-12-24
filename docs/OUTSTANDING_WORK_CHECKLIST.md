@@ -1680,3 +1680,8 @@ Exact-head full CI [51480728687](https://github.com/zharia/legal-za-domestic-vio
 The FCA Schedule 2 item 7(e) model now includes the s 103(2)(a) conditions: conviction of a DVA/PHA crime or offence, exclusion where the offence is already contemplated in s 103(1), and identity continuity between the convicted person and enquiry subject. The s 103(1) overlap is explicit external-law input. Tests reject missing conviction, s 103(1)-covered offence and substituted person.
 
 Exact-head full CI [51481440044](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51481440044) passed, code head `3351c81af65c111e1545f89c9e79a61449f2678c`. Source note: `source/schedule-fca-item-7e-offence-class-correction-2026-12-24.md`. The previous order-based model is superseded.
+## Latest verified Schedule increment — PHA s 1(2) same-person link (24 December 2026)
+
+The person who may apply for DVA harassment relief is now explicitly the same person applying under the PHA. This prevents cross-person borrowing of eligibility without compelling a second application. Regressions cover positive same-person entitlement and rejection of a substituted PHA applicant.
+
+Exact-head full CI [51482184601](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51482184601) passed, code head `d37bf99c4039dd16233c339c1b8a297c71199bc6`. Source note: `source/schedule-pha-s1-2-same-person-link-2026-12-24.md`. Remaining Schedule limbs: PHA s 10(5)(a) and Superior Courts Act s 47(1).
