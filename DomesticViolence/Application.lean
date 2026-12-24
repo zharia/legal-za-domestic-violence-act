@@ -197,22 +197,27 @@ capture token covers an entire class. -/
 structure Section4RepositoryCaptureEvidence where
   clerkIdentity : Person
   application : DvaCaptureEventEvidence
+  supportingAffidavitDocumentCount : Nat
   supportingAffidavits : List DvaCaptureEventEvidence
+  prescribedInformationDocumentCount : Nat
   prescribedInformation : List DvaCaptureEventEvidence
 
 def Section4RepositoryCaptureEvidenceComplete
     (e : Section4RepositoryCaptureEvidence) : Prop :=
   e.application.statutorySection = sectionRef 4 ∧
   e.application.responsibleActor = e.clerkIdentity ∧
+  e.application.eventOccurred ∧
   DvaCaptureEventEvidenceCompliant e.application ∧
+  e.supportingAffidavits.length = e.supportingAffidavitDocumentCount ∧
   (∀ item ∈ e.supportingAffidavits,
     item.statutorySection = sectionRef 4 ∧
     item.responsibleActor = e.clerkIdentity ∧
-    DvaCaptureEventEvidenceCompliant item) ∧
+    item.eventOccurred ∧ DvaCaptureEventEvidenceCompliant item) ∧
+  e.prescribedInformation.length = e.prescribedInformationDocumentCount ∧
   (∀ item ∈ e.prescribedInformation,
     item.statutorySection = sectionRef 4 ∧
     item.responsibleActor = e.clerkIdentity ∧
-    DvaCaptureEventEvidenceCompliant item)
+    item.eventOccurred ∧ DvaCaptureEventEvidenceCompliant item)
 
 /-- Section 4(7)(b): the clerk immediately submits the ordinary-route
 application and its supporting affidavits to the court. -/
