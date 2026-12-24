@@ -615,3 +615,14 @@ Code commits: Sanctions `7fea121d374ca3fe73ff381fe683a6977af0ede6`; verification
 ## CI correction — section 9 forfeiture regression proof scripts
 
 The first verification commit built all Lean modules but failed at the new regression examples because `norm_num` is not available in this repository. The examples now use `by decide` (commit `44408b61124fb12c096f70713ec6240f3c077f91`). The new exact-head full CI run is [51620587027](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51620587027), pending at this update. Do not count the first failed run as verification. Next: verify the new run; if successful, proceed to s 9 retention/return identity modelling.
+
+
+## Section 9 — retention and return semantics added (24 December 2026)
+
+DomesticViolence/ProtectionOrders.lean now models the paragraph (b) weapon retention/return decision in Section9ReturnDecisionFacts. It binds the item to the same seized weapon, distinguishes respondent-owner from third-party-owner return, models the court-determined retention period without inventing a fixed duration or unit, requires that period to elapse before release from custody, and requires a court order for actual return. If the court imposes return conditions, they must be satisfied before return. The model makes clear that elapsed retention time is not itself a return order.
+
+DomesticViolence/Verification.lean adds positive and negative regressions for respondent return, owner return, premature release, no court order, wrong recipient, unmet condition and wrong weapon identity. The recipient predicate was written as an explicit logical disjunction rather than an if over a proposition, avoiding a hidden classical-decidability dependency in the production definition.
+
+**CI state:** the preceding forfeiture regression run exposed missing Decidable instances in its by decide examples; those examples now explicitly enter classical before decide (commit e9fe0a38d9976ac3128164df7a956ff1fc53518b). The retention/return model and tests were added in commits 8d7d59aab01f318aab542edc24c374b72e8a6bcc, da64a322a3c7468b50423903c6f4cb8659964dc2, and the recipient-definition correction d8b04cf284329f69e684e338de52cddce09890fa. Exact-head CI for the latest code must be checked; no pass is claimed here.
+
+**Next:** inspect the latest exact-head build and model-inventory result, repair any failures, then extend the item-identity chain across s 9(1) seizure → s 9(3) marking/custody → release/return/forfeiture. Keep s 9(4) final-order FCA review distinct. Do not mark section 9 or AR-059–061 complete.
