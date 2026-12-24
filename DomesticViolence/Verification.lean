@@ -12150,7 +12150,6 @@ def regulation31ValidForm39 : Regulation31Form39Content :=
     identifiesCourtAndCase := True
     identifiesComplainantAndRespondent := True
     identifiesExistingProtectionOrderAndDate := True
-    identifiesApplicantRole := True
     identifiesWhetherSetAsideOrVaried := True
     variationTermsRecordedWhenVaried := True
     statesCourtOrderDate := True
