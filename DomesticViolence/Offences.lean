@@ -681,12 +681,12 @@ def Section17ECSPPenaltyWithinStatutoryBoundary
 theorem section17_3_provider_penalty_matches_statutory_boundary :
     Section17ECSPPenaltyWithinStatutoryBoundary .serviceProvider
       (Section17_3PenaltyForActor .serviceProvider) := by
-  decide
+  simp [Section17ECSPPenaltyWithinStatutoryBoundary, Section17_3PenaltyForActor]
 
 theorem section17_3_employee_penalty_matches_statutory_boundary :
     Section17ECSPPenaltyWithinStatutoryBoundary .employee
       (Section17_3PenaltyForActor .employee) := by
-  decide
+  simp [Section17ECSPPenaltyWithinStatutoryBoundary, Section17_3PenaltyForActor]
 
 theorem section17_3_provider_penalty_excludes_imprisonment :
     (Section17_3PenaltyForActor .serviceProvider).imprisonmentMayBeImposed = false := rfl
@@ -736,20 +736,20 @@ example : Section17ECSPActorIdentityLinked
       actorIdentity := 41
       relevantServiceProviderIdentity := 41
       employingServiceProviderIdentity := 0 } := by
-  decide
+  simp [Section17ECSPActorIdentityLinked]
 
 example : Section17ECSPActorIdentityLinked
     { actor := .employee
       actorIdentity := 99
       relevantServiceProviderIdentity := 41
       employingServiceProviderIdentity := 41 } := by
-  decide
+  simp [Section17ECSPActorIdentityLinked]
 
 example : ¬ Section17ECSPActorIdentityLinked
     { actor := .employee
       actorIdentity := 99
       relevantServiceProviderIdentity := 41
       employingServiceProviderIdentity := 42 } := by
-  decide
+  simp [Section17ECSPActorIdentityLinked]
 
 end DomesticViolenceAct
