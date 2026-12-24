@@ -1003,31 +1003,37 @@ def PropertyDamageQualifies (f : PropertyDamageFacts) : Prop :=
   f.propertyBelongsToIsPossessedOrControlledByComplainantOrVestedInterest
 
 /-- The coercive-behaviour definition contains two disjunctive routes.
-The lawful-right condition is kept distinct for each direction: preventing
-lawful conduct, or compelling conduct the complainant may lawfully refuse. -/
+The route constructor keeps the direction of compulsion joined to its own
+lawful-right condition, preventing the two limbs from being cross-matched. -/
+inductive CoerciveBehaviourRoute
+  | forcedAbstention (compelledOrForced : Prop)
+      (complainantHasLawfulRightToDoConduct : Prop)
+  | forcedAction (compelledOrForced : Prop)
+      (complainantHasLawfulRightToAbstainFromConduct : Prop)
+
 structure CoerciveBehaviourFacts where
-  compelledOrForced : Prop
-  compelledToAbstainFromConductTheyHaveLawfulRightToDo : Prop
-  compelledToDoConductTheyHaveLawfulRightToAbstainFrom : Prop
+  route : CoerciveBehaviourRoute
 
 def CoerciveBehaviourQualifies (f : CoerciveBehaviourFacts) : Prop :=
-  f.compelledOrForced ∧
-    (f.compelledToAbstainFromConductTheyHaveLawfulRightToDo ∨
-      f.compelledToDoConductTheyHaveLawfulRightToAbstainFrom)
+  match f.route with
+  | .forcedAbstention compelled lawfulRight =>
+      compelled ∧ lawfulRight
+  | .forcedAction compelled lawfulRight =>
+      compelled ∧ lawfulRight
 
 theorem coercive_behaviour_first_statutory_alternative
-    (f : CoerciveBehaviourFacts)
-    (hForce : f.compelledOrForced)
-    (hRight : f.compelledToAbstainFromConductTheyHaveLawfulRightToDo) :
-    CoerciveBehaviourQualifies f :=
-  ⟨hForce, Or.inl hRight⟩
+    (hForce : compelledOrForced)
+    (hRight : complainantHasLawfulRightToDoConduct) :
+    CoerciveBehaviourQualifies
+      { route := .forcedAbstention hForce hRight } :=
+  ⟨hForce, hRight⟩
 
 theorem coercive_behaviour_second_statutory_alternative
-    (f : CoerciveBehaviourFacts)
-    (hForce : f.compelledOrForced)
-    (hRight : f.compelledToDoConductTheyHaveLawfulRightToAbstainFrom) :
-    CoerciveBehaviourQualifies f :=
-  ⟨hForce, Or.inr hRight⟩
+    (hForce : compelledOrForced)
+    (hRight : complainantHasLawfulRightToAbstainFromConduct) :
+    CoerciveBehaviourQualifies
+      { route := .forcedAction hForce hRight } :=
+  ⟨hForce, hRight⟩
 
 /-- The four controlling-behaviour examples are inclusive, not an exhaustive
 closed list. The outcome condition is disjunctive: dependence OR subservience.
