@@ -5158,13 +5158,13 @@ Generated `source/b1-b2-candidate-source-unit-id-join-2026-12-23.md`. The 93 Act
 
 The bounded B1 source-unit validation covers 16 nested candidates from s 17(1) through s 17(4), including the nested penalty bands. Their hierarchy and controlling Gazette folios are recorded in `source/section-17-b1-hierarchy-validation-2026-12-23.md`; the B1 register status fields were updated accordingly. This does not close the remaining 573 labelled B1 candidates.
 
-A source audit found and corrected a transcription error in the section 17 collation note. The enacted Act 14/2021 s 22 wording for s 17(3) cites **s 5B(1)(a)–(d)**, not s 5B(11)(a)–(d). The four offence-creating paragraphs are in s 5B(11)(a)–(d). The official consolidated Act reproduces the s 5B(1) reference. New typed Lean references preserve the enacted citation separately from the actual offence-creating paragraph locators; U-077 is open pending independent legal interpretation. No silent correction is made.
+Historical note, superseded 24 December 2026: an earlier audit incorrectly asserted that s 17(3) cited s 5B(1)(a)–(d). A direct re-check of the official Act 14/2021 Gazette and the Department of Justice consolidation confirms that both cite s 5B(11)(a)–(d), matching the offence paragraphs. The previous statement and the resulting U-077 were repository source-note/model errors, not statutory discrepancies. See `source/section-17-s5b-cross-reference-verification-correction-2026-12-24.md`.
 
-The s 17 offence/penalty model now has explicit source-versioned s 17(1)(d) routes (original affidavit-only; Act 14 affidavit-only; Act 15 declaration addition), first/repeat penalty bands keyed to offence date, and actor-specific s 17(3) penalty profiles. AR-075–081 were refreshed with the current Lean names and the U-077 limitation. The section 17 B1 note, crosswalk and unresolved-issues register have been updated.
+The s 17 offence/penalty model now has explicit source-versioned s 17(1)(d) routes (original affidavit-only; Act 14 affidavit-only; Act 15 declaration addition), first/repeat penalty bands keyed to offence date, and actor-specific s 17(3) penalty profiles. AR-075–081 were refreshed with the current Lean names. The section 17 B1 note, crosswalk and unresolved-issues register were updated; U-077 is now resolved as a source-note/model error.
 
 **Verification:** section 17 offence/penalty code and regressions passed exact-head full CI [run 51446739659](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51446739659), code head `f56089f29b80a037783ecbf1b11e9d60228224a0`. This includes the corrected componentwise penalty-match proofs, full Lean build and executable model inventory. Subsequent section 18 code work is a separate unverified increment; it does not invalidate the section 17 exact-head result.
 
-**Limits:** AR-075–081 remain partial pending full element-by-element semantic audit, complete B1 source reconciliation, U-077 resolution and independent South African legal review. The s 7 incorporated breach and s 11 direction/publication event continuity interfaces remain bounded inputs rather than complete criminal-liability models. Whole-Act formalisation remains incomplete.
+**Limits:** AR-075–081 remain partial pending full element-by-element semantic audit, complete B1 source reconciliation, the corrected s 17(3) cross-reference model/CI and independent South African legal review. The s 7 incorporated breach and s 11 direction/publication event continuity interfaces remain bounded inputs rather than complete criminal-liability models. Whole-Act formalisation remains incomplete.
 
 
 
@@ -5641,3 +5641,12 @@ A1 remains the earliest incomplete gate because B1 nested source-unit reconcilia
 **Residual boundary:** B2 AR-074 external-procedure semantics, A1 global source-currency/discrepancy work and independent South African legal review remain open. No Lean code changed and no Lean CI was run.
 
 **Next source task:** reconcile the next unvalidated B1 source-unit hierarchy against its existing exact collation and version record, beginning with s 17. Do not begin s 17 Lean changes as part of this source-only tranche.
+
+
+## 24 December 2026 — U-077 correction: section 17(3) reference
+
+A direct primary-source check of Act 14/2021 s 22, printed p. 56, and the current Department of Justice consolidation confirms that s 17(3) refers to s 5B(11)(a)–(d), exactly matching the four provider/employee offence paragraphs. The prior assertion that the enacted text referred to s 5B(1) was a source-note/model error. The current working transcription was already correct.
+
+Corrected `DomesticViolence/Offences.lean` so the enacted-reference type now names s 5B(11)(a)–(d), and added a theorem plus `Verification.lean` regression proving that the four enacted references map exactly to the four offence-unit locators. Updated the exact Gazette collation, B1 hierarchy note, versioned offence note, nested source register, AR-080 crosswalk, README, active handoff and unresolved-issues register. U-077 is resolved; no legal interpretive anomaly remains for this cross-reference.
+
+Source record: `source/section-17-s5b-cross-reference-verification-correction-2026-12-24.md`. Corrected model commit `1948666a24cabfd8b30089d136e879b8b3212b96`; corrected regression commit `0ab04fd0bf22963ab9b9d9d01e709e46f8a8b7fd`. Exact-head full CI is pending. Independent South African legal review of the overall offence model remains outstanding.
