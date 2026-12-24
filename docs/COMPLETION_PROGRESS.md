@@ -6,6 +6,16 @@
 
 ## Current result
 
+## A5 — Section 1 capture definition → section 5(3)(c) interim-order capture (25 December 2026)
+
+Added Section5InterimOrderCaptureDefinitionLink and Section5InterimOrderCaptureDefinitionLinkedCompliant in DomesticViolence/InterimOrders.lean. The section 5(3)(c) order-capture duty is now joined to DvaCaptureEventEvidence and IsDvaCapture, requiring the same statutory section, clerk identity and order-document identity, plus the integrated repository, prescribed manner, prescribed format and actual storage predicates. The evidence requirement activates only when the interim order issues. The no-interim route remains distinct.
+
+Regression examples in DomesticViolence/Verification.lean cover a valid capture, substituted document, substituted actor, missing prescribed format and no-order/no-capture boundary. The source record is source/section-1-capture-definition-section-5-order-link-2026-12-25.md, grounded in Act 14 of 2021 s 9, GG 45824, printed folio 28, effective 14 April 2023.
+
+Code commit: d3d058ed0960c9ea6f519c71dac9ca6cbfbea424; exact-head full CI [51689552942](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51689552942) was in progress at documentation time. Source-note commit: 16463034fd660eb2889b6d99e8d5675b7df671a1; its full CI [51689572127](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51689572127) was queued. This is a bounded A5 increment, not completion of A5 or the Act. The model's identity values are correlation tokens, not real-world authentication; actual repository operation and s 6A commencement remain separate issues.
+
+## Current result
+
 ## Latest A5 increment — section 1 “court” definition consumed by section 5B(1) (24 December 2026)
 
 `Section5BCourtDefinitionLink` now binds the proceedings court, judicial actor and qualification record to the same defined DVA court. The link governs the distinct s 5B(1)(a) adjournment and s 5B(1)(b) provider-direction powers. The adjournment remains discretionary and activates qualification only when exercised; the direction retains its existing necessity, s 4 application and provider-belief gateway. Positive and negative regressions cover a qualified court, a non-Magistrates’ Court, identity mismatch and the no-adjournment boundary. Provider qualification remains a separate predicate. Source note: [section 5B court-definition consumer link](source/section-1-court-definition-section-5b-judicial-powers-link-2026-12-24.md). Model commit `540ed5017d711f2f2449224848260cd07b313327`; final regression head `a7d277af402c1d0fd36ce38bcb2d7864cc737610`; exact-head CI [51630188035](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51630188035) queued at documentation time. The preceding run passed Lean build but exposed two regression-proof defects; both were corrected in the final head. The corrected executable inventory remains pending. Earlier CI exposed and corrected a module dependency/proof defect; the final head adds an explicit negative trigger regression. A5 remains partial; A1/A2/A3 and independent legal review remain open.
