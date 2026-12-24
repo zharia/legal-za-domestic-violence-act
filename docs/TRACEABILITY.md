@@ -2114,3 +2114,7 @@ The s 4(7)(a) document-level capture model now rejects duplicate document identi
 ## U-082 verification correction — 24 December 2026
 
 The first exact-head run for the duplicate-identity increment failed only in the positive capture-fixture proof: the new identity-list helper was not unfolded, so Lean retained a `List.Nodup` goal. The model and all other modules compiled. The proof now unfolds `Section4RepositoryCaptureDocumentIdentities`; the corrected head is `a5505aff02e06c40db39d96d472c7af69220904e`. Re-run full CI including executable inventory before acceptance.
+
+## Section 5 evidence-form/record theorem (24 December 2026)
+
+Added a named projection theorem joining the conditional s 5(1) duties: given a submitted s 4 application and actual receipt of additional evidence, a form must be identified, the evidence must enter the record, and received/recorded identities and stages must agree. Receipt remains optional. Regression coverage rejects a received item with no evidence form.
