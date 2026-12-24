@@ -177,3 +177,8 @@ The candidate join remains a navigation aid, not a semantic acceptance claim. Th
 ## B1 source verification overlay — sections 4 and 4A (24 December 2026)
 
 The B1 register now records primary-source and hierarchy validation for 49 labelled source units plus two component headings in ss 4 and 4A. The 93-row AR mapping remains a candidate join pending full semantic reconciliation. The source note identifies the nested filing/consent structure and separate s 4A notice stages; it also preserves the s 6A dependency for repository capture without treating that provision as commenced.
+
+
+## B1 source-hierarchy reconciliation — sections 5 and 5A (24 December 2026)
+
+The candidate IDs attached to AR-024–AR-030 now have primary-source hierarchy dispositions in `source/b1-primary-source-reconciliation-sections-5-and-5a-2026-12-24.md`. This validates the locator/parent-child layer for s 5 and s 5A only. It does not convert the candidate join into semantic evidence: AR-024–AR-030 remain subject to B2 assessment of actors, triggers, cumulative conditions, exceptions, consequences, temporal rules and Lean regressions. The 2003 former s 5(1A) interval is distinct from the current 2021 subsection (1A).
