@@ -1898,3 +1898,12 @@ Source note: `source/section-1-harassment-belief-clause-scope-2026-12-24.md`. De
 
 
 **Verification correction:** first exact-head run [51615656314](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51615656314) failed because existing proofs unfolded `HarassmentQualifies` but not the newly parameterised `HarassmentQualifiesUnder`. The 28 affected proof sites were corrected in commit `255c40e0809781a41fe6b27958f6c0f04e711e27`; exact-head run [51615886231](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51615886231) is pending. Do not count this increment as CI-verified until that run succeeds.
+
+
+## Latest A1/B1 source tranche — sections 2 to 3A (24 December 2026)
+
+Primary-source and hierarchy reconciliation completed for 41 labelled B1 units plus five section-component headings across ss 2, 2A, 2B, 3 and 3A. Section 2(a)–(b) are retained from Act 116/1998; Act 14/2021 s 3 substitutes only paragraph (c). Act 14/2021 s 4 inserts ss 2A/2B, s 5 substitutes s 3, and s 6 inserts s 3A. The B1 register records direct parent/child relationships, amendment effects and source locators. The two distinct section 3A titles in the Arrangement and operative section heading are preserved.
+
+Source note: `source/b1-primary-source-reconciliation-sections-2-to-3a-2026-12-24.md`. Register commit: `42c0027b8863d4e2727aedf9af96cf5f3beaa100`. A1 remains open; this is not whole-register completion.
+
+**Next:** sections 4 and 4A, with emphasis on nested applicant routes, consent exceptions, electronic lodgement and safety-monitoring notice stages.
