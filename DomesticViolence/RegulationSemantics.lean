@@ -1302,7 +1302,7 @@ def Regulation20Compliant (r : Regulation20RemovalAndChallenge) : Prop :=
      r.additionalEvidenceRequestServedOnProviderByHandOrElectronically ∧
      r.providerAdditionalEvidenceAffidavitCorrespondsWithForm26 ∧
      r.providerAdditionalEvidenceSubmittedByHandOrElectronically)) ∧
-  (r.goodCauseAssessment.CourtDetermined →
+  (r.providerChallengeMade ∧ r.goodCauseAssessment.CourtDetermined →
     (r.variationOrSetAsideOrderCorrespondsWithForm27 ∧
      r.clerkServesVariationOrSetAsideOrderOnProvider))
 
@@ -2511,6 +2511,221 @@ def Regulation20ChallengeFilingJoinCompliant
   j.daysFromRemovalOrderService ≤ 14 ∧
   j.removalOrder.providerChallengeServedOnClerkByHandOrElectronically ∧
   Regulation20ChallengeFilingIdentityLinked j
+
+
+/-- Form 25/26 details are separate from the service and filing mechanics.
+Unlike Form 20/21, the Form 25/26 forms are not marked confidential in the
+prescribed annexure; no confidentiality condition is imported here. -/
+structure Regulation20AdditionalEvidenceDetails where
+  requestCorrespondsWithForm25 : Prop
+  requestIdentifiesApplicationAndDirection : Prop
+  requestIdentifiesProviderAndCourtContactChannels : Prop
+  requestStatesAdditionalEvidenceSought : Prop
+  requestSpecifiesAffidavitFilingDeadline : Prop
+  requestIdentifiesCourtDirectedClerkAndServiceAddress : Prop
+  providerAffidavitCorrespondsWithForm26 : Prop
+  providerAffidavitIdentifiesApplicationAndDirection : Prop
+  providerAffidavitIdentifiesClerkAndProviderDeponent : Prop
+  providerAffidavitRespondsToRequestedEvidence : Prop
+  providerAffidavitProperlySwornOrAffirmed : Prop
+  providerAffidavitSubmittedBySpecifiedDeadline : Prop
+
+def Regulation20AdditionalEvidenceDetailsCompliant
+    (d : Regulation20AdditionalEvidenceDetails) : Prop :=
+  d.requestCorrespondsWithForm25 ∧
+  d.requestIdentifiesApplicationAndDirection ∧
+  d.requestIdentifiesProviderAndCourtContactChannels ∧
+  d.requestStatesAdditionalEvidenceSought ∧
+  d.requestSpecifiesAffidavitFilingDeadline ∧
+  d.requestIdentifiesCourtDirectedClerkAndServiceAddress ∧
+  d.providerAffidavitCorrespondsWithForm26 ∧
+  d.providerAffidavitIdentifiesApplicationAndDirection ∧
+  d.providerAffidavitIdentifiesClerkAndProviderDeponent ∧
+  d.providerAffidavitRespondsToRequestedEvidence ∧
+  d.providerAffidavitProperlySwornOrAffirmed ∧
+  d.providerAffidavitSubmittedBySpecifiedDeadline
+
+structure Regulation20AdditionalEvidenceIdentityLink where
+  serviceEventIdentity : Nat
+  requestServiceEventIdentity : Nat
+  serviceReturnEventIdentity : Nat
+  electronicProofServiceEventIdentity : Option Nat
+  courtIdentifiedClerkIdentity : Nat
+  serviceActorIdentity : Nat
+  caseReferenceInRemovalOrder : String
+  caseReferenceInChallenge : String
+  caseReferenceInRequest : String
+  caseReferenceInReturn : String
+  caseReferenceInCapture : String
+  caseReferenceInProviderAffidavit : String
+  caseReferenceInAffidavitCapture : String
+  caseReferenceInCourtSubmission : String
+  removalOrderIdentity : Nat
+  removalOrderIdentityInChallenge : Nat
+  removalOrderIdentityInRequest : Nat
+  challengeIdentity : Nat
+  challengeIdentityInRequest : Nat
+  challengeIdentityInAffidavit : Nat
+  requestIdentity : Nat
+  requestIdentityInReturn : Nat
+  requestIdentityInCapture : Nat
+  requestIdentityInAffidavit : Nat
+  providerIdentityInChallenge : Nat
+  providerIdentityInRequest : Nat
+  intendedProviderIdentityInReturn : Nat
+  providerIdentityInAffidavit : Nat
+  actualPersonServedIdentity : Nat
+  providerAffidavitIdentity : Nat
+  providerAffidavitIdentityInCapture : Nat
+  providerAffidavitIdentityInCourtSubmission : Nat
+
+structure Regulation20AdditionalEvidenceTo32ServiceJoin where
+  removalChallenge : Regulation20RemovalAndChallenge
+  details : Regulation20AdditionalEvidenceDetails
+  serviceMode : RegulationServiceMode
+  providerAffidavitChannel : RegulationECSPSubmissionChannel
+  authority : Regulation32ServiceAuthority
+  serviceReturn : Regulation32ServiceReturn
+  electronicProof : Regulation32ElectronicProof
+  nonServiceAndAlternative : Regulation32NonServiceAndAlternative
+  amendedDocument : Regulation32AmendedDocument
+  identityLink : Regulation20AdditionalEvidenceIdentityLink
+
+def Regulation20AdditionalEvidenceIdentityLinked
+    (j : Regulation20AdditionalEvidenceTo32ServiceJoin) : Prop :=
+  let l := j.identityLink
+  l.courtIdentifiedClerkIdentity = l.serviceActorIdentity ∧
+  l.caseReferenceInRemovalOrder = l.caseReferenceInChallenge ∧
+  l.caseReferenceInRemovalOrder = l.caseReferenceInRequest ∧
+  l.caseReferenceInRemovalOrder = l.caseReferenceInReturn ∧
+  l.caseReferenceInRemovalOrder = l.caseReferenceInCapture ∧
+  l.caseReferenceInRemovalOrder = l.caseReferenceInProviderAffidavit ∧
+  l.caseReferenceInRemovalOrder = l.caseReferenceInAffidavitCapture ∧
+  l.caseReferenceInRemovalOrder = l.caseReferenceInCourtSubmission ∧
+  l.removalOrderIdentity = l.removalOrderIdentityInChallenge ∧
+  l.removalOrderIdentity = l.removalOrderIdentityInRequest ∧
+  l.challengeIdentity = l.challengeIdentityInRequest ∧
+  l.challengeIdentity = l.challengeIdentityInAffidavit ∧
+  l.requestIdentity = l.requestIdentityInReturn ∧
+  l.requestIdentity = l.requestIdentityInCapture ∧
+  l.requestIdentity = l.requestIdentityInAffidavit ∧
+  l.providerIdentityInChallenge = l.providerIdentityInRequest ∧
+  l.providerIdentityInChallenge = l.intendedProviderIdentityInReturn ∧
+  l.providerIdentityInChallenge = l.providerIdentityInAffidavit ∧
+  l.providerIdentityInChallenge = l.actualPersonServedIdentity ∧
+  l.providerAffidavitIdentity = l.providerAffidavitIdentityInCapture ∧
+  l.providerAffidavitIdentity = l.providerAffidavitIdentityInCourtSubmission ∧
+  l.requestServiceEventIdentity = l.serviceEventIdentity ∧
+  l.serviceReturnEventIdentity = l.serviceEventIdentity ∧
+  ((j.electronicProof.electronicTransmissionUsed ∨
+    j.electronicProof.electronicFilingUsed) →
+      l.electronicProofServiceEventIdentity = some l.serviceEventIdentity) ∧
+  (¬ (j.electronicProof.electronicTransmissionUsed ∨
+      j.electronicProof.electronicFilingUsed) →
+        l.electronicProofServiceEventIdentity = none)
+
+def Regulation20AdditionalEvidenceTo32ServiceJoinCompliant
+    (j : Regulation20AdditionalEvidenceTo32ServiceJoin) : Prop :=
+  Regulation20Compliant j.removalChallenge ∧
+  j.removalChallenge.courtRequestsAdditionalEvidence ∧
+  j.removalChallenge.additionalEvidenceRequestServedOnProviderByHandOrElectronically ∧
+  j.removalChallenge.providerAdditionalEvidenceAffidavitCorrespondsWithForm26 ∧
+  j.removalChallenge.providerAdditionalEvidenceSubmittedByHandOrElectronically ∧
+  Regulation20AdditionalEvidenceDetailsCompliant j.details ∧
+  Regulation32Compliant j.authority j.serviceReturn j.electronicProof
+    j.nonServiceAndAlternative j.amendedDocument ∧
+  j.authority.actor = .clerkOfCourt ∧
+  j.authority.serviceMode = j.serviceMode ∧
+  j.serviceReturn.serviceOccurred ∧
+  ¬ j.serviceReturn.nonServiceOccurred ∧
+  (j.serviceMode = .inPerson →
+    (j.authority.certifiedCopyHandedToPersonServed ∧
+     j.serviceReturn.serviceWasByHand ∧
+     ¬ j.electronicProof.documentServedElectronically)) ∧
+  (j.serviceMode = .electronic →
+    (¬ j.serviceReturn.serviceWasByHand ∧
+     j.electronicProof.electronicTransmissionUsed ∧
+     j.electronicProof.documentServedElectronically)) ∧
+  Regulation20AdditionalEvidenceIdentityLinked j
+
+structure Regulation20VariationOrderIdentityLink where
+  serviceEventIdentity : Nat
+  variationOrderServiceEventIdentity : Nat
+  serviceReturnEventIdentity : Nat
+  electronicProofServiceEventIdentity : Option Nat
+  courtIdentifiedClerkIdentity : Nat
+  serviceActorIdentity : Nat
+  caseReferenceInChallenge : String
+  caseReferenceInVariationOrder : String
+  caseReferenceInReturn : String
+  caseReferenceInCapture : String
+  removalOrderIdentityInChallenge : Nat
+  removalOrderIdentityInVariationOrder : Nat
+  challengeIdentity : Nat
+  challengeIdentityInVariationOrder : Nat
+  variationOrderIdentity : Nat
+  variationOrderIdentityInReturn : Nat
+  variationOrderIdentityInCapture : Nat
+  providerIdentityInChallenge : Nat
+  providerIdentityInVariationOrder : Nat
+  intendedProviderIdentityInReturn : Nat
+  actualPersonServedIdentity : Nat
+
+structure Regulation20VariationOrderTo32ServiceJoin where
+  removalChallenge : Regulation20RemovalAndChallenge
+  serviceMode : RegulationServiceMode
+  authority : Regulation32ServiceAuthority
+  serviceReturn : Regulation32ServiceReturn
+  electronicProof : Regulation32ElectronicProof
+  nonServiceAndAlternative : Regulation32NonServiceAndAlternative
+  amendedDocument : Regulation32AmendedDocument
+  identityLink : Regulation20VariationOrderIdentityLink
+
+def Regulation20VariationOrderIdentityLinked
+    (j : Regulation20VariationOrderTo32ServiceJoin) : Prop :=
+  let l := j.identityLink
+  l.courtIdentifiedClerkIdentity = l.serviceActorIdentity ∧
+  l.caseReferenceInChallenge = l.caseReferenceInVariationOrder ∧
+  l.caseReferenceInChallenge = l.caseReferenceInReturn ∧
+  l.caseReferenceInChallenge = l.caseReferenceInCapture ∧
+  l.removalOrderIdentityInChallenge = l.removalOrderIdentityInVariationOrder ∧
+  l.challengeIdentity = l.challengeIdentityInVariationOrder ∧
+  l.variationOrderIdentity = l.variationOrderIdentityInReturn ∧
+  l.variationOrderIdentity = l.variationOrderIdentityInCapture ∧
+  l.providerIdentityInChallenge = l.providerIdentityInVariationOrder ∧
+  l.providerIdentityInChallenge = l.intendedProviderIdentityInReturn ∧
+  l.providerIdentityInChallenge = l.actualPersonServedIdentity ∧
+  l.variationOrderServiceEventIdentity = l.serviceEventIdentity ∧
+  l.serviceReturnEventIdentity = l.serviceEventIdentity ∧
+  ((j.electronicProof.electronicTransmissionUsed ∨
+    j.electronicProof.electronicFilingUsed) →
+      l.electronicProofServiceEventIdentity = some l.serviceEventIdentity) ∧
+  (¬ (j.electronicProof.electronicTransmissionUsed ∨
+      j.electronicProof.electronicFilingUsed) →
+        l.electronicProofServiceEventIdentity = none)
+
+def Regulation20VariationOrderTo32ServiceJoinCompliant
+    (j : Regulation20VariationOrderTo32ServiceJoin) : Prop :=
+  Regulation20Compliant j.removalChallenge ∧
+  j.removalChallenge.providerChallengeMade ∧
+  j.removalChallenge.goodCauseAssessment.CourtDetermined ∧
+  j.removalChallenge.variationOrSetAsideOrderCorrespondsWithForm27 ∧
+  j.removalChallenge.clerkServesVariationOrSetAsideOrderOnProvider ∧
+  Regulation32Compliant j.authority j.serviceReturn j.electronicProof
+    j.nonServiceAndAlternative j.amendedDocument ∧
+  j.authority.actor = .clerkOfCourt ∧
+  j.authority.serviceMode = j.serviceMode ∧
+  j.serviceReturn.serviceOccurred ∧
+  ¬ j.serviceReturn.nonServiceOccurred ∧
+  (j.serviceMode = .inPerson →
+    (j.authority.certifiedCopyHandedToPersonServed ∧
+     j.serviceReturn.serviceWasByHand ∧
+     ¬ j.electronicProof.documentServedElectronically)) ∧
+  (j.serviceMode = .electronic →
+    (¬ j.serviceReturn.serviceWasByHand ∧
+     j.electronicProof.electronicTransmissionUsed ∧
+     j.electronicProof.documentServedElectronically)) ∧
+  Regulation20VariationOrderIdentityLinked j
 
 theorem regulation32_return_deadline_is_24_hours
     (r : Regulation32ServiceReturn)
