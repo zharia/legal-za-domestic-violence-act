@@ -19909,4 +19909,120 @@ example : ¬ Regulation20VariationOrderTo32ServiceJoinCompliant
     Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
     IsRegulation32HandServiceActor]
 
+
+/-! ## Regulations 21–22 — provider-list governance and tariff refund -/
+
+def regulation21ValidProviderList : Regulation21ProviderList :=
+  { providerParticularsChanged := True
+    providerNotifiesCommunicationsDGInWritingOfChangedParticulars := True
+    providerListAvailableOnCommunicationsDepartmentInternalWebsite := True
+    communicationsDGEmailsOrHandDeliversListToJusticeDG := True }
+
+def regulation21ValidProviderListJoin : Regulation21ProviderListJoin :=
+  { providerList := regulation21ValidProviderList
+    distributionMode := .email
+    identityLink := {
+      providerIdentity := 501
+      providerIdentityInChangeNotice := 501
+      changedParticularsIdentity := 210
+      changedParticularsIdentityInNotice := 210
+      listIdentity := 211
+      listIdentityOnDepartmentWebsite := 211
+      listIdentityDeliveredToJustice := 211
+      listVersionIdentity := 4
+      listVersionOnDepartmentWebsite := 4
+      listVersionDeliveredToJustice := 4
+      communicationsDGIdentity := 70
+      justiceDGRecipientIdentity := 70
+      amendmentIdentity := 212
+      amendmentIdentityInPublishedList := 212
+    } }
+
+example : Regulation21ProviderListJoinCompliant
+    regulation21ValidProviderListJoin := by
+  simp [Regulation21ProviderListJoinCompliant,
+    Regulation21ProviderListIdentityLinked, Regulation21Compliant,
+    regulation21ValidProviderListJoin, regulation21ValidProviderList]
+
+def regulation21WrongProviderChangeNotice : Regulation21ProviderListJoin :=
+  { regulation21ValidProviderListJoin with
+      identityLink := {
+        regulation21ValidProviderListJoin.identityLink with
+        providerIdentityInChangeNotice := 999
+      } }
+
+example : ¬ Regulation21ProviderListJoinCompliant
+    regulation21WrongProviderChangeNotice := by
+  simp [Regulation21ProviderListJoinCompliant,
+    Regulation21ProviderListIdentityLinked, Regulation21Compliant,
+    regulation21WrongProviderChangeNotice, regulation21ValidProviderListJoin,
+    regulation21ValidProviderList]
+
+def regulation21WrongJusticeDGRecipient : Regulation21ProviderListJoin :=
+  { regulation21ValidProviderListJoin with
+      identityLink := {
+        regulation21ValidProviderListJoin.identityLink with
+        justiceDGRecipientIdentity := 999
+      } }
+
+example : ¬ Regulation21ProviderListJoinCompliant
+    regulation21WrongJusticeDGRecipient := by
+  simp [Regulation21ProviderListJoinCompliant,
+    Regulation21ProviderListIdentityLinked, Regulation21Compliant,
+    regulation21WrongJusticeDGRecipient, regulation21ValidProviderListJoin,
+    regulation21ValidProviderList]
+
+def regulation22ValidRefundJoin : Regulation22RefundOrderJoin :=
+  { refund := {
+      refundOrderMade := True
+      refundOrderCorrespondsSubstantiallyWithForm28 := True }
+    details := {
+      orderCorrespondsSubstantiallyWithForm28 := True
+      courtAndDateRecorded := True
+      statePaymentDateRecorded := True
+      caseReferenceInOrder := "DVA-2026-022"
+      caseReferenceInStatePayment := "DVA-2026-022"
+      applicationIdentityInOrder := 2201
+      applicationIdentityInStatePayment := 2201
+      statePaymentIdentity := 2801
+      statePaymentIdentityInOrder := 2801
+      providerIdentityInStatePayment := 501
+      providerIdentityInPaymentRecord := 501
+      statePaidAmountCents := 15000
+      refundAmountCents := 15000
+      refundDecision := .refundToComplainant
+      refundRecipientIdentityInOrder := 100
+      eligibleRecipientIdentityInMatter := 100
+    } }
+
+example : Regulation22RefundOrderJoinCompliant regulation22ValidRefundJoin := by
+  simp [Regulation22RefundOrderJoinCompliant, Regulation22Compliant,
+    Regulation22RefundOrderDetailsCompliant, regulation22ValidRefundJoin]
+
+def regulation22WrongRefundAmount : Regulation22RefundOrderJoin :=
+  { regulation22ValidRefundJoin with
+      details := {
+        regulation22ValidRefundJoin.details with
+        refundAmountCents := 14999
+      } }
+
+example : ¬ Regulation22RefundOrderJoinCompliant
+    regulation22WrongRefundAmount := by
+  simp [Regulation22RefundOrderJoinCompliant, Regulation22Compliant,
+    Regulation22RefundOrderDetailsCompliant, regulation22WrongRefundAmount,
+    regulation22ValidRefundJoin]
+
+def regulation22WrongRefundRecipient : Regulation22RefundOrderJoin :=
+  { regulation22ValidRefundJoin with
+      details := {
+        regulation22ValidRefundJoin.details with
+        refundRecipientIdentityInOrder := 999
+      } }
+
+example : ¬ Regulation22RefundOrderJoinCompliant
+    regulation22WrongRefundRecipient := by
+  simp [Regulation22RefundOrderJoinCompliant, Regulation22Compliant,
+    Regulation22RefundOrderDetailsCompliant, regulation22WrongRefundRecipient,
+    regulation22ValidRefundJoin]
+
 end DomesticViolenceAct

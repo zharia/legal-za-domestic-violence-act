@@ -2727,6 +2727,17 @@ def Regulation20VariationOrderTo32ServiceJoinCompliant
      j.electronicProof.documentServedElectronically)) ∧
   Regulation20VariationOrderIdentityLinked j
 
+
+structure Regulation22RefundOrderJoin where
+  refund : Regulation22StateTariffRefund
+  details : Regulation22RefundOrderDetails
+
+def Regulation22RefundOrderJoinCompliant
+    (j : Regulation22RefundOrderJoin) : Prop :=
+  Regulation22Compliant j.refund ∧
+  (j.refund.refundOrderMade →
+    Regulation22RefundOrderDetailsCompliant j.details)
+
 theorem regulation32_return_deadline_is_24_hours
     (r : Regulation32ServiceReturn)
     (h : Regulation32ReturnCompliant r)
