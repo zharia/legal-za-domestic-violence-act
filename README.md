@@ -12,7 +12,11 @@ The next task must be selected from the [controlling checklist](docs/OUTSTANDING
 
 
 
-## Latest A1/B1 source increment — section 18A hierarchy (24 December 2026)
+## Latest A1/B1 source increment — section 18B hierarchy (24 December 2026)
+
+Section 18B's inserted heading and all 14 labelled source units are reconciled by parent-child hierarchy and legal-effect class. The source record preserves the two separate consultation limbs, Gazette publication, the non-exhaustive but mandatory eight subject areas, disciplinary safeguard and prior Parliamentary submission. It also maps current canonical B1 IDs to older locator-ledger snapshot IDs and records the s 18B(2)(e) singular “Service” correction. The 14 April 2023 commencement remains distinct from s 19A's 28 January 2022 commencement and 12-month reporting framework. Source note: [section 18B B1 source reconciliation](source/b1-primary-source-reconciliation-section-18b-2026-12-24.md). No Lean code changed in this source-only tranche; B2 and U-003 remain open.
+
+## Previous A1/B1 source increment — section 18A hierarchy (24 December 2026)
 
 Section 18A's four inserted subsections are reconciled: Director-General directive issuance and Gazette publication, Ministerial prior Parliamentary submission, disciplinary-content requirement, and like-manner amendment/withdrawal. Its 14 April 2023 commencement remains distinct from s 19A's earlier commencement and 12-month deadline. Source note: [section 18A B1 source reconciliation](source/b1-primary-source-reconciliation-section-18a-2026-12-24.md). No Lean code changed in this source tranche.
 
