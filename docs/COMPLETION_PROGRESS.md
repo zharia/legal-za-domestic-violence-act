@@ -5913,3 +5913,12 @@ The accepted combined head includes:
 **Work completed:** Added `Section10CourtDefinitionLink` and `Section10CourtDefinitionLinkedCompliant`, composing with the existing final-order/application identity link. The court on the final s 6 order and the written-notice recipient must match the qualification record satisfying `IsDvaCourt). Applicant, other-party recipient and final-order requirements remain unchanged. Regressions cover positive qualification, non-Magistrates' Court and qualification identity mismatch.
 
 **Source:** `source/section-1-court-definition-section-10-application-link-2026-12-25.md`. **Code head:** `d60f8d202eb93dc7b07eb5c04fd47b5ce7ceb818`. Exact-head CI [51684261580](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51684261580) queued.
+
+
+## 25 December 2026 — A5 section 1 “court” definition consumed by section 11(1)(a)
+
+**Scope:** DVA s 1(1) “court”; s 11(1)(a), including the unnumbered interests-of-justice exclusion proviso.
+
+**Work completed:** Added `Section11AttendanceCourtDefinitionLink`, `Section11AttendanceCourtLinkedPermitted` and `Section11AttendanceCourtLinkedExclusion`. A qualified DVA court is required for discretionary permission of an otherwise unlisted attendee and for the interests-of-justice exclusion. Enumerated statutory attendees remain independent of discretionary permission; s 11(1)(b) remains a non-derogation/preservation rule. Positive/negative and no-discretion regressions added.
+
+**Source:** `source/section-1-court-definition-section-11-attendance-link-2026-12-25.md`. **Code head:** `29790f84a120e7b3559e5b6e865f0d195e92a121`. Exact-head CI pending.
