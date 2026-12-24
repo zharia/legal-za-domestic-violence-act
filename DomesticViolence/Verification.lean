@@ -8351,127 +8351,6 @@ example (link : Section14RepresentationIdentityLink)
   exact hNotLegalRepresentative h.2.2
 
 
-/-! ## Regulation 20 — Form 23 service and Form 24 challenge filing -/
-
-def regulation20ValidRemovalChallenge : Regulation20RemovalAndChallenge :=
-  { removalOrderCorrespondsSubstantiallyWithForm23 := True
-    clerkServesProviderElectronically := True
-    serviceImmediate := True
-    serviceNoLaterThanOneHourAfterOrder := True
-    providerChallengeMade := True
-    providerChallengeAffidavitCorrespondsWithForm24 := True
-    providerChallengeWithin14DaysAfterService := True
-    providerChallengeServedOnClerkByHandOrElectronically := True
-    courtRequestsAdditionalEvidence := False
-    additionalEvidenceRequestCorrespondsWithForm25 := False
-    additionalEvidenceRequestServedOnProviderByHandOrElectronically := False
-    providerAdditionalEvidenceAffidavitCorrespondsWithForm26 := False
-    providerAdditionalEvidenceSubmittedByHandOrElectronically := False
-    goodCauseAssessment := {
-      basis := {
-        evidenceSourceIdentified := False
-        factsAvailableAtDecision := False
-        relevantFactorsConsidered := False
-        reasonsRecorded := False }
-      decisionMaker := .court
-      goodCauseFound := False }
-    variationOrSetAsideOrderCorrespondsWithForm27 := False
-    clerkServesVariationOrSetAsideOrderOnProvider := False }
-
-def regulation20ValidRemovalOrderJoin : Regulation20RemovalOrderTo32ServiceJoin :=
-  { removalOrder := regulation20ValidRemovalChallenge
-    authority := {
-      regulation11To32ValidElectronicJoin.authority with
-      actor := .clerkOfCourt
-      serviceMode := .electronic
-      specialHandServiceDocument := False
-      otherwiseSpecifiedByActOrRegulations := False
-      clerkServesByCertifiedCopyOrElectronicService := True
-      partyRequiringServiceBearsServiceCosts := True
-    }
-    serviceReturn := regulation11To32ValidElectronicJoin.serviceReturn
-    electronicProof := regulation11To32ValidElectronicJoin.electronicProof
-    nonServiceAndAlternative := regulation11To32ValidElectronicJoin.nonServiceAndAlternative
-    amendedDocument := regulation11To32ValidElectronicJoin.amendedDocument
-    identityLink := {
-      serviceEventIdentity := 800
-      orderServiceEventIdentity := 800
-      serviceReturnEventIdentity := 800
-      electronicProofServiceEventIdentity := some 800
-      courtIdentifiedClerkIdentity := 80
-      serviceActorIdentity := 80
-      caseReferenceInOrder := "DVA-2026-020"
-      caseReferenceInReturn := "DVA-2026-020"
-      caseReferenceInCapture := "DVA-2026-020"
-      removalOrderIdentity := 2301
-      removalOrderIdentityInReturn := 2301
-      removalOrderIdentityInCapture := 2301
-      providerIdentityInOrder := 501
-      intendedProviderIdentityInReturn := 501
-      actualPersonServedIdentity := 501
-    } }
-
-example : Regulation20RemovalOrderTo32ServiceJoinCompliant
-    regulation20ValidRemovalOrderJoin := by
-  simp [Regulation20RemovalOrderTo32ServiceJoinCompliant,
-    Regulation20RemovalOrderIdentityLinked, regulation20ValidRemovalOrderJoin,
-    regulation20ValidRemovalChallenge, GoodCauseAssessment.CourtDetermined,
-    regulation11To32ValidElectronicJoin, Regulation32Compliant,
-    Regulation32AuthorityCompliant, Regulation32ReturnCompliant,
-    Regulation32ElectronicCompliant, Regulation32NonServiceCompliant,
-    Regulation32AmendedDocumentCompliant]
-
-def regulation20WrongRemovalOrderProvider : Regulation20RemovalOrderTo32ServiceJoin :=
-  { regulation20ValidRemovalOrderJoin with
-      identityLink := {
-        regulation20ValidRemovalOrderJoin.identityLink with
-        actualPersonServedIdentity := 999
-      } }
-
-example : ¬ Regulation20RemovalOrderTo32ServiceJoinCompliant
-    regulation20WrongRemovalOrderProvider := by
-  simp [Regulation20RemovalOrderTo32ServiceJoinCompliant,
-    Regulation20RemovalOrderIdentityLinked, regulation20WrongRemovalOrderProvider,
-    regulation20ValidRemovalOrderJoin, regulation20ValidRemovalChallenge,
-    GoodCauseAssessment.CourtDetermined, regulation11To32ValidElectronicJoin,
-    Regulation32Compliant, Regulation32AuthorityCompliant,
-    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
-    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant]
-
-def regulation20ValidChallengeFiling : Regulation20ChallengeFilingJoin :=
-  { removalOrder := regulation20ValidRemovalChallenge
-    channel := .byHand
-    identityLink := {
-      caseReferenceInRemovalOrder := "DVA-2026-020"
-      caseReferenceInChallenge := "DVA-2026-020"
-      providerIdentityInRemovalOrder := 501
-      providerIdentityInChallenge := 501
-      removalOrderIdentity := 2301
-      removalOrderIdentityInChallenge := 2301
-      challengeIdentity := 2401
-      challengeIdentityInCourtFile := 2401
-    } }
-
-example : Regulation20ChallengeFilingJoinCompliant
-    regulation20ValidChallengeFiling := by
-  simp [Regulation20ChallengeFilingJoinCompliant,
-    Regulation20ChallengeFilingIdentityLinked, regulation20ValidChallengeFiling,
-    regulation20ValidRemovalChallenge, GoodCauseAssessment.CourtDetermined]
-
-def regulation20WrongChallengeOrderIdentity : Regulation20ChallengeFilingJoin :=
-  { regulation20ValidChallengeFiling with
-      identityLink := {
-        regulation20ValidChallengeFiling.identityLink with
-        removalOrderIdentityInChallenge := 999
-      } }
-
-example : ¬ Regulation20ChallengeFilingJoinCompliant
-    regulation20WrongChallengeOrderIdentity := by
-  simp [Regulation20ChallengeFilingJoinCompliant,
-    Regulation20ChallengeFilingIdentityLinked, regulation20WrongChallengeOrderIdentity,
-    regulation20ValidChallengeFiling, regulation20ValidRemovalChallenge,
-    GoodCauseAssessment.CourtDetermined]
-
 end DomesticViolenceAct
 
 
@@ -19688,6 +19567,128 @@ example : ¬ Regulation19To32ServiceJoinCompliant
     Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
     Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
     IsRegulation32HandServiceActor, regulation11To32ValidInPersonJoin]
+
+
+/-! ## Regulation 20 — Form 23 service and Form 24 challenge filing -/
+
+def regulation20ValidRemovalChallenge : Regulation20RemovalAndChallenge :=
+  { removalOrderCorrespondsSubstantiallyWithForm23 := True
+    clerkServesProviderElectronically := True
+    serviceImmediate := True
+    serviceNoLaterThanOneHourAfterOrder := True
+    providerChallengeMade := True
+    providerChallengeAffidavitCorrespondsWithForm24 := True
+    providerChallengeWithin14DaysAfterService := True
+    providerChallengeServedOnClerkByHandOrElectronically := True
+    courtRequestsAdditionalEvidence := False
+    additionalEvidenceRequestCorrespondsWithForm25 := False
+    additionalEvidenceRequestServedOnProviderByHandOrElectronically := False
+    providerAdditionalEvidenceAffidavitCorrespondsWithForm26 := False
+    providerAdditionalEvidenceSubmittedByHandOrElectronically := False
+    goodCauseAssessment := {
+      basis := {
+        evidenceSourceIdentified := False
+        factsAvailableAtDecision := False
+        relevantFactorsConsidered := False
+        reasonsRecorded := False }
+      decisionMaker := .court
+      goodCauseFound := False }
+    variationOrSetAsideOrderCorrespondsWithForm27 := False
+    clerkServesVariationOrSetAsideOrderOnProvider := False }
+
+def regulation20ValidRemovalOrderJoin : Regulation20RemovalOrderTo32ServiceJoin :=
+  { removalOrder := regulation20ValidRemovalChallenge
+    authority := {
+      regulation11To32ValidElectronicJoin.authority with
+      actor := .clerkOfCourt
+      serviceMode := .electronic
+      specialHandServiceDocument := False
+      otherwiseSpecifiedByActOrRegulations := False
+      clerkServesByCertifiedCopyOrElectronicService := True
+      partyRequiringServiceBearsServiceCosts := True
+    }
+    serviceReturn := regulation11To32ValidElectronicJoin.serviceReturn
+    electronicProof := regulation11To32ValidElectronicJoin.electronicProof
+    nonServiceAndAlternative := regulation11To32ValidElectronicJoin.nonServiceAndAlternative
+    amendedDocument := regulation11To32ValidElectronicJoin.amendedDocument
+    identityLink := {
+      serviceEventIdentity := 800
+      orderServiceEventIdentity := 800
+      serviceReturnEventIdentity := 800
+      electronicProofServiceEventIdentity := some 800
+      courtIdentifiedClerkIdentity := 80
+      serviceActorIdentity := 80
+      caseReferenceInOrder := "DVA-2026-020"
+      caseReferenceInReturn := "DVA-2026-020"
+      caseReferenceInCapture := "DVA-2026-020"
+      removalOrderIdentity := 2301
+      removalOrderIdentityInReturn := 2301
+      removalOrderIdentityInCapture := 2301
+      providerIdentityInOrder := 501
+      intendedProviderIdentityInReturn := 501
+      actualPersonServedIdentity := 501
+    } }
+
+example : Regulation20RemovalOrderTo32ServiceJoinCompliant
+    regulation20ValidRemovalOrderJoin := by
+  simp [Regulation20RemovalOrderTo32ServiceJoinCompliant,
+    Regulation20RemovalOrderIdentityLinked, regulation20ValidRemovalOrderJoin,
+    regulation20ValidRemovalChallenge, GoodCauseAssessment.CourtDetermined,
+    regulation11To32ValidElectronicJoin, Regulation32Compliant,
+    Regulation32AuthorityCompliant, Regulation32ReturnCompliant,
+    Regulation32ElectronicCompliant, Regulation32NonServiceCompliant,
+    Regulation32AmendedDocumentCompliant]
+
+def regulation20WrongRemovalOrderProvider : Regulation20RemovalOrderTo32ServiceJoin :=
+  { regulation20ValidRemovalOrderJoin with
+      identityLink := {
+        regulation20ValidRemovalOrderJoin.identityLink with
+        actualPersonServedIdentity := 999
+      } }
+
+example : ¬ Regulation20RemovalOrderTo32ServiceJoinCompliant
+    regulation20WrongRemovalOrderProvider := by
+  simp [Regulation20RemovalOrderTo32ServiceJoinCompliant,
+    Regulation20RemovalOrderIdentityLinked, regulation20WrongRemovalOrderProvider,
+    regulation20ValidRemovalOrderJoin, regulation20ValidRemovalChallenge,
+    GoodCauseAssessment.CourtDetermined, regulation11To32ValidElectronicJoin,
+    Regulation32Compliant, Regulation32AuthorityCompliant,
+    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant]
+
+def regulation20ValidChallengeFiling : Regulation20ChallengeFilingJoin :=
+  { removalOrder := regulation20ValidRemovalChallenge
+    channel := .byHand
+    identityLink := {
+      caseReferenceInRemovalOrder := "DVA-2026-020"
+      caseReferenceInChallenge := "DVA-2026-020"
+      providerIdentityInRemovalOrder := 501
+      providerIdentityInChallenge := 501
+      removalOrderIdentity := 2301
+      removalOrderIdentityInChallenge := 2301
+      challengeIdentity := 2401
+      challengeIdentityInCourtFile := 2401
+    } }
+
+example : Regulation20ChallengeFilingJoinCompliant
+    regulation20ValidChallengeFiling := by
+  simp [Regulation20ChallengeFilingJoinCompliant,
+    Regulation20ChallengeFilingIdentityLinked, regulation20ValidChallengeFiling,
+    regulation20ValidRemovalChallenge, GoodCauseAssessment.CourtDetermined]
+
+def regulation20WrongChallengeOrderIdentity : Regulation20ChallengeFilingJoin :=
+  { regulation20ValidChallengeFiling with
+      identityLink := {
+        regulation20ValidChallengeFiling.identityLink with
+        removalOrderIdentityInChallenge := 999
+      } }
+
+example : ¬ Regulation20ChallengeFilingJoinCompliant
+    regulation20WrongChallengeOrderIdentity := by
+  simp [Regulation20ChallengeFilingJoinCompliant,
+    Regulation20ChallengeFilingIdentityLinked, regulation20WrongChallengeOrderIdentity,
+    regulation20ValidChallengeFiling, regulation20ValidRemovalChallenge,
+    GoodCauseAssessment.CourtDetermined]
 
 
 end DomesticViolenceAct
