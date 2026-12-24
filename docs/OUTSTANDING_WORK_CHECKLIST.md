@@ -1796,3 +1796,12 @@ Exact-head full CI [51576652986](https://github.com/zharia/legal-za-domestic-vio
 Exact-head full CI [51580676451](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51580676451) passed against `b51ef47d2969a9a583e34c8e1327515e562eaba9`. Source note: `source/regulations-18-19-ecsp-evidence-outcome-2026-12-24.md`.
 
 **Next executable task:** strengthen Regulation 20's urgent removal order, provider challenge, additional-evidence and variation/set-aside branches with explicit Regulation 32 service joins and case/provider/order/application identities. Then audit Regulations 21–22 and continue 23–31.
+
+
+## Regulation 20 — ECSP removal/challenge workflow — 24 December 2026
+
+**Completed bounded increment:** Form 23 is joined to Regulation 32 electronic service, with court-identified clerk, provider, case, order, return, capture and event identity; the one-hour maximum is numeric. Form 24 is modelled as a provider filing to the clerk, with case/provider/removal-order/challenge continuity and a numeric fourteen-day limit. Form 25/26 additional-evidence request and affidavit are linked to the same challenge, provider, request, case, clerk and filing deadline. Form 27 is joined to Regulation 32 service and activated only after a provider challenge and court-determined good cause.
+
+Exact-head full CI [51583375303](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51583375303) passed against `87f192e323b83a4e1454a6058c0d998ea5967c27`. Source note: `source/regulation-20-removal-challenge-evidence-2026-12-24.md`.
+
+**Next executable task:** Regulations 21–22 source-to-model audit and joins; then Regulations 23–31. Whole-Act completion remains open.

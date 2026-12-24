@@ -403,3 +403,12 @@ Regulation 19 Form 22 is joined to the same Form 19 application and binds case, 
 Regression coverage includes substituted request identity, inconsistent underlying relief, wrong Form 22 provider, unsuccessful outcome without reasons, and in-person/electronic service. Exact-head full CI [51580676451](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51580676451) passed against code head `b51ef47d2969a9a583e34c8e1327515e562eaba9`, including Lean build, proof-hole checks and executable model inventory.
 
 Source note: `source/regulations-18-19-ecsp-evidence-outcome-2026-12-24.md`. Next: strengthen Regulation 20's urgent removal/challenge workflow with the same case/provider/document/service-event identity and Regulation 32 joins, then Regulations 21–22 and 23–31. Whole-Act completion remains open.
+
+
+## Regulation 20 — Forms 23–27 and Regulation 32 joins — 24 December 2026
+
+Form 23 is now joined to Regulation 32 electronic service by the court-identified clerk, with case/order/provider/return/capture/service-event identity continuity and a numeric one-hour maximum. Form 24 is a distinct provider filing with the clerk, bound to the same case, provider and removal order, and the fourteen-day period is represented numerically. Form 25 service is joined to Regulation 32; Form 26 is linked to the same challenge/request/provider and deadline, with affidavit/capture/court-submission identity continuity. Form 27 service is joined to Regulation 32 and is conditional on a provider challenge and a court-determined good-cause finding.
+
+Regression coverage includes wrong provider, substituted order/request identity, late Form 23 service, late Form 24 challenge, and wrong Form 27 recipient. Exact-head full CI [51583375303](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51583375303) passed against code head `87f192e323b83a4e1454a6058c0d998ea5967c27`, including executable model inventory.
+
+Source note: `source/regulation-20-removal-challenge-evidence-2026-12-24.md`. Next: complete Regulations 21–22 and then continue Regulations 23–31. Whole-Act completion remains open.

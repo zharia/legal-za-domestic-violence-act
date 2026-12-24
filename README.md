@@ -700,3 +700,13 @@ Regulation 18 now binds Form 20 requests and Form 21 affidavits to the underlyin
 - [R.3289 subregulation source-unit ledger](source/r3289-subregulation-unit-ledger-2026-12-24.md)
 
 Exact-head full CI [51580676451](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51580676451) passed against code head `b51ef47d2969a9a583e34c8e1327515e562eaba9`. The Act remains incomplete. Next: Regulation 20, then 21–22 and 23–31.
+
+
+## Latest verified execution — Regulation 20 (24 December 2026)
+
+Regulation 20 now has identity-linked joins for Form 23 electronic removal-order service, Form 24 provider challenge filing, Form 25 additional-evidence request/Form 26 affidavit and Form 27 variation/set-aside order service. Form 23's one-hour service maximum and Form 24's fourteen-day challenge period are numeric. Form 25 and Form 27 service use Regulation 32 authority, return and electronic proof; Form 26 is bound to the same request, provider, challenge and case.
+
+- [Regulation 20 source-to-model note](source/regulation-20-removal-challenge-evidence-2026-12-24.md)
+- [R.3289 subregulation source-unit ledger](source/r3289-subregulation-unit-ledger-2026-12-24.md)
+
+Exact-head full CI [51583375303](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51583375303) passed against code head `87f192e323b83a4e1454a6058c0d998ea5967c27`. The Act remains incomplete. Next: Regulations 21–22, then 23–31.

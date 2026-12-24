@@ -76,3 +76,18 @@ The exact individual Form 18/Form 19 field semantics remain open; this ledger re
 | R3289:32(2), (7)–(12) | Regulation 32 service and proof | Clerk authority, return, electronic proof and retention. | Consumed by Reg 18 and Reg 19 service joins. |
 
 The model does not yet calculate court-day deadlines or establish evidential truth. Detailed Form 18/Form 19 field reconciliation remains open. Regulations 20–31 and the complete Regulations 1–37 audit remain outstanding. Source note: `source/regulations-18-19-ecsp-evidence-outcome-2026-12-24.md`.
+
+
+## Regulation 20 source-unit disposition — 24 December 2026
+
+| Source-unit ID | Enacted unit | Semantic content | Lean disposition at code head 87f192e323b83a4e1454a6058c0d998ea5967c27 |
+|---|---|---|---|
+| R3289:20(1) | Regulation 20(1) | Form 23 removal/disabling order. | Form 23 correspondence required by the Regulation 20 base model and linked to the service event. |
+| R3289:20(2) | Regulation 20(2) | Immediate electronic service by clerk, no later than one hour. | Court-identified clerk, electronic service, Regulation 32 return/proof, and numeric `hoursFromOrderToService ≤ 1`. |
+| R3289:20(3)(a)–(c) | Regulation 20(3) | Form 24 affidavit, 14-day challenge and filing with clerk by hand/electronic. | Separate typed filing join; provider/order/case/challenge identities linked; numeric `daysFromRemovalOrderService ≤ 14`. |
+| R3289:20(4)(a)–(b) | Regulation 20(4) | Form 25 request for additional evidence served on provider by hand/electronic. | Form 25 semantic fields and Regulation 32 service authority, return, electronic proof and identity continuity. |
+| R3289:20(5) | Regulation 20(5) | Form 26 provider affidavit submitted by hand/electronic. | Form 26 deponent/clerk/application/direction/requested-evidence/deadline predicates; same Form 25 request/provider/challenge/case identity. |
+| R3289:20(6)(a)–(b) | Regulation 20(6) | Good-cause Form 27 order and service on provider by hand/electronic. | Conditional on provider challenge plus court-determined good cause; Form 27 joined to Regulation 32 authority, return, proof and identity. |
+| R3289:32(2), (7)–(12) | Regulation 32 service and proof | Clerk authority, return, electronic proof and retention. | Consumed by Form 23, Form 25 and Form 27 service joins. |
+
+Form 24 remains a filing to the clerk, not a Regulation 32 service event. The numeric deadline predicates do not calculate actual calendar timestamps. Form-level field-by-field reconciliation remains open. Regulations 21–31 and full Regulations 1–37 reconciliation remain outstanding. Source note: `source/regulation-20-removal-challenge-evidence-2026-12-24.md`.

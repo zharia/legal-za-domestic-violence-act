@@ -5356,3 +5356,12 @@ Regulation 19 Form 22 is joined to the underlying Form 19 application by case, a
 Regression coverage includes substituted Form 20 request identity, inconsistent Form 20 relief, substituted Form 22 provider, unreasoned unsuccessful outcome and in-person/electronic service. Exact-head full CI [51580676451](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51580676451) passed against `b51ef47d2969a9a583e34c8e1327515e562eaba9`.
 
 Source note: `source/regulations-18-19-ecsp-evidence-outcome-2026-12-24.md`. The complete Regulations 1–37 source-to-model audit and whole-Act formalisation remain open.
+
+
+## Regulation 20 — removal, provider challenge and additional evidence — 24 December 2026
+
+Regulation 20 now has explicit joins for the Form 23 removal order, Form 24 provider challenge, Form 25 additional-evidence request/Form 26 affidavit, and Form 27 variation/set-aside order. Form 23 service is electronic by the court-identified clerk and has a numeric one-hour maximum; Form 24 is a hand/electronic filing with a numeric fourteen-day maximum. Form 25 and Form 27 service consume Regulation 32 authority, return and electronic-proof predicates. Form 26 is bound to the same Form 25 request, provider, challenge, case and deadline. Form 27 is conditional on a provider challenge and court-determined good cause.
+
+The model preserves Form 24 filing as a filing with the clerk rather than misclassifying it as third-party service. Form 25/26 confidentiality is not assumed: those forms are not labelled confidential in the Annexure, unlike Forms 20/21.
+
+Exact-head full CI [51583375303](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51583375303) passed against `87f192e323b83a4e1454a6058c0d998ea5967c27`. Source note: `source/regulation-20-removal-challenge-evidence-2026-12-24.md`. Whole-Act formalisation remains incomplete.
