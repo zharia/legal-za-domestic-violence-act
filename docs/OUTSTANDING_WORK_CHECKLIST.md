@@ -2260,3 +2260,8 @@ Added `Section15DiscretionaryCostsCourtLink` for exercised s 15(1) costs orders 
 
 
 **Section 15 costs court-definition links accepted:** exact-head full CI [51686104347](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51686104347) passed for code head `4f6b1c5c31a83abd60cb1d693bfda8caed1c2391`, including executable model inventory. This accepts the two bounded court-definition links; U-076 and wider A5 remain open.
+
+
+## Section 17(1)(a) — issued s 7 order-term breach continuity — 25 December 2026
+
+Added `Section17Section7OrderBreachLink` / `Section17Section7OrderBreachLinkedOffenceCommitted`. The offence now links to an issued protection order, a term included in that order, the same order and term identities, and the respondent named in the s 7 order. Regressions reject unissued order, wrong order, wrong term, wrong respondent and wrong offence constructor. Source: `source/section-17-1-a-issued-order-term-breach-link-2026-12-25.md`. Code head `97b4d8af63d62fe9716ef94eac9dc4cd98d9736e`; exact-head CI pending. Full s 7 term semantics and criminal proof remain open.
