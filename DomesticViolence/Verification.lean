@@ -10293,6 +10293,20 @@ example : ¬ Section5BRemovalChallengeEvidenceLinkedCompliant
     GoodCauseAssessment.CourtDetermined]
 
 
+/-- An affidavit outside an uninvoked challenge does not activate
+the s 5B(6)(c) challenge-record identity requirement. -/
+example : Section5BRemovalChallengeEvidenceLinkedCompliant
+    { facts := { section5BRemovalChallengeBaseFacts with
+        providerAppliesToVaryOrSetAside := False
+        additionalAffidavitReceived := True
+        additionalAffidavitFormsPartOfRecord := False }
+      additionalAffidavitIdentity := 601
+      recordEvidenceIdentity := 999 } := by
+  simp [Section5BRemovalChallengeEvidenceLinkedCompliant,
+    Section5BRemovalChallengeCompliant,
+    section5BRemovalChallengeBaseFacts,
+    GoodCauseAssessment.CourtDetermined]
+
 /-- No challenge means the provider-identity fields are inactive; the
 model must not manufacture an identity-continuity duty for a procedure
 that was never invoked. -/
