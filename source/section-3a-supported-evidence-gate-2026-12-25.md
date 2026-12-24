@@ -25,3 +25,9 @@ The evidence-basis predicate requires an identified source, facts available at d
 The Act's s 3A remains distinct from SAPS National Instruction 7/1999 topic 10(2). The Instruction may impose its own operational wording and controls; this change does not import those controls into the Act predicate or resolve any discrepancy between the instruments. It also does not turn the discretionary entry power into a duty to enter.
 
 Exact-head CI and executable model inventory are required before this increment is accepted.
+
+
+
+## Verification expansion — 25 December 2026
+
+The regression suite now includes a positive force-use path: refusal, resistance, and a supported necessity assessment attributed to the SAPS member allow the linked entry model to pass. The no-force path remains valid without a necessity finding; its suspicion basis must still be supported. Negative tests continue to reject unsupported suspicion and unsupported force necessity. Exact-head CI for the expanded verification suite is pending.
