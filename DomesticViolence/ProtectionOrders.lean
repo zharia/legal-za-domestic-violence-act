@@ -778,6 +778,79 @@ def Section9CustodyCompliant (f : Section9CustodyFacts) : Prop :=
       f.distinctiveIdentificationMarkApplied ∧
       f.custodyPeriodDeterminedByCourt ∧ f.returnOnlyByCourtOrder
 
+
+/-- Section 9(3)(a)-(b): post-seizure retention and return are tracked for
+one identified paragraph (b) weapon. The court supplies the retention period;
+the model uses abstract period units and does not invent a statutory number
+or calendar unit. Expiry of that period is necessary for release from custody
+under this retention model, but is not itself authority to return the item. -/
+structure Section9ReturnDecisionFacts where
+  weaponIdentity : Nat
+  seizedWeaponIdentity : Nat
+  respondentIdentity : Nat
+  ownerIdentity : Nat
+  respondentIsOwner : Prop
+  returnRecipientIdentity : Nat
+  courtDeterminedRetentionPeriodUnits : Nat
+  elapsedRetentionPeriodUnits : Nat
+  courtOrdersReturn : Prop
+  courtImposedReturnConditions : Prop
+  returnConditionsSatisfied : Prop
+  weaponReleasedFromCustody : Prop
+  weaponActuallyReturned : Prop
+
+def Section9ReturnRecipientCorrect
+    (f : Section9ReturnDecisionFacts) : Prop :=
+  if f.respondentIsOwner then
+    f.returnRecipientIdentity = f.respondentIdentity
+  else
+    f.returnRecipientIdentity = f.ownerIdentity
+
+def Section9RetentionPeriodElapsed
+    (f : Section9ReturnDecisionFacts) : Prop :=
+  f.courtDeterminedRetentionPeriodUnits ≤ f.elapsedRetentionPeriodUnits
+
+def Section9ReturnDecisionCompliant
+    (f : Section9ReturnDecisionFacts) : Prop :=
+  f.weaponIdentity = f.seizedWeaponIdentity ∧
+  Section9ReturnRecipientCorrect f ∧
+  (f.weaponReleasedFromCustody →
+    Section9RetentionPeriodElapsed f) ∧
+  (f.weaponActuallyReturned →
+    (f.weaponReleasedFromCustody ∧ f.courtOrdersReturn ∧
+      (f.courtImposedReturnConditions → f.returnConditionsSatisfied)))
+
+theorem section9_return_requires_same_seized_weapon
+    (f : Section9ReturnDecisionFacts)
+    (h : Section9ReturnDecisionCompliant f) :
+    f.weaponIdentity = f.seizedWeaponIdentity := h.1
+
+theorem section9_return_requires_statutory_recipient
+    (f : Section9ReturnDecisionFacts)
+    (h : Section9ReturnDecisionCompliant f) :
+    Section9ReturnRecipientCorrect f := h.2.1
+
+theorem section9_release_requires_court_retention_period
+    (f : Section9ReturnDecisionFacts)
+    (h : Section9ReturnDecisionCompliant f)
+    (hReleased : f.weaponReleasedFromCustody) :
+    Section9RetentionPeriodElapsed f := h.2.2.1 hReleased
+
+theorem section9_return_requires_court_order
+    (f : Section9ReturnDecisionFacts)
+    (h : Section9ReturnDecisionCompliant f)
+    (hReturned : f.weaponActuallyReturned) :
+    f.courtOrdersReturn := (h.2.2.2 hReturned).2.1
+
+theorem section9_return_conditions_must_be_satisfied_when_imposed
+    (f : Section9ReturnDecisionFacts)
+    (h : Section9ReturnDecisionCompliant f)
+    (hReturned : f.weaponActuallyReturned)
+    (hConditions : f.courtImposedReturnConditions) :
+    f.returnConditionsSatisfied :=
+  (h.2.2.2 hReturned).2.2 hConditions
+
+
 /-- DVA s 9(2) and (3) classify seized weapons by the two limbs of the
 section 1 definition: paragraph (a) weapons take the SAPS-retention and
 FCA s 102 referral route; paragraph (b) residual objects take the marked,
