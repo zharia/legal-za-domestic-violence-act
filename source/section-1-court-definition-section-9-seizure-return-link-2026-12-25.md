@@ -29,3 +29,8 @@ Identity values are model correlation tokens, not real-world authentication, ter
 ## Verification
 
 Code head: `fdb3d62d27d9795148f1541ac836620563b8da0c`. Exact-head CI pending. This closes only the identified s 9 court-definition consumers; forfeiture, other court powers and the broader A5 audit remain open.
+
+
+## Combined exact-head verification — 25 December 2026
+
+The latest combined code head `fdb3d62d27d9795148f1541ac836620563b8da0c` passed the complete Lean formalisation workflow, including whitespace validation, proof-hole scan, Lake workspace resolution, full Lean build and executable model inventory: [CI run 51683788876](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51683788876). This verifies the code in this note as part of the combined repository head. The note's bounded scope and stated external/legal-review limitations remain unchanged.
