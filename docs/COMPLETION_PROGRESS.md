@@ -5928,3 +5928,14 @@ The accepted combined head includes:
 
 
 **Section 11(1)(a) verification:** exact-head full CI [51684514577](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51684514577) passed for code head `29790f84a120e7b3559e5b6e865f0d195e92a121`, including the executable model inventory. The bounded attendance court-definition link is accepted; the remainder of s 11 remains partial.
+
+
+## 25 December 2026 — A5 respondent definition linked to an issued protection order
+
+**Scope:** DVA s 1(1), “respondent”; protection-order issuance under ss 5–6.
+
+**Work completed:** Added `RespondentDefinitionProtectionOrderLink` and `RespondentDefinitionProtectionOrderLinked` in `Definitions.lean`. The existing evidence-backed relationship and respondent assessment are now joined to an actually issued interim or final protection order. The order's respondent and complainant must match the same relationship parties. The model does not treat a pre-order application or allegation as an already-defined respondent.
+
+**Regressions:** positive interim order; wrong respondent; unissued order; wrong complainant.
+
+**Source:** `source/section-1-respondent-definition-issued-order-link-2026-12-25.md`. **Code head:** `510e145c5233b70ca944efa858fe4474f8d3b2c4`. Exact-head CI pending.
