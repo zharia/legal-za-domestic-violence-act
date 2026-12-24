@@ -864,3 +864,12 @@ The s 5(1) lifecycle now has an explicit theorem projecting the form, record-inc
 ## U-082 / U-087 verification checkpoint — 24 December 2026
 
 U-082 duplicate-identity inventory correction is verified at code head `a5505aff02e06c40db39d96d472c7af69220904e` by exact-head run [51672647618](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51672647618), all stages including executable inventory passed. The later s 5 evidence-form/record projection at code head `d13fa8c8fa5796652ce042cbad96d31451620e96` is under exact-head run [51672818537](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51672818537); Lean build passed, executable inventory was still running at last check. Do not extend U-082 acceptance to the newer code head or mark the U-087 increment accepted until that run completes.
+
+
+## U-087 / U-082 follow-up — cross-stage evidence and affidavit submission continuity (25 December 2026)
+
+Two bounded model gaps have been addressed:
+- Section 5(1) additional-evidence identity is now joined to its consideration as prior evidence at the s 6 hearing for both s 6(1A) and s 6(2), without conflating it with further evidence newly directed at the hearing.
+- The ordinary s 4(1)(b)(i) submission route now correlates every captured supporting affidavit with the complete set submitted to court. The urgent direct route remains outside s 4(7)(b)'s immediate-submission duty.
+
+Implementation and regression record: `source/section-4-to-6-evidence-continuity-2026-12-25.md`. Exact-head full CI is pending for code head `24900931046ddc8f01f6598b1bcc483faad31411`, workflow [51675242674](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51675242674). Neither issue is closed: upstream inventory completeness, source reconciliation and operational evidence remain outstanding.
