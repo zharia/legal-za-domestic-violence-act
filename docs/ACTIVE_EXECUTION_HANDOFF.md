@@ -1142,3 +1142,8 @@ The latest combined code head is `fdb3d62d27d9795148f1541ac836620563b8da0c`. Exa
 ## 25 December 2026 — latest exact-head CI
 
 The latest code head is `29790f84a120e7b3559e5b6e865f0d195e92a121`. Full exact-head CI [51684514577](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51684514577) passed, including the executable model inventory. This includes the prior verified s 3A and s 5C–10 increments plus the s 11(1)(a) attendance court-definition link. The latest batch does not close all of s 11 or A5.
+
+
+## 25 December 2026 — latest verified code head
+
+The latest code head is `510e145c5233b70ca944efa858fe4474f8d3b2c4`. Full exact-head CI [51685214684](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51685214684) passed all stages, including the executable model inventory. This includes the previously verified s 3A and s 5C–11 increments plus the respondent-definition-to-issued-protection-order identity link. The DVA is not complete: A5's full 52-term consumer reconciliation, A1/B1/B2, A3 and independent legal review remain open.
