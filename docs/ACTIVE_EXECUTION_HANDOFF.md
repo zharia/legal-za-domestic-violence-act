@@ -1023,3 +1023,15 @@ A second evidence-lifecycle task now exposes the full s 5(1) obligation as a nam
 ## CI status checkpoint — 24 December 2026
 
 The corrected section 4(7)(a) duplicate-identity inventory at code head `a5505aff02e06c40db39d96d472c7af69220904e` passed exact-head workflow [51672647618](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51672647618), including the executable model inventory. The subsequent combined head including the section 5 evidence-form/record theorem is `d13fa8c8fa5796652ce042cbad96d31451620e96`; its exact-head workflow [51672818537](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51672818537) has passed whitespace, proof-hole scan, Lake resolution and full Lean build, with executable model inventory still running at this checkpoint. The s 5 increment is therefore not yet accepted.
+
+## Latest implementation tranche — section 5B(6) provider challenge and evidence continuity (24 December 2026)
+
+Two Act-level gaps were addressed directly on `main`:
+
+1. `Section5BRemovalChallengeProviderIdentityLink` now joins the provider receiving the removal/disable-access order, the provider served, the provider applying to vary/set aside, and (where variation/set-aside occurs) the provider notified of the outcome. The existing fourteen-day limit, prescribed-affidavit filing condition, prompt consideration and good-cause requirements remain in force.
+2. `Section5BRemovalChallengeEvidenceLink` now requires an additional affidavit actually received under the challenge procedure to be included as the same item in the record. It does not assert authenticity, authorship, admissibility, truth or weight.
+
+Positive and negative regressions cover same-provider continuity, a wrong-provider challenge, same-affidavit record inclusion and wrong-record-item substitution. Implementation note: `source/section-5b-6-provider-challenge-and-evidence-continuity-2026-12-24.md`.
+
+Code commits: `e5e9adc0de69d8024dc4a5b237f84f39a05697b0`, `ef01425b9255bd62debe934d0d13ad37d8e20964`. Source-note commit: `b586167b9d99c3ff7a36c3f6b4f8e25c00d307e4`. Exact-head CI for the latest code head is not yet confirmed; do not treat the earlier run 51672818537 as verification of these changes.
+
