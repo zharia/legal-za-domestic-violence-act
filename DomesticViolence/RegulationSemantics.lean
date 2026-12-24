@@ -1514,8 +1514,11 @@ police delivery and electronic complainant notice. Unlike Regulation 25,
 the express capture destination here is the integrated repository; no ICMS
 capture condition is imported. -/
 structure Regulation26FurtherWarrant where
+  furtherWarrantAuthorisedAndIssuedByCourt : Prop
   affidavitCorrespondsSubstantiallyWithForm34 : Prop
   affidavitStatesWarrantRequiredForComplainantProtection : Prop
+  affidavitRecordsExistingWarrantDisposition : Prop
+  affidavitSubmittedToClerk : Prop
   existingWarrantDisposition : Regulation26ExistingWarrantDisposition
   affidavitSubmissionMode : Regulation26AffidavitSubmissionMode
   warrantUploadedAndCapturedOnRepositoryOnDayOfIssue : Prop
@@ -1527,8 +1530,11 @@ structure Regulation26FurtherWarrant where
   complainantNotificationOnDayOfIssue : Prop
 
 def Regulation26Compliant (w : Regulation26FurtherWarrant) : Prop :=
+  w.furtherWarrantAuthorisedAndIssuedByCourt ∧
   w.affidavitCorrespondsSubstantiallyWithForm34 ∧
   w.affidavitStatesWarrantRequiredForComplainantProtection ∧
+  w.affidavitRecordsExistingWarrantDisposition ∧
+  w.affidavitSubmittedToClerk ∧
   (match w.existingWarrantDisposition with
    | .executedAndCancelled | .lost | .destroyed => True) ∧
   w.warrantUploadedAndCapturedOnRepositoryOnDayOfIssue ∧

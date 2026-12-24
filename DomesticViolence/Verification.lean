@@ -11732,8 +11732,11 @@ example :
 
 example :
     Regulation26Compliant
-      { affidavitCorrespondsSubstantiallyWithForm34 := True
+      { furtherWarrantAuthorisedAndIssuedByCourt := True
+        affidavitCorrespondsSubstantiallyWithForm34 := True
         affidavitStatesWarrantRequiredForComplainantProtection := True
+        affidavitRecordsExistingWarrantDisposition := True
+        affidavitSubmittedToClerk := True
         existingWarrantDisposition := .executedAndCancelled
         affidavitSubmissionMode := .handDelivery
         warrantUploadedAndCapturedOnRepositoryOnDayOfIssue := True
@@ -20945,8 +20948,11 @@ example : Regulation25Compliant regulation25ElectronicSubmission := by
 /-! ## Regulation 26 Form 34 and further-warrant integration -/
 
 def regulation26ValidFurtherWarrant : Regulation26FurtherWarrant :=
-  { affidavitCorrespondsSubstantiallyWithForm34 := True
+  { furtherWarrantAuthorisedAndIssuedByCourt := True
+    affidavitCorrespondsSubstantiallyWithForm34 := True
     affidavitStatesWarrantRequiredForComplainantProtection := True
+    affidavitRecordsExistingWarrantDisposition := True
+    affidavitSubmittedToClerk := True
     existingWarrantDisposition := .executedAndCancelled
     affidavitSubmissionMode := .handDelivery
     warrantUploadedAndCapturedOnRepositoryOnDayOfIssue := True
@@ -21037,6 +21043,32 @@ example : ¬ Regulation26FurtherWarrantJoinCompliant
     Regulation26FurtherWarrantIdentityLinked, Regulation26Compliant,
     regulation26LateNotification,
     regulation26ValidFurtherWarrantJoin, regulation26ValidFurtherWarrant]
+
+def regulation26MissingExistingWarrantStatement : Regulation26FurtherWarrant :=
+  { regulation26ValidFurtherWarrant with
+      affidavitRecordsExistingWarrantDisposition := False }
+
+example : ¬ Regulation26Compliant
+    regulation26MissingExistingWarrantStatement := by
+  simp [Regulation26Compliant, regulation26MissingExistingWarrantStatement,
+    regulation26ValidFurtherWarrant]
+
+def regulation26NotCourtIssued : Regulation26FurtherWarrant :=
+  { regulation26ValidFurtherWarrant with
+      furtherWarrantAuthorisedAndIssuedByCourt := False }
+
+example : ¬ Regulation26Compliant regulation26NotCourtIssued := by
+  simp [Regulation26Compliant, regulation26NotCourtIssued,
+    regulation26ValidFurtherWarrant]
+
+def regulation26ElectronicSubmissionModes : Regulation26FurtherWarrant :=
+  { regulation26ValidFurtherWarrant with
+      affidavitSubmissionMode := .electronic
+      policeSubmissionMode := .electronic }
+
+example : Regulation26Compliant regulation26ElectronicSubmissionModes := by
+  simp [Regulation26Compliant, regulation26ElectronicSubmissionModes,
+    regulation26ValidFurtherWarrant]
 
 def regulation26LostExistingWarrant : Regulation26FurtherWarrant :=
   { regulation26ValidFurtherWarrant with
