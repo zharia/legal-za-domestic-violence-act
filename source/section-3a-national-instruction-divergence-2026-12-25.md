@@ -24,3 +24,8 @@ The source/version audit for National Instruction 7/1999 V04.00 remains in `sour
 ## Verification status
 
 The two constructive examples are Lean `example` declarations in `NationalInstructionAudit.lean`. Exact-head CI is required before acceptance. The preceding section 3A evidence-gate increment also remains unaccepted until its corrected Verification module and executable model inventory pass.
+
+
+## Combined exact-head verification — 25 December 2026
+
+The latest combined code head `fdb3d62d27d9795148f1541ac836620563b8da0c` passed the complete Lean formalisation workflow, including whitespace validation, proof-hole scan, Lake workspace resolution, full Lean build and executable model inventory: [CI run 51683788876](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51683788876). This verifies the code in this note as part of the combined repository head. The note's bounded scope and stated external/legal-review limitations remain unchanged.
