@@ -171,6 +171,39 @@ def Section6HearingFinalOrderCourtLinked
   Section6FinalOrderMustIssueAfterHearing facts ∧
     Section6FinalOrderCourtDefinitionLinked link
 
+def Section6OpposedHearingCourtLinked
+    (link : Section6FinalOrderCourtDefinitionLink)
+    (facts : Section6OpposedHearing) : Prop :=
+  Section6OpposedHearingCompliant facts ∧
+    (facts.respondentAppearsToOppose →
+      Section6FinalOrderCourtDefinitionLinked link)
+
+def Section6InterimRouteNonAppearanceTriggered
+    (facts : Section6InterimRouteNonAppearance) : Prop :=
+  facts.returnDateUnderSection5_3 ∧
+    ((facts.respondentAppears ∧ ¬ facts.complainantAppears) ∨
+      (¬ facts.respondentAppears ∧ ¬ facts.complainantAppears))
+
+def Section6InterimRouteCourtLinked
+    (link : Section6FinalOrderCourtDefinitionLink)
+    (facts : Section6InterimRouteNonAppearance) : Prop :=
+  Section6InterimRouteNonAppearanceCompliant facts ∧
+    Section6InterimDischargePermitted facts ∧
+    (Section6InterimRouteNonAppearanceTriggered facts →
+      Section6FinalOrderCourtDefinitionLinked link)
+
+def Section6NoInterimRouteCourtLinked
+    (link : Section6FinalOrderCourtDefinitionLink)
+    (facts : Section6NoInterimRouteNonAppearance) : Prop :=
+  Section6NoInterimRouteNonAppearancePermitted facts ∧
+    Section6FinalOrderCourtDefinitionLinked link
+
+def Section6ProtectedQuestioningCourtLinked
+    (link : Section6FinalOrderCourtDefinitionLink)
+    (facts : Section6ProtectedQuestioningFacts) : Prop :=
+  Section6ProtectedQuestioningPermitted facts ∧
+    Section6FinalOrderCourtDefinitionLinked link
+
 theorem section6_final_order_decision_requires_same_defined_court
     (link : Section6FinalOrderCourtDefinitionLink)
     (h : Section6FinalOrderCourtDefinitionLinked link) :
