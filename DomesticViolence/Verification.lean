@@ -10149,6 +10149,101 @@ example : ¬ Section6HearingFinalOrderCourtLinked
     section6QualifiedFinalOrderCourtLink, section6FinalFindingFacts,
     IsDvaCourt]
 
+def section6OpposedHearingCourtFacts : Section6OpposedHearing :=
+  { respondentAppearsToOppose := True
+    priorSection5_1EvidenceConsidered := True
+    courtDirectsFurtherEvidence := False
+    furtherAffidavitOrOralEvidenceConsidered := False
+    disputeOfFactExists := False
+    partyAppliesForAdjournment := False
+    proceedingsAdjourned := False
+    interimOrderExtended := False }
+
+def section6InterimRouteCourtFacts : Section6InterimRouteNonAppearance :=
+  { returnDateUnderSection5_3 := True
+    respondentAppears := True
+    complainantAppears := False
+    interimOrderExtended := True
+    returnDateExtended := True
+    complainantNotified := True
+    respondentNotifiedWhereBothAbsent := False
+    complainantAbsentOnExtendedDate := True
+    interimOrderDischargedOnExtendedDate := False }
+
+def section6NoInterimRouteCourtFacts : Section6NoInterimRouteNonAppearance :=
+  { returnDateUnderSection5_4 := True
+    respondentAppears := True
+    complainantAppears := False
+    priorEvidenceDulyConsidered := True
+    newReturnDateForOralEvidenceSet := True
+    matterDischarged := False
+    partiesNotifiedOfExtendedDate := True }
+
+def section6ProtectedQuestioningCourtFacts : Section6ProtectedQuestioningFacts :=
+  { specialMagistratesCourtsActProcedureApplies := False
+    respondentUnrepresented := True
+    interestsOfJusticeRequireProtection := True
+    courtOrdersQuestionsThroughCourt := True }
+
+example : Section6OpposedHearingCourtLinked
+    section6QualifiedFinalOrderCourtLink section6OpposedHearingCourtFacts := by
+  simp [Section6OpposedHearingCourtLinked, Section6OpposedHearingCompliant,
+    Section6FinalOrderCourtDefinitionLinked,
+    section6QualifiedFinalOrderCourtLink, section6OpposedHearingCourtFacts,
+    IsDvaCourt]
+
+example : Section6InterimRouteCourtLinked
+    section6QualifiedFinalOrderCourtLink section6InterimRouteCourtFacts := by
+  simp [Section6InterimRouteCourtLinked,
+    Section6InterimRouteNonAppearanceCompliant,
+    Section6InterimRouteNonAppearanceTriggered,
+    Section6InterimDischargePermitted,
+    Section6FinalOrderCourtDefinitionLinked,
+    section6QualifiedFinalOrderCourtLink, section6InterimRouteCourtFacts,
+    IsDvaCourt]
+
+example : Section6NoInterimRouteCourtLinked
+    section6QualifiedFinalOrderCourtLink section6NoInterimRouteCourtFacts := by
+  simp [Section6NoInterimRouteCourtLinked,
+    Section6NoInterimRouteNonAppearancePermitted,
+    Section6FinalOrderCourtDefinitionLinked,
+    section6QualifiedFinalOrderCourtLink, section6NoInterimRouteCourtFacts,
+    IsDvaCourt]
+
+example : Section6ProtectedQuestioningCourtLinked
+    section6QualifiedFinalOrderCourtLink section6ProtectedQuestioningCourtFacts := by
+  simp [Section6ProtectedQuestioningCourtLinked,
+    Section6ProtectedQuestioningPermitted,
+    Section6FinalOrderCourtDefinitionLinked,
+    section6QualifiedFinalOrderCourtLink, section6ProtectedQuestioningCourtFacts,
+    IsDvaCourt]
+
+/-- The s 6(2A) court-qualification join is inactive when its return-date
+non-appearance trigger does not occur. -/
+example : Section6InterimRouteCourtLinked
+    { section6QualifiedFinalOrderCourtLink with
+      courtQualification := {
+        section6QualifiedFinalOrderCourtLink.courtQualification with
+        isMagistratesCourt := False }
+      proceedingsCourtIdentity := 1
+      finalOrderDecisionCourtIdentity := 2
+      qualificationCourtIdentity := 3 }
+    { returnDateUnderSection5_3 := False
+      respondentAppears := False
+      complainantAppears := True
+      interimOrderExtended := False
+      returnDateExtended := False
+      complainantNotified := False
+      respondentNotifiedWhereBothAbsent := False
+      complainantAbsentOnExtendedDate := False
+      interimOrderDischargedOnExtendedDate := False } := by
+  simp [Section6InterimRouteCourtLinked,
+    Section6InterimRouteNonAppearanceCompliant,
+    Section6InterimRouteNonAppearanceTriggered,
+    Section6InterimDischargePermitted,
+    Section6FinalOrderCourtDefinitionLinked,
+    IsDvaCourt]
+
 def section6FurtherOralEvidenceLifecycle : Section6FurtherEvidenceLifecycleLink :=
   { courtDirectsFurtherEvidence := True
     furtherEvidenceAdduced := True
