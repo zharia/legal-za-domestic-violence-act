@@ -33,3 +33,14 @@ The strict age boundary is explicit in the predicate. The model does not determi
 ## Disposition
 
 B1 parent/text correspondence and the identified core A5 consumers are reconciled at the bounded scope above. No Lean code change was required: the shared predicate already existed and is consumed by the identified models. Continue the section 1 audit in enacted order; keep the broader A5 audit, source-currency verification and independent legal review open.
+
+## Additional identity-bound consumers — sections 4(4) and 5(1A) (24 December 2026)
+
+The bounded consumer map now includes:
+- `Section4ChildApplicationSubjectLink`: joins the under-18 child whose capacity grounds the application to the application subject and the child in the application record. It preserves personal and on-behalf applicant routes.
+- `Section5FamilyAdvocateChildIdentityLink`: joins the affected child to the welfare-investigation subject and applies `IsChild` when the court orders the investigation.
+- `Section5DesignatedSocialWorkerChildIdentityLink`: joins the proceedings child to the care/protection-assessment subject and applies `IsChild` when the court orders the investigation.
+
+The s 5 age/identity conditions are conditional on an order; the no-order regressions deliberately permit an adult age input and mismatched tokens, preserving the statutory discretionary boundary. The s 5(1A)(b) “appears to be in need” assessment remains independent of age and is not converted into a final Children’s Act finding.
+
+Implementation details: `source/section-4-5-child-identity-age-continuity-2026-12-24.md`. This does not complete A5 or E2 and does not authenticate supplied age/identity inputs.
