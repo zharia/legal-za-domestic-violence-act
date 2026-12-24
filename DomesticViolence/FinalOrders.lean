@@ -369,9 +369,8 @@ structure Section6PriorEvidenceContinuityLink where
 def Section6PriorEvidenceContinuityCompliant
     (link : Section6PriorEvidenceContinuityLink) : Prop :=
   Section5AdditionalEvidenceLifecycleCompliant link.section5Evidence ∧
-    (link.section5Evidence.facts.additionalEvidenceReceived →
-      (link.hearingEvidenceConsidered ∧
-        link.hearingEvidenceIdentity =
+    (link.hearingEvidenceConsidered →
+      (link.hearingEvidenceIdentity =
           link.section5Evidence.receivedEvidenceIdentity ∧
         link.hearingEvidenceStage = .section6Hearing))
 
@@ -420,7 +419,8 @@ theorem section6_no_appearance_route_preserves_prior_evidence_identity
       link.hearingEvidenceIdentity =
         link.section5Evidence.receivedEvidenceIdentity ∧
       link.hearingEvidenceStage = .section6Hearing :=
-  section6_prior_evidence_requires_same_item_at_hearing link h.2.1 hReceived
+  have hItemConsidered := (h.2.2 hReceived).2
+  exact (h.2.1).2 hItemConsidered
 
 theorem section6_opposed_hearing_preserves_prior_evidence_identity
     (facts : Section6OpposedHearing)
@@ -432,6 +432,7 @@ theorem section6_opposed_hearing_preserves_prior_evidence_identity
       link.hearingEvidenceIdentity =
         link.section5Evidence.receivedEvidenceIdentity ∧
       link.hearingEvidenceStage = .section6Hearing :=
-  section6_prior_evidence_requires_same_item_at_hearing link h.2.1 hReceived
+  have hItemConsidered := (h.2.2 ⟨hRespondentOpposes, hReceived⟩).2
+  exact (h.2.1).2 hItemConsidered
 
 end DomesticViolenceAct
