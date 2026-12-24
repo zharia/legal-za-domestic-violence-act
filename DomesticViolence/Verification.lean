@@ -14629,14 +14629,20 @@ example : HarassmentQualifies
       mechanism := .repeatedElectronicServiceContact
       repeatedElectronicContactOccurred := True
       contactByElectronicCommunicationsService := True } := by
-  simp [HarassmentQualifies, HarassmentQualifiesUnder, harassmentBaseFacts]
+  simp [HarassmentQualifies, HarassmentQualifiesUnder,
+    HarassmentCommunicationEvidenceLinked,
+    HarassmentCommunicationEvidence.QualifiesFor,
+    IsDvaCommunication, IsDvaElectronicCommunication, harassmentBaseFacts]
 
 /-- Contact that is not repeated does not satisfy the electronic-contact limb. -/
 example : ¬ HarassmentQualifies
     { harassmentBaseFacts with
       mechanism := .repeatedElectronicServiceContact
       contactByElectronicCommunicationsService := True } := by
-  simp [HarassmentQualifies, HarassmentQualifiesUnder, harassmentBaseFacts]
+  simp [HarassmentQualifies, HarassmentQualifiesUnder,
+    HarassmentCommunicationEvidenceLinked,
+    HarassmentCommunicationEvidence.QualifiesFor,
+    IsDvaCommunication, IsDvaElectronicCommunication, harassmentBaseFacts]
 
 /-- Repeated contact by a non-electronic means does not satisfy the
 electronic-communications-service limb. -/
@@ -14644,14 +14650,20 @@ example : ¬ HarassmentQualifies
     { harassmentBaseFacts with
       mechanism := .repeatedElectronicServiceContact
       repeatedElectronicContactOccurred := True } := by
-  simp [HarassmentQualifies, HarassmentQualifiesUnder, harassmentBaseFacts]
+  simp [HarassmentQualifies, HarassmentQualifiesUnder,
+    HarassmentCommunicationEvidenceLinked,
+    HarassmentCommunicationEvidence.QualifiesFor,
+    IsDvaCommunication, IsDvaElectronicCommunication, harassmentBaseFacts]
 
 /-- The repeated-delivery limb accepts repeated sending/delivery. -/
 example : HarassmentQualifies
     { harassmentBaseFacts with
       mechanism := .repeatedDeliveryOrPlacement
       repeatedSendingOrDeliveringPackageOrOtherObjectOccurred := True } := by
-  simp [HarassmentQualifies, HarassmentQualifiesUnder, harassmentBaseFacts]
+  simp [HarassmentQualifies, HarassmentQualifiesUnder,
+    HarassmentCommunicationEvidenceLinked,
+    HarassmentCommunicationEvidence.QualifiesFor,
+    IsDvaCommunication, IsDvaElectronicCommunication, harassmentBaseFacts]
 
 /-- A delivered non-electronic communication is separately typed under
 the repeated-delivery limb. -/
@@ -14668,7 +14680,8 @@ example : HarassmentQualifies
       communicationEventIdentity := some 4410 } := by
   simp [HarassmentQualifies, HarassmentQualifiesUnder,
     HarassmentCommunicationEvidenceLinked,
-    HarassmentCommunicationEvidence.QualifiesFor, harassmentBaseFacts]
+    HarassmentCommunicationEvidence.QualifiesFor, IsDvaCommunication,
+    IsDvaElectronicCommunication, harassmentBaseFacts]
 
 /-- Leaving a non-electronic communication where it may be found is the
 separate paragraph (c) placement alternative. -/
@@ -14685,7 +14698,8 @@ example : HarassmentQualifies
       communicationEventIdentity := some 4412 } := by
   simp [HarassmentQualifies, HarassmentQualifiesUnder,
     HarassmentCommunicationEvidenceLinked,
-    HarassmentCommunicationEvidence.QualifiesFor, harassmentBaseFacts]
+    HarassmentCommunicationEvidence.QualifiesFor, IsDvaCommunication,
+    IsDvaElectronicCommunication, harassmentBaseFacts]
 
 
 
@@ -14695,14 +14709,20 @@ example : HarassmentQualifies
     { harassmentBaseFacts with
       mechanism := .repeatedDeliveryOrPlacement
       packageOrOtherObjectLeftWhereTheyMayBeFoundByOrBroughtToComplainantAttention := True } := by
-  simp [HarassmentQualifies, HarassmentQualifiesUnder, harassmentBaseFacts]
+  simp [HarassmentQualifies, HarassmentQualifiesUnder,
+    HarassmentCommunicationEvidenceLinked,
+    HarassmentCommunicationEvidence.QualifiesFor,
+    IsDvaCommunication, IsDvaElectronicCommunication, harassmentBaseFacts]
 
 /-- A single sending event, without the separate leaving alternative,
 does not satisfy the repeated-delivery route. -/
 example : ¬ HarassmentQualifies
     { harassmentBaseFacts with
       mechanism := .repeatedDeliveryOrPlacement } := by
-  simp [HarassmentQualifies, HarassmentQualifiesUnder, harassmentBaseFacts]
+  simp [HarassmentQualifies, HarassmentQualifiesUnder,
+    HarassmentCommunicationEvidenceLinked,
+    HarassmentCommunicationEvidence.QualifiesFor,
+    IsDvaCommunication, IsDvaElectronicCommunication, harassmentBaseFacts]
 
 /-- Unauthorised access to the complainant's communication is its own limb. -/
 example : HarassmentQualifies
@@ -14719,12 +14739,16 @@ example : HarassmentQualifies
       communicationEventIdentity := some 4401 } := by
   simp [HarassmentQualifies, HarassmentQualifiesUnder,
     HarassmentCommunicationEvidenceLinked,
-    HarassmentCommunicationEvidence.QualifiesFor, harassmentBaseFacts]
+    HarassmentCommunicationEvidence.QualifiesFor, IsDvaCommunication,
+    IsDvaElectronicCommunication, harassmentBaseFacts]
 
 example : ¬ HarassmentQualifies
     { harassmentBaseFacts with
       mechanism := .unauthorisedCommunicationAccess } := by
-  simp [HarassmentQualifies, HarassmentQualifiesUnder, harassmentBaseFacts]
+  simp [HarassmentQualifies, HarassmentQualifiesUnder,
+    HarassmentCommunicationEvidenceLinked,
+    HarassmentCommunicationEvidence.QualifiesFor,
+    IsDvaCommunication, IsDvaElectronicCommunication, harassmentBaseFacts]
 
 /-- Unauthorised access to an electronic communication is the distinct
 electronic alternative under paragraph (d). -/
@@ -14741,7 +14765,8 @@ example : HarassmentQualifies
       communicationEventIdentity := some 4411 } := by
   simp [HarassmentQualifies, HarassmentQualifiesUnder,
     HarassmentCommunicationEvidenceLinked,
-    HarassmentCommunicationEvidence.QualifiesFor, harassmentBaseFacts]
+    HarassmentCommunicationEvidence.QualifiesFor, IsDvaCommunication,
+    IsDvaElectronicCommunication, harassmentBaseFacts]
 
 
 /-- Monitoring/tracking qualifies only when it occurs without consent. -/
@@ -14750,14 +14775,20 @@ example : HarassmentQualifies
       mechanism := .nonConsensualMonitoringOrTracking
       monitoringOrTrackingOfComplainantOccurred := True
       complainantConsentToMonitoringOrTracking := False } := by
-  simp [HarassmentQualifies, HarassmentQualifiesUnder, harassmentBaseFacts]
+  simp [HarassmentQualifies, HarassmentQualifiesUnder,
+    HarassmentCommunicationEvidenceLinked,
+    HarassmentCommunicationEvidence.QualifiesFor,
+    IsDvaCommunication, IsDvaElectronicCommunication, harassmentBaseFacts]
 
 example : ¬ HarassmentQualifies
     { harassmentBaseFacts with
       mechanism := .nonConsensualMonitoringOrTracking
       monitoringOrTrackingOfComplainantOccurred := True
       complainantConsentToMonitoringOrTracking := True } := by
-  simp [HarassmentQualifies, HarassmentQualifiesUnder, harassmentBaseFacts]
+  simp [HarassmentQualifies, HarassmentQualifiesUnder,
+    HarassmentCommunicationEvidenceLinked,
+    HarassmentCommunicationEvidence.QualifiesFor,
+    IsDvaCommunication, IsDvaElectronicCommunication, harassmentBaseFacts]
 
 /-- Entry into a qualifying joint-residence area or other property of the
 complainant requires absence of the complainant's permission. -/
@@ -14766,14 +14797,20 @@ example : HarassmentQualifies
       mechanism := .unauthorisedEntryIntoExclusiveArea
       entryIntoQualifyingJointResidenceAreaOrOtherPropertyOccurred := True
       entryWithoutComplainantPermission := True } := by
-  simp [HarassmentQualifies, HarassmentQualifiesUnder, harassmentBaseFacts]
+  simp [HarassmentQualifies, HarassmentQualifiesUnder,
+    HarassmentCommunicationEvidenceLinked,
+    HarassmentCommunicationEvidence.QualifiesFor,
+    IsDvaCommunication, IsDvaElectronicCommunication, harassmentBaseFacts]
 
 example : ¬ HarassmentQualifies
     { harassmentBaseFacts with
       mechanism := .unauthorisedEntryIntoExclusiveArea
       entryIntoQualifyingJointResidenceAreaOrOtherPropertyOccurred := True
       entryWithoutComplainantPermission := False } := by
-  simp [HarassmentQualifies, HarassmentQualifiesUnder, harassmentBaseFacts]
+  simp [HarassmentQualifies, HarassmentQualifiesUnder,
+    HarassmentCommunicationEvidenceLinked,
+    HarassmentCommunicationEvidence.QualifiesFor,
+    IsDvaCommunication, IsDvaElectronicCommunication, harassmentBaseFacts]
 
 /-- Unreasonable interference requires actual interference with property
 exclusively used by or possessed by the complainant. -/
@@ -14783,14 +14820,20 @@ example : HarassmentQualifies
       propertyInterferenceOccurred := True
       propertyIsExclusivelyUsedOrPossessedByComplainant := True
       propertyInterferenceIsUnreasonable := True } := by
-  simp [HarassmentQualifies, HarassmentQualifiesUnder, harassmentBaseFacts]
+  simp [HarassmentQualifies, HarassmentQualifiesUnder,
+    HarassmentCommunicationEvidenceLinked,
+    HarassmentCommunicationEvidence.QualifiesFor,
+    IsDvaCommunication, IsDvaElectronicCommunication, harassmentBaseFacts]
 
 example : ¬ HarassmentQualifies
     { harassmentBaseFacts with
       mechanism := .interferenceWithExclusiveProperty
       propertyInterferenceOccurred := True
       propertyInterferenceIsUnreasonable := True } := by
-  simp [HarassmentQualifies, HarassmentQualifiesUnder, harassmentBaseFacts]
+  simp [HarassmentQualifies, HarassmentQualifiesUnder,
+    HarassmentCommunicationEvidenceLinked,
+    HarassmentCommunicationEvidence.QualifiesFor,
+    IsDvaCommunication, IsDvaElectronicCommunication, harassmentBaseFacts]
 
 /-- Disclosure to the complainant qualifies only when the communication
 was disclosed/caused to be received and one of the three s 1(h) effects
@@ -14810,7 +14853,8 @@ example : HarassmentQualifies
       communicationEventIdentity := some 4402 } := by
   simp [HarassmentQualifies, HarassmentQualifiesUnder,
     HarassmentCommunicationEvidenceLinked,
-    HarassmentCommunicationEvidence.QualifiesFor, harassmentBaseFacts]
+    HarassmentCommunicationEvidence.QualifiesFor, IsDvaCommunication,
+    IsDvaElectronicCommunication, harassmentBaseFacts]
 
 /-- Private information alone is not one of the s 1(h) effects for a
 communication disclosed to the complainant. -/
@@ -14819,13 +14863,19 @@ example : ¬ HarassmentQualifies
       mechanism := .abusiveCommunicationToComplainant
       communicationDisclosedToOrCausedToBeReceivedByComplainant := True
       disclosureEffect := some .containsPrivateInformation } := by
-  simp [HarassmentQualifies, HarassmentQualifiesUnder, harassmentBaseFacts]
+  simp [HarassmentQualifies, HarassmentQualifiesUnder,
+    HarassmentCommunicationEvidenceLinked,
+    HarassmentCommunicationEvidence.QualifiesFor,
+    IsDvaCommunication, IsDvaElectronicCommunication, harassmentBaseFacts]
 
 example : ¬ HarassmentQualifies
     { harassmentBaseFacts with
       mechanism := .abusiveCommunicationToComplainant
       disclosureEffect := some .abusiveDegradingOffensiveOrHumiliating } := by
-  simp [HarassmentQualifies, HarassmentQualifiesUnder, harassmentBaseFacts]
+  simp [HarassmentQualifies, HarassmentQualifiesUnder,
+    HarassmentCommunicationEvidenceLinked,
+    HarassmentCommunicationEvidence.QualifiesFor,
+    IsDvaCommunication, IsDvaElectronicCommunication, harassmentBaseFacts]
 
 /-- Disclosure/making available to another person has its own four
 alternative effects, including information of a private nature. -/
@@ -14844,13 +14894,17 @@ example : HarassmentQualifies
       communicationEventIdentity := some 4403 } := by
   simp [HarassmentQualifies, HarassmentQualifiesUnder,
     HarassmentCommunicationEvidenceLinked,
-    HarassmentCommunicationEvidence.QualifiesFor, harassmentBaseFacts]
+    HarassmentCommunicationEvidence.QualifiesFor, IsDvaCommunication,
+    IsDvaElectronicCommunication, harassmentBaseFacts]
 
 example : ¬ HarassmentQualifies
     { harassmentBaseFacts with
       mechanism := .abusiveCommunicationMadeAvailableToAnother
       disclosureEffect := some .containsPrivateInformation } := by
-  simp [HarassmentQualifies, HarassmentQualifiesUnder, harassmentBaseFacts]
+  simp [HarassmentQualifies, HarassmentQualifiesUnder,
+    HarassmentCommunicationEvidenceLinked,
+    HarassmentCommunicationEvidence.QualifiesFor,
+    IsDvaCommunication, IsDvaElectronicCommunication, harassmentBaseFacts]
 
 /-- Electronic disclosure to the complainant is distinct from causing a
 non-electronic communication to be received. -/
@@ -14868,7 +14922,8 @@ example : HarassmentQualifies
       communicationEventIdentity := some 4404 } := by
   simp [HarassmentQualifies, HarassmentQualifiesUnder,
     HarassmentCommunicationEvidenceLinked,
-    HarassmentCommunicationEvidence.QualifiesFor, harassmentBaseFacts]
+    HarassmentCommunicationEvidence.QualifiesFor, IsDvaCommunication,
+    IsDvaElectronicCommunication, harassmentBaseFacts]
 
 /-- Paragraph (i)'s electronic-disclosure alternative is also typed
 separately from making a non-electronic communication available. -/
@@ -14886,7 +14941,8 @@ example : HarassmentQualifies
       communicationEventIdentity := some 4405 } := by
   simp [HarassmentQualifies, HarassmentQualifiesUnder,
     HarassmentCommunicationEvidenceLinked,
-    HarassmentCommunicationEvidence.QualifiesFor, harassmentBaseFacts]
+    HarassmentCommunicationEvidence.QualifiesFor, IsDvaCommunication,
+    IsDvaElectronicCommunication, harassmentBaseFacts]
 
 /-- A typed communication record cannot be cross-matched to a different
 event identity. -/
@@ -14905,7 +14961,8 @@ example : ¬ HarassmentQualifies
       communicationEventIdentity := some 9999 } := by
   simp [HarassmentQualifies, HarassmentQualifiesUnder,
     HarassmentCommunicationEvidenceLinked,
-    HarassmentCommunicationEvidence.QualifiesFor, harassmentBaseFacts]
+    HarassmentCommunicationEvidence.QualifiesFor, IsDvaCommunication,
+    IsDvaElectronicCommunication, harassmentBaseFacts]
 
 /-- A non-electronic item cannot satisfy the electronic-disclosure route. -/
 example : ¬ HarassmentQualifies
@@ -14923,7 +14980,8 @@ example : ¬ HarassmentQualifies
       communicationEventIdentity := some 4407 } := by
   simp [HarassmentQualifies, HarassmentQualifiesUnder,
     HarassmentCommunicationEvidenceLinked,
-    HarassmentCommunicationEvidence.QualifiesFor, harassmentBaseFacts]
+    HarassmentCommunicationEvidence.QualifiesFor, IsDvaCommunication,
+    IsDvaElectronicCommunication, harassmentBaseFacts]
 
 
 /-- Advocacy of hatred requires both the religious/spiritual nexus and
@@ -19094,7 +19152,10 @@ example : ¬ HarassmentQualifies
       propertyInterferenceOccurred := True
       propertyIsExclusivelyUsedOrPossessedByComplainant := True
       propertyInterferenceIsUnreasonable := True } := by
-  simp [HarassmentQualifies, HarassmentQualifiesUnder, harassmentBaseFacts]
+  simp [HarassmentQualifies, HarassmentQualifiesUnder,
+    HarassmentCommunicationEvidenceLinked,
+    HarassmentCommunicationEvidence.QualifiesFor,
+    IsDvaCommunication, IsDvaElectronicCommunication, harassmentBaseFacts]
 
 example : RelatedPersonAbuseQualifies
     { complainantIdentity := 10
