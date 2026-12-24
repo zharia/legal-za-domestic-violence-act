@@ -148,4 +148,9 @@ The “coercive behaviour” definition is one unnumbered parent with two senten
 
 ## B1 disposition — “communication” (24 December 2026)
 
-The “communication” term is assigned one unnumbered definition parent beneath s 1(1), with no enacted paragraph children. Its listed examples remain internal to the “includes” phrase; the exclusion of electronic communication is preserved. The parent is validated in `source/b1-primary-source-reconciliation-section-1-communication-2026-12-24.md`. The separate typed consumer gap in harassment paragraphs (c), (d), (h) and (i) is tracked as U-084.
+The “communication” term is assigned one unnumbered definition parent beneath s 1(1), with no enacted paragraph children. Its listed examples remain internal to the “includes” phrase; the exclusion of electronic communication is preserved. The parent is validated against Act 14/2021 s 2, printed p. 6, in `source/b1-primary-source-reconciliation-section-1-communication-2026-12-24.md`. U-084's typed consumer gap in harassment paragraphs (c), (d), (h) and (i) is resolved by the typed, identity-joined evidence model; exact-head CI [51647544684](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51647544684) passed.
+
+
+## B1 disposition — “complainant” (24 December 2026)
+
+The “complainant” definition is one unnumbered parent beneath s 1(1), with no enacted paragraph children. The child-in-care phrase remains part of the same parent. The original Act 116/1998 wording (GG 19537, printed p. 2) is retained without substantive amendment marking in Act 14/2021 s 2 (GG 45824, printed p. 6). B1 parent validation is recorded in `source/b1-primary-source-reconciliation-section-1-complainant-2026-12-24.md`; U-085 separately tracks the model boundary concerning prequalification of the principal domestic relationship.
