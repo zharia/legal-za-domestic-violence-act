@@ -130,3 +130,8 @@ The exact wording and paragraph structure collated above are now assigned canoni
 ## B1 source hierarchy disposition — 24 December 2026
 
 The “care giver” wording collated above is assigned canonical hierarchy in `source/b1-primary-source-reconciliation-section-1-care-giver-2026-12-24.md`: one unnumbered definition parent under s 1(1), with no enacted paragraph children. Its semantic conditions are a strict over-18 threshold, a protected-person referent (child, person with a disability or older person), and either daily-needs responsibility or substantial contact. These are semantic components, not fabricated B1 source units. The term is a defined-person/status rule, not an independent duty or remedy. The existing A5 functionary-consumer link remains separately recorded in `source/section-1-care-giver-functionary-consumer-link.md`.
+
+
+## B1 source hierarchy disposition — 24 December 2026
+
+The “child” wording collated above is assigned canonical hierarchy in `source/b1-primary-source-reconciliation-section-1-child-2026-12-24.md`: one unnumbered definition parent beneath the s 1(1) contextual qualifier, with no enacted paragraph children. The strict under-18 condition is a semantic property of the parent, not a fabricated B1 child unit. The definition's use in ss 4(1)(a), 4(4) and child-related s 7 safeguards remains distinct from the definition's own legal effect. Existing `IsChild` and consumer links are documented; no Lean code or tests changed.
