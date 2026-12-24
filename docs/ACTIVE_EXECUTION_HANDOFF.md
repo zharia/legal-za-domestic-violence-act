@@ -1007,3 +1007,7 @@ Next parallel targets: (1) reconcile the s 5(1) received-evidence record contrac
 ## U-082 parallel increment — section 4(7)(a) inventory uniqueness (24 December 2026)
 
 The section 4 repository-capture evidence now constructs one combined sequence of document identities for the application, supporting affidavits and prescribed information, and requires that sequence to be duplicate-free. A regression rejects reuse of the application document identity as a separately enumerated affidavit. Counts and per-item actor/section/capture checks remain in force. This is a model integrity guard only; it does not certify source inventory completeness, actual repository operation, or s 6A commencement/directives. New code is pending exact-head full CI.
+
+### Intermediate CI result — section 6 lifecycle correction
+
+Exact-head workflow [51671994135](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51671994135) passed all stages, including executable model inventory, for the section 6 direction/adduction correction at code head 48eae680d2473ba42a9faa2234bc2b46b71a8def. The later section 4(7)(a) duplicate-document-identity refinement is a subsequent code increment and remains under its own exact-head workflow; do not extend this result to that later head.
