@@ -1852,3 +1852,15 @@ Every `wholeActRules` entry now has a candidate Lean declaration/proof mapping. 
 | s 1(1) “court”; s 11(2)(b) | DVA s 1(1) definition and s 11(2)(b), Act 14/2021 s 17 | `Section11CourtRestrictionDefinitionLink` requires the discretionary additional-publication direction to be made by a Magistrates' Court satisfying `IsDvaCourt`, and only in the interests of justice. | Positive; missing interests-of-justice rejection; non-Magistrates' Court rejection; no-direction boundary. Exact-head CI [51421322164](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51421322164). | s 11(2)(b) consumer linked; broader court-term consumer audit remains open. |
 
 | s 1(1) “court”; s 13(1)(c) | DVA s 1(1) definition and s 13(1)(c) | `Section13AlternativeServiceJudicialLink` requires an alternative-service order to rest on a supported court finding and a decision-maker satisfying `IsDvaCourt`. | Positive; wrong decision-maker, unsupported evidence and non-Magistrates' Court rejection; no-order boundary. Exact-head CI [51422529786](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51422529786). | Bounded s 13(1)(c) consumer complete; other court uses remain open. |
+
+
+## DVA section 10 — B1 source hierarchy reconciliation (24 December 2026)
+
+| Source unit | Primary source / version | Lean correspondence | Status |
+|---|---|---|---|
+| s 10(1)(a) | Act 14/2021 s 16, GG 45824 p. 52; effective 14 Apr 2023 | `Section10ApplicationFacts`, `Section10ApplicationOrderIdentityLink` | B1 hierarchy reconciled; B2 partial |
+| s 10(1)(b) | Act 14/2021 s 16, GG 45824 p. 52; effective 14 Apr 2023 | `Section10OppositionFacts`, `Section10VersionedOppositionFacts` | B1 hierarchy reconciled; B2 partial |
+| s 10(2)(a)–(c) | Act 14/2021 s 16, GG 45824 p. 52; effective 14 Apr 2023 | `Section10VersionedMeritsFacts`, `Section10VersionedOrderPermitted`, `Section10ApplicationMeritsLink` | Three cumulative limbs mapped; B2 partial |
+| s 10(3) | Original Act 116/1998, GG 19537 p. 16; retained by Act 14/2021 s 16 | `Section10OutcomeAdministration`, `Section10OutcomeNoticeRecipientLink` | Retained-source hierarchy reconciled; B2 partial |
+
+The B1 ledger records the eight labelled source units and their parent-child structure. The comparison-text line numbers in the stable B1 IDs are navigation locators only; the Gazette folios above are the primary-source locators. Full source/version disposition: `source/b1-primary-source-reconciliation-section-10-2026-12-24.md`. This mapping does not certify complete semantic coverage or independent legal review.
