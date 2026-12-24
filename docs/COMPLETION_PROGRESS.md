@@ -5904,3 +5904,12 @@ The accepted combined head includes:
 - s 9 seizure/custody/return court-definition link.
 
 **Acceptance boundary:** exact-head CI verifies these bounded Lean increments, not the truth of external facts, legal interpretations, incorporated enactment versions, commencement uncertainties, all statutory provisions or the complete DVA formalisation. A5, A1/B1/B2, A3 and independent South African legal review remain open.
+
+
+## 25 December 2026 — A5 section 1 “court” definition consumed by section 10(1)(a)
+
+**Scope:** DVA s 1(1) “court”; s 10(1)(a), Act 14 of 2021 s 16.
+
+**Work completed:** Added `Section10CourtDefinitionLink` and `Section10CourtDefinitionLinkedCompliant`, composing with the existing final-order/application identity link. The court on the final s 6 order and the written-notice recipient must match the qualification record satisfying `IsDvaCourt). Applicant, other-party recipient and final-order requirements remain unchanged. Regressions cover positive qualification, non-Magistrates' Court and qualification identity mismatch.
+
+**Source:** `source/section-1-court-definition-section-10-application-link-2026-12-25.md`. **Code head:** `d60f8d202eb93dc7b07eb5c04fd47b5ce7ceb818`. Exact-head CI [51684261580](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51684261580) queued.
