@@ -28,3 +28,10 @@ Regression coverage projects the inclusive threshold, rejects reporter-identity 
 ## Boundaries
 
 These links formalise identity and statutory qualification conditions. They do not establish the truth of a report, actual age documentation, functionary appointment, the course-of-duties test, the epistemic threshold, report timing, or recipient receipt. Section 2A/2B source reconciliation and independent legal review remain open; the wider Act remains incompletely formalised.
+
+
+## Whole-Act consumer reconciliation and CI correction
+
+The first run [51675816001](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51675816001) passed whitespace, proof-hole, Lake resolution and the full Lean build, but failed executable inventory because `WholeAct.lean` still used the older shape of the section 2A functionary link (`report` / `qualification`). The new canonical Reporting link uses `facts`, `reporterIdentity` and `reporterQualification`.
+
+Reconciled the whole-Act section 2A consumers to the canonical reporting-module structure in commit `272e3a629ec7d96fae31029032149c3d313d5aa1`. The correction preserves the existing occupational-route-specific medical practitioner, social worker, educator and caregiver checks. Corrected exact-head CI is [run 51676005079](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51676005079), currently queued; acceptance remains withheld.
