@@ -37,7 +37,7 @@ The employee-specific negative fixture is in DomesticViolence/Offences.lean alon
 
 The preceding exact-head baseline 2c089476abfb868cd177e0cfe78b7ce732e0bde2 passed workflow [51673705126](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51673705126), including whitespace validation, proof-hole scan, Lake workspace resolution, full Lean build and executable model inventory.
 
-The present code increment is newer than that accepted baseline. Latest code head: c0b70b9c3bf4ec370339ee71091ae2eccd91e25b. Exact-head workflow [51674380051](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51674380051) has passed whitespace validation, proof-hole scan, Lake workspace resolution and the full Lean build. The executable model inventory is still running. Acceptance remains withheld until that final stage and the workflow complete successfully.
+The present code increment is newer than that accepted baseline. Latest code head: c0b70b9c3bf4ec370339ee71091ae2eccd91e25b. Exact-head workflow [51674380051](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51674380051) completed successfully for code head c0b70b9c3bf4ec370339ee71091ae2eccd91e25b. Whitespace validation, proof-hole scan, Lake workspace resolution, full Lean build and executable model inventory all passed. This tranche is accepted at that exact code head.
 
 ## Remaining boundaries
 
