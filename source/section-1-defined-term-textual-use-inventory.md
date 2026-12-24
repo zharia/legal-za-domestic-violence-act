@@ -353,3 +353,8 @@ The three mandatory final-order routes in s 6(1), (1A) and (4) now consume the s
 ## Court — section 9 seizure, custody and return decisions — 25 December 2026
 
 `Section9CourtDefinitionLink` now binds the proceeding court, decision court and qualification record to one `IsDvaCourt) identity. It is consumed by s 9(1) seizure when the court orders SAPS seizure on a statutory ground; by the other-weapon custody route where a court determines the retention period; and by s 9 return when the court orders return. Firearm and other-weapon custody routes remain distinct. Positive and negative court-qualification and no-seizure boundary regressions are recorded in `source/section-1-court-definition-section-9-seizure-return-link-2026-12-25.md`. Exact-head CI pending.
+
+
+## Court — section 10(1)(a) variation/set-aside application — 25 December 2026
+
+`Section10CourtDefinitionLink` composes with the existing final-order/application identity link. It requires the court named on the final s 6 order and receiving written notice to match the qualification record satisfying `IsDvaCourt`. Existing applicant, final-order, other-party and court-notice recipient checks remain. Positive, non-Magistrates' Court and wrong-qualification-identity regressions are in `source/section-1-court-definition-section-10-application-link-2026-12-25.md`. Exact-head CI pending.
