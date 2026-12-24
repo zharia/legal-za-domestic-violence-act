@@ -691,7 +691,8 @@ example :
 example (e : DomesticRelationshipEvidence)
     (h : DomesticRelationshipEstablished e)
     (hr : e.route = .closeRelationshipAndSharedResidence) :
-    e.courtConsidersCloseRelationship ∧ e.sharedOrFormerlySharedResidence :=
+    (∃ assessment, e.closeRelationshipAssessment = some assessment ∧
+      assessment.Valid) ∧ e.sharedOrFormerlySharedResidence :=
   close_relationship_route_requires_court_assessment_and_shared_residence e h hr
 
 
@@ -1412,19 +1413,19 @@ example : DomesticRelationshipEstablished {
     parentOrHadParentalResponsibility := False
     familyRelatedByConsanguinityAffinityOrAdoption := False
     engagementDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
-          closeRelationshipAssessment := some {
-            evidence := {
-              trustEvidence := True
-              dependenceOrCommitmentEvidence := False
-              durationEvidence := False
-              contactFrequencyEvidence := False
-              intimacyEvidence := False }
-            trustCriterionConsidered := True
-            dependenceAndCommitmentCriterionConsidered := False
-            durationCriterionConsidered := False
-            contactFrequencyCriterionConsidered := False
-            intimacyCriterionConsidered := False
-            courtDeterminesRelationshipClose := True }
+    closeRelationshipAssessment := some {
+      evidence := {
+        trustEvidence := True
+        dependenceOrCommitmentEvidence := False
+        durationEvidence := False
+        contactFrequencyEvidence := False
+        intimacyEvidence := False }
+      trustCriterionConsidered := True
+      dependenceAndCommitmentCriterionConsidered := False
+      durationCriterionConsidered := False
+      contactFrequencyCriterionConsidered := False
+      intimacyCriterionConsidered := False
+      courtDeterminesRelationshipClose := True }
     sharedOrFormerlySharedResidence := True } := by
   simp [DomesticRelationshipEstablished]
 
@@ -1453,19 +1454,19 @@ example : ¬ DomesticRelationshipEstablished {
     parentOrHadParentalResponsibility := False
     familyRelatedByConsanguinityAffinityOrAdoption := False
     engagementDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
-          closeRelationshipAssessment := some {
-            evidence := {
-              trustEvidence := True
-              dependenceOrCommitmentEvidence := False
-              durationEvidence := False
-              contactFrequencyEvidence := False
-              intimacyEvidence := False }
-            trustCriterionConsidered := True
-            dependenceAndCommitmentCriterionConsidered := False
-            durationCriterionConsidered := False
-            contactFrequencyCriterionConsidered := False
-            intimacyCriterionConsidered := False
-            courtDeterminesRelationshipClose := True }
+    closeRelationshipAssessment := some {
+      evidence := {
+        trustEvidence := True
+        dependenceOrCommitmentEvidence := False
+        durationEvidence := False
+        contactFrequencyEvidence := False
+        intimacyEvidence := False }
+      trustCriterionConsidered := True
+      dependenceAndCommitmentCriterionConsidered := False
+      durationCriterionConsidered := False
+      contactFrequencyCriterionConsidered := False
+      intimacyCriterionConsidered := False
+      courtDeterminesRelationshipClose := True }
     sharedOrFormerlySharedResidence := False } := by
   simp [DomesticRelationshipEstablished]
 
@@ -2787,19 +2788,19 @@ example :
           parentOrHadParentalResponsibility := False
           familyRelatedByConsanguinityAffinityOrAdoption := False
           engagementDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
-          closeRelationshipAssessment := some {
-            evidence := {
-              trustEvidence := True
-              dependenceOrCommitmentEvidence := False
-              durationEvidence := False
-              contactFrequencyEvidence := False
-              intimacyEvidence := False }
-            trustCriterionConsidered := True
-            dependenceAndCommitmentCriterionConsidered := False
-            durationCriterionConsidered := False
-            contactFrequencyCriterionConsidered := False
-            intimacyCriterionConsidered := False
-            courtDeterminesRelationshipClose := True }
+    closeRelationshipAssessment := some {
+      evidence := {
+        trustEvidence := True
+        dependenceOrCommitmentEvidence := False
+        durationEvidence := False
+        contactFrequencyEvidence := False
+        intimacyEvidence := False }
+      trustCriterionConsidered := True
+      dependenceAndCommitmentCriterionConsidered := False
+      durationCriterionConsidered := False
+      contactFrequencyCriterionConsidered := False
+      intimacyCriterionConsidered := False
+      courtDeterminesRelationshipClose := True }
           sharedOrFormerlySharedResidence := True }
         residenceEvidence := some {
           id := 71, kind := .caravan, usedAsNaturalPersonResidence := True }
@@ -2821,19 +2822,19 @@ example :
           parentOrHadParentalResponsibility := False
           familyRelatedByConsanguinityAffinityOrAdoption := False
           engagementDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
-          closeRelationshipAssessment := some {
-            evidence := {
-              trustEvidence := True
-              dependenceOrCommitmentEvidence := False
-              durationEvidence := False
-              contactFrequencyEvidence := False
-              intimacyEvidence := False }
-            trustCriterionConsidered := True
-            dependenceAndCommitmentCriterionConsidered := False
-            durationCriterionConsidered := False
-            contactFrequencyCriterionConsidered := False
-            intimacyCriterionConsidered := False
-            courtDeterminesRelationshipClose := True }
+    closeRelationshipAssessment := some {
+      evidence := {
+        trustEvidence := True
+        dependenceOrCommitmentEvidence := False
+        durationEvidence := False
+        contactFrequencyEvidence := False
+        intimacyEvidence := False }
+      trustCriterionConsidered := True
+      dependenceAndCommitmentCriterionConsidered := False
+      durationCriterionConsidered := False
+      contactFrequencyCriterionConsidered := False
+      intimacyCriterionConsidered := False
+      courtDeterminesRelationshipClose := True }
           sharedOrFormerlySharedResidence := True }
         residenceEvidence := none
         relationEvidence := none } := by
@@ -9447,12 +9448,14 @@ example (administration : Section6FinalOrderAdministration)
       DvaCaptureEventEvidenceCompliant e.finalOrder ∧
       administration.finalOrderCaptured =
         e.finalOrder.captureDutySatisfied := by
-  exact (h hIssued).1
+  rcases h hIssued with
+    ⟨hSection, hActor, hOccurred, hCompliant, hCaptured, _⟩
+  exact ⟨hSection, hActor, hOccurred, hCompliant, hCaptured⟩
 
 
 
-/-- A bare positive close-relationship flag cannot substitute for the
-typed judicial assessment, even where shared-residence evidence is present. -/
+/-- A missing typed close-relationship assessment prevents qualification
+even where shared-residence evidence is otherwise present. -/
 example :
     ¬ DomesticRelationshipResidenceDefinitionLinked
       { evidence := {
@@ -9473,7 +9476,9 @@ example :
           shared := False, sharedOrFormerlyShared := True,
           complainantUsesResidence := True, complainantExclusivePart := False } } := by
   simp [DomesticRelationshipResidenceDefinitionLinked,
-    DomesticRelationshipEstablished, IsDvaResidence]
+    DomesticRelationshipEstablished, IsDvaResidence,
+    CloseRelationshipJudicialAssessment.Valid,
+    CloseRelationshipJudicialAssessment.CriteriaConsidered]
 
 
 
