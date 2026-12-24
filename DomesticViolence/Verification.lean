@@ -11051,7 +11051,7 @@ example : Regulation10Compliant regulation10SuccessfulService := by
   simp [Regulation10Compliant, Regulation10OperationalCompliant,
     Regulation10ReportCompliant, Regulation10Form10OrderCompliant,
     Regulation10IdentityLinked, regulation10ValidForm10Order,
-    regulation10UnservedForm10Order, regulation10SuccessfulService, regulation10ValidForm10Order, regulation10UnservedForm10Order]
+    regulation10UnservedForm10Order, regulation10SuccessfulService, regulation10ValidForm10Order, regulation10UnservedForm10Order, RegulationDateOnOrAfter, RegulationDateBefore]
 
 /-- Regulation 10(5)(b)(iii): initial inability to serve triggers the
 whereabouts contact even when the member subsequently succeeds in serving
@@ -11237,7 +11237,7 @@ this is not the Regulation 10(5)(b)(i) deadline for service of the notice. -/
 example (o : Regulation10Form10Order)
     (h : Regulation10Form10OrderCompliant o) :
     o.memberServesOrderWithin24HoursOfAssignment :=
-  h.2.2.2.2.2.2.2.2.1
+  h.2.2.2.2.2.2.2.2.2.1
 
 /-- Form 10's stated expiry date cannot precede the date on which the order
 is served. -/
@@ -18017,7 +18017,7 @@ example : Regulation9To10RepositoryJoinCompliant
   simp [Regulation9To10RepositoryJoinCompliant, Regulation9Compliant,
     Regulation10Compliant, Regulation10OperationalCompliant,
     Regulation10ReportCompliant, Regulation10Form10OrderCompliant, Regulation10IdentityLinked,
-    regulation9To10ValidRepositoryJoin, regulation10SuccessfulService, regulation10ValidForm10Order, regulation10UnservedForm10Order]
+    regulation9To10ValidRepositoryJoin, regulation10SuccessfulService, regulation10ValidForm10Order, regulation10UnservedForm10Order, RegulationDateOnOrAfter, RegulationDateBefore]
 
 def regulation9To10WrongNoticeCase : Regulation9To10RepositoryJoin :=
   { regulation9To10ValidRepositoryJoin with
@@ -18032,7 +18032,7 @@ example : ¬ Regulation9To10RepositoryJoinCompliant
     Regulation10Compliant, Regulation10OperationalCompliant,
     Regulation10ReportCompliant, Regulation10Form10OrderCompliant, Regulation10IdentityLinked,
     regulation9To10WrongNoticeCase, regulation9To10ValidRepositoryJoin,
-    regulation10SuccessfulService, regulation10ValidForm10Order, regulation10UnservedForm10Order]
+    regulation10SuccessfulService, regulation10ValidForm10Order, regulation10UnservedForm10Order, RegulationDateOnOrAfter, RegulationDateBefore]
 
 def regulation9To10WrongApplicationCase : Regulation9To10RepositoryJoin :=
   { regulation9To10ValidRepositoryJoin with
@@ -18047,7 +18047,7 @@ example : ¬ Regulation9To10RepositoryJoinCompliant
     Regulation10Compliant, Regulation10OperationalCompliant,
     Regulation10ReportCompliant, Regulation10Form10OrderCompliant, Regulation10IdentityLinked,
     regulation9To10WrongApplicationCase, regulation9To10ValidRepositoryJoin,
-    regulation10SuccessfulService, regulation10ValidForm10Order, regulation10UnservedForm10Order]
+    regulation10SuccessfulService, regulation10ValidForm10Order, regulation10UnservedForm10Order, RegulationDateOnOrAfter, RegulationDateBefore]
 
 example (j : Regulation9To10RepositoryJoin)
     (h : Regulation9To10RepositoryJoinCompliant j) :
@@ -18072,7 +18072,7 @@ example : ¬ Regulation9To10RepositoryJoinCompliant
     regulation9To10EmptyCaseReference := by
   simp [Regulation9To10RepositoryJoinCompliant, Regulation9Compliant,
     regulation9To10EmptyCaseReference, regulation9To10ValidRepositoryJoin,
-    regulation10SuccessfulService, regulation10ValidForm10Order, regulation10UnservedForm10Order]
+    regulation10SuccessfulService, regulation10ValidForm10Order, regulation10UnservedForm10Order, RegulationDateOnOrAfter, RegulationDateBefore]
 
 /-- The repository case reference must also match the notice workflow itself,
 not merely agree between the application and notice capture records. -/
@@ -18090,6 +18090,6 @@ example : ¬ Regulation9To10RepositoryJoinCompliant
     regulation9To10WrongWorkflowCase := by
   simp [Regulation9To10RepositoryJoinCompliant, Regulation9Compliant,
     regulation9To10WrongWorkflowCase, regulation9To10ValidRepositoryJoin,
-    regulation10SuccessfulService, regulation10ValidForm10Order, regulation10UnservedForm10Order]
+    regulation10SuccessfulService, regulation10ValidForm10Order, regulation10UnservedForm10Order, RegulationDateOnOrAfter, RegulationDateBefore]
 
 end DomesticViolenceAct
