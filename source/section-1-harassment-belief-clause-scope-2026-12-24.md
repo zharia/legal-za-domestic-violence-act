@@ -64,3 +64,8 @@ Exact-head CI for the verification commit must pass before this increment is mar
 ## 5. Required disposition
 
 Obtain independent South African legal interpretation of whether the final “which inspires” clause in s 1(1)(a) qualifies both subparagraphs or only subparagraph (ii). Until then, preserve both interpretations and keep the current common-scope default explicit. Do not alter the enacted transcription.
+
+
+## Verification correction log
+
+The first exact-head run, [51615656314](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51615656314), failed in `DomesticViolence.Verification`: existing examples unfolded the public alias but not the new parameterised predicate. The model compiled; the regression proofs did not reduce through the new definition. The repair explicitly unfolds `HarassmentQualifiesUnder` at 28 existing proof sites. Repair commit: `255c40e0809781a41fe6b27958f6c0f04e711e27`. Exact-head CI [51615886231](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51615886231) is running; verification remains pending until its final result is known.
