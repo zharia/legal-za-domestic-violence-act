@@ -2178,3 +2178,13 @@ The section 2A verification fixtures and occupational route tests were reconcile
 
 
 **Verification correction — 25 December 2026:** exact-head run 51676394246 failed after the full Lean build: four section 4 representative verification tests were incorrectly changed to use the s 2A reporterQualification field. The section 4-specific qualification field was restored in code head 114504e8da4090e66c227ce48c0dd235c0a9bc3c2. Corrected exact-head workflow [51676576954](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51676576954) is running.
+
+
+## Section 2A further-services and section 2B recipient-stage continuity — 25 December 2026
+
+| Provision | Formalisation | Regression / boundary |
+|---|---|---|
+| s 2A(2)(c) | `Section2AFurtherServicesReportLink` binds further-services/referral facts to the originating report and functionary identities, while retaining the compliant report and risk-assessment evaluation prerequisites. | Positive identity continuity and wrong-report rejection. The power to provide services remains discretionary and is not added to mandatory s 2A(2)(a)–(b) compliance. |
+| s 2B(1)–(2) | End-to-end `Section2BRecipientDefinitionLink` regression with independently qualified initial social-worker and later SAPS-member recipients. | Demonstrates distinct valid identities and rejects a mismatched initial recipient; no same-person identity condition is invented between stages. |
+
+Source note: `source/section-2a-2b-recipient-and-further-services-2026-12-25.md`. Code head `eb637f98db3bf00e6b8baeefcf1f1f68947945d1`; exact-head CI pending.
