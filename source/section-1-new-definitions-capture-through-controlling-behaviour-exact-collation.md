@@ -144,3 +144,8 @@ The parent/child hierarchy for the close-relationship definition is validated in
 ## B1/B2 disposition — coercive and controlling behaviour (24 December 2026)
 
 The “coercive behaviour” definition is one unnumbered parent with two sentence-level alternatives joined by “or”; the corresponding lawful-right condition is bound to its own direction of compulsion. The “controlling behaviour” definition is one parent with four enacted paragraph children (a)–(d). Its parent effect condition is dependence **or** subservience, and the word “includes” makes the four examples non-exhaustive. The Lean model and positive/negative regressions are documented in `source/b1-primary-source-reconciliation-section-1-coercive-and-controlling-behaviour-2026-12-24.md`. The earlier exact-text match remains unchanged; no transcription correction was needed.
+
+
+## B1 disposition — “communication” (24 December 2026)
+
+The “communication” term is assigned one unnumbered definition parent beneath s 1(1), with no enacted paragraph children. Its listed examples remain internal to the “includes” phrase; the exclusion of electronic communication is preserved. The parent is validated in `source/b1-primary-source-reconciliation-section-1-communication-2026-12-24.md`. The separate typed consumer gap in harassment paragraphs (c), (d), (h) and (i) is tracked as U-084.
