@@ -4533,6 +4533,19 @@ example : ¬ Section17Section7OrderBreachLinkedOffenceCommitted
   simp [Section17Section7OrderBreachLinkedOffenceCommitted,
     Section17Subsection1OffenceCommitted, section17Section7OrderBreachFacts]
 
+/-- The s 17(1)(a) linkage does not turn a prohibited s 7 shared-
+residence term into a valid order term when its statutory best-interests
+condition is absent. -/
+example : ¬ Section17Section7OrderBreachLinkedOffenceCommitted
+    { section17Section7OrderBreachFacts with
+      orderFacts := {
+        section17Section7OrderBreachFacts.orderFacts with
+        prohibition := .enteringSharedResidence
+        bestInterestsOfComplainant := False } } := by
+  simp [Section17Section7OrderBreachLinkedOffenceCommitted,
+    Section17Subsection1OffenceCommitted, Section7ProhibitionPermitted,
+    section17Section7OrderBreachFacts]
+
 example : ¬ Section17Section7OrderBreachLinkedOffenceCommitted
     { section17Section7OrderBreachFacts with
       facts := {
