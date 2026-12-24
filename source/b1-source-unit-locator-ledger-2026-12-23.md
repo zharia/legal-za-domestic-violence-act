@@ -15,13 +15,13 @@ Rows in the original extraction began as **Unassessed**. Bounded primary-source 
 
 - Whole-provision heading rows: 35.
 - Parenthesised locator candidates in the first extraction: 589.
-- Additional manually identified unnumbered source units: 38 (20 previously registered units plus 17 long-title/Preamble/enacting-formula units and the separate Arrangement index unit).
-- Total current ledger rows: 662 (the original 624-row extraction plus 38 manually registered source units).
+- Additional manually registered source units: 39 (38 previously registered front-matter/unnumbered units plus one s 1 definition parent).
+- Total current ledger rows: 663 (the original 624-row extraction plus 39 manually registered source units).
 
 | Act component | Rows (component heading + labelled and manually added unnumbered units) |
 |---|---:|
 | Preamble and front matter | 18 |
-| 1. Definitions | 128 |
+| 1. Definitions | 129 |
 | 2. Duty to assist and inform complainant of rights | 4 |
 | 2A. Obligations of functionaries relating to domestic violence | 15 |
 | 2B. Obligation to report domestic violence and to provide information | 10 |
@@ -80,9 +80,10 @@ Rows in the original extraction began as **Unassessed**. Bounded primary-source 
 | `DVA:enacting-formula:L56` | enacting formula | 56 | BE IT THEREFORE ENACTED by the Parliament of the Republic of South Africa, as follows:— | **Validated: formal enactment formula; no substantive predicate** | — | Act 116/1998, GG 19537, printed folio 2; existing page-image checked retained-text collation. |
 | `DVA:arrangement-of-sections:L59` | Arrangement of Sections | 58–97 | Informational list of section numbers and titles. | **Validated: informational/navigation index; not an operative rule** | — | Inserted by Act 14/2021 s 1, GG 45824, printed folios 2 and 4; 34 entries; effective 14 Apr 2023 under Proclamation R.117/2023, GG 48419, printed folio 3. |
 | `DVA:1-definitions:whole` | whole provision | 100 | ## 1. Definitions | **Unassessed** | — | — |
-| `DVA:1-definitions:L102:(1)` | (1) | 102 | In this Act, unless the context indicates otherwise—  | **Unassessed** | — | — |
-| `DVA:1-definitions:L106:(a)` | (a) | 106 | manner; and  | **Unassessed** | — | — |
-| `DVA:1-definitions:L108:(b)` | (b) | 108 | format,  | **Unassessed** | — | — |
+| `DVA:s1-def:L103:capture` | definition “capture” | 103 | “capture” means to store documents in the— | **Validated: s 1(1) definition parent with two conjunctive children (a)/(b)** | `CaptureQualification; IsDvaCapture` | Act 14/2021 s 2, GG 45824, printed p. 4; effective 14 Apr 2023 under Proclamation R.117/2023. Exact text matches; the concluding repository/directive phrase qualifies both manner and format. s 6A remains excepted from commencement. See `b1-primary-source-reconciliation-section-1-capture-2026-12-24.md`. |
+| `DVA:1-definitions:L102:(1)` | (1) | 102 | In this Act, unless the context indicates otherwise— | **Validated: s 1(1) contextual definition-scope qualifier** | — | Snapshot locator maps to canonical current-source unit `DVA:s-1:L101:1`; the snapshot line is retained unchanged. Act 14/2021 s 2, GG 45824, printed p. 4; see `b1-primary-source-reconciliation-section-1-capture-2026-12-24.md`. |
+| `DVA:1-definitions:L106:(a)` | (a) | 106 | manner; and | **Validated: first conjunctive capture-definition component** | `CaptureQualification; IsDvaCapture` | Snapshot locator maps to canonical `DVA:s-1:L105:a`; “manner” is cumulative with (b) “format”. See `b1-primary-source-reconciliation-section-1-capture-2026-12-24.md`. |
+| `DVA:1-definitions:L108:(b)` | (b) | 108 | format, | **Validated: second conjunctive capture-definition component** | `CaptureQualification; IsDvaCapture` | Snapshot locator maps to canonical `DVA:s-1:L107:b`; “format” is cumulative with (a) “manner”. See `b1-primary-source-reconciliation-section-1-capture-2026-12-24.md`. |
 | `DVA:1-definitions:L124:(a)` | (a) | 124 | The degree of trust between the persons;  | **Unassessed** | — | — |
 | `DVA:1-definitions:L126:(b)` | (b) | 126 | the level of each person’s dependence on, and commitment to, the other person;  | **Unassessed** | — | — |
 | `DVA:1-definitions:L128:(c)` | (c) | 128 | length of time the relationship has existed;  | **Unassessed** | — | — |
@@ -802,3 +803,8 @@ Sections 21 and 22 are original Act text; no amendment was identified in the bou
 ## Front-matter source reconciliation — 24 December 2026
 
 The long title, 15 Preamble propositions and enacting formula are primary-source anchored to Act 116/1998, GG 19537, printed folio 2. The existing page-image checked collation is reused. The Arrangement is separately anchored to Act 14/2021 s 1, GG 45824, printed folios 2 and 4, effective 14 April 2023 under Proclamation R.117/2023. It has 34 entries; the Preamble is not part of the Arrangement and is counted separately in the 35-component inventory. See `b1-primary-source-reconciliation-preamble-and-arrangement-2026-12-24.md`.
+
+
+## Section 1 “capture” definition B1 reconciliation — 24 December 2026
+
+The current canonical hierarchy is `DVA:s-1:L101:1` → `DVA:s1-def:L103:capture` → `DVA:s-1:L105:a` and `DVA:s-1:L107:b`. The two child limbs are conjunctive (“manner; and format,”), and the concluding integrated-repository/directive phrase applies to both. Legacy snapshot rows `DVA:1-definitions:L102:(1)`, `L106:(a)` and `L108:(b)` remain stable and are mapped to the canonical units in the source note. The new definition-parent row brings the ledger to 663 rows. The definition is not itself an operative capture duty; its s 4, 4A, 5 and 6 consumers remain unlinked to `IsDvaCapture` under U-082.
