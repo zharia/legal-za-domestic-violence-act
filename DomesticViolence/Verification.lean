@@ -11819,6 +11819,234 @@ example : Regulation37CommencementDate = "2023-04-14" := rfl
 
 
 
+
+/-! ## Regulation 11 to Regulation 32 integrated service regressions -/
+
+/-- A complete in-person Regulation 11 service event, with the intended
+respondent preserved across the order, application, affidavit and return. -/
+def regulation11To32ValidInPersonJoin : Regulation11To32ServiceJoin :=
+  { interimOrderService := {
+      orderCorrespondsSubstantiallyWithForm12 := True
+      serviceMode := .inPerson
+      certifiedOrderApplicationAndSupportingAffidavitServed := True
+      serviceAsSoonAsPossible := True
+      servedWithin24HoursIfInPerson := True
+      serviceCompliesWithRegulation32 := True
+      complainantNotifiedImmediatelyOfIssue := True
+      complainantNoticeChannel := .telephonic
+    }
+    authority := {
+      serviceMode := .inPerson
+      specialHandServiceDocument := True
+      actor := .sheriff
+      otherwiseSpecifiedByActOrRegulations := False
+      clerkServesByCertifiedCopyOrElectronicService := False
+      certifiedCopyHandedToPersonServed := True
+      documentForwardedRatherThanServed := False
+      forwardedElectronicallyOrCertifiedCopyByHand := False
+      resistanceEncounteredOrReasonablyAnticipated := False
+      serverIsNotSapsMember := True
+      policeAssistanceRequested := False
+      partyRequiringServiceBearsServiceCosts := True
+    }
+    serviceReturn := {
+      serviceOccurred := True
+      returnOfServiceFiledByHandOrElectronically := True
+      serviceDateAndTimeRecorded := True
+      emailPhysicalAddressOrSocialMediaDestinationRecorded := True
+      serviceWasByHand := True
+      fullNamesAndAgeOfPersonServedRecorded := True
+      personServedWasNotIntendedRecipient := False
+      relationshipToIntendedRecipientRecorded := False
+      nonServiceOccurred := False
+      returnOfNonServiceStatesReason := False
+      returnOfNonServiceStatesAttemptsMade := False
+      returnFiledAsSoonAsPossible := True
+      returnFiledWithin24HoursOfServiceOrAttempt := True
+    }
+    electronicProof := {
+      electronicTransmissionUsed := False
+      transmissionPermittedSubjectToSection13_1b := False
+      faxOrOtherElectronicMediumUsed := False
+      transmittedDocumentHasSameForceAsOriginal := False
+      deliveryReportScreenshotOrFaxReportObtained := False
+      returnOfServiceCompleted := False
+      proofOfDeliveryAttachedToReturn := False
+      electronicFilingUsed := False
+      proofOfFilingKept := False
+      deliveryReportAndReturnKeptAsProof := False
+      documentServedElectronically := False
+      electronicDocumentRegardedAsOriginalWithoutCertification := False
+    }
+    nonServiceAndAlternative := {
+      handServiceRequired := False
+      respondentCannotBeLocatedOrMovedToOtherServiceArea := False
+      returnOfNonServiceStatesCannotLocateOrMoved := False
+      clerkContactsPersonRequiringServiceForNewDetails := False
+      newDetailsObtained := False
+      clerkAmendsAddressOrDetails := False
+      clerkSignsNextToAmendment := False
+      clerkSendsDocumentToCorrectPoliceOrSheriffArea := False
+      personCannotBeServedByAnyPermittedMeans := False
+      clerkImmediatelyNotifiesPersonRequiringServiceForSubstitutedService := False
+      alternativeServiceRequested := False
+      requestCorrespondsSubstantiallyWithForm41 := False
+      proposedServiceLikelihoodAssessment := {
+        basis := {
+          evidenceSourceIdentified := False
+          factsAvailableAtDecision := False
+          relevantFactorsConsidered := False
+          reasonsRecorded := False
+        }
+        ServiceRequesterDetermined := False
+      }
+      courtAuthorisesAlternativeService := False
+      courtOrderCorrespondsSubstantiallyWithForm42 := False
+    }
+    amendedDocument := {
+      amendedDocumentExists := False
+      amendedDocumentListedInRegulation9 := False
+      listedDocumentCapturedInIntegratedRepository := False
+    }
+    identityLink := {
+      serviceEventIdentity := 700
+      interimOrderServiceEventIdentity := 700
+      applicationServiceEventIdentity := 700
+      supportingAffidavitServiceEventIdentity := 700
+      serviceReturnEventIdentity := 700
+      electronicProofServiceEventIdentity := none
+      intendedRespondentIdentityInOrder := 50
+      intendedRespondentIdentityInApplication := 50
+      intendedRespondentIdentityInSupportingAffidavit := 50
+      intendedRespondentIdentityInReturn := 50
+      actualPersonServedIdentity := 50
+    }
+  }
+
+/-- A complete electronic Regulation 11 service event uses the electronic
+authority, delivery proof and the same service-event identity. -/
+def regulation11To32ValidElectronicJoin : Regulation11To32ServiceJoin :=
+  { regulation11To32ValidInPersonJoin with
+      interimOrderService := {
+        regulation11To32ValidInPersonJoin.interimOrderService with
+        serviceMode := .electronic
+        servedWithin24HoursIfInPerson := False
+      }
+      authority := {
+        regulation11To32ValidInPersonJoin.authority with
+        serviceMode := .electronic
+        specialHandServiceDocument := False
+        actor := .clerkOfCourt
+        clerkServesByCertifiedCopyOrElectronicService := True
+        certifiedCopyHandedToPersonServed := False
+        documentForwardedRatherThanServed := True
+        forwardedElectronicallyOrCertifiedCopyByHand := True
+        serverIsNotSapsMember := False
+      }
+      serviceReturn := {
+        regulation11To32ValidInPersonJoin.serviceReturn with
+        serviceWasByHand := False
+        fullNamesAndAgeOfPersonServedRecorded := False
+      }
+      electronicProof := {
+        electronicTransmissionUsed := True
+        transmissionPermittedSubjectToSection13_1b := True
+        faxOrOtherElectronicMediumUsed := True
+        transmittedDocumentHasSameForceAsOriginal := True
+        deliveryReportScreenshotOrFaxReportObtained := True
+        returnOfServiceCompleted := True
+        proofOfDeliveryAttachedToReturn := True
+        electronicFilingUsed := True
+        proofOfFilingKept := True
+        deliveryReportAndReturnKeptAsProof := True
+        documentServedElectronically := True
+        electronicDocumentRegardedAsOriginalWithoutCertification := True
+      }
+      identityLink := {
+        regulation11To32ValidInPersonJoin.identityLink with
+        serviceEventIdentity := 701
+        interimOrderServiceEventIdentity := 701
+        applicationServiceEventIdentity := 701
+        supportingAffidavitServiceEventIdentity := 701
+        serviceReturnEventIdentity := 701
+        electronicProofServiceEventIdentity := some 701
+      }
+  }
+
+example : Regulation11To32ServiceJoinCompliant
+    regulation11To32ValidInPersonJoin := by
+  simp [Regulation11To32ServiceJoinCompliant, Regulation11Compliant,
+    Regulation32Compliant, Regulation32AuthorityCompliant,
+    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
+    Regulation11To32ServiceIdentityLinked, IsRegulation32HandServiceActor,
+    regulation11To32ValidInPersonJoin]
+
+example : Regulation11To32ServiceJoinCompliant
+    regulation11To32ValidElectronicJoin := by
+  simp [Regulation11To32ServiceJoinCompliant, Regulation11Compliant,
+    Regulation32Compliant, Regulation32AuthorityCompliant,
+    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
+    Regulation11To32ServiceIdentityLinked, IsRegulation32HandServiceActor,
+    regulation11To32ValidElectronicJoin, regulation11To32ValidInPersonJoin]
+
+def regulation11To32WrongSupportingAffidavitRespondent : Regulation11To32ServiceJoin :=
+  { regulation11To32ValidInPersonJoin with
+      identityLink := {
+        regulation11To32ValidInPersonJoin.identityLink with
+        intendedRespondentIdentityInSupportingAffidavit := 51
+      } }
+
+example : ¬ Regulation11To32ServiceJoinCompliant
+    regulation11To32WrongSupportingAffidavitRespondent := by
+  simp [Regulation11To32ServiceJoinCompliant, Regulation11Compliant,
+    Regulation32Compliant, Regulation32AuthorityCompliant,
+    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
+    Regulation11To32ServiceIdentityLinked, IsRegulation32HandServiceActor,
+    regulation11To32WrongSupportingAffidavitRespondent,
+    regulation11To32ValidInPersonJoin]
+
+def regulation11To32WrongServiceMode : Regulation11To32ServiceJoin :=
+  { regulation11To32ValidInPersonJoin with
+      authority := {
+        regulation11To32ValidInPersonJoin.authority with
+        serviceMode := .electronic
+      } }
+
+example : ¬ Regulation11To32ServiceJoinCompliant
+    regulation11To32WrongServiceMode := by
+  simp [Regulation11To32ServiceJoinCompliant, Regulation11Compliant,
+    Regulation32Compliant, Regulation32AuthorityCompliant,
+    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
+    Regulation11To32ServiceIdentityLinked, IsRegulation32HandServiceActor,
+    regulation11To32WrongServiceMode, regulation11To32ValidInPersonJoin]
+
+def regulation11To32WrongActualRecipient : Regulation11To32ServiceJoin :=
+  { regulation11To32ValidInPersonJoin with
+      identityLink := {
+        regulation11To32ValidInPersonJoin.identityLink with
+        actualPersonServedIdentity := 51
+      } }
+
+example : ¬ Regulation11To32ServiceJoinCompliant
+    regulation11To32WrongActualRecipient := by
+  simp [Regulation11To32ServiceJoinCompliant, Regulation11Compliant,
+    Regulation32Compliant, Regulation32AuthorityCompliant,
+    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
+    Regulation11To32ServiceIdentityLinked, IsRegulation32HandServiceActor,
+    regulation11To32WrongActualRecipient, regulation11To32ValidInPersonJoin]
+
+example (j : Regulation11To32ServiceJoin)
+    (h : Regulation11To32ServiceJoinCompliant j) :
+    j.identityLink.intendedRespondentIdentityInOrder =
+      j.identityLink.intendedRespondentIdentityInReturn :=
+  regulation11_to_regulation32_preserves_respondent_identity j h
+
+
 /-! ## R.3289 regulation 32: service, returns, electronic proof and substituted service -/
 
 example :

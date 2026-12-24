@@ -1705,7 +1705,7 @@ theorem regulation11_to_regulation32_preserves_respondent_identity
     j.identityLink.intendedRespondentIdentityInOrder =
       j.identityLink.intendedRespondentIdentityInReturn := by
   rcases h with ⟨_, _, _, _, _, _, _, hIdentity⟩
-  exact hIdentity.2.2.2.1
+  exact hIdentity.2.2.1
 
 theorem regulation32_return_deadline_is_24_hours
     (r : Regulation32ServiceReturn)
