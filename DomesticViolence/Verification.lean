@@ -9380,6 +9380,24 @@ example : ¬ Section7WeaponDefinitionLinkedCompliant
     section7ValidWeaponSeizureDefinitionLink, IsDvaWeapon]
 
 
+example : Section7WeaponConditionCourtLinked
+    section7QualifiedCourtLink section7ValidWeaponSeizureDefinitionLink := by
+  simp [Section7WeaponConditionCourtLinked,
+    Section7WeaponDefinitionLinkedCompliant,
+    Section7CourtDefinitionLinked, section7QualifiedCourtLink,
+    section7ValidWeaponSeizureDefinitionLink, IsDvaCourt, IsDvaWeapon]
+
+example : ¬ Section7WeaponConditionCourtLinked
+    { section7QualifiedCourtLink with
+      courtQualification := {
+        section7QualifiedCourtLink.courtQualification with
+        isMagistratesCourt := False } }
+    section7ValidWeaponSeizureDefinitionLink := by
+  simp [Section7WeaponConditionCourtLinked,
+    Section7WeaponDefinitionLinkedCompliant,
+    Section7CourtDefinitionLinked, section7QualifiedCourtLink,
+    section7ValidWeaponSeizureDefinitionLink, IsDvaCourt, IsDvaWeapon]
+
 /-! ## Section 1 court definition → section 4(1) application consumer regressions -/
 
 def section4ValidCourtDefinitionLink : Section4CourtDefinitionLink :=
