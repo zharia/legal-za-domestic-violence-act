@@ -4479,6 +4479,68 @@ example :
         madeWilfully := True } := by
   simp [Section17FalseStatementOffenceCommitted]
 
+/-! ## Section 17(1)(a) — issued section 7 order-term and respondent continuity -/
+
+def section17Section7OrderBreachFacts : Section17Section7OrderBreachLink :=
+  { facts := {
+      offence := .contraventionOfSection7OrderTerm
+      contravenesSection7ProhibitionConditionObligationOrOrder := True
+      publicationMayIdentifyParty := False
+      publicationOccurs := False
+      courtDirectionUnderSection11_2_bIssued := False
+      failsToComplyWithCourtPublicationDirection := False
+      affidavitMadeUnderSection8_4_a := False
+      declarationRelatingToAnyApplicationUnderAct := False
+      statementFalseInMaterialRespect := False
+      statementMadeWilfully := False }
+    orderFacts := {
+      complainantIdentity := 1701
+      respondentIdentity := 1702
+      prohibition := .enteringWorkplaceOrStudyPlace
+      bestInterestsOfComplainant := True }
+    protectionOrderIdentity := 1703
+    breachProtectionOrderIdentity := 1703
+    orderTermIdentity := 1704
+    breachTermIdentity := 1704
+    orderIssued := True
+    termIncludedInProtectionOrder := True
+    breachRespondentIdentity := 1702
+    breachContravenesOrderTerm := True }
+
+example : Section17Section7OrderBreachLinkedOffenceCommitted
+    section17Section7OrderBreachFacts := by
+  simp [Section17Section7OrderBreachLinkedOffenceCommitted,
+    Section17Subsection1OffenceCommitted, section17Section7OrderBreachFacts]
+
+example : ¬ Section17Section7OrderBreachLinkedOffenceCommitted
+    { section17Section7OrderBreachFacts with orderIssued := False } := by
+  simp [Section17Section7OrderBreachLinkedOffenceCommitted,
+    Section17Subsection1OffenceCommitted, section17Section7OrderBreachFacts]
+
+example : ¬ Section17Section7OrderBreachLinkedOffenceCommitted
+    { section17Section7OrderBreachFacts with
+      breachProtectionOrderIdentity := 1799 } := by
+  simp [Section17Section7OrderBreachLinkedOffenceCommitted,
+    Section17Subsection1OffenceCommitted, section17Section7OrderBreachFacts]
+
+example : ¬ Section17Section7OrderBreachLinkedOffenceCommitted
+    { section17Section7OrderBreachFacts with breachTermIdentity := 1799 } := by
+  simp [Section17Section7OrderBreachLinkedOffenceCommitted,
+    Section17Subsection1OffenceCommitted, section17Section7OrderBreachFacts]
+
+example : ¬ Section17Section7OrderBreachLinkedOffenceCommitted
+    { section17Section7OrderBreachFacts with breachRespondentIdentity := 1799 } := by
+  simp [Section17Section7OrderBreachLinkedOffenceCommitted,
+    Section17Subsection1OffenceCommitted, section17Section7OrderBreachFacts]
+
+example : ¬ Section17Section7OrderBreachLinkedOffenceCommitted
+    { section17Section7OrderBreachFacts with
+      facts := {
+        section17Section7OrderBreachFacts.facts with
+        offence := .identityRevealingPublicationUnderSection11_2_a } } := by
+  simp [Section17Section7OrderBreachLinkedOffenceCommitted,
+    Section17Subsection1OffenceCommitted, section17Section7OrderBreachFacts]
+
 /-! ## Section 17(1)(b)-(c): incorporated publication offence elements -/
 
 /-- Section 17(1)(b): publication must both occur and be capable of
