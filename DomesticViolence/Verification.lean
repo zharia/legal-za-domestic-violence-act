@@ -18966,6 +18966,38 @@ example : ¬ Section3ASAPSMemberDefinitionLinkedCompliant
     IsDvaSAPSMember, ReasonableSuspicionAssessment.Determined,
     section3ATestSAPSMemberLink]
 
+/-- Regression: a conclusory suspicion with no supported evidential
+basis cannot authorise section 3A entry. -/
+example : ¬ Section3AMayEnter
+    { section3ATestSAPSMemberLink.facts with
+      reasonableSuspicionAssessment := {
+        section3ATestSAPSMemberLink.facts.reasonableSuspicionAssessment with
+        basis := {
+          evidenceSourceIdentified := False
+          factsAvailableAtDecision := False
+          relevantFactorsConsidered := False
+          reasonsRecorded := False } } } := by
+  simp [Section3AMayEnter, ReasonableSuspicionAssessment.Determined,
+    OpenTexturedEvidenceBasis.Supported, section3ATestSAPSMemberLink]
+
+/-- Force after refusal and resistance still requires a supported
+necessity basis; recording a decision alone is insufficient. -/
+example : ¬ Section3AEntryProcedureCompliant
+    { section3ATestSAPSMemberLink.facts with
+      occupierRefusedAdmission := True
+      resistanceAgainstEntry := True
+      forceUsed := True
+      forceNecessityAssessment := {
+        basis := {
+          evidenceSourceIdentified := False
+          factsAvailableAtDecision := False
+          relevantFactorsConsidered := False
+          reasonsRecorded := False }
+        decisionMaker := .sapsMember
+        necessityDetermined := True } } := by
+  simp [Section3AEntryProcedureCompliant, NecessityAssessment.Determined,
+    OpenTexturedEvidenceBasis.Supported, section3ATestSAPSMemberLink]
+
 /-- A different SAPS member cannot be substituted for the member who
 exercised the section 3A entry power. -/
 example : ¬ Section3ASAPSMemberDefinitionLinkedCompliant
