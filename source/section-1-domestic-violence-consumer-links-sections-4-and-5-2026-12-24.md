@@ -37,9 +37,12 @@ The model does not authenticate the evidence, decide whether it is admissible, o
 Added executable examples in `DomesticViolence/Verification.lean`:
 - positive section 4 direct-respondent allegation with same-party binding;
 - rejection of an allegation whose target is not the principal complainant;
+- positive section 4 third-party attribution with the actor outsider and respondent-link conditions satisfied;
 - positive section 5 direct-respondent prima facie evidence link;
-- rejection of a section 5 classification directed at someone other than the complainant; and
-- rejection of an unattributed third-party actor.
+- rejection of a section 5 classification directed at someone other than the complainant;
+- rejection of an unattributed third-party actor;
+- positive section 5 third-party attribution through the statutory procurement / aiding alternatives; and
+- positive controlling-behaviour form mapping with no listed example, preserving the inclusive “includes” wording.
 
 ## 5. Remaining limits
 
@@ -49,4 +52,4 @@ Added executable examples in `DomesticViolence/Verification.lean`:
 - The model's person and incident identifiers are correlation tokens, not proof of real-world identity or event occurrence.
 - A1 source authority, A3 commencement and independent legal review remain open.
 
-Exact-head CI for the code tranche must pass the full Lean build and executable model inventory before this increment is accepted.
+The first integrated code head exposed two missing simplification unfoldings for the violence-form inventory and form mapping; these were corrected. The unused proof argument in the section 5 threshold theorem was also removed. Positive third-party fixtures for both section 4 and section 5, plus the controlling-behaviour no-example case, were then added. Exact-head CI for the final code head `42b8c94c00548adf21a32043045249a7afda2fa4` is pending in [run 51656930600](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51656930600); acceptance requires the full Lean build and executable model inventory.
