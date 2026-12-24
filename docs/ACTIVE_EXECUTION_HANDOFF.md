@@ -8,8 +8,16 @@
 **Verified PHA s 10(5)(a) semantic code head:** `4edf9bb1b87485235fa51356fdac7fa6b21e97c8` — exact-head full CI [51554013413](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51554013413) passed.  
 **Latest verified code head:** `a490265c022c4fce665a648c7828df6b2f683e31` — Regulation 27 Form 35 breach affidavit and police bundle; exact-head full CI [51592354997](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51592354997) passed.  
 **Latest verified code head:** `b4a0d2a5a6dd9372f36282ea8f5e0268f6f67d51` — Regulation 29 Form 37 final-order notification, recipient-specific Regulation 32 service/returns, 24-hour deadline, post-service ICMS capture and identity continuity; exact-head full CI [51605267944](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51605267944) passed, including executable model inventory.  
-**Main branch continuity:** latest verified code head `d28c6f7bb874b1aacbf69b9c8ad2feb2d0d9e65e` is current `main` at reconciliation; exact-head full CI [51612370815](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51612370815) passed. Fetch current `main` before the next write.  
+**Latest verified code head:** `5eeb7e09bf4fb0f87362da65d3505ebe55ee89ec`; exact-head full CI [51622924166](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51622924166) passed, including formalisation build and model inventory. Subsequent commits are documentation/source-only. Current `main` must be fetched before the next write.  
 **Mission status:** INCOMPLETE. The required outcome is a complete, source-traceable Lean formalisation of the whole Domestic Violence Act 116 of 1998, including amendments, inserted provisions, Schedule, exceptions, discretion, actors, duties, remedies, offences, penalties and commencement/version effects. Do not stop after a progress report or a passing build.
+
+## Current continuation state — 24 December 2026
+
+**Current main after source/documentation reconciliation:** `a1d708adef833fbe6690dffe1c1e655e7113c275`. The latest code remains `5eeb7e09bf4fb0f87362da65d3505ebe55ee89ec`, exact-head full CI [51622924166](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51622924166) passed. No Lean code changed in the source/documentation commits described below; no new code CI claim is made for the documentation head.
+
+**A1/B1 source increment:** section 10's eight labelled source units have been reconciled to their statutory parent hierarchy. Act 14/2021 s 16 substitutes only s 10(1)–(2), effective 14 April 2023; s 10(3) is retained. The new source note is `source/b1-primary-source-reconciliation-section-10-2026-12-24.md`; the B1 locator ledger, A1 crosswalk, checklist, progress ledger, traceability and README have been updated. B2 AR-062–065 remain partial.
+
+**Controlling next task:** continue the A1/B1 source-unit reconciliation in dependency order, with section 11 as the next B1 source tranche. Do not begin new B2–B10 semantic implementation while the controlling A1 gate remains open. The section 9 B2 work (AR-059–061, including the paragraph (a) record-referral path and the distinct s 9(4) process) remains queued, not closed or abandoned. Section 9's existing B1 hierarchy is complete for 19 labelled units; its current code increment is accepted at exact-head CI run 51622924166.
 
 ## 1. Exact task
 
