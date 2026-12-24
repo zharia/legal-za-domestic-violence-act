@@ -187,3 +187,8 @@ The candidate IDs attached to AR-024–AR-030 now have primary-source hierarchy 
 ## B1 source-hierarchy reconciliation — sections 5B and 5C (24 December 2026)
 
 The candidate IDs attached to AR-031–AR-041 now have primary-source hierarchy dispositions in `source/b1-primary-source-reconciliation-sections-5b-and-5c-2026-12-24.md`. This validates source-unit identity and parent-child structure only. B2 semantic acceptance remains open, particularly for the provider direction/response and removal process, provider and court deadlines, tariff/cost allocation, four offence routes, same-party application identity, existing-order consistency, and the limited urgent-relief exception. The s 5C pending-proceedings temporal question remains unresolved.
+
+
+## B1 source-hierarchy reconciliation — section 6 (24 December 2026)
+
+The candidate IDs attached to AR-042–AR-046 now have primary-source hierarchy dispositions in `source/b1-primary-source-reconciliation-section-6-2026-12-24.md`. This validates source-unit identity and hierarchy only. B2 semantic acceptance remains open, including the different evidential standards, s 5(3)/s 5(4) return-date tracks, non-appearance branches, cross-examination safeguards, service recipients, repository capture objects and appeal/effect qualifications.
