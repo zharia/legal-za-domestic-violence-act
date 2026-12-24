@@ -2339,3 +2339,8 @@ Section 15(1)–(2) court-definition composition is accepted at exact code head 
 ### Section 17(1)(b)–(c) — section 11 publication and court-direction continuity
 
 `Section17IdentityPublicationLink` joins the identity-publication offence to the same section 11 publication and affected party. `Section17CourtDirectionBreachLink` joins failure to comply with a court direction to the same issued direction and qualified court, preserving the original pre-14-April-2023 “further information” scope and the substituted broader scope. The identity-publication prohibition remains distinct from discretionary direction conditions. Source: `source/section-17-1-b-c-section-11-publication-direction-links-2026-12-25.md`. Exact-head CI pending.
+
+
+### Section 17(1)(d) — section 8(4)(a) affidavit identity continuity
+
+`Section17Section8AffidavitFalseStatementLink` binds the false-statement offence's affidavit alternative to the same breach affidavit presented with the warrant and to the complainant who made it. Material falsity and wilfulness remain cumulative; the separate declaration alternative and temporal versions are unchanged. Source: `source/section-17-1-d-section-8-affidavit-identity-link-2026-12-25.md`. Exact-head CI queued.
