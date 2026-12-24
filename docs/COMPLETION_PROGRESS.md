@@ -5588,3 +5588,20 @@ A1 remains the earliest incomplete gate because B1 nested source-unit reconcilia
 **Residual boundary:** B2 AR-069–070 remain partial; A1 global source-currency/discrepancy work and independent South African legal review remain open. No Lean CI was run because no Lean code changed.
 
 **Next source task:** reconcile the next unvalidated B1 source-unit hierarchy against its existing exact collation and version record, beginning with s 14. Do not begin s 14 Lean changes as part of this source-only tranche.
+
+
+## 24 December 2026 — A1/B1 section 14 source-unit disposition
+
+**Scope:** A1 source authority / B1 source-unit disposition; DVA s 14, original Act 116/1998, GG 19537, printed p. 18; bounded five-instrument amendment corpus.
+
+**Work completed:**
+- Reconciled the section heading and sole operative sentence; because the sentence has no subsection or paragraph label, it is now a separate B1 ledger row.
+- Confirmed no s 14 amendment is identified in Acts 55/2003, 31/2008, 1/2011, 14/2021 or 15/2023, subject to the remaining A1 currency audit.
+- Classified the sentence as a permissive entitlement for any party to proceedings under the Act. It does not compel appointment or retention of counsel and does not itself create a publicly funded representation entitlement.
+- Linked the source unit to existing Section14RepresentationEntitlement and identity-link model anchors without claiming B2 closure.
+
+**Source record:** source/b1-primary-source-reconciliation-section-14-2026-12-24.md. The B1 locator ledger, A1 current-component crosswalk, candidate-ID join, A1 master ledger and checklist now point to this reconciliation.
+
+**Residual boundary:** A1 global source-currency/discrepancy work, B2 representation semantics and independent South African legal review remain open. No Lean code changed and no Lean CI was run.
+
+**Next source task:** reconcile the next unvalidated B1 source-unit hierarchy against its existing source/version record, beginning with s 15. Do not begin s 15 Lean changes as part of this source-only tranche.
