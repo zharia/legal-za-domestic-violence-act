@@ -12073,18 +12073,174 @@ example : ¬ Regulation29Compliant regulation29MissingForm37OrderDate := by
     regulation29ValidHandService, regulation29ValidElectronicService,
     regulation29ValidServiceReturn]
 
-example :
-    Regulation30Compliant
-      { applicationCorrespondsSubstantiallyWithForm38 := True
-        submittedToClerkByHandOrElectronically := True } := by
-  simp [Regulation30Compliant]
+def regulation30ValidForm38 : Regulation30Form38Content :=
+  { identifiesCourtAndCase := True
+    identifiesApplicantAndRespondent := True
+    identifiesExistingProtectionOrderAndCourtDate := True
+    identifiesRequestedRelief := True
+    variationTermsProvidedWhenVariationRequested := True
+    reasonsForRequestedReliefProvided := True
+    applicantDeclarationSignedAndDated := True
+    oathOrAffirmationCertificationCompleted := True
+    commissionerOfOathsParticularsRecorded := True }
 
-example :
-    Regulation31Compliant
-      { noticeCorrespondsSubstantiallyWithForm39 := True
-        clerkForwardsToComplainantByHandOrElectronically := True
-        clerkForwardsToRespondentByHandOrElectronically := True } := by
-  simp [Regulation31Compliant]
+def regulation30ValidApplication : Regulation30VariationApplication :=
+  { identity := {
+      applicantRole := .complainant
+      applicantIdentity := 300
+      complainantIdentity := 300
+      respondentIdentity := 301
+      existingProtectionOrderIdentity := 302
+      orderIdentityInForm38 := 302
+      applicantIdentityInForm38 := 300
+      otherPartyIdentity := 301
+      otherPartyIdentityInForwardedCopy := 301 }
+    form38 := regulation30ValidForm38
+    requestedRelief := .vary
+    applicationCorrespondsSubstantiallyWithForm38 := True
+    submittedToClerkMode := .electronic
+    submittedToClerk := True
+    copyForwardedToOtherParty := True }
+
+example : Regulation30Compliant regulation30ValidApplication := by
+  simp [Regulation30Compliant, Regulation30IdentityLinked,
+    Regulation30Form38ContentComplete, regulation30ValidApplication,
+    regulation30ValidForm38]
+
+def regulation30WrongApplicantRole : Regulation30VariationApplication :=
+  { regulation30ValidApplication with
+      identity := { regulation30ValidApplication.identity with
+        applicantRole := .respondent } }
+
+example : ¬ Regulation30IdentityLinked regulation30WrongApplicantRole.identity := by
+  simp [Regulation30IdentityLinked, regulation30WrongApplicantRole,
+    regulation30ValidApplication]
+
+def regulation30WrongOtherPartyCopy : Regulation30VariationApplication :=
+  { regulation30ValidApplication with
+      identity := { regulation30ValidApplication.identity with
+        otherPartyIdentityInForwardedCopy := 999 } }
+
+example : ¬ Regulation30IdentityLinked regulation30WrongOtherPartyCopy.identity := by
+  simp [Regulation30IdentityLinked, regulation30WrongOtherPartyCopy,
+    regulation30ValidApplication]
+
+def regulation30NoOtherPartyCopy : Regulation30VariationApplication :=
+  { regulation30ValidApplication with copyForwardedToOtherParty := False }
+
+example : ¬ Regulation30Compliant regulation30NoOtherPartyCopy := by
+  simp [Regulation30Compliant, regulation30NoOtherPartyCopy,
+    regulation30ValidApplication, Regulation30IdentityLinked,
+    Regulation30Form38ContentComplete, regulation30ValidForm38]
+
+def regulation30SetAsideWithoutVariationTerms : Regulation30VariationApplication :=
+  { regulation30ValidApplication with
+      requestedRelief := .setAside
+      form38 := { regulation30ValidForm38 with
+        variationTermsProvidedWhenVariationRequested := False } }
+
+example : Regulation30Compliant regulation30SetAsideWithoutVariationTerms := by
+  simp [Regulation30Compliant, Regulation30IdentityLinked,
+    Regulation30Form38ContentComplete, regulation30SetAsideWithoutVariationTerms,
+    regulation30ValidApplication, regulation30ValidForm38]
+
+def regulation31ValidForm39 : Regulation31Form39Content :=
+  { courtOutcome := .vary
+    identifiesCourtAndCase := True
+    identifiesComplainantAndRespondent := True
+    identifiesExistingProtectionOrderAndDate := True
+    identifiesApplicantRole := True
+    identifiesWhetherSetAsideOrVaried := True
+    variationTermsRecordedWhenVaried := True
+    statesCourtOrderDate := True
+    magistrateSignsOrder := True }
+
+def regulation31ValidNotice : Regulation31VariationNotice :=
+  { identity := {
+      complainantIdentity := 310
+      complainantIdentityInForm39 := 310
+      respondentIdentity := 311
+      respondentIdentityInForm39 := 311
+      existingProtectionOrderIdentity := 312
+      orderIdentityInForm39 := 312
+      form39Identity := 313
+      form39IdentityInComplainantForwarding := 313
+      form39IdentityInRespondentForwarding := 313
+      clerkIdentity := 314
+      clerkIdentityInComplainantForwarding := 314
+      clerkIdentityInRespondentForwarding := 314 }
+    form39 := regulation31ValidForm39
+    noticeCorrespondsSubstantiallyWithForm39 := True
+    complainantForwarding := {
+      recipientIdentity := 310
+      recipientIsIntendedParty := True
+      noticeIdentity := 313
+      clerkIdentity := 314
+      clerkForwardsNotice := True
+      deliveryMode := .inPerson
+      certifiedCopyHandedIfInPerson := True }
+    respondentForwarding := {
+      recipientIdentity := 311
+      recipientIsIntendedParty := True
+      noticeIdentity := 313
+      clerkIdentity := 314
+      clerkForwardsNotice := True
+      deliveryMode := .electronic
+      certifiedCopyHandedIfInPerson := False } }
+
+example : Regulation31Compliant regulation31ValidNotice := by
+  simp [Regulation31Compliant, Regulation31IdentityLinked,
+    Regulation31Form39ContentComplete, Regulation31PartyForwardingCompliant,
+    regulation31ValidNotice, regulation31ValidForm39]
+
+def regulation31WrongRespondentRecipient : Regulation31VariationNotice :=
+  { regulation31ValidNotice with
+      respondentForwarding := {
+        regulation31ValidNotice.respondentForwarding with
+        recipientIdentity := 999 } }
+
+example : ¬ Regulation31Compliant regulation31WrongRespondentRecipient := by
+  simp [Regulation31Compliant, Regulation31IdentityLinked,
+    Regulation31Form39ContentComplete, Regulation31PartyForwardingCompliant,
+    regulation31WrongRespondentRecipient, regulation31ValidNotice,
+    regulation31ValidForm39]
+
+def regulation31HandCopyNotCertified : Regulation31VariationNotice :=
+  { regulation31ValidNotice with
+      complainantForwarding := {
+        regulation31ValidNotice.complainantForwarding with
+        certifiedCopyHandedIfInPerson := False } }
+
+example : ¬ Regulation31Compliant regulation31HandCopyNotCertified := by
+  simp [Regulation31Compliant, Regulation31IdentityLinked,
+    Regulation31Form39ContentComplete, Regulation31PartyForwardingCompliant,
+    regulation31HandCopyNotCertified, regulation31ValidNotice,
+    regulation31ValidForm39]
+
+def regulation31RespondentNotForwarded : Regulation31VariationNotice :=
+  { regulation31ValidNotice with
+      respondentForwarding := {
+        regulation31ValidNotice.respondentForwarding with
+        clerkForwardsNotice := False } }
+
+example : ¬ Regulation31Compliant regulation31RespondentNotForwarded := by
+  simp [Regulation31Compliant, Regulation31IdentityLinked,
+    Regulation31Form39ContentComplete, Regulation31PartyForwardingCompliant,
+    regulation31RespondentNotForwarded, regulation31ValidNotice,
+    regulation31ValidForm39]
+
+def regulation31SetAsideWithoutVariationTerms : Regulation31VariationNotice :=
+  { regulation31ValidNotice with
+      form39 := { regulation31ValidForm39 with
+        courtOutcome := .setAside
+        variationTermsRecordedWhenVaried := False } }
+
+example : Regulation31Compliant regulation31SetAsideWithoutVariationTerms := by
+  simp [Regulation31Compliant, Regulation31IdentityLinked,
+    Regulation31Form39ContentComplete, Regulation31PartyForwardingCompliant,
+    regulation31SetAsideWithoutVariationTerms, regulation31ValidNotice,
+    regulation31ValidForm39]
+
 
 example :
     Regulation33Compliant
