@@ -2106,3 +2106,11 @@ Source/implementation record: source/section-5b-provider-chain-and-section-17-ac
 
 
 **Exact-head CI correction — 25 December 2026:** first run 51675242674 failed during executable inventory; two malformed proof blocks were repaired in code head `c1b62083e1c1bb651caaece514ba234387de0f83`. Corrected exact-head full CI [51675417813](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51675417813) is pending. Acceptance remains withheld.
+
+## Section 2A–2B reporter qualification — 25 December 2026
+
+- [x] Bind the s 2A functionary reporter identity to an evidence-backed section 1 `IsFunctionary` qualification.
+- [x] Bind the s 2B adult reporter identity to explicit age evidence and the inclusive 18-year threshold.
+- [x] Add wrong-identity and under-age regressions.
+- [ ] Accept exact-head CI including executable inventory for `30fded1e769aeda2891b754697da4a678d790a5c`; workflow [51675816001](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51675816001) is queued.
+- [ ] Continue section 2A/2B source and consumer reconciliation; do not close the wider reporting audit or A1/A3 gates.
