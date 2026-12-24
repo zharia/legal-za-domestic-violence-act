@@ -811,3 +811,6 @@ Continue on `main`; no branches or PRs. Next section 1 definition after “care 
 
 
 **U-082 implementation update:** first section 4(7)(a) capture evidence tranche is now in code. It introduces per-document capture identity, section and actor correlation, count-checked document inventories, and a qualified-clerk wrapper. Exact-head CI [51653635482](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51653635482) is pending for code head `77c1b7304438d0e7ee2ab185f49fb3a49d4d89bf`. The new wrapper is not yet substituted into the existing `Section4ClerkDefinitionLink` path; sections 4A, 5 and 6 remain outstanding. Do not close U-082. Next: obtain exact-head CI, integrate the s 4 wrapper into the canonical clerk link without breaking existing consumer contracts, then implement s 4A and s 5/6 document-instance links.
+
+
+**Latest integration refinement:** `Section4ClerkDefinitionAndCaptureLink` now composes the document-specific s 4 capture qualification with the pre-existing canonical section 4 clerk-definition link, requiring identical clerk qualification and exact equality of the capture-duty record. Code head `fc065b7c70e5f24347798e3e2b5d2774e4546850` awaits exact-head full CI. U-082 remains open for per-document inventory/aggregate-fact correspondence and s 4A, s 5 and s 6 links.
