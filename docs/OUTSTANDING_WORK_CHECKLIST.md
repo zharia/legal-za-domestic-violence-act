@@ -2230,3 +2230,6 @@ Code head `fdb3d62d27d9795148f1541ac836620563b8da0c` passed full exact-head CI [
 ## A5 — Section 1 “court” definition → section 11(1)(a) attendance decisions — 25 December 2026
 
 `Section11AttendanceCourtDefinitionLink` binds discretionary permission for otherwise unlisted attendees and interests-of-justice exclusion to `IsDvaCourt). Enumerated statutory attendees remain independent of discretionary court permission; s 11(1)(b) remains a preservation clause. Regressions cover qualified/non-Magistrates' Court and the no-discretion boundary. Source note: `source/section-1-court-definition-section-11-attendance-link-2026-12-25.md`. Code head `29790f84a120e7b3559e5b6e865f0d195e92a121`; exact-head CI pending.
+
+
+**Section 10(1)(a) court-definition CI acceptance:** exact-head full CI [51684261580](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51684261580) passed for `d60f8d202eb93dc7b07eb5c04fd47b5ce7ceb818`, including the executable model inventory. This accepts the s 10(1)(a) link only; remaining s 10 semantic/source work remains partial.
