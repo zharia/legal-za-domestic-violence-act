@@ -394,9 +394,18 @@ theorem section5b_provider_list_update_is_attributed_to_listed_provider
 /-- Section 5B(11)(b): materially false statement in the specified provider
 affidavit is a distinct offence route. The model does not extend it to every
 statement made by a provider. -/
+inductive Section5BFalseAffidavitRoute
+  | extensionOrCancellationApplicationUnder5B3b
+  | removalOrderChallengeUnder5B6b
+  deriving DecidableEq, Repr
+
 structure Section5BFalseAffidavitAssessment where
   actor : Section17ECSPActor
-  materiallyFalseStatementInSpecifiedAffidavit : Prop
+  affidavitRoute : Section5BFalseAffidavitRoute
+  affidavitContainsMateriallyFalseStatement : Prop
+
+def Section5BFalseAffidavitOffence (f : Section5BFalseAffidavitAssessment) : Prop :=
+  f.affidavitContainsMateriallyFalseStatement
 
 def section5BFalseAffidavitSection17OffenceFacts
     (f : Section5BFalseAffidavitAssessment) : Section17ECSPOffenceFacts :=
@@ -404,7 +413,7 @@ def section5BFalseAffidavitSection17OffenceFacts
     failure := .materiallyFalseAffidavitStatement
     requiredInformationNotProvidedWithinFiveDaysOrExtension := False
     materiallyFalseStatementInSpecifiedAffidavit :=
-      f.materiallyFalseStatementInSpecifiedAffidavit
+      Section5BFalseAffidavitOffence f
     removalOrDisablingOrderNotCompliedWith := False
     respondentNotNotifiedWithin48Hours := False }
 
@@ -412,18 +421,19 @@ theorem section5b_false_affidavit_projects_to_section17
     (f : Section5BFalseAffidavitAssessment) :
     Section17ECSPOffenceCommitted
       (section5BFalseAffidavitSection17OffenceFacts f) ↔
-        f.materiallyFalseStatementInSpecifiedAffidavit := by
+        Section5BFalseAffidavitOffence f := by
   rfl
 
 /-- Section 5B(11)(c): non-compliance with the removal/disable-access order
 is a separate route, tied to the order recipient's provider/employee actor. -/
 structure Section5BRemovalOrderFailureAssessment where
   actor : Section17ECSPActor
-  orderIssuedToRelevantProvider : Prop
+  removalOrderLink : Section5BRemovalOrderProviderIdentityLink
   removalOrDisablingOrderNotCompliedWith : Prop
 
 def Section5BRemovalOrderFailureOffence (f : Section5BRemovalOrderFailureAssessment) : Prop :=
-  f.orderIssuedToRelevantProvider ∧ f.removalOrDisablingOrderNotCompliedWith
+  Section5BRemovalOrderProviderIdentityLinked f.removalOrderLink ∧
+    f.removalOrDisablingOrderNotCompliedWith
 
 def section5BRemovalFailureSection17OffenceFacts
     (f : Section5BRemovalOrderFailureAssessment) : Section17ECSPOffenceFacts :=
@@ -446,10 +456,12 @@ theorem section5b_removal_failure_projects_to_section17
 duty is the fourth, independent s 17(3) offence route. -/
 structure Section5BNotificationFailureAssessment where
   actor : Section17ECSPActor
+  informationFurnishedToCourt : Prop
   notification : Section5BRespondentNotification
 
 def Section5BNotificationFailure (f : Section5BNotificationFailureAssessment) : Prop :=
-  ¬ Section5BRespondentNotificationCompliant f.notification
+  f.informationFurnishedToCourt ∧
+    ¬ Section5BRespondentNotificationCompliant f.notification
 
 def section5BNotificationFailureSection17OffenceFacts
     (f : Section5BNotificationFailureAssessment) : Section17ECSPOffenceFacts :=
