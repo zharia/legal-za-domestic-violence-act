@@ -10939,7 +10939,7 @@ example :
 contact, immediate post-service contact and the service return. -/
 example :
     Regulation10Compliant
-      {         applicationCorrespondsSubstantiallyWithForm9 := True
+      ({ applicationCorrespondsSubstantiallyWithForm9 := True
         issuedNoticeCorrespondsSubstantiallyWithForm10 := True
         clerkNotifiesComplainantWithinTwoHoursAfterDecision := True
         clerkServesStationCommanderImmediately := True
@@ -10995,7 +10995,7 @@ example :
           noticeSubmittedForRespondentServiceIdentity := 300
           serviceReturnNoticeIdentity := some 300
           nonServiceReturnNoticeIdentity := none
-          form11NoticeIdentity := 300 } } := by
+          form11NoticeIdentity := 300 } } : Regulation10SafetyMonitoringWorkflow) := by
   simp [Regulation10Compliant, Regulation10OperationalCompliant,
     Regulation10ReportCompliant, Regulation10IdentityLinked]
 
@@ -11004,7 +11004,7 @@ whereabouts contact even when the member subsequently succeeds in serving
 the respondent. -/
 example :
     Regulation10Compliant
-      {         applicationCorrespondsSubstantiallyWithForm9 := True
+      ({ applicationCorrespondsSubstantiallyWithForm9 := True
         issuedNoticeCorrespondsSubstantiallyWithForm10 := True
         clerkNotifiesComplainantWithinTwoHoursAfterDecision := True
         clerkServesStationCommanderImmediately := True
@@ -11060,7 +11060,7 @@ example :
           noticeSubmittedForRespondentServiceIdentity := 300
           serviceReturnNoticeIdentity := some 300
           nonServiceReturnNoticeIdentity := none
-          form11NoticeIdentity := 300 } } := by
+          form11NoticeIdentity := 300 } } : Regulation10SafetyMonitoringWorkflow) := by
   simp [Regulation10Compliant, Regulation10OperationalCompliant,
     Regulation10ReportCompliant, Regulation10IdentityLinked]
 
@@ -11068,7 +11068,7 @@ example :
 the complainant-assistance step, not merely an initial unsuccessful attempt. -/
 example :
     Regulation10Compliant
-      {         applicationCorrespondsSubstantiallyWithForm9 := True
+      ({ applicationCorrespondsSubstantiallyWithForm9 := True
         issuedNoticeCorrespondsSubstantiallyWithForm10 := True
         clerkNotifiesComplainantWithinTwoHoursAfterDecision := True
         clerkServesStationCommanderImmediately := True
@@ -11124,7 +11124,7 @@ example :
           noticeSubmittedForRespondentServiceIdentity := 300
           serviceReturnNoticeIdentity := none
           nonServiceReturnNoticeIdentity := some 300
-          form11NoticeIdentity := 300 } } := by
+          form11NoticeIdentity := 300 } } : Regulation10SafetyMonitoringWorkflow) := by
   simp [Regulation10Compliant, Regulation10OperationalCompliant,
     Regulation10ReportCompliant, Regulation10IdentityLinked]
 
