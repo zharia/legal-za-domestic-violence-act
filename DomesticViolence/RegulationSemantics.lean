@@ -446,6 +446,7 @@ theorem every_regulation9_document_kind_is_registered
 
 structure Regulation9Capture where
   documentKind : Regulation9DocumentKind
+  caseOrUniqueReference : String
   scannedOrConvertedToRepositoryCompatibleFormat : Prop
   uploadedUnderCaseOrUniqueReference : Prop
   partyNamesCaptured : Prop
@@ -470,6 +471,7 @@ workflow. The assigned member is the member who performs the service,
 complainant-contact and Form 11 reporting duties. Conditional event identities
 are present only for the outcome branches that actually occur. -/
 structure Regulation10IdentityLink where
+  caseOrUniqueReference : String
   assignedMemberIdentity : Nat
   memberWhoAttemptsServiceIdentity : Nat
   memberWhoContactsOnReceiptIdentity : Nat
@@ -670,6 +672,36 @@ theorem regulation10_requires_linked_member_and_notice_identities
     (w : Regulation10SafetyMonitoringWorkflow)
     (h : Regulation10Compliant w) :
     Regulation10IdentityLinked w := h.2.2
+
+
+
+/-- The Reg 9 repository record and Reg 10 safety-monitoring workflow must
+refer to the same court case/unique reference. The application and notice are
+separate prescribed document records, but neither may be attached to a
+different repository case from the notice being served and monitored. -/
+structure Regulation9To10RepositoryJoin where
+  applicationCapture : Regulation9Capture
+  noticeCapture : Regulation9Capture
+  workflow : Regulation10SafetyMonitoringWorkflow
+
+def Regulation9To10RepositoryJoinCompliant
+    (j : Regulation9To10RepositoryJoin) : Prop :=
+  Regulation9Compliant j.applicationCapture ∧
+  Regulation9Compliant j.noticeCapture ∧
+  j.applicationCapture.documentKind = .safetyMonitoringApplication ∧
+  j.noticeCapture.documentKind = .safetyMonitoringNotice ∧
+  j.applicationCapture.caseOrUniqueReference =
+    j.noticeCapture.caseOrUniqueReference ∧
+  j.noticeCapture.caseOrUniqueReference =
+    j.workflow.identityLink.caseOrUniqueReference ∧
+  Regulation10Compliant j.workflow
+
+theorem regulation9_to_regulation10_same_case_reference
+    (j : Regulation9To10RepositoryJoin)
+    (h : Regulation9To10RepositoryJoinCompliant j) :
+    j.applicationCapture.caseOrUniqueReference =
+      j.workflow.identityLink.caseOrUniqueReference := by
+  exact h.2.2.2.2.2.1.trans h.2.2.2.2.2.2
 
 
 inductive RegulationServiceMode

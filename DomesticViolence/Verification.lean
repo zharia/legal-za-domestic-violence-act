@@ -10977,6 +10977,7 @@ def regulation10SuccessfulService : Regulation10SafetyMonitoringWorkflow :=
     singleForm11RecordsOutcomeOfSafetyMonitoring := True
     clerkCapturesReportOnICMS := True
     identityLink := {
+      caseOrUniqueReference := "DVA-2026-001"
       assignedMemberIdentity := 100
       memberWhoAttemptsServiceIdentity := 100
       memberWhoContactsOnReceiptIdentity := 100
@@ -11060,6 +11061,7 @@ def regulation10InitialFailureThenService : Regulation10SafetyMonitoringWorkflow
     singleForm11RecordsOutcomeOfSafetyMonitoring := True
     clerkCapturesReportOnICMS := True
     identityLink := {
+      caseOrUniqueReference := "DVA-2026-001"
       assignedMemberIdentity := 100
       memberWhoAttemptsServiceIdentity := 100
       memberWhoContactsOnReceiptIdentity := 100
@@ -11129,6 +11131,7 @@ def regulation10UnservedDespiteAssistance : Regulation10SafetyMonitoringWorkflow
     singleForm11RecordsOutcomeOfSafetyMonitoring := True
     clerkCapturesReportOnICMS := True
     identityLink := {
+      caseOrUniqueReference := "DVA-2026-001"
       assignedMemberIdentity := 100
       memberWhoAttemptsServiceIdentity := 100
       memberWhoContactsOnReceiptIdentity := 100
@@ -17843,3 +17846,76 @@ example : Regulation1ActDefinedTermUseCompliant
   simp [Regulation1ActDefinedTermUseCompliant]
 
 end DomesticViolenceAct
+
+
+/-- Regulation 9 repository capture and Regulation 10 monitoring must use
+one case/unique reference for both the application and the notice. -/
+def regulation9To10ValidRepositoryJoin : Regulation9To10RepositoryJoin :=
+  { applicationCapture := {
+      documentKind := .safetyMonitoringApplication
+      caseOrUniqueReference := "DVA-2026-001"
+      scannedOrConvertedToRepositoryCompatibleFormat := True
+      uploadedUnderCaseOrUniqueReference := True
+      partyNamesCaptured := True
+      partyIdentityNumbersCaptured := True
+      partyDatesOfBirthCaptured := True
+      legalPractitionerParticularsCaptured := True
+      returnDateCapturedWhenApplicable := True
+      uploadedAsSoonAsPossibleAfterSubmissionOrFiling := True
+    }
+    noticeCapture := {
+      documentKind := .safetyMonitoringNotice
+      caseOrUniqueReference := "DVA-2026-001"
+      scannedOrConvertedToRepositoryCompatibleFormat := True
+      uploadedUnderCaseOrUniqueReference := True
+      partyNamesCaptured := True
+      partyIdentityNumbersCaptured := True
+      partyDatesOfBirthCaptured := True
+      legalPractitionerParticularsCaptured := True
+      returnDateCapturedWhenApplicable := True
+      uploadedAsSoonAsPossibleAfterSubmissionOrFiling := True
+    }
+    workflow := regulation10SuccessfulService }
+
+example : Regulation9To10RepositoryJoinCompliant
+    regulation9To10ValidRepositoryJoin := by
+  simp [Regulation9To10RepositoryJoinCompliant, Regulation9Compliant,
+    Regulation10Compliant, Regulation10OperationalCompliant,
+    Regulation10ReportCompliant, Regulation10IdentityLinked,
+    regulation9To10ValidRepositoryJoin, regulation10SuccessfulService]
+
+def regulation9To10WrongNoticeCase : Regulation9To10RepositoryJoin :=
+  { regulation9To10ValidRepositoryJoin with
+      noticeCapture := {
+        regulation9To10ValidRepositoryJoin.noticeCapture with
+        caseOrUniqueReference := "DVA-2026-002"
+      } }
+
+example : ¬ Regulation9To10RepositoryJoinCompliant
+    regulation9To10WrongNoticeCase := by
+  simp [Regulation9To10RepositoryJoinCompliant, Regulation9Compliant,
+    Regulation10Compliant, Regulation10OperationalCompliant,
+    Regulation10ReportCompliant, Regulation10IdentityLinked,
+    regulation9To10WrongNoticeCase, regulation9To10ValidRepositoryJoin,
+    regulation10SuccessfulService]
+
+def regulation9To10WrongApplicationCase : Regulation9To10RepositoryJoin :=
+  { regulation9To10ValidRepositoryJoin with
+      applicationCapture := {
+        regulation9To10ValidRepositoryJoin.applicationCapture with
+        caseOrUniqueReference := "DVA-2026-003"
+      } }
+
+example : ¬ Regulation9To10RepositoryJoinCompliant
+    regulation9To10WrongApplicationCase := by
+  simp [Regulation9To10RepositoryJoinCompliant, Regulation9Compliant,
+    Regulation10Compliant, Regulation10OperationalCompliant,
+    Regulation10ReportCompliant, Regulation10IdentityLinked,
+    regulation9To10WrongApplicationCase, regulation9To10ValidRepositoryJoin,
+    regulation10SuccessfulService]
+
+example (j : Regulation9To10RepositoryJoin)
+    (h : Regulation9To10RepositoryJoinCompliant j) :
+    j.applicationCapture.caseOrUniqueReference =
+      j.workflow.identityLink.caseOrUniqueReference :=
+  regulation9_to_regulation10_same_case_reference j h
