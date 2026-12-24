@@ -985,3 +985,8 @@ Next: repair any exact-head CI issues; continue U-087 evidence lifecycle and U-0
 ## Exact-head CI failure and correction — section 4 route proofs (24 December 2026)
 
 Run 51669459258 for code head 1d1305d2c9a39c73d3bbf072da3933d227c546cf passed whitespace validation, proof-hole scan, Lake resolution and full Lean build. Executable model inventory failed on two dependent route-projection proofs in Application.lean. The defect was in the theorem proof projections, not the section 4 predicates or section 1 criterion regressions. The proofs have been rewritten to reduce the route-specific match using the supplied route equality. Corrected code head: 3ac97ac80cacbf8b326ac76969a403331077e21f. Exact-head CI for this correction is pending.
+
+
+## Second section 4 proof correction — 24 December 2026
+
+Run 51669590940 for code head 3ac97ac80cacbf8b326ac76969a403331077e21f again passed whitespace, proof-hole scan, Lake resolution and full Lean build, but executable inventory showed the route equality had not reduced the opaque compliance definition. The projections now explicitly unfold Section4CaptureSubmissionBoundaryCompliant with the supplied route equality before extracting the branch conditions. Latest code head: 996911f0f21b0758946602dc3b2402d6d5e5da14. Exact-head CI remains pending.
