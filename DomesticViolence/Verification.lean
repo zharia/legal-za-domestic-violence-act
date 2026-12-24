@@ -9308,6 +9308,92 @@ example :
 
 
 
+/-! ## Section 1 court definition → section 9 seizure/custody/return decisions -/
+
+def section9QualifiedCourtLink : Section9CourtDefinitionLink :=
+  { proceedingCourtIdentity := 901
+    decisionCourtIdentity := 901
+    qualificationCourtIdentity := 901
+    courtQualification := {
+      isMagistratesCourt := True
+      isForDistrict := True
+      contemplatedByMagistratesCourtsAct := True
+      districtIdentity := 90 } }
+
+def section9SeizureCourtFacts : Section9SeizureGrounds :=
+  { evidenceBeforeCourt := True
+    seizureOrderedRegardlessOfEmploymentPossessionRequirements := True
+    respondentThreatenedOrExpressedIntentToKillOrInjure := True
+    possessionNotInBestInterestsDueToMentalStateOrViolenceOrIntoxicants := False
+    courtOrdersSAPSSeizure := True
+    sapsMemberIdentity := some 91 }
+
+example : Section9SeizureCourtLinked
+    section9QualifiedCourtLink section9SeizureCourtFacts := by
+  simp [Section9SeizureCourtLinked, Section9SeizureDuty,
+    Section9CourtDefinitionLinked, section9QualifiedCourtLink,
+    section9SeizureCourtFacts, IsDvaCourt]
+
+example : ¬ Section9SeizureCourtLinked
+    { section9QualifiedCourtLink with
+      courtQualification := {
+        section9QualifiedCourtLink.courtQualification with
+        isMagistratesCourt := False } }
+    section9SeizureCourtFacts := by
+  simp [Section9SeizureCourtLinked, Section9SeizureDuty,
+    Section9CourtDefinitionLinked, section9QualifiedCourtLink,
+    section9SeizureCourtFacts, IsDvaCourt]
+
+example : Section9SeizureCourtLinked
+    { section9QualifiedCourtLink with
+      courtQualification := {
+        section9QualifiedCourtLink.courtQualification with
+        isMagistratesCourt := False }
+      proceedingCourtIdentity := 1
+      decisionCourtIdentity := 2
+      qualificationCourtIdentity := 3 }
+    { section9SeizureCourtFacts with
+      evidenceBeforeCourt := False
+      respondentThreatenedOrExpressedIntentToKillOrInjure := False
+      possessionNotInBestInterestsDueToMentalStateOrViolenceOrIntoxicants := False
+      courtOrdersSAPSSeizure := False
+      seizureOrderedRegardlessOfEmploymentPossessionRequirements := False } := by
+  simp [Section9SeizureCourtLinked, Section9SeizureDuty,
+    Section9CourtDefinitionLinked, IsDvaCourt]
+
+def section9OtherWeaponCustodyFacts : Section9CustodyFacts :=
+  { weaponClass := .otherWeapon
+    retainedBySAPS := True
+    courtDirectsClerkToReferEvidenceRecordForSection102 := False
+    clerkRefersEvidenceRecordToStationCommanderForSection102 := False
+    evidenceRecordSentToNationalCommissioner := False
+    distinctiveIdentificationMarkApplied := True
+    custodyPeriodDeterminedByCourt := True
+    returnOnlyByCourtOrder := True
+    referralClerkIdentity := 0 }
+
+example : Section9CustodyCourtLinked
+    section9QualifiedCourtLink section9OtherWeaponCustodyFacts := by
+  simp [Section9CustodyCourtLinked, Section9CustodyCompliant,
+    Section9CourtDefinitionLinked, section9QualifiedCourtLink, IsDvaCourt,
+    section9OtherWeaponCustodyFacts]
+
+example : Section9ReturnCourtLinked
+    section9QualifiedCourtLink section9ValidRespondentReturn := by
+  simp [Section9ReturnCourtLinked, Section9ReturnDecisionCompliant,
+    Section9ReturnRecipientCorrect, Section9RetentionPeriodElapsed,
+    Section9CourtDefinitionLinked, section9QualifiedCourtLink,
+    section9ValidRespondentReturn, IsDvaCourt]
+
+example : ¬ Section9ReturnCourtLinked
+    { section9QualifiedCourtLink with
+      decisionCourtIdentity := 902 }
+    section9ValidRespondentReturn := by
+  simp [Section9ReturnCourtLinked, Section9ReturnDecisionCompliant,
+    Section9ReturnRecipientCorrect, Section9RetentionPeriodElapsed,
+    Section9CourtDefinitionLinked, section9QualifiedCourtLink,
+    section9ValidRespondentReturn, IsDvaCourt]
+
 /-! ## Section 9 weapon identity continuity regression -/
 
 def section9ContinuousWeaponIdentity : Section9WeaponIdentityChain := {
