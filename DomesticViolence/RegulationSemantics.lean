@@ -1894,6 +1894,82 @@ theorem regulation23_complainant_service_preserves_warrant_identity
   rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, hIdentity⟩
   exact hIdentity.2.1
 
+/-- The two kinds of Regulation 23 service bundle that may enter the
+Regulation 32 alternative-service route. -/
+inductive Regulation23ServiceBundleKind
+  | respondentOriginalFinalOrder
+  | complainantCertifiedOrderAndWarrant
+  deriving DecidableEq, Repr
+
+structure Regulation23AlternativeServiceIdentityLink where
+  serviceEventIdentity : Nat
+  returnEventIdentity : Nat
+  finalOrderIdentityInOrder : Nat
+  finalOrderIdentityInAlternativeRequest : Nat
+  caseReferenceInOrder : String
+  caseReferenceInReturn : String
+  intendedRecipientIdentityInOrder : Nat
+  intendedRecipientIdentityInReturn : Nat
+  serviceRequesterIdentityInRecord : Nat
+  serviceRequesterIdentityInNotification : Nat
+  serviceRequesterIdentityInForm41 : Nat
+  alternativeRequestIdentity : Nat
+  alternativeRequestIdentityInForm41 : Nat
+  alternativeOrderIdentity : Nat
+  alternativeOrderIdentityInForm42 : Nat
+
+structure Regulation23AlternativeServiceJoin where
+  finalOrder : Regulation23FinalProtectionOrder
+  bundleKind : Regulation23ServiceBundleKind
+  respondentWasPresentAtCourt : Prop
+  initialServiceAuthority : Regulation32ServiceAuthority
+  nonServiceReturn : Regulation32ServiceReturn
+  nonServiceAndAlternative : Regulation32NonServiceAndAlternative
+  identityLink : Regulation23AlternativeServiceIdentityLink
+
+def Regulation23AlternativeServiceIdentityLinked
+    (j : Regulation23AlternativeServiceJoin) : Prop :=
+  let l := j.identityLink
+  l.finalOrderIdentityInOrder = l.finalOrderIdentityInAlternativeRequest ∧
+  l.caseReferenceInOrder = l.caseReferenceInReturn ∧
+  l.intendedRecipientIdentityInOrder = l.intendedRecipientIdentityInReturn ∧
+  l.serviceRequesterIdentityInRecord =
+    l.serviceRequesterIdentityInNotification ∧
+  l.serviceRequesterIdentityInRecord = l.serviceRequesterIdentityInForm41 ∧
+  l.alternativeRequestIdentity = l.alternativeRequestIdentityInForm41 ∧
+  l.alternativeOrderIdentity = l.alternativeOrderIdentityInForm42 ∧
+  l.serviceEventIdentity = l.returnEventIdentity
+
+def Regulation23AlternativeServiceJoinCompliant
+    (j : Regulation23AlternativeServiceJoin) : Prop :=
+  Regulation23Compliant j.finalOrder ∧
+  j.initialServiceAuthority.serviceMode = .inPerson ∧
+  (match j.bundleKind with
+   | .respondentOriginalFinalOrder =>
+       (j.initialServiceAuthority.specialHandServiceDocument ↔
+         ¬ j.respondentWasPresentAtCourt) ∧
+       (j.respondentWasPresentAtCourt →
+         j.initialServiceAuthority.actor = .clerkOfCourt) ∧
+       (¬ j.respondentWasPresentAtCourt →
+         IsRegulation32HandServiceActor j.initialServiceAuthority.actor)
+   | .complainantCertifiedOrderAndWarrant =>
+       (¬ j.initialServiceAuthority.specialHandServiceDocument ∧
+        j.initialServiceAuthority.actor = .clerkOfCourt)) ∧
+  j.initialServiceAuthority.partyRequiringServiceBearsServiceCosts ∧
+  Regulation32ReturnCompliant j.nonServiceReturn ∧
+  ¬ j.nonServiceReturn.serviceOccurred ∧
+  j.nonServiceReturn.nonServiceOccurred ∧
+  j.nonServiceReturn.serviceWasByHand ∧
+  j.nonServiceAndAlternative.personCannotBeServedByAnyPermittedMeans ∧
+  j.nonServiceAndAlternative.clerkImmediatelyNotifiesPersonRequiringServiceForSubstitutedService ∧
+  j.nonServiceAndAlternative.alternativeServiceRequested ∧
+  j.nonServiceAndAlternative.requestCorrespondsSubstantiallyWithForm41 ∧
+  j.nonServiceAndAlternative.proposedServiceLikelihoodAssessment.ServiceRequesterDetermined ∧
+  j.nonServiceAndAlternative.courtAuthorisesAlternativeService ∧
+  j.nonServiceAndAlternative.courtOrderCorrespondsSubstantiallyWithForm42 ∧
+  Regulation32NonServiceCompliant j.nonServiceAndAlternative ∧
+  Regulation23AlternativeServiceIdentityLinked j
+
 /-- Identity continuity across Regulation 11's service bundle and the
 common Regulation 32 return/proof records. The intended respondent remains
 the same person across the interim order, application, supporting affidavit

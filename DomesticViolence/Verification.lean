@@ -20355,4 +20355,134 @@ example : ¬ Regulation23ComplainantTo32ServiceJoinCompliant
     regulation23ValidInterimOrder, regulation11To32ValidInPersonJoin,
     IsRegulation32HandServiceActor]
 
+
+
+/-! ## Regulation 23 Regulation 32 non-service and alternative-service regressions -/
+
+def regulation23ValidAlternativeNonServiceReturn : Regulation32ServiceReturn :=
+  { regulation11To32ValidInPersonJoin.serviceReturn with
+      serviceOccurred := False
+      returnOfServiceFiledByHandOrElectronically := True
+      serviceDateAndTimeRecorded := False
+      emailPhysicalAddressOrSocialMediaDestinationRecorded := False
+      serviceWasByHand := True
+      fullNamesAndAgeOfPersonServedRecorded := False
+      personServedWasNotIntendedRecipient := False
+      relationshipToIntendedRecipientRecorded := False
+      nonServiceOccurred := True
+      returnOfNonServiceStatesReason := True
+      returnOfNonServiceStatesAttemptsMade := True
+      returnFiledAsSoonAsPossible := True
+      returnFiledWithin24HoursOfServiceOrAttempt := True }
+
+def regulation23ValidAlternativeNonServiceFacts : Regulation32NonServiceAndAlternative :=
+  { regulation11To32ValidInPersonJoin.nonServiceAndAlternative with
+      personCannotBeServedByAnyPermittedMeans := True
+      clerkImmediatelyNotifiesPersonRequiringServiceForSubstitutedService := True
+      alternativeServiceRequested := True
+      requestCorrespondsSubstantiallyWithForm41 := True
+      proposedServiceLikelihoodAssessment := {
+        basis := {
+          evidenceSourceIdentified := False
+          factsAvailableAtDecision := False
+          relevantFactorsConsidered := False
+          reasonsRecorded := False
+        }
+        decisionMaker := .serviceRequester
+        harmOrEventLikely := True
+      }
+      courtAuthorisesAlternativeService := True
+      courtOrderCorrespondsSubstantiallyWithForm42 := True }
+
+def regulation23ValidRespondentAlternativeService : Regulation23AlternativeServiceJoin :=
+  { finalOrder := regulation23ValidInterimOrder
+    bundleKind := .respondentOriginalFinalOrder
+    respondentWasPresentAtCourt := False
+    initialServiceAuthority := regulation11To32ValidInPersonJoin.authority
+    nonServiceReturn := regulation23ValidAlternativeNonServiceReturn
+    nonServiceAndAlternative := regulation23ValidAlternativeNonServiceFacts
+    identityLink := {
+      serviceEventIdentity := 2303
+      returnEventIdentity := 2303
+      finalOrderIdentityInOrder := 230
+      finalOrderIdentityInAlternativeRequest := 230
+      caseReferenceInOrder := "DVA-23-001"
+      caseReferenceInReturn := "DVA-23-001"
+      intendedRecipientIdentityInOrder := 200
+      intendedRecipientIdentityInReturn := 200
+      serviceRequesterIdentityInRecord := 100
+      serviceRequesterIdentityInNotification := 100
+      serviceRequesterIdentityInForm41 := 100
+      alternativeRequestIdentity := 2341
+      alternativeRequestIdentityInForm41 := 2341
+      alternativeOrderIdentity := 2342
+      alternativeOrderIdentityInForm42 := 2342
+    } }
+
+example : Regulation23AlternativeServiceJoinCompliant
+    regulation23ValidRespondentAlternativeService := by
+  simp [Regulation23AlternativeServiceJoinCompliant,
+    Regulation23AlternativeServiceIdentityLinked,
+    Regulation23Compliant, Regulation32ReturnCompliant,
+    Regulation32NonServiceCompliant, IsRegulation32HandServiceActor,
+    regulation23ValidRespondentAlternativeService,
+    regulation23ValidAlternativeNonServiceReturn,
+    regulation23ValidAlternativeNonServiceFacts,
+    regulation23ValidInterimOrder, regulation11To32ValidInPersonJoin]
+
+def regulation23AlternativeWrongForm41Identity : Regulation23AlternativeServiceJoin :=
+  { regulation23ValidRespondentAlternativeService with
+      identityLink := {
+        regulation23ValidRespondentAlternativeService.identityLink with
+        alternativeRequestIdentityInForm41 := 999
+      } }
+
+example : ¬ Regulation23AlternativeServiceJoinCompliant
+    regulation23AlternativeWrongForm41Identity := by
+  simp [Regulation23AlternativeServiceJoinCompliant,
+    Regulation23AlternativeServiceIdentityLinked, Regulation23Compliant,
+    Regulation32ReturnCompliant, Regulation32NonServiceCompliant,
+    IsRegulation32HandServiceActor, regulation23AlternativeWrongForm41Identity,
+    regulation23ValidRespondentAlternativeService,
+    regulation23ValidAlternativeNonServiceReturn,
+    regulation23ValidAlternativeNonServiceFacts,
+    regulation23ValidInterimOrder, regulation11To32ValidInPersonJoin]
+
+def regulation23AlternativeWrongServiceRequester : Regulation23AlternativeServiceJoin :=
+  { regulation23ValidRespondentAlternativeService with
+      identityLink := {
+        regulation23ValidRespondentAlternativeService.identityLink with
+        serviceRequesterIdentityInForm41 := 999
+      } }
+
+example : ¬ Regulation23AlternativeServiceJoinCompliant
+    regulation23AlternativeWrongServiceRequester := by
+  simp [Regulation23AlternativeServiceJoinCompliant,
+    Regulation23AlternativeServiceIdentityLinked, Regulation23Compliant,
+    Regulation32ReturnCompliant, Regulation32NonServiceCompliant,
+    IsRegulation32HandServiceActor, regulation23AlternativeWrongServiceRequester,
+    regulation23ValidRespondentAlternativeService,
+    regulation23ValidAlternativeNonServiceReturn,
+    regulation23ValidAlternativeNonServiceFacts,
+    regulation23ValidInterimOrder, regulation11To32ValidInPersonJoin]
+
+def regulation23AlternativeMissingForm42 : Regulation23AlternativeServiceJoin :=
+  { regulation23ValidRespondentAlternativeService with
+      nonServiceAndAlternative := {
+        regulation23ValidRespondentAlternativeService.nonServiceAndAlternative with
+        courtOrderCorrespondsSubstantiallyWithForm42 := False
+      } }
+
+example : ¬ Regulation23AlternativeServiceJoinCompliant
+    regulation23AlternativeMissingForm42 := by
+  simp [Regulation23AlternativeServiceJoinCompliant,
+    Regulation23AlternativeServiceIdentityLinked, Regulation23Compliant,
+    Regulation32ReturnCompliant, Regulation32NonServiceCompliant,
+    IsRegulation32HandServiceActor, regulation23AlternativeMissingForm42,
+    regulation23ValidRespondentAlternativeService,
+    regulation23ValidAlternativeNonServiceReturn,
+    regulation23ValidAlternativeNonServiceFacts,
+    regulation23ValidInterimOrder, regulation11To32ValidInPersonJoin]
+
+
 end DomesticViolenceAct
