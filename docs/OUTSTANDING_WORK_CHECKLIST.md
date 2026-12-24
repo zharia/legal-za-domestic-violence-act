@@ -1907,3 +1907,12 @@ Primary-source and hierarchy reconciliation completed for 41 labelled B1 units p
 Source note: `source/b1-primary-source-reconciliation-sections-2-to-3a-2026-12-24.md`. Register commit: `42c0027b8863d4e2727aedf9af96cf5f3beaa100`. A1 remains open; this is not whole-register completion.
 
 **Next:** sections 4 and 4A, with emphasis on nested applicant routes, consent exceptions, electronic lodgement and safety-monitoring notice stages.
+
+
+## Latest A1/B1 source tranche — sections 4 and 4A (24 December 2026)
+
+Primary-source hierarchy reconciled for 49 labelled B1 units plus two section-component headings across ss 4 and 4A. The register records the s 4(1)(b)(i)(aa)/(bb) filing alternatives, the representative-applicant consent exceptions in s 4(3)(b), the independent child route in s 4(4), and the complete nested s 4A notice process. Repository capture duties in ss 4(7)(a) and 4A(9)(b) remain distinct from service and notification; no assumption is made that s 6A has commenced or is operational.
+
+Source note: `source/b1-primary-source-reconciliation-sections-4-and-4a-2026-12-24.md`. Register commit: `9570b3b65f7a8795e2c5369a63e08c37d7619160`. A1 remains open.
+
+**Next:** sections 5 and 5A, with version control for Act 55/2003 and Act 14/2021.
