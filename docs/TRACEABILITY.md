@@ -2300,3 +2300,6 @@ Exact-head full CI [51683788876](https://github.com/zharia/legal-za-domestic-vio
 
 
 **Section 10(1)(a) court-definition link accepted:** exact-head full CI [51684261580](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51684261580) passed for code head `d60f8d202eb93dc7b07eb5c04fd47b5ce7ceb818`, including the executable model inventory. This accepts only the bounded s 10(1)(a) link.
+
+
+**Section 11(1)(a) attendance court-definition link accepted:** exact-head full CI [51684514577](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51684514577) passed for code head `29790f84a120e7b3559e5b6e865f0d195e92a121`, including the executable model inventory. This accepts the discretionary permission/exclusion link only; the remaining s 11 source and semantic review remains open.
