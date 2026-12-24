@@ -5218,3 +5218,10 @@ Positive/negative regressions include a concrete valid flow, a substituted respo
 Source note: `source/regulation-7-form6a-integrated-information-flow-2026-12-24.md`; the R.3289 and Form 6A audit notes were updated. Exact-head full CI [51479331611](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51479331611) passed against code head `03344c1420eef205dd5e69aebd0214f53758d00a`, including pinned Lean build, proof-hole scan and executable model inventory.
 
 **Still open:** D4 required/optional and conditional field semantics; exact field-level source reconciliation; actual capture/storage/service integration; full delegated-instrument source/effect assessment; and independent legal review. R.5966 and AR-089 remain partial.
+## DVA Schedule — CPA s 40(1)(q) person-and-act suspicion identity (24 December 2026)
+
+The CPA s 40(1)(q) Schedule model now binds the peace officer's reasonable-suspicion assessment to the same suspected person and same alleged act classified as (i) domestic violence contemplated by DVA s 1 and (ii) an offence under any law. This closes the prior possibility of combining suspicion about one person/incident with a different person's/act's legal classification. The rule remains suspicion-based; no proof of actual commission is added.
+
+Positive component projection and negative regressions reject a substituted suspected person and substituted suspected act, while retaining the existing wrong-actor, no-suspicion, non-DVA-act and non-offence boundaries. Source unit: `DVA:schedule:CPA:s40(1)(q):L2159`; source note: `source/schedule-cpa-s40-person-act-identity-link-2026-12-24.md`.
+
+Exact-head full CI [51480026364](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51480026364) passed against code head `f24dec479f1aeb55f15dcb156036f0a62090ea20`. Section 20/Schedule remains partial: the other four amendment units still require source-version and semantic gap review, and independent legal review remains outstanding.
