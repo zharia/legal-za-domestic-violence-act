@@ -2,7 +2,7 @@
 
 **Checklist anchor:** A3 — commencement audit  
 **DVA provision:** section 6A, inserted by Act 14 of 2021 section 12; Act 14 section 28; Proclamation R.117 of 2023.  
-**Status:** Lean build passed; full executable model-inventory CI was still running at the time this note was prepared.
+**Status:** exact-head full CI passed on 24 December 2026.
 
 ## Source and legal boundary
 
@@ -35,8 +35,9 @@ Non-empty fields are a minimum structural completeness gate, not authentication.
 ## Code and verification
 
 - Model change: `391c4d6d41c29cefb9303907f70847e32415ecf2`.
-- Regression additions: `d45ee8c9cdec3df29d12172feedfa75e7468136c`.
-- Initial CI exposed a missing decidability instance because the completeness predicate was expressed as a proposition. That attempt was not accepted.
-- The predicate was changed to an executable Boolean and the proofs adjusted. The corrected exact-head workflow is [51611943866](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51611943866), run 4849. At note creation, the Lean build had passed and the executable model-inventory step was still in progress. Do not treat the earlier failed run [51611747521](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51611747521) as verification.
+- Regression additions and compatibility update: `d28c6f7bb874b1aacbf69b9c8ad2feb2d0d9e65e`.
+- First CI attempt [51611747521](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51611747521) exposed the missing decidability instance because the completeness predicate was expressed as a proposition. It was not accepted.
+- Second CI attempt [51611943866](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51611943866) built the model but found one stale Verification.lean reference to the removed permissive theorem. That reference was updated to require the completeness proof.
+- Corrected exact-head full CI [51612370815](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51612370815), run 4856, passed: whitespace check, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
 
 This increment hardens the A3 evidence gate only. A1 remains the earliest incomplete controlling checklist gate; no A1 or whole-Act closure is claimed.
