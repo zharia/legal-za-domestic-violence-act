@@ -1,7 +1,7 @@
 # Section 1 “coercive behaviour” and “controlling behaviour” — B1/B2 reconciliation
 
 **Date:** 24 December 2026  
-**Primary authority:** Domestic Violence Amendment Act 14 of 2021, s 2, Government Gazette 45824, printed folio 4; official enacted text as recorded in the existing Gazette collation.  
+**Primary authority:** Domestic Violence Amendment Act 14 of 2021, s 2, Government Gazette 45824, printed p. 4 for “coercive behaviour” and printed p. 6 for “controlling behaviour”; official enacted text as recorded in the existing Gazette collation.  
 **Existing exact collation:** `source/section-1-new-definitions-capture-through-controlling-behaviour-exact-collation.md`.  
 **Scope:** two adjacent s 1(1) definitions; this note does not claim completion of A1, B1, B2 or A5.
 
@@ -9,7 +9,7 @@
 
 ### “Coercive behaviour”
 
-Canonical parent: `DVA:s1-def:L135:coercive-behaviour`.
+Canonical parent: `DVA:s1-def:L135:coercive-behaviour` (Act 14/2021 s 2, printed p. 4).
 
 The definition is one unnumbered definition parent. Its sentence contains two alternatives joined by “or”; it contains no enacted lettered paragraph children. The first route concerns compelling or forcing the complainant to abstain from conduct they have a lawful right to do. The second concerns compelling or forcing the complainant to do conduct they have a lawful right to abstain from doing. The direction and its corresponding lawful-right condition are inseparable parts of each route.
 
