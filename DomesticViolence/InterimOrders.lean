@@ -17,6 +17,46 @@ def Section5ConsiderationCompliant (f : Section5ConsiderationFacts) : Prop :=
     (f.consideredAsSoonAsReasonablyPossible ∧
       (f.additionalEvidenceReceived → f.additionalEvidenceFormsPartOfRecord))
 
+/-- Per-item section 5(1) record link. When additional evidence is received,
+the record inclusion must refer to that same evidence item. Identity tokens
+correlate model objects only; they do not establish authenticity, admissibility,
+truth or judicial weight. -/
+structure Section5AdditionalEvidenceRecordLink where
+  facts : Section5ConsiderationFacts
+  receivedEvidenceIdentity : Nat
+  recordEvidenceIdentity : Nat
+
+def Section5AdditionalEvidenceRecordLinked
+    (link : Section5AdditionalEvidenceRecordLink) : Prop :=
+  Section5ConsiderationCompliant link.facts ∧
+    (link.facts.additionalEvidenceReceived →
+      link.receivedEvidenceIdentity = link.recordEvidenceIdentity)
+
+theorem section5_additional_evidence_record_requires_same_item
+    (link : Section5AdditionalEvidenceRecordLink)
+    (h : Section5AdditionalEvidenceRecordLinked link)
+    (hReceived : link.facts.additionalEvidenceReceived) :
+    link.receivedEvidenceIdentity = link.recordEvidenceIdentity :=
+  h.2 hReceived
+
+theorem section5_additional_evidence_record_rejects_wrong_item
+    (link : Section5AdditionalEvidenceRecordLink)
+    (h : Section5AdditionalEvidenceRecordLinked link)
+    (hReceived : link.facts.additionalEvidenceReceived)
+    (hMismatch : link.receivedEvidenceIdentity ≠ link.recordEvidenceIdentity) :
+    False :=
+  hMismatch (section5_additional_evidence_record_requires_same_item link h hReceived)
+
+theorem section5_no_additional_evidence_does_not_activate_record_link
+    (link : Section5AdditionalEvidenceRecordLink)
+    (hNoEvidence : ¬ link.facts.additionalEvidenceReceived) :
+    Section5AdditionalEvidenceRecordLinked link := by
+  constructor
+  · intro hApplication
+    exact ⟨by assumption, by intro hReceived; exact False.elim (hNoEvidence hReceived)⟩
+  · intro hReceived
+    exact False.elim (hNoEvidence hReceived)
+
 /-- Section 5(1A)(a): where circumstances permit, the court may direct a
 Family Advocate investigation into the welfare of a child affected by the
 proceedings; the Mediation in Certain Divorce Matters Act applies with
