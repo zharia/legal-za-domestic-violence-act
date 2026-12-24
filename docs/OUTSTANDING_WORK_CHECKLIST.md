@@ -2163,3 +2163,17 @@ The preceding s 2A(2)(c)/s 2B recipient-stage increment passed all stages, inclu
 
 
 **CI status correction:** run [51677977398](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51677977398) also checked out the pre-relocation source and failed in executable inventory with the same declaration-order error (`Section2BCompliant` referenced before declaration). The source relocation is in commit `495179ae33f1151852664bff8f64c28653869e06`. Corrected-head workflow [51678117508](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51678117508), triggered after that correction, is queued. Acceptance remains withheld pending this run's full success.
+
+
+## Protected complainant eligibility and report binding — 25 December 2026
+
+- [x] Add evidence-bearing child, disability and older-person qualification routes.
+- [x] Preserve under-18 child threshold; reject age 18.
+- [x] Require moderate-to-severe limitation for disability status.
+- [x] Delegate older-person status to the imported Older Persons Act qualification; do not invent an age threshold.
+- [x] Bind s 2A protected class and complainant identity to the section 1 target.
+- [x] Bind s 2B protected class and complainant identity to the section 1 target.
+- [x] Add positive and negative regressions for eligibility and report linkage.
+- [ ] Exact-head CI for `1c9f61f235b2405c5514d305edefffa885b99163`.
+
+The previous s 1 definition-to-report increment passed full workflow 51678117508, including executable model inventory. The current increment is not accepted until its own build and inventory pass.
