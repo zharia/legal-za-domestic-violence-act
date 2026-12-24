@@ -16,7 +16,7 @@ The statutory Schedule has four target enactments, with the Protection from Hara
 
 ## Limitations
 
-The external Acts are represented only at the DVA Schedule interface; their full current consolidated semantics and later amendments are not imported. A separate cross-statute version/commencement audit remains required. Regression examples are in `DomesticViolence/Verification.lean`; exact-code CI is pending.
+The external Acts are represented only at the DVA Schedule interface; their full current consolidated semantics and later amendments are not imported. A separate cross-statute version/commencement audit remains required. Regression examples are in `DomesticViolence/Verification.lean`. The CPA s 40(1)(q) person/act identity refinement passed exact-head full CI [51480026364](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51480026364), code head `f24dec479f1aeb55f15dcb156036f0a62090ea20`; the other Schedule limbs remain partially formalised.
 
 
 ## Schedule inventory correction — 23 December 2026
