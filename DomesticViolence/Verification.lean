@@ -19634,7 +19634,7 @@ example : Regulation20RemovalOrderTo32ServiceJoinCompliant
   simp [Regulation20RemovalOrderTo32ServiceJoinCompliant,
     Regulation20RemovalOrderIdentityLinked, regulation20ValidRemovalOrderJoin,
     regulation20ValidRemovalChallenge, GoodCauseAssessment.CourtDetermined, Regulation20Compliant,
-    regulation11To32ValidElectronicJoin, Regulation32Compliant,
+    regulation11To32ValidElectronicJoin, regulation11To32ValidInPersonJoin, Regulation32Compliant,
     Regulation32AuthorityCompliant, Regulation32ReturnCompliant,
     Regulation32ElectronicCompliant, Regulation32NonServiceCompliant,
     Regulation32AmendedDocumentCompliant]
