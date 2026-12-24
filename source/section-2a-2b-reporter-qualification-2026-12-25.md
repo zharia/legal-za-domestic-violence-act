@@ -64,3 +64,8 @@ Exact-head workflow [51676394246](https://github.com/zharia/legal-za-domestic-vi
 ### Boundaries
 
 The reporter identity and age are model inputs, not independently authenticated evidence. The protection path does not establish real-world good faith or the truth of a report. The s 2B(4) link formalises statutory offence conditions only; it does not decide criminal fault, admissibility, prosecution or guilt. The DVA remains incompletely formalised; A1, A3 and independent legal review remain open.
+
+
+### Verification correction — section 4 consumer field boundary
+
+The first follow-up exact-head run [51676394246](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51676394246) passed the full Lean build but failed when four section 4 representative tests attempted to read reporterQualification from Section4RepresentativeFunctionaryDefinitionLink. That structure has its own qualification field; only the section 2A reporter link uses reporterQualification. Restored the section 4 field in code commit 114504e8da4090e66c227ce48c0dd235c0a9bc3c2. Corrected exact-head workflow [51676576954](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51676576954) is running. Acceptance remains withheld.
