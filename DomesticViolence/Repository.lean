@@ -142,12 +142,12 @@ present. Non-empty strings are a minimum completeness gate; the source
 audit must still establish that the values identify a genuine Presidential
 proclamation expressly commencing section 6A. -/
 def Section6AProclamationEvidenceComplete
-    (evidence : Section6AProclamationEvidence) : Prop :=
-  evidence.proclamationNoticeNumber ≠ "" ∧
-  evidence.governmentGazetteNumber ≠ "" ∧
-  evidence.gazettePublicationDate ≠ "" ∧
-  evidence.expressSection6ACommencementDate ≠ "" ∧
-  evidence.officialGazetteSource ≠ ""
+    (evidence : Section6AProclamationEvidence) : Bool :=
+  evidence.proclamationNoticeNumber != "" &&
+  evidence.governmentGazetteNumber != "" &&
+  evidence.gazettePublicationDate != "" &&
+  evidence.expressSection6ACommencementDate != "" &&
+  evidence.officialGazetteSource != ""
 
 /-- A commencement status is derived from complete, specific Presidential
 proclamation evidence, not merely from the presence of an evidence-shaped
@@ -169,14 +169,14 @@ theorem section6a_no_proclamation_evidence_means_not_commenced :
 
 theorem section6a_incomplete_proclamation_evidence_does_not_commence
     (evidence : Section6AProclamationEvidence)
-    (h : ¬ Section6AProclamationEvidenceComplete evidence) :
+    (h : Section6AProclamationEvidenceComplete evidence = false) :
     section6AStatusFromEvidence (some evidence) =
       .awaitingPresidentialProclamation := by
   simp [section6AStatusFromEvidence, h]
 
 theorem section6a_complete_proclamation_evidence_changes_status
     (evidence : Section6AProclamationEvidence)
-    (h : Section6AProclamationEvidenceComplete evidence) :
+    (h : Section6AProclamationEvidenceComplete evidence = true) :
     section6AStatusFromEvidence (some evidence) = .commenced := by
   simp [section6AStatusFromEvidence, h]
 
@@ -190,7 +190,7 @@ example :
           expressSection6ACommencementDate := "1 January 2030"
           officialGazetteSource := "" }) =
       .awaitingPresidentialProclamation := by
-  simp [section6AStatusFromEvidence, Section6AProclamationEvidenceComplete]
+  rfl
 
 /-- The existing current-state constant is an explicit evidence snapshot:
 no section 6A proclamation was verified in the official-source audit dated
