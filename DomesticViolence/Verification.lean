@@ -8906,6 +8906,77 @@ example : ¬ Section4CourtDefinitionLinkedPermitted
     section4ValidCourtDefinitionLink, IsDvaCourt]
 
 
+
+/-! ## Section 5B court-definition consumer regressions -/
+
+def section5bValidCourtLink : Section5BCourtDefinitionLink :=
+  { proceedingsCourtIdentity := 550
+    powerExercisingCourtIdentity := 550
+    qualificationIdentity := 550
+    courtQualification := {
+      isMagistratesCourt := True
+      isForDistrict := True
+      contemplatedByMagistratesCourtsAct := True
+      districtIdentity := 55 } }
+
+def section5bValidAdjournment : Section5BAdjournmentFacts :=
+  { section4ApplicationMade := True
+    necessaryToDetermineWhetherRespondentDisclosedCommunication := True
+    courtAdjournsProceedings := True }
+
+example : Section5BAdjournmentCourtDefinitionCompliant
+    section5bValidCourtLink section5bValidAdjournment := by
+  simp [Section5BAdjournmentCourtDefinitionCompliant,
+    section5bValidCourtLink, section5bValidAdjournment,
+    Section5BCourtDefinitionLinked, IsDvaCourt]
+
+def section5bNonMagistratesCourtLink : Section5BCourtDefinitionLink :=
+  { section5bValidCourtLink with
+      courtQualification.isMagistratesCourt := False }
+
+example : ¬ Section5BAdjournmentCourtDefinitionCompliant
+    section5bNonMagistratesCourtLink section5bValidAdjournment := by
+  simp [Section5BAdjournmentCourtDefinitionCompliant,
+    section5bNonMagistratesCourtLink, section5bValidAdjournment,
+    Section5BCourtDefinitionLinked, IsDvaCourt]
+
+def section5bMismatchedCourtLink : Section5BCourtDefinitionLink :=
+  { section5bValidCourtLink with powerExercisingCourtIdentity := 551 }
+
+example : ¬ Section5BAdjournmentCourtDefinitionCompliant
+    section5bMismatchedCourtLink section5bValidAdjournment := by
+  simp [Section5BAdjournmentCourtDefinitionCompliant,
+    section5bMismatchedCourtLink, section5bValidAdjournment,
+    Section5BCourtDefinitionLinked, IsDvaCourt]
+
+def section5bNoAdjournment : Section5BAdjournmentFacts :=
+  { section5bValidAdjournment with courtAdjournsProceedings := False }
+
+example : Section5BAdjournmentCourtDefinitionCompliant
+    section5bNonMagistratesCourtLink section5bNoAdjournment := by
+  simp [Section5BAdjournmentCourtDefinitionCompliant,
+    section5bNoAdjournment]
+
+def section5bValidDirectionGateway : Section5BDirectionGateway :=
+  { section4ApplicationMade := True
+    electronicCommunicationUsedToCommitDomesticViolence := True
+    necessaryToDetermineWhetherRespondentDisclosedCommunication := True
+    providerBelievedAbleToFurnishParticulars := True }
+
+example : Section5BDirectionCourtLinkedPermitted
+    section5bValidCourtLink section5bValidDirectionGateway := by
+  simp [Section5BDirectionCourtLinkedPermitted,
+    Section5BDirectionPermitted, Section5BCourtDefinitionLinked,
+    IsDvaCourt, section5bValidCourtLink, section5bValidDirectionGateway]
+
+example : ¬ Section5BDirectionCourtLinkedPermitted
+    section5bNonMagistratesCourtLink section5bValidDirectionGateway := by
+  simp [Section5BDirectionCourtLinkedPermitted,
+    Section5BDirectionPermitted, Section5BCourtDefinitionLinked,
+    IsDvaCourt, section5bNonMagistratesCourtLink,
+    section5bValidDirectionGateway]
+
+
 end DomesticViolenceAct
 
 
