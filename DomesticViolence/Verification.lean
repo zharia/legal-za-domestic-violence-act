@@ -2457,7 +2457,7 @@ balance-of-probabilities finding after evidence is considered. -/
 example (f : Section6NoAppearanceWithoutInterim)
     (h : Section6FinalOrderMustIssueWithoutInterimNonAppearance f) :
     f.hearingHeld ∧ f.balanceOfProbabilitiesDomesticViolenceFinding :=
-  ⟨h.2.2.1, h.2.2.2.2.2⟩
+  ⟨h.2.2.1, h.2.2.2.2.2.2⟩
 
 /-- Section 6(2): a factual dispute plus a party's adjournment application
 requires both adjournment and extension of the interim order. -/
@@ -9941,6 +9941,60 @@ example : Section6FurtherEvidenceLifecycleCompliant
       recordedAtStage := .section5InitialConsideration
       evidenceFormsPartOfProceedingsRecord := False } := by
   simp [Section6FurtherEvidenceLifecycleCompliant]
+
+
+
+/-! ## Section 6(1A) and (2): further evidence remains court-directed -/
+
+/-- The no-interim route does not require further oral/affidavit evidence
+when the court has not directed it. Prior s 5(1) evidence remains required. -/
+example : Section6FinalOrderMustIssueWithoutInterimNonAppearance
+    { respondentDidNotAppearOnSection5_4ReturnDate := True
+      properServiceEffected := True
+      hearingHeld := True
+      priorSection5_1EvidenceConsidered := True
+      courtDirectsFurtherEvidence := False
+      furtherAffidavitOrOralEvidenceConsidered := False
+      balanceOfProbabilitiesDomesticViolenceFinding := True } := by
+  simp [Section6FinalOrderMustIssueWithoutInterimNonAppearance]
+
+/-- Where the court directs further evidence, the directed evidence must
+be considered on the no-interim route. -/
+example : ¬ Section6FinalOrderMustIssueWithoutInterimNonAppearance
+    { respondentDidNotAppearOnSection5_4ReturnDate := True
+      properServiceEffected := True
+      hearingHeld := True
+      priorSection5_1EvidenceConsidered := True
+      courtDirectsFurtherEvidence := True
+      furtherAffidavitOrOralEvidenceConsidered := False
+      balanceOfProbabilitiesDomesticViolenceFinding := True } := by
+  simp [Section6FinalOrderMustIssueWithoutInterimNonAppearance]
+
+/-- The opposed-hearing route likewise does not force further evidence
+where the court has not directed it. -/
+example : Section6OpposedHearingCompliant
+    { respondentAppearsToOppose := True
+      priorSection5_1EvidenceConsidered := True
+      courtDirectsFurtherEvidence := False
+      furtherAffidavitOrOralEvidenceConsidered := False
+      disputeOfFactExists := False
+      partyAppliesForAdjournment := False
+      proceedingsAdjourned := False
+      interimOrderExtended := False } := by
+  simp [Section6OpposedHearingCompliant]
+
+/-- If further evidence is directed at the opposed hearing, its consideration
+is required; the direction itself remains discretionary. -/
+example : ¬ Section6OpposedHearingCompliant
+    { respondentAppearsToOppose := True
+      priorSection5_1EvidenceConsidered := True
+      courtDirectsFurtherEvidence := True
+      furtherAffidavitOrOralEvidenceConsidered := False
+      disputeOfFactExists := False
+      partyAppliesForAdjournment := False
+      proceedingsAdjourned := False
+      interimOrderExtended := False } := by
+  simp [Section6OpposedHearingCompliant]
 
 
 end DomesticViolenceAct
