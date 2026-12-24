@@ -2126,3 +2126,6 @@ Source/implementation record: source/section-5b-provider-chain-and-section-17-ac
 - [ ] Accept exact-head CI including executable model inventory for code head 0150674cf111d196c227ce48c0dd235c0a9bc3c2; workflow [51676394246](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51676394246) is queued.
 
 The previous exact-head run 51676005079 failed in Verification.lean because fixtures and occupational consumer tests still used the old s 2A link fields. Those verification consumers are now reconciled. Do not mark the tranche accepted until the new exact-head workflow passes every stage.
+
+
+**Verification correction — 25 December 2026:** run 51676394246 failed after the full build because four section 4 representative verification tests were incorrectly rewritten to use the section 2A reporterQualification field. Restored their section 4-specific qualification field in commit 114504e8da4090e66c227ce48c0dd235c0a9bc3c2. Corrected exact-head run [51676576954](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51676576954) is running; acceptance remains unchecked.
