@@ -1039,3 +1039,6 @@ The s 1 “court” definition is now linked to the three mandatory final-order 
 
 
 **Section 7 court-definition consumer:** the section 1 DVA-court qualification now applies to s 7(1) prohibition terms and the exercised s 7(2) additional-condition, weapon-seizure and peace-officer-accompaniment powers. Discretionary powers remain optional and retain their separate necessity and actor/item requirements. Source: [section 7 court-definition link](source/section-1-court-definition-section-7-order-powers-link-2026-12-25.md). Code head `0763c8b5c4ca4ec6a96f2896965df8c8259a5149`; exact-head CI pending.
+
+
+**Section 8(1) court-definition consumer:** the s 1 DVA-court qualification is now joined to the court issuing the underlying protection order and the court making the warrant authorisation/suspension order. It activates only when a s 5(2) or s 6 order has issued; the prescribed-form and suspension conditions remain distinct. Source: [section 8 court-definition link](source/section-1-court-definition-section-8-warrant-link-2026-12-25.md). Code head `18a29631d45da9b3635c15695227812640f092cb`; exact-head CI pending.
