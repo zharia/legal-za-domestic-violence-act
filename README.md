@@ -1062,3 +1062,6 @@ The s 1 “court” definition is now linked to the three mandatory final-order 
 
 
 **Section 11(1)(a) attendance link verified:** exact-head full CI [51684514577](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51684514577) passed, including the executable model inventory. The discretionary permission/exclusion link is accepted; s 11 remains partial.
+
+
+**Respondent definition consumer:** the section 1 respondent assessment is now bound to an actually issued interim or final protection order for the same complainant/respondent pair. An application or allegation alone does not activate the defined status. Source: [respondent issued-order link](source/section-1-respondent-definition-issued-order-link-2026-12-25.md). Code head `510e145c5233b70ca944efa858fe4474f8d3b2c4`; exact-head CI pending.
