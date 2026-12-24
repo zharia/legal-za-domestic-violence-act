@@ -1944,3 +1944,10 @@ Source note: `source/b1-primary-source-reconciliation-sections-4-and-4a-2026-12-
 35 labelled units in s 7 now have primary-Gazette amendment-version and parent-child hierarchy dispositions. The tranche distinguishes Act 14/2021's four operations from retained ss 7(3), (4) and (6), and preserves the paragraph (gA), the new (4A) PTSAA sequence, s 7(5)'s necessity exception and child non-disclosure rule, and s 7(7)'s distinct safeguards. See `source/b1-primary-source-reconciliation-section-7-2026-12-24.md`.
 
 **Acceptance boundary:** B1 hierarchy only; B2 semantic acceptance and full retained-text review remain open. No s 6A cross-reference exists in s 7. Next source tranche: s 8.
+
+
+## Latest B1 source-unit increment — section 8 (24 December 2026)
+
+21 labelled units in s 8 now have primary-Gazette amendment-version and parent-child hierarchy dispositions. The tranche separates the mandatory warrant order and suspension, retained warrant-duration and replacement rules, arrest and notice alternatives, notice contents and evidentiary effect, harm-assessment factors, and the separate complainant charge-information duty. See `source/b1-primary-source-reconciliation-section-8-2026-12-24.md`.
+
+**Acceptance boundary:** B1 hierarchy only; B2/A5 must still verify the complete warrant lifecycle and event/actor links. No Lean source changed. Next source tranche: s 9.
