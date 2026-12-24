@@ -11719,10 +11719,15 @@ example :
 
 example :
     Regulation25Compliant
-      { warrantCorrespondsSubstantiallyWithForm33 := True
+      { warrantAuthorisedAndIssuedByCourt := True
+        warrantCorrespondsSubstantiallyWithForm33 := True
         capturedOnICMSOnDayOfIssue := True
         uploadedToRepositoryWithRelevantInformation := True
-        certifiedWarrantAndProtectionOrderSentToChosenPoliceStation := True } := by
+        certifiedCopyOfWarrantSentToChosenPoliceStation := True
+        copyOfProtectionOrderSentToChosenPoliceStation := True
+        protectionOrderCopyCertifiedIfHandDelivered := True
+        submissionMode := .handDelivery
+        submissionOnDayOfIssue := True } := by
   simp [Regulation25Compliant]
 
 example :
@@ -20827,6 +20832,109 @@ example : ¬ Regulation24AlternativeServiceJoinCompliant
     regulation23ValidAlternativeNonServiceReturn,
     regulation23ValidAlternativeNonServiceFacts,
     regulation11To32ValidInPersonJoin]
+
+
+
+
+/-! ## Regulation 25 Form 33 warrant, same-day capture and police delivery -/
+
+def regulation25ValidWarrantIssue : Regulation25WarrantIssue :=
+  { warrantAuthorisedAndIssuedByCourt := True
+    warrantCorrespondsSubstantiallyWithForm33 := True
+    capturedOnICMSOnDayOfIssue := True
+    uploadedToRepositoryWithRelevantInformation := True
+    certifiedCopyOfWarrantSentToChosenPoliceStation := True
+    copyOfProtectionOrderSentToChosenPoliceStation := True
+    protectionOrderCopyCertifiedIfHandDelivered := True
+    submissionMode := .handDelivery
+    submissionOnDayOfIssue := True }
+
+def regulation25ValidWarrantJoin : Regulation25WarrantJoin :=
+  { warrant := regulation25ValidWarrantIssue
+    identityLink := {
+      protectionOrderIdentity := 250
+      protectionOrderIdentityInWarrant := 250
+      protectionOrderIdentityInRepository := 250
+      protectionOrderIdentityInPoliceBundle := 250
+      warrantIdentity := 251
+      warrantIdentityInICMS := 251
+      warrantIdentityInRepository := 251
+      warrantIdentityInPoliceBundle := 251
+      caseIdentity := 2500
+      caseIdentityInWarrant := 2500
+      caseIdentityInICMS := 2500
+      caseIdentityInRepository := 2500
+      caseIdentityInPoliceBundle := 2500
+      complainantIdentityInOrder := 100
+      complainantIdentityInStationChoice := 100
+      chosenPoliceStationIdentity := 252
+      chosenPoliceStationIdentityInSubmission := 252
+      issueDay := 20261224
+      icmsCaptureDay := 20261224
+      repositoryUploadDay := 20261224
+      policeSubmissionDay := 20261224
+    } }
+
+example : Regulation25WarrantJoinCompliant regulation25ValidWarrantJoin := by
+  simp [Regulation25WarrantJoinCompliant, Regulation25WarrantIdentityLinked,
+    Regulation25Compliant, regulation25ValidWarrantJoin,
+    regulation25ValidWarrantIssue]
+
+def regulation25WrongChosenStation : Regulation25WarrantJoin :=
+  { regulation25ValidWarrantJoin with
+      identityLink := {
+        regulation25ValidWarrantJoin.identityLink with
+        chosenPoliceStationIdentityInSubmission := 999
+      } }
+
+example : ¬ Regulation25WarrantJoinCompliant regulation25WrongChosenStation := by
+  simp [Regulation25WarrantJoinCompliant, Regulation25WarrantIdentityLinked,
+    Regulation25Compliant, regulation25WrongChosenStation,
+    regulation25ValidWarrantJoin, regulation25ValidWarrantIssue]
+
+def regulation25WrongWarrantInPoliceBundle : Regulation25WarrantJoin :=
+  { regulation25ValidWarrantJoin with
+      identityLink := {
+        regulation25ValidWarrantJoin.identityLink with
+        warrantIdentityInPoliceBundle := 999
+      } }
+
+example : ¬ Regulation25WarrantJoinCompliant
+    regulation25WrongWarrantInPoliceBundle := by
+  simp [Regulation25WarrantJoinCompliant, Regulation25WarrantIdentityLinked,
+    Regulation25Compliant, regulation25WrongWarrantInPoliceBundle,
+    regulation25ValidWarrantJoin, regulation25ValidWarrantIssue]
+
+def regulation25NotSameDay : Regulation25WarrantJoin :=
+  { regulation25ValidWarrantJoin with
+      identityLink := {
+        regulation25ValidWarrantJoin.identityLink with
+        policeSubmissionDay := 20261225
+      } }
+
+example : ¬ Regulation25WarrantJoinCompliant regulation25NotSameDay := by
+  simp [Regulation25WarrantJoinCompliant, Regulation25WarrantIdentityLinked,
+    Regulation25Compliant, regulation25NotSameDay,
+    regulation25ValidWarrantJoin, regulation25ValidWarrantIssue]
+
+def regulation25HandDeliveryWithoutCertifiedOrderCopy : Regulation25WarrantIssue :=
+  { regulation25ValidWarrantIssue with
+      protectionOrderCopyCertifiedIfHandDelivered := False }
+
+example : ¬ Regulation25Compliant
+    regulation25HandDeliveryWithoutCertifiedOrderCopy := by
+  simp [Regulation25Compliant,
+    regulation25HandDeliveryWithoutCertifiedOrderCopy,
+    regulation25ValidWarrantIssue]
+
+def regulation25ElectronicSubmission : Regulation25WarrantIssue :=
+  { regulation25ValidWarrantIssue with
+      submissionMode := .electronic
+      protectionOrderCopyCertifiedIfHandDelivered := False }
+
+example : Regulation25Compliant regulation25ElectronicSubmission := by
+  simp [Regulation25Compliant, regulation25ElectronicSubmission,
+    regulation25ValidWarrantIssue]
 
 
 end DomesticViolenceAct

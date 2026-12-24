@@ -1411,19 +1411,85 @@ def Regulation24Compliant (n : Regulation24ExtendedDateNotice) : Prop :=
      n.clerkApproachesCourtForAlternativeService ∧
      n.forms40And41CapturedOnICMSAndRepositoryAfterService))
 
-/-- Regulation 25: Form 33 warrant and same-day ICMS/repository capture and
-delivery to the police station selected by the complainant. -/
+/-- Regulation 25(2)(c): the clerk forwards by hand or electronically.
+A hand-delivered protection-order copy must also satisfy Regulation 32(2)(b). -/
+inductive Regulation25PoliceSubmissionMode
+  | handDelivery
+  | electronic
+  deriving DecidableEq, Repr
+
+/-- Regulation 25: Form 33 warrant, court issue, same-day capture and
+separate warrant/order documents sent to the complainant's chosen station. -/
 structure Regulation25WarrantIssue where
+  warrantAuthorisedAndIssuedByCourt : Prop
   warrantCorrespondsSubstantiallyWithForm33 : Prop
   capturedOnICMSOnDayOfIssue : Prop
   uploadedToRepositoryWithRelevantInformation : Prop
-  certifiedWarrantAndProtectionOrderSentToChosenPoliceStation : Prop
+  certifiedCopyOfWarrantSentToChosenPoliceStation : Prop
+  copyOfProtectionOrderSentToChosenPoliceStation : Prop
+  protectionOrderCopyCertifiedIfHandDelivered : Prop
+  submissionMode : Regulation25PoliceSubmissionMode
+  submissionOnDayOfIssue : Prop
 
 def Regulation25Compliant (w : Regulation25WarrantIssue) : Prop :=
+  w.warrantAuthorisedAndIssuedByCourt ∧
   w.warrantCorrespondsSubstantiallyWithForm33 ∧
   w.capturedOnICMSOnDayOfIssue ∧
   w.uploadedToRepositoryWithRelevantInformation ∧
-  w.certifiedWarrantAndProtectionOrderSentToChosenPoliceStation
+  w.certifiedCopyOfWarrantSentToChosenPoliceStation ∧
+  w.copyOfProtectionOrderSentToChosenPoliceStation ∧
+  (w.submissionMode = .handDelivery →
+    w.protectionOrderCopyCertifiedIfHandDelivered) ∧
+  w.submissionOnDayOfIssue
+
+structure Regulation25WarrantIdentityLink where
+  protectionOrderIdentity : Nat
+  protectionOrderIdentityInWarrant : Nat
+  protectionOrderIdentityInRepository : Nat
+  protectionOrderIdentityInPoliceBundle : Nat
+  warrantIdentity : Nat
+  warrantIdentityInICMS : Nat
+  warrantIdentityInRepository : Nat
+  warrantIdentityInPoliceBundle : Nat
+  caseIdentity : Nat
+  caseIdentityInWarrant : Nat
+  caseIdentityInICMS : Nat
+  caseIdentityInRepository : Nat
+  caseIdentityInPoliceBundle : Nat
+  complainantIdentityInOrder : Nat
+  complainantIdentityInStationChoice : Nat
+  chosenPoliceStationIdentity : Nat
+  chosenPoliceStationIdentityInSubmission : Nat
+  issueDay : Nat
+  icmsCaptureDay : Nat
+  repositoryUploadDay : Nat
+  policeSubmissionDay : Nat
+
+structure Regulation25WarrantJoin where
+  warrant : Regulation25WarrantIssue
+  identityLink : Regulation25WarrantIdentityLink
+
+def Regulation25WarrantIdentityLinked (j : Regulation25WarrantJoin) : Prop :=
+  let l := j.identityLink
+  l.protectionOrderIdentity = l.protectionOrderIdentityInWarrant ∧
+  l.protectionOrderIdentity = l.protectionOrderIdentityInRepository ∧
+  l.protectionOrderIdentity = l.protectionOrderIdentityInPoliceBundle ∧
+  l.warrantIdentity = l.warrantIdentityInICMS ∧
+  l.warrantIdentity = l.warrantIdentityInRepository ∧
+  l.warrantIdentity = l.warrantIdentityInPoliceBundle ∧
+  l.caseIdentity = l.caseIdentityInWarrant ∧
+  l.caseIdentity = l.caseIdentityInICMS ∧
+  l.caseIdentity = l.caseIdentityInRepository ∧
+  l.caseIdentity = l.caseIdentityInPoliceBundle ∧
+  l.complainantIdentityInOrder = l.complainantIdentityInStationChoice ∧
+  l.chosenPoliceStationIdentity = l.chosenPoliceStationIdentityInSubmission ∧
+  l.issueDay = l.icmsCaptureDay ∧
+  l.issueDay = l.repositoryUploadDay ∧
+  l.issueDay = l.policeSubmissionDay
+
+def Regulation25WarrantJoinCompliant (j : Regulation25WarrantJoin) : Prop :=
+  Regulation25Compliant j.warrant ∧
+  Regulation25WarrantIdentityLinked j
 
 /-- Regulation 26: second/further warrant requires Form 34 affidavit grounds;
 the clerk then captures, sends the warrant/order to the chosen station and
