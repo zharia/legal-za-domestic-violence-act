@@ -342,3 +342,8 @@ The sole unnumbered s 16 sentence is now a distinct B1 source unit. The whole se
 ### A1/B1 source-unit hierarchy reconciliation — section 18 (24 December 2026)
 
 The B1 ledger's section 18 component is now reconciled against the distinct Act 1/2011 and Act 14/2021 amendment operations. The version boundary is component-specific: s 18(1), (2) and (4)(a) use the 2021 replacement; s 18(4)(b) and s 18(5)(c)–(d) retain the 2011 replacement; s 18(3) and s 18(5)(a)–(b) remain original. Two unnumbered s 18(1) clauses—the shared offence-scope connector and the authorisation exception—are separate B1 source units. The s 18(5)(d)(iii)-only enacted text is preserved against a later display variant. Source note: `b1-primary-source-reconciliation-section-18-2026-12-24.md`. B2 semantic work and A1 global source-currency/discrepancy work remain open.
+
+
+### A1/B1 source-unit hierarchy reconciliation — section 18A (24 December 2026)
+
+Section 18A is a new provision inserted by Act 14/2021 s 24, effective 14 April 2023. The B1 hierarchy reconciles the four sibling subsections: Director-General issuance/Gazette publication, Ministerial prior Parliamentary submission, disciplinary-content requirement and like-manner amendment/withdrawal. Section 19A's separate 28 January 2022 commencement and 12-month deadline are not imported into s 18A. Source note: `b1-primary-source-reconciliation-section-18a-2026-12-24.md`. B2 semantic review, A1 global source-currency/discrepancy work and independent review remain open.
