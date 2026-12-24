@@ -5939,3 +5939,6 @@ The accepted combined head includes:
 **Regressions:** positive interim order; wrong respondent; unissued order; wrong complainant.
 
 **Source:** `source/section-1-respondent-definition-issued-order-link-2026-12-25.md`. **Code head:** `510e145c5233b70ca944efa858fe4474f8d3b2c4`. Exact-head CI pending.
+
+
+**Respondent definition verification:** exact-head full CI [51685214684](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51685214684) passed for code head `510e145c5233b70ca944efa858fe4474f8d3b2c4`, including executable model inventory. The bounded respondent-to-issued-order identity link is accepted; wider respondent consumer and source-version review remain open.
