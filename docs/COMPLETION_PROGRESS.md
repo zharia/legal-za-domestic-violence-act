@@ -5888,3 +5888,19 @@ The exact-head run [51630188035](https://github.com/zharia/legal-za-domestic-vio
 **Work completed:** Added `Section9CourtDefinitionLink` and wrappers for the s 9(1) seizure order, other-weapon court-determined custody period and court-ordered return. The proceeding court, decision court and qualification record must identify the same `IsDvaCourt). Existing evidence grounds, weapon class, identity, retention and return conditions remain distinct. Regressions cover positive qualification, non-Magistrates' Court, mismatched return court and no-seizure boundary.
 
 **Source:** `source/section-1-court-definition-section-9-seizure-return-link-2026-12-25.md`. **Code head:** `fdb3d62d27d9795148f1541ac836620563b8da0c`. Exact-head CI pending; do not mark accepted until the executable inventory passes. Forfeiture and other s 9 court uses remain open.
+
+
+## 25 December 2026 — combined exact-head verification accepted
+
+**Code head:** `fdb3d62d27d9795148f1541ac836620563b8da0c`.  
+**CI:** [51683788876](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51683788876) — passed all stages: patch whitespace, proof-hole scan, Lake workspace resolution, full Lean build and executable model inventory.
+
+The accepted combined head includes:
+- s 3A supported-evidence requirements for suspicion and force necessity, negative regressions, and constructive divergence examples against National Instruction 7/1999 topic 10(2);
+- s 5C section 1 court-definition link;
+- s 6 final-order/hearing court-definition links and corrected discretionary discharge polarity under s 6(2A)(b);
+- s 7 prohibition/additional-condition/weapon/peace-officer court-definition links;
+- s 8(1) warrant authorisation court-definition link; and
+- s 9 seizure/custody/return court-definition link.
+
+**Acceptance boundary:** exact-head CI verifies these bounded Lean increments, not the truth of external facts, legal interpretations, incorporated enactment versions, commencement uncertainties, all statutory provisions or the complete DVA formalisation. A5, A1/B1/B2, A3 and independent South African legal review remain open.
