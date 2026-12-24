@@ -1001,3 +1001,6 @@ The model binds record identities and supplied qualification evidence; it does n
 
 
 **U-093 CI correction:** initial run [51688120381](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51688120381) passed the full Lean build but executable inventory found a declaration-order error: the new declaration link referenced the versioned offence type before its declaration. The evidence interface was moved below the versioned offence definition in `19eb7bb8a33a1ce57a6f5c084d6a3408ed080c17`. Latest exact-head CI [51688352232](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51688352232) is queued. No statutory predicate was changed.
+
+
+**U-093 acceptance:** exact-head full CI [51688352232](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51688352232) passed for combined code head `19eb7bb8a33a1ce57a6f5c084d6a3408ed080c17`, including executable model inventory. The bounded s 8(4)(a) affidavit and post-3-April-2024 declaration/application/declarant links are accepted. Criminal proof, document authenticity, evidential reliability and independent legal review remain open.
