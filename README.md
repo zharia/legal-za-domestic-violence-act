@@ -995,3 +995,8 @@ Added incident and complainant identity fields to the section 2A and section 2B 
 
 
 **CI status correction:** run [51677977398](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51677977398) also checked out the pre-relocation source and failed in executable inventory with the same declaration-order error (`Section2BCompliant` referenced before declaration). The source relocation is in commit `495179ae33f1151852664bff8f64c28653869e06`. Corrected-head workflow [51678117508](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51678117508), triggered after that correction, is queued. Acceptance remains withheld pending this run's full success.
+
+
+## Protected complainant qualification — sections 1, 2A and 2B (25 December 2026)
+
+Added `VulnerableComplainantQualification` and report links for both s 2A and s 2B. The child route uses the Act's under-18 threshold; disability requires evidence of a moderate-to-severe limitation; older-person status is supplied through an explicit qualification under the Older Persons Act, without inventing an age threshold. The report's protected-class label, complainant identity and section 1 definition target must all identify the same qualified person. Regressions cover all three qualifying categories, age 18 rejection, insufficient disability limitation, failed imported older-person qualification, s 2A positive and identity mismatch, and s 2B positive and class mismatch. Code head `1c9f61f235b2405c5514d305edefffa885b99163`; exact-head CI pending. Previous report-definition increment passed workflow [51678117508](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51678117508), including model inventory.
