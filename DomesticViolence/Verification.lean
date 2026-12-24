@@ -10292,6 +10292,22 @@ example : ¬ Section5BRemovalChallengeEvidenceLinkedCompliant
     section5BRemovalChallengeBaseFacts,
     GoodCauseAssessment.CourtDetermined]
 
+
+/-- No challenge means the provider-identity fields are inactive; the
+model must not manufacture an identity-continuity duty for a procedure
+that was never invoked. -/
+example : Section5BRemovalChallengeProviderIdentityLinked
+    { facts := { section5BRemovalChallengeBaseFacts with
+        providerAppliesToVaryOrSetAside := False }
+      removalOrderRecipientIdentity := 501
+      providerServedWithOrderIdentity := 502
+      challengeApplicantProviderIdentity := 503
+      outcomeNotifiedProviderIdentity := 504 } := by
+  simp [Section5BRemovalChallengeProviderIdentityLinked,
+    Section5BRemovalChallengeInTime, Section5BRemovalChallengeCompliant,
+    section5BRemovalChallengeBaseFacts,
+    GoodCauseAssessment.CourtDetermined]
+
 end DomesticViolenceAct
 
 
