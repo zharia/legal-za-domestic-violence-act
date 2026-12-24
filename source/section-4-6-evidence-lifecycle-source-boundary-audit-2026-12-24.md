@@ -112,3 +112,7 @@ The source-to-model review exposed an asymmetry in the first lifecycle predicate
 - the route-level s 6(1A)/s 6(2) wrappers continue to require their direction flags to match and, where evidence is adduced, require consideration.
 
 This is a lifecycle correction, not a claim that evidence outside a direction can never be received under another procedural power. It concerns only the modelled s 6 further-evidence route. Authentication, admissibility, truth, weight and merits remain outside this identity/stage contract.
+
+### Verification of the direction/adduction refinement
+
+The section 6 predicate and its new direction-without-adduction / adduction-without-direction regressions passed exact-head workflow [51671994135](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51671994135) at code head 48eae680d2473ba42a9faa2234bc2b46b71a8def. All stages passed, including the executable model inventory. This run verifies the s 6 refinement before the subsequent, separate U-082 duplicate-identity change; it is not verification of the later combined head.
