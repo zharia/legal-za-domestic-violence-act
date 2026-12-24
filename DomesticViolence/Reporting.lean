@@ -419,4 +419,57 @@ theorem section2b_failure_offence_requires_trigger_and_omission
     ¬ f.reportMadeAsSoonAsPossible := h
 
 
+/-- Section 2B(3): bind the protection record to the same adult identity
+whose age qualifies the residual reporter. The good-faith protection and
+the interests-of-justice confidentiality exception remain separate. -/
+structure Section2BReportingProtectionAdultReporterLink where
+  protectionLink : Section2BReportingProtectionLink
+  adultQualification : Section2BAdultReporterQualification
+
+def Section2BReportingProtectionAdultReporterLinked
+    (link : Section2BReportingProtectionAdultReporterLink) : Prop :=
+  Section2BReportingProtectionLinked link.protectionLink ∧
+    link.protectionLink.reportFacts.reporterIdentity =
+      some link.adultQualification.reporterIdentity ∧
+    IsDvaAdultReporter link.adultQualification
+
+theorem section2b_protection_preserves_adult_reporter_identity
+    (link : Section2BReportingProtectionAdultReporterLink)
+    (h : Section2BReportingProtectionAdultReporterLinked link) :
+    link.protectionLink.reportFacts.reporterIdentity =
+      some link.adultQualification.reporterIdentity :=
+  h.2.1
+
+theorem section2b_protection_requires_adult_reporter
+    (link : Section2BReportingProtectionAdultReporterLink)
+    (h : Section2BReportingProtectionAdultReporterLinked link) :
+    IsDvaAdultReporter link.adultQualification :=
+  h.2.2
+
+/-- Section 2B(4): the offence-trigger facts must belong to an identified
+adult reporter whose qualification satisfies the inclusive age threshold.
+This is a model of the statutory offence conditions, not a criminal finding. -/
+structure Section2BFailureOffenceIdentityLink where
+  facts : Section2BReportFacts
+  adultQualification : Section2BAdultReporterQualification
+
+def Section2BFailureOffenceAdultReporterLinked
+    (link : Section2BFailureOffenceIdentityLink) : Prop :=
+  Section2BFailureOffence link.facts ∧
+    link.facts.reporterIdentity = some link.adultQualification.reporterIdentity ∧
+    IsDvaAdultReporter link.adultQualification
+
+theorem section2b_failure_offence_preserves_adult_identity
+    (link : Section2BFailureOffenceIdentityLink)
+    (h : Section2BFailureOffenceAdultReporterLinked link) :
+    link.facts.reporterIdentity = some link.adultQualification.reporterIdentity :=
+  h.2.1
+
+theorem section2b_failure_offence_requires_adult_age
+    (link : Section2BFailureOffenceIdentityLink)
+    (h : Section2BFailureOffenceAdultReporterLinked link) :
+    IsDvaAdultReporter link.adultQualification :=
+  h.2.2
+
+
 end DomesticViolenceAct
