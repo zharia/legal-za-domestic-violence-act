@@ -1,5 +1,10 @@
 # Outstanding work checklist — Domestic Violence Act formalisation
 
+## Latest A1/B1 source increment — section 1 “care giver” definition hierarchy (24 December 2026)
+
+The second current s 1 definition is reconciled against Act 14/2021 s 2, GG 45824, printed p. 4, reusing the existing exact-text collation. The canonical parent `DVA:s1-def:L111:care-giver` is validated as one unnumbered definition sentence; no internal B1 child units are invented. Its semantic conditions are strict age greater than 18, relation to one of the three stated protected-person classes, and either daily-needs responsibility or substantial contact. This is a defined-person/status rule, not an independent duty or remedy. The existing A5 functionary consumer linkage in ss 2A(2) and 4(3) remains separately documented. No locator row was added; the ledger remains 663 rows. No Lean code changed and no CI run was required. Source note: [section 1 “care giver” B1 reconciliation](source/b1-primary-source-reconciliation-section-1-care-giver-2026-12-24.md).
+
+
 **Review date:** 24 December 2026  
 **Branch:** `main`  
 **Status:** OPEN — this checklist is the controlling execution register. No item may be marked complete merely because a catalogue entry exists, a source is mentioned, or Lean compiles.
