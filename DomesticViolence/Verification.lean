@@ -1366,6 +1366,60 @@ example : ¬ DomesticRelationshipEstablished {
     sharedOrFormerlySharedResidence := False } := by
   simp [DomesticRelationshipEstablished]
 
+/-- Respondent status requires a qualifying domestic-relationship route
+as well as personal commission or third-party attribution. -/
+example : RespondentDefinitionRelationshipLinked {
+    assessment := {
+      person := 2
+      relationship := { complainant := 1, respondent := 2, basis := .marriage }
+      committedOrAllegedlyCommittedAct := True
+      usedOrAllegedlyUsedThirdPartyActor := False }
+    relationshipEvidence := {
+      evidence := {
+        complainantIdentity := 1
+        respondentIdentity := 2
+        route := .marriedUnderLawCustomOrReligion
+        marriedUnderLawCustomOrReligion := True
+        cohabitedInNatureOfMarriage := False
+        parentOrHadParentalResponsibility := False
+        familyRelatedByConsanguinityAffinityOrAdoption := False
+        engagementDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
+        courtConsidersCloseRelationship := False
+        sharedOrFormerlySharedResidence := False }
+      residenceEvidence := none
+      relationEvidence := none } } := by
+  simp [RespondentDefinitionRelationshipLinked,
+    RespondentDefinitionAssessment.Qualifies,
+    DomesticRelationshipResidenceDefinitionLinked,
+    DomesticRelationshipEstablished, RelationshipBasis.toStatutoryRoute]
+
+/-- A respondent's abstract relationship label cannot qualify when the
+evidence identifies a different respondent. -/
+example : ¬ RespondentDefinitionRelationshipLinked {
+    assessment := {
+      person := 2
+      relationship := { complainant := 1, respondent := 2, basis := .marriage }
+      committedOrAllegedlyCommittedAct := True
+      usedOrAllegedlyUsedThirdPartyActor := False }
+    relationshipEvidence := {
+      evidence := {
+        complainantIdentity := 1
+        respondentIdentity := 99
+        route := .marriedUnderLawCustomOrReligion
+        marriedUnderLawCustomOrReligion := True
+        cohabitedInNatureOfMarriage := False
+        parentOrHadParentalResponsibility := False
+        familyRelatedByConsanguinityAffinityOrAdoption := False
+        engagementDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
+        courtConsidersCloseRelationship := False
+        sharedOrFormerlySharedResidence := False }
+      residenceEvidence := none
+      relationEvidence := none } } := by
+  simp [RespondentDefinitionRelationshipLinked,
+    RespondentDefinitionAssessment.Qualifies,
+    DomesticRelationshipResidenceDefinitionLinked,
+    DomesticRelationshipEstablished, RelationshipBasis.toStatutoryRoute]
+
 /-- Section 4(1): a principal complainant who satisfies the section 1
 definition may use the ordinary application route. -/
 example :
