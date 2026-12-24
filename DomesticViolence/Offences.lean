@@ -82,13 +82,13 @@ theorem section17_section7_offence_requires_same_order_and_term
     (h : Section17Section7OrderBreachLinkedOffenceCommitted link) :
     link.protectionOrderIdentity = link.breachProtectionOrderIdentity ∧
       link.orderTermIdentity = link.breachTermIdentity :=
-  ⟨h.2.2.2.2.2.1, h.2.2.2.2.2.2.1⟩
+  ⟨h.2.2.2.2.1, h.2.2.2.2.2.1⟩
 
 theorem section17_section7_offence_requires_same_respondent
     (link : Section17Section7OrderBreachLink)
     (h : Section17Section7OrderBreachLinkedOffenceCommitted link) :
     link.breachRespondentIdentity = link.orderFacts.respondentIdentity :=
-  h.2.2.2.2.2.2.2.1
+  h.2.2.2.2.2.2.1
 
 /-- The false-statement document route and fault/materiality elements,
 separated as a reusable proof surface for the amended s 17(1)(d). -/
