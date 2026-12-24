@@ -5678,3 +5678,20 @@ The s 17(3) reference model and regression were corrected in Offences.lean and V
 **Residual boundary:** B2 semantic work, A1 global source-currency/discrepancy work and independent South African legal review remain open. No Lean code changed and no Lean CI was run.
 
 **Next source task:** reconcile the next unvalidated B1 source-unit hierarchy, beginning with s 18A. Do not begin s 18A Lean changes as part of this source-only tranche.
+
+
+## 24 December 2026 — A1/B1 section 18A source-unit hierarchy reconciliation
+
+**Scope:** A1 source authority / B1 nested source-unit hierarchy; DVA s 18A, inserted by Act 14/2021 s 24, GG 45824, printed folio 58; Proclamation R.117/2023.
+
+**Work completed:**
+- Confirmed s 18A is a new provision, not a substitution of earlier text, and commenced 14 April 2023.
+- Reconciled all four sibling subsections: Director-General directive issuance and Gazette publication; Ministerial submission to Parliament before effect; disciplinary-content requirement; and like-manner amendment/withdrawal.
+- Kept s 19A's separate 28 January 2022 commencement and 12-month submission deadline distinct from s 18A's commencement.
+- Linked the B1 source units to the existing Section18AClerkDirectiveFacts / Section18AClerkDirectivesCompliant model anchor without claiming B2 closure.
+
+**Source record:** `source/b1-primary-source-reconciliation-section-18a-2026-12-24.md`. The B1 locator ledger, A1 current-component crosswalk, A1 master ledger and checklist now point to this reconciliation.
+
+**Residual boundary:** B2 semantic review, A1 global source-currency/discrepancy work and independent South African legal review remain open. No Lean code changed and no Lean CI was run.
+
+**Next source task:** reconcile the next unvalidated B1 source-unit hierarchy, beginning with s 18B. Do not begin s 18B Lean changes as part of this source-only tranche.
