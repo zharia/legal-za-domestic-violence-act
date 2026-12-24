@@ -530,6 +530,7 @@ example : ¬ Section5BRespondentNotificationIdentityLinked
 
 example : Section5BNotificationFailure
     { actor := .serviceProvider
+      informationFurnishedToCourt := True
       notification := {
         informationFurnishedToCourtAtHour := 100
         respondentNotifiedAtHour := 149
@@ -541,6 +542,7 @@ example : Section5BNotificationFailure
 
 example : ¬ Section5BNotificationFailure
     { actor := .employee
+      informationFurnishedToCourt := True
       notification := {
         informationFurnishedToCourtAtHour := 100
         respondentNotifiedAtHour := 148
