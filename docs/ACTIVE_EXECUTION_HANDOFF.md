@@ -1130,3 +1130,10 @@ Code head `1c9f61f235b2405c5514d305edefffa885b99163`. Exact-head CI pending. Pre
 
 
 **Second CI correction record:** corrected-head workflow [51678734363](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51678734363) built the project but executable inventory found an orphaned section 2B documentation comment left at the old insertion point after relocating the declaration. Removed that orphan in commit `36b7edf12e7955b3ba4d1ea71804c22e04ddb21e`. The actual s 2B protected-person predicate is now after its s 2B report-definition dependency. Exact-head CI for this cleanup is pending; acceptance remains withheld.
+
+
+## 25 December 2026 — latest verified formalisation batch
+
+The latest combined code head is `fdb3d62d27d9795148f1541ac836620563b8da0c`. Exact-head full CI [51683788876](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51683788876) passed, including the executable model inventory. This head includes the s 3A evidence-support and Instruction-divergence regressions; s 5C–9 court-definition consumer links; and the s 6(2A)(b) discretionary-discharge polarity correction. See the dated source notes under `source/section-1-court-definition-section-*` and `source/section-6-2a-discretionary-discharge-correction-2026-12-25.md`.
+
+**Next controlling work:** continue A5 in enacted order after the s 9 court-use increment, while respecting the still-open A1/A2 source gate and not expanding into adjacent statutes/instruments. The current tranche is not full-Act completion; A1/B1/B2, A3, external-version assurance and independent legal review remain open.
