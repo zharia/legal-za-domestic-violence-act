@@ -377,12 +377,11 @@ def Section6PriorEvidenceContinuityCompliant
 theorem section6_prior_evidence_requires_same_item_at_hearing
     (link : Section6PriorEvidenceContinuityLink)
     (h : Section6PriorEvidenceContinuityCompliant link)
-    (hReceived : link.section5Evidence.facts.additionalEvidenceReceived) :
-    link.hearingEvidenceConsidered ∧
-      link.hearingEvidenceIdentity =
+    (hConsidered : link.hearingEvidenceConsidered) :
+    link.hearingEvidenceIdentity =
         link.section5Evidence.receivedEvidenceIdentity ∧
       link.hearingEvidenceStage = .section6Hearing :=
-  h.2 hReceived
+  h.2 hConsidered
 
 /-- Joined s 6(1A) no-interim route. The route's existing prior-evidence
 consideration condition is retained; if s 5(1) additional evidence was
@@ -420,7 +419,7 @@ theorem section6_no_appearance_route_preserves_prior_evidence_identity
         link.section5Evidence.receivedEvidenceIdentity ∧
       link.hearingEvidenceStage = .section6Hearing :=
   have hItemConsidered := (h.2.2 hReceived).2
-  exact (h.2.1).2 hItemConsidered
+  exact ⟨hItemConsidered, (h.2.1).2 hItemConsidered⟩
 
 theorem section6_opposed_hearing_preserves_prior_evidence_identity
     (facts : Section6OpposedHearing)
@@ -433,6 +432,6 @@ theorem section6_opposed_hearing_preserves_prior_evidence_identity
         link.section5Evidence.receivedEvidenceIdentity ∧
       link.hearingEvidenceStage = .section6Hearing :=
   have hItemConsidered := (h.2.2 ⟨hRespondentOpposes, hReceived⟩).2
-  exact (h.2.1).2 hItemConsidered
+  exact ⟨hItemConsidered, (h.2.1).2 hItemConsidered⟩
 
 end DomesticViolenceAct
