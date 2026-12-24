@@ -1036,3 +1036,6 @@ The s 1 “court” definition is now linked to the three mandatory final-order 
 
 
 **Section 6 court-use extension:** the section 1 court qualification now covers the activated s 6(2), (2A), (2B) and (3)(b) court powers in addition to the mandatory final-order routes in (1), (1A) and (4). Qualification is event-conditional, and s 6(5)–(6) administrative duties remain distinct. Expanded code head `eb55176700a621422919bcd640ecc62f3cdfb0b0`; exact-head CI pending.
+
+
+**Section 7 court-definition consumer:** the section 1 DVA-court qualification now applies to s 7(1) prohibition terms and the exercised s 7(2) additional-condition, weapon-seizure and peace-officer-accompaniment powers. Discretionary powers remain optional and retain their separate necessity and actor/item requirements. Source: [section 7 court-definition link](source/section-1-court-definition-section-7-order-powers-link-2026-12-25.md). Code head `0763c8b5c4ca4ec6a96f2896965df8c8259a5149`; exact-head CI pending.
