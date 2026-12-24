@@ -9464,6 +9464,33 @@ example (administration : Section6FinalOrderAdministration)
         e.finalOrder.captureDutySatisfied := by
   exact (h hIssued).1
 
+
+
+/-- A bare positive close-relationship flag cannot substitute for the
+typed judicial assessment, even where shared-residence evidence is present. -/
+example :
+    ¬ DomesticRelationshipResidenceDefinitionLinked
+      { evidence := {
+          complainantIdentity := 11
+          respondentIdentity := 22
+          route := .closeRelationshipAndSharedResidence
+          marriedUnderLawCustomOrReligion := False
+          cohabitedInNatureOfMarriage := False
+          parentOrHadParentalResponsibility := False
+          familyRelatedByConsanguinityAffinityOrAdoption := False
+          engagementDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
+          courtConsidersCloseRelationship := True
+          closeRelationshipAssessment := none
+          sharedOrFormerlySharedResidence := True }
+        residenceEvidence := some {
+          id := 71, kind := .caravan, usedAsNaturalPersonResidence := True }
+        relationEvidence := some {
+          complainant := 11, respondent := 22, residenceId := 71,
+          shared := False, sharedOrFormerlyShared := True,
+          complainantUsesResidence := True, complainantExclusivePart := False } } := by
+  simp [DomesticRelationshipResidenceDefinitionLinked,
+    DomesticRelationshipEstablished, IsDvaResidence]
+
 end DomesticViolenceAct
 
 
