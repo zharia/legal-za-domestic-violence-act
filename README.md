@@ -1023,3 +1023,8 @@ Implementation detail and remaining limits: [section 2A–2B occupational and id
 
 
 **Section 3A regression expansion:** positive force-use is now exercised alongside unsupported-basis rejection and the no-force boundary. The National Instruction comparison also has concrete counterexamples for the different offence class and evidential-support gates. Exact-head CI [51682001245](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51682001245) is queued; this tranche is not accepted until the full executable inventory passes.
+
+
+## Latest A5 definition-use increment — section 1 “court” definition consumed by section 5C (25 December 2026)
+
+`Section5CCourtDefinitionLink` connects all three s 5C court functions to the same application court and the section 1 DVA-court qualification, only when each corresponding event is activated. Positive and negative regressions cover qualified/non-Magistrates' courts, wrong-court attribution and the no-trigger boundary. Source note: [section 5C court-definition link](source/section-1-court-definition-section-5c-existing-orders-link-2026-12-25.md). Code head `ebb057e9126471f9ee3b3cf6640a58ae83a175c8`; exact-head CI pending. A5 remains partial.
