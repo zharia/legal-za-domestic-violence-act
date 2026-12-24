@@ -798,3 +798,13 @@ Source note: `source/section-1-third-party-actor-outsider-evidence-2026-12-24.md
 **U-082 remains open:** repository-wide search found no operative use of `CaptureQualification`/`IsDvaCapture`. Section 4(7)(a), 4A(9), 5(7)–(8) and 6(6)(b) still use separate capture propositions without a shared document-identity proof. Implement per-document links to the s 1 capture qualification, retaining the exact actor, document class and trigger for each provision. Do not conflate capture duties with s 6A commencement or presume directives are in force.
 
 **Next work batch:** implement U-082 across the four operative capture clusters with positive, wrong-document, missing-manner, missing-format and inactive-trigger regressions; then continue the enacted-order section 1 definition audit after “child”. Continue on `main`; no branches or PRs. A1 source authority, A3 commencement, whole-Act semantic coverage and independent legal review remain open.
+
+
+## Latest work batch — 24 December 2026
+
+- Previous child definition-use audit documentation passed exact-head CI [51652925848](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51652925848).
+- Section 1 care-giver definition/use audit recorded in `source/section-1-care-giver-definition-use-audit-2026-12-24.md`. Existing strict-over-18 and alternative-limb semantics, typed functionary route, s 2A(2)/s 4(3) consumers and exact-head CI are documented.
+- U-082 first code tranche adds per-document capture evidence and a qualified-clerk link for s 4(7)(a), with wrong-document, missing-manner and missing-format regressions. Exact-head CI [51653488913](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51653488913) is running; do not accept this tranche until the full workflow and executable inventory pass.
+- U-082 remains open: finish document-identity links for s 4A(9), s 5(7)-(8), and s 6(6)(b); tighten correspondence between existing event flags and the document evidence; preserve s 6A commencement/directive uncertainty.
+
+Continue on `main`; no branches or PRs. Next section 1 definition after “care giver” is “child” (bounded audit already documented); then “close relationship”.
