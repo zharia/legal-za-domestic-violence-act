@@ -6,6 +6,11 @@
 
 ## Current result
 
+## A5 — section 1 “court” definition consumed by section 4(1) (24 December 2026)
+
+`Section4CourtDefinitionLink` / `Section4CourtDefinitionLinkedPermitted` now connect the court addressed by a s 4(1) application to the s 1 defined DVA court class. The link requires matching application/qualified-court identity, matching district identity and `IsDvaCourt`; it preserves the independent `courtHasJurisdiction` condition and the existing complainant, ex parte and prescribed-form/manner gates. Regressions cover a valid same-court/same-district application, non-Magistrates' Court rejection, court-identity mismatch, district mismatch and absent jurisdiction. Source note: `source/section-1-court-definition-section-4-application-link-2026-12-24.md`; primary sources Act 14/2021 ss 2 and 7, GG 45824 pp. 6 and 22–24, effective 14 April 2023. Code commits: model `62c03e615dd080881a9fae33d05a746147681f7c`, district refinement `49b648dde9e3928e382dcf1e1a868242b49ade05`, regressions `bff1afbdb07f3f927c656540a31bd170c0e0e526` and `99c5ee6512e78913770d035255f0eff8ec9457b8`. Exact-head CI pending; no pass claimed. A5 remains partial.
+
+
 ## A5 — section 1 weapon definition consumed by section 7(2)(a)(i) (24 December 2026)
 
 The s 1 defined term “weapon” is now linked to the discretionary seizure condition in s 7(2)(a)(i). `Section7WeaponSeizureConditionFacts`, `Section7WeaponDefinitionLink` and `Section7WeaponDefinitionLinkedCompliant` require, when the condition is imposed, reasonable necessity, respondent possession/control, the same respondent, the same weapon identity and qualification under the correct s 1 definition limb. The six FCA-referenced categories and the residual-object likelihood alternative both have positive examples. Negative regressions reject missing FCA qualification, absent respondent possession/control, respondent mismatch, item mismatch and lack of reasonable necessity. The no-condition boundary remains inactive. The model deliberately separates the court's s 7 condition from actual seizure and the subsequent s 9 custody process.
