@@ -11371,6 +11371,7 @@ example :
 example :
     Regulation12Compliant
       { noticeCorrespondsSubstantiallyWithForm13 := True
+        returnDateSpecifiedInNotice := True
         noticeApplicationAndSupportingAffidavitsServed := True
         serviceCompliesWithRegulation32 := True
         interimProtectionOrderWasNotIssued := True
@@ -18551,5 +18552,160 @@ example : ¬ Regulation9To10RepositoryJoinCompliant
     Regulation10Form11RepositoryCaptureLinked,
     regulation9To10WrongWorkflowCase, regulation9To10ValidRepositoryJoin,
     regulation10SuccessfulService, regulation10ValidForm10Order, regulation10UnservedForm10Order, regulation10ValidForm10Order, RegulationDateOnOrAfter, RegulationDateBefore]
+
+
+/-! ## Regulation 12 and 13 integrated Regulation 32 service regressions -/
+
+/-- Regulation 12: Form 13, application and supporting affidavit served on
+the respondent under Regulation 32, with one case/event/recipient identity. -/
+def regulation12To32ValidInPersonJoin : Regulation12To32ServiceJoin :=
+  { showCauseNotice := {
+      noticeCorrespondsSubstantiallyWithForm13 := True
+      returnDateSpecifiedInNotice := True
+      noticeApplicationAndSupportingAffidavitsServed := True
+      serviceCompliesWithRegulation32 := True
+      interimProtectionOrderWasNotIssued := True
+      complainantNotifiedNoInterimOrder := True
+      complainantNotifiedNoticeToShowCauseIssued := True
+      complainantNotifiedHearingDate := True
+      complainantNoticeChannel := .written
+    }
+    serviceMode := .inPerson
+    authority := regulation11To32ValidInPersonJoin.authority
+    serviceReturn := regulation11To32ValidInPersonJoin.serviceReturn
+    electronicProof := regulation11To32ValidInPersonJoin.electronicProof
+    nonServiceAndAlternative := regulation11To32ValidInPersonJoin.nonServiceAndAlternative
+    amendedDocument := regulation11To32ValidInPersonJoin.amendedDocument
+    identityLink := {
+      serviceEventIdentity := 710
+      noticeServiceEventIdentity := 710
+      applicationServiceEventIdentity := 710
+      supportingAffidavitServiceEventIdentity := 710
+      serviceReturnEventIdentity := 710
+      electronicProofServiceEventIdentity := none
+      caseReferenceInNotice := "DVA-2026-012"
+      caseReferenceInApplication := "DVA-2026-012"
+      caseReferenceInSupportingAffidavit := "DVA-2026-012"
+      caseReferenceInReturn := "DVA-2026-012"
+      intendedRespondentIdentityInNotice := 51
+      intendedRespondentIdentityInApplication := 51
+      intendedRespondentIdentityInSupportingAffidavit := 51
+      intendedRespondentIdentityInReturn := 51
+      actualPersonServedIdentity := 51
+      complainantIdentityInNotice := 201
+      complainantIdentityInNotification := 201
+      returnDateInNotice := 20261230
+      returnDateInComplainantNotification := 20261230
+    }
+  }
+
+example : Regulation12To32ServiceJoinCompliant regulation12To32ValidInPersonJoin := by
+  simp [Regulation12To32ServiceJoinCompliant, Regulation12Compliant,
+    Regulation32Compliant, Regulation32AuthorityCompliant,
+    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
+    Regulation12To32IdentityLinked, regulation12To32ValidInPersonJoin,
+    regulation11To32ValidInPersonJoin]
+
+def regulation12To32WrongAffidavitRespondent : Regulation12To32ServiceJoin :=
+  { regulation12To32ValidInPersonJoin with
+      identityLink := {
+        regulation12To32ValidInPersonJoin.identityLink with
+        intendedRespondentIdentityInSupportingAffidavit := 99
+      } }
+
+example : ¬ Regulation12To32ServiceJoinCompliant
+    regulation12To32WrongAffidavitRespondent := by
+  simp [Regulation12To32ServiceJoinCompliant, Regulation12Compliant,
+    Regulation32Compliant, Regulation32AuthorityCompliant,
+    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
+    Regulation12To32IdentityLinked, regulation12To32WrongAffidavitRespondent,
+    regulation12To32ValidInPersonJoin, regulation11To32ValidInPersonJoin]
+
+def regulation12To32WrongNotifiedReturnDate : Regulation12To32ServiceJoin :=
+  { regulation12To32ValidInPersonJoin with
+      identityLink := {
+        regulation12To32ValidInPersonJoin.identityLink with
+        returnDateInComplainantNotification := 20261231
+      } }
+
+example : ¬ Regulation12To32ServiceJoinCompliant
+    regulation12To32WrongNotifiedReturnDate := by
+  simp [Regulation12To32ServiceJoinCompliant, Regulation12Compliant,
+    Regulation32Compliant, Regulation32AuthorityCompliant,
+    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
+    Regulation12To32IdentityLinked, regulation12To32WrongNotifiedReturnDate,
+    regulation12To32ValidInPersonJoin, regulation11To32ValidInPersonJoin]
+
+/-- Regulation 13: the certified interim order and original warrant are
+served on the complainant, not the respondent, under Regulation 32. -/
+def regulation13To32ValidInPersonJoin : Regulation13To32ServiceJoin :=
+  { complainantService := {
+      certifiedInterimOrderCopyServed := True
+      originalWarrantServed := True
+      serviceCompliesWithRegulation32 := True
+    }
+    serviceMode := .inPerson
+    authority := regulation11To32ValidInPersonJoin.authority
+    serviceReturn := regulation11To32ValidInPersonJoin.serviceReturn
+    electronicProof := regulation11To32ValidInPersonJoin.electronicProof
+    nonServiceAndAlternative := regulation11To32ValidInPersonJoin.nonServiceAndAlternative
+    amendedDocument := regulation11To32ValidInPersonJoin.amendedDocument
+    identityLink := {
+      serviceEventIdentity := 720
+      interimOrderServiceEventIdentity := 720
+      warrantServiceEventIdentity := 720
+      serviceReturnEventIdentity := 720
+      electronicProofServiceEventIdentity := none
+      caseReferenceInInterimOrder := "DVA-2026-013"
+      caseReferenceInWarrant := "DVA-2026-013"
+      caseReferenceInReturn := "DVA-2026-013"
+      interimOrderIdentity := 61
+      warrantRelatedOrderIdentity := 61
+      complainantIdentityInInterimOrder := 202
+      complainantIdentityInWarrant := 202
+      intendedComplainantIdentityInReturn := 202
+      actualPersonServedIdentity := 202
+    }
+  }
+
+example : Regulation13To32ServiceJoinCompliant regulation13To32ValidInPersonJoin := by
+  simp [Regulation13To32ServiceJoinCompliant, Regulation13Compliant,
+    Regulation32Compliant, Regulation32AuthorityCompliant,
+    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
+    Regulation13To32IdentityLinked, regulation13To32ValidInPersonJoin,
+    regulation11To32ValidInPersonJoin]
+
+def regulation13To32WrongWarrantRecipient : Regulation13To32ServiceJoin :=
+  { regulation13To32ValidInPersonJoin with
+      identityLink := {
+        regulation13To32ValidInPersonJoin.identityLink with
+        complainantIdentityInWarrant := 999
+      } }
+
+example : ¬ Regulation13To32ServiceJoinCompliant
+    regulation13To32WrongWarrantRecipient := by
+  simp [Regulation13To32ServiceJoinCompliant, Regulation13Compliant,
+    Regulation32Compliant, Regulation32AuthorityCompliant,
+    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
+    Regulation13To32IdentityLinked, regulation13To32WrongWarrantRecipient,
+    regulation13To32ValidInPersonJoin, regulation11To32ValidInPersonJoin]
+
+def regulation13To32WrongServiceMode : Regulation13To32ServiceJoin :=
+  { regulation13To32ValidInPersonJoin with
+      serviceMode := .electronic }
+
+example : ¬ Regulation13To32ServiceJoinCompliant
+    regulation13To32WrongServiceMode := by
+  simp [Regulation13To32ServiceJoinCompliant, Regulation13Compliant,
+    Regulation32Compliant, Regulation32AuthorityCompliant,
+    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
+    Regulation13To32IdentityLinked, regulation13To32WrongServiceMode,
+    regulation13To32ValidInPersonJoin, regulation11To32ValidInPersonJoin]
 
 end DomesticViolenceAct
