@@ -990,3 +990,8 @@ Run 51669459258 for code head 1d1305d2c9a39c73d3bbf072da3933d227c546cf passed wh
 ## Second section 4 proof correction — 24 December 2026
 
 Run 51669590940 for code head 3ac97ac80cacbf8b326ac76969a403331077e21f again passed whitespace, proof-hole scan, Lake resolution and full Lean build, but executable inventory showed the route equality had not reduced the opaque compliance definition. The projections now explicitly unfold Section4CaptureSubmissionBoundaryCompliant with the supplied route equality before extracting the branch conditions. Latest code head: 996911f0f21b0758946602dc3b2402d6d5e5da14. Exact-head CI remains pending.
+
+
+## Latest exact-head CI — section 4 projection correction (24 December 2026)
+
+Corrected code head 996911f0f21b0758946602dc3b2402d6d5e5da14 is under exact-head workflow [51669715985](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51669715985). Whitespace validation, proof-hole scan, Lake resolution and full Lean build have passed. Executable model inventory is still running. Full acceptance remains withheld.
