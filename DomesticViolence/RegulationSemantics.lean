@@ -806,6 +806,35 @@ theorem regulation10_requires_linked_member_and_notice_identities
 refer to the same court case/unique reference. The application and notice are
 separate prescribed document records, but neither may be attached to a
 different repository case from the notice being served and monitored. -/
+/-- Regulation 10(7) Form 11 report and the clerk's ICMS capture are
+linked to the same court matter, notice, complainant and assigned member. This
+is an ICMS record model, not an assertion that the deployed system enforces it. -/
+structure Regulation10Form11RepositoryCapture where
+  caseOrUniqueReference : String
+  noticeIdentity : Nat
+  complainantIdentity : Nat
+  reportingMemberIdentity : Nat
+  reportCorrespondsSubstantiallyWithForm11 : Prop
+  reportFiledWithin48HoursAfterNoticePeriodExpires : Prop
+  singleForm11UsedForEveryComplainantContact : Prop
+  singleForm11RecordsOutcomeOfSafetyMonitoring : Prop
+  clerkCapturesReportOnICMS : Prop
+
+def Regulation10Form11RepositoryCaptureLinked
+    (c : Regulation10Form11RepositoryCapture)
+    (w : Regulation10SafetyMonitoringWorkflow) : Prop :=
+  c.caseOrUniqueReference ≠ "" ∧
+  c.caseOrUniqueReference = w.identityLink.caseOrUniqueReference ∧
+  c.noticeIdentity = w.identityLink.noticeIdentity ∧
+  c.complainantIdentity = w.identityLink.complainantIdentity ∧
+  c.reportingMemberIdentity = w.identityLink.assignedMemberIdentity ∧
+  c.reportCorrespondsSubstantiallyWithForm11 ∧
+  c.reportFiledWithin48HoursAfterNoticePeriodExpires ∧
+  c.singleForm11UsedForEveryComplainantContact ∧
+  c.singleForm11RecordsOutcomeOfSafetyMonitoring ∧
+  c.clerkCapturesReportOnICMS ∧
+  Regulation10ReportCompliant w
+
 inductive Regulation9SafetyMonitoringReturnOutcome
   | service
   | nonService
@@ -821,6 +850,7 @@ structure Regulation9To10RepositoryJoin where
   respondentReturnCapture : Regulation9Capture
   stationCommanderReturnCapture : Regulation9Capture
   respondentReturnOutcome : Regulation9SafetyMonitoringReturnOutcome
+  form11Capture : Regulation10Form11RepositoryCapture
   workflow : Regulation10SafetyMonitoringWorkflow
 
 def Regulation9To10CaseReferenceLinked
@@ -865,6 +895,7 @@ def Regulation9To10RepositoryJoinCompliant
   Regulation9To10CaseReferenceLinked j ∧
   Regulation9To10NoticeIdentityLinked j ∧
   Regulation9To10ReturnOutcomeMatchesWorkflow j ∧
+  Regulation10Form11RepositoryCaptureLinked j.form11Capture j.workflow ∧
   Regulation10Compliant j.workflow
 
 theorem regulation9_to_regulation10_same_case_reference
