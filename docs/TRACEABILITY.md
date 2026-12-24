@@ -2106,3 +2106,7 @@ The s 4(7)(a) capture route now distinguishes both s 4(1)(b) filing classes: ord
 ## Section 6 further-evidence trigger refinement (24 December 2026)
 
 The s 6(1A)(b)/s 6(2)(b) lifecycle predicate now distinguishes a court direction from actual adduction. A direction without adduced evidence does not require a fictitious evidence form or record item. Conversely, an item cannot be classified as further evidence under this route unless the court directed it. If adduced, the evidence must be oral or affidavit, be considered through the joined hearing route, and be linked by identity to the same proceedings-record item at the s 6 hearing stage. This does not purport to prohibit evidence received under a distinct procedural power.
+
+## Section 4(7)(a) capture inventory uniqueness (24 December 2026)
+
+The s 4(7)(a) document-level capture model now rejects duplicate document identities across the application, supporting affidavits and prescribed-information items. Existing count checks remain, and each item still requires its own section/clerk/event/capture-qualification predicates. The new regression reuses the application identity as a supporting affidavit and is rejected. This is a model integrity condition, not proof that the real-world inventory is complete or that repository capture actually occurred.
