@@ -18603,7 +18603,7 @@ def regulation12To32ValidInPersonJoin : Regulation12To32ServiceJoin :=
 
 example : Regulation12To32ServiceJoinCompliant regulation12To32ValidInPersonJoin := by
   simp [Regulation12To32ServiceJoinCompliant, Regulation12Compliant,
-    Regulation32Compliant, Regulation32AuthorityCompliant,
+    Regulation32Compliant, Regulation32AuthorityCompliant, IsRegulation32HandServiceActor,
     Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
     Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
     Regulation12To32IdentityLinked, regulation12To32ValidInPersonJoin,
@@ -18619,7 +18619,7 @@ def regulation12To32WrongAffidavitRespondent : Regulation12To32ServiceJoin :=
 example : ¬ Regulation12To32ServiceJoinCompliant
     regulation12To32WrongAffidavitRespondent := by
   simp [Regulation12To32ServiceJoinCompliant, Regulation12Compliant,
-    Regulation32Compliant, Regulation32AuthorityCompliant,
+    Regulation32Compliant, Regulation32AuthorityCompliant, IsRegulation32HandServiceActor,
     Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
     Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
     Regulation12To32IdentityLinked, regulation12To32WrongAffidavitRespondent,
@@ -18635,7 +18635,7 @@ def regulation12To32WrongNotifiedReturnDate : Regulation12To32ServiceJoin :=
 example : ¬ Regulation12To32ServiceJoinCompliant
     regulation12To32WrongNotifiedReturnDate := by
   simp [Regulation12To32ServiceJoinCompliant, Regulation12Compliant,
-    Regulation32Compliant, Regulation32AuthorityCompliant,
+    Regulation32Compliant, Regulation32AuthorityCompliant, IsRegulation32HandServiceActor,
     Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
     Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
     Regulation12To32IdentityLinked, regulation12To32WrongNotifiedReturnDate,
@@ -18675,7 +18675,7 @@ def regulation13To32ValidInPersonJoin : Regulation13To32ServiceJoin :=
 
 example : Regulation13To32ServiceJoinCompliant regulation13To32ValidInPersonJoin := by
   simp [Regulation13To32ServiceJoinCompliant, Regulation13Compliant,
-    Regulation32Compliant, Regulation32AuthorityCompliant,
+    Regulation32Compliant, Regulation32AuthorityCompliant, IsRegulation32HandServiceActor,
     Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
     Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
     Regulation13To32IdentityLinked, regulation13To32ValidInPersonJoin,
@@ -18691,7 +18691,7 @@ def regulation13To32WrongWarrantRecipient : Regulation13To32ServiceJoin :=
 example : ¬ Regulation13To32ServiceJoinCompliant
     regulation13To32WrongWarrantRecipient := by
   simp [Regulation13To32ServiceJoinCompliant, Regulation13Compliant,
-    Regulation32Compliant, Regulation32AuthorityCompliant,
+    Regulation32Compliant, Regulation32AuthorityCompliant, IsRegulation32HandServiceActor,
     Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
     Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
     Regulation13To32IdentityLinked, regulation13To32WrongWarrantRecipient,
@@ -18704,7 +18704,7 @@ def regulation13To32WrongServiceMode : Regulation13To32ServiceJoin :=
 example : ¬ Regulation13To32ServiceJoinCompliant
     regulation13To32WrongServiceMode := by
   simp [Regulation13To32ServiceJoinCompliant, Regulation13Compliant,
-    Regulation32Compliant, Regulation32AuthorityCompliant,
+    Regulation32Compliant, Regulation32AuthorityCompliant, IsRegulation32HandServiceActor,
     Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
     Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
     Regulation13To32IdentityLinked, regulation13To32WrongServiceMode,
@@ -18726,7 +18726,7 @@ def regulation12To32ValidWithInterimOrderIssued : Regulation12To32ServiceJoin :=
 example : Regulation12To32ServiceJoinCompliant
     regulation12To32ValidWithInterimOrderIssued := by
   simp [Regulation12To32ServiceJoinCompliant, Regulation12Compliant,
-    Regulation32Compliant, Regulation32AuthorityCompliant,
+    Regulation32Compliant, Regulation32AuthorityCompliant, IsRegulation32HandServiceActor,
     Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
     Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
     Regulation12To32IdentityLinked, regulation12To32ValidWithInterimOrderIssued,
@@ -18753,7 +18753,7 @@ def regulation12To32ValidElectronicJoin : Regulation12To32ServiceJoin :=
 example : Regulation12To32ServiceJoinCompliant
     regulation12To32ValidElectronicJoin := by
   simp [Regulation12To32ServiceJoinCompliant, Regulation12Compliant,
-    Regulation32Compliant, Regulation32AuthorityCompliant,
+    Regulation32Compliant, Regulation32AuthorityCompliant, IsRegulation32HandServiceActor,
     Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
     Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
     Regulation12To32IdentityLinked, regulation12To32ValidElectronicJoin,
@@ -18779,7 +18779,7 @@ def regulation13To32ValidElectronicJoin : Regulation13To32ServiceJoin :=
 example : Regulation13To32ServiceJoinCompliant
     regulation13To32ValidElectronicJoin := by
   simp [Regulation13To32ServiceJoinCompliant, Regulation13Compliant,
-    Regulation32Compliant, Regulation32AuthorityCompliant,
+    Regulation32Compliant, Regulation32AuthorityCompliant, IsRegulation32HandServiceActor,
     Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
     Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
     Regulation13To32IdentityLinked, regulation13To32ValidElectronicJoin,
