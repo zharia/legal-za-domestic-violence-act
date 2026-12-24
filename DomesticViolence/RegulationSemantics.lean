@@ -313,17 +313,20 @@ theorem regulation7_form6a_flow_excludes_fields_from_respondent_service
     (hCurrent : RegulationDateOnOrAfter
       flow.application.applicationDate ⟨2025,3,7⟩) :
     flow.respondentServiceBundle.fields = [] := by
-  have hFlow := h.2 hCurrent
+  rcases h.2 hCurrent with
+    ⟨_, _, _, hRespondentDestination, _, hRespondentBundle⟩
   exact compliant_respondent_bundle_contains_no_form6a_fields
-    flow.respondentServiceBundle hFlow.2.2.2.2.2 hFlow.2.2.2.1
+    flow.respondentServiceBundle hRespondentBundle hRespondentDestination
 
 theorem regulation7_form6a_flow_requires_office_use_destination
     (flow : Regulation7Form6AInformationFlow)
     (h : Regulation7Form6AInformationFlowCompliant flow)
     (hCurrent : RegulationDateOnOrAfter
       flow.application.applicationDate ⟨2025,3,7⟩) :
-    flow.officeUseRecord.destination = .officeUseRecord :=
-  (h.2 hCurrent).2.2.1
+    flow.officeUseRecord.destination = .officeUseRecord := by
+  rcases h.2 hCurrent with
+    ⟨_, _, hOfficeDestination, _, _, _⟩
+  exact hOfficeDestination
 
 theorem regulation7_form6a_flow_rejects_substituted_respondent_application
     (flow : Regulation7Form6AInformationFlow)
@@ -333,7 +336,8 @@ theorem regulation7_form6a_flow_rejects_substituted_respondent_application
       flow.application.applicationIdentity) :
     ¬ Regulation7Form6AInformationFlowCompliant flow := by
   intro h
-  exact hMismatch ((h.2 hCurrent).2.1)
+  rcases h.2 hCurrent with ⟨_, hRespondentIdentity, _, _, _, _⟩
+  exact hMismatch hRespondentIdentity
 
 theorem regulation7_form6a_flow_rejects_nonempty_respondent_bundle
     (flow : Regulation7Form6AInformationFlow)
@@ -342,9 +346,10 @@ theorem regulation7_form6a_flow_rejects_nonempty_respondent_bundle
     (hField : flow.respondentServiceBundle.fields ≠ []) :
     ¬ Regulation7Form6AInformationFlowCompliant flow := by
   intro h
-  have hFlow := h.2 hCurrent
+  rcases h.2 hCurrent with
+    ⟨_, _, _, hRespondentDestination, _, hRespondentBundle⟩
   have hEmpty := compliant_respondent_bundle_contains_no_form6a_fields
-    flow.respondentServiceBundle hFlow.2.2.2.2.2 hFlow.2.2.2.1
+    flow.respondentServiceBundle hRespondentBundle hRespondentDestination
   exact hField hEmpty
 
 /-- Regulation 8 adds an auditable information/confirmation workflow for
