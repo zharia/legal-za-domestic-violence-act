@@ -1746,6 +1746,150 @@ def Regulation32Compliant
   Regulation32NonServiceCompliant nonService ∧
   Regulation32AmendedDocumentCompliant amended
 
+/-- Regulation 23 respondent service is a hand-service event under
+Regulation 32(1) or (2)(a)(i). Regulation 23(3)(a) expressly says the
+*original* final order is served. The generic Regulation 32 certified-copy
+predicate is deliberately not imposed here: the original/certified-copy
+wording tension is preserved for source/legal review. -/
+structure Regulation23RespondentServiceIdentityLink where
+  serviceEventIdentity : Nat
+  returnEventIdentity : Nat
+  finalOrderIdentityInOrder : Nat
+  finalOrderIdentityInServiceEvent : Nat
+  caseReferenceInOrder : String
+  caseReferenceInReturn : String
+  respondentIdentityInOrder : Nat
+  intendedRespondentIdentityInReturn : Nat
+  actualPersonServedIdentity : Nat
+
+structure Regulation23RespondentTo32ServiceJoin where
+  finalOrder : Regulation23FinalProtectionOrder
+  respondentWasPresentAtCourt : Prop
+  authority : Regulation32ServiceAuthority
+  serviceReturn : Regulation32ServiceReturn
+  electronicProof : Regulation32ElectronicProof
+  nonServiceAndAlternative : Regulation32NonServiceAndAlternative
+  amendedDocument : Regulation32AmendedDocument
+  identityLink : Regulation23RespondentServiceIdentityLink
+
+def Regulation23RespondentServiceIdentityLinked
+    (j : Regulation23RespondentTo32ServiceJoin) : Prop :=
+  let l := j.identityLink
+  l.finalOrderIdentityInOrder = l.finalOrderIdentityInServiceEvent ∧
+  l.caseReferenceInOrder = l.caseReferenceInReturn ∧
+  l.respondentIdentityInOrder = l.intendedRespondentIdentityInReturn ∧
+  (j.serviceReturn.personServedWasNotIntendedRecipient →
+    (l.actualPersonServedIdentity ≠ l.respondentIdentityInOrder ∧
+     j.serviceReturn.relationshipToIntendedRecipientRecorded)) ∧
+  (¬ j.serviceReturn.personServedWasNotIntendedRecipient →
+    l.actualPersonServedIdentity = l.respondentIdentityInOrder) ∧
+  l.serviceEventIdentity = l.returnEventIdentity
+
+def Regulation23RespondentTo32ServiceJoinCompliant
+    (j : Regulation23RespondentTo32ServiceJoin) : Prop :=
+  Regulation23Compliant j.finalOrder ∧
+  j.finalOrder.originalFinalOrderServedOnRespondent ∧
+  j.authority.serviceMode = .inPerson ∧
+  (j.authority.specialHandServiceDocument ↔
+    ¬ j.respondentWasPresentAtCourt) ∧
+  (j.respondentWasPresentAtCourt →
+    j.authority.actor = .clerkOfCourt) ∧
+  (¬ j.respondentWasPresentAtCourt →
+    IsRegulation32HandServiceActor j.authority.actor) ∧
+  j.authority.partyRequiringServiceBearsServiceCosts ∧
+  Regulation32ReturnCompliant j.serviceReturn ∧
+  j.serviceReturn.serviceOccurred ∧
+  ¬ j.serviceReturn.nonServiceOccurred ∧
+  j.serviceReturn.serviceWasByHand ∧
+  ¬ j.electronicProof.electronicTransmissionUsed ∧
+  Regulation32ElectronicCompliant j.electronicProof ∧
+  Regulation32NonServiceCompliant j.nonServiceAndAlternative ∧
+  Regulation32AmendedDocumentCompliant j.amendedDocument ∧
+  Regulation23RespondentServiceIdentityLinked j
+
+/-- Regulation 23(3)(b) requires the certified final-order copy and original
+warrant to be served together on the complainant. This is a separate service
+event and recipient from the respondent's original-order service. -/
+structure Regulation23ComplainantServiceIdentityLink where
+  serviceEventIdentity : Nat
+  returnEventIdentity : Nat
+  finalOrderIdentityInOrder : Nat
+  finalOrderIdentityInServiceBundle : Nat
+  warrantIdentityInOrder : Nat
+  warrantIdentityInServiceBundle : Nat
+  caseReferenceInOrder : String
+  caseReferenceInReturn : String
+  complainantIdentityInOrder : Nat
+  complainantIdentityInServiceBundle : Nat
+  complainantIdentityInReturn : Nat
+  actualPersonServedIdentity : Nat
+
+structure Regulation23ComplainantTo32ServiceJoin where
+  finalOrder : Regulation23FinalProtectionOrder
+  authority : Regulation32ServiceAuthority
+  serviceReturn : Regulation32ServiceReturn
+  electronicProof : Regulation32ElectronicProof
+  nonServiceAndAlternative : Regulation32NonServiceAndAlternative
+  amendedDocument : Regulation32AmendedDocument
+  identityLink : Regulation23ComplainantServiceIdentityLink
+
+def Regulation23ComplainantServiceIdentityLinked
+    (j : Regulation23ComplainantTo32ServiceJoin) : Prop :=
+  let l := j.identityLink
+  l.finalOrderIdentityInOrder = l.finalOrderIdentityInServiceBundle ∧
+  l.warrantIdentityInOrder = l.warrantIdentityInServiceBundle ∧
+  l.caseReferenceInOrder = l.caseReferenceInReturn ∧
+  l.complainantIdentityInOrder = l.complainantIdentityInServiceBundle ∧
+  l.complainantIdentityInOrder = l.complainantIdentityInReturn ∧
+  l.actualPersonServedIdentity = l.complainantIdentityInOrder ∧
+  ¬ j.serviceReturn.personServedWasNotIntendedRecipient ∧
+  l.serviceEventIdentity = l.returnEventIdentity
+
+def Regulation23ComplainantTo32ServiceJoinCompliant
+    (j : Regulation23ComplainantTo32ServiceJoin) : Prop :=
+  Regulation23Compliant j.finalOrder ∧
+  j.finalOrder.certifiedFinalOrderCopyServedOnComplainant ∧
+  j.finalOrder.originalWarrantServedOnComplainant ∧
+  j.authority.serviceMode = .inPerson ∧
+  j.authority.actor = .clerkOfCourt ∧
+  j.authority.certifiedCopyHandedToPersonServed ∧
+  j.authority.partyRequiringServiceBearsServiceCosts ∧
+  Regulation32Compliant j.authority j.serviceReturn j.electronicProof
+    j.nonServiceAndAlternative j.amendedDocument ∧
+  j.serviceReturn.serviceOccurred ∧
+  ¬ j.serviceReturn.nonServiceOccurred ∧
+  j.serviceReturn.serviceWasByHand ∧
+  ¬ j.electronicProof.electronicTransmissionUsed ∧
+  Regulation23ComplainantServiceIdentityLinked j
+
+/-- The two Regulation 23 service bundles must concern the same final order
+and case, while retaining distinct respondent and complainant recipients. -/
+def Regulation23To32ServiceBundleCompliant
+    (respondent : Regulation23RespondentTo32ServiceJoin)
+    (complainant : Regulation23ComplainantTo32ServiceJoin) : Prop :=
+  Regulation23RespondentTo32ServiceJoinCompliant respondent ∧
+  Regulation23ComplainantTo32ServiceJoinCompliant complainant ∧
+  respondent.identityLink.finalOrderIdentityInOrder =
+    complainant.identityLink.finalOrderIdentityInOrder ∧
+  respondent.identityLink.caseReferenceInOrder =
+    complainant.identityLink.caseReferenceInOrder
+
+theorem regulation23_respondent_service_preserves_final_order_identity
+    (j : Regulation23RespondentTo32ServiceJoin)
+    (h : Regulation23RespondentTo32ServiceJoinCompliant j) :
+    j.identityLink.finalOrderIdentityInOrder =
+      j.identityLink.finalOrderIdentityInServiceEvent := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hIdentity⟩
+  exact hIdentity.1
+
+theorem regulation23_complainant_service_preserves_warrant_identity
+    (j : Regulation23ComplainantTo32ServiceJoin)
+    (h : Regulation23ComplainantTo32ServiceJoinCompliant j) :
+    j.identityLink.warrantIdentityInOrder =
+      j.identityLink.warrantIdentityInServiceBundle := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, hIdentity⟩
+  exact hIdentity.2.1
+
 /-- Identity continuity across Regulation 11's service bundle and the
 common Regulation 32 return/proof records. The intended respondent remains
 the same person across the interim order, application, supporting affidavit
