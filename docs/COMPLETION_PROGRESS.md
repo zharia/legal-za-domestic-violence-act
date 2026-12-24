@@ -5985,3 +5985,10 @@ The accepted combined head includes:
 
 
 **Section 17(1)(a) accepted:** exact-head full CI [51687213879](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51687213879) passed for code head `046e69a6b1ffe06f2b80e4a6b2f92bbb541e97ac`, including executable model inventory. The bounded s 17(1)(a) order-term/identity integration is accepted; full criminal proof and s 7 semantic work remain open.
+
+
+## 25 December 2026 — Section 17(1)(b)–(c) linked to section 11 publication/direction records
+
+**Work completed:** Added `Section17IdentityPublicationLink` and `Section17CourtDirectionBreachLink`. Paragraph (b) now joins the identity-revealing publication to the same publication event and affected party. Paragraph (c) joins non-compliance to the same issued section 11(2)(b) direction and qualified court. The original pre-14-April-2023 “further information” restriction and substituted broader scope are preserved. Regressions cover positive and negative event/direction identity, court qualification and temporal scope.
+
+**Source:** `source/section-17-1-b-c-section-11-publication-direction-links-2026-12-25.md`. **Code head:** `dae4359c62dbbdf4de920ed420eaade3045c6ebb`. Exact-head CI pending. Criminal proof, fault, admissibility and independent legal review remain open.
