@@ -2129,3 +2129,14 @@ The previous exact-head run 51676005079 failed in Verification.lean because fixt
 
 
 **Verification correction — 25 December 2026:** run 51676394246 failed after the full build because four section 4 representative verification tests were incorrectly rewritten to use the section 2A reporterQualification field. Restored their section 4-specific qualification field in commit 114504e8da4090e66c227ce48c0dd235c0a9bc3c2. Corrected exact-head run [51676576954](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51676576954) is running; acceptance remains unchecked.
+
+
+## Section 2A–2B follow-up — 25 December 2026
+
+- [x] Bind section 2A(2)(c) further-services/referral records to the same report and functionary identities as the originating compliant report.
+- [x] Add positive and wrong-report regressions for the further-services identity link.
+- [x] Add a full section 2B recipient-stage example with a social worker receiving the initial report and a separately qualified SAPS member receiving prescribed submission.
+- [x] Reject a mismatched initial social-worker identity while preserving the later recipient qualification.
+- [ ] Accept exact-head CI for `eb637f98db3bf00e6b8baeefcf1f1f68947945d1`; do not mark accepted until executable inventory succeeds.
+
+The previous section 2A/2B identity-and-consequence increment is accepted at exact-head workflow 51676576954. This new code increment is separate and remains pending CI.
