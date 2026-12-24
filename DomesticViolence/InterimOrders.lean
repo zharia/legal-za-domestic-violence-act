@@ -53,7 +53,7 @@ theorem section5_no_additional_evidence_does_not_activate_record_link
     Section5AdditionalEvidenceRecordLinked link := by
   constructor
   · intro hApplication
-    exact ⟨by assumption, by intro hReceived; exact False.elim (hNoEvidence hReceived)⟩
+    exact ⟨hApplication, by intro hReceived; exact False.elim (hNoEvidence hReceived)⟩
   · intro hReceived
     exact False.elim (hNoEvidence hReceived)
 
