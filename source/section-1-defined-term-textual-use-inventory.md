@@ -368,3 +368,8 @@ The three mandatory final-order routes in s 6(1), (1A) and (4) now consume the s
 ## Respondent — issued protection-order identity consumer — 25 December 2026
 
 `RespondentDefinitionProtectionOrderLink` now composes the existing respondent assessment and evidence-backed relationship link with an actually issued protection order. It requires the order's respondent and complainant to match the same relationship parties. Both interim and final protection orders remain valid; an application or allegation without an issued order does not activate the defined respondent status. Positive, wrong-respondent, unissued-order and wrong-complainant regressions are recorded in `source/section-1-respondent-definition-issued-order-link-2026-12-25.md`. Exact-head CI pending.
+
+
+## Third-party actor — outsider status and attribution consumer disposition — 25 December 2026
+
+The bounded U-086 implementation is accepted: `DomesticRelationshipOutsiderEvidence` records the actor/complainant pair and six separate negative relationship-route propositions; `DomesticRelationshipOutsiderEstablished` requires all six. `ThirdPartyActorOutsiderDefinitionLink` and `ThirdPartyAttributionOutsiderLink` bind that evidence to the actor and complainant. Respondent involvement (conspiracy/procurement/use) and actor conduct (commission/aiding) remain independent disjunctions. Exact-head CI [51652300281](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51652300281) passed for the bounded outsider contract. This does not authenticate real-world facts or close wider A5/source review.
