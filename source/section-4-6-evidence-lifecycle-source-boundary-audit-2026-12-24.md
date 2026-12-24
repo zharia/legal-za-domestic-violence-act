@@ -116,3 +116,7 @@ This is a lifecycle correction, not a claim that evidence outside a direction ca
 ### Verification of the direction/adduction refinement
 
 The section 6 predicate and its new direction-without-adduction / adduction-without-direction regressions passed exact-head workflow [51671994135](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51671994135) at code head 48eae680d2473ba42a9faa2234bc2b46b71a8def. All stages passed, including the executable model inventory. This run verifies the s 6 refinement before the subsequent, separate U-082 duplicate-identity change; it is not verification of the later combined head.
+
+## Current tranche — section 5 evidence contract (24 December 2026)
+
+A second evidence-lifecycle task now exposes the full s 5(1) obligation as a named theorem: when a submitted s 4 application is considered and additional evidence is actually received, the item must have an oral/affidavit form, form part of the record, and be the same item recorded at the initial-consideration stage. The theorem takes the s 4 application submission and actual evidence receipt as explicit hypotheses; it does not make receipt mandatory. A negative regression rejects received evidence with no form. Existing no-receipt regression remains. Code commits: `4b310b09ca2e6617961f5504db42d1bea334df31` and `d13fa8c8fa5796652ce042cbad96d31451620e96`. Exact-head CI is pending.
