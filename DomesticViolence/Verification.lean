@@ -4510,28 +4510,28 @@ def section17Section7OrderBreachFacts : Section17Section7OrderBreachLink :=
 example : Section17Section7OrderBreachLinkedOffenceCommitted
     section17Section7OrderBreachFacts := by
   simp [Section17Section7OrderBreachLinkedOffenceCommitted,
-    Section17Subsection1OffenceCommitted, section17Section7OrderBreachFacts]
+    Section17Subsection1OffenceCommitted, Section7ProhibitionPermitted, section17Section7OrderBreachFacts]
 
 example : ¬ Section17Section7OrderBreachLinkedOffenceCommitted
     { section17Section7OrderBreachFacts with orderIssued := False } := by
   simp [Section17Section7OrderBreachLinkedOffenceCommitted,
-    Section17Subsection1OffenceCommitted, section17Section7OrderBreachFacts]
+    Section17Subsection1OffenceCommitted, Section7ProhibitionPermitted, section17Section7OrderBreachFacts]
 
 example : ¬ Section17Section7OrderBreachLinkedOffenceCommitted
     { section17Section7OrderBreachFacts with
       breachProtectionOrderIdentity := 1799 } := by
   simp [Section17Section7OrderBreachLinkedOffenceCommitted,
-    Section17Subsection1OffenceCommitted, section17Section7OrderBreachFacts]
+    Section17Subsection1OffenceCommitted, Section7ProhibitionPermitted, section17Section7OrderBreachFacts]
 
 example : ¬ Section17Section7OrderBreachLinkedOffenceCommitted
     { section17Section7OrderBreachFacts with breachTermIdentity := 1799 } := by
   simp [Section17Section7OrderBreachLinkedOffenceCommitted,
-    Section17Subsection1OffenceCommitted, section17Section7OrderBreachFacts]
+    Section17Subsection1OffenceCommitted, Section7ProhibitionPermitted, section17Section7OrderBreachFacts]
 
 example : ¬ Section17Section7OrderBreachLinkedOffenceCommitted
     { section17Section7OrderBreachFacts with breachRespondentIdentity := 1799 } := by
   simp [Section17Section7OrderBreachLinkedOffenceCommitted,
-    Section17Subsection1OffenceCommitted, section17Section7OrderBreachFacts]
+    Section17Subsection1OffenceCommitted, Section7ProhibitionPermitted, section17Section7OrderBreachFacts]
 
 /-- The s 17(1)(a) linkage does not turn a prohibited s 7 shared-
 residence term into a valid order term when its statutory best-interests
@@ -4552,7 +4552,7 @@ example : ¬ Section17Section7OrderBreachLinkedOffenceCommitted
         section17Section7OrderBreachFacts.facts with
         offence := .identityRevealingPublicationUnderSection11_2_a } } := by
   simp [Section17Section7OrderBreachLinkedOffenceCommitted,
-    Section17Subsection1OffenceCommitted, section17Section7OrderBreachFacts]
+    Section17Subsection1OffenceCommitted, Section7ProhibitionPermitted, section17Section7OrderBreachFacts]
 
 /-! ## Section 17(1)(b)-(c): incorporated publication offence elements -/
 
