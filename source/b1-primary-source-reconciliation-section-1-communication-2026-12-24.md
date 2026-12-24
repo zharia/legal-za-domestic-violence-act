@@ -46,3 +46,18 @@ Do not collapse the statutory alternatives into one generic communication flag. 
 ## 4. Boundary
 
 The existing s 7(1)(gA) typed communication link is a separate consumer and does not discharge the harassment consumer audit. The present note validates the B1 parent and records the existing B2 predicate, while leaving U-084 open for the operative-use correction. A5 remains partial. The existing Gazette page-image collation is relied upon; no fresh page-image inspection is claimed.
+
+
+## U-084 implementation — typed harassment communication evidence (24 December 2026)
+
+`DomesticViolence/Definitions.lean` now defines `HarassmentCommunicationContent`, `HarassmentCommunicationEvent` and `HarassmentCommunicationEvidence`. Each evidence record carries an item identity, a typed non-electronic or electronic content qualification, and the statutory event alternative. `HarassmentCommunicationEvidenceLinked` requires the event identity in `HarassmentFacts` to match the evidence identity and requires the content class to qualify under the relevant section 1 definition.
+
+The harassment routes now preserve:
+- paragraph (c): repeated sending/delivery of a non-electronic communication versus leaving a non-electronic communication for discovery; package/other-object routes remain separate and are explicitly named as such;
+- paragraph (d): unauthorised access to either a defined non-electronic communication or an electronic communication;
+- paragraph (h): disclosure of an electronic communication to the complainant OR causing the complainant to receive a non-electronic communication;
+- paragraph (i): disclosure of an electronic communication to another person OR making a non-electronic communication available to another person concerning the complainant.
+
+Regressions now exercise the paragraph (c) alternatives, both paragraph (d) content classes, both paragraph (h) alternatives, both paragraph (i) alternatives, missing evidence, wrong event identity and a wrong content/event-class pairing. The broad delivery booleans have been renamed to make clear that they represent package/other-object events, not an untyped communication bypass.
+
+**Verification:** code head `589b32077c2cf98d12295769a150f732fbb356b7` has passed whitespace, proof-hole, Lake and full formalisation build stages in exact-head CI [51647360579](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51647360579); the executable model inventory was still running at this note update. Do not close U-084 until the complete job passes.
