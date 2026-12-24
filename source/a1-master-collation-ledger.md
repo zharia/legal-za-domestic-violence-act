@@ -327,3 +327,8 @@ The B1 ledger's section 13 component and labelled units are now reconciled again
 ### A1/B1 source-unit disposition — section 14 (24 December 2026)
 
 The sole operative s 14 sentence is now a distinct unnumbered B1 source unit. The original Act and bounded five-instrument amendment map identify no amendment to s 14; the sentence confers a permissive entitlement on any party to DVA proceedings and does not require appointment/retention of counsel or itself create public funding. Source note: `b1-primary-source-reconciliation-section-14-2026-12-24.md`. A1 global currency/discrepancy work and independent legal review remain open.
+
+
+### A1/B1 source-unit hierarchy reconciliation — section 15 (24 December 2026)
+
+The B1 ledger's section 15 component and labelled units are reconciled against Act 14/2021 s 20, GG 45824, printed p. 54, and commencement on 14 April 2023 under Proclamation R.117/2023. The whole section is substituted. The hierarchy distinguishes discretionary conduct-based s 15(1) from mandatory respondent costs under s 15(2), with four sibling cost heads. The apparent s 5B(6)/(7) cross-reference mismatch in cost heads (c) and (d) remains recorded without correction under U-076. Source note: `b1-primary-source-reconciliation-section-15-2026-12-24.md`. B2 AR-072–073, A1 global source-currency/discrepancy work and independent review remain open.
