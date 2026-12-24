@@ -1956,3 +1956,10 @@ Source note: `source/b1-primary-source-reconciliation-sections-4-and-4a-2026-12-
 ## Latest source formalisation tranche — section 9 (24 December 2026)
 
 B1 validation complete: 19 labelled source units plus the section component heading reconciled to Act 14/2021 s 15, GG 45824, printed pp. 50–52, effective 14 April 2023. The note preserves the two DVA weapon-definition branches, mandatory seizure-order gateways, distinct custody/record routing, court-controlled return and discretionary forfeiture, and the separate final-order-triggered FCA s 102 firearm-fitness process. The s 9(2) text-layer duplication is resolved against the Gazette page image. Source note: `source/b1-primary-source-reconciliation-section-9-2026-12-24.md`. B2 AR-059–061 remain open for semantic formalisation, tests and CI. A1 remains open. No Lean code changed and no CI was run for this documentation-only increment. **Next B1 tranche: section 10.**
+
+
+## Section 9(3)(b) — forfeiture decision identity and grounds (24 December 2026)
+
+**Status: IMPLEMENTED; CI PENDING.** In `DomesticViolence/Sanctions.lean`, `Section9ForfeitureDecisionFacts` binds the weapon subject to forfeiture to the weapon seized, requires the DVA definition paragraph (b) class, and makes an actual forfeiture order lawful only where at least one statutory ground is met. The low-value ground requires both the court opinion and a strict value below the currently sourced R200 determination; the twelve-month and safety grounds are alternatives. Non-exercise of discretion remains compliant. Regressions cover R199/R200 boundary, absent opinion, both independent alternatives, wrong item identity and no order.
+
+Source note: `source/b1-primary-source-reconciliation-section-9-2026-12-24.md`. Code commits: `7fea121d374ca3fe73ff381fe683a6977af0ede6` and `2e36d71f4865bc42c9d48bace3ce5e9747338edf`. Exact-head Lean CI was queued; success is not yet established. Outstanding: retention and return condition semantics, full seized-item identity chain, FCA s 102 interface completion, and independent legal review. This does not close AR-059–061 or the Act-wide B2 gate.
