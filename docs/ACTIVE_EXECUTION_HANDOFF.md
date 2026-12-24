@@ -1095,3 +1095,6 @@ Implemented two further tasks:
 2. Added a full s 2B recipient-stage regression: an individually qualified social worker receives the initial report and a separately qualified SAPS member receives the prescribed submission. The identities differ, demonstrating that each stage is qualified independently and no same-person rule is added. A wrong initial-recipient identity is rejected.
 
 Code commits: `e9c5a2feadd5428b3930a44441626c2d0e87362f` and `eb637f98db3bf00e6b8baeefcf1f1f68947945d1`. Source note: `source/section-2a-2b-recipient-and-further-services-2026-12-25.md`. Exact-head CI pending. Keep acceptance unchecked until all stages including executable inventory pass.
+
+
+**Exact-head CI checkpoint:** workflow [51677340679](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51677340679) for code head `eb637f98db3bf00e6b8baeefcf1f1f68947945d1` has passed whitespace validation, proof-hole scan, Lake workspace resolution and full Lean build. The executable model inventory is still running; the tranche is not yet accepted.
