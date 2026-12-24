@@ -281,12 +281,20 @@ structure Section6FurtherEvidenceLifecycleLink where
 def Section6FurtherEvidenceLifecycleCompliant
     (link : Section6FurtherEvidenceLifecycleLink) : Prop :=
   (link.courtDirectsFurtherEvidence →
-    (link.evidenceForm.isSome ∧
-      (link.furtherEvidenceAdduced →
+    (link.furtherEvidenceAdduced →
+      (link.evidenceForm.isSome ∧
         (link.evidenceFormsPartOfProceedingsRecord ∧
           link.evidenceIdentity = link.proceedingsRecordEvidenceIdentity ∧
           link.evidenceAtStage = .section6Hearing ∧
-          link.recordedAtStage = .section6Hearing))))
+          link.recordedAtStage = .section6Hearing)))) ∧
+  (link.furtherEvidenceAdduced → link.courtDirectsFurtherEvidence)
+
+theorem section6_further_evidence_requires_direction_when_adduced
+    (link : Section6FurtherEvidenceLifecycleLink)
+    (h : Section6FurtherEvidenceLifecycleCompliant link)
+    (hAdduced : link.furtherEvidenceAdduced) :
+    link.courtDirectsFurtherEvidence :=
+  h.2 hAdduced
 
 theorem section6_further_evidence_requires_same_item_and_hearing_stage
     (link : Section6FurtherEvidenceLifecycleLink)
@@ -297,7 +305,7 @@ theorem section6_further_evidence_requires_same_item_and_hearing_stage
       link.evidenceIdentity = link.proceedingsRecordEvidenceIdentity ∧
       link.evidenceAtStage = .section6Hearing ∧
       link.recordedAtStage = .section6Hearing := by
-  exact (h hDirected).2 hAdduced
+  exact (h.1 hDirected hAdduced).2
 
 theorem section6_further_evidence_rejects_wrong_stage
     (link : Section6FurtherEvidenceLifecycleLink)
