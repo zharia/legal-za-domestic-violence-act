@@ -187,6 +187,35 @@ theorem section17_section8_affidavit_offence_requires_complainant_maker
     link.affidavitMakerIdentity = link.complainantIdentity :=
   h.2.2.2.2
 
+/-- Evidence interface for the declaration alternative added by Act 15
+of 2023. The declaration must relate to an application contemplated by the
+DVA; application and declarant identities are retained as external evidence
+rather than inferred from the offence Boolean. -/
+structure Section17ApplicationDeclarationEvidence where
+  declarationIdentity : Nat
+  applicationIdentity : Nat
+  declarantIdentity : Person
+  applicationUnderAct : Prop
+  declarationRelatesToApplication : Prop
+
+structure Section17ApplicationDeclarationFalseStatementLink where
+  facts : Section17FalseStatementVersionedFacts
+  evidence : Section17ApplicationDeclarationEvidence
+  offenceDeclarationIdentity : Nat
+  offenceApplicationIdentity : Nat
+  offenceDeclarantIdentity : Person
+
+def Section17ApplicationDeclarationLinkedOffenceCommitted
+    (link : Section17ApplicationDeclarationFalseStatementLink) : Prop :=
+  Section17FalseStatementVersionedOffenceCommitted link.facts ∧
+    link.facts.declarationRelatingToAnyActApplication ∧
+    LegalDateOnOrAfter link.facts.conductDate ⟨2024,4,3⟩ ∧
+    link.evidence.applicationUnderAct ∧
+    link.evidence.declarationRelatesToApplication ∧
+    link.offenceDeclarationIdentity = link.evidence.declarationIdentity ∧
+    link.offenceApplicationIdentity = link.evidence.applicationIdentity ∧
+    link.offenceDeclarantIdentity = link.evidence.declarantIdentity
+
 /-- Section 17(2): the section 5A(3) witness offence. -/
 def Section17WitnessOffence (f : Section5AWitnessDutyFacts) : Prop :=
   Section5AWitnessOffence f
