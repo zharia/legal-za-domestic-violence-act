@@ -972,3 +972,6 @@ The model binds record identities and supplied qualification evidence; it does n
 
 
 **U-091 second CI correction:** run [51686833651](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51686833651) passed the full Lean build but executable inventory identified two projection paths that were not updated after the s 7 validity conjunct was added. Corrected in code commit `6fadd14ec813caf75f339ac2ab5f18106a432f14`; latest exact-head run [51686986680](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51686986680) is in progress. No statutory condition was removed.
+
+
+**U-091 third CI correction:** run [51686986680](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51686986680) passed the full Lean build but the executable inventory found the positive s 17(1)(a) fixture had not unfolded `Section7ProhibitionPermitted`. The verification simp set was corrected in commit `046e69a6b1ffe06f2b80e4a6b2f92bbb541e97ac`; latest exact-head CI is pending. The underlying statutory predicate remains unchanged.
