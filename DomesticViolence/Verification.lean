@@ -23976,4 +23976,47 @@ example : ¬ Section5DesignatedSocialWorkerChildIdentityLinked
     Section5DesignatedSocialWorkerInvestigationPermitted,
     section5DesignatedWorkerValidChildLink, IsChild]
 
+
+/-! ## Section 4(4): child applicant-to-application subject continuity -/
+
+def section4ChildOnBehalfSubjectLink : Section4ChildApplicationSubjectLink :=
+  { facts := {
+      applicantIdentity := 101
+      childIdentity := 202
+      childAgeInYears := 17
+      applicantActsOnBehalfOfChild := True }
+    applicationSubjectIdentity := 202
+    childIdentityInApplicationRecord := 202 }
+
+example : Section4ChildApplicationSubjectLinked
+    section4ChildOnBehalfSubjectLink := by
+  simp [Section4ChildApplicationSubjectLinked,
+    Section4ChildApplicationCapacityAvailable,
+    section4ChildOnBehalfSubjectLink, IsChild]
+
+def section4ChildPersonalSubjectLink : Section4ChildApplicationSubjectLink :=
+  { section4ChildOnBehalfSubjectLink with
+      facts := { section4ChildOnBehalfSubjectLink.facts with
+        applicantIdentity := 202
+        applicantActsOnBehalfOfChild := False } }
+
+example : Section4ChildApplicationSubjectLinked
+    section4ChildPersonalSubjectLink := by
+  simp [Section4ChildApplicationSubjectLinked,
+    Section4ChildApplicationCapacityAvailable,
+    section4ChildPersonalSubjectLink,
+    section4ChildOnBehalfSubjectLink, IsChild]
+
+example : ¬ Section4ChildApplicationSubjectLinked
+    { section4ChildOnBehalfSubjectLink with applicationSubjectIdentity := 303 } := by
+  simp [Section4ChildApplicationSubjectLinked,
+    Section4ChildApplicationCapacityAvailable,
+    section4ChildOnBehalfSubjectLink, IsChild]
+
+example : ¬ Section4ChildApplicationSubjectLinked
+    { section4ChildOnBehalfSubjectLink with childIdentityInApplicationRecord := 404 } := by
+  simp [Section4ChildApplicationSubjectLinked,
+    Section4ChildApplicationCapacityAvailable,
+    section4ChildOnBehalfSubjectLink, IsChild]
+
 end DomesticViolenceAct
