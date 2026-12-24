@@ -18,7 +18,7 @@ Rows in the original extraction began as **Unassessed**. Bounded primary-source 
 - Additional manually identified unnumbered operative source units: 2 (s 11(1)(a) exclusion proviso; s 12(1) jurisdictional conclusion).
 - Total current ledger rows: 626 (the original 624-row extraction plus two unnumbered units).
 
-| Act component | Rows (whole provision + labelled candidates) |
+| Act component | Rows (component heading + labelled and manually added unnumbered units) |
 |---|---:|
 | Preamble | 1 |
 | 1. Definitions | 128 |
