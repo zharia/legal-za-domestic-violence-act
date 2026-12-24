@@ -985,3 +985,6 @@ The model binds record identities and supplied qualification evidence; it does n
 **Status:** bounded implementation added; exact-head CI pending. Paragraph (b) is linked to the same section 11 identity-revealing publication event and affected-party identity. Paragraph (c) is linked to the same issued section 11(2)(b) direction and qualified court, with the original pre-14-April-2023 “further information” restriction and substituted broader scope preserved. Source: `source/section-17-1-b-c-section-11-publication-direction-links-2026-12-25.md`.
 
 **Remaining:** exact-head CI; full section 11 publication/direction semantics; criminal fault and proof standards; evidence admissibility/reliability; source-version reconciliation and independent legal review. The model does not authenticate a real publication, direction, affected person or breach.
+
+
+**U-092 acceptance:** exact-head full CI [51687464001](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51687464001) passed for code head `dae4359c62dbbdf4de920ed420eaade3045c6ebb`, including executable model inventory. The bounded publication-event and direction-event integration is accepted; criminal proof, source reconciliation and independent legal review remain open.
