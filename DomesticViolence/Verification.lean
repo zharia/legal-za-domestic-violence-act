@@ -8394,22 +8394,49 @@ def section9ValidLowValueForfeiture : Section9ForfeitureDecisionFacts := {
 }
 
 example : Section9ForfeitureDecisionCompliant section9ValidLowValueForfeiture := by
-  classical
-  decide
+  simp [Section9ForfeitureDecisionCompliant,
+    Section9ForfeitureGroundsSatisfied, Section9ReturnDecisionCompliant,
+    Section9ReturnRecipientCorrect, Section9RetentionPeriodElapsed,
+    section9ValidLowValueForfeiture, section9AtThresholdForfeiture,
+    section9NoCourtOpinionForLowValue, section9TwelveMonthForfeiture,
+    section9SafetyForfeiture, section9WrongWeaponForfeiture,
+    section9ForfeitureWithoutCourtOrder, section9ValidRespondentReturn,
+    section9ValidOwnerReturn, section9PrematureRelease,
+    section9ReturnWithoutCourtOrder, section9ReturnToWrongOwner,
+    section9ReturnWithUnmetCondition, section9ReturnForDifferentWeapon,
+    weaponForfeitureValueThresholdRand]
 
 def section9AtThresholdForfeiture : Section9ForfeitureDecisionFacts :=
   { section9ValidLowValueForfeiture with weaponValueRand := 200 }
 
 example : ¬ Section9ForfeitureDecisionCompliant section9AtThresholdForfeiture := by
-  classical
-  decide
+  simp [Section9ForfeitureDecisionCompliant,
+    Section9ForfeitureGroundsSatisfied, Section9ReturnDecisionCompliant,
+    Section9ReturnRecipientCorrect, Section9RetentionPeriodElapsed,
+    section9ValidLowValueForfeiture, section9AtThresholdForfeiture,
+    section9NoCourtOpinionForLowValue, section9TwelveMonthForfeiture,
+    section9SafetyForfeiture, section9WrongWeaponForfeiture,
+    section9ForfeitureWithoutCourtOrder, section9ValidRespondentReturn,
+    section9ValidOwnerReturn, section9PrematureRelease,
+    section9ReturnWithoutCourtOrder, section9ReturnToWrongOwner,
+    section9ReturnWithUnmetCondition, section9ReturnForDifferentWeapon,
+    weaponForfeitureValueThresholdRand]
 
 def section9NoCourtOpinionForLowValue : Section9ForfeitureDecisionFacts :=
   { section9ValidLowValueForfeiture with courtConsidersValueBelowThreshold := False }
 
 example : ¬ Section9ForfeitureDecisionCompliant section9NoCourtOpinionForLowValue := by
-  classical
-  decide
+  simp [Section9ForfeitureDecisionCompliant,
+    Section9ForfeitureGroundsSatisfied, Section9ReturnDecisionCompliant,
+    Section9ReturnRecipientCorrect, Section9RetentionPeriodElapsed,
+    section9ValidLowValueForfeiture, section9AtThresholdForfeiture,
+    section9NoCourtOpinionForLowValue, section9TwelveMonthForfeiture,
+    section9SafetyForfeiture, section9WrongWeaponForfeiture,
+    section9ForfeitureWithoutCourtOrder, section9ValidRespondentReturn,
+    section9ValidOwnerReturn, section9PrematureRelease,
+    section9ReturnWithoutCourtOrder, section9ReturnToWrongOwner,
+    section9ReturnWithUnmetCondition, section9ReturnForDifferentWeapon,
+    weaponForfeitureValueThresholdRand]
 
 def section9TwelveMonthForfeiture : Section9ForfeitureDecisionFacts :=
   { section9ValidLowValueForfeiture with
@@ -8418,8 +8445,17 @@ def section9TwelveMonthForfeiture : Section9ForfeitureDecisionFacts :=
       noReturnOrderWithinTwelveMonths := True }
 
 example : Section9ForfeitureDecisionCompliant section9TwelveMonthForfeiture := by
-  classical
-  decide
+  simp [Section9ForfeitureDecisionCompliant,
+    Section9ForfeitureGroundsSatisfied, Section9ReturnDecisionCompliant,
+    Section9ReturnRecipientCorrect, Section9RetentionPeriodElapsed,
+    section9ValidLowValueForfeiture, section9AtThresholdForfeiture,
+    section9NoCourtOpinionForLowValue, section9TwelveMonthForfeiture,
+    section9SafetyForfeiture, section9WrongWeaponForfeiture,
+    section9ForfeitureWithoutCourtOrder, section9ValidRespondentReturn,
+    section9ValidOwnerReturn, section9PrematureRelease,
+    section9ReturnWithoutCourtOrder, section9ReturnToWrongOwner,
+    section9ReturnWithUnmetCondition, section9ReturnForDifferentWeapon,
+    weaponForfeitureValueThresholdRand]
 
 def section9SafetyForfeiture : Section9ForfeitureDecisionFacts :=
   { section9ValidLowValueForfeiture with
@@ -8428,15 +8464,33 @@ def section9SafetyForfeiture : Section9ForfeitureDecisionFacts :=
       forfeitureInInterestOfSafety := True }
 
 example : Section9ForfeitureDecisionCompliant section9SafetyForfeiture := by
-  classical
-  decide
+  simp [Section9ForfeitureDecisionCompliant,
+    Section9ForfeitureGroundsSatisfied, Section9ReturnDecisionCompliant,
+    Section9ReturnRecipientCorrect, Section9RetentionPeriodElapsed,
+    section9ValidLowValueForfeiture, section9AtThresholdForfeiture,
+    section9NoCourtOpinionForLowValue, section9TwelveMonthForfeiture,
+    section9SafetyForfeiture, section9WrongWeaponForfeiture,
+    section9ForfeitureWithoutCourtOrder, section9ValidRespondentReturn,
+    section9ValidOwnerReturn, section9PrematureRelease,
+    section9ReturnWithoutCourtOrder, section9ReturnToWrongOwner,
+    section9ReturnWithUnmetCondition, section9ReturnForDifferentWeapon,
+    weaponForfeitureValueThresholdRand]
 
 def section9WrongWeaponForfeiture : Section9ForfeitureDecisionFacts :=
   { section9ValidLowValueForfeiture with seizedWeaponIdentity := 42 }
 
 example : ¬ Section9ForfeitureDecisionCompliant section9WrongWeaponForfeiture := by
-  classical
-  decide
+  simp [Section9ForfeitureDecisionCompliant,
+    Section9ForfeitureGroundsSatisfied, Section9ReturnDecisionCompliant,
+    Section9ReturnRecipientCorrect, Section9RetentionPeriodElapsed,
+    section9ValidLowValueForfeiture, section9AtThresholdForfeiture,
+    section9NoCourtOpinionForLowValue, section9TwelveMonthForfeiture,
+    section9SafetyForfeiture, section9WrongWeaponForfeiture,
+    section9ForfeitureWithoutCourtOrder, section9ValidRespondentReturn,
+    section9ValidOwnerReturn, section9PrematureRelease,
+    section9ReturnWithoutCourtOrder, section9ReturnToWrongOwner,
+    section9ReturnWithUnmetCondition, section9ReturnForDifferentWeapon,
+    weaponForfeitureValueThresholdRand]
 
 def section9ForfeitureWithoutCourtOrder : Section9ForfeitureDecisionFacts :=
   { section9ValidLowValueForfeiture with
@@ -8445,8 +8499,17 @@ def section9ForfeitureWithoutCourtOrder : Section9ForfeitureDecisionFacts :=
       courtOrdersForfeitureToState := False }
 
 example : Section9ForfeitureDecisionCompliant section9ForfeitureWithoutCourtOrder := by
-  classical
-  decide
+  simp [Section9ForfeitureDecisionCompliant,
+    Section9ForfeitureGroundsSatisfied, Section9ReturnDecisionCompliant,
+    Section9ReturnRecipientCorrect, Section9RetentionPeriodElapsed,
+    section9ValidLowValueForfeiture, section9AtThresholdForfeiture,
+    section9NoCourtOpinionForLowValue, section9TwelveMonthForfeiture,
+    section9SafetyForfeiture, section9WrongWeaponForfeiture,
+    section9ForfeitureWithoutCourtOrder, section9ValidRespondentReturn,
+    section9ValidOwnerReturn, section9PrematureRelease,
+    section9ReturnWithoutCourtOrder, section9ReturnToWrongOwner,
+    section9ReturnWithUnmetCondition, section9ReturnForDifferentWeapon,
+    weaponForfeitureValueThresholdRand]
 
 
 /-! ## Section 9(3)(a)-(b) retention and return regressions -/
@@ -8468,8 +8531,17 @@ def section9ValidRespondentReturn : Section9ReturnDecisionFacts := {
 }
 
 example : Section9ReturnDecisionCompliant section9ValidRespondentReturn := by
-  classical
-  decide
+  simp [Section9ForfeitureDecisionCompliant,
+    Section9ForfeitureGroundsSatisfied, Section9ReturnDecisionCompliant,
+    Section9ReturnRecipientCorrect, Section9RetentionPeriodElapsed,
+    section9ValidLowValueForfeiture, section9AtThresholdForfeiture,
+    section9NoCourtOpinionForLowValue, section9TwelveMonthForfeiture,
+    section9SafetyForfeiture, section9WrongWeaponForfeiture,
+    section9ForfeitureWithoutCourtOrder, section9ValidRespondentReturn,
+    section9ValidOwnerReturn, section9PrematureRelease,
+    section9ReturnWithoutCourtOrder, section9ReturnToWrongOwner,
+    section9ReturnWithUnmetCondition, section9ReturnForDifferentWeapon,
+    weaponForfeitureValueThresholdRand]
 
 def section9ValidOwnerReturn : Section9ReturnDecisionFacts :=
   { section9ValidRespondentReturn with
@@ -8479,8 +8551,17 @@ def section9ValidOwnerReturn : Section9ReturnDecisionFacts :=
       returnRecipientIdentity := 20 }
 
 example : Section9ReturnDecisionCompliant section9ValidOwnerReturn := by
-  classical
-  decide
+  simp [Section9ForfeitureDecisionCompliant,
+    Section9ForfeitureGroundsSatisfied, Section9ReturnDecisionCompliant,
+    Section9ReturnRecipientCorrect, Section9RetentionPeriodElapsed,
+    section9ValidLowValueForfeiture, section9AtThresholdForfeiture,
+    section9NoCourtOpinionForLowValue, section9TwelveMonthForfeiture,
+    section9SafetyForfeiture, section9WrongWeaponForfeiture,
+    section9ForfeitureWithoutCourtOrder, section9ValidRespondentReturn,
+    section9ValidOwnerReturn, section9PrematureRelease,
+    section9ReturnWithoutCourtOrder, section9ReturnToWrongOwner,
+    section9ReturnWithUnmetCondition, section9ReturnForDifferentWeapon,
+    weaponForfeitureValueThresholdRand]
 
 /-- The court-determined retention period must have elapsed before release;
 no fixed number or unit is imposed by the model. -/
@@ -8488,8 +8569,17 @@ def section9PrematureRelease : Section9ReturnDecisionFacts :=
   { section9ValidRespondentReturn with elapsedRetentionPeriodUnits := 11 }
 
 example : ¬ Section9ReturnDecisionCompliant section9PrematureRelease := by
-  classical
-  decide
+  simp [Section9ForfeitureDecisionCompliant,
+    Section9ForfeitureGroundsSatisfied, Section9ReturnDecisionCompliant,
+    Section9ReturnRecipientCorrect, Section9RetentionPeriodElapsed,
+    section9ValidLowValueForfeiture, section9AtThresholdForfeiture,
+    section9NoCourtOpinionForLowValue, section9TwelveMonthForfeiture,
+    section9SafetyForfeiture, section9WrongWeaponForfeiture,
+    section9ForfeitureWithoutCourtOrder, section9ValidRespondentReturn,
+    section9ValidOwnerReturn, section9PrematureRelease,
+    section9ReturnWithoutCourtOrder, section9ReturnToWrongOwner,
+    section9ReturnWithUnmetCondition, section9ReturnForDifferentWeapon,
+    weaponForfeitureValueThresholdRand]
 
 /-- Expiry of retention alone does not authorise a return without a court
 order. -/
@@ -8498,31 +8588,67 @@ def section9ReturnWithoutCourtOrder : Section9ReturnDecisionFacts :=
 
 example :
     ¬ Section9ReturnDecisionCompliant section9ReturnWithoutCourtOrder := by
-  classical
-  decide
+  simp [Section9ForfeitureDecisionCompliant,
+    Section9ForfeitureGroundsSatisfied, Section9ReturnDecisionCompliant,
+    Section9ReturnRecipientCorrect, Section9RetentionPeriodElapsed,
+    section9ValidLowValueForfeiture, section9AtThresholdForfeiture,
+    section9NoCourtOpinionForLowValue, section9TwelveMonthForfeiture,
+    section9SafetyForfeiture, section9WrongWeaponForfeiture,
+    section9ForfeitureWithoutCourtOrder, section9ValidRespondentReturn,
+    section9ValidOwnerReturn, section9PrematureRelease,
+    section9ReturnWithoutCourtOrder, section9ReturnToWrongOwner,
+    section9ReturnWithUnmetCondition, section9ReturnForDifferentWeapon,
+    weaponForfeitureValueThresholdRand]
 
 def section9ReturnToWrongOwner : Section9ReturnDecisionFacts :=
   { section9ValidOwnerReturn with returnRecipientIdentity := 10 }
 
 example : ¬ Section9ReturnDecisionCompliant section9ReturnToWrongOwner := by
-  classical
-  decide
+  simp [Section9ForfeitureDecisionCompliant,
+    Section9ForfeitureGroundsSatisfied, Section9ReturnDecisionCompliant,
+    Section9ReturnRecipientCorrect, Section9RetentionPeriodElapsed,
+    section9ValidLowValueForfeiture, section9AtThresholdForfeiture,
+    section9NoCourtOpinionForLowValue, section9TwelveMonthForfeiture,
+    section9SafetyForfeiture, section9WrongWeaponForfeiture,
+    section9ForfeitureWithoutCourtOrder, section9ValidRespondentReturn,
+    section9ValidOwnerReturn, section9PrematureRelease,
+    section9ReturnWithoutCourtOrder, section9ReturnToWrongOwner,
+    section9ReturnWithUnmetCondition, section9ReturnForDifferentWeapon,
+    weaponForfeitureValueThresholdRand]
 
 def section9ReturnWithUnmetCondition : Section9ReturnDecisionFacts :=
   { section9ValidRespondentReturn with returnConditionsSatisfied := False }
 
 example :
     ¬ Section9ReturnDecisionCompliant section9ReturnWithUnmetCondition := by
-  classical
-  decide
+  simp [Section9ForfeitureDecisionCompliant,
+    Section9ForfeitureGroundsSatisfied, Section9ReturnDecisionCompliant,
+    Section9ReturnRecipientCorrect, Section9RetentionPeriodElapsed,
+    section9ValidLowValueForfeiture, section9AtThresholdForfeiture,
+    section9NoCourtOpinionForLowValue, section9TwelveMonthForfeiture,
+    section9SafetyForfeiture, section9WrongWeaponForfeiture,
+    section9ForfeitureWithoutCourtOrder, section9ValidRespondentReturn,
+    section9ValidOwnerReturn, section9PrematureRelease,
+    section9ReturnWithoutCourtOrder, section9ReturnToWrongOwner,
+    section9ReturnWithUnmetCondition, section9ReturnForDifferentWeapon,
+    weaponForfeitureValueThresholdRand]
 
 def section9ReturnForDifferentWeapon : Section9ReturnDecisionFacts :=
   { section9ValidRespondentReturn with weaponIdentity := 72 }
 
 example :
     ¬ Section9ReturnDecisionCompliant section9ReturnForDifferentWeapon := by
-  classical
-  decide
+  simp [Section9ForfeitureDecisionCompliant,
+    Section9ForfeitureGroundsSatisfied, Section9ReturnDecisionCompliant,
+    Section9ReturnRecipientCorrect, Section9RetentionPeriodElapsed,
+    section9ValidLowValueForfeiture, section9AtThresholdForfeiture,
+    section9NoCourtOpinionForLowValue, section9TwelveMonthForfeiture,
+    section9SafetyForfeiture, section9WrongWeaponForfeiture,
+    section9ForfeitureWithoutCourtOrder, section9ValidRespondentReturn,
+    section9ValidOwnerReturn, section9PrematureRelease,
+    section9ReturnWithoutCourtOrder, section9ReturnToWrongOwner,
+    section9ReturnWithUnmetCondition, section9ReturnForDifferentWeapon,
+    weaponForfeitureValueThresholdRand]
 
 
 end DomesticViolenceAct
