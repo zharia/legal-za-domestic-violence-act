@@ -81,7 +81,7 @@ theorem schedule_firearms_rejects_s103_1_offence
     (hCoveredBy103_1 : ¬ f.offenceNotContemplatedInSection103Subsection1) :
     ¬ ScheduleFirearmsUnfitnessEnquiryGround f := by
   intro h
-  exact hCoveredBy103_1 h.2.2.2.2
+  exact hCoveredBy103_1 h.2.2.2
 
 /-- Schedule amendment to Protection from Harassment Act s 1(2): a person
 who may apply for harassment relief under the DVA is not barred from also
