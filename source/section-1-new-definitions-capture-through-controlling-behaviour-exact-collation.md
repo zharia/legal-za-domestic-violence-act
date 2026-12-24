@@ -125,3 +125,8 @@ The full token-level comparison of all 52 current definitions and s 1(2), the Ac
 ## B1 source hierarchy disposition — 24 December 2026
 
 The exact wording and paragraph structure collated above are now assigned canonical B1 hierarchy in `source/b1-primary-source-reconciliation-section-1-capture-2026-12-24.md`: the s 1(1) lead-in is the contextual qualifier; “capture” is the definition parent; (a) “manner” and (b) “format” are conjunctive children; the repository/directive phrase is a shared continuation, not a third sibling. The s 6A commencement exception remains separate. The definition's operative capture consumers in ss 4, 4A, 5 and 6 are not yet linked to `IsDvaCapture`; see U-082.
+
+
+## B1 source hierarchy disposition — 24 December 2026
+
+The “care giver” wording collated above is assigned canonical hierarchy in `source/b1-primary-source-reconciliation-section-1-care-giver-2026-12-24.md`: one unnumbered definition parent under s 1(1), with no enacted paragraph children. Its semantic conditions are a strict over-18 threshold, a protected-person referent (child, person with a disability or older person), and either daily-needs responsibility or substantial contact. These are semantic components, not fabricated B1 source units. The term is a defined-person/status rule, not an independent duty or remedy. The existing A5 functionary-consumer link remains separately recorded in `source/section-1-care-giver-functionary-consumer-link.md`.
