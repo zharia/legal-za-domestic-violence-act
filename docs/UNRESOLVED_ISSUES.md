@@ -975,3 +975,6 @@ The model binds record identities and supplied qualification evidence; it does n
 
 
 **U-091 third CI correction:** run [51686986680](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51686986680) passed the full Lean build but the executable inventory found the positive s 17(1)(a) fixture had not unfolded `Section7ProhibitionPermitted`. The verification simp set was corrected in commit `046e69a6b1ffe06f2b80e4a6b2f92bbb541e97ac`; latest exact-head CI is pending. The underlying statutory predicate remains unchanged.
+
+
+**U-091 acceptance:** exact-head full CI [51687213879](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51687213879) passed for code head `046e69a6b1ffe06f2b80e4a6b2f92bbb541e97ac`, including executable model inventory. The bounded s 17(1)(a) issued-order, term, respondent and s 7 validity linkage is accepted. The remaining criminal-proof, full s 7 semantics and legal-review boundaries remain open.
