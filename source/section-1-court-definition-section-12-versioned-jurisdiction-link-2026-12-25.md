@@ -35,3 +35,8 @@ The model's district and party identifiers are formal correlation values, not re
 ## Verification
 
 Code head: `8ab59e23a948434ebb5e68cfc4175fe6624cf9c4`. Exact-head CI pending. This closes the identified versioned section 12 consumer only; it does not complete the wider A5 court-definition audit or independently validate external statutory instruments.
+
+
+## Exact-head verification — accepted bounded increment
+
+Code head `8ab59e23a948434ebb5e68cfc4175fe6624cf9c4` passed exact-head full CI [51685868291](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51685868291), including whitespace validation, proof-hole scan, Lake workspace resolution, full Lean build and executable model inventory. This accepts the date-versioned section 12 court-definition link only; the wider A5 and AR-068 semantic/legal review remain open.
