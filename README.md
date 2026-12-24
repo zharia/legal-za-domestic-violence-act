@@ -12,7 +12,11 @@ The next task must be selected from the [controlling checklist](docs/OUTSTANDING
 
 
 
-## Latest A1/B1 source increment — section 18B hierarchy (24 December 2026)
+## Latest A1/B1 source increment — sections 19 and 19A hierarchy (24 December 2026)
+
+Section 19's whole-section substitution and 12 labelled units, and section 19A's insertion and eight labelled units, are now classified by hierarchy and legal-effect class. The note distinguishes State assistance/legal aid, conditional finance consultation, pre-Gazette Parliamentary submission, delegated offence-making, assent-based 12-month submission/reporting and late-validity savings. Section 19 commenced 14 April 2023; s 19A commenced on publication, 28 January 2022. The 12-month periods run from assent on 25 January 2022. The separate s 18A/s 18B prior-effect submission requirements remain distinct. Source note: [sections 19 and 19A B1 reconciliation](source/b1-primary-source-reconciliation-sections-19-and-19a-2026-12-24.md). No Lean code changed in this source-only tranche; B2 and actual instrument/report evidence remain open.
+
+## Previous A1/B1 source increment — section 18B hierarchy (24 December 2026)
 
 Section 18B's inserted heading and all 14 labelled source units are reconciled by parent-child hierarchy and legal-effect class. The source record preserves the two separate consultation limbs, Gazette publication, the non-exhaustive but mandatory eight subject areas, disciplinary safeguard and prior Parliamentary submission. It also maps current canonical B1 IDs to older locator-ledger snapshot IDs and records the s 18B(2)(e) singular “Service” correction. The 14 April 2023 commencement remains distinct from s 19A's 28 January 2022 commencement and 12-month reporting framework. Source note: [section 18B B1 source reconciliation](source/b1-primary-source-reconciliation-section-18b-2026-12-24.md). No Lean code changed in this source-only tranche; B2 and U-003 remain open.
 
