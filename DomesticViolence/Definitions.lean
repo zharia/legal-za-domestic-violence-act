@@ -1002,19 +1002,50 @@ def PropertyDamageQualifies (f : PropertyDamageFacts) : Prop :=
   f.wilfulDamageDestructionOrThreat ∧
   f.propertyBelongsToIsPossessedOrControlledByComplainantOrVestedInterest
 
+/-- The coercive-behaviour definition contains two disjunctive routes.
+The lawful-right condition is kept distinct for each direction: preventing
+lawful conduct, or compelling conduct the complainant may lawfully refuse. -/
 structure CoerciveBehaviourFacts where
   compelledOrForced : Prop
-  lawfulRightToDoOrAbstainFromConduct : Prop
+  compelledToAbstainFromConductTheyHaveLawfulRightToDo : Prop
+  compelledToDoConductTheyHaveLawfulRightToAbstainFrom : Prop
 
 def CoerciveBehaviourQualifies (f : CoerciveBehaviourFacts) : Prop :=
-  f.compelledOrForced ∧ f.lawfulRightToDoOrAbstainFromConduct
+  f.compelledOrForced ∧
+    (f.compelledToAbstainFromConductTheyHaveLawfulRightToDo ∨
+      f.compelledToDoConductTheyHaveLawfulRightToAbstainFrom)
 
+theorem coercive_behaviour_first_statutory_alternative
+    (f : CoerciveBehaviourFacts)
+    (hForce : f.compelledOrForced)
+    (hRight : f.compelledToAbstainFromConductTheyHaveLawfulRightToDo) :
+    CoerciveBehaviourQualifies f :=
+  ⟨hForce, Or.inl hRight⟩
+
+theorem coercive_behaviour_second_statutory_alternative
+    (f : CoerciveBehaviourFacts)
+    (hForce : f.compelledOrForced)
+    (hRight : f.compelledToDoConductTheyHaveLawfulRightToAbstainFrom) :
+    CoerciveBehaviourQualifies f :=
+  ⟨hForce, Or.inr hRight⟩
+
+/-- The four controlling-behaviour examples are inclusive, not an exhaustive
+closed list. The outcome condition is disjunctive: dependence OR subservience.
+A listed mechanism may be recorded, but is not a separate gateway. -/
 structure ControllingBehaviourFacts where
-  makesComplainantDependentOrSubservient : Prop
-  mechanism : ControllingBehaviourMechanism
+  makesComplainantDependentOnRespondent : Prop
+  makesComplainantSubservientToRespondent : Prop
+  mechanism : Option ControllingBehaviourMechanism := none
 
 def ControllingBehaviourQualifies (f : ControllingBehaviourFacts) : Prop :=
-  f.makesComplainantDependentOrSubservient
+  f.makesComplainantDependentOnRespondent ∨
+    f.makesComplainantSubservientToRespondent
+
+theorem controlling_behaviour_can_qualify_without_listed_example
+    (f : ControllingBehaviourFacts)
+    (hEffect : f.makesComplainantDependentOnRespondent) :
+    ControllingBehaviourQualifies f :=
+  Or.inl hEffect
 
 structure ChildExposureFacts where
   intentional : Prop
