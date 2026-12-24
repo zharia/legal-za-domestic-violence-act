@@ -100,8 +100,8 @@ A visual comparison of the 2021 amending Gazette with the Justice Department con
 
 | Locator | Act 14 of 2021 enacted text | Justice consolidation / transcription | Disposition |
 |---|---|---|---|
-| s 1(1), “harassment” para (a)(i), printed p. 12 | Expressly includes “following, watching, **stalking**, pursuing or accosting” | The rendered 2023 consolidation page omits “stalking” from the list | Material omission in the consolidation rendering; preserve “stalking” in the working statutory text and preserve enacted Gazette wording; the targeted official-copy/corrigendum search on 20 December 2026 located no corrigendum (bounded negative search evidence; see `source/act14-section-1-official-copy-corrigendum-check.md`) |
-| s 1(1), “educator”, printed p. 8 | “education psychological services” | Consolidation renders “educational psychological services” | Textual discrepancy; retain enacted Gazette wording unless and until an official corrigendum or later amending instrument is produced; the bounded 20 December 2026 search located none (see `source/act14-section-1-official-copy-corrigendum-check.md`) |
+| s 1(1), “harassment” para (a)(i), printed p. 12 | Expressly includes “following, watching, **stalking**, pursuing or accosting” | The rendered 2023 consolidation page omits “stalking” from the list | Material omission in the consolidation rendering; preserve “stalking” in the working statutory text and preserve enacted Gazette wording; the targeted official-copy/corrigendum searches on 20 and 24 December 2026 surfaced no separate corrigendum (bounded negative search evidence; see `source/act14-section-1-official-copy-corrigendum-check.md`) |
+| s 1(1), “educator”, printed p. 8 | “education psychological services” | Consolidation renders “educational psychological services” | Textual discrepancy; retain enacted Gazette wording unless and until an official corrigendum or later amending instrument is produced; the bounded searches on 20 and 24 December 2026 surfaced none (see `source/act14-section-1-official-copy-corrigendum-check.md`) |
 | s 1(1), “electronic communications identity number”, printed p. 8 | “origin or destination of electronic communication” (singular) | Consolidation renders “electronic communications” (plural) | Textual discrepancy; retain enacted Gazette wording |
 | s 1(1), “residence”, printed p. 16 | “irrespective **of** whether” | Consolidation renders “irrespective whether” | Textual discrepancy; retain enacted Gazette wording; correct repository transcription |
 | s 1(1), “health care personnel”, printed p. 12 | “in terms of **a** directive contemplated in section 18B” | Consolidation rendering omits “a” | Textual discrepancy; retain enacted Gazette wording |
@@ -229,3 +229,12 @@ Created `source/section-1-current-definition-sequence-reconciliation.md`. Extrac
 ## Acceptance-register reconciliation — 23 December 2026
 
 The former page-image acceptance item is now split correctly: the full printed pp. 4–18 image sequence and p. 2 amendment legend are evidenced as inspected; the 52-definition current sequence is separately reconciled; and each original/new definition has a dedicated exact-text collation record. The remaining source limitation is the exhaustive retained-fragment/token redline across the whole replacement, not missing Gazette page-image coverage. The official-copy/corrigendum search is also recorded as completed within its stated source scope. Semantic source-to-model coverage for all 52 definitions and s 1(2)(a)–(c), the full Act-wide retained-text redline and independent legal review remain open.
+
+
+## U-053 official-source refresh — 24 December 2026
+
+The official-copy/corrigendum check was repeated against the Justice and OCJ Gazette-hosted copies and the South African Government Act 14 entry/index. No separate correction notice surfaced in that bounded search. The signed Gazette text remains the operative source for the substituted s 1 wording; the 14 April 2023 Justice consolidation remains comparison material and is not treated as an amending instrument.
+
+The current working transcription was rechecked for the five textual differences in the table above. It preserves “stalking” in harassment, “education psychological services”, singular “electronic communication”, “irrespective of whether”, and “a directive”. The corresponding harassment and residence semantic anchors remain present in Lean. This confirms the existing bounded dispositions; it does not resolve the request for formal official clarification or certify the entire Act text.
+
+See `source/act14-section-1-official-copy-corrigendum-check.md`. U-053 remains open; A1 remains open.
