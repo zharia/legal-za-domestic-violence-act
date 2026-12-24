@@ -15,8 +15,8 @@ Rows in the original extraction began as **Unassessed**. Bounded primary-source 
 
 - Whole-provision heading rows: 35.
 - Parenthesised locator candidates in the first extraction: 589.
-- Additional manually identified unnumbered operative source units: 2 (s 11(1)(a) exclusion proviso; s 12(1) jurisdictional conclusion).
-- Total current ledger rows: 626 (the original 624-row extraction plus two unnumbered units).
+- Additional manually identified unnumbered operative source units: 3 (s 11(1)(a) exclusion proviso; s 12(1) jurisdictional conclusion; s 14 representation entitlement).
+- Total current ledger rows: 627 (the original 624-row extraction plus three unnumbered units).
 
 | Act component | Rows (component heading + labelled and manually added unnumbered units) |
 |---|---:|
@@ -42,7 +42,7 @@ Rows in the original extraction began as **Unassessed**. Bounded primary-source 
 | 11. Attendance of proceedings and prohibition of publication of certain information | 16 |
 | 12. Jurisdiction | 8 |
 | 13. Service of documents | 8 |
-| 14. Legal representation | 1 |
+| 14. Legal representation | 2 |
 | 15. Orders as to costs of service and directions | 7 |
 | 16. Appeal and review | 1 |
 | 17. Offences | 17 |
@@ -591,7 +591,8 @@ Rows in the original extraction began as **Unassessed**. Bounded primary-source 
 | `DVA:13-service-of-documents:L1836:(ii)` | (ii) | 1836 | referred to in sections 5(7)(c) and 6(5)(b), must be effected by hand on the  | **Validated: complainant personal hand-service branch** | `Section13SharedResidenceServiceCompliant; Section13SharedResidenceDefinitionLinkedCompliant` | Child of s 13(1)(b); applies to documents in ss 5(7)(c) and 6(5)(b). |
 | `DVA:13-service-of-documents:L1839:(c)` | (c) | 1839 | If the court is satisfied that service of any document cannot be effected in the prescribed  | **Validated: conditional judicial alternative-service power** | `Section13AlternativeServiceAssessment; Section13AlternativeServiceJudicialLink; Section13AlternativeServiceJudiciallyLinkedPermitted` | Requires court satisfaction that prescribed service cannot be effected and an order specifying the alternative form or manner; distinct from ordinary paragraph (a) service. |
 | `DVA:13-service-of-documents:L1844:(2)` | (2) | 1844 | The regulations contemplated in section 19 must make provision for financial assistance by the  | **Validated: retained mandatory regulation-making duty** | `Section13FinancialAssistanceProvisionRequired; Section13ServiceFeeAssistanceFacts` | Regulations must provide State assistance for service fees for both complainants and respondents without means; retained original text, not part of Act 14/2021 s 19. |
-| `DVA:14-legal-representation:whole` | whole provision | 1848 | ## 14. Legal representation | **Unassessed** | — | — |
+| `DVA:14-legal-representation:whole` | whole provision | 1848 | ## 14. Legal representation | **Validated: component heading only** | — | Not an operative rule; see `b1-primary-source-reconciliation-section-14-2026-12-24.md`. |
+| `DVA:14-legal-representation:L1849:entitlement` | unnumbered operative sentence | 1849 | Any party to proceedings in terms of this Act may be represented by a legal representative. | **Validated: permissive party representation entitlement** | `Section14RepresentationFacts; Section14RepresentationEntitlement; Section14RepresentationIdentityLink; Section14RepresentationIdentityLinkedPermitted` | Sole operative sentence of s 14; no subsection/paragraph label. Does not compel retention of counsel or itself create public-funding entitlement. |
 | `DVA:15-orders-as-to-costs-of-service-and-directions:whole` | whole provision | 1852 | ## 15. Orders as to costs of service and directions | **Unassessed** | — | — |
 | `DVA:15-orders-as-to-costs-of-service-and-directions:L1854:(1)` | (1) | 1854 | The court may, having regard to the conduct of the parties as far as it may be relevant, make an  | **Unassessed** | — | — |
 | `DVA:15-orders-as-to-costs-of-service-and-directions:L1858:(2)` | (2) | 1858 | Notwithstanding subsection (1), the court must where a final protection order is issued in terms  | **Unassessed** | — | — |
@@ -727,3 +728,7 @@ The B1 ledger's section 12 component and labelled units have been reconciled aga
 ## Bounded primary-authority validation — section 13 (24 December 2026)
 
 The B1 ledger's section 13 component and labelled units have been reconciled against original Act 116/1998, GG 19537, printed p. 18, Act 14/2021 s 19, GG 45824, printed p. 54, and commencement under Proclamation R.117/2023. Act 14/2021 s 19 substitutes s 13(1) only; s 13(2) remains original text. The hierarchy distinguishes ordinary immediate service under (1)(a), the shared-residence condition and nested recipient-specific hand-service branches under (1)(b)(i)–(ii), and the conditional court-authorised alternative service under (1)(c). The retained s 13(2) regulation-making duty is classified separately from individual service events. Source note: b1-primary-source-reconciliation-section-13-2026-12-24.md. Existing Lean declarations remain candidate semantic consumers, not B2 closure.
+
+## Bounded primary-authority validation — section 14 (24 December 2026)
+
+The s 14 component heading and sole unnumbered operative sentence are reconciled against original Act 116/1998, GG 19537, printed p. 18, and the bounded five-instrument amendment map. No amendment to s 14 is identified in Acts 55/2003, 31/2008, 1/2011, 14/2021 or 15/2023; its bounded continuity interval runs from 15 December 1999 to the current review date, subject to the remaining A1 source-currency audit. The sentence is classified as a permissive entitlement for any party to DVA proceedings, not a duty to retain counsel or an independent public-funding entitlement. The sentence is now a separate B1 row (DVA:14-legal-representation:L1849:entitlement). Source note: b1-primary-source-reconciliation-section-14-2026-12-24.md. Existing Lean declarations remain candidate semantic consumers, not B2 closure.
