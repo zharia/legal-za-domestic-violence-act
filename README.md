@@ -636,6 +636,12 @@ The medical-practitioner, social-worker, educator and care-giver branches of `Is
 
 - [PHA s 10(5)(a) competence and complainant-identity formalisation](source/schedule-pha-s10-5a-competence-and-identity-2026-12-24.md) — preserves the separate protection-order and competent-condition/order outcomes, both disjunctive DVA-order gateway alternatives, and same-complainant identity continuity. Exact-head full CI [51554013413](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51554013413) passed against code head `4edf9bb1b87485235fa51356fdac7fa6b21e97c8`. All five Schedule limbs now have bounded Lean interfaces; complete source/version and legal-effect reconciliation remains open.
 
+## Latest Regulations increment — Regulation 10 safety monitoring, 24 December 2026
+
+- [Regulation 10 safety-monitoring identity and Form 11 audit](source/regulation-10-safety-monitoring-identity-and-report-2026-12-24.md) — distinguishes initial inability to serve from inability persisting despite complainant assistance; links the assigned member, complainant and notice; models Form 11 content, the 48-hour filing period, one-form-per-contact rule and ICMS capture. Exact-head full CI [51557013821](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51557013821) passed against code head `a160c851ef381561e1a3b26c0e5e91b97da440fa`.
+
+**Regulations status:** typed models exist for regulations 1–37, including regulations 9 and 32; full source-to-model reconciliation and cross-regulation integration remain incomplete. The R.3289 formalisation note has been corrected to remove stale claims that regulations 9–37 are unmodelled.
+
 ## Active execution handoff
 
 The authoritative continuation instructions, exact current commit/CI state, completed increments, unresolved source issues, operating constraints and immediate next tasks are maintained in [`docs/ACTIVE_EXECUTION_HANDOFF.md`](docs/ACTIVE_EXECUTION_HANDOFF.md). **Read that file first before continuing work.** The Act is not complete.

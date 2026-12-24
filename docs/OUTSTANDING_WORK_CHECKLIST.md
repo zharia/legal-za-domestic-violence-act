@@ -1703,3 +1703,15 @@ Exact-head full CI [51554013413](https://github.com/zharia/legal-za-domestic-vio
 
 
 **Next Schedule acceptance work:** reconcile all five provision-level amendment units to authoritative source/version/effective-date records and complete the B1/B2 legal-effect and semantic disposition. The bounded Lean interfaces exist for CPA s 40(1)(q), FCA Schedule 2 item 7(e), PHA ss 1(2) and 10(5)(a), and SCA s 47(1); this does not close the Schedule or section 20.
+
+
+## Regulation 10 — safety-monitoring workflow, identity continuity and Form 11 (24 December 2026)
+
+The source-to-model audit identified several material distinctions missing from the earlier typed workflow. Initial inability to serve the application or notice triggers a complainant whereabouts contact even if service later succeeds; a non-service return is required only if the respondent remains unserved despite that assistance. The model now separates these states and preserves the independent 24-hour service-attempt, 12-hour service/non-service return and 48-hour Form 11 filing periods.
+
+The assigned member is identity-linked across the service attempt, contact on receipt, post-service/whereabouts contacts, applicable return and Form 11. The same complainant and safety-monitoring notice remain linked across the workflow. Form 11 now models contact-time/method reporting, injury/property/animal information, conditional information given where the complainant appeared hurt or threatened, one Form 11 for every complainant contact and the monitoring outcome, the 48-hour deadline after expiry of the notice period, and clerk capture on ICMS. Medical/shelter/criminal-complaint information is recorded when actually given; the model does not invent a universal referral duty.
+
+Source note: `source/regulation-10-safety-monitoring-identity-and-report-2026-12-24.md`. Exact-head full CI [51557013821](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51557013821) passed against code head `a160c851ef381561e1a3b26c0e5e91b97da440fa`, including the Lean build and executable model inventory. The Reg 9–10 repository case-reference join and the full Regulations 1–37 source-to-predicate audit remain open.
+
+
+**Next Regulation 10 integration check:** join the Reg 9 repository case number/unique reference to the Reg 10 notice and return uploads; do not treat the separate Boolean that a clerk uploaded information as proof that the correct case record was updated. Continue the remaining R.3289 regulations 1–37 source-unit and legal-effect audit after this cross-regulation join.

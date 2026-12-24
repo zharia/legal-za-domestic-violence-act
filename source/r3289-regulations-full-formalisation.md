@@ -35,7 +35,7 @@ The Lean rules now use the shared `ReasonableGroundsAssessment` with role-specif
 - Regulation 6's chosen-language duty is conditional on reasonable possibility; the model does not turn that qualifier into an absolute obligation.
 - Regulation 7's literal requirement that a representative affidavit state grounds for material interest is recorded. Its interaction with the Act's distinct functionary and materially-interested-person routes under s 4(3) requires qualified legal review; the model does not silently resolve any tension.
 - Regulation 8's portal confirmation is conditional on portal use; it is not imposed on hand/electronic applicants. Its multilingual portal availability requirement is separately represented.
-- The module does not yet formalise regulations 9–37. In particular, repository capture (reg 9), monitoring notice service (reg 10), interim/final order process, ECSP, costs, appeals and financial assistance remain outstanding C1 work.
+- `DomesticViolence/RegulationSemantics.lean` now contains typed models for regulations 9–37, including regulations 10 and 32. This is an implementation inventory, not closure of C1: source-unit reconciliation, paragraph-level legal-effect mapping, identity/case joins, exception coverage, amendment overlays and cross-regulation workflows remain outstanding. Regulation 9 repository capture, interim/final order process, ECSP, costs, appeals and financial assistance still require source-to-model audit and integration.
 
 ## Code and tests
 
@@ -99,7 +99,7 @@ Conditionality is preserved: the model does not require a tariff order, provider
 - **Reg 36:** repeal of R.1311/1999 and continuity of prior acts under corresponding new provisions.
 - **Reg 37:** regulations commenced on Gazette publication, 14 April 2023.
 
-Regulation 32 (service and filing of documents) is the remaining major unmodelled regulation. It contains the common service actor/method rules, service returns, 24-hour filing deadline, electronic proof, non-service, address correction, substituted/alternative service, and electronic-original rule. It must be modelled before the service references in regs 11–31 can be regarded as closed.
+Regulation 32 (service and filing of documents) is now represented by five coordinated typed models: service authority/method, service return, electronic proof, non-service and alternative service, and amended documents. It is no longer an unmodelled regulation. The five models still require complete source-unit/paragraph reconciliation, explicit cross-regulation joins with regulations 11–31, and tests that establish each statutory exception and filing condition from the current instrument version.
 
 
 ## Regulation 32 — common service and filing rules
@@ -135,3 +135,11 @@ The 2025 R.5966 amendment is now modelled not only as a versioned prohibition on
 Positive and negative regressions include a concrete same-application flow, a substituted respondent-service application identity and a non-empty respondent-facing Form 6A bundle. This closes a typed model gap between the previously separate application and bundle predicates; it does not establish that the production ICMS/service-bundle implementation has been integration-tested.
 
 Source note: `source/regulation-7-form6a-integrated-information-flow-2026-12-24.md`. Exact-head full CI [run 51479331611](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51479331611) passed against code head `03344c1420eef205dd5e69aebd0214f53758d00a`. R.5966/D4 remains partial for field-level required/optional and conditional semantics, actual capture/storage/service integration, and independent legal review.
+
+## Regulation 10 — safety-monitoring workflow, identity continuity and Form 11 (24 December 2026)
+
+The source-to-model audit identified several material distinctions missing from the earlier typed workflow. Initial inability to serve the application or notice triggers a complainant whereabouts contact even if service later succeeds; a non-service return is required only if the respondent remains unserved despite that assistance. The model now separates these states and preserves the independent 24-hour service-attempt, 12-hour service/non-service return and 48-hour Form 11 filing periods.
+
+The assigned member is identity-linked across the service attempt, contact on receipt, post-service/whereabouts contacts, applicable return and Form 11. The same complainant and safety-monitoring notice remain linked across the workflow. Form 11 now models contact-time/method reporting, injury/property/animal information, conditional information given where the complainant appeared hurt or threatened, one Form 11 for every complainant contact and the monitoring outcome, the 48-hour deadline after expiry of the notice period, and clerk capture on ICMS. Medical/shelter/criminal-complaint information is recorded when actually given; the model does not invent a universal referral duty.
+
+Source note: `source/regulation-10-safety-monitoring-identity-and-report-2026-12-24.md`. Exact-head full CI [51557013821](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51557013821) passed against code head `a160c851ef381561e1a3b26c0e5e91b97da440fa`, including the Lean build and executable model inventory. The Reg 9–10 repository case-reference join and the full Regulations 1–37 source-to-predicate audit remain open.

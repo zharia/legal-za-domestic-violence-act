@@ -65,3 +65,10 @@ Section 19(2)(a) requires regulations to be submitted to Parliament before Gazet
 The official Gazette publication date for R.3289 is 14 April 2023. That publication date does not establish the earlier parliamentary submission date. A targeted search of the official Parliament ATC index did not locate the R.3289 submission paper or a Ministerial failure report. The R.7372 corrected ATC record from 2026 concerns the later 2026 amendment, not the original R.3289 regulations, and cannot be used as evidence of the R.3289 submission date.
 
 Accordingly, the R.3289 text and Gazette date are verified, but its prior parliamentary submission date, compliance with the 25 January 2023 s 19A(2)(a) deadline, and any s 19A(2)(b) failure report remain open. Late-submission validity under s 19A(2)(c) is a separate question from reporting compliance.
+
+
+## Model inventory and source-audit status — 24 December 2026
+
+The current Lean model inventory includes typed models for regulations 1–37. Do not describe regulations 9–37 or regulation 32 as unmodelled. The presence of a model does not establish source-unit coverage or legal-semantic closure. Paragraph-level source reconciliation, effective-version/commencement overlays, cross-regulation identity/case-reference joins and exception/boundary coverage remain the audit target.
+
+Regulation 10 received a substantive source-to-model refinement on 24 December 2026: initial inability to serve is distinct from inability persisting despite complainant assistance; assigned-member, complainant and notice identities are linked; Form 11's 48-hour filing period, one-form-per-contact rule, outcome reporting, conditional information record and ICMS capture are represented. Source note: `source/regulation-10-safety-monitoring-identity-and-report-2026-12-24.md`; exact-head full CI [51557013821](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51557013821) passed against `a160c851ef381561e1a3b26c0e5e91b97da440fa`.
