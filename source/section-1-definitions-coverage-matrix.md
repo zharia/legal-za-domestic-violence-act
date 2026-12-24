@@ -11,10 +11,10 @@ All 52 defined terms in the repository's consolidated section 1 text now have a 
 | child | `IsChild`; `IsChildByAge`; `IsChildInCare` |
 | clerk of court | `IsDvaClerkOfCourt` |
 | close relationship | `CloseRelationshipJudicialAssessment.Valid`; `CloseRelationshipDomesticRoute.Qualifies` |
-| coercive behaviour | `CoerciveBehaviourQualifies` |
+| coercive behaviour | `CoerciveBehaviourRoute`; `CoerciveBehaviourFacts`; `CoerciveBehaviourQualifies` (direction-bound lawful-right alternatives) |
 | communication | `IsDvaCommunication` |
 | complainant | `ComplainantDefinitionAssessment.Qualifies` |
-| controlling behaviour | `ControllingBehaviourQualifies` |
+| controlling behaviour | `ControllingBehaviourMechanism`; `ControllingBehaviourFacts`; `ControllingBehaviourQualifies` (dependent OR subservient; inclusive examples optional) |
 | court | `CourtQualification`; `IsDvaCourt`; `Section4CourtDefinitionLink` (s 4(1), same court/district); `Section12CourtDefinitionLink` (same district); `Section11CourtRestrictionDefinitionLink` (s 11(2)(b)); `Section13AlternativeServiceJudicialLink` (s 13(1)(c)); `Section5CourtDefinitionLink` (s 5(1)–(2)); `Section5ACourtDefinitionLink` (s 5A(1)–(2)(b)); `Section5BCourtDefinitionLink` (s 5B(1)(a)–(b)); other judicial-power consumers remain open |
 | damage to property | `PropertyDamageQualifies` |
 | disclose by means of electronic communications service | `IsDvaElectronicDisclosure` |
@@ -123,3 +123,7 @@ The section 1 court definition is now consumed by both s 5A(1) subpoena issuance
 ## Close relationship — updated disposition (24 December 2026)
 
 The `CloseRelationshipJudicialAssessment.Valid` model now treats the five statutory factors as an evaluative list rather than five cumulative mandatory gates: at least one listed criterion is recorded as considered, alongside the court's evaluative conclusion. This is provisional pending U-083 legal review. The s 1(1)(f) shared/former-shared-residence condition remains distinct; the related-person route does not import it. Source/hierarchy note: `source/b1-primary-source-reconciliation-section-1-close-relationship-2026-12-24.md`.
+
+## “Coercive behaviour” and “controlling behaviour” semantic correction — 24 December 2026
+
+The coercive-behaviour model now keeps the two statutory directions as separate route constructors, each pairing compulsion/force with the lawful-right condition specific to that direction. Controlling behaviour now models dependence and subservience as alternatives; the four examples are optional, non-exhaustive mechanism evidence rather than mandatory gateways. Definition-level regressions are recorded in `DomesticViolence/Verification.lean`. Source and interpretation boundary: `source/b1-primary-source-reconciliation-section-1-coercive-and-controlling-behaviour-2026-12-24.md`.
