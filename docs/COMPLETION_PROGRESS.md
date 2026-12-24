@@ -5995,3 +5995,10 @@ The accepted combined head includes:
 
 
 **Section 17(1)(b)–(c) accepted:** exact-head full CI [51687464001](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51687464001) passed for code head `dae4359c62dbbdf4de920ed420eaade3045c6ebb`, including executable model inventory. The bounded section 11 publication/direction linkage is accepted; criminal proof and independent review remain open.
+
+
+## 25 December 2026 — Section 17(1)(d) linked to the section 8(4)(a) affidavit
+
+**Work completed:** Added `Section17Section8AffidavitFalseStatementLink` and its composed offence predicate. The s 17(1)(d) affidavit route now requires the same affidavit to be presented with the warrant under s 8(4), and the affidavit maker to be the complainant. Material falsity and wilfulness remain cumulative; the declaration alternative and temporal versions remain distinct. Regressions cover positive same-affidavit/same-complainant case, wrong affidavit, wrong maker and non-presentation.
+
+**Source:** `source/section-17-1-d-section-8-affidavit-identity-link-2026-12-25.md`. **Code head:** `314e56d903f939761ea23a91aead63d1b1746935`. Exact-head CI queued. Declaration document/application identity and criminal proof remain open.
