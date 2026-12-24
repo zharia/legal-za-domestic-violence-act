@@ -5605,3 +5605,21 @@ A1 remains the earliest incomplete gate because B1 nested source-unit reconcilia
 **Residual boundary:** A1 global source-currency/discrepancy work, B2 representation semantics and independent South African legal review remain open. No Lean code changed and no Lean CI was run.
 
 **Next source task:** reconcile the next unvalidated B1 source-unit hierarchy against its existing source/version record, beginning with s 15. Do not begin s 15 Lean changes as part of this source-only tranche.
+
+
+## 24 December 2026 — A1/B1 section 15 source-unit hierarchy reconciliation
+
+**Scope:** A1 source authority / B1 nested source-unit hierarchy; DVA s 15; Act 14/2021 s 20, GG 45824, printed p. 54; Proclamation R.117/2023.
+
+**Work completed:**
+- Reconciled the whole-section substitution and 14 April 2023 effective boundary.
+- Distinguished discretionary, conduct-based costs under s 15(1) from mandatory respondent costs triggered by a final protection order under s 6 in s 15(2).
+- Classified the four s 15(2)(a)–(d) categories as sibling mandatory cost heads.
+- Preserved the literal s 5B(6)/(7) references and the apparent mismatch between the enacted references and the described operations in paragraphs (c) and (d). No correction or intended meaning was inferred; U-076 remains open.
+- Linked the source units to existing Lean model anchors without claiming B2 closure.
+
+**Source record:** `source/b1-primary-source-reconciliation-section-15-2026-12-24.md`. The B1 locator ledger, A1 current-component crosswalk, candidate-ID join, A1 master ledger and checklist now point to this reconciliation.
+
+**Residual boundary:** B2 AR-072–073 and U-076 remain open; A1 global source-currency/discrepancy work and independent South African legal review remain open. No Lean code changed and no Lean CI was run.
+
+**Next source task:** reconcile the next unvalidated B1 source-unit hierarchy against its existing exact collation and version record, beginning with s 16. Do not begin s 16 Lean changes as part of this source-only tranche.
