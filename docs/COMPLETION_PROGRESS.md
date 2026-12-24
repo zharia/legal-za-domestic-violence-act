@@ -5394,3 +5394,12 @@ Source note: `source/regulation-23-final-order-reg32-service-join-2026-12-24.md`
 The respondent's unsuccessful-service route is now joined to Regulation 32: Form 40-compliant non-service return; immediate clerk notification to the person requiring service; Form 41 alternative-service request; positive likelihood assessment attributed to the service requester; and Form 42 court authorisation. The model links the final order, case, intended respondent, service requester, request and authorisation identities. Regressions reject a substituted Form 41 identity, substituted requester and missing Form 42 correspondence. This models authorisation, not successful execution of the alternative method.
 
 Exact-head full CI [51588656367](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51588656367) passed against `37861e4b724ae1d77779ad60ce152a335510b9ee`. The complainant-specific alternative-service scenario remains to be expanded.
+
+
+## Regulation 24 — conditional Form 31/Form 32 and service integration (24 December 2026)
+
+The model now makes Form 31 conditional on extension/discharge and Form 32 conditional on extension; it does not require forms or service when neither event occurs. Separate complainant/respondent service joins consume Regulation 32 clerk authority, return and proof requirements and bind case/order/form/party/service identities. The alternative-service route joins Form 40/41 capture, clerk notification, requester-attributed likelihood and Form 42 authorisation, with the intended party and service requester linked to the Form 41 record.
+
+The Reg 24(5) wording that Forms 40/41 are captured after service is preserved separately; the model does not resolve its chronology against the inability-to-serve trigger in subreg (4).
+
+Source note: `source/regulation-24-forms31-32-party-service-2026-12-24.md`. Exact-head full CI [51589815063](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51589815063) passed against `fe953532e72f334aadc8212a2ce9800223d5db40`. Next: Regulation 25 Form 33 warrant and same-day ICMS/repository/police-station transmission.

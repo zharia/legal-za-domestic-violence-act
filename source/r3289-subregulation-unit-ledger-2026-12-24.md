@@ -125,3 +125,17 @@ The successful-service path and the respondent non-service/alternative-service p
 
 
 The Regulation 23 alternative-service join passed exact-head full CI [51588656367](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51588656367) against `37861e4b724ae1d77779ad60ce152a335510b9ee`. The successful-service path is separately verified under run 51587755270. Source note updated.
+
+
+## Regulation 24 source-unit disposition — 24 December 2026
+
+| Source-unit ID | Enacted unit | Semantic content | Lean disposition at code head fe953532e72f334aadc8212a2ce9800223d5db40 |
+|---|---|---|---|
+| R3289:24(1) | Regulation 24(1) | Form 31 for interim-order extension or discharge. | Conditional Form 31 trigger; no Form 31 without extension/discharge. |
+| R3289:24(2) | Regulation 24(2) | Form 32 for notification of extended return date. | Conditional Form 32 trigger only when interim order/return date is extended. |
+| R3289:24(3) | Regulation 24(3) | Clerk serves completed forms on complainant and respondent by hand/electronically. | Separate party-specific Regulation 32 joins; both positive routes tested. |
+| R3289:24(4)(a)–(b) | Regulation 24(4) | If clerk cannot serve one/both parties, complete Form 40 and Form 41 and approach court for alternative service. | Alternative-service join consumes Form 40/41, requester likelihood, court approach and Form 42 authorisation; party/requester/form identities linked. |
+| R3289:24(5)(a)–(b) | Regulation 24(5) | After service under subreg (3), capture Forms 40/41 on ICMS and repository. | Capture requirement represented when clerk cannot serve; the textual timing relationship remains unresolved and is not silently rewritten. |
+| R3289:32(1)–(18) | Regulation 32 | Service actor/method, returns, proof, non-service and alternative service. | Consumed by Regulation 24 successful and unsuccessful party-specific joins. |
+
+The Form 31/Form 32 issuance predicates are conditional: no event means no form/service duty; discharge requires Form 31; extension requires both Form 31 and Form 32. The Reg 24(5) capture-timing issue remains open. Source note: `source/regulation-24-forms31-32-party-service-2026-12-24.md`. Exact-head full CI [51589815063](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51589815063) passed.

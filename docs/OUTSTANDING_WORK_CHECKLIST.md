@@ -1828,3 +1828,10 @@ Source note: `source/regulation-23-final-order-reg32-service-join-2026-12-24.md`
 The Regulation 23 respondent non-service route now consumes Regulation 32 Form 40/41/42 semantics and links the order, case, respondent, service requester, Form 41 request and Form 42 authorisation identities. The requester's positive likelihood assessment is distinct from the court's subsequent authorisation. Exact-head full CI [51588656367](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51588656367) passed against `37861e4b724ae1d77779ad60ce152a335510b9ee`.
 
 **Next executable task:** Regulation 24 Form 31/Form 32 conditional issuance and party-specific service joins; then Regulations 25–31. Preserve the special non-service branch and do not assert alternative service was successfully executed.
+
+
+## Latest verified increment — Regulation 24 (24 December 2026)
+
+Regulation 24 now has conditional Form 31/Form 32 triggers, separate successful service joins for complainant and respondent, and a non-service/alternative-service join to Forms 40/41/42. The intended party, service requester, case/order, forms and return identities are linked. The Reg 24(5) capture timing issue remains open for source/legal review. Exact-head full CI [51589815063](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51589815063) passed against `fe953532e72f334aadc8212a2ce9800223d5db40`.
+
+**Next executable task:** Regulation 25 Form 33 warrant issue, same-day ICMS/repository capture and submission to the complainant's chosen police station; then Regulations 26–31.

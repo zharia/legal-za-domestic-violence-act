@@ -6,8 +6,8 @@
 **Verified SCA semantic code head:** `0c23db3777bcb43a0ddbd16c33298b08109b7959` — exact-head full CI [51553349213](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51553349213) passed.  
 **Verified SCA source-anchor code head:** `c6e2179598811850f430d41b3c89aa9e0f048c7b` — exact-head full CI [51553602565](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51553602565) passed.  
 **Verified PHA s 10(5)(a) semantic code head:** `4edf9bb1b87485235fa51356fdac7fa6b21e97c8` — exact-head full CI [51554013413](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51554013413) passed.  
-**Latest verified code head:** `37861e4b724ae1d77779ad60ce152a335510b9ee` — Regulation 23 successful hand-service and respondent non-service/alternative-service paths integrated with Regulation 32; exact-head full CI [51588656367](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51588656367) passed, including executable model inventory.  
-**Main branch continuity:** verified code head `37861e4b724ae1d77779ad60ce152a335510b9ee` is the current code head at this reconciliation. Fetch current `main` before the next write.  
+**Latest verified code head:** `fe953532e72f334aadc8212a2ce9800223d5db40` — Regulation 24 conditional Form 31/Form 32 issuance and complainant/respondent successful and alternative-service joins integrated with Regulation 32; exact-head full CI [51589815063](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51589815063) passed, including executable model inventory.  
+**Main branch continuity:** verified code head `fe953532e72f334aadc8212a2ce9800223d5db40` is the current code head at this reconciliation. Fetch current `main` before the next write.  
 **Mission status:** INCOMPLETE. The required outcome is a complete, source-traceable Lean formalisation of the whole Domestic Violence Act 116 of 1998, including amendments, inserted provisions, Schedule, exceptions, discretion, actors, duties, remedies, offences, penalties and commencement/version effects. Do not stop after a progress report or a passing build.
 
 ## 1. Exact task
@@ -445,3 +445,14 @@ The Regulation 23/32 model now covers both successful hand service and the respo
 Exact-head full CI [51588656367](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51588656367) passed against `37861e4b724ae1d77779ad60ce152a335510b9ee`, including build, proof-hole checks and executable model inventory.
 
 **Next:** Regulation 24 Form 31/Form 32 service conditions and party-specific Regulation 32 joins; preserve the conditional Form 40/Form 41 route and the wording of Regulation 24(5). Then continue Regulations 25–31.
+
+
+## Regulation 24 — conditional forms and party-specific Regulation 32 joins (24 December 2026)
+
+Form 31 is now required only for extension/discharge; Form 32 only for extension. The model enforces the extension/discharge relation and rejects either form without its trigger. No extension/discharge event creates no form/service duty. Successful service is represented separately for complainant and respondent, with clerk actor, Regulation 32 return/proof and case/order/form/party identity continuity. The non-service route composes Form 40/Form 41 capture, clerk notice, requester-attributed likelihood assessment and Form 42 court authorisation, linking the intended party, requester and form identities.
+
+The wording of Regulation 24(5) concerning capture of Forms 40/41 “after service” is preserved as a separate condition; the model does not invent a chronology to reconcile it with the inability-to-serve trigger in subregulation (4).
+
+Source note: `source/regulation-24-forms31-32-party-service-2026-12-24.md`; source-unit ledger updated. Exact-head full CI [51589815063](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51589815063) passed against `fe953532e72f334aadc8212a2ce9800223d5db40`.
+
+**Next executable task:** Regulation 25 Form 33 warrant issue, same-day ICMS/repository capture and transmission to the complainant's chosen police station, with warrant/order/station/case identity continuity. Then Regulations 26–31.

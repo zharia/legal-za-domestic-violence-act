@@ -86,7 +86,7 @@ Conditionality is preserved: the model does not require a tariff order, provider
 ## Regulations 23–31 and 33–37 — final orders, warrants, breach, appeals and administration
 
 - **Reg 23:** Form 29 where an interim order issued except the CPA s 60(12) route; Form 30 where no interim order issued or the order is under s 60(12). The model requires mutually exclusive form selection, DVA treatment of the CPA order and transfer of the criminal-court record to the protection-order clerk. The original final order is joined to respondent hand service; the certified copy and original warrant are joined to a separate complainant hand-service event. Regulation 32 actor, return, deadline and identity conditions are consumed. The original-order/certified-copy wording tension between regs 23(3)(a) and 32(2)(a)(i) is preserved for legal review. Successful-service joins and the respondent non-service/alternative-service path are verified. The alternative path requires the Form 40 return, immediate clerk notification, Form 41 request, requester-attributed positive likelihood assessment and Form 42 authorisation, with order/case/recipient/requester/form identities linked. The model does not assert subsequent successful substituted service.
-- **Reg 24:** Form 31 for extension/discharge, Form 32 for an extended return date, hand/electronic service on both parties, and conditional Form 40/41 non-service/alternative-service route with court approach and capture.
+- **Reg 24:** Form 31 is conditional on extension/discharge; Form 32 is conditional on extension of the interim order/return date. No event creates no form/service duty. The model has separate complainant/respondent Regulation 32 successful-service joins, with clerk actor and case/order/form/party/return identity continuity. If the clerk cannot serve one or both parties, the Form 40/Form 41/court-approach branch joins Regulation 32's requester-attributed likelihood and Form 42 authorisation, linking the intended party, requester and form identities. Regulation 24(5)'s Form 40/41 capture timing is preserved as a separate fact; its chronology relative to unsuccessful service remains open for legal review.
 - **Reg 25:** Form 33 warrant, same-day ICMS capture, repository upload and certified warrant/order to complainant's chosen police station.
 - **Reg 26:** Form 34 affidavit for a second/further warrant, including complainant-protection purpose and status of existing warrant; same-day capture, police-station delivery and electronic complainant notice.
 - **Reg 27:** Form 35 breach affidavit identifies the precise term and manner/extent of breach; order/warrant delivered to police, with no certification required where both are electronic.
@@ -226,3 +226,10 @@ Source note: `source/regulation-23-final-order-reg32-service-join-2026-12-24.md`
 
 
 The Regulation 23 non-service/alternative-service route is now represented and tested for the respondent bundle. Exact-head full CI [51588656367](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51588656367) passed against `37861e4b724ae1d77779ad60ce152a335510b9ee`. The complainant-specific alternative-service scenario coverage and full source-unit audit remain open.
+
+
+## Regulation 24 — conditional form issuance and party-specific service addendum
+
+Form 31 is required for extension/discharge; Form 32 only for extension. The model does not impose service where neither event occurs. Each party's successful service is a separate Regulation 32 join, and each unsuccessful-service route is joined to Forms 40/41 and Form 42 with case/order/party/requester identities. The Reg 24(5) capture timing issue is explicitly retained. Exact-head full CI [51589815063](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51589815063) passed against `fe953532e72f334aadc8212a2ce9800223d5db40`.
+
+Source note: `source/regulation-24-forms31-32-party-service-2026-12-24.md`.

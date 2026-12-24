@@ -1,0 +1,58 @@
+# Regulation 24 — Forms 31/32, party service and alternative service
+
+**Instrument:** Domestic Violence Regulations, 2022, GN R.3289, Government Gazette 48428, Regulation Gazette 11572, 14 April 2023.  
+**Primary source:** [Official Gazette PDF](https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf), printed p. 280, regulation 24.  
+**Related rules:** Regulation 32(1)–(18), especially service returns and alternative service.  
+**Lean:** `DomesticViolence/RegulationSemantics.lean`; regressions in `DomesticViolence/Verification.lean`.  
+**Verified code head:** `fe953532e72f334aadc8212a2ce9800223d5db40`; exact-head full CI [51589815063](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51589815063) passed.
+
+## 1. Conditional Form 31/Form 32 issuance
+
+The previous predicate required service even when no extension or discharge had occurred. This was overbroad. The model now treats the forms as conditional:
+
+- Form 31 is required when the interim protection order is extended or discharged.
+- Form 32 is required only when the interim order is extended and the return date is extended.
+- An extension necessarily falls within the extended-or-discharged event.
+- Neither form is required when neither event occurs.
+- A Form 31 or Form 32 record is not accepted without its corresponding statutory trigger.
+
+If the relevant forms exist and the clerk can serve both parties, the completed forms must be served on the complainant and respondent. If the clerk cannot serve one or both, the specific Form 40/Form 41/court-approach branch applies.
+
+Regressions cover no change/no forms, discharge-only/Form 31, extension/Form 31 plus Form 32, missing Form 31/Form 32, and inability to serve when no form-triggering event exists.
+
+## 2. Party-specific successful service
+
+`Regulation24PartyServiceJoin` models service separately for complainant and respondent. Each service event requires:
+- the clerk as service actor;
+- hand or electronic service under Regulation 32;
+- the applicable Form 31/Form 32 identities, with absent forms represented as `none`;
+- a Regulation 32 return and proof record; and
+- continuity of case, interim-order, party, service-event and return identities.
+
+The party's identity in the notice, service record and return must match. Where the return records a different actual recipient, that difference and relationship must be explicit. Positive regressions cover both complainant and respondent service; negative regressions reject a substituted Form 32 and a substituted party identity.
+
+## 3. Non-service and alternative service
+
+`Regulation24AlternativeServiceJoin` covers the clerk's inability to serve one or both parties. It composes:
+- Regulation 24's Form 40 return, Form 41 request, approach to court and ICMS/repository capture;
+- Regulation 32's non-service return, immediate notice to the person requiring service, Form 41 request, requester-attributed positive likelihood assessment and Form 42 court authorisation; and
+- identity continuity for the case, interim order, Form 31/Form 32, intended party, service requester, Form 41 request and Form 42 order.
+
+Positive regressions cover respondent and complainant alternative-service routes. Negative regressions reject a substituted service requester, a Form 41 request for the wrong party and missing Form 40/Form 41 capture. The model represents the alternative-service request and authorisation; it does not claim that substituted service was subsequently carried out successfully.
+
+## 4. Textual issue retained
+
+Regulation 24(5) says that, after service has been effected in terms of subregulation (3), the clerk must capture Forms 40 and 41 on ICMS and record the relevant information in the integrated repository. Subregulation (4), however, requires those forms where the clerk is unable to serve one or both parties and approaches the court for alternative service. The model preserves the capture requirement as a separate fact and does not invent a new chronology to reconcile the wording. The relationship between the Form 40/41 capture timing and the unsuccessful-service/alternative-service sequence remains for source/legal review.
+
+## 5. Verification
+
+Exact-head full CI [51589815063](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51589815063) passed against `fe953532e72f334aadc8212a2ce9800223d5db40`, including the Lean build, proof-hole checks and executable model inventory.
+
+## 6. Remaining work
+
+- The source-unit and form-field audit for Regulation 24 is not closed.
+- The Form 40/Form 41 capture timing issue remains open.
+- Regulations 25–31 still require equivalent source-unit and identity-linked service/capture work.
+- Full Regulations 1–37 reconciliation and whole-Act completion remain open.
+
+**Next:** Regulation 25 Form 33 warrant issue, same-day ICMS/repository capture and transmission to the complainant's chosen police station, with warrant/order/station/case identity continuity.

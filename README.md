@@ -12,11 +12,11 @@ The next task must be selected from the [controlling checklist](docs/OUTSTANDING
 
 
 
-## Latest execution — Regulation 23 alternative-service integration (24 December 2026)
+## Latest execution — Regulation 24 (24 December 2026)
 
-The Regulation 23 respondent non-service path now joins Regulation 32's Form 40 return, immediate clerk notification, Form 41 request, requester-attributed likelihood assessment and Form 42 court authorisation. The final order, case, intended respondent, service requester, request and authorisation identities are linked. Exact-head full CI [51588656367](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51588656367) passed against code head `37861e4b724ae1d77779ad60ce152a335510b9ee`.
+Regulation 24 now has conditional Form 31/Form 32 issuance, separate Regulation 32 successful-service joins for complainant and respondent, and a Form 40/Form 41/Form 42 non-service/alternative-service path. The intended party, service requester, case/order, forms and return identities are linked. The wording of Regulation 24(5) concerning Form 40/41 capture after service remains an open interpretation issue. Exact-head full CI [51589815063](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51589815063) passed against code head `fe953532e72f334aadc8212a2ce9800223d5db40`.
 
-The model does not claim that alternative service was subsequently successful. Next: Regulation 24 Form 31/Form 32 service and identity joins, then Regulations 25–31.
+Source note: [Regulation 24 Forms 31/32 and service](source/regulation-24-forms31-32-party-service-2026-12-24.md). Next: Regulation 25 Form 33 warrant and same-day ICMS/repository/police-station transmission, then Regulations 26–31.
 
 
 ## Whole-Act completion status — 23 December 2026
