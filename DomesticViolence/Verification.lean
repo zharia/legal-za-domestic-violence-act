@@ -1346,7 +1346,6 @@ example : DomesticRelationshipEstablished {
     parentOrHadParentalResponsibility := False
     familyRelatedByConsanguinityAffinityOrAdoption := False
     engagementDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
-    courtConsidersCloseRelationship := False
     sharedOrFormerlySharedResidence := False } := by
   simp [DomesticRelationshipEstablished]
 
@@ -1360,7 +1359,6 @@ example : DomesticRelationshipEstablished {
     parentOrHadParentalResponsibility := False
     familyRelatedByConsanguinityAffinityOrAdoption := False
     engagementDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
-    courtConsidersCloseRelationship := False
     sharedOrFormerlySharedResidence := False } := by
   simp [DomesticRelationshipEstablished]
 
@@ -1374,7 +1372,6 @@ example : DomesticRelationshipEstablished {
     parentOrHadParentalResponsibility := True
     familyRelatedByConsanguinityAffinityOrAdoption := False
     engagementDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
-    courtConsidersCloseRelationship := False
     sharedOrFormerlySharedResidence := False } := by
   simp [DomesticRelationshipEstablished]
 
@@ -1388,7 +1385,6 @@ example : DomesticRelationshipEstablished {
     parentOrHadParentalResponsibility := False
     familyRelatedByConsanguinityAffinityOrAdoption := True
     engagementDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
-    courtConsidersCloseRelationship := False
     sharedOrFormerlySharedResidence := False } := by
   simp [DomesticRelationshipEstablished]
 
@@ -1402,7 +1398,6 @@ example : DomesticRelationshipEstablished {
     parentOrHadParentalResponsibility := False
     familyRelatedByConsanguinityAffinityOrAdoption := False
     engagementDatingCustomaryOrActualOrPerceivedIntimateRelationship := True
-    courtConsidersCloseRelationship := False
     sharedOrFormerlySharedResidence := False } := by
   simp [DomesticRelationshipEstablished]
 
@@ -1417,7 +1412,6 @@ example : DomesticRelationshipEstablished {
     parentOrHadParentalResponsibility := False
     familyRelatedByConsanguinityAffinityOrAdoption := False
     engagementDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
-    courtConsidersCloseRelationship := True
           closeRelationshipAssessment := some {
             evidence := {
               trustEvidence := True
@@ -1445,7 +1439,6 @@ example : ¬ DomesticRelationshipEstablished {
     parentOrHadParentalResponsibility := False
     familyRelatedByConsanguinityAffinityOrAdoption := False
     engagementDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
-    courtConsidersCloseRelationship := False
     sharedOrFormerlySharedResidence := True } := by
   simp [DomesticRelationshipEstablished]
 
@@ -1460,7 +1453,6 @@ example : ¬ DomesticRelationshipEstablished {
     parentOrHadParentalResponsibility := False
     familyRelatedByConsanguinityAffinityOrAdoption := False
     engagementDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
-    courtConsidersCloseRelationship := True
           closeRelationshipAssessment := some {
             evidence := {
               trustEvidence := True
@@ -1489,7 +1481,6 @@ def s4MarriageRelationshipLink : DomesticRelationshipResidenceDefinitionLink :=
       parentOrHadParentalResponsibility := False
       familyRelatedByConsanguinityAffinityOrAdoption := False
       engagementDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
-      courtConsidersCloseRelationship := False
       sharedOrFormerlySharedResidence := False },
     none,
     none
@@ -1507,7 +1498,6 @@ def respondentMarriageRelationshipLink : DomesticRelationshipResidenceDefinition
       parentOrHadParentalResponsibility := False
       familyRelatedByConsanguinityAffinityOrAdoption := False
       engagementDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
-      courtConsidersCloseRelationship := False
       sharedOrFormerlySharedResidence := False },
     none,
     none
@@ -1538,7 +1528,6 @@ def wrongRespondentMarriageRelationshipLink : DomesticRelationshipResidenceDefin
       parentOrHadParentalResponsibility := False
       familyRelatedByConsanguinityAffinityOrAdoption := False
       engagementDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
-      courtConsidersCloseRelationship := False
       sharedOrFormerlySharedResidence := False },
     none,
     none
@@ -1569,7 +1558,6 @@ def s4WrongComplainantRelationshipLink : DomesticRelationshipResidenceDefinition
       parentOrHadParentalResponsibility := False
       familyRelatedByConsanguinityAffinityOrAdoption := False
       engagementDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
-      courtConsidersCloseRelationship := False
       sharedOrFormerlySharedResidence := False },
     none,
     none
@@ -2799,7 +2787,6 @@ example :
           parentOrHadParentalResponsibility := False
           familyRelatedByConsanguinityAffinityOrAdoption := False
           engagementDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
-          courtConsidersCloseRelationship := True
           closeRelationshipAssessment := some {
             evidence := {
               trustEvidence := True
@@ -2834,7 +2821,6 @@ example :
           parentOrHadParentalResponsibility := False
           familyRelatedByConsanguinityAffinityOrAdoption := False
           engagementDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
-          courtConsidersCloseRelationship := True
           closeRelationshipAssessment := some {
             evidence := {
               trustEvidence := True
@@ -2865,7 +2851,6 @@ example :
           parentOrHadParentalResponsibility := False
           familyRelatedByConsanguinityAffinityOrAdoption := False
           engagementDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
-          courtConsidersCloseRelationship := False
           sharedOrFormerlySharedResidence := False }
         residenceEvidence := none
         relationEvidence := none } := by
@@ -9479,7 +9464,6 @@ example :
           parentOrHadParentalResponsibility := False
           familyRelatedByConsanguinityAffinityOrAdoption := False
           engagementDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
-          courtConsidersCloseRelationship := True
           closeRelationshipAssessment := none
           sharedOrFormerlySharedResidence := True }
         residenceEvidence := some {
