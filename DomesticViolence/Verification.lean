@@ -5916,6 +5916,91 @@ example (field : Form6AField) :
 
 
 
+/-! ## Regulation 7(1A) — integrated Form 6A information flow -/
+
+/-- A post-R.5966 application has one identity across the application,
+office-use Form 6A record and respondent-service bundle. The sensitive
+particulars remain solely in the office-use record. -/
+example :
+    Regulation7Form6AInformationFlowCompliant
+      { application :=
+          { applicationDate := ⟨2025,3,7⟩
+            applicationIdentity := 42
+            form6AApplicationIdentity := 42
+            application :=
+              { formCorrespondsSubstantiallyWithForm6 := True
+                channel := .byHand
+                affidavitStatesUnderlyingFacts := True
+                affidavitStatesNatureOfOrder := True
+                affidavitStatesPoliceStationForLikelyBreachReport := True
+                affidavitStatesPreferredOrAttendableCourt := True
+                madeByRepresentative := False
+                representativeStatesMaterialInterestGrounds := True
+                representativeStatesOccupationAndCapacity := True
+                statutoryConsentExceptionApplies := False
+                proofOfWrittenConsentIncluded := True
+                consentFormCorrespondsSubstantiallyWithForm7 := True
+                supportingAffidavitSubmitted := True }
+            personalInformationBelongsToComplainantOrApplicant := True
+            form6ACorrespondsSubstantiallyWithPrescribedForm := True
+            form6AHandling :=
+              { personalParticularsRecordedOnForm6A := True
+                form6AKeptForOfficeUse := True
+                form6AServedOnRespondent := False } }
+        officeUseApplicationIdentity := 42
+        respondentServiceApplicationIdentity := 42
+        officeUseRecord :=
+          { destination := .officeUseRecord
+            fields := [.complainantSurname, .complainantIdentityNumberOrDateOfBirth] }
+        respondentServiceBundle :=
+          { destination := .respondentServiceBundle
+            fields := [] } } := by
+  norm_num [Regulation7Form6AInformationFlowCompliant,
+    Regulation7VersionedApplicationCompliant, Regulation7Compliant,
+    RegulationDateOnOrAfter, RegulationDateBefore,
+    Form6HandlingCompliant, Form6AInformationBundle.Compliant]
+
+/-- A Form 6A bundle belonging to a different application cannot be
+substituted even if it is otherwise empty and correctly labelled. -/
+example (flow : Regulation7Form6AInformationFlow)
+    (hCurrent : RegulationDateOnOrAfter
+      flow.application.applicationDate ⟨2025,3,7⟩)
+    (hWrongApplication :
+      flow.respondentServiceApplicationIdentity ≠
+        flow.application.applicationIdentity) :
+    ¬ Regulation7Form6AInformationFlowCompliant flow :=
+  regulation7_form6a_flow_rejects_substituted_respondent_application
+    flow hCurrent hWrongApplication
+
+/-- A single Form 6A field cannot leak into the respondent-service
+bundle, even when all other application conditions are met. -/
+example (flow : Regulation7Form6AInformationFlow)
+    (hCurrent : RegulationDateOnOrAfter
+      flow.application.applicationDate ⟨2025,3,7⟩)
+    (hLeaked : flow.respondentServiceBundle.fields ≠ []) :
+    ¬ Regulation7Form6AInformationFlowCompliant flow :=
+  regulation7_form6a_flow_rejects_nonempty_respondent_bundle
+    flow hCurrent hLeaked
+
+/-- For every compliant post-R.5966 flow, the respondent-facing bundle
+is empty and both destinations retain the same application identity. -/
+example (flow : Regulation7Form6AInformationFlow)
+    (h : Regulation7Form6AInformationFlowCompliant flow)
+    (hCurrent : RegulationDateOnOrAfter
+      flow.application.applicationDate ⟨2025,3,7⟩) :
+    flow.respondentServiceBundle.fields = [] ∧
+      flow.officeUseApplicationIdentity =
+        flow.application.applicationIdentity ∧
+      flow.respondentServiceApplicationIdentity =
+        flow.application.applicationIdentity := by
+  exact ⟨
+    regulation7_form6a_flow_excludes_fields_from_respondent_service
+      flow h hCurrent,
+    (regulation7_form6a_flow_uses_same_application_identity
+      flow h hCurrent).1,
+    (regulation7_form6a_flow_uses_same_application_identity
+      flow h hCurrent).2⟩
+
 /-! ## National Instruction topics 1–5 definition refinements -/
 
 /-- A care-giver must be older than 18 and meet either statutory care
