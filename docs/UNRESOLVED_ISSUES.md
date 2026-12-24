@@ -602,3 +602,20 @@ Disposition: resolved narrowly. Exact-head CI passed in [run 51386327020](https:
 **Required closure:** Obtain reasoned South African legal review on whether s 21(2) is limited to matters pending at commencement. If that limitation is supported, record the interpretive basis and preserve it as an explicit assumption. If it is not, revise the predicate and its regressions so the model does not exclude matters covered by the enacted words. Do not silently remove or retain the condition without recording the decision.
 
 **Source record:** `source/b1-primary-source-reconciliation-sections-21-and-22-2026-12-24.md`. The B1 source hierarchy is complete for ss 21–22; U-081 remains open for B2/legal interpretation.
+
+
+## U-082 — Section 1 “capture” qualification is not connected to operative capture duties
+
+**Severity:** High  
+**Category:** A5 definition-use / B2 semantic coverage and document identity  
+**Anchors:** DVA s 1(1), definition “capture”; s 4(7)(a); s 4A(9)(b); s 5 capture duties; s 6(6)(b); DVA s 6A(3)(i) reference.
+
+**Source position:** The defined term “capture” means storing documents in the integrated electronic repository in both the manner and format that may be provided for in the directives contemplated in s 6A(3)(i). The two internal limbs (a) “manner” and (b) “format” are conjunctive. The definition is not itself a duty; the operative sections identify the actors, records and triggers for each capture duty.
+
+**Current model position:** `CaptureQualification` and `IsDvaCapture` represent repository establishment, prescribed manner, prescribed format and document storage. A repository-wide code search found no operative consumer of `CaptureQualification`/`IsDvaCapture` outside their declaration and verification examples. The existing capture duties in ss 4, 4A, 5 and 6 are represented by separate record/event fields, not yet linked to the defined-term qualification or a shared `DocumentId`.
+
+**Required closure:** Connect each operative capture event to (1) the same document identity, (2) an integrated repository that is actually established under the relevant statutory framework, (3) both the manner and format requirements, and (4) the exact section-specific actor, document class and trigger. Add positive, negative and boundary regressions, including wrong-document identity and incomplete manner/format. Preserve the distinction between the operative capture duties and the repository/directive framework in s 6A.
+
+**Commencement boundary:** s 1 was substituted with effect from 14 April 2023, but Proclamation R.117/2023 expressly excepted s 6A. Do not infer that the s 6A repository or directives commenced merely because the capture definition and the other amended sections commenced. U-010/A3 remains the separate commencement-evidence issue.
+
+**Source record:** `source/b1-primary-source-reconciliation-section-1-capture-2026-12-24.md`; exact-text collation `source/section-1-new-definitions-capture-through-controlling-behaviour-exact-collation.md`. B1 hierarchy is reconciled for this term; U-082 remains open for A5/B2 consumer and identity work.
