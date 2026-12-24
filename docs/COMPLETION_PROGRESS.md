@@ -6,7 +6,13 @@
 
 ## Current result
 
-### A5 — Section 1 capture definition → section 5(3)(c) interim-order capture (25 December 2026)
+## A5 — Section 1 capture definition → section 5(5)(b) anticipated-return notice capture (25 December 2026)
+
+Added Section5AnticipatedNoticeCaptureDefinitionLink and Section5AnticipatedNoticeCaptureDefinitionLinkedCompliant in DomesticViolence/InterimOrders.lean. On the anticipated-date branch, the clerk's capture of the respondent's written notice is now joined to DvaCaptureEventEvidence and IsDvaCapture, with same-section, clerk, notice-document, repository, prescribed-manner, prescribed-format and storage conditions. The existing 24-hour minimum and notice-to-both-recipient requirements remain separately enforced by Section5ReturnDateCompliant. The ordinary ten-day branch remains outside the notice-capture trigger.
+
+DomesticViolence/Verification.lean adds positive, wrong-document, wrong-actor, missing-manner and ordinary-route/no-capture regressions. Source: source/section-1-capture-definition-section-5-5b-notice-link-2026-12-25.md; Act 14 of 2021 s 9, GG 45824, printed folio 28, effective 14 April 2023. Exact-head CI pending. Identity values remain correlation tokens, not authentication; s 6A commencement/operability and the broader U-082 completeness/provenance issues remain open.
+
+### Previous A5 increment — Section 1 capture definition → section 5(3)(c) interim-order capture (25 December 2026)
 
 Added Section5InterimOrderCaptureDefinitionLink and Section5InterimOrderCaptureDefinitionLinkedCompliant in DomesticViolence/InterimOrders.lean. The section 5(3)(c) order-capture duty is now joined to DvaCaptureEventEvidence and IsDvaCapture, requiring the same statutory section, clerk identity and order-document identity, plus the integrated repository, prescribed manner, prescribed format and actual storage predicates. The evidence requirement activates only when the interim order issues. The no-interim route remains distinct.
 

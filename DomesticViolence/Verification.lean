@@ -11814,6 +11814,123 @@ example :
   simp [Section5InterimOrderCaptureDefinitionLinkedCompliant,
     Section5IssueAdministrationCompliant]
 
+
+/-! ## A5: section 1 “capture” definition consumed by section 5(5)(b) -/
+
+private def section5AnticipatedNoticeCaptureFixture :
+    Section5AnticipatedNoticeCaptureDefinitionLink :=
+  { returnDateFacts := {
+      daysAfterService := 0
+      respondentAnticipatesDate := True
+      writtenNoticeHours := 24
+      noticeGivenToComplainant := True
+      noticeGivenToCourt := True }
+    clerkIdentity := 61
+    noticeDocumentIdentity := 7101
+    captureEvidence := some {
+      statutorySection := sectionRef 5
+      responsibleActor := 61
+      documentIdentity := 7101
+      captureQualification := {
+        document := 7101
+        integratedRepositoryEstablishedUnder6A := True
+        prescribedMannerUnder6A3i := True
+        prescribedFormatUnder6A3i := True
+        documentStoredInRepository := True }
+      eventOccurred := True
+      captureDutySatisfied := True
+      actorIdentityEstablished := True } }
+
+/-- A qualifying anticipated-date notice is captured as the same document
+by the responsible clerk under all defined capture limbs. -/
+example :
+    Section5AnticipatedNoticeCaptureDefinitionLinkedCompliant
+      section5AnticipatedNoticeCaptureFixture := by
+  simp [Section5AnticipatedNoticeCaptureDefinitionLinkedCompliant,
+    Section5ReturnDateCompliant, section5AnticipatedNoticeCaptureFixture,
+    DvaCaptureEventEvidenceCompliant, IsDvaCapture]
+
+/-- The clerk cannot satisfy the notice-capture duty with a different
+document's repository event. -/
+example :
+    ¬ Section5AnticipatedNoticeCaptureDefinitionLinkedCompliant
+      { section5AnticipatedNoticeCaptureFixture with
+        captureEvidence := some {
+          statutorySection := sectionRef 5
+          responsibleActor := 61
+          documentIdentity := 7102
+          captureQualification := {
+            document := 7102
+            integratedRepositoryEstablishedUnder6A := True
+            prescribedMannerUnder6A3i := True
+            prescribedFormatUnder6A3i := True
+            documentStoredInRepository := True }
+          eventOccurred := True
+          captureDutySatisfied := True
+          actorIdentityEstablished := True } } := by
+  simp [Section5AnticipatedNoticeCaptureDefinitionLinkedCompliant,
+    Section5ReturnDateCompliant, section5AnticipatedNoticeCaptureFixture,
+    DvaCaptureEventEvidenceCompliant, IsDvaCapture]
+
+/-- A capture event attributed to another person cannot stand in for the
+clerk's statutory notice-capture event. -/
+example :
+    ¬ Section5AnticipatedNoticeCaptureDefinitionLinkedCompliant
+      { section5AnticipatedNoticeCaptureFixture with
+        captureEvidence := some {
+          statutorySection := sectionRef 5
+          responsibleActor := 62
+          documentIdentity := 7101
+          captureQualification := {
+            document := 7101
+            integratedRepositoryEstablishedUnder6A := True
+            prescribedMannerUnder6A3i := True
+            prescribedFormatUnder6A3i := True
+            documentStoredInRepository := True }
+          eventOccurred := True
+          captureDutySatisfied := True
+          actorIdentityEstablished := True } } := by
+  simp [Section5AnticipatedNoticeCaptureDefinitionLinkedCompliant,
+    Section5ReturnDateCompliant, section5AnticipatedNoticeCaptureFixture,
+    DvaCaptureEventEvidenceCompliant, IsDvaCapture]
+
+/-- The prescribed-manner limb remains mandatory for the notice itself. -/
+example :
+    ¬ Section5AnticipatedNoticeCaptureDefinitionLinkedCompliant
+      { section5AnticipatedNoticeCaptureFixture with
+        captureEvidence := some {
+          statutorySection := sectionRef 5
+          responsibleActor := 61
+          documentIdentity := 7101
+          captureQualification := {
+            document := 7101
+            integratedRepositoryEstablishedUnder6A := True
+            prescribedMannerUnder6A3i := False
+            prescribedFormatUnder6A3i := True
+            documentStoredInRepository := True }
+          eventOccurred := True
+          captureDutySatisfied := True
+          actorIdentityEstablished := True } } := by
+  simp [Section5AnticipatedNoticeCaptureDefinitionLinkedCompliant,
+    Section5ReturnDateCompliant, section5AnticipatedNoticeCaptureFixture,
+    DvaCaptureEventEvidenceCompliant, IsDvaCapture]
+
+/-- The ordinary ten-day route does not require a respondent notice or a
+repository capture event under s 5(5)(b). -/
+example :
+    Section5AnticipatedNoticeCaptureDefinitionLinkedCompliant
+      { returnDateFacts := {
+          daysAfterService := 10
+          respondentAnticipatesDate := False
+          writtenNoticeHours := 0
+          noticeGivenToComplainant := False
+          noticeGivenToCourt := False }
+        clerkIdentity := 61
+        noticeDocumentIdentity := 7101
+        captureEvidence := none } := by
+  simp [Section5AnticipatedNoticeCaptureDefinitionLinkedCompliant,
+    Section5ReturnDateCompliant]
+
 end DomesticViolenceAct
 
 

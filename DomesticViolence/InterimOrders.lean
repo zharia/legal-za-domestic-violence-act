@@ -513,6 +513,53 @@ theorem section5_anticipated_return_date_requires_notice
       f.noticeGivenToCourt :=
   h.1 hAnticipated
 
+/-- A5 defined-term consumer: on the anticipated-return-date route, the
+clerk captures the respondent's written notice under s 5(5)(b). The notice
+document, clerk, statutory section and defined capture qualification are
+correlated. No capture event is imposed on the ordinary ten-day route. -/
+structure Section5AnticipatedNoticeCaptureDefinitionLink where
+  returnDateFacts : Section5ReturnDateFacts
+  clerkIdentity : Person
+  noticeDocumentIdentity : DocumentId
+  captureEvidence : Option DvaCaptureEventEvidence
+
+def Section5AnticipatedNoticeCaptureDefinitionLinkedCompliant
+    (link : Section5AnticipatedNoticeCaptureDefinitionLink) : Prop :=
+  Section5ReturnDateCompliant link.returnDateFacts ∧
+    (link.returnDateFacts.respondentAnticipatesDate →
+      ∃ evidence, link.captureEvidence = some evidence ∧
+        evidence.statutorySection = sectionRef 5 ∧
+        evidence.responsibleActor = link.clerkIdentity ∧
+        evidence.documentIdentity = link.noticeDocumentIdentity ∧
+        DvaCaptureEventEvidenceCompliant evidence ∧
+        evidence.eventOccurred ∧ evidence.captureDutySatisfied ∧
+        evidence.captureQualification.document = link.noticeDocumentIdentity ∧
+        IsDvaCapture evidence.captureQualification)
+
+theorem section5_anticipated_notice_uses_defined_capture
+    (link : Section5AnticipatedNoticeCaptureDefinitionLink)
+    (h : Section5AnticipatedNoticeCaptureDefinitionLinkedCompliant link)
+    (hAnticipated : link.returnDateFacts.respondentAnticipatesDate) :
+    ∃ evidence, link.captureEvidence = some evidence ∧
+      evidence.statutorySection = sectionRef 5 ∧
+      evidence.responsibleActor = link.clerkIdentity ∧
+      evidence.documentIdentity = link.noticeDocumentIdentity ∧
+      IsDvaCapture evidence.captureQualification :=
+  let ⟨evidence, hSome, hSection, hActor, hDocument, hEvent, hOccurred,
+    hDuty, hCaptureDocument, hCapture⟩ := h.2 hAnticipated
+  ⟨evidence, hSome, hSection, hActor, hDocument, hCapture⟩
+
+theorem section5_ordinary_return_date_does_not_require_notice_capture
+    (link : Section5AnticipatedNoticeCaptureDefinitionLink)
+    (hDate : Section5ReturnDateCompliant link.returnDateFacts)
+    (hOrdinary : ¬ link.returnDateFacts.respondentAnticipatesDate) :
+    Section5AnticipatedNoticeCaptureDefinitionLinkedCompliant link := by
+  constructor
+  · exact hDate
+  · intro hAnticipated
+    exact False.elim (hOrdinary hAnticipated)
+
+
 /-- Section 5(6): the interim order takes effect only when its existence
 and content have been served on the respondent. -/
 structure Section5EffectivenessFacts where
