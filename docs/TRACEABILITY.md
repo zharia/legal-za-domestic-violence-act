@@ -2054,3 +2054,9 @@ The s 4(4) child-capacity route now has Section4ChildApplicationSubjectLink, whi
 Both s 5(1A) investigation links now also require the supplied child age to satisfy IsChild when the corresponding court investigation order is made. The Family Advocate and designated-social-worker routes remain separate and discretionary. Regressions reject age 18 and wrong-child identity under an order, while no-order examples demonstrate that neither age nor identity conditions are activated absent an order.
 
 Source and implementation detail: source/section-4-5-child-identity-age-continuity-2026-12-24.md. This is a formal age-input/identity-correlation contract, not authentication of real-world identity or age. E2 Children’s Act version verification remains open.
+
+## Evidence lifecycle source boundary — sections 4 to 6 (24 December 2026)
+
+`source/section-4-6-evidence-lifecycle-source-boundary-audit-2026-12-24.md` reconciles the relevant enacted stages: optional supporting affidavits under s 4(6); distinct s 4(7)(a) repository capture and s 4(7)(b) immediate submission duties; s 5(1) consideration/receipt/record inclusion; s 5(3) evidence record in the service packet; and the distinct hearing-stage further oral/affidavit evidence under s 6(1A) and s 6(2). Form 6, Form 6A and Form 3 are kept distinct; no unsupported claim is made that Form 3 is the exclusive s 4(6) supporting affidavit.
+
+No additional provenance code was added. U-087 remains open. Authentication, admissibility, truth, judicial weight, prima facie sufficiency and final findings remain distinct from receipt, record inclusion and capture. Section 6A commencement/operability remains separate from the commenced s 4(7)(a) duty.
