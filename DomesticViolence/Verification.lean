@@ -11781,7 +11781,8 @@ def regulation28ValidNotice : Regulation28WrittenNotice :=
     clerkCopyDeliveryMode := .electronic }
 
 example : Regulation28Compliant regulation28ValidNotice := by
-  decide
+  simp [Regulation28Compliant, Regulation28Form36ContentComplete,
+    regulation28ValidNotice, regulation28ValidForm36]
 
 def regulation28ValidFailure : Regulation28FailureFacts :=
   { failedToAppearAtSpecifiedPlaceDateTime := True
@@ -11792,16 +11793,16 @@ def regulation28ValidFailure : Regulation28FailureFacts :=
     imprisonmentYears := 1 }
 
 example : Regulation28OffenceEstablished regulation28ValidFailure := by
-  decide
+  simp [Regulation28OffenceEstablished, regulation28ValidFailure]
 
 example : Regulation28SentenceLawful regulation28ValidFailure := by
-  decide
+  simp [Regulation28SentenceLawful, regulation28ValidFailure]
 
 def regulation28OverlongSentence : Regulation28FailureFacts :=
   { regulation28ValidFailure with imprisonmentYears := 2 }
 
 example : ¬ Regulation28SentenceLawful regulation28OverlongSentence := by
-  decide
+  simp [Regulation28SentenceLawful, regulation28OverlongSentence, regulation28ValidFailure]
 
 def regulation28NoAttendanceFailure : Regulation28FailureFacts :=
   { regulation28ValidFailure with
@@ -11809,10 +11810,10 @@ def regulation28NoAttendanceFailure : Regulation28FailureFacts :=
       failedToRemainInAttendance := False }
 
 example : ¬ Regulation28OffenceEstablished regulation28NoAttendanceFailure := by
-  decide
+  simp [Regulation28OffenceEstablished, regulation28NoAttendanceFailure, regulation28ValidFailure]
 
 def regulation28ValidWarrant : Regulation28WarrantFacts :=
-  { duplicateNoticeIdentity := 2800
+  { duplicateNoticeIdentity := 284
     duplicateNoticeIsOfSameNotice := True
     duplicateNoticeShowsOriginalHandedToRespondent := True
     duplicateNoticeShowsFailureToAppearAtSpecifiedPlaceDateTime := True
@@ -11821,30 +11822,33 @@ def regulation28ValidWarrant : Regulation28WarrantFacts :=
     courtElectsToIssueWarrant := True }
 
 example : Regulation28WarrantGatewaySatisfied regulation28ValidWarrant := by
-  decide
+  simp [Regulation28WarrantGatewaySatisfied, regulation28ValidWarrant]
 
 example : Regulation28WarrantIssueLawful regulation28ValidWarrant := by
-  decide
+  simp [Regulation28WarrantIssueLawful, Regulation28WarrantGatewaySatisfied,
+    regulation28ValidWarrant]
 
 /-- A court may decline to issue a warrant even when the gateway is met. -/
 def regulation28CourtDeclinesWarrant : Regulation28WarrantFacts :=
   { regulation28ValidWarrant with courtElectsToIssueWarrant := False }
 
 example : Regulation28WarrantIssueLawful regulation28CourtDeclinesWarrant := by
-  decide
+  simp [Regulation28WarrantIssueLawful, regulation28CourtDeclinesWarrant, regulation28ValidWarrant]
 
 def regulation28WrongNoticeForDuplicate : Regulation28WarrantFacts :=
   { regulation28ValidWarrant with duplicateNoticeIsOfSameNotice := False }
 
 example : ¬ Regulation28WarrantIssueLawful regulation28WrongNoticeForDuplicate := by
-  decide
+  simp [Regulation28WarrantIssueLawful, Regulation28WarrantGatewaySatisfied,
+    regulation28WrongNoticeForDuplicate, regulation28ValidWarrant]
 
 def regulation28NoHandingProof : Regulation28WarrantFacts :=
   { regulation28ValidWarrant with
       duplicateNoticeShowsOriginalHandedToRespondent := False }
 
 example : ¬ Regulation28WarrantIssueLawful regulation28NoHandingProof := by
-  decide
+  simp [Regulation28WarrantIssueLawful, Regulation28WarrantGatewaySatisfied,
+    regulation28NoHandingProof, regulation28ValidWarrant]
 
 def regulation28ValidIntegratedNotice : Regulation28IntegratedNotice :=
   { notice := regulation28ValidNotice
@@ -11872,7 +11876,11 @@ def regulation28ValidIntegratedNotice : Regulation28IntegratedNotice :=
 
 example : Regulation28IntegratedNoticeCompliant
     regulation28ValidIntegratedNotice := by
-  decide
+  simp [Regulation28IntegratedNoticeCompliant, Regulation28Compliant,
+    Regulation28Form36ContentComplete, Regulation28IdentityLinked,
+    Regulation28WarrantIssueLawful, Regulation28WarrantGatewaySatisfied,
+    regulation28ValidIntegratedNotice, regulation28ValidNotice,
+    regulation28ValidForm36, regulation28ValidWarrant]
 
 def regulation28SubstitutedRespondent : Regulation28IntegratedNotice :=
   { regulation28ValidIntegratedNotice with
@@ -11881,7 +11889,8 @@ def regulation28SubstitutedRespondent : Regulation28IntegratedNotice :=
         respondentIdentityInDuplicateNotice := 999 } }
 
 example : ¬ Regulation28IdentityLinked regulation28SubstitutedRespondent := by
-  decide
+  simp [Regulation28IdentityLinked, regulation28SubstitutedRespondent,
+    regulation28ValidIntegratedNotice]
 
 def regulation28MissingForm36Time : Regulation28WrittenNotice :=
   { regulation28ValidNotice with
@@ -11889,13 +11898,17 @@ def regulation28MissingForm36Time : Regulation28WrittenNotice :=
         specifiesHearingPlaceDateAndTime := False } }
 
 example : ¬ Regulation28Compliant regulation28MissingForm36Time := by
-  decide
+  simp [Regulation28Compliant, Regulation28Form36ContentComplete,
+    regulation28MissingForm36Time, regulation28ValidNotice,
+    regulation28ValidForm36]
 
 def regulation28NoICMSCapture : Regulation28WrittenNotice :=
   { regulation28ValidNotice with noticeCapturedOnICMS := False }
 
 example : ¬ Regulation28Compliant regulation28NoICMSCapture := by
-  decide
+  simp [Regulation28Compliant, regulation28NoICMSCapture,
+    regulation28ValidNotice, regulation28ValidForm36,
+    Regulation28Form36ContentComplete]
 
 
 
