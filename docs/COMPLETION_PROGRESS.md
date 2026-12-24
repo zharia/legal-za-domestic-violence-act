@@ -5951,3 +5951,12 @@ The accepted combined head includes:
 **Work completed:** Added `Section12VersionedCourtDefinitionLink` and its composed jurisdiction predicate. The qualified DVA court's district must match the territorial jurisdiction area. The original and substituted statutory routes remain date-sensitive: study is excluded before commencement and available thereafter; party territorial connections remain alternative to the cause-of-action gateway. Added regressions for amended study, wrong district, non-Magistrates' Court and original-version study exclusion.
 
 **Source:** `source/section-1-court-definition-section-12-versioned-jurisdiction-link-2026-12-25.md`. **Code head:** `8ab59e23a948434ebb5e68cfc4175fe6624cf9c4`. Exact-head CI pending; do not mark accepted before executable inventory passes.
+
+
+## 25 December 2026 — A5 section 1 “court” definition consumed by section 15 costs powers
+
+**Scope:** DVA s 1(1) “court”; substituted s 15(1)–(2), Act 14 of 2021 s 20.
+
+**Work completed:** Added a conditional court-definition link for the discretionary s 15(1) conduct-based costs order and a same-court identity link for the mandatory s 15(2) respondent-costs order triggered by a final protection order. Existing conduct assessment, party-target identity, four cost heads and literal s 5B cross-references are preserved. Regressions cover positive qualification, non-Magistrates' Court, wrong costs-order court and no-trigger boundaries.
+
+**Source:** `source/section-1-court-definition-section-15-costs-link-2026-12-25.md`. **Code head:** `4f6b1c5c31a83abd60cb1d693bfda8caed1c2391`. Exact-head CI pending. U-076 and independent legal review remain open.
