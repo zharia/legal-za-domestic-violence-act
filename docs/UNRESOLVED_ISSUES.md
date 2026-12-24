@@ -798,3 +798,14 @@ The earlier source-boundary audit is now followed by a bounded implementation in
 - `Verification.lean` contains positive oral/affidavit examples, wrong-stage and wrong-item negatives, and inactive-trigger examples for absent s 5 receipt and absent s 6 direction.
 
 This does not establish source authenticity, admissibility, truth, judicial weight or merits. Exact-head CI for code head `a9ca8d111efc92afadecdb31ce844cbcb3f9e867` has not yet been returned; acceptance is withheld. U-087 remains OPEN.
+
+
+## U-087 — section 6 evidence discretion and lifecycle join correction (24 December 2026)
+
+The first lifecycle tranche has been extended and a pre-existing overconstraint corrected:
+
+- `Section6NoAppearanceWithoutInterim` and `Section6OpposedHearing` now distinguish the court's discretionary direction for further evidence from the duty to consider evidence once directed. Further oral/affidavit evidence is no longer a universal precondition to either route; prior s 5(1) evidence remains independently required.
+- `Section6NoAppearanceEvidenceLifecycleLinkedCompliant` and `Section6OpposedHearingEvidenceLifecycleLinkedCompliant` join each hearing route's direction fact to the per-item evidence lifecycle record. When further evidence is adduced, it is linked to the same item in the s 6 proceedings record.
+- Regressions cover no-direction/no-further-evidence acceptance, direction without consideration rejection, positive per-item hearing linkage and a mismatch between the route's direction flag and lifecycle record.
+
+This is a substantive correction to the earlier AR-043/AR-044 description: further evidence is not mandatory in every case. Exact-head CI is still outstanding for code head `e94c00ee7070e4de2ef114362187cc156ef17fa4`. U-087 remains OPEN.
