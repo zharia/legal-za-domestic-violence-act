@@ -85,3 +85,6 @@ A decision is changed only when an authoritative source or a documented model de
 
 
 | DEC-032 | Preserve the literal s 15(2)(c)–(d) cross-references to s 5B(6) and s 5B(7) in the source transcription and formal model; record the apparent mismatch rather than silently transposing the references. | Act 14/2021 s 10 defines s 5B(6) as the removal/disabling order and s 5B(7) as respondent notification, while s 15(2)(c) describes providing information under s 5B(6) and s 15(2)(d) describes removal under s 5B(7). Both texts are enacted in the same Act; authoritative legal interpretation is required before any interpretive mapping is adopted. | ProceedingsAndCosts.lean; Section15MandatoryFinalOrderCosts; U-076; source/section-15-exact-gazette-collation.md (23 December 2026) |
+
+
+| DEC-018 | Keep the section 5A(1) subpoena and section 5A(2)(b) warning-to-remain routes distinct while applying the same defined DVA court qualification to each judicial act. | The statute gives separate routes for a subpoenaed witness and a person already attending who is not subpoenaed but is warned by the court. A warning is not a subpoena; no qualification requirement is activated merely because proceedings exist or no warning/subpoena is issued. | `DomesticViolence/InterimOrders.lean`; `source/section-1-court-definition-section-5a-witness-powers-link-2026-12-24.md` |
