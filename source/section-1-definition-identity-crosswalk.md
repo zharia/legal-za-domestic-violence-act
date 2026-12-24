@@ -17,7 +17,7 @@ This crosswalk matches terms by identity, not ordinal position. It records wheth
 |---|---|---|
 | GG 19537, printed folio 2, s 1(i): arm | No current s 1 definition | Deleted |
 | Folio 2, s 1(ii): clerk of the court | Definition retained | Retained; wording to be collated |
-| Folio 2, s 1(iii): complainant | Definition retained | Retained; wording to be collated |
+| Folio 2, s 1(iii): complainant | Definition retained | Retained without substantive amendment marking; exact wording checked against original Gazette and Act 14/2021 s 2 (GG 45824, printed p. 6). B1 parent validated in `source/b1-primary-source-reconciliation-section-1-complainant-2026-12-24.md`. |
 | Folio 4, s 1(iv): court | Replaced in 2008; the 2021 text retains the magistrate's-court/district formulation and updates the statutory citation | Substituted in 2008; amended/re-enacted in 2021 |
 | Folio 4, s 1(v): damage to property | Definition retained with threats and possession/control expressly addressed | Substantively revised |
 | Folio 4, s 1(vi): dangerous weapon | No current s 1 definition; a distinct “weapon” definition is enacted | Deleted; not a synonym-preserving renaming |
