@@ -801,10 +801,10 @@ structure Section9ReturnDecisionFacts where
 
 def Section9ReturnRecipientCorrect
     (f : Section9ReturnDecisionFacts) : Prop :=
-  if f.respondentIsOwner then
-    f.returnRecipientIdentity = f.respondentIdentity
-  else
-    f.returnRecipientIdentity = f.ownerIdentity
+  (f.respondentIsOwner ∧
+    f.returnRecipientIdentity = f.respondentIdentity) ∨
+  (¬ f.respondentIsOwner ∧
+    f.returnRecipientIdentity = f.ownerIdentity)
 
 def Section9RetentionPeriodElapsed
     (f : Section9ReturnDecisionFacts) : Prop :=
