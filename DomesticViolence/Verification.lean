@@ -1556,6 +1556,71 @@ example : RespondentDefinitionRelationshipLinked {
     DomesticRelationshipEstablished, RelationshipBasis.toStatutoryRoute,
     respondentMarriageRelationshipLink]
 
+/-! ## Section 1 respondent definition → issued protection-order consumer -/
+
+def respondentDefinitionProtectionOrderLink : RespondentDefinitionProtectionOrderLink :=
+  { relationshipLink := {
+      assessment := {
+        person := 2
+        relationship := { complainant := 1, respondent := 2, basis := .marriage }
+        committedOrAllegedlyCommittedAct := True
+        usedOrAllegedlyUsedThirdPartyActor := False }
+      relationshipEvidence := respondentMarriageRelationshipLink }
+    protectionOrder := {
+      id := 15
+      kind := .interim
+      complainant := 1
+      respondent := 2
+      court := 3
+      terms := []
+      issued := True
+      respondentServed := True } }
+
+example : RespondentDefinitionProtectionOrderLinked
+    respondentDefinitionProtectionOrderLink := by
+  simp [RespondentDefinitionProtectionOrderLinked,
+    RespondentDefinitionRelationshipLinked,
+    RespondentDefinitionAssessment.Qualifies,
+    DomesticRelationshipResidenceDefinitionLinked,
+    DomesticRelationshipEstablished, RelationshipBasis.toStatutoryRoute,
+    respondentDefinitionProtectionOrderLink, respondentMarriageRelationshipLink]
+
+example : ¬ RespondentDefinitionProtectionOrderLinked
+    { respondentDefinitionProtectionOrderLink with
+      protectionOrder := {
+        respondentDefinitionProtectionOrderLink.protectionOrder with
+        respondent := 99 } } := by
+  simp [RespondentDefinitionProtectionOrderLinked,
+    RespondentDefinitionRelationshipLinked,
+    RespondentDefinitionAssessment.Qualifies,
+    DomesticRelationshipResidenceDefinitionLinked,
+    DomesticRelationshipEstablished, RelationshipBasis.toStatutoryRoute,
+    respondentDefinitionProtectionOrderLink, respondentMarriageRelationshipLink]
+
+example : ¬ RespondentDefinitionProtectionOrderLinked
+    { respondentDefinitionProtectionOrderLink with
+      protectionOrder := {
+        respondentDefinitionProtectionOrderLink.protectionOrder with
+        issued := False } } := by
+  simp [RespondentDefinitionProtectionOrderLinked,
+    RespondentDefinitionRelationshipLinked,
+    RespondentDefinitionAssessment.Qualifies,
+    DomesticRelationshipResidenceDefinitionLinked,
+    DomesticRelationshipEstablished, RelationshipBasis.toStatutoryRoute,
+    respondentDefinitionProtectionOrderLink, respondentMarriageRelationshipLink]
+
+example : ¬ RespondentDefinitionProtectionOrderLinked
+    { respondentDefinitionProtectionOrderLink with
+      protectionOrder := {
+        respondentDefinitionProtectionOrderLink.protectionOrder with
+        complainant := 99 } } := by
+  simp [RespondentDefinitionProtectionOrderLinked,
+    RespondentDefinitionRelationshipLinked,
+    RespondentDefinitionAssessment.Qualifies,
+    DomesticRelationshipResidenceDefinitionLinked,
+    DomesticRelationshipEstablished, RelationshipBasis.toStatutoryRoute,
+    respondentDefinitionProtectionOrderLink, respondentMarriageRelationshipLink]
+
 /-- A respondent's abstract relationship label cannot qualify when the
 evidence identifies a different respondent. -/
 def wrongRespondentMarriageRelationshipLink : DomesticRelationshipResidenceDefinitionLink :=
