@@ -12,7 +12,11 @@ The next task must be selected from the [controlling checklist](docs/OUTSTANDING
 
 
 
-## Latest A5 definition-use increment — section 4(1) application court qualification (24 December 2026)
+## Latest A5 definition-use increment — section 5(1)–(2) interim-order court qualification (24 December 2026)
+
+The section 1 “court” definition now feeds the s 5(1) consideration and s 5(2) interim-order process through `Section5CourtDefinitionLink`. The court considering the application and exercising the interim-order power must be the same qualified DVA magistrates’ court. The existing three statutory findings remain unchanged; no territorial-jurisdiction or notice condition is added. Regressions reject a non-Magistrates’ Court, identity mismatch, non-district court and court outside the Magistrates’ Courts Act framework. Source note: [section 5 court-definition consumer link](source/section-1-court-definition-section-5-interim-process-link-2026-12-24.md). Exact-head CI pending.
+
+## Previous A5 definition-use increment — section 4(1) application court qualification (24 December 2026)
 
 The section 1 “court” definition now feeds the s 4(1) application gateway through `Section4CourtDefinitionLink`. The application court must match the qualified DVA magistrates' court and district; the separate jurisdiction assessment remains independent. Negative regressions reject a non-Magistrates' Court, court/district mismatch and missing jurisdiction. Source note: [section 4 court-definition consumer link](source/section-1-court-definition-section-4-application-link-2026-12-24.md). Exact-head full CI [51625638007](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51625638007) passed for code head `99c5ee6512e78913770d035255f0eff8ec9457b8`, including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. A5 remains partial.
 
