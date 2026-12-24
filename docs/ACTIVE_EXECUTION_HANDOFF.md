@@ -529,3 +529,8 @@ The trailing “which inspires the belief” clause in Act 14/2021 s 2 appears i
 Candidate B1 IDs: `DVA:s-1:L363:a`, `DVA:s-1:L365:i`, `DVA:s-1:L368:ii`. Source note: `source/section-1-harassment-belief-clause-scope-2026-12-24.md`. Definitions commit `c482b4173c37a259620d98381151dc3c438f9301`; Verification commit `188887680756421441824ad640c20314404e27b5`. CI status: pending exact-head run. U-078 is open. A1/B1 remain incomplete.
 
 **Next:** reconcile the remaining B1 nested source-unit candidates against the primary-source/version crosswalk, starting with a complete status and legal-effect disposition for section 1's 52 definition parents and their nested labelled units; preserve this U-078 semantic issue for independent review.
+
+
+### Verification correction — harassment paragraph (a)
+
+The initial CI run [51615656314](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51615656314) failed on proof reduction in existing verification examples: the alias `HarassmentQualifies` unfolded but the new parameterised predicate did not. The model itself compiled. Twenty-eight proof sites now explicitly unfold `HarassmentQualifiesUnder` in repair commit `255c40e0809781a41fe6b27958f6c0f04e711e27`. Exact-head CI [51615886231](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51615886231) is running; final verification status must be reconciled before handoff.
