@@ -1039,7 +1039,7 @@ A listed mechanism may be recorded, but is not a separate gateway. -/
 structure ControllingBehaviourFacts where
   makesComplainantDependentOnRespondent : Prop
   makesComplainantSubservientToRespondent : Prop
-  mechanism : Option ControllingBehaviourMechanism := none
+  mechanisms : List ControllingBehaviourMechanism := []
 
 def ControllingBehaviourQualifies (f : ControllingBehaviourFacts) : Prop :=
   f.makesComplainantDependentOnRespondent ∨
