@@ -1035,3 +1035,5 @@ Positive and negative regressions cover same-provider continuity, a wrong-provid
 
 Code commits: `e5e9adc0de69d8024dc4a5b237f84f39a05697b0`, `ef01425b9255bd62debe934d0d13ad37d8e20964`. Source-note commit: `b586167b9d99c3ff7a36c3f6b4f8e25c00d307e4`. Exact-head CI for the latest code head is not yet confirmed; do not treat the earlier run 51672818537 as verification of these changes.
 
+A follow-up semantic-boundary correction made the challenge identity equalities conditional on an actual provider application. If no application is made, identity tokens remain inactive; outcome-recipient continuity is additionally conditional on the court granting variation/set-aside. A negative-boundary regression protects against imposing duties on an uninvoked route. Code commits: `d95066c9f3797ed7e5b0f890dff6aedcdfb5f925`, `21ac9eaf39fe161a3ed08cb1a54daf60bfad4710`; source-note update: `433138c3bc4e48ec6798df1989e9f58f4ac48a31`. Exact-head CI remains pending.
+
