@@ -8,7 +8,7 @@
 
 ## A5 — section 1 “court” definition consumed by section 4(1) (24 December 2026)
 
-`Section4CourtDefinitionLink` / `Section4CourtDefinitionLinkedPermitted` now connect the court addressed by a s 4(1) application to the s 1 defined DVA court class. The link requires matching application/qualified-court identity, matching district identity and `IsDvaCourt`; it preserves the independent `courtHasJurisdiction` condition and the existing complainant, ex parte and prescribed-form/manner gates. Regressions cover a valid same-court/same-district application, non-Magistrates' Court rejection, court-identity mismatch, district mismatch and absent jurisdiction. Source note: `source/section-1-court-definition-section-4-application-link-2026-12-24.md`; primary sources Act 14/2021 ss 2 and 7, GG 45824 pp. 6 and 22–24, effective 14 April 2023. Code commits: model `62c03e615dd080881a9fae33d05a746147681f7c`, district refinement `49b648dde9e3928e382dcf1e1a868242b49ade05`, regressions `bff1afbdb07f3f927c656540a31bd170c0e0e526` and `99c5ee6512e78913770d035255f0eff8ec9457b8`. Exact-head CI pending; no pass claimed. A5 remains partial.
+`Section4CourtDefinitionLink` / `Section4CourtDefinitionLinkedPermitted` now connect the court addressed by a s 4(1) application to the s 1 defined DVA court class. The link requires matching application/qualified-court identity, matching district identity and `IsDvaCourt`; it preserves the independent `courtHasJurisdiction` condition and the existing complainant, ex parte and prescribed-form/manner gates. Regressions cover a valid same-court/same-district application, non-Magistrates' Court rejection, court-identity mismatch, district mismatch and absent jurisdiction. Source note: `source/section-1-court-definition-section-4-application-link-2026-12-24.md`; primary sources Act 14/2021 ss 2 and 7, GG 45824 pp. 6 and 22–24, effective 14 April 2023. Code commits: model `62c03e615dd080881a9fae33d05a746147681f7c`, district refinement `49b648dde9e3928e382dcf1e1a868242b49ade05`, regressions `bff1afbdb07f3f927c656540a31bd170c0e0e526` and `99c5ee6512e78913770d035255f0eff8ec9457b8`. Exact-head full CI [51625638007](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51625638007) passed for code head `99c5ee6512e78913770d035255f0eff8ec9457b8`, including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. A5 remains partial.
 
 
 ## A5 — section 1 weapon definition consumed by section 7(2)(a)(i) (24 December 2026)
@@ -1100,7 +1100,7 @@ Added `DomesticViolence/NationalInstructionFrontMatter.lean`. Topics 1–2 now h
 
 C8 remains partial: topics 6–21 still need paragraph-level completion; topic 5's external enactment references need version verification and independent legal review; the three recorded instruction/Act discrepancies remain unresolved.
 
-**Code commits:** `44ca7babbd0fa107492c963528657ca7c5ab80d6`, `564eb2b77695a13e70623f9d2d4631624b33d439`, `e3e6028dc60a7fd8672aa470376e1f7c3f605460`, `e1b3c6bf8af0672e237851a9d0b7b57ba74d49db`, `3bf6c7477c9f5069b60822ae9cb59871387a2acd`, `ff93be2fd78db3db4b4ec4780d1cf93e062f0048`, `22b7516086998899e743c63ad3e1d070b8b44c44`, `c96a0b7319b88d6826b269448d1e9a76a53f2b17`. Exact-head CI pending.
+**Code commits:** `44ca7babbd0fa107492c963528657ca7c5ab80d6`, `564eb2b77695a13e70623f9d2d4631624b33d439`, `e3e6028dc60a7fd8672aa470376e1f7c3f605460`, `e1b3c6bf8af0672e237851a9d0b7b57ba74d49db`, `3bf6c7477c9f5069b60822ae9cb59871387a2acd`, `ff93be2fd78db3db4b4ec4780d1cf93e062f0048`, `22b7516086998899e743c63ad3e1d070b8b44c44`, `c96a0b7319b88d6826b269448d1e9a76a53f2b17`. Exact-head full CI [51625638007](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51625638007) passed for code head `99c5ee6512e78913770d035255f0eff8ec9457b8`, including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
 
 
 ## C8 — National Instruction V04.00 topics 9–10 expanded (19 December 2026)
@@ -4914,7 +4914,7 @@ A previously catalogue-only area has received a substantive Lean model. New modu
 
 Focused regressions in `DomesticViolence/Verification.lean` cover the enumerated repeal set, savings classes, origin and non-origin boundaries, the positive commencement gateway and the no-proclamation negative case.
 
-Source record: `source/sections-21-22-repeal-savings-commencement-formalisation-2026-12-23.md`. Primary text: Department of Justice consolidated Act updated to GG 48419 and original GG 19537. This increment does not model the predecessor Act's substantive law and does not close whole-Act formalisation. Exact-head CI is pending.
+Source record: `source/sections-21-22-repeal-savings-commencement-formalisation-2026-12-23.md`. Primary text: Department of Justice consolidated Act updated to GG 48419 and original GG 19537. This increment does not model the predecessor Act's substantive law and does not close whole-Act formalisation. Exact-head full CI [51625638007](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51625638007) passed for code head `99c5ee6512e78913770d035255f0eff8ec9457b8`, including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
 
 ## Preamble and Schedule semantic refinements — 23 December 2026
 
