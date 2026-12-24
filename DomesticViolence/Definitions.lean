@@ -856,7 +856,7 @@ structure HarassmentFacts where
   communicationMadeAvailableToAnotherPersonConcerningComplainant : Prop
   disclosureEffect : Option HarassmentDisclosureEffect
   communicationEvidence : Option HarassmentCommunicationEvidence := none
-  communicationEvidenceIdentity : Option Nat := none
+  communicationEventIdentity : Option Nat := none
 
 /-- The evidence record must identify the same communication item as
 the event record. The event constructor also enforces the statutory distinction
@@ -866,7 +866,7 @@ def HarassmentCommunicationEvidenceLinked
     (expected : HarassmentCommunicationEvent) : Prop :=
   ∃ evidence,
     f.communicationEvidence = some evidence ∧
-    f.communicationEvidenceIdentity = some evidence.identity ∧
+    f.communicationEventIdentity = some evidence.identity ∧
     evidence.QualifiesFor expected
 
 /-- Only the following/loitering limb permits a related-person target. When
