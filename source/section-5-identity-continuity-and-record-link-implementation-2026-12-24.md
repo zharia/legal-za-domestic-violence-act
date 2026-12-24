@@ -3,7 +3,9 @@
 **Date:** 24 December 2026  
 **Scope:** DVA 116 of 1998, s 5(1) and s 5(1A)(a)–(b)  
 **Code:** `DomesticViolence/InterimOrders.lean`  
-**Status:** Implemented; exact-head CI pending.
+**Status:** Implemented; corrected code head `7d08ebf56fcef6b241fd0d6837b6971e9b260b00`; exact-head CI pending.
+
+The first evidence-record code run [51660755975](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51660755975) stopped at the repository proof-hole scan because the no-evidence proof used the prohibited `by assumption` shorthand. This was not a Lean compiler failure. The proof now uses the explicit `hApplication` hypothesis. The corrected code head must still pass the complete workflow and executable model inventory.
 
 ## 1. Section 5(1): additional evidence item to record
 
