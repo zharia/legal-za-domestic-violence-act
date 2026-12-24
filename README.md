@@ -1042,3 +1042,6 @@ The s 1 “court” definition is now linked to the three mandatory final-order 
 
 
 **Section 8(1) court-definition consumer:** the s 1 DVA-court qualification is now joined to the court issuing the underlying protection order and the court making the warrant authorisation/suspension order. It activates only when a s 5(2) or s 6 order has issued; the prescribed-form and suspension conditions remain distinct. Source: [section 8 court-definition link](source/section-1-court-definition-section-8-warrant-link-2026-12-25.md). Code head `18a29631d45da9b3635c15695227812640f092cb`; exact-head CI pending.
+
+
+**Section 9 court-definition consumer:** s 9(1) seizure, the other-weapon court-determined custody period and court-ordered return are now linked to the section 1 DVA-court qualification. Existing evidence, weapon-class, retention and return conditions are preserved. Source: [section 9 court-definition link](source/section-1-court-definition-section-9-seizure-return-link-2026-12-25.md). Code head `fdb3d62d27d9795148f1541ac836620563b8da0c`; exact-head CI pending.
