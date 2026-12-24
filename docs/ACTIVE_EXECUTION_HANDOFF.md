@@ -631,3 +631,8 @@ DomesticViolence/Verification.lean adds positive and negative regressions for re
 ## Section 9 — cross-stage identity continuity added
 
 A further typed layer, Section9WeaponIdentityChain, now connects the weapon identity specified in the s 9(1) order, the seized item, the marked item, the custody record and the later disposition. Its compliance predicate requires all stages to refer to the same item. Tests cover a valid chain and mismatches at marking and disposition. This is an identity-continuity invariant, not yet a complete event/actor/timestamp graph. Code commits: 4cc43c0002f8cdeae6014efafecd07cbf496c108 and a52ef7493c90a7a19733ccb2aafd1a2991b3e6cc. Latest exact-head CI must be checked before acceptance.
+
+
+### CI proof correction — section 9 regressions
+
+The prior use of classical decide was not sufficient because Lean could not reduce proposition-valued fields through Classical.choice. A subsequent broad simp list also referenced later regression declarations before they were in scope. The proofs are now localised: each example unfolds only its own scenario plus the relevant compliance predicates and constants. Code head 76965bcb3271251de4c16f8cc2152ef1470c10f6. Exact-head run [51622538370](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51622538370) has passed “Build formalisation”; “Execute model inventory” remains in progress. No complete CI success claim yet.
