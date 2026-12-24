@@ -1988,3 +1988,6 @@ Outstanding: exact-head CI acceptance; full identity/event continuity from s 9(1
 
 
 Latest proof correction: wrong-owner regression now unfolds its intermediate owner-return base record. Code head 5eeb7e09bf4fb0f87362da65d3505ebe55ee89ec; exact-head CI run 51622924166 has passed formalisation build and is still executing model inventory. Full CI acceptance remains pending.
+
+
+**CI acceptance:** PASS at exact code head 5eeb7e09bf4fb0f87362da65d3505ebe55ee89ec; [run 51622924166](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51622924166) passed all steps including model inventory. Accepted scope: section 9 forfeiture, retention/return and cross-stage weapon identity regressions. Outstanding: paragraph (a) SAPS/FCA record-referral event chain, s 9(4) FCA s 102 interface, AR-059–061 full audit, A1 and legal review.
