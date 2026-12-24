@@ -28,7 +28,7 @@ def ScheduleCPASection40Ground (f : ScheduleCPASection40Facts) : Prop :=
     f.actConstitutesOffenceUnderAnyLaw
 
 /-- Schedule amendment to Firearms Control Act Schedule 2 item 7(e):
-the relevant disqualification category includes orders under either the
+the Schedule 2 class of crimes/offences includes offences under either the
 Domestic Violence Act or Protection from Harassment Act. -/
 inductive ScheduleFirearmsOffenceBasis
   | domesticViolenceAct
