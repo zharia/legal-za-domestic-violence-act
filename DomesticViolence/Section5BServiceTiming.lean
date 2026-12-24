@@ -538,4 +538,28 @@ example : ¬ Section5BNotificationFailure
         issuingCourtAddressIncluded := True } } := by
   decide
 
+/-! Provider-list positive and wrong-provider regressions. -/
+def section5BValidProviderListFacts : Section5BProviderListFacts :=
+  { directorGeneralCompilesAndMaintainsList := True
+    providerNameAndPhysicalPostalAddressesRecorded := True
+    emailAddressRecorded := True
+    telephoneAndFacsimileRecorded := True
+    responsiblePersonsRecorded := True
+    providerNotifiesChangesWithoutUndueDelay := True
+    directorGeneralMakesListAvailableToAllCourtsWithoutUndueDelay := True }
+
+example : Section5BProviderListIdentityLinked
+    { facts := section5BValidProviderListFacts
+      providerIdentity := 41
+      listEntryProviderIdentity := 41
+      changeNotifierProviderIdentity := 41 } := by
+  decide
+
+example : ¬ Section5BProviderListIdentityLinked
+    { facts := section5BValidProviderListFacts
+      providerIdentity := 41
+      listEntryProviderIdentity := 42
+      changeNotifierProviderIdentity := 41 } := by
+  decide
+
 end DomesticViolenceAct
