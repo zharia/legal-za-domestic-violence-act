@@ -751,8 +751,9 @@ theorem section4a_capture_link_preserves_lifecycle_clerk
     (link : Section4ANoticeLifecycleCaptureLink)
     (h : Section4ANoticeLifecycleCaptureLinkedCompliant link) :
     IsDvaClerkOfCourt
-      link.lifecycleLink.lifecycle.clerkAdministration.qualification :=
-  h.1.2.1
+      link.lifecycleLink.lifecycle.clerkAdministration.qualification := by
+  rw [h.1.2.2]
+  exact h.1.2.1
 
 
 /-- Section 4A(4)-(11): the same statutory clerk performs the
