@@ -772,3 +772,8 @@ Section 9(3)(b) now has a typed decision model joining the item to the same weap
 
 
 CI note: the first exact-head run for the new section 9 forfeiture tests failed because the tests used an unavailable `norm_num` tactic; the Lean model modules themselves built. The tests were corrected to `by decide` and rerun in [CI run 51620587027](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51620587027), pending. No success claim is made until completion.
+
+
+### Section 9 — retention and return semantics
+
+The paragraph (b) weapon workflow now has a typed retention/return decision model. It preserves the identity of the seized item, selects the correct return recipient (respondent or, where the respondent is not the owner, the owner), requires the court-determined retention period to elapse before release, and requires a court order for actual return. Court-imposed conditions must be satisfied. Expiry alone is not treated as authority to return, and no fixed retention period is invented. Positive/negative regressions cover the recipient, timing, court-order, conditions and item-identity boundaries. Exact-head CI remains to be verified; section 9 and the whole Act remain incomplete. See [the section 9 semantic and source note](source/b1-primary-source-reconciliation-section-9-2026-12-24.md).
