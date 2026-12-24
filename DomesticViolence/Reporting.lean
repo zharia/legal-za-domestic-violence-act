@@ -141,29 +141,7 @@ def Section2AProtectedComplainantLinkedCompliant
 
 /-- The section 2B route consumes the same protected-person status relation,
 without changing its independent adult-reporter or recipient requirements. -/
-structure Section2BProtectedComplainantLink where
-  reportLink : Section2BReportDefinitionLink
-  qualification : VulnerableComplainantQualification
 
-def Section2BProtectedComplainantLinkedCompliant
-    (link : Section2BProtectedComplainantLink) : Prop :=
-  Section2BReportDefinitionLinkedCompliant link.reportLink ∧
-    link.qualification.Qualifies ∧
-    link.reportLink.reportFacts.protectedClass = link.qualification.protectedClass ∧
-    link.reportLink.reportFacts.complainantIdentity =
-      some link.qualification.personIdentity ∧
-    link.reportLink.definitionFacts.classification.target =
-      link.qualification.personIdentity
-
-theorem section2a_protected_complainant_requires_qualified_status
-    (link : Section2AProtectedComplainantLink)
-    (h : Section2AProtectedComplainantLinkedCompliant link) :
-    link.qualification.Qualifies := h.2.1
-
-theorem section2b_protected_complainant_requires_qualified_status
-    (link : Section2BProtectedComplainantLink)
-    (h : Section2BProtectedComplainantLinkedCompliant link) :
-    link.qualification.Qualifies := h.2.1
 
 
 
@@ -344,6 +322,30 @@ theorem section2b_report_definition_requires_same_complainant
     (h : Section2BReportDefinitionLinkedCompliant link) :
     link.reportFacts.complainantIdentity =
       some link.definitionFacts.classification.target := h.2.2.2
+
+structure Section2BProtectedComplainantLink where
+  reportLink : Section2BReportDefinitionLink
+  qualification : VulnerableComplainantQualification
+
+def Section2BProtectedComplainantLinkedCompliant
+    (link : Section2BProtectedComplainantLink) : Prop :=
+  Section2BReportDefinitionLinkedCompliant link.reportLink ∧
+    link.qualification.Qualifies ∧
+    link.reportLink.reportFacts.protectedClass = link.qualification.protectedClass ∧
+    link.reportLink.reportFacts.complainantIdentity =
+      some link.qualification.personIdentity ∧
+    link.reportLink.definitionFacts.classification.target =
+      link.qualification.personIdentity
+
+theorem section2a_protected_complainant_requires_qualified_status
+    (link : Section2AProtectedComplainantLink)
+    (h : Section2AProtectedComplainantLinkedCompliant link) :
+    link.qualification.Qualifies := h.2.1
+
+theorem section2b_protected_complainant_requires_qualified_status
+    (link : Section2BProtectedComplainantLink)
+    (h : Section2BProtectedComplainantLinkedCompliant link) :
+    link.qualification.Qualifies := h.2.1
 
 
 /-- Section 2B(1)-(2): bind the adult status asserted in the report
