@@ -4711,6 +4711,73 @@ example : Section17CourtDirectionBreachLinkedOffenceCommitted
     Section11DateBefore, section17CourtDirectionBreachLink,
     section17QualifiedDirectionLink, IsDvaCourt]
 
+/-! ## Section 17(1)(d) — section 8(4)(a) affidavit identity continuity -/
+
+def section17Section8AffidavitFalseStatementLink :
+    Section17Section8AffidavitFalseStatementLink :=
+  { facts := {
+      affidavitUnderSection8_4_a := True
+      declarationRelatingToAnyApplicationUnderAct := False
+      falseInMaterialRespect := True
+      madeWilfully := True }
+    breachAssessment := {
+      warrantAndPrescribedBreachAffidavitPresented := True
+      sapsMemberIdentity := some 171
+      reasonableSuspicionAssessment := {
+        basis := {
+          evidenceSourceIdentified := True
+          factsAvailableAtDecision := True
+          relevantFactorsConsidered := True
+          reasonsRecorded := False }
+        decisionMaker := .sapsMember
+        outcome := .reasonableGroundsToSuspectHarm }
+      riskToSafetyHealthWellbeingOrPropertyConsidered := True
+      seriousnessOfAllegedBreachConsidered := True
+      timeSinceAllegedBreachConsidered := True
+      priorHarmInDomesticRelationshipConsidered := True
+      memberImmediatelyArrestsRespondent := True
+      prescribedWrittenNoticeHandedToRespondent := False
+      prescribedWrittenNoticeImmediatelyHandedToRespondent := False
+      writtenNoticeInPrescribedForm := False
+      respondentNameResidentialWorkAddressAndOccupationOrStatusSpecified := False
+      courtAndAppearanceDateAndTimeSpecified := False
+      section17_1_aChargeSpecified := False
+      memberSignedCertificateOfHandingAndExplanation := False
+      duplicateOriginalImmediatelyForwardedToClerk := False }
+    offenceAffidavitIdentity := 1711
+    section8AffidavitIdentity := 1711
+    complainantIdentity := 1712
+    affidavitMakerIdentity := 1712 }
+
+example : Section17Section8AffidavitFalseStatementLinkedOffenceCommitted
+    section17Section8AffidavitFalseStatementLink := by
+  simp [Section17Section8AffidavitFalseStatementLinkedOffenceCommitted,
+    Section17FalseStatementOffenceCommitted,
+    section17Section8AffidavitFalseStatementLink]
+
+example : ¬ Section17Section8AffidavitFalseStatementLinkedOffenceCommitted
+    { section17Section8AffidavitFalseStatementLink with
+      section8AffidavitIdentity := 1791 } := by
+  simp [Section17Section8AffidavitFalseStatementLinkedOffenceCommitted,
+    Section17FalseStatementOffenceCommitted,
+    section17Section8AffidavitFalseStatementLink]
+
+example : ¬ Section17Section8AffidavitFalseStatementLinkedOffenceCommitted
+    { section17Section8AffidavitFalseStatementLink with
+      affidavitMakerIdentity := 1792 } := by
+  simp [Section17Section8AffidavitFalseStatementLinkedOffenceCommitted,
+    Section17FalseStatementOffenceCommitted,
+    section17Section8AffidavitFalseStatementLink]
+
+example : ¬ Section17Section8AffidavitFalseStatementLinkedOffenceCommitted
+    { section17Section8AffidavitFalseStatementLink with
+      breachAssessment := {
+        section17Section8AffidavitFalseStatementLink.breachAssessment with
+        warrantAndPrescribedBreachAffidavitPresented := False } } := by
+  simp [Section17Section8AffidavitFalseStatementLinkedOffenceCommitted,
+    Section17FalseStatementOffenceCommitted,
+    section17Section8AffidavitFalseStatementLink]
+
 /-! ## Section 17(1)(b)-(c): incorporated publication offence elements -/
 
 /-- Section 17(1)(b): publication must both occur and be capable of
