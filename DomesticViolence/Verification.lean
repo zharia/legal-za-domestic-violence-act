@@ -19651,7 +19651,7 @@ example : ¬ Regulation20RemovalOrderTo32ServiceJoinCompliant
   simp [Regulation20RemovalOrderTo32ServiceJoinCompliant,
     Regulation20RemovalOrderIdentityLinked, regulation20WrongRemovalOrderProvider,
     regulation20ValidRemovalOrderJoin, regulation20ValidRemovalChallenge,
-    GoodCauseAssessment.CourtDetermined, regulation11To32ValidElectronicJoin,
+    GoodCauseAssessment.CourtDetermined, Regulation20Compliant, regulation11To32ValidElectronicJoin,
     Regulation32Compliant, Regulation32AuthorityCompliant,
     Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
     Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant]
@@ -19689,7 +19689,7 @@ example : ¬ Regulation20ChallengeFilingJoinCompliant
   simp [Regulation20ChallengeFilingJoinCompliant,
     Regulation20ChallengeFilingIdentityLinked, regulation20WrongChallengeOrderIdentity,
     regulation20ValidChallengeFiling, regulation20ValidRemovalChallenge,
-    GoodCauseAssessment.CourtDetermined]
+    GoodCauseAssessment.CourtDetermined, Regulation20Compliant]
 
 
 end DomesticViolenceAct
