@@ -27,7 +27,9 @@ Exact-head full CI for this increment is pending. The model change and regressio
 
 - Model commit: `234e61756ae869ddab8143250023d764650cdad9`.
 - Regression commit: `f24dec479f1aeb55f15dcb156036f0a62090ea20`.
-- Exact-head full CI: pending.
+- Verified code head: `f24dec479f1aeb55f15dcb156036f0a62090ea20`.
+- Exact-head full CI: [run 51480026364](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51480026364) — **success**, including pinned toolchain, proof-hole scan, full aggregate build and executable model inventory.
+- The earlier model-only commit CI failed because the Verification examples still used the old conjunction shape; the sequential regression commit corrected those stale tests. The successful run matches the combined code-and-test head.
 
 ## Remaining Schedule work
 
