@@ -335,3 +335,6 @@ The section 5C insertion uses “court” for three linked functions: the prior-
 ## Court — section 6 final-order decision uses — 25 December 2026
 
 The three mandatory final-order routes in s 6(1), (1A) and (4) now consume the section 1 DVA-court qualification through `Section6FinalOrderCourtDefinitionLink`. The link binds the court conducting the proceeding, the final-order decision-maker and the qualification record to one identity, and each route retains its distinct service/evidence/hearing threshold. Positive regressions cover all three routes; negative regressions reject a non-Magistrates' Court and a different decision court. Source: `source/section-1-court-definition-section-6-final-order-link-2026-12-25.md`. Exact-head CI pending. This does not close other section 6 court powers.
+
+
+**Section 6 court-use extension:** the link also covers the s 6(2) opposed hearing, s 6(2A) interim non-appearance extension/discharge, s 6(2B) no-interim new-date/discharge and s 6(3)(b) protected-questioning power. The court qualification is activated only when the relevant event occurs. It does not collapse the clerk/service/capture duties in s 6(5)–(6) into judicial powers. See `source/section-1-court-definition-section-6-final-order-link-2026-12-25.md`.
