@@ -986,4 +986,47 @@ theorem section4_complainant_allegation_keeps_allegation_not_finding
       link.allegationSupportsPrincipalComplainantStatus :=
   h.2.2.2.2.2.1
 
+
+/-- Section 4(7)(b) per-document submission continuity. The ordinary
+s 4(1)(b)(i) route must submit the same complete set of supporting
+affidavits that was captured under s 4(7)(a). The urgent direct route does
+not activate the sibling immediate-submission duty. -/
+structure Section4SupportingAffidavitSubmissionIdentityLink where
+  captureSubmission : Section4CaptureSubmissionBoundaryLink
+  submittedSupportingAffidavitIdentities : List DocumentId
+
+def Section4SupportingAffidavitSubmissionIdentityLinked
+    (link : Section4SupportingAffidavitSubmissionIdentityLink) : Prop :=
+  Section4CaptureSubmissionBoundaryCompliant link.captureSubmission ∧
+    (link.captureSubmission.applicationRoute = .ordinaryUnder4b1 →
+      List.Perm
+        (link.captureSubmission.capture.supportingAffidavits.map
+          (fun item => item.documentIdentity))
+        link.submittedSupportingAffidavitIdentities)
+
+theorem section4_ordinary_route_submits_same_supporting_affidavits
+    (link : Section4SupportingAffidavitSubmissionIdentityLink)
+    (h : Section4SupportingAffidavitSubmissionIdentityLinked link)
+    (hOrdinary :
+      link.captureSubmission.applicationRoute = .ordinaryUnder4b1) :
+    List.Perm
+      (link.captureSubmission.capture.supportingAffidavits.map
+        (fun item => item.documentIdentity))
+      link.submittedSupportingAffidavitIdentities :=
+  h.2 hOrdinary
+
+theorem section4_ordinary_route_rejects_omitted_or_substituted_affidavit
+    (link : Section4SupportingAffidavitSubmissionIdentityLink)
+    (h : Section4SupportingAffidavitSubmissionIdentityLinked link)
+    (hOrdinary :
+      link.captureSubmission.applicationRoute = .ordinaryUnder4b1)
+    (hMismatch :
+      ¬ List.Perm
+        (link.captureSubmission.capture.supportingAffidavits.map
+          (fun item => item.documentIdentity))
+        link.submittedSupportingAffidavitIdentities) :
+    False :=
+  hMismatch (section4_ordinary_route_submits_same_supporting_affidavits
+    link h hOrdinary)
+
 end DomesticViolenceAct
