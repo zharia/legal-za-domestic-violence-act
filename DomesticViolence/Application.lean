@@ -324,16 +324,18 @@ theorem section4_ordinary_b1_route_requires_immediate_submission
     (hRoute : link.applicationRoute = .ordinaryUnder4b1) :
     link.immediateSubmission.applicationSubmittedToCourt ∧
       link.immediateSubmission.supportingAffidavitsSubmitted := by
-  cases hRoute
-  exact h.2.2.1 h.2.2.1
+  have hOrdinary := h
+  rw [hRoute] at hOrdinary
+  exact hOrdinary.2.2.2.1 hOrdinary.2.2.1
 
 theorem section4_urgent_b2_route_does_not_activate_b1_submission
     (link : Section4CaptureSubmissionBoundaryLink)
     (h : Section4CaptureSubmissionBoundaryCompliant link)
     (hRoute : link.applicationRoute = .urgentDirectUnder4b2) :
     ¬ link.immediateSubmission.ordinarySection4Lodgement := by
-  subst link.applicationRoute
-  exact h.2.2.2
+  have hUrgent := h
+  rw [hRoute] at hUrgent
+  exact hUrgent.2.2
 
 /-- Section 4A(1): the complainant and respondent must share a joint
 residence, and the application must fall within one of the three statutory
