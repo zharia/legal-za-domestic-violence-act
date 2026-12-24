@@ -19232,4 +19232,198 @@ example : ¬ Regulation17FilingJoinCompliant regulation17WrongDirectionIdentity 
     Regulation17FilingIdentityLinked, regulation17WrongDirectionIdentity,
     regulation17ValidExtensionJoin, regulation17ValidProviderApplication]
 
+
+/-! ## Regulations 18–19 court-identified clerk service and provider evidence -/
+
+def regulation18ValidAdditionalEvidence : Regulation18AdditionalEvidence :=
+  { requestCorrespondsSubstantiallyWithForm20 := True
+    requestServedOnProviderByHandOrElectronically := True
+    requestAndReturnCapturedOnICMSAndRepository := True
+    providerAffidavitCorrespondsSubstantiallyWithForm21 := True
+    providerAffidavitSubmittedToClerkByHandOrElectronically := True
+    clerkCapturesAdditionalEvidenceOnICMS := True
+    clerkSubmitsAdditionalEvidenceToCourt := True }
+
+def regulation18To32ValidInPersonJoin : Regulation18To32ServiceJoin :=
+  { additionalEvidence := regulation18ValidAdditionalEvidence
+    serviceMode := .inPerson
+    providerAffidavitChannel := .electronically
+    authority := regulation15ClerkHandAuthority
+    serviceReturn := regulation11To32ValidInPersonJoin.serviceReturn
+    electronicProof := regulation11To32ValidInPersonJoin.electronicProof
+    nonServiceAndAlternative := regulation11To32ValidInPersonJoin.nonServiceAndAlternative
+    amendedDocument := regulation11To32ValidInPersonJoin.amendedDocument
+    identityLink := {
+      serviceEventIdentity := 780
+      requestServiceEventIdentity := 780
+      serviceReturnEventIdentity := 780
+      electronicProofServiceEventIdentity := none
+      courtIdentifiedClerkIdentity := 77
+      serviceActorIdentity := 77
+      caseReferenceInRequest := "DVA-2026-018"
+      caseReferenceInReturn := "DVA-2026-018"
+      caseReferenceInICMSRepositoryCapture := "DVA-2026-018"
+      caseReferenceInProviderAffidavit := "DVA-2026-018"
+      caseReferenceInAffidavitCapture := "DVA-2026-018"
+      caseReferenceInCourtSubmission := "DVA-2026-018"
+      requestIdentity := 2001
+      requestIdentityInReturn := 2001
+      requestIdentityInCapture := 2001
+      providerIdentityInRequest := 501
+      intendedProviderIdentityInReturn := 501
+      providerIdentityInAffidavit := 501
+      actualPersonServedIdentity := 501
+      providerAffidavitIdentity := 2101
+      providerAffidavitIdentityInCapture := 2101
+      providerAffidavitIdentityInCourtSubmission := 2101
+    } }
+
+example : Regulation18To32ServiceJoinCompliant regulation18To32ValidInPersonJoin := by
+  simp [Regulation18To32ServiceJoinCompliant, Regulation18Compliant,
+    Regulation18To32IdentityLinked, regulation18To32ValidInPersonJoin,
+    regulation18ValidAdditionalEvidence, regulation15ClerkHandAuthority,
+    Regulation32Compliant, Regulation32AuthorityCompliant,
+    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
+    IsRegulation32HandServiceActor, regulation11To32ValidInPersonJoin]
+
+def regulation18To32ValidElectronicJoin : Regulation18To32ServiceJoin :=
+  { regulation18To32ValidInPersonJoin with
+      serviceMode := .electronic
+      providerAffidavitChannel := .byHand
+      authority := {
+        regulation11To32ValidElectronicJoin.authority with
+        actor := .clerkOfCourt
+        specialHandServiceDocument := False
+        otherwiseSpecifiedByActOrRegulations := False
+        clerkServesByCertifiedCopyOrElectronicService := True
+        partyRequiringServiceBearsServiceCosts := True
+      }
+      serviceReturn := regulation11To32ValidElectronicJoin.serviceReturn
+      electronicProof := regulation11To32ValidElectronicJoin.electronicProof
+      identityLink := {
+        regulation18To32ValidInPersonJoin.identityLink with
+        serviceEventIdentity := 781
+        requestServiceEventIdentity := 781
+        serviceReturnEventIdentity := 781
+        electronicProofServiceEventIdentity := some 781
+      } }
+
+example : Regulation18To32ServiceJoinCompliant regulation18To32ValidElectronicJoin := by
+  simp [Regulation18To32ServiceJoinCompliant, Regulation18Compliant,
+    Regulation18To32IdentityLinked, regulation18To32ValidElectronicJoin,
+    regulation18To32ValidInPersonJoin, regulation18ValidAdditionalEvidence,
+    regulation15ClerkHandAuthority, Regulation32Compliant,
+    Regulation32AuthorityCompliant, Regulation32ReturnCompliant,
+    Regulation32ElectronicCompliant, Regulation32NonServiceCompliant,
+    Regulation32AmendedDocumentCompliant, IsRegulation32HandServiceActor,
+    regulation11To32ValidElectronicJoin, regulation11To32ValidInPersonJoin]
+
+def regulation18WrongCourtIdentifiedClerk : Regulation18To32ServiceJoin :=
+  { regulation18To32ValidInPersonJoin with
+      identityLink := {
+        regulation18To32ValidInPersonJoin.identityLink with
+        serviceActorIdentity := 999
+      } }
+
+example : ¬ Regulation18To32ServiceJoinCompliant
+    regulation18WrongCourtIdentifiedClerk := by
+  simp [Regulation18To32ServiceJoinCompliant, Regulation18Compliant,
+    Regulation18To32IdentityLinked, regulation18WrongCourtIdentifiedClerk,
+    regulation18To32ValidInPersonJoin, regulation18ValidAdditionalEvidence,
+    regulation15ClerkHandAuthority, Regulation32Compliant,
+    Regulation32AuthorityCompliant, Regulation32ReturnCompliant,
+    Regulation32ElectronicCompliant, Regulation32NonServiceCompliant,
+    Regulation32AmendedDocumentCompliant, IsRegulation32HandServiceActor,
+    regulation11To32ValidInPersonJoin]
+
+def regulation19ValidProviderOutcome : Regulation19ProviderOutcome :=
+  { outcomeCorrespondsSubstantiallyWithForm22 := True
+    outcomeServedOnProviderByHandOrElectronically := True
+    outcomeAndReturnCapturedOnICMSAndRepository := True }
+
+def regulation19To32ValidInPersonJoin : Regulation19To32ServiceJoin :=
+  { outcome := regulation19ValidProviderOutcome
+    serviceMode := .inPerson
+    authority := regulation15ClerkHandAuthority
+    serviceReturn := regulation11To32ValidInPersonJoin.serviceReturn
+    electronicProof := regulation11To32ValidInPersonJoin.electronicProof
+    nonServiceAndAlternative := regulation11To32ValidInPersonJoin.nonServiceAndAlternative
+    amendedDocument := regulation11To32ValidInPersonJoin.amendedDocument
+    identityLink := {
+      serviceEventIdentity := 790
+      outcomeServiceEventIdentity := 790
+      serviceReturnEventIdentity := 790
+      electronicProofServiceEventIdentity := none
+      courtIdentifiedClerkIdentity := 78
+      serviceActorIdentity := 78
+      caseReferenceInOutcome := "DVA-2026-019"
+      caseReferenceInReturn := "DVA-2026-019"
+      caseReferenceInCapture := "DVA-2026-019"
+      outcomeIdentity := 2201
+      outcomeIdentityInReturn := 2201
+      outcomeIdentityInCapture := 2201
+      providerIdentityInOutcome := 501
+      intendedProviderIdentityInReturn := 501
+      actualPersonServedIdentity := 501
+    } }
+
+example : Regulation19To32ServiceJoinCompliant regulation19To32ValidInPersonJoin := by
+  simp [Regulation19To32ServiceJoinCompliant, Regulation19Compliant,
+    Regulation19To32IdentityLinked, regulation19To32ValidInPersonJoin,
+    regulation19ValidProviderOutcome, regulation15ClerkHandAuthority,
+    Regulation32Compliant, Regulation32AuthorityCompliant,
+    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
+    IsRegulation32HandServiceActor, regulation11To32ValidInPersonJoin]
+
+def regulation19To32ValidElectronicJoin : Regulation19To32ServiceJoin :=
+  { regulation19To32ValidInPersonJoin with
+      serviceMode := .electronic
+      authority := {
+        regulation11To32ValidElectronicJoin.authority with
+        actor := .clerkOfCourt
+        specialHandServiceDocument := False
+        otherwiseSpecifiedByActOrRegulations := False
+        clerkServesByCertifiedCopyOrElectronicService := True
+        partyRequiringServiceBearsServiceCosts := True
+      }
+      serviceReturn := regulation11To32ValidElectronicJoin.serviceReturn
+      electronicProof := regulation11To32ValidElectronicJoin.electronicProof
+      identityLink := {
+        regulation19To32ValidInPersonJoin.identityLink with
+        serviceEventIdentity := 791
+        outcomeServiceEventIdentity := 791
+        serviceReturnEventIdentity := 791
+        electronicProofServiceEventIdentity := some 791
+      } }
+
+example : Regulation19To32ServiceJoinCompliant regulation19To32ValidElectronicJoin := by
+  simp [Regulation19To32ServiceJoinCompliant, Regulation19Compliant,
+    Regulation19To32IdentityLinked, regulation19To32ValidElectronicJoin,
+    regulation19To32ValidInPersonJoin, regulation19ValidProviderOutcome,
+    regulation15ClerkHandAuthority, Regulation32Compliant,
+    Regulation32AuthorityCompliant, Regulation32ReturnCompliant,
+    Regulation32ElectronicCompliant, Regulation32NonServiceCompliant,
+    Regulation32AmendedDocumentCompliant, IsRegulation32HandServiceActor,
+    regulation11To32ValidElectronicJoin, regulation11To32ValidInPersonJoin]
+
+def regulation19WrongProviderRecipient : Regulation19To32ServiceJoin :=
+  { regulation19To32ValidInPersonJoin with
+      identityLink := {
+        regulation19To32ValidInPersonJoin.identityLink with
+        intendedProviderIdentityInReturn := 999
+      } }
+
+example : ¬ Regulation19To32ServiceJoinCompliant
+    regulation19WrongProviderRecipient := by
+  simp [Regulation19To32ServiceJoinCompliant, Regulation19Compliant,
+    Regulation19To32IdentityLinked, regulation19WrongProviderRecipient,
+    regulation19To32ValidInPersonJoin, regulation19ValidProviderOutcome,
+    regulation15ClerkHandAuthority, Regulation32Compliant,
+    Regulation32AuthorityCompliant, Regulation32ReturnCompliant,
+    Regulation32ElectronicCompliant, Regulation32NonServiceCompliant,
+    Regulation32AmendedDocumentCompliant, IsRegulation32HandServiceActor,
+    regulation11To32ValidInPersonJoin]
+
 end DomesticViolenceAct

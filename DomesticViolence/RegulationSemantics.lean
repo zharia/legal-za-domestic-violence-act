@@ -2199,6 +2199,162 @@ def Regulation15TariffOrderTo32ServiceJoinCompliant
   Regulation15TariffOrderTo32IdentityLinked j
 
 
+/-- Regulation 18: the court-identified clerk serves the Form 20 request
+on the ECSP; the provider's Form 21 affidavit then returns to the clerk. -/
+structure Regulation18To32IdentityLink where
+  serviceEventIdentity : Nat
+  requestServiceEventIdentity : Nat
+  serviceReturnEventIdentity : Nat
+  electronicProofServiceEventIdentity : Option Nat
+  courtIdentifiedClerkIdentity : Nat
+  serviceActorIdentity : Nat
+  caseReferenceInRequest : String
+  caseReferenceInReturn : String
+  caseReferenceInICMSRepositoryCapture : String
+  caseReferenceInProviderAffidavit : String
+  caseReferenceInAffidavitCapture : String
+  caseReferenceInCourtSubmission : String
+  requestIdentity : Nat
+  requestIdentityInReturn : Nat
+  requestIdentityInCapture : Nat
+  providerIdentityInRequest : Nat
+  intendedProviderIdentityInReturn : Nat
+  providerIdentityInAffidavit : Nat
+  actualPersonServedIdentity : Nat
+  providerAffidavitIdentity : Nat
+  providerAffidavitIdentityInCapture : Nat
+  providerAffidavitIdentityInCourtSubmission : Nat
+
+structure Regulation18To32ServiceJoin where
+  additionalEvidence : Regulation18AdditionalEvidence
+  serviceMode : RegulationServiceMode
+  providerAffidavitChannel : RegulationECSPSubmissionChannel
+  authority : Regulation32ServiceAuthority
+  serviceReturn : Regulation32ServiceReturn
+  electronicProof : Regulation32ElectronicProof
+  nonServiceAndAlternative : Regulation32NonServiceAndAlternative
+  amendedDocument : Regulation32AmendedDocument
+  identityLink : Regulation18To32IdentityLink
+
+def Regulation18To32IdentityLinked (j : Regulation18To32ServiceJoin) : Prop :=
+  let l := j.identityLink
+  l.courtIdentifiedClerkIdentity = l.serviceActorIdentity ∧
+  l.caseReferenceInRequest = l.caseReferenceInReturn ∧
+  l.caseReferenceInRequest = l.caseReferenceInICMSRepositoryCapture ∧
+  l.caseReferenceInRequest = l.caseReferenceInProviderAffidavit ∧
+  l.caseReferenceInRequest = l.caseReferenceInAffidavitCapture ∧
+  l.caseReferenceInRequest = l.caseReferenceInCourtSubmission ∧
+  l.requestIdentity = l.requestIdentityInReturn ∧
+  l.requestIdentity = l.requestIdentityInCapture ∧
+  l.providerIdentityInRequest = l.intendedProviderIdentityInReturn ∧
+  l.providerIdentityInRequest = l.providerIdentityInAffidavit ∧
+  (j.serviceReturn.personServedWasNotIntendedRecipient →
+    l.actualPersonServedIdentity ≠ l.providerIdentityInRequest) ∧
+  (¬ j.serviceReturn.personServedWasNotIntendedRecipient →
+    l.actualPersonServedIdentity = l.providerIdentityInRequest) ∧
+  (j.serviceMode = .electronic →
+    ¬ j.serviceReturn.personServedWasNotIntendedRecipient) ∧
+  l.requestServiceEventIdentity = l.serviceEventIdentity ∧
+  l.serviceReturnEventIdentity = l.serviceEventIdentity ∧
+  l.providerAffidavitIdentity = l.providerAffidavitIdentityInCapture ∧
+  l.providerAffidavitIdentity = l.providerAffidavitIdentityInCourtSubmission ∧
+  ((j.electronicProof.electronicTransmissionUsed ∨
+    j.electronicProof.electronicFilingUsed) →
+      l.electronicProofServiceEventIdentity = some l.serviceEventIdentity) ∧
+  (¬ (j.electronicProof.electronicTransmissionUsed ∨
+      j.electronicProof.electronicFilingUsed) →
+        l.electronicProofServiceEventIdentity = none)
+
+def Regulation18To32ServiceJoinCompliant
+    (j : Regulation18To32ServiceJoin) : Prop :=
+  Regulation18Compliant j.additionalEvidence ∧
+  Regulation32Compliant j.authority j.serviceReturn j.electronicProof
+    j.nonServiceAndAlternative j.amendedDocument ∧
+  j.authority.actor = .clerkOfCourt ∧
+  j.authority.serviceMode = j.serviceMode ∧
+  j.serviceReturn.serviceOccurred ∧
+  ¬ j.serviceReturn.nonServiceOccurred ∧
+  (j.serviceMode = .inPerson →
+    (j.authority.certifiedCopyHandedToPersonServed ∧
+     j.serviceReturn.serviceWasByHand ∧
+     ¬ j.electronicProof.documentServedElectronically)) ∧
+  (j.serviceMode = .electronic →
+    (¬ j.serviceReturn.serviceWasByHand ∧
+     j.electronicProof.electronicTransmissionUsed ∧
+     j.electronicProof.documentServedElectronically)) ∧
+  Regulation18To32IdentityLinked j
+
+/-- Regulation 19: the court-identified clerk serves Form 22 on the ECSP;
+the form and return are captured on ICMS and in the repository. -/
+structure Regulation19To32IdentityLink where
+  serviceEventIdentity : Nat
+  outcomeServiceEventIdentity : Nat
+  serviceReturnEventIdentity : Nat
+  electronicProofServiceEventIdentity : Option Nat
+  courtIdentifiedClerkIdentity : Nat
+  serviceActorIdentity : Nat
+  caseReferenceInOutcome : String
+  caseReferenceInReturn : String
+  caseReferenceInCapture : String
+  outcomeIdentity : Nat
+  outcomeIdentityInReturn : Nat
+  outcomeIdentityInCapture : Nat
+  providerIdentityInOutcome : Nat
+  intendedProviderIdentityInReturn : Nat
+  actualPersonServedIdentity : Nat
+
+structure Regulation19To32ServiceJoin where
+  outcome : Regulation19ProviderOutcome
+  serviceMode : RegulationServiceMode
+  authority : Regulation32ServiceAuthority
+  serviceReturn : Regulation32ServiceReturn
+  electronicProof : Regulation32ElectronicProof
+  nonServiceAndAlternative : Regulation32NonServiceAndAlternative
+  amendedDocument : Regulation32AmendedDocument
+  identityLink : Regulation19To32IdentityLink
+
+def Regulation19To32IdentityLinked (j : Regulation19To32ServiceJoin) : Prop :=
+  let l := j.identityLink
+  l.courtIdentifiedClerkIdentity = l.serviceActorIdentity ∧
+  l.caseReferenceInOutcome = l.caseReferenceInReturn ∧
+  l.caseReferenceInOutcome = l.caseReferenceInCapture ∧
+  l.outcomeIdentity = l.outcomeIdentityInReturn ∧
+  l.outcomeIdentity = l.outcomeIdentityInCapture ∧
+  l.providerIdentityInOutcome = l.intendedProviderIdentityInReturn ∧
+  (j.serviceReturn.personServedWasNotIntendedRecipient →
+    l.actualPersonServedIdentity ≠ l.providerIdentityInOutcome) ∧
+  (¬ j.serviceReturn.personServedWasNotIntendedRecipient →
+    l.actualPersonServedIdentity = l.providerIdentityInOutcome) ∧
+  (j.serviceMode = .electronic →
+    ¬ j.serviceReturn.personServedWasNotIntendedRecipient) ∧
+  l.outcomeServiceEventIdentity = l.serviceEventIdentity ∧
+  l.serviceReturnEventIdentity = l.serviceEventIdentity ∧
+  ((j.electronicProof.electronicTransmissionUsed ∨
+    j.electronicProof.electronicFilingUsed) →
+      l.electronicProofServiceEventIdentity = some l.serviceEventIdentity) ∧
+  (¬ (j.electronicProof.electronicTransmissionUsed ∨
+      j.electronicProof.electronicFilingUsed) →
+        l.electronicProofServiceEventIdentity = none)
+
+def Regulation19To32ServiceJoinCompliant
+    (j : Regulation19To32ServiceJoin) : Prop :=
+  Regulation19Compliant j.outcome ∧
+  Regulation32Compliant j.authority j.serviceReturn j.electronicProof
+    j.nonServiceAndAlternative j.amendedDocument ∧
+  j.authority.actor = .clerkOfCourt ∧
+  j.authority.serviceMode = j.serviceMode ∧
+  j.serviceReturn.serviceOccurred ∧
+  ¬ j.serviceReturn.nonServiceOccurred ∧
+  (j.serviceMode = .inPerson →
+    (j.authority.certifiedCopyHandedToPersonServed ∧
+     j.serviceReturn.serviceWasByHand ∧
+     ¬ j.electronicProof.documentServedElectronically)) ∧
+  (j.serviceMode = .electronic →
+    (¬ j.serviceReturn.serviceWasByHand ∧
+     j.electronicProof.electronicTransmissionUsed ∧
+     j.electronicProof.documentServedElectronically)) ∧
+  Regulation19To32IdentityLinked j
+
 theorem regulation32_return_deadline_is_24_hours
     (r : Regulation32ServiceReturn)
     (h : Regulation32ReturnCompliant r)
