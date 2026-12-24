@@ -9774,6 +9774,76 @@ example :
       mechanisms := [] } := by
   simp [ControllingBehaviourQualifies]
 
+
+/-- The section 4 allegation link preserves the complainant definition's
+child-in-care extension: the applicant may be the child while the alleged
+domestic violence remains directed at the principal complainant. -/
+example :
+    Section4ComplainantAllegationLinkedCompliant {
+      complainantLink := {
+        application := {
+          applicantIsComplainant := True
+          exParte := True
+          prescribedForm := True
+          prescribedManner := True
+          courtHasJurisdiction := True }
+        applicantIdentity := 3
+        complainantAssessment := {
+          person := 3
+          personAgeInYears := 17
+          principalComplainant := 1
+          principalRelationship := {
+            complainant := 1
+            respondent := 2
+            basis := .marriage }
+          principalSubjectedOrAllegedlySubjected := True
+          personIsChildInCareOfPrincipal := True }
+        principalRelationshipEvidence := s4MarriageRelationshipLink }
+      allegation := {
+        relationship := {
+          complainant := 1
+          respondent := 2
+          basis := .marriage }
+        allegedAct := {
+          incident := 9
+          actor := 2
+          target := 1
+          form := .controllingBehaviour
+          harmBasis := .actualHarm } }
+      allegationSupportsPrincipalComplainantStatus := True } := by
+  simp [Section4ComplainantAllegationLinkedCompliant,
+    Section4ComplainantDefinitionLinkedCompliant, Section4ApplicationPermitted,
+    ComplainantDefinitionAssessment.Qualifies, IsChild,
+    DomesticRelationshipResidenceDefinitionLinked, DomesticRelationshipEstablished,
+    RelationshipBasis.toStatutoryRoute, Section4AllegedActAttributedToRespondent,
+    violenceForms, s4MarriageRelationshipLink]
+
+/-- The typed s 5 domestic-violence evidence link does not itself satisfy
+the separate complainant-harm or immediate-necessity limbs. -/
+example :
+    Section5InterimDomesticViolenceEvidenceLinkedCompliant {
+      threshold := {
+        primaFacieEvidenceRespondentCommittedOrIsCommittingDomesticViolence := True
+        complainantSuffersOrMaySufferHarmAsResult := False
+        orderImmediatelyNecessaryToProtectAgainstHarm := False }
+      classification := {
+        incident := 9
+        actor := 2
+        target := 1
+        form := .controllingBehaviour
+        harmBasis := .actualHarm }
+      formEvidence := .controllingBehaviour {
+        makesComplainantDependentOnRespondent := True
+        makesComplainantSubservientToRespondent := False
+        mechanisms := [] }
+      complainantIdentity := 1
+      respondentIdentity := 2
+      primaFacieEvidenceOfConstituentForm := True
+      primaFacieEvidenceOfUmbrellaHarmCondition := True } := by
+  simp [Section5InterimDomesticViolenceEvidenceLinkedCompliant,
+    Section5InterimActAttributedToRespondent,
+    DomesticViolenceFormEvidence.form]
+
 end DomesticViolenceAct
 
 
