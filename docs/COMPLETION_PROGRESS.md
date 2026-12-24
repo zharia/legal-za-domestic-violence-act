@@ -5570,3 +5570,21 @@ A1 remains the earliest incomplete gate because B1 nested source-unit reconcilia
 **Residual boundary:** B2 AR-068 remains partial; A1 global source-currency/discrepancy work and independent South African legal review remain open. No Lean CI was run because no Lean code changed.
 
 **Next source task:** reconcile the next unvalidated B1 source-unit hierarchy against its existing exact collation and version record, beginning with s 13. Do not begin s 13 Lean changes as part of this source-only tranche.
+
+
+## 24 December 2026 — A1/B1 section 13 source-unit hierarchy reconciliation
+
+**Scope:** A1 source authority / B1 nested source-unit hierarchy; DVA s 13; original Act 116/1998, GG 19537, printed p. 18; Act 14/2021 s 19, GG 45824, printed p. 54; Proclamation R.117/2023.
+
+**Work completed:**
+- Reconciled the whole-subsection replacement boundary: Act 14/2021 s 19 substitutes s 13(1) only; s 13(2) is retained.
+- Validated the parent/child hierarchy for ordinary immediate service under s 13(1)(a), shared-residence personal service under (b)(i)–(ii), and the conditional court-authorised alternative under (c).
+- Preserved the difference between the deleted general “or as the court may direct” service alternative and the retained, conditional paragraph (c) power.
+- Classified s 13(2) separately as a mandatory duty on the regulations to provide State financial assistance for service fees for complainants and respondents without means, not as an individual payment order.
+- Recorded existing Lean declarations as candidate consumers only; no model or proof was changed.
+
+**Source record:** `source/b1-primary-source-reconciliation-section-13-2026-12-24.md`. The B1 locator ledger, A1 current-component crosswalk, candidate-ID join, A1 master ledger and controlling checklist now point to this reconciliation.
+
+**Residual boundary:** B2 AR-069–070 remain partial; A1 global source-currency/discrepancy work and independent South African legal review remain open. No Lean CI was run because no Lean code changed.
+
+**Next source task:** reconcile the next unvalidated B1 source-unit hierarchy against its existing exact collation and version record, beginning with s 14. Do not begin s 14 Lean changes as part of this source-only tranche.
