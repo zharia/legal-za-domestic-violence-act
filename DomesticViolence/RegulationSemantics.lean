@@ -344,7 +344,7 @@ theorem regulation7_form6a_flow_rejects_nonempty_respondent_bundle
   intro h
   have hFlow := h.2 hCurrent
   have hEmpty := compliant_respondent_bundle_contains_no_form6a_fields
-    flow.respondentServiceBundle hFlow.2.2.2.2.2 hFlow.2.2.2
+    flow.respondentServiceBundle hFlow.2.2.2.2.2 hFlow.2.2.2.1
   exact hField hEmpty
 
 /-- Regulation 8 adds an auditable information/confirmation workflow for
