@@ -15,8 +15,8 @@ Rows in the original extraction began as **Unassessed**. Bounded primary-source 
 
 - Whole-provision heading rows: 35.
 - Parenthesised locator candidates in the first extraction: 589.
-- Additional manually identified unnumbered operative source units: 8 (s 11(1)(a) exclusion proviso; s 12(1) jurisdictional conclusion; s 14 representation entitlement; s 16 appeal/review incorporation sentence; s 17(1) offence/penalty consequence connector; s 17(3) actor-specific penalty connector; s 18(1) scope condition; s 18(1) authorisation exception).
-- Total current ledger rows: 632 (the original 624-row extraction plus eight unnumbered units).
+- Additional manually identified unnumbered source units: 18 (eight prior operative units; the current s 20 operative sentence; four Schedule parent enactment groups; and five Schedule amendment units).
+- Total current ledger rows: 642 (the original 624-row extraction plus eighteen manually registered source units).
 
 | Act component | Rows (component heading + labelled and manually added unnumbered units) |
 |---|---:|
@@ -51,10 +51,10 @@ Rows in the original extraction began as **Unassessed**. Bounded primary-source 
 | 18B. Directives by Departments of Health, Social Development, Basic Education, Higher | 15 |
 | 19. Regulations | 13 |
 | 19A. Period within which directives and regulations must be submitted to Parliament | 9 |
-| 20. Amendment of laws | 1 |
+| 20. Amendment of laws | 2 |
 | 21. Repeal of laws and savings | 3 |
 | 22. Short title and commencement | 1 |
-| Schedule | 5 |
+| Schedule | 14 |
 
 ## Ledger
 
@@ -682,16 +682,26 @@ Rows in the original extraction began as **Unassessed**. Bounded primary-source 
 | `DVA:19a-period-within-which-directives-and-regulations-must-be-submitted-to-parliament:L2115:(a)` | (a) | 2115 | The Minister must, in terms of section 19(2) submit regulations that are necessary or  | **Validated: scope-conditioned 12-month regulation submission** | `Section19ARegulationScopeFacts; Section19ARegulationDutySatisfied` | Minister submits qualifying regulations within 12 months from assent on 25 Jan 2022. |
 | `DVA:19a-period-within-which-directives-and-regulations-must-be-submitted-to-parliament:L2120:(b)` | (b) | 2120 | The Minister must, in the event of a failure to submit the regulations referred to in  | **Validated: conditional regulation failure/reasons reporting** | `Section19ARegulationScopeFacts; Section19ARegulationReportingDefinitionLink` | Missed qualifying submission triggers Ministerial failure/reasons report and later Parliament-determined intervals. |
 | `DVA:19a-period-within-which-directives-and-regulations-must-be-submitted-to-parliament:L2126:(c)` | (c) | 2126 | The failure to submit the regulations referred to in paragraph (a) to Parliament within 12  | **Validated: late-regulation validity saving** | `Section19ARegulationScopeFacts` | Late submission does not affect validity where regulations are later submitted and thereafter made. |
-| `DVA:20-amendment-of-laws:whole` | whole provision | 2132 | ## 20. Amendment of laws | **Unassessed** | — | — |
+| `DVA:20-amendment-of-laws:whole` | whole provision | 2132 | ## 20. Amendment of laws | **Validated: substituted component heading only** | `—` | Current s 20 heading; Act 14/2021 s 27 substituted the whole section. |
 | `DVA:21-repeal-of-laws-and-savings:whole` | whole provision | 2138 | ## 21. Repeal of laws and savings | **Unassessed** | — | — |
 | `DVA:21-repeal-of-laws-and-savings:L2140:(1)` | (1) | 2140 | Sections 1, 2, 3, 6 and 7 of the Prevention of Family Violence Act, 1993 (Act 133 of 1993), are  | **Unassessed** | — | — |
 | `DVA:21-repeal-of-laws-and-savings:L2143:(2)` | (2) | 2143 | Any application made, proceedings instituted or interdict granted in terms of the Act referred to  | **Unassessed** | — | — |
 | `DVA:22-short-title-and-commencement:whole` | whole provision | 2146 | ## 22. Short title and commencement | **Unassessed** | — | — |
-| `DVA:schedule:whole` | whole provision | 2151 | ## Schedule | **Unassessed** | — | — |
-| `DVA:schedule:L2182:(a)` | (a) | 2182 | by the substitution for subsection (2) of  | **Unassessed** | — | — |
-| `DVA:schedule:L2192:(b)` | (b) | 2192 | by the substitution in subsection (5) of  | **Unassessed** | — | — |
-| `DVA:schedule:L2203:(i)` | (i) | 2203 | to issue a protection order; or  | **Unassessed** | — | — |
-| `DVA:schedule:L2204:(ii)` | (ii) | 2204 | to impose any condition or make  | **Unassessed** | — | — |
+| `DVA:schedule:whole` | whole provision | 2151 | ## Schedule | **Validated: inserted Schedule heading** | `—` | Schedule inserted by Act 14/2021 s 27; heading identifies the enactments amended by current s 20. |
+| `DVA:s-20:operative-sentence:L2133` | unnumbered sentence | 2133 | The laws mentioned in the Schedule are amended to the extent indicated in the third column of the Schedule. | **Validated: operative Schedule-incorporation cross-reference** | `Schedule` (DVA Schedule interface) | Current s 20 is the operative connector to the five Schedule amendment units; original s 20 was a distinct CPA amendment and is superseded. |
+| `DVA:schedule:group:CPA:L2159` | Schedule row 1 | 2159 | Criminal Procedure Act 51 of 1977 | **Validated: parent enactment group** | `ScheduleCPASection40Facts; ScheduleCPASection40Ground` | Structural parent for the CPA s 40(1)(q) replacement; not an additional amendment beyond its child. |
+| `DVA:schedule:CPA:s40(1)(q):L2159` | amendment unit | 2159–2169 | Substitutes CPA s 40(1)(q) | **Validated: external statutory arrest-ground substitution** | `ScheduleCPASection40Facts; ScheduleCPASection40Ground` | Replaces the paragraph with the DVA reasonable-suspicion ground where the conduct constitutes an offence in terms of any law; deletes the former violence-element limitation. |
+| `DVA:schedule:group:FCA:L2170` | Schedule row 2 | 2170 | Firearms Control Act 60 of 2000 | **Validated: parent enactment group** | `ScheduleFirearmsOffenceBasis; ScheduleFirearmsUnfitnessEnquiryFacts; ScheduleFirearmsUnfitnessEnquiryGround` | Structural parent for FCA Schedule 2 Item 7(e); not an additional amendment beyond its child. |
+| `DVA:schedule:FCA:Sch2:item7(e):L2170` | amendment unit | 2170–2178 | Substitutes FCA Schedule 2 Item 7(e) | **Validated: external statutory offence-category substitution** | `ScheduleFirearmsOffenceBasis; ScheduleFirearmsUnfitnessEnquiryFacts; ScheduleFirearmsUnfitnessEnquiryGround` | Replaces the former narrow DVA s 18(1)(a) reference with a reference to the DVA generally or the Protection from Harassment Act. |
+| `DVA:schedule:group:PHA:L2179` | Schedule row 3 | 2179 | Protection from Harassment Act 17 of 2011 | **Validated: parent enactment group** | `ScheduleProtectionFromHarassmentSection1Facts; ScheduleProtectionFromHarassmentSection10Facts` | Structural parent for two sibling PHA amendment operations. |
+| `DVA:schedule:PHA:s1(2):L2179` | amendment unit | 2179–2189 | Substitutes PHA s 1(2) | **Validated: alternative-remedy / non-exclusion substitution** | `ScheduleProtectionFromHarassmentSection1Facts` | Removes bracketed “[or stalking]” from the DVA relief cross-reference; does not remove stalking from the DVA harassment definition. |
+| `DVA:schedule:PHA:s10(5)(a):L2191` | amendment unit | 2191–2208 | Substitutes PHA s 10(5)(a) | **Validated: conditional non-refusal safeguard substitution** | `ScheduleProtectionFromHarassmentSection10Facts` | Subject to the proviso concerning an existing or pending DVA protection order against harassment, preserves two protected outcomes represented by nested (i) and (ii). |
+| `DVA:schedule:group:SCA:L2209` | Schedule row 4 | 2209 | Superior Courts Act 10 of 2013 | **Validated: parent enactment group** | `ScheduleSuperiorCourtsActSection47Facts; ScheduleSuperiorCourtsActSection47Compliant` | Structural parent for SCA s 47(1) substitution; not an additional amendment beyond its child. |
+| `DVA:schedule:SCA:s47(1):L2209` | amendment unit | 2209–2228 | Substitutes SCA s 47(1) | **Validated: procedural exception and consent safeguard substitution** | `ScheduleSuperiorCourtsActSection47Facts; ScheduleSuperiorCourtsActSection47Compliant` | Creates express DVA-application exception to general civil-process restriction against a judge while retaining specified consent requirement for civil subpoenas. |
+| `DVA:schedule:L2182:(a)` | (a) | 2182 | by the substitution for subsection (2) of  | **Validated: PHA s 1(2) amendment child** | `ScheduleProtectionFromHarassmentSection1Facts` | PHA row (a) substitutes s 1(2); maps to the separately identified PHA s 1(2) amendment unit. |
+| `DVA:schedule:L2192:(b)` | (b) | 2192 | by the substitution in subsection (5) of  | **Validated: PHA s 10(5)(a) amendment parent** | `ScheduleProtectionFromHarassmentSection10Facts` | PHA row (b) substitutes s 10(5)(a); its (i) and (ii) protected outcomes are nested below. |
+| `DVA:schedule:L2203:(i)` | (i) | 2203 | to issue a protection order; or  | **Validated: PHA non-refusal outcome (i)** | `ScheduleProtectionFromHarassmentSection10Facts` | Court may not refuse to issue a protection order merely because other legal remedies are available, subject to the proviso. |
+| `DVA:schedule:L2204:(ii)` | (ii) | 2204 | to impose any condition or make  | **Validated: PHA non-refusal outcome (ii)** | `ScheduleProtectionFromHarassmentSection10Facts` | Court may not refuse to impose a condition or make an order merely because other legal remedies are available, subject to the proviso. |
 
 ## Required next transformations
 
@@ -758,3 +768,7 @@ The B1 source-unit hierarchy is reconciled against Act 1 of 2011 Schedule 1 item
 ## Bounded primary-authority validation — section 18A (24 December 2026)
 
 Section 18A is a new provision inserted by Act 14/2021 s 24, GG 45824, printed folio 58, and commenced 14 April 2023 under Proclamation R.117/2023. Its four labelled subsections are reconciled as sibling duties/powers: Director-General issuance and Gazette publication, Ministerial prior Parliamentary submission, disciplinary-content requirement, and like-manner amendment/withdrawal. Section 19A's separate 28 January 2022 commencement and 12-month deadline are not imported into s 18A. Source note: b1-primary-source-reconciliation-section-18a-2026-12-24.md. Existing Lean declarations are candidate consumers, not B2 closure.
+
+## Bounded primary-authority validation — section 20 and Schedule (24 December 2026)
+
+The current s 20 operative sentence is now a separate B1 source unit; it is the Schedule-incorporation connector and must not be confused with original DVA s 20's direct amendment to CPA s 40(1). The Schedule's four parent enactment groups and five operative amendment units are registered separately. The five operations are CPA s 40(1)(q), FCA Schedule 2 Item 7(e), PHA s 1(2), PHA s 10(5)(a), and SCA s 47(1). The two nested PHA outcomes (i) and (ii) remain child outcomes beneath the PHA s 10(5)(a) replacement. The Schedule's CPA target is paragraph (q); existing page-image evidence at printed folio 66 confirms the target and resolves the OCR “(g)” variation. Source note: `b1-primary-source-reconciliation-section-20-and-schedule-2026-12-24.md`. The four external Acts' complete current texts and histories are outside this bounded DVA source disposition.
