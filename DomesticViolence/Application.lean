@@ -71,7 +71,7 @@ theorem section4_application_applicant_meets_complainant_definition
       link.principalRelationshipEvidence.evidence.route =
         link.complainantAssessment.principalRelationship.basis.toStatutoryRoute ∧
       DomesticRelationshipResidenceDefinitionLinked
-        link.principalRelationshipEvidence := h.2.2
+        link.principalRelationshipEvidence := h.2
 
 /-- Section 4(1)(a) and (b)(i): the court receiving the application
 must be the section 1 defined class of magistrates' court for a district.
