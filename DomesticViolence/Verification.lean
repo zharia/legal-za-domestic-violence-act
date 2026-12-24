@@ -14670,6 +14670,24 @@ example : HarassmentQualifies
     HarassmentCommunicationEvidenceLinked,
     HarassmentCommunicationEvidence.QualifiesFor, harassmentBaseFacts]
 
+/-- Leaving a non-electronic communication where it may be found is the
+separate paragraph (c) placement alternative. -/
+example : HarassmentQualifies
+    { harassmentBaseFacts with
+      mechanism := .repeatedDeliveryOrPlacement
+      communicationEvidence := some {
+        identity := 4412
+        content := .nonElectronic {
+          content := .photo
+          usedToImpartInformationOrIdeas := True
+          isElectronicCommunication := False }
+        event := .communicationLeftForDiscovery }
+      communicationEventIdentity := some 4412 } := by
+  simp [HarassmentQualifies, HarassmentQualifiesUnder,
+    HarassmentCommunicationEvidenceLinked,
+    HarassmentCommunicationEvidence.QualifiesFor, harassmentBaseFacts]
+
+
 
 /-- Leaving objects where the complainant may find them is a separate
 alternative and does not inherit a repetition requirement. -/
