@@ -10038,6 +10038,37 @@ example : Section5AdditionalEvidenceLifecycleCompliant
   simp [Section5AdditionalEvidenceLifecycleCompliant,
     Section5ConsiderationCompliant]
 
+/-- Section 6(2A)(b): the court may discharge after the complainant
+again fails to appear, but need not discharge the interim order. -/
+def section6InterimDischargeChoice : Section6InterimRouteNonAppearance :=
+  { returnDateUnderSection5_3 := True
+    respondentAppears := True
+    complainantAppears := False
+    interimOrderExtended := True
+    returnDateExtended := True
+    complainantNotified := True
+    respondentNotifiedWhereBothAbsent := False
+    complainantAbsentOnExtendedDate := True
+    interimOrderDischargedOnExtendedDate := True }
+
+example : Section6InterimDischargePermitted
+    section6InterimDischargeChoice := by
+  simp [Section6InterimDischargePermitted, section6InterimDischargeChoice]
+
+/-- Non-exercise of the discretionary discharge power remains compliant,
+even though the complainant is absent on the extended date. -/
+example : Section6InterimDischargePermitted
+    { section6InterimDischargeChoice with
+      interimOrderDischargedOnExtendedDate := False } := by
+  simp [Section6InterimDischargePermitted, section6InterimDischargeChoice]
+
+/-- The court cannot discharge under s 6(2A)(b) if the complainant is not
+absent on the extended date. -/
+example : ¬ Section6InterimDischargePermitted
+    { section6InterimDischargeChoice with
+      complainantAbsentOnExtendedDate := False } := by
+  simp [Section6InterimDischargePermitted, section6InterimDischargeChoice]
+
 def section6FurtherOralEvidenceLifecycle : Section6FurtherEvidenceLifecycleLink :=
   { courtDirectsFurtherEvidence := True
     furtherEvidenceAdduced := True
