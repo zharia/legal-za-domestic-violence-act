@@ -5802,3 +5802,21 @@ The exact-head run [51630188035](https://github.com/zharia/legal-za-domestic-vio
 
 **Repair commit:** `e592d7247911f1e94f001aadc70c8892d8e79afc`.  
 **Exact-head full CI:** [51641669559](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51641669559) passed for that code head. Whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory all passed. The s 5B court-definition increment is verified at the corrected code head; A5 remains partial overall.
+
+
+## 24 December 2026 — Section 1 “capture” definition B1 hierarchy
+
+**Scope:** Checklist A1/B1; DVA s 1(1) “capture”; Act 14/2021 s 2, GG 45824, printed p. 4; Proclamation R.117/2023.
+
+**Work completed:**
+- Reconciled the canonical parent/child hierarchy: s 1(1) contextual lead-in → “capture” definition parent → conjunctive (a) manner and (b) format children → shared repository/directive continuation.
+- Reused the existing exact-text collation and page-image coverage record; no fresh image inspection is claimed.
+- Mapped the earlier snapshot locator IDs to canonical current-source IDs without rewriting historical snapshot identifiers.
+- Added the missing definition-parent row to the B1 locator ledger, increasing it from 662 to **663 rows**. The section 1 row count is now 129.
+- Updated the nested-source register, A1 crosswalk, exact-text collation cross-link, traceability, checklist and unresolved register.
+
+**Source record:** `source/b1-primary-source-reconciliation-section-1-capture-2026-12-24.md`. No Lean code or tests changed; no CI was run for this source-only tranche.
+
+**Residual boundary:** U-082 records that `CaptureQualification`/`IsDvaCapture` is not yet connected to the operative capture duties in ss 4, 4A, 5 and 6, and same-document identity is not yet linked. U-010/A3 continues to hold the s 6A commencement question open. A1, B1, B2, A5 and independent legal review remain partial/open.
+
+**Next source task:** reconcile the next current s 1 definition, “care giver”, against its existing exact-text collation; classify the parent definition and legal-effect boundary without inventing internal children.
