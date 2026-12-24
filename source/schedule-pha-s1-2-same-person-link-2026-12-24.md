@@ -17,11 +17,12 @@ The amended PHA s 1(2) provides that the PHA does not prevent a person who may a
 
 ## Verification
 
-Exact-head full CI for the final code and regression head is pending. Do not mark this increment verified until the successful run matches the final code SHA.
+The initial model commit's CI failed because an older duplicate theorem declaration remained later in `Schedule.lean`; the duplicate was removed. The corrected final code head is `d37bf99c4039dd16233c339c1b8a297c71199bc6`. Exact-head full CI [run 51482184601](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51482184601) passed, including pinned Lean toolchain, proof-hole scan, full aggregate build and executable model inventory.
 
 - Model commit: `86bbf2b031d7a50e2ff161c65171c3acc6442e4d`.
 - Regression commit: `86907b69a31ebb04cde46b2dfba63d964cbf12b5`.
-- Exact-head CI: pending.
+- Duplicate theorem removal: `d37bf99c4039dd16233c339c1b8a297c71199bc6`.
+- Verified exact-head CI: [51482184601](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51482184601) — success.
 
 ## Remaining Schedule work
 
