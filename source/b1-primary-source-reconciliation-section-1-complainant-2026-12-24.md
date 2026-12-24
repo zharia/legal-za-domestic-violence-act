@@ -30,3 +30,10 @@ U-085 records this model boundary. If the relationship is an assumed prequalifie
 ## 4. Scope
 
 This note validates the complainant definition’s B1 parent and records the existing child-in-care semantics. It does not close U-085, the full 52-term A5 use audit, A1 source currency, A3 s 6A commencement evidence or independent South African legal review.
+
+
+## U-085 implementation — evidence-backed complainant relationship (24 December 2026)
+
+DomesticRelationshipResidenceDefinitionLink is now consumed by the section 4(1) complainant-definition link. RelationshipBasis.toStatutoryRoute maps each of the six core relationship labels one-to-one to the six statutory s 1(1)(a)–(f) evidence routes. The s 4 link requires the evidence's complainant and respondent identities to match the principal relationship, the route to match the selected basis, and DomesticRelationshipResidenceDefinitionLinked to hold. For route (f), that predicate requires the court's close-relationship assessment, shared/formerly-shared residence, a qualifying Residence, and a same-party ResidenceRelation tied to the same residence identity.
+
+The s 4 regression fixtures now supply an evidence-backed marriage relationship. Further regressions cover all six route mappings and reject the close-relationship route when either the court assessment or shared-residence condition is absent. The existing principal-applicant, child-in-care, age-18, applicant-identity and principal-subjection tests remain in place. The first integration CI exposed a theorem projection error and the next proof run exposed a regression-fixture notation issue; both were corrected. Exact-head full CI [51649921192](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51649921192) passed whitespace, proof-hole, Lake and full Lean build stages; executable inventory was still running at this documentation update. U-085 remains open until that inventory passes.
