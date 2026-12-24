@@ -898,3 +898,8 @@ The s 2A(2)(c) further-services record is now bound to the same report and funct
 
 
 **Exact-head CI checkpoint:** workflow [51677340679](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51677340679) for code head `eb637f98db3bf00e6b8baeefcf1f1f68947945d1` has passed whitespace validation, proof-hole scan, Lake workspace resolution and full Lean build. The executable model inventory is still running; the tranche is not yet accepted.
+
+
+## Section 1–2 reporting-definition linkage — 25 December 2026
+
+The section 2A and 2B reporting facts now carry incident and complainant identity keys and each route has a link to qualifying section 1 definition evidence. Both links require exact incident and target identity continuity. Regressions reject wrong incident, wrong complainant, and (for s 2A) a form that lacks the separate harm/reasonable-belief threshold. This formalises the relation between a report and its cited definition evidence; it does not establish that an allegation is true or that a court has made a finding. Code head `eca78df44f301f3a8576472fadd4e2729b358fa0`; exact-head CI has not yet been returned. The previous increment passed workflow 51677340679.
