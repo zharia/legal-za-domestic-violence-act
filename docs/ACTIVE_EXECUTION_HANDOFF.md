@@ -636,3 +636,8 @@ A further typed layer, Section9WeaponIdentityChain, now connects the weapon iden
 ### CI proof correction — section 9 regressions
 
 The prior use of classical decide was not sufficient because Lean could not reduce proposition-valued fields through Classical.choice. A subsequent broad simp list also referenced later regression declarations before they were in scope. The proofs are now localised: each example unfolds only its own scenario plus the relevant compliance predicates and constants. Code head 76965bcb3271251de4c16f8cc2152ef1470c10f6. Exact-head run [51622538370](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51622538370) has passed “Build formalisation”; “Execute model inventory” remains in progress. No complete CI success claim yet.
+
+
+### Latest section 9 CI correction
+
+The local simp proof for the wrong-owner regression now unfolds both the wrong-recipient record and its intermediate valid-owner record. Latest code head: 5eeb7e09bf4fb0f87362da65d3505ebe55ee89ec. Exact-head run [51622924166](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51622924166): formalisation build passed; model inventory remains in progress. Full CI acceptance is still open.
