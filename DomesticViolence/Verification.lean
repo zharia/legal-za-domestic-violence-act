@@ -23300,3 +23300,52 @@ example :
 
 
 end DomesticViolenceAct
+
+
+/-! The evidence link does not narrow the statutory attribution alternatives:
+each respondent-involvement and actor-conduct limb remains independently usable. -/
+
+example :
+    RespondentAttributed
+      { respondent := 2, actor := 3,
+        actorIsOrWasInDomesticRelationshipWithComplainant := False,
+        conspiredWithRespondent := True,
+        procuredByRespondent := False, usedByRespondent := False,
+        committedOrAllegedlyCommitted := True, aidedOrAllegedlyAided := False } := by
+  simp [RespondentAttributed]
+
+example :
+    RespondentAttributed
+      { respondent := 2, actor := 3,
+        actorIsOrWasInDomesticRelationshipWithComplainant := False,
+        conspiredWithRespondent := False,
+        procuredByRespondent := True, usedByRespondent := False,
+        committedOrAllegedlyCommitted := True, aidedOrAllegedlyAided := False } := by
+  simp [RespondentAttributed]
+
+example :
+    RespondentAttributed
+      { respondent := 2, actor := 3,
+        actorIsOrWasInDomesticRelationshipWithComplainant := False,
+        conspiredWithRespondent := False,
+        procuredByRespondent := False, usedByRespondent := True,
+        committedOrAllegedlyCommitted := True, aidedOrAllegedlyAided := False } := by
+  simp [RespondentAttributed]
+
+example :
+    RespondentAttributed
+      { respondent := 2, actor := 3,
+        actorIsOrWasInDomesticRelationshipWithComplainant := False,
+        conspiredWithRespondent := True,
+        procuredByRespondent := False, usedByRespondent := False,
+        committedOrAllegedlyCommitted := True, aidedOrAllegedlyAided := False } := by
+  simp [RespondentAttributed]
+
+example :
+    RespondentAttributed
+      { respondent := 2, actor := 3,
+        actorIsOrWasInDomesticRelationshipWithComplainant := False,
+        conspiredWithRespondent := True,
+        procuredByRespondent := False, usedByRespondent := False,
+        committedOrAllegedlyCommitted := False, aidedOrAllegedlyAided := True } := by
+  simp [RespondentAttributed]
