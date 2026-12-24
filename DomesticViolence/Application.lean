@@ -295,6 +295,7 @@ structure Section4CaptureSubmissionBoundaryLink where
   applicationRoute : Section4BApplicationRoute
   urgentDirectPermission : Option Section4UrgentDirectLodgement
   immediateSubmission : Section4ImmediateSubmissionFacts
+  submittedApplicationIdentity : DocumentId
 
 def Section4CaptureSubmissionBoundaryCompliant
     (link : Section4CaptureSubmissionBoundaryLink) : Prop :=
@@ -305,7 +306,7 @@ def Section4CaptureSubmissionBoundaryCompliant
            link.immediateSubmission.ordinarySection4Lodgement ∧
            Section4ImmediateSubmissionCompliant link.immediateSubmission ∧
            link.capture.application.documentIdentity =
-             link.capture.application.captureQualification.document
+             link.submittedApplicationIdentity
      | .urgentDirectUnder4b2 =>
          (∃ permission, link.urgentDirectPermission = some permission ∧
            permission.Permitted) ∧
@@ -324,7 +325,7 @@ theorem section4_ordinary_b1_route_requires_immediate_submission
     link.immediateSubmission.applicationSubmittedToCourt ∧
       link.immediateSubmission.supportingAffidavitsSubmitted := by
   subst link.applicationRoute
-  exact h.2.2.2.2.1 (by assumption)
+  exact h.2.2.1 h.2.2.1
 
 theorem section4_urgent_b2_route_does_not_activate_b1_submission
     (link : Section4CaptureSubmissionBoundaryLink)
