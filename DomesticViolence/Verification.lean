@@ -20153,8 +20153,8 @@ def regulation23ValidInterimOrder : Regulation23FinalProtectionOrder :=
     certifiedFinalOrderCopyServedOnComplainant := True
     originalWarrantServedOnComplainant := True }
 
-example : Regulation23Compliant regulation23ValidInterimOrder  := by
-  unfold Regulation23Compliant
+example : Regulation23Compliant regulation23ValidInterimOrder := by
+  unfold Regulation23Compliant regulation23ValidInterimOrder
   decide
 
 def regulation23ValidNoInterimOrder : Regulation23FinalProtectionOrder :=
@@ -20163,8 +20163,9 @@ def regulation23ValidNoInterimOrder : Regulation23FinalProtectionOrder :=
       finalOrderForm29CorrespondsSubstantially := False
       finalOrderForm30CorrespondsSubstantially := True }
 
-example : Regulation23Compliant regulation23ValidNoInterimOrder  := by
-  unfold Regulation23Compliant
+example : Regulation23Compliant regulation23ValidNoInterimOrder := by
+  unfold Regulation23Compliant regulation23ValidNoInterimOrder
+    regulation23ValidInterimOrder
   decide
 
 def regulation23ValidCriminalCourtOrder : Regulation23FinalProtectionOrder :=
@@ -20174,32 +20175,36 @@ def regulation23ValidCriminalCourtOrder : Regulation23FinalProtectionOrder :=
       finalOrderForm30CorrespondsSubstantially := True
       criminalCourtRecordSubmittedToProtectionOrderClerk := True }
 
-example : Regulation23Compliant regulation23ValidCriminalCourtOrder  := by
-  unfold Regulation23Compliant
+example : Regulation23Compliant regulation23ValidCriminalCourtOrder := by
+  unfold Regulation23Compliant regulation23ValidCriminalCourtOrder
+    regulation23ValidInterimOrder
   decide
 
 def regulation23WrongFormForNoInterim : Regulation23FinalProtectionOrder :=
   { regulation23ValidNoInterimOrder with
       finalOrderForm30CorrespondsSubstantially := False }
 
-example : ¬ Regulation23Compliant regulation23WrongFormForNoInterim  := by
-  unfold Regulation23Compliant
+example : ¬ Regulation23Compliant regulation23WrongFormForNoInterim := by
+  unfold Regulation23Compliant regulation23WrongFormForNoInterim
+    regulation23ValidNoInterimOrder regulation23ValidInterimOrder
   decide
 
 def regulation23WrongFormForInterim : Regulation23FinalProtectionOrder :=
   { regulation23ValidInterimOrder with
       finalOrderForm29CorrespondsSubstantially := False }
 
-example : ¬ Regulation23Compliant regulation23WrongFormForInterim  := by
-  unfold Regulation23Compliant
+example : ¬ Regulation23Compliant regulation23WrongFormForInterim := by
+  unfold Regulation23Compliant regulation23WrongFormForInterim
+    regulation23ValidInterimOrder
   decide
 
 def regulation23WrongCriminalRecordTransfer : Regulation23FinalProtectionOrder :=
   { regulation23ValidCriminalCourtOrder with
       criminalCourtRecordSubmittedToProtectionOrderClerk := False }
 
-example : ¬ Regulation23Compliant regulation23WrongCriminalRecordTransfer  := by
-  unfold Regulation23Compliant
+example : ¬ Regulation23Compliant regulation23WrongCriminalRecordTransfer := by
+  unfold Regulation23Compliant regulation23WrongCriminalRecordTransfer
+    regulation23ValidCriminalCourtOrder regulation23ValidInterimOrder
   decide
 
 def regulation23RespondentJoin : Regulation23RespondentTo32ServiceJoin :=
