@@ -18757,7 +18757,8 @@ example : Regulation12To32ServiceJoinCompliant
     Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
     Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
     Regulation12To32IdentityLinked, regulation12To32ValidElectronicJoin,
-    regulation12To32ValidInPersonJoin, regulation11To32ValidElectronicJoin]
+    regulation12To32ValidInPersonJoin, regulation11To32ValidElectronicJoin,
+    regulation11To32ValidInPersonJoin]
 
 /-- Regulation 13's electronic route retains the same complainant recipient,
 interim-order/warrant relationship and service-event proof. -/
@@ -18783,6 +18784,7 @@ example : Regulation13To32ServiceJoinCompliant
     Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
     Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
     Regulation13To32IdentityLinked, regulation13To32ValidElectronicJoin,
-    regulation13To32ValidInPersonJoin, regulation11To32ValidElectronicJoin]
+    regulation13To32ValidInPersonJoin, regulation11To32ValidElectronicJoin,
+    regulation11To32ValidInPersonJoin]
 
 end DomesticViolenceAct
