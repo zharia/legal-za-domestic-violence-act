@@ -923,3 +923,10 @@ The new wrappers `Section6NoAppearanceEvidenceLifecycleLinkedCompliant` and `Sec
 **Section 5B:** new identity continuity contracts link (i) believed-capable provider to direction target/responding provider, (ii) direction target to actually served provider for the response clock, and (iii) hosting/disclosing provider to removal-order recipient. Regressions include positive and mismatch cases. Source note: `source/section-5b-provider-identity-continuity-2026-12-24.md`. The current combined code head is `421e1993c77675a7045db03601ce8b330d490e0a`; check the exact-head workflow run and correct any failures before further additions.
 
 **Next DVA-only targets:** finish U-087 staged evidence lifecycle and section 6 route reconciliation; audit s 5B(6)-(11) for Act-level identity, time and actor continuity; continue section 1 definition consumers and close-relationship boundary U-083 without imposing external statutory criteria as DVA elements. Work directly on main; no branches or PRs.
+
+
+## Verification update — 24 December 2026
+
+The section 6 theorem projection defect exposed by run 51663690246 was corrected at `428adf5551ce9a5d89401efb70ec1bcd36c3359f`. Exact-head run 51666910424 completed successfully, including executable model inventory.
+
+The DVA-only section 5B work has since added provider identity continuity from believed-capable provider to direction target to served provider, plus a separate host/disclosure-provider to removal-order-recipient link. Composite direction/service regressions ensure a different served provider cannot start the response clock. Current code head: `2b0a24ec44740eabe0f8f518cacfb930731a18de`. Do not treat the earlier passing run as verification of this later code head; obtain exact-head CI before acceptance.
