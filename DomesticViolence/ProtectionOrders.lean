@@ -513,6 +513,24 @@ def Section8WarrantIssueDuty (f : Section8WarrantIssueFacts) : Prop :=
     (f.warrantIssueAuthorisedInPrescribedForm ∧
       f.executionSuspendedSubjectToCompliance)
 
+/-- Section 8(1): when a s 5(2) or s 6 protection order is issued,
+the warrant authorisation and suspension must be made by the same qualified
+DVA court that issued the protection order. -/
+structure Section8WarrantCourtDefinitionLink where
+  facts : Section8WarrantIssueFacts
+  protectionOrderCourtIdentity : Nat
+  warrantOrderCourtIdentity : Nat
+  qualificationCourtIdentity : Nat
+  courtQualification : CourtQualification
+
+def Section8WarrantCourtDefinitionLinkedCompliant
+    (link : Section8WarrantCourtDefinitionLink) : Prop :=
+  Section8WarrantIssueDuty link.facts ∧
+    (link.facts.section5_2OrSection6ProtectionOrderIssued →
+      (link.protectionOrderCourtIdentity = link.warrantOrderCourtIdentity ∧
+        link.warrantOrderCourtIdentity = link.qualificationCourtIdentity ∧
+        IsDvaCourt link.courtQualification))
+
 /-- Section 8(2): warrant duration ends when the protection order is set
 aside or the warrant is cancelled after execution. -/
 structure Section8WarrantStatus where
