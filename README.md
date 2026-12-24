@@ -1059,3 +1059,6 @@ The s 1 “court” definition is now linked to the three mandatory final-order 
 
 
 **Section 10(1)(a) link verified:** exact-head CI [51684261580](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51684261580) passed, including the executable model inventory. The s 10(1)(a) court-definition link is accepted; s 10 remains partial.
+
+
+**Section 11(1)(a) attendance link verified:** exact-head full CI [51684514577](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51684514577) passed, including the executable model inventory. The discretionary permission/exclusion link is accepted; s 11 remains partial.
