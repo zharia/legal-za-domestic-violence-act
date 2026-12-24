@@ -5376,3 +5376,14 @@ Regulation 22's Form 28 join now models the prior State payment order and actual
 Source note: `source/regulations-21-22-ecsp-list-refund-2026-12-24.md`; source-unit ledger updated. Exact-head full CI [51584964736](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51584964736) passed against `7af61400a28f643aec2d0caf3d41c69557229291`, including build, proof-hole checks and executable model inventory. The earlier intermediate run [51584588186](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51584588186) failed on a nonexistent test helper identifier; corrected before the successful run.
 
 **Next:** Regulation 23 Form 29/Form 30 final-order route and Regulation 32 respondent/complainant service joins, then Regulations 24–31. Whole-Act completion remains open.
+
+
+## Regulation 23 — final-order form selection and Regulation 32 service (24 December 2026)
+
+The Form 29/Form 30 route is now mutually exclusive: Form 29 applies to the ordinary interim-order route; Form 30 applies where no interim order was issued or where the order is under CPA s 60(12). The CPA route requires the protection-order clerk to deal with the criminal-court order as if issued under the DVA and the criminal-court clerk to submit the criminal proceedings record to the protection-order clerk.
+
+The respondent's original final order and the complainant's certified copy plus original warrant are separate hand-service events. The joins consume Regulation 32 actor/return/deadline and proof conditions and link case, order, intended recipient, service event and return identities. The respondent actor route depends on whether the respondent was present at court; the complainant bundle is served by the clerk. Negative regressions reject substituted identities, wrong forms and invalid actors.
+
+The original-order/certified-copy wording tension between Reg 23(3)(a) and Reg 32(2)(a)(i) remains explicit; the model does not silently rewrite either provision. The respondent join preserves the express original-order requirement; the complainant join preserves the certified-copy-plus-original-warrant requirement.
+
+Source note: `source/regulation-23-final-order-reg32-service-join-2026-12-24.md`; source-unit ledger updated. Exact-head full CI [51587755270](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51587755270) passed against `8a79f70154c47bb820dfa40a96b587d7f9feb1c7`. The successful-service path is verified; non-service/alternative-service integration for Regulation 23 remains open.

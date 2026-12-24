@@ -85,7 +85,7 @@ Conditionality is preserved: the model does not require a tariff order, provider
 
 ## Regulations 23–31 and 33–37 — final orders, warrants, breach, appeals and administration
 
-- **Reg 23:** Form 29 where an interim order issued (except the s 60(12) criminal-court route); Form 30 where no interim order issued or the order is under s 60(12); criminal-court record transfer; original final order to respondent; certified final order copy and original warrant to complainant.
+- **Reg 23:** Form 29 where an interim order issued except the CPA s 60(12) route; Form 30 where no interim order issued or the order is under s 60(12). The model requires mutually exclusive form selection, DVA treatment of the CPA order and transfer of the criminal-court record to the protection-order clerk. The original final order is joined to respondent hand service; the certified copy and original warrant are joined to a separate complainant hand-service event. Regulation 32 actor, return, deadline and identity conditions are consumed. The original-order/certified-copy wording tension between regs 23(3)(a) and 32(2)(a)(i) is preserved for legal review. Successful-service joins are verified; Reg 23 non-service/alternative-service integration remains open.
 - **Reg 24:** Form 31 for extension/discharge, Form 32 for an extended return date, hand/electronic service on both parties, and conditional Form 40/41 non-service/alternative-service route with court approach and capture.
 - **Reg 25:** Form 33 warrant, same-day ICMS capture, repository upload and certified warrant/order to complainant's chosen police station.
 - **Reg 26:** Form 34 affidavit for a second/further warrant, including complainant-protection purpose and status of existing warrant; same-day capture, police-station delivery and electronic complainant notice.
@@ -216,3 +216,10 @@ Exact-head full CI [51576652986](https://github.com/zharia/legal-za-domestic-vio
 The Regulation 21 model is joined to the Act s 5B(8) provider-list predicate, not merely to the three regulation-level events. It preserves the Act's required list particulars and availability-to-all-courts duty, and distinguishes the Communications DG who receives provider change notices from the Justice DG who receives the list. The Regulation 22 Form 28 model now captures the prior State order/payment, same matter/provider/payment identities, paid amount and each prescribed recipient alternative. Exact-head full CI [51584964736](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51584964736) passed against code head `7af61400a28f643aec2d0caf3d41c69557229291`.
 
 Source-unit table and limitations: `source/r3289-subregulation-unit-ledger-2026-12-24.md` and `source/regulations-21-22-ecsp-list-refund-2026-12-24.md`.
+
+
+## Regulation 23 — final-order service integration addendum
+
+The Form 29/Form 30 route is now mutually exclusive and tested for interim, no-interim and CPA s 60(12) cases. The CPA route requires both DVA treatment of the criminal-court order and transfer of the criminal proceedings record to the protection-order clerk. Respondent original-order service and complainant certified-copy-plus-warrant service are separate Regulation 32 hand-service events with linked party/order/case/return identities. The original-order/certified-copy text tension is preserved. Exact-head full CI [51587755270](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51587755270) passed against `8a79f70154c47bb820dfa40a96b587d7f9feb1c7`.
+
+Source note: `source/regulation-23-final-order-reg32-service-join-2026-12-24.md`. Non-service/alternative-service joins for Regulation 23 remain outstanding.

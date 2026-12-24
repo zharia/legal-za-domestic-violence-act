@@ -6,8 +6,8 @@
 **Verified SCA semantic code head:** `0c23db3777bcb43a0ddbd16c33298b08109b7959` — exact-head full CI [51553349213](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51553349213) passed.  
 **Verified SCA source-anchor code head:** `c6e2179598811850f430d41b3c89aa9e0f048c7b` — exact-head full CI [51553602565](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51553602565) passed.  
 **Verified PHA s 10(5)(a) semantic code head:** `4edf9bb1b87485235fa51356fdac7fa6b21e97c8` — exact-head full CI [51554013413](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51554013413) passed.  
-**Latest verified code head:** `7af61400a28f643aec2d0caf3d41c69557229291` — Regulations 21–22 joined to Act s 5B(8) provider-list duties and Form 28 State refund semantics; exact-head full CI [51584964736](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51584964736) passed, including executable model inventory.  
-**Main branch continuity:** verified code head `7af61400a28f643aec2d0caf3d41c69557229291` is the current code head at this reconciliation. Fetch current `main` before the next write.  
+**Latest verified code head:** `8a79f70154c47bb820dfa40a96b587d7f9feb1c7` — Regulation 23 Form 29/Form 30 selection, CPA route and separate Regulation 32 hand-service joins formalised; exact-head full CI [51587755270](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51587755270) passed, including executable model inventory.  
+**Main branch continuity:** verified code head `8a79f70154c47bb820dfa40a96b587d7f9feb1c7` is the current code head at this reconciliation. Fetch current `main` before the next write.  
 **Mission status:** INCOMPLETE. The required outcome is a complete, source-traceable Lean formalisation of the whole Domestic Violence Act 116 of 1998, including amendments, inserted provisions, Schedule, exceptions, discretion, actors, duties, remedies, offences, penalties and commencement/version effects. Do not stop after a progress report or a passing build.
 
 ## 1. Exact task
@@ -425,3 +425,14 @@ Source note: `source/regulations-21-22-ecsp-list-refund-2026-12-24.md`; source-u
 An intermediate code run [51584588186](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51584588186) failed because a new positive regression referred to a nonexistent helper theorem. The proof was corrected to unfold and establish the compliance predicate directly. The corrected exact-head run above passed.
 
 **Next executable task:** Regulation 23 final-order and service integration. Distinguish Form 29 (interim order previously issued) from Form 30 (no interim order or Criminal Procedure Act s 60(12) route), then join respondent and complainant instruments/returns to Regulation 32, preserving distinct recipients, case/order identity and capture. Continue Regulations 24–31 in source order. The complete Regulations 1–37 source-unit audit and whole-Act formalisation remain incomplete.
+
+
+## Regulation 23 — final-order route and separate Regulation 32 service joins (24 December 2026)
+
+**Completed bounded increment:** Form 29/Form 30 selection is mutually exclusive and keyed to the interim-order/CPA s 60(12) route. The CPA route requires the protection-order clerk to treat the criminal-court order as a DVA order and the criminal-court clerk to transfer the record. Respondent original-order service and complainant certified-copy-plus-original-warrant service are separate hand-service events. Each consumes the Regulation 32 actor/return/proof controls and binds the same order/case to the correct recipient, service event and return. The respondent actor depends on court presence: absent respondent uses clerk/sheriff/peace officer; present respondent uses the clerk. The complainant service actor is the clerk. Regressions reject wrong forms, wrong party/warrant identities and invalid respondent service actor.
+
+The text tension between Regulation 23(3)(a)'s “original” final order and Regulation 32(2)(a)(i)'s general certified-copy method is explicitly preserved; the respondent join does not silently impose the certified-copy predicate. The complainant route does require the certified copy and original warrant as expressly stated.
+
+Source note: `source/regulation-23-final-order-reg32-service-join-2026-12-24.md`; source-unit ledger updated. Exact-head full CI [51587755270](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51587755270) passed against `8a79f70154c47bb820dfa40a96b587d7f9feb1c7`, including build, proof-hole checks and executable model inventory.
+
+**Remaining Regulation 23 work:** join the non-service and alternative-service branches (Forms 40–42) to the same case/order/party identities. Then formalise Regulation 24 Form 31/Form 32 service on both parties and continue Regulations 25–31. Whole-Act completion remains open.

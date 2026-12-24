@@ -1814,3 +1814,10 @@ Regulation 21 now composes with Act s 5B(8): required provider-list particulars,
 Exact-head full CI [51584964736](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51584964736) passed against code head `7af61400a28f643aec2d0caf3d41c69557229291`. Source note: `source/regulations-21-22-ecsp-list-refund-2026-12-24.md`; source-unit ledger updated. An intermediate run [51584588186](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51584588186) caught a nonexistent helper identifier in a regression; corrected and reverified.
 
 **Next executable task:** Regulation 23 Form 29/Form 30 route and Regulation 32 service joins; then Regulations 24–31 in source order. The complete R.3289 source-unit audit and whole-Act completion remain open.
+
+
+## Latest verified increment — Regulation 23 (24 December 2026)
+
+Regulation 23 now has mutually exclusive Form 29/Form 30 selection, the CPA s 60(12) clerk-treatment and criminal-record transfer conditions, and separate Regulation 32 hand-service joins for respondent original-order service and complainant certified-copy-plus-warrant service. Case/order/party/warrant/service-event/return identities are linked. The original-order/certified-copy text tension is retained for legal review. Exact-head full CI [51587755270](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51587755270) passed against `8a79f70154c47bb820dfa40a96b587d7f9feb1c7`.
+
+Source note: `source/regulation-23-final-order-reg32-service-join-2026-12-24.md`. **Still open:** Regulation 23 non-service/alternative-service Forms 40–42 identity join; Regulation 24 Form 31/Form 32 service and returns; Regulations 25–31; full Regulations 1–37 source-unit audit.

@@ -107,3 +107,18 @@ The Regulation 21 join consumes `Section5BProviderListFacts`/`Section5BProviderL
 Regulation 22 tests include positive complainant, representative, respondent and no-refund branches, plus negative amount, recipient, unpaid-State-costs and prior-payment-order mismatch cases. This remains a bounded model increment; it does not verify a real-world provider list, departmental distribution or payment evidence.
 
 Source note: `source/regulations-21-22-ecsp-list-refund-2026-12-24.md`. Exact-head full CI [51584964736](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51584964736) passed against `7af61400a28f643aec2d0caf3d41c69557229291`. Regulations 23–31 and the full Regulations 1–37 source-to-predicate reconciliation remain outstanding.
+
+
+## Regulation 23 source-unit disposition — 24 December 2026
+
+| Source-unit ID | Enacted unit | Semantic content | Lean disposition at code head 8a79f70154c47bb820dfa40a96b587d7f9feb1c7 |
+|---|---|---|---|
+| R3289:23(1)(a) | Regulation 23(1)(a) | Form 29 where an interim protection order was issued, except the CPA s 60(12) route. | Mutually exclusive Form 29 branch; wrong Form 30 selection rejected. |
+| R3289:23(1)(b) | Regulation 23(1)(b) | Form 30 where no interim order was issued or the order is under CPA s 60(12). | Mutually exclusive Form 30 branch; wrong Form 29 selection rejected. |
+| R3289:23(2)(a) | Regulation 23(2)(a) | Clerk deals with CPA s 60(12) order as if issued under the DVA. | Conditional CPA route requires explicit treatment-as-DVA-order fact. |
+| R3289:23(2)(b) | Regulation 23(2)(b) | Criminal-court clerk submits criminal proceedings record to protection-order clerk. | Conditional record-transfer requirement; missing transfer rejected. |
+| R3289:23(3)(a) | Regulation 23(3)(a) | Original final order served on respondent under Regulation 32(1) or (2)(a)(i). | Successful hand-service join; actor depends on respondent presence; order/case/respondent/return identities linked. Original-versus-certified-copy wording tension with Regulation 32(2)(a)(i) is preserved. |
+| R3289:23(3)(b) | Regulation 23(3)(b) | Certified final-order copy and original warrant served on complainant under Regulation 32(1) or (2)(a)(i). | Separate successful hand-service join; clerk, order/warrant/case/complainant/return identities linked; substituted complainant rejected. |
+| R3289:32(1), (2)(a)(i), (7)–(12) | Regulation 32 service, returns and proof | Actor/method, return content/deadline and electronic proof. | Consumed by Regulation 23 service joins; electronic service is not substituted for the Reg 23(3) hand-service reference. |
+
+The successful-service path is modelled. Identity-linked Regulation 32 non-service and alternative-service handling (Forms 40–42) for these two Regulation 23 bundles remains outstanding. Source note: `source/regulation-23-final-order-reg32-service-join-2026-12-24.md`. Exact-head full CI [51587755270](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51587755270) passed.

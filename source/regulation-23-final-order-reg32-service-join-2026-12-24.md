@@ -1,0 +1,65 @@
+# Regulation 23 — final protection order and Regulation 32 service joins
+
+**Instrument:** Domestic Violence Regulations, 2022, GN R.3289, Government Gazette 48428, Regulation Gazette 11572, 14 April 2023.  
+**Primary source:** [Official Gazette PDF](https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf), printed pp. 279–280, regulation 23.  
+**Related rules:** Regulation 32(1), (2)(a)(i), (7)–(12).  
+**Lean:** `DomesticViolence/RegulationSemantics.lean`; regressions in `DomesticViolence/Verification.lean`.  
+**Verified code head:** `8a79f70154c47bb820dfa40a96b587d7f9feb1c7`; exact-head full CI [51587755270](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51587755270) passed.
+
+## 1. Form 29/Form 30 selection
+
+The model now distinguishes the two mutually exclusive prescribed final-order forms:
+
+- **Form 29** is required where an interim protection order was issued, unless the final order is issued through the Criminal Procedure Act s 60(12) route.
+- **Form 30** is required where no interim protection order was issued, or where the order is issued under CPA s 60(12).
+
+The predicate requires the correct form and rejects the alternative form for that route. Regressions cover the ordinary interim-order route, no-interim-order route and CPA s 60(12) route, plus incorrect-form selection in both directions.
+
+## 2. Criminal-court route
+
+Where the order is issued under CPA s 60(12), the model requires both:
+- the clerk dealing with the protection order to deal with the criminal-court order as if it were issued under the DVA; and
+- the clerk of the criminal court to submit the criminal proceedings record to the protection-order clerk.
+
+Negative regressions independently reject missing record transfer and failure to treat the order as a DVA order.
+
+## 3. Separate Regulation 32 service events
+
+The final order's two service bundles are not collapsed.
+
+### Respondent
+The original final protection order is served by hand. The service actor is:
+- clerk, sheriff or peace officer where the respondent was not present at court (the Regulation 32(1) special hand-service route); or
+- the clerk of the court where the respondent was present (Regulation 32(2)(a)(i) default clerk route).
+
+The service return must satisfy Regulation 32 return content and deadline requirements. The intended respondent, final-order identity, case reference, service event and return are linked. If the actual person served differs, the return must record that distinction and the relationship to the intended respondent.
+
+### Complainant
+The certified copy of the final order and the original warrant of arrest are served together on the complainant in a separate hand-service event. The clerk is the service actor. The return, service mode, order, warrant, case and complainant identities are linked; a substituted recipient is rejected.
+
+Both service joins consume Regulation 32 return, electronic-proof, non-service and amended-document semantics where applicable. The successful-service path requires a hand-service return filed as soon as possible and within 24 hours. The statutory reference in Regulation 23(3) to Regulation 32(1) or (2)(a)(i) is preserved; electronic service is not substituted for this particular service route.
+
+## 4. Textual discrepancy retained
+
+Regulation 23(3)(a) expressly requires the **original** final protection order to be served on the respondent. Regulation 32(2)(a)(i) states the general clerk-service method as handing over a **certified copy**. The respondent-service join models Regulation 23's express original-order requirement and the Regulation 32 actor/return conditions, but deliberately does not impose the generic certified-copy predicate on that same respondent instrument. The discrepancy is preserved for independent South African legal interpretation; no text is silently rewritten.
+
+The complainant branch is different: Regulation 23(3)(b) expressly requires a certified copy of the final order and the original warrant, so the ordinary certified-copy control is retained there.
+
+## 5. Verification history
+
+The following intermediate exact-head runs exposed genuine modelling/test defects and were corrected:
+- [51586067075](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51586067075): an incorrect theorem projection.
+- [51586399889](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51586399889): regressions were placed before the shared Regulation 11/32 fixture declarations.
+- [51586828462](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51586828462): the form-branch proofs attempted to decide arbitrary Prop-valued fields without unfolding the concrete fixtures.
+- [51587421671](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51587421671): existing Regulation 23 fixtures had not been extended with the criminal-court-treatment field.
+
+The corrected code passed exact-head full CI [51587755270](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51587755270) against `8a79f70154c47bb820dfa40a96b587d7f9feb1c7`, including the Lean build, proof-hole checks and executable model inventory.
+
+## 6. Remaining limitations and next work
+
+- Only the successful hand-service paths are fully joined. The unsuccessful-service/alternative-service branch for the Regulation 23 respondent and complainant instruments still needs an identity-linked Form 40/Form 41/Form 42 path.
+- No actual court service record or operational system behaviour is proved.
+- The original-order/certified-copy wording issue remains open for legal review.
+- Regulations 24–31 and the complete Regulations 1–37 source-unit and legal-effect reconciliation remain open.
+
+**Next:** complete the Regulation 23 non-service/alternative-service branch, then join Regulation 24 Form 31/Form 32 notices and each party's service/return/capture to Regulation 32.

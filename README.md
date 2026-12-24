@@ -12,11 +12,12 @@ The next task must be selected from the [controlling checklist](docs/OUTSTANDING
 
 
 
-## Latest execution — Regulations 21–22 (24 December 2026)
+## Latest execution — Regulation 23 (24 December 2026)
 
-Regulation 21 now composes its provider-change notice and list-distribution requirements with the Act's s 5B(8) provider-list content, maintenance and all-courts availability predicates. The model links provider/change notice, list/version, amendments and recipient identities, while preserving the distinction between the Communications DG and Justice DG. Regulation 22 now models the Form 28 State refund order, prior payment order, actual State payment, amount and each prescribed recipient/no-refund outcome. Exact-head full CI [51584964736](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51584964736) passed against code head `7af61400a28f643aec2d0caf3d41c69557229291`.
+Regulation 23 now has mutually exclusive Form 29/Form 30 selection, the CPA s 60(12) handling and criminal-record transfer duties, and separate Regulation 32 hand-service joins for the respondent's original final order and the complainant's certified final-order copy plus original warrant. The joins preserve order, case, party, warrant and return identity. The original-order/certified-copy textual tension is retained for legal review. Exact-head full CI [51587755270](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51587755270) passed against code head `8a79f70154c47bb820dfa40a96b587d7f9feb1c7`.
 
-Source audit and limitations: [Regulations 21–22 source/model record](source/regulations-21-22-ecsp-list-refund-2026-12-24.md) and [subregulation unit ledger](source/r3289-subregulation-unit-ledger-2026-12-24.md). **Next:** Regulation 23 final-order route and Regulation 32 service integration, then Regulations 24–31. Whole-Act completion remains open.
+Source note: [Regulation 23 final-order and service join](source/regulation-23-final-order-reg32-service-join-2026-12-24.md). The non-service/alternative-service branch for Regulation 23 remains open; next is Regulation 24 service integration, then Regulations 25–31.
+
 
 ## Whole-Act completion status — 23 December 2026
 
