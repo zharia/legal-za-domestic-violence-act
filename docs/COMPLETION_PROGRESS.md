@@ -5960,3 +5960,6 @@ The accepted combined head includes:
 **Work completed:** Added a conditional court-definition link for the discretionary s 15(1) conduct-based costs order and a same-court identity link for the mandatory s 15(2) respondent-costs order triggered by a final protection order. Existing conduct assessment, party-target identity, four cost heads and literal s 5B cross-references are preserved. Regressions cover positive qualification, non-Magistrates' Court, wrong costs-order court and no-trigger boundaries.
 
 **Source:** `source/section-1-court-definition-section-15-costs-link-2026-12-25.md`. **Code head:** `4f6b1c5c31a83abd60cb1d693bfda8caed1c2391`. Exact-head CI pending. U-076 and independent legal review remain open.
+
+
+**Section 12 date-versioned court-definition link accepted:** exact-head full CI [51685868291](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51685868291) passed for `8ab59e23a948434ebb5e68cfc4175fe6624cf9c4`, including executable model inventory. This accepts the qualified-court/same-district composition for the original and substituted s 12 territorial gateways; AR-068 and A5 remain partial.
