@@ -151,3 +151,19 @@ The Form 31/Form 32 issuance predicates are conditional: no event means no form/
 | R3289:25(2)(c) | Regulation 25(2)(c) | Certified warrant copy plus protection-order copy submitted by hand/electronically to complainant's chosen police station. | Separate document requirements, hand/electronic mode, same-day submission, chosen-station identity and warrant/order/case continuity; hand-delivered order copy must be certified under Reg 32(2)(b)(ii). |
 
 The model distinguishes the certified copy of the warrant from the copy of the protection order; it does not require an advanced/electronic signature or certification for electronic delivery. Source note: `source/regulation-25-form33-warrant-issue-police-delivery-2026-12-24.md`. Exact-head full CI [51590502291](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51590502291) passed.
+
+
+## Regulation 26 source-unit disposition — 24 December 2026
+
+| Source-unit ID | Enacted unit | Semantic content | Lean disposition at code head 650082af71a2b1f9e6d4b85f8323517e7f056e02 |
+|---|---|---|---|
+| R3289:26(1) | Regulation 26(1) | Form 34 affidavit for second/further warrant. | Form 34 correspondence required. |
+| R3289:26(2)(a) | Regulation 26(2)(a) | Affidavit states further warrant is required for complainant's protection. | Explicit affidavit ground required. |
+| R3289:26(2)(b) | Regulation 26(2)(b) | Existing warrant executed and cancelled, lost or destroyed. | Typed alternatives: executed-and-cancelled, lost, destroyed; affidavit must record disposition. |
+| R3289:26(3) | Regulation 26(3) | Affidavit may be submitted by hand or electronically. | Typed submission mode plus submission-to-clerk fact. |
+| R3289:26(4)(a) | Regulation 26(4)(a) | Further warrant uploaded/captured on integrated repository on issue day. | Same-day repository capture. |
+| R3289:26(4)(b) | Regulation 26(4)(b) | Warrant and relevant information uploaded/captured on repository on issue day. | Separate same-day relevant-information capture. |
+| R3289:26(4)(c) | Regulation 26(4)(c) | Certified further-warrant copy plus protection-order copy submitted to complainant's chosen station by hand/electronic means. | Distinct documents, typed delivery mode and chosen-station identity link. |
+| R3289:26(4)(d) | Regulation 26(4)(d) | Complainant electronically notified of submission. | Electronic notice required on issue day and linked to complainant/warrant/station. |
+
+Unlike Regulation 25, Regulation 26 does not expressly require ICMS capture; the model does not import that condition. Source note: `source/regulation-26-form34-further-warrant-2026-12-24.md`. Exact-head full CI [51591491206](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51591491206) passed.

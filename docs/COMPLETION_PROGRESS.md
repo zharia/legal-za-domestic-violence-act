@@ -5410,3 +5410,10 @@ Source note: `source/regulation-24-forms31-32-party-service-2026-12-24.md`. Exac
 Regulation 25 now models court authorisation/issue, Form 33 correspondence, same-day ICMS capture, repository upload/capture and police-station submission. It distinguishes the certified warrant copy from the protection-order copy and applies the Regulation 32(2)(b)(ii) certification condition to hand delivery only. The warrant/order/case, complainant's chosen station and actual destination are identity-linked; issue/capture/upload/submission dates must match.
 
 Source note: `source/regulation-25-form33-warrant-issue-police-delivery-2026-12-24.md`. Exact-head full CI [51590502291](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51590502291) passed against `acee62273c4b68c252a0ca6baa6f663d9826240c`. Next: Regulation 26 further-warrant workflow.
+
+
+## Regulation 26 — Form 34 and second/further warrant (24 December 2026)
+
+Regulation 26 now requires Form 34, the complainant-protection ground, an affidavit statement of the existing-warrant disposition (executed-and-cancelled, lost or destroyed), affidavit submission to the clerk and court authorisation/issue of the further warrant. The clerk's same-day repository capture, relevant-information capture, certified warrant copy plus protection-order copy to the complainant's chosen station, and electronic complainant notice are linked by case/warrant/order/station/party identity and issue-day equality. Regulation 25's ICMS requirement is not imported.
+
+Source note: `source/regulation-26-form34-further-warrant-2026-12-24.md`. Exact-head full CI [51591491206](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51591491206) passed against `650082af71a2b1f9e6d4b85f8323517e7f056e02`. Next: Regulation 27 cost order and service integration.

@@ -6,8 +6,8 @@
 **Verified SCA semantic code head:** `0c23db3777bcb43a0ddbd16c33298b08109b7959` — exact-head full CI [51553349213](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51553349213) passed.  
 **Verified SCA source-anchor code head:** `c6e2179598811850f430d41b3c89aa9e0f048c7b` — exact-head full CI [51553602565](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51553602565) passed.  
 **Verified PHA s 10(5)(a) semantic code head:** `4edf9bb1b87485235fa51356fdac7fa6b21e97c8` — exact-head full CI [51554013413](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51554013413) passed.  
-**Latest verified code head:** `acee62273c4b68c252a0ca6baa6f663d9826240c` — Regulation 25 court-issued Form 33 warrant, same-day ICMS/repository capture and chosen-station delivery integrated with warrant/order/case/station identities; exact-head full CI [51590502291](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51590502291) passed, including executable model inventory.  
-**Main branch continuity:** verified code head `acee62273c4b68c252a0ca6baa6f663d9826240c` is the current code head at this reconciliation. Fetch current `main` before the next write.  
+**Latest verified code head:** `650082af71a2b1f9e6d4b85f8323517e7f056e02` — Regulation 26 Form 34 affidavit and court-issued further-warrant workflow, same-day repository capture, chosen-station delivery and electronic complainant notice; exact-head full CI [51591491206](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51591491206) passed, including executable model inventory.  
+**Main branch continuity:** verified code head `650082af71a2b1f9e6d4b85f8323517e7f056e02` is the current code head at this reconciliation. Fetch current `main` before the next write.  
 **Mission status:** INCOMPLETE. The required outcome is a complete, source-traceable Lean formalisation of the whole Domestic Violence Act 116 of 1998, including amendments, inserted provisions, Schedule, exceptions, discretion, actors, duties, remedies, offences, penalties and commencement/version effects. Do not stop after a progress report or a passing build.
 
 ## 1. Exact task
@@ -465,3 +465,14 @@ The model now requires court authorisation/issue and Form 33 correspondence; sam
 Source note: `source/regulation-25-form33-warrant-issue-police-delivery-2026-12-24.md`; source-unit ledger updated. Exact-head full CI [51590502291](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51590502291) passed against `acee62273c4b68c252a0ca6baa6f663d9826240c`.
 
 **Next executable task:** Regulation 26 Form 34 second/further warrant affidavit, same-day warrant capture/repository/police delivery and electronic complainant notification, with prior-warrant/order/case/station identity continuity. Then Regulations 27–31.
+
+
+## Regulation 26 — Form 34 and further-warrant workflow (24 December 2026)
+
+The Form 34 model requires the protection ground, express existing-warrant disposition and affidavit submission to the clerk. Existing-warrant status is typed as executed-and-cancelled, lost or destroyed. The further warrant must be authorised/issued by the court. The clerk's same-day repository capture of the warrant and relevant information, police-station submission and electronic complainant notification are separately represented. The certified warrant copy is distinguished from the protection-order copy. The model links the existing/further warrant, protection order, case, complainant, chosen station, repository, police submission and notification identities.
+
+Regulation 26's repository requirements remain distinct from Regulation 25's ICMS-plus-repository capture; no ICMS condition is imported here.
+
+Source note: `source/regulation-26-form34-further-warrant-2026-12-24.md`; source-unit ledger updated. Exact-head full CI [51591491206](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51591491206) passed against `650082af71a2b1f9e6d4b85f8323517e7f056e02`.
+
+**Next executable task:** Regulation 27 cost order, ICMS/repository capture and Regulation 32 service/return integration, preserving payer/provider/case/order identities. Then Regulations 28–31.

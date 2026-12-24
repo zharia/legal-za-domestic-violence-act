@@ -1842,3 +1842,10 @@ Regulation 24 now has conditional Form 31/Form 32 triggers, separate successful 
 Regulation 25 now has court-authorised Form 33 warrant issue, same-day ICMS/repository capture, and hand/electronic submission of the certified warrant copy plus protection-order copy to the complainant's chosen station. Warrant/order/case/station identities and same-day dates are linked. Exact-head full CI [51590502291](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51590502291) passed against `acee62273c4b68c252a0ca6baa6f663d9826240c`.
 
 **Next executable task:** Regulation 26 Form 34 affidavit, further warrant, same-day capture/delivery and electronic complainant notice; then Regulations 27–31.
+
+
+## Latest verified increment — Regulation 26 (24 December 2026)
+
+Regulation 26 now models the Form 34 affidavit, protection ground, executed-and-cancelled/lost/destroyed existing-warrant alternatives, court-issued further warrant, same-day repository capture, chosen-station delivery and electronic complainant notification. It preserves the distinction from Regulation 25 by not importing ICMS capture. Exact-head full CI [51591491206](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51591491206) passed against `650082af71a2b1f9e6d4b85f8323517e7f056e02`.
+
+**Next executable task:** Regulation 27 cost order, ICMS/repository capture and Regulation 32 service/return join; then Regulations 28–31.

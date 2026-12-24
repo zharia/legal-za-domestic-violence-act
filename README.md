@@ -12,11 +12,11 @@ The next task must be selected from the [controlling checklist](docs/OUTSTANDING
 
 
 
-## Latest execution — Regulation 25 (24 December 2026)
+## Latest execution — Regulation 26 (24 December 2026)
 
-Regulation 25 now models court-authorised Form 33 warrant issue, same-day ICMS/repository capture and submission of the certified warrant copy plus protection-order copy to the complainant's chosen police station. Warrant/order/case/station identities and issue/capture/upload/submission day continuity are linked. Hand delivery also requires a certified protection-order copy under Regulation 32(2)(b)(ii). Exact-head full CI [51590502291](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51590502291) passed against code head `acee62273c4b68c252a0ca6baa6f663d9826240c`.
+Regulation 26 now models the Form 34 affidavit, protection ground, existing-warrant disposition, court-issued further warrant, same-day repository capture, chosen-station delivery and electronic complainant notice. It does not import Regulation 25's ICMS capture requirement. Exact-head full CI [51591491206](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51591491206) passed against code head `650082af71a2b1f9e6d4b85f8323517e7f056e02`.
 
-Source note: [Regulation 25 Form 33 warrant and police delivery](source/regulation-25-form33-warrant-issue-police-delivery-2026-12-24.md). Next: Regulation 26 further-warrant workflow, then Regulations 27–31.
+Source note: [Regulation 26 Form 34 and further warrant](source/regulation-26-form34-further-warrant-2026-12-24.md). Next: Regulation 27 cost order and service integration, then Regulations 28–31.
 
 
 ## Whole-Act completion status — 23 December 2026
