@@ -37,3 +37,10 @@ Exact-head CI for `ef01425b9255bd62debe934d0d13ad37d8e20964` has not yet been co
 ## Remaining boundaries
 
 The model still does not establish real-world provider identity, actual service, actual court notification, or operational compliance. Prescribed forms/manner and external tariff details remain dependencies rather than invented Act-level content. Whole-Act source authority, commencement, and bidirectional traceability remain open.
+
+## Conditionality refinement
+
+A follow-up review corrected the provider identity contract so that its identity equalities activate only when the provider actually applies to vary or set aside the removal order. With no application, the identity fields are inactive and do not create a fictional procedural obligation. Outcome-recipient continuity remains conditional on the court issuing a variation/set-aside order. A regression accepts an uninvoked challenge route with otherwise unrelated identity tokens.
+
+Code commits: `d95066c9f3797ed7e5b0f890dff6aedcdfb5f925` and `21ac9eaf39fe161a3ed08cb1a54daf60bfad4710`. The exact-head CI for the refined code is pending.
+
