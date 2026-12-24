@@ -1948,3 +1948,10 @@ Source record: `source/b1-primary-source-reconciliation-section-20-and-schedule-
 | s 22 commencement clause | Same; actual date fixed by Proclamation R.97 | Proclamation-based commencement mechanism | `TransitionAndCommencement`, `AmendmentChronology` | Actual commencement 15 Dec 1999 is source-evidenced by Proclamation R.97. |
 
 Source record: `source/b1-primary-source-reconciliation-sections-21-and-22-2026-12-24.md`. The two s 22 units share one Gazette source line because the enacted sentence is compound. U-081 remains open: the model's pending-at-commencement conjunct must not be presented as express statutory wording. No Lean code changed and no CI was run in this source-only increment.
+
+
+## Long title, Preamble, enacting formula and Arrangement — 24 December 2026
+
+The long title, all 15 Preamble propositions and the formal enacting formula are source-located to Act 116/1998, GG 19537, printed folio 2. The existing page-image checked retained-text collation is reused; the new B1 note assigns bounded legal-effect classes. The Preamble's six recognitions, two constitutional regards, four international regards/named referents and three purposes remain typed inventory values in `DomesticViolence/Preamble.lean`; none is promoted into a free-standing offence, remedy, deadline or actor-specific duty. The named UN Conventions are recorded as Preamble referents without deciding treaty status, direct effect or incorporation.
+
+The Arrangement is a separate source unit inserted by Act 14/2021 s 1, GG 45824, printed folios 2 and 4, and effective 14 April 2023 under Proclamation R.117/2023, GG 48419, printed folio 3. It contains 34 entries (33 numbered section headings plus Schedule); the repository's 35-component inventory separately includes the Preamble. The Arrangement is navigation metadata, not 34 additional rules. Source note: `source/b1-primary-source-reconciliation-preamble-and-arrangement-2026-12-24.md`. This is B1 source/legal-effect disposition only; A1 global and B2 semantic closure remain open.
