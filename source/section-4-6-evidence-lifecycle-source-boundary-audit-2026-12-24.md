@@ -92,3 +92,12 @@ The source-boundary requirements above now have a first Lean implementation tran
 - `Section6FurtherEvidenceLifecycleLink` applies only where the court directs further hearing evidence. If it is adduced, the same item must form part of the proceedings record at the s 6 hearing stage.
 
 Regression examples cover oral evidence at s 5(1), oral and affidavit evidence at s 6, wrong-stage substitution, wrong-item record inclusion, no s 5 receipt and no s 6 direction. These are process-stage and item-correlation contracts only. They do not assert authenticity, admissibility, truth, judicial weight, evidential sufficiency or final findings. U-087 remains OPEN pending exact-head CI, wider source/consumer reconciliation and separate modelling of any further source-supported provenance.
+
+
+## Further implementation update — section 6 evidence discretion and record linkage (24 December 2026)
+
+The first staged evidence model has now been integrated with the actual s 6 hearing routes. The initial s 6 predicates incorrectly required further affidavit/oral evidence in every no-interim or opposed hearing. The Act makes the direction for further evidence discretionary. The model now requires prior s 5(1) evidence to be considered, but requires further-evidence consideration only if the court directs it.
+
+`Section6NoAppearanceEvidenceLifecycleLinkedCompliant` and `Section6OpposedHearingEvidenceLifecycleLinkedCompliant` bind the direction flag in each route to the same direction in `Section6FurtherEvidenceLifecycleLink`. If further evidence is adduced, it must be recorded as the same item at the s 6 hearing stage. Regression cases demonstrate that absence of a direction does not force further evidence, while directed evidence cannot be omitted from consideration or silently substituted from another stage.
+
+This corrects the earlier overconstraint and refines U-087. Exact-head CI remains outstanding for `e94c00ee7070e4de2ef114362187cc156ef17fa4`. No claim of CI acceptance is made.
