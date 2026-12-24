@@ -3,8 +3,9 @@
 **Last reconciled:** 24 December 2026  
 **Repository:** `zharia/legal-za-domestic-violence-act`  
 **Branch:** `main` only. Do not create branches or pull requests.  
-**Current verified code head:** `aaeb3f1a700f7d5859b254e857ddbc79c8680e10`  
-**Exact-head CI for code:** [run 51466728868](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51466728868) — completed, **success**, exact match to the verified code head. Subsequent commits in this turn are documentation-only.  
+**Current verified code head:** `03344c1420eef205dd5e69aebd0214f53758d00a`  
+**Exact-head CI for code:** [run 51479331611](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51479331611) — completed, **success**, exact match to the verified code head. Subsequent commits in this turn are documentation-only.  
+**Current main tip at handoff refresh:** pending final documentation commit; reconcile the branch before the next write.  
 **Mission status:** INCOMPLETE. The required outcome is a complete, source-traceable Lean formalisation of the whole Domestic Violence Act 116 of 1998, including amendments, inserted provisions, Schedule, exceptions, discretion, actors, duties, remedies, offences, penalties and commencement/version effects. Do not stop after a progress report or a passing build.
 
 ## 1. Exact task
@@ -149,20 +150,22 @@ Recent operative increments recorded in the repository:
 
 ## 6. Immediate next actions — begin here
 
-Do not restart the audit or merely restate this handoff. First:
+Do not restart the audit or merely restate this handoff. Start by reconciling `main`, then execute the following dependency-ordered work:
 
-1. Fetch current \`main\` and reconcile it with verified code head \`aaeb3f1a700f7d5859b254e857ddbc79c8680e10\`; the subsequent commits in this turn are documentation/crosswalk only.
-2. Check documentation-triggered CI for the latest progress, checklist, B2 crosswalk, README and handoff commits. Keep the verified code SHA/run distinct from the current documentation tip.
-3. **Next substantive tranche: delegated-instrument source and legal-effect audit for s 19.** The Act-level s 19 regulation-making power is now versioned and tested, but this does not mean all regulations are formalised. Audit the current 37-entry regulation register, prescribed forms, Form 6A field/privacy inventory, 2022 regulations and 2025 amendment notices against the authoritative instruments and their commencement/version history. For each regulation, assess source unit, operative version, actor, trigger, duty/discretion, exceptions, consequence and Lean coverage. Continue the existing bounded source-verification approach; do not expand to unrelated instruments.
-4. Update AR-089 from partial only when the delegated regulations' actual operative content is mapped and tested. Keep the Act-level s 19 power distinct from each regulation's semantic implementation.
-5. Continue s 19A, s 20/Schedule, s 21 transition and s 22 commencement. For each provision, reconcile the B1 source units and legal effects, then audit every B2 declaration/proof mapping for actual semantic coverage. The 93-row candidate declaration map is not closure.
-6. Continue A1/A3/A5 source-version, commencement and definition-use audits. Preserve U-003 actual s 18B directive evidence as open; AR-088's integrated model does not establish that the real instruments, consultations or parliamentary submissions occurred.
-7. Preserve U-076 and U-077, s 6A commencement, the s 14 “legal representative” dependency, and the consolidated Act/Schedule discrepancy. Do not silently repair enacted cross-references or invent external legal definitions.
-8. Run exact-head full CI after every code tranche. Update the source note, B2 row, progress ledger, checklist and this handoff with the exact code SHA and successful run.
+1. **Reconcile the branch and verification state.** Fetch current `main`. The last verified code head is `03344c1420eef205dd5e69aebd0214f53758d00a`, exact-head full CI [51479331611](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51479331611). Commits after that SHA in this turn are documentation-only unless the branch inspection shows otherwise. Check the latest CI runs before editing.
+2. **Finish D4/R.5966 Form 6A.** Start with `source/regulation-7-form6a-integrated-information-flow-2026-12-24.md`, `source/form6a-2025-field-schema-audit.md`, `DomesticViolence/Regulations.lean` and the Regulation 7 section of `DomesticViolence/RegulationSemantics.lean`. The same-application flow is now modelled and CI-verified. Remaining: establish required/optional and conditional fields from the prescribed form/instrument without guessing; finish field-level datatype/choice/page reconciliation; and test the actual application capture, ICMS/storage and respondent-service assembly path so that the model invariant is not merely disconnected from production flow. Update the R.5966 register status only to the extent evidence supports it.
+3. **Advance section 20 and all five Schedule limbs.** Begin at `source/section-20-schedule-formalisation-audit-2026-12-23.md`, `DomesticViolence/Schedule.lean` and the Schedule regressions in `DomesticViolence/Verification.lean`. The five amendment targets are CPA s 40(1)(q), FCA Schedule 2 item 7(e), PHA s 1(2), PHA s 10(5)(a), and Superior Courts Act s 47(1). For each, reconcile exact enacted target/version/effective date, test all elements and exceptions, add missing positive/negative/boundary cases, and record B1 source-unit IDs. Do not formalise those external Acts generally.
+4. **Close the remaining Act-level end matter.** Audit s 19A, s 20, s 21 and s 22 against `DomesticViolence/WholeAct.lean`, `DomesticViolence/TransitionAndCommencement.lean`, `source/sections-19-19a-exact-gazette-collation.md`, `source/sections-21-22-repeal-savings-commencement-formalisation-2026-12-23.md` and the relevant source chronology. s 21/s 22 have predicates but still need complete source-unit and version/commencement disposition; s 20/Schedule remains partial. Do not assume a declaration row closes the provision.
+5. **Continue the delegated-instrument register only where required by DVA dependencies.** `source/delegated-instrument-register-2026-12-19.md` and `DomesticViolence/DelegatedInstrumentRegister.lean` are discovery controls. Audit R.3289 regs 1–37 at paragraph level (the typed model exists, but full source-to-predicate coverage is not closed); R.5966; R.7372; R.3364/National Instruction 7/1999; R.3281–R.3283; R.3282; s 18 prosecution directives; and s 18B departmental directives. Keep actual issuance, consultation, prior parliamentary submission, Gazette publication and commencement evidence distinct. Never invent unavailable instrument contents.
+6. **Complete A1/A3/A5 and B1/B2.** Resolve authoritative Act/amendment/version lineage and the commencement chronology; reconcile all defined terms to their actual consumers; validate the 589 provisional B1 candidates, 52 definition parents, Preamble and Schedule units against authoritative source locators and legal effect; assess all 93 ActRule entries against exact B1 units and semantic Lean coverage. Candidate joins and inventory counts are not closure.
+7. **Preserve unresolved matters.** U-003 actual s 18B directives/lifecycle; U-076 s 15(2)(c)–(d); U-077 s 17(3); s 6A commencement; s 14 legal-representative external qualification; and the consolidated Act/Schedule discrepancy remain open. Preserve enacted references and source conflicts without silent correction.
+8. **Verify and document every tranche.** Run exact-head full CI after code changes. Record exact SHA and successful run in the source note, B2/source crosswalk, `docs/COMPLETION_PROGRESS.md`, `docs/OUTSTANDING_WORK_CHECKLIST.md`, README and this handoff. A failed build must be diagnosed and corrected; never describe a queued, partial or failed run as passing.
 
-The section 18B and section 19 Act-level semantic increments are verified. The whole Act and the delegated-instrument audit remain incomplete.
+The latest verified Form 6A increment closes the typed same-application information-flow join, not the actual service integration, R.5966 as a whole, all Regulations, or the whole Act. Whole-Act completion remains **INCOMPLETE**.
 
 ## 7. Latest verified source-version and trigger work
+
+
 
 ### Section 10
 Act 14/2021 s 16 substitutes s 10(1) and (2), effective 14 April 2023; s 10(3) is retained. The model corrects the s 10(1)(b) recipient to **the court and the other party**, versions the ten-day opposition procedure, links the application to an issued final s 6 order and binds applicant/notice identities. Original s 10(2) good-cause/complainant-voluntariness conditions are distinguished from the amended material-change/proper-service conditions. Code head `c0ea4bed8741c48aacd2fd7c77a5c356cfdd6170`; exact-head CI [51437413227](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51437413227) passed. Source note: `source/section-10-versioned-formalisation-2026-12-23.md`.
@@ -227,6 +230,10 @@ Act 14/2021 s 25 substituted s 19, effective 14 April 2023. \`Section19Versioned
 \`Section19FullRegulationCompliant\` links subject scope and s 19(2) procedure to the same date and Minister designation. The procedure requires parliamentary submission before Gazette publication, Finance consultation when State expenditure may result, and the correct versioned Finance office. Regulation-created offences require express creation and actual contravention/non-compliance; the imprisonment ceiling is one year and the model does not invent a combined fine/imprisonment option.
 
 Twelve statutory B1 s 19 source units have been checked against Act 116/1998, GG 19537 p. 20 and Act 14/2021 s 25, GG 45824 pp. 60–62. Exact-head full CI [51466728868](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51466728868) passed against code head \`aaeb3f1a700f7d5859b254e857ddbc79c8680e10\`. Source note: \`source/section-19-versioned-regulation-power-2026-12-24.md\`. AR-089 remains partial pending full delegated-instrument assessment and independent legal review.
+
+
+### Regulation 7(1A) — integrated Form 6A information flow
+The application, office-use record and respondent-service bundle are now linked to one application identity. The office-use record is assigned to the office-use destination; the respondent bundle is assigned to respondent service and contains no Form 6A fields. The rule applies from 7 March 2025. Positive and negative regressions cover valid flow, substituted application identity and non-empty respondent bundle. Code head `03344c1420eef205dd5e69aebd0214f53758d00a`; exact-head full CI [51479331611](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51479331611) passed. Source note: `source/regulation-7-form6a-integrated-information-flow-2026-12-24.md`. Actual ICMS/service-bundle integration and remaining D4 field semantics remain open.
 
 ## 8. Whole-Act completion gate
 
