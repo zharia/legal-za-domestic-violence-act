@@ -317,3 +317,8 @@ The B1 ledger's section 11 rows are now reconciled against the original Act 116/
 ### A1/B1 source-unit hierarchy reconciliation — section 12 (24 December 2026)
 
 The B1 ledger's section 12 rows are now reconciled against original Act 116/1998, GG 19537, printed p. 16, Act 14/2021 s 18, GG 45824, printed p. 54, and Proclamation R.117/2023. Act 14/2021 s 18 substitutes s 12(1) and (2) only; s 12(3) is retained. The hierarchy distinguishes the three alternative territorial connections, the unnumbered conclusion that a court in any qualifying area has jurisdiction to grant a DVA protection order, the no-specific-minimum-period rule and nationwide enforceability. The unnumbered conclusion has been added as a distinct B1 ledger row. Source note: `b1-primary-source-reconciliation-section-12-2026-12-24.md`. B2 AR-068, A1 global currency/discrepancy work and independent review remain open.
+
+
+### A1/B1 source-unit hierarchy reconciliation — section 13 (24 December 2026)
+
+The B1 ledger's section 13 component and labelled units are now reconciled against original Act 116/1998, GG 19537, printed p. 18, Act 14/2021 s 19, GG 45824, printed p. 54, and Proclamation R.117/2023. Act 14/2021 s 19 substitutes s 13(1) only; s 13(2) remains the original mandatory regulation-making duty. The hierarchy distinguishes immediate ordinary service, the shared-residence trigger and nested recipient-specific personal-hand-service branches, the conditional judicial alternative-service power, and the retained State financial-assistance scheme duty. Source note: `b1-primary-source-reconciliation-section-13-2026-12-24.md`. B2 AR-069–070, A1 global currency/discrepancy work and independent review remain open.
