@@ -2114,3 +2114,5 @@ Source/implementation record: source/section-5b-provider-chain-and-section-17-ac
 - [x] Add wrong-identity and under-age regressions.
 - [ ] Accept exact-head CI including executable inventory for `30fded1e769aeda2891b754697da4a678d790a5c`; workflow [51675816001](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51675816001) is queued.
 - [ ] Continue section 2A/2B source and consumer reconciliation; do not close the wider reporting audit or A1/A3 gates.
+
+**CI correction:** run 51675816001 failed during executable inventory because `WholeAct.lean` used the former section 2A reporter-link fields. Reconciled in `272e3a629ec7d96fae31029032149c3d313d5aa1`. Corrected exact-head CI [51676005079](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51676005079) is queued; keep acceptance unchecked until all stages pass.
