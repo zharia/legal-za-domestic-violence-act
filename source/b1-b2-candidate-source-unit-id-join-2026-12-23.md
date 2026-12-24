@@ -197,3 +197,8 @@ The candidate IDs attached to AR-042–AR-046 now have primary-source hierarchy 
 ## B1 source-hierarchy reconciliation — section 7 (24 December 2026)
 
 The candidate IDs attached to AR-050–AR-054 now have primary-source hierarchy dispositions in `source/b1-primary-source-reconciliation-section-7-2026-12-24.md`. This validates the locator and amendment-version layer only. B2 semantic acceptance remains open for the discretionary prohibition/condition powers, shared-residence proviso, cumulative/list conjunctions, s 7(4A) PTSAA referral/warrant/report/deeming/evidence chain, address privacy exception and child rule, child-contact alternatives, and s 7(7)'s no-refusal and limited-duration mechanisms.
+
+
+## B1 source-hierarchy reconciliation — section 8 (24 December 2026)
+
+The candidate IDs attached to AR-055–AR-058 now have primary-source hierarchy dispositions in `source/b1-primary-source-reconciliation-section-8-2026-12-24.md`. This validates locator and amendment-version structure only. B2/A5 remains open for the complete warrant lifecycle, including issue/suspension, duration/cancellation, replacement-warrant gateway, the SAPS arrest/notice alternatives, notice content and duplicate-original evidentiary effect, the four harm-assessment factors, and the distinct complainant charge-information duty.
