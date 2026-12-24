@@ -8651,6 +8651,39 @@ example :
     weaponForfeitureValueThresholdRand]
 
 
+
+/-! ## Section 9 weapon identity continuity regression -/
+
+def section9ContinuousWeaponIdentity : Section9WeaponIdentityChain := {
+  orderWeaponIdentity := 81
+  seizedWeaponIdentity := 81
+  markedWeaponIdentity := 81
+  custodyWeaponIdentity := 81
+  dispositionWeaponIdentity := 81
+}
+
+example :
+    Section9WeaponIdentityChainCompliant section9ContinuousWeaponIdentity := by
+  simp [Section9WeaponIdentityChainCompliant, section9ContinuousWeaponIdentity]
+
+def section9MisidentifiedMarkedWeapon : Section9WeaponIdentityChain :=
+  { section9ContinuousWeaponIdentity with markedWeaponIdentity := 82 }
+
+example :
+    ¬ Section9WeaponIdentityChainCompliant section9MisidentifiedMarkedWeapon := by
+  simp [Section9WeaponIdentityChainCompliant,
+    section9MisidentifiedMarkedWeapon, section9ContinuousWeaponIdentity]
+
+def section9MisidentifiedDispositionWeapon : Section9WeaponIdentityChain :=
+  { section9ContinuousWeaponIdentity with dispositionWeaponIdentity := 83 }
+
+example :
+    ¬ Section9WeaponIdentityChainCompliant
+      section9MisidentifiedDispositionWeapon := by
+  simp [Section9WeaponIdentityChainCompliant,
+    section9MisidentifiedDispositionWeapon, section9ContinuousWeaponIdentity]
+
+
 end DomesticViolenceAct
 
 
