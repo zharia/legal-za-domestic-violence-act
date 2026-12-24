@@ -18,6 +18,10 @@ For each item, record (1) authoritative source and version, (2) paragraph-level 
 
 
 
+## Latest A5 increment — section 1 weapon definition consumed by section 7(2)(a)(i) (24 December 2026)
+
+The s 1 “weapon” definition is now consumed by the discretionary s 7(2)(a)(i) seizure condition through `Section7WeaponDefinitionLink`. When the court imposes the condition, the model requires reasonable necessity, respondent possession/control, the same respondent and the same defined weapon identity. Both statutory definition limbs are tested: the six FCA-referenced categories and the residual-object likelihood route. The no-condition boundary remains discretionary. Actual seizure and the subsequent s 9 custody process remain separate events. Source note: `source/section-1-weapon-definition-section-7-seizure-condition-link-2026-12-24.md`. Code head `d5d58a7a91e0bcae77bdea579c082637c1328d98`; exact-head full CI pending. A5 remains partial; A1/A2/A3 and independent legal review remain open.
+
 ## Latest A1/B1 source increment — section 10 hierarchy (24 December 2026)
 
 The next B1 source tranche after section 9 has been completed for section 10. Act 14/2021 s 16 substitutes only s 10(1)–(2), effective 14 April 2023; s 10(3) is retained. The B1 ledger now records the parent-child hierarchy for all eight labelled units and maps them to existing Lean anchors without treating those pointers as semantic closure. Source note: `source/b1-primary-source-reconciliation-section-10-2026-12-24.md`; crosswalk updated. B2 AR-062–065 remain partial. No Lean code changed. A1 remains open.
