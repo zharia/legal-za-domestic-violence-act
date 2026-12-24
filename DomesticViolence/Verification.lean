@@ -1336,6 +1336,76 @@ example : RelationshipBasis.toStatutoryRoute .engagementDatingOrCustomaryRelatio
 example : RelationshipBasis.toStatutoryRoute .closeRelationshipAndSharedResidence =
     .closeRelationshipAndSharedResidence := rfl
 
+/-- The marriedUnderLawCustomOrReligion route accepts its own statutory factual limb. -/
+example : DomesticRelationshipEstablished {
+    complainantIdentity := 1
+    respondentIdentity := 2
+    route := .marriedUnderLawCustomOrReligion
+    marriedUnderLawCustomOrReligion := True
+    cohabitedInNatureOfMarriage := False
+    parentOrHadParentalResponsibility := False
+    familyRelatedByConsanguinityAffinityOrAdoption := False
+    engagementDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
+    courtConsidersCloseRelationship := False
+    sharedOrFormerlySharedResidence := False } := by
+  simp [DomesticRelationshipEstablished]
+
+/-- The cohabitingInNatureOfMarriage route accepts its own statutory factual limb. -/
+example : DomesticRelationshipEstablished {
+    complainantIdentity := 1
+    respondentIdentity := 2
+    route := .cohabitingInNatureOfMarriage
+    marriedUnderLawCustomOrReligion := False
+    cohabitedInNatureOfMarriage := True
+    parentOrHadParentalResponsibility := False
+    familyRelatedByConsanguinityAffinityOrAdoption := False
+    engagementDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
+    courtConsidersCloseRelationship := False
+    sharedOrFormerlySharedResidence := False } := by
+  simp [DomesticRelationshipEstablished]
+
+/-- The parentOrParentalResponsibility route accepts its own statutory factual limb. -/
+example : DomesticRelationshipEstablished {
+    complainantIdentity := 1
+    respondentIdentity := 2
+    route := .parentOrParentalResponsibility
+    marriedUnderLawCustomOrReligion := False
+    cohabitedInNatureOfMarriage := False
+    parentOrHadParentalResponsibility := True
+    familyRelatedByConsanguinityAffinityOrAdoption := False
+    engagementDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
+    courtConsidersCloseRelationship := False
+    sharedOrFormerlySharedResidence := False } := by
+  simp [DomesticRelationshipEstablished]
+
+/-- The familyConsanguinityAffinityAdoption route accepts its own statutory factual limb. -/
+example : DomesticRelationshipEstablished {
+    complainantIdentity := 1
+    respondentIdentity := 2
+    route := .familyConsanguinityAffinityAdoption
+    marriedUnderLawCustomOrReligion := False
+    cohabitedInNatureOfMarriage := False
+    parentOrHadParentalResponsibility := False
+    familyRelatedByConsanguinityAffinityOrAdoption := True
+    engagementDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
+    courtConsidersCloseRelationship := False
+    sharedOrFormerlySharedResidence := False } := by
+  simp [DomesticRelationshipEstablished]
+
+/-- The engagedDatingOrCustomaryOrIntimate route accepts its own statutory factual limb. -/
+example : DomesticRelationshipEstablished {
+    complainantIdentity := 1
+    respondentIdentity := 2
+    route := .engagedDatingOrCustomaryOrIntimate
+    marriedUnderLawCustomOrReligion := False
+    cohabitedInNatureOfMarriage := False
+    parentOrHadParentalResponsibility := False
+    familyRelatedByConsanguinityAffinityOrAdoption := False
+    engagementDatingCustomaryOrActualOrPerceivedIntimateRelationship := True
+    courtConsidersCloseRelationship := False
+    sharedOrFormerlySharedResidence := False } := by
+  simp [DomesticRelationshipEstablished]
+
 /-- The close-relationship domestic route is not established merely by
 asserting closeness: the court-assessment condition remains necessary. -/
 example : ¬ DomesticRelationshipEstablished {
