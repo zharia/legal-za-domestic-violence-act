@@ -518,26 +518,23 @@ Disposition: resolved narrowly. Exact-head CI passed in [run 51386327020](https:
 **Sources:** source/section-15-exact-gazette-collation.md; source/sections-5b-5c-electronic-communications.md; official Act 14/2021 PDF pp. 34–38 and 54.
 
 
-## U-077 — Section 17(3) cross-reference to section 5B(1)(a)–(d) does not identify the offence paragraphs — OPEN
+## U-077 — Section 17(3) / section 5B cross-reference — RESOLVED (24 December 2026)
 
-**Severity:** High  
-**Category:** A1 source discrepancy / B2 cross-provision semantic traceability  
-**Anchors:** DVA s 17(3), substituted by Act 14 of 2021 s 22, GG 45824 printed folio 56; DVA s 5B(1) and s 5B(11), inserted by Act 14 of 2021 s 8, GG 45824 printed pp. 34–38; effective 14 April 2023 under Proclamation R.117 of 2023.
+**Disposition:** Resolved as a repository source-note and Lean-model error; no enacted statutory cross-reference anomaly exists.
 
-**Observed source facts:**
-- The enacted s 17(3) wording in Act 14/2021 s 22 refers to an offence “referred to in section 5B(1)(a), (b), (c) or (d)”.
-- The official consolidated DVA text updated to GG 48419 reproduces that same s 5B(1) cross-reference.
-- Section 5B(1)(a)–(d) contains the gateway/direction information categories; it does not create the four provider offences.
-- The four electronic communications service provider/employee offences are created by s 5B(11)(a)–(d).
+**Prior erroneous claim:** An earlier source-note paragraph asserted that s 17(3), substituted by Act 14 of 2021 s 22, referred to s 5B(1)(a)–(d), while the four provider/employee offences were in s 5B(11)(a)–(d).
 
-**Issue:** the s 17(3) penalty provision appears to cross-refer to the wrong subsection. The apparent intended target may be s 5B(11)(a)–(d), but that is an interpretation, not the enacted wording. Do not silently substitute s 5B(11) for s 5B(1).
+**Primary-source re-check:** The official Act 14/2021 Gazette, s 22, printed p. 56, expressly states that s 17(3) refers to s 5B(11)(a), (b), (c) or (d). The same Gazette inserts s 5B(11)(a)–(d) as the four provider/employee offence paragraphs. The Department of Justice consolidation updated to GG 48419 reproduces the same s 5B(11) reference and offence paragraphs. The current working transcription was already correct.
 
-**Formalisation disposition:** `Section17ECSPEnactedReference` records the literal s 17(3) reference to s 5B(1)(a)–(d); `Section5BProviderOffenceReference` separately records the actual offence-creating s 5B(11)(a)–(d) paragraphs. `Section17ECSPOffenceFacts` continues to model the four offence elements by reference to their offence-creating s 5B(11) substance, but the s 17(3) penalty consequence is not asserted to apply automatically across the mismatch. This is an explicit source/interpretation boundary, not a correction.
+**Correction made:** The contradictory source-note claim, B1 hierarchy note and downstream AR-080 text have been corrected. `DomesticViolence/Offences.lean` now records the s 17(3) reference as s 5B(11)(a)–(d), and `Verification.lean` proves that the enacted reference maps exactly to the four offence-unit locators. The provider/employee penalty distinction remains unchanged.
 
-**Required closure:** independent South African legal interpretation of the enacted cross-reference, with a reasoned determination whether the textual reference is a drafting error, whether a court may read it as s 5B(11), and the consequence for prosecution/penalty application. Preserve both the original Gazette text and the interpreted position if resolved.
+**Source record:** `source/section-17-s5b-cross-reference-verification-correction-2026-12-24.md`; corrected collation `source/section-17-exact-gazette-collation.md`; corrected B1 note `source/section-17-b1-hierarchy-validation-2026-12-23.md`.
 
-**Sources:** `source/section-17-exact-gazette-collation.md`; Act 14/2021 s 8 and s 22, GG 45824; official consolidated DVA s 17(3): https://www.justice.gov.za/legislation/acts/1998-116.pdf.
+**Remaining work:** Exact-head full CI for the corrected model/verification is pending. Independent South African legal review of the overall s 17 offence/penalty formalisation remains outstanding, but no separate legal interpretation is required to resolve this particular cross-reference.
 
+**Primary authorities:**
+- Act 14 of 2021, ss 8 and 22, GG 45824, printed pp. 34–38 and 56: https://www.justice.gov.za/legislation/acts/2021-014.pdf
+- Department of Justice consolidated DVA, updated to GG 48419, ss 5B(11) and 17(3): https://www.justice.gov.za/legislation/acts/1998-116.pdf
 
 ## U-078 — Section 1(1)(a) harassment belief-clause scope — OPEN
 
