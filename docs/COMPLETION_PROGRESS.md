@@ -5966,3 +5966,10 @@ The accepted combined head includes:
 
 
 **Section 15 costs court-definition links accepted:** exact-head full CI [51686104347](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51686104347) passed for `4f6b1c5c31a83abd60cb1d693bfda8caed1c2391`, including executable model inventory. Both discretionary s 15(1) and mandatory s 15(2) links are accepted within their stated boundaries; U-076 and A5 remain partial.
+
+
+## 25 December 2026 — Section 17(1)(a) linked to issued section 7 order term
+
+**Work completed:** Added `Section17Section7OrderBreachLink` and its composed offence predicate. A s 17(1)(a) contravention now links to an issued s 7 protection order, a term included in that order, the same order/term identities and the respondent named in the order. Added positive and negative regressions for issuance, order identity, term identity, respondent identity and offence constructor.
+
+**Source:** `source/section-17-1-a-issued-order-term-breach-link-2026-12-25.md`. **Code head:** `97b4d8af63d62fe9716ef94eac9dc4cd98d9736e`. Exact-head CI pending. Full s 7 term semantics, criminal fault/proof and independent legal review remain open.
