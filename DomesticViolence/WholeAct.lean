@@ -295,35 +295,21 @@ abbrev FunctionaryReportCompliant := Section2ACompliant
 abbrev AdultReportAssessment := Section2BReportFacts
 abbrev AdultReportCompliant := Section2BCompliant
 
-/-- A section 2A report's occupational trigger must agree with the
-section 1 statutory functionary qualification. The reporting record asserts
-the reporter's status; the qualification record supplies the enacted route
-and any designation gates. -/
-structure Section2AFunctionaryDefinitionLink where
-  report : Section2AReportFacts
-  qualification : FunctionaryQualification
-
-def Section2AFunctionaryDefinitionLinkCoherent
-    (link : Section2AFunctionaryDefinitionLink) : Prop :=
-  (link.report.reporterIsFunctionary ↔ IsFunctionary link.qualification)
-
-def Section2AFunctionaryDefinitionLinkedCompliant
-    (link : Section2AFunctionaryDefinitionLink) : Prop :=
-  Section2AFunctionaryDefinitionLinkCoherent link ∧
-  Section2ACompliant link.report
-
+/-- Section 2A's functionary reporter is now represented by the
+reporting-module identity link. These projections keep the whole-Act
+qualification consumers aligned with that single canonical structure. -/
 theorem section2a_linked_compliance_preserves_qualification
     (link : Section2AFunctionaryDefinitionLink)
     (h : Section2AFunctionaryDefinitionLinkedCompliant link) :
-    IsFunctionary link.qualification ∧
-    Section2ACompliant link.report :=
-  ⟨h.1.mp h.2.1, h.2⟩
+    IsFunctionary link.reporterQualification ∧
+      Section2ACompliant link.facts :=
+  ⟨h.2.2, h.1⟩
 
 theorem section2a_linked_compliance_preserves_coherence
     (link : Section2AFunctionaryDefinitionLink)
     (h : Section2AFunctionaryDefinitionLinkedCompliant link) :
-    (link.report.reporterIsFunctionary ↔ IsFunctionary link.qualification) :=
-  h.1
+    (link.facts.reporterIsFunctionary ↔ IsFunctionary link.reporterQualification) :=
+  ⟨fun _ => h.2.2, fun _ => h.1.1⟩
 
 
 /-- When the medical-practitioner limb is the asserted section 1
@@ -347,13 +333,13 @@ def Section2AFunctionaryMedicalPractitionerDefinitionLinkedCompliant
     (link : Section2AFunctionaryMedicalPractitionerDefinitionLink) : Prop :=
   Section2AFunctionaryDefinitionLinkedCompliant link.functionaryLink ∧
   FunctionaryMedicalPractitionerRouteCoherent
-    link.functionaryLink.qualification link.medicalPractitioner
+    link.functionaryLink.reporterQualification link.medicalPractitioner
 
 theorem section2a_medical_practitioner_functionary_requires_hpa_registration
     (link : Section2AFunctionaryMedicalPractitionerDefinitionLink)
     (h : Section2AFunctionaryMedicalPractitionerDefinitionLinkedCompliant link)
     (hRoute :
-      link.functionaryLink.qualification.registeredMedicalPractitioner) :
+      link.functionaryLink.reporterQualification.registeredMedicalPractitioner) :
     IsDvaMedicalPractitioner link.medicalPractitioner :=
   (h.2 hRoute).2
 
@@ -375,12 +361,12 @@ def Section2AFunctionarySocialWorkerDefinitionLinkedCompliant
     (link : Section2AFunctionarySocialWorkerDefinitionLink) : Prop :=
   Section2AFunctionaryDefinitionLinkedCompliant link.functionaryLink ∧
   FunctionarySocialWorkerRouteCoherent
-    link.functionaryLink.qualification link.socialWorker
+    link.functionaryLink.reporterQualification link.socialWorker
 
 theorem section2a_social_worker_functionary_requires_registration
     (link : Section2AFunctionarySocialWorkerDefinitionLink)
     (h : Section2AFunctionarySocialWorkerDefinitionLinkedCompliant link)
-    (hRoute : link.functionaryLink.qualification.qualifiesAsSocialWorker) :
+    (hRoute : link.functionaryLink.reporterQualification.qualifiesAsSocialWorker) :
     IsDvaSocialWorker link.socialWorker :=
   (h.2 hRoute).2
 
@@ -401,12 +387,12 @@ def Section2AFunctionaryEducatorDefinitionLinkedCompliant
     (link : Section2AFunctionaryEducatorDefinitionLink) : Prop :=
   Section2AFunctionaryDefinitionLinkedCompliant link.functionaryLink ∧
   FunctionaryEducatorRouteCoherent
-    link.functionaryLink.qualification link.educator
+    link.functionaryLink.reporterQualification link.educator
 
 theorem section2a_educator_functionary_requires_statutory_qualification
     (link : Section2AFunctionaryEducatorDefinitionLink)
     (h : Section2AFunctionaryEducatorDefinitionLinkedCompliant link)
-    (hRoute : link.functionaryLink.qualification.educator) :
+    (hRoute : link.functionaryLink.reporterQualification.educator) :
     IsDvaEducator link.educator :=
   (h.2 hRoute).2
 
@@ -427,12 +413,12 @@ def Section2AFunctionaryCareGiverDefinitionLinkedCompliant
     (link : Section2AFunctionaryCareGiverDefinitionLink) : Prop :=
   Section2AFunctionaryDefinitionLinkedCompliant link.functionaryLink ∧
   FunctionaryCareGiverRouteCoherent
-    link.functionaryLink.qualification link.careGiver
+    link.functionaryLink.reporterQualification link.careGiver
 
 theorem section2a_care_giver_functionary_requires_statutory_qualification
     (link : Section2AFunctionaryCareGiverDefinitionLink)
     (h : Section2AFunctionaryCareGiverDefinitionLinkedCompliant link)
-    (hRoute : link.functionaryLink.qualification.careGiver) :
+    (hRoute : link.functionaryLink.reporterQualification.careGiver) :
     IsDvaCareGiver link.careGiver :=
   (h.2 hRoute).2
 
