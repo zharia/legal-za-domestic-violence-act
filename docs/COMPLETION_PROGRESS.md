@@ -5436,3 +5436,14 @@ The Regulation 28 increment is now verified at code head `035f053b4a4848fa124a8d
 Regulation 29 is verified at code head `b4a0d2a5a6dd9372f36282ea8f5e0268f6f67d51`. Exact-head full CI [51605267944](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51605267944) passed: pinned Lean build, proof-hole scan and executable model inventory. The model includes Form 37 content, the four respondent-area bases, both recipients, the 24-hour limit, Regulation 32 service returns, post-service ICMS capture and identity joins.
 
 The first implementation attempt exposed a forward-reference error because the Reg29 model consumed Reg32 definitions before their declaration. It was relocated after Reg32; the failed run [51604410476](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51604410476) and successful repair are recorded in the source note and handoff.
+
+
+## A1 / U-053 official-source refresh — 24 December 2026
+
+The live `main` preflight identified `2bb2110b1196f501b464c1bb284bad0258cafc26` as the code head before this documentation increment. Its exact-head Lean workflow [51609802029](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51609802029) completed successfully. The latest verified code increment remains Regulation 29; Regulations 30–31 already have preliminary structures and basic examples, but are downstream C/D work and are not the next controlling task while A1 remains open.
+
+The earliest incomplete checklist gate remains A1. The bounded official-copy/corrigendum check for Act 14 of 2021 s 2 was repeated against the Justice and OCJ Gazette-hosted copies and the South African Government Act entry/index. No separate official correction notice surfaced. The official Gazette continues to support the working text's retention of “stalking” within harassment, “education psychological services”, singular “electronic communication”, “irrespective of whether”, and “a directive”. The working statutory transcription and relevant Lean anchors were checked and remain aligned.
+
+Source records updated: `source/act14-section-1-official-copy-corrigendum-check.md`, `source/section-1-statutory-text-collation.md`, `docs/UNRESOLVED_ISSUES.md`, `docs/OUTSTANDING_WORK_CHECKLIST.md` and `README.md`.
+
+**Disposition:** this closes only the 24 December bounded official-source recheck. U-053 remains open for formal Department/Government Printer clarification or a later promulgated correction. A1 remains open; A3's s 6A commencement evidence, B1/B2 paragraph-level disposition, the rest of the operative Act semantics and independent South African legal review remain outstanding. No Lean code changed. The documentation commit's CI must be checked against its exact resulting head; the prior code-head run is not CI for this documentation commit.
