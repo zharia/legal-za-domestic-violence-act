@@ -8636,6 +8636,56 @@ example : ¬ Section7WeaponDefinitionLinkedCompliant
   simp [Section7WeaponDefinitionLinkedCompliant,
     section7ValidWeaponSeizureDefinitionLink, IsDvaWeapon]
 
+
+/-! ## Section 1 court definition → section 4(1) application consumer regressions -/
+
+def section4ValidCourtDefinitionLink : Section4CourtDefinitionLink :=
+  { application := {
+      applicantIsComplainant := True
+      exParte := True
+      prescribedForm := True
+      prescribedManner := True
+      courtHasJurisdiction := True
+    }
+    applicationCourtIdentity := 401
+    qualifiedCourtIdentity := 401
+    courtQualification := {
+      isMagistratesCourt := True
+      isForDistrict := True
+      contemplatedByMagistratesCourtsAct := True
+      districtIdentity := 40
+    } }
+
+example : Section4CourtDefinitionLinkedPermitted
+    section4ValidCourtDefinitionLink := by
+  simp [Section4CourtDefinitionLinkedPermitted, Section4ApplicationPermitted,
+    section4ValidCourtDefinitionLink, IsDvaCourt]
+
+example : ¬ Section4CourtDefinitionLinkedPermitted
+    { section4ValidCourtDefinitionLink with
+        courtQualification := {
+          section4ValidCourtDefinitionLink.courtQualification with
+          isMagistratesCourt := False
+        } } := by
+  simp [Section4CourtDefinitionLinkedPermitted, Section4ApplicationPermitted,
+    section4ValidCourtDefinitionLink, IsDvaCourt]
+
+example : ¬ Section4CourtDefinitionLinkedPermitted
+    { section4ValidCourtDefinitionLink with
+        applicationCourtIdentity := 402 } := by
+  simp [Section4CourtDefinitionLinkedPermitted, Section4ApplicationPermitted,
+    section4ValidCourtDefinitionLink, IsDvaCourt]
+
+example : ¬ Section4CourtDefinitionLinkedPermitted
+    { section4ValidCourtDefinitionLink with
+        application := {
+          section4ValidCourtDefinitionLink.application with
+          courtHasJurisdiction := False
+        } } := by
+  simp [Section4CourtDefinitionLinkedPermitted, Section4ApplicationPermitted,
+    section4ValidCourtDefinitionLink, IsDvaCourt]
+
+
 end DomesticViolenceAct
 
 
