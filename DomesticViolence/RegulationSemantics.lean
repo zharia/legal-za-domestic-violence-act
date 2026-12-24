@@ -1352,6 +1352,7 @@ structure Regulation23FinalProtectionOrder where
   issuedUnderCriminalProcedureActSection60_12 : Prop
   finalOrderForm29CorrespondsSubstantially : Prop
   finalOrderForm30CorrespondsSubstantially : Prop
+  criminalCourtOrderDealtWithAsActOrder : Prop
   criminalCourtRecordSubmittedToProtectionOrderClerk : Prop
   originalFinalOrderServedOnRespondent : Prop
   certifiedFinalOrderCopyServedOnComplainant : Prop
@@ -1360,12 +1361,15 @@ structure Regulation23FinalProtectionOrder where
 def Regulation23Compliant (o : Regulation23FinalProtectionOrder) : Prop :=
   (o.interimOrderWasIssued ∧
     ¬ o.issuedUnderCriminalProcedureActSection60_12 →
-      o.finalOrderForm29CorrespondsSubstantially) ∧
+      (o.finalOrderForm29CorrespondsSubstantially ∧
+       ¬ o.finalOrderForm30CorrespondsSubstantially)) ∧
   (¬ o.interimOrderWasIssued ∨
     o.issuedUnderCriminalProcedureActSection60_12 →
-      o.finalOrderForm30CorrespondsSubstantially) ∧
+      (o.finalOrderForm30CorrespondsSubstantially ∧
+       ¬ o.finalOrderForm29CorrespondsSubstantially)) ∧
   (o.issuedUnderCriminalProcedureActSection60_12 →
-    o.criminalCourtRecordSubmittedToProtectionOrderClerk) ∧
+    (o.criminalCourtOrderDealtWithAsActOrder ∧
+     o.criminalCourtRecordSubmittedToProtectionOrderClerk)) ∧
   o.originalFinalOrderServedOnRespondent ∧
   o.certifiedFinalOrderCopyServedOnComplainant ∧
   o.originalWarrantServedOnComplainant
