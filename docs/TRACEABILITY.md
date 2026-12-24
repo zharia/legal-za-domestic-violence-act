@@ -2344,3 +2344,8 @@ Section 15(1)–(2) court-definition composition is accepted at exact code head 
 ### Section 17(1)(d) — section 8(4)(a) affidavit identity continuity
 
 `Section17Section8AffidavitFalseStatementLink` binds the false-statement offence's affidavit alternative to the same breach affidavit presented with the warrant and to the complainant who made it. Material falsity and wilfulness remain cumulative; the separate declaration alternative and temporal versions are unchanged. Source: `source/section-17-1-d-section-8-affidavit-identity-link-2026-12-25.md`. Exact-head CI queued.
+
+
+### Section 17(1)(d) — declaration/application/declarant continuity
+
+`Section17ApplicationDeclarationFalseStatementLink` binds the post-3-April-2024 declaration alternative to the same DVA application and declarant, inheriting material-falsity and wilfulness from the versioned offence predicate. The affidavit route is separately joined to the s 8(4)(a) presented affidavit and complainant. Source: `source/section-17-1-d-declaration-application-identity-link-2026-12-25.md`. Combined code head `7a04203c82cfdd08350a0ca40e49d426addf2f39`; exact-head CI pending.
