@@ -15,8 +15,8 @@ Rows in the original extraction began as **Unassessed**. Bounded primary-source 
 
 - Whole-provision heading rows: 35.
 - Parenthesised locator candidates in the first extraction: 589.
-- Additional manually identified unnumbered operative source units: 3 (s 11(1)(a) exclusion proviso; s 12(1) jurisdictional conclusion; s 14 representation entitlement).
-- Total current ledger rows: 627 (the original 624-row extraction plus three unnumbered units).
+- Additional manually identified unnumbered operative source units: 4 (s 11(1)(a) exclusion proviso; s 12(1) jurisdictional conclusion; s 14 representation entitlement; s 16 appeal/review incorporation sentence).
+- Total current ledger rows: 628 (the original 624-row extraction plus four unnumbered units).
 
 | Act component | Rows (component heading + labelled and manually added unnumbered units) |
 |---|---:|
@@ -44,7 +44,7 @@ Rows in the original extraction began as **Unassessed**. Bounded primary-source 
 | 13. Service of documents | 8 |
 | 14. Legal representation | 2 |
 | 15. Orders as to costs of service and directions | 7 |
-| 16. Appeal and review | 1 |
+| 16. Appeal and review | 2 |
 | 17. Offences | 17 |
 | 18. Application of Act by prosecuting authority and members of South African Police Service | 17 |
 | 18A. Directives for clerks of court | 5 |
@@ -600,7 +600,8 @@ Rows in the original extraction began as **Unassessed**. Bounded primary-source 
 | `DVA:15-orders-as-to-costs-of-service-and-directions:L1863:(b)` | (b) | 1863 | obtaining of information as contemplated in section 5B(1)(b);  | **Validated: mandatory information-obtaining cost head** | `Section15MandatoryFinalOrderCosts; Section15MandatoryCostHead; Section15CostHeadLiteralCrossReference` | Sibling cost head; literal s 5B(1)(b) reference and described information-obtaining operation align. |
 | `DVA:15-orders-as-to-costs-of-service-and-directions:L1865:(c)` | (c) | 1865 | providing of the information referred to in section 5B(6); or  | **Validated: mandatory information-provision cost head; anomalous s 5B(6) reference** | `Section15MandatoryFinalOrderCosts; Section15MandatoryCostHead; Section15CostHeadLiteralCrossReference; Section15CostHeadReferenceMatchesDescribedOperation` | Literal s 5B(6) reference retained. Its enacted subject matter is removal/disablement, not provision of information; mismatch recorded under U-076, no correction inferred. |
 | `DVA:15-orders-as-to-costs-of-service-and-directions:L1867:(d)` | (d) | 1867 | removal of, or disabling of access to, electronic communication contemplated in section  | **Validated: mandatory removal/disablement cost head; anomalous s 5B(7) reference** | `Section15MandatoryFinalOrderCosts; Section15MandatoryCostHead; Section15CostHeadLiteralCrossReference; Section15CostHeadReferenceMatchesDescribedOperation` | Literal s 5B(7) reference retained. Its enacted subject matter is respondent notification, not removal/disablement; mismatch recorded under U-076, no correction inferred. |
-| `DVA:16-appeal-and-review:whole` | whole provision | 1871 | ## 16. Appeal and review | **Unassessed** | — | — |
+| `DVA:16-appeal-and-review:whole` | whole provision | 1871 | ## 16. Appeal and review | **Validated: substituted component heading** | — | Act 14/2021 s 21 substitutes the whole section; see `b1-primary-source-reconciliation-section-16-2026-12-24.md`. |
+| `DVA:16-appeal-and-review:L1872:incorporation` | unnumbered operative sentence | 1872 | The provisions in respect of appeal and review contemplated in the Magistrates' Courts Act, 1944 (Act 32 of 1944), and the Superior Courts Act, 2013 (Act No. 10 of 2013), apply to any proceedings in terms of this Act. | **Validated: versioned external-law incorporation/applicability rule** | `Section16AppealReviewFacts; Section16ExternalProcedureInterface; Section16VersionedAppealReviewFacts; Section16VersionedExternalProcedureInterface` | Sole operative sentence; original version references Supreme Court Act 1959, substituted version references Superior Courts Act 2013 from 14 Apr 2023. Gazette/DOJ consolidation citation variance retained. |
 | `DVA:17-offences:whole` | whole provision | 1877 | ## 17. Offences | **Unassessed** | — | — |
 | `DVA:17-offences:L1879:(1)` | (1) | 1879 | Notwithstanding the provisions of any other law, any person who—  | **Unassessed** | — | — |
 | `DVA:17-offences:L1881:(a)` | (a) | 1881 | contravenes any prohibition, condition, obligation or order imposed in terms of section 7;  | **Unassessed** | — | — |
@@ -737,3 +738,7 @@ The s 14 component heading and sole unnumbered operative sentence are reconciled
 ## Bounded primary-authority validation — section 15 (24 December 2026)
 
 The B1 ledger's section 15 component and labelled units are reconciled against the original Act 116/1998 and Act 14/2021 s 20, GG 45824, printed p. 54, commenced 14 April 2023 under Proclamation R.117/2023. Act 14/2021 s 20 substitutes the whole section. The hierarchy distinguishes discretionary conduct-based s 15(1) from mandatory respondent costs under s 15(2), with four sibling cost heads. The enacted s 5B(6)/(7) references in s 15(2)(c)/(d) are preserved and their apparent subject-matter mismatches recorded; no correction is inferred. Source note: b1-primary-source-reconciliation-section-15-2026-12-24.md. Existing Lean declarations are candidate consumers, not B2 closure.
+
+## Bounded primary-authority validation — section 16 (24 December 2026)
+
+The s 16 component heading and sole unnumbered operative sentence are reconciled against Act 14/2021 s 21, GG 45824, printed p. 54, and commencement on 14 April 2023 under Proclamation R.117/2023. The whole section is substituted; the original version references the Supreme Court Act 1959, while the current version references the Superior Courts Act 2013 and retains the Magistrates' Courts Act 1944. The enacted Gazette's express citation (Act 32 of 1944) is preserved in the working transcription and the discrepancy with the Department of Justice consolidation is recorded. The unnumbered incorporation sentence is now a distinct B1 row (DVA:16-appeal-and-review:L1872:incorporation). Source note: b1-primary-source-reconciliation-section-16-2026-12-24.md. Existing versioned Lean interfaces are candidate consumers; external appellate procedure and B2 closure remain open.
