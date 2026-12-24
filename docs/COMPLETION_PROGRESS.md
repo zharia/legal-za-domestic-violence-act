@@ -5794,3 +5794,11 @@ The s 17(3) reference model and regression were corrected in Offences.lean and V
 **Residual boundary:** A1 global source-currency/discrepancy disposition, remaining s 1 definition hierarchy, B1/B2 semantic review, A3 s 6A commencement evidence and independent legal review remain open.
 
 **Next source task:** reconcile the remaining s 1 definition source-unit hierarchy and legal-effect boundaries, reusing the already-completed definition-level source collations rather than repeating them.
+
+
+## 24 December 2026 — section 5B court-definition regression proof repair
+
+The exact-head run [51630188035](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51630188035) passed the full Lean build but failed in the no-adjournment regression proof, leaving the base fact's `courtAdjournsProceedings` field as an unsolved goal. The failure was in the proof script, not the model predicate. Updated the proof to reduce the structure-updated fact explicitly to `¬ False`; no statutory condition, actor attribution or model semantics changed.
+
+**Repair commit:** `e592d7247911f1e94f001aadc70c8892d8e79afc`.  
+**Exact-head full CI:** [51641669559](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51641669559) passed for that code head. Whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory all passed. The s 5B court-definition increment is verified at the corrected code head; A5 remains partial overall.
