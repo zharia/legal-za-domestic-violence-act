@@ -8,12 +8,22 @@ that constitutes an offence under any law. This remains distinct from the
 DVA's own s 3 arrest routes. -/
 structure ScheduleCPASection40Facts where
   reasonableSuspicionAssessment : ReasonableSuspicionAssessment
+  suspectedPersonIdentity : Nat
+  assessmentSubjectIdentity : Nat
+  suspectedActIdentity : Nat
+  assessmentActIdentity : Nat
   actContemplatedInSection1OfDomesticViolenceAct : Prop
   actConstitutesOffenceUnderAnyLaw : Prop
 
+/-- CPA s 40(1)(q) is a suspicion-based arrest ground. The assessment must
+concern the same person and the same alleged act represented by the statutory
+DVA/offence predicates; the model does not require proof that the person
+actually committed the act. -/
 def ScheduleCPASection40Ground (f : ScheduleCPASection40Facts) : Prop :=
   f.reasonableSuspicionAssessment.Determined ∧
     f.reasonableSuspicionAssessment.decisionMaker = .peaceOfficer ∧
+    f.assessmentSubjectIdentity = f.suspectedPersonIdentity ∧
+    f.assessmentActIdentity = f.suspectedActIdentity ∧
     f.actContemplatedInSection1OfDomesticViolenceAct ∧
     f.actConstitutesOffenceUnderAnyLaw
 
@@ -83,13 +93,29 @@ def ScheduleSuperiorCourtsActProceedingPermitted
   (f.subpoenaInCivilProceedingsServedOnJudge →
     f.requiredHeadOfCourtOrChiefJusticeConsentObtained)
 
-theorem schedule_cpa40_requires_all_three_elements
+theorem schedule_cpa40_requires_suspicion_actor_subject_act_and_legal_classification
     (f : ScheduleCPASection40Facts)
     (h : ScheduleCPASection40Ground f) :
     f.reasonableSuspicionAssessment.Determined ∧
       f.reasonableSuspicionAssessment.decisionMaker = .peaceOfficer ∧
+      f.assessmentSubjectIdentity = f.suspectedPersonIdentity ∧
+      f.assessmentActIdentity = f.suspectedActIdentity ∧
       f.actContemplatedInSection1OfDomesticViolenceAct ∧
       f.actConstitutesOffenceUnderAnyLaw := h
+
+theorem schedule_cpa40_rejects_substituted_suspected_person
+    (f : ScheduleCPASection40Facts)
+    (hMismatch : f.assessmentSubjectIdentity ≠ f.suspectedPersonIdentity) :
+    ¬ ScheduleCPASection40Ground f := by
+  intro h
+  exact hMismatch h.2.2.1
+
+theorem schedule_cpa40_rejects_substituted_suspected_act
+    (f : ScheduleCPASection40Facts)
+    (hMismatch : f.assessmentActIdentity ≠ f.suspectedActIdentity) :
+    ¬ ScheduleCPASection40Ground f := by
+  intro h
+  exact hMismatch h.2.2.2.1
 
 theorem schedule_pha_concurrent_application_is_permitted
     (f : SchedulePHASection1Facts)
