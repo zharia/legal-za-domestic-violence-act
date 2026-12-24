@@ -15,12 +15,12 @@ Rows in the original extraction began as **Unassessed**. Bounded primary-source 
 
 - Whole-provision heading rows: 35.
 - Parenthesised locator candidates in the first extraction: 589.
-- Additional manually identified unnumbered source units: 20 (eight prior operative units; the current s 20 operative sentence; four Schedule parent enactment groups; five Schedule amendment units; and the two distinct legal effects in s 22's single sentence).
-- Total current ledger rows: 644 (the original 624-row extraction plus twenty manually registered source units).
+- Additional manually identified unnumbered source units: 38 (20 previously registered units plus 17 long-title/Preamble/enacting-formula units and the separate Arrangement index unit).
+- Total current ledger rows: 662 (the original 624-row extraction plus 38 manually registered source units).
 
 | Act component | Rows (component heading + labelled and manually added unnumbered units) |
 |---|---:|
-| Preamble | 1 |
+| Preamble and front matter | 18 |
 | 1. Definitions | 128 |
 | 2. Duty to assist and inform complainant of rights | 4 |
 | 2A. Obligations of functionaries relating to domestic violence | 15 |
@@ -61,6 +61,24 @@ Rows in the original extraction began as **Unassessed**. Bounded primary-source 
 | Snapshot candidate ID | Locator label | Source line | Source excerpt (abbreviated) | B1 disposition | Lean anchor | Verification |
 |---|---|---:|---|---|---|---|
 | `DVA:preamble:whole` | whole provision | 37 | ## Preamble | **Unassessed** | — | — |
+| `DVA:long-title:L34` | long title | 34–35 | To provide for the issuing of protection orders with regard to domestic violence; and for matters connected therewith. | **Validated: Act subject/purpose descriptor; no independent operative rule** | — | Act 116/1998, GG 19537, printed folio 2; existing page-image checked retained-text collation; no amendment to long title identified in bounded five-Act corpus. |
+| `DVA:preamble:recognition:01:L39` | recognition 1 | 39–43 | Domestic violence is a serious social evil. | **Validated: interpretive recognition** | `PreambleRecognition.domesticViolenceIsSeriousSocialEvil` | Act 116/1998, GG 19537, printed folio 2; existing page-image checked collation; not an evidential presumption or offence element. |
+| `DVA:preamble:recognition:02:L39` | recognition 2 | 39–43 | High incidence of domestic violence within South African society. | **Validated: interpretive recognition** | `PreambleRecognition.highIncidenceInSouthAfricanSociety` | Act 116/1998, GG 19537, printed folio 2; existing page-image checked collation; not a statistical finding encoded as a case fact. |
+| `DVA:preamble:recognition:03:L39` | recognition 3 | 39–43 | Victims are among the most vulnerable members of society. | **Validated: interpretive recognition** | `PreambleRecognition.victimsAmongMostVulnerable` | Act 116/1998, GG 19537, printed folio 2; existing page-image checked collation; not a universal presumption about an individual. |
+| `DVA:preamble:recognition:04:L39` | recognition 4 | 39–43 | Domestic violence takes many forms. | **Validated: interpretive recognition** | `PreambleRecognition.domesticViolenceTakesManyForms` | Act 116/1998, GG 19537, printed folio 2; existing page-image checked collation; no independent conduct category created. |
+| `DVA:preamble:recognition:05:L39` | recognition 5 | 39–43 | Acts may be committed in a wide range of domestic relationships. | **Validated: interpretive recognition** | `PreambleRecognition.actsOccurAcrossWideRangeOfDomesticRelationships` | Act 116/1998, GG 19537, printed folio 2; existing page-image checked collation; operative definition remains s 1. |
+| `DVA:preamble:recognition:06:L39` | recognition 6 | 39–43 | Remedies previously available to victims have proved ineffective. | **Validated: interpretive recognition** | `PreambleRecognition.existingRemediesProvedIneffective` | Act 116/1998, GG 19537, printed folio 2; existing page-image checked collation; no remedial power inferred. |
+| `DVA:preamble:constitutional:01:L44` | constitutional regard 1 | 44–45 | Right to equality. | **Validated: constitutional interpretive regard** | `PreambleConstitutionalRegard.equality` | Act 116/1998, GG 19537, printed folio 2; existing page-image checked collation; no separate DVA cause of action inferred. |
+| `DVA:preamble:constitutional:02:L44` | constitutional regard 2 | 44–45 | Right to freedom and security of the person. | **Validated: constitutional interpretive regard** | `PreambleConstitutionalRegard.freedomAndSecurityOfPerson` | Act 116/1998, GG 19537, printed folio 2; existing page-image checked collation; constitutional text not reproduced or replaced by this recital. |
+| `DVA:preamble:international:01:L45` | international regard 1 | 45–48 | State commitments and obligations towards ending violence against women. | **Validated: international interpretive regard** | `PreambleInternationalRegard.endingViolenceAgainstWomen` | Act 116/1998, GG 19537, printed folio 2; existing page-image checked collation; treaty status/direct effect not determined here. |
+| `DVA:preamble:international:02:L45` | international regard 2 | 45–48 | State commitments and obligations towards ending violence against children. | **Validated: international interpretive regard** | `PreambleInternationalRegard.endingViolenceAgainstChildren` | Act 116/1998, GG 19537, printed folio 2; existing page-image checked collation; treaty status/direct effect not determined here. |
+| `DVA:preamble:international:03:L46` | named convention 1 | 46–48 | UN Convention on the Elimination of All Forms of Discrimination Against Women. | **Validated: named international referent in interpretive recital** | `PreambleInternationalRegard.cedawCommitment` | Act 116/1998, GG 19537, printed folio 2; existing page-image checked collation; no independent treaty obligation model inferred. |
+| `DVA:preamble:international:04:L46` | named convention 2 | 46–48 | UN Convention on the Rights of the Child. | **Validated: named international referent in interpretive recital** | `PreambleInternationalRegard.conventionOnRightsOfChildCommitment` | Act 116/1998, GG 19537, printed folio 2; existing page-image checked collation; no independent treaty obligation model inferred. |
+| `DVA:preamble:purpose:01:L51` | statutory purpose 1 | 51–54 | Afford victims maximum protection from domestic abuse that the law can provide. | **Validated: statutory purpose / interpretive context** | `PreamblePurpose.maximumProtectionFromDomesticAbuse` | Act 116/1998, GG 19537, printed folio 2; existing page-image checked collation; not a free-standing remedy or discretion. |
+| `DVA:preamble:purpose:02:L51` | statutory purpose 2 | 51–54 | Introduce measures ensuring relevant organs of State give full effect to the Act. | **Validated: State-implementation purpose** | `PreamblePurpose.measuresForOrgansOfStateToGiveFullEffect` | Act 116/1998, GG 19537, printed folio 2; existing page-image checked collation; actor-specific duties must be sourced to operative provisions. |
+| `DVA:preamble:purpose:03:L51` | statutory purpose 3 | 51–54 | Convey State commitment to elimination of domestic violence. | **Validated: statutory purpose / interpretive context** | `PreamblePurpose.stateCommitmentToEliminationOfDomesticViolence` | Act 116/1998, GG 19537, printed folio 2; existing page-image checked collation; no independent duty or offence inferred. |
+| `DVA:enacting-formula:L56` | enacting formula | 56 | BE IT THEREFORE ENACTED by the Parliament of the Republic of South Africa, as follows:— | **Validated: formal enactment formula; no substantive predicate** | — | Act 116/1998, GG 19537, printed folio 2; existing page-image checked retained-text collation. |
+| `DVA:arrangement-of-sections:L59` | Arrangement of Sections | 58–97 | Informational list of section numbers and titles. | **Validated: informational/navigation index; not an operative rule** | — | Inserted by Act 14/2021 s 1, GG 45824, printed folios 2 and 4; 34 entries; effective 14 Apr 2023 under Proclamation R.117/2023, GG 48419, printed folio 3. |
 | `DVA:1-definitions:whole` | whole provision | 100 | ## 1. Definitions | **Unassessed** | — | — |
 | `DVA:1-definitions:L102:(1)` | (1) | 102 | In this Act, unless the context indicates otherwise—  | **Unassessed** | — | — |
 | `DVA:1-definitions:L106:(a)` | (a) | 106 | manner; and  | **Unassessed** | — | — |
@@ -779,3 +797,8 @@ The current s 20 operative sentence is now a separate B1 source unit; it is the 
 ## Bounded primary-authority validation — sections 21 and 22 (24 December 2026)
 
 Sections 21 and 22 are original Act text; no amendment was identified in the bounded five-Act corpus. Section 21(1) is the limited repeal of PFVA ss 1, 2, 3, 6 and 7; s 21(2) is the associated deeming rule for applications, proceedings and interdicts under those provisions. Section 22's single operative sentence is split into two source units by legal effect: short-title designation and proclamation-based commencement. Proclamation R.97 fixes the actual commencement date at 15 December 1999. The possible extra restriction created by the Lean model's pending-at-commencement field is recorded as U-081, not treated as enacted wording. Source note: `b1-primary-source-reconciliation-sections-21-and-22-2026-12-24.md`.
+
+
+## Front-matter source reconciliation — 24 December 2026
+
+The long title, 15 Preamble propositions and enacting formula are primary-source anchored to Act 116/1998, GG 19537, printed folio 2. The existing page-image checked collation is reused. The Arrangement is separately anchored to Act 14/2021 s 1, GG 45824, printed folios 2 and 4, effective 14 April 2023 under Proclamation R.117/2023. It has 34 entries; the Preamble is not part of the Arrangement and is counted separately in the 35-component inventory. See `b1-primary-source-reconciliation-preamble-and-arrangement-2026-12-24.md`.
