@@ -345,17 +345,19 @@ def Section5BRemovalChallengeProviderIdentityLinked
     (link : Section5BRemovalChallengeProviderIdentityLink) : Prop :=
   Section5BRemovalChallengeInTime link.facts ∧
     Section5BRemovalChallengeCompliant link.facts ∧
-    link.removalOrderRecipientIdentity = link.providerServedWithOrderIdentity ∧
-    link.removalOrderRecipientIdentity = link.challengeApplicantProviderIdentity ∧
-    (link.facts.courtVariesOrSetsAside →
-      link.removalOrderRecipientIdentity = link.outcomeNotifiedProviderIdentity)
+    (link.facts.providerAppliesToVaryOrSetAside →
+      (link.removalOrderRecipientIdentity = link.providerServedWithOrderIdentity ∧
+        link.removalOrderRecipientIdentity = link.challengeApplicantProviderIdentity ∧
+        (link.facts.courtVariesOrSetsAside →
+          link.removalOrderRecipientIdentity = link.outcomeNotifiedProviderIdentity)))
 
 theorem section5b_removal_challenge_preserves_provider_identity
     (link : Section5BRemovalChallengeProviderIdentityLink)
-    (h : Section5BRemovalChallengeProviderIdentityLinked link) :
+    (h : Section5BRemovalChallengeProviderIdentityLinked link)
+    (hApplies : link.facts.providerAppliesToVaryOrSetAside) :
     link.removalOrderRecipientIdentity = link.providerServedWithOrderIdentity ∧
       link.removalOrderRecipientIdentity = link.challengeApplicantProviderIdentity :=
-  ⟨h.2.2.1, h.2.2.2.1⟩
+  ⟨(h.2.2 hApplies).1, (h.2.2 hApplies).2.1⟩
 
 /-- Section 5B(6)(c): where further affidavit evidence is received on a
 provider's challenge, the record entry must identify that same affidavit.
