@@ -102,9 +102,7 @@ structure DomesticRelationshipEvidence where
   parentOrHadParentalResponsibility : Prop
   familyRelatedByConsanguinityAffinityOrAdoption : Prop
   engagementDatingCustomaryOrActualOrPerceivedIntimateRelationship : Prop
-  courtConsidersCloseRelationship : Prop
-  /-- Typed judicial assessment: the legacy flag above is not sufficient
-  without a valid assessment record over the statutory criteria. -/
+  /-- Typed court assessment over the statutory close-relationship criteria. -/
   closeRelationshipAssessment : Option CloseRelationshipJudicialAssessment := none
   sharedOrFormerlySharedResidence : Prop
 
@@ -122,7 +120,6 @@ def DomesticRelationshipEstablished
   | .engagedDatingOrCustomaryOrIntimate =>
       e.engagementDatingCustomaryOrActualOrPerceivedIntimateRelationship
   | .closeRelationshipAndSharedResidence =>
-      e.courtConsidersCloseRelationship ∧
       (∃ assessment, e.closeRelationshipAssessment = some assessment ∧
         assessment.Valid) ∧
       e.sharedOrFormerlySharedResidence
@@ -131,9 +128,8 @@ theorem close_relationship_route_requires_court_assessment_and_shared_residence
     (e : DomesticRelationshipEvidence)
     (h : DomesticRelationshipEstablished e)
     (hr : e.route = .closeRelationshipAndSharedResidence) :
-    e.courtConsidersCloseRelationship ∧
-      (∃ assessment, e.closeRelationshipAssessment = some assessment ∧
-        assessment.Valid) ∧
+    (∃ assessment, e.closeRelationshipAssessment = some assessment ∧
+      assessment.Valid) ∧
       e.sharedOrFormerlySharedResidence := by
   simp [DomesticRelationshipEstablished, hr] at h
   exact h
