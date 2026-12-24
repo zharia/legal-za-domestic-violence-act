@@ -82,12 +82,13 @@ must be the same identified person whose qualification satisfies one of
 the statutory functionary routes in section 1. -/
 structure Section2AFunctionaryDefinitionLink where
   facts : Section2AReportFacts
+  reporterIdentity : Nat
   reporterQualification : FunctionaryQualification
 
 def Section2AFunctionaryDefinitionLinkedCompliant
     (link : Section2AFunctionaryDefinitionLink) : Prop :=
   Section2ACompliant link.facts ∧
-    (∃ identity, link.facts.reporterIdentity = some identity) ∧
+    link.facts.reporterIdentity = some link.reporterIdentity ∧
     IsFunctionary link.reporterQualification
 
 theorem section2a_reporter_requires_defined_functionary_qualification
@@ -99,7 +100,7 @@ theorem section2a_reporter_requires_defined_functionary_qualification
 theorem section2a_functionary_reporter_requires_identity
     (link : Section2AFunctionaryDefinitionLink)
     (h : Section2AFunctionaryDefinitionLinkedCompliant link) :
-    ∃ identity, link.facts.reporterIdentity = some identity :=
+    link.facts.reporterIdentity = some link.reporterIdentity :=
   h.2.1
 
 /-- Section 2B(1) distinguishes an individual social worker from the South
