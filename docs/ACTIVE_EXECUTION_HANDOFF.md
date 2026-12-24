@@ -956,3 +956,8 @@ The s 5B(11)(d) route now distinguishes a missing notification event from a noti
 ## Verification correction — section 5B regression proof fixtures (24 December 2026)
 
 Exact-head workflow 51668447468 for code head 21150761a1cca1bae3af0dc24d4a3d95f299cb87 passed the full Lean build but failed in executable model inventory on five section 5B regression fixtures using decide without synthesized Decidable instances. The fixtures now use explicit simp proofs against the relevant predicates. Latest code head: 9d5418775c30380a9fabbfa9fecde2365aeb8123. Exact-head CI for this latest head is pending; do not accept the tranche yet.
+
+
+## Exact-head CI poll — 24 December 2026
+
+For code head 9d5418775c30380a9fabbfa9fecde2365aeb8123, exact-head run [51668639898](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51668639898) has passed whitespace validation, proof-hole scan, Lake resolution and full Lean build. The executable model inventory remains in progress. This is not yet a full CI acceptance.
