@@ -12,7 +12,11 @@ The next task must be selected from the [controlling checklist](docs/OUTSTANDING
 
 
 
-## Latest A1/B1 source increment — section 18 hierarchy (24 December 2026)
+## Latest A1/B1 source increment — section 18A hierarchy (24 December 2026)
+
+Section 18A's four inserted subsections are reconciled: Director-General directive issuance and Gazette publication, Ministerial prior Parliamentary submission, disciplinary-content requirement, and like-manner amendment/withdrawal. Its 14 April 2023 commencement remains distinct from s 19A's earlier commencement and 12-month deadline. Source note: [section 18A B1 source reconciliation](source/b1-primary-source-reconciliation-section-18a-2026-12-24.md). No Lean code changed in this source tranche.
+
+## Previous A1/B1 source increment — section 18 hierarchy (24 December 2026)
 
 The B1 ledger now reconciles s 18's component-specific history across Act 1/2011 and Act 14/2021. It distinguishes the current 2021 text in s 18(1), (2) and (4)(a), retained 2011 text in s 18(4)(b) and s 18(5)(c)–(d), and original text in s 18(3) and s 18(5)(a)–(b). The two unnumbered s 18(1) scope and authorisation clauses are separate B1 units. The enacted s 18(5)(d)(iii)-only text is preserved against the later display variance. Source note: [section 18 B1 source reconciliation](source/b1-primary-source-reconciliation-section-18-2026-12-24.md). No Lean code changed in this source tranche.
 
