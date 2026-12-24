@@ -1423,19 +1423,19 @@ example : DomesticRelationshipEstablished {
     parentOrHadParentalResponsibility := False
     familyRelatedByConsanguinityAffinityOrAdoption := False
     engagementDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
-          closeRelationshipAssessment := some {
-            evidence := {
-              trustEvidence := True
-              dependenceOrCommitmentEvidence := False
-              durationEvidence := False
-              contactFrequencyEvidence := False
-              intimacyEvidence := False }
-            trustCriterionConsidered := True
-            dependenceAndCommitmentCriterionConsidered := False
-            durationCriterionConsidered := False
-            contactFrequencyCriterionConsidered := False
-            intimacyCriterionConsidered := False
-            courtDeterminesRelationshipClose := True }
+    closeRelationshipAssessment := some {
+      evidence := {
+        trustEvidence := True
+        dependenceOrCommitmentEvidence := False
+        durationEvidence := False
+        contactFrequencyEvidence := False
+        intimacyEvidence := False }
+      trustCriterionConsidered := True
+      dependenceAndCommitmentCriterionConsidered := False
+      durationCriterionConsidered := False
+      contactFrequencyCriterionConsidered := False
+      intimacyCriterionConsidered := False
+      courtDeterminesRelationshipClose := True }
     sharedOrFormerlySharedResidence := True } := by
   simp [DomesticRelationshipEstablished,
     CloseRelationshipJudicialAssessment.Valid,
@@ -1468,19 +1468,19 @@ example : ¬ DomesticRelationshipEstablished {
     parentOrHadParentalResponsibility := False
     familyRelatedByConsanguinityAffinityOrAdoption := False
     engagementDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
-          closeRelationshipAssessment := some {
-            evidence := {
-              trustEvidence := True
-              dependenceOrCommitmentEvidence := False
-              durationEvidence := False
-              contactFrequencyEvidence := False
-              intimacyEvidence := False }
-            trustCriterionConsidered := True
-            dependenceAndCommitmentCriterionConsidered := False
-            durationCriterionConsidered := False
-            contactFrequencyCriterionConsidered := False
-            intimacyCriterionConsidered := False
-            courtDeterminesRelationshipClose := True }
+    closeRelationshipAssessment := some {
+      evidence := {
+        trustEvidence := True
+        dependenceOrCommitmentEvidence := False
+        durationEvidence := False
+        contactFrequencyEvidence := False
+        intimacyEvidence := False }
+      trustCriterionConsidered := True
+      dependenceAndCommitmentCriterionConsidered := False
+      durationCriterionConsidered := False
+      contactFrequencyCriterionConsidered := False
+      intimacyCriterionConsidered := False
+      courtDeterminesRelationshipClose := True }
     sharedOrFormerlySharedResidence := False } := by
   simp [DomesticRelationshipEstablished,
     CloseRelationshipJudicialAssessment.Valid,
