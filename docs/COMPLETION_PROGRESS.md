@@ -6002,3 +6002,6 @@ The accepted combined head includes:
 **Work completed:** Added `Section17Section8AffidavitFalseStatementLink` and its composed offence predicate. The s 17(1)(d) affidavit route now requires the same affidavit to be presented with the warrant under s 8(4), and the affidavit maker to be the complainant. Material falsity and wilfulness remain cumulative; the declaration alternative and temporal versions remain distinct. Regressions cover positive same-affidavit/same-complainant case, wrong affidavit, wrong maker and non-presentation.
 
 **Source:** `source/section-17-1-d-section-8-affidavit-identity-link-2026-12-25.md`. **Code head:** `314e56d903f939761ea23a91aead63d1b1746935`. Exact-head CI queued. Declaration document/application identity and criminal proof remain open.
+
+
+**Section 17(1)(d) declaration companion:** added `Section17ApplicationDeclarationEvidence` and `Section17ApplicationDeclarationFalseStatementLink`. The declaration route now correlates the same declaration, DVA application and declarant, and is gated to 3 April 2024 commencement. Regressions cover identity mismatch, non-DVA application and pre-commencement conduct. Source: `source/section-17-1-d-declaration-application-identity-link-2026-12-25.md`. Combined code head `7a04203c82cfdd08350a0ca40e49d426addf2f39`; exact-head CI pending.
