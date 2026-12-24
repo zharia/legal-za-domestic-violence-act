@@ -1146,6 +1146,42 @@ theorem section3_assistance_rejects_identity_mismatch
       link.qualificationIdentity ≠ link.facts.peaceOfficerIdentity) : False :=
   hMismatch ((h.2 h.1.1).1)
 
+
+/-- Section 3(3) is not a freestanding assistance duty for every peace
+officer. Its actor is the peace officer contemplated in section 3(1) or (2).
+This link joins the assistance event to one of those arrest-route events and
+requires the same officer identity across both records. -/
+structure Section3AssistanceArrestLink where
+  assistance : Section3AssistanceDefinitionLink
+  arrestFacts : Section3ArrestFacts
+
+def Section3AssistanceArrestLinkedCompliant
+    (link : Section3AssistanceArrestLink) : Prop :=
+  Section3AssistanceDefinitionLinkedCompliant link.assistance ∧
+    (Section3MayArrest link.arrestFacts ∨ Section3MustArrest link.arrestFacts) ∧
+    link.assistance.facts.peaceOfficerIdentity =
+      link.arrestFacts.peaceOfficerIdentity
+
+theorem section3_assistance_actor_is_contemplated_in_subsection_one_or_two
+    (link : Section3AssistanceArrestLink)
+    (h : Section3AssistanceArrestLinkedCompliant link) :
+    Section3MayArrest link.arrestFacts ∨ Section3MustArrest link.arrestFacts :=
+  h.2.1
+
+theorem section3_assistance_and_arrest_share_officer_identity
+    (link : Section3AssistanceArrestLink)
+    (h : Section3AssistanceArrestLinkedCompliant link) :
+    link.assistance.facts.peaceOfficerIdentity =
+      link.arrestFacts.peaceOfficerIdentity :=
+  h.2.2
+
+theorem section3_assistance_rejects_different_arresting_officer
+    (link : Section3AssistanceArrestLink)
+    (h : Section3AssistanceArrestLinkedCompliant link)
+    (hMismatch : link.assistance.facts.peaceOfficerIdentity ≠
+      link.arrestFacts.peaceOfficerIdentity) : False :=
+  hMismatch h.2.2
+
 /-- A service event under the Act is performed by one of the three
 statutory actors. The selected actor's section 1 qualification is linked to
 the same section 13 service facts; a peace officer additionally requires
