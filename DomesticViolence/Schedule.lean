@@ -30,33 +30,37 @@ def ScheduleCPASection40Ground (f : ScheduleCPASection40Facts) : Prop :=
 /-- Schedule amendment to Firearms Control Act Schedule 2 item 7(e):
 the relevant disqualification category includes orders under either the
 Domestic Violence Act or Protection from Harassment Act. -/
-inductive ScheduleFirearmsOrderBasis
+inductive ScheduleFirearmsOffenceBasis
   | domesticViolenceAct
   | protectionFromHarassmentAct
   deriving DecidableEq, Repr
 
-structure ScheduleFirearmsDisqualificationFacts where
-  orderBasis : ScheduleFirearmsOrderBasis
-  disqualifiedPersonIdentity : Nat
-  orderSubjectIdentity : Nat
-  orderIssuedAgainstPerson : Prop
+structure ScheduleFirearmsUnfitnessEnquiryFacts where
+  offenceBasis : ScheduleFirearmsOffenceBasis
+  offenceIsCrimeOrOffence : Prop
+  personSubjectToEnquiryIdentity : Nat
+  offenceAccusedIdentity : Nat
 
-/-- The amended firearms category requires the qualifying DVA/PHA order to
-be issued against the same person whose disqualification is being assessed. -/
-def ScheduleFirearmsDisqualificationGround
-    (f : ScheduleFirearmsDisqualificationFacts) : Prop :=
-  f.orderIssuedAgainstPerson ∧
-    f.orderSubjectIdentity = f.disqualifiedPersonIdentity
+/-- DVA Schedule 2 item 7(e) places a crime or offence under either the
+DVA or PHA within the Firearms Control Act Schedule 2 list of offences
+giving rise to an unfitness enquiry. The offence must concern the same
+accused person who is the subject of that enquiry. It is not a protection-
+order ground and does not import the separate sentencing qualification
+used in Schedule 2 item 7(a)–(d). -/
+def ScheduleFirearmsUnfitnessEnquiryGround
+    (f : ScheduleFirearmsUnfitnessEnquiryFacts) : Prop :=
+  f.offenceIsCrimeOrOffence ∧
+    f.offenceAccusedIdentity = f.personSubjectToEnquiryIdentity
 
-theorem schedule_firearms_order_subject_is_disqualified_person
-    (f : ScheduleFirearmsDisqualificationFacts)
-    (h : ScheduleFirearmsDisqualificationGround f) :
-    f.orderSubjectIdentity = f.disqualifiedPersonIdentity := h.2
+theorem schedule_firearms_offence_person_is_enquiry_subject
+    (f : ScheduleFirearmsUnfitnessEnquiryFacts)
+    (h : ScheduleFirearmsUnfitnessEnquiryGround f) :
+    f.offenceAccusedIdentity = f.personSubjectToEnquiryIdentity := h.2
 
-theorem schedule_firearms_rejects_substituted_order_subject
-    (f : ScheduleFirearmsDisqualificationFacts)
-    (hMismatch : f.orderSubjectIdentity ≠ f.disqualifiedPersonIdentity) :
-    ¬ ScheduleFirearmsDisqualificationGround f := by
+theorem schedule_firearms_rejects_substituted_offence_accused
+    (f : ScheduleFirearmsUnfitnessEnquiryFacts)
+    (hMismatch : f.offenceAccusedIdentity ≠ f.personSubjectToEnquiryIdentity) :
+    ¬ ScheduleFirearmsUnfitnessEnquiryGround f := by
   intro h
   exact hMismatch h.2
 
