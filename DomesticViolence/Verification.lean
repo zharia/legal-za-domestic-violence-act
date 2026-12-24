@@ -10963,7 +10963,18 @@ example :
         reportRecordsInjuryOrThreat := True
         reportRecordsPropertyDamageOrThreat := True
         reportRecordsAnimalHarmOrThreat := True
-        reportRecordsMedicalAndShelterReferrals := True
+        complainantAppearedHurtOrThreatened := False
+        reportRecordsInformationGivenWhenHurtOrThreatened := False
+        medicalAssistanceReferralInformationGiven := False
+        reportRecordsMedicalAssistanceReferralInformation := False
+        shelterReferralInformationGiven := False
+        reportRecordsShelterReferralInformation := False
+        criminalComplaintOpeningInformationGiven := False
+        reportRecordsCriminalComplaintOpeningInformation := False
+        reportFiledWithin48HoursAfterNoticePeriodExpires := True
+        singleForm11UsedForEveryComplainantContact := True
+        singleForm11RecordsOutcomeOfSafetyMonitoring := True
+        clerkCapturesReportOnICMS := True
         identityLink := {
           assignedMemberIdentity := 100
           memberWhoAttemptsServiceIdentity := 100
@@ -11017,7 +11028,18 @@ example :
         reportRecordsInjuryOrThreat := True
         reportRecordsPropertyDamageOrThreat := True
         reportRecordsAnimalHarmOrThreat := True
-        reportRecordsMedicalAndShelterReferrals := True
+        complainantAppearedHurtOrThreatened := False
+        reportRecordsInformationGivenWhenHurtOrThreatened := False
+        medicalAssistanceReferralInformationGiven := False
+        reportRecordsMedicalAssistanceReferralInformation := False
+        shelterReferralInformationGiven := False
+        reportRecordsShelterReferralInformation := False
+        criminalComplaintOpeningInformationGiven := False
+        reportRecordsCriminalComplaintOpeningInformation := False
+        reportFiledWithin48HoursAfterNoticePeriodExpires := True
+        singleForm11UsedForEveryComplainantContact := True
+        singleForm11RecordsOutcomeOfSafetyMonitoring := True
+        clerkCapturesReportOnICMS := True
         identityLink := {
           assignedMemberIdentity := 100
           memberWhoAttemptsServiceIdentity := 100
@@ -11070,7 +11092,18 @@ example :
         reportRecordsInjuryOrThreat := True
         reportRecordsPropertyDamageOrThreat := True
         reportRecordsAnimalHarmOrThreat := True
-        reportRecordsMedicalAndShelterReferrals := True
+        complainantAppearedHurtOrThreatened := False
+        reportRecordsInformationGivenWhenHurtOrThreatened := False
+        medicalAssistanceReferralInformationGiven := False
+        reportRecordsMedicalAssistanceReferralInformation := False
+        shelterReferralInformationGiven := False
+        reportRecordsShelterReferralInformation := False
+        criminalComplaintOpeningInformationGiven := False
+        reportRecordsCriminalComplaintOpeningInformation := False
+        reportFiledWithin48HoursAfterNoticePeriodExpires := True
+        singleForm11UsedForEveryComplainantContact := True
+        singleForm11RecordsOutcomeOfSafetyMonitoring := True
+        clerkCapturesReportOnICMS := True
         identityLink := {
           assignedMemberIdentity := 100
           memberWhoAttemptsServiceIdentity := 100
@@ -11095,6 +11128,36 @@ example :
   simp [Regulation10Compliant, Regulation10OperationalCompliant,
     Regulation10IdentityLinked]
 
+/-- Regulation 10(7): the member's Form 11 report must be filed within
+48 hours after expiry of the period stated in the safety-monitoring notice. -/
+example (w : Regulation10SafetyMonitoringWorkflow)
+    (h : Regulation10Compliant w) :
+    w.reportFiledWithin48HoursAfterNoticePeriodExpires :=
+  regulation10_report_filing_deadline_is_48_hours_after_notice_period
+    w h.2.1
+
+/-- Regulation 10(7)(c)–(d): one Form 11 covers every complainant contact
+and the safety-monitoring outcome, and the clerk captures it on ICMS. -/
+example (w : Regulation10SafetyMonitoringWorkflow)
+    (h : Regulation10Compliant w) :
+    w.singleForm11UsedForEveryComplainantContact ∧
+      w.singleForm11RecordsOutcomeOfSafetyMonitoring ∧
+      w.clerkCapturesReportOnICMS := by
+  have hSingle := regulation10_single_form11_covers_every_contact_and_outcome
+    w h.2.1
+  exact ⟨hSingle.1, hSingle.2,
+    regulation10_clerk_captures_form11_on_icms w h.2.1⟩
+
+/-- Regulation 10(7)(b)(iii): if the complainant appeared hurt or threatened,
+the report records what information was given. It does not assume every
+possible referral was made. -/
+example (w : Regulation10SafetyMonitoringWorkflow)
+    (h : Regulation10Compliant w)
+    (hHurtOrThreatened : w.complainantAppearedHurtOrThreatened) :
+    w.reportRecordsInformationGivenWhenHurtOrThreatened :=
+  regulation10_report_records_information_when_hurt_or_threatened
+    w h.2.1 hHurtOrThreatened
+
 /-- Regulation 10: the assigned member must contact the complainant for
 whereabouts assistance whenever the application or notice could not be
 served, regardless of the eventual service outcome. -/
@@ -11112,7 +11175,7 @@ example (w : Regulation10SafetyMonitoringWorkflow)
         w.identityLink.memberWhoAttemptsServiceIdentity) :
     ¬ Regulation10Compliant w := by
   intro h
-  exact hMismatch h.2.1
+  exact hMismatch h.2.2.1
 
 /-- Regulation 10: the Form 11 report must concern the same complainant
 who was contacted on receipt of the notice. -/
@@ -11122,7 +11185,7 @@ example (w : Regulation10SafetyMonitoringWorkflow)
         w.identityLink.complainantContactedOnReceiptIdentity) :
     ¬ Regulation10Compliant w := by
   intro h
-  have hLinked := h.2
+  have hLinked := h.2.2
   rcases hLinked with ⟨_, _, _, _, _, _, hComplainant, _, _, _, _, _⟩
   exact hMismatch hComplainant
 
@@ -11134,7 +11197,7 @@ example (w : Regulation10SafetyMonitoringWorkflow)
         w.identityLink.form11NoticeIdentity) :
     ¬ Regulation10Compliant w := by
   intro h
-  have hLinked := h.2
+  have hLinked := h.2.2
   rcases hLinked with ⟨_, _, _, _, _, _, _, _, _, _, _, hNotice⟩
   exact hMismatch hNotice
 

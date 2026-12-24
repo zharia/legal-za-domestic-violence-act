@@ -522,7 +522,18 @@ structure Regulation10SafetyMonitoringWorkflow where
   reportRecordsInjuryOrThreat : Prop
   reportRecordsPropertyDamageOrThreat : Prop
   reportRecordsAnimalHarmOrThreat : Prop
-  reportRecordsMedicalAndShelterReferrals : Prop
+  complainantAppearedHurtOrThreatened : Prop
+  reportRecordsInformationGivenWhenHurtOrThreatened : Prop
+  medicalAssistanceReferralInformationGiven : Prop
+  reportRecordsMedicalAssistanceReferralInformation : Prop
+  shelterReferralInformationGiven : Prop
+  reportRecordsShelterReferralInformation : Prop
+  criminalComplaintOpeningInformationGiven : Prop
+  reportRecordsCriminalComplaintOpeningInformation : Prop
+  reportFiledWithin48HoursAfterNoticePeriodExpires : Prop
+  singleForm11UsedForEveryComplainantContact : Prop
+  singleForm11RecordsOutcomeOfSafetyMonitoring : Prop
+  clerkCapturesReportOnICMS : Prop
   identityLink : Regulation10IdentityLink
 
 /-- Regulation 10(5)(b) and (7): the assigned member remains the actor for
@@ -581,16 +592,62 @@ def Regulation10OperationalCompliant
   (w.respondentWasServed ↔
     ¬ w.respondentStillCouldNotBeServedDespiteAssistance) ∧
   w.clerkNotifiesComplainantImmediatelyOfServiceOrNonService ∧
-  w.clerkUploadsNoticeAndReturnInformationToRepository ∧
+  w.clerkUploadsNoticeAndReturnInformationToRepository
+
+/-- Regulation 10(7): Form 11 content, one-form-per-monitoring workflow,
+48-hour filing deadline and ICMS capture. Referral details are conditional:
+the report records information actually given if the complainant appeared
+hurt or threatened; it does not assume that every possible referral was made. -/
+def Regulation10ReportCompliant
+    (w : Regulation10SafetyMonitoringWorkflow) : Prop :=
   w.reportCorrespondsSubstantiallyWithForm11 ∧
   w.reportRecordsContactTimeAndMethod ∧
   w.reportRecordsInjuryOrThreat ∧
   w.reportRecordsPropertyDamageOrThreat ∧
   w.reportRecordsAnimalHarmOrThreat ∧
-  w.reportRecordsMedicalAndShelterReferrals
+  (w.complainantAppearedHurtOrThreatened →
+    (w.reportRecordsInformationGivenWhenHurtOrThreatened ∧
+     (w.medicalAssistanceReferralInformationGiven →
+       w.reportRecordsMedicalAssistanceReferralInformation) ∧
+     (w.shelterReferralInformationGiven →
+       w.reportRecordsShelterReferralInformation) ∧
+     (w.criminalComplaintOpeningInformationGiven →
+       w.reportRecordsCriminalComplaintOpeningInformation))) ∧
+  w.reportFiledWithin48HoursAfterNoticePeriodExpires ∧
+  w.singleForm11UsedForEveryComplainantContact ∧
+  w.singleForm11RecordsOutcomeOfSafetyMonitoring ∧
+  w.clerkCapturesReportOnICMS
 
 def Regulation10Compliant (w : Regulation10SafetyMonitoringWorkflow) : Prop :=
-  Regulation10OperationalCompliant w ∧ Regulation10IdentityLinked w
+  Regulation10OperationalCompliant w ∧
+  Regulation10ReportCompliant w ∧
+  Regulation10IdentityLinked w
+
+theorem regulation10_report_records_information_when_hurt_or_threatened
+    (w : Regulation10SafetyMonitoringWorkflow)
+    (h : Regulation10ReportCompliant w)
+    (hHurtOrThreatened : w.complainantAppearedHurtOrThreatened) :
+    w.reportRecordsInformationGivenWhenHurtOrThreatened :=
+  (h.2.2.2.2.2.1 hHurtOrThreatened).1
+
+theorem regulation10_report_filing_deadline_is_48_hours_after_notice_period
+    (w : Regulation10SafetyMonitoringWorkflow)
+    (h : Regulation10ReportCompliant w) :
+    w.reportFiledWithin48HoursAfterNoticePeriodExpires :=
+  h.2.2.2.2.2.2.1
+
+theorem regulation10_single_form11_covers_every_contact_and_outcome
+    (w : Regulation10SafetyMonitoringWorkflow)
+    (h : Regulation10ReportCompliant w) :
+    w.singleForm11UsedForEveryComplainantContact ∧
+      w.singleForm11RecordsOutcomeOfSafetyMonitoring :=
+  ⟨h.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.1⟩
+
+theorem regulation10_clerk_captures_form11_on_icms
+    (w : Regulation10SafetyMonitoringWorkflow)
+    (h : Regulation10ReportCompliant w) :
+    w.clerkCapturesReportOnICMS :=
+  h.2.2.2.2.2.2.2.2.2.1
 
 theorem regulation10_requires_24_hour_service_attempt
     (w : Regulation10SafetyMonitoringWorkflow)
@@ -614,7 +671,7 @@ theorem regulation10_requires_receipt_contact
 theorem regulation10_requires_linked_member_and_notice_identities
     (w : Regulation10SafetyMonitoringWorkflow)
     (h : Regulation10Compliant w) :
-    Regulation10IdentityLinked w := h.2
+    Regulation10IdentityLinked w := h.2.2
 
 
 inductive RegulationServiceMode
