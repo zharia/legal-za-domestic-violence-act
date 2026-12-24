@@ -260,4 +260,61 @@ def Section6DiscretionaryNewDateNoticeCompliant
       f.respondentNotifiedOfNewDate ∧
       f.noticeInPrescribedFormAndManner))
 
+
+/-- Section 6(1A)(b) and 6(2)(b): further evidence directed at the
+hearing is a distinct lifecycle stage. If such evidence is adduced, it must
+be included in the proceedings record as the same item at that stage. -/
+structure Section6FurtherEvidenceLifecycleLink where
+  courtDirectsFurtherEvidence : Prop
+  furtherEvidenceAdduced : Prop
+  evidenceForm : Option DvaEvidenceForm
+  evidenceIdentity : Nat
+  proceedingsRecordEvidenceIdentity : Nat
+  evidenceAtStage : DvaEvidenceLifecycleStage
+  recordedAtStage : DvaEvidenceLifecycleStage
+  evidenceFormsPartOfProceedingsRecord : Prop
+
+def Section6FurtherEvidenceLifecycleCompliant
+    (link : Section6FurtherEvidenceLifecycleLink) : Prop :=
+  (link.courtDirectsFurtherEvidence →
+    (link.evidenceForm.isSome ∧
+      (link.furtherEvidenceAdduced →
+        (link.evidenceFormsPartOfProceedingsRecord ∧
+          link.evidenceIdentity = link.proceedingsRecordEvidenceIdentity ∧
+          link.evidenceAtStage = .section6Hearing ∧
+          link.recordedAtStage = .section6Hearing))))
+
+theorem section6_further_evidence_requires_same_item_and_hearing_stage
+    (link : Section6FurtherEvidenceLifecycleLink)
+    (h : Section6FurtherEvidenceLifecycleCompliant link)
+    (hDirected : link.courtDirectsFurtherEvidence)
+    (hAdduced : link.furtherEvidenceAdduced) :
+    link.evidenceFormsPartOfProceedingsRecord ∧
+      link.evidenceIdentity = link.proceedingsRecordEvidenceIdentity ∧
+      link.evidenceAtStage = .section6Hearing ∧
+      link.recordedAtStage = .section6Hearing := by
+  exact (h hDirected).2 hAdduced
+
+theorem section6_further_evidence_rejects_wrong_stage
+    (link : Section6FurtherEvidenceLifecycleLink)
+    (h : Section6FurtherEvidenceLifecycleCompliant link)
+    (hDirected : link.courtDirectsFurtherEvidence)
+    (hAdduced : link.furtherEvidenceAdduced)
+    (hWrongStage : link.recordedAtStage ≠ .section6Hearing) : False := by
+  exact hWrongStage
+    (section6_further_evidence_requires_same_item_and_hearing_stage
+      link h hDirected hAdduced).2.2.2
+
+theorem section6_further_evidence_rejects_wrong_record_item
+    (link : Section6FurtherEvidenceLifecycleLink)
+    (h : Section6FurtherEvidenceLifecycleCompliant link)
+    (hDirected : link.courtDirectsFurtherEvidence)
+    (hAdduced : link.furtherEvidenceAdduced)
+    (hWrongItem : link.evidenceIdentity ≠ link.proceedingsRecordEvidenceIdentity) :
+    False := by
+  exact hWrongItem
+    (section6_further_evidence_requires_same_item_and_hearing_stage
+      link h hDirected hAdduced).2.1
+
+
 end DomesticViolenceAct
