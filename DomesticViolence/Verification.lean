@@ -11683,6 +11683,7 @@ example :
         issuedUnderCriminalProcedureActSection60_12 := False
         finalOrderForm29CorrespondsSubstantially := True
         finalOrderForm30CorrespondsSubstantially := False
+        criminalCourtOrderDealtWithAsActOrder := False
         criminalCourtRecordSubmittedToProtectionOrderClerk := False
         originalFinalOrderServedOnRespondent := True
         certifiedFinalOrderCopyServedOnComplainant := True
@@ -11695,6 +11696,7 @@ example :
         issuedUnderCriminalProcedureActSection60_12 := True
         finalOrderForm29CorrespondsSubstantially := False
         finalOrderForm30CorrespondsSubstantially := True
+        criminalCourtOrderDealtWithAsActOrder := True
         criminalCourtRecordSubmittedToProtectionOrderClerk := True
         originalFinalOrderServedOnRespondent := True
         certifiedFinalOrderCopyServedOnComplainant := True
