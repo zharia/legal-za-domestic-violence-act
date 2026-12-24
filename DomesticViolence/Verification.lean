@@ -12158,7 +12158,11 @@ def regulation31ValidForm39 : Regulation31Form39Content :=
 
 def regulation31ValidNotice : Regulation31VariationNotice :=
   { identity := {
-      complainantIdentity := 310
+      caseIdentity := 303
+      caseIdentityInForm39 := 303
+      applicationIdentity := 304
+      applicationIdentityInForm39 := 304
+      complainantIdentity := 300
       complainantIdentityInForm39 := 300
       respondentIdentity := 301
       respondentIdentityInForm39 := 301
