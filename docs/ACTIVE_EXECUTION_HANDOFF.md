@@ -1061,3 +1061,11 @@ Next work remains DVA-only: continue the s 5B(1)–(11) source/semantic audit an
 ## Exact-head CI correction — 25 December 2026
 
 Workflow 51675242674 failed in executable inventory after a successful Lean build. Its log exposed two malformed tactic proof blocks in the new section 6 projection theorems. Corrected in `c1b62083e1c1bb651caaece514ba234387de0f83`; corrected exact-head workflow [51675417813](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51675417813) is pending. Do not treat the previous run as acceptance.
+
+## Current tranche — sections 2A–2B reporter qualification (25 December 2026)
+
+1. `Reporting.lean`: section 2A's reporter identity is tied to a `FunctionaryQualification` satisfying the section 1 functionary definition.
+2. `Reporting.lean`: section 2B's adult reporter identity is tied to explicit age evidence and an inclusive 18-year threshold.
+3. `Verification.lean`: positive projections and negative mismatch/under-age regressions added.
+
+Source note: `source/section-2a-2b-reporter-qualification-2026-12-25.md`. Code head `30fded1e769aeda2891b754697da4a678d790a5c`; exact-head full CI [51675816001](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51675816001) is queued. Do not accept until executable inventory passes.
