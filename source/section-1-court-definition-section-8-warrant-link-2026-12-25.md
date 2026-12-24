@@ -25,3 +25,8 @@ The identity values are model correlation tokens, not authentication of a real c
 ## Verification
 
 Code head: `18a29631d45da9b3635c15695227812640f092cb`. Exact-head CI pending. This closes only s 8(1)'s court-definition use; s 8(3)'s clerk link remains a distinct actor qualification and s 8(4)–(6) SAPS-member duties are not court powers.
+
+
+## Combined exact-head verification — 25 December 2026
+
+The latest combined code head `fdb3d62d27d9795148f1541ac836620563b8da0c` passed the complete Lean formalisation workflow, including whitespace validation, proof-hole scan, Lake workspace resolution, full Lean build and executable model inventory: [CI run 51683788876](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51683788876). This verifies the code in this note as part of the combined repository head. The note's bounded scope and stated external/legal-review limitations remain unchanged.
