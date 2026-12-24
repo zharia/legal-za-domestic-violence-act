@@ -8394,25 +8394,19 @@ def section9ValidLowValueForfeiture : Section9ForfeitureDecisionFacts := {
 }
 
 example : Section9ForfeitureDecisionCompliant section9ValidLowValueForfeiture := by
-  norm_num [Section9ForfeitureDecisionCompliant,
-    Section9ForfeitureGroundsSatisfied, section9ValidLowValueForfeiture,
-    weaponForfeitureValueThresholdRand]
+  decide
 
 def section9AtThresholdForfeiture : Section9ForfeitureDecisionFacts :=
   { section9ValidLowValueForfeiture with weaponValueRand := 200 }
 
 example : ¬ Section9ForfeitureDecisionCompliant section9AtThresholdForfeiture := by
-  norm_num [Section9ForfeitureDecisionCompliant,
-    Section9ForfeitureGroundsSatisfied, section9AtThresholdForfeiture,
-    section9ValidLowValueForfeiture, weaponForfeitureValueThresholdRand]
+  decide
 
 def section9NoCourtOpinionForLowValue : Section9ForfeitureDecisionFacts :=
   { section9ValidLowValueForfeiture with courtConsidersValueBelowThreshold := False }
 
 example : ¬ Section9ForfeitureDecisionCompliant section9NoCourtOpinionForLowValue := by
-  norm_num [Section9ForfeitureDecisionCompliant,
-    Section9ForfeitureGroundsSatisfied, section9NoCourtOpinionForLowValue,
-    section9ValidLowValueForfeiture, weaponForfeitureValueThresholdRand]
+  decide
 
 def section9TwelveMonthForfeiture : Section9ForfeitureDecisionFacts :=
   { section9ValidLowValueForfeiture with
@@ -8421,9 +8415,7 @@ def section9TwelveMonthForfeiture : Section9ForfeitureDecisionFacts :=
       noReturnOrderWithinTwelveMonths := True }
 
 example : Section9ForfeitureDecisionCompliant section9TwelveMonthForfeiture := by
-  norm_num [Section9ForfeitureDecisionCompliant,
-    Section9ForfeitureGroundsSatisfied, section9TwelveMonthForfeiture,
-    section9ValidLowValueForfeiture]
+  decide
 
 def section9SafetyForfeiture : Section9ForfeitureDecisionFacts :=
   { section9ValidLowValueForfeiture with
@@ -8432,16 +8424,13 @@ def section9SafetyForfeiture : Section9ForfeitureDecisionFacts :=
       forfeitureInInterestOfSafety := True }
 
 example : Section9ForfeitureDecisionCompliant section9SafetyForfeiture := by
-  norm_num [Section9ForfeitureDecisionCompliant,
-    Section9ForfeitureGroundsSatisfied, section9SafetyForfeiture,
-    section9ValidLowValueForfeiture]
+  decide
 
 def section9WrongWeaponForfeiture : Section9ForfeitureDecisionFacts :=
   { section9ValidLowValueForfeiture with seizedWeaponIdentity := 42 }
 
 example : ¬ Section9ForfeitureDecisionCompliant section9WrongWeaponForfeiture := by
-  norm_num [Section9ForfeitureDecisionCompliant,
-    section9WrongWeaponForfeiture, section9ValidLowValueForfeiture]
+  decide
 
 def section9ForfeitureWithoutCourtOrder : Section9ForfeitureDecisionFacts :=
   { section9ValidLowValueForfeiture with
@@ -8450,9 +8439,7 @@ def section9ForfeitureWithoutCourtOrder : Section9ForfeitureDecisionFacts :=
       courtOrdersForfeitureToState := False }
 
 example : Section9ForfeitureDecisionCompliant section9ForfeitureWithoutCourtOrder := by
-  norm_num [Section9ForfeitureDecisionCompliant,
-    Section9ForfeitureGroundsSatisfied, section9ForfeitureWithoutCourtOrder,
-    section9ValidLowValueForfeiture, weaponForfeitureValueThresholdRand]
+  decide
 
 end DomesticViolenceAct
 
