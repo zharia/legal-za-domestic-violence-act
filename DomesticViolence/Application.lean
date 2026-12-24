@@ -578,6 +578,51 @@ def Section4AClerkAdministrationCompliant
       f.stationCommanderReturnOfServiceCaptured) ∧
     f.otherPrescribedInformationCaptured
 
+/-- Section 4A(9): document-specific capture evidence. Each record is
+separately identified and attributed to the clerk; conditional records are
+required only when their statutory event occurs. -/
+structure Section4ACaptureEvidence where
+  clerkIdentity : Person
+  application : DvaCaptureEventEvidence
+  notice : DvaCaptureEventEvidence
+  respondentReturn : DvaCaptureEventEvidence
+  stationCommanderReturn : DvaCaptureEventEvidence
+  otherPrescribedInformation : DvaCaptureEventEvidence
+
+def Section4ACaptureEvidenceComplete
+    (facts : Section4AClerkAdministrationFacts)
+    (e : Section4ACaptureEvidence) : Prop :=
+  e.application.statutorySection = sectionRef 4 ∧
+  e.application.responsibleActor = e.clerkIdentity ∧
+  e.application.eventOccurred ∧
+  DvaCaptureEventEvidenceCompliant e.application ∧
+  (facts.applicationCaptured = e.application.captureDutySatisfied) ∧
+  (facts.noticeIssued →
+    (e.notice.statutorySection = sectionRef 4 ∧
+      e.notice.responsibleActor = e.clerkIdentity ∧
+      e.notice.eventOccurred ∧ DvaCaptureEventEvidenceCompliant e.notice ∧
+      facts.noticeCaptured = e.notice.captureDutySatisfied)) ∧
+  (facts.respondentReturnOfServiceReceived →
+    (e.respondentReturn.statutorySection = sectionRef 4 ∧
+      e.respondentReturn.responsibleActor = e.clerkIdentity ∧
+      e.respondentReturn.eventOccurred ∧
+      DvaCaptureEventEvidenceCompliant e.respondentReturn ∧
+      facts.respondentReturnOfServiceCaptured =
+        e.respondentReturn.captureDutySatisfied)) ∧
+  (facts.stationCommanderReturnOfServiceReceived →
+    (e.stationCommanderReturn.statutorySection = sectionRef 4 ∧
+      e.stationCommanderReturn.responsibleActor = e.clerkIdentity ∧
+      e.stationCommanderReturn.eventOccurred ∧
+      DvaCaptureEventEvidenceCompliant e.stationCommanderReturn ∧
+      facts.stationCommanderReturnOfServiceCaptured =
+        e.stationCommanderReturn.captureDutySatisfied)) ∧
+  e.otherPrescribedInformation.statutorySection = sectionRef 4 ∧
+  e.otherPrescribedInformation.responsibleActor = e.clerkIdentity ∧
+  e.otherPrescribedInformation.eventOccurred ∧
+  DvaCaptureEventEvidenceCompliant e.otherPrescribedInformation ∧
+  (facts.otherPrescribedInformationCaptured =
+    e.otherPrescribedInformation.captureDutySatisfied)
+
 /-- Section 4A(10): the member's execution of residence visits/entry is
 subject to the prescribed manner; this is not a general entry power. -/
 structure Section4AExecutionFacts where
