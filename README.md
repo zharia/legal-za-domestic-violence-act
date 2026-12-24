@@ -1065,3 +1065,6 @@ The s 1 “court” definition is now linked to the three mandatory final-order 
 
 
 **Respondent definition consumer:** the section 1 respondent assessment is now bound to an actually issued interim or final protection order for the same complainant/respondent pair. An application or allegation alone does not activate the defined status. Source: [respondent issued-order link](source/section-1-respondent-definition-issued-order-link-2026-12-25.md). Code head `510e145c5233b70ca944efa858fe4474f8d3b2c4`; exact-head CI pending.
+
+
+**Respondent definition link verified:** exact-head full CI [51685214684](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51685214684) passed, including the executable model inventory. The link now binds the same respondent and complainant to an actually issued interim or final protection order. Wider A5 review remains open.
