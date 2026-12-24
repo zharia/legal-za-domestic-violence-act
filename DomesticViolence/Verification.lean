@@ -8964,7 +8964,7 @@ example : ¬ Section5BAdjournmentCourtDefinitionCompliant
     section5bValidCourtLink section5bNoQualifyingElectronicCommunication := by
   simp [Section5BAdjournmentCourtDefinitionCompliant,
     section5bValidCourtLink, section5bNoQualifyingElectronicCommunication,
-    Section5BCourtDefinitionLinked, IsDvaCourt]
+    section5bValidAdjournment, Section5BCourtDefinitionLinked, IsDvaCourt]
 
 def section5bNoAdjournment : Section5BAdjournmentFacts :=
   { section5bValidAdjournment with courtAdjournsProceedings := False }
