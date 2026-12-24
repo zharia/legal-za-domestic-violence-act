@@ -2,7 +2,7 @@
 
 **Source:** `source/domestic-violence-act-116-of-1998.md`, lines 34–57 and 2151–2229.  
 **A1 authority:** original Act 116/1998, GG 19537 (Preamble/long title); Act 14/2021 s 27, GG 45824 (Schedule insertion).  
-**Status:** explicit unnumbered source units identified and assigned candidate legal-effect classes. Gazette/version validation remains subject to the A1 crosswalk; this supplement closes a structural omission in the parenthesised-label parser only.
+**Status:** Preamble and Schedule unnumbered source units are structurally identified. Schedule parent/child hierarchy and legal-effect classification are now primary-source validated in `b1-primary-source-reconciliation-section-20-and-schedule-2026-12-24.md`; Preamble source/legal-effect validation remains open. This supplement still does not itself close A1 or B1 globally.
 
 ## 1. Long title, Preamble and enacting formula
 
@@ -76,3 +76,15 @@ The SCA s 47(1) interface now uses `ScheduleSuperiorCourtsActSection47Compliant`
 ## PHA s 10(5)(a) semantic anchor update — 24 December 2026
 
 The Schedule unit `DVA:schedule:PHA:s10(5)(a):L2191` now maps to `SchedulePHASection10Facts`, `SchedulePHASection10ComplainantLinked` and `SchedulePHARefusalProhibited`. The model distinguishes the condition/order competence qualifier from the protection-order limb and preserves same-complainant referential continuity. Detailed note: `source/schedule-pha-s10-5a-competence-and-identity-2026-12-24.md`. This is a semantic-anchor update; the B1 locator remains provisional pending authoritative source/version review.
+
+
+## 6. Schedule primary-source and B1 validation — 24 December 2026
+
+The Schedule's four parent enactment groups and five operative amendment units have now been reconciled against Act 14/2021 s 27 and the existing exact Gazette collation. Current canonical IDs are:
+
+- `DVA:schedule:group:CPA:L2159` → `DVA:schedule:CPA:s40(1)(q):L2159`;
+- `DVA:schedule:group:FCA:L2170` → `DVA:schedule:FCA:Sch2:item7(e):L2170`;
+- `DVA:schedule:group:PHA:L2179` → `DVA:schedule:PHA:s1(2):L2179` and `DVA:schedule:PHA:s10(5)(a):L2191`;
+- `DVA:schedule:group:SCA:L2209` → `DVA:schedule:SCA:s47(1):L2209`.
+
+The current s 20 operative sentence is separately registered as `DVA:s-20:operative-sentence:L2133`. The two nested PHA outcomes (i) and (ii) remain children of the PHA s 10(5)(a) substitution. Existing printed p. 66 image evidence confirms the CPA target is paragraph (q), resolving the OCR “(g)” variation. The source note does not formalise the full external Acts or claim fresh image inspection: `source/b1-primary-source-reconciliation-section-20-and-schedule-2026-12-24.md`.
