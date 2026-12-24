@@ -977,6 +977,37 @@ def Section15MandatoryCostsDuty
         f.section5B_7ReferencedCostsIncluded))
 
 
+/-- Section 1 "court" qualification for the discretionary s 15(1)
+conduct-based costs power. Qualification is activated only when the court
+actually orders costs under this subsection. -/
+structure Section15DiscretionaryCostsCourtLink where
+  facts : Section15DiscretionaryCostsFacts
+  courtQualification : CourtQualification
+
+def Section15DiscretionaryCostsCourtLinkedPermitted
+    (link : Section15DiscretionaryCostsCourtLink) : Prop :=
+  Section15DiscretionaryCostsPermitted link.facts ∧
+    (link.facts.costsOrderedAgainstParty →
+      IsDvaCourt link.courtQualification)
+
+/-- Section 1 "court" qualification for the mandatory s 15(2) costs order.
+The final-order court, costs-order court and qualification record must refer
+to the same DVA court when the final-order trigger occurs. -/
+structure Section15MandatoryCostsCourtLink where
+  facts : Section15MandatoryFinalOrderCosts
+  finalOrderCourtIdentity : Nat
+  costsOrderCourtIdentity : Nat
+  qualificationCourtIdentity : Nat
+  courtQualification : CourtQualification
+
+def Section15MandatoryCostsCourtLinkedCompliant
+    (link : Section15MandatoryCostsCourtLink) : Prop :=
+  Section15MandatoryCostsDuty link.facts ∧
+    (link.facts.finalProtectionOrderIssued →
+      (link.finalOrderCourtIdentity = link.costsOrderCourtIdentity ∧
+        link.costsOrderCourtIdentity = link.qualificationCourtIdentity ∧
+        IsDvaCourt link.courtQualification))
+
 /-- Section 15(2): the mandatory costs order is against the respondent
 named in the final protection order, not an uncorrelated respondent label. -/
 structure Section15MandatoryCostsRespondentLink where
