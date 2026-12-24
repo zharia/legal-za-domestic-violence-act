@@ -337,4 +337,205 @@ theorem section5b_direction_and_service_share_provider
   rw [h.2.2]
   exact h.2.1.2
 
+
+/-! ## Section 5B(7)-(8): notification and provider-list identity continuity -/
+
+/-- The respondent notice must concern the same information item furnished
+by the provider, and must be sent by that provider to the respondent
+identified by the statutory notice route. -/
+structure Section5BRespondentNotificationIdentityLink where
+  notification : Section5BRespondentNotification
+  furnishingProviderIdentity : Nat
+  notifyingProviderIdentity : Nat
+  intendedRespondentIdentity : Nat
+  notifiedRespondentIdentity : Nat
+  furnishedInformationIdentity : Nat
+  notifiedInformationIdentity : Nat
+
+def Section5BRespondentNotificationIdentityLinked
+    (link : Section5BRespondentNotificationIdentityLink) : Prop :=
+  Section5BRespondentNotificationCompliant link.notification ∧
+    link.furnishingProviderIdentity = link.notifyingProviderIdentity ∧
+    link.intendedRespondentIdentity = link.notifiedRespondentIdentity ∧
+    link.furnishedInformationIdentity = link.notifiedInformationIdentity
+
+theorem section5b_notification_preserves_provider_respondent_and_information
+    (link : Section5BRespondentNotificationIdentityLink)
+    (h : Section5BRespondentNotificationIdentityLinked link) :
+    link.furnishingProviderIdentity = link.notifyingProviderIdentity ∧
+      link.intendedRespondentIdentity = link.notifiedRespondentIdentity ∧
+      link.furnishedInformationIdentity = link.notifiedInformationIdentity :=
+  h.2
+
+/-- Section 5B(8): the maintained list entry and the provider's update
+notice must concern the same provider. This identity link does not model an
+administrative system or infer that the list was in fact distributed. -/
+structure Section5BProviderListIdentityLink where
+  facts : Section5BProviderListFacts
+  providerIdentity : Nat
+  listEntryProviderIdentity : Nat
+  changeNotifierProviderIdentity : Nat
+
+def Section5BProviderListIdentityLinked
+    (link : Section5BProviderListIdentityLink) : Prop :=
+  Section5BProviderListCompliant link.facts ∧
+    link.providerIdentity = link.listEntryProviderIdentity ∧
+    link.providerIdentity = link.changeNotifierProviderIdentity
+
+theorem section5b_provider_list_update_is_attributed_to_listed_provider
+    (link : Section5BProviderListIdentityLink)
+    (h : Section5BProviderListIdentityLinked link) :
+    link.providerIdentity = link.listEntryProviderIdentity ∧
+      link.providerIdentity = link.changeNotifierProviderIdentity :=
+  h.2
+
+/-! ## Section 5B(11)(b)-(d): explicit offence-route projections to s 17(3) -/
+
+/-- Section 5B(11)(b): materially false statement in the specified provider
+affidavit is a distinct offence route. The model does not extend it to every
+statement made by a provider. -/
+structure Section5BFalseAffidavitAssessment where
+  actor : Section17ECSPActor
+  materiallyFalseStatementInSpecifiedAffidavit : Prop
+
+def section5BFalseAffidavitSection17OffenceFacts
+    (f : Section5BFalseAffidavitAssessment) : Section17ECSPOffenceFacts :=
+  { actor := f.actor
+    failure := .materiallyFalseAffidavitStatement
+    requiredInformationNotProvidedWithinFiveDaysOrExtension := False
+    materiallyFalseStatementInSpecifiedAffidavit :=
+      f.materiallyFalseStatementInSpecifiedAffidavit
+    removalOrDisablingOrderNotCompliedWith := False
+    respondentNotNotifiedWithin48Hours := False }
+
+theorem section5b_false_affidavit_projects_to_section17
+    (f : Section5BFalseAffidavitAssessment) :
+    Section17ECSPOffenceCommitted
+      (section5BFalseAffidavitSection17OffenceFacts f) ↔
+        f.materiallyFalseStatementInSpecifiedAffidavit := by
+  rfl
+
+/-- Section 5B(11)(c): non-compliance with the removal/disable-access order
+is a separate route, tied to the order recipient's provider/employee actor. -/
+structure Section5BRemovalOrderFailureAssessment where
+  actor : Section17ECSPActor
+  orderIssuedToRelevantProvider : Prop
+  removalOrDisablingOrderNotCompliedWith : Prop
+
+def Section5BRemovalOrderFailureOffence (f : Section5BRemovalOrderFailureAssessment) : Prop :=
+  f.orderIssuedToRelevantProvider ∧ f.removalOrDisablingOrderNotCompliedWith
+
+def section5BRemovalFailureSection17OffenceFacts
+    (f : Section5BRemovalOrderFailureAssessment) : Section17ECSPOffenceFacts :=
+  { actor := f.actor
+    failure := .failureToComplyWithRemovalOrDisablingOrder
+    requiredInformationNotProvidedWithinFiveDaysOrExtension := False
+    materiallyFalseStatementInSpecifiedAffidavit := False
+    removalOrDisablingOrderNotCompliedWith :=
+      Section5BRemovalOrderFailureOffence f
+    respondentNotNotifiedWithin48Hours := False }
+
+theorem section5b_removal_failure_projects_to_section17
+    (f : Section5BRemovalOrderFailureAssessment) :
+    Section17ECSPOffenceCommitted
+      (section5BRemovalFailureSection17OffenceFacts f) ↔
+        Section5BRemovalOrderFailureOffence f := by
+  rfl
+
+/-- Section 5B(11)(d): failure to comply with the respondent-notification
+duty is the fourth, independent s 17(3) offence route. -/
+structure Section5BNotificationFailureAssessment where
+  actor : Section17ECSPActor
+  notification : Section5BRespondentNotification
+
+def Section5BNotificationFailure (f : Section5BNotificationFailureAssessment) : Prop :=
+  ¬ Section5BRespondentNotificationCompliant f.notification
+
+def section5BNotificationFailureSection17OffenceFacts
+    (f : Section5BNotificationFailureAssessment) : Section17ECSPOffenceFacts :=
+  { actor := f.actor
+    failure := .failureToNotifyRespondentWithin48Hours
+    requiredInformationNotProvidedWithinFiveDaysOrExtension := False
+    materiallyFalseStatementInSpecifiedAffidavit := False
+    removalOrDisablingOrderNotCompliedWith := False
+    respondentNotNotifiedWithin48Hours := Section5BNotificationFailure f }
+
+theorem section5b_notification_failure_projects_to_section17
+    (f : Section5BNotificationFailureAssessment) :
+    Section17ECSPOffenceCommitted
+      (section5BNotificationFailureSection17OffenceFacts f) ↔
+        Section5BNotificationFailure f := by
+  rfl
+
+/-- Positive and negative checks for the new s 5B(7) contracts. -/
+example : Section5BRespondentNotificationIdentityLinked
+    { notification := {
+        informationFurnishedToCourtAtHour := 100
+        respondentNotifiedAtHour := 148
+        electronicCommunicationUsed := True
+        informationProvidedToCourtDisclosed := True
+        directionReferenceNumberIncluded := True
+        issuingCourtAddressIncluded := True }
+      furnishingProviderIdentity := 11
+      notifyingProviderIdentity := 11
+      intendedRespondentIdentity := 22
+      notifiedRespondentIdentity := 22
+      furnishedInformationIdentity := 33
+      notifiedInformationIdentity := 33 } := by
+  decide
+
+example : ¬ Section5BRespondentNotificationIdentityLinked
+    { notification := {
+        informationFurnishedToCourtAtHour := 100
+        respondentNotifiedAtHour := 148
+        electronicCommunicationUsed := True
+        informationProvidedToCourtDisclosed := True
+        directionReferenceNumberIncluded := True
+        issuingCourtAddressIncluded := True }
+      furnishingProviderIdentity := 11
+      notifyingProviderIdentity := 12
+      intendedRespondentIdentity := 22
+      notifiedRespondentIdentity := 22
+      furnishedInformationIdentity := 33
+      notifiedInformationIdentity := 33 } := by
+  decide
+
+example : ¬ Section5BRespondentNotificationIdentityLinked
+    { notification := {
+        informationFurnishedToCourtAtHour := 100
+        respondentNotifiedAtHour := 149
+        electronicCommunicationUsed := True
+        informationProvidedToCourtDisclosed := True
+        directionReferenceNumberIncluded := True
+        issuingCourtAddressIncluded := True }
+      furnishingProviderIdentity := 11
+      notifyingProviderIdentity := 11
+      intendedRespondentIdentity := 22
+      notifiedRespondentIdentity := 22
+      furnishedInformationIdentity := 33
+      notifiedInformationIdentity := 33 } := by
+  decide
+
+example : Section5BNotificationFailure
+    { actor := .serviceProvider
+      notification := {
+        informationFurnishedToCourtAtHour := 100
+        respondentNotifiedAtHour := 149
+        electronicCommunicationUsed := True
+        informationProvidedToCourtDisclosed := True
+        directionReferenceNumberIncluded := True
+        issuingCourtAddressIncluded := True } } := by
+  decide
+
+example : ¬ Section5BNotificationFailure
+    { actor := .employee
+      notification := {
+        informationFurnishedToCourtAtHour := 100
+        respondentNotifiedAtHour := 148
+        electronicCommunicationUsed := True
+        informationProvidedToCourtDisclosed := True
+        directionReferenceNumberIncluded := True
+        issuingCourtAddressIncluded := True } } := by
+  decide
+
 end DomesticViolenceAct
