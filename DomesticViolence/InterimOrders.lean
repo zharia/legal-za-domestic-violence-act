@@ -487,7 +487,6 @@ theorem section5_interim_domestic_violence_evidence_preserves_prima_facie_standa
 
 theorem section5_interim_link_keeps_harm_and_necessity_separate
     (link : Section5InterimDomesticViolenceEvidenceLink)
-    (h : Section5InterimDomesticViolenceEvidenceLinkedCompliant link)
     (hOrder : Section5InterimOrderMustIssue link.threshold) :
     link.threshold.complainantSuffersOrMaySufferHarmAsResult ∧
       link.threshold.orderImmediatelyNecessaryToProtectAgainstHarm :=
