@@ -1937,3 +1937,10 @@ Source note: `source/b1-primary-source-reconciliation-sections-4-and-4a-2026-12-
 42 labelled source units in s 6 now have primary-Gazette version and parent-child hierarchy dispositions. The audit distinguishes s 6(1)'s prima facie route from the balance-of-probabilities routes, preserves the s 5(3)/s 5(4) return-date tracks and non-appearance branches, and records the enacted duplicate lettering in s 6(3)(b). Service recipients, repository capture objects and the s 6(7) qualifications are separately identified. See `source/b1-primary-source-reconciliation-section-6-2026-12-24.md`.
 
 **Acceptance boundary:** B1 source hierarchy only; B2 semantic acceptance remains open. No repository operational status is inferred from s 6(6) capture wording. Next source tranche: s 7.
+
+
+## Latest B1 source-unit increment — section 7 (24 December 2026)
+
+35 labelled units in s 7 now have primary-Gazette amendment-version and parent-child hierarchy dispositions. The tranche distinguishes Act 14/2021's four operations from retained ss 7(3), (4) and (6), and preserves the paragraph (gA), the new (4A) PTSAA sequence, s 7(5)'s necessity exception and child non-disclosure rule, and s 7(7)'s distinct safeguards. See `source/b1-primary-source-reconciliation-section-7-2026-12-24.md`.
+
+**Acceptance boundary:** B1 hierarchy only; B2 semantic acceptance and full retained-text review remain open. No s 6A cross-reference exists in s 7. Next source tranche: s 8.
