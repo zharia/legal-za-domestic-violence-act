@@ -12,15 +12,15 @@ The next task must be selected from the [controlling checklist](docs/OUTSTANDING
 
 
 
-## Latest execution — Regulation 29 (24 December 2026)
+## Latest execution — A1 / U-053 official-source refresh (24 December 2026)
 
-Regulation 29 now models Form 37 content, the area-specific station commander and National Commissioner recipients, the four respondent-area bases, the 24-hour deadline, separate Regulation 32 service returns and post-service ICMS capture. Identity links join the case, parties, final order, station, recipients, clerk and Form 37. Exact-head full CI [51605267944](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51605267944) passed against code head `b4a0d2a5a6dd9372f36282ea8f5e0268f6f67d51`.
+The bounded official-copy/corrigendum check for Act 14 of 2021 s 2 was repeated against the Justice and OCJ Gazette-hosted copies and the South African Government Act entry/index. No separate official correction notice surfaced. The enacted Gazette wording remains controlling: “stalking” remains within harassment despite deletion as a standalone definition; “education psychological services”, singular “electronic communication”, “irrespective of whether” and “a directive” are preserved. The working transcription and corresponding Lean anchors were checked and remain aligned. Source note: [Act 14 s 2 official-copy/corrigendum check](source/act14-section-1-official-copy-corrigendum-check.md).
 
-Source note: [Regulation 29 Form 37 final-order notification](source/regulation-29-form37-final-order-notification-2026-12-24.md). Next: Regulations 30–31, then complete Regulation 1–37 source-unit reconciliation.
+U-053 remains open pending formal official clarification or a later promulgated correction. A1 remains the earliest incomplete checklist gate. The latest verified code increment remains [Regulation 29](source/regulation-29-form37-final-order-notification-2026-12-24.md), exact-head CI [51605267944](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51605267944). Regulations 30–31 have preliminary Lean structures and basic examples, but are downstream C/D work; they are not the next execution target while the principal-Act source-authority gate remains open.
 
 ## Whole-Act completion status — 23 December 2026
 
-A repository-wide coverage audit has confirmed that the structural inventories and definition anchors are not equivalent to complete paragraph-level legal formalisation. **The Act is not yet fully formalised.** A1 and B1/B2 remain open; A3/A5 and B3–B10 remain partial. The required paragraph-level ledger and source-unit-to-semantic-rule reconciliation are now the next controlling tasks. See [the whole-Act formalisation gap audit](source/whole-act-formalisation-gap-audit-2026-12-23.md) and [the controlling checklist](docs/OUTSTANDING_WORK_CHECKLIST.md).
+A repository-wide coverage audit has confirmed that the structural inventories and definition anchors are not equivalent to complete paragraph-level legal formalisation. **The Act is not yet fully formalised.** A1 and B1/B2 remain open; A3/A5 and B3–B10 remain partial. A1 remains the controlling gate; the required paragraph-level B1/B2 ledger and source-unit-to-semantic-rule reconciliation follow in dependency order. See [the whole-Act formalisation gap audit](source/whole-act-formalisation-gap-audit-2026-12-23.md) and [the controlling checklist](docs/OUTSTANDING_WORK_CHECKLIST.md).
 
 ## Latest execution — B1/B2 ledgers and Schedule verification (23 December 2026)
 
