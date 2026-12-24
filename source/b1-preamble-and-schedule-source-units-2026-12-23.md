@@ -2,7 +2,7 @@
 
 **Source:** `source/domestic-violence-act-116-of-1998.md`, lines 34–57 and 2151–2229.  
 **A1 authority:** original Act 116/1998, GG 19537 (Preamble/long title); Act 14/2021 s 27, GG 45824 (Schedule insertion).  
-**Status:** Preamble and Schedule unnumbered source units are structurally identified. Schedule parent/child hierarchy and legal-effect classification are now primary-source validated in `b1-primary-source-reconciliation-section-20-and-schedule-2026-12-24.md`; Preamble source/legal-effect validation remains open. This supplement still does not itself close A1 or B1 globally.
+**Status:** Preamble, long title, enacting formula and Arrangement source units are now primary-source located and legally classified in `b1-primary-source-reconciliation-preamble-and-arrangement-2026-12-24.md`. The Preamble text collation reuses the existing page-image checked record; the Arrangement insertion and commencement are anchored to Act 14/2021 s 1 and Proclamation R.117/2023. Schedule parent/child hierarchy is separately validated in `b1-primary-source-reconciliation-section-20-and-schedule-2026-12-24.md`. A1 and B1 remain globally open.
 
 ## 1. Long title, Preamble and enacting formula
 
@@ -32,7 +32,7 @@
 
 | Source-unit ID | Locator | Source line(s) | Disposition |
 |---|---|---:|---|
-| DVA:arrangement-of-sections:L59 | Arrangement of Sections | 58–95 | Inserted by Act 14/2021 s 1 from 14 April 2023. It is a navigation/arrangement index. Its titles help identify the current 35 components but do not independently create the duties, powers, offences or remedies described by those headings. |
+| DVA:arrangement-of-sections:L59 | Arrangement of Sections | 58–95 | Inserted by Act 14/2021 s 1, GG 45824, printed folios 2 and 4; effective 14 April 2023 under Proclamation R.117/2023. It is a navigation/arrangement index with 34 entries (33 numbered section headings and the Schedule). The Preamble is not listed; it is counted separately in the repository's 35-component inventory. The titles do not independently create duties, powers, offences or remedies. |
 
 The arrangement list is kept separate from the operative source-unit count. It is checked against the 35-component inventory, not modelled as 35 additional legal rules.
 
@@ -59,13 +59,13 @@ The arrangement list is kept separate from the operative source-unit count. It i
 
 ## 5. Acceptance and remaining work
 
-- The Preamble's 6/2/4/3 inventories now have explicit source-unit locators and matching Lean declaration names.
+- The Preamble's 6/2/4/3 inventories now have explicit primary-source locators, bounded legal-effect classes and matching Lean declaration names.
 - The enacting formula and long title have explicit non-operative dispositions.
 - The Arrangement of Sections is separated from substantive provisions.
 - The Schedule's four parent enactment rows and five operative amendment units have explicit source-unit IDs and candidate Lean anchors.
 - The Schedule source register is cross-linked to `section-20-schedule-formalisation-audit-2026-12-23.md` and the five Schedule regressions in `DomesticViolence/Verification.lean`.
 
-This supplement closes the **structural identification** of the previously unnumbered Preamble and Schedule units. It does not itself establish that every Preamble recital has independent legal effect (it does not), that the Schedule's external statutory interfaces are fully modelled beyond the identified DVA amendment scope, or that the whole Act is complete. The source-unit IDs and candidate locators still require primary-source/legal review.
+This supplement closes the **structural identification** of the previously unnumbered Preamble and Schedule units. It does not itself establish that every Preamble recital has independent legal effect (it does not), that the Schedule's external statutory interfaces are fully modelled beyond the identified DVA amendment scope, or that the whole Act is complete. The Preamble/front-matter source units and Arrangement index are reconciled in `b1-primary-source-reconciliation-preamble-and-arrangement-2026-12-24.md`; this does not close A1, B1 or B2 globally.
 
 
 ## Schedule SCA s 47(1) semantic anchor update — 24 December 2026
@@ -88,3 +88,10 @@ The Schedule's four parent enactment groups and five operative amendment units h
 - `DVA:schedule:group:SCA:L2209` → `DVA:schedule:SCA:s47(1):L2209`.
 
 The current s 20 operative sentence is separately registered as `DVA:s-20:operative-sentence:L2133`. The two nested PHA outcomes (i) and (ii) remain children of the PHA s 10(5)(a) substitution. Existing printed p. 66 image evidence confirms the CPA target is paragraph (q), resolving the OCR “(g)” variation. The source note does not formalise the full external Acts or claim fresh image inspection: `source/b1-primary-source-reconciliation-section-20-and-schedule-2026-12-24.md`.
+
+
+## 7. Preamble/front-matter primary-source reconciliation — 24 December 2026
+
+The original long title, all three Preamble recitals and the enacting formula are anchored to Act 116/1998, GG 19537, printed folio 2. The existing page-image checked retained-text collation is reused; no fresh image inspection is claimed. The 15 typed Preamble items are classified as six recognitions, two constitutional regards, four international regards/named referents and three purposes. None is converted into an independent offence, remedy, deadline or actor-specific duty.
+
+The Arrangement is separately anchored to Act 14/2021 s 1, GG 45824, printed folios 2 and 4, and its 14 April 2023 commencement to Proclamation R.117/2023, GG 48419, printed folio 3. It contains 34 entries (33 numbered sections plus Schedule), not 35; the Preamble is a separate component in the repository's 35-component inventory. See `b1-primary-source-reconciliation-preamble-and-arrangement-2026-12-24.md`.
