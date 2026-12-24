@@ -729,3 +729,8 @@ The model now represents both plausible readings of the trailing belief-of-harm 
 ## Latest source formalisation tranche — sections 2 to 3A
 
 The B1 source-unit register has been reconciled to the enacted 1998 Act and Act 14/2021 Gazette for 41 labelled units plus five component headings across ss 2, 2A, 2B, 3 and 3A. The amendment effects and nested hierarchy are recorded, including the distinction between the Arrangement title and operative heading for s 3A. See [the primary-source reconciliation note](source/b1-primary-source-reconciliation-sections-2-to-3a-2026-12-24.md). The broader A1/B1 audit remains open. Next: ss 4 and 4A.
+
+
+## Latest source formalisation tranche — sections 4 and 4A
+
+The B1 register now has primary-Gazette and parent-child reconciliation for 49 labelled units plus two component headings across ss 4 and 4A. The audit preserves representative-applicant consent exceptions, the independent child application route, and the distinct judicial, service, notification and repository stages of safety-monitoring notices. See [the reconciliation note](source/b1-primary-source-reconciliation-sections-4-and-4a-2026-12-24.md). Repository capture duties are recorded without presuming commencement or operational readiness of s 6A. Next: ss 5 and 5A.
