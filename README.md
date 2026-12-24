@@ -612,6 +612,10 @@ The medical-practitioner, social-worker, educator and care-giver branches of `Is
 
 - [Regulation 7(1A) integrated Form 6A information flow](source/regulation-7-form6a-integrated-information-flow-2026-12-24.md) — links the application, office-use record and respondent-service bundle to the same application identity; prohibits Form 6A fields in the respondent-facing bundle from 7 March 2025. Exact-head full CI [51479331611](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51479331611) passed. R.5966/D4 remains partial pending field semantics and actual service integration.
 
+## Latest verified increment — DVA Schedule CPA s 40(1)(q), 24 December 2026
+
+- [CPA s 40(1)(q) suspicion/person/act identity link](source/schedule-cpa-s40-person-act-identity-link-2026-12-24.md) — ties the peace officer's reasonable-suspicion assessment to the same person and alleged act classified under the DVA and offence law; positive/negative regressions passed exact-head full CI [51480026364](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51480026364). The remaining four Schedule amendment limbs remain partial.
+
 ## Active execution handoff
 
 The authoritative continuation instructions, exact current commit/CI state, completed increments, unresolved source issues, operating constraints and immediate next tasks are maintained in [`docs/ACTIVE_EXECUTION_HANDOFF.md`](docs/ACTIVE_EXECUTION_HANDOFF.md). **Read that file first before continuing work.** The Act is not complete.
