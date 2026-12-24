@@ -97,30 +97,6 @@ theorem section2a_report_definition_requires_same_complainant
     link.reportFacts.complainantIdentity =
       some link.definitionFacts.classification.target := h.2.2.2
 
-/-- Section 2B has the same incident/complainant join, independently of the
-residual adult-reporter and recipient-stage conditions. -/
-structure Section2BReportDefinitionLink where
-  reportFacts : Section2BReportFacts
-  definitionFacts : DomesticViolenceDefinitionFacts
-
-def Section2BReportDefinitionLinkedCompliant
-    (link : Section2BReportDefinitionLink) : Prop :=
-  Section2BCompliant link.reportFacts ∧
-    DomesticViolenceDefinitionQualifies link.definitionFacts ∧
-    link.reportFacts.incidentIdentity = some link.definitionFacts.classification.incident ∧
-    link.reportFacts.complainantIdentity = some link.definitionFacts.classification.target
-
-theorem section2b_report_definition_requires_same_incident
-    (link : Section2BReportDefinitionLink)
-    (h : Section2BReportDefinitionLinkedCompliant link) :
-    link.reportFacts.incidentIdentity =
-      some link.definitionFacts.classification.incident := h.2.2.1
-
-theorem section2b_report_definition_requires_same_complainant
-    (link : Section2BReportDefinitionLink)
-    (h : Section2BReportDefinitionLinkedCompliant link) :
-    link.reportFacts.complainantIdentity =
-      some link.definitionFacts.classification.target := h.2.2.2
 
 
 /-- Section 2A(2)(c) is a power after risk-assessment evaluation, not an
@@ -274,6 +250,32 @@ theorem section2b_compliance_requires_form_reasons_and_submission
     (f : Section2BReportFacts) (h : Section2BCompliant f) :
     f.prescribedFormUsed ∧ f.reasonsRecorded ∧ f.submittedInPrescribedManner :=
   ⟨h.2.2.2.2.1, h.2.2.2.2.2.1, h.2.2.2.2.2.2⟩
+
+
+/-- Section 2B has the same incident/complainant join, independently of the
+residual adult-reporter and recipient-stage conditions. -/
+structure Section2BReportDefinitionLink where
+  reportFacts : Section2BReportFacts
+  definitionFacts : DomesticViolenceDefinitionFacts
+
+def Section2BReportDefinitionLinkedCompliant
+    (link : Section2BReportDefinitionLink) : Prop :=
+  Section2BCompliant link.reportFacts ∧
+    DomesticViolenceDefinitionQualifies link.definitionFacts ∧
+    link.reportFacts.incidentIdentity = some link.definitionFacts.classification.incident ∧
+    link.reportFacts.complainantIdentity = some link.definitionFacts.classification.target
+
+theorem section2b_report_definition_requires_same_incident
+    (link : Section2BReportDefinitionLink)
+    (h : Section2BReportDefinitionLinkedCompliant link) :
+    link.reportFacts.incidentIdentity =
+      some link.definitionFacts.classification.incident := h.2.2.1
+
+theorem section2b_report_definition_requires_same_complainant
+    (link : Section2BReportDefinitionLink)
+    (h : Section2BReportDefinitionLinkedCompliant link) :
+    link.reportFacts.complainantIdentity =
+      some link.definitionFacts.classification.target := h.2.2.2
 
 
 /-- Section 2B(1)-(2): bind the adult status asserted in the report
