@@ -1734,3 +1734,15 @@ The next integration item is to join Form 11 and the clerk's ICMS capture to the
 
 
 **Next executable task:** extend `Regulation9To10RepositoryJoin` with a Form 11 capture record, require the Form 11 notice/case identity to match the same workflow, and model the clerk's ICMS capture as the same record's persistence event. Then integrate Regulations 11–31 with Regulation 32.
+
+
+## Form 11 / ICMS case and notice identity integration — 24 December 2026
+
+The `Regulation10Form11RepositoryCapture` model now binds Form 11's case/unique reference, notice identity, complainant identity and reporting-member identity to the Regulation 10 workflow. It also represents Form 11 correspondence, the 48-hour filing requirement, one Form 11 for every complainant contact, recording the monitoring outcome and clerk capture on ICMS. The extended Reg 9–10 repository join requires this capture to use the same case/notice identities as the application, notice and both service-return records.
+
+Positive service and non-service joins now include Form 11 capture. Negative regressions reject a substituted Form 11 case reference, substituted notice identity and missing ICMS capture. Exact-head full CI [51564262344](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51564262344) passed against `df7b8c2d1a1aeb11132e5fd0dad391f9e3373c52`, including executable model inventory. This remains a model-level linkage, not proof of deployed ICMS enforcement.
+
+Next: integrate Regulations 11–31 with Regulation 32 service authority, service returns and electronic-proof semantics, beginning with Regulation 11 interim-order service.
+
+
+**Next executable task:** create a Regulation 11–32 service join. Bind the intended respondent identity across the interim order, application, supporting affidavit and return; require service mode and actor to satisfy Regulation 32 authority; bind the return and electronic proof to the same service event; retain the 24-hour in-person rule and Reg 32's conditional 24-hour return requirement.

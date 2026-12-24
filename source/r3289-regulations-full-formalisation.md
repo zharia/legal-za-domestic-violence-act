@@ -168,3 +168,14 @@ The model distinguishes a respondent service return from a respondent non-servic
 Regression coverage now includes valid service and non-service joins, mismatched application/notice/respondent-return/station-return case references, mismatched notice identity, empty case reference, substituted Regulation 10 workflow reference and an outcome mismatch. Exact-head full CI [51563386198](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51563386198) passed against code head `7620ca804fa5246aa9c776ea24a84f70838cd9a9`, including Lean build, proof-hole check and executable model inventory.
 
 The remaining Reg 9–10 gap is Form 11/ICMS capture integration: the Form 11 report is modelled in Regulation 10, but the report and the clerk's ICMS capture are not yet joined as a repository record to the same case and notice identity. This model still does not prove the deployed ICMS implementation.
+
+
+## Form 11 / ICMS case and notice identity integration — 24 December 2026
+
+A separate `Regulation10Form11RepositoryCapture` now models the Form 11 report as an ICMS capture record. It carries the case/unique reference, notice identity, complainant identity and reporting-member identity, together with the Form 11 correspondence, 48-hour filing, one-form-for-every-contact, monitoring-outcome and ICMS-capture requirements.
+
+`Regulation10Form11RepositoryCaptureLinked` binds those values to the Regulation 10 workflow. The extended `Regulation9To10RepositoryJoin` now requires the Form 11 capture to use the same case/unique reference and notice identity as the four Regulation 9 records and the Regulation 10 workflow, and to identify the same complainant and assigned member.
+
+Regression coverage includes rejection of a Form 11 record with a substituted case reference, a substituted notice identity and a missing ICMS capture. The positive service and non-service repository joins both include Form 11 capture. Exact-head full CI [51564262344](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51564262344) passed against code head `df7b8c2d1a1aeb11132e5fd0dad391f9e3373c52`, including the Lean build, proof-hole check and executable model inventory.
+
+This is a typed model of the required record linkage, not proof that the deployed ICMS stores or enforces those identities correctly. The next tranche is the Regulation 11–32 service join, beginning with interim-order service and the common service authority/return/electronic-proof rules.

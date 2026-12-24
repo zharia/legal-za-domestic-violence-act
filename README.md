@@ -646,7 +646,9 @@ The medical-practitioner, social-worker, educator and care-giver branches of `Is
 
 The Reg 9–10 repository join now covers the safety-monitoring application, issued notice, respondent service/non-service return and station-commander service return. All four records are linked to the same non-empty case/unique reference and safety-monitoring notice identity; the respondent return outcome must match the service/non-service branch. Exact-head full CI [51563386198](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51563386198) passed against `7620ca804fa5246aa9c776ea24a84f70838cd9a9`.
 
-**Remaining Reg 9–10 integration:** Form 11/ICMS repository capture is not yet linked to the same case and notice identity. Regulations 11–31 also require cross-reference integration with Regulation 32 service/return rules.
+**Reg 9–10 repository linkage:** Form 11/ICMS capture is now linked to the same case, notice, complainant and assigned-member identities. Exact-head full CI [51564262344](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51564262344) passed against `df7b8c2d1a1aeb11132e5fd0dad391f9e3373c52`. This remains a model-level assertion, not proof of deployed ICMS behaviour.
+
+**Next:** integrate Regulations 11–31 with Regulation 32 service authority, return and electronic-proof predicates, beginning with interim-order service.
 
 ## Active execution handoff
 

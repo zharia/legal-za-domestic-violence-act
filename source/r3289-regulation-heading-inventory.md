@@ -85,3 +85,12 @@ Form 10's stated validity period and the station commander/delegate's report to 
 The repository join now covers four distinct Regulation 9 records: the safety-monitoring application, issued notice, respondent service/non-service return and station-commander service return. All four must carry the same non-empty case/unique reference and the same safety-monitoring notice identity as the Regulation 10 workflow. A service outcome must pair with a service return; a persistent inability-to-serve outcome must pair with a non-service return. Exact-head full CI [51563386198](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51563386198) passed against `7620ca804fa5246aa9c776ea24a84f70838cd9a9`, including executable model inventory.
 
 The next integration item is to join Form 11 and the clerk's ICMS capture to the same case and notice identity. The Regulations 1–37 paragraph-level source-to-predicate audit and Regulations 11–31 to Regulation 32 service/return integration remain open.
+
+
+## Form 11 / ICMS case and notice identity integration — 24 December 2026
+
+The `Regulation10Form11RepositoryCapture` model now binds Form 11's case/unique reference, notice identity, complainant identity and reporting-member identity to the Regulation 10 workflow. It also represents Form 11 correspondence, the 48-hour filing requirement, one Form 11 for every complainant contact, recording the monitoring outcome and clerk capture on ICMS. The extended Reg 9–10 repository join requires this capture to use the same case/notice identities as the application, notice and both service-return records.
+
+Positive service and non-service joins now include Form 11 capture. Negative regressions reject a substituted Form 11 case reference, substituted notice identity and missing ICMS capture. Exact-head full CI [51564262344](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51564262344) passed against `df7b8c2d1a1aeb11132e5fd0dad391f9e3373c52`, including executable model inventory. This remains a model-level linkage, not proof of deployed ICMS enforcement.
+
+Next: integrate Regulations 11–31 with Regulation 32 service authority, service returns and electronic-proof semantics, beginning with Regulation 11 interim-order service.
