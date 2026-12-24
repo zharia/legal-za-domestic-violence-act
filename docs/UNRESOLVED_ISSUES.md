@@ -573,3 +573,18 @@ Disposition: resolved narrowly. Exact-head CI passed in [run 51386327020](https:
 **Residual boundary:** This resolves only the defined-court qualification at the two judicial powers. The person/event identity join from a particular s 5A(2)(b) warning to the s 5A(3) offence record remains open; the model does not authenticate a real-world court or decide evidential essentiality. A5 remains partial.
 
 **Source/model:** `source/section-1-court-definition-section-5a-witness-powers-link-2026-12-24.md`; `DomesticViolence/InterimOrders.lean`; `DomesticViolence/Verification.lean`. Model commit `e5dc2ea1f26855e460b36e03c5910bc9d3b58bd1`; initial regression commit `344e1fbb98b1b86b5fc2a26c9a7895ccfd5d92d2` failed the executable inventory due to a proof error in the no-subpoena boundary, corrected in `e3f1ace8af2771ed7b84a333619a9c8746f3ab25`. Exact-head full CI [51628222792](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51628222792) passed for corrected regression head `e3f1ace8af2771ed7b84a333619a9c8746f3ab25`, including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
+
+
+## U-080 — Section 1 court definition not connected to section 5B(1) judicial powers — RESOLVED NARROWLY (24 December 2026)
+
+**Severity at discovery:** Medium  
+**Category:** A5 definition-to-use traceability  
+**Anchors:** DVA s 1(1), definition of “court”; s 5B(1)(a)–(b); Act 14 of 2021 s 10, GG 45824 printed pp. 32–38; effective 14 April 2023 under Proclamation R.117/2023.
+
+**Prior gap:** The s 5B adjournment and provider-direction models did not bind the exercising judicial actor to the s 1 defined court class.
+
+**Resolution:** `Section5BCourtDefinitionLink` binds the proceedings court, power-exercising court and qualification record by identity and requires `IsDvaCourt`. `Section5BAdjournmentCourtDefinitionCompliant` applies the link when the discretionary adjournment is exercised, preserving the s 4 application and necessity conditions. `Section5BDirectionCourtLinkedPermitted` composes the same court qualification with the existing direction gateway; the provider-belief condition remains separate. Regressions cover a valid qualified court, non-Magistrates’ Court, identity mismatch and no-adjournment boundary.
+
+**Residual boundary:** This closes only the s 5B(1) court-definition link. It does not complete s 5B's provider process or all court-definition consumers; opaque identity tokens do not authenticate a real court. A5, A1/A2, A3 and independent legal review remain open.
+
+**Source/model:** `source/section-1-court-definition-section-5b-judicial-powers-link-2026-12-24.md`; `DomesticViolence/InterimOrders.lean`; `DomesticViolence/Verification.lean`. Model commit `540ed5017d711f2f2449224848260cd07b313327`; regression head `f51a21357e0d62ecd487bd337faf91e9c4717359`. Exact-head CI [51629335686](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51629335686) passed the whitespace, proof-hole, Lake and Lean build stages; executable model inventory status must be confirmed before acceptance.
