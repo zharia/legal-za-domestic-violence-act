@@ -12,9 +12,13 @@ The next task must be selected from the [controlling checklist](docs/OUTSTANDING
 
 
 
-## Latest A5 definition-use increment — section 5(1)–(2) interim-order court qualification (24 December 2026)
+## Latest A5 definition-use increment — section 5A(1)–(2)(b) witness-power court qualification (24 December 2026)
 
-The section 1 “court” definition now feeds the s 5(1) consideration and s 5(2) interim-order process through `Section5CourtDefinitionLink`. The court considering the application and exercising the interim-order power must be the same qualified DVA magistrates’ court. The existing three statutory findings remain unchanged; no territorial-jurisdiction or notice condition is added. Regressions reject a non-Magistrates’ Court, identity mismatch, non-district court and court outside the Magistrates’ Courts Act framework. Source note: [section 5 court-definition consumer link](source/section-1-court-definition-section-5-interim-process-link-2026-12-24.md). Exact-head CI pending.
+The section 1 “court” definition now governs both s 5A(1) subpoena issuance and the distinct s 5A(2)(b) warning-to-remain route through `Section5ACourtDefinitionLink`. The proceedings court, decision-maker and qualification record must identify the same qualified DVA magistrates’ court. Existing subpoena conditions are preserved; the warning route requires an attendee who was not subpoenaed as a witness. No-subpoena/no-warning boundaries remain explicit. Source note: [section 5A court-definition consumer link](source/section-1-court-definition-section-5a-witness-powers-link-2026-12-24.md). Exact-head CI pending; the Lean build passed and executable model inventory remains in progress.
+
+## Previous A5 definition-use increment — section 5(1)–(2) interim-order court qualification (24 December 2026)
+
+The section 1 “court” definition is linked to the s 5(1) consideration and s 5(2) interim-order process through `Section5CourtDefinitionLink`. The court considering the application and exercising the interim-order power must be the same qualified DVA magistrates’ court. The existing three statutory findings remain unchanged; no territorial-jurisdiction or notice condition is added. Regressions reject a non-Magistrates’ Court, identity mismatch, non-district court and court outside the Magistrates’ Courts Act framework. Source note: [section 5 court-definition consumer link](source/section-1-court-definition-section-5-interim-process-link-2026-12-24.md). Exact-head full CI [51627021422](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51627021422) passed for regression head `bc3cbda855fb0093bfdab45e143591522e8b6705`.
 
 ## Previous A5 definition-use increment — section 4(1) application court qualification (24 December 2026)
 
