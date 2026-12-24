@@ -1406,6 +1406,21 @@ example : DomesticRelationshipEstablished {
     sharedOrFormerlySharedResidence := False } := by
   simp [DomesticRelationshipEstablished]
 
+/-- The close-relationship route qualifies when both the court
+assessment and shared/formerly-shared residence conditions hold. -/
+example : DomesticRelationshipEstablished {
+    complainantIdentity := 1
+    respondentIdentity := 2
+    route := .closeRelationshipAndSharedResidence
+    marriedUnderLawCustomOrReligion := False
+    cohabitedInNatureOfMarriage := False
+    parentOrHadParentalResponsibility := False
+    familyRelatedByConsanguinityAffinityOrAdoption := False
+    engagementDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
+    courtConsidersCloseRelationship := True
+    sharedOrFormerlySharedResidence := True } := by
+  simp [DomesticRelationshipEstablished]
+
 /-- The close-relationship domestic route is not established merely by
 asserting closeness: the court-assessment condition remains necessary. -/
 example : ¬ DomesticRelationshipEstablished {
