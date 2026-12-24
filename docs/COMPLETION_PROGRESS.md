@@ -5552,3 +5552,21 @@ A1 remains the earliest incomplete gate because B1 nested source-unit reconcilia
 **Residual boundary:** B2 AR-066–067 remain partial. The attendance model still needs semantic assessment of the unnumbered exclusion proviso and actor/fact attribution; the source note does not assert B2 closure. A1 global source-currency/discrepancy work and independent South African legal review remain open. No Lean CI was run because no Lean code changed.
 
 **Next source task:** reconcile the next unvalidated B1 source-unit hierarchy against its existing exact collation and version record, beginning with s 12. Do not reopen s 11 semantic implementation until the A1/B1 source gate has been completed.
+
+
+## 24 December 2026 — A1/B1 section 12 source-unit hierarchy reconciliation
+
+**Scope:** A1 source authority / B1 nested source-unit hierarchy; DVA s 12; original Act 116/1998, GG 19537, printed p. 16; Act 14/2021 s 18, GG 45824, printed p. 54; Proclamation R.117/2023, GG 48419.
+
+**Work completed:**
+- Reconciled the s 12(1)–(2) substitution boundary and retained s 12(3).
+- Confirmed the hierarchy of s 12(1)'s three alternative territorial connections: complainant connections, respondent connections and cause-of-action location.
+- Identified the unnumbered concluding phrase at current-text line 1814 as the operative jurisdictional consequence, not a fourth territorial connection, and added it as a distinct B1 ledger row.
+- Distinguished s 12(2)'s no-specific-minimum-period rule (applying to (1)(a) and (b), with a versioned original/substituted scope) from the cause-of-action alternative and s 12(3)'s nationwide enforceability.
+- Recorded existing Lean anchors as candidate consumers only; no model or proof was changed.
+
+**Source record:** `source/b1-primary-source-reconciliation-section-12-2026-12-24.md`. The B1 locator ledger, A1 current-component crosswalk, candidate-ID join, A1 master ledger and controlling checklist now point to this reconciliation.
+
+**Residual boundary:** B2 AR-068 remains partial; A1 global source-currency/discrepancy work and independent South African legal review remain open. No Lean CI was run because no Lean code changed.
+
+**Next source task:** reconcile the next unvalidated B1 source-unit hierarchy against its existing exact collation and version record, beginning with s 13. Do not begin s 13 Lean changes as part of this source-only tranche.
