@@ -12086,6 +12086,10 @@ def regulation30ValidForm38 : Regulation30Form38Content :=
 
 def regulation30ValidApplication : Regulation30VariationApplication :=
   { identity := {
+      caseIdentity := 303
+      caseIdentityInForm38 := 303
+      applicationIdentity := 304
+      applicationIdentityInForm38 := 304
       applicantRole := .complainant
       applicantIdentity := 300
       complainantIdentity := 300
