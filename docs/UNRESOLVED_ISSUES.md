@@ -809,3 +809,10 @@ The first lifecycle tranche has been extended and a pre-existing overconstraint 
 - Regressions cover no-direction/no-further-evidence acceptance, direction without consideration rejection, positive per-item hearing linkage and a mismatch between the route's direction flag and lifecycle record.
 
 This is a substantive correction to the earlier AR-043/AR-044 description: further evidence is not mandatory in every case. Exact-head CI is still outstanding for code head `e94c00ee7070e4de2ef114362187cc156ef17fa4`. U-087 remains OPEN.
+
+
+## U-087 — CI failure diagnosis and section 5B identity increment (24 December 2026)
+
+The exact-head run 51663690246 for the section 6 lifecycle tranche failed at the verification theorem projection in `DomesticViolence/Verification.lean:2460`. The section 6 model files compiled; whitespace, proof-hole scan, Lake resolution and the full Lean build passed. The executable inventory step exposed an over-deep conjunction projection. Corrected in `428adf5551ce9a5d89401efb70ec1bcd36c3359f`; acceptance awaits exact-head CI for the current combined code.
+
+A second Act-only increment adds provider identity continuity for DVA s 5B: the believed-capable provider, direction target and responding provider; the provider actually served (which starts the five-ordinary-court-day clock); and the hosting/disclosing provider that receives the removal/disable-access order. Positive and mismatched-identity regressions are in `Verification.lean`. Source note: `source/section-5b-provider-identity-continuity-2026-12-24.md`. U-087 remains OPEN until exact-head CI succeeds and the evidence lifecycle coverage is reconciled. No regulations or forms are being formalised in this increment.
