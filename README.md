@@ -18,7 +18,6 @@ The first current s 1 definition is reconciled against Act 14/2021 s 2, GG 45824
 
 ## Previous A1/B1 source increment — long title, Preamble and Arrangement (24 December 2026)
 
-long title, Preamble and Arrangement (24 December 2026)
 
 The original long title, 15 Preamble propositions and enacting formula are anchored to Act 116/1998, GG 19537, printed folio 2. The existing page-image checked collation is reused; no fresh image inspection is claimed. The Preamble's six recognitions, two constitutional regards, four international regards/named referents and three purposes are classified without turning them into free-standing duties, offences or remedies. The Arrangement was inserted by Act 14/2021 s 1, GG 45824, printed folios 2 and 4, and commenced 14 April 2023 under Proclamation R.117/2023. It contains 34 entries (33 numbered headings plus Schedule), not 35; the Preamble is separately included in the 35-component inventory. Source note: [front-matter and Arrangement B1 reconciliation](source/b1-primary-source-reconciliation-preamble-and-arrangement-2026-12-24.md). No Lean code changed.
 
