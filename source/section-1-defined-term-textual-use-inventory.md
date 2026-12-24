@@ -338,3 +338,8 @@ The three mandatory final-order routes in s 6(1), (1A) and (4) now consume the s
 
 
 **Section 6 court-use extension:** the link also covers the s 6(2) opposed hearing, s 6(2A) interim non-appearance extension/discharge, s 6(2B) no-interim new-date/discharge and s 6(3)(b) protected-questioning power. The court qualification is activated only when the relevant event occurs. It does not collapse the clerk/service/capture duties in s 6(5)–(6) into judicial powers. See `source/section-1-court-definition-section-6-final-order-link-2026-12-25.md`.
+
+
+## Court — section 7 prohibition and additional-condition powers — 25 December 2026
+
+`Section7CourtDefinitionLink` now binds the s 7(1) prohibition order and the activated s 7(2) additional-condition, weapon-seizure and peace-officer-accompaniment routes to the same proceeding court and a qualification satisfying `IsDvaCourt`. The s 7(2) condition links remain conditional on exercise; existing necessity, actor, item and purpose gates are preserved. Positive and negative regressions cover the qualified/non-Magistrates' court distinction and the non-exercise boundary. Source: `source/section-1-court-definition-section-7-order-powers-link-2026-12-25.md`. Exact-head CI pending; other s 7 judicial routes remain open.
