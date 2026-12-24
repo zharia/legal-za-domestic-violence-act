@@ -13912,14 +13912,14 @@ example : HarassmentQualifies
           closeRelationshipAssessment := none }
       followingOrLoiteringIsUnreasonable := True
       followingOrLoiteringInspiresBeliefOfHarmOrPropertyDamage := True } := by
-  simp [HarassmentQualifies, HarassmentTargetDefinitionLinked,
+  simp [HarassmentQualifies, HarassmentQualifiesUnder, HarassmentTargetDefinitionLinked,
     IsRelatedPersonByStatutoryDefinition, harassmentBaseFacts]
 
 /-- Following/loitering without the belief consequence does not qualify. -/
 example : ¬ HarassmentQualifies
     { harassmentBaseFacts with
       followingOrLoiteringIsUnreasonable := True } := by
-  simp [HarassmentQualifies, HarassmentTargetDefinitionLinked,
+  simp [HarassmentQualifies, HarassmentQualifiesUnder, HarassmentTargetDefinitionLinked,
     harassmentBaseFacts]
 
 /-- Under the narrower syntactic reading, unreasonable following
@@ -13952,7 +13952,7 @@ example : ¬ HarassmentQualifies
 example : ¬ HarassmentQualifies
     { harassmentBaseFacts with
       followingOrLoiteringIsUnreasonable := True } := by
-  simp [HarassmentQualifies, HarassmentTargetDefinitionLinked,
+  simp [HarassmentQualifies, HarassmentQualifiesUnder, HarassmentTargetDefinitionLinked,
     harassmentBaseFacts]
 
 /-- Repeated electronic contact by an electronic communications service
@@ -13962,14 +13962,14 @@ example : HarassmentQualifies
       mechanism := .repeatedElectronicServiceContact
       repeatedElectronicContactOccurred := True
       contactByElectronicCommunicationsService := True } := by
-  simp [HarassmentQualifies, harassmentBaseFacts]
+  simp [HarassmentQualifies, HarassmentQualifiesUnder, harassmentBaseFacts]
 
 /-- Contact that is not repeated does not satisfy the electronic-contact limb. -/
 example : ¬ HarassmentQualifies
     { harassmentBaseFacts with
       mechanism := .repeatedElectronicServiceContact
       contactByElectronicCommunicationsService := True } := by
-  simp [HarassmentQualifies, harassmentBaseFacts]
+  simp [HarassmentQualifies, HarassmentQualifiesUnder, harassmentBaseFacts]
 
 /-- Repeated contact by a non-electronic means does not satisfy the
 electronic-communications-service limb. -/
@@ -13977,14 +13977,14 @@ example : ¬ HarassmentQualifies
     { harassmentBaseFacts with
       mechanism := .repeatedElectronicServiceContact
       repeatedElectronicContactOccurred := True } := by
-  simp [HarassmentQualifies, harassmentBaseFacts]
+  simp [HarassmentQualifies, HarassmentQualifiesUnder, harassmentBaseFacts]
 
 /-- The repeated-delivery limb accepts repeated sending/delivery. -/
 example : HarassmentQualifies
     { harassmentBaseFacts with
       mechanism := .repeatedDeliveryOrPlacement
       repeatedSendingOrDeliveringOccurred := True } := by
-  simp [HarassmentQualifies, harassmentBaseFacts]
+  simp [HarassmentQualifies, HarassmentQualifiesUnder, harassmentBaseFacts]
 
 /-- Leaving objects where the complainant may find them is a separate
 alternative and does not inherit a repetition requirement. -/
@@ -13992,26 +13992,26 @@ example : HarassmentQualifies
     { harassmentBaseFacts with
       mechanism := .repeatedDeliveryOrPlacement
       objectsLeftWhereTheyMayBeFoundByOrBroughtToComplainantAttention := True } := by
-  simp [HarassmentQualifies, harassmentBaseFacts]
+  simp [HarassmentQualifies, HarassmentQualifiesUnder, harassmentBaseFacts]
 
 /-- A single sending event, without the separate leaving alternative,
 does not satisfy the repeated-delivery route. -/
 example : ¬ HarassmentQualifies
     { harassmentBaseFacts with
       mechanism := .repeatedDeliveryOrPlacement } := by
-  simp [HarassmentQualifies, harassmentBaseFacts]
+  simp [HarassmentQualifies, HarassmentQualifiesUnder, harassmentBaseFacts]
 
 /-- Unauthorised access to the complainant's communication is its own limb. -/
 example : HarassmentQualifies
     { harassmentBaseFacts with
       mechanism := .unauthorisedCommunicationAccess
       unauthorisedAccessToComplainantCommunicationOccurred := True } := by
-  simp [HarassmentQualifies, harassmentBaseFacts]
+  simp [HarassmentQualifies, HarassmentQualifiesUnder, harassmentBaseFacts]
 
 example : ¬ HarassmentQualifies
     { harassmentBaseFacts with
       mechanism := .unauthorisedCommunicationAccess } := by
-  simp [HarassmentQualifies, harassmentBaseFacts]
+  simp [HarassmentQualifies, HarassmentQualifiesUnder, harassmentBaseFacts]
 
 /-- Monitoring/tracking qualifies only when it occurs without consent. -/
 example : HarassmentQualifies
@@ -14019,14 +14019,14 @@ example : HarassmentQualifies
       mechanism := .nonConsensualMonitoringOrTracking
       monitoringOrTrackingOfComplainantOccurred := True
       complainantConsentToMonitoringOrTracking := False } := by
-  simp [HarassmentQualifies, harassmentBaseFacts]
+  simp [HarassmentQualifies, HarassmentQualifiesUnder, harassmentBaseFacts]
 
 example : ¬ HarassmentQualifies
     { harassmentBaseFacts with
       mechanism := .nonConsensualMonitoringOrTracking
       monitoringOrTrackingOfComplainantOccurred := True
       complainantConsentToMonitoringOrTracking := True } := by
-  simp [HarassmentQualifies, harassmentBaseFacts]
+  simp [HarassmentQualifies, HarassmentQualifiesUnder, harassmentBaseFacts]
 
 /-- Entry into a qualifying joint-residence area or other property of the
 complainant requires absence of the complainant's permission. -/
@@ -14035,14 +14035,14 @@ example : HarassmentQualifies
       mechanism := .unauthorisedEntryIntoExclusiveArea
       entryIntoQualifyingJointResidenceAreaOrOtherPropertyOccurred := True
       entryWithoutComplainantPermission := True } := by
-  simp [HarassmentQualifies, harassmentBaseFacts]
+  simp [HarassmentQualifies, HarassmentQualifiesUnder, harassmentBaseFacts]
 
 example : ¬ HarassmentQualifies
     { harassmentBaseFacts with
       mechanism := .unauthorisedEntryIntoExclusiveArea
       entryIntoQualifyingJointResidenceAreaOrOtherPropertyOccurred := True
       entryWithoutComplainantPermission := False } := by
-  simp [HarassmentQualifies, harassmentBaseFacts]
+  simp [HarassmentQualifies, HarassmentQualifiesUnder, harassmentBaseFacts]
 
 /-- Unreasonable interference requires actual interference with property
 exclusively used by or possessed by the complainant. -/
@@ -14052,14 +14052,14 @@ example : HarassmentQualifies
       propertyInterferenceOccurred := True
       propertyIsExclusivelyUsedOrPossessedByComplainant := True
       propertyInterferenceIsUnreasonable := True } := by
-  simp [HarassmentQualifies, harassmentBaseFacts]
+  simp [HarassmentQualifies, HarassmentQualifiesUnder, harassmentBaseFacts]
 
 example : ¬ HarassmentQualifies
     { harassmentBaseFacts with
       mechanism := .interferenceWithExclusiveProperty
       propertyInterferenceOccurred := True
       propertyInterferenceIsUnreasonable := True } := by
-  simp [HarassmentQualifies, harassmentBaseFacts]
+  simp [HarassmentQualifies, HarassmentQualifiesUnder, harassmentBaseFacts]
 
 /-- Disclosure to the complainant qualifies only when the communication
 was disclosed/caused to be received and one of the three s 1(h) effects
@@ -14069,7 +14069,7 @@ example : HarassmentQualifies
       mechanism := .abusiveCommunicationToComplainant
       communicationDisclosedToOrCausedToBeReceivedByComplainant := True
       disclosureEffect := some .abusiveDegradingOffensiveOrHumiliating } := by
-  simp [HarassmentQualifies, harassmentBaseFacts]
+  simp [HarassmentQualifies, HarassmentQualifiesUnder, harassmentBaseFacts]
 
 /-- Private information alone is not one of the s 1(h) effects for a
 communication disclosed to the complainant. -/
@@ -14078,13 +14078,13 @@ example : ¬ HarassmentQualifies
       mechanism := .abusiveCommunicationToComplainant
       communicationDisclosedToOrCausedToBeReceivedByComplainant := True
       disclosureEffect := some .containsPrivateInformation } := by
-  simp [HarassmentQualifies, harassmentBaseFacts]
+  simp [HarassmentQualifies, HarassmentQualifiesUnder, harassmentBaseFacts]
 
 example : ¬ HarassmentQualifies
     { harassmentBaseFacts with
       mechanism := .abusiveCommunicationToComplainant
       disclosureEffect := some .abusiveDegradingOffensiveOrHumiliating } := by
-  simp [HarassmentQualifies, harassmentBaseFacts]
+  simp [HarassmentQualifies, HarassmentQualifiesUnder, harassmentBaseFacts]
 
 /-- Disclosure/making available to another person has its own four
 alternative effects, including information of a private nature. -/
@@ -14093,13 +14093,13 @@ example : HarassmentQualifies
       mechanism := .abusiveCommunicationMadeAvailableToAnother
       communicationMadeAvailableToAnotherPersonConcerningComplainant := True
       disclosureEffect := some .containsPrivateInformation } := by
-  simp [HarassmentQualifies, harassmentBaseFacts]
+  simp [HarassmentQualifies, HarassmentQualifiesUnder, harassmentBaseFacts]
 
 example : ¬ HarassmentQualifies
     { harassmentBaseFacts with
       mechanism := .abusiveCommunicationMadeAvailableToAnother
       disclosureEffect := some .containsPrivateInformation } := by
-  simp [HarassmentQualifies, harassmentBaseFacts]
+  simp [HarassmentQualifies, HarassmentQualifiesUnder, harassmentBaseFacts]
 
 /-- Advocacy of hatred requires both the religious/spiritual nexus and
 incitement to cause harm. -/
@@ -18207,7 +18207,7 @@ example : HarassmentQualifies
           closeRelationshipAssessment := none }
       followingOrLoiteringIsUnreasonable := True
       followingOrLoiteringInspiresBeliefOfHarmOrPropertyDamage := True } := by
-  simp [HarassmentQualifies, HarassmentTargetDefinitionLinked,
+  simp [HarassmentQualifies, HarassmentQualifiesUnder, HarassmentTargetDefinitionLinked,
     IsRelatedPersonByStatutoryDefinition, harassmentBaseFacts]
 
 example : HarassmentQualifies
@@ -18222,7 +18222,7 @@ example : HarassmentQualifies
           closeRelationshipAssessment := none }
       followingOrLoiteringIsUnreasonable := True
       followingOrLoiteringInspiresBeliefOfHarmOrPropertyDamage := True } := by
-  simp [HarassmentQualifies, HarassmentTargetDefinitionLinked,
+  simp [HarassmentQualifies, HarassmentQualifiesUnder, HarassmentTargetDefinitionLinked,
     IsRelatedPersonByStatutoryDefinition, harassmentBaseFacts]
 
 example : ¬ HarassmentQualifies
@@ -18230,7 +18230,7 @@ example : ¬ HarassmentQualifies
       target := .relatedPerson
       followingOrLoiteringIsUnreasonable := True
       followingOrLoiteringInspiresBeliefOfHarmOrPropertyDamage := True } := by
-  simp [HarassmentQualifies, HarassmentTargetDefinitionLinked,
+  simp [HarassmentQualifies, HarassmentQualifiesUnder, HarassmentTargetDefinitionLinked,
     harassmentBaseFacts]
 
 example : ¬ HarassmentQualifies
@@ -18244,14 +18244,14 @@ example : ¬ HarassmentQualifies
           closeRelationshipAssessment := none }
       followingOrLoiteringIsUnreasonable := True
       followingOrLoiteringInspiresBeliefOfHarmOrPropertyDamage := True } := by
-  simp [HarassmentQualifies, HarassmentTargetDefinitionLinked,
+  simp [HarassmentQualifies, HarassmentQualifiesUnder, HarassmentTargetDefinitionLinked,
     IsRelatedPersonByStatutoryDefinition, harassmentBaseFacts]
 
 example : HarassmentQualifies
     { harassmentBaseFacts with
       followingOrLoiteringIsUnreasonable := True
       followingOrLoiteringInspiresBeliefOfHarmOrPropertyDamage := True } := by
-  simp [HarassmentQualifies, HarassmentTargetDefinitionLinked,
+  simp [HarassmentQualifies, HarassmentQualifiesUnder, HarassmentTargetDefinitionLinked,
     harassmentBaseFacts]
 
 example : ¬ HarassmentQualifies
@@ -18267,7 +18267,7 @@ example : ¬ HarassmentQualifies
       propertyInterferenceOccurred := True
       propertyIsExclusivelyUsedOrPossessedByComplainant := True
       propertyInterferenceIsUnreasonable := True } := by
-  simp [HarassmentQualifies, harassmentBaseFacts]
+  simp [HarassmentQualifies, HarassmentQualifiesUnder, harassmentBaseFacts]
 
 example : RelatedPersonAbuseQualifies
     { complainantIdentity := 10
