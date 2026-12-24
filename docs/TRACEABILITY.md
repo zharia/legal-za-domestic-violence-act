@@ -2131,3 +2131,13 @@ These additions close two specific identity/record-correlation gaps, not the ent
 
 The s 5B(6) provider identity join is conditional on an actual application to vary or set aside; when no challenge is made, the identity fields do not activate. Notification identity is conditional on a variation/set-aside order being made. This avoids converting dormant procedural facts into mandatory conditions. See the updated [section 5B(6) implementation note](../source/section-5b-6-provider-challenge-and-evidence-continuity-2026-12-24.md). Exact-head CI for the refined code is pending.
 
+
+
+## Section 5B(6) provider-chain composition and section 17(3) employee identity — 24 December 2026
+
+| DVA provision | Source → model | Consumer / regression | Boundary |
+|---|---|---|---|
+| s 5B(6)(a)–(d) | Act 14/2021 s 10, GG 45824, printed pp. 34–38; Section5BRemovalOrderProviderIdentityLink + Section5BRemovalChallengeProviderIdentityLink composed by Section5BRemovalChallengeContinuityLink in DomesticViolence/ElectronicCommunications.lean | Positive same-provider chain; negative challenge/order-recipient mismatch; projection theorem requires challenge applicant to equal hosting/disclosing provider when an application is made | Identity correlation only; no proof of actual identity, service, hosting, disclosure or court action. |
+| s 17(3), read with s 5B(11)(a)–(d) | Act 14/2021 s 22, GG 45824, printed p. 56; Section17ECSPActorIdentityLink and Section17ECSPOffenceActorRouteLink in DomesticViolence/Offences.lean | Provider branch identifies provider; employee branch identifies employee separately and links employer to provider; negative regression rejects an employee offence route paired with a provider identity actor | No real-world identity or employment verification; offence/fault evidence and legal review remain external. |
+
+Implementation record: source/section-5b-provider-chain-and-section-17-actor-identity-2026-12-24.md. Current-head CI is pending; do not extend the preceding baseline run to this code increment.
