@@ -856,3 +856,7 @@ The section 4(7)(a) inventory now requires unique document identities across the
 ## U-082 verification correction — 24 December 2026
 
 The first exact-head run for the duplicate-identity increment failed only in the positive capture-fixture proof: the new identity-list helper was not unfolded, so Lean retained a `List.Nodup` goal. The model and all other modules compiled. The proof now unfolds `Section4RepositoryCaptureDocumentIdentities`; the corrected head is `a5505aff02e06c40db39d96d472c7af69220904e`. Re-run full CI including executable inventory before acceptance.
+
+## U-087 — section 5 evidence-form and record projection (24 December 2026)
+
+The s 5(1) lifecycle now has an explicit theorem projecting the form, record-inclusion, same-item and initial-consideration-stage obligations under the actual submission/receipt triggers. A negative regression rejects a received item without an identified oral/affidavit form; the no-receipt branch remains accepted. This is a conditional statutory-duty projection, not a mandatory evidence-receipt rule and not a finding about authenticity, admissibility, truth or weight. Exact-head CI pending.
