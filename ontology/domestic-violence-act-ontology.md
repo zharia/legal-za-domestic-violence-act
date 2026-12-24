@@ -248,7 +248,7 @@ The Act's text assigns repository governance and detailed technical/access/secur
 
 ### 8.1 Court
 
-For this Act, **court** means a magistrate's court for a district contemplated in the Magistrates' Courts Act 1944. The court is the decision-maker for applications, orders, evidence, conditions, service directions, costs, variation, setting aside and related determinations.
+For this Act, **court** means a magistrate's court for a district contemplated in the Magistrates' Courts Act 1944. The court receiving a section 4(1) application must satisfy that defined class; the application/qualified-court identity and district are correlated in `Section4CourtDefinitionLink`. This does not itself establish territorial jurisdiction, which remains a separate application assessment. The court is the decision-maker for applications, orders, evidence, conditions, service directions, costs, variation, setting aside and related determinations.
 
 ### 8.2 Jurisdiction
 
