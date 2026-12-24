@@ -22631,7 +22631,7 @@ example : ControllingBehaviourQualifies
       mechanisms := [] } := by
   simp [ControllingBehaviourQualifies]
 
-example : ControllingBehaviourQualifies
+example : ¬ ControllingBehaviourQualifies
     { makesComplainantDependentOnRespondent := False
       makesComplainantSubservientToRespondent := False
       mechanisms := [.isolationFromSupport] } := by
