@@ -1,0 +1,50 @@
+# Regulation 25 — Form 33 warrant and police-station delivery
+
+**Instrument:** Domestic Violence Regulations, 2022, GN R.3289, Government Gazette 48428, Regulation Gazette 11572, 14 April 2023.  
+**Primary source:** [Official Gazette PDF](https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf), printed p. 280.  
+**Related rule:** Regulation 32(2)(b), forwarding documents.  
+**Lean:** `DomesticViolence/RegulationSemantics.lean`; regressions in `DomesticViolence/Verification.lean`.  
+**Verified code head:** `acee62273c4b68c252a0ca6baa6f663d9826240c`; exact-head full CI [51590502291](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51590502291) passed.
+
+## Regulation 25(1) — court-authorised Form 33 warrant
+
+The model now requires that the warrant be authorised and issued by the court and that it correspond substantially with Form 33. The prescribed form condition is separate from the underlying section 8(1)(a) legal gateway; this increment does not purport to prove the substantive statutory grounds for issuing a warrant.
+
+## Regulation 25(2) — same-day capture and delivery
+
+The clerk's duties are modelled as separate, same-day events:
+
+1. Capture the issued warrant on ICMS on the day of issue.
+2. Upload and capture the warrant with relevant information in the integrated electronic repository on the day of issue.
+3. Submit to the police station chosen by the complainant:
+   - a **certified copy of the warrant**; and
+   - a **copy of the protection order**.
+
+The submission may be by hand or electronically. The model uses an explicit submission-mode type. If hand-delivered, the protection-order copy must also be certified, reflecting Regulation 32(2)(b)(ii)'s rule for documents forwarded by hand. Electronic submission does not acquire an invented certification requirement.
+
+## Identity and date continuity
+
+`Regulation25WarrantJoin` links:
+- the protection order to the warrant, repository record and police submission;
+- the same warrant to ICMS, repository and police submission;
+- the same case across the warrant, ICMS, repository and police bundle;
+- the complainant's chosen police station to the submission destination; and
+- the issue day to ICMS capture, repository upload and police submission.
+
+The day values are explicit date identifiers; the predicate requires equality, not an elapsed-time approximation.
+
+## Regression coverage
+
+Positive cases cover hand delivery and electronic submission. Negative cases reject:
+- delivery to a station other than the complainant's chosen station;
+- a substituted warrant in the police bundle;
+- a police submission on a different day from issue; and
+- hand delivery without a certified copy of the protection order.
+
+Exact-head full CI [51590502291](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51590502291) passed against `acee62273c4b68c252a0ca6baa6f663d9826240c`, including Lean build, proof-hole checks and executable model inventory.
+
+## Remaining limitations
+
+The model does not establish actual warrant grounds, actual ICMS/repository operation, successful physical delivery, or the accuracy of real-world complainant/station records. The paragraph-level Form 33 field audit and full source-unit reconciliation remain open.
+
+**Next:** Regulation 26 second/further warrant affidavit, capture, police-station delivery and electronic complainant notification, linked to the existing warrant/order/case/station identities.

@@ -5403,3 +5403,10 @@ The model now makes Form 31 conditional on extension/discharge and Form 32 condi
 The Reg 24(5) wording that Forms 40/41 are captured after service is preserved separately; the model does not resolve its chronology against the inability-to-serve trigger in subreg (4).
 
 Source note: `source/regulation-24-forms31-32-party-service-2026-12-24.md`. Exact-head full CI [51589815063](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51589815063) passed against `fe953532e72f334aadc8212a2ce9800223d5db40`. Next: Regulation 25 Form 33 warrant and same-day ICMS/repository/police-station transmission.
+
+
+## Regulation 25 — Form 33 warrant and same-day police delivery (24 December 2026)
+
+Regulation 25 now models court authorisation/issue, Form 33 correspondence, same-day ICMS capture, repository upload/capture and police-station submission. It distinguishes the certified warrant copy from the protection-order copy and applies the Regulation 32(2)(b)(ii) certification condition to hand delivery only. The warrant/order/case, complainant's chosen station and actual destination are identity-linked; issue/capture/upload/submission dates must match.
+
+Source note: `source/regulation-25-form33-warrant-issue-police-delivery-2026-12-24.md`. Exact-head full CI [51590502291](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51590502291) passed against `acee62273c4b68c252a0ca6baa6f663d9826240c`. Next: Regulation 26 further-warrant workflow.

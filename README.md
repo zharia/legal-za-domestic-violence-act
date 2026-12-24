@@ -12,11 +12,11 @@ The next task must be selected from the [controlling checklist](docs/OUTSTANDING
 
 
 
-## Latest execution — Regulation 24 (24 December 2026)
+## Latest execution — Regulation 25 (24 December 2026)
 
-Regulation 24 now has conditional Form 31/Form 32 issuance, separate Regulation 32 successful-service joins for complainant and respondent, and a Form 40/Form 41/Form 42 non-service/alternative-service path. The intended party, service requester, case/order, forms and return identities are linked. The wording of Regulation 24(5) concerning Form 40/41 capture after service remains an open interpretation issue. Exact-head full CI [51589815063](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51589815063) passed against code head `fe953532e72f334aadc8212a2ce9800223d5db40`.
+Regulation 25 now models court-authorised Form 33 warrant issue, same-day ICMS/repository capture and submission of the certified warrant copy plus protection-order copy to the complainant's chosen police station. Warrant/order/case/station identities and issue/capture/upload/submission day continuity are linked. Hand delivery also requires a certified protection-order copy under Regulation 32(2)(b)(ii). Exact-head full CI [51590502291](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51590502291) passed against code head `acee62273c4b68c252a0ca6baa6f663d9826240c`.
 
-Source note: [Regulation 24 Forms 31/32 and service](source/regulation-24-forms31-32-party-service-2026-12-24.md). Next: Regulation 25 Form 33 warrant and same-day ICMS/repository/police-station transmission, then Regulations 26–31.
+Source note: [Regulation 25 Form 33 warrant and police delivery](source/regulation-25-form33-warrant-issue-police-delivery-2026-12-24.md). Next: Regulation 26 further-warrant workflow, then Regulations 27–31.
 
 
 ## Whole-Act completion status — 23 December 2026

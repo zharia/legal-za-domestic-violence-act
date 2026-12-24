@@ -6,8 +6,8 @@
 **Verified SCA semantic code head:** `0c23db3777bcb43a0ddbd16c33298b08109b7959` — exact-head full CI [51553349213](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51553349213) passed.  
 **Verified SCA source-anchor code head:** `c6e2179598811850f430d41b3c89aa9e0f048c7b` — exact-head full CI [51553602565](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51553602565) passed.  
 **Verified PHA s 10(5)(a) semantic code head:** `4edf9bb1b87485235fa51356fdac7fa6b21e97c8` — exact-head full CI [51554013413](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51554013413) passed.  
-**Latest verified code head:** `fe953532e72f334aadc8212a2ce9800223d5db40` — Regulation 24 conditional Form 31/Form 32 issuance and complainant/respondent successful and alternative-service joins integrated with Regulation 32; exact-head full CI [51589815063](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51589815063) passed, including executable model inventory.  
-**Main branch continuity:** verified code head `fe953532e72f334aadc8212a2ce9800223d5db40` is the current code head at this reconciliation. Fetch current `main` before the next write.  
+**Latest verified code head:** `acee62273c4b68c252a0ca6baa6f663d9826240c` — Regulation 25 court-issued Form 33 warrant, same-day ICMS/repository capture and chosen-station delivery integrated with warrant/order/case/station identities; exact-head full CI [51590502291](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51590502291) passed, including executable model inventory.  
+**Main branch continuity:** verified code head `acee62273c4b68c252a0ca6baa6f663d9826240c` is the current code head at this reconciliation. Fetch current `main` before the next write.  
 **Mission status:** INCOMPLETE. The required outcome is a complete, source-traceable Lean formalisation of the whole Domestic Violence Act 116 of 1998, including amendments, inserted provisions, Schedule, exceptions, discretion, actors, duties, remedies, offences, penalties and commencement/version effects. Do not stop after a progress report or a passing build.
 
 ## 1. Exact task
@@ -456,3 +456,12 @@ The wording of Regulation 24(5) concerning capture of Forms 40/41 “after servi
 Source note: `source/regulation-24-forms31-32-party-service-2026-12-24.md`; source-unit ledger updated. Exact-head full CI [51589815063](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51589815063) passed against `fe953532e72f334aadc8212a2ce9800223d5db40`.
 
 **Next executable task:** Regulation 25 Form 33 warrant issue, same-day ICMS/repository capture and transmission to the complainant's chosen police station, with warrant/order/station/case identity continuity. Then Regulations 26–31.
+
+
+## Regulation 25 — Form 33 warrant and same-day police delivery (24 December 2026)
+
+The model now requires court authorisation/issue and Form 33 correspondence; same-day ICMS capture; same-day repository upload/capture with relevant information; and submission to the complainant's chosen police station. It distinguishes the certified warrant copy from the protection-order copy. If hand-delivered, the protection-order copy is also certified under Regulation 32(2)(b)(ii); electronic delivery is not given an invented certification requirement. Identity links bind the warrant, order, case, complainant's station choice and destination, with issue/capture/upload/submission day equality.
+
+Source note: `source/regulation-25-form33-warrant-issue-police-delivery-2026-12-24.md`; source-unit ledger updated. Exact-head full CI [51590502291](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51590502291) passed against `acee62273c4b68c252a0ca6baa6f663d9826240c`.
+
+**Next executable task:** Regulation 26 Form 34 second/further warrant affidavit, same-day warrant capture/repository/police delivery and electronic complainant notification, with prior-warrant/order/case/station identity continuity. Then Regulations 27–31.

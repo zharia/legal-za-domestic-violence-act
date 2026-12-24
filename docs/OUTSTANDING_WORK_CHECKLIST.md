@@ -1835,3 +1835,10 @@ The Regulation 23 respondent non-service route now consumes Regulation 32 Form 4
 Regulation 24 now has conditional Form 31/Form 32 triggers, separate successful service joins for complainant and respondent, and a non-service/alternative-service join to Forms 40/41/42. The intended party, service requester, case/order, forms and return identities are linked. The Reg 24(5) capture timing issue remains open for source/legal review. Exact-head full CI [51589815063](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51589815063) passed against `fe953532e72f334aadc8212a2ce9800223d5db40`.
 
 **Next executable task:** Regulation 25 Form 33 warrant issue, same-day ICMS/repository capture and submission to the complainant's chosen police station; then Regulations 26–31.
+
+
+## Latest verified increment — Regulation 25 (24 December 2026)
+
+Regulation 25 now has court-authorised Form 33 warrant issue, same-day ICMS/repository capture, and hand/electronic submission of the certified warrant copy plus protection-order copy to the complainant's chosen station. Warrant/order/case/station identities and same-day dates are linked. Exact-head full CI [51590502291](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51590502291) passed against `acee62273c4b68c252a0ca6baa6f663d9826240c`.
+
+**Next executable task:** Regulation 26 Form 34 affidavit, further warrant, same-day capture/delivery and electronic complainant notice; then Regulations 27–31.

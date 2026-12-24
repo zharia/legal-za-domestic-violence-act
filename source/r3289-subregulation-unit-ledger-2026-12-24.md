@@ -139,3 +139,15 @@ The Regulation 23 alternative-service join passed exact-head full CI [5158865636
 | R3289:32(1)–(18) | Regulation 32 | Service actor/method, returns, proof, non-service and alternative service. | Consumed by Regulation 24 successful and unsuccessful party-specific joins. |
 
 The Form 31/Form 32 issuance predicates are conditional: no event means no form/service duty; discharge requires Form 31; extension requires both Form 31 and Form 32. The Reg 24(5) capture-timing issue remains open. Source note: `source/regulation-24-forms31-32-party-service-2026-12-24.md`. Exact-head full CI [51589815063](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51589815063) passed.
+
+
+## Regulation 25 source-unit disposition — 24 December 2026
+
+| Source-unit ID | Enacted unit | Semantic content | Lean disposition at code head acee62273c4b68c252a0ca6baa6f663d9826240c |
+|---|---|---|---|
+| R3289:25(1) | Regulation 25(1) | Court authorises/issues Form 33 warrant. | Court-authority/issue condition and substantial Form 33 correspondence. |
+| R3289:25(2)(a) | Regulation 25(2)(a) | Clerk captures warrant on ICMS on day of issue. | Same-day ICMS capture; issue/capture day identity equality. |
+| R3289:25(2)(b) | Regulation 25(2)(b) | Clerk uploads/captures warrant and relevant information in integrated repository. | Same-day repository upload/capture; warrant/case identity continuity. |
+| R3289:25(2)(c) | Regulation 25(2)(c) | Certified warrant copy plus protection-order copy submitted by hand/electronically to complainant's chosen police station. | Separate document requirements, hand/electronic mode, same-day submission, chosen-station identity and warrant/order/case continuity; hand-delivered order copy must be certified under Reg 32(2)(b)(ii). |
+
+The model distinguishes the certified copy of the warrant from the copy of the protection order; it does not require an advanced/electronic signature or certification for electronic delivery. Source note: `source/regulation-25-form33-warrant-issue-police-delivery-2026-12-24.md`. Exact-head full CI [51590502291](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51590502291) passed.
