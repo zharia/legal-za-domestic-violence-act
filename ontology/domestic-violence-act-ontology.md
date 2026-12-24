@@ -1034,3 +1034,8 @@ The prescribed application role (complainant or respondent) is linked to the s 1
 ### Court-definition consumer continuity (24 December 2026)
 
 The defined DVA court class is connected to the s 5(1) application-consideration and s 5(2) interim-order decision-maker through an explicit same-court identity link and `IsDvaCourt` qualification. This qualification remains distinct from territorial jurisdiction and from the evidential findings that trigger interim relief. Source/model: `source/section-1-court-definition-section-5-interim-process-link-2026-12-24.md`.
+
+
+### Court qualification in section 5A witness powers (24 December 2026)
+
+The current defined DVA court class governs both the discretionary s 5A(1) subpoena power and the separate s 5A(2)(b) warning-to-remain power. The subpoena route retains the prescribed-manner and essential-to-just-decision requirements. The warning route concerns a person already attending DVA proceedings who was not subpoenaed as a witness. The same qualified court must conduct the proceedings and exercise the judicial power. The warning event's person-level join to the s 5A(3) offence record remains an explicit outstanding model boundary. Source: `source/section-1-court-definition-section-5a-witness-powers-link-2026-12-24.md`.
