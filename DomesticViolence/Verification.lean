@@ -19598,6 +19598,7 @@ def regulation20ValidRemovalChallenge : Regulation20RemovalAndChallenge :=
 
 def regulation20ValidRemovalOrderJoin : Regulation20RemovalOrderTo32ServiceJoin :=
   { removalOrder := regulation20ValidRemovalChallenge
+    hoursFromOrderToService := 1
     authority := {
       regulation11To32ValidElectronicJoin.authority with
       actor := .clerkOfCourt
@@ -19639,6 +19640,23 @@ example : Regulation20RemovalOrderTo32ServiceJoinCompliant
     Regulation32ElectronicCompliant, Regulation32NonServiceCompliant,
     Regulation32AmendedDocumentCompliant]
 
+
+/-- Form 23 service at two hours is outside Regulation 20(2)'s one-hour
+maximum even where the other service and return facts are satisfied. -/
+def regulation20LateRemovalOrderService : Regulation20RemovalOrderTo32ServiceJoin :=
+  { regulation20ValidRemovalOrderJoin with hoursFromOrderToService := 2 }
+
+example : ¬ Regulation20RemovalOrderTo32ServiceJoinCompliant
+    regulation20LateRemovalOrderService := by
+  simp [Regulation20RemovalOrderTo32ServiceJoinCompliant,
+    Regulation20RemovalOrderIdentityLinked, regulation20LateRemovalOrderService,
+    regulation20ValidRemovalOrderJoin, regulation20ValidRemovalChallenge,
+    GoodCauseAssessment.CourtDetermined, Regulation20Compliant,
+    regulation11To32ValidElectronicJoin, regulation11To32ValidInPersonJoin,
+    Regulation32Compliant, Regulation32AuthorityCompliant,
+    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant]
+
 def regulation20WrongRemovalOrderProvider : Regulation20RemovalOrderTo32ServiceJoin :=
   { regulation20ValidRemovalOrderJoin with
       identityLink := {
@@ -19658,6 +19676,7 @@ example : ¬ Regulation20RemovalOrderTo32ServiceJoinCompliant
 
 def regulation20ValidChallengeFiling : Regulation20ChallengeFilingJoin :=
   { removalOrder := regulation20ValidRemovalChallenge
+    daysFromRemovalOrderService := 14
     channel := .byHand
     identityLink := {
       caseReferenceInRemovalOrder := "DVA-2026-020"
@@ -19691,5 +19710,18 @@ example : ¬ Regulation20ChallengeFilingJoinCompliant
     regulation20ValidChallengeFiling, regulation20ValidRemovalChallenge,
     GoodCauseAssessment.CourtDetermined, Regulation20Compliant]
 
+
+
+/-- A Form 24 challenge filed on day 15 is outside the fourteen-day
+period following service of Form 23. -/
+def regulation20LateChallengeFiling : Regulation20ChallengeFilingJoin :=
+  { regulation20ValidChallengeFiling with daysFromRemovalOrderService := 15 }
+
+example : ¬ Regulation20ChallengeFilingJoinCompliant
+    regulation20LateChallengeFiling := by
+  simp [Regulation20ChallengeFilingJoinCompliant,
+    Regulation20ChallengeFilingIdentityLinked, regulation20LateChallengeFiling,
+    regulation20ValidChallengeFiling, regulation20ValidRemovalChallenge,
+    GoodCauseAssessment.CourtDetermined, Regulation20Compliant]
 
 end DomesticViolenceAct

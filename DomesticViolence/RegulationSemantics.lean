@@ -2435,6 +2435,7 @@ structure Regulation20RemovalOrderIdentityLink where
 
 structure Regulation20RemovalOrderTo32ServiceJoin where
   removalOrder : Regulation20RemovalAndChallenge
+  hoursFromOrderToService : Nat
   authority : Regulation32ServiceAuthority
   serviceReturn : Regulation32ServiceReturn
   electronicProof : Regulation32ElectronicProof
@@ -2464,6 +2465,7 @@ def Regulation20RemovalOrderTo32ServiceJoinCompliant
   j.removalOrder.clerkServesProviderElectronically ∧
   j.removalOrder.serviceImmediate ∧
   j.removalOrder.serviceNoLaterThanOneHourAfterOrder ∧
+  j.hoursFromOrderToService ≤ 1 ∧
   j.authority.actor = .clerkOfCourt ∧
   j.authority.serviceMode = .electronic ∧
   j.serviceReturn.serviceOccurred ∧
@@ -2488,6 +2490,7 @@ structure Regulation20ChallengeFilingIdentityLink where
 
 structure Regulation20ChallengeFilingJoin where
   removalOrder : Regulation20RemovalAndChallenge
+  daysFromRemovalOrderService : Nat
   channel : RegulationECSPSubmissionChannel
   identityLink : Regulation20ChallengeFilingIdentityLink
 
@@ -2505,6 +2508,7 @@ def Regulation20ChallengeFilingJoinCompliant
   j.removalOrder.providerChallengeMade ∧
   j.removalOrder.providerChallengeAffidavitCorrespondsWithForm24 ∧
   j.removalOrder.providerChallengeWithin14DaysAfterService ∧
+  j.daysFromRemovalOrderService ≤ 14 ∧
   j.removalOrder.providerChallengeServedOnClerkByHandOrElectronically ∧
   Regulation20ChallengeFilingIdentityLinked j
 
