@@ -10126,6 +10126,50 @@ example : ¬ Section5BRemovalOrderProviderIdentityLinked
   simp [Section5BRemovalOrderProviderIdentityLinked, Section5BRemovalOrderDuty]
 
 
+
+/-- The response clock belongs to the provider named in the original
+section 5B direction, not merely to any provider that was served. -/
+example : Section5BDirectionAndServiceProviderIdentityChainLinked
+    { directionLink := {
+        gateway := {
+          section4ApplicationMade := True
+          electronicCommunicationUsedToCommitDomesticViolence := True
+          necessaryToDetermineWhetherRespondentDisclosedCommunication := True
+          providerBelievedAbleToFurnishParticulars := True }
+        believedCapableProviderIdentity := 700
+        directionTargetProviderIdentity := 700
+        respondingProviderIdentity := 700 }
+      serviceLink := {
+        serviceCompletion := section5BDirectServiceFixture
+        directionTargetProviderIdentity := 700
+        servedProviderIdentity := 700 } } := by
+  simp [Section5BDirectionAndServiceProviderIdentityChainLinked,
+    Section5BDirectionProviderIdentityLinked, Section5BDirectionPermitted,
+    Section5BServiceProviderIdentityLinked, section5BDirectServiceFixture,
+    Section5BDirectionServed, Section5BDirectionServiceCompliant]
+
+/-- A service event for another provider cannot start the clock for the
+provider selected by the court's direction. -/
+example : ¬ Section5BDirectionAndServiceProviderIdentityChainLinked
+    { directionLink := {
+        gateway := {
+          section4ApplicationMade := True
+          electronicCommunicationUsedToCommitDomesticViolence := True
+          necessaryToDetermineWhetherRespondentDisclosedCommunication := True
+          providerBelievedAbleToFurnishParticulars := True }
+        believedCapableProviderIdentity := 700
+        directionTargetProviderIdentity := 700
+        respondingProviderIdentity := 700 }
+      serviceLink := {
+        serviceCompletion := section5BDirectServiceFixture
+        directionTargetProviderIdentity := 701
+        servedProviderIdentity := 701 } } := by
+  simp [Section5BDirectionAndServiceProviderIdentityChainLinked,
+    Section5BDirectionProviderIdentityLinked, Section5BDirectionPermitted,
+    Section5BServiceProviderIdentityLinked, section5BDirectServiceFixture,
+    Section5BDirectionServed, Section5BDirectionServiceCompliant]
+
+
 end DomesticViolenceAct
 
 
