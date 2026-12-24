@@ -890,3 +890,8 @@ Remaining boundaries are deliberate: no authentication of real-world identity or
 
 
 **Verification correction — 25 December 2026:** run 51676394246 failed in Verification.lean after the full build because four section 4 representative tests referenced the wrong nested qualification field. Restored the section 4-specific field in code head 114504e8da4090e66c227ce48c0dd235c0a9bc3c2. Exact-head workflow [51676576954](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51676576954) is running. This is a verification-consumer correction, not a change to the statutory model.
+
+
+## Section 2A–2B follow-up — 25 December 2026
+
+The s 2A(2)(c) further-services record is now bound to the same report and functionary identities as the originating compliant report. The model keeps service/referral provision discretionary and does not make it a reporting-duty prerequisite. Section 2B now has a full recipient-stage example in which a social worker receives the initial report and a separately qualified SAPS member receives prescribed submission; the identities may differ, and a wrong initial-recipient identity is rejected. Exact-head CI for `eb637f98db3bf00e6b8baeefcf1f1f68947945d1` is pending. The preceding tranche passed exact-head CI 51676576954; this newer increment is not yet accepted.
