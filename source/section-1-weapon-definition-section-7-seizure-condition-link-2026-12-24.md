@@ -48,4 +48,4 @@ These are model-level evidence and correlation checks. They do not authenticate 
 
 This closes one bounded A5 definition-to-consumer link for s 7(2)(a)(i). A5 remains **Partial**: other defined-term consumers, incorporated-enactment versioning, historical application and source-unit reconciliation remain open. A1/A2 source reconstruction and A3 commencement evidence remain distinct gates. Independent South African legal review remains outstanding.
 
-**Code head at handoff:** `d5d58a7a91e0bcae77bdea579c082637c1328d98`. Exact-head CI is pending; no technical-verification claim is made until the full workflow, including executable model inventory, passes.
+**Code head at handoff:** `d5d58a7a91e0bcae77bdea579c082637c1328d98`. Exact-head full CI [51624614987](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51624614987) passed for code head `d5d58a7a91e0bcae77bdea579c082637c1328d98`, including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
