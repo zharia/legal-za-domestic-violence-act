@@ -9378,6 +9378,24 @@ example : Section4ClerkCaptureDefinitionLinkedCompliant section4CaptureFixture :
     DvaCaptureEventEvidenceCompliant, section4CaptureFixture,
     IsDvaCapture]
 
+
+/-- A single capture identity cannot be reused for both the application and
+a separately enumerated supporting affidavit. Counts alone do not establish
+document-instance distinctness. -/
+example : ¬ Section4ClerkCaptureDefinitionLinkedCompliant
+    { section4CaptureFixture with
+      captureEvidence := {
+        section4CaptureFixture.captureEvidence with
+        supportingAffidavitDocumentCount := 1
+        supportingAffidavits := [
+          section4CaptureFixture.captureEvidence.application] } } := by
+  simp [Section4ClerkCaptureDefinitionLinkedCompliant,
+    Section4RepositoryCaptureEvidenceComplete,
+    Section4RepositoryCaptureDocumentIdentities,
+    Section4RepositoryCaptureComplete, IsDvaClerkOfCourt,
+    DvaCaptureEventEvidenceCompliant, section4CaptureFixture,
+    IsDvaCapture]
+
 example : ¬ Section4ClerkCaptureDefinitionLinkedCompliant
     { section4CaptureFixture with
       captureEvidence := {
