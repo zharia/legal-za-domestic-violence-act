@@ -9374,6 +9374,7 @@ private def section4CaptureFixture : Section4ClerkCaptureDefinitionLink :=
 example : Section4ClerkCaptureDefinitionLinkedCompliant section4CaptureFixture := by
   simp [Section4ClerkCaptureDefinitionLinkedCompliant,
     Section4RepositoryCaptureEvidenceComplete,
+    Section4RepositoryCaptureDocumentIdentities,
     Section4RepositoryCaptureComplete, IsDvaClerkOfCourt,
     DvaCaptureEventEvidenceCompliant, section4CaptureFixture,
     IsDvaCapture]
