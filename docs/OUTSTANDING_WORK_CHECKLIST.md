@@ -2215,3 +2215,8 @@ Corrected `Section6InterimDischargePermitted`: an exercised discharge must follo
 ## A5 — Section 1 “court” definition → section 9 seizure/custody/return — 25 December 2026
 
 `Section9CourtDefinitionLink` now binds the proceeding court, decision court and qualification record to one `IsDvaCourt) identity for s 9(1) seizure, the other-weapon court-determined custody period and court-ordered return. Existing evidence grounds, weapon class, identity, retention and return conditions remain unchanged. Regressions cover qualified court, non-Magistrates' Court, wrong-court attribution and no-seizure boundary. Source note: `source/section-1-court-definition-section-9-seizure-return-link-2026-12-25.md`. Code head `fdb3d62d27d9795148f1541ac836620563b8da0c`; exact-head CI pending. Forfeiture and other s 9 judicial routes remain open.
+
+
+## Combined exact-head acceptance — 25 December 2026
+
+Code head `fdb3d62d27d9795148f1541ac836620563b8da0c` passed full exact-head CI [51683788876](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51683788876), including executable model inventory. Accepted bounded increments in this combined head: section 3A supported-evidence gates and constructive National Instruction divergence tests; section 5C court-definition link; section 6 court-definition links and s 6(2A)(b) discretionary-discharge correction; section 7 court-definition links; section 8(1) warrant court-definition link; section 9 seizure/custody/return court-definition link. This is not completion of the full Act, A5, A1/B1/B2, A3 or external legal review.
