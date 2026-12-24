@@ -65,3 +65,38 @@ The repository's current Act transcription preserves these forms. The Lean model
 **Disposition:** the 24 December refresh strengthens the bounded negative-search evidence and confirms that the existing source transcription and identified Lean anchors continue to follow the enacted Gazette. U-053 remains open for any formal Department/Government Printer clarification or later promulgated correction; no correction is inferred from the consolidation. This is not an exhaustive search of every Gazette archive or unindexed record.
 
 No Lean code or tests changed. No CI result is claimed for this source-only update.
+
+
+## Final operative-text disposition — U-053 (24 December 2026)
+
+
+The DOJ consolidated Act omits the word “stalking” from harassment para (a)(i), while the Act 14/2021 Gazette includes it. The same amending Gazette deletes the former standalone “stalking” definition and removes stalking as a separate item from the domestic-violence list. The issue is whether the Gazette leaves stalking within harassment or whether the consolidated omission represents a later change.
+
+## Enacted markup and effect
+
+The Act 14 Gazette's general explanatory note states that bold words in square brackets are omissions and solid-underlined words are insertions. In the substituted harassment definition, para (a)(i) reads “following, watching, stalking, pursuing or accosting”; “stalking” is not bracketed as an omission. The word therefore remains part of the enacted harassment mechanism.
+
+That is distinct from two express deletions:
+1. In the domestic-violence list, item (g) is printed as “[stalking] spiritual abuse”: standalone stalking is omitted and spiritual abuse occupies the item.
+2. The former standalone definition beginning “‘stalking’ means repeatedly following, pursuing, or accosting the complainant” is enclosed in the Gazette's omission brackets and is deleted.
+
+The DOJ consolidated PDF's harassment para (a)(i) reads “following, watching, pursuing or accosting”, omitting “stalking”. The consolidation is a useful official comparison text but is not the amending enactment. No later amending Act or corrigendum removing “stalking” from harassment was identified in the bounded official-source refresh.
+
+## Disposition for the formalisation
+
+**Resolved for operative-text selection:** follow the signed Act 14/2021 Gazette. Stalking remains one of the listed mechanisms within harassment, subject to the statutory unreasonableness and belief-of-harm/property-damage requirements. It is not a standalone defined term and is not a separate item in the current domestic-violence taxonomy.
+
+The existing Lean model is aligned:
+- `HarassmentMechanism.followingWatchingStalkingPursuingAccosting` retains the enacted mechanism;
+- `HarassmentQualifies` requires the linked target, unreasonableness and the belief-of-harm/property-damage consequence;
+- it does not impose the deleted “repeatedly” threshold on following/stalking; and
+- existing positive and negative regressions exercise the mechanism and the harm-belief boundary in `DomesticViolence/Verification.lean`.
+
+No Lean change is required for this source disposition.
+
+## Residual publication-monitoring status
+
+The discrepancy remains recorded as a secondary-publication variance because the DOJ consolidated PDF still omits the word. The bounded search found no promulgated correction; this is not a claim that every Gazette archive or unindexed record has been exhaustively searched. If an actual later corrigendum or amending enactment is located, the source disposition and version model must be revisited. That monitoring reservation does not make the enacted text ambiguous or prevent the current model from following the Gazette.
+
+**A1 effect:** U-053 is closed for selection of the controlling enacted wording. A1 itself remains open for the B1 nested source-unit hierarchy/reconciliation, any other specifically identified retained-text ambiguity, and independent South African legal review. A5's full definition-use reconciliation also remains open.
+

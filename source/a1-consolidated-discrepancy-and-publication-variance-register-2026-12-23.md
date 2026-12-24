@@ -58,7 +58,7 @@
 |---|---|---|---|
 | s 16 | DOJ consolidated PDF updated to GG 48419 omits “(Act 32 of 1944)” after the Magistrates’ Courts Act citation. | Act 14/2021 s 21 expressly includes the citation. Current working text follows the enacted amending Act. | `section-16-exact-gazette-collation.md` |
 | s 18(5)(d) | DOJ consolidated text and another secondary display retain original subparagraphs (i) and (ii). | Act 1/2011 Schedule 1 item 1(b) substitutes paragraph (d) as a whole. Current text follows the enacted replacement, which contains only subparagraph (iii). | `section-18-5d-gazette-substitution-correction.md` |
-| s 1 definitions / domestic-violence list | The 3 April 2024 SAFLII comparison differs from enacted Gazette wording in identified terms, including “educator”, “electronic communications identity number”, “residence” and the “health care personnel” directive phrase; it also presents the stalking-list issue. | The working transcription follows the Gazette collation where the difference is established. U-053 remains open: no Gazette erratum was located in the bounded search; do not silently alter enacted text or infer that no erratum exists. | `section-1-lineage-audit.md`; `section-1-statutory-text-collation.md` |
+| s 1 definitions / domestic-violence list | The 3 April 2024 SAFLII comparison differs from enacted Gazette wording in identified terms, including “educator”, “electronic communications identity number”, “residence” and the “health care personnel” directive phrase; it also presents the stalking-list issue. | The working transcription follows the Gazette collation. U-053 is **resolved for operative-text selection**: Act 14/2021 s 2 retains “stalking” in harassment para (a)(i), while deleting the standalone stalking definition and the separate domestic-violence list item. The DOJ consolidated omission is retained as a secondary-publication variance; no enacted correction was located. See `source/u-053-stalking-harassment-disposition-2026-12-24.md`. Monitor for a later promulgated correction, but do not treat the enacted text as ambiguous. | `section-1-lineage-audit.md`; `section-1-statutory-text-collation.md` |
 
 ## 4. Disclosed editorial normalisations
 
@@ -79,8 +79,7 @@ The current Act-to-source crosswalk is `a1-current-act-to-source-register-crossw
 
 ## 6. Remaining A1 acceptance work
 
-1. Resolve U-053 through authoritative clarification/erratum evidence or preserve it as an explicit unresolved source question; do not editorially repair Gazette wording.
-2. Reconcile the B1 nested source-unit ledger to the 35 current components and to the provision-version register. Resolve unnumbered operative prose, repeated local labels and parent-child hierarchy.
+1. Reconcile the B1 nested source-unit ledger to the 35 current components and to the provision-version register. Resolve unnumbered operative prose, repeated local labels and parent-child hierarchy.
 3. Complete the bounded currency check against the official principal-Act and amending-Act indexes, with a dated list of sources searched and any later instrument found. The five-Act corpus is a bounded result, not universal absence proof.
 4. Confirm no remaining source discrepancy is left without a disposition in the provision-level collations; focus only on known ambiguous, partial-amendment and retained-text boundaries.
 5. Obtain independent South African legal review. This cannot be self-certified by the repository author or Lean proofs.
@@ -101,3 +100,8 @@ The current Act-to-source crosswalk is `a1-current-act-to-source-register-crossw
 
 
 **Preamble marginal line-number artefact correction (23 Dec 2026):** the stray “S” in the working comparison text was the original Gazette's marginal line number 5, visually confirmed in the official page image. It has been removed; the Preamble wording is unchanged. B1 source-line locators after this point were regenerated.
+
+
+## U-053 operative-text disposition (24 December 2026)
+
+The Act 14/2021 Gazette clearly retains “stalking” in harassment para (a)(i), while deleting the standalone definition and separate domestic-violence list item. The DOJ consolidated omission is a secondary-publication variance, not an enacted amendment. U-053 is closed for controlling-text selection; continue to monitor for a later promulgated correction. See `source/u-053-stalking-harassment-disposition-2026-12-24.md`. The existing Lean mechanism and regressions are aligned. A1 remains open for B1 nested-unit reconciliation and independent review.

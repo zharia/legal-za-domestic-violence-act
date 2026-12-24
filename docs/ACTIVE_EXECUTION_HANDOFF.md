@@ -8,7 +8,7 @@
 **Verified PHA s 10(5)(a) semantic code head:** `4edf9bb1b87485235fa51356fdac7fa6b21e97c8` — exact-head full CI [51554013413](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51554013413) passed.  
 **Latest verified code head:** `a490265c022c4fce665a648c7828df6b2f683e31` — Regulation 27 Form 35 breach affidavit and police bundle; exact-head full CI [51592354997](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51592354997) passed.  
 **Latest verified code head:** `b4a0d2a5a6dd9372f36282ea8f5e0268f6f67d51` — Regulation 29 Form 37 final-order notification, recipient-specific Regulation 32 service/returns, 24-hour deadline, post-service ICMS capture and identity continuity; exact-head full CI [51605267944](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51605267944) passed, including executable model inventory.  
-**Main branch continuity:** supplementary verified code head `5bbda98a6ccbf8960b637ba1062cea9940415a05` is current `main` at reconciliation. Fetch current `main` before the next write.  
+**Main branch continuity:** latest verified code head `d28c6f7bb874b1aacbf69b9c8ad2feb2d0d9e65e` is current `main` at reconciliation; exact-head full CI [51612370815](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51612370815) passed. Fetch current `main` before the next write.  
 **Mission status:** INCOMPLETE. The required outcome is a complete, source-traceable Lean formalisation of the whole Domestic Violence Act 116 of 1998, including amendments, inserted provisions, Schedule, exceptions, discretion, actors, duties, remedies, offences, penalties and commencement/version effects. Do not stop after a progress report or a passing build.
 
 ## 1. Exact task
@@ -513,3 +513,10 @@ Code head `5bbda98a6ccbf8960b637ba1062cea9940415a05`; exact-head full CI [516109
 Source note: `source/regulations-30-34-variation-appeal-assistance-2026-12-24.md`. The exact-head fixture corrections and limitations are recorded there.
 
 **Priority reminder:** this C/D increment does not supersede the principal-Act source-authority gate. A1 remains the earliest incomplete gate. Do not proceed to Regulation 35 merely because the delegated-instrument sequence is next numerically; resume A1 source/version/discrepancy disposition first.
+
+
+## A1 source disposition — U-053 (24 December 2026)
+
+U-053 is resolved for controlling-text selection. Act 14/2021 s 2 retains “stalking” in harassment para (a)(i); it deletes the standalone stalking definition and separate domestic-violence list item. The DOJ consolidated omission is retained as a secondary-publication variance, not treated as an enacted amendment. The existing Lean mechanism and regressions already reflect the Gazette. Source note: `source/u-053-stalking-harassment-disposition-2026-12-24.md`.
+
+**Next controlling task:** A1/B1 nested source-unit reconciliation to the 35-component crosswalk and version register. A1 remains open; no whole-Act completion is claimed.

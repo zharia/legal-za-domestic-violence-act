@@ -5470,3 +5470,10 @@ The evidence-derived s 6A commencement model now requires all five proclamation 
 The implementation was corrected through two CI-discovered defects: an initial proposition-valued conditional lacked a decidability instance, and the subsequent Verification.lean pass retained one call to the removed permissive theorem. Both were repaired. Exact-head full CI [51612370815](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51612370815), run 4856, passed whitespace, proof-hole scan, Lake resolution, full Lean build and executable model inventory for head `d28c6f7bb874b1aacbf69b9c8ad2feb2d0d9e65e`.
 
 Source note: `source/section-6a-proclamation-evidence-completeness-formalisation-2026-12-24.md`. A3 model-hardening increment is verified; A1 remains the earliest incomplete controlling gate and the Act is not fully formalised.
+
+
+## A1 — U-053 operative-text disposition (24 December 2026)
+
+The signed Act 14/2021 Gazette retains “stalking” within harassment para (a)(i), while deleting the standalone definition and separate domestic-violence list item. The DOJ consolidated omission remains a tracked secondary-publication variance. The existing Lean mechanism and regressions already implement the Gazette wording; no code change was needed. U-053 is closed for controlling-text selection. Source note: `source/u-053-stalking-harassment-disposition-2026-12-24.md`.
+
+A1 remains the earliest incomplete gate because B1 nested source-unit reconciliation and independent legal review remain open. The separate A3 section 6A evidence-gate hardening is verified at exact head `d28c6f7bb874b1aacbf69b9c8ad2feb2d0d9e65e`, CI [51612370815](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51612370815).

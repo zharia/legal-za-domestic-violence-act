@@ -1881,3 +1881,10 @@ Exact-head full CI [51610978458](https://github.com/zharia/legal-za-domestic-vio
 Source note: `source/regulations-30-34-variation-appeal-assistance-2026-12-24.md`.
 
 **Controlling next task remains A1:** resolve the remaining principal-Act source-authority/version/discrepancy items, including U-053 and any specific uncovered source fragment. This supplementary C/D increment does not authorise proceeding to Regulation 35 ahead of A1.
+
+
+## A1 — U-053 operative-text disposition (24 December 2026)
+
+**Resolved for controlling-text selection.** The signed Act 14/2021 Gazette retains “stalking” in harassment para (a)(i), while deleting the standalone stalking definition and separate domestic-violence list item. The DOJ consolidated PDF omits “stalking” from harassment; this is retained as a secondary-publication variance, not treated as a later amendment. No corrigendum was located in the bounded official-source search. The existing Lean mechanism and positive/negative regressions are aligned. Source note: `source/u-053-stalking-harassment-disposition-2026-12-24.md`.
+
+**A1 remains OPEN. Next task:** reconcile every B1 nested source-unit locator to the 35-component source crosswalk and provision-version register, resolving unnumbered operative prose, parent-child hierarchy and any remaining unlinked retained fragment. Independent South African legal review remains outstanding.
