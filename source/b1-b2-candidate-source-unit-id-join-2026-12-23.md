@@ -192,3 +192,8 @@ The candidate IDs attached to AR-031–AR-041 now have primary-source hierarchy 
 ## B1 source-hierarchy reconciliation — section 6 (24 December 2026)
 
 The candidate IDs attached to AR-042–AR-046 now have primary-source hierarchy dispositions in `source/b1-primary-source-reconciliation-section-6-2026-12-24.md`. This validates source-unit identity and hierarchy only. B2 semantic acceptance remains open, including the different evidential standards, s 5(3)/s 5(4) return-date tracks, non-appearance branches, cross-examination safeguards, service recipients, repository capture objects and appeal/effect qualifications.
+
+
+## B1 source-hierarchy reconciliation — section 7 (24 December 2026)
+
+The candidate IDs attached to AR-050–AR-054 now have primary-source hierarchy dispositions in `source/b1-primary-source-reconciliation-section-7-2026-12-24.md`. This validates the locator and amendment-version layer only. B2 semantic acceptance remains open for the discretionary prohibition/condition powers, shared-residence proviso, cumulative/list conjunctions, s 7(4A) PTSAA referral/warrant/report/deeming/evidence chain, address privacy exception and child rule, child-contact alternatives, and s 7(7)'s no-refusal and limited-duration mechanisms.
