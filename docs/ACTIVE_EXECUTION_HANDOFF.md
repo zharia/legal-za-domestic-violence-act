@@ -787,3 +787,14 @@ Source note: `source/section-1-third-party-actor-outsider-evidence-2026-12-24.md
 
 
 **Latest U-086 verification (24 December 2026):** the corrected core model passed full exact-head CI [51652148213](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51652148213) at `6e78a2820de497e853e61c113f2641cfe416dcbd`. The expanded attribution-alternative regressions are now included in code head `d2b939206c1468cf29d05c7616a6e544f6852459`; its Lean build passed and executable model inventory is still running [51652300281](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51652300281). Do not close U-086 until that run completes successfully.
+
+
+## Current execution state — 24 December 2026
+
+**U-086 accepted:** exact-head full CI [51652300281](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51652300281) passed for `d2b939206c1468cf29d05c7616a6e544f6852459`, including executable model inventory. Close only the bounded actor/complainant outsider contract described in `source/section-1-third-party-actor-outsider-evidence-2026-12-24.md`.
+
+**Section 1 “child” audit:** `IsChild` is the strict under-18 predicate. The current bounded consumer map includes complainant child-in-care, s 4(4) child application capacity, s 7(5) child-address protection and the National Instruction alias. Distinct legal effects remain distinct. See `source/section-1-child-definition-use-audit-2026-12-24.md`.
+
+**U-082 remains open:** repository-wide search found no operative use of `CaptureQualification`/`IsDvaCapture`. Section 4(7)(a), 4A(9), 5(7)–(8) and 6(6)(b) still use separate capture propositions without a shared document-identity proof. Implement per-document links to the s 1 capture qualification, retaining the exact actor, document class and trigger for each provision. Do not conflate capture duties with s 6A commencement or presume directives are in force.
+
+**Next work batch:** implement U-082 across the four operative capture clusters with positive, wrong-document, missing-manner, missing-format and inactive-trigger regressions; then continue the enacted-order section 1 definition audit after “child”. Continue on `main`; no branches or PRs. A1 source authority, A3 commencement, whole-Act semantic coverage and independent legal review remain open.
