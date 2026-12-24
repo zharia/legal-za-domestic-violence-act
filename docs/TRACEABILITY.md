@@ -2164,3 +2164,5 @@ Implementation record: `source/section-4-to-6-evidence-continuity-2026-12-25.md`
 | s 2B(1)–(2) adult reporter | `Section2BAdultReporterDefinitionLink` and `IsDvaAdultReporter` | Same reporter identity is bound to age ≥18; wrong identity and age 17 rejected. Does not merge initial and submission recipient stages. |
 
 Implementation record: `source/section-2a-2b-reporter-qualification-2026-12-25.md`. Exact-head CI for `30fded1e769aeda2891b754697da4a678d790a5c` is pending in [run 51675816001](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51675816001).
+
+**Consumer reconciliation:** initial exact-head run 51675816001 failed during executable inventory because the whole-Act section 2A consumers retained the previous `report` / `qualification` field names. Reconciled in code commit `272e3a629ec7d96fae31029032149c3d313d5aa1`; corrected exact-head CI [51676005079](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51676005079) is queued.
