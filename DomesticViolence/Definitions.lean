@@ -788,12 +788,51 @@ inductive HarassmentDisclosureEffect
   | containsPrivateInformation
   deriving DecidableEq, Repr
 
+/-- The defined communication class and the electronic-communication
+class are distinct in harassment. Each event records its content class and
+operation; the evidence identity is joined to the event identity below. -/
+inductive HarassmentCommunicationContent
+  | nonElectronic (qualification : CommunicationQualification)
+  | electronic (qualification : ElectronicCommunicationQualification)
+
+inductive HarassmentCommunicationEvent
+  | repeatedDeliveryOrPlacement
+  | unauthorisedAccess
+  | electronicDisclosureToComplainant
+  | nonElectronicReceiptByComplainant
+  | electronicDisclosureToAnotherPerson
+  | nonElectronicAvailabilityToAnotherPerson
+  deriving DecidableEq, Repr
+
+structure HarassmentCommunicationEvidence where
+  identity : Nat
+  content : HarassmentCommunicationContent
+  event : HarassmentCommunicationEvent
+
+def HarassmentCommunicationEvidence.QualifiesFor
+    (e : HarassmentCommunicationEvidence)
+    (expected : HarassmentCommunicationEvent) : Prop :=
+  e.event = expected ∧
+    match expected, e.content with
+    | .repeatedDeliveryOrPlacement, .nonElectronic q =>
+        IsDvaCommunication q
+    | .unauthorisedAccess, .nonElectronic q =>
+        IsDvaCommunication q
+    | .unauthorisedAccess, .electronic q =>
+        IsDvaElectronicCommunication q
+    | .electronicDisclosureToComplainant, .electronic q =>
+        IsDvaElectronicCommunication q
+    | .nonElectronicReceiptByComplainant, .nonElectronic q =>
+        IsDvaCommunication q
+    | .electronicDisclosureToAnotherPerson, .electronic q =>
+        IsDvaElectronicCommunication q
+    | .nonElectronicAvailabilityToAnotherPerson, .nonElectronic q =>
+        IsDvaCommunication q
+    | _, _ => False
+
 /-- Section 1 harassment facts are kept separate for each statutory
-mechanism. In particular, the repeated-contact limb, the two alternative
-delivery/placement routes, unauthorised access, non-consensual monitoring,
-entry into an exclusive area, exclusive-property interference and the two
-different communication-disclosure routes do not collapse into a generic
-"conduct occurred" fallback. -/
+mechanism. Communication evidence is typed and identity-joined: non-electronic
+communication cannot stand in for electronic disclosure, or vice versa. -/
 structure HarassmentFacts where
   mechanism : HarassmentMechanism
   target : HarassmentTarget
@@ -816,6 +855,19 @@ structure HarassmentFacts where
   communicationDisclosedToOrCausedToBeReceivedByComplainant : Prop
   communicationMadeAvailableToAnotherPersonConcerningComplainant : Prop
   disclosureEffect : Option HarassmentDisclosureEffect
+  communicationEvidence : Option HarassmentCommunicationEvidence := none
+  communicationEvidenceIdentity : Option Nat := none
+
+/-- The evidence record must identify the same communication item as
+the event record. The event constructor also enforces the statutory distinction
+between electronic disclosure and non-electronic receipt/availability. -/
+def HarassmentCommunicationEvidenceLinked
+    (f : HarassmentFacts)
+    (expected : HarassmentCommunicationEvent) : Prop :=
+  ∃ evidence,
+    f.communicationEvidence = some evidence ∧
+    f.communicationEvidenceIdentity = some evidence.identity ∧
+    evidence.QualifiesFor expected
 
 /-- Only the following/loitering limb permits a related-person target. When
 that route is selected, its target must satisfy the section 1 definition
@@ -860,10 +912,12 @@ def HarassmentQualifiesUnder
   | .repeatedDeliveryOrPlacement =>
       f.target = .complainant ∧ f.relatedPersonEvidence = none ∧
       (f.repeatedSendingOrDeliveringOccurred ∨
-       f.objectsLeftWhereTheyMayBeFoundByOrBroughtToComplainantAttention)
+       f.objectsLeftWhereTheyMayBeFoundByOrBroughtToComplainantAttention ∨
+       HarassmentCommunicationEvidenceLinked f .repeatedDeliveryOrPlacement)
   | .unauthorisedCommunicationAccess =>
       f.target = .complainant ∧ f.relatedPersonEvidence = none ∧
-      f.unauthorisedAccessToComplainantCommunicationOccurred
+      f.unauthorisedAccessToComplainantCommunicationOccurred ∧
+      (HarassmentCommunicationEvidenceLinked f .unauthorisedAccess)
   | .nonConsensualMonitoringOrTracking =>
       f.target = .complainant ∧ f.relatedPersonEvidence = none ∧
       f.monitoringOrTrackingOfComplainantOccurred ∧
@@ -880,12 +934,16 @@ def HarassmentQualifiesUnder
   | .abusiveCommunicationToComplainant =>
       f.target = .complainant ∧ f.relatedPersonEvidence = none ∧
       f.communicationDisclosedToOrCausedToBeReceivedByComplainant ∧
+      (HarassmentCommunicationEvidenceLinked f .electronicDisclosureToComplainant ∨
+        HarassmentCommunicationEvidenceLinked f .nonElectronicReceiptByComplainant) ∧
       (f.disclosureEffect = some .abusiveDegradingOffensiveOrHumiliating ∨
         f.disclosureEffect = some .violatesSexualIntegrityOrDignity ∨
         f.disclosureEffect = some .inspiresBeliefOfHarmOrPropertyDamage)
   | .abusiveCommunicationMadeAvailableToAnother =>
       f.target = .complainant ∧ f.relatedPersonEvidence = none ∧
       f.communicationMadeAvailableToAnotherPersonConcerningComplainant ∧
+      (HarassmentCommunicationEvidenceLinked f .electronicDisclosureToAnotherPerson ∨
+        HarassmentCommunicationEvidenceLinked f .nonElectronicAvailabilityToAnotherPerson) ∧
       f.disclosureEffect.isSome
 
 /-- Existing default interpretation: the paragraph 1(1)(a) belief clause
