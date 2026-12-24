@@ -1,6 +1,6 @@
 # Unresolved issues register
 
-**Last reviewed:** 19 December 2026  
+**Last reviewed:** 24 December 2026  
 **Overall status:** Open — the repository is not a complete legal formalisation.
 
 This register is intentionally conservative. “Not located” means that the specified primary evidence has not been verified in the repository; it does not prove that an instrument or report does not exist.
@@ -585,3 +585,20 @@ Disposition: resolved narrowly. Exact-head CI passed in [run 51386327020](https:
 **Residual boundary:** This closes only the s 5B(1) court-definition link. It does not complete s 5B's provider process or all court-definition consumers; opaque identity tokens do not authenticate a real court. A5, A1/A2, A3 and independent legal review remain open.
 
 **Source/model:** `source/section-1-court-definition-section-5b-judicial-powers-link-2026-12-24.md`; `DomesticViolence/InterimOrders.lean`; `DomesticViolence/Verification.lean`. Model commit `540ed5017d711f2f2449224848260cd07b313327`; final regression head `a7d277af402c1d0fd36ce38bcb2d7864cc737610`. Exact-head CI [51630188035](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51630188035) was queued at the time of this update. Earlier runs exposed a module dependency/proof issue and two regression-proof defects, all corrected; a separate regression now rejects an adjournment without the statutory electronic-communication trigger. Do not mark the CI acceptance complete until the final executable inventory passes.
+
+
+## U-081 — Section 21(2) model adds an express pending-at-commencement condition not stated in the text
+
+**Severity:** High  
+**Category:** B2 semantic fidelity / transitional interpretation  
+**Anchors:** DVA s 21(2); `Section21TransitionSavingsFacts.pendingAtCommencementOfDomesticViolenceAct`; `Section21TransitionSavingsRule`; original Act 116/1998, GG 19537, printed folio 20.
+
+**Source position:** Section 21(2) states that any application made, proceedings instituted or interdict granted in terms of the PFVA provisions repealed by s 21(1) are deemed to have been made, instituted or granted under the DVA. The enacted sentence does not expressly use the word “pending” or state a separate pending-at-commencement condition.
+
+**Current model position:** `Section21TransitionSavingsRule` requires both predecessor-Act origin and `pendingAtCommencementOfDomesticViolenceAct` before the deeming consequence follows. This is an additional condition beyond the express words of s 21(2).
+
+**Interpretation reservation:** The pending condition may be implied by the transitional context and purpose, but that conclusion is not established by the source text alone. The current model must not be represented as a literal transcription of the enacted rule.
+
+**Required closure:** Obtain reasoned South African legal review on whether s 21(2) is limited to matters pending at commencement. If that limitation is supported, record the interpretive basis and preserve it as an explicit assumption. If it is not, revise the predicate and its regressions so the model does not exclude matters covered by the enacted words. Do not silently remove or retain the condition without recording the decision.
+
+**Source record:** `source/b1-primary-source-reconciliation-sections-21-and-22-2026-12-24.md`. The B1 source hierarchy is complete for ss 21–22; U-081 remains open for B2/legal interpretation.
