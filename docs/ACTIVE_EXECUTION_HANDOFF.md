@@ -15,7 +15,7 @@
 
 **Controlling priority:** A1 source authority and B1 nested source-unit reconciliation remain ahead of further A5 or B2 implementation. Continue proportionate primary-source verification; do not undertake blanket character-by-character comparison. A2's version index is complete within the bounded five-Act corpus; A3 s 6A commencement remains awaiting verified evidence. A5 remains partial and must not displace the A1/B1 source gate.
 
-**Current main before this handoff refresh:** `81d44b90acd1adee1a37c0ce0729003afe962404`. This is a source/documentation-only increment; the latest code verification remains recorded separately in the code history.
+**Current main before this handoff refresh:** `3a88352d4e49a1af5396ead471090f71a8c788c5`. This is a source/documentation-only increment; the latest code verification remains recorded separately in the code history.
 
 **Latest A1/B1 source increment:** section 11's original s 11(1) and substituted s 11(2) hierarchy is reconciled in `source/b1-primary-source-reconciliation-section-11-2026-12-24.md`. The B1 ledger now includes the unnumbered s 11(1)(a) interests-of-justice exclusion proviso as a separate source unit. B2 AR-066–067 remain partial; no Lean code changed. The preceding section 10 B1 increment remains recorded in `source/b1-primary-source-reconciliation-section-10-2026-12-24.md`.
 
