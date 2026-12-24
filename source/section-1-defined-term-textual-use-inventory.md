@@ -387,3 +387,8 @@ The issued-order respondent-definition link passed exact-head full CI [516852146
 ## Court — date-versioned section 12 territorial jurisdiction — 25 December 2026
 
 `Section12VersionedCourtDefinitionLink` now joins the date-sensitive s 12(1) territorial-jurisdiction model to a court satisfying `IsDvaCourt` and requires the qualified court's district identity to equal the territorial court area. The original-version exclusion of study and the amended-version study gateway are preserved; party-connection and cause-of-action gateways remain alternatives. Regression coverage includes amended study, wrong district, non-Magistrates' Court and pre-commencement study exclusion. Source: `source/section-1-court-definition-section-12-versioned-jurisdiction-link-2026-12-25.md`. Exact-head CI pending.
+
+
+## Court — section 15(1)–(2) costs powers — 25 December 2026
+
+`Section15DiscretionaryCostsCourtLink` binds the exercised s 15(1) discretionary costs power to a qualification satisfying `IsDvaCourt`; no court event is fabricated when costs are not ordered. `Section15MandatoryCostsCourtLink` binds the s 15(2) final-order court, costs-order court and qualification record to the same DVA court when a final protection order has issued. The two statutory routes remain distinct, as do the existing conduct assessment, costs-party identity and mandatory respondent-costs scope. Regressions cover qualified court, non-Magistrates' Court, wrong court and no-trigger boundaries. Source: `source/section-1-court-definition-section-15-costs-link-2026-12-25.md`. Exact-head CI pending; U-076 remains open.
