@@ -199,7 +199,7 @@ example (e : EvidenceEntryAssessment) (h : EvidenceEntryCompliant e) :
   rcases h with ⟨hEntry, hProcedure⟩
   rcases hEntry with
     ⟨member, report, offence, incident, personInResidence,
-      suspicion, actor, warrantless, purpose⟩
+      suspicion, supportedBasis, actor, warrantless, purpose⟩
   exact ⟨member, report, offence, incident, personInResidence,
     suspicion, actor, warrantless, purpose, hProcedure.1, hProcedure.2.1⟩
 
