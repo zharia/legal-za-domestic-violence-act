@@ -1675,3 +1675,8 @@ Corrected a material source-classification error: DVA Schedule 2 item 7(e) does 
 The corrected Lean model requires a crime/offence in one of the two named statutory classes and binds the accused to the person subject to the enquiry. It does not impose a protection-order requirement or import item 7(a)–(d)'s express sentence qualifier. Negative tests reject no offence and substituted accused identity.
 
 Exact-head full CI [51480728687](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51480728687) passed, code head `8d4fdd5418868d7aec5fc2db9be571960d897dcc`. Source note: `source/schedule-fca-item-7e-offence-class-correction-2026-12-24.md`. The former order-based model is superseded. AR-091/Schedule remains partial pending PHA s 1(2), PHA s 10(5)(a), Superior Courts Act s 47(1), B1/B2 closure and legal review.
+## Latest verified FCA item 7(e) refinement — s 103(2) conviction gateway (24 December 2026)
+
+The FCA Schedule 2 item 7(e) model now includes the s 103(2)(a) conditions: conviction of a DVA/PHA crime or offence, exclusion where the offence is already contemplated in s 103(1), and identity continuity between the convicted person and enquiry subject. The s 103(1) overlap is explicit external-law input. Tests reject missing conviction, s 103(1)-covered offence and substituted person.
+
+Exact-head full CI [51481440044](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51481440044) passed, code head `3351c81af65c111e1545f89c9e79a61449f2678c`. Source note: `source/schedule-fca-item-7e-offence-class-correction-2026-12-24.md`. The previous order-based model is superseded.
