@@ -1,0 +1,97 @@
+# B1 primary-source reconciliation — section 9
+
+**Review date:** 24 December 2026  
+**Provision:** Domestic Violence Act 116 of 1998, section 9, *Seizure of weapons*  
+**Amendment:** Domestic Violence Amendment Act 14 of 2021, section 15, GG 45824, printed pp. 50–52  
+**Effective date:** 14 April 2023, under Proclamation R.117 of 2023  
+**Source collation:** `source/section-9-exact-gazette-collation.md`  
+**Status:** B1 hierarchy and source-version reconciliation complete for the 19 labelled units and component heading in the current register. A1 and B2 remain open.
+
+## 1. Enacted operation and version boundary
+
+Act 14/2021 section 15 substitutes section 9 in full. The former heading's “arms and dangerous” wording is omitted; the operative heading is “Seizure of weapons”. The former section 9 applies through 13 April 2023; the replacement applies from 14 April 2023. The 1998-to-2023 historical text is not treated as current law.
+
+The dedicated Gazette collation covers the complete replacement and its targeted image-level discrepancy. The official PDF text layer duplicated “be” in subsection (2); the Gazette page image confirms a single “be”. This is an extraction artefact, not an enacted duplication or a defect in the current consolidated transcription. No further text correction is required on that issue.
+
+## 2. B1 hierarchy disposition
+
+The register contains 19 labelled units plus the section component heading:
+
+| Parent | Children / structure | Disposition |
+|---|---|---|
+| s 9(1) | (a); (b), with (i)–(iii) nested beneath (b) | Parent and all five descendants reconciled. |
+| s 9(2) | Standalone subsection | Reconciled. |
+| s 9(3) | (a); (b), with proviso limbs (i)–(iii) nested beneath (b) | Parent and all six descendants reconciled. |
+| s 9(4) | (a); (b), with (i)–(iii) nested beneath (b) | Parent and all five descendants reconciled. |
+
+All 19 labelled rows now carry a primary-Gazette reconciliation disposition and point to this note. The component heading remains a component heading, not a numbered legal rule.
+
+## 3. Operative rule decomposition
+
+### 3.1 Judicial seizure order — s 9(1)
+
+The court **must** order a member of SAPS to seize a weapon possessed or controlled by the respondent, as specified in the order, where the court is satisfied on the evidence before it (including any supporting s 4(1) affidavits) of either statutory gateway:
+
+- **Threat/intention gateway, s 9(1)(a):** the respondent threatened or expressed an intention to kill or injure themselves, a person in the domestic relationship, a related person, or any other person. The threat need not be made by means of the weapon.
+- **Best-interests gateway, s 9(1)(b):** possession is not in the best interests of the respondent or another person in the domestic relationship or a related person, as a result of one or more of the listed respondent circumstances: state of mind/mental condition; inclination to violence; or use of/dependence on intoxicating liquor or drugs.
+
+The order is mandatory once the court is satisfied of either gateway; the satisfaction assessment and the specification of the weapon remain judicial tasks. The employment-possession qualification does not exempt the weapon from the order.
+
+### 3.2 Definition-paragraph (a) weapon — s 9(2)
+
+For a weapon within paragraph (a) of the DVA definition of “weapon”, once seized under s 9(1):
+
+1. SAPS must keep it;
+2. the court must direct the clerk to refer a copy of the relevant evidentiary record to the relevant station commander for consideration under Firearms Control Act 60 of 2000 (FCA) s 102; and
+3. a copy of that record must be submitted to the National Commissioner of SAPS.
+
+These are separate custody and record-routing consequences. The DVA text does not itself declare the respondent unfit, cancel a licence, or make seizure equivalent to final forfeiture.
+
+### 3.3 Definition-paragraph (b) weapon — s 9(3)
+
+For a weapon within paragraph (b) of the DVA definition:
+
+- SAPS must give it a distinctive identification mark and retain it in police custody for the period determined by the court: s 9(3)(a).
+- Return to the respondent, or to the owner if the respondent is not the owner, is permitted only by court order and on court-determined conditions: s 9(3)(b).
+- The court may order forfeiture to the State if any one of three alternative grounds is met: (i) the court considers the value below the amount determined by the Minister in the Gazette from time to time; (ii) return has not been ordered within 12 months after seizure; or (iii) the court is satisfied forfeiture is in the interests of the safety of any person concerned.
+
+The three proviso limbs are alternatives, not cumulative requirements. The 12-month limb is not an automatic forfeiture rule: the text confers a judicial power to order forfeiture. Seizure, retention, return and forfeiture are distinct legal states.
+
+The Minister's Gazette-determined value threshold has an existing A5 consumer/qualification link in `DomesticViolence/Instruments.lean` (`Section9MinisterWeaponValueDefinitionLink`). That bounded link does not complete the weapon-value instrument's full source/version audit or the remaining s 9 semantics.
+
+### 3.4 Final-order firearm process — s 9(4)
+
+The trigger is issuance of a **final protection order under s 6**, not merely an interim order or seizure:
+
+1. The clerk must, as soon as reasonably possible and in the prescribed manner, inform both the relevant station commander and the National Commissioner: s 9(4)(a).
+2. On receipt, the station commander must determine whether the respondent holds a firearm licence, permit, competency certificate or other FCA authorisation: s 9(4)(b)(i).
+3. The station commander must determine under FCA s 102 whether the person is unfit to possess a firearm: s 9(4)(b)(ii).
+4. The station commander must inform the National Commissioner of the fitness decision: s 9(4)(b)(iii).
+
+“Weapon” in ss 9(1)–(3) is the DVA defined category. “Firearm” and FCA authorisations in s 9(4) are narrower. The section requires a fitness determination; it does not state that every final protection order automatically cancels every firearm authorisation.
+
+## 4. External-law and unresolved semantic boundaries
+
+- FCA s 102 is an expressly incorporated decision pathway. This tranche records the DVA trigger, actor and referral/decision duties only; it does not purport to formalise the full FCA enquiry, evidential standard, outcome or appeal machinery.
+- The prescribed manner in s 9(4)(a), the Minister's Gazette value determination, and the operational meaning of “as soon as reasonably possible” require their own source/parameter treatment where modelled.
+- The section does not specify a deadline for the station commander's FCA determinations or notification to the National Commissioner.
+- The court's discretion over the paragraph (b) weapon retention period and return conditions must not be converted into fixed periods or conditions.
+- The exact relationship between FCA fitness status and the separate legal status of each licence/permit/competency certificate remains an external-law question.
+- The DVA definition of “weapon” is an incorporated s 1 dependency; this note intentionally does not duplicate or independently re-audit that definition.
+
+## 5. Formalisation disposition
+
+This is a B1 source-unit and hierarchy reconciliation, not a claim that s 9's legal semantics are fully formalised. The existing A5 Minister-definition consumer link is noted, but no new Lean declarations or tests were added in this source tranche. B2 AR-059, AR-060 and AR-061 remain candidates requiring paragraph-level semantic coverage assessment, typed actor/event/weapon identity links, discretion and alternative-ground modelling, FCA interface boundaries, positive/negative/boundary regressions, and exact-head CI evidence.
+
+## 6. Acceptance and next work
+
+- [x] Confirm Act 14/2021 s 15 whole-section substitution and effective date.
+- [x] Reconcile all 19 labelled B1 units and the component heading to the Gazette collation and statutory parent hierarchy.
+- [x] Preserve the distinction between DVA weapon-definition paragraphs (a) and (b).
+- [x] Preserve the distinction between seizure, custody, return, forfeiture and FCA firearm-fitness determination.
+- [x] Resolve the subsection (2) PDF text-layer duplication against the Gazette page image.
+- [ ] Complete B2 semantic formalisation and tests for AR-059–061.
+- [ ] Complete A1 source-currency and related instrument reconciliation; Act-wide A1 remains open.
+- [ ] Obtain independent South African legal review.
+
+**Next B1 source tranche:** section 10, subject to its existing section-level source and version records. Do not mistake the B1 tranche order for permission to defer outstanding B2 dependencies indefinitely.
