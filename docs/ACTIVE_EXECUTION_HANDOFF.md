@@ -1069,3 +1069,5 @@ Workflow 51675242674 failed in executable inventory after a successful Lean buil
 3. `Verification.lean`: positive projections and negative mismatch/under-age regressions added.
 
 Source note: `source/section-2a-2b-reporter-qualification-2026-12-25.md`. Code head `30fded1e769aeda2891b754697da4a678d790a5c`; exact-head full CI [51675816001](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51675816001) is queued. Do not accept until executable inventory passes.
+
+**CI correction:** first run 51675816001 failed in executable inventory because `WholeAct.lean` still referenced the old section 2A link fields. Updated the whole-Act consumers in `272e3a629ec7d96fae31029032149c3d313d5aa1`. Corrected exact-head CI [51676005079](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51676005079) is queued; acceptance withheld.
