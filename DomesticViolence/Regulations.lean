@@ -291,14 +291,16 @@ structure Regulation1ActDefinedTermUseFacts where
 
 def Regulation1ActDefinedTermUseCompliant
     (f : Regulation1ActDefinedTermUseFacts) : Prop :=
-  f.contextOtherwiseIndicates ∨ f.actMeaningApplied
+  ¬ f.actMeaningAssigned ∨ f.contextOtherwiseIndicates ∨ f.actMeaningApplied
 
 theorem regulation1_act_meaning_applies_without_context_override
     (f : Regulation1ActDefinedTermUseFacts)
+    (hAssigned : f.actMeaningAssigned)
     (h : Regulation1ActDefinedTermUseCompliant f)
     (hNoOverride : ¬ f.contextOtherwiseIndicates) :
     f.actMeaningApplied := by
-  rcases h with hOverride | hMeaning
+  rcases h with hUnassigned | hOverride | hMeaning
+  · exact False.elim (hUnassigned hAssigned)
   · exact False.elim (hNoOverride hOverride)
   · exact hMeaning
 
