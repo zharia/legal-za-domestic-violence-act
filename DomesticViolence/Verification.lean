@@ -18977,4 +18977,163 @@ example : ¬ Regulation14To32ServiceJoinCompliant
     regulation14To32WrongCaptureCase, regulation14To32ValidInPersonJoin,
     regulation14ValidInPersonWitnessSubpoena, regulation11To32ValidInPersonJoin]
 
+
+/-! ## Regulation 15 direction and tariff-order service joins -/
+
+def regulation15ValidDirection : Regulation15ProviderDirection :=
+  { directionCorrespondsSubstantiallyWithForm16 := True
+    directionServedOnProviderByHandOrElectronically := True
+    directionAndReturnCapturedOnICMS := True
+    tariffOrderMade := False
+    tariffOrderCorrespondsSubstantiallyWithForm17 := False
+    tariffOrderServedOnPersonLiableToPay := False }
+
+def regulation15ClerkHandAuthority : Regulation32ServiceAuthority :=
+  { regulation11To32ValidInPersonJoin.authority with
+      actor := .clerkOfCourt
+      specialHandServiceDocument := False
+      otherwiseSpecifiedByActOrRegulations := False
+      clerkServesByCertifiedCopyOrElectronicService := True
+      certifiedCopyHandedToPersonServed := True }
+
+def regulation15DirectionTo32ValidInPersonJoin : Regulation15DirectionTo32ServiceJoin :=
+  { direction := regulation15ValidDirection
+    serviceMode := .inPerson
+    authority := regulation15ClerkHandAuthority
+    serviceReturn := regulation11To32ValidInPersonJoin.serviceReturn
+    electronicProof := regulation11To32ValidInPersonJoin.electronicProof
+    nonServiceAndAlternative := regulation11To32ValidInPersonJoin.nonServiceAndAlternative
+    amendedDocument := regulation11To32ValidInPersonJoin.amendedDocument
+    identityLink := {
+      serviceEventIdentity := 750
+      directionServiceEventIdentity := 750
+      serviceReturnEventIdentity := 750
+      electronicProofServiceEventIdentity := none
+      caseReferenceInDirection := "DVA-2026-015"
+      caseReferenceInReturn := "DVA-2026-015"
+      caseReferenceInCapture := "DVA-2026-015"
+      directionIdentity := 1501
+      directionIdentityInReturn := 1501
+      directionIdentityInCapture := 1501
+      providerIdentityInDirection := 501
+      intendedProviderIdentityInReturn := 501
+      actualPersonServedIdentity := 501
+    } }
+
+example : Regulation15DirectionTo32ServiceJoinCompliant
+    regulation15DirectionTo32ValidInPersonJoin := by
+  simp [Regulation15DirectionTo32ServiceJoinCompliant,
+    Regulation15DirectionTo32IdentityLinked, regulation15DirectionTo32ValidInPersonJoin,
+    regulation15ValidDirection, regulation15ClerkHandAuthority,
+    Regulation32Compliant, Regulation32AuthorityCompliant,
+    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
+    IsRegulation32HandServiceActor, regulation11To32ValidInPersonJoin]
+
+def regulation15DirectionTo32ValidElectronicJoin : Regulation15DirectionTo32ServiceJoin :=
+  { regulation15DirectionTo32ValidInPersonJoin with
+      serviceMode := .electronic
+      authority := {
+        regulation11To32ValidElectronicJoin.authority with
+        actor := .clerkOfCourt
+        specialHandServiceDocument := False
+        otherwiseSpecifiedByActOrRegulations := False
+        clerkServesByCertifiedCopyOrElectronicService := True
+        partyRequiringServiceBearsServiceCosts := True
+      }
+      serviceReturn := regulation11To32ValidElectronicJoin.serviceReturn
+      electronicProof := regulation11To32ValidElectronicJoin.electronicProof
+      identityLink := {
+        regulation15DirectionTo32ValidInPersonJoin.identityLink with
+        serviceEventIdentity := 751
+        directionServiceEventIdentity := 751
+        serviceReturnEventIdentity := 751
+        electronicProofServiceEventIdentity := some 751
+      } }
+
+example : Regulation15DirectionTo32ServiceJoinCompliant
+    regulation15DirectionTo32ValidElectronicJoin := by
+  simp [Regulation15DirectionTo32ServiceJoinCompliant,
+    Regulation15DirectionTo32IdentityLinked, regulation15DirectionTo32ValidElectronicJoin,
+    regulation15DirectionTo32ValidInPersonJoin, regulation15ValidDirection,
+    regulation15ClerkHandAuthority, Regulation32Compliant,
+    Regulation32AuthorityCompliant, Regulation32ReturnCompliant,
+    Regulation32ElectronicCompliant, Regulation32NonServiceCompliant,
+    Regulation32AmendedDocumentCompliant, IsRegulation32HandServiceActor,
+    regulation11To32ValidElectronicJoin, regulation11To32ValidInPersonJoin]
+
+def regulation15DirectionTo32WrongProvider : Regulation15DirectionTo32ServiceJoin :=
+  { regulation15DirectionTo32ValidInPersonJoin with
+      identityLink := {
+        regulation15DirectionTo32ValidInPersonJoin.identityLink with
+        intendedProviderIdentityInReturn := 777
+      } }
+
+example : ¬ Regulation15DirectionTo32ServiceJoinCompliant
+    regulation15DirectionTo32WrongProvider := by
+  simp [Regulation15DirectionTo32ServiceJoinCompliant,
+    Regulation15DirectionTo32IdentityLinked, regulation15DirectionTo32WrongProvider,
+    regulation15DirectionTo32ValidInPersonJoin, regulation15ValidDirection,
+    regulation15ClerkHandAuthority, Regulation32Compliant,
+    Regulation32AuthorityCompliant, Regulation32ReturnCompliant,
+    Regulation32ElectronicCompliant, Regulation32NonServiceCompliant,
+    Regulation32AmendedDocumentCompliant, IsRegulation32HandServiceActor,
+    regulation11To32ValidInPersonJoin]
+
+def regulation15TariffOrder : Regulation15ProviderDirection :=
+  { regulation15ValidDirection with
+      tariffOrderMade := True
+      tariffOrderCorrespondsSubstantiallyWithForm17 := True
+      tariffOrderServedOnPersonLiableToPay := True }
+
+def regulation15TariffOrderTo32ValidJoin : Regulation15TariffOrderTo32ServiceJoin :=
+  { direction := regulation15TariffOrder
+    serviceMode := .inPerson
+    authority := regulation15ClerkHandAuthority
+    serviceReturn := regulation11To32ValidInPersonJoin.serviceReturn
+    electronicProof := regulation11To32ValidInPersonJoin.electronicProof
+    nonServiceAndAlternative := regulation11To32ValidInPersonJoin.nonServiceAndAlternative
+    amendedDocument := regulation11To32ValidInPersonJoin.amendedDocument
+    identityLink := {
+      serviceEventIdentity := 752
+      tariffOrderServiceEventIdentity := 752
+      serviceReturnEventIdentity := 752
+      electronicProofServiceEventIdentity := none
+      caseReferenceInTariffOrder := "DVA-2026-015"
+      caseReferenceInReturn := "DVA-2026-015"
+      tariffOrderIdentity := 1701
+      tariffOrderIdentityInReturn := 1701
+      liablePersonIdentityInTariffOrder := 601
+      intendedLiablePersonIdentityInReturn := 601
+      actualPersonServedIdentity := 601
+    } }
+
+example : Regulation15TariffOrderTo32ServiceJoinCompliant
+    regulation15TariffOrderTo32ValidJoin := by
+  simp [Regulation15TariffOrderTo32ServiceJoinCompliant,
+    Regulation15TariffOrderTo32IdentityLinked, regulation15TariffOrderTo32ValidJoin,
+    regulation15TariffOrder, regulation15ValidDirection, regulation15ClerkHandAuthority,
+    Regulation32Compliant, Regulation32AuthorityCompliant,
+    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
+    IsRegulation32HandServiceActor, regulation11To32ValidInPersonJoin]
+
+def regulation15TariffOrderWrongLiablePerson : Regulation15TariffOrderTo32ServiceJoin :=
+  { regulation15TariffOrderTo32ValidJoin with
+      identityLink := {
+        regulation15TariffOrderTo32ValidJoin.identityLink with
+        intendedLiablePersonIdentityInReturn := 999
+      } }
+
+example : ¬ Regulation15TariffOrderTo32ServiceJoinCompliant
+    regulation15TariffOrderWrongLiablePerson := by
+  simp [Regulation15TariffOrderTo32ServiceJoinCompliant,
+    Regulation15TariffOrderTo32IdentityLinked, regulation15TariffOrderWrongLiablePerson,
+    regulation15TariffOrderTo32ValidJoin, regulation15TariffOrder,
+    regulation15ValidDirection, regulation15ClerkHandAuthority,
+    Regulation32Compliant, Regulation32AuthorityCompliant,
+    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
+    IsRegulation32HandServiceActor, regulation11To32ValidInPersonJoin]
+
 end DomesticViolenceAct
