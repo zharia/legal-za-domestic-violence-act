@@ -10940,6 +10940,9 @@ example :
 are modelled separately from the later regulation 10(5)(b) service returns. -/
 def regulation10ValidForm10Order : Regulation10Form10Order :=
   {
+    orderServiceDate := ⟨2026,12,24⟩
+    orderValidUntilDate := ⟨2026,12,31⟩
+    expiryReportActor := .stationCommander
     protectionOrderAlreadyGranted := True
     complainantAndRespondentShareSameResidence := True
     complainantAppliedForSafetyMonitoringNotice := True
@@ -10948,6 +10951,7 @@ def regulation10ValidForm10Order : Regulation10Form10Order :=
     memberContactsComplainantImmediatelyAfterReceivingCourtOrder := True
     memberUsesContactMeansContainedInAnnexure := True
     memberGoesToSharedResidence := True
+    memberServesOrderWithin24HoursOfAssignment := True
     memberAttemptsHandServiceAtSharedResidence := True
     memberCommunicatesWithComplainantInPrivate := True
     memberAscertainsComplainantWellbeing := True
@@ -10956,8 +10960,10 @@ def regulation10ValidForm10Order : Regulation10Form10Order :=
     memberOvercomesResistanceUsingReasonableForceIfNecessary := False
     noticeCouldNotBeServed := False
     memberContactsComplainantOrRepresentativeForWhereaboutsIfNoticeUnserved := False
+    memberUsesInPersonOrTelephonicWhereaboutsContact := False
     memberSubmitsReturnWithin6HoursOfReceivingCourtOrder := True
     memberSubmitsReturnByHandOrElectronically := True
+    expiryReportSubmittedToCourtWithin48Hours := True
   }
 
 def regulation10UnservedForm10Order : Regulation10Form10Order :=
@@ -10965,6 +10971,7 @@ def regulation10UnservedForm10Order : Regulation10Form10Order :=
     regulation10ValidForm10Order with
     noticeCouldNotBeServed := True
     memberContactsComplainantOrRepresentativeForWhereaboutsIfNoticeUnserved := True
+    memberUsesInPersonOrTelephonicWhereaboutsContact := True
   }
 
 /-- Regulation 10: ordinary successful service requires the receipt
@@ -11223,6 +11230,67 @@ example (o : Regulation10Form10Order)
       o.memberSubmitsReturnByHandOrElectronically :=
   ⟨regulation10_form10_requires_six_hour_return o h,
    regulation10_form10_requires_return_by_hand_or_electronically o h⟩
+
+
+/-- Form 10 has a distinct 24-hour deadline for service of the court order;
+this is not the Regulation 10(5)(b)(i) deadline for service of the notice. -/
+example (o : Regulation10Form10Order)
+    (h : Regulation10Form10OrderCompliant o) :
+    o.memberServesOrderWithin24HoursOfAssignment :=
+  h.2.2.2.2.2.2.2.2.1
+
+/-- Form 10's stated expiry date cannot precede the date on which the order
+is served. -/
+def regulation10Form10OrderExpiryBeforeService : Regulation10Form10Order :=
+  { regulation10ValidForm10Order with
+      orderValidUntilDate := ⟨2026,12,23⟩ }
+
+example : ¬ Regulation10Form10OrderCompliant
+    regulation10Form10OrderExpiryBeforeService := by
+  simp [Regulation10Form10OrderCompliant,
+    regulation10Form10OrderExpiryBeforeService,
+    regulation10ValidForm10Order, RegulationDateOnOrAfter,
+    RegulationDateBefore]
+
+/-- The station commander or delegate must report to the court within
+48 hours after expiry of the Form 10 validity period. -/
+def regulation10Form10MissingExpiryReport : Regulation10Form10Order :=
+  { regulation10ValidForm10Order with
+      expiryReportSubmittedToCourtWithin48Hours := False }
+
+example : ¬ Regulation10Form10OrderCompliant
+    regulation10Form10MissingExpiryReport := by
+  simp [Regulation10Form10OrderCompliant,
+    regulation10Form10MissingExpiryReport,
+    regulation10ValidForm10Order, RegulationDateOnOrAfter,
+    RegulationDateBefore]
+
+/-- Form 10's 24-hour court-order service obligation is not discharged by
+the separate notice-service obligation. -/
+def regulation10Form10MissingOrderService : Regulation10Form10Order :=
+  { regulation10ValidForm10Order with
+      memberServesOrderWithin24HoursOfAssignment := False }
+
+example : ¬ Regulation10Form10OrderCompliant
+    regulation10Form10MissingOrderService := by
+  simp [Regulation10Form10OrderCompliant,
+    regulation10Form10MissingOrderService,
+    regulation10ValidForm10Order, RegulationDateOnOrAfter,
+    RegulationDateBefore]
+
+/-- If the Form 10 notice could not be served, the whereabouts contact must
+use the specified in-person or telephonic channel. -/
+def regulation10Form10UnservedWithoutPermittedChannel : Regulation10Form10Order :=
+  { regulation10UnservedForm10Order with
+      memberUsesInPersonOrTelephonicWhereaboutsContact := False }
+
+example : ¬ Regulation10Form10OrderCompliant
+    regulation10Form10UnservedWithoutPermittedChannel := by
+  simp [Regulation10Form10OrderCompliant,
+    regulation10Form10UnservedWithoutPermittedChannel,
+    regulation10UnservedForm10Order, regulation10ValidForm10Order,
+    RegulationDateOnOrAfter, RegulationDateBefore]
+
 
 /-- Regulation 10: the assigned member must contact the complainant for
 whereabouts assistance whenever the application or notice could not be

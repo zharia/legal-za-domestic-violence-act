@@ -478,7 +478,15 @@ These are kept distinct from the later member duties in regulation 10(5)(b):
 Form 10 contains an immediate post-receipt contact, a shared-residence/private-
 communication sequence, a conditional entry/force clause, and a six-hour
 return deadline. -/
+inductive Regulation10ExpiryReportActor
+  | stationCommander
+  | delegate
+  deriving DecidableEq, Repr
+
 structure Regulation10Form10Order where
+  orderServiceDate : RegulationEffectiveDate
+  orderValidUntilDate : RegulationEffectiveDate
+  expiryReportActor : Regulation10ExpiryReportActor
   protectionOrderAlreadyGranted : Prop
   complainantAndRespondentShareSameResidence : Prop
   complainantAppliedForSafetyMonitoringNotice : Prop
@@ -487,6 +495,7 @@ structure Regulation10Form10Order where
   memberContactsComplainantImmediatelyAfterReceivingCourtOrder : Prop
   memberUsesContactMeansContainedInAnnexure : Prop
   memberGoesToSharedResidence : Prop
+  memberServesOrderWithin24HoursOfAssignment : Prop
   memberAttemptsHandServiceAtSharedResidence : Prop
   memberCommunicatesWithComplainantInPrivate : Prop
   memberAscertainsComplainantWellbeing : Prop
@@ -495,10 +504,13 @@ structure Regulation10Form10Order where
   memberOvercomesResistanceUsingReasonableForceIfNecessary : Prop
   noticeCouldNotBeServed : Prop
   memberContactsComplainantOrRepresentativeForWhereaboutsIfNoticeUnserved : Prop
+  memberUsesInPersonOrTelephonicWhereaboutsContact : Prop
   memberSubmitsReturnWithin6HoursOfReceivingCourtOrder : Prop
   memberSubmitsReturnByHandOrElectronically : Prop
+  expiryReportSubmittedToCourtWithin48Hours : Prop
 
 def Regulation10Form10OrderCompliant (o : Regulation10Form10Order) : Prop :=
+  RegulationDateOnOrAfter o.orderValidUntilDate o.orderServiceDate ∧
   o.protectionOrderAlreadyGranted ∧
   o.complainantAndRespondentShareSameResidence ∧
   o.complainantAppliedForSafetyMonitoringNotice ∧
@@ -507,6 +519,7 @@ def Regulation10Form10OrderCompliant (o : Regulation10Form10Order) : Prop :=
   o.memberContactsComplainantImmediatelyAfterReceivingCourtOrder ∧
   o.memberUsesContactMeansContainedInAnnexure ∧
   o.memberGoesToSharedResidence ∧
+  o.memberServesOrderWithin24HoursOfAssignment ∧
   o.memberAttemptsHandServiceAtSharedResidence ∧
   o.memberCommunicatesWithComplainantInPrivate ∧
   o.memberAscertainsComplainantWellbeing ∧
@@ -514,9 +527,11 @@ def Regulation10Form10OrderCompliant (o : Regulation10Form10Order) : Prop :=
     (o.memberEntersJointResidenceIfPrevented ∧
      o.memberOvercomesResistanceUsingReasonableForceIfNecessary)) ∧
   (o.noticeCouldNotBeServed →
-    o.memberContactsComplainantOrRepresentativeForWhereaboutsIfNoticeUnserved) ∧
+    (o.memberContactsComplainantOrRepresentativeForWhereaboutsIfNoticeUnserved ∧
+     o.memberUsesInPersonOrTelephonicWhereaboutsContact)) ∧
   o.memberSubmitsReturnWithin6HoursOfReceivingCourtOrder ∧
-  o.memberSubmitsReturnByHandOrElectronically
+  o.memberSubmitsReturnByHandOrElectronically ∧
+  o.expiryReportSubmittedToCourtWithin48Hours
 
 /-- Identity/correlation evidence for the single safety-monitoring notice
 workflow. The assigned member is the member who performs the service,
@@ -644,6 +659,8 @@ def Regulation10OperationalCompliant
   w.stationCommanderAssignsSapsMemberImmediately ∧
   w.memberAttemptsServiceWithin24Hours ∧
   w.respondentCopyExcludesAnnexure ∧
+  (w.form10Order.noticeCouldNotBeServed →
+    w.applicationOrNoticeCouldNotBeServed) ∧
   (w.applicationOrNoticeCouldNotBeServed →
     w.memberContactsComplainantForRespondentWhereaboutsIfUnserved) ∧
   (w.respondentWasServed →
