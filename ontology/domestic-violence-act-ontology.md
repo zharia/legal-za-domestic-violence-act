@@ -1029,3 +1029,8 @@ The model distinguishes the mandatory s 6(2A)(a) extension route from the discre
 ### Section 10 — variation/set-aside applicant role
 
 The prescribed application role (complainant or respondent) is linked to the s 10(2) merits assessment. The complainant-only free-and-voluntary proviso is applied only to a complainant applicant and cannot be bypassed by a contradictory merits flag. Exact-head CI [51418944812](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51418944812).
+
+
+### Court-definition consumer continuity (24 December 2026)
+
+The defined DVA court class is connected to the s 5(1) application-consideration and s 5(2) interim-order decision-maker through an explicit same-court identity link and `IsDvaCourt` qualification. This qualification remains distinct from territorial jurisdiction and from the evidential findings that trigger interim relief. Source/model: `source/section-1-court-definition-section-5-interim-process-link-2026-12-24.md`.
