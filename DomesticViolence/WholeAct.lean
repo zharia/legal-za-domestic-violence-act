@@ -677,6 +677,36 @@ theorem section4_capture_link_requires_same_clerk_identity
     link.captureEvidence.clerkIdentity = link.clerkIdentity :=
   h.2.2.1
 
+
+/-- Combined section 4 clerk link: the existing application/information/
+submission consumer and the document-specific capture qualification must
+use the same statutory clerk and the same section 4 capture-duty record. -/
+structure Section4ClerkDefinitionAndCaptureLink where
+  existingDefinitionLink : Section4ClerkDefinitionLink
+  captureDefinitionLink : Section4ClerkCaptureDefinitionLink
+
+def Section4ClerkDefinitionAndCaptureLinkedCompliant
+    (link : Section4ClerkDefinitionAndCaptureLink) : Prop :=
+  Section4ClerkDefinitionLinkedCompliant link.existingDefinitionLink ∧
+  Section4ClerkCaptureDefinitionLinkedCompliant link.captureDefinitionLink ∧
+  link.existingDefinitionLink.qualification =
+    link.captureDefinitionLink.qualification ∧
+  link.existingDefinitionLink.repositoryCapture =
+    link.captureDefinitionLink.captureFacts
+
+theorem section4_combined_clerk_link_preserves_existing_duties
+    (link : Section4ClerkDefinitionAndCaptureLink)
+    (h : Section4ClerkDefinitionAndCaptureLinkedCompliant link) :
+    Section4ClerkDefinitionLinkedCompliant link.existingDefinitionLink :=
+  h.1
+
+theorem section4_combined_clerk_link_uses_same_capture_record
+    (link : Section4ClerkDefinitionAndCaptureLink)
+    (h : Section4ClerkDefinitionAndCaptureLinkedCompliant link) :
+    link.existingDefinitionLink.repositoryCapture =
+      link.captureDefinitionLink.captureFacts :=
+  h.2.2.2
+
 /-- Section 4A(6)-(11): the notice lifecycle is consumed by the Whole-Act
 actor map. The clerk identity and qualification are repeated at the link
 boundary and must equal those carried by the lifecycle administration
