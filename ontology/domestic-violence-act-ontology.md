@@ -1039,3 +1039,8 @@ The defined DVA court class is connected to the s 5(1) application-consideration
 ### Court qualification in section 5A witness powers (24 December 2026)
 
 The current defined DVA court class governs both the discretionary s 5A(1) subpoena power and the separate s 5A(2)(b) warning-to-remain power. The subpoena route retains the prescribed-manner and essential-to-just-decision requirements. The warning route concerns a person already attending DVA proceedings who was not subpoenaed as a witness. The same qualified court must conduct the proceedings and exercise the judicial power. The warning event's person-level join to the s 5A(3) offence record remains an explicit outstanding model boundary. Source: `source/section-1-court-definition-section-5a-witness-powers-link-2026-12-24.md`.
+
+
+### Court qualification in section 5B(1) (24 December 2026)
+
+The section 1 defined DVA court class governs the separate s 5B(1)(a) adjournment and s 5B(1)(b) provider-direction powers. Both are tied to the same proceedings court and qualified judicial actor. The adjournment remains discretionary; the provider direction retains its separate provider-belief gateway. Provider qualification and court qualification are distinct typed concepts. Source/model: `source/section-1-court-definition-section-5b-judicial-powers-link-2026-12-24.md`.
