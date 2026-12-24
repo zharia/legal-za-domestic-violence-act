@@ -980,3 +980,8 @@ Latest code head: 1d1305d2c9a39c73d3bbf072da3933d227c546cf. The preceding sectio
 Source note: source/section-4-capture-submission-and-section-1-close-relationship-2026-12-24.md.
 
 Next: repair any exact-head CI issues; continue U-087 evidence lifecycle and U-082 capture-universe/source work; continue U-083 close-relationship interpretation without cumulative factor assumptions; maintain DVA/amending-Acts-only scope. Work directly on main, no branches or PRs.
+
+
+## Exact-head CI failure and correction — section 4 route proofs (24 December 2026)
+
+Run 51669459258 for code head 1d1305d2c9a39c73d3bbf072da3933d227c546cf passed whitespace validation, proof-hole scan, Lake resolution and full Lean build. Executable model inventory failed on two dependent route-projection proofs in Application.lean. The defect was in the theorem proof projections, not the section 4 predicates or section 1 criterion regressions. The proofs have been rewritten to reduce the route-specific match using the supplied route equality. Corrected code head: 3ac97ac80cacbf8b326ac76969a403331077e21f. Exact-head CI for this correction is pending.
