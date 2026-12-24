@@ -8947,8 +8947,8 @@ def section5bMismatchedCourtLink : Section5BCourtDefinitionLink :=
 example : ¬ Section5BAdjournmentCourtDefinitionCompliant
     section5bMismatchedCourtLink section5bValidAdjournment := by
   simp [Section5BAdjournmentCourtDefinitionCompliant,
-    section5bMismatchedCourtLink, section5bValidAdjournment,
-    Section5BCourtDefinitionLinked, IsDvaCourt]
+    section5bMismatchedCourtLink, section5bValidCourtLink,
+    section5bValidAdjournment, Section5BCourtDefinitionLinked, IsDvaCourt]
 
 def section5bNoQualifyingElectronicCommunication : Section5BAdjournmentFacts :=
   { section5bValidAdjournment with
