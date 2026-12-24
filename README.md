@@ -749,3 +749,8 @@ The B1 register now records primary-source version and hierarchy reconciliation 
 ## Latest source formalisation tranche — section 6
 
 The B1 register now records primary-source version and hierarchy reconciliation for 42 labelled units in s 6. The audit preserves the two return-date tracks, distinct evidential standards, non-appearance pathways, enacted duplicate paragraph lettering in s 6(3)(b), service recipients, repository capture objects and the qualifications to final-order effect and execution. See [the reconciliation note](source/b1-primary-source-reconciliation-section-6-2026-12-24.md). B2 semantic acceptance remains outstanding. Next: s 7.
+
+
+## Latest source formalisation tranche — section 7
+
+The B1 register now records primary-source amendment-version and hierarchy reconciliation for 35 labelled units in s 7. The audit preserves Act 14/2021's four targeted operations and the retained subsections, along with the distinct prohibition, additional-condition, monetary-relief, PTSAA enquiry, privacy, child-contact and other-remedies provisions. It also corrects the prior handoff: s 7 contains no express s 6A cross-reference. See [the reconciliation note](source/b1-primary-source-reconciliation-section-7-2026-12-24.md). B2 semantic acceptance remains outstanding. Next: s 8.
