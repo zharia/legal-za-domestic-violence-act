@@ -923,3 +923,18 @@ The reporting model now requires an evidence-bearing qualification for the prote
 
 
 **Second CI correction record:** corrected-head workflow [51678734363](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51678734363) built the project but executable inventory found an orphaned section 2B documentation comment left at the old insertion point after relocating the declaration. Removed that orphan in commit `36b7edf12e7955b3ba4d1ea71804c22e04ddb21e`. The actual s 2B protected-person predicate is now after its s 2B report-definition dependency. Exact-head CI for this cleanup is pending; acceptance remains withheld.
+
+
+## Reporting qualification and identity checkpoint — 25 December 2026
+
+The bounded section 2A/2B qualification and identity links are implemented and their current exact-head executable inventory passed in workflow [51678849950](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51678849950). Do not keep the already implemented reporter qualification, protected-complainant linkage or independently qualified section 2B recipient stages listed as unimplemented gaps.
+
+The following remain unresolved and must not be inferred from that pass:
+
+- complete primary-source reconciliation of sections 2A–2B and their prescribed forms/manner;
+- authoritative instrument details for the prescribed submission route;
+- A1 source-authority gate;
+- A3 section 6A commencement and operative-date treatment;
+- independent legal review.
+
+The model binds record identities and supplied qualification evidence; it does not authenticate real-world persons, appointments, registration, age, actual delivery/receipt or the truth of a report. See `source/section-2a-2b-occupational-and-identity-safeguards-2026-12-25.md`.
