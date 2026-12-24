@@ -55,3 +55,8 @@ This increment is later code and is not covered by that run. Current code head a
 ## Exact-head verification correction
 
 Run 51669459258 for code head 1d1305d2c9a39c73d3bbf072da3933d227c546cf passed the full Lean build but failed in executable inventory on two section 4 dependent route-projection proofs. The theorem proof projections have been rewritten to reduce the route-specific match using the supplied equality. Corrected code head: 3ac97ac80cacbf8b326ac76969a403331077e21f. Exact-head CI remains pending.
+ 
+
+## Latest exact-head CI — section 4 projection correction
+
+Corrected code head 996911f0f21b0758946602dc3b2402d6d5e5da14 is under exact-head workflow 51669715985. Whitespace validation, proof-hole scan, Lake resolution and full Lean build have passed; executable model inventory remains in progress. Full acceptance remains withheld.
