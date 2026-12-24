@@ -825,4 +825,59 @@ theorem section4a_national_instruction_requires_consultation_and_issuance
         (f.nationalCommissionerIssuedNecessaryInstructions ∧
           f.consultationPrecedesIssuance)) := h
 
+
+/-- Section 4(1)'s complainant status is founded on being subjected or
+allegedly subjected to domestic violence. This wrapper binds that allegation
+to the same principal complainant/respondent pair and the identified act.
+It deliberately does not require a final finding or proof on the merits. -/
+structure Section4ComplainantAllegationLink where
+  complainantLink : Section4ComplainantDefinitionLink
+  allegation : Allegation
+  allegationSupportsPrincipalComplainantStatus : Prop
+  thirdPartyAttribution : Option ThirdPartyAttribution := none
+
+def Section4AllegedActAttributedToRespondent
+    (allegation : Allegation) (respondent : Person)
+    (thirdPartyAttribution : Option ThirdPartyAttribution) : Prop :=
+  allegation.allegedAct.actor = respondent ∧ thirdPartyAttribution = none ∨
+    ∃ attribution, thirdPartyAttribution = some attribution ∧
+      attribution.respondent = respondent ∧
+      attribution.actor = allegation.allegedAct.actor ∧
+      RespondentAttributed attribution
+
+def Section4ComplainantAllegationLinkedCompliant
+    (link : Section4ComplainantAllegationLink) : Prop :=
+  Section4ComplainantDefinitionLinkedCompliant link.complainantLink ∧
+  link.allegation.relationship.complainant =
+    link.complainantLink.complainantAssessment.principalRelationship.complainant ∧
+  link.allegation.relationship.respondent =
+    link.complainantLink.complainantAssessment.principalRelationship.respondent ∧
+  link.allegation.allegedAct.target =
+    link.complainantLink.complainantAssessment.principalRelationship.complainant ∧
+  link.allegation.allegedAct.form ∈ violenceForms ∧
+  (link.complainantLink.complainantAssessment.principalSubjectedOrAllegedlySubjected ↔
+    link.allegationSupportsPrincipalComplainantStatus) ∧
+  Section4AllegedActAttributedToRespondent
+    link.allegation
+    link.complainantLink.complainantAssessment.principalRelationship.respondent
+    link.thirdPartyAttribution
+
+theorem section4_complainant_allegation_preserves_principal_party_and_act
+    (link : Section4ComplainantAllegationLink)
+    (h : Section4ComplainantAllegationLinkedCompliant link) :
+    link.allegation.relationship.complainant =
+      link.complainantLink.complainantAssessment.principalRelationship.complainant ∧
+    link.allegation.relationship.respondent =
+      link.complainantLink.complainantAssessment.principalRelationship.respondent ∧
+    link.allegation.allegedAct.target =
+      link.complainantLink.complainantAssessment.principalRelationship.complainant :=
+  ⟨h.2.1, h.2.2.1, h.2.2.2.1⟩
+
+theorem section4_complainant_allegation_keeps_allegation_not_finding
+    (link : Section4ComplainantAllegationLink)
+    (h : Section4ComplainantAllegationLinkedCompliant link) :
+    link.complainantLink.complainantAssessment.principalSubjectedOrAllegedlySubjected ↔
+      link.allegationSupportsPrincipalComplainantStatus :=
+  h.2.2.2.2.2.1
+
 end DomesticViolenceAct
