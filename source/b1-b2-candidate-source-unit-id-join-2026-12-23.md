@@ -212,3 +212,8 @@ The candidate joins AR-059 (six IDs), AR-060 (seven IDs) and AR-061 (six IDs) ma
 ## Bounded primary-source validation — section 13 (24 December 2026)
 
 The B1 hierarchy for the eight current s 13 component/labelled units is now reconciled in `source/b1-primary-source-reconciliation-section-13-2026-12-24.md`. Act 14/2021 s 19 substitutes s 13(1) only; retained s 13(2) remains the mandatory regulation-making duty for State assistance with service fees. The hierarchy preserves ordinary immediate service, the shared-residence trigger with nested respondent/complainant personal-hand-service branches, and the separate conditional alternative-service power. No additional unnumbered operative unit was identified in the current s 13 transcription. AR-069–070 remain partial pending B2 semantic assessment.
+
+
+## Bounded primary-source validation — section 14 (24 December 2026)
+
+Section 14's sole operative sentence is unnumbered and is now separately represented in the B1 ledger as `DVA:14-legal-representation:L1849:entitlement`. The bounded five-instrument amendment map identifies no amendment to s 14; the provision is classified as a permissive representation entitlement for any party to DVA proceedings. Source note: `source/b1-primary-source-reconciliation-section-14-2026-12-24.md`. The B1 ledger's manually added unnumbered operative units now comprise the s 11(1)(a) exclusion proviso, s 12(1) jurisdictional conclusion and s 14 representation entitlement. B2 representation semantics and independent legal review remain open.
