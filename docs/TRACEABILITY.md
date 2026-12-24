@@ -2254,3 +2254,8 @@ The section 3A entry predicate now requires a determined SAPS-member reasonable-
 
 
 **Positive-path coverage added:** Verification now exercises a compliant section 3A force-use route as well as the unsupported-basis and missing-gateway negative cases. The no-force route remains distinct and does not require a force-necessity finding. Code head `cdf4ab10f73263a8292acede78d939072057c0ba`; exact-head CI [51682001245](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51682001245) queued.
+
+
+### DVA section 1 “court” — section 5C existing/reciprocal-order powers
+
+The section 1 court qualification is now consumed by the three s 5C functions: prior-order inquiry, same-party pending-application directions, and existing-order recording/non-contradiction or urgent override. `Section5CCourtDefinitionLink` binds each activated decision to the same application court and `IsDvaCourt`; the identity gate is conditional on the relevant s 5C event. Positive, non-Magistrates' Court, wrong-court and no-trigger regressions are in `Verification.lean`. Source: `source/section-1-court-definition-section-5c-existing-orders-link-2026-12-25.md`. Exact-head CI pending.
