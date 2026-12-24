@@ -1887,3 +1887,10 @@ The s 7 condition is a prospective judicial order, not evidence of completed sei
 | DVA source | Lean consumer | Source record | Verification / boundary |
 |---|---|---|---|
 | s 1(1) “court”; s 5(1)–(2) | `Section5CourtDefinitionLink`, `Section5CourtDefinitionLinkedConsiderationCompliant`, `Section5CourtDefinitionLinkedInterimOrderMustIssue` in `DomesticViolence/InterimOrders.lean` | Act 14/2021 ss 2 and 9, GG 45824 pp. 6, 28–30; effective 14 Apr 2023; `source/section-1-court-definition-section-5-interim-process-link-2026-12-24.md` | Positive qualified-court and linked s 5(1) consideration cases; negative non-Magistrates’ Court, decision identity mismatch, non-district court and outside-Magistrates’ Courts Act cases. Existing s 5(2) three-findings threshold is preserved. Correlation tokens do not authenticate the court or establish territorial jurisdiction. |
+
+
+## Court definition → section 5A(1)–(2)(b) witness powers — 24 December 2026
+
+| DVA source | Lean consumer | Source record | Verification / boundary |
+|---|---|---|---|
+| s 1(1) “court”; s 5A(1), s 5A(2)(b), read with s 5A(3) | `Section5ACourtDefinitionLink`, `Section5ASubpoenaCourtLinkedPermitted`, `Section5AWitnessWarningCourtDefinitionCompliant` in `DomesticViolence/InterimOrders.lean` | Act 14/2021 s 10, GG 45824 p. 32; effective 14 Apr 2023; `source/section-1-court-definition-section-5a-witness-powers-link-2026-12-24.md` | Positive subpoena and warning cases; negative non-Magistrates’ Court, identity mismatch, non-district, outside-Act court, absent attendance and subpoenaed-person warning; no-subpoena/no-warning boundaries. Existing subpoena conditions preserved. s 5A(3) warning-to-offence person-identity join remains open. |
