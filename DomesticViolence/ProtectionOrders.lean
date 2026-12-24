@@ -820,6 +820,46 @@ def Section9ReturnDecisionCompliant
     (f.weaponReleasedFromCustody ∧ f.courtOrdersReturn ∧
       (f.courtImposedReturnConditions → f.returnConditionsSatisfied)))
 
+
+/-- Cross-stage identity continuity for the paragraph (b) route. Each
+representation—specified in the order, seized, marked, held in custody and
+subject to a later disposition—must refer to the same physical weapon. This
+does not assert that a disposition must already have occurred. -/
+structure Section9WeaponIdentityChain where
+  orderWeaponIdentity : Nat
+  seizedWeaponIdentity : Nat
+  markedWeaponIdentity : Nat
+  custodyWeaponIdentity : Nat
+  dispositionWeaponIdentity : Nat
+
+def Section9WeaponIdentityChainCompliant
+    (f : Section9WeaponIdentityChain) : Prop :=
+  f.orderWeaponIdentity = f.seizedWeaponIdentity ∧
+  f.seizedWeaponIdentity = f.markedWeaponIdentity ∧
+  f.markedWeaponIdentity = f.custodyWeaponIdentity ∧
+  f.custodyWeaponIdentity = f.dispositionWeaponIdentity
+
+theorem section9_identity_chain_preserves_seized_item
+    (f : Section9WeaponIdentityChain)
+    (h : Section9WeaponIdentityChainCompliant f) :
+    f.orderWeaponIdentity = f.seizedWeaponIdentity := h.1
+
+theorem section9_identity_chain_preserves_marked_item
+    (f : Section9WeaponIdentityChain)
+    (h : Section9WeaponIdentityChainCompliant f) :
+    f.seizedWeaponIdentity = f.markedWeaponIdentity := h.2.1
+
+theorem section9_identity_chain_preserves_custody_item
+    (f : Section9WeaponIdentityChain)
+    (h : Section9WeaponIdentityChainCompliant f) :
+    f.markedWeaponIdentity = f.custodyWeaponIdentity := h.2.2.1
+
+theorem section9_identity_chain_preserves_disposition_item
+    (f : Section9WeaponIdentityChain)
+    (h : Section9WeaponIdentityChainCompliant f) :
+    f.custodyWeaponIdentity = f.dispositionWeaponIdentity := h.2.2.2
+
+
 theorem section9_return_requires_same_seized_weapon
     (f : Section9ReturnDecisionFacts)
     (h : Section9ReturnDecisionCompliant f) :
