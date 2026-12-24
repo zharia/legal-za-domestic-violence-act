@@ -2297,3 +2297,6 @@ Exact-head full CI [51683788876](https://github.com/zharia/legal-za-domestic-vio
 ### DVA section 1 “court” — section 11(1)(a) attendance decisions
 
 `Section11AttendanceCourtDefinitionLink` now requires a qualified DVA court for permission of an otherwise unlisted attendee and for an interests-of-justice exclusion. Enumerated statutory attendee classes remain independent of discretionary permission. The separate s 11(1)(b) non-derogation clause remains a preservation rule. Source: `source/section-1-court-definition-section-11-attendance-link-2026-12-25.md`. Exact-head CI pending.
+
+
+**Section 10(1)(a) court-definition link accepted:** exact-head full CI [51684261580](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51684261580) passed for code head `d60f8d202eb93dc7b07eb5c04fd47b5ce7ceb818`, including the executable model inventory. This accepts only the bounded s 10(1)(a) link.
