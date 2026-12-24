@@ -1050,3 +1050,6 @@ The s 1 “court” definition is now linked to the three mandatory final-order 
 ## Combined formalisation verification — 25 December 2026
 
 <badge color="success">Full CI passed</badge> Code head `fdb3d62d27d9795148f1541ac836620563b8da0c` passed [workflow 51683788876](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51683788876), including the executable model inventory. The verified batch includes the bounded section 3A evidence-support and National Instruction divergence tests, court-definition links across sections 5C–9, and the section 6 discretionary-discharge correction. These are bounded increments; the DVA formalisation and A5/source/legal-review gates remain open.
+
+
+**Section 10(1)(a) court-definition consumer:** the court holding the final s 6 order and receiving written notice is now linked to the section 1 DVA-court qualification. The existing applicant, order and notice-recipient identity checks are preserved. Source: [section 10 court-definition link](source/section-1-court-definition-section-10-application-link-2026-12-25.md). Code head `d60f8d202eb93dc7b07eb5c04fd47b5ce7ceb818`; exact-head CI queued.
