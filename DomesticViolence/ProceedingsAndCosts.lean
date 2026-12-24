@@ -52,6 +52,27 @@ def Section10ApplicationOrderIdentityLinkedCompliant
       some (Section10OtherPartyForApplicant link.application.applicant link.order) ∧
     link.courtNoticeRecipient = some link.order.court
 
+/-- Section 1 "court" qualification for a section 10 variation/set-aside
+application. The court named on the final order, the court receiving written
+notice and the qualification record must refer to the same DVA court. -/
+structure Section10CourtDefinitionLink where
+  applicationOrderLink : Section10ApplicationOrderIdentityLink
+  qualificationCourtIdentity : Court
+  courtQualification : CourtQualification
+
+def Section10CourtDefinitionLinkedCompliant
+    (link : Section10CourtDefinitionLink) : Prop :=
+  Section10ApplicationOrderIdentityLinkedCompliant link.applicationOrderLink ∧
+    link.applicationOrderLink.order.court = link.qualificationCourtIdentity ∧
+    IsDvaCourt link.courtQualification
+
+theorem section10_application_requires_defined_order_court
+    (link : Section10CourtDefinitionLink)
+    (h : Section10CourtDefinitionLinkedCompliant link) :
+    link.applicationOrderLink.order.court = link.qualificationCourtIdentity ∧
+      IsDvaCourt link.courtQualification :=
+  h.2
+
 theorem section10_application_targets_issued_final_order_and_correct_recipients
     (link : Section10ApplicationOrderIdentityLink)
     (h : Section10ApplicationOrderIdentityLinkedCompliant link) :
