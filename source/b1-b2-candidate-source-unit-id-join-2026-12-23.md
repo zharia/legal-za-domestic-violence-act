@@ -207,3 +207,8 @@ The candidate IDs attached to AR-055–AR-058 now have primary-source hierarchy 
 ## B1 source validation — section 9 (24 December 2026)
 
 The candidate joins AR-059 (six IDs), AR-060 (seven IDs) and AR-061 (six IDs) map to 19 labelled section 9 source units. All 19 locators and their parent-child hierarchy have been reconciled against Act 14/2021 s 15, GG 45824, printed pp. 50–52, with effective date 14 April 2023. The source note distinguishes the two weapon-definition limbs, the three alternative forfeiture grounds, and the final-protection-order firearm-fitness workflow. This validates the B1 identities and version anchors only; AR-059–061 remain open for semantic assessment and Lean acceptance. See `source/b1-primary-source-reconciliation-section-9-2026-12-24.md`.
+
+
+## Bounded primary-source validation — section 13 (24 December 2026)
+
+The B1 hierarchy for the eight current s 13 component/labelled units is now reconciled in `source/b1-primary-source-reconciliation-section-13-2026-12-24.md`. Act 14/2021 s 19 substitutes s 13(1) only; retained s 13(2) remains the mandatory regulation-making duty for State assistance with service fees. The hierarchy preserves ordinary immediate service, the shared-residence trigger with nested respondent/complainant personal-hand-service branches, and the separate conditional alternative-service power. No additional unnumbered operative unit was identified in the current s 13 transcription. AR-069–070 remain partial pending B2 semantic assessment.
