@@ -8973,7 +8973,10 @@ example : Section5BAdjournmentCourtDefinitionCompliant
     section5bNonMagistratesCourtLink section5bNoAdjournment := by
   exact section5b_no_adjournment_no_court_power_activation
     section5bNonMagistratesCourtLink section5bNoAdjournment
-    (by simp [section5bNoAdjournment, section5bValidAdjournment])
+    (by
+      change ¬ False
+      intro hAdjourn
+      exact hAdjourn)
 
 def section5bValidDirectionGateway : Section5BDirectionGateway :=
   { section4ApplicationMade := True
