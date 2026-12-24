@@ -17848,6 +17848,8 @@ example : Regulation1ActDefinedTermUseCompliant
 end DomesticViolenceAct
 
 
+namespace DomesticViolenceAct
+
 /-- Regulation 9 repository capture and Regulation 10 monitoring must use
 one case/unique reference for both the application and the notice. -/
 def regulation9To10ValidRepositoryJoin : Regulation9To10RepositoryJoin :=
@@ -17919,3 +17921,5 @@ example (j : Regulation9To10RepositoryJoin)
     j.applicationCapture.caseOrUniqueReference =
       j.workflow.identityLink.caseOrUniqueReference :=
   regulation9_to_regulation10_same_case_reference j h
+
+end DomesticViolenceAct
