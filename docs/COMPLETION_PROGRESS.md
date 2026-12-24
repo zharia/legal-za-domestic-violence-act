@@ -5461,3 +5461,12 @@ Source note: `source/regulations-30-34-variation-appeal-assistance-2026-12-24.md
 The commencement evidence model was tightened after review showed that the previous evidence-derived status function accepted any populated `Option` constructor, including records with empty locators. `Section6AProclamationEvidenceComplete` now checks that all five required locator fields are non-empty; `section6AStatusFromEvidence` remains awaiting proclamation for incomplete records. Two negative regressions cover missing Gazette-source and missing express commencement-date values.
 
 The first implementation used a proposition-valued conditional and failed CI because Lean could not synthesize the required `Decidable` instance. This was corrected by expressing the completeness check as an executable `Bool`. The corrected code is at `391c4d6d41c29cefb9303907f70847e32415ecf2`, with regressions at `d45ee8c9cdec3df29d12172feedfa75e7468136c`. Corrected exact-head workflow [51611943866](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51611943866) had passed the Lean build; model-inventory execution was still in progress when recorded. No whole-Act or A1 closure is claimed.
+
+
+## Section 6A commencement evidence hardening — exact-head verification (24 December 2026)
+
+The evidence-derived s 6A commencement model now requires all five proclamation locator fields to be non-empty before returning `commenced`. Negative regressions reject a record missing the official Gazette source and a record missing the express s 6A commencement date. The completeness predicate is executable Boolean logic; it does not authenticate the document or validate date semantics.
+
+The implementation was corrected through two CI-discovered defects: an initial proposition-valued conditional lacked a decidability instance, and the subsequent Verification.lean pass retained one call to the removed permissive theorem. Both were repaired. Exact-head full CI [51612370815](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51612370815), run 4856, passed whitespace, proof-hole scan, Lake resolution, full Lean build and executable model inventory for head `d28c6f7bb874b1aacbf69b9c8ad2feb2d0d9e65e`.
+
+Source note: `source/section-6a-proclamation-evidence-completeness-formalisation-2026-12-24.md`. A3 model-hardening increment is verified; A1 remains the earliest incomplete controlling gate and the Act is not fully formalised.
