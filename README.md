@@ -1071,3 +1071,6 @@ The s 1 “court” definition is now linked to the three mandatory final-order 
 
 
 **Section 12 versioned court-definition consumer:** the original and amended territorial-jurisdiction rules are now linked to a qualified DVA Magistrates' Court for the same district. The pre-2023 exclusion of study and post-commencement study gateway remain distinct. Source: [section 12 versioned court-definition link](source/section-1-court-definition-section-12-versioned-jurisdiction-link-2026-12-25.md). Code head `8ab59e23a948434ebb5e68cfc4175fe6624cf9c4`; exact-head CI pending.
+
+
+**Section 15 court-definition consumers:** exercised discretionary costs under s 15(1) and mandatory respondent costs under s 15(2) are now linked to the defined DVA court. The mandatory route binds the final-order and costs-order court identities; existing party-target and cost-head rules remain. Source: [section 15 costs court-definition link](source/section-1-court-definition-section-15-costs-link-2026-12-25.md). Code head `4f6b1c5c31a83abd60cb1d693bfda8caed1c2391`; exact-head CI pending.
