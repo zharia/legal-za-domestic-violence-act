@@ -1886,9 +1886,6 @@ theorem regulation13_to_regulation32_preserves_complainant_identity
   rcases h with ⟨_, _, _, _, _, _, _, _, hIdentity⟩
   exact hIdentity.2.2.2.2.1
 
-/-- Regulation 12's show-cause notice, application and supporting affidavits
-must be served on the respondent under Regulation 32. The clerk's three
-complainant notifications arise only when no interim order was issued. -/
 /-- Regulation 14's subpoena is served by the clerk under the general
 Regulation 32(2)(a) rule. Regulation 14(3)(a) specifically requires the
 original subpoena to be served and, for hand service, a copy to be given;
