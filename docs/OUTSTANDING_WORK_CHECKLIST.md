@@ -1930,3 +1930,10 @@ Source note: `source/b1-primary-source-reconciliation-sections-4-and-4a-2026-12-
 63 labelled units in s 5B and 9 in s 5C now have primary-Gazette version and parent-child hierarchy dispositions, reusing the existing Act 14/2021 s 10 page-image collation. The source note distinguishes all provider-information, response, order, notification, tariff/cost and offence stages, and preserves the three independent s 5C coordination mechanisms. The temporal application of s 5C to proceedings already pending on 14 April 2023 remains unresolved. See `source/b1-primary-source-reconciliation-sections-5b-and-5c-2026-12-24.md`.
 
 **Acceptance boundary:** B1 source hierarchy only; AR-031–AR-041 still require B2 semantic assessment and Lean coverage review. A1 remains globally open. Next source tranche: s 6.
+
+
+## Latest B1 source-unit increment — section 6 (24 December 2026)
+
+42 labelled source units in s 6 now have primary-Gazette version and parent-child hierarchy dispositions. The audit distinguishes s 6(1)'s prima facie route from the balance-of-probabilities routes, preserves the s 5(3)/s 5(4) return-date tracks and non-appearance branches, and records the enacted duplicate lettering in s 6(3)(b). Service recipients, repository capture objects and the s 6(7) qualifications are separately identified. See `source/b1-primary-source-reconciliation-section-6-2026-12-24.md`.
+
+**Acceptance boundary:** B1 source hierarchy only; B2 semantic acceptance remains open. No repository operational status is inferred from s 6(6) capture wording. Next source tranche: s 7.
