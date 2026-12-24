@@ -17,7 +17,7 @@ Positive and negative regressions cover a continuous provider chain and a challe
 
 The former Section17ECSPActorIdentityLink checked that an employee's employer matched the relevant service provider, but did not require actorIdentity to identify the employee. Consequently, an arbitrary actor token could satisfy the employee branch while the employer-provider relation was correct.
 
-The link now has a separate relevantEmployeeIdentity. Its employee branch requires both (1) the offence actor identity to equal the employee identity, and (2) the employing service provider identity to equal the relevant service provider identity. The service-provider branch continues to identify the provider as the actor. Added Section17ECSPOffenceActorRouteLink to bind the actor class in the s 17(3) offence facts to the actor class in the identity link, so the offence route and the identity/penalty actor cannot diverge. The regression rejects an employee offence route paired with a service-provider identity record.
+The link now has a separate relevantEmployeeIdentity. Its employee branch requires both (1) the offence actor identity to equal the employee identity, and (2) the employing service provider identity to equal the relevant service provider identity. The service-provider branch continues to identify the provider as the actor. Added Section17ECSPOffenceActorRouteLink to bind the actor class in the s 17(3) offence facts to the actor class in the identity link, so the offence route and the identity/penalty actor cannot diverge. Regressions reject both (a) an employee offence route paired with a service-provider identity record and (b) a correct employer-provider link paired with the wrong employee identity.
 
 This does not establish real-world identity, employment status, culpability or proof of an offence. Those remain facts/evidence for the appropriate process.
 
@@ -26,6 +26,8 @@ This does not establish real-world identity, employment status, culpability or p
 - DomesticViolence/ElectronicCommunications.lean — composed s 5B(6) provider chain and projection theorem.
 - DomesticViolence/Offences.lean — employee-specific identity and offence/actor-class composition.
 - DomesticViolence/Verification.lean — positive and negative regression fixtures.
+
+The employee-specific negative fixture is in DomesticViolence/Offences.lean alongside the identity predicate.
 
 ## Verification
 
