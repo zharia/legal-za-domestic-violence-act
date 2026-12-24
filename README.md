@@ -1080,3 +1080,6 @@ The s 1 “court” definition is now linked to the three mandatory final-order 
 
 
 **Section 17(1)(b)–(c) offence links:** identity-revealing publication is now bound to the same section 11 publication and affected party; failure to comply with a publication direction is bound to the same issued direction and qualified court, with the pre/post-14 April 2023 scope preserved. Source: [section 17(1)(b)–(c) links](source/section-17-1-b-c-section-11-publication-direction-links-2026-12-25.md). Code head `dae4359c62dbbdf4de920ed420eaade3045c6ebb`; exact-head full CI [51687464001](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51687464001) passed, including executable model inventory.
+
+
+**Section 17(1)(d) affidavit link:** the false-statement offence's s 8(4)(a) affidavit route is now bound to the same affidavit presented with the warrant and to the complainant who made it. Material falsity and wilfulness remain cumulative; the declaration alternative is separate. Source: [section 17(1)(d) affidavit link](source/section-17-1-d-section-8-affidavit-identity-link-2026-12-25.md). Code head `314e56d903f939761ea23a91aead63d1b1746935`; exact-head CI queued.
