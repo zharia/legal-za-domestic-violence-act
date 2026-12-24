@@ -9997,6 +9997,75 @@ example : ¬ Section6OpposedHearingCompliant
   simp [Section6OpposedHearingCompliant]
 
 
+
+/-- The s 6(1A) hearing facts are joined to the actual further-evidence
+item and its proceedings-record entry, including the direction trigger. -/
+example : Section6NoAppearanceEvidenceLifecycleLinkedCompliant
+    { respondentDidNotAppearOnSection5_4ReturnDate := True
+      properServiceEffected := True
+      hearingHeld := True
+      priorSection5_1EvidenceConsidered := True
+      courtDirectsFurtherEvidence := True
+      furtherAffidavitOrOralEvidenceConsidered := True
+      balanceOfProbabilitiesDomesticViolenceFinding := True }
+    { courtDirectsFurtherEvidence := True
+      furtherEvidenceAdduced := True
+      evidenceForm := some .affidavit
+      evidenceIdentity := 620
+      proceedingsRecordEvidenceIdentity := 620
+      evidenceAtStage := .section6Hearing
+      recordedAtStage := .section6Hearing
+      evidenceFormsPartOfProceedingsRecord := True } := by
+  simp [Section6NoAppearanceEvidenceLifecycleLinkedCompliant,
+    Section6FinalOrderMustIssueWithoutInterimNonAppearance,
+    Section6FurtherEvidenceLifecycleCompliant]
+
+/-- A lifecycle record cannot be substituted for the court's distinct
+hearing-direction fact. -/
+example : ¬ Section6NoAppearanceEvidenceLifecycleLinkedCompliant
+    { respondentDidNotAppearOnSection5_4ReturnDate := True
+      properServiceEffected := True
+      hearingHeld := True
+      priorSection5_1EvidenceConsidered := True
+      courtDirectsFurtherEvidence := False
+      furtherAffidavitOrOralEvidenceConsidered := False
+      balanceOfProbabilitiesDomesticViolenceFinding := True }
+    { courtDirectsFurtherEvidence := True
+      furtherEvidenceAdduced := True
+      evidenceForm := some .oral
+      evidenceIdentity := 621
+      proceedingsRecordEvidenceIdentity := 621
+      evidenceAtStage := .section6Hearing
+      recordedAtStage := .section6Hearing
+      evidenceFormsPartOfProceedingsRecord := True } := by
+  simp [Section6NoAppearanceEvidenceLifecycleLinkedCompliant,
+    Section6FinalOrderMustIssueWithoutInterimNonAppearance,
+    Section6FurtherEvidenceLifecycleCompliant]
+
+/-- The opposed s 6(2) hearing has the same explicit join, without making
+further evidence compulsory when no direction is made. -/
+example : Section6OpposedHearingEvidenceLifecycleLinkedCompliant
+    { respondentAppearsToOppose := True
+      priorSection5_1EvidenceConsidered := True
+      courtDirectsFurtherEvidence := False
+      furtherAffidavitOrOralEvidenceConsidered := False
+      disputeOfFactExists := False
+      partyAppliesForAdjournment := False
+      proceedingsAdjourned := False
+      interimOrderExtended := False }
+    { courtDirectsFurtherEvidence := False
+      furtherEvidenceAdduced := False
+      evidenceForm := none
+      evidenceIdentity := 622
+      proceedingsRecordEvidenceIdentity := 623
+      evidenceAtStage := .applicationAccompaniment
+      recordedAtStage := .section5InitialConsideration
+      evidenceFormsPartOfProceedingsRecord := False } := by
+  simp [Section6OpposedHearingEvidenceLifecycleLinkedCompliant,
+    Section6OpposedHearingCompliant,
+    Section6FurtherEvidenceLifecycleCompliant]
+
+
 end DomesticViolenceAct
 
 
