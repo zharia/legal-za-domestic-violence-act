@@ -480,6 +480,21 @@ example (f : Section3AssistanceFacts) (h : Section3AssistanceCompliant f)
     f.medicalArrangementsMade :=
   section3_non_saps_medical_duty_is_conditional f h necessary
 
+/-- Section 3(3) assistance must be performed by the same peace officer
+whose section 3(1) or (2) arrest-route event grounds the statutory duty. -/
+example (link : Section3AssistanceArrestLink)
+    (h : Section3AssistanceArrestLinkedCompliant link) :
+    Section3MayArrest link.arrestFacts ∨ Section3MustArrest link.arrestFacts :=
+  section3_assistance_actor_is_contemplated_in_subsection_one_or_two link h
+
+/-- The section 3(3) assistance record cannot be attributed to a different
+officer from the section 3(1)/(2) arrest event. -/
+example (link : Section3AssistanceArrestLink)
+    (h : Section3AssistanceArrestLinkedCompliant link)
+    (mismatch : link.assistance.facts.peaceOfficerIdentity ≠
+      link.arrestFacts.peaceOfficerIdentity) : False :=
+  section3_assistance_rejects_different_arresting_officer link h mismatch
+
 /-- Section 3A is limited to the physical-violence offence report and the
 reasonable suspicion of an information-holder in a private residence. -/
 example (f : Section3AEntryFacts) (h : Section3AMayEnter f) :
