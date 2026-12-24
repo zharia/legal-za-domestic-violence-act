@@ -5316,3 +5316,14 @@ Regulation 11 is now joined to the shared Regulation 32 service framework. The m
 Positive in-person and electronic service joins and negative respondent-identity, mode-mismatch and actual-recipient regressions pass exact-head full CI [51565390070](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51565390070) against `742dd553ff488190c1295684b52b372bf7dbff90`, including executable model inventory.
 
 This is one provision-level integration only. Regulations 12–31 still need their service, actor, recipient, deadline and return semantics joined to Regulation 32; the full Regulations 1–37 source-to-predicate audit remains open.
+
+
+## Regulation 12–13 / Regulation 32 integration — 24 December 2026
+
+Regulation 12 now models the Form 13 show-cause notice, specified return date, certified application/supporting-affidavit copies and respondent service under Regulation 32. Its three complainant notifications are conditional on no interim protection order being issued. The joined model binds case reference, respondent identity, complainant identity, hearing/return date and service-event identity. Regulation 13 is separately modelled as service on the complainant of the certified interim-order copy and original warrant, bound to one case, order, recipient, return and service event.
+
+Both joins consume Regulation 32 service authority, return, electronic-proof, non-service/alternative-service and amended-document predicates. Positive in-person and electronic service cases and negative identity/date/mode cases are covered. The Reg 13 hand-service actor interpretation and original-warrant/electronic-original interaction are expressly left for independent legal review.
+
+Source note: `source/regulation-12-13-regulation-32-service-join-2026-12-24.md`; source-unit ledger: `source/r3289-subregulation-unit-ledger-2026-12-24.md`. Exact-head full CI [51574376115](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51574376115) passed against `75de44263ed939f1d359ef82ca79a7a6a8a0530b`, including executable model inventory.
+
+The Act remains incomplete. Regulations 14–31, full Regulations 1–37 source reconciliation, Act-level B1/B2/A1/A3/A5 closure and independent legal review remain outstanding.

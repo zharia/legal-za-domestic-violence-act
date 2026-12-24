@@ -6,8 +6,8 @@
 **Verified SCA semantic code head:** `0c23db3777bcb43a0ddbd16c33298b08109b7959` — exact-head full CI [51553349213](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51553349213) passed.  
 **Verified SCA source-anchor code head:** `c6e2179598811850f430d41b3c89aa9e0f048c7b` — exact-head full CI [51553602565](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51553602565) passed.  
 **Verified PHA s 10(5)(a) semantic code head:** `4edf9bb1b87485235fa51356fdac7fa6b21e97c8` — exact-head full CI [51554013413](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51554013413) passed.  
-**Latest verified code head:** `742dd553ff488190c1295684b52b372bf7dbff90` — Regulation 11 interim-order service integrated with Regulation 32 authority, return, electronic proof and recipient/event identity continuity; exact-head full CI [51565390070](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51565390070) passed, including executable model inventory.  
-**Main branch continuity:** verified code head `742dd553ff488190c1295684b52b372bf7dbff90` is the current code head at this reconciliation. Fetch current `main` before the next write.  
+**Latest verified code head:** `75de44263ed939f1d359ef82ca79a7a6a8a0530b` — Regulations 12 and 13 joined to Regulation 32 service authority, return, electronic proof and recipient/event identity continuity; exact-head full CI [51574376115](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51574376115) passed, including executable model inventory.  
+**Main branch continuity:** verified code head `75de44263ed939f1d359ef82ca79a7a6a8a0530b` is the current code head at this reconciliation. Fetch current `main` before the next write.  
 **Mission status:** INCOMPLETE. The required outcome is a complete, source-traceable Lean formalisation of the whole Domestic Violence Act 116 of 1998, including amendments, inserted provisions, Schedule, exceptions, discretion, actors, duties, remedies, offences, penalties and commencement/version effects. Do not stop after a progress report or a passing build.
 
 ## 1. Exact task
@@ -355,3 +355,16 @@ This is a typed model of the required record linkage, not proof that the deploye
 Regulation 11's Form 12 interim-order service is now joined to Regulation 32's service authority, return, electronic proof, non-service/alternative-service and amended-document predicates. The intended respondent is linked across the order, application, supporting affidavit and return; the actual person served may differ only where the return records the non-intended recipient and relationship. Service mode and service-event identity are joined. Positive in-person and electronic cases and negative identity/mode/recipient cases are covered.
 
 Source note: `source/regulation-11-regulation-32-interim-order-service-join-2026-12-24.md`. Exact-head full CI [51565390070](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51565390070) passed against `742dd553ff488190c1295684b52b372bf7dbff90`.
+
+
+## Regulation 12–13 service integration — 24 December 2026
+
+Regulation 12 now joins the Form 13 notice, certified application/supporting-affidavit bundle and Regulation 32 service workflow. It binds case reference, respondent, complainant, return/hearing date and service-event identity. The three clerk notifications to the complainant are conditional on the court not issuing an interim protection order. The completed-service join requires service under Regulation 32 and binds electronic proof where applicable.
+
+Regulation 13 is modelled as a distinct service event to the complainant. It preserves the certified interim-order copy/original warrant distinction and binds the underlying order, warrant, complainant recipient, case reference, return and event identity. Both Regulations 12 and 13 use the common Regulation 32 authority, return, electronic-proof, non-service/alternative-service and amended-document predicates.
+
+Positive hand and electronic service tests, conditional-notification boundary, respondent/complainant identity substitutions, hearing-date mismatch and service-mode mismatch regressions pass exact-head full CI [51574376115](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51574376115) against code head `75de44263ed939f1d359ef82ca79a7a6a8a0530b`, including Lean build, proof-hole checks and executable model inventory.
+
+Source note: `source/regulation-12-13-regulation-32-service-join-2026-12-24.md`. Delegated source-unit locators: `source/r3289-subregulation-unit-ledger-2026-12-24.md`.
+
+**Next executable task:** audit and join Regulation 14 subpoena service to Regulation 32, preserving the subpoena's original/copy requirements, affected-person identity, ten-day hearing interval, return/duplicate capture and objection/production branches. Then continue Regulations 15–31 in source order. The complete Regulations 1–37 source-to-model reconciliation remains open.

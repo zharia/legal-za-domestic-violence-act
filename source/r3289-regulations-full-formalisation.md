@@ -184,3 +184,14 @@ This is a typed model of the required record linkage, not proof that the deploye
 ## Regulation 11–32 integration — 24 December 2026
 
 Regulation 11 interim-order service is now joined to Regulation 32 authority, return and electronic-proof predicates, with intended-respondent and service-event identity continuity. Exact-head full CI [51565390070](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51565390070) passed against `742dd553ff488190c1295684b52b372bf7dbff90`. Regulations 12–31 remain to be integrated in source order.
+
+
+## Regulation 12–13 joined service formalisation — 24 December 2026
+
+The Regulation 12 model now requires a Form 13 notice with its specified return date, certified copies of the application and supporting affidavits, and service of that bundle on the respondent under Regulation 32. If no interim protection order is issued, the clerk must notify the complainant of the non-issue, show-cause notice and hearing date; the three notices are not imposed where an interim order was issued. The Reg 12–32 join binds case reference, intended respondent across the notice/application/affidavit/return, complainant identity, return/hearing date and service-event identity.
+
+Regulation 13 now has a separate Reg 13–32 join for service on the complainant of the certified interim-order copy and original warrant. The model binds the case, underlying order, complainant recipient, service return and event identity. Both joins consume the common Reg 32 authority, return, electronic proof, non-service/alternative-service and amended-document predicates.
+
+Positive in-person and electronic branches and negative identity/date/mode regressions passed exact-head full CI [51574376115](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51574376115) against `75de44263ed939f1d359ef82ca79a7a6a8a0530b`, including executable model inventory. See `source/regulation-12-13-regulation-32-service-join-2026-12-24.md` and `source/r3289-subregulation-unit-ledger-2026-12-24.md`.
+
+The full Regulations 1–37 source-to-model reconciliation remains open; Regulations 14–31 are the next delegated-instrument work sequence.

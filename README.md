@@ -659,3 +659,15 @@ The Reg 9–10 repository join now covers the safety-monitoring application, iss
 ## Active execution handoff
 
 The authoritative continuation instructions, exact current commit/CI state, completed increments, unresolved source issues, operating constraints and immediate next tasks are maintained in [`docs/ACTIVE_EXECUTION_HANDOFF.md`](docs/ACTIVE_EXECUTION_HANDOFF.md). **Read that file first before continuing work.** The Act is not complete.
+
+
+## Latest verified execution — Regulations 12 and 13 (24 December 2026)
+
+Regulation 12's Form 13 notice, certified application/supporting-affidavit copies, respondent service, conditional complainant notifications and identity/date continuity are joined to Regulation 32. Regulation 13's certified interim-order copy and original warrant are separately joined to Regulation 32 service on the complainant. Both joins bind case, intended recipient, service event, return and electronic proof where applicable.
+
+- [Regulation 12–13 source-to-model and service-join note](`source/regulation-12-13-regulation-32-service-join-2026-12-24.md`)
+- [R.3289 subregulation source-unit ledger](`source/r3289-subregulation-unit-ledger-2026-12-24.md`)
+
+Exact-head full CI [51574376115](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51574376115) passed against `75de44263ed939f1d359ef82ca79a7a6a8a0530b`, including Lean build, proof-hole checks and executable model inventory. The Act remains incomplete; Regulations 14–31 and whole-Act source/semantic reconciliation remain outstanding.
+
+**Next:** join Regulation 14 subpoena service to Regulation 32, then continue Regulations 15–31 in source order.

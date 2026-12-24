@@ -103,3 +103,10 @@ Regulation 11 is now joined to the shared Regulation 32 service framework. The m
 Positive in-person and electronic service joins and negative respondent-identity, mode-mismatch and actual-recipient regressions pass exact-head full CI [51565390070](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51565390070) against `742dd553ff488190c1295684b52b372bf7dbff90`, including executable model inventory.
 
 This is one provision-level integration only. Regulations 12–31 still need their service, actor, recipient, deadline and return semantics joined to Regulation 32; the full Regulations 1–37 source-to-predicate audit remains open.
+
+
+## Regulation 12–13 semantic disposition — 24 December 2026
+
+The heading inventory is now supplemented by a subregulation-level source-unit ledger for Reg 12(1), 12(2), 12(3)(a)–(c), Reg 13 and the Regulation 32 clauses consumed by these service joins. The corresponding Lean models bind the prescribed forms, recipient identities, case references, service event, returns and electronic proof. This is a bounded semantic increment, not closure of the full Regulations 1–37 audit.
+
+See `source/regulation-12-13-regulation-32-service-join-2026-12-24.md` and `source/r3289-subregulation-unit-ledger-2026-12-24.md`. Exact-head CI [51574376115](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51574376115) passed against `75de44263ed939f1d359ef82ca79a7a6a8a0530b`.

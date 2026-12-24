@@ -1758,3 +1758,14 @@ This is one provision-level integration only. Regulations 12–31 still need the
 
 
 **Next executable task:** add the Regulation 12 show-cause notice and Regulation 13 complainant-service joins to Regulation 32, then continue Regulations 14–31 in source order. Keep each provision's distinct service recipient, actor, timing and return obligations explicit.
+
+
+## Regulation 12–13 service integration — 24 December 2026
+
+**Completed bounded increment:** Regulations 12 and 13 now have provision-specific joins to Regulation 32. Regulation 12's Form 13, certified application/affidavit copies, respondent service, conditional three-part complainant notification, case/respondent/complainant/date continuity and service-event identity are represented. Regulation 13's certified interim-order copy and original warrant are served on the complainant in a distinct event with case/order/recipient/return continuity. Both use Regulation 32 authority, return, electronic proof, non-service/alternative-service and amended-document predicates.
+
+Regression coverage includes positive hand/electronic service, the Reg 12 no-interim-order notification boundary, substituted respondent/complainant identities, mismatched hearing date and service-mode mismatch. Exact-head full CI [51574376115](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51574376115) passed against `75de44263ed939f1d359ef82ca79a7a6a8a0530b`.
+
+Source note: `source/regulation-12-13-regulation-32-service-join-2026-12-24.md`; source-unit ledger: `source/r3289-subregulation-unit-ledger-2026-12-24.md`.
+
+**Next executable task:** Regulation 14 subpoena-to-Regulation-32 service join, then Regulations 15–31 in source order. Preserve distinct recipients, service modes, original/copy rules, deadlines, returns, filing and capture duties. Whole-Act completion remains open.
