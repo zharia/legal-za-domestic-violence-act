@@ -23151,3 +23151,119 @@ example : ¬ ControllingBehaviourQualifies
   simp [ControllingBehaviourQualifies]
 
 end DomesticViolenceAct
+
+
+/-! ## Section 1(1): third-party actor outsider evidence regressions -/
+
+def thirdPartyOutsiderEvidenceValid : DomesticRelationshipOutsiderEvidence :=
+  { actorIdentity := 3
+    complainantIdentity := 1
+    noMarriageOrCivilUnionRelationship := True
+    noMaritalNatureCohabitation := True
+    noParenthoodOrParentalResponsibilityRelationship := True
+    noFamilyConsanguinityAffinityOrAdoptionRelationship := True
+    noEngagementDatingCustomaryOrIntimateRelationship := True
+    noCourtAssessedCloseRelationshipWithSharedResidence := True }
+
+example :
+    DomesticRelationshipOutsiderEstablished thirdPartyOutsiderEvidenceValid := by
+  simp [DomesticRelationshipOutsiderEstablished, thirdPartyOutsiderEvidenceValid]
+
+example :
+    ThirdPartyActorOutsiderDefinitionLinked
+      { actorAssessment :=
+          { actor := 3
+            isOrWasInDomesticRelationshipWithComplainant := True
+            conspiredOrProcuredOrUsedByRespondent := True
+            committedOrAllegedlyCommittedOrAidedAct := True }
+        complainantIdentity := 1
+        outsiderEvidence := thirdPartyOutsiderEvidenceValid } := by
+  simp [ThirdPartyActorOutsiderDefinitionLinked,
+    ThirdPartyActorDefinitionAssessment.Qualifies,
+    DomesticRelationshipOutsiderEstablished, thirdPartyOutsiderEvidenceValid]
+
+example :
+    ThirdPartyAttributionOutsiderLinked
+      { attribution :=
+          { respondent := 2
+            actor := 3
+            actorIsOrWasInDomesticRelationshipWithComplainant := False
+            conspiredWithRespondent := True
+            procuredByRespondent := False
+            usedByRespondent := False
+            committedOrAllegedlyCommitted := False
+            aidedOrAllegedlyAided := True }
+        complainantIdentity := 1
+        outsiderEvidence := thirdPartyOutsiderEvidenceValid } := by
+  simp [ThirdPartyAttributionOutsiderLinked, RespondentAttributed,
+    DomesticRelationshipOutsiderEstablished, thirdPartyOutsiderEvidenceValid]
+
+/-- Missing evidence for any one statutory route cannot establish outsider
+status, even when the other five exclusions are supplied. -/
+example :
+    ¬ DomesticRelationshipOutsiderEstablished
+      { thirdPartyOutsiderEvidenceValid with
+        noCourtAssessedCloseRelationshipWithSharedResidence := False } := by
+  simp [DomesticRelationshipOutsiderEstablished, thirdPartyOutsiderEvidenceValid]
+
+example :
+    ¬ ThirdPartyActorOutsiderDefinitionLinked
+      { actorAssessment :=
+          { actor := 3
+            isOrWasInDomesticRelationshipWithComplainant := True
+            conspiredOrProcuredOrUsedByRespondent := True
+            committedOrAllegedlyCommittedOrAidedAct := True }
+        complainantIdentity := 1
+        outsiderEvidence :=
+          { thirdPartyOutsiderEvidenceValid with actorIdentity := 99 } } := by
+  simp [ThirdPartyActorOutsiderDefinitionLinked,
+    ThirdPartyActorDefinitionAssessment.Qualifies,
+    DomesticRelationshipOutsiderEstablished, thirdPartyOutsiderEvidenceValid]
+
+example :
+    ¬ ThirdPartyActorOutsiderDefinitionLinked
+      { actorAssessment :=
+          { actor := 3
+            isOrWasInDomesticRelationshipWithComplainant := True
+            conspiredOrProcuredOrUsedByRespondent := True
+            committedOrAllegedlyCommittedOrAidedAct := True }
+        complainantIdentity := 1
+        outsiderEvidence :=
+          { thirdPartyOutsiderEvidenceValid with complainantIdentity := 99 } } := by
+  simp [ThirdPartyActorOutsiderDefinitionLinked,
+    ThirdPartyActorDefinitionAssessment.Qualifies,
+    DomesticRelationshipOutsiderEstablished, thirdPartyOutsiderEvidenceValid]
+
+example :
+    ¬ ThirdPartyAttributionOutsiderLinked
+      { attribution :=
+          { respondent := 2
+            actor := 3
+            actorIsOrWasInDomesticRelationshipWithComplainant := False
+            conspiredWithRespondent := True
+            procuredByRespondent := False
+            usedByRespondent := False
+            committedOrAllegedlyCommitted := False
+            aidedOrAllegedlyAided := True }
+        complainantIdentity := 1
+        outsiderEvidence :=
+          { thirdPartyOutsiderEvidenceValid with actorIdentity := 99 } } := by
+  simp [ThirdPartyAttributionOutsiderLinked, RespondentAttributed,
+    DomesticRelationshipOutsiderEstablished, thirdPartyOutsiderEvidenceValid]
+
+example :
+    ¬ ThirdPartyAttributionOutsiderLinked
+      { attribution :=
+          { respondent := 2
+            actor := 3
+            actorIsOrWasInDomesticRelationshipWithComplainant := False
+            conspiredWithRespondent := True
+            procuredByRespondent := False
+            usedByRespondent := False
+            committedOrAllegedlyCommitted := False
+            aidedOrAllegedlyAided := True }
+        complainantIdentity := 1
+        outsiderEvidence :=
+          { thirdPartyOutsiderEvidenceValid with complainantIdentity := 99 } } := by
+  simp [ThirdPartyAttributionOutsiderLinked, RespondentAttributed,
+    DomesticRelationshipOutsiderEstablished, thirdPartyOutsiderEvidenceValid]
