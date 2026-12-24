@@ -9281,6 +9281,87 @@ example : ¬ Section5BDirectionCourtLinkedPermitted
     section5bValidProviderLink, section5bValidDirectionGateway]
 
 
+
+/-! ## Section 4(7)(a) document-specific capture qualification -/
+
+private def section4CaptureFixture : Section4ClerkCaptureDefinitionLink :=
+  { qualification := {
+      appointedUnderMagistratesCourtsActSection13 := True
+      isAssistantClerkSoAppointed := False }
+    captureFacts := {
+      applicationCaptured := True
+      supportingAffidavitsCaptured := True
+      otherPrescribedInformationCaptured := True }
+    clerkIdentity := 41
+    captureEvidence := {
+      clerkIdentity := 41
+      application := {
+        statutorySection := sectionRef 4
+        responsibleActor := 41
+        documentIdentity := 4001
+        captureQualification := {
+          document := 4001
+          integratedRepositoryEstablishedUnder6A := True
+          prescribedMannerUnder6A3i := True
+          prescribedFormatUnder6A3i := True
+          documentStoredInRepository := True }
+        eventOccurred := True
+        captureDutySatisfied := True
+        actorIdentityEstablished := True }
+      supportingAffidavits := []
+      prescribedInformation := [] } }
+
+example : Section4ClerkCaptureDefinitionLinkedCompliant section4CaptureFixture := by
+  simp [Section4ClerkCaptureDefinitionLinkedCompliant,
+    Section4RepositoryCaptureEvidenceComplete,
+    Section4RepositoryCaptureComplete, IsDvaClerkOfCourt,
+    DvaCaptureEventEvidenceCompliant, section4CaptureFixture,
+    IsDvaCapture]
+
+example : ¬ Section4ClerkCaptureDefinitionLinkedCompliant
+    { section4CaptureFixture with
+      captureEvidence := {
+        section4CaptureFixture.captureEvidence with
+        application := {
+          section4CaptureFixture.captureEvidence.application with
+          documentIdentity := 4999 } } } := by
+  simp [Section4ClerkCaptureDefinitionLinkedCompliant,
+    Section4RepositoryCaptureEvidenceComplete,
+    Section4RepositoryCaptureComplete,
+    DvaCaptureEventEvidenceCompliant, section4CaptureFixture,
+    IsDvaClerkOfCourt, IsDvaCapture]
+
+example : ¬ Section4ClerkCaptureDefinitionLinkedCompliant
+    { section4CaptureFixture with
+      captureEvidence := {
+        section4CaptureFixture.captureEvidence with
+        application := {
+          section4CaptureFixture.captureEvidence.application with
+          captureQualification := {
+            section4CaptureFixture.captureEvidence.application.captureQualification with
+            prescribedMannerUnder6A3i := False } } } } := by
+  simp [Section4ClerkCaptureDefinitionLinkedCompliant,
+    Section4RepositoryCaptureEvidenceComplete,
+    Section4RepositoryCaptureComplete,
+    DvaCaptureEventEvidenceCompliant, section4CaptureFixture,
+    IsDvaClerkOfCourt, IsDvaCapture]
+
+example : ¬ Section4ClerkCaptureDefinitionLinkedCompliant
+    { section4CaptureFixture with
+      captureEvidence := {
+        section4CaptureFixture.captureEvidence with
+        application := {
+          section4CaptureFixture.captureEvidence.application with
+          captureQualification := {
+            section4CaptureFixture.captureEvidence.application.captureQualification with
+            prescribedFormatUnder6A3i := False } } } } := by
+  simp [Section4ClerkCaptureDefinitionLinkedCompliant,
+    Section4RepositoryCaptureEvidenceComplete,
+    Section4RepositoryCaptureComplete,
+    DvaCaptureEventEvidenceCompliant, section4CaptureFixture,
+    IsDvaClerkOfCourt, IsDvaCapture]
+
+
 end DomesticViolenceAct
 
 
