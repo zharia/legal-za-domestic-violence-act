@@ -848,3 +848,7 @@ This tightens the earlier aggregate capture/submission representation without as
 ## U-087 — s 6 direction/adduction trigger correction (24 December 2026)
 
 The s 6 further-evidence contract has been tightened after source-to-model review. A court direction alone no longer forces an evidence-form or record-item entry where no evidence is adduced; adduced evidence now requires the direction, an oral/affidavit form, same-item record identity and s 6 hearing-stage linkage. Added regressions for direction-without-adduction acceptance and adduction-without-direction rejection. The model is limited to the DVA s 6 further-evidence route and does not exclude evidence received under a separate procedural power. Exact-head CI must be obtained before acceptance.
+
+## U-082 — section 4(7)(a) duplicate-identity resistance (24 December 2026)
+
+The section 4(7)(a) inventory now requires unique document identities across the application, all supporting affidavits and all prescribed-information records, in addition to list/count agreement and per-item capture qualification. A regression rejects reuse of the application identity as a separately enumerated affidavit. U-082 remains OPEN: this does not establish real-world inventory completeness, prevent upstream omission before model entry, verify repository operation, or resolve s 6A commencement/directive availability. Exact-head CI is pending.
