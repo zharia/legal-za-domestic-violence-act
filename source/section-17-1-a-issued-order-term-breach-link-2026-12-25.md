@@ -30,4 +30,4 @@ Positive issued-order/same-term/same-respondent case. Negative cases reject an u
 
 ## Verification
 
-Code head: `77abb81964436e7a4cd8b853d6a579894b7049c5`. Exact-head CI pending. The initial theorem-projection correction and subsequent s 7 term-validity refinement are both included in this head. This closes only the identified s 17(1)(a) linkage gap; full order-term semantics, criminal proof and independent legal review remain open.
+Code head: `046e69a6b1ffe06f2b80e4a6b2f92bbb541e97ac`. Exact-head CI pending. The initial theorem-projection correction and subsequent s 7 term-validity refinement are both included in this head. This closes only the identified s 17(1)(a) linkage gap; full order-term semantics, criminal proof and independent legal review remain open.
