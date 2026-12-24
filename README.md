@@ -739,3 +739,8 @@ The B1 register now has primary-Gazette and parent-child reconciliation for 49 l
 ## Latest source formalisation tranche — sections 5 and 5A
 
 The B1 register now records primary-source version and hierarchy reconciliation for 36 labelled units in s 5 and 11 labelled units in s 5A. The note preserves the historical 2003 s 5(1A) versus the current 2021 whole-section replacement, the cumulative interim-order threshold, the issued-order/no-order branches, separate service-return stages, and s 5A's subpoena, attendance and offence conditions. See [the reconciliation note](source/b1-primary-source-reconciliation-sections-5-and-5a-2026-12-24.md). B2 semantic acceptance remains outstanding. Next: ss 5B and 5C.
+
+
+## Latest source formalisation tranche — sections 5B and 5C
+
+The B1 register now records primary-source version and hierarchy reconciliation for 63 labelled units in s 5B and 9 labelled units in s 5C. The audit preserves the nested provider-information categories and removal/disablement routes, provider response and court decision stages, notification/list/tariff/cost provisions, distinct offence branches, and s 5C's three separate existing-order and pending-application mechanisms. The s 5C pending-proceedings temporal question remains open. See [the reconciliation note](source/b1-primary-source-reconciliation-sections-5b-and-5c-2026-12-24.md). B2 semantic acceptance remains outstanding. Next: s 6.
