@@ -873,3 +873,5 @@ Two bounded model gaps have been addressed:
 - The ordinary s 4(1)(b)(i) submission route now correlates every captured supporting affidavit with the complete set submitted to court. The urgent direct route remains outside s 4(7)(b)'s immediate-submission duty.
 
 Implementation and regression record: `source/section-4-to-6-evidence-continuity-2026-12-25.md`. Exact-head full CI is pending for code head `24900931046ddc8f01f6598b1bcc483faad31411`, workflow [51675242674](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51675242674). Neither issue is closed: upstream inventory completeness, source reconciliation and operational evidence remain outstanding.
+
+**Verification correction — 25 December 2026:** workflow 51675242674 failed only in executable inventory after the Lean build; two malformed section 6 projection proof blocks were corrected in `c1b62083e1c1bb651caaece514ba234387de0f83`. Exact-head CI for the corrected head is pending in [run 51675417813](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51675417813). U-082 and U-087 remain open.
