@@ -59,7 +59,8 @@ The missing definition-parent unit is added as `DVA:s1-def:L103:capture`. The B1
 - [x] Preserve the cumulative “manner; and format” relationship and the shared s 6A(3)(i) qualifier.
 - [x] Distinguish the definition from operative duties in ss 4, 4A, 5 and 6.
 - [x] Record the s 6A commencement/operability boundary and the missing A5 consumer/identity links.
-- [ ] Complete exact-head CI and review the document-specific links added for each operative capture duty (A5/B2); implementation exists but acceptance remains pending.
+- [x] Implement and exact-head CI-verify document-specific links for ss 4, 4A, 5 and 6; full CI passed in run 51655691226 for code head `20c983461e9a83604d9fe38384dc367f8bdc2268`.
+- [ ] Complete document-universe assurance, omission/duplication resistance, source provenance and the s 6A repository/directive availability evidence.
 - [ ] Complete the remaining 51 current s 1 definition parent/child dispositions and their version/use boundaries.
 - [ ] Resolve s 6A commencement evidence and independent legal review.
 
