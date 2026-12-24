@@ -371,17 +371,19 @@ structure Section5BRemovalChallengeEvidenceLink where
 def Section5BRemovalChallengeEvidenceLinkedCompliant
     (link : Section5BRemovalChallengeEvidenceLink) : Prop :=
   Section5BRemovalChallengeCompliant link.facts ∧
-    (link.facts.additionalAffidavitReceived →
+    (link.facts.providerAppliesToVaryOrSetAside ∧
+      link.facts.additionalAffidavitReceived →
       (link.facts.additionalAffidavitFormsPartOfRecord ∧
         link.additionalAffidavitIdentity = link.recordEvidenceIdentity))
 
 theorem section5b_removal_challenge_evidence_requires_same_record_item
     (link : Section5BRemovalChallengeEvidenceLink)
     (h : Section5BRemovalChallengeEvidenceLinkedCompliant link)
+    (hApplies : link.facts.providerAppliesToVaryOrSetAside)
     (hReceived : link.facts.additionalAffidavitReceived) :
     link.facts.additionalAffidavitFormsPartOfRecord ∧
       link.additionalAffidavitIdentity = link.recordEvidenceIdentity :=
-  h.2 hReceived
+  h.2 ⟨hApplies, hReceived⟩
 
 /-- The s 5B(6) challenge is the continuation of the same provider-specific
 removal process: the service hosting/disclosing the communication, removal
