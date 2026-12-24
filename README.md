@@ -953,3 +953,7 @@ The section 4(1) complainant link now requires route-specific DomesticRelationsh
 
 
 **Verification correction (25 December 2026):** workflow 51675242674 failed in executable inventory after the Lean build succeeded; its log identified two malformed tactic-proof blocks in the new section 6 projection theorems. Corrected in code commit `c1b62083e1c1bb651caaece514ba234387de0f83`. Exact-head workflow [51675417813](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51675417813) is pending. The earlier run is not acceptance evidence.
+
+## Latest reporting formalisation increment — sections 2A–2B (25 December 2026)
+
+Two further links are implemented on `main`: section 2A's functionary reporter identity is bound to a qualification satisfying the section 1 functionary definition; section 2B's residual adult reporter is bound to the same reporter identity and an age of at least 18. Regressions cover wrong identities and an under-age reporter. Implementation record: [section 2A–2B reporter qualification](source/section-2a-2b-reporter-qualification-2026-12-25.md). Exact-head CI for code head `30fded1e769aeda2891b754697da4a678d790a5c` is [run 51675816001](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51675816001), currently queued; acceptance is withheld pending every stage.
