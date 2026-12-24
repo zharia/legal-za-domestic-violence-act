@@ -1982,3 +1982,6 @@ Outstanding: exact-head CI acceptance; full identity/event continuity from s 9(1
 ### Section 9 — cross-stage weapon identity chain
 
 **Status: IMPLEMENTED; exact-head CI pending.** Section9WeaponIdentityChain links the weapon specified in the s 9(1) order through seizure, marking, custody and disposition, requiring identity continuity at each transition. Regression coverage includes a valid chain and mismatches at marking and disposition. This does not yet formalise actor/event/timestamp continuity or the separate s 9(2) paragraph (a) record-referral route. See the section 9 semantic note.
+
+
+**CI proof correction:** the initial classical decide tactic failed to reduce proposition-valued fields; a broad simp list then referenced later declarations. The latest verification proofs use local simp sets and declaration-order-safe references. Latest code head: 76965bcb3271251de4c16f8cc2152ef1470c10f6. Exact-head run 51622538370: formalisation build passed; model inventory still running. Full CI acceptance remains open.
