@@ -53,3 +53,8 @@ Regressions accept an eligible principal complainant and a 17-year-old child in 
 The s 4(4) phrase “any child” is now consumed by Section4ChildApplicationCapacityAvailable. The child must satisfy the s 1 under-eighteen definition; the applicant may be the child personally or another person acting on the child's behalf. The provision's express ability to proceed without the consent or assistance of a parent, guardian or any other person is preserved as the absence of such a prerequisite, not converted into a requirement that no assistance or consent be given.
 
 This capacity route is distinct from s 4(1)(a)'s complainant-applicant link and from s 4(3)'s functionary/material-interest representative route. The model does not determine the remainder of the application process or substantive entitlement to an order.
+
+
+## Complainant relationship-input boundary — U-085 (24 December 2026)
+
+The existing child-in-care model and s 4(1) applicant link remain as described above. A separate audit has identified that `ComplainantDefinitionAssessment` receives a route-labelled `DomesticRelationship` record but does not itself consume the route-specific `DomesticRelationshipEvidence` / `DomesticRelationshipEstablished` predicate. U-085 tracks whether that field is an already-qualified upstream fact or should be linked to same-party evidence, particularly for the court-assessed close-relationship/shared-residence route. This is not a change to the under-eighteen child-in-care rule or to the applicant-identity correlation.
