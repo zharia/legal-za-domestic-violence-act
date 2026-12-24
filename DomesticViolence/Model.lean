@@ -886,14 +886,22 @@ structure CloseRelationshipJudicialAssessment where
   intimacyCriterionConsidered : Prop
   courtDeterminesRelationshipClose : Prop
 
+/-- The five statutory criteria form an evaluative list. The model records
+which criteria the court considered, without turning every listed criterion
+into a mandatory cumulative gateway. At least one criterion must inform the
+recorded judicial evaluation; the exact interpretive reach of the list is
+reserved in U-083 for independent legal review. -/
+def CloseRelationshipJudicialAssessment.CriteriaConsidered
+    (a : CloseRelationshipJudicialAssessment) : Prop :=
+  a.trustCriterionConsidered ∨
+  a.dependenceAndCommitmentCriterionConsidered ∨
+  a.durationCriterionConsidered ∨
+  a.contactFrequencyCriterionConsidered ∨
+  a.intimacyCriterionConsidered
+
 def CloseRelationshipJudicialAssessment.Valid
     (a : CloseRelationshipJudicialAssessment) : Prop :=
-  a.trustCriterionConsidered ∧
-  a.dependenceAndCommitmentCriterionConsidered ∧
-  a.durationCriterionConsidered ∧
-  a.contactFrequencyCriterionConsidered ∧
-  a.intimacyCriterionConsidered ∧
-  a.courtDeterminesRelationshipClose
+  a.CriteriaConsidered ∧ a.courtDeterminesRelationshipClose
 
 /-- The close-relationship limb of domestic relationship also requires
 current or former shared residence. -/
@@ -910,7 +918,7 @@ def CloseRelationshipDomesticRoute.Qualifies
 theorem close_relationship_route_requires_judicial_evaluation
     (r : CloseRelationshipDomesticRoute)
     (h : r.Qualifies) :
-    r.assessment.courtDeterminesRelationshipClose := h.1.2.2.2.2.2
+    r.assessment.courtDeterminesRelationshipClose := h.1.2
 
 theorem close_relationship_route_requires_shared_residence
     (r : CloseRelationshipDomesticRoute)
@@ -926,8 +934,19 @@ theorem close_relationship_does_not_require_all_factors_proved
     (hIntimacyConsidered : a.intimacyCriterionConsidered)
     (hCourt : a.courtDeterminesRelationshipClose) :
     a.Valid := by
-  exact ⟨hTrustConsidered, hDependenceConsidered, hDurationConsidered,
-    hContactConsidered, hIntimacyConsidered, hCourt⟩
+  exact ⟨Or.inl hTrustConsidered, hCourt⟩
+
+theorem close_relationship_can_rely_on_one_considered_criterion
+    (a : CloseRelationshipJudicialAssessment)
+    (hCriterion : a.intimacyCriterionConsidered)
+    (hCourt : a.courtDeterminesRelationshipClose) :
+    a.Valid := by
+  exact ⟨Or.inr (Or.inr (Or.inr (Or.inr hCriterion))), hCourt⟩
+
+theorem close_relationship_requires_some_criterion_considered
+    (a : CloseRelationshipJudicialAssessment)
+    (h : a.Valid) :
+    a.CriteriaConsidered := h.1
 
 
 /-- The close-relationship assessment must concern the same parties and
