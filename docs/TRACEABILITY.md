@@ -1923,3 +1923,16 @@ Source record: `source/b1-primary-source-reconciliation-section-18b-2026-12-24.m
 | s 19A(2) | Same | Separate scope-conditioned implementation-regulation submission, failure/reasons reporting and late-validity saving track | `Section19ARegulationScopeFacts`, `Section19ARegulationDutySatisfied`, `Section19ARegulationReportingDefinitionLink` | Actual qualifying regulations, Ministerial reports and intervals remain unverified. |
 
 Source record: `source/b1-primary-source-reconciliation-sections-19-and-19a-2026-12-24.md`. The s 19A assent-based 12-month submission/reporting framework is not collapsed into s 19's 14 April 2023 commencement or its pre-Gazette submission rule. The s 19A late-validity savings are not treated as deleting s 19(2)(a) or the s 18A/s 18B prior-effect conditions. Existing Lean anchors are candidate correspondences, not B2 closure. No Lean code changed and no CI was run in this source-only increment.
+
+
+## Section 20 and Schedule — B1 source hierarchy and DVA interface anchors (24 December 2026)
+
+| Source unit | Primary source/version | B1 hierarchy/legal effect | Existing Lean correspondence | Acceptance boundary |
+|---|---|---|---|---|
+| Current s 20 operative sentence | Act 14/2021 s 27, GG 45824, printed folio 64; effective 14 Apr 2023 | Operative cross-reference incorporating the Schedule amendments; original s 20 CPA amendment is superseded historical text | Schedule DVA interface; no standalone new predicate claimed | Source hierarchy closed for the current sentence; historical original s 20 kept distinct. |
+| Schedule row 1 / CPA s 40(1)(q) | Act 14/2021 s 27 and Schedule, printed folio 66 | Parent enactment row plus paragraph substitution creating the DVA-related reasonable-suspicion arrest ground | `ScheduleCPASection40Facts`, `ScheduleCPASection40Ground` | DVA Schedule interface only; full CPA regime and current history remain outside scope. |
+| Schedule row 2 / FCA Schedule 2 Item 7(e) | Same | Parent enactment row plus offence-category cross-reference substitution | `ScheduleFirearmsOffenceBasis`, `ScheduleFirearmsUnfitnessEnquiryFacts`, `ScheduleFirearmsUnfitnessEnquiryGround` | DVA Schedule interface only; full FCA licensing/unfitness regime remains outside scope. |
+| Schedule row 3 / PHA ss 1(2), 10(5)(a) | Same | One parent row with two sibling amendment units; s 10(5)(a) has two nested protected outcomes | `ScheduleProtectionFromHarassmentSection1Facts`, `ScheduleProtectionFromHarassmentSection10Facts` | DVA Schedule interface only; full PHA procedure remains outside scope. |
+| Schedule row 4 / SCA s 47(1) | Same | Parent enactment row plus procedural exception/consent safeguard substitution | `ScheduleSuperiorCourtsActSection47Facts`, `ScheduleSuperiorCourtsActSection47Compliant` | DVA Schedule interface only; full SCA procedure remains outside scope. |
+
+Source record: `source/b1-primary-source-reconciliation-section-20-and-schedule-2026-12-24.md`. Four Schedule parent groups and five operative amendments are distinguished; the PHA (i)/(ii) outcomes are not miscounted as extra Schedule amendment operations. Existing printed p. 66 image evidence confirms CPA target (q), resolving OCR (g). No Lean code changed and no CI was run in this source-only increment.
