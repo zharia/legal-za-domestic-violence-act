@@ -1668,3 +1668,10 @@ The warrantless-arrest suspicion assessment is now tied to the same person and s
 Exact-head full CI [51480026364](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51480026364) passed, code head `f24dec479f1aeb55f15dcb156036f0a62090ea20`. Source unit `DVA:schedule:CPA:s40(1)(q):L2159`; source note `source/schedule-cpa-s40-person-act-identity-link-2026-12-24.md`.
 
 **Section 20/Schedule remains partial:** complete the corresponding semantic/source-version audits for FCA Schedule 2 item 7(e), PHA s 1(2), PHA s 10(5)(a) and Superior Courts Act s 47(1), then complete B1/B2 disposition and legal review.
+## Latest verified correction — FCA Schedule 2 item 7(e) offence class (24 December 2026)
+
+Corrected a material source-classification error: DVA Schedule 2 item 7(e) does not add a protection-order ground. It includes crimes/offences under the DVA or PHA in FCA Schedule 2's list for an unfitness enquiry under s 103(2). The separate final-protection-order ground is in FCA s 102(1)(a).
+
+The corrected Lean model requires a crime/offence in one of the two named statutory classes and binds the accused to the person subject to the enquiry. It does not impose a protection-order requirement or import item 7(a)–(d)'s express sentence qualifier. Negative tests reject no offence and substituted accused identity.
+
+Exact-head full CI [51480728687](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51480728687) passed, code head `8d4fdd5418868d7aec5fc2db9be571960d897dcc`. Source note: `source/schedule-fca-item-7e-offence-class-correction-2026-12-24.md`. The former order-based model is superseded. AR-091/Schedule remains partial pending PHA s 1(2), PHA s 10(5)(a), Superior Courts Act s 47(1), B1/B2 closure and legal review.
