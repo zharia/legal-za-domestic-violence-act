@@ -12,7 +12,11 @@ The next task must be selected from the [controlling checklist](docs/OUTSTANDING
 
 
 
-## Latest A1/B1 source increment — section 15 hierarchy (24 December 2026)
+## Latest A1/B1 source increment — section 16 disposition (24 December 2026)
+
+Section 16's sole unnumbered sentence is now a distinct B1 source unit, classified as a versioned external-law incorporation rule. Act 14/2021 s 21 substitutes the whole section, replacing the original Supreme Court Act 1959 reference with the Superior Courts Act 2013 reference while retaining the Magistrates' Courts Act reference. The Gazette's “Act 32 of 1944” citation is preserved and its omission in the Department of Justice consolidation recorded. Source note: [section 16 B1 source reconciliation](source/b1-primary-source-reconciliation-section-16-2026-12-24.md). B2 AR-074 remains partial; no Lean code changed and no CI pass is claimed.
+
+## Previous A1/B1 source increment — section 15 hierarchy (24 December 2026)
 
 The B1 source ledger now reconciles the whole-section substitution of s 15 by Act 14/2021 s 20. It distinguishes discretionary conduct-based costs under s 15(1) from mandatory respondent costs following a final s 6 order under s 15(2), with four sibling cost heads. The apparent s 5B(6)/(7) cross-reference mismatch in heads (c) and (d) remains recorded without correction under U-076. Source note: [section 15 B1 source reconciliation](source/b1-primary-source-reconciliation-section-15-2026-12-24.md). B2 AR-072–073 remain partial; no Lean code changed and no CI pass is claimed.
 
