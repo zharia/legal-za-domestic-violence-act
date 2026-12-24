@@ -13,7 +13,7 @@ All 52 defined terms in the repository's consolidated section 1 text now have a 
 | close relationship | `CloseRelationshipJudicialAssessment.Valid`; `CloseRelationshipDomesticRoute.Qualifies` |
 | coercive behaviour | `CoerciveBehaviourRoute`; `CoerciveBehaviourFacts`; `CoerciveBehaviourQualifies` (direction-bound lawful-right alternatives) |
 | communication | `NonElectronicCommunicationContent`; `CommunicationQualification`; `IsDvaCommunication`; `HarassmentCommunicationContent`; `HarassmentCommunicationEvent`; `HarassmentCommunicationEvidence`; `HarassmentCommunicationEvidenceLinked` (paragraphs (c), (d), (h), (i) typed and identity-joined; U-084 resolved) |
-| complainant | `ComplainantDefinitionAssessment.Qualifies`; `Section4ComplainantDefinitionLinkedCompliant`; `RelationshipBasis.toStatutoryRoute`; `DomesticRelationshipResidenceDefinitionLinked` (six routes, same parties, route (f) court assessment + shared residence; U-085 implementation in CI) |
+| complainant | `ComplainantDefinitionAssessment.Qualifies`; `Section4ComplainantDefinitionLinkedCompliant`; `RelationshipBasis.toStatutoryRoute`; `DomesticRelationshipResidenceDefinitionLinked` (six routes, same parties, route (f) court assessment + shared residence; U-085 resolved, exact-head CI 51650965786) |
 | controlling behaviour | `ControllingBehaviourMechanism`; `ControllingBehaviourFacts`; `ControllingBehaviourQualifies` (dependent OR subservient; inclusive examples optional) |
 | court | `CourtQualification`; `IsDvaCourt`; `Section4CourtDefinitionLink` (s 4(1), same court/district); `Section12CourtDefinitionLink` (same district); `Section11CourtRestrictionDefinitionLink` (s 11(2)(b)); `Section13AlternativeServiceJudicialLink` (s 13(1)(c)); `Section5CourtDefinitionLink` (s 5(1)–(2)); `Section5ACourtDefinitionLink` (s 5A(1)–(2)(b)); `Section5BCourtDefinitionLink` (s 5B(1)(a)–(b)); other judicial-power consumers remain open |
 | damage to property | `PropertyDamageQualifies` |
@@ -49,7 +49,7 @@ All 52 defined terms in the repository's consolidated section 1 text now have a 
 | related person | `IsRelatedPersonByStatutoryDefinition` |
 | related person abuse | `RelatedPersonAbuseQualifies` |
 | residence | **Consumer links covered for all identified snapshot hits:** `Residence`; `IsDvaResidence`; `ResidenceRelation`; s 3A private-residence evidence; s 4A application, notice and execution; s 7 residence prohibitions; s 13(1)(a) ordinary service and s 13(1)(b) shared-residence hand service; s 1 close-relationship/shared-or-formerly-shared route. See the dated consumer-closure note in the textual-use inventory. |
-| respondent | `RespondentDefinitionAssessment.Qualifies`; `RespondentDefinitionRelationshipLinked` (same-party, route-matched, evidence-backed domestic relationship; downstream consumer audit remains open) |
+| respondent | `RespondentDefinitionAssessment.Qualifies`; `RespondentDefinitionRelationshipLinked` (same-party, route-matched, evidence-backed domestic relationship; exact-head CI 51650965786, downstream consumer audit remains open) |
 | sexual abuse | `SexualAbuseQualifies` |
 | sexual harassment | `SexualHarassmentQualifies` |
 | sheriff | `IsDvaSheriff` |
