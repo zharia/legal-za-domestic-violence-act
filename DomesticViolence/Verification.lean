@@ -11894,6 +11894,60 @@ example :
   simp [CloseRelationshipJudicialAssessment.Valid,
     CloseRelationshipJudicialAssessment.CriteriaConsidered]
 
+/-- Each statutory factor is independently represented; none is
+silently made dependent on consideration of the other four. -/
+example :
+    let a : CloseRelationshipJudicialAssessment :=
+      { evidence := ⟨False, False, False, False, False⟩
+        trustCriterionConsidered := True
+        dependenceAndCommitmentCriterionConsidered := False
+        durationCriterionConsidered := False
+        contactFrequencyCriterionConsidered := False
+        intimacyCriterionConsidered := False
+        courtDeterminesRelationshipClose := True }
+    a.Valid := by
+  simp [CloseRelationshipJudicialAssessment.Valid,
+    CloseRelationshipJudicialAssessment.CriteriaConsidered]
+
+example :
+    let a : CloseRelationshipJudicialAssessment :=
+      { evidence := ⟨False, False, False, False, False⟩
+        trustCriterionConsidered := False
+        dependenceAndCommitmentCriterionConsidered := True
+        durationCriterionConsidered := False
+        contactFrequencyCriterionConsidered := False
+        intimacyCriterionConsidered := False
+        courtDeterminesRelationshipClose := True }
+    a.Valid := by
+  simp [CloseRelationshipJudicialAssessment.Valid,
+    CloseRelationshipJudicialAssessment.CriteriaConsidered]
+
+example :
+    let a : CloseRelationshipJudicialAssessment :=
+      { evidence := ⟨False, False, False, False, False⟩
+        trustCriterionConsidered := False
+        dependenceAndCommitmentCriterionConsidered := False
+        durationCriterionConsidered := True
+        contactFrequencyCriterionConsidered := False
+        intimacyCriterionConsidered := False
+        courtDeterminesRelationshipClose := True }
+    a.Valid := by
+  simp [CloseRelationshipJudicialAssessment.Valid,
+    CloseRelationshipJudicialAssessment.CriteriaConsidered]
+
+example :
+    let a : CloseRelationshipJudicialAssessment :=
+      { evidence := ⟨False, False, False, False, False⟩
+        trustCriterionConsidered := False
+        dependenceAndCommitmentCriterionConsidered := False
+        durationCriterionConsidered := False
+        contactFrequencyCriterionConsidered := True
+        intimacyCriterionConsidered := False
+        courtDeterminesRelationshipClose := True }
+    a.Valid := by
+  simp [CloseRelationshipJudicialAssessment.Valid,
+    CloseRelationshipJudicialAssessment.CriteriaConsidered]
+
 /-- A court conclusion with no recorded consideration of any listed
 criterion does not satisfy the model's provisional assessment gateway. -/
 example :
