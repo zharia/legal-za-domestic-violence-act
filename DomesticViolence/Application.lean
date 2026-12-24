@@ -120,6 +120,45 @@ theorem section4_child_application_capacity_requires_under_eighteen
     (h : Section4ChildApplicationCapacityAvailable f) :
     IsChild f.childAgeInYears := h.1
 
+/-- Section 4(4) subject continuity. The child whose capacity grounds the
+application must be the child named as its protection subject and the child
+recorded in the application. This does not equate the child with an adult
+representative applicant, nor does it import the separate s 4(1) complainant
+or s 4(3) representative-eligibility tests. -/
+structure Section4ChildApplicationSubjectLink where
+  facts : Section4ChildApplicationCapacityFacts
+  applicationSubjectIdentity : Person
+  childIdentityInApplicationRecord : Person
+
+def Section4ChildApplicationSubjectLinked
+    (link : Section4ChildApplicationSubjectLink) : Prop :=
+  Section4ChildApplicationCapacityAvailable link.facts ∧
+    link.facts.childIdentity = link.applicationSubjectIdentity ∧
+    link.applicationSubjectIdentity = link.childIdentityInApplicationRecord
+
+theorem section4_child_application_requires_same_subject
+    (link : Section4ChildApplicationSubjectLink)
+    (h : Section4ChildApplicationSubjectLinked link) :
+    link.facts.childIdentity = link.applicationSubjectIdentity ∧
+      link.applicationSubjectIdentity = link.childIdentityInApplicationRecord :=
+  h.2
+
+theorem section4_child_application_rejects_wrong_application_subject
+    (link : Section4ChildApplicationSubjectLink)
+    (h : Section4ChildApplicationSubjectLinked link)
+    (hMismatch : link.facts.childIdentity ≠ link.applicationSubjectIdentity) :
+    False :=
+  hMismatch h.2.1
+
+theorem section4_child_application_rejects_wrong_record_subject
+    (link : Section4ChildApplicationSubjectLink)
+    (h : Section4ChildApplicationSubjectLinked link)
+    (hMismatch :
+      link.applicationSubjectIdentity ≠ link.childIdentityInApplicationRecord) :
+    False :=
+  hMismatch h.2.2
+
+
 
 theorem section4_application_requires_ex_parte_and_prescribed_process
     (f : Section4ApplicationFacts) (h : Section4ApplicationPermitted f) :
