@@ -146,3 +146,8 @@ Verification regressions establish a valid continuous chain and reject mismatche
 ### Regression proof correction and CI record
 
 The initial regression tactic correction was insufficient: by decide under classical proposition fields could not reduce the resulting Classical.choice, and a subsequent broad simplifier list referenced later declarations before they were in scope. The verification examples have now been rewritten with declaration-local simp sets, using only definitions already introduced at each proof site. This also removes the unnecessary classical-decision dependency from these regressions. The latest code commit is 76965bcb3271251de4c16f8cc2152ef1470c10f6. Exact-head run [51622538370](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51622538370) has passed the formalisation build stage; model inventory remains in progress. No full CI pass is claimed.
+
+
+### Latest regression correction — owner-return negative case
+
+The declaration-local proof pass exposed one remaining missing unfolding: the wrong-owner regression was based on the valid-owner scenario but its simp set did not unfold that intermediate scenario. The proof now unfolds both the wrong-recipient case and its owner-return base record. Latest code commit: 5eeb7e09bf4fb0f87362da65d3505ebe55ee89ec. Exact-head run [51622924166](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51622924166) has passed the formalisation build stage; model inventory remains in progress. No full CI pass is claimed.
