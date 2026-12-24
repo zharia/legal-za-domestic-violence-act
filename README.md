@@ -1045,3 +1045,8 @@ The s 1 “court” definition is now linked to the three mandatory final-order 
 
 
 **Section 9 court-definition consumer:** s 9(1) seizure, the other-weapon court-determined custody period and court-ordered return are now linked to the section 1 DVA-court qualification. Existing evidence, weapon-class, retention and return conditions are preserved. Source: [section 9 court-definition link](source/section-1-court-definition-section-9-seizure-return-link-2026-12-25.md). Code head `fdb3d62d27d9795148f1541ac836620563b8da0c`; exact-head CI pending.
+
+
+## Combined formalisation verification — 25 December 2026
+
+<badge color="success">Full CI passed</badge> Code head `fdb3d62d27d9795148f1541ac836620563b8da0c` passed [workflow 51683788876](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51683788876), including the executable model inventory. The verified batch includes the bounded section 3A evidence-support and National Instruction divergence tests, court-definition links across sections 5C–9, and the section 6 discretionary-discharge correction. These are bounded increments; the DVA formalisation and A5/source/legal-review gates remain open.
