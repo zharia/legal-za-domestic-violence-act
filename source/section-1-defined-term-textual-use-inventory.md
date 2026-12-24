@@ -320,3 +320,8 @@ Section 4(1)(a) and (b)(i) use the defined DVA term “court”. The current s 1
 
 
 **24 December 2026 court-definition consumer link — s 5A(1)–(2)(b):** the defined s 1 court class is now linked to the discretionary subpoena power and the separate warning-to-remain route. `Section5ACourtDefinitionLink` requires proceedings-court / power-exercising-court / qualification identity continuity and `IsDvaCourt`. The s 5A(1) materiality, essentiality and prescribed-manner conditions are preserved; s 5A(2)(b) requires a person attending DVA proceedings, not subpoenaed as a witness, to be warned by a qualified court. The no-subpoena and no-warning boundaries are explicit. Source note: `source/section-1-court-definition-section-5a-witness-powers-link-2026-12-24.md`. The s 5A(3) offence record's warning-to-person identity join remains open; A5 remains partial.
+
+
+## Term-level consumer link — “court” in section 5B(1) (24 December 2026)
+
+The s 1 “court” definition now feeds both judicial powers in s 5B(1): the discretionary adjournment in paragraph (a) and the provider direction in paragraph (b). The same proceedings court, power-exercising court and qualification record must identify a magistrates’ court for a district contemplated by the Magistrates’ Courts Act. The direction route preserves the separate s 5B gateway and provider-belief requirement; provider qualification is not treated as court qualification. Regressions reject a non-Magistrates’ Court and judicial-actor identity mismatch, and preserve the no-adjournment boundary. Source note: `section-1-court-definition-section-5b-judicial-powers-link-2026-12-24.md`. A5 remains partial; other s 1 court consumers and the remaining definition-use inventory are open.
