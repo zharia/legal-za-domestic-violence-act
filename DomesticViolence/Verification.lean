@@ -236,7 +236,8 @@ example :
           decisionMaker := .applicant
           necessityDetermined := False } } := by
   simp [EvidenceEntryCompliant, Section3AMayEnter,
-    Section3AEntryProcedureCompliant, ReasonableSuspicionAssessment.Determined]
+    Section3AEntryProcedureCompliant, ReasonableSuspicionAssessment.Determined,
+     OpenTexturedEvidenceBasis.Supported]
 
 /-- Section 2A functionary and section 2B adult reports have separate triggers. -/
 example (r : FunctionaryReportAssessment) (h : FunctionaryReportCompliant r) :
@@ -18962,7 +18963,7 @@ example : Section3ASAPSMemberDefinitionLinkedCompliant
   simp [Section3ASAPSMemberDefinitionLinkedCompliant,
     Section3AMayEnter, Section3AEntryProcedureCompliant,
     IsDvaSAPSMember, ReasonableSuspicionAssessment.Determined,
-    section3ATestSAPSMemberLink]
+    OpenTexturedEvidenceBasis.Supported, section3ATestSAPSMemberLink]
 
 /-- An unqualified person cannot exercise the section 3A entry power. -/
 example : ¬ Section3ASAPSMemberDefinitionLinkedCompliant
@@ -18971,7 +18972,7 @@ example : ¬ Section3ASAPSMemberDefinitionLinkedCompliant
   simp [Section3ASAPSMemberDefinitionLinkedCompliant,
     Section3AMayEnter, Section3AEntryProcedureCompliant,
     IsDvaSAPSMember, ReasonableSuspicionAssessment.Determined,
-    section3ATestSAPSMemberLink]
+    OpenTexturedEvidenceBasis.Supported, section3ATestSAPSMemberLink]
 
 /-- Regression: a conclusory suspicion with no supported evidential
 basis cannot authorise section 3A entry. -/
@@ -19012,7 +19013,7 @@ example : ¬ Section3ASAPSMemberDefinitionLinkedCompliant
   simp [Section3ASAPSMemberDefinitionLinkedCompliant,
     Section3AMayEnter, Section3AEntryProcedureCompliant,
     IsDvaSAPSMember, ReasonableSuspicionAssessment.Determined,
-    section3ATestSAPSMemberLink]
+    OpenTexturedEvidenceBasis.Supported, section3ATestSAPSMemberLink]
 
 /-- Missing member identity cannot satisfy the section 3A actor link. -/
 example : ¬ Section3ASAPSMemberDefinitionLinkedCompliant
@@ -19022,7 +19023,7 @@ example : ¬ Section3ASAPSMemberDefinitionLinkedCompliant
   simp [Section3ASAPSMemberDefinitionLinkedCompliant,
     Section3AMayEnter, Section3AEntryProcedureCompliant,
     IsDvaSAPSMember, ReasonableSuspicionAssessment.Determined,
-    section3ATestSAPSMemberLink]
+    OpenTexturedEvidenceBasis.Supported, section3ATestSAPSMemberLink]
 
 /-- The link cannot convert a non-SAPS actor into a section 3A member. -/
 example : ¬ Section3ASAPSMemberDefinitionLinkedCompliant
@@ -19031,7 +19032,7 @@ example : ¬ Section3ASAPSMemberDefinitionLinkedCompliant
   simp [Section3ASAPSMemberDefinitionLinkedCompliant,
     Section3AMayEnter, Section3AEntryProcedureCompliant,
     IsDvaSAPSMember, ReasonableSuspicionAssessment.Determined,
-    section3ATestSAPSMemberLink]
+    OpenTexturedEvidenceBasis.Supported, section3ATestSAPSMemberLink]
 
 
 /-- Section 2B's initial institutional recipient and prescribed-submission
