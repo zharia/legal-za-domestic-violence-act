@@ -848,3 +848,19 @@ Two distinct consumer links have been added:
 Regressions now cover direct respondent commission, target mismatch, rejection of an unattributed third-party actor, positive third-party attribution for both consumers, and the controlling-behaviour no-listed-example boundary. The first integrated head exposed two missing simplification unfoldings; these were corrected. The expanded code head `1438c95f6ed2ba375e90d43af35790d68cc96413` passed exact-head full CI in [run 51657087659](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51657087659), including the full Lean build and executable model inventory. U-087 tracks evidence provenance and judicial assessment limits.
 
 **Next tasks:** complete the positive third-party branch tests; add source/document provenance to the s 4 allegation and s 5 prima facie records only where the enacted process supports it; then continue the 52-term A5 use audit and the remaining section 1 definitions. Continue directly on `main`, no branches or PRs.
+
+## Latest implementation batch — 24 December 2026
+
+**Code head:** `218698e7a900786715b3f88caa4f6f09d69df4ec` (latest at handoff update).
+
+Three bounded s 5 contracts have been added to `DomesticViolence/InterimOrders.lean`:
+
+1. s 5(1): per-item additional-evidence receipt-to-record identity continuity.
+2. s 5(1A)(a): Family Advocate affected-child to investigation-subject identity continuity.
+3. s 5(1A)(b): designated-social-worker proceedings-child to care-and-protection-assessment identity continuity.
+
+Each contract includes a same-identity theorem, a mismatch-rejection theorem and a conditionality proof ensuring the identity requirement is inactive where the relevant evidence receipt or investigation order does not occur. No existing facts structure was altered. No authentication, admissibility, truth, judicial-weight or real-world identity claim is inferred from an opaque identity token.
+
+**Verification:** exact-head CI for `218698e7a900786715b3f88caa4f6f09d69df4ec` has not yet been checked. Do not claim a Lean build or executable inventory passed until the exact-head run completes successfully.
+
+**Next work:** inspect the exact-head workflow and correct any Lean/proof issues; then add executable negative/positive regression fixtures if the current verification architecture supports them. Continue A5's 52-term consumer audit in parallel. U-087 and U-088 remain open; A1/A3 source authority and commencement, E2 Children’s Act versioning, B1/B2 whole-Act closure and independent legal review remain open. Continue directly on `main`, no branches or PRs.
