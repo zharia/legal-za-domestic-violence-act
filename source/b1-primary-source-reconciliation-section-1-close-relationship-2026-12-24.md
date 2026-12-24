@@ -86,3 +86,19 @@ Regression examples now cover (i) a single considered criterion with the remaini
 - [ ] Complete A1 source-currency/discrepancy disposition, B2 semantic acceptance, A5 operative-use coverage and independent legal review.
 
 **This closes the bounded B1 source hierarchy tranche and corrects a provisional B2 model over-constraint. It does not close U-083, A1, B1, B2, A5 or the Act as a whole.**
+
+
+## Typed domestic-relationship consumer refinement — 24 December 2026
+
+`DomesticRelationshipEvidence` now carries an optional typed
+`CloseRelationshipJudicialAssessment`. The s 1(1)(f) branch of
+`DomesticRelationshipEstablished` requires a present, valid assessment as
+well as the separate shared/formerly-shared-residence condition. The
+`DomesticRelationshipResidenceDefinitionLinked` consumer additionally binds
+the qualifying residence and same-party `ResidenceRelation`. Verification
+rejects a bare Boolean flag even when residence evidence is otherwise valid.
+The related-person alternative continues to require a valid assessment
+without importing the domestic-relationship residence condition.
+
+This is a B2/A5 consumer refinement; it does not alter the exact B1 hierarchy
+or settle U-083. Exact-head CI remains pending.
