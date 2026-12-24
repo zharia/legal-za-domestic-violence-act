@@ -7733,19 +7733,19 @@ example (f : Section1ConcurrentApplicationFacts)
 
 /-! ## Section 1 functionary definition ↔ section 2A reporting cross-reference -/
 
-/-- Linked compliance entails both the operative reporting requirements
-and a qualification through one of the statutory functionary routes. -/
+/-- Linked compliance entails the mandatory reporting facts and the
+qualification attached to the same identified reporter. -/
 example (link : Section2AFunctionaryDefinitionLink)
     (h : Section2AFunctionaryDefinitionLinkedCompliant link) :
-    IsFunctionary link.qualification ∧
-    Section2ACompliant link.report :=
-  section2a_linked_compliance_preserves_qualification link h
+    IsFunctionary link.reporterQualification ∧
+    Section2ACompliant link.facts :=
+  ⟨h.2.2, h.1⟩
 
-/-- A report cannot invoke section 2A where its reporter-status assertion
-has no matching statutory qualification route. -/
+/-- A reporter with no qualifying section 1 route cannot satisfy the
+identity-linked section 2A functionary condition. -/
 example :
     ¬ Section2AFunctionaryDefinitionLinkedCompliant
-      { report := {
+      { facts := {
           protectedClass := .child
           reporterIsFunctionary := True
           obtainedInCourseOfDuties := True
@@ -7764,8 +7764,10 @@ example :
           reasonsRecorded := True
           recipient := .socialWorker
           submittedInPrescribedManner := True
-          riskAssessmentConducted := True }
-        qualification := {
+          riskAssessmentConducted := True
+          reporterIdentity := some 1 }
+        reporterIdentity := 1
+        reporterQualification := {
           registeredMedicalPractitioner := False
           qualifiesAsSocialWorker := False
           educator := False
@@ -7777,8 +7779,7 @@ example :
           otherPersonInGazettedMinisterialClassOrCategoryUnder2A1 := False
           otherPersonEmployedByGazettedMinisterialClassOrCategoryOfEntitiesUnder2A1 := False } } := by
   simp [Section2AFunctionaryDefinitionLinkedCompliant,
-    Section2AFunctionaryDefinitionLinkCoherent, IsFunctionary,
-    Section2ACompliant]
+    IsFunctionary, Section2ACompliant]
 
 /-- The health-care route retains its conjunctive National Health Act and
 section 18B designation requirements when used as a functionary route. -/
@@ -19665,7 +19666,7 @@ requirement when the medical-practitioner route is asserted. -/
 example (link : Section2AFunctionaryMedicalPractitionerDefinitionLink)
     (h : Section2AFunctionaryMedicalPractitionerDefinitionLinkedCompliant link)
     (hRoute :
-      link.functionaryLink.qualification.registeredMedicalPractitioner) :
+      link.functionaryLink.reporterQualification.registeredMedicalPractitioner) :
     IsDvaMedicalPractitioner link.medicalPractitioner :=
   section2a_medical_practitioner_functionary_requires_hpa_registration
     link h hRoute
@@ -19677,7 +19678,7 @@ example (link : Section4RepresentativeMedicalPractitionerDefinitionLink)
     (h : Section4RepresentativeMedicalPractitionerDefinitionLinkedCompliant link)
     (hFunctionary : link.functionaryLink.facts.applicantIsFunctionary)
     (hRoute :
-      link.functionaryLink.qualification.registeredMedicalPractitioner) :
+      link.functionaryLink.reporterQualification.registeredMedicalPractitioner) :
     IsDvaMedicalPractitioner link.medicalPractitioner :=
   section4_medical_practitioner_functionary_requires_hpa_registration
     link h hFunctionary hRoute
@@ -19711,7 +19712,7 @@ example (q : FunctionaryQualification) (s : SocialWorkerQualification)
 registration requirement. -/
 example (link : Section2AFunctionarySocialWorkerDefinitionLink)
     (h : Section2AFunctionarySocialWorkerDefinitionLinkedCompliant link)
-    (hRoute : link.functionaryLink.qualification.qualifiesAsSocialWorker) :
+    (hRoute : link.functionaryLink.reporterQualification.qualifiesAsSocialWorker) :
     IsDvaSocialWorker link.socialWorker :=
   section2a_social_worker_functionary_requires_registration link h hRoute
 
@@ -19720,7 +19721,7 @@ registration; the separate material-interest alternative is unchanged. -/
 example (link : Section4RepresentativeSocialWorkerDefinitionLink)
     (h : Section4RepresentativeSocialWorkerDefinitionLinkedCompliant link)
     (hFunctionary : link.functionaryLink.facts.applicantIsFunctionary)
-    (hRoute : link.functionaryLink.qualification.qualifiesAsSocialWorker) :
+    (hRoute : link.functionaryLink.reporterQualification.qualifiesAsSocialWorker) :
     IsDvaSocialWorker link.socialWorker :=
   section4_social_worker_functionary_requires_registration
     link h hFunctionary hRoute
@@ -19753,7 +19754,7 @@ example (q : FunctionaryQualification) (e : EducatorQualification)
 definition. -/
 example (link : Section2AFunctionaryEducatorDefinitionLink)
     (h : Section2AFunctionaryEducatorDefinitionLinkedCompliant link)
-    (hRoute : link.functionaryLink.qualification.educator) :
+    (hRoute : link.functionaryLink.reporterQualification.educator) :
     IsDvaEducator link.educator :=
   section2a_educator_functionary_requires_statutory_qualification
     link h hRoute
@@ -19763,7 +19764,7 @@ definition; the material-interest alternative remains independent. -/
 example (link : Section4RepresentativeEducatorDefinitionLink)
     (h : Section4RepresentativeEducatorDefinitionLinkedCompliant link)
     (hFunctionary : link.functionaryLink.facts.applicantIsFunctionary)
-    (hRoute : link.functionaryLink.qualification.educator) :
+    (hRoute : link.functionaryLink.reporterQualification.educator) :
     IsDvaEducator link.educator :=
   section4_educator_functionary_requires_statutory_qualification
     link h hFunctionary hRoute
@@ -19802,7 +19803,7 @@ example (q : FunctionaryQualification) (c : CareGiverQualification)
 age and alternative care/contact requirements. -/
 example (link : Section2AFunctionaryCareGiverDefinitionLink)
     (h : Section2AFunctionaryCareGiverDefinitionLinkedCompliant link)
-    (hRoute : link.functionaryLink.qualification.careGiver) :
+    (hRoute : link.functionaryLink.reporterQualification.careGiver) :
     IsDvaCareGiver link.careGiver :=
   section2a_care_giver_functionary_requires_statutory_qualification
     link h hRoute
@@ -19812,7 +19813,7 @@ qualification; the material-interest alternative remains independent. -/
 example (link : Section4RepresentativeCareGiverDefinitionLink)
     (h : Section4RepresentativeCareGiverDefinitionLinkedCompliant link)
     (hFunctionary : link.functionaryLink.facts.applicantIsFunctionary)
-    (hRoute : link.functionaryLink.qualification.careGiver) :
+    (hRoute : link.functionaryLink.reporterQualification.careGiver) :
     IsDvaCareGiver link.careGiver :=
   section4_care_giver_functionary_requires_statutory_qualification
     link h hFunctionary hRoute
