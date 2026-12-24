@@ -321,4 +321,29 @@ theorem section6_further_evidence_rejects_wrong_record_item
       link h hDirected hAdduced).2.1
 
 
+
+/-- Joined s 6(1A) route: the Boolean hearing facts and the per-item
+lifecycle record refer to the same court direction. Any evidence actually
+adduced is considered and entered at the hearing stage. -/
+def Section6NoAppearanceEvidenceLifecycleLinkedCompliant
+    (facts : Section6NoAppearanceWithoutInterim)
+    (evidence : Section6FurtherEvidenceLifecycleLink) : Prop :=
+  Section6FinalOrderMustIssueWithoutInterimNonAppearance facts ∧
+    Section6FurtherEvidenceLifecycleCompliant evidence ∧
+    (facts.courtDirectsFurtherEvidence = evidence.courtDirectsFurtherEvidence) ∧
+    (evidence.furtherEvidenceAdduced →
+      facts.furtherAffidavitOrOralEvidenceConsidered)
+
+/-- Joined s 6(2) route: the opposed-hearing facts and the per-item lifecycle
+record share the court-direction trigger; adduced evidence is considered. -/
+def Section6OpposedHearingEvidenceLifecycleLinkedCompliant
+    (facts : Section6OpposedHearing)
+    (evidence : Section6FurtherEvidenceLifecycleLink) : Prop :=
+  Section6OpposedHearingCompliant facts ∧
+    Section6FurtherEvidenceLifecycleCompliant evidence ∧
+    (facts.courtDirectsFurtherEvidence = evidence.courtDirectsFurtherEvidence) ∧
+    (evidence.furtherEvidenceAdduced →
+      facts.furtherAffidavitOrOralEvidenceConsidered)
+
+
 end DomesticViolenceAct
