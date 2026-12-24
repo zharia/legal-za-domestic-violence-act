@@ -18710,4 +18710,79 @@ example : ¬ Regulation13To32ServiceJoinCompliant
     Regulation13To32IdentityLinked, regulation13To32WrongServiceMode,
     regulation13To32ValidInPersonJoin, regulation11To32ValidInPersonJoin]
 
+
+/-- When an interim order was issued, Regulation 12(3)'s three notices
+are not triggered by that subregulation. -/
+def regulation12To32ValidWithInterimOrderIssued : Regulation12To32ServiceJoin :=
+  { regulation12To32ValidInPersonJoin with
+      showCauseNotice := {
+        regulation12To32ValidInPersonJoin.showCauseNotice with
+        interimProtectionOrderWasNotIssued := False
+        complainantNotifiedNoInterimOrder := False
+        complainantNotifiedNoticeToShowCauseIssued := False
+        complainantNotifiedHearingDate := False
+      } }
+
+example : Regulation12To32ServiceJoinCompliant
+    regulation12To32ValidWithInterimOrderIssued := by
+  simp [Regulation12To32ServiceJoinCompliant, Regulation12Compliant,
+    Regulation32Compliant, Regulation32AuthorityCompliant,
+    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
+    Regulation12To32IdentityLinked, regulation12To32ValidWithInterimOrderIssued,
+    regulation12To32ValidInPersonJoin, regulation11To32ValidInPersonJoin]
+
+/-- Regulation 12 also admits electronic service through the clerk, with
+the delivery proof and return bound to the same case event. -/
+def regulation12To32ValidElectronicJoin : Regulation12To32ServiceJoin :=
+  { regulation12To32ValidInPersonJoin with
+      serviceMode := .electronic
+      authority := regulation11To32ValidElectronicJoin.authority
+      serviceReturn := regulation11To32ValidElectronicJoin.serviceReturn
+      electronicProof := regulation11To32ValidElectronicJoin.electronicProof
+      identityLink := {
+        regulation12To32ValidInPersonJoin.identityLink with
+        serviceEventIdentity := 711
+        noticeServiceEventIdentity := 711
+        applicationServiceEventIdentity := 711
+        supportingAffidavitServiceEventIdentity := 711
+        serviceReturnEventIdentity := 711
+        electronicProofServiceEventIdentity := some 711
+      } }
+
+example : Regulation12To32ServiceJoinCompliant
+    regulation12To32ValidElectronicJoin := by
+  simp [Regulation12To32ServiceJoinCompliant, Regulation12Compliant,
+    Regulation32Compliant, Regulation32AuthorityCompliant,
+    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
+    Regulation12To32IdentityLinked, regulation12To32ValidElectronicJoin,
+    regulation12To32ValidInPersonJoin, regulation11To32ValidElectronicJoin]
+
+/-- Regulation 13's electronic route retains the same complainant recipient,
+interim-order/warrant relationship and service-event proof. -/
+def regulation13To32ValidElectronicJoin : Regulation13To32ServiceJoin :=
+  { regulation13To32ValidInPersonJoin with
+      serviceMode := .electronic
+      authority := regulation11To32ValidElectronicJoin.authority
+      serviceReturn := regulation11To32ValidElectronicJoin.serviceReturn
+      electronicProof := regulation11To32ValidElectronicJoin.electronicProof
+      identityLink := {
+        regulation13To32ValidInPersonJoin.identityLink with
+        serviceEventIdentity := 721
+        interimOrderServiceEventIdentity := 721
+        warrantServiceEventIdentity := 721
+        serviceReturnEventIdentity := 721
+        electronicProofServiceEventIdentity := some 721
+      } }
+
+example : Regulation13To32ServiceJoinCompliant
+    regulation13To32ValidElectronicJoin := by
+  simp [Regulation13To32ServiceJoinCompliant, Regulation13Compliant,
+    Regulation32Compliant, Regulation32AuthorityCompliant,
+    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
+    Regulation13To32IdentityLinked, regulation13To32ValidElectronicJoin,
+    regulation13To32ValidInPersonJoin, regulation11To32ValidElectronicJoin]
+
 end DomesticViolenceAct
