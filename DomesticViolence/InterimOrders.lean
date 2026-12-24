@@ -386,4 +386,60 @@ theorem section5a_witness_offence_requires_enumerated_failure
       f.failsToProduceSpecifiedSubpoenaedMaterial :=
   h.2
 
+
+/-- Section 1's defined “court” class also governs the distinct s 5B(1)
+adjournment and provider-direction powers. The proceedings court, judicial
+actor and qualification record must identify the same DVA court. -/
+structure Section5BCourtDefinitionLink where
+  proceedingsCourtIdentity : Nat
+  powerExercisingCourtIdentity : Nat
+  qualificationIdentity : Nat
+  courtQualification : CourtQualification
+
+def Section5BCourtDefinitionLinked (link : Section5BCourtDefinitionLink) : Prop :=
+  link.proceedingsCourtIdentity = link.powerExercisingCourtIdentity ∧
+    link.powerExercisingCourtIdentity = link.qualificationIdentity ∧
+    IsDvaCourt link.courtQualification
+
+/-- Section 5B(1)(a): adjournment is discretionary. When exercised, the
+application must be under s 4 and the s 5B necessity condition must hold;
+the judicial actor must be the defined DVA court. -/
+structure Section5BAdjournmentFacts where
+  section4ApplicationMade : Prop
+  necessaryToDetermineWhetherRespondentDisclosedCommunication : Prop
+  courtAdjournsProceedings : Prop
+
+def Section5BAdjournmentCourtDefinitionCompliant
+    (link : Section5BCourtDefinitionLink)
+    (facts : Section5BAdjournmentFacts) : Prop :=
+  facts.courtAdjournsProceedings →
+    (facts.section4ApplicationMade ∧
+      facts.necessaryToDetermineWhetherRespondentDisclosedCommunication ∧
+      Section5BCourtDefinitionLinked link)
+
+/-- Section 5B(1)(b): the provider-direction route retains every existing
+gateway condition, including the separate belief that the provider can
+furnish particulars, and adds the defined-court qualification. -/
+def Section5BDirectionCourtLinkedPermitted
+    (link : Section5BCourtDefinitionLink)
+    (gateway : Section5BDirectionGateway) : Prop :=
+  Section5BDirectionPermitted gateway ∧ Section5BCourtDefinitionLinked link
+
+/-- No adjournment means the s 5B(1)(a) court-qualification condition is
+not activated merely because an application is pending. -/
+theorem section5b_no_adjournment_no_court_power_activation
+    (link : Section5BCourtDefinitionLink)
+    (facts : Section5BAdjournmentFacts)
+    (h : ¬ facts.courtAdjournsProceedings) :
+    Section5BAdjournmentCourtDefinitionCompliant link facts := by
+  intro hAdjourn
+  exact h hAdjourn
+
+theorem section5b_linked_direction_requires_qualified_same_court
+    (link : Section5BCourtDefinitionLink)
+    (gateway : Section5BDirectionGateway)
+    (h : Section5BDirectionCourtLinkedPermitted link gateway) :
+    Section5BCourtDefinitionLinked link := h.2
+
+
 end DomesticViolenceAct
