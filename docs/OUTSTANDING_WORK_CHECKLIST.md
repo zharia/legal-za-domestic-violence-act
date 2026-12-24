@@ -1653,3 +1653,11 @@ The original s 19(1) power and Act 14/2021 s 25 substituted power are modelled s
 Exact-head full CI [51466728868](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51466728868) passed, code head \`aaeb3f1a700f7d5859b254e857ddbc79c8680e10\`. Twelve s 19 B1 statutory units checked against Act 116/1998 GG 19537 p. 20 and Act 14/2021 s 25, GG 45824 pp. 60–62. Source note: \`source/section-19-versioned-regulation-power-2026-12-24.md\`.
 
 AR-089 remains partial pending full delegated-instrument source/version/effect assessment, B1/B2 closure and independent legal review.
+
+## Latest verified increment — Regulation 7(1A) Form 6A information-flow join (24 December 2026)
+
+R.5966's office-use-only Form 6A handling is now joined to the same application identity across the Regulation 7 application, office-use record and respondent-service bundle. The office-use and respondent-service destinations are typed separately; the respondent-facing bundle must be empty of Form 6A fields. Positive and negative regressions cover a valid same-application flow, substituted application identity and leaked field.
+
+Exact-head full CI [51479331611](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51479331611) passed against code head `03344c1420eef205dd5e69aebd0214f53758d00a`. Source note: `source/regulation-7-form6a-integrated-information-flow-2026-12-24.md`.
+
+**D4 remains partial:** determine required/optional and conditional fields from the prescribed instrument, complete field-level source reconciliation, and test the actual capture/storage/service-bundle integration. Do not infer additional privacy restrictions or treat the model-level bundle as evidence of deployed enforcement.
