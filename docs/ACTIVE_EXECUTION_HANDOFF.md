@@ -564,3 +564,10 @@ Source note: `source/b1-primary-source-reconciliation-sections-4-and-4a-2026-12-
 The B1 register now marks 36 labelled source units in s 5 and 11 in s 5A as reconciled against the enacted version sequence and existing targeted Gazette collation. The audit preserves the 2003 former s 5(1A) interval separately from the 2021 whole-section substitution; it distinguishes the cumulative interim-order gateway, issued-order/no-order branches, respondent/complainant service-return stages, and s 5A subpoena/attendance/offence routes. Source note: `source/b1-primary-source-reconciliation-sections-5-and-5a-2026-12-24.md`.
 
 **Next controlling source tranche:** sections 5B and 5C. Reconcile the provider-information categories, application/response deadlines, court decision branches, post-order duties, offence limbs, and the three distinct s 5C coordination routes. Do not infer a legal answer to the pending-proceedings temporal question without an explicit disposition.
+
+
+## Latest source formalisation tranche — sections 5B and 5C (24 December 2026)
+
+The B1 register now marks 63 labelled source units in s 5B and 9 in s 5C as reconciled against Act 14/2021 s 10 and the existing targeted Gazette page-image collation. The audit separates the provider-direction/information process, response and extension/cancellation applications, removal/disablement orders, provider notification/list/tariff/cost duties, four offence routes, and s 5C's prior-order inquiry, same-party pending-application coordination and limited urgent-relief override. Source note: `source/b1-primary-source-reconciliation-sections-5b-and-5c-2026-12-24.md`.
+
+**Next controlling source tranche:** section 6. Reconcile the final protection-order hearing/decision sequence and its interaction with the interim-order process, without collapsing the court's distinct findings, conditions, evidence and service consequences. Keep s 6A's commencement status separate.
