@@ -2143,3 +2143,14 @@ The previous section 2A/2B identity-and-consequence increment is accepted at exa
 
 
 **Exact-head CI checkpoint:** workflow [51677340679](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51677340679) for code head `eb637f98db3bf00e6b8baeefcf1f1f68947945d1` has passed whitespace validation, proof-hole scan, Lake workspace resolution and full Lean build. The executable model inventory is still running; the tranche is not yet accepted.
+
+
+## Section 1–2 reporting-definition linkage — 25 December 2026
+
+- [x] Add incident and complainant identity keys to s 2A and s 2B report facts.
+- [x] Link compliant s 2A reports to qualifying section 1 definition evidence using exact incident and complainant identity.
+- [x] Link compliant s 2B reports to qualifying section 1 definition evidence using exact incident and complainant identity.
+- [x] Reject wrong incident, wrong complainant, and s 2A definition evidence lacking the separate harm/reasonable-belief threshold.
+- [ ] Accept exact-head CI for code head `eca78df44f301f3a8576472fadd4e2729b358fa0`; no workflow run has yet been returned.
+
+The preceding s 2A(2)(c)/s 2B recipient-stage increment passed all stages, including executable inventory, in workflow 51677340679. Do not infer acceptance of the new report-definition links from that earlier run.
