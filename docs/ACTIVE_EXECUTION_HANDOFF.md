@@ -767,3 +767,17 @@ The section 4(1) complainant link now requires route-specific DomesticRelationsh
 **U-085 acceptance — 24 December 2026:** exact-head full CI [51650965786](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51650965786) passed against code head `83f370734b3e3d0d7d2e1ed8812ed1bc47c79cf2`, including full Lean build and executable model inventory. The s 4(1) complainant consumer now requires same-party, route-matched domestic-relationship evidence across all six statutory routes. The adjacent respondent definition has the corresponding evidence-backed relationship link. U-085 is resolved for this bounded scope; U-086 remains open for third-party actor outsider-status evidence.
 
 **Next task:** implement U-086: identity-bound evidence for the third-party actor's outsider condition across all six statutory domestic-relationship routes. Preserve the separate respondent-link alternatives (conspiracy, procurement, use) and actor-conduct alternatives (commission or aiding). Add route-completeness, identity-mismatch and each-route negative regressions. Then continue the remaining section 1 definition-use audit. Continue on `main`; no branches or PRs.
+
+
+## U-086 implementation — third-party actor outsider relationship evidence (24 December 2026)
+
+Implemented on `main`:
+- Added actor/complainant-bound `DomesticRelationshipOutsiderEvidence` with six explicit negative route propositions.
+- Added conjunctive `DomesticRelationshipOutsiderEstablished`; no route can be omitted.
+- Added linked wrappers for `ThirdPartyActorDefinitionAssessment` and `ThirdPartyAttribution`.
+- Added positive regressions, an independent negative for each of the six omitted exclusions, and actor/complainant identity-mismatch regressions.
+- Preserved the respondent conspiracy/procurement/use alternatives and actor commission/aiding alternatives.
+
+Source note: `source/section-1-third-party-actor-outsider-evidence-2026-12-24.md`. U-086 remains open pending exact-head full CI for code head `a121292ab100ba58976346fad91c53b5d07cce02`, including executable model inventory. The linked propositions are formal evidence inputs, not proof of real-world truth.
+
+**Immediate next task:** verify the exact-head run for `a121292ab100ba58976346fad91c53b5d07cce02`. If green, close U-086 only for this bounded definition-level/attribution-level contract. Then continue the remaining section 1 definition-use audit, prioritising definitions whose operative consumers still accept untyped or identity-unbound propositions. Keep A1, A3, wider A5 and independent legal review open. Continue directly on `main`; no branches or PRs.
