@@ -2287,3 +2287,8 @@ The s 1 “court” qualification is now consumed by the three mandatory final-o
 ## Combined verification acceptance — 25 December 2026
 
 Exact-head full CI [51683788876](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51683788876) passed for code head `fdb3d62d27d9795148f1541ac836620563b8da0c`: patch whitespace, proof-hole scan, Lake workspace resolution, full Lean build and executable model inventory. This combined head includes the bounded s 3A evidence-support/Instruction-divergence regressions; s 5C, s 6, s 7, s 8(1) and s 9 court-definition links; and the s 6(2A)(b) discretionary-discharge correction. It accepts these bounded increments only; it does not close A5, B1/B2, A1/A3 or independent legal review.
+
+
+### DVA section 1 “court” — section 10(1)(a) variation/set-aside application
+
+`Section10CourtDefinitionLink` composes with the existing order/application identity link and requires the final order's court and written-notice recipient to match a qualification satisfying `IsDvaCourt`. Existing applicant and recipient identity checks remain unchanged. Regressions reject a non-Magistrates' Court and a mismatched qualification identity. Source: `source/section-1-court-definition-section-10-application-link-2026-12-25.md`. Exact-head CI pending.
