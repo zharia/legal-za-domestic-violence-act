@@ -1085,3 +1085,13 @@ Boundaries: the age witness is not authenticated age documentation; identity val
 
 
 **Verification correction — 25 December 2026:** run 51676394246 passed the full Lean build but failed in Verification.lean because four section 4 representative tests had been over-broadly changed to use the section 2A reporterQualification field. Restored the section 4-specific qualification field in commit 114504e8da4090e66c227ce48c0dd235c0a9bc3c2. Corrected exact-head run [51676576954](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51676576954) is running. Acceptance withheld.
+
+
+## Current execution — section 2A further services and section 2B recipient stages (25 December 2026)
+
+Implemented two further tasks:
+
+1. `Section2AFurtherServicesReportLink` now binds s 2A(2)(c) further-services/referral facts to the same report and functionary identities as the originating compliant report. The link preserves the statutory distinction: further services are not a mandatory element of the reporting duty. Positive and wrong-report regressions are present.
+2. Added a full s 2B recipient-stage regression: an individually qualified social worker receives the initial report and a separately qualified SAPS member receives the prescribed submission. The identities differ, demonstrating that each stage is qualified independently and no same-person rule is added. A wrong initial-recipient identity is rejected.
+
+Code commits: `e9c5a2feadd5428b3930a44441626c2d0e87362f` and `eb637f98db3bf00e6b8baeefcf1f1f68947945d1`. Source note: `source/section-2a-2b-recipient-and-further-services-2026-12-25.md`. Exact-head CI pending. Keep acceptance unchecked until all stages including executable inventory pass.
