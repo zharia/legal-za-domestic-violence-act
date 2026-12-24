@@ -2411,6 +2411,103 @@ def Regulation19To32ServiceJoinCompliant
      j.electronicProof.documentServedElectronically)) ∧
   Regulation19To32IdentityLinked j
 
+
+/-! ## Regulation 20 — urgent removal-order service and provider challenge -/
+
+/-- Regulation 20(2): Form 23 is served electronically by the clerk
+identified by the court, immediately and within one hour of the order. -/
+structure Regulation20RemovalOrderIdentityLink where
+  serviceEventIdentity : Nat
+  orderServiceEventIdentity : Nat
+  serviceReturnEventIdentity : Nat
+  electronicProofServiceEventIdentity : Option Nat
+  courtIdentifiedClerkIdentity : Nat
+  serviceActorIdentity : Nat
+  caseReferenceInOrder : String
+  caseReferenceInReturn : String
+  caseReferenceInCapture : String
+  removalOrderIdentity : Nat
+  removalOrderIdentityInReturn : Nat
+  removalOrderIdentityInCapture : Nat
+  providerIdentityInOrder : Nat
+  intendedProviderIdentityInReturn : Nat
+  actualPersonServedIdentity : Nat
+
+structure Regulation20RemovalOrderTo32ServiceJoin where
+  removalOrder : Regulation20RemovalAndChallenge
+  authority : Regulation32ServiceAuthority
+  serviceReturn : Regulation32ServiceReturn
+  electronicProof : Regulation32ElectronicProof
+  nonServiceAndAlternative : Regulation32NonServiceAndAlternative
+  amendedDocument : Regulation32AmendedDocument
+  identityLink : Regulation20RemovalOrderIdentityLink
+
+def Regulation20RemovalOrderIdentityLinked
+    (j : Regulation20RemovalOrderTo32ServiceJoin) : Prop :=
+  let l := j.identityLink
+  l.courtIdentifiedClerkIdentity = l.serviceActorIdentity ∧
+  l.caseReferenceInOrder = l.caseReferenceInReturn ∧
+  l.caseReferenceInOrder = l.caseReferenceInCapture ∧
+  l.removalOrderIdentity = l.removalOrderIdentityInReturn ∧
+  l.removalOrderIdentity = l.removalOrderIdentityInCapture ∧
+  l.providerIdentityInOrder = l.intendedProviderIdentityInReturn ∧
+  l.providerIdentityInOrder = l.actualPersonServedIdentity ∧
+  l.orderServiceEventIdentity = l.serviceEventIdentity ∧
+  l.serviceReturnEventIdentity = l.serviceEventIdentity ∧
+  l.electronicProofServiceEventIdentity = some l.serviceEventIdentity
+
+def Regulation20RemovalOrderTo32ServiceJoinCompliant
+    (j : Regulation20RemovalOrderTo32ServiceJoin) : Prop :=
+  Regulation20Compliant j.removalOrder ∧
+  Regulation32Compliant j.authority j.serviceReturn j.electronicProof
+    j.nonServiceAndAlternative j.amendedDocument ∧
+  j.removalOrder.clerkServesProviderElectronically ∧
+  j.removalOrder.serviceImmediate ∧
+  j.removalOrder.serviceNoLaterThanOneHourAfterOrder ∧
+  j.authority.actor = .clerkOfCourt ∧
+  j.authority.serviceMode = .electronic ∧
+  j.serviceReturn.serviceOccurred ∧
+  ¬ j.serviceReturn.nonServiceOccurred ∧
+  ¬ j.serviceReturn.serviceWasByHand ∧
+  j.electronicProof.electronicTransmissionUsed ∧
+  j.electronicProof.documentServedElectronically ∧
+  Regulation20RemovalOrderIdentityLinked j
+
+/-- Regulation 20(3): Form 24 is a provider application/affidavit served
+on the clerk by hand or electronically within 14 days after Form 23 service.
+It is a filing to the court, not service on the provider under Regulation 32. -/
+structure Regulation20ChallengeFilingIdentityLink where
+  caseReferenceInRemovalOrder : String
+  caseReferenceInChallenge : String
+  providerIdentityInRemovalOrder : Nat
+  providerIdentityInChallenge : Nat
+  removalOrderIdentity : Nat
+  removalOrderIdentityInChallenge : Nat
+  challengeIdentity : Nat
+  challengeIdentityInCourtFile : Nat
+
+structure Regulation20ChallengeFilingJoin where
+  removalOrder : Regulation20RemovalAndChallenge
+  channel : RegulationECSPSubmissionChannel
+  identityLink : Regulation20ChallengeFilingIdentityLink
+
+def Regulation20ChallengeFilingIdentityLinked
+    (j : Regulation20ChallengeFilingJoin) : Prop :=
+  let l := j.identityLink
+  l.caseReferenceInRemovalOrder = l.caseReferenceInChallenge ∧
+  l.providerIdentityInRemovalOrder = l.providerIdentityInChallenge ∧
+  l.removalOrderIdentity = l.removalOrderIdentityInChallenge ∧
+  l.challengeIdentity = l.challengeIdentityInCourtFile
+
+def Regulation20ChallengeFilingJoinCompliant
+    (j : Regulation20ChallengeFilingJoin) : Prop :=
+  Regulation20Compliant j.removalOrder ∧
+  j.removalOrder.providerChallengeMade ∧
+  j.removalOrder.providerChallengeAffidavitCorrespondsWithForm24 ∧
+  j.removalOrder.providerChallengeWithin14DaysAfterService ∧
+  j.removalOrder.providerChallengeServedOnClerkByHandOrElectronically ∧
+  Regulation20ChallengeFilingIdentityLinked j
+
 theorem regulation32_return_deadline_is_24_hours
     (r : Regulation32ServiceReturn)
     (h : Regulation32ReturnCompliant r)
