@@ -288,6 +288,56 @@ def Section5CExistingOrdersCompliant (f : Section5CExistingOrdersFacts) : Prop :
             f.newOrderDoesNotContradictExistingOrders))))
 
 
+/-- Section 5C court-definition link. The same DVA proceeding court
+must perform each activated s 5C inquiry/direction/disposition, and its
+qualification must satisfy the section 1 "court" definition. The three
+event routes remain independently conditional. -/
+structure Section5CCourtDefinitionLink where
+  inquiry : Section5CExistingOrderInquiry
+  pendingApplications : Section5CPendingApplications
+  existingOrders : Section5CExistingOrdersFacts
+  applicationCourtIdentity : Nat
+  inquiryCourtIdentity : Nat
+  pendingDirectionCourtIdentity : Nat
+  existingOrderDecisionCourtIdentity : Nat
+  qualificationCourtIdentity : Nat
+  courtQualification : CourtQualification
+
+def Section5CCourtDefinitionLinkedCompliant
+    (link : Section5CCourtDefinitionLink) : Prop :=
+  Section5CExistingOrderInquiryDuty link.inquiry ∧
+    Section5CPendingApplicationsDuty link.pendingApplications ∧
+    Section5CExistingOrdersCompliant link.existingOrders ∧
+    (link.inquiry.beforeInterimOrFinalOrder →
+      (link.applicationCourtIdentity = link.inquiryCourtIdentity ∧
+        link.inquiryCourtIdentity = link.qualificationCourtIdentity ∧
+        IsDvaCourt link.courtQualification)) ∧
+    (link.pendingApplications.anotherSection5_1ApplicationPendingBetweenSameParties →
+      (link.applicationCourtIdentity = link.pendingDirectionCourtIdentity ∧
+        link.pendingDirectionCourtIdentity = link.qualificationCourtIdentity ∧
+        IsDvaCourt link.courtQualification)) ∧
+    (link.existingOrders.existingOrdersInPlace →
+      (link.applicationCourtIdentity = link.existingOrderDecisionCourtIdentity ∧
+        link.existingOrderDecisionCourtIdentity = link.qualificationCourtIdentity ∧
+        IsDvaCourt link.courtQualification))
+
+theorem section5c_active_inquiry_requires_defined_court
+    (link : Section5CCourtDefinitionLink)
+    (h : Section5CCourtDefinitionLinkedCompliant link)
+    (hBefore : link.inquiry.beforeInterimOrFinalOrder) :
+    IsDvaCourt link.courtQualification :=
+  (h.2.2.2.1 hBefore).2.2
+
+theorem section5c_pending_application_direction_requires_same_defined_court
+    (link : Section5CCourtDefinitionLink)
+    (h : Section5CCourtDefinitionLinkedCompliant link)
+    (hPending :
+      link.pendingApplications.anotherSection5_1ApplicationPendingBetweenSameParties) :
+    link.applicationCourtIdentity = link.pendingDirectionCourtIdentity ∧
+      IsDvaCourt link.courtQualification := by
+  rcases h.2.2.2.2.1 hPending with ⟨sameProceeding, sameQualification, qualified⟩
+  exact ⟨sameProceeding, qualified⟩
+
 /-- Section 5B(1)(b): the provider selected for a direction must be the
 same provider the court believes can furnish the particulars. Identity is
 kept explicit rather than inferred from the provider's role label. -/
