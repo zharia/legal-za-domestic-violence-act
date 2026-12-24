@@ -2188,3 +2188,6 @@ The section 2A verification fixtures and occupational route tests were reconcile
 | s 2B(1)–(2) | End-to-end `Section2BRecipientDefinitionLink` regression with independently qualified initial social-worker and later SAPS-member recipients. | Demonstrates distinct valid identities and rejects a mismatched initial recipient; no same-person identity condition is invented between stages. |
 
 Source note: `source/section-2a-2b-recipient-and-further-services-2026-12-25.md`. Code head `eb637f98db3bf00e6b8baeefcf1f1f68947945d1`; exact-head CI pending.
+
+
+**Exact-head CI checkpoint:** workflow [51677340679](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51677340679) for code head `eb637f98db3bf00e6b8baeefcf1f1f68947945d1` has passed whitespace validation, proof-hole scan, Lake workspace resolution and full Lean build. The executable model inventory is still running; the tranche is not yet accepted.
