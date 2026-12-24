@@ -3903,6 +3903,82 @@ example :
         attendeeExcludedByCourtInInterestsOfJustice := False } := by
   simp [Section11AttendancePermitted, Section11SupportAttendancePermitted]
 
+/-! ## Section 1 court definition → section 11(1)(a) attendance decisions -/
+
+def section11QualifiedAttendanceCourt : CourtQualification :=
+  { isMagistratesCourt := True
+    isForDistrict := True
+    contemplatedByMagistratesCourtsAct := True
+    districtIdentity := 11 }
+
+example : Section11AttendanceCourtLinkedPermitted
+    { facts := {
+        attendeeIsCourtOfficerPartyApplicantRepresentativeLegalRepresentativeOrWitness := False
+        attendeeSupportFor := none
+        complainantSupportPersons := 0
+        respondentSupportPersons := 0
+        otherAttendeePermittedByCourt := True
+        attendeeExcludedByCourtInInterestsOfJustice := False }
+      courtQualification := section11QualifiedAttendanceCourt } := by
+  simp [Section11AttendanceCourtLinkedPermitted,
+    Section11AttendancePermitted, Section11SupportAttendancePermitted,
+    section11QualifiedAttendanceCourt, IsDvaCourt]
+
+example : ¬ Section11AttendanceCourtLinkedPermitted
+    { facts := {
+        attendeeIsCourtOfficerPartyApplicantRepresentativeLegalRepresentativeOrWitness := False
+        attendeeSupportFor := none
+        complainantSupportPersons := 0
+        respondentSupportPersons := 0
+        otherAttendeePermittedByCourt := True
+        attendeeExcludedByCourtInInterestsOfJustice := False }
+      courtQualification := {
+        section11QualifiedAttendanceCourt with isMagistratesCourt := False } } := by
+  simp [Section11AttendanceCourtLinkedPermitted,
+    Section11AttendancePermitted, Section11SupportAttendancePermitted,
+    section11QualifiedAttendanceCourt, IsDvaCourt]
+
+example : Section11AttendanceCourtLinkedExclusion
+    { facts := {
+        attendeeIsCourtOfficerPartyApplicantRepresentativeLegalRepresentativeOrWitness := False
+        attendeeSupportFor := none
+        complainantSupportPersons := 0
+        respondentSupportPersons := 0
+        otherAttendeePermittedByCourt := False
+        attendeeExcludedByCourtInInterestsOfJustice := True }
+      courtQualification := section11QualifiedAttendanceCourt } := by
+  simp [Section11AttendanceCourtLinkedExclusion,
+    section11QualifiedAttendanceCourt, IsDvaCourt]
+
+example : ¬ Section11AttendanceCourtLinkedExclusion
+    { facts := {
+        attendeeIsCourtOfficerPartyApplicantRepresentativeLegalRepresentativeOrWitness := False
+        attendeeSupportFor := none
+        complainantSupportPersons := 0
+        respondentSupportPersons := 0
+        otherAttendeePermittedByCourt := False
+        attendeeExcludedByCourtInInterestsOfJustice := True }
+      courtQualification := {
+        section11QualifiedAttendanceCourt with isMagistratesCourt := False } } := by
+  simp [Section11AttendanceCourtLinkedExclusion,
+    section11QualifiedAttendanceCourt, IsDvaCourt]
+
+/-- Enumerated statutory attendees do not require a discretionary court
+permission or exclusion event. -/
+example : Section11AttendanceCourtLinkedPermitted
+    { facts := {
+        attendeeIsCourtOfficerPartyApplicantRepresentativeLegalRepresentativeOrWitness := True
+        attendeeSupportFor := none
+        complainantSupportPersons := 0
+        respondentSupportPersons := 0
+        otherAttendeePermittedByCourt := False
+        attendeeExcludedByCourtInInterestsOfJustice := False }
+      courtQualification := {
+        section11QualifiedAttendanceCourt with isMagistratesCourt := False } } := by
+  simp [Section11AttendanceCourtLinkedPermitted,
+    Section11AttendancePermitted, Section11SupportAttendancePermitted,
+    IsDvaCourt]
+
 /-- Section 11(1)(b): subsection (1)(a) does not limit an independently
 existing power to hear proceedings in camera. -/
 example :
