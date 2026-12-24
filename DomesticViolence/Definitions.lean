@@ -767,7 +767,7 @@ inductive HarassmentMechanism
   | followingWatchingStalkingPursuingAccosting
   | loiteringNearRelevantPlace
   | repeatedElectronicServiceContact
-  | repeatedSendingOrDeliveryOfCommunication
+  | repeatedDeliveryOrPlacement
   | unauthorisedCommunicationAccess
   | nonConsensualMonitoringOrTracking
   | unauthorisedEntryIntoExclusiveArea
@@ -912,7 +912,7 @@ def HarassmentQualifiesUnder
       f.target = .complainant ∧ f.relatedPersonEvidence = none ∧
       f.repeatedElectronicContactOccurred ∧
       f.contactByElectronicCommunicationsService
-  | .repeatedSendingOrDeliveryOfCommunication =>
+  | .repeatedDeliveryOrPlacement =>
       f.target = .complainant ∧ f.relatedPersonEvidence = none ∧
       (f.repeatedSendingOrDeliveringPackageOrOtherObjectOccurred ∨
        f.packageOrOtherObjectLeftWhereTheyMayBeFoundByOrBroughtToComplainantAttention ∨
