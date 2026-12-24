@@ -8615,6 +8615,27 @@ example : Section7WeaponDefinitionLinkedCompliant
         definitionWeaponIdentity := 0 } := by
   simp [Section7WeaponDefinitionLinkedCompliant]
 
+
+example : Section7WeaponDefinitionLinkedCompliant
+    { section7ValidWeaponSeizureDefinitionLink with
+        definitionEvidence := {
+          section7ValidWeaponSeizureDefinitionLink.definitionEvidence with
+          weaponClass := .otherObjectLikelyToCauseGrievousBodilyHarmOrDangerousWound
+          qualifiesUnderFirearmsControlActSection1 := False
+          residualObjectLikelyToInflictGrievousBodilyHarmOrDangerousWoundIfUsedToCommitAssault := True
+        } } := by
+  simp [Section7WeaponDefinitionLinkedCompliant,
+    section7ValidWeaponSeizureDefinitionLink, IsDvaWeapon]
+
+example : ¬ Section7WeaponDefinitionLinkedCompliant
+    { section7ValidWeaponSeizureDefinitionLink with
+        facts := {
+          section7ValidWeaponSeizureDefinitionLink.facts with
+          reasonablyNecessaryForSafetyHealthOrWellbeing := False
+        } } := by
+  simp [Section7WeaponDefinitionLinkedCompliant,
+    section7ValidWeaponSeizureDefinitionLink, IsDvaWeapon]
+
 end DomesticViolenceAct
 
 
