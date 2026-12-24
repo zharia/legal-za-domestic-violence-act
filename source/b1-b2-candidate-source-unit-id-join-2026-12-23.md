@@ -217,3 +217,8 @@ The B1 hierarchy for the eight current s 13 component/labelled units is now reco
 ## Bounded primary-source validation — section 14 (24 December 2026)
 
 Section 14's sole operative sentence is unnumbered and is now separately represented in the B1 ledger as `DVA:14-legal-representation:L1849:entitlement`. The bounded five-instrument amendment map identifies no amendment to s 14; the provision is classified as a permissive representation entitlement for any party to DVA proceedings. Source note: `source/b1-primary-source-reconciliation-section-14-2026-12-24.md`. The B1 ledger's manually added unnumbered operative units now comprise the s 11(1)(a) exclusion proviso, s 12(1) jurisdictional conclusion and s 14 representation entitlement. B2 representation semantics and independent legal review remain open.
+
+
+## Bounded primary-source validation — section 15 (24 December 2026)
+
+The B1 hierarchy for s 15 is reconciled in `source/b1-primary-source-reconciliation-section-15-2026-12-24.md`. Act 14/2021 s 20 substitutes the whole section: the discretionary conduct-based s 15(1) and the mandatory respondent-cost rule in s 15(2) are distinct, with four sibling cost heads. The enacted s 5B(6)/(7) references in s 15(2)(c)/(d) are preserved despite their apparent subject-matter mismatch; U-076 remains unresolved. AR-072–073 remain partial pending B2 semantic review and legal interpretation.
