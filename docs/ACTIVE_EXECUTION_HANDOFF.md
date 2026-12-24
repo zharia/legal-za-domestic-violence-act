@@ -690,3 +690,12 @@ The current section 1 court definition is now linked to both the s 5A(1) subpoen
 
 
 **U-077 correction code heads:** model `1948666a24cabfd8b30089d136e879b8b3212b96`; Verification `0ab04fd0bf22963ab9b9d9d01e709e46f8a8b7fd`. Fresh exact-head CI is pending.
+
+
+## Active continuation — section 1 “child” B1 reconciliation complete (24 December 2026)
+
+The “child” definition is now reconciled as a single unnumbered s 1(1) definition parent against Act 14/2021 s 2, GG 45824, printed p. 4. Canonical B1 ID: DVA:s1-def:L115:child. Exact text matches the existing Gazette collation; the strict under-18 boundary is preserved, and no paragraph child units are invented. Existing Lean predicate IsChild and s 4(1)(a), s 4(4), and s 7 consumer links are documented separately. See source/b1-primary-source-reconciliation-section-1-child-2026-12-24.md.
+
+No Lean code or tests changed; this was a documentation/source-classification increment, so no CI run was initiated. Do not infer whole-definition-use coverage from the existing consumers.
+
+**Next task:** reconcile “close relationship” as the next new section 1 definition. Validate the five listed criteria against the existing exact collation and source hierarchy; preserve the enacted “or” before criterion (e), the court's evaluative “may consider” function, and the unusual grammar without silently rewriting it. Classify the criteria as the definition's internal statutory list, not as cumulative mandatory gates unless the enacted syntax supports that reading. Inspect existing Lean judicial-assessment declarations and consumer links before changing code. Continue on main; no branches or PRs.
