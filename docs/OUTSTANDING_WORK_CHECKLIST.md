@@ -2200,3 +2200,8 @@ Corrected `Section6InterimDischargePermitted`: an exercised discharge must follo
 
 
 **Section 6 court-definition extension — 25 December 2026:** the same A5 link now covers s 6(2) opposed hearing, s 6(2A) interim non-appearance extension/discharge, s 6(2B) no-interim new-date/discharge and s 6(3)(b) protected questioning. Each route is event-conditional; the no-trigger s 6(2A) boundary is tested. Administrative duties under s 6(5)–(6) remain distinct. Expanded code head `eb55176700a621422919bcd640ecc62f3cdfb0b0`; exact-head CI pending.
+
+
+## A5 — Section 1 “court” definition → section 7 order powers — 25 December 2026
+
+`Section7CourtDefinitionLink` now binds s 7(1) prohibition terms and the activated s 7(2) additional-condition, weapon-seizure and peace-officer-accompaniment routes to the same proceeding court and `IsDvaCourt`. Discretionary conditions remain conditional on exercise; the underlying statutory necessity, possession, identity, actor and purpose gates are unchanged. Positive/negative court and no-exercise regressions added. Source note: `source/section-1-court-definition-section-7-order-powers-link-2026-12-25.md`. Code head `0763c8b5c4ca4ec6a96f2896965df8c8259a5149`; exact-head CI pending. Other s 7 court powers and A5 remain open.
