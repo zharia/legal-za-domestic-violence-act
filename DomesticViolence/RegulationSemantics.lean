@@ -1267,6 +1267,83 @@ def Regulation17Compliant (a : Regulation17ProviderApplication) : Prop :=
   a.clerkCapturesApplicationOnICMS ∧
   a.clerkSubmitsApplicationToCourt
 
+/-- Regulations 16 and 17 prescribe filing by hand or electronically;
+the online-portal channel from Regulation 32(10) is not silently imported. -/
+inductive RegulationECSPSubmissionChannel
+  | byHand
+  | electronically
+  deriving DecidableEq, Repr
+
+structure Regulation16FilingIdentityLink where
+  directionIdentity : Nat
+  directionIdentityInAffidavit : Nat
+  providerIdentityInDirection : Nat
+  providerIdentityInAffidavit : Nat
+  caseReferenceInDirection : String
+  caseReferenceInAffidavit : String
+  caseReferenceInICMSCapture : String
+  caseReferenceInCourtSubmission : String
+  affidavitIdentity : Nat
+  affidavitIdentityInICMSCapture : Nat
+  affidavitIdentityInCourtSubmission : Nat
+
+structure Regulation16FilingJoin where
+  affidavit : Regulation16ProviderAffidavit
+  channel : RegulationECSPSubmissionChannel
+  identityLink : Regulation16FilingIdentityLink
+
+def Regulation16FilingIdentityLinked (j : Regulation16FilingJoin) : Prop :=
+  let l := j.identityLink
+  l.directionIdentity = l.directionIdentityInAffidavit ∧
+  l.providerIdentityInDirection = l.providerIdentityInAffidavit ∧
+  l.caseReferenceInDirection = l.caseReferenceInAffidavit ∧
+  l.caseReferenceInDirection = l.caseReferenceInICMSCapture ∧
+  l.caseReferenceInDirection = l.caseReferenceInCourtSubmission ∧
+  l.affidavitIdentity = l.affidavitIdentityInICMSCapture ∧
+  l.affidavitIdentity = l.affidavitIdentityInCourtSubmission
+
+def Regulation16FilingJoinCompliant (j : Regulation16FilingJoin) : Prop :=
+  Regulation16Compliant j.affidavit ∧
+  Regulation16FilingIdentityLinked j
+
+structure Regulation17FilingIdentityLink where
+  directionIdentity : Nat
+  directionIdentityInApplication : Nat
+  providerIdentityInDirection : Nat
+  providerIdentityInApplication : Nat
+  caseReferenceInDirection : String
+  caseReferenceInApplication : String
+  caseReferenceInICMSCapture : String
+  caseReferenceInCourtSubmission : String
+  applicationIdentity : Nat
+  applicationIdentityInICMSCapture : Nat
+  applicationIdentityInCourtSubmission : Nat
+
+inductive Regulation17RequestedRelief
+  | extension
+  | cancellation
+  deriving DecidableEq, Repr
+
+structure Regulation17FilingJoin where
+  application : Regulation17ProviderApplication
+  channel : RegulationECSPSubmissionChannel
+  requestedRelief : Regulation17RequestedRelief
+  identityLink : Regulation17FilingIdentityLink
+
+def Regulation17FilingIdentityLinked (j : Regulation17FilingJoin) : Prop :=
+  let l := j.identityLink
+  l.directionIdentity = l.directionIdentityInApplication ∧
+  l.providerIdentityInDirection = l.providerIdentityInApplication ∧
+  l.caseReferenceInDirection = l.caseReferenceInApplication ∧
+  l.caseReferenceInDirection = l.caseReferenceInICMSCapture ∧
+  l.caseReferenceInDirection = l.caseReferenceInCourtSubmission ∧
+  l.applicationIdentity = l.applicationIdentityInICMSCapture ∧
+  l.applicationIdentity = l.applicationIdentityInCourtSubmission
+
+def Regulation17FilingJoinCompliant (j : Regulation17FilingJoin) : Prop :=
+  Regulation17Compliant j.application ∧
+  Regulation17FilingIdentityLinked j
+
 /-- Regulation 18: Form 20 court request, service/capture, and Form 21
 provider affidavit with court submission. -/
 structure Regulation18AdditionalEvidence where

@@ -19136,4 +19136,100 @@ example : ¬ Regulation15TariffOrderTo32ServiceJoinCompliant
     Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
     IsRegulation32HandServiceActor, regulation11To32ValidInPersonJoin]
 
+
+/-! ## Regulations 16–17 provider filing identity regressions -/
+
+example (channel : RegulationECSPSubmissionChannel) :
+    channel = .byHand ∨ channel = .electronically := by
+  cases channel <;> simp
+
+def regulation16ValidProviderAffidavit : Regulation16ProviderAffidavit :=
+  { affidavitCorrespondsSubstantiallyWithForm18 := True
+    affidavitSentToClerkByHandOrElectronically := True
+    clerkUploadsAndCapturesAffidavitOnICMS := True
+    clerkSubmitsAffidavitToCourt := True }
+
+def regulation16ValidFilingJoin : Regulation16FilingJoin :=
+  { affidavit := regulation16ValidProviderAffidavit
+    channel := .electronically
+    identityLink := {
+      directionIdentity := 1601
+      directionIdentityInAffidavit := 1601
+      providerIdentityInDirection := 501
+      providerIdentityInAffidavit := 501
+      caseReferenceInDirection := "DVA-2026-016"
+      caseReferenceInAffidavit := "DVA-2026-016"
+      caseReferenceInICMSCapture := "DVA-2026-016"
+      caseReferenceInCourtSubmission := "DVA-2026-016"
+      affidavitIdentity := 1801
+      affidavitIdentityInICMSCapture := 1801
+      affidavitIdentityInCourtSubmission := 1801
+    } }
+
+example : Regulation16FilingJoinCompliant regulation16ValidFilingJoin := by
+  simp [Regulation16FilingJoinCompliant, Regulation16Compliant,
+    Regulation16FilingIdentityLinked, regulation16ValidFilingJoin,
+    regulation16ValidProviderAffidavit]
+
+def regulation16WrongProviderIdentity : Regulation16FilingJoin :=
+  { regulation16ValidFilingJoin with
+      identityLink := {
+        regulation16ValidFilingJoin.identityLink with
+        providerIdentityInAffidavit := 999
+      } }
+
+example : ¬ Regulation16FilingJoinCompliant regulation16WrongProviderIdentity := by
+  simp [Regulation16FilingJoinCompliant, Regulation16Compliant,
+    Regulation16FilingIdentityLinked, regulation16WrongProviderIdentity,
+    regulation16ValidFilingJoin, regulation16ValidProviderAffidavit]
+
+def regulation17ValidProviderApplication : Regulation17ProviderApplication :=
+  { affidavitCorrespondsSubstantiallyWithForm19 := True
+    applicationFiledWithClerkByHandOrElectronically := True
+    clerkCapturesApplicationOnICMS := True
+    clerkSubmitsApplicationToCourt := True }
+
+def regulation17ValidExtensionJoin : Regulation17FilingJoin :=
+  { application := regulation17ValidProviderApplication
+    channel := .byHand
+    requestedRelief := .extension
+    identityLink := {
+      directionIdentity := 1701
+      directionIdentityInApplication := 1701
+      providerIdentityInDirection := 501
+      providerIdentityInApplication := 501
+      caseReferenceInDirection := "DVA-2026-017"
+      caseReferenceInApplication := "DVA-2026-017"
+      caseReferenceInICMSCapture := "DVA-2026-017"
+      caseReferenceInCourtSubmission := "DVA-2026-017"
+      applicationIdentity := 1901
+      applicationIdentityInICMSCapture := 1901
+      applicationIdentityInCourtSubmission := 1901
+    } }
+
+example : Regulation17FilingJoinCompliant regulation17ValidExtensionJoin := by
+  simp [Regulation17FilingJoinCompliant, Regulation17Compliant,
+    Regulation17FilingIdentityLinked, regulation17ValidExtensionJoin,
+    regulation17ValidProviderApplication]
+
+def regulation17ValidCancellationJoin : Regulation17FilingJoin :=
+  { regulation17ValidExtensionJoin with requestedRelief := .cancellation }
+
+example : Regulation17FilingJoinCompliant regulation17ValidCancellationJoin := by
+  simp [Regulation17FilingJoinCompliant, Regulation17Compliant,
+    Regulation17FilingIdentityLinked, regulation17ValidCancellationJoin,
+    regulation17ValidExtensionJoin, regulation17ValidProviderApplication]
+
+def regulation17WrongDirectionIdentity : Regulation17FilingJoin :=
+  { regulation17ValidExtensionJoin with
+      identityLink := {
+        regulation17ValidExtensionJoin.identityLink with
+        directionIdentityInApplication := 999
+      } }
+
+example : ¬ Regulation17FilingJoinCompliant regulation17WrongDirectionIdentity := by
+  simp [Regulation17FilingJoinCompliant, Regulation17Compliant,
+    Regulation17FilingIdentityLinked, regulation17WrongDirectionIdentity,
+    regulation17ValidExtensionJoin, regulation17ValidProviderApplication]
+
 end DomesticViolenceAct
