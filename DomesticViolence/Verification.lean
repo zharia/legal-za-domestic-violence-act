@@ -23267,3 +23267,30 @@ example :
           { thirdPartyOutsiderEvidenceValid with complainantIdentity := 99 } } := by
   simp [ThirdPartyAttributionOutsiderLinked, RespondentAttributed,
     DomesticRelationshipOutsiderEstablished, thirdPartyOutsiderEvidenceValid]
+
+/- Each statutory relationship route is independently necessary to the outsider proof. -/
+
+example :
+    ¬ DomesticRelationshipOutsiderEstablished
+      { thirdPartyOutsiderEvidenceValid with noMarriageOrCivilUnionRelationship := False } := by
+  simp [DomesticRelationshipOutsiderEstablished, thirdPartyOutsiderEvidenceValid]
+
+example :
+    ¬ DomesticRelationshipOutsiderEstablished
+      { thirdPartyOutsiderEvidenceValid with noMaritalNatureCohabitation := False } := by
+  simp [DomesticRelationshipOutsiderEstablished, thirdPartyOutsiderEvidenceValid]
+
+example :
+    ¬ DomesticRelationshipOutsiderEstablished
+      { thirdPartyOutsiderEvidenceValid with noParenthoodOrParentalResponsibilityRelationship := False } := by
+  simp [DomesticRelationshipOutsiderEstablished, thirdPartyOutsiderEvidenceValid]
+
+example :
+    ¬ DomesticRelationshipOutsiderEstablished
+      { thirdPartyOutsiderEvidenceValid with noFamilyConsanguinityAffinityOrAdoptionRelationship := False } := by
+  simp [DomesticRelationshipOutsiderEstablished, thirdPartyOutsiderEvidenceValid]
+
+example :
+    ¬ DomesticRelationshipOutsiderEstablished
+      { thirdPartyOutsiderEvidenceValid with noEngagementDatingCustomaryOrIntimateRelationship := False } := by
+  simp [DomesticRelationshipOutsiderEstablished, thirdPartyOutsiderEvidenceValid]
