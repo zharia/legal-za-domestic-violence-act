@@ -2249,3 +2249,8 @@ Code head `fdb3d62d27d9795148f1541ac836620563b8da0c` passed full exact-head CI [
 ## A5 — Section 1 “court” definition → date-versioned section 12 jurisdiction — 25 December 2026
 
 Added `Section12VersionedCourtDefinitionLink`: the date-sensitive original/amended territorial gateway now requires a qualified DVA Magistrates' Court for the same district. Tests cover amended study connection, wrong district, non-Magistrates' Court and pre-commencement study exclusion. Existing alternative cause-of-action gateway is preserved. Source note: `source/section-1-court-definition-section-12-versioned-jurisdiction-link-2026-12-25.md`. Code head `8ab59e23a948434ebb5e68cfc4175fe6624cf9c4`; exact-head CI pending. Wider A5 remains open.
+
+
+## A5 — Section 1 “court” definition → section 15 costs powers — 25 December 2026
+
+Added `Section15DiscretionaryCostsCourtLink` for exercised s 15(1) costs orders and `Section15MandatoryCostsCourtLink` for the s 15(2) final-order/costs-order court identity. Both require the section 1 DVA-court qualification only when their statutory triggers occur. Positive, non-Magistrates' Court, mismatched-court and no-trigger regressions added. Source note: `source/section-1-court-definition-section-15-costs-link-2026-12-25.md`. Code head `4f6b1c5c31a83abd60cb1d693bfda8caed1c2391`; exact-head CI pending. U-076 cross-reference discrepancy and wider A5 remain open.
