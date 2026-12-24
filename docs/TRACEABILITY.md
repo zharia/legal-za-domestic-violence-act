@@ -2329,3 +2329,8 @@ Section 12 versioned court-definition composition is accepted at exact code head
 
 
 Section 15(1)–(2) court-definition composition is accepted at exact code head `4f6b1c5c31a83abd60cb1d693bfda8caed1c2391); full build and executable inventory passed in [51686104347](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51686104347). The s 15(2)(c)–(d) enacted-reference anomaly remains unresolved under U-076.
+
+
+### Section 17(1)(a) — issued section 7 order-term breach continuity
+
+`Section17Section7OrderBreachLink` now composes the s 17(1)(a) offence predicate with an issued s 7 protection order, the included order term, the same protection-order identity, the same term identity and the same respondent identity. It does not import this linkage into s 17(1)(b)–(d), determine criminal fault or resolve the proof standard. Source: `source/section-17-1-a-issued-order-term-breach-link-2026-12-25.md`. Exact-head CI pending.
