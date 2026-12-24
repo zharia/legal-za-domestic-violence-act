@@ -8921,6 +8921,7 @@ def section5bValidCourtLink : Section5BCourtDefinitionLink :=
 
 def section5bValidAdjournment : Section5BAdjournmentFacts :=
   { section4ApplicationMade := True
+    electronicCommunicationUsedToCommitDomesticViolence := True
     necessaryToDetermineWhetherRespondentDisclosedCommunication := True
     courtAdjournsProceedings := True }
 
@@ -8947,6 +8948,16 @@ example : ¬ Section5BAdjournmentCourtDefinitionCompliant
     section5bMismatchedCourtLink section5bValidAdjournment := by
   simp [Section5BAdjournmentCourtDefinitionCompliant,
     section5bMismatchedCourtLink, section5bValidAdjournment,
+    Section5BCourtDefinitionLinked, IsDvaCourt]
+
+def section5bNoQualifyingElectronicCommunication : Section5BAdjournmentFacts :=
+  { section5bValidAdjournment with
+      electronicCommunicationUsedToCommitDomesticViolence := False }
+
+example : ¬ Section5BAdjournmentCourtDefinitionCompliant
+    section5bValidCourtLink section5bNoQualifyingElectronicCommunication := by
+  simp [Section5BAdjournmentCourtDefinitionCompliant,
+    section5bValidCourtLink, section5bNoQualifyingElectronicCommunication,
     Section5BCourtDefinitionLinked, IsDvaCourt]
 
 def section5bNoAdjournment : Section5BAdjournmentFacts :=
