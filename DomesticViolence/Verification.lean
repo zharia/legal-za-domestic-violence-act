@@ -11761,29 +11761,156 @@ example :
         electronicCopiesNeedNotBeCertified := True } := by
   simp [Regulation27Compliant]
 
-example :
-    Regulation28Compliant
-      { noticeCorrespondsSubstantiallyWithForm36 := True
-        noticeCapturedOnICMS := True
-        sapsMemberFilesCopyInDocketForProsecutorByHearingDate := True
-        sapsMemberSendsCopyToProtectionOrderClerk := True
-        respondentFailsToAppearOrRemain := False
-        failureConstitutesOffence := False
-        courtSatisfiedDuplicateNoticeProvesFailure := False
-        courtIssuesWarrantForArrest := False } := by
-  simp [Regulation28Compliant]
+def regulation28ValidForm36 : Regulation28Form36Content :=
+  { identifiesCourtAndCase := True
+    identifiesRespondent := True
+    specifiesPersonalAppearance := True
+    specifiesHearingPlaceDateAndTime := True
+    identifiesSection17_1_aCharge := True
+    statesDatePlaceAndDistrictOfAllegedContravention := True
+    statesParticularsOfAllegedContravention := True
+    memberCertifiesHandingOriginalToRespondent := True
+    memberCertifiesExplanationToRespondent := True }
 
-example :
-    Regulation28Compliant
-      { noticeCorrespondsSubstantiallyWithForm36 := True
-        noticeCapturedOnICMS := True
-        sapsMemberFilesCopyInDocketForProsecutorByHearingDate := True
-        sapsMemberSendsCopyToProtectionOrderClerk := True
-        respondentFailsToAppearOrRemain := True
-        failureConstitutesOffence := True
-        courtSatisfiedDuplicateNoticeProvesFailure := True
-        courtIssuesWarrantForArrest := True } := by
-  simp [Regulation28Compliant]
+def regulation28ValidNotice : Regulation28WrittenNotice :=
+  { form36 := regulation28ValidForm36
+    noticeCorrespondsSubstantiallyWithForm36 := True
+    noticeCapturedOnICMS := True
+    sapsMemberFilesCopyInDocketForProsecutorByHearingDate := True
+    sapsMemberSendsCopyToProtectionOrderClerk := True
+    clerkCopyDeliveryMode := .electronic }
+
+example : Regulation28Compliant regulation28ValidNotice := by
+  simp [Regulation28Compliant, Regulation28Form36ContentComplete,
+    regulation28ValidNotice, regulation28ValidForm36]
+
+def regulation28ValidFailure : Regulation28FailureFacts :=
+  { failedToAppearAtSpecifiedPlaceDateTime := True
+    failedToRemainInAttendance := False
+    convicted := True
+    fineImposed := False
+    imprisonmentImposed := True
+    imprisonmentYears := 1 }
+
+example : Regulation28OffenceEstablished regulation28ValidFailure := by
+  simp [Regulation28OffenceEstablished, regulation28ValidFailure]
+
+example : Regulation28SentenceLawful regulation28ValidFailure := by
+  simp [Regulation28SentenceLawful, regulation28ValidFailure]
+
+def regulation28OverlongSentence : Regulation28FailureFacts :=
+  { regulation28ValidFailure with imprisonmentYears := 2 }
+
+example : ¬ Regulation28SentenceLawful regulation28OverlongSentence := by
+  simp [Regulation28SentenceLawful, regulation28OverlongSentence]
+
+def regulation28NoAttendanceFailure : Regulation28FailureFacts :=
+  { regulation28ValidFailure with
+      failedToAppearAtSpecifiedPlaceDateTime := False
+      failedToRemainInAttendance := False }
+
+example : ¬ Regulation28OffenceEstablished regulation28NoAttendanceFailure := by
+  simp [Regulation28OffenceEstablished, regulation28NoAttendanceFailure]
+
+def regulation28ValidWarrant : Regulation28WarrantFacts :=
+  { duplicateNoticeIdentity := 2800
+    duplicateNoticeIsOfSameNotice := True
+    duplicateNoticeShowsOriginalHandedToRespondent := True
+    duplicateNoticeShowsFailureToAppearAtSpecifiedPlaceDateTime := True
+    duplicateNoticeShowsFailureToRemain := False
+    courtSatisfiedFromDuplicateNotice := True
+    courtElectsToIssueWarrant := True }
+
+example : Regulation28WarrantGatewaySatisfied regulation28ValidWarrant := by
+  simp [Regulation28WarrantGatewaySatisfied, regulation28ValidWarrant]
+
+example : Regulation28WarrantIssueLawful regulation28ValidWarrant := by
+  simp [Regulation28WarrantIssueLawful, Regulation28WarrantGatewaySatisfied,
+    regulation28ValidWarrant]
+
+/-- A court may decline to issue a warrant even when the gateway is met. -/
+def regulation28CourtDeclinesWarrant : Regulation28WarrantFacts :=
+  { regulation28ValidWarrant with courtElectsToIssueWarrant := False }
+
+example : Regulation28WarrantIssueLawful regulation28CourtDeclinesWarrant := by
+  simp [Regulation28WarrantIssueLawful, regulation28CourtDeclinesWarrant]
+
+def regulation28WrongNoticeForDuplicate : Regulation28WarrantFacts :=
+  { regulation28ValidWarrant with duplicateNoticeIsOfSameNotice := False }
+
+example : ¬ Regulation28WarrantIssueLawful regulation28WrongNoticeForDuplicate := by
+  simp [Regulation28WarrantIssueLawful, Regulation28WarrantGatewaySatisfied,
+    regulation28WrongNoticeForDuplicate]
+
+def regulation28NoHandingProof : Regulation28WarrantFacts :=
+  { regulation28ValidWarrant with
+      duplicateNoticeShowsOriginalHandedToRespondent := False }
+
+example : ¬ Regulation28WarrantIssueLawful regulation28NoHandingProof := by
+  simp [Regulation28WarrantIssueLawful, Regulation28WarrantGatewaySatisfied,
+    regulation28NoHandingProof]
+
+def regulation28ValidIntegratedNotice : Regulation28IntegratedNotice :=
+  { notice := regulation28ValidNotice
+    identity := {
+      caseIdentity := 280
+      caseIdentityInNotice := 280
+      caseIdentityInDocket := 280
+      caseIdentityInClerkCopy := 280
+      respondentIdentity := 281
+      respondentIdentityInNotice := 281
+      respondentIdentityInHandingCertificate := 281
+      respondentIdentityInDuplicateNotice := 281
+      policeMemberIdentity := 282
+      policeMemberIdentityInHandingCertificate := 282
+      policeMemberIdentityInExplanationCertificate := 282
+      hearingIdentity := 283
+      hearingIdentityInNotice := 283
+      hearingIdentityInDocket := 283
+      noticeIdentity := 284
+      noticeIdentityInICMS := 284
+      noticeIdentityInDocket := 284
+      noticeIdentityInClerkCopy := 284
+      noticeIdentityInDuplicate := 284 }
+    warrant := regulation28ValidWarrant }
+
+example : Regulation28IntegratedNoticeCompliant
+    regulation28ValidIntegratedNotice := by
+  simp [Regulation28IntegratedNoticeCompliant, Regulation28Compliant,
+    Regulation28Form36ContentComplete, Regulation28IdentityLinked,
+    Regulation28WarrantIssueLawful, Regulation28WarrantGatewaySatisfied,
+    regulation28ValidIntegratedNotice, regulation28ValidNotice,
+    regulation28ValidForm36, regulation28ValidWarrant]
+
+def regulation28SubstitutedRespondent : Regulation28IntegratedNotice :=
+  { regulation28ValidIntegratedNotice with
+      identity := {
+        regulation28ValidIntegratedNotice.identity with
+        respondentIdentityInDuplicateNotice := 999 } }
+
+example : ¬ Regulation28IdentityLinked regulation28SubstitutedRespondent := by
+  simp [Regulation28IdentityLinked, regulation28SubstitutedRespondent,
+    regulation28ValidIntegratedNotice]
+
+def regulation28MissingForm36Time : Regulation28WrittenNotice :=
+  { regulation28ValidNotice with
+      form36 := { regulation28ValidForm36 with
+        specifiesHearingPlaceDateAndTime := False } }
+
+example : ¬ Regulation28Compliant regulation28MissingForm36Time := by
+  simp [Regulation28Compliant, Regulation28Form36ContentComplete,
+    regulation28MissingForm36Time, regulation28ValidNotice,
+    regulation28ValidForm36]
+
+def regulation28NoICMSCapture : Regulation28WrittenNotice :=
+  { regulation28ValidNotice with noticeCapturedOnICMS := False }
+
+example : ¬ Regulation28Compliant regulation28NoICMSCapture := by
+  simp [Regulation28Compliant, regulation28NoICMSCapture,
+    regulation28ValidNotice, regulation28ValidForm36,
+    Regulation28Form36ContentComplete]
+
+
 
 example :
     Regulation29Compliant
@@ -21196,5 +21323,8 @@ example : ¬ Regulation27Compliant regulation27AffidavitNotHandedToPolice := by
   simp [Regulation27Compliant, regulation27AffidavitNotHandedToPolice,
     regulation27ValidPaperBreach]
 
+
+
+/-! ## Regulation 28 Form 36 and warrant-discretion regressions -/
 
 end DomesticViolenceAct

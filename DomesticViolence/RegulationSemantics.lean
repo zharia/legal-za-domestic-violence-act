@@ -1691,25 +1691,144 @@ def Regulation27BreachReportJoinCompliant
   Regulation27Compliant j.affidavit ∧
   Regulation27BreachIdentityLinked j
 
-/-- Regulation 28: Form 36 notice, ICMS/docket filing and conditional
-offence/warrant consequences for failure to appear or remain. -/
+inductive Regulation28DocumentDeliveryMode
+  | hand
+  | electronic
+  deriving DecidableEq, Repr
+
+/-- Form 36 facts that must be present in the notice: court/case,
+respondent particulars, personal attendance, hearing date/time, and the
+section 17(1)(a) charge particulars. -/
+structure Regulation28Form36Content where
+  identifiesCourtAndCase : Prop
+  identifiesRespondent : Prop
+  specifiesPersonalAppearance : Prop
+  specifiesHearingPlaceDateAndTime : Prop
+  identifiesSection17_1_aCharge : Prop
+  statesDatePlaceAndDistrictOfAllegedContravention : Prop
+  statesParticularsOfAllegedContravention : Prop
+  memberCertifiesHandingOriginalToRespondent : Prop
+  memberCertifiesExplanationToRespondent : Prop
+
+def Regulation28Form36ContentComplete (f : Regulation28Form36Content) : Prop :=
+  f.identifiesCourtAndCase ∧
+  f.identifiesRespondent ∧
+  f.specifiesPersonalAppearance ∧
+  f.specifiesHearingPlaceDateAndTime ∧
+  f.identifiesSection17_1_aCharge ∧
+  f.statesDatePlaceAndDistrictOfAllegedContravention ∧
+  f.statesParticularsOfAllegedContravention ∧
+  f.memberCertifiesHandingOriginalToRespondent ∧
+  f.memberCertifiesExplanationToRespondent
+
+/-- Regulation 28(1)–(2): Form 36 notice, ICMS capture and the two
+separate SAPS filing/delivery duties. -/
 structure Regulation28WrittenNotice where
+  form36 : Regulation28Form36Content
   noticeCorrespondsSubstantiallyWithForm36 : Prop
   noticeCapturedOnICMS : Prop
   sapsMemberFilesCopyInDocketForProsecutorByHearingDate : Prop
   sapsMemberSendsCopyToProtectionOrderClerk : Prop
-  respondentFailsToAppearOrRemain : Prop
-  failureConstitutesOffence : Prop
-  courtSatisfiedDuplicateNoticeProvesFailure : Prop
-  courtIssuesWarrantForArrest : Prop
+  clerkCopyDeliveryMode : Regulation28DocumentDeliveryMode
 
 def Regulation28Compliant (n : Regulation28WrittenNotice) : Prop :=
+  Regulation28Form36ContentComplete n.form36 ∧
   n.noticeCorrespondsSubstantiallyWithForm36 ∧
   n.noticeCapturedOnICMS ∧
   n.sapsMemberFilesCopyInDocketForProsecutorByHearingDate ∧
-  n.sapsMemberSendsCopyToProtectionOrderClerk ∧
-  (n.respondentFailsToAppearOrRemain → n.failureConstitutesOffence) ∧
-  (n.courtSatisfiedDuplicateNoticeProvesFailure → n.courtIssuesWarrantForArrest)
+  n.sapsMemberSendsCopyToProtectionOrderClerk
+
+/-- Regulation 28(3): failure to appear at the specified place/date/time,
+or failure to remain in attendance, constitutes an offence. Conviction
+and sentence are subsequent events; imprisonment may not exceed one year. -/
+structure Regulation28FailureFacts where
+  failedToAppearAtSpecifiedPlaceDateTime : Prop
+  failedToRemainInAttendance : Prop
+  convicted : Prop
+  fineImposed : Prop
+  imprisonmentImposed : Prop
+  imprisonmentYears : Nat
+
+def Regulation28OffenceEstablished (f : Regulation28FailureFacts) : Prop :=
+  f.failedToAppearAtSpecifiedPlaceDateTime ∨ f.failedToRemainInAttendance
+
+def Regulation28SentenceLawful (f : Regulation28FailureFacts) : Prop :=
+  f.convicted →
+    ((f.fineImposed ∨ f.imprisonmentImposed) ∧
+      (f.imprisonmentImposed → f.imprisonmentYears ≤ 1))
+
+/-- Regulation 28(4): the court has a discretion, not a duty, to issue a
+warrant. Its statutory gateway requires satisfaction from the duplicate
+notice that the original was handed to the respondent and that the
+respondent failed to appear or failed to remain. -/
+structure Regulation28WarrantFacts where
+  duplicateNoticeIdentity : Nat
+  duplicateNoticeIsOfSameNotice : Prop
+  duplicateNoticeShowsOriginalHandedToRespondent : Prop
+  duplicateNoticeShowsFailureToAppearAtSpecifiedPlaceDateTime : Prop
+  duplicateNoticeShowsFailureToRemain : Prop
+  courtSatisfiedFromDuplicateNotice : Prop
+  courtElectsToIssueWarrant : Prop
+
+def Regulation28WarrantGatewaySatisfied (w : Regulation28WarrantFacts) : Prop :=
+  w.duplicateNoticeIsOfSameNotice ∧
+  w.duplicateNoticeShowsOriginalHandedToRespondent ∧
+  (w.duplicateNoticeShowsFailureToAppearAtSpecifiedPlaceDateTime ∨
+    w.duplicateNoticeShowsFailureToRemain) ∧
+  w.courtSatisfiedFromDuplicateNotice
+
+def Regulation28WarrantIssueLawful (w : Regulation28WarrantFacts) : Prop :=
+  w.courtElectsToIssueWarrant → Regulation28WarrantGatewaySatisfied w
+
+structure Regulation28IdentityLink where
+  caseIdentity : Nat
+  caseIdentityInNotice : Nat
+  caseIdentityInDocket : Nat
+  caseIdentityInClerkCopy : Nat
+  respondentIdentity : Nat
+  respondentIdentityInNotice : Nat
+  respondentIdentityInHandingCertificate : Nat
+  respondentIdentityInDuplicateNotice : Nat
+  policeMemberIdentity : Nat
+  policeMemberIdentityInHandingCertificate : Nat
+  policeMemberIdentityInExplanationCertificate : Nat
+  hearingIdentity : Nat
+  hearingIdentityInNotice : Nat
+  hearingIdentityInDocket : Nat
+  noticeIdentity : Nat
+  noticeIdentityInICMS : Nat
+  noticeIdentityInDocket : Nat
+  noticeIdentityInClerkCopy : Nat
+  noticeIdentityInDuplicate : Nat
+
+structure Regulation28IntegratedNotice where
+  notice : Regulation28WrittenNotice
+  identity : Regulation28IdentityLink
+  warrant : Regulation28WarrantFacts
+
+def Regulation28IdentityLinked (j : Regulation28IntegratedNotice) : Prop :=
+  let i := j.identity
+  i.caseIdentity = i.caseIdentityInNotice ∧
+  i.caseIdentity = i.caseIdentityInDocket ∧
+  i.caseIdentity = i.caseIdentityInClerkCopy ∧
+  i.respondentIdentity = i.respondentIdentityInNotice ∧
+  i.respondentIdentity = i.respondentIdentityInHandingCertificate ∧
+  i.respondentIdentity = i.respondentIdentityInDuplicateNotice ∧
+  i.policeMemberIdentity = i.policeMemberIdentityInHandingCertificate ∧
+  i.policeMemberIdentity = i.policeMemberIdentityInExplanationCertificate ∧
+  i.hearingIdentity = i.hearingIdentityInNotice ∧
+  i.hearingIdentity = i.hearingIdentityInDocket ∧
+  i.noticeIdentity = i.noticeIdentityInICMS ∧
+  i.noticeIdentity = i.noticeIdentityInDocket ∧
+  i.noticeIdentity = i.noticeIdentityInClerkCopy ∧
+  i.noticeIdentity = i.noticeIdentityInDuplicate ∧
+  j.warrant.duplicateNoticeIdentity = i.noticeIdentity
+
+def Regulation28IntegratedNoticeCompliant
+    (j : Regulation28IntegratedNotice) : Prop :=
+  Regulation28Compliant j.notice ∧
+  Regulation28IdentityLinked j ∧
+  Regulation28WarrantIssueLawful j.warrant
 
 /-- Regulation 29: Form 37 notification to the station commander for the
 respondent's relevant area and the National Commissioner within 24 hours. -/
