@@ -24,3 +24,8 @@ The court identity is an in-model correlation token; it does not authenticate a 
 ## Verification
 
 Code head: `d60f8d202eb93dc7b07eb5c04fd47b5ce7ceb818`. Exact-head CI pending. This closes only the s 10(1)(a) court-definition use; opposition, merits, notices and other s 10 court uses remain distinct.
+
+
+## Exact-head verification — 25 December 2026
+
+The exact code head `d60f8d202eb93dc7b07eb5c04fd47b5ce7ceb818` passed full CI [51684261580](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51684261580), including the executable model inventory. This accepts the bounded s 10(1)(a) court-definition link; the rest of s 10 and the wider A5 audit remain open.
