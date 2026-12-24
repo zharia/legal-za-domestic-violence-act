@@ -28,3 +28,8 @@ Positive same-affidavit/same-complainant case. Negative cases reject a mismatche
 ## Verification
 
 Code head: `314e56d903f939761ea23a91aead63d1b1746935`. Exact-head CI queued. This closes only the s 8(4)(a) affidavit linkage; the declaration alternative's document/application identity and criminal proof boundaries remain open.
+
+
+## Companion declaration route
+
+The declaration alternative is now separately represented by `Section17ApplicationDeclarationEvidence`, `Section17ApplicationDeclarationFalseStatementLink` and `Section17ApplicationDeclarationLinkedOffenceCommitted`. It joins a post-3-April-2024 declaration to the same DVA application and declarant, while inheriting material-falsity and wilfulness from the versioned offence predicate. See `source/section-17-1-d-declaration-application-identity-link-2026-12-25.md`. Combined code head: `7a04203c82cfdd08350a0ca40e49d426addf2f39`; exact-head CI pending.
