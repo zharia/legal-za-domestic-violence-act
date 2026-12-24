@@ -20634,4 +20634,123 @@ example : ¬ Regulation24PartyServiceJoinCompliant
     regulation11To32ValidInPersonJoin]
 
 
+
+
+/-! ## Regulation 24 non-service and alternative-service regressions -/
+
+def regulation24ValidAlternativeNotice : Regulation24ExtendedDateNotice :=
+  { regulation24Extended with
+      clerkUnableToServeOneOrBothParties := True
+      form40NonServiceReturnCompleted := True
+      form41AlternativeServiceRequestCompleted := True
+      clerkApproachesCourtForAlternativeService := True
+      forms40And41CapturedOnICMSAndRepositoryAfterService := True }
+
+def regulation24ValidAlternativeFacts : Regulation32NonServiceAndAlternative :=
+  { regulation23ValidAlternativeNonServiceFacts with
+      handServiceRequired := True }
+
+def regulation24ValidAlternativeJoin : Regulation24AlternativeServiceJoin :=
+  { notice := regulation24ValidAlternativeNotice
+    recipient := .respondent
+    authority := {
+      regulation11To32ValidInPersonJoin.authority with
+      actor := .clerkOfCourt
+      specialHandServiceDocument := False
+      otherwiseSpecifiedByActOrRegulations := False
+      clerkServesByCertifiedCopyOrElectronicService := True
+      certifiedCopyHandedToPersonServed := True
+    }
+    nonServiceReturn := regulation23ValidAlternativeNonServiceReturn
+    electronicProof := regulation11To32ValidInPersonJoin.electronicProof
+    nonServiceAndAlternative := regulation24ValidAlternativeFacts
+    amendedDocument := regulation11To32ValidInPersonJoin.amendedDocument
+    identityLink := {
+      serviceEventIdentity := 2402
+      returnEventIdentity := 2402
+      caseReferenceInNotice := "DVA-24-001"
+      caseReferenceInReturn := "DVA-24-001"
+      interimOrderIdentityInNotice := 240
+      interimOrderIdentityInServiceRecord := 240
+      form31IdentityInNotice := some 241
+      form31IdentityInServiceRecord := some 241
+      form32IdentityInNotice := some 242
+      form32IdentityInServiceRecord := some 242
+      partyIdentityInNotice := 200
+      partyIdentityInNonServiceReturn := 200
+      serviceRequesterIdentityInNotice := 100
+      serviceRequesterIdentityInNotification := 100
+      serviceRequesterIdentityInForm41 := 100
+      alternativeRequestIdentity := 2441
+      alternativeRequestIdentityInForm41 := 2441
+      alternativeOrderIdentity := 2442
+      alternativeOrderIdentityInForm42 := 2442
+    } }
+
+example : Regulation24AlternativeServiceJoinCompliant
+    regulation24ValidAlternativeJoin := by
+  simp [Regulation24AlternativeServiceJoinCompliant,
+    Regulation24AlternativeServiceIdentityLinked,
+    Regulation24Compliant, Regulation24FormsRequired,
+    Regulation32Compliant, Regulation32AuthorityCompliant,
+    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
+    LikelihoodAssessment.ServiceRequesterDetermined,
+    IsRegulation32HandServiceActor, regulation24ValidAlternativeJoin,
+    regulation24ValidAlternativeNotice, regulation24Extended,
+    regulation24DischargeOnly, regulation24NoChange,
+    regulation24ValidAlternativeFacts,
+    regulation23ValidAlternativeNonServiceReturn,
+    regulation23ValidAlternativeNonServiceFacts,
+    regulation11To32ValidInPersonJoin]
+
+def regulation24AlternativeWrongRequester : Regulation24AlternativeServiceJoin :=
+  { regulation24ValidAlternativeJoin with
+      identityLink := {
+        regulation24ValidAlternativeJoin.identityLink with
+        serviceRequesterIdentityInForm41 := 999
+      } }
+
+example : ¬ Regulation24AlternativeServiceJoinCompliant
+    regulation24AlternativeWrongRequester := by
+  simp [Regulation24AlternativeServiceJoinCompliant,
+    Regulation24AlternativeServiceIdentityLinked,
+    Regulation24Compliant, Regulation24FormsRequired,
+    Regulation32Compliant, Regulation32AuthorityCompliant,
+    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
+    LikelihoodAssessment.ServiceRequesterDetermined,
+    IsRegulation32HandServiceActor, regulation24AlternativeWrongRequester,
+    regulation24ValidAlternativeJoin, regulation24ValidAlternativeNotice,
+    regulation24Extended, regulation24DischargeOnly, regulation24NoChange,
+    regulation24ValidAlternativeFacts,
+    regulation23ValidAlternativeNonServiceReturn,
+    regulation23ValidAlternativeNonServiceFacts,
+    regulation11To32ValidInPersonJoin]
+
+def regulation24AlternativeMissingForm41Capture : Regulation24AlternativeServiceJoin :=
+  { regulation24ValidAlternativeJoin with
+      notice := {
+        regulation24ValidAlternativeJoin.notice with
+        forms40And41CapturedOnICMSAndRepositoryAfterService := False
+      } }
+
+example : ¬ Regulation24AlternativeServiceJoinCompliant
+    regulation24AlternativeMissingForm41Capture := by
+  simp [Regulation24AlternativeServiceJoinCompliant,
+    Regulation24AlternativeServiceIdentityLinked,
+    Regulation24Compliant, Regulation24FormsRequired,
+    Regulation32Compliant, Regulation32AuthorityCompliant,
+    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
+    LikelihoodAssessment.ServiceRequesterDetermined,
+    IsRegulation32HandServiceActor, regulation24AlternativeMissingForm41Capture,
+    regulation24ValidAlternativeJoin, regulation24ValidAlternativeNotice,
+    regulation24Extended, regulation24DischargeOnly, regulation24NoChange,
+    regulation24ValidAlternativeFacts,
+    regulation23ValidAlternativeNonServiceReturn,
+    regulation23ValidAlternativeNonServiceFacts,
+    regulation11To32ValidInPersonJoin]
+
+
 end DomesticViolenceAct

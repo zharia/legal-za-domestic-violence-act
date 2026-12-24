@@ -2047,6 +2047,81 @@ def Regulation24PartyServiceJoinCompliant
   ¬ j.serviceReturn.nonServiceOccurred ∧
   Regulation24PartyServiceIdentityLinked j
 
+structure Regulation24AlternativeServiceIdentityLink where
+  serviceEventIdentity : Nat
+  returnEventIdentity : Nat
+  caseReferenceInNotice : String
+  caseReferenceInReturn : String
+  interimOrderIdentityInNotice : Nat
+  interimOrderIdentityInServiceRecord : Nat
+  form31IdentityInNotice : Option Nat
+  form31IdentityInServiceRecord : Option Nat
+  form32IdentityInNotice : Option Nat
+  form32IdentityInServiceRecord : Option Nat
+  partyIdentityInNotice : Nat
+  partyIdentityInNonServiceReturn : Nat
+  serviceRequesterIdentityInNotice : Nat
+  serviceRequesterIdentityInNotification : Nat
+  serviceRequesterIdentityInForm41 : Nat
+  alternativeRequestIdentity : Nat
+  alternativeRequestIdentityInForm41 : Nat
+  alternativeOrderIdentity : Nat
+  alternativeOrderIdentityInForm42 : Nat
+
+structure Regulation24AlternativeServiceJoin where
+  notice : Regulation24ExtendedDateNotice
+  recipient : Regulation24ServiceRecipient
+  authority : Regulation32ServiceAuthority
+  nonServiceReturn : Regulation32ServiceReturn
+  electronicProof : Regulation32ElectronicProof
+  nonServiceAndAlternative : Regulation32NonServiceAndAlternative
+  amendedDocument : Regulation32AmendedDocument
+  identityLink : Regulation24AlternativeServiceIdentityLink
+
+def Regulation24AlternativeServiceIdentityLinked
+    (j : Regulation24AlternativeServiceJoin) : Prop :=
+  let l := j.identityLink
+  l.caseReferenceInNotice = l.caseReferenceInReturn ∧
+  l.interimOrderIdentityInNotice = l.interimOrderIdentityInServiceRecord ∧
+  (j.notice.interimOrderExtendedOrDischarged →
+    (l.form31IdentityInNotice.isSome ∧
+     l.form31IdentityInNotice = l.form31IdentityInServiceRecord)) ∧
+  (¬ j.notice.interimOrderExtendedOrDischarged →
+    (l.form31IdentityInNotice = none ∧
+     l.form31IdentityInServiceRecord = none)) ∧
+  (j.notice.interimOrderExtended →
+    (l.form32IdentityInNotice.isSome ∧
+     l.form32IdentityInNotice = l.form32IdentityInServiceRecord)) ∧
+  (¬ j.notice.interimOrderExtended →
+    (l.form32IdentityInNotice = none ∧
+     l.form32IdentityInServiceRecord = none)) ∧
+  l.partyIdentityInNotice = l.partyIdentityInNonServiceReturn ∧
+  l.serviceRequesterIdentityInNotice =
+    l.serviceRequesterIdentityInNotification ∧
+  l.serviceRequesterIdentityInNotice = l.serviceRequesterIdentityInForm41 ∧
+  l.alternativeRequestIdentity = l.alternativeRequestIdentityInForm41 ∧
+  l.alternativeOrderIdentity = l.alternativeOrderIdentityInForm42 ∧
+  l.serviceEventIdentity = l.returnEventIdentity
+
+def Regulation24AlternativeServiceJoinCompliant
+    (j : Regulation24AlternativeServiceJoin) : Prop :=
+  Regulation24Compliant j.notice ∧
+  Regulation24FormsRequired j.notice ∧
+  j.notice.clerkUnableToServeOneOrBothParties ∧
+  j.authority.actor = .clerkOfCourt ∧
+  Regulation32Compliant j.authority j.nonServiceReturn j.electronicProof
+    j.nonServiceAndAlternative j.amendedDocument ∧
+  ¬ j.nonServiceReturn.serviceOccurred ∧
+  j.nonServiceReturn.nonServiceOccurred ∧
+  j.nonServiceAndAlternative.personCannotBeServedByAnyPermittedMeans ∧
+  j.nonServiceAndAlternative.clerkImmediatelyNotifiesPersonRequiringServiceForSubstitutedService ∧
+  j.nonServiceAndAlternative.alternativeServiceRequested ∧
+  j.nonServiceAndAlternative.requestCorrespondsSubstantiallyWithForm41 ∧
+  j.nonServiceAndAlternative.proposedServiceLikelihoodAssessment.ServiceRequesterDetermined ∧
+  j.nonServiceAndAlternative.courtAuthorisesAlternativeService ∧
+  j.nonServiceAndAlternative.courtOrderCorrespondsSubstantiallyWithForm42 ∧
+  Regulation24AlternativeServiceIdentityLinked j
+
 /-- Identity continuity across Regulation 11's service bundle and the
 common Regulation 32 return/proof records. The intended respondent remains
 the same person across the interim order, application, supporting affidavit
