@@ -80,3 +80,15 @@ Before adding further provenance code:
 6. add positive/negative tests for wrong-stage substitution, wrong-item record inclusion, optional affidavit absence, oral-evidence acceptance and the court's discretion not to receive additional evidence.
 
 **Disposition:** this audit advances U-087 source anchoring but does not close it. No new provenance code is added in this tranche. Source hierarchy and commencement gates A1/A3 remain open, and the s 6A repository commencement/operability boundary is expressly reserved.
+
+
+## Implementation update — staged evidence lifecycle (24 December 2026)
+
+The source-boundary requirements above now have a first Lean implementation tranche:
+
+- `DvaEvidenceForm` distinguishes affidavit from oral evidence without asserting a universal prescribed form.
+- `DvaEvidenceLifecycleStage` distinguishes application accompaniment, s 5(1) initial consideration and s 6 hearing.
+- `Section5AdditionalEvidenceLifecycleLink` preserves discretionary receipt. If additional evidence is received, a form must be specified and the received item must be the same item recorded at the s 5(1) stage.
+- `Section6FurtherEvidenceLifecycleLink` applies only where the court directs further hearing evidence. If it is adduced, the same item must form part of the proceedings record at the s 6 hearing stage.
+
+Regression examples cover oral evidence at s 5(1), oral and affidavit evidence at s 6, wrong-stage substitution, wrong-item record inclusion, no s 5 receipt and no s 6 direction. These are process-stage and item-correlation contracts only. They do not assert authenticity, admissibility, truth, judicial weight, evidential sufficiency or final findings. U-087 remains OPEN pending exact-head CI, wider source/consumer reconciliation and separate modelling of any further source-supported provenance.
