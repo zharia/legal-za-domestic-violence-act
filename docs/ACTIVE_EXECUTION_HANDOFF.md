@@ -641,3 +641,8 @@ The prior use of classical decide was not sufficient because Lean could not redu
 ### Latest section 9 CI correction
 
 The local simp proof for the wrong-owner regression now unfolds both the wrong-recipient record and its intermediate valid-owner record. Latest code head: 5eeb7e09bf4fb0f87362da65d3505ebe55ee89ec. Exact-head run [51622924166](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51622924166): formalisation build passed; model inventory remains in progress. Full CI acceptance is still open.
+
+
+### Section 9 exact-head CI acceptance
+
+**PASS:** [CI run 51622924166](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51622924166) at code head 5eeb7e09bf4fb0f87362da65d3505ebe55ee89ec. The full job passed, including the formalisation build and model inventory. This accepts the section 9 forfeiture, retention/return and weapon identity regression suite at that exact code head. It does not complete section 9 or AR-059–061. Next: continue with the paragraph (a) SAPS/FCA record-referral event chain, then the bounded s 9(4) FCA s 102 interface, without conflating the two.
