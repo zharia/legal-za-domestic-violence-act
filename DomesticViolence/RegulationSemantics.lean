@@ -266,6 +266,87 @@ theorem regulation7_post_r5966_form6a_matches_application
     f.form6AApplicationIdentity = f.applicationIdentity :=
   (h.2 hCurrent).1
 
+
+/-! Regulation 7(1A) information-flow integration.
+
+The earlier model established the legal prohibition and a generic bundle
+invariant independently. This link joins the office-use record and the
+respondent-service bundle to the same application identity, so a compliant
+standalone empty bundle cannot be substituted from another proceeding. -/
+
+structure Regulation7Form6AInformationFlow where
+  application : Regulation7VersionedApplicationFacts
+  officeUseApplicationIdentity : Nat
+  respondentServiceApplicationIdentity : Nat
+  officeUseRecord : Form6AInformationBundle
+  respondentServiceBundle : Form6AInformationBundle
+
+def Regulation7Form6AInformationFlowCompliant
+    (flow : Regulation7Form6AInformationFlow) : Prop :=
+  Regulation7VersionedApplicationCompliant flow.application ∧
+    (RegulationDateOnOrAfter flow.application.applicationDate
+        ⟨2025,3,7⟩ →
+      (flow.officeUseApplicationIdentity =
+          flow.application.applicationIdentity ∧
+       flow.respondentServiceApplicationIdentity =
+          flow.application.applicationIdentity ∧
+       flow.officeUseRecord.destination = .officeUseRecord ∧
+       flow.respondentServiceBundle.destination =
+          .respondentServiceBundle ∧
+       Form6AInformationBundle.Compliant flow.officeUseRecord ∧
+       Form6AInformationBundle.Compliant flow.respondentServiceBundle))
+
+theorem regulation7_form6a_flow_uses_same_application_identity
+    (flow : Regulation7Form6AInformationFlow)
+    (h : Regulation7Form6AInformationFlowCompliant flow)
+    (hCurrent : RegulationDateOnOrAfter
+      flow.application.applicationDate ⟨2025,3,7⟩) :
+    flow.officeUseApplicationIdentity =
+        flow.application.applicationIdentity ∧
+      flow.respondentServiceApplicationIdentity =
+        flow.application.applicationIdentity := by
+  exact (h.2 hCurrent).1
+
+theorem regulation7_form6a_flow_excludes_fields_from_respondent_service
+    (flow : Regulation7Form6AInformationFlow)
+    (h : Regulation7Form6AInformationFlowCompliant flow)
+    (hCurrent : RegulationDateOnOrAfter
+      flow.application.applicationDate ⟨2025,3,7⟩) :
+    flow.respondentServiceBundle.fields = [] := by
+  have hFlow := h.2 hCurrent
+  exact compliant_respondent_bundle_contains_no_form6a_fields
+    flow.respondentServiceBundle hFlow.2.2.2.2.2.2 hFlow.2.2.2.2
+
+theorem regulation7_form6a_flow_requires_office_use_destination
+    (flow : Regulation7Form6AInformationFlow)
+    (h : Regulation7Form6AInformationFlowCompliant flow)
+    (hCurrent : RegulationDateOnOrAfter
+      flow.application.applicationDate ⟨2025,3,7⟩) :
+    flow.officeUseRecord.destination = .officeUseRecord :=
+  (h.2 hCurrent).2.2.1
+
+theorem regulation7_form6a_flow_rejects_substituted_respondent_application
+    (flow : Regulation7Form6AInformationFlow)
+    (hCurrent : RegulationDateOnOrAfter
+      flow.application.applicationDate ⟨2025,3,7⟩)
+    (hMismatch : flow.respondentServiceApplicationIdentity ≠
+      flow.application.applicationIdentity) :
+    ¬ Regulation7Form6AInformationFlowCompliant flow := by
+  intro h
+  exact hMismatch ((h.2 hCurrent).1.2)
+
+theorem regulation7_form6a_flow_rejects_nonempty_respondent_bundle
+    (flow : Regulation7Form6AInformationFlow)
+    (hCurrent : RegulationDateOnOrAfter
+      flow.application.applicationDate ⟨2025,3,7⟩)
+    (hField : flow.respondentServiceBundle.fields ≠ []) :
+    ¬ Regulation7Form6AInformationFlowCompliant flow := by
+  intro h
+  have hFlow := h.2 hCurrent
+  have hEmpty := compliant_respondent_bundle_contains_no_form6a_fields
+    flow.respondentServiceBundle hFlow.2.2.2.2.2.2 hFlow.2.2.2.2
+  exact hField hEmpty
+
 /-- Regulation 8 adds an auditable information/confirmation workflow for
 unrepresented applicants and applies with necessary changes to s 4(3) persons. -/
 structure Regulation8ClerkInformation where
