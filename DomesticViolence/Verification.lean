@@ -12942,34 +12942,34 @@ example (f : ScheduleCPASection40Facts)
   rcases h with ⟨_, _, _, _, _, hOffence⟩
   exact hNoOffence hOffence
 
-/-- FCA Schedule 2 item 7(e): the qualifying order must be against
-the same person whose firearms disqualification is assessed. -/
-example (f : ScheduleFirearmsDisqualificationFacts)
-    (h : ScheduleFirearmsDisqualificationGround f) :
-    f.orderIssuedAgainstPerson ∧
-      f.orderSubjectIdentity = f.disqualifiedPersonIdentity := h
+/-- FCA Schedule 2 item 7(e): the DVA amendment places crimes and
+offences under either named Act within the Schedule 2 enquiry class. -/
+example (f : ScheduleFirearmsUnfitnessEnquiryFacts)
+    (h : ScheduleFirearmsUnfitnessEnquiryGround f) :
+    f.offenceIsCrimeOrOffence ∧
+      f.offenceAccusedIdentity = f.personSubjectToEnquiryIdentity := h
 
-/-- FCA Schedule 2 item 7(e): no order against the person means this
-Schedule disqualification ground is not established. -/
-example (f : ScheduleFirearmsDisqualificationFacts)
-    (hNoOrder : ¬ f.orderIssuedAgainstPerson) :
-    ¬ ScheduleFirearmsDisqualificationGround f := by
+/-- FCA Schedule 2 item 7(e): a mere reference to an Act is not enough
+without a crime or offence in terms of that Act. -/
+example (f : ScheduleFirearmsUnfitnessEnquiryFacts)
+    (hNoOffence : ¬ f.offenceIsCrimeOrOffence) :
+    ¬ ScheduleFirearmsUnfitnessEnquiryGround f := by
   intro h
-  exact hNoOrder h.1
+  exact hNoOffence h.1
 
-/-- FCA Schedule 2 item 7(e): an order against another person cannot
-establish the assessed person's disqualification. -/
-example (f : ScheduleFirearmsDisqualificationFacts)
-    (hMismatch : f.orderSubjectIdentity ≠ f.disqualifiedPersonIdentity) :
-    ¬ ScheduleFirearmsDisqualificationGround f :=
-  schedule_firearms_rejects_substituted_order_subject f hMismatch
+/-- FCA Schedule 2 item 7(e): the offence must be attributed to the same
+person who is the subject of the unfitness enquiry. -/
+example (f : ScheduleFirearmsUnfitnessEnquiryFacts)
+    (hMismatch : f.offenceAccusedIdentity ≠ f.personSubjectToEnquiryIdentity) :
+    ¬ ScheduleFirearmsUnfitnessEnquiryGround f :=
+  schedule_firearms_rejects_substituted_offence_accused f hMismatch
 
-/-- FCA Schedule 2 item 7(e): the model admits only the two order sources
-named by the DVA Schedule. -/
-example (f : ScheduleFirearmsDisqualificationFacts) :
-    f.orderBasis = .domesticViolenceAct ∨
-      f.orderBasis = .protectionFromHarassmentAct := by
-  cases f.orderBasis <;> simp
+/-- FCA Schedule 2 item 7(e): the DVA amendment names the DVA and PHA
+offence classes, not protection orders. -/
+example (f : ScheduleFirearmsUnfitnessEnquiryFacts) :
+    f.offenceBasis = .domesticViolenceAct ∨
+      f.offenceBasis = .protectionFromHarassmentAct := by
+  cases f.offenceBasis <;> simp
 
 /-- CPA s 40(1)(q): a suspicion assessment by an actor other than a peace
 officer cannot satisfy the Schedule's amended arrest ground. -/
