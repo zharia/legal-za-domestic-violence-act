@@ -305,7 +305,7 @@ theorem regulation7_form6a_flow_uses_same_application_identity
         flow.application.applicationIdentity ∧
       flow.respondentServiceApplicationIdentity =
         flow.application.applicationIdentity := by
-  exact (h.2 hCurrent).1
+  exact ⟨(h.2 hCurrent).1, (h.2 hCurrent).2.1⟩
 
 theorem regulation7_form6a_flow_excludes_fields_from_respondent_service
     (flow : Regulation7Form6AInformationFlow)
@@ -315,7 +315,7 @@ theorem regulation7_form6a_flow_excludes_fields_from_respondent_service
     flow.respondentServiceBundle.fields = [] := by
   have hFlow := h.2 hCurrent
   exact compliant_respondent_bundle_contains_no_form6a_fields
-    flow.respondentServiceBundle hFlow.2.2.2.2.2 hFlow.2.2.2
+    flow.respondentServiceBundle hFlow.2.2.2.2.2 hFlow.2.2.2.1
 
 theorem regulation7_form6a_flow_requires_office_use_destination
     (flow : Regulation7Form6AInformationFlow)
@@ -333,7 +333,7 @@ theorem regulation7_form6a_flow_rejects_substituted_respondent_application
       flow.application.applicationIdentity) :
     ¬ Regulation7Form6AInformationFlowCompliant flow := by
   intro h
-  exact hMismatch ((h.2 hCurrent).1.2)
+  exact hMismatch ((h.2 hCurrent).2.1)
 
 theorem regulation7_form6a_flow_rejects_nonempty_respondent_bundle
     (flow : Regulation7Form6AInformationFlow)
