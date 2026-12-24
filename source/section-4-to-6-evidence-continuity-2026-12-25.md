@@ -32,3 +32,8 @@ Exact-head full CI for code head `24900931046ddc8f01f6598b1bcc483faad31411` is w
 ## Boundaries and remaining work
 
 These are model-level identity and lifecycle constraints. They do not prove real-world document completeness, actual submission, repository operation, authenticity, admissibility, truth, evidential weight or judicial findings. They do not close U-082 or U-087. Continue source/consumer reconciliation, inventory completeness, and independent legal review. The wider A1/A2/A3 source and commencement gates remain open.
+
+
+## Verification correction
+
+The first exact-head workflow, [51675242674](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51675242674), passed whitespace validation, proof-hole scan, Lake resolution and the full Lean build, but failed while compiling the executable model inventory. The log identified two malformed proof-term blocks in the new section 6 projection theorems (Lean parsed `exact` as an identifier because the term proof was missing `by`). Both proofs were corrected to tactic blocks in commit `c1b62083e1c1bb651caaece514ba234387de0f83`. The corrected exact-head workflow is [51675417813](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51675417813); its result remains pending. No claim of acceptance is made until that workflow completes all stages.
