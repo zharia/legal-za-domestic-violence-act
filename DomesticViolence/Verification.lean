@@ -3628,6 +3628,62 @@ example :
     Section10ApplicationCompliant, Section10ApplicantForOrder,
     Section10OtherPartyForApplicant]
 
+/-! ## Section 1 court definition → section 10(1)(a) variation application -/
+
+def section10QualifiedCourtDefinitionLink : Section10CourtDefinitionLink :=
+  { applicationOrderLink := {
+      application := {
+        applicant := .complainant
+        prescribedManner := True
+        writtenNoticeToOtherParty := True
+        writtenNoticeToCourt := True }
+      order := {
+        id := 14
+        kind := .final
+        complainant := 1
+        respondent := 2
+        court := 3
+        terms := []
+        issued := True
+        respondentServed := True }
+      applicantIdentity := 1
+      otherPartyNoticeRecipient := some 2
+      courtNoticeRecipient := some 3 }
+    qualificationCourtIdentity := 3
+    courtQualification := {
+      isMagistratesCourt := True
+      isForDistrict := True
+      contemplatedByMagistratesCourtsAct := True
+      districtIdentity := 10 } }
+
+example : Section10CourtDefinitionLinkedCompliant
+    section10QualifiedCourtDefinitionLink := by
+  simp [Section10CourtDefinitionLinkedCompliant,
+    Section10ApplicationOrderIdentityLinkedCompliant,
+    Section10ApplicationCompliant, Section10ApplicantForOrder,
+    Section10OtherPartyForApplicant, section10QualifiedCourtDefinitionLink,
+    IsDvaCourt]
+
+example : ¬ Section10CourtDefinitionLinkedCompliant
+    { section10QualifiedCourtDefinitionLink with
+      courtQualification := {
+        section10QualifiedCourtDefinitionLink.courtQualification with
+        isMagistratesCourt := False } } := by
+  simp [Section10CourtDefinitionLinkedCompliant,
+    Section10ApplicationOrderIdentityLinkedCompliant,
+    Section10ApplicationCompliant, Section10ApplicantForOrder,
+    Section10OtherPartyForApplicant, section10QualifiedCourtDefinitionLink,
+    IsDvaCourt]
+
+example : ¬ Section10CourtDefinitionLinkedCompliant
+    { section10QualifiedCourtDefinitionLink with
+      qualificationCourtIdentity := 4 } := by
+  simp [Section10CourtDefinitionLinkedCompliant,
+    Section10ApplicationOrderIdentityLinkedCompliant,
+    Section10ApplicationCompliant, Section10ApplicantForOrder,
+    Section10OtherPartyForApplicant, section10QualifiedCourtDefinitionLink,
+    IsDvaCourt]
+
 /-- Section 10(2): a complainant's variation application must be free and
 voluntary before the court may grant it. -/
 example (f : Section10MeritsFacts)
