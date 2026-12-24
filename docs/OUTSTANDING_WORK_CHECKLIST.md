@@ -2241,3 +2241,6 @@ Code head `fdb3d62d27d9795148f1541ac836620563b8da0c` passed full exact-head CI [
 ## A5 — Section 1 “respondent” definition → issued protection-order identity — 25 December 2026
 
 `RespondentDefinitionProtectionOrderLink` composes the evidence-backed respondent relationship assessment with an issued interim or final protection order and requires the same complainant/respondent identities. A pre-order application or allegation does not activate the defined respondent status. Regressions cover valid interim order, wrong respondent, unissued order and wrong complainant. Source note: `source/section-1-respondent-definition-issued-order-link-2026-12-25.md`. Code head `510e145c5233b70ca944efa858fe4474f8d3b2c4`; exact-head CI pending. Wider respondent consumer audit remains open.
+
+
+**Respondent issued-order link acceptance:** exact-head full CI [51685214684](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51685214684) passed for code head `510e145c5233b70ca944efa858fe4474f8d3b2c4`, including executable model inventory. The issued-order respondent definition link is accepted for its bounded scope; broader A5 respondent consumer review remains open.
