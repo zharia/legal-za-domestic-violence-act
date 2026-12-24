@@ -5623,3 +5623,21 @@ A1 remains the earliest incomplete gate because B1 nested source-unit reconcilia
 **Residual boundary:** B2 AR-072–073 and U-076 remain open; A1 global source-currency/discrepancy work and independent South African legal review remain open. No Lean code changed and no Lean CI was run.
 
 **Next source task:** reconcile the next unvalidated B1 source-unit hierarchy against its existing exact collation and version record, beginning with s 16. Do not begin s 16 Lean changes as part of this source-only tranche.
+
+
+## 24 December 2026 — A1/B1 section 16 source-unit disposition
+
+**Scope:** A1 source authority / B1 source-unit disposition; DVA s 16; original Act 116/1998, GG 19537, printed p. 18; Act 14/2021 s 21, GG 45824, printed p. 54; Proclamation R.117/2023.
+
+**Work completed:**
+- Reconciled the whole-section substitution and the original/substituted version boundary.
+- Identified the sole operative sentence as an unnumbered incorporation rule and added it as a separate B1 ledger row.
+- Preserved the original Supreme Court Act 1959 reference and the substituted Superior Courts Act 2013 reference, while retaining the Magistrates' Courts Act 1944 reference.
+- Preserved the Gazette's express “Act 32 of 1944” citation and recorded its omission in the Department of Justice consolidation as a source variance.
+- Linked the source unit to existing versioned external-procedure model interfaces without claiming that the incorporated appellate procedure itself is formalised.
+
+**Source record:** `source/b1-primary-source-reconciliation-section-16-2026-12-24.md`. The B1 locator ledger, A1 current-component crosswalk, candidate-ID join, A1 master ledger and checklist now point to this reconciliation.
+
+**Residual boundary:** B2 AR-074 external-procedure semantics, A1 global source-currency/discrepancy work and independent South African legal review remain open. No Lean code changed and no Lean CI was run.
+
+**Next source task:** reconcile the next unvalidated B1 source-unit hierarchy against its existing exact collation and version record, beginning with s 17. Do not begin s 17 Lean changes as part of this source-only tranche.
