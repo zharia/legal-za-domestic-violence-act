@@ -722,3 +722,18 @@ Disposition: resolved narrowly. Exact-head CI passed in [run 51386327020](https:
 
 
 **U-082 implementation acceptance — 24 December 2026:** exact-head full CI [51655691226](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51655691226) passed at code head `20c983461e9a83604d9fe38384dc367f8bdc2268`, including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The s 4 aggregate/document correspondence and s 4A/s 5/s 6 event-specific links are now in the model. U-082 remains open for complete inventory assurance and the external evidence/commencement boundary; do not infer that the integrated repository or directives are actually operational.
+
+
+## U-087 — Evidence provenance and assessment boundary for section 4 allegations / section 5 prima facie evidence
+
+**Severity:** Medium  
+**Category:** A5 consumer traceability / evidence provenance  
+**Anchors:** DVA s 1(1) definitions “complainant” and “domestic violence”; ss 4(1) and 5(2).
+
+**Model increment:** `Section4ComplainantAllegationLink` binds the section 1 complainant assessment to a typed allegation, same principal complainant/respondent relationship, same complainant target, and direct-respondent or statutory third-party attribution. `Section5InterimDomesticViolenceEvidenceLink` binds the section 5(2) prima facie proposition to a typed incident classification, matching constituent-form evidence, complainant target and respondent attribution. It expressly preserves the separate s 5(2) harm and immediate-necessity findings.
+
+**Boundary preserved:** the s 4 link represents an allegation, not a merits finding. The s 5 link represents supplied prima facie evidence, not a judicial determination that the evidence is admissible or sufficient. Neither model authenticates identity, incident occurrence, evidence provenance or the court's assessment. The s 5 link does not require final proof of the constituent definition predicate.
+
+**Verification:** exact-head CI is pending for code head `813b82750f4d9d6d7f846e228c30519b5a88b235`; acceptance requires the full Lean build and executable model inventory.
+
+**Required closure:** add positive third-party-attribution fixtures for both consumers; review whether evidence provenance and assessment records need explicit source/document identifiers; verify the section 4 allegation and section 5 prima facie distinctions against the authoritative source and procedural framework; retain the 52-term cross-section A5 audit. This issue does not reopen the bounded definition-level closure recorded under U-057.
