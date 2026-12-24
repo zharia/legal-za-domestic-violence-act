@@ -10066,6 +10066,66 @@ example : Section6OpposedHearingEvidenceLifecycleLinkedCompliant
     Section6FurtherEvidenceLifecycleCompliant]
 
 
+
+/-! ## Section 5B: provider identity continuity across directions, service and removal -/
+
+example : Section5BDirectionProviderIdentityLinked
+    { gateway := {
+        section4ApplicationMade := True
+        electronicCommunicationUsedToCommitDomesticViolence := True
+        necessaryToDetermineWhetherRespondentDisclosedCommunication := True
+        providerBelievedAbleToFurnishParticulars := True }
+      believedCapableProviderIdentity := 700
+      directionTargetProviderIdentity := 700
+      respondingProviderIdentity := 700 } := by
+  simp [Section5BDirectionProviderIdentityLinked, Section5BDirectionPermitted]
+
+example : ¬ Section5BDirectionProviderIdentityLinked
+    { gateway := {
+        section4ApplicationMade := True
+        electronicCommunicationUsedToCommitDomesticViolence := True
+        necessaryToDetermineWhetherRespondentDisclosedCommunication := True
+        providerBelievedAbleToFurnishParticulars := True }
+      believedCapableProviderIdentity := 700
+      directionTargetProviderIdentity := 701
+      respondingProviderIdentity := 701 } := by
+  simp [Section5BDirectionProviderIdentityLinked, Section5BDirectionPermitted]
+
+example : Section5BServiceProviderIdentityLinked
+    { serviceCompletion := section5BDirectServiceFixture
+      directionTargetProviderIdentity := 700
+      servedProviderIdentity := 700 } := by
+  simp [Section5BServiceProviderIdentityLinked, section5BDirectServiceFixture,
+    Section5BDirectionServed, Section5BDirectionServiceCompliant]
+
+example : ¬ Section5BServiceProviderIdentityLinked
+    { serviceCompletion := section5BDirectServiceFixture
+      directionTargetProviderIdentity := 700
+      servedProviderIdentity := 701 } := by
+  simp [Section5BServiceProviderIdentityLinked, section5BDirectServiceFixture,
+    Section5BDirectionServed, Section5BDirectionServiceCompliant]
+
+example : Section5BRemovalOrderProviderIdentityLinked
+    { facts := {
+        protectionOrderIssued := True
+        providerHostsOrDisclosesCommunication := True
+        removalOrDisablingOrderIssuedAtSameTime := True
+        providerServedWithOrder := True }
+      hostingOrDisclosureProviderIdentity := 800
+      removalOrderRecipientIdentity := 800 } := by
+  simp [Section5BRemovalOrderProviderIdentityLinked, Section5BRemovalOrderDuty]
+
+example : ¬ Section5BRemovalOrderProviderIdentityLinked
+    { facts := {
+        protectionOrderIssued := True
+        providerHostsOrDisclosesCommunication := True
+        removalOrDisablingOrderIssuedAtSameTime := True
+        providerServedWithOrder := True }
+      hostingOrDisclosureProviderIdentity := 800
+      removalOrderRecipientIdentity := 801 } := by
+  simp [Section5BRemovalOrderProviderIdentityLinked, Section5BRemovalOrderDuty]
+
+
 end DomesticViolenceAct
 
 
