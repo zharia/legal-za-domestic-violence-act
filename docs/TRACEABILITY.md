@@ -1864,3 +1864,12 @@ Every `wholeActRules` entry now has a candidate Lean declaration/proof mapping. 
 | s 10(3) | Original Act 116/1998, GG 19537 p. 16; retained by Act 14/2021 s 16 | `Section10OutcomeAdministration`, `Section10OutcomeNoticeRecipientLink` | Retained-source hierarchy reconciled; B2 partial |
 
 The B1 ledger records the eight labelled source units and their parent-child structure. The comparison-text line numbers in the stable B1 IDs are navigation locators only; the Gazette folios above are the primary-source locators. Full source/version disposition: `source/b1-primary-source-reconciliation-section-10-2026-12-24.md`. This mapping does not certify complete semantic coverage or independent legal review.
+
+
+## Section 1 weapon definition → section 7(2)(a)(i) seizure condition — 24 December 2026
+
+| DVA source | Lean consumer | Source record | Verification |
+|---|---|---|---|
+| s 1(1) “weapon”; s 7(2)(a)(i); s 9 | `Section7WeaponSeizureConditionFacts`, `Section7WeaponDefinitionLink`, `Section7WeaponDefinitionLinkedCompliant` in `ProtectionOrders.lean` | `source/section-1-weapon-definition-section-7-seizure-condition-link-2026-12-24.md`; Act 14/2021 ss 2 and 13(a), GG 45824 pp. 16 and 44–48; effective 14 Apr 2023 | Both s 1 limbs; reasonable-necessity and respondent possession/control gates; same respondent and item identity; no-condition boundary. Negative cases reject missing FCA qualification, absent possession/control, respondent/item mismatch and unreasonable condition. Code head `d5d58a7a91e0bcae77bdea579c082637c1328d98`; exact-head CI pending. |
+
+The s 7 condition is a prospective judicial order, not evidence of completed seizure. Actual seizure and the distinct s 9(1)–(3) custody process remain separate legal events.
