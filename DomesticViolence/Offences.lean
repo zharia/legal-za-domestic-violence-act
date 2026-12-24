@@ -705,15 +705,20 @@ structure Section17ECSPActorIdentityLink where
   actor : Section17ECSPActor
   actorIdentity : Nat
   relevantServiceProviderIdentity : Nat
+  relevantEmployeeIdentity : Nat
   employingServiceProviderIdentity : Nat
 
+/-- The provider is the actor in the provider branch. In the employee
+branch, the employee is a distinct actor and must be linked both to that
+employee's identity and to the service provider that employs them. -/
 def Section17ECSPActorIdentityLinked
     (link : Section17ECSPActorIdentityLink) : Prop :=
   match link.actor with
   | .serviceProvider =>
       link.actorIdentity = link.relevantServiceProviderIdentity
   | .employee =>
-      link.employingServiceProviderIdentity = link.relevantServiceProviderIdentity
+      link.actorIdentity = link.relevantEmployeeIdentity ∧
+        link.employingServiceProviderIdentity = link.relevantServiceProviderIdentity
 
 theorem section17_3_service_provider_actor_identity
     (link : Section17ECSPActorIdentityLink)
@@ -723,11 +728,12 @@ theorem section17_3_service_provider_actor_identity
   simp [Section17ECSPActorIdentityLinked, hActor] at h
   exact h
 
-theorem section17_3_employee_is_linked_to_relevant_provider
+theorem section17_3_employee_is_distinct_and_linked_to_relevant_provider
     (link : Section17ECSPActorIdentityLink)
     (h : Section17ECSPActorIdentityLinked link)
     (hActor : link.actor = .employee) :
-    link.employingServiceProviderIdentity = link.relevantServiceProviderIdentity := by
+    link.actorIdentity = link.relevantEmployeeIdentity ∧
+      link.employingServiceProviderIdentity = link.relevantServiceProviderIdentity := by
   simp [Section17ECSPActorIdentityLinked, hActor] at h
   exact h
 
@@ -735,6 +741,7 @@ example : Section17ECSPActorIdentityLinked
     { actor := .serviceProvider
       actorIdentity := 41
       relevantServiceProviderIdentity := 41
+      relevantEmployeeIdentity := 0
       employingServiceProviderIdentity := 0 } := by
   simp [Section17ECSPActorIdentityLinked]
 
@@ -742,6 +749,7 @@ example : Section17ECSPActorIdentityLinked
     { actor := .employee
       actorIdentity := 99
       relevantServiceProviderIdentity := 41
+      relevantEmployeeIdentity := 99
       employingServiceProviderIdentity := 41 } := by
   simp [Section17ECSPActorIdentityLinked]
 
@@ -749,7 +757,43 @@ example : ¬ Section17ECSPActorIdentityLinked
     { actor := .employee
       actorIdentity := 99
       relevantServiceProviderIdentity := 41
+      relevantEmployeeIdentity := 99
       employingServiceProviderIdentity := 42 } := by
   simp [Section17ECSPActorIdentityLinked]
+
+/-- An offence route and its penalty actor must refer to the same actor
+class; the employee identity must not be replaced by the employer's
+provider identity (or vice versa). -/
+structure Section17ECSPOffenceActorRouteLink where
+  offenceFacts : Section17ECSPOffenceFacts
+  actorIdentity : Section17ECSPActorIdentityLink
+
+def Section17ECSPOffenceActorRouteLinked
+    (link : Section17ECSPOffenceActorRouteLink) : Prop :=
+  Section17ECSPOffenceCommitted link.offenceFacts ∧
+    link.actorIdentity.actor = link.offenceFacts.actor ∧
+    Section17ECSPActorIdentityLinked link.actorIdentity
+
+theorem section17_3_offence_actor_identity_is_same_actor_class
+    (link : Section17ECSPOffenceActorRouteLink)
+    (h : Section17ECSPOffenceActorRouteLinked link) :
+    link.actorIdentity.actor = link.offenceFacts.actor := h.2.1
+
+example : ¬ Section17ECSPOffenceActorRouteLinked
+    { offenceFacts := {
+        actor := .employee
+        failure := .failureToProvideRequiredInformationInTime
+        requiredInformationNotProvidedWithinFiveDaysOrExtension := True
+        materiallyFalseStatementInSpecifiedAffidavit := False
+        removalOrDisablingOrderNotCompliedWith := False
+        respondentNotNotifiedWithin48Hours := False }
+      actorIdentity := {
+        actor := .serviceProvider
+        actorIdentity := 41
+        relevantServiceProviderIdentity := 41
+        relevantEmployeeIdentity := 99
+        employingServiceProviderIdentity := 41 } } := by
+  simp [Section17ECSPOffenceActorRouteLinked,
+    Section17ECSPOffenceCommitted, Section17ECSPActorIdentityLinked]
 
 end DomesticViolenceAct
