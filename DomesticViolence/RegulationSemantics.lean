@@ -466,6 +466,51 @@ def Regulation9Compliant (c : Regulation9Capture) : Prop :=
   c.returnDateCapturedWhenApplicable ∧
   c.uploadedAsSoonAsPossibleAfterSubmissionOrFiling
 
+/-- The prescribed Form 10 court-order terms under regulation 10(2).
+These are kept distinct from the later member duties in regulation 10(5)(b):
+Form 10 contains an immediate post-receipt contact, a shared-residence/private-
+communication sequence, a conditional entry/force clause, and a six-hour
+return deadline. -/
+structure Regulation10Form10Order where
+  protectionOrderAlreadyGranted : Prop
+  complainantAndRespondentShareSameResidence : Prop
+  complainantAppliedForSafetyMonitoringNotice : Prop
+  reasonableGroundsToSuspectThreatToComplainantPersonalSafety : Prop
+  courtIssuesSafetyMonitoringNotice : Prop
+  memberContactsComplainantImmediatelyAfterReceivingCourtOrder : Prop
+  memberUsesContactMeansContainedInAnnexure : Prop
+  memberGoesToSharedResidence : Prop
+  memberAttemptsHandServiceAtSharedResidence : Prop
+  memberCommunicatesWithComplainantInPrivate : Prop
+  memberAscertainsComplainantWellbeing : Prop
+  memberPreventedFromSeeingComplainant : Prop
+  memberEntersJointResidenceIfPrevented : Prop
+  memberOvercomesResistanceUsingReasonableForceIfNecessary : Prop
+  noticeCouldNotBeServed : Prop
+  memberContactsComplainantOrRepresentativeForWhereaboutsIfNoticeUnserved : Prop
+  memberSubmitsReturnWithin6HoursOfReceivingCourtOrder : Prop
+  memberSubmitsReturnByHandOrElectronically : Prop
+
+def Regulation10Form10OrderCompliant (o : Regulation10Form10Order) : Prop :=
+  o.protectionOrderAlreadyGranted ∧
+  o.complainantAndRespondentShareSameResidence ∧
+  o.complainantAppliedForSafetyMonitoringNotice ∧
+  o.reasonableGroundsToSuspectThreatToComplainantPersonalSafety ∧
+  o.courtIssuesSafetyMonitoringNotice ∧
+  o.memberContactsComplainantImmediatelyAfterReceivingCourtOrder ∧
+  o.memberUsesContactMeansContainedInAnnexure ∧
+  o.memberGoesToSharedResidence ∧
+  o.memberAttemptsHandServiceAtSharedResidence ∧
+  o.memberCommunicatesWithComplainantInPrivate ∧
+  o.memberAscertainsComplainantWellbeing ∧
+  (o.memberPreventedFromSeeingComplainant →
+    (o.memberEntersJointResidenceIfPrevented ∧
+     o.memberOvercomesResistanceUsingReasonableForceIfNecessary)) ∧
+  (o.noticeCouldNotBeServed →
+    o.memberContactsComplainantOrRepresentativeForWhereaboutsIfNoticeUnserved) ∧
+  o.memberSubmitsReturnWithin6HoursOfReceivingCourtOrder ∧
+  o.memberSubmitsReturnByHandOrElectronically
+
 /-- Identity/correlation evidence for the single safety-monitoring notice
 workflow. The assigned member is the member who performs the service,
 complainant-contact and Form 11 reporting duties. Conditional event identities
@@ -475,6 +520,10 @@ structure Regulation10IdentityLink where
   assignedMemberIdentity : Nat
   memberWhoAttemptsServiceIdentity : Nat
   memberWhoContactsOnReceiptIdentity : Nat
+  memberWhoServesAtSharedResidenceIdentity : Nat
+  memberWhoCommunicatesPrivatelyWithComplainantIdentity : Nat
+  memberWhoSubmitsForm10ReturnIdentity : Nat
+  memberWhoContactsForForm10WhereaboutsIdentity : Option Nat
   memberWhoContactsAfterServiceIdentity : Option Nat
   memberWhoContactsForWhereaboutsIdentity : Option Nat
   memberWhoFilesServiceReturnIdentity : Option Nat
@@ -482,10 +531,13 @@ structure Regulation10IdentityLink where
   memberWhoWritesForm11Identity : Nat
   complainantIdentity : Nat
   complainantContactedOnReceiptIdentity : Nat
+  complainantContactedPrivatelyIdentity : Nat
   complainantContactedAfterServiceIdentity : Option Nat
   complainantContactedForWhereaboutsIdentity : Option Nat
   form11ComplainantIdentity : Nat
   noticeIdentity : Nat
+  form10OrderNoticeIdentity : Nat
+  form10ReturnNoticeIdentity : Nat
   noticeServedOnStationCommanderIdentity : Nat
   noticeAssignedToMemberIdentity : Nat
   noticeSubmittedForRespondentServiceIdentity : Nat
@@ -499,12 +551,12 @@ member (24 hours / contact / 12-hour return), then clerk again. -/
 structure Regulation10SafetyMonitoringWorkflow where
   applicationCorrespondsSubstantiallyWithForm9 : Prop
   issuedNoticeCorrespondsSubstantiallyWithForm10 : Prop
+  form10Order : Regulation10Form10Order
   clerkNotifiesComplainantWithinTwoHoursAfterDecision : Prop
   clerkServesStationCommanderImmediately : Prop
   stationCommanderAssignsSapsMemberImmediately : Prop
   memberAttemptsServiceWithin24Hours : Prop
   respondentCopyExcludesAnnexure : Prop
-  memberContactsComplainantUponReceiptOfNotice : Prop
   applicationOrNoticeCouldNotBeServed : Prop
   respondentWasServed : Prop
   respondentStillCouldNotBeServedDespiteAssistance : Prop
@@ -545,6 +597,11 @@ def Regulation10IdentityLinked
   let l := w.identityLink
   l.assignedMemberIdentity = l.memberWhoAttemptsServiceIdentity ∧
   l.assignedMemberIdentity = l.memberWhoContactsOnReceiptIdentity ∧
+  l.assignedMemberIdentity = l.memberWhoServesAtSharedResidenceIdentity ∧
+  l.assignedMemberIdentity = l.memberWhoCommunicatesPrivatelyWithComplainantIdentity ∧
+  l.assignedMemberIdentity = l.memberWhoSubmitsForm10ReturnIdentity ∧
+  (w.form10Order.noticeCouldNotBeServed →
+    l.memberWhoContactsForForm10WhereaboutsIdentity = some l.assignedMemberIdentity) ∧
   (w.respondentWasServed →
     (l.memberWhoContactsAfterServiceIdentity = some l.assignedMemberIdentity ∧
      l.memberWhoFilesServiceReturnIdentity = some l.assignedMemberIdentity ∧
@@ -558,7 +615,10 @@ def Regulation10IdentityLinked
      l.nonServiceReturnNoticeIdentity = some l.noticeIdentity)) ∧
   l.assignedMemberIdentity = l.memberWhoWritesForm11Identity ∧
   l.complainantIdentity = l.complainantContactedOnReceiptIdentity ∧
+  l.complainantIdentity = l.complainantContactedPrivatelyIdentity ∧
   l.complainantIdentity = l.form11ComplainantIdentity ∧
+  l.noticeIdentity = l.form10OrderNoticeIdentity ∧
+  l.noticeIdentity = l.form10ReturnNoticeIdentity ∧
   l.noticeIdentity = l.noticeServedOnStationCommanderIdentity ∧
   l.noticeIdentity = l.noticeAssignedToMemberIdentity ∧
   l.noticeIdentity = l.noticeSubmittedForRespondentServiceIdentity ∧
@@ -577,7 +637,6 @@ def Regulation10OperationalCompliant
   w.stationCommanderAssignsSapsMemberImmediately ∧
   w.memberAttemptsServiceWithin24Hours ∧
   w.respondentCopyExcludesAnnexure ∧
-  w.memberContactsComplainantUponReceiptOfNotice ∧
   (w.applicationOrNoticeCouldNotBeServed →
     w.memberContactsComplainantForRespondentWhereaboutsIfUnserved) ∧
   (w.respondentWasServed →
@@ -621,7 +680,46 @@ def Regulation10ReportCompliant
 def Regulation10Compliant (w : Regulation10SafetyMonitoringWorkflow) : Prop :=
   Regulation10OperationalCompliant w ∧
   Regulation10ReportCompliant w ∧
+  Regulation10Form10OrderCompliant w.form10Order ∧
   Regulation10IdentityLinked w
+
+theorem regulation10_form10_requires_immediate_receipt_contact
+    (o : Regulation10Form10Order)
+    (h : Regulation10Form10OrderCompliant o) :
+    o.memberContactsComplainantImmediatelyAfterReceivingCourtOrder := by
+  rcases h with ⟨_, _, _, _, _, hContact, _, _, _, _, _, _, _, _, _⟩
+  exact hContact
+
+theorem regulation10_form10_requires_entry_and_reasonable_force_if_prevented
+    (o : Regulation10Form10Order)
+    (h : Regulation10Form10OrderCompliant o)
+    (hPrevented : o.memberPreventedFromSeeingComplainant) :
+    o.memberEntersJointResidenceIfPrevented ∧
+      o.memberOvercomesResistanceUsingReasonableForceIfNecessary := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, hConditional, _, _, _⟩
+  exact hConditional hPrevented
+
+theorem regulation10_form10_requires_whereabouts_contact_if_notice_unserved
+    (o : Regulation10Form10Order)
+    (h : Regulation10Form10OrderCompliant o)
+    (hUnserved : o.noticeCouldNotBeServed) :
+    o.memberContactsComplainantOrRepresentativeForWhereaboutsIfNoticeUnserved := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, hWhereabouts, _, _⟩
+  exact hWhereabouts hUnserved
+
+theorem regulation10_form10_requires_six_hour_return
+    (o : Regulation10Form10Order)
+    (h : Regulation10Form10OrderCompliant o) :
+    o.memberSubmitsReturnWithin6HoursOfReceivingCourtOrder := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, hSixHours, _⟩
+  exact hSixHours
+
+theorem regulation10_form10_requires_return_by_hand_or_electronically
+    (o : Regulation10Form10Order)
+    (h : Regulation10Form10OrderCompliant o) :
+    o.memberSubmitsReturnByHandOrElectronically := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, hMethod⟩
+  exact hMethod
 
 theorem regulation10_report_records_information_when_hurt_or_threatened
     (w : Regulation10SafetyMonitoringWorkflow)
@@ -665,13 +763,14 @@ theorem regulation10_initial_failure_requires_whereabouts_contact
 theorem regulation10_requires_receipt_contact
     (w : Regulation10SafetyMonitoringWorkflow)
     (h : Regulation10Compliant w) :
-    w.memberContactsComplainantUponReceiptOfNotice :=
-  h.1.2.2.2.2.2.2.2.1
+    w.form10Order.memberContactsComplainantImmediatelyAfterReceivingCourtOrder :=
+  regulation10_form10_requires_immediate_receipt_contact
+    w.form10Order h.2.2
 
 theorem regulation10_requires_linked_member_and_notice_identities
     (w : Regulation10SafetyMonitoringWorkflow)
     (h : Regulation10Compliant w) :
-    Regulation10IdentityLinked w := h.2.2
+    Regulation10IdentityLinked w := h.2.2.2
 
 
 

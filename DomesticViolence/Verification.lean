@@ -10936,6 +10936,37 @@ example :
         uploadedAsSoonAsPossibleAfterSubmissionOrFiling := True } := by
   simp [Regulation9Compliant]
 
+/-- The Form 10 court-order recitals and operational directions
+are modelled separately from the later regulation 10(5)(b) service returns. -/
+def regulation10ValidForm10Order : Regulation10Form10Order :=
+  {
+    protectionOrderAlreadyGranted := True
+    complainantAndRespondentShareSameResidence := True
+    complainantAppliedForSafetyMonitoringNotice := True
+    reasonableGroundsToSuspectThreatToComplainantPersonalSafety := True
+    courtIssuesSafetyMonitoringNotice := True
+    memberContactsComplainantImmediatelyAfterReceivingCourtOrder := True
+    memberUsesContactMeansContainedInAnnexure := True
+    memberGoesToSharedResidence := True
+    memberAttemptsHandServiceAtSharedResidence := True
+    memberCommunicatesWithComplainantInPrivate := True
+    memberAscertainsComplainantWellbeing := True
+    memberPreventedFromSeeingComplainant := False
+    memberEntersJointResidenceIfPrevented := False
+    memberOvercomesResistanceUsingReasonableForceIfNecessary := False
+    noticeCouldNotBeServed := False
+    memberContactsComplainantOrRepresentativeForWhereaboutsIfNoticeUnserved := False
+    memberSubmitsReturnWithin6HoursOfReceivingCourtOrder := True
+    memberSubmitsReturnByHandOrElectronically := True
+  }
+
+def regulation10UnservedForm10Order : Regulation10Form10Order :=
+  {
+    regulation10ValidForm10Order with
+    noticeCouldNotBeServed := True
+    memberContactsComplainantOrRepresentativeForWhereaboutsIfNoticeUnserved := True
+  }
+
 /-- Regulation 10: ordinary successful service requires the receipt
 contact, immediate post-service contact and the service return. -/
 def regulation10SuccessfulService : Regulation10SafetyMonitoringWorkflow :=
@@ -10947,7 +10978,7 @@ def regulation10SuccessfulService : Regulation10SafetyMonitoringWorkflow :=
     stationCommanderAssignsSapsMemberImmediately := True
     memberAttemptsServiceWithin24Hours := True
     respondentCopyExcludesAnnexure := True
-    memberContactsComplainantUponReceiptOfNotice := True
+    form10Order := regulation10ValidForm10Order
     applicationOrNoticeCouldNotBeServed := False
     respondentWasServed := True
     respondentStillCouldNotBeServedDespiteAssistance := False
@@ -10978,10 +11009,14 @@ def regulation10SuccessfulService : Regulation10SafetyMonitoringWorkflow :=
     singleForm11RecordsOutcomeOfSafetyMonitoring := True
     clerkCapturesReportOnICMS := True
     identityLink := {
-      caseOrUniqueReference := "DVA-2026-001"
+      caseOrUniqueReference := "DV-CASE-001"
       assignedMemberIdentity := 100
       memberWhoAttemptsServiceIdentity := 100
       memberWhoContactsOnReceiptIdentity := 100
+      memberWhoServesAtSharedResidenceIdentity := 100
+      memberWhoCommunicatesPrivatelyWithComplainantIdentity := 100
+      memberWhoSubmitsForm10ReturnIdentity := 100
+      memberWhoContactsForForm10WhereaboutsIdentity := none
       memberWhoContactsAfterServiceIdentity := some 100
       memberWhoContactsForWhereaboutsIdentity := none
       memberWhoFilesServiceReturnIdentity := some 100
@@ -10989,10 +11024,13 @@ def regulation10SuccessfulService : Regulation10SafetyMonitoringWorkflow :=
       memberWhoWritesForm11Identity := 100
       complainantIdentity := 200
       complainantContactedOnReceiptIdentity := 200
+      complainantContactedPrivatelyIdentity := 200
       complainantContactedAfterServiceIdentity := some 200
       complainantContactedForWhereaboutsIdentity := none
       form11ComplainantIdentity := 200
       noticeIdentity := 300
+      form10OrderNoticeIdentity := 300
+      form10ReturnNoticeIdentity := 300
       noticeServedOnStationCommanderIdentity := 300
       noticeAssignedToMemberIdentity := 300
       noticeSubmittedForRespondentServiceIdentity := 300
@@ -11004,20 +11042,9 @@ def regulation10SuccessfulService : Regulation10SafetyMonitoringWorkflow :=
 
 example : Regulation10Compliant regulation10SuccessfulService := by
   simp [Regulation10Compliant, Regulation10OperationalCompliant,
-    Regulation10ReportCompliant, Regulation10IdentityLinked, regulation10SuccessfulService]
-
-/-- Regulation 10(7)(b)(ii)(aa): the report records whether a related
-person appeared hurt or threatened. The separate referral-information duty
-in subparagraph (iii) is triggered by the complainant's condition, not by a
-related person's condition alone. -/
-def regulation10RelatedPersonAppearedHurt : Regulation10SafetyMonitoringWorkflow :=
-  { regulation10SuccessfulService with
-      relatedPersonAppearedHurtOrThreatened := True }
-
-example : Regulation10Compliant regulation10RelatedPersonAppearedHurt := by
-  simp [Regulation10Compliant, Regulation10OperationalCompliant,
-    Regulation10ReportCompliant, Regulation10IdentityLinked,
-    regulation10RelatedPersonAppearedHurt, regulation10SuccessfulService]
+    Regulation10ReportCompliant, Regulation10Form10OrderCompliant,
+    Regulation10IdentityLinked, regulation10ValidForm10Order,
+    regulation10UnservedForm10Order, regulation10SuccessfulService]
 
 /-- Regulation 10(5)(b)(iii): initial inability to serve triggers the
 whereabouts contact even when the member subsequently succeeds in serving
@@ -11031,7 +11058,7 @@ def regulation10InitialFailureThenService : Regulation10SafetyMonitoringWorkflow
     stationCommanderAssignsSapsMemberImmediately := True
     memberAttemptsServiceWithin24Hours := True
     respondentCopyExcludesAnnexure := True
-    memberContactsComplainantUponReceiptOfNotice := True
+    form10Order := regulation10UnservedForm10Order
     applicationOrNoticeCouldNotBeServed := True
     respondentWasServed := True
     respondentStillCouldNotBeServedDespiteAssistance := False
@@ -11062,10 +11089,14 @@ def regulation10InitialFailureThenService : Regulation10SafetyMonitoringWorkflow
     singleForm11RecordsOutcomeOfSafetyMonitoring := True
     clerkCapturesReportOnICMS := True
     identityLink := {
-      caseOrUniqueReference := "DVA-2026-001"
+      caseOrUniqueReference := "DV-CASE-001"
       assignedMemberIdentity := 100
       memberWhoAttemptsServiceIdentity := 100
       memberWhoContactsOnReceiptIdentity := 100
+      memberWhoServesAtSharedResidenceIdentity := 100
+      memberWhoCommunicatesPrivatelyWithComplainantIdentity := 100
+      memberWhoSubmitsForm10ReturnIdentity := 100
+      memberWhoContactsForForm10WhereaboutsIdentity := some 100
       memberWhoContactsAfterServiceIdentity := some 100
       memberWhoContactsForWhereaboutsIdentity := some 100
       memberWhoFilesServiceReturnIdentity := some 100
@@ -11073,10 +11104,13 @@ def regulation10InitialFailureThenService : Regulation10SafetyMonitoringWorkflow
       memberWhoWritesForm11Identity := 100
       complainantIdentity := 200
       complainantContactedOnReceiptIdentity := 200
+      complainantContactedPrivatelyIdentity := 200
       complainantContactedAfterServiceIdentity := some 200
       complainantContactedForWhereaboutsIdentity := some 200
       form11ComplainantIdentity := 200
       noticeIdentity := 300
+      form10OrderNoticeIdentity := 300
+      form10ReturnNoticeIdentity := 300
       noticeServedOnStationCommanderIdentity := 300
       noticeAssignedToMemberIdentity := 300
       noticeSubmittedForRespondentServiceIdentity := 300
@@ -11088,7 +11122,9 @@ def regulation10InitialFailureThenService : Regulation10SafetyMonitoringWorkflow
 
 example : Regulation10Compliant regulation10InitialFailureThenService := by
   simp [Regulation10Compliant, Regulation10OperationalCompliant,
-    Regulation10ReportCompliant, Regulation10IdentityLinked, regulation10InitialFailureThenService]
+    Regulation10ReportCompliant, Regulation10Form10OrderCompliant,
+    Regulation10IdentityLinked, regulation10ValidForm10Order,
+    regulation10UnservedForm10Order, regulation10InitialFailureThenService]
 
 /-- Regulation 10(5)(b)(v): a non-service return follows inability despite
 the complainant-assistance step, not merely an initial unsuccessful attempt. -/
@@ -11101,7 +11137,7 @@ def regulation10UnservedDespiteAssistance : Regulation10SafetyMonitoringWorkflow
     stationCommanderAssignsSapsMemberImmediately := True
     memberAttemptsServiceWithin24Hours := True
     respondentCopyExcludesAnnexure := True
-    memberContactsComplainantUponReceiptOfNotice := True
+    form10Order := regulation10UnservedForm10Order
     applicationOrNoticeCouldNotBeServed := True
     respondentWasServed := False
     respondentStillCouldNotBeServedDespiteAssistance := True
@@ -11132,10 +11168,14 @@ def regulation10UnservedDespiteAssistance : Regulation10SafetyMonitoringWorkflow
     singleForm11RecordsOutcomeOfSafetyMonitoring := True
     clerkCapturesReportOnICMS := True
     identityLink := {
-      caseOrUniqueReference := "DVA-2026-001"
+      caseOrUniqueReference := "DV-CASE-001"
       assignedMemberIdentity := 100
       memberWhoAttemptsServiceIdentity := 100
       memberWhoContactsOnReceiptIdentity := 100
+      memberWhoServesAtSharedResidenceIdentity := 100
+      memberWhoCommunicatesPrivatelyWithComplainantIdentity := 100
+      memberWhoSubmitsForm10ReturnIdentity := 100
+      memberWhoContactsForForm10WhereaboutsIdentity := some 100
       memberWhoContactsAfterServiceIdentity := none
       memberWhoContactsForWhereaboutsIdentity := some 100
       memberWhoFilesServiceReturnIdentity := none
@@ -11143,10 +11183,13 @@ def regulation10UnservedDespiteAssistance : Regulation10SafetyMonitoringWorkflow
       memberWhoWritesForm11Identity := 100
       complainantIdentity := 200
       complainantContactedOnReceiptIdentity := 200
+      complainantContactedPrivatelyIdentity := 200
       complainantContactedAfterServiceIdentity := none
       complainantContactedForWhereaboutsIdentity := some 200
       form11ComplainantIdentity := 200
       noticeIdentity := 300
+      form10OrderNoticeIdentity := 300
+      form10ReturnNoticeIdentity := 300
       noticeServedOnStationCommanderIdentity := 300
       noticeAssignedToMemberIdentity := 300
       noticeSubmittedForRespondentServiceIdentity := 300
@@ -11158,7 +11201,28 @@ def regulation10UnservedDespiteAssistance : Regulation10SafetyMonitoringWorkflow
 
 example : Regulation10Compliant regulation10UnservedDespiteAssistance := by
   simp [Regulation10Compliant, Regulation10OperationalCompliant,
-    Regulation10ReportCompliant, Regulation10IdentityLinked, regulation10UnservedDespiteAssistance]
+    Regulation10ReportCompliant, Regulation10Form10OrderCompliant,
+    Regulation10IdentityLinked, regulation10ValidForm10Order,
+    regulation10UnservedForm10Order, regulation10UnservedDespiteAssistance]
+
+/-- Form 10 requires entry into the joint residence and reasonable force
+only when the assigned member is prevented from seeing the complainant. -/
+example (o : Regulation10Form10Order)
+    (h : Regulation10Form10OrderCompliant o)
+    (hPrevented : o.memberPreventedFromSeeingComplainant) :
+    o.memberEntersJointResidenceIfPrevented ∧
+      o.memberOvercomesResistanceUsingReasonableForceIfNecessary :=
+  regulation10_form10_requires_entry_and_reasonable_force_if_prevented
+    o h hPrevented
+
+/-- Form 10 separately requires the member's return within six hours of
+receiving the court order, by hand or electronically. -/
+example (o : Regulation10Form10Order)
+    (h : Regulation10Form10OrderCompliant o) :
+    o.memberSubmitsReturnWithin6HoursOfReceivingCourtOrder ∧
+      o.memberSubmitsReturnByHandOrElectronically :=
+  ⟨regulation10_form10_requires_six_hour_return o h,
+   regulation10_form10_requires_return_by_hand_or_electronically o h⟩
 
 /-- Regulation 10: the assigned member must contact the complainant for
 whereabouts assistance whenever the application or notice could not be
@@ -11177,7 +11241,7 @@ example (w : Regulation10SafetyMonitoringWorkflow)
         w.identityLink.memberWhoAttemptsServiceIdentity) :
     ¬ Regulation10Compliant w := by
   intro h
-  exact hMismatch h.2.2.1
+  exact hMismatch h.2.2.2.1
 
 /-- Regulation 10: the Form 11 report must concern the same complainant
 who was contacted on receipt of the notice. -/
@@ -11187,8 +11251,8 @@ example (w : Regulation10SafetyMonitoringWorkflow)
         w.identityLink.complainantContactedOnReceiptIdentity) :
     ¬ Regulation10Compliant w := by
   intro h
-  have hLinked := h.2.2
-  rcases hLinked with ⟨_, _, _, _, _, _, hComplainant, _, _, _, _, _⟩
+  have hLinked := h.2.2.2
+  rcases hLinked with ⟨_, _, _, _, _, _, _, _, _, _, hComplainant, _, _, _, _, _, _, _, _⟩
   exact hMismatch hComplainant
 
 /-- Regulation 10: the Form 11 report must concern the same notice that
@@ -11199,8 +11263,8 @@ example (w : Regulation10SafetyMonitoringWorkflow)
         w.identityLink.form11NoticeIdentity) :
     ¬ Regulation10Compliant w := by
   intro h
-  have hLinked := h.2.2
-  rcases hLinked with ⟨_, _, _, _, _, _, _, _, _, _, _, hNotice⟩
+  have hLinked := h.2.2.2
+  rcases hLinked with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hNotice⟩
   exact hMismatch hNotice
 
 /-! ## R.3289 regulations 11–13: interim order and notice service -/
@@ -17884,7 +17948,7 @@ example : Regulation9To10RepositoryJoinCompliant
     regulation9To10ValidRepositoryJoin := by
   simp [Regulation9To10RepositoryJoinCompliant, Regulation9Compliant,
     Regulation10Compliant, Regulation10OperationalCompliant,
-    Regulation10ReportCompliant, Regulation10IdentityLinked,
+    Regulation10ReportCompliant, Regulation10Form10OrderCompliant, Regulation10IdentityLinked,
     regulation9To10ValidRepositoryJoin, regulation10SuccessfulService]
 
 def regulation9To10WrongNoticeCase : Regulation9To10RepositoryJoin :=
@@ -17898,7 +17962,7 @@ example : ¬ Regulation9To10RepositoryJoinCompliant
     regulation9To10WrongNoticeCase := by
   simp [Regulation9To10RepositoryJoinCompliant, Regulation9Compliant,
     Regulation10Compliant, Regulation10OperationalCompliant,
-    Regulation10ReportCompliant, Regulation10IdentityLinked,
+    Regulation10ReportCompliant, Regulation10Form10OrderCompliant, Regulation10IdentityLinked,
     regulation9To10WrongNoticeCase, regulation9To10ValidRepositoryJoin,
     regulation10SuccessfulService]
 
@@ -17913,7 +17977,7 @@ example : ¬ Regulation9To10RepositoryJoinCompliant
     regulation9To10WrongApplicationCase := by
   simp [Regulation9To10RepositoryJoinCompliant, Regulation9Compliant,
     Regulation10Compliant, Regulation10OperationalCompliant,
-    Regulation10ReportCompliant, Regulation10IdentityLinked,
+    Regulation10ReportCompliant, Regulation10Form10OrderCompliant, Regulation10IdentityLinked,
     regulation9To10WrongApplicationCase, regulation9To10ValidRepositoryJoin,
     regulation10SuccessfulService]
 
