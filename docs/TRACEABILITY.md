@@ -2118,3 +2118,7 @@ The first exact-head run for the duplicate-identity increment failed only in the
 ## Section 5 evidence-form/record theorem (24 December 2026)
 
 Added a named projection theorem joining the conditional s 5(1) duties: given a submitted s 4 application and actual receipt of additional evidence, a form must be identified, the evidence must enter the record, and received/recorded identities and stages must agree. Receipt remains optional. Regression coverage rejects a received item with no evidence form.
+
+## Exact-head CI checkpoint — 24 December 2026
+
+Section 4(7)(a) duplicate document-identity resistance passed full exact-head CI, including executable inventory, at `a5505aff02e06c40db39d96d472c7af69220904e` (run 51672647618). A subsequent section 5 evidence-form/record projection is present at `d13fa8c8fa5796652ce042cbad96d31451620e96`; its exact-head build and static checks passed, but executable inventory was still in progress at run 51672818537's last poll.
