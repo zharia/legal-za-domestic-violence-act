@@ -63,7 +63,7 @@ The penalty bands distinguish the first route from the other three: section 17(1
 
 Subsections (2), (3) and (4) establish separate offence/penalty routes respectively for:
 - an offence under section 5A(3);
-- a reference to section 5B(11)(a)–(d), which are the four offence-creating paragraphs for electronic communications service providers and their employees; and
+- an offence under section 5B(11)(a)–(d), the four offence-creating paragraphs for electronic communications service providers and their employees; and
 - an offence under section 2B(4).
 
 The defendant class and penalty in subsection (3) must not be collapsed: the service provider is liable to a fine not exceeding R10 000; an employee is liable to a fine or imprisonment up to six months, or both. The enacted cross-reference in s 17(3) is to s 5B(11)(a)–(d), matching the four offence-creating paragraphs. A prior source-note claim that the reference was to s 5B(1) was erroneous and is corrected in `section-17-s5b-cross-reference-verification-correction-2026-12-24.md`.
@@ -112,4 +112,3 @@ Primary authorities:
 - Act 14 of 2021, s 22, printed p. 56: https://www.justice.gov.za/legislation/acts/2021-014.pdf
 - Department of Justice consolidated DVA, updated to GG 48419: https://www.justice.gov.za/legislation/acts/1998-116.pdf
 
-- Official consolidated DVA, s 17(3), updated to GG 48419: https://www.justice.gov.za/legislation/acts/1998-116.pdf
