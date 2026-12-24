@@ -917,3 +917,6 @@ The section 2A and 2B reporting facts now carry incident and complainant identit
 ## Protected complainant status — 25 December 2026
 
 The reporting model now requires an evidence-bearing qualification for the protected class asserted under ss 2A/2B and binds it to the complainant identity and section 1 definition target. Older-person status remains an imported-law predicate, not an assumed age. The implementation and regressions are awaiting exact-head CI at `1c9f61f235b2405c5514d305edefffa885b99163`. Previous increment passed workflow 51678117508. This is a formal model relation, not authentication of identity or a real-world medical/legal determination.
+
+
+**CI correction record:** workflow [51678589072](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51678589072) passed the Lean build but failed executable inventory because the new s 2B protected-complainant predicate preceded the s 2B report-definition predicate it consumes. Relocated that block after the s 2B report-definition declaration in commit `cb4c79ef1918a09642326dcbf2b3a19309a16f52`. Exact-head CI for the corrected source is pending; do not treat the earlier build as acceptance.
