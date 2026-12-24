@@ -1297,3 +1297,75 @@ theorem related_person_abuse_requires_defined_related_person
   ⟨h.2.2.1, h.2.2.2⟩
 
 end DomesticViolenceAct
+
+
+/-! ## Section 1(1): evidence-backed third-party outsider status
+
+The third-party actor definition requires that the actor is not and has not
+been in a domestic relationship with the complainant. This is not inferred
+from a missing positive relationship record: the six statutory routes are
+each expressly checked for the same actor/complainant pair. -/
+
+/-- Route-complete negative evidence for the third-party actor outsider
+condition. The identity pair is actor first, complainant second. Each field
+records the absence of the corresponding current or former relationship. -/
+structure DomesticRelationshipOutsiderEvidence where
+  actorIdentity : Person
+  complainantIdentity : Person
+  noMarriageOrCivilUnionRelationship : Prop
+  noMaritalNatureCohabitation : Prop
+  noParenthoodOrParentalResponsibilityRelationship : Prop
+  noFamilyConsanguinityAffinityOrAdoptionRelationship : Prop
+  noEngagementDatingCustomaryOrIntimateRelationship : Prop
+  noCourtAssessedCloseRelationshipWithSharedResidence : Prop
+
+/-- All six statutory routes must be excluded; omission of a route cannot
+silently establish outsider status. -/
+def DomesticRelationshipOutsiderEstablished
+    (e : DomesticRelationshipOutsiderEvidence) : Prop :=
+  e.noMarriageOrCivilUnionRelationship ∧
+  e.noMaritalNatureCohabitation ∧
+  e.noParenthoodOrParentalResponsibilityRelationship ∧
+  e.noFamilyConsanguinityAffinityOrAdoptionRelationship ∧
+  e.noEngagementDatingCustomaryOrIntimateRelationship ∧
+  e.noCourtAssessedCloseRelationshipWithSharedResidence
+
+/-- The definition-level assessment is linked to route-complete evidence
+for the exact actor and complainant. Existing respondent-attribution and
+conduct alternatives remain untouched. -/
+structure ThirdPartyActorOutsiderDefinitionLink where
+  actorAssessment : ThirdPartyActorDefinitionAssessment
+  complainantIdentity : Person
+  outsiderEvidence : DomesticRelationshipOutsiderEvidence
+
+def ThirdPartyActorOutsiderDefinitionLinked
+    (link : ThirdPartyActorOutsiderDefinitionLink) : Prop :=
+  link.outsiderEvidence.actorIdentity = link.actorAssessment.actor ∧
+  link.outsiderEvidence.complainantIdentity = link.complainantIdentity ∧
+  link.actorAssessment.Qualifies ∧
+  DomesticRelationshipOutsiderEstablished link.outsiderEvidence
+
+/-- The attribution model is likewise tied to the same actor/complainant
+pair; conspiracy/procurement/use and commission/aiding remain disjunctions
+inside RespondentAttributed. -/
+structure ThirdPartyAttributionOutsiderLink where
+  attribution : ThirdPartyAttribution
+  complainantIdentity : Person
+  outsiderEvidence : DomesticRelationshipOutsiderEvidence
+
+def ThirdPartyAttributionOutsiderLinked
+    (link : ThirdPartyAttributionOutsiderLink) : Prop :=
+  link.outsiderEvidence.actorIdentity = link.attribution.actor ∧
+  link.outsiderEvidence.complainantIdentity = link.complainantIdentity ∧
+  RespondentAttributed link.attribution ∧
+  DomesticRelationshipOutsiderEstablished link.outsiderEvidence
+
+theorem third_party_outsider_link_requires_all_six_routes
+    (e : DomesticRelationshipOutsiderEvidence)
+    (h : DomesticRelationshipOutsiderEstablished e) :
+    e.noMarriageOrCivilUnionRelationship ∧
+    e.noMaritalNatureCohabitation ∧
+    e.noParenthoodOrParentalResponsibilityRelationship ∧
+    e.noFamilyConsanguinityAffinityOrAdoptionRelationship ∧
+    e.noEngagementDatingCustomaryOrIntimateRelationship ∧
+    e.noCourtAssessedCloseRelationshipWithSharedResidence := h
