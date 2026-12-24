@@ -5534,3 +5534,21 @@ A1 remains the earliest incomplete gate because B1 nested source-unit reconcilia
 **Code commits:** model `e5dc2ea1f26855e460b36e03c5910bc9d3b58bd1`; regressions `344e1fbb98b1b86b5fc2a26c9a7895ccfd5d92d2`. The initial regression head `344e1fbb98b1b86b5fc2a26c9a7895ccfd5d92d2` passed the Lean build but failed the executable inventory because the no-subpoena boundary proof did not eliminate `False`; this was corrected in `e3f1ace8af2771ed7b84a333619a9c8746f3ab25`. Exact-head full CI [51628222792](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51628222792) passed for corrected regression head `e3f1ace8af2771ed7b84a333619a9c8746f3ab25`, including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The model-only exact-head run [51627801153](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51627801153) passed before the regression additions.
 
 **Residual boundary:** the s 5A(3) offence model still uses a proposition-valued warning input; linking a specific warning event and person identity to the offence record remains open. The model does not authenticate a real-world court or determine evidential essentiality. Six identified court-consumer tranches are now linked (ss 4, 5, 5A, 11, 12 and 13); other judicial uses remain open. A5 remains partial; A1/A2, A3 s 6A and independent legal review remain open.
+
+
+## 24 December 2026 — A1/B1 section 11 source-unit hierarchy reconciliation
+
+**Scope:** A1 source authority / B1 nested source-unit hierarchy; DVA s 11; original Act 116/1998, GG 19537, printed p. 16; Act 14/2021 s 17, GG 45824, printed p. 52; Proclamation R.117/2023, GG 48419.
+
+**Work completed:**
+- Reconciled the original s 11(1) and substituted s 11(2) version boundary: Act 14/2021 s 17 changes subsection (2) only; s 11(1) remains original text from the principal Act's commencement.
+- Validated the hierarchy for the s 11(1) attendance rule, eight nested attendee classes, the separate sibling non-derogation clause and the s 11(2)(a)/(b) publication provisions.
+- Identified and added the unnumbered interests-of-justice exclusion proviso attached to s 11(1)(a) as its own B1 source-unit ledger row. It had been omitted by the label-only extraction, despite being operative text.
+- Classified the s 11(2)(a) identity-publication prohibition separately from the s 11(2)(b) discretionary information-publication direction and its bona fide law-report proviso.
+- Recorded existing Lean anchors as candidate consumers only; no model or proof was changed.
+
+**Source record:** `source/b1-primary-source-reconciliation-section-11-2026-12-24.md`. The B1 locator ledger, A1 current-component crosswalk, candidate-ID join and A1 master ledger now point to this reconciliation.
+
+**Residual boundary:** B2 AR-066–067 remain partial. The attendance model still needs semantic assessment of the unnumbered exclusion proviso and actor/fact attribution; the source note does not assert B2 closure. A1 global source-currency/discrepancy work and independent South African legal review remain open. No Lean CI was run because no Lean code changed.
+
+**Next source task:** reconcile the next unvalidated B1 source-unit hierarchy against its existing exact collation and version record, beginning with s 12. Do not reopen s 11 semantic implementation until the A1/B1 source gate has been completed.
