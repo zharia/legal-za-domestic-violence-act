@@ -293,4 +293,24 @@ example (f : Section5BProviderApplicationDecision)
   rcases h received with ⟨_, _, _, manner, _⟩
   exact missingManner manner
 
+
+/-- Section 5B(2)-(3): the five-ordinary-court-day clock is tied to
+service on the same provider that the court directed to furnish information.
+A service event on another provider cannot start this provider's clock. -/
+structure Section5BServiceProviderIdentityLink where
+  serviceCompletion : Section5BDirectionServiceCompletion
+  directionTargetProviderIdentity : Nat
+  servedProviderIdentity : Nat
+
+def Section5BServiceProviderIdentityLinked
+    (link : Section5BServiceProviderIdentityLink) : Prop :=
+  Section5BDirectionServed link.serviceCompletion ∧
+    link.directionTargetProviderIdentity = link.servedProviderIdentity
+
+theorem section5b_response_clock_requires_service_on_directed_provider
+    (link : Section5BServiceProviderIdentityLink)
+    (h : Section5BServiceProviderIdentityLinked link) :
+    link.directionTargetProviderIdentity = link.servedProviderIdentity :=
+  h.2
+
 end DomesticViolenceAct
