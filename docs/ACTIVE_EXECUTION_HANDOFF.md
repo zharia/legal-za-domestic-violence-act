@@ -15,7 +15,7 @@
 
 **Superseding user-directed priority:** A5 definitions and interpretive provisions take precedence over further B8 implementation. A narrowly scoped A5 definition-use increment may proceed only where the operative wording and commencement are already established from the primary Gazette. A1/A2 source reconstruction remains required before A5 can close; A3 s 6A commencement remains awaiting verified evidence. Do not follow the superseded section 11 B1 next-task instruction below as the active priority.
 
-**Current main before this handoff refresh:** `ace780f3689bb226b5452b9fdcaf38950f71af85` (README priority correction). The latest code head is `d5d58a7a91e0bcae77bdea579c082637c1328d98`, exact-head full CI [51624614987](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51624614987) passed. The documentation commits that follow do not change Lean code.
+**Current main before this handoff refresh:** `708009d7b86a0d43195d8d7d01fef281c9b95c18`. The latest code head is `99c5ee6512e78913770d035255f0eff8ec9457b8`; exact-head full CI [51625638007](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51625638007) passed, including the executable model inventory. Subsequent commits are source/documentation-only.
 
 **A1/B1 source increment:** section 10's eight labelled source units have been reconciled to their statutory parent hierarchy. Act 14/2021 s 16 substitutes only s 10(1)–(2), effective 14 April 2023; s 10(3) is retained. The new source note is `source/b1-primary-source-reconciliation-section-10-2026-12-24.md`; the B1 locator ledger, A1 crosswalk, checklist, progress ledger, traceability and README have been updated. B2 AR-062–065 remain partial.
 
