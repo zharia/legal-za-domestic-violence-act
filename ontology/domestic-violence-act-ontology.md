@@ -364,7 +364,7 @@ A section 7 order can express one or more of the following:
 - committing another act specified in the order.
 
 ### 10.2 Additional conditions and positive obligations
-- seizure of weapons under section 9;
+- a discretionary order under s 7(2)(a)(i) to seize a defined weapon in the respondent's possession or control, where reasonably necessary; the weapon must satisfy one of the s 1 definition limbs and the condition's respondent/item identities must match. Actual seizure and the s 9 custody process remain separate events;
 - police accompaniment to collect personal property;
 - respondent's rent or mortgage payment obligations in the specified shared-residence exclusion context;
 - emergency monetary relief for monetary losses and specified maintenance pending maintenance proceedings;
@@ -599,6 +599,8 @@ The following predicates form a practical graph vocabulary for indexing, cross-l
 | Respondent | mustComplyWith | Protection order | ss 7–8, 17 |
 | Complainant | reportsBreachUsing | Warrant and affidavit | s 8(4) |
 | SAPS member | arrestsOrIssuesNoticeTo | Respondent | s 8(4) |
+| Court | mayImposeSeizureConditionFor | Section 1 defined weapon in respondent possession/control | s 7(2)(a)(i) |
+| Section 7 seizure condition | refersSeizureProcessTo | SAPS seizure and custody pathway | s 9 |
 | Court | ordersSeizureOf | Weapon | s 9 |
 | Clerk/sheriff/peace officer | serves | Statutory document | s 13 |
 | Clerk of court | captures | Prescribed records | ss 4–6A |
