@@ -118,3 +118,8 @@ The section 1 court definition is now consumed by both s 5A(1) subpoena issuance
 ## “Court” definition-use reconciliation — section 5B(1) (24 December 2026)
 
 `Section5BCourtDefinitionLink` now applies the section 1 defined court class to the discretionary adjournment and provider-direction powers. It binds proceedings, judicial actor and qualification identities. Both powers preserve the s 4 application, qualifying electronic-communication and necessity gateway; the provider direction additionally retains the independent provider-belief condition. Positive and negative regressions include a qualified court, non-Magistrates’ Court, identity mismatch, missing electronic-communication trigger and no-adjournment boundary. Source: `source/section-1-court-definition-section-5b-judicial-powers-link-2026-12-24.md`. This closes only the s 5B(1) court-definition consumer link; s 5B and A5 remain incomplete.
+
+
+## Close relationship — updated disposition (24 December 2026)
+
+The `CloseRelationshipJudicialAssessment.Valid` model now treats the five statutory factors as an evaluative list rather than five cumulative mandatory gates: at least one listed criterion is recorded as considered, alongside the court's evaluative conclusion. This is provisional pending U-083 legal review. The s 1(1)(f) shared/former-shared-residence condition remains distinct; the related-person route does not import it. Source/hierarchy note: `source/b1-primary-source-reconciliation-section-1-close-relationship-2026-12-24.md`.
