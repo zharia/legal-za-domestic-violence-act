@@ -21,7 +21,7 @@ Primary source locators:
 `DomesticViolence/InterimOrders.lean` adds:
 - `Section5BCourtDefinitionLink`, joining the proceedings court, power-exercising court and qualification record by identity and requiring `IsDvaCourt`;
 - `Section5BAdjournmentFacts` and `Section5BAdjournmentCourtDefinitionCompliant`, preserving the discretionary s 5B(1)(a) adjournment and activating the court qualification only when the power is exercised;
-- `Section5BDirectionCourtLinkedPermitted`, composing the existing s 5B(1)(b) direction gateway with the same qualified-court link.
+- `Section5BDirectionCourtLinkedPermitted` in `DomesticViolence/WholeAct.lean`, composing the existing s 5B(1)(b) provider-definition/direction gateway with the same qualified-court link. This composition is placed in `WholeAct.lean` because the provider-direction gateway is defined in the electronic-communications module; the court-link primitives remain in `InterimOrders.lean`.
 
 The existing provider-definition link remains separate: provider qualification is not substituted for the judicial court qualification. The existing direction gateway continues to require the provider-belief condition independently. The adjournment and direction routes are not conflated.
 
@@ -43,5 +43,5 @@ The provider's statutory qualification and the court's belief that it can furnis
 
 This increment links only the section 1 court definition to the two judicial powers in s 5B(1). It does not close all s 5B semantics, the s 1 “court” term across the Act, A5, A1/A2 source reconstruction, A3 s 6A commencement evidence, or independent legal review. The provider-direction process, prescribed form/manner, service, response period, costs, removal order, notification and offences remain separately subject to their own semantic and source audits.
 
-**Code commits:** model `540ed5017d711f2f2449224848260cd07b313327`; regressions `f51a21357e0d62ecd487bd337faf91e9c4717359`.  
-**Exact-head CI:** [run 51629335686](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51629335686) — status to be confirmed; do not treat queued/running CI as acceptance.
+**Code commits:** court-link model `540ed5017d711f2f2449224848260cd07b313327`; module-dependency/proof correction `70a8d22049ceef9c4d98c0925631940ec9b9a788`; provider/court composition `c73a1614dd8aaa164bdd1acd791adcb27649b655`; final regression head `15473b3052ec8abe8826808f16377104468d2637`.  
+**CI history:** initial run [51629335686](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51629335686) failed at Lean build because the direction-gateway declaration was referenced from a module that did not import its definition, and the no-adjournment proof did not eliminate `False`. The model was corrected by moving the provider/direction composition to `WholeAct.lean` and using explicit false elimination. Final exact-head run [51629722138](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51629722138) passed whitespace, proof-hole, Lake and Lean build stages; executable model inventory was still running at last check. Do not treat the run as fully accepted until that final stage completes.
