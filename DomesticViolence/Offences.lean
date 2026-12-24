@@ -75,20 +75,20 @@ inductive Section17ECSPActor
   | employee
   deriving DecidableEq, Repr
 
-/-! ## Section 17(3) — enacted cross-reference anomaly
+/-! ## Section 17(3) — enacted provider-offence cross-reference
 
 Act 14 of 2021 s 22, as printed in GG 45824 at p. 56, refers to
-offences in s 5B(1)(a)-(d). Those paragraphs are not the four offence
-paragraphs: s 5B(11)(a)-(d) creates the four provider/employee offences.
-The model records both locators and does not silently substitute one for
-the other. Whether the s 17(3) penalty clause legally reaches the s 5B(11)
-offences is an unresolved interpretation/correction issue (U-077). -/
+offences in s 5B(11)(a)-(d). Those are the four provider/employee offence
+paragraphs created by s 5B(11). The two types below distinguish the
+reference occurrence in s 17(3) from the offence-unit locator set; their
+four entries correspond exactly. The former U-077 discrepancy was caused
+by an erroneous source-note transcription, not by the enacted text. -/
 
 inductive Section17ECSPEnactedReference
-  | section5B_1_a
-  | section5B_1_b
-  | section5B_1_c
-  | section5B_1_d
+  | section5B_11_a
+  | section5B_11_b
+  | section5B_11_c
+  | section5B_11_d
   deriving DecidableEq, Repr
 
 inductive Section5BProviderOffenceReference
@@ -100,19 +100,32 @@ inductive Section5BProviderOffenceReference
 
 def section17_3EnactedCrossReferences :
     List Section17ECSPEnactedReference :=
-  [.section5B_1_a, .section5B_1_b, .section5B_1_c, .section5B_1_d]
+  [.section5B_11_a, .section5B_11_b, .section5B_11_c, .section5B_11_d]
 
 def section5BProviderOffenceReferences :
     List Section5BProviderOffenceReference :=
   [.section5B_11_a, .section5B_11_b, .section5B_11_c, .section5B_11_d]
 
-theorem section17_3_enacted_reference_is_section5B_1 :
+def Section17ECSPEnactedReference.toProviderOffenceReference :
+    Section17ECSPEnactedReference → Section5BProviderOffenceReference
+  | .section5B_11_a => .section5B_11_a
+  | .section5B_11_b => .section5B_11_b
+  | .section5B_11_c => .section5B_11_c
+  | .section5B_11_d => .section5B_11_d
+
+theorem section17_3_enacted_reference_is_section5B_11 :
     section17_3EnactedCrossReferences =
-      [.section5B_1_a, .section5B_1_b, .section5B_1_c, .section5B_1_d] := rfl
+      [.section5B_11_a, .section5B_11_b, .section5B_11_c, .section5B_11_d] := rfl
 
 theorem section5B_provider_offences_are_section5B_11 :
     section5BProviderOffenceReferences =
       [.section5B_11_a, .section5B_11_b, .section5B_11_c, .section5B_11_d] := rfl
+
+theorem section17_3_enacted_references_match_offence_units :
+    section17_3EnactedCrossReferences.map
+      Section17ECSPEnactedReference.toProviderOffenceReference =
+        section5BProviderOffenceReferences := by
+  decide
 
 theorem section17_3_enacted_reference_has_four_paragraphs :
     section17_3EnactedCrossReferences.length = 4 := by
