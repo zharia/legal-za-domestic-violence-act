@@ -587,3 +587,10 @@ The B1 register now marks 35 labelled units in s 7 as reconciled against Act 14/
 **Correction to prior handoff:** s 7 contains no express s 6A cross-reference. The actual identified interfaces are ss 5B, 7(5), 9 and 11, plus PTSAA ss 33 and 35. The independent s 6A commencement issue remains open.
 
 **Next controlling source tranche:** section 8. Reconcile the warrant lifecycle, execution/suspension conditions, police-station copies, and distinct warrant issue, cancellation and expiry rules.
+
+
+## Latest source formalisation tranche — section 8 (24 December 2026)
+
+The B1 register now marks 21 labelled units in s 8 as reconciled against Act 14/2021 s 14 and the retained original subsections. The audit preserves the mandatory warrant-authorisation/suspension order, duration and cancellation events, the limited second/further-warrant gateway, the SAPS arrest-versus-notice decision, the four harm-assessment factors, the duplicate-original prima facie proof rule, and the separate complainant charge-information duty. Source note: `source/b1-primary-source-reconciliation-section-8-2026-12-24.md`.
+
+**Next controlling source tranche:** section 9. Reconcile the whole-section replacement, weapon categories, seizure thresholds, application/return of seized items, firearm-specific licence consequences and the interface with the Firearms Control Act.
