@@ -624,6 +624,10 @@ The medical-practitioner, social-worker, educator and care-giver branches of `Is
 
 - The corrected offence-class model now includes the FCA s 103(2)(a) conviction gateway, the exclusion for offences already contemplated in s 103(1), and identity continuity between convicted person and enquiry subject. Exact-head full CI [51481440044](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51481440044) passed. See [the correction and formalisation note](source/schedule-fca-item-7e-offence-class-correction-2026-12-24.md).
 
+## Latest Schedule increment — PHA s 1(2) same-person link, 24 December 2026
+
+- [PHA s 1(2) same-person concurrent-remedy formalisation](source/schedule-pha-s1-2-same-person-link-2026-12-24.md) — binds DVA eligibility to the same PHA applicant without compelling a second application. Exact-head full CI [51482184601](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51482184601) passed.
+
 ## Active execution handoff
 
 The authoritative continuation instructions, exact current commit/CI state, completed increments, unresolved source issues, operating constraints and immediate next tasks are maintained in [`docs/ACTIVE_EXECUTION_HANDOFF.md`](docs/ACTIVE_EXECUTION_HANDOFF.md). **Read that file first before continuing work.** The Act is not complete.
