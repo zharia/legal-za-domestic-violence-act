@@ -19237,9 +19237,21 @@ example : ¬ Regulation17FilingJoinCompliant regulation17WrongDirectionIdentity 
 
 def regulation18ValidAdditionalEvidence : Regulation18AdditionalEvidence :=
   { requestCorrespondsSubstantiallyWithForm20 := True
+    requestMarkedConfidential := True
+    requestIdentifiesApplicationAndDirection := True
+    requestIdentifiesProviderAndCourtContactChannels := True
+    requestStatesAdditionalEvidenceSought := True
+    requestSpecifiesAffidavitFilingDeadline := True
+    requestIdentifiesCourtDirectedClerkAndServiceAddress := True
     requestServedOnProviderByHandOrElectronically := True
     requestAndReturnCapturedOnICMSAndRepository := True
     providerAffidavitCorrespondsSubstantiallyWithForm21 := True
+    providerAffidavitMarkedConfidential := True
+    providerAffidavitIdentifiesApplicationAndDirection := True
+    providerAffidavitIdentifiesClerkAndProviderDeponent := True
+    providerAffidavitRespondsToRequestedEvidence := True
+    providerAffidavitProperlySwornOrAffirmed := True
+    providerAffidavitSubmittedBySpecifiedDeadline := True
     providerAffidavitSubmittedToClerkByHandOrElectronically := True
     clerkCapturesAdditionalEvidenceOnICMS := True
     clerkSubmitsAdditionalEvidenceToCourt := True }
@@ -19269,6 +19281,7 @@ def regulation18To32ValidInPersonJoin : Regulation18To32ServiceJoin :=
       requestIdentity := 2001
       requestIdentityInReturn := 2001
       requestIdentityInCapture := 2001
+      requestIdentityInProviderAffidavit := 2001
       providerIdentityInRequest := 501
       intendedProviderIdentityInReturn := 501
       providerIdentityInAffidavit := 501
@@ -19339,11 +19352,16 @@ example : ¬ Regulation18To32ServiceJoinCompliant
 
 def regulation19ValidProviderOutcome : Regulation19ProviderOutcome :=
   { outcomeCorrespondsSubstantiallyWithForm22 := True
+    requestedRelief := .extension
+    outcomeMarkedSuccessful := True
+    outcomeMarkedUnsuccessful := False
+    reasonsForUnsuccessfulOutcomeRecorded := False
     outcomeServedOnProviderByHandOrElectronically := True
     outcomeAndReturnCapturedOnICMSAndRepository := True }
 
 def regulation19To32ValidInPersonJoin : Regulation19To32ServiceJoin :=
-  { outcome := regulation19ValidProviderOutcome
+  { application := regulation17ValidExtensionJoin
+    outcome := regulation19ValidProviderOutcome
     serviceMode := .inPerson
     authority := regulation15ClerkHandAuthority
     serviceReturn := regulation11To32ValidInPersonJoin.serviceReturn
@@ -19358,11 +19376,14 @@ def regulation19To32ValidInPersonJoin : Regulation19To32ServiceJoin :=
       courtIdentifiedClerkIdentity := 78
       serviceActorIdentity := 78
       caseReferenceInOutcome := "DVA-2026-019"
+      caseReferenceInApplication := "DVA-2026-019"
       caseReferenceInReturn := "DVA-2026-019"
       caseReferenceInCapture := "DVA-2026-019"
       outcomeIdentity := 2201
       outcomeIdentityInReturn := 2201
       outcomeIdentityInCapture := 2201
+      applicationIdentityInOutcome := 1901
+      directionIdentityInOutcome := 1701
       providerIdentityInOutcome := 501
       intendedProviderIdentityInReturn := 501
       actualPersonServedIdentity := 501
@@ -19425,5 +19446,72 @@ example : ¬ Regulation19To32ServiceJoinCompliant
     Regulation32ElectronicCompliant, Regulation32NonServiceCompliant,
     Regulation32AmendedDocumentCompliant, IsRegulation32HandServiceActor,
     regulation11To32ValidInPersonJoin]
+
+/-- Form 21 must answer the same Form 20 request; an affidavit filed under
+a substituted request identity cannot satisfy Regulation 18(4). -/
+def regulation18WrongRequestInAffidavit : Regulation18To32ServiceJoin :=
+  { regulation18To32ValidInPersonJoin with
+      identityLink := {
+        regulation18To32ValidInPersonJoin.identityLink with
+        requestIdentityInProviderAffidavit := 999
+      } }
+
+example : ¬ Regulation18To32ServiceJoinCompliant
+    regulation18WrongRequestInAffidavit := by
+  simp [Regulation18To32ServiceJoinCompliant, Regulation18Compliant,
+    Regulation18To32IdentityLinked, regulation18WrongRequestInAffidavit,
+    regulation18To32ValidInPersonJoin, regulation18ValidAdditionalEvidence,
+    regulation15ClerkHandAuthority, Regulation32Compliant,
+    Regulation32AuthorityCompliant, Regulation32ReturnCompliant,
+    Regulation32ElectronicCompliant, Regulation32NonServiceCompliant,
+    Regulation32AmendedDocumentCompliant, IsRegulation32HandServiceActor,
+    regulation11To32ValidInPersonJoin]
+
+/-- Form 22 cannot mark an unsuccessful application without recording
+reasons in its prescribed reasons field. -/
+def regulation19UnreasonedUnsuccessfulOutcome : Regulation19To32ServiceJoin :=
+  { regulation19To32ValidInPersonJoin with
+      outcome := {
+        regulation19ValidProviderOutcome with
+        outcomeMarkedSuccessful := False
+        outcomeMarkedUnsuccessful := True
+        reasonsForUnsuccessfulOutcomeRecorded := False
+      } }
+
+example : ¬ Regulation19To32ServiceJoinCompliant
+    regulation19UnreasonedUnsuccessfulOutcome := by
+  simp [Regulation19To32ServiceJoinCompliant, Regulation19Compliant,
+    Regulation19To32IdentityLinked, regulation19UnreasonedUnsuccessfulOutcome,
+    regulation19To32ValidInPersonJoin, regulation19ValidProviderOutcome,
+    regulation17ValidExtensionJoin, regulation17ValidProviderApplication,
+    Regulation17FilingJoinCompliant, Regulation17Compliant,
+    Regulation17FilingIdentityLinked, regulation15ClerkHandAuthority,
+    Regulation32Compliant, Regulation32AuthorityCompliant,
+    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
+    IsRegulation32HandServiceActor, regulation11To32ValidInPersonJoin]
+
+/-- Form 22's relief must be the same extension/cancellation application
+that the court is deciding. -/
+def regulation19WrongUnderlyingApplication : Regulation19To32ServiceJoin :=
+  { regulation19To32ValidInPersonJoin with
+      outcome := {
+        regulation19ValidProviderOutcome with
+        requestedRelief := .cancellation
+      } }
+
+example : ¬ Regulation19To32ServiceJoinCompliant
+    regulation19WrongUnderlyingApplication := by
+  simp [Regulation19To32ServiceJoinCompliant, Regulation19Compliant,
+    Regulation19To32IdentityLinked, regulation19WrongUnderlyingApplication,
+    regulation19To32ValidInPersonJoin, regulation19ValidProviderOutcome,
+    regulation17ValidExtensionJoin, regulation17ValidProviderApplication,
+    Regulation17FilingJoinCompliant, Regulation17Compliant,
+    Regulation17FilingIdentityLinked, regulation15ClerkHandAuthority,
+    Regulation32Compliant, Regulation32AuthorityCompliant,
+    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
+    IsRegulation32HandServiceActor, regulation11To32ValidInPersonJoin]
+
 
 end DomesticViolenceAct

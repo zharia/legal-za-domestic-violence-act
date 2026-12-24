@@ -1208,30 +1208,62 @@ def Regulation17FilingJoinCompliant (j : Regulation17FilingJoin) : Prop :=
 provider affidavit with court submission. -/
 structure Regulation18AdditionalEvidence where
   requestCorrespondsSubstantiallyWithForm20 : Prop
+  requestMarkedConfidential : Prop
+  requestIdentifiesApplicationAndDirection : Prop
+  requestIdentifiesProviderAndCourtContactChannels : Prop
+  requestStatesAdditionalEvidenceSought : Prop
+  requestSpecifiesAffidavitFilingDeadline : Prop
+  requestIdentifiesCourtDirectedClerkAndServiceAddress : Prop
   requestServedOnProviderByHandOrElectronically : Prop
   requestAndReturnCapturedOnICMSAndRepository : Prop
   providerAffidavitCorrespondsSubstantiallyWithForm21 : Prop
+  providerAffidavitMarkedConfidential : Prop
+  providerAffidavitIdentifiesApplicationAndDirection : Prop
+  providerAffidavitIdentifiesClerkAndProviderDeponent : Prop
+  providerAffidavitRespondsToRequestedEvidence : Prop
+  providerAffidavitProperlySwornOrAffirmed : Prop
+  providerAffidavitSubmittedBySpecifiedDeadline : Prop
   providerAffidavitSubmittedToClerkByHandOrElectronically : Prop
   clerkCapturesAdditionalEvidenceOnICMS : Prop
   clerkSubmitsAdditionalEvidenceToCourt : Prop
 
 def Regulation18Compliant (e : Regulation18AdditionalEvidence) : Prop :=
   e.requestCorrespondsSubstantiallyWithForm20 ∧
+  e.requestMarkedConfidential ∧
+  e.requestIdentifiesApplicationAndDirection ∧
+  e.requestIdentifiesProviderAndCourtContactChannels ∧
+  e.requestStatesAdditionalEvidenceSought ∧
+  e.requestSpecifiesAffidavitFilingDeadline ∧
+  e.requestIdentifiesCourtDirectedClerkAndServiceAddress ∧
   e.requestServedOnProviderByHandOrElectronically ∧
   e.requestAndReturnCapturedOnICMSAndRepository ∧
   e.providerAffidavitCorrespondsSubstantiallyWithForm21 ∧
+  e.providerAffidavitMarkedConfidential ∧
+  e.providerAffidavitIdentifiesApplicationAndDirection ∧
+  e.providerAffidavitIdentifiesClerkAndProviderDeponent ∧
+  e.providerAffidavitRespondsToRequestedEvidence ∧
+  e.providerAffidavitProperlySwornOrAffirmed ∧
+  e.providerAffidavitSubmittedBySpecifiedDeadline ∧
   e.providerAffidavitSubmittedToClerkByHandOrElectronically ∧
   e.clerkCapturesAdditionalEvidenceOnICMS ∧
   e.clerkSubmitsAdditionalEvidenceToCourt
 
-/-- Regulation 19: Form 22 outcome service and capture. -/
+/-- Regulation 19 Form 22 records the application type and the court's
+successful/unsuccessful outcome; reasons are required for an unsuccessful
+application. -/
 structure Regulation19ProviderOutcome where
   outcomeCorrespondsSubstantiallyWithForm22 : Prop
+  requestedRelief : Regulation17RequestedRelief
+  outcomeMarkedSuccessful : Prop
+  outcomeMarkedUnsuccessful : Prop
+  reasonsForUnsuccessfulOutcomeRecorded : Prop
   outcomeServedOnProviderByHandOrElectronically : Prop
   outcomeAndReturnCapturedOnICMSAndRepository : Prop
 
 def Regulation19Compliant (o : Regulation19ProviderOutcome) : Prop :=
   o.outcomeCorrespondsSubstantiallyWithForm22 ∧
+  (o.outcomeMarkedSuccessful ≠ o.outcomeMarkedUnsuccessful) ∧
+  (o.outcomeMarkedUnsuccessful → o.reasonsForUnsuccessfulOutcomeRecorded) ∧
   o.outcomeServedOnProviderByHandOrElectronically ∧
   o.outcomeAndReturnCapturedOnICMSAndRepository
 
@@ -2217,6 +2249,7 @@ structure Regulation18To32IdentityLink where
   requestIdentity : Nat
   requestIdentityInReturn : Nat
   requestIdentityInCapture : Nat
+  requestIdentityInProviderAffidavit : Nat
   providerIdentityInRequest : Nat
   intendedProviderIdentityInReturn : Nat
   providerIdentityInAffidavit : Nat
@@ -2246,6 +2279,7 @@ def Regulation18To32IdentityLinked (j : Regulation18To32ServiceJoin) : Prop :=
   l.caseReferenceInRequest = l.caseReferenceInCourtSubmission ∧
   l.requestIdentity = l.requestIdentityInReturn ∧
   l.requestIdentity = l.requestIdentityInCapture ∧
+  l.requestIdentity = l.requestIdentityInProviderAffidavit ∧
   l.providerIdentityInRequest = l.intendedProviderIdentityInReturn ∧
   l.providerIdentityInRequest = l.providerIdentityInAffidavit ∧
   (j.serviceReturn.personServedWasNotIntendedRecipient →
@@ -2294,16 +2328,20 @@ structure Regulation19To32IdentityLink where
   courtIdentifiedClerkIdentity : Nat
   serviceActorIdentity : Nat
   caseReferenceInOutcome : String
+  caseReferenceInApplication : String
   caseReferenceInReturn : String
   caseReferenceInCapture : String
   outcomeIdentity : Nat
   outcomeIdentityInReturn : Nat
   outcomeIdentityInCapture : Nat
+  applicationIdentityInOutcome : Nat
+  directionIdentityInOutcome : Nat
   providerIdentityInOutcome : Nat
   intendedProviderIdentityInReturn : Nat
   actualPersonServedIdentity : Nat
 
 structure Regulation19To32ServiceJoin where
+  application : Regulation17FilingJoin
   outcome : Regulation19ProviderOutcome
   serviceMode : RegulationServiceMode
   authority : Regulation32ServiceAuthority
@@ -2316,8 +2354,15 @@ structure Regulation19To32ServiceJoin where
 def Regulation19To32IdentityLinked (j : Regulation19To32ServiceJoin) : Prop :=
   let l := j.identityLink
   l.courtIdentifiedClerkIdentity = l.serviceActorIdentity ∧
+  Regulation17FilingJoinCompliant j.application ∧
+  l.caseReferenceInOutcome = l.caseReferenceInApplication ∧
   l.caseReferenceInOutcome = l.caseReferenceInReturn ∧
   l.caseReferenceInOutcome = l.caseReferenceInCapture ∧
+  l.applicationIdentityInOutcome = j.application.identityLink.applicationIdentity ∧
+  l.directionIdentityInOutcome = j.application.identityLink.directionIdentity ∧
+  l.providerIdentityInOutcome = j.application.identityLink.providerIdentityInApplication ∧
+  l.caseReferenceInApplication = j.application.identityLink.caseReferenceInApplication ∧
+  j.outcome.requestedRelief = j.application.requestedRelief ∧
   l.outcomeIdentity = l.outcomeIdentityInReturn ∧
   l.outcomeIdentity = l.outcomeIdentityInCapture ∧
   l.providerIdentityInOutcome = l.intendedProviderIdentityInReturn ∧
