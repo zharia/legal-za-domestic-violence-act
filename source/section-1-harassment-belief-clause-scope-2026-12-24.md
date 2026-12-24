@@ -68,4 +68,9 @@ Obtain independent South African legal interpretation of whether the final “wh
 
 ## Verification correction log
 
-The first exact-head run, [51615656314](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51615656314), failed in `DomesticViolence.Verification`: existing examples unfolded the public alias but not the new parameterised predicate. The model compiled; the regression proofs did not reduce through the new definition. The repair explicitly unfolds `HarassmentQualifiesUnder` at 28 existing proof sites. Repair commit: `255c40e0809781a41fe6b27958f6c0f04e711e27`. Exact-head CI [51615886231](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51615886231) is running; verification remains pending until its final result is known.
+The first exact-head run, [51615656314](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51615656314), failed in `DomesticViolence.Verification`: existing examples unfolded the public alias but not the new parameterised predicate. The model compiled; the regression proofs did not reduce through the new definition. The repair explicitly unfolds `HarassmentQualifiesUnder` at 28 existing proof sites. Repair commit: `255c40e0809781a41fe6b27958f6c0f04e711e27`. Exact-head full CI [51615886231](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51615886231) passed against code head `255c40e0809781a41fe6b27958f6c0f04e711e27`, including pinned Lean build, proof-hole scan and executable model inventory.
+
+
+## Source-unit register update
+
+The four corresponding B1 rows (harassment definition parent, paragraph (a), subparagraphs (i) and (ii)) were updated with their Gazette hierarchy, effective interval and U-078 qualification in commit `ce07f060e26f66ae7b87f9b475cbb9f4c9c8ffdb`. The section 1 definition-use disposition was updated in commit `e6dc1ed297b7b5f41a9eaf4e4c72f1ba3684b45d`. This closes only the four-row hierarchy/source-anchor tranche; the rest of B1 remains open.
