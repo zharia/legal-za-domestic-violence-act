@@ -358,3 +358,8 @@ The three mandatory final-order routes in s 6(1), (1A) and (4) now consume the s
 ## Court — section 10(1)(a) variation/set-aside application — 25 December 2026
 
 `Section10CourtDefinitionLink` composes with the existing final-order/application identity link. It requires the court named on the final s 6 order and receiving written notice to match the qualification record satisfying `IsDvaCourt`. Existing applicant, final-order, other-party and court-notice recipient checks remain. Positive, non-Magistrates' Court and wrong-qualification-identity regressions are in `source/section-1-court-definition-section-10-application-link-2026-12-25.md`. Exact-head CI pending.
+
+
+## Court — section 11(1)(a) discretionary attendance decisions — 25 December 2026
+
+`Section11AttendanceCourtDefinitionLink` now links court permission for an otherwise unlisted attendee and the interests-of-justice exclusion decision to `IsDvaCourt`. Enumerated attendee classes remain independently permitted and do not require discretionary court permission. The s 11(1)(b) non-derogation clause remains a preservation rule, not a new power. Positive/negative and no-discretion regressions are in `source/section-1-court-definition-section-11-attendance-link-2026-12-25.md`. Exact-head CI pending.
