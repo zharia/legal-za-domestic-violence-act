@@ -766,3 +766,12 @@ Implemented on `main` in `DomesticViolence/InterimOrders.lean`:
 Each implementation includes same-identity extraction, wrong-identity rejection and a proof that no evidence/no investigation order does not activate the corresponding identity condition. The existing facts structures and consumers were left intact. Family Advocate and designated-social-worker routes remain separate; the court's statutory discretion and the “appears to be in need” threshold are not converted into a mandatory investigation or final Children’s Act finding.
 
 Source/implementation record: `source/section-5-identity-continuity-and-record-link-implementation-2026-12-24.md`. Exact-head CI is pending; do not close U-087 or U-088 until the full workflow and executable inventory pass. U-087 remains open for source-grounded provenance stages beyond receipt/record inclusion; U-088 remains open for full E2 Children’s Act effective-version verification and wider consumer audit.
+## U-088 implementation increment — section 4(4) and section 5(1A) child identity/age — 24 December 2026
+
+The child consumer gap has been narrowed in code on main:
+
+- Section4ChildApplicationSubjectLink binds the s 4(4) child to the application subject and the child identified in the application record. It preserves personal application and application by another person on the child's behalf.
+- Section5FamilyAdvocateChildIdentityLink and Section5DesignatedSocialWorkerChildIdentityLink now require both same-child identity and IsChild (under 18) when the respective court investigation is ordered.
+- Regression examples cover valid 17-year-old routes, age-18 rejection, wrong-child rejection, both s 4(4) applicant modes, and no-order cases showing that discretionary s 5(1A) routes do not activate identity/age conditions absent an order.
+
+The supplied age remains an input, not independently authenticated age evidence. Identity tokens remain correlation values, not real-world identity verification. E2 Children's Act effective-version and s 47 designation review remains open. U-088 remains OPEN pending corrected exact-head full CI and wider consumer review. Source: source/section-4-5-child-identity-age-continuity-2026-12-24.md.
