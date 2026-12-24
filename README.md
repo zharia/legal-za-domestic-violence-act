@@ -12,7 +12,13 @@ The next task must be selected from the [controlling checklist](docs/OUTSTANDING
 
 
 
-## Latest A1/B1 source increment — sections 19 and 19A hierarchy (24 December 2026)
+## Latest A1/B1 source increment — section 20 and Schedule hierarchy (24 December 2026)
+
+Current s 20's operative sentence is separately classified as the cross-reference that gives effect to the Schedule; original s 20's former CPA amendment remains a superseded historical version. The Schedule's four parent enactment groups and five operative amendment units are reconciled, with the two PHA s 10(5)(a) outcomes retained as nested children. Existing printed p. 66 image evidence confirms the CPA target is paragraph (q), not OCR (g). The five DVA Schedule interfaces are identified without formalising the complete external Acts. Source note: [section 20 and Schedule B1 reconciliation](source/b1-primary-source-reconciliation-section-20-and-schedule-2026-12-24.md). No Lean code changed in this source-only tranche; B2 and external-statute currency work remain open.
+
+## Previous A1/B1 source increment — sections 19 and 19A hierarchy (24 December 2026)
+
+sections 19 and 19A hierarchy (24 December 2026)
 
 Section 19's whole-section substitution and 12 labelled units, and section 19A's insertion and eight labelled units, are now classified by hierarchy and legal-effect class. The note distinguishes State assistance/legal aid, conditional finance consultation, pre-Gazette Parliamentary submission, delegated offence-making, assent-based 12-month submission/reporting and late-validity savings. Section 19 commenced 14 April 2023; s 19A commenced on publication, 28 January 2022. The 12-month periods run from assent on 25 January 2022. The separate s 18A/s 18B prior-effect submission requirements remain distinct. Source note: [sections 19 and 19A B1 reconciliation](source/b1-primary-source-reconciliation-sections-19-and-19a-2026-12-24.md). No Lean code changed in this source-only tranche; B2 and actual instrument/report evidence remain open.
 
