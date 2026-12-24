@@ -8544,6 +8544,77 @@ example :
     section9MisidentifiedDispositionWeapon, section9ContinuousWeaponIdentity]
 
 
+
+/-! ## Section 1 weapon definition → section 7(2)(a)(i) seizure-condition regressions -/
+
+def section7ValidWeaponSeizureDefinitionLink :
+    Section7WeaponDefinitionLink :=
+  { facts := {
+      courtImposesWeaponSeizureCondition := True
+      reasonablyNecessaryForSafetyHealthOrWellbeing := True
+      weaponInRespondentPossessionOrControl := True
+      orderRespondentIdentity := 71
+      possessionRespondentIdentity := 71
+      weaponIdentity := 7001
+    }
+    definitionEvidence := {
+      weaponClass := .firearm
+      qualifiesUnderFirearmsControlActSection1 := True
+      residualObjectLikelyToInflictGrievousBodilyHarmOrDangerousWoundIfUsedToCommitAssault := False
+    }
+    definitionWeaponIdentity := 7001 }
+
+example : Section7WeaponDefinitionLinkedCompliant
+    section7ValidWeaponSeizureDefinitionLink := by
+  simp [Section7WeaponDefinitionLinkedCompliant,
+    section7ValidWeaponSeizureDefinitionLink, IsDvaWeapon]
+
+example : ¬ Section7WeaponDefinitionLinkedCompliant
+    { section7ValidWeaponSeizureDefinitionLink with
+        definitionEvidence := {
+          section7ValidWeaponSeizureDefinitionLink.definitionEvidence with
+          qualifiesUnderFirearmsControlActSection1 := False
+        } } := by
+  simp [Section7WeaponDefinitionLinkedCompliant,
+    section7ValidWeaponSeizureDefinitionLink, IsDvaWeapon]
+
+example : ¬ Section7WeaponDefinitionLinkedCompliant
+    { section7ValidWeaponSeizureDefinitionLink with
+        facts := {
+          section7ValidWeaponSeizureDefinitionLink.facts with
+          weaponInRespondentPossessionOrControl := False
+        } } := by
+  simp [Section7WeaponDefinitionLinkedCompliant,
+    section7ValidWeaponSeizureDefinitionLink, IsDvaWeapon]
+
+example : ¬ Section7WeaponDefinitionLinkedCompliant
+    { section7ValidWeaponSeizureDefinitionLink with
+        facts := {
+          section7ValidWeaponSeizureDefinitionLink.facts with
+          possessionRespondentIdentity := 72
+        } } := by
+  simp [Section7WeaponDefinitionLinkedCompliant,
+    section7ValidWeaponSeizureDefinitionLink, IsDvaWeapon]
+
+example : ¬ Section7WeaponDefinitionLinkedCompliant
+    { section7ValidWeaponSeizureDefinitionLink with
+        definitionWeaponIdentity := 7002 } := by
+  simp [Section7WeaponDefinitionLinkedCompliant,
+    section7ValidWeaponSeizureDefinitionLink, IsDvaWeapon]
+
+example : Section7WeaponDefinitionLinkedCompliant
+    { section7ValidWeaponSeizureDefinitionLink with
+        facts := {
+          section7ValidWeaponSeizureDefinitionLink.facts with
+          courtImposesWeaponSeizureCondition := False
+          reasonablyNecessaryForSafetyHealthOrWellbeing := False
+          weaponInRespondentPossessionOrControl := False
+          orderRespondentIdentity := 0
+          possessionRespondentIdentity := 99
+        }
+        definitionWeaponIdentity := 0 } := by
+  simp [Section7WeaponDefinitionLinkedCompliant]
+
 end DomesticViolenceAct
 
 
