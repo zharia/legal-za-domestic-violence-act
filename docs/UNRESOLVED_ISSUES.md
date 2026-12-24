@@ -754,3 +754,15 @@ Disposition: resolved narrowly. Exact-head CI passed in [run 51386327020](https:
 **Required closure:** introduce a source-grounded child identity record; bind each route's subject to the relevant proceeding; bind the care/protection appearance assessment to that same child; preserve the two discretionary routes independently; do not reduce the court's evaluative “appears” threshold to age or a final Children's Act finding. Verify the imported Children's Act definition/version under E2. Add positive, wrong-child, route-independence and relevant age-boundary regressions.
 
 **Disposition:** OPEN. This is a bounded consumer gap, not a claim that the child definition itself is absent from Lean.
+
+## U-087 / U-088 implementation increment — 24 December 2026
+
+Implemented on `main` in `DomesticViolence/InterimOrders.lean`:
+
+- **s 5(1) evidence record continuity:** `Section5AdditionalEvidenceRecordLink` binds the identity of each received additional-evidence item to the item included in the record. This is strictly a receipt/record inclusion link. It does not establish authentication, admissibility, truth, weight or a final finding.
+- **s 5(1A)(a) Family Advocate route:** `Section5FamilyAdvocateChildIdentityLink` requires the affected child and investigation-subject child to be the same child when the court orders the investigation.
+- **s 5(1A)(b) designated social-worker route:** `Section5DesignatedSocialWorkerChildIdentityLink` requires the proceedings child and the child to whom the care-and-protection appearance relates to be the same child when the investigation is ordered.
+
+Each implementation includes same-identity extraction, wrong-identity rejection and a proof that no evidence/no investigation order does not activate the corresponding identity condition. The existing facts structures and consumers were left intact. Family Advocate and designated-social-worker routes remain separate; the court's statutory discretion and the “appears to be in need” threshold are not converted into a mandatory investigation or final Children’s Act finding.
+
+Source/implementation record: `source/section-5-identity-continuity-and-record-link-implementation-2026-12-24.md`. Exact-head CI is pending; do not close U-087 or U-088 until the full workflow and executable inventory pass. U-087 remains open for source-grounded provenance stages beyond receipt/record inclusion; U-088 remains open for full E2 Children’s Act effective-version verification and wider consumer audit.
