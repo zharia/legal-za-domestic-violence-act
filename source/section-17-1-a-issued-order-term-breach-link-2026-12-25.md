@@ -20,7 +20,7 @@ The composed predicate requires:
 - the order and breach event to identify the same protection order;
 - the order and breach event to identify the same term;
 - the alleged breaching respondent to match the respondent named in the s 7 prohibition facts; and
-- an asserted contravention of that order term.
+- an asserted contravention of that order term; and\n- the modeled section 7 prohibition term satisfies the existing `Section7ProhibitionPermitted` condition (including the best-interests condition for shared-residence exclusions).
 
 This is a linkage layer over the existing order-term model; it does not decide criminal fault, admissibility, proof beyond reasonable doubt, or the interpretation of any particular order term. It does not import extra elements into paragraphs (b)–(d) of s 17(1).
 
@@ -30,4 +30,4 @@ Positive issued-order/same-term/same-respondent case. Negative cases reject an u
 
 ## Verification
 
-Code head: `97b4d8af63d62fe9716ef94eac9dc4cd98d9736e`. Exact-head CI pending. This closes only the identified s 17(1)(a) linkage gap; full order-term semantics, criminal proof and independent legal review remain open.
+Code head: `77abb81964436e7a4cd8b853d6a579894b7049c5`. Exact-head CI pending. The initial theorem-projection correction and subsequent s 7 term-validity refinement are both included in this head. This closes only the identified s 17(1)(a) linkage gap; full order-term semantics, criminal proof and independent legal review remain open.
