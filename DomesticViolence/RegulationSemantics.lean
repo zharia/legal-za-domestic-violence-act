@@ -727,7 +727,8 @@ theorem regulation10_form10_requires_whereabouts_contact_if_notice_unserved
     (o : Regulation10Form10Order)
     (h : Regulation10Form10OrderCompliant o)
     (hUnserved : o.noticeCouldNotBeServed) :
-    o.memberContactsComplainantOrRepresentativeForWhereaboutsIfNoticeUnserved := by
+    o.memberContactsComplainantOrRepresentativeForWhereaboutsIfNoticeUnserved ∧
+      o.memberUsesInPersonOrTelephonicWhereaboutsContact := by
   rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, hWhereabouts, _, _, _⟩
   exact hWhereabouts hUnserved
 
@@ -782,7 +783,7 @@ theorem regulation10_initial_failure_requires_whereabouts_contact
     (h : Regulation10Compliant w)
     (hInitialFailure : w.applicationOrNoticeCouldNotBeServed) :
     w.memberContactsComplainantForRespondentWhereaboutsIfUnserved :=
-  h.1.2.2.2.2.2.2.2.2.1 hInitialFailure
+  h.1.2.2.2.2.2.2.2.2.2.1 hInitialFailure
 
 theorem regulation10_requires_receipt_contact
     (w : Regulation10SafetyMonitoringWorkflow)
