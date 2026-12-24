@@ -7,8 +7,8 @@
 **Verified SCA source-anchor code head:** `c6e2179598811850f430d41b3c89aa9e0f048c7b` — exact-head full CI [51553602565](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51553602565) passed.  
 **Verified PHA s 10(5)(a) semantic code head:** `4edf9bb1b87485235fa51356fdac7fa6b21e97c8` — exact-head full CI [51554013413](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51554013413) passed.  
 **Latest verified code head:** `a490265c022c4fce665a648c7828df6b2f683e31` — Regulation 27 Form 35 breach affidavit and police bundle; exact-head full CI [51592354997](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51592354997) passed.  
-**Latest verified code head:** `035f053b4a4848fa124a8dec9a9eb982fd176dec` — Regulation 28 Form 36 notice, typed content, identity continuity, offence/sentence boundaries and discretionary warrant gateway; exact-head full CI [51603643867](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51603643867) passed, including the executable model inventory.  
-**Main branch continuity:** latest verified code head `035f053b4a4848fa124a8dec9a9eb982fd176dec` is current `main` at reconciliation. Fetch current `main` before the next write.  
+**Latest verified code head:** `b4a0d2a5a6dd9372f36282ea8f5e0268f6f67d51` — Regulation 29 Form 37 final-order notification, recipient-specific Regulation 32 service/returns, 24-hour deadline, post-service ICMS capture and identity continuity; exact-head full CI [51605267944](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51605267944) passed, including executable model inventory.  
+**Main branch continuity:** latest verified code head `b4a0d2a5a6dd9372f36282ea8f5e0268f6f67d51` is current `main` at reconciliation. Fetch current `main` before the next write.  
 **Mission status:** INCOMPLETE. The required outcome is a complete, source-traceable Lean formalisation of the whole Domestic Violence Act 116 of 1998, including amendments, inserted provisions, Schedule, exceptions, discretion, actors, duties, remedies, offences, penalties and commencement/version effects. Do not stop after a progress report or a passing build.
 
 ## 1. Exact task
@@ -493,3 +493,14 @@ Source note: `source/regulation-28-form36-written-notice-2026-12-24.md`. Code he
 ### Verification correction record
 
 The first Regulation 28 CI run [51602597808](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51602597808) correctly failed on proof obligations in the new concrete regressions. A first repair attempt also failed because `decide` could not synthesise decidability for the model's Prop-valued fields. The final correction restored all unrelated verification proofs, unfolded the base structures in record-update counterexamples, and corrected the duplicate-notice fixture to carry the same notice identity. Exact-head full CI [51603643867](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51603643867) passed, including Lean build, proof-hole scan and executable model inventory. The failed attempts remain visible in CI and are not represented as passing evidence.
+
+
+## Regulation 29 — Form 37 final-order notifications (24 December 2026)
+
+The clerk's duty to inform the station commander for the respondent's relevant residence/study/business/employment area and the National Commissioner is formalised. The model requires Form 37 content, notification as soon as reasonably possible and within 24 hours, separate service of both recipients under Regulation 32, and ICMS capture of Form 37 plus both returns only after service. Case, parties, final order, station commander, police station, selected respondent area, National Commissioner, clerk and Form 37 identities are joined.
+
+Source note: `source/regulation-29-form37-final-order-notification-2026-12-24.md`. Exact-head full CI [51605267944](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51605267944) passed against `b4a0d2a5a6dd9372f36282ea8f5e0268f6f67d51`.
+
+The earlier Reg29 CI failure [51604410476](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51604410476) was a genuine Lean forward-reference error. The Reg29 model was relocated after Reg32 definitions; the corrected exact-head run passed. This is retained as an audit trail.
+
+**Next executable task:** Regulations 30–31 — Form 38 variation/set-aside application and Form 39 notice; link applicant, existing order, requested relief, clerk filing and separate complainant/respondent forwarding. Then reconcile all Regulation 1–37 source units against the B1/B2 registers.

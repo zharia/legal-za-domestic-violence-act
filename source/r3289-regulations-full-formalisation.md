@@ -254,3 +254,10 @@ Source note: `source/regulation-26-form34-further-warrant-2026-12-24.md`.
 The Regulation 28 model has been strengthened from a coarse Boolean summary into typed Form 36 content, separate ICMS and police-copy duties, alternative failure-to-appear/remain offence conditions, conviction/sentence boundary, and a discretionary warrant gateway based on the duplicate notice. It links the case, respondent, police member, hearing and notice identities across the notice, ICMS, docket, clerk copy, certificate and duplicate. The model explicitly preserves that the court may decline to issue a warrant even when the gateway is satisfied.
 
 Source note: `source/regulation-28-form36-written-notice-2026-12-24.md`. Exact-head full CI [51603643867](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51603643867) passed against `035f053b4a4848fa124a8dec9a9eb982fd176dec`, including executable model inventory.
+
+
+## Regulation 29 — Form 37 notification and Regulation 32 service integration
+
+Regulation 29 now has typed Form 37 content, a closed four-way respondent-area basis, separate National Commissioner and area-specific station commander recipients, the "as soon as reasonably possible" predicate and the 24-hour outer limit. Both recipient services are separately represented and consume Regulation 32 return semantics. The ICMS capture predicate requires service to both recipients first. The identity link joins the case, parties, final order, station commander, station, respondent area, National Commissioner, clerk and Form 37 across the chain.
+
+Source note: `source/regulation-29-form37-final-order-notification-2026-12-24.md`. Exact-head full CI [51605267944](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51605267944) passed against `b4a0d2a5a6dd9372f36282ea8f5e0268f6f67d51`.

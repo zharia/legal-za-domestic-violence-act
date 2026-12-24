@@ -12,11 +12,11 @@ The next task must be selected from the [controlling checklist](docs/OUTSTANDING
 
 
 
-## Latest execution — Regulation 28 (24 December 2026)
+## Latest execution — Regulation 29 (24 December 2026)
 
-Regulation 28 now models Form 36's substantive content, ICMS capture, the two distinct SAPS copy routes, failure-to-appear/remain offence conditions and sentence boundary, and the court's discretionary warrant power on the duplicate-notice evidence. Case/respondent/member/hearing/notice identities are joined across the relevant records. Exact-head full CI [51603643867](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51603643867) passed against code head `035f053b4a4848fa124a8dec9a9eb982fd176dec`.
+Regulation 29 now models Form 37 content, the area-specific station commander and National Commissioner recipients, the four respondent-area bases, the 24-hour deadline, separate Regulation 32 service returns and post-service ICMS capture. Identity links join the case, parties, final order, station, recipients, clerk and Form 37. Exact-head full CI [51605267944](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51605267944) passed against code head `b4a0d2a5a6dd9372f36282ea8f5e0268f6f67d51`.
 
-Source note: [Regulation 28 Form 36 notice](source/regulation-28-form36-written-notice-2026-12-24.md). Next: Regulation 29 Form 37 final-order notification and Regulation 32 service/capture integration.
+Source note: [Regulation 29 Form 37 final-order notification](source/regulation-29-form37-final-order-notification-2026-12-24.md). Next: Regulations 30–31, then complete Regulation 1–37 source-unit reconciliation.
 
 ## Whole-Act completion status — 23 December 2026
 

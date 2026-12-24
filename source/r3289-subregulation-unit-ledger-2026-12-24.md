@@ -181,3 +181,14 @@ Unlike Regulation 25, Regulation 26 does not expressly require ICMS capture; the
 | R3289:28(4)(a)–(b) | Regulation 28(4)(a)–(b) | Court may issue arrest warrant if satisfied from duplicate notice of handing and failure to appear or remain. | Discretionary election; duplicate identity, handing proof, either failure limb and court satisfaction form gateway; no mandatory-issuance inference. |
 
 Form 36's certificate content is represented: the SAPS member certifies handing the original notice to the respondent and explaining its contents. The source note records the Form 36 anchor separately from the regulation text. Exact-head full CI [51603643867](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51603643867) passed against `035f053b4a4848fa124a8dec9a9eb982fd176dec`, including Lean build, proof-hole scan and executable model inventory. Earlier proof failures are recorded in the Active Execution Handoff and were corrected.
+
+
+## Regulation 29 source-unit disposition — 24 December 2026
+
+| Source-unit ID | Enacted unit | Semantic content | Lean disposition at code head b4a0d2a5a6dd9372f36282ea8f5e0268f6f67d51 |
+|---|---|---|---|
+| R3289:29(1) | Regulation 29(1) | Clerk informs area-relevant station commander and National Commissioner, as soon as reasonably possible and within 24 hours of final-order issue, using Form 37. | Four alternative respondent-area bases typed; selected station-area relationship required; National Commissioner recipient separately required; qualitative promptness and hard 24-hour bound separately represented. |
+| R3289:29(2) | Regulation 29(2) | Clerk serves completed Form 37 on both recipients under Regulation 32. | Separate station and Commissioner services; clerk actor; hand-certified-copy/electronic alternatives; each service must have a Regulation 32-compliant return. |
+| R3289:29(3) | Regulation 29(3) | After service, clerk captures Form 37 and return of service on ICMS. | Both services must precede capture; Form 37 and both returns must be captured. |
+
+Form 37 fields and the case/party/order/recipient/station/area/clerk/form identity chain are represented. Exact-head full CI [51605267944](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51605267944) passed against `b4a0d2a5a6dd9372f36282ea8f5e0268f6f67d51`. The forward-reference failure in run [51604410476](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51604410476) was corrected by placing the Regulation 29 model after the Regulation 32 definitions it consumes.

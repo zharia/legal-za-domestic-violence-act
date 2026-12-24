@@ -5429,3 +5429,10 @@ Source note: `source/regulation-28-form36-written-notice-2026-12-24.md`. Exact-h
 ### Regulation 28 verification closure — 24 December 2026
 
 The Regulation 28 increment is now verified at code head `035f053b4a4848fa124a8dec9a9eb982fd176dec`. Exact-head full CI [51603643867](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51603643867) passed: pinned Lean build, proof-hole scan and executable model inventory. The earlier failing runs [51602597808](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51602597808) and [51603285514](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51603285514) exposed concrete proof/test defects; they were corrected and retained in the audit trail.
+
+
+## Regulation 29 — Form 37 final-order notifications (24 December 2026)
+
+Regulation 29 is verified at code head `b4a0d2a5a6dd9372f36282ea8f5e0268f6f67d51`. Exact-head full CI [51605267944](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51605267944) passed: pinned Lean build, proof-hole scan and executable model inventory. The model includes Form 37 content, the four respondent-area bases, both recipients, the 24-hour limit, Regulation 32 service returns, post-service ICMS capture and identity joins.
+
+The first implementation attempt exposed a forward-reference error because the Reg29 model consumed Reg32 definitions before their declaration. It was relocated after Reg32; the failed run [51604410476](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51604410476) and successful repair are recorded in the source note and handoff.

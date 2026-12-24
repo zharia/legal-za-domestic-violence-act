@@ -1863,3 +1863,10 @@ Regulation 28 now has typed Form 36 content, ICMS and police-copy duties, separa
 Exact-head full CI [51603643867](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51603643867) passed against `035f053b4a4848fa124a8dec9a9eb982fd176dec`, including executable model inventory. Earlier failed proof runs were corrected; see the Active Execution Handoff verification correction record.
 
 **Next executable task:** Regulation 29 Form 37 final-order notification and its area-specific station commander, National Commissioner, 24-hour deadline, Regulation 32 service and post-service ICMS capture.
+
+
+### Regulation 29 — verified
+
+Exact-head full CI [51605267944](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51605267944) passed against `b4a0d2a5a6dd9372f36282ea8f5e0268f6f67d51`. Regulation 29 now covers Form 37, area-specific station commander, National Commissioner, 24-hour limit, Regulation 32 service returns, post-service ICMS capture and identity continuity.
+
+**Next executable task:** Regulations 30–31 — Form 38 application and Form 39 notice, followed by B1/B2 source-unit reconciliation for Regulations 1–37.
