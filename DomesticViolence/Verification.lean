@@ -10069,6 +10069,86 @@ example : ¬ Section6InterimDischargePermitted
       complainantAbsentOnExtendedDate := False } := by
   simp [Section6InterimDischargePermitted, section6InterimDischargeChoice]
 
+/-- Qualified court record shared by the three mandatory final-order
+routes in section 6(1), (1A) and (4). -/
+def section6QualifiedFinalOrderCourtLink : Section6FinalOrderCourtDefinitionLink :=
+  { proceedingsCourtIdentity := 61
+    finalOrderDecisionCourtIdentity := 61
+    qualificationCourtIdentity := 61
+    courtQualification := {
+      isMagistratesCourt := True
+      isForDistrict := True
+      contemplatedByMagistratesCourtsAct := True
+      districtIdentity := 6 } }
+
+def section6FinalOrderAfterInterimFacts : Section6NoAppearanceAfterInterim :=
+  { respondentDidNotAppearOnSection5_3ReturnDate := True
+    properServiceEffected := True
+    applicationContainsPrimaFacieEvidenceOfDomesticViolence := True }
+
+def section6FinalOrderWithoutInterimFacts : Section6NoAppearanceWithoutInterim :=
+  { respondentDidNotAppearOnSection5_4ReturnDate := True
+    properServiceEffected := True
+    hearingHeld := True
+    priorSection5_1EvidenceConsidered := True
+    courtDirectsFurtherEvidence := True
+    furtherAffidavitOrOralEvidenceConsidered := True
+    balanceOfProbabilitiesDomesticViolenceFinding := True }
+
+def section6FinalFindingFacts : Section6FinalFinding :=
+  { hearingUnderSection6_2Completed := True
+    balanceOfProbabilitiesDomesticViolenceFinding := True }
+
+example : Section6InterimNonAppearanceFinalOrderCourtLinked
+    section6QualifiedFinalOrderCourtLink section6FinalOrderAfterInterimFacts := by
+  simp [Section6InterimNonAppearanceFinalOrderCourtLinked,
+    Section6FinalOrderMustIssueAfterInterimNonAppearance,
+    Section6FinalOrderCourtDefinitionLinked,
+    section6QualifiedFinalOrderCourtLink, section6FinalOrderAfterInterimFacts,
+    IsDvaCourt]
+
+example : Section6NoInterimNonAppearanceFinalOrderCourtLinked
+    section6QualifiedFinalOrderCourtLink section6FinalOrderWithoutInterimFacts := by
+  simp [Section6NoInterimNonAppearanceFinalOrderCourtLinked,
+    Section6FinalOrderMustIssueWithoutInterimNonAppearance,
+    Section6FinalOrderCourtDefinitionLinked,
+    section6QualifiedFinalOrderCourtLink, section6FinalOrderWithoutInterimFacts,
+    IsDvaCourt]
+
+example : Section6HearingFinalOrderCourtLinked
+    section6QualifiedFinalOrderCourtLink section6FinalFindingFacts := by
+  simp [Section6HearingFinalOrderCourtLinked,
+    Section6FinalOrderMustIssueAfterHearing,
+    Section6FinalOrderCourtDefinitionLinked,
+    section6QualifiedFinalOrderCourtLink, section6FinalFindingFacts,
+    IsDvaCourt]
+
+/-- A final-order decision by a non-Magistrates' Court fails the section 1
+court-definition link. -/
+example : ¬ Section6InterimNonAppearanceFinalOrderCourtLinked
+    { section6QualifiedFinalOrderCourtLink with
+      courtQualification := {
+        section6QualifiedFinalOrderCourtLink.courtQualification with
+        isMagistratesCourt := False } }
+    section6FinalOrderAfterInterimFacts := by
+  simp [Section6InterimNonAppearanceFinalOrderCourtLinked,
+    Section6FinalOrderMustIssueAfterInterimNonAppearance,
+    Section6FinalOrderCourtDefinitionLinked,
+    section6QualifiedFinalOrderCourtLink, section6FinalOrderAfterInterimFacts,
+    IsDvaCourt]
+
+/-- The final-order decision cannot be attributed to a different court from
+the one conducting the proceedings. -/
+example : ¬ Section6HearingFinalOrderCourtLinked
+    { section6QualifiedFinalOrderCourtLink with
+      finalOrderDecisionCourtIdentity := 62 }
+    section6FinalFindingFacts := by
+  simp [Section6HearingFinalOrderCourtLinked,
+    Section6FinalOrderMustIssueAfterHearing,
+    Section6FinalOrderCourtDefinitionLinked,
+    section6QualifiedFinalOrderCourtLink, section6FinalFindingFacts,
+    IsDvaCourt]
+
 def section6FurtherOralEvidenceLifecycle : Section6FurtherEvidenceLifecycleLink :=
   { courtDirectsFurtherEvidence := True
     furtherEvidenceAdduced := True
