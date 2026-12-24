@@ -406,6 +406,7 @@ application must be under s 4 and the s 5B necessity condition must hold;
 the judicial actor must be the defined DVA court. -/
 structure Section5BAdjournmentFacts where
   section4ApplicationMade : Prop
+  electronicCommunicationUsedToCommitDomesticViolence : Prop
   necessaryToDetermineWhetherRespondentDisclosedCommunication : Prop
   courtAdjournsProceedings : Prop
 
@@ -414,6 +415,7 @@ def Section5BAdjournmentCourtDefinitionCompliant
     (facts : Section5BAdjournmentFacts) : Prop :=
   facts.courtAdjournsProceedings →
     (facts.section4ApplicationMade ∧
+      facts.electronicCommunicationUsedToCommitDomesticViolence ∧
       facts.necessaryToDetermineWhetherRespondentDisclosedCommunication ∧
       Section5BCourtDefinitionLinked link)
 
