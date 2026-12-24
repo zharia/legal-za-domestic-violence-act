@@ -100,6 +100,27 @@ theorem section5_lifecycle_requires_same_item_and_stage
       link.recordedAtStage = .section5InitialConsideration := by
   exact (h.2 hReceived).2
 
+
+/-- When a submitted s 4 application is considered and the court actually
+receives additional evidence under s 5(1), the evidence must have one of the
+two modelled statutory forms, enter the record, and remain linked to the
+same item at the initial-consideration stage. -/
+theorem section5_lifecycle_requires_form_record_and_same_item
+    (link : Section5AdditionalEvidenceLifecycleLink)
+    (h : Section5AdditionalEvidenceLifecycleCompliant link)
+    (hSubmitted : link.facts.section4ApplicationSubmitted)
+    (hReceived : link.facts.additionalEvidenceReceived) :
+    link.evidenceForm.isSome ∧
+      link.facts.additionalEvidenceFormsPartOfRecord ∧
+      link.receivedEvidenceIdentity = link.recordEvidenceIdentity ∧
+      link.receivedAtStage = .section5InitialConsideration ∧
+      link.recordedAtStage = .section5InitialConsideration := by
+  have hConsideration := h.1 hSubmitted
+  have hRecord := hConsideration.2 hReceived
+  have hLifecycle := h.2 hReceived
+  exact ⟨hLifecycle.1, hRecord, hLifecycle.2.1,
+    hLifecycle.2.2.1, hLifecycle.2.2.2⟩
+
 theorem section5_lifecycle_does_not_require_receipt
     (link : Section5AdditionalEvidenceLifecycleLink)
     (hCompliant : Section5ConsiderationCompliant link.facts)
