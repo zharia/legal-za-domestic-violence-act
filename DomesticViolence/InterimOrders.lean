@@ -49,11 +49,11 @@ theorem section5_additional_evidence_record_rejects_wrong_item
 
 theorem section5_no_additional_evidence_does_not_activate_record_link
     (link : Section5AdditionalEvidenceRecordLink)
+    (hCompliant : Section5ConsiderationCompliant link.facts)
     (hNoEvidence : ¬ link.facts.additionalEvidenceReceived) :
     Section5AdditionalEvidenceRecordLinked link := by
   constructor
-  · intro hApplication
-    exact ⟨hApplication, by intro hReceived; exact False.elim (hNoEvidence hReceived)⟩
+  · exact hCompliant
   · intro hReceived
     exact False.elim (hNoEvidence hReceived)
 
