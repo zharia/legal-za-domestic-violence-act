@@ -966,3 +966,6 @@ The model binds record identities and supplied qualification evidence; it does n
 
 
 **U-091 CI correction:** initial run [51686519382](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51686519382) passed the full Lean build but failed executable inventory because two theorem projections in `Offences.lean` selected the wrong conjunction components. The projections have been corrected in commit `e23a443d2b5bcb258b6576c8de75b6a305b07568`; no offence predicate or statutory condition was weakened. Corrected-head exact CI remains pending.
+
+
+**U-091 section 7 term-validity refinement:** the linked offence predicate now additionally requires the modeled order term to satisfy `Section7ProhibitionPermitted`. A negative regression rejects a shared-residence exclusion where the s 7 best-interests condition is absent. Latest code head: `77abb81964436e7a4cd8b853d6a579894b7049c5`; exact-head CI pending.
