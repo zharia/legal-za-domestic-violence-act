@@ -608,6 +608,10 @@ The medical-practitioner, social-worker, educator and care-giver branches of `Is
 
 - [Section 19 versioned regulation-making formalisation](source/section-19-versioned-regulation-power-2026-12-24.md) — original 1998 power versus Act 14/2021 s 25 substituted scope, assistance/legal-aid recipient classes, same-regulation procedural linkage, and offence ceiling. Exact-head CI [51466728868](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51466728868). AR-089 remains partial pending delegated-instrument semantic audit.
 
+## Latest verified increment — 24 December 2026
+
+- [Regulation 7(1A) integrated Form 6A information flow](source/regulation-7-form6a-integrated-information-flow-2026-12-24.md) — links the application, office-use record and respondent-service bundle to the same application identity; prohibits Form 6A fields in the respondent-facing bundle from 7 March 2025. Exact-head full CI [51479331611](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51479331611) passed. R.5966/D4 remains partial pending field semantics and actual service integration.
+
 ## Active execution handoff
 
 The authoritative continuation instructions, exact current commit/CI state, completed increments, unresolved source issues, operating constraints and immediate next tasks are maintained in [`docs/ACTIVE_EXECUTION_HANDOFF.md`](docs/ACTIVE_EXECUTION_HANDOFF.md). **Read that file first before continuing work.** The Act is not complete.
