@@ -19633,7 +19633,7 @@ example : Regulation20RemovalOrderTo32ServiceJoinCompliant
     regulation20ValidRemovalOrderJoin := by
   simp [Regulation20RemovalOrderTo32ServiceJoinCompliant,
     Regulation20RemovalOrderIdentityLinked, regulation20ValidRemovalOrderJoin,
-    regulation20ValidRemovalChallenge, GoodCauseAssessment.CourtDetermined,
+    regulation20ValidRemovalChallenge, GoodCauseAssessment.CourtDetermined, Regulation20Compliant,
     regulation11To32ValidElectronicJoin, Regulation32Compliant,
     Regulation32AuthorityCompliant, Regulation32ReturnCompliant,
     Regulation32ElectronicCompliant, Regulation32NonServiceCompliant,
@@ -19674,7 +19674,8 @@ example : Regulation20ChallengeFilingJoinCompliant
     regulation20ValidChallengeFiling := by
   simp [Regulation20ChallengeFilingJoinCompliant,
     Regulation20ChallengeFilingIdentityLinked, regulation20ValidChallengeFiling,
-    regulation20ValidRemovalChallenge, GoodCauseAssessment.CourtDetermined]
+    regulation20ValidRemovalChallenge, GoodCauseAssessment.CourtDetermined,
+    Regulation20Compliant]
 
 def regulation20WrongChallengeOrderIdentity : Regulation20ChallengeFilingJoin :=
   { regulation20ValidChallengeFiling with
