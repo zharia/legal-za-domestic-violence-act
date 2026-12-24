@@ -11044,7 +11044,7 @@ example : Regulation10Compliant regulation10SuccessfulService := by
   simp [Regulation10Compliant, Regulation10OperationalCompliant,
     Regulation10ReportCompliant, Regulation10Form10OrderCompliant,
     Regulation10IdentityLinked, regulation10ValidForm10Order,
-    regulation10UnservedForm10Order, regulation10SuccessfulService]
+    regulation10UnservedForm10Order, regulation10SuccessfulService, regulation10ValidForm10Order]
 
 /-- Regulation 10(5)(b)(iii): initial inability to serve triggers the
 whereabouts contact even when the member subsequently succeeds in serving
@@ -11124,7 +11124,7 @@ example : Regulation10Compliant regulation10InitialFailureThenService := by
   simp [Regulation10Compliant, Regulation10OperationalCompliant,
     Regulation10ReportCompliant, Regulation10Form10OrderCompliant,
     Regulation10IdentityLinked, regulation10ValidForm10Order,
-    regulation10UnservedForm10Order, regulation10InitialFailureThenService]
+    regulation10UnservedForm10Order, regulation10InitialFailureThenService, regulation10UnservedForm10Order]
 
 /-- Regulation 10(5)(b)(v): a non-service return follows inability despite
 the complainant-assistance step, not merely an initial unsuccessful attempt. -/
@@ -11203,7 +11203,7 @@ example : Regulation10Compliant regulation10UnservedDespiteAssistance := by
   simp [Regulation10Compliant, Regulation10OperationalCompliant,
     Regulation10ReportCompliant, Regulation10Form10OrderCompliant,
     Regulation10IdentityLinked, regulation10ValidForm10Order,
-    regulation10UnservedForm10Order, regulation10UnservedDespiteAssistance]
+    regulation10UnservedForm10Order, regulation10UnservedDespiteAssistance, regulation10UnservedForm10Order]
 
 /-- Form 10 requires entry into the joint residence and reasonable force
 only when the assigned member is prevented from seeing the complainant. -/
@@ -17949,7 +17949,7 @@ example : Regulation9To10RepositoryJoinCompliant
   simp [Regulation9To10RepositoryJoinCompliant, Regulation9Compliant,
     Regulation10Compliant, Regulation10OperationalCompliant,
     Regulation10ReportCompliant, Regulation10Form10OrderCompliant, Regulation10IdentityLinked,
-    regulation9To10ValidRepositoryJoin, regulation10SuccessfulService]
+    regulation9To10ValidRepositoryJoin, regulation10SuccessfulService, regulation10ValidForm10Order]
 
 def regulation9To10WrongNoticeCase : Regulation9To10RepositoryJoin :=
   { regulation9To10ValidRepositoryJoin with
@@ -17964,7 +17964,7 @@ example : ¬ Regulation9To10RepositoryJoinCompliant
     Regulation10Compliant, Regulation10OperationalCompliant,
     Regulation10ReportCompliant, Regulation10Form10OrderCompliant, Regulation10IdentityLinked,
     regulation9To10WrongNoticeCase, regulation9To10ValidRepositoryJoin,
-    regulation10SuccessfulService]
+    regulation10SuccessfulService, regulation10ValidForm10Order]
 
 def regulation9To10WrongApplicationCase : Regulation9To10RepositoryJoin :=
   { regulation9To10ValidRepositoryJoin with
@@ -17979,7 +17979,7 @@ example : ¬ Regulation9To10RepositoryJoinCompliant
     Regulation10Compliant, Regulation10OperationalCompliant,
     Regulation10ReportCompliant, Regulation10Form10OrderCompliant, Regulation10IdentityLinked,
     regulation9To10WrongApplicationCase, regulation9To10ValidRepositoryJoin,
-    regulation10SuccessfulService]
+    regulation10SuccessfulService, regulation10ValidForm10Order]
 
 example (j : Regulation9To10RepositoryJoin)
     (h : Regulation9To10RepositoryJoinCompliant j) :
@@ -18004,7 +18004,7 @@ example : ¬ Regulation9To10RepositoryJoinCompliant
     regulation9To10EmptyCaseReference := by
   simp [Regulation9To10RepositoryJoinCompliant, Regulation9Compliant,
     regulation9To10EmptyCaseReference, regulation9To10ValidRepositoryJoin,
-    regulation10SuccessfulService]
+    regulation10SuccessfulService, regulation10ValidForm10Order]
 
 /-- The repository case reference must also match the notice workflow itself,
 not merely agree between the application and notice capture records. -/
@@ -18022,6 +18022,6 @@ example : ¬ Regulation9To10RepositoryJoinCompliant
     regulation9To10WrongWorkflowCase := by
   simp [Regulation9To10RepositoryJoinCompliant, Regulation9Compliant,
     regulation9To10WrongWorkflowCase, regulation9To10ValidRepositoryJoin,
-    regulation10SuccessfulService]
+    regulation10SuccessfulService, regulation10ValidForm10Order]
 
 end DomesticViolenceAct
