@@ -42,18 +42,36 @@ structure Section4ComplainantDefinitionLink where
   application : Section4ApplicationFacts
   applicantIdentity : Person
   complainantAssessment : ComplainantDefinitionAssessment
+  principalRelationshipEvidence : DomesticRelationshipResidenceDefinitionLink
 
 def Section4ComplainantDefinitionLinkedCompliant
     (link : Section4ComplainantDefinitionLink) : Prop :=
   Section4ApplicationPermitted link.application ∧
     link.applicantIdentity = link.complainantAssessment.person ∧
-    link.complainantAssessment.Qualifies
+    link.complainantAssessment.Qualifies ∧
+    let relationshipEvidence := link.principalRelationshipEvidence.evidence
+    relationshipEvidence.complainantIdentity =
+      link.complainantAssessment.principalRelationship.complainant ∧
+    relationshipEvidence.respondentIdentity =
+      link.complainantAssessment.principalRelationship.respondent ∧
+    relationshipEvidence.route =
+      link.complainantAssessment.principalRelationship.basis.toStatutoryRoute ∧
+    DomesticRelationshipResidenceDefinitionLinked
+      link.principalRelationshipEvidence
 
 theorem section4_application_applicant_meets_complainant_definition
     (link : Section4ComplainantDefinitionLink)
     (h : Section4ComplainantDefinitionLinkedCompliant link) :
     link.applicantIdentity = link.complainantAssessment.person ∧
-      link.complainantAssessment.Qualifies := h.2
+      link.complainantAssessment.Qualifies ∧
+      link.principalRelationshipEvidence.evidence.complainantIdentity =
+        link.complainantAssessment.principalRelationship.complainant ∧
+      link.principalRelationshipEvidence.evidence.respondentIdentity =
+        link.complainantAssessment.principalRelationship.respondent ∧
+      link.principalRelationshipEvidence.evidence.route =
+        link.complainantAssessment.principalRelationship.basis.toStatutoryRoute ∧
+      DomesticRelationshipResidenceDefinitionLinked
+        link.principalRelationshipEvidence := h.2.2
 
 /-- Section 4(1)(a) and (b)(i): the court receiving the application
 must be the section 1 defined class of magistrates' court for a district.
