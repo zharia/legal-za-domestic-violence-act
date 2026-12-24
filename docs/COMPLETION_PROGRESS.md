@@ -5942,3 +5942,12 @@ The accepted combined head includes:
 
 
 **Respondent definition verification:** exact-head full CI [51685214684](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51685214684) passed for code head `510e145c5233b70ca944efa858fe4474f8d3b2c4`, including executable model inventory. The bounded respondent-to-issued-order identity link is accepted; wider respondent consumer and source-version review remain open.
+
+
+## 25 December 2026 — A5 section 1 “court” definition consumed by date-versioned section 12
+
+**Scope:** DVA s 1(1) “court”; s 12(1)–(3), including the substituted territorial gateway effective 14 April 2023.
+
+**Work completed:** Added `Section12VersionedCourtDefinitionLink` and its composed jurisdiction predicate. The qualified DVA court's district must match the territorial jurisdiction area. The original and substituted statutory routes remain date-sensitive: study is excluded before commencement and available thereafter; party territorial connections remain alternative to the cause-of-action gateway. Added regressions for amended study, wrong district, non-Magistrates' Court and original-version study exclusion.
+
+**Source:** `source/section-1-court-definition-section-12-versioned-jurisdiction-link-2026-12-25.md`. **Code head:** `8ab59e23a948434ebb5e68cfc4175fe6624cf9c4`. Exact-head CI pending; do not mark accepted before executable inventory passes.
