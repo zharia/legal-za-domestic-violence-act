@@ -12146,6 +12146,7 @@ example : Regulation30Compliant regulation30SetAsideWithoutVariationTerms := by
 
 def regulation31ValidForm39 : Regulation31Form39Content :=
   { courtOutcome := .vary
+    applicantRole := .complainant
     identifiesCourtAndCase := True
     identifiesComplainantAndRespondent := True
     identifiesExistingProtectionOrderAndDate := True
@@ -12161,6 +12162,9 @@ def regulation31ValidNotice : Regulation31VariationNotice :=
       complainantIdentityInForm39 := 310
       respondentIdentity := 311
       respondentIdentityInForm39 := 311
+      applicantRole := .complainant
+      applicantIdentity := 310
+      applicantIdentityInForm39 := 310
       existingProtectionOrderIdentity := 312
       orderIdentityInForm39 := 312
       form39Identity := 313
