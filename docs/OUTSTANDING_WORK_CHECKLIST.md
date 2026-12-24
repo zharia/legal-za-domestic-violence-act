@@ -1977,3 +1977,8 @@ The first full run failed only in `Verification.lean` because `norm_num` was una
 Regression coverage: valid respondent return, valid owner return, premature release, return without court order, wrong recipient, unsatisfied imposed condition, and different weapon identity. Source/semantic detail: source/b1-primary-source-reconciliation-section-9-2026-12-24.md.
 
 Outstanding: exact-head CI acceptance; full identity/event continuity from s 9(1) seizure through marking/custody and each disposition; complete FCA s 102 interface; AR-059–061 full audit; A1; independent legal review. This increment does not close section 9.
+
+
+### Section 9 — cross-stage weapon identity chain
+
+**Status: IMPLEMENTED; exact-head CI pending.** Section9WeaponIdentityChain links the weapon specified in the s 9(1) order through seizure, marking, custody and disposition, requiring identity continuity at each transition. Regression coverage includes a valid chain and mismatches at marking and disposition. This does not yet formalise actor/event/timestamp continuity or the separate s 9(2) paragraph (a) record-referral route. See the section 9 semantic note.
