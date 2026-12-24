@@ -6,7 +6,7 @@
 **Verified SCA semantic code head:** `0c23db3777bcb43a0ddbd16c33298b08109b7959` — exact-head full CI [51553349213](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51553349213) passed.  
 **Verified SCA source-anchor code head:** `c6e2179598811850f430d41b3c89aa9e0f048c7b` — exact-head full CI [51553602565](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51553602565) passed.  
 **Verified PHA s 10(5)(a) semantic code head:** `4edf9bb1b87485235fa51356fdac7fa6b21e97c8` — exact-head full CI [51554013413](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51554013413) passed.  
-**Latest verified code head:** `bc426b8c000bcf404526401191bb7e6412fdf453` — Regulation 10 related-person harm/threat reporting refinement; exact-head full CI [51558006071](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51558006071) passed, including executable model inventory.  
+**Latest verified code head:** `e2339da47f3232ab0c7444af69d9c83ae30d6689` — prescribed Form 10 court-order conditions integrated into Regulation 10 compliance; exact-head full CI [51560401298](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51560401298) passed, including executable model inventory.  
 **Main branch continuity:** the latest verified code head is `bc426b8c000bcf404526401191bb7e6412fdf453`; subsequent commits in this handoff tranche are documentation-only descendants. Fetch current `main` before the next write.  
 **Mission status:** INCOMPLETE. The required outcome is a complete, source-traceable Lean formalisation of the whole Domestic Violence Act 116 of 1998, including amendments, inserted provisions, Schedule, exceptions, discretion, actors, duties, remedies, offences, penalties and commencement/version effects. Do not stop after a progress report or a passing build.
 
@@ -295,7 +295,7 @@ Do not declare completion until all of the following are true:
 
 The handoff itself is linked from README. `docs/COMPLETION_PROGRESS.md` and `docs/OUTSTANDING_WORK_CHECKLIST.md` now point to this file and supersede the stale CI-pending statements for s 14 and s 15(1). Their source notes also now record successful exact-head CI 51424260633. The current main tip may therefore be a later documentation-only commit; preserve the distinction between current main tip and the last verified code head above.
 
-**Immediate starting point:** reconcile current `main` and verify the Regulation 10 source note plus exact-head CI [51557013821](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51557013821). Then complete the five-unit Schedule A1/B1/B2 source/version/effective-date and legal-effect disposition. For R.3289, begin with the Reg 9–10 repository case-reference join, then continue the paragraph-level source-to-predicate audit across regs 1–37; typed models exist, but source/semantic closure does not. Corrected stale statements in `source/r3289-regulations-full-formalisation.md`. Continue with R.5966 D4 field semantics and actual capture/storage/respondent-service integration, ss 19A–22, A1/A3/A5 and B1/B2. Do not spend the next turn merely describing this handoff.
+**Immediate starting point:** reconcile current `main` and verify the Regulation 10 source note plus exact-head CI [51557013821](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51557013821). Then complete the five-unit Schedule A1/B1/B2 source/version/effective-date and legal-effect disposition. For R.3289, extend the existing Reg 9–10 application/notice/workflow case-reference join to respondent and station-commander returns and Form 11/ICMS capture, then continue the paragraph-level source-to-predicate audit across regs 1–37; typed models exist, but source/semantic closure does not. Corrected stale statements in `source/r3289-regulations-full-formalisation.md`. Continue with R.5966 D4 field semantics and actual capture/storage/respondent-service integration, ss 19A–22, A1/A3/A5 and B1/B2. Do not spend the next turn merely describing this handoff.
 
 
 ## Regulation 10 — safety-monitoring workflow, identity continuity and Form 11 (24 December 2026)
@@ -310,3 +310,12 @@ Source note: `source/regulation-10-safety-monitoring-identity-and-report-2026-12
 ### Regulation 10 related-person reporting addendum — 24 December 2026
 
 The latest Regulation 10 refinement adds the explicit fact `relatedPersonAppearedHurtOrThreatened`. Regulation 10(7)(b)(ii)(aa) requires the report to record whether the complainant **or a related person** appeared hurt or threatened; the separate information/referral condition in 10(7)(b)(iii) is triggered by the complainant's condition. The distinction is modelled and regression-tested. Exact-head CI [51558006071](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51558006071) passed against `bc426b8c000bcf404526401191bb7e6412fdf453`.
+
+
+### Form 10 court-order terms and return-deadline issue — 24 December 2026
+
+Form 10's regulation 10(2) terms are now modelled within Regulation 10 compliance. The court preconditions, immediate post-receipt contact, Annexure contact means, shared-residence hand-service attempt, private complainant communication, wellbeing ascertainment, conditional entry/force threshold, unserved-notice contact with complainant or representative, and six-hour return by hand/electronically are represented. The Form 10 six-hour return and regulation 10(5)(b)(iv)–(v)'s 12-hour post-service/post-inability return requirements remain distinct. Do not resolve their legal priority by inference; obtain independent legal review.
+
+The Form 9–10 repository join is no longer wholly outstanding: application and notice capture records are bound to the same case/unique reference as the Regulation 10 workflow. Extend it to the respondent and station-commander return captures and Form 11/ICMS capture.
+
+Exact-head full CI [51560401298](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51560401298) passed against `e2339da47f3232ab0c7444af69d9c83ae30d6689`.

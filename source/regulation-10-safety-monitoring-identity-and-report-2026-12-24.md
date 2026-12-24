@@ -66,6 +66,18 @@ The model keeps separate:
 
 These are not collapsed into one generic deadline.
 
+
+
+### 5. Form 10 court-order terms under regulation 10(2)
+
+The prescribed Form 10 order is now modelled as `Regulation10Form10OrderCompliant` and is included in `Regulation10Compliant`. The model records the court-side conditions: an existing protection order, a shared residence, the complainant's application, reasonable grounds to suspect a threat to the complainant's personal safety, and issuance of the safety-monitoring notice.
+
+It separately records the member's Form 10 directions: immediate contact after receipt of the court order using a means in the Annexure; attendance at the shared residence; an attempt to serve the respondent by hand; private communication with the complainant and ascertainment of wellbeing; conditional entry into the joint residence and no more than reasonably required force if the member is prevented from seeing the complainant; contact with the complainant or a person acting on the complainant's behalf if the notice cannot be served; and submission of a return within six hours of receiving the court order, by hand or electronically.
+
+The identity model now binds the same assigned member to the Form 10 receipt contact, shared-residence service attempt, private communication and Form 10 return, and binds the Form 10 order/return to the same notice identity.
+
+**Unresolved source/legal question:** Form 10 requires a return within six hours of receipt of the court order, while regulation 10(5)(b)(iv)–(v) separately states a 12-hour limit after service or after inability to serve persists despite assistance. Both requirements are represented independently. The model does not decide whether the Form 10 term is an additional order-specific deadline, an earlier preliminary return, or a drafting/version inconsistency; nor does it assert that every real-world timeline can satisfy both. Independent South African legal review is required.
+
 ## Lean declarations
 
 The current model separates:
@@ -92,10 +104,10 @@ The regression set includes:
 
 ## Verification
 
-The related-person reporting refinement then passed exact-head full CI [51558006071](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51558006071) against code head `bc426b8c000bcf404526401191bb7e6412fdf453`, including the Lean build, proof-hole check and executable model inventory. The workflow passed the Lean build, proof-hole check and executable model-inventory check.
+The Form 10 order refinement and integrated Form 9–10 regression set passed exact-head full CI [51560401298](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51560401298) against code head `e2339da47f3232ab0c7444af69d9c83ae30d6689`, including the Lean build, proof-hole check and executable model inventory. The workflow passed the Lean build, proof-hole check and executable model-inventory check.
 
 ## Limits and remaining work
 
-This is a formalisation of regulation 10's source-bounded workflow, not a complete formalisation of the DVA regulations. It does not model SAPS internal assignment systems, the actual ICMS implementation, delivery-provider reliability, or factual truth of the complainant/member evidence. The Reg 9–10 repository case-reference join remains an outstanding cross-regulation integration check.
+This is a formalisation of regulation 10's source-bounded workflow, not a complete formalisation of the DVA regulations. It does not model SAPS internal assignment systems, the actual ICMS implementation, delivery-provider reliability, or factual truth of the complainant/member evidence. The Reg 9–10 join now binds the application capture, notice capture and workflow to one case/unique reference. It remains partial: the respondent return, station-commander return and Form 11/ICMS capture are not yet all joined to the same repository case record.
 
 The source-to-model audit for regulations 1–37 remains open. The older statements in `source/r3289-regulations-full-formalisation.md` that regulations 9–37 are unmodelled, or that regulation 32 is unmodelled, are stale and have been corrected in that source note.

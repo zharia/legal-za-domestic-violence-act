@@ -5279,3 +5279,10 @@ Source note: `source/regulation-10-safety-monitoring-identity-and-report-2026-12
 ## Regulation 10 related-person reporting addendum — 24 December 2026
 
 The model now explicitly records whether a related person appeared hurt or threatened under regulation 10(7)(b)(ii)(aa). This is distinguished from regulation 10(7)(b)(iii), whose conditional information/referral record is triggered by the complainant's condition. The boundary regression passes exact-head full CI [51558006071](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51558006071), code head `bc426b8c000bcf404526401191bb7e6412fdf453`.
+
+
+## Regulation 10 Form 10 court-order addendum — 24 December 2026
+
+The prescribed Form 10 court-order terms under regulation 10(2) are now modelled and included in `Regulation10Compliant`. The model includes the court's preconditions, immediate post-receipt complainant contact using an Annexure means, shared-residence hand-service attempt, private communication and wellbeing ascertainment, conditional entry/force threshold, unserved-notice contact with complainant or representative, and six-hour return by hand/electronically.
+
+The six-hour Form 10 return and the regulation 10(5)(b)(iv)–(v) 12-hour post-service/post-inability return periods are represented separately. Their legal relationship remains unresolved and must be reviewed independently. The Form 9–10 join already links application and notice captures to the same workflow case reference; respondent and station-commander returns and Form 11/ICMS capture remain to be joined. Exact-head CI [51560401298](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51560401298) passed.

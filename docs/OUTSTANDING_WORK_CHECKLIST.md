@@ -1718,3 +1718,6 @@ Source note: `source/regulation-10-safety-monitoring-identity-and-report-2026-12
 
 
 **Regulation 10 source refinement:** include the related-person harm/threat fact in the Form 11 report audit, and preserve the distinction between that reporting item and the complainant-only referral-information trigger in 10(7)(b)(iii). Exact-head CI [51558006071](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51558006071) passed.
+
+
+**Regulation 10 / Form 10:** Form 10's court-order conditions are now included in `Regulation10Compliant`. Preserve the unresolved six-hour Form 10 return versus 12-hour regulation 10(5)(b)(iv)–(v) return relationship for legal review. Extend the existing Reg 9–10 application/notice/workflow case-reference join to the respondent return, station-commander return and Form 11/ICMS capture. Verified by exact-head CI [51560401298](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51560401298).
