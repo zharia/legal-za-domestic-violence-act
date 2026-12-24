@@ -912,3 +912,14 @@ The U-087 lifecycle implementation is now integrated with the section 6 hearing 
 The new wrappers `Section6NoAppearanceEvidenceLifecycleLinkedCompliant` and `Section6OpposedHearingEvidenceLifecycleLinkedCompliant` ensure that the route-level direction proposition matches the per-item evidence lifecycle record. Regressions accept no-direction/no-further-evidence cases, reject directed-but-unconsidered evidence, and test positive item/stage linkage and mismatched direction flags.
 
 **Code head:** `e94c00ee7070e4de2ef114362187cc156ef17fa4`. No exact-head workflow run has yet been returned. This work is implemented but NOT CI-accepted. Continue on main; no branches or PRs.
+
+
+## Current execution handoff — 24 December 2026
+
+**Scope restriction:** continue formalising the Domestic Violence Act 116 of 1998 and its amending Acts only. Do not expand this tranche into regulations, prescribed forms, departmental directives, Children’s Act or other external instruments unless a DVA provision expressly imports a fact that must be marked as an external dependency.
+
+**Section 6 lifecycle:** CI run 51663690246 failed at `Verification.lean:2460` due to an over-deep conjunction projection. The section 6 code modules built successfully; proof-hole scan, Lake resolution and Lean build passed. Fixed in `428adf5551ce9a5d89401efb70ec1bcd36c3359f`. Verify exact-head CI before accepting.
+
+**Section 5B:** new identity continuity contracts link (i) believed-capable provider to direction target/responding provider, (ii) direction target to actually served provider for the response clock, and (iii) hosting/disclosing provider to removal-order recipient. Regressions include positive and mismatch cases. Source note: `source/section-5b-provider-identity-continuity-2026-12-24.md`. The current combined code head is `421e1993c77675a7045db03601ce8b330d490e0a`; check the exact-head workflow run and correct any failures before further additions.
+
+**Next DVA-only targets:** finish U-087 staged evidence lifecycle and section 6 route reconciliation; audit s 5B(6)-(11) for Act-level identity, time and actor continuity; continue section 1 definition consumers and close-relationship boundary U-083 without imposing external statutory criteria as DVA elements. Work directly on main; no branches or PRs.
