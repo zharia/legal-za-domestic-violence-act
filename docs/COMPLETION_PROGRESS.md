@@ -5858,3 +5858,12 @@ The exact-head run [51630188035](https://github.com/zharia/legal-za-domestic-vio
 
 
 **Extension to the same 25 December 2026 increment:** the section 6 court-definition link was extended to the s 6(2) opposed hearing, s 6(2A) interim non-appearance extension/discharge, s 6(2B) no-interim new-date/discharge and s 6(3)(b) protected-questioning power. Each gate is conditional on its own event; a no-trigger s 6(2A) regression confirms that no court qualification is fabricated. The s 6(5)–(6) clerk/service/capture duties remain separate. Expanded code head `eb55176700a621422919bcd640ecc62f3cdfb0b0`; exact-head CI pending.
+
+
+## 25 December 2026 — A5 section 1 “court” definition consumed by section 7
+
+**Scope:** DVA s 1(1) “court”; s 7(1)–(2)(a)(i)–(ii), Act 14 of 2021 s 13.
+
+**Work completed:** Added `Section7CourtDefinitionLink` and wrappers for s 7(1) prohibition terms, s 7(2) additional conditions, weapon seizure and peace-officer accompaniment. The same proceeding/order/qualification identity must satisfy `IsDvaCourt`; discretionary conditions activate the qualification gate only when imposed. Existing necessity, weapon possession/item, peace-officer qualification and same-actor/purpose requirements remain. Added positive, non-Magistrates' Court and non-exercise regressions.
+
+**Source:** `source/section-1-court-definition-section-7-order-powers-link-2026-12-25.md`. **Code head:** `0763c8b5c4ca4ec6a96f2896965df8c8259a5149`. Exact-head CI pending; do not mark accepted until the executable inventory passes. Remaining s 7 judicial routes and the wider A5 audit remain open.
