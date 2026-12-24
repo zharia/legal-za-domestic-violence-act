@@ -9439,6 +9439,124 @@ example (link : Section15DiscretionaryCostsPartyLink)
   exact hMismatch (hLinked.2 hOrdered)
 
 
+/-! ## Section 1 court definition → section 15 costs powers -/
+
+def section15QualifiedCourt : CourtQualification :=
+  { isMagistratesCourt := True
+    isForDistrict := True
+    contemplatedByMagistratesCourtsAct := True
+    districtIdentity := 15 }
+
+def section15DiscretionaryCostsFacts : Section15DiscretionaryCostsFacts :=
+  { costsOrderedAgainstParty := True
+    conductAssessment := {
+      basis := {
+        evidenceSourceIdentified := True
+        factsAvailableAtDecision := True
+        relevantFactorsConsidered := True
+        reasonsRecorded := False }
+      decisionMaker := .court
+      frivolousConductDetermined := True
+      vexatiousConductDetermined := False
+      unreasonableConductDetermined := False } }
+
+example : Section15DiscretionaryCostsCourtLinkedPermitted
+    { facts := section15DiscretionaryCostsFacts
+      courtQualification := section15QualifiedCourt } := by
+  simp [Section15DiscretionaryCostsCourtLinkedPermitted,
+    Section15DiscretionaryCostsPermitted,
+    Section15ConductAssessment.Determined,
+    section15DiscretionaryCostsFacts, section15QualifiedCourt, IsDvaCourt]
+
+example : ¬ Section15DiscretionaryCostsCourtLinkedPermitted
+    { facts := section15DiscretionaryCostsFacts
+      courtQualification := {
+        section15QualifiedCourt with isMagistratesCourt := False } } := by
+  simp [Section15DiscretionaryCostsCourtLinkedPermitted,
+    Section15DiscretionaryCostsPermitted,
+    Section15ConductAssessment.Determined,
+    section15DiscretionaryCostsFacts, section15QualifiedCourt, IsDvaCourt]
+
+/-- No court qualification is fabricated where the discretionary costs power
+is not exercised. -/
+example : Section15DiscretionaryCostsCourtLinkedPermitted
+    { facts := {
+        costsOrderedAgainstParty := False
+        conductAssessment := {
+          basis := {
+            evidenceSourceIdentified := False
+            factsAvailableAtDecision := False
+            relevantFactorsConsidered := False
+            reasonsRecorded := False }
+          decisionMaker := .applicant
+          frivolousConductDetermined := False
+          vexatiousConductDetermined := False
+          unreasonableConductDetermined := False } }
+      courtQualification := {
+        isMagistratesCourt := False
+        isForDistrict := False
+        contemplatedByMagistratesCourtsAct := False
+        districtIdentity := 0 } } := by
+  simp [Section15DiscretionaryCostsCourtLinkedPermitted,
+    Section15DiscretionaryCostsPermitted]
+
+def section15MandatoryCostsFacts : Section15MandatoryFinalOrderCosts :=
+  { finalProtectionOrderIssued := True
+    costsOrderAgainstRespondent := True
+    processAndDocumentServiceCostsIncurred := True
+    processAndDocumentServiceCostsIncluded := True
+    section5B_1_bInformationCostsIncurred := False
+    section5B_1_bInformationCostsIncluded := False
+    section5B_6ReferencedCostsIncurred := False
+    section5B_6ReferencedCostsIncluded := False
+    section5B_7ReferencedCostsIncurred := False
+    section5B_7ReferencedCostsIncluded := False }
+
+example : Section15MandatoryCostsCourtLinkedCompliant
+    { facts := section15MandatoryCostsFacts
+      finalOrderCourtIdentity := 151
+      costsOrderCourtIdentity := 151
+      qualificationCourtIdentity := 151
+      courtQualification := section15QualifiedCourt } := by
+  simp [Section15MandatoryCostsCourtLinkedCompliant,
+    Section15MandatoryCostsDuty, section15MandatoryCostsFacts,
+    section15QualifiedCourt, IsDvaCourt]
+
+example : ¬ Section15MandatoryCostsCourtLinkedCompliant
+    { facts := section15MandatoryCostsFacts
+      finalOrderCourtIdentity := 151
+      costsOrderCourtIdentity := 152
+      qualificationCourtIdentity := 152
+      courtQualification := section15QualifiedCourt } := by
+  simp [Section15MandatoryCostsCourtLinkedCompliant,
+    Section15MandatoryCostsDuty, section15MandatoryCostsFacts,
+    section15QualifiedCourt, IsDvaCourt]
+
+/-- Where no final protection order is issued, the s 15(2) court/identity
+qualification gate does not activate. -/
+example : Section15MandatoryCostsCourtLinkedCompliant
+    { facts := {
+        finalProtectionOrderIssued := False
+        costsOrderAgainstRespondent := False
+        processAndDocumentServiceCostsIncurred := False
+        processAndDocumentServiceCostsIncluded := False
+        section5B_1_bInformationCostsIncurred := False
+        section5B_1_bInformationCostsIncluded := False
+        section5B_6ReferencedCostsIncurred := False
+        section5B_6ReferencedCostsIncluded := False
+        section5B_7ReferencedCostsIncurred := False
+        section5B_7ReferencedCostsIncluded := False }
+      finalOrderCourtIdentity := 1
+      costsOrderCourtIdentity := 2
+      qualificationCourtIdentity := 3
+      courtQualification := {
+        isMagistratesCourt := False
+        isForDistrict := False
+        contemplatedByMagistratesCourtsAct := False
+        districtIdentity := 0 } } := by
+  simp [Section15MandatoryCostsCourtLinkedCompliant,
+    Section15MandatoryCostsDuty]
+
 /-! ## Section 14 — representation party and representative identity -/
 
 example (link : Section14RepresentationIdentityLink)
