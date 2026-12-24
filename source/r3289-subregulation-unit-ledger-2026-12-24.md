@@ -21,3 +21,24 @@
 ## Coverage boundary
 
 This ledger assesses only the subregulations required for this bounded integration. It does not close the complete Regulations 1–37 source-unit audit, all of Regulation 32, the B1/B2 Act crosswalk, or the delegated-instrument commencement/version audit. The remaining Regulations 14–31 require their own paragraph-level source disposition and service joins where Regulation 32 is invoked.
+
+
+## Regulation 14 source-unit disposition — 24 December 2026
+
+| Source-unit ID | Enacted unit | Semantic content | Lean disposition at code head 32266c356de896f2c197ac67a8e86bfa8c1fdba5 |
+|---|---|---|---|
+| R3289:14(1)(a) | Regulation 14(1)(a) | Witness subpoena substantially corresponds with Form 14. | Included in `Regulation14Compliant` and joined service predicate. |
+| R3289:14(1)(b) | Regulation 14(1)(b) | Production subpoena substantially corresponds with Form 15. | Included in `Regulation14Compliant` and production branch. |
+| R3289:14(2)(a)–(d) | Regulation 14(2) | Appearance date/time, physical court address/room, conditional AV contact, consequences. | All four content conditions represented; AV contact remains conditional on suitability. |
+| R3289:14(3)(a) | Regulation 14(3)(a) | Original subpoena served by hand with copy or electronically. | Service mode joined to Reg 32; hand copy condition preserved; original-plus-copy distinguished from generic certified-copy rule. |
+| R3289:14(3)(b) | Regulation 14(3)(b) | Person served informed of purpose, consequences and production objection right. | Purpose/consequence explanation unconditional; objection-right explanation conditional on production subpoena. |
+| R3289:14(4) | Regulation 14(4) | Return and duplicate submitted to clerk; ICMS and repository capture. | Bound to same subpoena/case/affected-person identities in `Regulation14To32ServiceJoin`. |
+| R3289:14(5) | Regulation 14(5) | Service at least ten days before hearing. | Explicitly required in `Regulation14Compliant`. |
+| R3289:14(6) | Regulation 14(6) | Production before noon day before hearing; hand/electronic/portal if practical. | Conditional production deadline and channel type represented. |
+| R3289:14(7)(a)–(b) | Regulation 14(7) | Written objection before noon day before hearing, clerk notification and grounds, attendance. | Conditional objection branch represented and exercised in positive regression. |
+| R3289:14(8)(a)–(c) | Regulation 14(8) | AV link before hearing, proof after failure to attend, inability reported to clerk. | Conditional AV branch represented and exercised in positive regression. |
+| R3289:32(2)(a) | Regulation 32(2)(a) | General clerk service by certified copy or electronic service unless otherwise provided. | Clerk actor required; Regulation 14's specific original-plus-copy hand service retained. |
+| R3289:32(7)–(9) | Regulation 32(7)–(9) | Return particulars and 24-hour return deadline. | Consumed by shared return predicate. |
+| R3289:32(11)–(12) | Regulation 32(11)–(12) | Electronic delivery/f filing proof and retention. | Consumed by shared electronic-proof predicate and event binding. |
+
+The complete Regulations 1–37 source-to-model audit remains open. The next units are Regulations 15–22, followed by 23–31.

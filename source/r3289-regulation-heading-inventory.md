@@ -110,3 +110,10 @@ This is one provision-level integration only. Regulations 12–31 still need the
 The heading inventory is now supplemented by a subregulation-level source-unit ledger for Reg 12(1), 12(2), 12(3)(a)–(c), Reg 13 and the Regulation 32 clauses consumed by these service joins. The corresponding Lean models bind the prescribed forms, recipient identities, case references, service event, returns and electronic proof. This is a bounded semantic increment, not closure of the full Regulations 1–37 audit.
 
 See `source/regulation-12-13-regulation-32-service-join-2026-12-24.md` and `source/r3289-subregulation-unit-ledger-2026-12-24.md`. Exact-head CI [51574376115](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51574376115) passed against `75de44263ed939f1d359ef82ca79a7a6a8a0530b`.
+
+
+## Regulation 14 semantic disposition — 24 December 2026
+
+The delegated subregulation ledger now records Regulation 14(1)–(8) and the Regulation 32 service/return/proof clauses consumed by the subpoena join. The model binds the prescribed form, service actor, affected person, subpoena/duplicate, return, case and capture identities while retaining production, objection, audio-visual and deadline branches. This is a bounded semantic increment, not completion of the full Regulations 1–37 audit.
+
+See `source/regulation-14-regulation-32-subpoena-service-join-2026-12-24.md` and `source/r3289-subregulation-unit-ledger-2026-12-24.md`. Exact-head CI [51575534104](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51575534104) passed against `32266c356de896f2c197ac67a8e86bfa8c1fdba5`.

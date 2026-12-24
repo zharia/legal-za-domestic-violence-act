@@ -1769,3 +1769,12 @@ Regression coverage includes positive hand/electronic service, the Reg 12 no-int
 Source note: `source/regulation-12-13-regulation-32-service-join-2026-12-24.md`; source-unit ledger: `source/r3289-subregulation-unit-ledger-2026-12-24.md`.
 
 **Next executable task:** Regulation 14 subpoena-to-Regulation-32 service join, then Regulations 15–31 in source order. Preserve distinct recipients, service modes, original/copy rules, deadlines, returns, filing and capture duties. Whole-Act completion remains open.
+
+
+## Regulation 14 subpoena-to-Regulation 32 integration — 24 December 2026
+
+**Completed bounded increment:** Regulation 14 is joined to Regulation 32 authority, return, electronic proof, non-service/alternative-service and amended-document capture. The join binds subpoena, duplicate return, ICMS/repository capture, case reference, affected person and service-event identity. It requires clerk service, retains Regulation 14's original-plus-copy hand-service rule, and composes the Reg 32 24-hour return deadline with Reg 14's ten-day-before-hearing condition. Production, objection and audio-visual branches are covered by a positive production regression.
+
+Exact-head full CI [51575534104](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51575534104) passed against `32266c356de896f2c197ac67a8e86bfa8c1fdba5`. Source note: `source/regulation-14-regulation-32-subpoena-service-join-2026-12-24.md`.
+
+**Next executable task:** Regulations 15–22 ECSP procedures in source order, followed by Regulations 23–31. Whole-Act source-to-model reconciliation remains open.

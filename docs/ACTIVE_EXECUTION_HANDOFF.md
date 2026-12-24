@@ -6,8 +6,8 @@
 **Verified SCA semantic code head:** `0c23db3777bcb43a0ddbd16c33298b08109b7959` — exact-head full CI [51553349213](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51553349213) passed.  
 **Verified SCA source-anchor code head:** `c6e2179598811850f430d41b3c89aa9e0f048c7b` — exact-head full CI [51553602565](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51553602565) passed.  
 **Verified PHA s 10(5)(a) semantic code head:** `4edf9bb1b87485235fa51356fdac7fa6b21e97c8` — exact-head full CI [51554013413](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51554013413) passed.  
-**Latest verified code head:** `75de44263ed939f1d359ef82ca79a7a6a8a0530b` — Regulations 12 and 13 joined to Regulation 32 service authority, return, electronic proof and recipient/event identity continuity; exact-head full CI [51574376115](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51574376115) passed, including executable model inventory.  
-**Main branch continuity:** verified code head `75de44263ed939f1d359ef82ca79a7a6a8a0530b` is the current code head at this reconciliation. Fetch current `main` before the next write.  
+**Latest verified code head:** `32266c356de896f2c197ac67a8e86bfa8c1fdba5` — Regulation 14 subpoenas joined to Regulation 32 service authority, return, electronic proof, affected-person identity and capture; exact-head full CI [51575534104](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51575534104) passed, including executable model inventory.  
+**Main branch continuity:** verified code head `32266c356de896f2c197ac67a8e86bfa8c1fdba5` is the current code head at this reconciliation. Fetch current `main` before the next write.  
 **Mission status:** INCOMPLETE. The required outcome is a complete, source-traceable Lean formalisation of the whole Domestic Violence Act 116 of 1998, including amendments, inserted provisions, Schedule, exceptions, discretion, actors, duties, remedies, offences, penalties and commencement/version effects. Do not stop after a progress report or a passing build.
 
 ## 1. Exact task
@@ -368,3 +368,16 @@ Positive hand and electronic service tests, conditional-notification boundary, r
 Source note: `source/regulation-12-13-regulation-32-service-join-2026-12-24.md`. Delegated source-unit locators: `source/r3289-subregulation-unit-ledger-2026-12-24.md`.
 
 **Next executable task:** audit and join Regulation 14 subpoena service to Regulation 32, preserving the subpoena's original/copy requirements, affected-person identity, ten-day hearing interval, return/duplicate capture and objection/production branches. Then continue Regulations 15–31 in source order. The complete Regulations 1–37 source-to-model reconciliation remains open.
+
+
+## Regulation 14 subpoena service integration — 24 December 2026
+
+Regulation 14's existing Form 14/Form 15, subpoena-content, ten-day hearing interval, production, objection and audio-visual safeguards are now joined to Regulation 32 service authority, return, electronic proof, non-service/alternative-service and amended-document capture. The join requires clerk service, binds the subpoena, duplicate return and ICMS/repository capture to one case/subpoena identity, binds the affected person across subpoena and return, and binds electronic proof to the same service event.
+
+The model preserves Regulation 14(3)(a)(i)'s original-subpoena-plus-copy hand-service requirement rather than replacing it with Regulation 32's generic certified-copy field. The 24-hour return deadline is taken from Regulation 32(9); the separate Regulation 14 ten-day-before-hearing requirement remains independently modelled.
+
+Positive in-person and electronic witness-subpoena joins, a production/objection/audio-visual branch and negative affected-person, actor and capture-reference regressions pass exact-head full CI [51575534104](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51575534104) against code head `32266c356de896f2c197ac67a8e86bfa8c1fdba5`, including executable model inventory.
+
+Source note: `source/regulation-14-regulation-32-subpoena-service-join-2026-12-24.md`; the delegated subregulation locator ledger is `source/r3289-subregulation-unit-ledger-2026-12-24.md`.
+
+**Next executable task:** audit Regulations 15–22 (ECSP procedure) in source order and bind each service/filing/capture workflow to the precise Regulation 32 actor, recipient, return, proof, deadline and case/provider identity. Then proceed to Regulations 23–31. The full Regulations 1–37 and whole-Act source-to-model reconciliation remain open.

@@ -671,3 +671,13 @@ Regulation 12's Form 13 notice, certified application/supporting-affidavit copie
 Exact-head full CI [51574376115](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51574376115) passed against `75de44263ed939f1d359ef82ca79a7a6a8a0530b`, including Lean build, proof-hole checks and executable model inventory. The Act remains incomplete; Regulations 14–31 and whole-Act source/semantic reconciliation remain outstanding.
 
 **Next:** join Regulation 14 subpoena service to Regulation 32, then continue Regulations 15–31 in source order.
+
+
+## Latest verified execution — Regulation 14 (24 December 2026)
+
+Regulation 14 subpoenas are now joined to Regulation 32 service authority, return, electronic proof and capture. The join binds the subpoena, duplicate return, affected person, case reference, ICMS/repository capture and service event. It preserves the original-subpoena-plus-copy hand-service requirement, the ten-day hearing interval and the separate 24-hour Regulation 32 return deadline. Production, objection and audio-visual branches are covered.
+
+- [Regulation 14 source-to-model and service-join note](`source/regulation-14-regulation-32-subpoena-service-join-2026-12-24.md`)
+- [R.3289 subregulation source-unit ledger](source/r3289-subregulation-unit-ledger-2026-12-24.md)
+
+Exact-head full CI [51575534104](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51575534104) passed against `32266c356de896f2c197ac67a8e86bfa8c1fdba5`. The Act remains incomplete. Next: Regulations 15–22, then 23–31.

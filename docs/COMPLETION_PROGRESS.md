@@ -5327,3 +5327,12 @@ Both joins consume Regulation 32 service authority, return, electronic-proof, no
 Source note: `source/regulation-12-13-regulation-32-service-join-2026-12-24.md`; source-unit ledger: `source/r3289-subregulation-unit-ledger-2026-12-24.md`. Exact-head full CI [51574376115](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51574376115) passed against `75de44263ed939f1d359ef82ca79a7a6a8a0530b`, including executable model inventory.
 
 The Act remains incomplete. Regulations 14–31, full Regulations 1–37 source reconciliation, Act-level B1/B2/A1/A3/A5 closure and independent legal review remain outstanding.
+
+
+## Regulation 14 subpoena service integration — 24 December 2026
+
+The Regulation 14 model now joins the Form 14/Form 15 subpoena workflow to Regulation 32. It binds the subpoena, duplicate return and ICMS/repository capture to one case/subpoena identity and the affected person to the return. It preserves the clerk as service actor, the original-subpoena-plus-copy hand-service rule, electronic delivery proof, Regulation 32's 24-hour return deadline and Regulation 14's separate ten-day hearing interval. The existing production, objection and audio-visual branches remain operative within the joined predicate.
+
+Positive hand/electronic witness subpoena joins, a production/objection/audio-visual case and negative recipient/actor/capture regressions pass exact-head full CI [51575534104](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51575534104) against `32266c356de896f2c197ac67a8e86bfa8c1fdba5`.
+
+Source note: `source/regulation-14-regulation-32-subpoena-service-join-2026-12-24.md`. Next: Regulations 15–22 ECSP workflows, then 23–31. Whole-Act completion remains open.

@@ -195,3 +195,10 @@ Regulation 13 now has a separate Reg 13–32 join for service on the complainant
 Positive in-person and electronic branches and negative identity/date/mode regressions passed exact-head full CI [51574376115](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51574376115) against `75de44263ed939f1d359ef82ca79a7a6a8a0530b`, including executable model inventory. See `source/regulation-12-13-regulation-32-service-join-2026-12-24.md` and `source/r3289-subregulation-unit-ledger-2026-12-24.md`.
 
 The full Regulations 1–37 source-to-model reconciliation remains open; Regulations 14–31 are the next delegated-instrument work sequence.
+
+
+## Regulation 14 subpoena service integration — 24 December 2026
+
+Regulation 14's existing semantic model is now joined to Regulation 32. The join binds Form 14/Form 15 subpoena identity, affected person, duplicate return, case reference and ICMS/repository capture; requires clerk service; preserves the original subpoena and copy-given hand-service rule; and binds service return/electronic proof to the same service event. It retains the 10-day-before-hearing condition, while Regulation 32 supplies the separate 24-hour return deadline. Positive in-person/electronic service and production/objection/audio-visual branches, plus negative recipient/actor/capture regressions, passed exact-head CI [51575534104](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51575534104) against `32266c356de896f2c197ac67a8e86bfa8c1fdba5`.
+
+Source note: `source/regulation-14-regulation-32-subpoena-service-join-2026-12-24.md`. Next: Regulations 15–22 ECSP procedures, then 23–31. The full source-to-model reconciliation remains open.
