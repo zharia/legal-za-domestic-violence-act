@@ -14680,7 +14680,7 @@ example : HarassmentQualifies
           usedToImpartInformationOrIdeas := True
           isElectronicCommunication := False }
         event := .unauthorisedAccess }
-      communicationEvidenceIdentity := some 4401 } := by
+      communicationEventIdentity := some 4401 } := by
   simp [HarassmentQualifies, HarassmentQualifiesUnder,
     HarassmentCommunicationEvidenceLinked,
     HarassmentCommunicationEvidence.QualifiesFor, harassmentBaseFacts]
@@ -14753,7 +14753,7 @@ example : HarassmentQualifies
           usedToImpartInformationOrIdeas := True
           isElectronicCommunication := False }
         event := .nonElectronicReceiptByComplainant }
-      communicationEvidenceIdentity := some 4402 } := by
+      communicationEventIdentity := some 4402 } := by
   simp [HarassmentQualifies, HarassmentQualifiesUnder,
     HarassmentCommunicationEvidenceLinked,
     HarassmentCommunicationEvidence.QualifiesFor, harassmentBaseFacts]
@@ -14787,7 +14787,7 @@ example : HarassmentQualifies
           usedToImpartInformationOrIdeas := True
           isElectronicCommunication := False }
         event := .nonElectronicAvailabilityToAnotherPerson }
-      communicationEvidenceIdentity := some 4403 } := by
+      communicationEventIdentity := some 4403 } := by
   simp [HarassmentQualifies, HarassmentQualifiesUnder,
     HarassmentCommunicationEvidenceLinked,
     HarassmentCommunicationEvidence.QualifiesFor, harassmentBaseFacts]
@@ -14811,7 +14811,7 @@ example : HarassmentQualifies
           payload := .text
           disclosedByMeansOfDvaElectronicCommunicationsService := True }
         event := .electronicDisclosureToComplainant }
-      communicationEvidenceIdentity := some 4404 } := by
+      communicationEventIdentity := some 4404 } := by
   simp [HarassmentQualifies, HarassmentQualifiesUnder,
     HarassmentCommunicationEvidenceLinked,
     HarassmentCommunicationEvidence.QualifiesFor, harassmentBaseFacts]
@@ -14829,7 +14829,7 @@ example : HarassmentQualifies
           payload := .video
           disclosedByMeansOfDvaElectronicCommunicationsService := True }
         event := .electronicDisclosureToAnotherPerson }
-      communicationEvidenceIdentity := some 4405 } := by
+      communicationEventIdentity := some 4405 } := by
   simp [HarassmentQualifies, HarassmentQualifiesUnder,
     HarassmentCommunicationEvidenceLinked,
     HarassmentCommunicationEvidence.QualifiesFor, harassmentBaseFacts]
@@ -14848,7 +14848,7 @@ example : ¬ HarassmentQualifies
           usedToImpartInformationOrIdeas := True
           isElectronicCommunication := False }
         event := .nonElectronicReceiptByComplainant }
-      communicationEvidenceIdentity := some 9999 } := by
+      communicationEventIdentity := some 9999 } := by
   simp [HarassmentQualifies, HarassmentQualifiesUnder,
     HarassmentCommunicationEvidenceLinked,
     HarassmentCommunicationEvidence.QualifiesFor, harassmentBaseFacts]
@@ -14866,7 +14866,7 @@ example : ¬ HarassmentQualifies
           usedToImpartInformationOrIdeas := True
           isElectronicCommunication := False }
         event := .electronicDisclosureToComplainant }
-      communicationEvidenceIdentity := some 4407 } := by
+      communicationEventIdentity := some 4407 } := by
   simp [HarassmentQualifies, HarassmentQualifiesUnder,
     HarassmentCommunicationEvidenceLinked,
     HarassmentCommunicationEvidence.QualifiesFor, harassmentBaseFacts]
