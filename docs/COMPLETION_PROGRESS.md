@@ -5922,3 +5922,6 @@ The accepted combined head includes:
 **Work completed:** Added `Section11AttendanceCourtDefinitionLink`, `Section11AttendanceCourtLinkedPermitted` and `Section11AttendanceCourtLinkedExclusion`. A qualified DVA court is required for discretionary permission of an otherwise unlisted attendee and for the interests-of-justice exclusion. Enumerated statutory attendees remain independent of discretionary permission; s 11(1)(b) remains a non-derogation/preservation rule. Positive/negative and no-discretion regressions added.
 
 **Source:** `source/section-1-court-definition-section-11-attendance-link-2026-12-25.md`. **Code head:** `29790f84a120e7b3559e5b6e865f0d195e92a121`. Exact-head CI pending.
+
+
+**Section 10(1)(a) verification:** exact-head CI [51684261580](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51684261580) passed for code head `d60f8d202eb93dc7b07eb5c04fd47b5ce7ceb818`, including the executable model inventory. The bounded section 10 court-definition link is accepted; the remainder of s 10 remains partial.
