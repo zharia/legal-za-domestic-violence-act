@@ -1936,3 +1936,15 @@ Source record: `source/b1-primary-source-reconciliation-sections-19-and-19a-2026
 | Schedule row 4 / SCA s 47(1) | Same | Parent enactment row plus procedural exception/consent safeguard substitution | `ScheduleSuperiorCourtsActSection47Facts`, `ScheduleSuperiorCourtsActSection47Compliant` | DVA Schedule interface only; full SCA procedure remains outside scope. |
 
 Source record: `source/b1-primary-source-reconciliation-section-20-and-schedule-2026-12-24.md`. Four Schedule parent groups and five operative amendments are distinguished; the PHA (i)/(ii) outcomes are not miscounted as extra Schedule amendment operations. Existing printed p. 66 image evidence confirms CPA target (q), resolving OCR (g). No Lean code changed and no CI was run in this source-only increment.
+
+
+## Sections 21 and 22 — B1 source hierarchy and interpretation boundary (24 December 2026)
+
+| Source unit | Primary source/version | B1 hierarchy/legal effect | Existing Lean correspondence | Acceptance boundary |
+|---|---|---|---|---|
+| s 21(1) | Original Act 116/1998, GG 19537, printed folio 20; no amendment in bounded five-Act corpus | Express partial repeal of PFVA ss 1, 2, 3, 6 and 7 | `section21RepealedProvisions` and exact-five/distinctness proofs | Does not repeal the whole PFVA. |
+| s 21(2) | Same | Deeming/savings rule for three matter classes: applications made, proceedings instituted and interdicts granted under the repealed provisions | `Section21SavedMatter`, `Section21TransitionSavingsFacts`, `Section21TransitionSavingsRule` | U-081: current model adds pending-at-commencement as a condition not expressly stated in the text; legal interpretation required. |
+| s 22 short-title clause | Same | Statutory short-title designation | `TransitionAndCommencement` | Split from same sentence by legal effect; no separate event implied. |
+| s 22 commencement clause | Same; actual date fixed by Proclamation R.97 | Proclamation-based commencement mechanism | `TransitionAndCommencement`, `AmendmentChronology` | Actual commencement 15 Dec 1999 is source-evidenced by Proclamation R.97. |
+
+Source record: `source/b1-primary-source-reconciliation-sections-21-and-22-2026-12-24.md`. The two s 22 units share one Gazette source line because the enacted sentence is compound. U-081 remains open: the model's pending-at-commencement conjunct must not be presented as express statutory wording. No Lean code changed and no CI was run in this source-only increment.
