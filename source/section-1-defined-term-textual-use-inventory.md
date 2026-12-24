@@ -373,3 +373,12 @@ The three mandatory final-order routes in s 6(1), (1A) and (4) now consume the s
 ## Third-party actor — outsider status and attribution consumer disposition — 25 December 2026
 
 The bounded U-086 implementation is accepted: `DomesticRelationshipOutsiderEvidence` records the actor/complainant pair and six separate negative relationship-route propositions; `DomesticRelationshipOutsiderEstablished` requires all six. `ThirdPartyActorOutsiderDefinitionLink` and `ThirdPartyAttributionOutsiderLink` bind that evidence to the actor and complainant. Respondent involvement (conspiracy/procurement/use) and actor conduct (commission/aiding) remain independent disjunctions. Exact-head CI [51652300281](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51652300281) passed for the bounded outsider contract. This does not authenticate real-world facts or close wider A5/source review.
+
+
+## Child — s 4(4) and s 5(1A) consumer status
+
+The bounded child-identity consumer work is accepted under exact-head full CI [51662262757](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51662262757): s 4(4) application-subject identity; s 5(1A)(a) Family Advocate and s 5(1A)(b) designated social-worker routes bind the investigation subject to the same child and require under-18 status only when the respective investigation is ordered. E2 Children's Act effective-version and designation verification, plus wider child-consumer audit, remain open (U-088).
+
+## Respondent — issued protection-order identity acceptance
+
+The issued-order respondent-definition link passed exact-head full CI [51685214684](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51685214684), including the executable model inventory. An actually issued interim or final protection order must name the same complainant/respondent pair as the evidence-backed relationship. This closes only that consumer link; broader respondent-use and source-version review remain open.
