@@ -103,3 +103,8 @@ The section 1 “residence” consumer audit has since advanced beyond the earli
 
 
 **Section 13(1)(c) court qualification:** the matrix entry above is now supported by exact-head CI [51422529786](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51422529786). The court's evidence-backed satisfaction is not sufficient unless the decision-maker also satisfies `IsDvaCourt`; no alternative order means no qualification requirement is activated.
+
+
+## “Court” definition-use reconciliation — 24 December 2026
+
+The section 1 “court” definition now has an additional typed consumer link for s 5(1)–(2): `Section5CourtDefinitionLink` in `DomesticViolence/InterimOrders.lean`. It binds the court considering the application and exercising the interim-order duty to a same-identity `CourtQualification` satisfying `IsDvaCourt`. Positive and negative regressions are in `DomesticViolence/Verification.lean`; see `source/section-1-court-definition-section-5-interim-process-link-2026-12-24.md`. This closes only the s 5(1)–(2) court-definition tranche, not all judicial uses or A5.
