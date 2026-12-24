@@ -31,7 +31,7 @@ The initial replacement text quoted in the exact collation already showed s 5B(1
 
 The model now records the enacted s 17(3) reference as s 5B(11)(a)–(d), matching the offence-creating paragraphs. The two previously separate locator types are retained to distinguish the reference occurrence in s 17(3) from the offence-unit locator set, but the corresponding four entries now match exactly. A theorem/regression records this equality.
 
-No correction is made to the enacted Act text. No s 17(3) penalty scope is inferred beyond the actual s 5B(11)(a)–(d) reference. The provider/employee actor distinction and their different penalty consequences remain unchanged.
+No correction is made to the enacted Act text. No s 17(3) penalty scope is inferred beyond the actual s 5B(11)(a)–(d) reference. The provider/employee actor distinction and their different penalty consequences remain unchanged. The B1 source-unit ledger also now records the unnumbered s 17(1) offence-consequence phrase and the unnumbered s 17(3) actor-penalty connector as separate operative source units.
 
 ## 4. Disposition
 
@@ -41,6 +41,7 @@ No correction is made to the enacted Act text. No s 17(3) penalty scope is infer
 - [x] Confirm the current working transcription already matches both sources.
 - [x] Correct the Lean reference model and its regression.
 - [x] Correct the section 17 exact collation, B1 hierarchy note, AR-080 crosswalk and U-077 record.
+- [x] Add the two unnumbered s 17(1)/s 17(3) penalty connectors to the B1 source-unit ledger.
 - [ ] Run exact-head full CI for the corrected model and verification.
 - [ ] Independent South African legal review remains outstanding.
 
