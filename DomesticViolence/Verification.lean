@@ -18016,6 +18016,129 @@ example :
   simp [Section8ComplainantInformationDuty]
 
 
+/-! ## Sections 2A–2B: report identity joined to section 1 definition -/
+
+def section1PhysicalAbuseDefinitionExample : DomesticViolenceDefinitionFacts :=
+  { classification := {
+      incident := 6101, actor := 6102, target := 6103,
+      form := .physicalAbuse, harmBasis := .actualHarm },
+    formEvidence := .physicalAbuse {
+      mechanism := .physicalViolence,
+      directedAtComplainant := True,
+      substanceClass := none,
+      substanceAdministrationWithoutConsent := False },
+    harmOrReasonableBeliefOfHarm := True }
+
+def section2aReportDefinitionExample : Section2AReportDefinitionLink :=
+  { reportFacts := {
+      protectedClass := .child
+      reporterIsFunctionary := True
+      obtainedInCourseOfDuties := True
+      informationEvaluated := True
+      reasonableGroundsBeliefOrSuspicion := {
+        basis := {
+          evidenceSourceIdentified := True
+          factsAvailableAtDecision := True
+          relevantFactorsConsidered := True
+          reasonsRecorded := True }
+        decisionMaker := .functionary
+        beliefOnReasonableGrounds := True
+        suspicionOnReasonableGrounds := False }
+      reportCompletedWithoutDelay := True
+      prescribedFormUsed := True
+      reasonsRecorded := True
+      recipient := .socialWorker
+      submittedInPrescribedManner := True
+      riskAssessmentConducted := True
+      incidentIdentity := some 6101
+      complainantIdentity := some 6103 }
+    definitionFacts := section1PhysicalAbuseDefinitionExample }
+
+example : Section2AReportDefinitionLinkedCompliant
+    section2aReportDefinitionExample := by
+  simp [Section2AReportDefinitionLinkedCompliant, Section2ACompliant,
+    DomesticViolenceDefinitionQualifies, DomesticViolenceFormEvidence.form,
+    DomesticViolenceFormEvidence.qualifies, PhysicalAbuseQualifies,
+    section2aReportDefinitionExample, section1PhysicalAbuseDefinitionExample,
+    ReasonableGroundsAssessment.FunctionaryDetermined]
+
+example : ¬ Section2AReportDefinitionLinkedCompliant
+    { section2aReportDefinitionExample with
+      reportFacts := { section2aReportDefinitionExample.reportFacts with
+        incidentIdentity := some 9999 } } := by
+  simp [Section2AReportDefinitionLinkedCompliant, Section2ACompliant,
+    DomesticViolenceDefinitionQualifies, DomesticViolenceFormEvidence.form,
+    DomesticViolenceFormEvidence.qualifies, PhysicalAbuseQualifies,
+    section2aReportDefinitionExample, section1PhysicalAbuseDefinitionExample,
+    ReasonableGroundsAssessment.FunctionaryDetermined]
+
+example : ¬ Section2AReportDefinitionLinkedCompliant
+    { section2aReportDefinitionExample with
+      reportFacts := { section2aReportDefinitionExample.reportFacts with
+        complainantIdentity := some 9998 } } := by
+  simp [Section2AReportDefinitionLinkedCompliant, Section2ACompliant,
+    DomesticViolenceDefinitionQualifies, DomesticViolenceFormEvidence.form,
+    DomesticViolenceFormEvidence.qualifies, PhysicalAbuseQualifies,
+    section2aReportDefinitionExample, section1PhysicalAbuseDefinitionExample,
+    ReasonableGroundsAssessment.FunctionaryDetermined]
+
+example : ¬ Section2AReportDefinitionLinkedCompliant
+    { section2aReportDefinitionExample with
+      definitionFacts := { section1PhysicalAbuseDefinitionExample with
+        harmOrReasonableBeliefOfHarm := False } } := by
+  simp [Section2AReportDefinitionLinkedCompliant, Section2ACompliant,
+    DomesticViolenceDefinitionQualifies, DomesticViolenceFormEvidence.form,
+    DomesticViolenceFormEvidence.qualifies, PhysicalAbuseQualifies,
+    section2aReportDefinitionExample, section1PhysicalAbuseDefinitionExample,
+    ReasonableGroundsAssessment.FunctionaryDetermined]
+
+def section2bReportDefinitionExample : Section2BReportDefinitionLink :=
+  { reportFacts := {
+      notSection2AFunctionaryCircumstances := True
+      reporterIsAdult := True
+      protectedClass := .child
+      knows := True
+      reasonableGroundsAssessment := {
+        basis := {
+          evidenceSourceIdentified := True
+          factsAvailableAtDecision := True
+          relevantFactorsConsidered := True
+          reasonsRecorded := True }
+        decisionMaker := .adultReporter
+        beliefOnReasonableGrounds := True
+        suspicionOnReasonableGrounds := False }
+      reportMadeAsSoonAsPossible := True
+      prescribedFormUsed := True
+      reasonsRecorded := True
+      initialRecipient := .socialWorker
+      submissionRecipient := .sapsMember
+      submittedInPrescribedManner := True
+      incidentIdentity := some 6101
+      complainantIdentity := some 6103 }
+    definitionFacts := section1PhysicalAbuseDefinitionExample }
+
+example : Section2BReportDefinitionLinkedCompliant
+    section2bReportDefinitionExample := by
+  simp [Section2BReportDefinitionLinkedCompliant, Section2BCompliant,
+    Section2BReportingEpistemicTrigger, DomesticViolenceDefinitionQualifies,
+    DomesticViolenceFormEvidence.form, DomesticViolenceFormEvidence.qualifies,
+    PhysicalAbuseQualifies, section2bReportDefinitionExample,
+    section1PhysicalAbuseDefinitionExample,
+    ReasonableGroundsAssessment.AdultReporterDetermined]
+
+example : ¬ Section2BReportDefinitionLinkedCompliant
+    { section2bReportDefinitionExample with
+      reportFacts := { section2bReportDefinitionExample.reportFacts with
+        complainantIdentity := some 9997 } } := by
+  simp [Section2BReportDefinitionLinkedCompliant, Section2BCompliant,
+    Section2BReportingEpistemicTrigger, DomesticViolenceDefinitionQualifies,
+    DomesticViolenceFormEvidence.form, DomesticViolenceFormEvidence.qualifies,
+    PhysicalAbuseQualifies, section2bReportDefinitionExample,
+    section1PhysicalAbuseDefinitionExample,
+    ReasonableGroundsAssessment.AdultReporterDetermined]
+
+
+
 /-! ## Section 2A(2)(c): further-services report continuity -/
 
 def section2aFurtherServicesIdentityExample : Section2AFurtherServicesReportLink :=
