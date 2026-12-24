@@ -13632,13 +13632,14 @@ example :
                 contactFrequencyEvidence := False
                 intimacyEvidence := False }
             trustCriterionConsidered := False
-            dependenceAndCommitmentCriterionConsidered := True
-            durationCriterionConsidered := True
-            contactFrequencyCriterionConsidered := True
-            intimacyCriterionConsidered := True
+            dependenceAndCommitmentCriterionConsidered := False
+            durationCriterionConsidered := False
+            contactFrequencyCriterionConsidered := False
+            intimacyCriterionConsidered := False
             courtDeterminesRelationshipClose := True } } := by
   simp [IsRelatedPersonByStatutoryDefinition,
-    CloseRelationshipJudicialAssessment.Valid]
+    CloseRelationshipJudicialAssessment.Valid,
+    CloseRelationshipJudicialAssessment.CriteriaConsidered]
 
 example (e : RelatedPersonDefinitionEvidence)
     (h : IsRelatedPersonByStatutoryDefinition e)
