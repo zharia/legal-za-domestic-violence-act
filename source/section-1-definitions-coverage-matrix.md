@@ -15,7 +15,7 @@ All 52 defined terms in the repository's consolidated section 1 text now have a 
 | communication | `IsDvaCommunication` |
 | complainant | `ComplainantDefinitionAssessment.Qualifies` |
 | controlling behaviour | `ControllingBehaviourQualifies` |
-| court | `CourtQualification`; `IsDvaCourt`; `Section12CourtDefinitionLink` (same district); `Section11CourtRestrictionDefinitionLink` (s 11(2)(b)); `Section13AlternativeServiceJudicialLink` (s 13(1)(c)); other judicial-power consumers remain open |
+| court | `CourtQualification`; `IsDvaCourt`; `Section4CourtDefinitionLink` (s 4(1), same court/district); `Section12CourtDefinitionLink` (same district); `Section11CourtRestrictionDefinitionLink` (s 11(2)(b)); `Section13AlternativeServiceJudicialLink` (s 13(1)(c)); other judicial-power consumers remain open |
 | damage to property | `PropertyDamageQualifies` |
 | disclose by means of electronic communications service | `IsDvaElectronicDisclosure` |
 | Director-General | `IsDvaDirectorGeneral` |
