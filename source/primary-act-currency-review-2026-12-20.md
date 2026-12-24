@@ -34,3 +34,12 @@
 - **C/D:** R.7372 is identified as a delegated Regulations amendment and remains outside this principal-Act audit.
 - **Model/tests:** no Lean, ontology or test changes. No build or CI result is claimed.
 - **Remaining gate:** complete primary-source paragraph redline, whole-Act effective-version intervals, transitional/savings treatment, and exhaustive Gazette discrepancy reconciliation remain open.
+
+
+## Official source currency refresh — 24 December 2026
+
+The South African Government's current DVA Act page was rechecked on 24 December 2026. It continues to list the same five identified principal-Act amending Acts: 55/2003, 31/2008, 1/2011, 14/2021 and 15/2023. The Justice Department consolidation continues to state that it is updated to GG 48419 dated 14 April 2023; it therefore does not supersede the separate Act 15/2023 s 17(1)(d) source collation. The Justice Gazette notices index's displayed 2026 archive is labelled current as at 7 December 2026 and extends through entries dated 4 December 2026. No DVA s 6A commencement proclamation appears in those displayed entries.
+
+No sixth principal-Act amending Act was identified in these current official index surfaces. This is a bounded currency check, not a guarantee against unindexed instruments or notices published after the displayed archive date. GN R.7372, GG 54519 (17 April 2026), remains classified as a delegated Regulations amendment under DVA s 19(1), not an amendment to Act 116/1998.
+
+Sources: https://www.gov.za/documents/domestic-violence-act ; https://www.justice.gov.za/legislation/acts/1998-116.pdf ; https://www.justice.gov.za/legislation/notices/notice_list.html .
