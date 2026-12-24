@@ -788,3 +788,6 @@ CI correction: the section 9 regression proofs now use local simplification sets
 
 
 Latest CI correction: the wrong-owner regression proof now unfolds its intermediate valid-owner record. Code head 5eeb7e09bf4fb0f87362da65d3505ebe55ee89ec; exact-head CI run [51622924166](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51622924166) has passed the formalisation build stage, with model inventory still running. No full CI pass is claimed.
+
+
+CI acceptance: [run 51622924166](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51622924166) passed at exact code head 5eeb7e09bf4fb0f87362da65d3505ebe55ee89ec, including the formalisation build and model inventory. This validates the current section 9 forfeiture, retention/return and identity-chain regressions. Section 9 remains incomplete; the paragraph (a) referral path, s 9(4) FCA interface, B2 and A1 work remain open.
