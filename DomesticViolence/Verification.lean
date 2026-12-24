@@ -17926,6 +17926,8 @@ example (j : Regulation9To10RepositoryJoin)
 end DomesticViolenceAct
 
 
+namespace DomesticViolenceAct
+
 /-- The repository reference must not be an empty placeholder. -/
 def regulation9To10EmptyCaseReference : Regulation9To10RepositoryJoin :=
   { regulation9To10ValidRepositoryJoin with
@@ -17958,4 +17960,4 @@ example : ¬ Regulation9To10RepositoryJoinCompliant
     regulation9To10WrongWorkflowCase, regulation9To10ValidRepositoryJoin,
     regulation10SuccessfulService]
 
-
+end DomesticViolenceAct
