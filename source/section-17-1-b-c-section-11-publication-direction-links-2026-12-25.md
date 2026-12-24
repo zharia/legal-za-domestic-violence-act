@@ -26,3 +26,8 @@ For s 17(1)(c): positive post-commencement direction; negative mismatched direct
 ## Verification
 
 Code head: `dae4359c62dbbdf4de920ed420eaade3045c6ebb`. Exact-head CI pending. This closes only the identified s 17(1)(b)–(c) event/direction linkage; criminal proof, fault, evidential admissibility and independent legal review remain open.
+
+
+## Exact-head verification — accepted bounded increment
+
+Code head `dae4359c62dbbdf4de920ed420eaade3045c6ebb` passed exact-head full CI [51687464001](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51687464001), including whitespace validation, proof-hole scan, Lake workspace resolution, full Lean build and executable model inventory. This accepts the bounded s 17(1)(b) publication and s 17(1)(c) direction linkage only.
