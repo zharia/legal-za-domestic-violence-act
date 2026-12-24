@@ -1859,7 +1859,6 @@ structure Regulation30Form38Content where
 def Regulation30Form38ContentComplete (f : Regulation30Form38Content) : Prop :=
   f.identifiesCourtAndCase ∧ f.identifiesApplicantAndRespondent ∧
   f.identifiesExistingProtectionOrderAndCourtDate ∧ f.identifiesRequestedRelief ∧
-  f.variationTermsProvidedWhenVariationRequested ∧
   f.reasonsForRequestedReliefProvided ∧ f.applicantDeclarationSignedAndDated ∧
   f.oathOrAffirmationCertificationCompleted ∧ f.commissionerOfOathsParticularsRecorded
 
