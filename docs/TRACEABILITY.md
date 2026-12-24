@@ -2349,3 +2349,9 @@ Section 15(1)–(2) court-definition composition is accepted at exact code head 
 ### Section 17(1)(d) — declaration/application/declarant continuity
 
 `Section17ApplicationDeclarationFalseStatementLink` binds the post-3-April-2024 declaration alternative to the same DVA application and declarant, inheriting material-falsity and wilfulness from the versioned offence predicate. The affidavit route is separately joined to the s 8(4)(a) presented affidavit and complainant. Source: `source/section-17-1-d-declaration-application-identity-link-2026-12-25.md`. Combined code head `19eb7bb8a33a1ce57a6f5c084d6a3408ed080c17`; exact-head CI pending.
+
+## A5 capture-definition consumer — section 5(3)(c), 25 December 2026
+
+DVA s 1(1), capture, is now connected to the s 5(3)(c) clerk duty when an interim order issues. Section5InterimOrderCaptureDefinitionLink in DomesticViolence/InterimOrders.lean binds the s 5 event, responsible clerk and same order document to DvaCaptureEventEvidence / IsDvaCapture. The required qualification retains all four defined capture limbs: repository established under s 6A, prescribed manner, prescribed format and storage of the document. DomesticViolence/Verification.lean tests positive capture, wrong document, wrong actor, missing format and the no-order boundary. Source locator: Act 14 of 2021 s 9, GG 45824, printed folio 28; source note source/section-1-capture-definition-section-5-order-link-2026-12-25.md.
+
+This is one consumer-level traceability link only. The remaining s 4, 4A and 6 uses, the operational status of the s 6A repository/directives, and the bidirectional source/Lean traceability system remain open.
