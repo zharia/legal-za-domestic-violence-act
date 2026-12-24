@@ -610,3 +610,8 @@ Source/semantic note: `source/b1-primary-source-reconciliation-section-9-2026-12
 Code commits: Sanctions `7fea121d374ca3fe73ff381fe683a6977af0ede6`; verification `2e36d71f4865bc42c9d48bace3ce5e9747338edf`. Exact-head CI runs were queued at handoff update; verify both runs before treating this increment as accepted. No branches or PRs were created.
 
 **Next executable task:** inspect the CI results, fix any Lean failures, then continue section 9 with court-controlled retention and return conditions and link those outcomes to the same seized item. Do not skip to section 10 while this directly dependent semantic work remains incomplete.
+
+
+## CI correction — section 9 forfeiture regression proof scripts
+
+The first verification commit built all Lean modules but failed at the new regression examples because `norm_num` is not available in this repository. The examples now use `by decide` (commit `44408b61124fb12c096f70713ec6240f3c077f91`). The new exact-head full CI run is [51620587027](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51620587027), pending at this update. Do not count the first failed run as verification. Next: verify the new run; if successful, proceed to s 9 retention/return identity modelling.
