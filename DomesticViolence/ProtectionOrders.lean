@@ -257,6 +257,48 @@ theorem section7_accompaniment_rejects_identity_mismatch
   hMismatch (section7_accompaniment_requires_same_peace_officer_identity
     link h hCondition)
 
+/-- Section 1 "court" qualification for the s 7 protection-order
+decision-maker. The proceeding court, order decision-maker and qualification
+record must identify the same DVA court. -/
+structure Section7CourtDefinitionLink where
+  proceedingsCourtIdentity : Nat
+  orderDecisionCourtIdentity : Nat
+  qualificationCourtIdentity : Nat
+  courtQualification : CourtQualification
+
+def Section7CourtDefinitionLinked
+    (link : Section7CourtDefinitionLink) : Prop :=
+  link.proceedingsCourtIdentity = link.orderDecisionCourtIdentity ∧
+    link.orderDecisionCourtIdentity = link.qualificationCourtIdentity ∧
+    IsDvaCourt link.courtQualification
+
+def Section7ProhibitionCourtLinked
+    (link : Section7CourtDefinitionLink)
+    (facts : Section7ProhibitionFacts) : Prop :=
+  Section7ProhibitionPermitted facts ∧
+    Section7CourtDefinitionLinked link
+
+def Section7AdditionalConditionCourtLinked
+    (link : Section7CourtDefinitionLink)
+    (facts : Section7AdditionalConditionFacts) : Prop :=
+  Section7AdditionalConditionPermitted facts ∧
+    (facts.courtImposesAdditionalCondition →
+      Section7CourtDefinitionLinked link)
+
+def Section7WeaponConditionCourtLinked
+    (courtLink : Section7CourtDefinitionLink)
+    (weaponLink : Section7WeaponDefinitionLink) : Prop :=
+  Section7WeaponDefinitionLinkedCompliant weaponLink ∧
+    (weaponLink.facts.courtImposesWeaponSeizureCondition →
+      Section7CourtDefinitionLinked courtLink)
+
+def Section7PeaceOfficerConditionCourtLinked
+    (courtLink : Section7CourtDefinitionLink)
+    (peaceOfficerLink : Section7PeaceOfficerDefinitionLink) : Prop :=
+  Section7PeaceOfficerDefinitionLinkedCompliant peaceOfficerLink ∧
+    (peaceOfficerLink.facts.courtImposesPeaceOfficerAccompanimentCondition →
+      Section7CourtDefinitionLinked courtLink)
+
 /-- Section 7(3): rent/mortgage obligations are available only with the
 shared-residence prohibition and regard to both parties' financial needs
 and resources. -/
