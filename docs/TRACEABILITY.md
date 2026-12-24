@@ -2110,3 +2110,7 @@ The s 6(1A)(b)/s 6(2)(b) lifecycle predicate now distinguishes a court direction
 ## Section 4(7)(a) capture inventory uniqueness (24 December 2026)
 
 The s 4(7)(a) document-level capture model now rejects duplicate document identities across the application, supporting affidavits and prescribed-information items. Existing count checks remain, and each item still requires its own section/clerk/event/capture-qualification predicates. The new regression reuses the application identity as a supporting affidavit and is rejected. This is a model integrity condition, not proof that the real-world inventory is complete or that repository capture actually occurred.
+
+## U-082 verification correction — 24 December 2026
+
+The first exact-head run for the duplicate-identity increment failed only in the positive capture-fixture proof: the new identity-list helper was not unfolded, so Lean retained a `List.Nodup` goal. The model and all other modules compiled. The proof now unfolds `Section4RepositoryCaptureDocumentIdentities`; the corrected head is `a5505aff02e06c40db39d96d472c7af69220904e`. Re-run full CI including executable inventory before acceptance.
