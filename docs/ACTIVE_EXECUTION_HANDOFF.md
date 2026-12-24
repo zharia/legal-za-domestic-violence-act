@@ -578,3 +578,12 @@ The B1 register now marks 63 labelled source units in s 5B and 9 in s 5C as reco
 The B1 register now marks 42 labelled units in s 6 as reconciled against Act 14/2021 s 11, using the existing complete replacement/page-image collation. The hierarchy preserves the different prima facie and balance-of-probabilities routes, s 5(3)/s 5(4) return-date tracks, respondent/complainant non-appearance branches, duplicated inner lettering in s 6(3)(b), distinct service recipients and repository capture objects, and the qualified effect/appeal rule. Source note: `source/b1-primary-source-reconciliation-section-6-2026-12-24.md`.
 
 **Next controlling source tranche:** section 7. Reconcile retained, substituted and inserted subsection versions separately; preserve the distinct prohibitions, conditions, exceptions, order variations and the cross-reference to s 6A without assuming repository commencement.
+
+
+## Latest source formalisation tranche — section 7 (24 December 2026)
+
+The B1 register now marks 35 labelled units in s 7 as reconciled against Act 14/2021 s 13 and the original Act's retained provisions. The audit distinguishes the four amendment operations (ss 7(1)–(2), insertion of (4A), substitution of (5), substitution of (7)) from retained ss (3), (4) and (6). It records the shared-residence best-interests proviso, distinct prohibitions and additional conditions, rent/mortgage and emergency monetary relief, the PTSAA referral/warrant/report/enquiry chain, privacy rules and their exception, child-contact alternatives, and the no-refusal/limited-duration rules. Source note: `source/b1-primary-source-reconciliation-section-7-2026-12-24.md`.
+
+**Correction to prior handoff:** s 7 contains no express s 6A cross-reference. The actual identified interfaces are ss 5B, 7(5), 9 and 11, plus PTSAA ss 33 and 35. The independent s 6A commencement issue remains open.
+
+**Next controlling source tranche:** section 8. Reconcile the warrant lifecycle, execution/suspension conditions, police-station copies, and distinct warrant issue, cancellation and expiry rules.
