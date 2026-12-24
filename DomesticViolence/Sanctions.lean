@@ -531,4 +531,58 @@ theorem section19a_18b_reporting_link_preserves_continuing_reports
     link.facts.reportsAtEachParliamentDeterminedIntervalSubmitted :=
   h.2.1 missed intervals
 
+
+/-- Section 9(3)(b): a forfeiture decision is attached to the very weapon
+seized under the protection order. The paragraph (b) classification is
+required; the low-value limb requires both the court's opinion and a strict
+comparison against the dated R.3283 amount. The twelve-month and safety limbs
+remain independent alternatives. This predicate constrains an order if made;
+it does not require the court to exercise its discretion. -/
+structure Section9ForfeitureDecisionFacts where
+  weaponIdentity : Nat
+  seizedWeaponIdentity : Nat
+  weaponFallsWithinDefinitionParagraphB : Prop
+  weaponValueRand : Nat
+  courtConsidersValueBelowThreshold : Prop
+  noReturnOrderWithinTwelveMonths : Prop
+  forfeitureInInterestOfSafety : Prop
+  courtOrdersForfeitureToState : Prop
+
+def Section9ForfeitureGroundsSatisfied
+    (f : Section9ForfeitureDecisionFacts) : Prop :=
+  (f.courtConsidersValueBelowThreshold ∧
+    f.weaponValueRand < weaponForfeitureValueThresholdRand) ∨
+  f.noReturnOrderWithinTwelveMonths ∨
+  f.forfeitureInInterestOfSafety
+
+def Section9ForfeitureDecisionCompliant
+    (f : Section9ForfeitureDecisionFacts) : Prop :=
+  f.weaponIdentity = f.seizedWeaponIdentity ∧
+  f.weaponFallsWithinDefinitionParagraphB ∧
+  (f.courtOrdersForfeitureToState → Section9ForfeitureGroundsSatisfied f)
+
+theorem section9_forfeiture_requires_same_seized_weapon
+    (f : Section9ForfeitureDecisionFacts)
+    (h : Section9ForfeitureDecisionCompliant f) :
+    f.weaponIdentity = f.seizedWeaponIdentity := h.1
+
+theorem section9_forfeiture_requires_definition_paragraph_b_weapon
+    (f : Section9ForfeitureDecisionFacts)
+    (h : Section9ForfeitureDecisionCompliant f) :
+    f.weaponFallsWithinDefinitionParagraphB := h.2.1
+
+theorem section9_forfeiture_order_requires_a_statutory_ground
+    (f : Section9ForfeitureDecisionFacts)
+    (h : Section9ForfeitureDecisionCompliant f)
+    (hOrder : f.courtOrdersForfeitureToState) :
+    Section9ForfeitureGroundsSatisfied f := h.2.2 hOrder
+
+theorem section9_forfeiture_is_not_mandatory
+    (f : Section9ForfeitureDecisionFacts)
+    (hNoOrder : ¬ f.courtOrdersForfeitureToState)
+    (hWeapon : f.weaponIdentity = f.seizedWeaponIdentity)
+    (hClass : f.weaponFallsWithinDefinitionParagraphB) :
+    Section9ForfeitureDecisionCompliant f := by
+  exact ⟨hWeapon, hClass, False.elim ∘ hNoOrder⟩
+
 end DomesticViolenceAct
