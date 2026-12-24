@@ -24765,4 +24765,40 @@ example (link : Section4SupportingAffidavitSubmissionIdentityLink)
     rw [hUrgent] at hOrdinary
     cases hOrdinary
 
+
+/-! ## Sections 2A–2B: bind the reporting person to the statutory qualification -/
+
+/-- Section 2A's functionary assertion cannot stand without a qualifying
+section 1 route for the same identified reporter. -/
+example (link : Section2AFunctionaryDefinitionLink)
+    (h : Section2AFunctionaryDefinitionLinkedCompliant link) :
+    IsFunctionary link.reporterQualification :=
+  section2a_reporter_requires_defined_functionary_qualification link h
+
+example (link : Section2AFunctionaryDefinitionLink)
+    (h : Section2AFunctionaryDefinitionLinkedCompliant link)
+    (hWrongIdentity :
+      link.facts.reporterIdentity ≠ some link.reporterIdentity) : False :=
+  hWrongIdentity (section2a_functionary_reporter_requires_identity link h)
+
+/-- The residual s 2B route requires an identified reporter aged at least
+18; the identity and age cannot be borrowed from another person. -/
+example (link : Section2BAdultReporterDefinitionLink)
+    (h : Section2BAdultReporterDefinitionLinkedCompliant link) :
+    18 ≤ link.qualification.ageInYears :=
+  section2b_adult_threshold_is_inclusive link h
+
+example (link : Section2BAdultReporterDefinitionLink)
+    (h : Section2BAdultReporterDefinitionLinkedCompliant link)
+    (hWrongIdentity :
+      link.facts.reporterIdentity ≠ some link.qualification.reporterIdentity) :
+    False :=
+  hWrongIdentity (section2b_reporter_identity_is_bound_to_age_evidence link h)
+
+example (link : Section2BAdultReporterDefinitionLink)
+    (h : Section2BAdultReporterDefinitionLinkedCompliant link)
+    (hUnderAge : link.qualification.ageInYears = 17) : False := by
+  have hAdult := section2b_adult_threshold_is_inclusive link h
+  omega
+
 end DomesticViolenceAct
