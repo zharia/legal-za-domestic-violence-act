@@ -253,8 +253,9 @@ theorem regulation7_post_r5966_form6a_is_not_served
     (f : Regulation7VersionedApplicationFacts)
     (h : Regulation7VersionedApplicationCompliant f)
     (hCurrent : RegulationDateOnOrAfter f.applicationDate ⟨2025,3,7⟩) :
-    ¬ f.form6AHandling.form6AServedOnRespondent :=
-  (h.2 hCurrent).2.2.2.2
+    ¬ f.form6AHandling.form6AServedOnRespondent := by
+  have hHandling := (h.2 hCurrent).2.2.2.2
+  exact hHandling.2.2
 
 theorem regulation7_post_r5966_form6a_matches_application
     (f : Regulation7VersionedApplicationFacts)
