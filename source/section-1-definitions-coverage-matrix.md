@@ -49,7 +49,7 @@ All 52 defined terms in the repository's consolidated section 1 text now have a 
 | related person | `IsRelatedPersonByStatutoryDefinition` |
 | related person abuse | `RelatedPersonAbuseQualifies` |
 | residence | **Consumer links covered for all identified snapshot hits:** `Residence`; `IsDvaResidence`; `ResidenceRelation`; s 3A private-residence evidence; s 4A application, notice and execution; s 7 residence prohibitions; s 13(1)(a) ordinary service and s 13(1)(b) shared-residence hand service; s 1 close-relationship/shared-or-formerly-shared route. See the dated consumer-closure note in the textual-use inventory. |
-| respondent | `RespondentDefinitionAssessment.Qualifies`; `RespondentDefinitionRelationshipLinked` (same-party, route-matched, evidence-backed domestic relationship; exact-head CI 51650965786, downstream consumer audit remains open) |
+| respondent | `RespondentDefinitionAssessment.Qualifies`; `RespondentDefinitionRelationshipLinked` (same-party, route-matched, evidence-backed domestic relationship); `RespondentDefinitionProtectionOrderLink` / `RespondentDefinitionProtectionOrderLinked` (same complainant/respondent pair on an issued interim or final protection order; exact-head CI pending) |
 | sexual abuse | `SexualAbuseQualifies` |
 | sexual harassment | `SexualHarassmentQualifies` |
 | sheriff | `IsDvaSheriff` |
