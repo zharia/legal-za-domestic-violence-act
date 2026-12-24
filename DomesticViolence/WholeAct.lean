@@ -662,8 +662,8 @@ def Section4ClerkCaptureDefinitionLinkedCompliant
   Section4RepositoryCaptureComplete link.captureFacts ∧
   link.captureEvidence.clerkIdentity = link.clerkIdentity ∧
   Section4RepositoryCaptureEvidenceComplete link.captureEvidence ∧
-  link.captureEvidence.application.eventOccurred →
-    link.captureEvidence.application.captureDutySatisfied
+  (link.captureEvidence.application.eventOccurred →
+    link.captureEvidence.application.captureDutySatisfied)
 
 theorem section4_capture_link_requires_qualified_clerk
     (link : Section4ClerkCaptureDefinitionLink)
