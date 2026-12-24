@@ -1295,6 +1295,7 @@ def Section6CaptureEvidenceComplete
       DvaCaptureEventEvidenceCompliant e.respondentServiceReturn ∧
       administration.respondentServiceReturnCaptured =
         e.respondentServiceReturn.captureDutySatisfied ∧
+      0 < e.complainantServiceReturnCount ∧
       e.complainantServiceReturns.length =
         e.complainantServiceReturnCount ∧
       (∀ item ∈ e.complainantServiceReturns,
