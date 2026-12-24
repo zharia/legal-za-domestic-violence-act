@@ -417,14 +417,6 @@ def Section5BAdjournmentCourtDefinitionCompliant
       facts.necessaryToDetermineWhetherRespondentDisclosedCommunication ∧
       Section5BCourtDefinitionLinked link)
 
-/-- Section 5B(1)(b): the provider-direction route retains every existing
-gateway condition, including the separate belief that the provider can
-furnish particulars, and adds the defined-court qualification. -/
-def Section5BDirectionCourtLinkedPermitted
-    (link : Section5BCourtDefinitionLink)
-    (gateway : Section5BDirectionGateway) : Prop :=
-  Section5BDirectionPermitted gateway ∧ Section5BCourtDefinitionLinked link
-
 /-- No adjournment means the s 5B(1)(a) court-qualification condition is
 not activated merely because an application is pending. -/
 theorem section5b_no_adjournment_no_court_power_activation
@@ -433,13 +425,7 @@ theorem section5b_no_adjournment_no_court_power_activation
     (h : ¬ facts.courtAdjournsProceedings) :
     Section5BAdjournmentCourtDefinitionCompliant link facts := by
   intro hAdjourn
-  exact h hAdjourn
-
-theorem section5b_linked_direction_requires_qualified_same_court
-    (link : Section5BCourtDefinitionLink)
-    (gateway : Section5BDirectionGateway)
-    (h : Section5BDirectionCourtLinkedPermitted link gateway) :
-    Section5BCourtDefinitionLinked link := h.2
+  exact False.elim (h hAdjourn)
 
 
 end DomesticViolenceAct
