@@ -971,3 +971,10 @@ Regressions cover valid protection and offence paths, wrong reporter identity, a
 
 
 **Verification correction — 25 December 2026:** workflow 51676394246 passed the full Lean build but failed while compiling Verification.lean. Four section 4 representative tests had been mechanically changed to use the section 2A reporterQualification field, although their nested Section4RepresentativeFunctionaryDefinitionLink retains its own qualification field. Corrected only those section 4 consumers in commit 114504e8da4090e66c227ce48c0dd235c0a9bc3c2. Corrected exact-head workflow [51676576954](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51676576954) is running. Do not accept until executable inventory succeeds.
+
+
+## Section 2A further-services and section 2B recipient-stage increment — 25 December 2026
+
+Two additional bounded tasks are now implemented. Section 2A(2)(c) further-services/referral records carry report and functionary identity keys and are linked to the originating compliant, risk-assessed report; regressions reject a service record attached to a different report. Section 2B(1)–(2) now has an end-to-end regression demonstrating independently qualified initial social-worker and prescribed-submission SAPS-member recipients with distinct identities, plus a mismatched initial-recipient negative test. This deliberately does not impose a same-person condition across the two statutory stages.
+
+Code commits: `e9c5a2feadd5428b3930a44441626c2d0e87362f` (Reporting) and `eb637f98db3bf00e6b8baeefcf1f1f68947945d1` (Verification). The preceding section 2A/2B reporter/protection/offence tranche passed exact-head CI [51676576954](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51676576954), including executable inventory. New exact-head CI for the current code is pending; acceptance withheld until all checks pass.
