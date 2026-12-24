@@ -2313,3 +2313,8 @@ Exact-head full CI [51683788876](https://github.com/zharia/legal-za-domestic-vio
 ### DVA section 1 “respondent” — issued protection-order identity
 
 `RespondentDefinitionProtectionOrderLink` binds the evidence-backed respondent assessment to an actually issued interim or final protection order for the same complainant/respondent pair. Exact-head full CI [51685214684](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51685214684) passed, including executable model inventory. This closes only the issued-order consumer; broader respondent consumer/source review remains open.
+
+
+### DVA section 1 “court” — date-versioned section 12 jurisdiction
+
+`Section12VersionedCourtDefinitionLink` composes the original/amended date-sensitive s 12 jurisdiction predicate with the section 1 DVA-court qualification and same-district requirement. It preserves the pre-14 April 2023 exclusion of study, the amended study gateway, and the alternative cause-of-action route. Source: `source/section-1-court-definition-section-12-versioned-jurisdiction-link-2026-12-25.md`. Exact-head CI pending.
