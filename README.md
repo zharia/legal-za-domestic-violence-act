@@ -12,7 +12,11 @@ The next task must be selected from the [controlling checklist](docs/OUTSTANDING
 
 
 
-## Latest A5 definition-use increment — section 5A(1)–(2)(b) witness-power court qualification (24 December 2026)
+## Latest A5 increment — section 1 “court” definition consumed by section 5B(1) (24 December 2026)
+
+`Section5BCourtDefinitionLink` now binds the proceedings court, judicial actor and qualification record to the same defined DVA court. The link governs the distinct s 5B(1)(a) adjournment and s 5B(1)(b) provider-direction powers. The adjournment remains discretionary and activates qualification only when exercised; the direction retains its existing necessity, s 4 application and provider-belief gateway. Positive and negative regressions cover a qualified court, a non-Magistrates’ Court, identity mismatch and the no-adjournment boundary. Provider qualification remains a separate predicate. Source note: [section 5B court-definition consumer link](source/section-1-court-definition-section-5b-judicial-powers-link-2026-12-24.md). Model commit `540ed5017d711f2f2449224848260cd07b313327`; regression head `f51a21357e0d62ecd487bd337faf91e9c4717359`; exact-head CI [51629335686](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51629335686) passed the build/proof checks; executable inventory was still running at documentation time. A5 remains partial; A1/A2/A3 and independent legal review remain open.
+
+## Previous A5 definition-use increment — section 5A(1)–(2)(b) witness-power court qualification (24 December 2026)
 
 The section 1 “court” definition now governs both s 5A(1) subpoena issuance and the distinct s 5A(2)(b) warning-to-remain route through `Section5ACourtDefinitionLink`. The proceedings court, decision-maker and qualification record must identify the same qualified DVA magistrates’ court. Existing subpoena conditions are preserved; the warning route requires an attendee who was not subpoenaed as a witness. No-subpoena/no-warning boundaries remain explicit. Source note: [section 5A court-definition consumer link](source/section-1-court-definition-section-5a-witness-powers-link-2026-12-24.md). Corrected regression head `e3f1ace8af2771ed7b84a333619a9c8746f3ab25`; Exact-head full CI [51628222792](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51628222792) passed for corrected regression head `e3f1ace8af2771ed7b84a333619a9c8746f3ab25`, including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
 
