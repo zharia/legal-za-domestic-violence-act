@@ -558,3 +558,18 @@ Disposition: resolved narrowly. Exact-head CI passed in [run 51386327020](https:
 
 
 **Verification:** exact-head full CI [51615886231](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51615886231) passed against code head `255c40e0809781a41fe6b27958f6c0f04e711e27`, including Lean build, proof-hole scan and executable model inventory. The B1 register's four corresponding rows were updated in `ce07f060e26f66ae7b87f9b475cbb9f4c9c8ffdb`.
+
+
+## U-079 — Section 1 court definition not connected to section 5A witness powers — RESOLVED NARROWLY (24 December 2026)
+
+**Severity at discovery:** Medium  
+**Category:** A5 definition-to-use traceability  
+**Anchors:** DVA s 1(1), definition of “court”; s 5A(1), s 5A(2)(b), read with s 5A(3); Act 14 of 2021 s 10, GG 45824 printed p. 32; effective 14 April 2023 under Proclamation R.117/2023.
+
+**Prior gap:** The s 5A(1) subpoena predicate recorded that the court issued the subpoena but did not connect that judicial actor to the current section 1 defined court class. The warning-to-remain route in s 5A(2)(b) was represented only as a warning flag within the offence antecedent, without a separate court-qualified warning event.
+
+**Resolution:** `Section5ACourtDefinitionLink` / `Section5ACourtDefinitionLinked` now require the same proceedings court, power-exercising court and qualification record, with `IsDvaCourt`. The link is consumed by the s 5A(1) subpoena gateway and a new s 5A(2)(b) warning-to-remain predicate. The warning route preserves the statutory distinction between an attendee who was not subpoenaed and a subpoenaed witness. Regressions cover qualified and disqualified courts, identity mismatch, district/framework failures, absent attendance, already-subpoenaed attendance, and no-subpoena/no-warning boundaries.
+
+**Residual boundary:** This resolves only the defined-court qualification at the two judicial powers. The person/event identity join from a particular s 5A(2)(b) warning to the s 5A(3) offence record remains open; the model does not authenticate a real-world court or decide evidential essentiality. A5 remains partial.
+
+**Source/model:** `source/section-1-court-definition-section-5a-witness-powers-link-2026-12-24.md`; `DomesticViolence/InterimOrders.lean`; `DomesticViolence/Verification.lean`. Model commit `e5dc2ea1f26855e460b36e03c5910bc9d3b58bd1`; regression commit `344e1fbb98b1b86b5fc2a26c9a7895ccfd5d92d2`. Exact-head CI [51627853696](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51627853696) is pending its executable model inventory at the time of this update; technical acceptance is not yet claimed.
