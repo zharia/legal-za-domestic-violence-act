@@ -1028,3 +1028,8 @@ Implementation detail and remaining limits: [section 2A–2B occupational and id
 ## Latest A5 definition-use increment — section 1 “court” definition consumed by section 5C (25 December 2026)
 
 `Section5CCourtDefinitionLink` connects all three s 5C court functions to the same application court and the section 1 DVA-court qualification, only when each corresponding event is activated. Positive and negative regressions cover qualified/non-Magistrates' courts, wrong-court attribution and the no-trigger boundary. Source note: [section 5C court-definition link](source/section-1-court-definition-section-5c-existing-orders-link-2026-12-25.md). Code head `ebb057e9126471f9ee3b3cf6640a58ae83a175c8`; exact-head CI pending. A5 remains partial.
+
+
+## Latest section 6 increments — 25 December 2026
+
+The s 1 “court” definition is now linked to the three mandatory final-order routes in s 6(1), (1A) and (4), preserving their distinct prima facie and balance-of-probabilities thresholds. Separately, s 6(2A)(b)'s discharge predicate was corrected so the court may discharge after the complainant's non-appearance but is not compelled to do so. Source notes: [section 6 court-definition link](source/section-1-court-definition-section-6-final-order-link-2026-12-25.md) and [discretionary discharge correction](source/section-6-2a-discretionary-discharge-correction-2026-12-25.md). Combined code head `e180623560b7bc69c45290f1b7667b7beb94ca0c`; exact-head CI pending. Neither increment closes section 6 or A5.
