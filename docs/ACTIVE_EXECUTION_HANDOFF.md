@@ -1635,3 +1635,8 @@ Implemented an identity-bound source packet for the discretionary State-service-
 
 
 Regulation 34's source join now also binds the identity inside each order, cost-evidence and means-proof document/artifact to the corresponding semantic identity. This closes the gap between artifact identity and the legal record it purports to evidence. Exact-head runs `51862258768` and `51862283312` pending.
+
+
+### Regulation 34 verification correction
+
+The initial source suite had forward references to later semantic fixtures; the new identity-to-artifact fields also needed fixture population. Relocated the suite after all Reg 34 semantic fixtures, populated all six identity correspondence fields and unfolded the base source fixture in the no-order theorem. Heads `195fab933960ccb3587886dfdcc1c0aebf122961` and `cd74fe20e088b346e99df68b20e14a26164f98b9`; exact-head CI pending.
