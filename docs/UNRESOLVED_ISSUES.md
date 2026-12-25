@@ -1794,3 +1794,7 @@ Run [51856366862](https://github.com/zharia/legal-za-domestic-violence-act/actio
 The remaining s 5B extension inventory proof obligations from run [51856743954](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51856743954) have been corrected in `5580fe5ae656b2d84d723f422286bb807b22401b`. Verification remains pending.
 
 Regulation 21 now has both changed-particulars and no-change positive cases. The latter expressly models absence of a notice rather than fabricating one. Exact-head verification pending.
+
+### s 5B extension/source verification — closed bounded increment
+
+The s 5B extension/source proof correction set passed exact-head CI [51856985549](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51856985549), including executable inventory. This bounded increment is accepted. Broader negative source-identity tests and the Regulations 21–22 source provenance increment remain open.
