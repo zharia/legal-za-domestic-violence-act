@@ -12,6 +12,7 @@ structure CPAArrestForceFacts where
   suspectIdentity : Nat
   arrestorIdentity : Nat
   arrestorAuthorisedToArrestOrAssist : Prop
+  suspectReasonablySuspectedOfCommittingOrHavingCommittedAnOffence : Prop
   arrestAttempted : Prop
   arrestAttemptClearToSuspect : Prop
   suspectResists : Prop
@@ -28,6 +29,7 @@ structure CPAArrestForceFacts where
 def CPAArrestForceCompliant (f : CPAArrestForceFacts) : Prop :=
   (f.forceUsed →
     (f.arrestorAuthorisedToArrestOrAssist ∧
+      f.suspectReasonablySuspectedOfCommittingOrHavingCommittedAnOffence ∧
       f.arrestAttempted ∧
       f.arrestAttemptClearToSuspect ∧
       (f.suspectResists ∨ f.suspectFlees) ∧
