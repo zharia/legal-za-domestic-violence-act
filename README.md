@@ -1,3 +1,9 @@
+## Latest formalisation increment — section 17(1)(c) issued direction and actual non-compliance (25 December 2026)
+
+Added negative regressions rejecting an unissued direction even when its identifiers match, and rejecting a valid issued direction where actual failure to comply is absent. Existing tests retain court-identity and versioned statutory-scope checks. Exact-head CI pending.
+
+Source note: [section 17(1)(c) court-direction breach regressions](source/section-17-1-c-court-direction-breach-regressions-2026-12-25.md).
+
 ## Latest formalisation increment — section 17(1)(b) actual publication event (25 December 2026)
 
 Added negative regressions to ensure a prohibited publication category does not suffice without an actual event, and that generic offence facts cannot contradict the typed section 11 publication record. Exact-head CI pending.
