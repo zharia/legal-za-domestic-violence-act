@@ -3588,3 +3588,9 @@ Add a source-evidence layer that separately identifies the Form 34 affidavit and
 - [x] Add positive and negative artifact/recipient/record-alias regressions.
 - [ ] Exact-head CI for `2e5512d3df5cacaec4279600b6e65eab3de28905` / run `51861317770`.
 - [ ] Exact-head CI for fixture/test commit `9c73af661b02868d0c0c3ae03537b6196e43ed74`.
+
+
+### Accepted O — Regulation 30
+
+- [x] Exact-head full CI `51861155604` and `51861191125` passed.
+- [x] Form 38 clerk filing and other-party forwarded-copy source provenance accepted.
