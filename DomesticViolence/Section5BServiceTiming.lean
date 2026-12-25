@@ -1557,6 +1557,19 @@ def section5BValidRespondentNotification : Section5BRespondentNotification :=
     directionReferenceNumberIncluded := True
     issuingCourtAddressIncluded := True }
 
+def section5BNotificationTransmissionRecordFixture
+    (notifyingProvider notifiedRespondent notifiedInformation : Nat) :
+    Section5BProviderTransmissionRecord :=
+  { transmissionRecordIdentity := 9001
+    messageArtifactIdentity := 7001
+    messageContentIdentity := 7002
+    providerIdentity := notifyingProvider
+    destinationIdentity := 221
+    destinationOwnerIdentity := notifiedRespondent
+    informationItemIdentity := notifiedInformation
+    transmittedAtHour := 148
+    transmissionAttemptRecorded := True }
+
 def section5BRespondentNotificationIdentityFixture
     (notifyingProvider notifiedRespondent notifiedInformation : Nat) :
     Section5BRespondentNotificationIdentityLink :=
@@ -1576,16 +1589,9 @@ def section5BRespondentNotificationIdentityFixture
     notificationMessageContentIdentity := 7002
     notificationMessageContentIdentityInCourtRecord := 7002
     providerTransmissionRecordIdentityInCourtRecord := some 9001
-    providerTransmissionRecord := some {
-      transmissionRecordIdentity := 9001
-      messageArtifactIdentity := 7001
-      messageContentIdentity := 7002
-      providerIdentity := notifyingProvider
-      destinationIdentity := 221
-      destinationOwnerIdentity := notifiedRespondent
-      informationItemIdentity := notifiedInformation
-      transmittedAtHour := 148
-      transmissionAttemptRecorded := True } }
+    providerTransmissionRecord :=
+      some (section5BNotificationTransmissionRecordFixture
+        notifyingProvider notifiedRespondent notifiedInformation) }
 
 def section5BNotificationFailureWithNoticeFixture
     (notifyingProvider notifiedRespondent notifiedInformation direction : Nat) :
@@ -1646,6 +1652,110 @@ example : ¬ Section5BNotificationFailureIdentityLinked
 
 /-- A notice that is otherwise complete but is sent by a different provider
 still fails the identity-bound s 5B(7) duty. -/
+example : Section5BNotificationFailureIdentityLinked
+    (section5BNotificationFailureWithNoticeFixture 12 22 33 44) := by
+  simp [Section5BNotificationFailureIdentityLinked,
+    section5BNotificationFailureWithNoticeFixture,
+    section5BNotificationFailureNoNoticeFixture,
+    section5BRespondentNotificationIdentityFixture,
+    section5BNotificationTransmissionRecordFixture,
+    section5BValidRespondentNotification,
+    Section5BRespondentNotificationCompliant]
+
+/-- A fully compliant notice with matching provider, respondent,
+information and direction does not create a subsection (11)(d) offence. -/
+example : ¬ Section5BNotificationFailureIdentityLinked
+    (section5BNotificationFailureWithNoticeFixture 11 22 33 44) := by
+  simp [Section5BNotificationFailureIdentityLinked,
+    section5BNotificationFailureWithNoticeFixture,
+    section5BNotificationFailureNoNoticeFixture,
+    section5BRespondentNotificationIdentityFixture,
+    section5BNotificationTransmissionRecordFixture,
+    section5BValidRespondentNotification,
+    Section5BRespondentNotificationCompliant]
+
+/-- A notification without a corresponding event-identity record cannot
+support the identity-bound failure route. -/
+example : ¬ Section5BNotificationFailureIdentityLinked
+    { section5BNotificationFailureNoNoticeFixture with
+      failure := {
+        actor := .serviceProvider
+        informationFurnishedToCourt := True
+        notificationOccurred := True
+        notification := section5BNotificationFailureNoNoticeFixture.failure.notification } } := by
+  simp [Section5BNotificationFailureIdentityLinked,
+    section5BNotificationFailureNoNoticeFixture]
+
+/-- A complete provider-side source record is linked to the message artifact,
+content, actual sender, destination owner, information item and transmission
+time. No delivery or read receipt is required. -/
+example : Section5BRespondentNotificationProvenanceLinked
+    (section5BRespondentNotificationIdentityFixture 11 22 33) := by
+  simp [Section5BRespondentNotificationProvenanceLinked,
+    section5BRespondentNotificationIdentityFixture,
+    section5BNotificationTransmissionRecordFixture,
+    section5BValidRespondentNotification]
+
+/-- A message artifact that differs from the provider's transmission record
+is not accepted as provenance for that record. -/
+example : ¬ Section5BRespondentNotificationProvenanceLinked
+    { section5BRespondentNotificationIdentityFixture 11 22 33 with
+      providerTransmissionRecord := some {
+        section5BNotificationTransmissionRecordFixture 11 22 33 with
+        messageArtifactIdentity := 7003 } } := by
+  simp [Section5BRespondentNotificationProvenanceLinked,
+    section5BRespondentNotificationIdentityFixture,
+    section5BNotificationTransmissionRecordFixture,
+    section5BValidRespondentNotification]
+
+/-- A provider transmission record addressed to a different destination
+cannot be attributed to the respondent notification. -/
+example : ¬ Section5BRespondentNotificationProvenanceLinked
+    { section5BRespondentNotificationIdentityFixture 11 22 33 with
+      providerTransmissionRecord := some {
+        section5BNotificationTransmissionRecordFixture 11 22 33 with
+        destinationIdentity := 222 } } := by
+  simp [Section5BRespondentNotificationProvenanceLinked,
+    section5BRespondentNotificationIdentityFixture,
+    section5BNotificationTransmissionRecordFixture,
+    section5BValidRespondentNotification]
+
+/-- A missing provider transmission record leaves electronic-message
+provenance incomplete, without changing the separate statutory failure test. -/
+example : ¬ Section5BRespondentNotificationProvenanceLinked
+    { section5BRespondentNotificationIdentityFixture 11 22 33 with
+      providerTransmissionRecordIdentityInCourtRecord := none
+      providerTransmissionRecord := none } := by
+  simp [Section5BRespondentNotificationProvenanceLinked,
+    section5BRespondentNotificationIdentityFixture,
+    section5BValidRespondentNotification]
+
+/-- A destination mismatch remains visible as a statutory identity failure,
+while the provider's actual transmission record remains traceable. -/
+example : Section5BNotificationFailureSourceProvenanceLinked
+    { section5BNotificationFailureWithNoticeFixture 11 22 33 44 with
+      notificationIdentityEvidence := some {
+        section5BRespondentNotificationIdentityFixture 11 22 33 with
+        notifiedRespondentDestinationIdentity := 222
+        notifiedRespondentDestinationIdentityInCourtRecord := 222
+        providerTransmissionRecord := some {
+          section5BNotificationTransmissionRecordFixture 11 22 33 with
+          destinationIdentity := 222 } } } := by
+  simp [Section5BNotificationFailureSourceProvenanceLinked,
+    section5BNotificationFailureWithNoticeFixture,
+    section5BNotificationFailureNoNoticeFixture,
+    section5BRespondentNotificationIdentityFixture,
+    section5BNotificationTransmissionRecordFixture,
+    section5BValidRespondentNotification,
+    Section5BRespondentNotificationProvenanceLinked]
+
+/-- A no-notification branch is complete as an explicit absence; it does
+not fabricate a message or transmission record. -/
+example : Section5BNotificationFailureSourceProvenanceLinked
+    section5BNotificationFailureNoNoticeFixture := by
+  simp [Section5BNotificationFailureSourceProvenanceLinked,
+    section5BNotificationFailureNoNoticeFixture]
+
 example : Section5BNotificationFailureIdentityLinked
     { section5BNotificationFailureNoNoticeFixture with
       failure := {
@@ -1724,56 +1834,32 @@ example : ¬ Section5BNotificationFailureIdentityLinked
   simp [Section5BNotificationFailureIdentityLinked,
     section5BNotificationFailureNoNoticeFixture]
 
-/-- Positive and negative checks for the new s 5B(7) contracts. -/
+/-- Positive and negative checks for the s 5B(7) identity contract. -/
 example : Section5BRespondentNotificationIdentityLinked
-    { notification := {
-        informationFurnishedToCourtAtHour := 100
-        respondentNotifiedAtHour := 148
-        electronicCommunicationUsed := True
-        informationProvidedToCourtDisclosed := True
-        directionReferenceNumberIncluded := True
-        issuingCourtAddressIncluded := True }
-      furnishingProviderIdentity := 11
-      notifyingProviderIdentity := 11
-      intendedRespondentIdentity := 22
-      notifiedRespondentIdentity := 22
-      furnishedInformationIdentity := 33
-      notifiedInformationIdentity := 33 } := by
+    (section5BRespondentNotificationIdentityFixture 11 22 33) := by
   simp [Section5BRespondentNotificationIdentityLinked,
+    section5BRespondentNotificationIdentityFixture,
+    section5BNotificationTransmissionRecordFixture,
+    section5BValidRespondentNotification,
     Section5BRespondentNotificationCompliant]
 
 example : ¬ Section5BRespondentNotificationIdentityLinked
-    { notification := {
-        informationFurnishedToCourtAtHour := 100
-        respondentNotifiedAtHour := 148
-        electronicCommunicationUsed := True
-        informationProvidedToCourtDisclosed := True
-        directionReferenceNumberIncluded := True
-        issuingCourtAddressIncluded := True }
-      furnishingProviderIdentity := 11
-      notifyingProviderIdentity := 12
-      intendedRespondentIdentity := 22
-      notifiedRespondentIdentity := 22
-      furnishedInformationIdentity := 33
-      notifiedInformationIdentity := 33 } := by
+    (section5BRespondentNotificationIdentityFixture 12 22 33) := by
   simp [Section5BRespondentNotificationIdentityLinked,
+    section5BRespondentNotificationIdentityFixture,
+    section5BNotificationTransmissionRecordFixture,
+    section5BValidRespondentNotification,
     Section5BRespondentNotificationCompliant]
 
 example : ¬ Section5BRespondentNotificationIdentityLinked
-    { notification := {
-        informationFurnishedToCourtAtHour := 100
-        respondentNotifiedAtHour := 149
-        electronicCommunicationUsed := True
-        informationProvidedToCourtDisclosed := True
-        directionReferenceNumberIncluded := True
-        issuingCourtAddressIncluded := True }
-      furnishingProviderIdentity := 11
-      notifyingProviderIdentity := 11
-      intendedRespondentIdentity := 22
-      notifiedRespondentIdentity := 22
-      furnishedInformationIdentity := 33
-      notifiedInformationIdentity := 33 } := by
+    { section5BRespondentNotificationIdentityFixture 11 22 33 with
+      notification := {
+        section5BValidRespondentNotification with
+        respondentNotifiedAtHour := 149 } } := by
   simp [Section5BRespondentNotificationIdentityLinked,
+    section5BRespondentNotificationIdentityFixture,
+    section5BNotificationTransmissionRecordFixture,
+    section5BValidRespondentNotification,
     Section5BRespondentNotificationCompliant]
 
 example : Section5BNotificationFailure
