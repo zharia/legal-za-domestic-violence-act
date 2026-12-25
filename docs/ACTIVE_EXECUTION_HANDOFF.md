@@ -6,7 +6,7 @@ A1/A2 targeted Gazette image verification for Act 14/2021 ss 19–28 is complete
 
 B1 section 18 hierarchy is reconciled in the nested register and locator ledger. The trailing authorisation proviso is recorded within s 18(1)(ii); its legal reach beyond that branch is open as U-096, because the current model applies authorisation to all qualifying s 18(1) cases. Sections 18A and the Schedule labelled units are now validated in the B1 nested register. The register has 14 remaining section 1 definition-parent candidates after validating “medical practitioner”.
 
-**Next bounded B1 source task:** validate the section 1 “member of the South African Police Service” definition parent (current working-text lines 445–446), using the existing Act 14/2021 s 2 Gazette collation and preserving the external SAPS Act s 1 qualification as an external input. Do not broaden this into a character-level comparison or an SAPS Act formalisation. Continue with the remaining provisional section 1 definition parents in register order.
+**Next bounded B1 source task:** validate the section 1 “residence” definition parent (current working-text line 506), including its enumerated location categories and any nested exclusions, against the original and amended Gazette sources. Do not broaden this into a character-level comparison or formalise external legislation. Continue with the remaining eight provisional section 1 definition parents in register order.
 
 ---
 
