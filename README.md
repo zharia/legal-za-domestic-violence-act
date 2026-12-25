@@ -1,4 +1,9 @@
 
+## Latest B1 section 1 “social worker” source hierarchy — 25 December 2026
+
+Validated the inserted definition as one unnumbered parent requiring registration under s 17 of the Social Service Professions Act 1978. The external registration regime remains an evidence dependency, not a DVA subparagraph or an assumed personal fact. Updated the nested source-unit register, locator ledger and exact Gazette collation. No new Lean code or CI claim is made. See [the exact collation](source/section-1-new-definitions-social-worker-through-weapon-exact-collation.md).
+
+
 ## Latest B1 section 1 “sexual abuse” source hierarchy — 25 December 2026
 
 Validated the retained definition as a single unnumbered parent. Its 2021 clarification makes clear that DVA sexual abuse need not constitute a criminal sexual offence; the complainant's sexual-integrity nexus remains. The clarification is not a separate paragraph or route. Updated the nested source-unit register, locator ledger, exact collation and identity crosswalk. This is a documentation/source-hierarchy increment, not new Lean code or CI acceptance. See [the source collation](source/section-1-residence-respondent-sexual-abuse-exact-collation.md).
