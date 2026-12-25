@@ -25,7 +25,7 @@ A granted extension must additionally satisfy the existing service-linked extens
 
 ## Regressions
 
-A positive extension-granted fixture; rejection of a direction mismatch; rejection of an application/decision mismatch; rejection of a served-provider mismatch; and rejection of an extension outcome attached to a cancellation application. Exact-head full CI is pending for the current increment. Further cancellation-positive/refusal and decision-boundary regressions remain part of the next refinement.
+Positive extension-granted and direction-cancelled fixtures; positive cancellation-refusal representation; rejection of a direction mismatch, application/decision mismatch, served-provider mismatch and extension outcome attached to a cancellation application; and rejection of a decision communicated without the prescribed manner. Exact-head full CI passed for code head `fa49054684cae21a4a85f2ac005398b3fdeb98e4` in [run 51832027718](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51832027718), including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
 
 ## Boundaries
 
