@@ -28058,6 +28058,24 @@ example : Regulation20RemovalOrderTo32ServiceJoinCompliant
 
 /-- Form 23 service at two hours is outside Regulation 20(2)'s one-hour
 maximum even where the other service and return facts are satisfied. -/
+/-- Form 23's removal terms must survive unchanged into both the
+service return and the captured court record. -/
+example : ¬ Regulation20RemovalOrderIdentityLinked
+    { regulation20ValidRemovalOrderJoin with
+      identityLink := {
+        regulation20ValidRemovalOrderJoin.identityLink with
+        removalTermsIdentityInCapture := 799 } } := by
+  simp [Regulation20RemovalOrderIdentityLinked, regulation20ValidRemovalOrderJoin]
+
+/-- The Form 23 source instrument artifact is distinct from its order ID;
+the artifact copied into the return and capture must still be the same. -/
+example : ¬ Regulation20RemovalOrderIdentityLinked
+    { regulation20ValidRemovalOrderJoin with
+      identityLink := {
+        regulation20ValidRemovalOrderJoin.identityLink with
+        orderArtifactIdentityInCapture := 799 } } := by
+  simp [Regulation20RemovalOrderIdentityLinked, regulation20ValidRemovalOrderJoin]
+
 def regulation20LateRemovalOrderService : Regulation20RemovalOrderTo32ServiceJoin :=
   { regulation20ValidRemovalOrderJoin with hoursFromOrderToService := 2 }
 
@@ -28529,6 +28547,24 @@ example : Regulation20VariationOrderTo32ServiceJoinCompliant
     Regulation32ElectronicCompliant, Regulation32NonServiceCompliant,
     Regulation32AmendedDocumentCompliant, IsRegulation32HandServiceActor]
 
+
+/-- Form 27's operative removal terms must remain the same in the
+variation instrument, service return and captured court record. -/
+example : ¬ Regulation20VariationOrderIdentityLinked
+    { regulation20ValidVariationOrderJoin with
+      identityLink := {
+        regulation20ValidVariationOrderJoin.identityLink with
+        operativeRemovalTermsIdentityInCapture := 799 } } := by
+  simp [Regulation20VariationOrderIdentityLinked, regulation20ValidVariationOrderJoin]
+
+/-- The Form 27 variation artifact is distinct from the variation-order
+identifier and must persist into the service return and capture. -/
+example : ¬ Regulation20VariationOrderIdentityLinked
+    { regulation20ValidVariationOrderJoin with
+      identityLink := {
+        regulation20ValidVariationOrderJoin.identityLink with
+        variationArtifactIdentityInCapture := 799 } } := by
+  simp [Regulation20VariationOrderIdentityLinked, regulation20ValidVariationOrderJoin]
 
 /-! ## Section 5B(11)(c) — Act/Regulation 20 event continuity -/
 
