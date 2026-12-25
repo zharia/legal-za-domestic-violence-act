@@ -12644,7 +12644,7 @@ example : Section18BOperationalContentComplete section18bTestOperationalContent 
     section18BRequiredComplaintSubjects,
     section18bTestComplaintInstitutionRoutes,
     Section18BRiskAssessmentComplete,
-    Section18BDisciplineComplete, section18bTestOperationalContent]
+    Section18BDisciplineComplete, section18BRequiredDisciplineActorClasses, section18bTestOperationalContent]
 
 /-- Missing the child-service specification defeats s 18B(2)(a) content. -/
 example : ¬ Section18BOperationalContentComplete
@@ -12668,7 +12668,7 @@ example : ¬ Section18BOperationalContentComplete
     section18BRequiredComplaintSubjects,
     section18bTestComplaintInstitutionRoutes,
     Section18BRiskAssessmentComplete,
-    Section18BDisciplineComplete, section18bTestOperationalContent]
+    Section18BDisciplineComplete, section18BRequiredDisciplineActorClasses, section18bTestOperationalContent]
 
 /-- Missing the adult-service specification defeats s 18B(2)(c) content. -/
 example : ¬ Section18BOperationalContentComplete
@@ -12690,7 +12690,7 @@ example : ¬ Section18BOperationalContentComplete
     section18BRequiredComplaintSubjects,
     section18bTestComplaintInstitutionRoutes,
     Section18BRiskAssessmentComplete,
-    Section18BDisciplineComplete, section18bTestOperationalContent]
+    Section18BDisciplineComplete, section18BRequiredDisciplineActorClasses, section18bTestOperationalContent]
 
 /-- Omitting one responder/recipient combination defeats
 s 18B(2)(d) content. -/
@@ -12717,7 +12717,7 @@ example : ¬ Section18BOperationalContentComplete
     section18bTestComplaintSubjectDefinitions, Section18BComplaintInstitutionCoverageComplete,
     section18BRequiredComplaintSubjects, section18bTestComplaintInstitutionRoutes,
     Section18BRiskAssessmentComplete,
-    Section18BDisciplineComplete, section18bTestOperationalContent]
+    Section18BDisciplineComplete, section18BRequiredDisciplineActorClasses, section18bTestOperationalContent]
 
 /-- A duplicated responder/recipient pair cannot substitute for the
 missing peace-officer/affected-child route. -/
@@ -12837,7 +12837,7 @@ example : ¬ Section18BOperationalContentComplete
     Section18BComplaintInstitutionCoverageComplete,
     section18BRequiredComplaintSubjects,
     Section18BRiskAssessmentComplete,
-    Section18BDisciplineComplete, section18bTestOperationalContent,
+    Section18BDisciplineComplete, section18BRequiredDisciplineActorClasses, section18bTestOperationalContent,
     section18bTestComplaintInstitutionRoutes]
 
 /-- Repeating a subject cannot disguise omission of another subject. -/
@@ -12974,33 +12974,34 @@ example : ¬ Section18BOperationalContentComplete
     section18BRequiredComplaintSubjects,
     section18bTestComplaintInstitutionRoutes,
     Section18BRiskAssessmentComplete,
-    Section18BDisciplineComplete, section18bTestOperationalContent]
+    Section18BDisciplineComplete, section18BRequiredDisciplineActorClasses, section18bTestOperationalContent]
 
 /-- Both s 18B(3) actor labels must be represented. -/
 example : ¬ Section18BDisciplineComplete {
     routes := [
       { actorClass := .functionary, adequateStepsSpecified := true }] } := by
-  simp [Section18BDisciplineComplete, section18BRequiredDisciplineActorClasses]
+  simp [Section18BDisciplineComplete, section18BRequiredDisciplineActorClasses, section18BRequiredDisciplineActorClasses]
 
 /-- Repeating the functionary label cannot substitute for the person label. -/
 example : ¬ Section18BDisciplineComplete {
     routes := [
       { actorClass := .functionary, adequateStepsSpecified := true },
       { actorClass := .functionary, adequateStepsSpecified := true }] } := by
-  simp [Section18BDisciplineComplete, section18BRequiredDisciplineActorClasses]
+  simp [Section18BDisciplineComplete, section18BRequiredDisciplineActorClasses, section18BRequiredDisciplineActorClasses]
 
 /-- A route that does not specify adequate steps cannot satisfy s 18B(3). -/
 example : ¬ Section18BDisciplineComplete {
     routes := [
       { actorClass := .functionary, adequateStepsSpecified := true },
       { actorClass := .person, adequateStepsSpecified := false }] } := by
-  simp [Section18BDisciplineComplete, section18BRequiredDisciplineActorClasses]
+  simp [Section18BDisciplineComplete, section18BRequiredDisciplineActorClasses, section18BRequiredDisciplineActorClasses]
 
 /-- The complete discipline fixture satisfies both statutory actor labels. -/
 example : Section18BDisciplineComplete
     section18bTestOperationalContent.discipline := by
-  simp [Section18BDisciplineComplete, section18BRequiredDisciplineActorClasses,
-    section18bTestOperationalContent]
+  unfold Section18BDisciplineComplete
+  simp [section18bTestOperationalContent, section18BRequiredDisciplineActorClasses]
+  decide
 
 /-- Omitting adequate disciplinary steps for the person-labelled route
 defeats the integrated s 18B(3) content predicate. -/
@@ -13026,7 +13027,7 @@ example : ¬ Section18BOperationalContentComplete
     section18BRequiredComplaintSubjects,
     section18bTestComplaintInstitutionRoutes,
     Section18BRiskAssessmentComplete,
-    Section18BDisciplineComplete, section18bTestOperationalContent]
+    Section18BDisciplineComplete, section18BRequiredDisciplineActorClasses, section18bTestOperationalContent]
 
 end DomesticViolenceAct
 
@@ -13408,7 +13409,7 @@ example : Section18BFullDirectiveCompliant
     section18BRequiredComplaintSubjects,
     section18bTestComplaintInstitutionRoutes,
     Section18BRiskAssessmentComplete,
-    Section18BDisciplineComplete,
+    Section18BDisciplineComplete, section18BRequiredDisciplineActorClasses,
     section18BJointIssuingDepartments, section18BRequiredCabinetPortfolios,
     section18BRequiredAdditionalConsultedOffices,
     section18bTestFullDirectiveComplianceLink,
@@ -13451,7 +13452,7 @@ example : ¬ Section18BFullDirectiveCompliant
     section18BRequiredComplaintSubjects,
     section18bTestComplaintInstitutionRoutes,
     Section18BRiskAssessmentComplete,
-    Section18BDisciplineComplete,
+    Section18BDisciplineComplete, section18BRequiredDisciplineActorClasses,
     section18BJointIssuingDepartments, section18BRequiredCabinetPortfolios,
     section18BRequiredAdditionalConsultedOffices,
     section18bTestConsultationForDifferentDirectiveSet,
@@ -13498,7 +13499,7 @@ example : ¬ Section18BFullDirectiveCompliant
     section18BRequiredComplaintSubjects,
     section18bTestComplaintInstitutionRoutes,
     Section18BRiskAssessmentComplete,
-    Section18BDisciplineComplete,
+    Section18BDisciplineComplete, section18BRequiredDisciplineActorClasses,
     section18BJointIssuingDepartments, section18BRequiredCabinetPortfolios,
     section18BRequiredAdditionalConsultedOffices,
     section18bTestContentForDifferentDirectiveSet,
@@ -13516,8 +13517,9 @@ def section18bTestIncompleteFullDirectiveContent :
     operationalContent := {
       section18bTestOperationalContent with
       discipline := {
-        section18bTestOperationalContent.discipline with
-        adequateStepsForOtherPersonNonComplianceSpecified := False } } }
+        routes := [
+          { actorClass := .functionary, adequateStepsSpecified := True },
+          { actorClass := .person, adequateStepsSpecified := False }] } } }
 
 example : ¬ Section18BFullDirectiveCompliant
     section18bTestIncompleteFullDirectiveContent := by
@@ -13544,7 +13546,7 @@ example : ¬ Section18BFullDirectiveCompliant
     section18BRequiredComplaintSubjects,
     section18bTestComplaintInstitutionRoutes,
     Section18BRiskAssessmentComplete,
-    Section18BDisciplineComplete,
+    Section18BDisciplineComplete, section18BRequiredDisciplineActorClasses,
     section18BJointIssuingDepartments, section18BRequiredCabinetPortfolios,
     section18BRequiredAdditionalConsultedOffices,
     section18bTestIncompleteFullDirectiveContent,

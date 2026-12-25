@@ -1184,3 +1184,7 @@ Replaced the two opaque disciplinary propositions with a typed route inventory r
 ## Section 18B(3) discipline record-shape correction — 25 December 2026
 
 The first disciplinary-route CI run exposed a record-shape omission: the operational-content field still referenced the former `Section18BDiscipline` record, while the new completeness predicate accepted a bare route list. The model now retains a typed `Section18BDiscipline` wrapper containing the route list, and the direct regression fixtures use that same record shape. This preserves the intended semantics and resolves downstream record-update typing. Exact-head full CI pending.
+
+## Section 18B(3) disciplinary route proof migration — 25 December 2026
+
+The route-record wrapper is now in place. The first follow-up inventory identified residual verification fixtures from the former two-field structure and a finite-list membership goal not reduced by the prior simp set. The full-directive negative fixture now supplies the typed functionary/person routes; integrated proof lists explicitly unfold the required actor-class inventory, and the positive route proof evaluates the finite record. No disciplinary requirement was removed. Exact-head full CI pending.
