@@ -143,3 +143,8 @@ Earlier entries above are retained as an audit trail. The following later findin
 - **s 18:** the DVA Schedule row in Act 1/2011 is on printed pp. 34 and 36; p. 38 begins the next statutory row. The corrected locator and fresh image inspection are recorded in `section-18-act1-2011-exact-gazette-collation.md`.
 
 The consolidated current discrepancy/variance status is `a1-consolidated-discrepancy-and-publication-variance-register-2026-12-23.md`. No older entry is silently deleted; superseded statements remain visible for audit history.
+
+
+## Act 14 of 2021 ss 19–28 — targeted English pages 54–62 (25 December 2026)
+
+Inspected the official Gazette PDF page images for printed English pages 54, 56, 58, 60 and 62, covering the amendments to DVA ss 12–20, inserted ss 18A/18B/19A, and Act s 28 commencement material. The s 20/Schedule English pages 64 and 66 were inspected in the separate Schedule audit. The alternating Afrikaans pages are the translation; the Gazette identifies the English text as the signed text. The page 60 image was successfully inspected after one transient screenshot retrieval failure. Source: https://www.gov.za/sites/default/files/gcis_document/202203/45824gen788.pdf. This closes the targeted page-image criterion for this tranche, not a full redline or Act-wide A1 closure.
