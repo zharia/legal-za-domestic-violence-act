@@ -76,3 +76,8 @@ Run [51853243808](https://github.com/zharia/legal-za-domestic-violence-act/actio
 ## Bounded increment accepted — 25 December 2026
 
 Exact-head full CI [51853434677](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51853434677) passed for `ee507d83e57cae7016539be821d5690eba963cc1`, including whitespace, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The Form 16/Regulation 32/Form 18 source provenance layer is accepted at the model/verification level. This acceptance does not close the full s 5B(11)(a) chain: Form 19/Form 22 application-decision source provenance and Form 18 filing timestamp/calendar semantics remain open.
+
+
+### Response timestamp/calendar refinement — 25 December 2026
+
+The failure-assessment proposition is now explicit as `requiredInformationFurnishedWithinApplicablePeriod`. Form 18 source evidence carries response date/time and court-record copies plus a response-date calendar using the same service-date anchor. `Section5BProviderResponseTimelinessLinked` checks the five-day default or a validly extended ten-day period. A day-six Form 18 under the default period remains late even though the filing is source-linked. Code commit `d63705ff870be9b90a29b24f76b47a70d51559f0`; exact-head CI pending.
