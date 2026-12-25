@@ -67,3 +67,8 @@ The composite now requires:
 The original-order branch remains distinct. The no-challenge branch requires no Form 27 variation and no recorded provider challenge; a challenged-but-unvaried original-order route may retain Form 24 without inventing a Form 27 event. The composite has its own s 17(3) offence projection, so the stricter event-continuous route is explicit rather than silently changing the earlier Act-only projection.
 
 Positive and negative executable examples have been added in `DomesticViolence/Verification.lean` for the variation lifecycle, substituted Form 23 service event and mismatched communication identity; the Form 27 operative-term mismatch is also rejected. Exact-head full CI is queued as [51840697489](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51840697489) for code head `40d2175a33fdaa858d9f2e401a8b7264c1d982d1`. **Pending:** do not accept this cross-module tranche until whitespace, proof-hole, Lake, full Lean build and executable inventory all pass on that exact head.
+
+
+## Provider challenge / good-cause continuity
+
+The Act-side typed variation event also now carries `Section5BRemovalChallengeProviderIdentityLink`. The variation route requires an actual provider application, the original-order service/provider identity, the fourteen-day and prescribed-affidavit conditions, court consideration, a court-determined good-cause finding and provider notification of the outcome. The provider applicant must remain the same provider that received the original order. Regressions include a late application and absence of a good-cause finding. This remains distinct from the Regulation 20/Form 24/Form 27 cross-module record join described above; both layers must hold.
