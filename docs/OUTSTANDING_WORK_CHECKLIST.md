@@ -2976,3 +2976,6 @@ Added `Section5BRemovalCommandComplianceAssessment` and `Section5BRemovalCommand
 ## U-028 — Section 5B(11)(a) provider and actor identity (25 December 2026)
 
 Added `Section5BFailureToFurnishIdentityLink`: the directed provider, served provider, assessed provider and actor/provider relationship must be continuous around the calendar-verified failure. New identity-bound s 17(3) projection; provider and employee positive cases plus wrong-provider and unlinked-employee negatives. Lean build passed; executable model inventory still running in [run 51837372543](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51837372543). Not accepted until all stages pass. Source: `source/section-5b-11a-served-provider-actor-identity-2026-12-25.md`.
+
+
+**Section 5B(11)(a) first identity increment accepted:** exact-head full CI [51837372543](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51837372543) passed for code head `90576f354a81a73c82ec4e1c08abcea491e249f2`, including executable model inventory. Documentary provenance and full scenario assurance remain open. Source: `source/section-5b-11a-served-provider-actor-identity-2026-12-25.md`.
