@@ -2993,3 +2993,7 @@ Source-origin and authenticity are explicit inputs. A Form 22 outcome is not pro
 
 
 Form 19/Form 22 source provenance regression coverage now includes wrong Form 22 artifact, wrong Form 19 application submission identity, wrong Form 22 service-return event identity, and wrong requested relief. The negative suite does not yet close all identity dimensions; direction/provider and direct outcome-identity substitutions remain explicit audit targets. Exact-head verification pending for `e25ccebc8caf35d57144d4f3a5a0ec5cf4abb1a8`.
+
+### s 5B(11)(a) Form 19/Form 22 decision provenance — integrated model
+
+The authoritative evidence path is the existing s 5B-specific model in `Section5BServiceTiming.lean`: `Section5BProviderApplicationSourceEvidence` (Form 19), `Section5BProviderOutcomeSourceEvidence` (Form 22 plus service return and conditional electronic proof), and `Section5BProviderApplicationDecisionSourceLinked` (identity, relief and actual granted/refused/cancelled outcome). Verification now exercises this integrated proposition. The duplicate generic source records in `RegulationSemantics.lean` were removed. Exact-head CI pending for `ed354dbcf3e5bd326275a011ccaa7f2dcfd3dc19`.
