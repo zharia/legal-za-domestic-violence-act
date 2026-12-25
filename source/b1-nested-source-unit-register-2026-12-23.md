@@ -3,7 +3,7 @@
 **Generated:** 23 December 2026  
 **Source:** `source/domestic-violence-act-116-of-1998.md`, SAFLII comparison transcription updated 3 April 2024.  
 **Authority boundary:** structural worklist derived from the comparison transcription; Gazette source authority remains in the A1 registers.  
-**Status:** provisional parent/child candidates only. No legal-effect classification or formalisation is inferred from a locator.
+**Status:** structural parent/child worklist with bounded primary-source hierarchy and legal-effect validations recorded on individual rows. Unvalidated rows remain provisional; no legal-effect classification or formalisation is inferred from a locator.
 
 ## 1. Extraction result
 
@@ -212,9 +212,9 @@ These context-specific rules prevent repeated labels from being collapsed into o
 | `DVA:s-1:L589:a` | s 1 | 589 | a | s 1(2)(a) | s 1(2) | (a)   This Act does not prevent a complainant from applying for relief in terms of the Protection | Provisional parent candidate; verify against primary source |
 | `DVA:s-1:L594:b` | s 1 | 594 | b | s 1(2)(b) | s 1(2) | (b)   A complainant may simultaneously with an application for a protection order in terms of | Provisional parent candidate; verify against primary source |
 | `DVA:s-1:L597:c` | s 1 | 597 | c | s 1(2)(c) | s 1(2) | (c)   A respondent who uses a third party actor to commit an act of domestic violence against | Provisional parent candidate; verify against primary source |
-| `DVA:component:s-2` | s 2 | 602 | s 2 | s 2 | Act | — | Section body heading reconciled to original Act 116/1998, GG 19537 p. 8; s 2(c) amendment separately recorded under Act 14/2021 s 3. |
-| `DVA:s-2:L607:a` | s 2 | 607 | a | s 2(a) | s 2 | (a)   render such assistance to the complainant as may be required in the circumstances, | Parent s 2; enacted 1998 Gazette, GG 19537 p. 8. Act 14/2021 s 3 substitutes only para (c); (a) retained. Locator/hierarchy verified. |
-| `DVA:s-2:L611:b` | s 2 | 611 | b | s 2(b) | s 2 | (b)   if it is reasonably possible to do so, hand a notice containing information as prescribed to | Parent s 2; enacted 1998 Gazette, GG 19537 p. 8. Act 14/2021 s 3 substitutes only para (c); (b) retained. Locator/hierarchy verified. |
+| `DVA:component:s-2` | s 2 | 602 | s 2 | s 2 | Act | — | Section body heading reconciled to original Act 116/1998, GG 19537 printed p. 6; s 2(c) amendment separately recorded under Act 14/2021 s 3. |
+| `DVA:s-2:L607:a` | s 2 | 607 | a | s 2(a) | s 2 | (a)   render such assistance to the complainant as may be required in the circumstances, | Parent s 2; enacted 1998 Gazette, GG 19537 printed p. 6. Act 14/2021 s 3 substitutes only para (c); (a) retained. Locator/hierarchy verified. |
+| `DVA:s-2:L611:b` | s 2 | 611 | b | s 2(b) | s 2 | (b)   if it is reasonably possible to do so, hand a notice containing information as prescribed to | Parent s 2; enacted 1998 Gazette, GG 19537 printed p. 6. Act 14/2021 s 3 substitutes only para (c); (b) retained. Locator/hierarchy verified. |
 | `DVA:s-2:L614:c` | s 2 | 614 | c | s 2(c) | s 2 | (c)   if it is reasonably possible to do so, explain to the complainant the content of such notice | Parent s 2; substituted by Act 14/2021 s 3, GG 45824, printed p. 18. Locator/hierarchy verified; amendment effect recorded. |
 | `DVA:component:s-2a` | s 2A | 619 | s 2A | s 2A | Act | — | Section heading and insertion reconciled to Act 14/2021 s 4, GG 45824 printed p. 18. |
 | `DVA:s-2a:L621:1` | s 2A | 621 | 1 | s 2A(1) | s 2A | (1)   The Minister may, by notice in the Gazette, designate any other person— | Parent s 2A; inserted by Act 14/2021 s 4, GG 45824, printed pp. 18–20. Subsection parent verified. |
