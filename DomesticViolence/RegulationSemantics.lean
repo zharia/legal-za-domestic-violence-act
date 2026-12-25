@@ -5864,6 +5864,8 @@ structure Regulation21ProviderListSourceEvidence where
   listDocumentIdentity : Nat
   listArtifactIdentity : Nat
   listVersionIdentity : Nat
+  listSourceOriginRecorded : Prop
+  listAuthenticityAssessmentRecorded : Prop
   websiteIdentity : Nat
   publishingCommunicationsDGIdentity : Nat
   publicationCaptureIdentity : Nat
@@ -5908,6 +5910,8 @@ def Regulation21ProviderListSourceEvidenceLinked
   0 < source.publishingCommunicationsDGIdentity ∧
   source.listDocumentIdentity = join.identityLink.listIdentity ∧
   source.listVersionIdentity = join.identityLink.listVersionIdentity ∧
+  source.listSourceOriginRecorded ∧
+  source.listAuthenticityAssessmentRecorded ∧
   source.publishingCommunicationsDGIdentity =
     join.identityLink.communicationsDGIdentity ∧
   source.distributionRecipientJusticeDGIdentity =
