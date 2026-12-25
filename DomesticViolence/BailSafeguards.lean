@@ -107,21 +107,41 @@ def CPASection60BailGrantCompliant
 structure CPASection60DVAPriorOrderDisclosureFacts where
   accusedIdentity : Nat
   bailProceedings : Prop
+  previousConvictionStatusDisclosed : Prop
+  pendingChargesAndBailStatusDisclosed : Prop
   DVASection5Or6OrderIssuedToProtectComplainant : Prop
   orderRemainsInForce : Prop
   courtInformedWhetherOrderWasIssued : Prop
   courtInformedWhetherOrderRemainsInForce : Prop
+  correctionalSupervisionOrParoleStatusDisclosed : Prop
   legalAdviserSubmittedInformationOnAccusedBehalf : Prop
   accusedRequiredToConfirmOrDenyInformation : Prop
+  recordExcludesParagraphAInformation : Prop
+  accusedElectsToTestifyAtBailProceedings : Prop
+  courtWarnedThatTestimonyMayBeUsedAtTrial : Prop
+  testimonyAdmissibleInSubsequentProceedings : Prop
+  wilfulFailureOrRefusalToDisclose : Prop
+  wilfullyFurnishedFalseInformation : Prop
+  statutoryOffenceElementsRecorded : Prop
 
 def CPASection60DVAPriorOrderDisclosureCompliant
     (f : CPASection60DVAPriorOrderDisclosureFacts) : Prop :=
-  f.bailProceedings →
-    (f.courtInformedWhetherOrderWasIssued ∧
+  (f.bailProceedings →
+    (f.previousConvictionStatusDisclosed ∧
+      f.pendingChargesAndBailStatusDisclosed ∧
+      f.courtInformedWhetherOrderWasIssued ∧
       (f.DVASection5Or6OrderIssuedToProtectComplainant →
         f.courtInformedWhetherOrderRemainsInForce) ∧
+      f.correctionalSupervisionOrParoleStatusDisclosed ∧
       (f.legalAdviserSubmittedInformationOnAccusedBehalf →
-        f.accusedRequiredToConfirmOrDenyInformation))
+        f.accusedRequiredToConfirmOrDenyInformation) ∧
+      f.recordExcludesParagraphAInformation ∧
+      (f.accusedElectsToTestifyAtBailProceedings →
+        (f.courtWarnedThatTestimonyMayBeUsedAtTrial ∧
+          f.testimonyAdmissibleInSubsequentProceedings)))) ∧
+  ((f.wilfulFailureOrRefusalToDisclose ∨
+      f.wilfullyFurnishedFalseInformation) →
+    f.statutoryOffenceElementsRecorded)
 
 /-! ## CPA s 60(12)(a): victim safety in bail-condition discretion -/
 
