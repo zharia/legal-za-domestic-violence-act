@@ -2998,3 +2998,12 @@ Added `Section5BRemovalOrderIssuanceEvent` to bind the order-duty facts to order
 
 
 **U-028 — variation instrument terms:** typed `Section5BRemovalOrderVariationEvent` added with parent, instrument and operative terms identities. Assessment must use the variation's operative terms; set-aside excluded. Positive and negative regressions added. Exact-head CI pending.
+
+
+## 25 December 2026 — s 5B(11)(c) variation terms and verification state
+
+Typed variation-instrument continuity is implemented in `DomesticViolence/ElectronicCommunications.lean`: original order, variation parent, variation instrument identity, original terms and operative variation terms are distinct. The event-linked offence predicate consumes the operative term identity. Positive and negative regressions cover valid variation, wrong parent, wrong instrument, missing variation event, set-aside, mismatched operative terms and original-order term substitution.
+
+Exact-head CI [51839335377](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51839335377) failed only at executable model inventory after the Lean build passed; the positive variation fixture omitted unfolding of the typed variation predicate. The proof was corrected and the regression set expanded. Corrected code head `496605de0693ef84b8fb84616fd878c26aadfb68` remains **unverified** by full CI. Do not close U-028 or mark the tranche accepted until exact-head full CI passes.
+
+Next: introduce and consume typed service-event identity across original issuance and variation/challenge, grounded in Regulation 20 and Forms 23–27. Preserve actual service, method, timing, non-service and return evidence as separate facts; do not infer service from order issuance.
