@@ -2439,3 +2439,7 @@ The pinned Lean toolchain does not expose List.Forall in the imported core envir
 ## Executable coverage correction — 25 December 2026
 
 The pinned core Lean environment does not provide a decidable procedure for the List.Perm proposition used in the initial exact-subject formulation. Coverage now uses a computable equivalent for this fixed three-member enumeration: route-list length must equal the required-subject count, every required subject must occur in the route list, and every route must have both evidence flags true. With exactly three enumerated subjects, these conditions reject both omissions and duplicate-subject substitution while allowing any route order. Exact-head full CI pending.
+
+## Section 18B — same-set operational-content traceability (25 December 2026)
+
+Section18BOperationalContent.directiveSetIdentity must equal Section18BJointIssuanceIdentityLink.jointDirectiveSetIdentity under Section18BFullDirectiveCompliant. This joins the content evidence to the same joint directive set as the five issuers and consultation records. A mismatched-set regression is included. Source: `source/section-18b-operational-content-directive-set-identity-2026-12-25.md`. Exact-head full CI pending.

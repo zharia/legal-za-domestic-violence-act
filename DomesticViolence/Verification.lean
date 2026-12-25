@@ -12359,7 +12359,8 @@ def section18bTestComplaintInstitutionRoutes :
 content cluster is independently represented; this is a proof fixture,
 not an assertion that the directives have in fact been issued. -/
 def section18bTestOperationalContent : Section18BOperationalContent :=
-  { vulnerableServices := {
+  { directiveSetIdentity := 1800
+    vulnerableServices := {
       servicesForChildComplainantSpecified := True
       servicesForComplainantWithDisabilitySpecified := True
       servicesForOlderComplainantSpecified := True
@@ -12947,6 +12948,44 @@ example : ¬ Section18BFullDirectiveCompliant
     section18BJointIssuingDepartments, section18BRequiredCabinetPortfolios,
     section18BRequiredAdditionalConsultedOffices,
     section18bTestConsultationForDifferentDirectiveSet,
+    section18bTestFullDirectiveComplianceLink,
+    section18bTestJointIssuanceIdentityLink,
+    section18bTestConsultationIdentityLink,
+    section18bTestOperationalContent,
+    section18bTestIssuer,
+    section18bTestCabinetConsultationRecord,
+    section18bTestAdditionalOfficeConsultationRecord]
+
+/-- Operational content from another directive set cannot satisfy
+the integrated compliance predicate, even when the issuer and consultation
+records themselves are valid. -/
+def section18bTestContentForDifferentDirectiveSet :
+    Section18BFullDirectiveComplianceLink :=
+  { section18bTestFullDirectiveComplianceLink with
+    operationalContent := {
+      section18bTestOperationalContent with
+      directiveSetIdentity := 1801 } }
+
+example : ¬ Section18BFullDirectiveCompliant
+    section18bTestContentForDifferentDirectiveSet := by
+  simp [Section18BFullDirectiveCompliant,
+    Section18BJointIssuanceIdentityLinkedCompliant,
+    Section18BConsultationIdentityLinkedCompliant,
+    Section18BInstrumentLifecycleEstablished,
+    Section18BDepartmentIssuedInEvidence,
+    Section18BCabinetConsultationCoverageComplete,
+    Section18BAdditionalOfficeConsultationCoverageComplete,
+    Section18BOperationalContentComplete,
+    Section18BVulnerableServicesComplete, Section18BAdultServicesComplete,
+    Section18BSceneAssistanceComplete, Section18BPublicEducationComplete,
+    Section18BComplaintInstitutionCoverageComplete,
+    section18BRequiredComplaintSubjects,
+    section18bTestComplaintInstitutionRoutes,
+    Section18BShelterGovernanceComplete, Section18BRiskAssessmentComplete,
+    Section18BDisciplineComplete,
+    section18BJointIssuingDepartments, section18BRequiredCabinetPortfolios,
+    section18BRequiredAdditionalConsultedOffices,
+    section18bTestContentForDifferentDirectiveSet,
     section18bTestFullDirectiveComplianceLink,
     section18bTestJointIssuanceIdentityLink,
     section18bTestConsultationIdentityLink,

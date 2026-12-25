@@ -427,6 +427,8 @@ def Section18BDisciplineComplete (f : Section18BDiscipline) : Prop :=
 /-- Statutory-content acceptance predicate covering all mandatory subjects
 in s 18B(2)(a)–(h) and the disciplinary safeguard in s 18B(3). -/
 structure Section18BOperationalContent where
+  /-- Correlation identity of the directive set whose content is represented. -/
+  directiveSetIdentity : Nat
   vulnerableServices : Section18BVulnerablePersonServices
   adultServices : Section18BAdultServices
   sceneAssistance : Section18BSceneAssistance
@@ -464,6 +466,8 @@ def Section18BFullDirectiveCompliant
       link.issuanceIdentity.jointDirectiveSetIdentity ∧
     link.consultationIdentity.instrumentEvidence =
       link.issuanceIdentity.lifecycleEvidence ∧
+    link.operationalContent.directiveSetIdentity =
+      link.issuanceIdentity.jointDirectiveSetIdentity ∧
     Section18BOperationalContentComplete link.operationalContent
 
 theorem section18b_full_directive_requires_same_joint_set
@@ -480,11 +484,18 @@ theorem section18b_full_directive_requires_same_lifecycle_evidence
       link.issuanceIdentity.lifecycleEvidence :=
   h.2.2.2.1
 
+theorem section18b_full_directive_requires_content_same_joint_set
+    (link : Section18BFullDirectiveComplianceLink)
+    (h : Section18BFullDirectiveCompliant link) :
+    link.operationalContent.directiveSetIdentity =
+      link.issuanceIdentity.jointDirectiveSetIdentity :=
+  h.2.2.2.2.1
+
 theorem section18b_full_directive_requires_operational_content
     (link : Section18BFullDirectiveComplianceLink)
     (h : Section18BFullDirectiveCompliant link) :
     Section18BOperationalContentComplete link.operationalContent :=
-  h.2.2.2.2
+  h.2.2.2.2.2
 
 theorem complete_section18b_operational_content_covers_discipline
     (f : Section18BOperationalContent) (h : Section18BOperationalContentComplete f) :

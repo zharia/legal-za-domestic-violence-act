@@ -1,4 +1,10 @@
-## Latest formalisation increment — section 18B(2)(e) complaint-institution coverage (25 December 2026)
+## Latest formalisation increment — section 18B directive-set continuity (25 December 2026)
+
+The integrated section 18B predicate now binds the operational-content record to the same joint directive-set identity as the five departmental issuers and consultation records. This closes a cross-set substitution gap: complete content from an unrelated directive set can no longer be paired with valid issuer and consultation evidence. A negative regression rejects a mismatched content-set identity. Identity remains a correlation token, not authentication. Exact-head full CI pending.
+
+Source note: [section 18B operational-content directive-set identity](source/section-18b-operational-content-directive-set-identity-2026-12-25.md).
+
+## Previous formalisation increment — section 18B(2)(e) complaint-institution coverage (25 December 2026)
 
 Section18BPublicEducation no longer treats the three complaint-institution categories as unrelated Boolean assertions. A typed route inventory now requires coverage of complaints against functionaries, SAPS members and peace officers. Exact subject coverage prevents omission and duplicate substitution; each route must identify an institution and represent it as a place where the relevant complaint may be lodged. The same institution may serve multiple categories; no unsupported distinct-institution requirement is imposed.
 
