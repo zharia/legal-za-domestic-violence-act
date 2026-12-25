@@ -3336,6 +3336,9 @@ structure Regulation18To32IdentityLink where
   providerAffidavitIdentity : Nat
   providerAffidavitIdentityInCapture : Nat
   providerAffidavitIdentityInCourtSubmission : Nat
+  providerAffidavitDeponentIdentity : Nat
+  providerAffidavitDeponentIdentityInCapture : Nat
+  providerAffidavitDeponentIdentityInCourtSubmission : Nat
 
 structure Regulation18To32ServiceJoin where
   application : Regulation17FilingJoin
@@ -3696,6 +3699,8 @@ def Regulation20AdditionalEvidenceIdentityLinked
   l.providerIdentityInChallenge = l.actualPersonServedIdentity ∧
   l.providerAffidavitIdentity = l.providerAffidavitIdentityInCapture ∧
   l.providerAffidavitIdentity = l.providerAffidavitIdentityInCourtSubmission ∧
+  l.providerAffidavitDeponentIdentity = l.providerAffidavitDeponentIdentityInCapture ∧
+  l.providerAffidavitDeponentIdentity = l.providerAffidavitDeponentIdentityInCourtSubmission ∧
   l.requestServiceEventIdentity = l.serviceEventIdentity ∧
   l.serviceReturnEventIdentity = l.serviceEventIdentity ∧
   ((j.electronicProof.electronicTransmissionUsed ∨
