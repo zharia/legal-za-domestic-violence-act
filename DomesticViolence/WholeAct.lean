@@ -1,4 +1,3 @@
-import DomesticViolence.DepartmentalDirectives
 import DomesticViolence.Institutions
 import DomesticViolence.ArrestAndEntry
 import DomesticViolence.Reporting
@@ -1773,72 +1772,5 @@ def sourceAssurances : List SourceAssurance :=
    .section6ACommencementAwaitingProclamationInSource]
 
 theorem source_assurance_count : sourceAssurances.length = 3 := by decide
-
-end DomesticViolenceAct
-
-
-/-! ## Section 3(3)(c) — further assistance / section 18B directive bridge
-
-The section 3(3)(c) event-level duty and the section 18B directive-content
-requirements are distinct propositions. This bridge requires both: the
-section 3(3) assistance record asserts that further assistance was provided,
-and the applicable section 18B directive set specifies the peace-officer /
-complainant scene-assistance route. The event carries a correlation token
-for the applicable directive set; this is a traceability device, not a
-statutory document or proof that the service assertion is factually true.
--/
-
-structure Section3FurtherAssistanceDirectiveLink where
-  assistance : Section3AssistanceArrestLink
-  directive : Section18BFullDirectiveComplianceLink
-  applicableDirectiveSetIdentity : Nat
-
-def Section3FurtherAssistanceDirectiveLinkedCompliant
-    (link : Section3FurtherAssistanceDirectiveLink) : Prop :=
-  Section3AssistanceArrestLinkedCompliant link.assistance ∧
-  Section18BFullDirectiveCompliant link.directive ∧
-  link.assistance.assistance.facts.furtherSection18BAssistanceProvided ∧
-  link.applicableDirectiveSetIdentity =
-    link.directive.operationalContent.directiveSetIdentity ∧
-  (∃ route,
-    route ∈ link.directive.operationalContent.sceneAssistance.routes ∧
-    route.responder = .peaceOfficer ∧
-    route.recipient = .complainant ∧
-    route.assistanceSpecified = true)
-
-theorem section3_further_assistance_requires_recorded_delivery
-    (link : Section3FurtherAssistanceDirectiveLink)
-    (h : Section3FurtherAssistanceDirectiveLinkedCompliant link) :
-    link.assistance.assistance.facts.furtherSection18BAssistanceProvided :=
-  h.2.2.1
-
-theorem section3_further_assistance_requires_applicable_directive_set
-    (link : Section3FurtherAssistanceDirectiveLink)
-    (h : Section3FurtherAssistanceDirectiveLinkedCompliant link) :
-    link.applicableDirectiveSetIdentity =
-      link.directive.operationalContent.directiveSetIdentity :=
-  h.2.2.2.1
-
-theorem section3_further_assistance_requires_peace_officer_complainant_route
-    (link : Section3FurtherAssistanceDirectiveLink)
-    (h : Section3FurtherAssistanceDirectiveLinkedCompliant link) :
-    ∃ route,
-      route ∈ link.directive.operationalContent.sceneAssistance.routes ∧
-      route.responder = .peaceOfficer ∧
-      route.recipient = .complainant ∧
-      route.assistanceSpecified = true :=
-  h.2.2.2.2
-
-theorem section3_further_assistance_rejects_missing_directive_route
-    (link : Section3FurtherAssistanceDirectiveLink)
-    (h : Section3FurtherAssistanceDirectiveLinkedCompliant link)
-    (hMissing : ∀ route,
-      route ∈ link.directive.operationalContent.sceneAssistance.routes →
-      ¬ (route.responder = .peaceOfficer ∧
-        route.recipient = .complainant ∧
-        route.assistanceSpecified = true)) : False := by
-  obtain ⟨route, hMember, hResponder, hRecipient, hSpecified⟩ :=
-    section3_further_assistance_requires_peace_officer_complainant_route link h
-  exact hMissing route hMember ⟨hResponder, hRecipient, hSpecified⟩
 
 end DomesticViolenceAct
