@@ -53,3 +53,13 @@ The model preserves the distinction between the Act's discretion to decide who m
 ## Next task
 
 Continue in source order with Regulation 23 final-order and service semantics, including the Form 29/Form 30 route distinction and the Regulation 32 service/return/ICMS joins. Then continue Regulations 24–31. Do not mark Regulations 21–22 or the Regulations 1–37 audit complete merely because this bounded increment passes CI.
+
+
+## Source-provenance follow-up — 25 December 2026
+
+The existing Regulation 21 and Regulation 22 semantic joins remain the accepted model baseline. The next evidence increment should distinguish those legal-duty predicates from proof of the external events:
+
+- **Regulation 21:** source document and list-version identity; published-list artifact; dated website capture/snapshot; provider-change notice and its source where a change is represented; Director-General distribution record, including the actual email artifact or hand-delivery acknowledgement and recipient identity. Preserve the distinction between the Director-General responsible for the list and the Director-General receiving the distributed list; do not force those offices to be the same person.
+- **Regulation 22:** Form 28 order source and court-file copy; underlying State-payment evidence; amount and recipient identity; subsequent refund payment/receipt evidence where available. A refund order is not proof of payment, and a modelled State-paid amount is not a bank/ledger record.
+
+No statutory timing threshold should be invented for publication, distribution or payment beyond what the source instrument actually prescribes. Source-origin, authenticity, identity continuity and actual performance remain separate propositions.
