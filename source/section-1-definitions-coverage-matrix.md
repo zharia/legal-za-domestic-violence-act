@@ -19,7 +19,7 @@ All 52 defined terms in the repository's consolidated section 1 text now have a 
 | damage to property | `PropertyDamageQualifies` |
 | disclose by means of electronic communications service | `IsDvaElectronicDisclosure` |
 | Director-General | `IsDvaDirectorGeneral` |
-| disability | `DisabilityStatus`; `DisabilityDefinitionAssessment.Qualifies` |
+| disability | `DisabilityStatus`; `DisabilityDefinitionAssessment.Qualifies`; `VulnerableComplainantQualification` (ss 2A/2B); `EmergencyMaintenanceFacts` / `Section7EmergencyReliefDefinitionLink` (s 7(4)); `Section18BDisabilityServiceClassDefinitionLink` (class-level s 18B(2)(a)–(b)); `Section19LegalAidDisabilityRecipientQualified` (s 19(1)(c), same recipient/evidence identity) |
 | domestic relationship | `DomesticRelationshipEstablished` |
 | domestic violence | `DomesticViolenceAct`; `violenceForms` |
 | economic abuse | `EconomicAbuseMechanism` |
