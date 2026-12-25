@@ -60,3 +60,6 @@ Added `Section17Subsection1PenaltyFor` to connect the offence class to the corre
 The selector retains the statutory modality distinction: for a second or subsequent paragraph (a) conviction the model does not permit both fine and imprisonment, whereas the paragraph (b)–(d) repeat band does. Projection theorems and regression examples cover all four offence classes and both conviction-history values. The selector chooses an existing penalty profile; it does not infer conviction history or sentence.
 
 **Verification:** the first CI attempt exposed a Lean block-comment delimiter collision in descriptive prose; the comment was corrected without changing semantics. Exact-head CI for the corrected selector and its regressions is pending.
+
+
+The regression examples had the same comment-delimiter collision as the model doc comment. Reworded the descriptive prose in Verification.lean; no propositions or expected penalty values changed. Corrected exact-head CI pending.
