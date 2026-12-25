@@ -3141,3 +3141,6 @@ Regulation 34 order/cost/means identities now have explicit source document, art
 
 
 Regulations 35–37 semantic regressions added: Regulation 35 scope omissions, Regulation 36 conditional preservation of prior acts, and Regulation 37 commencement date `2023-04-14`. Exact-head CI pending.
+
+
+Regulation 34 `Regulation34FinancialAssistanceSourceEvidenceLinked` accepted by exact-head full CI `51862624419`, `51862775542` and `51862823345`.
