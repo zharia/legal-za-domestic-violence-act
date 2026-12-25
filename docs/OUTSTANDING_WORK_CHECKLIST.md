@@ -3720,3 +3720,9 @@ Add a source-evidence layer that separately identifies the Form 34 affidavit and
 - [x] Regulation 21 no-change/absent-notice tests passed exact-head CI `51865914090`.
 - [x] Add Reg 22 negative tests for observed refund payments missing payment record or artifact identity.
 - [ ] Exact-head CI for `42f97aea44878c7118d3021148b8f02cb1aae3df`.
+
+
+- [x] Distinguish refund order issued from actual refund payment made.
+- [x] Require all refund-payment identifiers and provenance flags absent when no payment occurred.
+- [x] Add positive not-yet-paid and negative stray-provenance regressions.
+- [ ] Exact-head CI for `49c6d7d88783b771e0b64898e02aec0db791eb24` and `98bfb46bbfc1250dc5ee5944793145591333c05f`.
