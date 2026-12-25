@@ -1666,3 +1666,6 @@ Reg 22 has an additional detailed Form 28/State-payment source join, with option
 ### Regulation 21–22 operational evidence — reconciliation and conditional absence
 
 Initial Reg 21–22 inventory attempts failed because a stale duplicate Reg 22 source-evidence model and six old fixtures remained beside the comprehensive Form 28/State-payment model. Removed that obsolete model and fixture set. Then changed the authoritative Form 28 source argument to `Option Regulation22RefundOrderSourceEvidence`: order-made requires a complete source packet; no-order requires `none`. Added regressions for explicit absence and rejection of a source packet when no order exists. Commits `a802bd6523185e8edafee9993b77707d21198c51`, `4577ceaf87d25598bfafec9cc7804f440c64cc41`, `cbba20e8c785a4c716a107c17a24f4d3a7199b11`, `f850e55c92c8a0913a14636568a2136143c34832`. Exact-head runs `51865546945` and `51865611884` pending.
+
+
+Regulation 21 fixture now records list-level source origin and authenticity. Added positive no-particulars-change case with explicit absence of change notice/artifacts, plus negative rejection of an invented notice. Heads `ebc35c26d34d5866681f74901a0859ea919a6545` and `7bf0a779e19ba3704fb812d128e5fe18e492bbce`; exact-head CI pending.
