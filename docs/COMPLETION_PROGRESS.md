@@ -7547,3 +7547,8 @@ A source review found that the first optional-order predicate tied the related-o
 ### Regulation 33 initial source packet — CI passed; conditional-order tightening pending
 
 The initial Reg 33 source predicate and positive/negative fixture set passed exact-head full CI [51861627601](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51861627601). The subsequent refinement now requires the related-order document/artifact/register record to be present whenever the related-order identity is present. Its exact-head run [51861747009](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51861747009) is still running; do not yet mark the tightened predicate accepted.
+
+
+### Accepted Regulation 33 conditional-order provenance — 26 December 2026
+
+Exact-head full CI [51861747009](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51861747009) passed for the tightened Reg 33 source predicate and all fixtures. The accepted source model requires document, artifact and register-entry provenance when a related court order exists; the no-related-order route remains explicitly absent. The outcome-order ICMS capture is likewise required only when an outcome order exists. This closes the Reg 33 source-provenance increment.
