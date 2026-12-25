@@ -72,3 +72,10 @@ Next: continue the s 5B(11)(c) varied-order source join and U-028.
 ## Calendar-source provenance — 25 December 2026
 
 The court-day calendar now has source-linked records for the weekday anchor, national public-holiday schedule and court-specific closure schedule. Each record binds its source identity and relevant date/list data to the calendar assessment; calendar validity requires all three links. Exact-head CI [51851318774](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51851318774) passed. This closes the model-contract gap, not the external-source gap: fixture IDs are synthetic, and U-028 remains open until actual authoritative source documents and court-specific closure notices are reconciled.
+
+
+## (a) direction/service/response documentary provenance implementation — 25 December 2026
+
+Added `Section5BDirectionServiceSourceEvidence` for the Form 16 direction, Regulation 32 service return and conditional electronic transmission-proof artifact. The source packet binds the direction/provider/case and service-event identities to the existing Regulation 15 service join. Electronic service requires a distinct proof artifact tied to the same event; the in-person route explicitly has no electronic-proof artifact. Added optional `Section5BProviderResponseSourceEvidence` for Regulation 16/Form 18, linked to its source document, artifact, ICMS capture, court submission, direction, provider, case and affidavit.
+
+The composite `Section5BFailureToFurnishDocumentaryProvenanceLink` consumes the calendar-verified and actor/provider-bound failure assessment, service join, service source packet and any supplied response record. It does not infer response adequacy/timeliness from Form 18's existence, nor infer non-response from the absence of an artifact. Source-origin and authenticity-assessment propositions remain explicit evidence inputs. Code commit: `f081eb50c3a19a1e5459ab6174fdc8d612db3fc7`. Exact-head full CI pending; acceptance is withheld until executable inventory passes.
