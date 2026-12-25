@@ -95,6 +95,7 @@ inductive ViolenceForm
   deriving DecidableEq, Repr
 
 inductive HarmBasis
+  | notRequired
   | actualHarm
   | reasonableBeliefOfPossibleHarm
   deriving DecidableEq, Repr
