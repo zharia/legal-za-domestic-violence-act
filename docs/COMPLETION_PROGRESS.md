@@ -7404,3 +7404,7 @@ Added `Regulation23FinalOrderSourceEvidence` and `Regulation23FinalOrderSourceEv
 Added `Regulation23WarrantSourceEvidence` and `Regulation23WarrantSourceEvidenceLinked`, separately tying the original warrant to its court record and to the complainant's service bundle, including the final order and complainant identities.
 
 Added `Regulation23ServiceReturnSourceEvidence` and route-specific source provenance predicates for respondent and complainant service. The respondent original-order service and complainant certified-copy-plus-original-warrant service remain distinct service events and recipients. Added positive fixtures for both routes and negative regressions for a substituted respondent service event and substituted warrant identity. Code head `00140bbf33560b381779a274c370b574f42ce885`; exact-head CI pending.
+
+### Regulation 23 negative source regressions expanded — 26 December 2026
+
+Added four additional negative cases: missing Form 29 source identity on an interim-order route; issuing judicial officer mismatch against the court-record copy; substituted complainant intended recipient; and substituted respondent return artifact in the repository. These complement the wrong respondent event and wrong warrant identity tests. Code head `e70ec697c856a58354ffe0f24fff8d28acbcda05`; exact-head CI pending. Earlier head `00140bbf33560b381779a274c370b574f42ce885` has passed full Lean build and is still running model inventory under [51857594498](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51857594498).
