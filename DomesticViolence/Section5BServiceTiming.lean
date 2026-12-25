@@ -417,13 +417,17 @@ theorem section5b_provider_decision_requires_same_direction
     (h : Section5BProviderApplicationDecisionIdentityLinked link) :
     link.directionIdentity = link.applicationDirectionIdentity ∧
       link.directionIdentity = link.decisionDirectionIdentity := by
-  exact ⟨h.2.2.2.2.2.1.2.1, h.2.2.2.2.2.1.2.2.1⟩
+  rcases h with ⟨_, _, _, _, _, sameApplicationDirection,
+    sameDecisionDirection, _, _, _, _, _, _⟩
+  exact ⟨sameApplicationDirection, sameDecisionDirection⟩
 
 theorem section5b_provider_decision_requires_same_application
     (link : Section5BProviderApplicationDecisionIdentityLink)
     (h : Section5BProviderApplicationDecisionIdentityLinked link) :
     link.applicationIdentity = link.decisionApplicationIdentity :=
-  h.2.2.2.2.2.2.2.2.2.2.2.2.1
+  by
+    rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, sameApplication, _⟩
+    exact sameApplication
 
 /-- A positive extension application/decision fixture. -/
 def section5BExtensionDecisionFixture :
