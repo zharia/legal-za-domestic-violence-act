@@ -3508,7 +3508,14 @@ structure Regulation20RemovalOrderIdentityLink where
   removalOrderIdentityInReturn : Nat
   removalOrderIdentityInCapture : Nat
   communicationIdentityInOrder : Nat
+  communicationIdentityInReturn : Nat
+  communicationIdentityInCapture : Nat
+  orderArtifactIdentityInOrder : Nat
+  orderArtifactIdentityInReturn : Nat
+  orderArtifactIdentityInCapture : Nat
   removalTermsIdentityInOrder : Nat
+  removalTermsIdentityInReturn : Nat
+  removalTermsIdentityInCapture : Nat
   providerIdentityInOrder : Nat
   intendedProviderIdentityInReturn : Nat
   actualPersonServedIdentity : Nat
@@ -3531,6 +3538,12 @@ def Regulation20RemovalOrderIdentityLinked
   l.caseReferenceInOrder = l.caseReferenceInCapture ∧
   l.removalOrderIdentity = l.removalOrderIdentityInReturn ∧
   l.removalOrderIdentity = l.removalOrderIdentityInCapture ∧
+  l.communicationIdentityInOrder = l.communicationIdentityInReturn ∧
+  l.communicationIdentityInOrder = l.communicationIdentityInCapture ∧
+  l.orderArtifactIdentityInOrder = l.orderArtifactIdentityInReturn ∧
+  l.orderArtifactIdentityInOrder = l.orderArtifactIdentityInCapture ∧
+  l.removalTermsIdentityInOrder = l.removalTermsIdentityInReturn ∧
+  l.removalTermsIdentityInOrder = l.removalTermsIdentityInCapture ∧
   l.providerIdentityInOrder = l.intendedProviderIdentityInReturn ∧
   l.providerIdentityInOrder = l.actualPersonServedIdentity ∧
   l.orderServiceEventIdentity = l.serviceEventIdentity ∧
@@ -3770,7 +3783,14 @@ structure Regulation20VariationOrderIdentityLink where
   challengeIdentityInVariationOrder : Nat
   variationOrderIdentity : Nat
   operativeRemovalTermsIdentity : Nat
+  operativeRemovalTermsIdentityInReturn : Nat
+  operativeRemovalTermsIdentityInCapture : Nat
   communicationIdentityInVariationOrder : Nat
+  communicationIdentityInReturn : Nat
+  communicationIdentityInCapture : Nat
+  variationArtifactIdentityInOrder : Nat
+  variationArtifactIdentityInReturn : Nat
+  variationArtifactIdentityInCapture : Nat
   variationOrderIdentityInReturn : Nat
   variationOrderIdentityInCapture : Nat
   providerIdentityInChallenge : Nat
@@ -3797,6 +3817,12 @@ def Regulation20VariationOrderIdentityLinked
   l.caseReferenceInChallenge = l.caseReferenceInCapture ∧
   l.removalOrderIdentityInChallenge = l.removalOrderIdentityInVariationOrder ∧
   l.challengeIdentity = l.challengeIdentityInVariationOrder ∧
+  l.communicationIdentityInVariationOrder = l.communicationIdentityInReturn ∧
+  l.communicationIdentityInVariationOrder = l.communicationIdentityInCapture ∧
+  l.variationArtifactIdentityInOrder = l.variationArtifactIdentityInReturn ∧
+  l.variationArtifactIdentityInOrder = l.variationArtifactIdentityInCapture ∧
+  l.operativeRemovalTermsIdentity = l.operativeRemovalTermsIdentityInReturn ∧
+  l.operativeRemovalTermsIdentity = l.operativeRemovalTermsIdentityInCapture ∧
   l.variationOrderIdentity = l.variationOrderIdentityInReturn ∧
   l.variationOrderIdentity = l.variationOrderIdentityInCapture ∧
   l.providerIdentityInChallenge = l.providerIdentityInVariationOrder ∧
