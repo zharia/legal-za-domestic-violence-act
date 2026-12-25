@@ -48,3 +48,8 @@ Added a stronger versioned s 17(3) interface that joins the 14 April 2023 commen
 ## Actor-link declaration ordering correction
 
 The first compile of the stronger identity-complete s 17(3) wrapper found that its declaration preceded `Section17ECSPOffenceActorRouteLinked`. Moved the versioned wrapper below the actor-link definition so the dependency is explicit and available at declaration time. The predicate is unchanged; exact-head CI pending.
+
+
+## Actor-specific penalty selection proof
+
+The identity-complete s 17(3) interface now derives its penalty profile from the actor identity record and proves that this is exactly the actor class in the underlying offence facts. Thus the service-provider/employee distinction is not merely stored twice: the joined predicate establishes the actor-class equality used by the penalty selector. Exact-head CI pending.
