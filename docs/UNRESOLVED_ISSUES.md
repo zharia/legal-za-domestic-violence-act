@@ -1358,3 +1358,17 @@ The first identity-linked implementation used proposition-level list membership 
 **U-090 bounded acceptance:** the positive supported-force path, no-force boundary and unsupported-suspicion/necessity negative cases passed exact-head full CI [51683788876](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51683788876) at code head `fdb3d62d27d9795148f1541ac836620563b8da0c`, including executable model inventory. Constructive tests preserve the difference between DVA s 3A and National Instruction 7/1999 topic 10(2); the Instruction's lower/different operational threshold is not imported into the Act.
 
 **Disposition — RESOLVED for the bounded model increment.** National Instruction source/version assurance, the legal hierarchy/discrepancy question, truth/completeness/admissibility/weight of real evidence, and independent South African legal review remain open. This closure does not assert that a supported evidence record proves the underlying facts.
+
+## U-100 — Section 5A(2)(b) warning not identity-linked to the s 5A(3) offence record
+
+**Severity:** Medium  
+**Category:** A5 event/person continuity  
+**Anchors:** DVA s 5A(2)(b) and s 5A(3), inserted by Act 14 of 2021 s 7; effective 14 April 2023.
+
+**Gap:** The s 5A(3) offence predicate accepted the warned-person branch, while the separate s 5A(2)(b) court-warning record did not identify the same person and same warning event as the alleged offence record.
+
+**Implementation under CI:** `Section5AWarningOffenceIdentityLinked` composes the existing DVA-court warning qualification with the complete s 5A(3) offence predicate. It binds warned-person identity to offence-subject identity and requires the warning-event token to be present and equal. The warning-specific route also rejects a contradictory subpoena branch; subpoena-only offence treatment remains independent.
+
+**Regressions:** positive same-person/same-event case; wrong warned person; wrong offence subject; event mismatch; missing event token; subpoena-branch substitution.
+
+**Source note:** `source/section-5a-warning-offence-identity-link-2026-12-25.md`. Exact-head full CI [51819298604](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51819298604) for code head `1d69f51e3d9c295ba725cd54c264af2b9fbdcf48` was running when recorded. Do not close until executable inventory passes.
