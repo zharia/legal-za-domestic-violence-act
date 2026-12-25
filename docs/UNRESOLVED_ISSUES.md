@@ -1723,3 +1723,8 @@ The response proposition is now explicitly named `requiredInformationFurnishedWi
 ### U-028 response-time provenance proof correction — 25 December 2026
 
 The first response timestamp/calendar exact-head run [51853926174](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51853926174) passed the module build but failed executable inventory on calendar validity simplification and proof reuse. Corrected with named source-link/timeliness lemmas and explicit fixture validity reduction in `e69e14d71308d9f15261b72b50210091485a06ee`; exact-head CI [51854233211](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51854233211) queued.
+
+
+### U-028 response-time calendar proof correction — 25 December 2026
+
+The response timestamp/calendar run [51854233211](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51854233211) passed module build but left one timeliness proof open because the six-day count hypothesis was not unfolded alongside the calendar fixture. Corrected in `fbe6cda4969a142d3af96dc2aaafa83858905714`; exact-head CI pending.
