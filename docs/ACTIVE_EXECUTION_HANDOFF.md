@@ -1314,3 +1314,10 @@ Added negative regressions for a wrong furnishing-record court reference, wrong 
 **Verification status:** Lean build and model inventory were running for commit `16311d718b5ffc4aa4cac633a023904a98b36957` when the additional negative regression commit `015c681e1252e70e1a0faa8fd464bfe587de51a3` was added. Exact-head verification of the latter remains pending. Do not mark this increment complete until its exact-head CI passes.
 
 **Next:** verify the exact head, then review whether the source record captures enough statutory context for the s 5B(7) notice route without conflating a transmission attempt with successful delivery. U-028 remains open.
+
+
+## Verified update — Form 23/Form 27 instrument-copy continuity
+
+Form 23 and Form 27 now preserve distinct instrument-artifact identities and content identities through the service return and captured court record. Form 23 removal terms/communication and Form 27 operative terms/communication are checked across their copies. Exact-head CI [51848656534](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51848656534) passed on `965ea3f066253bb3b0b670c77be68a4f7625d181`.
+
+**Next active target:** U-028 authoritative calendar provenance. The court-day engine already computes ordinary court days from service date, weekday anchor, public holidays and court-specific closures. Add a typed source-evidence layer for the weekday anchor, national public-holiday schedule and relevant court-closure schedule, binding each source's identity and date range to the calendar inputs. Keep source provenance distinct from proof of authenticity; use synthetic fixture tokens only for executable tests and leave real source reconciliation explicitly open until authoritative records are identified. Then continue the bounded source/form/provider-list/service/costs scenario audit. Continue directly on `main`; no branches or PRs.
