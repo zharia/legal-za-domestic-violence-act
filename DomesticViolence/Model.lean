@@ -100,7 +100,7 @@ inductive HarmBasis
   | reasonableBeliefOfPossibleHarm
   deriving DecidableEq, Repr
 
-/-- The statutory umbrella definition couples a form of conduct to a harm basis. -/
+/-- The incident classification records the applicable harm basis where one is relevant. -/
 structure DomesticViolenceAct where
   incident : IncidentId
   actor : Person
