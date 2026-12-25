@@ -28027,6 +28027,7 @@ def regulation20ValidRemovalOrderJoin : Regulation20RemovalOrderTo32ServiceJoin 
       removalOrderIdentityInReturn := 2301
       removalOrderIdentityInCapture := 2301
       communicationIdentityInOrder := 301
+      removalTermsIdentityInOrder := 701
       providerIdentityInOrder := 501
       intendedProviderIdentityInReturn := 501
       actualPersonServedIdentity := 501
@@ -28663,6 +28664,58 @@ example : ¬ Section5BRemovalOrderRegulation20LifecycleLinked
     section5BOriginalRemovalFailureFixture,
     section5BRegulation20ActVariationCommand,
     section5BRegulation20Form23Service,
+    section5BRegulation20VariationLifecycleFixture]
+
+/-- Form 23's removal/disable-access instruction must be the same
+operative term set as the Act-side original order. -/
+example : ¬ Section5BRemovalOrderRegulation20LifecycleLinked
+    { section5BRegulation20VariationLifecycleFixture with
+      form23Service := {
+        section5BRegulation20Form23Service with
+        identityLink := {
+          section5BRegulation20Form23Service.identityLink with
+          removalTermsIdentityInOrder := 799
+        } } } := by
+  simp [Section5BRemovalOrderRegulation20LifecycleLinked,
+    Section5BRemovalOrderIssuanceEventLinked,
+    Section5BRemovalCommandEventIdentityLinked,
+    Section5BRemovalOrderDuty,
+    Section5BRemovalCommandIdentityLinked,
+    Section5BRemovalCommandNotCompliedWith,
+    Section5BRemovalOrderVariationEventLinked,
+    Section5BRemovalChallengeProviderIdentityLinked,
+    Section5BRemovalChallengeInTime,
+    Section5BRemovalChallengeCompliant,
+    Regulation20RemovalOrderTo32ServiceJoinCompliant,
+    Regulation20RemovalOrderIdentityLinked,
+    Regulation20ChallengeFilingJoinCompliant,
+    Regulation20ChallengeFilingIdentityLinked,
+    Regulation20VariationOrderTo32ServiceJoinCompliant,
+    Regulation20VariationOrderIdentityLinked,
+    Regulation20Compliant,
+    GoodCauseAssessment.CourtDetermined,
+    section5BValidRemovalChallengeProviderLink,
+    regulation20ValidRemovalChallenge,
+    regulation20GoodCauseVariationOrder,
+    regulation20ValidRemovalOrderJoin,
+    regulation20ValidChallengeFiling,
+    regulation20ValidVariationOrderJoin,
+    regulation11To32ValidElectronicJoin,
+    regulation11To32ValidInPersonJoin,
+    regulation15ClerkHandAuthority,
+    Regulation32Compliant,
+    Regulation32AuthorityCompliant,
+    Regulation32ReturnCompliant,
+    Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant,
+    Regulation32AmendedDocumentCompliant,
+    IsRegulation32HandServiceActor,
+    section5BRemovalCommandEventFixture,
+    section5BOriginalRemovalFailureFixture,
+    section5BRegulation20ActVariationCommand,
+    section5BRegulation20Form23Service,
+    section5BRegulation20Form24Challenge,
+    section5BRegulation20Form27VariationService,
     section5BRegulation20VariationLifecycleFixture]
 
 /-- Form 27 must carry the operative terms used by the Act-side variation
