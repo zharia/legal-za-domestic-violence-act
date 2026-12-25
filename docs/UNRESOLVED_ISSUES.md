@@ -1966,3 +1966,8 @@ Added negative/conditional semantic coverage for Regulation 35 legal-aid scope, 
 ### Regulation 34 status update
 
 Accepted by exact-head full CI `51862624419`, `51862775542` and `51862823345`, including the no-order route and court-record identity mismatch regressions.
+
+
+### Regulations 35–37 status
+
+Semantic regression coverage passed exact-head full CI `51862966106`. Remaining Regulation-level source provenance gaps are Regulations 21–22: actual provider-list publication/distribution evidence and State-payment/refund evidence.
