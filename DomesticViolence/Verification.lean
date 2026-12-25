@@ -28872,6 +28872,39 @@ def section5BRegulation20OriginalNoChallengeFixture :
     form24Challenge := none
     form27VariationService := none }
 
+@[simp] theorem section5BRegulation20VariationLifecycleFixture_form27Service :
+    section5BRegulation20VariationLifecycleFixture.form27VariationService =
+      some section5BRegulation20Form27VariationService := by rfl
+
+@[simp] theorem section5BRegulation20OriginalNoChallengeFixture_form27Service :
+    section5BRegulation20OriginalNoChallengeFixture.form27VariationService = none := by rfl
+
+@[simp] theorem section5BRegulation20VariationLifecycleFixture_form23Artifact :
+    section5BRegulation20VariationLifecycleFixture.form23Service.identityLink.orderArtifactIdentityInOrder =
+      23010 := by rfl
+
+@[simp] theorem section5BRegulation20VariationLifecycleFixture_actOrderIdentity :
+    section5BRegulation20VariationLifecycleFixture.actIssuanceEvent.orderIdentity = 401 := by rfl
+
+@[simp] theorem section5BRegulation20VariationLifecycleFixture_actCommunicationIdentity :
+    section5BRegulation20VariationLifecycleFixture.actIssuanceEvent.communicationIdentity = 301 := by rfl
+
+@[simp] theorem section5BRegulation20VariationLifecycleFixture_actRemovalTermsIdentity :
+    section5BRegulation20VariationLifecycleFixture.actIssuanceEvent.removalTermsIdentity = 701 := by rfl
+
+@[simp] theorem section5BRegulation20OriginalNoChallengeFixture_form23Artifact :
+    section5BRegulation20OriginalNoChallengeFixture.form23Service.identityLink.orderArtifactIdentityInOrder =
+      23010 := by rfl
+
+@[simp] theorem section5BRegulation20OriginalNoChallengeFixture_actOrderIdentity :
+    section5BRegulation20OriginalNoChallengeFixture.actIssuanceEvent.orderIdentity = 401 := by rfl
+
+@[simp] theorem section5BRegulation20OriginalNoChallengeFixture_actCommunicationIdentity :
+    section5BRegulation20OriginalNoChallengeFixture.actIssuanceEvent.communicationIdentity = 301 := by rfl
+
+@[simp] theorem section5BRegulation20OriginalNoChallengeFixture_actRemovalTermsIdentity :
+    section5BRegulation20OriginalNoChallengeFixture.actIssuanceEvent.removalTermsIdentity = 701 := by rfl
+
 theorem section5BRegulation20OriginalNoChallengeLinked :
     Section5BRemovalOrderRegulation20LifecycleLinked
       section5BRegulation20OriginalNoChallengeFixture := by
@@ -28969,7 +29002,6 @@ example : Section5BRemovalOrderRegulation20SourceProvenanceLinked
     section5BOriginalOrderSourceEvidence,
     section5BVariationOrderSourceEvidence,
     Regulation20CourtInstrumentSourceEvidenceLinked,
-    section5BRegulation20VariationLifecycleFixture,
     section5BRegulation20ActVariationCommand,
     section5BRegulation20Form23Service,
     section5BRegulation20Form24Challenge,
@@ -28990,8 +29022,6 @@ example : Section5BRemovalOrderRegulation20SourceProvenanceLinked
     section5BRegulation20OriginalSourceProvenanceFixture,
     section5BOriginalOrderSourceEvidence,
     Regulation20CourtInstrumentSourceEvidenceLinked,
-    section5BRegulation20VariationLifecycleFixture,
-    section5BRegulation20OriginalNoChallengeFixture,
     section5BRegulation20ActVariationCommand,
     section5BRegulation20Form23Service,
     section5BRegulation20Form24Challenge,
@@ -29019,8 +29049,6 @@ example : ¬ Section5BRemovalOrderRegulation20SourceProvenanceLinked
     section5BOriginalOrderSourceEvidence,
     section5BVariationOrderSourceEvidence,
     Regulation20CourtInstrumentSourceEvidenceLinked,
-    section5BRegulation20VariationLifecycleFixture,
-    section5BRegulation20OriginalNoChallengeFixture,
     section5BRegulation20ActVariationCommand,
     section5BRegulation20Form23Service,
     section5BRegulation20Form24Challenge,
@@ -29047,8 +29075,6 @@ example : ¬ Section5BRemovalOrderRegulation20SourceProvenanceLinked
     section5BOriginalOrderSourceEvidence,
     section5BVariationOrderSourceEvidence,
     Regulation20CourtInstrumentSourceEvidenceLinked,
-    section5BRegulation20VariationLifecycleFixture,
-    section5BRegulation20OriginalNoChallengeFixture,
     section5BRegulation20ActVariationCommand,
     section5BRegulation20Form23Service,
     section5BRegulation20Form24Challenge,
@@ -29075,8 +29101,6 @@ example : ¬ Section5BRemovalOrderRegulation20SourceProvenanceLinked
     section5BOriginalOrderSourceEvidence,
     section5BVariationOrderSourceEvidence,
     Regulation20CourtInstrumentSourceEvidenceLinked,
-    section5BRegulation20VariationLifecycleFixture,
-    section5BRegulation20OriginalNoChallengeFixture,
     section5BRegulation20ActVariationCommand,
     section5BRegulation20Form23Service,
     section5BRegulation20Form24Challenge,
@@ -29103,8 +29127,6 @@ example : ¬ Section5BRemovalOrderRegulation20SourceProvenanceLinked
     section5BOriginalOrderSourceEvidence,
     section5BVariationOrderSourceEvidence,
     Regulation20CourtInstrumentSourceEvidenceLinked,
-    section5BRegulation20VariationLifecycleFixture,
-    section5BRegulation20OriginalNoChallengeFixture,
     section5BRegulation20ActVariationCommand,
     section5BRegulation20Form23Service,
     section5BRegulation20Form24Challenge,
