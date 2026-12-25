@@ -3096,3 +3096,7 @@ Audit: `source/section-5b-11b-direct-source-record-join-audit-2026-12-25.md`. Th
 - [x] Add positive and negative cross-model identity regressions for all four routes.
 - [ ] Verify the combined implementation with exact-head Lean CI and executable model inventory.
 - [ ] Audit cross-route substitution and complete outstanding s 5B(11)(d) electronic-message provenance.
+
+
+- [x] Align the s 5B(1)(b) route-context, affidavit and court-record copies with the source application/direction/service/provider identities.
+- [x] Extend the s 5B(3)(b) source record with application-affidavit artefact/deponent and service-event identity continuity.
