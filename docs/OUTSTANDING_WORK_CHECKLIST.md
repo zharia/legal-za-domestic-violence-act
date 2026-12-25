@@ -3622,3 +3622,10 @@ Add a source-evidence layer that separately identifies the Form 34 affidavit and
 
 - [x] Initial Regulation 33 source packet exact-head CI `51861627601` passed.
 - [ ] Conditional related-order completeness refinement exact-head CI `51861747009` pending.
+
+
+### Accepted Q — Regulation 33
+
+- [x] Initial source packet exact-head CI `51861627601` passed.
+- [x] Conditional related-order document/artifact/register completeness exact-head CI `51861747009` passed.
+- [x] Explicit no-related-order path and conditional outcome-order ICMS capture verified.
