@@ -134,3 +134,8 @@ Each cited run passed the full Lean build and executable model inventory for the
 ## Remaining legal and source boundaries
 
 This implementation tranche does not determine common-law fault, statutory or common-law defences, evidential admissibility, credibility, the criminal standard of proof, charging discretion or sentence in an individual case. Identity keys are formal correlation tokens, not authentication of real-world identity. The bounded section 17 Gazette collation does not close the Act-wide A1 source-authority programme, the full B1 source-unit audit, or independent South African legal review. The historical original s 17 and the current amended s 17 remain separate temporal versions.
+
+
+## Integrated offence-date and penalty selection — 25 December 2026
+
+Added `Section17VersionedSubsection1OffencePenaltyFacts` and `Section17VersionedSubsection1OffencePenaltyAllowed`. The integrated predicate now requires a valid subsection (1) offence and checks the penalty against the offence paragraph and offence date. The paragraph mapping is explicit: s 17(1)(a) maps to the distinct paragraph (a) band; paragraphs (b)–(d) map to the shared subsection (1)(ii) band. Regressions accept the original pre-14-April-2023 five-year paragraph (a) maximum, accept the amended repeat-conviction ten-year profile from 14 April 2023, and reject borrowing the paragraphs (b)–(d) four-year repeat profile for paragraph (a). Exact-head CI pending.
