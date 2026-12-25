@@ -3135,3 +3135,6 @@ Regulation 34 source evidence now binds each order/cost/means document and artif
 
 
 Regulation 34 fixture/proof corrections: source suite relocated after semantic fixtures; order/cost/means identity-to-artifact values populated; no-order proof unfolds its base source fixture. Exact-head CI pending (`195fab933960ccb3587886dfdcc1c0aebf122961`, `cd74fe20e088b346e99df68b20e14a26164f98b9`).
+
+
+Regulation 34 order/cost/means identities now have explicit source document, artifact and court-record correspondence, with negative mismatched court-record identity tests; exact-head CI pending.
