@@ -44,3 +44,12 @@ Bind the affidavit identity to its court-record/context identity, the deponent t
 4. Add a s 5B(11)(d) electronic-notification artifact link, without adding delivery/read receipt as a statutory element.
 5. Reconcile each artifact type against the enacted forms, Regulations 19–20/32 and the prescribed forms before asserting any field or workflow.
 
+
+
+## s 5B(11)(b) provenance implementation started
+
+Added `Section5BFalseAffidavitRouteContext` and `Section5BFalseAffidavitDocumentIdentityLink` in `DomesticViolence/Section5BServiceTiming.lean`. The context sum distinguishes all four statutory routes and carries their route-specific transaction identifiers. The link binds the same affidavit identity across the court record and route context, binds the deponent to the offence actor, binds the actor to the provider or employee relationship, and records prescribed-form and oath/affirmation provenance. For the s 5B(6)(c) additional-evidence route only, the link also requires the affidavit to form part of the proceedings record, reflecting the express statutory condition.
+
+The s 17(3) false-affidavit projection now consumes this document-identity link rather than the bare route/falsity assessment. The factual proposition that a statement is materially false remains an external evidentiary/legal input; the identity link does not prove falsity or authenticity. Positive examples cover all four contexts; negative examples reject an affidavit identity mismatch, route-context substitution and absence from the record for s 5B(6)(c).
+
+Exact-head full CI [51842452736](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51842452736) is queued for code head `d96542d304e06dbb33669396c04636cbe2984a15`; acceptance pending.
