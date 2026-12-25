@@ -3559,16 +3559,16 @@ example (f : Section10OppositionFacts)
   h hOpposes
 
 /-- The express ten-day opposition procedure inserted by Act 14/2021
-is not applied to conduct before its 14 April 2023 commencement. -/
+is not applied to a section 10 application made before its 14 April 2023 commencement. -/
 example (f : Section10VersionedOppositionFacts)
-    (hDate : f.conductDate = ⟨2023,4,13⟩) :
+    (hDate : f.applicationDate = ⟨2023,4,13⟩) :
     Section10VersionedOppositionCompliant f :=
   section10_pre_act14_opposition_rule_not_backdated f hDate
 
 /-- From 14 April 2023, opposition requires written notice to both the
 court and the other party. -/
 example (f : Section10VersionedOppositionFacts)
-    (hDate : f.conductDate = ⟨2023,4,14⟩)
+    (hDate : f.applicationDate = ⟨2023,4,14⟩)
     (hOpposes : f.opposingPartyOpposes)
     (h : Section10VersionedOppositionCompliant f) :
     f.writtenNoticeToCourt ∧ f.writtenNoticeToOtherParty :=
@@ -3578,7 +3578,7 @@ example (f : Section10VersionedOppositionFacts)
 /-- The amended opposition route cannot be compliant if notice to the
 court is missing. -/
 example (f : Section10VersionedOppositionFacts)
-    (hDate : f.conductDate = ⟨2023,4,14⟩)
+    (hDate : f.applicationDate = ⟨2023,4,14⟩)
     (hOpposes : f.opposingPartyOpposes)
     (hNoCourt : ¬ f.writtenNoticeToCourt) :
     ¬ Section10VersionedOppositionCompliant f :=
@@ -3761,11 +3761,11 @@ example (f : Section10MeritsFacts)
   h hGrant
 
 
-/-- Historical s 10(2), immediately before the 2021 substitution:
+/-- Historical s 10(2), for a section 10 application made immediately before the 2021 substitution:
 good cause and the complainant voluntariness proviso applied; the later
 material-change and proper-service conditions are not imported backwards. -/
 example (f : Section10VersionedMeritsFacts)
-    (hDate : f.conductDate = ⟨2023,4,13⟩)
+    (hDate : f.applicationDate = ⟨2023,4,13⟩)
     (hGoodCause : f.goodCauseAssessment.CourtDetermined)
     (hVoluntary :
       f.applicant = .complainant → f.complainantApplicationFreeAndVoluntary)
@@ -3774,10 +3774,10 @@ example (f : Section10VersionedMeritsFacts)
   section10_original_version_does_not_add_material_change_or_proper_service
     f hDate hGoodCause hVoluntary hGrant
 
-/-- From 14 April 2023 the substituted s 10(2) requires material change,
+/-- For a section 10 application made from 14 April 2023, the substituted s 10(2) requires material change,
 good cause and proper service cumulatively. -/
 example (f : Section10VersionedMeritsFacts)
-    (hDate : f.conductDate = ⟨2023,4,14⟩)
+    (hDate : f.applicationDate = ⟨2023,4,14⟩)
     (hGoodCause : f.goodCauseAssessment.CourtDetermined)
     (hMaterialChange : f.materialChangeSinceOriginalOrder)
     (hProperService : f.properServiceOnRespondent)
@@ -3791,7 +3791,7 @@ example (f : Section10VersionedMeritsFacts)
 /-- A court cannot grant under the substituted version if proper service
 has not been effected on the respondent. -/
 example (f : Section10VersionedMeritsFacts)
-    (hDate : f.conductDate = ⟨2023,4,14⟩)
+    (hDate : f.applicationDate = ⟨2023,4,14⟩)
     (hNoService : ¬ f.properServiceOnRespondent)
     (hGrant : f.courtGrantsVariationOrSetAside) :
     ¬ Section10VersionedOrderPermitted f :=
@@ -3801,7 +3801,7 @@ example (f : Section10VersionedMeritsFacts)
 /-- The substituted version's material-change requirement cannot be
 satisfied by good cause alone. -/
 example (f : Section10VersionedMeritsFacts)
-    (hDate : f.conductDate = ⟨2023,4,14⟩)
+    (hDate : f.applicationDate = ⟨2023,4,14⟩)
     (hNoChange : ¬ f.materialChangeSinceOriginalOrder)
     (hGrant : f.courtGrantsVariationOrSetAside) :
     ¬ Section10VersionedOrderPermitted f :=
@@ -5287,7 +5287,7 @@ example :
 /-- Original paragraph (d) of the unnumbered s 17 is limited to the s 8(4)(a) affidavit route and
 retains the materiality and wilfulness requirements. -/
 example (f : Section17OriginalFalseStatementFacts)
-    (hDate : f.conductDate = ⟨2023,4,13⟩)
+    (hDate : f.applicationDate = ⟨2023,4,13⟩)
     (hAffidavit : f.affidavitUnderSection8_4_a)
     (hFalse : f.falseInMaterialRespect)
     (hWilful : f.madeWilfully) :
