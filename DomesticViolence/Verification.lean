@@ -14440,44 +14440,36 @@ def section19TestDisabilityLegalAid : Section19LegalAidScopeFacts :=
 
 example : Section19LegalAidWithinPower section19TestChildLegalAid := by
   simp [Section19LegalAidWithinPower, Section19LegalAidDisabilityRecipientQualified,
-    Section19LegalAidChildRecipientQualified, section19TestChildLegalAid
-    IsChild,
-    IsDvaDisability,]
+    Section19LegalAidChildRecipientQualified, section19TestChildLegalAid,
+    IsChild, IsDvaDisability]
 
 example : Section19SubstitutedRegulationSubjectWithinPower
     (.stateLegalAid section19TestChildLegalAid) := by
   simp [Section19SubstitutedRegulationSubjectWithinPower,
     Section19LegalAidWithinPower, Section19LegalAidDisabilityRecipientQualified,
-    Section19LegalAidChildRecipientQualified, section19TestChildLegalAid
-    IsChild,
-    IsDvaDisability,]
+    Section19LegalAidChildRecipientQualified, section19TestChildLegalAid,
+    IsChild, IsDvaDisability]
 
 /-- A child legal-aid recipient must carry age evidence. -/
 example : ¬ Section19LegalAidWithinPower
     { section19TestChildLegalAid with childAgeEvidence := none } := by
   simp [Section19LegalAidWithinPower, Section19LegalAidChildRecipientQualified,
-    section19TestChildLegalAid
-    Section19LegalAidDisabilityRecipientQualified,
-    IsChild,
-    IsDvaDisability,]
+    Section19LegalAidDisabilityRecipientQualified, section19TestChildLegalAid,
+    IsChild]
 
 /-- The child-age evidence must refer to the same legal-aid recipient. -/
 example : ¬ Section19LegalAidWithinPower
     { section19TestChildLegalAid with childAgeEvidence := some (2, 17) } := by
   simp [Section19LegalAidWithinPower, Section19LegalAidChildRecipientQualified,
-    section19TestChildLegalAid
-    Section19LegalAidDisabilityRecipientQualified,
-    IsChild,
-    IsDvaDisability,]
+    Section19LegalAidDisabilityRecipientQualified, section19TestChildLegalAid,
+    IsChild]
 
 /-- A person aged eighteen does not qualify under the DVA child definition. -/
 example : ¬ Section19LegalAidWithinPower
     { section19TestChildLegalAid with childAgeEvidence := some (1, 18) } := by
   simp [Section19LegalAidWithinPower, Section19LegalAidChildRecipientQualified,
-    section19TestChildLegalAid
-    Section19LegalAidDisabilityRecipientQualified,
-    IsChild,
-    IsDvaDisability,]
+    Section19LegalAidDisabilityRecipientQualified, section19TestChildLegalAid,
+    IsChild]
 
 /-- The substituted regulation-subject wrapper cannot bypass the child-age gate. -/
 example : ¬ Section19SubstitutedRegulationSubjectWithinPower
@@ -14485,36 +14477,26 @@ example : ¬ Section19SubstitutedRegulationSubjectWithinPower
       { section19TestChildLegalAid with childAgeEvidence := some (1, 18) }) := by
   simp [Section19SubstitutedRegulationSubjectWithinPower,
     Section19LegalAidWithinPower, Section19LegalAidChildRecipientQualified,
-    section19TestChildLegalAid
-    Section19LegalAidDisabilityRecipientQualified,
-    IsChild,
-    IsDvaDisability,]
+    Section19LegalAidDisabilityRecipientQualified, section19TestChildLegalAid,
+    IsChild]
 
 /-- A non-child legal-aid route does not acquire a child-age requirement. -/
 example : Section19LegalAidWithinPower section19TestDisabilityLegalAid := by
   simp [Section19LegalAidWithinPower, Section19LegalAidDisabilityRecipientQualified,
     Section19LegalAidChildRecipientQualified, section19TestDisabilityLegalAid,
-    section19TestChildLegalAid, section19TestDisabilityEvidence
-    IsChild,
-    IsDvaDisability,]
+    section19TestChildLegalAid, section19TestDisabilityEvidence, IsDvaDisability]
 
 example : ¬ Section19LegalAidWithinPower
     { section19TestChildLegalAid with
       consultationWithLegalAidSouthAfrica := False } := by
   simp [Section19LegalAidWithinPower, Section19LegalAidDisabilityRecipientQualified,
-    section19TestChildLegalAid
-    Section19LegalAidChildRecipientQualified,
-    IsChild,
-    IsDvaDisability,]
+    Section19LegalAidChildRecipientQualified, section19TestChildLegalAid, IsChild]
 
 example : ¬ Section19LegalAidWithinPower
     { section19TestChildLegalAid with
       assistsWithProtectionOrderApplication := False } := by
   simp [Section19LegalAidWithinPower, Section19LegalAidDisabilityRecipientQualified,
-    section19TestChildLegalAid
-    Section19LegalAidChildRecipientQualified,
-    IsChild,
-    IsDvaDisability,]
+    Section19LegalAidChildRecipientQualified, section19TestChildLegalAid, IsChild]
 
 def section19TestAmendedWitnessPower : Section19VersionedRegulationScopeFacts :=
   { regulationDate := ⟨2023,4,14⟩
@@ -14528,11 +14510,7 @@ example : Section19VersionedRegulationScopeWithinPower
     Section19SubstitutedRegulationSubjectWithinPower,
     Section19FinancialAssistanceWithinPower,
     section19TestAmendedWitnessPower,
-    section19TestWitnessFinancialAssistance, LegalDateBefore
-    Section19LegalAidDisabilityRecipientQualified,
-    Section19LegalAidChildRecipientQualified,
-    IsChild,
-    IsDvaDisability,]
+    section19TestWitnessFinancialAssistance, LegalDateBefore]
 
 /-- The amended scope does not apply before its commencement date. -/
 example : ¬ Section19VersionedRegulationScopeWithinPower
@@ -14542,11 +14520,7 @@ example : ¬ Section19VersionedRegulationScopeWithinPower
     Section19SubstitutedRegulationSubjectWithinPower,
     Section19FinancialAssistanceWithinPower,
     section19TestAmendedWitnessPower,
-    section19TestWitnessFinancialAssistance, LegalDateBefore
-    Section19LegalAidDisabilityRecipientQualified,
-    Section19LegalAidChildRecipientQualified,
-    IsChild,
-    IsDvaDisability,]
+    section19TestWitnessFinancialAssistance, LegalDateBefore]
 
 def section19TestOriginalProcedure : Section19VersionedRegulationProcedureFacts :=
   { regulationDate := ⟨2023,4,13⟩
@@ -14594,11 +14568,7 @@ example : Section19FullRegulationCompliant
     section19TestFullAmendedRegulationLink,
     section19TestAmendedWitnessPower,
     section19TestAmendedProcedure,
-    section19TestWitnessFinancialAssistance, LegalDateBefore
-    Section19LegalAidDisabilityRecipientQualified,
-    Section19LegalAidChildRecipientQualified,
-    IsChild,
-    IsDvaDisability,]
+    section19TestWitnessFinancialAssistance, LegalDateBefore]
 
 example : ¬ Section19FullRegulationCompliant
     { section19TestFullAmendedRegulationLink with
@@ -14613,29 +14583,19 @@ example : ¬ Section19FullRegulationCompliant
     section19TestFullAmendedRegulationLink,
     section19TestAmendedWitnessPower,
     section19TestAmendedProcedure,
-    section19TestWitnessFinancialAssistance, LegalDateBefore
-    Section19LegalAidDisabilityRecipientQualified,
-    Section19LegalAidChildRecipientQualified,
-    IsChild,
-    IsDvaDisability,]
+    section19TestWitnessFinancialAssistance, LegalDateBefore]
 
 /-- Each statutory legal-aid recipient class is represented without
 restricting disability, older-person or child recipients to complainants. -/
 example : Section19LegalAidWithinPower
     { section19TestChildLegalAid with recipient := .complainant } := by
   simp [Section19LegalAidWithinPower, Section19LegalAidDisabilityRecipientQualified,
-    section19TestChildLegalAid
-    Section19LegalAidChildRecipientQualified,
-    IsChild,
-    IsDvaDisability,]
+    Section19LegalAidChildRecipientQualified, section19TestChildLegalAid, IsChild]
 
 example : Section19LegalAidWithinPower
     { section19TestChildLegalAid with recipient := .respondent } := by
   simp [Section19LegalAidWithinPower, Section19LegalAidDisabilityRecipientQualified,
-    section19TestChildLegalAid
-    Section19LegalAidChildRecipientQualified,
-    IsChild,
-    IsDvaDisability,]
+    Section19LegalAidChildRecipientQualified, section19TestChildLegalAid, IsChild]
 
 example : Section19LegalAidWithinPower
     section19TestDisabilityLegalAid := by
@@ -14643,9 +14603,7 @@ example : Section19LegalAidWithinPower
     Section19LegalAidDisabilityRecipientQualified,
     section19TestDisabilityLegalAid,
     section19TestDisabilityEvidence,
-    section19TestChildLegalAid, IsDvaDisability
-    Section19LegalAidChildRecipientQualified,
-    IsChild,]
+    section19TestChildLegalAid, Section19LegalAidChildRecipientQualified]
 
 example : Section19SubstitutedRegulationSubjectWithinPower
     (.stateLegalAid section19TestDisabilityLegalAid) := by
@@ -14654,18 +14612,13 @@ example : Section19SubstitutedRegulationSubjectWithinPower
     Section19LegalAidDisabilityRecipientQualified,
     section19TestDisabilityLegalAid,
     section19TestDisabilityEvidence,
-    section19TestChildLegalAid, IsDvaDisability
-    Section19LegalAidChildRecipientQualified,
-    IsChild,]
+    section19TestChildLegalAid, Section19LegalAidChildRecipientQualified]
 
 example : ¬ Section19LegalAidWithinPower
     { section19TestChildLegalAid with recipient := .personWithDisability } := by
   simp [Section19LegalAidWithinPower,
     Section19LegalAidDisabilityRecipientQualified,
-    section19TestChildLegalAid
-    Section19LegalAidChildRecipientQualified,
-    IsChild,
-    IsDvaDisability,]
+    Section19LegalAidChildRecipientQualified, section19TestChildLegalAid, IsChild]
 
 example : ¬ Section19LegalAidWithinPower
     { section19TestDisabilityLegalAid with
@@ -14674,9 +14627,7 @@ example : ¬ Section19LegalAidWithinPower
     Section19LegalAidDisabilityRecipientQualified,
     section19TestDisabilityLegalAid,
     section19TestDisabilityEvidence,
-    section19TestChildLegalAid, IsDvaDisability
-    Section19LegalAidChildRecipientQualified,
-    IsChild,]
+    section19TestChildLegalAid, Section19LegalAidChildRecipientQualified]
 
 example : ¬ Section19LegalAidWithinPower
     { section19TestDisabilityLegalAid with
@@ -14687,17 +14638,12 @@ example : ¬ Section19LegalAidWithinPower
     Section19LegalAidDisabilityRecipientQualified,
     section19TestDisabilityLegalAid,
     section19TestDisabilityEvidence,
-    section19TestChildLegalAid, IsDvaDisability
-    Section19LegalAidChildRecipientQualified,
-    IsChild,]
+    section19TestChildLegalAid, Section19LegalAidChildRecipientQualified]
 
 example : Section19LegalAidWithinPower
     { section19TestChildLegalAid with recipient := .olderPerson } := by
   simp [Section19LegalAidWithinPower, Section19LegalAidDisabilityRecipientQualified,
-    section19TestChildLegalAid
-    Section19LegalAidChildRecipientQualified,
-    IsChild,
-    IsDvaDisability,]
+    Section19LegalAidChildRecipientQualified, section19TestChildLegalAid, IsChild]
 
 example : Section19FinancialAssistanceWithinPower
     { section19TestComplainantFinancialAssistance with
