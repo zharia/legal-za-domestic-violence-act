@@ -19257,7 +19257,6 @@ example : SexualHarassmentQualifies
       unwelcomeConductOccurred := True,
       conductKind := some .remark,
       expressionMode := some .explicit,
-      expressionMode := some .explicit,
       contentNature := some .regardingRelatedPersonSexualOrientationGenderOrGenderExpression,
       relatedPersonEvidence := some sexualHarassmentRelatedPersonEvidence,
       conductOffendsIntimidatesOrHumiliatesComplainant := True } := by
@@ -19270,7 +19269,6 @@ example : ¬ SexualHarassmentQualifies
       complainantIdentity := 3,
       unwelcomeConductOccurred := True,
       conductKind := some .remark,
-      expressionMode := some .explicit,
       expressionMode := some .explicit,
       contentNature := some .regardingRelatedPersonSexualOrientationGenderOrGenderExpression,
       relatedPersonEvidence := some { sexualHarassmentRelatedPersonEvidence with
@@ -19328,7 +19326,6 @@ example : DomesticViolenceDefinitionQualifies
     DomesticViolenceFormEvidence.form,
     DomesticViolenceFormEvidence.qualifies,
     DomesticViolenceFormEvidence.targetMatches,
-    DomesticViolenceFormEvidence.actorMatches,
     SexualHarassmentQualifies, sexualHarassmentAttentionExample]
 
 example : ¬ DomesticViolenceDefinitionQualifies
@@ -19340,7 +19337,6 @@ example : ¬ DomesticViolenceDefinitionQualifies
     DomesticViolenceFormEvidence.form,
     DomesticViolenceFormEvidence.qualifies,
     DomesticViolenceFormEvidence.targetMatches,
-    DomesticViolenceFormEvidence.actorMatches,
     SexualHarassmentQualifies, sexualHarassmentAttentionExample]
 
 
