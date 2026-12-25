@@ -6806,3 +6806,8 @@ Validated the “third party actor” parent as an unnumbered definition with th
 ## 25 December 2026 — B1 section 1 “this Act” definition parent validated
 
 Validated the retained “this Act” definition as one unnumbered parent with no labelled children. Its substantive meaning remains the inclusion of regulations. The 2021 replacement removes the original terminal full stop, supplies a semicolon and places “and” as the definition-list connective before the newly inserted “weapon” definition. The connective is not an additional condition within the definition. The s 1(2)(a)–(c) interpretation rules remain separate. Updated the B1 nested register, locator ledger and exact collation. No Lean code or CI claim was added. Next section 1 parent candidate: “weapon”.
+
+
+## 25 December 2026 — B1 section 1 “this Act” parent validation
+
+Validated the retained s 1 definition of “this Act” at current working-text line 578 as one unnumbered parent: it includes the regulations. The terminal “and” is a list connector to the following definition, not an independent operative condition. The definition does not itself create, commence or validate regulations; s 19 remains the separate regulation-making power and each regulation retains its own source/version history. Updated the nested register, locator ledger and definition identity crosswalk; no Lean code changed. Source: `source/b1-primary-source-reconciliation-section-1-this-act-2026-12-25.md`. One section 1 parent candidate remains.
