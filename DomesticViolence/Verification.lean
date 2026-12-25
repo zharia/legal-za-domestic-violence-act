@@ -2595,7 +2595,9 @@ def section5aWarningFacts : Section5AWitnessWarningFacts :=
   { proceedingsUnderThisAct := True
     personPresentAtProceedings := True
     personSubpoenaedAsWitness := False
-    courtWarnsPersonToRemain := True }
+    courtWarnsPersonToRemain := True
+    warnedPersonIdentity := some 501
+    warningEventIdentity := some 9001 }
 
 example :
     Section5AWitnessWarningCourtDefinitionCompliant
@@ -2639,6 +2641,74 @@ example :
       section5aNonMagistratesCourtLink section5aNoWarningFacts := by
   simp [Section5AWitnessWarningCourtDefinitionCompliant,
     section5aNoWarningFacts]
+
+def section5aWarningOffenceFacts : Section5AWitnessDutyFacts :=
+  { personSubpoenaedUnderSubsection1 := False
+    personWarnedUnderSubsection2 := True
+    failsToAttendOrRemainAtProceedings := True
+    failsToAppearAtAdjournedProceedings := False
+    failsToRemainAtAdjournedProceedings := False
+    failsToProduceSpecifiedSubpoenaedMaterial := False
+    offenceSubjectIdentity := some 501
+    warningEventIdentity := some 9001 }
+
+/-- A warned attendee's offence record must refer to the same person and
+the same actual warning event. -/
+example : Section5AWarningOffenceIdentityLinked
+    section5aQualifiedCourtLink section5aWarningFacts
+    section5aWarningOffenceFacts := by
+  simp [Section5AWarningOffenceIdentityLinked,
+    Section5AWitnessWarningCourtDefinitionCompliant,
+    Section5AWitnessOffence, section5aQualifiedCourtLink,
+    section5aWarningFacts, section5aWarningOffenceFacts,
+    Section5ACourtDefinitionLinked, IsDvaCourt]
+
+example : ¬ Section5AWarningOffenceIdentityLinked
+    section5aQualifiedCourtLink
+    { section5aWarningFacts with warnedPersonIdentity := some 502 }
+    section5aWarningOffenceFacts := by
+  simp [Section5AWarningOffenceIdentityLinked,
+    Section5AWitnessWarningCourtDefinitionCompliant,
+    Section5AWitnessOffence, section5aQualifiedCourtLink,
+    section5aWarningFacts, section5aWarningOffenceFacts,
+    Section5ACourtDefinitionLinked, IsDvaCourt]
+
+example : ¬ Section5AWarningOffenceIdentityLinked
+    section5aQualifiedCourtLink section5aWarningFacts
+    { section5aWarningOffenceFacts with offenceSubjectIdentity := some 502 } := by
+  simp [Section5AWarningOffenceIdentityLinked,
+    Section5AWitnessWarningCourtDefinitionCompliant,
+    Section5AWitnessOffence, section5aQualifiedCourtLink,
+    section5aWarningFacts, section5aWarningOffenceFacts,
+    Section5ACourtDefinitionLinked, IsDvaCourt]
+
+example : ¬ Section5AWarningOffenceIdentityLinked
+    section5aQualifiedCourtLink section5aWarningFacts
+    { section5aWarningOffenceFacts with warningEventIdentity := some 9002 } := by
+  simp [Section5AWarningOffenceIdentityLinked,
+    Section5AWitnessWarningCourtDefinitionCompliant,
+    Section5AWitnessOffence, section5aQualifiedCourtLink,
+    section5aWarningFacts, section5aWarningOffenceFacts,
+    Section5ACourtDefinitionLinked, IsDvaCourt]
+
+example : ¬ Section5AWarningOffenceIdentityLinked
+    section5aQualifiedCourtLink
+    { section5aWarningFacts with warningEventIdentity := none }
+    section5aWarningOffenceFacts := by
+  simp [Section5AWarningOffenceIdentityLinked,
+    Section5AWitnessWarningCourtDefinitionCompliant,
+    Section5AWitnessOffence, section5aQualifiedCourtLink,
+    section5aWarningFacts, section5aWarningOffenceFacts,
+    Section5ACourtDefinitionLinked, IsDvaCourt]
+
+example : ¬ Section5AWarningOffenceIdentityLinked
+    section5aQualifiedCourtLink section5aWarningFacts
+    { section5aWarningOffenceFacts with personSubpoenaedUnderSubsection1 := True } := by
+  simp [Section5AWarningOffenceIdentityLinked,
+    Section5AWitnessWarningCourtDefinitionCompliant,
+    Section5AWitnessOffence, section5aQualifiedCourtLink,
+    section5aWarningFacts, section5aWarningOffenceFacts,
+    Section5ACourtDefinitionLinked, IsDvaCourt]
 
 /-- Section 5A(3): the offence is limited to the four enumerated failures. -/
 example (f : Section5AWitnessDutyFacts)
