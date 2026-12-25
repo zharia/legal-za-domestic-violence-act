@@ -7290,3 +7290,10 @@ The follow-up run [51854233211](https://github.com/zharia/legal-za-domestic-viol
 ### Response-time proof correction — calendar-verified wrapper unfolding (25 December 2026)
 
 Run [51854539506](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51854539506) passed the aggregate build but left the response-timeliness proof open because the failure fixture unfolded only to `section5BCalendarVerifiedFailureFixture 6`; the calendar count/validity hypotheses were for the underlying `section5BCalendarFixture 6`. Added the calendar-verified wrapper fixture to the simp set. Correction commit `f30df15165eef57571391293fdfb5fcd9396ee74`; exact-head CI pending.
+
+
+## Form 18 response-time/calendar provenance — accepted (25 December 2026)
+
+Exact-head full CI [51854827630](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51854827630) passed for code head `f30df15165eef57571391293fdfb5fcd9396ee74`, including executable model inventory. The response proposition is explicitly `requiredInformationFurnishedWithinApplicablePeriod`; Form 18 source evidence retains filing date/time and court-record copies plus a response-date calendar tied to the same service-date anchor. The calendar-derived result applies the default five ordinary court days or ten only where the service-linked extension predicate is satisfied. A day-six response under the default route remains late.
+
+The Form 19/Form 22 application-decision source evidence types and extended provenance wrapper have also been added and compile in this head. Their scenario fixtures and executable positive/negative regression proofs are the next task; do not mark that source join accepted until the inventory covers it.
