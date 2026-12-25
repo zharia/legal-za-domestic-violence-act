@@ -142,3 +142,8 @@ Added `Section17VersionedSubsection1OffencePenaltyFacts` and `Section17Versioned
 
 
 The first exact-head build found that two copied test records retained an obsolete field name from an earlier fixture. Removed the non-existent field; the actual model field `contravenesSection7ProhibitionConditionObligationOrOrder` remains the only proposition used. No statutory or penalty condition changed. Corrected exact-head CI pending.
+
+
+## Versioned false-statement route in the integrated penalty predicate
+
+A review of the integrated s 17(1) penalty interface exposed an important temporal boundary: the generic paragraph (d) fact predicate must not permit a declaration-only route before Act 15 of 2023 s 19 commenced on 3 April 2024. Added `Section17VersionedSubsection1OffenceCommitted`. Before 14 April 2023 it preserves the original affidavit-only route; from 14 April 2023 it uses the Act 14 versioned predicate, which permits the declaration alternative only from 3 April 2024. The integrated offence/penalty predicate now uses this version-aware offence check. Positive and negative regressions exercise 2 and 3 April 2024. Exact-head CI pending.
