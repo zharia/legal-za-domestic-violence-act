@@ -21,3 +21,12 @@ Fixtures check five, six, ten and eleven ordinary court days; a public holiday a
 ## Boundaries
 
 The serial-date and weekday-anchor mapping, public-holiday list and court-closure list remain evidence inputs requiring authoritative support. This model does not authenticate those calendars, decide contested holiday/closure status, or imply that every court has identical exceptional closure dates. It excludes the service date from the count and includes the evaluation date. The wider s 5B evidence-provenance and scenario audit remains open. The serial-date/weekday mapping and holiday/closure lists remain explicit external evidence inputs, not self-authenticating facts.
+
+
+## Source-provenance extension — 25 December 2026
+
+The calendar evidence contract now includes separate source records for (1) the weekday anchor, (2) the national public-holiday schedule and (3) the court-specific closure schedule. The source-linked predicates verify source-document identity copies; schedule identity; publisher or court identity; weekday anchor date/weekday; date-list copies; and coverage of both service and evaluation dates. `Section5BCourtDayCalendarEvidence.Valid` requires the complete three-part source link, so the calendar-verified s 5B(11)(a) route cannot rely solely on internally consistent arithmetic.
+
+Negative regressions reject a missing public-holiday source, changed holiday-date list, substituted court identity and mismatched weekday anchor. Exact-head CI [51851318774](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51851318774) passed for `0305e0c4b25c62791d70e0ea10dc5078adc0de66`.
+
+The source identifiers in executable fixtures are synthetic test tokens. The implementation does not claim that actual national holiday publications or court-specific closure notices have been identified, captured or authenticated. That real-source reconciliation and the wider U-028 scenario audit remain open.
