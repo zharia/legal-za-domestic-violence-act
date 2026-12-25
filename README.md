@@ -1489,3 +1489,8 @@ The B1 hierarchy now records four top-level paragraphs and two nested paragraph 
 ## Section 1 elder-abuse definition — 25 December 2026
 
 The DVA's elder-abuse definition now decomposes the incorporated Older Persons Act s 30(2) test: conduct or omission, relationship of expected trust, and harm/distress or likely harm/distress. It separately requires a DVA domestic relationship, current Older Persons Act older-person status and identity continuity between the older person and the incident target. The 2025 Older Persons Amendment Act changes remain uncommenced and are not applied. Source: `source/b1-primary-source-reconciliation-section-1-elder-abuse-2026-12-25.md`. Exact-head CI pending.
+
+
+## Section 1 educator and electronic communication — 25 December 2026
+
+The educator definition is reconciled as one unnumbered parent: qualifying educational activity OR professional educational services, at the statutory institution classes, with extracurricular appointment preserved as an inclusion. The electronic-communication definition is also one unnumbered parent; its “in any form” and “includes without limitation” payload examples are now represented by an open additional-representation route. Event-to-service/provider identity linkage remains open. Source notes: `source/b1-primary-source-reconciliation-section-1-educator-2026-12-25.md` and `source/b1-primary-source-reconciliation-section-1-electronic-communication-2026-12-25.md`. Exact-head CI pending.
