@@ -201,6 +201,20 @@ theorem section3_bail_link_requires_schedule6_merits_compliance
   rcases h with ⟨_, _, _, _, _, _, _, _, _, hSchedule, _, _, _, _⟩
   exact hSchedule
 
+theorem section3_bail_link_requires_DVA_order_disclosure
+    (link : Section3CPASection60BailLink)
+    (h : Section3CPASection60BailLinkedCompliant link) :
+    CPASection60DVAPriorOrderDisclosureCompliant link.priorOrderDisclosure := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, hDisclosure, _, _⟩
+  exact hDisclosure
+
+theorem section3_bail_link_requires_DVA_bail_condition_compliance
+    (link : Section3CPASection60BailLink)
+    (h : Section3CPASection60BailLinkedCompliant link) :
+    CPASection60DVABailConditionCompliant link.bailConditions := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, hConditions, _⟩
+  exact hConditions
+
 theorem section3_bail_link_requires_DVA_protection_order_on_bail
     (link : Section3CPASection60BailLink)
     (h : Section3CPASection60BailLinkedCompliant link) :
