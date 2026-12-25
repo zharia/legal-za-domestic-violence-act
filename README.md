@@ -1358,3 +1358,7 @@ The s 17(1)(a) offence route now uses a typed `Section7OrderTermRecord` and sepa
 ## Latest formalisation increment — section 17(1)(d) declaration occurrence evidence (25 December 2026)
 
 The amended declaration route now requires evidence that a declaration was actually made, in addition to its identity, the linked DVA application and declarant, the Act 15 commencement boundary, material falsity and wilfulness. A negative regression rejects metadata-only records with no declaration event. **Accepted:** exact-head full CI [51757616235](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51757616235) passed at code head `e7530775724862d1da27ff1392d2f85b02c4ea58`, including the full Lean build and executable model inventory. See `source/section-17-1-d-declaration-occurrence-evidence-2026-12-25.md`.
+
+## Section 17(2) — witness offence commencement overlay (25 December 2026)
+
+The s 17(2) wrapper now carries the 14 April 2023 commencement gate while retaining the complete s 5A(3) predicate (subpoena or warning plus an enumerated failure). Positive and pre-commencement negative regressions added. Exact-head CI pending; source note: `source/section-17-2-witness-offence-commencement-2026-12-25.md`.
