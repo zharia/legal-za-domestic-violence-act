@@ -695,16 +695,32 @@ inductive Section19LegalAidRecipient
 
 structure Section19LegalAidScopeFacts where
   recipient : Section19LegalAidRecipient
+  recipientIdentity : Nat
+  disabilityEvidence : Option (Nat × DisabilityStatus)
   appropriateCase : Prop
   legalAidAtStateExpense : Prop
   consultationWithLegalAidSouthAfrica : Prop
   assistsWithProtectionOrderApplication : Prop
 
+/-- The s 19(1)(c) disability-recipient route consumes the DVA's own
+section 1 disability definition. This is an individual legal-aid recipient
+qualification, unlike the aggregate class-level s 18B directive obligation.
+Other listed recipient routes remain independent. -/
+def Section19LegalAidDisabilityRecipientQualified
+    (f : Section19LegalAidScopeFacts) : Prop :=
+  match f.recipient with
+  | .personWithDisability =>
+      ∃ evidenceIdentity evidence,
+        f.disabilityEvidence = some (evidenceIdentity, evidence) ∧
+        evidenceIdentity = f.recipientIdentity ∧ IsDvaDisability evidence
+  | _ => True
+
 def Section19LegalAidWithinPower
     (f : Section19LegalAidScopeFacts) : Prop :=
   f.appropriateCase ∧ f.legalAidAtStateExpense ∧
     f.consultationWithLegalAidSouthAfrica ∧
-    f.assistsWithProtectionOrderApplication
+    f.assistsWithProtectionOrderApplication ∧
+    Section19LegalAidDisabilityRecipientQualified f
 
 inductive Section19SubstitutedRegulationSubject where
   | prescribedForm (requiredByAct : Prop)
