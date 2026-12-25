@@ -30411,6 +30411,7 @@ def regulation22ValidRefundOrderSource : Regulation22RefundOrderSourceEvidence :
     refundPaymentObserved := True
     refundPaymentRecordIdentity := some 22009
     refundPaymentArtifactIdentity := some 22010
+    refundPaymentTransactionIdentity := some 22011
     refundPaymentAmountCents := some 15000
     refundPaymentRecipientIdentity := some 100
     orderSourceOriginRecorded := True
@@ -30470,6 +30471,7 @@ def regulation22NoRefundToStateSource : Regulation22RefundOrderSourceEvidence :=
       refundPaymentObserved := False
       refundPaymentRecordIdentity := none
       refundPaymentArtifactIdentity := none
+      refundPaymentTransactionIdentity := none
       refundPaymentAmountCents := none
       refundPaymentRecipientIdentity := none
       refundPaymentSourceOriginRecorded := False
@@ -30522,6 +30524,15 @@ example : ¬ Regulation22RefundOrderSourceEvidenceLinked
     Regulation22RefundOrderJoinCompliant, Regulation22Compliant,
     Regulation22RefundOrderDetailsCompliant, regulation22ValidRefundJoin,
     regulation22RefundOrderedNotYetPaidSource,
+    regulation22ValidRefundOrderSource]
+
+example : ¬ Regulation22RefundOrderSourceEvidenceLinked
+    regulation22ValidRefundJoin
+    (some { regulation22ValidRefundOrderSource with
+      refundPaymentTransactionIdentity := none }) := by
+  simp [Regulation22RefundOrderSourceEvidenceLinked,
+    Regulation22RefundOrderJoinCompliant, Regulation22Compliant,
+    Regulation22RefundOrderDetailsCompliant, regulation22ValidRefundJoin,
     regulation22ValidRefundOrderSource]
 
 example : ¬ Regulation22RefundOrderSourceEvidenceLinked
