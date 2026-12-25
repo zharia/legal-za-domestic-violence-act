@@ -730,7 +730,7 @@ Disposition: resolved narrowly. Exact-head CI passed in [run 51386327020](https:
 **U-082 implementation acceptance — 24 December 2026:** exact-head full CI [51655691226](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51655691226) passed at code head `20c983461e9a83604d9fe38384dc367f8bdc2268`, including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The s 4 aggregate/document correspondence and s 4A/s 5/s 6 event-specific links are now in the model. U-082 remains open for complete inventory assurance and the external evidence/commencement boundary; do not infer that the integrated repository or directives are actually operational.
 
 
-## U-087 — Evidence provenance and assessment boundary for section 4 allegations / section 5 prima facie evidence
+## U-087 — Evidence provenance and assessment boundary for section 4 allegations / section 5 prima facie evidence — RESOLVED (DVA statutory lifecycle)
 
 **Severity:** Medium  
 **Category:** A5 consumer traceability / evidence provenance  
@@ -742,7 +742,9 @@ Disposition: resolved narrowly. Exact-head CI passed in [run 51386327020](https:
 
 **Verification:** the first integrated head exposed two missing simplification unfoldings; these were corrected. Positive third-party-attribution fixtures were added for both consumers, including the controlling-behaviour no-listed-example boundary. Exact-head full CI passed at code head `1438c95f6ed2ba375e90d43af35790d68cc96413` in [run 51657087659](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51657087659), including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
 
-**Required closure:** anchor the prescribed application/affidavit and court-record lifecycle to authoritative Act/Regulations/forms source units; add provenance/receipt links only where those sources support them; keep authentication, admissibility, judicial weight and final findings separately represented; add source-grounded positive/negative/boundary regressions. The 24 December audit is `source/section-4-5-allegation-prima-facie-provenance-audit-2026-12-24.md`. No provenance code has yet been added. U-087 remains OPEN. This issue does not reopen the bounded definition-level closure recorded under U-057.
+**Disposition:** the DVA statutory lifecycle is represented and exact-head CI-verified. Section 4(6) keeps supporting affidavits permissive; s 4(7)(a)–(b) separates capture from ordinary-route immediate submission and binds the complete captured affidavit set; s 5(1) preserves discretionary receipt, oral/affidavit forms, initial-consideration stage and same-item record inclusion; s 6(1A)/s 6(2) distinguish prior s 5(1) evidence from separately directed further hearing evidence and bind the same item to the hearing record. Exact-head full CI passed for code head `c1b62083e1c1bb651caaece514ba234387de0f83` in [run 51675417813](https://github.com/zharia/legal-za-domestic-violence-act), including whitespace, proof-hole, Lake, full Lean build and executable model inventory. Source audit: `source/section-4-5-allegation-prima-facie-provenance-audit-2026-12-24.md`; lifecycle source record: `source/section-4-to-6-evidence-continuity-2026-12-25.md`.
+
+Authentication, admissibility, truth, evidential weight and final findings are not additional elements imposed by the cited DVA provisions. The model does not infer them from identity equality, receipt or record inclusion. No general law-of-evidence model is added. U-087 is **RESOLVED for the DVA statutory lifecycle**; external evidence law and real-world source authentication remain outside this Act-specific increment. U-082 separately remains open for real-world document-universe assurance, repository/directive operation and s 6A commencement.
 
 
 ## U-088 — Child identity continuity across section 5(1A) investigation routes
