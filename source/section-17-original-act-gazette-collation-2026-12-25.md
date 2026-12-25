@@ -45,3 +45,8 @@ Exact-head full CI [51763297068](https://github.com/zharia/legal-za-domestic-vio
 ## Scope and limits
 
 This is a focused historical source collation for section 17, not a character-by-character redline of the principal Act. The original Gazette locator and the page text above are the controlling historical reference for this section. The Act-wide A1 source-authority programme, remaining B1 source-unit reconciliation, full element-by-element legal-semantic review and independent South African legal review remain open.
+
+
+## Latest repository-head verification — 25 December 2026
+
+The current `main` head `04123e190eef5c64dd6118975e78ad769daa2f70` passed full CI [51763821950](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51763821950), including whitespace validation, proof-hole scan, Lake workspace resolution, full Lean build and executable model inventory. This run includes the consolidated section 17 source note, the original 1998 Gazette collation and the corrected B2 AR-004/AR-006 status summary.
