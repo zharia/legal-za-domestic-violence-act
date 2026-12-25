@@ -3152,3 +3152,6 @@ Regulations 35–37 semantic coverage accepted by exact-head full CI `5186296610
 ### Regulations 21–22 source provenance — 26 December 2026
 
 Regulation 21 now has actual list/version, publication capture, Justice DG distribution, email/hand-delivery, conditional change notice and published-amendment evidence, integrated with the existing Act-linked provider-list join. Regulation 22 now links Form 28, State payment order and actual State payment records, with optional actual refund payment and explicit no-refund prohibition. Exact-head CI pending (`51864175572`–`51864326924`).
+
+
+Regulation 22 Form 28 source provenance now represents the entire packet as optional: a made order requires complete source evidence; a no-order decision requires explicit absence. Superseded duplicate source structure and fixtures removed. Exact-head verification pending (`51865546945`, `51865611884`).
