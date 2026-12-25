@@ -3421,3 +3421,5 @@ Regulation 24 alternative-service source evidence:
 Regulation 24 alternative-source declaration order: [x] place the linked predicate after `Regulation24AlternativeServiceJoinCompliant`. Exact-head CI pending for `fa917a3d95e473dcd101fcd5ff025a51d31fa2be`.
 
 Regulation 24 alternative-service source regressions: [x] wrong requester; [x] wrong Form 40 repository artifact; [x] wrong Form 42 court-record artifact; [x] wrong requester-notification record. Exact-head CI pending for `09518031d935a6883bb83c7ff5fb597200d14e55`.
+
+Regulation 24 alternative-source join correction: [x] use the Regulation 24 notice/order/party/requester identity fields. Exact-head CI pending for `8da38efadc7580051d4847bfc3ad69bb091f3b30`.
