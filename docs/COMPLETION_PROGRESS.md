@@ -6244,3 +6244,8 @@ The route-record wrapper is now in place. The first follow-up inventory identifi
 ## Section 18B(1) — directive subject-matter and purpose boundary (25 December 2026)
 
 The integrated directive model now requires four cumulative s 18B(1) components: reasonable necessity/expediency, for functionaries or other relevant persons, concerning their dealing with domestic-violence incidents, and directed to achieving the Act's objects. The purpose record must share the joint directive-set identity already used for issuance, consultation and operational content. Open-textured assessments remain explicit inputs. Positive/negative regressions cover missing limbs and mismatched directive-set identity. Exact-head full CI pending. Source: `source/section-18b-1-directive-purpose-boundary-2026-12-25.md`.
+
+
+## Section 18B(3) discipline proof-script repair — 25 December 2026
+
+The rerun of the earlier discipline-fixture commit identified the precise remaining Lean error: the positive finite-route proof's `simp` already discharged the goal, leaving a trailing `decide` with no goals. The redundant tactic is removed. This is a proof-script correction only; the two actor labels and adequate-steps requirements are unchanged. The subsequent section 18B(1) purpose-boundary increment is independently committed and awaits exact-head verification.

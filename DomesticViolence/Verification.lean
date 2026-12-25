@@ -13001,7 +13001,6 @@ example : Section18BDisciplineComplete
     section18bTestOperationalContent.discipline := by
   unfold Section18BDisciplineComplete
   simp [section18bTestOperationalContent, section18BRequiredDisciplineActorClasses]
-  decide
 
 /-- Omitting adequate disciplinary steps for the person-labelled route
 defeats the integrated s 18B(3) content predicate. -/
