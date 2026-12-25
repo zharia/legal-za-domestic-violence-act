@@ -28209,6 +28209,8 @@ example (link : Section2BAdultReporterDefinitionLink)
 end DomesticViolenceAct
 
 
+namespace DomesticViolenceAct
+
 /-! ## Section 17(2) — witness-offence commencement overlay -/
 
 /-- Section 17(2) applies from 14 April 2023 when the complete s 5A(3)
@@ -28290,3 +28292,5 @@ example (facts : Section17VersionedAdultReportingOffenceFacts)
     rw [hDate]
     decide
   · exact hOffence
+
+end DomesticViolenceAct
