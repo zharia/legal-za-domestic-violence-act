@@ -1596,3 +1596,6 @@ The Form 24 affidavit/deponent source join is now implemented, including distinc
 ### 25 December 2026 — s 5B(11)(b) four-route implementation status
 
 All four s 5B(11)(b) affidavit routes now have direct source-join predicates and positive/negative cross-model regressions: s 5B(1)(b), s 5B(3)(b), s 5B(6)(b)/Form 24 and s 5B(6)(c)/Forms 25–26. The s 5B(3)(b) join includes application/decision and service-event identity continuity; the s 5B(1)(b) join composes the disclosure-infrastructure gateway and prescribed direction/service source. This implementation remains unaccepted pending exact-head CI and executable model inventory. Remaining related work includes cross-route substitution audit and s 5B(11)(d) electronic-message provenance. U-028 remains open.
+
+
+The latest fixture correction aligns the s 5B(1)(b) route-context, affidavit and court-record copies to the same source application, direction, service event and provider. The s 5B(3)(b) source record now also carries the application-affidavit artefact/deponent and service-event identities across source copies. Exact-head CI is still outstanding.
