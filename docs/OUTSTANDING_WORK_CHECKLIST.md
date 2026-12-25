@@ -3726,3 +3726,7 @@ Add a source-evidence layer that separately identifies the Form 34 affidavit and
 - [x] Require all refund-payment identifiers and provenance flags absent when no payment occurred.
 - [x] Add positive not-yet-paid and negative stray-provenance regressions.
 - [ ] Exact-head CI for `49c6d7d88783b771e0b64898e02aec0db791eb24` and `98bfb46bbfc1250dc5ee5944793145591333c05f`.
+
+
+- [x] Correct Reg 22 no-refund proof reduction by explicitly unfolding the join fixture.
+- [ ] Exact-head CI for `517acdba197c4d3fd67440784fdb8059de3b2222`.
