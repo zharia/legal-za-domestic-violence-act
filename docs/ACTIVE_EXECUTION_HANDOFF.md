@@ -1167,3 +1167,10 @@ Current code head: `31970306031d3bcffc6f8839b4a9d4382f65623f`; full Lean build a
 The latest source/model tranches cover economic abuse, elder abuse, educator, electronic communication and ECA infrastructure, emergency monetary relief, child exposure, harassment, sexual harassment, spiritual abuse, emotional/verbal/psychological abuse and functionary. Do not call the current combined code accepted until both CI jobs pass. Source hierarchy can be validated independently of legal acceptance.
 
 **Next target:** continue in enacted s 1 order from the first remaining unvalidated nested-register entries; finish emotional-abuse example-level evidence annotations, electronic disclosure event/service/provider joins, the ECA and Older Persons Act version/licensing checks, and the emergency-maintenance beneficiary assessment date. Keep U-078 (harassment paragraph (a) belief-clause scope) open for independent legal interpretation. Then continue the B2 element/cross-reference audit; declaration-level mappings alone are not closure.
+
+
+## Latest accepted code head — 25 December 2026
+
+`67a95ffc0d7e9756c59c4a2662b14e9f371fbbaf` passed full Lean CI and executable inventory in [run 51771861073](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51771861073). The nested B1 source-unit register now has 678 unique IDs after 57 provisional duplicates were removed; the B1 locator ledger has 663 rows.
+
+The next work is not another cosmetic expansion. Continue the remaining section 1 B1 source units in enacted order; finish emotional-abuse example annotations and electronic disclosure event/service/provider joins; resolve U-003 without inventing designation contents; and keep U-078/U-083 open for independent legal interpretation. Then resume the B2 element/cross-reference audit, commencement/schedule/delegated-regulation checks and independent review.
