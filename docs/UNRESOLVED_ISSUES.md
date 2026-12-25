@@ -1981,3 +1981,6 @@ Operational source evidence is now implemented for actual provider-list publicat
 ### Regulation 21–22 exact-head verification
 
 The first five inventory attempts failed on stale duplicate Regulation 22 source fixtures. Those have been removed. The authoritative Form 28 source packet now uses an optional evidence argument, requiring a complete packet only when an order is made and explicit absence otherwise. Exact-head CI remains pending for `51865546945` and `51865611884`.
+
+
+Regulation 21 source fixture was missing list-level source-origin/authenticity values; these are now populated. Added no-change and fabricated-notice negative regressions. Exact-head CI for the latest head remains pending.
