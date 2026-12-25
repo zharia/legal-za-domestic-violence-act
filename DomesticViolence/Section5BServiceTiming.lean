@@ -1204,6 +1204,9 @@ def section5BFalseAffidavitChallengeProvenanceFixture :
       context := .removalOrderChallenge 2301 800 2401 501
       contextInAffidavit := .removalOrderChallenge 2301 800 2401 501
       contextInCourtRecord := .removalOrderChallenge 2301 800 2401 501
+      providerIdentity := 501
+      actorIdentity := 501
+      actorProviderIdentity := 501
       affidavitIdentity := 7003
       affidavitIdentityInCourtRecord := 7003
       affidavitIdentityInContextRecord := 7003 }
@@ -1218,6 +1221,8 @@ def section5BFalseAffidavitAdditionalEvidenceProvenanceFixture :
       context := .additionalEvidence 2301 2401 2501 820 501
       contextInAffidavit := .additionalEvidence 2301 2401 2501 820 501
       contextInCourtRecord := .additionalEvidence 2301 2401 2501 820 501
+      providerIdentity := 501
+      actorProviderIdentity := 501
       affidavitIdentity := 7004
       affidavitIdentityInCourtRecord := 7004
       affidavitIdentityInContextRecord := 7004
