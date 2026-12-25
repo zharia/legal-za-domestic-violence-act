@@ -1599,3 +1599,8 @@ All four s 5B(11)(b) affidavit routes now have direct source-join predicates and
 
 
 The latest fixture correction aligns the s 5B(1)(b) route-context, affidavit and court-record copies to the same source application, direction, service event and provider. The s 5B(3)(b) source record now also carries the application-affidavit artefact/deponent and service-event identities across source copies. Exact-head CI is still outstanding.
+
+
+## 25 December 2026 — s 5B(11)(b) status resolved
+
+The previous pending-verification status is superseded. All four s 5B(11)(b) source joins and their positive/negative regressions passed exact-head CI and executable model inventory in run [51846819425](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51846819425), head `39f123a8ab7a9b679d8f874cf5195d9a59ce6d5`. Remaining s 5B provenance work is the s 5B(11)(d) electronic-message evidence chain. U-028 remains open. These joins establish record identity continuity, not authenticity, truth or admissibility.
