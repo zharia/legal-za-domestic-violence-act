@@ -7367,3 +7367,14 @@ The next exact-head run [51856166602](https://github.com/zharia/legal-za-domesti
 ### Regulations 21–22 regression expansion — 26 December 2026
 
 Expanded the source regression suite: Regulation 21 now rejects substituted list version, missing conditional provider-change notice, wrong Justice DG recipient, wrong distribution channel and wrong Communications DG publisher. Regulation 22 now rejects wrong State-payment order identity, wrong refund recipient, wrong refund amount, wrong payment-ledger artifact and wrong application identity. It also positively demonstrates that a Form 28 refund order remains source-linked when no actual refund payment record is present; this prevents the order from being misrepresented as proof of payment. Code head `7036e7d67937dcb8be80725019cff2b80fc8f400`; exact-head CI pending. The prior head `9cf7a3cd5878cf4532e47bb60a83be41467d0072` passed the full Lean build and is still running executable inventory under [51856366862](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51856366862).
+
+### s 5B deadline/source regressions corrected — 26 December 2026
+
+Run [51856366862](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51856366862) passed the full Lean module build but failed executable inventory in several existing verification examples. Corrections now made in `Verification.lean`:
+
+- Updated the s 5B(3) extension theorem to reflect the actual statutory model: further ordinary court days are bounded by five, not forced to equal five.
+- Completed the Form 18 response-source proof by unfolding the underlying source fixture, including its timestamp/court-record identity fields.
+- Unfolded the concrete extension-decision fixture in the Form 19/Form 22 source-chain proof and the cancellation-state equivalence.
+- Replaced brittle `decide` calls for `ProviderInformationDeadline.Valid` with explicit simplification of its definition.
+
+Code head `794f74bee7ea8337c172f8fc0b835d80d8d1574b`; exact-head CI [51856743954](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51856743954) queued. No acceptance until executable inventory passes.
