@@ -30710,6 +30710,62 @@ example : Regulation22RefundSourceEvidenceLinked
     regulation22NoRefundToState, regulation22ValidRefundJoin,
     regulation22ValidRefundSource]
 
+def regulation21HandDeliveryProviderListJoin : Regulation21ProviderListJoin :=
+  { regulation21ValidProviderListJoin with distributionMode := .byHand }
+
+def regulation21HandDeliveryProviderListSource : Regulation21ProviderListSourceEvidence :=
+  { regulation21ValidProviderListSource with
+      distributionArtifactIdentity := 2106
+      distributionArtifactIdentityInRepository := 2106
+      distributionChannel := .byHand
+      emailArtifactIdentity := none
+      handDeliveryAcknowledgementIdentity := some 2106 }
+
+example : Regulation21ProviderListSourceEvidenceLinked
+    regulation21HandDeliveryProviderListJoin
+    regulation21HandDeliveryProviderListSource := by
+  simp [Regulation21ProviderListSourceEvidenceLinked,
+    Regulation21ProviderListJoinCompliant,
+    Regulation21ProviderListIdentityLinked, Regulation21Compliant,
+    Section5BProviderListCompliant,
+    regulation21HandDeliveryProviderListJoin,
+    regulation21HandDeliveryProviderListSource,
+    regulation21ValidProviderListJoin, regulation21ValidProviderList,
+    regulation21ValidProviderListSource]
+
+example : ¬ Regulation21ProviderListSourceEvidenceLinked
+    regulation21ValidProviderListJoin
+    { regulation21ValidProviderListSource with
+      emailArtifactIdentity := none } := by
+  simp [Regulation21ProviderListSourceEvidenceLinked,
+    Regulation21ProviderListJoinCompliant,
+    Regulation21ProviderListIdentityLinked, Regulation21Compliant,
+    Section5BProviderListCompliant,
+    regulation21ValidProviderListJoin, regulation21ValidProviderList,
+    regulation21ValidProviderListSource]
+
+example : ¬ Regulation21ProviderListSourceEvidenceLinked
+    regulation21ValidProviderListJoin
+    { regulation21ValidProviderListSource with
+      publishedAmendmentIdentity := 999 } := by
+  simp [Regulation21ProviderListSourceEvidenceLinked,
+    Regulation21ProviderListJoinCompliant,
+    Regulation21ProviderListIdentityLinked, Regulation21Compliant,
+    Section5BProviderListCompliant,
+    regulation21ValidProviderListJoin, regulation21ValidProviderList,
+    regulation21ValidProviderListSource]
+
+example : ¬ Regulation21ProviderListSourceEvidenceLinked
+    regulation21ValidProviderListJoin
+    { regulation21ValidProviderListSource with
+      listContentMatchesActProviderFacts := False } := by
+  simp [Regulation21ProviderListSourceEvidenceLinked,
+    Regulation21ProviderListJoinCompliant,
+    Regulation21ProviderListIdentityLinked, Regulation21Compliant,
+    Section5BProviderListCompliant,
+    regulation21ValidProviderListJoin, regulation21ValidProviderList,
+    regulation21ValidProviderListSource]
+
 example : ¬ Regulation21ProviderListSourceEvidenceLinked
     regulation21ValidProviderListJoin
     { regulation21ValidProviderListSource with listVersionIdentity := 999 } := by
