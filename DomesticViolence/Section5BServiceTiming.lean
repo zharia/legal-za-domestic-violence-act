@@ -2619,6 +2619,7 @@ def Section5BProviderOutcomeSourceEvidenceLinked
   source.outcomeDocumentIdentity =
     source.outcomeDocumentIdentityInCourtRecord ∧
   0 < source.outcomeArtifactIdentity ∧
+  source.outcomeArtifactIdentity = source.outcomeArtifactIdentityInICMSCapture ∧
   source.outcomeIdentity = join.identityLink.outcomeIdentity ∧
   source.outcomeIdentity = source.outcomeIdentityInReturn ∧
   source.outcomeIdentity = source.outcomeIdentityInCapture ∧
