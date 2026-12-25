@@ -3388,3 +3388,6 @@ Regulation 21 conditional notice coverage: [x] changed particulars requires a li
 - [ ] Exact-head CI for `00140bbf33560b381779a274c370b574f42ce885`.
 - [ ] Add wrong Form 29/Form 30, issuing court/officer, service recipient and service-return artifact regressions.
 - [ ] Continue Regulation 24 Form 31/Form 32 and conditional Form 40/Form 41/Form 42 source provenance.
+
+
+Regulation 23 source negative coverage expansion: [x] missing Form 29 identity; [x] wrong issuing judicial officer; [x] wrong complainant recipient; [x] substituted respondent return artifact. Exact-head CI pending for `e70ec697c856a58354ffe0f24fff8d28acbcda05`.
