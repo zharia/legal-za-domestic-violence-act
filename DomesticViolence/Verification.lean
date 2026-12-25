@@ -30085,6 +30085,13 @@ example : ¬ CPAArrestForceCompliant
       suspectFlees := False } := by
   simp [CPAArrestForceCompliant]
 
+/-- Force is not authorised by s 49 unless the statutory suspect
+definition is met by reasonable suspicion. -/
+example : ¬ CPAArrestForceCompliant
+    { section3TestArrestForceLink.force with
+      suspectReasonablySuspectedOfCommittingOrHavingCommittedAnOffence := False } := by
+  simp [CPAArrestForceCompliant]
+
 /-- Force must be reasonably necessary and proportional. -/
 example : ¬ CPAArrestForceCompliant
     { section3TestArrestForceLink.force with
