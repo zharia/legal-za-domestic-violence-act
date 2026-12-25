@@ -21,4 +21,4 @@ This is an event-existence and identity-correlation model. It does not determine
 
 ## Verification
 
-Exact-head CI [51756903424](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51756903424) was running for the preceding section 17(1)(a) increment when this additional code was committed. The new exact-head run is to be checked after this commit; acceptance is pending a full Lean build and executable model inventory.
+**Accepted:** exact-head CI [51756991973](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51756991973) passed the full Lean build and executable model inventory for this code head.
