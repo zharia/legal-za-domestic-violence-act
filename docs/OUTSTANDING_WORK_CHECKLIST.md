@@ -1,5 +1,10 @@
 # Outstanding work checklist — Domestic Violence Act formalisation
 
+## Latest section 17(1)(a) increment — order/breach-event identity and factual continuity (25 December 2026)
+
+Added negative regressions rejecting an order term absent from the issued order, mismatch between generic contravention and the actual-conduct event finding, and mismatch between order-term respondent and breach-event respondent. The model requires same order, term, event and respondent identities. It does not determine credibility, admissibility, burden or standard of proof. Code commit `a39f3ab9f60f690b592b49c4ef4674d3051ec87a`; exact-head CI [51756903424](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51756903424) queued; acceptance pending. Source note: `source/section-17-1-a-order-breach-event-regressions-2026-12-25.md`.
+
+
 ## Latest section 18B(2)(h) tranche — risk-assessment route alternatives (25 December 2026)
 
 Added explicit regressions for referral-only, direct-provision-only and both-route compliance, plus negative cases for omitted assessment manner and omitted complainant-specific scope. The statutory disjunction is preserved; no risk instrument, score, factor list, time limit or referral destination is invented. Code head `85b18755255c279fce2001ec87ab34426a3230ad`; exact-head CI [51755782170](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51755782170) was queued at documentation time. Source note: `source/section-18b-2-h-risk-assessment-route-regressions-2026-12-25.md`.
