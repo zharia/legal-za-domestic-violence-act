@@ -3285,3 +3285,13 @@ Run [51854539506](https://github.com/zharia/legal-za-domestic-violence-act/actio
 ### F — Form 19/Form 22 extension-decision source provenance
 
 Added source evidence for the Form 19 application/affidavit and Form 22 outcome/service return, plus an eleven-day post-extension scenario tied to the same direction, provider, application and service event. The extended wrapper correlates the Form 22 outcome with the failure assessment; the base projection no longer accepts an unproven extension/cancellation route. Commit `dbb3119ad7e7b57155c688afb6fa84cc1547b4d9`; exact-head CI [51855406413](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51855406413) queued.
+
+
+### F — s 5B-specific Form 19/Form 22 source integration (verification pending)
+
+- [x] Confirm and reuse the existing `Section5BProviderApplicationSourceEvidence` and `Section5BProviderOutcomeSourceEvidence` rather than maintaining duplicate generic types.
+- [x] Add a positive `Section5BProviderApplicationDecisionSourceLinked` fixture joining the Form 19 application, Form 22 outcome/service return, and s 5B decision identities.
+- [x] Add a negative regression for a substituted Form 22 service-return event.
+- [ ] Exact-head CI for `ed354dbcf3e5bd326275a011ccaa7f2dcfd3dc19`.
+- [ ] Add negative tests for source artifact, application, direction/provider, outcome, and relief mismatch at the s 5B composite level.
+- [ ] Bind the source-linked decision wrapper into the s 5B(11)(a) documentary failure packet wherever extension/cancellation changes the response deadline.
