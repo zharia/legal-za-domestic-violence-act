@@ -1943,3 +1943,8 @@ Regulation 33 source provenance and conditional related-order completeness are a
 ### Regulation 34 status
 
 The first financial-assistance source packet is implemented with an identity-bound case/party/service/order/cost/means chain. Evidence requirements are conditional on an order actually being made; the no-order path has explicit absent records. Exact-head CI pending for `51862045029`, `51862074653`, `51862113009`, `51862145834`.
+
+
+### Regulation 34 artifact-to-subject identity
+
+The source predicate now binds the order, cost evidence and means-proof identities inside their respective documents/artifacts, not merely their file IDs. Exact-head verification pending in `51862258768` and `51862283312`.
