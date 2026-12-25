@@ -3179,3 +3179,6 @@ Regulation 22 no-refund source regressions now use a source-specific join fixtur
 
 
 Regulation 21 website publication capture now identifies the Communications DG as the website-owning authority; substitution is rejected. CI pending.
+
+
+Regulation 22 Form 28 and State-payment source provenance accepted by `51866879550` and `51866913659`, including explicit no-order/no-refund/not-yet-paid branches and transaction-level payment identity.
