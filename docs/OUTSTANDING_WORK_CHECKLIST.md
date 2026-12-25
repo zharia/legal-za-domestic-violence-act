@@ -2857,3 +2857,8 @@ Validated the retained definition as one unnumbered parent with no labelled chil
 ## B1 — Section 1 “this Act” parent locator (25 December 2026)
 
 Validated the retained definition at current working-text line 578 as one unnumbered parent that includes regulations. The terminal “and” is a syntactic list connector. The definition does not itself create or validate regulations; s 19 remains the distinct regulation-making power. Updated the nested register, locator ledger and identity crosswalk. Source: `source/b1-primary-source-reconciliation-section-1-this-act-2026-12-25.md`. Next and final unvalidated section 1 definition parent: “weapon”.
+
+
+## B1 — Section 1 “weapon” definition parent (25 December 2026)
+
+Validated the unnumbered parent and its two sibling alternatives. Paragraph (a) incorporates six Firearms Control Act s 1 classes; paragraph (b) covers residual objects other than those in (a), requiring likelihood of grievous bodily harm or a dangerous wound if used to commit an assault. The six classes are internal incorporated categories, not six DVA child paragraphs. The Firearms Control Act classification remains external evidence; the typed `WeaponDefinitionEvidence`/`IsDvaWeapon` interface already exists and is consumed by the section 18 weapon-threat model. Updated the nested register and locator ledger; the dedicated B1 source note already records the hierarchy. No Lean code changed. Source: `source/b1-primary-source-reconciliation-section-1-weapon-2026-12-25.md`.
