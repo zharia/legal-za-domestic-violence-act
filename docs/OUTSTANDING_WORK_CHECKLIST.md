@@ -3505,3 +3505,18 @@ Add a source-evidence layer that separately identifies the Form 34 affidavit and
 - [ ] Exact-head CI for `f09db0411e712be1e0d140d7439acc708bd8a3a6` (run `51860289625`).
 - [ ] Add negative order/warrant artifact and police receipt substitution tests.
 - [ ] Continue Regulation 28 Form 36 source provenance.
+
+
+### J/K verification placement correction
+
+- [x] Relocate Reg 25 and Reg 26 negative fixtures after their respective declarations to eliminate forward references.
+- [ ] Exact-head CI for `94f1815c5d17b68bd5634d636791a8af5a190197`, `a73d56bbe31a3209c60cf45ba869580b14698405`, and `340cee02db2184c8f3e5fa464ded0f14f4f673c9`.
+
+### L — Regulation 27 source regressions
+
+- [x] Reject substituted protection-order artifact.
+- [x] Reject substituted warrant artifact.
+- [x] Reject missing police receipt identity.
+- [x] Reject missing police-receipt source-origin evidence.
+- [x] Reject missing warrant-authenticity assessment.
+- [ ] Exact-head CI for `a540eee924d3751920b6b76cb2ec3c3ef3e08a79`.
