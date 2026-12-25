@@ -82,3 +82,29 @@ Verification fixtures cover changed particulars, absent required notice, no-chan
 Verification fixtures cover wrong State-payment order, application, amount, refund recipient, refund-payment amount and ledger artifact, plus the no-refund-to-State case and the unpaid-order case.
 
 The source predicates and initial fixtures are implemented; exact-head executable inventory remains pending for code head `1caef4276d7fd221c9267902a83ef0228d6c94b3` / run [51857096614](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51857096614). Do not mark this increment accepted until that run passes.
+
+
+## Operational source-provenance extension — 26 December 2026
+
+The semantic duties above are now being extended to the records that evidence actual publication, distribution and payment. This is an evidence layer; it does not alter the statutory duties or infer external performance from a boolean.
+
+### Regulation 21 — provider list
+
+The existing Act-linked Regulation21ProviderListJoin remains the authoritative semantic/identity join. The source evidence is attached to that existing join rather than introducing a parallel list lifecycle. It now distinguishes:
+
+- the list document and artifact, published list/version and website capture/repository record;
+- the same list/version delivered to the Justice DG;
+- the Communications DG as distribution sender and the Justice DG as recipient;
+- the actual distribution channel: email artifact or hand-delivery acknowledgement;
+- provider-change notice, changed-particulars identity, provider identity and the Communications DG recipient, only when particulars changed;
+- the published amendment identity and evidence that the list content matches the Act-level s 5B(8) provider-list particulars.
+
+The source predicate preserves the two DG offices as distinct roles. The no-change route contains no fabricated change notice. The hand-delivery and email routes are distinct source alternatives.
+
+### Regulation 22 — Form 28 and payment
+
+The existing Regulation22RefundSourceEvidence continues to capture Form 28, the prior State payment, ledger records and optional actual refund payment/receipt. An additional Regulation22RefundOrderSourceEvidence join binds the Form 28 document/artifact/court-record copies, the State payment order document/artifact, the actual State payment document/artifact/transaction, case and application references, provider identity, cents-denominated amounts, refund decision and recipient.
+
+A refund order is not proof that the refund has already been paid. Actual refund-payment evidence is optional; when present it must match the ordered amount and recipient. The no-refund-to-State branch explicitly prohibits a fabricated refund-payment transaction.
+
+Current exact-head CI for the source/fixture refinements is pending in runs 51864175572, 51864203207, 51864249120, 51864297769 and 51864326924. Earlier build/inventory failures exposed duplicate parallel Regulation 21 source declarations; these have been removed in favour of extending the existing Act-linked source model.
