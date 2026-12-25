@@ -3715,3 +3715,8 @@ Add a source-evidence layer that separately identifies the Form 34 affidavit and
 - [x] Add Reg 22 no-refund-to-State route and reject fabricated refund-payment evidence.
 - [x] Add Reg 22 negative court-record Form 28 identity and payment-record artifact identity tests.
 - [ ] Exact-head CI for the later scenario/test commits (`7bf0a779e19ba3704fb812d128e5fe18e492bbce`, `624417d7b329c3dcc92dbb94b3315baf483a1212`).
+
+
+- [x] Regulation 21 no-change/absent-notice tests passed exact-head CI `51865914090`.
+- [x] Add Reg 22 negative tests for observed refund payments missing payment record or artifact identity.
+- [ ] Exact-head CI for `42f97aea44878c7118d3021148b8f02cb1aae3df`.
