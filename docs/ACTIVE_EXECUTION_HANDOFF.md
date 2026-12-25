@@ -1473,3 +1473,7 @@ The first evidence predicates now exist in `RegulationSemantics.lean`:
 - Regulation 22: `Regulation22RefundSourceEvidenceLinked` joins Form 28, the State-payment record and ledger. Actual refund payment is optional; never infer payment from the order. If a payment/receipt is recorded, amount and recipient must match the order.
 
 Current code chain head `333a800a7579a509500c6708f975252151543dfd`; exact-head run [51855759911](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51855759911) running. After build/inventory, add valid fixtures and negative regressions for wrong publisher/recipient/list version, missing change notice, wrong State payment/order identity, wrong refund recipient/amount, and a no-refund order incorrectly paired with a payment record.
+
+### Regulations 21–22 source fixtures
+
+Fixtures now exercise the source predicates against the existing semantic joins. Regulation 21 positive case ties list identity/version and publication to the Communications DG, distribution to the Justice DG, and the written change notice to the provider/change particulars; negative case rejects a substituted Justice DG recipient. Regulation 22 positive case ties Form 28 and State payment to the refund join and records an actual refund payment; negative case rejects a payment to the wrong recipient; no-refund case has no refund payment evidence. Current code head `547035bbbdb1f8c1794fd9e6ac719d53015d6287`; exact-head CI pending.
