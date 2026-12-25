@@ -1536,3 +1536,6 @@ The first identity-linked implementation used proposition-level list membership 
 
 
 **Section 5B(6)(a) first-class issuance event accepted — 25 December 2026:** exact-head full CI [51838970977](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51838970977) passed for code head `46784a94c713f00da97eb073632e4b7d9b88e7c4`, including executable model inventory. `Section5BRemovalOrderIssuanceEvent` binds order-duty facts to order, communication, hosting/disclosure provider and recipient identities; the s 17(3) event-linked predicate consumes it. U-028 remains open for explicit variation terms, source-document provenance and service/authenticity evidence.
+
+
+**Section 5B(6)(d) typed variation terms — 25 December 2026:** added `Section5BRemovalOrderVariationEvent` with parent order, variation instrument, original/operative removal-term identities, issuance and set-aside status. The event-linked s 17(3) route now requires the operative terms assessed for compliance to match the variation instrument; original-order route uses original terms. Regressions cover valid variation, wrong parent, wrong terms and set-aside. Exact-head CI pending. This remains an identity/evidence model, not authentication of the court instrument.
