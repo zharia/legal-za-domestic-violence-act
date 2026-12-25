@@ -642,6 +642,7 @@ functionary obligations (including SAPS) and complaint institutions for
 each of the three actor classes expressly named by the subsection. -/
 structure Section18BPublicEducation where
   provisionsOfActExplained : Prop
+  publicCommunicationAboutActSpecified : Prop
   relevantFunctionaryObligationsExplained : Prop
   sapsObligationsIncluded : Prop
   complaintInstitutionRoutes : List Section18BComplaintInstitutionRoute
@@ -651,13 +652,19 @@ structure Section18BPublicEducation where
   sapsObligationAnchorsExplained : List String
 
 def Section18BPublicEducationComplete (f : Section18BPublicEducation) : Prop :=
-  f.provisionsOfActExplained ∧ f.relevantFunctionaryObligationsExplained ∧
+  f.provisionsOfActExplained ∧ f.publicCommunicationAboutActSpecified ∧
+  f.relevantFunctionaryObligationsExplained ∧
   f.sapsObligationsIncluded ∧
   Section18BComplaintInstitutionCoverageComplete f.complaintInstitutionRoutes ∧
   Section18BComplaintSubjectDefinitionsComplete f.complaintSubjectDefinitions ∧
   Section18BFunctionaryObligationCoverageComplete f.functionaryObligationAnchorsExplained ∧
   Section18BFunctionaryDutyCoverageComplete f.functionaryDutiesExplained ∧
   Section18BSAPSObligationCoverageComplete f.sapsObligationAnchorsExplained
+
+theorem section18b_public_education_requires_communication_about_act
+    (f : Section18BPublicEducation)
+    (h : Section18BPublicEducationComplete f) :
+    f.publicCommunicationAboutActSpecified := h.2.1
 
 /-- A service-scope identity is a correlation key supplied by the
 directive model. It does not define a service or certify real-world delivery. -/
