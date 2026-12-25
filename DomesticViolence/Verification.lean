@@ -33790,4 +33790,74 @@ example (application : Section4AApplicationFacts)
   intro hIssued
   exact False.elim (hNoNotice hIssued)
 
+/-- Source record for the s 5B(1)(b) direction-information affidavit.
+It composes the existing infrastructure gateway and prescribed direction
+record with the section 4 application, affidavit artifact and deponent IDs. -/
+def section5bDirectionApplicationSourceFixture :
+    Section5BDirectionApplicationSourceLink :=
+  { infrastructure := section5bInfrastructureFixture
+    prescribedDirection := section5bPrescribedDirectionFixture
+    section4ApplicationIdentity := 1001
+    section4ApplicationIdentityInDirection := 1001
+    directionIdentityInInfrastructure := 901
+    providerIdentityInDirection := 800
+    applicationAffidavitIdentity := 7001
+    applicationAffidavitIdentityInCourtRecord := 7001
+    deponentIdentity := 800
+    deponentIdentityInAffidavit := 800 }
+
+example : Section5BDirectionInformationAffidavitSourceLinked
+    section5BFalseAffidavitDirectionProvenanceFixture
+    section5bDirectionApplicationSourceFixture := by
+  simp [Section5BDirectionInformationAffidavitSourceLinked,
+    Section5BFalseAffidavitDocumentIdentityLinked,
+    Section5BFalseAffidavitOffence, Section5BFalseAffidavitContextMatchesRoute,
+    Section5BFalseAffidavitRouteContext.providerIdentity,
+    Section5BFalseAffidavitDirectionProvenanceFixture,
+    Section5BDirectionApplicationSourceLinked,
+    section5bDirectionApplicationSourceFixture,
+    section5bInfrastructureFixture, section5bValidDirectionGateway,
+    Section5BDisclosureInfrastructureLinkedPermitted,
+    Section5BDirectionPermitted, IsDvaElectronicDisclosure,
+    IsDvaElectronicCommunication, ElectronicPayloadQualifies,
+    IsDvaElectronicCommunicationsService,
+    IsDvaElectronicCommunicationsNetwork,
+    IsDvaElectronicCommunicationsServiceProvider,
+    IsDvaElectronicCommunicationsIdentityNumber,
+    Section5BPrescribedDirectionDefinitionLinkedCompliant,
+    Section5BDirectionServiceCompliant, IsDvaPrescribed,
+    section5bPrescribedDirectionFixture]
+
+/-- A substituted s 5B(1)(b) affidavit artifact cannot be joined to the
+underlying direction/application source records. -/
+example : ¬ Section5BDirectionInformationAffidavitSourceLinked
+    { section5BFalseAffidavitDirectionProvenanceFixture with
+      affidavitIdentity := 7002
+      affidavitIdentityInCourtRecord := 7002
+      affidavitIdentityInContextRecord := 7002 }
+    section5bDirectionApplicationSourceFixture := by
+  simp [Section5BDirectionInformationAffidavitSourceLinked,
+    Section5BFalseAffidavitDocumentIdentityLinked,
+    Section5BFalseAffidavitOffence, Section5BFalseAffidavitContextMatchesRoute,
+    Section5BFalseAffidavitRouteContext.providerIdentity,
+    Section5BFalseAffidavitDirectionProvenanceFixture]
+
+/-- A different deponent cannot be substituted for the deponent identified
+by the direction/application source record. -/
+example : ¬ Section5BDirectionInformationAffidavitSourceLinked
+    { section5BFalseAffidavitDirectionProvenanceFixture with
+      assessment := {
+        section5BFalseAffidavitDirectionProvenanceFixture.assessment with
+        actor := .employee }
+      deponentIdentity := 801
+      deponentIdentityInAffidavit := 801
+      actorIdentity := 801
+      actorIsEmployeeOfProvider := True }
+    section5bDirectionApplicationSourceFixture := by
+  simp [Section5BDirectionInformationAffidavitSourceLinked,
+    Section5BFalseAffidavitDocumentIdentityLinked,
+    Section5BFalseAffidavitOffence, Section5BFalseAffidavitContextMatchesRoute,
+    Section5BFalseAffidavitRouteContext.providerIdentity,
+    Section5BFalseAffidavitDirectionProvenanceFixture]
+
 end DomesticViolenceAct
