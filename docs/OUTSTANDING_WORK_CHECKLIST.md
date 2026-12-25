@@ -3350,3 +3350,5 @@ Regulations 21–22 regression coverage expansion:
 - [x] Unfold cancellation-state fixture in composite failure provenance proof.
 - [x] Use simplification for `ProviderInformationDeadline.Valid` examples.
 - [ ] Exact-head CI for `794f74bee7ea8337c172f8fc0b835d80d8d1574b` / run `51856743954`.
+
+s 5B second proof correction: [x] state the full positive-and-upper-bound extension condition; [x] unfold calendar-verified failure fixture in extension provenance and day-eight expiry regression. Exact-head CI pending for `5580fe5ae656b2d84d723f422286bb807b22401b`.
