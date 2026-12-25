@@ -3295,3 +3295,7 @@ Added source evidence for the Form 19 application/affidavit and Form 22 outcome/
 - [ ] Exact-head CI for `ed354dbcf3e5bd326275a011ccaa7f2dcfd3dc19`.
 - [ ] Add negative tests for source artifact, application, direction/provider, outcome, and relief mismatch at the s 5B composite level.
 - [ ] Bind the source-linked decision wrapper into the s 5B(11)(a) documentary failure packet wherever extension/cancellation changes the response deadline.
+
+### F — Form 19/Form 22 scenario proof correction (25 December 2026)
+
+Run [51855406413](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51855406413) passed module build but failed Verification on fixture unfolding, an invalid record field, the outcome match and a duplicate theorem name. Corrected in `f9b941f2b97dd67858f9ca8c2347ea0a83cb4693`; Form 22 artifact identity is now explicitly tied to its ICMS capture. Exact-head CI [51855727227](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51855727227) running.
