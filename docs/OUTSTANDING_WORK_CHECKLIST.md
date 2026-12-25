@@ -2968,3 +2968,6 @@ Expanded `Section5BFalseAffidavitRoute` to all four cross-referenced affidavits:
 ## U-028 — Section 5B(11)(c) removal-command and variation identity (25 December 2026)
 
 Added `Section5BRemovalCommandComplianceAssessment` and `Section5BRemovalCommandIdentityLinked`, distinguishing original s 5B(6)(a) orders from s 5B(6)(d) variation orders. The offence projection requires an operative removal command, the hosting/disclosure provider nexus, provider/recipient identity continuity and a qualified provider/employee actor. A set-aside is not treated as an operative command. Regressions cover original/variation routes, set-aside, immediate compliance, wrong recipient and actor qualification. Exact-head CI pending. Source: `source/section-5b-11c-removal-command-identity-and-variation-2026-12-25.md`.
+
+
+**Section 5B(11)(c) first increment accepted:** exact-head full CI [51836758265](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51836758265) passed for code head `ed24c44729152beafbced7a0c4779810c0b72ed1`, including executable model inventory. Explicit order-issuance/hosting-provider event join, exact variation-term evidence and complete scenario/provenance audit remain open. Source: `source/section-5b-11c-removal-command-identity-and-variation-2026-12-25.md`.
