@@ -1698,3 +1698,8 @@ The current failure assessment carries a proposition named `requiredInformationF
 ### U-028 s 5B(11)(a) fifth proof correction — 25 December 2026
 
 The fifth exact-head attempt [51852993777](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51852993777) passed the module build but failed inventory on a tactic availability issue and incomplete source-fixture unfolding. Both are corrected in `8a81628232df998c3e002f520cb24abf66597759`; exact-head CI pending. No weakening of the provenance predicate.
+
+
+### U-028 s 5B(11)(a) sixth proof correction — 25 December 2026
+
+The sixth exact-head attempt [51853243808](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51853243808) passed the full Lean build but left the negative service-event equality proof open. The proof now eliminates the impossible equality directly in commit `ee507d83e57cae7016539be821d5690eba963cc1`; exact-head CI pending.
