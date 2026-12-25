@@ -1785,6 +1785,140 @@ def Regulation26FurtherWarrantJoinCompliant
   Regulation26Compliant j.warrant ∧
   Regulation26FurtherWarrantIdentityLinked j
 
+/-- Source evidence for Regulation 26's Form 34 affidavit, further
+warrant, repository capture, chosen-station submission and electronic
+complainant notification. This packet deliberately has no ICMS field:
+Regulation 26's capture destination is the integrated repository. -/
+structure Regulation26FurtherWarrantSourceEvidence where
+  affidavitDocumentIdentity : Nat
+  affidavitDocumentIdentityInClerkRecord : Nat
+  affidavitArtifactIdentity : Nat
+  affidavitArtifactIdentityInClerkRecord : Nat
+  existingWarrantIdentity : Nat
+  existingWarrantIdentityInAffidavit : Nat
+  furtherWarrantDocumentIdentity : Nat
+  furtherWarrantDocumentIdentityInCourtRecord : Nat
+  furtherWarrantArtifactIdentity : Nat
+  furtherWarrantArtifactIdentityInCourtRecord : Nat
+  furtherWarrantIdentity : Nat
+  furtherWarrantIdentityInRepository : Nat
+  furtherWarrantIdentityInRelevantInformation : Nat
+  furtherWarrantIdentityInPoliceBundle : Nat
+  furtherWarrantIdentityInNotification : Nat
+  protectionOrderIdentity : Nat
+  protectionOrderIdentityInWarrant : Nat
+  protectionOrderIdentityInRepository : Nat
+  protectionOrderIdentityInPoliceBundle : Nat
+  caseIdentity : Nat
+  caseIdentityInAffidavit : Nat
+  caseIdentityInWarrant : Nat
+  caseIdentityInRepository : Nat
+  caseIdentityInPoliceBundle : Nat
+  caseIdentityInNotification : Nat
+  complainantIdentity : Nat
+  complainantIdentityInAffidavit : Nat
+  complainantIdentityInOrder : Nat
+  complainantIdentityInNotification : Nat
+  chosenPoliceStationIdentity : Nat
+  chosenPoliceStationIdentityInSubmission : Nat
+  repositoryCaptureRecordIdentity : Nat
+  relevantInformationCaptureRecordIdentity : Nat
+  policeSubmissionRecordIdentity : Nat
+  complainantNotificationRecordIdentity : Nat
+  issueDay : Nat
+  repositoryCaptureDay : Nat
+  relevantInformationCaptureDay : Nat
+  policeSubmissionDay : Nat
+  complainantNotificationDay : Nat
+  affidavitSourceOriginRecorded : Prop
+  affidavitAuthenticityAssessmentRecorded : Prop
+  warrantSourceOriginRecorded : Prop
+  warrantAuthenticityAssessmentRecorded : Prop
+  repositoryCaptureSourceOriginRecorded : Prop
+  policeSubmissionSourceOriginRecorded : Prop
+  complainantNotificationSourceOriginRecorded : Prop
+  affidavitArtifactMatchesClerkRecord : Prop
+  warrantArtifactMatchesCourtRecord : Prop
+  repositoryCaptureMatchesWarrant : Prop
+  relevantInformationMatchesWarrant : Prop
+  policeSubmissionMatchesWarrant : Prop
+  complainantNotificationMatchesSubmission : Prop
+
+def Regulation26FurtherWarrantSourceEvidenceLinked
+    (join : Regulation26FurtherWarrantJoin)
+    (source : Regulation26FurtherWarrantSourceEvidence) : Prop :=
+  Regulation26FurtherWarrantJoinCompliant join ∧
+  0 < source.affidavitDocumentIdentity ∧
+  source.affidavitDocumentIdentity =
+    source.affidavitDocumentIdentityInClerkRecord ∧
+  0 < source.affidavitArtifactIdentity ∧
+  source.affidavitArtifactIdentity =
+    source.affidavitArtifactIdentityInClerkRecord ∧
+  source.existingWarrantIdentity =
+    join.identityLink.existingWarrantIdentity ∧
+  source.existingWarrantIdentity =
+    source.existingWarrantIdentityInAffidavit ∧
+  0 < source.furtherWarrantDocumentIdentity ∧
+  source.furtherWarrantDocumentIdentity =
+    source.furtherWarrantDocumentIdentityInCourtRecord ∧
+  0 < source.furtherWarrantArtifactIdentity ∧
+  source.furtherWarrantArtifactIdentity =
+    source.furtherWarrantArtifactIdentityInCourtRecord ∧
+  source.furtherWarrantIdentity =
+    join.identityLink.furtherWarrantIdentity ∧
+  source.furtherWarrantIdentity =
+    source.furtherWarrantIdentityInRepository ∧
+  source.furtherWarrantIdentity =
+    source.furtherWarrantIdentityInRelevantInformation ∧
+  source.furtherWarrantIdentity =
+    source.furtherWarrantIdentityInPoliceBundle ∧
+  source.furtherWarrantIdentity =
+    source.furtherWarrantIdentityInNotification ∧
+  source.protectionOrderIdentity =
+    join.identityLink.protectionOrderIdentity ∧
+  source.protectionOrderIdentity =
+    source.protectionOrderIdentityInWarrant ∧
+  source.protectionOrderIdentity =
+    source.protectionOrderIdentityInRepository ∧
+  source.protectionOrderIdentity =
+    source.protectionOrderIdentityInPoliceBundle ∧
+  source.caseIdentity = join.identityLink.caseIdentity ∧
+  source.caseIdentity = source.caseIdentityInAffidavit ∧
+  source.caseIdentity = source.caseIdentityInWarrant ∧
+  source.caseIdentity = source.caseIdentityInRepository ∧
+  source.caseIdentity = source.caseIdentityInPoliceBundle ∧
+  source.caseIdentity = source.caseIdentityInNotification ∧
+  source.complainantIdentity = join.identityLink.complainantIdentity ∧
+  source.complainantIdentity = source.complainantIdentityInAffidavit ∧
+  source.complainantIdentity = source.complainantIdentityInOrder ∧
+  source.complainantIdentity = source.complainantIdentityInNotification ∧
+  source.chosenPoliceStationIdentity =
+    join.identityLink.chosenPoliceStationIdentity ∧
+  source.chosenPoliceStationIdentity =
+    source.chosenPoliceStationIdentityInSubmission ∧
+  0 < source.repositoryCaptureRecordIdentity ∧
+  0 < source.relevantInformationCaptureRecordIdentity ∧
+  0 < source.policeSubmissionRecordIdentity ∧
+  0 < source.complainantNotificationRecordIdentity ∧
+  source.issueDay = join.identityLink.issueDay ∧
+  source.issueDay = source.repositoryCaptureDay ∧
+  source.issueDay = source.relevantInformationCaptureDay ∧
+  source.issueDay = source.policeSubmissionDay ∧
+  source.issueDay = source.complainantNotificationDay ∧
+  source.affidavitSourceOriginRecorded ∧
+  source.affidavitAuthenticityAssessmentRecorded ∧
+  source.warrantSourceOriginRecorded ∧
+  source.warrantAuthenticityAssessmentRecorded ∧
+  source.repositoryCaptureSourceOriginRecorded ∧
+  source.policeSubmissionSourceOriginRecorded ∧
+  source.complainantNotificationSourceOriginRecorded ∧
+  source.affidavitArtifactMatchesClerkRecord ∧
+  source.warrantArtifactMatchesCourtRecord ∧
+  source.repositoryCaptureMatchesWarrant ∧
+  source.relevantInformationMatchesWarrant ∧
+  source.policeSubmissionMatchesWarrant ∧
+  source.complainantNotificationMatchesSubmission
+
 inductive Regulation27DocumentBundleMode
   | paper
   | electronic
