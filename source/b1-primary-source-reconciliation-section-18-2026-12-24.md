@@ -32,7 +32,7 @@ The current section must therefore not be represented as a single 2021 re-enactm
 | Unnumbered scope clause, lines 1934–1936 | s 18(1), qualifying both (a) and (b) | Scope condition / offence-class gateway | Covers a contravention of s 17(1)(a), or an offence against a person in a domestic relationship meeting either listed aggravating category. This is a shared scope condition, not a third prosecutorial act. |
 | s 18(1)(i), lines 1937–1938 | Scope clause under s 18(1) | Qualifying offence category | Infliction of grievous bodily harm or a dangerous wound against the complainant or a related person. |
 | s 18(1)(ii), lines 1940–1944 | Scope clause under s 18(1) | Qualifying offence category | A weapon threat against the complainant or a related person. |
-| Unnumbered authorisation exception, lines 1940–1944 | s 18(1) prohibition | Conditional exception / authorisation gateway | Refusal or withdrawal is permitted where authorised, generally or in the specific case, by a Director of Public Prosecutions or a senior prosecuting-authority member designated in writing by that Director. The exception is not an additional offence category. |
+| Unnumbered authorisation qualifier, lines 1940–1944 | s 18(1)(ii) weapon-threat branch (textual parent) | Trailing conditional qualifier / authorisation gateway | The words “unless authorised thereto” follow the weapon-threat branch in (ii). The source hierarchy records the qualifier within that branch. Whether the proviso legally reaches the s 17(1)(a) alternative and the grievous-harm/dangerous-wound branch remains an interpretation question; do not settle it by source hierarchy alone. It is not an additional offence category. |
 | s 18(2), lines 1947–1951 | s 18 | Mandatory prosecution-policy duty | NDPP must determine prosecution policy and issue policy directives for any offence arising from a domestic-violence incident, after the specified consultations. |
 | s 18(3), lines 1953–1956 | s 18 | Mandatory national-instruction and compliance duty | National Commissioner must issue national instructions; SAPS members must comply in Act functions; issued instructions must be published in the Gazette. |
 | s 18(4), line 1958 | s 18 | Parent/container | Contains paragraphs (a) and (b); the blank marker itself adds no independent rule. |
@@ -45,7 +45,7 @@ The current section must therefore not be represented as a single 2021 re-enactm
 | s 18(5)(d), lines 1988–1992 | s 18(5) | Recurring parliamentary reporting duty | National Commissioner must report every six months; current enacted replacement contains only subparagraph (iii). Act 1/2011 text. |
 | s 18(5)(d)(iii), line 1991 | s 18(5)(d) | Required report content | Steps taken as a result of recommendations made by the Secretariat. The absence of (i) and (ii) in the enacted 2011 replacement is preserved. |
 
-The two unnumbered clauses are separately represented in the B1 ledger: the shared scope condition and the authorisation exception. They must not be flattened into the labelled list or lost because they lack their own paragraph markers.
+The B1 ledger separately represents the shared unnumbered scope condition and the trailing authorisation qualifier. The scope condition is a sibling qualifier under s 18(1), applying to both prohibited acts; the authorisation words are a continuation within s 18(1)(ii), not a sibling of the scope condition. The legal reach of that trailing proviso beyond (ii) remains unresolved.
 
 ## 3. Amendment operation and source variance
 
@@ -68,7 +68,7 @@ Existing model anchors include:
 - s 18(4) failure/misconduct and disciplinary response: `Section18SAPSNonComplianceFacts`, `Section18SAPSFailureIsMisconduct`, `Section18SAPSNonComplianceCompliant`;
 - s 18(5) parliamentary submissions/reports: `Section18ParliamentarySubmissionFacts`, `Section18SecretariatSixMonthlyReportFacts`, `Section18NationalCommissionerSixMonthlyReportFacts`.
 
-These are candidate semantic consumers. The source-unit work does not itself prove the completeness of prosecutorial authorisation, consultation, SAPS instruction compliance, misconduct attribution, Secretariat reporting or Parliamentary submission conditions. The s 18(5)(d)(iii) publication variance remains visible and must not be normalised away.
+These are candidate semantic consumers. The current `Section18DecisionPermitted` predicate requires authorisation for every `p.Qualifies` case, including the s 17(1)(a) alternative and the grievous-harm/dangerous-wound branch. Because the enacted qualifier is textually at the end of s 18(1)(ii), this broader scope is an unresolved semantic assumption, tracked as U-096; do not treat source hierarchy as settling it. The source-unit work also does not prove completeness of consultation, SAPS instruction compliance, misconduct attribution, Secretariat reporting or Parliamentary submission conditions. The s 18(5)(d)(iii) publication variance remains visible and must not be normalised away.
 
 ## 5. Acceptance and remaining boundary
 
@@ -76,7 +76,8 @@ These are candidate semantic consumers. The source-unit work does not itself pro
 - [x] Preserve the current version boundary for s 18(1), (2) and (4)(a).
 - [x] Preserve retained s 18(3), s 18(4)(b), s 18(5)(a)–(b), and the Act 1/2011 s 18(5)(c)–(d) versions.
 - [x] Reconcile the parent/child hierarchy for subsections (1), (4) and (5).
-- [x] Add the unnumbered scope and authorisation clauses under s 18(1) as distinct B1 source units.
+- [x] Add the shared unnumbered scope condition under s 18(1) and the trailing authorisation qualifier as a nested unit of s 18(1)(ii).
+- [ ] Resolve the legal reach of the trailing authorisation proviso beyond s 18(1)(ii) through independent South African legal interpretation (U-096).
 - [x] Preserve the s 18(5)(d)(iii)-only enacted source and the Acts Online display variance.
 - [x] Link the source units to existing Lean anchors without claiming B2 closure.
 - [ ] Complete B2 semantic review of AR-082 onward and adversarial regressions.
