@@ -28139,6 +28139,54 @@ example : ¬ Regulation20ChallengeFilingJoinCompliant
     GoodCauseAssessment.CourtDetermined, Regulation20Compliant]
 
 
+/-- Form 24 is joined directly to the s 5B(11)(b) affidavit record:
+the removal order, originating Form 23 service event, challenge, provider,
+affidavit artifact and deponent must be the same across both records. -/
+example : Section5BRemovalOrderChallengeAffidavitSourceLinked
+    section5BFalseAffidavitChallengeProvenanceFixture
+    regulation20ValidChallengeFiling := by
+  simp [Section5BRemovalOrderChallengeAffidavitSourceLinked,
+    Section5BFalseAffidavitDocumentIdentityLinked,
+    Section5BFalseAffidavitOffence, Section5BFalseAffidavitContextMatchesRoute,
+    Section5BFalseAffidavitRouteContext.providerIdentity,
+    section5BFalseAffidavitChallengeProvenanceFixture,
+    section5BFalseAffidavitDirectionProvenanceFixture,
+    Regulation20ChallengeFilingJoinCompliant,
+    Regulation20ChallengeFilingIdentityLinked, regulation20ValidChallengeFiling,
+    regulation20ValidRemovalChallenge, GoodCauseAssessment.CourtDetermined,
+    Regulation20Compliant]
+
+/-- A Form 24 affidavit with a different artifact identity cannot be
+substituted for the affidavit named in the s 5B(11)(b) record. -/
+example : ¬ Section5BRemovalOrderChallengeAffidavitSourceLinked
+    { section5BFalseAffidavitChallengeProvenanceFixture with
+      affidavitIdentity := 7005
+      affidavitIdentityInCourtRecord := 7005
+      affidavitIdentityInContextRecord := 7005 }
+    regulation20ValidChallengeFiling := by
+  simp [Section5BRemovalOrderChallengeAffidavitSourceLinked,
+    Section5BFalseAffidavitDocumentIdentityLinked,
+    Section5BFalseAffidavitOffence, Section5BFalseAffidavitContextMatchesRoute,
+    Section5BFalseAffidavitRouteContext.providerIdentity,
+    section5BFalseAffidavitChallengeProvenanceFixture,
+    section5BFalseAffidavitDirectionProvenanceFixture]
+
+/-- A different Form 24 deponent is rejected even when the affidavit
+artifact remains the same. -/
+example : ¬ Section5BRemovalOrderChallengeAffidavitSourceLinked
+    { section5BFalseAffidavitChallengeProvenanceFixture with
+      deponentIdentity := 502
+      deponentIdentityInAffidavit := 502
+      actorIdentity := 502
+      actorIsEmployeeOfProvider := True }
+    regulation20ValidChallengeFiling := by
+  simp [Section5BRemovalOrderChallengeAffidavitSourceLinked,
+    Section5BFalseAffidavitDocumentIdentityLinked,
+    Section5BFalseAffidavitOffence, Section5BFalseAffidavitContextMatchesRoute,
+    Section5BFalseAffidavitRouteContext.providerIdentity,
+    section5BFalseAffidavitChallengeProvenanceFixture,
+    section5BFalseAffidavitDirectionProvenanceFixture]
+
 /-! ## Regulation 20 — Form 25/26 additional evidence and Form 27 outcome service -/
 
 def regulation20AdditionalEvidenceRequested : Regulation20RemovalAndChallenge :=
@@ -28283,12 +28331,12 @@ example : ¬ Section5BAdditionalEvidenceAffidavitSourceLinked
       affidavitIdentityInCourtRecord := 7005
       affidavitIdentityInContextRecord := 7005 }
     regulation20ValidAdditionalEvidenceJoin := by
-  intro h
-  have hContext := h.2.2
-  simp [section5BFalseAffidavitAdditionalEvidenceProvenanceFixture,
-    section5BFalseAffidavitDirectionProvenanceFixture] at hContext
-  rcases hContext with ⟨_, _, _, _, _, _, hArtifact, _⟩
-  norm_num at hArtifact
+  simp [Section5BAdditionalEvidenceAffidavitSourceLinked,
+    Section5BFalseAffidavitDocumentIdentityLinked,
+    Section5BFalseAffidavitOffence, Section5BFalseAffidavitContextMatchesRoute,
+    Section5BFalseAffidavitRouteContext.providerIdentity,
+    section5BFalseAffidavitAdditionalEvidenceProvenanceFixture,
+    section5BFalseAffidavitDirectionProvenanceFixture]
 
 /-- A different deponent in the source Form 26 capture is rejected even if
 the affidavit artifact and the rest of the transaction identifiers agree. -/
@@ -28300,12 +28348,12 @@ example : ¬ Section5BAdditionalEvidenceAffidavitSourceLinked
         providerAffidavitDeponentIdentity := 503
         providerAffidavitDeponentIdentityInCapture := 503
         providerAffidavitDeponentIdentityInCourtSubmission := 503 } } := by
-  intro h
-  have hContext := h.2.2
-  simp [section5BFalseAffidavitAdditionalEvidenceProvenanceFixture,
-    section5BFalseAffidavitDirectionProvenanceFixture] at hContext
-  rcases hContext with ⟨_, _, _, _, _, _, _, hDeponent⟩
-  norm_num at hDeponent
+  simp [Section5BAdditionalEvidenceAffidavitSourceLinked,
+    Section5BFalseAffidavitDocumentIdentityLinked,
+    Section5BFalseAffidavitOffence, Section5BFalseAffidavitContextMatchesRoute,
+    Section5BFalseAffidavitRouteContext.providerIdentity,
+    section5BFalseAffidavitAdditionalEvidenceProvenanceFixture,
+    section5BFalseAffidavitDirectionProvenanceFixture]
 
 def regulation20GoodCauseVariationOrder : Regulation20RemovalAndChallenge :=
   { regulation20ValidRemovalChallenge with
