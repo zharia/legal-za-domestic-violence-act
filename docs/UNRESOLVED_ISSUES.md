@@ -1738,3 +1738,8 @@ The response-time run [51854539506](https://github.com/zharia/legal-za-domestic-
 ### U-028 Form 18 response-time/calendar acceptance — 25 December 2026
 
 Exact-head full CI [51854827630](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51854827630) passed for `f30df15165eef57571391293fdfb5fcd9396ee74`, including model inventory. Form 18 response timestamps are now calendar-linked to the service-date anchor and checked against five ordinary court days or a validly extended ten. Remaining: prove the Form 19/Form 22 source join with positive/negative scenarios and ensure the extension/cancellation wrapper is the only evidence-grade route when those outcomes are relied upon.
+
+
+### U-028 — Form 19/Form 22 source provenance verification
+
+The source-evidence types and initial positive/negative fixtures have been added, but acceptance is pending exact-head CI. Remaining tests must reject substituted underlying application, direction, provider, service event and requested relief. The source packet must subsequently be composed into the s 5B(11)(a) response-time assessment; an abstract valid-extension predicate must not extend the deadline without the documentary Form 19/Form 22 chain. Source origin, authenticity, identity continuity, legal outcome and actual service remain distinct propositions.
