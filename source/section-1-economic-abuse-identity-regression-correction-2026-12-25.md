@@ -30,3 +30,8 @@ This correction closes only the identified regression-fixture inconsistency. Sec
 ## Follow-up fixture correction
 
 The first repair aligned the incident target with complainant `7001` but the positive fixture still used the base record's default `otherConductFallsWithinEconomicAbuseMeaning := False`. The executable inventory therefore continued to reject the positive example: the open residual route correctly requires an affirmative external characterisation. Both composition fixtures now explicitly set that field to `True`; the positive case uses target `7001`, while the negative identity case uses target `4`. This isolates the identity invariant while keeping the economic-abuse route genuinely qualifying. Follow-up commit: `b4ede34d4ce6c381027f57fd10e7ee61c94e3a58`. Exact-head CI [51771789884](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51771789884) queued; acceptance pending.
+
+
+## Exact-head acceptance
+
+The follow-up correction and all intervening formalisation changes through code head `c71f72ac834256b451846183d72eaec548761004` passed exact-head full CI in [run 51772188889](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51772188889), including the executable model inventory. The original identity mismatch and residual-route default were both corrected in the test fixture; no predicate was weakened.
