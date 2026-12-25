@@ -1786,3 +1786,7 @@ The latest run [51856098495](https://github.com/zharia/legal-za-domestic-violenc
 The Regulation 21–22 source model's parser errors have been corrected at `9cf7a3cd5878cf4532e47bb60a83be41467d0072`. This does not constitute acceptance; full Lean build and executable model inventory remain required.
 
 The Regulation 21–22 source regression suite now covers the main list publication/distribution identities and refund/payment identities, including the important case where an order exists but payment evidence does not. Exact-head CI is pending for `7036e7d67937dcb8be80725019cff2b80fc8f400`; do not accept until executable inventory passes.
+
+### U-028 — s 5B extension/source regression verification
+
+Run [51856366862](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51856366862) failed model inventory on the extension-period bound, Form 18 source unfolding, Form 19/Form 22 outcome reduction, cancellation-state equivalence and deadline `Valid` decision procedures. The code corrections are at `794f74bee7ea8337c172f8fc0b835d80d8d1574b`; exact-head CI is queued. The model semantics remain unchanged except for correcting the theorem's bound from equality to the already-defined maximum of five days.
