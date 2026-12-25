@@ -257,6 +257,85 @@ def ConstitutionSection35PostArrestCompliant
     ConstitutionSection35FirstAppearanceCompliant f.firstAppearance ∧
     ConstitutionSection35ReleaseCompliant f.release
 
+/-! ## Constitution s 35(2) — rights of detained persons -/
+
+structure ConstitutionSection35DetentionRightsFacts where
+  detainedPersonIdentity : Nat
+  reasonForDetentionPromptlyCommunicated : Prop
+  rightToChooseAndConsultLegalPractitionerRespected : Prop
+  legalPractitionerRightPromptlyExplained : Prop
+  substantialInjusticeWouldOtherwiseResultWithoutLegalAid : Prop
+  stateLegalPractitionerAssignedWhenRequired : Prop
+  stateLegalAidRightPromptlyExplainedWhenRequired : Prop
+  canChallengeLawfulnessInPersonBeforeCourt : Prop
+  detentionUnlawful : Prop
+  releasedIfDetentionUnlawful : Prop
+  conditionsConsistentWithHumanDignity : Prop
+  exerciseProvided : Prop
+  adequateAccommodationProvided : Prop
+  adequateNutritionProvided : Prop
+  readingMaterialProvided : Prop
+  medicalTreatmentProvided : Prop
+  communicationWithSpouseOrPartner : Prop
+  visitsFromSpouseOrPartner : Prop
+  communicationWithNextOfKin : Prop
+  visitsFromNextOfKin : Prop
+  communicationWithChosenReligiousCounsellor : Prop
+  visitsFromChosenReligiousCounsellor : Prop
+  communicationWithChosenMedicalPractitioner : Prop
+  visitsFromChosenMedicalPractitioner : Prop
+
+def ConstitutionSection35DetentionRightsCompliant
+    (f : ConstitutionSection35DetentionRightsFacts) : Prop :=
+  f.reasonForDetentionPromptlyCommunicated ∧
+    f.rightToChooseAndConsultLegalPractitionerRespected ∧
+    f.legalPractitionerRightPromptlyExplained ∧
+    (f.substantialInjusticeWouldOtherwiseResultWithoutLegalAid →
+      (f.stateLegalPractitionerAssignedWhenRequired ∧
+        f.stateLegalAidRightPromptlyExplainedWhenRequired)) ∧
+    f.canChallengeLawfulnessInPersonBeforeCourt ∧
+    (f.detentionUnlawful → f.releasedIfDetentionUnlawful) ∧
+    f.conditionsConsistentWithHumanDignity ∧
+    f.exerciseProvided ∧
+    f.adequateAccommodationProvided ∧
+    f.adequateNutritionProvided ∧
+    f.readingMaterialProvided ∧
+    f.medicalTreatmentProvided ∧
+    f.communicationWithSpouseOrPartner ∧
+    f.visitsFromSpouseOrPartner ∧
+    f.communicationWithNextOfKin ∧
+    f.visitsFromNextOfKin ∧
+    f.communicationWithChosenReligiousCounsellor ∧
+    f.visitsFromChosenReligiousCounsellor ∧
+    f.communicationWithChosenMedicalPractitioner ∧
+    f.visitsFromChosenMedicalPractitioner
+
+/-- Section 35(2) detention rights are bound to the respondent in the same
+section 3 arrest execution, not merely to an uncorrelated detention record. -/
+structure Section3ConstitutionalDetentionRightsLink where
+  execution : Section3ArrestExecutionLink
+  rights : ConstitutionSection35DetentionRightsFacts
+
+def Section3ConstitutionalDetentionRightsLinkedCompliant
+    (link : Section3ConstitutionalDetentionRightsLink) : Prop :=
+  Section3ArrestExecutionLinkedCompliant link.execution ∧
+    link.execution.arrestedRespondentIdentity =
+      link.rights.detainedPersonIdentity ∧
+    ConstitutionSection35DetentionRightsCompliant link.rights
+
+theorem section3_detention_rights_require_same_person
+    (link : Section3ConstitutionalDetentionRightsLink)
+    (h : Section3ConstitutionalDetentionRightsLinkedCompliant link) :
+    link.execution.arrestedRespondentIdentity =
+      link.rights.detainedPersonIdentity :=
+  h.2.1
+
+theorem section3_detention_rights_require_full_s35_2_compliance
+    (link : Section3ConstitutionalDetentionRightsLink)
+    (h : Section3ConstitutionalDetentionRightsLinkedCompliant link) :
+    ConstitutionSection35DetentionRightsCompliant link.rights :=
+  h.2.2
+
 /-- CPA s 50 and Constitution s 35(1)(d)–(f) are joined to the same
 respondent already recorded in the section 3 arrest execution. Their
 separate deadline and first-appearance predicates are not collapsed. -/
