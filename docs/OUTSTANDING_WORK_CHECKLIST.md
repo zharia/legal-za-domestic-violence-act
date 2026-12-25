@@ -2938,3 +2938,8 @@ The `.olderPerson` recipient route now requires an `OlderPersonStatus` with `qua
 ## A5 — Section 1 clerk definition → R.3282 directive 2(2) training participant (25 December 2026)
 
 `R3282ClerkTrainingParticipantLink` binds an individual annual-training register entry to the same DVA-defined clerk identity. It preserves both the appointed-clerk and appointed-assistant-clerk routes and requires the aggregate directive clerk-compliance/annual-training conditions plus an individual attendance record. Regressions reject identity mismatch, no qualifying appointment and missing attendance evidence. **Accepted:** exact-head full CI [51824841247](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51824841247) passed at code head `fd17c9a9f0f42aecfba18b4fc21f063a64341cbe`, including executable model inventory. U-103 resolved. R.3282 effectiveness and training adequacy remain external/evidential questions.
+
+
+## A5 — Section 1 court definition → section 4A application and notice decision (25 December 2026)
+
+`Section4ACourtDefinitionLink` requires the application court to match a `CourtQualification` satisfying `IsDvaCourt`; if a safety-monitoring notice is issued, its decision court must match the same application court. A no-notice outcome does not invent a decision event, and territorial jurisdiction remains a separate predicate. Positive/negative regressions cover same court, non-DVA court, identity mismatch, decision-court substitution and no-notice boundary. **Accepted:** exact-head full CI [51825814800](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51825814800) passed for code head `b06285fda89566095714b88adfee802f5e5e7518`, including executable model inventory. U-104 closed.
