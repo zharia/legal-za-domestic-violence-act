@@ -106,3 +106,6 @@ The four identified s 5B(11)(b) routes now have source joins:
 - s 5B(6)(c): `Section5BAdditionalEvidenceAffidavitSourceLinked` joins Form 26 affidavit/deponent to the Form 25 request and Regulation 32 service event.
 
 All four routes have positive and negative cross-model regression examples. Exact-head Lean CI and executable model-inventory verification remain pending. The implementation establishes identity continuity only, not authenticity, truth or admissibility. Next: verify, audit cross-route substitution, then continue the s 5B(11)(d) electronic-message provenance gap.
+
+
+The final fixture alignment for the s 5B(1)(b) route now makes the affidavit, affidavit-context and court-record context carry the same application, direction, service-event and provider identities as the source bundle. The s 5B(3)(b) application/decision identity record has also been extended to carry affidavit artefact/deponent and service-event copies. The four-route regression suite is in place; exact-head CI remains the acceptance gate.
