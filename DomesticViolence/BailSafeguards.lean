@@ -265,7 +265,7 @@ theorem section3_bail_link_requires_DVA_protection_order_on_bail
     (link : Section3CPASection60BailLink)
     (h : Section3CPASection60BailLinkedCompliant link) :
     CPASection60DVAProtectionOrderOnBailCompliant link.protectionOrderOnBail := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, hProtection⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, hProtection, _, _⟩
   exact hProtection
 
 /-! ## CPA s 68(1)(cA) and (eA): DVA protection-order bail-cancellation grounds
