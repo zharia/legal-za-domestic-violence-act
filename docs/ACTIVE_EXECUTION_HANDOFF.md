@@ -1648,3 +1648,6 @@ Regulation 34 now binds order/cost/means identities through the semantic join, s
 ### Regulations 35–37 semantic closure
 
 Added Regulation 35 negative tests for missing complainant coverage and missing Legal Aid Regulations 2017 import; added Regulation 36 conditional transitional tests for a preservable prior act and a case where no corresponding act existed. Regulation 37 commencement remains fixed at 2023-04-14. Test head `2497b35b6d3926072537eff3d3e43d363e8bf261`; exact-head CI pending.
+
+
+Regulation 34 financial-assistance source provenance is accepted: exact-head full CI `51862624419`, `51862775542` and `51862823345` passed. This includes the explicit no-order route and identity correspondence through order/cost/means source documents, artifacts and court-record copies, plus negative mismatched court-record identity tests. Continue with final audit of the regulations and unresolved Act-level evidence chains.
