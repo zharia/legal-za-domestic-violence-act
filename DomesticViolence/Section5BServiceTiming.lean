@@ -225,10 +225,9 @@ def Section5BCalendarVerifiedFailureToFurnish
     f.directionIdentity = f.serviceDirectionIdentity ∧
     f.serviceEventIdentity = f.calendarServiceEventIdentity
 
-/-- The calendar-verified s 5B(11)(a) route projects into the existing s 17(3)
-offence interface. The abstract-clock compatibility projection above remains
-available for older callers but is not the calendar-verified route. -/
-def section5BCalendarVerifiedSection17OffenceFacts
+/-- The s 5B(11)(a) offence projection requires the calendar-verified
+response clock; the abstract scalar timing predicate alone is insufficient. -/
+def section5BSection17OffenceFacts
     (f : Section5BCalendarVerifiedFailureAssessment) : Section17ECSPOffenceFacts :=
   { actor := f.failure.actor
     failure := .failureToProvideRequiredInformationInTime
@@ -238,10 +237,10 @@ def section5BCalendarVerifiedSection17OffenceFacts
     removalOrDisablingOrderNotCompliedWith := False
     respondentNotNotifiedWithin48Hours := False }
 
-theorem section5b_calendar_verified_failure_projects_to_section17
+theorem section5b_failure_to_furnish_projects_to_section17
     (f : Section5BCalendarVerifiedFailureAssessment) :
     Section17ECSPOffenceCommitted
-      (section5BCalendarVerifiedSection17OffenceFacts f) ↔
+      (section5BSection17OffenceFacts f) ↔
         Section5BCalendarVerifiedFailureToFurnish f := by
   rfl
 
@@ -363,24 +362,6 @@ example :
     Section5BDirectionServed, Section5BDirectionServiceCompliant,
     Section5BServiceLinkedExtensionPermitted, Section5BExtensionPermitted,
     hCount, hValid]
-
-/-- The s 5B(11)(a) assessment projects into the existing s 17(3) actor- and
-failure-specific offence interface without collapsing the other three routes. -/
-def section5BSection17OffenceFacts
-    (f : Section5BFailureToFurnishAssessment) : Section17ECSPOffenceFacts :=
-  { actor := f.actor
-    failure := .failureToProvideRequiredInformationInTime
-    requiredInformationNotProvidedWithinFiveDaysOrExtension :=
-      Section5BFailureToFurnishInTime f
-    materiallyFalseStatementInSpecifiedAffidavit := False
-    removalOrDisablingOrderNotCompliedWith := False
-    respondentNotNotifiedWithin48Hours := False }
-
-theorem section5b_failure_to_furnish_projects_to_section17
-    (f : Section5BFailureToFurnishAssessment) :
-    Section17ECSPOffenceCommitted (section5BSection17OffenceFacts f) ↔
-      Section5BFailureToFurnishInTime f := by
-  rfl
 
 /-- Five ordinary court days from completed service is not yet a failure. -/
 example :
