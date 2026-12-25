@@ -2274,6 +2274,144 @@ def Regulation28IntegratedNoticeCompliant
   Regulation28IdentityLinked j ∧
   Regulation28WarrantIssueLawful j.warrant
 
+
+
+/-- Source provenance for Regulation 28's Form 36 notice, ICMS capture,
+prosecutor-docket filing, copy to the protection-order clerk, respondent
+handover/explanation certificates and duplicate notice used for the
+discretionary warrant gateway. -/
+structure Regulation28NoticeSourceEvidence where
+  noticeDocumentIdentity : Nat
+  noticeDocumentIdentityInDocket : Nat
+  noticeArtifactIdentity : Nat
+  noticeArtifactIdentityInDocket : Nat
+  duplicateNoticeDocumentIdentity : Nat
+  duplicateNoticeDocumentIdentityInCourtRecord : Nat
+  duplicateNoticeArtifactIdentity : Nat
+  duplicateNoticeArtifactIdentityInCourtRecord : Nat
+  handingCertificateDocumentIdentity : Nat
+  handingCertificateArtifactIdentity : Nat
+  explanationCertificateDocumentIdentity : Nat
+  explanationCertificateArtifactIdentity : Nat
+  noticeIdentity : Nat
+  noticeIdentityInICMS : Nat
+  noticeIdentityInDocket : Nat
+  noticeIdentityInClerkCopy : Nat
+  noticeIdentityInDuplicate : Nat
+  caseIdentity : Nat
+  caseIdentityInNotice : Nat
+  caseIdentityInDocket : Nat
+  caseIdentityInClerkCopy : Nat
+  respondentIdentity : Nat
+  respondentIdentityInNotice : Nat
+  respondentIdentityInHandingCertificate : Nat
+  respondentIdentityInDuplicateNotice : Nat
+  policeMemberIdentity : Nat
+  policeMemberIdentityInHandingCertificate : Nat
+  policeMemberIdentityInExplanationCertificate : Nat
+  hearingIdentity : Nat
+  hearingIdentityInNotice : Nat
+  hearingIdentityInDocket : Nat
+  icmsCaptureRecordIdentity : Nat
+  prosecutorDocketFilingRecordIdentity : Nat
+  clerkCopyDispatchRecordIdentity : Nat
+  duplicateNoticeRecordIdentity : Nat
+  hearingDay : Nat
+  docketFilingDay : Nat
+  noticeSourceOriginRecorded : Prop
+  noticeAuthenticityAssessmentRecorded : Prop
+  duplicateNoticeSourceOriginRecorded : Prop
+  duplicateNoticeAuthenticityAssessmentRecorded : Prop
+  handingCertificateSourceOriginRecorded : Prop
+  handingCertificateAuthenticityAssessmentRecorded : Prop
+  explanationCertificateSourceOriginRecorded : Prop
+  explanationCertificateAuthenticityAssessmentRecorded : Prop
+  icmsCaptureSourceOriginRecorded : Prop
+  docketFilingSourceOriginRecorded : Prop
+  clerkCopyDispatchSourceOriginRecorded : Prop
+  noticeArtifactMatchesDocket : Prop
+  duplicateNoticeArtifactMatchesCourtRecord : Prop
+  handingCertificateMatchesNoticeAndRespondent : Prop
+  explanationCertificateMatchesPoliceMember : Prop
+  duplicateNoticeShowsOriginalHandedToRespondent : Prop
+  duplicateNoticeShowsFailureToAppear : Prop
+  duplicateNoticeShowsFailureToRemain : Prop
+
+def Regulation28NoticeSourceEvidenceLinked
+    (join : Regulation28IntegratedNotice)
+    (source : Regulation28NoticeSourceEvidence) : Prop :=
+  Regulation28IntegratedNoticeCompliant join ∧
+  0 < source.noticeDocumentIdentity ∧
+  source.noticeDocumentIdentity = source.noticeDocumentIdentityInDocket ∧
+  0 < source.noticeArtifactIdentity ∧
+  source.noticeArtifactIdentity = source.noticeArtifactIdentityInDocket ∧
+  0 < source.duplicateNoticeDocumentIdentity ∧
+  source.duplicateNoticeDocumentIdentity =
+    source.duplicateNoticeDocumentIdentityInCourtRecord ∧
+  0 < source.duplicateNoticeArtifactIdentity ∧
+  source.duplicateNoticeArtifactIdentity =
+    source.duplicateNoticeArtifactIdentityInCourtRecord ∧
+  0 < source.handingCertificateDocumentIdentity ∧
+  0 < source.handingCertificateArtifactIdentity ∧
+  0 < source.explanationCertificateDocumentIdentity ∧
+  0 < source.explanationCertificateArtifactIdentity ∧
+  0 < source.noticeIdentity ∧
+  source.noticeIdentity = join.identity.noticeIdentity ∧
+  source.noticeIdentity = source.noticeIdentityInICMS ∧
+  source.noticeIdentity = source.noticeIdentityInDocket ∧
+  source.noticeIdentity = source.noticeIdentityInClerkCopy ∧
+  source.noticeIdentity = source.noticeIdentityInDuplicate ∧
+  0 < source.caseIdentity ∧
+  source.caseIdentity = join.identity.caseIdentity ∧
+  source.caseIdentity = source.caseIdentityInNotice ∧
+  source.caseIdentity = source.caseIdentityInDocket ∧
+  source.caseIdentity = source.caseIdentityInClerkCopy ∧
+  0 < source.respondentIdentity ∧
+  source.respondentIdentity = join.identity.respondentIdentity ∧
+  source.respondentIdentity = source.respondentIdentityInNotice ∧
+  source.respondentIdentity = source.respondentIdentityInHandingCertificate ∧
+  source.respondentIdentity = source.respondentIdentityInDuplicateNotice ∧
+  0 < source.policeMemberIdentity ∧
+  source.policeMemberIdentity = join.identity.policeMemberIdentity ∧
+  source.policeMemberIdentity = source.policeMemberIdentityInHandingCertificate ∧
+  source.policeMemberIdentity = source.policeMemberIdentityInExplanationCertificate ∧
+  0 < source.hearingIdentity ∧
+  source.hearingIdentity = join.identity.hearingIdentity ∧
+  source.hearingIdentity = source.hearingIdentityInNotice ∧
+  source.hearingIdentity = source.hearingIdentityInDocket ∧
+  0 < source.icmsCaptureRecordIdentity ∧
+  0 < source.prosecutorDocketFilingRecordIdentity ∧
+  0 < source.clerkCopyDispatchRecordIdentity ∧
+  0 < source.duplicateNoticeRecordIdentity ∧
+  source.icmsCaptureRecordIdentity ≠ source.prosecutorDocketFilingRecordIdentity ∧
+  source.icmsCaptureRecordIdentity ≠ source.clerkCopyDispatchRecordIdentity ∧
+  source.icmsCaptureRecordIdentity ≠ source.duplicateNoticeRecordIdentity ∧
+  source.prosecutorDocketFilingRecordIdentity ≠ source.clerkCopyDispatchRecordIdentity ∧
+  source.prosecutorDocketFilingRecordIdentity ≠ source.duplicateNoticeRecordIdentity ∧
+  source.clerkCopyDispatchRecordIdentity ≠ source.duplicateNoticeRecordIdentity ∧
+  source.docketFilingDay ≤ source.hearingDay ∧
+  source.noticeSourceOriginRecorded ∧
+  source.noticeAuthenticityAssessmentRecorded ∧
+  source.duplicateNoticeSourceOriginRecorded ∧
+  source.duplicateNoticeAuthenticityAssessmentRecorded ∧
+  source.handingCertificateSourceOriginRecorded ∧
+  source.handingCertificateAuthenticityAssessmentRecorded ∧
+  source.explanationCertificateSourceOriginRecorded ∧
+  source.explanationCertificateAuthenticityAssessmentRecorded ∧
+  source.icmsCaptureSourceOriginRecorded ∧
+  source.docketFilingSourceOriginRecorded ∧
+  source.clerkCopyDispatchSourceOriginRecorded ∧
+  source.noticeArtifactMatchesDocket ∧
+  source.duplicateNoticeArtifactMatchesCourtRecord ∧
+  source.handingCertificateMatchesNoticeAndRespondent ∧
+  source.explanationCertificateMatchesPoliceMember ∧
+  source.duplicateNoticeShowsOriginalHandedToRespondent =
+    join.warrant.duplicateNoticeShowsOriginalHandedToRespondent ∧
+  source.duplicateNoticeShowsFailureToAppear =
+    join.warrant.duplicateNoticeShowsFailureToAppearAtSpecifiedPlaceDateTime ∧
+  source.duplicateNoticeShowsFailureToRemain =
+    join.warrant.duplicateNoticeShowsFailureToRemain
+
 inductive Regulation30ApplicantRole
   | complainant
   | respondent
