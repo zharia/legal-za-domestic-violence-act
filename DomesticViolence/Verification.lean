@@ -28634,8 +28634,9 @@ def section5BRegulation20VariationLifecycleFixture :
     form24Challenge := some section5BRegulation20Form24Challenge
     form27VariationService := some section5BRegulation20Form27VariationService }
 
-example : Section5BRemovalOrderRegulation20LifecycleLinked
-    section5BRegulation20VariationLifecycleFixture := by
+theorem section5BRegulation20VariationLifecycleLinked :
+    Section5BRemovalOrderRegulation20LifecycleLinked
+      section5BRegulation20VariationLifecycleFixture := by
   simp [Section5BRemovalOrderRegulation20LifecycleLinked,
     Section5BRemovalOrderIssuanceEventLinked,
     Section5BRemovalCommandEventIdentityLinked,
@@ -28871,8 +28872,9 @@ def section5BRegulation20OriginalNoChallengeFixture :
     form24Challenge := none
     form27VariationService := none }
 
-example : Section5BRemovalOrderRegulation20LifecycleLinked
-    section5BRegulation20OriginalNoChallengeFixture := by
+theorem section5BRegulation20OriginalNoChallengeLinked :
+    Section5BRemovalOrderRegulation20LifecycleLinked
+      section5BRegulation20OriginalNoChallengeFixture := by
   simp [Section5BRemovalOrderRegulation20LifecycleLinked,
     Section5BRemovalOrderIssuanceEventLinked,
     Section5BRemovalCommandEventIdentityLinked,
@@ -28899,6 +28901,134 @@ example : Section5BRemovalOrderRegulation20LifecycleLinked
     section5BRemovalCommandEventFixture,
     section5BOriginalRemovalFailureFixture,
     section5BRegulation20OriginalNoChallengeFixture]
+
+def section5BOriginalOrderSourceEvidence :
+    Regulation20CourtInstrumentSourceEvidence :=
+  { sourceDocumentIdentity := 9101
+    sourceDocumentIdentityInCourtRecord := 9101
+    sourceArtifactIdentity := 23010
+    sourceArtifactIdentityInCourtRecord := 23010
+    instrumentIdentity := 401
+    instrumentIdentityInCourtRecord := 401
+    parentInstrumentIdentity := none
+    parentInstrumentIdentityInCourtRecord := none
+    communicationIdentity := 301
+    communicationIdentityInCourtRecord := 301
+    removalTermsIdentity := 701
+    removalTermsIdentityInCourtRecord := 701
+    issuingCourtIdentity := 91
+    issuingCourtIdentityInCourtRecord := 91
+    issuingJudicialOfficerIdentity := 92
+    issuingJudicialOfficerIdentityInCourtRecord := 92
+    sourceOriginRecorded := True
+    authenticityAssessmentRecorded := True
+    sourceArtifactMatchesCourtRecord := True
+    issuanceRecordMatchesCourtRecord := True }
+
+def section5BVariationOrderSourceEvidence :
+    Regulation20CourtInstrumentSourceEvidence :=
+  { sourceDocumentIdentity := 9201
+    sourceDocumentIdentityInCourtRecord := 9201
+    sourceArtifactIdentity := 27010
+    sourceArtifactIdentityInCourtRecord := 27010
+    instrumentIdentity := 402
+    instrumentIdentityInCourtRecord := 402
+    parentInstrumentIdentity := some 401
+    parentInstrumentIdentityInCourtRecord := some 401
+    communicationIdentity := 301
+    communicationIdentityInCourtRecord := 301
+    removalTermsIdentity := 702
+    removalTermsIdentityInCourtRecord := 702
+    issuingCourtIdentity := 91
+    issuingCourtIdentityInCourtRecord := 91
+    issuingJudicialOfficerIdentity := 93
+    issuingJudicialOfficerIdentityInCourtRecord := 93
+    sourceOriginRecorded := True
+    authenticityAssessmentRecorded := True
+    sourceArtifactMatchesCourtRecord := True
+    issuanceRecordMatchesCourtRecord := True }
+
+def section5BRegulation20VariationSourceProvenanceFixture :
+    Section5BRemovalOrderRegulation20SourceProvenanceLink :=
+  { lifecycle := section5BRegulation20VariationLifecycleFixture
+    originalOrderSource := section5BOriginalOrderSourceEvidence
+    variationOrderSource := some section5BVariationOrderSourceEvidence }
+
+def section5BRegulation20OriginalSourceProvenanceFixture :
+    Section5BRemovalOrderRegulation20SourceProvenanceLink :=
+  { lifecycle := section5BRegulation20OriginalNoChallengeFixture
+    originalOrderSource := section5BOriginalOrderSourceEvidence
+    variationOrderSource := none }
+
+example : Section5BRemovalOrderRegulation20SourceProvenanceLinked
+    section5BRegulation20VariationSourceProvenanceFixture := by
+  unfold Section5BRemovalOrderRegulation20SourceProvenanceLinked
+  refine ⟨section5BRegulation20VariationLifecycleLinked, ?_, rfl, rfl, rfl, rfl, ?_⟩
+  · simp [Regulation20CourtInstrumentSourceEvidenceLinked,
+      section5BOriginalOrderSourceEvidence]
+  · simp [section5BRegulation20VariationSourceProvenanceFixture,
+      section5BVariationOrderSourceEvidence,
+      Regulation20CourtInstrumentSourceEvidenceLinked]
+
+example : Section5BRemovalOrderRegulation20SourceProvenanceLinked
+    section5BRegulation20OriginalSourceProvenanceFixture := by
+  unfold Section5BRemovalOrderRegulation20SourceProvenanceLinked
+  refine ⟨section5BRegulation20OriginalNoChallengeLinked, ?_, rfl, rfl, rfl, rfl, rfl⟩
+  simp [Regulation20CourtInstrumentSourceEvidenceLinked,
+    section5BOriginalOrderSourceEvidence]
+
+/-- The source artifact must be the same artifact recorded in Form 23;
+matching order and term numbers cannot substitute another document. -/
+example : ¬ Section5BRemovalOrderRegulation20SourceProvenanceLinked
+    { section5BRegulation20VariationSourceProvenanceFixture with
+      originalOrderSource := {
+        section5BOriginalOrderSourceEvidence with
+        sourceArtifactIdentity := 999
+        sourceArtifactIdentityInCourtRecord := 999 } } := by
+  simp [Section5BRemovalOrderRegulation20SourceProvenanceLinked,
+    section5BRegulation20VariationSourceProvenanceFixture,
+    section5BOriginalOrderSourceEvidence,
+    section5BVariationOrderSourceEvidence,
+    Regulation20CourtInstrumentSourceEvidenceLinked]
+
+/-- A Form 27 source record must identify the original order as its parent. -/
+example : ¬ Section5BRemovalOrderRegulation20SourceProvenanceLinked
+    { section5BRegulation20VariationSourceProvenanceFixture with
+      variationOrderSource := some {
+        section5BVariationOrderSourceEvidence with
+        parentInstrumentIdentity := some 499
+        parentInstrumentIdentityInCourtRecord := some 499 } } := by
+  simp [Section5BRemovalOrderRegulation20SourceProvenanceLinked,
+    section5BRegulation20VariationSourceProvenanceFixture,
+    section5BOriginalOrderSourceEvidence,
+    section5BVariationOrderSourceEvidence,
+    Regulation20CourtInstrumentSourceEvidenceLinked]
+
+/-- A source record without an explicit authenticity assessment is not
+accepted as a completed provenance packet. -/
+example : ¬ Section5BRemovalOrderRegulation20SourceProvenanceLinked
+    { section5BRegulation20VariationSourceProvenanceFixture with
+      originalOrderSource := {
+        section5BOriginalOrderSourceEvidence with
+        authenticityAssessmentRecorded := False } } := by
+  simp [Section5BRemovalOrderRegulation20SourceProvenanceLinked,
+    section5BRegulation20VariationSourceProvenanceFixture,
+    section5BOriginalOrderSourceEvidence,
+    section5BVariationOrderSourceEvidence,
+    Regulation20CourtInstrumentSourceEvidenceLinked]
+
+/-- A court-record source-document reference must match the referenced
+source document itself. -/
+example : ¬ Section5BRemovalOrderRegulation20SourceProvenanceLinked
+    { section5BRegulation20VariationSourceProvenanceFixture with
+      variationOrderSource := some {
+        section5BVariationOrderSourceEvidence with
+        sourceDocumentIdentityInCourtRecord := 999 } } := by
+  simp [Section5BRemovalOrderRegulation20SourceProvenanceLinked,
+    section5BRegulation20VariationSourceProvenanceFixture,
+    section5BOriginalOrderSourceEvidence,
+    section5BVariationOrderSourceEvidence,
+    Regulation20CourtInstrumentSourceEvidenceLinked]
 
 /-- A challenge record cannot be omitted while the Form 23 facts say that
 the provider actually challenged the original order. -/
