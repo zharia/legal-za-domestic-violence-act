@@ -1656,46 +1656,26 @@ Regulation 34 financial-assistance source provenance is accepted: exact-head ful
 Regulations 35–37 semantic regression suite passed exact-head full CI `51862966106`. Regulation 35 scope/import negatives and Regulation 36 conditional transitional preservation are verified; Regulation 37 commencement remains 2023-04-14. Next outstanding Regulation-level source work: operational provenance for Regulations 21–22 (provider-list publication/distribution and State refund/payment records).
 
 
-### Regulations 21–22 operational source provenance
+### Regulations 21–22 operational source provenance — current state
 
-Reg 21 source evidence now extends the existing Act-linked join: list/version publication and website capture, Justice DG distribution, actual email or hand-delivery evidence, conditional provider-change notice, published amendment and Act s 5B(8) list-content correspondence. The earlier duplicate source model was removed; the existing join is authoritative.
+**Regulation 22 — accepted.** The Form 28/State-payment source model passed exact-head full CI 51866879550 and 51866913659. It distinguishes:
+- no order: source packet explicitly none;
+- refund order made, no refund payment yet: order and State-payment evidence present, refund-payment identities and provenance absent;
+- no refund to State: no actual refund transaction is fabricated;
+- actual refund paid: payment record, artifact and transaction identities, amount, recipient, source origin and authenticity are linked to the order and underlying State payment.
 
-Reg 22 has an additional detailed Form 28/State-payment source join, with optional actual refund-payment evidence and a strict no-refund branch. The order is not treated as proof of actual refund payment. Exact-head runs `51864175572`, `51864203207`, `51864249120`, `51864297769`, `51864326924` pending. The next step is to resolve any inventory failures and accept only a complete exact-head run.
+Negative regressions reject source identity substitutions, missing record/artifact/transaction identities, fabricated payment evidence and amount/recipient mismatches.
 
+**Regulation 21 — source model implemented; latest refinement under verification.** The existing Act-linked provider-list join now links:
+- list identity/version and content to the Act s 5B(8) provider facts;
+- Communications DG website ownership and archived publication capture;
+- list publication artifact to the capture and repository record;
+- distribution list/version, sender, Justice DG recipient and actual email or hand-delivery evidence;
+- conditional written provider-change notice, provider and changed-particulars identity;
+- explicit absence of change-notice records when no particulars changed.
 
-### Regulation 21–22 operational evidence — reconciliation and conditional absence
+Website-owner-to-Communications-DG correspondence passed exact-head CI 51867081738. The subsequent archived-capture-to-exact-website identity refinement and its negative substitution test are running in https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51867286177. Do not mark Regulation 21 accepted until that exact-head run passes.
 
-Initial Reg 21–22 inventory attempts failed because a stale duplicate Reg 22 source-evidence model and six old fixtures remained beside the comprehensive Form 28/State-payment model. Removed that obsolete model and fixture set. Then changed the authoritative Form 28 source argument to `Option Regulation22RefundOrderSourceEvidence`: order-made requires a complete source packet; no-order requires `none`. Added regressions for explicit absence and rejection of a source packet when no order exists. Commits `a802bd6523185e8edafee9993b77707d21198c51`, `4577ceaf87d25598bfafec9cc7804f440c64cc41`, `cbba20e8c785a4c716a107c17a24f4d3a7199b11`, `f850e55c92c8a0913a14636568a2136143c34832`. Exact-head runs `51865546945` and `51865611884` pending.
+Latest source commits: 4428f28693913f682d3348e7cb0e6284bc8b6c3c, 7e4b4069f16b872b4825ecff855d26effa9d5d9a.
 
-
-Regulation 21 fixture now records list-level source origin and authenticity. Added positive no-particulars-change case with explicit absence of change notice/artifacts, plus negative rejection of an invented notice. Heads `ebc35c26d34d5866681f74901a0859ea919a6545` and `7bf0a779e19ba3704fb812d128e5fe18e492bbce`; exact-head CI pending.
-
-
-Regulation 21/22 source reconciliation passed exact-head run `51865815667`. Subsequent additions are not yet accepted: Reg 21 no-change/absent-notice scenario (`7bf0a779e19ba3704fb812d128e5fe18e492bbce`) and Reg 22 no-refund-to-State plus Form 28 court-record and payment-artifact mismatch regressions (`624417d7b329c3dcc92dbb94b3315baf483a1212`).
-
-
-Regulation 21 no-change/absent-notice regressions passed exact-head CI `51865914090`. Reg 22 now also has negative tests for observed refund payments missing their record or artifact identity (`42f97aea44878c7118d3021148b8f02cb1aae3df`); exact-head verification pending.
-
-
-Regulation 22 now distinguishes an issued refund order from actual payment: the order may exist while payment evidence remains explicitly absent. The no-payment branch rejects record/artifact/amount/recipient identities and provenance flags. Positive and negative fixtures added; exact-head CI pending for `49c6d7d88783b771e0b64898e02aec0db791eb24` and `98bfb46bbfc1250dc5ee5944793145591333c05f`.
-
-
-Regulation 22 no-refund proof correction: explicitly unfold the composite `regulation22NoRefundToState` fixture before simplifying the evidence predicate. This addresses proof reduction, not a change to legal semantics. Commit `517acdba197c4d3fd67440784fdb8059de3b2222`; exact-head CI pending.
-
-
-Regulation 22 actual refund-payment evidence now requires a transaction identity as well as a record and artifact. The transaction reference must be absent on no-payment and not-yet-paid routes. Positive/negative fixtures updated; exact-head CI pending for `80238eed1215cabbd4f24d6d12806d4b3aa1625e`, `a9a47d686c03c15933f19adf57269f7eb9184920`, `a17512440df84cad848c1c116397da7dcdcb21b3`.
-
-
-Reg 22 no-refund proof root cause: source tests forward-referenced a later semantic join, causing Lean to treat the name as a local variable. Added a source-specific no-refund join fixture before the source tests and unfolded it in both proofs. Commits `2d9eb7a51269407348d7e5020db35952a1f085eb`, `1acf0ca678d8dd276c6574766f14f9c57602bcda`; exact-head CI pending.
-
-
-Regulation 21 publication provenance now binds the publication website's owning authority to the Communications DG; added a negative website-owner substitution regression. Commits `8d491608501cecb6831bd971e431e3944f8c3aff`, `24ea60cddd7ce4c5d301dde2e4cfc935b950c33c`; exact-head CI pending.
-
-
-Regulation 22 source provenance is accepted by exact-head full CI `51866879550` and `51866913659`: Form 28 evidence is conditional on an order, no-order is explicit absence, no-refund and not-yet-paid routes carry no actual payment record, and observed payment requires record/artifact/transaction identity plus amount/recipient/authenticity correspondence. The subsequent Reg 21 website-owner refinement remains pending.
-
-
-Regulation 21 publication capture now explicitly names the website it captures, and that website must match the one owned by the Communications DG. Negative capture-website substitution test added; exact-head CI pending for `4428f28693913f682d3348e7cb0e6284bc8b6c3c` and `7e4b4069f16b872b4825ecff855d26effa9d5d9a`.
-
-
-Regulation 21 website-owner-to-Communications-DG correspondence passed exact-head full CI `51867081738`. The follow-on requirement that the archived capture identify that exact website is still awaiting exact-head verification in `51867286177`.
+**Next target after acceptance:** continue the Act-level documentary chain for s 5B(11)(a), especially direction, service, transmission, provider response and the evidential distinction between attempted transmission and confirmed delivery.
