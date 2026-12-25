@@ -117,19 +117,19 @@ theorem section3_bail_link_requires_safety_considerations
     (link : Section3CPASection60BailLink)
     (h : Section3CPASection60BailLinkedCompliant link) :
     CPASection60SafetyConsiderationsCompliant link.safety :=
-  h.2.2.2.2.1
+  h.2.2.2.2.2.1
 
 theorem section3_bail_link_requires_general_risk_compliance
     (link : Section3CPASection60BailLink)
     (h : Section3CPASection60BailLinkedCompliant link) :
     CPASection60BailGrantCompliant link.generalRiskGrounds :=
-  h.2.2.2.2.2.2
+  h.2.2.2.2.2.2.2
 
 theorem section3_bail_link_requires_schedule6_merits_compliance
     (link : Section3CPASection60BailLink)
     (h : Section3CPASection60BailLinkedCompliant link) :
     CPASection60Schedule6BailCompliant link.schedule6 :=
-  h.2.2.2.2.2
+  h.2.2.2.2.2.2.1
 
 /-! ## CPA s 68(1)(cA) and (eA): DVA protection-order bail-cancellation grounds
 
