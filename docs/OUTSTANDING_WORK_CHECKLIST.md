@@ -3409,3 +3409,11 @@ Regulation 23 actor proof correction: [x] unfold `IsRegulation32HandServiceActor
 - [x] Add positive source-linked service fixtures and a collapsed-event negative regression.
 - [ ] Exact-head CI for `539724559f344fd8cb59449dfc7a825acb13b89f`.
 - [ ] Add Regulation 24 Form 40/Form 41/Form 42 alternative-service source provenance.
+
+
+Regulation 24 alternative-service source evidence:
+- [x] Separate Form 40 non-service return, Form 41 request, Form 42 court order and requester notification.
+- [x] Tie Form 40/Form 41 artifacts to ICMS capture and repository; Form 42 to court record.
+- [x] Tie party, requester, case, interim order, non-service event, request and order identities.
+- [x] Positive source packet and wrong requester regression.
+- [ ] Exact-head CI for `05c5f0f5c2f067dbb0a88f9c425994669906fc3c`.
