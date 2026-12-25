@@ -1529,3 +1529,8 @@ The respondent definition's third-party-use limb is now joined to the separate t
 
 
 **Verification follow-up:** the first identity-only fixture correction still left the economic-abuse residual-route evidence false by default. The positive and negative identity fixtures now both explicitly supply qualifying residual-conduct evidence, isolating the target identity check. Follow-up commit `b4ede34d4ce6c381027f57fd10e7ee61c94e3a58`; exact-head CI [51771789884](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51771789884) queued.
+
+
+## Section 1 B1 source-unit reconciliation — 25 December 2026
+
+The B1 nested-source and locator ledgers now mark 15 additional section 1 units reconciled: the public-health-official definition's cumulative employment/designation limbs; respondent direct-commission OR third-party-use routes; third-party actor outsider, respondent-link and commission OR aiding structure; weapon paragraph (a)/(b) alternatives; and s 1(2)'s parent/child hierarchy. Source-only reconciliation is distinguished from semantic closure: s 1(2)(a) and (b) remain open for formalisation; s 1(2)(c) now has a same-respondent/same-complainant attribution join. Full Lean build passed on code head `c71f72ac834256b451846183d72eaec548761004`; executable inventory is still running in [51772188889](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51772188889). See [source record](source/section-1-respondent-third-party-attribution-identity-link-2026-12-25.md).
