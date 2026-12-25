@@ -1987,3 +1987,6 @@ Regulation 21 source fixture was missing list-level source-origin/authenticity v
 
 
 The corrected Reg 21/22 baseline passed exact-head CI `51865815667`. Follow-on tests for Reg 21 no-change and Reg 22 no-refund-to-State/source identity mismatches remain pending exact-head verification (`7bf0a779e19ba3704fb812d128e5fe18e492bbce`, `624417d7b329c3dcc92dbb94b3315baf483a1212`).
+
+
+Regulation 21 no-change route passed exact-head CI `51865914090`. Regulation 22 observed-refund missing-record/missing-artifact regressions are added but await exact-head CI (`42f97aea44878c7118d3021148b8f02cb1aae3df`).
