@@ -772,9 +772,13 @@ def Section5BRemovalCommandEventIdentityLinked
 def section5BRemovalCommandEventSection17OffenceFacts
     (link : Section5BRemovalCommandEventIdentityLink) :
     Section17ECSPOffenceFacts :=
-  section5BRemovalCommandSection17OffenceFacts link.assessment |>.copy
-    (removalOrDisablingOrderNotCompliedWith :=
-      Section5BRemovalCommandEventIdentityLinked link)
+  { actor := link.assessment.actor
+    failure := .failureToComplyWithRemovalOrDisablingOrder
+    requiredInformationNotProvidedWithinFiveDaysOrExtension := False
+    materiallyFalseStatementInSpecifiedAffidavit := False
+    removalOrDisablingOrderNotCompliedWith :=
+      Section5BRemovalCommandEventIdentityLinked link
+    respondentNotNotifiedWithin48Hours := False }
 
 theorem section5b_removal_command_event_projects_to_section17
     (link : Section5BRemovalCommandEventIdentityLink) :
@@ -859,7 +863,7 @@ example : ¬ Section5BRemovalCommandEventIdentityLinked
     { section5BRemovalCommandEventFixture with
       issuedCommunicationIdentity := 302 } := by
   simp [Section5BRemovalCommandEventIdentityLinked,
-    section5BRemovalOrderProviderIdentityLinked,
+    Section5BRemovalOrderProviderIdentityLinked,
     Section5BRemovalOrderDuty,
     Section5BRemovalCommandIdentityLinked,
     Section5BRemovalCommandNotCompliedWith,
