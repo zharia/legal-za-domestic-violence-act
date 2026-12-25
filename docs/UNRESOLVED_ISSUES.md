@@ -1948,3 +1948,8 @@ The first financial-assistance source packet is implemented with an identity-bou
 ### Regulation 34 artifact-to-subject identity
 
 The source predicate now binds the order, cost evidence and means-proof identities inside their respective documents/artifacts, not merely their file IDs. Exact-head verification pending in `51862258768` and `51862283312`.
+
+
+### Regulation 34 verification fixture correction
+
+The initial CI exposed forward references and missing fixture values for the newly added identity-to-artifact fields. The suite has been moved after semantic fixture declarations and all identity fields populated. The no-order proof now unfolds its base source fixture. Exact-head CI pending for `195fab933960ccb3587886dfdcc1c0aebf122961` and `cd74fe20e088b346e99df68b20e14a26164f98b9`.
