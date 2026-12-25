@@ -37,6 +37,7 @@ def Section3MayArrest (f : Section3ArrestFacts) : Prop :=
   f.peaceOfficer ∧ f.attendsSceneOfDomesticViolence ∧
   f.reasonableSuspicionAssessment.decisionMaker = .peaceOfficer ∧
   f.reasonableSuspicionAssessment.reasonableSuspicionFound ∧
+  f.reasonableSuspicionAssessment.basis.Supported ∧
   f.offenceUnderAnyLaw
 
 /-- Section 3(2): mandatory arrest has a distinct reasonable-belief threshold
@@ -46,6 +47,7 @@ def Section3MustArrest (f : Section3ArrestFacts) : Prop :=
   f.respondentAtScene ∧
   f.reasonableGroundsBeliefAssessment.decisionMaker = .peaceOfficer ∧
   f.reasonableGroundsBeliefAssessment.reasonableBeliefFound ∧
+  f.reasonableGroundsBeliefAssessment.basis.Supported ∧
   f.offenceContainsElementOfViolenceAgainstComplainant
 
 /-- Section 3(1)-(2): when either arrest route is exercised, the peace
