@@ -1899,3 +1899,8 @@ Accepted by exact-head full CI `51860764436` for `f1f4e1f58ad218b03d7c4e9cb27069
 ### Regulation 29 status
 
 The Form 37/dual-service source packet is implemented. First CI `51860984972` failed during Lean toolchain installation; no code validation occurred. Exact-head rerun `51861016427` is queued. Do not classify the infrastructure failure as a Lean model failure.
+
+
+### Regulation 30 status
+
+The Form 38 application source packet is implemented, including clerk filing and forwarded-copy provenance, recipient identity and distinct record IDs. Exact-head verification pending for runs `51861155604` and `51861191125`.
