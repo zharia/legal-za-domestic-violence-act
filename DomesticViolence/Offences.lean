@@ -381,6 +381,18 @@ def Section17ECSPOffenceCommitted
   | .failureToNotifyRespondentWithin48Hours =>
       f.respondentNotNotifiedWithin48Hours
 
+/-- Section 17(3) applies the s 5B(11)(a)-(d) offence routes only from
+commencement of the replacement section 17. Actor and failure class remain
+typed inputs; sentencing consequences are selected separately by actor. -/
+structure Section17VersionedECSPOffenceFacts where
+  conductDate : Section17EffectiveDate
+  offenceFacts : Section17ECSPOffenceFacts
+
+def Section17VersionedECSPOffenceCommitted
+    (f : Section17VersionedECSPOffenceFacts) : Prop :=
+  Section17Subsections2to4Applicable f.conductDate ∧
+    Section17ECSPOffenceCommitted f.offenceFacts
+
 /-- Section 17(4) applies the penalty to the actual s 2B failure
 predicate. Reusing the complete s 2B facts prevents the penalty interface
 from weakening the statutory adult, residual-route, epistemic-trigger and
@@ -391,6 +403,18 @@ structure Section17AdultReportingOffenceFacts where
 def Section17AdultReportingOffenceCommitted
     (f : Section17AdultReportingOffenceFacts) : Prop :=
   Section2BFailureOffence f.reportingFacts
+
+/-- Section 17(4) applies the s 2B(4) offence/penalty route only from
+commencement of the replacement section 17. The full s 2B failure predicate
+is retained without reducing it to an abstract omission flag. -/
+structure Section17VersionedAdultReportingOffenceFacts where
+  conductDate : Section17EffectiveDate
+  offenceFacts : Section17AdultReportingOffenceFacts
+
+def Section17VersionedAdultReportingOffenceCommitted
+    (f : Section17VersionedAdultReportingOffenceFacts) : Prop :=
+  Section17Subsections2to4Applicable f.conductDate ∧
+    Section17AdultReportingOffenceCommitted f.offenceFacts
 
 def Section17AdultReportingOffenceFacts.fromSection2B
     (f : Section2BReportFacts) : Section17AdultReportingOffenceFacts :=
