@@ -1867,3 +1867,12 @@ The initial refinement CI failed because `Verification.lean` contained duplicate
 ### Regulation 27 Form 35 source provenance — verification pending
 
 The first source packet now ties the affidavit, police receipt, protection-order copy, warrant and breach-report identities, with separate origin/authenticity propositions and conditional paper/electronic bundle handling. Positive fixtures cover both routes. Negative coverage currently includes substituted affidavit artifact and breach-event identity; order/warrant artifact and police receipt substitutions remain to be added. Exact-head CI pending for `f60733fd8cd7797b5764bcc4b783e238825be2df` and `f09db0411e712be1e0d140d7439acc708bd8a3a6`. The packet does not establish that the alleged breach occurred or that the respondent is guilty.
+
+
+### Regulation 25/26 regression placement
+
+Initial CI exposed forward references because the new negative tests preceded fixture declarations in the file's later namespace. Tests have been relocated to the appropriate Reg 25 and Reg 26 fixture sections. Exact-head runs `51860459517`, `51860490262` and `51860511513` are pending. No source predicates were weakened.
+
+### Regulation 27 negative source suite
+
+Expanded negative coverage for protection-order artifact, warrant artifact, police receipt identity, receipt source origin and warrant authenticity. Exact-head CI pending for `a540eee924d3751920b6b76cb2ec3c3ef3e08a79`.
