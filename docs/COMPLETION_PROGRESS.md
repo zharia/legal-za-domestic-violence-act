@@ -7572,3 +7572,8 @@ The first inventory attempts exposed fixture-order and record-field omissions: t
 ### Regulation 34 court-record identity refinement — 26 December 2026
 
 Extended the source join so the order, cost-evidence and means-proof identities must agree not only with their document and artifact copies but also with their court-record references. Added three negative regressions for mismatched order, cost and means identities in the court-record copies. Predicate commit `df1bb029b07d6ca772427dafdbbd1dbd2ca2f167`; fixture commit `f27f53f635f61929cafd24b667413d06d36bd667`; tests `2c500e3588c340a5f88c9411f812b783f91fe885`. Exact-head runs `51862752669`, `51862775542` and follow-up pending.
+
+
+### Regulations 35–37 semantic coverage extension — 26 December 2026
+
+Added negative and conditional regressions for the legal-aid import and transitional provisions: Regulation 35 rejects omission of complainant coverage and omission of the imported Legal Aid Regulations 2017 applicability; Regulation 36 rejects failure to preserve a prior act where it could have been done under a corresponding new provision, while allowing no preservation assertion where no corresponding act existed. Regulation 37's commencement date remains asserted as 14 April 2023. Test commit `2497b35b6d3926072537eff3d3e43d363e8bf261`; exact-head CI pending.
