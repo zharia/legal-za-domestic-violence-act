@@ -1,4 +1,10 @@
-## Latest formalisation increment — section 18B(2)(d) scene-assistance coverage (25 December 2026)
+## Latest formalisation increment — section 18B(2)(h) risk-assessment outcome (25 December 2026)
+
+The risk-assessment content now distinguishes the two enacted further-service outcomes: direct provision and referral. A directive's risk-assessment method must concern a complainant and specify at least one of those routes; both are permitted. Regressions accept each route independently and reject a method with neither. No clinical instrument, score, threshold or service level has been invented. Exact-head full CI pending.
+
+Source note: [section 18B(2)(h) risk-assessment service/referral alternative](source/section-18b-2-h-risk-assessment-service-alternative-2026-12-25.md).
+
+## Previous formalisation increment — section 18B(2)(d) scene-assistance coverage (25 December 2026)
 
 The four scene-assistance categories are now represented as a typed responder/recipient inventory: SAPS member or peace officer, assisting complainant or affected child. The model requires all four combinations, rejects omissions and duplicate substitutions, and rejects a route with no assistance specified. It does not invent assistance protocols or service levels. Exact-head full CI pending.
 

@@ -431,12 +431,17 @@ conducted in respect of a complainant for provision/referral of further services
 structure Section18BRiskAssessment where
   mannerOfRiskAssessmentSpecified : Prop
   riskAssessmentInRespectOfComplainantSpecified : Prop
-  provisionOrReferralForFurtherServicesLinked : Prop
+  furtherServicesDirectProvisionSpecified : Prop
+  furtherServicesReferralSpecified : Prop
 
+/-- Section 18B(2)(h) retains the enacted alternative: the assessment method
+must be directed to providing further services or referring the complainant
+for them. A directive may specify either route or both. -/
 def Section18BRiskAssessmentComplete (f : Section18BRiskAssessment) : Prop :=
   f.mannerOfRiskAssessmentSpecified ∧
   f.riskAssessmentInRespectOfComplainantSpecified ∧
-  f.provisionOrReferralForFurtherServicesLinked
+  (f.furtherServicesDirectProvisionSpecified ∨
+    f.furtherServicesReferralSpecified)
 
 /-- Section 18B(3): adequate disciplinary steps for a functionary or other
 person who fails to comply with any directive. -/

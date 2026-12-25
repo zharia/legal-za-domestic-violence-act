@@ -12384,7 +12384,8 @@ def section18bTestOperationalContent : Section18BOperationalContent :=
     riskAssessment := {
       mannerOfRiskAssessmentSpecified := True
       riskAssessmentInRespectOfComplainantSpecified := True
-      provisionOrReferralForFurtherServicesLinked := True }
+      furtherServicesDirectProvisionSpecified := True
+      furtherServicesReferralSpecified := False }
     discipline := {
       adequateStepsForFunctionaryNonComplianceSpecified := True
       adequateStepsForOtherPersonNonComplianceSpecified := True } }
@@ -12534,6 +12535,31 @@ example : Section18BComplaintInstitutionCoverageComplete
     section18BRequiredComplaintSubjects,
     section18bTestComplaintInstitutionRoutes]
 
+/-- Section 18B(2)(h) accepts the direct further-services route. -/
+example : Section18BRiskAssessmentComplete {
+    mannerOfRiskAssessmentSpecified := True
+    riskAssessmentInRespectOfComplainantSpecified := True
+    furtherServicesDirectProvisionSpecified := True
+    furtherServicesReferralSpecified := False } := by
+  simp [Section18BRiskAssessmentComplete]
+
+/-- Section 18B(2)(h) also accepts the alternative referral route. -/
+example : Section18BRiskAssessmentComplete {
+    mannerOfRiskAssessmentSpecified := True
+    riskAssessmentInRespectOfComplainantSpecified := True
+    furtherServicesDirectProvisionSpecified := False
+    furtherServicesReferralSpecified := True } := by
+  simp [Section18BRiskAssessmentComplete]
+
+/-- The risk-assessment content is incomplete when neither further-services
+route is specified. -/
+example : ¬ Section18BRiskAssessmentComplete {
+    mannerOfRiskAssessmentSpecified := True
+    riskAssessmentInRespectOfComplainantSpecified := True
+    furtherServicesDirectProvisionSpecified := False
+    furtherServicesReferralSpecified := False } := by
+  simp [Section18BRiskAssessmentComplete]
+
 /-- Missing minimum shelter-service conditions defeats s 18B(2)(g)
 content. -/
 example : ¬ Section18BOperationalContentComplete
@@ -12557,7 +12583,8 @@ example : ¬ Section18BOperationalContentComplete
     { section18bTestOperationalContent with
       riskAssessment := {
         section18bTestOperationalContent.riskAssessment with
-        provisionOrReferralForFurtherServicesLinked := False } } := by
+        furtherServicesDirectProvisionSpecified := False
+        furtherServicesReferralSpecified := False } } := by
   simp [Section18BOperationalContentComplete,
     Section18BVulnerableServicesComplete, Section18BAdultServicesComplete,
     Section18BSceneAssistanceComplete, section18bTestSceneAssistanceComplete,

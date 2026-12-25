@@ -6126,3 +6126,7 @@ The scene-assistance route model introduces a named finite four-pair requirement
 ## Scene-assistance positive-proof correction — 25 December 2026
 
 The first scene-assistance inventory run compiled the model but left the positive four-route fixture's required-pair membership proposition opaque inside the generic List.all simplification. Added a named proof for the concrete four-route fixture that unfolds the required route list before decision, and exposed that proof to the broader operational-content regressions. The negative missing/duplicate/unspecified route cases remain independently tested. Exact-head CI pending.
+
+## Section 18B(2)(h) — risk-assessment service/referral alternative (25 December 2026)
+
+The s 18B(2)(h) model now represents direct further-service provision and referral as separate alternatives. The directive content is complete when the method and complainant focus are specified and at least one outcome route is specified. Regressions accept either route independently and reject neither. Exact-head full CI pending. Source: `source/section-18b-2-h-risk-assessment-service-alternative-2026-12-25.md`.
