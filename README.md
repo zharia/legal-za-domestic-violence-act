@@ -1378,3 +1378,5 @@ The second compile exposed that the date definitions themselves remained below t
 The first exact-head build of the appended regression block compiled the offence model but failed in Verification because the tests had been appended outside the `DomesticViolenceAct` namespace. Reopened the correct namespace around the block; exact-head CI pending.
 
 The versioned s 17(3) and s 17(4) wrappers now also have projection theorems exposing the complete incorporated s 5B(11) and s 2B(4) predicates. Exact-head CI pending.
+
+A stronger s 17(3) interface now joins commencement, the complete s 5B offence facts and provider/employee actor identity; regressions reject an employer identity substituted for an employee. Exact-head CI pending.
