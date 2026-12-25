@@ -27715,6 +27715,9 @@ def regulation18To32ValidInPersonJoin : Regulation18To32ServiceJoin :=
       providerAffidavitIdentity := 2101
       providerAffidavitIdentityInCapture := 2101
       providerAffidavitIdentityInCourtSubmission := 2101
+      providerAffidavitDeponentIdentity := 501
+      providerAffidavitDeponentIdentityInCapture := 501
+      providerAffidavitDeponentIdentityInCourtSubmission := 501
     } }
 
 example : Regulation18To32ServiceJoinCompliant regulation18To32ValidInPersonJoin := by
