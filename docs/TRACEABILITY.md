@@ -3023,3 +3023,5 @@ s 5B extension verification now states the actual maximum of five further ordina
 The extension duration proposition now preserves both statutory conditions: a positive further period no greater than five ordinary court days. The day-eight failure and source-linked cancellation-state proofs explicitly reduce the calendar-verified failure fixture. Exact-head CI pending.
 
 Regulation 21 source evidence now has both conditional branches: a changed-particulars notice with source provenance, and an explicit no-notice state when no particulars changed. Publication and distribution evidence remain mandatory in either case.
+
+s 5B extension/source verification is accepted at `5580fe5ae656b2d84d723f422286bb807b22401b` (CI [51856985549](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51856985549)). The accepted proof chain includes Form 18 response timestamp/court-record evidence, the service-anchored court-day calendar, Form 19/Form 22 decision source linkage and the actual granted/refused/cancelled outcome relation.
