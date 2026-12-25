@@ -2462,3 +2462,7 @@ The first exact-head build of the new Section18BFunctionaryDuty-to-Section2ARepo
 ## Section 18B(2)(f)–(g) — accredited-shelter service-scope coverage (25 December 2026)
 
 Replaced the opaque shelter-governance propositions with typed service-scope, service-standard and minimum-condition records. Every identified service scope requires at least one specified standard and one specified minimum condition, with no orphan records. Designation remains independent. No substantive service criteria or accreditation thresholds are invented. Positive and negative regressions added. Exact-head full CI pending. Source: `source/section-18b-2-f-g-shelter-service-scope-coverage-2026-12-25.md`.
+
+## Section 18B shelter/duty inventory regression repair — 25 December 2026
+
+The first shelter-scope CI attempt exposed two verification-fixture issues, not a defect in the shelter predicates: the newly expanded positive shelter test retained the tail of the replaced aggregate test's old proof script, and the functionary-duty fixture theorem used `rfl` where list coverage required unfolding the inventory definition. The orphaned proof tail is removed and the duty-coverage theorem now unfolds the exact required list. The substantive model and regression cases are unchanged. Exact-head full CI pending.

@@ -1194,3 +1194,7 @@ The three distinct section 5 capture events are now linked to the defined captur
 ## Section 18B(2)(e) functionary-duty proof correction — 25 December 2026
 
 The first exact-head build of the new Section18BFunctionaryDuty-to-Section2AReport link succeeded, but the executable model inventory exposed a theorem proof that did not project the nine conjuncts of Section2ACompliant into the duty-specific goals. The proof now destructures the established statutory conjunction once and discharges each constructor case from its corresponding fact. No duty has been added or removed; the optional further-services limb remains outside the mandatory list. Exact-head full CI pending.
+
+## Section 18B shelter/duty inventory regression repair — 25 December 2026
+
+The first shelter-scope CI attempt exposed two verification-fixture issues, not a defect in the shelter predicates: the newly expanded positive shelter test retained the tail of the replaced aggregate test's old proof script, and the functionary-duty fixture theorem used `rfl` where list coverage required unfolding the inventory definition. The orphaned proof tail is removed and the duty-coverage theorem now unfolds the exact required list. The substantive model and regression cases are unchanged. Exact-head full CI pending.

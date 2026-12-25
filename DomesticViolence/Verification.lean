@@ -12559,7 +12559,8 @@ def section18bTestOperationalContent : Section18BOperationalContent :=
 theorem section18bTestFunctionaryDutyCoverageComplete :
     Section18BFunctionaryDutyCoverageComplete
       section18bTestOperationalContent.publicEducation.functionaryDutiesExplained := by
-  rfl
+  simp [Section18BFunctionaryDutyCoverageComplete,
+    section18BRequiredFunctionaryDuties, section18bTestOperationalContent]
 
 theorem section18bTestFunctionaryObligationCoverageComplete :
     Section18BFunctionaryObligationCoverageComplete
@@ -12892,21 +12893,6 @@ example : Section18BShelterGovernanceComplete
   simp [Section18BShelterGovernanceComplete,
     Section18BShelterStandardsComplete, Section18BShelterMinimumConditionsComplete,
     section18bTestOperationalContent]
-  simp [Section18BOperationalContentComplete,
-    Section18BVulnerableServicesComplete, Section18BAdultServicesComplete,
-    Section18BSceneAssistanceComplete, section18bTestSceneAssistanceComplete,
-    section18BRequiredSceneAssistanceRoutes, Section18BPublicEducationComplete, Section18BComplaintSubjectDefinitionsComplete,
-    Section18BFunctionaryObligationCoverageComplete,
-    section18bTestFunctionaryObligationCoverageComplete,
-    Section18BFunctionaryDutyCoverageComplete,
-    section18bTestFunctionaryDutyCoverageComplete,
-    section18bTestComplaintSubjectDefinitions,
-    Section18BComplaintInstitutionCoverageComplete,
-    section18BRequiredComplaintSubjects,
-    section18bTestComplaintInstitutionRoutes,
-    Section18BShelterGovernanceComplete, Section18BRiskAssessmentComplete,
-    Section18BDisciplineComplete, section18bTestOperationalContent]
-
 /-- Missing the link between risk assessment and further services defeats
 s 18B(2)(h) content. -/
 example : ¬ Section18BOperationalContentComplete

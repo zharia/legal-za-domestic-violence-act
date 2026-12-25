@@ -2533,3 +2533,7 @@ Replaced the opaque shelter-governance propositions with typed service-scope, se
 ## Section 18B(2)(f)–(g) — shelter service-scope traceability (25 December 2026)
 
 Section18BShelterGovernanceComplete now requires an independent designation limb and complete, scope-bound service-standard and minimum-condition inventories. Each identified scope must be covered by both record types; records outside the directive's scope are rejected. Numeric identities are correlation keys only. Source: `source/section-18b-2-f-g-shelter-service-scope-coverage-2026-12-25.md`. Exact-head full CI pending.
+
+## Section 18B shelter/duty inventory regression repair — 25 December 2026
+
+The first shelter-scope CI attempt exposed two verification-fixture issues, not a defect in the shelter predicates: the newly expanded positive shelter test retained the tail of the replaced aggregate test's old proof script, and the functionary-duty fixture theorem used `rfl` where list coverage required unfolding the inventory definition. The orphaned proof tail is removed and the duty-coverage theorem now unfolds the exact required list. The substantive model and regression cases are unchanged. Exact-head full CI pending.
