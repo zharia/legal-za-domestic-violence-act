@@ -244,6 +244,47 @@ theorem section5b_failure_to_furnish_projects_to_section17
         Section5BCalendarVerifiedFailureToFurnish f := by
   rfl
 
+/-- Section 5B(11)(a) identity continuity: the provider served with the
+direction is the provider whose response period is being assessed. The
+offence actor must be that provider or an employee of that provider. -/
+structure Section5BFailureToFurnishIdentityLink where
+  failure : Section5BCalendarVerifiedFailureAssessment
+  directionProviderIdentity : Nat
+  servedProviderIdentity : Nat
+  assessedProviderIdentity : Nat
+  actorIdentity : Nat
+  actorProviderIdentity : Nat
+  actorIsEmployeeOfProvider : Prop
+
+def Section5BFailureToFurnishIdentityLinked
+    (link : Section5BFailureToFurnishIdentityLink) : Prop :=
+  Section5BCalendarVerifiedFailureToFurnish link.failure ∧
+    link.directionProviderIdentity = link.servedProviderIdentity ∧
+    link.servedProviderIdentity = link.assessedProviderIdentity ∧
+    link.actorProviderIdentity = link.assessedProviderIdentity ∧
+    (match link.failure.failure.actor with
+      | .serviceProvider => link.actorIdentity = link.assessedProviderIdentity
+      | .employee => link.actorIsEmployeeOfProvider)
+
+def section5BFailureToFurnishIdentitySection17OffenceFacts
+    (link : Section5BFailureToFurnishIdentityLink) :
+    Section17ECSPOffenceFacts :=
+  { actor := link.failure.failure.actor
+    failure := .failureToProvideRequiredInformationInTime
+    requiredInformationNotProvidedWithinFiveDaysOrExtension :=
+      Section5BFailureToFurnishIdentityLinked link
+    materiallyFalseStatementInSpecifiedAffidavit := False
+    removalOrDisablingOrderNotCompliedWith := False
+    respondentNotNotifiedWithin48Hours := False }
+
+theorem section5b_failure_to_furnish_identity_projects_to_section17
+    (link : Section5BFailureToFurnishIdentityLink) :
+    Section17ECSPOffenceCommitted
+      (section5BFailureToFurnishIdentitySection17OffenceFacts link) ↔
+        Section5BFailureToFurnishIdentityLinked link := by
+  rfl
+
+
 /-- A reusable calendar fixture with a Monday service-date anchor and no
 holidays or exceptional court closures. It computes the calendar span needed
 to reach the requested number of ordinary court days. -/
