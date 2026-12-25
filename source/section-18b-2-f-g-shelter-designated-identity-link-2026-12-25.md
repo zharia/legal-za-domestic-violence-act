@@ -26,3 +26,11 @@ Shelter and scope identities are correlation keys, not proof of real-world accre
 ## Verification
 
 Exact-head full CI pending.
+
+## Section 18B shelter coverage predicate refinement (25 December 2026)
+
+The first identity-linked implementation used proposition-level list membership inside Boolean list folds; Lean could not synthesize the required decidability for the record expressions. The coverage predicates now use explicit Boolean pairwise identity comparisons using Nat equality with List.any/List.all. The substantive contract is unchanged: every standard and minimum-condition record must correspond to a declared shelter/scope pair, and every declared pair must have at least one record of each kind. Additional regressions reject cross-shelter substitution and orphan standards, alongside the existing missing-record, mismatched-scope, unspecified-content and non-designated-shelter cases. Exact-head full CI pending.
+
+## Predicate implementation refinement
+
+The first implementation used proposition-level list membership inside Boolean folds. Lean did not synthesize the needed Decidable instances for the record expressions. The final implementation uses Boolean Nat identity comparisons with List.any/List.all, preserving the bidirectional coverage requirement. Regression coverage additionally rejects cross-shelter substitutions and orphan standards. Exact-head full CI pending.
