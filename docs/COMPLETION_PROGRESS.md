@@ -7542,3 +7542,8 @@ Added `Regulation33RegisterSourceEvidenceLinked` for the notice, outcome, regist
 ### Regulation 33 conditional-order provenance tightening — 26 December 2026
 
 A source review found that the first optional-order predicate tied the related-order identity to the document/artifact options but did not require those options themselves to be present when the semantic register said a related order existed. Corrected the predicate to require the related-order document, artifact and register-record identities to be present in that branch, while preserving the explicit none/none no-order branch. Added three negative regressions rejecting missing document, artifact and register record. Predicate correction `a8f7efe4667a73300a213e06132f65f509b226e4`; tests `7e65f32761dc6eab6ee38a1626b9fc9db5b5622b`. Exact-head runs [51861747009](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51861747009) and follow-up pending.
+
+
+### Regulation 33 initial source packet — CI passed; conditional-order tightening pending
+
+The initial Reg 33 source predicate and positive/negative fixture set passed exact-head full CI [51861627601](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51861627601). The subsequent refinement now requires the related-order document/artifact/register record to be present whenever the related-order identity is present. Its exact-head run [51861747009](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51861747009) is still running; do not yet mark the tightened predicate accepted.
