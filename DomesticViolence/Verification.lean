@@ -28197,6 +28197,9 @@ def regulation20ValidAdditionalEvidenceJoin : Regulation20AdditionalEvidenceTo32
       providerAffidavitIdentity := 2601
       providerAffidavitIdentityInCapture := 2601
       providerAffidavitIdentityInCourtSubmission := 2601
+      providerAffidavitDeponentIdentity := 502
+      providerAffidavitDeponentIdentityInCapture := 502
+      providerAffidavitDeponentIdentityInCourtSubmission := 502
     } }
 
 example : Regulation20AdditionalEvidenceTo32ServiceJoinCompliant
@@ -28236,6 +28239,55 @@ example : ¬ Regulation20AdditionalEvidenceTo32ServiceJoinCompliant
     Regulation32AuthorityCompliant, Regulation32ReturnCompliant,
     Regulation32ElectronicCompliant, Regulation32NonServiceCompliant,
     Regulation32AmendedDocumentCompliant, IsRegulation32HandServiceActor]
+
+/-- The s 5B(11)(b) (6)(c) affidavit is joined to the actual Form 25/26
+source transaction: order, challenge, request, service event, provider,
+affidavit artifact and deponent all agree across the two models. -/
+example : Section5BAdditionalEvidenceAffidavitSourceLinked
+    section5BFalseAffidavitAdditionalEvidenceProvenanceFixture
+    regulation20ValidAdditionalEvidenceJoin := by
+  simp [Section5BAdditionalEvidenceAffidavitSourceLinked,
+    Section5BFalseAffidavitDocumentIdentityLinked,
+    Section5BFalseAffidavitOffence,
+    Section5BFalseAffidavitContextMatchesRoute,
+    Section5BFalseAffidavitRouteContext.providerIdentity,
+    section5BFalseAffidavitDirectionProvenanceFixture,
+    section5BFalseAffidavitAdditionalEvidenceProvenanceFixture,
+    Regulation20AdditionalEvidenceTo32ServiceJoinCompliant,
+    Regulation20AdditionalEvidenceDetailsCompliant,
+    Regulation20AdditionalEvidenceIdentityLinked,
+    regulation20ValidAdditionalEvidenceJoin,
+    regulation20AdditionalEvidenceRequested,
+    regulation20ValidAdditionalEvidenceDetails,
+    regulation20ValidRemovalChallenge, GoodCauseAssessment.CourtDetermined,
+    Regulation20Compliant, regulation15ClerkHandAuthority,
+    regulation11To32ValidInPersonJoin, Regulation32Compliant,
+    Regulation32AuthorityCompliant, Regulation32ReturnCompliant,
+    Regulation32ElectronicCompliant, Regulation32NonServiceCompliant,
+    Regulation32AmendedDocumentCompliant, IsRegulation32HandServiceActor]
+
+/-- A Form 26 artifact with a different identity cannot be substituted for
+the affidavit identified in the s 5B(11)(b) offence record. -/
+example : ¬ Section5BAdditionalEvidenceAffidavitSourceLinked
+    section5BFalseAffidavitAdditionalEvidenceProvenanceFixture
+    { regulation20ValidAdditionalEvidenceJoin with
+      identityLink := {
+        regulation20ValidAdditionalEvidenceJoin.identityLink with
+        providerAffidavitIdentityInCourtSubmission := 2602 } } := by
+  intro h
+  exact h.2.1.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
+
+/-- A different deponent in the source Form 26 capture is rejected even if
+the affidavit artifact and the rest of the transaction identifiers agree. -/
+example : ¬ Section5BAdditionalEvidenceAffidavitSourceLinked
+    section5BFalseAffidavitAdditionalEvidenceProvenanceFixture
+    { regulation20ValidAdditionalEvidenceJoin with
+      identityLink := {
+        regulation20ValidAdditionalEvidenceJoin.identityLink with
+        providerAffidavitDeponentIdentityInCapture := 503 } } := by
+  intro h
+  have hSource := h.2.1
+  exact hSource.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
 
 def regulation20GoodCauseVariationOrder : Regulation20RemovalAndChallenge :=
   { regulation20ValidRemovalChallenge with
