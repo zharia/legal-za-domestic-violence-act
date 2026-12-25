@@ -28375,4 +28375,51 @@ example :
     Section17VersionedECSPOffencePenalty, Section17_3PenaltyForActor,
     LegalDateBefore]
 
+
+/-! ## Section 17(1) — offence-class to penalty-band selection -/
+
+/-- The s 7 order-breach offence receives the distinct five-/ten-year
+penalty bands, including the repeat-conviction prohibition on both modes. -/
+example :
+    Section17Subsection1PenaltyFor
+      .contraventionOfSection7OrderTerm .firstConviction =
+        ⟨60,true,true,true⟩ ∧
+    Section17Subsection1PenaltyFor
+      .contraventionOfSection7OrderTerm .secondOrSubsequentConviction =
+        ⟨120,true,true,false⟩ := by
+  decide
+
+/-- The publication offence is assigned the shared two-/four-year
+paragraphs (b)-(d) bands, not the aggravated paragraph (a) band. -/
+example :
+    Section17Subsection1PenaltyFor
+      .identityRevealingPublicationUnderSection11_2_a .firstConviction =
+        ⟨24,true,true,true⟩ ∧
+    Section17Subsection1PenaltyFor
+      .identityRevealingPublicationUnderSection11_2_a .secondOrSubsequentConviction =
+        ⟨48,true,true,true⟩ := by
+  decide
+
+/-- The direction-breach offence is assigned the same subsection (1)(ii)
+band as publication and false-statement offences. -/
+example :
+    Section17Subsection1PenaltyFor
+      .failureToComplyWithSection11_2_bDirection .firstConviction =
+        ⟨24,true,true,true⟩ ∧
+    Section17Subsection1PenaltyFor
+      .failureToComplyWithSection11_2_bDirection .secondOrSubsequentConviction =
+        ⟨48,true,true,true⟩ := by
+  decide
+
+/-- The false-statement offence is assigned the same subsection (1)(ii)
+band; it cannot inherit the paragraph (a) repeat-conviction modality. -/
+example :
+    Section17Subsection1PenaltyFor
+      .wilfullyFalseMaterialStatementInAffidavitOrDeclaration .firstConviction =
+        ⟨24,true,true,true⟩ ∧
+    Section17Subsection1PenaltyFor
+      .wilfullyFalseMaterialStatementInAffidavitOrDeclaration .secondOrSubsequentConviction =
+        ⟨48,true,true,true⟩ := by
+  decide
+
 end DomesticViolenceAct
