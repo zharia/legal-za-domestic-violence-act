@@ -6042,3 +6042,7 @@ DomesticViolence/Verification.lean adds positive, wrong-document, missing-format
 ## A5 — Section 5 capture-definition consumers verified (25 December 2026)
 
 The s 5(5)(b) anticipated-return notice capture link passed exact-head full CI [51689929455](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51689929455) for code head 94a6f63969fa92accb71a5978c9c17bd3bb919fe. The s 5(4)(c) no-interim service-return capture link passed exact-head full CI [51690043788](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51690043788) for code head 962452d4bfc903e3f0a8393ada6aaedccd3a7261. Both runs passed whitespace validation, proof-hole checks, Lake resolution, full Lean build and executable model inventory. Together with s 5(3)(c) run 51689552942, the distinct section 5 capture events are now represented and tested. This is not closure of U-082's real-world document inventory, provenance or s 6A operational/commencement evidence.
+
+## B1 — Section 1 “damage to property” hierarchy validated (25 December 2026)
+
+The definition parent DVA:s1-def:L159:damage-to-property is validated with two enacted paragraph children: paragraph (a) actual wilful damage/destruction and paragraph (b) threats. The concluding property nexus is retained as an unnumbered parent-level continuation applying to both alternatives. Existing exact Gazette collation and image-review record were reused; no Lean code changed and no fresh CI claim is made. Source note: source/b1-primary-source-reconciliation-section-1-damage-to-property-2026-12-25.md.

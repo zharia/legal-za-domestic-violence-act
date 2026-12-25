@@ -1,5 +1,9 @@
 # Outstanding work checklist — Domestic Violence Act formalisation
 
+## Latest B1 tranche — section 1 “damage to property” parent/child validation (25 December 2026)
+
+Validated the canonical parent DVA:s1-def:L159:damage-to-property and its two enacted paragraph children: (a) wilful damage/destruction and (b) threats to damage/destroy. The shared complainant/property nexus remains a parent-level continuation applying to both; no extra source child is invented. Existing exact Gazette collation is reused; no Lean code or CI claim is added. Source note: source/b1-primary-source-reconciliation-section-1-damage-to-property-2026-12-25.md.
+
 ## Latest B1 tranche — section 1 “clerk of the court” parent validation (25 December 2026)
 
 Validated the canonical s 1(1) parent DVA:s1-def:L117:clerk-of-the-court against the existing original-Act and Act 14/2021 source collations. The assistant-clerk inclusion remains internal to the same unnumbered definition. Act 31/2008 Schedule 1 item 1 changes “court”, not this term. No locator count or Lean code changed. Source note: source/b1-primary-source-reconciliation-section-1-clerk-of-the-court-2026-12-25.md. This is a bounded B1 source-hierarchy increment; the wider A1 redline and A5 consumer audit remain open.
