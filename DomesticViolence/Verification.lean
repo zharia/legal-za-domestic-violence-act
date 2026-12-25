@@ -15530,7 +15530,22 @@ example (f : EmergencyCompensationFacts)
     (hNotCausedByDomesticViolence : ¬ f.lossResultedFromDomesticViolence) :
     ¬ QualifiesAsEmergencyCompensation f := by
   intro h
-  exact hNotCausedByDomesticViolence h.2
+  exact hNotCausedByDomesticViolence h.2.1
+
+
+example : QualifiesAsEmergencyCompensation
+    { lossKind := .otherMonetaryLoss,
+      lossSufferedBeforeOrAtProtectionOrderIssue := True,
+      lossResultedFromDomesticViolence := True,
+      otherLossFallsWithinCompensableMeaning := True } := by
+  simp [QualifiesAsEmergencyCompensation, EmergencyLossKindQualifies]
+
+example : ¬ QualifiesAsEmergencyCompensation
+    { lossKind := .otherMonetaryLoss,
+      lossSufferedBeforeOrAtProtectionOrderIssue := True,
+      lossResultedFromDomesticViolence := True,
+      otherLossFallsWithinCompensableMeaning := False } := by
+  simp [QualifiesAsEmergencyCompensation, EmergencyLossKindQualifies]
 
 private def section1DisabilityEvidence : DisabilityStatus :=
   { moderatelyToSeverelyLimited := True
