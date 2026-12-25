@@ -38,3 +38,8 @@ This closes a narrow cross-section semantic identity defect between s 2B(4) and 
 ## Section 17(4) versioned adult identity route — 25 December 2026
 
 The new `Section17VersionedAdultReportingOffenceIdentityFacts` joins the section 17 commencement boundary with `Section2BFailureOffenceAdultReporterLinked`. The same report facts and adult qualification now establish both the failure offence and the identified adult reporter. Positive and negative regressions cover same identity, identity mismatch and the age threshold. Exact-head CI pending.
+
+
+## Section 17(4) adult-reporter identity route — accepted
+
+Exact-head full CI [51761330427](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51761330427) passed for code head `7d89cb1a07a09a66721bf9ee3197328ee0c40d85`, including the full Lean build and executable model inventory. The s 17(4) identity-complete route therefore has accepted positive same-identity, identity-mismatch and under-18 reporter regressions.
