@@ -7122,3 +7122,13 @@ Extended the s 5B(11)(b) implementation to the removal-order variation applicati
 - Added positive and negative cross-model regressions for wrong affidavit artefact and wrong deponent.
 
 Form 24 and Form 25/26 source joins are implemented but remain pending exact-head Lean CI. The s 5B(3)(b) application/decision and s 5B(1)(b) direction/application source joins remain outstanding. No acceptance claim is made.
+
+
+## 25 December 2026 — all four s 5B(11)(b) affidavit routes now have source joins
+
+Completed the remaining two direct source integrations:
+
+- **s 5B(3)(b) extension/cancellation application:** `Section5BExtensionCancellationAffidavitSourceLinked` now joins the affidavit artifact and deponent to the provider application/decision record, including direction, service event, application and provider identities. The source identity link now carries affidavit/deponent identities across application and court-record copies, plus service-event identity across application and decision copies.
+- **s 5B(1)(b) direction-information affidavit:** `Section5BDirectionInformationAffidavitSourceLinked` composes the disclosure-infrastructure gateway and prescribed direction/service record with the section 4 application, provider, affidavit artifact and deponent identities.
+
+Positive and negative cross-model regressions have been added for both routes. Together with the earlier Form 24 and Form 25/26 work, all four s 5B(11)(b) affidavit routes now have explicit source-join predicates in Lean. This is implementation status only: exact-head CI and executable verification remain outstanding, so the increment is not accepted as verified. U-028 remains open.
