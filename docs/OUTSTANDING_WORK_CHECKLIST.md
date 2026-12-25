@@ -3730,3 +3730,9 @@ Add a source-evidence layer that separately identifies the Form 34 affidavit and
 
 - [x] Correct Reg 22 no-refund proof reduction by explicitly unfolding the join fixture.
 - [ ] Exact-head CI for `517acdba197c4d3fd67440784fdb8059de3b2222`.
+
+
+- [x] Require a distinct transaction identity for an observed refund payment.
+- [x] Require transaction identity absent where payment has not occurred.
+- [x] Add negative missing-transaction regression and update all fixtures.
+- [ ] Exact-head CI for `80238eed1215cabbd4f24d6d12806d4b3aa1625e`, `a9a47d686c03c15933f19adf57269f7eb9184920`, `a17512440df84cad848c1c116397da7dcdcb21b3`.
