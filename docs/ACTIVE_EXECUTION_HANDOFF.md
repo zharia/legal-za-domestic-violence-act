@@ -7,7 +7,7 @@
 - **Section 17(1)(a)–(d):** bounded order-term, s 11 publication/direction and affidavit/declaration identity links accepted; criminal fault/proof and admissibility remain open.
 - **B1 section 1 hierarchy:** all 52 current definition parents have bounded hierarchy dispositions; this does not close A1/A2, A3, B2 or A5 consumer reconciliation.
 
-**Next execution priority:** formalise the ordinary-court-day count underlying the section 5B response clock as a bounded, explicit calendar-evidence contract. The count must exclude weekends, public holidays and evidenced court-closure days; it must be anchored to the completed service date and must not silently assume a universal court calendar. Then resume the A5 term-by-term source-grounded consumer audit. Keep statutory/legal interpretation questions (including U-078, U-083, U-095 and U-096) explicit; do not resolve them by compilation. Continue directly on `main`, without branches or PRs.
+**Next execution priority:** continue U-028 with authoritative weekday/public-holiday/court-closure provenance and the complete s 5B source/form/provider-list/service/costs scenario audit. The calendar count and calendar-verified s 5B(11)(a) → s 17(3) offence projection are implemented and exact-head CI accepted. Then resume the A5 term-by-term source-grounded consumer audit. Keep statutory/legal interpretation questions (including U-078, U-083, U-095 and U-096) explicit; do not resolve them by compilation. Continue directly on `main`, without branches or PRs.
 
 ---
 
