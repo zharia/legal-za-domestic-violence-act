@@ -36,10 +36,12 @@ def CPASection60BailAffordabilityCompliant
   (f.interestsOfJusticePermitRelease ∧
     f.monetaryBailConditionToBeConsidered →
       (f.separateAbilityToPayInquiryHeld ∧
+        (f.abilityToPayDeterminedUnable ∨ f.abilityToPayDeterminedAble) ∧
+        ¬ (f.abilityToPayDeterminedUnable ∧
+          f.abilityToPayDeterminedAble) ∧
         (f.abilityToPayDeterminedUnable →
           (f.appropriateNonMonetaryConditionsConsidered ∨
-            f.releaseBySection60_13_bGuaranteeConsidered) ∧
-          ¬ f.abilityToPayDeterminedAble) ∧
+            f.releaseBySection60_13_bGuaranteeConsidered)) ∧
         (f.abilityToPayDeterminedAble →
           f.appropriateMonetarySumAndConditionsConsidered)))
 
@@ -121,55 +123,6 @@ def CPASection60DVAProtectionOrderOnBailCompliant
     f.offenceAllegedlyCommittedAgainstPersonInDomesticRelationship ∧
     ¬ f.DVAProtectionOrderAlreadyIssuedAgainstAccused) →
       (f.courtEnquiryHeld ∧ f.section6ProtectionOrderIssuedAgainstAccused)
-
-/-! ## CPA s 60(2B): separate bail-affordability inquiry -/
-
-structure CPASection60BailAffordabilityFacts where
-  accusedIdentity : Nat
-  interestsOfJusticePermitRelease : Prop
-  monetarySumConsideredAsBailCondition : Prop
-  separateAbilityToPayInquiryHeld : Prop
-  ableToPayAnySum : Prop
-  nonMonetaryConditionsConsidered : Prop
-  guaranteeUnderSection60_13_bConsidered : Prop
-  bailConditionsConsidered : Prop
-  sumAppropriateInCircumstancesConsidered : Prop
-
-def CPASection60BailAffordabilityCompliant
-    (f : CPASection60BailAffordabilityFacts) : Prop :=
-  (f.interestsOfJusticePermitRelease ∧
-    f.monetarySumConsideredAsBailCondition →
-      f.separateAbilityToPayInquiryHeld) ∧
-  (f.interestsOfJusticePermitRelease ∧
-    f.monetarySumConsideredAsBailCondition ∧
-    f.separateAbilityToPayInquiryHeld ∧
-    ¬ f.ableToPayAnySum →
-      (f.nonMonetaryConditionsConsidered ∨
-        f.guaranteeUnderSection60_13_bConsidered)) ∧
-  (f.interestsOfJusticePermitRelease ∧
-    f.monetarySumConsideredAsBailCondition ∧
-    f.separateAbilityToPayInquiryHeld ∧
-    f.ableToPayAnySum →
-      (f.bailConditionsConsidered ∧
-        f.sumAppropriateInCircumstancesConsidered))
-
-structure Section3CPASection60AffordabilityLink where
-  execution : Section3ArrestExecutionLink
-  affordability : CPASection60BailAffordabilityFacts
-
-def Section3CPASection60AffordabilityLinkedCompliant
-    (link : Section3CPASection60AffordabilityLink) : Prop :=
-  Section3ArrestExecutionLinkedCompliant link.execution ∧
-    link.execution.arrestedRespondentIdentity =
-      link.affordability.accusedIdentity ∧
-    CPASection60BailAffordabilityCompliant link.affordability
-
-theorem section3_bail_affordability_requires_same_accused
-    (link : Section3CPASection60AffordabilityLink)
-    (h : Section3CPASection60AffordabilityLinkedCompliant link) :
-    link.execution.arrestedRespondentIdentity =
-      link.affordability.accusedIdentity :=
-  h.2.1
 
 /-! ## CPA s 60(5)(e): DVA-related past-conduct risk factors
 
