@@ -6281,3 +6281,7 @@ The model now requires any actual amendment or withdrawal event to follow the or
 ## Section 18A(4) change-kind refinement (25 December 2026)
 
 The change-event model now distinguishes the two statutory alternatives with a dedicated `Section18AChangeKind` inductive type (`amendment` or `withdrawal`) rather than an uninformative Boolean. Both routes have positive examples and share the same like-manner procedure checks. Exact-head full CI pending.
+
+## Section 18A(3) — R.3282 disciplinary implementation link (25 December 2026)
+
+The Act-level clerk disciplinary safeguard is linked to the R.3282 directive 9 clerk route, including the DVA-defined clerk qualification, misconduct consequence, Public Service Regulations/Resolution 2 framework and same-instrument identity. An explicit adequacy assessment remains required; misconduct classification alone is not assumed adequate. Positive/negative regressions cover instrument mismatch and missing adequacy assessment. Exact-head full CI pending. Source: `source/section-18a-3-r3282-clerk-discipline-link-2026-12-25.md`.
