@@ -1,3 +1,9 @@
+## Latest CPA s 60(11B) full disclosure refinement — 25 December 2026
+
+The earlier bail disclosure record covered only DVA protection orders and was not a complete representation of CPA s 60(11B). A new `DomesticViolence/BailDisclosure.lean` module now models the four statutory disclosure categories, including DVA, Protection from Harassment and similar orders; all four correctional-supervision/parole statuses; counsel-submitted information; the trial-record rule; the warning/admissibility consequence when the accused testifies; and the wilful non-disclosure/false-information offence with its two-year maximum imprisonment. The expanded facts are joined to the section 3 arrest execution and existing bail path by accused identity.
+
+**Verification status:** the Lean build has passed on the code head; the executable inventory is still running. Exact-head workflow: [51805943281](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51805943281), code head `cb905acce2d52718bf8f3fa4bea2a3e4a99e443f`. The increment is not yet marked closed, and the older DVA-only consumer has not yet been fully migrated. See [source note](source/cpa-section-60-dva-bail-safeguards-2026-12-25.md), [progress ledger](docs/COMPLETION_PROGRESS.md) and [traceability](docs/TRACEABILITY.md).
+
 ## Latest section 3(3)(c) / section 18B cross-section link — 25 December 2026
 
 The event-level record that further assistance was provided is now distinct from the section 18B directive-content model. A new composite link requires both, joins the event to its applicable directive-set correlation token, and requires the directive to specify the section 18B(2)(d) peace-officer/complainant assistance route. This prevents either directive content or an event assertion from being treated as proof of the other. The correlation token is internal traceability, not a statutory formality or authentication.
