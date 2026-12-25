@@ -697,6 +697,7 @@ structure Section19LegalAidScopeFacts where
   recipient : Section19LegalAidRecipient
   recipientIdentity : Nat
   disabilityEvidence : Option (Nat × DisabilityStatus)
+  childAgeEvidence : Option (Nat × Nat)
   appropriateCase : Prop
   legalAidAtStateExpense : Prop
   consultationWithLegalAidSouthAfrica : Prop
@@ -716,12 +717,26 @@ def Section19LegalAidDisabilityRecipientQualified
       | none => False
   | _ => True
 
+/-- The s 19(1)(c) child-recipient route consumes the DVA's strict
+under-eighteen definition. Age evidence is tied to the same legal-aid
+recipient; the other four recipient classes do not activate this gate. -/
+def Section19LegalAidChildRecipientQualified
+    (f : Section19LegalAidScopeFacts) : Prop :=
+  match f.recipient with
+  | .child =>
+      match f.childAgeEvidence with
+      | some (evidenceIdentity, ageInYears) =>
+          evidenceIdentity = f.recipientIdentity ∧ IsChild ageInYears
+      | none => False
+  | _ => True
+
 def Section19LegalAidWithinPower
     (f : Section19LegalAidScopeFacts) : Prop :=
   f.appropriateCase ∧ f.legalAidAtStateExpense ∧
     f.consultationWithLegalAidSouthAfrica ∧
     f.assistsWithProtectionOrderApplication ∧
-    Section19LegalAidDisabilityRecipientQualified f
+    Section19LegalAidDisabilityRecipientQualified f ∧
+    Section19LegalAidChildRecipientQualified f
 
 inductive Section19SubstitutedRegulationSubject where
   | prescribedForm (requiredByAct : Prop)
