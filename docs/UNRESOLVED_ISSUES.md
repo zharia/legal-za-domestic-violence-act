@@ -1668,3 +1668,8 @@ The calendar model now requires source-linked weekday-anchor, public-holiday and
 ## U-028 follow-up — s 5B(11)(a) documentary service packet (25 December 2026)
 
 The new composite provenance link consumes the existing Regulation 15/Form 16 direction service join, Regulation 32 return, electronic transmission-proof artifact where applicable, and optional Regulation 16/Form 18 provider-response filing. It ties these records to the direction/provider/service-event values in the calendar-verified and actor-bound failure assessment. Source commit `f081eb50c3a19a1e5459ab6174fdc8d612db3fc7`; exact-head CI pending. This is a documentary continuity layer, not proof of source authenticity, delivery beyond the applicable service evidence, response sufficiency, or statutory non-compliance. U-028 remains open.
+
+
+### U-028 s 5B(11)(a) verification correction — 25 December 2026
+
+The first service-provenance regression attempt failed in model inventory because the tests preceded shared Regulation 15/16 fixture declarations and used incorrect event IDs. The implementation module itself built successfully. Corrected test placement and reused the actual calendar fixture's direction identity 700, service event identity 800 and provider identity 11. Code head `22a8eb4334f6c93e69eeeee7c79c87ef2778a444`; exact-head CI [51852228329](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51852228329) queued. U-028 remains open; no acceptance claim is made.
