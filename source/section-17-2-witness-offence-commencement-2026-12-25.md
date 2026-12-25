@@ -18,3 +18,8 @@ The wrapper does not alter the underlying section 5A(3) offence or its enumerate
 ## Verification
 
 Exact-head CI is pending for code head `549d91585117889d14f16ed651a5f8b0c32d6d9a`.
+
+
+## Consolidation
+
+This standalone note records the initial s 17(2) wrapper tranche. The final shared commencement implementation for s 17(2), (3) and (4), including the declaration-order and date-definition placement corrections, is documented in `source/section-17-2-to-4-commencement-overlays-2026-12-25.md`. The combined note supersedes the pending verification statement above.
