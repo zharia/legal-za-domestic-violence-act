@@ -2524,7 +2524,9 @@ def section5aSubpoenaFacts : Section5ASubpoenaFacts :=
     subpoenaIssuedInPrescribedManner := True
     personOrMaterialEvidence := True
     appearsEssentialToJustDecision := True
-    courtIssuesSubpoena := True }
+    courtIssuesSubpoena := True
+    subpoenaedPersonIdentity := some 601
+    subpoenaEventIdentity := some 9101 }
 
 example :
     Section5ASubpoenaCourtLinkedPermitted
@@ -2708,6 +2710,74 @@ example : ¬ Section5AWarningOffenceIdentityLinked
     Section5AWitnessWarningCourtDefinitionCompliant,
     Section5AWitnessOffence, section5aQualifiedCourtLink,
     section5aWarningFacts, section5aWarningOffenceFacts,
+    Section5ACourtDefinitionLinked, IsDvaCourt]
+
+def section5aSubpoenaOffenceFacts : Section5AWitnessDutyFacts :=
+  { personSubpoenaedUnderSubsection1 := True
+    personWarnedUnderSubsection2 := False
+    failsToAttendOrRemainAtProceedings := True
+    failsToAppearAtAdjournedProceedings := False
+    failsToRemainAtAdjournedProceedings := False
+    failsToProduceSpecifiedSubpoenaedMaterial := False
+    offenceSubjectIdentity := some 601
+    subpoenaEventIdentity := some 9101 }
+
+/-- The subpoenaed-person offence route must refer to the same person and
+the same prescribed subpoena event. -/
+example : Section5ASubpoenaOffenceIdentityLinked
+    section5aQualifiedCourtLink section5aSubpoenaFacts
+    section5aSubpoenaOffenceFacts := by
+  simp [Section5ASubpoenaOffenceIdentityLinked,
+    Section5ASubpoenaCourtLinkedPermitted, Section5ASubpoenaPermitted,
+    Section5AWitnessOffence, section5aQualifiedCourtLink,
+    section5aSubpoenaFacts, section5aSubpoenaOffenceFacts,
+    Section5ACourtDefinitionLinked, IsDvaCourt]
+
+example : ¬ Section5ASubpoenaOffenceIdentityLinked
+    section5aQualifiedCourtLink
+    { section5aSubpoenaFacts with subpoenaedPersonIdentity := some 602 }
+    section5aSubpoenaOffenceFacts := by
+  simp [Section5ASubpoenaOffenceIdentityLinked,
+    Section5ASubpoenaCourtLinkedPermitted, Section5ASubpoenaPermitted,
+    Section5AWitnessOffence, section5aQualifiedCourtLink,
+    section5aSubpoenaFacts, section5aSubpoenaOffenceFacts,
+    Section5ACourtDefinitionLinked, IsDvaCourt]
+
+example : ¬ Section5ASubpoenaOffenceIdentityLinked
+    section5aQualifiedCourtLink section5aSubpoenaFacts
+    { section5aSubpoenaOffenceFacts with offenceSubjectIdentity := some 602 } := by
+  simp [Section5ASubpoenaOffenceIdentityLinked,
+    Section5ASubpoenaCourtLinkedPermitted, Section5ASubpoenaPermitted,
+    Section5AWitnessOffence, section5aQualifiedCourtLink,
+    section5aSubpoenaFacts, section5aSubpoenaOffenceFacts,
+    Section5ACourtDefinitionLinked, IsDvaCourt]
+
+example : ¬ Section5ASubpoenaOffenceIdentityLinked
+    section5aQualifiedCourtLink section5aSubpoenaFacts
+    { section5aSubpoenaOffenceFacts with subpoenaEventIdentity := some 9102 } := by
+  simp [Section5ASubpoenaOffenceIdentityLinked,
+    Section5ASubpoenaCourtLinkedPermitted, Section5ASubpoenaPermitted,
+    Section5AWitnessOffence, section5aQualifiedCourtLink,
+    section5aSubpoenaFacts, section5aSubpoenaOffenceFacts,
+    Section5ACourtDefinitionLinked, IsDvaCourt]
+
+example : ¬ Section5ASubpoenaOffenceIdentityLinked
+    section5aQualifiedCourtLink
+    { section5aSubpoenaFacts with subpoenaEventIdentity := none }
+    section5aSubpoenaOffenceFacts := by
+  simp [Section5ASubpoenaOffenceIdentityLinked,
+    Section5ASubpoenaCourtLinkedPermitted, Section5ASubpoenaPermitted,
+    Section5AWitnessOffence, section5aQualifiedCourtLink,
+    section5aSubpoenaFacts, section5aSubpoenaOffenceFacts,
+    Section5ACourtDefinitionLinked, IsDvaCourt]
+
+example : ¬ Section5ASubpoenaOffenceIdentityLinked
+    section5aQualifiedCourtLink section5aSubpoenaFacts
+    { section5aSubpoenaOffenceFacts with personWarnedUnderSubsection2 := True } := by
+  simp [Section5ASubpoenaOffenceIdentityLinked,
+    Section5ASubpoenaCourtLinkedPermitted, Section5ASubpoenaPermitted,
+    Section5AWitnessOffence, section5aQualifiedCourtLink,
+    section5aSubpoenaFacts, section5aSubpoenaOffenceFacts,
     Section5ACourtDefinitionLinked, IsDvaCourt]
 
 /-- Section 5A(3): the offence is limited to the four enumerated failures. -/
