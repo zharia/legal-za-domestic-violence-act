@@ -6,6 +6,15 @@
 
 ## Current result
 
+## 25 December 2026 — section 3(3)(c) further-assistance / section 18B bridge
+
+The section 3(3)(c) event-level assistance assertion is now explicitly separated from section 18B directive-content compliance and linked to it through `Section3FurtherAssistanceDirectiveLink` in `DomesticViolence/WholeAct.lean`. The composite predicate requires (1) the existing section 3(3)-to-s 3(1)/(2) same-officer and same-incident link, (2) the full section 18B directive lifecycle, consultation, purpose and operational-content predicates, (3) an affirmative event-level further-assistance record, (4) the event's applicable directive-set correlation token to match the represented directive set, and (5) a specified section 18B(2)(d) peace-officer/complainant scene-assistance route.
+
+Projection theorems expose the separate event, applicable directive-set and scene-route requirements. A negative theorem rejects a composite link when the matching route is absent. The model does not infer service delivery from directive content, nor directive compliance from a service assertion. The correlation token is an internal traceability device; actual delivery and the actual applicable directive remain external evidence questions.
+
+Source note: `source/section-3-3c-further-assistance-section-18b-link-2026-12-25.md`. Code commits: `36b95bba`, `b98bbaba`, `bc043d19`. Exact-head full CI, including the Lean build and executable model inventory, is required before acceptance. No CI acceptance is claimed yet.
+
+
 ## 25 December 2026 — section 3(3)(b) disjunctive trigger correction
 
 Corrected `Section3NoOrderOrPendingApplication`: the Act says the section 3(3)(b) information duties apply where no protection order has been issued **or** where no application is pending. The former model incorrectly required both absences. The predicate now uses the enacted disjunction. Added positive regressions for each single-absence branch and a boundary fixture confirming that the trigger is false only where an order exists and an application is pending.
