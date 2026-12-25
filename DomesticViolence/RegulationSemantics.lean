@@ -1370,90 +1370,6 @@ structure Regulation21ProviderListSourceEvidence where
   distributionArtifactMatchesChosenMode : Prop
   changeNoticeMatchesProviderAndList : Prop
 
-def Regulation21ProviderListSourceEvidenceLinked
-    (join : Regulation21ProviderListJoin)
-    (source : Regulation21ProviderListSourceEvidence) : Prop :=
-  Regulation21ProviderListJoinCompliant join ∧
-  0 < source.listDocumentIdentity ∧
-  source.listDocumentIdentity = source.listDocumentIdentityInPublication ∧
-  0 < source.listArtifactIdentity ∧
-  source.listArtifactIdentity = source.listArtifactIdentityInPublication ∧
-  0 < source.publicationArtifactIdentity ∧
-  source.publicationArtifactIdentity =
-    source.publicationArtifactIdentityInWebsiteCapture ∧
-  0 < source.websiteCaptureRecordIdentity ∧
-  0 < source.distributionRecordIdentity ∧
-  source.providerIdentity = join.identityLink.providerIdentity ∧
-  source.providerIdentity = source.providerIdentityInList ∧
-  source.providerIdentity = join.identityLink.providerIdentityInChangeNotice ∧
-  source.providerListVersionIdentity = join.identityLink.listVersionIdentity ∧
-  source.providerListVersionIdentity =
-    source.providerListVersionIdentityInListDocument ∧
-  source.providerListVersionIdentity =
-    source.providerListVersionIdentityInListArtifact ∧
-  source.providerListVersionIdentity =
-    source.providerListVersionIdentityInPublication ∧
-  source.providerListVersionIdentity =
-    join.identityLink.listVersionOnDepartmentWebsite ∧
-  source.providerListVersionIdentity =
-    source.providerListVersionIdentityInJusticeDistribution ∧
-  source.providerListVersionIdentity =
-    join.identityLink.listVersionDeliveredToJustice ∧
-  source.listIdentity = join.identityLink.listIdentity ∧
-  source.listIdentity = source.listIdentityInWebsitePublication ∧
-  source.listIdentity = join.identityLink.listIdentityOnDepartmentWebsite ∧
-  source.listIdentity = source.listIdentityInJusticeDistribution ∧
-  source.listIdentity = join.identityLink.listIdentityDeliveredToJustice ∧
-  source.communicationsDirectorGeneralIdentity =
-    join.identityLink.communicationsDGIdentity ∧
-  source.communicationsDirectorGeneralIdentity =
-    source.communicationsDirectorGeneralIdentityInDistribution ∧
-  source.justiceDirectorGeneralIdentity =
-    join.identityLink.justiceDGRecipientIdentity ∧
-  source.justiceDirectorGeneralIdentity =
-    source.justiceDirectorGeneralIdentityInDistribution ∧
-  source.justiceDirectorGeneralIdentity =
-    join.identityLink.justiceDGTargetIdentity ∧
-  source.websiteCaptureListIdentity = source.listIdentity ∧
-  source.listSourceOriginRecorded ∧
-  source.listAuthenticityAssessmentRecorded ∧
-  source.publicationSourceOriginRecorded ∧
-  source.publicationAuthenticityAssessmentRecorded ∧
-  source.websiteCaptureSourceOriginRecorded ∧
-  source.distributionSourceOriginRecorded ∧
-  source.listArtifactMatchesPublication ∧
-  source.publicationArtifactMatchesWebsiteCapture ∧
-  source.distributionArtifactMatchesChosenMode ∧
-  (match join.distributionMode with
-   | .email =>
-       source.emailArtifactIdentity.isSome ∧
-       source.handDeliveryAcknowledgementIdentity.isNone
-   | .byHand =>
-       source.handDeliveryAcknowledgementIdentity.isSome ∧
-       source.emailArtifactIdentity.isNone) ∧
-  (join.providerList.providerParticularsChanged →
-    (source.changeNoticeDocumentIdentity.isSome ∧
-     source.changeNoticeArtifactIdentity.isSome ∧
-     source.changeNoticeRecordIdentity.isSome ∧
-     source.changeNoticeIdentityInDocument =
-       some join.identityLink.changedParticularsIdentity ∧
-     source.changeNoticeIdentityInArtifact =
-       some join.identityLink.changedParticularsIdentity ∧
-     source.changeNoticeIdentityInRecord =
-       some join.identityLink.changedParticularsIdentity ∧
-     source.changeNoticeSourceOriginRecorded ∧
-     source.changeNoticeAuthenticityAssessmentRecorded ∧
-     source.changeNoticeMatchesProviderAndList ∧
-     source.communicationsDirectorGeneralIdentityInChangeNotice =
-       some join.identityLink.changeNoticeRecipientDGIdentity)) ∧
-  (¬ join.providerList.providerParticularsChanged →
-    (source.changeNoticeDocumentIdentity.isNone ∧
-     source.changeNoticeArtifactIdentity.isNone ∧
-     source.changeNoticeRecordIdentity.isNone ∧
-     source.changeNoticeIdentityInDocument.isNone ∧
-     source.changeNoticeIdentityInArtifact.isNone ∧
-     source.changeNoticeIdentityInRecord.isNone ∧
-     source.communicationsDirectorGeneralIdentityInChangeNotice.isNone))
 
 /-- Regulation 22: State tariff refund order uses Form 28. -/
 structure Regulation22StateTariffRefund where
@@ -5733,6 +5649,94 @@ def Regulation21ProviderListJoinCompliant
   Regulation21Compliant j.providerList ∧
   Section5BProviderListCompliant j.actProviderList ∧
   Regulation21ProviderListIdentityLinked j
+
+
+def Regulation21ProviderListSourceEvidenceLinked
+    (join : Regulation21ProviderListJoin)
+    (source : Regulation21ProviderListSourceEvidence) : Prop :=
+  Regulation21ProviderListJoinCompliant join ∧
+  source.distributionMode = join.distributionMode ∧
+  0 < source.listDocumentIdentity ∧
+  source.listDocumentIdentity = source.listDocumentIdentityInPublication ∧
+  0 < source.listArtifactIdentity ∧
+  source.listArtifactIdentity = source.listArtifactIdentityInPublication ∧
+  0 < source.publicationArtifactIdentity ∧
+  source.publicationArtifactIdentity =
+    source.publicationArtifactIdentityInWebsiteCapture ∧
+  0 < source.websiteCaptureRecordIdentity ∧
+  0 < source.distributionRecordIdentity ∧
+  source.providerIdentity = join.identityLink.providerIdentity ∧
+  source.providerIdentity = source.providerIdentityInList ∧
+  source.providerIdentity = join.identityLink.providerIdentityInChangeNotice ∧
+  source.providerListVersionIdentity = join.identityLink.listVersionIdentity ∧
+  source.providerListVersionIdentity =
+    source.providerListVersionIdentityInListDocument ∧
+  source.providerListVersionIdentity =
+    source.providerListVersionIdentityInListArtifact ∧
+  source.providerListVersionIdentity =
+    source.providerListVersionIdentityInPublication ∧
+  source.providerListVersionIdentity =
+    join.identityLink.listVersionOnDepartmentWebsite ∧
+  source.providerListVersionIdentity =
+    source.providerListVersionIdentityInJusticeDistribution ∧
+  source.providerListVersionIdentity =
+    join.identityLink.listVersionDeliveredToJustice ∧
+  source.listIdentity = join.identityLink.listIdentity ∧
+  source.listIdentity = source.listIdentityInWebsitePublication ∧
+  source.listIdentity = join.identityLink.listIdentityOnDepartmentWebsite ∧
+  source.listIdentity = source.listIdentityInJusticeDistribution ∧
+  source.listIdentity = join.identityLink.listIdentityDeliveredToJustice ∧
+  source.communicationsDirectorGeneralIdentity =
+    join.identityLink.communicationsDGIdentity ∧
+  source.communicationsDirectorGeneralIdentity =
+    source.communicationsDirectorGeneralIdentityInDistribution ∧
+  source.justiceDirectorGeneralIdentity =
+    join.identityLink.justiceDGRecipientIdentity ∧
+  source.justiceDirectorGeneralIdentity =
+    source.justiceDirectorGeneralIdentityInDistribution ∧
+  source.justiceDirectorGeneralIdentity =
+    join.identityLink.justiceDGTargetIdentity ∧
+  source.websiteCaptureListIdentity = source.listIdentity ∧
+  source.listSourceOriginRecorded ∧
+  source.listAuthenticityAssessmentRecorded ∧
+  source.publicationSourceOriginRecorded ∧
+  source.publicationAuthenticityAssessmentRecorded ∧
+  source.websiteCaptureSourceOriginRecorded ∧
+  source.distributionSourceOriginRecorded ∧
+  source.listArtifactMatchesPublication ∧
+  source.publicationArtifactMatchesWebsiteCapture ∧
+  source.distributionArtifactMatchesChosenMode ∧
+  (match join.distributionMode with
+   | .email =>
+       source.emailArtifactIdentity.isSome ∧
+       source.handDeliveryAcknowledgementIdentity.isNone
+   | .byHand =>
+       source.handDeliveryAcknowledgementIdentity.isSome ∧
+       source.emailArtifactIdentity.isNone) ∧
+  (join.providerList.providerParticularsChanged →
+    (source.changeNoticeDocumentIdentity.isSome ∧
+     source.changeNoticeArtifactIdentity.isSome ∧
+     source.changeNoticeRecordIdentity.isSome ∧
+     source.changeNoticeIdentityInDocument =
+       some join.identityLink.changedParticularsIdentity ∧
+     source.changeNoticeIdentityInArtifact =
+       some join.identityLink.changedParticularsIdentity ∧
+     source.changeNoticeIdentityInRecord =
+       some join.identityLink.changedParticularsIdentity ∧
+     source.changeNoticeSourceOriginRecorded ∧
+     source.changeNoticeAuthenticityAssessmentRecorded ∧
+     source.changeNoticeMatchesProviderAndList ∧
+     source.communicationsDirectorGeneralIdentityInChangeNotice =
+       some join.identityLink.changeNoticeRecipientDGIdentity)) ∧
+  (¬ join.providerList.providerParticularsChanged →
+    (source.changeNoticeDocumentIdentity.isNone ∧
+     source.changeNoticeArtifactIdentity.isNone ∧
+     source.changeNoticeRecordIdentity.isNone ∧
+     source.changeNoticeIdentityInDocument.isNone ∧
+     source.changeNoticeIdentityInArtifact.isNone ∧
+     source.changeNoticeIdentityInRecord.isNone ∧
+     source.communicationsDirectorGeneralIdentityInChangeNotice.isNone))
+
 
 inductive Regulation22RefundDecision
   | refundToComplainant
