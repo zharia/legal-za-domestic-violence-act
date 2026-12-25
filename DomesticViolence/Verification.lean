@@ -2798,7 +2798,8 @@ example : Section5ASubpoenaMaterialOffenceIdentityLinked
     Section5ASubpoenaOffenceIdentityLinked,
     Section5ASubpoenaCourtLinkedPermitted, Section5ASubpoenaPermitted,
     Section5AWitnessOffence, section5aQualifiedCourtLink,
-    section5aSubpoenaFacts, section5aSubpoenaMaterialOffenceFacts,
+    section5aSubpoenaFacts, section5aSubpoenaOffenceFacts,
+    section5aSubpoenaMaterialOffenceFacts,
     Section5ACourtDefinitionLinked, IsDvaCourt]
 
 example : ¬ Section5ASubpoenaMaterialOffenceIdentityLinked
@@ -2809,7 +2810,8 @@ example : ¬ Section5ASubpoenaMaterialOffenceIdentityLinked
     Section5ASubpoenaOffenceIdentityLinked,
     Section5ASubpoenaCourtLinkedPermitted, Section5ASubpoenaPermitted,
     Section5AWitnessOffence, section5aQualifiedCourtLink,
-    section5aSubpoenaFacts, section5aSubpoenaMaterialOffenceFacts,
+    section5aSubpoenaFacts, section5aSubpoenaOffenceFacts,
+    section5aSubpoenaMaterialOffenceFacts,
     Section5ACourtDefinitionLinked, IsDvaCourt]
 
 example : ¬ Section5ASubpoenaMaterialOffenceIdentityLinked
@@ -2819,7 +2821,8 @@ example : ¬ Section5ASubpoenaMaterialOffenceIdentityLinked
     Section5ASubpoenaOffenceIdentityLinked,
     Section5ASubpoenaCourtLinkedPermitted, Section5ASubpoenaPermitted,
     Section5AWitnessOffence, section5aQualifiedCourtLink,
-    section5aSubpoenaFacts, section5aSubpoenaMaterialOffenceFacts,
+    section5aSubpoenaFacts, section5aSubpoenaOffenceFacts,
+    section5aSubpoenaMaterialOffenceFacts,
     Section5ACourtDefinitionLinked, IsDvaCourt]
 
 example : ¬ Section5ASubpoenaMaterialOffenceIdentityLinked
@@ -2830,7 +2833,8 @@ example : ¬ Section5ASubpoenaMaterialOffenceIdentityLinked
     Section5ASubpoenaOffenceIdentityLinked,
     Section5ASubpoenaCourtLinkedPermitted, Section5ASubpoenaPermitted,
     Section5AWitnessOffence, section5aQualifiedCourtLink,
-    section5aSubpoenaFacts, section5aSubpoenaMaterialOffenceFacts,
+    section5aSubpoenaFacts, section5aSubpoenaOffenceFacts,
+    section5aSubpoenaMaterialOffenceFacts,
     Section5ACourtDefinitionLinked, IsDvaCourt]
 
 /-- Section 5A(3): the offence is limited to the four enumerated failures. -/
