@@ -1,0 +1,29 @@
+# CPA section 60 — DVA-specific bail safeguards
+
+**Date:** 25 December 2026  
+**Scope:** DVA-related cross-section consequences in CPA s 60, linked to the section 3 arrest execution.  
+**Status:** Code and regressions committed directly to `main`; exact-head CI pending.
+
+## Statutory basis
+
+The formalisation uses the Department of Justice consolidation of the Criminal Procedure Act 51 of 1977, particularly s 60(2A), (4), (5)(e), (11B)(a)(iii) and (b), and (12)(a)–(b). The 2021 amendments to s 60 commenced on 5 August 2022. Primary consolidated source: [Department of Justice — Criminal Procedure Act 51 of 1977](https://justice.gov.za/legislation/acts/1977-051.pdf).
+
+## Formalised duties and distinctions
+
+- **s 60(2A):** the court must consider an available pre-trial services report and the view of the person against whom the offence was allegedly committed concerning that person's safety. Existing model retained.
+- **s 60(4):** the established statutory risk grounds prohibit release. Existing general risk predicate includes likelihood of endangering the public, the complainant or another particular person, as well as the other statutory grounds. This is not triggered merely by an allegation or by a permissive s 60(5) factor.
+- **s 60(5)(e):** DVA-specific past-conduct disposition factors are permissive and contextual; they are not automatic bail bars or mandatory findings.
+- **s 60(11B)(a)(iii):** bail disclosure now requires the court to be informed whether a DVA s 5 or s 6 protection order was issued to protect the complainant, and, if so, whether it remains in force.
+- **s 60(11B)(b):** where the legal adviser submits the information on the accused's behalf, the accused must be required to confirm or deny it.
+- **s 60(12)(a):** where bail conditions are imposed, they must be treated as interests-of-justice conditions; where complainant safety is relevant, that safety must be included in the interests-of-justice assessment. The model does not prescribe particular conditions.
+- **s 60(12)(b):** if bail is granted for an alleged offence against a person in a domestic relationship and no DVA protection order has been issued against the accused, the court must hold an enquiry and issue a s 6 protection order.
+
+The new disclosure, bail-condition and mandatory-order facts are joined to the same accused identity as the DVA section 3 arrest execution. The linked predicate retains the distinct Schedule 6 merits and general CPA s 60(4) risk assessments.
+
+## Regression coverage
+
+Positive and negative examples cover: disclosure that no order exists; disclosure of whether an existing order remains in force; legal-adviser submission and accused confirmation; victim-safety consideration in bail conditions; mandatory s 6 order issue after qualifying bail; and the exception where a DVA order already exists.
+
+## Boundaries
+
+The model represents statutory predicates and traceability, not proof that an actual protection order exists, that a particular risk threshold is established, or that the court's discretionary assessment is legally correct. It does not yet formalise the complete s 60(5) factor catalogue, s 60(2B) affordability inquiry, all s 68 cancellation grounds, or the full substantive DVA protection-order procedure. Those remain separately tracked in U-026. Independent South African legal review remains necessary.
