@@ -749,6 +749,8 @@ structure Section5AWitnessDutyFacts where
   warningEventIdentity : Option Nat := none
   /-- Subpoena event to which the subpoenaed-person offence branch refers. -/
   subpoenaEventIdentity : Option Nat := none
+  /-- Identity of the material whose production failure is alleged. -/
+  offenceMaterialIdentity : Option Nat := none
 
 def Section5AWitnessOffence (f : Section5AWitnessDutyFacts) : Prop :=
   (f.personSubpoenaedUnderSubsection1 ∨ f.personWarnedUnderSubsection2) ∧
@@ -792,6 +794,18 @@ def Section5ASubpoenaOffenceIdentityLinked
     offence.offenceSubjectIdentity = subpoena.subpoenaedPersonIdentity ∧
     subpoena.subpoenaEventIdentity.isSome ∧
     offence.subpoenaEventIdentity = subpoena.subpoenaEventIdentity
+
+/-- Section 5A(3)(d): where the alleged failure is non-production,
+the material identified in the offence record must be the same book,
+document or object specified by the subpoena. -/
+def Section5ASubpoenaMaterialOffenceIdentityLinked
+    (courtLink : Section5ACourtDefinitionLink)
+    (subpoena : Section5ASubpoenaFacts)
+    (offence : Section5AWitnessDutyFacts) : Prop :=
+  Section5ASubpoenaOffenceIdentityLinked courtLink subpoena offence ∧
+    offence.failsToProduceSpecifiedSubpoenaedMaterial ∧
+    subpoena.subpoenaedMaterialIdentity.isSome ∧
+    offence.offenceMaterialIdentity = subpoena.subpoenaedMaterialIdentity
 
 theorem section5a_witness_offence_requires_subpoena_or_warning
     (f : Section5AWitnessDutyFacts)
