@@ -88,3 +88,8 @@ Form 23's prescribed field inventory distinguishes communication/link identifica
 The Regulation 20 identity links have been extended beyond instrument/order IDs. Form 23 now binds its order artifact, communication identity and removal-term identity across the order, service return and captured court record. Form 27 binds its variation artifact, communication identity and operative-removal-term identity across the variation instrument, service return and capture. Negative regressions reject substituted Form 23 terms/artifact and Form 27 operative terms/artifact in capture. Exact-head full CI [51848656534](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51848656534) passed for `965ea3f066253bb3b0b670c77be68a4f7625d181`.
 
 This is documentary identity continuity, not authentication or proof that the court issued the instrument. U-028 remains open for authoritative calendar-source provenance and the wider proportionate source/form/provider-list/service/costs scenario audit.
+
+
+## Integrated verification update — 25 December 2026
+
+The Form 23/Form 27 instrument-copy extension and the court-day calendar source-provenance extension are now jointly verified by exact-head CI [51851318774](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51851318774), commit `0305e0c4b25c62791d70e0ea10dc5078adc0de66`. The full Lean build and executable model inventory passed. Form 23 and Form 27 source/content copies remain linked through return and capture; calendar validity requires source-linked weekday, public-holiday and court-closure records. Actual source-document reconciliation remains open.
