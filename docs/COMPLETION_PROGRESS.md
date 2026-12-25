@@ -7601,3 +7601,8 @@ Reg 22 now has a detailed Form 28 source join binding the refund order, State pa
 The five initial exact-head attempts for the Regulation 21–22 operational source increment failed in the model inventory. Log inspection isolated a stale duplicate Regulation 22 source-evidence structure and six obsolete fixtures, which had not been updated when the more complete Form 28/State-payment provenance model was introduced. Removed the superseded structure and its obsolete tests (`a802bd6523185e8edafee9993b77707d21198c51`; `4577ceaf87d25598bfafec9cc7804f440c64cc41`).
 
 A second semantic refinement now makes the Form 28 source packet an `Option`: it must be present and fully linked when a refund order is made, and must be explicitly absent when no refund order is made. This avoids requiring fictitious order/payment records for a discretionary no-order outcome. Added positive and negative no-order regressions (`cbba20e8c785a4c716a107c17a24f4d3a7199b11`; `f850e55c92c8a0913a14636568a2136143c34832`). Exact-head runs `51865546945` and `51865611884` are pending; no acceptance claim yet.
+
+
+### Regulation 21 conditional notice route — additional regressions (26 December 2026)
+
+The next inventory attempt isolated missing list-level source-origin and authenticity values in the valid Regulation 21 fixture; both fields are now populated. I also added an explicit no-particulars-change scenario: publication and DG distribution continue, but the provider-change notice and its artifacts are absent. A negative regression rejects a fabricated change-notice record on that route. Fixture correction `ebc35c26d34d5866681f74901a0859ea919a6545`; no-change tests `7bf0a779e19ba3704fb812d128e5fe18e492bbce`. Exact-head CI pending.
