@@ -2703,3 +2703,8 @@ The composite `Section3CPASection60_11B_Link` ties the expanded disclosure facts
 | s 6(1A)/s 6(2) | `Section6PriorEvidenceContinuityLink`, `Section6FurtherEvidenceLifecycleLink` and joined route wrappers | Prior s 5(1) evidence remains the same item at the hearing; further evidence is separately conditional on court direction and adduction, and must enter the hearing record as the same item. |
 
 Exact-head full CI passed for corrected code head `c1b62083e1c1bb651caaece514ba234387de0f83` in [run 51675417813](https://github.com/zharia/legal-za-domestic-violence-act), including executable model inventory. This closes U-087 for the DVA statutory lifecycle. Document identity and record inclusion do not prove authenticity, admissibility, truth, evidential weight or final findings; those are not additional elements created by the cited DVA provisions. U-082 remains open for complete real-world document inventory, repository/directive operation and the s 6A commencement boundary.
+
+
+## Section 1 “weapon” — s 18(1)(b)(ii) consumer proof
+
+The s 18(1)(b)(ii) weapon-threat branch is linked to the DVA s 1 “weapon” definition through `Section18AggravatingFacts.WeaponThreatDefinitionLinked` and `Section18AggravatingFacts.WeaponThreatEvidenceQualified` in `DomesticViolence/Prosecution.lean`. Theorems `section18_weapon_threat_requires_dva_weapon` and `section18_no_weapon_threat_no_dva_weapon_evidence` prove the positive classification and negative orphan-evidence boundary. Exact-head full CI passed at code head `2d5009819e66618f71ee7932f74bc9a210fa2633` in run [51813216723](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51813216723). U-096 separately preserves the unresolved legal reach of the trailing authorisation proviso.
