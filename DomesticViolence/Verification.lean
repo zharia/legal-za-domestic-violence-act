@@ -19489,7 +19489,8 @@ example : Regulation34FinancialAssistanceSourceEvidenceLinked
     Regulation34FinancialAssistanceJoinCompliant,
     Regulation34FinancialAssistanceIdentityLinked,
     Regulation34Compliant, regulation34NoOrderJoin,
-    regulation34NoOrderDespiteEligibility, regulation34NoOrderSource]
+    regulation34NoOrderDespiteEligibility, regulation34NoOrderSource,
+    regulation34ComplainantOnlySource]
 
 
 
