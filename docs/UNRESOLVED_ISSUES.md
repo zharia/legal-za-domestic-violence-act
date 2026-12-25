@@ -1609,3 +1609,16 @@ The previous pending-verification status is superseded. All four s 5B(11)(b) sou
 ## 25 December 2026 — s 5B(11)(d) electronic-message provenance resolved
 
 The earlier electronic-message provenance gap is now closed at the model level. `Section5BProviderTransmissionRecord`, `Section5BRespondentNotificationProvenanceLinked` and `Section5BNotificationFailureSourceProvenanceLinked` connect message artefact/content, provider transmission record, actual sender, direction, destination/recipient, information item and transmission time. Exact-head full CI [51847705441](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51847705441) passed on `5223b05daebfdd682d8c8d68bfd35f4f9f1a95b3`. This proves documentary continuity, not delivery/read receipt or authenticity; it does not alter the statutory offence predicate. Remaining open work: U-028 and s 5B(11)(c) varied-order source continuity.
+
+
+## 25 December 2026 — s 5B(11)(d) furnishing-to-notice provenance increment (verification pending)
+
+Implementation on `main` now gives the information furnished to court its own source record, distinct from the later respondent-notification event. `Section5BInformationFurnishingRecord` records the furnishing event, provider, direction, information-item identity, court-record identity, and event time. `Section5BNotificationFailureIdentityLink` now joins that record to the actor/provider, direction and furnished-information identities and checks the corresponding court-file references.
+
+The existing electronic-notice provenance model remains a separate second leg: `Section5BProviderTransmissionRecord` joins message artifact/content, sender, destination and destination owner, information item, direction and transmission time. The source-provenance predicate now requires both the court-furnishing source record and, when a notification occurred, the electronic-message/transmission source record. The explicit no-notification branch remains an explicit absence and does not fabricate a message.
+
+Added negative regressions for a wrong furnishing-record court reference, wrong court-file information-item identity, and wrong furnishing provider. Existing positive and negative notification-message provenance regressions remain. The statutory offence projection remains based on the statutory failure/identity predicate, not on the existence of evidence artifacts; source provenance is an evidential continuity layer and does not alter the substantive offence elements. No delivery/read receipt is inferred.
+
+**Verification status:** Lean build and model inventory were running for commit `16311d718b5ffc4aa4cac633a023904a98b36957` when the additional negative regression commit `015c681e1252e70e1a0faa8fd464bfe587de51a3` was added. Exact-head verification of the latter remains pending. Do not mark this increment complete until its exact-head CI passes.
+
+The s 5B(11)(d) source provenance implementation is in progress and must not yet be treated as accepted; exact-head CI remains outstanding.
