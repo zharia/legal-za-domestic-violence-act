@@ -1303,7 +1303,7 @@ The first identity-linked implementation used proposition-level list membership 
 **Source notes:** `source/b1-primary-source-reconciliation-section-18-2026-12-24.md`; `source/section-18-1-authorisation-identity-link-2026-12-23.md`; `source/section-18-exact-gazette-collation.md`.
 
 
-## U-097 — Section 19(1)(c) child legal-aid recipient lacks the DVA age-definition link
+## U-097 — Section 19(1)(c) child legal-aid recipient definition link — RESOLVED
 
 **Severity:** Medium  
 **Category:** A5 definition-use / versioned regulation-power semantics  
@@ -1312,8 +1312,10 @@ The first identity-linked implementation used proposition-level list membership 
 
 **Gap:** Section19LegalAidRecipient includes the child route, but Section19LegalAidWithinPower previously applied IsDvaDisability only to the person-with-disability route. The child recipient route could pass without an under-18 qualification or same-recipient identity link.
 
-**Required implementation:** add optional child-age evidence to Section19LegalAidScopeFacts; for the child route only, require the evidence identity to equal recipientIdentity and the supplied age to satisfy IsChild. Compose this with the existing disability recipient link. Preserve the other four recipient alternatives and the existing conditions: appropriate case, State expense, consultation with Legal Aid South Africa, and assistance with a protection-order application. The regulation-making power must not be represented as an automatic individual legal-aid entitlement.
+**Implementation:** Section19LegalAidScopeFacts now carries optional child-age evidence paired with an identity. The child route requires the evidence identity to equal recipientIdentity and the supplied age to satisfy IsChild. The predicate composes with the existing disability-recipient link; the other four recipient alternatives do not activate the child-age gate. The appropriate-case, State-expense, Legal Aid South Africa consultation and protection-order-application purpose conditions remain unchanged. The regulation-making power is not represented as an automatic individual entitlement.
 
-**Required regressions:** valid age-17 same-recipient route; missing child-age evidence; identity mismatch; age 18; non-child route without child-age evidence; substituted regulation-subject wrapper propagation.
+**Regressions:** age 17 positive; missing evidence; identity mismatch; age 18; non-child route without child-age evidence; substituted regulation-subject wrapper propagation.
 
-**Source note:** source/section-1-child-definition-section-19-legal-aid-link-2026-12-25.md. This is a bounded DVA s 1 consumer gap; no general Children's Act formalisation is required. The older-person recipient route remains a separate external dependency.
+**Accepted:** exact-head full CI passed for corrected code head `9bb934e6743c2323e5b37623b76e5885ec0ca644` in [run 51814247743](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51814247743), including whitespace, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
+
+**Disposition — RESOLVED:** the bounded DVA s 1 “child” → s 19(1)(c) legal-aid recipient link is closed. The older-person recipient qualification remains an external dependency; the other recipient classes remain independent. No general Children's Act formalisation or individual legal-aid entitlement is claimed. Source note: source/section-1-child-definition-section-19-legal-aid-link-2026-12-25.md.
