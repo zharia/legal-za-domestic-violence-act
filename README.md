@@ -2,7 +2,7 @@
 
 The prescribed shelter/health list and conditional rights-notice duties now activate where no protection order has been issued **or** where no application is pending. The former predicate incorrectly required both conditions to be absent. Regressions cover both single-absence branches and the case where an order exists and an application is pending.
 
-Source note: [section 3 assistance/arrest actor and incident continuity](source/section-3-assistance-arrest-actor-continuity-2026-12-25.md). Exact-head full CI pending.
+Source note: [section 3 assistance/arrest actor and incident continuity](source/section-3-assistance-arrest-actor-continuity-2026-12-25.md). Exact-head full CI passed at code head `1dbccb481849e01c9ba4af7944a64ec79c43046e` ([run 51775598641](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51775598641)).
 
 
 ## Latest section 3 arrest-threshold audit — supported grounds (25 December 2026)
