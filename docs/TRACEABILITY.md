@@ -3158,3 +3158,6 @@ Regulation 22 Form 28 source provenance now represents the entire packet as opti
 
 
 Regulation 21 source model distinguishes actual provider-particulars changes (with written notice evidence) from no-change cases (explicitly absent notice). Added positive and negative no-change route regressions; exact-head CI pending.
+
+
+Regulation 21/22 source-model reconciliation baseline passed `51865815667`. Additional conditional no-change/no-refund and source-identity mismatch regressions are recorded in the active handoff and await exact-head verification.
