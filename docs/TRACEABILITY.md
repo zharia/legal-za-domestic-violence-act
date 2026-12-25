@@ -3013,3 +3013,5 @@ Exact-head verification and scenario fixtures pending.
 Regulations 21–22 source fixture coverage: Regulation 21 has a positive list-version/publication/distribution/change-notice packet and a negative Justice DG recipient substitution. Regulation 22 has a positive Form 28/State payment/refund payment packet, a negative refund-recipient substitution, and a no-refund case with no payment record. Exact-head CI pending for `547035bbbdb1f8c1794fd9e6ac719d53015d6287`.
 
 Regulation 21 source evidence is now tied to the `Regulation21ProviderListJoin` identity link: list/version, communications DG, justice DG, distribution mode and changed-particulars notice. This avoids an unanchored evidence packet that could name a different recipient or list version. Exact-head CI pending: [51856166602](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51856166602).
+
+The Regulation 21–22 source model is at code head `9cf7a3cd5878cf4532e47bb60a83be41467d0072` following parser corrections. Verification status remains pending.
