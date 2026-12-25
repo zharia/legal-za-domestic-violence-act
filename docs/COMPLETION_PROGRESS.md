@@ -7263,3 +7263,10 @@ Run [51852993777](https://github.com/zharia/legal-za-domestic-violence-act/actio
 ### s 5B(11)(a) sixth verification correction — 25 December 2026
 
 Run [51853243808](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51853243808) passed the full Lean build and all other inventory checks but left one negative service-event proof open. The proof had unfolded the composite but the simplifier did not close the impossible equality; replaced that step with direct equality elimination (`cases hEvent`). Correction commit: `ee507d83e57cae7016539be821d5690eba963cc1`. Exact-head CI pending.
+
+
+## s 5B(11)(a) direction/service source provenance — accepted bounded increment (25 December 2026)
+
+<https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51853434677> passed exact-head full CI for code commit `ee507d83e57cae7016539be821d5690eba963cc1`: whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The accepted increment adds the Form 16 direction and Regulation 32 return source packet, conditional electronic transmission-proof provenance, and optional Form 18 response source provenance, all joined to the calendar-verified and actor/provider-bound failure assessment. Positive/negative regression coverage includes in-person and electronic service, wrong service-event identity, substituted direction artifact and unpaired response-source rejection.
+
+**Scope boundary:** this does not yet close the entire s 5B(11)(a) chain. The Form 19/Regulation 17 application and Form 22/Regulation 19 outcome/service source join remains outstanding where an extension or cancellation is relied upon. Form 18 filing timestamps and a direct calendar derivation of timely versus late furnishing also remain outstanding. A missing response artifact is not proof of non-response; source authenticity is not inferred from identifier equality. U-028 remains open.
