@@ -1,3 +1,9 @@
+## Latest formalisation increment — section 18A(4) amendment/withdrawal process (25 December 2026)
+
+The section 18A change-lifecycle model now represents amendment or withdrawal as an optional typed event. If a change occurs, its procedure must match the original Director-General issuance, Gazette publication, Ministerial parliamentary submission and pre-effect submission sequence. The model does not require the same officeholders to remain in place. No change event is required where no change occurred. The interpretation of "in like manner" remains subject to independent legal review. Exact-head full CI pending.
+
+Source note: [section 18A(4) amendment/withdrawal process](source/section-18a-4-amendment-withdrawal-like-manner-2026-12-25.md).
+
 ## Latest formalisation increment — section 18A(3) defined clerk disciplinary class (25 December 2026)
 
 The section 18A(3) disciplinary coverage class is now required to be equivalent to the DVA's defined "clerk of the court" class, including an assistant clerk appointed under Magistrates' Courts Act s 13. This is a class-level definition link, not a claim that any clerk has committed non-compliance. Disciplinary adequacy remains an open-textured evaluation; no sanctions or procedures are invented.
@@ -1280,3 +1286,7 @@ The route-record wrapper is now in place. The first follow-up inventory identifi
 ## Section 18A(3) — defined clerk disciplinary class (25 December 2026)
 
 The s 18A(3) disciplinary class is now linked by exact equivalence to the DVA's defined clerk-of-the-court predicate, including the qualifying assistant-clerk alternative. The class link is distinct from any finding that a clerk failed to comply. No sanction or disciplinary procedure is invented; adequacy remains an open-textured statutory evaluation. Positive and negative regressions added. Exact-head full CI pending. Source: `source/section-18a-3-defined-clerk-discipline-class-2026-12-25.md`.
+
+## Section 18A(4) — amendment/withdrawal procedure (25 December 2026)
+
+The model now requires any actual amendment or withdrawal event to follow the original s 18A issuance route: Director-General issuance, Gazette publication, Ministerial submission to Parliament, and submission before taking effect. Officeholder identity may change; the procedural sequence is compared. A no-change path is explicit. Positive/negative regressions cover pre-effect submission and missing change evidence. Exact-head full CI pending. The construction of "in like manner" remains subject to independent legal review. Source: `source/section-18a-4-amendment-withdrawal-like-manner-2026-12-25.md`.

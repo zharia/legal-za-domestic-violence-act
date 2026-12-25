@@ -352,6 +352,52 @@ def Section18AClerkDirectivesCompliant
     f.adequateDisciplinaryStepsSpecified ∧
     (f.amendedOrWithdrawn → f.amendedOrWithdrawnInLikeManner)
 
+/-- A concrete amendment or withdrawal procedure under s 18A(4).
+The four procedure flags mirror the original s 18A(1)–(2) issuance route;
+their exact correspondence is checked below rather than left as a free
+"like manner" assertion. -/
+structure Section18AChangeProcedure where
+  changeKind : Bool
+  directorGeneralIssuedChange : Prop
+  changePublishedInGazette : Prop
+  ministerSubmittedChangeToParliament : Prop
+  changeSubmittedBeforeTakingEffect : Prop
+
+/-- Like manner means that the amendment/withdrawal follows the same
+Director-General issuance, Gazette publication and prior parliamentary
+submission route as the original directive. The identity of officeholders
+may change over time; this predicate compares statutory process, not persons. -/
+def Section18AChangeProcedureMatchesOriginal
+    (original : Section18AClerkDirectiveFacts)
+    (change : Section18AChangeProcedure) : Prop :=
+  change.directorGeneralIssuedChange = original.directorGeneralIssued ∧
+    change.changePublishedInGazette = original.publishedInGazette ∧
+    change.ministerSubmittedChangeToParliament = original.ministerSubmittedToParliament ∧
+    change.changeSubmittedBeforeTakingEffect = original.submittedBeforeTakingEffect
+
+structure Section18AChangeLifecycleLink where
+  originalDirectiveFacts : Section18AClerkDirectiveFacts
+  changeProcedure : Option Section18AChangeProcedure
+
+def Section18AChangeLifecycleLinkedCompliant
+    (link : Section18AChangeLifecycleLink) : Prop :=
+  Section18AClerkDirectivesCompliant link.originalDirectiveFacts ∧
+    match link.changeProcedure with
+    | none => ¬ link.originalDirectiveFacts.amendedOrWithdrawn
+    | some change =>
+        link.originalDirectiveFacts.amendedOrWithdrawn ∧
+        Section18AChangeProcedureMatchesOriginal link.originalDirectiveFacts change
+
+theorem section18a_change_lifecycle_requires_like_manner
+    (link : Section18AChangeLifecycleLink)
+    (h : Section18AChangeLifecycleLinkedCompliant link)
+    (change : Section18AChangeProcedure)
+    (hChange : link.changeProcedure = some change) :
+    Section18AChangeProcedureMatchesOriginal link.originalDirectiveFacts change := by
+  have hSome := h.2
+  rw [hChange] at hSome
+  exact hSome.2
+
 /-- Section 18A(3) disciplinary coverage uses the DVA's defined
 "clerk of the court" class, including an assistant clerk appointed under
 Magistrates' Courts Act s 13. This is a class-level link: it does not imply

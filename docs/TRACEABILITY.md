@@ -2608,3 +2608,7 @@ The initial class-link tranche included a malformed extra negative example that 
 ## Section 18A(3) — defined clerk disciplinary class acceptance (25 December 2026)
 
 The s 18A(3) disciplinary class is linked by exact equivalence to the DVA's defined clerk-of-the-court predicate, including the qualifying assistant-clerk alternative. The class link is distinct from any finding that a clerk failed to comply. No sanction or disciplinary procedure is invented; adequacy remains an open-textured statutory evaluation. Positive/negative regressions passed exact-head full CI [run 51747870571](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51747870571), code head `abdc8688fa8350ecf3d2ba24d4623ab2a4ecf6c0`. Source: `source/section-18a-3-defined-clerk-discipline-class-2026-12-25.md`.
+
+## Section 18A(4) — amendment/withdrawal procedure (25 December 2026)
+
+The model now requires any actual amendment or withdrawal event to follow the original s 18A issuance route: Director-General issuance, Gazette publication, Ministerial submission to Parliament, and submission before taking effect. Officeholder identity may change; the procedural sequence is compared. A no-change path is explicit. Positive/negative regressions cover pre-effect submission and missing change evidence. Exact-head full CI pending. The construction of "in like manner" remains subject to independent legal review. Source: `source/section-18a-4-amendment-withdrawal-like-manner-2026-12-25.md`.

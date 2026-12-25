@@ -23914,6 +23914,62 @@ example : IsDvaClerkOfCourt
       isAssistantClerkSoAppointed := True } := by
   simp [IsDvaClerkOfCourt]
 
+/- Section 18A(4): an actual amendment/withdrawal event must follow
+the same statutory procedure as the original directive. -/
+
+def section18aTestOriginalDirectiveFacts : Section18AClerkDirectiveFacts :=
+  { directorGeneralIssued := True
+    directiveCoversClerkFunctions := True
+    publishedInGazette := True
+    ministerSubmittedToParliament := True
+    submittedBeforeTakingEffect := True
+    adequateDisciplinaryStepsSpecified := True
+    amendedOrWithdrawn := True
+    amendedOrWithdrawnInLikeManner := True }
+
+example : Section18AChangeLifecycleLinkedCompliant {
+    originalDirectiveFacts := section18aTestOriginalDirectiveFacts
+    changeProcedure := some {
+      changeKind := True
+      directorGeneralIssuedChange := True
+      changePublishedInGazette := True
+      ministerSubmittedChangeToParliament := True
+      changeSubmittedBeforeTakingEffect := True } } := by
+  simp [Section18AChangeLifecycleLinkedCompliant,
+    Section18AChangeProcedureMatchesOriginal,
+    Section18AClerkDirectivesCompliant,
+    section18aTestOriginalDirectiveFacts]
+
+example : ¬ Section18AChangeLifecycleLinkedCompliant {
+    originalDirectiveFacts := section18aTestOriginalDirectiveFacts
+    changeProcedure := some {
+      changeKind := True
+      directorGeneralIssuedChange := True
+      changePublishedInGazette := True
+      ministerSubmittedChangeToParliament := True
+      changeSubmittedBeforeTakingEffect := False } } := by
+  simp [Section18AChangeLifecycleLinkedCompliant,
+    Section18AChangeProcedureMatchesOriginal,
+    Section18AClerkDirectivesCompliant,
+    section18aTestOriginalDirectiveFacts]
+
+example : Section18AChangeLifecycleLinkedCompliant {
+    originalDirectiveFacts := {
+      section18aTestOriginalDirectiveFacts with
+      amendedOrWithdrawn := False
+      amendedOrWithdrawnInLikeManner := False }
+    changeProcedure := none } := by
+  simp [Section18AChangeLifecycleLinkedCompliant,
+    Section18AClerkDirectivesCompliant,
+    section18aTestOriginalDirectiveFacts]
+
+example : ¬ Section18AChangeLifecycleLinkedCompliant {
+    originalDirectiveFacts := section18aTestOriginalDirectiveFacts
+    changeProcedure := none } := by
+  simp [Section18AChangeLifecycleLinkedCompliant,
+    Section18AClerkDirectivesCompliant,
+    section18aTestOriginalDirectiveFacts]
+
 /- Sections 2A(3) and 2B(3): report-specific protection identity regressions. -/
 
 example (report : Section2AReportFacts) (protection : ReportingProtectionFacts)
