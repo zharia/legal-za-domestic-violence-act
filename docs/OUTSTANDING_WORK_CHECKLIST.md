@@ -2648,3 +2648,8 @@ Section 17(1) now has an explicit offence-class/conviction-history penalty selec
 The first build of the section 17(1) penalty selector found a Lean doc-comment delimiter collision. Reworded the comment without changing code semantics; corrected exact-head CI pending.
 
 The penalty regression documentation had a second Lean block-comment delimiter collision. Descriptive wording corrected; test propositions and expected values unchanged. Corrected exact-head CI pending.
+
+
+## Section 17(1) penalty selector verification — accepted
+
+Exact-head full CI [51760269322](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51760269322) passed for code head `c31b3652fbdf104b4840f074db2ee3d48b0398a2`, including the full Lean build and executable model inventory. This accepts the offence-class/conviction-history penalty selector and regressions for all four s 17(1) offence classes across first and repeat convictions.
