@@ -406,7 +406,7 @@ def section5BCalendarFixture (ordinaryDays : Nat) :
     weekdayAnchorSupported := True
     publicHolidayCalendarSupported := True
     courtClosureCalendarSupported := True
-    weekdayAnchorSource := some {
+    weekdayAnchorSource := some ({
       sourceDocumentIdentity := 8101
       sourceDocumentIdentityInCalendar := 8101
       anchorDateSerial := 100
@@ -426,7 +426,7 @@ def section5BCalendarFixture (ordinaryDays : Nat) :
       coverageEndSerialInCalendar := 100 + ordinaryDays + 2 * (ordinaryDays / 5)
       dateSerials := []
       dateSerialsInCalendar := [] }
-    courtClosureSource := some {
+    courtClosureSource := some ({
       sourceDocumentIdentity := 8301
       sourceDocumentIdentityInCalendar := 8301
       scheduleIdentity := 8302
@@ -496,7 +496,7 @@ example : ¬ ({ section5BCalendarFixture 5 with
       coverageEndSerial := 107
       coverageEndSerialInCalendar := 107
       dateSerials := []
-      dateSerialsInCalendar := [] } }.Valid) := by
+      dateSerialsInCalendar := [] } : Section5BCourtClosureScheduleSourceEvidence) }.Valid) := by
   simp [Section5BCourtDayCalendarEvidence.Valid,
     Section5BCourtDayCalendarSourceLinked,
     Section5BWeekdayAnchorSourceLinked,
@@ -513,7 +513,7 @@ example : ¬ ({ section5BCalendarFixture 5 with
       anchorDateSerial := 100
       anchorDateSerialInCalendar := 100
       anchorWeekday := 0
-      anchorWeekdayInCalendar := 1 } }.Valid) := by
+      anchorWeekdayInCalendar := 1 } : Section5BWeekdayAnchorSourceEvidence) }.Valid) := by
   simp [Section5BCourtDayCalendarEvidence.Valid,
     Section5BCourtDayCalendarSourceLinked,
     Section5BWeekdayAnchorSourceLinked,
