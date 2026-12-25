@@ -28311,7 +28311,8 @@ def section5BRegulation20ActVariationCommand :
         originalOrderIdentity := 401
         variationOrderIdentity := 402
         originalRemovalTermsIdentity := 701
-        operativeRemovalTermsIdentity := 702 }
+        operativeRemovalTermsIdentity := 702
+        challengeLink := section5BValidRemovalChallengeProviderLink }
       assessedRemovalTermsIdentity := 702 }
 
 def section5BRegulation20Form23Service :
@@ -28368,6 +28369,9 @@ example : Section5BRemovalOrderRegulation20LifecycleLinked
     Section5BRemovalCommandIdentityLinked,
     Section5BRemovalCommandNotCompliedWith,
     Section5BRemovalOrderVariationEventLinked,
+    Section5BRemovalChallengeProviderIdentityLinked,
+    Section5BRemovalChallengeInTime,
+    Section5BRemovalChallengeCompliant,
     Regulation20RemovalOrderTo32ServiceJoinCompliant,
     Regulation20RemovalOrderIdentityLinked,
     Regulation20ChallengeFilingJoinCompliant,
@@ -28376,6 +28380,7 @@ example : Section5BRemovalOrderRegulation20LifecycleLinked
     Regulation20VariationOrderIdentityLinked,
     Regulation20Compliant,
     GoodCauseAssessment.CourtDetermined,
+    section5BValidRemovalChallengeProviderLink,
     regulation20ValidRemovalChallenge,
     regulation20GoodCauseVariationOrder,
     regulation20ValidRemovalOrderJoin,
@@ -28417,6 +28422,9 @@ example : ¬ Section5BRemovalOrderRegulation20LifecycleLinked
     Section5BRemovalCommandIdentityLinked,
     Section5BRemovalCommandNotCompliedWith,
     Section5BRemovalOrderVariationEventLinked,
+    Section5BRemovalChallengeProviderIdentityLinked,
+    Section5BRemovalChallengeInTime,
+    Section5BRemovalChallengeCompliant,
     Regulation20RemovalOrderTo32ServiceJoinCompliant,
     Regulation20RemovalOrderIdentityLinked,
     Regulation20ChallengeFilingJoinCompliant,
@@ -28425,6 +28433,7 @@ example : ¬ Section5BRemovalOrderRegulation20LifecycleLinked
     Regulation20VariationOrderIdentityLinked,
     Regulation20Compliant,
     GoodCauseAssessment.CourtDetermined,
+    section5BValidRemovalChallengeProviderLink,
     regulation20ValidRemovalChallenge,
     regulation20GoodCauseVariationOrder,
     regulation20ValidRemovalOrderJoin,
@@ -28465,6 +28474,9 @@ example : ¬ Section5BRemovalOrderRegulation20LifecycleLinked
     Section5BRemovalCommandIdentityLinked,
     Section5BRemovalCommandNotCompliedWith,
     Section5BRemovalOrderVariationEventLinked,
+    Section5BRemovalChallengeProviderIdentityLinked,
+    Section5BRemovalChallengeInTime,
+    Section5BRemovalChallengeCompliant,
     Regulation20RemovalOrderTo32ServiceJoinCompliant,
     Regulation20RemovalOrderIdentityLinked,
     Regulation20ChallengeFilingJoinCompliant,
@@ -28473,6 +28485,7 @@ example : ¬ Section5BRemovalOrderRegulation20LifecycleLinked
     Regulation20VariationOrderIdentityLinked,
     Regulation20Compliant,
     GoodCauseAssessment.CourtDetermined,
+    section5BValidRemovalChallengeProviderLink,
     regulation20ValidRemovalChallenge,
     regulation20GoodCauseVariationOrder,
     regulation20ValidRemovalOrderJoin,
