@@ -153,7 +153,7 @@ theorem r3282_clerk_training_requires_same_register_identity
 theorem r3282_clerk_training_requires_attendance_record
     (link : R3282ClerkTrainingParticipantLink)
     (h : R3282ClerkTrainingParticipantLinkedCompliant link) :
-    link.annualTrainingAttendanceRecorded := h.2.2.2.2.2
+    link.annualTrainingAttendanceRecorded := h.2.2.2.2
 
 /-- Directive 2(3): court-manager resource, accessibility and accommodation
 obligations. Interpreter and intermediary duties have separate triggers. -/
