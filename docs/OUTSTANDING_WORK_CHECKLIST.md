@@ -74,11 +74,11 @@ Source note: source/section-1-capture-definition-section-5-order-link-2026-12-25
 
 ## Latest implementation tranche — U-082/U-087 evidence continuity (25 December 2026)
 
-Two model tasks completed; acceptance awaits exact-head CI:
+Two model tasks completed and exact-head full CI passed for corrected code head `c1b62083e1c1bb651caaece514ba234387de0f83` in [run 51675417813](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51675417813), including executable model inventory. U-087 is resolved for the DVA statutory lifecycle; U-082 remains open for external completeness and s 6A evidence:
 - **U-087 / DVA ss 5(1), 6(1A)(b), 6(2)(b):** same-item continuity from s 5(1) additional evidence to its consideration as prior evidence at the s 6 hearing, for both no-interim and opposed routes. Further evidence newly directed at the hearing remains a distinct stage.
 - **U-082 / DVA s 4(7)(a)–(b):** ordinary-route submission identity now covers the complete captured supporting-affidavit set, not merely a Boolean submission flag. The urgent direct route remains outside the s 4(7)(b) submission trigger.
 
-Source and regression record: `source/section-4-to-6-evidence-continuity-2026-12-25.md`. Exact-head full CI for code head `24900931046ddc8f01f6598b1bcc483faad31411` is [run 51675242674](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51675242674). Do not mark either issue closed until the full build and executable inventory pass. Real-world inventory completeness, repository operation, source authority and independent legal review remain open.
+Source and regression record: `source/section-4-to-6-evidence-continuity-2026-12-25.md`. Real-world inventory completeness, repository operation, source authority and independent legal review remain open under U-082 and the wider A1/A3 gates. Authentication/admissibility/weight are not added as DVA elements.
 
 ## Latest A1/B1 source increment — section 1 “care giver” definition hierarchy (24 December 2026)
 
