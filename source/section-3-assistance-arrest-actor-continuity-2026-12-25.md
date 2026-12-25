@@ -53,3 +53,8 @@ Added negative regressions for unsupported positive suspicion and unsupported po
 ## Verification repair — theorem projection shape (25 December 2026)
 
 The first full CI attempt for the new supported-basis predicates built the main modules but failed in the executable model inventory because the strengthened projection theorems still destructured the former shorter conjunction shape. The predicates themselves compiled; the failure was in the theorem projection terms. Rewrote those proofs with explicit `rcases` destructuring so the newly inserted supported-basis component is exposed in the correct position. This correction is committed as `a1406f3beed3a2a2ec96a83e65d503917ce3eaa6`. The exact-head full CI run for the corrected head is pending; the initial failure is not represented as a pass.
+
+
+## Verification repair — verification projections (25 December 2026)
+
+The corrected module theorem proofs exposed the same changed-conjunction issue in two older `Verification.lean` projection examples: the s 3(1) example omitted the new supported-basis component, and the s 3(2) example expected the former shorter theorem result. Both examples now expose the supported-basis proposition; the discretionary example uses explicit conjunction destructuring. Correction commit: `9560d11a52c45f158481dbf9ac8fba45cc688edd`. Exact-head CI pending.
