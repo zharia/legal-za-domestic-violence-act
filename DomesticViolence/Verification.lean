@@ -19134,7 +19134,7 @@ example : SexualHarassmentQualifies
       complainantIdentity := 3,
       unwelcomeConductOccurred := True,
       conductKind := some .electronicCommunicationDisclosed,
-      contentNature := some .regardingSexualOrientationGenderOrGenderExpression,
+      contentNature := some .regardingComplainantSexualOrientationGenderOrGenderExpression,
       conductOffendsIntimidatesOrHumiliatesComplainant := True } := by
   simp [SexualHarassmentQualifies]
 
@@ -19147,6 +19147,41 @@ example : ¬ SexualHarassmentQualifies
       contentNature := some .sexualNature,
       conductOffendsIntimidatesOrHumiliatesComplainant := False } := by
   simp [SexualHarassmentQualifies]
+
+def sexualHarassmentRelatedPersonEvidence : RelatedPersonDefinitionEvidence :=
+  { complainant := 3,
+    person := 4,
+    familyMemberOfComplainant := True,
+    memberOfComplainantHousehold := False,
+    closeRelationshipAssessment := none }
+
+/-- The related-person subject-matter alternative must identify a person
+who satisfies the statutory related-person definition relative to the same
+complainant. -/
+example : SexualHarassmentQualifies
+    { mechanism := .unwelcomeSexualConductOrCommunication,
+      respondentIdentity := 2,
+      complainantIdentity := 3,
+      unwelcomeConductOccurred := True,
+      conductKind := some .remark,
+      contentNature := some .regardingRelatedPersonSexualOrientationGenderOrGenderExpression,
+      relatedPersonEvidence := some sexualHarassmentRelatedPersonEvidence,
+      conductOffendsIntimidatesOrHumiliatesComplainant := True } := by
+  simp [SexualHarassmentQualifies, sexualHarassmentRelatedPersonEvidence,
+    IsRelatedPersonByStatutoryDefinition]
+
+example : ¬ SexualHarassmentQualifies
+    { mechanism := .unwelcomeSexualConductOrCommunication,
+      respondentIdentity := 2,
+      complainantIdentity := 3,
+      unwelcomeConductOccurred := True,
+      conductKind := some .remark,
+      contentNature := some .regardingRelatedPersonSexualOrientationGenderOrGenderExpression,
+      relatedPersonEvidence := some { sexualHarassmentRelatedPersonEvidence with
+        complainant := 5 },
+      conductOffendsIntimidatesOrHumiliatesComplainant := True } := by
+  simp [SexualHarassmentQualifies, sexualHarassmentRelatedPersonEvidence,
+    IsRelatedPersonByStatutoryDefinition]
 
 /-- A promise of reward is a separate alternative tied to a sexually
 oriented request. -/
