@@ -53,3 +53,15 @@ Exact-head full CI [51583375303](https://github.com/zharia/legal-za-domestic-vio
 The model establishes typed semantic and identity conditions; it does not prove that the provider actually removes/disables the communication, that evidence is truthful or sufficient, or that deployed court/SAPS/ICMS systems enforce these records. The Form 24 fourteen-day and Form 23 one-hour limits are represented numerically, but the model does not derive calendar timestamps or resolve all section 5B procedural timing questions. Form-level field-by-field reconciliation remains open.
 
 Regulations 21–31 and the complete Regulations 1–37 source-to-model audit remain outstanding. Independent South African legal review is required.
+
+
+## 25 December 2026 — Act-side event continuity
+
+The Regulation 20 identity records have been extended for the Act-side s 5B(11)(c) composite:
+- Form 23 now records the communication identity in the order, in addition to its order/provider/service/return/capture/proof identities.
+- Form 24 now records the originating Form 23 service-event identity in both the removal-order and challenge records. The composite requires equality with the actual Form 23 service event; the fourteen-day count cannot be attached to a different service event for the same order.
+- Form 27 now records the communication identity and operative removal-term identity in the variation order. The composite requires them to match the Act-side issuance communication and typed variation terms.
+
+`Section5BRemovalOrderRegulation20LifecycleLink` in `DomesticViolence/RegulationSemantics.lean` composes the Act-side issuance/command/variation records with the existing Form 23, Form 24 and Form 27 joins. It exposes a dedicated s 17(3) projection and preserves the original-order route separately. Verification examples cover a valid variation lifecycle and rejection of a substituted Form 24 service event, substituted Form 23 communication and mismatched Form 27 terms.
+
+Exact-head full CI [51840975661](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51840975661) is running for code head `bf20b8322cd467cdea5e68bc119b90901797b568`; do not claim acceptance until it passes all stages.
