@@ -2807,3 +2807,8 @@ Validated the retained s 1 definition at current working-text line 458 as one un
 ## B1 — Section 1 “prescribed” parent locator (25 December 2026)
 
 Validated the retained s 1(xxi) definition at current working-text line 482 as one unnumbered parent with no child units. Original Act 116/1998, GG 19537 printed p. 6; retained in Act 14/2021 s 2. The internal s 19 cross-reference does not itself prescribe a regulation. Updated the nested register and locator ledger. Source: `source/b1-primary-source-reconciliation-section-1-prescribed-2026-12-25.md`. Next unvalidated definition parent: “protection order”.
+
+
+## B1 — Section 1 “protection order” parent and s 6 exclusion (25 December 2026)
+
+Validated the retained s 1(iv) definition at current working-text line 484 as one parent with a trailing contextual qualifier. Original Act 116/1998, GG 19537 printed p. 6; retained in Act 14/2021 s 2. The s 6 exclusion is contextual: s 5 interim orders remain within the definition; an interim order is excluded when the term is used in s 6. Added the qualifier as a nested source unit, updated the locator ledger and corrected the identity crosswalk. Source: `source/b1-primary-source-reconciliation-section-1-protection-order-2026-12-25.md`. Next unvalidated definition parent: “residence”.
