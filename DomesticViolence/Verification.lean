@@ -28484,4 +28484,106 @@ example :
         ⟨48,true,true,true⟩ := by
   decide
 
+
+/-! ## Section 17(4) — commencement and adult-reporter identity -/
+
+/-- The s 17(4) penalty route requires the complete s 2B(4) failure
+predicate and the identified adult reporter from the same facts. -/
+example : Section17VersionedAdultReportingOffenceIdentityCommitted {
+    conductDate := ⟨2023,4,14⟩
+    offenceIdentityLink := {
+      facts := {
+        notSection2AFunctionaryCircumstances := True
+        reporterIsAdult := True
+        protectedClass := .child
+        knows := True
+        reasonableGroundsAssessment := {
+          basis := {
+            evidenceSourceIdentified := False
+            factsAvailableAtDecision := False
+            relevantFactorsConsidered := False
+            reasonsRecorded := False }
+          decisionMaker := .adultReporter
+          beliefOnReasonableGrounds := False
+          suspicionOnReasonableGrounds := False }
+        reportMadeAsSoonAsPossible := False
+        prescribedFormUsed := False
+        reasonsRecorded := False
+        initialRecipient := .socialWorker
+        submissionRecipient := .socialWorker
+        submittedInPrescribedManner := False
+        reportIdentity := some 77
+        reporterIdentity := some 51 }
+      adultQualification := { reporterIdentity := 51, ageInYears := 18 } } } := by
+  simp [Section17VersionedAdultReportingOffenceIdentityCommitted,
+    Section17Subsections2to4Applicable, Section2BFailureOffenceAdultReporterLinked,
+    Section2BFailureOffence, Section2BReportingEpistemicTrigger,
+    IsDvaAdultReporter, LegalDateBefore]
+
+/-- A different identity in the adult-age qualification cannot be used
+to attach the s 17(4) penalty route to another person. -/
+example : ¬ Section17VersionedAdultReportingOffenceIdentityCommitted {
+    conductDate := ⟨2023,4,14⟩
+    offenceIdentityLink := {
+      facts := {
+        notSection2AFunctionaryCircumstances := True
+        reporterIsAdult := True
+        protectedClass := .child
+        knows := True
+        reasonableGroundsAssessment := {
+          basis := {
+            evidenceSourceIdentified := False
+            factsAvailableAtDecision := False
+            relevantFactorsConsidered := False
+            reasonsRecorded := False }
+          decisionMaker := .adultReporter
+          beliefOnReasonableGrounds := False
+          suspicionOnReasonableGrounds := False }
+        reportMadeAsSoonAsPossible := False
+        prescribedFormUsed := False
+        reasonsRecorded := False
+        initialRecipient := .socialWorker
+        submissionRecipient := .socialWorker
+        submittedInPrescribedManner := False
+        reportIdentity := some 77
+        reporterIdentity := some 51 }
+      adultQualification := { reporterIdentity := 52, ageInYears := 18 } } } := by
+  simp [Section17VersionedAdultReportingOffenceIdentityCommitted,
+    Section17Subsections2to4Applicable, Section2BFailureOffenceAdultReporterLinked,
+    Section2BFailureOffence, Section2BReportingEpistemicTrigger,
+    IsDvaAdultReporter, LegalDateBefore]
+
+/-- The s 17(4) route cannot use an identified reporter who is below
+the statutory adult threshold, even when all other failure facts hold. -/
+example : ¬ Section17VersionedAdultReportingOffenceIdentityCommitted {
+    conductDate := ⟨2023,4,14⟩
+    offenceIdentityLink := {
+      facts := {
+        notSection2AFunctionaryCircumstances := True
+        reporterIsAdult := True
+        protectedClass := .child
+        knows := True
+        reasonableGroundsAssessment := {
+          basis := {
+            evidenceSourceIdentified := False
+            factsAvailableAtDecision := False
+            relevantFactorsConsidered := False
+            reasonsRecorded := False }
+          decisionMaker := .adultReporter
+          beliefOnReasonableGrounds := False
+          suspicionOnReasonableGrounds := False }
+        reportMadeAsSoonAsPossible := False
+        prescribedFormUsed := False
+        reasonsRecorded := False
+        initialRecipient := .socialWorker
+        submissionRecipient := .socialWorker
+        submittedInPrescribedManner := False
+        reportIdentity := some 77
+        reporterIdentity := some 51 }
+      adultQualification := { reporterIdentity := 51, ageInYears := 17 } } } := by
+  simp [Section17VersionedAdultReportingOffenceIdentityCommitted,
+    Section17Subsections2to4Applicable, Section2BFailureOffenceAdultReporterLinked,
+    Section2BFailureOffence, Section2BReportingEpistemicTrigger,
+    IsDvaAdultReporter, LegalDateBefore]
+
 end DomesticViolenceAct
