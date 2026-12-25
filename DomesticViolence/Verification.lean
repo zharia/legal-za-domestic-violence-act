@@ -446,6 +446,35 @@ example :
         offenceContainsElementOfViolenceAgainstComplainant := False } := by
   simp [Section3MayArrest]
 
+/-- Section 3(1): a positive suspicion assertion without an identified
+source, available facts and relevant-factor consideration is not a supported
+reasonable-suspicion assessment. -/
+example :
+    ¬ Section3MayArrest
+      { peaceOfficer := True
+        peaceOfficerIdentity := 1
+        attendsSceneOfDomesticViolence := True
+        respondentAtScene := False
+        reasonableSuspicionAssessment := {
+          basis := {
+            evidenceSourceIdentified := False
+            factsAvailableAtDecision := False
+            relevantFactorsConsidered := False
+            reasonsRecorded := False }
+          decisionMaker := .peaceOfficer
+          reasonableSuspicionFound := True }
+        reasonableGroundsBeliefAssessment := {
+          basis := {
+            evidenceSourceIdentified := False
+            factsAvailableAtDecision := False
+            relevantFactorsConsidered := False
+            reasonsRecorded := False }
+          decisionMaker := .peaceOfficer
+          reasonableBeliefFound := False }
+        offenceUnderAnyLaw := True
+        offenceContainsElementOfViolenceAgainstComplainant := False } := by
+  simp [Section3MayArrest, OpenTexturedEvidenceBasis.Supported]
+
 /-- Section 3(2): the mandatory reasonable-belief assessment must also be
 made by the attending peace officer. -/
 example :
@@ -473,6 +502,34 @@ example :
         offenceUnderAnyLaw := True
         offenceContainsElementOfViolenceAgainstComplainant := True } := by
   simp [Section3MustArrest]
+
+/-- Section 3(2): a positive belief assertion without supported
+grounds cannot activate the mandatory arrest route. -/
+example :
+    ¬ Section3MustArrest
+      { peaceOfficer := True
+        peaceOfficerIdentity := 1
+        attendsSceneOfDomesticViolence := True
+        respondentAtScene := True
+        reasonableSuspicionAssessment := {
+          basis := {
+            evidenceSourceIdentified := False
+            factsAvailableAtDecision := False
+            relevantFactorsConsidered := False
+            reasonsRecorded := False }
+          decisionMaker := .peaceOfficer
+          reasonableSuspicionFound := False }
+        reasonableGroundsBeliefAssessment := {
+          basis := {
+            evidenceSourceIdentified := False
+            factsAvailableAtDecision := False
+            relevantFactorsConsidered := False
+            reasonsRecorded := False }
+          decisionMaker := .peaceOfficer
+          reasonableBeliefFound := True }
+        offenceUnderAnyLaw := True
+        offenceContainsElementOfViolenceAgainstComplainant := True } := by
+  simp [Section3MustArrest, OpenTexturedEvidenceBasis.Supported]
 
 /-- A non-SAPS peace officer's section 3(3) medical-arrangement duty is
 triggered by necessity, not made unconditional. -/
