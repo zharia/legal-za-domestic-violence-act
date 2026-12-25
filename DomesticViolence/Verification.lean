@@ -12344,16 +12344,16 @@ def section18bTestComplaintInstitutionRoutes :
     List Section18BComplaintInstitutionRoute :=
   [ { subject := .functionary
       institutionIdentity := 41
-      institutionIdentifiedInDirective := True
-      complaintsMayBeLodgedThere := True }
+      institutionIdentifiedInDirective := true
+      complaintsMayBeLodgedThere := true }
   , { subject := .sapsMember
       institutionIdentity := 41
-      institutionIdentifiedInDirective := True
-      complaintsMayBeLodgedThere := True }
+      institutionIdentifiedInDirective := true
+      complaintsMayBeLodgedThere := true }
   , { subject := .peaceOfficer
       institutionIdentity := 41
-      institutionIdentifiedInDirective := True
-      complaintsMayBeLodgedThere := True } ]
+      institutionIdentifiedInDirective := true
+      complaintsMayBeLodgedThere := true } ]
 
 /-- Complete section 18B operational-content fixture. Each statutory
 content cluster is independently represented; this is a proof fixture,
@@ -12450,12 +12450,12 @@ example : ¬ Section18BOperationalContentComplete
         complaintInstitutionRoutes := [
           { subject := .functionary
             institutionIdentity := 41
-            institutionIdentifiedInDirective := True
-            complaintsMayBeLodgedThere := True },
+            institutionIdentifiedInDirective := true
+            complaintsMayBeLodgedThere := true },
           { subject := .peaceOfficer
             institutionIdentity := 41
-            institutionIdentifiedInDirective := True
-            complaintsMayBeLodgedThere := True }] } } := by
+            institutionIdentifiedInDirective := true
+            complaintsMayBeLodgedThere := true }] } } := by
   simp [Section18BOperationalContentComplete,
     Section18BVulnerableServicesComplete, Section18BAdultServicesComplete,
     Section18BSceneAssistanceComplete, Section18BPublicEducationComplete,
@@ -12471,22 +12471,22 @@ example : ¬ Section18BOperationalContentComplete
 /-- Repeating a subject cannot disguise omission of another subject. -/
 example : ¬ Section18BComplaintInstitutionCoverageComplete [
     { subject := .functionary, institutionIdentity := 41,
-      institutionIdentifiedInDirective := True, complaintsMayBeLodgedThere := True },
+      institutionIdentifiedInDirective := true, complaintsMayBeLodgedThere := true },
     { subject := .sapsMember, institutionIdentity := 41,
-      institutionIdentifiedInDirective := True, complaintsMayBeLodgedThere := True },
+      institutionIdentifiedInDirective := true, complaintsMayBeLodgedThere := true },
     { subject := .sapsMember, institutionIdentity := 41,
-      institutionIdentifiedInDirective := True, complaintsMayBeLodgedThere := True }] := by
+      institutionIdentifiedInDirective := true, complaintsMayBeLodgedThere := true }] := by
   simp [Section18BComplaintInstitutionCoverageComplete,
     section18BRequiredComplaintSubjects]
 
 /-- Naming an institution that cannot receive complaints is insufficient. -/
 example : ¬ Section18BComplaintInstitutionCoverageComplete [
     { subject := .functionary, institutionIdentity := 41,
-      institutionIdentifiedInDirective := True, complaintsMayBeLodgedThere := True },
+      institutionIdentifiedInDirective := true, complaintsMayBeLodgedThere := true },
     { subject := .sapsMember, institutionIdentity := 41,
-      institutionIdentifiedInDirective := True, complaintsMayBeLodgedThere := False },
+      institutionIdentifiedInDirective := true, complaintsMayBeLodgedThere := false },
     { subject := .peaceOfficer, institutionIdentity := 41,
-      institutionIdentifiedInDirective := True, complaintsMayBeLodgedThere := True }] := by
+      institutionIdentifiedInDirective := true, complaintsMayBeLodgedThere := true }] := by
   simp [Section18BComplaintInstitutionCoverageComplete,
     section18BRequiredComplaintSubjects]
 

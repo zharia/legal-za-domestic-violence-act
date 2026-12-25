@@ -344,8 +344,8 @@ that an external complaint was actually accepted. -/
 structure Section18BComplaintInstitutionRoute where
   subject : Section18BComplaintSubject
   institutionIdentity : Nat
-  institutionIdentifiedInDirective : Prop
-  complaintsMayBeLodgedThere : Prop
+  institutionIdentifiedInDirective : Bool
+  complaintsMayBeLodgedThere : Bool
 
 /-- Each statutory complaint-subject class must be mapped to an identified
 institution at which complaints against that class may be lodged. Exact
@@ -356,8 +356,8 @@ def Section18BComplaintInstitutionCoverageComplete
   List.Perm (routes.map Section18BComplaintInstitutionRoute.subject)
       section18BRequiredComplaintSubjects ∧
     List.Forall
-      (fun route => route.institutionIdentifiedInDirective ∧
-        route.complaintsMayBeLodgedThere) routes
+      (fun route => route.institutionIdentifiedInDirective = true ∧
+        route.complaintsMayBeLodgedThere = true) routes
 
 theorem section18b_complaint_institution_coverage_requires_all_subjects
     (routes : List Section18BComplaintInstitutionRoute)
