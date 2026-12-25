@@ -9644,6 +9644,40 @@ example (report : Section2BReportFacts) (protection : ReportingProtectionFacts)
     hProtectionIdentity.trans hReportIdentity
   cases hImpossible
 
+/-! ## Section 2A(3) — functionary/report/protection identity composition -/
+
+/-- The protection route and functionary-definition route compose over
+one report record and one reporter identity. -/
+example (link : Section2AFunctionaryReportingProtectionLink)
+    (h : Section2AFunctionaryReportingProtectionLinked link) :
+    Section2AFunctionaryDefinitionLinkedCompliant link.functionaryLink ∧
+      Section2AReportingProtectionLinked
+        ⟨link.functionaryLink.facts, link.protectionFacts⟩ :=
+  h
+
+/-- A protection record cannot be attached to a different reporter from
+the person whose section 1 functionary qualification supports the report. -/
+example (link : Section2AFunctionaryReportingProtectionLink)
+    (hFunctionary :
+      Section2AFunctionaryDefinitionLinkedCompliant link.functionaryLink)
+    (hProtection :
+      Section2AReportingProtectionLinked
+        ⟨link.functionaryLink.facts, link.protectionFacts⟩)
+    (hMismatch :
+      link.protectionFacts.reporterIdentity ≠
+        link.functionaryLink.reporterIdentity) :
+    ¬ Section2AFunctionaryReportingProtectionLinked link := by
+  intro h
+  exact hMismatch
+    (section2a_functionary_protection_preserves_same_reporter link h)
+
+/-- The composed section 2A(3) route preserves the actual section 1
+functionary qualification, rather than merely matching a numeric key. -/
+example (link : Section2AFunctionaryReportingProtectionLink)
+    (h : Section2AFunctionaryReportingProtectionLinked link) :
+    IsFunctionary link.functionaryLink.reporterQualification :=
+  section2a_functionary_protection_preserves_functionary_qualification link h
+
 /-! ## Section 11(2)(b) court-definition link verification -/
 
 /-- A defined Magistrates' Court may issue the additional publication
