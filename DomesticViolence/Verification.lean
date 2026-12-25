@@ -30658,7 +30658,10 @@ example : CPA50BailPostponementCompliant
       courtTermsProper := True
       courtTermsConsistentWithAct := True
       insufficientInformationOrEvidenceForDecision := False
-      prosecutorInformedCourtOfReferralForSection60_11AConfirmation := True } := by
+      prosecutorInformedCourtOfReferralForSection60_11AConfirmation := True
+      stateNeedsOpportunityToProcureMaterialEvidenceAtRiskOfLoss := False
+      stateNeedsOpportunityToPerformSection37Functions := False
+      postponementNecessaryInInterestsOfJustice := False } := by
   simp [CPA50BailPostponementCompliant]
 
 /-- The State may seek the postponement to preserve material evidence
