@@ -1673,3 +1673,8 @@ The new composite provenance link consumes the existing Regulation 15/Form 16 di
 ### U-028 s 5B(11)(a) verification correction — 25 December 2026
 
 The first service-provenance regression attempt failed in model inventory because the tests preceded shared Regulation 15/16 fixture declarations and used incorrect event IDs. The implementation module itself built successfully. Corrected test placement and reused the actual calendar fixture's direction identity 700, service event identity 800 and provider identity 11. Code head `22a8eb4334f6c93e69eeeee7c79c87ef2778a444`; exact-head CI [51852228329](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51852228329) queued. U-028 remains open; no acceptance claim is made.
+
+
+### U-028 s 5B(11)(a) second proof correction — 25 December 2026
+
+The corrected run [51852228329](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51852228329) still failed in executable inventory after the full Lean build. The remaining failures were proof simplification only: outer fixture/base Regulation 15 definitions were not unfolded in two goals, and the unpaired response-source option branch was not discharged. Corrected in `039f29b1ef1be4686ec427c9ab85d15acf1e93a0`; exact-head CI pending. No substantive source predicate was weakened.
