@@ -31017,7 +31017,17 @@ def section3TestCPASection60BailLink : Section3CPASection60BailLink :=
       offenceAllegedlyCommittedAgainstPersonInDomesticRelationship := True
       DVAProtectionOrderAlreadyIssuedAgainstAccused := False
       courtEnquiryHeld := True
-      section6ProtectionOrderIssuedAgainstAccused := True } }
+      section6ProtectionOrderIssuedAgainstAccused := True }
+    affordability := {
+      accusedIdentity := 44
+      interestsOfJusticePermitRelease := True
+      monetaryBailConditionToBeConsidered := True
+      separateAbilityToPayInquiryHeld := True
+      abilityToPayDeterminedUnable := False
+      appropriateNonMonetaryConditionsConsidered := False
+      releaseBySection60_13_bGuaranteeConsidered := False
+      abilityToPayDeterminedAble := True
+      appropriateMonetarySumAndConditionsConsidered := True } }
 
 example : Section3CPASection60BailLinkedCompliant
     section3TestCPASection60BailLink := by
@@ -31043,6 +31053,9 @@ example : Section3CPASection60BailLinkedCompliant
     by simp [CPASection60DVABailConditionCompliant,
       section3TestCPASection60BailLink],
     by simp [CPASection60DVAProtectionOrderOnBailCompliant,
+      section3TestCPASection60BailLink],
+    by rfl,
+    by simp [CPASection60BailAffordabilityCompliant,
       section3TestCPASection60BailLink]⟩
 
 /-- Available pre-trial services reports must be considered under s 60(2A)(a). -/
@@ -31224,6 +31237,64 @@ example : ¬ Section3CPASection68DVACancellationLinked
 
 
 /-! ## CPA s 60 DVA bail safeguards: disclosure, victim safety and order issue -/
+
+/-- If money is considered as a bail condition after release is found
+permissible in the interests of justice, a separate ability-to-pay inquiry
+is mandatory. -/
+example : CPASection60BailAffordabilityCompliant
+    { accusedIdentity := 44
+      interestsOfJusticePermitRelease := True
+      monetaryBailConditionToBeConsidered := True
+      separateAbilityToPayInquiryHeld := True
+      abilityToPayDeterminedUnable := False
+      appropriateNonMonetaryConditionsConsidered := False
+      releaseBySection60_13_bGuaranteeConsidered := False
+      abilityToPayDeterminedAble := True
+      appropriateMonetarySumAndConditionsConsidered := True } := by
+  simp [CPASection60BailAffordabilityCompliant]
+
+/-- An accused found unable to pay cannot be assigned a monetary sum as the
+only route: the court must consider appropriate non-monetary conditions or
+a section 60(13)(b) guarantee. -/
+example : CPASection60BailAffordabilityCompliant
+    { accusedIdentity := 44
+      interestsOfJusticePermitRelease := True
+      monetaryBailConditionToBeConsidered := True
+      separateAbilityToPayInquiryHeld := True
+      abilityToPayDeterminedUnable := True
+      appropriateNonMonetaryConditionsConsidered := True
+      releaseBySection60_13_bGuaranteeConsidered := False
+      abilityToPayDeterminedAble := False
+      appropriateMonetarySumAndConditionsConsidered := False } := by
+  simp [CPASection60BailAffordabilityCompliant]
+
+/-- The court cannot consider a monetary bail condition without holding the
+separate ability-to-pay inquiry required by s 60(2B)(a). -/
+example : ¬ CPASection60BailAffordabilityCompliant
+    { accusedIdentity := 44
+      interestsOfJusticePermitRelease := True
+      monetaryBailConditionToBeConsidered := True
+      separateAbilityToPayInquiryHeld := False
+      abilityToPayDeterminedUnable := False
+      appropriateNonMonetaryConditionsConsidered := False
+      releaseBySection60_13_bGuaranteeConsidered := False
+      abilityToPayDeterminedAble := True
+      appropriateMonetarySumAndConditionsConsidered := True } := by
+  simp [CPASection60BailAffordabilityCompliant]
+
+/-- If the accused is found able to pay, the court must consider an
+appropriate sum together with conditions of release. -/
+example : ¬ CPASection60BailAffordabilityCompliant
+    { accusedIdentity := 44
+      interestsOfJusticePermitRelease := True
+      monetaryBailConditionToBeConsidered := True
+      separateAbilityToPayInquiryHeld := True
+      abilityToPayDeterminedUnable := False
+      appropriateNonMonetaryConditionsConsidered := False
+      releaseBySection60_13_bGuaranteeConsidered := False
+      abilityToPayDeterminedAble := True
+      appropriateMonetarySumAndConditionsConsidered := False } := by
+  simp [CPASection60BailAffordabilityCompliant]
 
 /-- The accused must disclose whether a DVA protection order exists in bail
 proceedings, even where the answer is that no such order was issued. -/
