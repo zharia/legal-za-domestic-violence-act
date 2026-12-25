@@ -7153,3 +7153,14 @@ The four s 5B(11)(b) source joins and their positive/negative regressions are ve
 The CI investigation also found and corrected: missing Form 26 deponent fields in the shared identity record; an omitted service-event parameter in the additional-evidence route context; inherited provider/deponent mismatches in route fixtures; and incomplete negative-proof simplification/source fixture identity mismatches. These are now resolved by the passing exact-head run.
 
 This milestone proves documentary identity continuity only, not authenticity, truth or admissibility. Next: close the remaining s 5B(11)(d) electronic-message provenance gap and continue the open U-028 work. Other formalisation work remains open.
+
+
+## 25 December 2026 — s 5B(11)(d) electronic-message provenance verified
+
+**Accepted verification:** exact-head Actions run [51847705441](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51847705441), commit `5223b05daebfdd682d8c8d68bfd35f4f9f1a95b3`, passed the full Lean build and executable model inventory.
+
+Added `Section5BProviderTransmissionRecord`, `Section5BRespondentNotificationProvenanceLinked` and `Section5BNotificationFailureSourceProvenanceLinked`. The source chain links the message artefact and content, provider transmission-record identity, actual sending provider, direction, destination and destination owner, information item, and recorded transmission-attempt time. Court-record copies of message/content/destination/transmission-record identities are correlated. The no-notification branch remains explicit and does not fabricate a message.
+
+Regressions cover valid source continuity, substituted message artifact, wrong destination, wrong provider, missing transmission record, a destination mismatch that remains traceable as an actual event, and explicit no-notification absence. No delivery receipt, read acknowledgement or proof of opening is required or inferred. This provenance predicate is separate from the s 17(3) offence projection: missing provenance is not silently treated as proof that no notification occurred.
+
+The s 5B(11)(b) four-route source joins remain verified by run [51846819425](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51846819425). Next: continue U-028 and the s 5B(11)(c) variation-order provenance refinement.
