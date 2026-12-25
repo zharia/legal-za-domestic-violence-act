@@ -1527,3 +1527,5 @@ Exact-head full CI [51857869220](https://github.com/zharia/legal-za-domestic-vio
 Regulation 24 alternative-service source packet added: Form 40, Form 41, Form 42 and the immediate requester notification are separate artifacts; Forms 40/41 are linked to ICMS and repository capture, while Form 42 is linked to the court record. Identity continuity covers the non-service event, case, interim order, party, requester, request and order. Positive and wrong-requester negative fixtures added. Exact-head CI queued for `05c5f0f5c2f067dbb0a88f9c425994669906fc3c` / run `51858343020`.
 
 Regulation 24 alternative-service source predicate was moved below `Regulation24AlternativeServiceJoinCompliant` after CI exposed a forward reference. No predicate changes. Code head `fa917a3d95e473dcd101fcd5ff025a51d31fa2be`; exact-head CI pending.
+
+Regulation 24 alternative-source negative coverage now rejects Form 40 repository artifact substitution, Form 42 court-record artifact substitution and requester-notification record substitution, in addition to wrong service requester. Current code head `09518031d935a6883bb83c7ff5fb597200d14e55`; exact-head CI pending.
