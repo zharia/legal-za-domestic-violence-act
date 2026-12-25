@@ -1996,3 +1996,6 @@ Regulation 22 now explicitly models an order that has been issued but not yet pa
 
 
 Regulation 22 no-refund source proof needed explicit unfolding of the composite join fixture. Corrected; exact-head CI pending for `517acdba197c4d3fd67440784fdb8059de3b2222`.
+
+
+Regulation 22 now requires a transaction identity for an observed refund payment; the identity is explicitly absent where no payment occurred. New tests await exact-head CI (`80238eed1215cabbd4f24d6d12806d4b3aa1625e`, `a9a47d686c03c15933f19adf57269f7eb9184920`, `a17512440df84cad848c1c116397da7dcdcb21b3`).
