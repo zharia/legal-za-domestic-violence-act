@@ -23,6 +23,8 @@ structure Section3ArrestFacts where
   peaceOfficerIdentity : Nat
   /-- Correlation token for the domestic-violence incident grounding the arrest. -/
   incidentIdentity : Option Nat := none
+  /-- Optional correlation token for the respondent arrested under section 3. -/
+  respondentIdentity : Option Nat := none
   attendsSceneOfDomesticViolence : Prop
   respondentAtScene : Prop
   reasonableSuspicionAssessment : ReasonableSuspicionAssessment
@@ -268,5 +270,151 @@ theorem section3a_force_is_limited_by_necessity
       f.forceNecessityAssessment.basis.Supported ∧
       f.forceNecessityAssessment.decisionMaker = .sapsMember :=
   (section3a_force_requires_refusal_and_resistance f h used).2.2
+
+
+/-! ## Section 3 arrest execution — Criminal Procedure Act s 39 -/
+
+/-- CPA s 39(1): the arrested person submits to custody, is actually touched,
+or is forcibly confined where the circumstances require it. -/
+structure CPAArrestMannerFacts where
+  submitsToCustody : Prop
+  bodyActuallyTouched : Prop
+  circumstancesRequireForcibleConfinement : Prop
+  bodyForciblyConfined : Prop
+
+def CPAArrestMannerCompliant (f : CPAArrestMannerFacts) : Prop :=
+  f.submitsToCustody ∨ f.bodyActuallyTouched ∨
+    (f.circumstancesRequireForcibleConfinement ∧ f.bodyForciblyConfined)
+
+/-- CPA s 39(2): the cause is communicated at the time of arrest or
+immediately thereafter. For a warrant arrest, a demanded copy must also be
+handed over at that time. -/
+structure CPAArrestCauseNoticeFacts where
+  causeCommunicatedAtTimeOrImmediatelyAfter : Prop
+  arrestUnderWarrant : Prop
+  warrantCopyDemanded : Prop
+  warrantCopyHandedAtTimeOrImmediatelyAfter : Prop
+
+def CPAArrestCauseNoticeCompliant
+    (f : CPAArrestCauseNoticeFacts) : Prop :=
+  f.causeCommunicatedAtTimeOrImmediatelyAfter ∧
+    (f.arrestUnderWarrant ∧ f.warrantCopyDemanded →
+      f.warrantCopyHandedAtTimeOrImmediatelyAfter)
+
+/-- A section 3 arrest is linked to its execution record by the same
+qualified peace officer, respondent and incident. The CPA manner and
+cause-notice requirements apply to the execution, not to the statutory
+threshold that authorised the arrest. -/
+structure Section3ArrestExecutionLink where
+  arrest : Section3PeaceOfficerArrestDefinitionLink
+  manner : CPAArrestMannerFacts
+  causeNotice : CPAArrestCauseNoticeFacts
+  arrestingPeaceOfficerIdentity : Nat
+  arrestedRespondentIdentity : Nat
+  incidentIdentity : Nat
+
+def Section3ArrestExecutionLinkedCompliant
+    (link : Section3ArrestExecutionLink) : Prop :=
+  (Section3MayArrest link.arrest.facts ∨
+    Section3MustArrest link.arrest.facts) ∧
+  Section3PeaceOfficerArrestDefinitionLinked link.arrest ∧
+  link.arrestingPeaceOfficerIdentity =
+    link.arrest.facts.peaceOfficerIdentity ∧
+  link.arrest.facts.respondentIdentity =
+    some link.arrestedRespondentIdentity ∧
+  link.arrest.facts.incidentIdentity = some link.incidentIdentity ∧
+  CPAArrestMannerCompliant link.manner ∧
+  CPAArrestCauseNoticeCompliant link.causeNotice
+
+theorem section3_arrest_execution_requires_qualified_arrest_authority
+    (link : Section3ArrestExecutionLink)
+    (h : Section3ArrestExecutionLinkedCompliant link) :
+    IsDvaPeaceOfficer link.arrest.qualification :=
+  section3_arrest_requires_qualified_peace_officer
+    link.arrest h.2.1 h.1
+
+theorem section3_arrest_execution_requires_same_officer
+    (link : Section3ArrestExecutionLink)
+    (h : Section3ArrestExecutionLinkedCompliant link) :
+    link.arrestingPeaceOfficerIdentity =
+      link.arrest.facts.peaceOfficerIdentity :=
+  h.2.2.1
+
+theorem section3_arrest_execution_requires_same_respondent_and_incident
+    (link : Section3ArrestExecutionLink)
+    (h : Section3ArrestExecutionLinkedCompliant link) :
+    link.arrest.facts.respondentIdentity =
+        some link.arrestedRespondentIdentity ∧
+      link.arrest.facts.incidentIdentity = some link.incidentIdentity :=
+  ⟨h.2.2.2.1, h.2.2.2.2.1⟩
+
+theorem section3_arrest_execution_requires_cpa_manner
+    (link : Section3ArrestExecutionLink)
+    (h : Section3ArrestExecutionLinkedCompliant link) :
+    CPAArrestMannerCompliant link.manner :=
+  h.2.2.2.2.2.1
+
+theorem section3_arrest_execution_requires_cause_notice
+    (link : Section3ArrestExecutionLink)
+    (h : Section3ArrestExecutionLinkedCompliant link) :
+    CPAArrestCauseNoticeCompliant link.causeNotice :=
+  h.2.2.2.2.2.2
+
+/-! ## Constitutional s 35(1)(a)–(c) arrest safeguards -/
+
+structure ConstitutionSection35ArrestRightsFacts where
+  arrestedPersonIdentity : Nat
+  rightToRemainSilentRespected : Prop
+  rightToRemainSilentPromptlyExplained : Prop
+  consequencesOfNotRemainingSilentPromptlyExplained : Prop
+  notCompelledToMakeConfessionOrAdmission : Prop
+
+def ConstitutionSection35ArrestRightsCompliant
+    (f : ConstitutionSection35ArrestRightsFacts) : Prop :=
+  f.rightToRemainSilentRespected ∧
+    f.rightToRemainSilentPromptlyExplained ∧
+    f.consequencesOfNotRemainingSilentPromptlyExplained ∧
+    f.notCompelledToMakeConfessionOrAdmission
+
+/-- The constitutional rights record is attached to the respondent in the
+same section 3 arrest execution. This is deliberately limited to s 35(1)(a)
+to (c); appearance, bail, detention and release are modelled separately. -/
+structure Section3ConstitutionalArrestRightsLink where
+  execution : Section3ArrestExecutionLink
+  rights : ConstitutionSection35ArrestRightsFacts
+
+def Section3ConstitutionalArrestRightsLinkedCompliant
+    (link : Section3ConstitutionalArrestRightsLink) : Prop :=
+  Section3ArrestExecutionLinkedCompliant link.execution ∧
+  link.execution.arrestedRespondentIdentity =
+    link.rights.arrestedPersonIdentity ∧
+  ConstitutionSection35ArrestRightsCompliant link.rights
+
+theorem section3_constitutional_arrest_requires_same_person
+    (link : Section3ConstitutionalArrestRightsLink)
+    (h : Section3ConstitutionalArrestRightsLinkedCompliant link) :
+    link.execution.arrestedRespondentIdentity =
+      link.rights.arrestedPersonIdentity :=
+  h.2.1
+
+theorem section3_constitutional_arrest_requires_s35_rights
+    (link : Section3ConstitutionalArrestRightsLink)
+    (h : Section3ConstitutionalArrestRightsLinkedCompliant link) :
+    ConstitutionSection35ArrestRightsCompliant link.rights :=
+  h.2.2
+
+theorem cpa_arrest_cause_notice_requires_immediate_communication
+    (f : CPAArrestCauseNoticeFacts)
+    (h : CPAArrestCauseNoticeCompliant f) :
+    f.causeCommunicatedAtTimeOrImmediatelyAfter :=
+  h.1
+
+theorem cpa_warrant_copy_required_when_demanded
+    (f : CPAArrestCauseNoticeFacts)
+    (h : CPAArrestCauseNoticeCompliant f)
+    (hWarrant : f.arrestUnderWarrant)
+    (hDemand : f.warrantCopyDemanded) :
+    f.warrantCopyHandedAtTimeOrImmediatelyAfter :=
+  h.2 ⟨hWarrant, hDemand⟩
 
 end DomesticViolenceAct
