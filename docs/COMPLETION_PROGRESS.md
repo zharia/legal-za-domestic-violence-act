@@ -6680,3 +6680,8 @@ The first expanded predicate required a pending-charge bail-status disclosure un
 ### CPA s 60(11B)(d) — alternative penalty routes (25 December 2026)
 
 Refined the offence consequence to represent both statutory penalty alternatives expressly: a fine, or imprisonment for a period not exceeding two years. The model now records the fine route and imprisonment route separately and retains the 24-month maximum; it does not invent a fine ceiling or assume that both penalties are imposed cumulatively. Added positive and negative examples for the alternative penalty representation. Code head: `09a3dd13368ceb982a45fdac8e9304a6376d6e1d`; exact-head CI pending.
+
+
+### Verification correction — CPA s 60(11B) module (25 December 2026)
+
+The first exact-head run for the legacy-consistency refinement failed during aggregate inventory because two Lean documentation comments were adjacent before a declaration; the Lean build step itself had passed. The comment boundary was corrected. The subsequent exact-head run [51806497418](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51806497418) for `06bc57c7e037dadaaa9608f871010173152eb363` has passed whitespace checks, proof-hole scan, Lake resolution and the full Lean build; executable model inventory remains in progress. Do not mark the increment closed until that final step succeeds.
