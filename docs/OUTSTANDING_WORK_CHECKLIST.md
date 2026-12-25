@@ -3205,3 +3205,8 @@ Run [51852228329](https://github.com/zharia/legal-za-domestic-violence-act/actio
 ### F — s 5B(11)(a) Form 19/Form 22 application-decision source join
 
 The current documentary packet covers Form 16 direction, Regulation 32 service return/electronic proof and optional Form 18 response provenance. Remaining: directly join any relied-upon Form 19/Regulation 17 application and Form 22/Regulation 19 outcome/service record to the same direction, service event, provider and application identities, including source artifact and capture/return references. The existing `Section5BProviderApplicationDecisionIdentityLink` is substantive identity continuity, not yet a source-artifact join. Do not treat a bare application as a granted extension or allowed cancellation.
+
+
+### F — s 5B(11)(a) third proof correction (25 December 2026)
+
+Run [51852488500](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51852488500) passed the module build but failed inventory on in-person mode unfolding, a brittle event-mismatch proof, and the missing introduction in the optional response-pair negative proof. Corrected in `75bba3a3be2cd5d3f5a3aa3fded302cbffb12208`; exact-head CI [51852766212](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51852766212) running.
