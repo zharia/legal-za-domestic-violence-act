@@ -1643,3 +1643,8 @@ The initial source suite had forward references to later semantic fixtures; the 
 
 
 Regulation 34 now binds order/cost/means identities through the semantic join, source document, artifact and court-record copy. Three negative cases reject court-record identity substitution. Commits `df1bb029b07d6ca772427dafdbbd1dbd2ca2f167`, `f27f53f635f61929cafd24b667413d06d36bd667`, `2c500e3588c340a5f88c9411f812b783f91fe885`; exact-head CI pending.
+
+
+### Regulations 35–37 semantic closure
+
+Added Regulation 35 negative tests for missing complainant coverage and missing Legal Aid Regulations 2017 import; added Regulation 36 conditional transitional tests for a preservable prior act and a case where no corresponding act existed. Regulation 37 commencement remains fixed at 2023-04-14. Test head `2497b35b6d3926072537eff3d3e43d363e8bf261`; exact-head CI pending.
