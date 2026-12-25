@@ -2750,3 +2750,13 @@ Regressions cover positive same-recipient status, missing evidence, identity mis
 | DVA s 5A(3) | `Section5AWitnessDutyFacts` / `Section5AWarningOffenceIdentityLinked` | The offence route must rely on the warned-person branch, bind the offence subject to the warned person, and bind the offence record to the same warning event. The four enumerated failure alternatives remain unchanged. |
 
 Positive and negative regressions cover same-person/same-event continuity, identity mismatch, missing event identity and subpoena-branch substitution. Exact-head full CI passed for code head `1d69f51e3d9c295ba725cd54c264af2b9fbdcf48` in [run 51819298604](https://github.com/zharia/legal-za-domestic-violence-act), including executable model inventory. U-100 is closed for the warning-specific route; real-world warning validity and offence proof remain evidential questions.
+
+
+## Section 5A(1) → section 5A(3) subpoena-offence identity continuity (25 December 2026)
+
+| Source | Model | Required relationship |
+|---|---|---|
+| DVA s 5A(1) | `Section5ASubpoenaFacts` / `Section5ASubpoenaOffenceIdentityLinked` | The prescribed-manner subpoena and qualified-court route must identify the same subpoenaed person and same subpoena event as the s 5A(3) offence record. |
+| DVA s 5A(3) | `Section5AWitnessDutyFacts` | The offence route relies on the subpoenaed-person branch, not the separate warned-attendee branch; the existing four enumerated failure alternatives remain unchanged. |
+
+Positive/negative regressions cover same-person/same-event continuity, person mismatch, event mismatch, missing event token and warning-branch substitution. Exact-head full CI passed for code head `8609c8a0600ca95616e1af0a1f5f33859af78e60` in [run 51819827563](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51819827563), including executable model inventory. U-101 is closed for the subpoena-specific route; service/receipt and criminal-proof questions remain external/evidential.
