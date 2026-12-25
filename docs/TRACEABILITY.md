@@ -2740,3 +2740,13 @@ Positive/negative regressions cover same-recipient positive cases, absent eviden
 | Older Persons Act (external statutory qualification) | `OlderPersonStatus` | The DVA model consumes the established external-law qualification interface; it does not invent an age threshold or claim to formalise the external Act in this increment. |
 
 Regressions cover positive same-recipient status, missing evidence, identity mismatch and false external qualification. Exact-head full CI passed for code head `dad668ae702cd64e23065947212df25ee9a6f354` in [run 51818130657](https://github.com/zharia/legal-za-domestic-violence-act), including executable model inventory. U-099 is closed for the DVA s 19 consumer link.
+
+
+## Section 5A(2)(b) → section 5A(3) warning-offence identity continuity (25 December 2026)
+
+| Source | Model | Required relationship |
+|---|---|---|
+| DVA s 5A(2)(b) | `Section5AWitnessWarningFacts` | A person attending DVA proceedings, not subpoenaed as a witness, is warned by the court to remain; the warning record carries a person and event correlation token. |
+| DVA s 5A(3) | `Section5AWitnessDutyFacts` / `Section5AWarningOffenceIdentityLinked` | The offence route must rely on the warned-person branch, bind the offence subject to the warned person, and bind the offence record to the same warning event. The four enumerated failure alternatives remain unchanged. |
+
+Positive and negative regressions cover same-person/same-event continuity, identity mismatch, missing event identity and subpoena-branch substitution. Exact-head full CI passed for code head `1d69f51e3d9c295ba725cd54c264af2b9fbdcf48` in [run 51819298604](https://github.com/zharia/legal-za-domestic-violence-act), including executable model inventory. U-100 is closed for the warning-specific route; real-world warning validity and offence proof remain evidential questions.
