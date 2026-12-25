@@ -115,21 +115,31 @@ theorem section17_section7_offence_requires_same_order_and_term
     (link : Section17Section7OrderBreachLink)
     (h : Section17Section7OrderBreachLinkedOffenceCommitted link) :
     link.orderTerm.protectionOrderIdentity = link.issuedProtectionOrderIdentity ∧
-      link.orderTerm.termIdentity = link.breachEvent.termIdentity :=
-  ⟨h.2.2.2.2.1, h.2.2.2.2.2.2.1⟩
+      link.orderTerm.termIdentity = link.breachEvent.termIdentity := by
+  rcases h with ⟨_, _, _, _, hOrder, _, _, hTerm, _, _⟩
+  exact ⟨hOrder, hTerm⟩
+
+theorem section17_section7_offence_requires_identified_breach_event
+    (link : Section17Section7OrderBreachLink)
+    (h : Section17Section7OrderBreachLinkedOffenceCommitted link) :
+    link.allegedBreachEventIdentity = link.breachEvent.eventIdentity := by
+  rcases h with ⟨_, _, _, _, _, _, hEvent, _, _, _⟩
+  exact hEvent
 
 theorem section17_section7_offence_requires_same_respondent
     (link : Section17Section7OrderBreachLink)
     (h : Section17Section7OrderBreachLinkedOffenceCommitted link) :
-    link.orderTerm.respondentIdentity = link.breachEvent.respondentIdentity :=
-  h.2.2.2.2.2.2.2.1
+    link.orderTerm.respondentIdentity = link.breachEvent.respondentIdentity := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, hRespondent, _⟩
+  exact hRespondent
 
 theorem section17_section7_offence_requires_actual_event_correlation
     (link : Section17Section7OrderBreachLink)
     (h : Section17Section7OrderBreachLinkedOffenceCommitted link) :
     link.facts.contravenesSection7ProhibitionConditionObligationOrOrder =
-      link.breachEvent.actualConductContravenesTerm :=
-  h.2.2.2.2.2.2.2.2
+      link.breachEvent.actualConductContravenesTerm := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, hContravention⟩
+  exact hContravention
 
 /-- Section 17(1)(b): bind the identity-revealing publication offence
 to the same publication event and the same party whose identity may be
