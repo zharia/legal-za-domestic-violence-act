@@ -1545,3 +1545,8 @@ The B1 nested-source and locator ledgers now mark 15 additional section 1 units 
 ## Verified formalisation milestone — 25 December 2026
 
 The combined code head `67a95ffc0d7e9756c59c4a2662b14e9f371fbbaf` passed full Lean CI and executable model inventory in [run 51771861073](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51771861073). The B1 nested source-unit register now contains 678 unique IDs after 57 provisional duplicates were removed; the locator ledger contains 663 rows. The Act remains open for source-to-semantics reconciliation, external instrument and commencement checks, B2 element/cross-reference completion and independent legal review.
+
+
+## Section 6A B1 reconciliation and administrator appointment duty — 25 December 2026
+
+All 19 labelled section 6A source units have been reconciled in both B1 registers against Act 14/2021 s 12. The audit corrected the hierarchy of s 6A(3)(i): document capture is a sibling of secure retention in (h), not nested beneath it. It also found and corrected a semantic omission: a commenced implementation now requires the Director-General actually to appoint/designate an administrator, not merely to satisfy the fit-and-proper criteria if an appointment happens. The four due-regard criteria remain cumulative. Full Lean build passed; executable model inventory is running in [51772689590](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51772689590). Section 6A remains dormant pending an express commencement proclamation. Source: [section 6A B1 reconciliation](source/b1-primary-source-reconciliation-section-6a-2026-12-25.md).
