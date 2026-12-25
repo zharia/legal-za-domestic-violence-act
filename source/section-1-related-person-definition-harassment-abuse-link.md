@@ -31,4 +31,9 @@ The model does not determine the underlying facts of family/household membership
 
 The four route constructors now carry route-specific event evidence rather than relying on a single undifferentiated `specifiedThreatOrActForRoute` proposition. Paragraphs (a)–(c) preserve the two alternative threatened-harm modes as a disjunction; paragraph (d) preserves completed physical violence OR property damage. The overall capability-of-harming-the-complainant condition remains cumulative and is not confused with the alternative event elements.
 
-Regressions now prove each alternative independently and reject paragraph (a) without either threatened-harm mode and paragraph (d) without either completed-act mode. The exact-head full CI remains pending.
+Regressions now prove each alternative independently and reject paragraph (a) without either threatened-harm mode and paragraph (d) without either completed-act mode. The exact-head full CI passed in [run 51771861073](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51771861073) at code head `67a95ffc0d7e9756c59c4a2662b14e9f371fbbaf`.
+
+
+## Combined verification — 25 December 2026
+
+The related-person consumer links and route model are included in the full passing Lean build and executable inventory: [run 51771861073](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51771861073), code head `67a95ffc0d7e9756c59c4a2662b14e9f371fbbaf`.
