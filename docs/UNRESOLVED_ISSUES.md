@@ -1999,3 +1999,6 @@ Regulation 22 no-refund source proof needed explicit unfolding of the composite 
 
 
 Regulation 22 now requires a transaction identity for an observed refund payment; the identity is explicitly absent where no payment occurred. New tests await exact-head CI (`80238eed1215cabbd4f24d6d12806d4b3aa1625e`, `a9a47d686c03c15933f19adf57269f7eb9184920`, `a17512440df84cad848c1c116397da7dcdcb21b3`).
+
+
+Regulation 22 no-refund source tests had a forward reference to a later semantic fixture. Replaced it with an earlier source-specific join fixture; exact-head CI pending for `2d9eb7a51269407348d7e5020db35952a1f085eb` and `1acf0ca678d8dd276c6574766f14f9c57602bcda`.
