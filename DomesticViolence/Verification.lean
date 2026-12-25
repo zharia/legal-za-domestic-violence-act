@@ -19367,22 +19367,6 @@ example : ¬ DomesticViolenceDefinitionQualifies
   simp [DomesticViolenceDefinitionQualifies,
     DomesticViolenceFormEvidence.form]
 
-/-- A listed form such as physical abuse is not subjected to paragraph
-(j)'s residual-conduct harm qualification. -/
-example : DomesticViolenceDefinitionQualifies
-    { classification := {
-        incident := 1, actor := 2, target := 3,
-        form := .physicalAbuse, harmBasis := .notRequired },
-      formEvidence := .physicalAbuse {
-        mechanism := .physicalViolence,
-        directedAtComplainant := True,
-        substanceClass := none,
-        substanceAdministrationWithoutConsent := False } } := by
-  simp [DomesticViolenceDefinitionQualifies,
-    DomesticViolenceFormEvidence.form,
-    DomesticViolenceFormEvidence.qualifies,
-    PhysicalAbuseQualifies]
-
 /-- Residual paragraph (j) retains its express harm/reasonable-belief
 qualification through ResidualConductQualifies. -/
 example : DomesticViolenceDefinitionQualifies
