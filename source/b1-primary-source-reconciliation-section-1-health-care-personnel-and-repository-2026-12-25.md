@@ -31,3 +31,6 @@ Section 6A was excluded from the 14 April 2023 commencement proclamation. The de
 - [ ] Independent legal review of the incorporated definitions and commencement boundary.
 
 **This closes two bounded B1 definition hierarchies only. U-003 and s 6A commencement remain open.**
+
+
+The current model build passed in run 51771861073. U-003 designation evidence and s 6A commencement remain open external obligations.
