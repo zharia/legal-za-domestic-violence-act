@@ -6134,3 +6134,7 @@ The s 18B(2)(h) model now represents direct further-service provision and referr
 ## Section 18B(2)(a) — child and older-person class links (25 December 2026)
 
 The s 18B(2)(a) service categories now have class-level definition links for child and older person, in addition to the existing disability link. Child uses the DVA under-18 definition. Older-person qualification remains imported from the Older Persons Act. Positive/negative regressions added. Exact-head full CI pending. Source: `source/section-18b-2-a-protected-class-definition-links-2026-12-25.md`.
+
+## Section 18B(2)(a)–(b) — class-specific vulnerable-person protection (25 December 2026)
+
+The model now separates service specification from protective handling for each of the three statutory classes. A common policy may satisfy multiple classes if it addresses each; no distinct procedure is invented. Negative regressions cover omission of each protective-handling class. Exact-head full CI pending. Source: `source/section-18b-2-a-b-vulnerable-protection-coverage-2026-12-25.md`.

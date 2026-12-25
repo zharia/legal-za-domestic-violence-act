@@ -1,4 +1,10 @@
-## Latest formalisation increment — section 18B(2)(a) protected-class definitions (25 December 2026)
+## Latest formalisation increment — section 18B(2)(a)–(b) class-specific protection (25 December 2026)
+
+The vulnerable-person service model now distinguishes the three service categories from the three corresponding protective-handling requirements. Directives must address children, complainants with disabilities and older complainants in both dimensions. A common policy may cover multiple classes; the model does not demand different procedures. Negative regressions reject omission of any class's protective-handling coverage. Exact-head full CI pending.
+
+Source note: [section 18B(2)(a)–(b) class-specific protection coverage](source/section-18b-2-a-b-vulnerable-protection-coverage-2026-12-25.md).
+
+## Previous formalisation increment — section 18B(2)(a) protected-class definitions (25 December 2026)
 
 The child and older-person service categories are now linked to their controlling legal definitions, complementing the previously accepted disability-class link. Child status uses the DVA under-18 definition; older-person status remains imported from the Older Persons Act without inventing an age threshold. Class-level equivalence is preserved; no individual status record is required to define the aggregate directive category. Exact-head full CI pending.
 

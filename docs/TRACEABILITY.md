@@ -2467,3 +2467,7 @@ Section18BRiskAssessmentComplete requires a specified method, a complainant-focu
 ## Section 18B(2)(a) — protected-service class traceability (25 December 2026)
 
 The child-service class is equivalent to IsChild; the older-person service class is equivalent to OlderPersonStatus.qualifiesUnderOlderPersonsAct. The disability-service class remains linked to IsDvaDisability. These are class-level links, not individual evidence requirements. No external older-person age threshold is reconstructed. Source: `source/section-18b-2-a-protected-class-definition-links-2026-12-25.md`. Exact-head full CI pending.
+
+## Section 18B(2)(a)–(b) — vulnerable-person class coverage (25 December 2026)
+
+Section18BVulnerableServicesComplete requires service and protective-handling coverage for child complainants, complainants with disabilities and older complainants. The two statutory dimensions are separate; a common policy may satisfy multiple classes. Negative tests cover omission of each protective-handling class. Source: `source/section-18b-2-a-b-vulnerable-protection-coverage-2026-12-25.md`. Exact-head full CI pending.

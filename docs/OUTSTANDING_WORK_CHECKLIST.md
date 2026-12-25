@@ -2400,3 +2400,7 @@ Replaced the opaque provision/referral Boolean with distinct direct-provision an
 ## Section 18B(2)(a) — child and older-person class links (25 December 2026)
 
 Added class-level equivalence for the child-service category to IsChild and the older-person category to the imported Older Persons Act status. The existing disability class link remains unchanged. Positive/negative regressions cover adult exclusion and non-qualifying older-person status. No older-person age threshold is invented. Exact-head full CI pending. Source: `source/section-18b-2-a-protected-class-definition-links-2026-12-25.md`.
+
+## Section 18B(2)(a)–(b) — class-specific vulnerable-person protection (25 December 2026)
+
+The vulnerable-person service content now separately covers services and protective handling for children, complainants with disabilities and older complainants. One common policy may cover multiple classes; no distinct procedure is required. Negative tests reject omission of protective handling for each class. Exact-head full CI pending. Source: `source/section-18b-2-a-b-vulnerable-protection-coverage-2026-12-25.md`.

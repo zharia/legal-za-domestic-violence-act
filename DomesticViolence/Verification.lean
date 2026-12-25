@@ -12093,7 +12093,9 @@ private def section18BDisabilityServiceClassFixture :
       servicesForChildComplainantSpecified := True
       servicesForComplainantWithDisabilitySpecified := True
       servicesForOlderComplainantSpecified := True
-      protectiveMannerForThoseComplainantsSpecified := True }
+      protectiveHandlingForChildComplainantsSpecified := True
+      protectiveHandlingForComplainantsWithDisabilitiesSpecified := True
+      protectiveHandlingForOlderComplainantsSpecified := True }
     classDefinition := IsDvaDisability
     classMatchesDvaDefinition := by
       intro status
@@ -12518,6 +12520,38 @@ example : ¬ Section18BSceneAssistanceComplete {
   simp [Section18BSceneAssistanceComplete, section18bTestSceneAssistanceComplete,
     section18BRequiredSceneAssistanceRoutes, section18BRequiredSceneAssistanceRoutes]
 
+/-- Section 18B(2)(b) must address protective handling of child
+complainants. -/
+example : ¬ Section18BVulnerableServicesComplete {
+    servicesForChildComplainantSpecified := True
+    servicesForComplainantWithDisabilitySpecified := True
+    servicesForOlderComplainantSpecified := True
+    protectiveHandlingForChildComplainantsSpecified := False
+    protectiveHandlingForComplainantsWithDisabilitiesSpecified := True
+    protectiveHandlingForOlderComplainantsSpecified := True } := by
+  simp [Section18BVulnerableServicesComplete]
+
+/-- Section 18B(2)(b) must address protective handling of complainants
+with disabilities. -/
+example : ¬ Section18BVulnerableServicesComplete {
+    servicesForChildComplainantSpecified := True
+    servicesForComplainantWithDisabilitySpecified := True
+    servicesForOlderComplainantSpecified := True
+    protectiveHandlingForChildComplainantsSpecified := True
+    protectiveHandlingForComplainantsWithDisabilitiesSpecified := False
+    protectiveHandlingForOlderComplainantsSpecified := True } := by
+  simp [Section18BVulnerableServicesComplete]
+
+/-- Section 18B(2)(b) must address protective handling of older complainants. -/
+example : ¬ Section18BVulnerableServicesComplete {
+    servicesForChildComplainantSpecified := True
+    servicesForComplainantWithDisabilitySpecified := True
+    servicesForOlderComplainantSpecified := True
+    protectiveHandlingForChildComplainantsSpecified := True
+    protectiveHandlingForComplainantsWithDisabilitiesSpecified := True
+    protectiveHandlingForOlderComplainantsSpecified := False } := by
+  simp [Section18BVulnerableServicesComplete]
+
 /-- Omitting one of the three complaint-subject classes defeats
 s 18B(2)(e) coverage. -/
 example : ¬ Section18BOperationalContentComplete
@@ -12859,7 +12893,9 @@ example (f : Section18BVulnerablePersonServices)
     f.servicesForChildComplainantSpecified ∧
       f.servicesForComplainantWithDisabilitySpecified ∧
       f.servicesForOlderComplainantSpecified ∧
-      f.protectiveMannerForThoseComplainantsSpecified :=
+      f.protectiveHandlingForChildComplainantsSpecified ∧
+      f.protectiveHandlingForComplainantsWithDisabilitiesSpecified ∧
+      f.protectiveHandlingForOlderComplainantsSpecified :=
   h
 
 /- Section 18B: all five qualified departmental issuers must contribute

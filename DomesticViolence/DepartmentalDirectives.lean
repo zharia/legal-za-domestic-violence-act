@@ -262,13 +262,20 @@ structure Section18BVulnerablePersonServices where
   servicesForChildComplainantSpecified : Prop
   servicesForComplainantWithDisabilitySpecified : Prop
   servicesForOlderComplainantSpecified : Prop
-  protectiveMannerForThoseComplainantsSpecified : Prop
+  protectiveHandlingForChildComplainantsSpecified : Prop
+  protectiveHandlingForComplainantsWithDisabilitiesSpecified : Prop
+  protectiveHandlingForOlderComplainantsSpecified : Prop
 
+/-- Section 18B(2)(a)–(b) coverage is class-specific. The same protective
+policy may serve multiple classes, but the directive content must address
+each of the three classes named by the Act. -/
 def Section18BVulnerableServicesComplete (f : Section18BVulnerablePersonServices) : Prop :=
   f.servicesForChildComplainantSpecified ∧
   f.servicesForComplainantWithDisabilitySpecified ∧
   f.servicesForOlderComplainantSpecified ∧
-  f.protectiveMannerForThoseComplainantsSpecified
+  f.protectiveHandlingForChildComplainantsSpecified ∧
+  f.protectiveHandlingForComplainantsWithDisabilitiesSpecified ∧
+  f.protectiveHandlingForOlderComplainantsSpecified
 
 /-- A5 class-level link for s 18B(2)(a)-(b): the disability service category
 in departmental directives is exactly the DVA section 1 disability class.
