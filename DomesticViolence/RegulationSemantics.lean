@@ -4300,7 +4300,7 @@ def Regulation21ProviderListSourceEvidenceLinked
   source.distributionSourceOriginRecorded ∧
   source.distributionAuthenticityAssessmentRecorded ∧
   source.distributionArtifactMatchesRepositoryRecord ∧
-  (list.providerParticularsChanged →
+  (join.providerList.providerParticularsChanged →
     ∃ notice artifact provider,
       source.providerChangeNoticeIdentity = some notice ∧
       source.providerChangeNoticeArtifactIdentity = some artifact ∧
@@ -4313,7 +4313,7 @@ def Regulation21ProviderListSourceEvidenceLinked
       source.changeNoticeSourceOriginRecorded ∧
       source.changeNoticeAuthenticityAssessmentRecorded ∧
       source.changeNoticeArtifactMatchesRecord) ∧
-  (¬ list.providerParticularsChanged →
+  (¬ join.providerList.providerParticularsChanged →
     source.providerChangeNoticeIdentity = none ∧
     source.providerChangeNoticeArtifactIdentity = none ∧
     source.providerChangeNoticeProviderIdentity = none ∧
