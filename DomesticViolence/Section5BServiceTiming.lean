@@ -965,7 +965,7 @@ theorem section5b_notification_preserves_provider_respondent_and_information
       link.furnishedInformationIdentity = link.notifiedInformationIdentity ∧
       link.intendedRespondentDestinationIdentity =
         link.notifiedRespondentDestinationIdentity :=
-  h.2
+  ⟨h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2.1⟩
 
 /-- Section 5B(8): the maintained list entry and the provider's update
 notice must concern the same provider. This identity link does not model an
@@ -1496,16 +1496,18 @@ linked; this does not add a receipt/read requirement to the statutory duty. -/
 def Section5BNotificationFailureSourceProvenanceLinked
     (link : Section5BNotificationFailureIdentityLink) : Prop :=
   link.failure.informationFurnishedToCourt ∧
-  (match link.failure.notificationOccurred, link.notificationIdentityEvidence with
-    | False, none => link.notificationDirectionIdentity = none
-    | True, some evidence =>
-        evidence.notification = link.failure.notification ∧
-        evidence.furnishingProviderIdentity = link.furnishingProviderIdentity ∧
-        evidence.intendedRespondentIdentity = link.intendedRespondentIdentity ∧
-        evidence.furnishedInformationIdentity = link.furnishedInformationIdentity ∧
-        link.notificationDirectionIdentity = some evidence.directionIdentity ∧
-        Section5BRespondentNotificationProvenanceLinked evidence
-    | _, _ => False)
+  ((¬ link.failure.notificationOccurred ∧
+      link.notificationIdentityEvidence = none ∧
+      link.notificationDirectionIdentity = none) ∨
+    (∃ evidence,
+      link.failure.notificationOccurred ∧
+      link.notificationIdentityEvidence = some evidence ∧
+      evidence.notification = link.failure.notification ∧
+      evidence.furnishingProviderIdentity = link.furnishingProviderIdentity ∧
+      evidence.intendedRespondentIdentity = link.intendedRespondentIdentity ∧
+      evidence.furnishedInformationIdentity = link.furnishedInformationIdentity ∧
+      link.notificationDirectionIdentity = some evidence.directionIdentity ∧
+      Section5BRespondentNotificationProvenanceLinked evidence))
 
 def section5BNotificationFailureSection17OffenceFacts
     (link : Section5BNotificationFailureIdentityLink) : Section17ECSPOffenceFacts :=
@@ -1618,6 +1620,8 @@ example : Section5BNotificationFailureIdentityLinked
     section5BNotificationFailureWithNoticeFixture,
     section5BNotificationFailureNoNoticeFixture,
     section5BValidRespondentNotification,
+    section5BRespondentNotificationIdentityFixture,
+    section5BNotificationTransmissionRecordFixture,
     Section5BRespondentNotificationCompliant]
 
 example : Section5BNotificationFailureIdentityLinked
@@ -1626,6 +1630,8 @@ example : Section5BNotificationFailureIdentityLinked
     section5BNotificationFailureWithNoticeFixture,
     section5BNotificationFailureNoNoticeFixture,
     section5BValidRespondentNotification,
+    section5BRespondentNotificationIdentityFixture,
+    section5BNotificationTransmissionRecordFixture,
     Section5BRespondentNotificationCompliant]
 
 example : Section5BNotificationFailureIdentityLinked
@@ -1634,6 +1640,8 @@ example : Section5BNotificationFailureIdentityLinked
     section5BNotificationFailureWithNoticeFixture,
     section5BNotificationFailureNoNoticeFixture,
     section5BValidRespondentNotification,
+    section5BRespondentNotificationIdentityFixture,
+    section5BNotificationTransmissionRecordFixture,
     Section5BRespondentNotificationCompliant]
 
 example : Section5BNotificationFailureIdentityLinked
