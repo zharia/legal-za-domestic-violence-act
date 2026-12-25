@@ -807,8 +807,10 @@ theorem section5b_no_adjournment_no_court_power_activation
 limb. It binds the alleged incident, target complainant, statutory form and
 respondent attribution. It does not require the constituent facts to be
 finally proved: prima facie evidence remains distinct from a finding on
-the merits. The separate harm and immediate-necessity limbs remain in
-Section5InterimThresholdFacts. -/
+the merits. The s 5(2) complainant-harm and immediate-necessity limbs remain separate
+in Section5InterimThresholdFacts. The selected constituent-form evidence
+includes its own statutory qualifiers; paragraph (j)'s harm threshold is
+not imposed on paragraphs (a)-(i). -/
 structure Section5InterimDomesticViolenceEvidenceLink where
   threshold : Section5InterimThresholdFacts
   classification : DomesticViolenceAct
@@ -816,7 +818,6 @@ structure Section5InterimDomesticViolenceEvidenceLink where
   complainantIdentity : Person
   respondentIdentity : Person
   primaFacieEvidenceOfConstituentForm : Prop
-  primaFacieEvidenceOfUmbrellaHarmCondition : Prop
   thirdPartyAttribution : Option ThirdPartyAttribution := none
 
 def Section5InterimActAttributedToRespondent
@@ -838,8 +839,7 @@ def Section5InterimDomesticViolenceEvidenceLinkedCompliant
     link.classification link.respondentIdentity link.complainantIdentity
     link.thirdPartyAttribution ∧
   (link.threshold.primaFacieEvidenceRespondentCommittedOrIsCommittingDomesticViolence ↔
-    (link.primaFacieEvidenceOfConstituentForm ∧
-      link.primaFacieEvidenceOfUmbrellaHarmCondition))
+    link.primaFacieEvidenceOfConstituentForm)
 
 theorem section5_interim_domestic_violence_evidence_requires_same_target_and_form
     (link : Section5InterimDomesticViolenceEvidenceLink)
@@ -853,8 +853,7 @@ theorem section5_interim_domestic_violence_evidence_preserves_prima_facie_standa
     (h : Section5InterimDomesticViolenceEvidenceLinkedCompliant link)
     (hPrimaFacie :
       link.threshold.primaFacieEvidenceRespondentCommittedOrIsCommittingDomesticViolence) :
-    link.primaFacieEvidenceOfConstituentForm ∧
-      link.primaFacieEvidenceOfUmbrellaHarmCondition :=
+    link.primaFacieEvidenceOfConstituentForm :=
   h.2.2.2.mp hPrimaFacie
 
 theorem section5_interim_link_keeps_harm_and_necessity_separate
