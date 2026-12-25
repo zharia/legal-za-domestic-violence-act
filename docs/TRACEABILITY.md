@@ -3129,3 +3129,6 @@ Regulation 33 `Regulation33RegisterSourceEvidenceLinked` accepted by exact-head 
 ### Regulation 34 source provenance — 26 December 2026
 
 `Regulation34FinancialAssistanceSourceEvidenceLinked` links the discretionary State-service-costs order, case/parties/service event, cost evidence and means-proof records. Order and supporting artifacts are conditional on an order being made; the no-order path is explicit. Exact-head CI pending (`51862045029`–`51862145834`).
+
+
+Regulation 34 source evidence now binds each order/cost/means document and artifact to the corresponding substantive identity; exact-head CI pending (`51862258768`, `51862283312`).
