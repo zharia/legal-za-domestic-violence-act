@@ -3036,15 +3036,18 @@ structure Regulation34FinancialAssistanceSourceEvidence where
   orderIdentityInDocument : Option Nat
   orderArtifactIdentity : Option Nat
   orderArtifactIdentityInCourtRecord : Option Nat
+  orderIdentityInCourtRecord : Option Nat
   orderIdentityInArtifact : Option Nat
   costEvidenceDocumentIdentity : Option Nat
   costEvidenceDocumentIdentityInCourtRecord : Option Nat
   costEvidenceIdentityInDocument : Option Nat
   costEvidenceArtifactIdentity : Option Nat
   costEvidenceArtifactIdentityInCourtRecord : Option Nat
+  costEvidenceIdentityInCourtRecord : Option Nat
   costEvidenceIdentityInArtifact : Option Nat
   meansProofRecordIdentity : Option Nat
   meansProofIdentityInRecord : Option Nat
+  meansProofIdentityInCourtRecord : Option Nat
   meansProofArtifactIdentity : Option Nat
   meansProofIdentityInArtifact : Option Nat
   courtOrderRecordIdentity : Option Nat
@@ -3074,6 +3077,7 @@ def Regulation34FinancialAssistanceSourceEvidenceLinked
      source.orderDocumentIdentity.isSome ∧
      source.orderDocumentIdentity = source.orderDocumentIdentityInCourtRecord ∧
      source.orderIdentityInDocument = source.orderIdentity ∧
+     source.orderIdentityInCourtRecord = source.orderIdentity ∧
      source.orderArtifactIdentity.isSome ∧
      source.orderArtifactIdentity = source.orderArtifactIdentityInCourtRecord ∧
      source.orderIdentityInArtifact = source.orderIdentity ∧
@@ -3081,12 +3085,14 @@ def Regulation34FinancialAssistanceSourceEvidenceLinked
      source.costEvidenceDocumentIdentity =
        source.costEvidenceDocumentIdentityInCourtRecord ∧
      source.costEvidenceIdentityInDocument = source.costEvidenceIdentity ∧
+     source.costEvidenceIdentityInCourtRecord = source.costEvidenceIdentity ∧
      source.costEvidenceArtifactIdentity.isSome ∧
      source.costEvidenceArtifactIdentity =
        source.costEvidenceArtifactIdentityInCourtRecord ∧
      source.costEvidenceIdentityInArtifact = source.costEvidenceIdentity ∧
      source.meansProofRecordIdentity.isSome ∧
      source.meansProofIdentityInRecord = source.meansProofIdentity ∧
+     source.meansProofIdentityInCourtRecord = source.meansProofIdentity ∧
      source.meansProofArtifactIdentity.isSome ∧
      source.meansProofIdentityInArtifact = source.meansProofIdentity ∧
      source.courtOrderRecordIdentity.isSome ∧
