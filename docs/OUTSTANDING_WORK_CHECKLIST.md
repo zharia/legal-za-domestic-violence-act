@@ -3427,3 +3427,19 @@ Regulation 24 alternative-source join correction: [x] use the Regulation 24 noti
 Regulation 24 source identity: [x] bind Form 41 document to alternative request identity and Form 42 document to alternative order identity. Exact-head CI pending for `d26f678a542111d2f8fba7a5a90381a8c7e0007a`.
 
 Regulation 24 alternative-service source: [x] wrong Form 41 document/request identity; [x] wrong Form 42 document/order identity rejected. Exact-head CI pending for `aa62a7d692d59166826c615f2501ab9d6f3a5db7`.
+
+### Accepted I — Regulation 24 source provenance
+
+- [x] Exact-head CI `51859049698` passed for `aa62a7d692d59166826c615f2501ab9d6f3a5db7`.
+- [x] Successful Form 31/Form 32 party-specific notice/service-return source provenance.
+- [x] Separate complainant/respondent service events and returns.
+- [x] Form 40/Form 41/Form 42 and requester-notification alternative-service provenance.
+- [x] Positive/negative artifact, requester, request/order and collapsed-event regressions passed.
+- [ ] Resolve Regulation 24(5) Form 40/41 capture-timing textual issue through source/legal review; do not invent chronology.
+
+### J — Regulation 25 Form 33 warrant source provenance
+
+- [x] Source evidence for warrant, Form 33, protection order, ICMS capture, repository upload and police submission.
+- [x] Same-day issue/capture/upload/submission identity constraints.
+- [x] Positive fixture and negative missing-submission / late-upload regressions.
+- [ ] Exact-head CI for `ab4e243b3a5111b43db4efe12153d7804d1dcdc6`.
