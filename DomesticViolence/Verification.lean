@@ -12084,6 +12084,50 @@ example :
         impairmentDomain := .mental } := by
   simp [IsDvaDisability]
 
+
+/-! ## Section 18B disability service category consumes the section 1 definition -/
+
+private def section18BDisabilityServiceClassFixture :
+    Section18BDisabilityServiceClassDefinitionLink :=
+  { services := {
+      servicesForChildComplainantSpecified := True
+      servicesForComplainantWithDisabilitySpecified := True
+      servicesForOlderComplainantSpecified := True
+      protectiveMannerForThoseComplainantsSpecified := True }
+    classDefinition := IsDvaDisability
+    classMatchesDvaDefinition := by
+      intro status
+      rfl }
+
+/-- The class-level s 18B service specification is complete and its
+disability class is exactly the section 1 defined class. -/
+example :
+    Section18BDisabilityServiceClassDefinitionLinkedCompliant
+      section18BDisabilityServiceClassFixture := by
+  simp [Section18BDisabilityServiceClassDefinitionLinkedCompliant,
+    Section18BVulnerableServicesComplete,
+    section18BDisabilityServiceClassFixture]
+
+/-- Every status satisfying the section 1 definition is in the s 18B
+disability service class. -/
+example (status : DisabilityStatus) (h : IsDvaDisability status) :
+    section18BDisabilityServiceClassFixture.classDefinition status :=
+  section18b_disability_service_class_includes_defined_disability
+    section18BDisabilityServiceClassFixture
+    (by simp [Section18BDisabilityServiceClassDefinitionLinkedCompliant,
+      Section18BVulnerableServicesComplete,
+      section18BDisabilityServiceClassFixture]) status h
+
+/-- A status failing the section 1 definition cannot be included in the
+s 18B disability service class. -/
+example (status : DisabilityStatus) (h : ¬ IsDvaDisability status) :
+    ¬ section18BDisabilityServiceClassFixture.classDefinition status :=
+  section18b_disability_service_class_excludes_nonqualifying_status
+    section18BDisabilityServiceClassFixture
+    (by simp [Section18BDisabilityServiceClassDefinitionLinkedCompliant,
+      Section18BVulnerableServicesComplete,
+      section18BDisabilityServiceClassFixture]) status h
+
 end DomesticViolenceAct
 
 

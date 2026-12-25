@@ -6062,3 +6062,7 @@ The canonical parent DVA:s1-def:L182:disability is one unnumbered definition par
 ## A5 — Disability consumer links to sections 2A, 2B and 7(4) (25 December 2026)
 
 VulnerableComplainantQualification.Qualifies now consumes IsDvaDisability for the protected-person class used in sections 2A and 2B. EmergencyMaintenanceFacts now requires typed s 1 disability evidence when the section 7(4) maintenance beneficiary is a person with a disability. The separate child and older-person routes remain unaffected. Regression tests cover the full definition, missing functional limitation, missing impairment causation and the maintenance beneficiary gate. Exact-head CI pending. Source note: source/section-1-disability-definition-consumer-links-sections-2a-2b-and-7-4-2026-12-25.md.
+
+## A5 — Section 18B disability service class link (25 December 2026)
+
+The s 18B(2)(a)–(b) aggregate service category for complainants with disabilities now consumes the section 1 definition through Section18BDisabilityServiceClassDefinitionLink. The model equates the directive's class predicate with IsDvaDisability and tests inclusion of qualifying statuses and exclusion of non-qualifying statuses. It does not impose an individual medical-evidence requirement on the aggregate duty. Exact-head CI pending. Concrete departmental obligations remain to be formalised. Source note: source/section-1-disability-definition-section-18b-class-link-2026-12-25.md.

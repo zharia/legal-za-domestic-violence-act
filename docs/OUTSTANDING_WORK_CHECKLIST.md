@@ -2320,3 +2320,7 @@ Added `Section17Section8AffidavitFalseStatementLink`: the s 17(1)(d) affidavit a
 
 
 **Section 17(1)(d) declaration companion link:** `Section17ApplicationDeclarationFalseStatementLink` now joins the post-3-April-2024 declaration alternative to the same DVA application and declarant. Tests reject mismatched declaration, application and declarant identities, an application outside the Act, and pre-commencement conduct. Source: `source/section-17-1-d-declaration-application-identity-link-2026-12-25.md`. Combined code head `19eb7bb8a33a1ce57a6f5c084d6a3408ed080c17`; exact-head CI pending.
+
+## A5 — Section 18B disability service class linked to section 1 (25 December 2026)
+
+Section18BDisabilityServiceClassDefinitionLink binds the aggregate s 18B(2)(a)–(b) service category to IsDvaDisability by pointwise equivalence. It preserves the class-level nature of the departmental directive duty; it does not require individual medical evidence to define the class. Positive and negative class-membership regressions added. Exact-head CI pending. Concrete service catalogues, actors, consultation, publication and operational directives remain open. Source: source/section-1-disability-definition-section-18b-class-link-2026-12-25.md.

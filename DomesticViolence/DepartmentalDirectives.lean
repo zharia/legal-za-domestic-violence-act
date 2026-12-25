@@ -270,6 +270,40 @@ def Section18BVulnerableServicesComplete (f : Section18BVulnerablePersonServices
   f.servicesForOlderComplainantSpecified ∧
   f.protectiveMannerForThoseComplainantsSpecified
 
+/-- A5 class-level link for s 18B(2)(a)-(b): the disability service category
+in departmental directives is exactly the DVA section 1 disability class.
+This is a class predicate, not an individual medical assessment or a
+requirement that a particular disabled complainant be produced as evidence
+for the aggregate directive duty. -/
+structure Section18BDisabilityServiceClassDefinitionLink where
+  services : Section18BVulnerablePersonServices
+  classDefinition : DisabilityStatus → Prop
+  classMatchesDvaDefinition :
+    ∀ status, classDefinition status ↔ IsDvaDisability status
+
+def Section18BDisabilityServiceClassDefinitionLinkedCompliant
+    (link : Section18BDisabilityServiceClassDefinitionLink) : Prop :=
+  Section18BVulnerableServicesComplete link.services ∧
+    (∀ status, link.classDefinition status ↔ IsDvaDisability status)
+
+theorem section18b_disability_service_class_includes_defined_disability
+    (link : Section18BDisabilityServiceClassDefinitionLink)
+    (h : Section18BDisabilityServiceClassDefinitionLinkedCompliant link)
+    (status : DisabilityStatus)
+    (hDisability : IsDvaDisability status) :
+    link.classDefinition status :=
+  (h.2 status).2 hDisability
+
+theorem section18b_disability_service_class_excludes_nonqualifying_status
+    (link : Section18BDisabilityServiceClassDefinitionLink)
+    (h : Section18BDisabilityServiceClassDefinitionLinkedCompliant link)
+    (status : DisabilityStatus)
+    (hNotDisability : ¬ IsDvaDisability status) :
+    ¬ link.classDefinition status := by
+  intro hClass
+  exact hNotDisability ((h.2 status).1 hClass)
+
+
 /-- Section 18B(2)(c) requires services for an adult complainant. The Act
 does not enumerate a clinical, psychosocial or other service catalogue here. -/
 structure Section18BAdultServices where
