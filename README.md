@@ -1479,3 +1479,8 @@ The current `main` head `04123e190eef5c64dd6118975e78ad769daa2f70` passed full C
 ## Section 1 domestic-violence definition correction — 25 December 2026
 
 The sixteen top-level paragraph units and paragraph (i)'s two nested subparagraphs are now reconciled. The harm/reasonable-belief phrase belongs to residual paragraph (j), not to the whole definition. The former global harm conjunct has been removed from `DomesticViolenceDefinitionQualifies`; `ResidualConductQualifies` retains the paragraph (j) threshold. The section 5(2)(a) prima facie link now uses evidence of the complete selected constituent form; s 5(2)(b) complainant-harm and immediate-necessity remain separate. Source notes: `source/b1-primary-source-reconciliation-section-1-domestic-violence-2026-12-25.md` and `source/section-5-2-prima-facie-domestic-violence-definition-boundary-2026-12-25.md`. Exact-head CI pending.
+
+
+## Section 1 economic-abuse definition — 25 December 2026
+
+The B1 hierarchy now records four top-level paragraphs and two nested paragraph (d) subparagraphs. The five specified routes retain their own element structure. Because the Act says “includes”, the model now has an open additional-economic-abuse route rather than treating the five examples as exhaustive. Positive/negative regressions added. Source: `source/b1-primary-source-reconciliation-section-1-economic-abuse-2026-12-25.md`. Exact-head CI pending.
