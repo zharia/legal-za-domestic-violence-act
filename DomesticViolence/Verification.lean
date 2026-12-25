@@ -4771,6 +4771,31 @@ example : ¬ Section17CourtDirectionBreachLinkedOffenceCommitted
     Section11DateBefore, section17CourtDirectionBreachLink,
     section17QualifiedDirectionLink, IsDvaCourt]
 
+/-- A matching direction identifier cannot cure the absence of an
+issued section 11(2)(b) direction. -/
+example : ¬ Section17CourtDirectionBreachLinkedOffenceCommitted
+    { section17CourtDirectionBreachLink with directionIssued := False } := by
+  simp [Section17CourtDirectionBreachLinkedOffenceCommitted,
+    Section17Subsection1OffenceCommitted,
+    Section11VersionedCourtRestrictionLinkedPermitted,
+    Section11VersionedCourtRestrictionPermitted,
+    Section11DateBefore, section17CourtDirectionBreachLink,
+    section17QualifiedDirectionLink, IsDvaCourt]
+
+/-- The offence requires an actual failure to comply, not merely the
+existence of a valid and issued court direction. -/
+example : ¬ Section17CourtDirectionBreachLinkedOffenceCommitted
+    { section17CourtDirectionBreachLink with
+      facts := {
+        section17CourtDirectionBreachLink.facts with
+        failsToComplyWithCourtPublicationDirection := False } } := by
+  simp [Section17CourtDirectionBreachLinkedOffenceCommitted,
+    Section17Subsection1OffenceCommitted,
+    Section11VersionedCourtRestrictionLinkedPermitted,
+    Section11VersionedCourtRestrictionPermitted,
+    Section11DateBefore, section17CourtDirectionBreachLink,
+    section17QualifiedDirectionLink, IsDvaCourt]
+
 /-- The original s 11(2)(b) version does not support a direction concerning
 information that is not further to the identity-publication prohibition. -/
 example : ¬ Section17CourtDirectionBreachLinkedOffenceCommitted
