@@ -1,4 +1,9 @@
 
+## Latest B1 section 1 “respondent” source hierarchy — 25 December 2026
+
+Validated the respondent definition's complete source hierarchy: one shared domestic-relationship gateway, two sibling alternatives (direct commission or third-party use), and a trailing common object applying to both. The third-party actor remains a separate defined identity; s 1(2)(c) governs attribution. The B1 nested register, locator ledger and exact collation now preserve this structure. No new Lean code or CI claim is made in this documentation increment. See [the source collation](source/section-1-residence-respondent-sexual-abuse-exact-collation.md) and [completion progress](docs/COMPLETION_PROGRESS.md).
+
+
 ## Latest B1 section 1 “residence” source hierarchy — 25 December 2026
 
 Validated the retained definition parent against the original 1998 Act and the 2021 replacement. The current definition covers any part of a structure or other place used as a natural person's residence, irrespective of co-occupancy; it is not limited to the institutional examples in the original text. The source hierarchy and locator ledger now record one unnumbered parent with no labelled children. This is a B1 source-structure milestone, not a new Lean implementation or a claim of Act-wide completion. See the [source collation](source/section-1-residence-respondent-sexual-abuse-exact-collation.md) and [completion progress](docs/COMPLETION_PROGRESS.md).
