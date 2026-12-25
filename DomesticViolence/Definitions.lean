@@ -1155,6 +1155,15 @@ inductive SpiritualAbuseMechanism
 
 /-- The advocacy route requires both the religious/spiritual-belief nexus
 and incitement to cause harm. The other two routes are separate alternatives. -/
+inductive SpiritualFreedomInterest
+  | conscience
+  | religion
+  | thought
+  | belief
+  | opinion
+  | externalManifestationOfConvictions
+  deriving DecidableEq, Repr
+
 structure SpiritualAbuseFacts where
   mechanism : SpiritualAbuseMechanism
   respondentIdentity : Person := 0
@@ -1162,7 +1171,7 @@ structure SpiritualAbuseFacts where
   directedAtComplainant : Prop
   hatredAdvocatedBecauseOfReligiousOrSpiritualBeliefs : Prop
   advocacyConstitutesIncitementToCauseHarm : Prop
-  preventsConstitutionalFreedomOrExternalManifestation : Prop
+  spiritualFreedomInterferences : List SpiritualFreedomInterest := []
   manipulatesBeliefsToJustifyOrRationaliseAbuse : Prop
 
 def SpiritualAbuseQualifies (f : SpiritualAbuseFacts) : Prop :=
@@ -1172,7 +1181,7 @@ def SpiritualAbuseQualifies (f : SpiritualAbuseFacts) : Prop :=
         f.hatredAdvocatedBecauseOfReligiousOrSpiritualBeliefs ∧
         f.advocacyConstitutesIncitementToCauseHarm
     | .preventionOfConstitutionalReligiousOrConscienceFreedom =>
-        f.preventsConstitutionalFreedomOrExternalManifestation
+        ¬ f.spiritualFreedomInterferences.isEmpty
     | .manipulationOfBeliefsToJustifyAbuse =>
         f.manipulatesBeliefsToJustifyOrRationaliseAbuse
 
