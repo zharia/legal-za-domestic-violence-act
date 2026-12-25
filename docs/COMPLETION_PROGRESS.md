@@ -7653,3 +7653,8 @@ Exact-head full CI [51866879550](https://github.com/zharia/legal-za-domestic-vio
 ### Regulation 21 publication capture identity — 26 December 2026
 
 Extended the publication chain one step further: the archived publication capture must identify the exact website whose owner is linked to the Communications DG. Added a negative regression rejecting a capture associated with another website. Predicate commit `4428f28693913f682d3348e7cb0e6284bc8b6c3c`; fixture/test commit `7e4b4069f16b872b4825ecff855d26effa9d5d9a`; exact-head CI pending.
+
+
+### Regulation 21 website-authority link — CI passed
+
+Exact-head full CI [51867081738](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51867081738) passed for the Communications DG website-ownership link and negative owner-substitution test. The later archived-capture-to-exact-website refinement remains pending in [51867286177](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51867286177).
