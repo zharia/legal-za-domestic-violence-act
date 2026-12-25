@@ -945,7 +945,7 @@ The following remain unresolved and must not be inferred from that pass:
 
 The model binds record identities and supplied qualification evidence; it does not authenticate real-world persons, appointments, registration, age, actual delivery/receipt or the truth of a report. See `source/section-2a-2b-occupational-and-identity-safeguards-2026-12-25.md`.
 
-## U-089 — Section 3(3) actor-to-arrest event continuity
+## U-089 — Section 3(3) actor-to-arrest-route assessment continuity
 
 **Status:** implementation extended; latest assessment-support increment awaits exact-head full CI; incident-continuity code head `c933e7988d3f4350f777a83bf40f15baf96123e5` passed full CI run [51774291493](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51774291493); external/source and interpretive questions remain open. The section 3(3) assistance route is joined to either subsection (1) or (2) arrest route and requires the same peace-officer identity. The follow-on audit identified that officer identity alone could pair records from different incidents. Both arrest and assistance facts now carry optional incident-correlation tokens; the composite link requires both tokens to be present and equal. Missing tokens do not match by default. The s 3(1) and (2) arrest predicates also require a supported evidential basis (source identified, facts available at decision, relevant factors considered); positive but unsupported suspicion/belief is rejected. Positive projection and negative mismatch/basis regressions are recorded in `DomesticViolence/Verification.lean`.
 
