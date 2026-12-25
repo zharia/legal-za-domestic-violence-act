@@ -767,10 +767,14 @@ structure Section5BRemovalOrderVariationEvent where
   variationOrderIdentity : Nat
   originalRemovalTermsIdentity : Nat
   operativeRemovalTermsIdentity : Nat
+  challengeLink : Section5BRemovalChallengeProviderIdentityLink
 
 def Section5BRemovalOrderVariationEventLinked
     (variation : Section5BRemovalOrderVariationEvent) : Prop :=
-  variation.variationIssued ∧ ¬ variation.setsAsideOriginalOrder
+  variation.variationIssued ∧ ¬ variation.setsAsideOriginalOrder ∧
+    variation.challengeLink.facts.providerAppliesToVaryOrSetAside ∧
+    variation.challengeLink.facts.courtVariesOrSetsAside ∧
+    Section5BRemovalChallengeProviderIdentityLinked variation.challengeLink
 
 /-- Section 5B(11)(c): join the first-class s 5B(6)(a) issuance event to the
 s 17(3) compliance assessment. A variation must identify that original
@@ -809,6 +813,8 @@ def Section5BRemovalCommandEventIdentityLinked
               link.issuanceEvent.removalTermsIdentity ∧
             variation.operativeRemovalTermsIdentity =
               link.assessedRemovalTermsIdentity ∧
+            variation.challengeLink.removalOrderRecipientIdentity =
+              link.issuanceEvent.removalOrderRecipientIdentity ∧
             link.assessment.variationIssued = variation.variationIssued ∧
             link.assessment.variationSetsAsideOrder =
               variation.setsAsideOriginalOrder) ∧
@@ -846,6 +852,32 @@ theorem section5b_removal_command_event_preserves_host_provider
       link.issuanceEvent.hostingOrDisclosureProviderIdentity :=
   h.2.2.2.1
 
+def section5BValidRemovalChallengeProviderLink :
+    Section5BRemovalChallengeProviderIdentityLink :=
+  { facts := {
+      removalOrderServedOnProvider := True
+      daysFromService := 10
+      providerAppliesToVaryOrSetAside := True
+      prescribedAffidavitFiled := True
+      courtConsidersAsSoonAsReasonablyPossible := True
+      courtRequestsAdditionalAffidavit := False
+      additionalAffidavitReceived := False
+      additionalAffidavitFormsPartOfRecord := False
+      goodCauseAssessment := {
+        basis := {
+          evidenceSourceIdentified := True
+          factsAvailableAtDecision := True
+          relevantFactorsConsidered := True
+          reasonsRecorded := True }
+        decisionMaker := .court
+        goodCauseFound := True }
+      courtVariesOrSetsAside := True
+      providerInformedOfOutcome := True }
+    removalOrderRecipientIdentity := 501
+    providerServedWithOrderIdentity := 501
+    challengeApplicantProviderIdentity := 501
+    outcomeNotifiedProviderIdentity := 501 }
+
 def section5BRemovalCommandEventFixture :
     Section5BRemovalCommandEventIdentityLink :=
   { issuanceEvent := {
@@ -869,6 +901,10 @@ example : Section5BRemovalCommandEventIdentityLinked
   simp [Section5BRemovalCommandEventIdentityLinked,
     Section5BRemovalOrderIssuanceEventLinked,
     Section5BRemovalOrderVariationEventLinked,
+    Section5BRemovalChallengeProviderIdentityLinked,
+    Section5BRemovalChallengeInTime,
+    Section5BRemovalChallengeCompliant,
+    GoodCauseAssessment.CourtDetermined,
     Section5BRemovalOrderDuty,
     Section5BRemovalCommandIdentityLinked,
     Section5BRemovalCommandNotCompliedWith,
@@ -905,11 +941,16 @@ example : Section5BRemovalCommandEventIdentityLinked
         originalOrderIdentity := 401
         variationOrderIdentity := 402
         originalRemovalTermsIdentity := 701
-        operativeRemovalTermsIdentity := 702 }
+        operativeRemovalTermsIdentity := 702
+        challengeLink := section5BValidRemovalChallengeProviderLink }
       assessedRemovalTermsIdentity := 702 } := by
   simp [Section5BRemovalCommandEventIdentityLinked,
     Section5BRemovalOrderIssuanceEventLinked,
     Section5BRemovalOrderVariationEventLinked,
+    Section5BRemovalChallengeProviderIdentityLinked,
+    Section5BRemovalChallengeInTime,
+    Section5BRemovalChallengeCompliant,
+    GoodCauseAssessment.CourtDetermined,
     Section5BRemovalOrderDuty,
     Section5BRemovalOrderVariationEventLinked,
     Section5BRemovalCommandIdentityLinked,
@@ -925,6 +966,10 @@ example : ¬ Section5BRemovalCommandEventIdentityLinked
   simp [Section5BRemovalCommandEventIdentityLinked,
     Section5BRemovalOrderIssuanceEventLinked,
     Section5BRemovalOrderVariationEventLinked,
+    Section5BRemovalChallengeProviderIdentityLinked,
+    Section5BRemovalChallengeInTime,
+    Section5BRemovalChallengeCompliant,
+    GoodCauseAssessment.CourtDetermined,
     Section5BRemovalOrderDuty,
     Section5BRemovalCommandIdentityLinked,
     Section5BRemovalCommandNotCompliedWith,
@@ -939,6 +984,10 @@ example : ¬ Section5BRemovalCommandEventIdentityLinked
   simp [Section5BRemovalCommandEventIdentityLinked,
     Section5BRemovalOrderIssuanceEventLinked,
     Section5BRemovalOrderVariationEventLinked,
+    Section5BRemovalChallengeProviderIdentityLinked,
+    Section5BRemovalChallengeInTime,
+    Section5BRemovalChallengeCompliant,
+    GoodCauseAssessment.CourtDetermined,
     Section5BRemovalOrderDuty,
     Section5BRemovalCommandIdentityLinked,
     Section5BRemovalCommandNotCompliedWith,
@@ -959,11 +1008,16 @@ example : ¬ Section5BRemovalCommandEventIdentityLinked
         originalOrderIdentity := 499
         variationOrderIdentity := 402
         originalRemovalTermsIdentity := 701
-        operativeRemovalTermsIdentity := 702 }
+        operativeRemovalTermsIdentity := 702
+        challengeLink := section5BValidRemovalChallengeProviderLink }
       assessedRemovalTermsIdentity := 702 } := by
   simp [Section5BRemovalCommandEventIdentityLinked,
     Section5BRemovalOrderIssuanceEventLinked,
     Section5BRemovalOrderVariationEventLinked,
+    Section5BRemovalChallengeProviderIdentityLinked,
+    Section5BRemovalChallengeInTime,
+    Section5BRemovalChallengeCompliant,
+    GoodCauseAssessment.CourtDetermined,
     Section5BRemovalOrderDuty,
     Section5BRemovalCommandIdentityLinked,
     Section5BRemovalCommandNotCompliedWith,
@@ -992,6 +1046,10 @@ example : ¬ Section5BRemovalCommandEventIdentityLinked
   simp [Section5BRemovalCommandEventIdentityLinked,
     Section5BRemovalOrderIssuanceEventLinked,
     Section5BRemovalOrderVariationEventLinked,
+    Section5BRemovalChallengeProviderIdentityLinked,
+    Section5BRemovalChallengeInTime,
+    Section5BRemovalChallengeCompliant,
+    GoodCauseAssessment.CourtDetermined,
     Section5BRemovalOrderDuty,
     Section5BRemovalOrderVariationEventLinked,
     Section5BRemovalCommandIdentityLinked,
@@ -1021,6 +1079,10 @@ example : ¬ Section5BRemovalCommandEventIdentityLinked
   simp [Section5BRemovalCommandEventIdentityLinked,
     Section5BRemovalOrderIssuanceEventLinked,
     Section5BRemovalOrderVariationEventLinked,
+    Section5BRemovalChallengeProviderIdentityLinked,
+    Section5BRemovalChallengeInTime,
+    Section5BRemovalChallengeCompliant,
+    GoodCauseAssessment.CourtDetermined,
     Section5BRemovalOrderDuty,
     Section5BRemovalOrderVariationEventLinked,
     Section5BRemovalCommandIdentityLinked,
@@ -1043,6 +1105,10 @@ example : ¬ Section5BRemovalCommandEventIdentityLinked
   simp [Section5BRemovalCommandEventIdentityLinked,
     Section5BRemovalOrderIssuanceEventLinked,
     Section5BRemovalOrderVariationEventLinked,
+    Section5BRemovalChallengeProviderIdentityLinked,
+    Section5BRemovalChallengeInTime,
+    Section5BRemovalChallengeCompliant,
+    GoodCauseAssessment.CourtDetermined,
     Section5BRemovalOrderDuty,
     Section5BRemovalCommandIdentityLinked,
     Section5BRemovalCommandNotCompliedWith,
@@ -1071,6 +1137,10 @@ example : ¬ Section5BRemovalCommandEventIdentityLinked
   simp [Section5BRemovalCommandEventIdentityLinked,
     Section5BRemovalOrderIssuanceEventLinked,
     Section5BRemovalOrderVariationEventLinked,
+    Section5BRemovalChallengeProviderIdentityLinked,
+    Section5BRemovalChallengeInTime,
+    Section5BRemovalChallengeCompliant,
+    GoodCauseAssessment.CourtDetermined,
     Section5BRemovalOrderDuty,
     Section5BRemovalOrderVariationEventLinked,
     Section5BRemovalCommandIdentityLinked,
@@ -1099,6 +1169,10 @@ example : ¬ Section5BRemovalCommandEventIdentityLinked
   simp [Section5BRemovalCommandEventIdentityLinked,
     Section5BRemovalOrderIssuanceEventLinked,
     Section5BRemovalOrderVariationEventLinked,
+    Section5BRemovalChallengeProviderIdentityLinked,
+    Section5BRemovalChallengeInTime,
+    Section5BRemovalChallengeCompliant,
+    GoodCauseAssessment.CourtDetermined,
     Section5BRemovalOrderDuty,
     Section5BRemovalOrderVariationEventLinked,
     Section5BRemovalCommandIdentityLinked,
@@ -1126,6 +1200,10 @@ example : ¬ Section5BRemovalCommandEventIdentityLinked
   simp [Section5BRemovalCommandEventIdentityLinked,
     Section5BRemovalOrderIssuanceEventLinked,
     Section5BRemovalOrderVariationEventLinked,
+    Section5BRemovalChallengeProviderIdentityLinked,
+    Section5BRemovalChallengeInTime,
+    Section5BRemovalChallengeCompliant,
+    GoodCauseAssessment.CourtDetermined,
     Section5BRemovalOrderDuty,
     Section5BRemovalOrderVariationEventLinked,
     Section5BRemovalCommandIdentityLinked,
@@ -1154,6 +1232,10 @@ example : ¬ Section5BRemovalCommandEventIdentityLinked
   simp [Section5BRemovalCommandEventIdentityLinked,
     Section5BRemovalOrderIssuanceEventLinked,
     Section5BRemovalOrderVariationEventLinked,
+    Section5BRemovalChallengeProviderIdentityLinked,
+    Section5BRemovalChallengeInTime,
+    Section5BRemovalChallengeCompliant,
+    GoodCauseAssessment.CourtDetermined,
     Section5BRemovalOrderDuty,
     Section5BRemovalOrderVariationEventLinked,
     Section5BRemovalCommandIdentityLinked,
@@ -1169,6 +1251,10 @@ example : ¬ Section5BRemovalCommandEventIdentityLinked
   simp [Section5BRemovalCommandEventIdentityLinked,
     Section5BRemovalOrderIssuanceEventLinked,
     Section5BRemovalOrderVariationEventLinked,
+    Section5BRemovalChallengeProviderIdentityLinked,
+    Section5BRemovalChallengeInTime,
+    Section5BRemovalChallengeCompliant,
+    GoodCauseAssessment.CourtDetermined,
     Section5BRemovalOrderDuty,
     Section5BRemovalCommandIdentityLinked,
     Section5BRemovalCommandNotCompliedWith,
