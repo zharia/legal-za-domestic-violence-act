@@ -30532,6 +30532,7 @@ example : CPA50PostArrestProcedureCompliant
       earlyReleaseBasis := some .noChargeToBeBrought } := by
   simp [CPA50PostArrestProcedureCompliant,
     CPA50InitialPostArrestCompliant,
+    CPA50Schedule6BailForumCompliant, CPA50BailPostponementCompliant,
     section3TestCPA50PostArrestFacts]
 
 /-- The preserved bail route under CPA s 59 is represented explicitly. -/
@@ -30541,6 +30542,7 @@ example : CPA50PostArrestProcedureCompliant
       earlyReleaseBasis := some .bailUnderSection59 } := by
   simp [CPA50PostArrestProcedureCompliant,
     CPA50InitialPostArrestCompliant,
+    CPA50Schedule6BailForumCompliant, CPA50BailPostponementCompliant,
     section3TestCPA50PostArrestFacts]
 
 /-- The preserved bail route under CPA s 59A is distinct from s 59. -/
@@ -30550,6 +30552,7 @@ example : CPA50PostArrestProcedureCompliant
       earlyReleaseBasis := some .bailUnderSection59A } := by
   simp [CPA50PostArrestProcedureCompliant,
     CPA50InitialPostArrestCompliant,
+    CPA50Schedule6BailForumCompliant, CPA50BailPostponementCompliant,
     section3TestCPA50PostArrestFacts]
 
 /-- The warning route under CPA s 72 is represented separately. -/
@@ -30559,6 +30562,7 @@ example : CPA50PostArrestProcedureCompliant
       earlyReleaseBasis := some .warningUnderSection72 } := by
   simp [CPA50PostArrestProcedureCompliant,
     CPA50InitialPostArrestCompliant,
+    CPA50Schedule6BailForumCompliant, CPA50BailPostponementCompliant,
     section3TestCPA50PostArrestFacts]
 
 /-- The written-notice route under CPA s 56 is represented separately. -/
@@ -30568,6 +30572,7 @@ example : CPA50PostArrestProcedureCompliant
       earlyReleaseBasis := some .writtenNoticeUnderSection56 } := by
   simp [CPA50PostArrestProcedureCompliant,
     CPA50InitialPostArrestCompliant,
+    CPA50Schedule6BailForumCompliant, CPA50BailPostponementCompliant,
     section3TestCPA50PostArrestFacts]
 
 /-- Early release without a recorded statutory basis is rejected. -/
@@ -30577,6 +30582,7 @@ example : ¬ CPA50PostArrestProcedureCompliant
       earlyReleaseBasis := none } := by
   simp [CPA50PostArrestProcedureCompliant,
     CPA50InitialPostArrestCompliant,
+    CPA50Schedule6BailForumCompliant, CPA50BailPostponementCompliant,
     section3TestCPA50PostArrestFacts]
 
 /-- A release basis cannot be recorded when the person remains detained. -/
@@ -30586,6 +30592,7 @@ example : ¬ CPA50PostArrestProcedureCompliant
       earlyReleaseBasis := some .bailUnderSection59 } := by
   simp [CPA50PostArrestProcedureCompliant,
     CPA50InitialPostArrestCompliant,
+    CPA50Schedule6BailForumCompliant, CPA50BailPostponementCompliant,
     section3TestCPA50PostArrestFacts]
 
 end DomesticViolenceAct
