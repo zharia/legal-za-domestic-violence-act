@@ -1442,7 +1442,7 @@ The first identity-linked implementation used proposition-level list membership 
 **Disposition — RESOLVED:** the identified s 4A application and notice-decision uses are now linked to the DVA-defined court. Identity tokens do not authenticate a real court or prove territorial jurisdiction. This closes only the s 4A court-definition link; other A5, source and external-law work remains open. Source: `source/section-1-court-definition-section-4a-monitoring-link-2026-12-25.md`.
 
 
-## U-105 — Section 5B disclosure event not joined to section 1 electronic infrastructure definitions
+## U-105 — Section 5B disclosure event not joined to section 1 electronic infrastructure definitions — RESOLVED
 
 **Severity:** Medium  
 **Category:** A5 definition-to-operative-use / event identity continuity  
@@ -1453,6 +1453,6 @@ The first identity-linked implementation used proposition-level list membership 
 
 **Implementation in progress:** `Section5BDisclosureInfrastructureLink` and `Section5BDisclosureInfrastructureLinkedPermitted` in `DomesticViolence/ElectronicCommunications.lean` compose the s 5B direction gateway with the section 1 disclosure, payload, service, network, provider and identity-number qualifications. Event/service/network/provider correlation tokens bind the records; the s 5B identity-number limb specifically requires `representsOrigin`. The provider's licence/exemption qualification remains distinct from the court's belief that the provider can furnish particulars. Source note: `source/section-1-electronic-disclosure-section-5b-infrastructure-link-2026-12-25.md`.
 
-**Regressions added:** positive event; destination-only identity rejected; service/network mismatch rejected; provider substitution rejected; broadcasting service rejected; disclosure-event mismatch rejected. Exact-head full CI is pending; do not close U-105 until the executable model inventory passes.
+**Regressions accepted:** positive event; destination-only identity rejected; service/network mismatch rejected; provider substitution rejected; broadcasting service rejected; disclosure-event mismatch rejected. Exact-head full CI passed for code head `f50ec5b709e695ada00b97292b165250027e7c64` in [run 51830127862](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51830127862), including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
 
-**Boundaries:** this is only the s 5B(1)(b)(i) direction consumer, not a universal requirement for every electronic disclosure in the Act. ECA version/licensing evidence, actual provider capability, subscriber identity, authenticity and real-world event evidence remain external.
+**Disposition — RESOLVED (bounded s 5B consumer):** the event-level section 1 infrastructure join is accepted. This is only the s 5B(1)(b)(i) direction consumer, not a universal requirement for every electronic disclosure in the Act. ECA version/licensing evidence, actual provider capability, subscriber identity, authenticity and real-world event evidence remain external.
