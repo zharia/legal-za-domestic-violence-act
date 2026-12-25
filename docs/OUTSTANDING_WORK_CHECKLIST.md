@@ -2723,3 +2723,8 @@ Section 2's unnumbered opening trigger is now registered as a distinct source un
 ## B1 economic-abuse definition tranche — 25 December 2026
 
 Validated the s 1 economic-abuse definition parent, four top-level paragraphs and two nested paragraph (d) subparagraphs against the existing exact Gazette collation. The five specified routes retain their own disjunction/conjunction structure. Because the Act says “includes”, `EconomicAbuseMechanism` now also admits an externally supported additional-economic-abuse classification; it does not invent a further statutory test. Positive/negative regressions added. Source: `source/b1-primary-source-reconciliation-section-1-economic-abuse-2026-12-25.md`. Exact-head CI pending.
+
+
+## B1 elder-abuse incorporated definition — 25 December 2026
+
+The s 1 “elder abuse” definition is now reconciled as one unnumbered parent incorporating Older Persons Act s 30(2), with a separate DVA domestic-relationship condition. The model explicitly represents conduct/omission, expected-trust relationship, harm/distress OR likely harm/distress, operative older-person age status, and the DVA domestic-relationship condition. The older person is bound to the incident target. The 2025 Older Persons Amendment Act changes to s 1 and s 30(3) remain uncommenced and are not applied. Positive/negative regressions added; exact-head CI pending. Source: `source/b1-primary-source-reconciliation-section-1-elder-abuse-2026-12-25.md`.
