@@ -19578,6 +19578,48 @@ example : Regulation37CommencementDate = "2023-04-14" := rfl
 
 
 
+
+
+/-! Regulations 35–37 negative and conditional semantic regressions. -/
+
+def regulation35MissingComplainantCoverage : Regulation35LegalAidScope :=
+  { complainantCovered := False
+    respondentCovered := True
+    personWithDisabilityCovered := True
+    olderPersonCovered := True
+    childCovered := True
+    legalAidRegulations2017ApplyInsofarRelevant := True }
+
+example : ¬ Regulation35Compliant regulation35MissingComplainantCoverage := by
+  simp [Regulation35Compliant, regulation35MissingComplainantCoverage]
+
+def regulation35MissingImportedRegulations : Regulation35LegalAidScope :=
+  { complainantCovered := True
+    respondentCovered := True
+    personWithDisabilityCovered := True
+    olderPersonCovered := True
+    childCovered := True
+    legalAidRegulations2017ApplyInsofarRelevant := False }
+
+example : ¬ Regulation35Compliant regulation35MissingImportedRegulations := by
+  simp [Regulation35Compliant, regulation35MissingImportedRegulations]
+
+def regulation36UnpreservedPriorAct : Regulation36Transitional :=
+  { priorRegulationsR1311Repealed := True
+    priorActCouldHaveBeenDoneUnderCorrespondingNewProvision := True
+    priorActTreatedAsDoneUnderNewProvision := False }
+
+example : ¬ Regulation36Compliant regulation36UnpreservedPriorAct := by
+  simp [Regulation36Compliant, regulation36UnpreservedPriorAct]
+
+def regulation36NoCorrespondingAct : Regulation36Transitional :=
+  { priorRegulationsR1311Repealed := True
+    priorActCouldHaveBeenDoneUnderCorrespondingNewProvision := False
+    priorActTreatedAsDoneUnderNewProvision := False }
+
+example : Regulation36Compliant regulation36NoCorrespondingAct := by
+  simp [Regulation36Compliant, regulation36NoCorrespondingAct]
+
 /-! ## Regulation 11 to Regulation 32 integrated service regressions -/
 
 /-- A complete in-person Regulation 11 service event, with the intended
