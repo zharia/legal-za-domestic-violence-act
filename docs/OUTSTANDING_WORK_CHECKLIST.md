@@ -2802,3 +2802,8 @@ Validated the inserted s 1(1) definition parent at line 450 and its two cumulati
 ## B1 — Section 1 “peace officer” parent locator (25 December 2026)
 
 Validated the retained s 1 definition at current working-text line 458 as one unnumbered parent with no child units. Original Act 116/1998, GG 19537 printed p. 6, s 1(xxii), confirmed against the Gazette page image; retained in Act 14/2021 s 2. The CPA s 1 qualification remains external. Updated the nested register, locator ledger and identity crosswalk. Source: `source/b1-primary-source-reconciliation-section-1-peace-officer-2026-12-25.md`. Next unvalidated definition parent: “prescribed”.
+
+
+## B1 — Section 1 “prescribed” parent locator (25 December 2026)
+
+Validated the retained s 1(xxi) definition at current working-text line 482 as one unnumbered parent with no child units. Original Act 116/1998, GG 19537 printed p. 6; retained in Act 14/2021 s 2. The internal s 19 cross-reference does not itself prescribe a regulation. Updated the nested register and locator ledger. Source: `source/b1-primary-source-reconciliation-section-1-prescribed-2026-12-25.md`. Next unvalidated definition parent: “protection order”.
