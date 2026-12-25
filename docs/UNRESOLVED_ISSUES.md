@@ -1752,3 +1752,8 @@ The source packet now has negative regressions for wrong court artifact, applica
 ### U-028 Form 19/Form 22 source scenario — 25 December 2026
 
 Added the positive extension case linking Form 19 application source/affidavit to the Form 22 extension outcome and Regulation 32 service return, with a late Form 18 response after the extended period. The wrapper binds the decision to the original service clock and provider identity. Commit `dbb3119ad7e7b57155c688afb6fa84cc1547b4d9`; exact-head CI [51855406413](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51855406413) queued. Negative substitution/refusal scenarios and exact-head acceptance remain outstanding.
+
+
+### U-028 — s 5B Form 19/Form 22 source packet integration
+
+The earlier generic source model has been removed after audit found the existing s 5B-specific source model. The correct predicate is `Section5BProviderApplicationDecisionSourceLinked`, which combines the identity-bound decision, Form 19 filing source, Form 22 outcome/service source, and granted/refused/cancelled outcome semantics. A positive extension packet and negative service-return-event substitution regression have been added to `Verification.lean`. Exact-head CI for `ed354dbcf3e5bd326275a011ccaa7f2dcfd3dc19` is pending. Remaining work is to extend negative coverage and make the failure-documentary packet consume the source-linked decision whenever an extension/cancellation is relied upon.
