@@ -1624,3 +1624,6 @@ Tightened the optional-order branch: when the register contains a related court 
 
 
 Regulation 33 initial source predicate and fixture suite passed exact-head CI `51861627601`. The follow-on tightening of conditional related-order source completeness is still awaiting exact-head inventory in `51861747009`.
+
+
+Regulation 33 conditional related-order provenance is accepted: exact-head full CI `51861747009` passed. The optional-order evidence is complete when present and remains absent when no order exists; outcome-order ICMS capture is conditional on an outcome order.
