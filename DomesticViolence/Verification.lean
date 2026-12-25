@@ -12554,8 +12554,9 @@ def section18bTestOperationalContent : Section18BOperationalContent :=
       furtherServicesDirectProvisionSpecified := True
       furtherServicesReferralSpecified := False }
     discipline := {
-      adequateStepsForFunctionaryNonComplianceSpecified := True
-      adequateStepsForOtherPersonNonComplianceSpecified := True } }
+      routes := [
+        { actorClass := .functionary, adequateStepsSpecified := true },
+        { actorClass := .person, adequateStepsSpecified := true }] } }
 
 theorem section18bTestFunctionaryDutyCoverageComplete :
     Section18BFunctionaryDutyCoverageComplete
@@ -12975,13 +12976,37 @@ example : ¬ Section18BOperationalContentComplete
     Section18BRiskAssessmentComplete,
     Section18BDisciplineComplete, section18bTestOperationalContent]
 
-/-- Omitting adequate steps for an ordinary non-functionary who breaches
-a directive defeats s 18B(3) content. -/
+/-- Both s 18B(3) actor labels must be represented. -/
+example : ¬ Section18BDisciplineComplete [
+    { actorClass := .functionary, adequateStepsSpecified := true }] := by
+  simp [Section18BDisciplineComplete, section18BRequiredDisciplineActorClasses]
+
+/-- Repeating the functionary label cannot substitute for the person label. -/
+example : ¬ Section18BDisciplineComplete [
+    { actorClass := .functionary, adequateStepsSpecified := true },
+    { actorClass := .functionary, adequateStepsSpecified := true }] := by
+  simp [Section18BDisciplineComplete, section18BRequiredDisciplineActorClasses]
+
+/-- A route that does not specify adequate steps cannot satisfy s 18B(3). -/
+example : ¬ Section18BDisciplineComplete [
+    { actorClass := .functionary, adequateStepsSpecified := true },
+    { actorClass := .person, adequateStepsSpecified := false }] := by
+  simp [Section18BDisciplineComplete, section18BRequiredDisciplineActorClasses]
+
+/-- The complete discipline fixture satisfies both statutory actor labels. -/
+example : Section18BDisciplineComplete
+    section18bTestOperationalContent.discipline := by
+  simp [Section18BDisciplineComplete, section18BRequiredDisciplineActorClasses,
+    section18bTestOperationalContent]
+
+/-- Omitting adequate disciplinary steps for the person-labelled route
+defeats the integrated s 18B(3) content predicate. -/
 example : ¬ Section18BOperationalContentComplete
     { section18bTestOperationalContent with
       discipline := {
-        section18bTestOperationalContent.discipline with
-        adequateStepsForOtherPersonNonComplianceSpecified := False } } := by
+        routes := [
+          { actorClass := .functionary, adequateStepsSpecified := true },
+          { actorClass := .person, adequateStepsSpecified := false }] } } := by
   simp [Section18BOperationalContentComplete,
     Section18BVulnerableServicesComplete, Section18BAdultServicesComplete,
     Section18BSceneAssistanceComplete, section18bTestSceneAssistanceComplete,

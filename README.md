@@ -1,4 +1,10 @@
-## Latest accepted formalisation increment — section 18B(2)(e) and (f)–(g) (25 December 2026)
+## Latest formalisation increment — section 18B(3) disciplinary actor coverage (25 December 2026)
+
+Replaced the two opaque disciplinary propositions with a typed route inventory. Both the functionary and person labels must be covered, with omission, duplication and unspecified-step regressions. The labels are not treated as mutually exclusive, and the model does not invent sanctions or procedures. Exact-head full CI pending.
+
+Source note: [section 18B(3) disciplinary actor coverage](source/section-18b-3-disciplinary-actor-coverage-2026-12-25.md).
+
+## Previous accepted formalisation increment — section 18B(2)(e) and (f)–(g) (25 December 2026)
 
 Public education now requires exact coverage of the six SAPS-member duty anchors currently registered in WholeAct. Shelter governance now uses typed service-scope, service-standard and minimum-condition records, with separate designation, complete per-scope coverage and no orphan records. The functionary-duty components remain separately linked to the s 2A(2) mandatory report facts.
 

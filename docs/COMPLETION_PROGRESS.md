@@ -6228,3 +6228,7 @@ The declaration move left behind the old documentation comment at the former the
 ## Acceptance update — section 18B(2)(e), (f)–(g) (25 December 2026)
 
 The SAPS registered-duty coverage and accredited-shelter service-scope model passed the full Lean build, executable model inventory, proof-hole checks and workspace checks at exact head `b411ce4b8a91927aa9070852107365b5c223d246`. CI: https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51701502455. The Whole-Act SAPS duty list remains register-relative; shelter records establish content coverage only, not actual accreditation or service adequacy.
+
+## Section 18B(3) — disciplinary actor coverage (25 December 2026)
+
+Replaced the two opaque disciplinary propositions with a typed route inventory requiring both the functionary and person labels. The labels are not asserted to be mutually exclusive; distinct sanctions or procedures are not imposed. Omission, duplication and unspecified-step regressions added. Exact-head full CI pending. Source: `source/section-18b-3-disciplinary-actor-coverage-2026-12-25.md`.

@@ -728,15 +728,31 @@ def Section18BRiskAssessmentComplete (f : Section18BRiskAssessment) : Prop :=
   (f.furtherServicesDirectProvisionSpecified ∨
     f.furtherServicesReferralSpecified)
 
-/-- Section 18B(3): adequate disciplinary steps for a functionary or other
-person who fails to comply with any directive. -/
-structure Section18BDiscipline where
-  adequateStepsForFunctionaryNonComplianceSpecified : Prop
-  adequateStepsForOtherPersonNonComplianceSpecified : Prop
+/-- The two actor labels expressly relevant to s 18B(3). They are
+separate coverage labels, not asserted to be mutually exclusive: a
+functionary is also a person. -/
+inductive Section18BDisciplineActorClass
+  | functionary
+  | person
+  deriving DecidableEq, Repr
 
-def Section18BDisciplineComplete (f : Section18BDiscipline) : Prop :=
-  f.adequateStepsForFunctionaryNonComplianceSpecified ∧
-  f.adequateStepsForOtherPersonNonComplianceSpecified
+def section18BRequiredDisciplineActorClasses : List Section18BDisciplineActorClass :=
+  [.functionary, .person]
+
+/-- A directive's disciplinary-content route for one actor label. The
+identity is local to the directive model and does not prescribe a sanction. -/
+structure Section18BDisciplinaryRoute where
+  actorClass : Section18BDisciplineActorClass
+  adequateStepsSpecified : Bool
+
+/-- The directive must specify adequate disciplinary steps for both
+statutory actor labels. One set of steps may serve both; distinct sanctions
+or mutually exclusive actor classes are not required. -/
+def Section18BDisciplineComplete (routes : List Section18BDisciplinaryRoute) : Prop :=
+  routes.length = section18BRequiredDisciplineActorClasses.length ∧
+    section18BRequiredDisciplineActorClasses.all (fun actorClass =>
+      decide (actorClass ∈ routes.map Section18BDisciplinaryRoute.actorClass)) = true ∧
+    routes.all (fun route => route.adequateStepsSpecified) = true
 
 /-- Statutory-content acceptance predicate covering all mandatory subjects
 in s 18B(2)(a)–(h) and the disciplinary safeguard in s 18B(3). -/
