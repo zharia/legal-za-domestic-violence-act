@@ -30,3 +30,8 @@ This closes a declaration-composition gap in the B2 mappings for AR-004 and AR-0
 ## Verification
 
 Exact-head CI is pending for the new composite links and regressions.
+
+
+## Reporting-protection composition verification — accepted
+
+Exact-head full CI [51760592626](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51760592626) passed for code head `2a9fec9c27912fafb7c5f54d5f00bbf0ff124c61`, including the full Lean build and executable model inventory. This accepts the s 2A functionary/report/protection composition and the s 2B same-report/adult-reporter/protection/offence composition, with regressions rejecting reporter-identity mismatches.
