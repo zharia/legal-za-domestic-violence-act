@@ -1973,44 +1973,10 @@ Accepted by exact-head full CI `51862624419`, `51862775542` and `51862823345`, i
 Semantic regression coverage passed exact-head full CI `51862966106`. Remaining Regulation-level source provenance gaps are Regulations 21–22: actual provider-list publication/distribution evidence and State-payment/refund evidence.
 
 
-### Regulations 21–22 operational source provenance
+### Current operational provenance status — Regulations 21–22
 
-Operational source evidence is now implemented for actual provider-list publication/distribution and Form 28/State-payment/refund records. The Reg 21 source layer extends the existing Act-linked join; the temporary duplicate model was removed. Reg 22 distinguishes a refund order from actual refund payment. Exact-head CI pending in `51864175572`, `51864203207`, `51864249120`, `51864297769`, `51864326924`.
+Regulation 22 Form 28/State-payment source provenance is accepted by exact-head full CI 51866879550 and 51866913659, including explicit no-order, no-refund and not-yet-paid routes and transaction-level refund-payment evidence.
 
+Regulation 21's list/version, publication, distribution and conditional provider-change evidence is implemented. Website ownership correspondence passed 51867081738. The final archived-capture-to-exact-website identity refinement is awaiting exact-head verification in 51867286177; acceptance remains open until that run passes.
 
-### Regulation 21–22 exact-head verification
-
-The first five inventory attempts failed on stale duplicate Regulation 22 source fixtures. Those have been removed. The authoritative Form 28 source packet now uses an optional evidence argument, requiring a complete packet only when an order is made and explicit absence otherwise. Exact-head CI remains pending for `51865546945` and `51865611884`.
-
-
-Regulation 21 source fixture was missing list-level source-origin/authenticity values; these are now populated. Added no-change and fabricated-notice negative regressions. Exact-head CI for the latest head remains pending.
-
-
-The corrected Reg 21/22 baseline passed exact-head CI `51865815667`. Follow-on tests for Reg 21 no-change and Reg 22 no-refund-to-State/source identity mismatches remain pending exact-head verification (`7bf0a779e19ba3704fb812d128e5fe18e492bbce`, `624417d7b329c3dcc92dbb94b3315baf483a1212`).
-
-
-Regulation 21 no-change route passed exact-head CI `51865914090`. Regulation 22 observed-refund missing-record/missing-artifact regressions are added but await exact-head CI (`42f97aea44878c7118d3021148b8f02cb1aae3df`).
-
-
-Regulation 22 now explicitly models an order that has been issued but not yet paid; payment evidence and provenance must be absent until payment occurs. New regressions await exact-head CI (`49c6d7d88783b771e0b64898e02aec0db791eb24`, `98bfb46bbfc1250dc5ee5944793145591333c05f`).
-
-
-Regulation 22 no-refund source proof needed explicit unfolding of the composite join fixture. Corrected; exact-head CI pending for `517acdba197c4d3fd67440784fdb8059de3b2222`.
-
-
-Regulation 22 now requires a transaction identity for an observed refund payment; the identity is explicitly absent where no payment occurred. New tests await exact-head CI (`80238eed1215cabbd4f24d6d12806d4b3aa1625e`, `a9a47d686c03c15933f19adf57269f7eb9184920`, `a17512440df84cad848c1c116397da7dcdcb21b3`).
-
-
-Regulation 22 no-refund source tests had a forward reference to a later semantic fixture. Replaced it with an earlier source-specific join fixture; exact-head CI pending for `2d9eb7a51269407348d7e5020db35952a1f085eb` and `1acf0ca678d8dd276c6574766f14f9c57602bcda`.
-
-
-Regulation 21 publication authority now includes an explicit website-owner-to-Communications-DG identity link with a negative substitution test; exact-head CI pending.
-
-
-Regulation 22 Form 28/State-payment source provenance is accepted by exact-head full CI `51866879550` and `51866913659`. Remaining operational source work in this increment is Regulation 21 publication website authority verification.
-
-
-Regulation 21 now links the publication capture to the exact website identity, in addition to website ownership by the Communications DG. Negative substitution test added; CI pending.
-
-
-Regulation 21 website ownership/Communications DG correspondence passed `51867081738`; archived capture-to-exact-website correspondence is pending `51867286177`.
+The next Act-level documentary target is s 5B(11)(a): direction, service, transmission, provider response and explicit distinctions between attempted transmission, delivery and reading.
