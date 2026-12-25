@@ -1,5 +1,10 @@
 # Outstanding work checklist — Domestic Violence Act formalisation
 
+## Latest section 18B(2)(h) tranche — risk-assessment route alternatives (25 December 2026)
+
+Added explicit regressions for referral-only, direct-provision-only and both-route compliance, plus negative cases for omitted assessment manner and omitted complainant-specific scope. The statutory disjunction is preserved; no risk instrument, score, factor list, time limit or referral destination is invented. Code head `85b18755255c279fce2001ec87ab34426a3230ad`; exact-head CI [51755782170](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51755782170) was queued at documentation time. Source note: `source/section-18b-2-h-risk-assessment-route-regressions-2026-12-25.md`.
+
+
 ## Latest section 18B shelter-governance correction — executable regression proof (25 December 2026)
 
 The first exact-head run after the shelter-identity increment failed in the executable verification module: Lean could not synthesise decidability for a proposition containing unreduced record projections in the literal fixture proof. The pinned Lean build itself succeeded. The fixture proof now simplifies the governance, standards and minimum-condition predicates together. The immediately preceding implementation commit also expresses the non-empty service-scope requirement as a cardinality predicate. Corrective code head: `9b11633d3fcf8487ed5befa97e6b71d9edbdd634`. Exact-head CI [51755588149](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51755588149) was in progress when recorded; acceptance remains pending. Source note: `source/section-18b-shelter-governance-regression-correction-2026-12-25.md`.
