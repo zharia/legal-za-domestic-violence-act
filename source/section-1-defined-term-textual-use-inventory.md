@@ -395,3 +395,6 @@ The issued-order respondent-definition link passed exact-head full CI [516852146
 
 
 The s 1 “elder abuse” term now has an explicit B1 source-to-model disposition: Older Persons Act s 30(2) is decomposed into its conduct/omission, expected-trust and harm/distress elements; the DVA domestic-relationship and same-target conditions remain additional. See `source/b1-primary-source-reconciliation-section-1-elder-abuse-2026-12-25.md`.
+
+
+The educator definition's one-parent hierarchy and the electronic-communication definition's one-parent/open-payload hierarchy are now recorded in the dated B1 source notes. The latter retains the service qualification as a separate condition and leaves event-to-service/provider identity joins open.
