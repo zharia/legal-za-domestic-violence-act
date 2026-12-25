@@ -30838,8 +30838,8 @@ def section3TestCPASection60BailLink : Section3CPASection60BailLink :=
       accusedIdentity := 44
       preTrialServicesReportAvailable := True
       preTrialServicesReportConsidered := True
-      complainantSafetyViewAvailable := True
-      complainantSafetyViewConsidered := True }
+      personAgainstWhomOffenceSafetyViewAvailable := True
+      personAgainstWhomOffenceSafetyViewConsidered := True }
     schedule6 := {
       accusedIdentity := 44
       chargedWithSchedule6Offence := True
@@ -30882,7 +30882,7 @@ example : ¬ CPASection60SafetyConsiderationsCompliant
 s 60(2A)(b). -/
 example : ¬ CPASection60SafetyConsiderationsCompliant
     { section3TestCPASection60BailLink.safety with
-      complainantSafetyViewConsidered := False } := by
+      personAgainstWhomOffenceSafetyViewConsidered := False } := by
   simp [CPASection60SafetyConsiderationsCompliant,
     section3TestCPASection60BailLink]
 
