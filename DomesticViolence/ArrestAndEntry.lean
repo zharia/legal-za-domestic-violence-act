@@ -116,8 +116,11 @@ structure Section3AssistanceFacts where
   noticeExplainedIncludingRemediesAndCriminalComplaintRight : Prop
   furtherSection18BAssistanceProvided : Prop
 
+/-- Section 3(3)(b) uses an express disjunction: the information duties
+apply where no protection order has been issued OR where no application is
+pending. Requiring both absences would narrow the enacted trigger. -/
 def Section3NoOrderOrPendingApplication (f : Section3AssistanceFacts) : Prop :=
-  ¬ f.protectionOrderIssued ∧ ¬ f.protectionOrderApplicationPending
+  ¬ f.protectionOrderIssued ∨ ¬ f.protectionOrderApplicationPending
 
 /-- The section 3(3) assistance duty applies to a responding non-SAPS peace
 officer, not to every peace officer indiscriminately. -/
