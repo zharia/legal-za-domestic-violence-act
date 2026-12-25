@@ -1244,24 +1244,48 @@ def IntimidationQualifies (f : IntimidationFacts) : Prop :=
   f.intentToCompelLawfulActOrAbstention
 
 /-- The four enacted related-person-abuse routes in section 1(1). -/
+/-- Each related-person-abuse route carries its own event facts.
+Where the enacted paragraph says "or", the alternative harm modes remain
+disjunctive rather than being collapsed into a combined requirement. -/
 inductive RelatedPersonAbuseRoute
   | threatenComplainantThroughRelatedPerson
+      (threatensComplainant : Prop)
+      (threatensViolenceToRelatedPerson : Prop)
+      (threatensDamageToRelatedPersonProperty : Prop)
   | threatenRelatedPerson
+      (threatensRelatedPerson : Prop)
+      (threatensViolenceToRelatedPerson : Prop)
+      (threatensDamageToRelatedPersonProperty : Prop)
   | threatenRelatedPersonThroughComplainant
+      (threatensRelatedPerson : Prop)
+      (threatensViolenceToComplainant : Prop)
+      (threatensDamageToComplainantProperty : Prop)
   | actAgainstRelatedPerson
-  deriving DecidableEq, Repr
+      (physicalViolenceAgainstRelatedPerson : Prop)
+      (damageToRelatedPersonProperty : Prop)
 
-/-- Every related-person-abuse route identifies the related person whose
-status is assessed relative to the complainant. -/
+def RelatedPersonAbuseRouteQualifies (route : RelatedPersonAbuseRoute) : Prop :=
+  match route with
+  | .threatenComplainantThroughRelatedPerson threat violence damage =>
+      threat ∧ (violence ∨ damage)
+  | .threatenRelatedPerson threat violence damage =>
+      threat ∧ (violence ∨ damage)
+  | .threatenRelatedPersonThroughComplainant threat violence damage =>
+      threat ∧ (violence ∨ damage)
+  | .actAgainstRelatedPerson violence damage =>
+      violence ∨ damage
+
+/-- Every route identifies the related person whose status is assessed
+relative to the complainant; the statutory harm-capability condition is
+separate and applies to all four routes. -/
 structure RelatedPersonAbuseFacts where
   complainantIdentity : Person
   route : RelatedPersonAbuseRoute
   relatedPersonEvidence : RelatedPersonDefinitionEvidence
-  specifiedThreatOrActForRoute : Prop
   capableInCircumstancesOfHarmingComplainant : Prop
 
 def RelatedPersonAbuseQualifies (f : RelatedPersonAbuseFacts) : Prop :=
-  f.specifiedThreatOrActForRoute ∧
+  RelatedPersonAbuseRouteQualifies f.route ∧
   f.capableInCircumstancesOfHarmingComplainant ∧
   f.relatedPersonEvidence.complainant = f.complainantIdentity ∧
   IsRelatedPersonByStatutoryDefinition f.relatedPersonEvidence
