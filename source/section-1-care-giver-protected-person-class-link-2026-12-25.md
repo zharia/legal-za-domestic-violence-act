@@ -24,3 +24,8 @@ Positive cases cover a child, a person satisfying the DVA disability definition 
 ## Boundary
 
 This formalises the referent classes in the DVA care-giver definition. It does not authenticate a real person's age, disability, older-person status, care relationship or contact; those remain evidence inputs. The Older Persons Act qualification remains an external legal interface.
+
+
+## Verification
+
+**Accepted:** exact-head full CI [51807729837](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51807729837) passed for code head `75af0b6af3c78cdd52046173d1e257def5ad6596`, including executable model inventory.
