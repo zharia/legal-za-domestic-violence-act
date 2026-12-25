@@ -30198,7 +30198,8 @@ example : Section3PostArrestProcedureLinkedCompliant
     by simp [CPA50PostArrestProcedureCompliant,
       CPA50InitialPostArrestCompliant,
       CPA50Schedule6BailForumCompliant, CPA50BailPostponementCompliant,
-      CPA50CourtAppearanceDeadlineCompliant,
+      CPA50EarlyReleaseRequiresFirstAppearance, CPA50FirstAppearanceCompliant,
+      CPA50WithinOrdinaryCourtHours, CPA50CourtAppearanceDeadlineCompliant,
       CPA50IllnessExtensionCompliant, CPA50TransitExtensionCompliant,
       CPA50FirstAppearanceCompliant, CPA50WithinOrdinaryCourtHours,
       section3TestPostArrestProcedureLink,
@@ -30568,7 +30569,8 @@ example : CPA50PostArrestProcedureCompliant
   simp [CPA50PostArrestProcedureCompliant,
     CPA50InitialPostArrestCompliant,
     CPA50Schedule6BailForumCompliant, CPA50BailPostponementCompliant,
-    section3TestCPA50PostArrestFacts]
+    CPA50EarlyReleaseRequiresFirstAppearance, CPA50FirstAppearanceCompliant,
+    CPA50WithinOrdinaryCourtHours, section3TestCPA50PostArrestFacts]
 
 /-- The preserved bail route under CPA s 59 is represented explicitly. -/
 example : CPA50PostArrestProcedureCompliant
@@ -30578,7 +30580,8 @@ example : CPA50PostArrestProcedureCompliant
   simp [CPA50PostArrestProcedureCompliant,
     CPA50InitialPostArrestCompliant,
     CPA50Schedule6BailForumCompliant, CPA50BailPostponementCompliant,
-    section3TestCPA50PostArrestFacts]
+    CPA50EarlyReleaseRequiresFirstAppearance, CPA50FirstAppearanceCompliant,
+    CPA50WithinOrdinaryCourtHours, section3TestCPA50PostArrestFacts]
 
 /-- The preserved bail route under CPA s 59A is distinct from s 59. -/
 example : CPA50PostArrestProcedureCompliant
@@ -30588,7 +30591,8 @@ example : CPA50PostArrestProcedureCompliant
   simp [CPA50PostArrestProcedureCompliant,
     CPA50InitialPostArrestCompliant,
     CPA50Schedule6BailForumCompliant, CPA50BailPostponementCompliant,
-    section3TestCPA50PostArrestFacts]
+    CPA50EarlyReleaseRequiresFirstAppearance, CPA50FirstAppearanceCompliant,
+    CPA50WithinOrdinaryCourtHours, section3TestCPA50PostArrestFacts]
 
 /-- The warning route under CPA s 72 is represented separately. -/
 example : CPA50PostArrestProcedureCompliant
@@ -30598,7 +30602,8 @@ example : CPA50PostArrestProcedureCompliant
   simp [CPA50PostArrestProcedureCompliant,
     CPA50InitialPostArrestCompliant,
     CPA50Schedule6BailForumCompliant, CPA50BailPostponementCompliant,
-    section3TestCPA50PostArrestFacts]
+    CPA50EarlyReleaseRequiresFirstAppearance, CPA50FirstAppearanceCompliant,
+    CPA50WithinOrdinaryCourtHours, section3TestCPA50PostArrestFacts]
 
 /-- The written-notice route under CPA s 56 is represented separately. -/
 example : CPA50PostArrestProcedureCompliant
@@ -30608,7 +30613,8 @@ example : CPA50PostArrestProcedureCompliant
   simp [CPA50PostArrestProcedureCompliant,
     CPA50InitialPostArrestCompliant,
     CPA50Schedule6BailForumCompliant, CPA50BailPostponementCompliant,
-    section3TestCPA50PostArrestFacts]
+    CPA50EarlyReleaseRequiresFirstAppearance, CPA50FirstAppearanceCompliant,
+    CPA50WithinOrdinaryCourtHours, section3TestCPA50PostArrestFacts]
 
 /-- Early release without a recorded statutory basis is rejected. -/
 example : ¬ CPA50PostArrestProcedureCompliant
@@ -30618,7 +30624,8 @@ example : ¬ CPA50PostArrestProcedureCompliant
   simp [CPA50PostArrestProcedureCompliant,
     CPA50InitialPostArrestCompliant,
     CPA50Schedule6BailForumCompliant, CPA50BailPostponementCompliant,
-    section3TestCPA50PostArrestFacts]
+    CPA50EarlyReleaseRequiresFirstAppearance, CPA50FirstAppearanceCompliant,
+    CPA50WithinOrdinaryCourtHours, section3TestCPA50PostArrestFacts]
 
 /-- A release basis cannot be recorded when the person remains detained. -/
 example : ¬ CPA50PostArrestProcedureCompliant
@@ -30628,7 +30635,8 @@ example : ¬ CPA50PostArrestProcedureCompliant
   simp [CPA50PostArrestProcedureCompliant,
     CPA50InitialPostArrestCompliant,
     CPA50Schedule6BailForumCompliant, CPA50BailPostponementCompliant,
-    section3TestCPA50PostArrestFacts]
+    CPA50EarlyReleaseRequiresFirstAppearance, CPA50FirstAppearanceCompliant,
+    CPA50WithinOrdinaryCourtHours, section3TestCPA50PostArrestFacts]
 
 
 /-! ## CPA s 50(6)(c)-(d): Schedule 6 forum and bail postponement -/
@@ -30795,7 +30803,8 @@ example : CPA50PostArrestProcedureCompliant
     CPA50EarlyReleaseRequiresFirstAppearance,
     CPA50InitialPostArrestCompliant,
     CPA50Schedule6BailForumCompliant, CPA50BailPostponementCompliant,
-    section3TestCPA50PostArrestFacts]
+    CPA50EarlyReleaseRequiresFirstAppearance, CPA50FirstAppearanceCompliant,
+    CPA50WithinOrdinaryCourtHours, section3TestCPA50PostArrestFacts]
 
 /-! ## CPA s 50(3): open-ended preservation of other statutory release powers -/
 
@@ -30807,7 +30816,8 @@ example : CPA50PostArrestProcedureCompliant
   simp [CPA50PostArrestProcedureCompliant,
     CPA50InitialPostArrestCompliant,
     CPA50Schedule6BailForumCompliant, CPA50BailPostponementCompliant,
-    section3TestCPA50PostArrestFacts]
+    CPA50EarlyReleaseRequiresFirstAppearance, CPA50FirstAppearanceCompliant,
+    CPA50WithinOrdinaryCourtHours, section3TestCPA50PostArrestFacts]
 
 /-- Section 50(3) preserves release on warning under another applicable law. -/
 example : CPA50PostArrestProcedureCompliant
@@ -30817,7 +30827,8 @@ example : CPA50PostArrestProcedureCompliant
   simp [CPA50PostArrestProcedureCompliant,
     CPA50InitialPostArrestCompliant,
     CPA50Schedule6BailForumCompliant, CPA50BailPostponementCompliant,
-    section3TestCPA50PostArrestFacts]
+    CPA50EarlyReleaseRequiresFirstAppearance, CPA50FirstAppearanceCompliant,
+    CPA50WithinOrdinaryCourtHours, section3TestCPA50PostArrestFacts]
 
 /-- Section 50(3) preserves release on written notice under another applicable law. -/
 example : CPA50PostArrestProcedureCompliant
@@ -30827,7 +30838,8 @@ example : CPA50PostArrestProcedureCompliant
   simp [CPA50PostArrestProcedureCompliant,
     CPA50InitialPostArrestCompliant,
     CPA50Schedule6BailForumCompliant, CPA50BailPostponementCompliant,
-    section3TestCPA50PostArrestFacts]
+    CPA50EarlyReleaseRequiresFirstAppearance, CPA50FirstAppearanceCompliant,
+    CPA50WithinOrdinaryCourtHours, section3TestCPA50PostArrestFacts]
 
 
 /-! ## CPA s 60 and s 68: DVA-related bail interfaces -/
