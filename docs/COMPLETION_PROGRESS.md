@@ -7110,3 +7110,15 @@ Implemented the first direct source-record join for the additional-evidence affi
 This is a documentary identity/provenance join only. It does not establish that an affidavit statement is true, that a record is authentic, or that evidence is admissible. The source model still separately checks Regulation 20 and Regulation 32 compliance.
 
 Implementation commits: `9f068e5`, `f80e5e5`, `e589d90`, `ca98d76`. Exact-head CI has not yet been confirmed; this milestone remains pending the Lean build and executable verification.
+
+
+## 25 December 2026 — Form 24 direct source-record join added
+
+Extended the s 5B(11)(b) implementation to the removal-order variation application affidavit under s 5B(6)(b):
+
+- Regulation 20 Form 24 filing identity now records the affidavit artefact separately from the challenge identity, with deponent identity carried across the affidavit and court-file records.
+- The Form 24 source identity join now requires the case reference, provider, challenge, affidavit artefact and deponent to agree across the removal-order/challenge/application/court-file records.
+- `Section5BRemovalOrderChallengeAffidavitSourceLinked` joins the s 5B affidavit and deponent identity to the Regulation 20 challenge filing and originating Form 23 service event.
+- Added positive and negative cross-model regressions for wrong affidavit artefact and wrong deponent.
+
+Form 24 and Form 25/26 source joins are implemented but remain pending exact-head Lean CI. The s 5B(3)(b) application/decision and s 5B(1)(b) direction/application source joins remain outstanding. No acceptance claim is made.
