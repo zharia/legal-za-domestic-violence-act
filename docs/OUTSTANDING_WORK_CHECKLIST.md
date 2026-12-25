@@ -3033,3 +3033,6 @@ Regression examples cover a valid variation lifecycle, wrong Form 24 service eve
 
 
 **Core Act/Regulation 20 composite link accepted:** exact-head full CI [51840975661](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51840975661) passed for `bf20b8322cd467cdea5e68bc119b90901797b568`, including executable inventory. A follow-on test increment adds the original-order/no-challenge route, prevents omission of Form 24 when the provider challenge exists, and rejects Form 27 communication substitution. Exact-head CI [51841201875](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51841201875) is queued for `9ad0021a9b3561f4bfb8e6e98d785c7d9e96a602`; pending acceptance.
+
+
+**Follow-on CI correction:** [51841201875](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51841201875) reached Verification but the original-order/no-challenge positive proof omitted inherited Regulation 32 service-fixture unfoldings. Corrected in `02d9a13c563aec3635d0392ae488ce5719dd985a`. Exact-head full CI [51841431638](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51841431638) is running; acceptance pending.
