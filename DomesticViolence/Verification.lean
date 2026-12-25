@@ -30378,6 +30378,17 @@ example : ¬ ConstitutionSection35DetentionRightsCompliant
   simp [ConstitutionSection35DetentionRightsCompliant,
     section3TestConstitutionalDetentionRightsLink]
 
+/-- The state-funded legal-practitioner route is satisfied when the
+substantial-injustice condition is present and the practitioner is assigned
+at state expense with the right promptly explained. -/
+example : ConstitutionSection35DetentionRightsCompliant
+    { section3TestConstitutionalDetentionRightsLink.rights with
+      substantialInjusticeWouldOtherwiseResultWithoutLegalAid := True
+      stateLegalPractitionerAssignedAtStateExpenseWhenRequired := True
+      stateLegalAidRightPromptlyExplainedWhenRequired := True } := by
+  simp [ConstitutionSection35DetentionRightsCompliant,
+    section3TestConstitutionalDetentionRightsLink]
+
 /-- Unlawful detention requires release under s 35(2)(d). -/
 example : ¬ ConstitutionSection35DetentionRightsCompliant
     { section3TestConstitutionalDetentionRightsLink.rights with
