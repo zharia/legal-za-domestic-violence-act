@@ -11309,7 +11309,9 @@ def section5bInfrastructureFixture : Section5BDisclosureInfrastructureLink :=
     gatewayProviderIdentity := 800
     providerIdentity := 800
     providerServiceIdentity := 600
-    identityNumberEventIdentity := 500 }
+    identityNumberEventIdentity := 500
+    section4ApplicationIdentity := 1001
+    directionIdentity := 901 }
 
 example : Section5BDisclosureInfrastructureLinkedPermitted
     section5bInfrastructureFixture := by
@@ -33797,9 +33799,7 @@ def section5bDirectionApplicationSourceFixture :
     Section5BDirectionApplicationSourceLink :=
   { infrastructure := section5bInfrastructureFixture
     prescribedDirection := section5bPrescribedDirectionFixture
-    section4ApplicationIdentity := 1001
     section4ApplicationIdentityInDirection := 1001
-    directionIdentityInInfrastructure := 901
     providerIdentityInDirection := 800
     applicationAffidavitIdentity := 7001
     applicationAffidavitIdentityInCourtRecord := 7001
