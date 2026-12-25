@@ -5834,17 +5834,22 @@ structure Regulation22RefundOrderSourceEvidence where
   form28DocumentIdentityInCourtRecord : Nat
   form28ArtifactIdentity : Nat
   form28ArtifactIdentityInCourtRecord : Nat
+  form28Identity : Nat
   form28IdentityInDocument : Nat
+  form28IdentityInArtifact : Nat
+  form28IdentityInCourtRecord : Nat
   statePaymentOrderDocumentIdentity : Nat
   statePaymentOrderDocumentIdentityInCourtRecord : Nat
   statePaymentOrderArtifactIdentity : Nat
   statePaymentOrderArtifactIdentityInCourtRecord : Nat
   statePaymentOrderIdentityInDocument : Nat
+  statePaymentOrderIdentityInArtifact : Nat
   statePaymentDocumentIdentity : Nat
   statePaymentDocumentIdentityInPaymentRecord : Nat
   statePaymentArtifactIdentity : Nat
   statePaymentArtifactIdentityInPaymentRecord : Nat
   statePaymentIdentityInDocument : Nat
+  statePaymentIdentityInArtifact : Nat
   statePaymentRecordIdentity : Nat
   caseReferenceInOrder : String
   caseReferenceInStatePayment : String
@@ -5890,7 +5895,10 @@ def Regulation22RefundOrderSourceEvidenceLinked
   source.form28DocumentIdentity = source.form28DocumentIdentityInCourtRecord ∧
   0 < source.form28ArtifactIdentity ∧
   source.form28ArtifactIdentity = source.form28ArtifactIdentityInCourtRecord ∧
-  source.form28IdentityInDocument = source.form28DocumentIdentity ∧
+  0 < source.form28Identity ∧
+  source.form28Identity = source.form28IdentityInDocument ∧
+  source.form28Identity = source.form28IdentityInArtifact ∧
+  source.form28Identity = source.form28IdentityInCourtRecord ∧
   0 < source.statePaymentOrderDocumentIdentity ∧
   source.statePaymentOrderDocumentIdentity =
     source.statePaymentOrderDocumentIdentityInCourtRecord ∧
@@ -5898,11 +5906,13 @@ def Regulation22RefundOrderSourceEvidenceLinked
   source.statePaymentOrderArtifactIdentity =
     source.statePaymentOrderArtifactIdentityInCourtRecord ∧
   source.statePaymentOrderIdentityInDocument = join.details.statePaymentOrderIdentity ∧
+  source.statePaymentOrderIdentityInArtifact = join.details.statePaymentOrderIdentity ∧
   0 < source.statePaymentDocumentIdentity ∧
   source.statePaymentDocumentIdentity = source.statePaymentDocumentIdentityInPaymentRecord ∧
   0 < source.statePaymentArtifactIdentity ∧
   source.statePaymentArtifactIdentity = source.statePaymentArtifactIdentityInPaymentRecord ∧
   source.statePaymentIdentityInDocument = join.details.statePaymentIdentity ∧
+  source.statePaymentIdentityInArtifact = join.details.statePaymentIdentity ∧
   0 < source.statePaymentRecordIdentity ∧
   source.caseReferenceInOrder = join.details.caseReferenceInOrder ∧
   source.caseReferenceInStatePayment = join.details.caseReferenceInStatePayment ∧
