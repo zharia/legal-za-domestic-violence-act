@@ -290,7 +290,7 @@ example :
 example :
     ¬ ({ section5BCalendarFixture 5 with
       weekdayAnchorSupported := False }).Valid := by
-  simp [Section5BCourtDayCalendarEvidence.Valid, section5BCalendarFixture]
+  decide
 
 def section5BCalendarVerifiedFailureFixture (ordinaryDays : Nat) :
     Section5BCalendarVerifiedFailureAssessment :=
@@ -308,36 +308,18 @@ def section5BCalendarVerifiedFailureFixture (ordinaryDays : Nat) :
 example :
     Section5BCalendarVerifiedFailureToFurnish
       (section5BCalendarVerifiedFailureFixture 6) := by
-  simp [Section5BCalendarVerifiedFailureToFurnish,
-    section5BCalendarVerifiedFailureFixture, Section5BFailureToFurnishInTime,
-    section5BResponseFixture, section5BDirectServiceFixture,
-    Section5BDirectionServed, Section5BDirectionServiceCompliant,
-    Section5BCourtDayCalendarEvidence.Valid, section5BCalendarFixture,
-    Section5BOrdinaryCourtDaysElapsed, Section5BIsOrdinaryCourtDay,
-    Section5BServiceLinkedExtensionPermitted, Section5BExtensionPermitted]
+  decide
 
 example :
     ¬ Section5BCalendarVerifiedFailureToFurnish
       (section5BCalendarVerifiedFailureFixture 5) := by
-  simp [Section5BCalendarVerifiedFailureToFurnish,
-    section5BCalendarVerifiedFailureFixture, Section5BFailureToFurnishInTime,
-    section5BResponseFixture, section5BDirectServiceFixture,
-    Section5BDirectionServed, Section5BDirectionServiceCompliant,
-    Section5BCourtDayCalendarEvidence.Valid, section5BCalendarFixture,
-    Section5BOrdinaryCourtDaysElapsed, Section5BIsOrdinaryCourtDay,
-    Section5BServiceLinkedExtensionPermitted, Section5BExtensionPermitted]
+  decide
 
 example :
     ¬ Section5BCalendarVerifiedFailureToFurnish
       { section5BCalendarVerifiedFailureFixture 6 with
         calendarServiceEventIdentity := 801 } := by
-  simp [Section5BCalendarVerifiedFailureToFurnish,
-    section5BCalendarVerifiedFailureFixture, Section5BFailureToFurnishInTime,
-    section5BResponseFixture, section5BDirectServiceFixture,
-    Section5BDirectionServed, Section5BDirectionServiceCompliant,
-    Section5BCourtDayCalendarEvidence.Valid, section5BCalendarFixture,
-    Section5BOrdinaryCourtDaysElapsed, Section5BIsOrdinaryCourtDay,
-    Section5BServiceLinkedExtensionPermitted, Section5BExtensionPermitted]
+  decide
 
 /-- The s 5B(11)(a) assessment projects into the existing s 17(3) actor- and
 failure-specific offence interface without collapsing the other three routes. -/
