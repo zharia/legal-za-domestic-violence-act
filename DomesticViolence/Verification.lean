@@ -30508,4 +30508,70 @@ example : ¬ Section3ArrestCustodyEffectLinkedCompliant
     section3_arrest_custody_effect_requires_same_person _ h
   exact (by decide : (44 : Nat) ≠ 45) hIdentity
 
+
+/-! ## CPA s 50 early-release routes -/
+
+/-- Section 50 permits the no-charge release route before first appearance. -/
+example : CPA50PostArrestProcedureCompliant
+    { section3TestCPA50PostArrestFacts with
+      releasedBeforeCourt := True
+      earlyReleaseBasis := some .noChargeToBeBrought } := by
+  simp [CPA50PostArrestProcedureCompliant,
+    CPA50InitialPostArrestCompliant,
+    section3TestCPA50PostArrestFacts]
+
+/-- The preserved bail route under CPA s 59 is represented explicitly. -/
+example : CPA50PostArrestProcedureCompliant
+    { section3TestCPA50PostArrestFacts with
+      releasedBeforeCourt := True
+      earlyReleaseBasis := some .bailUnderSection59 } := by
+  simp [CPA50PostArrestProcedureCompliant,
+    CPA50InitialPostArrestCompliant,
+    section3TestCPA50PostArrestFacts]
+
+/-- The preserved bail route under CPA s 59A is distinct from s 59. -/
+example : CPA50PostArrestProcedureCompliant
+    { section3TestCPA50PostArrestFacts with
+      releasedBeforeCourt := True
+      earlyReleaseBasis := some .bailUnderSection59A } := by
+  simp [CPA50PostArrestProcedureCompliant,
+    CPA50InitialPostArrestCompliant,
+    section3TestCPA50PostArrestFacts]
+
+/-- The warning route under CPA s 72 is represented separately. -/
+example : CPA50PostArrestProcedureCompliant
+    { section3TestCPA50PostArrestFacts with
+      releasedBeforeCourt := True
+      earlyReleaseBasis := some .warningUnderSection72 } := by
+  simp [CPA50PostArrestProcedureCompliant,
+    CPA50InitialPostArrestCompliant,
+    section3TestCPA50PostArrestFacts]
+
+/-- The written-notice route under CPA s 56 is represented separately. -/
+example : CPA50PostArrestProcedureCompliant
+    { section3TestCPA50PostArrestFacts with
+      releasedBeforeCourt := True
+      earlyReleaseBasis := some .writtenNoticeUnderSection56 } := by
+  simp [CPA50PostArrestProcedureCompliant,
+    CPA50InitialPostArrestCompliant,
+    section3TestCPA50PostArrestFacts]
+
+/-- Early release without a recorded statutory basis is rejected. -/
+example : ¬ CPA50PostArrestProcedureCompliant
+    { section3TestCPA50PostArrestFacts with
+      releasedBeforeCourt := True
+      earlyReleaseBasis := none } := by
+  simp [CPA50PostArrestProcedureCompliant,
+    CPA50InitialPostArrestCompliant,
+    section3TestCPA50PostArrestFacts]
+
+/-- A release basis cannot be recorded when the person remains detained. -/
+example : ¬ CPA50PostArrestProcedureCompliant
+    { section3TestCPA50PostArrestFacts with
+      releasedBeforeCourt := False
+      earlyReleaseBasis := some .bailUnderSection59 } := by
+  simp [CPA50PostArrestProcedureCompliant,
+    CPA50InitialPostArrestCompliant,
+    section3TestCPA50PostArrestFacts]
+
 end DomesticViolenceAct
