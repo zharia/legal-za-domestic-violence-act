@@ -2862,3 +2862,10 @@ Validated the retained definition at current working-text line 578 as one unnumb
 ## B1 — Section 1 “weapon” definition parent (25 December 2026)
 
 Validated the unnumbered parent and its two sibling alternatives. Paragraph (a) incorporates six Firearms Control Act s 1 classes; paragraph (b) covers residual objects other than those in (a), requiring likelihood of grievous bodily harm or a dangerous wound if used to commit an assault. The six classes are internal incorporated categories, not six DVA child paragraphs. The Firearms Control Act classification remains external evidence; the typed `WeaponDefinitionEvidence`/`IsDvaWeapon` interface already exists and is consumed by the section 18 weapon-threat model. Updated the nested register and locator ledger; the dedicated B1 source note already records the hierarchy. No Lean code changed. Source: `source/b1-primary-source-reconciliation-section-1-weapon-2026-12-25.md`.
+
+
+## B1 — Section 1 “weapon” parent and alternative classes (25 December 2026)
+
+Validated the inserted s 1 definition at current working-text lines 580–586 as one parent with two alternative child paragraphs: (a) six Firearms Control Act s 1 classes; (b) residual objects, excluding (a), likely to inflict grievous bodily harm or a dangerous wound if used to commit an assault. The FCA taxonomy remains external. Updated the nested register and locator ledger. Source: `source/b1-primary-source-reconciliation-section-1-weapon-2026-12-25.md`.
+
+**B1 section 1 parent tranche complete:** all 52 current section 1 definition parents have a bounded hierarchy disposition; zero provisional parent candidates remain. Eight rows still carry exact-head CI-pending notes for separate semantic/model increments. This does not close the full B1 ledger or A1/A2/A3/A5 gates.
