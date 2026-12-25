@@ -1218,14 +1218,62 @@ def RelatedPersonAbuseQualifies (f : RelatedPersonAbuseFacts) : Prop :=
   f.relatedPersonEvidence.complainant = f.complainantIdentity ∧
   IsRelatedPersonByStatutoryDefinition f.relatedPersonEvidence
 
-/-- Emotional/verbal/psychological abuse is tied to mental or psychological harm. -/
+/-- The eight statutory examples are evidence annotations, not a closed
+list of qualifying conduct. Each constructor keeps its own statutory
+qualifier attached to the example it qualifies. -/
+inductive EmotionalAbuseIllustration
+  | insultsRidiculeOrNameCalling (conductOccurs : Prop)
+  | threatsToCauseEmotionalPain (threatOccurs : Prop)
+  | obsessivePossessivenessOrJealousy
+      (possessiveOrJealousConduct : Prop)
+      (constitutesSeriousInvasionOfPrivacyLibertyIntegrityOrSecurity : Prop)
+  | wilfulPropertyDamageInCloseVicinity
+      (wilfulDamageOrDestruction : Prop)
+      (propertyInCloseVicinity : Prop)
+  | harmOrThreatToAnimal
+      (harmOrThreatOccurs : Prop)
+      (animalWelfareAffectsComplainant : Prop)
+  | nonConsensualDisclosureOfPrivateInformation
+      (disclosureOrThreatenedDisclosure : Prop)
+      (noConsent : Prop)
+      (sexualOrientationOrOtherPrivateInformation : Prop)
+  | threatAgainstAnotherPersonOrTheirProperty
+      (threatOccurs : Prop)
+      (deathOrInjuryOfAnotherOrDamageToTheirProperty : Prop)
+  | threatOfSuicideOrSelfHarm (threatOccurs : Prop)
+
+def EmotionalAbuseIllustrationQualifies
+    (e : EmotionalAbuseIllustration) : Prop :=
+  match e with
+  | .insultsRidiculeOrNameCalling conduct => conduct
+  | .threatsToCauseEmotionalPain threat => threat
+  | .obsessivePossessivenessOrJealousy conduct seriousInvasion =>
+      conduct ∧ seriousInvasion
+  | .wilfulPropertyDamageInCloseVicinity damage closeVicinity =>
+      damage ∧ closeVicinity
+  | .harmOrThreatToAnimal harmOrThreat welfareAffectsComplainant =>
+      harmOrThreat ∧ welfareAffectsComplainant
+  | .nonConsensualDisclosureOfPrivateInformation disclosure noConsent privateInformation =>
+      disclosure ∧ noConsent ∧ privateInformation
+  | .threatAgainstAnotherPersonOrTheirProperty threat specifiedTarget =>
+      threat ∧ specifiedTarget
+  | .threatOfSuicideOrSelfHarm threat => threat
+
+/-- Emotional/verbal/psychological abuse is tied to mental or psychological
+harm. An optional statutory illustration can qualify and support the
+characterisation, but is never a mandatory gateway: the statutory list is
+introduced by "including". -/
 structure EmotionalAbuseFacts where
   degradingManipulatingThreateningOffensiveIntimidatingOrHumiliatingConduct : Prop
   causesMentalOrPsychologicalHarm : Prop
+  illustrativeEvidence : Option EmotionalAbuseIllustration := none
 
 def EmotionalAbuseQualifies (f : EmotionalAbuseFacts) : Prop :=
   f.degradingManipulatingThreateningOffensiveIntimidatingOrHumiliatingConduct ∧
-  f.causesMentalOrPsychologicalHarm
+  f.causesMentalOrPsychologicalHarm ∧
+  (match f.illustrativeEvidence with
+   | none => True
+   | some illustration => EmotionalAbuseIllustrationQualifies illustration)
 
 /-- Sexual abuse is defined by violation of sexual integrity, not by a criminal-offence prerequisite. -/
 structure SexualAbuseFacts where
