@@ -3210,3 +3210,8 @@ The current documentary packet covers Form 16 direction, Regulation 32 service r
 ### F — s 5B(11)(a) third proof correction (25 December 2026)
 
 Run [51852488500](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51852488500) passed the module build but failed inventory on in-person mode unfolding, a brittle event-mismatch proof, and the missing introduction in the optional response-pair negative proof. Corrected in `75bba3a3be2cd5d3f5a3aa3fded302cbffb12208`; exact-head CI [51852766212](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51852766212) running.
+
+
+### F — s 5B(11)(a) fourth proof correction (25 December 2026)
+
+Run [51852766212](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51852766212) passed module build but failed executable inventory on three proof discharges. Replaced broad simplification with direct predicate unfolding, extraction of the source-artifact equality, and explicit elimination of the unpaired optional response branch. Correction commit `ac9f2d6f2df9128146943003a8652e1755f89f44`; exact-head CI pending.
