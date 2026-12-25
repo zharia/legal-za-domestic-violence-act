@@ -60,6 +60,8 @@ structure CPASection60_11B_DisclosureFacts where
   wilfulFailureOrRefusalToDiscloseParagraphAInformation : Prop
   wilfulFurnishingOfFalseParagraphAInformation : Prop
   paragraphDOffenceEstablished : Prop
+  paragraphDFineIsStatutoryPenaltyAlternative : Prop
+  paragraphDImprisonmentUpToTwoYearsIsStatutoryPenaltyAlternative : Prop
   paragraphDMaximumImprisonmentMonths : Nat
 
 /-- Statutory compliance is conditional on bail proceedings being held.
@@ -101,6 +103,8 @@ def CPASection60_11B_DisclosureCompliant
   ((f.wilfulFailureOrRefusalToDiscloseParagraphAInformation ∨
       f.wilfulFurnishingOfFalseParagraphAInformation) →
     (f.paragraphDOffenceEstablished ∧
+      f.paragraphDFineIsStatutoryPenaltyAlternative ∧
+      f.paragraphDImprisonmentUpToTwoYearsIsStatutoryPenaltyAlternative ∧
       f.paragraphDMaximumImprisonmentMonths = 24))
 
 /-- The expanded disclosure record is bound to the same accused identity as
@@ -231,6 +235,8 @@ theorem cpa_60_11b_wilful_noncompliance_triggers_offence
       f.wilfulFailureOrRefusalToDiscloseParagraphAInformation ∨
         f.wilfulFurnishingOfFalseParagraphAInformation) :
     f.paragraphDOffenceEstablished ∧
+      f.paragraphDFineIsStatutoryPenaltyAlternative ∧
+      f.paragraphDImprisonmentUpToTwoYearsIsStatutoryPenaltyAlternative ∧
       f.paragraphDMaximumImprisonmentMonths = 24 := by
   exact h.2 hconduct
 
@@ -269,6 +275,8 @@ def cpa60_11b_completeDisclosureFixture : CPASection60_11B_DisclosureFacts where
   wilfulFailureOrRefusalToDiscloseParagraphAInformation := False
   wilfulFurnishingOfFalseParagraphAInformation := False
   paragraphDOffenceEstablished := False
+  paragraphDFineIsStatutoryPenaltyAlternative := True
+  paragraphDImprisonmentUpToTwoYearsIsStatutoryPenaltyAlternative := True
   paragraphDMaximumImprisonmentMonths := 24
 
 example : CPASection60_11B_DisclosureCompliant
@@ -343,6 +351,30 @@ example :
       { cpa60_11b_completeDisclosureFixture with
         chargesPending := True
         bailStatusForPendingChargesDisclosed := False } := by
+  simp [CPASection60_11B_DisclosureCompliant,
+    cpa60_11b_completeDisclosureFixture]
+
+
+/-- The offence consequence preserves both statutory penalty alternatives
+without inventing a fine ceiling. -/
+example :
+    CPASection60_11B_DisclosureCompliant
+      { cpa60_11b_completeDisclosureFixture with
+        wilfulFailureOrRefusalToDiscloseParagraphAInformation := True
+        paragraphDOffenceEstablished := True
+        paragraphDFineIsStatutoryPenaltyAlternative := True
+        paragraphDImprisonmentUpToTwoYearsIsStatutoryPenaltyAlternative := True } := by
+  simp [CPASection60_11B_DisclosureCompliant,
+    cpa60_11b_completeDisclosureFixture]
+
+/-- Omitting the fine alternative misstates paragraph (d)'s available
+penalty routes. -/
+example :
+    ¬ CPASection60_11B_DisclosureCompliant
+      { cpa60_11b_completeDisclosureFixture with
+        wilfulFailureOrRefusalToDiscloseParagraphAInformation := True
+        paragraphDOffenceEstablished := True
+        paragraphDFineIsStatutoryPenaltyAlternative := False } := by
   simp [CPASection60_11B_DisclosureCompliant,
     cpa60_11b_completeDisclosureFixture]
 
