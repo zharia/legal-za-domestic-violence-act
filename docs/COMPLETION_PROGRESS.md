@@ -7606,3 +7606,10 @@ A second semantic refinement now makes the Form 28 source packet an `Option`: it
 ### Regulation 21 conditional notice route — additional regressions (26 December 2026)
 
 The next inventory attempt isolated missing list-level source-origin and authenticity values in the valid Regulation 21 fixture; both fields are now populated. I also added an explicit no-particulars-change scenario: publication and DG distribution continue, but the provider-change notice and its artifacts are absent. A negative regression rejects a fabricated change-notice record on that route. Fixture correction `ebc35c26d34d5866681f74901a0859ea919a6545`; no-change tests `7bf0a779e19ba3704fb812d128e5fe18e492bbce`. Exact-head CI pending.
+
+
+### Regulation 21/22 first corrected head — verification milestone
+
+Exact-head run [51865815667](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51865815667) passed after removal of the duplicate Reg 22 model and completion of the Reg 21 list-level provenance fixture. The next Reg 21 no-change scenario and additional Reg 22 no-refund/source-identity regressions were added afterwards; those later heads remain subject to their own exact-head CI.
+
+Reg 22 now also has explicit tests for the no-refund-to-State outcome: no actual refund transaction/receipt is recorded, and fabricating one is rejected. Added negative tests for a Form 28 identity mismatch in the court record and a State-payment artifact mismatch in the payment record. Test commit `624417d7b329c3dcc92dbb94b3315baf483a1212`; exact-head CI pending.
