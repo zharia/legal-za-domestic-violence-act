@@ -578,6 +578,7 @@ These context-specific rules prevent repeated labels from being collapsed into o
 | `DVA:component:s-12` | s 12 | 1802 | s 12 | s 12 | Act | — | Component heading |
 | `DVA:component:s-13` | s 13 | 1822 | s 13 | s 13 | Act | — | Component heading |
 | `DVA:component:s-14` | s 14 | 1847 | s 14 | s 14 | Act | — | Component heading |
+| `DVA:s-14:L1849:entitlement` | s 14 | 1849 | unnumbered operative sentence | s 14, sole operative sentence | s 14 | Any party to proceedings in terms of this Act may be represented by a legal representative. | **Validated unnumbered operative unit; permissive entitlement for any party; no duty to retain counsel or independent public-funding entitlement.** See `source/b1-primary-source-reconciliation-section-14-2026-12-24.md`. |
 | `DVA:component:s-15` | s 15 | 1851 | s 15 | s 15 | Act | — | Component heading |
 | `DVA:component:s-16` | s 16 | 1870 | s 16 | s 16 | Act | — | Component heading |
 | `DVA:component:s-17` | s 17 | 1876 | s 17 | s 17 | Act | — | Component heading |
@@ -862,3 +863,6 @@ The canonical parent DVA:s1-def:L182:disability is one unnumbered definition par
 ## Register integrity reconciliation — 25 December 2026
 
 A duplicate-ID audit found 57 repeated source-unit IDs across the section 10–17 register tranche. In each pair, the later row carried the reconciled source/version disposition while the earlier row remained a provisional extraction candidate. The earlier provisional duplicates have been removed; the later reconciled row is retained. All source-unit IDs are now unique in this register. This is a register-integrity cleanup, not a claim that every underlying legal rule is independently accepted.
+
+
+**Unnumbered s 14 source unit — 25 December 2026:** the sole operative sentence is now registered separately as `DVA:s-14:L1849:entitlement`, in addition to the section component heading. This preserves the distinction between the navigation heading and the permissive representation entitlement; it does not alter the 589 labelled-candidate count.
