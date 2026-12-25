@@ -1826,3 +1826,11 @@ The Regulation 24 alternative-source predicate's mismatched identity-field names
 Regulation 24 alternative-source predicate now ties the actual Form 41/Form 42 document identities to the request/order identities, not merely their copied identity fields. Exact-head verification pending.
 
 Additional Regulation 24 negative tests now reject Form 41 document/request and Form 42 document/order identity mismatches. Exact-head verification pending.
+
+### Regulation 24 source provenance — closed initial increment
+
+Exact-head CI [51859049698](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51859049698) passed. Regulation 24 party-specific and alternative-service source provenance is accepted. The textual timing issue under subregulation 24(5) remains open and is not resolved by the model.
+
+### Regulation 25 source provenance
+
+Initial Form 33 warrant, order, ICMS, repository and police-submission source evidence is implemented. Exact-head verification pending for `ab4e243b3a5111b43db4efe12153d7804d1dcdc6`.
