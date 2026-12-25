@@ -3520,3 +3520,10 @@ Add a source-evidence layer that separately identifies the Form 34 affidavit and
 - [x] Reject missing police-receipt source-origin evidence.
 - [x] Reject missing warrant-authenticity assessment.
 - [ ] Exact-head CI for `a540eee924d3751920b6b76cb2ec3c3ef3e08a79`.
+
+
+### Accepted J/K — Regulations 25/26
+
+- [x] Regulation 25 source-event record distinctness; exact-head full CI `51860490262` passed.
+- [x] Regulation 26 positive protection-order/station identity and pairwise distinct repository capture, police submission and complainant notification records; exact-head full CI `51860511513` passed.
+- [x] Fixture/namespace correction exact-head CI `51860459517` passed.
