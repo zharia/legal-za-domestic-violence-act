@@ -30859,9 +30859,9 @@ def section3TestCPASection60BailLink : Section3CPASection60BailLink :=
     safety := {
       accusedIdentity := 44
       preTrialServicesReportAvailable := True
-      preTrialServicesReportConsidered := True
+      preTrialServicesReportConsideredBeforeDecision := True
       personAgainstWhomOffenceSafetyViewAvailable := True
-      personAgainstWhomOffenceSafetyViewConsidered := True }
+      personAgainstWhomOffenceSafetyViewConsideredBeforeDecision := True }
     schedule6 := {
       accusedIdentity := 44
       chargedWithSchedule6Offence := True
@@ -30937,7 +30937,7 @@ example : Section3CPASection60BailLinkedCompliant
 /-- Available pre-trial services reports must be considered under s 60(2A)(a). -/
 example : ¬ CPASection60SafetyConsiderationsCompliant
     { section3TestCPASection60BailLink.safety with
-      preTrialServicesReportConsidered := False } := by
+      preTrialServicesReportConsideredBeforeDecision := False } := by
   simp [CPASection60SafetyConsiderationsCompliant,
     section3TestCPASection60BailLink]
 
@@ -30945,7 +30945,7 @@ example : ¬ CPASection60SafetyConsiderationsCompliant
 s 60(2A)(b). -/
 example : ¬ CPASection60SafetyConsiderationsCompliant
     { section3TestCPASection60BailLink.safety with
-      personAgainstWhomOffenceSafetyViewConsidered := False } := by
+      personAgainstWhomOffenceSafetyViewConsideredBeforeDecision := False } := by
   simp [CPASection60SafetyConsiderationsCompliant,
     section3TestCPASection60BailLink]
 
