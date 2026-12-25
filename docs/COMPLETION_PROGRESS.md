@@ -6302,3 +6302,12 @@ The R.3282 directive 9 clerk disciplinary route is linked to the Act-level s 18A
 ## Section 18B(2)(e) public communication acceptance (25 December 2026)
 
 Public education now requires explanation of the Act's provisions and public communication about the Act as distinct mandatory content. Exact-head full CI [run 51749484781](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51749484781) passed for code head `71a57a7eda3cecdcbf4ba45c6a8c252c8a5c04b4`. Communication channels, frequency and campaign formats remain unspecified unless supplied by authoritative directives.
+
+## Section 18B(2)(f)–(g) — designated shelter identity linkage (25 December 2026)
+
+Service scopes now carry a shelter identity and must belong to the directive's designated-accredited-shelter class. Standards and minimum conditions are keyed to the same shelter/scope pair; cross-shelter substitution is rejected. Accreditation criteria remain an external qualification input, and no real-world accreditation or adequacy is inferred. Positive/negative regressions added. Exact-head full CI pending. Source: `source/section-18b-2-f-g-shelter-designated-identity-link-2026-12-25.md`.
+
+
+## Section 18B shelter identity proof projection correction (25 December 2026)
+
+The new shelter governance predicate adds a designated-class membership conjunct between designation and the standards/minimum-condition predicates. The positive literal fixture proof now explicitly discharges that membership proposition before the two service-record predicates. This is a proof-shape correction; the service/shelter identity requirements are unchanged. Exact-head full CI pending.

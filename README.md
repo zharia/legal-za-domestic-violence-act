@@ -1,3 +1,9 @@
+## Latest formalisation increment — section 18B(2)(f)–(g) shelter identity linkage (25 December 2026)
+
+Every shelter service scope is now attached to a shelter identity within the directive's designated-accredited-shelter class. Service-standard and minimum-condition records carry the same shelter/scope pair, preventing one shelter's records from satisfying another's. Accreditation criteria remain an external qualification input; no substantive standards are invented. Exact-head full CI pending.
+
+Source note: [section 18B(2)(f)–(g) shelter identity linkage](source/section-18b-2-f-g-shelter-designated-identity-link-2026-12-25.md).
+
 ## Latest formalisation increment — section 18B(2)(e) public communication (2026-12-25)
 
 The public-education model now distinguishes explanation of the Act's provisions from public communication about the Act. Both are mandatory. The model does not invent channels, campaign formats, publication frequency or audience segmentation.
