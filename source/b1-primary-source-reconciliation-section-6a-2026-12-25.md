@@ -76,3 +76,8 @@ Exact-head full CI is pending. It must include the full Lean build and executabl
 ## 6. Limits
 
 This tranche reconciles the s 6A B1 source hierarchy and closes one identified s 6A(2)(a) semantic omission. It does not establish actual commencement, appointment, directives, consultation records, repository deployment, security/privacy compliance or authorised access categories. A1/A2 source-currency and independent South African legal review remain separate gates.
+
+
+## Exact-head acceptance
+
+The mandatory administrator-appointment correction and its negative regression passed exact-head full CI in [run 51772689590](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51772689590), code head cf3a768d44fa53b051d4ca33e8e7562b67d5df87. The whitespace check, proof-hole scan, Lake resolution, full Lean build and executable model inventory all passed. The B1 source-register and locator-ledger updates are documentation-only commits after the accepted code head.
