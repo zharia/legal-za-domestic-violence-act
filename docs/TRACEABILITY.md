@@ -3182,3 +3182,6 @@ Regulation 21 website publication capture now identifies the Communications DG a
 
 
 Regulation 22 Form 28 and State-payment source provenance accepted by `51866879550` and `51866913659`, including explicit no-order/no-refund/not-yet-paid branches and transaction-level payment identity.
+
+
+Regulation 21 publication evidence chain now runs from Communications DG website ownership to exact website capture and list artifact. Negative capture-website substitution regression added; CI pending.
