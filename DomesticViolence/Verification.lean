@@ -12563,6 +12563,33 @@ theorem section18bTestFunctionaryDutyCoverageComplete :
   simp [Section18BFunctionaryDutyCoverageComplete,
     section18BRequiredFunctionaryDuties, section18bTestOperationalContent]
 
+@[simp] theorem section18bTestShelterGovernanceLiteralComplete :
+    Section18BShelterGovernanceComplete {
+      designationOfAccreditedSheltersSpecified := True
+      serviceScopeIdentities := [501]
+      serviceStandards := [
+        { serviceScopeIdentity := 501, standardIdentity := 601, contentSpecified := true }]
+      minimumConditions := [
+        { serviceScopeIdentity := 501, conditionIdentity := 701, contentSpecified := true }] } := by
+  unfold Section18BShelterGovernanceComplete
+  constructor
+  · trivial
+  constructor
+  · unfold Section18BShelterStandardsComplete
+    decide
+  · unfold Section18BShelterMinimumConditionsComplete
+    decide
+
+theorem section18bTestShelterGovernanceComplete :
+    Section18BShelterGovernanceComplete
+      section18bTestOperationalContent.shelterGovernance := by
+  simpa [section18bTestOperationalContent] using
+    section18bTestShelterGovernanceLiteralComplete
+
+example : Section18BShelterGovernanceComplete
+    section18bTestOperationalContent.shelterGovernance :=
+  section18bTestShelterGovernanceComplete
+
 theorem section18bTestSAPSObligationCoverageComplete :
     Section18BSAPSObligationCoverageComplete
       section18bTestOperationalContent.publicEducation.sapsObligationAnchorsExplained := by
@@ -12920,32 +12947,6 @@ example : ¬ Section18BShelterGovernanceComplete {
 /-- The literal shelter fixture satisfies both governance limbs. This
 simp theorem covers the reduced record form emitted by the integrated model
 inventory after fixture projections are unfolded. -/
-@[simp] theorem section18bTestShelterGovernanceLiteralComplete :
-    Section18BShelterGovernanceComplete {
-      designationOfAccreditedSheltersSpecified := True
-      serviceScopeIdentities := [501]
-      serviceStandards := [
-        { serviceScopeIdentity := 501, standardIdentity := 601, contentSpecified := true }]
-      minimumConditions := [
-        { serviceScopeIdentity := 501, conditionIdentity := 701, contentSpecified := true }] } := by
-  unfold Section18BShelterGovernanceComplete
-  constructor
-  · trivial
-  constructor
-  · unfold Section18BShelterStandardsComplete
-    decide
-  · unfold Section18BShelterMinimumConditionsComplete
-    decide
-
-theorem section18bTestShelterGovernanceComplete :
-    Section18BShelterGovernanceComplete
-      section18bTestOperationalContent.shelterGovernance := by
-  simpa [section18bTestOperationalContent] using
-    section18bTestShelterGovernanceLiteralComplete
-
-example : Section18BShelterGovernanceComplete
-    section18bTestOperationalContent.shelterGovernance :=
-  section18bTestShelterGovernanceComplete
 /-- Missing the link between risk assessment and further services defeats
 s 18B(2)(h) content. -/
 example : ¬ Section18BOperationalContentComplete

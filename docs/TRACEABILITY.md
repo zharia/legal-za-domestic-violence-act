@@ -2553,3 +2553,7 @@ Public education now requires exact coverage of the six SAPS-member duty anchors
 ## Section 18B(2)(e) — SAPS duty traceability (25 December 2026)
 
 Section18BSAPSObligationCoverageComplete equates the public-education SAPS duty anchor list to the current Whole-Act register, which currently resolves to six anchors: ss 2(a)–(c), 3A(2), 4A(7)/(10), 8(4), 8(5)–(6), and 9(2)–(3). Register-relative only; Whole-Act completeness remains open. Source: `source/section-18b-2-e-saps-obligation-coverage-2026-12-25.md`. Exact-head full CI pending.
+
+## Section 18B shelter simplifier declaration-order correction — 25 December 2026
+
+The literal shelter-governance simp theorem was correct but declared after the integrated operational-content example that needed it. Lean processes declarations sequentially, so it was unavailable to that earlier proof. The theorem and its projection lemma are now placed immediately after the fixture and before the integrated inventory examples. No predicates or tests were weakened. Exact-head full CI pending.

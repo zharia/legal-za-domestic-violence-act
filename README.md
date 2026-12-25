@@ -1212,3 +1212,7 @@ The next executable-inventory run isolated the remaining shelter proof issue: th
 ## Section 18B shelter literal-fixture simp correction — 25 December 2026
 
 The inventory expands the operational-content fixture to a literal shelter-governance record before simplification, so a simp theorem stated only for the fixture projection did not match the residual goal. The regression now proves and registers the exact literal record as a simp theorem, then derives the projection theorem from it. This preserves the model and makes the integrated proof's reduction path explicit. Exact-head full CI pending.
+
+## Section 18B shelter simplifier declaration-order correction — 25 December 2026
+
+The literal shelter-governance simp theorem was correct but declared after the integrated operational-content example that needed it. Lean processes declarations sequentially, so it was unavailable to that earlier proof. The theorem and its projection lemma are now placed immediately after the fixture and before the integrated inventory examples. No predicates or tests were weakened. Exact-head full CI pending.

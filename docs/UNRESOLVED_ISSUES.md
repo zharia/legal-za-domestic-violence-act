@@ -1158,3 +1158,7 @@ The inventory expands the operational-content fixture to a literal shelter-gover
 Public education now requires exact coverage of the six SAPS-member duty anchors currently registered in WholeAct: ss 2(a)–(c), 3A(2), 4A(7)/(10), 8(4), 8(5)–(6), and 9(2)–(3). Positive, omission and duplication regressions added. This is register-relative, not a claim of exhaustive SAPS-duty semantics. Exact-head full CI pending. Source: `source/section-18b-2-e-saps-obligation-coverage-2026-12-25.md`.
 
 **U-003/A5 refinement — section 18B(2)(e), 25 December 2026:** public education now carries exact coverage of the six SAPS-member duty anchors currently registered in WholeAct. Omission and duplication regressions are included. This does not close the wider SAPS/functionary duty catalogue or A5 source reconciliation. Exact-head full CI pending. Source: `source/section-18b-2-e-saps-obligation-coverage-2026-12-25.md`.
+
+## Section 18B shelter simplifier declaration-order correction — 25 December 2026
+
+The literal shelter-governance simp theorem was correct but declared after the integrated operational-content example that needed it. Lean processes declarations sequentially, so it was unavailable to that earlier proof. The theorem and its projection lemma are now placed immediately after the fixture and before the integrated inventory examples. No predicates or tests were weakened. Exact-head full CI pending.
