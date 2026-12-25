@@ -70,20 +70,23 @@ def Section5BDisclosureInfrastructureLinkedPermitted
 theorem section5b_infrastructure_link_requires_originating_identity_number
     (link : Section5BDisclosureInfrastructureLink)
     (h : Section5BDisclosureInfrastructureLinkedPermitted link) :
-    link.originatingIdentityNumber.representsOrigin :=
-  h.2.2.2.2.2.2.2.1
+    link.originatingIdentityNumber.representsOrigin := by
+  rcases h with ⟨_, _, _, _, _, _, _, hOrigin, _, _, _, _, _, _, _, _⟩
+  exact hOrigin
 
 theorem section5b_infrastructure_link_requires_same_provider
     (link : Section5BDisclosureInfrastructureLink)
     (h : Section5BDisclosureInfrastructureLinkedPermitted link) :
-    link.gatewayProviderIdentity = link.providerIdentity :=
-  h.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+    link.gatewayProviderIdentity = link.providerIdentity := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, hProvider, _, _⟩
+  exact hProvider
 
 theorem section5b_infrastructure_link_requires_same_service_network
     (link : Section5BDisclosureInfrastructureLink)
     (h : Section5BDisclosureInfrastructureLinkedPermitted link) :
-    link.serviceNetworkIdentity = link.networkIdentity :=
-  h.2.2.2.2.2.2.2.2.2.2.2.1
+    link.serviceNetworkIdentity = link.networkIdentity := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, hNetwork, _, _, _⟩
+  exact hNetwork
 
 /-- The six information categories which a section 5B(1)(b) direction
 may require. -/
