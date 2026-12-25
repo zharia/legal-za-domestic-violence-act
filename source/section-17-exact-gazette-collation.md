@@ -150,3 +150,6 @@ A review of the integrated s 17(1) penalty interface exposed an important tempor
 
 
 The first build of the version-aware integrated offence predicate exposed a declaration-order dependency: the new helper was above `Section17FalseStatementVersionedOffenceCommitted`. Moved the integrated helper and penalty record below that definition. No date boundary or offence condition changed. Corrected exact-head CI pending.
+
+
+The corrected build passed, but the executable inventory then showed that the two non-paragraph-(d) penalty fixtures had not unfolded the new version-aware offence dispatcher. Added that dispatcher to the regression simplification sets. This preserves the same paragraph-specific offence conditions and date semantics; corrected exact-head CI pending.
