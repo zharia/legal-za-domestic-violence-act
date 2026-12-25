@@ -15,14 +15,14 @@ Rows in the original extraction began as **Unassessed**. Bounded primary-source 
 
 - Whole-provision heading rows: 35.
 - Parenthesised locator candidates in the first extraction: 589.
-- Additional manually registered source units: 39 (38 previously registered front-matter/unnumbered units plus one s 1 definition parent).
-- Total current ledger rows: 663 (the original 624-row extraction plus 39 manually registered source units).
+- Additional manually registered source units: 40 (38 previously registered front-matter/unnumbered units, one s 1 definition parent and the s 2 unnumbered opening trigger).
+- Total current ledger rows: 664 (the original 624-row extraction plus 40 manually registered source units).
 
 | Act component | Rows (component heading + labelled and manually added unnumbered units) |
 |---|---:|
 | Preamble and front matter | 18 |
 | 1. Definitions | 129 |
-| 2. Duty to assist and inform complainant of rights | 4 |
+| 2. Duty to assist and inform complainant of rights | 5 |
 | 2A. Obligations of functionaries relating to domestic violence | 15 |
 | 2B. Obligation to report domestic violence and to provide information | 10 |
 | 3. Arrest by peace officer without warrant and assistance to complainant | 10 |
