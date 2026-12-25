@@ -3076,3 +3076,12 @@ Audit: `source/section-5b-11b-direct-source-record-join-audit-2026-12-25.md`. Th
 - [ ] Add the distinct Form 24 affidavit artifact and deponent identities and join them to the Regulation 20 challenge-filing source record.
 - [ ] Join the s 5B(3)(b) affidavit route to its application/decision source record.
 - [ ] Join the s 5B(1)(b) affidavit route to its direction/application source record.
+
+
+### 25 December 2026 — additional Form 24 progress
+
+- [x] Add a distinct Form 24 affidavit artefact identity and deponent identity across affidavit and court-file records.
+- [x] Require Form 24 case reference, provider, challenge, affidavit artefact and deponent continuity in the Regulation 20 source join.
+- [x] Join the s 5B(11)(b) (6)(b) affidavit/deponent to the Form 24 source record and originating Form 23 service event.
+- [x] Add positive and negative Form 24 cross-model regressions.
+- [ ] Verify the combined Form 24 and Form 25/26 increment with exact-head Lean CI.
