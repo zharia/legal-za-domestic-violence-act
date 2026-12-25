@@ -30762,6 +30762,41 @@ example : ¬ CPA50BailPostponementCompliant
   simp [CPA50BailPostponementCompliant]
 
 
+
+/-! ## CPA s 50: first appearance remains required after pre-court release -/
+
+/-- Release on bail before first appearance does not erase the later
+first-appearance safeguards. -/
+example : ¬ CPA50PostArrestProcedureCompliant
+    { section3TestCPA50PostArrestFacts with
+      releasedBeforeCourt := True
+      earlyReleaseBasis := some .bailUnderSection59
+      firstAppearance := {
+        section3TestCPA50PostArrestFacts.firstAppearance with
+        charged := False
+        reasonForFurtherDetentionGivenByCourt := False
+        releasedIfNeitherChargedNorInformed := False } } := by
+  simp [CPA50PostArrestProcedureCompliant,
+    CPA50EarlyReleaseRequiresFirstAppearance,
+    CPA50InitialPostArrestCompliant,
+    CPA50Schedule6BailForumCompliant, CPA50BailPostponementCompliant,
+    CPA50FirstAppearanceCompliant, CPA50WithinOrdinaryCourtHours,
+    section3TestCPA50PostArrestFacts]
+
+/-- A no-charge release need not fabricate a later first appearance. -/
+example : CPA50PostArrestProcedureCompliant
+    { section3TestCPA50PostArrestFacts with
+      releasedBeforeCourt := True
+      earlyReleaseBasis := some .noChargeToBeBrought
+      firstAppearance := {
+        section3TestCPA50PostArrestFacts.firstAppearance with
+        firstAppearanceOccurred := False } } := by
+  simp [CPA50PostArrestProcedureCompliant,
+    CPA50EarlyReleaseRequiresFirstAppearance,
+    CPA50InitialPostArrestCompliant,
+    CPA50Schedule6BailForumCompliant, CPA50BailPostponementCompliant,
+    section3TestCPA50PostArrestFacts]
+
 /-! ## CPA s 50(3): open-ended preservation of other statutory release powers -/
 
 /-- Section 50(3) preserves release on bail under another applicable law. -/
