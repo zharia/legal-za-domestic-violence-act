@@ -14407,6 +14407,30 @@ example :
   simp [QualifiesAsEmergencyMonetaryRelief,
     QualifiesAsEmergencyMaintenance]
 
+example :
+    QualifiesAsEmergencyMonetaryRelief
+      (.maintenance
+        { beneficiary := .personWithDisability
+          beneficiaryInComplainantCare := True
+          respondentHasDutyOfCare := True
+          maintenanceProceedingsUnderMaintenanceActPendingFinalisation := True
+          disabilityEvidence := some {
+            moderatelyToSeverelyLimited := True
+            abilityToFunctionOrPerformDailyActivitiesLimited := True
+            limitationResultsFromImpairment := True
+            impairmentDomain := .physical } }) := by
+  simp [QualifiesAsEmergencyMonetaryRelief,
+    QualifiesAsEmergencyMaintenance, IsDvaDisability]
+
+example :
+    ¬ QualifiesAsEmergencyMaintenance
+      { beneficiary := .personWithDisability
+        beneficiaryInComplainantCare := True
+        respondentHasDutyOfCare := True
+        maintenanceProceedingsUnderMaintenanceActPendingFinalisation := True
+        disabilityEvidence := none } := by
+  simp [QualifiesAsEmergencyMaintenance]
+
 example (f : EmergencyMaintenanceFacts)
     (hNoDuty : ¬ f.respondentHasDutyOfCare) :
     ¬ QualifiesAsEmergencyMaintenance f := by
@@ -19863,7 +19887,9 @@ def section1ChildProtectedQualification : VulnerableComplainantQualification :=
 def section1DisabilityProtectedQualification : VulnerableComplainantQualification :=
   { protectedClass := .personWithDisability, personIdentity := 6103,
     disabilityEvidence := some {
-      moderatelyToSeverelyLimited := True,
+      moderatelyToSeverelyLimited := True
+      abilityToFunctionOrPerformDailyActivitiesLimited := True
+      limitationResultsFromImpairment := True
       impairmentDomain := .communication } }
 
 def section1OlderPersonProtectedQualification : VulnerableComplainantQualification :=
@@ -19888,13 +19914,35 @@ example : ¬
        ageInYears := some 18 } : VulnerableComplainantQualification).Qualifies := by
   simp [VulnerableComplainantQualification.Qualifies, IsChild]
 
-example : ¬
-    ({ protectedClass := .personWithDisability, personIdentity := 6103,
+example :
+    ¬ ({ protectedClass := .personWithDisability, personIdentity := 6103,
        disabilityEvidence := some {
-         moderatelyToSeverelyLimited := False,
+         moderatelyToSeverelyLimited := False
+         abilityToFunctionOrPerformDailyActivitiesLimited := True
+         limitationResultsFromImpairment := True
          impairmentDomain := .physical } } :
        VulnerableComplainantQualification).Qualifies := by
-  simp [VulnerableComplainantQualification.Qualifies]
+  simp [VulnerableComplainantQualification.Qualifies, IsDvaDisability]
+
+example :
+    ¬ ({ protectedClass := .personWithDisability, personIdentity := 6103,
+       disabilityEvidence := some {
+         moderatelyToSeverelyLimited := True
+         abilityToFunctionOrPerformDailyActivitiesLimited := False
+         limitationResultsFromImpairment := True
+         impairmentDomain := .sensory } } :
+       VulnerableComplainantQualification).Qualifies := by
+  simp [VulnerableComplainantQualification.Qualifies, IsDvaDisability]
+
+example :
+    ¬ ({ protectedClass := .personWithDisability, personIdentity := 6103,
+       disabilityEvidence := some {
+         moderatelyToSeverelyLimited := True
+         abilityToFunctionOrPerformDailyActivitiesLimited := True
+         limitationResultsFromImpairment := False
+         impairmentDomain := .mental } } :
+       VulnerableComplainantQualification).Qualifies := by
+  simp [VulnerableComplainantQualification.Qualifies, IsDvaDisability]
 
 example : ¬
     ({ protectedClass := .olderPerson, personIdentity := 6103,

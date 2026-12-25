@@ -118,7 +118,7 @@ def VulnerableComplainantQualification.Qualifies
   | .child => ∃ age, q.ageInYears = some age ∧ IsChild age
   | .personWithDisability =>
       ∃ evidence, q.disabilityEvidence = some evidence ∧
-        evidence.moderatelyToSeverelyLimited
+        IsDvaDisability evidence
   | .olderPerson =>
       ∃ evidence, q.olderPersonEvidence = some evidence ∧
         evidence.qualifiesUnderOlderPersonsAct

@@ -1,5 +1,9 @@
 # Outstanding work checklist — Domestic Violence Act formalisation
 
+## Latest A5 tranche — disability definition consumed by sections 2A, 2B and 7(4) (25 December 2026)
+
+VulnerableComplainantQualification now requires IsDvaDisability for the person-with-disability route used by sections 2A and 2B. EmergencyMaintenanceFacts now requires the same typed evidence when the section 7(4) maintenance beneficiary is a person with a disability. Child and older-person alternatives remain distinct. Positive/negative regressions cover all definition conditions and both consumer routes. Exact-head CI pending. Source note: source/b1-b2-primary-source-reconciliation-section-1-disability-2026-12-25.md.
+
 ## Latest B1/B2 tranche — section 1 “disability” definition (25 December 2026)
 
 Validated the unnumbered DVA:s1-def:L182:disability parent and formalised its cumulative semantic conditions: moderate-to-severe limitation, functional/daily-activity effect, and causation by one of six listed impairment domains. The six domains remain alternatives, not fabricated B1 children. Positive/negative regressions added; exact-head CI pending. Source note: source/b1-b2-primary-source-reconciliation-section-1-disability-2026-12-25.md. A5 consumer links remain outstanding.

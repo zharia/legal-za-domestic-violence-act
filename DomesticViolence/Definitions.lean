@@ -634,11 +634,21 @@ structure EmergencyMaintenanceFacts where
   beneficiaryInComplainantCare : Prop
   respondentHasDutyOfCare : Prop
   maintenanceProceedingsUnderMaintenanceActPendingFinalisation : Prop
+  disabilityEvidence : Option DisabilityStatus := none
 
 def QualifiesAsEmergencyMaintenance (f : EmergencyMaintenanceFacts) : Prop :=
   f.beneficiaryInComplainantCare ∧
   f.respondentHasDutyOfCare ∧
-  f.maintenanceProceedingsUnderMaintenanceActPendingFinalisation
+  f.maintenanceProceedingsUnderMaintenanceActPendingFinalisation ∧
+  (f.beneficiary = .personWithDisability →
+    ∃ evidence, f.disabilityEvidence = some evidence ∧ IsDvaDisability evidence)
+
+theorem emergency_maintenance_disability_beneficiary_requires_defined_disability
+    (f : EmergencyMaintenanceFacts)
+    (h : QualifiesAsEmergencyMaintenance f)
+    (hDisabled : f.beneficiary = .personWithDisability) :
+    ∃ evidence, f.disabilityEvidence = some evidence ∧ IsDvaDisability evidence :=
+  h.2.2.2 hDisabled
 
 inductive EmergencyMonetaryReliefKind
   | compensation (facts : EmergencyCompensationFacts)

@@ -6058,3 +6058,7 @@ The canonical parent DVA:s1-def:L180:director-general is one unnumbered definiti
 ## B1/B2 — Section 1 “disability” definition formalised (25 December 2026)
 
 The canonical parent DVA:s1-def:L182:disability is one unnumbered definition parent; the six impairment domains remain unlabelled alternatives within the sentence. DisabilityStatus now represents the moderate-to-severe threshold, functional/daily-activity limitation and causal connection to an enumerated impairment. IsDvaDisability requires all three. Verification adds six positive domain cases and negative severity, functional-effect and causation cases. Exact-head CI pending. Source note: source/b1-b2-primary-source-reconciliation-section-1-disability-2026-12-25.md. No medical diagnosis or external eligibility determination is inferred.
+
+## A5 — Disability consumer links to sections 2A, 2B and 7(4) (25 December 2026)
+
+VulnerableComplainantQualification.Qualifies now consumes IsDvaDisability for the protected-person class used in sections 2A and 2B. EmergencyMaintenanceFacts now requires typed s 1 disability evidence when the section 7(4) maintenance beneficiary is a person with a disability. The separate child and older-person routes remain unaffected. Regression tests cover the full definition, missing functional limitation, missing impairment causation and the maintenance beneficiary gate. Exact-head CI pending. Source note: source/section-1-disability-definition-consumer-links-sections-2a-2b-and-7-4-2026-12-25.md.

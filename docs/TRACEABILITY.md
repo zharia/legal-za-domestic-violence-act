@@ -2391,3 +2391,7 @@ The canonical parent DVA:s1-def:L180:director-general is validated as one unnumb
 ## B1/B2 — section 1 “disability” definition (25 December 2026)
 
 The definition parent DVA:s1-def:L182:disability is validated as one unnumbered parent with six unlabelled impairment-domain alternatives. IsDvaDisability now requires a moderate-to-severe functional/daily-activity limitation caused by one of those enumerated impairment domains. Six positive and three negative regressions are included; exact-head CI pending. The predicate is not yet claimed as consumed by every operative use of the defined class. Source note: source/b1-b2-primary-source-reconciliation-section-1-disability-2026-12-25.md.
+
+## A5 disability consumers — sections 2A, 2B and 7(4) (25 December 2026)
+
+The defined disability class is now consumed by the s 2A/s 2B protected-complainant qualification and by the s 7(4) emergency-maintenance beneficiary route. Both use IsDvaDisability; child and older-person routes remain distinct. Source note: source/section-1-disability-definition-consumer-links-sections-2a-2b-and-7-4-2026-12-25.md. Exact-head CI pending. This does not establish a diagnosis or close every s 1 disability consumer.
