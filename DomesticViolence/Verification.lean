@@ -34309,8 +34309,9 @@ def section5BFailureToFurnishDocumentaryProvenanceFixture :
     providerResponse := none
     providerResponseSource := none }
 
-example : Section5BFailureToFurnishDocumentaryProvenanceLinked
-    section5BFailureToFurnishDocumentaryProvenanceFixture := by
+theorem section5BFailureToFurnishDocumentaryProvenanceFixtureLinked :
+    Section5BFailureToFurnishDocumentaryProvenanceLinked
+      section5BFailureToFurnishDocumentaryProvenanceFixture := by
   refine ⟨?_, ?_, ?_, rfl, rfl, rfl, rfl, True.intro⟩
   · exact ⟨section5b_calendar_six_day_failure_accepted,
       rfl, rfl, rfl, rfl⟩
@@ -34428,6 +34429,11 @@ def section5BFailureToFurnishForm18ResponseSource :
     providerIdentity := 11
     caseReference := "DVA-2026-011"
     affidavitIdentity := 1801
+    responseDateSerial := 108
+    responseDateSerialInCourtRecord := 108
+    responseTimeMinuteOfDay := 720
+    responseTimeMinuteOfDayInCourtRecord := 720
+    responseCalendar := section5BCalendarFixture 6
     sourceOriginRecorded := True
     authenticityAssessmentRecorded := True
     artifactMatchesCourtRecord := True }
@@ -34440,7 +34446,60 @@ example : Section5BProviderResponseSourceEvidenceLinked
     section5BFailureToFurnishForm18ResponseSource,
     regulation16ValidFilingJoin, regulation16ValidProviderAffidavit,
     Regulation16FilingJoinCompliant, Regulation16Compliant,
-    Regulation16FilingIdentityLinked]
+    Regulation16FilingIdentityLinked, section5BCalendarFixture,
+    section5BCalendarFixture_valid]
+
+
+theorem section5BFailureToFurnishForm18ResponseTimelinessLinked :
+    Section5BProviderResponseTimelinessLinked
+      section5BFailureToFurnishIdentityFixture.failure.failure
+      section5BFailureToFurnishIdentityFixture.failure.calendar.serviceDateSerial
+      section5BFailureToFurnishForm18ResponseSource := by
+  have hCount :
+      Section5BOrdinaryCourtDaysElapsed (section5BCalendarFixture 6) = 6 := by
+    decide
+  have hValid := section5BCalendarFixture_valid 6
+  simp [Section5BProviderResponseTimelinessLinked,
+    Section5BProviderResponseWithinApplicablePeriod,
+    section5BFailureToFurnishIdentityFixture,
+    section5BFailureToFurnishForm18ResponseSource,
+    section5BCalendarFixture,
+    Section5BServiceLinkedExtensionPermitted,
+    Section5BExtensionPermitted, section5BResponseFixture,
+    section5BDirectServiceFixture, Section5BDirectionServed,
+    Section5BDirectionServiceCompliant, hCount, hValid]
+
+def section5BFailureToFurnishDocumentaryProvenanceWithForm18Fixture :
+    Section5BFailureToFurnishDocumentaryProvenanceLink :=
+  { section5BFailureToFurnishDocumentaryProvenanceFixture with
+    providerResponse := some section5BFailureToFurnishForm18Response
+    providerResponseSource := some section5BFailureToFurnishForm18ResponseSource }
+
+theorem section5BFailureToFurnishDocumentaryProvenanceWithForm18Linked :
+    Section5BFailureToFurnishDocumentaryProvenanceLinked
+      section5BFailureToFurnishDocumentaryProvenanceWithForm18Fixture := by
+  rcases section5BFailureToFurnishDocumentaryProvenanceFixtureLinked with
+    ⟨hFailure, hService, hSource, hDirection, hServiceDirection,
+      hEvent, hProvider, _⟩
+  have hResponse := by
+    simp [Section5BProviderResponseSourceEvidenceLinked,
+      section5BFailureToFurnishForm18Response,
+      section5BFailureToFurnishForm18ResponseSource,
+      regulation16ValidFilingJoin, regulation16ValidProviderAffidavit,
+      Regulation16FilingJoinCompliant, Regulation16Compliant,
+      Regulation16FilingIdentityLinked, section5BCalendarFixture,
+      section5BCalendarFixture_valid]
+  exact ⟨hFailure, hService, hSource, hDirection, hServiceDirection,
+    hEvent, hProvider, hResponse,
+    section5BFailureToFurnishForm18ResponseTimelinessLinked, rfl, rfl⟩
+
+/-- A late Form 18 response is retained as evidence but does not erase the
+failure to furnish within the applicable period. -/
+example :
+    Section5BFailureToFurnishDocumentaryProvenanceLinked
+      section5BFailureToFurnishDocumentaryProvenanceWithForm18Fixture := by
+  exact section5BFailureToFurnishDocumentaryProvenanceWithForm18Linked
+
 
 /-- A response source cannot be attached to the failure packet without its
 corresponding Regulation 16 filing record. -/
