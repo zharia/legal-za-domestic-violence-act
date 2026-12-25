@@ -89,3 +89,8 @@ The first exact-head run [51851901863](https://github.com/zharia/legal-za-domest
 ### (a) outstanding Form 19/Form 22 source join
 
 The new source packet optionally links the Regulation 16/Form 18 provider response. It does not yet link a relied-upon Regulation 17/Form 19 extension/cancellation application and Regulation 19/Form 22 outcome/service record. The existing `Section5BProviderApplicationDecisionIdentityLink` supplies substantive identity continuity but lacks the direct source-artifact/capture/return provenance join required here. Add the paired Form 19/Form 22 records before treating the s 5B(11)(a) documentary chain as complete. Preserve separate granted/refused extension and allowed/refused cancellation outcomes; do not infer a legal outcome from filing alone.
+
+
+### (a) bounded source-provenance acceptance — 25 December 2026
+
+Exact-head full CI [51853434677](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51853434677) passed for `ee507d83e57cae7016539be821d5690eba963cc1`, including executable model inventory. The Form 16 direction, Regulation 32 return, conditional electronic proof and optional Form 18 source link are accepted. The full (a) documentary chain remains open for Form 19/Form 22 extension/cancellation decision provenance and Form 18 timestamp-to-calendar timing. Do not infer authenticity, non-response or timely furnishing from identity continuity alone.
