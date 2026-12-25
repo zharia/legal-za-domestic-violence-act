@@ -39,3 +39,8 @@ The amendment's gender-neutral age-60 definition is not substituted into the cur
 ## Limits
 
 The formal model preserves the text's male/female categories and deliberately does not resolve how the current statutory wording applies to persons outside those categories. That is a legal-interpretation issue, not a licence to invent a third threshold. The model also does not determine a person's age or the legally relevant date at which age is assessed; those are case facts.
+
+
+## DVA elder-abuse incorporation update — 25 December 2026
+
+The DVA s 1 definition of “elder abuse” expressly incorporates Older Persons Act s 30(2), and separately requires the abuse to occur within a domestic relationship. The model now decomposes s 30(2)'s conduct/omission, expected-trust and harm/distress-or-likely-harm elements. Older Persons Amendment Act 1 of 2025 s 18(a) substitutes s 30(3), but is not applied before commencement; the s 1(h) age-definition substitution is likewise not applied before commencement. See `source/b1-primary-source-reconciliation-section-1-elder-abuse-2026-12-25.md`.
