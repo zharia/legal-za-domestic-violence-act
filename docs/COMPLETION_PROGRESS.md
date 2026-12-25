@@ -6429,3 +6429,8 @@ The B2 review of AR-062–065 found that the versioned s 10 opposition and merit
 ## 25 December 2026 — U-003 external directive evidence refresh
 
 Updated the section 18B five-issuer evidence matrix from current official records. DBE's 2024/25 Annual Report (printed p. 27) says the DG approved draft directives; this is not final issuance, Gazette publication or parliamentary submission. National Assembly Internal Question Paper No. 11 of 2026 (27 March 2026) records questions NW2083E to C&DT and NW2084E to Health asking whether s 18B directives and s 19A(1)(b) reports were tabled; the paper contains questions, not answers. The Justice Minister's 6 December 2025 reference to NPA Part 28 is expressly not counted as an s 18B departmental directive. Updated U-003 and the five-department status note. U-003 remains critical/open; no blanket non-compliance finding is made. Source: source/u-003-section-18b-external-directive-evidence-update-2026-12-25.md.
+
+
+## 25 December 2026 — exact-head acceptance: section 10 application-date version selector
+
+Exact-head full CI [51773324420](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51773324420) passed for code head 75efba06e1fe647800b14bf6725e143d952c71d6. The full Lean build and executable model inventory passed, along with whitespace, proof-hole and Lake checks. Both s 10 versioned predicates now use applicationDate rather than conductDate. The first run exposed an unrelated s 17 fixture accidentally renamed by the broad replacement; that reference was restored before the accepted run. The legal treatment of s 10 applications pending across 14 April 2023 remains unresolved and explicitly open.
