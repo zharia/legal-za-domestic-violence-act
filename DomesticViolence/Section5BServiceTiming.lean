@@ -152,13 +152,13 @@ court-granted extension. -/
 structure Section5BFailureToFurnishAssessment where
   response : Section5BServiceLinkedResponse
   actor : Section17ECSPActor
-  requiredInformationFurnished : Prop
+  requiredInformationFurnishedWithinApplicablePeriod : Prop
   directionCancelledByCourt : Prop
 
 def Section5BFailureToFurnishInTime
     (f : Section5BFailureToFurnishAssessment) : Prop :=
   Section5BDirectionServed f.response.serviceCompletion ∧
-    ¬ f.requiredInformationFurnished ∧
+    ¬ f.requiredInformationFurnishedWithinApplicablePeriod ∧
     ¬ f.directionCancelledByCourt ∧
     ((f.response.responseTiming.ordinaryCourtDaysFromService > 5 ∧
         ¬ Section5BServiceLinkedExtensionPermitted f.response) ∨
@@ -679,7 +679,7 @@ def section5BCalendarVerifiedFailureFixture (ordinaryDays : Nat) :
   { failure := {
       response := section5BResponseFixture ordinaryDays False False False False
       actor := .serviceProvider
-      requiredInformationFurnished := False
+      requiredInformationFurnishedWithinApplicablePeriod := False
       directionCancelledByCourt := False }
     calendar := section5BCalendarFixture ordinaryDays
     directionIdentity := 700
@@ -757,7 +757,7 @@ example :
     ¬ Section5BFailureToFurnishInTime
       { response := section5BResponseFixture 5 False False False False
         actor := .serviceProvider
-        requiredInformationFurnished := False
+        requiredInformationFurnishedWithinApplicablePeriod := False
         directionCancelledByCourt := False } := by
   simp [Section5BFailureToFurnishInTime, section5BResponseFixture,
     section5BDirectServiceFixture, Section5BDirectionServed,
@@ -770,7 +770,7 @@ example :
     Section5BFailureToFurnishInTime
       { response := section5BResponseFixture 6 False False False False
         actor := .employee
-        requiredInformationFurnished := False
+        requiredInformationFurnishedWithinApplicablePeriod := False
         directionCancelledByCourt := False } := by
   simp [Section5BFailureToFurnishInTime, section5BResponseFixture,
     section5BDirectServiceFixture, Section5BDirectionServed,
@@ -783,7 +783,7 @@ example :
     ¬ Section5BFailureToFurnishInTime
       { response := section5BResponseFixture 10 True True True True
         actor := .serviceProvider
-        requiredInformationFurnished := False
+        requiredInformationFurnishedWithinApplicablePeriod := False
         directionCancelledByCourt := False } := by
   simp [Section5BFailureToFurnishInTime, section5BResponseFixture,
     section5BDirectServiceFixture, Section5BDirectionServed,
@@ -796,7 +796,7 @@ example :
     Section5BFailureToFurnishInTime
       { response := section5BResponseFixture 11 True True True True
         actor := .employee
-        requiredInformationFurnished := False
+        requiredInformationFurnishedWithinApplicablePeriod := False
         directionCancelledByCourt := False } := by
   simp [Section5BFailureToFurnishInTime, section5BResponseFixture,
     section5BDirectServiceFixture, Section5BDirectionServed,
@@ -809,7 +809,7 @@ example :
     Section5BFailureToFurnishInTime
       { response := section5BResponseFixture 6 True False False False
         actor := .serviceProvider
-        requiredInformationFurnished := False
+        requiredInformationFurnishedWithinApplicablePeriod := False
         directionCancelledByCourt := False } := by
   simp [Section5BFailureToFurnishInTime, section5BResponseFixture,
     section5BDirectServiceFixture, Section5BDirectionServed,
@@ -822,7 +822,7 @@ example :
     ¬ Section5BFailureToFurnishInTime
       { response := section5BResponseFixture 20 False False False False
         actor := .serviceProvider
-        requiredInformationFurnished := False
+        requiredInformationFurnishedWithinApplicablePeriod := False
         directionCancelledByCourt := True } := by
   simp [Section5BFailureToFurnishInTime, section5BResponseFixture,
     section5BDirectServiceFixture, Section5BDirectionServed,
@@ -835,7 +835,7 @@ example :
     ¬ Section5BFailureToFurnishInTime
       { response := section5BResponseFixture 20 False False False False
         actor := .employee
-        requiredInformationFurnished := True
+        requiredInformationFurnishedWithinApplicablePeriod := True
         directionCancelledByCourt := False } := by
   simp [Section5BFailureToFurnishInTime, section5BResponseFixture,
     section5BDirectServiceFixture, Section5BDirectionServed,
@@ -2421,6 +2421,11 @@ structure Section5BProviderResponseSourceEvidence where
   providerIdentity : Nat
   caseReference : String
   affidavitIdentity : Nat
+  responseDateSerial : Nat
+  responseDateSerialInCourtRecord : Nat
+  responseTimeMinuteOfDay : Nat
+  responseTimeMinuteOfDayInCourtRecord : Nat
+  responseCalendar : Section5BCourtDayCalendarEvidence
   sourceOriginRecorded : Prop
   authenticityAssessmentRecorded : Prop
   artifactMatchesCourtRecord : Prop
@@ -2439,9 +2444,42 @@ def Section5BProviderResponseSourceEvidenceLinked
   source.providerIdentity = filing.identityLink.providerIdentityInAffidavit ∧
   source.caseReference = filing.identityLink.caseReferenceInDirection ∧
   source.affidavitIdentity = filing.identityLink.affidavitIdentity ∧
+  source.responseDateSerial = source.responseDateSerialInCourtRecord ∧
+  source.responseTimeMinuteOfDay =
+    source.responseTimeMinuteOfDayInCourtRecord ∧
+  source.responseTimeMinuteOfDay < 1440 ∧
+  source.responseCalendar.Valid ∧
+  source.responseCalendar.evaluationDateSerial = source.responseDateSerial ∧
   source.sourceOriginRecorded ∧
   source.authenticityAssessmentRecorded ∧
   source.artifactMatchesCourtRecord
+
+
+/-- Calendar-derived furnishing deadline for a located provider response.
+A valid service-linked extension moves the deadline to ten ordinary court
+days; otherwise the default five-day period applies. -/
+def Section5BProviderResponseWithinApplicablePeriod
+    (failure : Section5BFailureToFurnishAssessment)
+    (responseCalendar : Section5BCourtDayCalendarEvidence) : Prop :=
+  (Section5BServiceLinkedExtensionPermitted failure.response →
+    Section5BOrdinaryCourtDaysElapsed responseCalendar ≤ 10) ∧
+  (¬ Section5BServiceLinkedExtensionPermitted failure.response →
+    Section5BOrdinaryCourtDaysElapsed responseCalendar ≤ 5)
+
+/-- A Form 18 response timestamp is assessed against a calendar with the
+same service-date anchor as the offence clock. The explicit furnishing
+proposition must agree with the calendar-derived five/ten-day result. -/
+def Section5BProviderResponseTimelinessLinked
+    (failure : Section5BFailureToFurnishAssessment)
+    (serviceDateSerial : Nat)
+    (source : Section5BProviderResponseSourceEvidence) : Prop :=
+  source.responseCalendar.Valid ∧
+  source.responseCalendar.serviceDateSerial = serviceDateSerial ∧
+  source.responseCalendar.evaluationDateSerial = source.responseDateSerial ∧
+  (failure.requiredInformationFurnishedWithinApplicablePeriod ↔
+    Section5BProviderResponseWithinApplicablePeriod
+      failure source.responseCalendar)
+
 
 /-- Composite s 5B(11)(a) documentary provenance. It consumes the
 identity-bound failure assessment, the Regulation 15/Form 16 service join,
