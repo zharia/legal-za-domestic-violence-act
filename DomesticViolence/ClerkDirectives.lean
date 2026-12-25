@@ -425,6 +425,45 @@ theorem section18a_disciplinary_class_uses_defined_clerk
       link.disciplinaryClerkClassDefinition clerk ↔ IsDvaClerkOfCourt clerk :=
   h.2
 
+/-- The R.3282 directive 9 clerk route is the concrete disciplinary
+content relied upon for the Act-level s 18A(3) requirement. The directive
+identity, clerk-class qualification and legal adequacy assessment remain
+separate explicit links. -/
+structure Section18AClerkDisciplineImplementationLink where
+  actDirectiveFacts : Section18AClerkDirectiveFacts
+  directive9ClerkRoute : R3282ClerkDisciplinaryDefinitionLink
+  actDirectiveIdentity : Nat
+  directive9InstrumentIdentity : Nat
+  adequacyOfDirective9StepsForSection18A3 : Prop
+
+def Section18AClerkDisciplineImplementationLinkedCompliant
+    (link : Section18AClerkDisciplineImplementationLink) : Prop :=
+  Section18AClerkDirectivesCompliant link.actDirectiveFacts ∧
+    R3282ClerkDisciplinaryDefinitionLinkedCompliant link.directive9ClerkRoute ∧
+    link.directive9ClerkRoute.facts.role = .clerkOfCourt ∧
+    link.actDirectiveIdentity = link.directive9InstrumentIdentity ∧
+    link.adequacyOfDirective9StepsForSection18A3
+
+theorem section18a_clerk_discipline_implementation_uses_same_instrument
+    (link : Section18AClerkDisciplineImplementationLink)
+    (h : Section18AClerkDisciplineImplementationLinkedCompliant link) :
+    link.actDirectiveIdentity = link.directive9InstrumentIdentity :=
+  h.2.2.2.1
+
+theorem section18a_clerk_discipline_implementation_requires_adequacy_assessment
+    (link : Section18AClerkDisciplineImplementationLink)
+    (h : Section18AClerkDisciplineImplementationLinkedCompliant link) :
+    link.adequacyOfDirective9StepsForSection18A3 :=
+  h.2.2.2.2
+
+theorem section18a_clerk_discipline_implementation_preserves_misconduct_consequence
+    (link : Section18AClerkDisciplineImplementationLink)
+    (h : Section18AClerkDisciplineImplementationLinkedCompliant link)
+    (hFailure : link.directive9ClerkRoute.facts.failedToComplyWithDirective) :
+    link.directive9ClerkRoute.facts.misconductConstituted ∧
+      link.directive9ClerkRoute.facts.publicServiceRegulationsAndResolution2Applied :=
+  h.2.1.1 hFailure
+
 theorem section18a_directives_require_director_general
     (f : Section18AClerkDirectiveFacts)
     (h : Section18AClerkDirectivesCompliant f) :
