@@ -2719,3 +2719,14 @@ The s 18(1)(b)(ii) weapon-threat branch is linked to the DVA s 1 “weapon” de
 | DVA s 19(1)(c), five recipient alternatives | `Section19LegalAidWithinPower` | The child gate is composed with the existing disability gate; complainant, respondent, disability and older-person alternatives do not activate the child-age condition. Existing appropriate-case, State-expense, Legal Aid South Africa consultation and protection-order-application-purpose conditions remain. |
 
 Positive/negative regressions cover age 17, missing evidence, identity mismatch, age 18, non-child independence and the substituted regulation-subject wrapper. Exact-head full CI passed for code head `9bb934e6743c2323e5b37623b76e5885ec0ca644` in [run 51814247743](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51814247743), including executable model inventory. U-097 is closed for this bounded consumer. This remains a regulation-making subject, not an individual entitlement; older-person qualification and wider recipient-class reconciliation remain separate.
+
+
+## Section 19(1)(c) — complainant/respondent recipient definition links (25 December 2026)
+
+| Source | Model | Required relationship |
+|---|---|---|
+| DVA s 1(1), “complainant” | `ComplainantDefinitionAssessment.Qualifies` | For recipient class `.complainant`, assessment person equals `recipientIdentity` and the statutory complainant definition qualifies. The principal complainant allegation and child-in-care alternative remain represented. |
+| DVA s 1(1), “respondent” | `RespondentDefinitionAssessment.Qualifies` | For recipient class `.respondent`, assessment person equals `recipientIdentity` and the statutory respondent definition qualifies. Direct commission OR use of a third-party actor remains represented. |
+| DVA s 19(1)(c), substituted by Act 14/2021 s 25 | `Section19LegalAidWithinPower` | The two definition gates are conditional on their own recipient classes; child, disability and older-person alternatives remain independent. The regulation-making subject retains the appropriate-case, State-expense, Legal Aid South Africa consultation and protection-order-application purpose conditions. |
+
+Positive/negative regressions cover same-recipient positive cases, absent evidence, identity mismatch, missing principal allegation and respondent with neither personal act nor third-party use. Exact-head full CI passed for code head `3c4473ce3b28fa73443d74a7ee018a98561b7600` in [run 51817055464](https://github.com/zharia/legal-za-domestic-violence-act), including executable model inventory. U-098 is closed for these two DVA-defined recipient classes. Older-person qualification remains an external dependency.
