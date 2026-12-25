@@ -1533,3 +1533,5 @@ Regulation 24 alternative-source negative coverage now rejects Form 40 repositor
 Regulation 24 alternative-source field names corrected to the actual Regulation 24 identity link (notice-based case/order/party/requester identities, not Regulation 23's order-based fields). Current head `8da38efadc7580051d4847bfc3ad69bb091f3b30`; exact-head CI pending.
 
 Regulation 24 source identity tightened: Form 41 document identity must equal the alternative request identity; Form 42 document identity must equal the alternative order identity. Fixture updated accordingly. Code head `d26f678a542111d2f8fba7a5a90381a8c7e0007a`; exact-head CI pending.
+
+Regulation 24 alternative-service source suite now explicitly rejects Form 41 document/request mismatch and Form 42 document/order mismatch, in addition to artifact, requester and notification substitutions. Exact-head CI pending for `aa62a7d692d59166826c615f2501ab9d6f3a5db7`.
