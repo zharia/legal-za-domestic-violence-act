@@ -3332,3 +3332,6 @@ Regulation 21 predicate correction: [x] Reuse existing distribution-mode enum an
 ### F — Regulation 22 source predicate build correction (25 December 2026)
 
 Added the missing closing delimiter in `Regulation22RefundSourceEvidenceLinked` after CI identified the unmatched predicate parenthesis. No logic changed. Commit `f3b25a7195122a3fa5b27d9d2f0bc6cf2c9df578`; exact-head CI pending.
+
+
+Regulations 21–22 parser correction: [x] remove redundant documentation comment and close nested Form 28/refund source predicate. Exact-head CI for `9cf7a3cd5878cf4532e47bb60a83be41467d0072` pending.
