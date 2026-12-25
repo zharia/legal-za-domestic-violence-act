@@ -1610,3 +1610,6 @@ The DVA-related CPA s 60 bail safeguards passed exact-head full CI [51793100955]
 
 
 **Bail affordability:** CPA s 60(2B) is now modelled, including the separate ability-to-pay inquiry and non-monetary / guarantee alternatives. Exact-head full CI [6694](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51793396603) passed; see [the bail source note](source/dva-bail-cpa-sections-60-68-2026-12-25.md).
+
+
+The CPA s 50 early-release path now enforces the DVA-specific exclusions and core procedures for police bail under s 59 and prosecutor-authorised bail under s 59A. See [the s 59/s 59A bail note](source/cpa-sections-59-59a-dva-bail-exclusions-2026-12-25.md). Exact-head full CI is pending.
