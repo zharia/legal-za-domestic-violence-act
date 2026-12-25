@@ -286,3 +286,20 @@ The PHA s 10(5)(a) model now represents the statutory competence qualifier for c
 ## Crosswalk correction — section 6 further evidence is discretionary (24 December 2026)
 
 The earlier AR-043/AR-044 model description is superseded in one respect: further oral/affidavit evidence is not a mandatory element of every s 6(1A) or s 6(2) hearing. The court may direct further evidence; where it does, the evidence is to be considered and, if adduced, included in the proceedings record. Prior s 5(1) evidence remains a separate consideration requirement. The Lean predicates now encode this conditionality and link the direction trigger to the per-item s 6 hearing-stage record. See `Section6NoAppearanceWithoutInterim`, `Section6OpposedHearing`, `Section6NoAppearanceEvidenceLifecycleLinkedCompliant` and `Section6OpposedHearingEvidenceLifecycleLinkedCompliant` in `DomesticViolence/FinalOrders.lean`. Exact-head CI for `e94c00ee7070e4de2ef114362187cc156ef17fa4` remains outstanding.
+
+
+## Section 17 semantic-status addendum — 25 December 2026
+
+This dated addendum supersedes earlier status wording in AR-075–AR-081 where those rows predate the latest section 17 implementation. It does not change the 93-row catalogue or claim full statutory closure.
+
+- **AR-075 / s 17(1)(a):** typed order-term and breach-event linkage now correlates issued order, included term, respondent, actual event and actual contravention. Exact-head full CI passed in run [51756903424](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51756903424).
+- **AR-076 / s 17(1)(b):** publication event linkage requires an actual publication and identity-revealing content, with the same publication and affected-party identities. Exact-head full CI passed in run [51757811280](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51757811280).
+- **AR-077 / s 17(1)(c):** direction breach linkage requires an issued direction, matching court/direction/event identities and actual non-compliance. Exact-head full CI passed in run [51757072988](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51757072988).
+- **AR-078 / s 17(1)(d):** historical affidavit-only and post-3-April-2024 declaration alternatives remain versioned; the declaration route now additionally requires an actual declaration, same DVA application and same declarant. Exact-head full CI passed in run [51757616235](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51757616235).
+- **AR-079 / s 17(2):** the section 5A(3) witness offence remains the incorporated offence; a versioned wrapper now gates the s 17(2) penalty regime from 14 April 2023.
+- **AR-080 / s 17(3):** the versioned interface gates the four s 5B(11)(a)–(d) offence classes from 14 April 2023 and preserves the provider/employee penalty distinction. An identity-complete wrapper additionally joins the commencement date, complete offence record, actor class and actor/provider/employee identity evidence.
+- **AR-081 / s 17(4):** the versioned interface gates the full s 2B(4) failure predicate from 14 April 2023.
+
+For AR-079–AR-081, explicit projection theorems now expose the incorporated s 5A(3), s 5B(11) and s 2B(4) predicates from the versioned wrappers. The namespace correction and the actor-identity composition are in the latest code tranche; exact-head CI for the final actor-complete code is pending. See `section-17-2-to-4-commencement-overlays-2026-12-25.md`.
+
+**Continuing limitations:** the wrappers formalise commencement and incorporation, not every criminal-law question. Common-law fault, defences, evidential admissibility, proof beyond reasonable doubt, sentencing discretion, and independent legal review remain outside these predicates. The A1 source-authority programme and complete B1 source-unit joins remain open.
