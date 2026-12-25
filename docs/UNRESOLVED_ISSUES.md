@@ -1890,3 +1890,12 @@ Regulation 27 Form 35 source provenance is accepted by exact-head full CI `51860
 ### Regulation 28 status
 
 The Form 36/duplicate-notice source packet is implemented. It links the notice and duplicate, ICMS capture, prosecutor docket filing, clerk dispatch, respondent handover and explanation certificates, and warrant-gateway content. Exact-head CI pending for `f1f4e1f58ad218b03d7c4e9cb270692a1af7cbf0` / run `51860764436`.
+
+
+### Regulation 28 status
+
+Accepted by exact-head full CI `51860764436` for `f1f4e1f58ad218b03d7c4e9cb270692a1af7cbf0`.
+
+### Regulation 29 status
+
+The Form 37/dual-service source packet is implemented. First CI `51860984972` failed during Lean toolchain installation; no code validation occurred. Exact-head rerun `51861016427` is queued. Do not classify the infrastructure failure as a Lean model failure.
