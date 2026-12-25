@@ -14420,6 +14420,7 @@ def section19TestChildLegalAid : Section19LegalAidScopeFacts :=
   { recipient := .child
     recipientIdentity := 1
     disabilityEvidence := none
+    childAgeEvidence := some (1, 17)
     appropriateCase := True
     legalAidAtStateExpense := True
     consultationWithLegalAidSouthAfrica := True
@@ -14434,17 +14435,50 @@ def section19TestDisabilityEvidence : DisabilityStatus :=
 def section19TestDisabilityLegalAid : Section19LegalAidScopeFacts :=
   { section19TestChildLegalAid with
     recipient := .personWithDisability
-    disabilityEvidence := some (1, section19TestDisabilityEvidence) }
+    disabilityEvidence := some (1, section19TestDisabilityEvidence)
+    childAgeEvidence := none }
 
 example : Section19LegalAidWithinPower section19TestChildLegalAid := by
   simp [Section19LegalAidWithinPower, Section19LegalAidDisabilityRecipientQualified,
-    section19TestChildLegalAid]
+    Section19LegalAidChildRecipientQualified, section19TestChildLegalAid]
 
 example : Section19SubstitutedRegulationSubjectWithinPower
     (.stateLegalAid section19TestChildLegalAid) := by
   simp [Section19SubstitutedRegulationSubjectWithinPower,
     Section19LegalAidWithinPower, Section19LegalAidDisabilityRecipientQualified,
+    Section19LegalAidChildRecipientQualified, section19TestChildLegalAid]
+
+/-- A child legal-aid recipient must carry age evidence. -/
+example : ¬ Section19LegalAidWithinPower
+    { section19TestChildLegalAid with childAgeEvidence := none } := by
+  simp [Section19LegalAidWithinPower, Section19LegalAidChildRecipientQualified,
     section19TestChildLegalAid]
+
+/-- The child-age evidence must refer to the same legal-aid recipient. -/
+example : ¬ Section19LegalAidWithinPower
+    { section19TestChildLegalAid with childAgeEvidence := some (2, 17) } := by
+  simp [Section19LegalAidWithinPower, Section19LegalAidChildRecipientQualified,
+    section19TestChildLegalAid]
+
+/-- A person aged eighteen does not qualify under the DVA child definition. -/
+example : ¬ Section19LegalAidWithinPower
+    { section19TestChildLegalAid with childAgeEvidence := some (1, 18) } := by
+  simp [Section19LegalAidWithinPower, Section19LegalAidChildRecipientQualified,
+    section19TestChildLegalAid]
+
+/-- The substituted regulation-subject wrapper cannot bypass the child-age gate. -/
+example : ¬ Section19SubstitutedRegulationSubjectWithinPower
+    (.stateLegalAid
+      { section19TestChildLegalAid with childAgeEvidence := some (1, 18) }) := by
+  simp [Section19SubstitutedRegulationSubjectWithinPower,
+    Section19LegalAidWithinPower, Section19LegalAidChildRecipientQualified,
+    section19TestChildLegalAid]
+
+/-- A non-child legal-aid route does not acquire a child-age requirement. -/
+example : Section19LegalAidWithinPower section19TestDisabilityLegalAid := by
+  simp [Section19LegalAidWithinPower, Section19LegalAidDisabilityRecipientQualified,
+    Section19LegalAidChildRecipientQualified, section19TestDisabilityLegalAid,
+    section19TestChildLegalAid, section19TestDisabilityEvidence]
 
 example : ¬ Section19LegalAidWithinPower
     { section19TestChildLegalAid with
