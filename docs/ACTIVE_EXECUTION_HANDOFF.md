@@ -1669,3 +1669,6 @@ Initial Reg 21–22 inventory attempts failed because a stale duplicate Reg 22 s
 
 
 Regulation 21 fixture now records list-level source origin and authenticity. Added positive no-particulars-change case with explicit absence of change notice/artifacts, plus negative rejection of an invented notice. Heads `ebc35c26d34d5866681f74901a0859ea919a6545` and `7bf0a779e19ba3704fb812d128e5fe18e492bbce`; exact-head CI pending.
+
+
+Regulation 21/22 source reconciliation passed exact-head run `51865815667`. Subsequent additions are not yet accepted: Reg 21 no-change/absent-notice scenario (`7bf0a779e19ba3704fb812d128e5fe18e492bbce`) and Reg 22 no-refund-to-State plus Form 28 court-record and payment-artifact mismatch regressions (`624417d7b329c3dcc92dbb94b3315baf483a1212`).
