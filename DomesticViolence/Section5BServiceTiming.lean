@@ -2457,8 +2457,8 @@ def Section5BProviderResponseSourceEvidenceLinked
 
 
 /-- Calendar-derived furnishing deadline for a located provider response.
-A valid service-linked extension moves the deadline to ten ordinary court
-days; otherwise the default five-day period applies. -/
+A valid service-linked extension moves the deadline by the actual further period granted,
+which must not exceed five ordinary court days; otherwise the default five-day period applies. -/
 def Section5BProviderResponseWithinApplicablePeriod
     (failure : Section5BFailureToFurnishAssessment)
     (responseCalendar : Section5BCourtDayCalendarEvidence) : Prop :=
