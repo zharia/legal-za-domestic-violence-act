@@ -6,6 +6,13 @@
 
 ## Current result
 
+## 25 December 2026 — section 3(3)(b) disjunctive trigger correction
+
+Corrected `Section3NoOrderOrPendingApplication`: the Act says the section 3(3)(b) information duties apply where no protection order has been issued **or** where no application is pending. The former model incorrectly required both absences. The predicate now uses the enacted disjunction. Added positive regressions for each single-absence branch and a boundary fixture confirming that the trigger is false only where an order exists and an application is pending.
+
+Primary source: Act 14 of 2021 s 5, GG 45824, printed pp. 20–21, substituting DVA s 3(3)(b). Exact-head full CI pending. Source note: `source/section-3-assistance-arrest-actor-continuity-2026-12-25.md`.
+
+
 ## 25 December 2026 — section 3 arrest-assessment support audit
 
 A theorem-level audit found that the s 3(1) and s 3(2) arrest predicates required a positive suspicion/belief finding and the correct peace-officer decision-maker, but omitted the generic assessment's supported-evidence basis. A bare positive proposition could therefore pass with no identified source, no facts available at the decision and no relevant-factor consideration.
