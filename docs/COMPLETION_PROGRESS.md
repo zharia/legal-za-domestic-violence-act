@@ -7046,3 +7046,8 @@ The first variation-term CI attempt [51839335377](https://github.com/zharia/lega
 
 
 **Section 5B(6)(d) typed variation-term verification accepted — 25 December 2026:** exact-head full CI [51839615210](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51839615210) passed for code head `41ec0ee0c8d368acbaf9efc708a50b7f1db3e3b2`. The typed variation instrument, parent-order link, operative-terms match and set-aside exclusion passed full Lean build and executable model inventory. The provider application, fourteen-day service window, good-cause decision and outcome-notification event are the next unresolved linkage.
+
+
+## 25 December 2026 — Section 5B(6)(b)-(d) challenge continuity
+
+Joined the typed variation instrument to the provider's challenge application and the court's variation decision. The variation route now requires the same provider as the original order recipient, application within fourteen days, prescribed affidavit, court consideration, good-cause finding and outcome notification. Added negative regressions for a late application and absence of good cause. Exact-head CI pending; the fourteen-day clock still depends on actual service evidence.
