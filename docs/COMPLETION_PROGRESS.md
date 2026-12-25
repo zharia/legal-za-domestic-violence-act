@@ -7096,3 +7096,17 @@ Exact-head full CI [51842452736](https://github.com/zharia/legal-za-domestic-vio
 
 
 **s 5B(11)(b) affidavit provenance increment accepted:** exact-head full CI [51842452736](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51842452736) passed for code head `d96542d304e06dbb33669396c04636cbe2984a15`, including executable model inventory. The s 17(3) affidavit route now consumes the typed document-identity link across all four statutory contexts, with deponent/actor/provider attribution and prescribed-form/oath provenance; s 5B(6)(c) additionally requires record inclusion. Remaining: replace duplicated route-context identity copies with direct joins to the existing s 5B(3)(b), Form 24, and Form 25/Form 26 source records; build the s 5B(1)(b) direction/application source link. Authenticity and factual falsity remain separate evidence questions.
+
+
+## 25 December 2026 — s 5B(11)(b) Form 25/26 direct source join
+
+Implemented the first direct source-record join for the additional-evidence affidavit route under s 5B(6)(c):
+
+- The Regulation 20 additional-evidence identity record now carries a distinct provider-affidavit deponent identity across the source record, capture and court submission. These identities must agree as part of the Regulation 20/32 join.
+- The s 5B(11)(b) affidavit context now includes the Regulation 32 service-event identity for the Form 25/26 transaction.
+- `Section5BAdditionalEvidenceAffidavitSourceLinked` joins the s 5B offence-side affidavit identity and deponent to the actual Regulation 20 Form 25/26 source join: removal order, challenge, Form 25 request, service event, provider, Form 26 affidavit artifact and deponent.
+- Added a positive cross-model fixture and negative regressions for a substituted affidavit artifact and a substituted deponent.
+
+This is a documentary identity/provenance join only. It does not establish that an affidavit statement is true, that a record is authentic, or that evidence is admissible. The source model still separately checks Regulation 20 and Regulation 32 compliance.
+
+Implementation commits: `9f068e5`, `f80e5e5`, `e589d90`, `ca98d76`. Exact-head CI has not yet been confirmed; this milestone remains pending the Lean build and executable verification.
