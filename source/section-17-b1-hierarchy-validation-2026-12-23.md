@@ -64,3 +64,7 @@ These are not additional offence paragraphs or new penalty classes. They are con
 ## Employee-branch verification — accepted
 
 Exact-head full CI [51759596207](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51759596207) passed for code head `f2ef9dd14a2a6bd9cce93fd20c7c110369daa4ce`, including whitespace validation, proof-hole scan, Lake workspace resolution, full Lean build and executable model inventory. The accepted s 17(3) actor-complete tranche now covers a positive provider route, a positive employee route with distinct employee/provider identities and the employee penalty profile, and a negative employee/provider identity substitution.
+
+## Section 17(1) offence-to-penalty selector
+
+Added `Section17Subsection1PenaltyFor`, which selects the penalty band from both the offence class and conviction history. Paragraph (a) is assigned the five-/ten-year bands; paragraphs (b)–(d) are assigned the two-/four-year bands. Projection theorems and four regression groups cover all offence classes and both conviction-history branches, including the paragraph (a) repeat-conviction modality distinction. Exact-head CI pending.
