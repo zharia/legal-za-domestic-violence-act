@@ -1651,3 +1651,6 @@ Added Regulation 35 negative tests for missing complainant coverage and missing 
 
 
 Regulation 34 financial-assistance source provenance is accepted: exact-head full CI `51862624419`, `51862775542` and `51862823345` passed. This includes the explicit no-order route and identity correspondence through order/cost/means source documents, artifacts and court-record copies, plus negative mismatched court-record identity tests. Continue with final audit of the regulations and unresolved Act-level evidence chains.
+
+
+Regulations 35–37 semantic regression suite passed exact-head full CI `51862966106`. Regulation 35 scope/import negatives and Regulation 36 conditional transitional preservation are verified; Regulation 37 commencement remains 2023-04-14. Next outstanding Regulation-level source work: operational provenance for Regulations 21–22 (provider-list publication/distribution and State refund/payment records).
