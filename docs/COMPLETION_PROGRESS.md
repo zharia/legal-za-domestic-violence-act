@@ -6138,3 +6138,7 @@ The s 18B(2)(a) service categories now have class-level definition links for chi
 ## Section 18B(2)(a)–(b) — class-specific vulnerable-person protection (25 December 2026)
 
 The model now separates service specification from protective handling for each of the three statutory classes. A common policy may satisfy multiple classes if it addresses each; no distinct procedure is invented. Negative regressions cover omission of each protective-handling class. Exact-head full CI pending. Source: `source/section-18b-2-a-b-vulnerable-protection-coverage-2026-12-25.md`.
+
+## Operational-content fixture migration — 25 December 2026
+
+The class-specific protective-handling refinement was applied to the earlier disability-class fixture first; the main integrated operational-content fixture still contained the former aggregate protectiveMannerForThoseComplainantsSpecified field. That remaining fixture now supplies the three class-specific protective-handling propositions. The legal predicate is unchanged from the preceding increment; this is a verification-fixture migration. Exact-head CI pending.

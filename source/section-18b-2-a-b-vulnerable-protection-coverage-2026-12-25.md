@@ -25,3 +25,7 @@ No clinical protocol, service catalogue, staffing ratio, response time or distin
 ## Verification
 
 Exact-head full CI pending.
+
+## Operational-content fixture migration — 25 December 2026
+
+The class-specific protective-handling refinement was applied to the earlier disability-class fixture first; the main integrated operational-content fixture still contained the former aggregate protectiveMannerForThoseComplainantsSpecified field. That remaining fixture now supplies the three class-specific protective-handling propositions. The legal predicate is unchanged from the preceding increment; this is a verification-fixture migration. Exact-head CI pending.

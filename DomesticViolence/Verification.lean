@@ -12407,7 +12407,9 @@ def section18bTestOperationalContent : Section18BOperationalContent :=
       servicesForChildComplainantSpecified := True
       servicesForComplainantWithDisabilitySpecified := True
       servicesForOlderComplainantSpecified := True
-      protectiveMannerForThoseComplainantsSpecified := True }
+      protectiveHandlingForChildComplainantsSpecified := True
+      protectiveHandlingForComplainantsWithDisabilitiesSpecified := True
+      protectiveHandlingForOlderComplainantsSpecified := True }
     adultServices := { servicesForAdultComplainantSpecified := True }
     sceneAssistance := {
       routes := [

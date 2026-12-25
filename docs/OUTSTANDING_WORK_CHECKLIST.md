@@ -2404,3 +2404,7 @@ Added class-level equivalence for the child-service category to IsChild and the 
 ## Section 18B(2)(a)–(b) — class-specific vulnerable-person protection (25 December 2026)
 
 The vulnerable-person service content now separately covers services and protective handling for children, complainants with disabilities and older complainants. One common policy may cover multiple classes; no distinct procedure is required. Negative tests reject omission of protective handling for each class. Exact-head full CI pending. Source: `source/section-18b-2-a-b-vulnerable-protection-coverage-2026-12-25.md`.
+
+## Operational-content fixture migration — 25 December 2026
+
+The class-specific protective-handling refinement was applied to the earlier disability-class fixture first; the main integrated operational-content fixture still contained the former aggregate protectiveMannerForThoseComplainantsSpecified field. That remaining fixture now supplies the three class-specific protective-handling propositions. The legal predicate is unchanged from the preceding increment; this is a verification-fixture migration. Exact-head CI pending.
