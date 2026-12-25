@@ -1319,3 +1319,19 @@ The first identity-linked implementation used proposition-level list membership 
 **Accepted:** exact-head full CI passed for corrected code head `9bb934e6743c2323e5b37623b76e5885ec0ca644` in [run 51814247743](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51814247743), including whitespace, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
 
 **Disposition — RESOLVED:** the bounded DVA s 1 “child” → s 19(1)(c) legal-aid recipient link is closed. The older-person recipient qualification remains an external dependency; the other recipient classes remain independent. No general Children's Act formalisation or individual legal-aid entitlement is claimed. Source note: source/section-1-child-definition-section-19-legal-aid-link-2026-12-25.md.
+
+
+## U-098 — Section 19(1)(c) complainant/respondent legal-aid recipients lack DVA definition identity links
+
+**Severity:** Medium  
+**Category:** A5 definition-use / versioned regulation-power semantics  
+**Anchors:** DVA s 1(1), definitions “complainant” and “respondent”; s 19(1)(c), substituted by Act 14 of 2021 s 25, effective 14 April 2023.  
+**Primary source:** Act 14/2021, GG 45824, s 2 printed pp. 4–6 and s 25 printed pp. 60–62; Proclamation R.117/2023, GG 48419.
+
+**Gap:** Section19LegalAidRecipient enumerates complainant and respondent, but the recipient identity is not linked to the corresponding DVA section 1 definition assessment. The class enum therefore acts as an unverified label for those two routes.
+
+**Required implementation:** for the complainant route, require a ComplainantDefinitionAssessment whose person equals recipientIdentity and whose Qualifies predicate holds. For the respondent route, require a RespondentDefinitionAssessment with the same identity and Qualifies predicate. Preserve the complainant child-in-care alternative and the respondent direct-act OR third-party-use alternative. Other recipient classes remain independent.
+
+**Required regressions:** positive complainant/respondent routes; absent definition evidence; identity mismatch; complainant missing principal allegation; respondent with neither personal act nor third-party use; independence of child/disability/older-person routes.
+
+**Source note:** source/section-1-complainant-respondent-definition-section-19-legal-aid-link-2026-12-25.md. This is a bounded DVA s 1 consumer gap; no external law is required for these two defined terms. Older-person qualification remains a separate external dependency.
