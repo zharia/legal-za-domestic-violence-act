@@ -1801,7 +1801,8 @@ example : Section5BNotificationFailureSourceProvenanceLinked
     section5BRespondentNotificationIdentityFixture,
     section5BNotificationTransmissionRecordFixture,
     section5BValidRespondentNotification,
-    Section5BRespondentNotificationProvenanceLinked]
+    Section5BRespondentNotificationProvenanceLinked,
+    Section5BNotificationFailureIdentityLinked]
 
 /-- A missing provider transmission record leaves electronic-message
 provenance incomplete, without changing the separate statutory failure test. -/
@@ -1830,14 +1831,16 @@ example : Section5BNotificationFailureSourceProvenanceLinked
     section5BRespondentNotificationIdentityFixture,
     section5BNotificationTransmissionRecordFixture,
     section5BValidRespondentNotification,
-    Section5BRespondentNotificationProvenanceLinked]
+    Section5BRespondentNotificationProvenanceLinked,
+    Section5BNotificationFailureIdentityLinked]
 
 /-- A no-notification branch is complete as an explicit absence; it does
 not fabricate a message or transmission record. -/
 example : Section5BNotificationFailureSourceProvenanceLinked
     section5BNotificationFailureNoNoticeFixture := by
   simp [Section5BNotificationFailureSourceProvenanceLinked,
-    section5BNotificationFailureNoNoticeFixture]
+    section5BNotificationFailureNoNoticeFixture,
+    Section5BNotificationFailureIdentityLinked]
 
 example : Section5BNotificationFailure
     { actor := .serviceProvider
