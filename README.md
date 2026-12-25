@@ -1420,3 +1420,8 @@ Exact-head full CI [51760592626](https://github.com/zharia/legal-za-domestic-vio
 Section 17(4) now also has an identity-complete route: the s 2B(4) failure, the 14 April 2023 commencement gate and the qualified adult reporter identity are joined in one record. Regressions reject identity mismatch and an under-18 reporter. Exact-head CI pending.
 
 Section 17(2) now has an identity-complete witness route: the charged person must match both the subpoena/warning subject and the failure-event subject. Mismatch regressions added; exact-head CI pending.
+
+
+## Section 17(4) adult-reporter identity route — accepted
+
+Exact-head full CI [51761330427](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51761330427) passed for code head `7d89cb1a07a09a66721bf9ee3197328ee0c40d85`, including the full Lean build and executable model inventory. The s 17(4) identity-complete route therefore has accepted positive same-identity, identity-mismatch and under-18 reporter regressions.
