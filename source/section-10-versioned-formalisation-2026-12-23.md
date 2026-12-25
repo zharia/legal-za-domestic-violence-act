@@ -61,3 +61,8 @@ A source-to-semantics review found that both versioned s 10 models had named the
 This correction removes the erroneous dependence on the date of the underlying conduct. It does **not** purport to settle every transitional question for an application already pending on 14 April 2023, or an opposition step taken after commencement in a pre-commencement application. The present version selector uses the s 10 application date; pending proceedings that straddle commencement remain an explicit legal-review issue and must not be silently inferred from the date of domestic violence.
 
 Code commits: bf0af10f8a27dcdb1e735ec4cd869afe9d675067 and e7bbd311ab6a032817650e2cd4126aabd34b1762. Exact-head CI [51773109284](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51773109284) is queued; acceptance pending.
+
+
+## Exact-head acceptance — application-date selector
+
+The application-date selector correction passed exact-head full CI in [run 51773324420](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51773324420), code head 75efba06e1fe647800b14bf6725e143d952c71d6. The first run exposed an over-broad verification rename that accidentally changed one unrelated s 17 conduct-date reference; that reference was restored. The corrected exact-head run passed whitespace, proof-hole scan, Lake resolution, full Lean build and executable model inventory. Pending-proceedings transition treatment remains open for legal review.
