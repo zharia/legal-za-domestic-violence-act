@@ -7349,3 +7349,8 @@ The first CI attempt [51855759911](https://github.com/zharia/legal-za-domestic-v
 ### Statutory extension-duration correction — 25 December 2026
 
 Corrected a deeper timing assumption: s 5B(3) permits a further period **not exceeding five ordinary court days**, not invariably five. `Section5BExtensionPermitted` now accepts a positive duration up to five; `Section5BFailureToFurnishInTime` and `Section5BProviderResponseWithinApplicablePeriod` use the actual granted duration (`5 + furtherOrdinaryCourtDays`); the whole-act `ProviderInformationDeadline.Valid` projection is aligned. Added boundary regressions for a two-day extension: day seven is inclusive, day eight is late; zero-day and six-day extensions are rejected. Code head `2416bdbb5a62af9ae8c2499682e8c75824f4f2f0`; exact-head CI [51856098495](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51856098495) queued.
+
+
+### Regulation 21 source-link tightening and syntax correction — 26 December 2026
+
+The first exact-head attempt for the Regulation 21–22 source layer failed at Lean parsing because the Regulation 22 refund predicate was missing a closing parenthesis. Corrected that syntax. A follow-up audit also removed a duplicate distribution-mode enum and bound the source packet directly to the existing `Regulation21ProviderListJoin`: list identity/version, Communications DG publisher/sender, Justice DG recipient, distribution mode and provider-change notice identity now agree with the semantic join. Current code head `0b256baabaa7614c16f5cafafee221d8e4bbca90`; CI [51856166602](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51856166602) queued.
