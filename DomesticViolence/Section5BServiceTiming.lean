@@ -262,6 +262,9 @@ def section5BCalendarFixture (ordinaryDays : Nat) :
 theorem section5BCalendarFixture_valid (ordinaryDays : Nat) :
     (section5BCalendarFixture ordinaryDays).Valid := by
   simp [Section5BCourtDayCalendarEvidence.Valid, section5BCalendarFixture]
+  exact Nat.le_trans
+    (Nat.le_add_right 100 ordinaryDays)
+    (Nat.le_add_right (100 + ordinaryDays) (2 * (ordinaryDays / 5)))
 
 example : Section5BOrdinaryCourtDaysElapsed (section5BCalendarFixture 5) = 5 := by
   decide
