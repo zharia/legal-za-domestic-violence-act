@@ -6811,3 +6811,8 @@ Validated the retained “this Act” definition as one unnumbered parent with n
 ## 25 December 2026 — B1 section 1 “this Act” parent validation
 
 Validated the retained s 1 definition of “this Act” at current working-text line 578 as one unnumbered parent: it includes the regulations. The terminal “and” is a list connector to the following definition, not an independent operative condition. The definition does not itself create, commence or validate regulations; s 19 remains the separate regulation-making power and each regulation retains its own source/version history. Updated the nested register, locator ledger and definition identity crosswalk; no Lean code changed. Source: `source/b1-primary-source-reconciliation-section-1-this-act-2026-12-25.md`. One section 1 parent candidate remains.
+
+
+## 25 December 2026 — B1 section 1 weapon definition parent validated
+
+Validated the “weapon” parent as one unnumbered definition with two sibling alternatives: (a) six incorporated Firearms Control Act s 1 classes; or (b) a residual object outside (a), likely to inflict grievous bodily harm or a dangerous wound if used to commit an assault. The two harm outcomes remain alternatives; the assault-use hypothetical remains attached to the likelihood test. The FCA classification is an external evidence input. Updated the B1 nested register and locator ledger; the dedicated B1 source note already records the hierarchy. Existing `WeaponDefinitionEvidence`/`IsDvaWeapon` and section 18 consumer link are reused; no Lean code or CI claim was added. All section 1 definition-parent candidates in the nested register now have dispositions; the next audit is the section 1 source-unit register integrity and the remaining non-definition source units.
