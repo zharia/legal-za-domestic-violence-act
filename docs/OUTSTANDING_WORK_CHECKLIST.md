@@ -3007,3 +3007,6 @@ Typed variation-instrument continuity is implemented in `DomesticViolence/Electr
 Exact-head CI [51839335377](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51839335377) failed only at executable model inventory after the Lean build passed; the positive variation fixture omitted unfolding of the typed variation predicate. The proof was corrected and the regression set expanded. Corrected code head `496605de0693ef84b8fb84616fd878c26aadfb68` remains **unverified** by full CI. Do not close U-028 or mark the tranche accepted until exact-head full CI passes.
 
 Next: introduce and consume typed service-event identity across original issuance and variation/challenge, grounded in Regulation 20 and Forms 23–27. Preserve actual service, method, timing, non-service and return evidence as separate facts; do not infer service from order issuance.
+
+
+**Section 5B(6)(d) typed variation terms accepted:** exact-head full CI [51839615210](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51839615210) passed for code head `41ec0ee0c8d368acbaf9efc708a50b7f1db3e3b2`, including executable model inventory. Provider application, good-cause decision and outcome-notification event continuity remain open.
