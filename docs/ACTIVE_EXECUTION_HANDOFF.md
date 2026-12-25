@@ -1491,3 +1491,7 @@ The short-extension run [51856098495](https://github.com/zharia/legal-za-domesti
 
 
 Parser correction: the Regulation 21 duplicate distribution-mode comment has been removed; the Regulation 22 refund source predicate now explicitly closes its nested match, evidence conjunction and conditional. Current code head `9cf7a3cd5878cf4532e47bb60a83be41467d0072`; retrieve exact-head CI before proceeding to further source regressions.
+
+### Regulations 21–22 negative regression expansion
+
+Added negative cases for Regulation 21 list-version substitution, missing required change notice, wrong Justice DG, wrong distribution mode and wrong Communications DG. Added Regulation 22 cases for wrong State-payment order, application, refund recipient, refund amount and ledger artifact. Added a positive unpaid-refund-order case with `refundPayment := none` to make explicit that a Form 28 order does not prove payment. Code head `7036e7d67937dcb8be80725019cff2b80fc8f400`; exact-head CI pending. Previous head `9cf7a3cd5878cf4532e47bb60a83be41467d0072` has passed build; model inventory still running.
