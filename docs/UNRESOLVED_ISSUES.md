@@ -1770,3 +1770,7 @@ The initial source-evidence predicates have been added but are not yet verified 
 ### U-028 — Regulations 21–22 source fixture verification
 
 Positive and negative source fixtures have now been added. Regulation 21 covers list publication, distribution, provider change notice and recipient identity. Regulation 22 covers Form 28, underlying State payment, optional actual refund payment and recipient identity. Exact-head CI is pending for `547035bbbdb1f8c1794fd9e6ac719d53015d6287`. Additional source mismatch cases remain outstanding; do not accept the increment until executable inventory passes.
+
+### U-028 s 5B(3) extension-duration semantics — 25 December 2026
+
+The earlier fixed ten-day branch incorrectly assumed every extension was the full five additional days. Corrected to use the actual further period granted, constrained to 1–5 ordinary court days. The failure predicate, Form 18 timestamp/calendar predicate and whole-act deadline projection now agree. Two-day boundary scenarios added. Commit `2416bdbb5a62af9ae8c2499682e8c75824f4f2f0`; exact-head CI [51856098495](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51856098495) queued.
