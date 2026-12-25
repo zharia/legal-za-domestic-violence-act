@@ -7285,3 +7285,8 @@ Run [51853926174](https://github.com/zharia/legal-za-domestic-violence-act/actio
 ### Response-time proof correction — calendar count reduction (25 December 2026)
 
 The follow-up run [51854233211](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51854233211) passed the full module build and left one response-timeliness proof open. The calendar fixture was unfolded before the six-day count hypothesis was applied, so the hypothesis no longer matched the expression in the goal. The proof now unfolds the same fixture in both the validity and count hypotheses before simplifying. Correction commit `fbe6cda4969a142d3af96dc2aaafa83858905714`; exact-head CI pending.
+
+
+### Response-time proof correction — calendar-verified wrapper unfolding (25 December 2026)
+
+Run [51854539506](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51854539506) passed the aggregate build but left the response-timeliness proof open because the failure fixture unfolded only to `section5BCalendarVerifiedFailureFixture 6`; the calendar count/validity hypotheses were for the underlying `section5BCalendarFixture 6`. Added the calendar-verified wrapper fixture to the simp set. Correction commit `f30df15165eef57571391293fdfb5fcd9396ee74`; exact-head CI pending.
