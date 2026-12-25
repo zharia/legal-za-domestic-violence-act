@@ -30117,8 +30117,8 @@ def section3TestCPA50PostArrestFacts : CPA50PostArrestProcedureFacts :=
     courtDeadline := {
       hoursFromArrestToCourt := 48
       broughtAsSoonAsReasonablyPossible := True
-      48HoursExpireOutsideOrdinaryCourtHours := False
-      48HoursExpireOnNonOrdinaryCourtDay := False
+      fortyEightHoursExpireOutsideOrdinaryCourtHours := False
+      fortyEightHoursExpireOnNonOrdinaryCourtDay := False
       broughtByEndOfFirstCourtDay := False
       illnessExtension := {
         physicalConditionPreventsCourtAppearance := False
@@ -30147,8 +30147,8 @@ def section3TestConstitutionSection35PostArrestFacts :
     courtAppearance := {
       hoursFromArrestToCourt := 48
       broughtAsSoonAsReasonablyPossible := True
-      48HoursExpireOutsideOrdinaryCourtHours := False
-      48HoursExpireOnNonOrdinaryCourtDay := False
+      fortyEightHoursExpireOutsideOrdinaryCourtHours := False
+      fortyEightHoursExpireOnNonOrdinaryCourtDay := False
       broughtByEndOfFirstCourtDay := False }
     firstAppearance := {
       firstAppearanceOccurred := True
@@ -30258,7 +30258,7 @@ appearance by the end of the first court day is the alternative deadline. -/
 example : CPA50CourtAppearanceDeadlineCompliant
     { section3TestCPA50PostArrestFacts.courtDeadline with
       hoursFromArrestToCourt := 50
-      48HoursExpireOutsideOrdinaryCourtHours := True
+      fortyEightHoursExpireOutsideOrdinaryCourtHours := True
       broughtByEndOfFirstCourtDay := True } := by
   simp [CPA50CourtAppearanceDeadlineCompliant,
     CPA50IllnessExtensionCompliant, CPA50TransitExtensionCompliant,
@@ -30299,7 +30299,7 @@ example : CPA50CourtAppearanceDeadlineCompliant
 example : ConstitutionSection35CourtAppearanceCompliant
     { section3TestConstitutionSection35PostArrestFacts.courtAppearance with
       hoursFromArrestToCourt := 50
-      48HoursExpireOutsideOrdinaryCourtHours := True
+      fortyEightHoursExpireOutsideOrdinaryCourtHours := True
       broughtByEndOfFirstCourtDay := True } := by
   simp [ConstitutionSection35CourtAppearanceCompliant,
     section3TestConstitutionSection35PostArrestFacts]
