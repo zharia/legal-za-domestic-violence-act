@@ -48,3 +48,8 @@ The discretionary and mandatory arrest predicates now additionally require `Open
 Added negative regressions for unsupported positive suspicion and unsupported positive belief, and strengthened the projection theorems to expose the basis condition. This is an evidential-support invariant for the formal record, not a judicially settled definition of reasonable suspicion or reasonable grounds. The open-textured legal standard remains a human/legal assessment.
 
 **Verification:** exact-head CI pending for the assessment-support increment.
+
+
+## Verification repair — theorem projection shape (25 December 2026)
+
+The first full CI attempt for the new supported-basis predicates built the main modules but failed in the executable model inventory because the strengthened projection theorems still destructured the former shorter conjunction shape. The predicates themselves compiled; the failure was in the theorem projection terms. Rewrote those proofs with explicit `rcases` destructuring so the newly inserted supported-basis component is exposed in the correct position. This correction is committed as `a1406f3beed3a2a2ec96a83e65d503917ce3eaa6`. The exact-head full CI run for the corrected head is pending; the initial failure is not represented as a pass.
