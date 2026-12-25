@@ -6977,3 +6977,6 @@ Added explicit calendar evidence for the s 5B response clock. The new count excl
 ## 25 December 2026 — Section 5B(11)(b) affidavit route completeness
 
 Expanded the false-affidavit offence route enum to cover all four affidavits expressly referenced by s 5B(11)(b): s 5B(1)(b), s 5B(3)(b), s 5B(6)(b) and s 5B(6)(c). The additional-evidence affidavit under s 5B(6)(c) is not conflated with the provider's variation/set-aside application affidavit under s 5B(6)(b). Positive regressions cover each route; a negative case rejects non-material falsity. The enacted paragraph requires falsity in a material respect but does not add a wilfulness element, so none is invented. Exact-head CI pending. Document identity, event continuity and factual falsity remain evidence-level work.
+
+
+**Section 5B(11)(b) verification acceptance — 25 December 2026:** exact-head full CI [51834564323](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51834564323) passed for code head `4c2f7f93f39f227ee3382df8330fa62e16968b72`, including the full Lean build and executable model inventory. All four affidavit sources expressly named in the subsection are now represented separately; the material-falsity requirement is preserved without adding an unstated wilfulness element. Evidence identity and factual falsity remain open.
