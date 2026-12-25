@@ -908,6 +908,7 @@ example : Section5BRemovalCommandEventIdentityLinked
     Section5BRemovalOrderDuty,
     Section5BRemovalCommandIdentityLinked,
     Section5BRemovalCommandNotCompliedWith,
+    section5BValidRemovalChallengeProviderLink,
     section5BRemovalCommandEventFixture,
     section5BOriginalRemovalFailureFixture]
 
@@ -955,6 +956,7 @@ example : Section5BRemovalCommandEventIdentityLinked
     Section5BRemovalOrderVariationEventLinked,
     Section5BRemovalCommandIdentityLinked,
     Section5BRemovalCommandNotCompliedWith,
+    section5BValidRemovalChallengeProviderLink,
     section5BRemovalCommandEventFixture,
     section5BOriginalRemovalFailureFixture]
 
@@ -973,6 +975,7 @@ example : ¬ Section5BRemovalCommandEventIdentityLinked
     Section5BRemovalOrderDuty,
     Section5BRemovalCommandIdentityLinked,
     Section5BRemovalCommandNotCompliedWith,
+    section5BValidRemovalChallengeProviderLink,
     section5BRemovalCommandEventFixture,
     section5BOriginalRemovalFailureFixture]
 
@@ -991,6 +994,7 @@ example : ¬ Section5BRemovalCommandEventIdentityLinked
     Section5BRemovalOrderDuty,
     Section5BRemovalCommandIdentityLinked,
     Section5BRemovalCommandNotCompliedWith,
+    section5BValidRemovalChallengeProviderLink,
     section5BRemovalCommandEventFixture,
     section5BOriginalRemovalFailureFixture]
 
@@ -1021,6 +1025,7 @@ example : ¬ Section5BRemovalCommandEventIdentityLinked
     Section5BRemovalOrderDuty,
     Section5BRemovalCommandIdentityLinked,
     Section5BRemovalCommandNotCompliedWith,
+    section5BValidRemovalChallengeProviderLink,
     section5BRemovalCommandEventFixture,
     section5BOriginalRemovalFailureFixture]
 
@@ -1041,7 +1046,8 @@ example : ¬ Section5BRemovalCommandEventIdentityLinked
         originalOrderIdentity := 401
         variationOrderIdentity := 402
         originalRemovalTermsIdentity := 701
-        operativeRemovalTermsIdentity := 702 }
+        operativeRemovalTermsIdentity := 702
+        challengeLink := section5BValidRemovalChallengeProviderLink }
       assessedRemovalTermsIdentity := 703 } := by
   simp [Section5BRemovalCommandEventIdentityLinked,
     Section5BRemovalOrderIssuanceEventLinked,
@@ -1054,6 +1060,7 @@ example : ¬ Section5BRemovalCommandEventIdentityLinked
     Section5BRemovalOrderVariationEventLinked,
     Section5BRemovalCommandIdentityLinked,
     Section5BRemovalCommandNotCompliedWith,
+    section5BValidRemovalChallengeProviderLink,
     section5BRemovalCommandEventFixture,
     section5BOriginalRemovalFailureFixture]
 
@@ -1074,7 +1081,8 @@ example : ¬ Section5BRemovalCommandEventIdentityLinked
         originalOrderIdentity := 401
         variationOrderIdentity := 402
         originalRemovalTermsIdentity := 701
-        operativeRemovalTermsIdentity := 702 }
+        operativeRemovalTermsIdentity := 702
+        challengeLink := section5BValidRemovalChallengeProviderLink }
       assessedRemovalTermsIdentity := 702 } := by
   simp [Section5BRemovalCommandEventIdentityLinked,
     Section5BRemovalOrderIssuanceEventLinked,
@@ -1087,6 +1095,7 @@ example : ¬ Section5BRemovalCommandEventIdentityLinked
     Section5BRemovalOrderVariationEventLinked,
     Section5BRemovalCommandIdentityLinked,
     Section5BRemovalCommandNotCompliedWith,
+    section5BValidRemovalChallengeProviderLink,
     section5BRemovalCommandEventFixture,
     section5BOriginalRemovalFailureFixture]
 
@@ -1112,6 +1121,7 @@ example : ¬ Section5BRemovalCommandEventIdentityLinked
     Section5BRemovalOrderDuty,
     Section5BRemovalCommandIdentityLinked,
     Section5BRemovalCommandNotCompliedWith,
+    section5BValidRemovalChallengeProviderLink,
     section5BRemovalCommandEventFixture,
     section5BOriginalRemovalFailureFixture]
 
@@ -1132,7 +1142,8 @@ example : ¬ Section5BRemovalCommandEventIdentityLinked
         originalOrderIdentity := 401
         variationOrderIdentity := 402
         originalRemovalTermsIdentity := 701
-        operativeRemovalTermsIdentity := 702 }
+        operativeRemovalTermsIdentity := 702
+        challengeLink := section5BValidRemovalChallengeProviderLink }
       assessedRemovalTermsIdentity := 702 } := by
   simp [Section5BRemovalCommandEventIdentityLinked,
     Section5BRemovalOrderIssuanceEventLinked,
@@ -1145,6 +1156,7 @@ example : ¬ Section5BRemovalCommandEventIdentityLinked
     Section5BRemovalOrderVariationEventLinked,
     Section5BRemovalCommandIdentityLinked,
     Section5BRemovalCommandNotCompliedWith,
+    section5BValidRemovalChallengeProviderLink,
     section5BRemovalCommandEventFixture,
     section5BOriginalRemovalFailureFixture]
 
@@ -1164,7 +1176,8 @@ example : ¬ Section5BRemovalCommandEventIdentityLinked
         originalOrderIdentity := 401
         variationOrderIdentity := 403
         originalRemovalTermsIdentity := 701
-        operativeRemovalTermsIdentity := 702 }
+        operativeRemovalTermsIdentity := 702
+        challengeLink := section5BValidRemovalChallengeProviderLink }
       assessedRemovalTermsIdentity := 702 } := by
   simp [Section5BRemovalCommandEventIdentityLinked,
     Section5BRemovalOrderIssuanceEventLinked,
@@ -1177,6 +1190,7 @@ example : ¬ Section5BRemovalCommandEventIdentityLinked
     Section5BRemovalOrderVariationEventLinked,
     Section5BRemovalCommandIdentityLinked,
     Section5BRemovalCommandNotCompliedWith,
+    section5BValidRemovalChallengeProviderLink,
     section5BRemovalCommandEventFixture,
     section5BOriginalRemovalFailureFixture]
 
@@ -1195,7 +1209,8 @@ example : ¬ Section5BRemovalCommandEventIdentityLinked
         originalOrderIdentity := 401
         variationOrderIdentity := 402
         originalRemovalTermsIdentity := 799
-        operativeRemovalTermsIdentity := 702 }
+        operativeRemovalTermsIdentity := 702
+        challengeLink := section5BValidRemovalChallengeProviderLink }
       assessedRemovalTermsIdentity := 702 } := by
   simp [Section5BRemovalCommandEventIdentityLinked,
     Section5BRemovalOrderIssuanceEventLinked,
@@ -1208,6 +1223,7 @@ example : ¬ Section5BRemovalCommandEventIdentityLinked
     Section5BRemovalOrderVariationEventLinked,
     Section5BRemovalCommandIdentityLinked,
     Section5BRemovalCommandNotCompliedWith,
+    section5BValidRemovalChallengeProviderLink,
     section5BRemovalCommandEventFixture,
     section5BOriginalRemovalFailureFixture]
 
@@ -1227,7 +1243,8 @@ example : ¬ Section5BRemovalCommandEventIdentityLinked
         originalOrderIdentity := 401
         variationOrderIdentity := 402
         originalRemovalTermsIdentity := 701
-        operativeRemovalTermsIdentity := 702 }
+        operativeRemovalTermsIdentity := 702
+        challengeLink := section5BValidRemovalChallengeProviderLink }
       assessedRemovalTermsIdentity := 799 } := by
   simp [Section5BRemovalCommandEventIdentityLinked,
     Section5BRemovalOrderIssuanceEventLinked,
@@ -1240,6 +1257,7 @@ example : ¬ Section5BRemovalCommandEventIdentityLinked
     Section5BRemovalOrderVariationEventLinked,
     Section5BRemovalCommandIdentityLinked,
     Section5BRemovalCommandNotCompliedWith,
+    section5BValidRemovalChallengeProviderLink,
     section5BRemovalCommandEventFixture,
     section5BOriginalRemovalFailureFixture]
 
@@ -1258,6 +1276,7 @@ example : ¬ Section5BRemovalCommandEventIdentityLinked
     Section5BRemovalOrderDuty,
     Section5BRemovalCommandIdentityLinked,
     Section5BRemovalCommandNotCompliedWith,
+    section5BValidRemovalChallengeProviderLink,
     section5BRemovalCommandEventFixture,
     section5BOriginalRemovalFailureFixture]
 
@@ -1295,6 +1314,7 @@ example : ¬ Section5BRemovalCommandEventIdentityLinked
     Section5BRemovalOrderDuty,
     Section5BRemovalCommandIdentityLinked,
     Section5BRemovalCommandNotCompliedWith,
+    section5BValidRemovalChallengeProviderLink,
     section5BValidRemovalChallengeProviderLink,
     section5BRemovalCommandEventFixture,
     section5BOriginalRemovalFailureFixture]
@@ -1334,6 +1354,7 @@ example : ¬ Section5BRemovalCommandEventIdentityLinked
     Section5BRemovalOrderDuty,
     Section5BRemovalCommandIdentityLinked,
     Section5BRemovalCommandNotCompliedWith,
+    section5BValidRemovalChallengeProviderLink,
     section5BValidRemovalChallengeProviderLink,
     section5BRemovalCommandEventFixture,
     section5BOriginalRemovalFailureFixture]
