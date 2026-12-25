@@ -30761,4 +30761,37 @@ example : ¬ CPA50BailPostponementCompliant
       postponementNecessaryInInterestsOfJustice := False } := by
   simp [CPA50BailPostponementCompliant]
 
+
+/-! ## CPA s 50(3): open-ended preservation of other statutory release powers -/
+
+/-- Section 50(3) preserves release on bail under another applicable law. -/
+example : CPA50PostArrestProcedureCompliant
+    { section3TestCPA50PostArrestFacts with
+      releasedBeforeCourt := True
+      earlyReleaseBasis := some .bailUnderOtherLaw } := by
+  simp [CPA50PostArrestProcedureCompliant,
+    CPA50InitialPostArrestCompliant,
+    CPA50Schedule6BailForumCompliant, CPA50BailPostponementCompliant,
+    section3TestCPA50PostArrestFacts]
+
+/-- Section 50(3) preserves release on warning under another applicable law. -/
+example : CPA50PostArrestProcedureCompliant
+    { section3TestCPA50PostArrestFacts with
+      releasedBeforeCourt := True
+      earlyReleaseBasis := some .warningUnderOtherLaw } := by
+  simp [CPA50PostArrestProcedureCompliant,
+    CPA50InitialPostArrestCompliant,
+    CPA50Schedule6BailForumCompliant, CPA50BailPostponementCompliant,
+    section3TestCPA50PostArrestFacts]
+
+/-- Section 50(3) preserves release on written notice under another applicable law. -/
+example : CPA50PostArrestProcedureCompliant
+    { section3TestCPA50PostArrestFacts with
+      releasedBeforeCourt := True
+      earlyReleaseBasis := some .writtenNoticeUnderOtherLaw } := by
+  simp [CPA50PostArrestProcedureCompliant,
+    CPA50InitialPostArrestCompliant,
+    CPA50Schedule6BailForumCompliant, CPA50BailPostponementCompliant,
+    section3TestCPA50PostArrestFacts]
+
 end DomesticViolenceAct
