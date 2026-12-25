@@ -1481,3 +1481,6 @@ Fixtures now exercise the source predicates against the existing semantic joins.
 ### Statutory extension-duration correction — 25 December 2026
 
 The model no longer assumes every granted extension is exactly five days. It now accepts a positive further period up to five days and computes the deadline from the actual period granted. The same calculation is used by the failure predicate, Form 18 response-calendar predicate and whole-act deadline projection. Two-day boundary tests assert day seven timely/day eight late; zero and six days are invalid. Code head `2416bdbb5a62af9ae8c2499682e8c75824f4f2f0`; exact-head CI [51856098495](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51856098495) queued.
+
+
+Regulation 21 source provenance was tightened after review: it now consumes the existing `Regulation21ProviderListJoin` rather than the bare list, and ties list identity/version, sender, recipient, channel and provider-change notice identity to the established join. It reuses `Regulation21ListDistributionMode`. The Regulation 22 predicate's missing closing parenthesis has been corrected. Exact-head CI [51856166602](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51856166602) queued for `0b256baabaa7614c16f5cafafee221d8e4bbca90`.
