@@ -348,3 +348,5 @@ The s 17(2) interface now also has an identity-complete route joining the charge
 ## Section 17(4) adult-reporter identity route — accepted
 
 Exact-head full CI [51761330427](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51761330427) passed for code head `7d89cb1a07a09a66721bf9ee3197328ee0c40d85`, including the full Lean build and executable model inventory. The s 17(4) identity-complete route therefore has accepted positive same-identity, identity-mismatch and under-18 reporter regressions.
+
+AR-076 and AR-077 now also bind the charged actor to the actual publication publisher or the person associated with the court-direction non-compliance event. Positive and negative identity-continuity regressions added. Exact-head CI pending.
