@@ -30848,6 +30848,15 @@ def section3TestCPASection60BailLink : Section3CPASection60BailLink :=
       evidenceSatisfiesExceptionalCircumstances := True
       exceptionalCircumstancesInInterestsOfJusticePermitRelease := True
       bailGranted := True }
+    generalRiskGrounds := {
+      accusedIdentity := 44
+      bailGranted := True
+      likelyToEndangerSafetyOfPublicOrVictimOrParticularPerson := False
+      likelyToCommitSchedule1Offence := False
+      likelyToEvadeTrial := False
+      likelyToInfluenceOrIntimidateWitnessOrConcealOrDestroyEvidence := False
+      likelyToUndermineCriminalJusticeSystem := False
+      exceptionalLikelihoodToDisturbPublicOrderOrUnderminePublicPeaceOrSecurity := False }
     dvaRiskFactors := {
       accusedIdentity := 44
       pastConductShowsDispositionToOffendAgainstPersonInDomesticRelationship := True
@@ -30865,10 +30874,13 @@ example : Section3CPASection60BailLinkedCompliant
       section3TestArrestExecutionLink,
       section3TestPeaceOfficerArrestLink,
       IsDvaPeaceOfficer, OpenTexturedEvidenceBasis.Supported]
-  exact ⟨hExecution, by rfl, by rfl, by rfl,
+  exact ⟨hExecution, by rfl, by rfl, by rfl, by rfl,
     by simp [CPASection60SafetyConsiderationsCompliant,
       section3TestCPASection60BailLink],
     by simp [CPASection60Schedule6BailCompliant,
+      section3TestCPASection60BailLink],
+    by simp [CPASection60BailGrantCompliant,
+      CPASection60InterestsOfJusticeProhibitRelease,
       section3TestCPASection60BailLink]⟩
 
 /-- Available pre-trial services reports must be considered under s 60(2A)(a). -/
@@ -30905,6 +30917,34 @@ example : CPASection60Schedule6BailCompliant
       evidenceSatisfiesExceptionalCircumstances := False
       exceptionalCircumstancesInInterestsOfJusticePermitRelease := False } := by
   simp [CPASection60Schedule6BailCompliant,
+    section3TestCPASection60BailLink]
+
+/-- Bail cannot be granted where the s 60(4)(a) safety ground is
+established. -/
+example : ¬ CPASection60BailGrantCompliant
+    { section3TestCPASection60BailLink.generalRiskGrounds with
+      likelyToEndangerSafetyOfPublicOrVictimOrParticularPerson := True } := by
+  simp [CPASection60BailGrantCompliant,
+    CPASection60InterestsOfJusticeProhibitRelease,
+    section3TestCPASection60BailLink]
+
+/-- Bail cannot be granted where the likelihood of evading trial is
+established under s 60(4)(b). -/
+example : ¬ CPASection60BailGrantCompliant
+    { section3TestCPASection60BailLink.generalRiskGrounds with
+      likelyToEvadeTrial := True } := by
+  simp [CPASection60BailGrantCompliant,
+    CPASection60InterestsOfJusticeProhibitRelease,
+    section3TestCPASection60BailLink]
+
+/-- If bail is not granted, an established risk ground does not create a
+false failure in the bail-grant predicate. -/
+example : CPASection60BailGrantCompliant
+    { section3TestCPASection60BailLink.generalRiskGrounds with
+      bailGranted := False
+      likelyToEndangerSafetyOfPublicOrVictimOrParticularPerson := True } := by
+  simp [CPASection60BailGrantCompliant,
+    CPASection60InterestsOfJusticeProhibitRelease,
     section3TestCPASection60BailLink]
 
 /-- Past-conduct disposition to offend against a person in a domestic
