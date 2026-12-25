@@ -28586,4 +28586,61 @@ example : ¬ Section17VersionedAdultReportingOffenceIdentityCommitted {
     Section2BFailureOffence, Section2BReportingEpistemicTrigger,
     IsDvaAdultReporter, LegalDateBefore]
 
+
+/-! ## Section 17(2) — witness and failure-event identity continuity -/
+
+/-- A s 17(2) route accepts only where the charged witness, subpoena or
+warning subject, and failure-event subject are the same identified person. -/
+example : Section17VersionedWitnessOffenceIdentityCommitted {
+    conductDate := ⟨2023,4,14⟩
+    witnessFacts := {
+      personSubpoenaedUnderSubsection1 := True
+      personWarnedUnderSubsection2 := False
+      failsToAttendOrRemainAtProceedings := True
+      failsToAppearAtAdjournedProceedings := False
+      failsToRemainAtAdjournedProceedings := False
+      failsToProduceSpecifiedSubpoenaedMaterial := False }
+    chargedWitnessIdentity := 71
+    compulsionSubjectIdentity := 71
+    failureEventSubjectIdentity := 71 } := by
+  simp [Section17VersionedWitnessOffenceIdentityCommitted,
+    Section17Subsections2to4Applicable, Section17WitnessOffence,
+    Section5AWitnessOffence, LegalDateBefore]
+
+/-- A valid subpoena or warning for one person cannot support a charge
+against a different witness. -/
+example : ¬ Section17VersionedWitnessOffenceIdentityCommitted {
+    conductDate := ⟨2023,4,14⟩
+    witnessFacts := {
+      personSubpoenaedUnderSubsection1 := True
+      personWarnedUnderSubsection2 := False
+      failsToAttendOrRemainAtProceedings := True
+      failsToAppearAtAdjournedProceedings := False
+      failsToRemainAtAdjournedProceedings := False
+      failsToProduceSpecifiedSubpoenaedMaterial := False }
+    chargedWitnessIdentity := 72
+    compulsionSubjectIdentity := 71
+    failureEventSubjectIdentity := 72 } := by
+  simp [Section17VersionedWitnessOffenceIdentityCommitted,
+    Section17Subsections2to4Applicable, Section17WitnessOffence,
+    Section5AWitnessOffence, LegalDateBefore]
+
+/-- A failure event attributed to another person cannot be transferred
+to the witness who received the subpoena or warning. -/
+example : ¬ Section17VersionedWitnessOffenceIdentityCommitted {
+    conductDate := ⟨2023,4,14⟩
+    witnessFacts := {
+      personSubpoenaedUnderSubsection1 := True
+      personWarnedUnderSubsection2 := False
+      failsToAttendOrRemainAtProceedings := True
+      failsToAppearAtAdjournedProceedings := False
+      failsToRemainAtAdjournedProceedings := False
+      failsToProduceSpecifiedSubpoenaedMaterial := False }
+    chargedWitnessIdentity := 71
+    compulsionSubjectIdentity := 71
+    failureEventSubjectIdentity := 73 } := by
+  simp [Section17VersionedWitnessOffenceIdentityCommitted,
+    Section17Subsections2to4Applicable, Section17WitnessOffence,
+    Section5AWitnessOffence, LegalDateBefore]
+
 end DomesticViolenceAct
