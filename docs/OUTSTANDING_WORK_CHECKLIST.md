@@ -2631,3 +2631,5 @@ Added an identity-complete versioned s 17(3) interface joining commencement, the
 The s 17(3) actor-complete wrapper has been moved after its actor-route dependency following a Lean declaration-order failure. Exact-head CI pending.
 
 The s 17(3) actor-complete route now proves actor-specific penalty selection follows the identity-linked actor class in the offence facts. Exact-head CI pending.
+
+Added a positive s 17(3) employee-identity regression: distinct employee/provider identities are linked through employment, and the employee penalty profile is selected. Exact-head CI pending.
