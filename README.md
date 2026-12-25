@@ -1399,3 +1399,5 @@ Exact-head full CI [51759596207](https://github.com/zharia/legal-za-domestic-vio
 Added an offence-class/conviction-history selector for section 17(1), with regressions confirming the distinct paragraph (a) five-/ten-year bands and the shared paragraphs (b)–(d) two-/four-year bands. Exact-head CI pending.
 
 A Lean block-comment delimiter in the new penalty-selector documentation was corrected; no model semantics changed. Corrected exact-head CI pending.
+
+A second Lean comment-delimiter collision in the new regression descriptions was corrected; the penalty selector and expected values are unchanged. Corrected exact-head CI pending.
