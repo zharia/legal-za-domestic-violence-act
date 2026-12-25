@@ -1,3 +1,13 @@
+## Latest source-to-semantics reconciliation — section 2 (25 December 2026)
+
+Completed a bounded B1 source-unit reconciliation for DVA section 2. The hierarchy is now explicit: one unnumbered opening clause establishes the SAPS-member duty-holder and incident/timing trigger; paragraphs (a), (b) and (c) are sibling operative units. The historical version is also explicit: Act 14/2021 s 3 substitutes **paragraph (c) only**, effective 14 April 2023; the opening clause and paragraphs (a)–(b) remain in force without that substitution.
+
+The B1 ledger now records the opening clause and all three paragraph units against the existing `Section2AssistanceAssessment` model. AR-001 has been updated to include the opening clause rather than representing the rule as paragraphs alone. Existing proof and regression coverage is retained; no statutory predicate was weakened or changed.
+
+Source note: [section 2 primary-source unit and version reconciliation](source/section-2-primary-source-unit-reconciliation-2026-12-25.md).
+
+**Boundary still open:** prescribed notice content and delivery manner require delegated-instrument reconciliation; “reasonably possible” remains an attributed assessment rather than an automated legal conclusion; independent legal review remains separate.
+
 ## Latest formalisation increment — section 17(1)(d) declaration occurrence evidence (25 December 2026)
 
 Added negative regressions rejecting an unissued direction even when its identifiers match, and rejecting a valid issued direction where actual failure to comply is absent. Existing tests retain court-identity and versioned statutory-scope checks. Exact-head CI pending.
