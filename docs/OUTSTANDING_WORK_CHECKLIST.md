@@ -3281,3 +3281,7 @@ Run [51854539506](https://github.com/zharia/legal-za-domestic-violence-act/actio
 - [x] Form 22 requested-relief mismatch rejected.
 - [ ] Exact-head CI for `e25ccebc8caf35d57144d4f3a5a0ec5cf4abb1a8` and executable inventory.
 - [ ] Add explicit wrong direction/provider and wrong outcome/application identity regressions if not already covered by the composite source-link negative suite.
+
+### F — Form 19/Form 22 extension-decision source provenance
+
+Added source evidence for the Form 19 application/affidavit and Form 22 outcome/service return, plus an eleven-day post-extension scenario tied to the same direction, provider, application and service event. The extended wrapper correlates the Form 22 outcome with the failure assessment; the base projection no longer accepts an unproven extension/cancellation route. Commit `dbb3119ad7e7b57155c688afb6fa84cc1547b4d9`; exact-head CI [51855406413](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51855406413) queued.
