@@ -1160,7 +1160,10 @@ def Section3AssistanceArrestLinkedCompliant
   Section3AssistanceDefinitionLinkedCompliant link.assistance ∧
     (Section3MayArrest link.arrestFacts ∨ Section3MustArrest link.arrestFacts) ∧
     link.assistance.facts.peaceOfficerIdentity =
-      link.arrestFacts.peaceOfficerIdentity
+      link.arrestFacts.peaceOfficerIdentity ∧
+    (∃ incidentIdentity,
+      link.assistance.facts.incidentIdentity = some incidentIdentity ∧
+      link.arrestFacts.incidentIdentity = some incidentIdentity)
 
 theorem section3_assistance_actor_is_contemplated_in_subsection_one_or_two
     (link : Section3AssistanceArrestLink)
@@ -1173,14 +1176,31 @@ theorem section3_assistance_and_arrest_share_officer_identity
     (h : Section3AssistanceArrestLinkedCompliant link) :
     link.assistance.facts.peaceOfficerIdentity =
       link.arrestFacts.peaceOfficerIdentity :=
-  h.2.2
+  h.2.2.1
+
+theorem section3_assistance_and_arrest_share_incident_identity
+    (link : Section3AssistanceArrestLink)
+    (h : Section3AssistanceArrestLinkedCompliant link) :
+    ∃ incidentIdentity,
+      link.assistance.facts.incidentIdentity = some incidentIdentity ∧
+      link.arrestFacts.incidentIdentity = some incidentIdentity :=
+  h.2.2.2
 
 theorem section3_assistance_rejects_different_arresting_officer
     (link : Section3AssistanceArrestLink)
     (h : Section3AssistanceArrestLinkedCompliant link)
     (hMismatch : link.assistance.facts.peaceOfficerIdentity ≠
       link.arrestFacts.peaceOfficerIdentity) : False :=
-  hMismatch h.2.2
+  hMismatch h.2.2.1
+
+theorem section3_assistance_rejects_different_incident
+    (link : Section3AssistanceArrestLink)
+    (h : Section3AssistanceArrestLinkedCompliant link)
+    (hMismatch :
+      link.assistance.facts.incidentIdentity ≠
+        link.arrestFacts.incidentIdentity) : False := by
+  rcases h.2.2.2 with ⟨incidentIdentity, hAssistance, hArrest⟩
+  exact hMismatch (hAssistance.trans hArrest.symm)
 
 /-- A service event under the Act is performed by one of the three
 statutory actors. The selected actor's section 1 qualification is linked to
