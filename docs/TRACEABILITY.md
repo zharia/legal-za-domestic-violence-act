@@ -3046,3 +3046,5 @@ The respondent service source proof retains the Regulation 23 respondent-absent 
 Regulation 23 source provenance accepted at `fc950244cd57a68eee5dd97296712eeeae38a53a` (CI [51857869220](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51857869220)). Regulation 24 now has a party-specific Form 31/Form 32 and service-return source model; complainant and respondent service events/returns are kept distinct. Exact-head CI pending.
 
 Regulation 24 alternative-service source mapping now distinguishes Form 40 non-service return, Form 41 request, Form 42 court authorisation and immediate requester notification. Forms 40/41 are tied to ICMS/repository capture; Form 42 is tied to the court record. Exact-head verification pending.
+
+Regulation 24 alternative-service source predicate declaration order corrected; exact-head verification pending.
