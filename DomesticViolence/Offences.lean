@@ -883,6 +883,38 @@ def Section17VersionedPenaltyAllowed
     Section17PenaltyMatches f.penalty
       (Section17AmendedPenaltyForParagraph f.paragraph f.convictionHistory))
 
+/-- Map the offence class to the statutory penalty paragraph. -/
+def Section17OffenceParagraphFor :
+    Section17Subsection1Offence → Section17OffenceParagraph
+  | .contraventionOfSection7OrderTerm => .paragraphA
+  | .identityRevealingPublicationUnderSection11_2_a => .paragraphB
+  | .failureToComplyWithSection11_2_bDirection => .paragraphC
+  | .wilfullyFalseMaterialStatementInAffidavitOrDeclaration => .paragraphD
+
+/-- Integrated subsection (1) offence and penalty record. The offence class,
+offence date and conviction history jointly determine the only accepted
+penalty profile. -/
+structure Section17VersionedSubsection1OffencePenaltyFacts where
+  conductDate : Section17EffectiveDate
+  offenceFacts : Section17Subsection1Facts
+  convictionHistory : Section17ConvictionHistory
+  penalty : Section17PenaltyMaximum
+
+def Section17VersionedSubsection1OffencePenaltyAllowed
+    (f : Section17VersionedSubsection1OffencePenaltyFacts) : Prop :=
+  Section17Subsection1OffenceCommitted f.offenceFacts ∧
+    Section17VersionedPenaltyAllowed {
+      offenceDate := f.conductDate
+      paragraph := Section17OffenceParagraphFor f.offenceFacts.offence
+      convictionHistory := f.convictionHistory
+      penalty := f.penalty }
+
+theorem section17_versioned_penalty_requires_offence
+    (f : Section17VersionedSubsection1OffencePenaltyFacts)
+    (h : Section17VersionedSubsection1OffencePenaltyAllowed f) :
+    Section17Subsection1OffenceCommitted f.offenceFacts :=
+  h.1
+
 theorem section17_original_false_statement_affidavit_route
     (f : Section17OriginalFalseStatementFacts)
     (hDate : f.conductDate = ⟨2023,4,13⟩)
