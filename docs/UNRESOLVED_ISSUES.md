@@ -1521,3 +1521,6 @@ The first identity-linked implementation used proposition-level list membership 
 
 
 **Section 5B(11)(a) actor/provider identity increment — 25 December 2026:** added `Section5BFailureToFurnishIdentityLink`, joining the provider named in the direction, provider actually served, provider whose response is assessed, and the actor's provider relationship. The identity-bound predicate feeds a new s 17(3) projection. Positive provider and employee routes and negative wrong-served-provider and unlinked-employee routes added. Exact-head Lean build passed in [run 51837372543](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51837372543); executable model inventory is still running, so this increment is not yet accepted.
+
+
+**Section 5B(11)(a) actor/provider identity verification accepted — 25 December 2026:** exact-head full CI [51837372543](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51837372543) passed for code head `90576f354a81a73c82ec4e1c08abcea491e249f2`, including executable model inventory. The identity-bound s 17(3) route now distinguishes the directed, served and assessed provider and qualifies provider/employee actors. U-028 remains open for documentary provenance and full subsection scenario assurance.
