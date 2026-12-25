@@ -1,0 +1,47 @@
+# Section 17 — original Act 116 of 1998 source collation
+
+**Review date:** 25 December 2026  
+**Primary source:** Domestic Violence Act 116 of 1998, GG 19537, 2 December 1998, printed p. 18.  
+**Official source:** [Parliament-hosted Gazette PDF](https://www.parliament.gov.za/storage/app/media/Acts/1998/Act_116_of_1998_Domestic_Violence_Act.pdf), printed p. 18 (PDF page 10).
+
+## Original statutory structure
+
+The original section 17 was one unnumbered section with paragraphs (a)–(d). It did **not** contain subsection (1), the later penalty subparagraphs (i) and (ii), or subsections (2)–(4).
+
+The original offence routes were:
+- paragraph (a): contravention of a prohibition, condition, obligation or order imposed under section 7;
+- paragraph (b): contravention of section 11(2)(a);
+- paragraph (c): failure to comply with a direction under section 11(2)(b);
+- paragraph (d): a wilfully false statement in a material respect in an affidavit referred to section 8(4)(a).
+
+The offence and penalty sentence applied two classes:
+- paragraph (a): fine or imprisonment not exceeding five years, or both;
+- paragraphs (b), (c) and (d): fine or imprisonment not exceeding two years, or both.
+
+The original provision had no separate first-conviction and second-or-subsequent-conviction bands. It also had no offence/penalty routes for the later s 5A(3), s 5B(11)(a)–(d) or s 2B(4) references.
+
+## Textual lineage preserved
+
+The original Gazette paragraph (d) reads **“in an affidavit referred to section 8(4)(a)”**. The later Act 14 of 2021 whole-section substitution uses **“in an affidavit referred to in section 8(4)(a)”**. The added “in” belongs to the replacement text; the original wording is not silently normalised in this historical record.
+
+Act 14 of 2021 s 22 substituted section 17 in full. Its replacement:
+- numbered the principal offence provision as subsection (1);
+- retained paragraphs (a)–(d), with the affidavit-only paragraph (d) at that stage;
+- introduced separate first and repeat conviction bands under subsection (1)(i) and (ii);
+- inserted subsections (2), (3) and (4), with cross-references to ss 5A(3), 5B(11)(a)–(d) and 2B(4).
+
+Act 15 of 2023 s 19 later substituted only s 17(1)(d), adding the declaration relating to any application contemplated in the Act. That amendment took effect on 3 April 2024.
+
+## Formalisation cross-check
+
+The current Lean model preserves the historical distinction:
+- `Section17OriginalFalseStatementOffenceCommitted` accepts only the affidavit route before 14 April 2023.
+- `Section17FalseStatementVersionedOffenceCommitted` models the Act 14 affidavit-only route from 14 April 2023 and the Act 15 declaration alternative from 3 April 2024.
+- `Section17OriginalPenaltyForParagraph` preserves the original five-year/two-year penalty classes without repeat-conviction bands.
+- `Section17VersionedPenaltyAllowed` and the integrated `Section17VersionedSubsection1OffencePenaltyAllowed` enforce the historical/current penalty boundary by date, offence class and conviction history.
+
+Exact-head full CI [51763297068](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51763297068) passed for the integrated offence/date/penalty implementation, including the declaration commencement regressions.
+
+## Scope and limits
+
+This is a focused historical source collation for section 17, not a character-by-character redline of the principal Act. The original Gazette locator and the page text above are the controlling historical reference for this section. The Act-wide A1 source-authority programme, remaining B1 source-unit reconciliation, full element-by-element legal-semantic review and independent South African legal review remain open.
