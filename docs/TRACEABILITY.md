@@ -2676,3 +2676,18 @@ The s 17(1)(b) model now uses `Section17IdentityPublicationEvent`, binding the a
 
 
 **Combined code verification:** code head `67a95ffc0d7e9756c59c4a2662b14e9f371fbbaf` passed full Lean build and executable inventory in [CI run 51771861073](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51771861073). B1 nested register: 678 unique IDs; B1 locator ledger: 663 rows.
+
+
+## CPA s 60(11B) — expanded bail disclosure interface (25 December 2026)
+
+| Source provision | Lean declaration | Coverage / status |
+|---|---|---|
+| CPA s 60(11B)(a)(i) | `CPASection60_11B_DisclosureFacts.previousConvictionStatusDisclosed` | Prior-conviction status; implemented, exact-head CI running |
+| CPA s 60(11B)(a)(ii) | `pendingChargesStatusDisclosed`, `bailStatusForPendingChargesDisclosed` | Pending charges and bail status for those charges; implemented, exact-head CI running |
+| CPA s 60(11B)(a)(iii) | DVA, PHA and similar-order fields in `CPASection60_11B_DisclosureFacts` | DVA s 5/s 6, PHA s 3/s 9 and other-law similar orders; whether issued and, conditionally, whether still in force; implemented, exact-head CI running |
+| CPA s 60(11B)(a)(iv) | Four distinct correctional-status disclosure fields | Correctional supervision, day parole, parole and medical parole; implemented, exact-head CI running |
+| CPA s 60(11B)(b) | `cpa_60_11b_counsel_submission_requires_accused_declaration` | Written/oral counsel submission requires court to require accused declaration; implemented, exact-head CI running |
+| CPA s 60(11B)(c) | Trial-record and testimony fields plus projection theorem | Paragraph (a) information excluded, remainder of bail record forms part of trial record; testimony warning/admissibility; implemented, exact-head CI running |
+| CPA s 60(11B)(d) | `cpa_60_11b_wilful_noncompliance_triggers_offence` | Wilful non-disclosure/false information offence trigger; maximum imprisonment represented as 24 months; implemented, exact-head CI running |
+
+The composite `Section3CPASection60_11B_Link` ties the expanded disclosure facts to the section 3 arrest execution and existing bail-path accused identity. This expanded interface is not yet a migration of every legacy DVA-only consumer.
