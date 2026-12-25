@@ -1,3 +1,9 @@
+## Latest formalisation increment — section 18B(2)(f)–(g) shelter identity linkage and regression repair (25 December 2026)
+
+The shelter model binds every service scope to a designated-accredited shelter identity, and binds standards and minimum conditions to the same shelter/scope pair. A follow-on regression correction replaced a failing `decide` proof over unreduced record projections with simplification over the explicit predicates. The preceding implementation commit also made non-empty scope coverage explicit. The first exact-head CI exposed the proof issue after the Lean module build succeeded; the corrected exact-head workflow is pending. No CI pass is claimed yet.
+
+Source notes: [shelter identity linkage](source/section-18b-2-f-g-shelter-designated-identity-link-2026-12-25.md); [regression correction](source/section-18b-shelter-governance-regression-correction-2026-12-25.md).
+
 ## Latest formalisation increment — section 18B(2)(f)–(g) shelter identity linkage (25 December 2026)
 
 Every shelter service scope is now attached to a shelter identity within the directive's designated-accredited-shelter class. Service-standard and minimum-condition records carry the same shelter/scope pair, preventing one shelter's records from satisfying another's. Accreditation criteria remain an external qualification input; no substantive standards are invented. Exact-head full CI pending.
