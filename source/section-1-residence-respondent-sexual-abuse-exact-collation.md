@@ -106,3 +106,12 @@ The current definition is one retained-identity parent at working-text lines 509
 The source structure is therefore: one parent/shared gateway → two alternative labelled children (a)/(b) → one trailing common object continuation. The third-party-use branch does not remove the domestic-relationship gateway for the respondent. The third-party actor's own qualification remains separately governed by the “third party actor” definition and s 1(2)(c) attribution; it does not make the actor a respondent merely by being used.
 
 **B1 validated:** parent, shared gateway, two sibling alternatives and common object continuation are reconciled to Act 14/2021 s 2, GG 45824 printed p. 16. Original wording is preserved in the exact collation above (GG 19537 printed p. 6). No Lean code changed in this source-hierarchy increment.
+
+
+## B1 source-hierarchy disposition — “sexual abuse” (25 December 2026)
+
+The current definition is one retained-identity, unnumbered parent at working-text lines 518–520, with no labelled paragraph or subparagraph children. The 2021 replacement retains the original conduct descriptors—abuses, humiliates, degrades or otherwise violates the complainant's sexual integrity—and adds a concluding clarification: the conduct qualifies irrespective of whether it constitutes a sexual offence under the Criminal Law (Sexual Offences and Related Matters) Amendment Act, 2007. This concluding phrase is a qualification within the same definition parent, not a separate child route.
+
+The added wording must not be inverted into a requirement that the conduct constitute a sexual offence. Nor does it eliminate the definition's requirement that the conduct violate the complainant's sexual integrity. It clarifies the independence of the DVA definition from the criminal-offence classification under the named statute.
+
+**B1 validated:** one retained-identity definition parent; no labelled children; one concluding clarification. Primary anchors: original Act 116/1998, GG 19537 printed p. 6; Act 14/2021 s 2, GG 45824 printed p. 16; commencement 14 April 2023. No Lean code changed in this source-hierarchy increment.
