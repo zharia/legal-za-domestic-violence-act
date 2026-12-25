@@ -2916,3 +2916,8 @@ The existing electronic-notice provenance model remains a separate second leg: `
 Added negative regressions for a wrong furnishing-record court reference, wrong court-file information-item identity, and wrong furnishing provider. Existing positive and negative notification-message provenance regressions remain. The statutory offence projection remains based on the statutory failure/identity predicate, not on the existence of evidence artifacts; source provenance is an evidential continuity layer and does not alter the substantive offence elements. No delivery/read receipt is inferred.
 
 **Verification status:** Lean build and model inventory were running for commit `16311d718b5ffc4aa4cac633a023904a98b36957` when the additional negative regression commit `015c681e1252e70e1a0faa8fd464bfe587de51a3` was added. Exact-head verification of the latter remains pending. Do not mark this increment complete until its exact-head CI passes.
+
+
+## 25 December 2026 — Form 23/Form 27 instrument-copy trace
+
+The Regulation 20 Form 23 identity link now requires order-artifact, communication and removal-term identity continuity through order, return and capture. The Form 27 identity link similarly requires variation-artifact, communication and operative-removal-term continuity through variation instrument, return and capture. Exact-head CI [51848656534](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51848656534) passed. These links do not prove authenticity. Next: add authoritative source-record provenance to the existing court-day calendar evidence for U-028.
