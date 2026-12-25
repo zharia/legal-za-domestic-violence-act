@@ -3736,3 +3736,8 @@ Add a source-evidence layer that separately identifies the Form 34 affidavit and
 - [x] Require transaction identity absent where payment has not occurred.
 - [x] Add negative missing-transaction regression and update all fixtures.
 - [ ] Exact-head CI for `80238eed1215cabbd4f24d6d12806d4b3aa1625e`, `a9a47d686c03c15933f19adf57269f7eb9184920`, `a17512440df84cad848c1c116397da7dcdcb21b3`.
+
+
+- [x] Remove Reg 22 no-refund forward reference by declaring a source-specific join fixture before its source tests.
+- [x] Use that fixture in both positive and negative no-refund proofs.
+- [ ] Exact-head CI for `2d9eb7a51269407348d7e5020db35952a1f085eb` and `1acf0ca678d8dd276c6574766f14f9c57602bcda`.
