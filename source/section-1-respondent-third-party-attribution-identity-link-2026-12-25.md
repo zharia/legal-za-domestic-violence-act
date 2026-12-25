@@ -44,3 +44,8 @@ Exact-head full CI for the combined implementation is pending. The executable in
 ## Boundaries and remaining work
 
 The composite joins statutory identity and attribution routes; it does not establish the truth of the underlying allegations, authenticate a real-world actor, or determine the evidence required by a court. The s 1(2)(a) Protection from Harassment Act remedy and s 1(2)(b) simultaneous-application rule remain separate unimplemented A5 work. Independent South African legal review remains a separate gate.
+
+
+## B1 register reconciliation — 25 December 2026
+
+The source hierarchy for the respondent, third-party actor, weapon, public-health-establishment official and s 1(2)(a)–(c) units has also been reconciled against the existing exact Gazette collation records. The 15 affected rows in both source/b1-nested-source-unit-register-2026-12-23.md and source/b1-source-unit-locator-ledger-2026-12-23.md now record their parent/child structure, cumulative versus alternative legal effect, Gazette locator and source-note pointer. The s 1(2)(a) and (b) rows are source-reconciled only; their semantic models remain open. The s 1(2)(c) row points to the composite attribution implementation. This is a bounded source-register update, not closure of all section 1 units or the wider B1 gate.
