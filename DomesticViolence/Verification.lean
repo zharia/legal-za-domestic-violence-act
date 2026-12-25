@@ -31064,7 +31064,19 @@ def section3TestCPASection60BailLink : Section3CPASection60BailLink :=
       releaseBySection60_13_bGuaranteeConsidered := False
       abilityToPayDeterminedAble := True
       appropriateMonetarySumAndConditionsConsidered := True }
-    riskFactorCatalogue := section3TestCPASection60BailRiskCatalogue }
+    riskFactorCatalogue := section3TestCPASection60BailRiskCatalogue
+    unopposedBailReasons := {
+      accusedIdentity := 44
+      prosecutorDoesNotOpposeBail := False
+      chargedWithSchedule6Offence := False
+      chargedWithSchedule5ButNotSchedule6Offence := False
+      offenceContemplatedInSection59_1_a_ii_or_iii := False
+      reasonsForNotOpposingPlacedOnRecord := False }
+    informationOrder := {
+      accusedIdentity := 44
+      courtLacksReliableOrSufficientInformationOrEvidence := False
+      courtLacksImportantInformationForBailDecision := False
+      presidingOfficerOrdersInformationOrEvidencePlacedBeforeCourt := False } }
 
 example : Section3CPASection60BailLinkedCompliant
     section3TestCPASection60BailLink := by
@@ -31097,7 +31109,54 @@ example : Section3CPASection60BailLinkedCompliant
     by rfl,
     by simp [CPASection60BailRiskFactorCatalogueCompliant,
       section3TestCPASection60BailLink,
-      section3TestCPASection60BailRiskCatalogue]⟩
+      section3TestCPASection60BailRiskCatalogue],
+    by rfl,
+    by simp [CPASection60UnopposedBailReasonsCompliant,
+      section3TestCPASection60BailLink],
+    by rfl,
+    by simp [CPASection60InformationOrderCompliant,
+      section3TestCPASection60BailLink]⟩
+
+/-- Where the prosecutor does not oppose bail in a Schedule 6 matter,
+the reasons for not opposing must be placed on record. -/
+example : ¬ CPASection60UnopposedBailReasonsCompliant
+    { accusedIdentity := 44
+      prosecutorDoesNotOpposeBail := True
+      chargedWithSchedule6Offence := True
+      chargedWithSchedule5ButNotSchedule6Offence := False
+      offenceContemplatedInSection59_1_a_ii_or_iii := False
+      reasonsForNotOpposingPlacedOnRecord := False } := by
+  simp [CPASection60UnopposedBailReasonsCompliant]
+
+/-- The s 60(2)(d) record-of-reasons duty does not activate where the
+prosecutor opposes bail. -/
+example : CPASection60UnopposedBailReasonsCompliant
+    { accusedIdentity := 44
+      prosecutorDoesNotOpposeBail := False
+      chargedWithSchedule6Offence := True
+      chargedWithSchedule5ButNotSchedule6Offence := False
+      offenceContemplatedInSection59_1_a_ii_or_iii := False
+      reasonsForNotOpposingPlacedOnRecord := False } := by
+  simp [CPASection60UnopposedBailReasonsCompliant]
+
+/-- If the court lacks reliable or sufficient bail information, s 60(3)
+requires the presiding officer to order that the information or evidence
+be placed before the court. -/
+example : ¬ CPASection60InformationOrderCompliant
+    { accusedIdentity := 44
+      courtLacksReliableOrSufficientInformationOrEvidence := True
+      courtLacksImportantInformationForBailDecision := False
+      presidingOfficerOrdersInformationOrEvidencePlacedBeforeCourt := False } := by
+  simp [CPASection60InformationOrderCompliant]
+
+/-- Where the court has sufficient and important information, s 60(3)
+does not manufacture an information-order duty. -/
+example : CPASection60InformationOrderCompliant
+    { accusedIdentity := 44
+      courtLacksReliableOrSufficientInformationOrEvidence := False
+      courtLacksImportantInformationForBailDecision := False
+      presidingOfficerOrdersInformationOrEvidencePlacedBeforeCourt := False } := by
+  simp [CPASection60InformationOrderCompliant]
 
 /-- The s 60(5) factors are permissive: the court need not consider
 every available factor, and an empty catalogue of considered factors is
