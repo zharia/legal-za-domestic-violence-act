@@ -1784,3 +1784,5 @@ The latest run [51856098495](https://github.com/zharia/legal-za-domestic-violenc
 
 
 The Regulation 21–22 source model's parser errors have been corrected at `9cf7a3cd5878cf4532e47bb60a83be41467d0072`. This does not constitute acceptance; full Lean build and executable model inventory remain required.
+
+The Regulation 21–22 source regression suite now covers the main list publication/distribution identities and refund/payment identities, including the important case where an order exists but payment evidence does not. Exact-head CI is pending for `7036e7d67937dcb8be80725019cff2b80fc8f400`; do not accept until executable inventory passes.
