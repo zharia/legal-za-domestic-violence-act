@@ -265,17 +265,17 @@ structure ConstitutionSection35DetentionRightsFacts where
   rightToChooseAndConsultLegalPractitionerRespected : Prop
   legalPractitionerRightPromptlyExplained : Prop
   substantialInjusticeWouldOtherwiseResultWithoutLegalAid : Prop
-  stateLegalPractitionerAssignedWhenRequired : Prop
+  stateLegalPractitionerAssignedAtStateExpenseWhenRequired : Prop
   stateLegalAidRightPromptlyExplainedWhenRequired : Prop
   canChallengeLawfulnessInPersonBeforeCourt : Prop
   detentionUnlawful : Prop
   releasedIfDetentionUnlawful : Prop
   conditionsConsistentWithHumanDignity : Prop
   exerciseProvided : Prop
-  adequateAccommodationProvided : Prop
-  adequateNutritionProvided : Prop
-  readingMaterialProvided : Prop
-  medicalTreatmentProvided : Prop
+  adequateAccommodationProvidedAtStateExpense : Prop
+  adequateNutritionProvidedAtStateExpense : Prop
+  readingMaterialProvidedAtStateExpense : Prop
+  medicalTreatmentProvidedAtStateExpense : Prop
   communicationWithSpouseOrPartner : Prop
   visitsFromSpouseOrPartner : Prop
   communicationWithNextOfKin : Prop
@@ -291,16 +291,16 @@ def ConstitutionSection35DetentionRightsCompliant
     f.rightToChooseAndConsultLegalPractitionerRespected ∧
     f.legalPractitionerRightPromptlyExplained ∧
     (f.substantialInjusticeWouldOtherwiseResultWithoutLegalAid →
-      (f.stateLegalPractitionerAssignedWhenRequired ∧
+      (f.stateLegalPractitionerAssignedAtStateExpenseWhenRequired ∧
         f.stateLegalAidRightPromptlyExplainedWhenRequired)) ∧
     f.canChallengeLawfulnessInPersonBeforeCourt ∧
     (f.detentionUnlawful → f.releasedIfDetentionUnlawful) ∧
     f.conditionsConsistentWithHumanDignity ∧
     f.exerciseProvided ∧
-    f.adequateAccommodationProvided ∧
-    f.adequateNutritionProvided ∧
-    f.readingMaterialProvided ∧
-    f.medicalTreatmentProvided ∧
+    f.adequateAccommodationProvidedAtStateExpense ∧
+    f.adequateNutritionProvidedAtStateExpense ∧
+    f.readingMaterialProvidedAtStateExpense ∧
+    f.medicalTreatmentProvidedAtStateExpense ∧
     f.communicationWithSpouseOrPartner ∧
     f.visitsFromSpouseOrPartner ∧
     f.communicationWithNextOfKin ∧
