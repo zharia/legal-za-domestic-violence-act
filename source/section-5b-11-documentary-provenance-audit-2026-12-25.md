@@ -58,3 +58,12 @@ The s 17(3) false-affidavit projection now consumes this document-identity link 
 ## Remaining route-source joins for s 5B(11)(b)
 
 The new link is a provenance skeleton with typed route contexts, not yet a direct join to every pre-existing source record. Its `contextInAffidavit` and `contextInCourtRecord` are identity copies; they do not yet consume the existing provider-application decision record for s 5B(3)(b), the Form 24 challenge filing for s 5B(6)(b), or the Form 25/Form 26 additional-evidence request and affidavit record for s 5B(6)(c). The next refinement should replace these duplicated context values with route-specific source-link constructors that consume those existing records. The s 5B(1)(b) information affidavit needs a matching direction/application source record. Prescribed-form and oath provenance are currently abstract facts, not form-instance or commissioner identity evidence. Do not claim full affidavit authenticity from this increment.
+
+
+## (d) electronic-message provenance implementation — 25 December 2026
+
+The previously identified provenance gap is now closed at the model level. Added `Section5BProviderTransmissionRecord`, which identifies the transmission record, message artifact and content, actual sending provider, direction, destination, destination owner, information item, transmission-attempt time and whether the attempt was recorded. `Section5BRespondentNotificationProvenanceLinked` joins these identities to the notification and court-record copies. `Section5BNotificationFailureSourceProvenanceLinked` keeps no-notification as an explicit absence branch and requires a source record when a notification event is asserted.
+
+Positive and negative regressions cover valid continuity, substituted artifact, wrong destination/provider, missing record, a traceable but wrongly addressed destination, and no-notification absence. No receipt/read acknowledgement or successful delivery is inferred. The source-provenance predicate is separate from the s 17(3) offence predicate. Exact-head full CI [51847705441](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51847705441) passed for `5223b05daebfdd682d8c8d68bfd35f4f9f1a95b3`.
+
+Next: continue the s 5B(11)(c) varied-order source join and U-028.
