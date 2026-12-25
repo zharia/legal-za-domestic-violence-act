@@ -1484,3 +1484,8 @@ The sixteen top-level paragraph units and paragraph (i)'s two nested subparagrap
 ## Section 1 economic-abuse definition — 25 December 2026
 
 The B1 hierarchy now records four top-level paragraphs and two nested paragraph (d) subparagraphs. The five specified routes retain their own element structure. Because the Act says “includes”, the model now has an open additional-economic-abuse route rather than treating the five examples as exhaustive. Positive/negative regressions added. Source: `source/b1-primary-source-reconciliation-section-1-economic-abuse-2026-12-25.md`. Exact-head full CI passed in [run 51766279832](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51766279832).
+
+
+## Section 1 elder-abuse definition — 25 December 2026
+
+The DVA's elder-abuse definition now decomposes the incorporated Older Persons Act s 30(2) test: conduct or omission, relationship of expected trust, and harm/distress or likely harm/distress. It separately requires a DVA domestic relationship, current Older Persons Act older-person status and identity continuity between the older person and the incident target. The 2025 Older Persons Amendment Act changes remain uncommenced and are not applied. Source: `source/b1-primary-source-reconciliation-section-1-elder-abuse-2026-12-25.md`. Exact-head CI pending.
