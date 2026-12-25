@@ -5722,6 +5722,7 @@ structure Regulation22RefundOrderSourceEvidence where
   refundPaymentObserved : Prop
   refundPaymentRecordIdentity : Option Nat
   refundPaymentArtifactIdentity : Option Nat
+  refundPaymentTransactionIdentity : Option Nat
   refundPaymentAmountCents : Option Nat
   refundPaymentRecipientIdentity : Option Nat
   orderSourceOriginRecorded : Prop
@@ -5799,6 +5800,7 @@ def Regulation22RefundOrderSourceEvidenceLinked
   (evidence.refundPaymentObserved →
     (evidence.refundPaymentRecordIdentity.isSome ∧
      evidence.refundPaymentArtifactIdentity.isSome ∧
+     evidence.refundPaymentTransactionIdentity.isSome ∧
      evidence.refundPaymentAmountCents = some join.details.refundAmountCents ∧
      evidence.refundPaymentRecipientIdentity =
        some join.details.refundRecipientIdentityInOrder ∧
@@ -5808,6 +5810,7 @@ def Regulation22RefundOrderSourceEvidenceLinked
   (¬ evidence.refundPaymentObserved →
     (evidence.refundPaymentRecordIdentity.isNone ∧
      evidence.refundPaymentArtifactIdentity.isNone ∧
+     evidence.refundPaymentTransactionIdentity.isNone ∧
      evidence.refundPaymentAmountCents.isNone ∧
      evidence.refundPaymentRecipientIdentity.isNone ∧
      ¬ evidence.refundPaymentSourceOriginRecorded ∧
