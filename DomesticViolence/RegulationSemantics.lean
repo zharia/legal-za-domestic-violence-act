@@ -3470,6 +3470,148 @@ def Regulation19To32IdentityLinked (j : Regulation19To32ServiceJoin) : Prop :=
       j.electronicProof.electronicFilingUsed) →
         l.electronicProofServiceEventIdentity = none)
 
+/-- Source evidence for a Regulation 17 Form 19 application. Identity
+continuity across the affidavit, ICMS capture and court submission is
+separate from source-origin and authenticity assessments. -/
+structure Regulation17ApplicationSourceEvidence where
+  sourceDocumentIdentity : Nat
+  sourceDocumentIdentityInCourtRecord : Nat
+  sourceArtifactIdentity : Nat
+  sourceArtifactIdentityInCourtRecord : Nat
+  applicationIdentity : Nat
+  applicationIdentityInICMSCapture : Nat
+  applicationIdentityInCourtSubmission : Nat
+  directionIdentity : Nat
+  directionIdentityInApplication : Nat
+  providerIdentity : Nat
+  providerIdentityInApplication : Nat
+  caseReference : String
+  caseReferenceInApplication : String
+  caseReferenceInICMSCapture : String
+  caseReferenceInCourtSubmission : String
+  sourceOriginRecorded : Prop
+  authenticityAssessmentRecorded : Prop
+  sourceArtifactMatchesCourtRecord : Prop
+  filingRecordMatchesCourtRecord : Prop
+
+def Regulation17ApplicationSourceEvidenceLinked
+    (source : Regulation17ApplicationSourceEvidence) : Prop :=
+  0 < source.sourceDocumentIdentity ∧
+  0 < source.sourceArtifactIdentity ∧
+  0 < source.applicationIdentity ∧
+  0 < source.directionIdentity ∧
+  0 < source.providerIdentity ∧
+  source.sourceDocumentIdentity = source.sourceDocumentIdentityInCourtRecord ∧
+  source.sourceArtifactIdentity = source.sourceArtifactIdentityInCourtRecord ∧
+  source.applicationIdentity = source.applicationIdentityInICMSCapture ∧
+  source.applicationIdentity = source.applicationIdentityInCourtSubmission ∧
+  source.directionIdentity = source.directionIdentityInApplication ∧
+  source.providerIdentity = source.providerIdentityInApplication ∧
+  source.caseReference = source.caseReferenceInApplication ∧
+  source.caseReference = source.caseReferenceInICMSCapture ∧
+  source.caseReference = source.caseReferenceInCourtSubmission ∧
+  source.sourceOriginRecorded ∧
+  source.authenticityAssessmentRecorded ∧
+  source.sourceArtifactMatchesCourtRecord ∧
+  source.filingRecordMatchesCourtRecord
+
+/-- Source evidence for the Regulation 19 Form 22 outcome and its service
+return. A decision record, ICMS capture and service event are independently
+identified; an order/outcome is not itself proof of service. -/
+structure Regulation19OutcomeSourceEvidence where
+  sourceDocumentIdentity : Nat
+  sourceDocumentIdentityInCourtRecord : Nat
+  sourceArtifactIdentity : Nat
+  sourceArtifactIdentityInCourtRecord : Nat
+  applicationIdentity : Nat
+  applicationIdentityInOutcome : Nat
+  outcomeIdentity : Nat
+  outcomeIdentityInCourtRecord : Nat
+  outcomeIdentityInICMSCapture : Nat
+  outcomeIdentityInServiceReturn : Nat
+  directionIdentity : Nat
+  directionIdentityInOutcome : Nat
+  providerIdentity : Nat
+  providerIdentityInOutcome : Nat
+  caseReference : String
+  caseReferenceInOutcome : String
+  caseReferenceInICMSCapture : String
+  caseReferenceInServiceReturn : String
+  serviceEventIdentity : Nat
+  serviceEventIdentityInOutcome : Nat
+  serviceEventIdentityInReturn : Nat
+  sourceOriginRecorded : Prop
+  authenticityAssessmentRecorded : Prop
+  sourceArtifactMatchesCourtRecord : Prop
+  outcomeRecordMatchesCourtRecord : Prop
+  serviceReturnMatchesRecord : Prop
+
+def Regulation19OutcomeSourceEvidenceLinked
+    (source : Regulation19OutcomeSourceEvidence) : Prop :=
+  0 < source.sourceDocumentIdentity ∧
+  0 < source.sourceArtifactIdentity ∧
+  0 < source.applicationIdentity ∧
+  0 < source.outcomeIdentity ∧
+  0 < source.directionIdentity ∧
+  0 < source.providerIdentity ∧
+  0 < source.serviceEventIdentity ∧
+  source.sourceDocumentIdentity = source.sourceDocumentIdentityInCourtRecord ∧
+  source.sourceArtifactIdentity = source.sourceArtifactIdentityInCourtRecord ∧
+  source.applicationIdentity = source.applicationIdentityInOutcome ∧
+  source.outcomeIdentity = source.outcomeIdentityInCourtRecord ∧
+  source.outcomeIdentity = source.outcomeIdentityInICMSCapture ∧
+  source.outcomeIdentity = source.outcomeIdentityInServiceReturn ∧
+  source.directionIdentity = source.directionIdentityInOutcome ∧
+  source.providerIdentity = source.providerIdentityInOutcome ∧
+  source.caseReference = source.caseReferenceInOutcome ∧
+  source.caseReference = source.caseReferenceInICMSCapture ∧
+  source.caseReference = source.caseReferenceInServiceReturn ∧
+  source.serviceEventIdentity = source.serviceEventIdentityInOutcome ∧
+  source.serviceEventIdentity = source.serviceEventIdentityInReturn ∧
+  source.sourceOriginRecorded ∧
+  source.authenticityAssessmentRecorded ∧
+  source.sourceArtifactMatchesCourtRecord ∧
+  source.outcomeRecordMatchesCourtRecord ∧
+  source.serviceReturnMatchesRecord
+
+/-- The Form 19/Form 22 source packet is anchored to one Regulation 17
+application and its Regulation 19 outcome/service join. It preserves the
+requested-relief distinction, so a cancellation outcome cannot satisfy an
+extension application (or vice versa). -/
+structure Regulation17And19SourceProvenanceLink where
+  serviceJoin : Regulation19To32ServiceJoin
+  applicationSource : Regulation17ApplicationSourceEvidence
+  outcomeSource : Regulation19OutcomeSourceEvidence
+
+def Regulation17And19SourceProvenanceLinked
+    (link : Regulation17And19SourceProvenanceLink) : Prop :=
+  Regulation19To32ServiceJoinCompliant link.serviceJoin ∧
+  Regulation17ApplicationSourceEvidenceLinked link.applicationSource ∧
+  Regulation19OutcomeSourceEvidenceLinked link.outcomeSource ∧
+  link.applicationSource.applicationIdentity =
+    link.serviceJoin.application.identityLink.applicationIdentity ∧
+  link.applicationSource.directionIdentity =
+    link.serviceJoin.application.identityLink.directionIdentity ∧
+  link.applicationSource.providerIdentity =
+    link.serviceJoin.application.identityLink.providerIdentityInApplication ∧
+  link.applicationSource.caseReference =
+    link.serviceJoin.application.identityLink.caseReferenceInApplication ∧
+  link.outcomeSource.applicationIdentity =
+    link.serviceJoin.application.identityLink.applicationIdentity ∧
+  link.outcomeSource.outcomeIdentity =
+    link.serviceJoin.identityLink.outcomeIdentity ∧
+  link.outcomeSource.directionIdentity =
+    link.serviceJoin.identityLink.directionIdentityInOutcome ∧
+  link.outcomeSource.providerIdentity =
+    link.serviceJoin.identityLink.providerIdentityInOutcome ∧
+  link.outcomeSource.caseReference =
+    link.serviceJoin.identityLink.caseReferenceInOutcome ∧
+  link.outcomeSource.serviceEventIdentity =
+    link.serviceJoin.identityLink.serviceEventIdentity ∧
+  link.outcomeSource.applicationIdentity = link.applicationSource.applicationIdentity ∧
+  link.serviceJoin.outcome.requestedRelief =
+    link.serviceJoin.application.requestedRelief
+
 def Regulation19To32ServiceJoinCompliant
     (j : Regulation19To32ServiceJoin) : Prop :=
   Regulation19Compliant j.outcome ∧
