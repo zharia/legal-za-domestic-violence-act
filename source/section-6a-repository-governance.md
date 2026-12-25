@@ -31,3 +31,8 @@ The implementation predicates are conditional on section 6A being commenced. The
 ## Limitations
 
 The actual repository administrator appointment, final section 6A directives, final regulations, parliamentary submission and commencement proclamation are not evidenced as complete in the current source set. The system's current repository fields in other modules are statutory capture requirements, not proof that the integrated repository is operational.
+
+
+## Appointment duty correction — 25 December 2026
+
+The administrator appointment model now requires the Director-General actually to appoint or designate the administrator, in addition to a fit-and-proper finding and due regard to expertise, experience, conscientiousness and integrity. The earlier implication-only predicate could pass without any appointment. A commenced implementation now fails if appointedOrDesignated is false. The change remains conditional on s 6A commencement and does not assert that an appointment has occurred. The directive subject hierarchy also treats s 6A(3)(i) capture as separate from (h) retention. Source and code detail: source/b1-primary-source-reconciliation-section-6a-2026-12-25.md. Exact-head CI pending in run 51772689590.
