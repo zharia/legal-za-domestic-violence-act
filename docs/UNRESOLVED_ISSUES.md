@@ -1663,3 +1663,8 @@ The original Form 23 and Form 27 source-provenance layer is implemented, includi
 ## 25 December 2026 — U-028 calendar provenance model advanced
 
 The calendar model now requires source-linked weekday-anchor, public-holiday and court-specific closure records, with identity copies, date-list copies and coverage intervals. Exact-head full CI [51851318774](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51851318774) passed. The fixture source identities are synthetic, so U-028 remains open for reconciliation against actual authoritative source documents and for the wider proportionate Regulation 20–22/Regulation 32/tariff/refund scenario audit. The model proves record continuity, not authenticity or source completeness.
+
+
+## U-028 follow-up — s 5B(11)(a) documentary service packet (25 December 2026)
+
+The new composite provenance link consumes the existing Regulation 15/Form 16 direction service join, Regulation 32 return, electronic transmission-proof artifact where applicable, and optional Regulation 16/Form 18 provider-response filing. It ties these records to the direction/provider/service-event values in the calendar-verified and actor-bound failure assessment. Source commit `f081eb50c3a19a1e5459ab6174fdc8d612db3fc7`; exact-head CI pending. This is a documentary continuity layer, not proof of source authenticity, delivery beyond the applicable service evidence, response sufficiency, or statutory non-compliance. U-028 remains open.
