@@ -1384,3 +1384,5 @@ A stronger s 17(3) interface now joins commencement, the complete s 5B offence f
 A declaration-order issue in the identity-complete s 17(3) wrapper was corrected by placing it after its actor-route dependency. Exact-head CI pending.
 
 The s 17(3) actor-complete route now proves that its actor-specific penalty profile is selected from the same actor class as the underlying offence. Exact-head CI pending.
+
+Added a positive employee-identity regression confirming that a distinct employee identity linked to the employer selects the employee penalty profile. Exact-head CI pending.
