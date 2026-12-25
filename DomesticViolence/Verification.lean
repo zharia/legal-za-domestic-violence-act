@@ -34438,16 +34438,18 @@ def section5BFailureToFurnishForm18ResponseSource :
     authenticityAssessmentRecorded := True
     artifactMatchesCourtRecord := True }
 
-example : Section5BProviderResponseSourceEvidenceLinked
-    section5BFailureToFurnishForm18Response
-    section5BFailureToFurnishForm18ResponseSource := by
+theorem section5BFailureToFurnishForm18ResponseSourceLinked :
+    Section5BProviderResponseSourceEvidenceLinked
+      section5BFailureToFurnishForm18Response
+      section5BFailureToFurnishForm18ResponseSource := by
+  have hValid := section5BCalendarFixture_valid 6
+  simp [section5BCalendarFixture] at hValid
   simp [Section5BProviderResponseSourceEvidenceLinked,
     section5BFailureToFurnishForm18Response,
     section5BFailureToFurnishForm18ResponseSource,
     regulation16ValidFilingJoin, regulation16ValidProviderAffidavit,
     Regulation16FilingJoinCompliant, Regulation16Compliant,
-    Regulation16FilingIdentityLinked, section5BCalendarFixture,
-    section5BCalendarFixture_valid]
+    Regulation16FilingIdentityLinked, section5BCalendarFixture, hValid]
 
 
 theorem section5BFailureToFurnishForm18ResponseTimelinessLinked :
@@ -34459,6 +34461,7 @@ theorem section5BFailureToFurnishForm18ResponseTimelinessLinked :
       Section5BOrdinaryCourtDaysElapsed (section5BCalendarFixture 6) = 6 := by
     decide
   have hValid := section5BCalendarFixture_valid 6
+  simp [section5BCalendarFixture] at hValid
   simp [Section5BProviderResponseTimelinessLinked,
     Section5BProviderResponseWithinApplicablePeriod,
     section5BFailureToFurnishIdentityFixture,
@@ -34481,14 +34484,7 @@ theorem section5BFailureToFurnishDocumentaryProvenanceWithForm18Linked :
   rcases section5BFailureToFurnishDocumentaryProvenanceFixtureLinked with
     ⟨hFailure, hService, hSource, hDirection, hServiceDirection,
       hEvent, hProvider, _⟩
-  have hResponse := by
-    simp [Section5BProviderResponseSourceEvidenceLinked,
-      section5BFailureToFurnishForm18Response,
-      section5BFailureToFurnishForm18ResponseSource,
-      regulation16ValidFilingJoin, regulation16ValidProviderAffidavit,
-      Regulation16FilingJoinCompliant, Regulation16Compliant,
-      Regulation16FilingIdentityLinked, section5BCalendarFixture,
-      section5BCalendarFixture_valid]
+  have hResponse := section5BFailureToFurnishForm18ResponseSourceLinked
   exact ⟨hFailure, hService, hSource, hDirection, hServiceDirection,
     hEvent, hProvider, hResponse,
     section5BFailureToFurnishForm18ResponseTimelinessLinked, rfl, rfl⟩
