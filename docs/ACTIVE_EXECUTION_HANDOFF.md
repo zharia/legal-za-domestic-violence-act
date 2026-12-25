@@ -1627,3 +1627,8 @@ Regulation 33 initial source predicate and fixture suite passed exact-head CI `5
 
 
 Regulation 33 conditional related-order provenance is accepted: exact-head full CI `51861747009` passed. The optional-order evidence is complete when present and remains absent when no order exists; outcome-order ICMS capture is conditional on an outcome order.
+
+
+### Regulation 34 — financial-assistance source evidence
+
+Implemented an identity-bound source packet for the discretionary State-service-costs order. It links case, complainant/respondent, service event, court order, cost evidence and means-proof record. Order/cost/means artifacts are required only when an order is made; the no-order route retains explicit absence. Positive order/no-order fixtures and negative missing court-order/cost-artifact regressions added. Exact-head runs `51862045029`, `51862074653`, `51862113009`, `51862145834` pending.
