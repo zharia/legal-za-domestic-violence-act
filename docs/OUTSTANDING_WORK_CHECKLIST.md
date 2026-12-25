@@ -3200,3 +3200,8 @@ Initial exact-head CI [51851901863](https://github.com/zharia/legal-za-domestic-
 ### F — s 5B(11)(a) second proof correction (25 December 2026)
 
 Run [51852228329](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51852228329) passed module build but failed executable inventory on fixture unfolding and the optional Form 18 source-pair negative proof. Updated explicit simp unfolding and direct option-pair elimination; correction commit `039f29b1ef1be4686ec427c9ab85d15acf1e93a0`. Exact-head CI pending.
+
+
+### F — s 5B(11)(a) Form 19/Form 22 application-decision source join
+
+The current documentary packet covers Form 16 direction, Regulation 32 service return/electronic proof and optional Form 18 response provenance. Remaining: directly join any relied-upon Form 19/Regulation 17 application and Form 22/Regulation 19 outcome/service record to the same direction, service event, provider and application identities, including source artifact and capture/return references. The existing `Section5BProviderApplicationDecisionIdentityLink` is substantive identity continuity, not yet a source-artifact join. Do not treat a bare application as a granted extension or allowed cancellation.
