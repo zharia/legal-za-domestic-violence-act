@@ -19,3 +19,6 @@ Positive provider route; s 17(3) projection; negative wrong-served-provider rout
 ## Boundaries
 
 Identity tokens and the employment relation are evidence inputs, not authentication. This increment does not establish the content/availability of the requested information, actual records search, or whether an extension/cancellation application is legally effective beyond the existing response model. The service instrument and provider identity still require source-document provenance and the full s 5B scenario audit.
+
+
+**Verification accepted:** exact-head full CI [51837372543](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51837372543) passed for code head `90576f354a81a73c82ec4e1c08abcea491e249f2`, including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
