@@ -21,3 +21,8 @@ No-notification positive route; otherwise-complete notice sent by a different pr
 ## Boundaries
 
 The identity tokens and employment relationship remain evidence inputs, not authentication. This does not prove the factual furnishing of information, actual notice delivery or the truth of any content. The wider s 5B(7) and s 5B(11)(d) provenance/scenario audit remains open.
+
+
+## Electronic-message provenance extension — 25 December 2026
+
+The earlier provider/respondent/information identity link is now extended by a separate source-provenance layer. `Section5BProviderTransmissionRecord` and `Section5BRespondentNotificationProvenanceLinked` bind the message artifact/content to the provider-side transmission record, actual provider, direction, destination and destination owner, information item and transmission-attempt time. `Section5BNotificationFailureSourceProvenanceLinked` composes the evidence into the notification route while preserving no-notification as an explicit absence. The source record proves that the provider system recorded a transmission attempt; it does not prove delivery, reading or authenticity. Exact-head CI [51847705441](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51847705441) passed.
