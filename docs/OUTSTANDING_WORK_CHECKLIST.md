@@ -2629,3 +2629,5 @@ Added projection theorems proving that the s 17(3) and s 17(4) commencement wrap
 Added an identity-complete versioned s 17(3) interface joining commencement, the s 5B(11) offence and the provider/employee identity record. Regressions cover provider success and employee/provider identity substitution. Exact-head CI pending.
 
 The s 17(3) actor-complete wrapper has been moved after its actor-route dependency following a Lean declaration-order failure. Exact-head CI pending.
+
+The s 17(3) actor-complete route now proves actor-specific penalty selection follows the identity-linked actor class in the offence facts. Exact-head CI pending.
