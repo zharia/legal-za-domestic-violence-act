@@ -1438,3 +1438,10 @@ Run [51854539506](https://github.com/zharia/legal-za-domestic-violence-act/actio
 ## Response-time/calendar provenance accepted — 25 December 2026
 
 Exact-head full CI [51854827630](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51854827630) passed for `f30df15165eef57571391293fdfb5fcd9396ee74`, including executable inventory. The Form 18 timestamp/calendar link now ties response date to the same service-date anchor and derives the five-day default or valid-extension ten-day result. Late furnishing is represented as late, not as a cure. The Form 19/Form 22 source types and extension/cancellation wrapper compile, but their scenario fixtures/proofs remain to be added and verified.
+
+
+## Next increment — Form 19/Form 22 source provenance (verification pending)
+
+Implemented `Regulation17ApplicationSourceEvidence`, `Regulation19OutcomeSourceEvidence` and `Regulation17And19SourceProvenanceLink` in `DomesticViolence/RegulationSemantics.lean`. The join ties the Form 19 application to the existing direction/provider/case/application identities, and Form 22 to the same application, outcome, direction, provider, case and Regulation 32 service event/return. It records source document/artifact and court-record copies, ICMS capture/submission identity, source origin and authenticity as distinct evidence inputs. Added a positive fixture and a negative wrong-Form-22-artifact regression in `DomesticViolence/Verification.lean`.
+
+Code head: `e050f59d5a99223ac1a90ff1f1433d9f1c28b9ab`. Exact-head workflow lookup has not yet returned a run. First action: retrieve CI for this exact head; fix proof/build failures without weakening predicates. Then add negative regressions for wrong underlying application, direction/provider substitution, wrong service-event identity and relief mismatch. Only then accept the source join. The separate response-time increment at `f30df15165eef57571391293fdfb5fcd9396ee74` passed run [51854827630](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51854827630), including executable inventory.
