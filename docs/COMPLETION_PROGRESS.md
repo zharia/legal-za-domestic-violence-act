@@ -7623,3 +7623,8 @@ Exact-head full CI [51865914090](https://github.com/zharia/legal-za-domestic-vio
 ### Regulation 22 order-versus-payment distinction — 26 December 2026
 
 Tightened the no-payment branch: where the Form 28 order exists but no refund payment has yet occurred, payment record/artifact/amount/recipient identities and payment provenance/authenticity assertions must all be absent. Added a positive order-issued/payment-not-yet-made fixture and a negative test rejecting stray payment provenance in that state. Predicate commit `49c6d7d88783b771e0b64898e02aec0db791eb24`; fixtures/tests `98bfb46bbfc1250dc5ee5944793145591333c05f`. Exact-head CI pending.
+
+
+### Regulation 22 no-refund proof reduction correction
+
+The exact-head inventory exposed a Lean proof-reduction issue in the no-refund-to-State source tests: the composite join fixture was not being reduced reliably through the simp set. The proof now explicitly unfolds `regulation22NoRefundToState` before simplifying the source predicate. This changes proof reduction only, not the statutory predicate or fixture semantics. Correction commit `517acdba197c4d3fd67440784fdb8059de3b2222`; exact-head CI pending.
