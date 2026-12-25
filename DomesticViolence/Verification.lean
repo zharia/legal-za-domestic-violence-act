@@ -12337,6 +12337,47 @@ example (f : Section18BOperationalContent)
     (h : Section18BOperationalContentComplete f) :
     Section18BDisciplineComplete f.discipline := h.2.2.2.2.2.2
 
+/-- The child service class uses the DVA child definition. -/
+def section18bTestChildServiceClassDefinitionLink :
+    Section18BChildServiceClassDefinitionLink :=
+  { services := section18bTestOperationalContent.vulnerableServices
+    classDefinition := IsChild
+    classMatchesDvaDefinition := fun _ => Iff.rfl }
+
+example : Section18BChildServiceClassDefinitionLinkedCompliant
+    section18bTestChildServiceClassDefinitionLink := by
+  simp [Section18BChildServiceClassDefinitionLinkedCompliant,
+    section18bTestChildServiceClassDefinitionLink]
+
+example (age : Nat)
+    (h : Section18BChildServiceClassDefinitionLinkedCompliant
+      section18bTestChildServiceClassDefinitionLink)
+    (hAdult : ¬ IsChild age) :
+    ¬ section18bTestChildServiceClassDefinitionLink.classDefinition age :=
+  section18b_child_service_class_excludes_adult
+    section18bTestChildServiceClassDefinitionLink h age hAdult
+
+/-- The older-person service class imports the Older Persons Act status
+without inventing an age threshold. -/
+def section18bTestOlderPersonServiceClassDefinitionLink :
+    Section18BOlderPersonServiceClassDefinitionLink :=
+  { services := section18bTestOperationalContent.vulnerableServices
+    classDefinition := fun status => status.qualifiesUnderOlderPersonsAct
+    classMatchesExternalDefinition := fun _ => Iff.rfl }
+
+example : Section18BOlderPersonServiceClassDefinitionLinkedCompliant
+    section18bTestOlderPersonServiceClassDefinitionLink := by
+  simp [Section18BOlderPersonServiceClassDefinitionLinkedCompliant,
+    section18bTestOlderPersonServiceClassDefinitionLink]
+
+example (status : OlderPersonStatus)
+    (h : Section18BOlderPersonServiceClassDefinitionLinkedCompliant
+      section18bTestOlderPersonServiceClassDefinitionLink)
+    (hNotOlder : ¬ status.qualifiesUnderOlderPersonsAct) :
+    ¬ section18bTestOlderPersonServiceClassDefinitionLink.classDefinition status :=
+  section18b_older_person_service_class_excludes_nonqualifying_status
+    section18bTestOlderPersonServiceClassDefinitionLink h status hNotOlder
+
 /-- Three statutory complaint subjects are represented. The same
 institution token is deliberately reused: s 18B(2)(e) does not require
 separate institutions for each subject class. -/

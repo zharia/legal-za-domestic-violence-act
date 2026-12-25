@@ -6130,3 +6130,7 @@ The first scene-assistance inventory run compiled the model but left the positiv
 ## Section 18B(2)(h) — risk-assessment service/referral alternative (25 December 2026)
 
 The s 18B(2)(h) model now represents direct further-service provision and referral as separate alternatives. The directive content is complete when the method and complainant focus are specified and at least one outcome route is specified. Regressions accept either route independently and reject neither. Exact-head full CI pending. Source: `source/section-18b-2-h-risk-assessment-service-alternative-2026-12-25.md`.
+
+## Section 18B(2)(a) — child and older-person class links (25 December 2026)
+
+The s 18B(2)(a) service categories now have class-level definition links for child and older person, in addition to the existing disability link. Child uses the DVA under-18 definition. Older-person qualification remains imported from the Older Persons Act. Positive/negative regressions added. Exact-head full CI pending. Source: `source/section-18b-2-a-protected-class-definition-links-2026-12-25.md`.

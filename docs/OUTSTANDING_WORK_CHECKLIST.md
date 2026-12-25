@@ -2396,3 +2396,7 @@ The first scene-assistance inventory run compiled the model but left the positiv
 ## Section 18B(2)(h) — risk-assessment service/referral alternative (25 December 2026)
 
 Replaced the opaque provision/referral Boolean with distinct direct-provision and referral propositions. Completeness requires the assessment method, complainant focus and at least one statutory further-service route; both are permitted. Positive/negative tests cover each alternative and neither. Exact-head full CI pending. No clinical instrument or service level is inferred. Source: `source/section-18b-2-h-risk-assessment-service-alternative-2026-12-25.md`.
+
+## Section 18B(2)(a) — child and older-person class links (25 December 2026)
+
+Added class-level equivalence for the child-service category to IsChild and the older-person category to the imported Older Persons Act status. The existing disability class link remains unchanged. Positive/negative regressions cover adult exclusion and non-qualifying older-person status. No older-person age threshold is invented. Exact-head full CI pending. Source: `source/section-18b-2-a-protected-class-definition-links-2026-12-25.md`.

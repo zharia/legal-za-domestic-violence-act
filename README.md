@@ -1,4 +1,10 @@
-## Latest formalisation increment — section 18B(2)(h) risk-assessment outcome (25 December 2026)
+## Latest formalisation increment — section 18B(2)(a) protected-class definitions (25 December 2026)
+
+The child and older-person service categories are now linked to their controlling legal definitions, complementing the previously accepted disability-class link. Child status uses the DVA under-18 definition; older-person status remains imported from the Older Persons Act without inventing an age threshold. Class-level equivalence is preserved; no individual status record is required to define the aggregate directive category. Exact-head full CI pending.
+
+Source note: [section 18B(2)(a) protected-class definition links](source/section-18b-2-a-protected-class-definition-links-2026-12-25.md).
+
+## Previous formalisation increment — section 18B(2)(h) risk-assessment outcome (25 December 2026)
 
 The risk-assessment content now distinguishes the two enacted further-service outcomes: direct provision and referral. A directive's risk-assessment method must concern a complainant and specify at least one of those routes; both are permitted. Regressions accept each route independently and reject a method with neither. No clinical instrument, score, threshold or service level has been invented. Exact-head full CI pending.
 

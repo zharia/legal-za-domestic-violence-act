@@ -2463,3 +2463,7 @@ The first scene-assistance inventory run compiled the model but left the positiv
 ## Section 18B(2)(h) — risk-assessment outcome traceability (25 December 2026)
 
 Section18BRiskAssessmentComplete requires a specified method, a complainant-focused assessment and either further-services direct provision or referral. The alternatives are represented separately and may both be specified. Positive/negative regressions cover each path and the no-path boundary. Source: `source/section-18b-2-h-risk-assessment-service-alternative-2026-12-25.md`. Exact-head full CI pending.
+
+## Section 18B(2)(a) — protected-service class traceability (25 December 2026)
+
+The child-service class is equivalent to IsChild; the older-person service class is equivalent to OlderPersonStatus.qualifiesUnderOlderPersonsAct. The disability-service class remains linked to IsDvaDisability. These are class-level links, not individual evidence requirements. No external older-person age threshold is reconstructed. Source: `source/section-18b-2-a-protected-class-definition-links-2026-12-25.md`. Exact-head full CI pending.

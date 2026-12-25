@@ -303,6 +303,66 @@ theorem section18b_disability_service_class_excludes_nonqualifying_status
   intro hClass
   exact hNotDisability ((h.2 status).1 hClass)
 
+/-- A5 class-level link for s 18B(2)(a): the child-service category
+must use the Act's under-18 child definition. -/
+structure Section18BChildServiceClassDefinitionLink where
+  services : Section18BVulnerablePersonServices
+  classDefinition : Nat → Prop
+  classMatchesDvaDefinition :
+    ∀ age, classDefinition age ↔ IsChild age
+
+def Section18BChildServiceClassDefinitionLinkedCompliant
+    (link : Section18BChildServiceClassDefinitionLink) : Prop :=
+  link.services.servicesForChildComplainantSpecified ∧
+    (∀ age, link.classDefinition age ↔ IsChild age)
+
+theorem section18b_child_service_class_includes_defined_child
+    (link : Section18BChildServiceClassDefinitionLink)
+    (h : Section18BChildServiceClassDefinitionLinkedCompliant link)
+    (age : Nat) (hChild : IsChild age) :
+    link.classDefinition age :=
+  (h.2 age).2 hChild
+
+theorem section18b_child_service_class_excludes_adult
+    (link : Section18BChildServiceClassDefinitionLink)
+    (h : Section18BChildServiceClassDefinitionLinkedCompliant link)
+    (age : Nat) (hAdult : ¬ IsChild age) :
+    ¬ link.classDefinition age := by
+  intro hClass
+  exact hAdult ((h.2 age).1 hClass)
+
+/-- A5 class-level link for s 18B(2)(a): older-person status is imported
+from the Older Persons Act. The DVA model does not invent a replacement
+age threshold. -/
+structure Section18BOlderPersonServiceClassDefinitionLink where
+  services : Section18BVulnerablePersonServices
+  classDefinition : OlderPersonStatus → Prop
+  classMatchesExternalDefinition :
+    ∀ status, classDefinition status ↔ status.qualifiesUnderOlderPersonsAct
+
+def Section18BOlderPersonServiceClassDefinitionLinkedCompliant
+    (link : Section18BOlderPersonServiceClassDefinitionLink) : Prop :=
+  link.services.servicesForOlderComplainantSpecified ∧
+    (∀ status, link.classDefinition status ↔
+      status.qualifiesUnderOlderPersonsAct)
+
+theorem section18b_older_person_service_class_includes_external_status
+    (link : Section18BOlderPersonServiceClassDefinitionLink)
+    (h : Section18BOlderPersonServiceClassDefinitionLinkedCompliant link)
+    (status : OlderPersonStatus)
+    (hOlder : status.qualifiesUnderOlderPersonsAct) :
+    link.classDefinition status :=
+  (h.2 status).2 hOlder
+
+theorem section18b_older_person_service_class_excludes_nonqualifying_status
+    (link : Section18BOlderPersonServiceClassDefinitionLink)
+    (h : Section18BOlderPersonServiceClassDefinitionLinkedCompliant link)
+    (status : OlderPersonStatus)
+    (hNotOlder : ¬ status.qualifiesUnderOlderPersonsAct) :
+    ¬ link.classDefinition status := by
+  intro hClass
+  exact hNotOlder ((h.2 status).1 hClass)
+
 
 /-- Section 18B(2)(c) requires services for an adult complainant. The Act
 does not enumerate a clinical, psychosocial or other service catalogue here. -/
