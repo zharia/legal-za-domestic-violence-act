@@ -21,6 +21,8 @@ structure Section3ArrestFacts where
   peaceOfficer : Prop
   /-- Correlation token for the peace officer represented by the arrest event. -/
   peaceOfficerIdentity : Nat
+  /-- Correlation token for the domestic-violence incident grounding the arrest. -/
+  incidentIdentity : Option Nat := none
   attendsSceneOfDomesticViolence : Prop
   respondentAtScene : Prop
   reasonableSuspicionAssessment : ReasonableSuspicionAssessment
@@ -93,6 +95,8 @@ structure Section3AssistanceFacts where
   peaceOfficer : Prop
   /-- Correlation token for the responding peace officer represented by this assistance event. -/
   peaceOfficerIdentity : Nat
+  /-- Correlation token for the domestic-violence incident to which assistance responds. -/
+  incidentIdentity : Option Nat := none
   respondsToDomesticViolenceIncident : Prop
   isNotSapsMember : Prop
   medicalAttentionNecessary : Prop
