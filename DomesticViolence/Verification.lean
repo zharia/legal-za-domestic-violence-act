@@ -19147,8 +19147,7 @@ example : ¬ IsDvaElectronicCommunication
 /-- The complainant and respondent identities are carried alongside the
 three statutory spiritual-abuse routes. -/
 def spiritualAbuseBaseFacts : SpiritualAbuseFacts :=
-  { complainantIdentity := 7001,
-      mechanism := .advocacyOfHatredConstitutingIncitement,
+  { mechanism := .advocacyOfHatredConstitutingIncitement,
     respondentIdentity := 2,
     complainantIdentity := 3,
     directedAtComplainant := True,
@@ -19202,8 +19201,7 @@ example : ¬ DomesticViolenceDefinitionQualifies
 /-- A sexual-attention route requires the respondent to know or ought
 reasonably to know that the attention is unwelcome. -/
 def sexualHarassmentAttentionExample : SexualHarassmentFacts :=
-  { complainantIdentity := 7001,
-      mechanism := .unwelcomeSexualAttention,
+  { mechanism := .unwelcomeSexualAttention,
     respondentIdentity := 2,
     complainantIdentity := 3,
     sexualAttentionOccurred := True,
@@ -19221,8 +19219,7 @@ example : ¬ SexualHarassmentQualifies
 the specified forms and one of the two subject-matter alternatives, plus
 the statutory offending/intimidating/humiliating effect. -/
 example : SexualHarassmentQualifies
-    { complainantIdentity := 7001,
-      mechanism := .unwelcomeSexualConductOrCommunication,
+    { mechanism := .unwelcomeSexualConductOrCommunication,
       respondentIdentity := 2,
       complainantIdentity := 3,
       unwelcomeConductOccurred := True,
@@ -19233,8 +19230,7 @@ example : SexualHarassmentQualifies
   simp [SexualHarassmentQualifies]
 
 example : ¬ SexualHarassmentQualifies
-    { complainantIdentity := 7001,
-      mechanism := .unwelcomeSexualConductOrCommunication,
+    { mechanism := .unwelcomeSexualConductOrCommunication,
       respondentIdentity := 2,
       complainantIdentity := 3,
       unwelcomeConductOccurred := True,
@@ -19255,12 +19251,13 @@ def sexualHarassmentRelatedPersonEvidence : RelatedPersonDefinitionEvidence :=
 who satisfies the statutory related-person definition relative to the same
 complainant. -/
 example : SexualHarassmentQualifies
-    { complainantIdentity := 7001,
-      mechanism := .unwelcomeSexualConductOrCommunication,
+    { mechanism := .unwelcomeSexualConductOrCommunication,
       respondentIdentity := 2,
       complainantIdentity := 3,
       unwelcomeConductOccurred := True,
       conductKind := some .remark,
+      expressionMode := some .explicit,
+      expressionMode := some .explicit,
       contentNature := some .regardingRelatedPersonSexualOrientationGenderOrGenderExpression,
       relatedPersonEvidence := some sexualHarassmentRelatedPersonEvidence,
       conductOffendsIntimidatesOrHumiliatesComplainant := True } := by
@@ -19268,12 +19265,13 @@ example : SexualHarassmentQualifies
     IsRelatedPersonByStatutoryDefinition]
 
 example : ¬ SexualHarassmentQualifies
-    { complainantIdentity := 7001,
-      mechanism := .unwelcomeSexualConductOrCommunication,
+    { mechanism := .unwelcomeSexualConductOrCommunication,
       respondentIdentity := 2,
       complainantIdentity := 3,
       unwelcomeConductOccurred := True,
       conductKind := some .remark,
+      expressionMode := some .explicit,
+      expressionMode := some .explicit,
       contentNature := some .regardingRelatedPersonSexualOrientationGenderOrGenderExpression,
       relatedPersonEvidence := some { sexualHarassmentRelatedPersonEvidence with
         complainant := 5 },
@@ -19284,8 +19282,7 @@ example : ¬ SexualHarassmentQualifies
 /-- A promise of reward is a separate alternative tied to a sexually
 oriented request. -/
 example : SexualHarassmentQualifies
-    { complainantIdentity := 7001,
-      mechanism := .promiseOfRewardForSexualCompliance,
+    { mechanism := .promiseOfRewardForSexualCompliance,
       respondentIdentity := 2,
       complainantIdentity := 3,
       promiseOfRewardIfComplainantCompliesWithSexuallyOrientedRequest := True,
@@ -19293,19 +19290,17 @@ example : SexualHarassmentQualifies
   simp [SexualHarassmentQualifies]
 
 example : ¬ SexualHarassmentQualifies
-    { complainantIdentity := 7001,
-      mechanism := .promiseOfRewardForSexualCompliance,
+    { mechanism := .promiseOfRewardForSexualCompliance,
       respondentIdentity := 2,
       complainantIdentity := 3,
-      promiseOfRewardMadeToComplainant := True,
+      promiseOfRewardIfComplainantCompliesWithSexuallyOrientedRequest := True,
       sexuallyOrientedRequest := False } := by
   simp [SexualHarassmentQualifies]
 
 /-- Threatened reprisal OR actual reprisal is the fourth route; both
 require refusal to comply with the sexually oriented request. -/
 example : SexualHarassmentQualifies
-    { complainantIdentity := 7001,
-      mechanism := .threatOrReprisalForRefusal,
+    { mechanism := .threatOrReprisalForRefusal,
       respondentIdentity := 2,
       complainantIdentity := 3,
       threatOfReprisalForRefusalMadeToComplainant := True,
@@ -19314,8 +19309,7 @@ example : SexualHarassmentQualifies
   simp [SexualHarassmentQualifies]
 
 example : ¬ SexualHarassmentQualifies
-    { complainantIdentity := 7001,
-      mechanism := .threatOrReprisalForRefusal,
+    { mechanism := .threatOrReprisalForRefusal,
       respondentIdentity := 2,
       complainantIdentity := 3,
       actualReprisalForRefusalAgainstComplainant := True,
@@ -20084,6 +20078,7 @@ example : DomesticViolenceDefinitionQualifies
         form := .physicalAbuse, harmBasis := .notRequired },
       formEvidence := .physicalAbuse {
         mechanism := .physicalViolence,
+        complainantIdentity := 3,
         directedAtComplainant := True,
         substanceClass := none,
         substanceAdministrationWithoutConsent := False } } := by
@@ -21697,6 +21692,7 @@ def section1PhysicalAbuseDefinitionExample : DomesticViolenceDefinitionFacts :=
       form := .physicalAbuse, harmBasis := .actualHarm },
     formEvidence := .physicalAbuse {
       mechanism := .physicalViolence,
+      complainantIdentity := 6103,
       directedAtComplainant := True,
       substanceClass := none,
       substanceAdministrationWithoutConsent := False } }
@@ -24726,7 +24722,7 @@ example : RelatedPersonAbuseQualifies
 
 example : ¬ RelatedPersonAbuseQualifies
     { complainantIdentity := 10
-      route := .actAgainstRelatedPerson
+      route := .actAgainstRelatedPerson True False
       relatedPersonEvidence :=
         { complainant := 11
           person := 104
@@ -24738,7 +24734,7 @@ example : ¬ RelatedPersonAbuseQualifies
 
 example : ¬ RelatedPersonAbuseQualifies
     { complainantIdentity := 10
-      route := .actAgainstRelatedPerson
+      route := .actAgainstRelatedPerson True False
       relatedPersonEvidence :=
         { complainant := 10
           person := 105
