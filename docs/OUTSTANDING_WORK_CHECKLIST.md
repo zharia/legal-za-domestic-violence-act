@@ -3618,3 +3618,7 @@ Add a source-evidence layer that separately identifies the Form 34 affidavit and
 - [x] Add negative tests for missing related-order document, artifact and register entry.
 - [ ] Exact-head CI for `a8f7efe4667a73300a213e06132f65f509b226e4` (run `51861747009`).
 - [ ] Exact-head CI for `7e65f32761dc6eab6ee38a1626b9fc9db5b5622b`.
+
+
+- [x] Initial Regulation 33 source packet exact-head CI `51861627601` passed.
+- [ ] Conditional related-order completeness refinement exact-head CI `51861747009` pending.
