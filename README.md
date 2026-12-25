@@ -1,3 +1,11 @@
+## Latest section 3 arrest-threshold audit — supported grounds (25 December 2026)
+
+Both section 3 arrest routes now require a supported evidential basis in addition to the statutory positive assessment and correct peace-officer decision-maker. Unsupported positive suspicion or belief assertions are rejected. The discretionary and mandatory routes remain distinct; no separate duty to record reasons is inferred.
+
+Source note: [section 3 assistance/arrest actor and incident continuity](source/section-3-assistance-arrest-actor-continuity-2026-12-25.md). Exact-head full CI pending.
+
+
+
 ## Latest section 3 cross-record audit — incident continuity (25 December 2026)
 
 The section 3(3) assistance-to-arrest join now requires more than a matching peace-officer identity: the arrest and assistance records must also carry the same present incident-correlation token. This prevents one officer's separate incident records from being joined merely because the officer identity matches. The token is a model traceability device, not a statutory identifier requirement or proof of real-world event accuracy.
