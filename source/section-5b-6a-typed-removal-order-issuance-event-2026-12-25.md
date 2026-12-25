@@ -45,3 +45,8 @@ The first exact-head run, [51839335377](https://github.com/zharia/legal-za-domes
 ## Remaining evidentiary work
 
 The variation event currently correlates instrument and term identities, but does not authenticate the order text or establish actual service. The next model increment should introduce a typed service event tied to the original order, the hosting/disclosing provider and the challenge's fourteen-day clock. The challenge/variation route must consume the same service event; it must not rely on a detached removalOrderServedOnProvider proposition. Regulation 20/Form 23–27 service and variation records must be reconciled before adding any service method, timestamp or deadline not already supported by the enacted text and prescribed instrument.
+
+
+## Challenge and good-cause continuity
+
+The typed variation event now carries the provider-specific `Section5BRemovalChallengeProviderIdentityLink`. Its validity requires an actual application, a court decision to vary rather than merely an untyped assertion that a variation exists, the statutory challenge-time and affidavit conditions, the court's consideration, a good-cause finding and provider notification of the outcome. The challenge provider must be the provider who received the original removal order. Added regressions for a valid variation, wrong parent, wrong operative terms, set-aside, an application outside fourteen days and absence of a good-cause finding. Exact-head CI pending.
