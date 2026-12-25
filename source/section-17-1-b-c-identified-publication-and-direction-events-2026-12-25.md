@@ -29,4 +29,4 @@ These are offence-event and identity correlations. They do not determine common-
 
 ## Verification
 
-Exact-head full CI pending. The Lean build has passed; the executable model inventory is running.
+**Accepted:** exact-head full CI [51757811280](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51757811280) passed for code head `b37b158c61ca6e03894da110fb2c7706f62826b2`, including the full Lean build and executable model inventory.
