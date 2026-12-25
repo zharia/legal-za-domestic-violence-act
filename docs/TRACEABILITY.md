@@ -2600,3 +2600,7 @@ Both increments passed exact-head full CI [run 51747169571](https://github.com/z
 ## Section 18A(3) — defined clerk disciplinary class (25 December 2026)
 
 The s 18A(3) disciplinary class is now linked by exact equivalence to the DVA's defined clerk-of-the-court predicate, including the qualifying assistant-clerk alternative. The class link is distinct from any finding that a clerk failed to comply. No sanction or disciplinary procedure is invented; adequacy remains an open-textured statutory evaluation. Positive and negative regressions added. Exact-head full CI pending. Source: `source/section-18a-3-defined-clerk-discipline-class-2026-12-25.md`.
+
+## Section 18A(3) assistant-clerk regression correction — 25 December 2026
+
+The initial class-link tranche included a malformed extra negative example that asserted the valid statutory clerk-class predicate was invalid. That assertion was logically false and has been removed. It is replaced with a direct positive boundary test for the assistant-clerk alternative in the DVA definition. The substantive class-equivalence model and the genuine negative test against an empty class definition are unchanged. Exact-head full CI pending.
