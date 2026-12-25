@@ -10,6 +10,8 @@ arrested without force. The force must be reasonably necessary and
 proportional. -/
 structure CPAArrestForceFacts where
   suspectIdentity : Nat
+  arrestorIdentity : Nat
+  arrestorAuthorisedToArrestOrAssist : Prop
   arrestAttempted : Prop
   arrestAttemptClearToSuspect : Prop
   suspectResists : Prop
@@ -25,7 +27,8 @@ structure CPAArrestForceFacts where
 
 def CPAArrestForceCompliant (f : CPAArrestForceFacts) : Prop :=
   (f.forceUsed →
-    (f.arrestAttempted ∧
+    (f.arrestorAuthorisedToArrestOrAssist ∧
+      f.arrestAttempted ∧
       f.arrestAttemptClearToSuspect ∧
       (f.suspectResists ∨ f.suspectFlees) ∧
       f.cannotArrestWithoutForce ∧
@@ -50,12 +53,21 @@ def Section3ArrestForceLinkedCompliant
   link.execution.arrestedRespondentIdentity = link.force.suspectIdentity ∧
   CPAArrestForceCompliant link.force
 
+theorem cpa_arrest_force_requires_authorised_arrestor
+    (f : CPAArrestForceFacts)
+    (h : CPAArrestForceCompliant f)
+    (used : f.forceUsed) :
+    f.arrestorAuthorisedToArrestOrAssist :=
+  (h.1 used).1
+
 theorem cpa_arrest_force_requires_necessity_and_proportionality
     (f : CPAArrestForceFacts)
     (h : CPAArrestForceCompliant f)
     (used : f.forceUsed) :
-    f.forceReasonablyNecessary ∧ f.forceProportional :=
-  ⟨(h.1 used).2.2.2.2.1, (h.1 used).2.2.2.2.2⟩
+    f.forceReasonablyNecessary ∧ f.forceProportional := by
+  rcases h.1 used with
+    ⟨_, _, _, _, _, _, hNecessary, hProportional⟩
+  exact ⟨hNecessary, hProportional⟩
 
 theorem cpa_deadly_force_requires_statutory_gateway
     (f : CPAArrestForceFacts)
