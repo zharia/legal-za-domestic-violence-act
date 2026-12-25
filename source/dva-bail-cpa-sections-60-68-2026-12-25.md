@@ -1,7 +1,7 @@
 # DVA-related bail interfaces — Criminal Procedure Act sections 60 and 68
 
 **Date:** 25 December 2026  
-**Status:** Lean model and regression fixtures committed on `main`; exact-head CI pending.
+**Status:** Lean model and regression fixtures committed on `main`; exact-head CI [6694 / 51793396603](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51793396603) is in progress.
 
 ## Primary source
 
@@ -9,7 +9,8 @@ Criminal Procedure Act 51 of 1977, consolidated Justice Department text: https:/
 
 ## CPA s 60 bail considerations and merits
 
-- **Section 60(2A):** if a pre-trial services report regarding desirability of release is available, the court must consider it; the court must also consider the view of the person against whom the offence was allegedly committed regarding that person's safety. The model conditions consideration on the report/view being available, without inventing a view where none has been supplied.
+- **Section 60(2A):** before deciding bail, if a pre-trial services report regarding desirability of release is available, the court must consider it; the court must also consider the available view of the person against whom the offence was allegedly committed regarding that person's safety. The model conditions consideration on the report/view being available, without inventing a view where none has been supplied.
+- **Section 60(2B):** where release is in the interests of justice and a monetary sum is considered as a bail condition, the model requires a separate ability-to-pay inquiry. If the accused cannot pay any sum, it requires consideration of non-monetary conditions or the s 60(13)(b) guarantee route; if the accused can pay, it requires consideration of bail conditions and a sum appropriate to the circumstances.
 - **Section 60(4):** the model captures the grounds on which the interests of justice do not permit release: likelihood of endangering public/victim/another person or committing a Schedule 1 offence; evading trial; influencing/intimidating witnesses or concealing/destroying evidence; undermining the criminal justice system; and, in exceptional circumstances, disturbing public order or undermining public peace/security. A bail grant is rejected if any such ground is established.
 - **Section 60(5)(e)(ii) and (iii)(aa):** past-conduct disposition to offend against a person in a domestic relationship, or to commit the DVA s 17(1)(a) offence, is recorded as a permissive factor the court may take into account. These factors are not transformed into automatic bars to bail.
 - **Section 60(11)(a):** the Schedule 6 merits threshold requires a reasonable opportunity to adduce evidence and evidence satisfying the court that exceptional circumstances exist which, in the interests of justice, permit release. This is separate from the Schedule 6 forum rule in s 50(6)(c).
@@ -27,4 +28,4 @@ These are grounds for judicial action, not automatic cancellation. The model doe
 
 The bail safety, Schedule 6, DVA risk-factor and s 68 records are linked to the same accused/respondent identity as the section 3 arrest execution. The s 60(5)(e) DVA factors remain data for possible judicial consideration; the model does not force the court to treat them as conclusive findings.
 
-The first-pass model does not yet formalise the full s 60(5) factor catalogue, s 60(2B) affordability inquiry, all other s 68 cancellation grounds, or evidence objects proving the underlying s 5/s 6/s 7 orders and s 17(1)(a) conduct. Those remain source and model-integration work.
+The first-pass model does not yet formalise the full s 60(5) factor catalogue, all other s 68 cancellation grounds, or evidence objects proving the underlying s 5/s 6/s 7 orders and s 17(1)(a) conduct. Those remain source and model-integration work.
