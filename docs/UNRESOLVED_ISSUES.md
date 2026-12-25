@@ -1956,3 +1956,8 @@ The initial CI exposed forward references and missing fixture values for the new
 
 
 Regulation 34 source evidence now ties each order/cost/means identity through the source document, artifact and court-record copy. Three negative mismatches are covered; exact-head CI pending for `51862752669`, `51862775542` and the follow-up test commit.
+
+
+### Regulations 35–37
+
+Added negative/conditional semantic coverage for Regulation 35 legal-aid scope, Regulation 36 transitional preservation and Regulation 37 commencement. Exact-head CI pending for `2497b35b6d3926072537eff3d3e43d363e8bf261`.
