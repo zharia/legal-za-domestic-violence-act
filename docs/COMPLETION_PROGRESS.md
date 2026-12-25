@@ -7337,3 +7337,11 @@ Added `Regulation21ProviderListSourceEvidence` and `Regulation21ProviderListSour
 Added `Regulation22RefundSourceEvidence` and `Regulation22RefundSourceEvidenceLinked`. The source packet ties Form 28 to its court record and the underlying State-payment record/ledger, including application, provider, case, payment order and amount. A subsequent refund payment/receipt is optional evidence: a refund order does not imply payment. If payment evidence is supplied, its transaction, amount, recipient and ledger artifact must agree with the order.
 
 Code commit `192d718c2dff693fa143016f9c9ac78d8dfbdbe5`; included in current exact-head verification chain `333a800a7579a509500c6708f975252151543dfd` (run [51855759911](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51855759911)). Positive and negative fixtures remain to be added after the build is confirmed.
+
+### Regulations 21–22 source provenance fixtures added — 26 December 2026
+
+Added a positive Regulation 21 list-source fixture tying the published list/version, website snapshot, communications DG sender, Justice DG recipient and written provider-change notice to the existing `Regulation21ProviderListJoin`. Added a negative wrong-recipient regression.
+
+Added a positive Regulation 22 source fixture tying Form 28 and the State-payment ledger to the existing refund-order join, with a separately evidenced refund payment. Added a negative wrong-recipient payment regression and a positive no-refund-to-State case with no refund-payment record. The source predicate intentionally does not infer payment from the Form 28 order.
+
+The first CI attempt [51855759911](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51855759911) found a missing closing parenthesis in the new Regulation 22 predicate. Corrected in `2cafe19680e072ae749bc62afcd6292559aec759`; subsequently tightened Regulation 21 source linkage to the existing provider-list identity join and added fixtures. Current code head `547035bbbdb1f8c1794fd9e6ac719d53015d6287`; exact-head CI pending.
