@@ -1401,3 +1401,8 @@ The field `requiredInformationFurnished` in `Section5BFailureToFurnishAssessment
 ### s 5B(11)(a) fifth verification correction — 25 December 2026
 
 Run [51852993777](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51852993777) passed module build but failed inventory on an unavailable tactic in the event mismatch proof and incomplete unfolding of the shared Form 16 source fixture in the electronic-service source proof. Corrected with `simp at hEvent` and explicit unfolding of the base direction-service source fixture. Code head `8a81628232df998c3e002f520cb24abf66597759`; exact-head CI pending.
+
+
+### s 5B(11)(a) sixth verification correction — 25 December 2026
+
+Run [51853243808](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51853243808) passed the full Lean build; one negative event-identity regression remained open because simplification did not eliminate the numeral mismatch. Replaced it with direct equality elimination. Code head `ee507d83e57cae7016539be821d5690eba963cc1`; exact-head CI pending.
