@@ -17,6 +17,74 @@ def Section5BDirectionPermitted (f : Section5BDirectionGateway) : Prop :=
     f.necessaryToDetermineWhetherRespondentDisclosedCommunication ∧
     f.providerBelievedAbleToFurnishParticulars
 
+/-- A section 5B disclosure-direction event joins the defined disclosure,
+electronic-communication, service, network, provider and originating identity
+number records. Numeric identities are correlation tokens, not authentication.
+The originating identity number is deliberately origin-specific: the general
+section 1 identity-number definition permits origin OR destination, while
+s 5B(1)(b)(i) asks for the number from which the communication was disclosed. -/
+structure Section5BDisclosureInfrastructureLink where
+  gateway : Section5BDirectionGateway
+  disclosure : ElectronicDisclosureFacts
+  communication : ElectronicCommunicationQualification
+  service : ElectronicServiceQualification
+  network : ElectronicNetworkQualification
+  provider : ElectronicCommunicationsProviderQualification
+  originatingIdentityNumber : ElectronicCommunicationsIdentityNumber
+  gatewayEventIdentity : Nat
+  disclosureEventIdentity : Nat
+  communicationEventIdentity : Nat
+  disclosureServiceIdentity : Nat
+  communicationServiceIdentity : Nat
+  serviceIdentity : Nat
+  serviceNetworkIdentity : Nat
+  networkIdentity : Nat
+  gatewayProviderIdentity : Nat
+  providerIdentity : Nat
+  providerServiceIdentity : Nat
+  identityNumberEventIdentity : Nat
+
+/-- The s 5B composite path requires the statutory direction gateway and
+each imported section 1 qualification, with event/service/network/provider
+identity continuity. The provider's ability to furnish particulars remains
+the separate judicial-belief input in the gateway. -/
+def Section5BDisclosureInfrastructureLinkedPermitted
+    (link : Section5BDisclosureInfrastructureLink) : Prop :=
+  Section5BDirectionPermitted link.gateway ∧
+  IsDvaElectronicDisclosure link.disclosure ∧
+  IsDvaElectronicCommunication link.communication ∧
+  IsDvaElectronicCommunicationsService link.service ∧
+  IsDvaElectronicCommunicationsNetwork link.network ∧
+  IsDvaElectronicCommunicationsServiceProvider link.provider ∧
+  IsDvaElectronicCommunicationsIdentityNumber link.originatingIdentityNumber ∧
+  link.originatingIdentityNumber.representsOrigin ∧
+  link.gatewayEventIdentity = link.disclosureEventIdentity ∧
+  link.disclosureEventIdentity = link.communicationEventIdentity ∧
+  link.disclosureServiceIdentity = link.serviceIdentity ∧
+  link.communicationServiceIdentity = link.serviceIdentity ∧
+  link.serviceNetworkIdentity = link.networkIdentity ∧
+  link.gatewayProviderIdentity = link.providerIdentity ∧
+  link.providerServiceIdentity = link.serviceIdentity ∧
+  link.identityNumberEventIdentity = link.disclosureEventIdentity
+
+theorem section5b_infrastructure_link_requires_originating_identity_number
+    (link : Section5BDisclosureInfrastructureLink)
+    (h : Section5BDisclosureInfrastructureLinkedPermitted link) :
+    link.originatingIdentityNumber.representsOrigin :=
+  h.2.2.2.2.2.2.2.1
+
+theorem section5b_infrastructure_link_requires_same_provider
+    (link : Section5BDisclosureInfrastructureLink)
+    (h : Section5BDisclosureInfrastructureLinkedPermitted link) :
+    link.gatewayProviderIdentity = link.providerIdentity :=
+  h.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+
+theorem section5b_infrastructure_link_requires_same_service_network
+    (link : Section5BDisclosureInfrastructureLink)
+    (h : Section5BDisclosureInfrastructureLinkedPermitted link) :
+    link.serviceNetworkIdentity = link.networkIdentity :=
+  h.2.2.2.2.2.2.2.2.2.2.2.1
+
 /-- The six information categories which a section 5B(1)(b) direction
 may require. -/
 inductive Section5BParticular
