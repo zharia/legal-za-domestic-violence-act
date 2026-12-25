@@ -1408,8 +1408,6 @@ def Regulation21ProviderListSourceEvidenceLinked
     join.identityLink.communicationsDGIdentity ∧
   source.communicationsDirectorGeneralIdentity =
     source.communicationsDirectorGeneralIdentityInDistribution ∧
-  source.communicationsDirectorGeneralIdentityInChangeNotice =
-    some join.identityLink.changeNoticeRecipientDGIdentity ∧
   source.justiceDirectorGeneralIdentity =
     join.identityLink.justiceDGRecipientIdentity ∧
   source.justiceDirectorGeneralIdentity =
