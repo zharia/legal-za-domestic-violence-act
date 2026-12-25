@@ -6996,3 +6996,8 @@ Added a typed original-order/variation-order source and an identity-bound remova
 
 
 **Section 5B(11)(c) first increment verification acceptance — 25 December 2026:** exact-head full CI [51836758265](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51836758265) passed for code head `ed24c44729152beafbced7a0c4779810c0b72ed1`. The original-order/variation-order removal-command assessment and s 17(3) projection passed full Lean build and executable model inventory. U-028 remains open for the explicit order-issuance/hosting-provider event join, exact variation-term evidence, provenance and full scenario audit.
+
+
+## 25 December 2026 — Section 5B(11)(a) provider and actor identity
+
+Added an identity-bound failure-to-furnish contract that links the provider named in the direction to the provider actually served and the provider whose five/ten ordinary-court-day response is assessed. It also binds the offence actor to that provider, distinguishing a provider actor from an employee with an evidenced employer relationship. The new s 17(3) projection consumes this identity-bound predicate. Positive provider/employee and negative provider mismatch/unlinked employee regressions added. Exact-head Lean build passed; executable model inventory remains in progress in [run 51837372543](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51837372543). This is not yet accepted.
