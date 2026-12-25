@@ -131,6 +131,51 @@ def Section5BDirectionServiceCompliant
       (f.courtOrdersAlternativeService →
         f.alternativeServiceFormSpecifiedByCourt))
 
+/-- Section 5B's prescribed direction form and prescribed service manner
+are distinct s 19 regulation-backed matters. Alternative service ordered by
+the court remains a separate route and does not acquire the prescribed-
+manner condition for ordinary provider service. -/
+structure Section5BPrescribedDirectionDefinitionLink where
+  facts : Section5BDirectionServiceFacts
+  directionForm : PrescribedMatter
+  serviceManner : PrescribedMatter
+  directionIdentity : Nat
+  formDirectionIdentity : Nat
+  directionRegulationIdentity : Nat
+  formRegulationIdentity : Nat
+  serviceEventIdentity : Nat
+  serviceMannerEventIdentity : Nat
+  serviceRegulationIdentity : Nat
+  mannerRegulationIdentity : Nat
+
+def Section5BPrescribedDirectionDefinitionLinkedCompliant
+    (link : Section5BPrescribedDirectionDefinitionLink) : Prop :=
+  Section5BDirectionServiceCompliant link.facts ∧
+  (link.facts.prescribedDirectionIssued →
+    (IsDvaPrescribed link.directionForm ∧
+      link.directionIdentity = link.formDirectionIdentity ∧
+      link.directionRegulationIdentity = link.formRegulationIdentity)) ∧
+  (link.facts.prescribedDirectionIssued ∧
+      link.facts.providerCanBeServedInPrescribedManner →
+    (IsDvaPrescribed link.serviceManner ∧
+      link.serviceEventIdentity = link.serviceMannerEventIdentity ∧
+      link.serviceRegulationIdentity = link.mannerRegulationIdentity))
+
+theorem section5b_prescribed_direction_requires_s19_regulation_form
+    (link : Section5BPrescribedDirectionDefinitionLink)
+    (h : Section5BPrescribedDirectionDefinitionLinkedCompliant link)
+    (hIssued : link.facts.prescribedDirectionIssued) :
+    IsDvaPrescribed link.directionForm :=
+  (h.2.1 hIssued).1
+
+theorem section5b_prescribed_service_requires_s19_regulation_manner
+    (link : Section5BPrescribedDirectionDefinitionLink)
+    (h : Section5BPrescribedDirectionDefinitionLinkedCompliant link)
+    (hIssued : link.facts.prescribedDirectionIssued)
+    (hServable : link.facts.providerCanBeServedInPrescribedManner) :
+    IsDvaPrescribed link.serviceManner :=
+  (h.2.2 ⟨hIssued, hServable⟩).1
+
 /-- Section 5B(3): five ordinary court days is the default; the court may
 extend by one further five-day period or cancel on one of three grounds. -/
 structure Section5BResponseTiming where
