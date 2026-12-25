@@ -3176,3 +3176,6 @@ Regulation 22 actual refund-payment provenance now includes the payment transact
 
 
 Regulation 22 no-refund source regressions now use a source-specific join fixture declared before the tests, eliminating a forward reference. CI pending.
+
+
+Regulation 21 website publication capture now identifies the Communications DG as the website-owning authority; substitution is rejected. CI pending.
