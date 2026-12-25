@@ -2860,6 +2860,103 @@ def Regulation33Compliant (r : Regulation33AppealReviewRegister) : Prop :=
   r.noticeUploadedToRepository ∧
   r.outcomeUploadedToRepository
 
+
+
+/-- Documentary provenance for Regulation 33's appeal/review register,
+ICMS and repository records. Related court-order evidence is conditional:
+an absent related order is represented as none, not a fabricated record. -/
+structure Regulation33RegisterSourceEvidence where
+  noticeDocumentIdentity : Nat
+  noticeDocumentIdentityInRegister : Nat
+  noticeArtifactIdentity : Nat
+  noticeArtifactIdentityInRegister : Nat
+  outcomeDocumentIdentity : Nat
+  outcomeDocumentIdentityInRegister : Nat
+  outcomeArtifactIdentity : Nat
+  outcomeArtifactIdentityInRegister : Nat
+  relatedOrderDocumentIdentity : Option Nat
+  relatedOrderDocumentIdentityInRegister : Option Nat
+  relatedOrderArtifactIdentity : Option Nat
+  relatedOrderArtifactIdentityInRegister : Option Nat
+  noticeRegisterRecordIdentity : Nat
+  outcomeRegisterRecordIdentity : Nat
+  relatedOrderRegisterRecordIdentity : Option Nat
+  noticeICMSCaptureRecordIdentity : Nat
+  outcomeOrderICMSCaptureRecordIdentity : Option Nat
+  noticeRepositoryUploadRecordIdentity : Nat
+  outcomeRepositoryUploadRecordIdentity : Nat
+  matterIdentity : Nat
+  noticeIdentity : Nat
+  outcomeIdentity : Nat
+  relatedOrderIdentity : Option Nat
+  outcomeOrderIdentity : Option Nat
+  clerkIdentity : Nat
+  registerMaintainerIdentity : Nat
+  noticeSourceOriginRecorded : Prop
+  noticeAuthenticityAssessmentRecorded : Prop
+  outcomeSourceOriginRecorded : Prop
+  outcomeAuthenticityAssessmentRecorded : Prop
+  relatedOrderSourceOriginRecorded : Prop
+  relatedOrderAuthenticityAssessmentRecorded : Prop
+  registerSourceOriginRecorded : Prop
+  icmsCaptureSourceOriginRecorded : Prop
+  repositoryUploadSourceOriginRecorded : Prop
+  noticeArtifactMatchesRegister : Prop
+  outcomeArtifactMatchesRegister : Prop
+  relatedOrderArtifactMatchesRegister : Prop
+  noticeMatchesICMSAndRepository : Prop
+  outcomeMatchesRepository : Prop
+  outcomeOrderMatchesICMS : Prop
+
+def Regulation33RegisterSourceEvidenceLinked
+    (register : Regulation33AppealReviewRegister)
+    (source : Regulation33RegisterSourceEvidence) : Prop :=
+  Regulation33Compliant register ∧
+  0 < source.noticeDocumentIdentity ∧
+  source.noticeDocumentIdentity = source.noticeDocumentIdentityInRegister ∧
+  0 < source.noticeArtifactIdentity ∧
+  source.noticeArtifactIdentity = source.noticeArtifactIdentityInRegister ∧
+  0 < source.outcomeDocumentIdentity ∧
+  source.outcomeDocumentIdentity = source.outcomeDocumentIdentityInRegister ∧
+  0 < source.outcomeArtifactIdentity ∧
+  source.outcomeArtifactIdentity = source.outcomeArtifactIdentityInRegister ∧
+  0 < source.noticeRegisterRecordIdentity ∧
+  0 < source.outcomeRegisterRecordIdentity ∧
+  source.noticeRegisterRecordIdentity ≠ source.outcomeRegisterRecordIdentity ∧
+  0 < source.noticeICMSCaptureRecordIdentity ∧
+  0 < source.noticeRepositoryUploadRecordIdentity ∧
+  0 < source.outcomeRepositoryUploadRecordIdentity ∧
+  source.matterIdentity = register.identity.matterIdentity ∧
+  source.noticeIdentity = register.identity.noticeIdentity ∧
+  source.outcomeIdentity = register.identity.outcomeIdentity ∧
+  source.relatedOrderIdentity = register.identity.relatedOrderIdentity ∧
+  source.outcomeOrderIdentity = register.identity.outcomeOrderIdentity ∧
+  source.clerkIdentity = register.identity.clerkIdentity ∧
+  source.registerMaintainerIdentity = register.identity.registerMaintainerIdentity ∧
+  source.noticeSourceOriginRecorded ∧
+  source.noticeAuthenticityAssessmentRecorded ∧
+  source.outcomeSourceOriginRecorded ∧
+  source.outcomeAuthenticityAssessmentRecorded ∧
+  source.registerSourceOriginRecorded ∧
+  source.icmsCaptureSourceOriginRecorded ∧
+  source.repositoryUploadSourceOriginRecorded ∧
+  source.noticeArtifactMatchesRegister ∧
+  source.outcomeArtifactMatchesRegister ∧
+  source.noticeMatchesICMSAndRepository ∧
+  source.outcomeMatchesRepository ∧
+  (register.identity.relatedOrderIdentity.isSome →
+    (source.relatedOrderDocumentIdentity = register.identity.relatedOrderIdentity ∧
+     source.relatedOrderArtifactIdentity = register.identity.relatedOrderIdentity ∧
+     source.relatedOrderDocumentIdentity = source.relatedOrderDocumentIdentityInRegister ∧
+     source.relatedOrderArtifactIdentity = source.relatedOrderArtifactIdentityInRegister ∧
+     source.relatedOrderRegisterRecordIdentity.isSome ∧
+     source.relatedOrderSourceOriginRecorded ∧
+     source.relatedOrderAuthenticityAssessmentRecorded ∧
+     source.relatedOrderArtifactMatchesRegister)) ∧
+  (register.identity.outcomeOrderIdentity.isSome →
+    (source.outcomeOrderICMSCaptureRecordIdentity.isSome ∧
+     source.outcomeOrderMatchesICMS))
+
 /-- Regulation 34(1) is a discretionary power: after considering such
 proof as it requires, the court may direct the State to pay service costs
 where the complainant, respondent or both lack means at the time service
