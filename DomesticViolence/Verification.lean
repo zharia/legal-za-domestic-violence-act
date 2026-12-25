@@ -34402,7 +34402,7 @@ def section5BFailureToFurnishForm18Response :
     identityLink := {
       regulation16ValidFilingJoin.identityLink with
       directionIdentity := 700
-      directionIdentityInAffidavit := 11
+      directionIdentityInAffidavit := 700
       providerIdentityInDirection := 11
       providerIdentityInAffidavit := 11
       caseReferenceInDirection := "DVA-2026-011"
