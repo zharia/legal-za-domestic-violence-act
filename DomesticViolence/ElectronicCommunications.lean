@@ -736,4 +736,163 @@ theorem section5b_removal_challenge_continues_host_provider_identity
     _ = link.challengeLink.challengeApplicantProviderIdentity :=
       (h.2.1.2.2 hApplies).2.1
 
+
+
+/-- Section 5B(11)(c): join the s 5B(6)(a) order-issuance event to the
+communication and provider assessed for non-compliance. A variation must
+refer back to that original order; it cannot silently substitute a different
+communication or provider. The operative order identity is separately
+recorded because a variation may itself be the operative instrument. -/
+structure Section5BRemovalCommandEventIdentityLink where
+  removalOrderLink : Section5BRemovalOrderProviderIdentityLink
+  assessment : Section5BRemovalCommandComplianceAssessment
+  originalOrderIdentity : Nat
+  operativeOrderIdentity : Nat
+  variationParentOrderIdentity : Nat
+  issuedCommunicationIdentity : Nat
+
+def Section5BRemovalCommandEventIdentityLinked
+    (link : Section5BRemovalCommandEventIdentityLink) : Prop :=
+  Section5BRemovalOrderProviderIdentityLinked link.removalOrderLink ∧
+    link.assessment.orderIdentity = link.operativeOrderIdentity ∧
+    link.assessment.communicationIdentity = link.issuedCommunicationIdentity ∧
+    link.assessment.providerIdentity =
+      link.removalOrderLink.hostingOrDisclosureProviderIdentity ∧
+    link.assessment.orderRecipientIdentity =
+      link.removalOrderLink.removalOrderRecipientIdentity ∧
+    (match link.assessment.commandSource with
+      | .originalOrderUnder5B6a =>
+          link.operativeOrderIdentity = link.originalOrderIdentity
+      | .variationOrderUnder5B6d =>
+          link.assessment.variationIssued ∧
+            link.variationParentOrderIdentity = link.originalOrderIdentity ∧
+            ¬ link.assessment.variationSetsAsideOrder) ∧
+    Section5BRemovalCommandIdentityLinked link.assessment
+
+def section5BRemovalCommandEventSection17OffenceFacts
+    (link : Section5BRemovalCommandEventIdentityLink) :
+    Section17ECSPOffenceFacts :=
+  section5BRemovalCommandSection17OffenceFacts link.assessment |>.copy
+    (removalOrDisablingOrderNotCompliedWith :=
+      Section5BRemovalCommandEventIdentityLinked link)
+
+theorem section5b_removal_command_event_projects_to_section17
+    (link : Section5BRemovalCommandEventIdentityLink) :
+    Section17ECSPOffenceCommitted
+      (section5BRemovalCommandEventSection17OffenceFacts link) ↔
+        Section5BRemovalCommandEventIdentityLinked link := by
+  rfl
+
+theorem section5b_removal_command_event_preserves_issued_communication
+    (link : Section5BRemovalCommandEventIdentityLink)
+    (h : Section5BRemovalCommandEventIdentityLinked link) :
+    link.assessment.communicationIdentity =
+      link.issuedCommunicationIdentity :=
+  h.2.2.1
+
+theorem section5b_removal_command_event_preserves_host_provider
+    (link : Section5BRemovalCommandEventIdentityLink)
+    (h : Section5BRemovalCommandEventIdentityLinked link) :
+    link.assessment.providerIdentity =
+      link.removalOrderLink.hostingOrDisclosureProviderIdentity :=
+  h.2.2.2.1
+
+def section5BRemovalCommandEventFixture :
+    Section5BRemovalCommandEventIdentityLink :=
+  { removalOrderLink := {
+      facts := {
+        protectionOrderIssued := True
+        providerHostsOrDisclosesCommunication := True
+        removalOrDisablingOrderIssuedAtSameTime := True
+        providerServedWithOrder := True }
+      hostingOrDisclosureProviderIdentity := 501
+      removalOrderRecipientIdentity := 501 }
+    assessment := section5BOriginalRemovalFailureFixture
+    originalOrderIdentity := 401
+    operativeOrderIdentity := 401
+    variationParentOrderIdentity := 0
+    issuedCommunicationIdentity := 301 }
+
+example : Section5BRemovalCommandEventIdentityLinked
+    section5BRemovalCommandEventFixture := by
+  simp [Section5BRemovalCommandEventIdentityLinked,
+    Section5BRemovalOrderProviderIdentityLinked,
+    Section5BRemovalOrderDuty,
+    Section5BRemovalCommandIdentityLinked,
+    Section5BRemovalCommandNotCompliedWith,
+    section5BRemovalCommandEventFixture,
+    section5BOriginalRemovalFailureFixture]
+
+example : Section17ECSPOffenceCommitted
+    (section5BRemovalCommandEventSection17OffenceFacts
+      section5BRemovalCommandEventFixture) := by
+  exact (section5b_removal_command_event_projects_to_section17
+    section5BRemovalCommandEventFixture).2
+      (by
+        simp [Section5BRemovalCommandEventIdentityLinked,
+          Section5BRemovalOrderProviderIdentityLinked,
+          Section5BRemovalOrderDuty,
+          Section5BRemovalCommandIdentityLinked,
+          Section5BRemovalCommandNotCompliedWith,
+          section5BRemovalCommandEventFixture,
+          section5BOriginalRemovalFailureFixture])
+
+/-- A variation remains attached to the original order and communication,
+but its own instrument identity is the operative order identity. -/
+example : Section5BRemovalCommandEventIdentityLinked
+    { section5BRemovalCommandEventFixture with
+      assessment := {
+        section5BOriginalRemovalFailureFixture with
+        commandSource := .variationOrderUnder5B6d
+        variationIssued := True }
+      operativeOrderIdentity := 402
+      variationParentOrderIdentity := 401 } := by
+  simp [Section5BRemovalCommandEventIdentityLinked,
+    Section5BRemovalOrderProviderIdentityLinked,
+    Section5BRemovalOrderDuty,
+    Section5BRemovalCommandIdentityLinked,
+    Section5BRemovalCommandNotCompliedWith,
+    section5BRemovalCommandEventFixture,
+    section5BOriginalRemovalFailureFixture]
+
+example : ¬ Section5BRemovalCommandEventIdentityLinked
+    { section5BRemovalCommandEventFixture with
+      issuedCommunicationIdentity := 302 } := by
+  simp [Section5BRemovalCommandEventIdentityLinked,
+    section5BRemovalOrderProviderIdentityLinked,
+    Section5BRemovalOrderDuty,
+    Section5BRemovalCommandIdentityLinked,
+    Section5BRemovalCommandNotCompliedWith,
+    section5BRemovalCommandEventFixture,
+    section5BOriginalRemovalFailureFixture]
+
+example : ¬ Section5BRemovalCommandEventIdentityLinked
+    { section5BRemovalCommandEventFixture with
+      removalOrderLink := {
+        section5BRemovalCommandEventFixture.removalOrderLink with
+        hostingOrDisclosureProviderIdentity := 502 } } := by
+  simp [Section5BRemovalCommandEventIdentityLinked,
+    Section5BRemovalOrderProviderIdentityLinked,
+    Section5BRemovalOrderDuty,
+    Section5BRemovalCommandIdentityLinked,
+    Section5BRemovalCommandNotCompliedWith,
+    section5BRemovalCommandEventFixture,
+    section5BOriginalRemovalFailureFixture]
+
+example : ¬ Section5BRemovalCommandEventIdentityLinked
+    { section5BRemovalCommandEventFixture with
+      variationParentOrderIdentity := 499
+      assessment := {
+        section5BOriginalRemovalFailureFixture with
+        commandSource := .variationOrderUnder5B6d
+        variationIssued := True }
+      operativeOrderIdentity := 402 } := by
+  simp [Section5BRemovalCommandEventIdentityLinked,
+    Section5BRemovalOrderProviderIdentityLinked,
+    Section5BRemovalOrderDuty,
+    Section5BRemovalCommandIdentityLinked,
+    Section5BRemovalCommandNotCompliedWith,
+    section5BRemovalCommandEventFixture,
+    section5BOriginalRemovalFailureFixture]
+
 end DomesticViolenceAct
