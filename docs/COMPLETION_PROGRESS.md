@@ -6184,3 +6184,7 @@ The operational-content record is also bound to the same joint directive-set ide
 ## Section 18B(2)(e) — registered functionary-obligation coverage (25 December 2026)
 
 The public-education structure now carries the current Whole-Act catalogue's functionary-duty anchors and requires exact coverage of that register. The present register has s 2A(2) as its functionary-duty row. The broader statutory requirement remains separate because the catalogue is not exhaustive. Exact-head full CI pending. Source: `source/section-18b-2-e-functionary-obligation-coverage-2026-12-25.md`.
+
+## Section 18B(2)(e) — section 2A(2) functionary-duty components (25 December 2026)
+
+The public-education model now enumerates nine mandatory components of the section 2A(2) functionary route and maps each to Section2AReportFacts. Section2ACompliant entails each component. The discretionary further-services limb is not misclassified as mandatory. Exact-head full CI pending; Whole-Act catalogue completeness remains open. Source: `source/section-18b-2-e-functionary-duty-components-2026-12-25.md`.

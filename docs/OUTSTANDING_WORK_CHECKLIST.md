@@ -2450,3 +2450,7 @@ The operational-content record is also bound to the same joint directive-set ide
 ## Section 18B(2)(e) — registered functionary-obligation coverage (25 December 2026)
 
 Public education now includes the current Whole-Act register's functionary-duty anchors (currently s 2A(2)); exact coverage prevents omission/substitution. This is explicitly register-relative, not an assertion that the Whole-Act catalogue is exhaustive. The broader statutory functionary-obligation explanation and A5/Whole-Act completeness audit remain open. Exact-head full CI pending. Source: `source/section-18b-2-e-functionary-obligation-coverage-2026-12-25.md`.
+
+## Section 18B(2)(e) — section 2A(2) functionary-duty components (25 December 2026)
+
+The registered s 2A(2) functionary duty is decomposed into nine mandatory education topics mapped to Section2AReportFacts. A theorem links s 2A compliance to all nine. The discretionary further-services limb remains outside the mandatory list. Positive/negative coverage regressions added. Exact-head full CI pending. The broader Act-wide functionary-obligation catalogue remains open. Source: `source/section-18b-2-e-functionary-duty-components-2026-12-25.md`.

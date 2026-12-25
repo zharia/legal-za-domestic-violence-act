@@ -529,6 +529,56 @@ theorem section18b_registered_functionary_duty_anchors_are_currently_singleton :
     section18BRegisteredFunctionaryObligationAnchors = ["s 2A(2)"] := by
   decide
 
+/-- Mandatory functionary steps already represented by the section 2A
+report model. Paragraph 2A(2)(c) further-services action is discretionary
+and is intentionally not included in this mandatory-duty enumeration. -/
+inductive Section18BFunctionaryDuty
+  | functionaryStatus
+  | obtainedInCourseOfDuties
+  | informationEvaluated
+  | reasonableGroundsDetermined
+  | reportCompletedWithoutDelay
+  | prescribedFormUsed
+  | reasonsRecorded
+  | submittedInPrescribedManner
+  | riskAssessmentConducted
+  deriving DecidableEq, Repr
+
+def section18BRequiredFunctionaryDuties : List Section18BFunctionaryDuty :=
+  [.functionaryStatus, .obtainedInCourseOfDuties, .informationEvaluated,
+   .reasonableGroundsDetermined, .reportCompletedWithoutDelay,
+   .prescribedFormUsed, .reasonsRecorded, .submittedInPrescribedManner,
+   .riskAssessmentConducted]
+
+def Section18BFunctionaryDutyCoverageComplete
+    (explainedDuties : List Section18BFunctionaryDuty) : Prop :=
+  explainedDuties.length = section18BRequiredFunctionaryDuties.length ∧
+    section18BRequiredFunctionaryDuties.all (fun duty =>
+      decide (duty ∈ explainedDuties)) = true
+
+/-- Each education-duty label is tied to the corresponding mandatory
+section 2A(2) report fact. -/
+def Section18BFunctionaryDutySatisfiedBySection2AReport
+    (facts : Section2AReportFacts) : Section18BFunctionaryDuty → Prop
+  | .functionaryStatus => facts.reporterIsFunctionary
+  | .obtainedInCourseOfDuties => facts.obtainedInCourseOfDuties
+  | .informationEvaluated => facts.informationEvaluated
+  | .reasonableGroundsDetermined =>
+      facts.reasonableGroundsBeliefOrSuspicion.FunctionaryDetermined
+  | .reportCompletedWithoutDelay => facts.reportCompletedWithoutDelay
+  | .prescribedFormUsed => facts.prescribedFormUsed
+  | .reasonsRecorded => facts.reasonsRecorded
+  | .submittedInPrescribedManner => facts.submittedInPrescribedManner
+  | .riskAssessmentConducted => facts.riskAssessmentConducted
+
+theorem section18b_functionary_duty_components_follow_section2a_compliance
+    (facts : Section2AReportFacts) (h : Section2ACompliant facts) :
+    ∀ duty, Section18BFunctionaryDutySatisfiedBySection2AReport facts duty := by
+  intro duty
+  cases duty <;>
+    simp [Section18BFunctionaryDutySatisfiedBySection2AReport,
+      Section2ACompliant] at h ⊢
+
 /-- The complaint-subject labels in s 18B(2)(e) are linked to the
 corresponding statutory qualification predicates. The three classes are
 not asserted to be disjoint. -/
@@ -577,13 +627,15 @@ structure Section18BPublicEducation where
   complaintInstitutionRoutes : List Section18BComplaintInstitutionRoute
   complaintSubjectDefinitions : Section18BComplaintSubjectDefinitions
   functionaryObligationAnchorsExplained : List String
+  functionaryDutiesExplained : List Section18BFunctionaryDuty
 
 def Section18BPublicEducationComplete (f : Section18BPublicEducation) : Prop :=
   f.provisionsOfActExplained ∧ f.relevantFunctionaryObligationsExplained ∧
   f.sapsObligationsIncluded ∧
   Section18BComplaintInstitutionCoverageComplete f.complaintInstitutionRoutes ∧
   Section18BComplaintSubjectDefinitionsComplete f.complaintSubjectDefinitions ∧
-  Section18BFunctionaryObligationCoverageComplete f.functionaryObligationAnchorsExplained
+  Section18BFunctionaryObligationCoverageComplete f.functionaryObligationAnchorsExplained ∧
+  Section18BFunctionaryDutyCoverageComplete f.functionaryDutiesExplained
 
 /-- Sections 18B(2)(f)–(g): shelter designation and standards/minimum
 conditions for provision of services in accredited shelters are distinct. -/

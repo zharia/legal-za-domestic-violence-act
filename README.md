@@ -1,4 +1,10 @@
-## Latest formalisation increment — section 18B(2)(e) registered functionary duties (25 December 2026)
+## Latest formalisation increment — section 18B(2)(e) functionary-duty components (25 December 2026)
+
+The registered s 2A(2) functionary duty is now decomposed into nine education topics, each mapped to the corresponding Section2AReportFacts field. A theorem establishes that s 2A compliance entails every listed mandatory component. The discretionary further-services limb is deliberately excluded from the mandatory-duty list. Exact-head full CI pending.
+
+Source note: [section 18B(2)(e) functionary-duty components](source/section-18b-2-e-functionary-duty-components-2026-12-25.md).
+
+## Previous formalisation increment — section 18B(2)(e) registered functionary duties (25 December 2026)
 
 Public education now includes the anchors of all functionary-duty rules currently registered in the Whole-Act catalogue. The current register contains s 2A(2). Coverage is exact relative to that register, while the broader Act-wide functionary-obligations requirement remains a separate open proposition because the Whole-Act catalogue is not yet exhaustive. Exact-head full CI pending.
 

@@ -2517,3 +2517,7 @@ The operational-content record is also bound to the same joint directive-set ide
 ## Section 18B(2)(e) — functionary-obligation register traceability (25 December 2026)
 
 Section18BFunctionaryObligationCoverageComplete requires the public-education anchor list to equal the functionary-duty anchors derived from wholeActRules. The current register resolves to s 2A(2). This is register-relative; it does not close the Whole-Act/A5 completeness audit. Source: `source/section-18b-2-e-functionary-obligation-coverage-2026-12-25.md`. Exact-head full CI pending.
+
+## Section 18B(2)(e) — functionary-duty component traceability (25 December 2026)
+
+Section18BFunctionaryDuty maps the nine mandatory s 2A(2) reporting components to Section2AReportFacts. Section18BFunctionaryDutySatisfiedBySection2AReport and its compliance theorem connect education topics to the executable s 2A model. Further services under s 2A(2)(c) remain discretionary and are excluded from the mandatory list. Source: `source/section-18b-2-e-functionary-duty-components-2026-12-25.md`. Exact-head full CI pending.
