@@ -1761,3 +1761,8 @@ The earlier generic source model has been removed after audit found the existing
 ### U-028 Form 19/Form 22 scenario proof correction — 25 December 2026
 
 Run [51855406413](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51855406413) passed module build but failed Verification on a record-field mistake, source/calendar unfolding, the outcome-result match and duplicate declaration. Corrected in `f9b941f2b97dd67858f9ca8c2347ea0a83cb4693`; Form 22 artifact-to-capture identity equality was also strengthened. Exact-head CI [51855727227](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51855727227) running.
+
+
+### U-028 — Regulations 21–22 source evidence
+
+The initial source-evidence predicates have been added but are not yet verified by exact-head CI or executable fixtures. Regulation 21 must preserve the distinction between internal website publication and actual distribution to the Justice DG, including sender/recipient identity and conditional change-notice evidence. Regulation 22 must preserve the distinction between a Form 28 refund order and subsequent actual payment; an absent payment record is not evidence that payment occurred or did not occur. Add fixtures and negative tests before accepting this increment.
