@@ -12575,17 +12575,9 @@ theorem section18bTestFunctionaryDutyCoverageComplete :
         { shelterIdentity := 500, serviceScopeIdentity := 501, standardIdentity := 601, contentSpecified := true }]
       minimumConditions := [
         { shelterIdentity := 500, serviceScopeIdentity := 501, conditionIdentity := 701, contentSpecified := true }] } := by
-  unfold Section18BShelterGovernanceComplete
-  constructor
-  · trivial
-  constructor
-  · intro scope hScope
-    trivial
-  constructor
-  · unfold Section18BShelterStandardsComplete
-    decide
-  · unfold Section18BShelterMinimumConditionsComplete
-    decide
+  simp [Section18BShelterGovernanceComplete,
+    Section18BShelterStandardsComplete,
+    Section18BShelterMinimumConditionsComplete]
 
 theorem section18bTestShelterGovernanceComplete :
     Section18BShelterGovernanceComplete
