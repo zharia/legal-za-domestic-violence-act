@@ -1571,3 +1571,12 @@ First documentary layer implemented. `Regulation27BreachSourceEvidence` joins th
 The initial new negative regressions were placed in an earlier namespace before the relevant fixture declarations. The model inventory correctly rejected the forward references. Moved the Regulation 25 cases to the Regulation 25 fixture block and the Regulation 26 cases to the Regulation 26 source fixture block. Commits: `94f1815c5d17b68bd5634d636791a8af5a190197`, `a73d56bbe31a3209c60cf45ba869580b14698405`, `340cee02db2184c8f3e5fa464ded0f14f4f673c9`. Exact-head runs `51860459517`, `51860490262`, `51860511513` running.
 
 Regulation 27 source negative coverage now also rejects substituted protection-order/warrant bundle artifacts, a zero police-receipt record, missing police-receipt origin and missing warrant-authenticity assessment. Test head `a540eee924d3751920b6b76cb2ec3c3ef3e08a79`; exact-head CI pending.
+
+
+### Accepted — Regulations 25 and 26 refinements
+
+- Regulation 25: exact-head CI [51860490262](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51860490262) passed with the three capture/upload/police-submission alias rejections.
+- Regulation 26: exact-head CI [51860511513](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51860511513) passed with nonzero protection-order/station identity and the three repository/police/notification event separation constraints.
+- Namespace/fixture placement cleanup passed in [51860459517](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51860459517).
+
+Proceed with Regulation 27/28 provenance verification. Do not conflate the Regulation 25 ICMS+repository chain with Regulation 26's repository capture only.
