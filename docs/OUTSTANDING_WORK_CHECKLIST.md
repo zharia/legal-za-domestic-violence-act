@@ -3684,3 +3684,13 @@ Add a source-evidence layer that separately identifies the Form 34 affidavit and
 
 - [ ] Regulation 21: link actual provider-list version, publication artifact/capture, change notice and DG distribution evidence.
 - [ ] Regulation 22: link Form 28 refund order, underlying State-payment evidence, recipient/amount and refund payment/receipt where available.
+
+
+### T — Regulations 21–22 operational source evidence
+
+- [x] Extend the existing Act-linked Reg 21 source model rather than create a parallel join.
+- [x] Link list/version, publication capture, distribution to Justice DG and actual email/hand-delivery evidence.
+- [x] Link conditional provider-change notice, amendment identity and Act s 5B(8) list content.
+- [x] Add detailed Form 28/State-payment document, artifact and record correspondence.
+- [x] Keep actual refund payment optional and prohibit it on no-refund-to-State.
+- [ ] Exact-head CI for runs `51864175572`–`51864326924`.
