@@ -66,7 +66,7 @@ theorem section18_weapon_threat_requires_dva_weapon
   have hSome : f.weaponThreatEvidence.isSome := hLinked.mp hThreat
   cases hEvidence : f.weaponThreatEvidence with
   | none => simp [hEvidence] at hSome
-  | some evidence => exact ⟨evidence, hEvidence, hQualified evidence hEvidence⟩
+  | some evidence => exact ⟨evidence, rfl, hQualified evidence rfl⟩
 
 /-- A typed section 1 weapon record cannot be attached to a section 18
 weapon-threat branch when neither the complainant nor a related person was
