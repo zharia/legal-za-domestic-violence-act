@@ -31594,6 +31594,90 @@ def regulation27ValidBreachReportJoin : Regulation27BreachReportJoin :=
       policeStationIdentityInReceipt := 274
     } }
 
+def regulation27ValidBreachSource : Regulation27BreachSourceEvidence :=
+  { affidavitDocumentIdentity := 27001
+    affidavitDocumentIdentityInPoliceReceipt := 27001
+    affidavitArtifactIdentity := 27002
+    affidavitArtifactIdentityInPoliceReceipt := 27002
+    protectionOrderDocumentIdentity := 27003
+    protectionOrderDocumentIdentityInPoliceBundle := 27003
+    protectionOrderArtifactIdentity := 27004
+    protectionOrderArtifactIdentityInPoliceBundle := 27004
+    warrantDocumentIdentity := 27005
+    warrantDocumentIdentityInWarrantRecord := 27005
+    warrantArtifactIdentity := 27006
+    warrantArtifactIdentityInPoliceBundle := 27006
+    policeReceiptRecordIdentity := 27007
+    caseIdentity := 2700
+    caseIdentityInAffidavit := 2700
+    caseIdentityInPoliceReport := 2700
+    protectionOrderIdentity := 270
+    protectionOrderIdentityInAffidavit := 270
+    protectionOrderIdentityInBundle := 270
+    warrantIdentity := 271
+    warrantIdentityInWarrantRecord := 271
+    warrantIdentityInPoliceBundle := 271
+    complainantIdentity := 100
+    complainantIdentityInAffidavit := 100
+    complainantIdentityInPoliceReport := 100
+    respondentIdentity := 200
+    respondentIdentityInAffidavit := 200
+    respondentIdentityInProtectionOrder := 200
+    breachedTermIdentity := 272
+    breachedTermIdentityInAffidavit := 272
+    breachedTermIdentityInProtectionOrder := 272
+    breachEventIdentity := 273
+    breachEventIdentityInAffidavit := 273
+    breachEventIdentityInPoliceReport := 273
+    policeStationIdentity := 274
+    policeStationIdentityInReceipt := 274
+    affidavitSourceOriginRecorded := True
+    affidavitAuthenticityAssessmentRecorded := True
+    protectionOrderSourceOriginRecorded := True
+    protectionOrderAuthenticityAssessmentRecorded := True
+    warrantSourceOriginRecorded := True
+    warrantAuthenticityAssessmentRecorded := True
+    policeReceiptSourceOriginRecorded := True
+    affidavitArtifactMatchesPoliceReceipt := True
+    protectionOrderArtifactMatchesBundle := True
+    warrantArtifactMatchesRecordAndBundle := True }
+
+def regulation27ValidElectronicBreachReportJoin : Regulation27BreachReportJoin :=
+  { regulation27ValidBreachReportJoin with affidavit := regulation27ValidElectronicBreach }
+
+example : Regulation27BreachSourceEvidenceLinked
+    regulation27ValidBreachReportJoin regulation27ValidBreachSource := by
+  simp [Regulation27BreachSourceEvidenceLinked,
+    Regulation27BreachReportJoinCompliant, Regulation27BreachIdentityLinked,
+    Regulation27Compliant, regulation27ValidBreachReportJoin,
+    regulation27ValidPaperBreach, regulation27ValidBreachSource]
+
+example : Regulation27BreachSourceEvidenceLinked
+    regulation27ValidElectronicBreachReportJoin regulation27ValidBreachSource := by
+  simp [Regulation27BreachSourceEvidenceLinked,
+    Regulation27BreachReportJoinCompliant, Regulation27BreachIdentityLinked,
+    Regulation27Compliant, regulation27ValidElectronicBreachReportJoin,
+    regulation27ValidElectronicBreach, regulation27ValidPaperBreach,
+    regulation27ValidBreachReportJoin, regulation27ValidBreachSource]
+
+example : ¬ Regulation27BreachSourceEvidenceLinked
+    regulation27ValidBreachReportJoin
+    { regulation27ValidBreachSource with
+      affidavitArtifactIdentityInPoliceReceipt := 999 } := by
+  simp [Regulation27BreachSourceEvidenceLinked,
+    Regulation27BreachReportJoinCompliant, Regulation27BreachIdentityLinked,
+    Regulation27Compliant, regulation27ValidBreachReportJoin,
+    regulation27ValidPaperBreach, regulation27ValidBreachSource]
+
+example : ¬ Regulation27BreachSourceEvidenceLinked
+    regulation27ValidBreachReportJoin
+    { regulation27ValidBreachSource with
+      breachEventIdentityInPoliceReport := 999 } := by
+  simp [Regulation27BreachSourceEvidenceLinked,
+    Regulation27BreachReportJoinCompliant, Regulation27BreachIdentityLinked,
+    Regulation27Compliant, regulation27ValidBreachReportJoin,
+    regulation27ValidPaperBreach, regulation27ValidBreachSource]
+
 example : Regulation27BreachReportJoinCompliant
     regulation27ValidBreachReportJoin := by
   simp [Regulation27BreachReportJoinCompliant,
