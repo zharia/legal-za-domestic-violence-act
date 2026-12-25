@@ -7426,3 +7426,7 @@ Added `Regulation24AlternativeServiceSourceEvidence` and `Regulation24Alternativ
 ### Regulation 24 alternative-source declaration-order correction — 26 December 2026
 
 Run [51858343020](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51858343020) failed the Lean build because `Regulation24AlternativeServiceSourceEvidenceLinked` was declared before `Regulation24AlternativeServiceJoinCompliant`. The evidence structure remains near the Regulation 24 source types; the predicate has been moved below the alternative-service compliance definition. This is a declaration-order correction only; no condition has been weakened. Corrected code head `fa917a3d95e473dcd101fcd5ff025a51d31fa2be`; exact-head CI pending.
+
+### Regulation 24 alternative-service negative coverage expanded — 26 December 2026
+
+Added negative source regressions for a substituted Form 40 repository artifact, substituted Form 42 court-record artifact and substituted immediate requester-notification record. Together with the existing wrong requester identity test, these cover the principal Form 40/41/42/notification source joins. Code head `09518031d935a6883bb83c7ff5fb597200d14e55`; exact-head CI pending.
