@@ -30324,4 +30324,85 @@ example : ConstitutionSection35ReleaseCompliant
       conditionsIfAnyAreReasonable := True } := by
   simp [ConstitutionSection35ReleaseCompliant]
 
+
+/-! ## Constitution s 35(2): detention rights bound to the s 3 respondent -/
+
+def section3TestConstitutionalDetentionRightsLink :
+    Section3ConstitutionalDetentionRightsLink :=
+  { execution := section3TestArrestExecutionLink
+    rights := {
+      detainedPersonIdentity := 44
+      reasonForDetentionPromptlyCommunicated := True
+      rightToChooseAndConsultLegalPractitionerRespected := True
+      legalPractitionerRightPromptlyExplained := True
+      substantialInjusticeWouldOtherwiseResultWithoutLegalAid := False
+      stateLegalPractitionerAssignedWhenRequired := False
+      stateLegalAidRightPromptlyExplainedWhenRequired := False
+      canChallengeLawfulnessInPersonBeforeCourt := True
+      detentionUnlawful := False
+      releasedIfDetentionUnlawful := False
+      conditionsConsistentWithHumanDignity := True
+      exerciseProvided := True
+      adequateAccommodationProvided := True
+      adequateNutritionProvided := True
+      readingMaterialProvided := True
+      medicalTreatmentProvided := True
+      communicationWithSpouseOrPartner := True
+      visitsFromSpouseOrPartner := True
+      communicationWithNextOfKin := True
+      visitsFromNextOfKin := True
+      communicationWithChosenReligiousCounsellor := True
+      visitsFromChosenReligiousCounsellor := True
+      communicationWithChosenMedicalPractitioner := True
+      visitsFromChosenMedicalPractitioner := True } }
+
+example : Section3ConstitutionalDetentionRightsLinkedCompliant
+    section3TestConstitutionalDetentionRightsLink := by
+  have hExecution : Section3ArrestExecutionLinkedCompliant
+      section3TestArrestExecutionLink := by
+    simp [Section3ArrestExecutionLinkedCompliant, Section3MayArrest,
+      Section3MustArrest, Section3PeaceOfficerArrestDefinitionLinked,
+      CPAArrestMannerCompliant, CPAArrestCauseNoticeCompliant,
+      section3TestArrestExecutionLink,
+      section3TestPeaceOfficerArrestLink,
+      IsDvaPeaceOfficer, OpenTexturedEvidenceBasis.Supported]
+  exact ⟨hExecution, by rfl, by
+    simp [ConstitutionSection35DetentionRightsCompliant,
+      section3TestConstitutionalDetentionRightsLink]⟩
+
+/-- State-funded legal representation is required when substantial injustice
+would otherwise result, and the right must be explained promptly. -/
+example : ¬ ConstitutionSection35DetentionRightsCompliant
+    { section3TestConstitutionalDetentionRightsLink.rights with
+      substantialInjusticeWouldOtherwiseResultWithoutLegalAid := True } := by
+  simp [ConstitutionSection35DetentionRightsCompliant,
+    section3TestConstitutionalDetentionRightsLink]
+
+/-- Unlawful detention requires release under s 35(2)(d). -/
+example : ¬ ConstitutionSection35DetentionRightsCompliant
+    { section3TestConstitutionalDetentionRightsLink.rights with
+      detentionUnlawful := True
+      releasedIfDetentionUnlawful := False } := by
+  simp [ConstitutionSection35DetentionRightsCompliant,
+    section3TestConstitutionalDetentionRightsLink]
+
+/-- The minimum humane-detention conditions include medical treatment. -/
+example : ¬ ConstitutionSection35DetentionRightsCompliant
+    { section3TestConstitutionalDetentionRightsLink.rights with
+      medicalTreatmentProvided := False } := by
+  simp [ConstitutionSection35DetentionRightsCompliant,
+    section3TestConstitutionalDetentionRightsLink]
+
+/-- The detention-rights record must belong to the respondent arrested under
+section 3. -/
+example : ¬ Section3ConstitutionalDetentionRightsLinkedCompliant
+    { section3TestConstitutionalDetentionRightsLink with
+      rights := {
+        section3TestConstitutionalDetentionRightsLink.rights with
+        detainedPersonIdentity := 45 } } := by
+  intro h
+  have hIdentity :=
+    section3_detention_rights_require_same_person _ h
+  exact (by decide : (44 : Nat) ≠ 45) hIdentity
+
 end DomesticViolenceAct
