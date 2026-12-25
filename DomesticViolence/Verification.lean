@@ -11058,6 +11058,123 @@ def section5bValidProviderLink : Section5BProviderDefinitionLink :=
       providesDvaElectronicCommunicationsService := True }
     directionGateway := section5bValidDirectionGateway }
 
+def section5bInfrastructureFixture : Section5BDisclosureInfrastructureLink :=
+  { gateway := section5bValidDirectionGateway
+    disclosure := {
+      act := .sendToOtherRecipient
+      isElectronicCommunication := True
+      madeByMeansOfElectronicCommunicationsService := True
+      storedContentOnElectronicCommunicationsNetwork := False
+      storedContentCanBeViewedCopiedOrDownloaded := False }
+    communication := {
+      payload := .text
+      disclosedByMeansOfDvaElectronicCommunicationsService := True }
+    service := {
+      whollyOrMainlyConveysElectronicCommunication := True
+      conveysOverDvaElectronicCommunicationsNetwork := True
+      isBroadcastingService := False }
+    network := {
+      isEcaElectronicCommunicationsNetwork := True
+      isComputerSystem := False }
+    provider := {
+      personhood := .entity
+      licensedUnderEcaChapter3 := True
+      exemptedFromEcaChapter3Licensing := False
+      providesDvaElectronicCommunicationsService := True }
+    originatingIdentityNumber := {
+      technicalIdentificationLabel := 7001
+      representsOrigin := True
+      representsDestination := False }
+    gatewayEventIdentity := 500
+    disclosureEventIdentity := 500
+    communicationEventIdentity := 500
+    disclosureServiceIdentity := 600
+    communicationServiceIdentity := 600
+    serviceIdentity := 600
+    serviceNetworkIdentity := 700
+    networkIdentity := 700
+    gatewayProviderIdentity := 800
+    providerIdentity := 800
+    providerServiceIdentity := 600
+    identityNumberEventIdentity := 500 }
+
+example : Section5BDisclosureInfrastructureLinkedPermitted
+    section5bInfrastructureFixture := by
+  simp [Section5BDisclosureInfrastructureLinkedPermitted,
+    Section5BDirectionPermitted, IsDvaElectronicDisclosure,
+    IsDvaElectronicCommunication, ElectronicPayloadQualifies,
+    IsDvaElectronicCommunicationsService,
+    IsDvaElectronicCommunicationsNetwork,
+    IsDvaElectronicCommunicationsServiceProvider,
+    IsDvaElectronicCommunicationsIdentityNumber,
+    section5bInfrastructureFixture, section5bValidDirectionGateway]
+
+/-- A destination-only identity label satisfies the general section 1
+identity-number definition but not the originating-number request in s 5B. -/
+example : ¬ Section5BDisclosureInfrastructureLinkedPermitted
+    { section5bInfrastructureFixture with
+      originatingIdentityNumber := {
+        technicalIdentificationLabel := 7002
+        representsOrigin := False
+        representsDestination := True } } := by
+  simp [Section5BDisclosureInfrastructureLinkedPermitted,
+    Section5BDirectionPermitted, IsDvaElectronicDisclosure,
+    IsDvaElectronicCommunication, ElectronicPayloadQualifies,
+    IsDvaElectronicCommunicationsService,
+    IsDvaElectronicCommunicationsNetwork,
+    IsDvaElectronicCommunicationsServiceProvider,
+    IsDvaElectronicCommunicationsIdentityNumber,
+    section5bInfrastructureFixture, section5bValidDirectionGateway]
+
+example : ¬ Section5BDisclosureInfrastructureLinkedPermitted
+    { section5bInfrastructureFixture with
+      serviceNetworkIdentity := 701 } := by
+  simp [Section5BDisclosureInfrastructureLinkedPermitted,
+    Section5BDirectionPermitted, IsDvaElectronicDisclosure,
+    IsDvaElectronicCommunication, ElectronicPayloadQualifies,
+    IsDvaElectronicCommunicationsService,
+    IsDvaElectronicCommunicationsNetwork,
+    IsDvaElectronicCommunicationsServiceProvider,
+    IsDvaElectronicCommunicationsIdentityNumber,
+    section5bInfrastructureFixture, section5bValidDirectionGateway]
+
+example : ¬ Section5BDisclosureInfrastructureLinkedPermitted
+    { section5bInfrastructureFixture with
+      gatewayProviderIdentity := 801 } := by
+  simp [Section5BDisclosureInfrastructureLinkedPermitted,
+    Section5BDirectionPermitted, IsDvaElectronicDisclosure,
+    IsDvaElectronicCommunication, ElectronicPayloadQualifies,
+    IsDvaElectronicCommunicationsService,
+    IsDvaElectronicCommunicationsNetwork,
+    IsDvaElectronicCommunicationsServiceProvider,
+    IsDvaElectronicCommunicationsIdentityNumber,
+    section5bInfrastructureFixture, section5bValidDirectionGateway]
+
+example : ¬ Section5BDisclosureInfrastructureLinkedPermitted
+    { section5bInfrastructureFixture with
+      service := { section5bInfrastructureFixture.service with
+        isBroadcastingService := True } } := by
+  simp [Section5BDisclosureInfrastructureLinkedPermitted,
+    Section5BDirectionPermitted, IsDvaElectronicDisclosure,
+    IsDvaElectronicCommunication, ElectronicPayloadQualifies,
+    IsDvaElectronicCommunicationsService,
+    IsDvaElectronicCommunicationsNetwork,
+    IsDvaElectronicCommunicationsServiceProvider,
+    IsDvaElectronicCommunicationsIdentityNumber,
+    section5bInfrastructureFixture, section5bValidDirectionGateway]
+
+example : ¬ Section5BDisclosureInfrastructureLinkedPermitted
+    { section5bInfrastructureFixture with
+      disclosureEventIdentity := 501 } := by
+  simp [Section5BDisclosureInfrastructureLinkedPermitted,
+    Section5BDirectionPermitted, IsDvaElectronicDisclosure,
+    IsDvaElectronicCommunication, ElectronicPayloadQualifies,
+    IsDvaElectronicCommunicationsService,
+    IsDvaElectronicCommunicationsNetwork,
+    IsDvaElectronicCommunicationsServiceProvider,
+    IsDvaElectronicCommunicationsIdentityNumber,
+    section5bInfrastructureFixture, section5bValidDirectionGateway]
+
 example : Section5BDirectionCourtLinkedPermitted
     section5bValidProviderLink section5bValidCourtLink := by
   simp [Section5BDirectionCourtLinkedPermitted,
