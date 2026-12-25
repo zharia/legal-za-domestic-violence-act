@@ -868,6 +868,7 @@ example : Section5BRemovalCommandEventIdentityLinked
     section5BRemovalCommandEventFixture := by
   simp [Section5BRemovalCommandEventIdentityLinked,
     Section5BRemovalOrderIssuanceEventLinked,
+    Section5BRemovalOrderVariationEventLinked,
     Section5BRemovalOrderDuty,
     Section5BRemovalCommandIdentityLinked,
     Section5BRemovalCommandNotCompliedWith,
@@ -908,6 +909,7 @@ example : Section5BRemovalCommandEventIdentityLinked
       assessedRemovalTermsIdentity := 702 } := by
   simp [Section5BRemovalCommandEventIdentityLinked,
     Section5BRemovalOrderIssuanceEventLinked,
+    Section5BRemovalOrderVariationEventLinked,
     Section5BRemovalOrderDuty,
     Section5BRemovalOrderVariationEventLinked,
     Section5BRemovalCommandIdentityLinked,
@@ -922,6 +924,7 @@ example : ¬ Section5BRemovalCommandEventIdentityLinked
         communicationIdentity := 302 } } := by
   simp [Section5BRemovalCommandEventIdentityLinked,
     Section5BRemovalOrderIssuanceEventLinked,
+    Section5BRemovalOrderVariationEventLinked,
     Section5BRemovalOrderDuty,
     Section5BRemovalCommandIdentityLinked,
     Section5BRemovalCommandNotCompliedWith,
@@ -935,6 +938,7 @@ example : ¬ Section5BRemovalCommandEventIdentityLinked
         hostingOrDisclosureProviderIdentity := 502 } } := by
   simp [Section5BRemovalCommandEventIdentityLinked,
     Section5BRemovalOrderIssuanceEventLinked,
+    Section5BRemovalOrderVariationEventLinked,
     Section5BRemovalOrderDuty,
     Section5BRemovalCommandIdentityLinked,
     Section5BRemovalCommandNotCompliedWith,
@@ -959,6 +963,7 @@ example : ¬ Section5BRemovalCommandEventIdentityLinked
       assessedRemovalTermsIdentity := 702 } := by
   simp [Section5BRemovalCommandEventIdentityLinked,
     Section5BRemovalOrderIssuanceEventLinked,
+    Section5BRemovalOrderVariationEventLinked,
     Section5BRemovalOrderDuty,
     Section5BRemovalCommandIdentityLinked,
     Section5BRemovalCommandNotCompliedWith,
@@ -986,6 +991,7 @@ example : ¬ Section5BRemovalCommandEventIdentityLinked
       assessedRemovalTermsIdentity := 703 } := by
   simp [Section5BRemovalCommandEventIdentityLinked,
     Section5BRemovalOrderIssuanceEventLinked,
+    Section5BRemovalOrderVariationEventLinked,
     Section5BRemovalOrderDuty,
     Section5BRemovalOrderVariationEventLinked,
     Section5BRemovalCommandIdentityLinked,
@@ -1014,6 +1020,7 @@ example : ¬ Section5BRemovalCommandEventIdentityLinked
       assessedRemovalTermsIdentity := 702 } := by
   simp [Section5BRemovalCommandEventIdentityLinked,
     Section5BRemovalOrderIssuanceEventLinked,
+    Section5BRemovalOrderVariationEventLinked,
     Section5BRemovalOrderDuty,
     Section5BRemovalOrderVariationEventLinked,
     Section5BRemovalCommandIdentityLinked,
@@ -1035,6 +1042,7 @@ example : ¬ Section5BRemovalCommandEventIdentityLinked
       assessedRemovalTermsIdentity := 702 } := by
   simp [Section5BRemovalCommandEventIdentityLinked,
     Section5BRemovalOrderIssuanceEventLinked,
+    Section5BRemovalOrderVariationEventLinked,
     Section5BRemovalOrderDuty,
     Section5BRemovalCommandIdentityLinked,
     Section5BRemovalCommandNotCompliedWith,
@@ -1062,6 +1070,7 @@ example : ¬ Section5BRemovalCommandEventIdentityLinked
       assessedRemovalTermsIdentity := 702 } := by
   simp [Section5BRemovalCommandEventIdentityLinked,
     Section5BRemovalOrderIssuanceEventLinked,
+    Section5BRemovalOrderVariationEventLinked,
     Section5BRemovalOrderDuty,
     Section5BRemovalOrderVariationEventLinked,
     Section5BRemovalCommandIdentityLinked,
@@ -1089,6 +1098,7 @@ example : ¬ Section5BRemovalCommandEventIdentityLinked
       assessedRemovalTermsIdentity := 702 } := by
   simp [Section5BRemovalCommandEventIdentityLinked,
     Section5BRemovalOrderIssuanceEventLinked,
+    Section5BRemovalOrderVariationEventLinked,
     Section5BRemovalOrderDuty,
     Section5BRemovalOrderVariationEventLinked,
     Section5BRemovalCommandIdentityLinked,
@@ -1115,6 +1125,7 @@ example : ¬ Section5BRemovalCommandEventIdentityLinked
       assessedRemovalTermsIdentity := 702 } := by
   simp [Section5BRemovalCommandEventIdentityLinked,
     Section5BRemovalOrderIssuanceEventLinked,
+    Section5BRemovalOrderVariationEventLinked,
     Section5BRemovalOrderDuty,
     Section5BRemovalOrderVariationEventLinked,
     Section5BRemovalCommandIdentityLinked,
@@ -1142,6 +1153,7 @@ example : ¬ Section5BRemovalCommandEventIdentityLinked
       assessedRemovalTermsIdentity := 799 } := by
   simp [Section5BRemovalCommandEventIdentityLinked,
     Section5BRemovalOrderIssuanceEventLinked,
+    Section5BRemovalOrderVariationEventLinked,
     Section5BRemovalOrderDuty,
     Section5BRemovalOrderVariationEventLinked,
     Section5BRemovalCommandIdentityLinked,
@@ -1156,6 +1168,7 @@ example : ¬ Section5BRemovalCommandEventIdentityLinked
       assessedRemovalTermsIdentity := 702 } := by
   simp [Section5BRemovalCommandEventIdentityLinked,
     Section5BRemovalOrderIssuanceEventLinked,
+    Section5BRemovalOrderVariationEventLinked,
     Section5BRemovalOrderDuty,
     Section5BRemovalCommandIdentityLinked,
     Section5BRemovalCommandNotCompliedWith,
