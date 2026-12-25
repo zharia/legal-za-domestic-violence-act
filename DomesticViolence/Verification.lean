@@ -5792,7 +5792,8 @@ example (f : Section5BResponseTiming)
     (h : Section5BExtensionPermitted f)
     (hExtension : f.extensionGranted) :
     f.affidavitForExtensionOrCancellation ∧
-      f.cannotProvideTimeously ∧ f.furtherOrdinaryCourtDays ≤ 5 :=
+      f.cannotProvideTimeously ∧ 0 < f.furtherOrdinaryCourtDays ∧
+      f.furtherOrdinaryCourtDays ≤ 5 :=
   h hExtension
 
 /-- Section 5B(7): the respondent notification deadline is 48 hours and
@@ -35061,6 +35062,7 @@ theorem section5BFailureToFurnishExtensionApplicationDecisionSourceLinked :
     section5BFailureToFurnishExtensionBaseFixture,
     section5BFailureToFurnishExtensionIdentityFixture,
     section5BFailureToFurnishIdentityFixture,
+    section5BCalendarVerifiedFailureFixture,
     section5BExtensionDecisionFixture]
 
 
@@ -35101,7 +35103,9 @@ example :
     section5BResponseFixtureWithFurtherDays,
     section5BResponseFixture, section5BDirectServiceFixture,
     Section5BDirectionServed, Section5BDirectionServiceCompliant,
-    Section5BServiceLinkedExtensionPermitted, Section5BExtensionPermitted]
+    Section5BServiceLinkedExtensionPermitted, Section5BExtensionPermitted,
+    section5BFailureToFurnishIdentityFixture,
+    section5BCalendarVerifiedFailureFixture]
 
 /-- The same two-day extension has expired on day eight. -/
 example :
@@ -35112,7 +35116,9 @@ example :
     section5BResponseFixtureWithFurtherDays,
     section5BResponseFixture, section5BDirectServiceFixture,
     Section5BDirectionServed, Section5BDirectionServiceCompliant,
-    Section5BServiceLinkedExtensionPermitted, Section5BExtensionPermitted]
+    Section5BServiceLinkedExtensionPermitted, Section5BExtensionPermitted,
+    section5BFailureToFurnishIdentityFixture,
+    section5BCalendarVerifiedFailureFixture]
 
 def section5BTwoDayExtensionResponseSource
     (elapsed : Nat) : Section5BProviderResponseSourceEvidence :=
