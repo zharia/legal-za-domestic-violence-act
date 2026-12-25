@@ -4226,11 +4226,6 @@ theorem regulation7_representative_requires_material_interest_and_capacity
 /-- Regulation 21 distribution channels are distinct documentary events;
 the list being available on an internal website does not prove delivery to
 the Justice Director-General. -/
-inductive Regulation21ListDistributionChannel
-  | email
-  | handDelivery
-  deriving DecidableEq, Repr
-
 /-- Documentary evidence for a specific provider-list version, its
 publication snapshot, conditional provider-change notice, and distribution
 to the Justice Director-General. The sender and recipient offices remain
@@ -4250,7 +4245,7 @@ structure Regulation21ProviderListSourceEvidence where
   distributionListVersionIdentity : Nat
   distributionSenderIdentity : Nat
   distributionRecipientJusticeDGIdentity : Nat
-  distributionChannel : Regulation21ListDistributionChannel
+  distributionChannel : Regulation21ListDistributionMode
   providerChangeNoticeIdentity : Option Nat
   providerChangeNoticeArtifactIdentity : Option Nat
   providerChangeNoticeProviderIdentity : Option Nat
@@ -4294,6 +4289,7 @@ def Regulation21ProviderListSourceEvidenceLinked
   source.distributionListVersionIdentity = source.listVersionIdentity ∧
   source.distributionSenderIdentity =
     source.publishingCommunicationsDGIdentity ∧
+  source.distributionChannel = join.distributionMode ∧
   0 < source.distributionRecipientJusticeDGIdentity ∧
   source.publicationSourceOriginRecorded ∧
   source.publicationAuthenticityAssessmentRecorded ∧
@@ -4303,6 +4299,7 @@ def Regulation21ProviderListSourceEvidenceLinked
   (join.providerList.providerParticularsChanged →
     ∃ notice artifact provider,
       source.providerChangeNoticeIdentity = some notice ∧
+      notice = join.identityLink.changedParticularsIdentityInNotice ∧
       source.providerChangeNoticeArtifactIdentity = some artifact ∧
       source.providerChangeNoticeProviderIdentity = some provider ∧
       source.changedParticularsIdentity =
