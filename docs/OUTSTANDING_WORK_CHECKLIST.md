@@ -3299,3 +3299,14 @@ Added source evidence for the Form 19 application/affidavit and Form 22 outcome/
 ### F — Form 19/Form 22 scenario proof correction (25 December 2026)
 
 Run [51855406413](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51855406413) passed module build but failed Verification on fixture unfolding, an invalid record field, the outcome match and a duplicate theorem name. Corrected in `f9b941f2b97dd67858f9ca8c2347ea0a83cb4693`; Form 22 artifact identity is now explicitly tied to its ICMS capture. Exact-head CI [51855727227](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51855727227) running.
+
+
+### G — Regulations 21–22 source provenance (implementation pending verification)
+
+- [x] Regulation 21 source record distinguishes list version, internal website capture and separate DG distribution artifact.
+- [x] Preserve Communications DG as publisher/sender and Justice DG as recipient.
+- [x] Require provider-change notice evidence only when particulars changed.
+- [x] Regulation 22 source record ties Form 28, court record and underlying State-payment ledger.
+- [x] Keep actual refund payment/receipt optional; order alone is not proof of payment.
+- [ ] Exact-head build and model inventory for `333a800a7579a509500c6708f975252151543dfd`.
+- [ ] Add positive and negative fixtures for list publication/distribution and refund/payment evidence.
