@@ -1661,3 +1661,8 @@ Regulations 35–37 semantic regression suite passed exact-head full CI `5186296
 Reg 21 source evidence now extends the existing Act-linked join: list/version publication and website capture, Justice DG distribution, actual email or hand-delivery evidence, conditional provider-change notice, published amendment and Act s 5B(8) list-content correspondence. The earlier duplicate source model was removed; the existing join is authoritative.
 
 Reg 22 has an additional detailed Form 28/State-payment source join, with optional actual refund-payment evidence and a strict no-refund branch. The order is not treated as proof of actual refund payment. Exact-head runs `51864175572`, `51864203207`, `51864249120`, `51864297769`, `51864326924` pending. The next step is to resolve any inventory failures and accept only a complete exact-head run.
+
+
+### Regulation 21–22 operational evidence — reconciliation and conditional absence
+
+Initial Reg 21–22 inventory attempts failed because a stale duplicate Reg 22 source-evidence model and six old fixtures remained beside the comprehensive Form 28/State-payment model. Removed that obsolete model and fixture set. Then changed the authoritative Form 28 source argument to `Option Regulation22RefundOrderSourceEvidence`: order-made requires a complete source packet; no-order requires `none`. Added regressions for explicit absence and rejection of a source packet when no order exists. Commits `a802bd6523185e8edafee9993b77707d21198c51`, `4577ceaf87d25598bfafec9cc7804f440c64cc41`, `cbba20e8c785a4c716a107c17a24f4d3a7199b11`, `f850e55c92c8a0913a14636568a2136143c34832`. Exact-head runs `51865546945` and `51865611884` pending.
