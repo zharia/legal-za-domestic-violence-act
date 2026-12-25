@@ -1006,6 +1006,28 @@ def Section5BAdditionalEvidenceAffidavitSourceLinked
           source.identityLink.providerAffidavitDeponentIdentity
     | _ => False)
 
+/-- Direct Form 24 source-record join for the s 5B(11)(b) affidavit
+under subsection (6)(b). The offence-side affidavit/deponent identity is
+joined to the Regulation 20 challenge filing, including the originating
+Form 23 service event. -/
+def Section5BRemovalOrderChallengeAffidavitSourceLinked
+    (affidavit : Section5BFalseAffidavitDocumentIdentityLink)
+    (source : Regulation20ChallengeFilingJoin) : Prop :=
+  Section5BFalseAffidavitDocumentIdentityLinked affidavit ∧
+  Regulation20ChallengeFilingJoinCompliant source ∧
+  (match affidavit.context with
+    | .removalOrderChallenge removalOrder serviceEvent challenge provider =>
+        affidavit.assessment.affidavitRoute =
+          .removalOrderVariationApplicationUnder5B6b ∧
+        removalOrder = source.identityLink.removalOrderIdentity ∧
+        serviceEvent = source.identityLink.removalOrderServiceEventIdentity ∧
+        challenge = source.identityLink.challengeIdentity ∧
+        provider = source.identityLink.providerIdentityInChallenge ∧
+        affidavit.affidavitIdentity = source.identityLink.challengeAffidavitIdentity ∧
+        affidavit.deponentIdentity =
+          source.identityLink.challengeAffidavitDeponentIdentity
+    | _ => False)
+
 def section5BFalseAffidavitSection17OffenceFacts
     (link : Section5BFalseAffidavitDocumentIdentityLink) :
     Section17ECSPOffenceFacts :=
