@@ -2923,3 +2923,8 @@ The `.olderPerson` recipient route now requires an `OlderPersonStatus` with `qua
 ## A5 — Section 5A(2)(b) warning → section 5A(3) offence identity continuity (25 December 2026)
 
 `Section5AWarningOffenceIdentityLinked` joins the court-qualified warning-to-remain event to the warned-person offence route. It requires the same person identity and same present warning-event token, and rejects the warning route if the offence record instead claims the subpoena branch. Regressions cover positive continuity, wrong warned person, wrong offence subject, warning-event mismatch, missing event identity and subpoena substitution. **Accepted:** exact-head full CI [51819298604](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51819298604) passed for code head `1d69f51e3d9c295ba725cd54c264af2b9fbdcf48`, including executable model inventory. U-100 closed.
+
+
+## A5 — Section 5A(1) subpoena → section 5A(3) offence identity continuity (25 December 2026)
+
+`Section5ASubpoenaOffenceIdentityLinked` composes the prescribed-manner, evidence-essentiality and court-qualified subpoena route with the s 5A(3) offence predicate. It requires the same subpoenaed-person/offence-subject identity and same present subpoena-event token, and rejects warning-branch substitution. Regressions cover positive continuity, person mismatch, offence-subject mismatch, event mismatch, missing event token and warning-branch substitution. **Accepted:** exact-head full CI [51819827563](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51819827563) passed for code head `8609c8a0600ca95616e1af0a1f5f33859af78e60`, including executable model inventory. U-101 closed.
