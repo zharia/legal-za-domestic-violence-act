@@ -19442,6 +19442,36 @@ example : ¬ Regulation34FinancialAssistanceSourceEvidenceLinked
     Regulation34Compliant, regulation34ComplainantOnlyJoin,
     regulation34ComplainantOnlyOrder, regulation34ComplainantOnlySource]
 
+example : ¬ Regulation34FinancialAssistanceSourceEvidenceLinked
+    regulation34ComplainantOnlyJoin
+    { regulation34ComplainantOnlySource with
+      orderIdentityInCourtRecord := some 999 } := by
+  simp [Regulation34FinancialAssistanceSourceEvidenceLinked,
+    Regulation34FinancialAssistanceJoinCompliant,
+    Regulation34FinancialAssistanceIdentityLinked,
+    Regulation34Compliant, regulation34ComplainantOnlyJoin,
+    regulation34ComplainantOnlyOrder, regulation34ComplainantOnlySource]
+
+example : ¬ Regulation34FinancialAssistanceSourceEvidenceLinked
+    regulation34ComplainantOnlyJoin
+    { regulation34ComplainantOnlySource with
+      costEvidenceIdentityInCourtRecord := some 999 } := by
+  simp [Regulation34FinancialAssistanceSourceEvidenceLinked,
+    Regulation34FinancialAssistanceJoinCompliant,
+    Regulation34FinancialAssistanceIdentityLinked,
+    Regulation34Compliant, regulation34ComplainantOnlyJoin,
+    regulation34ComplainantOnlyOrder, regulation34ComplainantOnlySource]
+
+example : ¬ Regulation34FinancialAssistanceSourceEvidenceLinked
+    regulation34ComplainantOnlyJoin
+    { regulation34ComplainantOnlySource with
+      meansProofIdentityInCourtRecord := some 999 } := by
+  simp [Regulation34FinancialAssistanceSourceEvidenceLinked,
+    Regulation34FinancialAssistanceJoinCompliant,
+    Regulation34FinancialAssistanceIdentityLinked,
+    Regulation34Compliant, regulation34ComplainantOnlyJoin,
+    regulation34ComplainantOnlyOrder, regulation34ComplainantOnlySource]
+
 def regulation34NoOrderJoin : Regulation34FinancialAssistanceJoin :=
   { assistance := regulation34NoOrderDespiteEligibility
     identity := {
