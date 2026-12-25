@@ -72,12 +72,18 @@ def CPASection60_11B_DisclosureCompliant
       f.pendingChargesStatusDisclosed ∧
       f.bailStatusForPendingChargesDisclosed ∧
       f.dvaOrderIssueStatusDisclosed ∧
+      (f.dvaOrderStillInForce →
+        f.dvaSection5Or6OrderIssuedToProtectComplainant) ∧
       (f.dvaSection5Or6OrderIssuedToProtectComplainant →
         f.dvaOrderForceStatusDisclosed) ∧
       f.phaOrderIssueStatusDisclosed ∧
+      (f.phaOrderStillInForce →
+        f.phaSection3Or9OrderIssuedToProtectComplainant) ∧
       (f.phaSection3Or9OrderIssuedToProtectComplainant →
         f.phaOrderForceStatusDisclosed) ∧
       f.similarOrderIssueStatusDisclosed ∧
+      (f.similarOrderStillInForce →
+        f.similarOrderUnderOtherLawIssuedToProtectComplainant) ∧
       (f.similarOrderUnderOtherLawIssuedToProtectComplainant →
         f.similarOrderForceStatusDisclosed) ∧
       f.correctionalSupervisionStatusDisclosed ∧
@@ -303,6 +309,17 @@ example :
       { cpa60_11b_completeDisclosureFixture with
         wilfulFailureOrRefusalToDiscloseParagraphAInformation := True
         paragraphDOffenceEstablished := True } := by
+  simp [CPASection60_11B_DisclosureCompliant,
+    cpa60_11b_completeDisclosureFixture]
+
+
+/-- A record cannot say that an order remains in force while also saying
+that no such order was issued. -/
+example :
+    ¬ CPASection60_11B_DisclosureCompliant
+      { cpa60_11b_completeDisclosureFixture with
+        phaSection3Or9OrderIssuedToProtectComplainant := False
+        phaOrderStillInForce := True } := by
   simp [CPASection60_11B_DisclosureCompliant,
     cpa60_11b_completeDisclosureFixture]
 
