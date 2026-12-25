@@ -1374,3 +1374,5 @@ The s 17(1)(b) model now uses `Section17IdentityPublicationEvent`, binding the a
 The first build exposed a declaration-order issue in the shared commencement helper; the helper has been moved before the wrappers that consume it. No statutory condition was changed. Corrected exact-head CI pending.
 
 The second compile exposed that the date definitions themselves remained below the wrappers after the first move. They have now been moved ahead of the shared gate and all consumers; exact-head verification pending.
+
+The first exact-head build of the appended regression block compiled the offence model but failed in Verification because the tests had been appended outside the `DomesticViolenceAct` namespace. Reopened the correct namespace around the block; exact-head CI pending.
