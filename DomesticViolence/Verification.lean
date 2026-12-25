@@ -31494,6 +31494,16 @@ proceedings, even where the answer is that no such order was issued. -/
 example : CPASection60DVAPriorOrderDisclosureCompliant
     { accusedIdentity := 44
       bailProceedings := True
+      previousConvictionStatusDisclosed := True
+      pendingChargesAndBailStatusDisclosed := True
+      correctionalSupervisionOrParoleStatusDisclosed := True
+      recordExcludesParagraphAInformation := True
+      accusedElectsToTestifyAtBailProceedings := False
+      courtWarnedThatTestimonyMayBeUsedAtTrial := False
+      testimonyAdmissibleInSubsequentProceedings := False
+      wilfulFailureOrRefusalToDisclose := False
+      wilfullyFurnishedFalseInformation := False
+      statutoryOffenceElementsRecorded := False
       DVASection5Or6OrderIssuedToProtectComplainant := False
       orderRemainsInForce := False
       courtInformedWhetherOrderWasIssued := True
@@ -31507,6 +31517,16 @@ in force. -/
 example : ¬ CPASection60DVAPriorOrderDisclosureCompliant
     { accusedIdentity := 44
       bailProceedings := True
+      previousConvictionStatusDisclosed := True
+      pendingChargesAndBailStatusDisclosed := True
+      correctionalSupervisionOrParoleStatusDisclosed := True
+      recordExcludesParagraphAInformation := True
+      accusedElectsToTestifyAtBailProceedings := False
+      courtWarnedThatTestimonyMayBeUsedAtTrial := False
+      testimonyAdmissibleInSubsequentProceedings := False
+      wilfulFailureOrRefusalToDisclose := False
+      wilfullyFurnishedFalseInformation := False
+      statutoryOffenceElementsRecorded := False
       DVASection5Or6OrderIssuedToProtectComplainant := True
       orderRemainsInForce := True
       courtInformedWhetherOrderWasIssued := True
@@ -31520,6 +31540,16 @@ the court must require the accused to confirm or deny it. -/
 example : ¬ CPASection60DVAPriorOrderDisclosureCompliant
     { accusedIdentity := 44
       bailProceedings := True
+      previousConvictionStatusDisclosed := True
+      pendingChargesAndBailStatusDisclosed := True
+      correctionalSupervisionOrParoleStatusDisclosed := True
+      recordExcludesParagraphAInformation := True
+      accusedElectsToTestifyAtBailProceedings := False
+      courtWarnedThatTestimonyMayBeUsedAtTrial := False
+      testimonyAdmissibleInSubsequentProceedings := False
+      wilfulFailureOrRefusalToDisclose := False
+      wilfullyFurnishedFalseInformation := False
+      statutoryOffenceElementsRecorded := False
       DVASection5Or6OrderIssuedToProtectComplainant := False
       orderRemainsInForce := False
       courtInformedWhetherOrderWasIssued := True
