@@ -6,7 +6,7 @@
 
 ## Statutory rule
 
-A prosecutor may not refuse to institute a prosecution or withdraw a charge in a protected s 18(1) case unless authorised by:
+The enacted authorisation words appear as the trailing qualifier in s 18(1)(b)(ii), after the weapon-threat branch. The source hierarchy therefore records the qualifier as part of that branch. Whether it legally extends to the s 17(1)(a) alternative and the grievous-harm/dangerous-wound branch is unresolved (U-096); this note does not decide that question. The current Lean decision predicate applies the authorisation gate to all qualifying s 18(1) cases, which is a provisional broader reading pending independent legal interpretation. On that reading, a prosecutor may not refuse to institute a prosecution or withdraw a charge in a protected s 18(1) case unless authorised by:
 1. a Director of Public Prosecutions; or
 2. a senior member of the prosecuting authority designated thereto in writing by a DPP.
 
@@ -40,4 +40,4 @@ Exact-head full CI passed [run 51447621686](https://github.com/zharia/legal-za-d
 
 ## Limits
 
-This is an identity-continuity refinement of s 18(1). It does not formalise the external NPA Act's complete definitions, appointment, designation or delegation framework, nor decide any criminal-law grounds for refusal/withdrawal outside this statutory gate.
+This is an identity-continuity refinement of s 18(1). It does not formalise the external NPA Act's complete definitions, appointment, designation or delegation framework, nor decide any criminal-law grounds for refusal/withdrawal outside this statutory gate. The precise reach of the trailing authorisation proviso remains open under U-096; no model change is made until that interpretation is resolved.
