@@ -18935,6 +18935,74 @@ example : ¬ IsDvaElectronicCommunication
   simp [IsDvaElectronicCommunication, ElectronicPayloadQualifies]
 
 
+/-! ## Section 1: child-exposure definition -/
+
+/-- The exposure definition requires a child under 18 and intentional
+causation of seeing domestic violence. -/
+def childExposureSeeExample : ChildExposureFacts :=
+  { childIdentity := 7001,
+    childAgeInYears := 17,
+    intentional := True,
+    childSeesDomesticViolence := True,
+    childHearsDomesticViolence := False,
+    childExperiencesEffectsOfDomesticViolence := False }
+
+example : ChildExposureQualifies childExposureSeeExample := by
+  simp [ChildExposureQualifies, childExposureSeeExample, IsChild]
+
+/-- Hearing domestic violence is a separate alternative. -/
+example : ChildExposureQualifies
+    { childExposureSeeExample with
+      childSeesDomesticViolence := False,
+      childHearsDomesticViolence := True } := by
+  simp [ChildExposureQualifies, childExposureSeeExample, IsChild]
+
+/-- Experiencing the effects is a separate alternative. -/
+example : ChildExposureQualifies
+    { childExposureSeeExample with
+      childSeesDomesticViolence := False,
+      childExperiencesEffectsOfDomesticViolence := True } := by
+  simp [ChildExposureQualifies, childExposureSeeExample, IsChild]
+
+example : ¬ ChildExposureQualifies
+    { childExposureSeeExample with childAgeInYears := 18 } := by
+  simp [ChildExposureQualifies, childExposureSeeExample, IsChild]
+
+example : ¬ ChildExposureQualifies
+    { childExposureSeeExample with intentional := False } := by
+  simp [ChildExposureQualifies, childExposureSeeExample, IsChild]
+
+example : ¬ ChildExposureQualifies
+    { childExposureSeeExample with
+      childSeesDomesticViolence := False,
+      childHearsDomesticViolence := False,
+      childExperiencesEffectsOfDomesticViolence := False } := by
+  simp [ChildExposureQualifies, childExposureSeeExample, IsChild]
+
+/-- The exposed child is the same person as the incident target. -/
+example : DomesticViolenceDefinitionQualifies
+    { classification := {
+        incident := 1, actor := 2, target := 7001,
+        form := .exposingChildToDomesticViolence, harmBasis := .notRequired },
+      formEvidence := .exposeChild childExposureSeeExample } := by
+  simp [DomesticViolenceDefinitionQualifies,
+    DomesticViolenceFormEvidence.form,
+    DomesticViolenceFormEvidence.qualifies,
+    DomesticViolenceFormEvidence.targetMatches,
+    ChildExposureQualifies, childExposureSeeExample, IsChild]
+
+example : ¬ DomesticViolenceDefinitionQualifies
+    { classification := {
+        incident := 1, actor := 2, target := 7002,
+        form := .exposingChildToDomesticViolence, harmBasis := .notRequired },
+      formEvidence := .exposeChild childExposureSeeExample } := by
+  simp [DomesticViolenceDefinitionQualifies,
+    DomesticViolenceFormEvidence.form,
+    DomesticViolenceFormEvidence.qualifies,
+    DomesticViolenceFormEvidence.targetMatches,
+    ChildExposureQualifies, childExposureSeeExample, IsChild]
+
+
 /-! ## Section 1: elder-abuse incorporation from the Older Persons Act -/
 
 /-- A male aged 65, abuse within a relationship of expected trust, harm,
