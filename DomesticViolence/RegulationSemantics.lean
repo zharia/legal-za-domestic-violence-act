@@ -1648,6 +1648,9 @@ def Regulation25WarrantSourceEvidenceLinked
   0 < source.icmsCaptureRecordIdentity ∧
   0 < source.repositoryUploadRecordIdentity ∧
   0 < source.policeSubmissionRecordIdentity ∧
+  source.icmsCaptureRecordIdentity ≠ source.repositoryUploadRecordIdentity ∧
+  source.icmsCaptureRecordIdentity ≠ source.policeSubmissionRecordIdentity ∧
+  source.repositoryUploadRecordIdentity ≠ source.policeSubmissionRecordIdentity ∧
   source.issueDay = join.identityLink.issueDay ∧
   source.issueDay = source.icmsCaptureDay ∧
   source.issueDay = source.repositoryUploadDay ∧
