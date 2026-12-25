@@ -1932,3 +1932,6 @@ The appeal/review register source packet is implemented, including conditional r
 ### Regulation 33 related-order source completeness
 
 The optional related-order branch now requires an actual source document, artifact and register record; the no-order branch retains explicit absence. Three negative regressions cover missing each item. Exact-head verification pending for `51861747009` and the follow-up regression commit `7e65f32761dc6eab6ee38a1626b9fc9db5b5622b`.
+
+
+Regulation 33 initial source packet passed exact-head CI `51861627601`. The tightened conditional-order evidence requirement is not yet accepted; exact-head run `51861747009` remains in progress.
