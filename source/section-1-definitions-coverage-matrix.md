@@ -7,7 +7,7 @@ All 52 defined terms in the repository's consolidated section 1 text now have a 
 | Statutory term | Lean model anchor |
 |---|---|
 | capture | `IsDvaCapture` |
-| care giver | `IsCareGiver`; `CareGiverDefinitionAssessment.Qualifies` |
+| care giver | `IsCareGiver`; `CareGiverDefinitionAssessment.Qualifies`; `CareGiverQualification`; `CareGiverProtectedPersonQualification.Qualifies` (child → `IsChildByAge`; disability → `IsDvaDisability`; older person → `OlderPersonStatus.qualifiesUnderOlderPersonsAct`); `IsDvaCareGiver`; section 2A(2)/4(3) typed functionary consumers |
 | child | `IsChild`; `IsChildByAge`; `IsChildInCare`; `Section4ChildApplicationSubjectLink` (s 4(4)); `Section5FamilyAdvocateChildIdentityLink`; `Section5DesignatedSocialWorkerChildIdentityLink` (s 5(1A)(a)–(b), same-child and under-18 gates; bounded CI 51662262757, E2 version/designation review remains open) |
 | clerk of court | `IsDvaClerkOfCourt` |
 | close relationship | `CloseRelationshipJudicialAssessment.Valid`; `CloseRelationshipDomesticRoute.Qualifies` |
