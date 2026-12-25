@@ -7618,3 +7618,8 @@ Reg 22 now also has explicit tests for the no-refund-to-State outcome: no actual
 ### Regulation 21 no-change route — CI passed; refund-payment evidence tightened
 
 Exact-head full CI [51865914090](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51865914090) passed, including the no-particulars-change route and rejection of an invented provider-change notice. The subsequent Reg 22 test increment rejects an observed refund payment that lacks either its payment record identity or its payment artifact identity. Commit `42f97aea44878c7118d3021148b8f02cb1aae3df`; exact-head CI pending.
+
+
+### Regulation 22 order-versus-payment distinction — 26 December 2026
+
+Tightened the no-payment branch: where the Form 28 order exists but no refund payment has yet occurred, payment record/artifact/amount/recipient identities and payment provenance/authenticity assertions must all be absent. Added a positive order-issued/payment-not-yet-made fixture and a negative test rejecting stray payment provenance in that state. Predicate commit `49c6d7d88783b771e0b64898e02aec0db791eb24`; fixtures/tests `98bfb46bbfc1250dc5ee5944793145591333c05f`. Exact-head CI pending.
