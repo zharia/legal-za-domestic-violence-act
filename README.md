@@ -1,3 +1,20 @@
+## Latest B1 source-to-semantics tranche — section 1 definitions (25 December 2026)
+
+Continued the element-level reconciliation of section 1 definitions. The current tranche advances six definition areas:
+
+- **Emergency monetary relief:** compensation and maintenance remain separate limbs; the compensation categories preserve the statutory non-exhaustive “including” construction; child, disability and older-person maintenance beneficiaries carry distinct statutory status evidence.
+- **Child exposure:** seeing or hearing domestic violence, and experiencing its effects, remain alternatives under the common intentionality and under-18 requirements; the exposed child is linked to the incident target.
+- **Emotional/verbal/psychological abuse:** all eight illustrative examples now have typed optional evidence annotations; individual statutory qualifiers and complainant links are retained without converting “including” into an exhaustive gateway.
+- **Intimidation:** all four statutory alternatives are represented; paragraph (d)'s electronic-conveyance and complainant-fear requirements remain confined to that route; the concluding compulsion intent applies to all four.
+- **Physical abuse:** all four inclusive limbs and the three paragraph (c) substance classes remain distinct; the non-consent condition is confined to paragraph (c); physical-abuse evidence is linked to the incident target.
+- **Related-person abuse:** all four routes now carry route-specific event facts, preserving statutory violence/property-damage disjunctions and the separate complainant-harm capability condition.
+
+The B1 nested-source register and source-unit locator ledger have been updated for the affected source units. Reconciliation notes are recorded in the `source/` directory.
+
+**Verification:** the Lean module build passed on the last full workflow attempt, but the executable model inventory exposed a syntax issue in the new related-person route comment. That comment was corrected in commit `b148dadc347e361b50040197fb8beba3c8c06ee7`. Exact-head full CI, including the executable model inventory, is pending; no acceptance claim is made.
+
+**Remaining boundaries:** external facts and instruments remain evidence obligations; open statutory interpretation questions are not resolved by code; independent South African legal review remains separate. This is a bounded B1 increment, not closure of B1 or the Act.
+
 ## Latest source-to-semantics reconciliation — section 2 (25 December 2026)
 
 Completed a bounded B1 source-unit reconciliation for DVA section 2. The hierarchy is now explicit: one unnumbered opening clause establishes the SAPS-member duty-holder and incident/timing trigger; paragraphs (a), (b) and (c) are sibling operative units. The historical version is also explicit: Act 14/2021 s 3 substitutes **paragraph (c) only**, effective 14 April 2023; the opening clause and paragraphs (a)–(b) remain in force without that substitution.
