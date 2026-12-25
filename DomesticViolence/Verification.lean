@@ -14421,6 +14421,8 @@ def section19TestChildLegalAid : Section19LegalAidScopeFacts :=
     recipientIdentity := 1
     disabilityEvidence := none
     childAgeEvidence := some (1, 17)
+    complainantEvidence := none
+    respondentEvidence := none
     appropriateCase := True
     legalAidAtStateExpense := True
     consultationWithLegalAidSouthAfrica := True
@@ -14438,38 +14440,89 @@ def section19TestDisabilityLegalAid : Section19LegalAidScopeFacts :=
     disabilityEvidence := some (1, section19TestDisabilityEvidence)
     childAgeEvidence := none }
 
+def section19TestLegalAidRelationship : DomesticRelationship :=
+  { complainant := 10
+    respondent := 20
+    basis := .marriage }
+
+def section19TestLegalAidComplainantAssessment : ComplainantDefinitionAssessment :=
+  { person := 10
+    personAgeInYears := 30
+    principalComplainant := 10
+    principalRelationship := section19TestLegalAidRelationship
+    principalSubjectedOrAllegedlySubjected := True
+    personIsChildInCareOfPrincipal := False }
+
+def section19TestLegalAidRespondentAssessment : RespondentDefinitionAssessment :=
+  { person := 20
+    relationship := section19TestLegalAidRelationship
+    committedOrAllegedlyCommittedAct := False
+    usedOrAllegedlyUsedThirdPartyActor := True }
+
+def section19TestComplainantLegalAid : Section19LegalAidScopeFacts :=
+  { section19TestChildLegalAid with
+    recipient := .complainant
+    recipientIdentity := 10
+    complainantEvidence := some section19TestLegalAidComplainantAssessment }
+
+def section19TestRespondentLegalAid : Section19LegalAidScopeFacts :=
+  { section19TestChildLegalAid with
+    recipient := .respondent
+    recipientIdentity := 20
+    respondentEvidence := some section19TestLegalAidRespondentAssessment }
+
 example : Section19LegalAidWithinPower section19TestChildLegalAid := by
   simp [Section19LegalAidWithinPower, Section19LegalAidDisabilityRecipientQualified,
     Section19LegalAidChildRecipientQualified, section19TestChildLegalAid,
-    IsChild, IsDvaDisability]
+    IsChild, IsDvaDisability,
+    Section19LegalAidComplainantRecipientQualified,
+    Section19LegalAidRespondentRecipientQualified,
+    ComplainantDefinitionAssessment.Qualifies,
+    RespondentDefinitionAssessment.Qualifies]
 
 example : Section19SubstitutedRegulationSubjectWithinPower
     (.stateLegalAid section19TestChildLegalAid) := by
   simp [Section19SubstitutedRegulationSubjectWithinPower,
     Section19LegalAidWithinPower, Section19LegalAidDisabilityRecipientQualified,
     Section19LegalAidChildRecipientQualified, section19TestChildLegalAid,
-    IsChild, IsDvaDisability]
+    IsChild, IsDvaDisability,
+    Section19LegalAidComplainantRecipientQualified,
+    Section19LegalAidRespondentRecipientQualified,
+    ComplainantDefinitionAssessment.Qualifies,
+    RespondentDefinitionAssessment.Qualifies]
 
 /-- A child legal-aid recipient must carry age evidence. -/
 example : ¬ Section19LegalAidWithinPower
     { section19TestChildLegalAid with childAgeEvidence := none } := by
   simp [Section19LegalAidWithinPower, Section19LegalAidChildRecipientQualified,
     Section19LegalAidDisabilityRecipientQualified, section19TestChildLegalAid,
-    IsChild]
+    IsChild,
+    Section19LegalAidComplainantRecipientQualified,
+    Section19LegalAidRespondentRecipientQualified,
+    ComplainantDefinitionAssessment.Qualifies,
+    RespondentDefinitionAssessment.Qualifies]
 
 /-- The child-age evidence must refer to the same legal-aid recipient. -/
 example : ¬ Section19LegalAidWithinPower
     { section19TestChildLegalAid with childAgeEvidence := some (2, 17) } := by
   simp [Section19LegalAidWithinPower, Section19LegalAidChildRecipientQualified,
     Section19LegalAidDisabilityRecipientQualified, section19TestChildLegalAid,
-    IsChild]
+    IsChild,
+    Section19LegalAidComplainantRecipientQualified,
+    Section19LegalAidRespondentRecipientQualified,
+    ComplainantDefinitionAssessment.Qualifies,
+    RespondentDefinitionAssessment.Qualifies]
 
 /-- A person aged eighteen does not qualify under the DVA child definition. -/
 example : ¬ Section19LegalAidWithinPower
     { section19TestChildLegalAid with childAgeEvidence := some (1, 18) } := by
   simp [Section19LegalAidWithinPower, Section19LegalAidChildRecipientQualified,
     Section19LegalAidDisabilityRecipientQualified, section19TestChildLegalAid,
-    IsChild]
+    IsChild,
+    Section19LegalAidComplainantRecipientQualified,
+    Section19LegalAidRespondentRecipientQualified,
+    ComplainantDefinitionAssessment.Qualifies,
+    RespondentDefinitionAssessment.Qualifies]
 
 /-- The substituted regulation-subject wrapper cannot bypass the child-age gate. -/
 example : ¬ Section19SubstitutedRegulationSubjectWithinPower
@@ -14478,25 +14531,41 @@ example : ¬ Section19SubstitutedRegulationSubjectWithinPower
   simp [Section19SubstitutedRegulationSubjectWithinPower,
     Section19LegalAidWithinPower, Section19LegalAidChildRecipientQualified,
     Section19LegalAidDisabilityRecipientQualified, section19TestChildLegalAid,
-    IsChild]
+    IsChild,
+    Section19LegalAidComplainantRecipientQualified,
+    Section19LegalAidRespondentRecipientQualified,
+    ComplainantDefinitionAssessment.Qualifies,
+    RespondentDefinitionAssessment.Qualifies]
 
 /-- A non-child legal-aid route does not acquire a child-age requirement. -/
 example : Section19LegalAidWithinPower section19TestDisabilityLegalAid := by
   simp [Section19LegalAidWithinPower, Section19LegalAidDisabilityRecipientQualified,
     Section19LegalAidChildRecipientQualified, section19TestDisabilityLegalAid,
-    section19TestChildLegalAid, section19TestDisabilityEvidence, IsDvaDisability]
+    section19TestChildLegalAid, section19TestDisabilityEvidence, IsDvaDisability,
+    Section19LegalAidComplainantRecipientQualified,
+    Section19LegalAidRespondentRecipientQualified,
+    ComplainantDefinitionAssessment.Qualifies,
+    RespondentDefinitionAssessment.Qualifies]
 
 example : ¬ Section19LegalAidWithinPower
     { section19TestChildLegalAid with
       consultationWithLegalAidSouthAfrica := False } := by
   simp [Section19LegalAidWithinPower, Section19LegalAidDisabilityRecipientQualified,
-    Section19LegalAidChildRecipientQualified, section19TestChildLegalAid, IsChild]
+    Section19LegalAidChildRecipientQualified, section19TestChildLegalAid, IsChild,
+    Section19LegalAidComplainantRecipientQualified,
+    Section19LegalAidRespondentRecipientQualified,
+    ComplainantDefinitionAssessment.Qualifies,
+    RespondentDefinitionAssessment.Qualifies]
 
 example : ¬ Section19LegalAidWithinPower
     { section19TestChildLegalAid with
       assistsWithProtectionOrderApplication := False } := by
   simp [Section19LegalAidWithinPower, Section19LegalAidDisabilityRecipientQualified,
-    Section19LegalAidChildRecipientQualified, section19TestChildLegalAid, IsChild]
+    Section19LegalAidChildRecipientQualified, section19TestChildLegalAid, IsChild,
+    Section19LegalAidComplainantRecipientQualified,
+    Section19LegalAidRespondentRecipientQualified,
+    ComplainantDefinitionAssessment.Qualifies,
+    RespondentDefinitionAssessment.Qualifies]
 
 def section19TestAmendedWitnessPower : Section19VersionedRegulationScopeFacts :=
   { regulationDate := ⟨2023,4,14⟩
@@ -14585,17 +14654,84 @@ example : ¬ Section19FullRegulationCompliant
     section19TestAmendedProcedure,
     section19TestWitnessFinancialAssistance, LegalDateBefore]
 
-/-- Each statutory legal-aid recipient class is represented without
-restricting disability, older-person or child recipients to complainants. -/
-example : Section19LegalAidWithinPower
-    { section19TestChildLegalAid with recipient := .complainant } := by
+/-- The complainant recipient route uses the DVA complainant definition. -/
+example : Section19LegalAidWithinPower section19TestComplainantLegalAid := by
   simp [Section19LegalAidWithinPower, Section19LegalAidDisabilityRecipientQualified,
-    Section19LegalAidChildRecipientQualified, section19TestChildLegalAid, IsChild]
+    Section19LegalAidChildRecipientQualified, Section19LegalAidComplainantRecipientQualified,
+    Section19LegalAidRespondentRecipientQualified, section19TestComplainantLegalAid,
+    section19TestLegalAidComplainantAssessment, section19TestLegalAidRelationship,
+    ComplainantDefinitionAssessment.Qualifies,
+    RespondentDefinitionAssessment.Qualifies]
 
-example : Section19LegalAidWithinPower
-    { section19TestChildLegalAid with recipient := .respondent } := by
+example : ¬ Section19LegalAidWithinPower
+    { section19TestComplainantLegalAid with complainantEvidence := none } := by
+  simp [Section19LegalAidWithinPower, Section19LegalAidComplainantRecipientQualified,
+    Section19LegalAidDisabilityRecipientQualified, Section19LegalAidChildRecipientQualified,
+    section19TestComplainantLegalAid,
+    Section19LegalAidRespondentRecipientQualified,
+    ComplainantDefinitionAssessment.Qualifies,
+    RespondentDefinitionAssessment.Qualifies]
+
+example : ¬ Section19LegalAidWithinPower
+    { section19TestComplainantLegalAid with recipientIdentity := 11 } := by
+  simp [Section19LegalAidWithinPower, Section19LegalAidComplainantRecipientQualified,
+    Section19LegalAidDisabilityRecipientQualified, Section19LegalAidChildRecipientQualified,
+    section19TestComplainantLegalAid, section19TestLegalAidComplainantAssessment,
+    ComplainantDefinitionAssessment.Qualifies,
+    Section19LegalAidRespondentRecipientQualified,
+    RespondentDefinitionAssessment.Qualifies]
+
+example : ¬ Section19LegalAidWithinPower
+    { section19TestComplainantLegalAid with
+      complainantEvidence := some
+        { section19TestLegalAidComplainantAssessment with
+          principalSubjectedOrAllegedlySubjected := False } } := by
+  simp [Section19LegalAidWithinPower, Section19LegalAidComplainantRecipientQualified,
+    Section19LegalAidDisabilityRecipientQualified, Section19LegalAidChildRecipientQualified,
+    section19TestComplainantLegalAid, section19TestLegalAidComplainantAssessment,
+    ComplainantDefinitionAssessment.Qualifies,
+    Section19LegalAidRespondentRecipientQualified,
+    RespondentDefinitionAssessment.Qualifies]
+
+/-- The respondent recipient route preserves the direct-act OR third-party-use alternative. -/
+example : Section19LegalAidWithinPower section19TestRespondentLegalAid := by
   simp [Section19LegalAidWithinPower, Section19LegalAidDisabilityRecipientQualified,
-    Section19LegalAidChildRecipientQualified, section19TestChildLegalAid, IsChild]
+    Section19LegalAidChildRecipientQualified, Section19LegalAidComplainantRecipientQualified,
+    Section19LegalAidRespondentRecipientQualified, section19TestRespondentLegalAid,
+    section19TestLegalAidRespondentAssessment, section19TestLegalAidRelationship,
+    RespondentDefinitionAssessment.Qualifies,
+    ComplainantDefinitionAssessment.Qualifies]
+
+example : ¬ Section19LegalAidWithinPower
+    { section19TestRespondentLegalAid with respondentEvidence := none } := by
+  simp [Section19LegalAidWithinPower, Section19LegalAidRespondentRecipientQualified,
+    Section19LegalAidDisabilityRecipientQualified, Section19LegalAidChildRecipientQualified,
+    section19TestRespondentLegalAid,
+    Section19LegalAidComplainantRecipientQualified,
+    ComplainantDefinitionAssessment.Qualifies,
+    RespondentDefinitionAssessment.Qualifies]
+
+example : ¬ Section19LegalAidWithinPower
+    { section19TestRespondentLegalAid with recipientIdentity := 21 } := by
+  simp [Section19LegalAidWithinPower, Section19LegalAidRespondentRecipientQualified,
+    Section19LegalAidDisabilityRecipientQualified, Section19LegalAidChildRecipientQualified,
+    section19TestRespondentLegalAid, section19TestLegalAidRespondentAssessment,
+    RespondentDefinitionAssessment.Qualifies,
+    Section19LegalAidComplainantRecipientQualified,
+    ComplainantDefinitionAssessment.Qualifies]
+
+example : ¬ Section19LegalAidWithinPower
+    { section19TestRespondentLegalAid with
+      respondentEvidence := some
+        { section19TestLegalAidRespondentAssessment with
+          committedOrAllegedlyCommittedAct := False
+          usedOrAllegedlyUsedThirdPartyActor := False } } := by
+  simp [Section19LegalAidWithinPower, Section19LegalAidRespondentRecipientQualified,
+    Section19LegalAidDisabilityRecipientQualified, Section19LegalAidChildRecipientQualified,
+    section19TestRespondentLegalAid, section19TestLegalAidRespondentAssessment,
+    RespondentDefinitionAssessment.Qualifies,
+    Section19LegalAidComplainantRecipientQualified,
+    ComplainantDefinitionAssessment.Qualifies]
 
 example : Section19LegalAidWithinPower
     section19TestDisabilityLegalAid := by
@@ -14603,7 +14739,11 @@ example : Section19LegalAidWithinPower
     Section19LegalAidDisabilityRecipientQualified,
     section19TestDisabilityLegalAid,
     section19TestDisabilityEvidence,
-    section19TestChildLegalAid, Section19LegalAidChildRecipientQualified, IsDvaDisability]
+    section19TestChildLegalAid, Section19LegalAidChildRecipientQualified, IsDvaDisability,
+    Section19LegalAidComplainantRecipientQualified,
+    Section19LegalAidRespondentRecipientQualified,
+    ComplainantDefinitionAssessment.Qualifies,
+    RespondentDefinitionAssessment.Qualifies]
 
 example : Section19SubstitutedRegulationSubjectWithinPower
     (.stateLegalAid section19TestDisabilityLegalAid) := by
@@ -14612,13 +14752,21 @@ example : Section19SubstitutedRegulationSubjectWithinPower
     Section19LegalAidDisabilityRecipientQualified,
     section19TestDisabilityLegalAid,
     section19TestDisabilityEvidence,
-    section19TestChildLegalAid, Section19LegalAidChildRecipientQualified, IsDvaDisability]
+    section19TestChildLegalAid, Section19LegalAidChildRecipientQualified, IsDvaDisability,
+    Section19LegalAidComplainantRecipientQualified,
+    Section19LegalAidRespondentRecipientQualified,
+    ComplainantDefinitionAssessment.Qualifies,
+    RespondentDefinitionAssessment.Qualifies]
 
 example : ¬ Section19LegalAidWithinPower
     { section19TestChildLegalAid with recipient := .personWithDisability } := by
   simp [Section19LegalAidWithinPower,
     Section19LegalAidDisabilityRecipientQualified,
-    Section19LegalAidChildRecipientQualified, section19TestChildLegalAid, IsChild]
+    Section19LegalAidChildRecipientQualified, section19TestChildLegalAid, IsChild,
+    Section19LegalAidComplainantRecipientQualified,
+    Section19LegalAidRespondentRecipientQualified,
+    ComplainantDefinitionAssessment.Qualifies,
+    RespondentDefinitionAssessment.Qualifies]
 
 example : ¬ Section19LegalAidWithinPower
     { section19TestDisabilityLegalAid with
@@ -14627,7 +14775,11 @@ example : ¬ Section19LegalAidWithinPower
     Section19LegalAidDisabilityRecipientQualified,
     section19TestDisabilityLegalAid,
     section19TestDisabilityEvidence,
-    section19TestChildLegalAid, Section19LegalAidChildRecipientQualified, IsDvaDisability]
+    section19TestChildLegalAid, Section19LegalAidChildRecipientQualified, IsDvaDisability,
+    Section19LegalAidComplainantRecipientQualified,
+    Section19LegalAidRespondentRecipientQualified,
+    ComplainantDefinitionAssessment.Qualifies,
+    RespondentDefinitionAssessment.Qualifies]
 
 example : ¬ Section19LegalAidWithinPower
     { section19TestDisabilityLegalAid with
@@ -14638,12 +14790,20 @@ example : ¬ Section19LegalAidWithinPower
     Section19LegalAidDisabilityRecipientQualified,
     section19TestDisabilityLegalAid,
     section19TestDisabilityEvidence,
-    section19TestChildLegalAid, Section19LegalAidChildRecipientQualified, IsDvaDisability]
+    section19TestChildLegalAid, Section19LegalAidChildRecipientQualified, IsDvaDisability,
+    Section19LegalAidComplainantRecipientQualified,
+    Section19LegalAidRespondentRecipientQualified,
+    ComplainantDefinitionAssessment.Qualifies,
+    RespondentDefinitionAssessment.Qualifies]
 
 example : Section19LegalAidWithinPower
     { section19TestChildLegalAid with recipient := .olderPerson } := by
   simp [Section19LegalAidWithinPower, Section19LegalAidDisabilityRecipientQualified,
-    Section19LegalAidChildRecipientQualified, section19TestChildLegalAid, IsChild]
+    Section19LegalAidChildRecipientQualified, section19TestChildLegalAid, IsChild,
+    Section19LegalAidComplainantRecipientQualified,
+    Section19LegalAidRespondentRecipientQualified,
+    ComplainantDefinitionAssessment.Qualifies,
+    RespondentDefinitionAssessment.Qualifies]
 
 example : Section19FinancialAssistanceWithinPower
     { section19TestComplainantFinancialAssistance with
