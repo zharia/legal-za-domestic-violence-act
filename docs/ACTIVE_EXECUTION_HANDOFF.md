@@ -1240,3 +1240,8 @@ Added `Section5BRemovalCommandEventIdentityLink` in `DomesticViolence/Electronic
 
 
 **Section 5B(11)(c) event-identity increment accepted:** exact-head full CI [51838332549](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51838332549) passed for code head `bcb00805c296823c70444a4cd5343ff8d6046e7b`, including executable model inventory. The next refinement is to replace detached order/communication identity tokens with a first-class typed order-issuance event; then tie variation terms and service evidence to that event and complete provenance checks across s 5B(11)(a)-(d).
+
+
+## 25 December 2026 — first-class issuance event refinement
+
+`Section5BRemovalOrderIssuanceEvent` now groups the s 5B(6)(a) order-duty facts and order, communication, hosting-provider and recipient identities in one typed record. The event-linked s 17(3) predicate consumes this event. Exact-head CI pending. Next after verification: add explicit operative variation terms and service evidence, then audit evidence provenance for each s 5B(11)(a)-(d) route.
