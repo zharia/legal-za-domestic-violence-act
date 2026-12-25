@@ -30228,6 +30228,35 @@ example : ¬ CPA50FirstAppearanceCompliant
   simp [CPA50FirstAppearanceCompliant,
     section3TestCPA50PostArrestFacts]
 
+/-- CPA s 50(6)(a)(ii): a person arrested otherwise than for an offence
+is entitled to adjudication upon the cause of arrest. The offence-only
+ordinary-hours restriction in s 50(6)(b) does not attach to this branch. -/
+example : CPA50FirstAppearanceCompliant
+    { section3TestCPA50PostArrestFacts.firstAppearance with
+      arrestedInRespectOfOffence := False
+      firstAppearanceMinutesAfterMidnight := 1020
+      entitledToAdjudicationUponCauseOfArrest := True } := by
+  simp [CPA50FirstAppearanceCompliant,
+    section3TestCPA50PostArrestFacts]
+
+/-- A non-offence arrest first appearance without adjudication of the cause
+of arrest fails the separate s 50(6)(a)(ii) route. -/
+example : ¬ CPA50FirstAppearanceCompliant
+    { section3TestCPA50PostArrestFacts.firstAppearance with
+      arrestedInRespectOfOffence := False
+      entitledToAdjudicationUponCauseOfArrest := False } := by
+  simp [CPA50FirstAppearanceCompliant,
+    section3TestCPA50PostArrestFacts]
+
+/-- An offence-arrest first appearance outside ordinary court hours is
+excluded by s 50(6)(b), even if the charge/bail limb is otherwise satisfied. -/
+example : ¬ CPA50FirstAppearanceCompliant
+    { section3TestCPA50PostArrestFacts.firstAppearance with
+      firstAppearanceMinutesAfterMidnight := 1020 } := by
+  simp [CPA50FirstAppearanceCompliant,
+    CPA50WithinOrdinaryCourtHours,
+    section3TestCPA50PostArrestFacts]
+
 /-- Constitution s 35(1)(f): if the interests of justice permit release,
 continued detention is not a compliant outcome. -/
 example : ¬ ConstitutionSection35ReleaseCompliant
