@@ -277,6 +277,12 @@ example : Section5BOrdinaryCourtDaysElapsed (section5BCalendarFixture 10) = 10 :
 example : Section5BOrdinaryCourtDaysElapsed (section5BCalendarFixture 11) = 11 := by
   decide
 
+example : ¬ Section5BIsOrdinaryCourtDay (section5BCalendarFixture 5) 5 := by
+  decide
+
+example : ¬ Section5BIsOrdinaryCourtDay (section5BCalendarFixture 5) 6 := by
+  decide
+
 /-- A public holiday inside the interval is excluded from the ordinary
 court-day count. -/
 example :
@@ -320,9 +326,31 @@ def section5BCalendarVerifiedFailureFixture (ordinaryDays : Nat) :
     serviceEventIdentity := 800
     calendarServiceEventIdentity := 800 }
 
-example :
+theorem section5b_calendar_six_day_failure_accepted :
     Section5BCalendarVerifiedFailureToFurnish
       (section5BCalendarVerifiedFailureFixture 6) := by
+  have hCount :
+      Section5BOrdinaryCourtDaysElapsed (section5BCalendarFixture 6) = 6 := by
+    decide
+  have hValid := section5BCalendarFixture_valid 6
+  simp [Section5BCalendarVerifiedFailureToFurnish,
+    section5BCalendarVerifiedFailureFixture, Section5BFailureToFurnishInTime,
+    section5BResponseFixture, section5BDirectServiceFixture,
+    Section5BDirectionServed, Section5BDirectionServiceCompliant,
+    Section5BServiceLinkedExtensionPermitted, Section5BExtensionPermitted,
+    hCount, hValid]
+
+example : Section17ECSPOffenceCommitted
+    (section5BSection17OffenceFacts
+      (section5BCalendarVerifiedFailureFixture 6)) := by
+  exact (section5b_failure_to_furnish_projects_to_section17
+    (section5BCalendarVerifiedFailureFixture 6)).2
+      section5b_calendar_six_day_failure_accepted
+
+example :
+    ¬ Section5BCalendarVerifiedFailureToFurnish
+      { section5BCalendarVerifiedFailureFixture 6 with
+        serviceDirectionIdentity := 701 } := by
   have hCount :
       Section5BOrdinaryCourtDaysElapsed (section5BCalendarFixture 6) = 6 := by
     decide
