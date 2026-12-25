@@ -22,3 +22,10 @@ Positive complainant and respondent cases; wrong-recipient identity; absent defi
 ## Boundaries
 
 Identity tokens correlate the same model person; they do not authenticate real-world identity. The older-person route remains a separate external qualification dependency. This note does not import or formalise external legal aid policy or procedure.
+
+
+## Accepted implementation
+
+`Section19LegalAidScopeFacts` now carries optional complainant and respondent definition assessments. The selected recipient route requires its assessment person to equal `recipientIdentity` and its `Qualifies` proposition to hold. The complainant principal-allegation and child-in-care alternatives and the respondent direct-act OR third-party-use alternatives remain intact. The other recipient classes do not activate these gates.
+
+Regressions cover positive routes, absent evidence, identity mismatch, missing principal allegation and a respondent with neither personal act nor third-party use. The positive respondent case specifically exercises third-party use. Exact-head full CI passed for code head `3c4473ce3b28fa73443d74a7ee018a98561b7600` in [run 51817055464](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51817055464), including the executable model inventory. U-098 is resolved. The Older Persons Act age/class qualification remains external and is not claimed as formalised here.
