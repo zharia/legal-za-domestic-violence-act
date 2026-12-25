@@ -269,7 +269,7 @@ def CPA50Schedule6BailForumCompliant
 
 /-- CPA s 50(6)(d): postponement is limited to seven days at a time, on
 proper terms consistent with the Act, and only for one of the operative
-statutory grounds. The deleted former subparagraph (iii) is not modelled. -/
+statutory grounds. The deleted former subparagraph (iii) is excluded; operative grounds (i), (ii), (iv) and (v) are represented. -/
 structure CPA50BailPostponementFacts where
   bailProceedingsPostponed : Prop
   postponementPeriodDays : Nat
@@ -277,6 +277,9 @@ structure CPA50BailPostponementFacts where
   courtTermsConsistentWithAct : Prop
   insufficientInformationOrEvidenceForDecision : Prop
   prosecutorInformedCourtOfReferralForSection60_11AConfirmation : Prop
+  stateNeedsOpportunityToProcureMaterialEvidenceAtRiskOfLoss : Prop
+  stateNeedsOpportunityToPerformSection37Functions : Prop
+  postponementNecessaryInInterestsOfJustice : Prop
 
 def CPA50BailPostponementCompliant
     (f : CPA50BailPostponementFacts) : Prop :=
@@ -285,7 +288,10 @@ def CPA50BailPostponementCompliant
       f.courtTermsProper ∧
       f.courtTermsConsistentWithAct ∧
       (f.insufficientInformationOrEvidenceForDecision ∨
-        f.prosecutorInformedCourtOfReferralForSection60_11AConfirmation))
+        f.prosecutorInformedCourtOfReferralForSection60_11AConfirmation ∨
+        f.stateNeedsOpportunityToProcureMaterialEvidenceAtRiskOfLoss ∨
+        f.stateNeedsOpportunityToPerformSection37Functions ∨
+        f.postponementNecessaryInInterestsOfJustice))
 
 structure CPA50PostArrestProcedureFacts where
   initial : CPA50InitialPostArrestFacts
