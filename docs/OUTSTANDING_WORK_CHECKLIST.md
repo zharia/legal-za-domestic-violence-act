@@ -2842,3 +2842,8 @@ Validated the inserted definition as one unnumbered parent with no child units. 
 ## B1 — Section 1 “third party actor” definition parent (25 December 2026)
 
 Validated the unnumbered parent and nested source hierarchy. Paragraphs (a), (b) and (c) are cumulative: outsider status relative to the complainant; the respondent connection (conspired with, procured by or used by); and qualifying actor conduct. Paragraph (c) contains two alternative subparagraphs: commission/alleged commission or aiding/alleged aiding. The three alternatives within paragraph (b) remain alternatives, while paragraphs (a)–(c) remain cumulative. Updated the B1 nested register and exact Gazette collation; the locator ledger already contained the validated parent row. No Lean code changed. Source: `source/b1-primary-source-reconciliation-section-1-third-party-actor-2026-12-25.md`. Next unvalidated definition parent: “this Act”.
+
+
+## B1 — Section 1 “third party actor” parent and nested alternatives (25 December 2026)
+
+Validated the inserted definition at current working-text lines 563–576: (a), (b) and (c) are cumulative; the three respondent-link verbs in (b) are alternatives; the commission and aiding routes in (c)(i)/(ii) are alternatives. Updated the nested register and locator ledger. The respondent/third-party identity composition is a separate accepted semantic increment. Source: `source/b1-primary-source-reconciliation-section-1-third-party-actor-2026-12-25.md`. Next unvalidated definition parent: “this Act”.
