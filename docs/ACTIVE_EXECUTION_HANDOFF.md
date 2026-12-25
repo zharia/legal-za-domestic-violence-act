@@ -1477,3 +1477,7 @@ Current code chain head `333a800a7579a509500c6708f975252151543dfd`; exact-head r
 ### Regulations 21–22 source fixtures
 
 Fixtures now exercise the source predicates against the existing semantic joins. Regulation 21 positive case ties list identity/version and publication to the Communications DG, distribution to the Justice DG, and the written change notice to the provider/change particulars; negative case rejects a substituted Justice DG recipient. Regulation 22 positive case ties Form 28 and State payment to the refund join and records an actual refund payment; negative case rejects a payment to the wrong recipient; no-refund case has no refund payment evidence. Current code head `547035bbbdb1f8c1794fd9e6ac719d53015d6287`; exact-head CI pending.
+
+### Statutory extension-duration correction — 25 December 2026
+
+The model no longer assumes every granted extension is exactly five days. It now accepts a positive further period up to five days and computes the deadline from the actual period granted. The same calculation is used by the failure predicate, Form 18 response-calendar predicate and whole-act deadline projection. Two-day boundary tests assert day seven timely/day eight late; zero and six days are invalid. Code head `2416bdbb5a62af9ae8c2499682e8c75824f4f2f0`; exact-head CI [51856098495](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51856098495) queued.
