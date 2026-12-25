@@ -1971,3 +1971,8 @@ Accepted by exact-head full CI `51862624419`, `51862775542` and `51862823345`, i
 ### Regulations 35–37 status
 
 Semantic regression coverage passed exact-head full CI `51862966106`. Remaining Regulation-level source provenance gaps are Regulations 21–22: actual provider-list publication/distribution evidence and State-payment/refund evidence.
+
+
+### Regulations 21–22 operational source provenance
+
+Operational source evidence is now implemented for actual provider-list publication/distribution and Form 28/State-payment/refund records. The Reg 21 source layer extends the existing Act-linked join; the temporary duplicate model was removed. Reg 22 distinguishes a refund order from actual refund payment. Exact-head CI pending in `51864175572`, `51864203207`, `51864249120`, `51864297769`, `51864326924`.
