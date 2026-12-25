@@ -2832,3 +2832,8 @@ Validated the s 1 definition at current working-text line 518 as one parent with
 ## B1 — Section 1 “sexual abuse” definition parent (25 December 2026)
 
 Validated the retained definition as one unnumbered parent with no labelled child units. The 2021 replacement retains the original conduct descriptors and adds a concluding clarification that the conduct need not constitute a sexual offence under the named Sexual Offences Act. The clarification is not a separate route and must not be misread as requiring a sexual offence; the complainant's sexual-integrity nexus remains part of the definition. Updated the nested register, locator ledger, exact collation and identity crosswalk. No Lean code changed. Source: `source/section-1-residence-respondent-sexual-abuse-exact-collation.md`. Next unvalidated definition parent: “sheriff”.
+
+
+## B1 — Section 1 “social worker” definition parent (25 December 2026)
+
+Validated the inserted definition as one unnumbered parent with no child units. It requires registration as a social worker under section 17 of the Social Service Professions Act, 1978. The incorporated registration test remains an external qualification/evidence input; the DVA definition does not reproduce that Act's full regime or prove an individual's current registration. The existing Gazette collation and page-image register are reused (Act 14/2021 s 2, GG 45824 printed p. 16). Updated the B1 nested register, locator ledger and exact collation. No Lean code changed. Source: `source/section-1-new-definitions-social-worker-through-weapon-exact-collation.md`. Next unvalidated definition parent: “third party actor”.
