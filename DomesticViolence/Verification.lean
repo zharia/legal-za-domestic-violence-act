@@ -28271,6 +28271,56 @@ example (facts : Section17VersionedECSPOffenceFacts)
     decide
   · exact hOffence
 
+/-! ## Section 17(3) — joined commencement, offence and actor identity -/
+
+/-- A service-provider offence is versioned only when the actor identity
+resolves to the same provider named by the offence route. -/
+example : Section17VersionedECSPOffenceActorCommitted {
+    conductDate := ⟨2023,4,14⟩
+    actorRoute := {
+      offenceFacts := {
+        actor := .serviceProvider
+        failure := .failureToProvideRequiredInformationInTime
+        requiredInformationNotProvidedWithinFiveDaysOrExtension := True
+        materiallyFalseStatementInSpecifiedAffidavit := False
+        removalOrDisablingOrderNotCompliedWith := False
+        respondentNotNotifiedWithin48Hours := False }
+      actorIdentity := {
+        actor := .serviceProvider
+        actorIdentity := 41
+        relevantServiceProviderIdentity := 41
+        relevantEmployeeIdentity := 99
+        employingServiceProviderIdentity := 41 } } } := by
+  simp [Section17VersionedECSPOffenceActorCommitted,
+    Section17VersionedECSPOffenceFacts,
+    Section17Subsections2to4Applicable, Section17ECSPOffenceActorRouteLinked,
+    Section17ECSPOffenceCommitted, Section17ECSPActorIdentityLinked,
+    LegalDateBefore]
+
+/-- A correct provider identity cannot be substituted for the employee
+identity where the offence actor is an employee. -/
+example : ¬ Section17VersionedECSPOffenceActorCommitted {
+    conductDate := ⟨2023,4,14⟩
+    actorRoute := {
+      offenceFacts := {
+        actor := .employee
+        failure := .failureToProvideRequiredInformationInTime
+        requiredInformationNotProvidedWithinFiveDaysOrExtension := True
+        materiallyFalseStatementInSpecifiedAffidavit := False
+        removalOrDisablingOrderNotCompliedWith := False
+        respondentNotNotifiedWithin48Hours := False }
+      actorIdentity := {
+        actor := .employee
+        actorIdentity := 41
+        relevantServiceProviderIdentity := 41
+        relevantEmployeeIdentity := 99
+        employingServiceProviderIdentity := 41 } } } := by
+  simp [Section17VersionedECSPOffenceActorCommitted,
+    Section17VersionedECSPOffenceFacts,
+    Section17Subsections2to4Applicable, Section17ECSPOffenceActorRouteLinked,
+    Section17ECSPOffenceCommitted, Section17ECSPActorIdentityLinked,
+    LegalDateBefore]
+
 /-- Section 17(4) cannot apply the s 2B(4) offence penalty before
 14 April 2023, even where the underlying report facts are supplied. -/
 example (facts : Section17AdultReportingOffenceFacts) :
