@@ -412,7 +412,7 @@ def section5BCalendarFixture (ordinaryDays : Nat) :
       anchorDateSerial := 100
       anchorDateSerialInCalendar := 100
       anchorWeekday := 0
-      anchorWeekdayInCalendar := 0 }
+      anchorWeekdayInCalendar := 0 } : Section5BWeekdayAnchorSourceEvidence)
     publicHolidaySource := some {
       sourceDocumentIdentity := 8201
       sourceDocumentIdentityInCalendar := 8201
@@ -438,7 +438,7 @@ def section5BCalendarFixture (ordinaryDays : Nat) :
       coverageEndSerial := 100 + ordinaryDays + 2 * (ordinaryDays / 5)
       coverageEndSerialInCalendar := 100 + ordinaryDays + 2 * (ordinaryDays / 5)
       dateSerials := []
-      dateSerialsInCalendar := [] } }
+      dateSerialsInCalendar := [] } : Section5BCourtClosureScheduleSourceEvidence) }
 
 theorem section5BCalendarFixture_valid (ordinaryDays : Nat) :
     (section5BCalendarFixture ordinaryDays).Valid := by
@@ -484,7 +484,7 @@ example : ¬ ({ section5BCalendarFixture 5 with
 /-- A court-closure schedule must identify the court whose closure days it
 supplies; a substituted court identity breaks the source join. -/
 example : ¬ ({ section5BCalendarFixture 5 with
-    courtClosureSource := some {
+    courtClosureSource := some ({
       sourceDocumentIdentity := 8301
       sourceDocumentIdentityInCalendar := 8301
       scheduleIdentity := 8302
@@ -507,7 +507,7 @@ example : ¬ ({ section5BCalendarFixture 5 with
 /-- The weekday anchor's date and weekday must be copied consistently; a
 different weekday anchor cannot silently alter the court-day count. -/
 example : ¬ ({ section5BCalendarFixture 5 with
-    weekdayAnchorSource := some {
+    weekdayAnchorSource := some ({
       sourceDocumentIdentity := 8101
       sourceDocumentIdentityInCalendar := 8101
       anchorDateSerial := 100
