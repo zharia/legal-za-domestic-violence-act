@@ -3050,3 +3050,5 @@ Regulation 24 alternative-service source mapping now distinguishes Form 40 non-s
 Regulation 24 alternative-service source predicate declaration order corrected; exact-head verification pending.
 
 Regulation 24 alternative-service source negative coverage includes requester, Form 40 repository artifact, Form 42 court-record artifact and immediate-notification record substitutions. Exact-head verification pending.
+
+Regulation 24 alternative-service source predicate now binds to the Regulation 24-specific notice, interim-order, party and requester identity fields. Verification pending.
