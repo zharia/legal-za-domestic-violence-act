@@ -2752,3 +2752,8 @@ Completed source-hierarchy and semantic increments now recorded:
 - Functionary: paragraph (a) occupational/designation routes and paragraph (b) s 2A(1) Gazette route reconciled.
 
 **Current exact code head:** `31970306031d3bcffc6f8839b4a9d4382f65623f`. Full Lean build and executable inventory are pending in [run 51770442140](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51770442140). Do not treat the later unverified code as accepted until both jobs pass.
+
+
+## Verification and register integrity — 25 December 2026
+
+The combined formalisation code head `67a95ffc0d7e9756c59c4a2662b14e9f371fbbaf` passed the full Lean build and executable model inventory in [CI run 51771861073](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51771861073). The B1 nested source-unit register has been reconciled from 735 rows to **678 unique source-unit IDs** by removing 57 earlier provisional duplicates and retaining the later reconciled rows. The B1 locator ledger currently contains 663 rows. This is register integrity, not Act-wide legal acceptance.
