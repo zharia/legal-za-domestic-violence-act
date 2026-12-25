@@ -1,4 +1,14 @@
 
+## Latest formalisation increments — 25 December 2026
+
+Three further bounded links have been completed directly on `main`:
+
+- **CPA/DVA s 5A(3)(d):** the alleged non-production event is tied to the specific book, document or object identified in the s 5A(1) subpoena, preserving same-person and same-subpoena-event continuity. [Source note](source/section-5a-subpoenaed-material-offence-link-2026-12-25.md); exact-head full CI [51823679810](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51823679810).
+- **DVA s 18A / R.3282 directive 2(2):** an individual clerk's annual-training record is bound to the same identity as the DVA-defined clerk/assistant-clerk qualification. [Source note](source/section-18a-r3282-clerk-training-identity-link-2026-12-25.md); exact-head full CI [51824841247](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51824841247).
+- **DVA s 4A:** the application-receiving court and any issued-notice decision court are bound to the same qualified DVA court; a no-notice outcome does not create a fictitious decision event. [Source note](source/section-1-court-definition-section-4a-monitoring-link-2026-12-25.md); exact-head full CI [51825814800](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51825814800).
+
+These increments passed the full Lean build and executable model inventory. They close only their stated identity/definition links; they do not establish real-world identity, evidential truth, external-law currency or independent legal interpretation.
+
 ## Latest B1 section 1 “weapon” source hierarchy — 25 December 2026
 
 Validated the definition's two alternative routes: six incorporated Firearms Control Act categories, or a residual object likely to inflict grievous bodily harm or a dangerous wound if used to commit an assault. The residual route excludes paragraph (a) objects. The FCA classification remains external evidence; the existing typed weapon predicate and section 18 consumer are retained. The B1 nested register and locator ledger now record the parent hierarchy. No new Lean code or CI claim is made. See [the B1 source reconciliation](source/b1-primary-source-reconciliation-section-1-weapon-2026-12-25.md).
