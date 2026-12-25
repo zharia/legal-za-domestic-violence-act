@@ -2928,3 +2928,8 @@ The `.olderPerson` recipient route now requires an `OlderPersonStatus` with `qua
 ## A5 — Section 5A(1) subpoena → section 5A(3) offence identity continuity (25 December 2026)
 
 `Section5ASubpoenaOffenceIdentityLinked` composes the prescribed-manner, evidence-essentiality and court-qualified subpoena route with the s 5A(3) offence predicate. It requires the same subpoenaed-person/offence-subject identity and same present subpoena-event token, and rejects warning-branch substitution. Regressions cover positive continuity, person mismatch, offence-subject mismatch, event mismatch, missing event token and warning-branch substitution. **Accepted:** exact-head full CI [51819827563](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51819827563) passed for code head `8609c8a0600ca95616e1af0a1f5f33859af78e60`, including executable model inventory. U-101 closed.
+
+
+## A5 — Section 5A(3)(d) specified-material identity continuity (25 December 2026)
+
+`Section5ASubpoenaMaterialOffenceIdentityLinked` now composes the court-qualified, same-person/same-subpoena-event route with the actual non-production limb and equality of subpoenaed-material/offence-material identities. A dedicated regression fixture ensures the positive case exercises s 5A(3)(d), not an attendance failure. Negative cases cover mismatched subpoena material, mismatched offence material and missing subpoena material identity. **Accepted:** exact-head full CI [51823679810](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51823679810) passed for corrected code head `68ecbf2b254a55b2c08f264119125cc4c5540c70`, including executable model inventory. U-102 closed; service, control, legal duty to produce and culpability remain distinct evidential questions.
