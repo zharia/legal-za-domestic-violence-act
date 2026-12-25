@@ -6,6 +6,21 @@
 
 ## Current result
 
+## 25 December 2026 — section 3 incident-continuity audit
+
+Extended the section 3(3)-to-arrest cross-record join. The earlier implementation required the same peace officer and a qualifying subsection (1) or (2) arrest route, but it could still pair an assistance record from one incident with an arrest record from another incident attended by that officer.
+
+Changes:
+- Added optional incident-correlation tokens to `Section3ArrestFacts` and `Section3AssistanceFacts`.
+- Strengthened `Section3AssistanceArrestLinkedCompliant` to require a present, equal incident token on both records.
+- Added a projection theorem and regressions proving that missing identifiers cannot satisfy the composite join and mismatched incident identifiers are rejected.
+- Updated U-089 and the section 3 source note.
+
+Primary source: Act 116 of 1998 s 3(1)–(3), as substituted by Act 14 of 2021 s 5, effective 14 April 2023. The statutory wording links the subsection (3) officer to one contemplated in subsection (1) or (2), and to a response to an incident. It does not prescribe a technical identifier; the token is an internal traceability device, not an added statutory formality.
+
+**Verification:** exact-head full CI pending. This increment is not accepted until the executable model inventory and full Lean build pass. See `source/section-3-assistance-arrest-actor-continuity-2026-12-25.md`.
+
+
 ## 25 December 2026 — section 1 B1 element-level tranche
 
 Advanced source-to-semantics reconciliation of emergency monetary relief, child exposure, emotional/verbal/psychological abuse, intimidation, physical abuse and related-person abuse. The work preserves distinct statutory alternatives, nested qualifiers, non-exhaustive “including” routes, complainant/incident identity links, and temporal or beneficiary-status conditions where applicable.
