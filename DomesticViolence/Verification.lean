@@ -31123,12 +31123,14 @@ def section3TestCPA68CancellationLink :
     contravention := {
       accusedIdentity := 44
       bailGranted := True
+      chargePendingBeforeThisCourt := True
       informationOnOathReceived := True
       accusedContravenedSection7ProtectionOrder := True
       orderIssuedToProtectComplainantFromAccused := True }
     nonDisclosure := {
       accusedIdentity := 44
       bailGranted := True
+      chargePendingBeforeThisCourt := True
       informationOnOathReceived := True
       protectionOrderUnderSection5Or6Issued := True
       orderIssuedToProtectComplainantFromAccused := True
