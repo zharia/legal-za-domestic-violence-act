@@ -1180,3 +1180,7 @@ The SAPS registered-duty coverage and accredited-shelter service-scope model pas
 Replaced the two opaque disciplinary propositions with a typed route inventory requiring both the functionary and person labels. The labels are not asserted to be mutually exclusive; distinct sanctions or procedures are not imposed. Omission, duplication and unspecified-step regressions added. Exact-head full CI pending. Source: `source/section-18b-3-disciplinary-actor-coverage-2026-12-25.md`.
 
 **U-003/A5 refinement — section 18B(3), 25 December 2026:** disciplinary-content coverage now uses typed functionary/person routes, with omission, duplication and unspecified-step regressions. The model does not prescribe sanctions or actual disciplinary proceedings; actual directive text and implementation evidence remain external gates. Exact-head full CI pending. Source: `source/section-18b-3-disciplinary-actor-coverage-2026-12-25.md`.
+
+## Section 18B(3) discipline record-shape correction — 25 December 2026
+
+The first disciplinary-route CI run exposed a record-shape omission: the operational-content field still referenced the former `Section18BDiscipline` record, while the new completeness predicate accepted a bare route list. The model now retains a typed `Section18BDiscipline` wrapper containing the route list, and the direct regression fixtures use that same record shape. This preserves the intended semantics and resolves downstream record-update typing. Exact-head full CI pending.

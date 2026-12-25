@@ -12977,20 +12977,23 @@ example : ¬ Section18BOperationalContentComplete
     Section18BDisciplineComplete, section18bTestOperationalContent]
 
 /-- Both s 18B(3) actor labels must be represented. -/
-example : ¬ Section18BDisciplineComplete [
-    { actorClass := .functionary, adequateStepsSpecified := true }] := by
+example : ¬ Section18BDisciplineComplete {
+    routes := [
+      { actorClass := .functionary, adequateStepsSpecified := true }] } := by
   simp [Section18BDisciplineComplete, section18BRequiredDisciplineActorClasses]
 
 /-- Repeating the functionary label cannot substitute for the person label. -/
-example : ¬ Section18BDisciplineComplete [
-    { actorClass := .functionary, adequateStepsSpecified := true },
-    { actorClass := .functionary, adequateStepsSpecified := true }] := by
+example : ¬ Section18BDisciplineComplete {
+    routes := [
+      { actorClass := .functionary, adequateStepsSpecified := true },
+      { actorClass := .functionary, adequateStepsSpecified := true }] } := by
   simp [Section18BDisciplineComplete, section18BRequiredDisciplineActorClasses]
 
 /-- A route that does not specify adequate steps cannot satisfy s 18B(3). -/
-example : ¬ Section18BDisciplineComplete [
-    { actorClass := .functionary, adequateStepsSpecified := true },
-    { actorClass := .person, adequateStepsSpecified := false }] := by
+example : ¬ Section18BDisciplineComplete {
+    routes := [
+      { actorClass := .functionary, adequateStepsSpecified := true },
+      { actorClass := .person, adequateStepsSpecified := false }] } := by
   simp [Section18BDisciplineComplete, section18BRequiredDisciplineActorClasses]
 
 /-- The complete discipline fixture satisfies both statutory actor labels. -/

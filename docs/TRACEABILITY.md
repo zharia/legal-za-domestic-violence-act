@@ -2577,3 +2577,7 @@ Replaced the two opaque disciplinary propositions with a typed route inventory r
 ## Section 18B(3) — disciplinary actor traceability (25 December 2026)
 
 Section18BDisciplineComplete requires route coverage for both functionary and person labels and specified adequate steps for every route. The labels are not assumed disjoint and no sanction taxonomy is invented. Source: `source/section-18b-3-disciplinary-actor-coverage-2026-12-25.md`. Exact-head full CI pending.
+
+## Section 18B(3) discipline record-shape correction — 25 December 2026
+
+The first disciplinary-route CI run exposed a record-shape omission: the operational-content field still referenced the former `Section18BDiscipline` record, while the new completeness predicate accepted a bare route list. The model now retains a typed `Section18BDiscipline` wrapper containing the route list, and the direct regression fixtures use that same record shape. This preserves the intended semantics and resolves downstream record-update typing. Exact-head full CI pending.

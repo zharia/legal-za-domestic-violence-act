@@ -1240,3 +1240,7 @@ The latest inventory identified two further proof-maintenance points: the litera
 ## Section 18B shelter fixture comment cleanup — 25 December 2026
 
 The declaration move left behind the old documentation comment at the former theorem location. It is removed so the risk-assessment regression comment attaches to its example normally. This is a syntax/documentation cleanup only. Exact-head full CI pending.
+
+## Section 18B(3) discipline record-shape correction — 25 December 2026
+
+The first disciplinary-route CI run exposed a record-shape omission: the operational-content field still referenced the former `Section18BDiscipline` record, while the new completeness predicate accepted a bare route list. The model now retains a typed `Section18BDiscipline` wrapper containing the route list, and the direct regression fixtures use that same record shape. This preserves the intended semantics and resolves downstream record-update typing. Exact-head full CI pending.

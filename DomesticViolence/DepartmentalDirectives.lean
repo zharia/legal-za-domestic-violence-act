@@ -745,14 +745,19 @@ structure Section18BDisciplinaryRoute where
   actorClass : Section18BDisciplineActorClass
   adequateStepsSpecified : Bool
 
+/-- The disciplinary routes form part of the directive's operational
+content record. -/
+structure Section18BDiscipline where
+  routes : List Section18BDisciplinaryRoute
+
 /-- The directive must specify adequate disciplinary steps for both
 statutory actor labels. One set of steps may serve both; distinct sanctions
 or mutually exclusive actor classes are not required. -/
-def Section18BDisciplineComplete (routes : List Section18BDisciplinaryRoute) : Prop :=
-  routes.length = section18BRequiredDisciplineActorClasses.length ∧
+def Section18BDisciplineComplete (f : Section18BDiscipline) : Prop :=
+  f.routes.length = section18BRequiredDisciplineActorClasses.length ∧
     section18BRequiredDisciplineActorClasses.all (fun actorClass =>
-      decide (actorClass ∈ routes.map Section18BDisciplinaryRoute.actorClass)) = true ∧
-    routes.all (fun route => route.adequateStepsSpecified) = true
+      decide (actorClass ∈ f.routes.map Section18BDisciplinaryRoute.actorClass)) = true ∧
+    f.routes.all (fun route => route.adequateStepsSpecified) = true
 
 /-- Statutory-content acceptance predicate covering all mandatory subjects
 in s 18B(2)(a)–(h) and the disciplinary safeguard in s 18B(3). -/
