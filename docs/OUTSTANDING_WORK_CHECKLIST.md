@@ -1,5 +1,10 @@
 # Outstanding work checklist — Domestic Violence Act formalisation
 
+## Latest section 17(1)(c) increment — issued direction and actual non-compliance (25 December 2026)
+
+Added negative regressions for a matching but unissued direction, and for an issued otherwise valid direction where failure to comply is absent. Existing tests retain court-identity mismatch and pre-/post-14-April-2023 statutory-scope cases. Code commit `54625623b1863d8e02b353a05b83b2cd8803423c`; exact-head CI pending. Source note: `source/section-17-1-c-court-direction-breach-regressions-2026-12-25.md`.
+
+
 ## Latest section 17(1)(b) increment — actual publication event and offence-fact consistency (25 December 2026)
 
 Added negative regressions rejecting a prohibited publication category without an actual publication event and rejecting disagreement between generic offence facts and the typed section 11 publication record. Publication identity and party identity remain correlated. Code commit `82af57a44f2a5dbcf57e84ce6fbed333b7f755d5`; exact-head CI pending. Source note: `source/section-17-1-b-publication-event-regressions-2026-12-25.md`.
