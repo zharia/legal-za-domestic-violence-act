@@ -50,3 +50,20 @@ The first exact-head CI, [51839335377](https://github.com/zharia/legal-za-domest
 ## Evidentiary boundary
 
 A typed service/return/proof identity join does not independently establish the truth of the underlying record, authenticity of the order, authority of the clerk, or that the provider in fact removed or disabled access. Those remain documentary, operational and evidentiary questions. Do not infer service from issuance, and do not infer the truth of a service return from its successful formal identity join.
+
+
+## Cross-module implementation — 25 December 2026
+
+Implemented the composite link in `DomesticViolence/RegulationSemantics.lean` as `Section5BRemovalOrderRegulation20LifecycleLink` / `Section5BRemovalOrderRegulation20LifecycleLinked`. It consumes the existing Act-side issuance/command event and the existing Regulation 20 Form 23, Form 24 and Form 27 joins.
+
+The composite now requires:
+- exact Act issuance-event continuity into the command event;
+- Form 23's order identity, communication identity and hosting/disclosing provider to match the Act issuance event;
+- the actual person served to match the order's provider recipient;
+- the Form 23 service-event identity to match the service-event identity recorded by Form 24 as the source of the fourteen-day challenge clock;
+- Form 24's case, original order and provider to match Form 23 and the Act event; and
+- on a variation route, the same Form 24 challenge, original order, Form 27 variation instrument, provider, communication and operative removal-term identity to match the Act-side variation event and s 17(3) assessment.
+
+The original-order branch remains distinct. The no-challenge branch requires no Form 27 variation and no recorded provider challenge; a challenged-but-unvaried original-order route may retain Form 24 without inventing a Form 27 event. The composite has its own s 17(3) offence projection, so the stricter event-continuous route is explicit rather than silently changing the earlier Act-only projection.
+
+Positive and negative executable examples have been added in `DomesticViolence/Verification.lean` for the variation lifecycle, substituted Form 23 service event and mismatched communication identity; the Form 27 operative-term mismatch is also rejected. Exact-head full CI is queued as [51840697489](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51840697489) for code head `40d2175a33fdaa858d9f2e401a8b7264c1d982d1`. **Pending:** do not accept this cross-module tranche until whitespace, proof-hole, Lake, full Lean build and executable inventory all pass on that exact head.
