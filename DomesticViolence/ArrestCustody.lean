@@ -214,21 +214,26 @@ if neither occurs, release follows. The appearance is within ordinary court
 hours. -/
 structure CPA50FirstAppearanceFacts where
   firstAppearanceOccurred : Prop
+  arrestedInRespectOfOffence : Prop
   firstAppearanceMinutesAfterMidnight : Nat
   charged : Prop
   entitledToApplyForBail : Prop
   reasonForFurtherDetentionGivenByCourt : Prop
   releasedIfNeitherChargedNorInformed : Prop
+  entitledToAdjudicationUponCauseOfArrest : Prop
 
 def CPA50FirstAppearanceCompliant
     (f : CPA50FirstAppearanceFacts) : Prop :=
   f.firstAppearanceOccurred ∧
-    CPA50WithinOrdinaryCourtHours f.firstAppearanceMinutesAfterMidnight ∧
-    ((f.charged ∧ f.entitledToApplyForBail) ∨
-      f.reasonForFurtherDetentionGivenByCourt ∨
-      (¬ f.charged ∧
-        ¬ f.reasonForFurtherDetentionGivenByCourt ∧
-        f.releasedIfNeitherChargedNorInformed))
+    (f.arrestedInRespectOfOffence →
+      (CPA50WithinOrdinaryCourtHours f.firstAppearanceMinutesAfterMidnight ∧
+        ((f.charged ∧ f.entitledToApplyForBail) ∨
+          f.reasonForFurtherDetentionGivenByCourt ∨
+          (¬ f.charged ∧
+            ¬ f.reasonForFurtherDetentionGivenByCourt ∧
+            f.releasedIfNeitherChargedNorInformed)))) ∧
+    (¬ f.arrestedInRespectOfOffence →
+      f.entitledToAdjudicationUponCauseOfArrest)
 
 /-- CPA s 50(1)(c) and s 50(3): recognised pre-court release routes.
 The substantive requirements of CPA ss 56, 59, 59A and 72 remain separate
