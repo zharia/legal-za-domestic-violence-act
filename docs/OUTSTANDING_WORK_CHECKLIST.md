@@ -2653,3 +2653,8 @@ The penalty regression documentation had a second Lean block-comment delimiter c
 ## Section 17(1) penalty selector verification — accepted
 
 Exact-head full CI [51760269322](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51760269322) passed for code head `c31b3652fbdf104b4840f074db2ee3d48b0398a2`, including the full Lean build and executable model inventory. This accepts the offence-class/conviction-history penalty selector and regressions for all four s 17(1) offence classes across first and repeat convictions.
+
+
+## B2 AR-004 / AR-006 — reporting-protection identity composition (25 December 2026)
+
+Composed s 2A(3) protection with the same report and section 1-qualified functionary used for s 2A(2); composed s 2B(3) protection with the same report and qualified adult reporter used by the s 2B(4) offence route. This removes the two declaration-level partial mappings in B2; all 93 ActRule rows now have a substantive or conditional declaration-level mapping. Exact-head CI pending. Source: `source/section-2a-2b-reporting-protection-identity-composition-2026-12-25.md`.
