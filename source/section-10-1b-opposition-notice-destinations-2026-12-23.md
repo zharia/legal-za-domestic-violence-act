@@ -31,3 +31,8 @@ Primary authority: Act 14 of 2021, s 16, GG 45824, printed p. 52; the official G
 The s 10(1)(b) version selector previously used a field named conductDate. That incorrectly made the opposition rule's historical/current version depend on the date of the underlying domestic-violence conduct. The field is now applicationDate, representing the s 10 variation/set-aside application to which the opposition relates. The application-date boundary remains explicit. The treatment of an opposition step taken after commencement in an application filed before commencement is not resolved by the source wording alone and remains a separate transitional-law review item.
 
 Exact-head CI [51773109284](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51773109284) queued; acceptance pending.
+
+
+## Exact-head acceptance — application-date selector
+
+The application-date selector correction passed exact-head full CI in [run 51773324420](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51773324420), code head 75efba06e1fe647800b14bf6725e143d952c71d6. The first run exposed an over-broad verification rename that accidentally changed one unrelated s 17 conduct-date reference; that reference was restored. The corrected exact-head run passed whitespace, proof-hole scan, Lake resolution, full Lean build and executable model inventory. Pending-proceedings transition treatment remains open for legal review.
