@@ -2852,3 +2852,8 @@ Validated the inserted definition at current working-text lines 563–576: (a), 
 ## B1 — Section 1 “this Act” definition parent (25 December 2026)
 
 Validated the retained definition as one unnumbered parent with no labelled children. Its substantive meaning remains that “this Act” includes the regulations. The original terminal full stop is omitted in the 2021 replacement, a semicolon is supplied, and “and” operates as the definition-list connective before the newly inserted “weapon” definition; none of this is an additional substantive condition. The separate s 1(2)(a)–(c) rules are not children of this definition. Updated the nested register, locator ledger and exact collation. No Lean code changed. Source: `source/section-1-this-act-and-subsection-2-exact-collation.md`. Next unvalidated definition parent: “weapon”.
+
+
+## B1 — Section 1 “this Act” parent locator (25 December 2026)
+
+Validated the retained definition at current working-text line 578 as one unnumbered parent that includes regulations. The terminal “and” is a syntactic list connector. The definition does not itself create or validate regulations; s 19 remains the distinct regulation-making power. Updated the nested register, locator ledger and identity crosswalk. Source: `source/b1-primary-source-reconciliation-section-1-this-act-2026-12-25.md`. Next and final unvalidated section 1 definition parent: “weapon”.
