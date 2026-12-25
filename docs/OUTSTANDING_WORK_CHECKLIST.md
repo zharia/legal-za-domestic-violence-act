@@ -2693,3 +2693,5 @@ Section 17(1)(a)–(d) now has event/identity-linked offence routes and offence-
 Added an integrated s 17(1) offence-date/penalty predicate, with regression coverage for the original and amended paragraph (a) bands and rejection of cross-class penalty substitution. Exact-head CI pending.
 
 The first integrated s 17(1) penalty regression build found two stale fixture field names. Removed the obsolete names; no model predicate changed. Corrected exact-head CI pending.
+
+The integrated section 17(1)(d) offence/penalty route now enforces the Act 15 declaration commencement boundary: declaration-only cases fail on 2 April 2024 and pass on 3 April 2024. Exact-head CI pending.
