@@ -1463,3 +1463,13 @@ The Form 19/Form 22 source record types already existed in `Section5BServiceTimi
 ### Form 19/Form 22 scenario proof correction — 25 December 2026
 
 The first scenario run [51855406413](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51855406413) passed module build but failed Verification on a non-existent calendar-wrapper field, source/calendar fixture unfolding, the Form 22 outcome match's base fixtures, and a duplicate theorem name. Corrected those and tightened the Form 22 artifact-to-ICMS-capture equality. Code head `f9b941f2b97dd67858f9ca8c2347ea0a83cb4693`; exact-head CI [51855727227](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51855727227) running.
+
+
+## Regulations 21–22 source provenance — next verification target
+
+The first evidence predicates now exist in `RegulationSemantics.lean`:
+
+- Regulation 21: `Regulation21ProviderListSourceEvidenceLinked` separates website publication/capture from the distribution event to the Justice DG; the communications DG is the sender. A provider-change notice is required only when particulars changed.
+- Regulation 22: `Regulation22RefundSourceEvidenceLinked` joins Form 28, the State-payment record and ledger. Actual refund payment is optional; never infer payment from the order. If a payment/receipt is recorded, amount and recipient must match the order.
+
+Current code chain head `333a800a7579a509500c6708f975252151543dfd`; exact-head run [51855759911](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51855759911) running. After build/inventory, add valid fixtures and negative regressions for wrong publisher/recipient/list version, missing change notice, wrong State payment/order identity, wrong refund recipient/amount, and a no-refund order incorrectly paired with a payment record.
