@@ -77,3 +77,6 @@ Added `Section17Subsection1PenaltyFor`, which selects the penalty band from both
 ## Lean comment delimiter correction
 
 The first build of the new subsection (1) penalty selector found that the prose phrase `five-/ten-year` contained Lean's block-comment closing delimiter. Reworded the doc comment as `five-year and ten-year` (and likewise for the two-/four-year description) without changing the selector or penalty values. Corrected exact-head CI pending.
+
+
+The regression examples had the same comment-delimiter collision as the model doc comment. Reworded the descriptive prose in Verification.lean; no propositions or expected penalty values changed. Corrected exact-head CI pending.
