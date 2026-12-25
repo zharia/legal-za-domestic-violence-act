@@ -30722,6 +30722,94 @@ example : Regulation24AlternativeServiceJoinCompliant
     regulation23ValidAlternativeNonServiceFacts,
     regulation11To32ValidInPersonJoin]
 
+def regulation24ValidAlternativeSource : Regulation24AlternativeServiceSourceEvidence :=
+  { form40DocumentIdentity := 24041
+    form40DocumentIdentityInRecord := 24041
+    form40ArtifactIdentity := 24042
+    form40ArtifactIdentityInICMSCapture := 24042
+    form40ArtifactIdentityInRepository := 24042
+    form41DocumentIdentity := 24051
+    form41DocumentIdentityInRecord := 24051
+    form41ArtifactIdentity := 24052
+    form41ArtifactIdentityInICMSCapture := 24052
+    form41ArtifactIdentityInRepository := 24052
+    form42DocumentIdentity := 24061
+    form42DocumentIdentityInCourtRecord := 24061
+    form42ArtifactIdentity := 24062
+    form42ArtifactIdentityInCourtRecord := 24062
+    requesterNotificationDocumentIdentity := 24071
+    requesterNotificationDocumentIdentityInRecord := 24071
+    requesterNotificationArtifactIdentity := 24072
+    requesterNotificationArtifactIdentityInRecord := 24072
+    nonServiceEventIdentity := 2402
+    nonServiceEventIdentityInReturn := 2402
+    caseReference := "DVA-24-001"
+    caseReferenceInReturn := "DVA-24-001"
+    interimOrderIdentity := 240
+    interimOrderIdentityInForm41 := 240
+    partyIdentity := 200
+    partyIdentityInForm40 := 200
+    partyIdentityInForm41 := 200
+    serviceRequesterIdentity := 100
+    serviceRequesterIdentityInNotification := 100
+    serviceRequesterIdentityInForm41 := 100
+    alternativeRequestIdentity := 2441
+    alternativeRequestIdentityInForm41 := 2441
+    alternativeOrderIdentity := 2442
+    alternativeOrderIdentityInForm42 := 2442
+    form40SourceOriginRecorded := True
+    form40AuthenticityAssessmentRecorded := True
+    form41SourceOriginRecorded := True
+    form41AuthenticityAssessmentRecorded := True
+    form42SourceOriginRecorded := True
+    form42AuthenticityAssessmentRecorded := True
+    requesterNotificationSourceOriginRecorded := True
+    requesterNotificationAuthenticityAssessmentRecorded := True
+    form40ArtifactMatchesCaptureAndRepository := True
+    form41ArtifactMatchesCaptureAndRepository := True
+    form42ArtifactMatchesCourtRecord := True
+    requesterNotificationArtifactMatchesRecord := True }
+
+example : Regulation24AlternativeServiceSourceEvidenceLinked
+    regulation24ValidAlternativeJoin regulation24ValidAlternativeSource := by
+  simp [Regulation24AlternativeServiceSourceEvidenceLinked,
+    Regulation24AlternativeServiceJoinCompliant,
+    Regulation24AlternativeServiceIdentityLinked,
+    Regulation24Compliant, Regulation24FormsRequired,
+    Regulation32Compliant, Regulation32AuthorityCompliant,
+    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
+    LikelihoodAssessment.ServiceRequesterDetermined,
+    IsRegulation32HandServiceActor, regulation24ValidAlternativeJoin,
+    regulation24ValidAlternativeNotice, regulation24Extended,
+    regulation24DischargeOnly, regulation24NoChange,
+    regulation24ValidAlternativeFacts,
+    regulation23ValidAlternativeNonServiceReturn,
+    regulation23ValidAlternativeNonServiceFacts,
+    regulation11To32ValidInPersonJoin,
+    regulation24ValidAlternativeSource]
+
+example : ¬ Regulation24AlternativeServiceSourceEvidenceLinked
+    regulation24ValidAlternativeJoin
+    { regulation24ValidAlternativeSource with
+      serviceRequesterIdentityInForm41 := 999 } := by
+  simp [Regulation24AlternativeServiceSourceEvidenceLinked,
+    Regulation24AlternativeServiceJoinCompliant,
+    Regulation24AlternativeServiceIdentityLinked,
+    Regulation24Compliant, Regulation24FormsRequired,
+    Regulation32Compliant, Regulation32AuthorityCompliant,
+    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
+    LikelihoodAssessment.ServiceRequesterDetermined,
+    IsRegulation32HandServiceActor, regulation24ValidAlternativeJoin,
+    regulation24ValidAlternativeNotice, regulation24Extended,
+    regulation24DischargeOnly, regulation24NoChange,
+    regulation24ValidAlternativeFacts,
+    regulation23ValidAlternativeNonServiceReturn,
+    regulation23ValidAlternativeNonServiceFacts,
+    regulation11To32ValidInPersonJoin,
+    regulation24ValidAlternativeSource]
+
 def regulation24ValidComplainantAlternativeJoin : Regulation24AlternativeServiceJoin :=
   { regulation24ValidAlternativeJoin with
       recipient := .complainant
