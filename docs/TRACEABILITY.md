@@ -2589,3 +2589,10 @@ The route-record wrapper is now in place. The first follow-up inventory identifi
 ## Section 18B(1) — directive subject-matter and purpose boundary (25 December 2026)
 
 The integrated directive model now requires four cumulative s 18B(1) components: reasonable necessity/expediency, for functionaries or other relevant persons, concerning their dealing with domestic-violence incidents, and directed to achieving the Act's objects. The purpose record must share the joint directive-set identity already used for issuance, consultation and operational content. Open-textured assessments remain explicit inputs. Positive/negative regressions cover missing limbs and mismatched directive-set identity. Exact-head full CI pending. Source: `source/section-18b-1-directive-purpose-boundary-2026-12-25.md`.
+
+## Section 18B(1) and (3) — accepted formalisation increments (25 December 2026)
+
+- **s 18B(1) purpose boundary:** four cumulative statutory scope/purpose components are represented and linked to the same joint directive-set identity as issuer, consultation and operational-content evidence.
+- **s 18B(3) disciplinary actor coverage:** typed routes require both the functionary and person labels, with adequate disciplinary steps specified for each. The labels are not assumed mutually exclusive; no unexpressed sanctions or procedures are invented.
+
+Both increments passed exact-head full CI [run 51747169571](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51747169571) at code head `f571bc586dcd8b828f8ae839b2cddcccc3fc367f`, including the full Lean build and executable model inventory. The purpose/adequacy standards remain open-textured legal evaluations. External evidence of actual directives and their operation remains outstanding under U-003.

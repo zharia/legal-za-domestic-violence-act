@@ -6254,3 +6254,10 @@ The rerun of the earlier discipline-fixture commit identified the precise remain
 ## Section 18B(1) purpose-model declaration-boundary repair — 25 December 2026
 
 The first purpose-boundary CI run found that the source replacement had left the superseded integrated-compliance declaration appended after the new theorem set. The Lean parser therefore encountered duplicate declarations. The obsolete tail is removed; the new purpose-bearing record and its integrated identity link remain the sole declarations. This is a structural source repair, not a change to statutory meaning. The separate discipline proof's redundant tactic has also been removed. Exact-head full CI pending.
+
+## Section 18B(1) and (3) — accepted formalisation increments (25 December 2026)
+
+- **s 18B(1) purpose boundary:** four cumulative statutory scope/purpose components are represented and linked to the same joint directive-set identity as issuer, consultation and operational-content evidence.
+- **s 18B(3) disciplinary actor coverage:** typed routes require both the functionary and person labels, with adequate disciplinary steps specified for each. The labels are not assumed mutually exclusive; no unexpressed sanctions or procedures are invented.
+
+Both increments passed exact-head full CI [run 51747169571](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51747169571) at code head `f571bc586dcd8b828f8ae839b2cddcccc3fc367f`, including the full Lean build and executable model inventory. The purpose/adequacy standards remain open-textured legal evaluations. External evidence of actual directives and their operation remains outstanding under U-003.

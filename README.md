@@ -1,5 +1,13 @@
 ## Latest formalisation increment — section 18B(1) directive-purpose boundary (25 December 2026)
 
+The integrated directive model now requires the four cumulative s 18B(1) scope/purpose components: reasonable necessity or expediency; relevance to functionaries or other relevant persons; dealing with domestic-violence incidents; and alignment with the Act's objects. Purpose evidence is bound to the same joint directive-set identity as issuance, consultation and operational content. Open-textured assessments remain explicit inputs.
+
+**Accepted:** exact-head full CI passed in [run 51747169571](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51747169571) for code head `f571bc586dcd8b828f8ae839b2cddcccc3fc367f`, including whitespace, proof-hole, Lake workspace, full Lean build and executable model inventory.
+
+Source note: [section 18B(1) directive-purpose boundary](source/section-18b-1-directive-purpose-boundary-2026-12-25.md).
+
+## Latest formalisation increment — section 18B(1) directive-purpose boundary (25 December 2026)
+
 The integrated directive model now requires the four cumulative s 18B(1) scope/purpose components: reasonable necessity or expediency; relevance to functionaries or other relevant persons; dealing with domestic-violence incidents; and alignment with the Act's objects. Purpose evidence is bound to the same joint directive-set identity as issuance, consultation and operational content. Open-textured assessments remain explicit inputs. Exact-head full CI pending.
 
 Source note: [section 18B(1) directive-purpose boundary](source/section-18b-1-directive-purpose-boundary-2026-12-25.md).

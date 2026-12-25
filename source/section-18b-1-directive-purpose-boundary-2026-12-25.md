@@ -27,4 +27,4 @@ The reasonableness/expediency assessment and the scope of "other relevant person
 
 ## Verification
 
-Exact-head full CI pending.
+**Accepted:** exact-head full CI passed in [run 51747169571](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51747169571) for code head `f571bc586dcd8b828f8ae839b2cddcccc3fc367f`, including whitespace, proof-hole, Lake workspace, full Lean build and executable model inventory.
