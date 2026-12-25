@@ -575,7 +575,7 @@ theorem section3_bail_link_requires_information_order_same_accused
     (h : Section3CPASection60BailLinkedCompliant link) :
     link.execution.arrestedRespondentIdentity =
       link.informationOrder.accusedIdentity := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hIdentity, _, _, _⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hIdentity, _⟩
   exact hIdentity
 
 theorem section3_bail_link_requires_information_order
@@ -597,7 +597,7 @@ theorem section3_bail_link_requires_schedule5_DVA_threshold
     (link : Section3CPASection60BailLink)
     (h : Section3CPASection60BailLinkedCompliant link) :
     CPASection60Schedule5AndDVABailCompliant link.schedule5AndDVAThreshold := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hThreshold, _, _⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hThreshold⟩
   exact hThreshold
 
 end DomesticViolenceAct
