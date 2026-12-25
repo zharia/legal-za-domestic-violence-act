@@ -31169,4 +31169,27 @@ example : CPASection60DVAProtectionOrderOnBailCompliant
       section6ProtectionOrderIssuedAgainstAccused := False } := by
   simp [CPASection60DVAProtectionOrderOnBailCompliant]
 
+
+/-! ## CPA s 50(6)(a)(ii): first appearance after non-offence arrest -/
+
+/-- A person not arrested in respect of an offence is entitled to
+adjudication upon the cause of arrest. The ordinary-hours restriction in
+s 50(6)(b) is expressly limited to the offence route in (a)(i). -/
+example : CPA50FirstAppearanceCompliant
+    { section3TestCPA50PostArrestFacts.firstAppearance with
+      arrestedInRespectOfOffence := False
+      firstAppearanceMinutesAfterMidnight := 120
+      entitledToAdjudicationUponCauseOfArrest := True } := by
+  simp [CPA50FirstAppearanceCompliant,
+    section3TestCPA50PostArrestFacts]
+
+/-- The non-offence first-appearance route cannot omit adjudication upon
+the cause of arrest. -/
+example : ¬ CPA50FirstAppearanceCompliant
+    { section3TestCPA50PostArrestFacts.firstAppearance with
+      arrestedInRespectOfOffence := False
+      entitledToAdjudicationUponCauseOfArrest := False } := by
+  simp [CPA50FirstAppearanceCompliant,
+    section3TestCPA50PostArrestFacts]
+
 end DomesticViolenceAct
