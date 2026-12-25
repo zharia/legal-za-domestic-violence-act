@@ -2526,7 +2526,8 @@ def section5aSubpoenaFacts : Section5ASubpoenaFacts :=
     appearsEssentialToJustDecision := True
     courtIssuesSubpoena := True
     subpoenaedPersonIdentity := some 601
-    subpoenaEventIdentity := some 9101 }
+    subpoenaEventIdentity := some 9101
+    subpoenaedMaterialIdentity := some 701 }
 
 example :
     Section5ASubpoenaCourtLinkedPermitted
@@ -2720,7 +2721,8 @@ def section5aSubpoenaOffenceFacts : Section5AWitnessDutyFacts :=
     failsToRemainAtAdjournedProceedings := False
     failsToProduceSpecifiedSubpoenaedMaterial := False
     offenceSubjectIdentity := some 601
-    subpoenaEventIdentity := some 9101 }
+    subpoenaEventIdentity := some 9101
+    offenceMaterialIdentity := some 701 }
 
 /-- The subpoenaed-person offence route must refer to the same person and
 the same prescribed subpoena event. -/
@@ -2775,6 +2777,50 @@ example : ¬ Section5ASubpoenaOffenceIdentityLinked
     section5aQualifiedCourtLink section5aSubpoenaFacts
     { section5aSubpoenaOffenceFacts with personWarnedUnderSubsection2 := True } := by
   simp [Section5ASubpoenaOffenceIdentityLinked,
+    Section5ASubpoenaCourtLinkedPermitted, Section5ASubpoenaPermitted,
+    Section5AWitnessOffence, section5aQualifiedCourtLink,
+    section5aSubpoenaFacts, section5aSubpoenaOffenceFacts,
+    Section5ACourtDefinitionLinked, IsDvaCourt]
+
+/-- Failure to produce is tied to the specific material identified
+in the subpoena, not merely to a generic production-failure flag. -/
+example : Section5ASubpoenaMaterialOffenceIdentityLinked
+    section5aQualifiedCourtLink section5aSubpoenaFacts
+    section5aSubpoenaOffenceFacts := by
+  simp [Section5ASubpoenaMaterialOffenceIdentityLinked,
+    Section5ASubpoenaOffenceIdentityLinked,
+    Section5ASubpoenaCourtLinkedPermitted, Section5ASubpoenaPermitted,
+    Section5AWitnessOffence, section5aQualifiedCourtLink,
+    section5aSubpoenaFacts, section5aSubpoenaOffenceFacts,
+    Section5ACourtDefinitionLinked, IsDvaCourt]
+
+example : ¬ Section5ASubpoenaMaterialOffenceIdentityLinked
+    section5aQualifiedCourtLink
+    { section5aSubpoenaFacts with subpoenaedMaterialIdentity := some 702 }
+    section5aSubpoenaOffenceFacts := by
+  simp [Section5ASubpoenaMaterialOffenceIdentityLinked,
+    Section5ASubpoenaOffenceIdentityLinked,
+    Section5ASubpoenaCourtLinkedPermitted, Section5ASubpoenaPermitted,
+    Section5AWitnessOffence, section5aQualifiedCourtLink,
+    section5aSubpoenaFacts, section5aSubpoenaOffenceFacts,
+    Section5ACourtDefinitionLinked, IsDvaCourt]
+
+example : ¬ Section5ASubpoenaMaterialOffenceIdentityLinked
+    section5aQualifiedCourtLink section5aSubpoenaFacts
+    { section5aSubpoenaOffenceFacts with offenceMaterialIdentity := some 702 } := by
+  simp [Section5ASubpoenaMaterialOffenceIdentityLinked,
+    Section5ASubpoenaOffenceIdentityLinked,
+    Section5ASubpoenaCourtLinkedPermitted, Section5ASubpoenaPermitted,
+    Section5AWitnessOffence, section5aQualifiedCourtLink,
+    section5aSubpoenaFacts, section5aSubpoenaOffenceFacts,
+    Section5ACourtDefinitionLinked, IsDvaCourt]
+
+example : ¬ Section5ASubpoenaMaterialOffenceIdentityLinked
+    section5aQualifiedCourtLink
+    { section5aSubpoenaFacts with subpoenaedMaterialIdentity := none }
+    section5aSubpoenaOffenceFacts := by
+  simp [Section5ASubpoenaMaterialOffenceIdentityLinked,
+    Section5ASubpoenaOffenceIdentityLinked,
     Section5ASubpoenaCourtLinkedPermitted, Section5ASubpoenaPermitted,
     Section5AWitnessOffence, section5aQualifiedCourtLink,
     section5aSubpoenaFacts, section5aSubpoenaOffenceFacts,
