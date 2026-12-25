@@ -28269,13 +28269,17 @@ example : Section5BAdditionalEvidenceAffidavitSourceLinked
 /-- A Form 26 artifact with a different identity cannot be substituted for
 the affidavit identified in the s 5B(11)(b) offence record. -/
 example : ¬ Section5BAdditionalEvidenceAffidavitSourceLinked
-    section5BFalseAffidavitAdditionalEvidenceProvenanceFixture
-    { regulation20ValidAdditionalEvidenceJoin with
-      identityLink := {
-        regulation20ValidAdditionalEvidenceJoin.identityLink with
-        providerAffidavitIdentityInCourtSubmission := 2602 } } := by
+    { section5BFalseAffidavitAdditionalEvidenceProvenanceFixture with
+      affidavitIdentity := 7005
+      affidavitIdentityInCourtRecord := 7005
+      affidavitIdentityInContextRecord := 7005 }
+    regulation20ValidAdditionalEvidenceJoin := by
   intro h
-  exact h.2.1.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
+  have hContext := h.2.2
+  simp [section5BFalseAffidavitAdditionalEvidenceProvenanceFixture,
+    section5BFalseAffidavitDirectionProvenanceFixture] at hContext
+  rcases hContext with ⟨_, _, _, _, _, _, hArtifact, _⟩
+  norm_num at hArtifact
 
 /-- A different deponent in the source Form 26 capture is rejected even if
 the affidavit artifact and the rest of the transaction identifiers agree. -/
@@ -28284,10 +28288,15 @@ example : ¬ Section5BAdditionalEvidenceAffidavitSourceLinked
     { regulation20ValidAdditionalEvidenceJoin with
       identityLink := {
         regulation20ValidAdditionalEvidenceJoin.identityLink with
-        providerAffidavitDeponentIdentityInCapture := 503 } } := by
+        providerAffidavitDeponentIdentity := 503
+        providerAffidavitDeponentIdentityInCapture := 503
+        providerAffidavitDeponentIdentityInCourtSubmission := 503 } } := by
   intro h
-  have hSource := h.2.1
-  exact hSource.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
+  have hContext := h.2.2
+  simp [section5BFalseAffidavitAdditionalEvidenceProvenanceFixture,
+    section5BFalseAffidavitDirectionProvenanceFixture] at hContext
+  rcases hContext with ⟨_, _, _, _, _, _, _, hDeponent⟩
+  norm_num at hDeponent
 
 def regulation20GoodCauseVariationOrder : Regulation20RemovalAndChallenge :=
   { regulation20ValidRemovalChallenge with
