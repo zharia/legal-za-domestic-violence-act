@@ -96,3 +96,12 @@ The definition is one unnumbered parent at current working-text line 548, with n
 The exact Gazette-to-transcription comparison above confirms the wording and citation. The DVA definition does not itself reproduce the full Social Service Professions Act registration regime. Registration status remains an external qualification/evidence input, and no current registration fact is inferred from a person's title or employment.
 
 **B1 validated:** one unnumbered definition parent, no child units; incorporated s 17 registration requirement retained. Act 14/2021 s 2, GG 45824 printed p. 16; commencement 14 April 2023. Existing A5 social-worker/functionary consumer link is documented in `source/section-1-social-worker-functionary-consumer-link.md`. No Lean code changed in this source-hierarchy increment.
+
+
+## B1 source-hierarchy disposition — “third party actor” (25 December 2026)
+
+The definition is one unnumbered parent at current working-text line 563. Paragraphs (a), (b) and (c) are cumulative requirements: (a) the actor is not or has not been in a domestic relationship with the complainant; (b) the actor conspired with, was procured by, or was used by the respondent to commit an act of domestic violence against the complainant; and (c) the actor satisfies one of two alternative conduct routes. Paragraph (c) is itself the parent of subparagraphs (i) and (ii): commission/alleged commission, or aiding/alleged aiding. The two subparagraphs are alternatives, not cumulative requirements.
+
+The source hierarchy is therefore parent → three cumulative paragraph-level conditions (a), (b), (c) → two sibling alternatives (c)(i)/(ii). Do not flatten (c)(i)/(ii) into top-level siblings of (a)/(b), and do not treat conspiracy/procurement/use as alternatives to the outsider or actor-conduct requirements. The third-party actor's outsider status is relative to the complainant; its respondent connection is separately expressed in paragraph (b). The distinct respondent attribution route remains governed by s 1(2)(c).
+
+**B1 validated:** one unnumbered parent, three cumulative labelled children, with paragraph (c) containing two alternative subparagraphs. Exact Gazette text and current transcription match as recorded above; Act 14/2021 s 2, GG 45824 printed p. 18; commencement 14 April 2023. No Lean code changed in this source-hierarchy increment.
