@@ -989,7 +989,8 @@ def Section5BNotificationFailureIdentityLinked
     | .serviceProvider => link.actorIdentity = link.furnishingProviderIdentity
     | .employee => link.actorIsEmployeeOfProvider) ∧
     ((¬ link.failure.notificationOccurred ∧
-        link.notificationIdentityEvidence = none) ∨
+        link.notificationIdentityEvidence = none ∧
+        link.notificationDirectionIdentity = none) ∨
       (∃ evidence,
         link.failure.notificationOccurred ∧
           link.notificationIdentityEvidence = some evidence ∧
