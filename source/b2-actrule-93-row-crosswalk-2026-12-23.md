@@ -303,3 +303,6 @@ This dated addendum supersedes earlier status wording in AR-075–AR-081 where t
 For AR-079–AR-081, explicit projection theorems now expose the incorporated s 5A(3), s 5B(11) and s 2B(4) predicates from the versioned wrappers. The namespace correction and the actor-identity composition are in the latest code tranche; exact-head CI for the final actor-complete code is pending. See `section-17-2-to-4-commencement-overlays-2026-12-25.md`.
 
 **Continuing limitations:** the wrappers formalise commencement and incorporation, not every criminal-law question. Common-law fault, defences, evidential admissibility, proof beyond reasonable doubt, sentencing discretion, and independent legal review remain outside these predicates. The A1 source-authority programme and complete B1 source-unit joins remain open.
+
+
+The identity-complete s 17(3) wrapper required a declaration-order correction: it now follows the underlying actor-route link definition. Exact-head verification of the corrected code remains pending; no legal element or actor identity condition changed.
