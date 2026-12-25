@@ -28171,7 +28171,11 @@ example : ¬ Section5BRemovalOrderChallengeAffidavitSourceLinked
     Section5BFalseAffidavitOffence, Section5BFalseAffidavitContextMatchesRoute,
     Section5BFalseAffidavitRouteContext.providerIdentity,
     section5BFalseAffidavitChallengeProvenanceFixture,
-    section5BFalseAffidavitDirectionProvenanceFixture]
+    section5BFalseAffidavitDirectionProvenanceFixture,
+    Regulation20ChallengeFilingJoinCompliant,
+    Regulation20ChallengeFilingIdentityLinked, regulation20ValidChallengeFiling,
+    regulation20ValidRemovalChallenge, GoodCauseAssessment.CourtDetermined,
+    Regulation20Compliant]
 
 /-- A different Form 24 deponent is rejected even when the affidavit
 artifact remains the same. -/
@@ -28190,7 +28194,11 @@ example : ¬ Section5BRemovalOrderChallengeAffidavitSourceLinked
     Section5BFalseAffidavitOffence, Section5BFalseAffidavitContextMatchesRoute,
     Section5BFalseAffidavitRouteContext.providerIdentity,
     section5BFalseAffidavitChallengeProvenanceFixture,
-    section5BFalseAffidavitDirectionProvenanceFixture]
+    section5BFalseAffidavitDirectionProvenanceFixture,
+    Regulation20ChallengeFilingJoinCompliant,
+    Regulation20ChallengeFilingIdentityLinked, regulation20ValidChallengeFiling,
+    regulation20ValidRemovalChallenge, GoodCauseAssessment.CourtDetermined,
+    Regulation20Compliant]
 
 /-- The s 5B(11)(b) application affidavit under subsection (3)(b) is
 joined to the actual application/decision record, preserving direction,
@@ -28224,7 +28232,13 @@ example : ¬ Section5BExtensionCancellationAffidavitSourceLinked
     Section5BFalseAffidavitOffence, Section5BFalseAffidavitContextMatchesRoute,
     Section5BFalseAffidavitRouteContext.providerIdentity,
     section5BFalseAffidavitExtensionProvenanceFixture,
-    section5BFalseAffidavitDirectionProvenanceFixture]
+    section5BFalseAffidavitDirectionProvenanceFixture,
+    Section5BProviderApplicationDecisionIdentityLinked,
+    section5BExtensionDecisionFixture, section5BResponseFixture,
+    section5BDirectServiceFixture, Section5BDirectionServed,
+    Section5BDirectionServiceCompliant,
+    Section5BProviderApplicationDecisionCompliant,
+    Section5BServiceLinkedExtensionPermitted, Section5BExtensionPermitted]
 
 /-- A different deponent cannot be substituted while retaining the same
 extension application and decision identifiers. -/
@@ -28239,7 +28253,13 @@ example : ¬ Section5BExtensionCancellationAffidavitSourceLinked
     Section5BFalseAffidavitOffence, Section5BFalseAffidavitContextMatchesRoute,
     Section5BFalseAffidavitRouteContext.providerIdentity,
     section5BFalseAffidavitExtensionProvenanceFixture,
-    section5BFalseAffidavitDirectionProvenanceFixture]
+    section5BFalseAffidavitDirectionProvenanceFixture,
+    Section5BProviderApplicationDecisionIdentityLinked,
+    section5BExtensionDecisionFixture, section5BResponseFixture,
+    section5BDirectServiceFixture, Section5BDirectionServed,
+    Section5BDirectionServiceCompliant,
+    Section5BProviderApplicationDecisionCompliant,
+    Section5BServiceLinkedExtensionPermitted, Section5BExtensionPermitted]
 
 /-! ## Regulation 20 — Form 25/26 additional evidence and Form 27 outcome service -/
 
@@ -28390,7 +28410,19 @@ example : ¬ Section5BAdditionalEvidenceAffidavitSourceLinked
     Section5BFalseAffidavitOffence, Section5BFalseAffidavitContextMatchesRoute,
     Section5BFalseAffidavitRouteContext.providerIdentity,
     section5BFalseAffidavitAdditionalEvidenceProvenanceFixture,
-    section5BFalseAffidavitDirectionProvenanceFixture]
+    section5BFalseAffidavitDirectionProvenanceFixture,
+    Regulation20AdditionalEvidenceTo32ServiceJoinCompliant,
+    Regulation20AdditionalEvidenceDetailsCompliant,
+    Regulation20AdditionalEvidenceIdentityLinked,
+    regulation20ValidAdditionalEvidenceJoin,
+    regulation20AdditionalEvidenceRequested,
+    regulation20ValidAdditionalEvidenceDetails,
+    regulation20ValidRemovalChallenge, GoodCauseAssessment.CourtDetermined,
+    Regulation20Compliant, regulation15ClerkHandAuthority,
+    regulation11To32ValidInPersonJoin, Regulation32Compliant,
+    Regulation32AuthorityCompliant, Regulation32ReturnCompliant,
+    Regulation32ElectronicCompliant, Regulation32NonServiceCompliant,
+    Regulation32AmendedDocumentCompliant, IsRegulation32HandServiceActor]
 
 /-- A different deponent in the source Form 26 capture is rejected even if
 the affidavit artifact and the rest of the transaction identifiers agree. -/
@@ -28407,7 +28439,19 @@ example : ¬ Section5BAdditionalEvidenceAffidavitSourceLinked
     Section5BFalseAffidavitOffence, Section5BFalseAffidavitContextMatchesRoute,
     Section5BFalseAffidavitRouteContext.providerIdentity,
     section5BFalseAffidavitAdditionalEvidenceProvenanceFixture,
-    section5BFalseAffidavitDirectionProvenanceFixture]
+    section5BFalseAffidavitDirectionProvenanceFixture,
+    Regulation20AdditionalEvidenceTo32ServiceJoinCompliant,
+    Regulation20AdditionalEvidenceDetailsCompliant,
+    Regulation20AdditionalEvidenceIdentityLinked,
+    regulation20ValidAdditionalEvidenceJoin,
+    regulation20AdditionalEvidenceRequested,
+    regulation20ValidAdditionalEvidenceDetails,
+    regulation20ValidRemovalChallenge, GoodCauseAssessment.CourtDetermined,
+    Regulation20Compliant, regulation15ClerkHandAuthority,
+    regulation11To32ValidInPersonJoin, Regulation32Compliant,
+    Regulation32AuthorityCompliant, Regulation32ReturnCompliant,
+    Regulation32ElectronicCompliant, Regulation32NonServiceCompliant,
+    Regulation32AmendedDocumentCompliant, IsRegulation32HandServiceActor]
 
 def regulation20GoodCauseVariationOrder : Regulation20RemovalAndChallenge :=
   { regulation20ValidRemovalChallenge with
@@ -33843,7 +33887,20 @@ example : ¬ Section5BDirectionInformationAffidavitSourceLinked
     Section5BFalseAffidavitDocumentIdentityLinked,
     Section5BFalseAffidavitOffence, Section5BFalseAffidavitContextMatchesRoute,
     Section5BFalseAffidavitRouteContext.providerIdentity,
-    section5BFalseAffidavitDirectionProvenanceFixture]
+    section5BFalseAffidavitDirectionProvenanceFixture,
+    Section5BDirectionApplicationSourceLinked,
+    section5bDirectionApplicationSourceFixture,
+    section5bInfrastructureFixture, section5bValidDirectionGateway,
+    Section5BDisclosureInfrastructureLinkedPermitted,
+    Section5BDirectionPermitted, IsDvaElectronicDisclosure,
+    IsDvaElectronicCommunication, ElectronicPayloadQualifies,
+    IsDvaElectronicCommunicationsService,
+    IsDvaElectronicCommunicationsNetwork,
+    IsDvaElectronicCommunicationsServiceProvider,
+    IsDvaElectronicCommunicationsIdentityNumber,
+    Section5BPrescribedDirectionDefinitionLinkedCompliant,
+    Section5BDirectionServiceCompliant, IsDvaPrescribed,
+    section5bPrescribedDirectionFixture]
 
 /-- A different deponent cannot be substituted for the deponent identified
 by the direction/application source record. -/
@@ -33861,6 +33918,19 @@ example : ¬ Section5BDirectionInformationAffidavitSourceLinked
     Section5BFalseAffidavitDocumentIdentityLinked,
     Section5BFalseAffidavitOffence, Section5BFalseAffidavitContextMatchesRoute,
     Section5BFalseAffidavitRouteContext.providerIdentity,
-    section5BFalseAffidavitDirectionProvenanceFixture]
+    section5BFalseAffidavitDirectionProvenanceFixture,
+    Section5BDirectionApplicationSourceLinked,
+    section5bDirectionApplicationSourceFixture,
+    section5bInfrastructureFixture, section5bValidDirectionGateway,
+    Section5BDisclosureInfrastructureLinkedPermitted,
+    Section5BDirectionPermitted, IsDvaElectronicDisclosure,
+    IsDvaElectronicCommunication, ElectronicPayloadQualifies,
+    IsDvaElectronicCommunicationsService,
+    IsDvaElectronicCommunicationsNetwork,
+    IsDvaElectronicCommunicationsServiceProvider,
+    IsDvaElectronicCommunicationsIdentityNumber,
+    Section5BPrescribedDirectionDefinitionLinkedCompliant,
+    Section5BDirectionServiceCompliant, IsDvaPrescribed,
+    section5bPrescribedDirectionFixture]
 
 end DomesticViolenceAct
