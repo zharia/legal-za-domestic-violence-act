@@ -3310,3 +3310,14 @@ Run [51855406413](https://github.com/zharia/legal-za-domestic-violence-act/actio
 - [x] Keep actual refund payment/receipt optional; order alone is not proof of payment.
 - [ ] Exact-head build and model inventory for `333a800a7579a509500c6708f975252151543dfd`.
 - [ ] Add positive and negative fixtures for list publication/distribution and refund/payment evidence.
+
+
+### G — Regulations 21–22 source provenance fixtures
+
+- [x] Positive Regulation 21 source fixture and wrong Justice DG recipient regression.
+- [x] Positive Regulation 22 Form 28/State payment/refund-payment fixture.
+- [x] Wrong refund payment recipient regression.
+- [x] No-refund-to-State case with no subsequent refund payment record.
+- [ ] Exact-head CI for `547035bbbdb1f8c1794fd9e6ac719d53015d6287`.
+- [ ] Add wrong list-version/publisher and missing change-notice regressions.
+- [ ] Add wrong State-payment order/application/provider/amount and false payment-artifact regressions.
