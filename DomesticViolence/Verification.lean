@@ -30460,4 +30460,50 @@ example : ConstitutionSection35CourtAppearanceCompliant
     CPA50WithinOrdinaryCourtHours,
     section3TestConstitutionSection35PostArrestFacts]
 
+
+/-! ## CPA s 39(3): lawful-custody effect and release continuity -/
+
+def section3TestArrestCustodyEffectLink : Section3ArrestCustodyEffectLink :=
+  { execution := section3TestArrestExecutionLink
+    effect := {
+      detainedPersonIdentity := 44
+      placedInLawfulCustody := True
+      remainsInCustodyUntilLawfulDischargeOrRelease := True
+      dischargedOrReleased := False
+      dischargeOrReleaseIsLawful := False } }
+
+example : Section3ArrestCustodyEffectLinkedCompliant
+    section3TestArrestCustodyEffectLink := by
+  have hExecution : Section3ArrestExecutionLinkedCompliant
+      section3TestArrestExecutionLink := by
+    simp [Section3ArrestExecutionLinkedCompliant, Section3MayArrest,
+      Section3MustArrest, Section3PeaceOfficerArrestDefinitionLinked,
+      CPAArrestMannerCompliant, CPAArrestCauseNoticeCompliant,
+      section3TestArrestExecutionLink,
+      section3TestPeaceOfficerArrestLink,
+      IsDvaPeaceOfficer, OpenTexturedEvidenceBasis.Supported]
+  exact ⟨hExecution, by rfl, by
+    simp [CPAArrestCustodyEffectCompliant,
+      section3TestArrestCustodyEffectLink]⟩
+
+/-- Release or discharge cannot be recorded as lawful custody continuity
+when the discharge/release itself is unlawful. -/
+example : ¬ CPAArrestCustodyEffectCompliant
+    { section3TestArrestCustodyEffectLink.effect with
+      dischargedOrReleased := True
+      dischargeOrReleaseIsLawful := False } := by
+  simp [CPAArrestCustodyEffectCompliant,
+    section3TestArrestCustodyEffectLink]
+
+/-- The custody-effect record cannot be attached to another person. -/
+example : ¬ Section3ArrestCustodyEffectLinkedCompliant
+    { section3TestArrestCustodyEffectLink with
+      effect := {
+        section3TestArrestCustodyEffectLink.effect with
+        detainedPersonIdentity := 45 } } := by
+  intro h
+  have hIdentity :=
+    section3_arrest_custody_effect_requires_same_person _ h
+  exact (by decide : (44 : Nat) ≠ 45) hIdentity
+
 end DomesticViolenceAct
