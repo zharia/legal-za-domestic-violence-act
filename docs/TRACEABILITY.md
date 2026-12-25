@@ -2620,3 +2620,12 @@ The change-event model now distinguishes the two statutory alternatives with a d
 ## Section 18A(3) — R.3282 disciplinary implementation link (25 December 2026)
 
 The Act-level clerk disciplinary safeguard is linked to the R.3282 directive 9 clerk route, including the DVA-defined clerk qualification, misconduct consequence, Public Service Regulations/Resolution 2 framework and same-instrument identity. An explicit adequacy assessment remains required; misconduct classification alone is not assumed adequate. Positive/negative regressions cover instrument mismatch and missing adequacy assessment. Exact-head full CI pending. Source: `source/section-18a-3-r3282-clerk-discipline-link-2026-12-25.md`.
+
+## Section 18B(2)(e) — public communication about the Act (25 December 2026)
+
+The public-education model now requires both explanation of the Act's provisions and public communication about the Act as distinct mandatory content. No channel, frequency, language or campaign format is invented. Positive/negative regression and projection added. Exact-head full CI pending. Source: `source/section-18b-2-e-public-communication-2026-12-25.md`.
+
+
+## Section 18A(3) R.3282 disciplinary proof projection correction (25 December 2026)
+
+The first integrated R.3282 implementation build found a projection mismatch: the consequence theorem returns both the misconduct finding and the disciplinary-framework application, while the regression asked only for the misconduct component. The verification now explicitly projects the first conjunct. The model's consequence predicate and statutory content are unchanged. Exact-head full CI pending.

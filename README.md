@@ -1,3 +1,9 @@
+## Latest formalisation increment — section 18B(2)(e) public communication (25 December 2026)
+
+The public-education model now distinguishes explanation of the Act's provisions from public communication about the Act. Both are mandatory. The model does not invent channels, campaign formats, publication frequency or audience segmentation. Exact-head full CI pending.
+
+Source note: [section 18B(2)(e) public communication](source/section-18b-2-e-public-communication-2026-12-25.md).
+
 ## Latest formalisation increment — section 18A(3) R.3282 disciplinary implementation (25 December 2026)
 
 The Act-level clerk disciplinary safeguard is now linked to R.3282 directive 9's concrete clerk route. The model binds the defined clerk class, failure-to-comply consequence, Public Service Regulations/Resolution 2 framework and same-instrument identity. It separately requires an explicit adequacy assessment: misconduct classification is not automatically treated as proof of statutory adequacy. Exact-head full CI pending.
