@@ -881,6 +881,7 @@ inductive PhysicalAbuseSubstanceClass
 administration additionally requires a qualifying statutory substance and
 absence of consent; the other listed mechanisms have no consent qualifier. -/
 structure PhysicalAbuseFacts where
+  complainantIdentity : Person
   mechanism : PhysicalAbuseMechanism
   directedAtComplainant : Prop
   substanceClass : Option PhysicalAbuseSubstanceClass
@@ -1575,6 +1576,7 @@ structure DomesticViolenceDefinitionFacts where
 def DomesticViolenceFormEvidence.targetMatches
     (e : DomesticViolenceFormEvidence) (target : Person) : Prop :=
   match e with
+  | .physicalAbuse facts => facts.complainantIdentity = target
   | .elderAbuse facts => facts.olderPersonIdentity = target
   | .exposeChild facts => facts.childIdentity = target
   | .sexualHarassment facts => facts.complainantIdentity = target
