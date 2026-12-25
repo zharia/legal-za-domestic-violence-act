@@ -21,3 +21,6 @@ Positive cases cover an original order and a variation order; negative cases cov
 ## Boundaries and review points
 
 The Act says "immediately" but does not prescribe a numerical number of hours in s 5B(6)(a); the model therefore uses a qualitative evidence input and invents no numerical deadline. The `operativeRemovalCommand` and immediate-performance facts require evidence from the actual order and execution record. Identity tokens are correlation keys, not authentication. Independent legal review should confirm the treatment of a subsection (6)(d) order that varies (rather than sets aside) the original command, and whether the record schema should distinguish the variation's precise operative terms from the original command. Full source/form/service and evidence-provenance audit remains open.
+
+
+**Verification:** exact-head full CI [51836758265](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51836758265) passed for code head `ed24c44729152beafbced7a0c4779810c0b72ed1`, including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
