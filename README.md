@@ -1,3 +1,9 @@
+## Latest section 3(3)(c) / section 18B cross-section link — 25 December 2026
+
+The event-level record that further assistance was provided is now distinct from the section 18B directive-content model. A new composite link requires both, joins the event to its applicable directive-set correlation token, and requires the directive to specify the section 18B(2)(d) peace-officer/complainant assistance route. This prevents either directive content or an event assertion from being treated as proof of the other. The correlation token is internal traceability, not a statutory formality or authentication.
+
+Source note: [section 3(3)(c) further assistance / section 18B link](source/section-3-3c-further-assistance-section-18b-link-2026-12-25.md). Exact-head full CI pending; this increment is not yet accepted.
+
 ## Latest section 3(3)(b) trigger correction — statutory disjunction (25 December 2026)
 
 The prescribed shelter/health list and conditional rights-notice duties now activate where no protection order has been issued **or** where no application is pending. The former predicate incorrectly required both conditions to be absent. Regressions cover both single-absence branches and the case where an order exists and an application is pending.
