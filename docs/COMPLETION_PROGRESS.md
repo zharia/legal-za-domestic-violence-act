@@ -6751,3 +6751,8 @@ Validated the next section 1 definition-parent candidate, “Minister”, as one
 ## 25 December 2026 — B1 public-health-official definition parent validation
 
 Validated the next section 1 definition-parent candidate, “official in the employ of a public health establishment”, as one inserted parent at current working-text line 450 with two cumulative labelled children: (a) employment by a public health establishment under the National Health Act, and (b) designation by the Director-General: Health under a DVA s 18B directive. The conjunction is preserved; the limbs are not alternatives. Act 14/2021 s 2, GG 45824 printed p. 14; existing exact-text collation and page-image coverage apply. Updated the nested register and locator ledger; no Lean code changed. Source: `source/b1-primary-source-reconciliation-section-1-public-health-official-2026-12-25.md`. Eleven section 1 parent candidates remain.
+
+
+## 25 December 2026 — B1 section 1 peace-officer parent validation
+
+Validated the retained section 1 definition of “peace officer” as one unnumbered parent at current working-text line 458, with no child units. The original Act 116/1998 Gazette page image (GG 19537, printed p. 6, s 1(xxii)) confirms the one-sentence reference to s 1 of the Criminal Procedure Act 1977; Act 14/2021 s 2 retains it without substantive amendment. The CPA definition and appointment categories remain external. Updated the nested register, locator ledger and identity crosswalk; no Lean code changed. Source: `source/b1-primary-source-reconciliation-section-1-peace-officer-2026-12-25.md`. Ten section 1 parent candidates remain.
