@@ -1672,3 +1672,6 @@ Regulation 21 fixture now records list-level source origin and authenticity. Add
 
 
 Regulation 21/22 source reconciliation passed exact-head run `51865815667`. Subsequent additions are not yet accepted: Reg 21 no-change/absent-notice scenario (`7bf0a779e19ba3704fb812d128e5fe18e492bbce`) and Reg 22 no-refund-to-State plus Form 28 court-record and payment-artifact mismatch regressions (`624417d7b329c3dcc92dbb94b3315baf483a1212`).
+
+
+Regulation 21 no-change/absent-notice regressions passed exact-head CI `51865914090`. Reg 22 now also has negative tests for observed refund payments missing their record or artifact identity (`42f97aea44878c7118d3021148b8f02cb1aae3df`); exact-head verification pending.
