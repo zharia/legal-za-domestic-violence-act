@@ -14109,7 +14109,7 @@ def section18bTestFullDirectiveComplianceLink :
       directedToAchieveObjectsOfAct := True }
     operationalContent := section18bTestOperationalContent }
 
-example : Section18BFullDirectiveCompliant
+theorem section18bTestFullDirectiveCompliance : Section18BFullDirectiveCompliant
     section18bTestFullDirectiveComplianceLink := by
   simp [Section18BFullDirectiveCompliant,
     Section18BDirectivePurposeLinkedComplete,
@@ -29795,5 +29795,92 @@ example (link : RespondentThirdPartyAttributionLink)
         link.respondentRelationshipLink.assessment.relationship.complainant) :
     ¬ RespondentThirdPartyAttributionLinked link :=
   respondent_third_party_attribution_rejects_wrong_complainant link hMismatch
+
+end DomesticViolenceAct
+
+
+namespace DomesticViolenceAct
+
+/-! ## Section 3(3)(c) ↔ section 18B: event / directive separation
+
+These regressions use a single peace officer and incident across the
+section 3(1)-(3) records. The directive fixture is synthetic: it proves
+structural consistency only and is not evidence of real-world issuance. -/
+
+def section3TestFurtherAssistanceLink : Section3FurtherAssistanceDirectiveLink :=
+  { assistance := {
+      assistance := {
+        facts := {
+          peaceOfficer := True
+          peaceOfficerIdentity := 301
+          incidentIdentity := some 303
+          respondsToDomesticViolenceIncident := True
+          isNotSapsMember := True
+          medicalAttentionNecessary := False
+          medicalArrangementsMade := False
+          protectionOrderIssued := False
+          protectionOrderApplicationPending := False
+          prescribedShelterAndHealthListProvided := True
+          reasonablyPossibleToHandNotice := False
+          noticeInChosenOfficialLanguageHanded := False
+          reasonablyPossibleToExplainNotice := False
+          noticeExplainedIncludingRemediesAndCriminalComplaintRight := False
+          furtherSection18BAssistanceProvided := True }
+        qualification := {
+          qualifiesAsPeaceOfficerUnderCriminalProcedureActSection1 := True }
+        qualificationIdentity := 301 }
+      arrestFacts := {
+        section3TestPeaceOfficerArrestLink.facts with
+        incidentIdentity := some 303 } }
+    directive := section18bTestFullDirectiveComplianceLink
+    applicableDirectiveSetIdentity := 1800 }
+
+/-- Positive case: the event assertion and the full directive record are
+both required, and their directive-set identity is joined. -/
+example : Section3FurtherAssistanceDirectiveLinkedCompliant
+    section3TestFurtherAssistanceLink := by
+  have hAssistance :
+      Section3AssistanceArrestLinkedCompliant
+        section3TestFurtherAssistanceLink.assistance := by
+    simp [Section3AssistanceArrestLinkedCompliant,
+      Section3AssistanceDefinitionLinkedCompliant,
+      Section3AssistanceCompliant, Section3NoOrderOrPendingApplication,
+      Section3MayArrest, ReasonableSuspicionAssessment.Supported,
+      section3TestFurtherAssistanceLink, section3TestPeaceOfficerArrestLink,
+      IsDvaPeaceOfficer]
+  exact ⟨hAssistance, section18bTestFullDirectiveCompliance,
+    by rfl, by rfl, by
+      exact ⟨.peaceOfficer, by
+        simp [section3TestFurtherAssistanceLink,
+          section18bTestFullDirectiveComplianceLink,
+          section18bTestOperationalContent],
+        by decide, by decide, by decide⟩⟩
+
+/-- A complete directive cannot substitute for the affirmative event-level
+assertion that the further assistance was provided. -/
+example : ¬ Section3FurtherAssistanceDirectiveLinkedCompliant
+    { section3TestFurtherAssistanceLink with
+      assistance := {
+        section3TestFurtherAssistanceLink.assistance with
+        assistance := {
+          section3TestFurtherAssistanceLink.assistance.assistance with
+          facts := {
+            section3TestFurtherAssistanceLink.assistance.assistance.facts with
+            furtherSection18BAssistanceProvided := False } } } } := by
+  intro h
+  exact (by
+    have := section3_further_assistance_requires_recorded_delivery
+      _ h
+    exact this) (by simp [section3TestFurtherAssistanceLink])
+
+/-- A correct event assertion cannot borrow a directive record from a
+different directive-set identity. -/
+example : ¬ Section3FurtherAssistanceDirectiveLinkedCompliant
+    { section3TestFurtherAssistanceLink with
+      applicableDirectiveSetIdentity := 1801 } := by
+  intro h
+  have hIdentity :=
+    section3_further_assistance_requires_applicable_directive_set _ h
+  exact (by decide : (1801 : Nat) ≠ 1800) hIdentity
 
 end DomesticViolenceAct
