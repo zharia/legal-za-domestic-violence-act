@@ -4397,6 +4397,6 @@ def Regulation22RefundSourceEvidenceLinked
             join.details.refundRecipientIdentityInOrder ∧
           payment.sourceOriginRecorded ∧
           payment.authenticityAssessmentRecorded ∧
-          payment.paymentArtifactMatchesLedger))
+          payment.paymentArtifactMatchesLedger)))
 
 end DomesticViolenceAct
