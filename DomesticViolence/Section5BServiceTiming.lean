@@ -885,6 +885,7 @@ structure Section5BProviderTransmissionRecord where
   destinationIdentity : Nat
   destinationOwnerIdentity : Nat
   informationItemIdentity : Nat
+  directionIdentity : Nat
   transmittedAtHour : Nat
   transmissionAttemptRecorded : Prop
 
@@ -900,6 +901,7 @@ structure Section5BRespondentNotificationIdentityLink where
   notifiedRespondentIdentity : Nat
   furnishedInformationIdentity : Nat
   notifiedInformationIdentity : Nat
+  directionIdentity : Nat
   intendedRespondentDestinationIdentity : Nat
   notifiedRespondentDestinationIdentity : Nat
   intendedRespondentDestinationIdentityInCourtRecord : Nat
@@ -952,6 +954,7 @@ def Section5BRespondentNotificationProvenanceLinked
     record.destinationIdentity = link.notifiedRespondentDestinationIdentity ∧
     record.destinationOwnerIdentity = link.notifiedRespondentIdentity ∧
     record.informationItemIdentity = link.notifiedInformationIdentity ∧
+    record.directionIdentity = link.directionIdentity ∧
     record.transmittedAtHour = link.notification.respondentNotifiedAtHour)
 
 theorem section5b_notification_preserves_provider_respondent_and_information
@@ -1500,6 +1503,7 @@ def Section5BNotificationFailureSourceProvenanceLinked
         evidence.furnishingProviderIdentity = link.furnishingProviderIdentity ∧
         evidence.intendedRespondentIdentity = link.intendedRespondentIdentity ∧
         evidence.furnishedInformationIdentity = link.furnishedInformationIdentity ∧
+        link.notificationDirectionIdentity = some evidence.directionIdentity ∧
         Section5BRespondentNotificationProvenanceLinked evidence
     | _, _ => False)
 
@@ -1558,7 +1562,7 @@ def section5BValidRespondentNotification : Section5BRespondentNotification :=
     issuingCourtAddressIncluded := True }
 
 def section5BNotificationTransmissionRecordFixture
-    (notifyingProvider notifiedRespondent notifiedInformation : Nat) :
+    (notifyingProvider notifiedRespondent notifiedInformation direction : Nat) :
     Section5BProviderTransmissionRecord :=
   { transmissionRecordIdentity := 9001
     messageArtifactIdentity := 7001
@@ -1567,11 +1571,12 @@ def section5BNotificationTransmissionRecordFixture
     destinationIdentity := 221
     destinationOwnerIdentity := notifiedRespondent
     informationItemIdentity := notifiedInformation
+    directionIdentity := direction
     transmittedAtHour := 148
     transmissionAttemptRecorded := True }
 
 def section5BRespondentNotificationIdentityFixture
-    (notifyingProvider notifiedRespondent notifiedInformation : Nat) :
+    (notifyingProvider notifiedRespondent notifiedInformation direction : Nat) :
     Section5BRespondentNotificationIdentityLink :=
   { notification := section5BValidRespondentNotification
     furnishingProviderIdentity := 11
@@ -1580,6 +1585,7 @@ def section5BRespondentNotificationIdentityFixture
     notifiedRespondentIdentity := notifiedRespondent
     furnishedInformationIdentity := 33
     notifiedInformationIdentity := notifiedInformation
+    directionIdentity := direction
     intendedRespondentDestinationIdentity := 221
     notifiedRespondentDestinationIdentity := 221
     intendedRespondentDestinationIdentityInCourtRecord := 221
@@ -1591,7 +1597,7 @@ def section5BRespondentNotificationIdentityFixture
     providerTransmissionRecordIdentityInCourtRecord := some 9001
     providerTransmissionRecord :=
       some (section5BNotificationTransmissionRecordFixture
-        notifyingProvider notifiedRespondent notifiedInformation) }
+        notifyingProvider notifiedRespondent notifiedInformation direction) }
 
 def section5BNotificationFailureWithNoticeFixture
     (notifyingProvider notifiedRespondent notifiedInformation direction : Nat) :
@@ -1690,7 +1696,7 @@ example : ¬ Section5BNotificationFailureIdentityLinked
 content, actual sender, destination owner, information item and transmission
 time. No delivery or read receipt is required. -/
 example : Section5BRespondentNotificationProvenanceLinked
-    (section5BRespondentNotificationIdentityFixture 11 22 33) := by
+    (section5BRespondentNotificationIdentityFixture 11 22 33 44) := by
   simp [Section5BRespondentNotificationProvenanceLinked,
     section5BRespondentNotificationIdentityFixture,
     section5BNotificationTransmissionRecordFixture,
@@ -1699,9 +1705,9 @@ example : Section5BRespondentNotificationProvenanceLinked
 /-- A message artifact that differs from the provider's transmission record
 is not accepted as provenance for that record. -/
 example : ¬ Section5BRespondentNotificationProvenanceLinked
-    { section5BRespondentNotificationIdentityFixture 11 22 33 with
+    { section5BRespondentNotificationIdentityFixture 11 22 33 44 with
       providerTransmissionRecord := some {
-        section5BNotificationTransmissionRecordFixture 11 22 33 with
+        section5BNotificationTransmissionRecordFixture 11 22 33 44 with
         messageArtifactIdentity := 7003 } } := by
   simp [Section5BRespondentNotificationProvenanceLinked,
     section5BRespondentNotificationIdentityFixture,
@@ -1844,7 +1850,7 @@ example : Section5BRespondentNotificationIdentityLinked
     Section5BRespondentNotificationCompliant]
 
 example : ¬ Section5BRespondentNotificationIdentityLinked
-    (section5BRespondentNotificationIdentityFixture 12 22 33) := by
+    (section5BRespondentNotificationIdentityFixture 12 22 33 44) := by
   simp [Section5BRespondentNotificationIdentityLinked,
     section5BRespondentNotificationIdentityFixture,
     section5BNotificationTransmissionRecordFixture,
