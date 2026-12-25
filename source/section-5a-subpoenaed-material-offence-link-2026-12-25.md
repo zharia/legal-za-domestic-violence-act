@@ -21,4 +21,4 @@ Positive same-material case; wrong material identity in the subpoena; wrong mate
 
 ## CI status
 
-Code head `3c29d445414a8787b20aad7611aef71594f6d889`; exact-head full CI [run 51820441076](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51820441076) was queued when this note was prepared. Do not mark accepted until executable model inventory passes.
+Initial verification exposed a test-fixture defect: the positive material-link example used a failure-to-attend event, not the s 5A(3)(d) non-production limb. A dedicated material-offence fixture now sets non-production as the alleged failure and unfolds its base fixture in all material-link regressions. The statutory predicate was unchanged. **Accepted:** exact-head full CI [run 51823679810](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51823679810) passed for corrected code head `68ecbf2b254a55b2c08f264119125cc4c5540c70`, including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
