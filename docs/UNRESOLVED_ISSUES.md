@@ -1572,3 +1572,6 @@ The first identity-linked implementation used proposition-level list membership 
 
 
 **U-028 Form 23 content identity accepted:** exact-head full CI [51841783359](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51841783359) passed for `38aa984a68e7cffc2530a03fe4bc15b63fada6fe`. Form 23's communication and removal-terms identities are now joined to the Act issuance event; Form 27's communication and operative terms are joined to the Act variation. U-028 remains open for underlying order/return/affidavit authenticity and provenance, authoritative calendar evidence, and the broader source/form/provider-list/service/costs audit.
+
+
+**U-028 s 5B(11)(b) affidavit provenance implementation:** `Section5BFalseAffidavitRouteContext` and `Section5BFalseAffidavitDocumentIdentityLink` now bind each of the four specified affidavit routes to its transaction context and court-record identity, deponent/actor and provider/employee, prescribed form and oath/affirmation. The s 5B(6)(c) route alone requires record inclusion. The s 17(3) projection consumes the link; factual falsity/authenticity remain separate evidence questions. Exact-head full CI [51842452736](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51842452736) is queued for `d96542d304e06dbb33669396c04636cbe2984a15`; pending acceptance.
