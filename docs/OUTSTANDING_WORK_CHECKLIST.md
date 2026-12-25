@@ -3485,3 +3485,10 @@ Add a source-evidence layer that separately identifies the Form 34 affidavit and
 - [ ] Exact-head CI for predicate `3540e6aadf15ed5bea9a44744ac08e94739ec4a1` (run `51859935715`).
 - [ ] Exact-head CI for tests `cd7f1e7b775971b4c5832b033929815bfc6e0b5f` (run `51859955981`).
 - [ ] Audit source-origin/authenticity coverage for the relevant-information capture and the Form 34 affidavit's recorded existing-warrant disposition. Do not add an extra statutory documentary condition without source support.
+
+
+### K — Verification hygiene correction
+
+- [x] Remove duplicate Regulation 26 fixture declarations that blocked Lean compilation.
+- [ ] Exact-head build and executable inventory for `1f5d8c19358ab5de2a00e10f1164d78313b3c3e9` (run `51860115464`).
+- [ ] Re-run/confirm the Regulation 25 and Regulation 26 identity regressions against the corrected head.
