@@ -18032,6 +18032,26 @@ example : ¬ Regulation21ProviderListSourceEvidenceLinked
     regulation21ValidProviderListJoin, regulation21ValidProviderList,
     regulation21ValidProviderListSource]
 
+example : ¬ Regulation21ProviderListSourceEvidenceLinked
+    regulation21ValidProviderListJoin
+    { regulation21ValidProviderListSource with
+      amendmentIdentityInPublishedList := 999 } := by
+  simp [Regulation21ProviderListSourceEvidenceLinked,
+    Regulation21ProviderListJoinCompliant, Regulation21ProviderListIdentityLinked,
+    Regulation21Compliant, Section5BProviderListCompliant,
+    regulation21ValidProviderListJoin, regulation21ValidProviderList,
+    regulation21ValidProviderListSource]
+
+example : ¬ Regulation21ProviderListSourceEvidenceLinked
+    regulation21ValidProviderListJoin
+    { regulation21ValidProviderListSource with
+      listContentMatchesActProviderFacts := False } := by
+  simp [Regulation21ProviderListSourceEvidenceLinked,
+    Regulation21ProviderListJoinCompliant, Regulation21ProviderListIdentityLinked,
+    Regulation21Compliant, Section5BProviderListCompliant,
+    regulation21ValidProviderListJoin, regulation21ValidProviderList,
+    regulation21ValidProviderListSource]
+
 example :
     Regulation22Compliant
       { refundOrderMade := False
