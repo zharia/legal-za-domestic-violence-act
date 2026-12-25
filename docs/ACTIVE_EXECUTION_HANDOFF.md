@@ -1158,3 +1158,12 @@ The latest code head is `510e145c5233b70ca944efa858fe4474f8d3b2c4`. Full exact-h
 
 
 **Latest B1 definition tranche — educator and electronic communication:** both source parents are registered. The electronic payload type now has an open additional-representation constructor; the service/network/provider conditions remain separate, with event-level identity linkage outstanding. Exact-head CI pending.
+
+
+## Active continuation — 25 December 2026 (B1 definitions)
+
+Current code head: `31970306031d3bcffc6f8839b4a9d4382f65623f`; full Lean build and executable model inventory pending in [run 51770442140](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51770442140). Earlier accepted increments: residual paragraph (j)/section 5 link [run 51766164181](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51766164181); economic-abuse open inclusion [run 51766279832](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51766279832).
+
+The latest source/model tranches cover economic abuse, elder abuse, educator, electronic communication and ECA infrastructure, emergency monetary relief, child exposure, harassment, sexual harassment, spiritual abuse, emotional/verbal/psychological abuse and functionary. Do not call the current combined code accepted until both CI jobs pass. Source hierarchy can be validated independently of legal acceptance.
+
+**Next target:** continue in enacted s 1 order from the first remaining unvalidated nested-register entries; finish emotional-abuse example-level evidence annotations, electronic disclosure event/service/provider joins, the ECA and Older Persons Act version/licensing checks, and the emergency-maintenance beneficiary assessment date. Keep U-078 (harassment paragraph (a) belief-clause scope) open for independent legal interpretation. Then continue the B2 element/cross-reference audit; declaration-level mappings alone are not closure.
