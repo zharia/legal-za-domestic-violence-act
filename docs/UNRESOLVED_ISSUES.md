@@ -1802,3 +1802,7 @@ The s 5B extension/source proof correction set passed exact-head CI [51856985549
 ### Regulations 21–22 source provenance — closed bounded increment
 
 Exact-head CI [51857096614](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51857096614) passed for `1caef4276d7fd221c9267902a83ef0228d6c94b3`. The initial source provenance models and scenario regressions for Regulations 21–22 are accepted. The next open documentary evidence gap is Regulations 23–24.
+
+### U-028 — Regulation 23 source provenance
+
+The first source-evidence layer now covers final order, original warrant and the separate respondent/complainant service returns. Positive and initial negative fixtures are added; exact-head CI pending for `00140bbf33560b381779a274c370b574f42ce885`. Do not accept until executable inventory passes. Remaining negative tests must cover Form 29/Form 30 substitution, court/officer identity, recipient substitution and return-artifact substitution.
