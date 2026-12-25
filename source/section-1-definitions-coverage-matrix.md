@@ -8,7 +8,7 @@ All 52 defined terms in the repository's consolidated section 1 text now have a 
 |---|---|
 | capture | `IsDvaCapture` |
 | care giver | `IsCareGiver`; `CareGiverDefinitionAssessment.Qualifies`; `CareGiverQualification`; `CareGiverProtectedPersonQualification.Qualifies` (child → `IsChildByAge`; disability → `IsDvaDisability`; older person → `OlderPersonStatus.qualifiesUnderOlderPersonsAct`); `IsDvaCareGiver`; section 2A(2)/4(3) typed functionary consumers |
-| child | `IsChild`; `IsChildByAge`; `IsChildInCare`; `Section4ChildApplicationSubjectLink` (s 4(4)); `Section5FamilyAdvocateChildIdentityLink`; `Section5DesignatedSocialWorkerChildIdentityLink` (s 5(1A)(a)–(b), same-child and under-18 gates; bounded CI 51662262757, E2 version/designation review remains open) |
+| child | `IsChild`; `IsChildByAge`; `IsChildInCare`; `Section4ChildApplicationSubjectLink` (s 4(4)); `Section5FamilyAdvocateChildIdentityLink`; `Section5DesignatedSocialWorkerChildIdentityLink` (s 5(1A)(a)–(b), same-child and under-18 gates; bounded CI 51662262757); `Section19LegalAidChildRecipientQualified` (s 19(1)(c), same-recipient age evidence; exact-head CI 51814247743; U-097 resolved). E2 Children's Act version/designation review and other child consumers remain open. |
 | clerk of court | `IsDvaClerkOfCourt` |
 | close relationship | `CloseRelationshipJudicialAssessment.Valid`; `CloseRelationshipDomesticRoute.Qualifies` |
 | coercive behaviour | `CoerciveBehaviourRoute`; `CoerciveBehaviourFacts`; `CoerciveBehaviourQualifies` (direction-bound lawful-right alternatives); `Section4ComplainantAllegationLinkedCompliant`; `Section5InterimDomesticViolenceEvidenceLinkedCompliant` (typed A5 consumers; s 4 allegation / s 5 prima facie threshold) |
