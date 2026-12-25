@@ -36,3 +36,8 @@ Positive and negative regressions were added for the in-person route, electronic
 ### Verification correction — 25 December 2026
 
 Exact-head run [51851901863](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51851901863) passed the full module build but failed executable inventory. The new regression block was placed before the shared Regulation 15/16 fixtures and the initial test identities did not match the existing calendar failure fixture. The block was moved after the shared fixtures and aligned to direction identity 700, service event identity 800 and provider identity 11. Correction head: `22a8eb4334f6c93e69eeeee7c79c87ef2778a444`; corrected exact-head CI [51852228329](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51852228329) is queued. Acceptance remains pending.
+
+
+### Second verification correction — 25 December 2026
+
+Run [51852228329](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51852228329) passed the full Lean build but failed executable model inventory on proof simplification: the outer provenance fixture/base Reg 15 fixture were not unfolded in the positive service/source goals, and the unpaired optional Form 18 source proof needed direct option-pair elimination. Corrected with explicit simp inputs and direct elimination; commit `039f29b1ef1be4686ec427c9ab85d15acf1e93a0`. Exact-head verification pending.
