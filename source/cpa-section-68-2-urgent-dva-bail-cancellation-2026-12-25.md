@@ -2,7 +2,7 @@
 
 **Date:** 25 December 2026  
 **Scope:** The magistrate/peace-officer urgent route for DVA protection-order contravention and non-disclosure.  
-**Status:** Implemented in Lean; exact-head CI pending.
+**Status:** Exact-head full CI passed at code/verification head `7e48781d4209a442db79251e1b86405985dd2070` in [run 51793353014](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51793353014), including the executable model inventory.
 
 ## Statutory basis
 
