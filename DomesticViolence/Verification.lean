@@ -30439,7 +30439,7 @@ example : ¬ Section3ConstitutionalDetentionRightsLinkedCompliant
 
 /-- CPA s 50(2) ordinary court hours include 09:00. -/
 example : CPA50WithinOrdinaryCourtHours 540 := by
-  norm_num [CPA50WithinOrdinaryCourtHours]
+  decide
 
 /-- CPA s 50(2) ordinary court hours end before 16:00. -/
 example : ¬ CPA50WithinOrdinaryCourtHours 960 := by
