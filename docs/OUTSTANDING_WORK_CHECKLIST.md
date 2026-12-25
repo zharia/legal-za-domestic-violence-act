@@ -2674,3 +2674,8 @@ Added an identity-complete s 17(2) route joining the charged witness, subpoena/w
 Exact-head full CI [51761330427](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51761330427) passed for code head `7d89cb1a07a09a66721bf9ee3197328ee0c40d85`, including the full Lean build and executable model inventory. The s 17(4) identity-complete route therefore has accepted positive same-identity, identity-mismatch and under-18 reporter regressions.
 
 Added actor-identity continuity to s 17(1)(b) publication and s 17(1)(c) direction-breach event links. Tests reject a charged publisher or non-complying actor different from the person recorded in the event. Exact-head CI pending.
+
+
+## Section 17(2) witness identity route — accepted
+
+Exact-head full CI [51761518876](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51761518876) passed for code head `cccfb8338ac0920bd2a8c186005cf6baecf1c1e8`, including the full Lean build and executable model inventory. The identity-complete s 17(2) wrapper now has accepted positive same-witness and negative compulsion-subject/failure-event identity regressions.
