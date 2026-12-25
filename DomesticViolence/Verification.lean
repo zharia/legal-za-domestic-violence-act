@@ -2724,6 +2724,13 @@ def section5aSubpoenaOffenceFacts : Section5AWitnessDutyFacts :=
     subpoenaEventIdentity := some 9101
     offenceMaterialIdentity := some 701 }
 
+/-- Dedicated s 5A(3)(d) fixture: the alleged failure is non-production,
+and the material identity is the one specified in the subpoena. -/
+def section5aSubpoenaMaterialOffenceFacts : Section5AWitnessDutyFacts :=
+  { section5aSubpoenaOffenceFacts with
+    failsToAttendOrRemainAtProceedings := False
+    failsToProduceSpecifiedSubpoenaedMaterial := True }
+
 /-- The subpoenaed-person offence route must refer to the same person and
 the same prescribed subpoena event. -/
 example : Section5ASubpoenaOffenceIdentityLinked
@@ -2786,44 +2793,44 @@ example : ¬ Section5ASubpoenaOffenceIdentityLinked
 in the subpoena, not merely to a generic production-failure flag. -/
 example : Section5ASubpoenaMaterialOffenceIdentityLinked
     section5aQualifiedCourtLink section5aSubpoenaFacts
-    section5aSubpoenaOffenceFacts := by
+    section5aSubpoenaMaterialOffenceFacts := by
   simp [Section5ASubpoenaMaterialOffenceIdentityLinked,
     Section5ASubpoenaOffenceIdentityLinked,
     Section5ASubpoenaCourtLinkedPermitted, Section5ASubpoenaPermitted,
     Section5AWitnessOffence, section5aQualifiedCourtLink,
-    section5aSubpoenaFacts, section5aSubpoenaOffenceFacts,
+    section5aSubpoenaFacts, section5aSubpoenaMaterialOffenceFacts,
     Section5ACourtDefinitionLinked, IsDvaCourt]
 
 example : ¬ Section5ASubpoenaMaterialOffenceIdentityLinked
     section5aQualifiedCourtLink
     { section5aSubpoenaFacts with subpoenaedMaterialIdentity := some 702 }
-    section5aSubpoenaOffenceFacts := by
+    section5aSubpoenaMaterialOffenceFacts := by
   simp [Section5ASubpoenaMaterialOffenceIdentityLinked,
     Section5ASubpoenaOffenceIdentityLinked,
     Section5ASubpoenaCourtLinkedPermitted, Section5ASubpoenaPermitted,
     Section5AWitnessOffence, section5aQualifiedCourtLink,
-    section5aSubpoenaFacts, section5aSubpoenaOffenceFacts,
+    section5aSubpoenaFacts, section5aSubpoenaMaterialOffenceFacts,
     Section5ACourtDefinitionLinked, IsDvaCourt]
 
 example : ¬ Section5ASubpoenaMaterialOffenceIdentityLinked
     section5aQualifiedCourtLink section5aSubpoenaFacts
-    { section5aSubpoenaOffenceFacts with offenceMaterialIdentity := some 702 } := by
+    { section5aSubpoenaMaterialOffenceFacts with offenceMaterialIdentity := some 702 } := by
   simp [Section5ASubpoenaMaterialOffenceIdentityLinked,
     Section5ASubpoenaOffenceIdentityLinked,
     Section5ASubpoenaCourtLinkedPermitted, Section5ASubpoenaPermitted,
     Section5AWitnessOffence, section5aQualifiedCourtLink,
-    section5aSubpoenaFacts, section5aSubpoenaOffenceFacts,
+    section5aSubpoenaFacts, section5aSubpoenaMaterialOffenceFacts,
     Section5ACourtDefinitionLinked, IsDvaCourt]
 
 example : ¬ Section5ASubpoenaMaterialOffenceIdentityLinked
     section5aQualifiedCourtLink
     { section5aSubpoenaFacts with subpoenaedMaterialIdentity := none }
-    section5aSubpoenaOffenceFacts := by
+    section5aSubpoenaMaterialOffenceFacts := by
   simp [Section5ASubpoenaMaterialOffenceIdentityLinked,
     Section5ASubpoenaOffenceIdentityLinked,
     Section5ASubpoenaCourtLinkedPermitted, Section5ASubpoenaPermitted,
     Section5AWitnessOffence, section5aQualifiedCourtLink,
-    section5aSubpoenaFacts, section5aSubpoenaOffenceFacts,
+    section5aSubpoenaFacts, section5aSubpoenaMaterialOffenceFacts,
     Section5ACourtDefinitionLinked, IsDvaCourt]
 
 /-- Section 5A(3): the offence is limited to the four enumerated failures. -/
