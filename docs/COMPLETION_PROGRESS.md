@@ -7382,3 +7382,7 @@ Code head `794f74bee7ea8337c172f8fc0b835d80d8d1574b`; exact-head CI [51856743954
 ### s 5B extension verification — second proof correction set (26 December 2026)
 
 The exact-head run [51856743954](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51856743954) passed the module build but left three inventory proof obligations: the extension theorem omitted the positive lower bound already required by `Section5BExtensionPermitted`; the composite extension source proof needed the calendar-verified fixture unfolded to discharge the non-cancelled condition; and the two-day extension day-eight failure regression needed the underlying failure fixture unfolded to expose the same condition. Added the positive lower bound and explicit fixture reductions. Code head `5580fe5ae656b2d84d723f422286bb807b22401b`; exact-head CI pending.
+
+### Regulation 21 no-change case — 26 December 2026
+
+Added a positive no-change provider-list fixture. When particulars have not changed, the source packet explicitly represents the absence of a provider-change notice and does not require notice-origin/authenticity evidence; publication and DG distribution remain independently evidenced. This complements the changed-particulars positive case and missing-notice negative case. Code head `1caef4276d7fd221c9267902a83ef0228d6c94b3`; exact-head CI pending.
