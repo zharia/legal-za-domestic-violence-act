@@ -3025,3 +3025,5 @@ The extension duration proposition now preserves both statutory conditions: a po
 Regulation 21 source evidence now has both conditional branches: a changed-particulars notice with source provenance, and an explicit no-notice state when no particulars changed. Publication and distribution evidence remain mandatory in either case.
 
 s 5B extension/source verification is accepted at `5580fe5ae656b2d84d723f422286bb807b22401b` (CI [51856985549](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51856985549)). The accepted proof chain includes Form 18 response timestamp/court-record evidence, the service-anchored court-day calendar, Form 19/Form 22 decision source linkage and the actual granted/refused/cancelled outcome relation.
+
+Regulations 21–22 source provenance accepted at code head `1caef4276d7fd221c9267902a83ef0228d6c94b3` (CI [51857096614](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51857096614)). The model distinguishes internal list publication from DG distribution, and a Form 28 refund order from actual subsequent payment. Next traceability expansion: Regulations 23–24.
