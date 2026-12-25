@@ -147,8 +147,8 @@ first-court-day, illness-authorisation and transit-deemed-expiry routes. -/
 structure CPA50CourtAppearanceDeadlineFacts where
   hoursFromArrestToCourt : Nat
   broughtAsSoonAsReasonablyPossible : Prop
-  48HoursExpireOutsideOrdinaryCourtHours : Prop
-  48HoursExpireOnNonOrdinaryCourtDay : Prop
+  fortyEightHoursExpireOutsideOrdinaryCourtHours : Prop
+  fortyEightHoursExpireOnNonOrdinaryCourtDay : Prop
   broughtByEndOfFirstCourtDay : Prop
   illnessExtension : CPA50IllnessExtensionFacts
   transitExtension : CPA50TransitExtensionFacts
@@ -157,8 +157,8 @@ def CPA50CourtAppearanceDeadlineCompliant
     (f : CPA50CourtAppearanceDeadlineFacts) : Prop :=
   f.broughtAsSoonAsReasonablyPossible ∧
     (f.hoursFromArrestToCourt ≤ 48 ∨
-      ((f.48HoursExpireOutsideOrdinaryCourtHours ∨
-        f.48HoursExpireOnNonOrdinaryCourtDay) ∧
+      ((f.fortyEightHoursExpireOutsideOrdinaryCourtHours ∨
+        f.fortyEightHoursExpireOnNonOrdinaryCourtDay) ∧
         f.broughtByEndOfFirstCourtDay) ∨
       CPA50IllnessExtensionCompliant f.illnessExtension ∨
       CPA50TransitExtensionCompliant f.transitExtension)
@@ -205,16 +205,16 @@ def CPA50PostArrestProcedureCompliant
 structure ConstitutionSection35CourtAppearanceFacts where
   hoursFromArrestToCourt : Nat
   broughtAsSoonAsReasonablyPossible : Prop
-  48HoursExpireOutsideOrdinaryCourtHours : Prop
-  48HoursExpireOnNonOrdinaryCourtDay : Prop
+  fortyEightHoursExpireOutsideOrdinaryCourtHours : Prop
+  fortyEightHoursExpireOnNonOrdinaryCourtDay : Prop
   broughtByEndOfFirstCourtDay : Prop
 
 def ConstitutionSection35CourtAppearanceCompliant
     (f : ConstitutionSection35CourtAppearanceFacts) : Prop :=
   f.broughtAsSoonAsReasonablyPossible ∧
     (f.hoursFromArrestToCourt ≤ 48 ∨
-      ((f.48HoursExpireOutsideOrdinaryCourtHours ∨
-        f.48HoursExpireOnNonOrdinaryCourtDay) ∧
+      ((f.fortyEightHoursExpireOutsideOrdinaryCourtHours ∨
+        f.fortyEightHoursExpireOnNonOrdinaryCourtDay) ∧
         f.broughtByEndOfFirstCourtDay))
 
 structure ConstitutionSection35FirstAppearanceFacts where
