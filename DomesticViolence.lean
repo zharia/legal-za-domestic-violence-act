@@ -13,6 +13,7 @@ import DomesticViolence.Instruments
 import DomesticViolence.Prosecution
 import DomesticViolence.Reporting
 import DomesticViolence.ArrestAndEntry
+import DomesticViolence.ArrestCustody
 import DomesticViolence.Application
 import DomesticViolence.InterimOrders
 import DomesticViolence.FinalOrders
