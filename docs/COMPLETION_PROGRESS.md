@@ -7638,3 +7638,8 @@ Extended actual refund-payment evidence to require a distinct transaction identi
 ### Regulation 22 no-refund fixture-order correction
 
 The first proof correction exposed the actual cause: the source regressions referenced the later semantic `regulation22NoRefundToState` fixture before its declaration, so Lean treated it as a local variable and `unfold` could not operate on it. Introduced an equivalent source-specific no-refund join fixture immediately before the source evidence tests and made both proofs unfold that local fixture. This removes the forward reference rather than masking it. Commits `2d9eb7a51269407348d7e5020db35952a1f085eb` and `1acf0ca678d8dd276c6574766f14f9c57602bcda`; exact-head CI pending.
+
+
+### Regulation 21 publication authority link — 26 December 2026
+
+Extended the provider-list publication chain to identify the Communications DG as owner/authority for the publication website, rather than merely recording an unrelated website ID and a DG identity in parallel. The publication website owner must equal the Communications DG identity. Added a negative regression rejecting a substituted website owner. Predicate commit `8d491608501cecb6831bd971e431e3944f8c3aff`; fixture/test commit `24ea60cddd7ce4c5d301dde2e4cfc935b950c33c`; exact-head CI pending.
