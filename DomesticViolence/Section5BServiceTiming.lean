@@ -451,6 +451,62 @@ theorem section5BCalendarFixture_valid (ordinaryDays : Nat) :
     (Nat.le_add_right 100 ordinaryDays)
     (Nat.le_add_right (100 + ordinaryDays) (2 * (ordinaryDays / 5)))
 
+example : Section5BCourtDayCalendarSourceLinked
+    (section5BCalendarFixture 5) := by
+  simp [Section5BCourtDayCalendarSourceLinked,
+    Section5BWeekdayAnchorSourceLinked,
+    Section5BPublicHolidayScheduleSourceLinked,
+    Section5BCourtClosureScheduleSourceLinked,
+    section5BCalendarFixture]
+
+/-- A calendar with no identified public-holiday source is not authoritative
+calendar evidence, even if its date arithmetic is otherwise well-formed. -/
+example : ¬ ({ section5BCalendarFixture 5 with
+    publicHolidaySource := none }.Valid) := by
+  simp [Section5BCourtDayCalendarEvidence.Valid,
+    Section5BCourtDayCalendarSourceLinked,
+    Section5BWeekdayAnchorSourceLinked,
+    Section5BPublicHolidayScheduleSourceLinked,
+    Section5BCourtClosureScheduleSourceLinked,
+    section5BCalendarFixture]
+
+/-- A copied public-holiday list that differs from its source schedule is
+rejected rather than treated as a verified calendar. -/
+example : ¬ ({ section5BCalendarFixture 5 with
+    publicHolidayDateSerials := [101] }.Valid) := by
+  simp [Section5BCourtDayCalendarEvidence.Valid,
+    Section5BCourtDayCalendarSourceLinked,
+    Section5BWeekdayAnchorSourceLinked,
+    Section5BPublicHolidayScheduleSourceLinked,
+    Section5BCourtClosureScheduleSourceLinked,
+    section5BCalendarFixture]
+
+/-- A court-closure schedule must identify the court whose closure days it
+supplies; a substituted court identity breaks the source join. -/
+example : ¬ ({ section5BCalendarFixture 5 with
+    courtClosureSource := some {
+      (section5BCalendarFixture 5).courtClosureSource.get! with
+      courtIdentityInCalendar := 999 } }.Valid) := by
+  simp [Section5BCourtDayCalendarEvidence.Valid,
+    Section5BCourtDayCalendarSourceLinked,
+    Section5BWeekdayAnchorSourceLinked,
+    Section5BPublicHolidayScheduleSourceLinked,
+    Section5BCourtClosureScheduleSourceLinked,
+    section5BCalendarFixture]
+
+/-- The weekday anchor's date and weekday must be copied consistently; a
+different weekday anchor cannot silently alter the court-day count. -/
+example : ¬ ({ section5BCalendarFixture 5 with
+    weekdayAnchorSource := some {
+      (section5BCalendarFixture 5).weekdayAnchorSource.get! with
+      anchorWeekdayInCalendar := 1 } }.Valid) := by
+  simp [Section5BCourtDayCalendarEvidence.Valid,
+    Section5BCourtDayCalendarSourceLinked,
+    Section5BWeekdayAnchorSourceLinked,
+    Section5BPublicHolidayScheduleSourceLinked,
+    Section5BCourtClosureScheduleSourceLinked,
+    section5BCalendarFixture]
+
 example : Section5BOrdinaryCourtDaysElapsed (section5BCalendarFixture 5) = 5 := by
   decide
 
