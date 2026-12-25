@@ -19334,10 +19334,11 @@ example : ¬ SpiritualAbuseQualifies
 
 
 
-/-! ## Section 1: composition into the domestic-violence umbrella -/
+/-! ## Section 1: composition of the domestic-violence definition -/
 
-/-- A constituent form must match the incident classification and satisfy
-both its own definition and the umbrella harm threshold. -/
+/-- A listed constituent form matches the incident classification and
+satisfies its own statutory definition. No separate harm threshold is
+imposed on paragraphs (a)-(i). -/
 example : DomesticViolenceDefinitionQualifies
     { classification := {
         incident := 1, actor := 2, target := 3,
@@ -19346,8 +19347,7 @@ example : DomesticViolenceDefinitionQualifies
         mechanism := .physicalViolence,
         directedAtComplainant := True,
         substanceClass := none,
-        substanceAdministrationWithoutConsent := False },
-      harmOrReasonableBeliefOfHarm := True } := by
+        substanceAdministrationWithoutConsent := False } } := by
   simp [DomesticViolenceDefinitionQualifies,
     DomesticViolenceFormEvidence.form,
     DomesticViolenceFormEvidence.qualifies,
@@ -19363,14 +19363,13 @@ example : ¬ DomesticViolenceDefinitionQualifies
         mechanism := .physicalViolence,
         directedAtComplainant := True,
         substanceClass := none,
-        substanceAdministrationWithoutConsent := False },
-      harmOrReasonableBeliefOfHarm := True } := by
+        substanceAdministrationWithoutConsent := False } } := by
   simp [DomesticViolenceDefinitionQualifies,
     DomesticViolenceFormEvidence.form]
 
-/-- A qualifying constituent form without harm or reasonable belief of harm
-does not satisfy the umbrella definition. -/
-example : ¬ DomesticViolenceDefinitionQualifies
+/-- A listed form such as physical abuse is not subjected to paragraph
+(j)'s residual-conduct harm qualification. -/
+example : DomesticViolenceDefinitionQualifies
     { classification := {
         incident := 1, actor := 2, target := 3,
         form := .physicalAbuse, harmBasis := .actualHarm },
@@ -19378,12 +19377,40 @@ example : ¬ DomesticViolenceDefinitionQualifies
         mechanism := .physicalViolence,
         directedAtComplainant := True,
         substanceClass := none,
-        substanceAdministrationWithoutConsent := False },
-      harmOrReasonableBeliefOfHarm := False } := by
+        substanceAdministrationWithoutConsent := False } } := by
   simp [DomesticViolenceDefinitionQualifies,
     DomesticViolenceFormEvidence.form,
     DomesticViolenceFormEvidence.qualifies,
     PhysicalAbuseQualifies]
+
+/-- Residual paragraph (j) retains its express harm/reasonable-belief
+qualification through ResidualConductQualifies. -/
+example : DomesticViolenceDefinitionQualifies
+    { classification := {
+        incident := 1, actor := 2, target := 3,
+        form := .residualConduct, harmBasis := .actualHarm },
+      formEvidence := .residualConduct {
+        intimidatingThreateningAbusiveDegradingOffensiveOrHumiliating := True,
+        directedAtComplainant := True,
+        harmOrReasonableBeliefOfHarm := True } } := by
+  simp [DomesticViolenceDefinitionQualifies,
+    DomesticViolenceFormEvidence.form,
+    DomesticViolenceFormEvidence.qualifies,
+    ResidualConductQualifies]
+
+/-- Residual paragraph (j) does not qualify without its own harm threshold. -/
+example : ¬ DomesticViolenceDefinitionQualifies
+    { classification := {
+        incident := 1, actor := 2, target := 3,
+        form := .residualConduct, harmBasis := .actualHarm },
+      formEvidence := .residualConduct {
+        intimidatingThreateningAbusiveDegradingOffensiveOrHumiliating := True,
+        directedAtComplainant := True,
+        harmOrReasonableBeliefOfHarm := False } } := by
+  simp [DomesticViolenceDefinitionQualifies,
+    DomesticViolenceFormEvidence.form,
+    DomesticViolenceFormEvidence.qualifies,
+    ResidualConductQualifies]
 
 /-- Every typed evidence constructor maps to one of the Act's sixteen
 enumerated ViolenceForm values. -/
@@ -20910,7 +20937,7 @@ def section1PhysicalAbuseDefinitionExample : DomesticViolenceDefinitionFacts :=
       directedAtComplainant := True,
       substanceClass := none,
       substanceAdministrationWithoutConsent := False },
-    harmOrReasonableBeliefOfHarm := True }
+ }
 
 def section2aReportDefinitionExample : Section2AReportDefinitionLink :=
   { reportFacts := {
@@ -20965,10 +20992,10 @@ example : ¬ Section2AReportDefinitionLinkedCompliant
     section2aReportDefinitionExample, section1PhysicalAbuseDefinitionExample,
     ReasonableGroundsAssessment.FunctionaryDetermined]
 
-example : ¬ Section2AReportDefinitionLinkedCompliant
-    { section2aReportDefinitionExample with
-      definitionFacts := { section1PhysicalAbuseDefinitionExample with
-        harmOrReasonableBeliefOfHarm := False } } := by
+/-- Section 2A reporting remains valid for a qualifying listed form
+without importing paragraph (j)'s residual-conduct threshold. -/
+example : Section2AReportDefinitionLinkedCompliant
+    section2aReportDefinitionExample := by
   simp [Section2AReportDefinitionLinkedCompliant, Section2ACompliant,
     DomesticViolenceDefinitionQualifies, DomesticViolenceFormEvidence.form,
     DomesticViolenceFormEvidence.qualifies, PhysicalAbuseQualifies,
