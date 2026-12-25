@@ -2997,3 +2997,15 @@ Form 19/Form 22 source provenance regression coverage now includes wrong Form 22
 ### s 5B(11)(a) Form 19/Form 22 decision provenance — integrated model
 
 The authoritative evidence path is the existing s 5B-specific model in `Section5BServiceTiming.lean`: `Section5BProviderApplicationSourceEvidence` (Form 19), `Section5BProviderOutcomeSourceEvidence` (Form 22 plus service return and conditional electronic proof), and `Section5BProviderApplicationDecisionSourceLinked` (identity, relief and actual granted/refused/cancelled outcome). Verification now exercises this integrated proposition. The duplicate generic source records in `RegulationSemantics.lean` were removed. Exact-head CI pending for `ed354dbcf3e5bd326275a011ccaa7f2dcfd3dc19`.
+
+## Regulations 21–22 documentary evidence mapping — verification pending
+
+| Duty / instrument | Evidence predicate | Distinction preserved |
+|---|---|---|
+| Regulation 21 provider list publication | `Regulation21ProviderListSourceEvidenceLinked` | List version and internal website capture are separate from distribution to the Justice DG. |
+| Regulation 21 changed particulars | Conditional provider-change notice fields | Notice required only when particulars changed; source origin/authenticity explicit. |
+| Regulation 21 DG distribution | Sender, recipient, channel and distribution artifact | Communications DG sends; Justice DG receives; email and hand delivery remain distinct. |
+| Regulation 22 Form 28 refund order | `Regulation22RefundSourceEvidenceLinked` | Court order and underlying State payment/ledger evidence are separately identified. |
+| Regulation 22 actual refund | Optional refund payment source | Order is not proof of payment; recorded payment must match amount and recipient. |
+
+Exact-head verification and scenario fixtures pending.
