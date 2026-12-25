@@ -379,3 +379,8 @@ The first build of the version-aware integrated offence predicate exposed a decl
 
 
 The corrected build passed, but the executable inventory then showed that the two non-paragraph-(d) penalty fixtures had not unfolded the new version-aware offence dispatcher. Added that dispatcher to the regression simplification sets. This preserves the same paragraph-specific offence conditions and date semantics; corrected exact-head CI pending.
+
+
+## Integrated section 17(1) offence and penalty route — accepted
+
+Exact-head full CI [51763297068](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51763297068) passed for code head `01bd409e43f30aa8099a8da0eb563850dc54098b`, including whitespace validation, proof-hole scan, Lake workspace resolution, full Lean build and executable model inventory. The integrated predicate now joins offence class, offence date, conviction history and penalty profile. It also preserves the paragraph (d) temporal boundary: original affidavit-only before 14 April 2023, Act 14 affidavit-only from 14 April 2023, and the Act 15 declaration alternative from 3 April 2024. Regressions cover the original/amended paragraph (a) penalty distinction, reject cross-class penalty substitution, and reject/accept declaration-only cases on 2/3 April 2024.
