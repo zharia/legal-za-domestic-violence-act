@@ -53,3 +53,6 @@ Positive/negative regressions cover both the additional route and rejection when
 - [ ] Independent legal review of the open-textured residual meaning and evidential classification.
 
 **This closes one bounded B1 definition hierarchy/model increment only. It does not close A1, B1, A5 or the Act as a whole.**
+
+
+**Identity composition update:** economic-abuse complainant identity is bound to the incident target; positive and mismatch regressions are included. The combined code head passed full CI as recorded above.
