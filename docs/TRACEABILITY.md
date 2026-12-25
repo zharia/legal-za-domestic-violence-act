@@ -2990,3 +2990,6 @@ The base offence projection is restricted to cases where no extension or cancell
 | Combined application/outcome provenance | `Regulation17And19SourceProvenanceLink` | `Regulation17And19SourceProvenanceLinked` | Implemented; exact-head CI pending |
 
 Source-origin and authenticity are explicit inputs. A Form 22 outcome is not proof of service; the source join therefore requires distinct court-record, ICMS, service-return and common-event correspondences.
+
+
+Form 19/Form 22 source provenance regression coverage now includes wrong Form 22 artifact, wrong Form 19 application submission identity, wrong Form 22 service-return event identity, and wrong requested relief. The negative suite does not yet close all identity dimensions; direction/provider and direct outcome-identity substitutions remain explicit audit targets. Exact-head verification pending for `e25ccebc8caf35d57144d4f3a5a0ec5cf4abb1a8`.
