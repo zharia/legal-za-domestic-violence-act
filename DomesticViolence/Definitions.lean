@@ -1406,13 +1406,54 @@ def ElderAbuseQualifies (f : ElderAbuseFacts) : Prop :=
     OlderPersonsActAbuseQualifies f.abuseFacts ∧
     f.occursWithinDomesticRelationship
 
+inductive SexualHarassmentConductKind
+  | behaviour
+  | suggestion
+  | gesture
+  | remark
+  | communicationSentOrDelivered
+  | electronicCommunicationDisclosed
+  deriving DecidableEq, Repr
+
+inductive SexualHarassmentContentNature
+  | sexualNature
+  | regardingSexualOrientationGenderOrGenderExpression
+  deriving DecidableEq, Repr
+
 structure SexualHarassmentFacts where
-  unwelcomeAttentionOrConductOrCommunication : Prop
-  respondentKnowsOrOughtToKnowUnwelcome : Prop
+  mechanism : SexualHarassmentMechanism
+  respondentIdentity : Person
+  complainantIdentity : Person
+  sexualAttentionOccurred : Prop := False
+  unwelcomeConductOccurred : Prop := False
+  respondentKnowsOrOughtToKnowUnwelcome : Prop := False
+  conductKind : Option SexualHarassmentConductKind := none
+  contentNature : Option SexualHarassmentContentNature := none
+  conductOffendsIntimidatesOrHumiliatesComplainant : Prop := False
+  promiseOfRewardMadeToComplainant : Prop := False
+  sexuallyOrientedRequest : Prop := False
+  threatOfReprisalMadeToComplainant : Prop := False
+  actualReprisalAgainstComplainant : Prop := False
+  refusalToComplyWithSexuallyOrientedRequest : Prop := False
 
 def SexualHarassmentQualifies (f : SexualHarassmentFacts) : Prop :=
-  f.unwelcomeAttentionOrConductOrCommunication ∧
-  f.respondentKnowsOrOughtToKnowUnwelcome
+  match f.mechanism with
+  | .unwelcomeSexualAttention =>
+      f.sexualAttentionOccurred ∧
+      f.respondentKnowsOrOughtToKnowUnwelcome
+  | .unwelcomeSexualConductOrCommunication =>
+      f.unwelcomeConductOccurred ∧
+      f.conductKind.isSome ∧
+      f.contentNature.isSome ∧
+      f.conductOffendsIntimidatesOrHumiliatesComplainant
+  | .promiseOfRewardForSexualCompliance =>
+      f.promiseOfRewardMadeToComplainant ∧
+      f.sexuallyOrientedRequest
+  | .threatOrReprisalForRefusal =>
+      (f.threatOfReprisalMadeToComplainant ∨
+        f.actualReprisalAgainstComplainant) ∧
+      f.sexuallyOrientedRequest ∧
+      f.refusalToComplyWithSexuallyOrientedRequest
 
 /-! ## Section 1: composition of defined violence forms into the umbrella definition -/
 
@@ -1487,13 +1528,21 @@ def DomesticViolenceFormEvidence.targetMatches
   match e with
   | .elderAbuse facts => facts.olderPersonIdentity = target
   | .exposeChild facts => facts.childIdentity = target
+  | .sexualHarassment facts => facts.complainantIdentity = target
+  | _ => True
+
+def DomesticViolenceFormEvidence.actorMatches
+    (e : DomesticViolenceFormEvidence) (actor : Person) : Prop :=
+  match e with
+  | .sexualHarassment facts => facts.respondentIdentity = actor
   | _ => True
 
 def DomesticViolenceDefinitionQualifies
     (f : DomesticViolenceDefinitionFacts) : Prop :=
   f.classification.form = f.formEvidence.form ∧
   f.formEvidence.qualifies ∧
-  f.formEvidence.targetMatches f.classification.target
+  f.formEvidence.targetMatches f.classification.target ∧
+  f.formEvidence.actorMatches f.classification.actor
 
 theorem domestic_violence_form_evidence_is_listed
     (e : DomesticViolenceFormEvidence) :
@@ -1505,7 +1554,8 @@ theorem domestic_violence_definition_requires_form_match_and_constituent_qualifi
     (h : DomesticViolenceDefinitionQualifies f) :
     f.classification.form = f.formEvidence.form ∧
     f.formEvidence.qualifies ∧
-    f.formEvidence.targetMatches f.classification.target := h
+    f.formEvidence.targetMatches f.classification.target ∧
+    f.formEvidence.actorMatches f.classification.actor := h
 
 theorem child_iff_under_eighteen (age : Nat) :
     IsChild age ↔ age < 18 := Iff.rfl
