@@ -159,11 +159,11 @@ structure CPASection60BailRiskFactorCatalogueFacts where
   dispositionToPHASection18_1aOffenceFromPastConductAvailable : Prop
   dispositionToProtectiveOrderContraventionFromPastConductAvailable : Prop
   prevalenceOfParticularOffenceTypeAvailable : Prop
-  priorSchedule1OffenceWhileOnBailOrCorrectionalSupervisionOrParole : Prop
-  priorDomesticRelationshipOffenceWhileOnBailOrCorrectionalSupervisionOrParole : Prop
-  priorDVASection17_1aOffenceWhileOnBailOrCorrectionalSupervisionOrParole : Prop
-  priorPHASection18_1aOffenceWhileOnBailOrCorrectionalSupervisionOrParole : Prop
-  priorProtectiveOrderContraventionWhileOnBailOrCorrectionalSupervisionOrParole : Prop
+  priorSchedule1OffenceWhileOnBailOrCorrectionalSupervisionDayParoleParoleOrMedicalParole : Prop
+  priorDomesticRelationshipOffenceWhileOnBailOrCorrectionalSupervisionDayParoleParoleOrMedicalParole : Prop
+  priorDVASection17_1aOffenceWhileOnBailOrCorrectionalSupervisionDayParoleParoleOrMedicalParole : Prop
+  priorPHASection18_1aOffenceWhileOnBailOrCorrectionalSupervisionDayParoleParoleOrMedicalParole : Prop
+  priorProtectiveOrderContraventionWhileOnBailOrCorrectionalSupervisionDayParoleParoleOrMedicalParole : Prop
   otherFactorCourtConsidersRelevant : Prop
   courtConsidersDegreeOfViolence : Prop
   courtConsidersThreatOfViolence : Prop
@@ -203,15 +203,15 @@ def CPASection60BailRiskFactorCatalogueCompliant
   (f.courtConsidersOffencePrevalence →
     f.prevalenceOfParticularOffenceTypeAvailable) ∧
   (f.courtConsidersPriorSchedule1OffenceWhileOnRelease →
-    f.priorSchedule1OffenceWhileOnBailOrCorrectionalSupervisionOrParole) ∧
+    f.priorSchedule1OffenceWhileOnBailOrCorrectionalSupervisionDayParoleParoleOrMedicalParole) ∧
   (f.courtConsidersPriorDomesticRelationshipOffenceWhileOnRelease →
-    f.priorDomesticRelationshipOffenceWhileOnBailOrCorrectionalSupervisionOrParole) ∧
+    f.priorDomesticRelationshipOffenceWhileOnBailOrCorrectionalSupervisionDayParoleParoleOrMedicalParole) ∧
   (f.courtConsidersPriorDVASection17_1aOffenceWhileOnRelease →
-    f.priorDVASection17_1aOffenceWhileOnBailOrCorrectionalSupervisionOrParole) ∧
+    f.priorDVASection17_1aOffenceWhileOnBailOrCorrectionalSupervisionDayParoleParoleOrMedicalParole) ∧
   (f.courtConsidersPriorPHASection18_1aOffenceWhileOnRelease →
-    f.priorPHASection18_1aOffenceWhileOnBailOrCorrectionalSupervisionOrParole) ∧
+    f.priorPHASection18_1aOffenceWhileOnBailOrCorrectionalSupervisionDayParoleParoleOrMedicalParole) ∧
   (f.courtConsidersPriorProtectiveOrderContraventionWhileOnRelease →
-    f.priorProtectiveOrderContraventionWhileOnBailOrCorrectionalSupervisionOrParole) ∧
+    f.priorProtectiveOrderContraventionWhileOnBailOrCorrectionalSupervisionDayParoleParoleOrMedicalParole) ∧
   (f.courtConsidersOtherFactor → f.otherFactorCourtConsidersRelevant)
 
 /-! ## CPA s 60(11)(a): Schedule 6 bail merits threshold
