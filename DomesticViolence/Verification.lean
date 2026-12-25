@@ -11185,6 +11185,92 @@ def section5bValidProviderLink : Section5BProviderDefinitionLink :=
       providesDvaElectronicCommunicationsService := True }
     directionGateway := section5bValidDirectionGateway }
 
+
+def section5bPrescribedDirectionFixture :
+    Section5BPrescribedDirectionDefinitionLink :=
+  { facts := {
+      prescribedDirectionIssued := True
+      providerCanBeServedInPrescribedManner := True
+      servedInPrescribedManner := True
+      courtOrdersAlternativeService := False
+      alternativeServiceFormSpecifiedByCourt := False }
+    directionForm := { providedForBySection19Regulation := True }
+    serviceManner := { providedForBySection19Regulation := True }
+    directionIdentity := 901
+    formDirectionIdentity := 901
+    directionRegulationIdentity := 1901
+    formRegulationIdentity := 1901
+    serviceEventIdentity := 902
+    serviceMannerEventIdentity := 902
+    serviceRegulationIdentity := 1902
+    mannerRegulationIdentity := 1902 }
+
+example : Section5BPrescribedDirectionDefinitionLinkedCompliant
+    section5bPrescribedDirectionFixture := by
+  simp [Section5BPrescribedDirectionDefinitionLinkedCompliant,
+    Section5BDirectionServiceCompliant, IsDvaPrescribed,
+    section5bPrescribedDirectionFixture]
+
+example : ¬ Section5BPrescribedDirectionDefinitionLinkedCompliant
+    { section5bPrescribedDirectionFixture with
+      directionForm := { providedForBySection19Regulation := False } } := by
+  simp [Section5BPrescribedDirectionDefinitionLinkedCompliant,
+    Section5BDirectionServiceCompliant, IsDvaPrescribed,
+    section5bPrescribedDirectionFixture]
+
+example : ¬ Section5BPrescribedDirectionDefinitionLinkedCompliant
+    { section5bPrescribedDirectionFixture with
+      serviceManner := { providedForBySection19Regulation := False } } := by
+  simp [Section5BPrescribedDirectionDefinitionLinkedCompliant,
+    Section5BDirectionServiceCompliant, IsDvaPrescribed,
+    section5bPrescribedDirectionFixture]
+
+example : ¬ Section5BPrescribedDirectionDefinitionLinkedCompliant
+    { section5bPrescribedDirectionFixture with
+      formDirectionIdentity := 903 } := by
+  simp [Section5BPrescribedDirectionDefinitionLinkedCompliant,
+    Section5BDirectionServiceCompliant, IsDvaPrescribed,
+    section5bPrescribedDirectionFixture]
+
+example : ¬ Section5BPrescribedDirectionDefinitionLinkedCompliant
+    { section5bPrescribedDirectionFixture with
+      serviceMannerEventIdentity := 903 } := by
+  simp [Section5BPrescribedDirectionDefinitionLinkedCompliant,
+    Section5BDirectionServiceCompliant, IsDvaPrescribed,
+    section5bPrescribedDirectionFixture]
+
+/-- If no direction is issued, neither prescribed-form nor service-manner
+evidence is activated. -/
+example : Section5BPrescribedDirectionDefinitionLinkedCompliant
+    { section5bPrescribedDirectionFixture with
+      facts := {
+        prescribedDirectionIssued := False
+        providerCanBeServedInPrescribedManner := True
+        servedInPrescribedManner := False
+        courtOrdersAlternativeService := False
+        alternativeServiceFormSpecifiedByCourt := False }
+      directionForm := { providedForBySection19Regulation := False }
+      serviceManner := { providedForBySection19Regulation := False } } := by
+  simp [Section5BPrescribedDirectionDefinitionLinkedCompliant,
+    Section5BDirectionServiceCompliant, IsDvaPrescribed,
+    section5bPrescribedDirectionFixture]
+
+/-- If ordinary prescribed service cannot be effected, court-ordered
+alternative service remains distinct and does not activate the ordinary
+prescribed-service-manner evidence gate. -/
+example : Section5BPrescribedDirectionDefinitionLinkedCompliant
+    { section5bPrescribedDirectionFixture with
+      facts := {
+        prescribedDirectionIssued := True
+        providerCanBeServedInPrescribedManner := False
+        servedInPrescribedManner := False
+        courtOrdersAlternativeService := True
+        alternativeServiceFormSpecifiedByCourt := True }
+      serviceManner := { providedForBySection19Regulation := False } } := by
+  simp [Section5BPrescribedDirectionDefinitionLinkedCompliant,
+    Section5BDirectionServiceCompliant, IsDvaPrescribed,
+    section5bPrescribedDirectionFixture]
+
 def section5bInfrastructureFixture : Section5BDisclosureInfrastructureLink :=
   { gateway := section5bValidDirectionGateway
     disclosure := {
