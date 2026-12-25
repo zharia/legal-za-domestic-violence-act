@@ -1743,3 +1743,8 @@ Exact-head full CI [51854827630](https://github.com/zharia/legal-za-domestic-vio
 ### U-028 — Form 19/Form 22 source provenance verification
 
 The source-evidence types and initial positive/negative fixtures have been added, but acceptance is pending exact-head CI. Remaining tests must reject substituted underlying application, direction, provider, service event and requested relief. The source packet must subsequently be composed into the s 5B(11)(a) response-time assessment; an abstract valid-extension predicate must not extend the deadline without the documentary Form 19/Form 22 chain. Source origin, authenticity, identity continuity, legal outcome and actual service remain distinct propositions.
+
+
+### U-028 — Form 19/Form 22 source identity regression verification
+
+The source packet now has negative regressions for wrong court artifact, application submission identity, service-return event identity and requested-relief mismatch. Exact-head CI is pending for `e25ccebc8caf35d57144d4f3a5a0ec5cf4abb1a8`. The earlier head's full Lean build passed, but its executable inventory had not completed at the time of this note. Direction/provider substitutions and direct outcome-identity mismatch remain to be checked explicitly.
