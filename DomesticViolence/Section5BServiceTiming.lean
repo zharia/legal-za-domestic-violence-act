@@ -2511,6 +2511,9 @@ def Section5BFailureToFurnishDocumentaryProvenanceLinked
     | none, none => True
     | some filing, some source =>
         Section5BProviderResponseSourceEvidenceLinked filing source ∧
+        Section5BProviderResponseTimelinessLinked
+          link.failure.failure.failure
+          link.failure.failure.calendar.serviceDateSerial source ∧
         filing.identityLink.directionIdentity =
           link.failure.failure.directionIdentity ∧
         filing.identityLink.providerIdentityInAffidavit =
