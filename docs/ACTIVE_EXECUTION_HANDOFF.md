@@ -1640,3 +1640,6 @@ Regulation 34's source join now also binds the identity inside each order, cost-
 ### Regulation 34 verification correction
 
 The initial source suite had forward references to later semantic fixtures; the new identity-to-artifact fields also needed fixture population. Relocated the suite after all Reg 34 semantic fixtures, populated all six identity correspondence fields and unfolded the base source fixture in the no-order theorem. Heads `195fab933960ccb3587886dfdcc1c0aebf122961` and `cd74fe20e088b346e99df68b20e14a26164f98b9`; exact-head CI pending.
+
+
+Regulation 34 now binds order/cost/means identities through the semantic join, source document, artifact and court-record copy. Three negative cases reject court-record identity substitution. Commits `df1bb029b07d6ca772427dafdbbd1dbd2ca2f167`, `f27f53f635f61929cafd24b667413d06d36bd667`, `2c500e3588c340a5f88c9411f812b783f91fe885`; exact-head CI pending.
