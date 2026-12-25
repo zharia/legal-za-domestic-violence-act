@@ -1777,3 +1777,7 @@ The earlier fixed ten-day branch incorrectly assumed every extension was the ful
 
 
 Regulation 21 source evidence now binds to the existing provider-list identity join, including the distinct Communications DG and Justice DG identities and the actual distribution mode. Regulation 22 source predicate syntax has been corrected. Exact-head verification remains pending under run [51856166602](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51856166602).
+
+### U-028 build correction — Regulation 22 refund evidence predicate
+
+The latest run [51856098495](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51856098495) exposed a pre-existing unmatched closing delimiter in the Regulation 22 refund source predicate. Corrected without changing semantics in `f3b25a7195122a3fa5b27d9d2f0bc6cf2c9df578`; exact-head CI pending.
