@@ -141,6 +141,79 @@ def CPASection60DVABailFactorAvailable
   f.pastConductShowsDispositionToOffendAgainstPersonInDomesticRelationship ∨
     f.pastConductShowsDispositionToCommitDVASection17_1aOffence
 
+/-! ## CPA s 60(5): complete risk-factor catalogue for the s 60(4)(a) inquiry
+
+The statute says the court may, where applicable, take these factors into
+account. The predicate therefore validates a factor when the court elects
+to consider it; it does not turn any factor into a mandatory finding. -/
+
+structure CPASection60BailRiskFactorCatalogueFacts where
+  accusedIdentity : Nat
+  degreeOfViolenceImplicitInChargeAvailable : Prop
+  threatOfViolenceMadeAvailable : Prop
+  resentmentAgainstVictimOrOtherPersonAlleged : Prop
+  dispositionToViolenceFromPastConductAvailable : Prop
+  dispositionToSchedule1OffenceFromPastConductAvailable : Prop
+  dispositionToDomesticRelationshipOffenceFromPastConductAvailable : Prop
+  dispositionToDVASection17_1aOffenceFromPastConductAvailable : Prop
+  dispositionToPHASection18_1aOffenceFromPastConductAvailable : Prop
+  dispositionToProtectiveOrderContraventionFromPastConductAvailable : Prop
+  prevalenceOfParticularOffenceTypeAvailable : Prop
+  priorSchedule1OffenceWhileOnBailOrCorrectionalSupervisionOrParole : Prop
+  priorDomesticRelationshipOffenceWhileOnBailOrCorrectionalSupervisionOrParole : Prop
+  priorDVASection17_1aOffenceWhileOnBailOrCorrectionalSupervisionOrParole : Prop
+  priorPHASection18_1aOffenceWhileOnBailOrCorrectionalSupervisionOrParole : Prop
+  priorProtectiveOrderContraventionWhileOnBailOrCorrectionalSupervisionOrParole : Prop
+  otherFactorCourtConsidersRelevant : Prop
+  courtConsidersDegreeOfViolence : Prop
+  courtConsidersThreatOfViolence : Prop
+  courtConsidersResentment : Prop
+  courtConsidersDispositionToViolence : Prop
+  courtConsidersSchedule1Disposition : Prop
+  courtConsidersDomesticRelationshipDisposition : Prop
+  courtConsidersDVASection17_1aDisposition : Prop
+  courtConsidersPHASection18_1aDisposition : Prop
+  courtConsidersProtectiveOrderContraventionDisposition : Prop
+  courtConsidersOffencePrevalence : Prop
+  courtConsidersPriorSchedule1OffenceWhileOnRelease : Prop
+  courtConsidersPriorDomesticRelationshipOffenceWhileOnRelease : Prop
+  courtConsidersPriorDVASection17_1aOffenceWhileOnRelease : Prop
+  courtConsidersPriorPHASection18_1aOffenceWhileOnRelease : Prop
+  courtConsidersPriorProtectiveOrderContraventionWhileOnRelease : Prop
+  courtConsidersOtherFactor : Prop
+
+def CPASection60BailRiskFactorCatalogueCompliant
+    (f : CPASection60BailRiskFactorCatalogueFacts) : Prop :=
+  (f.courtConsidersDegreeOfViolence →
+    f.degreeOfViolenceImplicitInChargeAvailable) ∧
+  (f.courtConsidersThreatOfViolence → f.threatOfViolenceMadeAvailable) ∧
+  (f.courtConsidersResentment → f.resentmentAgainstVictimOrOtherPersonAlleged) ∧
+  (f.courtConsidersDispositionToViolence →
+    f.dispositionToViolenceFromPastConductAvailable) ∧
+  (f.courtConsidersSchedule1Disposition →
+    f.dispositionToSchedule1OffenceFromPastConductAvailable) ∧
+  (f.courtConsidersDomesticRelationshipDisposition →
+    f.dispositionToDomesticRelationshipOffenceFromPastConductAvailable) ∧
+  (f.courtConsidersDVASection17_1aDisposition →
+    f.dispositionToDVASection17_1aOffenceFromPastConductAvailable) ∧
+  (f.courtConsidersPHASection18_1aDisposition →
+    f.dispositionToPHASection18_1aOffenceFromPastConductAvailable) ∧
+  (f.courtConsidersProtectiveOrderContraventionDisposition →
+    f.dispositionToProtectiveOrderContraventionFromPastConductAvailable) ∧
+  (f.courtConsidersOffencePrevalence →
+    f.prevalenceOfParticularOffenceTypeAvailable) ∧
+  (f.courtConsidersPriorSchedule1OffenceWhileOnRelease →
+    f.priorSchedule1OffenceWhileOnBailOrCorrectionalSupervisionOrParole) ∧
+  (f.courtConsidersPriorDomesticRelationshipOffenceWhileOnRelease →
+    f.priorDomesticRelationshipOffenceWhileOnBailOrCorrectionalSupervisionOrParole) ∧
+  (f.courtConsidersPriorDVASection17_1aOffenceWhileOnRelease →
+    f.priorDVASection17_1aOffenceWhileOnBailOrCorrectionalSupervisionOrParole) ∧
+  (f.courtConsidersPriorPHASection18_1aOffenceWhileOnRelease →
+    f.priorPHASection18_1aOffenceWhileOnBailOrCorrectionalSupervisionOrParole) ∧
+  (f.courtConsidersPriorProtectiveOrderContraventionWhileOnRelease →
+    f.priorProtectiveOrderContraventionWhileOnBailOrCorrectionalSupervisionOrParole) ∧
+  (f.courtConsidersOtherFactor → f.otherFactorCourtConsidersRelevant)
+
 /-! ## CPA s 60(11)(a): Schedule 6 bail merits threshold
 
 This is distinct from the Schedule 6 forum rule in CPA s 50(6)(c). -/
@@ -175,6 +248,7 @@ structure Section3CPASection60BailLink where
   bailConditions : CPASection60DVABailConditionFacts
   protectionOrderOnBail : CPASection60DVAProtectionOrderOnBailFacts
   affordability : CPASection60BailAffordabilityFacts
+  riskFactorCatalogue : CPASection60BailRiskFactorCatalogueFacts
 
 def Section3CPASection60BailLinkedCompliant
     (link : Section3CPASection60BailLink) : Prop :=
@@ -194,7 +268,10 @@ def Section3CPASection60BailLinkedCompliant
     CPASection60DVAProtectionOrderOnBailCompliant link.protectionOrderOnBail ∧
     link.execution.arrestedRespondentIdentity =
       link.affordability.accusedIdentity ∧
-    CPASection60BailAffordabilityCompliant link.affordability
+    CPASection60BailAffordabilityCompliant link.affordability ∧
+    link.execution.arrestedRespondentIdentity =
+      link.riskFactorCatalogue.accusedIdentity ∧
+    CPASection60BailRiskFactorCatalogueCompliant link.riskFactorCatalogue
 
 theorem section3_bail_link_requires_same_accused
     (link : Section3CPASection60BailLink)
@@ -393,5 +470,20 @@ theorem section3_bail_cancellation_requires_urgent_procedure_compliance
     (h : Section3CPASection68DVACancellationLinked link) :
     CPASection68DVAUrgentCancellationCompliant link.urgentProcedure :=
   h.2.2.2.2
+
+theorem section3_bail_link_requires_risk_catalogue_same_accused
+    (link : Section3CPASection60BailLink)
+    (h : Section3CPASection60BailLinkedCompliant link) :
+    link.execution.arrestedRespondentIdentity =
+      link.riskFactorCatalogue.accusedIdentity := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hIdentity, _⟩
+  exact hIdentity
+
+theorem section3_bail_link_requires_risk_catalogue_compliance
+    (link : Section3CPASection60BailLink)
+    (h : Section3CPASection60BailLinkedCompliant link) :
+    CPASection60BailRiskFactorCatalogueCompliant link.riskFactorCatalogue := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hCatalogue⟩
+  exact hCatalogue
 
 end DomesticViolenceAct
