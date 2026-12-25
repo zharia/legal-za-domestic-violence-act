@@ -30264,7 +30264,7 @@ example : CPA50CourtAppearanceDeadlineCompliant
       broughtByEndOfFirstCourtDay := True } := by
   simp [CPA50CourtAppearanceDeadlineCompliant,
     CPA50IllnessExtensionCompliant, CPA50TransitExtensionCompliant,
-    section3TestCPA50PostArrestFacts]
+    CPA50WithinOrdinaryCourtHours, section3TestCPA50PostArrestFacts]
 
 /-- CPA s 50(1)(d)(ii): illness-based extension requires the prosecutor,
 medical certificate and court-authorisation chain. -/
@@ -30281,7 +30281,7 @@ example : CPA50CourtAppearanceDeadlineCompliant
         courtSpecifiedPeriod := True } } := by
   simp [CPA50CourtAppearanceDeadlineCompliant,
     CPA50IllnessExtensionCompliant, CPA50TransitExtensionCompliant,
-    section3TestCPA50PostArrestFacts]
+    CPA50WithinOrdinaryCourtHours, section3TestCPA50PostArrestFacts]
 
 /-- CPA s 50(1)(d)(iii): the transit exception has its own cumulative
 jurisdiction, transit and deemed-expiry conditions. -/
@@ -30295,7 +30295,7 @@ example : CPA50CourtAppearanceDeadlineCompliant
         broughtByEndOfNextCourtDay := True } } := by
   simp [CPA50CourtAppearanceDeadlineCompliant,
     CPA50IllnessExtensionCompliant, CPA50TransitExtensionCompliant,
-    section3TestCPA50PostArrestFacts]
+    CPA50WithinOrdinaryCourtHours, section3TestCPA50PostArrestFacts]
 
 /-- Constitution s 35(1)(d) has its own first-court-day alternative. -/
 example : ConstitutionSection35CourtAppearanceCompliant
@@ -30420,10 +30420,12 @@ example : ¬ Section3ConstitutionalDetentionRightsLinkedCompliant
 
 
 /-- CPA s 50(2) ordinary court hours include 09:00. -/
-example : CPA50WithinOrdinaryCourtHours 540 := by decide
+example : CPA50WithinOrdinaryCourtHours 540 := by
+  norm_num [CPA50WithinOrdinaryCourtHours]
 
 /-- CPA s 50(2) ordinary court hours end before 16:00. -/
-example : ¬ CPA50WithinOrdinaryCourtHours 960 := by decide
+example : ¬ CPA50WithinOrdinaryCourtHours 960 := by
+  norm_num [CPA50WithinOrdinaryCourtHours]
 
 /-- A 48-hour appearance limit does not displace the separate requirement
 to act as soon as reasonably possible. -/
@@ -30433,7 +30435,7 @@ example : ¬ CPA50CourtAppearanceDeadlineCompliant
   simp [CPA50CourtAppearanceDeadlineCompliant,
     CPA50WithinOrdinaryCourtHours,
     CPA50IllnessExtensionCompliant, CPA50TransitExtensionCompliant,
-    section3TestCPA50PostArrestFacts]
+    CPA50WithinOrdinaryCourtHours, section3TestCPA50PostArrestFacts]
 
 /-- CPA s 50(1)(d)(i) also covers expiry on a non-ordinary court day even
 when the expiry time itself falls within ordinary court hours. -/
@@ -30446,7 +30448,7 @@ example : CPA50CourtAppearanceDeadlineCompliant
   simp [CPA50CourtAppearanceDeadlineCompliant,
     CPA50WithinOrdinaryCourtHours,
     CPA50IllnessExtensionCompliant, CPA50TransitExtensionCompliant,
-    section3TestCPA50PostArrestFacts]
+    CPA50WithinOrdinaryCourtHours, section3TestCPA50PostArrestFacts]
 
 /-- Constitution s 35(1)(d) uses the same non-ordinary-court-day
 alternative independently of the CPA s 50 record. -/
