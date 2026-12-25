@@ -1,0 +1,27 @@
+# Section 18B(2)(d) — typed scene-assistance coverage
+
+**Date:** 25 December 2026  
+**Source:** Domestic Violence Amendment Act 14 of 2021, s 24, GG 45824, printed folios 58–60; section 18B commenced 14 April 2023 under Proclamation R.117, GG 48419. Exact collation: `source/sections-18a-18b-exact-gazette-collation.md`.
+
+## Enacted requirement
+
+Section 18B(2)(d) requires directives to provide for assistance to complainants and affected children from SAPS members or peace officers attending a domestic-violence incident.
+
+## Formalisation
+
+Replaced four independent Boolean fields with a typed inventory over the two statutory responder classes (SAPS member, peace officer) and two recipient classes (complainant, affected child). The required set is the four Cartesian combinations.
+
+The coverage predicate requires the route list to have the required cardinality, every required responder/recipient pair to occur, and every listed route to specify assistance. This makes route order irrelevant while rejecting omissions and duplicate substitutions. It does not invent the nature, level, timing or service standard of assistance beyond the enacted subject matter.
+
+## Regression coverage
+
+- Positive: all four combinations.
+- Negative: missing peace-officer/affected-child route.
+- Negative: duplicate route substituted for a missing combination.
+- Negative: route present but assistance not specified.
+
+The model concerns the contents required of directives, not proof that a responder attended a particular incident or that assistance was actually delivered. It does not assert that SAPS members and peace officers are the same legal class.
+
+## Verification
+
+Exact-head full CI pending.

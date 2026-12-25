@@ -2447,3 +2447,7 @@ Section18BOperationalContent.directiveSetIdentity must equal Section18BJointIssu
 ## Proof elaboration correction — 25 December 2026
 
 The executable inventory now reduces the positive route-coverage fixture by explicit simplification rather than asking Lean to synthesize a generic Decidable instance for the full proposition. The fixed finite subject list and Boolean evidence fold are unfolded directly. The previous run had already passed the remaining route coverage regressions and operational-content simplifications; this was the sole reported failure. Exact-head CI pending.
+
+## Section 18B(2)(d) — scene-assistance route traceability (25 December 2026)
+
+Section18BSceneAssistanceComplete requires all four responder/recipient pairs under s 18B(2)(d): SAPS member/complainant, SAPS member/affected child, peace officer/complainant and peace officer/affected child. The route inventory rejects omission, duplicate substitution and unspecified assistance. Source: `source/section-18b-2-d-scene-assistance-coverage-2026-12-25.md`. Exact-head full CI pending.

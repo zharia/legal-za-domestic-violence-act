@@ -12367,10 +12367,11 @@ def section18bTestOperationalContent : Section18BOperationalContent :=
       protectiveMannerForThoseComplainantsSpecified := True }
     adultServices := { servicesForAdultComplainantSpecified := True }
     sceneAssistance := {
-      sapsAssistanceToComplainantSpecified := True
-      sapsAssistanceToAffectedChildrenSpecified := True
-      peaceOfficerAssistanceToComplainantSpecified := True
-      peaceOfficerAssistanceToAffectedChildrenSpecified := True }
+      routes := [
+        { responder := .sapsMember, recipient := .complainant, assistanceSpecified := true },
+        { responder := .sapsMember, recipient := .affectedChild, assistanceSpecified := true },
+        { responder := .peaceOfficer, recipient := .complainant, assistanceSpecified := true },
+        { responder := .peaceOfficer, recipient := .affectedChild, assistanceSpecified := true }] }
     publicEducation := {
       provisionsOfActExplained := True
       relevantFunctionaryObligationsExplained := True
@@ -12426,21 +12427,41 @@ example : ¬ Section18BOperationalContentComplete
     Section18BShelterGovernanceComplete, Section18BRiskAssessmentComplete,
     Section18BDisciplineComplete, section18bTestOperationalContent]
 
-/-- Missing peace-officer assistance to affected children defeats
+/-- Omitting one responder/recipient combination defeats
 s 18B(2)(d) content. -/
 example : ¬ Section18BOperationalContentComplete
     { section18bTestOperationalContent with
       sceneAssistance := {
-        section18bTestOperationalContent.sceneAssistance with
-        peaceOfficerAssistanceToAffectedChildrenSpecified := False } } := by
+        routes := [
+          { responder := .sapsMember, recipient := .complainant, assistanceSpecified := true },
+          { responder := .sapsMember, recipient := .affectedChild, assistanceSpecified := true },
+          { responder := .peaceOfficer, recipient := .complainant, assistanceSpecified := true }] } } := by
   simp [Section18BOperationalContentComplete,
     Section18BVulnerableServicesComplete, Section18BAdultServicesComplete,
-    Section18BSceneAssistanceComplete, Section18BPublicEducationComplete,
-    Section18BComplaintInstitutionCoverageComplete,
-    section18BRequiredComplaintSubjects,
-    section18bTestComplaintInstitutionRoutes,
+    Section18BSceneAssistanceComplete, section18BRequiredSceneAssistanceRoutes,
+    Section18BPublicEducationComplete, Section18BComplaintInstitutionCoverageComplete,
+    section18BRequiredComplaintSubjects, section18bTestComplaintInstitutionRoutes,
     Section18BShelterGovernanceComplete, Section18BRiskAssessmentComplete,
     Section18BDisciplineComplete, section18bTestOperationalContent]
+
+/-- A duplicated responder/recipient pair cannot substitute for the
+missing peace-officer/affected-child route. -/
+example : ¬ Section18BSceneAssistanceComplete {
+    routes := [
+      { responder := .sapsMember, recipient := .complainant, assistanceSpecified := true },
+      { responder := .sapsMember, recipient := .affectedChild, assistanceSpecified := true },
+      { responder := .peaceOfficer, recipient := .complainant, assistanceSpecified := true },
+      { responder := .peaceOfficer, recipient := .complainant, assistanceSpecified := true }] } := by
+  simp [Section18BSceneAssistanceComplete, section18BRequiredSceneAssistanceRoutes]
+
+/-- A required route without specified assistance is incomplete. -/
+example : ¬ Section18BSceneAssistanceComplete {
+    routes := [
+      { responder := .sapsMember, recipient := .complainant, assistanceSpecified := true },
+      { responder := .sapsMember, recipient := .affectedChild, assistanceSpecified := true },
+      { responder := .peaceOfficer, recipient := .complainant, assistanceSpecified := true },
+      { responder := .peaceOfficer, recipient := .affectedChild, assistanceSpecified := false }] } := by
+  simp [Section18BSceneAssistanceComplete, section18BRequiredSceneAssistanceRoutes]
 
 /-- Omitting one of the three complaint-subject classes defeats
 s 18B(2)(e) coverage. -/

@@ -6114,3 +6114,7 @@ The integrated compliance predicate now binds operational content to the same jo
 ## Proof elaboration correction — 25 December 2026
 
 The executable inventory now reduces the positive route-coverage fixture by explicit simplification rather than asking Lean to synthesize a generic Decidable instance for the full proposition. The fixed finite subject list and Boolean evidence fold are unfolded directly. The previous run had already passed the remaining route coverage regressions and operational-content simplifications; this was the sole reported failure. Exact-head CI pending.
+
+## Section 18B(2)(d) — typed scene-assistance coverage (25 December 2026)
+
+The s 18B(2)(d) content model now enumerates both responder classes and both recipient classes as four required routes. It rejects missing combinations, duplicate substitutions and routes without specified assistance. It does not add protocols, time limits or service levels absent from the enacted text. Exact-head full CI pending. Source: `source/section-18b-2-d-scene-assistance-coverage-2026-12-25.md`.

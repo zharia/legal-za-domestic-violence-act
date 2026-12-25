@@ -312,19 +312,43 @@ structure Section18BAdultServices where
 def Section18BAdultServicesComplete (f : Section18BAdultServices) : Prop :=
   f.servicesForAdultComplainantSpecified
 
-/-- Section 18B(2)(d): scene assistance must address both the complainant
-and affected children, and both statutory responder classes. -/
+/-- Responder classes expressly named in s 18B(2)(d). -/
+inductive Section18BSceneResponder
+  | sapsMember
+  | peaceOfficer
+  deriving DecidableEq, Repr
+
+/-- Recipient classes expressly named in s 18B(2)(d). -/
+inductive Section18BSceneRecipient
+  | complainant
+  | affectedChild
+  deriving DecidableEq, Repr
+
+/-- A directive must specify assistance for each responder/recipient
+combination in s 18B(2)(d). -/
+structure Section18BSceneAssistanceRoute where
+  responder : Section18BSceneResponder
+  recipient : Section18BSceneRecipient
+  assistanceSpecified : Bool
+
+def section18BRequiredSceneAssistanceRoutes :
+    List (Section18BSceneResponder × Section18BSceneRecipient) :=
+  [(.sapsMember, .complainant),
+   (.sapsMember, .affectedChild),
+   (.peaceOfficer, .complainant),
+   (.peaceOfficer, .affectedChild)]
+
+/-- Typed scene-assistance inventory. Four combinations are required:
+SAPS member/peace officer × complainant/affected child. Route order is
+irrelevant; omissions and duplicate substitutions are rejected. -/
 structure Section18BSceneAssistance where
-  sapsAssistanceToComplainantSpecified : Prop
-  sapsAssistanceToAffectedChildrenSpecified : Prop
-  peaceOfficerAssistanceToComplainantSpecified : Prop
-  peaceOfficerAssistanceToAffectedChildrenSpecified : Prop
+  routes : List Section18BSceneAssistanceRoute
 
 def Section18BSceneAssistanceComplete (f : Section18BSceneAssistance) : Prop :=
-  f.sapsAssistanceToComplainantSpecified ∧
-  f.sapsAssistanceToAffectedChildrenSpecified ∧
-  f.peaceOfficerAssistanceToComplainantSpecified ∧
-  f.peaceOfficerAssistanceToAffectedChildrenSpecified
+  f.routes.length = section18BRequiredSceneAssistanceRoutes.length ∧
+    section18BRequiredSceneAssistanceRoutes.all (fun key =>
+      decide (key ∈ f.routes.map (fun route => (route.responder, route.recipient)))) = true ∧
+    f.routes.all (fun route => route.assistanceSpecified) = true
 
 /-- The three complaint-subject classes expressly named in
 s 18B(2)(e). A single institution may serve more than one class; the Act

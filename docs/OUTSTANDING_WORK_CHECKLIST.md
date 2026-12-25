@@ -2380,3 +2380,7 @@ Section18BOperationalContent now carries the directive-set identity, and Section
 ## Proof elaboration correction — 25 December 2026
 
 The executable inventory now reduces the positive route-coverage fixture by explicit simplification rather than asking Lean to synthesize a generic Decidable instance for the full proposition. The fixed finite subject list and Boolean evidence fold are unfolded directly. The previous run had already passed the remaining route coverage regressions and operational-content simplifications; this was the sole reported failure. Exact-head CI pending.
+
+## Section 18B(2)(d) — typed scene-assistance coverage (25 December 2026)
+
+Replaced four independent Boolean fields with a typed inventory of the four statutory combinations: SAPS member/peace officer × complainant/affected child. Exact finite coverage rejects omissions and duplicate substitutions; every route must specify assistance. Positive/negative regressions added. Exact-head full CI pending. Source: `source/section-18b-2-d-scene-assistance-coverage-2026-12-25.md`.

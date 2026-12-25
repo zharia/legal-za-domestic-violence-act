@@ -1,3 +1,9 @@
+## Latest formalisation increment — section 18B(2)(d) scene-assistance coverage (25 December 2026)
+
+The four scene-assistance categories are now represented as a typed responder/recipient inventory: SAPS member or peace officer, assisting complainant or affected child. The model requires all four combinations, rejects omissions and duplicate substitutions, and rejects a route with no assistance specified. It does not invent assistance protocols or service levels. Exact-head full CI pending.
+
+Source note: [section 18B(2)(d) typed scene-assistance coverage](source/section-18b-2-d-scene-assistance-coverage-2026-12-25.md).
+
 ## Latest formalisation increment — section 18B directive-set continuity (25 December 2026)
 
 The integrated section 18B predicate now binds the operational-content record to the same joint directive-set identity as the five departmental issuers and consultation records. This closes a cross-set substitution gap: complete content from an unrelated directive set can no longer be paired with valid issuer and consultation evidence. A negative regression rejects a mismatched content-set identity. Identity remains a correlation token, not authentication. Exact-head full CI pending.

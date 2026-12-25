@@ -1074,3 +1074,5 @@ The pinned core Lean environment does not provide a decidable procedure for the 
 ## Proof elaboration correction — 25 December 2026
 
 The executable inventory now reduces the positive route-coverage fixture by explicit simplification rather than asking Lean to synthesize a generic Decidable instance for the full proposition. The fixed finite subject list and Boolean evidence fold are unfolded directly. The previous run had already passed the remaining route coverage regressions and operational-content simplifications; this was the sole reported failure. Exact-head CI pending.
+
+**U-003 statutory-content refinement — section 18B(2)(d), 25 December 2026:** scene assistance is now a typed four-route inventory over the two statutory responder classes and two recipient classes. Positive/negative regressions reject missing combinations, duplicate substitution and unspecified assistance. Exact-head full CI pending. No operational protocol or service level is inferred. Source: `source/section-18b-2-d-scene-assistance-coverage-2026-12-25.md`.
