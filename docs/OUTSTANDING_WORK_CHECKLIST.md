@@ -3682,84 +3682,26 @@ Add a source-evidence layer that separately identifies the Form 34 affidavit and
 
 ### T — Regulations 21–22 operational source evidence
 
-- [ ] Regulation 21: link actual provider-list version, publication artifact/capture, change notice and DG distribution evidence.
-- [ ] Regulation 22: link Form 28 refund order, underlying State-payment evidence, recipient/amount and refund payment/receipt where available.
+- [x] Extend the existing Act-linked Regulation 21 provider-list join; remove the superseded duplicate model.
+- [x] Link provider-list identity/version/content to Act s 5B(8) facts.
+- [x] Link Communications DG website ownership, archived publication capture and list artifact.
+- [x] Link list/version distribution to Justice DG and actual email or hand-delivery evidence.
+- [x] Model provider-change notice conditionally; require written notice evidence when particulars change.
+- [x] Preserve explicit absence of notice/artifacts when no particulars changed.
+- [x] Regulation 21 website-owner-to-Communications-DG link passed exact-head CI 51867081738.
+- [ ] Exact-head CI for archived publication-capture-to-exact-website identity and negative substitution test (51867286177).
 
+- [x] Regulation 22 Form 28 and State-payment source packet passed exact-head CI 51866879550, 51866913659.
+- [x] Require explicit absence of Form 28 source packet when no refund order is made.
+- [x] Distinguish order issuance from actual refund payment.
+- [x] Preserve no-refund-to-State and order-issued/not-yet-paid routes without fabricated payment records.
+- [x] Require payment record, artifact and transaction identities when refund payment is observed.
+- [x] Bind amount, recipient, source origin and authenticity to the order/payment evidence.
+- [x] Negative tests reject missing payment identities and substituted Form 28/payment-record identities.
 
-### T — Regulations 21–22 operational source evidence
+### U — Section 5B(11)(a) documentary chain
 
-- [x] Extend the existing Act-linked Reg 21 source model rather than create a parallel join.
-- [x] Link list/version, publication capture, distribution to Justice DG and actual email/hand-delivery evidence.
-- [x] Link conditional provider-change notice, amendment identity and Act s 5B(8) list content.
-- [x] Add detailed Form 28/State-payment document, artifact and record correspondence.
-- [x] Keep actual refund payment optional and prohibit it on no-refund-to-State.
-- [ ] Exact-head CI for runs `51864175572`–`51864326924`.
+- [ ] Extend the direction/service/transmission evidence chain without treating an attempt as proof of delivery or reading.
+- [ ] Link provider response evidence to the relevant direction, service event, content, provider and court record.
+- [ ] Preserve explicit absence where no notification or response event occurred.
 
-
-### T — Regulation 21–22 verification correction
-
-- [x] Remove superseded duplicate Regulation 22 source structure and six obsolete fixture examples.
-- [x] Make Form 28 source evidence conditional on an order actually being made.
-- [x] Require explicit `none` when no refund order exists; reject a source packet on the no-order route.
-- [ ] Exact-head CI for `51865546945` and `51865611884`.
-
-
-- [x] Populate Regulation 21 list-level source-origin and authenticity evidence in the valid fixture.
-- [x] Add explicit no-particulars-change route with no provider notice/artifacts.
-- [x] Reject a fabricated provider-change notice where no particulars changed.
-- [ ] Exact-head CI for the latest Regulation 21/22 source and scenario refinements.
-
-
-- [x] Corrected Regulation 21/22 source model and fixture baseline passed exact-head CI `51865815667`.
-- [x] Add Reg 21 no-particulars-change/no-notice route and fabricated-notice negative test.
-- [x] Add Reg 22 no-refund-to-State route and reject fabricated refund-payment evidence.
-- [x] Add Reg 22 negative court-record Form 28 identity and payment-record artifact identity tests.
-- [ ] Exact-head CI for the later scenario/test commits (`7bf0a779e19ba3704fb812d128e5fe18e492bbce`, `624417d7b329c3dcc92dbb94b3315baf483a1212`).
-
-
-- [x] Regulation 21 no-change/absent-notice tests passed exact-head CI `51865914090`.
-- [x] Add Reg 22 negative tests for observed refund payments missing payment record or artifact identity.
-- [ ] Exact-head CI for `42f97aea44878c7118d3021148b8f02cb1aae3df`.
-
-
-- [x] Distinguish refund order issued from actual refund payment made.
-- [x] Require all refund-payment identifiers and provenance flags absent when no payment occurred.
-- [x] Add positive not-yet-paid and negative stray-provenance regressions.
-- [ ] Exact-head CI for `49c6d7d88783b771e0b64898e02aec0db791eb24` and `98bfb46bbfc1250dc5ee5944793145591333c05f`.
-
-
-- [x] Correct Reg 22 no-refund proof reduction by explicitly unfolding the join fixture.
-- [ ] Exact-head CI for `517acdba197c4d3fd67440784fdb8059de3b2222`.
-
-
-- [x] Require a distinct transaction identity for an observed refund payment.
-- [x] Require transaction identity absent where payment has not occurred.
-- [x] Add negative missing-transaction regression and update all fixtures.
-- [ ] Exact-head CI for `80238eed1215cabbd4f24d6d12806d4b3aa1625e`, `a9a47d686c03c15933f19adf57269f7eb9184920`, `a17512440df84cad848c1c116397da7dcdcb21b3`.
-
-
-- [x] Remove Reg 22 no-refund forward reference by declaring a source-specific join fixture before its source tests.
-- [x] Use that fixture in both positive and negative no-refund proofs.
-- [ ] Exact-head CI for `2d9eb7a51269407348d7e5020db35952a1f085eb` and `1acf0ca678d8dd276c6574766f14f9c57602bcda`.
-
-
-- [x] Bind Regulation 21 publication website owner to Communications DG identity.
-- [x] Reject substituted website-owner identity.
-- [ ] Exact-head CI for `8d491608501cecb6831bd971e431e3944f8c3aff` and `24ea60cddd7ce4c5d301dde2e4cfc935b950c33c`.
-
-
-### Accepted Regulation 22 source provenance
-
-- [x] Form 28 and State-payment source packet exact-head CI `51866879550`, `51866913659` passed.
-- [x] Explicit no-order, no-refund-to-State and order-issued/not-yet-paid routes verified.
-- [x] Observed refund requires payment record, artifact and transaction identities, amount/recipient match and provenance/authenticity evidence.
-- [x] Negative incomplete-payment and identity-substitution regressions passed.
-
-
-- [x] Bind Regulation 21 archived publication capture to exact website identity.
-- [x] Reject a capture referring to a different website.
-- [ ] Exact-head CI for `4428f28693913f682d3348e7cb0e6284bc8b6c3c` and `7e4b4069f16b872b4825ecff855d26effa9d5d9a`.
-
-
-- [x] Regulation 21 website-owner-to-Communications-DG correspondence passed `51867081738`.
-- [ ] Exact-head CI for archived capture-to-website identity (`51867286177`).
