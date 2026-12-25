@@ -3754,3 +3754,8 @@ Add a source-evidence layer that separately identifies the Form 34 affidavit and
 - [x] Explicit no-order, no-refund-to-State and order-issued/not-yet-paid routes verified.
 - [x] Observed refund requires payment record, artifact and transaction identities, amount/recipient match and provenance/authenticity evidence.
 - [x] Negative incomplete-payment and identity-substitution regressions passed.
+
+
+- [x] Bind Regulation 21 archived publication capture to exact website identity.
+- [x] Reject a capture referring to a different website.
+- [ ] Exact-head CI for `4428f28693913f682d3348e7cb0e6284bc8b6c3c` and `7e4b4069f16b872b4825ecff855d26effa9d5d9a`.
