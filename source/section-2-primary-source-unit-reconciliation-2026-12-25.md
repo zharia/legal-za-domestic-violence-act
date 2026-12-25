@@ -5,7 +5,7 @@
 
 ## Controlling text and amendment operation
 
-The principal Act is the Domestic Violence Act 116 of 1998, GG 19537. Section 2 is a single unnumbered operative opening clause followed by paragraphs (a), (b) and (c). The opening clause identifies the duty-holder and the temporal/incident trigger; it is not a separate subsection.
+The principal Act is the Domestic Violence Act 116 of 1998, GG 19537. The exact original wording, Act 14/2021 substitution markup and current transcription have already been collated in `source/section-2-exact-gazette-collation.md`, using the original Gazette (GG 19537, printed p. 6) and amending Gazette (GG 45824, printed p. 18). This note is the B1 hierarchy/legal-effect disposition layered on that A1 collation; it does not repeat or supersede it. Section 2 is a single unnumbered operative opening clause followed by paragraphs (a), (b) and (c). The opening clause identifies the duty-holder and the temporal/incident trigger; it is not a separate subsection.
 
 The later amendment operation is precisely limited. Section 3 of the Domestic Violence Amendment Act 14 of 2021 amends DVA section 2 **by substituting paragraph (c)**. It does not substitute the whole section and does not amend paragraphs (a) or (b). The amendment's general commencement is 14 April 2023 under Proclamation R.117 of 2023. The effective version is therefore:
 
@@ -40,7 +40,8 @@ This reconciliation confirms source hierarchy and the paragraph (c) temporal ove
 
 ## Primary authorities
 
-- Domestic Violence Act 116 of 1998, GG 19537, section 2 (principal Act; see also the official Justice consolidation, section 2, which carries the amendment annotation): https://www.justice.gov.za/legislation/acts/1998-116.pdf
+- Domestic Violence Act 116 of 1998, GG 19537, printed p. 6: https://www.gov.za/sites/default/files/gcis_document/201409/a116-980.pdf
+- Existing exact source collation: `source/section-2-exact-gazette-collation.md`.
 - Domestic Violence Amendment Act 14 of 2021, GG 45824, section 3, printed folio 18: https://www.justice.gov.za/legislation/acts/2021-014.pdf
 - Proclamation R.117 of 2023, GG 48419, 14 April 2023: https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571proc117-DVAA-Commencement.pdf
 
