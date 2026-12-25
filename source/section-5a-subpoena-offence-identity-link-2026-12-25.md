@@ -27,3 +27,8 @@ Positive same-person/same-subpoena case; wrong subpoenaed-person identity; wrong
 ## CI status
 
 Code head `8609c8a0600ca95616e1af0a1f5f33859af78e60`; exact-head full CI [run 51819827563](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51819827563) was queued when this note was prepared. Do not mark accepted until the executable model inventory passes.
+
+
+## Accepted implementation
+
+Exact-head full CI passed for code head `8609c8a0600ca95616e1af0a1f5f33859af78e60` in [run 51819827563](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51819827563), including whitespace, proof-hole scan, Lake resolution, full Lean build and executable model inventory. U-101 is resolved for the subpoena-to-offence identity link. This does not prove service, receipt, culpability or an actual offence.
