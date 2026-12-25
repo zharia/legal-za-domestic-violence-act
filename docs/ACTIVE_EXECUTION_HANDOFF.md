@@ -1232,3 +1232,8 @@ Added a first typed model for failure to comply with an original s 5B(6)(a) remo
 
 
 **Section 5B(11)(a) identity increment accepted:** exact-head full CI [51837372543](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51837372543) passed for code head `90576f354a81a73c82ec4e1c08abcea491e249f2`, including executable model inventory. The identity-bound offence route now joins direction provider, served provider, assessed provider and provider/employee actor qualification. Next work: strengthen s 5B(11)(c) with explicit order-issuance/communication/provider event continuity, then perform a documentary provenance audit across all four s 5B(11) offence routes and close the form/service/provider-list/costs scenario matrix. Do not treat U-028 as closed.
+
+
+## 25 December 2026 — active subsection 5B(11)(c) event-identity join
+
+Added `Section5BRemovalCommandEventIdentityLink` in `DomesticViolence/ElectronicCommunications.lean`. It joins the original order/provider nexus to the s 17(3) compliance assessment and enforces operative-order, communication, provider and recipient continuity; variations must point to the original order and must not be set-asides. Regressions cover original and variation paths plus mismatched communication/provider/variation parent. Exact-head CI pending. If accepted, next refine the original order-issuance record into a first-class typed event (not detached identity tokens), then audit the statutory source and evidence provenance across s 5B(11)(a)-(d).
