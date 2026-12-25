@@ -698,6 +698,7 @@ structure Section19LegalAidScopeFacts where
   recipientIdentity : Nat
   disabilityEvidence : Option (Nat × DisabilityStatus)
   childAgeEvidence : Option (Nat × Nat)
+  olderPersonEvidence : Option (Nat × OlderPersonStatus)
   complainantEvidence : Option ComplainantDefinitionAssessment
   respondentEvidence : Option RespondentDefinitionAssessment
   appropriateCase : Prop
@@ -732,6 +733,21 @@ def Section19LegalAidChildRecipientQualified
       | none => False
   | _ => True
 
+/-- The s 19(1)(c) older-person recipient route consumes the
+Older Persons Act qualification through the established external-law
+interface. Identity is bound to the same legal-aid recipient; no age
+threshold is invented in the DVA model. -/
+def Section19LegalAidOlderPersonRecipientQualified
+    (f : Section19LegalAidScopeFacts) : Prop :=
+  match f.recipient with
+  | .olderPerson =>
+      match f.olderPersonEvidence with
+      | some (evidenceIdentity, status) =>
+          evidenceIdentity = f.recipientIdentity ∧
+            status.qualifiesUnderOlderPersonsAct
+      | none => False
+  | _ => True
+
 /-- The s 19(1)(c) complainant route consumes the DVA complainant definition
 for the same recipient identity. -/
 def Section19LegalAidComplainantRecipientQualified
@@ -763,6 +779,7 @@ def Section19LegalAidWithinPower
     f.assistsWithProtectionOrderApplication ∧
     Section19LegalAidDisabilityRecipientQualified f ∧
     Section19LegalAidChildRecipientQualified f ∧
+    Section19LegalAidOlderPersonRecipientQualified f ∧
     Section19LegalAidComplainantRecipientQualified f ∧
     Section19LegalAidRespondentRecipientQualified f
 
