@@ -1209,9 +1209,9 @@ def section5BFalseAffidavitChallengeProvenanceFixture :
       actorProviderIdentity := 501
       deponentIdentity := 501
       deponentIdentityInAffidavit := 501
-      affidavitIdentity := 7003
-      affidavitIdentityInCourtRecord := 7003
-      affidavitIdentityInContextRecord := 7003 }
+      affidavitIdentity := 2450
+      affidavitIdentityInCourtRecord := 2450
+      affidavitIdentityInContextRecord := 2450 }
 
 def section5BFalseAffidavitAdditionalEvidenceProvenanceFixture :
     Section5BFalseAffidavitDocumentIdentityLink :=
@@ -1225,9 +1225,9 @@ def section5BFalseAffidavitAdditionalEvidenceProvenanceFixture :
       contextInCourtRecord := .additionalEvidence 2301 2401 2501 820 501
       providerIdentity := 501
       actorProviderIdentity := 501
-      affidavitIdentity := 7004
-      affidavitIdentityInCourtRecord := 7004
-      affidavitIdentityInContextRecord := 7004
+      affidavitIdentity := 2601
+      affidavitIdentityInCourtRecord := 2601
+      affidavitIdentityInContextRecord := 2601
       deponentIdentity := 502
       deponentIdentityInAffidavit := 502
       actorIdentity := 502
