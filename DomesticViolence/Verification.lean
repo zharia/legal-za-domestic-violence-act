@@ -12887,27 +12887,31 @@ example : ¬ Section18BShelterGovernanceComplete {
   simp [Section18BShelterGovernanceComplete,
     Section18BShelterStandardsComplete, Section18BShelterMinimumConditionsComplete]
 
-/-- The complete fixture satisfies both shelter governance limbs.
-This named proof is also used by the integrated operational-content inventory. -/
-@[simp] theorem section18bTestShelterGovernanceComplete :
-    Section18BShelterGovernanceComplete
-      section18bTestOperationalContent.shelterGovernance := by
+/-- The literal shelter fixture satisfies both governance limbs. This
+simp theorem covers the reduced record form emitted by the integrated model
+inventory after fixture projections are unfolded. -/
+@[simp] theorem section18bTestShelterGovernanceLiteralComplete :
+    Section18BShelterGovernanceComplete {
+      designationOfAccreditedSheltersSpecified := True
+      serviceScopeIdentities := [501]
+      serviceStandards := [
+        { serviceScopeIdentity := 501, standardIdentity := 601, contentSpecified := true }]
+      minimumConditions := [
+        { serviceScopeIdentity := 501, conditionIdentity := 701, contentSpecified := true }] } := by
   unfold Section18BShelterGovernanceComplete
   constructor
   · trivial
   constructor
   · unfold Section18BShelterStandardsComplete
-    constructor
-    · decide
-    constructor
-    · decide
-    · decide
+    decide
   · unfold Section18BShelterMinimumConditionsComplete
-    constructor
-    · decide
-    constructor
-    · decide
-    · decide
+    decide
+
+theorem section18bTestShelterGovernanceComplete :
+    Section18BShelterGovernanceComplete
+      section18bTestOperationalContent.shelterGovernance := by
+  simpa [section18bTestOperationalContent] using
+    section18bTestShelterGovernanceLiteralComplete
 
 example : Section18BShelterGovernanceComplete
     section18bTestOperationalContent.shelterGovernance :=

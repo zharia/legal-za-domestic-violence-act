@@ -2541,3 +2541,7 @@ The first shelter-scope CI attempt exposed two verification-fixture issues, not 
 ## Section 18B shelter proof projection refinement — 25 December 2026
 
 The next executable-inventory run isolated the remaining shelter proof issue: the service-scope predicates were not being reduced by the broad integrated `simp` calls. A named, independently proved shelter-governance theorem now discharges the concrete service-scope fixture by computation and is registered as a simplification theorem for the integrated directive tests. The direct shelter negative tests continue to unfold the predicates and test missing/orphaned requirements. Exact-head full CI pending.
+
+## Section 18B shelter literal-fixture simp correction — 25 December 2026
+
+The inventory expands the operational-content fixture to a literal shelter-governance record before simplification, so a simp theorem stated only for the fixture projection did not match the residual goal. The regression now proves and registers the exact literal record as a simp theorem, then derives the projection theorem from it. This preserves the model and makes the integrated proof's reduction path explicit. Exact-head full CI pending.
