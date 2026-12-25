@@ -28378,7 +28378,7 @@ example :
 
 /-! ## Section 17(1) — offence-class to penalty-band selection -/
 
-/-- The s 7 order-breach offence receives the distinct five-/ten-year
+/-- The s 7 order-breach offence receives the distinct five-year and ten-year
 penalty bands, including the repeat-conviction prohibition on both modes. -/
 example :
     Section17Subsection1PenaltyFor
@@ -28389,7 +28389,7 @@ example :
         ⟨120,true,true,false⟩ := by
   decide
 
-/-- The publication offence is assigned the shared two-/four-year
+/-- The publication offence is assigned the shared two-year and four-year
 paragraphs (b)-(d) bands, not the aggravated paragraph (a) band. -/
 example :
     Section17Subsection1PenaltyFor
