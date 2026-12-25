@@ -2683,7 +2683,7 @@ The s 17(1)(b) model now uses `Section17IdentityPublicationEvent`, binding the a
 | Source provision | Lean declaration | Coverage / status |
 |---|---|---|
 | CPA s 60(11B)(a)(i) | `CPASection60_11B_DisclosureFacts.previousConvictionStatusDisclosed` | Prior-conviction status; implemented, exact-head CI running |
-| CPA s 60(11B)(a)(ii) | `pendingChargesStatusDisclosed`, `bailStatusForPendingChargesDisclosed` | Pending charges and, conditionally, bail status only where charges are pending; implemented, exact-head CI pending |
+| CPA s 60(11B)(a)(ii) | `pendingChargesStatusDisclosed`, `bailStatusForPendingChargesDisclosed` | Pending charges and, conditionally, bail status only where charges are pending; implemented; exact-head full CI [51806632489](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51806632489) passed |
 | CPA s 60(11B)(a)(iii) | DVA, PHA and similar-order fields in `CPASection60_11B_DisclosureFacts` | DVA s 5/s 6, PHA s 3/s 9 and other-law similar orders; whether issued and, conditionally, whether still in force; implemented, exact-head CI running |
 | CPA s 60(11B)(a)(iv) | Four distinct correctional-status disclosure fields | Correctional supervision, day parole, parole and medical parole; implemented, exact-head CI running |
 | CPA s 60(11B)(b) | `cpa_60_11b_counsel_submission_requires_accused_declaration` | Written/oral counsel submission requires court to require accused declaration; implemented, exact-head CI running |
