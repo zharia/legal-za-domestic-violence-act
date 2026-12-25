@@ -30192,6 +30192,7 @@ example : Section3PostArrestProcedureLinkedCompliant
   exact ⟨hExecution, by rfl, by rfl,
     by simp [CPA50PostArrestProcedureCompliant,
       CPA50InitialPostArrestCompliant,
+      CPA50Schedule6BailForumCompliant, CPA50BailPostponementCompliant,
       CPA50CourtAppearanceDeadlineCompliant,
       CPA50IllnessExtensionCompliant, CPA50TransitExtensionCompliant,
       CPA50FirstAppearanceCompliant, CPA50WithinOrdinaryCourtHours,
@@ -30594,5 +30595,84 @@ example : ¬ CPA50PostArrestProcedureCompliant
     CPA50InitialPostArrestCompliant,
     CPA50Schedule6BailForumCompliant, CPA50BailPostponementCompliant,
     section3TestCPA50PostArrestFacts]
+
+
+/-! ## CPA s 50(6)(c)-(d): Schedule 6 forum and bail postponement -/
+
+/-- A Schedule 6 bail application is ordinarily considered by a
+magistrate's court. -/
+example : CPA50Schedule6BailForumCompliant
+    { courtBailApplicationMade := True
+      schedule6Offence := True
+      forum := some .magistratesCourt
+      regionalCourtDirectionByDPPOrAuthorisedProsecutor := False
+      regionalCourtDirectionInWriting := False
+      regionalCourtDirectionExpedientOrNecessary := False } := by
+  simp [CPA50Schedule6BailForumCompliant]
+
+/-- A regional court may hear a Schedule 6 bail application only on the
+written DPP/authorised-prosecutor direction for the administration of
+justice in the particular case. -/
+example : CPA50Schedule6BailForumCompliant
+    { courtBailApplicationMade := True
+      schedule6Offence := True
+      forum := some .regionalCourt
+      regionalCourtDirectionByDPPOrAuthorisedProsecutor := True
+      regionalCourtDirectionInWriting := True
+      regionalCourtDirectionExpedientOrNecessary := True } := by
+  simp [CPA50Schedule6BailForumCompliant]
+
+/-- A regional-court hearing without the required written direction is
+rejected. -/
+example : ¬ CPA50Schedule6BailForumCompliant
+    { courtBailApplicationMade := True
+      schedule6Offence := True
+      forum := some .regionalCourt
+      regionalCourtDirectionByDPPOrAuthorisedProsecutor := True
+      regionalCourtDirectionInWriting := False
+      regionalCourtDirectionExpedientOrNecessary := True } := by
+  simp [CPA50Schedule6BailForumCompliant]
+
+/-- CPA s 50(6)(d) permits a postponement of up to seven days at a time
+where the court lacks sufficient information or evidence. -/
+example : CPA50BailPostponementCompliant
+    { bailProceedingsPostponed := True
+      postponementPeriodDays := 7
+      courtTermsProper := True
+      courtTermsConsistentWithAct := True
+      insufficientInformationOrEvidenceForDecision := True
+      prosecutorInformedCourtOfReferralForSection60_11AConfirmation := False } := by
+  simp [CPA50BailPostponementCompliant]
+
+/-- The alternative s 50(6)(d) ground is the prosecutor's notice of referral
+for the written confirmation under s 60(11A). -/
+example : CPA50BailPostponementCompliant
+    { bailProceedingsPostponed := True
+      postponementPeriodDays := 7
+      courtTermsProper := True
+      courtTermsConsistentWithAct := True
+      insufficientInformationOrEvidenceForDecision := False
+      prosecutorInformedCourtOfReferralForSection60_11AConfirmation := True } := by
+  simp [CPA50BailPostponementCompliant]
+
+/-- A postponement exceeding seven days at a time is invalid. -/
+example : ¬ CPA50BailPostponementCompliant
+    { bailProceedingsPostponed := True
+      postponementPeriodDays := 8
+      courtTermsProper := True
+      courtTermsConsistentWithAct := True
+      insufficientInformationOrEvidenceForDecision := True
+      prosecutorInformedCourtOfReferralForSection60_11AConfirmation := False } := by
+  simp [CPA50BailPostponementCompliant]
+
+/-- A postponement without either operative statutory ground is invalid. -/
+example : ¬ CPA50BailPostponementCompliant
+    { bailProceedingsPostponed := True
+      postponementPeriodDays := 3
+      courtTermsProper := True
+      courtTermsConsistentWithAct := True
+      insufficientInformationOrEvidenceForDecision := False
+      prosecutorInformedCourtOfReferralForSection60_11AConfirmation := False } := by
+  simp [CPA50BailPostponementCompliant]
 
 end DomesticViolenceAct
