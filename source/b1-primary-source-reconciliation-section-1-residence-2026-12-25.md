@@ -3,7 +3,7 @@
 **Review date:** 25 December 2026  
 **Gate:** A1 source authority / B1 nested source-unit hierarchy  
 **DVA anchor:** s 1(1), definition of “residence”  
-**Original source:** Act 116 of 1998, GG 19537, printed p. 6, s 1(xxiv).  
+**Original source:** Act 116 of 1998, GG 19537, printed p. 6, s 1(xix).  
 **Amendment:** Act 14 of 2021 s 2, GG 45824, printed p. 16; effective 14 April 2023 under Proclamation R.117 of 2023.
 
 ## Hierarchy
@@ -20,4 +20,4 @@ The original s 1(xxiv) definition included institutions for children, the elderl
 
 ## Disposition
 
-**B1 validated:** one materially revised definition parent, an inclusive examples-list unit and a final qualifying-use unit; no labelled children. The two internal units preserve the non-exhaustive list and the necessary natural-person-use condition. No Lean code changed.
+**B1 validated:** one materially revised definition parent, an inclusive examples-list unit and a final qualifying-use unit; no labelled children. The two internal units preserve the non-exhaustive list and the necessary natural-person-use condition. The enacted wording “irrespective of whether” is retained in the working text; the Justice consolidation variant “irrespective whether” remains an open textual discrepancy under U-053. No Lean code changed.
