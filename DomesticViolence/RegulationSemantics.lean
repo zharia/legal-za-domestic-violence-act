@@ -2016,6 +2016,125 @@ def Regulation27BreachReportJoinCompliant
   Regulation27Compliant j.affidavit ∧
   Regulation27BreachIdentityLinked j
 
+
+
+/-- Documentary provenance for Regulation 27's Form 35 breach affidavit
+and the order/warrant bundle handed to police. The bundle-mode branch
+preserves the paper certified-copy/original-warrant requirement and the
+electronic-copy alternative already expressed by Regulation27Compliant. -/
+structure Regulation27BreachSourceEvidence where
+  affidavitDocumentIdentity : Nat
+  affidavitDocumentIdentityInPoliceReceipt : Nat
+  affidavitArtifactIdentity : Nat
+  affidavitArtifactIdentityInPoliceReceipt : Nat
+  protectionOrderDocumentIdentity : Nat
+  protectionOrderDocumentIdentityInPoliceBundle : Nat
+  protectionOrderArtifactIdentity : Nat
+  protectionOrderArtifactIdentityInPoliceBundle : Nat
+  warrantDocumentIdentity : Nat
+  warrantDocumentIdentityInWarrantRecord : Nat
+  warrantArtifactIdentity : Nat
+  warrantArtifactIdentityInPoliceBundle : Nat
+  policeReceiptRecordIdentity : Nat
+  caseIdentity : Nat
+  caseIdentityInAffidavit : Nat
+  caseIdentityInPoliceReport : Nat
+  protectionOrderIdentity : Nat
+  protectionOrderIdentityInAffidavit : Nat
+  protectionOrderIdentityInBundle : Nat
+  warrantIdentity : Nat
+  warrantIdentityInWarrantRecord : Nat
+  warrantIdentityInPoliceBundle : Nat
+  complainantIdentity : Nat
+  complainantIdentityInAffidavit : Nat
+  complainantIdentityInPoliceReport : Nat
+  respondentIdentity : Nat
+  respondentIdentityInAffidavit : Nat
+  respondentIdentityInProtectionOrder : Nat
+  breachedTermIdentity : Nat
+  breachedTermIdentityInAffidavit : Nat
+  breachedTermIdentityInProtectionOrder : Nat
+  breachEventIdentity : Nat
+  breachEventIdentityInAffidavit : Nat
+  breachEventIdentityInPoliceReport : Nat
+  policeStationIdentity : Nat
+  policeStationIdentityInReceipt : Nat
+  affidavitSourceOriginRecorded : Prop
+  affidavitAuthenticityAssessmentRecorded : Prop
+  protectionOrderSourceOriginRecorded : Prop
+  protectionOrderAuthenticityAssessmentRecorded : Prop
+  warrantSourceOriginRecorded : Prop
+  warrantAuthenticityAssessmentRecorded : Prop
+  policeReceiptSourceOriginRecorded : Prop
+  affidavitArtifactMatchesPoliceReceipt : Prop
+  protectionOrderArtifactMatchesBundle : Prop
+  warrantArtifactMatchesRecordAndBundle : Prop
+
+def Regulation27BreachSourceEvidenceLinked
+    (join : Regulation27BreachReportJoin)
+    (source : Regulation27BreachSourceEvidence) : Prop :=
+  Regulation27BreachReportJoinCompliant join ∧
+  0 < source.affidavitDocumentIdentity ∧
+  source.affidavitDocumentIdentity = source.affidavitDocumentIdentityInPoliceReceipt ∧
+  0 < source.affidavitArtifactIdentity ∧
+  source.affidavitArtifactIdentity = source.affidavitArtifactIdentityInPoliceReceipt ∧
+  0 < source.protectionOrderDocumentIdentity ∧
+  source.protectionOrderDocumentIdentity = source.protectionOrderDocumentIdentityInPoliceBundle ∧
+  0 < source.protectionOrderArtifactIdentity ∧
+  source.protectionOrderArtifactIdentity = source.protectionOrderArtifactIdentityInPoliceBundle ∧
+  0 < source.warrantDocumentIdentity ∧
+  source.warrantDocumentIdentity = source.warrantDocumentIdentityInWarrantRecord ∧
+  0 < source.warrantArtifactIdentity ∧
+  source.warrantArtifactIdentity = source.warrantArtifactIdentityInPoliceBundle ∧
+  0 < source.policeReceiptRecordIdentity ∧
+  0 < source.caseIdentity ∧
+  source.caseIdentity = join.identityLink.caseIdentity ∧
+  source.caseIdentity = source.caseIdentityInAffidavit ∧
+  source.caseIdentity = source.caseIdentityInPoliceReport ∧
+  0 < source.protectionOrderIdentity ∧
+  source.protectionOrderIdentity = join.identityLink.protectionOrderIdentity ∧
+  source.protectionOrderIdentity = source.protectionOrderIdentityInAffidavit ∧
+  source.protectionOrderIdentity = source.protectionOrderIdentityInBundle ∧
+  0 < source.warrantIdentity ∧
+  source.warrantIdentity = join.identityLink.warrantIdentity ∧
+  source.warrantIdentity = source.warrantIdentityInWarrantRecord ∧
+  source.warrantIdentity = source.warrantIdentityInPoliceBundle ∧
+  0 < source.complainantIdentity ∧
+  source.complainantIdentity = join.identityLink.complainantIdentity ∧
+  source.complainantIdentity = source.complainantIdentityInAffidavit ∧
+  source.complainantIdentity = source.complainantIdentityInPoliceReport ∧
+  0 < source.respondentIdentity ∧
+  source.respondentIdentity = join.identityLink.respondentIdentity ∧
+  source.respondentIdentity = source.respondentIdentityInAffidavit ∧
+  source.respondentIdentity = source.respondentIdentityInProtectionOrder ∧
+  0 < source.breachedTermIdentity ∧
+  source.breachedTermIdentity = join.identityLink.breachedTermIdentity ∧
+  source.breachedTermIdentity = source.breachedTermIdentityInAffidavit ∧
+  source.breachedTermIdentity = source.breachedTermIdentityInProtectionOrder ∧
+  0 < source.breachEventIdentity ∧
+  source.breachEventIdentity = join.identityLink.breachEventIdentity ∧
+  source.breachEventIdentity = source.breachEventIdentityInAffidavit ∧
+  source.breachEventIdentity = source.breachEventIdentityInPoliceReport ∧
+  0 < source.policeStationIdentity ∧
+  source.policeStationIdentity = join.identityLink.policeStationIdentity ∧
+  source.policeStationIdentity = source.policeStationIdentityInReceipt ∧
+  source.affidavitSourceOriginRecorded ∧
+  source.affidavitAuthenticityAssessmentRecorded ∧
+  source.protectionOrderSourceOriginRecorded ∧
+  source.protectionOrderAuthenticityAssessmentRecorded ∧
+  source.warrantSourceOriginRecorded ∧
+  source.warrantAuthenticityAssessmentRecorded ∧
+  source.policeReceiptSourceOriginRecorded ∧
+  source.affidavitArtifactMatchesPoliceReceipt ∧
+  source.protectionOrderArtifactMatchesBundle ∧
+  source.warrantArtifactMatchesRecordAndBundle ∧
+  (match join.affidavit.documentBundleMode with
+   | .paper =>
+       join.affidavit.certifiedCopyOfProtectionOrderSubmitted ∧
+       join.affidavit.originalWarrantSubmitted
+   | .electronic =>
+       join.affidavit.electronicCopiesNeedNotBeCertified)
+
 inductive Regulation28DocumentDeliveryMode
   | hand
   | electronic
