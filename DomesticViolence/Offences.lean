@@ -408,6 +408,12 @@ def Section17VersionedECSPOffenceCommitted
   Section17Subsections2to4Applicable f.conductDate ∧
     Section17ECSPOffenceCommitted f.offenceFacts
 
+theorem section17_3_versioned_offence_projects_to_s5b
+    (f : Section17VersionedECSPOffenceFacts)
+    (h : Section17VersionedECSPOffenceCommitted f) :
+    Section17ECSPOffenceCommitted f.offenceFacts :=
+  h.2
+
 /-- Section 17(4) applies the penalty to the actual s 2B failure
 predicate. Reusing the complete s 2B facts prevents the penalty interface
 from weakening the statutory adult, residual-route, epistemic-trigger and
@@ -430,6 +436,12 @@ def Section17VersionedAdultReportingOffenceCommitted
     (f : Section17VersionedAdultReportingOffenceFacts) : Prop :=
   Section17Subsections2to4Applicable f.conductDate ∧
     Section17AdultReportingOffenceCommitted f.offenceFacts
+
+theorem section17_4_versioned_offence_projects_to_s2b
+    (f : Section17VersionedAdultReportingOffenceFacts)
+    (h : Section17VersionedAdultReportingOffenceCommitted f) :
+    Section17AdultReportingOffenceCommitted f.offenceFacts :=
+  h.2
 
 def Section17AdultReportingOffenceFacts.fromSection2B
     (f : Section2BReportFacts) : Section17AdultReportingOffenceFacts :=
