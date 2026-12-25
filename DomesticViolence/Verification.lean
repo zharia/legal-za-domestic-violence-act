@@ -17897,20 +17897,6 @@ example :
         communicationsDGEmailsOrHandDeliversListToJusticeDG := True } := by
   simp [Regulation21Compliant]
 
-def regulation21ChangedProviderListJoin : Regulation21ProviderListJoin :=
-  { duties := {
-      providerParticularsChanged := True
-      providerNotifiesCommunicationsDGInWritingOfChangedParticulars := True
-      providerListAvailableOnCommunicationsDepartmentInternalWebsite := True
-      communicationsDGEmailsOrHandDeliversListToJusticeDG := True }
-    identity := {
-      providerIdentity := 2101
-      providerListVersionIdentity := 2102
-      communicationsDirectorGeneralIdentity := 2103
-      justiceDirectorGeneralIdentity := 2104
-      websiteIdentity := 2105
-      changeNoticeIdentity := some 2106 } }
-
 def regulation21ValidProviderListSource : Regulation21ProviderListSourceEvidence :=
   { listDocumentIdentity := 21001
     listDocumentIdentityInPublication := 21001
@@ -17926,22 +17912,25 @@ def regulation21ValidProviderListSource : Regulation21ProviderListSourceEvidence
     changeNoticeDocumentIdentity := some 21007
     changeNoticeArtifactIdentity := some 21008
     changeNoticeRecordIdentity := some 21009
-    changeNoticeIdentityInDocument := some 2106
-    changeNoticeIdentityInArtifact := some 2106
-    changeNoticeIdentityInRecord := some 2106
-    providerIdentity := 2101
-    providerIdentityInList := 2101
-    providerListVersionIdentity := 2102
-    providerListVersionIdentityInListDocument := 2102
-    providerListVersionIdentityInListArtifact := 2102
-    providerListVersionIdentityInPublication := 2102
-    communicationsDirectorGeneralIdentity := 2103
-    communicationsDirectorGeneralIdentityInChangeNotice := some 2103
-    communicationsDirectorGeneralIdentityInDistribution := 2103
-    justiceDirectorGeneralIdentity := 2104
-    justiceDirectorGeneralIdentityInDistribution := 2104
-    websiteIdentity := 2105
-    websiteIdentityInCapture := 2105
+    changeNoticeIdentityInDocument := some 210
+    changeNoticeIdentityInArtifact := some 210
+    changeNoticeIdentityInRecord := some 210
+    providerIdentity := 501
+    providerIdentityInList := 501
+    providerListVersionIdentity := 4
+    providerListVersionIdentityInListDocument := 4
+    providerListVersionIdentityInListArtifact := 4
+    providerListVersionIdentityInPublication := 4
+    providerListVersionIdentityInJusticeDistribution := 4
+    listIdentity := 211
+    listIdentityInWebsitePublication := 211
+    listIdentityInJusticeDistribution := 211
+    communicationsDirectorGeneralIdentity := 70
+    communicationsDirectorGeneralIdentityInChangeNotice := some 70
+    communicationsDirectorGeneralIdentityInDistribution := 70
+    justiceDirectorGeneralIdentity := 71
+    justiceDirectorGeneralIdentityInDistribution := 71
+    websiteCaptureListIdentity := 211
     listSourceOriginRecorded := True
     listAuthenticityAssessmentRecorded := True
     publicationSourceOriginRecorded := True
@@ -17956,33 +17945,38 @@ def regulation21ValidProviderListSource : Regulation21ProviderListSourceEvidence
     changeNoticeMatchesProviderAndList := True }
 
 example : Regulation21ProviderListSourceEvidenceLinked
-    regulation21ChangedProviderListJoin regulation21ValidProviderListSource := by
+    regulation21ValidProviderListJoin regulation21ValidProviderListSource := by
   simp [Regulation21ProviderListSourceEvidenceLinked,
-    Regulation21ProviderListJoinCompliant,
-    Regulation21ProviderListIdentityLinked, Regulation21Compliant,
-    regulation21ChangedProviderListJoin, regulation21ValidProviderListSource]
+    Regulation21ProviderListJoinCompliant, Regulation21ProviderListIdentityLinked,
+    Regulation21Compliant, Section5BProviderListCompliant,
+    regulation21ValidProviderListJoin, regulation21ValidProviderList,
+    regulation21ValidProviderListSource]
+
+def regulation21HandDeliveryJoin : Regulation21ProviderListJoin :=
+  { regulation21ValidProviderListJoin with distributionMode := .byHand }
 
 def regulation21HandDeliverySource : Regulation21ProviderListSourceEvidence :=
   { regulation21ValidProviderListSource with
-      distributionMode := .handDelivery
+      distributionMode := .byHand
       emailArtifactIdentity := none
       handDeliveryAcknowledgementIdentity := some 21010 }
 
 example : Regulation21ProviderListSourceEvidenceLinked
-    regulation21ChangedProviderListJoin regulation21HandDeliverySource := by
+    regulation21HandDeliveryJoin regulation21HandDeliverySource := by
   simp [Regulation21ProviderListSourceEvidenceLinked,
-    Regulation21ProviderListJoinCompliant,
-    Regulation21ProviderListIdentityLinked, Regulation21Compliant,
-    regulation21ChangedProviderListJoin, regulation21HandDeliverySource,
+    Regulation21ProviderListJoinCompliant, Regulation21ProviderListIdentityLinked,
+    Regulation21Compliant, Section5BProviderListCompliant,
+    regulation21HandDeliveryJoin, regulation21ValidProviderListJoin,
+    regulation21ValidProviderList, regulation21HandDeliverySource,
     regulation21ValidProviderListSource]
 
 def regulation21UnchangedProviderListJoin : Regulation21ProviderListJoin :=
-  { regulation21ChangedProviderListJoin with
-      duties := { regulation21ChangedProviderListJoin.duties with
+  { regulation21ValidProviderListJoin with
+      providerList := {
+        regulation21ValidProviderListJoin.providerList with
         providerParticularsChanged := False
-        providerNotifiesCommunicationsDGInWritingOfChangedParticulars := False }
-      identity := { regulation21ChangedProviderListJoin.identity with
-        changeNoticeIdentity := none } }
+        providerNotifiesCommunicationsDGInWritingOfChangedParticulars := False
+      } }
 
 def regulation21UnchangedProviderListSource : Regulation21ProviderListSourceEvidence :=
   { regulation21ValidProviderListSource with
@@ -18000,36 +17994,40 @@ def regulation21UnchangedProviderListSource : Regulation21ProviderListSourceEvid
 example : Regulation21ProviderListSourceEvidenceLinked
     regulation21UnchangedProviderListJoin regulation21UnchangedProviderListSource := by
   simp [Regulation21ProviderListSourceEvidenceLinked,
-    Regulation21ProviderListJoinCompliant,
-    Regulation21ProviderListIdentityLinked, Regulation21Compliant,
-    regulation21UnchangedProviderListJoin, regulation21ChangedProviderListJoin,
-    regulation21UnchangedProviderListSource, regulation21ValidProviderListSource]
+    Regulation21ProviderListJoinCompliant, Regulation21ProviderListIdentityLinked,
+    Regulation21Compliant, Section5BProviderListCompliant,
+    regulation21UnchangedProviderListJoin, regulation21ValidProviderListJoin,
+    regulation21ValidProviderList, regulation21UnchangedProviderListSource,
+    regulation21ValidProviderListSource]
 
 example : ¬ Regulation21ProviderListSourceEvidenceLinked
-    regulation21ChangedProviderListJoin
+    regulation21ValidProviderListJoin
     { regulation21ValidProviderListSource with
       publicationArtifactIdentityInWebsiteCapture := 999 } := by
   simp [Regulation21ProviderListSourceEvidenceLinked,
-    Regulation21ProviderListJoinCompliant,
-    Regulation21ProviderListIdentityLinked, Regulation21Compliant,
-    regulation21ChangedProviderListJoin, regulation21ValidProviderListSource]
+    Regulation21ProviderListJoinCompliant, Regulation21ProviderListIdentityLinked,
+    Regulation21Compliant, Section5BProviderListCompliant,
+    regulation21ValidProviderListJoin, regulation21ValidProviderList,
+    regulation21ValidProviderListSource]
 
 example : ¬ Regulation21ProviderListSourceEvidenceLinked
-    regulation21ChangedProviderListJoin
+    regulation21ValidProviderListJoin
     { regulation21ValidProviderListSource with emailArtifactIdentity := none } := by
   simp [Regulation21ProviderListSourceEvidenceLinked,
-    Regulation21ProviderListJoinCompliant,
-    Regulation21ProviderListIdentityLinked, Regulation21Compliant,
-    regulation21ChangedProviderListJoin, regulation21ValidProviderListSource]
+    Regulation21ProviderListJoinCompliant, Regulation21ProviderListIdentityLinked,
+    Regulation21Compliant, Section5BProviderListCompliant,
+    regulation21ValidProviderListJoin, regulation21ValidProviderList,
+    regulation21ValidProviderListSource]
 
 example : ¬ Regulation21ProviderListSourceEvidenceLinked
-    regulation21ChangedProviderListJoin
+    regulation21ValidProviderListJoin
     { regulation21ValidProviderListSource with
       changeNoticeIdentityInArtifact := some 999 } := by
   simp [Regulation21ProviderListSourceEvidenceLinked,
-    Regulation21ProviderListJoinCompliant,
-    Regulation21ProviderListIdentityLinked, Regulation21Compliant,
-    regulation21ChangedProviderListJoin, regulation21ValidProviderListSource]
+    Regulation21ProviderListJoinCompliant, Regulation21ProviderListIdentityLinked,
+    Regulation21Compliant, Section5BProviderListCompliant,
+    regulation21ValidProviderListJoin, regulation21ValidProviderList,
+    regulation21ValidProviderListSource]
 
 example :
     Regulation22Compliant
