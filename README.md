@@ -1,5 +1,11 @@
 ## Latest formalisation increment — section 18B(2)(d) affected-child boundary (25 December 2026)
 
+The affected-child recipient class is linked to the DVA under-18 child predicate plus a separate factual affectedness input. The model does not invent a closed definition of what counts as affected. The scene-assistance content must use that same class boundary. Positive and negative regressions cover age and affectedness.
+
+**Accepted:** [Exact-head full CI — 51697992305](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51697992305), code head `770f74bb971478c71ec8063e68f441713205607e`.
+
+## Previous formalisation increment — section 18B(2)(d) affected-child boundary (25 December 2026)
+
 The affected-child recipient class is now linked to the DVA under-18 child predicate plus a separate factual affectedness input. The model does not invent a closed definition of what counts as affected. The scene-assistance content must use that same class boundary. Positive and negative regressions cover age and affectedness. Exact-head full CI pending.
 
 Source note: [section 18B(2)(d) affected-child recipient boundary](source/section-18b-2-d-affected-child-recipient-definition-2026-12-25.md).

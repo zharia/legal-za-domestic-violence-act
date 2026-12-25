@@ -1108,3 +1108,21 @@ The first adult-class CI run caught an argument-order error in the theorem exclu
 **U-003/A5 refinement — section 18B(2)(e), 25 December 2026:** complaint-subject labels now have exact definition links to functionary, SAPS-member and peace-officer qualification predicates. The model does not assume the classes are mutually exclusive. Positive/negative regressions added. Exact-head full CI pending. Source: `source/section-18b-2-e-complaint-subject-definition-links-2026-12-25.md`.
 
 **U-003/A5 refinement — section 18B(2)(d), 25 December 2026:** the affected-child scene-assistance recipient class now uses the DVA child boundary plus a separate affectedness input. The model does not define an exhaustive affectedness test. Positive/negative regressions added. Exact-head full CI pending. Source: `source/section-18b-2-d-affected-child-recipient-definition-2026-12-25.md`.
+
+## Section 18B statutory-content tranche — accepted increments (25 December 2026)
+
+The following statutory-content increments have passed exact-head full CI, including the Lean build, proof-hole/workspace checks and executable model inventory:
+
+| Provision | Accepted formalisation | CI |
+|---|---|---|
+| s 18B(2)(e) | Typed complaint-institution coverage for functionaries, SAPS members and peace officers | [51695444869](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51695444869) |
+| s 18B(2)(d) | Four responder/recipient scene-assistance routes | [51696027034](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51696027034) |
+| s 18B(2)(h) | Direct further-services provision or referral alternative | [51696274723](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51696274723) |
+| ss 18B(2)(a)–(b) | Child, disability and older-person service classes plus class-specific protective handling | [51696985632](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51696985632) |
+| s 18B(2)(c) | Adult service class derived from the DVA child boundary | [51697393425](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51697393425) |
+| s 18B(2)(e) | Complaint-subject labels linked to functionary, SAPS-member and peace-officer definitions | [51697574325](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51697574325) |
+| s 18B(2)(d) | Affected-child class linked to the child boundary plus an explicit affectedness input | [51697992305](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51697992305) |
+
+The operational-content record is also bound to the same joint directive-set identity as the five departmental issuers and consultation evidence, accepted with run 51695444869.
+
+**U-003 remains open.** These are formalised statutory minima and internal evidence-continuity rules. They do not establish that final directives were issued, consulted upon, published in the Gazette, submitted to Parliament before taking effect, or amended/withdrawn. The actual instruments and external evidence remain required closure evidence.
