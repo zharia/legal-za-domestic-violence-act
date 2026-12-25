@@ -28987,7 +28987,21 @@ example : Section5BRemovalOrderRegulation20SourceProvenanceLinked
     section5BRegulation20OriginalNoChallengeLinked,
     section5BRegulation20OriginalSourceProvenanceFixture,
     section5BOriginalOrderSourceEvidence,
-    Regulation20CourtInstrumentSourceEvidenceLinked]
+    Regulation20CourtInstrumentSourceEvidenceLinked,
+    section5BRegulation20VariationLifecycleFixture,
+    section5BRegulation20OriginalNoChallengeFixture,
+    section5BRegulation20ActVariationCommand,
+    section5BRegulation20Form23Service,
+    section5BRegulation20Form24Challenge,
+    section5BRegulation20Form27VariationService,
+    section5BRemovalCommandEventFixture,
+    section5BOriginalRemovalFailureFixture,
+    regulation20ValidRemovalOrderJoin,
+    regulation20ValidChallengeFiling,
+    regulation20ValidVariationOrderJoin,
+    regulation20GoodCauseVariationOrder,
+    regulation20ValidRemovalChallenge,
+    section5BValidRemovalChallengeProviderLink]
 
 /-- The source artifact must be the same artifact recorded in Form 23;
 matching order and term numbers cannot substitute another document. -/
@@ -29001,7 +29015,21 @@ example : ¬ Section5BRemovalOrderRegulation20SourceProvenanceLinked
     section5BRegulation20VariationSourceProvenanceFixture,
     section5BOriginalOrderSourceEvidence,
     section5BVariationOrderSourceEvidence,
-    Regulation20CourtInstrumentSourceEvidenceLinked]
+    Regulation20CourtInstrumentSourceEvidenceLinked,
+    section5BRegulation20VariationLifecycleFixture,
+    section5BRegulation20OriginalNoChallengeFixture,
+    section5BRegulation20ActVariationCommand,
+    section5BRegulation20Form23Service,
+    section5BRegulation20Form24Challenge,
+    section5BRegulation20Form27VariationService,
+    section5BRemovalCommandEventFixture,
+    section5BOriginalRemovalFailureFixture,
+    regulation20ValidRemovalOrderJoin,
+    regulation20ValidChallengeFiling,
+    regulation20ValidVariationOrderJoin,
+    regulation20GoodCauseVariationOrder,
+    regulation20ValidRemovalChallenge,
+    section5BValidRemovalChallengeProviderLink]
 
 /-- A Form 27 source record must identify the original order as its parent. -/
 example : ¬ Section5BRemovalOrderRegulation20SourceProvenanceLinked
@@ -29014,7 +29042,21 @@ example : ¬ Section5BRemovalOrderRegulation20SourceProvenanceLinked
     section5BRegulation20VariationSourceProvenanceFixture,
     section5BOriginalOrderSourceEvidence,
     section5BVariationOrderSourceEvidence,
-    Regulation20CourtInstrumentSourceEvidenceLinked]
+    Regulation20CourtInstrumentSourceEvidenceLinked,
+    section5BRegulation20VariationLifecycleFixture,
+    section5BRegulation20OriginalNoChallengeFixture,
+    section5BRegulation20ActVariationCommand,
+    section5BRegulation20Form23Service,
+    section5BRegulation20Form24Challenge,
+    section5BRegulation20Form27VariationService,
+    section5BRemovalCommandEventFixture,
+    section5BOriginalRemovalFailureFixture,
+    regulation20ValidRemovalOrderJoin,
+    regulation20ValidChallengeFiling,
+    regulation20ValidVariationOrderJoin,
+    regulation20GoodCauseVariationOrder,
+    regulation20ValidRemovalChallenge,
+    section5BValidRemovalChallengeProviderLink]
 
 /-- A source record without an explicit authenticity assessment is not
 accepted as a completed provenance packet. -/
@@ -29027,7 +29069,21 @@ example : ¬ Section5BRemovalOrderRegulation20SourceProvenanceLinked
     section5BRegulation20VariationSourceProvenanceFixture,
     section5BOriginalOrderSourceEvidence,
     section5BVariationOrderSourceEvidence,
-    Regulation20CourtInstrumentSourceEvidenceLinked]
+    Regulation20CourtInstrumentSourceEvidenceLinked,
+    section5BRegulation20VariationLifecycleFixture,
+    section5BRegulation20OriginalNoChallengeFixture,
+    section5BRegulation20ActVariationCommand,
+    section5BRegulation20Form23Service,
+    section5BRegulation20Form24Challenge,
+    section5BRegulation20Form27VariationService,
+    section5BRemovalCommandEventFixture,
+    section5BOriginalRemovalFailureFixture,
+    regulation20ValidRemovalOrderJoin,
+    regulation20ValidChallengeFiling,
+    regulation20ValidVariationOrderJoin,
+    regulation20GoodCauseVariationOrder,
+    regulation20ValidRemovalChallenge,
+    section5BValidRemovalChallengeProviderLink]
 
 /-- A court-record source-document reference must match the referenced
 source document itself. -/
@@ -29040,7 +29096,21 @@ example : ¬ Section5BRemovalOrderRegulation20SourceProvenanceLinked
     section5BRegulation20VariationSourceProvenanceFixture,
     section5BOriginalOrderSourceEvidence,
     section5BVariationOrderSourceEvidence,
-    Regulation20CourtInstrumentSourceEvidenceLinked]
+    Regulation20CourtInstrumentSourceEvidenceLinked,
+    section5BRegulation20VariationLifecycleFixture,
+    section5BRegulation20OriginalNoChallengeFixture,
+    section5BRegulation20ActVariationCommand,
+    section5BRegulation20Form23Service,
+    section5BRegulation20Form24Challenge,
+    section5BRegulation20Form27VariationService,
+    section5BRemovalCommandEventFixture,
+    section5BOriginalRemovalFailureFixture,
+    regulation20ValidRemovalOrderJoin,
+    regulation20ValidChallengeFiling,
+    regulation20ValidVariationOrderJoin,
+    regulation20GoodCauseVariationOrder,
+    regulation20ValidRemovalChallenge,
+    section5BValidRemovalChallengeProviderLink]
 
 /-- A challenge record cannot be omitted while the Form 23 facts say that
 the provider actually challenged the original order. -/
