@@ -3629,3 +3629,12 @@ Add a source-evidence layer that separately identifies the Form 34 affidavit and
 - [x] Initial source packet exact-head CI `51861627601` passed.
 - [x] Conditional related-order document/artifact/register completeness exact-head CI `51861747009` passed.
 - [x] Explicit no-related-order path and conditional outcome-order ICMS capture verified.
+
+
+### R — Regulation 34 financial-assistance source provenance
+
+- [x] Add identity link for case, parties, service event, order, cost evidence and means proof.
+- [x] Add conditional court-order/cost/means source artifacts.
+- [x] Preserve no-order route with explicit absent records.
+- [x] Add positive order/no-order fixtures and negative missing order/cost evidence tests.
+- [ ] Exact-head CI for runs `51862045029`, `51862074653`, `51862113009`, `51862145834`.
