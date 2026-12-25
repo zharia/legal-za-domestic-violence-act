@@ -12,7 +12,7 @@ The section 3(3)(c) event-level assistance assertion is now explicitly separated
 
 Projection theorems expose the separate event, applicable directive-set and scene-route requirements. A negative theorem rejects a composite link when the matching route is absent. The model does not infer service delivery from directive content, nor directive compliance from a service assertion. The correlation token is an internal traceability device; actual delivery and the actual applicable directive remain external evidence questions.
 
-Source note: `source/section-3-3c-further-assistance-section-18b-link-2026-12-25.md`. Code commits: `36b95bba`, `b98bbaba`, `bc043d19`. Exact-head full CI, including the Lean build and executable model inventory, is required before acceptance. No CI acceptance is claimed yet.
+Source note: `source/section-3-3c-further-assistance-section-18b-link-2026-12-25.md`. Code commits: `36b95bba`, `b98bbaba`, `bc043d19`. The first exact-head workflow [51776355606](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51776355606) failed because the new `WholeAct.lean` import of `DepartmentalDirectives` created a dependency cycle; the arrest module itself built, but the aggregate inventory could not proceed. The bridge has been relocated into `DepartmentalDirectives.lean`, which already imports `WholeAct`, and the circular import has been removed. Exact-head full CI for the relocated implementation is running in [51776486409](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51776486409); acceptance remains pending.
 
 
 ## 25 December 2026 — section 3(3)(b) disjunctive trigger correction
