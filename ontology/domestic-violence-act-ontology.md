@@ -95,7 +95,7 @@ The definition has two branches: (1) compensation for enumerated monetary losses
 
 ## 5. Domestic violence: conduct taxonomy
 
-The defined umbrella concept **domestic violence** includes the following categories where the statutory harm / reasonable-belief threshold in the definition is met: conduct harms, or inspires the reasonable belief that harm may be caused to, the complainant.
+The defined concept **domestic violence** includes the listed statutory categories, each subject to its own constituent qualifiers. The concluding harm / reasonable-belief threshold is attached to residual paragraph (j) only; it is not a free-standing condition for paragraphs (a)–(i).
 
 ### 5.1 Enumerated forms
 
@@ -620,7 +620,7 @@ The following predicates form a practical graph vocabulary for indexing, cross-l
 1. **Allegation versus finding:** complainant/respondent definitions and application-stage thresholds expressly include alleged conduct; a final order after hearing requires the applicable statutory finding. Do not model an allegation as a judicial finding.
 2. **Relationship is a gateway:** the Act's complainant/respondent structure depends on a domestic relationship as defined. A third party actor need not have such a relationship; respondent attribution is addressed separately.
 3. **Domestic violence is broader than physical assault:** the statutory taxonomy includes economic, psychological, spiritual, sexual, coercive, controlling, technological/communication-related and other forms.
-4. **Harm standard is part of the umbrella definition:** enumerated or residual conduct must be understood with the definition's concluding harm / reasonable-belief language.
+4. **Residual-conduct threshold:** the concluding harm / reasonable-belief phrase is attached to residual paragraph (j), not to every listed form (a)–(i). Each constituent form retains its own statutory qualifiers.
 5. **May versus must:** statutory discretion and mandatory obligations are distinct. Preserve modal force in any rule engine.
 6. **Interim versus final order:** separate instruments, thresholds, service rules and procedural pathways. Section 6's definition of protection order excludes an interim protection order in that section.
 7. **Issue versus effectiveness:** the Act specifies that an IPO/FPO takes effect when existence and content have been served on respondent. Do not equate issuance with service-based effectiveness.
