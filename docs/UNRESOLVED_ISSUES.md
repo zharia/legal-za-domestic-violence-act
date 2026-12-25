@@ -1976,3 +1976,8 @@ Semantic regression coverage passed exact-head full CI `51862966106`. Remaining 
 ### Regulations 21–22 operational source provenance
 
 Operational source evidence is now implemented for actual provider-list publication/distribution and Form 28/State-payment/refund records. The Reg 21 source layer extends the existing Act-linked join; the temporary duplicate model was removed. Reg 22 distinguishes a refund order from actual refund payment. Exact-head CI pending in `51864175572`, `51864203207`, `51864249120`, `51864297769`, `51864326924`.
+
+
+### Regulation 21–22 exact-head verification
+
+The first five inventory attempts failed on stale duplicate Regulation 22 source fixtures. Those have been removed. The authoritative Form 28 source packet now uses an optional evidence argument, requiring a complete packet only when an order is made and explicit absence otherwise. Exact-head CI remains pending for `51865546945` and `51865611884`.
