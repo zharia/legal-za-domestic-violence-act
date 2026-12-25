@@ -28026,6 +28026,7 @@ def regulation20ValidRemovalOrderJoin : Regulation20RemovalOrderTo32ServiceJoin 
       removalOrderIdentity := 2301
       removalOrderIdentityInReturn := 2301
       removalOrderIdentityInCapture := 2301
+      communicationIdentityInOrder := 301
       providerIdentityInOrder := 501
       intendedProviderIdentityInReturn := 501
       actualPersonServedIdentity := 501
@@ -28273,6 +28274,7 @@ def regulation20ValidVariationOrderJoin : Regulation20VariationOrderTo32ServiceJ
       challengeIdentityInVariationOrder := 2401
       variationOrderIdentity := 2701
       operativeRemovalTermsIdentity := 702
+      communicationIdentityInVariationOrder := 301
       variationOrderIdentityInReturn := 2701
       variationOrderIdentityInCapture := 2701
       providerIdentityInChallenge := 501
