@@ -3039,3 +3039,6 @@ Regression examples cover a valid variation lifecycle, wrong Form 24 service eve
 
 
 **Follow-on s 5B(11)(c) regression extension accepted:** exact-head full CI [51841431638](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51841431638) passed for `02d9a13c563aec3635d0392ae488ce5719dd985a`, including the original-order/no-challenge route, omitted-Form24 rejection when a provider challenge exists, and Form27 communication-identity substitution rejection. Cross-module Act/Regulation20 lifecycle continuity is accepted. Next: bind Form23's removal/disable-access terms identity to the Act-side original removal-term identity, then continue documentary provenance/authenticity and the complete scenario matrix.
+
+
+**Form 23 original-term identity added:** Form 23 now carries a removal-terms identity, and the Act/Regulation 20 composite requires it to match the original Act-side order terms. Negative regression rejects a substituted Form 23 instruction despite matching order, communication and provider. Exact-head full CI [51841783359](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51841783359) is queued for `38aa984a68e7cffc2530a03fe4bc15b63fada6fe`; acceptance pending.
