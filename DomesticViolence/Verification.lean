@@ -28187,6 +28187,55 @@ example : ¬ Section5BRemovalOrderChallengeAffidavitSourceLinked
     section5BFalseAffidavitChallengeProvenanceFixture,
     section5BFalseAffidavitDirectionProvenanceFixture]
 
+/-- The s 5B(11)(b) application affidavit under subsection (3)(b) is
+joined to the actual application/decision record, preserving direction,
+service event, application, provider, affidavit artefact and deponent. -/
+example : Section5BExtensionCancellationAffidavitSourceLinked
+    section5BFalseAffidavitExtensionProvenanceFixture
+    section5BExtensionDecisionFixture := by
+  simp [Section5BExtensionCancellationAffidavitSourceLinked,
+    Section5BFalseAffidavitDocumentIdentityLinked,
+    Section5BFalseAffidavitOffence, Section5BFalseAffidavitContextMatchesRoute,
+    Section5BFalseAffidavitRouteContext.providerIdentity,
+    section5BFalseAffidavitExtensionProvenanceFixture,
+    section5BFalseAffidavitDirectionProvenanceFixture,
+    Section5BProviderApplicationDecisionIdentityLinked,
+    section5BExtensionDecisionFixture, section5BResponseFixture,
+    section5BDirectServiceFixture, Section5BDirectionServed,
+    Section5BDirectionServiceCompliant,
+    Section5BProviderApplicationDecisionCompliant,
+    Section5BServiceLinkedExtensionPermitted, Section5BExtensionPermitted]
+
+/-- A substituted application-affidavit artefact cannot be joined to the
+extension/cancellation decision record. -/
+example : ¬ Section5BExtensionCancellationAffidavitSourceLinked
+    { section5BFalseAffidavitExtensionProvenanceFixture with
+      affidavitIdentity := 7003
+      affidavitIdentityInCourtRecord := 7003
+      affidavitIdentityInContextRecord := 7003 }
+    section5BExtensionDecisionFixture := by
+  simp [Section5BExtensionCancellationAffidavitSourceLinked,
+    Section5BFalseAffidavitDocumentIdentityLinked,
+    Section5BFalseAffidavitOffence, Section5BFalseAffidavitContextMatchesRoute,
+    Section5BFalseAffidavitRouteContext.providerIdentity,
+    section5BFalseAffidavitExtensionProvenanceFixture,
+    section5BFalseAffidavitDirectionProvenanceFixture]
+
+/-- A different deponent cannot be substituted while retaining the same
+extension application and decision identifiers. -/
+example : ¬ Section5BExtensionCancellationAffidavitSourceLinked
+    { section5BFalseAffidavitExtensionProvenanceFixture with
+      deponentIdentity := 503
+      deponentIdentityInAffidavit := 503
+      actorIdentity := 503 }
+    section5BExtensionDecisionFixture := by
+  simp [Section5BExtensionCancellationAffidavitSourceLinked,
+    Section5BFalseAffidavitDocumentIdentityLinked,
+    Section5BFalseAffidavitOffence, Section5BFalseAffidavitContextMatchesRoute,
+    Section5BFalseAffidavitRouteContext.providerIdentity,
+    section5BFalseAffidavitExtensionProvenanceFixture,
+    section5BFalseAffidavitDirectionProvenanceFixture]
+
 /-! ## Regulation 20 — Form 25/26 additional evidence and Form 27 outcome service -/
 
 def regulation20AdditionalEvidenceRequested : Regulation20RemovalAndChallenge :=
