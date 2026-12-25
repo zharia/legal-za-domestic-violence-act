@@ -16,7 +16,7 @@ The s 17(3) projection now consumes the identity-linked failure predicate. It di
 
 ## Regressions
 
-No-notification positive route; otherwise-complete notice sent by a different provider; fully compliant same-provider/same-respondent/same-information/same-direction negative case; and rejection of a claimed notification without its identity record. Exact-head full CI pending.
+No-notification positive route; otherwise-complete notice sent by a different provider; fully compliant same-provider/same-respondent/same-information/same-direction negative case; and rejection of a claimed notification without its identity record. Exact-head full CI passed for code head `60ccd04c398c6b0aea623f2e74b88e27475c331f` in [run 51835608772](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51835608772), including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
 
 ## Boundaries
 
