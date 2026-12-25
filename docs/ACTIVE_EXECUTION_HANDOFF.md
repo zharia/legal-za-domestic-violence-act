@@ -1594,3 +1594,8 @@ Regulation 28 now has a source packet for Form 36, ICMS capture, prosecutor dock
 Regulation 28 Form 36 source provenance passed exact-head full CI [51860764436](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51860764436). Accepted scope: Form 36/duplicate notice, ICMS, prosecutor docket, clerk dispatch, respondent handover/explanation certificates and warrant-gateway source assertions.
 
 Regulation 29 now has a Form 37/final-order source packet, separate station-commander and National Commissioner notification/service artifacts and return records, ICMS capture, and identity/time joins. The first run `51860984972` failed at Lean toolchain installation before validation; treat it as infrastructure failure, not code acceptance/rejection. Fixture/test head `943d28cdbd7a2cb8748229d174917d141c5afb54`; rerun `51861016427` queued.
+
+
+### Regulation 30 — Form 38 application source packet
+
+Implemented the Form 38/clerk-record and forwarded-copy/forwarding-record source links. It binds case, application, applicant, other party and existing protection order; records origin/authenticity separately; ties clerk submission mode to the application; and rejects reuse of one record ID for clerk filing and other-party forwarding. Positive and three negative fixtures added. Predicate commit `23be32b93ddfc44581e6d234eab032ea697425f3`; fixture/test commit `86277ba4673af80e7f5371981fde3091c293d57c`. Runs `51861155604` and `51861191125` pending. Next: Regulation 31 Form 39 outcome/notice provenance.
