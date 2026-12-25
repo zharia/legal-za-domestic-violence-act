@@ -1521,3 +1521,8 @@ Source-to-semantics work has advanced across economic abuse, elder abuse, educat
 ## Verification correction — section 1 economic-abuse identity (25 December 2026)
 
 The executable inventory exposed a positive regression fixture whose economic-abuse complainant identity was `7001` while the incident target was `3`. The model correctly rejected the inconsistent identities. The fixture now uses target `7001`; the adjacent negative case continues to reject a different target. No predicate or statutory condition was weakened. Repair commit: `49e3a28d515a0e34c473d4416c15623b97edd744`. Exact-head CI [51771472149](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51771472149) is running; acceptance remains pending. Details: [regression correction record](source/section-1-economic-abuse-identity-regression-correction-2026-12-25.md).
+
+
+## Section 1 respondent / third-party actor composition — 25 December 2026
+
+The respondent definition's third-party-use limb is now joined to the separate third-party-actor definition and its evidence-backed outsider status. The composite binds the same respondent and complainant across both assessments, while preserving respondent involvement (conspiracy OR procurement OR use) and actor conduct (commission OR aiding). Mismatched respondent and complainant regressions are included. This is a bounded semantic join, not closure of s 1(2): the Protection from Harassment Act remedy and simultaneous-application rule remain open. Source: [identity composition record](source/section-1-respondent-third-party-attribution-identity-link-2026-12-25.md). Exact-head CI [51771627188](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51771627188) is running; acceptance pending.
