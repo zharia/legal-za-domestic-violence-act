@@ -1728,3 +1728,8 @@ The first response timestamp/calendar exact-head run [51853926174](https://githu
 ### U-028 response-time calendar proof correction — 25 December 2026
 
 The response timestamp/calendar run [51854233211](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51854233211) passed module build but left one timeliness proof open because the six-day count hypothesis was not unfolded alongside the calendar fixture. Corrected in `fbe6cda4969a142d3af96dc2aaafa83858905714`; exact-head CI pending.
+
+
+### U-028 response-time proof correction — wrapper fixture (25 December 2026)
+
+The response-time run [51854539506](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51854539506) passed module build but left one timeliness proof open because the calendar-verified failure fixture was not unfolded. Corrected in `f30df15165eef57571391293fdfb5fcd9396ee74`; exact-head CI pending.
