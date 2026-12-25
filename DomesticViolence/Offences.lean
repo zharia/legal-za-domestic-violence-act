@@ -710,9 +710,10 @@ def Section19LegalAidDisabilityRecipientQualified
     (f : Section19LegalAidScopeFacts) : Prop :=
   match f.recipient with
   | .personWithDisability =>
-      ∃ evidenceIdentity evidence,
-        f.disabilityEvidence = some (evidenceIdentity, evidence) ∧
-        evidenceIdentity = f.recipientIdentity ∧ IsDvaDisability evidence
+      match f.disabilityEvidence with
+      | some (evidenceIdentity, evidence) =>
+          evidenceIdentity = f.recipientIdentity ∧ IsDvaDisability evidence
+      | none => False
   | _ => True
 
 def Section19LegalAidWithinPower
