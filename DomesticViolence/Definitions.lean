@@ -655,13 +655,22 @@ structure EmergencyMaintenanceFacts where
   respondentHasDutyOfCare : Prop
   maintenanceProceedingsUnderMaintenanceActPendingFinalisation : Prop
   disabilityEvidence : Option DisabilityStatus := none
+  childAgeInYears : Option Nat := none
+  olderPersonCategory : Option OlderPersonStatutoryCategory := none
+  olderPersonAgeInYears : Option Nat := none
 
 def QualifiesAsEmergencyMaintenance (f : EmergencyMaintenanceFacts) : Prop :=
   f.beneficiaryInComplainantCare ∧
   f.respondentHasDutyOfCare ∧
   f.maintenanceProceedingsUnderMaintenanceActPendingFinalisation ∧
   (f.beneficiary = .personWithDisability →
-    ∃ evidence, f.disabilityEvidence = some evidence ∧ IsDvaDisability evidence)
+    ∃ evidence, f.disabilityEvidence = some evidence ∧ IsDvaDisability evidence) ∧
+  (f.beneficiary = .child →
+    ∃ age, f.childAgeInYears = some age ∧ IsChild age) ∧
+  (f.beneficiary = .olderPerson →
+    ∃ category age, f.olderPersonCategory = some category ∧
+      f.olderPersonAgeInYears = some age ∧
+      olderPersonAgeDetermination category age = some true)
 
 theorem emergency_maintenance_disability_beneficiary_requires_defined_disability
     (f : EmergencyMaintenanceFacts)
