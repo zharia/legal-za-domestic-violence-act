@@ -56,3 +56,8 @@ Run [51852488500](https://github.com/zharia/legal-za-domestic-violence-act/actio
 ### Fourth verification correction — 25 December 2026
 
 Run [51852766212](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51852766212) passed the module build but failed executable inventory on direct proof discharge for the event mismatch, source-artifact mismatch and unpaired response pair. Rewrote those regressions to unfold the predicates, extract the exact equality/option proposition and eliminate the contradiction. Correction commit `ac9f2d6f2df9128146943003a8652e1755f89f44`; exact-head CI pending.
+
+
+### Further timing-provenance gap
+
+The current failure assessment field `requiredInformationFurnished` must be made explicit as furnishing **within the applicable period**. The source packet's Form 18 evidence does not yet retain a filing date/time joined to the service-date court-day calendar. A late Form 18 must not be treated as curing a failure that accrued at the deadline. Next refinement: preserve the response timestamp, tie it to the same direction/service event and calendar evidence, and derive/record whether it fell within the default five ordinary court days or a validly extended period. The extension outcome itself must be linked to Form 19/Form 22 source records. A missing response artifact is not proof that no response occurred.
