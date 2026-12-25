@@ -3462,3 +3462,16 @@ Regulation 25 source provenance: [x] positive identities for order, case, compla
 - [x] Preserve Regulation 26's repository capture route; do not import Regulation 25's ICMS condition.
 - [x] Positive source packet and negative existing-warrant / notification-day regressions.
 - [ ] Exact-head CI for `a3df100144582d6fd248b05cd8159589fcb891b3`.
+
+
+### J — Regulation 25 distinct source-event records
+
+- [x] Exact-head CI for base source packet `7e7abf0235f6bdd73424add03e45fabef64d7d4d` (run `51859439334`).
+- [x] Require distinct ICMS capture, repository upload and police submission record identities.
+- [x] Add negative regressions for capture/upload alias, capture/submission alias and upload/submission alias.
+- [ ] Exact-head CI for predicate commit `780de30af4856937cf3ea6411439d7def04de258` (run `51859807999`).
+- [ ] Exact-head CI for negative regressions `9a7304dcbd91c1d90f8f79774565e55139242cc7` (run `51859830293`).
+
+### K — Regulation 26 Form 34 / further warrant provenance
+
+Add a source-evidence layer that separately identifies the Form 34 affidavit and its submission to the clerk; existing-warrant disposition evidence; court-issued further warrant and court-record copy; repository upload/capture; certified further-warrant copy and protection-order copy sent to the chosen station; and electronic complainant notification. Preserve the statutory conditionality of the existing-warrant disposition and the hand/electronic submission distinctions. Do not import Regulation 25's ICMS capture rule into Regulation 26.
