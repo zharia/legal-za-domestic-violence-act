@@ -20097,6 +20097,7 @@ example : ¬ DomesticViolenceDefinitionQualifies
         form := .economicAbuse, harmBasis := .actualHarm },
       formEvidence := .physicalAbuse {
         mechanism := .physicalViolence,
+        complainantIdentity := 3,
         directedAtComplainant := True,
         substanceClass := none,
         substanceAdministrationWithoutConsent := False } } := by
