@@ -1927,3 +1927,8 @@ Accepted by exact-head full CI `51861317770`.
 ### Regulation 33 status
 
 The appeal/review register source packet is implemented, including conditional related-order evidence and the no-related-order route. Exact-head CI pending for `51861589241` and the fixture/test commit `c620423de9ad118585fd1e542d20abed230dc3f7`.
+
+
+### Regulation 33 related-order source completeness
+
+The optional related-order branch now requires an actual source document, artifact and register record; the no-order branch retains explicit absence. Three negative regressions cover missing each item. Exact-head verification pending for `51861747009` and the follow-up regression commit `7e65f32761dc6eab6ee38a1626b9fc9db5b5622b`.
