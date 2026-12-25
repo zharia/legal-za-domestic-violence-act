@@ -3100,3 +3100,9 @@ The source-evidence predicates do not establish that the alleged breach occurred
 ### Regulation 30 source provenance — 26 December 2026
 
 `Regulation30ApplicationSourceEvidenceLinked` maps the Form 38 document/artifact to the clerk record and the forwarded copy to the other-party forwarding record, with case/application/applicant/other-party/order identity continuity. Exact-head CI pending (`51861155604`, `51861191125`).
+
+
+### Regulation 29/31 verification update — 26 December 2026
+
+- Regulation 29 `Regulation29NotificationSourceEvidenceLinked`: accepted exact-head CI `51861016427`.
+- Regulation 31 `Regulation31NoticeSourceEvidenceLinked`: pending exact-head CI `51861317770` and follow-up fixture/test run.
