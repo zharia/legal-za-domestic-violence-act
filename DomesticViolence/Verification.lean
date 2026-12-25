@@ -19441,6 +19441,7 @@ example : DomesticViolenceDefinitionQualifies
         substanceClass := none,
         substanceAdministrationWithoutConsent := False } } := by
   simp [DomesticViolenceDefinitionQualifies,
+    DomesticViolenceFormEvidence.targetMatches,
     DomesticViolenceFormEvidence.form,
     DomesticViolenceFormEvidence.qualifies,
     PhysicalAbuseQualifies]
@@ -19467,6 +19468,7 @@ example : DomesticViolenceDefinitionQualifies
         form := .elderAbuse, harmBasis := .notRequired },
       formEvidence := .elderAbuse elderAbuseBaseFacts } := by
   simp [DomesticViolenceDefinitionQualifies,
+    DomesticViolenceFormEvidence.targetMatches,
     DomesticViolenceFormEvidence.form,
     DomesticViolenceFormEvidence.qualifies,
     DomesticViolenceFormEvidence.targetMatches,
@@ -19482,6 +19484,7 @@ example : ¬ DomesticViolenceDefinitionQualifies
         form := .elderAbuse, harmBasis := .notRequired },
       formEvidence := .elderAbuse elderAbuseBaseFacts } := by
   simp [DomesticViolenceDefinitionQualifies,
+    DomesticViolenceFormEvidence.targetMatches,
     DomesticViolenceFormEvidence.form,
     DomesticViolenceFormEvidence.qualifies,
     DomesticViolenceFormEvidence.targetMatches,
@@ -19500,6 +19503,7 @@ example : DomesticViolenceDefinitionQualifies
         directedAtComplainant := True,
         harmOrReasonableBeliefOfHarm := True } } := by
   simp [DomesticViolenceDefinitionQualifies,
+    DomesticViolenceFormEvidence.targetMatches,
     DomesticViolenceFormEvidence.form,
     DomesticViolenceFormEvidence.qualifies,
     ResidualConductQualifies]
@@ -19514,6 +19518,7 @@ example : ¬ DomesticViolenceDefinitionQualifies
         directedAtComplainant := True,
         harmOrReasonableBeliefOfHarm := False } } := by
   simp [DomesticViolenceDefinitionQualifies,
+    DomesticViolenceFormEvidence.targetMatches,
     DomesticViolenceFormEvidence.form,
     DomesticViolenceFormEvidence.qualifies,
     ResidualConductQualifies]
@@ -21127,6 +21132,7 @@ example : Section2BReportDefinitionLinkedCompliant
     section2bReportDefinitionExample := by
   simp [Section2BReportDefinitionLinkedCompliant, Section2BCompliant,
     Section2BReportingEpistemicTrigger, DomesticViolenceDefinitionQualifies,
+    DomesticViolenceFormEvidence.targetMatches,
     DomesticViolenceFormEvidence.form, DomesticViolenceFormEvidence.qualifies,
     PhysicalAbuseQualifies, section2bReportDefinitionExample,
     section1PhysicalAbuseDefinitionExample,
@@ -21138,6 +21144,7 @@ example : ¬ Section2BReportDefinitionLinkedCompliant
         complainantIdentity := some 9997 } } := by
   simp [Section2BReportDefinitionLinkedCompliant, Section2BCompliant,
     Section2BReportingEpistemicTrigger, DomesticViolenceDefinitionQualifies,
+    DomesticViolenceFormEvidence.targetMatches,
     DomesticViolenceFormEvidence.form, DomesticViolenceFormEvidence.qualifies,
     PhysicalAbuseQualifies, section2bReportDefinitionExample,
     section1PhysicalAbuseDefinitionExample,
