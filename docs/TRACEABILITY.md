@@ -3027,3 +3027,14 @@ Regulation 21 source evidence now has both conditional branches: a changed-parti
 s 5B extension/source verification is accepted at `5580fe5ae656b2d84d723f422286bb807b22401b` (CI [51856985549](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51856985549)). The accepted proof chain includes Form 18 response timestamp/court-record evidence, the service-anchored court-day calendar, Form 19/Form 22 decision source linkage and the actual granted/refused/cancelled outcome relation.
 
 Regulations 21–22 source provenance accepted at code head `1caef4276d7fd221c9267902a83ef0228d6c94b3` (CI [51857096614](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51857096614)). The model distinguishes internal list publication from DG distribution, and a Form 28 refund order from actual subsequent payment. Next traceability expansion: Regulations 23–24.
+
+## Regulation 23 source provenance — implementation pending CI
+
+| Record | Evidence predicate | Required continuity |
+|---|---|---|
+| Form 29/Form 30 final order | `Regulation23FinalOrderSourceEvidenceLinked` | Source document/artifact, correct form route, order identity, case, issuing court and judicial officer. |
+| Original warrant | `Regulation23WarrantSourceEvidenceLinked` | Warrant court record, parent final order, complainant and service-bundle identity. |
+| Respondent service return | `Regulation23RespondentServiceSourceProvenanceLinked` | Original final order, respondent identity, distinct service event and return artifact. |
+| Complainant service return | `Regulation23ComplainantServiceSourceProvenanceLinked` | Certified order copy, original warrant, complainant identity, separate event and return artifact. |
+
+The Regulation 23(3)(a) original-order wording remains separate from the complainant's certified-copy wording; the source model does not collapse them into a generic service rule. Exact-head CI pending.
