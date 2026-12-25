@@ -6598,3 +6598,8 @@ Added a typed catalogue for the full s 60(5) list: violence implicit in the char
 ## Acceptance — CPA s 60(2B) affordability inquiry (25 December 2026)
 
 The separate ability-to-pay inquiry, unable-to-pay alternatives (non-monetary conditions or s 60(13)(b) guarantee), and able-to-pay appropriate-sum/conditions route passed full CI at code head `63160e5b036fc0619f150fb18970b9e7156a0d24` in [run 51794403401](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51794403401), including the executable model inventory.
+
+
+## Acceptance — CPA s 68(2) urgent DVA bail-cancellation route (25 December 2026)
+
+The urgent magistrate/peace-officer route for DVA s 7 protection-order contravention and DVA s 5/s 6 order non-disclosure passed exact-head full CI [run 51793353014](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51793353014) at verification head `7e48781d4209a442db79251e1b86405985dd2070`, including proof-hole checks, Lean build and executable model inventory. This acceptance does not close all other s 68 cancellation grounds.
