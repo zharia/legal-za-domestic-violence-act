@@ -67,3 +67,8 @@ The previously identified provenance gap is now closed at the model level. Added
 Positive and negative regressions cover valid continuity, substituted artifact, wrong destination/provider, missing record, a traceable but wrongly addressed destination, and no-notification absence. No receipt/read acknowledgement or successful delivery is inferred. The source-provenance predicate is separate from the s 17(3) offence predicate. Exact-head full CI [51847705441](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51847705441) passed for `5223b05daebfdd682d8c8d68bfd35f4f9f1a95b3`.
 
 Next: continue the s 5B(11)(c) varied-order source join and U-028.
+
+
+## Calendar-source provenance — 25 December 2026
+
+The court-day calendar now has source-linked records for the weekday anchor, national public-holiday schedule and court-specific closure schedule. Each record binds its source identity and relevant date/list data to the calendar assessment; calendar validity requires all three links. Exact-head CI [51851318774](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51851318774) passed. This closes the model-contract gap, not the external-source gap: fixture IDs are synthetic, and U-028 remains open until actual authoritative source documents and court-specific closure notices are reconciled.
