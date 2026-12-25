@@ -8,15 +8,15 @@ structure CPASection60SafetyConsiderationsFacts where
   accusedIdentity : Nat
   preTrialServicesReportAvailable : Prop
   preTrialServicesReportConsidered : Prop
-  complainantSafetyViewAvailable : Prop
-  complainantSafetyViewConsidered : Prop
+  personAgainstWhomOffenceSafetyViewAvailable : Prop
+  personAgainstWhomOffenceSafetyViewConsidered : Prop
 
 def CPASection60SafetyConsiderationsCompliant
     (f : CPASection60SafetyConsiderationsFacts) : Prop :=
   (f.preTrialServicesReportAvailable →
     f.preTrialServicesReportConsidered) ∧
-  (f.complainantSafetyViewAvailable →
-    f.complainantSafetyViewConsidered)
+  (f.personAgainstWhomOffenceSafetyViewAvailable →
+    f.personAgainstWhomOffenceSafetyViewConsidered)
 
 /-! ## CPA s 60(5)(e): DVA-related past-conduct risk factors
 
