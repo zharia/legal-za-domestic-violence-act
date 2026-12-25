@@ -3328,3 +3328,7 @@ Changed the extension rule from exactly five further days to a positive further 
 
 
 Regulation 21 predicate correction: [x] Reuse existing distribution-mode enum and tie list/version, sender/recipient, distribution channel and change-notice identity to `Regulation21ProviderListJoin`. Regulation 22 parse correction: [x] close refund evidence predicate. Exact-head CI queued: `0b256baabaa7614c16f5cafafee221d8e4bbca90` / run `51856166602`.
+
+### F — Regulation 22 source predicate build correction (25 December 2026)
+
+Added the missing closing delimiter in `Regulation22RefundSourceEvidenceLinked` after CI identified the unmatched predicate parenthesis. No logic changed. Commit `f3b25a7195122a3fa5b27d9d2f0bc6cf2c9df578`; exact-head CI pending.
