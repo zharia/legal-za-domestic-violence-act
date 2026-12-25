@@ -68,3 +68,8 @@ The regression examples had the same comment-delimiter collision as the model do
 ## Section 17(1) penalty selector verification — accepted
 
 Exact-head full CI [51760269322](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51760269322) passed for code head `c31b3652fbdf104b4840f074db2ee3d48b0398a2`, including the full Lean build and executable model inventory. This accepts the offence-class/conviction-history penalty selector and regressions for all four s 17(1) offence classes across first and repeat convictions.
+
+
+## Integrated offence-date and penalty selection — 25 December 2026
+
+Added `Section17VersionedSubsection1OffencePenaltyFacts` and `Section17VersionedSubsection1OffencePenaltyAllowed`. The integrated predicate now requires a valid subsection (1) offence and checks the penalty against the offence paragraph and offence date. The paragraph mapping is explicit: s 17(1)(a) maps to the distinct paragraph (a) band; paragraphs (b)–(d) map to the shared subsection (1)(ii) band. Regressions accept the original pre-14-April-2023 five-year paragraph (a) maximum, accept the amended repeat-conviction ten-year profile from 14 April 2023, and reject borrowing the paragraphs (b)–(d) four-year repeat profile for paragraph (a). Exact-head CI pending.
