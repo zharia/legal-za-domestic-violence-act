@@ -1447,6 +1447,11 @@ inductive SexualHarassmentConductKind
   | electronicCommunicationDisclosed
   deriving DecidableEq, Repr
 
+inductive SexualHarassmentExpressionMode
+  | explicit
+  | implicit
+  deriving DecidableEq, Repr
+
 inductive SexualHarassmentContentNature
   | sexualNature
   | regardingComplainantSexualOrientationGenderOrGenderExpression
@@ -1461,13 +1466,14 @@ structure SexualHarassmentFacts where
   unwelcomeConductOccurred : Prop := False
   respondentKnowsOrOughtToKnowUnwelcome : Prop := False
   conductKind : Option SexualHarassmentConductKind := none
+  expressionMode : Option SexualHarassmentExpressionMode := none
   contentNature : Option SexualHarassmentContentNature := none
   relatedPersonEvidence : Option RelatedPersonDefinitionEvidence := none
   conductOffendsIntimidatesOrHumiliatesComplainant : Prop := False
-  promiseOfRewardMadeToComplainant : Prop := False
+  promiseOfRewardIfComplainantCompliesWithSexuallyOrientedRequest : Prop := False
   sexuallyOrientedRequest : Prop := False
-  threatOfReprisalMadeToComplainant : Prop := False
-  actualReprisalAgainstComplainant : Prop := False
+  threatOfReprisalForRefusalMadeToComplainant : Prop := False
+  actualReprisalForRefusalAgainstComplainant : Prop := False
   refusalToComplyWithSexuallyOrientedRequest : Prop := False
 
 def SexualHarassmentQualifies (f : SexualHarassmentFacts) : Prop :=
@@ -1478,6 +1484,7 @@ def SexualHarassmentQualifies (f : SexualHarassmentFacts) : Prop :=
   | .unwelcomeSexualConductOrCommunication =>
       f.unwelcomeConductOccurred ∧
       f.conductKind.isSome ∧
+      f.expressionMode.isSome ∧
       (match f.contentNature with
        | some .regardingRelatedPersonSexualOrientationGenderOrGenderExpression =>
            ∃ evidence, f.relatedPersonEvidence = some evidence ∧
@@ -1487,11 +1494,11 @@ def SexualHarassmentQualifies (f : SexualHarassmentFacts) : Prop :=
        | none => False) ∧
       f.conductOffendsIntimidatesOrHumiliatesComplainant
   | .promiseOfRewardForSexualCompliance =>
-      f.promiseOfRewardMadeToComplainant ∧
+      f.promiseOfRewardIfComplainantCompliesWithSexuallyOrientedRequest ∧
       f.sexuallyOrientedRequest
   | .threatOrReprisalForRefusal =>
-      (f.threatOfReprisalMadeToComplainant ∨
-        f.actualReprisalAgainstComplainant) ∧
+      (f.threatOfReprisalForRefusalMadeToComplainant ∨
+        f.actualReprisalForRefusalAgainstComplainant) ∧
       f.sexuallyOrientedRequest ∧
       f.refusalToComplyWithSexuallyOrientedRequest
 
