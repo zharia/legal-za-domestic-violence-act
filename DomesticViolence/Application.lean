@@ -915,7 +915,7 @@ theorem section4a_application_and_notice_use_same_court
     (hIssued : link.lifecycle.noticeIssued) :
     link.lifecycle.issuance.decisionCourtIdentity =
       link.application.applicationCourtIdentity :=
-  h.2.2.2.2.2 hIssued
+  h.2.2.2.2 hIssued
 
 theorem section4a_application_court_identity_is_qualified
     (link : Section4ACourtDefinitionLink)
