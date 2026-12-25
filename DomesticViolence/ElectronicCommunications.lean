@@ -43,6 +43,8 @@ structure Section5BDisclosureInfrastructureLink where
   providerIdentity : Nat
   providerServiceIdentity : Nat
   identityNumberEventIdentity : Nat
+  section4ApplicationIdentity : Nat
+  directionIdentity : Nat
 
 /-- The s 5B composite path requires the statutory direction gateway and
 each imported section 1 qualification, with event/service/network/provider
