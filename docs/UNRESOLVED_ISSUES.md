@@ -1862,3 +1862,8 @@ The source predicate now requires positive protection-order and chosen-station i
 ### Regulation 25/26 refinement CI — duplicate declaration correction
 
 The initial refinement CI failed because `Verification.lean` contained duplicate declarations for the Regulation 26 valid-warrant fixtures. The duplicate declarations have been removed without altering the original fixture or the new regression cases. Exact-head run `51860115464` for `1f5d8c19358ab5de2a00e10f1164d78313b3c3e9` is pending. The source-predicate changes remain unaccepted until this run passes.
+
+
+### Regulation 27 Form 35 source provenance — verification pending
+
+The first source packet now ties the affidavit, police receipt, protection-order copy, warrant and breach-report identities, with separate origin/authenticity propositions and conditional paper/electronic bundle handling. Positive fixtures cover both routes. Negative coverage currently includes substituted affidavit artifact and breach-event identity; order/warrant artifact and police receipt substitutions remain to be added. Exact-head CI pending for `f60733fd8cd7797b5764bcc4b783e238825be2df` and `f09db0411e712be1e0d140d7439acc708bd8a3a6`. The packet does not establish that the alleged breach occurred or that the respondent is guilty.
