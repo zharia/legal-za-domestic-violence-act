@@ -3655,3 +3655,13 @@ Add a source-evidence layer that separately identifies the Form 34 affidavit and
 - [x] Bind order, cost and means identities to court-record copies.
 - [x] Add negative mismatched court-record identity tests for all three evidence types.
 - [ ] Exact-head CI for `df1bb029b07d6ca772427dafdbbd1dbd2ca2f167`, `f27f53f635f61929cafd24b667413d06d36bd667`, `2c500e3588c340a5f88c9411f812b783f91fe885`.
+
+
+### S — Regulations 35–37 semantic regression coverage
+
+- [x] Reject missing complainant legal-aid coverage.
+- [x] Reject omission of the 2017 Legal Aid Regulations import.
+- [x] Require transitional preservation where a prior act could have been done under the corresponding new provision.
+- [x] Preserve the no-corresponding-act route without inventing a transitional act.
+- [x] Assert Regulation 37 commencement date 2023-04-14.
+- [ ] Exact-head CI for `2497b35b6d3926072537eff3d3e43d363e8bf261`.
