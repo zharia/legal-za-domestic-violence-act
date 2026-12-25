@@ -18858,6 +18858,25 @@ example : ¬ EconomicAbuseQualifies
   simp [EconomicAbuseQualifies, economicAbuseOtherBaseFacts]
 
 
+/-! ## Section 1: electronic-communication open payload inclusion -/
+
+/-- The “includes without limitation” payload examples do not exhaust
+electronic representations of information in any form. -/
+example : IsDvaElectronicCommunication
+    { payload := .otherElectronicRepresentation,
+      disclosedByMeansOfDvaElectronicCommunicationsService := True,
+      otherPayloadIsElectronicRepresentation := True } := by
+  simp [IsDvaElectronicCommunication, ElectronicPayloadQualifies]
+
+/-- An unlisted payload is not accepted without the external
+electronic-representation characterisation. -/
+example : ¬ IsDvaElectronicCommunication
+    { payload := .otherElectronicRepresentation,
+      disclosedByMeansOfDvaElectronicCommunicationsService := True,
+      otherPayloadIsElectronicRepresentation := False } := by
+  simp [IsDvaElectronicCommunication, ElectronicPayloadQualifies]
+
+
 /-! ## Section 1: elder-abuse incorporation from the Older Persons Act -/
 
 /-- A male aged 65, abuse within a relationship of expected trust, harm,
