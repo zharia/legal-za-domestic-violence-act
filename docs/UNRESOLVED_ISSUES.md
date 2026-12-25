@@ -1569,3 +1569,6 @@ The first identity-linked implementation used proposition-level list membership 
 
 
 **U-028 Form 23 content identity refinement:** Form 23's removal/disable-access terms now have a distinct `removalTermsIdentityInOrder`, required to match the Act-side original removal-term identity in the composite. Negative regression rejects a substituted instruction where order, communication and provider remain correct. Exact-head full CI [51841783359](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51841783359) is queued for `38aa984a68e7cffc2530a03fe4bc15b63fada6fe`; acceptance pending.
+
+
+**U-028 Form 23 content identity accepted:** exact-head full CI [51841783359](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51841783359) passed for `38aa984a68e7cffc2530a03fe4bc15b63fada6fe`. Form 23's communication and removal-terms identities are now joined to the Act issuance event; Form 27's communication and operative terms are joined to the Act variation. U-028 remains open for underlying order/return/affidavit authenticity and provenance, authoritative calendar evidence, and the broader source/form/provider-list/service/costs audit.
