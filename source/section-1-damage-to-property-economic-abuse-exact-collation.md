@@ -83,3 +83,8 @@ The current text in `source/domestic-violence-act-116-of-1998.md` matches the en
 The provision-version chronology is in `source/dva-provision-version-interval-register.md`; the identity inventory is in `source/section-1-historical-definition-identity-ledger.md`.
 
 **A1 consequence:** two further original s 1 identities now have explicit exact original/current wording records. This is a bounded definition-level tranche and does not close the other historical definitions, Act-wide retained/amended text, complete discrepancy disposition or independent South African legal review.
+
+
+## B1 hierarchy clarification — economic abuse
+
+The four current top-level paragraphs (a)–(d) form one definition parent; paragraph (d) contains two nested subparagraphs (i) and (ii). The statutory opening “includes” remains non-exhaustive. The B1 disposition and model's open additional-conduct route are recorded in `source/b1-primary-source-reconciliation-section-1-economic-abuse-2026-12-25.md`.
