@@ -130,10 +130,12 @@ def Section10DateBefore
 
 
 /-- The express ten-day opposition procedure in s 10(1)(b) was inserted
-by Act 14 of 2021 s 16 and commenced on 14 April 2023. Before that date,
-the substituted paragraph (b) did not yet govern. -/
+by Act 14 of 2021 s 16 and commenced on 14 April 2023. The version selector
+uses the date of the s 10 variation/set-aside application, not the date of
+the underlying domestic-violence conduct. Pending applications spanning
+commencement remain subject to separate transitional-law review. -/
 structure Section10VersionedOppositionFacts where
-  conductDate : Section10EffectiveDate
+  applicationDate : Section10EffectiveDate
   applicationNoticeServed : Prop
   opposingPartyOpposes : Prop
   daysFromService : Nat
@@ -143,7 +145,7 @@ structure Section10VersionedOppositionFacts where
 
 def Section10VersionedOppositionCompliant
     (f : Section10VersionedOppositionFacts) : Prop :=
-  ¬ Section10DateBefore f.conductDate ⟨2023,4,14⟩ →
+  ¬ Section10DateBefore f.applicationDate ⟨2023,4,14⟩ →
     (f.opposingPartyOpposes →
       (f.applicationNoticeServed ∧ 10 ≥ f.daysFromService ∧
         f.writtenNoticeToCourt ∧ f.writtenNoticeToOtherParty ∧
@@ -151,9 +153,9 @@ def Section10VersionedOppositionCompliant
 
 theorem section10_pre_act14_opposition_rule_not_backdated
     (f : Section10VersionedOppositionFacts)
-    (hDate : f.conductDate = ⟨2023,4,13⟩) :
+    (hDate : f.applicationDate = ⟨2023,4,13⟩) :
     Section10VersionedOppositionCompliant f := by
-  have hBefore : Section10DateBefore f.conductDate ⟨2023,4,14⟩ := by
+  have hBefore : Section10DateBefore f.applicationDate ⟨2023,4,14⟩ := by
     unfold Section10DateBefore
     rw [hDate]
     decide
@@ -161,11 +163,11 @@ theorem section10_pre_act14_opposition_rule_not_backdated
 
 theorem section10_act14_opposition_requires_both_destinations
     (f : Section10VersionedOppositionFacts)
-    (hDate : f.conductDate = ⟨2023,4,14⟩)
+    (hDate : f.applicationDate = ⟨2023,4,14⟩)
     (hOpposes : f.opposingPartyOpposes)
     (h : Section10VersionedOppositionCompliant f) :
     f.writtenNoticeToCourt ∧ f.writtenNoticeToOtherParty := by
-  have hNotBefore : ¬ Section10DateBefore f.conductDate ⟨2023,4,14⟩ := by
+  have hNotBefore : ¬ Section10DateBefore f.applicationDate ⟨2023,4,14⟩ := by
     unfold Section10DateBefore
     rw [hDate]
     decide
@@ -174,7 +176,7 @@ theorem section10_act14_opposition_requires_both_destinations
 
 theorem section10_act14_opposition_rejects_missing_court_notice
     (f : Section10VersionedOppositionFacts)
-    (hDate : f.conductDate = ⟨2023,4,14⟩)
+    (hDate : f.applicationDate = ⟨2023,4,14⟩)
     (hOpposes : f.opposingPartyOpposes)
     (hNoCourt : ¬ f.writtenNoticeToCourt) :
     ¬ Section10VersionedOppositionCompliant f := by
@@ -230,13 +232,15 @@ def Section10OrderPermitted (f : Section10MeritsFacts) : Prop :=
 /-! ## Section 10(2) — historical and substituted versions
 
 Act 14 of 2021 s 16 substituted only subsections (1) and (2), effective
-14 April 2023. The original s 10(2) required good cause and retained the
-complainant free-and-voluntary proviso; the substituted subsection added
-material change and proper service as cumulative conditions. This model
-keeps the two legal versions distinct. -/
+14 April 2023. The version selector uses the date of the s 10 application,
+not the date of the underlying domestic-violence conduct. The original
+s 10(2) required good cause and retained the complainant free-and-voluntary
+proviso; the substituted subsection added material change and proper
+service as cumulative conditions. Pending applications spanning
+commencement remain subject to separate transitional-law review. -/
 
 structure Section10VersionedMeritsFacts where
-  conductDate : Section10EffectiveDate
+  applicationDate : Section10EffectiveDate
   applicant : Section10Applicant
   goodCauseAssessment : GoodCauseAssessment
   materialChangeSinceOriginalOrder : Prop
@@ -247,11 +251,11 @@ structure Section10VersionedMeritsFacts where
 def Section10VersionedOrderPermitted
     (f : Section10VersionedMeritsFacts) : Prop :=
   f.courtGrantsVariationOrSetAside →
-    (Section10DateBefore f.conductDate ⟨2023,4,14⟩ →
+    (Section10DateBefore f.applicationDate ⟨2023,4,14⟩ →
       (f.goodCauseAssessment.CourtDetermined ∧
         (f.applicant = .complainant →
           f.complainantApplicationFreeAndVoluntary))) ∧
-    (¬ Section10DateBefore f.conductDate ⟨2023,4,14⟩ →
+    (¬ Section10DateBefore f.applicationDate ⟨2023,4,14⟩ →
       (f.materialChangeSinceOriginalOrder ∧ f.goodCauseAssessment.CourtDetermined ∧
         f.properServiceOnRespondent ∧
         (f.applicant = .complainant →
@@ -259,13 +263,13 @@ def Section10VersionedOrderPermitted
 
 theorem section10_original_version_does_not_add_material_change_or_proper_service
     (f : Section10VersionedMeritsFacts)
-    (hDate : f.conductDate = ⟨2023,4,13⟩)
+    (hDate : f.applicationDate = ⟨2023,4,13⟩)
     (hGoodCause : f.goodCauseAssessment.CourtDetermined)
     (hComplainantVoluntary :
       f.applicant = .complainant → f.complainantApplicationFreeAndVoluntary)
     (hGrant : f.courtGrantsVariationOrSetAside) :
     Section10VersionedOrderPermitted f := by
-  have hBefore : Section10DateBefore f.conductDate ⟨2023,4,14⟩ := by
+  have hBefore : Section10DateBefore f.applicationDate ⟨2023,4,14⟩ := by
     unfold Section10DateBefore
     rw [hDate]
     decide
@@ -279,7 +283,7 @@ theorem section10_original_version_does_not_add_material_change_or_proper_servic
 
 theorem section10_substituted_version_requires_material_change_and_proper_service
     (f : Section10VersionedMeritsFacts)
-    (hDate : f.conductDate = ⟨2023,4,14⟩)
+    (hDate : f.applicationDate = ⟨2023,4,14⟩)
     (hGoodCause : f.goodCauseAssessment.CourtDetermined)
     (hMaterialChange : f.materialChangeSinceOriginalOrder)
     (hProperService : f.properServiceOnRespondent)
@@ -287,7 +291,7 @@ theorem section10_substituted_version_requires_material_change_and_proper_servic
       f.applicant = .complainant → f.complainantApplicationFreeAndVoluntary)
     (hGrant : f.courtGrantsVariationOrSetAside) :
     Section10VersionedOrderPermitted f := by
-  have hNotBefore : ¬ Section10DateBefore f.conductDate ⟨2023,4,14⟩ := by
+  have hNotBefore : ¬ Section10DateBefore f.applicationDate ⟨2023,4,14⟩ := by
     unfold Section10DateBefore
     rw [hDate]
     decide
@@ -302,11 +306,11 @@ theorem section10_substituted_version_requires_material_change_and_proper_servic
 
 theorem section10_original_version_rejects_missing_good_cause
     (f : Section10VersionedMeritsFacts)
-    (hDate : f.conductDate = ⟨2023,4,13⟩)
+    (hDate : f.applicationDate = ⟨2023,4,13⟩)
     (hNoGoodCause : ¬ f.goodCauseAssessment.CourtDetermined)
     (hGrant : f.courtGrantsVariationOrSetAside) :
     ¬ Section10VersionedOrderPermitted f := by
-  have hBefore : Section10DateBefore f.conductDate ⟨2023,4,14⟩ := by
+  have hBefore : Section10DateBefore f.applicationDate ⟨2023,4,14⟩ := by
     unfold Section10DateBefore
     rw [hDate]
     decide
@@ -315,11 +319,11 @@ theorem section10_original_version_rejects_missing_good_cause
 
 theorem section10_substituted_version_rejects_missing_proper_service
     (f : Section10VersionedMeritsFacts)
-    (hDate : f.conductDate = ⟨2023,4,14⟩)
+    (hDate : f.applicationDate = ⟨2023,4,14⟩)
     (hNoProperService : ¬ f.properServiceOnRespondent)
     (hGrant : f.courtGrantsVariationOrSetAside) :
     ¬ Section10VersionedOrderPermitted f := by
-  have hNotBefore : ¬ Section10DateBefore f.conductDate ⟨2023,4,14⟩ := by
+  have hNotBefore : ¬ Section10DateBefore f.applicationDate ⟨2023,4,14⟩ := by
     unfold Section10DateBefore
     rw [hDate]
     decide
@@ -328,11 +332,11 @@ theorem section10_substituted_version_rejects_missing_proper_service
 
 theorem section10_substituted_version_rejects_missing_material_change
     (f : Section10VersionedMeritsFacts)
-    (hDate : f.conductDate = ⟨2023,4,14⟩)
+    (hDate : f.applicationDate = ⟨2023,4,14⟩)
     (hNoMaterialChange : ¬ f.materialChangeSinceOriginalOrder)
     (hGrant : f.courtGrantsVariationOrSetAside) :
     ¬ Section10VersionedOrderPermitted f := by
-  have hNotBefore : ¬ Section10DateBefore f.conductDate ⟨2023,4,14⟩ := by
+  have hNotBefore : ¬ Section10DateBefore f.applicationDate ⟨2023,4,14⟩ := by
     unfold Section10DateBefore
     rw [hDate]
     decide
