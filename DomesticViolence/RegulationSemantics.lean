@@ -3033,14 +3033,20 @@ structure Regulation34FinancialAssistanceSourceEvidence where
   meansProofIdentity : Option Nat
   orderDocumentIdentity : Option Nat
   orderDocumentIdentityInCourtRecord : Option Nat
+  orderIdentityInDocument : Option Nat
   orderArtifactIdentity : Option Nat
   orderArtifactIdentityInCourtRecord : Option Nat
+  orderIdentityInArtifact : Option Nat
   costEvidenceDocumentIdentity : Option Nat
   costEvidenceDocumentIdentityInCourtRecord : Option Nat
+  costEvidenceIdentityInDocument : Option Nat
   costEvidenceArtifactIdentity : Option Nat
   costEvidenceArtifactIdentityInCourtRecord : Option Nat
+  costEvidenceIdentityInArtifact : Option Nat
   meansProofRecordIdentity : Option Nat
+  meansProofIdentityInRecord : Option Nat
   meansProofArtifactIdentity : Option Nat
+  meansProofIdentityInArtifact : Option Nat
   courtOrderRecordIdentity : Option Nat
   orderSourceOriginRecorded : Prop
   orderAuthenticityAssessmentRecorded : Prop
@@ -3067,16 +3073,22 @@ def Regulation34FinancialAssistanceSourceEvidenceLinked
     (source.serviceEventIdentity.isSome ∧
      source.orderDocumentIdentity.isSome ∧
      source.orderDocumentIdentity = source.orderDocumentIdentityInCourtRecord ∧
+     source.orderIdentityInDocument = source.orderIdentity ∧
      source.orderArtifactIdentity.isSome ∧
      source.orderArtifactIdentity = source.orderArtifactIdentityInCourtRecord ∧
+     source.orderIdentityInArtifact = source.orderIdentity ∧
      source.costEvidenceDocumentIdentity.isSome ∧
      source.costEvidenceDocumentIdentity =
        source.costEvidenceDocumentIdentityInCourtRecord ∧
+     source.costEvidenceIdentityInDocument = source.costEvidenceIdentity ∧
      source.costEvidenceArtifactIdentity.isSome ∧
      source.costEvidenceArtifactIdentity =
        source.costEvidenceArtifactIdentityInCourtRecord ∧
+     source.costEvidenceIdentityInArtifact = source.costEvidenceIdentity ∧
      source.meansProofRecordIdentity.isSome ∧
+     source.meansProofIdentityInRecord = source.meansProofIdentity ∧
      source.meansProofArtifactIdentity.isSome ∧
+     source.meansProofIdentityInArtifact = source.meansProofIdentity ∧
      source.courtOrderRecordIdentity.isSome ∧
      source.orderSourceOriginRecorded ∧
      source.orderAuthenticityAssessmentRecorded ∧
