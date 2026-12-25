@@ -3106,3 +3106,6 @@ The source-evidence predicates do not establish that the alleged breach occurred
 
 - Regulation 29 `Regulation29NotificationSourceEvidenceLinked`: accepted exact-head CI `51861016427`.
 - Regulation 31 `Regulation31NoticeSourceEvidenceLinked`: pending exact-head CI `51861317770` and follow-up fixture/test run.
+
+
+Regulation 30 `Regulation30ApplicationSourceEvidenceLinked` accepted by exact-head full CI `51861155604` and `51861191125`.
