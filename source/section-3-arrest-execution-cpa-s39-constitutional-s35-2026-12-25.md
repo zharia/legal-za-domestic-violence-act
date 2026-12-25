@@ -1,7 +1,7 @@
 # Section 3 arrest execution — CPA section 39 and Constitution section 35(1)(a)–(c)
 
 **Date:** 25 December 2026  
-**Status:** exact-head full CI passed for code head `357879613943f34df8896323d414f764627c9b81` in [run 51789538373](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51789538373).
+**Status:** CPA s 39(1)–(2) and Constitution s 35(1)(a)–(c) passed exact-head full CI [51789538373](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51789538373). The subsequent s 49, s 50, s 35(1)(d)–(f) and s 35(2) extension is committed on `main` at `adbdfbf26e8fe672512daa5a5458195db435f362`; exact-head full CI [51790464554](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51790464554) has passed the Lean build and is still executing the model inventory.
 
 ## Primary sources
 
@@ -21,6 +21,8 @@ The model does not collapse arrest authority, execution, cause-notice and consti
 
 ## Boundaries retained
 
-This increment does not yet formalise CPA s 49 force in effecting arrest, CPA s 50 post-arrest transport, bail information, first appearance and statutory deadline exceptions, or Constitution s 35(1)(d)–(f) and s 35(2) detention rights. Those are the next external-law interfaces. No 48-hour or first-court-day rule is inferred from this limited s 39 / s 35(1)(a)–(c) increment.
+The current extension now models CPA s 49 force conditions (including the defined-suspect reasonable-suspicion threshold, authorised arrestor, necessity/proportionality and both deadly-force gateways); CPA s 50 station transfer, bail-right notice, the 48-hour court deadline, first-court-day, illness and transit exceptions, and first-appearance outcomes; Constitution s 35(1)(d)–(f); and the s 35(2) detained-person rights, including state-funded legal assistance where substantial injustice would otherwise result, challenge/release, humane conditions and communication/visitation rights. Ordinary court hours are derived from CPA s 50(2) as 09:00 to 16:00.
+
+Remaining boundaries: CPA s 39(3) custody effect is not yet explicitly represented; CPA s 50(3) lawful early-release routes are abstracted behind a lawful-release assertion; s 50(6)(c) Schedule 6 bail forum and s 50(6)(d) bail postponement rules are not yet modelled; and the s 50 illness-application timing is abstracted as a compliance fact. The correlation tokens are not authentication or proof of actual identity.
 
 The correlation tokens are model-level joins, not proof of actual identity or authentication. The model is not a substitute for independent South African legal review.
