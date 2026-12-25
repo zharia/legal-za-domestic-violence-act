@@ -1918,3 +1918,12 @@ The Form 39 source packet and separate complainant/respondent forwarding records
 ### Regulation 30 status update
 
 Accepted by exact-head full CI `51861155604` and `51861191125`.
+
+
+### Regulation 31 status
+
+Accepted by exact-head full CI `51861317770`.
+
+### Regulation 33 status
+
+The appeal/review register source packet is implemented, including conditional related-order evidence and the no-related-order route. Exact-head CI pending for `51861589241` and the fixture/test commit `c620423de9ad118585fd1e542d20abed230dc3f7`.
