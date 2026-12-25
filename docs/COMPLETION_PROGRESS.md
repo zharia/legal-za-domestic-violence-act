@@ -7020,3 +7020,8 @@ Refined the subsection 5B(11)(c) route by replacing detached identity tokens and
 
 
 **First-class s 5B(6)(a) issuance event verification accepted — 25 December 2026:** exact-head full CI [51838970977](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51838970977) passed for code head `46784a94c713f00da97eb073632e4b7d9b88e7c4`. Full Lean build and executable model inventory accept the typed issuance event and its s 17(3) event-linked projection. Variation terms, service evidence and document authenticity remain open.
+
+
+## 25 December 2026 — Section 5B(6)(d) variation terms
+
+Added a typed variation event with parent-order identity, variation instrument identity, original and operative removal-term identities, issuance status and set-aside status. The subsection 5B(11)(c) event-linked route now binds the compliance assessment to the variation's operative terms. Added regressions for a valid variation, wrong parent, mismatched terms and set-aside. Exact-head CI pending.
