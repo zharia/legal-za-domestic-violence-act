@@ -1450,3 +1450,7 @@ Code head: `e050f59d5a99223ac1a90ff1f1433d9f1c28b9ab`. Exact-head workflow looku
 ### Form 19/Form 22 regression expansion — 26 December 2026
 
 Added three negative tests: wrong Form 19 court-submission application identity; wrong Form 22 service-return event identity; and Form 22 requested relief differing from the Form 19 application. Together with the wrong Form 22 artifact regression, these test key source identity joins and relief continuity. Code head `e25ccebc8caf35d57144d4f3a5a0ec5cf4abb1a8`; exact-head CI pending. Run [51855106336](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51855106336) is still executing the model inventory for the previous code head `e050f59d5a99223ac1a90ff1f1433d9f1c28b9ab`; build passed.
+
+## Form 19/Form 22 source-link regression — 25 December 2026 (verification pending)
+
+Added an eleven-day post-extension scenario: Form 19 application and affidavit source, Form 22 successful extension outcome, Regulation 32 service return, same direction/provider/application/service-event IDs, and late Form 18 source timestamp. The wrapper now correlates the decision's extension/cancellation status with the failure assessment, and the base offence projection is restricted where an extension/cancellation is relied upon; the extended projection consumes the paired source-linked decision. Code head `dbb3119ad7e7b57155c688afb6fa84cc1547b4d9`; exact-head CI [51855406413](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51855406413) queued.
