@@ -7,16 +7,16 @@ namespace DomesticViolenceAct
 structure CPASection60SafetyConsiderationsFacts where
   accusedIdentity : Nat
   preTrialServicesReportAvailable : Prop
-  preTrialServicesReportConsidered : Prop
+  preTrialServicesReportConsideredBeforeDecision : Prop
   personAgainstWhomOffenceSafetyViewAvailable : Prop
-  personAgainstWhomOffenceSafetyViewConsidered : Prop
+  personAgainstWhomOffenceSafetyViewConsideredBeforeDecision : Prop
 
 def CPASection60SafetyConsiderationsCompliant
     (f : CPASection60SafetyConsiderationsFacts) : Prop :=
   (f.preTrialServicesReportAvailable →
-    f.preTrialServicesReportConsidered) ∧
+    f.preTrialServicesReportConsideredBeforeDecision) ∧
   (f.personAgainstWhomOffenceSafetyViewAvailable →
-    f.personAgainstWhomOffenceSafetyViewConsidered)
+    f.personAgainstWhomOffenceSafetyViewConsideredBeforeDecision)
 
 /-! ## CPA s 60(4): grounds barring release in the interests of justice -/
 
