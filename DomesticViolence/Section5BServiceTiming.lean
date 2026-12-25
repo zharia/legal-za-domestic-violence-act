@@ -162,7 +162,8 @@ def Section5BFailureToFurnishInTime
     ¬ f.directionCancelledByCourt ∧
     ((f.response.responseTiming.ordinaryCourtDaysFromService > 5 ∧
         ¬ Section5BServiceLinkedExtensionPermitted f.response) ∨
-      (f.response.responseTiming.ordinaryCourtDaysFromService > 10 ∧
+      (f.response.responseTiming.ordinaryCourtDaysFromService >
+          5 + f.response.responseTiming.furtherOrdinaryCourtDays ∧
         Section5BServiceLinkedExtensionPermitted f.response))
 
 /-- Status of a calendar source schedule. Provisional schedules are useful
@@ -2462,13 +2463,14 @@ def Section5BProviderResponseWithinApplicablePeriod
     (failure : Section5BFailureToFurnishAssessment)
     (responseCalendar : Section5BCourtDayCalendarEvidence) : Prop :=
   (Section5BServiceLinkedExtensionPermitted failure.response →
-    Section5BOrdinaryCourtDaysElapsed responseCalendar ≤ 10) ∧
+    Section5BOrdinaryCourtDaysElapsed responseCalendar ≤
+      5 + failure.response.responseTiming.furtherOrdinaryCourtDays) ∧
   (¬ Section5BServiceLinkedExtensionPermitted failure.response →
     Section5BOrdinaryCourtDaysElapsed responseCalendar ≤ 5)
 
 /-- A Form 18 response timestamp is assessed against a calendar with the
 same service-date anchor as the offence clock. The explicit furnishing
-proposition must agree with the calendar-derived five/ten-day result. -/
+proposition must agree with the calendar-derived five-day or actual extended-period result. -/
 def Section5BProviderResponseTimelinessLinked
     (failure : Section5BFailureToFurnishAssessment)
     (serviceDateSerial : Nat)
