@@ -534,6 +534,45 @@ example :
         offenceContainsElementOfViolenceAgainstComplainant := True } := by
   simp [Section3MustArrest, OpenTexturedEvidenceBasis.Supported]
 
+/-- Section 3(3)(b): absence of an issued protection order triggers
+the prescribed shelter/health information even if an application is pending.
+The enacted trigger is disjunctive, not cumulative. -/
+example (f : Section3AssistanceFacts) (h : Section3AssistanceCompliant f)
+    (hNoOrder : ¬ f.protectionOrderIssued)
+    (hPending : f.protectionOrderApplicationPending) :
+    f.prescribedShelterAndHealthListProvided := by
+  have hTrigger : Section3NoOrderOrPendingApplication f := Or.inl hNoOrder
+  exact (h.2.2.2.2.1 hTrigger).1
+
+/-- Section 3(3)(b): absence of a pending application also triggers the
+information duties even where a protection order has been issued. -/
+example (f : Section3AssistanceFacts) (h : Section3AssistanceCompliant f)
+    (hOrder : f.protectionOrderIssued)
+    (hNoPending : ¬ f.protectionOrderApplicationPending) :
+    f.prescribedShelterAndHealthListProvided := by
+  have hTrigger : Section3NoOrderOrPendingApplication f := Or.inr hNoPending
+  exact (h.2.2.2.2.1 hTrigger).1
+
+/-- Section 3(3)(b): only when an order has been issued AND an application
+is pending is the disjunctive information-duty trigger false. -/
+example :
+    Section3AssistanceCompliant
+      { peaceOfficer := True
+        peaceOfficerIdentity := 1
+        respondsToDomesticViolenceIncident := True
+        isNotSapsMember := True
+        medicalAttentionNecessary := False
+        medicalArrangementsMade := False
+        protectionOrderIssued := True
+        protectionOrderApplicationPending := True
+        prescribedShelterAndHealthListProvided := False
+        reasonablyPossibleToHandNotice := True
+        noticeInChosenOfficialLanguageHanded := False
+        reasonablyPossibleToExplainNotice := True
+        noticeExplainedIncludingRemediesAndCriminalComplaintRight := False
+        furtherSection18BAssistanceProvided := True } := by
+  simp [Section3AssistanceCompliant, Section3NoOrderOrPendingApplication]
+
 /-- A non-SAPS peace officer's section 3(3) medical-arrangement duty is
 triggered by necessity, not made unconditional. -/
 example (f : Section3AssistanceFacts) (h : Section3AssistanceCompliant f)
