@@ -19396,35 +19396,38 @@ example : ¬ ChildExposureQualifies
       childExperiencesEffectsOfDomesticViolence := False } := by
   simp [ChildExposureQualifies, childExposureSeeExample, IsChild]
 
+/-- A qualifying open economic-abuse residual example used to test
+incident identity independently of the statutory conduct classification. -/
+def economicAbuseOtherQualifyingFacts : EconomicAbuseFacts :=
+  { economicAbuseOtherBaseFacts with
+    otherConductFallsWithinEconomicAbuseMeaning := True }
+
+theorem economic_abuse_other_qualifying_facts_qualify :
+    EconomicAbuseQualifies economicAbuseOtherQualifyingFacts := by
+  simp [EconomicAbuseQualifies, economicAbuseOtherQualifyingFacts,
+    economicAbuseOtherBaseFacts]
+
 /-- Economic-abuse evidence is attached to the same complainant as the
 incident target. -/
 example : DomesticViolenceDefinitionQualifies
     { classification := {
         incident := 1, actor := 2, target := 7001,
         form := .economicAbuse, harmBasis := .notRequired },
-      formEvidence := .economicAbuse {
-        economicAbuseOtherBaseFacts with
-        otherConductFallsWithinEconomicAbuseMeaning := True } } := by
-  simp [DomesticViolenceDefinitionQualifies,
-    DomesticViolenceFormEvidence.actorMatches,
-    DomesticViolenceFormEvidence.form,
-    DomesticViolenceFormEvidence.qualifies,
-    DomesticViolenceFormEvidence.targetMatches,
-    EconomicAbuseQualifies, economicAbuseOtherBaseFacts]
+      formEvidence := .economicAbuse economicAbuseOtherQualifyingFacts } := by
+  refine ⟨rfl, economic_abuse_other_qualifying_facts_qualify, rfl, trivial⟩
 
 example : ¬ DomesticViolenceDefinitionQualifies
     { classification := {
         incident := 1, actor := 2, target := 4,
         form := .economicAbuse, harmBasis := .notRequired },
-      formEvidence := .economicAbuse {
-        economicAbuseOtherBaseFacts with
-        otherConductFallsWithinEconomicAbuseMeaning := True } } := by
+      formEvidence := .economicAbuse economicAbuseOtherQualifyingFacts } := by
   simp [DomesticViolenceDefinitionQualifies,
     DomesticViolenceFormEvidence.actorMatches,
     DomesticViolenceFormEvidence.form,
     DomesticViolenceFormEvidence.qualifies,
     DomesticViolenceFormEvidence.targetMatches,
-    EconomicAbuseQualifies, economicAbuseOtherBaseFacts]
+    EconomicAbuseQualifies, economicAbuseOtherQualifyingFacts,
+    economicAbuseOtherBaseFacts]
 
 /-- The exposed child is the same person as the incident target. -/
 example : DomesticViolenceDefinitionQualifies
