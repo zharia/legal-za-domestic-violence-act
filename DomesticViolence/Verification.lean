@@ -30497,6 +30497,24 @@ example : ¬ Regulation22RefundOrderSourceEvidenceLinked
 example : ¬ Regulation22RefundOrderSourceEvidenceLinked
     regulation22ValidRefundJoin
     (some { regulation22ValidRefundOrderSource with
+      refundPaymentRecordIdentity := none }) := by
+  simp [Regulation22RefundOrderSourceEvidenceLinked,
+    Regulation22RefundOrderJoinCompliant, Regulation22Compliant,
+    Regulation22RefundOrderDetailsCompliant, regulation22ValidRefundJoin,
+    regulation22ValidRefundOrderSource]
+
+example : ¬ Regulation22RefundOrderSourceEvidenceLinked
+    regulation22ValidRefundJoin
+    (some { regulation22ValidRefundOrderSource with
+      refundPaymentArtifactIdentity := none }) := by
+  simp [Regulation22RefundOrderSourceEvidenceLinked,
+    Regulation22RefundOrderJoinCompliant, Regulation22Compliant,
+    Regulation22RefundOrderDetailsCompliant, regulation22ValidRefundJoin,
+    regulation22ValidRefundOrderSource]
+
+example : ¬ Regulation22RefundOrderSourceEvidenceLinked
+    regulation22ValidRefundJoin
+    (some { regulation22ValidRefundOrderSource with
       form28IdentityInCourtRecord := 999 }) := by
   simp [Regulation22RefundOrderSourceEvidenceLinked,
     Regulation22RefundOrderJoinCompliant, Regulation22Compliant,
