@@ -33,7 +33,7 @@ This crosswalk matches terms by identity, not ordinal position. It records wheth
 | Folio 8, s 1(xvi): physical abuse | “Means any act or threatened act” replaced by “includes”; enumerated violence, liberty, substance-administration and medication-withholding limbs added | Substantively revised |
 | Folio 8, s 1(xvii): prescribed | Definition retained | Retained; wording to be collated |
 | Original Act GG 19537, printed p. 6, s 1(iv); Act 14/2021 s 2, GG 45824, printed p. 14 | Definition retained; s 6-specific interim-order exclusion preserved | Retained; original wording and contextual qualifier confirmed; see `source/b1-primary-source-reconciliation-section-1-protection-order-2026-12-25.md` |
-| Folio 8, s 1(xix): residence | Replaced by a detailed structure/place-of-residence definition | Substantively revised; B1 parent hierarchy validated in `source/b1-primary-source-reconciliation-section-1-residence-2026-12-25.md` |
+| Original Act GG 19537, printed p. 6, s 1(xxiv); Act 14/2021 s 2, GG 45824, printed p. 16 | Replaced by a detailed structure/place-of-residence definition with non-exhaustive examples and a natural-person-use condition | Substantively revised; retain enacted “irrespective of whether” wording over consolidation variant; B1 hierarchy validated in `source/b1-primary-source-reconciliation-section-1-residence-2026-12-25.md` |
 | Folio 8, s 1(xx): respondent | Domestic-relationship gateway retained; use of a third-party actor added as an alternative attribution route | Substantively revised |
 | Folio 8, s 1(xxi): sexual abuse | Definition retained with an express clarification that the conduct need not constitute a sexual offence | Amended |
 | Folio 8, s 1(xxii): sheriff | Definition retained | Retained; wording to be collated |
