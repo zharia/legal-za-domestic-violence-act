@@ -1,3 +1,4 @@
+| `DVA:s1-def:L578:this-act` | definition parent | 578 | “this Act” includes the regulations; | **Validated: retained definition parent, no labelled children; punctuation/list-connective operation recorded** | `DvaActIncludesRegulations` | Original Act 116/1998 s 1(xxiv), GG 19537 printed p. 6; Act 14/2021 s 2, GG 45824 printed p. 16 omits the original full stop, supplies a semicolon and places “and” as the definition-list connective. The substantive inclusion of regulations is retained. See `source/section-1-this-act-and-subsection-2-exact-collation.md`. |
 # B1 source-unit locator ledger — first structural extraction
 
 **Generated from:** `source/domestic-violence-act-116-of-1998.md` on 23 December 2026.  
