@@ -31139,6 +31139,23 @@ example : Regulation25WarrantJoinCompliant regulation25ValidWarrantJoin := by
     Regulation25Compliant, regulation25ValidWarrantJoin,
     regulation25ValidWarrantIssue]
 
+example : ¬ Regulation25WarrantSourceEvidenceLinked
+    regulation25ValidWarrantJoin
+    { regulation25ValidWarrantSource with form33IdentityInCourtRecord := 999 } := by
+  simp [Regulation25WarrantSourceEvidenceLinked,
+    Regulation25WarrantJoinCompliant, Regulation25WarrantIdentityLinked,
+    Regulation25Compliant, regulation25ValidWarrantJoin,
+    regulation25ValidWarrantIssue, regulation25ValidWarrantSource]
+
+example : ¬ Regulation25WarrantSourceEvidenceLinked
+    regulation25ValidWarrantJoin
+    { regulation25ValidWarrantSource with
+      chosenPoliceStationIdentityInSubmission := 999 } := by
+  simp [Regulation25WarrantSourceEvidenceLinked,
+    Regulation25WarrantJoinCompliant, Regulation25WarrantIdentityLinked,
+    Regulation25Compliant, regulation25ValidWarrantJoin,
+    regulation25ValidWarrantIssue, regulation25ValidWarrantSource]
+
 def regulation25WrongChosenStation : Regulation25WarrantJoin :=
   { regulation25ValidWarrantJoin with
       identityLink := {
