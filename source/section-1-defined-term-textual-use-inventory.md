@@ -398,3 +398,10 @@ The s 1 “elder abuse” term now has an explicit B1 source-to-model dispositio
 
 
 The educator definition's one-parent hierarchy and the electronic-communication definition's one-parent/open-payload hierarchy are now recorded in the dated B1 source notes. The latter retains the service qualification as a separate condition and leaves event-to-service/provider identity joins open.
+
+
+## “Court” definition — identified operative consumer closure (25 December 2026)
+
+The 3 April 2024 comparison snapshot's literal hits are classified in `source/section-1-court-definition-consumer-closure-2026-12-25.md`. All identified operative DVA court uses in ss 4, 4A, 5, 5A, 5B, 5C, 6–13 and 15 now have typed `CourtQualification` / `IsDvaCourt` consumer links, with same-court identity continuity where the statutory event requires it. Section 16's literal hit is the title “Magistrates' Courts Act”; section 18A's wording is the separate defined clerk-of-court actor; Schedule hits occur in amendments to external Acts. Those are not additional DVA court-power consumers. The combined exact-head full CI [51825814800](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51825814800) passed for code head `b06285fda89566095714b88adfee802f5e5e7518`, including the section 4A addition and full executable model inventory.
+
+**Disposition:** the “court” term's identified operative DVA consumer tranche is closed for this comparison snapshot. This is not A5 completion: the snapshot is not certified as a complete authoritative current consolidation; source/version reconciliation and the other 51 defined terms remain open.
