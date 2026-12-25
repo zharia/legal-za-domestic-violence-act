@@ -30462,6 +30462,14 @@ example : ¬ Regulation22RefundOrderSourceEvidenceLinked
     regulation22ValidRefundOrderSource]
 
 
+def regulation22NoRefundToStateSourceJoin : Regulation22RefundOrderJoin :=
+  { regulation22ValidRefundJoin with
+      details := {
+        regulation22ValidRefundJoin.details with
+        refundDecision := .noRefundToState
+        refundAmountCents := 0
+      } }
+
 def regulation22NoRefundToStateSource : Regulation22RefundOrderSourceEvidence :=
   { regulation22ValidRefundOrderSource with
       refundAmountCents := 0
@@ -30479,18 +30487,17 @@ def regulation22NoRefundToStateSource : Regulation22RefundOrderSourceEvidence :=
       refundPaymentMatchesOrderAndRecipient := False }
 
 example : Regulation22RefundOrderSourceEvidenceLinked
-    regulation22NoRefundToState (some regulation22NoRefundToStateSource) := by
-  unfold regulation22NoRefundToState
+    regulation22NoRefundToStateSourceJoin (some regulation22NoRefundToStateSource) := by
   simp [Regulation22RefundOrderSourceEvidenceLinked,
     Regulation22RefundOrderJoinCompliant, Regulation22Compliant,
-    Regulation22RefundOrderDetailsCompliant, regulation22ValidRefundJoin,
-    regulation22NoRefundToStateSource, regulation22ValidRefundOrderSource]
+    Regulation22RefundOrderDetailsCompliant, regulation22NoRefundToStateSourceJoin,
+    regulation22ValidRefundJoin, regulation22NoRefundToStateSource,
+    regulation22ValidRefundOrderSource]
 
 example : ¬ Regulation22RefundOrderSourceEvidenceLinked
-    regulation22NoRefundToState
+    regulation22NoRefundToStateSourceJoin
     (some { regulation22NoRefundToStateSource with
       refundPaymentObserved := True }) := by
-  unfold regulation22NoRefundToState
   simp [Regulation22RefundOrderSourceEvidenceLinked,
     Regulation22RefundOrderJoinCompliant, Regulation22Compliant,
     Regulation22RefundOrderDetailsCompliant, regulation22ValidRefundJoin,
