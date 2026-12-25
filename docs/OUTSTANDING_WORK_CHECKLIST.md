@@ -3169,3 +3169,8 @@ The first proof correction (`09f336e3dd2c62257eb1e0445961fe57876532d8`) still le
 ## Verification correction — 25 December 2026 (latest)
 
 The exact-head run [51850394660](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51850394660) still failed because the source-provenance proofs left the lifecycle predicate opaque. The latest proof revision, `941862f8eb3c0111242c8bb4cbfad84ca1980f15`, now unfolds `Section5BRemovalOrderRegulation20LifecycleLinked` itself in the six source-provenance regression proof sets, in addition to the underlying lifecycle fixtures. Exact-head full CI [51850758100](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51850758100) has passed whitespace, proof-hole, Lake and full Lean build steps; executable model inventory remains in progress. Acceptance remains pending.
+
+
+### F — s 5B(11)(c) order-instrument provenance: executable-inventory proof correction (25 December 2026)
+
+The source-provenance implementation and aggregate Lean build compile, but exact-head run [51850758100](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51850758100) failed in executable model inventory on two Verification proofs. The residual goals retained the issuance-event and command-event identity predicates. Added explicit unfolding of those predicates and the underlying removal-order duty in seven source-provenance regression simp sets; correction commit `fcb5f7658c2a6c7df6bca2a5d6d1da30ed81d8bc`. **Status: pending corrected exact-head full CI.** Do not accept the increment on the strength of the successful module build alone.
