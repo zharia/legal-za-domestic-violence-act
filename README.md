@@ -1380,3 +1380,5 @@ The first exact-head build of the appended regression block compiled the offence
 The versioned s 17(3) and s 17(4) wrappers now also have projection theorems exposing the complete incorporated s 5B(11) and s 2B(4) predicates. Exact-head CI pending.
 
 A stronger s 17(3) interface now joins commencement, the complete s 5B offence facts and provider/employee actor identity; regressions reject an employer identity substituted for an employee. Exact-head CI pending.
+
+A declaration-order issue in the identity-complete s 17(3) wrapper was corrected by placing it after its actor-route dependency. Exact-head CI pending.
