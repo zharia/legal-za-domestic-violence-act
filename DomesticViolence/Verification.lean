@@ -19260,6 +19260,30 @@ example : ¬ Regulation33RegisterSourceEvidenceLinked
     Regulation33RecordIdentityLinked, regulation33ValidRegister,
     regulation33ValidRegisterSource]
 
+example : ¬ Regulation33RegisterSourceEvidenceLinked
+    regulation33ValidRegister
+    { regulation33ValidRegisterSource with
+      relatedOrderDocumentIdentity := none } := by
+  simp [Regulation33RegisterSourceEvidenceLinked, Regulation33Compliant,
+    Regulation33RecordIdentityLinked, regulation33ValidRegister,
+    regulation33ValidRegisterSource]
+
+example : ¬ Regulation33RegisterSourceEvidenceLinked
+    regulation33ValidRegister
+    { regulation33ValidRegisterSource with
+      relatedOrderArtifactIdentity := none } := by
+  simp [Regulation33RegisterSourceEvidenceLinked, Regulation33Compliant,
+    Regulation33RecordIdentityLinked, regulation33ValidRegister,
+    regulation33ValidRegisterSource]
+
+example : ¬ Regulation33RegisterSourceEvidenceLinked
+    regulation33ValidRegister
+    { regulation33ValidRegisterSource with
+      relatedOrderRegisterRecordIdentity := none } := by
+  simp [Regulation33RegisterSourceEvidenceLinked, Regulation33Compliant,
+    Regulation33RecordIdentityLinked, regulation33ValidRegister,
+    regulation33ValidRegisterSource]
+
 example : Regulation33Compliant regulation33ValidRegister := by
   simp [Regulation33Compliant, Regulation33RecordIdentityLinked,
     regulation33ValidRegister]
