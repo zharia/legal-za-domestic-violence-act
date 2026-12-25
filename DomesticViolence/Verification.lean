@@ -4591,6 +4591,34 @@ example : ¬ Section17Section7OrderBreachLinkedOffenceCommitted
   simp [Section17Section7OrderBreachLinkedOffenceCommitted,
     Section17Subsection1OffenceCommitted, section17Section7OrderBreachFacts]
 
+example : ¬ Section17Section7OrderBreachLinkedOffenceCommitted
+    { section17Section7OrderBreachFacts with
+      orderTerm := {
+        section17Section7OrderBreachFacts.orderTerm with
+        includedInIssuedProtectionOrder := False } } := by
+  simp [Section17Section7OrderBreachLinkedOffenceCommitted,
+    Section17Subsection1OffenceCommitted, section17Section7OrderBreachFacts]
+
+/-- The generic offence flag cannot contradict the event-level finding:
+the offence and the typed breach event must describe the same contravention. -/
+example : ¬ Section17Section7OrderBreachLinkedOffenceCommitted
+    { section17Section7OrderBreachFacts with
+      facts := {
+        section17Section7OrderBreachFacts.facts with
+        contravenesSection7ProhibitionConditionObligationOrOrder := False } } := by
+  simp [Section17Section7OrderBreachLinkedOffenceCommitted,
+    Section17Subsection1OffenceCommitted, section17Section7OrderBreachFacts]
+
+/-- A breach event tied to a different respondent cannot establish this
+respondent's section 17(1)(a) offence. -/
+example : ¬ Section17Section7OrderBreachLinkedOffenceCommitted
+    { section17Section7OrderBreachFacts with
+      orderTerm := {
+        section17Section7OrderBreachFacts.orderTerm with
+        respondentIdentity := 1798 } } := by
+  simp [Section17Section7OrderBreachLinkedOffenceCommitted,
+    Section17Subsection1OffenceCommitted, section17Section7OrderBreachFacts]
+
 /-! ## Section 17(1)(b) — identity-publication event continuity -/
 
 def section17IdentityPublicationLink : Section17IdentityPublicationLink :=
