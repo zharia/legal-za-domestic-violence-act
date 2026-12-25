@@ -185,7 +185,7 @@ def Section5BIsOrdinaryCourtDay
     (dayOffset : Nat) : Bool :=
   let date := calendar.serviceDateSerial + dayOffset
   let weekday := (calendar.weekdayOfServiceDate + dayOffset) % 7
-  (weekday < 5) &&
+  decide (weekday < 5) &&
     !(calendar.publicHolidayDateSerials.contains date) &&
     !(calendar.courtClosureDateSerials.contains date)
 
@@ -288,7 +288,8 @@ example :
 
 /-- A calendar without a supported weekday anchor is not valid evidence. -/
 example :
-    ¬ (section5BCalendarFixture 5).Valid := by
+    ¬ ({ section5BCalendarFixture 5 with
+      weekdayAnchorSupported := False }).Valid := by
   simp [Section5BCourtDayCalendarEvidence.Valid, section5BCalendarFixture]
 
 def section5BCalendarVerifiedFailureFixture (ordinaryDays : Nat) :
