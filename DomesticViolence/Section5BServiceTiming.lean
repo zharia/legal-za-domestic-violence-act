@@ -1962,4 +1962,34 @@ example : ¬ Section5BFailureToFurnishIdentityLinked
   exact h.2.2.2.2.elim
 
 
+/-- The court-file furnishing-record reference must identify the same
+source event as the provider-side record. -/
+example : ¬ Section5BNotificationFailureSourceProvenanceLinked
+    { section5BNotificationFailureNoNoticeFixture with
+      informationFurnishingRecordIdentityInCourtRecord := 8002 } := by
+  simp [Section5BNotificationFailureSourceProvenanceLinked,
+    Section5BNotificationFailureIdentityLinked,
+    section5BNotificationFailureNoNoticeFixture]
+
+/-- The court-file information-item reference must identify the same item
+that the provider records as having been furnished under the direction. -/
+example : ¬ Section5BNotificationFailureSourceProvenanceLinked
+    { section5BNotificationFailureNoNoticeFixture with
+      informationItemIdentityInCourtRecord := 34 } := by
+  simp [Section5BNotificationFailureSourceProvenanceLinked,
+    Section5BNotificationFailureIdentityLinked,
+    section5BNotificationFailureNoNoticeFixture]
+
+/-- The furnishing event cannot be attributed to a provider other than the
+provider identified as having furnished the information. -/
+example : ¬ Section5BNotificationFailureSourceProvenanceLinked
+    { section5BNotificationFailureNoNoticeFixture with
+      informationFurnishingRecord := {
+        section5BNotificationFailureNoNoticeFixture.informationFurnishingRecord with
+        providerIdentity := 12 } } := by
+  simp [Section5BNotificationFailureSourceProvenanceLinked,
+    Section5BNotificationFailureIdentityLinked,
+    section5BNotificationFailureNoNoticeFixture]
+
+
 end DomesticViolenceAct
