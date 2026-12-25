@@ -31678,6 +31678,50 @@ example : ¬ Regulation27BreachSourceEvidenceLinked
     Regulation27Compliant, regulation27ValidBreachReportJoin,
     regulation27ValidPaperBreach, regulation27ValidBreachSource]
 
+example : ¬ Regulation27BreachSourceEvidenceLinked
+    regulation27ValidBreachReportJoin
+    { regulation27ValidBreachSource with
+      protectionOrderArtifactIdentityInPoliceBundle := 999 } := by
+  simp [Regulation27BreachSourceEvidenceLinked,
+    Regulation27BreachReportJoinCompliant, Regulation27BreachIdentityLinked,
+    Regulation27Compliant, regulation27ValidBreachReportJoin,
+    regulation27ValidPaperBreach, regulation27ValidBreachSource]
+
+example : ¬ Regulation27BreachSourceEvidenceLinked
+    regulation27ValidBreachReportJoin
+    { regulation27ValidBreachSource with
+      warrantArtifactIdentityInPoliceBundle := 999 } := by
+  simp [Regulation27BreachSourceEvidenceLinked,
+    Regulation27BreachReportJoinCompliant, Regulation27BreachIdentityLinked,
+    Regulation27Compliant, regulation27ValidBreachReportJoin,
+    regulation27ValidPaperBreach, regulation27ValidBreachSource]
+
+example : ¬ Regulation27BreachSourceEvidenceLinked
+    regulation27ValidBreachReportJoin
+    { regulation27ValidBreachSource with policeReceiptRecordIdentity := 0 } := by
+  simp [Regulation27BreachSourceEvidenceLinked,
+    Regulation27BreachReportJoinCompliant, Regulation27BreachIdentityLinked,
+    Regulation27Compliant, regulation27ValidBreachReportJoin,
+    regulation27ValidPaperBreach, regulation27ValidBreachSource]
+
+example : ¬ Regulation27BreachSourceEvidenceLinked
+    regulation27ValidBreachReportJoin
+    { regulation27ValidBreachSource with
+      policeReceiptSourceOriginRecorded := False } := by
+  simp [Regulation27BreachSourceEvidenceLinked,
+    Regulation27BreachReportJoinCompliant, Regulation27BreachIdentityLinked,
+    Regulation27Compliant, regulation27ValidBreachReportJoin,
+    regulation27ValidPaperBreach, regulation27ValidBreachSource]
+
+example : ¬ Regulation27BreachSourceEvidenceLinked
+    regulation27ValidBreachReportJoin
+    { regulation27ValidBreachSource with
+      warrantAuthenticityAssessmentRecorded := False } := by
+  simp [Regulation27BreachSourceEvidenceLinked,
+    Regulation27BreachReportJoinCompliant, Regulation27BreachIdentityLinked,
+    Regulation27Compliant, regulation27ValidBreachReportJoin,
+    regulation27ValidPaperBreach, regulation27ValidBreachSource]
+
 example : Regulation27BreachReportJoinCompliant
     regulation27ValidBreachReportJoin := by
   simp [Regulation27BreachReportJoinCompliant,
