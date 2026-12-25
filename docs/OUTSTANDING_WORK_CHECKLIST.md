@@ -2324,3 +2324,7 @@ Added `Section17Section8AffidavitFalseStatementLink`: the s 17(1)(d) affidavit a
 ## A5 — Section 18B disability service class linked to section 1 (25 December 2026)
 
 Section18BDisabilityServiceClassDefinitionLink binds the aggregate s 18B(2)(a)–(b) service category to IsDvaDisability by pointwise equivalence. It preserves the class-level nature of the departmental directive duty; it does not require individual medical evidence to define the class. Positive and negative class-membership regressions added. Exact-head CI pending. Concrete service catalogues, actors, consultation, publication and operational directives remain open. Source: source/section-1-disability-definition-section-18b-class-link-2026-12-25.md.
+
+## Disability predicate and consumer regression correction — 25 December 2026
+
+The first disability increment's Lean build exposed an incomplete simplification and malformed nested record separators in the new protected-person regression cases. The proof list now unfolds IsDvaDisability, and the nested DisabilityStatus records use explicit field separators. The next exact-head CI is the acceptance gate; no pass is claimed until the executable model inventory succeeds.

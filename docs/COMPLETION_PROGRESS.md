@@ -6066,3 +6066,5 @@ VulnerableComplainantQualification.Qualifies now consumes IsDvaDisability for th
 ## A5 — Section 18B disability service class link (25 December 2026)
 
 The s 18B(2)(a)–(b) aggregate service category for complainants with disabilities now consumes the section 1 definition through Section18BDisabilityServiceClassDefinitionLink. The model equates the directive's class predicate with IsDvaDisability and tests inclusion of qualifying statuses and exclusion of non-qualifying statuses. It does not impose an individual medical-evidence requirement on the aggregate duty. Exact-head CI pending. Concrete departmental obligations remain to be formalised. Source note: source/section-1-disability-definition-section-18b-class-link-2026-12-25.md.
+
+The first disability increment's model-inventory run exposed one missing IsDvaDisability simplification and nested-record syntax errors in Verification.lean. The proof and record separators have been corrected; exact-head CI is pending. The section 18B disability-class link is included in the current combined head and will be accepted only after its executable regressions pass.

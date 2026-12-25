@@ -2399,3 +2399,5 @@ The defined disability class is now consumed by the s 2A/s 2B protected-complain
 ## A5 disability class — s 18B(2)(a)–(b)
 
 The s 18B(2)(a)–(b) service class for complainants with disabilities is now linked pointwise to the section 1 IsDvaDisability predicate. The link is class-level, not an individual medical assessment. Positive and negative membership regressions are included. Exact-head CI pending. The service catalogues, departmental actors, consultation, publication and operational directives remain open. Source note: source/section-1-disability-definition-section-18b-class-link-2026-12-25.md.
+
+The initial disability CI failed only in Verification.lean: the protected-person positive example needed IsDvaDisability unfolded, and nested DisabilityStatus record literals needed explicit separators. Both corrections are committed; the latest combined head must pass full CI before acceptance.
