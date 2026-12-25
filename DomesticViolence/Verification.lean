@@ -28084,14 +28084,23 @@ def regulation20ValidChallengeFiling : Regulation20ChallengeFilingJoin :=
     identityLink := {
       caseReferenceInRemovalOrder := "DVA-2026-020"
       caseReferenceInChallenge := "DVA-2026-020"
+      caseReferenceInAffidavit := "DVA-2026-020"
       providerIdentityInRemovalOrder := 501
       providerIdentityInChallenge := 501
+      providerIdentityInAffidavit := 501
       removalOrderIdentity := 2301
       removalOrderIdentityInChallenge := 2301
       removalOrderServiceEventIdentity := 800
       removalOrderServiceEventIdentityInChallenge := 800
       challengeIdentity := 2401
       challengeIdentityInCourtFile := 2401
+      challengeIdentityInAffidavit := 2401
+      challengeAffidavitIdentity := 2450
+      challengeAffidavitIdentityInAffidavit := 2450
+      challengeAffidavitIdentityInCourtFile := 2450
+      challengeAffidavitDeponentIdentity := 501
+      challengeAffidavitDeponentIdentityInAffidavit := 501
+      challengeAffidavitDeponentIdentityInCourtFile := 501
     } }
 
 example : Regulation20ChallengeFilingJoinCompliant
