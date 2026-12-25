@@ -165,6 +165,15 @@ def Section5BFailureToFurnishInTime
       (f.response.responseTiming.ordinaryCourtDaysFromService > 10 ∧
         Section5BServiceLinkedExtensionPermitted f.response))
 
+/-- Status of a calendar source schedule. Provisional schedules are useful
+evidence of a proposed calendar but cannot by themselves support a final
+ordinary-court-day count. -/
+inductive Section5BCalendarScheduleStatus where
+  | provisional
+  | confirmed
+  | superseded
+  deriving DecidableEq, Repr
+
 /-- Source record for the weekday anchor used to derive the service
 date's weekday. Identity copies are retained in the calendar evidence. -/
 structure Section5BWeekdayAnchorSourceEvidence where
@@ -185,6 +194,10 @@ structure Section5BPublicHolidayScheduleSourceEvidence where
   scheduleIdentityInCalendar : Nat
   publisherIdentity : Nat
   publisherIdentityInCalendar : Nat
+  scheduleStatus : Section5BCalendarScheduleStatus
+  scheduleStatusInCalendar : Section5BCalendarScheduleStatus
+  supplementalProclamationIdentities : List Nat
+  supplementalProclamationIdentitiesInCalendar : List Nat
   coverageStartSerial : Nat
   coverageStartSerialInCalendar : Nat
   coverageEndSerial : Nat
@@ -202,6 +215,8 @@ structure Section5BCourtClosureScheduleSourceEvidence where
   scheduleIdentityInCalendar : Nat
   courtIdentity : Nat
   courtIdentityInCalendar : Nat
+  scheduleStatus : Section5BCalendarScheduleStatus
+  scheduleStatusInCalendar : Section5BCalendarScheduleStatus
   coverageStartSerial : Nat
   coverageStartSerialInCalendar : Nat
   coverageEndSerial : Nat
@@ -252,6 +267,10 @@ def Section5BPublicHolidayScheduleSourceLinked
     source.sourceDocumentIdentity = source.sourceDocumentIdentityInCalendar ∧
     source.scheduleIdentity = source.scheduleIdentityInCalendar ∧
     source.publisherIdentity = source.publisherIdentityInCalendar ∧
+    source.scheduleStatus = .confirmed ∧
+    source.scheduleStatus = source.scheduleStatusInCalendar ∧
+    source.supplementalProclamationIdentities =
+      source.supplementalProclamationIdentitiesInCalendar ∧
     source.coverageStartSerial = source.coverageStartSerialInCalendar ∧
     source.coverageEndSerial = source.coverageEndSerialInCalendar ∧
     source.dateSerials = source.dateSerialsInCalendar ∧
@@ -269,6 +288,8 @@ def Section5BCourtClosureScheduleSourceLinked
     source.sourceDocumentIdentity = source.sourceDocumentIdentityInCalendar ∧
     source.scheduleIdentity = source.scheduleIdentityInCalendar ∧
     source.courtIdentity = source.courtIdentityInCalendar ∧
+    source.scheduleStatus = .confirmed ∧
+    source.scheduleStatus = source.scheduleStatusInCalendar ∧
     source.coverageStartSerial = source.coverageStartSerialInCalendar ∧
     source.coverageEndSerial = source.coverageEndSerialInCalendar ∧
     source.dateSerials = source.dateSerialsInCalendar ∧
@@ -420,6 +441,10 @@ def section5BCalendarFixture (ordinaryDays : Nat) :
       scheduleIdentityInCalendar := 8202
       publisherIdentity := 8203
       publisherIdentityInCalendar := 8203
+      scheduleStatus := .confirmed
+      scheduleStatusInCalendar := .confirmed
+      supplementalProclamationIdentities := []
+      supplementalProclamationIdentitiesInCalendar := []
       coverageStartSerial := 100
       coverageStartSerialInCalendar := 100
       coverageEndSerial := 100 + ordinaryDays + 2 * (ordinaryDays / 5)
@@ -433,6 +458,8 @@ def section5BCalendarFixture (ordinaryDays : Nat) :
       scheduleIdentityInCalendar := 8302
       courtIdentity := 8303
       courtIdentityInCalendar := 8303
+      scheduleStatus := .confirmed
+      scheduleStatusInCalendar := .confirmed
       coverageStartSerial := 100
       coverageStartSerialInCalendar := 100
       coverageEndSerial := 100 + ordinaryDays + 2 * (ordinaryDays / 5)
