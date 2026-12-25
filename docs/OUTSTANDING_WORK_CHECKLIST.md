@@ -3702,3 +3702,9 @@ Add a source-evidence layer that separately identifies the Form 34 affidavit and
 - [x] Make Form 28 source evidence conditional on an order actually being made.
 - [x] Require explicit `none` when no refund order exists; reject a source packet on the no-order route.
 - [ ] Exact-head CI for `51865546945` and `51865611884`.
+
+
+- [x] Populate Regulation 21 list-level source-origin and authenticity evidence in the valid fixture.
+- [x] Add explicit no-particulars-change route with no provider notice/artifacts.
+- [x] Reject a fabricated provider-change notice where no particulars changed.
+- [ ] Exact-head CI for the latest Regulation 21/22 source and scenario refinements.
