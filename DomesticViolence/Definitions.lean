@@ -1284,15 +1284,34 @@ structure UnauthorisedEntryFacts where
 def UnauthorisedEntryQualifies (f : UnauthorisedEntryFacts) : Prop :=
   f.withoutConsent ∧ f.partiesDoNotShareRelevantResidenceWorkplaceOrStudyPlace
 
+/-- Older Persons Act s 30(2): the incorporated abuse test is expressed
+as conduct or omission in a relationship of expected trust, causing or
+likely to cause harm or distress. -/
+structure OlderPersonsActAbuseFacts where
+  conductOrLackOfAppropriateAction : Prop
+  relationshipWhereTrustIsExpected : Prop
+  causesHarmOrDistress : Prop
+  likelyToCauseHarmOrDistress : Prop
+
+def OlderPersonsActAbuseQualifies (f : OlderPersonsActAbuseFacts) : Prop :=
+  f.conductOrLackOfAppropriateAction ∧
+  f.relationshipWhereTrustIsExpected ∧
+  (f.causesHarmOrDistress ∨ f.likelyToCauseHarmOrDistress)
+
+/-- The DVA elder-abuse form incorporates the Older Persons Act's current
+older-person threshold and s 30(2) abuse definition, and separately requires
+the abuse to occur within a domestic relationship. -/
 structure ElderAbuseFacts where
-  olderPersonQualifiesUnderOlderPersonsAct : Prop
-  abuseAsContemplatedByOlderPersonsAct : Prop
+  olderPersonCategory : OlderPersonStatutoryCategory
+  olderPersonAgeInYears : Nat
+  abuseFacts : OlderPersonsActAbuseFacts
   occursWithinDomesticRelationship : Prop
 
 def ElderAbuseQualifies (f : ElderAbuseFacts) : Prop :=
-  f.olderPersonQualifiesUnderOlderPersonsAct ∧
-  f.abuseAsContemplatedByOlderPersonsAct ∧
-  f.occursWithinDomesticRelationship
+  olderPersonAgeDetermination f.olderPersonCategory f.olderPersonAgeInYears =
+      some true ∧
+    OlderPersonsActAbuseQualifies f.abuseFacts ∧
+    f.occursWithinDomesticRelationship
 
 structure SexualHarassmentFacts where
   unwelcomeAttentionOrConductOrCommunication : Prop
