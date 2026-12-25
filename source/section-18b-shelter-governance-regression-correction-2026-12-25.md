@@ -28,3 +28,8 @@ The related non-empty service-scope predicate was independently made explicit as
 ## Legal boundary
 
 The shelter and service-scope numbers are correlation keys, not proof of actual accreditation, designation, service delivery or compliance by any real shelter. The Act does not supply the detailed accreditation criteria or substantive standards in the model. Those remain external source/evidence requirements under U-003.
+
+
+## Subsequent exact-head result
+
+The corrected code head `9b11633d3fcf8487ed5befa97e6b71d9edbdd634` subsequently passed exact-head full CI in [run 51755588149](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51755588149). This includes the whitespace check, proof-hole scan, Lake workspace resolution, full Lean build and executable model inventory. The earlier failure remains part of the audit history; the correction is now accepted for this code head.
