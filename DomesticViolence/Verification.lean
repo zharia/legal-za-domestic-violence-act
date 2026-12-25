@@ -31139,6 +31139,7 @@ def section3TestCPA68CancellationLink :
     urgentProcedure := {
       accusedIdentity := 44
       bailGranted := True
+      chargePendingBeforeThisCourt := True
       obtainingSection68_1WarrantNotPracticable := True
       peaceOfficerApplicationMade := True
       peaceOfficerWrittenStatementOnOath := True
@@ -31146,10 +31147,12 @@ def section3TestCPA68CancellationLink :
       accusedFailedToDiscloseSection5Or6ProtectionOrder := False
       accusedFailedToDiscloseWhetherOrderRemainsInForce := False
       otherSection68_2GroundEstablished := False
+      interestsOfJusticeToIssueWarrant := False
       magistrateIssuesWarrant := True
       magistrateSatisfiedEndsOfJusticeWouldBeDefeatedWithoutCustody := True
       bailCancelled := True
-      accusedCommittedToPrison := True } }
+      accusedCommittedToPrison := True
+      committalRemainsUntilConclusionOrBailReinstated := True } }
 
 example : CPASection68DVAContraventionCancellationGround
     section3TestCPA68CancellationLink.contravention := by
