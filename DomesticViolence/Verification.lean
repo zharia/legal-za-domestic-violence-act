@@ -30965,6 +30965,42 @@ example : CPA50PostArrestProcedureCompliant
 
 /-! ## CPA s 60 and s 68: DVA-related bail interfaces -/
 
+def section3TestCPASection60BailRiskCatalogue :
+    CPASection60BailRiskFactorCatalogueFacts :=
+  { accusedIdentity := 44
+    degreeOfViolenceImplicitInChargeAvailable := False
+    threatOfViolenceMadeAvailable := False
+    resentmentAgainstVictimOrOtherPersonAlleged := False
+    dispositionToViolenceFromPastConductAvailable := False
+    dispositionToSchedule1OffenceFromPastConductAvailable := False
+    dispositionToDomesticRelationshipOffenceFromPastConductAvailable := False
+    dispositionToDVASection17_1aOffenceFromPastConductAvailable := False
+    dispositionToPHASection18_1aOffenceFromPastConductAvailable := False
+    dispositionToProtectiveOrderContraventionFromPastConductAvailable := False
+    prevalenceOfParticularOffenceTypeAvailable := False
+    priorSchedule1OffenceWhileOnBailOrCorrectionalSupervisionOrParole := False
+    priorDomesticRelationshipOffenceWhileOnBailOrCorrectionalSupervisionOrParole := False
+    priorDVASection17_1aOffenceWhileOnBailOrCorrectionalSupervisionOrParole := False
+    priorPHASection18_1aOffenceWhileOnBailOrCorrectionalSupervisionOrParole := False
+    priorProtectiveOrderContraventionWhileOnBailOrCorrectionalSupervisionOrParole := False
+    otherFactorCourtConsidersRelevant := False
+    courtConsidersDegreeOfViolence := False
+    courtConsidersThreatOfViolence := False
+    courtConsidersResentment := False
+    courtConsidersDispositionToViolence := False
+    courtConsidersSchedule1Disposition := False
+    courtConsidersDomesticRelationshipDisposition := False
+    courtConsidersDVASection17_1aDisposition := False
+    courtConsidersPHASection18_1aDisposition := False
+    courtConsidersProtectiveOrderContraventionDisposition := False
+    courtConsidersOffencePrevalence := False
+    courtConsidersPriorSchedule1OffenceWhileOnRelease := False
+    courtConsidersPriorDomesticRelationshipOffenceWhileOnRelease := False
+    courtConsidersPriorDVASection17_1aOffenceWhileOnRelease := False
+    courtConsidersPriorPHASection18_1aOffenceWhileOnRelease := False
+    courtConsidersPriorProtectiveOrderContraventionWhileOnRelease := False
+    courtConsidersOtherFactor := False }
+
 def section3TestCPASection60BailLink : Section3CPASection60BailLink :=
   { execution := section3TestArrestExecutionLink
     safety := {
@@ -31027,7 +31063,8 @@ def section3TestCPASection60BailLink : Section3CPASection60BailLink :=
       appropriateNonMonetaryConditionsConsidered := False
       releaseBySection60_13_bGuaranteeConsidered := False
       abilityToPayDeterminedAble := True
-      appropriateMonetarySumAndConditionsConsidered := True } }
+      appropriateMonetarySumAndConditionsConsidered := True }
+    riskFactorCatalogue := section3TestCPASection60BailRiskCatalogue }
 
 example : Section3CPASection60BailLinkedCompliant
     section3TestCPASection60BailLink := by
@@ -31056,7 +31093,44 @@ example : Section3CPASection60BailLinkedCompliant
       section3TestCPASection60BailLink],
     by rfl,
     by simp [CPASection60BailAffordabilityCompliant,
-      section3TestCPASection60BailLink]⟩
+      section3TestCPASection60BailLink],
+    by rfl,
+    by simp [CPASection60BailRiskFactorCatalogueCompliant,
+      section3TestCPASection60BailRiskCatalogue]⟩
+
+/-- The s 60(5) factors are permissive: the court need not consider
+every available factor, and an empty catalogue of considered factors is
+not itself a compliance failure. -/
+example : CPASection60BailRiskFactorCatalogueCompliant
+    section3TestCPASection60BailRiskCatalogue := by
+  simp [CPASection60BailRiskFactorCatalogueCompliant,
+    section3TestCPASection60BailRiskCatalogue]
+
+/-- The court may consider a DVA s 17(1)(a) past-conduct disposition where
+that factor is supported by the available past-conduct material. -/
+example : CPASection60BailRiskFactorCatalogueCompliant
+    { section3TestCPASection60BailRiskCatalogue with
+      dispositionToDVASection17_1aOffenceFromPastConductAvailable := True
+      courtConsidersDVASection17_1aDisposition := True } := by
+  simp [CPASection60BailRiskFactorCatalogueCompliant,
+    section3TestCPASection60BailRiskCatalogue]
+
+/-- A court cannot treat a DVA s 17(1)(a) disposition factor as available
+without past-conduct support. -/
+example : ¬ CPASection60BailRiskFactorCatalogueCompliant
+    { section3TestCPASection60BailRiskCatalogue with
+      courtConsidersDVASection17_1aDisposition := True } := by
+  simp [CPASection60BailRiskFactorCatalogueCompliant,
+    section3TestCPASection60BailRiskCatalogue]
+
+/-- A prior DVA s 17(1)(a) offence while released on bail or under correctional
+supervision/parole is a distinct s 60(5)(g) factor. -/
+example : CPASection60BailRiskFactorCatalogueCompliant
+    { section3TestCPASection60BailRiskCatalogue with
+      priorDVASection17_1aOffenceWhileOnBailOrCorrectionalSupervisionOrParole := True
+      courtConsidersPriorDVASection17_1aOffenceWhileOnRelease := True } := by
+  simp [CPASection60BailRiskFactorCatalogueCompliant,
+    section3TestCPASection60BailRiskCatalogue]
 
 /-- Available pre-trial services reports must be considered under s 60(2A)(a). -/
 example : ¬ CPASection60SafetyConsiderationsCompliant
