@@ -2490,3 +2490,7 @@ The latest inventory identified two further proof-maintenance points: the litera
 ## Section 18B shelter fixture comment cleanup — 25 December 2026
 
 The declaration move left behind the old documentation comment at the former theorem location. It is removed so the risk-assessment regression comment attaches to its example normally. This is a syntax/documentation cleanup only. Exact-head full CI pending.
+
+## Acceptance update — section 18B(2)(e), (f)–(g) (25 December 2026)
+
+The SAPS registered-duty coverage and accredited-shelter service-scope model passed the full Lean build, executable model inventory, proof-hole checks and workspace checks at exact head `b411ce4b8a91927aa9070852107365b5c223d246`. CI: https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51701502455. The Whole-Act SAPS duty list remains register-relative; shelter records establish content coverage only, not actual accreditation or service adequacy.

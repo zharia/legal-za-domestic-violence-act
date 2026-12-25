@@ -28,4 +28,4 @@ This is register-relative coverage. The Whole-Act catalogue itself states that i
 
 ## Verification
 
-Exact-head full CI pending.
+**Accepted:** exact-head full CI passed in [run 51701502455](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51701502455) for code head `b411ce4b8a91927aa9070852107365b5c223d246`.

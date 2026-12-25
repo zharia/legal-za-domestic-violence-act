@@ -1,4 +1,14 @@
-## Latest formalisation increment — section 18B(2)(e) registered SAPS duty coverage (25 December 2026)
+## Latest accepted formalisation increment — section 18B(2)(e) and (f)–(g) (25 December 2026)
+
+Public education now requires exact coverage of the six SAPS-member duty anchors currently registered in WholeAct. Shelter governance now uses typed service-scope, service-standard and minimum-condition records, with separate designation, complete per-scope coverage and no orphan records. The functionary-duty components remain separately linked to the s 2A(2) mandatory report facts.
+
+**Accepted:** [Exact-head full CI — 51701502455](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51701502455), code head `b411ce4b8a91927aa9070852107365b5c223d246`.
+
+The SAPS register currently contains ss 2(a)–(c), 3A(2), 4A(7)/(10), 8(4), 8(5)–(6), and 9(2)–(3). This is register-relative; the Whole-Act catalogue remains explicitly non-exhaustive. Shelter identities are correlation keys only; no real-world accreditation or service adequacy is inferred.
+
+Source notes: [SAPS duty coverage](source/section-18b-2-e-saps-obligation-coverage-2026-12-25.md); [shelter service-scope coverage](source/section-18b-2-f-g-shelter-service-scope-coverage-2026-12-25.md).
+
+## Previous formalisation increment — section 18B(2)(e) registered SAPS duty coverage (25 December 2026)
 
 Public education now includes exact coverage of the six SAPS-member duty anchors currently registered in the Whole-Act catalogue: ss 2(a)–(c), 3A(2), 4A(7)/(10), 8(4), 8(5)–(6), and 9(2)–(3). Positive and omission/duplication regressions added. This remains register-relative; the Whole-Act catalogue is not yet exhaustive. Exact-head full CI pending.
 
