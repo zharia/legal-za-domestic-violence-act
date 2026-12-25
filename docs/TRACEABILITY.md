@@ -2880,3 +2880,15 @@ The s 5B(11)(b) route for an additional-evidence affidavit under s 5B(6)(c) is n
 ### Form 24 trace — 25 December 2026
 
 The s 5B(11)(b) affidavit under s 5B(6)(b) is now connected to the Regulation 20 Form 24 challenge-filing record by `Section5BRemovalOrderChallengeAffidavitSourceLinked`. The source record distinguishes the Form 24 affidavit artefact and deponent from the challenge identity, and joins the case reference, provider, removal order, challenge, originating Form 23 service event, affidavit artefact and deponent. Positive and negative cross-model regressions are included. Verification remains pending exact-head CI.
+
+
+### 25 December 2026 — s 5B(11)(b) four-route trace
+
+The four affidavit routes named in s 5B(11)(b) now have source-record joins in Lean:
+
+- s 5B(1)(b): `Section5BDirectionInformationAffidavitSourceLinked` composes the disclosure-infrastructure gateway and prescribed direction/service record with section 4 application, provider, affidavit and deponent identities.
+- s 5B(3)(b): `Section5BExtensionCancellationAffidavitSourceLinked` binds the application affidavit/deponent to the provider application/decision, direction, service event and provider identities.
+- s 5B(6)(b): `Section5BRemovalOrderChallengeAffidavitSourceLinked` binds Form 24 affidavit/deponent to the Regulation 20 challenge filing and originating Form 23 service event.
+- s 5B(6)(c): `Section5BAdditionalEvidenceAffidavitSourceLinked` binds Form 26 affidavit/deponent to the Form 25 request and Regulation 32 service event.
+
+Each route has positive and negative cross-model regression cases. Verification remains pending exact-head CI; these are documentary continuity links, not findings of authenticity, truth or admissibility.
