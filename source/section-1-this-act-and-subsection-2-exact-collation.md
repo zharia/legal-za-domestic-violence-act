@@ -71,3 +71,12 @@ The exact current text in `source/domestic-violence-act-116-of-1998.md` matches 
 The version boundary is indexed in `source/dva-provision-version-interval-register.md`; the definition identity history is in `source/section-1-historical-definition-identity-ledger.md`.
 
 **A1 consequence:** this closes the exact text collation for the original “this Act” identity and the three new s 1(2) paragraphs. It does not close the remaining historical definition redlines, all other operative text, or independent South African legal review.
+
+
+## B1 source-hierarchy disposition — final “this Act” definition (25 December 2026)
+
+The final defined term is one retained-identity, unnumbered parent at working-text line 578, with no labelled child units. The operative phrase “includes the regulations” is the complete substantive definition. The terminal punctuation is changed by the 2021 replacement: the original full stop is marked for omission and a semicolon is supplied before the following “weapon” definition. The connective “and” belongs to the replacement section's definition-list sequence; it does not create an additional legal condition within the meaning of “this Act”.
+
+The punctuation/sequence operation must not be misread as expanding the definition beyond the inclusion of regulations, nor should the semicolon and connective be dropped when reproducing the enacted current sequence. The separate s 1(2)(a)–(c) paragraphs are independent interpretation rules and are not children of the “this Act” definition.
+
+**B1 validated:** one retained-identity definition parent; no labelled children; punctuation and list-connective effects remain at the section-sequence level. Primary anchors: original Act 116/1998, GG 19537 printed p. 6; Act 14/2021 s 2, GG 45824 printed pp. 16–18; commencement 14 April 2023. No Lean code changed.
