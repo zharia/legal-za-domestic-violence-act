@@ -1,5 +1,18 @@
 ## Current execution state — 25 December 2026 (refreshed)
 
+- **CPA s 60(11B)(a)–(d):** complete disclosure/procedural-consequence model accepted at exact-head full CI [51806632489](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51806632489).
+- **Section 5B(3)–(4):** same-direction/provider/application identity continuity joins completed service, prescribed provider application and court decision. Application kind and outcome are typed; extension/cancellation grants and cancellation refusal are represented. Exact-head full CI [51832027718](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51832027718) passed for code head `fa49054684cae21a4a85f2ac005398b3fdeb98e4`. U-028 remains open for ordinary-court-day arithmetic, evidence provenance and complete source/form/provider-list/service/costs scenario assurance.
+- **Section 19(1)(c):** all five recipient classes consume their respective qualification evidence and are tied to the same recipient identity; U-097–U-099 resolved.
+- **Section 3A and 3(3):** supported evidence and same-officer/same-incident continuity accepted; source/operational assurance remains open under U-089/U-090.
+- **Section 17(1)(a)–(d):** bounded order-term, s 11 publication/direction and affidavit/declaration identity links accepted; criminal fault/proof and admissibility remain open.
+- **B1 section 1 hierarchy:** all 52 current definition parents have bounded hierarchy dispositions; this does not close A1/A2, A3, B2 or A5 consumer reconciliation.
+
+**Next execution priority:** formalise the ordinary-court-day count underlying the section 5B response clock as a bounded, explicit calendar-evidence contract. The count must exclude weekends, public holidays and evidenced court-closure days; it must be anchored to the completed service date and must not silently assume a universal court calendar. Then resume the A5 term-by-term source-grounded consumer audit. Keep statutory/legal interpretation questions (including U-078, U-083, U-095 and U-096) explicit; do not resolve them by compilation. Continue directly on `main`, without branches or PRs.
+
+---
+
+## Current execution state — 25 December 2026 (refreshed)
+
 Recent accepted increments, committed directly to `main`:
 
 - **CPA s 60(11B)(a)–(d):** the full disclosure and procedural-consequence model is accepted at exact-head full CI [51806632489](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51806632489). It covers previous convictions, pending charges and conditional bail-status disclosure, correctional-supervision statuses, protection-order categories, counsel-supplied information, trial-record treatment, the accused-testimony warning and the wilful non-disclosure/false-information offence. The earlier DVA-only record is retained only as a guarded compatibility representation.
