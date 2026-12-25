@@ -518,6 +518,44 @@ theorem section2a_completed_report_is_protected_report
     (hCompleted : link.reportFacts.reportCompletedWithoutDelay) :
     link.protectionFacts.reportMade := h.2.2 hCompleted
 
+/-- Section 2A(3) protection is joined to the same identified reporter
+whose section 1 functionary qualification supports the s 2A(2) duty. -/
+structure Section2AFunctionaryReportingProtectionLink where
+  functionaryLink : Section2AFunctionaryDefinitionLink
+  protectionFacts : ReportingProtectionFacts
+
+def Section2AFunctionaryReportingProtectionLinked
+    (link : Section2AFunctionaryReportingProtectionLink) : Prop :=
+  Section2AFunctionaryDefinitionLinkedCompliant link.functionaryLink ∧
+    Section2AReportingProtectionLinked
+      ⟨link.functionaryLink.facts, link.protectionFacts⟩
+
+def Section2AFunctionaryReportingProtectionImmunity
+    (link : Section2AFunctionaryReportingProtectionLink) : Prop :=
+  Section2AFunctionaryReportingProtectionLinked link ∧
+    GoodFaithReportingImmunity link.protectionFacts
+
+def Section2AFunctionaryReportingIdentityConfidentialityCompliant
+    (link : Section2AFunctionaryReportingProtectionLink) : Prop :=
+  Section2AFunctionaryReportingProtectionLinked link ∧
+    ReportingIdentityConfidentialityCompliant link.protectionFacts
+
+theorem section2a_functionary_protection_preserves_same_reporter
+    (link : Section2AFunctionaryReportingProtectionLink)
+    (h : Section2AFunctionaryReportingProtectionLinked link) :
+    link.protectionFacts.reporterIdentity =
+      link.functionaryLink.reporterIdentity := by
+  rcases h.2.2.1 with ⟨identity, hReport, hProtection⟩
+  have hSame : identity = link.functionaryLink.reporterIdentity :=
+    Option.some.inj (hReport.symm.trans h.1.2.1)
+  exact hProtection.trans hSame
+
+theorem section2a_functionary_protection_preserves_functionary_qualification
+    (link : Section2AFunctionaryReportingProtectionLink)
+    (h : Section2AFunctionaryReportingProtectionLinked link) :
+    IsFunctionary link.functionaryLink.reporterQualification :=
+  h.1.2.2
+
 /-- Section 2B(3): protection must refer to the same adult report and
 reporter as the residual-route s 2B(1)–(2) record. -/
 structure Section2BReportingProtectionLink where
