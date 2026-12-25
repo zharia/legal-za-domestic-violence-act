@@ -7358,3 +7358,8 @@ The first exact-head attempt for the Regulation 21–22 source layer failed at L
 ### Build correction — Regulation 22 refund provenance delimiter (25 December 2026)
 
 Run [51856098495](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51856098495) passed the formalisation build until `RegulationSemantics.lean`, where the existing Regulation 22 refund-source predicate had one unmatched opening parenthesis at the namespace terminator. Added the missing closing delimiter; no predicate semantics changed. Correction commit `f3b25a7195122a3fa5b27d9d2f0bc6cf2c9df578`; next exact-head CI pending.
+
+
+### Regulation 21–22 parser correction — 26 December 2026
+
+The next exact-head run [51856166602](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51856166602) identified two parser issues in `RegulationSemantics.lean`: the old distribution-mode documentation comment remained immediately before the new evidence comment after reusing the existing enum, and the nested refund-evidence predicate needed explicit closure of all three enclosing parentheses. Removed the redundant comment and corrected the predicate closure. Current code head `9cf7a3cd5878cf4532e47bb60a83be41467d0072`; exact-head CI pending.
