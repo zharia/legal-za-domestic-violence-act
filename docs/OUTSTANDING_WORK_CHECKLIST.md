@@ -1624,13 +1624,13 @@ Some earlier tranche notes above say AR-004/006 are partial or AR-075–093 unas
 - **B2 is not closed:** the exact B1 source-unit ID join, per-unit element/exception/version reconciliation, any missing semantic models, and independent South African legal review remain outstanding.
 
 
-**A5 “residence” consumer increment (23 Dec 2026):** added `IsDvaResidence` for the s 1 definition and linked s 13(1)(a)'s residence service route to typed evidence of natural-person residential use. Tests cover missing evidence, non-residential use, the residual “other place” category and the non-residence service-place boundary. s 3A, s 4A, s 7 and the domestic-relationship shared-residence consumer links remain open. See `source/section-1-residence-definition-section-13-service-link-2026-12-23.md`. Exact-head CI pending.
+**A5 “residence” consumer increment (23 Dec 2026):** added `IsDvaResidence` for the s 1 definition and linked s 13(1)(a)'s residence service route to typed evidence of natural-person residential use. Tests cover missing evidence, non-residential use, the residual “other place” category and the non-residence service-place boundary. s 3A, s 4A, s 7 and the domestic-relationship shared-residence consumer links remain open. See `source/section-1-residence-definition-section-13-service-link-2026-12-23.md`. Accepted in exact-head full CI [51759408652](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51759408652).
 
 
-**A5 “residence” consumer increment — s 7 (23 Dec 2026):** added `Section7ResidenceDefinitionLink` for s 7(1)(c)–(e). Shared-residence/part exclusions require a defined residence and a matching complainant/respondent relationship; complainant-residence exclusions require the complainant-use link without adding a shared-residence condition. Tests reject missing residence evidence and residence-ID mismatch. s 3A, s 4A and the s 1 domestic-relationship consumer remain open. See `source/section-1-residence-definition-section-7-protection-link-2026-12-23.md`. Exact-head CI pending.
+**A5 “residence” consumer increment — s 7 (23 Dec 2026):** added `Section7ResidenceDefinitionLink` for s 7(1)(c)–(e). Shared-residence/part exclusions require a defined residence and a matching complainant/respondent relationship; complainant-residence exclusions require the complainant-use link without adding a shared-residence condition. Tests reject missing residence evidence and residence-ID mismatch. s 3A, s 4A and the s 1 domestic-relationship consumer remain open. See `source/section-1-residence-definition-section-7-protection-link-2026-12-23.md`. Accepted in exact-head full CI [51759408652](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51759408652).
 
 
-**A5 “residence” consumer increment — s 4A (23 Dec 2026):** added `Section4AResidenceDefinitionLink` for the application and `Section4ANoticeResidenceDefinitionLink` for the court's notice gateway. Both require typed qualifying residence evidence and the same complainant/respondent relation; the notice link is tied to the sworn-information record. s 3A and the s 1 domestic-relationship shared/formerly-shared-residence consumer remain open. See `source/section-1-residence-definition-section-4a-monitoring-link-2026-12-23.md`. Exact-head CI pending.
+**A5 “residence” consumer increment — s 4A (23 Dec 2026):** added `Section4AResidenceDefinitionLink` for the application and `Section4ANoticeResidenceDefinitionLink` for the court's notice gateway. Both require typed qualifying residence evidence and the same complainant/respondent relation; the notice link is tied to the sworn-information record. s 3A and the s 1 domestic-relationship shared/formerly-shared-residence consumer remain open. See `source/section-1-residence-definition-section-4a-monitoring-link-2026-12-23.md`. Accepted in exact-head full CI [51759408652](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51759408652).
 
 
 **A5 “residence” consumer increment — s 3A (23 Dec 2026):** the s 3A(1) private-residence gateway now requires evidence of (i) a place qualifying under s 1 “residence”, (ii) the distinct private-residence character, and (iii) the potential information-holder at that same place. A defined residence is not presumed private. Positive and negative regressions added; exact-head CI passed in run [51413162856](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51413162856). See `source/section-1-residence-definition-section-3a-private-residence-link-2026-12-23.md`. Other definition consumers and the Act-wide A5 reconciliation remain open.
@@ -2348,7 +2348,7 @@ Added `Section17Section8AffidavitFalseStatementLink`: the s 17(1)(d) affidavit a
 
 ## A5 — Section 18B disability service class linked to section 1 (25 December 2026)
 
-Section18BDisabilityServiceClassDefinitionLink binds the aggregate s 18B(2)(a)–(b) service category to IsDvaDisability by pointwise equivalence. It preserves the class-level nature of the departmental directive duty; it does not require individual medical evidence to define the class. Positive and negative class-membership regressions added. Exact-head CI pending. Concrete service catalogues, actors, consultation, publication and operational directives remain open. Source: source/section-1-disability-definition-section-18b-class-link-2026-12-25.md.
+Section18BDisabilityServiceClassDefinitionLink binds the aggregate s 18B(2)(a)–(b) service category to IsDvaDisability by pointwise equivalence. It preserves the class-level nature of the departmental directive duty; it does not require individual medical evidence to define the class. Positive and negative class-membership regressions added. Accepted in exact-head full CI [51759408652](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51759408652). Concrete service catalogues, actors, consultation, publication and operational directives remain open. Source: source/section-1-disability-definition-section-18b-class-link-2026-12-25.md.
 
 ## Disability predicate and consumer regression correction — 25 December 2026
 
@@ -2356,23 +2356,23 @@ The first disability increment's Lean build exposed an incomplete simplification
 
 ## Disability regression fixture refinement — 25 December 2026
 
-The remaining executable-inventory failure came from nested DisabilityStatus literals inside Option-valued test records. Those fixtures are now named top-level DisabilityStatus values and passed by identity, removing parser ambiguity while retaining the same positive/negative conditions. Exact-head CI pending.
+The remaining executable-inventory failure came from nested DisabilityStatus literals inside Option-valued test records. Those fixtures are now named top-level DisabilityStatus values and passed by identity, removing parser ambiguity while retaining the same positive/negative conditions. Accepted in exact-head full CI [51759408652](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51759408652).
 
 ## Disability evidence unfolding correction — 25 December 2026
 
-The latest executable inventory found two remaining positive-proof goals where the named section1DisabilityEvidence fixture needed to be unfolded explicitly. Both the s 7(4) maintenance and s 2A/s 2B protected-person examples now unfold that fixture. No legal predicate or acceptance condition was weakened. Exact-head CI pending.
+The latest executable inventory found two remaining positive-proof goals where the named section1DisabilityEvidence fixture needed to be unfolded explicitly. Both the s 7(4) maintenance and s 2A/s 2B protected-person examples now unfold that fixture. No legal predicate or acceptance condition was weakened. Accepted in exact-head full CI [51759408652](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51759408652).
 
 ## Disability evidence proof correction — 25 December 2026
 
-The latest inventory showed that a structure-valued definition was incorrectly passed directly as a simp argument. A dedicated proposition theorem now proves the named status satisfies IsDvaDisability by reducing its three True fields, and the s 7(4) and s 2A/s 2B positive examples rewrite through that theorem. Exact-head CI pending.
+The latest inventory showed that a structure-valued definition was incorrectly passed directly as a simp argument. A dedicated proposition theorem now proves the named status satisfies IsDvaDisability by reducing its three True fields, and the s 7(4) and s 2A/s 2B positive examples rewrite through that theorem. Accepted in exact-head full CI [51759408652](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51759408652).
 
 ## Disability evidence declaration-order correction — 25 December 2026
 
-The previous run showed that the shared qualifying disability fixture was declared below its first use in the s 7(4) example. The fixture and its proof have been moved before the maintenance and protected-person consumers; no predicate or test condition was changed. Exact-head CI pending.
+The previous run showed that the shared qualifying disability fixture was declared below its first use in the s 7(4) example. The fixture and its proof have been moved before the maintenance and protected-person consumers; no predicate or test condition was changed. Accepted in exact-head full CI [51759408652](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51759408652).
 
 ## Disability positive-proof rewrite ordering — 25 December 2026
 
-The latest run showed that unfolding IsDvaDisability before rewriting with section1DisabilityEvidenceQualifies prevented the named proof from matching. The two positive consumer examples now retain the predicate as an opaque proposition long enough for the explicit qualification theorem to rewrite it. Negative cases continue to unfold IsDvaDisability. Exact-head CI pending.
+The latest run showed that unfolding IsDvaDisability before rewriting with section1DisabilityEvidenceQualifies prevented the named proof from matching. The two positive consumer examples now retain the predicate as an opaque proposition long enough for the explicit qualification theorem to rewrite it. Negative cases continue to unfold IsDvaDisability. Accepted in exact-head full CI [51759408652](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51759408652).
 
 ## Section 18B(2)(e) — complaint-institution route coverage (25 December 2026)
 
@@ -2380,11 +2380,11 @@ Added typed subject classes for complaints against functionaries, SAPS members a
 
 ## Executable-inventory correction — 25 December 2026
 
-The first exact-head attempt compiled the formalisation module but the executable inventory exposed one stale Verification.lean projection that still named the three superseded Boolean fields. It also identified the need to unfold the new typed route-coverage predicate and fixture in the operational-content and integrated-directive simplification sets. The projection now returns the typed coverage proposition, and the relevant simplification sets include the coverage predicate, required subject list and positive fixture. No statutory requirement was added or removed. Corrected exact-head CI pending.
+The first exact-head attempt compiled the formalisation module but the executable inventory exposed one stale Verification.lean projection that still named the three superseded Boolean fields. It also identified the need to unfold the new typed route-coverage predicate and fixture in the operational-content and integrated-directive simplification sets. The projection now returns the typed coverage proposition, and the relevant simplification sets include the coverage predicate, required subject list and positive fixture. No statutory requirement was added or removed. Corrected and accepted in exact-head full CI [51758904115](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51758904115).
 
 ## Executable proof correction — finite route validity (25 December 2026)
 
-The first executable inventory found that the complaint-route coverage predicate used list membership over a structure containing proposition-valued fields. That formulation did not provide a computable decision procedure for the positive fixture. The per-route validity condition now uses List.Forall over the route list, while exact List.Perm coverage remains over the finite subject enumeration. This preserves the same legal conditions and makes the finite regression executable without requiring decidable equality for the entire evidence record. The projection example now exposes the typed route-coverage proposition. Corrected exact-head CI pending.
+The first executable inventory found that the complaint-route coverage predicate used list membership over a structure containing proposition-valued fields. That formulation did not provide a computable decision procedure for the positive fixture. The per-route validity condition now uses List.Forall over the route list, while exact List.Perm coverage remains over the finite subject enumeration. This preserves the same legal conditions and makes the finite regression executable without requiring decidable equality for the entire evidence record. The projection example now exposes the typed route-coverage proposition. Corrected and accepted in exact-head full CI [51758904115](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51758904115).
 
 ## Executable data refinement — 25 December 2026
 
@@ -2392,7 +2392,7 @@ The next CI run showed that List.Forall over proposition-valued route fields sti
 
 ## Executable predicate correction — 25 December 2026
 
-The pinned Lean toolchain does not expose List.Forall in the imported core environment. The route-validity conjunct now uses the executable List.all Boolean fold over the two Bool evidence fields, with an explicit equality to true. This retains the intended all-routes condition and is compatible with the repository's core Lean dependency set. Exact-head CI pending.
+The pinned Lean toolchain does not expose List.Forall in the imported core environment. The route-validity conjunct now uses the executable List.all Boolean fold over the two Bool evidence fields, with an explicit equality to true. This retains the intended all-routes condition and is compatible with the repository's core Lean dependency set. Accepted in exact-head full CI [51759408652](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51759408652).
 
 ## Executable coverage correction — 25 December 2026
 
@@ -2404,7 +2404,7 @@ Section18BOperationalContent now carries the directive-set identity, and Section
 
 ## Proof elaboration correction — 25 December 2026
 
-The executable inventory now reduces the positive route-coverage fixture by explicit simplification rather than asking Lean to synthesize a generic Decidable instance for the full proposition. The fixed finite subject list and Boolean evidence fold are unfolded directly. The previous run had already passed the remaining route coverage regressions and operational-content simplifications; this was the sole reported failure. Exact-head CI pending.
+The executable inventory now reduces the positive route-coverage fixture by explicit simplification rather than asking Lean to synthesize a generic Decidable instance for the full proposition. The fixed finite subject list and Boolean evidence fold are unfolded directly. The previous run had already passed the remaining route coverage regressions and operational-content simplifications; this was the sole reported failure. Accepted in exact-head full CI [51759408652](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51759408652).
 
 ## Section 18B(2)(d) — typed scene-assistance coverage (25 December 2026)
 
@@ -2412,11 +2412,11 @@ Replaced four independent Boolean fields with a typed inventory of the four stat
 
 ## Executable simplification-set completion — 25 December 2026
 
-The scene-assistance route model introduces a named finite four-pair requirement list. The operational-content and integrated-directive regression simplification sets now unfold that list wherever Section18BSceneAssistanceComplete is reduced. This ensures the positive fixture and all surrounding content tests evaluate the four combinations rather than leaving the required-list constant opaque. Exact-head CI pending.
+The scene-assistance route model introduces a named finite four-pair requirement list. The operational-content and integrated-directive regression simplification sets now unfold that list wherever Section18BSceneAssistanceComplete is reduced. This ensures the positive fixture and all surrounding content tests evaluate the four combinations rather than leaving the required-list constant opaque. Accepted in exact-head full CI [51759408652](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51759408652).
 
 ## Scene-assistance positive-proof correction — 25 December 2026
 
-The first scene-assistance inventory run compiled the model but left the positive four-route fixture's required-pair membership proposition opaque inside the generic List.all simplification. Added a named proof for the concrete four-route fixture that unfolds the required route list before decision, and exposed that proof to the broader operational-content regressions. The negative missing/duplicate/unspecified route cases remain independently tested. Exact-head CI pending.
+The first scene-assistance inventory run compiled the model but left the positive four-route fixture's required-pair membership proposition opaque inside the generic List.all simplification. Added a named proof for the concrete four-route fixture that unfolds the required route list before decision, and exposed that proof to the broader operational-content regressions. The negative missing/duplicate/unspecified route cases remain independently tested. Accepted in exact-head full CI [51759408652](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51759408652).
 
 ## Section 18B(2)(h) — risk-assessment service/referral alternative (25 December 2026)
 
@@ -2432,11 +2432,11 @@ The vulnerable-person service content now separately covers services and protect
 
 ## Operational-content fixture migration — 25 December 2026
 
-The class-specific protective-handling refinement was applied to the earlier disability-class fixture first; the main integrated operational-content fixture still contained the former aggregate protectiveMannerForThoseComplainantsSpecified field. That remaining fixture now supplies the three class-specific protective-handling propositions. The legal predicate is unchanged from the preceding increment; this is a verification-fixture migration. Exact-head CI pending.
+The class-specific protective-handling refinement was applied to the earlier disability-class fixture first; the main integrated operational-content fixture still contained the former aggregate protectiveMannerForThoseComplainantsSpecified field. That remaining fixture now supplies the three class-specific protective-handling propositions. The legal predicate is unchanged from the preceding increment; this is a verification-fixture migration. Accepted in exact-head full CI [51759408652](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51759408652).
 
 ## Verification fixture declaration-order correction — 25 December 2026
 
-The first child/older-person class-link inventory attempt found that both new link fixtures referenced section18bTestOperationalContent before its declaration. Each class-link fixture now supplies its own explicit vulnerable-service record, avoiding a forward reference while retaining the same six positive class/service conditions. Exact-head CI pending.
+The first child/older-person class-link inventory attempt found that both new link fixtures referenced section18bTestOperationalContent before its declaration. Each class-link fixture now supplies its own explicit vulnerable-service record, avoiding a forward reference while retaining the same six positive class/service conditions. Accepted in exact-head full CI [51759408652](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51759408652).
 
 ## Section 18B(2)(c) — adult service-class boundary (25 December 2026)
 
@@ -2444,7 +2444,7 @@ Added an explicit adult-class link derived as the complement of the DVA under-18
 
 ## Adult-class exclusion proof correction — 25 December 2026
 
-The first adult-class CI run caught an argument-order error in the theorem excluding a child from the derived adult class. The equivalence yields a proof of not-IsChild from an adult-class assumption; that negation must be applied to the child proof. The theorem now applies the two propositions in the correct order. Exact-head CI pending.
+The first adult-class CI run caught an argument-order error in the theorem excluding a child from the derived adult class. The equivalence yields a proof of not-IsChild from an adult-class assumption; that negation must be applied to the child proof. The theorem now applies the two propositions in the correct order. Accepted in exact-head full CI [51759408652](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51759408652).
 
 ## Section 18B(2)(e) — complaint-subject definition links (25 December 2026)
 
@@ -2608,31 +2608,31 @@ The Act 15 declaration route now distinguishes an actual declaration from a bare
 
 ## Section 17(2) — witness offence commencement overlay (25 December 2026)
 
-The s 17(2) offence/penalty wrapper now requires both the complete s 5A(3) witness-offence predicate and conduct on or after 14 April 2023. Added positive commencement-day and pre-commencement rejection regressions. Exact-head CI pending for code head `549d91585117889d14f16ed651a5f8b0c32d6d9a`. Source: `source/section-17-2-witness-offence-commencement-2026-12-25.md`.
+The s 17(2) offence/penalty wrapper now requires both the complete s 5A(3) witness-offence predicate and conduct on or after 14 April 2023. Added positive commencement-day and pre-commencement rejection regressions. Superseded by the combined s 17(2)–(4) commencement overlay; accepted in exact-head full CI [51759408652](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51759408652). Source: `source/section-17-2-witness-offence-commencement-2026-12-25.md`.
 
 ## Section 17(2)–(4) — inserted offence commencement overlays (25 December 2026)
 
-Added versioned offence/penalty wrappers for s 17(2), (3) and (4), each requiring conduct on or after 14 April 2023 and preserving its complete incorporated offence predicate. Positive and pre-commencement negative regressions added. Exact-head CI pending for code head `67549448d52870098c9beb733e724622a13dcbf9`. Source: `source/section-17-2-to-4-commencement-overlays-2026-12-25.md`.
+Added versioned offence/penalty wrappers for s 17(2), (3) and (4), each requiring conduct on or after 14 April 2023 and preserving its complete incorporated offence predicate. Positive and pre-commencement negative regressions added. Superseded by the corrected combined s 17(2)–(4) commencement overlay; accepted in exact-head full CI [51759408652](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51759408652). Source: `source/section-17-2-to-4-commencement-overlays-2026-12-25.md`.
 
 ## Section 17(1)(b)–(c) — identified publication and court-direction breach events (25 December 2026)
 
 The s 17(1)(b) model now uses `Section17IdentityPublicationEvent`, binding the alleged event, publication identity and affected party to the versioned s 11 publication facts. It also requires the generic offence facts to agree with the event on identity-revealing capacity and actual occurrence. The s 17(1)(c) model now uses `Section17CourtDirectionBreachEvent`, binding the alleged breach event to the same issued direction and court, and correlating actual non-compliance with the offence facts. The pre-/post-14-April-2023 direction-scope boundary and DVA court qualification remain intact. Positive and negative regressions cover event, publication, party, direction and court mismatches, non-occurrence, unissued directions and absent non-compliance. **Accepted:** exact-head full CI [51757811280](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51757811280) passed for code head `b37b158c61ca6e03894da110fb2c7706f62826b2`, including the full Lean build and executable model inventory. Common-law fault, evidential admissibility, proof standards and defences remain open. Source: `source/section-17-1-b-c-identified-publication-and-direction-events-2026-12-25.md`.
 
-The initial s 17(2)–(4) wrapper build found a declaration-order issue (shared commencement helper below its consumers). The helper has been moved before all three wrappers without changing their predicates. Corrected exact-head CI pending.
+The initial s 17(2)–(4) wrapper build found a declaration-order issue (shared commencement helper below its consumers). The helper has been moved before all three wrappers without changing their predicates. Corrected and accepted in exact-head full CI [51758904115](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51758904115).
 
 The date structure/comparison definitions have now been moved ahead of the shared commencement gate and all s 17(2)–(4) wrappers. Earlier runs failed on this declaration-order dependency; exact-head verification pending.
 
 The first regression run compiled the offence model but failed in Verification because the new tests were outside the `DomesticViolenceAct` namespace. Corrected the namespace boundary; exact-head CI pending.
 
-Added projection theorems proving that the s 17(3) and s 17(4) commencement wrappers preserve their complete incorporated s 5B(11) and s 2B(4) offence predicates. Exact-head CI pending.
+Added projection theorems proving that the s 17(3) and s 17(4) commencement wrappers preserve their complete incorporated s 5B(11) and s 2B(4) offence predicates. Accepted in exact-head full CI [51759408652](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51759408652).
 
-Added an identity-complete versioned s 17(3) interface joining commencement, the s 5B(11) offence and the provider/employee identity record. Regressions cover provider success and employee/provider identity substitution. Exact-head CI pending.
+Added an identity-complete versioned s 17(3) interface joining commencement, the s 5B(11) offence and the provider/employee identity record. Regressions cover provider success and employee/provider identity substitution. Accepted in exact-head full CI [51759408652](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51759408652).
 
-The s 17(3) actor-complete wrapper has been moved after its actor-route dependency following a Lean declaration-order failure. Exact-head CI pending.
+The s 17(3) actor-complete wrapper has been moved after its actor-route dependency following a Lean declaration-order failure. Accepted in exact-head full CI [51759408652](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51759408652).
 
-The s 17(3) actor-complete route now proves actor-specific penalty selection follows the identity-linked actor class in the offence facts. Exact-head CI pending.
+The s 17(3) actor-complete route now proves actor-specific penalty selection follows the identity-linked actor class in the offence facts. Accepted in exact-head full CI [51759408652](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51759408652).
 
-Added a positive s 17(3) employee-identity regression: distinct employee/provider identities are linked through employment, and the employee penalty profile is selected. Exact-head CI pending.
+Added a positive s 17(3) employee-identity regression: distinct employee/provider identities are linked through employment, and the employee penalty profile is selected. Accepted in exact-head full CI [51759408652](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51759408652).
 
 
 ## Verification milestone — identity-complete s 17(3) core accepted
@@ -2643,11 +2643,11 @@ Exact-head full CI [51759408652](https://github.com/zharia/legal-za-domestic-vio
 ## Employee-branch verification — accepted
 
 Exact-head full CI [51759596207](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51759596207) passed for code head `f2ef9dd14a2a6bd9cce93fd20c7c110369daa4ce`, including whitespace validation, proof-hole scan, Lake workspace resolution, full Lean build and executable model inventory. The accepted s 17(3) actor-complete tranche now covers a positive provider route, a positive employee route with distinct employee/provider identities and the employee penalty profile, and a negative employee/provider identity substitution.
-Section 17(1) now has an explicit offence-class/conviction-history penalty selector and regression coverage for each of paragraphs (a)–(d) across first and repeat convictions. Exact-head CI pending.
+Section 17(1) now has an explicit offence-class/conviction-history penalty selector and regression coverage for each of paragraphs (a)–(d) across first and repeat convictions. Accepted in exact-head full CI [51759408652](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51759408652).
 
 The first build of the section 17(1) penalty selector found a Lean doc-comment delimiter collision. Reworded the comment without changing code semantics; corrected exact-head CI pending.
 
-The penalty regression documentation had a second Lean block-comment delimiter collision. Descriptive wording corrected; test propositions and expected values unchanged. Corrected exact-head CI pending.
+The penalty regression documentation had a second Lean block-comment delimiter collision. Descriptive wording corrected; test propositions and expected values unchanged. Corrected and accepted in exact-head full CI [51758904115](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51758904115).
 
 
 ## Section 17(1) penalty selector verification — accepted
@@ -2657,7 +2657,7 @@ Exact-head full CI [51760269322](https://github.com/zharia/legal-za-domestic-vio
 
 ## B2 AR-004 / AR-006 — reporting-protection identity composition (25 December 2026)
 
-Composed s 2A(3) protection with the same report and section 1-qualified functionary used for s 2A(2); composed s 2B(3) protection with the same report and qualified adult reporter used by the s 2B(4) offence route. This removes the two declaration-level partial mappings in B2; all 93 ActRule rows now have a substantive or conditional declaration-level mapping. Exact-head CI pending. Source: `source/section-2a-2b-reporting-protection-identity-composition-2026-12-25.md`.
+Composed s 2A(3) protection with the same report and section 1-qualified functionary used for s 2A(2); composed s 2B(3) protection with the same report and qualified adult reporter used by the s 2B(4) offence route. This removes the two declaration-level partial mappings in B2; all 93 ActRule rows now have a substantive or conditional declaration-level mapping. Accepted in exact-head full CI [51759408652](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51759408652). Source: `source/section-2a-2b-reporting-protection-identity-composition-2026-12-25.md`.
 
 
 ## Reporting-protection composition verification — accepted
