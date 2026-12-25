@@ -500,6 +500,85 @@ def Section7LimitedPeriodDuty (f : Section7LimitedPeriodFacts) : Prop :=
     (f.provisionLimitedToCourtDeterminedPeriod ∧
       f.opportunityToSeekReliefUnderOtherLaw)
 
+/-- The s 7 source provision for each class of order term. Subsection
+7(7)(a) is excluded because it is a no-refusal rule, not a term imposed in
+a protection order; subsection 7(7)(b)'s limited-period provision is included. -/
+inductive Section7OrderTermProvision
+  | subsection1Prohibition
+  | subsection2AdditionalConditionOrRecommendation
+  | subsection3HousingPaymentObligation
+  | subsection4EmergencyMonetaryReliefOrder
+  | subsection4A_SubstanceAbuseAppearanceOrder
+  | subsection5AddressProtectionOrSafetyDirection
+  | subsection6ChildContactProvision
+  | subsection7bLimitedPeriodProvision
+  deriving DecidableEq, Repr
+
+/-- The s 7(2)(b) recommendation is a distinct possible order component.
+The model records its statutory subject matter without adding a necessity
+test that the enacted paragraph does not state for the recommendation. -/
+structure Section7PoliceInvestigationRecommendationFacts where
+  recommendationMade : Prop
+  complainantDirectedToRelevantPoliceStation : Prop
+  investigationForPossibleCriminalProsecutionSpecified : Prop
+
+/-- Typed content of a section 7 order term. The payload reuses the
+corresponding section 7 facts instead of leaving the term's statutory source
+as a bare label. -/
+inductive Section7OrderTermContent
+  | prohibition (facts : Section7ProhibitionFacts)
+  | additionalCondition (facts : Section7AdditionalConditionFacts)
+  | weaponSeizureCondition (facts : Section7WeaponSeizureConditionFacts)
+  | peaceOfficerAccompanimentCondition (facts : Section7PeaceOfficerAccompanimentFacts)
+  | policeInvestigationRecommendation (facts : Section7PoliceInvestigationRecommendationFacts)
+  | housingPaymentObligation (facts : Section7HousingPaymentFacts)
+  | emergencyMonetaryReliefOrder (facts : Section7EmergencyReliefFacts)
+  | substanceAbuseAppearanceOrder (facts : Section7SubstanceAbuseReferralFacts)
+  | addressProtectionOrSafetyDirection (facts : Section7AddressProtectionFacts)
+  | childContactProvision (facts : Section7ChildContactFacts)
+  | limitedPeriodProvision (facts : Section7LimitedPeriodFacts)
+
+/-- The source subsection follows from the typed content constructor;
+there is no independently supplied provision label that can contradict it. -/
+def Section7OrderTermContent.provision :
+    Section7OrderTermContent → Section7OrderTermProvision
+  | .prohibition _ => .subsection1Prohibition
+  | .additionalCondition _ | .weaponSeizureCondition _ |
+    .peaceOfficerAccompanimentCondition _ |
+    .policeInvestigationRecommendation _ =>
+      .subsection2AdditionalConditionOrRecommendation
+  | .housingPaymentObligation _ => .subsection3HousingPaymentObligation
+  | .emergencyMonetaryReliefOrder _ => .subsection4EmergencyMonetaryReliefOrder
+  | .substanceAbuseAppearanceOrder _ => .subsection4A_SubstanceAbuseAppearanceOrder
+  | .addressProtectionOrSafetyDirection _ => .subsection5AddressProtectionOrSafetyDirection
+  | .childContactProvision _ => .subsection6ChildContactProvision
+  | .limitedPeriodProvision _ => .subsection7bLimitedPeriodProvision
+
+/-- Term-specific section 7 gateway assessment is exposed separately from
+the s 17(1)(a) offence predicate. It is not silently made a universal element
+of criminal liability for contravening an issued order. -/
+def Section7OrderTermContentPermitted :
+    Section7OrderTermContent → Prop
+  | .prohibition facts => Section7ProhibitionPermitted facts
+  | .additionalCondition facts => Section7AdditionalConditionPermitted facts
+  | .weaponSeizureCondition facts =>
+      facts.courtImposesWeaponSeizureCondition →
+        (facts.reasonablyNecessaryForSafetyHealthOrWellbeing ∧
+          facts.weaponInRespondentPossessionOrControl ∧
+          facts.orderRespondentIdentity = facts.possessionRespondentIdentity)
+  | .peaceOfficerAccompanimentCondition facts =>
+      Section7PeaceOfficerAccompanimentConditionPermitted facts
+  | .policeInvestigationRecommendation facts =>
+      facts.recommendationMade →
+        (facts.complainantDirectedToRelevantPoliceStation ∧
+          facts.investigationForPossibleCriminalProsecutionSpecified)
+  | .housingPaymentObligation facts => Section7HousingPaymentPermitted facts
+  | .emergencyMonetaryReliefOrder facts => Section7EmergencyReliefPermitted facts
+  | .substanceAbuseAppearanceOrder facts => Section7SubstanceAbuseReferralPermitted facts
+  | .addressProtectionOrSafetyDirection facts => Section7AddressProtectionCompliant facts
+  | .childContactProvision facts => Section7ChildContactPermitted facts
+  | .limitedPeriodProvision facts => Section7LimitedPeriodDuty facts
+
 /-- Section 8(1): whenever an interim or final protection order issues,
 the court must authorise a prescribed arrest warrant and suspend its
 execution subject to compliance with the order. -/
