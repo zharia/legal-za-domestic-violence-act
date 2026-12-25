@@ -1,3 +1,18 @@
+## Current execution state — 25 December 2026 (refreshed)
+
+Recent accepted increments, committed directly to `main`:
+
+- **CPA s 60(11B)(a)–(d):** the full disclosure and procedural-consequence model is accepted at exact-head full CI [51806632489](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51806632489). It covers previous convictions, pending charges and conditional bail-status disclosure, correctional-supervision statuses, protection-order categories, counsel-supplied information, trial-record treatment, the accused-testimony warning and the wilful non-disclosure/false-information offence. The earlier DVA-only record is retained only as a guarded compatibility representation.
+- **Section 19(1)(c), all five recipient classes:** DVA complainant, respondent, disability and child routes now consume their respective definition/qualification evidence; the older-person route consumes the external `OlderPersonStatus` qualification. Every route is tied to the same `recipientIdentity`, and each gate is conditional on its own class. U-097, U-098 and U-099 are resolved. Latest recipient-link code acceptance: [51818130657](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51818130657), head `dad668ae702cd64e23065947212df25ee9a6f354`.
+- **Section 3A:** the supported-evidence gates for suspicion and conditional force necessity, plus constructive tests distinguishing the DVA threshold from National Instruction 7/1999 topic 10(2), passed exact-head full CI [51683788876](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51683788876). U-090 is resolved for that bounded model increment; source/version, hierarchy and real-evidence questions remain open.
+- **Section 3(3):** same-officer, same-incident assistance continuity and supported arrest assessment are accepted; external CPA qualification and operational assurance remain open under U-089.
+- **Section 17(1)(a)–(d):** bounded issued-order/term, s 11 publication/direction, and affidavit/declaration identity links are accepted under U-091–U-093. Criminal fault/proof, authenticity/admissibility and full event semantics remain open.
+- **B1 section 1 hierarchy:** all 52 current definition parents have bounded hierarchy dispositions; zero provisional parent candidates remain. This is not closure of A1/A2, A3, B2 or A5 consumer reconciliation.
+
+**Next execution priority:** continue the A5 definition-to-operative-use audit beyond the now-complete section 19 recipient set. Prioritise remaining source-grounded consumer joins and event/document identity continuity; keep external incorporated-law qualification and independent legal interpretation explicitly bounded. The previously stated “this Act” section 1 parent task is complete in the later B1 parent-tranche record; do not repeat it as pending. Do not create branches or pull requests without authorisation.
+
+---
+
 ## Current execution state — 25 December 2026
 
 The user-directed CPA s 60(11B)(a)–(d) bail-disclosure interface is accepted at exact-head full CI [51806632489](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51806632489). The bounded A5 disability-definition consumer reconciliation is closed for the identified consumer set (ss 2A(2), 2B(1), s 7(4), s 18B(2)(a)–(b), s 19(1)(c), and the s 1 care-giver referent); the s 19 and care-giver increments passed exact-head CI [51807355881](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51807355881) and [51807729837](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51807729837). This does not close the wider A5 audit.
