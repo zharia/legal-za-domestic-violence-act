@@ -1381,3 +1381,8 @@ Run [51852228329](https://github.com/zharia/legal-za-domestic-violence-act/actio
 ### Remaining s 5B(11)(a) extension/cancellation evidence join
 
 The current Form 16/Regulation 32/Form 18 packet does **not yet** directly join a Form 19/Regulation 17 extension-or-cancellation filing and the Form 22/Regulation 19 outcome to the same direction/service/provider/application identities. The substantive `Section5BProviderApplicationDecisionIdentityLink` exists and is already identity-bound, but the documentary provenance packet currently carries only the optional Form 18 response filing. Next refinement after current CI: add an optional, paired Reg 17 filing + Reg 19 Form 22 outcome/service record to the s 5B(11)(a) packet, with explicit source artifact/capture/return identities. Preserve the legal distinction between extension granted/refused and cancellation allowed/refused; do not infer a valid extension or cancellation from a bare application record.
+
+
+### s 5B(11)(a) third verification correction — 25 December 2026
+
+Run [51852488500](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51852488500) passed the aggregate build but failed executable inventory on three proof-only issues: in-person mode simplification, the negative event mismatch proof, and the missing `intro h` in the unpaired response-source test. Corrected by unfolding the base Reg 15 fixture, using direct simplification for the event mismatch, and explicitly introducing/eliminating the response-pair hypothesis. Code head `75bba3a3be2cd5d3f5a3aa3fded302cbffb12208`; exact-head CI [51852766212](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51852766212) is running. No acceptance until model inventory passes.
