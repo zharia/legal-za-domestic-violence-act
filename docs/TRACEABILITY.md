@@ -3095,3 +3095,8 @@ The source-evidence predicates do not establish that the alleged breach occurred
 |---|---|---|
 | 28 — Form 36 notice and warrant gateway | `Regulation28NoticeSourceEvidenceLinked` | Accepted exact-head CI `51860764436` |
 | 29 — Form 37 and dual-recipient service | `Regulation29NotificationSourceEvidenceLinked` | Pending exact-head rerun `51861016427`; prior run failed before validation during toolchain installation |
+
+
+### Regulation 30 source provenance — 26 December 2026
+
+`Regulation30ApplicationSourceEvidenceLinked` maps the Form 38 document/artifact to the clerk record and the forwarded copy to the other-party forwarding record, with case/application/applicant/other-party/order identity continuity. Exact-head CI pending (`51861155604`, `51861191125`).
