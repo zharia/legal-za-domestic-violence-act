@@ -1040,3 +1040,5 @@ The model binds record identities and supplied qualification evidence; it does n
 **CI correction record — disability fixture unfolding, 25 December 2026:** run 51691865347 passed the full Lean build but failed two executable-inventory proof goals because section1DisabilityEvidence was not unfolded in the positive s 7(4) and protected-person examples. Both simp lists now unfold the named fixture; exact-head full CI pending.
 
 **CI correction record — disability evidence proposition, 25 December 2026:** run 51692099236 passed the full Lean build but failed the executable inventory because a structure-valued definition was passed as a simp argument. A dedicated theorem now proves that fixture satisfies IsDvaDisability and is used in the two positive consumer examples. Exact-head full CI pending.
+
+**CI correction record — disability fixture declaration order, 25 December 2026:** run 51692364041 passed the Lean build but failed the executable inventory because the shared disability fixture was declared after the s 7(4) test that used it. The fixture and proof have been moved before both consumer examples. Exact-head full CI pending.

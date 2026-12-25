@@ -14441,6 +14441,17 @@ example (f : EmergencyCompensationFacts)
   intro h
   exact hNotCausedByDomesticViolence h.2
 
+private def section1DisabilityEvidence : DisabilityStatus :=
+  { moderatelyToSeverelyLimited := True
+    abilityToFunctionOrPerformDailyActivitiesLimited := True
+    limitationResultsFromImpairment := True
+    impairmentDomain := .communication }
+
+private theorem section1DisabilityEvidenceQualifies :
+    IsDvaDisability section1DisabilityEvidence := by
+  change True ∧ True ∧ True
+  exact ⟨trivial, trivial, trivial⟩
+
 example :
     QualifiesAsEmergencyMonetaryRelief
       (.maintenance
@@ -19924,17 +19935,6 @@ example : ¬ Section2BReportDefinitionLinkedCompliant
 
 def section1ChildProtectedQualification : VulnerableComplainantQualification :=
   { protectedClass := .child, personIdentity := 6103, ageInYears := some 17 }
-
-private def section1DisabilityEvidence : DisabilityStatus :=
-  { moderatelyToSeverelyLimited := True
-    abilityToFunctionOrPerformDailyActivitiesLimited := True
-    limitationResultsFromImpairment := True
-    impairmentDomain := .communication }
-
-private theorem section1DisabilityEvidenceQualifies :
-    IsDvaDisability section1DisabilityEvidence := by
-  change True ∧ True ∧ True
-  exact ⟨trivial, trivial, trivial⟩
 
 private def section1InsufficientSeverity : DisabilityStatus :=
   { moderatelyToSeverelyLimited := False

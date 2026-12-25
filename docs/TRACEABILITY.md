@@ -2407,3 +2407,5 @@ A second CI attempt found only parser ambiguity in nested DisabilityStatus recor
 The named fixture revision exposed two remaining proof simplifications that needed section1DisabilityEvidence unfolded in the s 7(4) and s 2A/s 2B examples. Both are corrected in the latest commit; exact-head CI pending.
 
 The named evidence fixture now has a dedicated theorem proving IsDvaDisability by reducing its three fields; consumer examples use that theorem rather than supplying the structure definition as a simp argument. Exact-head CI pending.
+
+The shared DisabilityStatus fixture and its IsDvaDisability proof now precede all test uses, correcting the unknown-identifier failure. Exact-head CI pending.

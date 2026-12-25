@@ -2340,3 +2340,7 @@ The latest executable inventory found two remaining positive-proof goals where t
 ## Disability evidence proof correction — 25 December 2026
 
 The latest inventory showed that a structure-valued definition was incorrectly passed directly as a simp argument. A dedicated proposition theorem now proves the named status satisfies IsDvaDisability by reducing its three True fields, and the s 7(4) and s 2A/s 2B positive examples rewrite through that theorem. Exact-head CI pending.
+
+## Disability evidence declaration-order correction — 25 December 2026
+
+The previous run showed that the shared qualifying disability fixture was declared below its first use in the s 7(4) example. The fixture and its proof have been moved before the maintenance and protected-person consumers; no predicate or test condition was changed. Exact-head CI pending.
