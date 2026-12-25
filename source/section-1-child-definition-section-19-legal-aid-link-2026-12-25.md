@@ -33,4 +33,6 @@ The other four recipient alternatives remain independent; they do not acquire a 
 
 ## Verification
 
-Exact-head full CI result to be recorded after the final code commit. This is a bounded A5 link for the s 19(1)(c) child recipient only; it does not create an individual entitlement or formalise the Older Persons Act. The older-person qualification remains a separately bounded external dependency. The wider A5 and A1/A3 gates remain open.
+The first exact-head run for `f4b81c1d4c3f666ebfbd0787b0d6824f41bbda5b` passed the full Lean build but failed executable inventory because the new age and non-child branches were not fully unfolded in several existing recipient-class examples. The regression simplification lists were corrected without changing the predicate. Corrected code head: `bc186d4385f322f0a625343b6b45f5e05d2050b0`; exact-head full CI [run 51813782786](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51813782786) is in progress at the time of this note update.
+
+This is a bounded A5 link for the s 19(1)(c) child recipient only; it does not create an individual entitlement or formalise the Older Persons Act. The older-person qualification remains a separately bounded external dependency. The wider A5 and A1/A3 gates remain open.
