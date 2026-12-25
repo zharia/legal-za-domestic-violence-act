@@ -17964,6 +17964,139 @@ example :
         submissionOnDayOfIssue := True } := by
   simp [Regulation25Compliant]
 
+def regulation26ValidFurtherWarrant : Regulation26FurtherWarrant :=
+  { furtherWarrantAuthorisedAndIssuedByCourt := True
+    affidavitCorrespondsSubstantiallyWithForm34 := True
+    affidavitStatesWarrantRequiredForComplainantProtection := True
+    affidavitRecordsExistingWarrantDisposition := True
+    affidavitSubmittedToClerk := True
+    existingWarrantDisposition := .executedAndCancelled
+    affidavitSubmissionMode := .handDelivery
+    warrantUploadedAndCapturedOnRepositoryOnDayOfIssue := True
+    warrantAndRelevantInformationUploadedAndCapturedOnRepositoryOnDayOfIssue := True
+    certifiedCopyOfFurtherWarrantSentToChosenPoliceStation := True
+    copyOfProtectionOrderSentToChosenPoliceStation := True
+    policeSubmissionMode := .handDelivery
+    complainantNotifiedElectronicallyOfSubmission := True
+    complainantNotificationOnDayOfIssue := True }
+
+def regulation26ValidFurtherWarrantJoin : Regulation26FurtherWarrantJoin :=
+  { warrant := regulation26ValidFurtherWarrant
+    identityLink := {
+      caseIdentity := 2600
+      caseIdentityInAffidavit := 2600
+      caseIdentityInWarrant := 2600
+      caseIdentityInRepository := 2600
+      caseIdentityInPoliceBundle := 2600
+      caseIdentityInNotification := 2600
+      protectionOrderIdentity := 260
+      protectionOrderIdentityInWarrant := 260
+      protectionOrderIdentityInRepository := 260
+      protectionOrderIdentityInPoliceBundle := 260
+      existingWarrantIdentity := 259
+      existingWarrantIdentityInAffidavit := 259
+      furtherWarrantIdentity := 261
+      furtherWarrantIdentityInRepository := 261
+      furtherWarrantIdentityInRelevantInfo := 261
+      furtherWarrantIdentityInPoliceBundle := 261
+      furtherWarrantIdentityInNotification := 261
+      complainantIdentity := 100
+      complainantIdentityInAffidavit := 100
+      complainantIdentityInOrder := 100
+      complainantIdentityInNotification := 100
+      chosenPoliceStationIdentity := 262
+      chosenPoliceStationIdentityInSubmission := 262
+      issueDay := 20261224
+      warrantRepositoryCaptureDay := 20261224
+      relevantInfoCaptureDay := 20261224
+      policeSubmissionDay := 20261224
+      complainantNotificationDay := 20261224
+    } }
+
+def regulation26ValidFurtherWarrantSource : Regulation26FurtherWarrantSourceEvidence :=
+  { affidavitDocumentIdentity := 26001
+    affidavitDocumentIdentityInClerkRecord := 26001
+    affidavitArtifactIdentity := 26002
+    affidavitArtifactIdentityInClerkRecord := 26002
+    existingWarrantIdentity := 259
+    existingWarrantIdentityInAffidavit := 259
+    furtherWarrantDocumentIdentity := 26011
+    furtherWarrantDocumentIdentityInCourtRecord := 26011
+    furtherWarrantArtifactIdentity := 26012
+    furtherWarrantArtifactIdentityInCourtRecord := 26012
+    furtherWarrantIdentity := 261
+    furtherWarrantIdentityInRepository := 261
+    furtherWarrantIdentityInRelevantInformation := 261
+    furtherWarrantIdentityInPoliceBundle := 261
+    furtherWarrantIdentityInNotification := 261
+    protectionOrderIdentity := 260
+    protectionOrderIdentityInWarrant := 260
+    protectionOrderIdentityInRepository := 260
+    protectionOrderIdentityInPoliceBundle := 260
+    caseIdentity := 2600
+    caseIdentityInAffidavit := 2600
+    caseIdentityInWarrant := 2600
+    caseIdentityInRepository := 2600
+    caseIdentityInPoliceBundle := 2600
+    caseIdentityInNotification := 2600
+    complainantIdentity := 100
+    complainantIdentityInAffidavit := 100
+    complainantIdentityInOrder := 100
+    complainantIdentityInNotification := 100
+    chosenPoliceStationIdentity := 262
+    chosenPoliceStationIdentityInSubmission := 262
+    repositoryCaptureRecordIdentity := 26013
+    relevantInformationCaptureRecordIdentity := 26014
+    policeSubmissionRecordIdentity := 26015
+    complainantNotificationRecordIdentity := 26016
+    issueDay := 20261224
+    repositoryCaptureDay := 20261224
+    relevantInformationCaptureDay := 20261224
+    policeSubmissionDay := 20261224
+    complainantNotificationDay := 20261224
+    affidavitSourceOriginRecorded := True
+    affidavitAuthenticityAssessmentRecorded := True
+    warrantSourceOriginRecorded := True
+    warrantAuthenticityAssessmentRecorded := True
+    repositoryCaptureSourceOriginRecorded := True
+    policeSubmissionSourceOriginRecorded := True
+    complainantNotificationSourceOriginRecorded := True
+    affidavitArtifactMatchesClerkRecord := True
+    warrantArtifactMatchesCourtRecord := True
+    repositoryCaptureMatchesWarrant := True
+    relevantInformationMatchesWarrant := True
+    policeSubmissionMatchesWarrant := True
+    complainantNotificationMatchesSubmission := True }
+
+example : Regulation26FurtherWarrantSourceEvidenceLinked
+    regulation26ValidFurtherWarrantJoin
+    regulation26ValidFurtherWarrantSource := by
+  simp [Regulation26FurtherWarrantSourceEvidenceLinked,
+    Regulation26FurtherWarrantJoinCompliant,
+    Regulation26FurtherWarrantIdentityLinked, Regulation26Compliant,
+    regulation26ValidFurtherWarrantJoin, regulation26ValidFurtherWarrant,
+    regulation26ValidFurtherWarrantSource]
+
+example : ¬ Regulation26FurtherWarrantSourceEvidenceLinked
+    regulation26ValidFurtherWarrantJoin
+    { regulation26ValidFurtherWarrantSource with
+      existingWarrantIdentityInAffidavit := 999 } := by
+  simp [Regulation26FurtherWarrantSourceEvidenceLinked,
+    Regulation26FurtherWarrantJoinCompliant,
+    Regulation26FurtherWarrantIdentityLinked, Regulation26Compliant,
+    regulation26ValidFurtherWarrantJoin, regulation26ValidFurtherWarrant,
+    regulation26ValidFurtherWarrantSource]
+
+example : ¬ Regulation26FurtherWarrantSourceEvidenceLinked
+    regulation26ValidFurtherWarrantJoin
+    { regulation26ValidFurtherWarrantSource with
+      complainantNotificationDay := 20261225 } := by
+  simp [Regulation26FurtherWarrantSourceEvidenceLinked,
+    Regulation26FurtherWarrantJoinCompliant,
+    Regulation26FurtherWarrantIdentityLinked, Regulation26Compliant,
+    regulation26ValidFurtherWarrantJoin, regulation26ValidFurtherWarrant,
+    regulation26ValidFurtherWarrantSource]
+
 example :
     Regulation26Compliant
       { furtherWarrantAuthorisedAndIssuedByCourt := True
