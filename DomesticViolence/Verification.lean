@@ -34344,7 +34344,7 @@ example : ¬ Section5BFailureToFurnishDocumentaryProvenanceLinked
   intro h
   unfold Section5BFailureToFurnishDocumentaryProvenanceLinked at h
   rcases h with ⟨_, _, _, _, _, hEvent, _, _⟩
-  norm_num at hEvent
+  simp at hEvent
 
 /-- A source-artifact copy mismatch is rejected even where the direction,
 provider, case and service-event identities remain aligned. -/
@@ -34396,6 +34396,7 @@ example : Section5BDirectionServiceSourceEvidenceLinked
   simp [Section5BDirectionServiceSourceEvidenceLinked,
     section5BFailureToFurnishElectronicServiceJoin,
     section5BFailureToFurnishElectronicServiceSource,
+    section5BFailureToFurnishDirectionServiceSource,
     regulation15DirectionTo32ValidElectronicJoin,
     regulation15DirectionTo32ValidInPersonJoin]
 
