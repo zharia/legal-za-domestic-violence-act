@@ -1587,3 +1587,10 @@ Proceed with Regulation 27/28 provenance verification. Do not conflate the Regul
 Regulation 27 Form 35 source provenance passed exact-head full CI [51860583626](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51860583626) for `a540eee924d3751920b6b76cb2ec3c3ef3e08a79`. It covers affidavit/police receipt, order/warrant artifacts, police station and breach-report identity continuity, plus paper/electronic route conditions and negative substitutions. It does not prove the alleged breach or guilt.
 
 Regulation 28 now has a source packet for Form 36, ICMS capture, prosecutor docket filing, clerk copy dispatch, respondent handover/explanation certificates and duplicate notice/warrant gateway. Docket filing is checked against the hearing date; record IDs for ICMS, docket, clerk dispatch and duplicate notice are distinct. Code head `f1f4e1f58ad218b03d7c4e9cb270692a1af7cbf0`; exact-head CI [51860764436](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51860764436) running. Next extend negative coverage to artifact/record alias cases if this passes, then continue Regulations 29–31.
+
+
+### Accepted Regulation 28; Regulation 29 source increment
+
+Regulation 28 Form 36 source provenance passed exact-head full CI [51860764436](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51860764436). Accepted scope: Form 36/duplicate notice, ICMS, prosecutor docket, clerk dispatch, respondent handover/explanation certificates and warrant-gateway source assertions.
+
+Regulation 29 now has a Form 37/final-order source packet, separate station-commander and National Commissioner notification/service artifacts and return records, ICMS capture, and identity/time joins. The first run `51860984972` failed at Lean toolchain installation before validation; treat it as infrastructure failure, not code acceptance/rejection. Fixture/test head `943d28cdbd7a2cb8748229d174917d141c5afb54`; rerun `51861016427` queued.
