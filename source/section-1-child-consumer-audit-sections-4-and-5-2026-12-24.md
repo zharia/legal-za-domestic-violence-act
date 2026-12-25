@@ -9,19 +9,19 @@
 
 `Section4ChildApplicationCapacityFacts` and `Section4ChildApplicationCapacityAvailable` in `DomesticViolence/Application.lean` already require the child to satisfy the under-18 predicate and allow either personal application or application by another person on the child's behalf. The predicate does not impose parental consent, guardian assistance or a representative's material-interest qualification. This matches the separate statutory capacity route and must not be conflated with the ordinary s 4(1) complainant-status gateway.
 
-**Current assessment:** bounded semantic model exists. Remaining work is identity continuity from the child whose protection is sought to the complainant/application and downstream order records; the capacity predicate alone does not establish that continuity.
+**Current assessment:** the bounded s 4(4) capacity and subject-identity link is implemented and exact-head CI-verified. It binds the child whose age grounds the capacity route to the application subject and application-record subject. This does not establish identity continuity to every downstream order/service record; those remain separate consumer tasks where the Act requires them.
 
 ## 2. Section 5(1A)(a): Family Advocate investigation
 
 `Section5FamilyAdvocateInvestigationFacts` / `Section5FamilyAdvocateInvestigationPermitted` represent the court's discretionary power where circumstances permit and a child is affected by proceedings. The Mediation in Certain Divorce Matters Act contextual-application condition is represented separately.
 
-**Gap:** `childAffectedByProceedings` is presently an uncorrelated proposition. It is not joined to a typed child identity or to the child involved in the relevant DVA proceeding. Do not make the Family Advocate route mandatory: the statutory power is permissive and subject to its stated gateway.
+**Disposition:** `Section5FamilyAdvocateChildIdentityLink` now binds the affected child to the investigation subject and requires under-18 status only when the court orders the investigation. The route remains discretionary; no order means no age/identity gate is activated.
 
 ## 3. Section 5(1A)(b): designated social-worker investigation
 
 `Section5DesignatedSocialWorkerInvestigationFacts` / `Section5DesignatedSocialWorkerInvestigationPermitted` separately represent a child involved in or affected by proceedings, the appearance that the child is in need of care and protection, the court's discretionary direction, Children's Act s 47 designation, and contextual application of that Act. The selected social worker's DVA s 1 qualification is separately identity-linked by `Section5DesignatedSocialWorkerDefinitionLink`.
 
-**Gap:** the child-involved/affected proposition and need-of-care-and-protection assessment are not yet linked to the same typed child identity. Nor should the model equate “appears to be in need” with a final Children's Act finding.
+**Disposition:** `Section5DesignatedSocialWorkerChildIdentityLink` now binds the proceedings child to the care/protection-assessment subject and requires under-18 status only when the court orders the investigation. The “appears” assessment remains separate from age and from a final Children's Act finding.
 
 ## 4. Required next implementation
 
