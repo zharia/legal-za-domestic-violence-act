@@ -672,5 +672,45 @@ theorem section2b_failure_offence_requires_adult_age
     IsDvaAdultReporter link.adultQualification :=
   h.2.2
 
+/-- Full section 2B(3)-(4) composition: the same report record and adult
+reporter qualification support the reporting-protection record and the
+section 2B(4) offence condition. -/
+structure Section2BReportingProtectionFailureOffenceLink where
+  reportFacts : Section2BReportFacts
+  protectionFacts : ReportingProtectionFacts
+  adultQualification : Section2BAdultReporterQualification
+
+def Section2BReportingProtectionFailureOffenceLinked
+    (link : Section2BReportingProtectionFailureOffenceLink) : Prop :=
+  Section2BReportingProtectionAdultReporterLinked
+    { protectionLink := ⟨link.reportFacts, link.protectionFacts⟩
+      adultQualification := link.adultQualification } ∧
+  Section2BFailureOffenceAdultReporterLinked
+    { facts := link.reportFacts
+      adultQualification := link.adultQualification }
+
+def Section2BReportingProtectionFailureOffenceImmunity
+    (link : Section2BReportingProtectionFailureOffenceLink) : Prop :=
+  Section2BReportingProtectionFailureOffenceLinked link ∧
+    GoodFaithReportingImmunity link.protectionFacts
+
+def Section2BReportingProtectionFailureOffenceConfidentialityCompliant
+    (link : Section2BReportingProtectionFailureOffenceLink) : Prop :=
+  Section2BReportingProtectionFailureOffenceLinked link ∧
+    ReportingIdentityConfidentialityCompliant link.protectionFacts
+
+theorem section2b_protection_and_offence_share_reporter
+    (link : Section2BReportingProtectionFailureOffenceLink)
+    (h : Section2BReportingProtectionFailureOffenceLinked link) :
+    link.reportFacts.reporterIdentity =
+      some link.adultQualification.reporterIdentity :=
+  h.1.2.1
+
+theorem section2b_protection_and_offence_share_failure_record
+    (link : Section2BReportingProtectionFailureOffenceLink)
+    (h : Section2BReportingProtectionFailureOffenceLinked link) :
+    Section2BFailureOffence link.reportFacts :=
+  h.2.1
+
 
 end DomesticViolenceAct
