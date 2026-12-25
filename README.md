@@ -1537,3 +1537,6 @@ The B1 nested-source and locator ledgers now mark 15 additional section 1 units 
 
 
 **Section 1(2)(a)–(b) status correction:** these two rules were already modelled in `DomesticViolence/Model.lean` and have positive/negative regressions. The B1 ledgers now point to their predicates. Paragraph (a) keeps the PHA merits test external; paragraph (b) requires the qualifying paragraph (a) application, DVA s 4 application and simultaneous filing. See `source/section-1-third-party-remedy-and-concurrent-application.md`. The earlier note describing these semantic models as open is superseded.
+
+
+**Accepted verification:** exact-head full CI [51772188889](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51772188889) passed for code head `c71f72ac834256b451846183d72eaec548761004`, including the executable model inventory. This accepts the economic-abuse fixture correction and respondent/third-party attribution identity composition. It does not close the remaining B1, B2, A1/A2 or legal-review gates.
