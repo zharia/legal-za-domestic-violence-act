@@ -2988,6 +2988,70 @@ def Regulation34Compliant (a : Regulation34FinancialAssistance) : Prop :=
   (a.witnessFinancialAssistanceInIssue →
     a.witnessAssistanceGovernedByMagistratesCourtsAct)
 
+
+
+/-- Source provenance for any Regulation 34 State-service-costs order.
+The order and cost evidence are conditional on an order actually being made;
+no order or payment record is fabricated for a discretionary decision not
+to grant assistance. -/
+structure Regulation34FinancialAssistanceSourceEvidence where
+  caseIdentity : Nat
+  serviceEventIdentity : Option Nat
+  complainantIdentity : Nat
+  respondentIdentity : Nat
+  orderDocumentIdentity : Option Nat
+  orderDocumentIdentityInCourtRecord : Option Nat
+  orderArtifactIdentity : Option Nat
+  orderArtifactIdentityInCourtRecord : Option Nat
+  costEvidenceDocumentIdentity : Option Nat
+  costEvidenceDocumentIdentityInCourtRecord : Option Nat
+  costEvidenceArtifactIdentity : Option Nat
+  costEvidenceArtifactIdentityInCourtRecord : Option Nat
+  meansProofRecordIdentity : Option Nat
+  meansProofArtifactIdentity : Option Nat
+  courtOrderRecordIdentity : Option Nat
+  orderSourceOriginRecorded : Prop
+  orderAuthenticityAssessmentRecorded : Prop
+  costEvidenceSourceOriginRecorded : Prop
+  costEvidenceAuthenticityAssessmentRecorded : Prop
+  meansProofSourceOriginRecorded : Prop
+  meansProofAuthenticityAssessmentRecorded : Prop
+  orderArtifactMatchesCourtRecord : Prop
+  costEvidenceMatchesCourtRecord : Prop
+  meansProofMatchesCourtRecord : Prop
+
+def Regulation34FinancialAssistanceSourceEvidenceLinked
+    (assistance : Regulation34FinancialAssistance)
+    (source : Regulation34FinancialAssistanceSourceEvidence) : Prop :=
+  Regulation34Compliant assistance ∧
+  0 < source.caseIdentity ∧
+  0 < source.complainantIdentity ∧
+  0 < source.respondentIdentity ∧
+  (assistance.financialAssistanceOrderMade →
+    (source.serviceEventIdentity.isSome ∧
+     source.orderDocumentIdentity.isSome ∧
+     source.orderDocumentIdentity = source.orderDocumentIdentityInCourtRecord ∧
+     source.orderArtifactIdentity.isSome ∧
+     source.orderArtifactIdentity = source.orderArtifactIdentityInCourtRecord ∧
+     source.costEvidenceDocumentIdentity.isSome ∧
+     source.costEvidenceDocumentIdentity =
+       source.costEvidenceDocumentIdentityInCourtRecord ∧
+     source.costEvidenceArtifactIdentity.isSome ∧
+     source.costEvidenceArtifactIdentity =
+       source.costEvidenceArtifactIdentityInCourtRecord ∧
+     source.meansProofRecordIdentity.isSome ∧
+     source.meansProofArtifactIdentity.isSome ∧
+     source.courtOrderRecordIdentity.isSome ∧
+     source.orderSourceOriginRecorded ∧
+     source.orderAuthenticityAssessmentRecorded ∧
+     source.costEvidenceSourceOriginRecorded ∧
+     source.costEvidenceAuthenticityAssessmentRecorded ∧
+     source.meansProofSourceOriginRecorded ∧
+     source.meansProofAuthenticityAssessmentRecorded ∧
+     source.orderArtifactMatchesCourtRecord ∧
+     source.costEvidenceMatchesCourtRecord ∧
+     source.meansProofMatchesCourtRecord))
+
 /-- Regulation 35 imports the 2017 legal-aid regulations for the listed
 protected classes, insofar as applicable to DVA proceedings. -/
 structure Regulation35LegalAidScope where
