@@ -86,3 +86,8 @@ The failure-assessment proposition is now explicit as `requiredInformationFurnis
 ### Response-time proof correction — 25 December 2026
 
 Run [51853926174](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51853926174) passed the full module build but failed executable inventory on calendar validity simplification and composite proof reuse. Added named Form 18 source-link/timeliness theorems and explicitly reduced the calendar fixture validity hypothesis. Correction commit `e69e14d71308d9f15261b72b50210091485a06ee`; exact-head CI [51854233211](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51854233211) queued.
+
+
+### Response-time calendar proof correction — 25 December 2026
+
+Run [51854233211](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51854233211) passed the full Lean build but left one court-day count proof open because the calendar fixture was unfolded in the goal but not in the count hypothesis. Corrected by unfolding both count and validity hypotheses. Commit `fbe6cda4969a142d3af96dc2aaafa83858905714`; exact-head CI pending.
