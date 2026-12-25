@@ -1913,3 +1913,8 @@ Accepted by exact-head full CI `51861016427` for `943d28cdbd7a2cb8748229d174917d
 ### Regulation 31 status
 
 The Form 39 source packet and separate complainant/respondent forwarding records are implemented. Exact-head CI pending for `51861317770` and the subsequent fixture/test commit `9c73af661b02868d0c0c3ae03537b6196e43ed74`.
+
+
+### Regulation 30 status update
+
+Accepted by exact-head full CI `51861155604` and `51861191125`.
