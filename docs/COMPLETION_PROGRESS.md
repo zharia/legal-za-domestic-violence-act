@@ -16,7 +16,9 @@ This is an evidence-support control over the formal record, not a closed legal d
 
 The first full CI attempt exposed stale conjunction projections in the module theorems; those were rewritten with explicit `rcases` destructuring in commit `a1406f3beed3a2a2ec96a83e65d503917ce3eaa6`. The next executable-inventory run then exposed two older Verification projections that still expected the former shorter result shape. Those examples now expose the supported-basis component in commit `9560d11a52c45f158481dbf9ac8fba45cc688edd`. Both failures are recorded as failures, not acceptances. Corrected exact-head full CI pending.
 
-Source note: `source/section-3-assistance-arrest-actor-continuity-2026-12-25.md`. Exact-head full CI pending.
+The implementation, including the actor-route boundary clarification, passed exact-head full CI at code head `5de82047ea8e3a49839bee660bc175081b8dde2c` in [run 51775102401](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51775102401). A later test-only extension explicitly rejects missing incident tokens on either side; exact-head CI for that extension is pending.
+
+Source note: `source/section-3-assistance-arrest-actor-continuity-2026-12-25.md`.
 
 
 ## 25 December 2026 — section 3 incident-continuity audit
