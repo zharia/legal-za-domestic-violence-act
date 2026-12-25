@@ -2,7 +2,7 @@
 
 **Date:** 25 December 2026  
 **Scope:** DVA-related cross-section consequences in CPA s 60, linked to the section 3 arrest execution.  
-**Status:** Code and regressions committed directly to `main`; exact-head CI pending.
+**Status:** DVA-specific s 60(2A), (2B), (4), (5), (11)(a), (11B)(a)(iii)/(b) and (12)(a)–(b) models passed exact-head full CI [run 51795039215](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51795039215) at verification head `1f9b70fefec192b86bcfa973abe810e668717dea`. Later s 60(2)(d) and s 60(3) additions are a separate pending increment.
 
 ## Statutory basis
 
