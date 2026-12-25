@@ -24094,15 +24094,77 @@ and the alternative daily-needs/substantial-contact routes. -/
 example :
     IsDvaCareGiver
       { ageInYears := 19
+        protectedPerson := .child 17
         responsibleForDailyNeeds := False
         substantialContactWithProtectedPerson := True } := by
-  simp [IsDvaCareGiver, IsCareGiver]
+  simp [IsDvaCareGiver, IsCareGiver,
+    CareGiverProtectedPersonQualification.Qualifies, IsChildByAge]
+
+example :
+    IsDvaCareGiver
+      { ageInYears := 19
+        protectedPerson := .personWithDisability {
+          moderatelyToSeverelyLimited := True
+          abilityToFunctionOrPerformDailyActivitiesLimited := True
+          limitationResultsFromImpairment := True
+          impairmentDomain := .physical }
+        responsibleForDailyNeeds := True
+        substantialContactWithProtectedPerson := False } := by
+  simp [IsDvaCareGiver, IsCareGiver,
+    CareGiverProtectedPersonQualification.Qualifies, IsDvaDisability]
+
+example :
+    IsDvaCareGiver
+      { ageInYears := 19
+        protectedPerson := .olderPerson {
+          qualifiesUnderOlderPersonsAct := True }
+        responsibleForDailyNeeds := True
+        substantialContactWithProtectedPerson := False } := by
+  simp [IsDvaCareGiver, IsCareGiver,
+    CareGiverProtectedPersonQualification.Qualifies]
 
 /-- A person aged exactly eighteen cannot qualify as a DVA care giver. -/
 example (c : CareGiverQualification)
     (hAge : c.ageInYears = 18) :
     ¬ IsDvaCareGiver c := by
   simp [IsDvaCareGiver, IsCareGiver, hAge]
+
+/-- A child outside the under-eighteen definition cannot be the
+protected-person referent for this care-giver route. -/
+example :
+    ¬ IsDvaCareGiver
+      { ageInYears := 19
+        protectedPerson := .child 18
+        responsibleForDailyNeeds := True
+        substantialContactWithProtectedPerson := False } := by
+  simp [IsDvaCareGiver, IsCareGiver,
+    CareGiverProtectedPersonQualification.Qualifies, IsChildByAge]
+
+/-- The disability referent must satisfy the full DVA definition. -/
+example :
+    ¬ IsDvaCareGiver
+      { ageInYears := 19
+        protectedPerson := .personWithDisability {
+          moderatelyToSeverelyLimited := False
+          abilityToFunctionOrPerformDailyActivitiesLimited := True
+          limitationResultsFromImpairment := True
+          impairmentDomain := .physical }
+        responsibleForDailyNeeds := True
+        substantialContactWithProtectedPerson := False } := by
+  simp [IsDvaCareGiver, IsCareGiver,
+    CareGiverProtectedPersonQualification.Qualifies, IsDvaDisability]
+
+/-- The older-person referent remains qualified through the imported Older
+Persons Act status rather than an invented age threshold. -/
+example :
+    ¬ IsDvaCareGiver
+      { ageInYears := 19
+        protectedPerson := .olderPerson {
+          qualifiesUnderOlderPersonsAct := False }
+        responsibleForDailyNeeds := True
+        substantialContactWithProtectedPerson := False } := by
+  simp [IsDvaCareGiver, IsCareGiver,
+    CareGiverProtectedPersonQualification.Qualifies]
 
 /-- An asserted care-giver functionary route must carry the typed
 statutory care-giver qualification. -/
