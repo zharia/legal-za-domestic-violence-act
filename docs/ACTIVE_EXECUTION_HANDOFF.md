@@ -1507,3 +1507,7 @@ Regulation 21 now has a positive no-change case: no provider-change notice is re
 ### Accepted s 5B extension/source proof set
 
 Exact-head full CI [51856985549](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51856985549) passed for `5580fe5ae656b2d84d723f422286bb807b22401b`. The full Lean build and executable model inventory passed. This accepts the bounded extension duration theorem, Form 18 response-source timing evidence, source-linked Form 19/Form 22 extension decision, cancellation-state equivalence and day-seven/day-eight two-day extension boundary regressions. Continue with the Regulations 21–22 source evidence fixtures now in the next code head.
+
+### Accepted Regulations 21–22 source provenance
+
+Exact-head full CI [51857096614](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51857096614) passed for `1caef4276d7fd221c9267902a83ef0228d6c94b3`. The Regulation 21 and 22 source evidence predicates and positive/negative fixtures are accepted. Continue with a source-provenance audit of Regulations 23–24. Preserve the distinct respondent and complainant service routes; the original Form 29/Form 30 order and warrant identities; and the conditional Form 40/Form 41 alternative-service route. Do not force the Regulation 32 generic certified-copy rule onto Regulation 23(3)(a)'s express original-order wording without resolving the source/legal interpretation.
