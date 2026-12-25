@@ -1,6 +1,6 @@
 # Completion progress ledger
 
-**Last updated:** 24 December 2026  
+**Last updated:** 25 December 2026  
 **Current branch:** main  
 **Purpose:** Out-of-band record of verified implementation progress and outstanding work under [COMPLETION_SPECIFICATION.md](COMPLETION_SPECIFICATION.md).
 
@@ -6065,7 +6065,7 @@ VulnerableComplainantQualification.Qualifies now consumes IsDvaDisability for th
 
 ## A5 — Section 18B disability service class link (25 December 2026)
 
-The s 18B(2)(a)–(b) aggregate service category for complainants with disabilities now consumes the section 1 definition through Section18BDisabilityServiceClassDefinitionLink. The model equates the directive's class predicate with IsDvaDisability and tests inclusion of qualifying statuses and exclusion of non-qualifying statuses. It does not impose an individual medical-evidence requirement on the aggregate duty. Exact-head CI pending. Concrete departmental obligations remain to be formalised. Source note: source/section-1-disability-definition-section-18b-class-link-2026-12-25.md.
+The s 18B(2)(a)–(b) aggregate service category for complainants with disabilities now consumes the section 1 definition through Section18BDisabilityServiceClassDefinitionLink. The model equates the directive's class predicate with IsDvaDisability and tests inclusion of qualifying statuses and exclusion of non-qualifying statuses. It does not impose an individual medical-evidence requirement on the aggregate duty. Exact-head full CI [51692881816](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51692881816) passed. Concrete departmental obligations remain to be formalised. Source note: source/section-1-disability-definition-section-18b-class-link-2026-12-25.md.
 
 The first disability increment's model-inventory run exposed one missing IsDvaDisability simplification and nested-record syntax errors in Verification.lean. The proof and record separators have been corrected; exact-head CI is pending. The section 18B disability-class link is included in the current combined head and will be accepted only after its executable regressions pass.
 
@@ -6078,3 +6078,7 @@ A third inventory attempt identified the proof-level issue: the status definitio
 The fourth inventory attempt identified declaration order: the shared disability evidence fixture was declared below the s 7(4) test that used it. The fixture and proof are now moved above both s 7(4) and s 2A/s 2B uses. Exact-head CI pending.
 
 The latest inventory attempt identified simp rewrite ordering: IsDvaDisability was unfolded before the explicit evidence qualification theorem could rewrite the positive consumer goals. The positive s 7(4) and s 2A/s 2B examples now use the theorem without unfolding the predicate; negative tests still unfold the predicate. Exact-head CI pending.
+
+## A5 — Disability definition and consumers accepted (25 December 2026)
+
+The section 1 disability predicate expresses the moderate-to-severe threshold, functional/daily-activity limitation, causal connection and one of six enumerated impairment domains. It is consumed by the s 2A/s 2B protected-person qualification and the s 7(4) emergency-maintenance beneficiary route. Section 18B(2)(a)–(b)'s disability-service category is bound to the same definition by pointwise class equivalence; no individual medical record is required to define the aggregate directive class. Exact-head full CI [51692881816](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51692881816) passed for code head a2013a3b23a0f3cf5811a1b2ae3ffe12d884170f. Concrete s 18B departmental obligations and other disability consumers remain open.

@@ -1,4 +1,12 @@
-## Latest formalisation increment — sections 4–6 evidence continuity (25 December 2026)
+## Latest A5 increment — disability definition and statutory consumers (25 December 2026)
+
+The section 1 disability definition now requires a moderate-to-severe limitation of functioning or daily activities caused by one of the six enumerated impairment domains. The typed predicate is consumed by the s 2A/s 2B protected-complainant qualification and the s 7(4) emergency-maintenance beneficiary route. Section 18B(2)(a)–(b)'s aggregate disability-service category is linked to the same definition by pointwise class equivalence, without requiring an individual medical record to define the directive class.
+
+The s 5 capture definition is linked separately to three events: s 5(3)(c) interim-order capture, s 5(4)(c) no-interim return-of-service capture and s 5(5)(b) anticipated-return notice capture. Four B1 source-parent reconciliations were recorded for “clerk of the court”, “damage to property”, electronic disclosure and “Director-General”.
+
+Exact-head full CI passed in [run 51692881816](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51692881816) for code head `a2013a3b23a0f3cf5811a1b2ae3ffe12d884170f`, including the full Lean build, proof-hole/workspace checks and executable model inventory. A5 remains open for other defined-term consumers and source/version gates; U-094 remains open for remaining disability consumers. The concrete departmental service catalogues, responsible actors, consultation, publication and operational directives under s 18B remain unfinished.
+
+## Previous formalisation increment — sections 4–6 evidence continuity (25 December 2026)
 
 Two further Act-level links have been implemented directly on `main`:
 
