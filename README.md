@@ -1,4 +1,9 @@
 
+## Latest B1 section 1 “weapon” source hierarchy — 25 December 2026
+
+Validated the definition's two alternative routes: six incorporated Firearms Control Act categories, or a residual object likely to inflict grievous bodily harm or a dangerous wound if used to commit an assault. The residual route excludes paragraph (a) objects. The FCA classification remains external evidence; the existing typed weapon predicate and section 18 consumer are retained. The B1 nested register and locator ledger now record the parent hierarchy. No new Lean code or CI claim is made. See [the B1 source reconciliation](source/b1-primary-source-reconciliation-section-1-weapon-2026-12-25.md).
+
+
 ## Latest B1 section 1 “this Act” source hierarchy — 25 December 2026
 
 Validated the retained definition as one unnumbered parent: “this Act” includes the regulations. The 2021 semicolon and trailing “and” are list-structure punctuation before the new “weapon” definition, not extra substantive conditions. The nested register, locator ledger and exact collation now record that distinction. No new Lean code or CI claim is made. See [the exact collation](source/section-1-this-act-and-subsection-2-exact-collation.md).
