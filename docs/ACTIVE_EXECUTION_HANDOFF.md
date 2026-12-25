@@ -1523,3 +1523,5 @@ Regulation 23 proof correction: the respondent was not present at court in the f
 ### Accepted Regulation 23 source provenance
 
 Exact-head full CI [51857869220](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51857869220) passed for `fc950244cd57a68eee5dd97296712eeeae38a53a`. Regulation 23's initial source provenance layer is accepted. Continue with the Regulation 24 party-specific source evidence and ensure respondent/complainant successful-service events are distinct; the existing fixture had reused one event/return identity for both recipients, so the complainant fixture now carries its own event/return identity.
+
+Regulation 24 alternative-service source packet added: Form 40, Form 41, Form 42 and the immediate requester notification are separate artifacts; Forms 40/41 are linked to ICMS and repository capture, while Form 42 is linked to the court record. Identity continuity covers the non-service event, case, interim order, party, requester, request and order. Positive and wrong-requester negative fixtures added. Exact-head CI queued for `05c5f0f5c2f067dbb0a88f9c425994669906fc3c` / run `51858343020`.
