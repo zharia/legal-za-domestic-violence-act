@@ -210,6 +210,7 @@ inductive CommunicationType
 inductive ElectronicPayload
   | voice | sound | data | text | video | animation | stillImage
   | movingImage | simulatedOrManipulatedImage | combination
+  | otherElectronicRepresentation
   deriving DecidableEq, Repr
 
 
@@ -219,10 +220,19 @@ because the Act says “includes without limitation”. -/
 structure ElectronicCommunicationQualification where
   payload : ElectronicPayload
   disclosedByMeansOfDvaElectronicCommunicationsService : Prop
+  /-- External characterisation for payloads outside the non-exhaustive
+  examples expressly listed by the Act. -/
+  otherPayloadIsElectronicRepresentation : Prop := False
+
+def ElectronicPayloadQualifies (e : ElectronicCommunicationQualification) : Prop :=
+  match e.payload with
+  | .otherElectronicRepresentation => e.otherPayloadIsElectronicRepresentation
+  | _ => True
 
 def IsDvaElectronicCommunication
     (e : ElectronicCommunicationQualification) : Prop :=
-  e.disclosedByMeansOfDvaElectronicCommunicationsService
+  e.disclosedByMeansOfDvaElectronicCommunicationsService ∧
+    ElectronicPayloadQualifies e
 
 inductive NonElectronicCommunicationContent
   | letter
