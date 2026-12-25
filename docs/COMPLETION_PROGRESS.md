@@ -6076,3 +6076,5 @@ The named DisabilityStatus fixtures removed the nested-record syntax errors. The
 A third inventory attempt identified the proof-level issue: the status definition itself is not a proposition and cannot be supplied as a simp theorem. Added section1DisabilityEvidenceQualifies as an explicit proposition proof and use it in both consumer examples. Exact-head CI pending.
 
 The fourth inventory attempt identified declaration order: the shared disability evidence fixture was declared below the s 7(4) test that used it. The fixture and proof are now moved above both s 7(4) and s 2A/s 2B uses. Exact-head CI pending.
+
+The latest inventory attempt identified simp rewrite ordering: IsDvaDisability was unfolded before the explicit evidence qualification theorem could rewrite the positive consumer goals. The positive s 7(4) and s 2A/s 2B examples now use the theorem without unfolding the predicate; negative tests still unfold the predicate. Exact-head CI pending.

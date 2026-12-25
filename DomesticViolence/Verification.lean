@@ -14471,7 +14471,7 @@ example :
           maintenanceProceedingsUnderMaintenanceActPendingFinalisation := True
           disabilityEvidence := some section1DisabilityEvidence }) := by
   simp [QualifiesAsEmergencyMonetaryRelief,
-    QualifiesAsEmergencyMaintenance, IsDvaDisability,
+    QualifiesAsEmergencyMaintenance,
     section1DisabilityEvidenceQualifies]
 
 example :
@@ -19968,8 +19968,8 @@ example : section1ChildProtectedQualification.Qualifies := by
 
 example : section1DisabilityProtectedQualification.Qualifies := by
   simp [VulnerableComplainantQualification.Qualifies,
-    section1DisabilityProtectedQualification, IsDvaDisability,
-    section1DisabilityEvidence]
+    section1DisabilityProtectedQualification,
+    section1DisabilityEvidenceQualifies]
 
 example : section1OlderPersonProtectedQualification.Qualifies := by
   simp [VulnerableComplainantQualification.Qualifies,

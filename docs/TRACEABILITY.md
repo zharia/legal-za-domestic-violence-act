@@ -2409,3 +2409,5 @@ The named fixture revision exposed two remaining proof simplifications that need
 The named evidence fixture now has a dedicated theorem proving IsDvaDisability by reducing its three fields; consumer examples use that theorem rather than supplying the structure definition as a simp argument. Exact-head CI pending.
 
 The shared DisabilityStatus fixture and its IsDvaDisability proof now precede all test uses, correcting the unknown-identifier failure. Exact-head CI pending.
+
+The positive consumer proof lists now apply section1DisabilityEvidenceQualifies without expanding IsDvaDisability first; negative cases retain full predicate unfolding. Exact-head CI pending.

@@ -2344,3 +2344,7 @@ The latest inventory showed that a structure-valued definition was incorrectly p
 ## Disability evidence declaration-order correction — 25 December 2026
 
 The previous run showed that the shared qualifying disability fixture was declared below its first use in the s 7(4) example. The fixture and its proof have been moved before the maintenance and protected-person consumers; no predicate or test condition was changed. Exact-head CI pending.
+
+## Disability positive-proof rewrite ordering — 25 December 2026
+
+The latest run showed that unfolding IsDvaDisability before rewriting with section1DisabilityEvidenceQualifies prevented the named proof from matching. The two positive consumer examples now retain the predicate as an opaque proposition long enough for the explicit qualification theorem to rewrite it. Negative cases continue to unfold IsDvaDisability. Exact-head CI pending.
