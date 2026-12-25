@@ -29856,7 +29856,7 @@ theorem section3TestFurtherAssistanceLinkCompliant :
       IsDvaPeaceOfficer]
   exact ⟨hAssistance, section18bTestFullDirectiveCompliance,
     by rfl, by
-      exact ⟨by rfl, by rfl, by trivial⟩,
+      exact ⟨by rfl, by rfl, by exact True.intro⟩,
     by rfl, by
       exact ⟨.peaceOfficer, by
         simp [section3TestFurtherAssistanceLink,
@@ -29877,7 +29877,7 @@ example : Section3FurtherAssistanceDirectiveLinkedCompliant
     section3TestFurtherAssistanceChildLink := by
   have h := section3TestFurtherAssistanceLinkCompliant
   exact ⟨h.1, h.2.1, h.2.2.1,
-    by exact ⟨by rfl, by rfl, by trivial⟩,
+    by exact ⟨by rfl, by rfl, by exact True.intro⟩,
     by rfl,
     ⟨.peaceOfficer, by
       simp [section3TestFurtherAssistanceChildLink,
