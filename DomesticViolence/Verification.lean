@@ -28201,3 +28201,37 @@ example (link : Section2BAdultReporterDefinitionLink)
   omega
 
 end DomesticViolenceAct
+
+
+/-! ## Section 17(2) — witness-offence commencement overlay -/
+
+/-- Section 17(2) applies from 14 April 2023 when the complete s 5A(3)
+witness offence is present. -/
+example : Section17VersionedWitnessOffenceCommitted {
+    conductDate := ⟨2023,4,14⟩
+    witnessFacts := {
+      personSubpoenaedUnderSubsection1 := True
+      personWarnedUnderSubsection2 := False
+      failsToAttendOrRemainAtProceedings := True
+      failsToAppearAtAdjournedProceedings := False
+      failsToRemainAtAdjournedProceedings := False
+      failsToProduceSpecifiedSubpoenaedMaterial := False } } := by
+  simp [Section17VersionedWitnessOffenceCommitted,
+    Section17Subsections2to4Applicable, Section17WitnessOffence,
+    Section5AWitnessOffence, LegalDateBefore]
+
+/-- The section 17(2) penalty route cannot be applied to conduct before
+commencement of the replacement section 17, even where the underlying
+s 5A(3) witness-duty facts are otherwise complete. -/
+example : ¬ Section17VersionedWitnessOffenceCommitted {
+    conductDate := ⟨2023,4,13⟩
+    witnessFacts := {
+      personSubpoenaedUnderSubsection1 := True
+      personWarnedUnderSubsection2 := False
+      failsToAttendOrRemainAtProceedings := True
+      failsToAppearAtAdjournedProceedings := False
+      failsToRemainAtAdjournedProceedings := False
+      failsToProduceSpecifiedSubpoenaedMaterial := False } } := by
+  simp [Section17VersionedWitnessOffenceCommitted,
+    Section17Subsections2to4Applicable, Section17WitnessOffence,
+    Section5AWitnessOffence, LegalDateBefore]
