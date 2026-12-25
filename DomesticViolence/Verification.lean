@@ -4498,7 +4498,11 @@ def section17Section7OrderBreachFacts : Section17Section7OrderBreachLink :=
       protectionOrderIdentity := 1703
       termIdentity := 1704
       respondentIdentity := 1702
-      provision := .subsection1Prohibition
+      content := .prohibition {
+        complainantIdentity := 1701
+        respondentIdentity := 1702
+        prohibition := .enteringWorkplaceOrStudyPlace
+        bestInterestsOfComplainant := True }
       includedInIssuedProtectionOrder := True }
     allegedBreachEventIdentity := 1705
     breachEvent := {
@@ -4579,7 +4583,9 @@ example : Section17Section7OrderBreachLinkedOffenceCommitted
     { section17Section7OrderBreachFacts with
       orderTerm := {
         section17Section7OrderBreachFacts.orderTerm with
-        provision := .subsection2AdditionalConditionOrRecommendation } } := by
+        content := .additionalCondition {
+          courtImposesAdditionalCondition := True
+          reasonablyNecessaryForSafetyHealthOrWellbeing := True } } } := by
   simp [Section17Section7OrderBreachLinkedOffenceCommitted,
     Section17Subsection1OffenceCommitted, section17Section7OrderBreachFacts]
 
