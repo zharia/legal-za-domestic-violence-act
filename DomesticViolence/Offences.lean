@@ -170,6 +170,7 @@ structure Section17CourtDirectionBreachEvent where
   eventIdentity : Nat
   directionIdentity : Nat
   courtIdentity : Nat
+  nonComplyingPersonIdentity : Person
   actualFailureToComply : Prop
 
 /-- Section 17(1)(c): bind non-compliance to the same issued section 11(2)(b)
@@ -185,6 +186,7 @@ structure Section17CourtDirectionBreachLink where
   directionIdentity : Nat
   directionCourtIdentity : Nat
   qualificationCourtIdentity : Nat
+  offenceActorIdentity : Person
   allegedBreachEventIdentity : Nat
   breachEvent : Section17CourtDirectionBreachEvent
   directionIssued : Prop
@@ -201,6 +203,7 @@ def Section17CourtDirectionBreachLinkedOffenceCommitted
     link.directionIdentity = link.breachEvent.directionIdentity ∧
     link.directionCourtIdentity = link.qualificationCourtIdentity ∧
     link.breachEvent.courtIdentity = link.directionCourtIdentity ∧
+    link.offenceActorIdentity = link.breachEvent.nonComplyingPersonIdentity ∧
     link.allegedBreachEventIdentity = link.breachEvent.eventIdentity ∧
     link.facts.failsToComplyWithCourtPublicationDirection =
       link.breachEvent.actualFailureToComply ∧
