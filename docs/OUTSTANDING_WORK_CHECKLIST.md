@@ -3423,3 +3423,5 @@ Regulation 24 alternative-source declaration order: [x] place the linked predica
 Regulation 24 alternative-service source regressions: [x] wrong requester; [x] wrong Form 40 repository artifact; [x] wrong Form 42 court-record artifact; [x] wrong requester-notification record. Exact-head CI pending for `09518031d935a6883bb83c7ff5fb597200d14e55`.
 
 Regulation 24 alternative-source join correction: [x] use the Regulation 24 notice/order/party/requester identity fields. Exact-head CI pending for `8da38efadc7580051d4847bfc3ad69bb091f3b30`.
+
+Regulation 24 source identity: [x] bind Form 41 document to alternative request identity and Form 42 document to alternative order identity. Exact-head CI pending for `d26f678a542111d2f8fba7a5a90381a8c7e0007a`.
