@@ -31328,6 +31328,36 @@ example : ¬ Regulation25WarrantJoinCompliant regulation25NotSameDay := by
     Regulation25Compliant, regulation25NotSameDay,
     regulation25ValidWarrantJoin, regulation25ValidWarrantIssue]
 
+/-! Regulation 25 capture, repository upload and police submission are
+three distinct operational source records. -/
+
+example : ¬ Regulation25WarrantSourceEvidenceLinked
+    regulation25ValidWarrantJoin
+    { regulation25ValidWarrantSource with
+      repositoryUploadRecordIdentity := 25006 } := by
+  simp [Regulation25WarrantSourceEvidenceLinked,
+    Regulation25WarrantJoinCompliant, Regulation25WarrantIdentityLinked,
+    Regulation25Compliant, regulation25ValidWarrantJoin,
+    regulation25ValidWarrantIssue, regulation25ValidWarrantSource]
+
+example : ¬ Regulation25WarrantSourceEvidenceLinked
+    regulation25ValidWarrantJoin
+    { regulation25ValidWarrantSource with
+      policeSubmissionRecordIdentity := 25006 } := by
+  simp [Regulation25WarrantSourceEvidenceLinked,
+    Regulation25WarrantJoinCompliant, Regulation25WarrantIdentityLinked,
+    Regulation25Compliant, regulation25ValidWarrantJoin,
+    regulation25ValidWarrantIssue, regulation25ValidWarrantSource]
+
+example : ¬ Regulation25WarrantSourceEvidenceLinked
+    regulation25ValidWarrantJoin
+    { regulation25ValidWarrantSource with
+      policeSubmissionRecordIdentity := 25007 } := by
+  simp [Regulation25WarrantSourceEvidenceLinked,
+    Regulation25WarrantJoinCompliant, Regulation25WarrantIdentityLinked,
+    Regulation25Compliant, regulation25ValidWarrantJoin,
+    regulation25ValidWarrantIssue, regulation25ValidWarrantSource]
+
 def regulation25HandDeliveryWithoutCertifiedOrderCopy : Regulation25WarrantIssue :=
   { regulation25ValidWarrantIssue with
       protectionOrderCopyCertifiedIfHandDelivered := False }
