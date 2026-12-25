@@ -2005,3 +2005,6 @@ Regulation 22 no-refund source tests had a forward reference to a later semantic
 
 
 Regulation 21 publication authority now includes an explicit website-owner-to-Communications-DG identity link with a negative substitution test; exact-head CI pending.
+
+
+Regulation 22 Form 28/State-payment source provenance is accepted by exact-head full CI `51866879550` and `51866913659`. Remaining operational source work in this increment is Regulation 21 publication website authority verification.
