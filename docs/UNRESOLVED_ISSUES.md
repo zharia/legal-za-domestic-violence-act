@@ -1961,3 +1961,8 @@ Regulation 34 source evidence now ties each order/cost/means identity through th
 ### Regulations 35–37
 
 Added negative/conditional semantic coverage for Regulation 35 legal-aid scope, Regulation 36 transitional preservation and Regulation 37 commencement. Exact-head CI pending for `2497b35b6d3926072537eff3d3e43d363e8bf261`.
+
+
+### Regulation 34 status update
+
+Accepted by exact-head full CI `51862624419`, `51862775542` and `51862823345`, including the no-order route and court-record identity mismatch regressions.
