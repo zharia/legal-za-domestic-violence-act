@@ -1406,3 +1406,10 @@ Run [51852993777](https://github.com/zharia/legal-za-domestic-violence-act/actio
 ### s 5B(11)(a) sixth verification correction — 25 December 2026
 
 Run [51853243808](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51853243808) passed the full Lean build; one negative event-identity regression remained open because simplification did not eliminate the numeral mismatch. Replaced it with direct equality elimination. Code head `ee507d83e57cae7016539be821d5690eba963cc1`; exact-head CI pending.
+
+
+## Accepted s 5B(11)(a) provenance increment — 25 December 2026
+
+Exact-head full CI [51853434677](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51853434677) passed for code commit `ee507d83e57cae7016539be821d5690eba963cc1`, including executable model inventory. The accepted bounded layer links Form 16 direction source, Regulation 32 service return, conditional electronic transmission proof and optional Form 18 provider-response source to the existing service-event/calendar/provider/actor failure identity chain. No source predicate was weakened to obtain the pass.
+
+Continue with the remaining s 5B(11)(a) evidence: paired Form 19/Regulation 17 application and Form 22/Regulation 19 outcome/service source records; response date/time and court-day calendar join; explicit `requiredInformationFurnishedWithinApplicablePeriod` semantics so late furnishing does not cure an accrued failure. Then continue the Regulations 21–22 operational source-provenance audit. Keep source origin, authenticity, identity continuity and proof of statutory non-compliance separate.
