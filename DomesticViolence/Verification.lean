@@ -28741,4 +28741,59 @@ example : ¬ Section17VersionedSubsection1OffencePenaltyAllowed {
     Section17OriginalPenaltyForParagraph, Section17AmendedPenaltyForParagraph,
     Section17_1_aPenalty, Section17_1_b_to_dPenalty, LegalDateBefore]
 
+
+/-! ## Section 17(1)(d) — declaration commencement in integrated penalty route -/
+
+/-- A declaration-only false-statement route is unavailable on 2 April
+2024, even where the penalty profile itself is otherwise correct. -/
+example : ¬ Section17VersionedSubsection1OffencePenaltyAllowed {
+    conductDate := ⟨2024,4,2⟩
+    offenceFacts := {
+      offence := .wilfullyFalseMaterialStatementInAffidavitOrDeclaration
+      contravenesSection7ProhibitionConditionObligationOrOrder := False
+      publicationMayIdentifyParty := False
+      publicationOccurs := False
+      courtDirectionUnderSection11_2_bIssued := False
+      failsToComplyWithCourtPublicationDirection := False
+      affidavitMadeUnderSection8_4_a := False
+      declarationRelatingToAnyApplicationUnderAct := True
+      statementFalseInMaterialRespect := True
+      statementMadeWilfully := True }
+    convictionHistory := .firstConviction
+    penalty := ⟨24,true,true,true⟩ } := by
+  simp [Section17VersionedSubsection1OffencePenaltyAllowed,
+    Section17VersionedSubsection1OffenceCommitted,
+    Section17VersionedPenaltyAllowed, Section17Subsection1OffenceCommitted,
+    Section17FalseStatementVersionedOffenceCommitted,
+    Section17PenaltyMatches, Section17OffenceParagraphFor,
+    Section17OriginalPenaltyForParagraph, Section17AmendedPenaltyForParagraph,
+    Section17_1_aPenalty, Section17_1_b_to_dPenalty,
+    LegalDateBefore, LegalDateOnOrAfter]
+
+/-- The same declaration-only route becomes available on the Act 15
+commencement date, 3 April 2024. -/
+example : Section17VersionedSubsection1OffencePenaltyAllowed {
+    conductDate := ⟨2024,4,3⟩
+    offenceFacts := {
+      offence := .wilfullyFalseMaterialStatementInAffidavitOrDeclaration
+      contravenesSection7ProhibitionConditionObligationOrOrder := False
+      publicationMayIdentifyParty := False
+      publicationOccurs := False
+      courtDirectionUnderSection11_2_bIssued := False
+      failsToComplyWithCourtPublicationDirection := False
+      affidavitMadeUnderSection8_4_a := False
+      declarationRelatingToAnyApplicationUnderAct := True
+      statementFalseInMaterialRespect := True
+      statementMadeWilfully := True }
+    convictionHistory := .firstConviction
+    penalty := ⟨24,true,true,true⟩ } := by
+  simp [Section17VersionedSubsection1OffencePenaltyAllowed,
+    Section17VersionedSubsection1OffenceCommitted,
+    Section17VersionedPenaltyAllowed, Section17Subsection1OffenceCommitted,
+    Section17FalseStatementVersionedOffenceCommitted,
+    Section17PenaltyMatches, Section17OffenceParagraphFor,
+    Section17OriginalPenaltyForParagraph, Section17AmendedPenaltyForParagraph,
+    Section17_1_aPenalty, Section17_1_b_to_dPenalty,
+    LegalDateBefore, LegalDateOnOrAfter]
+
 end DomesticViolenceAct
