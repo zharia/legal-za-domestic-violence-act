@@ -32,7 +32,7 @@ This crosswalk matches terms by identity, not ordinal position. It records wheth
 | Folio 8, s 1(xv): peace officer | Definition retained | Retained; wording to be collated |
 | Folio 8, s 1(xvi): physical abuse | “Means any act or threatened act” replaced by “includes”; enumerated violence, liberty, substance-administration and medication-withholding limbs added | Substantively revised |
 | Folio 8, s 1(xvii): prescribed | Definition retained | Retained; wording to be collated |
-| Folio 8, s 1(xviii): protection order | Definition retained | Retained; wording to be collated |
+| Original Act GG 19537, printed p. 6, s 1(iv); Act 14/2021 s 2, GG 45824, printed p. 14 | Definition retained; s 6-specific interim-order exclusion preserved | Retained; original wording and contextual qualifier confirmed; see `source/b1-primary-source-reconciliation-section-1-protection-order-2026-12-25.md` |
 | Folio 8, s 1(xix): residence | Replaced by a detailed structure/place-of-residence definition | Substantively revised |
 | Folio 8, s 1(xx): respondent | Domestic-relationship gateway retained; use of a third-party actor added as an alternative attribution route | Substantively revised |
 | Folio 8, s 1(xxi): sexual abuse | Definition retained with an express clarification that the conduct need not constitute a sexual offence | Amended |
