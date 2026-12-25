@@ -235,9 +235,6 @@ def CPA50FirstAppearanceCompliant
     (¬ f.arrestedInRespectOfOffence →
       f.entitledToAdjudicationUponCauseOfArrest)
 
-/-- CPA s 50(1)(c) and s 50(3): recognised pre-court release routes.
-The substantive requirements of CPA ss 56, 59, 59A and 72 remain separate
-external procedures. -/
 /-! ## CPA s 59: police-bail eligibility and procedure -/
 
 structure CPA59PoliceBailFacts where
@@ -318,6 +315,9 @@ def CPA59AProsecutorBailCompliant
       f.bailProceedingsRecordedInFull ∧
       f.bailTreatedAsSection60BailForPurposesOfAct)
 
+/-- CPA s 50(1)(c) and s 50(3): recognised pre-court release routes.
+The substantive requirements of CPA ss 56, 59, 59A and 72 are modelled
+separately and linked conditionally to this release-basis discriminator. -/
 inductive CPA50EarlyReleaseBasis
   | noChargeToBeBrought
   | bailUnderSection59
