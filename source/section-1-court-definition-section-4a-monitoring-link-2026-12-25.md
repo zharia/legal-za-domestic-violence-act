@@ -25,4 +25,4 @@ The identity values are correlation tokens, not authentication of a real court, 
 
 ## Verification
 
-Initial exact-head build exposed an invalid theorem projection over the conjunction; it was replaced with explicit conjunction elimination without changing the predicate. Exact-head full CI is pending for the corrected model and regression head. Do not mark accepted until the full Lean build and executable model inventory pass.
+Initial exact-head build exposed an invalid theorem projection over the conjunction; it was replaced with explicit conjunction elimination without changing the predicate. **Accepted:** exact-head full CI [run 51825814800](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51825814800) passed for corrected code head `b06285fda89566095714b88adfee802f5e5e7518`, including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
