@@ -719,4 +719,127 @@ theorem section3_bail_witness_and_liberty_link_requires_same_accused
     link.execution.arrestedRespondentIdentity = link.accusedIdentity :=
   h.2.1
 
+
+/-! ## CPA s 60(6): flight-risk factors -/
+
+/-- Section 60(6) factors are discretionary and applicable to the evasion-of-
+trial ground in s 60(4)(b). A factor selected by the court must have a
+corresponding factual basis. -/
+structure CPASection60FlightRiskFactorFacts where
+  tiesToTrialPlaceAvailable : Prop
+  assetsAndLocationsAvailable : Prop
+  meansAndTravelDocumentsAvailable : Prop
+  abilityToForfeitBailAvailable : Prop
+  extraditionFeasibilityAvailable : Prop
+  chargeNatureAndGravityAvailable : Prop
+  caseStrengthAndEvasionIncentiveAvailable : Prop
+  likelyPunishmentNatureAndGravityAvailable : Prop
+  bailConditionsEnforceabilityAndBreachRiskAvailable : Prop
+  otherFlightRiskFactorAvailable : Prop
+  courtConsidersTiesToTrialPlace : Prop
+  courtConsidersAssetsAndLocations : Prop
+  courtConsidersMeansAndTravelDocuments : Prop
+  courtConsidersAbilityToForfeitBail : Prop
+  courtConsidersExtraditionFeasibility : Prop
+  courtConsidersChargeNatureAndGravity : Prop
+  courtConsidersCaseStrengthAndEvasionIncentive : Prop
+  courtConsidersLikelyPunishment : Prop
+  courtConsidersBailConditionsEnforceability : Prop
+  courtConsidersOtherFlightRiskFactor : Prop
+
+def CPASection60FlightRiskFactorsCompliant
+    (f : CPASection60FlightRiskFactorFacts) : Prop :=
+  (f.courtConsidersTiesToTrialPlace → f.tiesToTrialPlaceAvailable) ∧
+  (f.courtConsidersAssetsAndLocations → f.assetsAndLocationsAvailable) ∧
+  (f.courtConsidersMeansAndTravelDocuments →
+    f.meansAndTravelDocumentsAvailable) ∧
+  (f.courtConsidersAbilityToForfeitBail → f.abilityToForfeitBailAvailable) ∧
+  (f.courtConsidersExtraditionFeasibility →
+    f.extraditionFeasibilityAvailable) ∧
+  (f.courtConsidersChargeNatureAndGravity →
+    f.chargeNatureAndGravityAvailable) ∧
+  (f.courtConsidersCaseStrengthAndEvasionIncentive →
+    f.caseStrengthAndEvasionIncentiveAvailable) ∧
+  (f.courtConsidersLikelyPunishment →
+    f.likelyPunishmentNatureAndGravityAvailable) ∧
+  (f.courtConsidersBailConditionsEnforceability →
+    f.bailConditionsEnforceabilityAndBreachRiskAvailable) ∧
+  (f.courtConsidersOtherFlightRiskFactor →
+    f.otherFlightRiskFactorAvailable)
+
+/-! ## CPA s 60(8): criminal-justice-system risk factors -/
+
+structure CPASection60JusticeSystemRiskFactorFacts where
+  knowinglyFalseInformationAtArrestOrBailAvailable : Prop
+  custodyOnAnotherChargeOrParoleAvailable : Prop
+  previousBailConditionFailureOrLikelyNonComplianceAvailable : Prop
+  otherJusticeSystemRiskFactorAvailable : Prop
+  courtConsidersFalseInformationAtArrestOrBail : Prop
+  courtConsidersOtherCustodyOrParole : Prop
+  courtConsidersPreviousBailConditionFailure : Prop
+  courtConsidersOtherJusticeSystemRiskFactor : Prop
+
+def CPASection60JusticeSystemRiskFactorsCompliant
+    (f : CPASection60JusticeSystemRiskFactorFacts) : Prop :=
+  (f.courtConsidersFalseInformationAtArrestOrBail →
+    f.knowinglyFalseInformationAtArrestOrBailAvailable) ∧
+  (f.courtConsidersOtherCustodyOrParole →
+    f.custodyOnAnotherChargeOrParoleAvailable) ∧
+  (f.courtConsidersPreviousBailConditionFailure →
+    f.previousBailConditionFailureOrLikelyNonComplianceAvailable) ∧
+  (f.courtConsidersOtherJusticeSystemRiskFactor →
+    f.otherJusticeSystemRiskFactorAvailable)
+
+/-! ## CPA s 60(8A): public-order and security risk factors -/
+
+structure CPASection60PublicOrderRiskFactorFacts where
+  offenceOrCircumstancesLikelyToShockCommunityAvailable : Prop
+  communityOutrageMayCausePublicDisorderAvailable : Prop
+  accusedSafetyJeopardisedByReleaseAvailable : Prop
+  publicPeaceAndSecurityJeopardisedAvailable : Prop
+  publicConfidenceInJusticeSystemUnderminedAvailable : Prop
+  otherPublicOrderRiskFactorAvailable : Prop
+  courtConsidersShockOrOutrage : Prop
+  courtConsidersPublicDisorderRisk : Prop
+  courtConsidersAccusedSafety : Prop
+  courtConsidersPublicPeaceAndSecurity : Prop
+  courtConsidersPublicConfidence : Prop
+  courtConsidersOtherPublicOrderFactor : Prop
+
+def CPASection60PublicOrderRiskFactorsCompliant
+    (f : CPASection60PublicOrderRiskFactorFacts) : Prop :=
+  (f.courtConsidersShockOrOutrage →
+    f.offenceOrCircumstancesLikelyToShockCommunityAvailable) ∧
+  (f.courtConsidersPublicDisorderRisk →
+    f.communityOutrageMayCausePublicDisorderAvailable) ∧
+  (f.courtConsidersAccusedSafety →
+    f.accusedSafetyJeopardisedByReleaseAvailable) ∧
+  (f.courtConsidersPublicPeaceAndSecurity →
+    f.publicPeaceAndSecurityJeopardisedAvailable) ∧
+  (f.courtConsidersPublicConfidence →
+    f.publicConfidenceInJusticeSystemUnderminedAvailable) ∧
+  (f.courtConsidersOtherPublicOrderFactor →
+    f.otherPublicOrderRiskFactorAvailable)
+
+structure Section3CPASection60AdditionalRiskFactorsLink where
+  execution : Section3ArrestExecutionLink
+  accusedIdentity : Nat
+  flightRisk : CPASection60FlightRiskFactorFacts
+  justiceSystemRisk : CPASection60JusticeSystemRiskFactorFacts
+  publicOrderRisk : CPASection60PublicOrderRiskFactorFacts
+
+def Section3CPASection60AdditionalRiskFactorsLinkedCompliant
+    (link : Section3CPASection60AdditionalRiskFactorsLink) : Prop :=
+  Section3ArrestExecutionLinkedCompliant link.execution ∧
+    link.execution.arrestedRespondentIdentity = link.accusedIdentity ∧
+    CPASection60FlightRiskFactorsCompliant link.flightRisk ∧
+    CPASection60JusticeSystemRiskFactorsCompliant link.justiceSystemRisk ∧
+    CPASection60PublicOrderRiskFactorsCompliant link.publicOrderRisk
+
+theorem section3_bail_additional_risk_link_requires_same_accused
+    (link : Section3CPASection60AdditionalRiskFactorsLink)
+    (h : Section3CPASection60AdditionalRiskFactorsLinkedCompliant link) :
+    link.execution.arrestedRespondentIdentity = link.accusedIdentity :=
+  h.2.1
+
 end DomesticViolenceAct
