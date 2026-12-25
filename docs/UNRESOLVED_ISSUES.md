@@ -1757,3 +1757,7 @@ Added the positive extension case linking Form 19 application source/affidavit t
 ### U-028 — s 5B Form 19/Form 22 source packet integration
 
 The earlier generic source model has been removed after audit found the existing s 5B-specific source model. The correct predicate is `Section5BProviderApplicationDecisionSourceLinked`, which combines the identity-bound decision, Form 19 filing source, Form 22 outcome/service source, and granted/refused/cancelled outcome semantics. A positive extension packet and negative service-return-event substitution regression have been added to `Verification.lean`. Exact-head CI for `ed354dbcf3e5bd326275a011ccaa7f2dcfd3dc19` is pending. Remaining work is to extend negative coverage and make the failure-documentary packet consume the source-linked decision whenever an extension/cancellation is relied upon.
+
+### U-028 Form 19/Form 22 scenario proof correction — 25 December 2026
+
+Run [51855406413](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51855406413) passed module build but failed Verification on a record-field mistake, source/calendar unfolding, the outcome-result match and duplicate declaration. Corrected in `f9b941f2b97dd67858f9ca8c2347ea0a83cb4693`; Form 22 artifact-to-capture identity equality was also strengthened. Exact-head CI [51855727227](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51855727227) running.
