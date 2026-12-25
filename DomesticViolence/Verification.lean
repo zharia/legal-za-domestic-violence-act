@@ -496,6 +496,24 @@ example (link : Section3AssistanceArrestLink)
       link.arrestFacts.peaceOfficerIdentity) : False :=
   section3_assistance_rejects_different_arresting_officer link h mismatch
 
+/-- The assistance and arrest records must identify the same incident;
+matching officer identity alone cannot join unrelated incidents. -/
+example (link : Section3AssistanceArrestLink)
+    (h : Section3AssistanceArrestLinkedCompliant link) :
+    ∃ incidentIdentity,
+      link.assistance.facts.incidentIdentity = some incidentIdentity ∧
+      link.arrestFacts.incidentIdentity = some incidentIdentity :=
+  section3_assistance_and_arrest_share_incident_identity link h
+
+/-- Distinct incident identifiers cannot satisfy the section 3(3)
+assistance-to-arrest continuity requirement. -/
+example (link : Section3AssistanceArrestLink)
+    (h : Section3AssistanceArrestLinkedCompliant link)
+    (mismatch :
+      link.assistance.facts.incidentIdentity ≠
+        link.arrestFacts.incidentIdentity) : False :=
+  section3_assistance_rejects_different_incident link h mismatch
+
 /-- Section 3A is limited to the physical-violence offence report and the
 reasonable suspicion of an information-holder in a private residence. -/
 example (f : Section3AEntryFacts) (h : Section3AMayEnter f) :
