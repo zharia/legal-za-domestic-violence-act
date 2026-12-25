@@ -30042,4 +30042,180 @@ example : ¬ Section3ConstitutionalArrestRightsLinkedCompliant
     section3_constitutional_arrest_requires_same_person _ h
   exact (by decide : (44 : Nat) ≠ 45) hIdentity
 
+
+/-! ## CPA s 49, CPA s 50 and Constitution s 35(1)(d)-(f) -/
+
+def section3TestArrestForceLink : Section3ArrestForceLink :=
+  { execution := section3TestArrestExecutionLink
+    force := {
+      suspectIdentity := 44
+      arrestAttempted := True
+      arrestAttemptClearToSuspect := True
+      suspectResists := True
+      suspectFlees := False
+      cannotArrestWithoutForce := True
+      forceUsed := True
+      forceReasonablyNecessary := True
+      forceProportional := True
+      deadlyForceUsed := False
+      suspectThreatensSeriousViolenceToAnyPerson := False
+      reasonableGroundsForSeriousBodilyHarmOffence := False
+      noOtherReasonableMeansOfEffectingArrest := False } }
+
+example : Section3ArrestForceLinkedCompliant
+    section3TestArrestForceLink := by
+  have hExecution : Section3ArrestExecutionLinkedCompliant
+      section3TestArrestExecutionLink := by
+    simp [Section3ArrestExecutionLinkedCompliant, Section3MayArrest,
+      Section3MustArrest, Section3PeaceOfficerArrestDefinitionLinked,
+      CPAArrestMannerCompliant, CPAArrestCauseNoticeCompliant,
+      section3TestArrestExecutionLink,
+      section3TestPeaceOfficerArrestLink,
+      IsDvaPeaceOfficer, OpenTexturedEvidenceBasis.Supported]
+  exact ⟨hExecution, by rfl, by
+    simp [CPAArrestForceCompliant, section3TestArrestForceLink]⟩
+
+/-- Force cannot be used where the suspect neither resists nor flees. -/
+example : ¬ CPAArrestForceCompliant
+    { section3TestArrestForceLink.force with
+      suspectResists := False
+      suspectFlees := False } := by
+  simp [CPAArrestForceCompliant]
+
+/-- Force must be reasonably necessary and proportional. -/
+example : ¬ CPAArrestForceCompliant
+    { section3TestArrestForceLink.force with
+      forceProportional := False } := by
+  simp [CPAArrestForceCompliant]
+
+/-- Deadly force requires at least one of the two statutory gateways. -/
+example : ¬ CPAArrestForceCompliant
+    { section3TestArrestForceLink.force with
+      deadlyForceUsed := True
+      suspectThreatensSeriousViolenceToAnyPerson := False
+      reasonableGroundsForSeriousBodilyHarmOffence := False
+      noOtherReasonableMeansOfEffectingArrest := False } := by
+  simp [CPAArrestForceCompliant]
+
+def section3TestCPA50PostArrestFacts : CPA50PostArrestProcedureFacts :=
+  { initial := {
+      arrestedPersonIdentity := 44
+      broughtToPoliceStationAsSoonAsPossible := True
+      informedOfRightToInstituteBailProceedingsAsSoonAsReasonablyPossible := True }
+    releasedBeforeCourt := False
+    earlyReleaseWasLawful := False
+    courtDeadline := {
+      hoursFromArrestToCourt := 48
+      broughtAsSoonAsReasonablyPossible := True
+      48HoursExpireOutsideOrdinaryCourtHours := False
+      48HoursExpireOnNonOrdinaryCourtDay := False
+      broughtByEndOfFirstCourtDay := False
+      illnessExtension := {
+        physicalConditionPreventsCourtAppearance := False
+        prosecutorApplicationMade := False
+        applicationTimingCompliant := False
+        medicalPractitionerCertificateProvided := False
+        courtAuthorisedDetention := False
+        courtSpecifiedPlace := False
+        courtSpecifiedPeriod := False }
+      transitExtension := {
+        outsideCourtJurisdictionAtDeemedExpiry := False
+        inTransitFromDetentionToCourt := False
+        broughtWithinCourtJurisdiction := False
+        broughtByEndOfNextCourtDay := False } }
+    firstAppearance := {
+      firstAppearanceOccurred := True
+      firstAppearanceWithinOrdinaryCourtHours := True
+      charged := True
+      entitledToApplyForBail := True
+      reasonForFurtherDetentionGivenByCourt := False
+      releasedIfNeitherChargedNorInformed := False } }
+
+def section3TestConstitutionSection35PostArrestFacts :
+    ConstitutionSection35PostArrestFacts :=
+  { arrestedPersonIdentity := 44
+    courtAppearance := {
+      hoursFromArrestToCourt := 48
+      broughtAsSoonAsReasonablyPossible := True
+      48HoursExpireOutsideOrdinaryCourtHours := False
+      48HoursExpireOnNonOrdinaryCourtDay := False
+      broughtByEndOfFirstCourtDay := False }
+    firstAppearance := {
+      firstAppearanceOccurred := True
+      charged := True
+      reasonForContinuedDetentionGiven := False
+      releasedIfNeitherChargedNorInformed := False }
+    release := {
+      interestsOfJusticePermitRelease := False
+      releasedFromDetention := False
+      conditionsIfAnyAreReasonable := True } }
+
+def section3TestPostArrestProcedureLink : Section3PostArrestProcedureLink :=
+  { execution := section3TestArrestExecutionLink
+    cpa50 := section3TestCPA50PostArrestFacts
+    constitution := section3TestConstitutionSection35PostArrestFacts }
+
+example : Section3PostArrestProcedureLinkedCompliant
+    section3TestPostArrestProcedureLink := by
+  have hExecution : Section3ArrestExecutionLinkedCompliant
+      section3TestArrestExecutionLink := by
+    simp [Section3ArrestExecutionLinkedCompliant, Section3MayArrest,
+      Section3MustArrest, Section3PeaceOfficerArrestDefinitionLinked,
+      CPAArrestMannerCompliant, CPAArrestCauseNoticeCompliant,
+      section3TestArrestExecutionLink,
+      section3TestPeaceOfficerArrestLink,
+      IsDvaPeaceOfficer, OpenTexturedEvidenceBasis.Supported]
+  exact ⟨hExecution, by rfl, by rfl,
+    by simp [CPA50PostArrestProcedureCompliant,
+      CPA50InitialPostArrestCompliant,
+      CPA50CourtAppearanceDeadlineCompliant,
+      CPA50IllnessExtensionCompliant, CPA50TransitExtensionCompliant,
+      CPA50FirstAppearanceCompliant, section3TestPostArrestProcedureLink,
+      section3TestCPA50PostArrestFacts],
+    by simp [ConstitutionSection35PostArrestCompliant,
+      ConstitutionSection35CourtAppearanceCompliant,
+      ConstitutionSection35FirstAppearanceCompliant,
+      ConstitutionSection35ReleaseCompliant,
+      section3TestPostArrestProcedureLink,
+      section3TestConstitutionSection35PostArrestFacts]⟩
+
+/-- A court appearance after 48 hours needs a valid statutory exception. -/
+example : ¬ CPA50CourtAppearanceDeadlineCompliant
+    { section3TestCPA50PostArrestFacts.courtDeadline with
+      hoursFromArrestToCourt := 49 } := by
+  simp [CPA50CourtAppearanceDeadlineCompliant,
+    CPA50IllnessExtensionCompliant, CPA50TransitExtensionCompliant,
+    section3TestCPA50PostArrestFacts]
+
+/-- The CPA first-appearance fallback requires release if neither charging
+nor a reason for continued detention is supplied. -/
+example : ¬ CPA50FirstAppearanceCompliant
+    { section3TestCPA50PostArrestFacts.firstAppearance with
+      charged := False
+      reasonForFurtherDetentionGivenByCourt := False
+      releasedIfNeitherChargedNorInformed := False } := by
+  simp [CPA50FirstAppearanceCompliant,
+    section3TestCPA50PostArrestFacts]
+
+/-- Constitution s 35(1)(f): if the interests of justice permit release,
+continued detention is not a compliant outcome. -/
+example : ¬ ConstitutionSection35ReleaseCompliant
+    { interestsOfJusticePermitRelease := True
+      releasedFromDetention := False
+      conditionsIfAnyAreReasonable := True } := by
+  simp [ConstitutionSection35ReleaseCompliant]
+
+/-- Post-arrest procedure cannot be joined to a different respondent. -/
+example : ¬ Section3PostArrestProcedureLinkedCompliant
+    { section3TestPostArrestProcedureLink with
+      cpa50 := {
+        section3TestPostArrestProcedureLink.cpa50 with
+        initial := {
+          section3TestPostArrestProcedureLink.cpa50.initial with
+          arrestedPersonIdentity := 45 } } } := by
+  intro h
+  have hIdentity :=
+    section3_post_arrest_requires_same_person _ h
+  exact (by decide : (44 : Nat) ≠ 45) hIdentity.1
+
 end DomesticViolenceAct
