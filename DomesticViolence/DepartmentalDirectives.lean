@@ -699,7 +699,7 @@ def Section18BShelterStandardsComplete
           serviceScopes.map (fun scope => (scope.shelterIdentity, scope.serviceScopeIdentity)))) = true ∧
     serviceScopes.all (fun scope =>
       decide ((scope.shelterIdentity, scope.serviceScopeIdentity) ∈
-        standards.map (fun standard => (standard.shelterIdentity, standard.serviceScopeIdentity))) = true
+        standards.map (fun standard => (standard.shelterIdentity, standard.serviceScopeIdentity))) = true)
 
 /-- Every shelter/scope pair has at least one specified minimum condition,
 with no orphan condition attached to another shelter or scope. -/
@@ -713,7 +713,7 @@ def Section18BShelterMinimumConditionsComplete
           serviceScopes.map (fun scope => (scope.shelterIdentity, scope.serviceScopeIdentity)))) = true ∧
     serviceScopes.all (fun scope =>
       decide ((scope.shelterIdentity, scope.serviceScopeIdentity) ∈
-        conditions.map (fun condition => (condition.shelterIdentity, condition.serviceScopeIdentity))) = true
+        conditions.map (fun condition => (condition.shelterIdentity, condition.serviceScopeIdentity))) = true)
 
 /-- Sections 18B(2)(f)–(g): designation of accredited shelters, service
 standards and minimum conditions are distinct obligations. Every service
