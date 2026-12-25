@@ -30634,6 +30634,49 @@ example : ¬ Regulation21ProviderListSourceEvidenceLinked
     regulation21ValidProviderListJoin, regulation21ValidProviderList,
     regulation21ValidProviderListSource]
 
+def regulation21NoParticularsChangeJoin : Regulation21ProviderListJoin :=
+  { regulation21ValidProviderListJoin with
+      providerList := {
+        regulation21ValidProviderList with
+        providerParticularsChanged := False } }
+
+def regulation21NoParticularsChangeSource : Regulation21ProviderListSourceEvidence :=
+  { regulation21ValidProviderListSource with
+      providerChangeNoticeIdentity := none
+      providerChangeNoticeArtifactIdentity := none
+      providerChangeNoticeProviderIdentity := none
+      providerChangeNoticeRecipientDGIdentity := none
+      changedParticularsIdentity := none
+      providerChangeNoticeRecordedInWriting := False
+      changeNoticeSourceOriginRecorded := False
+      changeNoticeAuthenticityAssessmentRecorded := False
+      changeNoticeArtifactMatchesRecord := False }
+
+example : Regulation21ProviderListSourceEvidenceLinked
+    regulation21NoParticularsChangeJoin
+    regulation21NoParticularsChangeSource := by
+  simp [Regulation21ProviderListSourceEvidenceLinked,
+    Regulation21ProviderListJoinCompliant,
+    Regulation21ProviderListIdentityLinked, Regulation21Compliant,
+    Section5BProviderListCompliant,
+    regulation21NoParticularsChangeJoin,
+    regulation21NoParticularsChangeSource,
+    regulation21ValidProviderListJoin, regulation21ValidProviderList,
+    regulation21ValidProviderListSource]
+
+example : ¬ Regulation21ProviderListSourceEvidenceLinked
+    regulation21NoParticularsChangeJoin
+    { regulation21NoParticularsChangeSource with
+      providerChangeNoticeIdentity := some 210 } := by
+  simp [Regulation21ProviderListSourceEvidenceLinked,
+    Regulation21ProviderListJoinCompliant,
+    Regulation21ProviderListIdentityLinked, Regulation21Compliant,
+    Section5BProviderListCompliant,
+    regulation21NoParticularsChangeJoin,
+    regulation21NoParticularsChangeSource,
+    regulation21ValidProviderListJoin, regulation21ValidProviderList,
+    regulation21ValidProviderListSource]
+
 def regulation21HandDeliveryProviderListJoin : Regulation21ProviderListJoin :=
   { regulation21ValidProviderListJoin with distributionMode := .byHand }
 
