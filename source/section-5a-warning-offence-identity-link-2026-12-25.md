@@ -27,3 +27,8 @@ Positive same-person/same-warning case; wrong warned-person identity; wrong offe
 ## CI status
 
 Code head `1d69f51e3d9c295ba725cd54c264af2b9fbdcf48`; exact-head full CI [run 51819298604](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51819298604) was running when this note was written. Do not mark accepted until the executable model inventory passes.
+
+
+## Accepted implementation
+
+Exact-head full CI passed for code head `1d69f51e3d9c295ba725cd54c264af2b9fbdcf48` in [run 51819298604](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51819298604), including whitespace, proof-hole scan, Lake resolution, full Lean build and executable model inventory. U-100 is resolved for the bounded warning-to-offence identity link. The separate subpoena route remains unchanged; model identifiers do not authenticate real warnings or establish that an offence occurred.
