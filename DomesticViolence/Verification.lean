@@ -14421,6 +14421,7 @@ def section19TestChildLegalAid : Section19LegalAidScopeFacts :=
     recipientIdentity := 1
     disabilityEvidence := none
     childAgeEvidence := some (1, 17)
+    olderPersonEvidence := none
     complainantEvidence := none
     respondentEvidence := none
     appropriateCase := True
@@ -14470,6 +14471,13 @@ def section19TestRespondentLegalAid : Section19LegalAidScopeFacts :=
     recipient := .respondent
     recipientIdentity := 20
     respondentEvidence := some section19TestLegalAidRespondentAssessment }
+
+def section19TestOlderPersonLegalAid : Section19LegalAidScopeFacts :=
+  { section19TestChildLegalAid with
+    recipient := .olderPerson
+    recipientIdentity := 30
+    olderPersonEvidence := some (30, { qualifiesUnderOlderPersonsAct := True }) }
+
 
 example : Section19LegalAidWithinPower section19TestChildLegalAid := by
   simp [Section19LegalAidWithinPower, Section19LegalAidDisabilityRecipientQualified,
@@ -14804,6 +14812,31 @@ example : Section19LegalAidWithinPower
     Section19LegalAidRespondentRecipientQualified,
     ComplainantDefinitionAssessment.Qualifies,
     RespondentDefinitionAssessment.Qualifies]
+
+
+/-- The older-person legal-aid route consumes the external Older Persons Act
+qualification and binds it to the same recipient identity. -/
+example : Section19LegalAidWithinPower section19TestOlderPersonLegalAid := by
+  simp [Section19LegalAidWithinPower, Section19LegalAidOlderPersonRecipientQualified,
+    Section19LegalAidDisabilityRecipientQualified, Section19LegalAidChildRecipientQualified,
+    Section19LegalAidComplainantRecipientQualified, Section19LegalAidRespondentRecipientQualified,
+    section19TestOlderPersonLegalAid, section19TestChildLegalAid]
+
+example : ¬ Section19LegalAidWithinPower
+    { section19TestOlderPersonLegalAid with olderPersonEvidence := none } := by
+  simp [Section19LegalAidWithinPower, Section19LegalAidOlderPersonRecipientQualified,
+    section19TestOlderPersonLegalAid, section19TestChildLegalAid]
+
+example : ¬ Section19LegalAidWithinPower
+    { section19TestOlderPersonLegalAid with recipientIdentity := 31 } := by
+  simp [Section19LegalAidWithinPower, Section19LegalAidOlderPersonRecipientQualified,
+    section19TestOlderPersonLegalAid, section19TestChildLegalAid]
+
+example : ¬ Section19LegalAidWithinPower
+    { section19TestOlderPersonLegalAid with
+      olderPersonEvidence := some (30, { qualifiesUnderOlderPersonsAct := False }) } := by
+  simp [Section19LegalAidWithinPower, Section19LegalAidOlderPersonRecipientQualified,
+    section19TestOlderPersonLegalAid, section19TestChildLegalAid]
 
 example : Section19FinancialAssistanceWithinPower
     { section19TestComplainantFinancialAssistance with
