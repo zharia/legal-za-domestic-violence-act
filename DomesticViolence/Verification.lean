@@ -4500,6 +4500,7 @@ def section17Section7OrderBreachFacts : Section17Section7OrderBreachLink :=
       respondentIdentity := 1702
       provision := .subsection1Prohibition
       includedInIssuedProtectionOrder := True }
+    allegedBreachEventIdentity := 1705
     breachEvent := {
       eventIdentity := 1705
       protectionOrderIdentity := 1703
@@ -4515,6 +4516,12 @@ example : Section17Section7OrderBreachLinkedOffenceCommitted
 
 example : ¬ Section17Section7OrderBreachLinkedOffenceCommitted
     { section17Section7OrderBreachFacts with orderIssued := False } := by
+  simp [Section17Section7OrderBreachLinkedOffenceCommitted,
+    Section17Subsection1OffenceCommitted, section17Section7OrderBreachFacts]
+
+example : ¬ Section17Section7OrderBreachLinkedOffenceCommitted
+    { section17Section7OrderBreachFacts with
+      allegedBreachEventIdentity := 1799 } := by
   simp [Section17Section7OrderBreachLinkedOffenceCommitted,
     Section17Subsection1OffenceCommitted, section17Section7OrderBreachFacts]
 
