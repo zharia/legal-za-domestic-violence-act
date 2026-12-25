@@ -1806,3 +1806,5 @@ Exact-head CI [51857096614](https://github.com/zharia/legal-za-domestic-violence
 ### U-028 — Regulation 23 source provenance
 
 The first source-evidence layer now covers final order, original warrant and the separate respondent/complainant service returns. Positive and initial negative fixtures are added; exact-head CI pending for `00140bbf33560b381779a274c370b574f42ce885`. Do not accept until executable inventory passes. Remaining negative tests must cover Form 29/Form 30 substitution, court/officer identity, recipient substitution and return-artifact substitution.
+
+Regulation 23 source tests now cover Form 29 route identity, issuing judicial officer, respondent return artifact and complainant recipient mismatches in addition to event/warrant substitution. Exact-head CI pending for `e70ec697c856a58354ffe0f24fff8d28acbcda05`.
