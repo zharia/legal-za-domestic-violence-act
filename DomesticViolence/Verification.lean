@@ -30602,12 +30602,17 @@ def regulation21ValidProviderListSource : Regulation21ProviderListSourceEvidence
     distributionArtifactIdentity := 2104
     distributionArtifactIdentityInRepository := 2104
     distributionListVersionIdentity := 4
+    distributionListIdentity := 211
+    publishedAmendmentIdentity := 212
     distributionSenderIdentity := 70
     distributionRecipientJusticeDGIdentity := 71
     distributionChannel := .email
+    emailArtifactIdentity := some 2104
+    handDeliveryAcknowledgementIdentity := none
     providerChangeNoticeIdentity := some 210
     providerChangeNoticeArtifactIdentity := some 2105
     providerChangeNoticeProviderIdentity := some 501
+    providerChangeNoticeRecipientDGIdentity := some 70
     changedParticularsIdentity := some 210
     providerChangeNoticeRecordedInWriting := True
     publicationSourceOriginRecorded := True
@@ -30618,6 +30623,7 @@ def regulation21ValidProviderListSource : Regulation21ProviderListSourceEvidence
     changeNoticeAuthenticityAssessmentRecorded := True
     publicationArtifactMatchesWebsiteCapture := True
     distributionArtifactMatchesRepositoryRecord := True
+    listContentMatchesActProviderFacts := True
     changeNoticeArtifactMatchesRecord := True }
 
 example : Regulation21ProviderListSourceEvidenceLinked
@@ -30824,6 +30830,7 @@ def regulation21NoChangeProviderListSource : Regulation21ProviderListSourceEvide
     providerChangeNoticeIdentity := none
     providerChangeNoticeArtifactIdentity := none
     providerChangeNoticeProviderIdentity := none
+    providerChangeNoticeRecipientDGIdentity := none
     changedParticularsIdentity := none
     providerChangeNoticeRecordedInWriting := False
     changeNoticeSourceOriginRecorded := False
