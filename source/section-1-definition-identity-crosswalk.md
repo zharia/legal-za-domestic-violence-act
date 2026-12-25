@@ -38,7 +38,7 @@ This crosswalk matches terms by identity, not ordinal position. It records wheth
 | Original Act GG 19537, printed p. 6, s 1(xix); Act 14/2021 s 2, GG 45824, printed p. 16 | Core definition retained; express non-limitation clause added so DVA sexual abuse need not constitute a Sexual Offences Act offence | Materially clarified; B1 parent and trailing qualifier validated in `source/b1-primary-source-reconciliation-section-1-sexual-abuse-2026-12-25.md` |
 | Folio 8, s 1(xxii): sheriff | Definition retained | Retained; wording to be collated |
 | Folio 8, s 1(xxiii): stalking | No standalone definition; stalking conduct is expressly retained within harassment | Deleted as a defined term; conduct subsumed |
-| Folio 8, s 1(xxiv): this Act | Definition retained; punctuation/closing syntax altered in the replacement | Retained; textual collation outstanding |
+| Original Act GG 19537, printed p. 6, s 1(xii); current replacement sequence crosswalk: Folio 8, s 1(xxiv) | Definition retained, including regulations; closing “and” is the connective to the next definition | Retained; original source parent and current sequence are distinguished; see `source/b1-primary-source-reconciliation-section-1-this-act-2026-12-25.md` |
 
 **Count check:** 24 original defined terms comprise 3 deletions (arm, dangerous weapon, stalking) and 21 continuing defined-term identities. The 2021 replacement introduces 31 additional defined-term identities, yielding 52 terms in the replacement text. This corrects the prior 51-term inventory: the existing coverage matrix omitted “capture”, although the Lean model already contains `IsDvaCapture`. It is a count and identity check, not a semantic completeness assertion.
 
