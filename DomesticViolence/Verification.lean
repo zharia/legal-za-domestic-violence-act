@@ -30131,6 +30131,39 @@ def section3TestCPA50PostArrestFacts : CPA50PostArrestProcedureFacts :=
       stateNeedsOpportunityToProcureMaterialEvidenceAtRiskOfLoss := False
       stateNeedsOpportunityToPerformSection37Functions := False
       postponementNecessaryInInterestsOfJustice := False }
+    section59PoliceBail := {
+      accusedIdentity := 44
+      policeBailGranted := False
+      offenceInSchedule2PartIIOrIII := False
+      offenceAgainstPersonInDomesticRelationship := False
+      offenceUnderDVASection17_1a := False
+      offenceUnderPHASection18_1a := False
+      offenceUnderLawCriminalisingProtectiveOrderContravention := False
+      policeOfficialAtLeastNonCommissionedOfficer := False
+      consultationWithInvestigatingOfficer := False
+      bailSumDetermined := False
+      bailSumDeposited := False
+      recognizanceCompletedAndHandedToAccused := False
+      receiptForDepositProvided := False
+      offenceAndTrialPlaceDateTimeRecorded := False
+      duplicateRecognizanceForwardedForthwithToClerk := False }
+    section59AProsecutorBail := {
+      accusedIdentity := 44
+      prosecutorBailGranted := False
+      offenceInSchedule7 := False
+      authorisedByDPPOrProsecutorAuthorisedInWriting := False
+      consultationWithInvestigatingOfficer := False
+      offenceAgainstPersonInDomesticRelationship := False
+      offenceUnderDVASection17_1a := False
+      offenceUnderPHASection18_1a := False
+      offenceUnderLawCriminalisingProtectiveOrderContravention := False
+      releaseByPaymentOrGuarantee := False
+      reasonableConditionsImposed := False
+      appearsOnFirstCourtDayAtDeterminedCourtAndTime := False
+      courtExtendedOrAmendedOrAddedConditions := False
+      courtConsideredBailApplicationUnderSection60 := False
+      bailProceedingsRecordedInFull := False
+      bailTreatedAsSection60BailForPurposesOfAct := False }
     courtDeadline := {
       minutesFromArrestToCourt := 2880
       broughtAsSoonAsReasonablyPossible := True
@@ -30573,6 +30606,56 @@ example : CPA50PostArrestProcedureCompliant
     CPA50EarlyReleaseRequiresFirstAppearance, CPA50FirstAppearanceCompliant,
     CPA50WithinOrdinaryCourtHours, section3TestCPA50PostArrestFacts]
 
+/-- A valid s 59 police-bail release is available only on an eligible
+offence and with the prescribed officer, consultation, deposit and
+recognizance steps. -/
+example : CPA50PostArrestProcedureCompliant
+    { section3TestCPA50PostArrestFacts with
+      releasedBeforeCourt := True
+      earlyReleaseBasis := some .bailUnderSection59
+      section59PoliceBail := {
+        accusedIdentity := 44
+        policeBailGranted := True
+        offenceInSchedule2PartIIOrIII := False
+        offenceAgainstPersonInDomesticRelationship := False
+        offenceUnderDVASection17_1a := False
+        offenceUnderPHASection18_1a := False
+        offenceUnderLawCriminalisingProtectiveOrderContravention := False
+        policeOfficialAtLeastNonCommissionedOfficer := True
+        consultationWithInvestigatingOfficer := True
+        bailSumDetermined := True
+        bailSumDeposited := True
+        recognizanceCompletedAndHandedToAccused := True
+        receiptForDepositProvided := True
+        offenceAndTrialPlaceDateTimeRecorded := True
+        duplicateRecognizanceForwardedForthwithToClerk := True } } := by
+  simp [CPA50PostArrestProcedureCompliant,
+    CPA50EarlyReleaseRequiresFirstAppearance, CPA50FirstAppearanceCompliant,
+    CPA50WithinOrdinaryCourtHours, CPA50InitialPostArrestCompliant,
+    CPA59PoliceBailCompliant, CPA59PoliceBailStatutoryExclusion,
+    CPA50Schedule6BailForumCompliant, CPA50BailPostponementCompliant,
+    section3TestCPA50PostArrestFacts]
+
+/-- Section 59 police bail is unavailable for an offence against a person
+in a domestic relationship. -/
+example : ¬ CPA59PoliceBailCompliant
+    { accusedIdentity := 44
+      policeBailGranted := True
+      offenceInSchedule2PartIIOrIII := False
+      offenceAgainstPersonInDomesticRelationship := True
+      offenceUnderDVASection17_1a := False
+      offenceUnderPHASection18_1a := False
+      offenceUnderLawCriminalisingProtectiveOrderContravention := False
+      policeOfficialAtLeastNonCommissionedOfficer := True
+      consultationWithInvestigatingOfficer := True
+      bailSumDetermined := True
+      bailSumDeposited := True
+      recognizanceCompletedAndHandedToAccused := True
+      receiptForDepositProvided := True
+      offenceAndTrialPlaceDateTimeRecorded := True
+      duplicateRecognizanceForwardedForthwithToClerk := True } := by
+  simp [CPA59PoliceBailCompliant, CPA59PoliceBailStatutoryExclusion]
+
 /-- The preserved bail route under CPA s 59 is represented explicitly. -/
 example : CPA50PostArrestProcedureCompliant
     { section3TestCPA50PostArrestFacts with
@@ -30584,6 +30667,58 @@ example : CPA50PostArrestProcedureCompliant
     CPA50Schedule6BailForumCompliant, CPA50BailPostponementCompliant,
     CPA50EarlyReleaseRequiresFirstAppearance, CPA50FirstAppearanceCompliant,
     CPA50WithinOrdinaryCourtHours, section3TestCPA50PostArrestFacts]
+
+/-- Section 59A prosecutor bail requires a Schedule 7 offence,
+authorised decision-maker, police consultation, lawful terms and first
+court-day appearance. -/
+example : CPA50PostArrestProcedureCompliant
+    { section3TestCPA50PostArrestFacts with
+      releasedBeforeCourt := True
+      earlyReleaseBasis := some .bailUnderSection59A
+      section59AProsecutorBail := {
+        accusedIdentity := 44
+        prosecutorBailGranted := True
+        offenceInSchedule7 := True
+        authorisedByDPPOrProsecutorAuthorisedInWriting := True
+        consultationWithInvestigatingOfficer := True
+        offenceAgainstPersonInDomesticRelationship := False
+        offenceUnderDVASection17_1a := False
+        offenceUnderPHASection18_1a := False
+        offenceUnderLawCriminalisingProtectiveOrderContravention := False
+        releaseByPaymentOrGuarantee := True
+        reasonableConditionsImposed := False
+        appearsOnFirstCourtDayAtDeterminedCourtAndTime := True
+        courtExtendedOrAmendedOrAddedConditions := True
+        courtConsideredBailApplicationUnderSection60 := False
+        bailProceedingsRecordedInFull := True
+        bailTreatedAsSection60BailForPurposesOfAct := True } } := by
+  simp [CPA50PostArrestProcedureCompliant,
+    CPA50EarlyReleaseRequiresFirstAppearance, CPA50FirstAppearanceCompliant,
+    CPA50WithinOrdinaryCourtHours, CPA50InitialPostArrestCompliant,
+    CPA59AProsecutorBailCompliant, CPA59AProsecutorBailStatutoryExclusion,
+    CPA50Schedule6BailForumCompliant, CPA50BailPostponementCompliant,
+    section3TestCPA50PostArrestFacts]
+
+/-- Section 59A cannot be used for a DVA section 17(1)(a) offence. -/
+example : ¬ CPA59AProsecutorBailCompliant
+    { accusedIdentity := 44
+      prosecutorBailGranted := True
+      offenceInSchedule7 := True
+      authorisedByDPPOrProsecutorAuthorisedInWriting := True
+      consultationWithInvestigatingOfficer := True
+      offenceAgainstPersonInDomesticRelationship := False
+      offenceUnderDVASection17_1a := True
+      offenceUnderPHASection18_1a := False
+      offenceUnderLawCriminalisingProtectiveOrderContravention := False
+      releaseByPaymentOrGuarantee := True
+      reasonableConditionsImposed := False
+      appearsOnFirstCourtDayAtDeterminedCourtAndTime := True
+      courtExtendedOrAmendedOrAddedConditions := True
+      courtConsideredBailApplicationUnderSection60 := False
+      bailProceedingsRecordedInFull := True
+      bailTreatedAsSection60BailForPurposesOfAct := True } := by
+  simp [CPA59AProsecutorBailCompliant,
+    CPA59AProsecutorBailStatutoryExclusion]
 
 /-- The preserved bail route under CPA s 59A is distinct from s 59. -/
 example : CPA50PostArrestProcedureCompliant
