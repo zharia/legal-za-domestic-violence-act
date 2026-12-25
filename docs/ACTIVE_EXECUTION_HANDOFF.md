@@ -1535,3 +1535,7 @@ Regulation 24 alternative-source field names corrected to the actual Regulation 
 Regulation 24 source identity tightened: Form 41 document identity must equal the alternative request identity; Form 42 document identity must equal the alternative order identity. Fixture updated accordingly. Code head `d26f678a542111d2f8fba7a5a90381a8c7e0007a`; exact-head CI pending.
 
 Regulation 24 alternative-service source suite now explicitly rejects Form 41 document/request mismatch and Form 42 document/order mismatch, in addition to artifact, requester and notification substitutions. Exact-head CI pending for `aa62a7d692d59166826c615f2501ab9d6f3a5db7`.
+
+### Accepted Regulation 24 source provenance
+
+Exact-head full CI [51859049698](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51859049698) passed for `aa62a7d692d59166826c615f2501ab9d6f3a5db7`. Party-specific successful-service evidence and the Form 40/41/42 alternative-service source packet are accepted. The Form 40/41 capture-timing textual issue remains open. Continue with the Regulation 25 Form 33 warrant issue and same-day ICMS/repository/police-submission provenance now implemented at `ab4e243b3a5111b43db4efe12153d7804d1dcdc6`; exact-head CI pending.
