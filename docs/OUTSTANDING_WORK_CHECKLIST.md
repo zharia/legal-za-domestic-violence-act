@@ -2874,3 +2874,8 @@ Validated the inserted s 1 definition at current working-text lines 580–586 as
 ## A5 — Section 1 “weapon” definition → section 18(1)(b)(ii) proof extraction (25 December 2026)
 
 Added `section18_weapon_threat_requires_dva_weapon` and `section18_no_weapon_threat_no_dva_weapon_evidence` in `DomesticViolence/Prosecution.lean`. The first proves typed weapon evidence is present and satisfies `IsDvaWeapon` whenever a complainant or related person is threatened; the second prevents orphan weapon evidence without a threat. The s 17(1)(a) branch remains independent. Code head `e124cbb3c6034c8afae814348cb30833c21dcb88`; exact-head full CI [51812517268](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51812517268) pending.
+
+
+### A5 weapon proof — CI correction (25 December 2026)
+
+Run [51812517268](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51812517268) failed in the new `Prosecution.lean` theorem due to an equality mismatch after dependent case analysis. Replaced the post-case-split equality with `rfl`. Corrected code head `19542e43d4d850dee8db5c26b50de66e604c3c23`; exact-head full CI [51812779913](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51812779913) queued. Do not mark accepted until the executable inventory passes.
