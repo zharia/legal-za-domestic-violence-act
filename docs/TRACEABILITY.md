@@ -2958,10 +2958,10 @@ The exact-head run [51850394660](https://github.com/zharia/legal-za-domestic-vio
 
 | Statutory / prescribed record | Formal representation | Evidence join | Verification |
 |---|---|---|---|
-| s 5B(1)(b), Form 16 direction | `Regulation15ProviderDirection` | `Section5BDirectionServiceSourceEvidence` | Pending exact-head CI |
-| Regulation 15 / Regulation 32 service return | `Regulation15DirectionTo32ServiceJoin` | Direction, return, case, provider and service-event source identities | Pending exact-head CI |
-| Electronic service proof | `Regulation32ElectronicProof` | Conditional proof document/artifact tied to the same service event | Pending exact-head CI |
-| Regulation 16, Form 18 provider response | `Regulation16FilingJoin` | Optional `Section5BProviderResponseSourceEvidence` | Pending exact-head CI |
-| s 5B(11)(a) failure assessment | `Section5BFailureToFurnishIdentityLink` | `Section5BFailureToFurnishDocumentaryProvenanceLink` | Pending exact-head CI |
+| s 5B(1)(b), Form 16 direction | `Regulation15ProviderDirection` | `Section5BDirectionServiceSourceEvidence` | Accepted; run 51853434677 |
+| Regulation 15 / Regulation 32 service return | `Regulation15DirectionTo32ServiceJoin` | Direction, return, case, provider and service-event source identities | Accepted; run 51853434677 |
+| Electronic service proof | `Regulation32ElectronicProof` | Conditional proof document/artifact tied to the same service event | Accepted; run 51853434677 |
+| Regulation 16, Form 18 provider response | `Regulation16FilingJoin` | Optional `Section5BProviderResponseSourceEvidence` | Accepted; run 51853434677 |
+| s 5B(11)(a) failure assessment | `Section5BFailureToFurnishIdentityLink` | `Section5BFailureToFurnishDocumentaryProvenanceLink` | Accepted; run 51853434677 |
 
 The source-origin and authenticity-assessment propositions are explicit inputs, not consequences of identifier equality. A missing response artifact is not proof of non-response. A Form 18 artifact does not, by itself, prove timely or sufficient furnishing. The Form 19/Regulation 17 application and Form 22/Regulation 19 outcome/service source join remains outstanding where an extension or cancellation is relied upon.
