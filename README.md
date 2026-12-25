@@ -1,4 +1,4 @@
-## Latest formalisation increment — section 17(1)(c) issued direction and actual non-compliance (25 December 2026)
+## Latest formalisation increment — section 17(1)(d) declaration occurrence evidence (25 December 2026)
 
 Added negative regressions rejecting an unissued direction even when its identifiers match, and rejecting a valid issued direction where actual failure to comply is absent. Existing tests retain court-identity and versioned statutory-scope checks. Exact-head CI pending.
 
