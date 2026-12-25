@@ -29832,6 +29832,11 @@ def section3TestFurtherAssistanceLink : Section3FurtherAssistanceDirectiveLink :
       arrestFacts := {
         section3TestPeaceOfficerArrestLink.facts with
         incidentIdentity := some 303 } }
+    event := {
+      peaceOfficerIdentity := 301
+      incidentIdentity := 303
+      recipient := .complainant
+      assistanceDelivered := True }
     directive := section18bTestFullDirectiveComplianceLink
     applicableDirectiveSetIdentity := 1800 }
 
@@ -29849,7 +29854,9 @@ example : Section3FurtherAssistanceDirectiveLinkedCompliant
       section3TestFurtherAssistanceLink, section3TestPeaceOfficerArrestLink,
       IsDvaPeaceOfficer]
   exact ⟨hAssistance, section18bTestFullDirectiveCompliance,
-    by rfl, by rfl, by
+    by rfl, by
+      exact ⟨by rfl, by rfl, by trivial⟩,
+    by rfl, by
       exact ⟨.peaceOfficer, by
         simp [section3TestFurtherAssistanceLink,
           section18bTestFullDirectiveComplianceLink,
