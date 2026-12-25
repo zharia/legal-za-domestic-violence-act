@@ -1733,3 +1733,8 @@ The response timestamp/calendar run [51854233211](https://github.com/zharia/lega
 ### U-028 response-time proof correction — wrapper fixture (25 December 2026)
 
 The response-time run [51854539506](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51854539506) passed module build but left one timeliness proof open because the calendar-verified failure fixture was not unfolded. Corrected in `f30df15165eef57571391293fdfb5fcd9396ee74`; exact-head CI pending.
+
+
+### U-028 Form 18 response-time/calendar acceptance — 25 December 2026
+
+Exact-head full CI [51854827630](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51854827630) passed for `f30df15165eef57571391293fdfb5fcd9396ee74`, including model inventory. Form 18 response timestamps are now calendar-linked to the service-date anchor and checked against five ordinary court days or a validly extended ten. Remaining: prove the Form 19/Form 22 source join with positive/negative scenarios and ensure the extension/cancellation wrapper is the only evidence-grade route when those outcomes are relied upon.
