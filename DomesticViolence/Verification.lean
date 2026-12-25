@@ -14826,7 +14826,9 @@ example : ¬ Section19LegalAidWithinPower
     RespondentDefinitionAssessment.Qualifies,
     Section19LegalAidOlderPersonRecipientQualified]
 
-example : Section19LegalAidWithinPower
+/-- The older-person recipient class cannot pass without its own
+same-recipient external qualification evidence. -/
+example : ¬ Section19LegalAidWithinPower
     { section19TestChildLegalAid with recipient := .olderPerson } := by
   simp [Section19LegalAidWithinPower, Section19LegalAidDisabilityRecipientQualified,
     Section19LegalAidChildRecipientQualified, section19TestChildLegalAid, IsChild,
