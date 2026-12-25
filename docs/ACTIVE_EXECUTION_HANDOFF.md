@@ -9,7 +9,9 @@ Recent accepted increments, committed directly to `main`:
 - **Section 17(1)(a)–(d):** bounded issued-order/term, s 11 publication/direction, and affidavit/declaration identity links are accepted under U-091–U-093. Criminal fault/proof, authenticity/admissibility and full event semantics remain open.
 - **B1 section 1 hierarchy:** all 52 current definition parents have bounded hierarchy dispositions; zero provisional parent candidates remain. This is not closure of A1/A2, A3, B2 or A5 consumer reconciliation.
 
-**Next execution priority:** continue the A5 definition-to-operative-use audit beyond the now-complete section 19 recipient set. Prioritise remaining source-grounded consumer joins and event/document identity continuity; keep external incorporated-law qualification and independent legal interpretation explicitly bounded. The previously stated “this Act” section 1 parent task is complete in the later B1 parent-tranche record; do not repeat it as pending. Do not create branches or pull requests without authorisation.
+**Latest accepted increment:** U-102 closes the s 5A(3)(d) specified-material identity join. Exact-head full CI [51823679810](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51823679810) passed for corrected code head `68ecbf2b254a55b2c08f264119125cc4c5540c70`, including executable model inventory. The positive regression explicitly exercises non-production rather than an attendance failure.
+
+**Next execution priority:** continue A5 source-grounded definition-to-operative-use reconciliation and event/document identity continuity. The court-definition coverage matrix still identifies other judicial-power consumers as open; prioritise the next unlinked operative court use, then reconcile exact-head status of the recent s 5C–s 15 court-link tranche. Keep incorporated-law versioning and independent legal interpretation bounded. The section 1 “this Act” parent task is complete; do not repeat it as pending. Do not create branches or pull requests without authorisation.
 
 ---
 
