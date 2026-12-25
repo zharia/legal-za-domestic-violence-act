@@ -44,20 +44,6 @@ def Section17Subsection1OffenceCommitted
         f.declarationRelatingToAnyApplicationUnderAct) ∧
         f.statementFalseInMaterialRespect ∧ f.statementMadeWilfully
 
-/-- The statutory locations from which a section 7 prohibition, condition,
-obligation or order can arise. Section 7(7)(a) is a no-refusal rule, not
-itself an order term; the limited-period mechanism in (7)(b) is included. -/
-inductive Section7OrderTermProvision
-  | subsection1Prohibition
-  | subsection2AdditionalConditionOrRecommendation
-  | subsection3HousingPaymentObligation
-  | subsection4EmergencyMonetaryReliefOrder
-  | subsection4A_SubstanceAbuseAppearanceOrder
-  | subsection5AddressProtectionOrSafetyDirection
-  | subsection6ChildContactProvision
-  | subsection7bLimitedPeriodProvision
-  deriving DecidableEq, Repr
-
 /-- The term as it appears in the issued protection order. The statutory
 provision class is explicit; order and respondent identities are not inferred
 from the later breach event. -/
@@ -65,7 +51,7 @@ structure Section7OrderTermRecord where
   protectionOrderIdentity : Nat
   termIdentity : Nat
   respondentIdentity : Person
-  provision : Section7OrderTermProvision
+  content : Section7OrderTermContent
   includedInIssuedProtectionOrder : Prop
 
 /-- A breach is an event, not merely a free-standing assertion. It identifies
