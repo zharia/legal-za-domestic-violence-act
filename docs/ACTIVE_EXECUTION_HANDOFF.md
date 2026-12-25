@@ -1690,3 +1690,6 @@ Reg 22 no-refund proof root cause: source tests forward-referenced a later seman
 
 
 Regulation 21 publication provenance now binds the publication website's owning authority to the Communications DG; added a negative website-owner substitution regression. Commits `8d491608501cecb6831bd971e431e3944f8c3aff`, `24ea60cddd7ce4c5d301dde2e4cfc935b950c33c`; exact-head CI pending.
+
+
+Regulation 22 source provenance is accepted by exact-head full CI `51866879550` and `51866913659`: Form 28 evidence is conditional on an order, no-order is explicit absence, no-refund and not-yet-paid routes carry no actual payment record, and observed payment requires record/artifact/transaction identity plus amount/recipient/authenticity correspondence. The subsequent Reg 21 website-owner refinement remains pending.
