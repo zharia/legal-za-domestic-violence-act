@@ -1580,3 +1580,10 @@ Regulation 27 source negative coverage now also rejects substituted protection-o
 - Namespace/fixture placement cleanup passed in [51860459517](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51860459517).
 
 Proceed with Regulation 27/28 provenance verification. Do not conflate the Regulation 25 ICMS+repository chain with Regulation 26's repository capture only.
+
+
+### Accepted Regulation 27; Regulation 28 in verification
+
+Regulation 27 Form 35 source provenance passed exact-head full CI [51860583626](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51860583626) for `a540eee924d3751920b6b76cb2ec3c3ef3e08a79`. It covers affidavit/police receipt, order/warrant artifacts, police station and breach-report identity continuity, plus paper/electronic route conditions and negative substitutions. It does not prove the alleged breach or guilt.
+
+Regulation 28 now has a source packet for Form 36, ICMS capture, prosecutor docket filing, clerk copy dispatch, respondent handover/explanation certificates and duplicate notice/warrant gateway. Docket filing is checked against the hearing date; record IDs for ICMS, docket, clerk dispatch and duplicate notice are distinct. Code head `f1f4e1f58ad218b03d7c4e9cb270692a1af7cbf0`; exact-head CI [51860764436](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51860764436) running. Next extend negative coverage to artifact/record alias cases if this passes, then continue Regulations 29–31.
