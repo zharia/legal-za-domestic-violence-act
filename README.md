@@ -1,3 +1,9 @@
+## Latest formalisation increment — section 17(1)(b) actual publication event (25 December 2026)
+
+Added negative regressions to ensure a prohibited publication category does not suffice without an actual event, and that generic offence facts cannot contradict the typed section 11 publication record. Exact-head CI pending.
+
+Source note: [section 17(1)(b) publication event regressions](source/section-17-1-b-publication-event-regressions-2026-12-25.md).
+
 ## Latest formalisation increment — section 17(1)(a) order-breach event continuity (25 December 2026)
 
 Extended the section 17(1)(a) regression suite to reject order terms not included in the issued protection order, inconsistent generic-versus-event contravention findings, and respondent identity disagreement between the order term and breach event. Existing tests cover order, term, event and respondent continuity. Exact-head CI [51756903424](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51756903424) was queued at documentation time; acceptance pending.
