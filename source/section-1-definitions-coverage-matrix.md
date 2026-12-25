@@ -55,7 +55,7 @@ All 52 defined terms in the repository's consolidated section 1 text now have a 
 | sheriff | `IsDvaSheriff` |
 | social worker | `IsDvaSocialWorker` |
 | spiritual abuse | `SpiritualAbuseMechanism` |
-| third party actor | `ThirdPartyActorDefinitionAssessment.Qualifies`; `DomesticRelationshipOutsiderEvidence`; `DomesticRelationshipOutsiderEstablished` (six conjunctive route exclusions); `ThirdPartyActorOutsiderDefinitionLink` / `ThirdPartyActorOutsiderDefinitionLinked`; `ThirdPartyAttributionOutsiderLink` / `ThirdPartyAttributionOutsiderLinked` (respondent-involvement and actor-conduct OR alternatives preserved; U-086 bounded scope accepted in CI 51652300281) |
+| third party actor | `ThirdPartyActorDefinitionAssessment.Qualifies`; `DomesticRelationshipOutsiderEvidence`; `DomesticRelationshipOutsiderEstablished` (six conjunctive route exclusions); `ThirdPartyActorOutsiderDefinitionLink` / `ThirdPartyActorOutsiderDefinitionLinked`; `ThirdPartyAttributionOutsiderLink` / `ThirdPartyAttributionOutsiderLinked` (respondent-involvement and actor-conduct OR alternatives preserved; U-086 bounded scope accepted in CI 51652300281); `RespondentThirdPartyAttributionLink` / `RespondentThirdPartyAttributionLinked` (respondent-definition third-party-use limb joined to same respondent/complainant attribution identities; exact-head CI pending) |
 | this Act | `DvaActIncludesRegulations` |
 | weapon | `WeaponClass`; `ConductClassification`; `Section7WeaponDefinitionLink` (s 7(2)(a)(i)); `Section9WeaponDefinitionLink` (ss 9(2)–(3)); s 18(1) weapon-threat use |
 
