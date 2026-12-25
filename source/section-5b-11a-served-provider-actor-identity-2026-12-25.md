@@ -41,3 +41,8 @@ Exact-head run [51851901863](https://github.com/zharia/legal-za-domestic-violenc
 ### Second verification correction — 25 December 2026
 
 Run [51852228329](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51852228329) passed the full Lean build but failed executable model inventory on proof simplification: the outer provenance fixture/base Reg 15 fixture were not unfolded in the positive service/source goals, and the unpaired optional Form 18 source proof needed direct option-pair elimination. Corrected with explicit simp inputs and direct elimination; commit `039f29b1ef1be4686ec427c9ab85d15acf1e93a0`. Exact-head verification pending.
+
+
+### Remaining Form 19/Form 22 source join
+
+This increment's optional response record is the Regulation 16/Form 18 filing. It does not yet directly join a relied-upon Regulation 17/Form 19 extension/cancellation application and Regulation 19/Form 22 outcome/service record into the documentary provenance packet. The existing `Section5BProviderApplicationDecisionIdentityLink` provides substantive direction/service/provider/application/decision identity continuity, but the source artifact/capture/return provenance is not yet joined to it. Next refinement: add the paired Form 19 and Form 22 source records, preserving extension granted/refused and cancellation allowed/refused as distinct outcomes. A mere application must not be treated as a granted extension or cancellation.
