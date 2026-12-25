@@ -1990,3 +1990,6 @@ The corrected Reg 21/22 baseline passed exact-head CI `51865815667`. Follow-on t
 
 
 Regulation 21 no-change route passed exact-head CI `51865914090`. Regulation 22 observed-refund missing-record/missing-artifact regressions are added but await exact-head CI (`42f97aea44878c7118d3021148b8f02cb1aae3df`).
+
+
+Regulation 22 now explicitly models an order that has been issued but not yet paid; payment evidence and provenance must be absent until payment occurs. New regressions await exact-head CI (`49c6d7d88783b771e0b64898e02aec0db791eb24`, `98bfb46bbfc1250dc5ee5944793145591333c05f`).
