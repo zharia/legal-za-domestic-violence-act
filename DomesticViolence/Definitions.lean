@@ -1029,10 +1029,12 @@ structure HarassmentFacts where
   unauthorisedAccessToComplainantCommunicationOccurred : Prop
   monitoringOrTrackingOfComplainantOccurred : Prop
   complainantConsentToMonitoringOrTracking : Prop
-  entryIntoQualifyingJointResidenceAreaOrOtherPropertyOccurred : Prop
+  entryIntoPartOfJointResidenceExclusivelyUsedByComplainant : Prop := False
+  entryIntoOtherPropertyOfComplainant : Prop := False
   entryWithoutComplainantPermission : Prop
   propertyInterferenceOccurred : Prop
   propertyIsExclusivelyUsedOrPossessedByComplainant : Prop
+  propertyInWhichComplainantHasVestedInterest : Prop := False
   propertyInterferenceIsUnreasonable : Prop
   communicationDisclosedToOrCausedToBeReceivedByComplainant : Prop
   communicationMadeAvailableToAnotherPersonConcerningComplainant : Prop
@@ -1107,12 +1109,14 @@ def HarassmentQualifiesUnder
       ¬ f.complainantConsentToMonitoringOrTracking
   | .unauthorisedEntryIntoExclusiveArea =>
       f.target = .complainant ∧ f.relatedPersonEvidence = none ∧
-      f.entryIntoQualifyingJointResidenceAreaOrOtherPropertyOccurred ∧
+      (f.entryIntoPartOfJointResidenceExclusivelyUsedByComplainant ∨
+        f.entryIntoOtherPropertyOfComplainant) ∧
       f.entryWithoutComplainantPermission
   | .interferenceWithExclusiveProperty =>
       f.target = .complainant ∧ f.relatedPersonEvidence = none ∧
       f.propertyInterferenceOccurred ∧
-      f.propertyIsExclusivelyUsedOrPossessedByComplainant ∧
+      (f.propertyIsExclusivelyUsedOrPossessedByComplainant ∨
+        f.propertyInWhichComplainantHasVestedInterest) ∧
       f.propertyInterferenceIsUnreasonable
   | .abusiveCommunicationToComplainant =>
       f.target = .complainant ∧ f.relatedPersonEvidence = none ∧
