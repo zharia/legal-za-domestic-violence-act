@@ -1604,3 +1604,6 @@ DBE's 2024/25 Annual Report records approval of draft s 18B directives, not fina
 ## DVA-related bail safeguards
 
 The CPA s 60 interface now includes DVA protection-order disclosure in bail proceedings, accused confirmation where information is submitted by a legal adviser, complainant-safety considerations in bail conditions, and the mandatory s 6 protection-order route following qualifying bail release where no order exists. These records are linked to the same accused as the section 3 arrest execution. See [the CPA s 60 DVA bail-safeguards note](source/cpa-section-60-dva-bail-safeguards-2026-12-25.md). Exact-head CI remains pending.
+
+
+The DVA-related CPA s 60 bail safeguards passed exact-head full CI [51793100955](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51793100955). A separate urgent CPA s 68(2) route for DVA protection-order contravention and non-disclosure has since been added; its exact-head CI is pending. See the [s 68(2) source note](source/cpa-section-68-2-urgent-dva-bail-cancellation-2026-12-25.md).
