@@ -11,6 +11,7 @@ The formalisation uses the Department of Justice consolidation of the Criminal P
 ## Formalised duties and distinctions
 
 - **s 60(2A):** the court must consider an available pre-trial services report and the view of the person against whom the offence was allegedly committed concerning that person's safety. Existing model retained.
+- **s 60(2B):** where release is considered permissible and a monetary bail sum is contemplated, a separate ability-to-pay inquiry is required. If the accused cannot pay, the court must consider appropriate non-monetary conditions or a s 60(13)(b) guarantee; if able to pay, it must consider an appropriate sum and conditions. The new affordability record is linked to the same accused as the section 3 arrest.
 - **s 60(4):** the established statutory risk grounds prohibit release. Existing general risk predicate includes likelihood of endangering the public, the complainant or another particular person, as well as the other statutory grounds. This is not triggered merely by an allegation or by a permissive s 60(5) factor.
 - **s 60(5)(e):** DVA-specific past-conduct disposition factors are permissive and contextual; they are not automatic bail bars or mandatory findings.
 - **s 60(11B)(a)(iii):** bail disclosure now requires the court to be informed whether a DVA s 5 or s 6 protection order was issued to protect the complainant, and, if so, whether it remains in force.
@@ -22,8 +23,8 @@ The new disclosure, bail-condition and mandatory-order facts are joined to the s
 
 ## Regression coverage
 
-Positive and negative examples cover: disclosure that no order exists; disclosure of whether an existing order remains in force; legal-adviser submission and accused confirmation; victim-safety consideration in bail conditions; mandatory s 6 order issue after qualifying bail; and the exception where a DVA order already exists.
+Positive and negative examples cover: disclosure that no order exists; disclosure of whether an existing order remains in force; legal-adviser submission and accused confirmation; victim-safety consideration in bail conditions; mandatory s 6 order issue after qualifying bail; the exception where a DVA order already exists; separate ability-to-pay inquiry; non-monetary/guarantee consideration for an accused unable to pay; and appropriate monetary sum plus conditions for an accused able to pay.
 
 ## Boundaries
 
-The model represents statutory predicates and traceability, not proof that an actual protection order exists, that a particular risk threshold is established, or that the court's discretionary assessment is legally correct. It does not yet formalise the complete s 60(5) factor catalogue, s 60(2B) affordability inquiry, all s 68 cancellation grounds, or the full substantive DVA protection-order procedure. Those remain separately tracked in U-026. Independent South African legal review remains necessary.
+The model represents statutory predicates and traceability, not proof that an actual protection order exists, that a particular risk threshold is established, or that the court's discretionary assessment is legally correct. It does not yet formalise the complete s 60(5) factor catalogue, all s 68 cancellation grounds, or the full substantive DVA protection-order procedure. Those remain separately tracked in U-026. Independent South African legal review remains necessary.
