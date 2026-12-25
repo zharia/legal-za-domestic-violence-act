@@ -6603,3 +6603,8 @@ The separate ability-to-pay inquiry, unable-to-pay alternatives (non-monetary co
 ## Acceptance — CPA s 68(2) urgent DVA bail-cancellation route (25 December 2026)
 
 The urgent magistrate/peace-officer route for DVA s 7 protection-order contravention and DVA s 5/s 6 order non-disclosure passed exact-head full CI [run 51793353014](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51793353014) at verification head `7e48781d4209a442db79251e1b86405985dd2070`, including proof-hole checks, Lean build and executable model inventory. This acceptance does not close all other s 68 cancellation grounds.
+
+
+## Acceptance — CPA s 60(5)(a)–(h) permissive risk-factor catalogue (25 December 2026)
+
+The complete s 60(5)(a)–(h) factor catalogue passed exact-head full CI [run 51795039215](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51795039215) at verification head `1f9b70fefec192b86bcfa973abe810e668717dea`, including the executable model inventory. The model preserves the statutory permissive character: factors elected for consideration must be available, but the court is not compelled to consider every factor and no factor becomes an automatic bail bar.
