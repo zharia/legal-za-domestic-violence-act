@@ -1604,3 +1604,8 @@ The latest fixture correction aligns the s 5B(1)(b) route-context, affidavit and
 ## 25 December 2026 — s 5B(11)(b) status resolved
 
 The previous pending-verification status is superseded. All four s 5B(11)(b) source joins and their positive/negative regressions passed exact-head CI and executable model inventory in run [51846819425](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51846819425), head `39f123a8ab7a9b679d8f874cf5195d9a59ce6d5`. Remaining s 5B provenance work is the s 5B(11)(d) electronic-message evidence chain. U-028 remains open. These joins establish record identity continuity, not authenticity, truth or admissibility.
+
+
+## 25 December 2026 — s 5B(11)(d) electronic-message provenance resolved
+
+The earlier electronic-message provenance gap is now closed at the model level. `Section5BProviderTransmissionRecord`, `Section5BRespondentNotificationProvenanceLinked` and `Section5BNotificationFailureSourceProvenanceLinked` connect message artefact/content, provider transmission record, actual sender, direction, destination/recipient, information item and transmission time. Exact-head full CI [51847705441](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51847705441) passed on `5223b05daebfdd682d8c8d68bfd35f4f9f1a95b3`. This proves documentary continuity, not delivery/read receipt or authenticity; it does not alter the statutory offence predicate. Remaining open work: U-028 and s 5B(11)(c) varied-order source continuity.
