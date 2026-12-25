@@ -1984,3 +1984,6 @@ The first five inventory attempts failed on stale duplicate Regulation 22 source
 
 
 Regulation 21 source fixture was missing list-level source-origin/authenticity values; these are now populated. Added no-change and fabricated-notice negative regressions. Exact-head CI for the latest head remains pending.
+
+
+The corrected Reg 21/22 baseline passed exact-head CI `51865815667`. Follow-on tests for Reg 21 no-change and Reg 22 no-refund-to-State/source identity mismatches remain pending exact-head verification (`7bf0a779e19ba3704fb812d128e5fe18e492bbce`, `624417d7b329c3dcc92dbb94b3315baf483a1212`).
