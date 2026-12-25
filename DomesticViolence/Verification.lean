@@ -34327,7 +34327,8 @@ example : Section5BFailureToFurnishDocumentaryProvenanceLinked
   · simp [Section5BDirectionServiceSourceEvidenceLinked,
       section5BFailureToFurnishDocumentaryProvenanceFixture,
       section5BFailureToFurnishDirectionServiceJoin,
-      section5BFailureToFurnishDirectionServiceSource]
+      section5BFailureToFurnishDirectionServiceSource,
+      regulation15DirectionTo32ValidInPersonJoin]
 
 /-- A substituted service event cannot be used to start the offence clock. -/
 example : ¬ Section5BFailureToFurnishDocumentaryProvenanceLinked
@@ -34340,9 +34341,9 @@ example : ¬ Section5BFailureToFurnishDocumentaryProvenanceLinked
           directionServiceEventIdentity := 12
           serviceReturnEventIdentity := 12
         } } } := by
-  intro h
-  rcases h with ⟨_, _, _, _, _, hEvent, _, _⟩
-  omega
+  simp [Section5BFailureToFurnishDocumentaryProvenanceLinked,
+    section5BFailureToFurnishDocumentaryProvenanceFixture,
+    section5BFailureToFurnishDirectionServiceJoin]
 
 /-- A source-artifact copy mismatch is rejected even where the direction,
 provider, case and service-event identities remain aligned. -/
@@ -34445,6 +34446,7 @@ example : ¬ Section5BFailureToFurnishDocumentaryProvenanceLinked
     { section5BFailureToFurnishDocumentaryProvenanceFixture with
       providerResponseSource :=
         some section5BFailureToFurnishForm18ResponseSource } := by
+  intro h
   unfold Section5BFailureToFurnishDocumentaryProvenanceLinked at h
   rcases h with ⟨_, _, _, _, _, _, _, hResponsePair⟩
   simp at hResponsePair
