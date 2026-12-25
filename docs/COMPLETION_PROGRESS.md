@@ -7258,3 +7258,8 @@ Run [51852766212](https://github.com/zharia/legal-za-domestic-violence-act/actio
 ### s 5B(11)(a) fifth verification correction — 25 December 2026
 
 Run [51852993777](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51852993777) passed the full Lean build but failed executable inventory on two remaining proof issues: the chosen arithmetic tactic was unavailable in this verification context, and the electronic-service source fixture needed its shared base source fixture unfolded. Replaced the tactic with direct simplification and added the missing source fixture to the simp set. Correction commit: `8a81628232df998c3e002f520cb24abf66597759`. Exact-head CI pending.
+
+
+### s 5B(11)(a) sixth verification correction — 25 December 2026
+
+Run [51853243808](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51853243808) passed the full Lean build and all other inventory checks but left one negative service-event proof open. The proof had unfolded the composite but the simplifier did not close the impossible equality; replaced that step with direct equality elimination (`cases hEvent`). Correction commit: `ee507d83e57cae7016539be821d5690eba963cc1`. Exact-head CI pending.
