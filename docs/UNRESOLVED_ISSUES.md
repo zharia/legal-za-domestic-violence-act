@@ -747,7 +747,7 @@ Disposition: resolved narrowly. Exact-head CI passed in [run 51386327020](https:
 Authentication, admissibility, truth, evidential weight and final findings are not additional elements imposed by the cited DVA provisions. The model does not infer them from identity equality, receipt or record inclusion. No general law-of-evidence model is added. U-087 is **RESOLVED for the DVA statutory lifecycle**; external evidence law and real-world source authentication remain outside this Act-specific increment. U-082 separately remains open for real-world document-universe assurance, repository/directive operation and s 6A commencement.
 
 
-## U-088 — Child identity continuity across section 5(1A) investigation routes
+## U-088 — Child identity continuity across section 5(1A) investigation routes — RESOLVED (bounded DVA consumers)
 
 **Severity:** Medium  
 **Category:** A5 definition-use / actor and subject identity  
