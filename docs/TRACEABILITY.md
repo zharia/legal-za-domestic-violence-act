@@ -3121,3 +3121,6 @@ Regulation 33 conditional related-order provenance now requires document/artifac
 
 
 Regulation 33 initial source packet passed exact-head CI `51861627601`; the follow-up conditional related-order completeness refinement remains pending in `51861747009`.
+
+
+Regulation 33 `Regulation33RegisterSourceEvidenceLinked` accepted by exact-head full CI `51861747009`, including conditional related-order completeness and the explicit no-order route.
