@@ -306,3 +306,5 @@ For AR-079–AR-081, explicit projection theorems now expose the incorporated s 
 
 
 The identity-complete s 17(3) wrapper required a declaration-order correction: it now follows the underlying actor-route link definition. Exact-head verification of the corrected code remains pending; no legal element or actor identity condition changed.
+
+The identity-complete s 17(3) route now also proves that actor-specific penalty selection uses the same actor class as the underlying s 5B(11) offence. Exact-head CI for this addition is pending.
