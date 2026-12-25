@@ -109,7 +109,7 @@ def CPASection60_11B_DisclosureCompliant
 
 /-- The expanded disclosure record is bound to the same accused identity as
 the DVA section 3 arrest execution and the existing bail-path model. -/
-/-- The earlier DVA-only record remains a legacy consumer inside the
+/- The earlier DVA-only record remains a legacy consumer inside the
 existing bail-link aggregate. This equivalence guard prevents the expanded
 record and legacy record from silently asserting different values for their
 overlapping facts. The four correctional-status disclosures refine the
