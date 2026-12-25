@@ -1,4 +1,10 @@
-## Latest formalisation increment — section 18B(2)(e) functionary-duty components (25 December 2026)
+## Latest formalisation increment — section 18B(2)(f)–(g) shelter service-scope coverage (25 December 2026)
+
+Replaced the opaque shelter-governance booleans with typed service-scope records. Every service scope named in the directive must have at least one specified standard and one specified minimum condition; records cannot be attached to unrelated scopes. Designation remains a separate limb. No accreditation threshold or substantive service criterion is invented. Positive and adversarial regressions added. Exact-head full CI pending.
+
+Source note: [section 18B(2)(f)–(g) shelter service-scope coverage](source/section-18b-2-f-g-shelter-service-scope-coverage-2026-12-25.md).
+
+## Previous formalisation increment — section 18B(2)(e) functionary-duty components (25 December 2026)
 
 The registered s 2A(2) functionary duty is now decomposed into nine education topics, each mapped to the corresponding Section2AReportFacts field. A theorem establishes that s 2A compliance entails every listed mandatory component. The discretionary further-services limb is deliberately excluded from the mandatory-duty list. Exact-head full CI pending.
 

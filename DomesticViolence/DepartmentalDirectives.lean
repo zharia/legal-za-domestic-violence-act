@@ -639,17 +639,57 @@ def Section18BPublicEducationComplete (f : Section18BPublicEducation) : Prop :=
   Section18BFunctionaryObligationCoverageComplete f.functionaryObligationAnchorsExplained ∧
   Section18BFunctionaryDutyCoverageComplete f.functionaryDutiesExplained
 
-/-- Sections 18B(2)(f)–(g): shelter designation and standards/minimum
-conditions for provision of services in accredited shelters are distinct. -/
+/-- A service-scope identity is a correlation key supplied by the
+directive model. It does not define a service or certify real-world delivery. -/
+structure Section18BShelterServiceStandard where
+  serviceScopeIdentity : Nat
+  standardIdentity : Nat
+  contentSpecified : Bool
+
+/-- Minimum conditions are separate from standards because s 18B(2)(g)
+expressly requires both. -/
+structure Section18BShelterMinimumCondition where
+  serviceScopeIdentity : Nat
+  conditionIdentity : Nat
+  contentSpecified : Bool
+
+/-- Every service scope identified by the directive has at least one
+specified standard, and no standard is attached to an unrelated scope. -/
+def Section18BShelterStandardsComplete
+    (serviceScopes : List Nat)
+    (standards : List Section18BShelterServiceStandard) : Prop :=
+  serviceScopes ≠ [] ∧
+    standards.all (fun standard =>
+      standard.contentSpecified &&
+        decide (standard.serviceScopeIdentity ∈ serviceScopes)) = true ∧
+    serviceScopes.all (fun scope =>
+      decide (scope ∈ standards.map Section18BShelterServiceStandard.serviceScopeIdentity)) = true
+
+/-- Every service scope identified by the directive has at least one
+specified minimum condition, with no orphan condition records. -/
+def Section18BShelterMinimumConditionsComplete
+    (serviceScopes : List Nat)
+    (conditions : List Section18BShelterMinimumCondition) : Prop :=
+  serviceScopes ≠ [] ∧
+    conditions.all (fun condition =>
+      condition.contentSpecified &&
+        decide (condition.serviceScopeIdentity ∈ serviceScopes)) = true ∧
+    serviceScopes.all (fun scope =>
+      decide (scope ∈ conditions.map Section18BShelterMinimumCondition.serviceScopeIdentity)) = true
+
+/-- Sections 18B(2)(f)–(g): designation of accredited shelters, service
+standards and minimum conditions are represented as distinct obligations.
+No substantive service catalogue or accreditation threshold is invented. -/
 structure Section18BShelterGovernance where
   designationOfAccreditedSheltersSpecified : Prop
-  standardsForAccreditedShelterServicesSpecified : Prop
-  minimumConditionsForAccreditedShelterServicesSpecified : Prop
+  serviceScopeIdentities : List Nat
+  serviceStandards : List Section18BShelterServiceStandard
+  minimumConditions : List Section18BShelterMinimumCondition
 
 def Section18BShelterGovernanceComplete (f : Section18BShelterGovernance) : Prop :=
   f.designationOfAccreditedSheltersSpecified ∧
-  f.standardsForAccreditedShelterServicesSpecified ∧
-  f.minimumConditionsForAccreditedShelterServicesSpecified
+    Section18BShelterStandardsComplete f.serviceScopeIdentities f.serviceStandards ∧
+    Section18BShelterMinimumConditionsComplete f.serviceScopeIdentities f.minimumConditions
 
 /-- Section 18B(2)(h): the directives must prescribe how risk assessment is
 conducted in respect of a complainant for provision/referral of further services. -/

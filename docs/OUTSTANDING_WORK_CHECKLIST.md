@@ -2458,3 +2458,7 @@ The registered s 2A(2) functionary duty is decomposed into nine mandatory educat
 ## Section 18B(2)(e) functionary-duty proof correction — 25 December 2026
 
 The first exact-head build of the new Section18BFunctionaryDuty-to-Section2AReport link succeeded, but the executable model inventory exposed a theorem proof that did not project the nine conjuncts of Section2ACompliant into the duty-specific goals. The proof now destructures the established statutory conjunction once and discharges each constructor case from its corresponding fact. No duty has been added or removed; the optional further-services limb remains outside the mandatory list. Exact-head full CI pending.
+
+## Section 18B(2)(f)–(g) — accredited-shelter service-scope coverage (25 December 2026)
+
+Replaced the opaque shelter-governance propositions with typed service-scope, service-standard and minimum-condition records. Every identified service scope requires at least one specified standard and one specified minimum condition, with no orphan records. Designation remains independent. No substantive service criteria or accreditation thresholds are invented. Positive and negative regressions added. Exact-head full CI pending. Source: `source/section-18b-2-f-g-shelter-service-scope-coverage-2026-12-25.md`.

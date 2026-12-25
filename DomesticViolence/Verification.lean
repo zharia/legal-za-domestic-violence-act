@@ -12542,8 +12542,11 @@ def section18bTestOperationalContent : Section18BOperationalContent :=
       functionaryDutiesExplained := section18BRequiredFunctionaryDuties }
     shelterGovernance := {
       designationOfAccreditedSheltersSpecified := True
-      standardsForAccreditedShelterServicesSpecified := True
-      minimumConditionsForAccreditedShelterServicesSpecified := True }
+      serviceScopeIdentities := [501]
+      serviceStandards := [
+        { serviceScopeIdentity := 501, standardIdentity := 601, contentSpecified := true }]
+      minimumConditions := [
+        { serviceScopeIdentity := 501, conditionIdentity := 701, contentSpecified := true }] }
     riskAssessment := {
       mannerOfRiskAssessmentSpecified := True
       riskAssessmentInRespectOfComplainantSpecified := True
@@ -12828,13 +12831,67 @@ example : ¬ Section18BRiskAssessmentComplete {
     furtherServicesReferralSpecified := False } := by
   simp [Section18BRiskAssessmentComplete]
 
-/-- Missing minimum shelter-service conditions defeats s 18B(2)(g)
-content. -/
-example : ¬ Section18BOperationalContentComplete
-    { section18bTestOperationalContent with
-      shelterGovernance := {
-        section18bTestOperationalContent.shelterGovernance with
-        minimumConditionsForAccreditedShelterServicesSpecified := False } } := by
+/-- A service scope without a specified standard is incomplete. -/
+example : ¬ Section18BShelterGovernanceComplete {
+    designationOfAccreditedSheltersSpecified := True
+    serviceScopeIdentities := [501]
+    serviceStandards := []
+    minimumConditions := [
+      { serviceScopeIdentity := 501, conditionIdentity := 701, contentSpecified := true }] } := by
+  simp [Section18BShelterGovernanceComplete,
+    Section18BShelterStandardsComplete, Section18BShelterMinimumConditionsComplete]
+
+/-- A service scope without a specified minimum condition is incomplete. -/
+example : ¬ Section18BShelterGovernanceComplete {
+    designationOfAccreditedSheltersSpecified := True
+    serviceScopeIdentities := [501]
+    serviceStandards := [
+      { serviceScopeIdentity := 501, standardIdentity := 601, contentSpecified := true }]
+    minimumConditions := [] } := by
+  simp [Section18BShelterGovernanceComplete,
+    Section18BShelterStandardsComplete, Section18BShelterMinimumConditionsComplete]
+
+/-- A standard attached to an unrelated scope cannot satisfy the scope
+identified by the directive. -/
+example : ¬ Section18BShelterGovernanceComplete {
+    designationOfAccreditedSheltersSpecified := True
+    serviceScopeIdentities := [501]
+    serviceStandards := [
+      { serviceScopeIdentity := 999, standardIdentity := 601, contentSpecified := true }]
+    minimumConditions := [
+      { serviceScopeIdentity := 501, conditionIdentity := 701, contentSpecified := true }] } := by
+  simp [Section18BShelterGovernanceComplete,
+    Section18BShelterStandardsComplete, Section18BShelterMinimumConditionsComplete]
+
+/-- An identified standard with unspecified content is insufficient. -/
+example : ¬ Section18BShelterGovernanceComplete {
+    designationOfAccreditedSheltersSpecified := True
+    serviceScopeIdentities := [501]
+    serviceStandards := [
+      { serviceScopeIdentity := 501, standardIdentity := 601, contentSpecified := false }]
+    minimumConditions := [
+      { serviceScopeIdentity := 501, conditionIdentity := 701, contentSpecified := true }] } := by
+  simp [Section18BShelterGovernanceComplete,
+    Section18BShelterStandardsComplete, Section18BShelterMinimumConditionsComplete]
+
+/-- Complete service records cannot substitute for the separate shelter
+designation limb. -/
+example : ¬ Section18BShelterGovernanceComplete {
+    designationOfAccreditedSheltersSpecified := False
+    serviceScopeIdentities := [501]
+    serviceStandards := [
+      { serviceScopeIdentity := 501, standardIdentity := 601, contentSpecified := true }]
+    minimumConditions := [
+      { serviceScopeIdentity := 501, conditionIdentity := 701, contentSpecified := true }] } := by
+  simp [Section18BShelterGovernanceComplete,
+    Section18BShelterStandardsComplete, Section18BShelterMinimumConditionsComplete]
+
+/-- The complete fixture satisfies both shelter governance limbs. -/
+example : Section18BShelterGovernanceComplete
+    section18bTestOperationalContent.shelterGovernance := by
+  simp [Section18BShelterGovernanceComplete,
+    Section18BShelterStandardsComplete, Section18BShelterMinimumConditionsComplete,
+    section18bTestOperationalContent]
   simp [Section18BOperationalContentComplete,
     Section18BVulnerableServicesComplete, Section18BAdultServicesComplete,
     Section18BSceneAssistanceComplete, section18bTestSceneAssistanceComplete,
