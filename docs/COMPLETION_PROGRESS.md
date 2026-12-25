@@ -7001,3 +7001,6 @@ Added a typed original-order/variation-order source and an identity-bound remova
 ## 25 December 2026 — Section 5B(11)(a) provider and actor identity
 
 Added an identity-bound failure-to-furnish contract that links the provider named in the direction to the provider actually served and the provider whose five/ten ordinary-court-day response is assessed. It also binds the offence actor to that provider, distinguishing a provider actor from an employee with an evidenced employer relationship. The new s 17(3) projection consumes this identity-bound predicate. Positive provider/employee and negative provider mismatch/unlinked employee regressions added. Exact-head Lean build passed; executable model inventory remains in progress in [run 51837372543](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51837372543). This is not yet accepted.
+
+
+**Section 5B(11)(a) verification acceptance — 25 December 2026:** exact-head full CI [51837372543](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51837372543) passed for code head `90576f354a81a73c82ec4e1c08abcea491e249f2`. The provider/service/actor identity-bound s 17(3) route passed full Lean build and executable model inventory. U-028 remains open for source-document provenance, external calendar evidence and complete scenario assurance.
