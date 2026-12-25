@@ -30567,7 +30567,8 @@ example : CPA50PostArrestProcedureCompliant
       releasedBeforeCourt := True
       earlyReleaseBasis := some .noChargeToBeBrought } := by
   simp [CPA50PostArrestProcedureCompliant,
-    CPA50InitialPostArrestCompliant,
+    CPA50EarlyReleaseRequiresFirstAppearance, CPA50FirstAppearanceCompliant,
+    CPA50WithinOrdinaryCourtHours, CPA50InitialPostArrestCompliant,
     CPA50Schedule6BailForumCompliant, CPA50BailPostponementCompliant,
     CPA50EarlyReleaseRequiresFirstAppearance, CPA50FirstAppearanceCompliant,
     CPA50WithinOrdinaryCourtHours, section3TestCPA50PostArrestFacts]
@@ -30578,7 +30579,8 @@ example : CPA50PostArrestProcedureCompliant
       releasedBeforeCourt := True
       earlyReleaseBasis := some .bailUnderSection59 } := by
   simp [CPA50PostArrestProcedureCompliant,
-    CPA50InitialPostArrestCompliant,
+    CPA50EarlyReleaseRequiresFirstAppearance, CPA50FirstAppearanceCompliant,
+    CPA50WithinOrdinaryCourtHours, CPA50InitialPostArrestCompliant,
     CPA50Schedule6BailForumCompliant, CPA50BailPostponementCompliant,
     CPA50EarlyReleaseRequiresFirstAppearance, CPA50FirstAppearanceCompliant,
     CPA50WithinOrdinaryCourtHours, section3TestCPA50PostArrestFacts]
@@ -30589,7 +30591,8 @@ example : CPA50PostArrestProcedureCompliant
       releasedBeforeCourt := True
       earlyReleaseBasis := some .bailUnderSection59A } := by
   simp [CPA50PostArrestProcedureCompliant,
-    CPA50InitialPostArrestCompliant,
+    CPA50EarlyReleaseRequiresFirstAppearance, CPA50FirstAppearanceCompliant,
+    CPA50WithinOrdinaryCourtHours, CPA50InitialPostArrestCompliant,
     CPA50Schedule6BailForumCompliant, CPA50BailPostponementCompliant,
     CPA50EarlyReleaseRequiresFirstAppearance, CPA50FirstAppearanceCompliant,
     CPA50WithinOrdinaryCourtHours, section3TestCPA50PostArrestFacts]
@@ -30600,7 +30603,8 @@ example : CPA50PostArrestProcedureCompliant
       releasedBeforeCourt := True
       earlyReleaseBasis := some .warningUnderSection72 } := by
   simp [CPA50PostArrestProcedureCompliant,
-    CPA50InitialPostArrestCompliant,
+    CPA50EarlyReleaseRequiresFirstAppearance, CPA50FirstAppearanceCompliant,
+    CPA50WithinOrdinaryCourtHours, CPA50InitialPostArrestCompliant,
     CPA50Schedule6BailForumCompliant, CPA50BailPostponementCompliant,
     CPA50EarlyReleaseRequiresFirstAppearance, CPA50FirstAppearanceCompliant,
     CPA50WithinOrdinaryCourtHours, section3TestCPA50PostArrestFacts]
@@ -30611,7 +30615,8 @@ example : CPA50PostArrestProcedureCompliant
       releasedBeforeCourt := True
       earlyReleaseBasis := some .writtenNoticeUnderSection56 } := by
   simp [CPA50PostArrestProcedureCompliant,
-    CPA50InitialPostArrestCompliant,
+    CPA50EarlyReleaseRequiresFirstAppearance, CPA50FirstAppearanceCompliant,
+    CPA50WithinOrdinaryCourtHours, CPA50InitialPostArrestCompliant,
     CPA50Schedule6BailForumCompliant, CPA50BailPostponementCompliant,
     CPA50EarlyReleaseRequiresFirstAppearance, CPA50FirstAppearanceCompliant,
     CPA50WithinOrdinaryCourtHours, section3TestCPA50PostArrestFacts]
@@ -30622,7 +30627,8 @@ example : ¬ CPA50PostArrestProcedureCompliant
       releasedBeforeCourt := True
       earlyReleaseBasis := none } := by
   simp [CPA50PostArrestProcedureCompliant,
-    CPA50InitialPostArrestCompliant,
+    CPA50EarlyReleaseRequiresFirstAppearance, CPA50FirstAppearanceCompliant,
+    CPA50WithinOrdinaryCourtHours, CPA50InitialPostArrestCompliant,
     CPA50Schedule6BailForumCompliant, CPA50BailPostponementCompliant,
     CPA50EarlyReleaseRequiresFirstAppearance, CPA50FirstAppearanceCompliant,
     CPA50WithinOrdinaryCourtHours, section3TestCPA50PostArrestFacts]
@@ -30633,7 +30639,8 @@ example : ¬ CPA50PostArrestProcedureCompliant
       releasedBeforeCourt := False
       earlyReleaseBasis := some .bailUnderSection59 } := by
   simp [CPA50PostArrestProcedureCompliant,
-    CPA50InitialPostArrestCompliant,
+    CPA50EarlyReleaseRequiresFirstAppearance, CPA50FirstAppearanceCompliant,
+    CPA50WithinOrdinaryCourtHours, CPA50InitialPostArrestCompliant,
     CPA50Schedule6BailForumCompliant, CPA50BailPostponementCompliant,
     CPA50EarlyReleaseRequiresFirstAppearance, CPA50FirstAppearanceCompliant,
     CPA50WithinOrdinaryCourtHours, section3TestCPA50PostArrestFacts]
@@ -30814,7 +30821,8 @@ example : CPA50PostArrestProcedureCompliant
       releasedBeforeCourt := True
       earlyReleaseBasis := some .bailUnderOtherLaw } := by
   simp [CPA50PostArrestProcedureCompliant,
-    CPA50InitialPostArrestCompliant,
+    CPA50EarlyReleaseRequiresFirstAppearance, CPA50FirstAppearanceCompliant,
+    CPA50WithinOrdinaryCourtHours, CPA50InitialPostArrestCompliant,
     CPA50Schedule6BailForumCompliant, CPA50BailPostponementCompliant,
     CPA50EarlyReleaseRequiresFirstAppearance, CPA50FirstAppearanceCompliant,
     CPA50WithinOrdinaryCourtHours, section3TestCPA50PostArrestFacts]
@@ -30825,7 +30833,8 @@ example : CPA50PostArrestProcedureCompliant
       releasedBeforeCourt := True
       earlyReleaseBasis := some .warningUnderOtherLaw } := by
   simp [CPA50PostArrestProcedureCompliant,
-    CPA50InitialPostArrestCompliant,
+    CPA50EarlyReleaseRequiresFirstAppearance, CPA50FirstAppearanceCompliant,
+    CPA50WithinOrdinaryCourtHours, CPA50InitialPostArrestCompliant,
     CPA50Schedule6BailForumCompliant, CPA50BailPostponementCompliant,
     CPA50EarlyReleaseRequiresFirstAppearance, CPA50FirstAppearanceCompliant,
     CPA50WithinOrdinaryCourtHours, section3TestCPA50PostArrestFacts]
@@ -30836,7 +30845,8 @@ example : CPA50PostArrestProcedureCompliant
       releasedBeforeCourt := True
       earlyReleaseBasis := some .writtenNoticeUnderOtherLaw } := by
   simp [CPA50PostArrestProcedureCompliant,
-    CPA50InitialPostArrestCompliant,
+    CPA50EarlyReleaseRequiresFirstAppearance, CPA50FirstAppearanceCompliant,
+    CPA50WithinOrdinaryCourtHours, CPA50InitialPostArrestCompliant,
     CPA50Schedule6BailForumCompliant, CPA50BailPostponementCompliant,
     CPA50EarlyReleaseRequiresFirstAppearance, CPA50FirstAppearanceCompliant,
     CPA50WithinOrdinaryCourtHours, section3TestCPA50PostArrestFacts]
@@ -30874,7 +30884,29 @@ def section3TestCPASection60BailLink : Section3CPASection60BailLink :=
       pastConductShowsDispositionToOffendAgainstPersonInDomesticRelationship := True
       pastConductShowsDispositionToCommitDVASection17_1aOffence := False
       courtTakesDomesticRelationshipDispositionIntoAccount := False
-      courtTakesSection17_1aDispositionIntoAccount := False } }
+      courtTakesSection17_1aDispositionIntoAccount := False }
+    priorOrderDisclosure := {
+      accusedIdentity := 44
+      bailProceedings := True
+      DVASection5Or6OrderIssuedToProtectComplainant := True
+      orderRemainsInForce := True
+      courtInformedWhetherOrderWasIssued := True
+      courtInformedWhetherOrderRemainsInForce := True
+      legalAdviserSubmittedInformationOnAccusedBehalf := True
+      accusedRequiredToConfirmOrDenyInformation := True }
+    bailConditions := {
+      accusedIdentity := 44
+      bailConditionImposed := True
+      courtConsidersConditionInInterestsOfJustice := True
+      complainantSafetyRelevantToConditionDecision := True
+      complainantSafetyIncludedInInterestsOfJusticeAssessment := True }
+    protectionOrderOnBail := {
+      accusedIdentity := 44
+      bailGranted := True
+      offenceAllegedlyCommittedAgainstPersonInDomesticRelationship := True
+      DVAProtectionOrderAlreadyIssuedAgainstAccused := False
+      courtEnquiryHeld := True
+      section6ProtectionOrderIssuedAgainstAccused := True } }
 
 example : Section3CPASection60BailLinkedCompliant
     section3TestCPASection60BailLink := by
@@ -30887,12 +30919,19 @@ example : Section3CPASection60BailLinkedCompliant
       section3TestPeaceOfficerArrestLink,
       IsDvaPeaceOfficer, OpenTexturedEvidenceBasis.Supported]
   exact ⟨hExecution, by rfl, by rfl, by rfl, by rfl,
+    by rfl, by rfl, by rfl,
     by simp [CPASection60SafetyConsiderationsCompliant,
       section3TestCPASection60BailLink],
     by simp [CPASection60Schedule6BailCompliant,
       section3TestCPASection60BailLink],
     by simp [CPASection60BailGrantCompliant,
       CPASection60InterestsOfJusticeProhibitRelease,
+      section3TestCPASection60BailLink],
+    by simp [CPASection60DVAPriorOrderDisclosureCompliant,
+      section3TestCPASection60BailLink],
+    by simp [CPASection60DVABailConditionCompliant,
+      section3TestCPASection60BailLink],
+    by simp [CPASection60DVAProtectionOrderOnBailCompliant,
       section3TestCPASection60BailLink]⟩
 
 /-- Available pre-trial services reports must be considered under s 60(2A)(a). -/
