@@ -1184,3 +1184,7 @@ The clerk's capture of the return of service on the no-interim-order route is no
 ## A5 increment — section 5 capture consumers verified (25 December 2026)
 
 The three distinct section 5 capture events are now linked to the defined capture term: s 5(3)(c) interim-order capture, s 5(4)(c) no-interim service-return capture, and s 5(5)(b) anticipated-return notice capture. Exact-head full CI passed in runs [51689552942](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51689552942), [51690043788](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51690043788) and [51689929455](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51689929455). The identified model consumer layer for ss 4, 4A, 5 and 6 is now implemented. U-082 remains open for real-world inventory completeness, evidence provenance and s 6A commencement/operability evidence.
+
+## Section 18B(2)(e) functionary-duty proof correction — 25 December 2026
+
+The first exact-head build of the new Section18BFunctionaryDuty-to-Section2AReport link succeeded, but the executable model inventory exposed a theorem proof that did not project the nine conjuncts of Section2ACompliant into the duty-specific goals. The proof now destructures the established statutory conjunction once and discharges each constructor case from its corresponding fact. No duty has been added or removed; the optional further-services limb remains outside the mandatory list. Exact-head full CI pending.

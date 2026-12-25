@@ -2454,3 +2454,7 @@ Public education now includes the current Whole-Act register's functionary-duty 
 ## Section 18B(2)(e) — section 2A(2) functionary-duty components (25 December 2026)
 
 The registered s 2A(2) functionary duty is decomposed into nine mandatory education topics mapped to Section2AReportFacts. A theorem links s 2A compliance to all nine. The discretionary further-services limb remains outside the mandatory list. Positive/negative coverage regressions added. Exact-head full CI pending. The broader Act-wide functionary-obligation catalogue remains open. Source: `source/section-18b-2-e-functionary-duty-components-2026-12-25.md`.
+
+## Section 18B(2)(e) functionary-duty proof correction — 25 December 2026
+
+The first exact-head build of the new Section18BFunctionaryDuty-to-Section2AReport link succeeded, but the executable model inventory exposed a theorem proof that did not project the nine conjuncts of Section2ACompliant into the duty-specific goals. The proof now destructures the established statutory conjunction once and discharges each constructor case from its corresponding fact. No duty has been added or removed; the optional further-services limb remains outside the mandatory list. Exact-head full CI pending.

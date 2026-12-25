@@ -574,10 +574,12 @@ def Section18BFunctionaryDutySatisfiedBySection2AReport
 theorem section18b_functionary_duty_components_follow_section2a_compliance
     (facts : Section2AReportFacts) (h : Section2ACompliant facts) :
     ∀ duty, Section18BFunctionaryDutySatisfiedBySection2AReport facts duty := by
+  rcases h with ⟨hFunctionary, hCourse, hEvaluated, hGrounds, hDelay,
+    hForm, hReasons, hSubmission, hRisk⟩
   intro duty
   cases duty <;>
-    simp [Section18BFunctionaryDutySatisfiedBySection2AReport,
-      Section2ACompliant] at h ⊢
+    simp [Section18BFunctionaryDutySatisfiedBySection2AReport] <;>
+    assumption
 
 /-- The complaint-subject labels in s 18B(2)(e) are linked to the
 corresponding statutory qualification predicates. The three classes are

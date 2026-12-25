@@ -6188,3 +6188,7 @@ The public-education structure now carries the current Whole-Act catalogue's fun
 ## Section 18B(2)(e) — section 2A(2) functionary-duty components (25 December 2026)
 
 The public-education model now enumerates nine mandatory components of the section 2A(2) functionary route and maps each to Section2AReportFacts. Section2ACompliant entails each component. The discretionary further-services limb is not misclassified as mandatory. Exact-head full CI pending; Whole-Act catalogue completeness remains open. Source: `source/section-18b-2-e-functionary-duty-components-2026-12-25.md`.
+
+## Section 18B(2)(e) functionary-duty proof correction — 25 December 2026
+
+The first exact-head build of the new Section18BFunctionaryDuty-to-Section2AReport link succeeded, but the executable model inventory exposed a theorem proof that did not project the nine conjuncts of Section2ACompliant into the duty-specific goals. The proof now destructures the established statutory conjunction once and discharges each constructor case from its corresponding fact. No duty has been added or removed; the optional further-services limb remains outside the mandatory list. Exact-head full CI pending.
