@@ -3665,3 +3665,10 @@ Add a source-evidence layer that separately identifies the Form 34 affidavit and
 - [x] Preserve the no-corresponding-act route without inventing a transitional act.
 - [x] Assert Regulation 37 commencement date 2023-04-14.
 - [ ] Exact-head CI for `2497b35b6d3926072537eff3d3e43d363e8bf261`.
+
+
+### Accepted R — Regulation 34
+
+- [x] Corrected source suite and explicit no-order path passed exact-head CI `51862624419`.
+- [x] Order/cost/means identity-to-document/artifact/court-record correspondence passed `51862775542`.
+- [x] Three negative court-record identity substitutions passed `51862823345`.
