@@ -29767,6 +29767,37 @@ example : ¬ Regulation22RefundSourceEvidenceLinked
     regulation22ValidRefundJoin, regulation22ValidRefundSource,
     regulation22ValidRefundPaymentSource]
 
+def regulation21NoChangeProviderListJoin : Regulation21ProviderListJoin :=
+  { regulation21ValidProviderListJoin with
+    providerList := {
+      regulation21ValidProviderList with
+      providerParticularsChanged := False
+      providerNotifiesCommunicationsDGInWritingOfChangedParticulars := False
+    } }
+
+def regulation21NoChangeProviderListSource : Regulation21ProviderListSourceEvidence :=
+  { regulation21ValidProviderListSource with
+    providerChangeNoticeIdentity := none
+    providerChangeNoticeArtifactIdentity := none
+    providerChangeNoticeProviderIdentity := none
+    changedParticularsIdentity := none
+    providerChangeNoticeRecordedInWriting := False
+    changeNoticeSourceOriginRecorded := False
+    changeNoticeAuthenticityAssessmentRecorded := False
+    changeNoticeArtifactMatchesRecord := False }
+
+example : Regulation21ProviderListSourceEvidenceLinked
+    regulation21NoChangeProviderListJoin
+    regulation21NoChangeProviderListSource := by
+  simp [Regulation21ProviderListSourceEvidenceLinked,
+    Regulation21ProviderListJoinCompliant,
+    Regulation21ProviderListIdentityLinked, Regulation21Compliant,
+    Section5BProviderListCompliant,
+    regulation21NoChangeProviderListJoin,
+    regulation21NoChangeProviderListSource,
+    regulation21ValidProviderListJoin, regulation21ValidProviderList,
+    regulation21ValidProviderListSource]
+
 /-! ## Regulation 23 final-order and Regulation 32 service regressions -/
 
 def regulation23ValidInterimOrder : Regulation23FinalProtectionOrder :=
