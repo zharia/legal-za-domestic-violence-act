@@ -1,5 +1,9 @@
 # Outstanding work checklist — Domestic Violence Act formalisation
 
+## Latest B1 tranche — section 1 “disclose by means of an electronic communications service” hierarchy (25 December 2026)
+
+Validated the canonical definition parent DVA:s1-def:L168:disclose-by-means-of-an-electronic-communications-service and its three enacted paragraph children. The service condition applies to all routes; the view/copy/download accessibility condition applies only to storage and link routes. Existing exact Gazette collation is reused; no Lean code or CI claim is added. Source note: source/b1-primary-source-reconciliation-section-1-electronic-disclosure-2026-12-25.md.
+
 ## Latest B1 tranche — section 1 “damage to property” parent/child validation (25 December 2026)
 
 Validated the canonical parent DVA:s1-def:L159:damage-to-property and its two enacted paragraph children: (a) wilful damage/destruction and (b) threats to damage/destroy. The shared complainant/property nexus remains a parent-level continuation applying to both; no extra source child is invented. Existing exact Gazette collation is reused; no Lean code or CI claim is added. Source note: source/b1-primary-source-reconciliation-section-1-damage-to-property-2026-12-25.md.

@@ -2379,3 +2379,7 @@ The three distinct section 5 capture events now have document-specific links: in
 ## B1 source hierarchy — section 1 “damage to property” (25 December 2026)
 
 The canonical definition parent DVA:s1-def:L159:damage-to-property has two validated paragraph children: wilful damage/destruction and threats to damage/destroy. The shared property-nexus text remains a parent-level continuation and applies to both. Existing exact Gazette collation records no wording discrepancy. Source note: source/b1-primary-source-reconciliation-section-1-damage-to-property-2026-12-25.md. This is a source-hierarchy validation only; no new Lean verification is claimed.
+
+## B1 source hierarchy — section 1 electronic-disclosure definition (25 December 2026)
+
+The canonical parent DVA:s1-def:L168:disclose-by-means-of-an-electronic-communications-service has three validated paragraph children: direct sending, storage and link provision. The service condition applies to all; view/copy/download accessibility applies only to the storage and link routes. Existing exact Gazette collation records no transcription discrepancy. Source note: source/b1-primary-source-reconciliation-section-1-electronic-disclosure-2026-12-25.md. This is a source-hierarchy validation only; no new Lean verification is claimed.

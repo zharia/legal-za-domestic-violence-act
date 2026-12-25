@@ -6046,3 +6046,7 @@ The s 5(5)(b) anticipated-return notice capture link passed exact-head full CI [
 ## B1 — Section 1 “damage to property” hierarchy validated (25 December 2026)
 
 The definition parent DVA:s1-def:L159:damage-to-property is validated with two enacted paragraph children: paragraph (a) actual wilful damage/destruction and paragraph (b) threats. The concluding property nexus is retained as an unnumbered parent-level continuation applying to both alternatives. Existing exact Gazette collation and image-review record were reused; no Lean code changed and no fresh CI claim is made. Source note: source/b1-primary-source-reconciliation-section-1-damage-to-property-2026-12-25.md.
+
+## B1 — Section 1 electronic-disclosure definition hierarchy validated (25 December 2026)
+
+The definition parent DVA:s1-def:L168:disclose-by-means-of-an-electronic-communications-service is validated with three enacted paragraph children: direct sending, storage, and making available a link to stored content. The service condition applies to all three; the view/copy/download condition applies only to storage and link. Existing exact Gazette collation and page-image coverage record were reused. The existing ElectronicDisclosureFacts / IsDvaElectronicDisclosure model and s 5B consumer remain unchanged; no new Lean verification is claimed. Source note: source/b1-primary-source-reconciliation-section-1-electronic-disclosure-2026-12-25.md.
