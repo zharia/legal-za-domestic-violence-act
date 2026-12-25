@@ -1531,3 +1531,5 @@ Regulation 24 alternative-service source predicate was moved below `Regulation24
 Regulation 24 alternative-source negative coverage now rejects Form 40 repository artifact substitution, Form 42 court-record artifact substitution and requester-notification record substitution, in addition to wrong service requester. Current code head `09518031d935a6883bb83c7ff5fb597200d14e55`; exact-head CI pending.
 
 Regulation 24 alternative-source field names corrected to the actual Regulation 24 identity link (notice-based case/order/party/requester identities, not Regulation 23's order-based fields). Current head `8da38efadc7580051d4847bfc3ad69bb091f3b30`; exact-head CI pending.
+
+Regulation 24 source identity tightened: Form 41 document identity must equal the alternative request identity; Form 42 document identity must equal the alternative order identity. Fixture updated accordingly. Code head `d26f678a542111d2f8fba7a5a90381a8c7e0007a`; exact-head CI pending.
