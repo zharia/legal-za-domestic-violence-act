@@ -610,6 +610,62 @@ def Section8WarrantCourtDefinitionLinkedCompliant
         link.warrantOrderCourtIdentity = link.qualificationCourtIdentity ∧
         IsDvaCourt link.courtQualification))
 
+/-- A protection-order record is qualified against the section 1 context
+rule. Interim orders belong to the s 5 context; final orders belong to the
+s 6 context, where an interim order is expressly excluded. -/
+structure DvaProtectionOrderDefinitionLink where
+  order : ProtectionOrder
+  assessment : ProtectionOrderDefinitionAssessment
+  assessmentOrderIdentity : OrderId
+
+def DvaProtectionOrderDefinitionLinked
+    (link : DvaProtectionOrderDefinitionLink) : Prop :=
+  link.order.issued ∧
+  link.assessmentOrderIdentity = link.order.id ∧
+  IsDvaProtectionOrder link.assessment ∧
+  match link.order.kind with
+  | .interim =>
+      link.assessment.issuedUnderSection5 ∧
+      ¬ link.assessment.issuedUnderSection6 ∧
+      link.assessment.interimProtectionOrder ∧
+      ¬ link.assessment.termUsedInSection6
+  | .final =>
+      link.assessment.issuedUnderSection6 ∧
+      ¬ link.assessment.issuedUnderSection5 ∧
+      ¬ link.assessment.interimProtectionOrder ∧
+      link.assessment.termUsedInSection6
+
+/-- Section 8(1): the warrant is joined to the same issued protection order
+whose context-sensitive section 1 qualification is being asserted. -/
+structure Section8WarrantProtectionOrderDefinitionLink where
+  courtLink : Section8WarrantCourtDefinitionLink
+  orderLink : DvaProtectionOrderDefinitionLink
+  protectionOrderIdentity : OrderId
+  warrantOrderIdentity : OrderId
+
+def Section8WarrantProtectionOrderDefinitionLinkedCompliant
+    (link : Section8WarrantProtectionOrderDefinitionLink) : Prop :=
+  Section8WarrantCourtDefinitionLinkedCompliant link.courtLink ∧
+  (link.courtLink.facts.section5_2OrSection6ProtectionOrderIssued →
+    (DvaProtectionOrderDefinitionLinked link.orderLink ∧
+      link.protectionOrderIdentity = link.orderLink.order.id ∧
+      link.warrantOrderIdentity = link.protectionOrderIdentity))
+
+theorem section8_warrant_requires_contextual_protection_order_definition
+    (link : Section8WarrantProtectionOrderDefinitionLink)
+    (h : Section8WarrantProtectionOrderDefinitionLinkedCompliant link)
+    (hIssued : link.courtLink.facts.section5_2OrSection6ProtectionOrderIssued) :
+    DvaProtectionOrderDefinitionLinked link.orderLink :=
+  (h.2 hIssued).1
+
+theorem section8_warrant_requires_same_order_identity
+    (link : Section8WarrantProtectionOrderDefinitionLink)
+    (h : Section8WarrantProtectionOrderDefinitionLinkedCompliant link)
+    (hIssued : link.courtLink.facts.section5_2OrSection6ProtectionOrderIssued) :
+    link.warrantOrderIdentity = link.orderLink.order.id := by
+  rcases h.2 hIssued with ⟨_, hProtection, hWarrant⟩
+  exact hWarrant.trans hProtection
+
 /-- Section 8(2): warrant duration ends when the protection order is set
 aside or the warrant is cancelled after execution. -/
 structure Section8WarrantStatus where
