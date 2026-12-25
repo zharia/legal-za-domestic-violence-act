@@ -63,3 +63,8 @@ The corrected module theorem proofs exposed the same changed-conjunction issue i
 ## Actor-route boundary clarification (25 December 2026)
 
 The cross-record structure is named for the arrest provisions, but `Section3MayArrest` and `Section3MustArrest` encode the legal circumstances authorising or requiring arrest; they are not evidence that an arrest was actually effected. Section 3(3) refers to a peace officer contemplated in subsection (1) or (2), so the join identifies the officer through those statutory circumstances and binds the responding assistance to the same incident. The model does not require proof of a completed arrest. The code comment in `WholeAct.lean` now states this boundary expressly. The official consolidated text and Act 14 of 2021 s 5 support the distinction between the two arrest routes and the cross-reference in subsection (3).
+
+
+## Incident-token absence regressions (25 December 2026)
+
+Added explicit negative regressions for each side of the cross-record join: an assistance record with no incident token cannot satisfy the composite link, and an arrest-route assessment with no incident token cannot be repaired by a present token on the other record. This complements the positive shared-token projection and distinct-token rejection. Commit: `322588f1fc90410ee4b5b4ac26e3242e0946ddbf`; exact-head full CI pending.
