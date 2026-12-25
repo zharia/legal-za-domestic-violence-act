@@ -2806,3 +2806,8 @@ The A5 crosswalk now records the identified direct consumers together rather tha
 - **Minister:** the section 1 office qualification is consumed by the s 2A(1) Gazette designation, s 5B(9) tariff notice, s 9(3)(b)(i) weapon-value determination, s 18(2) consultation, s 19A(2) regulation-reporting responsibility and R.3282 parliamentary-submission route. These are separate statutory/instrument events; qualification does not prove that a notice, consultation or submission occurred.
 
 This is a traceability crosswalk, not closure of A5 as a whole. External enactment currency, actual appointment/registration/designation and instrument/source evidence remain separately gated.
+
+
+## Section 1 peace-officer definition-use crosswalk — 25 December 2026
+
+The peace-officer row now records the identified DVA consumers separately: s 3(1) discretionary arrest, s 3(2) mandatory arrest, s 3(3) non-SAPS assistance, s 5(3)(a) interim-order service, s 7(2)(a)(ii) conditional personal-property accompaniment, s 13(1)(a) alternative service, and s 18B(2)(d)–(e) scene-assistance/complaint-subject classes. These are not one undifferentiated peace-officer power: each retains its own trigger, actor identity and statutory threshold. The incorporated CPA peace-officer qualification remains an external evidence input. Exact-head CI for the s 18B complaint-subject equivalence passed in [run 51697574325](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51697574325); the other provision-specific links retain their earlier exact-head verification records.
