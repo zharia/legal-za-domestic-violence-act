@@ -1581,3 +1581,8 @@ The first identity-linked implementation used proposition-level list membership 
 
 
 **U-028 — s 5B(11)(b) direct source-record joins:** open. The accepted affidavit identity link still compares duplicated route-context values. A source audit has mapped the required direct joins to the s 5B(3)(b) application/decision link, Regulation 20 Form 24 challenge filing, and Form 25/Form 26 additional-evidence request/affidavit join. Form 24 currently has challenge identity but no distinct affidavit/deponent identity; these must be added rather than treating the challenge identifier as the affidavit identifier. The Form 26 route already has a separate provider-affidavit identity across capture and court submission. No Lean change or CI acceptance is claimed for this audit. See `source/section-5b-11b-direct-source-record-join-audit-2026-12-25.md`.
+
+
+## 25 December 2026 — s 5B(11)(b) provenance implementation status
+
+The Form 25/26 additional-evidence route now has an implemented direct source-record join in Lean, including a distinct Form 26 deponent identity and Regulation 32 service-event continuity. Positive and negative regression examples are present. The increment remains unaccepted until exact-head CI passes. The remaining s 5B(11)(b) source joins are still open: Form 24 affidavit/deponent to challenge filing; s 5B(3)(b) application/decision; and s 5B(1)(b) direction/application. U-028 remains open. The identity model is not an authenticity, truth or admissibility determination.
