@@ -17897,6 +17897,140 @@ example :
         communicationsDGEmailsOrHandDeliversListToJusticeDG := True } := by
   simp [Regulation21Compliant]
 
+def regulation21ChangedProviderListJoin : Regulation21ProviderListJoin :=
+  { duties := {
+      providerParticularsChanged := True
+      providerNotifiesCommunicationsDGInWritingOfChangedParticulars := True
+      providerListAvailableOnCommunicationsDepartmentInternalWebsite := True
+      communicationsDGEmailsOrHandDeliversListToJusticeDG := True }
+    identity := {
+      providerIdentity := 2101
+      providerListVersionIdentity := 2102
+      communicationsDirectorGeneralIdentity := 2103
+      justiceDirectorGeneralIdentity := 2104
+      websiteIdentity := 2105
+      changeNoticeIdentity := some 2106 } }
+
+def regulation21ValidProviderListSource : Regulation21ProviderListSourceEvidence :=
+  { listDocumentIdentity := 21001
+    listDocumentIdentityInPublication := 21001
+    listArtifactIdentity := 21002
+    listArtifactIdentityInPublication := 21002
+    publicationArtifactIdentity := 21003
+    publicationArtifactIdentityInWebsiteCapture := 21003
+    websiteCaptureRecordIdentity := 21004
+    distributionRecordIdentity := 21005
+    distributionMode := .email
+    emailArtifactIdentity := some 21006
+    handDeliveryAcknowledgementIdentity := none
+    changeNoticeDocumentIdentity := some 21007
+    changeNoticeArtifactIdentity := some 21008
+    changeNoticeRecordIdentity := some 21009
+    changeNoticeIdentityInDocument := some 2106
+    changeNoticeIdentityInArtifact := some 2106
+    changeNoticeIdentityInRecord := some 2106
+    providerIdentity := 2101
+    providerIdentityInList := 2101
+    providerListVersionIdentity := 2102
+    providerListVersionIdentityInListDocument := 2102
+    providerListVersionIdentityInListArtifact := 2102
+    providerListVersionIdentityInPublication := 2102
+    communicationsDirectorGeneralIdentity := 2103
+    communicationsDirectorGeneralIdentityInChangeNotice := some 2103
+    communicationsDirectorGeneralIdentityInDistribution := 2103
+    justiceDirectorGeneralIdentity := 2104
+    justiceDirectorGeneralIdentityInDistribution := 2104
+    websiteIdentity := 2105
+    websiteIdentityInCapture := 2105
+    listSourceOriginRecorded := True
+    listAuthenticityAssessmentRecorded := True
+    publicationSourceOriginRecorded := True
+    publicationAuthenticityAssessmentRecorded := True
+    websiteCaptureSourceOriginRecorded := True
+    distributionSourceOriginRecorded := True
+    changeNoticeSourceOriginRecorded := True
+    changeNoticeAuthenticityAssessmentRecorded := True
+    listArtifactMatchesPublication := True
+    publicationArtifactMatchesWebsiteCapture := True
+    distributionArtifactMatchesChosenMode := True
+    changeNoticeMatchesProviderAndList := True }
+
+example : Regulation21ProviderListSourceEvidenceLinked
+    regulation21ChangedProviderListJoin regulation21ValidProviderListSource := by
+  simp [Regulation21ProviderListSourceEvidenceLinked,
+    Regulation21ProviderListJoinCompliant,
+    Regulation21ProviderListIdentityLinked, Regulation21Compliant,
+    regulation21ChangedProviderListJoin, regulation21ValidProviderListSource]
+
+def regulation21HandDeliverySource : Regulation21ProviderListSourceEvidence :=
+  { regulation21ValidProviderListSource with
+      distributionMode := .handDelivery
+      emailArtifactIdentity := none
+      handDeliveryAcknowledgementIdentity := some 21010 }
+
+example : Regulation21ProviderListSourceEvidenceLinked
+    regulation21ChangedProviderListJoin regulation21HandDeliverySource := by
+  simp [Regulation21ProviderListSourceEvidenceLinked,
+    Regulation21ProviderListJoinCompliant,
+    Regulation21ProviderListIdentityLinked, Regulation21Compliant,
+    regulation21ChangedProviderListJoin, regulation21HandDeliverySource,
+    regulation21ValidProviderListSource]
+
+def regulation21UnchangedProviderListJoin : Regulation21ProviderListJoin :=
+  { regulation21ChangedProviderListJoin with
+      duties := { regulation21ChangedProviderListJoin.duties with
+        providerParticularsChanged := False
+        providerNotifiesCommunicationsDGInWritingOfChangedParticulars := False }
+      identity := { regulation21ChangedProviderListJoin.identity with
+        changeNoticeIdentity := none } }
+
+def regulation21UnchangedProviderListSource : Regulation21ProviderListSourceEvidence :=
+  { regulation21ValidProviderListSource with
+      changeNoticeDocumentIdentity := none
+      changeNoticeArtifactIdentity := none
+      changeNoticeRecordIdentity := none
+      changeNoticeIdentityInDocument := none
+      changeNoticeIdentityInArtifact := none
+      changeNoticeIdentityInRecord := none
+      communicationsDirectorGeneralIdentityInChangeNotice := none
+      changeNoticeSourceOriginRecorded := False
+      changeNoticeAuthenticityAssessmentRecorded := False
+      changeNoticeMatchesProviderAndList := False }
+
+example : Regulation21ProviderListSourceEvidenceLinked
+    regulation21UnchangedProviderListJoin regulation21UnchangedProviderListSource := by
+  simp [Regulation21ProviderListSourceEvidenceLinked,
+    Regulation21ProviderListJoinCompliant,
+    Regulation21ProviderListIdentityLinked, Regulation21Compliant,
+    regulation21UnchangedProviderListJoin, regulation21ChangedProviderListJoin,
+    regulation21UnchangedProviderListSource, regulation21ValidProviderListSource]
+
+example : ¬ Regulation21ProviderListSourceEvidenceLinked
+    regulation21ChangedProviderListJoin
+    { regulation21ValidProviderListSource with
+      publicationArtifactIdentityInWebsiteCapture := 999 } := by
+  simp [Regulation21ProviderListSourceEvidenceLinked,
+    Regulation21ProviderListJoinCompliant,
+    Regulation21ProviderListIdentityLinked, Regulation21Compliant,
+    regulation21ChangedProviderListJoin, regulation21ValidProviderListSource]
+
+example : ¬ Regulation21ProviderListSourceEvidenceLinked
+    regulation21ChangedProviderListJoin
+    { regulation21ValidProviderListSource with emailArtifactIdentity := none } := by
+  simp [Regulation21ProviderListSourceEvidenceLinked,
+    Regulation21ProviderListJoinCompliant,
+    Regulation21ProviderListIdentityLinked, Regulation21Compliant,
+    regulation21ChangedProviderListJoin, regulation21ValidProviderListSource]
+
+example : ¬ Regulation21ProviderListSourceEvidenceLinked
+    regulation21ChangedProviderListJoin
+    { regulation21ValidProviderListSource with
+      changeNoticeIdentityInArtifact := some 999 } := by
+  simp [Regulation21ProviderListSourceEvidenceLinked,
+    Regulation21ProviderListJoinCompliant,
+    Regulation21ProviderListIdentityLinked, Regulation21Compliant,
+    regulation21ChangedProviderListJoin, regulation21ValidProviderListSource]
+
 example :
     Regulation22Compliant
       { refundOrderMade := False
