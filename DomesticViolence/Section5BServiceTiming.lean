@@ -287,10 +287,19 @@ example :
   decide
 
 /-- A calendar without a supported weekday anchor is not valid evidence. -/
-example :
-    ¬ ({ section5BCalendarFixture 5 with
-      weekdayAnchorSupported := False }).Valid := by
-  decide
+def section5BUnsupportedCalendarFixture : Section5BCourtDayCalendarEvidence :=
+  { serviceDateSerial := 100
+    evaluationDateSerial := 107
+    weekdayOfServiceDate := 0
+    publicHolidayDateSerials := []
+    courtClosureDateSerials := []
+    weekdayAnchorSupported := False
+    publicHolidayCalendarSupported := True
+    courtClosureCalendarSupported := True }
+
+example : ¬ section5BUnsupportedCalendarFixture.Valid := by
+  change ¬ (100 ≤ 107 ∧ 0 < 7 ∧ False ∧ True ∧ True)
+  simp
 
 def section5BCalendarVerifiedFailureFixture (ordinaryDays : Nat) :
     Section5BCalendarVerifiedFailureAssessment :=
@@ -308,18 +317,45 @@ def section5BCalendarVerifiedFailureFixture (ordinaryDays : Nat) :
 example :
     Section5BCalendarVerifiedFailureToFurnish
       (section5BCalendarVerifiedFailureFixture 6) := by
-  decide
+  have hCount :
+      Section5BOrdinaryCourtDaysElapsed (section5BCalendarFixture 6) = 6 := by
+    decide
+  simp [Section5BCalendarVerifiedFailureToFurnish,
+    section5BCalendarVerifiedFailureFixture, Section5BFailureToFurnishInTime,
+    section5BResponseFixture, section5BDirectServiceFixture,
+    Section5BDirectionServed, Section5BDirectionServiceCompliant,
+    Section5BCourtDayCalendarEvidence.Valid, section5BCalendarFixture,
+    Section5BServiceLinkedExtensionPermitted, Section5BExtensionPermitted,
+    hCount]
 
 example :
     ¬ Section5BCalendarVerifiedFailureToFurnish
       (section5BCalendarVerifiedFailureFixture 5) := by
-  decide
+  have hCount :
+      Section5BOrdinaryCourtDaysElapsed (section5BCalendarFixture 5) = 5 := by
+    decide
+  simp [Section5BCalendarVerifiedFailureToFurnish,
+    section5BCalendarVerifiedFailureFixture, Section5BFailureToFurnishInTime,
+    section5BResponseFixture, section5BDirectServiceFixture,
+    Section5BDirectionServed, Section5BDirectionServiceCompliant,
+    Section5BCourtDayCalendarEvidence.Valid, section5BCalendarFixture,
+    Section5BServiceLinkedExtensionPermitted, Section5BExtensionPermitted,
+    hCount]
 
 example :
     ¬ Section5BCalendarVerifiedFailureToFurnish
       { section5BCalendarVerifiedFailureFixture 6 with
         calendarServiceEventIdentity := 801 } := by
-  decide
+  have hCount :
+      Section5BOrdinaryCourtDaysElapsed (section5BCalendarFixture 6) = 6 := by
+    decide
+  simp [Section5BCalendarVerifiedFailureToFurnish,
+    section5BCalendarVerifiedFailureFixture, Section5BFailureToFurnishInTime,
+    section5BResponseFixture, section5BDirectServiceFixture,
+    Section5BDirectionServed, Section5BDirectionServiceCompliant,
+    Section5BCourtDayCalendarEvidence.Valid, section5BCalendarFixture,
+    Section5BServiceLinkedExtensionPermitted, Section5BExtensionPermitted,
+    hCount]
 
 /-- The s 5B(11)(a) assessment projects into the existing s 17(3) actor- and
 failure-specific offence interface without collapsing the other three routes. -/
