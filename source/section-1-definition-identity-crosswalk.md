@@ -28,7 +28,7 @@ This crosswalk matches terms by identity, not ordinal position. It records wheth
 | Folio 6, s 1(xi): emotional, verbal and psychological abuse | Pattern/repetition qualifiers omitted; harm-based formulation and additional conduct examples enacted; “and” changed to “or” | Substantively revised |
 | Folios 6–8, s 1(xii): harassment | Pattern/fear preface and repeated-conduct structure replaced; stalking remains within a harassment limb; electronic, property, tracking and communication conduct added | Substantively revised |
 | Folio 8, s 1(xiii): intimidation | Former general threat/fear definition replaced by four conduct limbs and an intent-to-compel condition | Substantively revised |
-| Folio 8, s 1(xiv): member of the South African Police Service | Definition retained | Retained; wording to be collated |
+| Original Act GG 19537, printed p. 6, s 1(xiv); Act 14/2021 s 2, GG 45824, printed p. 14 | Definition retained; original Gazette page image confirms the one-sentence SAPS Act s 1 reference | Retained; wording confirmed against original Act 116/1998 and current working text; SAPS Act qualification remains external |
 | Folio 8, s 1(xv): peace officer | Definition retained | Retained; wording to be collated |
 | Folio 8, s 1(xvi): physical abuse | “Means any act or threatened act” replaced by “includes”; enumerated violence, liberty, substance-administration and medication-withholding limbs added | Substantively revised |
 | Folio 8, s 1(xvii): prescribed | Definition retained | Retained; wording to be collated |
