@@ -16,9 +16,9 @@ The new cross-section link requires all of the following:
 - a compliant section 18B full-directive record, including its issuance, consultation, purpose and operational-content predicates;
 - an affirmative event-level record that further s 18B assistance was provided;
 - equality between the directive-set correlation token identified for the event and the directive set represented by the full directive record; and
-- an explicitly specified s 18B(2)(d) scene-assistance route for a peace officer assisting a complainant.
+- an explicitly specified s 18B(2)(d) peace-officer route matching the recipient recorded for the event (complainant or affected child), with the event's officer and incident identities joined to the s 3 assistance record.
 
-Projection theorems expose the event-delivery, applicable-directive-set and responder/recipient-route requirements. A negative theorem establishes that the composite link cannot hold if no matching peace-officer/complainant route is specified.
+Projection theorems expose event delivery, officer/incident continuity, applicable-directive-set identity and the responder/recipient route. Verification fixtures now exercise both complainant and affected-child recipients, and negative cases for undelivered assistance, mismatched officer, mismatched incident and mismatched directive-set identity.
 
 ## Boundaries
 
@@ -28,4 +28,4 @@ External final-directive, Gazette, parliamentary-submission and consultation evi
 
 ## Verification status
 
-The implementation commit `e06607deee1d4a90bab56bd2a5cb3286e82d8e44` passed exact-head full CI [51776486409](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51776486409), including the Lean build and executable model inventory. Subsequent verification regressions for positive event/directive linkage, missing event delivery, and directive-set mismatch were added in commit `ff2463db203fc9ce7d11ef2f487567369e33763e`; their exact-head CI [51788071228](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51788071228) is queued and acceptance of those tests is pending.
+The base bridge implementation commit `e06607deee1d4a90bab56bd2a5cb3286e82d8e44` passed exact-head full CI [51776486409](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51776486409), including Lean build and executable model inventory. Subsequent verification attempts exposed proof-fixture and CI proof-hole-guard issues; these were corrected. The current recipient-bound implementation and regression suite are on `main` at `c478a4ff303ca305da92dc1c7a9a901c995079c9`. Exact-head CI for this current head has not yet appeared; acceptance of the refinement remains pending.
