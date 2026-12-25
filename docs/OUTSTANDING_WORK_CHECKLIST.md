@@ -3133,3 +3133,13 @@ Added negative regressions for a wrong furnishing-record court reference, wrong 
 
 - [ ] Verify exact-head CI for the s 5B(11)(d) furnishing-to-notice source-record increment.
 - [ ] Continue remaining s 5B(11)(d) evidential/context work and U-028.
+
+
+## 25 December 2026 — Form 23/Form 27 copy continuity verified
+
+- [x] Bind Form 23 order-artifact, communication and removal-term identities across order, return and capture.
+- [x] Bind Form 27 variation-artifact, communication and operative-term identities across variation instrument, return and capture.
+- [x] Add negative regressions for substituted Form 23 terms/artifact and Form 27 operative terms/artifact in capture.
+- [x] Pass exact-head full CI and executable model inventory — [51848656534](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51848656534), head `965ea3f066253bb3b0b670c77be68a4f7625d181`.
+- [ ] Add typed source provenance for weekday anchor, public-holiday schedule and court-closure schedule to U-028 calendar evidence.
+- [ ] Complete proportionate source/form/provider-list/service/costs scenario assurance; do not use character-by-character source comparison.
