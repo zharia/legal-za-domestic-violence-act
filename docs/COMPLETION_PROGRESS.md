@@ -7430,3 +7430,7 @@ Run [51858343020](https://github.com/zharia/legal-za-domestic-violence-act/actio
 ### Regulation 24 alternative-service negative coverage expanded — 26 December 2026
 
 Added negative source regressions for a substituted Form 40 repository artifact, substituted Form 42 court-record artifact and substituted immediate requester-notification record. Together with the existing wrong requester identity test, these cover the principal Form 40/41/42/notification source joins. Code head `09518031d935a6883bb83c7ff5fb597200d14e55`; exact-head CI pending.
+
+### Regulation 24 alternative-source identity-field correction — 26 December 2026
+
+Run [51858489241](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51858489241) passed earlier modules but failed the RegulationSemantics build because the new alternative-source predicate referred to identity-field names from the Regulation 23 route rather than the Regulation 24 route. Corrected the joins to Regulation 24's actual `caseReferenceInNotice`, `interimOrderIdentityInNotice`, `partyIdentityInNotice` and `serviceRequesterIdentityInNotice` fields. No requirements were removed. Corrected head `8da38efadc7580051d4847bfc3ad69bb091f3b30`; exact-head CI pending.
