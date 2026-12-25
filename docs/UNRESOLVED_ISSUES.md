@@ -1472,3 +1472,19 @@ The first identity-linked implementation used proposition-level list membership 
 **Regressions accepted:** valid interim and final routes; interim order rejected in s 6 context; assessment/order mismatch; warrant/order mismatch; no-order boundary. Exact-head full CI passed for code head `36a60964ef9aff70bc590b887f956016fd6b1a8c` in [run 51830997026](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51830997026), including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
 
 **Disposition — RESOLVED (bounded s 8(1) consumer):** the section 1 context-sensitive protection-order definition is now consumed by the s 8(1) warrant route. Other occurrences of “protection order” require their own contextual analysis. The model does not prove real-world issuance, service, authenticity or legal effect.
+
+
+## U-107 — Section 5B prescribed form and service manner lack s 19 definition links
+
+**Severity:** Medium  
+**Category:** A5 definition-to-operative-use / regulation identity  
+**Anchors:** DVA s 1(1), “prescribed”; s 5B(1)(b), s 5B(2); s 19 regulation-making power.  
+**Primary source:** Act 116 of 1998 s 1; Act 14 of 2021 s 10, GG 45824; GN R.3289, GG 48428, Form 16 and service provisions.
+
+**Gap:** `PrescribedMatter` / `IsDvaPrescribed` represented the s 1 definition, but s 5B's prescribed direction form and prescribed ordinary service manner were not linked to that qualification.
+
+**Implementation in progress:** `Section5BPrescribedDirectionDefinitionLink` / `Section5BPrescribedDirectionDefinitionLinkedCompliant` in `ElectronicCommunications.lean` require the direction form to be provided for by a s 19 regulation when a direction issues, and the prescribed service manner when ordinary provider service is possible. Form/direction and service/manner event identities and regulation identities are joined separately. Court-ordered alternative service remains a distinct route and does not inherit the ordinary service-manner gate. Source: `source/section-1-prescribed-definition-section-5b-link-2026-12-25.md`.
+
+**Regressions added:** valid prescribed form/manner; unprescribed form; unprescribed service manner; form identity mismatch; service event mismatch; no-direction boundary; alternative-service boundary. Exact-head full CI pending; do not close U-107 until the executable inventory passes.
+
+**Boundary:** bounded to s 5B(1)(b)/s 5B(2). Other “prescribed” uses across ss 2–19 require separate reconciliation; no blanket A5 closure is claimed.
