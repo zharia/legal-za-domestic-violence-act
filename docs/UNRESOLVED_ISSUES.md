@@ -1337,7 +1337,7 @@ The first identity-linked implementation used proposition-level list membership 
 **Disposition — RESOLVED:** the DVA section 1 complainant and respondent definitions are now consumed by the corresponding s 19(1)(c) recipient routes. Older-person qualification remains a separate external dependency; no broader Older Persons Act formalisation is claimed. Source note: `source/section-1-complainant-respondent-definition-section-19-legal-aid-link-2026-12-25.md`.
 
 
-## U-099 — Section 19(1)(c) older-person legal-aid recipient lacks same-recipient qualification link
+## U-099 — Section 19(1)(c) older-person legal-aid recipient qualification link — RESOLVED
 
 **Severity:** Medium  
 **Category:** A5 definition-use / external statutory interface  
@@ -1346,8 +1346,10 @@ The first identity-linked implementation used proposition-level list membership 
 
 **Gap:** The `.olderPerson` recipient class was enumerated but did not require a same-recipient Older Persons Act qualification record.
 
-**Implementation under CI:** `Section19LegalAidScopeFacts` carries optional `(identity, OlderPersonStatus)` evidence. The older-person route requires identity equality with `recipientIdentity` and `qualifiesUnderOlderPersonsAct`. No age threshold is invented and no external-law formalisation is claimed.
+**Implementation:** `Section19LegalAidScopeFacts` carries optional `(identity, OlderPersonStatus)` evidence. The older-person route requires identity equality with `recipientIdentity` and `qualifiesUnderOlderPersonsAct`. No age threshold is invented and no external-law formalisation is claimed.
 
 **Regressions:** qualifying same-identity status; missing evidence; identity mismatch; failed external qualification. Other four recipient classes remain independent.
 
-**Source note:** `source/section-19-older-person-legal-aid-recipient-link-2026-12-25.md`. Exact-head full CI [51817603771](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51817603771) for code head `4dc1c77076b937d68eb86a9abb39178966812f2e` was running when this issue was recorded. Do not close until executable model inventory passes.
+**Accepted:** exact-head full CI passed for code head `dad668ae702cd64e23065947212df25ee9a6f354` in [run 51818130657](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51818130657), including whitespace, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The initial inventory run revealed an older positive fixture that implicitly allowed an older-person recipient without evidence; it was corrected to a negative regression.
+
+**Disposition — RESOLVED:** the fifth s 19(1)(c) recipient class now requires an external Older Persons Act qualification bound to the same recipient identity. The external statute's qualification remains an explicit interface, not a newly invented DVA age threshold. Source note: `source/section-19-older-person-legal-aid-recipient-link-2026-12-25.md`.
