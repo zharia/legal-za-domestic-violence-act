@@ -7275,3 +7275,8 @@ Run [51853243808](https://github.com/zharia/legal-za-domestic-violence-act/actio
 ## s 5B(11)(a) response-time provenance refinement — verification pending (25 December 2026)
 
 Clarified `Section5BFailureToFurnishAssessment.requiredInformationFurnished` to `requiredInformationFurnishedWithinApplicablePeriod`, making the statutory test explicit: late furnishing does not cure a failure that accrued at the deadline. Extended Form 18 source evidence with the response date, time, court-record copies and a response-date court-day calendar. Added `Section5BProviderResponseTimelinessLinked`, which ties the response calendar to the same service-date anchor and checks the default five-day period or validly extended ten-day period. Added a late Form 18 regression: the filing is retained and source-linked, but the sixth ordinary court day remains late under the default period. Code commit `d63705ff870be9b90a29b24f76b47a70d51559f0`; exact-head CI pending.
+
+
+### Response-time provenance proof correction — 25 December 2026
+
+Run [51853926174](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51853926174) passed the full Lean module build but failed executable inventory on the calendar-validity proofs for the Form 18 source and timeliness links, plus reuse of the source-link proof in the composite. The calendar fixture was unfolded before its validity theorem could discharge the resulting record expression. Introduced named source-link and timeliness lemmas, unfolded the fixture in the validity hypothesis, and reused the named source theorem in the composite. Correction commit `e69e14d71308d9f15261b72b50210091485a06ee`; exact-head run [51854233211](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51854233211) queued.
