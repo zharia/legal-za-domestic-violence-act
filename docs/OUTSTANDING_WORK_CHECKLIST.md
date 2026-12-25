@@ -3638,3 +3638,7 @@ Add a source-evidence layer that separately identifies the Form 34 affidavit and
 - [x] Preserve no-order route with explicit absent records.
 - [x] Add positive order/no-order fixtures and negative missing order/cost evidence tests.
 - [ ] Exact-head CI for runs `51862045029`, `51862074653`, `51862113009`, `51862145834`.
+
+
+- [x] Bind the order, cost-evidence and means-proof identities inside their source documents/artifacts.
+- [ ] Exact-head CI for the identity-to-artifact refinement (`51862258768`, `51862283312`).
