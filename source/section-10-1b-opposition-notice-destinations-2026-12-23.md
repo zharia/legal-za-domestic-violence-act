@@ -24,3 +24,10 @@ Code commits: `194583d2835626883e2b3a31a7c72b17e446b547` and `07838bc019bd07899b
 ## B2 disposition
 
 Primary authority: Act 14 of 2021, s 16, GG 45824, printed p. 52; the official Gazette text says “the other party and the court”. The replacement applies from 14 April 2023 under Proclamation R.117, GG 48419. B1 candidates `DVA:s-10:L1737:1`, `DVA:s-10:L1738:a`, and `DVA:s-10:L1742:b` correspond to s 10(1), s 10(1)(a), and s 10(1)(b), respectively. The original Act 116/1998 text is at GG 19537, printed p. 16; it did not contain the express ten-day opposition procedure. The versioned model rejects backdating the inserted duty. AR-063 remains partial pending full s 10 semantic audit and historic version modelling. This closes only the recipient-destination distinction.
+
+
+## Version-selector correction — 25 December 2026
+
+The s 10(1)(b) version selector previously used a field named conductDate. That incorrectly made the opposition rule's historical/current version depend on the date of the underlying domestic-violence conduct. The field is now applicationDate, representing the s 10 variation/set-aside application to which the opposition relates. The application-date boundary remains explicit. The treatment of an opposition step taken after commencement in an application filed before commencement is not resolved by the source wording alone and remains a separate transitional-law review item.
+
+Exact-head CI [51773109284](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51773109284) queued; acceptance pending.
