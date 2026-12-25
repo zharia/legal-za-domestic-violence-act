@@ -1,0 +1,274 @@
+import DomesticViolence.ArrestAndEntry
+
+namespace DomesticViolenceAct
+
+/-! ## Criminal Procedure Act s 49 — force in effecting arrest -/
+
+/-- CPA s 49(2): force is available only during an attempted arrest that is
+clear to the suspect, where the suspect resists or flees and cannot be
+arrested without force. The force must be reasonably necessary and
+proportional. -/
+structure CPAArrestForceFacts where
+  suspectIdentity : Nat
+  arrestAttempted : Prop
+  arrestAttemptClearToSuspect : Prop
+  suspectResists : Prop
+  suspectFlees : Prop
+  cannotArrestWithoutForce : Prop
+  forceUsed : Prop
+  forceReasonablyNecessary : Prop
+  forceProportional : Prop
+  deadlyForceUsed : Prop
+  suspectThreatensSeriousViolenceToAnyPerson : Prop
+  reasonableGroundsForSeriousBodilyHarmOffence : Prop
+  noOtherReasonableMeansOfEffectingArrest : Prop
+
+def CPAArrestForceCompliant (f : CPAArrestForceFacts) : Prop :=
+  (f.forceUsed →
+    (f.arrestAttempted ∧
+      f.arrestAttemptClearToSuspect ∧
+      (f.suspectResists ∨ f.suspectFlees) ∧
+      f.cannotArrestWithoutForce ∧
+      f.forceReasonablyNecessary ∧
+      f.forceProportional)) ∧
+  (f.deadlyForceUsed →
+    (f.forceUsed ∧
+      (f.suspectThreatensSeriousViolenceToAnyPerson ∨
+        (f.reasonableGroundsForSeriousBodilyHarmOffence ∧
+          f.noOtherReasonableMeansOfEffectingArrest))))
+
+/-- The CPA force assessment is attached to the same respondent as the
+section 3 arrest execution. CPA s 39(1) physical manner and s 49 force are
+kept as distinct legal questions. -/
+structure Section3ArrestForceLink where
+  execution : Section3ArrestExecutionLink
+  force : CPAArrestForceFacts
+
+def Section3ArrestForceLinkedCompliant
+    (link : Section3ArrestForceLink) : Prop :=
+  Section3ArrestExecutionLinkedCompliant link.execution ∧
+  link.execution.arrestedRespondentIdentity = link.force.suspectIdentity ∧
+  CPAArrestForceCompliant link.force
+
+theorem cpa_arrest_force_requires_necessity_and_proportionality
+    (f : CPAArrestForceFacts)
+    (h : CPAArrestForceCompliant f)
+    (used : f.forceUsed) :
+    f.forceReasonablyNecessary ∧ f.forceProportional :=
+  ⟨(h.1 used).2.2.2.2.1, (h.1 used).2.2.2.2.2⟩
+
+theorem cpa_deadly_force_requires_statutory_gateway
+    (f : CPAArrestForceFacts)
+    (h : CPAArrestForceCompliant f)
+    (used : f.deadlyForceUsed) :
+    f.suspectThreatensSeriousViolenceToAnyPerson ∨
+      (f.reasonableGroundsForSeriousBodilyHarmOffence ∧
+        f.noOtherReasonableMeansOfEffectingArrest) :=
+  (h.2 used).2
+
+theorem section3_arrest_force_requires_same_respondent
+    (link : Section3ArrestForceLink)
+    (h : Section3ArrestForceLinkedCompliant link) :
+    link.execution.arrestedRespondentIdentity = link.force.suspectIdentity :=
+  h.2.1
+
+/-! ## Criminal Procedure Act s 50 — procedure after arrest -/
+
+structure CPA50InitialPostArrestFacts where
+  arrestedPersonIdentity : Nat
+  broughtToPoliceStationAsSoonAsPossible : Prop
+  informedOfRightToInstituteBailProceedingsAsSoonAsReasonablyPossible : Prop
+
+def CPA50InitialPostArrestCompliant
+    (f : CPA50InitialPostArrestFacts) : Prop :=
+  f.broughtToPoliceStationAsSoonAsPossible ∧
+    f.informedOfRightToInstituteBailProceedingsAsSoonAsReasonablyPossible
+
+/-- CPA s 50(1)(d)(ii): court-authorised detention where physical illness or
+another physical condition prevents appearance. Application timing abstracts
+the statutory before-expiry / next-succeeding-court-day alternatives. -/
+structure CPA50IllnessExtensionFacts where
+  physicalConditionPreventsCourtAppearance : Prop
+  prosecutorApplicationMade : Prop
+  applicationTimingCompliant : Prop
+  medicalPractitionerCertificateProvided : Prop
+  courtAuthorisedDetention : Prop
+  courtSpecifiedPlace : Prop
+  courtSpecifiedPeriod : Prop
+
+def CPA50IllnessExtensionCompliant
+    (f : CPA50IllnessExtensionFacts) : Prop :=
+  f.physicalConditionPreventsCourtAppearance ∧
+    f.prosecutorApplicationMade ∧
+    f.applicationTimingCompliant ∧
+    f.medicalPractitionerCertificateProvided ∧
+    f.courtAuthorisedDetention ∧
+    f.courtSpecifiedPlace ∧
+    f.courtSpecifiedPeriod
+
+/-- CPA s 50(1)(d)(iii): the deemed-expiry route for a person outside the
+lower court's jurisdiction while in transit from detention to that court. -/
+structure CPA50TransitExtensionFacts where
+  outsideCourtJurisdictionAtDeemedExpiry : Prop
+  inTransitFromDetentionToCourt : Prop
+  broughtWithinCourtJurisdiction : Prop
+  broughtByEndOfNextCourtDay : Prop
+
+def CPA50TransitExtensionCompliant
+    (f : CPA50TransitExtensionFacts) : Prop :=
+  f.outsideCourtJurisdictionAtDeemedExpiry ∧
+    f.inTransitFromDetentionToCourt ∧
+    f.broughtWithinCourtJurisdiction ∧
+    f.broughtByEndOfNextCourtDay
+
+/-- CPA s 50(1)(c)–(d): the ordinary 48-hour limit and the separately stated
+first-court-day, illness-authorisation and transit-deemed-expiry routes. -/
+structure CPA50CourtAppearanceDeadlineFacts where
+  hoursFromArrestToCourt : Nat
+  broughtAsSoonAsReasonablyPossible : Prop
+  48HoursExpireOutsideOrdinaryCourtHours : Prop
+  48HoursExpireOnNonOrdinaryCourtDay : Prop
+  broughtByEndOfFirstCourtDay : Prop
+  illnessExtension : CPA50IllnessExtensionFacts
+  transitExtension : CPA50TransitExtensionFacts
+
+def CPA50CourtAppearanceDeadlineCompliant
+    (f : CPA50CourtAppearanceDeadlineFacts) : Prop :=
+  f.broughtAsSoonAsReasonablyPossible ∧
+    (f.hoursFromArrestToCourt ≤ 48 ∨
+      ((f.48HoursExpireOutsideOrdinaryCourtHours ∨
+        f.48HoursExpireOnNonOrdinaryCourtDay) ∧
+        f.broughtByEndOfFirstCourtDay) ∨
+      CPA50IllnessExtensionCompliant f.illnessExtension ∨
+      CPA50TransitExtensionCompliant f.transitExtension)
+
+/-- CPA s 50(6)(a)–(b): at the first appearance the accused is charged and
+entitled to apply for bail, or informed of the reason for further detention;
+if neither occurs, release follows. The appearance is within ordinary court
+hours. -/
+structure CPA50FirstAppearanceFacts where
+  firstAppearanceOccurred : Prop
+  firstAppearanceWithinOrdinaryCourtHours : Prop
+  charged : Prop
+  entitledToApplyForBail : Prop
+  reasonForFurtherDetentionGivenByCourt : Prop
+  releasedIfNeitherChargedNorInformed : Prop
+
+def CPA50FirstAppearanceCompliant
+    (f : CPA50FirstAppearanceFacts) : Prop :=
+  f.firstAppearanceOccurred ∧
+    f.firstAppearanceWithinOrdinaryCourtHours ∧
+    ((f.charged ∧ f.entitledToApplyForBail) ∨
+      f.reasonForFurtherDetentionGivenByCourt ∨
+      (¬ f.charged ∧
+        ¬ f.reasonForFurtherDetentionGivenByCourt ∧
+        f.releasedIfNeitherChargedNorInformed))
+
+structure CPA50PostArrestProcedureFacts where
+  initial : CPA50InitialPostArrestFacts
+  releasedBeforeCourt : Prop
+  earlyReleaseWasLawful : Prop
+  courtDeadline : CPA50CourtAppearanceDeadlineFacts
+  firstAppearance : CPA50FirstAppearanceFacts
+
+def CPA50PostArrestProcedureCompliant
+    (f : CPA50PostArrestProcedureFacts) : Prop :=
+  CPA50InitialPostArrestCompliant f.initial ∧
+    (f.releasedBeforeCourt → f.earlyReleaseWasLawful) ∧
+    (¬ f.releasedBeforeCourt →
+      (CPA50CourtAppearanceDeadlineCompliant f.courtDeadline ∧
+        CPA50FirstAppearanceCompliant f.firstAppearance))
+
+/-! ## Constitution s 35(1)(d)–(f) — court appearance and release -/
+
+structure ConstitutionSection35CourtAppearanceFacts where
+  hoursFromArrestToCourt : Nat
+  broughtAsSoonAsReasonablyPossible : Prop
+  48HoursExpireOutsideOrdinaryCourtHours : Prop
+  48HoursExpireOnNonOrdinaryCourtDay : Prop
+  broughtByEndOfFirstCourtDay : Prop
+
+def ConstitutionSection35CourtAppearanceCompliant
+    (f : ConstitutionSection35CourtAppearanceFacts) : Prop :=
+  f.broughtAsSoonAsReasonablyPossible ∧
+    (f.hoursFromArrestToCourt ≤ 48 ∨
+      ((f.48HoursExpireOutsideOrdinaryCourtHours ∨
+        f.48HoursExpireOnNonOrdinaryCourtDay) ∧
+        f.broughtByEndOfFirstCourtDay))
+
+structure ConstitutionSection35FirstAppearanceFacts where
+  firstAppearanceOccurred : Prop
+  charged : Prop
+  reasonForContinuedDetentionGiven : Prop
+  releasedIfNeitherChargedNorInformed : Prop
+
+def ConstitutionSection35FirstAppearanceCompliant
+    (f : ConstitutionSection35FirstAppearanceFacts) : Prop :=
+  f.firstAppearanceOccurred ∧
+    (f.charged ∨ f.reasonForContinuedDetentionGiven ∨
+      (¬ f.charged ∧
+        ¬ f.reasonForContinuedDetentionGiven ∧
+        f.releasedIfNeitherChargedNorInformed))
+
+structure ConstitutionSection35ReleaseFacts where
+  interestsOfJusticePermitRelease : Prop
+  releasedFromDetention : Prop
+  conditionsIfAnyAreReasonable : Prop
+
+def ConstitutionSection35ReleaseCompliant
+    (f : ConstitutionSection35ReleaseFacts) : Prop :=
+  f.interestsOfJusticePermitRelease →
+    (f.releasedFromDetention ∧ f.conditionsIfAnyAreReasonable)
+
+structure ConstitutionSection35PostArrestFacts where
+  arrestedPersonIdentity : Nat
+  courtAppearance : ConstitutionSection35CourtAppearanceFacts
+  firstAppearance : ConstitutionSection35FirstAppearanceFacts
+  release : ConstitutionSection35ReleaseFacts
+
+def ConstitutionSection35PostArrestCompliant
+    (f : ConstitutionSection35PostArrestFacts) : Prop :=
+  ConstitutionSection35CourtAppearanceCompliant f.courtAppearance ∧
+    ConstitutionSection35FirstAppearanceCompliant f.firstAppearance ∧
+    ConstitutionSection35ReleaseCompliant f.release
+
+/-- CPA s 50 and Constitution s 35(1)(d)–(f) are joined to the same
+respondent already recorded in the section 3 arrest execution. Their
+separate deadline and first-appearance predicates are not collapsed. -/
+structure Section3PostArrestProcedureLink where
+  execution : Section3ArrestExecutionLink
+  cpa50 : CPA50PostArrestProcedureFacts
+  constitution : ConstitutionSection35PostArrestFacts
+
+def Section3PostArrestProcedureLinkedCompliant
+    (link : Section3PostArrestProcedureLink) : Prop :=
+  Section3ArrestExecutionLinkedCompliant link.execution ∧
+    link.execution.arrestedRespondentIdentity =
+      link.cpa50.initial.arrestedPersonIdentity ∧
+    link.execution.arrestedRespondentIdentity =
+      link.constitution.arrestedPersonIdentity ∧
+    CPA50PostArrestProcedureCompliant link.cpa50 ∧
+    ConstitutionSection35PostArrestCompliant link.constitution
+
+theorem section3_post_arrest_requires_same_person
+    (link : Section3PostArrestProcedureLink)
+    (h : Section3PostArrestProcedureLinkedCompliant link) :
+    link.execution.arrestedRespondentIdentity =
+        link.cpa50.initial.arrestedPersonIdentity ∧
+      link.execution.arrestedRespondentIdentity =
+        link.constitution.arrestedPersonIdentity :=
+  ⟨h.2.1, h.2.2.1⟩
+
+theorem section3_post_arrest_requires_cpa50_procedure
+    (link : Section3PostArrestProcedureLink)
+    (h : Section3PostArrestProcedureLinkedCompliant link) :
+    CPA50PostArrestProcedureCompliant link.cpa50 :=
+  h.2.2.2.1
+
+theorem section3_post_arrest_requires_constitutional_rights
+    (link : Section3PostArrestProcedureLink)
+    (h : Section3PostArrestProcedureLinkedCompliant link) :
+    ConstitutionSection35PostArrestCompliant link.constitution :=
+  h.2.2.2.2
+
+end DomesticViolenceAct
