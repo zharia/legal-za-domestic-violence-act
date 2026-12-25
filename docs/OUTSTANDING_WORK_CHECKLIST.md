@@ -3594,3 +3594,18 @@ Add a source-evidence layer that separately identifies the Form 34 affidavit and
 
 - [x] Exact-head full CI `51861155604` and `51861191125` passed.
 - [x] Form 38 clerk filing and other-party forwarded-copy source provenance accepted.
+
+
+### Accepted P — Regulation 31
+
+- [x] Exact-head full CI `51861317770` passed.
+- [x] Form 39 court record and separate complainant/respondent forwarding source records accepted.
+
+### Q — Regulation 33 appeal/review register provenance
+
+- [x] Add notice/outcome register entries, ICMS and repository source records.
+- [x] Add conditional related-order and outcome-order evidence.
+- [x] Add positive order-present and no-related-order fixtures.
+- [x] Add negative outcome-artifact and missing outcome-order ICMS tests.
+- [ ] Exact-head CI for `ba294fa6eb05bff39d8789cf88bec348bf5d13ee` (run `51861589241`).
+- [ ] Exact-head CI for `c620423de9ad118585fd1e542d20abed230dc3f7`.
