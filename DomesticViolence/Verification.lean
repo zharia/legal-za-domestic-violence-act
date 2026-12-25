@@ -18870,7 +18870,6 @@ def elderAbuseBaseAbuseFacts : OlderPersonsActAbuseFacts :=
 
 def elderAbuseBaseFacts : ElderAbuseFacts :=
   { olderPersonIdentity := 3,
-    olderPersonIdentity := 3,
     olderPersonCategory := .male,
     olderPersonAgeInYears := 65,
     abuseFacts := elderAbuseBaseAbuseFacts,
