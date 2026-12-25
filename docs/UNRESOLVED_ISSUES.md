@@ -1359,7 +1359,7 @@ The first identity-linked implementation used proposition-level list membership 
 
 **Disposition — RESOLVED for the bounded model increment.** National Instruction source/version assurance, the legal hierarchy/discrepancy question, truth/completeness/admissibility/weight of real evidence, and independent South African legal review remain open. This closure does not assert that a supported evidence record proves the underlying facts.
 
-## U-100 — Section 5A(2)(b) warning not identity-linked to the s 5A(3) offence record
+## U-100 — Section 5A(2)(b) warning-to-s 5A(3) offence identity continuity — RESOLVED
 
 **Severity:** Medium  
 **Category:** A5 event/person continuity  
@@ -1367,8 +1367,10 @@ The first identity-linked implementation used proposition-level list membership 
 
 **Gap:** The s 5A(3) offence predicate accepted the warned-person branch, while the separate s 5A(2)(b) court-warning record did not identify the same person and same warning event as the alleged offence record.
 
-**Implementation under CI:** `Section5AWarningOffenceIdentityLinked` composes the existing DVA-court warning qualification with the complete s 5A(3) offence predicate. It binds warned-person identity to offence-subject identity and requires the warning-event token to be present and equal. The warning-specific route also rejects a contradictory subpoena branch; subpoena-only offence treatment remains independent.
+**Implementation:** `Section5AWarningOffenceIdentityLinked` composes the existing DVA-court warning qualification with the complete s 5A(3) offence predicate. It binds warned-person identity to offence-subject identity and requires the warning-event token to be present and equal. The warning-specific route also rejects a contradictory subpoena branch; subpoena-only offence treatment remains independent.
 
 **Regressions:** positive same-person/same-event case; wrong warned person; wrong offence subject; event mismatch; missing event token; subpoena-branch substitution.
 
-**Source note:** `source/section-5a-warning-offence-identity-link-2026-12-25.md`. Exact-head full CI [51819298604](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51819298604) for code head `1d69f51e3d9c295ba725cd54c264af2b9fbdcf48` was running when recorded. Do not close until executable inventory passes.
+**Accepted:** exact-head full CI passed for code head `1d69f51e3d9c295ba725cd54c264af2b9fbdcf48` in [run 51819298604](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51819298604), including whitespace, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
+
+**Disposition — RESOLVED:** the s 5A(2)(b) warning path is bound to the same person and same warning event in the s 5A(3) offence record. This is model-level continuity, not proof that a real warning was validly issued or that an offence occurred. Source note: `source/section-5a-warning-offence-identity-link-2026-12-25.md`.
