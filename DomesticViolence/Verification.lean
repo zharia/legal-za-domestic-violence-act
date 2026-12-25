@@ -30978,11 +30978,11 @@ def section3TestCPASection60BailRiskCatalogue :
     dispositionToPHASection18_1aOffenceFromPastConductAvailable := False
     dispositionToProtectiveOrderContraventionFromPastConductAvailable := False
     prevalenceOfParticularOffenceTypeAvailable := False
-    priorSchedule1OffenceWhileOnBailOrCorrectionalSupervisionOrParole := False
-    priorDomesticRelationshipOffenceWhileOnBailOrCorrectionalSupervisionOrParole := False
-    priorDVASection17_1aOffenceWhileOnBailOrCorrectionalSupervisionOrParole := False
-    priorPHASection18_1aOffenceWhileOnBailOrCorrectionalSupervisionOrParole := False
-    priorProtectiveOrderContraventionWhileOnBailOrCorrectionalSupervisionOrParole := False
+    priorSchedule1OffenceWhileOnBailOrCorrectionalSupervisionDayParoleParoleOrMedicalParole := False
+    priorDomesticRelationshipOffenceWhileOnBailOrCorrectionalSupervisionDayParoleParoleOrMedicalParole := False
+    priorDVASection17_1aOffenceWhileOnBailOrCorrectionalSupervisionDayParoleParoleOrMedicalParole := False
+    priorPHASection18_1aOffenceWhileOnBailOrCorrectionalSupervisionDayParoleParoleOrMedicalParole := False
+    priorProtectiveOrderContraventionWhileOnBailOrCorrectionalSupervisionDayParoleParoleOrMedicalParole := False
     otherFactorCourtConsidersRelevant := False
     courtConsidersDegreeOfViolence := False
     courtConsidersThreatOfViolence := False
@@ -31127,7 +31127,7 @@ example : ¬ CPASection60BailRiskFactorCatalogueCompliant
 supervision/parole is a distinct s 60(5)(g) factor. -/
 example : CPASection60BailRiskFactorCatalogueCompliant
     { section3TestCPASection60BailRiskCatalogue with
-      priorDVASection17_1aOffenceWhileOnBailOrCorrectionalSupervisionOrParole := True
+      priorDVASection17_1aOffenceWhileOnBailOrCorrectionalSupervisionDayParoleParoleOrMedicalParole := True
       courtConsidersPriorDVASection17_1aOffenceWhileOnRelease := True } := by
   simp [CPASection60BailRiskFactorCatalogueCompliant,
     section3TestCPASection60BailRiskCatalogue]
