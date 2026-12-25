@@ -53,3 +53,8 @@ The first compile of the stronger identity-complete s 17(3) wrapper found that i
 ## Actor-specific penalty selection proof
 
 The identity-complete s 17(3) interface now derives its penalty profile from the actor identity record and proves that this is exactly the actor class in the underlying offence facts. Thus the service-provider/employee distinction is not merely stored twice: the joined predicate establishes the actor-class equality used by the penalty selector. Exact-head CI pending.
+
+
+## Employee-branch positive regression
+
+Added a positive joined s 17(3) regression for an employee whose identity differs from the employer/provider identity but is linked to that provider through the employment relation. The same test verifies selection of the employee penalty profile (fine permitted, imprisonment maximum six months, both permitted). This complements the negative substitution test and the provider-branch positive case. Exact-head CI pending.
