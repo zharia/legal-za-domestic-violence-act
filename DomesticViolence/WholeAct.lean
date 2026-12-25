@@ -1149,8 +1149,10 @@ theorem section3_assistance_rejects_identity_mismatch
 
 /-- Section 3(3) is not a freestanding assistance duty for every peace
 officer. Its actor is the peace officer contemplated in section 3(1) or (2).
-This link joins the assistance event to one of those arrest-route events and
-requires the same officer identity across both records. -/
+The linked facts represent the statutory circumstances/route that identify
+that officer; they do not assert that an arrest was actually effected. The
+link requires the same officer and incident identities across the assessment
+and assistance records. -/
 structure Section3AssistanceArrestLink where
   assistance : Section3AssistanceDefinitionLink
   arrestFacts : Section3ArrestFacts
