@@ -164,6 +164,180 @@ def Section5BFailureToFurnishInTime
       (f.response.responseTiming.ordinaryCourtDaysFromService > 10 ∧
         Section5BServiceLinkedExtensionPermitted f.response))
 
+/-- Calendar evidence for counting ordinary court days after actual
+service. Weekday numbering is Monday=0 through Sunday=6. The weekday anchor,
+public-holiday list and court-closure list are explicit evidence inputs; this
+model does not assume that every court shares an identical closure calendar. -/
+structure Section5BCourtDayCalendarEvidence where
+  serviceDateSerial : Nat
+  evaluationDateSerial : Nat
+  weekdayOfServiceDate : Nat
+  publicHolidayDateSerials : List Nat
+  courtClosureDateSerials : List Nat
+  weekdayAnchorSupported : Prop
+  publicHolidayCalendarSupported : Prop
+  courtClosureCalendarSupported : Prop
+
+/-- A date after service is an ordinary court day only if it is a weekday
+and is absent from both the public-holiday and court-closure evidence lists. -/
+def Section5BIsOrdinaryCourtDay
+    (calendar : Section5BCourtDayCalendarEvidence)
+    (dayOffset : Nat) : Bool :=
+  let date := calendar.serviceDateSerial + dayOffset
+  let weekday := (calendar.weekdayOfServiceDate + dayOffset) % 7
+  (weekday < 5) &&
+    !(calendar.publicHolidayDateSerials.contains date) &&
+    !(calendar.courtClosureDateSerials.contains date)
+
+/-- The elapsed count excludes the service date itself and includes each
+subsequent date through the evaluation date. -/
+def Section5BOrdinaryCourtDaysElapsed
+    (calendar : Section5BCourtDayCalendarEvidence) : Nat :=
+  (List.range (calendar.evaluationDateSerial - calendar.serviceDateSerial)).filter
+    (fun offset => Section5BIsOrdinaryCourtDay calendar (offset + 1)) |>.length
+
+def Section5BCourtDayCalendarEvidence.Valid
+    (calendar : Section5BCourtDayCalendarEvidence) : Prop :=
+  calendar.serviceDateSerial ≤ calendar.evaluationDateSerial ∧
+    calendar.weekdayOfServiceDate < 7 ∧
+    calendar.weekdayAnchorSupported ∧
+    calendar.publicHolidayCalendarSupported ∧
+    calendar.courtClosureCalendarSupported
+
+/-- Stronger failure assessment: the abstract elapsed-day field used by the
+legacy clock is accepted only when it equals the count derived from explicit
+calendar evidence, and the calendar is joined to the same direction/service
+event. -/
+structure Section5BCalendarVerifiedFailureAssessment where
+  failure : Section5BFailureToFurnishAssessment
+  calendar : Section5BCourtDayCalendarEvidence
+  directionIdentity : Nat
+  serviceDirectionIdentity : Nat
+  serviceEventIdentity : Nat
+  calendarServiceEventIdentity : Nat
+
+def Section5BCalendarVerifiedFailureToFurnish
+    (f : Section5BCalendarVerifiedFailureAssessment) : Prop :=
+  Section5BFailureToFurnishInTime f.failure ∧
+    f.calendar.Valid ∧
+    f.failure.response.responseTiming.ordinaryCourtDaysFromService =
+      Section5BOrdinaryCourtDaysElapsed f.calendar ∧
+    f.directionIdentity = f.serviceDirectionIdentity ∧
+    f.serviceEventIdentity = f.calendarServiceEventIdentity
+
+/-- The calendar-verified s 5B(11)(a) route projects into the existing s 17(3)
+offence interface. The abstract-clock compatibility projection above remains
+available for older callers but is not the calendar-verified route. -/
+def section5BCalendarVerifiedSection17OffenceFacts
+    (f : Section5BCalendarVerifiedFailureAssessment) : Section17ECSPOffenceFacts :=
+  { actor := f.failure.actor
+    failure := .failureToProvideRequiredInformationInTime
+    requiredInformationNotProvidedWithinFiveDaysOrExtension :=
+      Section5BCalendarVerifiedFailureToFurnish f
+    materiallyFalseStatementInSpecifiedAffidavit := False
+    removalOrDisablingOrderNotCompliedWith := False
+    respondentNotNotifiedWithin48Hours := False }
+
+theorem section5b_calendar_verified_failure_projects_to_section17
+    (f : Section5BCalendarVerifiedFailureAssessment) :
+    Section17ECSPOffenceCommitted
+      (section5BCalendarVerifiedSection17OffenceFacts f) ↔
+        Section5BCalendarVerifiedFailureToFurnish f := by
+  rfl
+
+/-- A reusable calendar fixture with a Monday service-date anchor and no
+holidays or exceptional court closures. It computes the calendar span needed
+to reach the requested number of ordinary court days. -/
+def section5BCalendarFixture (ordinaryDays : Nat) :
+    Section5BCourtDayCalendarEvidence :=
+  { serviceDateSerial := 100
+    evaluationDateSerial := 100 + ordinaryDays + 2 * (ordinaryDays / 5)
+    weekdayOfServiceDate := 0
+    publicHolidayDateSerials := []
+    courtClosureDateSerials := []
+    weekdayAnchorSupported := True
+    publicHolidayCalendarSupported := True
+    courtClosureCalendarSupported := True }
+
+example : Section5BOrdinaryCourtDaysElapsed (section5BCalendarFixture 5) = 5 := by
+  decide
+
+example : Section5BOrdinaryCourtDaysElapsed (section5BCalendarFixture 6) = 6 := by
+  decide
+
+example : Section5BOrdinaryCourtDaysElapsed (section5BCalendarFixture 10) = 10 := by
+  decide
+
+example : Section5BOrdinaryCourtDaysElapsed (section5BCalendarFixture 11) = 11 := by
+  decide
+
+/-- A public holiday inside the interval is excluded from the ordinary
+court-day count. -/
+example :
+    Section5BOrdinaryCourtDaysElapsed
+      { section5BCalendarFixture 5 with
+        publicHolidayDateSerials := [101] } = 4 := by
+  decide
+
+/-- A court-specific closure is independently excluded from the count. -/
+example :
+    Section5BOrdinaryCourtDaysElapsed
+      { section5BCalendarFixture 5 with
+        courtClosureDateSerials := [101] } = 4 := by
+  decide
+
+/-- A calendar without a supported weekday anchor is not valid evidence. -/
+example :
+    ¬ (section5BCalendarFixture 5).Valid := by
+  simp [Section5BCourtDayCalendarEvidence.Valid, section5BCalendarFixture]
+
+def section5BCalendarVerifiedFailureFixture (ordinaryDays : Nat) :
+    Section5BCalendarVerifiedFailureAssessment :=
+  { failure := {
+      response := section5BResponseFixture ordinaryDays False False False False
+      actor := .serviceProvider
+      requiredInformationFurnished := False
+      directionCancelledByCourt := False }
+    calendar := section5BCalendarFixture ordinaryDays
+    directionIdentity := 700
+    serviceDirectionIdentity := 700
+    serviceEventIdentity := 800
+    calendarServiceEventIdentity := 800 }
+
+example :
+    Section5BCalendarVerifiedFailureToFurnish
+      (section5BCalendarVerifiedFailureFixture 6) := by
+  simp [Section5BCalendarVerifiedFailureToFurnish,
+    section5BCalendarVerifiedFailureFixture, Section5BFailureToFurnishInTime,
+    section5BResponseFixture, section5BDirectServiceFixture,
+    Section5BDirectionServed, Section5BDirectionServiceCompliant,
+    Section5BCourtDayCalendarEvidence.Valid, section5BCalendarFixture,
+    Section5BOrdinaryCourtDaysElapsed, Section5BIsOrdinaryCourtDay,
+    Section5BServiceLinkedExtensionPermitted, Section5BExtensionPermitted]
+
+example :
+    ¬ Section5BCalendarVerifiedFailureToFurnish
+      (section5BCalendarVerifiedFailureFixture 5) := by
+  simp [Section5BCalendarVerifiedFailureToFurnish,
+    section5BCalendarVerifiedFailureFixture, Section5BFailureToFurnishInTime,
+    section5BResponseFixture, section5BDirectServiceFixture,
+    Section5BDirectionServed, Section5BDirectionServiceCompliant,
+    Section5BCourtDayCalendarEvidence.Valid, section5BCalendarFixture,
+    Section5BOrdinaryCourtDaysElapsed, Section5BIsOrdinaryCourtDay,
+    Section5BServiceLinkedExtensionPermitted, Section5BExtensionPermitted]
+
+example :
+    ¬ Section5BCalendarVerifiedFailureToFurnish
+      { section5BCalendarVerifiedFailureFixture 6 with
+        calendarServiceEventIdentity := 801 } := by
+  simp [Section5BCalendarVerifiedFailureToFurnish,
+    section5BCalendarVerifiedFailureFixture, Section5BFailureToFurnishInTime,
+    section5BResponseFixture, section5BDirectServiceFixture,
+    Section5BDirectionServed, Section5BDirectionServiceCompliant,
+    Section5BCourtDayCalendarEvidence.Valid, section5BCalendarFixture,
+    Section5BOrdinaryCourtDaysElapsed, Section5BIsOrdinaryCourtDay,
+    Section5BServiceLinkedExtensionPermitted, Section5BExtensionPermitted]
+
 /-- The s 5B(11)(a) assessment projects into the existing s 17(3) actor- and
 failure-specific offence interface without collapsing the other three routes. -/
 def section5BSection17OffenceFacts
