@@ -95,3 +95,8 @@ Added `Section17VersionedAdultReportingOffenceIdentityFacts`. It joins the 14 Ap
 ## Section 17(2) witness identity continuity
 
 Added `Section17VersionedWitnessOffenceIdentityFacts`. The identity-complete route joins the 14 April 2023 commencement gate, the complete s 5A(3) witness offence, and equality of the charged witness, the person named by the subpoena or warning, and the person associated with the failure event. Regressions accept a same-witness route and reject both compulsion-subject and failure-event identity mismatches. The existing unjoined wrapper remains available for callers with only offence facts; the identity-complete wrapper is the stronger route. Exact-head CI pending.
+
+
+## Section 17(4) adult-reporter identity route — accepted
+
+Exact-head full CI [51761330427](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51761330427) passed for code head `7d89cb1a07a09a66721bf9ee3197328ee0c40d85`, including the full Lean build and executable model inventory. The s 17(4) identity-complete route therefore has accepted positive same-identity, identity-mismatch and under-18 reporter regressions.
