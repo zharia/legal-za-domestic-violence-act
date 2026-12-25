@@ -52,4 +52,9 @@ Added `Section5BFalseAffidavitRouteContext` and `Section5BFalseAffidavitDocument
 
 The s 17(3) false-affidavit projection now consumes this document-identity link rather than the bare route/falsity assessment. The factual proposition that a statement is materially false remains an external evidentiary/legal input; the identity link does not prove falsity or authenticity. Positive examples cover all four contexts; negative examples reject an affidavit identity mismatch, route-context substitution and absence from the record for s 5B(6)(c).
 
-Exact-head full CI [51842452736](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51842452736) is queued for code head `d96542d304e06dbb33669396c04636cbe2984a15`; acceptance pending.
+**Accepted:** exact-head full CI [51842452736](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51842452736) passed for code head `d96542d304e06dbb33669396c04636cbe2984a15`, including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
+
+
+## Remaining route-source joins for s 5B(11)(b)
+
+The new link is a provenance skeleton with typed route contexts, not yet a direct join to every pre-existing source record. Its `contextInAffidavit` and `contextInCourtRecord` are identity copies; they do not yet consume the existing provider-application decision record for s 5B(3)(b), the Form 24 challenge filing for s 5B(6)(b), or the Form 25/Form 26 additional-evidence request and affidavit record for s 5B(6)(c). The next refinement should replace these duplicated context values with route-specific source-link constructors that consume those existing records. The s 5B(1)(b) information affidavit needs a matching direction/application source record. Prescribed-form and oath provenance are currently abstract facts, not form-instance or commissioner identity evidence. Do not claim full affidavit authenticity from this increment.
