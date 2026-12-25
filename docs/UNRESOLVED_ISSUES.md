@@ -1389,3 +1389,18 @@ The first identity-linked implementation used proposition-level list membership 
 **Accepted:** exact-head full CI passed for code head `8609c8a0600ca95616e1af0a1f5f33859af78e60` in [run 51819827563](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51819827563), including whitespace, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
 
 **Disposition — RESOLVED:** the s 5A(1) subpoena route is bound to the same subpoenaed person and same subpoena event in the s 5A(3) offence record. The warning route remains separately linked under U-100. This is model-level continuity, not proof of service, receipt, culpability or an actual offence. Source note: `source/section-5a-subpoena-offence-identity-link-2026-12-25.md`.
+
+
+## U-102 — Section 5A(3)(d) non-production not linked to the specified subpoenaed material
+
+**Severity:** Medium  
+**Category:** A5 specified-document identity continuity  
+**Anchors:** DVA s 5A(1) and s 5A(3)(d), inserted by Act 14 of 2021 s 7; effective 14 April 2023.
+
+**Gap:** The non-production offence limb was a Boolean; the particular book, document or object in the offence record was not bound to the material specified in the subpoena.
+
+**Implementation under CI:** `Section5ASubpoenaMaterialOffenceIdentityLinked` composes the existing court-qualified, same-person/same-subpoena-event route and requires the s 5A(3)(d) failure plus equality of the subpoenaed-material and offence-material identities.
+
+**Regressions:** positive same-material case; subpoena material mismatch; offence material mismatch; missing subpoena material identity.
+
+**Source note:** `source/section-5a-subpoenaed-material-offence-link-2026-12-25.md`. Exact-head full CI [51820441076](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51820441076) for code head `3c29d445414a8787b20aad7611aef71594f6d889` was queued when recorded. Do not close until executable model inventory passes.
