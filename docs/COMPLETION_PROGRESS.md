@@ -6338,3 +6338,8 @@ The s 17(1)(b) model now uses `Section17IdentityPublicationEvent`, binding the a
 ## 25 December 2026 — elder-abuse incorporated definition
 
 The DVA s 1 elder-abuse definition is now modelled as one parent incorporating Older Persons Act s 30(2): conduct or omission, expected-trust relationship, and harm/distress OR likely harm/distress. The separate DVA domestic-relationship condition and current OPA older-person age thresholds are preserved. The older-person identity is linked to the incident target. Regressions cover trust, harm, domestic relationship, age and identity mismatch. The 2025 OPA s 1 and s 30(3) amendments remain uncommenced and are not silently imported. Source: `source/b1-primary-source-reconciliation-section-1-elder-abuse-2026-12-25.md`. Exact-head CI pending.
+
+
+## 25 December 2026 — educator and electronic-communication B1 definitions
+
+Validated the educator definition as one unnumbered parent with no paragraph children; its activity OR, listed institution classes and exclusive-extracurricular inclusion are recorded. Validated the electronic-communication definition as one unnumbered parent and corrected the closed payload type: the statutory “in any form” / “includes without limitation” wording now has an open additional-representation constructor with positive/negative regressions. The disclosure-by-qualifying-service proposition remains a separate condition; event/service/provider identity linkage remains open. Sources: `source/b1-primary-source-reconciliation-section-1-educator-2026-12-25.md` and `source/b1-primary-source-reconciliation-section-1-electronic-communication-2026-12-25.md`. Exact-head CI pending.
