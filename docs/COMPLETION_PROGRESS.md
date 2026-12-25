@@ -6850,3 +6850,8 @@ The bounded s 4(4)/s 5(1A) child identity links are accepted. `Section4ChildAppl
 ### A5 weapon proof — second CI failure and correction (25 December 2026)
 
 Run [51812779913](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51812779913) still failed in the same theorem: after dependent option elimination, the existential equality requires `rfl`, but the dependent `WeaponThreatEvidenceQualified` predicate requires the original case equation `hEvidence`. Corrected the proof to use the two distinct equalities in commit `2d5009819e66618f71ee7932f74bc9a210fa2633`. New exact-head full CI [51813216723](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51813216723) is in progress. Acceptance remains pending.
+
+
+### A5 weapon proof — accepted (25 December 2026)
+
+Exact-head full CI [51813216723](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51813216723) passed at code head `2d5009819e66618f71ee7932f74bc9a210fa2633`, including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The two section 18 weapon evidence theorems are accepted. The section 1 weapon definition's typed evidence is now formally connected to the s 18(1)(b)(ii) weapon-threat route. U-096 remains open for the legal reach of the trailing authorisation proviso; this proof does not settle it.
