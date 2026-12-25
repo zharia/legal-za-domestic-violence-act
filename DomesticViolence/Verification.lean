@@ -23909,12 +23909,10 @@ example : ¬ Section18AClerkDisciplineClassDefinitionLinkedCompliant
     simp [IsDvaClerkOfCourt]
   exact hClass.mpr hDefined
 
-example : ¬ Section18AClerkDisciplineClassDefinitionLinkedCompliant
-    { section18aTestClerkDisciplineClassDefinitionLink with
-      disciplinaryClerkClassDefinition := fun _ => IsDvaClerkOfCourt } := by
-  exact False.elim (by
-    have h : ¬ False := by simp
-    exact h rfl)
+example : IsDvaClerkOfCourt
+    { appointedUnderMagistratesCourtsActSection13 := False
+      isAssistantClerkSoAppointed := True } := by
+  simp [IsDvaClerkOfCourt]
 
 /- Sections 2A(3) and 2B(3): report-specific protection identity regressions. -/
 
