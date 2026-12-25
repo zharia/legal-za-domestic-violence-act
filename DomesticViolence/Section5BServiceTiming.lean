@@ -1076,9 +1076,7 @@ deponent recorded for that application. -/
 structure Section5BDirectionApplicationSourceLink where
   infrastructure : Section5BDisclosureInfrastructureLink
   prescribedDirection : Section5BPrescribedDirectionDefinitionLink
-  section4ApplicationIdentity : Nat
   section4ApplicationIdentityInDirection : Nat
-  directionIdentityInInfrastructure : Nat
   providerIdentityInDirection : Nat
   applicationAffidavitIdentity : Nat
   applicationAffidavitIdentityInCourtRecord : Nat
@@ -1091,9 +1089,9 @@ def Section5BDirectionApplicationSourceLinked
   Section5BPrescribedDirectionDefinitionLinkedCompliant
     source.prescribedDirection ∧
   source.infrastructure.gateway.section4ApplicationMade ∧
-  source.section4ApplicationIdentity =
+  source.infrastructure.section4ApplicationIdentity =
     source.section4ApplicationIdentityInDirection ∧
-  source.directionIdentityInInfrastructure =
+  source.infrastructure.directionIdentity =
     source.prescribedDirection.directionIdentity ∧
   source.providerIdentityInDirection = source.infrastructure.providerIdentity ∧
   source.applicationAffidavitIdentity =
@@ -1111,8 +1109,8 @@ def Section5BDirectionInformationAffidavitSourceLinked
     | .directionInformation application direction serviceEvent provider =>
         affidavit.assessment.affidavitRoute =
           .directionInformationAffidavitUnder5B1b ∧
-        application = source.section4ApplicationIdentity ∧
-        direction = source.directionIdentityInInfrastructure ∧
+        application = source.infrastructure.section4ApplicationIdentity ∧
+        direction = source.infrastructure.directionIdentity ∧
         serviceEvent = source.prescribedDirection.serviceEventIdentity ∧
         provider = source.providerIdentityInDirection ∧
         affidavit.affidavitIdentity = source.applicationAffidavitIdentity ∧
