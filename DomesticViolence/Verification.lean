@@ -34461,7 +34461,7 @@ theorem section5BFailureToFurnishForm18ResponseTimelinessLinked :
       Section5BOrdinaryCourtDaysElapsed (section5BCalendarFixture 6) = 6 := by
     decide
   have hValid := section5BCalendarFixture_valid 6
-  simp [section5BCalendarFixture] at hValid
+  simp [section5BCalendarFixture] at hValid hCount
   simp [Section5BProviderResponseTimelinessLinked,
     Section5BProviderResponseWithinApplicablePeriod,
     section5BFailureToFurnishIdentityFixture,
