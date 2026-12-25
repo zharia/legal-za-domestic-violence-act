@@ -1820,3 +1820,5 @@ Regulation 24 now has an initial Form 40/Form 41/Form 42 and requester-notificat
 The Regulation 24 alternative-source predicate's forward reference was corrected by moving it after the compliance definition. Verification remains pending at `fa917a3d95e473dcd101fcd5ff025a51d31fa2be`.
 
 Regulation 24 alternative-service source tests now reject wrong requester, Form 40 repository artifact, Form 42 court artifact and requester-notification record. Exact-head CI pending for `09518031d935a6883bb83c7ff5fb597200d14e55`.
+
+The Regulation 24 alternative-source predicate's mismatched identity-field names have been corrected at `8da38efadc7580051d4847bfc3ad69bb091f3b30`; verification pending.
