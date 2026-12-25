@@ -7308,3 +7308,8 @@ Added source-level evidence records for the Regulation 17 Form 19 application an
 - `Regulation17And19SourceProvenanceLink` composes these records with the existing Regulation 19-to-32 service join and preserves the application/outcome relief identity.
 
 Added a positive source-packet fixture and a negative regression rejecting a substituted Form 22 artifact in `DomesticViolence/Verification.lean`. Code commits: `00c99711d5381fc45dfe9467ab510852609397e7`, `820b0855c332c02cdc5bb188b6ff1eed83a5b823`, `e050f59d5a99223ac1a90ff1f1433d9f1c28b9ab`. Exact-head CI for `e050f59d5a99223ac1a90ff1f1433d9f1c28b9ab` has not yet appeared; do not mark accepted until the full Lean build and executable inventory pass.
+
+
+### Form 19/Form 22 negative identity regressions — 26 December 2026
+
+Extended the source-packet regression suite with negative cases for a substituted Form 19 court-submission application identity, a substituted Form 22 service-return event identity, and a Form 22 relief mismatch against the underlying Form 19 request. These complement the earlier wrong-artifact regression. Code head: `e25ccebc8caf35d57144d4f3a5a0ec5cf4abb1a8`; exact-head CI has not yet appeared. The prior code head `e050f59d5a99223ac1a90ff1f1433d9f1c28b9ab` has passed whitespace, proof-hole scan, Lake resolution and full Lean build; executable model inventory remains in progress under run [51855106336](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51855106336).
