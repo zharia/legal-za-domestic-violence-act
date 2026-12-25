@@ -3255,3 +3255,8 @@ Run [51854233211](https://github.com/zharia/legal-za-domestic-violence-act/actio
 ### F — response-time proof correction — wrapper fixture (25 December 2026)
 
 Run [51854539506](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51854539506) passed module build but left the calendar-timeliness proof open because the calendar-verified failure wrapper remained opaque. Corrected in `f30df15165eef57571391293fdfb5fcd9396ee74`; exact-head CI pending.
+
+
+### F — Form 18 response timestamp and court-day calendar
+
+<badge>Accepted</badge> Exact-head full CI [51854827630](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51854827630) passed for `f30df15165eef57571391293fdfb5fcd9396ee74`. The renamed timely-furnishing proposition, response timestamp/court-record copies, same-service-date calendar anchor and five/valid-extension-ten-day calculation are verified. The Form 19/Form 22 source types compile but still require scenario fixtures and regression proofs.
