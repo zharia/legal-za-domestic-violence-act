@@ -947,10 +947,11 @@ The model binds record identities and supplied qualification evidence; it does n
 
 ## U-089 — Section 3(3) actor-to-arrest event continuity
 
-**Status:** bounded implementation and exact-head CI accepted; external/source and interpretive questions remain open. Section 3(3) assistance must be attributed to the peace officer contemplated in subsection (1) or (2), not merely to an independently qualified non-SAPS peace officer. `Section3AssistanceArrestLink` now joins the assistance record to either arrest route and requires the same officer identity. The two arrest thresholds remain distinct. Source/implementation record: `source/section-3-assistance-arrest-actor-continuity-2026-12-25.md`.
+**Status:** implementation extended; exact-head CI pending; external/source and interpretive questions remain open. The section 3(3) assistance route is joined to either subsection (1) or (2) arrest route and requires the same peace-officer identity. The follow-on audit identified that officer identity alone could pair records from different incidents. Both arrest and assistance facts now carry optional incident-correlation tokens; the composite link requires both tokens to be present and equal. Missing tokens do not match by default. Positive projection and negative mismatch regressions are recorded in `DomesticViolence/Verification.lean`.
 
-**Remaining:** exact-head full CI; primary-source and commencement assurance; Criminal Procedure Act qualification/version evidence; full section 18B operational requirements; independent legal review. The model does not establish real-world arrest or assistance events.
+Source/implementation record: `source/section-3-assistance-arrest-actor-continuity-2026-12-25.md`.
 
+**Remaining:** exact-head full CI; source-version/commencement assurance; Criminal Procedure Act qualification/version evidence; operational section 18B requirements; evidence that any real records identify the same incident; independent legal review. The model's correlation token is not statutory proof of event identity and does not establish that real-world records are accurate.
 ## U-090 — Section 3A evidential support and assessment sufficiency
 
 **Status:** bounded implementation added; exact-head CI pending. Section 3A now rejects a bare reasonable-suspicion assertion unsupported by an identified source, facts available at decision time and consideration of relevant factors. Force, if used, additionally requires a supported necessity basis after refusal and resistance. The evidence-support predicate does not establish truth, completeness, admissibility or correct weighing. The DVA predicate remains distinct from SAPS National Instruction 7/1999 topic 10(2). Source: `source/section-3a-supported-evidence-gate-2026-12-25.md`.
