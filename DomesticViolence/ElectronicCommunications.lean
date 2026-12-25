@@ -1261,4 +1261,81 @@ example : ¬ Section5BRemovalCommandEventIdentityLinked
     section5BRemovalCommandEventFixture,
     section5BOriginalRemovalFailureFixture]
 
+
+/-- A variation cannot enter the offence chain through an application
+outside the statutory fourteen-day period after service. -/
+example : ¬ Section5BRemovalCommandEventIdentityLinked
+    { section5BRemovalCommandEventFixture with
+      assessment := {
+        section5BOriginalRemovalFailureFixture with
+        commandSource := .variationOrderUnder5B6d
+        variationIssued := True
+        orderIdentity := 402 }
+      operativeOrderIdentity := 402
+      variationEvent := some {
+        variationIssued := True
+        setsAsideOriginalOrder := False
+        originalOrderIdentity := 401
+        variationOrderIdentity := 402
+        originalRemovalTermsIdentity := 701
+        operativeRemovalTermsIdentity := 702
+        challengeLink := {
+          section5BValidRemovalChallengeProviderLink with
+          facts := {
+            section5BValidRemovalChallengeProviderLink.facts with
+            daysFromService := 15 } } }
+      assessedRemovalTermsIdentity := 702 } := by
+  simp [Section5BRemovalCommandEventIdentityLinked,
+    Section5BRemovalOrderIssuanceEventLinked,
+    Section5BRemovalOrderVariationEventLinked,
+    Section5BRemovalChallengeProviderIdentityLinked,
+    Section5BRemovalChallengeInTime,
+    Section5BRemovalChallengeCompliant,
+    GoodCauseAssessment.CourtDetermined,
+    Section5BRemovalOrderDuty,
+    Section5BRemovalCommandIdentityLinked,
+    Section5BRemovalCommandNotCompliedWith,
+    section5BValidRemovalChallengeProviderLink,
+    section5BRemovalCommandEventFixture,
+    section5BOriginalRemovalFailureFixture]
+
+/-- A variation requires a court-determined good-cause finding; the
+existence of a provider application alone is insufficient. -/
+example : ¬ Section5BRemovalCommandEventIdentityLinked
+    { section5BRemovalCommandEventFixture with
+      assessment := {
+        section5BOriginalRemovalFailureFixture with
+        commandSource := .variationOrderUnder5B6d
+        variationIssued := True
+        orderIdentity := 402 }
+      operativeOrderIdentity := 402
+      variationEvent := some {
+        variationIssued := True
+        setsAsideOriginalOrder := False
+        originalOrderIdentity := 401
+        variationOrderIdentity := 402
+        originalRemovalTermsIdentity := 701
+        operativeRemovalTermsIdentity := 702
+        challengeLink := {
+          section5BValidRemovalChallengeProviderLink with
+          facts := {
+            section5BValidRemovalChallengeProviderLink.facts with
+            goodCauseAssessment := {
+              section5BValidRemovalChallengeProviderLink.facts.goodCauseAssessment with
+              goodCauseFound := False } } } }
+      assessedRemovalTermsIdentity := 702 } := by
+  simp [Section5BRemovalCommandEventIdentityLinked,
+    Section5BRemovalOrderIssuanceEventLinked,
+    Section5BRemovalOrderVariationEventLinked,
+    Section5BRemovalChallengeProviderIdentityLinked,
+    Section5BRemovalChallengeInTime,
+    Section5BRemovalChallengeCompliant,
+    GoodCauseAssessment.CourtDetermined,
+    Section5BRemovalOrderDuty,
+    Section5BRemovalCommandIdentityLinked,
+    Section5BRemovalCommandNotCompliedWith,
+    section5BValidRemovalChallengeProviderLink,
+    section5BRemovalCommandEventFixture,
+    section5BOriginalRemovalFailureFixture]
+
 end DomesticViolenceAct
