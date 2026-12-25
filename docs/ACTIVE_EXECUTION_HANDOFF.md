@@ -1678,3 +1678,6 @@ Regulation 21 no-change/absent-notice regressions passed exact-head CI `51865914
 
 
 Regulation 22 now distinguishes an issued refund order from actual payment: the order may exist while payment evidence remains explicitly absent. The no-payment branch rejects record/artifact/amount/recipient identities and provenance flags. Positive and negative fixtures added; exact-head CI pending for `49c6d7d88783b771e0b64898e02aec0db791eb24` and `98bfb46bbfc1250dc5ee5944793145591333c05f`.
+
+
+Regulation 22 no-refund proof correction: explicitly unfold the composite `regulation22NoRefundToState` fixture before simplifying the evidence predicate. This addresses proof reduction, not a change to legal semantics. Commit `517acdba197c4d3fd67440784fdb8059de3b2222`; exact-head CI pending.
