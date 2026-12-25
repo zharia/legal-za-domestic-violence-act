@@ -1586,3 +1586,8 @@ The first identity-linked implementation used proposition-level list membership 
 ## 25 December 2026 — s 5B(11)(b) provenance implementation status
 
 The Form 25/26 additional-evidence route now has an implemented direct source-record join in Lean, including a distinct Form 26 deponent identity and Regulation 32 service-event continuity. Positive and negative regression examples are present. The increment remains unaccepted until exact-head CI passes. The remaining s 5B(11)(b) source joins are still open: Form 24 affidavit/deponent to challenge filing; s 5B(3)(b) application/decision; and s 5B(1)(b) direction/application. U-028 remains open. The identity model is not an authenticity, truth or admissibility determination.
+
+
+### Form 24 update — 25 December 2026
+
+The Form 24 affidavit/deponent source join is now implemented, including distinct affidavit artefact and deponent identities and linkage to the originating Form 23 service event. Positive and negative regressions are present. The combined Form 24/Form 25/26 code remains unaccepted pending CI. The two remaining s 5B(11)(b) source joins are s 5B(3)(b) application/decision and s 5B(1)(b) direction/application. U-028 remains open.
