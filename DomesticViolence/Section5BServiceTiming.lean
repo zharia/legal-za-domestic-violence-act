@@ -2314,4 +2314,180 @@ example : ¬ Section5BNotificationFailureSourceProvenanceLinked
     section5BNotificationFailureNoNoticeFixture]
 
 
+
+/-- Documentary source packet for the Regulation 15/Form 16 direction and
+its Regulation 32 service return. The electronic-proof artifact is present
+only on the electronic-service route. These identifiers establish record
+continuity; the explicit origin/authenticity propositions remain evidence
+inputs and are not derived from identifier equality. -/
+structure Section5BDirectionServiceSourceEvidence where
+  directionDocumentIdentity : Nat
+  directionDocumentIdentityInCourtRecord : Nat
+  directionArtifactIdentity : Nat
+  directionArtifactIdentityInServiceRecord : Nat
+  directionIdentity : Nat
+  directionIdentityInCourtRecord : Nat
+  directionIdentityInReturn : Nat
+  directionIdentityInCapture : Nat
+  providerIdentity : Nat
+  providerIdentityInCourtRecord : Nat
+  providerIdentityInReturn : Nat
+  caseReference : String
+  caseReferenceInCourtRecord : String
+  caseReferenceInReturn : String
+  serviceReturnDocumentIdentity : Nat
+  serviceReturnDocumentIdentityInCourtRecord : Nat
+  serviceReturnArtifactIdentity : Nat
+  serviceReturnArtifactIdentityInCapture : Nat
+  serviceEventIdentity : Nat
+  serviceEventIdentityInReturn : Nat
+  electronicProofDocumentIdentity : Option Nat
+  electronicProofDocumentIdentityInCourtRecord : Option Nat
+  electronicProofArtifactIdentity : Option Nat
+  electronicProofArtifactIdentityInCapture : Option Nat
+  directionSourceOriginRecorded : Prop
+  directionAuthenticityAssessmentRecorded : Prop
+  serviceReturnSourceOriginRecorded : Prop
+  serviceReturnAuthenticityAssessmentRecorded : Prop
+  electronicProofSourceOriginRecorded : Prop
+  electronicProofAuthenticityAssessmentRecorded : Prop
+  directionArtifactMatchesCourtRecord : Prop
+  serviceReturnArtifactMatchesCourtRecord : Prop
+  electronicProofArtifactMatchesCourtRecord : Prop
+
+def Section5BDirectionServiceSourceEvidenceLinked
+    (join : Regulation15DirectionTo32ServiceJoin)
+    (source : Section5BDirectionServiceSourceEvidence) : Prop :=
+  0 < source.directionDocumentIdentity ∧
+  source.directionDocumentIdentity =
+    source.directionDocumentIdentityInCourtRecord ∧
+  0 < source.directionArtifactIdentity ∧
+  source.directionArtifactIdentity =
+    source.directionArtifactIdentityInServiceRecord ∧
+  source.directionIdentity = join.identityLink.directionIdentity ∧
+  source.directionIdentity = source.directionIdentityInCourtRecord ∧
+  source.directionIdentity = source.directionIdentityInReturn ∧
+  source.directionIdentity = source.directionIdentityInCapture ∧
+  source.providerIdentity = join.identityLink.providerIdentityInDirection ∧
+  source.providerIdentity = source.providerIdentityInCourtRecord ∧
+  source.providerIdentity = source.providerIdentityInReturn ∧
+  source.caseReference = join.identityLink.caseReferenceInDirection ∧
+  source.caseReference = source.caseReferenceInCourtRecord ∧
+  source.caseReference = source.caseReferenceInReturn ∧
+  0 < source.serviceReturnDocumentIdentity ∧
+  source.serviceReturnDocumentIdentity =
+    source.serviceReturnDocumentIdentityInCourtRecord ∧
+  0 < source.serviceReturnArtifactIdentity ∧
+  source.serviceReturnArtifactIdentity =
+    source.serviceReturnArtifactIdentityInCapture ∧
+  source.serviceEventIdentity = join.identityLink.serviceEventIdentity ∧
+  source.serviceEventIdentity = source.serviceEventIdentityInReturn ∧
+  source.directionSourceOriginRecorded ∧
+  source.directionAuthenticityAssessmentRecorded ∧
+  source.directionArtifactMatchesCourtRecord ∧
+  source.serviceReturnSourceOriginRecorded ∧
+  source.serviceReturnAuthenticityAssessmentRecorded ∧
+  source.serviceReturnArtifactMatchesCourtRecord ∧
+  (join.serviceMode = .inPerson →
+    (source.electronicProofDocumentIdentity = none ∧
+     source.electronicProofDocumentIdentityInCourtRecord = none ∧
+     source.electronicProofArtifactIdentity = none ∧
+     source.electronicProofArtifactIdentityInCapture = none ∧
+     join.identityLink.electronicProofServiceEventIdentity = none)) ∧
+  (join.serviceMode = .electronic →
+    (∃ documentIdentity artifactIdentity,
+      source.electronicProofDocumentIdentity = some documentIdentity ∧
+      source.electronicProofDocumentIdentityInCourtRecord = some documentIdentity ∧
+      source.electronicProofArtifactIdentity = some artifactIdentity ∧
+      source.electronicProofArtifactIdentityInCapture = some artifactIdentity ∧
+      0 < documentIdentity ∧
+      0 < artifactIdentity ∧
+      join.identityLink.electronicProofServiceEventIdentity =
+        some source.serviceEventIdentity ∧
+      source.electronicProofSourceOriginRecorded ∧
+      source.electronicProofAuthenticityAssessmentRecorded ∧
+      source.electronicProofArtifactMatchesCourtRecord))
+
+/-- Optional Regulation 16/Form 18 provider-response provenance. Its presence
+records a filed response artifact; it does not establish that the response
+was complete, timely, or sufficient to satisfy the direction. -/
+structure Section5BProviderResponseSourceEvidence where
+  sourceDocumentIdentity : Nat
+  sourceDocumentIdentityInCourtRecord : Nat
+  artifactIdentity : Nat
+  artifactIdentityInICMSCapture : Nat
+  artifactIdentityInCourtSubmission : Nat
+  directionIdentity : Nat
+  providerIdentity : Nat
+  caseReference : String
+  affidavitIdentity : Nat
+  sourceOriginRecorded : Prop
+  authenticityAssessmentRecorded : Prop
+  artifactMatchesCourtRecord : Prop
+
+def Section5BProviderResponseSourceEvidenceLinked
+    (filing : Regulation16FilingJoin)
+    (source : Section5BProviderResponseSourceEvidence) : Prop :=
+  Regulation16FilingJoinCompliant filing ∧
+  0 < source.sourceDocumentIdentity ∧
+  source.sourceDocumentIdentity =
+    source.sourceDocumentIdentityInCourtRecord ∧
+  0 < source.artifactIdentity ∧
+  source.artifactIdentity = source.artifactIdentityInICMSCapture ∧
+  source.artifactIdentity = source.artifactIdentityInCourtSubmission ∧
+  source.directionIdentity = filing.identityLink.directionIdentity ∧
+  source.providerIdentity = filing.identityLink.providerIdentityInAffidavit ∧
+  source.caseReference = filing.identityLink.caseReferenceInDirection ∧
+  source.affidavitIdentity = filing.identityLink.affidavitIdentity ∧
+  source.sourceOriginRecorded ∧
+  source.authenticityAssessmentRecorded ∧
+  source.artifactMatchesCourtRecord
+
+/-- Composite s 5B(11)(a) documentary provenance. It consumes the
+identity-bound failure assessment, the Regulation 15/Form 16 service join,
+the Regulation 32 return/electronic-proof source packet, and any Form 18
+provider response record that is supplied. An absent response artifact is
+represented as absence; it is not itself proof that no response occurred. -/
+structure Section5BFailureToFurnishDocumentaryProvenanceLink where
+  failure : Section5BFailureToFurnishIdentityLink
+  directionService : Regulation15DirectionTo32ServiceJoin
+  directionServiceSource : Section5BDirectionServiceSourceEvidence
+  providerResponse : Option Regulation16FilingJoin
+  providerResponseSource : Option Section5BProviderResponseSourceEvidence
+
+def Section5BFailureToFurnishDocumentaryProvenanceLinked
+    (link : Section5BFailureToFurnishDocumentaryProvenanceLink) : Prop :=
+  Section5BFailureToFurnishIdentityLinked link.failure ∧
+  Regulation15DirectionTo32ServiceJoinCompliant link.directionService ∧
+  Section5BDirectionServiceSourceEvidenceLinked
+    link.directionService link.directionServiceSource ∧
+  link.failure.failure.directionIdentity =
+    link.directionService.identityLink.directionIdentity ∧
+  link.failure.failure.serviceDirectionIdentity =
+    link.directionService.identityLink.directionIdentity ∧
+  link.failure.failure.serviceEventIdentity =
+    link.directionService.identityLink.serviceEventIdentity ∧
+  link.failure.directionProviderIdentity =
+    link.directionService.identityLink.providerIdentityInDirection ∧
+  (match link.providerResponse, link.providerResponseSource with
+    | none, none => True
+    | some filing, some source =>
+        Section5BProviderResponseSourceEvidenceLinked filing source ∧
+        filing.identityLink.directionIdentity =
+          link.failure.failure.directionIdentity ∧
+        filing.identityLink.providerIdentityInAffidavit =
+          link.failure.assessedProviderIdentity
+    | _, _ => False)
+
+def section5BFailureToFurnishDocumentaryProvenanceSection17OffenceFacts
+    (link : Section5BFailureToFurnishDocumentaryProvenanceLink) :
+    Section17ECSPOffenceFacts :=
+  { actor := link.failure.failure.failure.actor
+    failure := .failureToProvideRequiredInformationInTime
+    requiredInformationNotProvidedWithinFiveDaysOrExtension :=
+      Section5BFailureToFurnishDocumentaryProvenanceLinked link
+    materiallyFalseStatementInSpecifiedAffidavit := False
+    removalOrDisablingOrderNotCompliedWith := False
+    respondentNotNotifiedWithin48Hours := False }
+
 end DomesticViolenceAct
