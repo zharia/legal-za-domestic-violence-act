@@ -6,6 +6,22 @@
 
 ## Current result
 
+## 25 December 2026 — section 1 B1 element-level tranche
+
+Advanced source-to-semantics reconciliation of emergency monetary relief, child exposure, emotional/verbal/psychological abuse, intimidation, physical abuse and related-person abuse. The work preserves distinct statutory alternatives, nested qualifiers, non-exhaustive “including” routes, complainant/incident identity links, and temporal or beneficiary-status conditions where applicable.
+
+Lean changes:
+- `EmergencyCompensationFacts` retains an open additional-loss route without inventing a statutory eighth category.
+- `EmergencyMaintenanceFacts` binds child, disability and older-person beneficiaries to their separate status evidence.
+- `ChildExposureFacts` models see OR hear OR experience-effects, intentionality, under-18 status and same-target identity.
+- `EmotionalAbuseIllustration` represents all eight illustrative examples with their individual qualifiers and optional/non-exhaustive semantics, bound to the same complainant.
+- `IntimidationRoute` models paragraphs (a)–(d), confining electronic conveyance and induced complainant fear to paragraph (d), with the common compulsion-intent condition.
+- `PhysicalAbuseFacts` binds the complainant to the incident target while retaining the paragraph (c) substance and non-consent gates.
+- `RelatedPersonAbuseRoute` carries route-specific event facts and preserves the enacted disjunctions between violence and property damage.
+
+Updated the B1 nested-source register, B1 source-unit locator ledger and definition-specific reconciliation notes. See the new section 1 notes in `source/` and the README tranche summary.
+
+The latest workflow's Lean module build passed; its executable inventory found a syntax issue caused by a duplicate doc comment in the related-person route declaration. The duplicate was removed in `b148dadc347e361b50040197fb8beba3c8c06ee7`. Exact-head full CI, including executable inventory, is pending. No CI acceptance is claimed yet. The section 1 definition hierarchy and model increments remain subject to independent legal review; broader B1 source-unit and A1/A2/A5 completion gates remain open.
 
 
 ## 25 December 2026 — economic-abuse B1 and open-ended definition route
