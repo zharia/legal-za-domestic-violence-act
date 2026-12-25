@@ -33,14 +33,14 @@ All 52 defined terms in the repository's consolidated section 1 text now have a 
 | emergency monetary relief | `QualifiesAsEmergencyMonetaryRelief` |
 | emotional, verbal or psychological abuse | `EmotionalAbuseQualifies` |
 | expose a child to domestic violence | `ChildExposureQualifies` |
-| functionary | `IsFunctionary` |
+| functionary | `IsFunctionary`; canonical typed direct routes for medical practitioner, social worker, educator and care giver; separate NHA/designated health-care-personnel, public-health-employment/DG Health designation, and Ministerial Gazette routes. Operative consumers include s 2A(2), s 4(3) and GN R.3289 reg 4(1); typed-route bypass rejected by exact-head CI 51374992843. |
 | harassment | `HarassmentMechanism` |
 | health care personnel | `IsDvaHealthCarePersonnel` |
 | integrated electronic repository | `IsDvaIntegratedElectronicRepository` |
 | intimidation | `IntimidationQualifies` |
-| medical practitioner | `IsDvaMedicalPractitioner` |
+| medical practitioner | `IsDvaMedicalPractitioner`; `FunctionaryQualification` embedded typed evidence; s 2A(2) and s 4(3) direct functionary routes, including `Section2AFunctionaryMedicalPractitionerDefinitionLink` and `Section4RepresentativeMedicalPractitionerDefinitionLink`; canonical no-bypass regression exact-head CI 51374992843. Health Professions Act registration remains an evidence input. |
 | member of the South African Police Service | `IsDvaSAPSMember` |
-| Minister | `IsDvaMinister` |
+| Minister | `IsDvaMinister`; `Section2AMinisterialDesignationDefinitionLink` (s 2A(1)); `Section5BMinisterialTariffDefinitionLink` (s 5B(9)); `Section9MinisterWeaponValueDefinitionLink` (s 9(3)(b)(i)); `Section18MinisterConsultationDefinitionLink` (s 18(2)); `Section19ARegulationReportingDefinitionLink` (s 19A(2)); `R3282MinisterialSubmissionDefinitionLink` (R.3282 parliamentary-submission route). Issuer/consultee identity and effective portfolio are separate evidence conditions; actual notices/submissions remain unproven. |
 | official in the employ of a public health establishment | `IsDvaPublicHealthOfficial` |
 | peace officer | `IsDvaPeaceOfficer` |
 | physical abuse | `PhysicalAbuseMechanism` |
@@ -53,7 +53,7 @@ All 52 defined terms in the repository's consolidated section 1 text now have a 
 | sexual abuse | `SexualAbuseQualifies` |
 | sexual harassment | `SexualHarassmentQualifies` |
 | sheriff | `IsDvaSheriff` |
-| social worker | `IsDvaSocialWorker` |
+| social worker | `IsDvaSocialWorker`; s 5(1A)(b) designated-investigation actor (cumulative Social Service Professions Act s 17 registration and Children's Act s 47 designation); s 2A(2)(a)(ii), s 2B(1) individual initial-recipient branch and s 2B(2)(c) prescribed-submission recipient; direct functionary branch in s 2A(2)/s 4(3). The two s 2B recipient stages may be different people. Functionary route is canonically typed; exact-head CI 51374992843. |
 | spiritual abuse | `SpiritualAbuseMechanism` |
 | third party actor | `ThirdPartyActorDefinitionAssessment.Qualifies`; `DomesticRelationshipOutsiderEvidence`; `DomesticRelationshipOutsiderEstablished` (six conjunctive route exclusions); `ThirdPartyActorOutsiderDefinitionLink` / `ThirdPartyActorOutsiderDefinitionLinked`; `ThirdPartyAttributionOutsiderLink` / `ThirdPartyAttributionOutsiderLinked` (respondent-involvement and actor-conduct OR alternatives preserved; U-086 bounded scope accepted in CI 51652300281); `RespondentThirdPartyAttributionLink` / `RespondentThirdPartyAttributionLinked` (respondent-definition third-party-use limb joined to same respondent/complainant attribution identities; exact-head CI 51772188889 passed) |
 | this Act | `DvaActIncludesRegulations` |
