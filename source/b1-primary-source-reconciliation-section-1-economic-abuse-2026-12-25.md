@@ -49,7 +49,7 @@ Positive/negative regressions cover both the additional route and rejection when
 - [x] Preserve the two alternatives in paragraph (a), the permission gates in (b)–(c), and the distinct coercion routes in (d).
 - [x] Preserve the non-exhaustive “includes” wording in the model.
 - [x] Add positive and negative regressions for the open route.
-- [ ] Exact-head full Lean CI, including executable model inventory.
+- [x] Exact-head full Lean CI, including executable model inventory: [run 51766279832](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51766279832), code head `ab18b68f49cbbb25f49fdea0f1d33f9542315527`.
 - [ ] Independent legal review of the open-textured residual meaning and evidential classification.
 
 **This closes one bounded B1 definition hierarchy/model increment only. It does not close A1, B1, A5 or the Act as a whole.**
