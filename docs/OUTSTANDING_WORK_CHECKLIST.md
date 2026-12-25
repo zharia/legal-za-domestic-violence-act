@@ -1,5 +1,10 @@
 # Outstanding work checklist — Domestic Violence Act formalisation
 
+## User-directed CPA s 60(11B) disclosure interface — accepted (25 December 2026)
+
+The narrowly scoped external CPA dependency required by the DVA section 3 bail path is now represented in `DomesticViolence/BailDisclosure.lean`. It covers s 60(11B)(a)(i)–(iv), (b), (c) and (d): prior convictions; pending charges and conditional bail status; DVA/PHA/similar protection orders and continuing force; four correctional/parole statuses; counsel-submission confirmation; trial-record exclusion/inclusion; testimony warning/admissibility; and wilful non-disclosure/false-information offence with fine-or-imprisonment alternatives and a two-year maximum. The expanded model is identity-linked to the DVA section 3 arrest and guarded for consistency with the legacy DVA-only bail record. Ten direct regression examples cover positive, negative and boundary cases. **Accepted:** exact-head full CI [51806632489](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51806632489) passed for code head `4ce238c4716e03617c3e097795e844bfed23ccac`, including executable model inventory. This records only the user's specific continuation request; it does not authorise general expansion of CPA modelling or change the A5-first execution priority. Wider CPA s 60/s 68 coverage and underlying DVA order procedures remain open.
+
+
 ## Latest section 17(1)(c) increment — issued direction and actual non-compliance (25 December 2026)
 
 Added negative regressions for a matching but unissued direction, and for an issued otherwise valid direction where failure to comply is absent. Existing tests retain court-identity mismatch and pre-/post-14-April-2023 statutory-scope cases. Code commit `54625623b1863d8e02b353a05b83b2cd8803423c`; exact-head CI pending. Source note: `source/section-17-1-c-court-direction-breach-regressions-2026-12-25.md`.
