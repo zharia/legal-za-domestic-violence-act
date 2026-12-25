@@ -2,7 +2,7 @@
 
 **Date:** 25 December 2026  
 **Scope:** DVA-related cross-section consequences in CPA s 60, linked to the section 3 arrest execution.  
-**Status:** DVA-specific s 60(2A), (2B), (4), (5), (11)(a), (11B)(a)(iii)/(b) and (12)(a)–(b) models passed exact-head full CI [run 51795039215](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51795039215) at verification head `1f9b70fefec192b86bcfa973abe810e668717dea`. Later s 60(2)(d) and s 60(3) additions are a separate pending increment.
+**Status:** DVA-specific s 60(2A), (2B), (4), (5), (11)(a), (11B)(a)(iii)/(b) and (12)(a)–(b) models passed exact-head full CI [run 51795039215](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51795039215) at verification head `1f9b70fefec192b86bcfa973abe810e668717dea`. The s 60(2)(d) unopposed-bail reasons-on-record duty and s 60(3) missing-information order are also modelled and passed exact-head full CI [run 51795278163](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51795278163) at verification head `4780446cd94bcba423e08542c578c7a81fd7de7e`.
 
 ## Statutory basis
 
@@ -11,6 +11,8 @@ The formalisation uses the Department of Justice consolidation of the Criminal P
 ## Formalised duties and distinctions
 
 - **s 60(2A):** the court must consider an available pre-trial services report and the view of the person against whom the offence was allegedly committed concerning that person's safety. Existing model retained.
+- **s 60(3):** where the court lacks reliable/sufficient or important bail information, the presiding officer must order that the information or evidence be placed before the court.
+- **s 60(2)(d):** where the prosecutor does not oppose bail in a Schedule 6, Schedule 5 or s 59(1)(a)(ii)/(iii) matter, the reasons for not opposing must be placed on record.
 - **s 60(2B):** where release is considered permissible and a monetary bail sum is contemplated, a separate ability-to-pay inquiry is required. If the accused cannot pay, the court must consider appropriate non-monetary conditions or a s 60(13)(b) guarantee; if able to pay, it must consider an appropriate sum and conditions. The new affordability record is linked to the same accused as the section 3 arrest.
 - **s 60(4):** the established statutory risk grounds prohibit release. Existing general risk predicate includes likelihood of endangering the public, the complainant or another particular person, as well as the other statutory grounds. This is not triggered merely by an allegation or by a permissive s 60(5) factor.
 - **s 60(5)(a)–(h):** the complete factor catalogue is represented, including charge violence, threats, resentment, past disposition to violence, Schedule 1/DVA/PHA/protective-order offence dispositions, offence prevalence, prior offences while on bail or correctional supervision/day parole/parole/medical parole, and other relevant factors. The model validates that a factor elected for consideration is available, but does not require the court to consider every factor; these remain permissive, contextual factors, not automatic bail bars or mandatory findings.
