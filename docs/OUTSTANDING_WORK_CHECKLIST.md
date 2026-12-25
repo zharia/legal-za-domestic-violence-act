@@ -3030,3 +3030,6 @@ Regression examples cover a valid variation lifecycle, wrong Form 24 service eve
 
 
 **CI correction:** [51840697489](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51840697489) failed in Verification because base Form 23/Form 27 fixtures lacked the newly required communication identity fields; the new model modules compiled. The fixtures were corrected in `bf20b8322cd467cdea5e68bc119b90901797b568`. Exact-head full CI [51840975661](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51840975661) is running for the corrected head. Keep the cross-module tranche pending until it passes.
+
+
+**Core Act/Regulation 20 composite link accepted:** exact-head full CI [51840975661](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51840975661) passed for `bf20b8322cd467cdea5e68bc119b90901797b568`, including executable inventory. A follow-on test increment adds the original-order/no-challenge route, prevents omission of Form 24 when the provider challenge exists, and rejects Form 27 communication substitution. Exact-head CI [51841201875](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51841201875) is queued for `9ad0021a9b3561f4bfb8e6e98d785c7d9e96a602`; pending acceptance.
