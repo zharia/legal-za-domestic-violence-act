@@ -1748,3 +1748,7 @@ The source-evidence types and initial positive/negative fixtures have been added
 ### U-028 — Form 19/Form 22 source identity regression verification
 
 The source packet now has negative regressions for wrong court artifact, application submission identity, service-return event identity and requested-relief mismatch. Exact-head CI is pending for `e25ccebc8caf35d57144d4f3a5a0ec5cf4abb1a8`. The earlier head's full Lean build passed, but its executable inventory had not completed at the time of this note. Direction/provider substitutions and direct outcome-identity mismatch remain to be checked explicitly.
+
+### U-028 Form 19/Form 22 source scenario — 25 December 2026
+
+Added the positive extension case linking Form 19 application source/affidavit to the Form 22 extension outcome and Regulation 32 service return, with a late Form 18 response after the extended period. The wrapper binds the decision to the original service clock and provider identity. Commit `dbb3119ad7e7b57155c688afb6fa84cc1547b4d9`; exact-head CI [51855406413](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51855406413) queued. Negative substitution/refusal scenarios and exact-head acceptance remain outstanding.
