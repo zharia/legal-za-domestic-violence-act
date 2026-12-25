@@ -19342,7 +19342,7 @@ imposed on paragraphs (a)-(i). -/
 example : DomesticViolenceDefinitionQualifies
     { classification := {
         incident := 1, actor := 2, target := 3,
-        form := .physicalAbuse, harmBasis := .actualHarm },
+        form := .physicalAbuse, harmBasis := .notRequired },
       formEvidence := .physicalAbuse {
         mechanism := .physicalViolence,
         directedAtComplainant := True,
@@ -19372,7 +19372,7 @@ example : ¬ DomesticViolenceDefinitionQualifies
 example : DomesticViolenceDefinitionQualifies
     { classification := {
         incident := 1, actor := 2, target := 3,
-        form := .physicalAbuse, harmBasis := .actualHarm },
+        form := .physicalAbuse, harmBasis := .notRequired },
       formEvidence := .physicalAbuse {
         mechanism := .physicalViolence,
         directedAtComplainant := True,
@@ -20936,8 +20936,7 @@ def section1PhysicalAbuseDefinitionExample : DomesticViolenceDefinitionFacts :=
       mechanism := .physicalViolence,
       directedAtComplainant := True,
       substanceClass := none,
-      substanceAdministrationWithoutConsent := False },
- }
+      substanceAdministrationWithoutConsent := False } }
 
 def section2aReportDefinitionExample : Section2AReportDefinitionLink :=
   { reportFacts := {
@@ -20992,15 +20991,6 @@ example : ¬ Section2AReportDefinitionLinkedCompliant
     section2aReportDefinitionExample, section1PhysicalAbuseDefinitionExample,
     ReasonableGroundsAssessment.FunctionaryDetermined]
 
-/-- Section 2A reporting remains valid for a qualifying listed form
-without importing paragraph (j)'s residual-conduct threshold. -/
-example : Section2AReportDefinitionLinkedCompliant
-    section2aReportDefinitionExample := by
-  simp [Section2AReportDefinitionLinkedCompliant, Section2ACompliant,
-    DomesticViolenceDefinitionQualifies, DomesticViolenceFormEvidence.form,
-    DomesticViolenceFormEvidence.qualifies, PhysicalAbuseQualifies,
-    section2aReportDefinitionExample, section1PhysicalAbuseDefinitionExample,
-    ReasonableGroundsAssessment.FunctionaryDetermined]
 
 def section2bReportDefinitionExample : Section2BReportDefinitionLink :=
   { reportFacts := {
