@@ -7175,3 +7175,12 @@ The existing electronic-notice provenance model remains a separate second leg: `
 Added negative regressions for a wrong furnishing-record court reference, wrong court-file information-item identity, and wrong furnishing provider. Existing positive and negative notification-message provenance regressions remain. The statutory offence projection remains based on the statutory failure/identity predicate, not on the existence of evidence artifacts; source provenance is an evidential continuity layer and does not alter the substantive offence elements. No delivery/read receipt is inferred.
 
 **Verification status:** Lean build and model inventory were running for commit `16311d718b5ffc4aa4cac633a023904a98b36957` when the additional negative regression commit `015c681e1252e70e1a0faa8fd464bfe587de51a3` was added. Exact-head verification of the latter remains pending. Do not mark this increment complete until its exact-head CI passes.
+
+
+## 25 December 2026 — Form 23/Form 27 instrument-copy provenance verified
+
+**Accepted verification:** exact-head full CI [51848656534](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51848656534), commit `965ea3f066253bb3b0b670c77be68a4f7625d181`, passed the Lean build and executable model inventory.
+
+Extended the Regulation 20 identity links so Form 23's order artifact, communication identity and removal-term identity persist across the order, service return and captured court record. Form 27 now carries separate variation-artifact, communication and operative-removal-term identities across the variation instrument, return and capture. Positive fixtures and negative capture-substitution regressions verify both paths. These are content/record continuity checks, not authentication of the source instruments.
+
+U-028 remains open for authoritative calendar-source provenance and the proportionate source/form/provider-list/service/costs scenario audit. The existing ordinary-court-day arithmetic, Regulations 21–22 models and Regulations 1–37 formalisation are not declared source-reconciled merely because their executable models pass.
