@@ -1301,3 +1301,19 @@ The first identity-linked implementation used proposition-level list membership 
 **Required disposition:** obtain independent South African legal interpretation before changing the predicate or declaring AR-082 complete. Preserve the current source text and model assumption explicitly; do not silently narrow or broaden the gate. No code change is authorised by this issue alone.
 
 **Source notes:** `source/b1-primary-source-reconciliation-section-18-2026-12-24.md`; `source/section-18-1-authorisation-identity-link-2026-12-23.md`; `source/section-18-exact-gazette-collation.md`.
+
+
+## U-097 — Section 19(1)(c) child legal-aid recipient lacks the DVA age-definition link
+
+**Severity:** Medium  
+**Category:** A5 definition-use / versioned regulation-power semantics  
+**Anchors:** DVA s 1(1), definition “child”; s 19(1)(c), substituted by Act 14 of 2021 s 25, effective 14 April 2023.  
+**Primary source:** Act 14/2021, GG 45824, s 2 printed p. 4 and s 25 printed pp. 60–62; Proclamation R.117/2023, GG 48419.
+
+**Gap:** Section19LegalAidRecipient includes the child route, but Section19LegalAidWithinPower previously applied IsDvaDisability only to the person-with-disability route. The child recipient route could pass without an under-18 qualification or same-recipient identity link.
+
+**Required implementation:** add optional child-age evidence to Section19LegalAidScopeFacts; for the child route only, require the evidence identity to equal recipientIdentity and the supplied age to satisfy IsChild. Compose this with the existing disability recipient link. Preserve the other four recipient alternatives and the existing conditions: appropriate case, State expense, consultation with Legal Aid South Africa, and assistance with a protection-order application. The regulation-making power must not be represented as an automatic individual legal-aid entitlement.
+
+**Required regressions:** valid age-17 same-recipient route; missing child-age evidence; identity mismatch; age 18; non-child route without child-age evidence; substituted regulation-subject wrapper propagation.
+
+**Source note:** source/section-1-child-definition-section-19-legal-aid-link-2026-12-25.md. This is a bounded DVA s 1 consumer gap; no general Children's Act formalisation is required. The older-person recipient route remains a separate external dependency.
