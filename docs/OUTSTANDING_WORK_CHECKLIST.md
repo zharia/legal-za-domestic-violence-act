@@ -3235,3 +3235,8 @@ After the s 5B(11)(a) Form 19/Form 22 extension-decision and response-time joins
 ### F — s 5B(11)(a) Form 16/service/Regulation 32/Form 18 provenance
 
 <badge>Accepted</badge> Exact-head full CI [51853434677](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51853434677) passed for `ee507d83e57cae7016539be821d5690eba963cc1`, including executable inventory. The bounded source packet covers Form 16, service return, conditional electronic proof and optional Form 18 source record. Remaining s 5B(11)(a) work: Form 19/Form 22 application-decision source join and response timestamp/calendar semantics. This does not close U-028.
+
+
+### F — s 5B(11)(a) response-time semantics and Form 18 timestamp (25 December 2026)
+
+Renamed the proposition to `requiredInformationFurnishedWithinApplicablePeriod`; added Form 18 filing date/time, court-record copies and response-date calendar evidence. New `Section5BProviderResponseTimelinessLinked` binds the response calendar to the service-date anchor and checks the default five-day or valid extension ten-day period. A late Form 18 is represented without curing the failure. Commit `d63705ff870be9b90a29b24f76b47a70d51559f0`; exact-head CI pending.
