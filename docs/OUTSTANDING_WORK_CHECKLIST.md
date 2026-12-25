@@ -2486,3 +2486,7 @@ The literal shelter-governance simp theorem was correct but declared after the i
 ## Section 18B integrated proof projection completion — 25 December 2026
 
 The latest inventory identified two further proof-maintenance points: the literal shelter fixture theorem needed to be explicitly supplied to the integrated simplifier after record reduction, and the public-education projection theorem still exposed the pre-SAPS-coverage conjunction. The integrated simp calls now include the exact literal shelter theorem, and the projection theorem includes the new SAPS duty coverage conjunct. No statutory predicate was relaxed. Exact-head full CI pending.
+
+## Section 18B shelter fixture comment cleanup — 25 December 2026
+
+The declaration move left behind the old documentation comment at the former theorem location. It is removed so the risk-assessment regression comment attaches to its example normally. This is a syntax/documentation cleanup only. Exact-head full CI pending.

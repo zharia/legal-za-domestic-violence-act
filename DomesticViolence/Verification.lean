@@ -12949,9 +12949,6 @@ example : ¬ Section18BShelterGovernanceComplete {
   simp [Section18BShelterGovernanceComplete,
     Section18BShelterStandardsComplete, Section18BShelterMinimumConditionsComplete]
 
-/-- The literal shelter fixture satisfies both governance limbs. This
-simp theorem covers the reduced record form emitted by the integrated model
-inventory after fixture projections are unfolded. -/
 /-- Missing the link between risk assessment and further services defeats
 s 18B(2)(h) content. -/
 example : ¬ Section18BOperationalContentComplete
