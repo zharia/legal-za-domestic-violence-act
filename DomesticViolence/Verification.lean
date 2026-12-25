@@ -29851,14 +29851,14 @@ theorem section3TestFurtherAssistanceLinkCompliant :
     simp [Section3AssistanceArrestLinkedCompliant,
       Section3AssistanceDefinitionLinkedCompliant,
       Section3AssistanceCompliant, Section3NoOrderOrPendingApplication,
-      Section3MayArrest, ReasonableSuspicionAssessment.Supported,
+      Section3MayArrest, OpenTexturedEvidenceBasis.Supported,
       section3TestFurtherAssistanceLink, section3TestPeaceOfficerArrestLink,
       IsDvaPeaceOfficer]
   exact ⟨hAssistance, section18bTestFullDirectiveCompliance,
-    by rfl, by
+    by exact True.intro, by
       exact ⟨by rfl, by rfl, by exact True.intro⟩,
     by rfl, by
-      exact ⟨.peaceOfficer, by
+      exact ⟨{ responder := .peaceOfficer, recipient := .complainant, assistanceSpecified := true }, by
         simp [section3TestFurtherAssistanceLink,
           section18bTestFullDirectiveComplianceLink,
           section18bTestOperationalContent],
@@ -29879,7 +29879,7 @@ example : Section3FurtherAssistanceDirectiveLinkedCompliant
   exact ⟨h.1, h.2.1, h.2.2.1,
     by exact ⟨by rfl, by rfl, by exact True.intro⟩,
     by rfl,
-    ⟨.peaceOfficer, by
+    ⟨{ responder := .peaceOfficer, recipient := .affectedChild, assistanceSpecified := true }, by
       simp [section3TestFurtherAssistanceChildLink,
         section3TestFurtherAssistanceLink,
         section18bTestFullDirectiveComplianceLink,
