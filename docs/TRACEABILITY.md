@@ -3173,3 +3173,6 @@ Regulation 22 no-refund source regressions now explicitly unfold the semantic jo
 
 
 Regulation 22 actual refund-payment provenance now includes the payment transaction identity, present only when payment occurred; absence is enforced for not-yet-paid/no-refund cases. CI pending.
+
+
+Regulation 22 no-refund source regressions now use a source-specific join fixture declared before the tests, eliminating a forward reference. CI pending.
