@@ -28669,4 +28669,79 @@ example : ¬ Section17VersionedWitnessOffenceIdentityCommitted {
     Section17Subsections2to4Applicable, Section17WitnessOffence,
     Section5AWitnessOffence, LegalDateBefore]
 
+
+/-! ## Section 17(1) — integrated offence-date and penalty selection -/
+
+/-- The original pre-14-April-2023 s 17(a) offence retains its single
+five-year maximum; the amended repeat-conviction band is not backdated. -/
+example : Section17VersionedSubsection1OffencePenaltyAllowed {
+    conductDate := ⟨2023,4,13⟩
+    offenceFacts := {
+      offence := .contraventionOfSection7OrderTerm
+      contravenesSection7ProhibitionConditionObligation := True
+      contravenesSection7ProhibitionConditionObligationOrOrder := True
+      publicationMayIdentifyParty := False
+      publicationOccurs := False
+      courtDirectionUnderSection11_2_bIssued := False
+      failsToComplyWithCourtPublicationDirection := False
+      affidavitMadeUnderSection8_4_a := False
+      declarationRelatingToAnyApplicationUnderAct := False
+      statementFalseInMaterialRespect := False
+      statementMadeWilfully := False }
+    convictionHistory := .secondOrSubsequentConviction
+    penalty := ⟨60,true,true,true⟩ } := by
+  simp [Section17VersionedSubsection1OffencePenaltyAllowed,
+    Section17Subsection1OffenceCommitted, Section17VersionedPenaltyAllowed,
+    Section17PenaltyMatches, Section17OffenceParagraphFor,
+    Section17OriginalPenaltyForParagraph, Section17AmendedPenaltyForParagraph,
+    Section17_1_aPenalty, Section17_1_b_to_dPenalty, LegalDateBefore]
+
+/-- From 14 April 2023, the same paragraph (a) offence with a repeat
+conviction selects the ten-year profile and its distinct modality. -/
+example : Section17VersionedSubsection1OffencePenaltyAllowed {
+    conductDate := ⟨2023,4,14⟩
+    offenceFacts := {
+      offence := .contraventionOfSection7OrderTerm
+      contravenesSection7ProhibitionConditionObligation := True
+      contravenesSection7ProhibitionConditionObligationOrOrder := True
+      publicationMayIdentifyParty := False
+      publicationOccurs := False
+      courtDirectionUnderSection11_2_bIssued := False
+      failsToComplyWithCourtPublicationDirection := False
+      affidavitMadeUnderSection8_4_a := False
+      declarationRelatingToAnyApplicationUnderAct := False
+      statementFalseInMaterialRespect := False
+      statementMadeWilfully := False }
+    convictionHistory := .secondOrSubsequentConviction
+    penalty := ⟨120,true,true,false⟩ } := by
+  simp [Section17VersionedSubsection1OffencePenaltyAllowed,
+    Section17Subsection1OffenceCommitted, Section17VersionedPenaltyAllowed,
+    Section17PenaltyMatches, Section17OffenceParagraphFor,
+    Section17OriginalPenaltyForParagraph, Section17AmendedPenaltyForParagraph,
+    Section17_1_aPenalty, Section17_1_b_to_dPenalty, LegalDateBefore]
+
+/-- A paragraph (a) offence cannot borrow the paragraph (b)-(d) repeat
+penalty profile. -/
+example : ¬ Section17VersionedSubsection1OffencePenaltyAllowed {
+    conductDate := ⟨2023,4,14⟩
+    offenceFacts := {
+      offence := .contraventionOfSection7OrderTerm
+      contravenesSection7ProhibitionConditionObligation := True
+      contravenesSection7ProhibitionConditionObligationOrOrder := True
+      publicationMayIdentifyParty := False
+      publicationOccurs := False
+      courtDirectionUnderSection11_2_bIssued := False
+      failsToComplyWithCourtPublicationDirection := False
+      affidavitMadeUnderSection8_4_a := False
+      declarationRelatingToAnyApplicationUnderAct := False
+      statementFalseInMaterialRespect := False
+      statementMadeWilfully := False }
+    convictionHistory := .secondOrSubsequentConviction
+    penalty := ⟨48,true,true,true⟩ } := by
+  simp [Section17VersionedSubsection1OffencePenaltyAllowed,
+    Section17Subsection1OffenceCommitted, Section17VersionedPenaltyAllowed,
+    Section17PenaltyMatches, Section17OffenceParagraphFor,
+    Section17OriginalPenaltyForParagraph, Section17AmendedPenaltyForParagraph,
+    Section17_1_aPenalty, Section17_1_b_to_dPenalty, LegalDateBefore]
+
 end DomesticViolenceAct
