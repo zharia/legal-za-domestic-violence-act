@@ -18,6 +18,31 @@ def CPASection60SafetyConsiderationsCompliant
   (f.personAgainstWhomOffenceSafetyViewAvailable →
     f.personAgainstWhomOffenceSafetyViewConsideredBeforeDecision)
 
+/-! ## CPA s 60(2B): separate bail-affordability inquiry -/
+
+structure CPASection60BailAffordabilityFacts where
+  accusedIdentity : Nat
+  interestsOfJusticePermitRelease : Prop
+  monetaryBailConditionToBeConsidered : Prop
+  separateAbilityToPayInquiryHeld : Prop
+  abilityToPayDeterminedUnable : Prop
+  appropriateNonMonetaryConditionsConsidered : Prop
+  releaseBySection60_13_bGuaranteeConsidered : Prop
+  abilityToPayDeterminedAble : Prop
+  appropriateMonetarySumAndConditionsConsidered : Prop
+
+def CPASection60BailAffordabilityCompliant
+    (f : CPASection60BailAffordabilityFacts) : Prop :=
+  (f.interestsOfJusticePermitRelease ∧
+    f.monetaryBailConditionToBeConsidered →
+      (f.separateAbilityToPayInquiryHeld ∧
+        (f.abilityToPayDeterminedUnable →
+          (f.appropriateNonMonetaryConditionsConsidered ∨
+            f.releaseBySection60_13_bGuaranteeConsidered) ∧
+          ¬ f.abilityToPayDeterminedAble) ∧
+        (f.abilityToPayDeterminedAble →
+          f.appropriateMonetarySumAndConditionsConsidered)))
+
 /-! ## CPA s 60(4): grounds barring release in the interests of justice -/
 
 structure CPASection60BailRiskGroundsFacts where
@@ -196,6 +221,7 @@ structure Section3CPASection60BailLink where
   priorOrderDisclosure : CPASection60DVAPriorOrderDisclosureFacts
   bailConditions : CPASection60DVABailConditionFacts
   protectionOrderOnBail : CPASection60DVAProtectionOrderOnBailFacts
+  affordability : CPASection60BailAffordabilityFacts
 
 def Section3CPASection60BailLinkedCompliant
     (link : Section3CPASection60BailLink) : Prop :=
@@ -212,7 +238,10 @@ def Section3CPASection60BailLinkedCompliant
     CPASection60BailGrantCompliant link.generalRiskGrounds ∧
     CPASection60DVAPriorOrderDisclosureCompliant link.priorOrderDisclosure ∧
     CPASection60DVABailConditionCompliant link.bailConditions ∧
-    CPASection60DVAProtectionOrderOnBailCompliant link.protectionOrderOnBail
+    CPASection60DVAProtectionOrderOnBailCompliant link.protectionOrderOnBail ∧
+    link.execution.arrestedRespondentIdentity =
+      link.affordability.accusedIdentity ∧
+    CPASection60BailAffordabilityCompliant link.affordability
 
 theorem section3_bail_link_requires_same_accused
     (link : Section3CPASection60BailLink)
@@ -263,6 +292,21 @@ theorem section3_bail_link_requires_DVA_bail_condition_compliance
     CPASection60DVABailConditionCompliant link.bailConditions := by
   rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, hConditions, _⟩
   exact hConditions
+
+theorem section3_bail_link_requires_affordability_same_accused
+    (link : Section3CPASection60BailLink)
+    (h : Section3CPASection60BailLinkedCompliant link) :
+    link.execution.arrestedRespondentIdentity =
+      link.affordability.accusedIdentity := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, hIdentity, _⟩
+  exact hIdentity
+
+theorem section3_bail_link_requires_affordability_inquiry
+    (link : Section3CPASection60BailLink)
+    (h : Section3CPASection60BailLinkedCompliant link) :
+    CPASection60BailAffordabilityCompliant link.affordability := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hAffordability⟩
+  exact hAffordability
 
 theorem section3_bail_link_requires_DVA_protection_order_on_bail
     (link : Section3CPASection60BailLink)
