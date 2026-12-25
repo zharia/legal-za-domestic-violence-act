@@ -40,7 +40,7 @@ Regression coverage includes a valid variation, wrong parent, wrong operative in
 
 ## Verification record
 
-The first exact-head run for the typed variation-term refinement, [51839335377](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51839335377), **failed** in the executable model build. Whitespace validation, proof-hole scan, Lake resolution and the full Lean build passed. The executable build exposed one missing unfolding of Section5BRemovalOrderVariationEventLinked in the positive variation regression. That proof was corrected in commit 496605de0693ef84b8fb84616fd878c26aadfb68; additional negative regressions were added in the same continuation tranche. No passing CI result is claimed for the corrected head yet.
+The first exact-head run, [51839335377](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51839335377), **failed** in executable model inventory because the positive variation proof did not unfold Section5BRemovalOrderVariationEventLinked. Whitespace validation, proof-hole scan, Lake resolution and the full Lean build passed. The unfolding correction was propagated across the relevant variation regressions and the negative suite was expanded. **Accepted:** exact-head full CI [51839615210](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51839615210) passed for code head `41ec0ee0c8d368acbaf9efc708a50b7f1db3e3b2`, including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
 
 ## Remaining evidentiary work
 
