@@ -948,7 +948,7 @@ The fields identify the statutory transaction to which the affidavit belongs;
 they do not assert the truth of its contents. -/
 inductive Section5BFalseAffidavitRouteContext
   | directionInformation
-      (applicationIdentity directionIdentity providerIdentity : Nat)
+      (applicationIdentity directionIdentity serviceEventIdentity providerIdentity : Nat)
   | extensionCancellation
       (directionIdentity serviceEventIdentity applicationIdentity providerIdentity : Nat)
   | removalOrderChallenge
@@ -959,7 +959,7 @@ inductive Section5BFalseAffidavitRouteContext
 
 def Section5BFalseAffidavitRouteContext.providerIdentity :
     Section5BFalseAffidavitRouteContext → Nat
-  | .directionInformation _ _ provider => provider
+  | .directionInformation _ _ _ provider => provider
   | .extensionCancellation _ _ _ provider => provider
   | .removalOrderChallenge _ _ _ provider => provider
   | .additionalEvidence _ _ _ _ provider => provider
@@ -1069,6 +1069,56 @@ def Section5BRemovalOrderChallengeAffidavitSourceLinked
 under subsection (3)(b). The affidavit artefact and deponent are correlated
 with the provider's application, completed service event and court decision.
 This is record continuity, not a finding of authenticity or truth. -/
+/-- Source identity bundle for the s 5B(1)(b) direction/application
+transaction. It composes the statutory disclosure-infrastructure gateway
+with the prescribed direction/service record and the affidavit artifact and
+deponent recorded for that application. -/
+structure Section5BDirectionApplicationSourceLink where
+  infrastructure : Section5BDisclosureInfrastructureLink
+  prescribedDirection : Section5BPrescribedDirectionDefinitionLink
+  section4ApplicationIdentity : Nat
+  section4ApplicationIdentityInDirection : Nat
+  directionIdentityInInfrastructure : Nat
+  providerIdentityInDirection : Nat
+  applicationAffidavitIdentity : Nat
+  applicationAffidavitIdentityInCourtRecord : Nat
+  deponentIdentity : Nat
+  deponentIdentityInAffidavit : Nat
+
+def Section5BDirectionApplicationSourceLinked
+    (source : Section5BDirectionApplicationSourceLink) : Prop :=
+  Section5BDisclosureInfrastructureLinkedPermitted source.infrastructure ∧
+  Section5BPrescribedDirectionDefinitionLinkedCompliant
+    source.prescribedDirection ∧
+  source.infrastructure.gateway.section4ApplicationMade ∧
+  source.section4ApplicationIdentity =
+    source.section4ApplicationIdentityInDirection ∧
+  source.directionIdentityInInfrastructure =
+    source.prescribedDirection.directionIdentity ∧
+  source.providerIdentityInDirection = source.infrastructure.providerIdentity ∧
+  source.applicationAffidavitIdentity =
+    source.applicationAffidavitIdentityInCourtRecord ∧
+  source.deponentIdentity = source.deponentIdentityInAffidavit
+
+/-- Join the s 5B(11)(b) direction-information affidavit to its underlying
+s 5B(1)(b) application, prescribed direction, provider and service event. -/
+def Section5BDirectionInformationAffidavitSourceLinked
+    (affidavit : Section5BFalseAffidavitDocumentIdentityLink)
+    (source : Section5BDirectionApplicationSourceLink) : Prop :=
+  Section5BFalseAffidavitDocumentIdentityLinked affidavit ∧
+  Section5BDirectionApplicationSourceLinked source ∧
+  (match affidavit.context with
+    | .directionInformation application direction serviceEvent provider =>
+        affidavit.assessment.affidavitRoute =
+          .directionInformationAffidavitUnder5B1b ∧
+        application = source.section4ApplicationIdentity ∧
+        direction = source.directionIdentityInInfrastructure ∧
+        serviceEvent = source.prescribedDirection.serviceEventIdentity ∧
+        provider = source.providerIdentityInDirection ∧
+        affidavit.affidavitIdentity = source.applicationAffidavitIdentity ∧
+        affidavit.deponentIdentity = source.deponentIdentity
+    | _ => False)
+
 def Section5BExtensionCancellationAffidavitSourceLinked
     (affidavit : Section5BFalseAffidavitDocumentIdentityLink)
     (source : Section5BProviderApplicationDecisionIdentityLink) : Prop :=
@@ -1110,7 +1160,7 @@ def section5BFalseAffidavitDirectionProvenanceFixture :
       actor := .serviceProvider
       affidavitRoute := .directionInformationAffidavitUnder5B1b
       affidavitContainsMateriallyFalseStatement := True }
-    context := .directionInformation 1001 1002 501
+    context := .directionInformation 1001 901 902 800
     contextInAffidavit := .directionInformation 1001 1002 501
     contextInCourtRecord := .directionInformation 1001 1002 501
     affidavitIdentity := 7001
