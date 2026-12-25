@@ -1810,14 +1810,14 @@ theorem section3_further_assistance_requires_recorded_delivery
     (link : Section3FurtherAssistanceDirectiveLink)
     (h : Section3FurtherAssistanceDirectiveLinkedCompliant link) :
     link.assistance.assistance.facts.furtherSection18BAssistanceProvided :=
-  h.2.1
+  h.2.2.1
 
 theorem section3_further_assistance_requires_applicable_directive_set
     (link : Section3FurtherAssistanceDirectiveLink)
     (h : Section3FurtherAssistanceDirectiveLinkedCompliant link) :
     link.applicableDirectiveSetIdentity =
       link.directive.operationalContent.directiveSetIdentity :=
-  h.2.2.1
+  h.2.2.2.1
 
 theorem section3_further_assistance_requires_peace_officer_complainant_route
     (link : Section3FurtherAssistanceDirectiveLink)
@@ -1827,7 +1827,7 @@ theorem section3_further_assistance_requires_peace_officer_complainant_route
       route.responder = .peaceOfficer ∧
       route.recipient = .complainant ∧
       route.assistanceSpecified = true :=
-  h.2.2.2
+  h.2.2.2.2
 
 theorem section3_further_assistance_rejects_missing_directive_route
     (link : Section3FurtherAssistanceDirectiveLink)
