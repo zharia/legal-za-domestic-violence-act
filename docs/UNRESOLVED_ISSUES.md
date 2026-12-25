@@ -1766,3 +1766,7 @@ Run [51855406413](https://github.com/zharia/legal-za-domestic-violence-act/actio
 ### U-028 — Regulations 21–22 source evidence
 
 The initial source-evidence predicates have been added but are not yet verified by exact-head CI or executable fixtures. Regulation 21 must preserve the distinction between internal website publication and actual distribution to the Justice DG, including sender/recipient identity and conditional change-notice evidence. Regulation 22 must preserve the distinction between a Form 28 refund order and subsequent actual payment; an absent payment record is not evidence that payment occurred or did not occur. Add fixtures and negative tests before accepting this increment.
+
+### U-028 — Regulations 21–22 source fixture verification
+
+Positive and negative source fixtures have now been added. Regulation 21 covers list publication, distribution, provider change notice and recipient identity. Regulation 22 covers Form 28, underlying State payment, optional actual refund payment and recipient identity. Exact-head CI is pending for `547035bbbdb1f8c1794fd9e6ac719d53015d6287`. Additional source mismatch cases remain outstanding; do not accept the increment until executable inventory passes.
