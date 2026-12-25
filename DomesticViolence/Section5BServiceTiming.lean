@@ -873,6 +873,18 @@ example : ¬ Section5BProviderApplicationDecisionIdentityLinked
 
 /-! ## Section 5B(7)-(8): notification and provider-list identity continuity -/
 
+/-- The provider's source record for information furnished to the
+court under the direction. It distinguishes the court-furnishing event from
+the later respondent-notification attempt. -/
+structure Section5BInformationFurnishingRecord where
+  furnishingRecordIdentity : Nat
+  providerIdentity : Nat
+  directionIdentity : Nat
+  informationItemIdentity : Nat
+  courtRecordIdentity : Nat
+  furnishedAtHour : Nat
+  furnishingRecorded : Prop
+
 /-- A provider-side source record for an electronic notification attempt.
 It records the message artifact, content, sending provider, destination,
 destination owner, information item and transmission time. It does not
@@ -1452,6 +1464,9 @@ record is retained even where it identifies the wrong provider, recipient,
 information item or direction; those mismatches are themselves failures. -/
 structure Section5BNotificationFailureIdentityLink where
   failure : Section5BNotificationFailureAssessment
+  informationFurnishingRecord : Section5BInformationFurnishingRecord
+  informationFurnishingRecordIdentityInCourtRecord : Nat
+  informationItemIdentityInCourtRecord : Nat
   directionProviderIdentity : Nat
   furnishingProviderIdentity : Nat
   actorIdentity : Nat
@@ -1466,6 +1481,16 @@ structure Section5BNotificationFailureIdentityLink where
 def Section5BNotificationFailureIdentityLinked
     (link : Section5BNotificationFailureIdentityLink) : Prop :=
   link.failure.informationFurnishedToCourt ∧
+    link.informationFurnishingRecord.furnishingRecorded ∧
+    link.informationFurnishingRecordIdentityInCourtRecord =
+      link.informationFurnishingRecord.furnishingRecordIdentity ∧
+    link.informationFurnishingRecord.providerIdentity =
+      link.furnishingProviderIdentity ∧
+    link.informationFurnishingRecord.directionIdentity = link.directionIdentity ∧
+    link.informationFurnishingRecord.informationItemIdentity =
+      link.furnishedInformationIdentity ∧
+    link.informationItemIdentityInCourtRecord =
+      link.furnishedInformationIdentity ∧
     link.directionProviderIdentity = link.furnishingProviderIdentity ∧
     link.actorProviderIdentity = link.furnishingProviderIdentity ∧
     (match link.failure.actor with
@@ -1495,7 +1520,17 @@ notification occurred, the message and provider transmission record must be
 linked; this does not add a receipt/read requirement to the statutory duty. -/
 def Section5BNotificationFailureSourceProvenanceLinked
     (link : Section5BNotificationFailureIdentityLink) : Prop :=
-  link.failure.informationFurnishedToCourt ∧
+  Section5BNotificationFailureIdentityLinked link ∧
+  link.informationFurnishingRecord.furnishingRecorded ∧
+  link.informationFurnishingRecordIdentityInCourtRecord =
+    link.informationFurnishingRecord.furnishingRecordIdentity ∧
+  link.informationFurnishingRecord.providerIdentity =
+    link.furnishingProviderIdentity ∧
+  link.informationFurnishingRecord.directionIdentity = link.directionIdentity ∧
+  link.informationFurnishingRecord.informationItemIdentity =
+    link.furnishedInformationIdentity ∧
+  link.informationItemIdentityInCourtRecord =
+    link.furnishedInformationIdentity ∧
   ((¬ link.failure.notificationOccurred ∧
       link.notificationIdentityEvidence = none ∧
       link.notificationDirectionIdentity = none) ∨
@@ -1539,6 +1574,16 @@ def section5BNotificationFailureNoNoticeFixture :
         informationProvidedToCourtDisclosed := False
         directionReferenceNumberIncluded := False
         issuingCourtAddressIncluded := False } }
+    informationFurnishingRecord := {
+      furnishingRecordIdentity := 8001
+      providerIdentity := 11
+      directionIdentity := 44
+      informationItemIdentity := 33
+      courtRecordIdentity := 6001
+      furnishedAtHour := 100
+      furnishingRecorded := True }
+    informationFurnishingRecordIdentityInCourtRecord := 8001
+    informationItemIdentityInCourtRecord := 33
     directionProviderIdentity := 11
     furnishingProviderIdentity := 11
     actorIdentity := 11
