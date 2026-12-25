@@ -1,3 +1,9 @@
+## Latest formalisation increment — section 18B(2)(h) risk-assessment route semantics (25 December 2026)
+
+Added explicit positive and negative regressions for the disjunctive further-services limb: direct provision alone, referral alone, and both routes are accepted; omission of the assessment manner or complainant-specific scope is rejected. The tests do not invent clinical protocols, risk scores, time limits or referral destinations. Exact-head CI for code head `85b18755255c279fce2001ec87ab34426a3230ad` is [51755782170](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51755782170), queued at documentation time.
+
+Source note: [section 18B(2)(h) risk-assessment route regressions](source/section-18b-2-h-risk-assessment-route-regressions-2026-12-25.md).
+
 ## Latest formalisation increment — section 18B(2)(f)–(g) shelter identity linkage and regression repair (25 December 2026)
 
 The shelter model binds every service scope to a designated-accredited shelter identity, and binds standards and minimum conditions to the same shelter/scope pair. A follow-on regression correction replaced a failing `decide` proof over unreduced record projections with simplification over the explicit predicates. The preceding implementation commit also made non-empty scope coverage explicit. The first exact-head CI exposed the proof issue after the Lean module build succeeded; the corrected exact-head workflow is pending. No CI pass is claimed yet.
