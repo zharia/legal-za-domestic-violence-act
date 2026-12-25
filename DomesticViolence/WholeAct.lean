@@ -1,3 +1,4 @@
+import DomesticViolence.DepartmentalDirectives
 import DomesticViolence.Institutions
 import DomesticViolence.ArrestAndEntry
 import DomesticViolence.Reporting
@@ -1794,15 +1795,15 @@ structure Section3FurtherAssistanceDirectiveLink where
 
 def Section3FurtherAssistanceDirectiveLinkedCompliant
     (link : Section3FurtherAssistanceDirectiveLink) : Prop :=
-  Section3AssistanceArrestLinkedCompliant link.assistance /\\
-  Section18BFullDirectiveCompliant link.directive /\\
-  link.assistance.assistance.facts.furtherSection18BAssistanceProvided /\\
+  Section3AssistanceArrestLinkedCompliant link.assistance ∧
+  Section18BFullDirectiveCompliant link.directive ∧
+  link.assistance.assistance.facts.furtherSection18BAssistanceProvided ∧
   link.applicableDirectiveSetIdentity =
-    link.directive.operationalContent.directiveSetIdentity /\\
+    link.directive.operationalContent.directiveSetIdentity ∧
   (∃ route,
-    route ∈ link.directive.operationalContent.sceneAssistance.routes /\\
-    route.responder = .peaceOfficer /\\
-    route.recipient = .complainant /\\
+    route ∈ link.directive.operationalContent.sceneAssistance.routes ∧
+    route.responder = .peaceOfficer ∧
+    route.recipient = .complainant ∧
     route.assistanceSpecified = true)
 
 theorem section3_further_assistance_requires_recorded_delivery
@@ -1822,9 +1823,9 @@ theorem section3_further_assistance_requires_peace_officer_complainant_route
     (link : Section3FurtherAssistanceDirectiveLink)
     (h : Section3FurtherAssistanceDirectiveLinkedCompliant link) :
     ∃ route,
-      route ∈ link.directive.operationalContent.sceneAssistance.routes /\\
-      route.responder = .peaceOfficer /\\
-      route.recipient = .complainant /\\
+      route ∈ link.directive.operationalContent.sceneAssistance.routes ∧
+      route.responder = .peaceOfficer ∧
+      route.recipient = .complainant ∧
       route.assistanceSpecified = true :=
   h.2.2.2
 
@@ -1833,8 +1834,8 @@ theorem section3_further_assistance_rejects_missing_directive_route
     (h : Section3FurtherAssistanceDirectiveLinkedCompliant link)
     (hMissing : ∀ route,
       route ∈ link.directive.operationalContent.sceneAssistance.routes →
-      ¬ (route.responder = .peaceOfficer /\\
-        route.recipient = .complainant /\\
+      ¬ (route.responder = .peaceOfficer ∧
+        route.recipient = .complainant ∧
         route.assistanceSpecified = true)) : False := by
   obtain ⟨route, hMember, hResponder, hRecipient, hSpecified⟩ :=
     section3_further_assistance_requires_peace_officer_complainant_route link h
