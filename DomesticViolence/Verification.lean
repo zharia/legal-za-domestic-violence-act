@@ -12390,6 +12390,87 @@ example (status : DisabilityStatus) (h : ¬ IsDvaDisability status) :
       Section18BVulnerableServicesComplete,
       section18BDisabilityServiceClassFixture]) status h
 
+
+/-! ## Section 1: emotional/verbal/psychological abuse illustrations -/
+
+/-- The "including" examples do not become mandatory elements of the
+general definition. -/
+example : EmotionalAbuseQualifies
+    { degradingManipulatingThreateningOffensiveIntimidatingOrHumiliatingConduct := True,
+      causesMentalOrPsychologicalHarm := True } := by
+  simp [EmotionalAbuseQualifies]
+
+/-- Each illustration is independently representable when its own
+qualifiers are met. -/
+example : EmotionalAbuseIllustrationQualifies
+    (.insultsRidiculeOrNameCalling True) := by
+  simp [EmotionalAbuseIllustrationQualifies]
+
+example : EmotionalAbuseIllustrationQualifies
+    (.threatsToCauseEmotionalPain True) := by
+  simp [EmotionalAbuseIllustrationQualifies]
+
+example : EmotionalAbuseIllustrationQualifies
+    (.obsessivePossessivenessOrJealousy True True) := by
+  simp [EmotionalAbuseIllustrationQualifies]
+
+example : EmotionalAbuseIllustrationQualifies
+    (.wilfulPropertyDamageInCloseVicinity True True) := by
+  simp [EmotionalAbuseIllustrationQualifies]
+
+example : EmotionalAbuseIllustrationQualifies
+    (.harmOrThreatToAnimal True True) := by
+  simp [EmotionalAbuseIllustrationQualifies]
+
+example : EmotionalAbuseIllustrationQualifies
+    (.nonConsensualDisclosureOfPrivateInformation True True True) := by
+  simp [EmotionalAbuseIllustrationQualifies]
+
+example : EmotionalAbuseIllustrationQualifies
+    (.threatAgainstAnotherPersonOrTheirProperty True True) := by
+  simp [EmotionalAbuseIllustrationQualifies]
+
+example : EmotionalAbuseIllustrationQualifies
+    (.threatOfSuicideOrSelfHarm True) := by
+  simp [EmotionalAbuseIllustrationQualifies]
+
+/-- Jealousy/possessiveness alone does not satisfy paragraph (c): the
+serious-invasion qualifier must be proved. -/
+example : ¬ EmotionalAbuseIllustrationQualifies
+    (.obsessivePossessivenessOrJealousy True False) := by
+  simp [EmotionalAbuseIllustrationQualifies]
+
+/-- Property damage outside the complainant's close vicinity does not
+satisfy the paragraph (d) illustration. -/
+example : ¬ EmotionalAbuseIllustrationQualifies
+    (.wilfulPropertyDamageInCloseVicinity True False) := by
+  simp [EmotionalAbuseIllustrationQualifies]
+
+/-- Animal harm is not this paragraph (e) illustration unless the animal's
+welfare affects the complainant. -/
+example : ¬ EmotionalAbuseIllustrationQualifies
+    (.harmOrThreatToAnimal True False) := by
+  simp [EmotionalAbuseIllustrationQualifies]
+
+/-- Disclosure with consent is not the paragraph (f) illustration. -/
+example : ¬ EmotionalAbuseIllustrationQualifies
+    (.nonConsensualDisclosureOfPrivateInformation True False True) := by
+  simp [EmotionalAbuseIllustrationQualifies]
+
+/-- An unrelated threat does not satisfy paragraph (g)'s specified target. -/
+example : ¬ EmotionalAbuseIllustrationQualifies
+    (.threatAgainstAnotherPersonOrTheirProperty True False) := by
+  simp [EmotionalAbuseIllustrationQualifies]
+
+/-- A valid illustration remains subordinate to the general harm
+requirement: an example alone does not establish the definition. -/
+example : ¬ EmotionalAbuseQualifies
+    { degradingManipulatingThreateningOffensiveIntimidatingOrHumiliatingConduct := True,
+      causesMentalOrPsychologicalHarm := False,
+      illustrativeEvidence := some (.threatOfSuicideOrSelfHarm True) } := by
+  simp [EmotionalAbuseQualifies, EmotionalAbuseIllustrationQualifies]
+
+
 end DomesticViolenceAct
 
 
