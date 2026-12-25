@@ -3170,3 +3170,6 @@ Regulation 22 distinguishes order issuance from actual refund payment. A not-yet
 
 
 Regulation 22 no-refund source regressions now explicitly unfold the semantic join fixture before proof reduction; CI pending.
+
+
+Regulation 22 actual refund-payment provenance now includes the payment transaction identity, present only when payment occurred; absence is enforced for not-yet-paid/no-refund cases. CI pending.
