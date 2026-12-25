@@ -3544,3 +3544,19 @@ Add a source-evidence layer that separately identifies the Form 34 affidavit and
 - [x] Tie duplicate notice content to warrant-gateway facts.
 - [ ] Exact-head CI for `f1f4e1f58ad218b03d7c4e9cb270692a1af7cbf0` (run `51860764436`).
 - [ ] Add negative artifact/record substitution cases if needed after first CI.
+
+
+### Accepted M — Regulation 28 Form 36 source provenance
+
+- [x] Exact-head full CI `51860764436` passed.
+- [x] Form 36/duplicate notice, ICMS, prosecutor docket and clerk-copy dispatch evidence.
+- [x] Respondent handover/explanation certificate and warrant-gateway source ties.
+- [x] Positive and negative source regressions passed.
+
+### N — Regulation 29 Form 37 / dual-service provenance
+
+- [x] Add Form 37/final-order source artifacts, station and Commissioner notification artifacts, separate service returns and ICMS capture.
+- [x] Tie all recipient, case, order, respondent-area, clerk and Form 37 identities.
+- [x] Record notification/service/capture times and require service before capture.
+- [x] Reject aliasing the two recipient return records.
+- [ ] Exact-head CI for `943d28cdbd7a2cb8748229d174917d141c5afb54` (run `51861016427`).
