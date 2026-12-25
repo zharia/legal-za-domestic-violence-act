@@ -1,3 +1,9 @@
+## Latest formalisation increment — section 18A(3) defined clerk disciplinary class (25 December 2026)
+
+The section 18A(3) disciplinary coverage class is now required to be equivalent to the DVA's defined "clerk of the court" class, including an assistant clerk appointed under Magistrates' Courts Act s 13. This is a class-level definition link, not a claim that any clerk has committed non-compliance. Disciplinary adequacy remains an open-textured evaluation; no sanctions or procedures are invented. Exact-head full CI pending.
+
+Source note: [section 18A(3) defined clerk disciplinary class](source/section-18a-3-defined-clerk-discipline-class-2026-12-25.md).
+
 ## Latest formalisation increment — section 18B(1) directive-purpose boundary (25 December 2026)
 
 The integrated directive model now requires the four cumulative s 18B(1) scope/purpose components: reasonable necessity or expediency; relevance to functionaries or other relevant persons; dealing with domestic-violence incidents; and alignment with the Act's objects. Purpose evidence is bound to the same joint directive-set identity as issuance, consultation and operational content. Open-textured assessments remain explicit inputs.
@@ -1262,3 +1268,7 @@ The first disciplinary-route CI run exposed a record-shape omission: the operati
 ## Section 18B(3) disciplinary route proof migration — 25 December 2026
 
 The route-record wrapper is now in place. The first follow-up inventory identified residual verification fixtures from the former two-field structure and a finite-list membership goal not reduced by the prior simp set. The full-directive negative fixture now supplies the typed functionary/person routes; integrated proof lists explicitly unfold the required actor-class inventory, and the positive route proof evaluates the finite record. No disciplinary requirement was removed. Exact-head full CI pending.
+
+## Section 18A(3) — defined clerk disciplinary class (25 December 2026)
+
+The s 18A(3) disciplinary class is now linked by exact equivalence to the DVA's defined clerk-of-the-court predicate, including the qualifying assistant-clerk alternative. The class link is distinct from any finding that a clerk failed to comply. No sanction or disciplinary procedure is invented; adequacy remains an open-textured statutory evaluation. Positive and negative regressions added. Exact-head full CI pending. Source: `source/section-18a-3-defined-clerk-discipline-class-2026-12-25.md`.

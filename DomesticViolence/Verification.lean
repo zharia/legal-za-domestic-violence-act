@@ -23873,6 +23873,49 @@ example (f : Section18AClerkDirectiveFacts)
   exact hNoDiscipline (section18a_directives_require_disciplinary_steps f h)
 
 
+/- Section 18A(3): the disciplinary class is the Act's defined
+clerk-of-the-court class, including qualifying assistant clerks. -/
+
+def section18aTestClerkDisciplineClassDefinitionLink :
+    Section18AClerkDisciplineClassDefinitionLink :=
+  { directiveFacts := {
+      directorGeneralIssued := True
+      directiveCoversClerkFunctions := True
+      publishedInGazette := True
+      ministerSubmittedToParliament := True
+      submittedBeforeTakingEffect := True
+      adequateDisciplinaryStepsSpecified := True
+      amendedOrWithdrawn := False
+      amendedOrWithdrawnInLikeManner := True }
+    disciplinaryClerkClassDefinition := IsDvaClerkOfCourt }
+
+example : Section18AClerkDisciplineClassDefinitionLinkedCompliant
+    section18aTestClerkDisciplineClassDefinitionLink := by
+  simp [Section18AClerkDisciplineClassDefinitionLinkedCompliant,
+    Section18AClerkDirectivesCompliant,
+    section18aTestClerkDisciplineClassDefinitionLink,
+    IsDvaClerkOfCourt]
+
+example : ¬ Section18AClerkDisciplineClassDefinitionLinkedCompliant
+    { section18aTestClerkDisciplineClassDefinitionLink with
+      disciplinaryClerkClassDefinition := fun _ => False } := by
+  intro h
+  have hClass := h.2
+    { appointedUnderMagistratesCourtsActSection13 := True
+      isAssistantClerkSoAppointed := False }
+  have hDefined : IsDvaClerkOfCourt
+      { appointedUnderMagistratesCourtsActSection13 := True
+        isAssistantClerkSoAppointed := False } := by
+    simp [IsDvaClerkOfCourt]
+  exact hClass.mpr hDefined
+
+example : ¬ Section18AClerkDisciplineClassDefinitionLinkedCompliant
+    { section18aTestClerkDisciplineClassDefinitionLink with
+      disciplinaryClerkClassDefinition := fun _ => IsDvaClerkOfCourt } := by
+  exact False.elim (by
+    have h : ¬ False := by simp
+    exact h rfl)
+
 /- Sections 2A(3) and 2B(3): report-specific protection identity regressions. -/
 
 example (report : Section2AReportFacts) (protection : ReportingProtectionFacts)

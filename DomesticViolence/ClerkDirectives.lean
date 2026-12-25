@@ -352,6 +352,27 @@ def Section18AClerkDirectivesCompliant
     f.adequateDisciplinaryStepsSpecified ∧
     (f.amendedOrWithdrawn → f.amendedOrWithdrawnInLikeManner)
 
+/-- Section 18A(3) disciplinary coverage uses the DVA's defined
+"clerk of the court" class, including an assistant clerk appointed under
+Magistrates' Courts Act s 13. This is a class-level link: it does not imply
+that every clerk has committed non-compliance. -/
+structure Section18AClerkDisciplineClassDefinitionLink where
+  directiveFacts : Section18AClerkDirectiveFacts
+  disciplinaryClerkClassDefinition : ClerkQualification → Prop
+
+def Section18AClerkDisciplineClassDefinitionLinkedCompliant
+    (link : Section18AClerkDisciplineClassDefinitionLink) : Prop :=
+  Section18AClerkDirectivesCompliant link.directiveFacts ∧
+    (∀ clerk,
+      link.disciplinaryClerkClassDefinition clerk ↔ IsDvaClerkOfCourt clerk)
+
+theorem section18a_disciplinary_class_uses_defined_clerk
+    (link : Section18AClerkDisciplineClassDefinitionLink)
+    (h : Section18AClerkDisciplineClassDefinitionLinkedCompliant link) :
+    ∀ clerk,
+      link.disciplinaryClerkClassDefinition clerk ↔ IsDvaClerkOfCourt clerk :=
+  h.2
+
 theorem section18a_directives_require_director_general
     (f : Section18AClerkDirectiveFacts)
     (h : Section18AClerkDirectivesCompliant f) :
@@ -372,6 +393,12 @@ theorem section18a_directives_require_disciplinary_steps
     (f : Section18AClerkDirectiveFacts)
     (h : Section18AClerkDirectivesCompliant f) :
     f.adequateDisciplinaryStepsSpecified := h.2.2.2.2.2.1
+
+theorem section18a_disciplinary_definition_link_preserves_directive_compliance
+    (link : Section18AClerkDisciplineClassDefinitionLink)
+    (h : Section18AClerkDisciplineClassDefinitionLinkedCompliant link) :
+    Section18AClerkDirectivesCompliant link.directiveFacts :=
+  h.1
 
 theorem section18a_amendment_withdrawal_requires_like_manner
     (f : Section18AClerkDirectiveFacts)
