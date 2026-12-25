@@ -96,8 +96,8 @@ theorem section3_arrest_force_requires_same_respondent
 /-! ## Criminal Procedure Act s 50 — procedure after arrest -/
 
 /- CPA s 50(2): ordinary court hours run from 09:00 until 16:00. -/
-def CPA50WithinOrdinaryCourtHours (hourOfDay : Nat) : Prop :=
-  9 ≤ hourOfDay ∧ hourOfDay < 16
+def CPA50WithinOrdinaryCourtHours (minutesAfterMidnight : Nat) : Prop :=
+  540 ≤ minutesAfterMidnight ∧ minutesAfterMidnight < 960
 
 structure CPA50InitialPostArrestFacts where
   arrestedPersonIdentity : Nat
@@ -149,9 +149,9 @@ def CPA50TransitExtensionCompliant
 /-- CPA s 50(1)(c)–(d): the ordinary 48-hour limit and the separately stated
 first-court-day, illness-authorisation and transit-deemed-expiry routes. -/
 structure CPA50CourtAppearanceDeadlineFacts where
-  hoursFromArrestToCourt : Nat
+  minutesFromArrestToCourt : Nat
   broughtAsSoonAsReasonablyPossible : Prop
-  hourOf48HourExpiry : Nat
+  minutesAfter48HourExpiry : Nat
   ordinaryCourtDayAt48HourExpiry : Prop
   broughtByEndOfFirstCourtDay : Prop
   illnessExtension : CPA50IllnessExtensionFacts
@@ -160,8 +160,8 @@ structure CPA50CourtAppearanceDeadlineFacts where
 def CPA50CourtAppearanceDeadlineCompliant
     (f : CPA50CourtAppearanceDeadlineFacts) : Prop :=
   f.broughtAsSoonAsReasonablyPossible ∧
-    (f.hoursFromArrestToCourt ≤ 48 ∨
-      ((¬ CPA50WithinOrdinaryCourtHours f.hourOf48HourExpiry ∨
+    (f.minutesFromArrestToCourt ≤ 2880 ∨
+      ((¬ CPA50WithinOrdinaryCourtHours f.minutesAfter48HourExpiry ∨
         ¬ f.ordinaryCourtDayAt48HourExpiry) ∧
         f.broughtByEndOfFirstCourtDay) ∨
       CPA50IllnessExtensionCompliant f.illnessExtension ∨
@@ -173,7 +173,7 @@ if neither occurs, release follows. The appearance is within ordinary court
 hours. -/
 structure CPA50FirstAppearanceFacts where
   firstAppearanceOccurred : Prop
-  firstAppearanceHour : Nat
+  firstAppearanceMinutesAfterMidnight : Nat
   charged : Prop
   entitledToApplyForBail : Prop
   reasonForFurtherDetentionGivenByCourt : Prop
@@ -182,7 +182,7 @@ structure CPA50FirstAppearanceFacts where
 def CPA50FirstAppearanceCompliant
     (f : CPA50FirstAppearanceFacts) : Prop :=
   f.firstAppearanceOccurred ∧
-    CPA50WithinOrdinaryCourtHours f.firstAppearanceHour ∧
+    CPA50WithinOrdinaryCourtHours f.firstAppearanceMinutesAfterMidnight ∧
     ((f.charged ∧ f.entitledToApplyForBail) ∨
       f.reasonForFurtherDetentionGivenByCourt ∨
       (¬ f.charged ∧
@@ -207,17 +207,17 @@ def CPA50PostArrestProcedureCompliant
 /-! ## Constitution s 35(1)(d)–(f) — court appearance and release -/
 
 structure ConstitutionSection35CourtAppearanceFacts where
-  hoursFromArrestToCourt : Nat
+  minutesFromArrestToCourt : Nat
   broughtAsSoonAsReasonablyPossible : Prop
-  hourOf48HourExpiry : Nat
+  minutesAfter48HourExpiry : Nat
   ordinaryCourtDayAt48HourExpiry : Prop
   broughtByEndOfFirstCourtDay : Prop
 
 def ConstitutionSection35CourtAppearanceCompliant
     (f : ConstitutionSection35CourtAppearanceFacts) : Prop :=
   f.broughtAsSoonAsReasonablyPossible ∧
-    (f.hoursFromArrestToCourt ≤ 48 ∨
-      ((¬ CPA50WithinOrdinaryCourtHours f.hourOf48HourExpiry ∨
+    (f.minutesFromArrestToCourt ≤ 2880 ∨
+      ((¬ CPA50WithinOrdinaryCourtHours f.minutesAfter48HourExpiry ∨
         ¬ f.ordinaryCourtDayAt48HourExpiry) ∧
         f.broughtByEndOfFirstCourtDay))
 
