@@ -2691,3 +2691,15 @@ The s 17(1)(b) model now uses `Section17IdentityPublicationEvent`, binding the a
 | CPA s 60(11B)(d) | `cpa_60_11b_wilful_noncompliance_triggers_offence` | Wilful non-disclosure/false information offence trigger; maximum imprisonment represented as 24 months; implemented; exact-head full CI [51806632489](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51806632489) passed |
 
 The composite `Section3CPASection60_11B_Link` ties the expanded disclosure facts to the section 3 arrest execution and existing bail-path accused identity. `CPASection60_11B_LegacyRecordConsistent` requires the overlapping legacy DVA-only and expanded propositions to agree, including the four distinct correctional-status disclosures. The expanded interface is not yet a migration of every legacy DVA-only consumer; the consistency guard prevents contradictory overlap. The full interface passed exact-head full CI [51806632489](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51806632489).
+
+
+## Sections 4(6)–(7), 5(1) and 6(1A)/6(2) — evidence lifecycle and stage continuity (25 December 2026)
+
+| DVA source | Model | Verified coverage |
+|---|---|---|
+| s 4(6) | `Section4SupportingAffidavitFacts`, `Section4SupportingAffidavitPermitted` | Knowledgeable-person affidavit is permissive; no universal affidavit filing prerequisite. |
+| s 4(7)(a)–(b) | `Section4RepositoryCaptureEvidence`, `Section4CaptureSubmissionBoundaryLink`, `Section4SupportingAffidavitSubmissionIdentityLink` | Capture and immediate submission are distinct; all captured affidavit identities must be submitted on the ordinary route; urgent direct route does not activate the ordinary submission duty. |
+| s 5(1) | `Section5AdditionalEvidenceLifecycleLink` | Discretionary additional evidence; oral/affidavit form; same item and initial-consideration record stage when received. |
+| s 6(1A)/s 6(2) | `Section6PriorEvidenceContinuityLink`, `Section6FurtherEvidenceLifecycleLink` and joined route wrappers | Prior s 5(1) evidence remains the same item at the hearing; further evidence is separately conditional on court direction and adduction, and must enter the hearing record as the same item. |
+
+Exact-head full CI passed for corrected code head `c1b62083e1c1bb651caaece514ba234387de0f83` in [run 51675417813](https://github.com/zharia/legal-za-domestic-violence-act), including executable model inventory. This closes U-087 for the DVA statutory lifecycle. Document identity and record inclusion do not prove authenticity, admissibility, truth, evidential weight or final findings; those are not additional elements created by the cited DVA provisions. U-082 remains open for complete real-world document inventory, repository/directive operation and the s 6A commencement boundary.
