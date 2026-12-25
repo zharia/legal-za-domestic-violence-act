@@ -2708,3 +2708,14 @@ Exact-head full CI passed for corrected code head `c1b62083e1c1bb651caaece514ba2
 ## Section 1 “weapon” — s 18(1)(b)(ii) consumer proof
 
 The s 18(1)(b)(ii) weapon-threat branch is linked to the DVA s 1 “weapon” definition through `Section18AggravatingFacts.WeaponThreatDefinitionLinked` and `Section18AggravatingFacts.WeaponThreatEvidenceQualified` in `DomesticViolence/Prosecution.lean`. Theorems `section18_weapon_threat_requires_dva_weapon` and `section18_no_weapon_threat_no_dva_weapon_evidence` prove the positive classification and negative orphan-evidence boundary. Exact-head full CI passed at code head `2d5009819e66618f71ee7932f74bc9a210fa2633` in run [51813216723](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51813216723). U-096 separately preserves the unresolved legal reach of the trailing authorisation proviso.
+
+
+## Section 19(1)(c) — DVA child recipient qualification (25 December 2026)
+
+| Source | Model | Required relationship |
+|---|---|---|
+| DVA s 1(1), “child” | `IsChild` | Strictly under 18. |
+| DVA s 19(1)(c), substituted by Act 14/2021 s 25 | `Section19LegalAidChildRecipientQualified` | When recipient class is `.child`, the age evidence identity must equal the legal-aid recipient identity and the supplied age must satisfy `IsChild`. |
+| DVA s 19(1)(c), five recipient alternatives | `Section19LegalAidWithinPower` | The child gate is composed with the existing disability gate; complainant, respondent, disability and older-person alternatives do not activate the child-age condition. Existing appropriate-case, State-expense, Legal Aid South Africa consultation and protection-order-application-purpose conditions remain. |
+
+Positive/negative regressions cover age 17, missing evidence, identity mismatch, age 18, non-child independence and the substituted regulation-subject wrapper. Exact-head full CI passed for code head `9bb934e6743c2323e5b37623b76e5885ec0ca644` in [run 51814247743](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51814247743), including executable model inventory. U-097 is closed for this bounded consumer. This remains a regulation-making subject, not an individual entitlement; older-person qualification and wider recipient-class reconciliation remain separate.
