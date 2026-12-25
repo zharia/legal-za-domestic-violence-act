@@ -34341,9 +34341,10 @@ example : ¬ Section5BFailureToFurnishDocumentaryProvenanceLinked
           directionServiceEventIdentity := 12
           serviceReturnEventIdentity := 12
         } } } := by
-  simp [Section5BFailureToFurnishDocumentaryProvenanceLinked,
-    section5BFailureToFurnishDocumentaryProvenanceFixture,
-    section5BFailureToFurnishDirectionServiceJoin]
+  intro h
+  unfold Section5BFailureToFurnishDocumentaryProvenanceLinked at h
+  rcases h with ⟨_, _, _, _, _, hEvent, _, _⟩
+  norm_num at hEvent
 
 /-- A source-artifact copy mismatch is rejected even where the direction,
 provider, case and service-event identities remain aligned. -/
@@ -34351,10 +34352,10 @@ example : ¬ Section5BDirectionServiceSourceEvidenceLinked
     section5BFailureToFurnishDirectionServiceJoin
     { section5BFailureToFurnishDirectionServiceSource with
       directionArtifactIdentityInServiceRecord := 999 } := by
-  simp [Section5BDirectionServiceSourceEvidenceLinked,
-    section5BFailureToFurnishDirectionServiceJoin,
-    section5BFailureToFurnishDirectionServiceSource,
-    regulation15DirectionTo32ValidInPersonJoin]
+  intro h
+  unfold Section5BDirectionServiceSourceEvidenceLinked at h
+  have hArtifact := h.2.2.2.1
+  simp [section5BFailureToFurnishDirectionServiceSource] at hArtifact
 
 /-- The electronic-service route requires a separately identified
 transmission-proof artifact tied to the same service event. -/
@@ -34450,6 +34451,7 @@ example : ¬ Section5BFailureToFurnishDocumentaryProvenanceLinked
   unfold Section5BFailureToFurnishDocumentaryProvenanceLinked at h
   rcases h with ⟨_, _, _, _, _, _, _, hResponsePair⟩
   simp at hResponsePair
+  cases hResponsePair
 
 
 end DomesticViolenceAct
