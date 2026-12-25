@@ -7137,3 +7137,19 @@ Positive and negative cross-model regressions have been added for both routes. T
 ### Source-join completion detail — 25 December 2026
 
 The four route-specific source joins are now implemented in Lean and exercised by positive/negative regression examples. The s 5B(1)(b) direction fixture was aligned to the same application, prescribed direction, service event and provider identifiers carried by its source bundle. The s 5B(3)(b) application/decision source record now carries application affidavit artefact/deponent and service-event identity continuity. These are implementation claims only; no exact-head CI run has yet been observed for this combined head.
+
+
+## 25 December 2026 — s 5B(11)(b) four-route provenance increment verified
+
+**Accepted verification:** GitHub Actions run [51846819425](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51846819425), exact implementation head `39f123a8ab7a9b679d8f874cf5195d9a59ce6d5`, completed successfully. The pinned Lean toolchain, whitespace check, proof-hole scan, Lake resolution, full formalisation build and executable model inventory all passed. The executable inventory compiled all 84 targets and completed the statutory inventory output.
+
+The four s 5B(11)(b) source joins and their positive/negative regressions are verified:
+
+- s 5B(1)(b): direction-information affidavit to section 4 application, disclosure-infrastructure gateway, prescribed direction and service record.
+- s 5B(3)(b): extension/cancellation affidavit to provider application/decision, direction, service event and provider.
+- s 5B(6)(b): Form 24 affidavit/deponent to Regulation 20 challenge filing and originating Form 23 service event.
+- s 5B(6)(c): Form 26 affidavit/deponent to Form 25 request and Regulation 32 service event.
+
+The CI investigation also found and corrected: missing Form 26 deponent fields in the shared identity record; an omitted service-event parameter in the additional-evidence route context; inherited provider/deponent mismatches in route fixtures; and incomplete negative-proof simplification/source fixture identity mismatches. These are now resolved by the passing exact-head run.
+
+This milestone proves documentary identity continuity only, not authenticity, truth or admissibility. Next: close the remaining s 5B(11)(d) electronic-message provenance gap and continue the open U-028 work. Other formalisation work remains open.
