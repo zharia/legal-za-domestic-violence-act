@@ -1632,3 +1632,6 @@ Regulation 33 conditional related-order provenance is accepted: exact-head full 
 ### Regulation 34 — financial-assistance source evidence
 
 Implemented an identity-bound source packet for the discretionary State-service-costs order. It links case, complainant/respondent, service event, court order, cost evidence and means-proof record. Order/cost/means artifacts are required only when an order is made; the no-order route retains explicit absence. Positive order/no-order fixtures and negative missing court-order/cost-artifact regressions added. Exact-head runs `51862045029`, `51862074653`, `51862113009`, `51862145834` pending.
+
+
+Regulation 34's source join now also binds the identity inside each order, cost-evidence and means-proof document/artifact to the corresponding semantic identity. This closes the gap between artifact identity and the legal record it purports to evidence. Exact-head runs `51862258768` and `51862283312` pending.
