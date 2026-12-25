@@ -29934,10 +29934,9 @@ example : ¬ Section3FurtherAssistanceDirectiveLinkedCompliant
             section3TestFurtherAssistanceLink.assistance.assistance.facts with
             furtherSection18BAssistanceProvided := False } } } } := by
   intro h
-  exact (by
-    have := section3_further_assistance_requires_recorded_delivery
-      _ h
-    exact this) (by simp [section3TestFurtherAssistanceLink])
+  have hDelivered :=
+    section3_further_assistance_requires_recorded_delivery _ h
+  exact hDelivered
 
 /-- A correct event assertion cannot borrow a directive record from a
 different directive-set identity. -/
