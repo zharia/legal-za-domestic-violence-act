@@ -647,6 +647,16 @@ theorem section2b_protection_requires_adult_reporter
     IsDvaAdultReporter link.adultQualification :=
   h.2.2
 
+theorem section2b_protection_identity_is_same_as_qualified_adult
+    (link : Section2BReportingProtectionAdultReporterLink)
+    (h : Section2BReportingProtectionAdultReporterLinked link) :
+    link.protectionLink.protectionFacts.reporterIdentity =
+      link.adultQualification.reporterIdentity := by
+  rcases h.1.2.1 with ⟨identity, hReport, hProtection⟩
+  have hSame : identity = link.adultQualification.reporterIdentity :=
+    Option.some.inj (hReport.symm.trans h.2.1)
+  exact hProtection.trans hSame
+
 /-- Section 2B(4): the offence-trigger facts must belong to an identified
 adult reporter whose qualification satisfies the inclusive age threshold.
 This is a model of the statutory offence conditions, not a criminal finding. -/
