@@ -56,3 +56,12 @@ Exact-head full CI [51589815063](https://github.com/zharia/legal-za-domestic-vio
 - Full Regulations 1–37 reconciliation and whole-Act completion remain open.
 
 **Next:** Regulation 25 Form 33 warrant issue, same-day ICMS/repository capture and transmission to the complainant's chosen police station, with warrant/order/station/case identity continuity.
+
+
+## Source provenance extension — 26 December 2026
+
+The formalisation now includes `Regulation24PartyServiceSourceEvidenceLinked` for successful party-specific service. It binds the notice document/artifact, interim order, conditional Form 31/Form 32 identities, service return document/artifact, service event, case, party and actual person served. The complainant and respondent fixtures use distinct service-event and return identities; `Regulation24BothPartiesServiceBundleCompliant` rejects a collapsed shared event/return or identical party identity.
+
+The alternative-service branch now has `Regulation24AlternativeServiceSourceEvidenceLinked`. It separates Form 40, Form 41, Form 42 and the immediate requester notification; ties Forms 40/41 to ICMS and repository captures; ties Form 42 to the court record; and joins the non-service event, case, interim order, party, requester, alternative request and alternative order. The Form 41 document identity is bound to the request identity, and the Form 42 document identity to the court-order identity. Positive and negative fixtures cover the requester, Form 40 artifact, Form 42 artifact and notification record.
+
+Code head `d26f678a542111d2f8fba7a5a90381a8c7e0007a`; exact-head full CI [51858885169](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51858885169) is running. The Regulation 24(5) textual timing issue above remains open and is not resolved by this source model.
