@@ -19665,7 +19665,7 @@ example : HarassmentQualifies
 example : ¬ HarassmentQualifies
     { harassmentBaseFacts with
       mechanism := .unauthorisedEntryIntoExclusiveArea
-      entryIntoQualifyingJointResidenceAreaOrOtherPropertyOccurred := True
+      entryIntoPartOfJointResidenceExclusivelyUsedByComplainant := True
       entryWithoutComplainantPermission := False } := by
   simp [HarassmentQualifies, HarassmentQualifiesUnder,
     HarassmentCommunicationEvidenceLinked,
