@@ -35,4 +35,4 @@ The identity number is required to satisfy the general DVA identity-number predi
 
 This is a bounded s 5B(1)(b)(i) consumer link, not an ECA-wide model. Current ECA version, licence/exemption register evidence, actual provider capability, subscriber identity, event authenticity and real-world transmission evidence remain external. The model does not assert that the direction was actually issued or that the provider furnished information.
 
-**Verification status:** implementation committed on `main`; exact-head full CI is pending. Do not treat this increment as accepted until the full Lean build and executable model inventory pass.
+**Verification — accepted:** exact-head full CI passed for code head `f50ec5b709e695ada00b97292b165250027e7c64` in [run 51830127862](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51830127862), including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. U-105 is resolved for this bounded s 5B(1)(b)(i) event join.
