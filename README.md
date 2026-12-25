@@ -1613,3 +1613,6 @@ The DVA-related CPA s 60 bail safeguards passed exact-head full CI [51793100955]
 
 
 The CPA s 50 early-release path now enforces the DVA-specific exclusions and core procedures for police bail under s 59 and prosecutor-authorised bail under s 59A. See [the s 59/s 59A bail note](source/cpa-sections-59-59a-dva-bail-exclusions-2026-12-25.md). Exact-head full CI is pending.
+
+
+The CPA s 60 interface now represents the complete permissive s 60(5)(a)–(h) bail-risk factor catalogue. Factors are not mandatory findings: the model only validates factors the court elects to consider. The same accused identity is carried through the s 3 arrest and bail records. See the [s 60 DVA bail-safeguards note](source/cpa-section-60-dva-bail-safeguards-2026-12-25.md); exact-head CI is pending.
