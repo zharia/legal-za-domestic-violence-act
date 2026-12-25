@@ -46,3 +46,8 @@ Run [51852228329](https://github.com/zharia/legal-za-domestic-violence-act/actio
 ### Remaining Form 19/Form 22 source join
 
 This increment's optional response record is the Regulation 16/Form 18 filing. It does not yet directly join a relied-upon Regulation 17/Form 19 extension/cancellation application and Regulation 19/Form 22 outcome/service record into the documentary provenance packet. The existing `Section5BProviderApplicationDecisionIdentityLink` provides substantive direction/service/provider/application/decision identity continuity, but the source artifact/capture/return provenance is not yet joined to it. Next refinement: add the paired Form 19 and Form 22 source records, preserving extension granted/refused and cancellation allowed/refused as distinct outcomes. A mere application must not be treated as a granted extension or cancellation.
+
+
+### Third verification correction — 25 December 2026
+
+Run [51852488500](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51852488500) passed the module build but failed executable inventory on the in-person mode source branch, a negative event proof, and an unpaired optional-response proof missing its introduction. Corrected by unfolding the base Reg 15 fixture, reducing the event mismatch directly, and introducing/eliminating the option-pair hypothesis. Correction commit `75bba3a3be2cd5d3f5a3aa3fded302cbffb12208`; exact-head CI [51852766212](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51852766212) running.
