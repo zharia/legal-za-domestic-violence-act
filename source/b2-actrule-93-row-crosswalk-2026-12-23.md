@@ -8,7 +8,7 @@
 
 - **93/93** ActRule catalogue entries are preserved from the executable Lean inventory.
 - **93/93** have candidate declaration/proof mappings and an explicit disposition.
-- **91** have substantive or conditional model mappings; **2** remain partial (the s 2A(3) and s 2B(3) shared reporting-protection predicates are not linked to the same report/actor record).
+- **93** now have substantive or conditional declaration-level model mappings; no declaration-level partial mappings remain. The former s 2A(3) and s 2B(3) gaps are closed by the dated composition addendum below; exact-head CI for that final composition is pending.
 - No ActRule remains unassessed at the declaration-mapping level. Exact B1 source-unit joins and element-by-element legal-semantic review remain outstanding.
 - **AR-007** now directly links the s 17(4) penalty interface to the complete s 2B failure predicate. Its code passed exact-head CI run [51400283767](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51400283767) for code head `d340bcafb434ad9edf373dc670d746c1d23685ae`.
 
