@@ -38,3 +38,8 @@ The full Lean build passed, but the executable regression module then exposed a 
 ## Incorporated-offence projection proofs
 
 Added explicit projection theorems for the versioned s 17(3) and s 17(4) wrappers. Given a versioned offence instance, the theorem exposes the complete underlying s 5B(11)(a)–(d) offence or s 2B(4) failure predicate respectively. This makes the wrapper's two responsibilities inspectable: temporal applicability and preservation of the incorporated offence. Exact-head CI pending.
+
+
+## Section 17(3) actor identity composition
+
+Added a stronger versioned s 17(3) interface that joins the 14 April 2023 commencement gate, the complete typed s 5B(11)(a)–(d) offence facts, the offence actor class, and the provider/employee identity link in one record. Regressions accept a provider whose identity matches the provider in the offence record and reject an employee route that substitutes the employer's provider identity for the employee's identity. The earlier generic versioned offence interface remains available for callers that have not yet supplied the actor-identity evidence; the stronger interface is the identity-complete route. Exact-head CI pending.
