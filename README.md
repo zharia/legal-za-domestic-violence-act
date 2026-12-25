@@ -1550,3 +1550,8 @@ The combined code head `67a95ffc0d7e9756c59c4a2662b14e9f371fbbaf` passed full Le
 ## Section 6A B1 reconciliation and administrator appointment duty — 25 December 2026
 
 All 19 labelled section 6A source units have been reconciled in both B1 registers against Act 14/2021 s 12. The audit corrected the hierarchy of s 6A(3)(i): document capture is a sibling of secure retention in (h), not nested beneath it. It also found and corrected a semantic omission: a commenced implementation now requires the Director-General actually to appoint/designate an administrator, not merely to satisfy the fit-and-proper criteria if an appointment happens. The four due-regard criteria remain cumulative. Full Lean build passed; executable model inventory is running in [51772689590](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51772689590). Section 6A remains dormant pending an express commencement proclamation. Source: [section 6A B1 reconciliation](source/b1-primary-source-reconciliation-section-6a-2026-12-25.md).
+
+
+**Section 6A accepted verification:** exact-head full CI [51772689590](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51772689590) passed, including the executable model inventory. The administrator appointment is now a mandatory element of a commenced implementation. Section 6A itself remains dormant pending a verified express commencement proclamation.
+
+**Sections 10–14 B1 audit:** no unassessed/provisional rows remain in the locator ledger for these sections. The unnumbered operative sentence in s 14 has now also been added to the nested-source register separately from the component heading. This closes a B1 registration omission, not the remaining B2 semantic-review items.
