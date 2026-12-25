@@ -1852,3 +1852,8 @@ The accepted base source predicate required positive identities for ICMS capture
 ### Regulation 26 source provenance
 
 The semantic model already distinguishes Form 34 affidavit submission, existing-warrant disposition, further warrant issue, repository capture, police-station dispatch and complainant notification. Documentary provenance remains to be added. Keep the clerk submission, court-issued warrant, repository event, police delivery and complainant notification as distinct records. Regulation 26's repository capture wording must not be conflated with Regulation 25's ICMS plus repository sequence.
+
+
+### Regulation 26 further-warrant source-event separation — verification pending
+
+The source predicate now requires positive protection-order and chosen-station identities and distinct record identities for repository capture, police submission and complainant notification. Five negative regressions cover those constraints. Exact-head CI pending for `3540e6aadf15ed5bea9a44744ac08e94739ec4a1` and `cd7f1e7b775971b4c5832b033929815bfc6e0b5f`. Remaining audit: determine whether the source-origin/authenticity evidence is sufficiently explicit for relevant-information capture and whether the affidavit's recorded existing-warrant disposition needs a distinct evidence link. Do not infer additional statutory requirements.
