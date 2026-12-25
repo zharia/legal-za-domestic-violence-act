@@ -6717,3 +6717,10 @@ A further audit found that the existing care-giver qualification checked the car
 ### U-094 acceptance — disability definition consumer reconciliation (25 December 2026)
 
 Closed U-094 for the identified DVA statutory consumer set. The disability definition is now linked to ss 2A(2)/2B(1), s 7(4), s 18B(2)(a)–(b), s 19(1)(c), and the protected-person referent in the s 1 care-giver definition. The three new/current increments (s 18B class, s 19 recipient and care-giver referent) preserve their distinct legal roles and evidence boundaries. Exact-head full CI passed for s 18B/s 2A/s 2B/s 7(4) [51692881816], s 19 [51807355881] and care-giver [51807729837]. Closure is bounded to this known consumer set; the global A5 audit and source/legal-review work remain open.
+
+
+## 25 December 2026 — Act 14/2021 ss 19–28 targeted Gazette image gate closed
+
+The previously listed Gazette image gap for printed folios 54–62 has been reconciled. The official Gazette PDF English signed-text pages 54, 56, 58, 60 and 62 were visually inspected; pages 64 and 66 were already covered by the s 20/Schedule audit. The visual check supports the existing provision-level amendment audit for DVA ss 12–20, ss 18A/18B/19A and the Act's commencement partition. No discrepancy was identified in the targeted pages requiring a source correction. The page-image register is updated at `source/a1-gazette-page-image-coverage-register.md`.
+
+This closes the targeted image subtask only. A1/A2 remain Partial for historical intervals, transitional/savings analysis, material source variances and source-to-model traceability. No blanket character-by-character or token-level redline was performed; the user has expressly excluded that work from scope. No Lean code or tests changed.
