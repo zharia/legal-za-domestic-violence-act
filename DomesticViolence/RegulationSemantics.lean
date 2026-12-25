@@ -3560,6 +3560,8 @@ structure Regulation20ChallengeFilingIdentityLink where
   providerIdentityInChallenge : Nat
   removalOrderIdentity : Nat
   removalOrderIdentityInChallenge : Nat
+  removalOrderServiceEventIdentity : Nat
+  removalOrderServiceEventIdentityInChallenge : Nat
   challengeIdentity : Nat
   challengeIdentityInCourtFile : Nat
 
@@ -3575,6 +3577,8 @@ def Regulation20ChallengeFilingIdentityLinked
   l.caseReferenceInRemovalOrder = l.caseReferenceInChallenge ∧
   l.providerIdentityInRemovalOrder = l.providerIdentityInChallenge ∧
   l.removalOrderIdentity = l.removalOrderIdentityInChallenge ∧
+  l.removalOrderServiceEventIdentity =
+    l.removalOrderServiceEventIdentityInChallenge ∧
   l.challengeIdentity = l.challengeIdentityInCourtFile
 
 def Regulation20ChallengeFilingJoinCompliant
@@ -3739,6 +3743,7 @@ structure Regulation20VariationOrderIdentityLink where
   challengeIdentity : Nat
   challengeIdentityInVariationOrder : Nat
   variationOrderIdentity : Nat
+  operativeRemovalTermsIdentity : Nat
   variationOrderIdentityInReturn : Nat
   variationOrderIdentityInCapture : Nat
   providerIdentityInChallenge : Nat
@@ -3801,6 +3806,96 @@ def Regulation20VariationOrderTo32ServiceJoinCompliant
      j.electronicProof.electronicTransmissionUsed ∧
      j.electronicProof.documentServedElectronically)) ∧
   Regulation20VariationOrderIdentityLinked j
+
+/-- Cross-module s 5B(11)(c) lifecycle. The Act-side issuance and
+variation records are joined to the existing Regulation 20/Form 23, Form 24
+and Form 27/Regulation 32 records. The Form 24 filing carries the exact Form
+23 service-event identity from which its fourteen-day period runs. -/
+structure Section5BRemovalOrderRegulation20LifecycleLink where
+  actIssuanceEvent : Section5BRemovalOrderIssuanceEvent
+  actCommandEvent : Section5BRemovalCommandEventIdentityLink
+  form23Service : Regulation20RemovalOrderTo32ServiceJoin
+  form24Challenge : Option Regulation20ChallengeFilingJoin
+  form27VariationService : Option Regulation20VariationOrderTo32ServiceJoin
+
+def Section5BRemovalOrderRegulation20LifecycleLinked
+    (link : Section5BRemovalOrderRegulation20LifecycleLink) : Prop :=
+  Section5BRemovalOrderIssuanceEventLinked link.actIssuanceEvent ∧
+  Section5BRemovalCommandEventIdentityLinked link.actCommandEvent ∧
+  link.actCommandEvent.issuanceEvent = link.actIssuanceEvent ∧
+  Regulation20RemovalOrderTo32ServiceJoinCompliant link.form23Service ∧
+  link.form23Service.identityLink.removalOrderIdentity =
+    link.actIssuanceEvent.orderIdentity ∧
+  link.form23Service.identityLink.providerIdentityInOrder =
+    link.actIssuanceEvent.hostingOrDisclosureProviderIdentity ∧
+  link.form23Service.identityLink.actualPersonServedIdentity =
+    link.actIssuanceEvent.removalOrderRecipientIdentity ∧
+  (match link.form24Challenge with
+    | none =>
+        link.form27VariationService = none ∧
+        link.actCommandEvent.assessment.commandSource =
+          .originalOrderUnder5B6a ∧
+        link.actCommandEvent.variationEvent = none
+    | some challenge =>
+        Regulation20ChallengeFilingJoinCompliant challenge ∧
+        challenge.removalOrder = link.form23Service.removalOrder ∧
+        challenge.identityLink.removalOrderServiceEventIdentity =
+          link.form23Service.identityLink.serviceEventIdentity ∧
+        challenge.identityLink.removalOrderIdentity =
+          link.actIssuanceEvent.orderIdentity ∧
+        challenge.identityLink.providerIdentityInRemovalOrder =
+          link.actIssuanceEvent.hostingOrDisclosureProviderIdentity ∧
+        challenge.identityLink.caseReferenceInRemovalOrder =
+          link.form23Service.identityLink.caseReferenceInOrder ∧
+        (match link.actCommandEvent.assessment.commandSource with
+          | .originalOrderUnder5B6a =>
+              link.form27VariationService = none ∧
+              link.actCommandEvent.variationEvent = none
+          | .variationOrderUnder5B6d =>
+              ∃ variation, ∃ form27,
+                link.actCommandEvent.variationEvent = some variation ∧
+                link.form27VariationService = some form27 ∧
+                Regulation20VariationOrderTo32ServiceJoinCompliant form27 ∧
+                form27.removalChallenge = challenge.removalOrder ∧
+                form27.identityLink.removalOrderIdentityInChallenge =
+                  link.actIssuanceEvent.orderIdentity ∧
+                form27.identityLink.challengeIdentity =
+                  challenge.identityLink.challengeIdentity ∧
+                form27.identityLink.variationOrderIdentity =
+                  variation.variationOrderIdentity ∧
+                form27.identityLink.operativeRemovalTermsIdentity =
+                  variation.operativeRemovalTermsIdentity ∧
+                form27.identityLink.providerIdentityInChallenge =
+                  link.actIssuanceEvent.hostingOrDisclosureProviderIdentity ∧
+                form27.identityLink.caseReferenceInChallenge =
+                  challenge.identityLink.caseReferenceInChallenge ∧
+                variation.originalOrderIdentity =
+                  link.actIssuanceEvent.orderIdentity ∧
+                variation.originalRemovalTermsIdentity =
+                  link.actIssuanceEvent.removalTermsIdentity ∧
+                variation.operativeRemovalTermsIdentity =
+                  link.actCommandEvent.assessedRemovalTermsIdentity))
+
+/-- The composite lifecycle projects the s 17(3) removal-failure offence
+only when the Act event, actual Form 23 service, Form 24 challenge and (if
+varied) Form 27 instrument/service all retain their common identities. -/
+def section5BRemovalOrderRegulation20Section17OffenceFacts
+    (link : Section5BRemovalOrderRegulation20LifecycleLink) :
+    Section17ECSPOffenceFacts :=
+  { actor := link.actCommandEvent.assessment.actor
+    failure := .failureToComplyWithRemovalOrDisablingOrder
+    requiredInformationNotProvidedWithinFiveDaysOrExtension := False
+    materiallyFalseStatementInSpecifiedAffidavit := False
+    removalOrDisablingOrderNotCompliedWith :=
+      Section5BRemovalOrderRegulation20LifecycleLinked link
+    respondentNotNotifiedWithin48Hours := False }
+
+theorem section5b_removal_order_regulation20_projects_to_section17
+    (link : Section5BRemovalOrderRegulation20LifecycleLink) :
+    Section17ECSPOffenceCommitted
+      (section5BRemovalOrderRegulation20Section17OffenceFacts link) ↔
+        Section5BRemovalOrderRegulation20LifecycleLinked link := by
+  rfl
 
 
 /-! ## Regulations 21–22 — ECSP list governance and State tariff refund -/
