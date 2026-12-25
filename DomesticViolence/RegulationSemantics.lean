@@ -5809,7 +5809,10 @@ def Regulation22RefundOrderSourceEvidenceLinked
     (evidence.refundPaymentRecordIdentity.isNone ∧
      evidence.refundPaymentArtifactIdentity.isNone ∧
      evidence.refundPaymentAmountCents.isNone ∧
-     evidence.refundPaymentRecipientIdentity.isNone)))) ∧
+     evidence.refundPaymentRecipientIdentity.isNone ∧
+     ¬ evidence.refundPaymentSourceOriginRecorded ∧
+     ¬ evidence.refundPaymentAuthenticityAssessmentRecorded ∧
+     ¬ evidence.refundPaymentMatchesOrderAndRecipient)))) ∧
   (¬ join.refund.refundOrderMade → source = none)
 
 theorem regulation32_return_deadline_is_24_hours
