@@ -121,6 +121,40 @@ def R3282TrainingAndComplianceSatisfied (f : R3282TrainingAndCompliance) : Prop 
     f.supervisorsComply ∧ f.clerksComply ∧
     f.annualTrainingAttendedByAllFourRoles
 
+/-- Directive 2(2)(b): an individual clerk's annual-training record is
+bound to the same clerk who satisfies the DVA section 1 definition. The
+aggregate directive requirement remains separate from the identity of a
+particular training-register entry. -/
+structure R3282ClerkTrainingParticipantLink where
+  trainingFacts : R3282TrainingAndCompliance
+  clerkQualification : ClerkQualification
+  clerkIdentity : Nat
+  trainingRegisterClerkIdentity : Nat
+  annualTrainingAttendanceRecorded : Prop
+
+def R3282ClerkTrainingParticipantLinkedCompliant
+    (link : R3282ClerkTrainingParticipantLink) : Prop :=
+  link.trainingFacts.clerksComply ∧
+    link.trainingFacts.annualTrainingAttendedByAllFourRoles ∧
+    link.clerkIdentity = link.trainingRegisterClerkIdentity ∧
+    IsDvaClerkOfCourt link.clerkQualification ∧
+    link.annualTrainingAttendanceRecorded
+
+theorem r3282_clerk_training_requires_defined_clerk
+    (link : R3282ClerkTrainingParticipantLink)
+    (h : R3282ClerkTrainingParticipantLinkedCompliant link) :
+    IsDvaClerkOfCourt link.clerkQualification := h.2.2.2.1
+
+theorem r3282_clerk_training_requires_same_register_identity
+    (link : R3282ClerkTrainingParticipantLink)
+    (h : R3282ClerkTrainingParticipantLinkedCompliant link) :
+    link.clerkIdentity = link.trainingRegisterClerkIdentity := h.2.2.1
+
+theorem r3282_clerk_training_requires_attendance_record
+    (link : R3282ClerkTrainingParticipantLink)
+    (h : R3282ClerkTrainingParticipantLinkedCompliant link) :
+    link.annualTrainingAttendanceRecorded := h.2.2.2.2.2
+
 /-- Directive 2(3): court-manager resource, accessibility and accommodation
 obligations. Interpreter and intermediary duties have separate triggers. -/
 structure R3282CourtResources where
