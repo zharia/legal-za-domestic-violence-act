@@ -3678,6 +3678,9 @@ structure Regulation20AdditionalEvidenceIdentityLink where
   providerAffidavitIdentity : Nat
   providerAffidavitIdentityInCapture : Nat
   providerAffidavitIdentityInCourtSubmission : Nat
+  providerAffidavitDeponentIdentity : Nat
+  providerAffidavitDeponentIdentityInCapture : Nat
+  providerAffidavitDeponentIdentityInCourtSubmission : Nat
 
 structure Regulation20AdditionalEvidenceTo32ServiceJoin where
   removalChallenge : Regulation20RemovalAndChallenge
