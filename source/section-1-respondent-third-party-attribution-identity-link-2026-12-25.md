@@ -49,3 +49,8 @@ The composite joins statutory identity and attribution routes; it does not estab
 ## B1 register reconciliation — 25 December 2026
 
 The source hierarchy for the respondent, third-party actor, weapon, public-health-establishment official and s 1(2)(a)–(c) units has also been reconciled against the existing exact Gazette collation records. The 15 affected rows in both source/b1-nested-source-unit-register-2026-12-23.md and source/b1-source-unit-locator-ledger-2026-12-23.md now record their parent/child structure, cumulative versus alternative legal effect, Gazette locator and source-note pointer. The s 1(2)(a) and (b) rows now point to their existing typed remedy-preservation and concurrent-application predicates in Model.lean, with PHA merits retained as an external input; see `source/section-1-third-party-remedy-and-concurrent-application.md`. The s 1(2)(c) row points to the composite attribution implementation. This is a bounded source-register update, not closure of all section 1 units or the wider B1 gate.
+
+
+## Exact-head acceptance
+
+The respondent/third-party identity composition and its negative mismatch regressions passed exact-head full CI in [run 51772188889](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51772188889) for code head `c71f72ac834256b451846183d72eaec548761004`, including the executable model inventory. The B1 source-unit and locator ledger updates are documentation-only commits after that code head.
