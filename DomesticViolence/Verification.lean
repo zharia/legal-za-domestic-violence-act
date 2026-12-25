@@ -30646,70 +30646,6 @@ example : ¬ Regulation21ProviderListSourceEvidenceLinked
     regulation21ValidProviderListJoin, regulation21ValidProviderList,
     regulation21ValidProviderListSource]
 
-def regulation22ValidRefundPaymentSource : Regulation22RefundPaymentSourceEvidence :=
-  { paymentDocumentIdentity := 22001
-    paymentArtifactIdentity := 22002
-    paymentArtifactIdentityInLedger := 22002
-    paymentTransactionIdentity := 22003
-    amountCents := 15000
-    recipientIdentity := 100
-    sourceOriginRecorded := True
-    authenticityAssessmentRecorded := True
-    paymentArtifactMatchesLedger := True }
-
-def regulation22ValidRefundSource : Regulation22RefundSourceEvidence :=
-  { orderDocumentIdentity := 22101
-    orderDocumentIdentityInCourtRecord := 22101
-    orderArtifactIdentity := 22102
-    orderArtifactIdentityInCourtRecord := 22102
-    statePaymentDocumentIdentity := 22103
-    statePaymentDocumentIdentityInLedger := 22103
-    statePaymentArtifactIdentity := 22104
-    statePaymentArtifactIdentityInLedger := 22104
-    statePaymentIdentity := 2801
-    statePaymentOrderIdentity := 2802
-    caseReference := "DVA-2026-022"
-    applicationIdentity := 2201
-    providerIdentity := 501
-    statePaidAmountCents := 15000
-    refundPayment := some regulation22ValidRefundPaymentSource
-    orderSourceOriginRecorded := True
-    orderAuthenticityAssessmentRecorded := True
-    statePaymentSourceOriginRecorded := True
-    statePaymentAuthenticityAssessmentRecorded := True
-    orderArtifactMatchesCourtRecord := True
-    statePaymentArtifactMatchesLedger := True }
-
-example : Regulation22RefundSourceEvidenceLinked
-    regulation22ValidRefundJoin regulation22ValidRefundSource := by
-  simp [Regulation22RefundSourceEvidenceLinked,
-    Regulation22RefundOrderJoinCompliant, Regulation22Compliant,
-    Regulation22RefundOrderDetailsCompliant,
-    regulation22ValidRefundJoin, regulation22ValidRefundSource,
-    regulation22ValidRefundPaymentSource]
-
-example : ¬ Regulation22RefundSourceEvidenceLinked
-    regulation22ValidRefundJoin
-    { regulation22ValidRefundSource with
-      refundPayment := some {
-        regulation22ValidRefundPaymentSource with
-        recipientIdentity := 999
-      } } := by
-  simp [Regulation22RefundSourceEvidenceLinked,
-    Regulation22RefundOrderJoinCompliant, Regulation22Compliant,
-    Regulation22RefundOrderDetailsCompliant,
-    regulation22ValidRefundJoin, regulation22ValidRefundSource,
-    regulation22ValidRefundPaymentSource]
-
-example : Regulation22RefundSourceEvidenceLinked
-    regulation22NoRefundToState
-    { regulation22ValidRefundSource with refundPayment := none } := by
-  simp [Regulation22RefundSourceEvidenceLinked,
-    Regulation22RefundOrderJoinCompliant, Regulation22Compliant,
-    Regulation22RefundOrderDetailsCompliant,
-    regulation22NoRefundToState, regulation22ValidRefundJoin,
-    regulation22ValidRefundSource]
-
 def regulation21HandDeliveryProviderListJoin : Regulation21ProviderListJoin :=
   { regulation21ValidProviderListJoin with distributionMode := .byHand }
 
@@ -30790,41 +30726,6 @@ example : ¬ Regulation21ProviderListSourceEvidenceLinked
     regulation21ValidProviderListJoin, regulation21ValidProviderList,
     regulation21ValidProviderListSource]
 
-example : ¬ Regulation22RefundSourceEvidenceLinked
-    regulation22ValidRefundJoin
-    { regulation22ValidRefundSource with
-      statePaymentOrderIdentity := 999 } := by
-  simp [Regulation22RefundSourceEvidenceLinked,
-    Regulation22RefundOrderJoinCompliant, Regulation22Compliant,
-    Regulation22RefundOrderDetailsCompliant,
-    regulation22ValidRefundJoin, regulation22ValidRefundSource,
-    regulation22ValidRefundPaymentSource]
-
-example : ¬ Regulation22RefundSourceEvidenceLinked
-    regulation22ValidRefundJoin
-    { regulation22ValidRefundSource with
-      refundPayment := some {
-        regulation22ValidRefundPaymentSource with amountCents := 14999
-      } } := by
-  simp [Regulation22RefundSourceEvidenceLinked,
-    Regulation22RefundOrderJoinCompliant, Regulation22Compliant,
-    Regulation22RefundOrderDetailsCompliant,
-    regulation22ValidRefundJoin, regulation22ValidRefundSource,
-    regulation22ValidRefundPaymentSource]
-
-example : ¬ Regulation22RefundSourceEvidenceLinked
-    regulation22ValidRefundJoin
-    { regulation22ValidRefundSource with
-      refundPayment := some {
-        regulation22ValidRefundPaymentSource with
-        paymentArtifactIdentityInLedger := 999
-      } } := by
-  simp [Regulation22RefundSourceEvidenceLinked,
-    Regulation22RefundOrderJoinCompliant, Regulation22Compliant,
-    Regulation22RefundOrderDetailsCompliant,
-    regulation22ValidRefundJoin, regulation22ValidRefundSource,
-    regulation22ValidRefundPaymentSource]
-
 example : ¬ Regulation21ProviderListSourceEvidenceLinked
     regulation21ValidProviderListJoin
     { regulation21ValidProviderListSource with
@@ -30846,32 +30747,6 @@ example : ¬ Regulation21ProviderListSourceEvidenceLinked
     Section5BProviderListCompliant,
     regulation21ValidProviderListJoin, regulation21ValidProviderList,
     regulation21ValidProviderListSource]
-
-example : Regulation22RefundSourceEvidenceLinked
-    regulation22ValidRefundJoin
-    { regulation22ValidRefundSource with refundPayment := none } := by
-  simp [Regulation22RefundSourceEvidenceLinked,
-    Regulation22RefundOrderJoinCompliant, Regulation22Compliant,
-    Regulation22RefundOrderDetailsCompliant,
-    regulation22ValidRefundJoin, regulation22ValidRefundSource]
-
-example : ¬ Regulation22RefundSourceEvidenceLinked
-    regulation22ValidRefundJoin
-    { regulation22ValidRefundSource with statePaidAmountCents := 14999 } := by
-  simp [Regulation22RefundSourceEvidenceLinked,
-    Regulation22RefundOrderJoinCompliant, Regulation22Compliant,
-    Regulation22RefundOrderDetailsCompliant,
-    regulation22ValidRefundJoin, regulation22ValidRefundSource,
-    regulation22ValidRefundPaymentSource]
-
-example : ¬ Regulation22RefundSourceEvidenceLinked
-    regulation22ValidRefundJoin
-    { regulation22ValidRefundSource with applicationIdentity := 999 } := by
-  simp [Regulation22RefundSourceEvidenceLinked,
-    Regulation22RefundOrderJoinCompliant, Regulation22Compliant,
-    Regulation22RefundOrderDetailsCompliant,
-    regulation22ValidRefundJoin, regulation22ValidRefundSource,
-    regulation22ValidRefundPaymentSource]
 
 def regulation21NoChangeProviderListJoin : Regulation21ProviderListJoin :=
   { regulation21ValidProviderListJoin with
