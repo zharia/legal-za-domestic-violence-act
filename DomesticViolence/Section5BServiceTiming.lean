@@ -512,6 +512,77 @@ example : ¬ Section5BProviderApplicationDecisionIdentityLinked
     Section5BServiceLinkedExtensionPermitted, Section5BExtensionPermitted]
 
 
+/-- Cancellation application fixture: the same directed and served provider
+seeks cancellation on a statutory ground. -/
+def section5BCancellationDecisionFixture :
+    Section5BProviderApplicationDecisionIdentityLink where
+  response := {
+    section5BResponseFixture 1 False True False True with
+    responseTiming := {
+      (section5BResponseFixture 1 False True False True).responseTiming with
+      cancellationRequested := True
+      noServiceToComplainantOrRespondent := True } }
+  decision := {
+    providerApplicationReceived := True
+    courtConsidersApplication := True
+    courtRequestsAdditionalAffidavitEvidence := False
+    additionalEvidenceReceived := False
+    additionalEvidenceFormsPartOfRecord := False
+    courtDecidesApplication := True
+    providerInformedOfOutcomeInPrescribedForm := True
+    providerInformedOfOutcomeInPrescribedManner := True }
+  applicationKind := .cancellation
+  outcome := .directionCancelled
+  directionIdentity := 101
+  serviceDirectionIdentity := 101
+  applicationDirectionIdentity := 101
+  decisionDirectionIdentity := 101
+  providerIdentity := 21
+  directedProviderIdentity := 21
+  servedProviderIdentity := 21
+  applicationProviderIdentity := 21
+  decisionProviderIdentity := 21
+  applicationIdentity := 301
+  decisionApplicationIdentity := 301
+  extensionApplicationMade := False
+  cancellationApplicationMade := True
+
+example : Section5BProviderApplicationDecisionIdentityLinked
+    section5BCancellationDecisionFixture := by
+  simp [Section5BProviderApplicationDecisionIdentityLinked,
+    section5BCancellationDecisionFixture, section5BResponseFixture,
+    section5BDirectServiceFixture, Section5BDirectionServed,
+    Section5BDirectionServiceCompliant,
+    Section5BProviderApplicationDecisionCompliant,
+    Section5BServiceLinkedCancellationPermitted, Section5BCancellationPermitted]
+
+/-- A cancellation refusal is a distinct typed outcome and remains
+representable without pretending that the direction was cancelled. -/
+example : Section5BProviderApplicationDecisionIdentityLinked
+    { section5BCancellationDecisionFixture with
+      outcome := .cancellationRefused } := by
+  simp [Section5BProviderApplicationDecisionIdentityLinked,
+    section5BCancellationDecisionFixture, section5BResponseFixture,
+    section5BDirectServiceFixture, Section5BDirectionServed,
+    Section5BDirectionServiceCompliant,
+    Section5BProviderApplicationDecisionCompliant,
+    Section5BServiceLinkedCancellationPermitted, Section5BCancellationPermitted]
+
+/-- A subsection (4) outcome cannot be accepted if the court decision was
+not communicated in the prescribed manner. -/
+example : ¬ Section5BProviderApplicationDecisionIdentityLinked
+    { section5BExtensionDecisionFixture with
+      decision := {
+        section5BExtensionDecisionFixture.decision with
+        providerInformedOfOutcomeInPrescribedManner := False } } := by
+  simp [Section5BProviderApplicationDecisionIdentityLinked,
+    section5BExtensionDecisionFixture, section5BResponseFixture,
+    section5BDirectServiceFixture, Section5BDirectionServed,
+    Section5BDirectionServiceCompliant,
+    Section5BProviderApplicationDecisionCompliant,
+    Section5BServiceLinkedExtensionPermitted, Section5BExtensionPermitted]
+
+
 /-! ## Section 5B(7)-(8): notification and provider-list identity continuity -/
 
 /-- The respondent notice must concern the same information item furnished
