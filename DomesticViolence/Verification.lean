@@ -14603,7 +14603,7 @@ example : Section19LegalAidWithinPower
     Section19LegalAidDisabilityRecipientQualified,
     section19TestDisabilityLegalAid,
     section19TestDisabilityEvidence,
-    section19TestChildLegalAid, Section19LegalAidChildRecipientQualified]
+    section19TestChildLegalAid, Section19LegalAidChildRecipientQualified, IsDvaDisability]
 
 example : Section19SubstitutedRegulationSubjectWithinPower
     (.stateLegalAid section19TestDisabilityLegalAid) := by
@@ -14612,7 +14612,7 @@ example : Section19SubstitutedRegulationSubjectWithinPower
     Section19LegalAidDisabilityRecipientQualified,
     section19TestDisabilityLegalAid,
     section19TestDisabilityEvidence,
-    section19TestChildLegalAid, Section19LegalAidChildRecipientQualified]
+    section19TestChildLegalAid, Section19LegalAidChildRecipientQualified, IsDvaDisability]
 
 example : ¬ Section19LegalAidWithinPower
     { section19TestChildLegalAid with recipient := .personWithDisability } := by
@@ -14627,7 +14627,7 @@ example : ¬ Section19LegalAidWithinPower
     Section19LegalAidDisabilityRecipientQualified,
     section19TestDisabilityLegalAid,
     section19TestDisabilityEvidence,
-    section19TestChildLegalAid, Section19LegalAidChildRecipientQualified]
+    section19TestChildLegalAid, Section19LegalAidChildRecipientQualified, IsDvaDisability]
 
 example : ¬ Section19LegalAidWithinPower
     { section19TestDisabilityLegalAid with
@@ -14638,7 +14638,7 @@ example : ¬ Section19LegalAidWithinPower
     Section19LegalAidDisabilityRecipientQualified,
     section19TestDisabilityLegalAid,
     section19TestDisabilityEvidence,
-    section19TestChildLegalAid, Section19LegalAidChildRecipientQualified]
+    section19TestChildLegalAid, Section19LegalAidChildRecipientQualified, IsDvaDisability]
 
 example : Section19LegalAidWithinPower
     { section19TestChildLegalAid with recipient := .olderPerson } := by
