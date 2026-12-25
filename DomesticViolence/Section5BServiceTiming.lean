@@ -1065,10 +1065,6 @@ def Section5BRemovalOrderChallengeAffidavitSourceLinked
           source.identityLink.challengeAffidavitDeponentIdentity
     | _ => False)
 
-/-- Direct source-record join for the s 5B(11)(b) application affidavit
-under subsection (3)(b). The affidavit artefact and deponent are correlated
-with the provider's application, completed service event and court decision.
-This is record continuity, not a finding of authenticity or truth. -/
 /-- Source identity bundle for the s 5B(1)(b) direction/application
 transaction. It composes the statutory disclosure-infrastructure gateway
 with the prescribed direction/service record and the affidavit artifact and
@@ -1117,6 +1113,10 @@ def Section5BDirectionInformationAffidavitSourceLinked
         affidavit.deponentIdentity = source.deponentIdentity
     | _ => False)
 
+/-- Direct source-record join for the s 5B(11)(b) application affidavit
+under subsection (3)(b). The affidavit artefact and deponent are correlated
+with the provider's application, completed service event and court decision.
+This is record continuity, not a finding of authenticity or truth. -/
 def Section5BExtensionCancellationAffidavitSourceLinked
     (affidavit : Section5BFalseAffidavitDocumentIdentityLink)
     (source : Section5BProviderApplicationDecisionIdentityLink) : Prop :=
