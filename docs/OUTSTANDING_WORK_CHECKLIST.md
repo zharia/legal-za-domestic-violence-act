@@ -2638,3 +2638,8 @@ Added a positive s 17(3) employee-identity regression: distinct employee/provide
 ## Verification milestone — identity-complete s 17(3) core accepted
 
 Exact-head full CI [51759408652](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51759408652) passed for code head `7821e75b064ca48914f3d93ada2e5b76f09f0988`, including the full Lean build and executable model inventory. This accepts the shared s 17(2)–(4) commencement wrappers, the s 17(3) actor-route composition, and the theorem that penalty selection follows the offence actor class. A further positive employee-profile regression was added afterwards; its exact-head run remains pending and will be recorded separately.
+
+
+## Employee-branch verification — accepted
+
+Exact-head full CI [51759596207](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51759596207) passed for code head `f2ef9dd14a2a6bd9cce93fd20c7c110369daa4ce`, including whitespace validation, proof-hole scan, Lake workspace resolution, full Lean build and executable model inventory. The accepted s 17(3) actor-complete tranche now covers a positive provider route, a positive employee route with distinct employee/provider identities and the employee penalty profile, and a negative employee/provider identity substitution.
