@@ -3561,14 +3561,23 @@ It is a filing to the court, not service on the provider under Regulation 32. -/
 structure Regulation20ChallengeFilingIdentityLink where
   caseReferenceInRemovalOrder : String
   caseReferenceInChallenge : String
+  caseReferenceInAffidavit : String
   providerIdentityInRemovalOrder : Nat
   providerIdentityInChallenge : Nat
+  providerIdentityInAffidavit : Nat
   removalOrderIdentity : Nat
   removalOrderIdentityInChallenge : Nat
   removalOrderServiceEventIdentity : Nat
   removalOrderServiceEventIdentityInChallenge : Nat
   challengeIdentity : Nat
   challengeIdentityInCourtFile : Nat
+  challengeIdentityInAffidavit : Nat
+  challengeAffidavitIdentity : Nat
+  challengeAffidavitIdentityInAffidavit : Nat
+  challengeAffidavitIdentityInCourtFile : Nat
+  challengeAffidavitDeponentIdentity : Nat
+  challengeAffidavitDeponentIdentityInAffidavit : Nat
+  challengeAffidavitDeponentIdentityInCourtFile : Nat
 
 structure Regulation20ChallengeFilingJoin where
   removalOrder : Regulation20RemovalAndChallenge
@@ -3580,11 +3589,18 @@ def Regulation20ChallengeFilingIdentityLinked
     (j : Regulation20ChallengeFilingJoin) : Prop :=
   let l := j.identityLink
   l.caseReferenceInRemovalOrder = l.caseReferenceInChallenge ∧
+  l.caseReferenceInRemovalOrder = l.caseReferenceInAffidavit ∧
   l.providerIdentityInRemovalOrder = l.providerIdentityInChallenge ∧
+  l.providerIdentityInRemovalOrder = l.providerIdentityInAffidavit ∧
   l.removalOrderIdentity = l.removalOrderIdentityInChallenge ∧
   l.removalOrderServiceEventIdentity =
     l.removalOrderServiceEventIdentityInChallenge ∧
-  l.challengeIdentity = l.challengeIdentityInCourtFile
+  l.challengeIdentity = l.challengeIdentityInCourtFile ∧
+  l.challengeIdentity = l.challengeIdentityInAffidavit ∧
+  l.challengeAffidavitIdentity = l.challengeAffidavitIdentityInAffidavit ∧
+  l.challengeAffidavitIdentity = l.challengeAffidavitIdentityInCourtFile ∧
+  l.challengeAffidavitDeponentIdentity = l.challengeAffidavitDeponentIdentityInAffidavit ∧
+  l.challengeAffidavitDeponentIdentity = l.challengeAffidavitDeponentIdentityInCourtFile
 
 def Regulation20ChallengeFilingJoinCompliant
     (j : Regulation20ChallengeFilingJoin) : Prop :=
