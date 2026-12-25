@@ -1621,3 +1621,6 @@ Regulation 33 now has source evidence for the appeal/review notice and outcome r
 ### Regulation 33 conditional related-order evidence refinement
 
 Tightened the optional-order branch: when the register contains a related court order, the source packet must contain its document, artifact and register-record identities. When no related order exists, all corresponding source options remain absent; no dummy order is fabricated. Three negative tests reject missing document, artifact and register entry. Commits `a8f7efe4667a73300a213e06132f65f509b226e4` and `7e65f32761dc6eab6ee38a1626b9fc9db5b5622b`; exact-head CI pending.
+
+
+Regulation 33 initial source predicate and fixture suite passed exact-head CI `51861627601`. The follow-on tightening of conditional related-order source completeness is still awaiting exact-head inventory in `51861747009`.
