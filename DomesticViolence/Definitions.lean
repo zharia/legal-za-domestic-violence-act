@@ -872,6 +872,7 @@ inductive EconomicAbuseMechanism
   | unauthorisedUseOfFinancialResources
   | coercionToRelinquishAssetOrIncomeControl
   | coercionToSignFinancialManagementDocument
+  | otherIncludedEconomicAbuse
   deriving DecidableEq, Repr
 
 /-- Each economic-abuse route retains its own statutory qualifier. Deprivation
@@ -890,6 +891,9 @@ structure EconomicAbuseFacts where
   useWithoutComplainantPermission : Prop
   coercedRelinquishmentOfAssetOrIncomeControl : Prop
   coercedSignatureOfFinancialManagementDocument : Prop
+  /-- Open residual route because the Act says economic abuse “includes”.
+  This is an externally supported characterisation, not a model-invented test. -/
+  otherConductFallsWithinEconomicAbuseMeaning : Prop := False
 
 def EconomicAbuseQualifies (f : EconomicAbuseFacts) : Prop :=
   match f.mechanism with
@@ -906,6 +910,8 @@ def EconomicAbuseQualifies (f : EconomicAbuseFacts) : Prop :=
       f.coercedRelinquishmentOfAssetOrIncomeControl
   | .coercionToSignFinancialManagementDocument =>
       f.coercedSignatureOfFinancialManagementDocument
+  | .otherIncludedEconomicAbuse =>
+      f.otherConductFallsWithinEconomicAbuseMeaning
 
 inductive HarassmentMechanism
   | followingWatchingStalkingPursuingAccosting
