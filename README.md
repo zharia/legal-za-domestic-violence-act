@@ -1382,3 +1382,5 @@ The versioned s 17(3) and s 17(4) wrappers now also have projection theorems exp
 A stronger s 17(3) interface now joins commencement, the complete s 5B offence facts and provider/employee actor identity; regressions reject an employer identity substituted for an employee. Exact-head CI pending.
 
 A declaration-order issue in the identity-complete s 17(3) wrapper was corrected by placing it after its actor-route dependency. Exact-head CI pending.
+
+The s 17(3) actor-complete route now proves that its actor-specific penalty profile is selected from the same actor class as the underlying offence. Exact-head CI pending.
