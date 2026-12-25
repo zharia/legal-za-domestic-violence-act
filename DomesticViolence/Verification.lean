@@ -31022,4 +31022,100 @@ example : ¬ Section3CPASection68DVACancellationLinked
     section3_bail_cancellation_requires_same_accused _ h
   exact (by decide : (44 : Nat) ≠ 45) hIdentity.2
 
+
+/-! ## CPA s 60 DVA bail safeguards: disclosure, victim safety and order issue -/
+
+/-- The accused must disclose whether a DVA protection order exists in bail
+proceedings, even where the answer is that no such order was issued. -/
+example : CPASection60DVAPriorOrderDisclosureCompliant
+    { accusedIdentity := 44
+      bailProceedings := True
+      DVASection5Or6OrderIssuedToProtectComplainant := False
+      orderRemainsInForce := False
+      courtInformedWhetherOrderWasIssued := True
+      courtInformedWhetherOrderRemainsInForce := False
+      legalAdviserSubmittedInformationOnAccusedBehalf := False
+      accusedRequiredToConfirmOrDenyInformation := False } := by
+  simp [CPASection60DVAPriorOrderDisclosureCompliant]
+
+/-- A known DVA order must be disclosed together with whether it remains
+in force. -/
+example : ¬ CPASection60DVAPriorOrderDisclosureCompliant
+    { accusedIdentity := 44
+      bailProceedings := True
+      DVASection5Or6OrderIssuedToProtectComplainant := True
+      orderRemainsInForce := True
+      courtInformedWhetherOrderWasIssued := True
+      courtInformedWhetherOrderRemainsInForce := False
+      legalAdviserSubmittedInformationOnAccusedBehalf := False
+      accusedRequiredToConfirmOrDenyInformation := False } := by
+  simp [CPASection60DVAPriorOrderDisclosureCompliant]
+
+/-- Where the legal adviser submits the disclosure on the accused's behalf,
+the court must require the accused to confirm or deny it. -/
+example : ¬ CPASection60DVAPriorOrderDisclosureCompliant
+    { accusedIdentity := 44
+      bailProceedings := True
+      DVASection5Or6OrderIssuedToProtectComplainant := False
+      orderRemainsInForce := False
+      courtInformedWhetherOrderWasIssued := True
+      courtInformedWhetherOrderRemainsInForce := False
+      legalAdviserSubmittedInformationOnAccusedBehalf := True
+      accusedRequiredToConfirmOrDenyInformation := False } := by
+  simp [CPASection60DVAPriorOrderDisclosureCompliant]
+
+/-- A bail condition imposed under s 60(12)(a) must be an interests-of-justice
+condition, and relevant complainant safety must be included in that assessment. -/
+example : CPASection60DVABailConditionCompliant
+    { accusedIdentity := 44
+      bailConditionImposed := True
+      courtConsidersConditionInInterestsOfJustice := True
+      complainantSafetyRelevantToConditionDecision := True
+      complainantSafetyIncludedInInterestsOfJusticeAssessment := True } := by
+  simp [CPASection60DVABailConditionCompliant]
+
+/-- A bail condition cannot be treated as compliant if relevant complainant
+safety was excluded from the interests-of-justice assessment. -/
+example : ¬ CPASection60DVABailConditionCompliant
+    { accusedIdentity := 44
+      bailConditionImposed := True
+      courtConsidersConditionInInterestsOfJustice := True
+      complainantSafetyRelevantToConditionDecision := True
+      complainantSafetyIncludedInInterestsOfJusticeAssessment := False } := by
+  simp [CPASection60DVABailConditionCompliant]
+
+/-- Bail granted for an alleged offence against a person in a domestic
+relationship, with no existing order, requires an enquiry and a section 6
+protection order. -/
+example : CPASection60DVAProtectionOrderOnBailCompliant
+    { accusedIdentity := 44
+      bailGranted := True
+      offenceAllegedlyCommittedAgainstPersonInDomesticRelationship := True
+      DVAProtectionOrderAlreadyIssuedAgainstAccused := False
+      courtEnquiryHeld := True
+      section6ProtectionOrderIssuedAgainstAccused := True } := by
+  simp [CPASection60DVAProtectionOrderOnBailCompliant]
+
+/-- The court cannot omit the section 6 order after the qualifying bail
+release and enquiry. -/
+example : ¬ CPASection60DVAProtectionOrderOnBailCompliant
+    { accusedIdentity := 44
+      bailGranted := True
+      offenceAllegedlyCommittedAgainstPersonInDomesticRelationship := True
+      DVAProtectionOrderAlreadyIssuedAgainstAccused := False
+      courtEnquiryHeld := True
+      section6ProtectionOrderIssuedAgainstAccused := False } := by
+  simp [CPASection60DVAProtectionOrderOnBailCompliant]
+
+/-- No duplicate section 6 order is required by s 60(12)(b) when a DVA
+protection order has already been issued against the accused. -/
+example : CPASection60DVAProtectionOrderOnBailCompliant
+    { accusedIdentity := 44
+      bailGranted := True
+      offenceAllegedlyCommittedAgainstPersonInDomesticRelationship := True
+      DVAProtectionOrderAlreadyIssuedAgainstAccused := True
+      courtEnquiryHeld := False
+      section6ProtectionOrderIssuedAgainstAccused := False } := by
+  simp [CPASection60DVAProtectionOrderOnBailCompliant]
+
 end DomesticViolenceAct
