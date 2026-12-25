@@ -1446,3 +1446,5 @@ The section 17(1)(a)–(d) event/identity links, offence-specific conviction pen
 Section 17(1) now also has an integrated offence-date/penalty predicate. It binds the actual offence class to the historical or amended penalty band, with regressions for the pre-2023 original profile, the amended repeat band and rejection of a mismatched penalty class. Exact-head CI pending.
 
 The first integrated-penalty regression build found two stale fixture field names; removed those fields without changing the offence predicate. Corrected exact-head CI pending.
+
+The integrated section 17(1)(d) offence/penalty route now enforces the declaration's 3 April 2024 commencement separately from the 14 April 2023 affidavit-only replacement. A declaration-only offence is rejected on 2 April and accepted on 3 April 2024. Exact-head CI pending.
