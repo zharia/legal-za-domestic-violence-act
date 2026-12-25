@@ -677,7 +677,7 @@ theorem emergency_maintenance_disability_beneficiary_requires_defined_disability
     (h : QualifiesAsEmergencyMaintenance f)
     (hDisabled : f.beneficiary = .personWithDisability) :
     ∃ evidence, f.disabilityEvidence = some evidence ∧ IsDvaDisability evidence :=
-  h.2.2.2 hDisabled
+  h.2.2.2.1 hDisabled
 
 inductive EmergencyMonetaryReliefKind
   | compensation (facts : EmergencyCompensationFacts)
