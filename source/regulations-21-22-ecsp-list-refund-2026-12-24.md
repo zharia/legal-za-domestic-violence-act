@@ -63,3 +63,22 @@ The existing Regulation 21 and Regulation 22 semantic joins remain the accepted 
 - **Regulation 22:** Form 28 order source and court-file copy; underlying State-payment evidence; amount and recipient identity; subsequent refund payment/receipt evidence where available. A refund order is not proof of payment, and a modelled State-paid amount is not a bank/ledger record.
 
 No statutory timing threshold should be invented for publication, distribution or payment beyond what the source instrument actually prescribes. Source-origin, authenticity, identity continuity and actual performance remain separate propositions.
+
+
+## Formal source-evidence model — 26 December 2026
+
+The first source-evidence implementation is in `DomesticViolence/RegulationSemantics.lean`:
+
+### Regulation 21
+
+`Regulation21ProviderListSourceEvidenceLinked` now consumes the existing `Regulation21ProviderListJoin`. It binds list identity/version to the join, records the internal website publication snapshot and repository capture, and separately records the distribution artifact, list version, sending Communications DG, receiving Justice DG and distribution mode. Where provider particulars changed, the written change notice, provider and changed-particulars identity must be present and source-origin/authenticity assessed. Where no particulars changed, the notice is explicitly absent. It does not conflate internal publication with distribution to the Justice DG.
+
+Verification fixtures cover changed particulars, absent required notice, no-change/notice-absent, wrong list version, wrong publisher, wrong recipient and wrong distribution mode.
+
+### Regulation 22
+
+`Regulation22RefundSourceEvidenceLinked` binds the Form 28 order and underlying State-payment document/artifact to the existing `Regulation22RefundOrderJoin`, including case, application, payment identity/order, provider and amount. A subsequent refund payment is optional evidence. If supplied, its ledger artifact, transaction, amount and recipient must agree with the order. A Form 28 order with no subsequent payment record remains representable; the model does not infer payment from the order.
+
+Verification fixtures cover wrong State-payment order, application, amount, refund recipient, refund-payment amount and ledger artifact, plus the no-refund-to-State case and the unpaid-order case.
+
+The source predicates and initial fixtures are implemented; exact-head executable inventory remains pending for code head `1caef4276d7fd221c9267902a83ef0228d6c94b3` / run [51857096614](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51857096614). Do not mark this increment accepted until that run passes.
