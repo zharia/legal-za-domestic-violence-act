@@ -3325,3 +3325,6 @@ Run [51855406413](https://github.com/zharia/legal-za-domestic-violence-act/actio
 ### F — s 5B(3) actual extension duration
 
 Changed the extension rule from exactly five further days to a positive further period no greater than five. The offence and response timestamp predicates now use `5 + actualFurtherDays`; the whole-act projection is aligned. Regression coverage: two-day extension expires after day seven; day eight is late; zero and six days are rejected. Commit `2416bdbb5a62af9ae8c2499682e8c75824f4f2f0`; exact-head CI [51856098495](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51856098495) queued.
+
+
+Regulation 21 predicate correction: [x] Reuse existing distribution-mode enum and tie list/version, sender/recipient, distribution channel and change-notice identity to `Regulation21ProviderListJoin`. Regulation 22 parse correction: [x] close refund evidence predicate. Exact-head CI queued: `0b256baabaa7614c16f5cafafee221d8e4bbca90` / run `51856166602`.
