@@ -1658,3 +1658,8 @@ The exact-head run [51850394660](https://github.com/zharia/legal-za-domestic-vio
 ## U-028 follow-up — s 5B(11)(c) source-instrument provenance (25 December 2026)
 
 The original Form 23 and Form 27 source-provenance layer is implemented, including explicit source-origin, authenticity-assessment and source/court-copy correspondence propositions. It composes with the accepted Regulation 20 lifecycle, but exact-head CI [51850758100](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51850758100) failed in executable model inventory on two proof obligations retaining the issuance-event and command-event identity predicates. Correction commit `fcb5f7658c2a6c7df6bca2a5d6d1da30ed81d8bc` adds explicit unfolding to seven regression proof sets. Verification remains pending; U-028 remains open. The model does not establish instrument authenticity, actual issuance, service, delivery or reading merely from matching identifiers.
+
+
+## 25 December 2026 — U-028 calendar provenance model advanced
+
+The calendar model now requires source-linked weekday-anchor, public-holiday and court-specific closure records, with identity copies, date-list copies and coverage intervals. Exact-head full CI [51851318774](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51851318774) passed. The fixture source identities are synthetic, so U-028 remains open for reconciliation against actual authoritative source documents and for the wider proportionate Regulation 20–22/Regulation 32/tariff/refund scenario audit. The model proves record continuity, not authenticity or source completeness.
