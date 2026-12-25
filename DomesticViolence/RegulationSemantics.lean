@@ -4254,6 +4254,7 @@ structure Regulation21ProviderListSourceEvidence where
   providerChangeNoticeIdentity : Option Nat
   providerChangeNoticeArtifactIdentity : Option Nat
   providerChangeNoticeProviderIdentity : Option Nat
+  changedParticularsIdentity : Option Nat
   providerChangeNoticeRecordedInWriting : Prop
   publicationSourceOriginRecorded : Prop
   publicationAuthenticityAssessmentRecorded : Prop
@@ -4266,14 +4267,20 @@ structure Regulation21ProviderListSourceEvidence where
   changeNoticeArtifactMatchesRecord : Prop
 
 def Regulation21ProviderListSourceEvidenceLinked
-    (list : Regulation21ProviderList)
+    (join : Regulation21ProviderListJoin)
     (source : Regulation21ProviderListSourceEvidence) : Prop :=
-  Regulation21Compliant list ∧
+  Regulation21ProviderListJoinCompliant join ∧
   0 < source.listDocumentIdentity ∧
   0 < source.listArtifactIdentity ∧
   0 < source.listVersionIdentity ∧
   0 < source.websiteIdentity ∧
   0 < source.publishingCommunicationsDGIdentity ∧
+  source.listDocumentIdentity = join.identityLink.listIdentity ∧
+  source.listVersionIdentity = join.identityLink.listVersionIdentity ∧
+  source.publishingCommunicationsDGIdentity =
+    join.identityLink.communicationsDGIdentity ∧
+  source.distributionRecipientJusticeDGIdentity =
+    join.identityLink.justiceDGRecipientIdentity ∧
   0 < source.publicationCaptureIdentity ∧
   source.publicationCaptureIdentity =
     source.publicationCaptureIdentityInRepository ∧
@@ -4298,6 +4305,9 @@ def Regulation21ProviderListSourceEvidenceLinked
       source.providerChangeNoticeIdentity = some notice ∧
       source.providerChangeNoticeArtifactIdentity = some artifact ∧
       source.providerChangeNoticeProviderIdentity = some provider ∧
+      source.changedParticularsIdentity =
+        some join.identityLink.changedParticularsIdentity ∧
+      provider = join.identityLink.providerIdentity ∧
       0 < notice ∧ 0 < artifact ∧ 0 < provider ∧
       source.providerChangeNoticeRecordedInWriting ∧
       source.changeNoticeSourceOriginRecorded ∧
@@ -4306,7 +4316,8 @@ def Regulation21ProviderListSourceEvidenceLinked
   (¬ list.providerParticularsChanged →
     source.providerChangeNoticeIdentity = none ∧
     source.providerChangeNoticeArtifactIdentity = none ∧
-    source.providerChangeNoticeProviderIdentity = none)
+    source.providerChangeNoticeProviderIdentity = none ∧
+    source.changedParticularsIdentity = none)
 
 /-- An actual refund payment is optional evidence. A Form 28 order and
 State-payment record do not establish that the subsequent refund was paid. -/
