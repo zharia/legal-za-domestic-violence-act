@@ -373,6 +373,8 @@ def Section4ALodgementCompliant (f : Section4ALodgementFacts) : Prop :=
 structure Section4AApplicationFacts where
   complainantIdentity : Person := 0
   respondentIdentity : Person := 0
+  /-- Identity of the DVA court to which the application is made. -/
+  applicationCourtIdentity : Option Nat := none
   applicantIsComplainant : Prop
   complainantAndRespondentShareJointResidence : Prop
   submissionWindow : Section4ASubmissionWindow
@@ -481,6 +483,8 @@ Issuance remains discretionary ("may"). -/
 structure Section4ANoticeIssuanceFacts where
   complainantIdentity : Person := 0
   respondentIdentity : Person := 0
+  /-- Identity of the DVA court making the s 4A(6) notice decision. -/
+  decisionCourtIdentity : Option Nat := none
   /-- Correlation token for this issued notice, used only to bind later execution records. -/
   noticeIdentity : Option Nat := none
   informationOnOathOrAffirmation : Prop
@@ -877,6 +881,49 @@ def Section4ANoticeLifecycleCompliant
     (f.expiryReport.noticePeriodExpired → f.noticeIssued) ∧
     Section4AClerkAdministrationCompliant f.clerkAdministration ∧
     Section4AExpiryReportDuty f.expiryReport
+
+/-- The defined section 1 court governs both the s 4A application and any
+s 4A(6) notice decision. The issuing-court identity is required only when
+the court actually issues a notice; a compliant no-issue outcome remains
+valid without a fictitious decision event. -/
+structure Section4ACourtDefinitionLink where
+  application : Section4AApplicationFacts
+  lifecycle : Section4ANoticeLifecycleFacts
+  qualificationIdentity : Nat
+  qualification : CourtQualification
+
+def Section4ACourtDefinitionLinkedCompliant
+    (link : Section4ACourtDefinitionLink) : Prop :=
+  Section4AApplicationPermitted link.application ∧
+    Section4ANoticeLifecycleCompliant link.lifecycle ∧
+    link.application.applicationCourtIdentity = some link.qualificationIdentity ∧
+    IsDvaCourt link.qualification ∧
+    (link.lifecycle.noticeIssued →
+      link.lifecycle.issuance.decisionCourtIdentity =
+        link.application.applicationCourtIdentity)
+
+theorem section4a_application_requires_defined_court
+    (link : Section4ACourtDefinitionLink)
+    (h : Section4ACourtDefinitionLinkedCompliant link) :
+    IsDvaCourt link.qualification := by
+  rcases h with ⟨_, _, _, hCourt, _⟩
+  exact hCourt
+
+theorem section4a_application_and_notice_use_same_court
+    (link : Section4ACourtDefinitionLink)
+    (h : Section4ACourtDefinitionLinkedCompliant link)
+    (hIssued : link.lifecycle.noticeIssued) :
+    link.lifecycle.issuance.decisionCourtIdentity =
+      link.application.applicationCourtIdentity :=
+  h.2.2.2.2.2 hIssued
+
+theorem section4a_application_court_identity_is_qualified
+    (link : Section4ACourtDefinitionLink)
+    (h : Section4ACourtDefinitionLinkedCompliant link) :
+    link.application.applicationCourtIdentity =
+      some link.qualificationIdentity := by
+  rcases h with ⟨_, _, hIdentity, _, _⟩
+  exact hIdentity
 
 theorem section4a_lifecycle_issued_notice_requires_gateway
     (f : Section4ANoticeLifecycleFacts)
