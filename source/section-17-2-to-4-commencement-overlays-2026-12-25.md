@@ -90,3 +90,8 @@ Exact-head full CI [51760269322](https://github.com/zharia/legal-za-domestic-vio
 ## Section 17(4) adult-reporter identity composition
 
 Added `Section17VersionedAdultReportingOffenceIdentityFacts`. It joins the 14 April 2023 commencement gate, the full s 2B(4) failure predicate, and the same identified adult reporter whose age meets the statutory threshold. Projection theorems expose both the complete failure predicate and the reporter identity. Regressions accept an adult reporter with a matching identity and reject both an identity mismatch and an under-18 reporter. Exact-head CI pending.
+
+
+## Section 17(2) witness identity continuity
+
+Added `Section17VersionedWitnessOffenceIdentityFacts`. The identity-complete route joins the 14 April 2023 commencement gate, the complete s 5A(3) witness offence, and equality of the charged witness, the person named by the subpoena or warning, and the person associated with the failure event. Regressions accept a same-witness route and reject both compulsion-subject and failure-event identity mismatches. The existing unjoined wrapper remains available for callers with only offence facts; the identity-complete wrapper is the stronger route. Exact-head CI pending.
