@@ -1,6 +1,6 @@
 # Unresolved issues register
 
-**Last reviewed:** 24 December 2026  
+**Last reviewed:** 25 December 2026  
 **Overall status:** Open — the repository is not a complete legal formalisation.
 
 This register is intentionally conservative. “Not located” means that the specified primary evidence has not been verified in the repository; it does not prove that an instrument or report does not exist.
@@ -1017,15 +1017,15 @@ The model binds record identities and supplied qualification evidence; it does n
 
 **A5 consumer increment — s 5 capture branches (25 December 2026):** The three section 5 capture events are now separately linked to the defined term: s 5(3)(c) interim-order capture, s 5(4)(c) no-interim return-of-service capture, and s 5(5)(b) anticipated-return notice capture. Exact-head full CI passed in runs 51689552942, 51690043788 and 51689929455 respectively, each including the executable model inventory. The identified statutory consumer links across ss 4, 4A, 5 and 6 are now implemented; U-082 remains open for complete real-world document inventory, omission/duplication resistance, provenance and s 6A commencement/operability evidence.
 
-## U-094 — Disability definition predicate lacks full enacted semantic conditions and consumer links
+## U-094 — Disability definition remaining consumer reconciliation
 
 **Severity:** Medium  
-**Category:** B2 semantic formalisation / A5 definition-use traceability  
+**Category:** A5 definition-use traceability  
 **Anchors:** DVA s 1(1), definition “disability”; DisabilityStatus and IsDvaDisability in DomesticViolence/Definitions.lean.
 
 **Enacted structure:** The definition requires a moderate-to-severe limitation of a person's ability to function or perform daily activities as a result of an impairment in one of six domains: physical, sensory, communication, intellectual, mental or psychological. The six domains are alternatives; the severity, functional-effect and causal conditions are cumulative.
 
-**Implementation:** DisabilityStatus now records the moderate-to-severe threshold, functional/daily-activity limitation, causal connection and one of the six typed domains. IsDvaDisability requires all three cumulative conditions. Verification adds six positive domain cases and negative cases for insufficient severity, no functional/daily-activity limitation and no impairment causation. The s 2A/s 2B protected-complainant class and s 7(4) emergency-maintenance beneficiary now consume this predicate. Exact-head CI remains pending.
+**Implementation:** DisabilityStatus now records the moderate-to-severe threshold, functional/daily-activity limitation, causal connection and one of the six typed domains. IsDvaDisability requires all three cumulative conditions. Verification adds six positive domain cases and negative cases for insufficient severity, no functional/daily-activity limitation and no impairment causation. The s 2A/s 2B protected-complainant class and s 7(4) emergency-maintenance beneficiary now consume this predicate. Exact-head full CI [51692881816](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51692881816) passed for code head a2013a3b23a0f3cf5811a1b2ae3ffe12d884170f.
 
 **Remaining A5 work:** identify and connect every remaining operative consumer of “person with a disability” to IsDvaDisability or a source-grounded external qualification contract. The s 2A/s 2B, s 7(4) and s 18B(2)(a)–(b) links are now present; the s 18B link is class-level and does not assert individual medical evidence. Preserve distinctions between DVA's own definition and imported external statutory statuses. Do not treat this predicate as a diagnosis or authenticated medical finding.
 
@@ -1044,3 +1044,5 @@ The model binds record identities and supplied qualification evidence; it does n
 **CI correction record — disability fixture declaration order, 25 December 2026:** run 51692364041 passed the Lean build but failed the executable inventory because the shared disability fixture was declared after the s 7(4) test that used it. The fixture and proof have been moved before both consumer examples. Exact-head full CI pending.
 
 **CI correction record — disability proof rewrite ordering, 25 December 2026:** run 51692623489 passed the Lean build but failed the executable inventory because IsDvaDisability was unfolded before the explicit section1DisabilityEvidenceQualifies theorem could rewrite the positive consumer goals. The two positive simp lists no longer unfold IsDvaDisability; negative tests remain fully expanded. Exact-head CI pending.
+
+**Acceptance update — U-094, 25 December 2026:** the semantic predicate and bounded s 2A/s 2B/s 7(4)/s 18B(2)(a)–(b) consumer links passed exact-head full CI in [51692881816](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51692881816), code head a2013a3b23a0f3cf5811a1b2ae3ffe12d884170f. U-094 remains open only for remaining statutory consumers, external qualification interfaces and source/version review; it is no longer an unimplemented semantic-predicate issue.

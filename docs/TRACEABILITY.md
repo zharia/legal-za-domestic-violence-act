@@ -1,6 +1,6 @@
 # Source-to-Lean traceability status
 
-**Last reviewed:** 20 December 2026  
+**Last reviewed:** 25 December 2026  
 **Status:** Partial — no complete bidirectional machine-checkable crosswalk exists yet.
 
 ## Current architecture
@@ -2411,3 +2411,7 @@ The named evidence fixture now has a dedicated theorem proving IsDvaDisability b
 The shared DisabilityStatus fixture and its IsDvaDisability proof now precede all test uses, correcting the unknown-identifier failure. Exact-head CI pending.
 
 The positive consumer proof lists now apply section1DisabilityEvidenceQualifies without expanding IsDvaDisability first; negative cases retain full predicate unfolding. Exact-head CI pending.
+
+## A5 disability definition consumers — sections 2A, 2B, 7(4) and 18B(2)
+
+IsDvaDisability requires the moderate-to-severe threshold, functional/daily-activity limitation, causation by an impairment and one of the six enumerated domains. VulnerableComplainantQualification consumes it for the s 2A/s 2B person-with-disability route; EmergencyMaintenanceFacts consumes it for the s 7(4) disability beneficiary; Section18BDisabilityServiceClassDefinitionLink equates the aggregate s 18B(2)(a)–(b) service class to the same predicate. The s 18B link is class-level, not an individual medical assessment. Exact-head full CI [51692881816](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51692881816) passed for code head a2013a3b23a0f3cf5811a1b2ae3ffe12d884170f. Source notes: source/b1-b2-primary-source-reconciliation-section-1-disability-2026-12-25.md; source/section-1-disability-definition-consumer-links-sections-2a-2b-and-7-4-2026-12-25.md; source/section-1-disability-definition-section-18b-class-link-2026-12-25.md. Further consumers and the concrete s 18B service/actor/consultation/publication/operational duties remain open.
