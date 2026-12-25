@@ -2730,3 +2730,13 @@ Positive/negative regressions cover age 17, missing evidence, identity mismatch,
 | DVA s 19(1)(c), substituted by Act 14/2021 s 25 | `Section19LegalAidWithinPower` | The two definition gates are conditional on their own recipient classes; child, disability and older-person alternatives remain independent. The regulation-making subject retains the appropriate-case, State-expense, Legal Aid South Africa consultation and protection-order-application purpose conditions. |
 
 Positive/negative regressions cover same-recipient positive cases, absent evidence, identity mismatch, missing principal allegation and respondent with neither personal act nor third-party use. Exact-head full CI passed for code head `3c4473ce3b28fa73443d74a7ee018a98561b7600` in [run 51817055464](https://github.com/zharia/legal-za-domestic-violence-act), including executable model inventory. U-098 is closed for these two DVA-defined recipient classes. Older-person qualification remains an external dependency.
+
+
+## Section 19(1)(c) — older-person recipient qualification (25 December 2026)
+
+| Source | Model | Required relationship |
+|---|---|---|
+| DVA s 19(1)(c), substituted by Act 14/2021 s 25 | `Section19LegalAidOlderPersonRecipientQualified` | For recipient class `.olderPerson`, evidence identity must equal `recipientIdentity` and the supplied `OlderPersonStatus.qualifiesUnderOlderPersonsAct` proposition must hold. |
+| Older Persons Act (external statutory qualification) | `OlderPersonStatus` | The DVA model consumes the established external-law qualification interface; it does not invent an age threshold or claim to formalise the external Act in this increment. |
+
+Regressions cover positive same-recipient status, missing evidence, identity mismatch and false external qualification. Exact-head full CI passed for code head `dad668ae702cd64e23065947212df25ee9a6f354` in [run 51818130657](https://github.com/zharia/legal-za-domestic-violence-act), including executable model inventory. U-099 is closed for the DVA s 19 consumer link.
