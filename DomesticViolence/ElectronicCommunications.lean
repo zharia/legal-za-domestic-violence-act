@@ -745,6 +745,7 @@ structure Section5BRemovalOrderIssuanceEvent where
   facts : Section5BRemovalOrderFacts
   orderIdentity : Nat
   communicationIdentity : Nat
+  removalTermsIdentity : Nat
   hostingOrDisclosureProviderIdentity : Nat
   removalOrderRecipientIdentity : Nat
 
@@ -756,14 +757,31 @@ def Section5BRemovalOrderIssuanceEventLinked
     event.hostingOrDisclosureProviderIdentity =
       event.removalOrderRecipientIdentity
 
+/-- A s 5B(6)(d) variation is a distinct typed instrument. It records
+the parent order, its own order identity, whether it sets the original aside,
+and the operative removal terms. -/
+structure Section5BRemovalOrderVariationEvent where
+  variationIssued : Prop
+  setsAsideOriginalOrder : Prop
+  originalOrderIdentity : Nat
+  variationOrderIdentity : Nat
+  originalRemovalTermsIdentity : Nat
+  operativeRemovalTermsIdentity : Nat
+
+def Section5BRemovalOrderVariationEventLinked
+    (variation : Section5BRemovalOrderVariationEvent) : Prop :=
+  variation.variationIssued ∧ ¬ variation.setsAsideOriginalOrder
+
 /-- Section 5B(11)(c): join the first-class s 5B(6)(a) issuance event to the
 s 17(3) compliance assessment. A variation must identify that original
-order as its parent while its own order identity becomes operative. -/
+order as its parent, carry its own operative order identity, and supply the
+same operative removal terms used by the compliance assessment. -/
 structure Section5BRemovalCommandEventIdentityLink where
   issuanceEvent : Section5BRemovalOrderIssuanceEvent
   assessment : Section5BRemovalCommandComplianceAssessment
   operativeOrderIdentity : Nat
-  variationParentOrderIdentity : Nat
+  variationEvent : Option Section5BRemovalOrderVariationEvent
+  assessedRemovalTermsIdentity : Nat
 
 def Section5BRemovalCommandEventIdentityLinked
     (link : Section5BRemovalCommandEventIdentityLink) : Prop :=
@@ -777,11 +795,23 @@ def Section5BRemovalCommandEventIdentityLinked
       link.issuanceEvent.removalOrderRecipientIdentity ∧
     (match link.assessment.commandSource with
       | .originalOrderUnder5B6a =>
-          link.operativeOrderIdentity = link.issuanceEvent.orderIdentity
+          link.variationEvent = none ∧
+            link.operativeOrderIdentity = link.issuanceEvent.orderIdentity ∧
+            link.assessedRemovalTermsIdentity =
+              link.issuanceEvent.removalTermsIdentity
       | .variationOrderUnder5B6d =>
-          link.assessment.variationIssued ∧
-            link.variationParentOrderIdentity = link.issuanceEvent.orderIdentity ∧
-            ¬ link.assessment.variationSetsAsideOrder) ∧
+          ∃ variation,
+            link.variationEvent = some variation ∧
+            Section5BRemovalOrderVariationEventLinked variation ∧
+            variation.originalOrderIdentity = link.issuanceEvent.orderIdentity ∧
+            variation.variationOrderIdentity = link.operativeOrderIdentity ∧
+            variation.originalRemovalTermsIdentity =
+              link.issuanceEvent.removalTermsIdentity ∧
+            variation.operativeRemovalTermsIdentity =
+              link.assessedRemovalTermsIdentity ∧
+            link.assessment.variationIssued = variation.variationIssued ∧
+            link.assessment.variationSetsAsideOrder =
+              variation.setsAsideOriginalOrder) ∧
     Section5BRemovalCommandIdentityLinked link.assessment
 
 def section5BRemovalCommandEventSection17OffenceFacts
@@ -826,11 +856,13 @@ def section5BRemovalCommandEventFixture :
         providerServedWithOrder := True }
       orderIdentity := 401
       communicationIdentity := 301
+      removalTermsIdentity := 701
       hostingOrDisclosureProviderIdentity := 501
       removalOrderRecipientIdentity := 501 }
     assessment := section5BOriginalRemovalFailureFixture
     operativeOrderIdentity := 401
-    variationParentOrderIdentity := 0 }
+    variationEvent := none
+    assessedRemovalTermsIdentity := 701 }
 
 example : Section5BRemovalCommandEventIdentityLinked
     section5BRemovalCommandEventFixture := by
@@ -866,7 +898,14 @@ example : Section5BRemovalCommandEventIdentityLinked
         variationIssued := True
         orderIdentity := 402 }
       operativeOrderIdentity := 402
-      variationParentOrderIdentity := 401 } := by
+      variationEvent := some {
+        variationIssued := True
+        setsAsideOriginalOrder := False
+        originalOrderIdentity := 401
+        variationOrderIdentity := 402
+        originalRemovalTermsIdentity := 701
+        operativeRemovalTermsIdentity := 702 }
+      assessedRemovalTermsIdentity := 702 } := by
   simp [Section5BRemovalCommandEventIdentityLinked,
     Section5BRemovalOrderIssuanceEventLinked,
     Section5BRemovalOrderDuty,
@@ -903,12 +942,20 @@ example : ¬ Section5BRemovalCommandEventIdentityLinked
 
 example : ¬ Section5BRemovalCommandEventIdentityLinked
     { section5BRemovalCommandEventFixture with
-      variationParentOrderIdentity := 499
       assessment := {
         section5BOriginalRemovalFailureFixture with
         commandSource := .variationOrderUnder5B6d
-        variationIssued := True }
-      operativeOrderIdentity := 402 } := by
+        variationIssued := True
+        orderIdentity := 402 }
+      operativeOrderIdentity := 402
+      variationEvent := some {
+        variationIssued := True
+        setsAsideOriginalOrder := False
+        originalOrderIdentity := 499
+        variationOrderIdentity := 402
+        originalRemovalTermsIdentity := 701
+        operativeRemovalTermsIdentity := 702 }
+      assessedRemovalTermsIdentity := 702 } := by
   simp [Section5BRemovalCommandEventIdentityLinked,
     Section5BRemovalOrderIssuanceEventLinked,
     Section5BRemovalOrderDuty,
