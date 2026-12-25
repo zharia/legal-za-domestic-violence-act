@@ -1675,3 +1675,6 @@ Regulation 21/22 source reconciliation passed exact-head run `51865815667`. Subs
 
 
 Regulation 21 no-change/absent-notice regressions passed exact-head CI `51865914090`. Reg 22 now also has negative tests for observed refund payments missing their record or artifact identity (`42f97aea44878c7118d3021148b8f02cb1aae3df`); exact-head verification pending.
+
+
+Regulation 22 now distinguishes an issued refund order from actual payment: the order may exist while payment evidence remains explicitly absent. The no-payment branch rejects record/artifact/amount/recipient identities and provenance flags. Positive and negative fixtures added; exact-head CI pending for `49c6d7d88783b771e0b64898e02aec0db791eb24` and `98bfb46bbfc1250dc5ee5944793145591333c05f`.
