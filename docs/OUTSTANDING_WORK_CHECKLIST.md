@@ -3109,3 +3109,13 @@ Audit: `source/section-5b-11b-direct-source-record-join-audit-2026-12-25.md`. Th
 - [x] Pass exact-head Lean build, proof-hole scan and executable model inventory — run [51846819425](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51846819425), head `39f123a8ab7a9b679d8f874cf5195d9a59ce6d5`.
 - [ ] Complete s 5B(11)(d) electronic-message provenance and distinguish transmission, delivery, receipt and proof.
 - [ ] Continue U-028 and remaining open formalisation work.
+
+
+## 25 December 2026 — s 5B(11)(d) source provenance verified
+
+- [x] Add a first-class provider transmission-record model for electronic respondent notification.
+- [x] Join message artifact/content, transmission-record identity, provider, direction, destination/recipient, information item and transmission time.
+- [x] Preserve a distinct no-notification absence branch; do not infer delivery/read receipts.
+- [x] Add positive and negative provenance regressions for substituted artifact, wrong destination/provider, missing record and mismatched destination event.
+- [x] Pass exact-head full Lean CI and executable model inventory — run [51847705441](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51847705441), head `5223b05daebfdd682d8c8d68bfd35f4f9f1a95b3`.
+- [ ] Continue U-028 and the s 5B(11)(c) varied-order source/provenance refinement.
