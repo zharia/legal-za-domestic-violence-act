@@ -2,7 +2,7 @@
 
 **Date:** 25 December 2026  
 **Scope:** DVA-related cross-section consequences in CPA s 60, linked to the section 3 arrest execution.  
-**Status:** DVA-specific s 60(2A), (2B), (4), (5), (11)(a), (11B)(a)(iii)/(b) and (12)(a)–(b) models passed exact-head full CI [run 51795039215](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51795039215) at verification head `1f9b70fefec192b86bcfa973abe810e668717dea`. The s 60(2)(d) unopposed-bail reasons-on-record duty and s 60(3) missing-information order are also modelled and passed exact-head full CI [run 51795278163](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51795278163) at verification head `4780446cd94bcba423e08542c578c7a81fd7de7e`.
+**Status:** The earlier DVA-only s 60(11B) record was incomplete. On 25 December 2026, `DomesticViolence/BailDisclosure.lean` was added and imported by the aggregate module to represent all four paragraph (a) disclosure categories, paragraphs (b)–(d), and same-accused continuity. The new code has not yet been verified by an exact-head workflow; do not treat this refinement as CI-accepted.
 
 ## Statutory basis
 
@@ -16,16 +16,18 @@ The formalisation uses the Department of Justice consolidation of the Criminal P
 - **s 60(2B):** where release is considered permissible and a monetary bail sum is contemplated, a separate ability-to-pay inquiry is required. If the accused cannot pay, the court must consider appropriate non-monetary conditions or a s 60(13)(b) guarantee; if able to pay, it must consider an appropriate sum and conditions. The new affordability record is linked to the same accused as the section 3 arrest.
 - **s 60(4):** the established statutory risk grounds prohibit release. Existing general risk predicate includes likelihood of endangering the public, the complainant or another particular person, as well as the other statutory grounds. This is not triggered merely by an allegation or by a permissive s 60(5) factor.
 - **s 60(5)(a)–(h):** the complete factor catalogue is represented, including charge violence, threats, resentment, past disposition to violence, Schedule 1/DVA/PHA/protective-order offence dispositions, offence prevalence, prior offences while on bail or correctional supervision/day parole/parole/medical parole, and other relevant factors. The model validates that a factor elected for consideration is available, but does not require the court to consider every factor; these remain permissive, contextual factors, not automatic bail bars or mandatory findings.
-- **s 60(11B)(a)(iii):** bail disclosure now requires the court to be informed whether a DVA s 5 or s 6 protection order was issued to protect the complainant, and, if so, whether it remains in force.
-- **s 60(11B)(b):** where the legal adviser submits the information on the accused's behalf, the accused must be required to confirm or deny it.
+- **s 60(11B)(a)(i)–(iv):** `CPASection60_11B_DisclosureFacts` separately models previous-conviction status; pending charges and bail status for those charges; DVA s 5/s 6, PHA s 3/s 9 and similar protective orders under other laws (including whether each order remains in force); and correctional supervision, day parole, parole and medical-parole status. The order-family limbs are not collapsed into a DVA-only Boolean.
+- **s 60(11B)(b):** written or oral information submitted by the legal adviser on the accused's behalf triggers the court's duty to require the accused to declare whether the information is confirmed.
+- **s 60(11B)(c):** the model distinguishes the bail record, the paragraph (a) information excluded from the trial record, and the remaining bail record that forms part of the subsequent trial record. If the accused elects to testify during bail proceedings, the court-warning and subsequent-admissibility consequences are separately required.
+- **s 60(11B)(d):** wilful failure/refusal to disclose or wilful furnishing of false paragraph (a) information triggers the offence consequence, with the statutory maximum imprisonment represented as 24 months; no fine ceiling is invented.
 - **s 60(12)(a):** where bail conditions are imposed, they must be treated as interests-of-justice conditions; where complainant safety is relevant, that safety must be included in the interests-of-justice assessment. The model does not prescribe particular conditions.
 - **s 60(12)(b):** if bail is granted for an alleged offence against a person in a domestic relationship and no DVA protection order has been issued against the accused, the court must hold an enquiry and issue a s 6 protection order.
 
-The new disclosure, bail-condition and mandatory-order facts are joined to the same accused identity as the DVA section 3 arrest execution. The linked predicate retains the distinct Schedule 6 merits and general CPA s 60(4) risk assessments.
+The expanded paragraph (a)–(d) record is joined to the same accused identity as the DVA section 3 arrest execution through `Section3CPASection60_11B_Link`. The existing DVA-only first-pass record remains in `BailSafeguards.lean` for compatibility; the expanded record is the more complete interface and is not yet substituted for every older consumer.
 
 ## Regression coverage
 
-Positive and negative examples cover: disclosure that no order exists; disclosure of whether an existing order remains in force; legal-adviser submission and accused confirmation; victim-safety consideration in bail conditions; mandatory s 6 order issue after qualifying bail; the exception where a DVA order already exists; separate ability-to-pay inquiry; non-monetary/guarantee consideration for an accused unable to pay; appropriate monetary sum plus conditions for an accused able to pay; and permissive factor availability/consideration, including DVA s 17(1)(a) disposition and prior DVA offending while on bail or supervision.
+Formal projection theorems expose the four disclosure groups, order-force status when an order exists, the legal-adviser confirmation requirement, the testimony warning/admissibility consequence and the paragraph (d) offence/maximum-imprisonment consequence. Exact-head compilation and executable regression verification remain pending. Existing regressions for the surrounding s 60 bail safeguards do not substitute for tests of this new expanded interface.
 
 ## Boundaries
 
