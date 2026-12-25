@@ -29604,4 +29604,39 @@ example : Section17VersionedSubsection1OffencePenaltyAllowed {
     Section17_1_aPenalty, Section17_1_b_to_dPenalty,
     LegalDateBefore, LegalDateOnOrAfter]
 
+
+/-! ## Section 1: respondent / third-party actor identity composition -/
+
+/-- A qualifying composite attribution selects the respondent's third-party
+use limb and binds the attribution to the same respondent and complainant. -/
+example (link : RespondentThirdPartyAttributionLink)
+    (h : RespondentThirdPartyAttributionLinked link) :
+    link.respondentRelationshipLink.assessment.usedOrAllegedlyUsedThirdPartyActor ∧
+      link.attributionOutsiderLink.attribution.respondent =
+        link.respondentRelationshipLink.assessment.person ∧
+      link.attributionOutsiderLink.complainantIdentity =
+        link.respondentRelationshipLink.assessment.relationship.complainant := by
+  exact ⟨
+    respondent_third_party_attribution_requires_selected_use_limb link h,
+    respondent_third_party_attribution_requires_same_respondent link h,
+    respondent_third_party_attribution_requires_same_complainant link h⟩
+
+/-- A third-party attribution for a different respondent cannot satisfy
+the composite respondent-definition link. -/
+example (link : RespondentThirdPartyAttributionLink)
+    (hMismatch :
+      link.attributionOutsiderLink.attribution.respondent ≠
+        link.respondentRelationshipLink.assessment.person) :
+    ¬ RespondentThirdPartyAttributionLinked link :=
+  respondent_third_party_attribution_rejects_wrong_respondent link hMismatch
+
+/-- A third-party attribution for a different complainant cannot satisfy
+the composite respondent-definition link. -/
+example (link : RespondentThirdPartyAttributionLink)
+    (hMismatch :
+      link.attributionOutsiderLink.complainantIdentity ≠
+        link.respondentRelationshipLink.assessment.relationship.complainant) :
+    ¬ RespondentThirdPartyAttributionLinked link :=
+  respondent_third_party_attribution_rejects_wrong_complainant link hMismatch
+
 end DomesticViolenceAct
