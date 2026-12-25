@@ -3124,3 +3124,8 @@ Regulation 33 initial source packet passed exact-head CI `51861627601`; the foll
 
 
 Regulation 33 `Regulation33RegisterSourceEvidenceLinked` accepted by exact-head full CI `51861747009`, including conditional related-order completeness and the explicit no-order route.
+
+
+### Regulation 34 source provenance — 26 December 2026
+
+`Regulation34FinancialAssistanceSourceEvidenceLinked` links the discretionary State-service-costs order, case/parties/service event, cost evidence and means-proof records. Order and supporting artifacts are conditional on an order being made; the no-order path is explicit. Exact-head CI pending (`51862045029`–`51862145834`).
