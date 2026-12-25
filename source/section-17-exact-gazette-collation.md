@@ -112,3 +112,25 @@ Primary authorities:
 - Act 14 of 2021, s 22, printed p. 56: https://www.justice.gov.za/legislation/acts/2021-014.pdf
 - Department of Justice consolidated DVA, updated to GG 48419: https://www.justice.gov.za/legislation/acts/1998-116.pdf
 
+
+
+## Consolidated Lean formalisation status — 25 December 2026
+
+The bounded source collation above is now accompanied by the following typed implementation and regression coverage:
+
+| Route | Formalisation boundary | Exact-head verification |
+|---|---|---|
+| s 17(1)(a) | Issued s 7 order, included term, respondent, breach event and actual contravention are joined. | [51756903424](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51756903424) |
+| s 17(1)(b) | Actual identity-revealing publication, publication event, affected party and publisher identity are joined to versioned s 11(2)(a). | [51761851311](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51761851311) |
+| s 17(1)(c) | Issued direction, qualified DVA court, versioned s 11(2)(b) scope, actual non-compliance event and charged actor identity are joined. | [51761851311](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51761851311) |
+| s 17(1)(d) | Original affidavit-only version, Act 14/2021 affidavit-only replacement, and Act 15/2023 declaration alternative are versioned. Affidavit/declaration, complainant/declarant and application identities are linked. | [51757616235](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51757616235) |
+| s 17(1)(i)–(ii) | Offence class and conviction history select the correct first/repeat penalty bands; paragraph (a) remains distinct from paragraphs (b)–(d). | [51760269322](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51760269322) |
+| s 17(2) | Full s 5A(3) witness offence, commencement from 14 April 2023, and identity continuity between charged witness, subpoena/warning subject and failure-event subject. | [51761518876](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51761518876) |
+| s 17(3) | Full s 5B(11)(a)–(d) offence routes, commencement, provider/employee identity, and actor-specific penalty selection. | [51759596207](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51759596207) |
+| s 17(4) | Full s 2B(4) failure predicate, commencement, and identity/age qualification of the same adult reporter. | [51761330427](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51761330427) |
+
+Each cited run passed the full Lean build and executable model inventory for the corresponding code head. The section 17(2)–(4) common commencement and incorporated-offence projection layer was separately accepted in [run 51759408652](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51759408652). The actor-complete s 17(3) provider/employee route passed [run 51759596207](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51759596207).
+
+## Remaining legal and source boundaries
+
+This implementation tranche does not determine common-law fault, statutory or common-law defences, evidential admissibility, credibility, the criminal standard of proof, charging discretion or sentence in an individual case. Identity keys are formal correlation tokens, not authentication of real-world identity. The bounded section 17 Gazette collation does not close the Act-wide A1 source-authority programme, the full B1 source-unit audit, or independent South African legal review. The historical original s 17 and the current amended s 17 remain separate temporal versions.
