@@ -2695,3 +2695,5 @@ Added an integrated s 17(1) offence-date/penalty predicate, with regression cove
 The first integrated s 17(1) penalty regression build found two stale fixture field names. Removed the obsolete names; no model predicate changed. Corrected exact-head CI pending.
 
 The integrated section 17(1)(d) offence/penalty route now enforces the Act 15 declaration commencement boundary: declaration-only cases fail on 2 April 2024 and pass on 3 April 2024. Exact-head CI pending.
+
+The first build found the integrated s 17(1) offence predicate preceded its versioned false-statement dependency. Moved the integrated block below the dependency without changing legal conditions. Corrected exact-head CI pending.
