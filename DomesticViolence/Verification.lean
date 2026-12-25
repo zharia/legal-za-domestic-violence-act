@@ -19128,7 +19128,7 @@ example : DomesticViolenceDefinitionQualifies
         incident := 1, actor := 2, target := 3,
         form := .sexualHarassment, harmBasis := .notRequired },
       formEvidence := .sexualHarassment sexualHarassmentAttentionExample } := by
-  simp [DomesticViolenceDefinitionQualifies,
+  simp [DomesticViolenceDefinitionQualifies, DomesticViolenceFormEvidence.actorMatches,
     DomesticViolenceFormEvidence.form,
     DomesticViolenceFormEvidence.qualifies,
     DomesticViolenceFormEvidence.targetMatches,
@@ -19140,7 +19140,7 @@ example : ¬ DomesticViolenceDefinitionQualifies
         incident := 1, actor := 4, target := 3,
         form := .sexualHarassment, harmBasis := .notRequired },
       formEvidence := .sexualHarassment sexualHarassmentAttentionExample } := by
-  simp [DomesticViolenceDefinitionQualifies,
+  simp [DomesticViolenceDefinitionQualifies, DomesticViolenceFormEvidence.actorMatches,
     DomesticViolenceFormEvidence.form,
     DomesticViolenceFormEvidence.qualifies,
     DomesticViolenceFormEvidence.targetMatches,
@@ -19198,7 +19198,7 @@ example : DomesticViolenceDefinitionQualifies
         incident := 1, actor := 2, target := 7001,
         form := .exposingChildToDomesticViolence, harmBasis := .notRequired },
       formEvidence := .exposeChild childExposureSeeExample } := by
-  simp [DomesticViolenceDefinitionQualifies,
+  simp [DomesticViolenceDefinitionQualifies, DomesticViolenceFormEvidence.actorMatches,
     DomesticViolenceFormEvidence.form,
     DomesticViolenceFormEvidence.qualifies,
     DomesticViolenceFormEvidence.targetMatches,
@@ -19209,7 +19209,7 @@ example : ¬ DomesticViolenceDefinitionQualifies
         incident := 1, actor := 2, target := 7002,
         form := .exposingChildToDomesticViolence, harmBasis := .notRequired },
       formEvidence := .exposeChild childExposureSeeExample } := by
-  simp [DomesticViolenceDefinitionQualifies,
+  simp [DomesticViolenceDefinitionQualifies, DomesticViolenceFormEvidence.actorMatches,
     DomesticViolenceFormEvidence.form,
     DomesticViolenceFormEvidence.qualifies,
     DomesticViolenceFormEvidence.targetMatches,
@@ -19825,7 +19825,7 @@ example : DomesticViolenceDefinitionQualifies
         directedAtComplainant := True,
         substanceClass := none,
         substanceAdministrationWithoutConsent := False } } := by
-  simp [DomesticViolenceDefinitionQualifies,
+  simp [DomesticViolenceDefinitionQualifies, DomesticViolenceFormEvidence.actorMatches,
     DomesticViolenceFormEvidence.targetMatches,
     DomesticViolenceFormEvidence.actorMatches,
     DomesticViolenceFormEvidence.form,
@@ -19843,7 +19843,7 @@ example : ¬ DomesticViolenceDefinitionQualifies
         directedAtComplainant := True,
         substanceClass := none,
         substanceAdministrationWithoutConsent := False } } := by
-  simp [DomesticViolenceDefinitionQualifies,
+  simp [DomesticViolenceDefinitionQualifies, DomesticViolenceFormEvidence.actorMatches,
     DomesticViolenceFormEvidence.form]
 
 /-- The elder-abuse form must concern the same older person identified
@@ -19853,7 +19853,7 @@ example : DomesticViolenceDefinitionQualifies
         incident := 1, actor := 2, target := 3,
         form := .elderAbuse, harmBasis := .notRequired },
       formEvidence := .elderAbuse elderAbuseBaseFacts } := by
-  simp [DomesticViolenceDefinitionQualifies,
+  simp [DomesticViolenceDefinitionQualifies, DomesticViolenceFormEvidence.actorMatches,
     DomesticViolenceFormEvidence.targetMatches,
     DomesticViolenceFormEvidence.actorMatches,
     DomesticViolenceFormEvidence.form,
@@ -19870,7 +19870,7 @@ example : ¬ DomesticViolenceDefinitionQualifies
         incident := 1, actor := 2, target := 4,
         form := .elderAbuse, harmBasis := .notRequired },
       formEvidence := .elderAbuse elderAbuseBaseFacts } := by
-  simp [DomesticViolenceDefinitionQualifies,
+  simp [DomesticViolenceDefinitionQualifies, DomesticViolenceFormEvidence.actorMatches,
     DomesticViolenceFormEvidence.targetMatches,
     DomesticViolenceFormEvidence.actorMatches,
     DomesticViolenceFormEvidence.form,
@@ -19890,7 +19890,7 @@ example : DomesticViolenceDefinitionQualifies
         intimidatingThreateningAbusiveDegradingOffensiveOrHumiliating := True,
         directedAtComplainant := True,
         harmOrReasonableBeliefOfHarm := True } } := by
-  simp [DomesticViolenceDefinitionQualifies,
+  simp [DomesticViolenceDefinitionQualifies, DomesticViolenceFormEvidence.actorMatches,
     DomesticViolenceFormEvidence.targetMatches,
     DomesticViolenceFormEvidence.actorMatches,
     DomesticViolenceFormEvidence.form,
@@ -19906,7 +19906,7 @@ example : ¬ DomesticViolenceDefinitionQualifies
         intimidatingThreateningAbusiveDegradingOffensiveOrHumiliating := True,
         directedAtComplainant := True,
         harmOrReasonableBeliefOfHarm := False } } := by
-  simp [DomesticViolenceDefinitionQualifies,
+  simp [DomesticViolenceDefinitionQualifies, DomesticViolenceFormEvidence.actorMatches,
     DomesticViolenceFormEvidence.targetMatches,
     DomesticViolenceFormEvidence.actorMatches,
     DomesticViolenceFormEvidence.form,
@@ -21467,7 +21467,7 @@ def section2aReportDefinitionExample : Section2AReportDefinitionLink :=
 example : Section2AReportDefinitionLinkedCompliant
     section2aReportDefinitionExample := by
   simp [Section2AReportDefinitionLinkedCompliant, Section2ACompliant,
-    DomesticViolenceDefinitionQualifies, DomesticViolenceFormEvidence.targetMatches, DomesticViolenceFormEvidence.actorMatches, DomesticViolenceFormEvidence.form,
+    DomesticViolenceDefinitionQualifies, DomesticViolenceFormEvidence.actorMatches, DomesticViolenceFormEvidence.targetMatches, DomesticViolenceFormEvidence.actorMatches, DomesticViolenceFormEvidence.form,
     DomesticViolenceFormEvidence.qualifies, PhysicalAbuseQualifies,
     section2aReportDefinitionExample, section1PhysicalAbuseDefinitionExample,
     ReasonableGroundsAssessment.FunctionaryDetermined]
@@ -21477,7 +21477,7 @@ example : ¬ Section2AReportDefinitionLinkedCompliant
       reportFacts := { section2aReportDefinitionExample.reportFacts with
         incidentIdentity := some 9999 } } := by
   simp [Section2AReportDefinitionLinkedCompliant, Section2ACompliant,
-    DomesticViolenceDefinitionQualifies, DomesticViolenceFormEvidence.targetMatches, DomesticViolenceFormEvidence.actorMatches, DomesticViolenceFormEvidence.form,
+    DomesticViolenceDefinitionQualifies, DomesticViolenceFormEvidence.actorMatches, DomesticViolenceFormEvidence.targetMatches, DomesticViolenceFormEvidence.actorMatches, DomesticViolenceFormEvidence.form,
     DomesticViolenceFormEvidence.qualifies, PhysicalAbuseQualifies,
     section2aReportDefinitionExample, section1PhysicalAbuseDefinitionExample,
     ReasonableGroundsAssessment.FunctionaryDetermined]
@@ -21487,7 +21487,7 @@ example : ¬ Section2AReportDefinitionLinkedCompliant
       reportFacts := { section2aReportDefinitionExample.reportFacts with
         complainantIdentity := some 9998 } } := by
   simp [Section2AReportDefinitionLinkedCompliant, Section2ACompliant,
-    DomesticViolenceDefinitionQualifies, DomesticViolenceFormEvidence.targetMatches, DomesticViolenceFormEvidence.actorMatches, DomesticViolenceFormEvidence.form,
+    DomesticViolenceDefinitionQualifies, DomesticViolenceFormEvidence.actorMatches, DomesticViolenceFormEvidence.targetMatches, DomesticViolenceFormEvidence.actorMatches, DomesticViolenceFormEvidence.form,
     DomesticViolenceFormEvidence.qualifies, PhysicalAbuseQualifies,
     section2aReportDefinitionExample, section1PhysicalAbuseDefinitionExample,
     ReasonableGroundsAssessment.FunctionaryDetermined]
@@ -21521,7 +21521,7 @@ def section2bReportDefinitionExample : Section2BReportDefinitionLink :=
 example : Section2BReportDefinitionLinkedCompliant
     section2bReportDefinitionExample := by
   simp [Section2BReportDefinitionLinkedCompliant, Section2BCompliant,
-    Section2BReportingEpistemicTrigger, DomesticViolenceDefinitionQualifies,
+    Section2BReportingEpistemicTrigger, DomesticViolenceDefinitionQualifies, DomesticViolenceFormEvidence.actorMatches,
     DomesticViolenceFormEvidence.targetMatches,
     DomesticViolenceFormEvidence.actorMatches,
     DomesticViolenceFormEvidence.form, DomesticViolenceFormEvidence.qualifies,
@@ -21534,7 +21534,7 @@ example : ¬ Section2BReportDefinitionLinkedCompliant
       reportFacts := { section2bReportDefinitionExample.reportFacts with
         complainantIdentity := some 9997 } } := by
   simp [Section2BReportDefinitionLinkedCompliant, Section2BCompliant,
-    Section2BReportingEpistemicTrigger, DomesticViolenceDefinitionQualifies,
+    Section2BReportingEpistemicTrigger, DomesticViolenceDefinitionQualifies, DomesticViolenceFormEvidence.actorMatches,
     DomesticViolenceFormEvidence.targetMatches,
     DomesticViolenceFormEvidence.actorMatches,
     DomesticViolenceFormEvidence.form, DomesticViolenceFormEvidence.qualifies,
@@ -21634,7 +21634,7 @@ example : Section2AProtectedComplainantLinkedCompliant
     VulnerableComplainantQualification.Qualifies,
     section2aProtectedComplainantExample, section2aReportDefinitionExample,
     section1ChildProtectedQualification, section1PhysicalAbuseDefinitionExample,
-    DomesticViolenceDefinitionQualifies, DomesticViolenceFormEvidence.targetMatches, DomesticViolenceFormEvidence.actorMatches, DomesticViolenceFormEvidence.form,
+    DomesticViolenceDefinitionQualifies, DomesticViolenceFormEvidence.actorMatches, DomesticViolenceFormEvidence.targetMatches, DomesticViolenceFormEvidence.actorMatches, DomesticViolenceFormEvidence.form,
     DomesticViolenceFormEvidence.qualifies, PhysicalAbuseQualifies,
     ReasonableGroundsAssessment.FunctionaryDetermined, IsChild]
 
@@ -21647,7 +21647,7 @@ example : ¬ Section2AProtectedComplainantLinkedCompliant
     VulnerableComplainantQualification.Qualifies,
     section2aProtectedComplainantExample, section2aReportDefinitionExample,
     section1ChildProtectedQualification, section1PhysicalAbuseDefinitionExample,
-    DomesticViolenceDefinitionQualifies, DomesticViolenceFormEvidence.targetMatches, DomesticViolenceFormEvidence.actorMatches, DomesticViolenceFormEvidence.form,
+    DomesticViolenceDefinitionQualifies, DomesticViolenceFormEvidence.actorMatches, DomesticViolenceFormEvidence.targetMatches, DomesticViolenceFormEvidence.actorMatches, DomesticViolenceFormEvidence.form,
     DomesticViolenceFormEvidence.qualifies, PhysicalAbuseQualifies,
     ReasonableGroundsAssessment.FunctionaryDetermined, IsChild]
 
@@ -21663,7 +21663,7 @@ example : Section2BProtectedComplainantLinkedCompliant
     VulnerableComplainantQualification.Qualifies,
     section2bProtectedComplainantExample, section2bReportDefinitionExample,
     section1ChildProtectedQualification, section1PhysicalAbuseDefinitionExample,
-    DomesticViolenceDefinitionQualifies, DomesticViolenceFormEvidence.targetMatches, DomesticViolenceFormEvidence.actorMatches, DomesticViolenceFormEvidence.form,
+    DomesticViolenceDefinitionQualifies, DomesticViolenceFormEvidence.actorMatches, DomesticViolenceFormEvidence.targetMatches, DomesticViolenceFormEvidence.actorMatches, DomesticViolenceFormEvidence.form,
     DomesticViolenceFormEvidence.qualifies, PhysicalAbuseQualifies,
     ReasonableGroundsAssessment.AdultReporterDetermined, IsChild]
 
@@ -21678,7 +21678,7 @@ example : ¬ Section2BProtectedComplainantLinkedCompliant
     VulnerableComplainantQualification.Qualifies,
     section2bProtectedComplainantExample, section2bReportDefinitionExample,
     section1ChildProtectedQualification, section1PhysicalAbuseDefinitionExample,
-    DomesticViolenceDefinitionQualifies, DomesticViolenceFormEvidence.targetMatches, DomesticViolenceFormEvidence.actorMatches, DomesticViolenceFormEvidence.form,
+    DomesticViolenceDefinitionQualifies, DomesticViolenceFormEvidence.actorMatches, DomesticViolenceFormEvidence.targetMatches, DomesticViolenceFormEvidence.actorMatches, DomesticViolenceFormEvidence.form,
     DomesticViolenceFormEvidence.qualifies, PhysicalAbuseQualifies,
     ReasonableGroundsAssessment.AdultReporterDetermined, IsChild]
 
