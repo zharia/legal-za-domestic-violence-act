@@ -28376,7 +28376,6 @@ example : Section5BRemovalOrderRegulation20LifecycleLinked
     Regulation20VariationOrderIdentityLinked,
     Regulation20Compliant,
     GoodCauseAssessment.CourtDetermined,
-    regulation5BRemovalOrderIdentityLinked,
     regulation20ValidRemovalChallenge,
     regulation20GoodCauseVariationOrder,
     regulation20ValidRemovalOrderJoin,
