@@ -12403,63 +12403,63 @@ example : EmotionalAbuseQualifies
 
 /-- Each illustration is independently representable when its own
 qualifiers are met. -/
-example : EmotionalAbuseIllustrationQualifies
+example : EmotionalAbuseIllustrationQualifies 7001
     (.insultsRidiculeOrNameCalling 7001 True) := by
   simp [EmotionalAbuseIllustrationQualifies]
 
-example : EmotionalAbuseIllustrationQualifies
+example : EmotionalAbuseIllustrationQualifies 7001
     (.threatsToCauseEmotionalPain 7001 True) := by
   simp [EmotionalAbuseIllustrationQualifies]
 
-example : EmotionalAbuseIllustrationQualifies
+example : EmotionalAbuseIllustrationQualifies 7001
     (.obsessivePossessivenessOrJealousy 7001 True True) := by
   simp [EmotionalAbuseIllustrationQualifies]
 
-example : EmotionalAbuseIllustrationQualifies
+example : EmotionalAbuseIllustrationQualifies 7001
     (.wilfulPropertyDamageInCloseVicinity 7001 True 7001) := by
   simp [EmotionalAbuseIllustrationQualifies]
 
-example : EmotionalAbuseIllustrationQualifies
+example : EmotionalAbuseIllustrationQualifies 7001
     (.harmOrThreatToAnimal 7001 True 7001) := by
   simp [EmotionalAbuseIllustrationQualifies]
 
-example : EmotionalAbuseIllustrationQualifies
+example : EmotionalAbuseIllustrationQualifies 7001
     (.nonConsensualDisclosureOfPrivateInformation 7001 True True True) := by
   simp [EmotionalAbuseIllustrationQualifies]
 
-example : EmotionalAbuseIllustrationQualifies
+example : EmotionalAbuseIllustrationQualifies 7001
     (.threatAgainstAnotherPersonOrTheirProperty 7001 True True) := by
   simp [EmotionalAbuseIllustrationQualifies]
 
-example : EmotionalAbuseIllustrationQualifies
+example : EmotionalAbuseIllustrationQualifies 7001
     (.threatOfSuicideOrSelfHarm 7001 True) := by
   simp [EmotionalAbuseIllustrationQualifies]
 
 /-- Jealousy/possessiveness alone does not satisfy paragraph (c): the
 serious-invasion qualifier must be proved. -/
-example : ¬ EmotionalAbuseIllustrationQualifies
+example : ¬ EmotionalAbuseIllustrationQualifies 7001
     (.obsessivePossessivenessOrJealousy 7001 True False) := by
   simp [EmotionalAbuseIllustrationQualifies]
 
 /-- Property damage outside the complainant's close vicinity does not
 satisfy the paragraph (d) illustration. -/
-example : ¬ EmotionalAbuseIllustrationQualifies
+example : ¬ EmotionalAbuseIllustrationQualifies 7001
     (.wilfulPropertyDamageInCloseVicinity 7001 True 7002) := by
   simp [EmotionalAbuseIllustrationQualifies]
 
 /-- Animal harm is not this paragraph (e) illustration unless the animal's
 welfare affects the complainant. -/
-example : ¬ EmotionalAbuseIllustrationQualifies
+example : ¬ EmotionalAbuseIllustrationQualifies 7001
     (.harmOrThreatToAnimal 7001 True 7002) := by
   simp [EmotionalAbuseIllustrationQualifies]
 
 /-- Disclosure with consent is not the paragraph (f) illustration. -/
-example : ¬ EmotionalAbuseIllustrationQualifies
+example : ¬ EmotionalAbuseIllustrationQualifies 7001
     (.nonConsensualDisclosureOfPrivateInformation 7001 True False True) := by
   simp [EmotionalAbuseIllustrationQualifies]
 
 /-- An unrelated threat does not satisfy paragraph (g)'s specified target. -/
-example : ¬ EmotionalAbuseIllustrationQualifies
+example : ¬ EmotionalAbuseIllustrationQualifies 7001
     (.threatAgainstAnotherPersonOrTheirProperty 7001 True False) := by
   simp [EmotionalAbuseIllustrationQualifies]
 
