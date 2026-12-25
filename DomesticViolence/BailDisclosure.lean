@@ -133,13 +133,11 @@ theorem cpa_60_11b_requires_all_four_disclosure_categories
     f.dayParoleStatusDisclosed ∧
     f.paroleStatusDisclosed ∧
     f.medicalParoleStatusDisclosed := by
-  exact ⟨(h.1 hbail).1, (h.1 hbail).2.1, (h.1 hbail).2.2.1,
-    (h.1 hbail).2.2.2.1, (h.1 hbail).2.2.2.2.2.1,
-    (h.1 hbail).2.2.2.2.2.2.2.1,
-    (h.1 hbail).2.2.2.2.2.2.2.2.2.1,
-    (h.1 hbail).2.2.2.2.2.2.2.2.2.2.1,
-    (h.1 hbail).2.2.2.2.2.2.2.2.2.2.2.1,
-    (h.1 hbail).2.2.2.2.2.2.2.2.2.2.2.2.1⟩
+  rcases h.1 hbail with
+    ⟨hConv, hPending, hPendingBail, hDva, _, hPha, _, hSimilar, _,
+      hSupervision, hDay, hParole, hMedical, _, _, _, _⟩
+  exact ⟨hConv, hPending, hPendingBail, hDva, hPha, hSimilar,
+    hSupervision, hDay, hParole, hMedical⟩
 
 theorem cpa_60_11b_order_force_status_required_when_order_exists
     (f : CPASection60_11B_DisclosureFacts)
@@ -147,7 +145,9 @@ theorem cpa_60_11b_order_force_status_required_when_order_exists
     (hbail : f.bailProceedings)
     (horder : f.phaSection3Or9OrderIssuedToProtectComplainant) :
     f.phaOrderForceStatusDisclosed := by
-  exact (h.1 hbail).2.2.2.2.2.2.1 horder
+  rcases h.1 hbail with
+    ⟨_, _, _, _, _, _, hPhaForce, _, _, _, _, _, _, _, _, _, _⟩
+  exact hPhaForce horder
 
 theorem cpa_60_11b_counsel_submission_requires_accused_declaration
     (f : CPASection60_11B_DisclosureFacts)
@@ -155,7 +155,9 @@ theorem cpa_60_11b_counsel_submission_requires_accused_declaration
     (hbail : f.bailProceedings)
     (hcounsel : f.legalAdviserSubmittedInformationInWritingOrOrally) :
     f.accusedRequiredToDeclareWhetherInformationConfirmed := by
-  exact (h.1 hbail).2.2.2.2.2.2.2.2.2.2.2.2.2.1 hcounsel
+  rcases h.1 hbail with
+    ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, hCounsel, _, _, _⟩
+  exact hCounsel hcounsel
 
 theorem cpa_60_11b_testimony_requires_warning_and_admissibility
     (f : CPASection60_11B_DisclosureFacts)
@@ -164,7 +166,9 @@ theorem cpa_60_11b_testimony_requires_warning_and_admissibility
     (htestify : f.accusedElectsToTestifyDuringBailProceedings) :
     f.courtWarnsTestimonyMayBeUsedAtTrial ∧
       f.bailTestimonyAdmissibleInSubsequentProceedings := by
-  exact (h.1 hbail).2.2.2.2.2.2.2.2.2.2.2.2.2.2.2 htestify
+  rcases h.1 hbail with
+    ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hTestify⟩
+  exact hTestify htestify
 
 theorem cpa_60_11b_wilful_noncompliance_triggers_offence
     (f : CPASection60_11B_DisclosureFacts)
