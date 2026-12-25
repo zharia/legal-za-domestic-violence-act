@@ -3186,16 +3186,16 @@ def Regulation24AlternativeServiceSourceEvidenceLinked
   source.nonServiceEventIdentity =
     join.identityLink.serviceEventIdentity ∧
   source.nonServiceEventIdentity = source.nonServiceEventIdentityInReturn ∧
-  source.caseReference = join.identityLink.caseReferenceInOrder ∧
+  source.caseReference = join.identityLink.caseReferenceInNotice ∧
   source.caseReference = source.caseReferenceInReturn ∧
   source.interimOrderIdentity =
-    join.identityLink.finalOrderIdentityInOrder ∧
+    join.identityLink.interimOrderIdentityInNotice ∧
   source.interimOrderIdentity = source.interimOrderIdentityInForm41 ∧
-  source.partyIdentity = join.identityLink.intendedRecipientIdentityInOrder ∧
+  source.partyIdentity = join.identityLink.partyIdentityInNotice ∧
   source.partyIdentity = source.partyIdentityInForm40 ∧
   source.partyIdentity = source.partyIdentityInForm41 ∧
   source.serviceRequesterIdentity =
-    join.identityLink.serviceRequesterIdentityInRecord ∧
+    join.identityLink.serviceRequesterIdentityInNotice ∧
   source.serviceRequesterIdentity =
     source.serviceRequesterIdentityInNotification ∧
   source.serviceRequesterIdentity = source.serviceRequesterIdentityInForm41 ∧
