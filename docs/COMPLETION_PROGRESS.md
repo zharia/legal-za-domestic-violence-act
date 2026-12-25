@@ -6961,3 +6961,8 @@ Added a typed application/decision link for s 5B(3)–(4). The link correlates t
 
 
 **Verification result — 25 December 2026:** the section 5B provider application/decision identity increment passed exact-head full CI [51832027718](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51832027718) at code head `fa49054684cae21a4a85f2ac005398b3fdeb98e4`. The full Lean build and executable model inventory passed, alongside whitespace and proof-hole checks. The first run exposed an opaque-predicate projection issue in two helper theorems; the proofs were corrected by unfolding the contract before destructuring, and the expanded cancellation/refusal/manner regression set passed. U-028 remains open for ordinary-court-day arithmetic, evidence provenance and the complete subsection/form/provider-list/service/costs audit.
+
+
+## 25 December 2026 — Section 5B ordinary-court-day calendar model
+
+Added explicit calendar evidence for the s 5B response clock. The new count excludes the service date, weekends, listed public holidays and court-specific closure dates; it is anchored to an evidenced weekday and calendar support. A stronger s 5B(11)(a) failure route requires the computed count to match the response clock and binds the calendar to the same direction/service event before projecting into s 17(3). Regression coverage includes the five/six and ten/eleven ordinary-day boundaries, public holiday and closure exclusions, unsupported weekday anchor and event-identity mismatch. Exact-head CI pending. The existing abstract scalar clock remains a compatibility route; it is not evidence that a real-world calendar has been verified.
