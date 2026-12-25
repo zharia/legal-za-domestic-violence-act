@@ -761,7 +761,7 @@ Authentication, admissibility, truth, evidential weight and final findings are n
 
 **Required closure:** introduce a source-grounded child identity record; bind each route's subject to the relevant proceeding; bind the care/protection appearance assessment to that same child; preserve the two discretionary routes independently; do not reduce the court's evaluative “appears” threshold to age or a final Children's Act finding. Verify the imported Children's Act definition/version under E2. Add positive, wrong-child, route-independence and relevant age-boundary regressions.
 
-**Disposition:** OPEN. This is a bounded consumer gap, not a claim that the child definition itself is absent from Lean.
+**Disposition — A5 DVA consumer link accepted (25 December 2026); E2 external version review remains open.** The s 4(4) child-subject link and both s 5(1A) investigation-route same-child links are implemented and passed exact-head full CI [51657087659](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51657087659) at code head `1438c95f6ed2ba375e90d43af35790d68cc96413`, including the executable model inventory. The remaining issue is limited to verifying the incorporated Children’s Act definition/version and any additional source-grounded consumer not already inventoried. The DVA-side typed identity gap described above is closed.
 
 ## U-087 / U-088 implementation increment — 24 December 2026
 
