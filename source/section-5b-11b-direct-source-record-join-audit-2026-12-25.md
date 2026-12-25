@@ -109,3 +109,8 @@ All four routes have positive and negative cross-model regression examples. Exac
 
 
 The final fixture alignment for the s 5B(1)(b) route now makes the affidavit, affidavit-context and court-record context carry the same application, direction, service-event and provider identities as the source bundle. The s 5B(3)(b) application/decision identity record has also been extended to carry affidavit artefact/deponent and service-event copies. The four-route regression suite is in place; exact-head CI remains the acceptance gate.
+
+
+## Verification result — 25 December 2026
+
+The four route-specific joins described in this audit are verified by exact-head Actions run [51846819425](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51846819425), commit `39f123a8ab7a9b679d8f874cf5195d9a59ce6d5`. Lean build, proof-hole scan and executable model inventory passed. This closes the audit's s 5B(11)(b) direct-source-join increment. It does not close s 5B(11)(d) electronic-message provenance or U-028.
