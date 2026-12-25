@@ -817,7 +817,9 @@ structure Section5InterimDomesticViolenceEvidenceLink where
   formEvidence : DomesticViolenceFormEvidence
   complainantIdentity : Person
   respondentIdentity : Person
-  primaFacieEvidenceOfConstituentForm : Prop
+  /-- Prima facie evidence of the complete selected form, including any
+  qualifiers internal to that form (such as paragraph (j)'s harm condition). -/
+  primaFacieEvidenceOfCompleteConstituentForm : Prop
   thirdPartyAttribution : Option ThirdPartyAttribution := none
 
 def Section5InterimActAttributedToRespondent
@@ -839,7 +841,7 @@ def Section5InterimDomesticViolenceEvidenceLinkedCompliant
     link.classification link.respondentIdentity link.complainantIdentity
     link.thirdPartyAttribution ∧
   (link.threshold.primaFacieEvidenceRespondentCommittedOrIsCommittingDomesticViolence ↔
-    link.primaFacieEvidenceOfConstituentForm)
+    link.primaFacieEvidenceOfCompleteConstituentForm)
 
 theorem section5_interim_domestic_violence_evidence_requires_same_target_and_form
     (link : Section5InterimDomesticViolenceEvidenceLink)
