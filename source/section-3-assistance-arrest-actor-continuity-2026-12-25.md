@@ -68,3 +68,8 @@ The cross-record structure is named for the arrest provisions, but `Section3MayA
 ## Incident-token absence regressions (25 December 2026)
 
 Added explicit negative regressions for each side of the cross-record join: an assistance record with no incident token cannot satisfy the composite link, and an arrest-route assessment with no incident token cannot be repaired by a present token on the other record. This complements the positive shared-token projection and distinct-token rejection. Commit: `322588f1fc90410ee4b5b4ac26e3242e0946ddbf`; exact-head full CI pending.
+
+
+## Accepted code verification and follow-on tests (25 December 2026)
+
+Exact-head full CI passed at code head `5de82047ea8e3a49839bee660bc175081b8dde2c` in [run 51775102401](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51775102401), including the full Lean build and executable model inventory. This accepts the incident-continuity join, supported-basis arrest predicates, verification projection repairs and actor-route boundary clarification. A subsequent test-only extension explicitly rejects a missing incident token on either side; code head `322588f1fc90410ee4b5b4ac26e3242e0946ddbf` is undergoing its own exact-head CI and is not yet accepted.
