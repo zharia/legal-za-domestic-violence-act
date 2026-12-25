@@ -1844,3 +1844,11 @@ Exact-head CI [51859439334](https://github.com/zharia/legal-za-domestic-violence
 ### Regulation 26 source provenance
 
 Form 34, existing-warrant disposition, further warrant, repository capture, police submission and complainant notification source evidence is implemented. Exact-head CI pending for `a3df100144582d6fd248b05cd8159589fcb891b3`.
+
+### Regulation 25 source-event record aliasing — verification pending
+
+The accepted base source predicate required positive identities for ICMS capture, repository upload and police submission, but did not prohibit two operational events from reusing the same record identity. The predicate now requires these three record identities to be pairwise distinct, with negative fixtures for each alias. Exact-head CI pending for `780de30af4856937cf3ea6411439d7def04de258` and `9a7304dcbd91c1d90f8f79774565e55139242cc7`. This is a record-identity constraint, not a claim that the underlying warrant identity changes across the three records.
+
+### Regulation 26 source provenance
+
+The semantic model already distinguishes Form 34 affidavit submission, existing-warrant disposition, further warrant issue, repository capture, police-station dispatch and complainant notification. Documentary provenance remains to be added. Keep the clerk submission, court-issued warrant, repository event, police delivery and complainant notification as distinct records. Regulation 26's repository capture wording must not be conflated with Regulation 25's ICMS plus repository sequence.
