@@ -1622,6 +1622,7 @@ def Regulation25WarrantSourceEvidenceLinked
   source.protectionOrderArtifactIdentity =
     source.protectionOrderArtifactIdentityInCourtRecord ∧
   0 < source.protectionOrderIdentity ∧
+  0 < source.protectionOrderIdentity ∧
   source.protectionOrderIdentity =
     join.identityLink.protectionOrderIdentity ∧
   source.protectionOrderIdentity = source.protectionOrderIdentityInWarrant ∧
@@ -1629,6 +1630,7 @@ def Regulation25WarrantSourceEvidenceLinked
     source.protectionOrderIdentityInRepository ∧
   source.protectionOrderIdentity =
     source.protectionOrderIdentityInPoliceBundle ∧
+  0 < source.caseIdentity ∧
   0 < source.caseIdentity ∧
   source.caseIdentity = join.identityLink.caseIdentity ∧
   source.caseIdentity = source.caseIdentityInWarrant ∧
@@ -1640,6 +1642,7 @@ def Regulation25WarrantSourceEvidenceLinked
   source.complainantIdentity = source.complainantIdentityInOrder ∧
   source.complainantIdentity =
     source.complainantIdentityInStationChoice ∧
+  0 < source.chosenPoliceStationIdentity ∧
   0 < source.chosenPoliceStationIdentity ∧
   source.chosenPoliceStationIdentity =
     join.identityLink.chosenPoliceStationIdentity ∧
@@ -1857,6 +1860,7 @@ def Regulation26FurtherWarrantSourceEvidenceLinked
   0 < source.affidavitArtifactIdentity ∧
   source.affidavitArtifactIdentity =
     source.affidavitArtifactIdentityInClerkRecord ∧
+  0 < source.existingWarrantIdentity ∧
   source.existingWarrantIdentity =
     join.identityLink.existingWarrantIdentity ∧
   source.existingWarrantIdentity =
@@ -1867,6 +1871,7 @@ def Regulation26FurtherWarrantSourceEvidenceLinked
   0 < source.furtherWarrantArtifactIdentity ∧
   source.furtherWarrantArtifactIdentity =
     source.furtherWarrantArtifactIdentityInCourtRecord ∧
+  0 < source.furtherWarrantIdentity ∧
   source.furtherWarrantIdentity =
     join.identityLink.furtherWarrantIdentity ∧
   source.furtherWarrantIdentity =
@@ -1891,6 +1896,7 @@ def Regulation26FurtherWarrantSourceEvidenceLinked
   source.caseIdentity = source.caseIdentityInRepository ∧
   source.caseIdentity = source.caseIdentityInPoliceBundle ∧
   source.caseIdentity = source.caseIdentityInNotification ∧
+  0 < source.complainantIdentity ∧
   source.complainantIdentity = join.identityLink.complainantIdentity ∧
   source.complainantIdentity = source.complainantIdentityInAffidavit ∧
   source.complainantIdentity = source.complainantIdentityInOrder ∧
