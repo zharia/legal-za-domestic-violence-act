@@ -1274,3 +1274,13 @@ Positive and negative cross-model regressions have been added. Exact-head CI is 
 ### Additional implementation update — Form 24 (25 December 2026)
 
 The Form 24 route is now also joined directly. `Regulation20ChallengeFilingIdentityLink` distinguishes the Form 24 affidavit artefact and its deponent from the challenge/court-file identity. `Section5BRemovalOrderChallengeAffidavitSourceLinked` joins that source record to the s 5B(11)(b) affidavit identity, deponent, removal order, challenge, provider and originating Form 23 service event. Positive and negative regressions cover a substituted affidavit and deponent. This remains unverified pending exact-head CI. Next outstanding source joins: s 5B(3)(b) application/decision and s 5B(1)(b) direction/application. U-028 remains open.
+
+
+### 25 December 2026 — four-route s 5B(11)(b) source integration complete (verification pending)
+
+The remaining two source joins are implemented:
+
+- `Section5BExtensionCancellationAffidavitSourceLinked` joins the s 5B(3)(b) application affidavit/deponent to the provider application and court decision, including direction, service event, application and provider identities.
+- `Section5BDirectionInformationAffidavitSourceLinked` joins the s 5B(1)(b) direction-information affidavit/deponent to the disclosure-infrastructure gateway, prescribed direction/service record, section 4 application and provider.
+
+All four s 5B(11)(b) affidavit routes now have source joins: s 5B(1)(b), s 5B(3)(b), s 5B(6)(b)/Form 24 and s 5B(6)(c)/Forms 25–26. Positive and negative regressions exist for each. The combined code is still unverified because no exact-head Actions run has been returned; do not mark accepted until Lean build and executable inventory pass. U-028 remains open. Next work after verification: inspect any failed proofs, then audit cross-route substitution and remaining electronic-message provenance under s 5B(11)(d).
