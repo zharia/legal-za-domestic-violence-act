@@ -1423,3 +1423,20 @@ The first identity-linked implementation used proposition-level list membership 
 **Accepted:** exact-head full CI [51824841247](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51824841247) passed for code head `fd17c9a9f0f42aecfba18b4fc21f063a64341cbe`, including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The first build exposed an incorrect theorem projection for the attendance-record conjunct; it was corrected without changing the predicate.
 
 **Disposition — RESOLVED:** the individual R.3282 directive 2 annual-training record is now linked to the same DVA-defined clerk identity. Identity is an in-model correlation, not authentication. This does not establish record genuineness, training adequacy or R.3282's effective date; s 18A(2) prior parliamentary-submission evidence remains unverified. Source: `source/section-18a-r3282-clerk-training-identity-link-2026-12-25.md`.
+
+
+## U-104 — Section 4A application and notice decision lack DVA court-definition identity continuity — RESOLVED
+
+**Severity:** Medium  
+**Category:** A5 defined-actor / judicial decision identity continuity  
+**Anchors:** DVA s 1(1), definition of “court”; s 4A(1)(b), (4)–(6), substituted by Act 14 of 2021 s 8; effective 14 April 2023.
+
+**Gap:** The s 4A application model preserved territorial jurisdiction and the s 4A(6) notice gateway required court-attributed findings, but neither the application-receiving court nor the notice decision court was bound to the section 1 DVA court qualification.
+
+**Implementation:** `Section4AApplicationFacts` carries optional `applicationCourtIdentity`; `Section4ANoticeIssuanceFacts` carries optional `decisionCourtIdentity`. `Section4ACourtDefinitionLink` composes the existing application-permission and notice-lifecycle predicates with `CourtQualification` / `IsDvaCourt`. The application court must equal the qualified court. If a notice is issued, the decision court must equal that same application court. The no-notice branch does not invent a decision-court event; the application court still requires qualification. The territorial-jurisdiction predicate remains independent.
+
+**Regressions:** positive same-court application/notice; non-DVA court rejection; application/qualification identity mismatch; different decision court rejection; no-notice boundary without a fabricated decision identity.
+
+**Accepted:** exact-head full CI [51825814800](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51825814800) passed for corrected code head `b06285fda89566095714b88adfee802f5e5e7518`, including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. An initial projection error was corrected using explicit conjunction elimination without changing the predicate.
+
+**Disposition — RESOLVED:** the identified s 4A application and notice-decision uses are now linked to the DVA-defined court. Identity tokens do not authenticate a real court or prove territorial jurisdiction. This closes only the s 4A court-definition link; other A5, source and external-law work remains open. Source: `source/section-1-court-definition-section-4a-monitoring-link-2026-12-25.md`.
