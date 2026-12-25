@@ -26,4 +26,4 @@ Positive interim and final order routes; rejection of an interim order treated a
 
 The model does not establish real-world issuance, service, authenticity or legal effect. The identity is a correlation token. This is a bounded section 8(1) consumer; other uses of “protection order” must be assessed separately rather than assumed covered by the generic link.
 
-**Verification status:** implementation and regressions committed on `main`; exact-head full CI pending.
+**Verification — accepted:** exact-head full CI passed for code head `36a60964ef9aff70bc590b887f956016fd6b1a8c` in [run 51830997026](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51830997026), including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. U-106 is resolved for this bounded s 8(1) consumer.
