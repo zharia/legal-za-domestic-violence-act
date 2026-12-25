@@ -3321,3 +3321,7 @@ Run [51855406413](https://github.com/zharia/legal-za-domestic-violence-act/actio
 - [ ] Exact-head CI for `547035bbbdb1f8c1794fd9e6ac719d53015d6287`.
 - [ ] Add wrong list-version/publisher and missing change-notice regressions.
 - [ ] Add wrong State-payment order/application/provider/amount and false payment-artifact regressions.
+
+### F — s 5B(3) actual extension duration
+
+Changed the extension rule from exactly five further days to a positive further period no greater than five. The offence and response timestamp predicates now use `5 + actualFurtherDays`; the whole-act projection is aligned. Regression coverage: two-day extension expires after day seven; day eight is late; zero and six days are rejected. Commit `2416bdbb5a62af9ae8c2499682e8c75824f4f2f0`; exact-head CI [51856098495](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51856098495) queued.
