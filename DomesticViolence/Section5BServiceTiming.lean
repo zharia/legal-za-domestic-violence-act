@@ -2531,4 +2531,207 @@ def section5BFailureToFurnishDocumentaryProvenanceSection17OffenceFacts
     removalOrDisablingOrderNotCompliedWith := False
     respondentNotNotifiedWithin48Hours := False }
 
+
+/-- Documentary source evidence for a Regulation 17/Form 19 extension or
+cancellation application. The affidavit and deponent are correlated with
+the application-decision identity link; source origin and authenticity
+remain explicit evidence inputs. -/
+structure Section5BProviderApplicationSourceEvidence where
+  sourceDocumentIdentity : Nat
+  sourceDocumentIdentityInCourtRecord : Nat
+  artifactIdentity : Nat
+  artifactIdentityInICMSCapture : Nat
+  artifactIdentityInCourtSubmission : Nat
+  applicationIdentity : Nat
+  directionIdentity : Nat
+  providerIdentity : Nat
+  caseReference : String
+  affidavitIdentity : Nat
+  deponentIdentity : Nat
+  sourceOriginRecorded : Prop
+  authenticityAssessmentRecorded : Prop
+  artifactMatchesCourtRecord : Prop
+
+def Section5BProviderApplicationSourceEvidenceLinked
+    (decision : Section5BProviderApplicationDecisionIdentityLink)
+    (filing : Regulation17FilingJoin)
+    (source : Section5BProviderApplicationSourceEvidence) : Prop :=
+  Regulation17FilingJoinCompliant filing ∧
+  0 < source.sourceDocumentIdentity ∧
+  source.sourceDocumentIdentity = source.sourceDocumentIdentityInCourtRecord ∧
+  0 < source.artifactIdentity ∧
+  source.artifactIdentity = source.artifactIdentityInICMSCapture ∧
+  source.artifactIdentity = source.artifactIdentityInCourtSubmission ∧
+  source.applicationIdentity = filing.identityLink.applicationIdentity ∧
+  source.directionIdentity = filing.identityLink.directionIdentity ∧
+  source.providerIdentity = filing.identityLink.providerIdentityInApplication ∧
+  source.caseReference = filing.identityLink.caseReferenceInApplication ∧
+  source.applicationIdentity = decision.applicationIdentity ∧
+  source.directionIdentity = decision.directionIdentity ∧
+  source.providerIdentity = decision.providerIdentity ∧
+  source.affidavitIdentity = decision.applicationAffidavitIdentity ∧
+  source.deponentIdentity = decision.applicationAffidavitDeponentIdentity ∧
+  source.sourceOriginRecorded ∧
+  source.authenticityAssessmentRecorded ∧
+  source.artifactMatchesCourtRecord
+
+/-- Documentary source evidence for the Regulation 19/Form 22 outcome,
+its Regulation 32 service return, and any electronic service proof. -/
+structure Section5BProviderOutcomeSourceEvidence where
+  outcomeDocumentIdentity : Nat
+  outcomeDocumentIdentityInCourtRecord : Nat
+  outcomeArtifactIdentity : Nat
+  outcomeArtifactIdentityInICMSCapture : Nat
+  outcomeIdentity : Nat
+  outcomeIdentityInReturn : Nat
+  outcomeIdentityInCapture : Nat
+  applicationIdentity : Nat
+  directionIdentity : Nat
+  providerIdentity : Nat
+  caseReference : String
+  serviceEventIdentity : Nat
+  serviceReturnDocumentIdentity : Nat
+  serviceReturnDocumentIdentityInCourtRecord : Nat
+  serviceReturnArtifactIdentity : Nat
+  serviceReturnArtifactIdentityInCapture : Nat
+  serviceReturnEventIdentity : Nat
+  electronicProofDocumentIdentity : Option Nat
+  electronicProofDocumentIdentityInCourtRecord : Option Nat
+  electronicProofArtifactIdentity : Option Nat
+  electronicProofArtifactIdentityInCapture : Option Nat
+  sourceOriginRecorded : Prop
+  authenticityAssessmentRecorded : Prop
+  serviceReturnSourceOriginRecorded : Prop
+  serviceReturnAuthenticityAssessmentRecorded : Prop
+  electronicProofSourceOriginRecorded : Prop
+  electronicProofAuthenticityAssessmentRecorded : Prop
+  outcomeArtifactMatchesCourtRecord : Prop
+  serviceReturnArtifactMatchesCourtRecord : Prop
+  electronicProofArtifactMatchesCourtRecord : Prop
+
+def Section5BProviderOutcomeSourceEvidenceLinked
+    (join : Regulation19To32ServiceJoin)
+    (source : Section5BProviderOutcomeSourceEvidence) : Prop :=
+  Regulation19To32ServiceJoinCompliant join ∧
+  0 < source.outcomeDocumentIdentity ∧
+  source.outcomeDocumentIdentity =
+    source.outcomeDocumentIdentityInCourtRecord ∧
+  0 < source.outcomeArtifactIdentity ∧
+  source.outcomeIdentity = join.identityLink.outcomeIdentity ∧
+  source.outcomeIdentity = source.outcomeIdentityInReturn ∧
+  source.outcomeIdentity = source.outcomeIdentityInCapture ∧
+  source.applicationIdentity =
+    join.identityLink.applicationIdentityInOutcome ∧
+  source.directionIdentity = join.identityLink.directionIdentityInOutcome ∧
+  source.providerIdentity = join.identityLink.providerIdentityInOutcome ∧
+  source.caseReference = join.identityLink.caseReferenceInOutcome ∧
+  source.caseReference = join.identityLink.caseReferenceInReturn ∧
+  source.caseReference = join.identityLink.caseReferenceInCapture ∧
+  source.serviceEventIdentity = join.identityLink.serviceEventIdentity ∧
+  0 < source.serviceReturnDocumentIdentity ∧
+  source.serviceReturnDocumentIdentity =
+    source.serviceReturnDocumentIdentityInCourtRecord ∧
+  0 < source.serviceReturnArtifactIdentity ∧
+  source.serviceReturnArtifactIdentity =
+    source.serviceReturnArtifactIdentityInCapture ∧
+  source.serviceReturnEventIdentity =
+    join.identityLink.serviceReturnEventIdentity ∧
+  source.sourceOriginRecorded ∧
+  source.authenticityAssessmentRecorded ∧
+  source.serviceReturnSourceOriginRecorded ∧
+  source.serviceReturnAuthenticityAssessmentRecorded ∧
+  source.outcomeArtifactMatchesCourtRecord ∧
+  source.serviceReturnArtifactMatchesCourtRecord ∧
+  (join.serviceMode = .inPerson →
+    (source.electronicProofDocumentIdentity = none ∧
+     source.electronicProofDocumentIdentityInCourtRecord = none ∧
+     source.electronicProofArtifactIdentity = none ∧
+     source.electronicProofArtifactIdentityInCapture = none ∧
+     join.identityLink.electronicProofServiceEventIdentity = none)) ∧
+  (join.serviceMode = .electronic →
+    (∃ documentIdentity artifactIdentity,
+      source.electronicProofDocumentIdentity = some documentIdentity ∧
+      source.electronicProofDocumentIdentityInCourtRecord = some documentIdentity ∧
+      source.electronicProofArtifactIdentity = some artifactIdentity ∧
+      source.electronicProofArtifactIdentityInCapture = some artifactIdentity ∧
+      0 < documentIdentity ∧
+      0 < artifactIdentity ∧
+      join.identityLink.electronicProofServiceEventIdentity =
+        some source.serviceEventIdentity ∧
+      source.electronicProofSourceOriginRecorded ∧
+      source.electronicProofAuthenticityAssessmentRecorded ∧
+      source.electronicProofArtifactMatchesCourtRecord))
+
+/-- Source-linked Regulation 17/Form 19 application and Regulation 19/Form 22
+decision/service chain. The decision outcome is checked against the actual
+Form 22 success/refusal result; filing alone cannot create an extension or
+cancellation. -/
+def Section5BProviderApplicationDecisionSourceLinked
+    (decision : Section5BProviderApplicationDecisionIdentityLink)
+    (filing : Regulation17FilingJoin)
+    (applicationSource : Section5BProviderApplicationSourceEvidence)
+    (outcomeService : Regulation19To32ServiceJoin)
+    (outcomeSource : Section5BProviderOutcomeSourceEvidence) : Prop :=
+  Section5BProviderApplicationDecisionIdentityLinked decision ∧
+  Section5BProviderApplicationSourceEvidenceLinked
+    decision filing applicationSource ∧
+  Section5BProviderOutcomeSourceEvidenceLinked outcomeService outcomeSource ∧
+  outcomeService.application.identityLink.applicationIdentity =
+    filing.identityLink.applicationIdentity ∧
+  outcomeService.application.requestedRelief = filing.requestedRelief ∧
+  decision.directionIdentity = filing.identityLink.directionIdentity ∧
+  decision.providerIdentity = filing.identityLink.providerIdentityInApplication ∧
+  decision.applicationIdentity = filing.identityLink.applicationIdentity ∧
+  decision.serviceEventIdentity = outcomeService.identityLink.serviceEventIdentity ∧
+  decision.directionIdentity = outcomeService.identityLink.directionIdentityInOutcome ∧
+  decision.providerIdentity = outcomeService.identityLink.providerIdentityInOutcome ∧
+  decision.applicationIdentity =
+    outcomeService.identityLink.applicationIdentityInOutcome ∧
+  (match decision.outcome with
+    | .extensionGranted =>
+        filing.requestedRelief = .extension ∧
+        outcomeService.outcome.requestedRelief = .extension ∧
+        outcomeService.outcome.outcomeMarkedSuccessful ∧
+        ¬ outcomeService.outcome.outcomeMarkedUnsuccessful
+    | .extensionRefused =>
+        filing.requestedRelief = .extension ∧
+        outcomeService.outcome.requestedRelief = .extension ∧
+        outcomeService.outcome.outcomeMarkedUnsuccessful ∧
+        ¬ outcomeService.outcome.outcomeMarkedSuccessful
+    | .directionCancelled =>
+        filing.requestedRelief = .cancellation ∧
+        outcomeService.outcome.requestedRelief = .cancellation ∧
+        outcomeService.outcome.outcomeMarkedSuccessful ∧
+        ¬ outcomeService.outcome.outcomeMarkedUnsuccessful
+    | .cancellationRefused =>
+        filing.requestedRelief = .cancellation ∧
+        outcomeService.outcome.requestedRelief = .cancellation ∧
+        outcomeService.outcome.outcomeMarkedUnsuccessful ∧
+        ¬ outcomeService.outcome.outcomeMarkedSuccessful)
+
+/-- Extension/cancellation evidence wrapper for s 5B(11)(a). Use this
+stronger packet whenever an extension or cancellation is relied upon in the
+response-clock assessment. -/
+structure Section5BFailureToFurnishApplicationDecisionSourceLink where
+  base : Section5BFailureToFurnishDocumentaryProvenanceLink
+  decision : Section5BProviderApplicationDecisionIdentityLink
+  applicationFiling : Regulation17FilingJoin
+  applicationSource : Section5BProviderApplicationSourceEvidence
+  outcomeService : Regulation19To32ServiceJoin
+  outcomeSource : Section5BProviderOutcomeSourceEvidence
+
+def Section5BFailureToFurnishApplicationDecisionSourceLinked
+    (link : Section5BFailureToFurnishApplicationDecisionSourceLink) : Prop :=
+  Section5BFailureToFurnishDocumentaryProvenanceLinked link.base ∧
+  Section5BProviderApplicationDecisionSourceLinked
+    link.decision link.applicationFiling link.applicationSource
+    link.outcomeService link.outcomeSource ∧
+  link.decision.directionIdentity =
+    link.base.failure.failure.directionIdentity ∧
+  link.decision.serviceEventIdentity =
+    link.base.failure.failure.serviceEventIdentity ∧
+  link.decision.providerIdentity =
+    link.base.failure.assessedProviderIdentity
+
+
 end DomesticViolenceAct
