@@ -3087,3 +3087,11 @@ The source-evidence predicates do not establish that the alleged breach occurred
 |---|---|---|
 | 27 — Form 35 breach report | `Regulation27BreachSourceEvidenceLinked` | Accepted exact-head CI `51860583626` |
 | 28 — Form 36 notice and warrant gateway | `Regulation28NoticeSourceEvidenceLinked` | Pending exact-head CI `51860764436` |
+
+
+### Regulation 28/29 verification update — 26 December 2026
+
+| Regulation | Source evidence predicate | Status |
+|---|---|---|
+| 28 — Form 36 notice and warrant gateway | `Regulation28NoticeSourceEvidenceLinked` | Accepted exact-head CI `51860764436` |
+| 29 — Form 37 and dual-recipient service | `Regulation29NotificationSourceEvidenceLinked` | Pending exact-head rerun `51861016427`; prior run failed before validation during toolchain installation |
