@@ -72,3 +72,8 @@ Exact-head full CI [51759596207](https://github.com/zharia/legal-za-domestic-vio
 ## Section 17(1) offence-to-penalty selector
 
 Added `Section17Subsection1PenaltyFor`, which selects the penalty band from both the offence class and conviction history. Paragraph (a) is assigned the five-/ten-year bands; paragraphs (b)–(d) are assigned the two-/four-year bands. Projection theorems and four regression groups cover all offence classes and both conviction-history branches, including the paragraph (a) repeat-conviction modality distinction. Exact-head CI pending.
+
+
+## Lean comment delimiter correction
+
+The first build of the new subsection (1) penalty selector found that the prose phrase `five-/ten-year` contained Lean's block-comment closing delimiter. Reworded the doc comment as `five-year and ten-year` (and likewise for the two-/four-year description) without changing the selector or penalty values. Corrected exact-head CI pending.
