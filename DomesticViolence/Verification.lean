@@ -30700,7 +30700,8 @@ def regulation21ValidProviderListSource : Regulation21ProviderListSourceEvidence
     listVersionIdentity := 4
     listSourceOriginRecorded := True
     listAuthenticityAssessmentRecorded := True
-    websiteIdentity := 70
+    websiteIdentity := 700
+    websiteOwnerCommunicationsDGIdentity := 70
     publishingCommunicationsDGIdentity := 70
     publicationCaptureIdentity := 2102
     publicationCaptureIdentityInRepository := 2102
@@ -30735,6 +30736,17 @@ def regulation21ValidProviderListSource : Regulation21ProviderListSourceEvidence
 
 example : Regulation21ProviderListSourceEvidenceLinked
     regulation21ValidProviderListJoin regulation21ValidProviderListSource := by
+  simp [Regulation21ProviderListSourceEvidenceLinked,
+    Regulation21ProviderListJoinCompliant,
+    Regulation21ProviderListIdentityLinked, Regulation21Compliant,
+    Section5BProviderListCompliant,
+    regulation21ValidProviderListJoin, regulation21ValidProviderList,
+    regulation21ValidProviderListSource]
+
+example : ¬ Regulation21ProviderListSourceEvidenceLinked
+    regulation21ValidProviderListJoin
+    { regulation21ValidProviderListSource with
+      websiteOwnerCommunicationsDGIdentity := 999 } := by
   simp [Regulation21ProviderListSourceEvidenceLinked,
     Regulation21ProviderListJoinCompliant,
     Regulation21ProviderListIdentityLinked, Regulation21Compliant,
