@@ -1,3 +1,8 @@
+
+## Latest B1 section 1 “residence” source hierarchy — 25 December 2026
+
+Validated the retained definition parent against the original 1998 Act and the 2021 replacement. The current definition covers any part of a structure or other place used as a natural person's residence, irrespective of co-occupancy; it is not limited to the institutional examples in the original text. The source hierarchy and locator ledger now record one unnumbered parent with no labelled children. This is a B1 source-structure milestone, not a new Lean implementation or a claim of Act-wide completion. See the [source collation](source/section-1-residence-respondent-sexual-abuse-exact-collation.md) and [completion progress](docs/COMPLETION_PROGRESS.md).
+
 ## Latest CPA s 60(11B) full disclosure refinement — 25 December 2026
 
 The earlier bail disclosure record covered only DVA protection orders and was not a complete representation of CPA s 60(11B). A new `DomesticViolence/BailDisclosure.lean` module now models the four statutory disclosure categories, including DVA, Protection from Harassment and similar orders; all four correctional-supervision/parole statuses; conditional bail-status disclosure only where charges are pending; counsel-submitted information; the trial-record rule; the warning/admissibility consequence when the accused testifies; and the wilful non-disclosure/false-information offence, preserving the fine-or-imprisonment alternatives and the two-year imprisonment maximum without inventing a fine ceiling. The expanded facts are joined to the section 3 arrest execution and existing bail path by accused identity.
