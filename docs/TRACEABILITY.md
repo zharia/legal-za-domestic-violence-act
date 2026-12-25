@@ -3052,3 +3052,5 @@ Regulation 24 alternative-service source predicate declaration order corrected; 
 Regulation 24 alternative-service source negative coverage includes requester, Form 40 repository artifact, Form 42 court-record artifact and immediate-notification record substitutions. Exact-head verification pending.
 
 Regulation 24 alternative-service source predicate now binds to the Regulation 24-specific notice, interim-order, party and requester identity fields. Verification pending.
+
+Regulation 24 Form 41 and Form 42 source document identities are explicitly bound to the alternative request and court-order identities. Exact-head verification pending.
