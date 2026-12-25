@@ -33,3 +33,8 @@ The date structure and comparison functions are now physically placed before the
 ## Regression namespace correction
 
 The full Lean build passed, but the executable regression module then exposed a namespace placement error: the newly appended tests were outside `DomesticViolenceAct`, while the offence definitions live inside it. Reopened the correct namespace around the entire s 17(2)–(4) regression block and closed it at EOF. No offence semantics were changed. Exact-head CI for this correction is pending.
+
+
+## Incorporated-offence projection proofs
+
+Added explicit projection theorems for the versioned s 17(3) and s 17(4) wrappers. Given a versioned offence instance, the theorem exposes the complete underlying s 5B(11)(a)–(d) offence or s 2B(4) failure predicate respectively. This makes the wrapper's two responsibilities inspectable: temporal applicability and preservation of the incorporated offence. Exact-head CI pending.
