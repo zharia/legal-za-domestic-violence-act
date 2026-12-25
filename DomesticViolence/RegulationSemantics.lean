@@ -4223,4 +4223,172 @@ theorem regulation7_representative_requires_material_interest_and_capacity
   have hFields := hRep hRepresentative
   exact ⟨hFields.1, hFields.2.1⟩
 
+/-- Regulation 21 distribution channels are distinct documentary events;
+the list being available on an internal website does not prove delivery to
+the Justice Director-General. -/
+inductive Regulation21ListDistributionChannel
+  | email
+  | handDelivery
+  deriving DecidableEq, Repr
+
+/-- Documentary evidence for a specific provider-list version, its
+publication snapshot, conditional provider-change notice, and distribution
+to the Justice Director-General. The sender and recipient offices remain
+separate identities. -/
+structure Regulation21ProviderListSourceEvidence where
+  listDocumentIdentity : Nat
+  listArtifactIdentity : Nat
+  listVersionIdentity : Nat
+  websiteIdentity : Nat
+  publishingCommunicationsDGIdentity : Nat
+  publicationCaptureIdentity : Nat
+  publicationCaptureIdentityInRepository : Nat
+  listArtifactIdentityInPublicationCapture : Nat
+  distributionRecordIdentity : Nat
+  distributionArtifactIdentity : Nat
+  distributionArtifactIdentityInRepository : Nat
+  distributionListVersionIdentity : Nat
+  distributionSenderIdentity : Nat
+  distributionRecipientJusticeDGIdentity : Nat
+  distributionChannel : Regulation21ListDistributionChannel
+  providerChangeNoticeIdentity : Option Nat
+  providerChangeNoticeArtifactIdentity : Option Nat
+  providerChangeNoticeProviderIdentity : Option Nat
+  providerChangeNoticeRecordedInWriting : Prop
+  publicationSourceOriginRecorded : Prop
+  publicationAuthenticityAssessmentRecorded : Prop
+  distributionSourceOriginRecorded : Prop
+  distributionAuthenticityAssessmentRecorded : Prop
+  changeNoticeSourceOriginRecorded : Prop
+  changeNoticeAuthenticityAssessmentRecorded : Prop
+  publicationArtifactMatchesWebsiteCapture : Prop
+  distributionArtifactMatchesRepositoryRecord : Prop
+  changeNoticeArtifactMatchesRecord : Prop
+
+def Regulation21ProviderListSourceEvidenceLinked
+    (list : Regulation21ProviderList)
+    (source : Regulation21ProviderListSourceEvidence) : Prop :=
+  Regulation21Compliant list ∧
+  0 < source.listDocumentIdentity ∧
+  0 < source.listArtifactIdentity ∧
+  0 < source.listVersionIdentity ∧
+  0 < source.websiteIdentity ∧
+  0 < source.publishingCommunicationsDGIdentity ∧
+  0 < source.publicationCaptureIdentity ∧
+  source.publicationCaptureIdentity =
+    source.publicationCaptureIdentityInRepository ∧
+  source.listArtifactIdentity =
+    source.listArtifactIdentityInPublicationCapture ∧
+  source.publicationArtifactMatchesWebsiteCapture ∧
+  0 < source.distributionRecordIdentity ∧
+  0 < source.distributionArtifactIdentity ∧
+  source.distributionArtifactIdentity =
+    source.distributionArtifactIdentityInRepository ∧
+  source.distributionListVersionIdentity = source.listVersionIdentity ∧
+  source.distributionSenderIdentity =
+    source.publishingCommunicationsDGIdentity ∧
+  0 < source.distributionRecipientJusticeDGIdentity ∧
+  source.publicationSourceOriginRecorded ∧
+  source.publicationAuthenticityAssessmentRecorded ∧
+  source.distributionSourceOriginRecorded ∧
+  source.distributionAuthenticityAssessmentRecorded ∧
+  source.distributionArtifactMatchesRepositoryRecord ∧
+  (list.providerParticularsChanged →
+    ∃ notice artifact provider,
+      source.providerChangeNoticeIdentity = some notice ∧
+      source.providerChangeNoticeArtifactIdentity = some artifact ∧
+      source.providerChangeNoticeProviderIdentity = some provider ∧
+      0 < notice ∧ 0 < artifact ∧ 0 < provider ∧
+      source.providerChangeNoticeRecordedInWriting ∧
+      source.changeNoticeSourceOriginRecorded ∧
+      source.changeNoticeAuthenticityAssessmentRecorded ∧
+      source.changeNoticeArtifactMatchesRecord) ∧
+  (¬ list.providerParticularsChanged →
+    source.providerChangeNoticeIdentity = none ∧
+    source.providerChangeNoticeArtifactIdentity = none ∧
+    source.providerChangeNoticeProviderIdentity = none)
+
+/-- An actual refund payment is optional evidence. A Form 28 order and
+State-payment record do not establish that the subsequent refund was paid. -/
+structure Regulation22RefundPaymentSourceEvidence where
+  paymentDocumentIdentity : Nat
+  paymentArtifactIdentity : Nat
+  paymentArtifactIdentityInLedger : Nat
+  paymentTransactionIdentity : Nat
+  amountCents : Nat
+  recipientIdentity : Nat
+  sourceOriginRecorded : Prop
+  authenticityAssessmentRecorded : Prop
+  paymentArtifactMatchesLedger : Prop
+
+/-- Documentary evidence for the Form 28 order and the underlying State
+payment. A subsequent refund payment/receipt is optional and, when present,
+must match the ordered amount and recipient. -/
+structure Regulation22RefundSourceEvidence where
+  orderDocumentIdentity : Nat
+  orderDocumentIdentityInCourtRecord : Nat
+  orderArtifactIdentity : Nat
+  orderArtifactIdentityInCourtRecord : Nat
+  statePaymentDocumentIdentity : Nat
+  statePaymentDocumentIdentityInLedger : Nat
+  statePaymentArtifactIdentity : Nat
+  statePaymentArtifactIdentityInLedger : Nat
+  statePaymentIdentity : Nat
+  statePaymentOrderIdentity : Nat
+  caseReference : String
+  applicationIdentity : Nat
+  providerIdentity : Nat
+  statePaidAmountCents : Nat
+  refundPayment : Option Regulation22RefundPaymentSourceEvidence
+  orderSourceOriginRecorded : Prop
+  orderAuthenticityAssessmentRecorded : Prop
+  statePaymentSourceOriginRecorded : Prop
+  statePaymentAuthenticityAssessmentRecorded : Prop
+  orderArtifactMatchesCourtRecord : Prop
+  statePaymentArtifactMatchesLedger : Prop
+
+def Regulation22RefundSourceEvidenceLinked
+    (join : Regulation22RefundOrderJoin)
+    (source : Regulation22RefundSourceEvidence) : Prop :=
+  Regulation22RefundOrderJoinCompliant join ∧
+  (join.refund.refundOrderMade →
+    (0 < source.orderDocumentIdentity ∧
+     source.orderDocumentIdentity = source.orderDocumentIdentityInCourtRecord ∧
+     0 < source.orderArtifactIdentity ∧
+     source.orderArtifactIdentity = source.orderArtifactIdentityInCourtRecord ∧
+     0 < source.statePaymentDocumentIdentity ∧
+     source.statePaymentDocumentIdentity =
+       source.statePaymentDocumentIdentityInLedger ∧
+     0 < source.statePaymentArtifactIdentity ∧
+     source.statePaymentArtifactIdentity =
+       source.statePaymentArtifactIdentityInLedger ∧
+     source.caseReference = join.details.caseReferenceInOrder ∧
+     source.applicationIdentity = join.details.applicationIdentityInOrder ∧
+     source.statePaymentIdentity = join.details.statePaymentIdentity ∧
+     source.statePaymentOrderIdentity = join.details.statePaymentOrderIdentity ∧
+     source.providerIdentity = join.details.providerIdentityInStatePayment ∧
+     source.statePaidAmountCents = join.details.statePaidAmountCents ∧
+     source.orderSourceOriginRecorded ∧
+     source.orderAuthenticityAssessmentRecorded ∧
+     source.statePaymentSourceOriginRecorded ∧
+     source.statePaymentAuthenticityAssessmentRecorded ∧
+     source.orderArtifactMatchesCourtRecord ∧
+     source.statePaymentArtifactMatchesLedger ∧
+     (match join.details.refundDecision, source.refundPayment with
+      | .noRefundToState, none => True
+      | .noRefundToState, some _ => False
+      | _, none => True
+      | _, some payment =>
+          0 < payment.paymentDocumentIdentity ∧
+          0 < payment.paymentArtifactIdentity ∧
+          payment.paymentArtifactIdentity =
+            payment.paymentArtifactIdentityInLedger ∧
+          0 < payment.paymentTransactionIdentity ∧
+          payment.amountCents = join.details.refundAmountCents ∧
+          payment.recipientIdentity =
+            join.details.refundRecipientIdentityInOrder ∧
+          payment.sourceOriginRecorded ∧
+          payment.authenticityAssessmentRecorded ∧
+          payment.paymentArtifactMatchesLedger))
+
 end DomesticViolenceAct
