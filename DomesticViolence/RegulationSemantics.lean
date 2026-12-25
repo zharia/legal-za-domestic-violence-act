@@ -1463,65 +1463,6 @@ structure Regulation24AlternativeServiceSourceEvidence where
   form42ArtifactMatchesCourtRecord : Prop
   requesterNotificationArtifactMatchesRecord : Prop
 
-def Regulation24AlternativeServiceSourceEvidenceLinked
-    (join : Regulation24AlternativeServiceJoin)
-    (source : Regulation24AlternativeServiceSourceEvidence) : Prop :=
-  Regulation24AlternativeServiceJoinCompliant join ∧
-  0 < source.form40DocumentIdentity ∧
-  source.form40DocumentIdentity = source.form40DocumentIdentityInRecord ∧
-  0 < source.form40ArtifactIdentity ∧
-  source.form40ArtifactIdentity = source.form40ArtifactIdentityInICMSCapture ∧
-  source.form40ArtifactIdentity = source.form40ArtifactIdentityInRepository ∧
-  0 < source.form41DocumentIdentity ∧
-  source.form41DocumentIdentity = source.form41DocumentIdentityInRecord ∧
-  0 < source.form41ArtifactIdentity ∧
-  source.form41ArtifactIdentity = source.form41ArtifactIdentityInICMSCapture ∧
-  source.form41ArtifactIdentity = source.form41ArtifactIdentityInRepository ∧
-  0 < source.form42DocumentIdentity ∧
-  source.form42DocumentIdentity = source.form42DocumentIdentityInCourtRecord ∧
-  0 < source.form42ArtifactIdentity ∧
-  source.form42ArtifactIdentity = source.form42ArtifactIdentityInCourtRecord ∧
-  0 < source.requesterNotificationDocumentIdentity ∧
-  source.requesterNotificationDocumentIdentity =
-    source.requesterNotificationDocumentIdentityInRecord ∧
-  0 < source.requesterNotificationArtifactIdentity ∧
-  source.requesterNotificationArtifactIdentity =
-    source.requesterNotificationArtifactIdentityInRecord ∧
-  source.nonServiceEventIdentity =
-    join.identityLink.serviceEventIdentity ∧
-  source.nonServiceEventIdentity = source.nonServiceEventIdentityInReturn ∧
-  source.caseReference = join.identityLink.caseReferenceInOrder ∧
-  source.caseReference = source.caseReferenceInReturn ∧
-  source.interimOrderIdentity =
-    join.identityLink.finalOrderIdentityInOrder ∧
-  source.interimOrderIdentity = source.interimOrderIdentityInForm41 ∧
-  source.partyIdentity = join.identityLink.intendedRecipientIdentityInOrder ∧
-  source.partyIdentity = source.partyIdentityInForm40 ∧
-  source.partyIdentity = source.partyIdentityInForm41 ∧
-  source.serviceRequesterIdentity =
-    join.identityLink.serviceRequesterIdentityInRecord ∧
-  source.serviceRequesterIdentity =
-    source.serviceRequesterIdentityInNotification ∧
-  source.serviceRequesterIdentity = source.serviceRequesterIdentityInForm41 ∧
-  source.alternativeRequestIdentity =
-    join.identityLink.alternativeRequestIdentity ∧
-  source.alternativeRequestIdentity = source.alternativeRequestIdentityInForm41 ∧
-  source.alternativeOrderIdentity =
-    join.identityLink.alternativeOrderIdentity ∧
-  source.alternativeOrderIdentity = source.alternativeOrderIdentityInForm42 ∧
-  source.form40SourceOriginRecorded ∧
-  source.form40AuthenticityAssessmentRecorded ∧
-  source.form41SourceOriginRecorded ∧
-  source.form41AuthenticityAssessmentRecorded ∧
-  source.form42SourceOriginRecorded ∧
-  source.form42AuthenticityAssessmentRecorded ∧
-  source.requesterNotificationSourceOriginRecorded ∧
-  source.requesterNotificationAuthenticityAssessmentRecorded ∧
-  source.form40ArtifactMatchesCaptureAndRepository ∧
-  source.form41ArtifactMatchesCaptureAndRepository ∧
-  source.form42ArtifactMatchesCourtRecord ∧
-  source.requesterNotificationArtifactMatchesRecord
-
 /-- Regulation 25(2)(c): the clerk forwards by hand or electronically.
 A hand-delivered protection-order copy must also satisfy Regulation 32(2)(b). -/
 inductive Regulation25PoliceSubmissionMode
@@ -3217,6 +3158,66 @@ def Regulation24AlternativeServiceJoinCompliant
   j.nonServiceAndAlternative.courtAuthorisesAlternativeService ∧
   j.nonServiceAndAlternative.courtOrderCorrespondsSubstantiallyWithForm42 ∧
   Regulation24AlternativeServiceIdentityLinked j
+
+def Regulation24AlternativeServiceSourceEvidenceLinked
+    (join : Regulation24AlternativeServiceJoin)
+    (source : Regulation24AlternativeServiceSourceEvidence) : Prop :=
+  Regulation24AlternativeServiceJoinCompliant join ∧
+  0 < source.form40DocumentIdentity ∧
+  source.form40DocumentIdentity = source.form40DocumentIdentityInRecord ∧
+  0 < source.form40ArtifactIdentity ∧
+  source.form40ArtifactIdentity = source.form40ArtifactIdentityInICMSCapture ∧
+  source.form40ArtifactIdentity = source.form40ArtifactIdentityInRepository ∧
+  0 < source.form41DocumentIdentity ∧
+  source.form41DocumentIdentity = source.form41DocumentIdentityInRecord ∧
+  0 < source.form41ArtifactIdentity ∧
+  source.form41ArtifactIdentity = source.form41ArtifactIdentityInICMSCapture ∧
+  source.form41ArtifactIdentity = source.form41ArtifactIdentityInRepository ∧
+  0 < source.form42DocumentIdentity ∧
+  source.form42DocumentIdentity = source.form42DocumentIdentityInCourtRecord ∧
+  0 < source.form42ArtifactIdentity ∧
+  source.form42ArtifactIdentity = source.form42ArtifactIdentityInCourtRecord ∧
+  0 < source.requesterNotificationDocumentIdentity ∧
+  source.requesterNotificationDocumentIdentity =
+    source.requesterNotificationDocumentIdentityInRecord ∧
+  0 < source.requesterNotificationArtifactIdentity ∧
+  source.requesterNotificationArtifactIdentity =
+    source.requesterNotificationArtifactIdentityInRecord ∧
+  source.nonServiceEventIdentity =
+    join.identityLink.serviceEventIdentity ∧
+  source.nonServiceEventIdentity = source.nonServiceEventIdentityInReturn ∧
+  source.caseReference = join.identityLink.caseReferenceInOrder ∧
+  source.caseReference = source.caseReferenceInReturn ∧
+  source.interimOrderIdentity =
+    join.identityLink.finalOrderIdentityInOrder ∧
+  source.interimOrderIdentity = source.interimOrderIdentityInForm41 ∧
+  source.partyIdentity = join.identityLink.intendedRecipientIdentityInOrder ∧
+  source.partyIdentity = source.partyIdentityInForm40 ∧
+  source.partyIdentity = source.partyIdentityInForm41 ∧
+  source.serviceRequesterIdentity =
+    join.identityLink.serviceRequesterIdentityInRecord ∧
+  source.serviceRequesterIdentity =
+    source.serviceRequesterIdentityInNotification ∧
+  source.serviceRequesterIdentity = source.serviceRequesterIdentityInForm41 ∧
+  source.alternativeRequestIdentity =
+    join.identityLink.alternativeRequestIdentity ∧
+  source.alternativeRequestIdentity = source.alternativeRequestIdentityInForm41 ∧
+  source.alternativeOrderIdentity =
+    join.identityLink.alternativeOrderIdentity ∧
+  source.alternativeOrderIdentity = source.alternativeOrderIdentityInForm42 ∧
+  source.form40SourceOriginRecorded ∧
+  source.form40AuthenticityAssessmentRecorded ∧
+  source.form41SourceOriginRecorded ∧
+  source.form41AuthenticityAssessmentRecorded ∧
+  source.form42SourceOriginRecorded ∧
+  source.form42AuthenticityAssessmentRecorded ∧
+  source.requesterNotificationSourceOriginRecorded ∧
+  source.requesterNotificationAuthenticityAssessmentRecorded ∧
+  source.form40ArtifactMatchesCaptureAndRepository ∧
+  source.form41ArtifactMatchesCaptureAndRepository ∧
+  source.form42ArtifactMatchesCourtRecord ∧
+  source.requesterNotificationArtifactMatchesRecord
+
 
 /-- Identity continuity across Regulation 11's service bundle and the
 common Regulation 32 return/proof records. The intended respondent remains
