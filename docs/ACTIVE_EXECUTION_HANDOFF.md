@@ -1371,3 +1371,8 @@ Code commit: `f081eb50c3a19a1e5459ab6174fdc8d612db3fc7`. Exact-head CI is pendin
 ### s 5B(11)(a) CI correction record — 25 December 2026
 
 Run [51851901863](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51851901863) failed during executable model inventory after the aggregate module build passed. The regression block had been placed before its shared Reg 15/16 fixtures and the source packet used assumed rather than existing calendar-fixture identifiers. The existing failure fixture uses direction identity 700 and service event identity 800; provider identity is 11. The regression block is now after the shared fixtures and all Form 16, return, transmission-proof and Form 18 references are aligned. Corrections: `633dca8ccb6d84a611fba87b2bd9a2f22ed1cd22`, `5d3b0ed46347768aa5a42292599f69350363fe8e`, `22a8eb4334f6c93e69eeeee7c79c87ef2778a444`. Corrected exact-head run [51852228329](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51852228329) is queued. Do not accept the s 5B(11)(a) increment until its executable inventory passes.
+
+
+### s 5B(11)(a) second verification correction — 25 December 2026
+
+Run [51852228329](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51852228329) passed the aggregate Lean build and failed only in Verification inventory. The residual goals showed that the outer composite fixture and base Regulation 15 fixture needed explicit unfolding in the source/service simp sets; the optional response/source mismatch branch was rewritten as a direct elimination proof. Replaced `norm_num` with `omega` for the event mismatch. Correction head: `039f29b1ef1be4686ec427c9ab85d15acf1e93a0`. Wait for exact-head full CI; do not accept before model inventory passes.
