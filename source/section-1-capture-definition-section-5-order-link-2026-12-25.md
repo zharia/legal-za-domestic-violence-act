@@ -4,7 +4,7 @@
 **DVA anchors:** s 1(1), “capture”; s 5(3)(c), as substituted by Act 14 of 2021 s 9  
 **Primary source:** Act 14 of 2021, Government Gazette 45824, 28 January 2022, printed folio 28; https://www.justice.gov.za/legislation/acts/2021-014.pdf  
 **Commencement:** 14 April 2023, Proclamation R.117/2023, GG 48419  
-**Status:** Implemented; exact-head CI pending at time of record.
+**Status:** Accepted; exact-head full CI [51689552942](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51689552942) passed for code head d3d058ed0960c9ea6f519c71dac9ca6cbfbea424.
 
 ## Legal proposition
 
