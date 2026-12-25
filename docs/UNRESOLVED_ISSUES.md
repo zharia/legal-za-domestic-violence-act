@@ -1627,3 +1627,10 @@ The s 5B(11)(d) source provenance implementation is in progress and must not yet
 ## 25 December 2026 — Form 23/Form 27 source-copy refinement accepted
 
 The Form 23 removal-term, communication and order-artifact identities now persist through return and capture; Form 27 variation-artifact, communication and operative-term identities do likewise. Exact-head full CI [51848656534](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51848656534) passed on `965ea3f066253bb3b0b670c77be68a4f7625d181`. This strengthens documentary continuity but does not authenticate the source instrument. U-028 remains open for authoritative calendar-source provenance and the proportionate source/form/provider-list/service/costs scenario audit.
+
+
+## 25 December 2026 — s 5B(11)(d) furnishing-source join verified
+
+The furnishing-to-notice increment is now accepted. Exact-head full CI [51848916244](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51848916244) passed for code head `501d53e604a45fefeef8830d83c53a62bac2b51b`, including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The first two attempts exposed missing simplifier unfoldings for the new identity predicate; the corrected proof set passed. The source provenance model now checks the furnishing record, its court-file identity, provider, direction and information-item identity before evaluating the distinct respondent-notification/transmission leg. Negative regressions reject substituted furnishing-record identity, information-item identity and provider. This is documentary continuity, not source authenticity or proof of delivery/read receipt.
+
+**Next U-028 target:** source-artifact provenance for the original removal order and the Form 27 variation instrument. The existing lifecycle binds artifact/communication/term identities across order, return and capture, but does not yet carry an explicit source-origin/authenticity evidence record. Keep identity continuity separate from an external authenticity determination.
