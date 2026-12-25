@@ -1693,3 +1693,6 @@ Regulation 21 publication provenance now binds the publication website's owning 
 
 
 Regulation 22 source provenance is accepted by exact-head full CI `51866879550` and `51866913659`: Form 28 evidence is conditional on an order, no-order is explicit absence, no-refund and not-yet-paid routes carry no actual payment record, and observed payment requires record/artifact/transaction identity plus amount/recipient/authenticity correspondence. The subsequent Reg 21 website-owner refinement remains pending.
+
+
+Regulation 21 publication capture now explicitly names the website it captures, and that website must match the one owned by the Communications DG. Negative capture-website substitution test added; exact-head CI pending for `4428f28693913f682d3348e7cb0e6284bc8b6c3c` and `7e4b4069f16b872b4825ecff855d26effa9d5d9a`.
