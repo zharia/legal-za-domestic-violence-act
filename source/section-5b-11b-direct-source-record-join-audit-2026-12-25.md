@@ -94,3 +94,15 @@ No Lean source was changed by this audit. It is not a verified implementation in
 The next code increment is the direct source-record join, beginning with the Form 25/Form 26 join because it already exposes explicit request and affidavit artifact identities; then Form 24's missing affidavit/deponent identity; then the s 5B(3)(b) decision and s 5B(1)(b) direction/application source record.
 
 Document identity, record provenance, authenticity, admissibility, and factual falsity remain distinct questions.
+
+
+## Implementation completion update — 25 December 2026
+
+The four identified s 5B(11)(b) routes now have source joins:
+
+- s 5B(1)(b): `Section5BDirectionInformationAffidavitSourceLinked` joins the affidavit/deponent to the disclosure-infrastructure gateway, prescribed direction/service and section 4 application.
+- s 5B(3)(b): `Section5BExtensionCancellationAffidavitSourceLinked` joins the affidavit/deponent to the provider application/decision and service-event identity.
+- s 5B(6)(b): `Section5BRemovalOrderChallengeAffidavitSourceLinked` joins Form 24 affidavit/deponent to the Regulation 20 challenge filing and Form 23 service event.
+- s 5B(6)(c): `Section5BAdditionalEvidenceAffidavitSourceLinked` joins Form 26 affidavit/deponent to the Form 25 request and Regulation 32 service event.
+
+All four routes have positive and negative cross-model regression examples. Exact-head Lean CI and executable model-inventory verification remain pending. The implementation establishes identity continuity only, not authenticity, truth or admissibility. Next: verify, audit cross-route substitution, then continue the s 5B(11)(d) electronic-message provenance gap.
