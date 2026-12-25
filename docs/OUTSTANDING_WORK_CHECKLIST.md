@@ -3746,3 +3746,11 @@ Add a source-evidence layer that separately identifies the Form 34 affidavit and
 - [x] Bind Regulation 21 publication website owner to Communications DG identity.
 - [x] Reject substituted website-owner identity.
 - [ ] Exact-head CI for `8d491608501cecb6831bd971e431e3944f8c3aff` and `24ea60cddd7ce4c5d301dde2e4cfc935b950c33c`.
+
+
+### Accepted Regulation 22 source provenance
+
+- [x] Form 28 and State-payment source packet exact-head CI `51866879550`, `51866913659` passed.
+- [x] Explicit no-order, no-refund-to-State and order-issued/not-yet-paid routes verified.
+- [x] Observed refund requires payment record, artifact and transaction identities, amount/recipient match and provenance/authenticity evidence.
+- [x] Negative incomplete-payment and identity-substitution regressions passed.
