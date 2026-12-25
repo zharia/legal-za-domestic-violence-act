@@ -3378,3 +3378,13 @@ Regulation 21 conditional notice coverage: [x] changed particulars requires a li
 - [ ] Audit Form 31/Form 32 extension/discharge and extended-date notices.
 - [ ] Add conditional Form 40/Form 41 non-service/alternative-service source records.
 - [ ] Preserve the Regulation 23(3)(a) original-order wording issue; do not collapse it into generic certified-copy service.
+
+### H — Regulation 23 source provenance (verification pending)
+
+- [x] Final-order source evidence ties document/artifact, Form 29/Form 30, order, court, judicial officer and case.
+- [x] Original warrant source evidence ties warrant, parent final order, court record and complainant service bundle.
+- [x] Service-return source evidence is route-specific for respondent and complainant events.
+- [x] Positive fixtures and wrong respondent event / wrong warrant identity regressions added.
+- [ ] Exact-head CI for `00140bbf33560b381779a274c370b574f42ce885`.
+- [ ] Add wrong Form 29/Form 30, issuing court/officer, service recipient and service-return artifact regressions.
+- [ ] Continue Regulation 24 Form 31/Form 32 and conditional Form 40/Form 41/Form 42 source provenance.
