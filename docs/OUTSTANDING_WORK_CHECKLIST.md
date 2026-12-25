@@ -2699,3 +2699,8 @@ The integrated section 17(1)(d) offence/penalty route now enforces the Act 15 de
 The first build found the integrated s 17(1) offence predicate preceded its versioned false-statement dependency. Moved the integrated block below the dependency without changing legal conditions. Corrected exact-head CI pending.
 
 The executable inventory found two integrated penalty examples still needed the version-aware offence dispatcher unfolded. Updated their simp sets without changing the offence predicate. Corrected exact-head CI pending.
+
+
+## Integrated section 17(1) offence and penalty route — accepted
+
+Exact-head full CI [51763297068](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51763297068) passed for code head `01bd409e43f30aa8099a8da0eb563850dc54098b`, including whitespace validation, proof-hole scan, Lake workspace resolution, full Lean build and executable model inventory. The integrated predicate now joins offence class, offence date, conviction history and penalty profile. It also preserves the paragraph (d) temporal boundary: original affidavit-only before 14 April 2023, Act 14 affidavit-only from 14 April 2023, and the Act 15 declaration alternative from 3 April 2024. Regressions cover the original/amended paragraph (a) penalty distinction, reject cross-class penalty substitution, and reject/accept declaration-only cases on 2/3 April 2024.
