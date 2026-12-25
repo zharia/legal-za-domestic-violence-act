@@ -701,7 +701,7 @@ def Section18BShelterStandardsComplete
     serviceScopes.all (fun scope =>
       standards.any (fun standard =>
         scope.shelterIdentity == standard.shelterIdentity &&
-          scope.serviceScopeIdentity == standard.serviceScopeIdentity)) = true)
+          scope.serviceScopeIdentity == standard.serviceScopeIdentity)) = true
 
 /-- Every shelter/scope pair has at least one specified minimum condition,
 with no orphan condition attached to another shelter or scope. -/
