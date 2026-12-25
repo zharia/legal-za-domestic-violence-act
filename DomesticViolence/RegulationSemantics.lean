@@ -3032,6 +3032,155 @@ def Regulation29Compliant (n : Regulation29FinalOrderNotification) : Prop :=
   n.bothServicesCompletedBeforeCapture ∧
   n.formAndBothReturnsCapturedOnICMS
 
+
+
+/-- Documentary provenance for Regulation 29's Form 37 notification to
+the area-relevant station commander and National Commissioner, the two
+separate Regulation 32 service returns, and the subsequent ICMS capture. -/
+structure Regulation29NotificationSourceEvidence where
+  form37DocumentIdentity : Nat
+  form37DocumentIdentityInCourtRecord : Nat
+  form37ArtifactIdentity : Nat
+  form37ArtifactIdentityInCourtRecord : Nat
+  finalOrderDocumentIdentity : Nat
+  finalOrderDocumentIdentityInCourtRecord : Nat
+  finalOrderArtifactIdentity : Nat
+  finalOrderArtifactIdentityInCourtRecord : Nat
+  stationNotificationArtifactIdentity : Nat
+  stationNotificationArtifactIdentityInServicePacket : Nat
+  commissionerNotificationArtifactIdentity : Nat
+  commissionerNotificationArtifactIdentityInServicePacket : Nat
+  stationReturnArtifactIdentity : Nat
+  stationReturnArtifactIdentityInICMS : Nat
+  commissionerReturnArtifactIdentity : Nat
+  commissionerReturnArtifactIdentityInICMS : Nat
+  stationReturnRecordIdentity : Nat
+  commissionerReturnRecordIdentity : Nat
+  icmsCaptureRecordIdentity : Nat
+  caseIdentity : Nat
+  caseIdentityInForm37 : Nat
+  caseIdentityInStationService : Nat
+  caseIdentityInCommissionerService : Nat
+  complainantIdentity : Nat
+  complainantIdentityInForm37 : Nat
+  respondentIdentity : Nat
+  respondentIdentityInForm37 : Nat
+  respondentIdentityInFinalOrder : Nat
+  finalOrderIdentity : Nat
+  finalOrderIdentityInForm37 : Nat
+  finalOrderIdentityInStationService : Nat
+  finalOrderIdentityInCommissionerService : Nat
+  stationCommanderIdentity : Nat
+  stationCommanderIdentityInForm37 : Nat
+  stationCommanderIdentityInService : Nat
+  policeStationIdentity : Nat
+  policeStationIdentityInForm37 : Nat
+  respondentAreaIdentity : Nat
+  respondentAreaIdentityInStationSelection : Nat
+  nationalCommissionerIdentity : Nat
+  nationalCommissionerIdentityInForm37 : Nat
+  nationalCommissionerIdentityInService : Nat
+  clerkIdentity : Nat
+  clerkIdentityInForm37 : Nat
+  clerkIdentityInStationService : Nat
+  clerkIdentityInCommissionerService : Nat
+  form37Identity : Nat
+  form37IdentityInStationService : Nat
+  form37IdentityInCommissionerService : Nat
+  protectionOrderIssueTimeHours : Nat
+  notificationTimeHours : Nat
+  stationServiceTimeHours : Nat
+  commissionerServiceTimeHours : Nat
+  icmsCaptureTimeHours : Nat
+  form37SourceOriginRecorded : Prop
+  form37AuthenticityAssessmentRecorded : Prop
+  finalOrderSourceOriginRecorded : Prop
+  finalOrderAuthenticityAssessmentRecorded : Prop
+  stationNotificationSourceOriginRecorded : Prop
+  commissionerNotificationSourceOriginRecorded : Prop
+  stationReturnSourceOriginRecorded : Prop
+  commissionerReturnSourceOriginRecorded : Prop
+  icmsCaptureSourceOriginRecorded : Prop
+  form37ArtifactMatchesCourtRecord : Prop
+  finalOrderArtifactMatchesCourtRecord : Prop
+  stationReturnMatchesServiceAndICMS : Prop
+  commissionerReturnMatchesServiceAndICMS : Prop
+
+def Regulation29NotificationSourceEvidenceLinked
+    (join : Regulation29FinalOrderNotification)
+    (source : Regulation29NotificationSourceEvidence) : Prop :=
+  Regulation29Compliant join ∧
+  0 < source.form37DocumentIdentity ∧
+  source.form37DocumentIdentity = source.form37DocumentIdentityInCourtRecord ∧
+  0 < source.form37ArtifactIdentity ∧
+  source.form37ArtifactIdentity = source.form37ArtifactIdentityInCourtRecord ∧
+  0 < source.finalOrderDocumentIdentity ∧
+  source.finalOrderDocumentIdentity = source.finalOrderDocumentIdentityInCourtRecord ∧
+  0 < source.finalOrderArtifactIdentity ∧
+  source.finalOrderArtifactIdentity = source.finalOrderArtifactIdentityInCourtRecord ∧
+  0 < source.stationNotificationArtifactIdentity ∧
+  source.stationNotificationArtifactIdentity =
+    source.stationNotificationArtifactIdentityInServicePacket ∧
+  0 < source.commissionerNotificationArtifactIdentity ∧
+  source.commissionerNotificationArtifactIdentity =
+    source.commissionerNotificationArtifactIdentityInServicePacket ∧
+  0 < source.stationReturnArtifactIdentity ∧
+  source.stationReturnArtifactIdentity = source.stationReturnArtifactIdentityInICMS ∧
+  0 < source.commissionerReturnArtifactIdentity ∧
+  source.commissionerReturnArtifactIdentity =
+    source.commissionerReturnArtifactIdentityInICMS ∧
+  0 < source.stationReturnRecordIdentity ∧
+  0 < source.commissionerReturnRecordIdentity ∧
+  source.stationReturnRecordIdentity ≠ source.commissionerReturnRecordIdentity ∧
+  0 < source.icmsCaptureRecordIdentity ∧
+  source.caseIdentity = join.identity.caseIdentity ∧
+  source.caseIdentity = source.caseIdentityInForm37 ∧
+  source.caseIdentity = source.caseIdentityInStationService ∧
+  source.caseIdentity = source.caseIdentityInCommissionerService ∧
+  source.complainantIdentity = join.identity.complainantIdentity ∧
+  source.complainantIdentity = source.complainantIdentityInForm37 ∧
+  source.respondentIdentity = join.identity.respondentIdentity ∧
+  source.respondentIdentity = source.respondentIdentityInForm37 ∧
+  source.respondentIdentity = source.respondentIdentityInFinalOrder ∧
+  source.finalOrderIdentity = join.identity.finalOrderIdentity ∧
+  source.finalOrderIdentity = source.finalOrderIdentityInForm37 ∧
+  source.finalOrderIdentity = source.finalOrderIdentityInStationService ∧
+  source.finalOrderIdentity = source.finalOrderIdentityInCommissionerService ∧
+  source.stationCommanderIdentity = join.identity.stationCommanderIdentity ∧
+  source.stationCommanderIdentity = source.stationCommanderIdentityInForm37 ∧
+  source.stationCommanderIdentity = source.stationCommanderIdentityInService ∧
+  source.policeStationIdentity = join.identity.policeStationIdentity ∧
+  source.policeStationIdentity = source.policeStationIdentityInForm37 ∧
+  source.respondentAreaIdentity = join.identity.respondentAreaIdentity ∧
+  source.respondentAreaIdentity = source.respondentAreaIdentityInStationSelection ∧
+  source.nationalCommissionerIdentity = join.identity.nationalCommissionerIdentity ∧
+  source.nationalCommissionerIdentity = source.nationalCommissionerIdentityInForm37 ∧
+  source.nationalCommissionerIdentity = source.nationalCommissionerIdentityInService ∧
+  source.clerkIdentity = join.identity.clerkIdentity ∧
+  source.clerkIdentity = source.clerkIdentityInForm37 ∧
+  source.clerkIdentity = source.clerkIdentityInStationService ∧
+  source.clerkIdentity = source.clerkIdentityInCommissionerService ∧
+  source.form37Identity = join.identity.form37Identity ∧
+  source.form37Identity = source.form37IdentityInStationService ∧
+  source.form37Identity = source.form37IdentityInCommissionerService ∧
+  source.protectionOrderIssueTimeHours = join.protectionOrderIssueTimeHours ∧
+  source.notificationTimeHours = join.notificationTimeHours ∧
+  source.stationServiceTimeHours ≤ source.icmsCaptureTimeHours ∧
+  source.commissionerServiceTimeHours ≤ source.icmsCaptureTimeHours ∧
+  source.form37SourceOriginRecorded ∧
+  source.form37AuthenticityAssessmentRecorded ∧
+  source.finalOrderSourceOriginRecorded ∧
+  source.finalOrderAuthenticityAssessmentRecorded ∧
+  source.stationNotificationSourceOriginRecorded ∧
+  source.commissionerNotificationSourceOriginRecorded ∧
+  source.stationReturnSourceOriginRecorded ∧
+  source.commissionerReturnSourceOriginRecorded ∧
+  source.icmsCaptureSourceOriginRecorded ∧
+  source.form37ArtifactMatchesCourtRecord ∧
+  source.finalOrderArtifactMatchesCourtRecord ∧
+  source.stationReturnMatchesServiceAndICMS ∧
+  source.commissionerReturnMatchesServiceAndICMS
+
 /-- Regulation 23 respondent service is a hand-service event under
 Regulation 32(1) or (2)(a)(i). Regulation 23(3)(a) expressly says the
 *original* final order is served. The generic Regulation 32 certified-copy
