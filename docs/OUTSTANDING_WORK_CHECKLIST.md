@@ -2889,3 +2889,8 @@ The s 4(4) child-to-application/record subject link and the separate Family Advo
 ### A5 weapon proof — second CI correction (25 December 2026)
 
 Run [51812779913](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51812779913) failed because the proof used the wrong equality in the dependent qualification predicate. The existential field now uses `rfl`; `WeaponThreatEvidenceQualified` receives the original case equation `hEvidence`. Corrected head `2d5009819e66618f71ee7932f74bc9a210fa2633`; exact-head full CI [51813216723](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51813216723) in progress.
+
+
+### A5 weapon proof — accepted (25 December 2026)
+
+Exact-head full CI [51813216723](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51813216723) passed at code head `2d5009819e66618f71ee7932f74bc9a210fa2633`, including the executable model inventory. `section18_weapon_threat_requires_dva_weapon` and `section18_no_weapon_threat_no_dva_weapon_evidence` are accepted. U-096 remains an independent legal interpretation question.
