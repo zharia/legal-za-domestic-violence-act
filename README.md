@@ -1596,3 +1596,6 @@ DBE's 2024/25 Annual Report records approval of draft s 18B directives, not fina
 
 
 **Section 10 temporal model accepted:** the opposition and merits version selectors now use the s 10 application date, not the underlying domestic-violence conduct date. Exact-head full CI [51773324420](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51773324420) passed, including the executable model inventory. Transitional treatment of applications pending across 14 April 2023 remains open for independent legal review.
+
+
+**Section 3 arrest execution (25 December 2026):** the s 3 arrest-authority model is now separately linked to CPA s 39(1)–(2) execution and Constitution s 35(1)(a)–(c) safeguards, with officer/respondent/incident continuity. This does not yet cover CPA s 49/s 50 or Constitution s 35(1)(d)–(f)/s 35(2); exact-head CI is pending. See [source note](source/section-3-arrest-execution-cpa-s39-constitutional-s35-2026-12-25.md).
