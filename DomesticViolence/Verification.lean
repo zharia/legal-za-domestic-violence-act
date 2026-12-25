@@ -30152,11 +30152,13 @@ def section3TestCPA50PostArrestFacts : CPA50PostArrestProcedureFacts :=
         broughtByEndOfNextCourtDay := False } }
     firstAppearance := {
       firstAppearanceOccurred := True
+      arrestedInRespectOfOffence := True
       firstAppearanceMinutesAfterMidnight := 600
       charged := True
       entitledToApplyForBail := True
       reasonForFurtherDetentionGivenByCourt := False
-      releasedIfNeitherChargedNorInformed := False } }
+      releasedIfNeitherChargedNorInformed := False
+      entitledToAdjudicationUponCauseOfArrest := False } }
 
 def section3TestConstitutionSection35PostArrestFacts :
     ConstitutionSection35PostArrestFacts :=
