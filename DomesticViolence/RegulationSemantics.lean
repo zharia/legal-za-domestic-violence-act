@@ -1321,6 +1321,146 @@ def Regulation21Compliant (l : Regulation21ProviderList) : Prop :=
   l.providerListAvailableOnCommunicationsDepartmentInternalWebsite ∧
   l.communicationsDGEmailsOrHandDeliversListToJusticeDG
 
+
+
+inductive Regulation21DistributionMode
+  | email
+  | handDelivery
+  deriving DecidableEq, Repr
+
+structure Regulation21ProviderListIdentityLink where
+  providerIdentity : Nat
+  providerListVersionIdentity : Nat
+  communicationsDirectorGeneralIdentity : Nat
+  justiceDirectorGeneralIdentity : Nat
+  websiteIdentity : Nat
+  changeNoticeIdentity : Option Nat
+
+structure Regulation21ProviderListJoin where
+  duties : Regulation21ProviderList
+  identity : Regulation21ProviderListIdentityLink
+
+def Regulation21ProviderListIdentityLinked
+    (join : Regulation21ProviderListJoin) : Prop :=
+  0 < join.identity.providerIdentity ∧
+  0 < join.identity.providerListVersionIdentity ∧
+  0 < join.identity.communicationsDirectorGeneralIdentity ∧
+  0 < join.identity.justiceDirectorGeneralIdentity ∧
+  0 < join.identity.websiteIdentity ∧
+  (join.duties.providerParticularsChanged →
+    join.identity.changeNoticeIdentity.isSome) ∧
+  (¬ join.duties.providerParticularsChanged →
+    join.identity.changeNoticeIdentity.isNone)
+
+def Regulation21ProviderListJoinCompliant
+    (join : Regulation21ProviderListJoin) : Prop :=
+  Regulation21Compliant join.duties ∧
+  Regulation21ProviderListIdentityLinked join
+
+/-- Operational source provenance for the actual list version, publication
+capture, conditional provider change notice and the Communications DG's
+distribution to the Justice DG. Communications and Justice DG identities
+remain distinct. -/
+structure Regulation21ProviderListSourceEvidence where
+  listDocumentIdentity : Nat
+  listDocumentIdentityInPublication : Nat
+  listArtifactIdentity : Nat
+  listArtifactIdentityInPublication : Nat
+  publicationArtifactIdentity : Nat
+  publicationArtifactIdentityInWebsiteCapture : Nat
+  websiteCaptureRecordIdentity : Nat
+  distributionRecordIdentity : Nat
+  distributionMode : Regulation21DistributionMode
+  emailArtifactIdentity : Option Nat
+  handDeliveryAcknowledgementIdentity : Option Nat
+  changeNoticeDocumentIdentity : Option Nat
+  changeNoticeArtifactIdentity : Option Nat
+  changeNoticeRecordIdentity : Option Nat
+  providerIdentity : Nat
+  providerIdentityInList : Nat
+  providerListVersionIdentity : Nat
+  providerListVersionIdentityInPublication : Nat
+  communicationsDirectorGeneralIdentity : Nat
+  communicationsDirectorGeneralIdentityInChangeNotice : Option Nat
+  communicationsDirectorGeneralIdentityInDistribution : Nat
+  justiceDirectorGeneralIdentity : Nat
+  justiceDirectorGeneralIdentityInDistribution : Nat
+  websiteIdentity : Nat
+  websiteIdentityInCapture : Nat
+  listSourceOriginRecorded : Prop
+  listAuthenticityAssessmentRecorded : Prop
+  publicationSourceOriginRecorded : Prop
+  publicationAuthenticityAssessmentRecorded : Prop
+  websiteCaptureSourceOriginRecorded : Prop
+  distributionSourceOriginRecorded : Prop
+  changeNoticeSourceOriginRecorded : Prop
+  changeNoticeAuthenticityAssessmentRecorded : Prop
+  listArtifactMatchesPublication : Prop
+  publicationArtifactMatchesWebsiteCapture : Prop
+  distributionArtifactMatchesChosenMode : Prop
+  changeNoticeMatchesProviderAndList : Prop
+
+def Regulation21ProviderListSourceEvidenceLinked
+    (join : Regulation21ProviderListJoin)
+    (source : Regulation21ProviderListSourceEvidence) : Prop :=
+  Regulation21ProviderListJoinCompliant join ∧
+  0 < source.listDocumentIdentity ∧
+  source.listDocumentIdentity = source.listDocumentIdentityInPublication ∧
+  0 < source.listArtifactIdentity ∧
+  source.listArtifactIdentity = source.listArtifactIdentityInPublication ∧
+  0 < source.publicationArtifactIdentity ∧
+  source.publicationArtifactIdentity =
+    source.publicationArtifactIdentityInWebsiteCapture ∧
+  0 < source.websiteCaptureRecordIdentity ∧
+  0 < source.distributionRecordIdentity ∧
+  source.providerIdentity = join.identity.providerIdentity ∧
+  source.providerIdentity = source.providerIdentityInList ∧
+  source.providerListVersionIdentity =
+    join.identity.providerListVersionIdentity ∧
+  source.providerListVersionIdentity =
+    source.providerListVersionIdentityInPublication ∧
+  source.communicationsDirectorGeneralIdentity =
+    join.identity.communicationsDirectorGeneralIdentity ∧
+  source.communicationsDirectorGeneralIdentity =
+    source.communicationsDirectorGeneralIdentityInDistribution ∧
+  source.justiceDirectorGeneralIdentity =
+    join.identity.justiceDirectorGeneralIdentity ∧
+  source.justiceDirectorGeneralIdentity =
+    source.justiceDirectorGeneralIdentityInDistribution ∧
+  source.websiteIdentity = join.identity.websiteIdentity ∧
+  source.websiteIdentity = source.websiteIdentityInCapture ∧
+  source.listSourceOriginRecorded ∧
+  source.listAuthenticityAssessmentRecorded ∧
+  source.publicationSourceOriginRecorded ∧
+  source.publicationAuthenticityAssessmentRecorded ∧
+  source.websiteCaptureSourceOriginRecorded ∧
+  source.distributionSourceOriginRecorded ∧
+  source.listArtifactMatchesPublication ∧
+  source.publicationArtifactMatchesWebsiteCapture ∧
+  source.distributionArtifactMatchesChosenMode ∧
+  (match source.distributionMode with
+   | .email =>
+       source.emailArtifactIdentity.isSome ∧
+       source.handDeliveryAcknowledgementIdentity.isNone
+   | .handDelivery =>
+       source.handDeliveryAcknowledgementIdentity.isSome ∧
+       source.emailArtifactIdentity.isNone) ∧
+  (join.duties.providerParticularsChanged →
+    (source.changeNoticeDocumentIdentity.isSome ∧
+     source.changeNoticeArtifactIdentity.isSome ∧
+     source.changeNoticeRecordIdentity.isSome ∧
+     source.changeNoticeDocumentIdentity = join.identity.changeNoticeIdentity ∧
+     source.changeNoticeSourceOriginRecorded ∧
+     source.changeNoticeAuthenticityAssessmentRecorded ∧
+     source.changeNoticeMatchesProviderAndList ∧
+     source.communicationsDirectorGeneralIdentityInChangeNotice =
+       some join.identity.communicationsDirectorGeneralIdentity)) ∧
+  (¬ join.duties.providerParticularsChanged →
+    (source.changeNoticeDocumentIdentity.isNone ∧
+     source.changeNoticeArtifactIdentity.isNone ∧
+     source.changeNoticeRecordIdentity.isNone ∧
+     source.communicationsDirectorGeneralIdentityInChangeNotice.isNone))
+
 /-- Regulation 22: State tariff refund order uses Form 28. -/
 structure Regulation22StateTariffRefund where
   refundOrderMade : Prop
