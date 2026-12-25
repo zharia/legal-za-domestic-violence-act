@@ -30336,17 +30336,17 @@ def section3TestConstitutionalDetentionRightsLink :
       rightToChooseAndConsultLegalPractitionerRespected := True
       legalPractitionerRightPromptlyExplained := True
       substantialInjusticeWouldOtherwiseResultWithoutLegalAid := False
-      stateLegalPractitionerAssignedWhenRequired := False
+      stateLegalPractitionerAssignedAtStateExpenseWhenRequired := False
       stateLegalAidRightPromptlyExplainedWhenRequired := False
       canChallengeLawfulnessInPersonBeforeCourt := True
       detentionUnlawful := False
       releasedIfDetentionUnlawful := False
       conditionsConsistentWithHumanDignity := True
       exerciseProvided := True
-      adequateAccommodationProvided := True
-      adequateNutritionProvided := True
-      readingMaterialProvided := True
-      medicalTreatmentProvided := True
+      adequateAccommodationProvidedAtStateExpense := True
+      adequateNutritionProvidedAtStateExpense := True
+      readingMaterialProvidedAtStateExpense := True
+      medicalTreatmentProvidedAtStateExpense := True
       communicationWithSpouseOrPartner := True
       visitsFromSpouseOrPartner := True
       communicationWithNextOfKin := True
@@ -30389,7 +30389,7 @@ example : ¬ ConstitutionSection35DetentionRightsCompliant
 /-- The minimum humane-detention conditions include medical treatment. -/
 example : ¬ ConstitutionSection35DetentionRightsCompliant
     { section3TestConstitutionalDetentionRightsLink.rights with
-      medicalTreatmentProvided := False } := by
+      medicalTreatmentProvidedAtStateExpense := False } := by
   simp [ConstitutionSection35DetentionRightsCompliant,
     section3TestConstitutionalDetentionRightsLink]
 
