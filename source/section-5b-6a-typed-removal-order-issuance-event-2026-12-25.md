@@ -23,3 +23,8 @@ Retained the original-order and variation positive cases and the wrong-communica
 ## Evidentiary boundary
 
 The typed event is a structured representation, not proof that the underlying court order is authentic, was validly served, or contains the asserted terms. Those matters still require instrument-level provenance and service evidence. A further refinement should model the operative terms of a variation explicitly rather than relying only on its parent-order identity and issuance status.
+
+
+## Variation instrument refinement
+
+Added `Section5BRemovalOrderVariationEvent` with its own instrument identity, parent-order identity, original and operative removal-terms identities, issuance status and set-aside status. The event-linked predicate now requires the variation to point to the original issuance event, the operative order identity to match the variation instrument, and the terms used by the compliance assessment to match the variation's operative terms. Original-order cases instead require the original terms identity and no variation event. Regressions now include a valid variation, wrong parent, mismatched operative terms and set-aside. Exact-head CI pending.
