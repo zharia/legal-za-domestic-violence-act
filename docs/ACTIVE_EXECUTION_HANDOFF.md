@@ -1237,3 +1237,6 @@ Added a first typed model for failure to comply with an original s 5B(6)(a) remo
 ## 25 December 2026 — active subsection 5B(11)(c) event-identity join
 
 Added `Section5BRemovalCommandEventIdentityLink` in `DomesticViolence/ElectronicCommunications.lean`. It joins the original order/provider nexus to the s 17(3) compliance assessment and enforces operative-order, communication, provider and recipient continuity; variations must point to the original order and must not be set-asides. Regressions cover original and variation paths plus mismatched communication/provider/variation parent. Exact-head CI pending. If accepted, next refine the original order-issuance record into a first-class typed event (not detached identity tokens), then audit the statutory source and evidence provenance across s 5B(11)(a)-(d).
+
+
+**Section 5B(11)(c) event-identity increment accepted:** exact-head full CI [51838332549](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51838332549) passed for code head `bcb00805c296823c70444a4cd5343ff8d6046e7b`, including executable model inventory. The next refinement is to replace detached order/communication identity tokens with a first-class typed order-issuance event; then tie variation terms and service evidence to that event and complete provenance checks across s 5B(11)(a)-(d).
