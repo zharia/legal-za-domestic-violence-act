@@ -5823,6 +5823,130 @@ def Regulation22RefundOrderJoinCompliant
   (j.refund.refundOrderMade →
     Regulation22RefundOrderDetailsCompliant j.details)
 
+
+
+/-- Source provenance for Form 28, the State payment order and the actual
+State payment to the provider. A later refund transaction/receipt is
+optional evidence: a refund order is not itself proof that repayment has
+already occurred. -/
+structure Regulation22RefundOrderSourceEvidence where
+  form28DocumentIdentity : Nat
+  form28DocumentIdentityInCourtRecord : Nat
+  form28ArtifactIdentity : Nat
+  form28ArtifactIdentityInCourtRecord : Nat
+  form28IdentityInDocument : Nat
+  statePaymentOrderDocumentIdentity : Nat
+  statePaymentOrderDocumentIdentityInCourtRecord : Nat
+  statePaymentOrderArtifactIdentity : Nat
+  statePaymentOrderArtifactIdentityInCourtRecord : Nat
+  statePaymentOrderIdentityInDocument : Nat
+  statePaymentDocumentIdentity : Nat
+  statePaymentDocumentIdentityInPaymentRecord : Nat
+  statePaymentArtifactIdentity : Nat
+  statePaymentArtifactIdentityInPaymentRecord : Nat
+  statePaymentIdentityInDocument : Nat
+  statePaymentRecordIdentity : Nat
+  caseReferenceInOrder : String
+  caseReferenceInStatePayment : String
+  applicationIdentityInOrder : Nat
+  applicationIdentityInStatePayment : Nat
+  statePaymentIdentity : Nat
+  statePaymentIdentityInOrder : Nat
+  statePaymentIdentityInPaymentRecord : Nat
+  statePaymentOrderIdentity : Nat
+  statePaymentOrderIdentityInRefundOrder : Nat
+  providerIdentityInStatePayment : Nat
+  providerIdentityInPaymentRecord : Nat
+  statePaidAmountCents : Nat
+  statePaidAmountCentsInPaymentRecord : Nat
+  refundAmountCents : Nat
+  refundAmountCentsInOrder : Nat
+  refundDecision : Regulation22RefundDecision
+  refundDecisionInOrder : Regulation22RefundDecision
+  refundRecipientIdentityInOrder : Nat
+  refundPaymentObserved : Prop
+  refundPaymentRecordIdentity : Option Nat
+  refundPaymentArtifactIdentity : Option Nat
+  refundPaymentAmountCents : Option Nat
+  refundPaymentRecipientIdentity : Option Nat
+  orderSourceOriginRecorded : Prop
+  orderAuthenticityAssessmentRecorded : Prop
+  statePaymentOrderSourceOriginRecorded : Prop
+  statePaymentOrderAuthenticityAssessmentRecorded : Prop
+  statePaymentSourceOriginRecorded : Prop
+  statePaymentAuthenticityAssessmentRecorded : Prop
+  refundPaymentSourceOriginRecorded : Prop
+  refundPaymentAuthenticityAssessmentRecorded : Prop
+  form28ArtifactMatchesCourtRecord : Prop
+  statePaymentOrderArtifactMatchesCourtRecord : Prop
+  statePaymentArtifactMatchesPaymentRecord : Prop
+  refundPaymentMatchesOrderAndRecipient : Prop
+
+def Regulation22RefundOrderSourceEvidenceLinked
+    (join : Regulation22RefundOrderJoin)
+    (source : Regulation22RefundOrderSourceEvidence) : Prop :=
+  Regulation22RefundOrderJoinCompliant join ∧
+  0 < source.form28DocumentIdentity ∧
+  source.form28DocumentIdentity = source.form28DocumentIdentityInCourtRecord ∧
+  0 < source.form28ArtifactIdentity ∧
+  source.form28ArtifactIdentity = source.form28ArtifactIdentityInCourtRecord ∧
+  source.form28IdentityInDocument = source.form28DocumentIdentity ∧
+  0 < source.statePaymentOrderDocumentIdentity ∧
+  source.statePaymentOrderDocumentIdentity =
+    source.statePaymentOrderDocumentIdentityInCourtRecord ∧
+  0 < source.statePaymentOrderArtifactIdentity ∧
+  source.statePaymentOrderArtifactIdentity =
+    source.statePaymentOrderArtifactIdentityInCourtRecord ∧
+  source.statePaymentOrderIdentityInDocument = join.details.statePaymentOrderIdentity ∧
+  0 < source.statePaymentDocumentIdentity ∧
+  source.statePaymentDocumentIdentity = source.statePaymentDocumentIdentityInPaymentRecord ∧
+  0 < source.statePaymentArtifactIdentity ∧
+  source.statePaymentArtifactIdentity = source.statePaymentArtifactIdentityInPaymentRecord ∧
+  source.statePaymentIdentityInDocument = join.details.statePaymentIdentity ∧
+  0 < source.statePaymentRecordIdentity ∧
+  source.caseReferenceInOrder = join.details.caseReferenceInOrder ∧
+  source.caseReferenceInStatePayment = join.details.caseReferenceInStatePayment ∧
+  source.applicationIdentityInOrder = join.details.applicationIdentityInOrder ∧
+  source.applicationIdentityInStatePayment = join.details.applicationIdentityInStatePayment ∧
+  source.statePaymentIdentity = join.details.statePaymentIdentity ∧
+  source.statePaymentIdentityInOrder = join.details.statePaymentIdentityInOrder ∧
+  source.statePaymentIdentityInPaymentRecord = join.details.statePaymentIdentity ∧
+  source.statePaymentOrderIdentity = join.details.statePaymentOrderIdentity ∧
+  source.statePaymentOrderIdentityInRefundOrder =
+    join.details.statePaymentOrderIdentityInRefundOrder ∧
+  source.providerIdentityInStatePayment = join.details.providerIdentityInStatePayment ∧
+  source.providerIdentityInPaymentRecord = join.details.providerIdentityInPaymentRecord ∧
+  source.statePaidAmountCents = join.details.statePaidAmountCents ∧
+  source.statePaidAmountCentsInPaymentRecord = join.details.statePaidAmountCents ∧
+  source.refundAmountCents = join.details.refundAmountCents ∧
+  source.refundAmountCentsInOrder = join.details.refundAmountCents ∧
+  source.refundDecision = join.details.refundDecision ∧
+  source.refundDecisionInOrder = join.details.refundDecision ∧
+  source.refundRecipientIdentityInOrder = join.details.refundRecipientIdentityInOrder ∧
+  source.orderSourceOriginRecorded ∧
+  source.orderAuthenticityAssessmentRecorded ∧
+  source.statePaymentOrderSourceOriginRecorded ∧
+  source.statePaymentOrderAuthenticityAssessmentRecorded ∧
+  source.statePaymentSourceOriginRecorded ∧
+  source.statePaymentAuthenticityAssessmentRecorded ∧
+  source.form28ArtifactMatchesCourtRecord ∧
+  source.statePaymentOrderArtifactMatchesCourtRecord ∧
+  source.statePaymentArtifactMatchesPaymentRecord ∧
+  (source.refundPaymentObserved →
+    (source.refundPaymentRecordIdentity.isSome ∧
+     source.refundPaymentArtifactIdentity.isSome ∧
+     source.refundPaymentAmountCents = some join.details.refundAmountCents ∧
+     source.refundPaymentRecipientIdentity =
+       some join.details.refundRecipientIdentityInOrder ∧
+     source.refundPaymentSourceOriginRecorded ∧
+     source.refundPaymentAuthenticityAssessmentRecorded ∧
+     source.refundPaymentMatchesOrderAndRecipient)) ∧
+  (¬ source.refundPaymentObserved →
+    (source.refundPaymentRecordIdentity.isNone ∧
+     source.refundPaymentArtifactIdentity.isNone ∧
+     source.refundPaymentAmountCents.isNone ∧
+     source.refundPaymentRecipientIdentity.isNone))
+
 theorem regulation32_return_deadline_is_24_hours
     (r : Regulation32ServiceReturn)
     (h : Regulation32ReturnCompliant r)
