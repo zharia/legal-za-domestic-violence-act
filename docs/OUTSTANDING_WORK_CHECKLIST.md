@@ -3260,3 +3260,14 @@ Run [51854539506](https://github.com/zharia/legal-za-domestic-violence-act/actio
 ### F — Form 18 response timestamp and court-day calendar
 
 <badge>Accepted</badge> Exact-head full CI [51854827630](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51854827630) passed for `f30df15165eef57571391293fdfb5fcd9396ee74`. The renamed timely-furnishing proposition, response timestamp/court-record copies, same-service-date calendar anchor and five/valid-extension-ten-day calculation are verified. The Form 19/Form 22 source types compile but still require scenario fixtures and regression proofs.
+
+
+### F — Form 19/Form 22 documentary source join (verification pending)
+
+- [x] Define Form 19 application source evidence with court artifact, ICMS/court submission, direction/provider/case/application identity and explicit origin/authenticity inputs.
+- [x] Define Form 22 outcome/service source evidence with court artifact, application/outcome/direction/provider/case and service-event/return identities.
+- [x] Compose both with the existing Regulation 19-to-32 service join; preserve requested-relief identity.
+- [x] Add positive packet fixture and wrong Form 22 artifact negative regression.
+- [ ] Obtain exact-head CI for `e050f59d5a99223ac1a90ff1f1433d9f1c28b9ab`; full Lean build and executable inventory must pass.
+- [ ] Add negative regressions for wrong application, direction/provider, service event and relief mismatch.
+- [ ] Extend the s 5B(11)(a) documentary packet to carry this source join and the operative extension decision into the deadline assessment.
