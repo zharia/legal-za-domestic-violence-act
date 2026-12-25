@@ -46,3 +46,10 @@ The record must also preserve the distinction between evidence that supports an 
 ## 5. Disposition
 
 U-087 remains **OPEN**. The consumer-link implementation is verified, but provenance, authentication, admissibility and judicial assessment have not been formalised. This audit narrows the implementation plan and prevents accidental promotion of audit metadata into statutory elements. Independent South African legal review remains necessary for the admissibility/assessment boundary.
+
+
+## Final DVA-scope disposition — 25 December 2026
+
+The DVA-specific lifecycle in this audit is now represented and verified. Section 4(6) preserves the permissive supporting-affidavit route; s 4(7)(a)–(b) separates repository capture from immediate submission and binds the complete captured supporting-affidavit identity set to the ordinary-route submission; s 5(1) preserves discretionary receipt, oral/affidavit forms, initial-consideration stage and same-item record inclusion; s 6(1A)/s 6(2) distinguish prior s 5(1) evidence from further hearing evidence and bind the latter to its own direction/adduction/record stage. Exact-head full CI passed at `c1b62083e1c1bb651caaece514ba234387de0f83` in [run 51675417813](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51675417813), including executable model inventory.
+
+**Scope decision:** do not add authentication, admissibility, evidential weight, truth or final-merits predicates as if they were elements imposed by these DVA provisions. The audit has not identified a DVA source requiring those additional predicates. The model explicitly avoids inferring those matters from document identity, receipt or record inclusion. They remain external legal/factual matters and are not a reason to expand this DVA formalisation into a general law-of-evidence model. U-087 is therefore resolved for the DVA statutory lifecycle. U-082 remains open for the separate real-world document-universe, repository/directive and s 6A commencement boundaries.
