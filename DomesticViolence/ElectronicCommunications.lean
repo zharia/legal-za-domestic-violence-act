@@ -848,7 +848,8 @@ example : Section5BRemovalCommandEventIdentityLinked
       assessment := {
         section5BOriginalRemovalFailureFixture with
         commandSource := .variationOrderUnder5B6d
-        variationIssued := True }
+        variationIssued := True
+        orderIdentity := 402 }
       operativeOrderIdentity := 402
       variationParentOrderIdentity := 401 } := by
   simp [Section5BRemovalCommandEventIdentityLinked,
