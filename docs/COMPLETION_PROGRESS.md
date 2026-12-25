@@ -7523,3 +7523,8 @@ Exact-head full CI [51861016427](https://github.com/zharia/legal-za-domestic-vio
 ### Regulation 31 Form 39 outcome/forwarding provenance — verification pending
 
 Added `Regulation31NoticeSourceEvidenceLinked` over the end-to-end Regulation 30–31 workflow. It ties the Form 39 court record to separate complainant and respondent forwarded-copy documents/artifacts and forwarding records, with continuity for case, application, complainant, respondent, applicant, protection order, Form 39 and clerk. The two party-forwarding records must be distinct. Positive and negative fixtures cover substituted respondent-copy artifact, wrong respondent identity and forwarding-record aliasing. Predicate commit `2e5512d3df5cacaec4279600b6e65eab3de28905`; fixture/test commit `9c73af661b02868d0c0c3ae03537b6196e43ed74`; exact-head runs [51861317770](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51861317770) and pending follow-up.
+
+
+### Accepted Regulation 30 Form 38 application provenance — 26 December 2026
+
+Exact-head full CI [51861155604](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51861155604) passed for the source predicate, and [51861191125](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51861191125) passed for the positive fixture and negative artifact/recipient/record-alias regressions. The Form 38 clerk-record and other-party forwarding evidence is accepted.
