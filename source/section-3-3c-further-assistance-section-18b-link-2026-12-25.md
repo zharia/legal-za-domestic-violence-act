@@ -2,7 +2,7 @@
 
 **Date:** 25 December 2026  
 **Scope:** DVA s 3(3)(c), read with s 18B(1)–(3)  
-**Implementation:** `DomesticViolence/WholeAct.lean` — `Section3FurtherAssistanceDirectiveLink` and `Section3FurtherAssistanceDirectiveLinkedCompliant`.
+**Implementation:** `DomesticViolence/DepartmentalDirectives.lean` — `Section3FurtherAssistanceDirectiveLink` and `Section3FurtherAssistanceDirectiveLinkedCompliant`.
 
 ## Semantic distinction
 
@@ -28,4 +28,4 @@ External final-directive, Gazette, parliamentary-submission and consultation evi
 
 ## Verification status
 
-The code increment is committed directly to `main`. Exact-head full CI, including Lean build and executable model inventory, is required before acceptance. No successful CI result is claimed in this note.
+The implementation commit `e06607deee1d4a90bab56bd2a5cb3286e82d8e44` passed exact-head full CI [51776486409](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51776486409), including the Lean build and executable model inventory. Subsequent verification regressions for positive event/directive linkage, missing event delivery, and directive-set mismatch were added in commit `ff2463db203fc9ce7d11ef2f487567369e33763e`; their exact-head CI [51788071228](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51788071228) is queued and acceptance of those tests is pending.
