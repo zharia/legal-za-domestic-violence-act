@@ -6,6 +6,17 @@
 
 ## Current result
 
+## 25 December 2026 — section 3 arrest-assessment support audit
+
+A theorem-level audit found that the s 3(1) and s 3(2) arrest predicates required a positive suspicion/belief finding and the correct peace-officer decision-maker, but omitted the generic assessment's supported-evidence basis. A bare positive proposition could therefore pass with no identified source, no facts available at the decision and no relevant-factor consideration.
+
+Both arrest routes now require `OpenTexturedEvidenceBasis.Supported` for their respective assessment. The shared support predicate does not require reasons to be recorded, and this increment does not invent such a statutory duty. The discretionary suspicion route and mandatory reasonable-belief route remain distinct. Added negative regressions for unsupported positive assertions and strengthened the projection theorems.
+
+This is an evidence-support control over the formal record, not a closed legal definition of reasonableness. Human assessment and independent legal review remain necessary.
+
+Source note: `source/section-3-assistance-arrest-actor-continuity-2026-12-25.md`. Exact-head full CI pending.
+
+
 ## 25 December 2026 — section 3 incident-continuity audit
 
 Extended the section 3(3)-to-arrest cross-record join. The earlier implementation required the same peace officer and a qualifying subsection (1) or (2) arrest route, but it could still pair an assistance record from one incident with an arrest record from another incident attended by that officer.
