@@ -1248,3 +1248,6 @@ Added `Section5BRemovalCommandEventIdentityLink` in `DomesticViolence/Electronic
 
 
 **First-class s 5B(6)(a) issuance event accepted:** exact-head full CI [51838970977](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51838970977) passed for code head `46784a94c713f00da97eb073632e4b7d9b88e7c4`, including executable model inventory. Next refinement: represent a s 5B(6)(d) variation as a typed instrument with its own operative terms and parent-order reference, and bind the assessed compliance terms to that variation. Then continue provenance/service audit across s 5B(11)(a)-(d).
+
+
+**Active s 5B(6)(d) variation refinement:** `Section5BRemovalOrderVariationEvent` now records the original parent order, variation instrument identity, original and operative removal terms, issuance and set-aside status. The s 5B(11)(c) event-linked predicate binds the terms assessed for compliance to the variation. Regressions cover valid variation, wrong parent, wrong terms and set-aside. Exact-head CI pending. Next: tie variation/service evidence to source documents and add explicit event chronology where the statute requires it.
