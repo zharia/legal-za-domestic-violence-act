@@ -6756,3 +6756,8 @@ Validated the next section 1 definition-parent candidate, “official in the emp
 ## 25 December 2026 — B1 section 1 peace-officer parent validation
 
 Validated the retained section 1 definition of “peace officer” as one unnumbered parent at current working-text line 458, with no child units. The original Act 116/1998 Gazette page image (GG 19537, printed p. 6, s 1(xxii)) confirms the one-sentence reference to s 1 of the Criminal Procedure Act 1977; Act 14/2021 s 2 retains it without substantive amendment. The CPA definition and appointment categories remain external. Updated the nested register, locator ledger and identity crosswalk; no Lean code changed. Source: `source/b1-primary-source-reconciliation-section-1-peace-officer-2026-12-25.md`. Ten section 1 parent candidates remain.
+
+
+## 25 December 2026 — B1 section 1 prescribed parent validation
+
+Validated the retained section 1 definition of “prescribed” as one unnumbered parent at current working-text line 482, with no child units. The original Act 116/1998 Gazette page image (GG 19537, printed p. 6, s 1(xxi)) confirms the one-sentence reference to regulations made under s 19; Act 14/2021 s 2 retains it. This internal cross-reference does not itself prescribe any regulation. Updated the nested register and locator ledger; no Lean code changed. Source: `source/b1-primary-source-reconciliation-section-1-prescribed-2026-12-25.md`. Nine section 1 parent candidates remain.
