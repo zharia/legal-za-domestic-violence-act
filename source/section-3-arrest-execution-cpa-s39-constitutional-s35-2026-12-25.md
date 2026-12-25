@@ -1,7 +1,7 @@
 # Section 3 arrest execution — CPA section 39 and Constitution section 35(1)(a)–(c)
 
 **Date:** 25 December 2026  
-**Status:** CPA s 39(1)–(2) and Constitution s 35(1)(a)–(c) passed exact-head full CI [51789538373](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51789538373). The expanded arrest/custody/bail implementation is pending exact-head CI. The subsequent s 39(3), s 49, s 50, s 35(1)(d)–(f) and s 35(2) extension is committed on `main` at `7819c7f2de4b4af15fb6035b760704ba9fc71be5`; exact-head full CI [51791878504](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51791878504) is queued for the latest Schedule 6 forum and postponement extension.
+**Status:** CPA s 39(1)–(2) and Constitution s 35(1)(a)–(c) passed exact-head full CI [51789538373](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51789538373). The expanded arrest/custody/bail implementation through CPA s 60(2B) passed exact-head full CI [6694 / 51793396603](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51793396603) for code head `fdbc79551c72abd67a69f14ae4420ea35d6f5f3f`. The subsequent s 39(3), s 49, s 50, s 35(1)(d)–(f) and s 35(2) extension is committed on `main` at `7819c7f2de4b4af15fb6035b760704ba9fc71be5`; exact-head full CI [51791878504](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51791878504) is queued for the latest Schedule 6 forum and postponement extension.
 
 ## Primary sources
 
