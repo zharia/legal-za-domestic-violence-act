@@ -23,4 +23,4 @@ This is a class-definition link, not a claim that every clerk has failed to comp
 
 ## Verification
 
-Exact-head full CI pending.
+**Accepted:** exact-head full CI passed in [run 51747870571](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51747870571) for code head `abdc8688fa8350ecf3d2ba24d4623ab2a4ecf6c0`, including whitespace, proof-hole, Lake workspace, full Lean build and executable model inventory.

@@ -1,5 +1,13 @@
 ## Latest formalisation increment — section 18A(3) defined clerk disciplinary class (25 December 2026)
 
+The section 18A(3) disciplinary coverage class is now required to be equivalent to the DVA's defined "clerk of the court" class, including an assistant clerk appointed under Magistrates' Courts Act s 13. This is a class-level definition link, not a claim that any clerk has committed non-compliance. Disciplinary adequacy remains an open-textured evaluation; no sanctions or procedures are invented.
+
+**Accepted:** exact-head full CI passed in [run 51747870571](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51747870571) for code head `abdc8688fa8350ecf3d2ba24d4623ab2a4ecf6c0`, including whitespace, proof-hole, Lake workspace, full Lean build and executable model inventory.
+
+Source note: [section 18A(3) defined clerk disciplinary class](source/section-18a-3-defined-clerk-discipline-class-2026-12-25.md).
+
+## Previous formalisation increment — section 18A(3) defined clerk disciplinary class (25 December 2026)
+
 The section 18A(3) disciplinary coverage class is now required to be equivalent to the DVA's defined "clerk of the court" class, including an assistant clerk appointed under Magistrates' Courts Act s 13. This is a class-level definition link, not a claim that any clerk has committed non-compliance. Disciplinary adequacy remains an open-textured evaluation; no sanctions or procedures are invented. Exact-head full CI pending.
 
 Source note: [section 18A(3) defined clerk disciplinary class](source/section-18a-3-defined-clerk-discipline-class-2026-12-25.md).
