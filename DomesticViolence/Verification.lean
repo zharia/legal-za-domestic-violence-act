@@ -30794,4 +30794,157 @@ example : CPA50PostArrestProcedureCompliant
     CPA50Schedule6BailForumCompliant, CPA50BailPostponementCompliant,
     section3TestCPA50PostArrestFacts]
 
+
+/-! ## CPA s 60 and s 68: DVA-related bail interfaces -/
+
+def section3TestCPASection60BailLink : Section3CPASection60BailLink :=
+  { execution := section3TestArrestExecutionLink
+    safety := {
+      accusedIdentity := 44
+      preTrialServicesReportAvailable := True
+      preTrialServicesReportConsidered := True
+      complainantSafetyViewAvailable := True
+      complainantSafetyViewConsidered := True }
+    schedule6 := {
+      accusedIdentity := 44
+      chargedWithSchedule6Offence := True
+      reasonableOpportunityToAdduceEvidence := True
+      accusedAdducedEvidence := True
+      evidenceSatisfiesExceptionalCircumstances := True
+      exceptionalCircumstancesInInterestsOfJusticePermitRelease := True
+      bailGranted := True }
+    dvaRiskFactors := {
+      accusedIdentity := 44
+      pastConductShowsDispositionToOffendAgainstPersonInDomesticRelationship := True
+      pastConductShowsDispositionToCommitDVASection17_1aOffence := False
+      courtTakesDomesticRelationshipDispositionIntoAccount := False
+      courtTakesSection17_1aDispositionIntoAccount := False } }
+
+example : Section3CPASection60BailLinkedCompliant
+    section3TestCPASection60BailLink := by
+  have hExecution : Section3ArrestExecutionLinkedCompliant
+      section3TestArrestExecutionLink := by
+    simp [Section3ArrestExecutionLinkedCompliant, Section3MayArrest,
+      Section3MustArrest, Section3PeaceOfficerArrestDefinitionLinked,
+      CPAArrestMannerCompliant, CPAArrestCauseNoticeCompliant,
+      section3TestArrestExecutionLink,
+      section3TestPeaceOfficerArrestLink,
+      IsDvaPeaceOfficer, OpenTexturedEvidenceBasis.Supported]
+  exact ⟨hExecution, by rfl, by rfl, by rfl,
+    by simp [CPASection60SafetyConsiderationsCompliant,
+      section3TestCPASection60BailLink],
+    by simp [CPASection60Schedule6BailCompliant,
+      section3TestCPASection60BailLink]⟩
+
+/-- Available pre-trial services reports must be considered under s 60(2A)(a). -/
+example : ¬ CPASection60SafetyConsiderationsCompliant
+    { section3TestCPASection60BailLink.safety with
+      preTrialServicesReportConsidered := False } := by
+  simp [CPASection60SafetyConsiderationsCompliant,
+    section3TestCPASection60BailLink]
+
+/-- The complainant's available safety view must be considered under
+s 60(2A)(b). -/
+example : ¬ CPASection60SafetyConsiderationsCompliant
+    { section3TestCPASection60BailLink.safety with
+      complainantSafetyViewConsidered := False } := by
+  simp [CPASection60SafetyConsiderationsCompliant,
+    section3TestCPASection60BailLink]
+
+/-- The Schedule 6 merits threshold is not the s 50(6)(c) forum rule:
+bail requires a reasonable opportunity, evidence of exceptional
+circumstances, and the interests-of-justice release condition. -/
+example : ¬ CPASection60Schedule6BailCompliant
+    { section3TestCPASection60BailLink.schedule6 with
+      exceptionalCircumstancesInInterestsOfJusticePermitRelease := False } := by
+  simp [CPASection60Schedule6BailCompliant,
+    section3TestCPASection60BailLink]
+
+/-- If bail is not granted, the Schedule 6 bail-grant threshold does not
+create a false compliance failure. -/
+example : CPASection60Schedule6BailCompliant
+    { section3TestCPASection60BailLink.schedule6 with
+      bailGranted := False
+      reasonableOpportunityToAdduceEvidence := False
+      accusedAdducedEvidence := False
+      evidenceSatisfiesExceptionalCircumstances := False
+      exceptionalCircumstancesInInterestsOfJusticePermitRelease := False } := by
+  simp [CPASection60Schedule6BailCompliant,
+    section3TestCPASection60BailLink]
+
+/-- Past-conduct disposition to offend against a person in a domestic
+relationship is a statutory factor available for consideration; the model
+does not convert the permissive factor into an automatic bail bar. -/
+example : CPASection60DVABailFactorAvailable
+    section3TestCPASection60BailLink.dvaRiskFactors := by
+  simp [CPASection60DVABailFactorAvailable,
+    section3TestCPASection60BailLink]
+
+def section3TestCPA68CancellationLink :
+    Section3CPASection68DVACancellationLink :=
+  { execution := section3TestArrestExecutionLink
+    contravention := {
+      accusedIdentity := 44
+      bailGranted := True
+      informationOnOathReceived := True
+      accusedContravenedSection7ProtectionOrder := True
+      orderIssuedToProtectComplainantFromAccused := True }
+    nonDisclosure := {
+      accusedIdentity := 44
+      bailGranted := True
+      informationOnOathReceived := True
+      protectionOrderUnderSection5Or6Issued := True
+      orderIssuedToProtectComplainantFromAccused := True
+      accusedFailedToDiscloseOrderInBailProceedings := True
+      whetherOrderRemainsInForceNotDisclosed := True } }
+
+example : CPASection68DVAContraventionCancellationGround
+    section3TestCPA68CancellationLink.contravention := by
+  simp [CPASection68DVAContraventionCancellationGround,
+    section3TestCPA68CancellationLink]
+
+example : CPASection68DVANonDisclosureCancellationGround
+    section3TestCPA68CancellationLink.nonDisclosure := by
+  simp [CPASection68DVANonDisclosureCancellationGround,
+    section3TestCPA68CancellationLink]
+
+/-- The s 7 contravention ground requires an order issued to protect the
+complainant from the accused. -/
+example : ¬ CPASection68DVAContraventionCancellationGround
+    { section3TestCPA68CancellationLink.contravention with
+      orderIssuedToProtectComplainantFromAccused := False } := by
+  simp [CPASection68DVAContraventionCancellationGround,
+    section3TestCPA68CancellationLink]
+
+/-- The non-disclosure ground requires an actual section 5 or 6 protection
+order and failure to disclose it in the bail proceedings. -/
+example : ¬ CPASection68DVANonDisclosureCancellationGround
+    { section3TestCPA68CancellationLink.nonDisclosure with
+      accusedFailedToDiscloseOrderInBailProceedings := False } := by
+  simp [CPASection68DVANonDisclosureCancellationGround,
+    section3TestCPA68CancellationLink]
+
+example : Section3CPASection68DVACancellationLinked
+    section3TestCPA68CancellationLink := by
+  have hExecution : Section3ArrestExecutionLinkedCompliant
+      section3TestArrestExecutionLink := by
+    simp [Section3ArrestExecutionLinkedCompliant, Section3MayArrest,
+      Section3MustArrest, Section3PeaceOfficerArrestDefinitionLinked,
+      CPAArrestMannerCompliant, CPAArrestCauseNoticeCompliant,
+      section3TestArrestExecutionLink,
+      section3TestPeaceOfficerArrestLink,
+      IsDvaPeaceOfficer, OpenTexturedEvidenceBasis.Supported]
+  exact ⟨hExecution, by rfl, by rfl⟩
+
+/-- Bail cancellation records cannot be joined to a different accused. -/
+example : ¬ Section3CPASection68DVACancellationLinked
+    { section3TestCPA68CancellationLink with
+      nonDisclosure := {
+        section3TestCPA68CancellationLink.nonDisclosure with
+        accusedIdentity := 45 } } := by
+  intro h
+  have hIdentity :=
+    section3_bail_cancellation_requires_same_accused _ h
+  exact (by decide : (44 : Nat) ≠ 45) hIdentity.2
+
 end DomesticViolenceAct
