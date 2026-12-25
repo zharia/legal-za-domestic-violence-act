@@ -842,4 +842,77 @@ theorem section3_bail_additional_risk_link_requires_same_accused
     link.execution.arrestedRespondentIdentity = link.accusedIdentity :=
   h.2.1
 
+
+/-! ## CPA s 68(1): complete grounds and ordinary warrant/cancellation pathway -/
+
+/-- The DVA-specific grounds above sit within the complete s 68(1) list.
+This structure preserves the distinction between a ground established on
+information on oath, the court's warrant decision, cancellation of bail,
+and committal to prison. -/
+structure CPASection68GeneralCancellationFacts where
+  accusedIdentity : Nat
+  bailGranted : Prop
+  chargePendingBeforeThisCourt : Prop
+  informationOnOathReceived : Prop
+  accusedAboutToEvadeJusticeOrAbscond : Prop
+  accusedInterferedThreatenedOrAttemptedToInterfereWithWitness : Prop
+  accusedDefeatedOrAttemptedToDefeatEndsOfJustice : Prop
+  accusedThreatensSafetyOfPublicComplainantOrOtherPerson : Prop
+  previousConvictionsNotDisclosedOrIncorrectlyDisclosed : Prop
+  accusedContravenedDVASection7ProtectiveOrder : Prop
+  accusedContravenedPHASection10ProtectiveOrder : Prop
+  accusedContravenedOtherProtectiveOrder : Prop
+  DVASection5Or6OrderNotDisclosedOrForceStatusNotDisclosed : Prop
+  PHASection3Or9OrderNotDisclosedOrForceStatusNotDisclosed : Prop
+  otherProtectiveOrderNotDisclosedOrForceStatusNotDisclosed : Prop
+  correctionalSupervisionOrParoleStatusNotDisclosedOrIncorrect : Prop
+  furtherEvidenceOrFactorsIncludingFalseBailInformationMightAffectDecision : Prop
+  interestsOfJusticeToCancelBail : Prop
+  courtIssuesWarrant : Prop
+  courtCancelsBail : Prop
+  accusedCommittedToPrison : Prop
+  committalContinuesUntilConclusionOfProceedings : Prop
+
+def CPASection68GeneralCancellationCompliant
+    (f : CPASection68GeneralCancellationFacts) : Prop :=
+  (f.courtIssuesWarrant →
+    (f.bailGranted ∧ f.chargePendingBeforeThisCourt ∧
+      f.informationOnOathReceived ∧
+      (f.accusedAboutToEvadeJusticeOrAbscond ∨
+        f.accusedInterferedThreatenedOrAttemptedToInterfereWithWitness ∨
+        f.accusedDefeatedOrAttemptedToDefeatEndsOfJustice ∨
+        f.accusedThreatensSafetyOfPublicComplainantOrOtherPerson ∨
+        f.previousConvictionsNotDisclosedOrIncorrectlyDisclosed ∨
+        f.accusedContravenedDVASection7ProtectiveOrder ∨
+        f.accusedContravenedPHASection10ProtectiveOrder ∨
+        f.accusedContravenedOtherProtectiveOrder ∨
+        f.DVASection5Or6OrderNotDisclosedOrForceStatusNotDisclosed ∨
+        f.PHASection3Or9OrderNotDisclosedOrForceStatusNotDisclosed ∨
+        f.otherProtectiveOrderNotDisclosedOrForceStatusNotDisclosed ∨
+        f.correctionalSupervisionOrParoleStatusNotDisclosedOrIncorrect ∨
+        f.furtherEvidenceOrFactorsIncludingFalseBailInformationMightAffectDecision ∨
+        f.interestsOfJusticeToCancelBail))) ∧
+  (f.courtCancelsBail → f.courtIssuesWarrant) ∧
+  (f.accusedCommittedToPrison →
+    (f.courtCancelsBail ∧
+      f.committalContinuesUntilConclusionOfProceedings))
+
+structure Section3CPASection68GeneralCancellationLink where
+  execution : Section3ArrestExecutionLink
+  cancellation : CPASection68GeneralCancellationFacts
+
+def Section3CPASection68GeneralCancellationLinkedCompliant
+    (link : Section3CPASection68GeneralCancellationLink) : Prop :=
+  Section3ArrestExecutionLinkedCompliant link.execution ∧
+    link.execution.arrestedRespondentIdentity =
+      link.cancellation.accusedIdentity ∧
+    CPASection68GeneralCancellationCompliant link.cancellation
+
+theorem section3_bail_general_cancellation_requires_same_accused
+    (link : Section3CPASection68GeneralCancellationLink)
+    (h : Section3CPASection68GeneralCancellationLinkedCompliant link) :
+    link.execution.arrestedRespondentIdentity =
+      link.cancellation.accusedIdentity :=
+  h.2.1
+
 end DomesticViolenceAct
