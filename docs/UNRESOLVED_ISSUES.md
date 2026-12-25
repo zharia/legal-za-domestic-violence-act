@@ -1713,3 +1713,8 @@ The existing Regulation 21 model captures list particulars, publication availabi
 ### U-028 s 5B(11)(a) bounded provenance acceptance — 25 December 2026
 
 Exact-head full CI [51853434677](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51853434677) passed for `ee507d83e57cae7016539be821d5690eba963cc1`, including the executable inventory. Accepted: Form 16 direction, Regulation 32 return, conditional electronic transmission proof and optional Form 18 response source provenance joined to the failure identity/calendar chain. Still open: Form 19/Form 22 source join for relied-upon extension/cancellation; response timestamp and court-day derivation; broader Regulations 21–22 source provenance. U-028 remains open.
+
+
+### U-028 s 5B(11)(a) response-time semantics refinement — 25 December 2026
+
+The response proposition is now explicitly named `requiredInformationFurnishedWithinApplicablePeriod`; Form 18 source evidence carries a date/time and a response-date calendar linked to the service-date anchor. The model derives whether the response fell within five ordinary court days or a validly extended ten-day period. Late furnishing is retained as evidence but does not negate an accrued failure. Implementation commit `d63705ff870be9b90a29b24f76b47a70d51559f0`; exact-head CI pending. Form 19/Form 22 source provenance remains outstanding for extension/cancellation decisions.
