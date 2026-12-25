@@ -6791,3 +6791,8 @@ Validated the retained “sexual abuse” definition as one unnumbered parent wi
 ## 25 December 2026 — B1 section 1 social-worker parent validated
 
 Validated the inserted “social worker” definition as one unnumbered parent with no labelled children. Its statutory qualification is registration under s 17 of the Social Service Professions Act 1978. That incorporated registration status remains an external evidence input; the DVA definition does not formalise the full external Act or establish an individual's current registration. Reused the existing exact Gazette-to-transcription collation and Act 14/2021 s 2 page-image coverage, printed p. 16. Updated the B1 nested register, locator ledger and exact collation. No Lean code or CI claim was added. Next section 1 parent candidate: “third party actor”.
+
+
+## 25 December 2026 — B1 section 1 third-party-actor parent validation
+
+Validated the inserted “third party actor” definition at current working-text lines 563–576. Its top-level limbs (a) outsider status, (b) respondent connection and (c) actor conduct are cumulative. Within (b), conspiracy, procurement and use are alternatives; within (c), commission/alleged commission and aiding/alleged aiding are alternatives. The shared complainant/object wording remains within the relevant limbs and is not a fourth route. Updated the nested register and locator ledger; the respondent/third-party identity composition remains separately accepted. No Lean code changed in this B1 increment. Source: `source/b1-primary-source-reconciliation-section-1-third-party-actor-2026-12-25.md`. Two section 1 parent candidates remain.
