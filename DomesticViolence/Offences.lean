@@ -494,6 +494,36 @@ def Section17_1_b_to_dPenalty :
 
 def Section17_2Penalty : Section17PenaltyMaximum := ⟨6,true,true,true⟩
 
+/-- Select the subsection (1) penalty branch from the actual offence class
+and conviction history. Paragraph (a) alone uses the five-/ten-year bands;
+paragraphs (b)-(d) share the two-/four-year bands. -/
+def Section17Subsection1PenaltyFor
+    (offence : Section17Subsection1Offence)
+    (history : Section17ConvictionHistory) : Section17PenaltyMaximum :=
+  match offence with
+  | .contraventionOfSection7OrderTerm => Section17_1_aPenalty history
+  | .identityRevealingPublicationUnderSection11_2_a =>
+      Section17_1_b_to_dPenalty history
+  | .failureToComplyWithSection11_2_bDirection =>
+      Section17_1_b_to_dPenalty history
+  | .wilfullyFalseMaterialStatementInAffidavitOrDeclaration =>
+      Section17_1_b_to_dPenalty history
+
+theorem section17_1_a_penalty_selector_uses_aggravated_band
+    (history : Section17ConvictionHistory) :
+    Section17Subsection1PenaltyFor
+      .contraventionOfSection7OrderTerm history =
+        Section17_1_aPenalty history := by
+  cases history <;> rfl
+
+theorem section17_1_b_to_d_penalty_selector_uses_common_band
+    (offence : Section17Subsection1Offence)
+    (history : Section17ConvictionHistory)
+    (h : offence ≠ .contraventionOfSection7OrderTerm) :
+    Section17Subsection1PenaltyFor offence history =
+      Section17_1_b_to_dPenalty history := by
+  cases offence <;> simp_all [Section17Subsection1PenaltyFor]
+
 /-- Section 17(3) applies the same underlying s 5B(11)(a)-(d) offence
 routes to either a provider or its employee, but prescribes different
 sentencing consequences for the two actor classes. An absent numeric cap
