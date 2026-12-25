@@ -31096,6 +31096,7 @@ example : Section3CPASection60BailLinkedCompliant
       section3TestCPASection60BailLink],
     by rfl,
     by simp [CPASection60BailRiskFactorCatalogueCompliant,
+      section3TestCPASection60BailLink,
       section3TestCPASection60BailRiskCatalogue]⟩
 
 /-- The s 60(5) factors are permissive: the court need not consider
