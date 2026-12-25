@@ -23,6 +23,7 @@ structure CPASection60_11B_DisclosureFacts where
 
   previousConvictionStatusDisclosed : Prop
 
+  chargesPending : Prop
   pendingChargesStatusDisclosed : Prop
   bailStatusForPendingChargesDisclosed : Prop
 
@@ -70,7 +71,7 @@ def CPASection60_11B_DisclosureCompliant
   (f.bailProceedings →
     (f.previousConvictionStatusDisclosed ∧
       f.pendingChargesStatusDisclosed ∧
-      f.bailStatusForPendingChargesDisclosed ∧
+      (f.chargesPending → f.bailStatusForPendingChargesDisclosed) ∧
       f.dvaOrderIssueStatusDisclosed ∧
       (f.dvaOrderStillInForce →
         f.dvaSection5Or6OrderIssuedToProtectComplainant) ∧
@@ -118,7 +119,7 @@ def CPASection60_11B_LegacyRecordConsistent
     new.previousConvictionStatusDisclosed) ∧
   (old.pendingChargesAndBailStatusDisclosed ↔
     (new.pendingChargesStatusDisclosed ∧
-      new.bailStatusForPendingChargesDisclosed)) ∧
+      (new.chargesPending → new.bailStatusForPendingChargesDisclosed))) ∧
   (old.DVASection5Or6OrderIssuedToProtectComplainant ↔
     new.dvaSection5Or6OrderIssuedToProtectComplainant) ∧
   (old.orderRemainsInForce ↔ new.dvaOrderStillInForce) ∧
@@ -178,7 +179,7 @@ theorem cpa_60_11b_requires_all_four_disclosure_categories
     (hbail : f.bailProceedings) :
     f.previousConvictionStatusDisclosed ∧
     f.pendingChargesStatusDisclosed ∧
-    f.bailStatusForPendingChargesDisclosed ∧
+    (f.chargesPending → f.bailStatusForPendingChargesDisclosed) ∧
     f.dvaOrderIssueStatusDisclosed ∧
     f.phaOrderIssueStatusDisclosed ∧
     f.similarOrderIssueStatusDisclosed ∧
@@ -239,6 +240,7 @@ def cpa60_11b_completeDisclosureFixture : CPASection60_11B_DisclosureFacts where
   accusedIdentity := 1
   bailProceedings := True
   previousConvictionStatusDisclosed := True
+  chargesPending := True
   pendingChargesStatusDisclosed := True
   bailStatusForPendingChargesDisclosed := True
   dvaSection5Or6OrderIssuedToProtectComplainant := True
@@ -320,6 +322,27 @@ example :
       { cpa60_11b_completeDisclosureFixture with
         phaSection3Or9OrderIssuedToProtectComplainant := False
         phaOrderStillInForce := True } := by
+  simp [CPASection60_11B_DisclosureCompliant,
+    cpa60_11b_completeDisclosureFixture]
+
+
+/-- Bail status for pending charges is conditional: where no charges are
+pending, the disclosure of that absence is sufficient. -/
+example :
+    CPASection60_11B_DisclosureCompliant
+      { cpa60_11b_completeDisclosureFixture with
+        chargesPending := False
+        bailStatusForPendingChargesDisclosed := False } := by
+  simp [CPASection60_11B_DisclosureCompliant,
+    cpa60_11b_completeDisclosureFixture]
+
+/-- If charges are pending, omitting whether the accused was released on
+bail in respect of them is non-compliant. -/
+example :
+    ¬ CPASection60_11B_DisclosureCompliant
+      { cpa60_11b_completeDisclosureFixture with
+        chargesPending := True
+        bailStatusForPendingChargesDisclosed := False } := by
   simp [CPASection60_11B_DisclosureCompliant,
     cpa60_11b_completeDisclosureFixture]
 
