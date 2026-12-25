@@ -29842,8 +29842,9 @@ def section3TestFurtherAssistanceLink : Section3FurtherAssistanceDirectiveLink :
 
 /-- Positive case: the event assertion and the full directive record are
 both required, and their directive-set identity is joined. -/
-example : Section3FurtherAssistanceDirectiveLinkedCompliant
-    section3TestFurtherAssistanceLink := by
+theorem section3TestFurtherAssistanceLinkCompliant :
+    Section3FurtherAssistanceDirectiveLinkedCompliant
+      section3TestFurtherAssistanceLink := by
   have hAssistance :
       Section3AssistanceArrestLinkedCompliant
         section3TestFurtherAssistanceLink.assistance := by
@@ -29862,6 +29863,64 @@ example : Section3FurtherAssistanceDirectiveLinkedCompliant
           section18bTestFullDirectiveComplianceLink,
           section18bTestOperationalContent],
         by decide, by decide, by decide⟩⟩
+
+/-- An affected child is also a valid event recipient under s 18B(2)(d);
+the directive route must follow the recipient actually recorded. -/
+def section3TestFurtherAssistanceChildLink :
+    Section3FurtherAssistanceDirectiveLink :=
+  { section3TestFurtherAssistanceLink with
+    event := {
+      section3TestFurtherAssistanceLink.event with
+      recipient := .affectedChild } }
+
+example : Section3FurtherAssistanceDirectiveLinkedCompliant
+    section3TestFurtherAssistanceChildLink := by
+  have h := section3TestFurtherAssistanceLinkCompliant
+  exact ⟨h.1, h.2.1, h.2.2.1,
+    by exact ⟨by rfl, by rfl, by trivial⟩,
+    by rfl,
+    ⟨.peaceOfficer, by
+      simp [section3TestFurtherAssistanceChildLink,
+        section3TestFurtherAssistanceLink,
+        section18bTestFullDirectiveComplianceLink,
+        section18bTestOperationalContent],
+      by decide, by decide, by decide⟩⟩
+
+/-- A mismatched peace-officer identity cannot be attributed to the event. -/
+example : ¬ Section3FurtherAssistanceDirectiveLinkedCompliant
+    { section3TestFurtherAssistanceLink with
+      event := {
+        section3TestFurtherAssistanceLink.event with
+        peaceOfficerIdentity := 302 } } := by
+  intro h
+  have hIdentity :=
+    section3_further_assistance_requires_event_actor_and_incident_continuity
+      _ h
+  exact (by decide : (302 : Nat) ≠ 301) hIdentity.1
+
+/-- An event from another incident cannot borrow the assistance/arrest link. -/
+example : ¬ Section3FurtherAssistanceDirectiveLinkedCompliant
+    { section3TestFurtherAssistanceLink with
+      event := {
+        section3TestFurtherAssistanceLink.event with
+        incidentIdentity := 304 } } := by
+  intro h
+  have hIdentity :=
+    section3_further_assistance_requires_event_actor_and_incident_continuity
+      _ h
+  exact (by decide : (some 303 : Option Nat) ≠ some 304) hIdentity.2
+
+/-- A complete directive and matching identities do not prove that the
+event-level assistance was delivered. -/
+example : ¬ Section3FurtherAssistanceDirectiveLinkedCompliant
+    { section3TestFurtherAssistanceLink with
+      event := {
+        section3TestFurtherAssistanceLink.event with
+        assistanceDelivered := False } } := by
+  intro h
+  have hDelivered :=
+    section3_further_assistance_requires_event_recipient_and_delivery _ h
+  exact hDelivered
 
 /-- A complete directive cannot substitute for the affirmative event-level
 assertion that the further assistance was provided. -/
