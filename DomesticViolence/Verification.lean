@@ -4642,6 +4642,7 @@ def section17IdentityPublicationLink : Section17IdentityPublicationLink :=
     publicationEvent := {
       eventIdentity := 1710
       publicationIdentity := 1711
+      publisherIdentity := 1713
       affectedPartyIdentity := 1712
       facts := {
         publicationDate := ⟨2026,12,25⟩
@@ -4654,6 +4655,7 @@ def section17IdentityPublicationLink : Section17IdentityPublicationLink :=
         lawReportIdentifiesPartyOrWitness := False } }
     allegedPublicationEventIdentity := 1710
     offencePublicationIdentity := 1711
+    offencePublisherIdentity := 1713
     offencePartyIdentity := 1712 }
 
 example : Section17IdentityPublicationLinkedOffenceCommitted
@@ -4682,6 +4684,16 @@ example : ¬ Section17IdentityPublicationLinkedOffenceCommitted
 example : ¬ Section17IdentityPublicationLinkedOffenceCommitted
     { section17IdentityPublicationLink with
       offencePartyIdentity := 1792 } := by
+  simp [Section17IdentityPublicationLinkedOffenceCommitted,
+    Section17Subsection1OffenceCommitted,
+    Section11VersionedPublicationProhibited,
+    Section11DateBefore, section17IdentityPublicationLink]
+
+/-- A publication event attributed to one publisher cannot be charged
+against a different publisher identity. -/
+example : ¬ Section17IdentityPublicationLinkedOffenceCommitted
+    { section17IdentityPublicationLink with
+      offencePublisherIdentity := 1793 } := by
   simp [Section17IdentityPublicationLinkedOffenceCommitted,
     Section17Subsection1OffenceCommitted,
     Section11VersionedPublicationProhibited,
