@@ -141,40 +141,63 @@ theorem section17_section7_offence_requires_actual_event_correlation
   rcases h with ⟨_, _, _, _, _, _, _, _, _, hContravention⟩
   exact hContravention
 
-/-- Section 17(1)(b): bind the identity-revealing publication offence
-to the same publication event and the same party whose identity may be
-revealed under the section 11(2)(a) prohibition. -/
+/-- The actual publication event referred to by the s 17(1)(b)
+allegation. The event carries its own identity, publication identity,
+affected party and versioned s 11 facts. -/
+structure Section17IdentityPublicationEvent where
+  eventIdentity : Nat
+  publicationIdentity : Nat
+  affectedPartyIdentity : Person
+  facts : Section11VersionedPublicationFacts
+
+/-- Section 17(1)(b): bind the identity-revealing publication offence to the
+same publication event and the same party whose identity may be revealed
+under the section 11(2)(a) prohibition. -/
 structure Section17IdentityPublicationLink where
   facts : Section17Subsection1Facts
-  publicationFacts : Section11VersionedPublicationFacts
+  publicationEvent : Section17IdentityPublicationEvent
+  allegedPublicationEventIdentity : Nat
   offencePublicationIdentity : Nat
-  section11PublicationIdentity : Nat
   offencePartyIdentity : Person
-  publicationPartyIdentity : Person
 
 def Section17IdentityPublicationLinkedOffenceCommitted
     (link : Section17IdentityPublicationLink) : Prop :=
   Section17Subsection1OffenceCommitted link.facts ∧
     link.facts.offence = .identityRevealingPublicationUnderSection11_2_a ∧
-    Section11VersionedPublicationProhibited link.publicationFacts ∧
-    link.publicationFacts.publicationMayIdentifyParty ∧
-    link.publicationFacts.publicationOccurs ∧
-    link.offencePublicationIdentity = link.section11PublicationIdentity ∧
-    link.offencePartyIdentity = link.publicationPartyIdentity
+    Section11VersionedPublicationProhibited link.publicationEvent.facts ∧
+    link.publicationEvent.facts.publicationMayIdentifyParty ∧
+    link.publicationEvent.facts.publicationOccurs ∧
+    link.allegedPublicationEventIdentity =
+      link.publicationEvent.eventIdentity ∧
+    link.offencePublicationIdentity = link.publicationEvent.publicationIdentity ∧
+    link.offencePartyIdentity = link.publicationEvent.affectedPartyIdentity ∧
+    link.facts.publicationMayIdentifyParty =
+      link.publicationEvent.facts.publicationMayIdentifyParty ∧
+    link.facts.publicationOccurs = link.publicationEvent.facts.publicationOccurs
+
+/-- The actual s 11(2)(b) non-compliance event identifies the direction
+and court whose order is said to have been disobeyed. -/
+structure Section17CourtDirectionBreachEvent where
+  eventIdentity : Nat
+  directionIdentity : Nat
+  courtIdentity : Nat
+  actualFailureToComply : Prop
 
 /-- Section 17(1)(c): bind non-compliance to the same issued section 11(2)(b)
-court direction. The court must be qualified and the direction must satisfy
-the interests-of-justice requirement. The original statutory version only
-permits directions concerning information further to the identity prohibition;
-the substituted version removes that limitation from 14 April 2023. -/
+court direction and an actual failure event. The court must be qualified and
+the direction must satisfy the interests-of-justice requirement. The original
+statutory version only permits directions concerning information further to
+the identity prohibition; the substituted version removes that limitation
+from 14 April 2023. -/
 structure Section17CourtDirectionBreachLink where
   facts : Section17Subsection1Facts
   direction : Section11VersionedCourtRestrictionLink
   directionDate : Section11EffectiveDate
   directionIdentity : Nat
-  breachDirectionIdentity : Nat
   directionCourtIdentity : Nat
   qualificationCourtIdentity : Nat
+  allegedBreachEventIdentity : Nat
+  breachEvent : Section17CourtDirectionBreachEvent
   directionIssued : Prop
 
 def Section17CourtDirectionBreachLinkedOffenceCommitted
@@ -186,8 +209,12 @@ def Section17CourtDirectionBreachLinkedOffenceCommitted
     Section11VersionedCourtRestrictionLinkedPermitted link.direction ∧
     link.direction.facts.courtDirectionProhibitsInformation ∧
     link.directionIssued ∧
-    link.directionIdentity = link.breachDirectionIdentity ∧
+    link.directionIdentity = link.breachEvent.directionIdentity ∧
     link.directionCourtIdentity = link.qualificationCourtIdentity ∧
+    link.breachEvent.courtIdentity = link.directionCourtIdentity ∧
+    link.allegedBreachEventIdentity = link.breachEvent.eventIdentity ∧
+    link.facts.failsToComplyWithCourtPublicationDirection =
+      link.breachEvent.actualFailureToComply ∧
     (¬ Section11DateBefore link.directionDate ⟨2023,4,14⟩ ∨
       link.direction.facts.informationIsFurtherToIdentityProhibition)
 
