@@ -3155,3 +3155,6 @@ Regulation 21 now has actual list/version, publication capture, Justice DG distr
 
 
 Regulation 22 Form 28 source provenance now represents the entire packet as optional: a made order requires complete source evidence; a no-order decision requires explicit absence. Superseded duplicate source structure and fixtures removed. Exact-head verification pending (`51865546945`, `51865611884`).
+
+
+Regulation 21 source model distinguishes actual provider-particulars changes (with written notice evidence) from no-change cases (explicitly absent notice). Added positive and negative no-change route regressions; exact-head CI pending.
