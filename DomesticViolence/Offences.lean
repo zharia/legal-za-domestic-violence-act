@@ -787,6 +787,7 @@ structure Section17ApplicationDeclarationEvidence where
   declarationIdentity : Nat
   applicationIdentity : Nat
   declarantIdentity : Person
+  declarationMade : Prop
   applicationUnderAct : Prop
   declarationRelatesToApplication : Prop
 
@@ -802,6 +803,7 @@ def Section17ApplicationDeclarationLinkedOffenceCommitted
   Section17FalseStatementVersionedOffenceCommitted link.facts ∧
     link.facts.declarationRelatingToAnyActApplication ∧
     LegalDateOnOrAfter link.facts.conductDate ⟨2024,4,3⟩ ∧
+    link.evidence.declarationMade ∧
     link.evidence.applicationUnderAct ∧
     link.evidence.declarationRelatesToApplication ∧
     link.offenceDeclarationIdentity = link.evidence.declarationIdentity ∧
