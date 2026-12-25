@@ -5287,7 +5287,7 @@ example :
 /-- Original paragraph (d) of the unnumbered s 17 is limited to the s 8(4)(a) affidavit route and
 retains the materiality and wilfulness requirements. -/
 example (f : Section17OriginalFalseStatementFacts)
-    (hDate : f.applicationDate = ⟨2023,4,13⟩)
+    (hDate : f.conductDate = ⟨2023,4,13⟩)
     (hAffidavit : f.affidavitUnderSection8_4_a)
     (hFalse : f.falseInMaterialRespect)
     (hWilful : f.madeWilfully) :
