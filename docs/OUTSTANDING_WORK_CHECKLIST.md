@@ -2787,3 +2787,8 @@ Validated the single unnumbered s 1(1) definition parent at working-text lines 4
 ## B1 — Section 1 “member of the South African Police Service” parent locator (25 December 2026)
 
 Validated the retained s 1(xvii) definition against the original Act 116/1998 Gazette page image, GG 19537 printed p. 6, and the current working text at lines 445–446. Act 14/2021 s 2 does not substantively amend it. The definition has one parent sentence and no child units; the SAPS Act s 1 qualification remains an external dependency. Updated the nested register, locator ledger and identity crosswalk. Source: `source/b1-primary-source-reconciliation-section-1-member-saps-2026-12-25.md`. Next unvalidated definition parent: “Minister”.
+
+
+## B1 — Section 1 “Minister” parent locator (25 December 2026)
+
+Validated the inserted s 1(1) definition at current working-text line 448 as one unnumbered parent sentence with no child units. Act 14/2021 s 2, GG 45824 printed p. 14; exact-text collation and page-image coverage apply. The definition identifies the Cabinet member responsible for administration of justice but does not formalise portfolio assignment. Updated the nested register and locator ledger. Source: `source/b1-primary-source-reconciliation-section-1-minister-2026-12-25.md`. Next unvalidated definition parent: “official in the employ of a public health establishment”.
