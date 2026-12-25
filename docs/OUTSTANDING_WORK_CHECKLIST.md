@@ -2958,3 +2958,8 @@ The `.olderPerson` recipient route now requires an `OlderPersonStatus` with `qua
 ## U-028 — Section 5B(11)(b) specified affidavit routes (25 December 2026)
 
 Expanded `Section5BFalseAffidavitRoute` to all four cross-referenced affidavits: ss 5B(1)(b), 5B(3)(b), 5B(6)(b) and 5B(6)(c). The s 5B(6)(c) additional-evidence affidavit is distinct from the s 5B(6)(b) application affidavit. Positive route regressions and a material-falsity negative regression added. **Accepted:** exact-head full CI [51834564323](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51834564323) passed for code head `4c2f7f93f39f227ee3382df8330fa62e16968b72`, including executable model inventory. Source: `source/section-5b-11b-specified-affidavit-routes-2026-12-25.md`.
+
+
+## U-028 — Section 5B(11)(d) respondent-notification identity continuity (25 December 2026)
+
+`Section5BNotificationFailureIdentityLink` joins the notification duty to the same directed/furnishing provider, provider/employee actor, intended respondent, information item and direction. Actual identity mismatches are preserved as failure grounds; absent notification remains a separate branch. The s 17(3) projection now consumes the identity-linked predicate. Regressions cover no notice, wrong notifying provider, compliant matching notice and missing event record. Exact-head CI pending. Source: `source/section-5b-11d-respondent-notification-identity-link-2026-12-25.md`.
