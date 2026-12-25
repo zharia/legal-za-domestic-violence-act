@@ -2,6 +2,47 @@ import DomesticViolence.ArrestAndEntry
 
 namespace DomesticViolenceAct
 
+/-! ## Criminal Procedure Act s 39(3) — legal custody effect -/
+
+structure CPAArrestCustodyEffectFacts where
+  detainedPersonIdentity : Nat
+  placedInLawfulCustody : Prop
+  remainsInCustodyUntilLawfulDischargeOrRelease : Prop
+  dischargedOrReleased : Prop
+  dischargeOrReleaseIsLawful : Prop
+
+def CPAArrestCustodyEffectCompliant
+    (f : CPAArrestCustodyEffectFacts) : Prop :=
+  f.placedInLawfulCustody ∧
+    f.remainsInCustodyUntilLawfulDischargeOrRelease ∧
+    (f.dischargedOrReleased → f.dischargeOrReleaseIsLawful)
+
+/-- The legal custody effect under CPA s 39(3) is attached to the same
+respondent as the section 3 arrest execution. -/
+structure Section3ArrestCustodyEffectLink where
+  execution : Section3ArrestExecutionLink
+  effect : CPAArrestCustodyEffectFacts
+
+def Section3ArrestCustodyEffectLinkedCompliant
+    (link : Section3ArrestCustodyEffectLink) : Prop :=
+  Section3ArrestExecutionLinkedCompliant link.execution ∧
+    link.execution.arrestedRespondentIdentity =
+      link.effect.detainedPersonIdentity ∧
+    CPAArrestCustodyEffectCompliant link.effect
+
+theorem section3_arrest_custody_effect_requires_same_person
+    (link : Section3ArrestCustodyEffectLink)
+    (h : Section3ArrestCustodyEffectLinkedCompliant link) :
+    link.execution.arrestedRespondentIdentity =
+      link.effect.detainedPersonIdentity :=
+  h.2.1
+
+theorem section3_arrest_custody_effect_requires_lawful_custody
+    (link : Section3ArrestCustodyEffectLink)
+    (h : Section3ArrestCustodyEffectLinkedCompliant link) :
+    CPAArrestCustodyEffectCompliant link.effect :=
+  h.2.2
+
 /-! ## Criminal Procedure Act s 49 — force in effecting arrest -/
 
 /-- CPA s 49(2): force is available only during an attempted arrest that is
