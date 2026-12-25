@@ -1391,7 +1391,7 @@ The first identity-linked implementation used proposition-level list membership 
 **Disposition — RESOLVED:** the s 5A(1) subpoena route is bound to the same subpoenaed person and same subpoena event in the s 5A(3) offence record. The warning route remains separately linked under U-100. This is model-level continuity, not proof of service, receipt, culpability or an actual offence. Source note: `source/section-5a-subpoena-offence-identity-link-2026-12-25.md`.
 
 
-## U-102 — Section 5A(3)(d) non-production not linked to the specified subpoenaed material
+## U-102 — Section 5A(3)(d) non-production linked to specified subpoenaed material — RESOLVED
 
 **Severity:** Medium  
 **Category:** A5 specified-document identity continuity  
@@ -1403,4 +1403,7 @@ The first identity-linked implementation used proposition-level list membership 
 
 **Regressions:** positive same-material case; subpoena material mismatch; offence material mismatch; missing subpoena material identity.
 
-**Source note:** `source/section-5a-subpoenaed-material-offence-link-2026-12-25.md`. Exact-head full CI [51820441076](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51820441076) for code head `3c29d445414a8787b20aad7611aef71594f6d889` was queued when recorded. Do not close until executable model inventory passes.
+**Source note:** `source/section-5a-subpoenaed-material-offence-link-2026-12-25.md`. **Accepted:** exact-head full CI [51823679810](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51823679810) passed for corrected code head `68ecbf2b254a55b2c08f264119125cc4c5540c70`, including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The first regression fixture exercised failure to attend rather than non-production; a dedicated s 5A(3)(d) fixture corrected that mismatch without changing the statutory predicate.
+
+
+**Disposition — RESOLVED:** the specified book/document/object identity is now continuous from the s 5A(1) subpoena to the s 5A(3)(d) alleged non-production event, on the same subpoenaed-person and subpoena-event link. Service, control, legal duty to produce, culpability and criminal proof remain separate evidential questions.
