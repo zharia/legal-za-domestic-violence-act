@@ -241,10 +241,58 @@ inductive CPA50EarlyReleaseBasis
   | writtenNoticeUnderSection56
   deriving DecidableEq, Repr
 
+/-- CPA s 50(6)(c): a Schedule 6 bail application is heard by a
+magistrate's court unless the DPP or a prosecutor authorised in writing
+directs in writing that the regional court hear it for the administration
+of justice in the particular case. -/
+inductive CPA50Schedule6BailForum
+  | magistratesCourt
+  | regionalCourt
+  deriving DecidableEq, Repr
+
+structure CPA50Schedule6BailForumFacts where
+  courtBailApplicationMade : Prop
+  schedule6Offence : Prop
+  forum : Option CPA50Schedule6BailForum
+  regionalCourtDirectionByDPPOrAuthorisedProsecutor : Prop
+  regionalCourtDirectionInWriting : Prop
+  regionalCourtDirectionExpedientOrNecessary : Prop
+
+def CPA50Schedule6BailForumCompliant
+    (f : CPA50Schedule6BailForumFacts) : Prop :=
+  (f.courtBailApplicationMade ∧ f.schedule6Offence) →
+    (f.forum = some .magistratesCourt ∨
+      (f.forum = some .regionalCourt ∧
+        f.regionalCourtDirectionByDPPOrAuthorisedProsecutor ∧
+        f.regionalCourtDirectionInWriting ∧
+        f.regionalCourtDirectionExpedientOrNecessary))
+
+/-- CPA s 50(6)(d): postponement is limited to seven days at a time, on
+proper terms consistent with the Act, and only for one of the operative
+statutory grounds. The deleted former subparagraph (iii) is not modelled. -/
+structure CPA50BailPostponementFacts where
+  bailProceedingsPostponed : Prop
+  postponementPeriodDays : Nat
+  courtTermsProper : Prop
+  courtTermsConsistentWithAct : Prop
+  insufficientInformationOrEvidenceForDecision : Prop
+  prosecutorInformedCourtOfReferralForSection60_11AConfirmation : Prop
+
+def CPA50BailPostponementCompliant
+    (f : CPA50BailPostponementFacts) : Prop :=
+  f.bailProceedingsPostponed →
+    (f.postponementPeriodDays ≤ 7 ∧
+      f.courtTermsProper ∧
+      f.courtTermsConsistentWithAct ∧
+      (f.insufficientInformationOrEvidenceForDecision ∨
+        f.prosecutorInformedCourtOfReferralForSection60_11AConfirmation))
+
 structure CPA50PostArrestProcedureFacts where
   initial : CPA50InitialPostArrestFacts
   releasedBeforeCourt : Prop
   earlyReleaseBasis : Option CPA50EarlyReleaseBasis
+  schedule6Forum : CPA50Schedule6BailForumFacts
+  bailPostponement : CPA50BailPostponementFacts
   courtDeadline : CPA50CourtAppearanceDeadlineFacts
   firstAppearance : CPA50FirstAppearanceFacts
 
@@ -254,6 +302,8 @@ def CPA50PostArrestProcedureCompliant
     (f.releasedBeforeCourt →
       ∃ basis, f.earlyReleaseBasis = some basis) ∧
     (¬ f.releasedBeforeCourt → f.earlyReleaseBasis = none) ∧
+    CPA50Schedule6BailForumCompliant f.schedule6Forum ∧
+    CPA50BailPostponementCompliant f.bailPostponement ∧
     (¬ f.releasedBeforeCourt →
       (CPA50CourtAppearanceDeadlineCompliant f.courtDeadline ∧
         CPA50FirstAppearanceCompliant f.firstAppearance))
