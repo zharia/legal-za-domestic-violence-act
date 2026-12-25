@@ -3195,3 +3195,8 @@ Added a composite source packet joining the Regulation 15/Form 16 direction, Reg
 ### F — s 5B(11)(a) verification correction (25 December 2026)
 
 Initial exact-head CI [51851901863](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51851901863) passed the full module build but failed executable inventory. Root causes: regression fixtures were placed before shared Regulation 15/16 fixture declarations, and their direction/service IDs did not match the existing calendar fixture. Corrected placement and aligned IDs (direction 700, service event 800, provider 11) in commits `633dca8ccb6d84a611fba87b2bd9a2f22ed1cd22`, `5d3b0ed46347768aa5a42292599f69350363fe8e`, `22a8eb4334f6c93e69eeeee7c79c87ef2778a444`. Corrected exact-head CI [51852228329](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51852228329) queued; status pending.
+
+
+### F — s 5B(11)(a) second proof correction (25 December 2026)
+
+Run [51852228329](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51852228329) passed module build but failed executable inventory on fixture unfolding and the optional Form 18 source-pair negative proof. Updated explicit simp unfolding and direct option-pair elimination; correction commit `039f29b1ef1be4686ec427c9ab85d15acf1e93a0`. Exact-head CI pending.
