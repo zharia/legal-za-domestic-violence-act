@@ -87,6 +87,7 @@ structure Section17Section7OrderBreachLink where
   facts : Section17Subsection1Facts
   issuedProtectionOrderIdentity : Nat
   orderTerm : Section7OrderTermRecord
+  allegedBreachEventIdentity : Nat
   breachEvent : Section7OrderBreachEvent
   orderIssued : Prop
 
@@ -98,6 +99,7 @@ def Section17Section7OrderBreachLinkedOffenceCommitted
     link.orderTerm.includedInIssuedProtectionOrder ∧
     link.orderTerm.protectionOrderIdentity = link.issuedProtectionOrderIdentity ∧
     link.breachEvent.protectionOrderIdentity = link.issuedProtectionOrderIdentity ∧
+    link.allegedBreachEventIdentity = link.breachEvent.eventIdentity ∧
     link.orderTerm.termIdentity = link.breachEvent.termIdentity ∧
     link.orderTerm.respondentIdentity = link.breachEvent.respondentIdentity ∧
     link.facts.contravenesSection7ProhibitionConditionObligationOrOrder =
