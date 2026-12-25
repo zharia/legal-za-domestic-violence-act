@@ -983,7 +983,7 @@ theorem section3_further_assistance_requires_event_recipient_and_delivery
     (link : Section3FurtherAssistanceDirectiveLink)
     (h : Section3FurtherAssistanceDirectiveLinkedCompliant link) :
     link.event.assistanceDelivered :=
-  h.2.2.2.2.2.2
+  h.2.2.2.1.2.2
 
 theorem section3_further_assistance_requires_event_actor_and_incident_continuity
     (link : Section3FurtherAssistanceDirectiveLink)
@@ -992,14 +992,14 @@ theorem section3_further_assistance_requires_event_actor_and_incident_continuity
         link.assistance.assistance.facts.peaceOfficerIdentity ∧
       link.assistance.assistance.facts.incidentIdentity =
         some link.event.incidentIdentity :=
-  ⟨h.2.2.2.2.1, h.2.2.2.2.2.1⟩
+  ⟨h.2.2.2.1.1, h.2.2.2.1.2.1⟩
 
 theorem section3_further_assistance_requires_applicable_directive_set
     (link : Section3FurtherAssistanceDirectiveLink)
     (h : Section3FurtherAssistanceDirectiveLinkedCompliant link) :
     link.applicableDirectiveSetIdentity =
       link.directive.operationalContent.directiveSetIdentity :=
-  h.2.2.2.2.2.1
+  h.2.2.2.2.1
 
 theorem section3_further_assistance_requires_peace_officer_route_for_event_recipient
     (link : Section3FurtherAssistanceDirectiveLink)
@@ -1009,7 +1009,7 @@ theorem section3_further_assistance_requires_peace_officer_route_for_event_recip
       route.responder = .peaceOfficer ∧
       route.recipient = link.event.recipient ∧
       route.assistanceSpecified = true :=
-  h.2.2.2.2.2.2
+  h.2.2.2.2.2
 
 theorem section3_further_assistance_rejects_missing_event_recipient_route
     (link : Section3FurtherAssistanceDirectiveLink)
