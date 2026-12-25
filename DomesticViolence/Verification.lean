@@ -30117,11 +30117,11 @@ def section3TestCPA50PostArrestFacts : CPA50PostArrestProcedureFacts :=
     courtDeadline := {
       hoursFromArrestToCourt := 48
       broughtAsSoonAsReasonablyPossible := True
-      fortyEightHoursExpireOutsideOrdinaryCourtHours := False
-      fortyEightHoursExpireOnNonOrdinaryCourtDay := False
+      hourOf48HourExpiry := 12
+      ordinaryCourtDayAt48HourExpiry := True
       broughtByEndOfFirstCourtDay := False
       illnessExtension := {
-        physicalConditionPreventsCourtAppearance := False
+        physicalConditionPreventsAppearanceAtDeemedExpiry := False
         prosecutorApplicationMade := False
         applicationTimingCompliant := False
         medicalPractitionerCertificateProvided := False
@@ -30135,7 +30135,7 @@ def section3TestCPA50PostArrestFacts : CPA50PostArrestProcedureFacts :=
         broughtByEndOfNextCourtDay := False } }
     firstAppearance := {
       firstAppearanceOccurred := True
-      firstAppearanceWithinOrdinaryCourtHours := True
+      firstAppearanceHour := 10
       charged := True
       entitledToApplyForBail := True
       reasonForFurtherDetentionGivenByCourt := False
@@ -30147,8 +30147,8 @@ def section3TestConstitutionSection35PostArrestFacts :
     courtAppearance := {
       hoursFromArrestToCourt := 48
       broughtAsSoonAsReasonablyPossible := True
-      fortyEightHoursExpireOutsideOrdinaryCourtHours := False
-      fortyEightHoursExpireOnNonOrdinaryCourtDay := False
+      hourOf48HourExpiry := 12
+      ordinaryCourtDayAt48HourExpiry := True
       broughtByEndOfFirstCourtDay := False }
     firstAppearance := {
       firstAppearanceOccurred := True
@@ -30258,7 +30258,8 @@ appearance by the end of the first court day is the alternative deadline. -/
 example : CPA50CourtAppearanceDeadlineCompliant
     { section3TestCPA50PostArrestFacts.courtDeadline with
       hoursFromArrestToCourt := 50
-      fortyEightHoursExpireOutsideOrdinaryCourtHours := True
+      hourOf48HourExpiry := 18
+      ordinaryCourtDayAt48HourExpiry := True
       broughtByEndOfFirstCourtDay := True } := by
   simp [CPA50CourtAppearanceDeadlineCompliant,
     CPA50IllnessExtensionCompliant, CPA50TransitExtensionCompliant,
@@ -30270,7 +30271,7 @@ example : CPA50CourtAppearanceDeadlineCompliant
     { section3TestCPA50PostArrestFacts.courtDeadline with
       hoursFromArrestToCourt := 60
       illnessExtension := {
-        physicalConditionPreventsCourtAppearance := True
+        physicalConditionPreventsAppearanceAtDeemedExpiry := True
         prosecutorApplicationMade := True
         applicationTimingCompliant := True
         medicalPractitionerCertificateProvided := True
@@ -30299,7 +30300,8 @@ example : CPA50CourtAppearanceDeadlineCompliant
 example : ConstitutionSection35CourtAppearanceCompliant
     { section3TestConstitutionSection35PostArrestFacts.courtAppearance with
       hoursFromArrestToCourt := 50
-      fortyEightHoursExpireOutsideOrdinaryCourtHours := True
+      hourOf48HourExpiry := 18
+      ordinaryCourtDayAt48HourExpiry := True
       broughtByEndOfFirstCourtDay := True } := by
   simp [ConstitutionSection35CourtAppearanceCompliant,
     section3TestConstitutionSection35PostArrestFacts]
