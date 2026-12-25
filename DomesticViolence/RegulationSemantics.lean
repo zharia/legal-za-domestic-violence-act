@@ -3505,6 +3505,7 @@ structure Regulation20RemovalOrderIdentityLink where
   removalOrderIdentityInReturn : Nat
   removalOrderIdentityInCapture : Nat
   communicationIdentityInOrder : Nat
+  removalTermsIdentityInOrder : Nat
   providerIdentityInOrder : Nat
   intendedProviderIdentityInReturn : Nat
   actualPersonServedIdentity : Nat
@@ -3834,6 +3835,8 @@ def Section5BRemovalOrderRegulation20LifecycleLinked
     link.actIssuanceEvent.removalOrderRecipientIdentity ∧
   link.form23Service.identityLink.communicationIdentityInOrder =
     link.actIssuanceEvent.communicationIdentity ∧
+  link.form23Service.identityLink.removalTermsIdentityInOrder =
+    link.actIssuanceEvent.removalTermsIdentity ∧
   (match link.form24Challenge with
     | none =>
         link.form27VariationService = none ∧
