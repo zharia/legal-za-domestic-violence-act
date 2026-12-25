@@ -264,6 +264,15 @@ theorem section17_section8_affidavit_offence_requires_complainant_maker
     link.affidavitMakerIdentity = link.complainantIdentity :=
   h.2.2.2.2
 
+/-! ## Section 17(1)(d) — version-sensitive document routes
+
+The 2021 replacement was effective from 14 April 2023 and confined the
+document route to an affidavit under s 8(4)(a). Act 15 of 2023 s 19 added
+the declaration relating to any application under the Act, effective on
+publication on 3 April 2024. This temporal interface deliberately starts
+at the 2021 replacement; it does not purport to restate the original
+pre-14-April-2023 paragraph. -/
+
 structure Section17EffectiveDate where
   year : Nat
   month : Nat
@@ -542,15 +551,6 @@ def Section19RegulationMakingCompliant
     f.financeConsultationOccurred)
 
 
-
-/-! ## Section 17(1)(d) — version-sensitive document routes
-
-The 2021 replacement was effective from 14 April 2023 and confined the
-document route to an affidavit under s 8(4)(a). Act 15 of 2023 s 19 added
-the declaration relating to any application under the Act, effective on
-publication on 3 April 2024. This temporal interface deliberately starts
-at the 2021 replacement; it does not purport to restate the original
-pre-14-April-2023 paragraph. -/
 
 
 /-! ## Section 19 — original and substituted regulation-making powers
