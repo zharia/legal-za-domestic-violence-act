@@ -2904,3 +2904,8 @@ The substituted s 19(1)(c) names a child as one of five alternative recipient cl
 ## A5 — Section 19(1)(c) complainant/respondent recipient definition links (25 December 2026)
 
 The `.complainant` recipient route now requires a same-identity `ComplainantDefinitionAssessment` satisfying `Qualifies`; the `.respondent` route analogously requires a same-identity `RespondentDefinitionAssessment`. The statutory complainant child-in-care alternative and respondent direct-act OR third-party-use alternative are preserved. Positive/negative regressions cover absent evidence, identity mismatch, missing principal allegation and neither respondent act nor third-party use. The positive respondent case uses the third-party-use alternative. **Accepted:** exact-head full CI [51817055464](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51817055464) passed for code head `3c4473ce3b28fa73443d74a7ee018a98561b7600`, including executable model inventory. U-098 closed; older-person qualification remains external.
+
+
+## A5 — Section 19(1)(c) older-person recipient definition link (25 December 2026)
+
+The `.olderPerson` recipient route now requires an `OlderPersonStatus` with `qualifiesUnderOlderPersonsAct` and evidence identity equal to `recipientIdentity`. No numeric age threshold is invented. Regressions cover same-recipient positive status, missing evidence, identity mismatch and failed external qualification. **Accepted:** exact-head full CI [51818130657](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51818130657) passed for code head `dad668ae702cd64e23065947212df25ee9a6f354`, including executable model inventory. U-099 closed; external Older Persons Act qualification remains a bounded external interface.
