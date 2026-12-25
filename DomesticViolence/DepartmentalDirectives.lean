@@ -935,22 +935,42 @@ for the applicable directive set; this is a traceability device, not a
 statutory document or proof that the service assertion is factually true.
 -/
 
+/-- Event-level record for the further assistance contemplated by
+s 3(3)(c). The recipient is one of the two classes named in s 18B(2)(d);
+identity fields correlate the event with the responding peace officer and
+incident already represented in the s 3 assistance/arrest link. -/
+structure Section3FurtherAssistanceEvent where
+  peaceOfficerIdentity : Nat
+  incidentIdentity : Nat
+  recipient : Section18BSceneRecipient
+  assistanceDelivered : Prop
+
 structure Section3FurtherAssistanceDirectiveLink where
   assistance : Section3AssistanceArrestLink
+  event : Section3FurtherAssistanceEvent
   directive : Section18BFullDirectiveComplianceLink
   applicableDirectiveSetIdentity : Nat
+
+def Section3FurtherAssistanceEventLinked
+    (link : Section3FurtherAssistanceDirectiveLink) : Prop :=
+  link.event.peaceOfficerIdentity =
+      link.assistance.assistance.facts.peaceOfficerIdentity ∧
+    link.assistance.assistance.facts.incidentIdentity =
+      some link.event.incidentIdentity ∧
+    link.event.assistanceDelivered
 
 def Section3FurtherAssistanceDirectiveLinkedCompliant
     (link : Section3FurtherAssistanceDirectiveLink) : Prop :=
   Section3AssistanceArrestLinkedCompliant link.assistance ∧
   Section18BFullDirectiveCompliant link.directive ∧
   link.assistance.assistance.facts.furtherSection18BAssistanceProvided ∧
+  Section3FurtherAssistanceEventLinked link ∧
   link.applicableDirectiveSetIdentity =
     link.directive.operationalContent.directiveSetIdentity ∧
   (∃ route,
     route ∈ link.directive.operationalContent.sceneAssistance.routes ∧
     route.responder = .peaceOfficer ∧
-    route.recipient = .complainant ∧
+    route.recipient = link.event.recipient ∧
     route.assistanceSpecified = true)
 
 theorem section3_further_assistance_requires_recorded_delivery
@@ -959,33 +979,48 @@ theorem section3_further_assistance_requires_recorded_delivery
     link.assistance.assistance.facts.furtherSection18BAssistanceProvided :=
   h.2.2.1
 
+theorem section3_further_assistance_requires_event_recipient_and_delivery
+    (link : Section3FurtherAssistanceDirectiveLink)
+    (h : Section3FurtherAssistanceDirectiveLinkedCompliant link) :
+    link.event.assistanceDelivered :=
+  h.2.2.2.2.2.2
+
+theorem section3_further_assistance_requires_event_actor_and_incident_continuity
+    (link : Section3FurtherAssistanceDirectiveLink)
+    (h : Section3FurtherAssistanceDirectiveLinkedCompliant link) :
+    link.event.peaceOfficerIdentity =
+        link.assistance.assistance.facts.peaceOfficerIdentity ∧
+      link.assistance.assistance.facts.incidentIdentity =
+        some link.event.incidentIdentity :=
+  ⟨h.2.2.2.2.1, h.2.2.2.2.2.1⟩
+
 theorem section3_further_assistance_requires_applicable_directive_set
     (link : Section3FurtherAssistanceDirectiveLink)
     (h : Section3FurtherAssistanceDirectiveLinkedCompliant link) :
     link.applicableDirectiveSetIdentity =
       link.directive.operationalContent.directiveSetIdentity :=
-  h.2.2.2.1
+  h.2.2.2.2.2.1
 
-theorem section3_further_assistance_requires_peace_officer_complainant_route
+theorem section3_further_assistance_requires_peace_officer_route_for_event_recipient
     (link : Section3FurtherAssistanceDirectiveLink)
     (h : Section3FurtherAssistanceDirectiveLinkedCompliant link) :
     ∃ route,
       route ∈ link.directive.operationalContent.sceneAssistance.routes ∧
       route.responder = .peaceOfficer ∧
-      route.recipient = .complainant ∧
+      route.recipient = link.event.recipient ∧
       route.assistanceSpecified = true :=
-  h.2.2.2.2
+  h.2.2.2.2.2.2
 
-theorem section3_further_assistance_rejects_missing_directive_route
+theorem section3_further_assistance_rejects_missing_event_recipient_route
     (link : Section3FurtherAssistanceDirectiveLink)
     (h : Section3FurtherAssistanceDirectiveLinkedCompliant link)
     (hMissing : ∀ route,
       route ∈ link.directive.operationalContent.sceneAssistance.routes →
       ¬ (route.responder = .peaceOfficer ∧
-        route.recipient = .complainant ∧
+        route.recipient = link.event.recipient ∧
         route.assistanceSpecified = true)) : False := by
   obtain ⟨route, hMember, hResponder, hRecipient, hSpecified⟩ :=
-    section3_further_assistance_requires_peace_officer_complainant_route link h
+    section3_further_assistance_requires_peace_officer_route_for_event_recipient link h
   exact hMissing route hMember ⟨hResponder, hRecipient, hSpecified⟩
 
 
