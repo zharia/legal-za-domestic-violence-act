@@ -3006,6 +3006,30 @@ def Regulation24PartyServiceSourceEvidenceLinked
   source.noticeArtifactMatchesCourtRecord ∧
   source.returnArtifactMatchesCourtRecord
 
+/-- The complainant and respondent receive separate Regulation 24
+service events and returns, even though both notices concern the same
+interim order and applicable Form 31/Form 32 instruments. -/
+def Regulation24BothPartiesServiceBundleCompliant
+    (respondent complainant : Regulation24PartyServiceJoin) : Prop :=
+  Regulation24PartyServiceJoinCompliant respondent ∧
+  Regulation24PartyServiceJoinCompliant complainant ∧
+  respondent.recipient = .respondent ∧
+  complainant.recipient = .complainant ∧
+  respondent.identityLink.serviceEventIdentity ≠
+    complainant.identityLink.serviceEventIdentity ∧
+  respondent.identityLink.returnEventIdentity ≠
+    complainant.identityLink.returnEventIdentity ∧
+  respondent.identityLink.caseReferenceInNotice =
+    complainant.identityLink.caseReferenceInNotice ∧
+  respondent.identityLink.interimOrderIdentityInNotice =
+    complainant.identityLink.interimOrderIdentityInNotice ∧
+  respondent.identityLink.form31IdentityInNotice =
+    complainant.identityLink.form31IdentityInNotice ∧
+  respondent.identityLink.form32IdentityInNotice =
+    complainant.identityLink.form32IdentityInNotice ∧
+  respondent.identityLink.partyIdentityInNotice ≠
+    complainant.identityLink.partyIdentityInNotice
+
 structure Regulation24AlternativeServiceIdentityLink where
   serviceEventIdentity : Nat
   returnEventIdentity : Nat
