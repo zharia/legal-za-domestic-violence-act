@@ -1,4 +1,12 @@
-## Latest formalisation increment — section 18B(2)(e) public communication (25 December 2026)
+## Latest formalisation increment — section 18B(2)(e) public communication (2026-12-25)
+
+The public-education model now distinguishes explanation of the Act's provisions from public communication about the Act. Both are mandatory. The model does not invent channels, campaign formats, publication frequency or audience segmentation.
+
+**Accepted:** exact-head full CI passed in [run 51749484781](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51749484781) for code head `71a57a7eda3cecdcbf4ba45c6a8c252c8a5c04b4`, including whitespace, proof-hole, Lake workspace, full Lean build and executable model inventory.
+
+Source note: [section 18B(2)(e) public communication](source/section-18b-2-e-public-communication-2026-12-25.md).
+
+## Previous formalisation increment — section 18B(2)(e) public communication (25 December 2026)
 
 The public-education model now distinguishes explanation of the Act's provisions from public communication about the Act. Both are mandatory. The model does not invent channels, campaign formats, publication frequency or audience segmentation. Exact-head full CI pending.
 

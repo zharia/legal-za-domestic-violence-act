@@ -1232,3 +1232,11 @@ The public-education model now requires both explanation of the Act's provisions
 ## Section 18A(3) R.3282 disciplinary proof projection correction (25 December 2026)
 
 The first integrated R.3282 implementation build found a projection mismatch: the consequence theorem returns both the misconduct finding and the disciplinary-framework application, while the regression asked only for the misconduct component. The verification now explicitly projects the first conjunct. The model's consequence predicate and statutory content are unchanged. Exact-head full CI pending.
+
+## Section 18A(3)–(4) acceptance — R.3282 discipline and change procedure (25 December 2026)
+
+The R.3282 directive 9 clerk disciplinary route is linked to the Act-level s 18A(3) safeguard, the DVA-defined clerk class, the misconduct consequence and the Public Service Regulations/Resolution 2 framework. Same-instrument identity and an explicit adequacy assessment are required. Section 18A(4) amendment and withdrawal events are distinguished by a typed change-kind and must follow the original Director-General/Gazette/Ministerial parliamentary-submission sequence. Exact-head full CI [run 51749402272](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51749402272) passed for code head `667c7574a745f8b5d450c9fb2b09c4bacc14264b`. Independent legal review of the "in like manner" construction and adequacy of directive 9 remains open.
+
+## Section 18B(2)(e) public communication acceptance (25 December 2026)
+
+Public education now requires explanation of the Act's provisions and public communication about the Act as distinct mandatory content. Exact-head full CI [run 51749484781](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51749484781) passed for code head `71a57a7eda3cecdcbf4ba45c6a8c252c8a5c04b4`. Communication channels, frequency and campaign formats remain unspecified unless supplied by authoritative directives.

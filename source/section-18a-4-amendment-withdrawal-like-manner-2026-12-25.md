@@ -28,4 +28,4 @@ The phrase "in like manner" is operationalised by reference to the express s 18A
 
 ## Verification
 
-The change event is explicitly discriminated as an amendment or withdrawal; both branches have positive regression coverage. Exact-head full CI pending.
+The change event is explicitly discriminated as an amendment or withdrawal; both branches have positive regression coverage. **Accepted:** exact-head full CI passed in [run 51749402272](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51749402272) for code head `667c7574a745f8b5d450c9fb2b09c4bacc14264b`, including whitespace, proof-hole, Lake workspace, full Lean build and executable model inventory.

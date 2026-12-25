@@ -23,4 +23,4 @@ No particular communication channel, publication frequency, language, campaign f
 
 ## Verification
 
-Exact-head full CI pending.
+**Accepted:** exact-head full CI passed in [run 51749484781](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51749484781) for code head `71a57a7eda3cecdcbf4ba45c6a8c252c8a5c04b4`, including whitespace, proof-hole, Lake workspace, full Lean build and executable model inventory.

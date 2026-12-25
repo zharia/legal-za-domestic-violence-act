@@ -25,4 +25,4 @@ The model does not infer that classifying non-compliance as misconduct automatic
 
 ## Verification
 
-Exact-head full CI pending.
+**Accepted:** exact-head full CI passed in [run 51749402272](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51749402272) for code head `667c7574a745f8b5d450c9fb2b09c4bacc14264b`, including whitespace, proof-hole, Lake workspace, full Lean build and executable model inventory.
