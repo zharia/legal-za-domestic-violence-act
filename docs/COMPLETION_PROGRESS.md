@@ -6343,3 +6343,12 @@ The DVA s 1 elder-abuse definition is now modelled as one parent incorporating O
 ## 25 December 2026 — educator and electronic-communication B1 definitions
 
 Validated the educator definition as one unnumbered parent with no paragraph children; its activity OR, listed institution classes and exclusive-extracurricular inclusion are recorded. Validated the electronic-communication definition as one unnumbered parent and corrected the closed payload type: the statutory “in any form” / “includes without limitation” wording now has an open additional-representation constructor with positive/negative regressions. The disclosure-by-qualifying-service proposition remains a separate condition; event/service/provider identity linkage remains open. Sources: `source/b1-primary-source-reconciliation-section-1-educator-2026-12-25.md` and `source/b1-primary-source-reconciliation-section-1-electronic-communication-2026-12-25.md`. Exact-head CI pending.
+
+
+## 25 December 2026 — expanded B1 definition reconciliation
+
+The B1 source hierarchy and model work has advanced across economic abuse, elder abuse, educator, electronic communication and its four ECA infrastructure terms, emergency monetary relief, exposing a child, harassment, sexual harassment, spiritual abuse, emotional/verbal/psychological abuse and functionary. The source notes under `source/b1-primary-source-reconciliation-section-1-*.md` record the precise parent/child structures and distinguish validated source units from open element-level work.
+
+Substantive model corrections include: non-exhaustive additional-conduct routes for economic abuse, electronic payloads and emergency monetary losses; Older Persons Act s 30(2) element decomposition; beneficiary age gates for emergency maintenance; child exposure's three alternatives and same-target identity; harassment entry/property-interest alternatives; sexual harassment's four independent routes and respondent/complainant identity; and spiritual abuse's typed constitutional-freedom alternatives and actor/target identity. The residual paragraph (j) correction and economic-abuse open route have already passed full CI in runs 51766164181 and 51766279832 respectively.
+
+The current combined code head is `31970306031d3bcffc6f8839b4a9d4382f65623f`; full Lean build and executable inventory are pending in [run 51770442140](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51770442140). No acceptance is claimed for that combined head yet.
