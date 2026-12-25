@@ -2994,11 +2994,43 @@ def Regulation34Compliant (a : Regulation34FinancialAssistance) : Prop :=
 The order and cost evidence are conditional on an order actually being made;
 no order or payment record is fabricated for a discretionary decision not
 to grant assistance. -/
+structure Regulation34FinancialAssistanceIdentityLink where
+  caseIdentity : Nat
+  serviceEventIdentity : Option Nat
+  complainantIdentity : Nat
+  respondentIdentity : Nat
+  orderIdentity : Option Nat
+  costEvidenceIdentity : Option Nat
+  meansProofIdentity : Option Nat
+
+structure Regulation34FinancialAssistanceJoin where
+  assistance : Regulation34FinancialAssistance
+  identity : Regulation34FinancialAssistanceIdentityLink
+
+def Regulation34FinancialAssistanceIdentityLinked
+    (join : Regulation34FinancialAssistanceJoin) : Prop :=
+  0 < join.identity.caseIdentity ∧
+  0 < join.identity.complainantIdentity ∧
+  0 < join.identity.respondentIdentity ∧
+  (join.assistance.financialAssistanceOrderMade →
+    (join.identity.serviceEventIdentity.isSome ∧
+     join.identity.orderIdentity.isSome ∧
+     join.identity.costEvidenceIdentity.isSome ∧
+     join.identity.meansProofIdentity.isSome))
+
+def Regulation34FinancialAssistanceJoinCompliant
+    (join : Regulation34FinancialAssistanceJoin) : Prop :=
+  Regulation34Compliant join.assistance ∧
+  Regulation34FinancialAssistanceIdentityLinked join
+
 structure Regulation34FinancialAssistanceSourceEvidence where
   caseIdentity : Nat
   serviceEventIdentity : Option Nat
   complainantIdentity : Nat
   respondentIdentity : Nat
+  orderIdentity : Option Nat
+  costEvidenceIdentity : Option Nat
+  meansProofIdentity : Option Nat
   orderDocumentIdentity : Option Nat
   orderDocumentIdentityInCourtRecord : Option Nat
   orderArtifactIdentity : Option Nat
@@ -3021,13 +3053,17 @@ structure Regulation34FinancialAssistanceSourceEvidence where
   meansProofMatchesCourtRecord : Prop
 
 def Regulation34FinancialAssistanceSourceEvidenceLinked
-    (assistance : Regulation34FinancialAssistance)
+    (join : Regulation34FinancialAssistanceJoin)
     (source : Regulation34FinancialAssistanceSourceEvidence) : Prop :=
-  Regulation34Compliant assistance ∧
-  0 < source.caseIdentity ∧
-  0 < source.complainantIdentity ∧
-  0 < source.respondentIdentity ∧
-  (assistance.financialAssistanceOrderMade →
+  Regulation34FinancialAssistanceJoinCompliant join ∧
+  source.caseIdentity = join.identity.caseIdentity ∧
+  source.serviceEventIdentity = join.identity.serviceEventIdentity ∧
+  source.complainantIdentity = join.identity.complainantIdentity ∧
+  source.respondentIdentity = join.identity.respondentIdentity ∧
+  source.orderIdentity = join.identity.orderIdentity ∧
+  source.costEvidenceIdentity = join.identity.costEvidenceIdentity ∧
+  source.meansProofIdentity = join.identity.meansProofIdentity ∧
+  (join.assistance.financialAssistanceOrderMade →
     (source.serviceEventIdentity.isSome ∧
      source.orderDocumentIdentity.isSome ∧
      source.orderDocumentIdentity = source.orderDocumentIdentityInCourtRecord ∧
