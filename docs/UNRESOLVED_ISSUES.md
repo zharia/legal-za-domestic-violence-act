@@ -1790,3 +1790,5 @@ The Regulation 21–22 source regression suite now covers the main list publicat
 ### U-028 — s 5B extension/source regression verification
 
 Run [51856366862](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51856366862) failed model inventory on the extension-period bound, Form 18 source unfolding, Form 19/Form 22 outcome reduction, cancellation-state equivalence and deadline `Valid` decision procedures. The code corrections are at `794f74bee7ea8337c172f8fc0b835d80d8d1574b`; exact-head CI is queued. The model semantics remain unchanged except for correcting the theorem's bound from equality to the already-defined maximum of five days.
+
+The remaining s 5B extension inventory proof obligations from run [51856743954](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51856743954) have been corrected in `5580fe5ae656b2d84d723f422286bb807b22401b`. Verification remains pending.
