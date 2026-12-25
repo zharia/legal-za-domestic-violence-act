@@ -1810,3 +1810,7 @@ The first source-evidence layer now covers final order, original warrant and the
 Regulation 23 source tests now cover Form 29 route identity, issuing judicial officer, respondent return artifact and complainant recipient mismatches in addition to event/warrant substitution. Exact-head CI pending for `e70ec697c856a58354ffe0f24fff8d28acbcda05`.
 
 The Regulation 23 respondent source proof's remaining actor predicate has been explicitly unfolded in `fc950244cd57a68eee5dd97296712eeeae38a`. Exact-head verification remains pending.
+
+### Regulation 23 source provenance — closed initial increment
+
+Exact-head CI [51857869220](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51857869220) passed. Initial Form 29/Form 30, original warrant and respondent/complainant service-return source provenance is accepted. Regulation 24 party-service source evidence is now in progress; exact-head CI pending for `539724559f344fd8cb59449dfc7a825acb13b89f`.
