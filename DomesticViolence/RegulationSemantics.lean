@@ -5926,6 +5926,8 @@ def Regulation22RefundOrderSourceEvidenceLinked
   source.form28ArtifactMatchesCourtRecord ∧
   source.statePaymentOrderArtifactMatchesCourtRecord ∧
   source.statePaymentArtifactMatchesPaymentRecord ∧
+  (join.details.refundDecision = .noRefundToState →
+    ¬ source.refundPaymentObserved) ∧
   (source.refundPaymentObserved →
     (source.refundPaymentRecordIdentity.isSome ∧
      source.refundPaymentArtifactIdentity.isSome ∧
