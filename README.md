@@ -1,3 +1,9 @@
+## Latest formalisation increment — section 17(1)(a) order-breach event continuity (25 December 2026)
+
+Extended the section 17(1)(a) regression suite to reject order terms not included in the issued protection order, inconsistent generic-versus-event contravention findings, and respondent identity disagreement between the order term and breach event. Existing tests cover order, term, event and respondent continuity. Exact-head CI [51756903424](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51756903424) was queued at documentation time; acceptance pending.
+
+Source note: [section 17(1)(a) order-breach event regressions](source/section-17-1-a-order-breach-event-regressions-2026-12-25.md).
+
 ## Latest formalisation increment — section 18B(2)(h) risk-assessment route semantics (25 December 2026)
 
 Added explicit positive and negative regressions for the disjunctive further-services limb: direct provision alone, referral alone, and both routes are accepted; omission of the assessment manner or complainant-specific scope is rejected. The tests do not invent clinical protocols, risk scores, time limits or referral destinations. Exact-head CI for code head `85b18755255c279fce2001ec87ab34426a3230ad` is [51755782170](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51755782170), queued at documentation time.
