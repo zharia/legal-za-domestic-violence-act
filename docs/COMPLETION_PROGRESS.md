@@ -7577,3 +7577,8 @@ Extended the source join so the order, cost-evidence and means-proof identities 
 ### Regulations 35–37 semantic coverage extension — 26 December 2026
 
 Added negative and conditional regressions for the legal-aid import and transitional provisions: Regulation 35 rejects omission of complainant coverage and omission of the imported Legal Aid Regulations 2017 applicability; Regulation 36 rejects failure to preserve a prior act where it could have been done under a corresponding new provision, while allowing no preservation assertion where no corresponding act existed. Regulation 37's commencement date remains asserted as 14 April 2023. Test commit `2497b35b6d3926072537eff3d3e43d363e8bf261`; exact-head CI pending.
+
+
+### Accepted Regulation 34 financial-assistance provenance — 26 December 2026
+
+The corrected source fixtures and no-order route passed exact-head full CI [51862624419](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51862624419); the order/cost/means identity-to-document/artifact/court-record fixture pass was confirmed by [51862775542](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51862775542); and the three negative court-record identity substitutions passed [51862823345](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51862823345). Regulation 34's bounded source-provenance increment is accepted. The earlier failed runs were due to forward-reference/fixture omissions and have been superseded by these passing exact-head runs.
