@@ -3048,3 +3048,6 @@ Regression examples cover a valid variation lifecycle, wrong Form 24 service eve
 
 
 **s 5B(11)(b) affidavit provenance model added:** all four statutory affidavit contexts are now typed with route-specific identifiers; affidavit identity is bound across court record and context, deponent to actor, actor to provider/employee, and prescribed-form/oath provenance. The s 5B(6)(c) route additionally requires record inclusion. The s 17(3) projection consumes this link. Exact-head CI [51842452736](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51842452736) is queued for `d96542d304e06dbb33669396c04636cbe2984a15`; acceptance pending.
+
+
+**s 5B(11)(b) affidavit provenance accepted:** exact-head full CI [51842452736](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51842452736) passed for `d96542d304e06dbb33669396c04636cbe2984a15`. The offence projection now requires typed affidavit identity, route context, court-record identity, deponent/actor/provider attribution, prescribed form and oath provenance; s 5B(6)(c) requires record inclusion. Outstanding: direct joins from the context sum to the s 5B(3)(b) provider-application record, Form 24 challenge filing, Form 25/Form 26 additional-evidence record, and s 5B(1)(b) direction/application source. Authenticity/factual falsity are not proven by identity equality.
