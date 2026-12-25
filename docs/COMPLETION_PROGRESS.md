@@ -7528,3 +7528,12 @@ Added `Regulation31NoticeSourceEvidenceLinked` over the end-to-end Regulation 30
 ### Accepted Regulation 30 Form 38 application provenance — 26 December 2026
 
 Exact-head full CI [51861155604](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51861155604) passed for the source predicate, and [51861191125](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51861191125) passed for the positive fixture and negative artifact/recipient/record-alias regressions. The Form 38 clerk-record and other-party forwarding evidence is accepted.
+
+
+### Accepted Regulation 31 Form 39 / dual-party forwarding provenance — 26 December 2026
+
+Exact-head full CI [51861317770](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51861317770) passed for the Regulation 31 Form 39 source predicate and its positive/negative fixtures. The accepted packet links the court record and separate complainant/respondent forwarded-copy documents/artifacts and forwarding records to the same case, Form 38 application, parties, applicant, protection order, Form 39 and clerk. Forwarding records cannot alias.
+
+### Regulation 33 appeal/review register source provenance — verification pending
+
+Added `Regulation33RegisterSourceEvidenceLinked` for the notice, outcome, register entries, ICMS capture and repository uploads, with conditional source evidence for any related court order and conditional ICMS capture for an outcome order. The optional-order path uses explicit absence rather than fabricated records. Fixtures cover both an order-present case and a no-related-order case; negative tests reject substituted outcome artifact and missing outcome-order ICMS capture. Predicate commit `ba294fa6eb05bff39d8789cf88bec348bf5d13ee`; fixture/test commit `c620423de9ad118585fd1e542d20abed230dc3f7`; exact-head runs pending.
