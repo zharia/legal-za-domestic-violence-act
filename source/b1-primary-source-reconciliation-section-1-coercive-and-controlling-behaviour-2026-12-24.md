@@ -37,7 +37,7 @@ It is now represented by `CoerciveBehaviourRoute`, with two constructors:
 - `forcedAbstention`: compulsion/force paired with the complainant’s lawful right to do the conduct from which they are made to abstain;
 - `forcedAction`: compulsion/force paired with the complainant’s lawful right to abstain from the conduct they are made to do.
 
-`CoerciveBehaviourQualifies` checks the two conditions within the selected constructor. This prevents cross-matching a lawful-right fact from one direction with compulsion in the other. The model does not add an intent, repetition, relationship-duration or separate harm requirement to this constituent definition. The umbrella s 1 “domestic violence” harm/reasonable-belief condition remains separate in `DomesticViolenceDefinitionQualifies`.
+`CoerciveBehaviourQualifies` checks the two conditions within the selected constructor. This prevents cross-matching a lawful-right fact from one direction with compulsion in the other. The model does not add an intent, repetition, relationship-duration or separate harm requirement to this constituent definition. The paragraph (j) residual harm/reasonable-belief condition remains inside `ResidualConductQualifies`; it is not a global conjunct in `DomesticViolenceDefinitionQualifies`.
 
 Regression coverage:
 - each statutory route qualifies when both of its own conditions hold;
@@ -64,7 +64,7 @@ Regression coverage:
 
 - The model is a structured semantic representation, not an automated factual finding that a person was coerced, dependent or subservient.
 - Whether a particular act is a lawful right or a lawful abstention remains a fact-and-law determination supplied to the model; this increment does not decide contested substantive rights.
-- The definition-level predicates remain distinct from the umbrella domestic-violence harm/reasonable-belief condition.
+- The definition-level predicates remain distinct from the residual paragraph (j) harm/reasonable-belief condition; that threshold is not imposed globally on these forms.
 - At the time of this initial B1/B2 note, no operative consumer link was claimed. A subsequent A5 increment now links the typed allegation to s 4(1) and the typed prima facie evidence to s 5(2), including direct-respondent and third-party attribution. See `source/section-1-domestic-violence-consumer-links-sections-4-and-5-2026-12-24.md`. Wider cross-section use reconciliation remains part of A5.
 - The four controlling examples are preserved as statutory examples; this note does not claim that every real-world mechanism has been exhaustively catalogued.
 - Existing Gazette page-image collation is relied upon; no fresh page-image inspection is claimed in this increment.
