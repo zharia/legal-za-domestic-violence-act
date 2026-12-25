@@ -2895,3 +2895,8 @@ Each route has positive and negative cross-model regression cases. Verification 
 
 
 The s 5B(1)(b) route-context, affidavit and court-record copies are aligned to the source bundle's section 4 application, prescribed direction, service event and provider. The s 5B(3)(b) application/decision source join now also verifies affidavit artefact/deponent and service-event identity continuity across the application and court decision records. Verification remains pending exact-head CI.
+
+
+## 25 December 2026 — s 5B(11)(b) source joins verified
+
+The four source-join predicates are now CI-verified: `Section5BDirectionInformationAffidavitSourceLinked`, `Section5BExtensionCancellationAffidavitSourceLinked`, `Section5BRemovalOrderChallengeAffidavitSourceLinked` and `Section5BAdditionalEvidenceAffidavitSourceLinked`. Exact-head run [51846819425](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51846819425) passed the full Lean build and executable model inventory. The next traceability gap is the s 5B(11)(d) electronic-message provenance chain; U-028 remains open.
