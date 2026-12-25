@@ -1126,3 +1126,5 @@ The following statutory-content increments have passed exact-head full CI, inclu
 The operational-content record is also bound to the same joint directive-set identity as the five departmental issuers and consultation evidence, accepted with run 51695444869.
 
 **U-003 remains open.** These are formalised statutory minima and internal evidence-continuity rules. They do not establish that final directives were issued, consulted upon, published in the Gazette, submitted to Parliament before taking effect, or amended/withdrawn. The actual instruments and external evidence remain required closure evidence.
+
+**U-003/A5 refinement — section 18B(2)(e), 25 December 2026:** public education now covers the functionary-duty anchors currently registered in WholeAct (currently s 2A(2)). This is not claimed to be exhaustive; the broader functionary-obligation requirement remains open pending Whole-Act catalogue completeness and source reconciliation. Exact-head full CI pending. Source: `source/section-18b-2-e-functionary-obligation-coverage-2026-12-25.md`.

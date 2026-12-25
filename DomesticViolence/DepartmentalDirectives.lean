@@ -1,4 +1,5 @@
 import DomesticViolence.Instruments
+import DomesticViolence.WholeAct
 
 namespace DomesticViolenceAct
 
@@ -508,6 +509,26 @@ theorem section18b_complaint_institution_coverage_requires_each_route_valid
         route.complaintsMayBeLodgedThere) = true :=
   h.2.2
 
+/-- Registered functionary-duty anchors from the current Whole-Act
+rule catalogue. This is deliberately coverage of the present register only:
+WholeAct documents that its catalogue is not yet an exhaustive semantic
+inventory of every operative paragraph. -/
+def section18BRegisteredFunctionaryObligationAnchors : List String :=
+  (wholeActRules.filter (fun rule =>
+    decide (rule.actor = .functionary ∧ rule.force = .duty))).map
+      (fun rule => rule.anchor)
+
+/-- Public education must cover every functionary duty currently registered
+in the Whole-Act catalogue. The broader statutory duty to explain all
+functionary obligations remains a separate proposition on PublicEducation. -/
+def Section18BFunctionaryObligationCoverageComplete
+    (explainedAnchors : List String) : Prop :=
+  explainedAnchors = section18BRegisteredFunctionaryObligationAnchors
+
+theorem section18b_registered_functionary_duty_anchors_are_currently_singleton :
+    section18BRegisteredFunctionaryObligationAnchors = ["s 2A(2)"] := by
+  decide
+
 /-- The complaint-subject labels in s 18B(2)(e) are linked to the
 corresponding statutory qualification predicates. The three classes are
 not asserted to be disjoint. -/
@@ -555,12 +576,14 @@ structure Section18BPublicEducation where
   sapsObligationsIncluded : Prop
   complaintInstitutionRoutes : List Section18BComplaintInstitutionRoute
   complaintSubjectDefinitions : Section18BComplaintSubjectDefinitions
+  functionaryObligationAnchorsExplained : List String
 
 def Section18BPublicEducationComplete (f : Section18BPublicEducation) : Prop :=
   f.provisionsOfActExplained ∧ f.relevantFunctionaryObligationsExplained ∧
   f.sapsObligationsIncluded ∧
   Section18BComplaintInstitutionCoverageComplete f.complaintInstitutionRoutes ∧
-  Section18BComplaintSubjectDefinitionsComplete f.complaintSubjectDefinitions
+  Section18BComplaintSubjectDefinitionsComplete f.complaintSubjectDefinitions ∧
+  Section18BFunctionaryObligationCoverageComplete f.functionaryObligationAnchorsExplained
 
 /-- Sections 18B(2)(f)–(g): shelter designation and standards/minimum
 conditions for provision of services in accredited shelters are distinct. -/

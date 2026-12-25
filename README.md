@@ -1,4 +1,10 @@
-## Latest formalisation increment — section 18B(2)(d) affected-child boundary (25 December 2026)
+## Latest formalisation increment — section 18B(2)(e) registered functionary duties (25 December 2026)
+
+Public education now includes the anchors of all functionary-duty rules currently registered in the Whole-Act catalogue. The current register contains s 2A(2). Coverage is exact relative to that register, while the broader Act-wide functionary-obligations requirement remains a separate open proposition because the Whole-Act catalogue is not yet exhaustive. Exact-head full CI pending.
+
+Source note: [section 18B(2)(e) registered functionary-obligation coverage](source/section-18b-2-e-functionary-obligation-coverage-2026-12-25.md).
+
+## Previous formalisation increment — section 18B(2)(d) affected-child boundary (25 December 2026)
 
 The affected-child recipient class is linked to the DVA under-18 child predicate plus a separate factual affectedness input. The model does not invent a closed definition of what counts as affected. The scene-assistance content must use that same class boundary. Positive and negative regressions cover age and affectedness.
 
