@@ -44,33 +44,64 @@ def Section17Subsection1OffenceCommitted
         f.declarationRelatingToAnyApplicationUnderAct) ∧
         f.statementFalseInMaterialRespect ∧ f.statementMadeWilfully
 
-/-- Section 17(1)(a): an offence allegation must identify an issued
-section 7 protection-order term and the actual contravention of that same
-term by the same respondent. The offence constructor and order-term link
-remain distinct from penalty determination. -/
+/-- The statutory locations from which a section 7 prohibition, condition,
+obligation or order can arise. Section 7(7)(a) is a no-refusal rule, not
+itself an order term; the limited-period mechanism in (7)(b) is included. -/
+inductive Section7OrderTermProvision
+  | subsection1Prohibition
+  | subsection2AdditionalConditionOrRecommendation
+  | subsection3HousingPaymentObligation
+  | subsection4EmergencyMonetaryReliefOrder
+  | subsection4A_SubstanceAbuseAppearanceOrder
+  | subsection5AddressProtectionOrSafetyDirection
+  | subsection6ChildContactProvision
+  | subsection7bLimitedPeriodProvision
+  deriving DecidableEq, Repr
+
+/-- The term as it appears in the issued protection order. The statutory
+provision class is explicit; order and respondent identities are not inferred
+from the later breach event. -/
+structure Section7OrderTermRecord where
+  protectionOrderIdentity : Nat
+  termIdentity : Nat
+  respondentIdentity : Person
+  provision : Section7OrderTermProvision
+  includedInIssuedProtectionOrder : Prop
+
+/-- A breach is an event, not merely a free-standing assertion. It identifies
+the order, the actual term and the respondent, and separately records the
+conduct-to-term contravention finding. -/
+structure Section7OrderBreachEvent where
+  eventIdentity : Nat
+  protectionOrderIdentity : Nat
+  termIdentity : Nat
+  respondentIdentity : Person
+  actualConductContravenesTerm : Prop
+
+/-- Section 17(1)(a): the offence must concern an issued section 7 order,
+one actual term in that order, and a breach event concerning that same
+order/term/respondent. The underlying order's legal validity is not silently
+made an additional offence element; term-specific validity remains governed
+by the relevant section 7 rules and independent review. -/
 structure Section17Section7OrderBreachLink where
   facts : Section17Subsection1Facts
-  orderFacts : Section7ProhibitionFacts
-  protectionOrderIdentity : Nat
-  breachProtectionOrderIdentity : Nat
-  orderTermIdentity : Nat
-  breachTermIdentity : Nat
+  issuedProtectionOrderIdentity : Nat
+  orderTerm : Section7OrderTermRecord
+  breachEvent : Section7OrderBreachEvent
   orderIssued : Prop
-  termIncludedInProtectionOrder : Prop
-  breachRespondentIdentity : Person
-  breachContravenesOrderTerm : Prop
 
 def Section17Section7OrderBreachLinkedOffenceCommitted
     (link : Section17Section7OrderBreachLink) : Prop :=
   Section17Subsection1OffenceCommitted link.facts ∧
     link.facts.offence = .contraventionOfSection7OrderTerm ∧
     link.orderIssued ∧
-    link.termIncludedInProtectionOrder ∧
-    Section7ProhibitionPermitted link.orderFacts ∧
-    link.protectionOrderIdentity = link.breachProtectionOrderIdentity ∧
-    link.orderTermIdentity = link.breachTermIdentity ∧
-    link.breachRespondentIdentity = link.orderFacts.respondentIdentity ∧
-    link.breachContravenesOrderTerm
+    link.orderTerm.includedInIssuedProtectionOrder ∧
+    link.orderTerm.protectionOrderIdentity = link.issuedProtectionOrderIdentity ∧
+    link.breachEvent.protectionOrderIdentity = link.issuedProtectionOrderIdentity ∧
+    link.orderTerm.termIdentity = link.breachEvent.termIdentity ∧
+    link.orderTerm.respondentIdentity = link.breachEvent.respondentIdentity ∧
+    link.facts.contravenesSection7ProhibitionConditionObligationOrOrder =
+      link.breachEvent.actualConductContravenesTerm
 
 theorem section17_section7_offence_requires_issued_order
     (link : Section17Section7OrderBreachLink)
@@ -81,15 +112,22 @@ theorem section17_section7_offence_requires_issued_order
 theorem section17_section7_offence_requires_same_order_and_term
     (link : Section17Section7OrderBreachLink)
     (h : Section17Section7OrderBreachLinkedOffenceCommitted link) :
-    link.protectionOrderIdentity = link.breachProtectionOrderIdentity ∧
-      link.orderTermIdentity = link.breachTermIdentity :=
-  ⟨h.2.2.2.2.2.1, h.2.2.2.2.2.2.1⟩
+    link.orderTerm.protectionOrderIdentity = link.issuedProtectionOrderIdentity ∧
+      link.orderTerm.termIdentity = link.breachEvent.termIdentity :=
+  ⟨h.2.2.2.2.1, h.2.2.2.2.2.2.1⟩
 
 theorem section17_section7_offence_requires_same_respondent
     (link : Section17Section7OrderBreachLink)
     (h : Section17Section7OrderBreachLinkedOffenceCommitted link) :
-    link.breachRespondentIdentity = link.orderFacts.respondentIdentity :=
+    link.orderTerm.respondentIdentity = link.breachEvent.respondentIdentity :=
   h.2.2.2.2.2.2.2.1
+
+theorem section17_section7_offence_requires_actual_event_correlation
+    (link : Section17Section7OrderBreachLink)
+    (h : Section17Section7OrderBreachLinkedOffenceCommitted link) :
+    link.facts.contravenesSection7ProhibitionConditionObligationOrOrder =
+      link.breachEvent.actualConductContravenesTerm :=
+  h.2.2.2.2.2.2.2.2
 
 /-- Section 17(1)(b): bind the identity-revealing publication offence
 to the same publication event and the same party whose identity may be
