@@ -2822,3 +2822,8 @@ Validated the current definition at working-text line 506 as one retained, unnum
 ## B1 — Section 1 “residence” parent and qualifying-use units (25 December 2026)
 
 Validated the materially revised s 1 definition at current working-text line 506 as one parent with a non-exhaustive examples list and a final natural-person-use condition. Original Act 116/1998 s 1(xxiv), GG 19537 p. 6, was replaced by Act 14/2021 s 2, GG 45824 p. 16. Retain the enacted phrase “irrespective of whether” rather than the Justice consolidation variant; U-053 remains open. Updated the nested register, locator ledger and identity crosswalk. Source: `source/b1-primary-source-reconciliation-section-1-residence-2026-12-25.md`. Next unvalidated definition parent: “respondent”.
+
+
+## B1 — Section 1 “respondent” definition parent and common object (25 December 2026)
+
+Validated the retained respondent definition parent and its full grammatical hierarchy. The shared domestic-relationship gateway governs two sibling alternatives: (a) direct commission/alleged commission and (b) use/alleged use of a third-party actor. The unnumbered closing object at working-text line 516 (“an act of domestic violence against the complainant”) applies to both routes; it is not a third route or a child of paragraph (b) alone. The third-party actor remains a separate defined actor, and its statutory attribution to the respondent is governed separately by s 1(2)(c). Updated the B1 nested register, locator ledger and exact collation. No Lean code changed. Source: `source/section-1-residence-respondent-sexual-abuse-exact-collation.md`. Next unvalidated definition parent: “sexual abuse”.
