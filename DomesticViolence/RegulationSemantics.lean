@@ -2578,6 +2578,189 @@ def Regulation23To32ServiceBundleCompliant
   respondent.identityLink.caseReferenceInOrder =
     complainant.identityLink.caseReferenceInOrder
 
+/-- Source evidence for the final Form 29/Form 30 order. The form identity
+is conditional on the statutory route: Form 29 for an interim-order route
+and Form 30 for the no-interim-order / CPA s 60(12) route. -/
+structure Regulation23FinalOrderSourceEvidence where
+  sourceDocumentIdentity : Nat
+  sourceDocumentIdentityInCourtRecord : Nat
+  sourceArtifactIdentity : Nat
+  sourceArtifactIdentityInCourtRecord : Nat
+  finalOrderIdentity : Nat
+  finalOrderIdentityInCourtRecord : Nat
+  form29Identity : Option Nat
+  form30Identity : Option Nat
+  caseReference : String
+  caseReferenceInCourtRecord : String
+  issuingCourtIdentity : Nat
+  issuingCourtIdentityInCourtRecord : Nat
+  issuingJudicialOfficerIdentity : Nat
+  issuingJudicialOfficerIdentityInCourtRecord : Nat
+  sourceOriginRecorded : Prop
+  authenticityAssessmentRecorded : Prop
+  artifactMatchesCourtRecord : Prop
+  issuanceRecordMatchesCourtRecord : Prop
+
+def Regulation23FinalOrderSourceEvidenceLinked
+    (order : Regulation23FinalProtectionOrder)
+    (source : Regulation23FinalOrderSourceEvidence) : Prop :=
+  Regulation23Compliant order ∧
+  0 < source.sourceDocumentIdentity ∧
+  source.sourceDocumentIdentity = source.sourceDocumentIdentityInCourtRecord ∧
+  0 < source.sourceArtifactIdentity ∧
+  source.sourceArtifactIdentity = source.sourceArtifactIdentityInCourtRecord ∧
+  0 < source.finalOrderIdentity ∧
+  source.finalOrderIdentity = source.finalOrderIdentityInCourtRecord ∧
+  (order.finalOrderForm29CorrespondsSubstantially →
+    (∃ formIdentity, source.form29Identity = some formIdentity ∧ 0 < formIdentity)) ∧
+  (¬ order.finalOrderForm29CorrespondsSubstantially →
+    source.form29Identity = none) ∧
+  (order.finalOrderForm30CorrespondsSubstantially →
+    (∃ formIdentity, source.form30Identity = some formIdentity ∧ 0 < formIdentity)) ∧
+  (¬ order.finalOrderForm30CorrespondsSubstantially →
+    source.form30Identity = none) ∧
+  source.caseReference = source.caseReferenceInCourtRecord ∧
+  0 < source.issuingCourtIdentity ∧
+  source.issuingCourtIdentity = source.issuingCourtIdentityInCourtRecord ∧
+  0 < source.issuingJudicialOfficerIdentity ∧
+  source.issuingJudicialOfficerIdentity =
+    source.issuingJudicialOfficerIdentityInCourtRecord ∧
+  source.sourceOriginRecorded ∧
+  source.authenticityAssessmentRecorded ∧
+  source.artifactMatchesCourtRecord ∧
+  source.issuanceRecordMatchesCourtRecord
+
+/-- Source evidence for the original warrant served with the certified
+final-order copy on the complainant. The warrant remains a distinct
+instrument from the final order. -/
+structure Regulation23WarrantSourceEvidence where
+  sourceDocumentIdentity : Nat
+  sourceDocumentIdentityInCourtRecord : Nat
+  sourceArtifactIdentity : Nat
+  sourceArtifactIdentityInCourtRecord : Nat
+  warrantIdentity : Nat
+  warrantIdentityInCourtRecord : Nat
+  warrantIdentityInServiceBundle : Nat
+  finalOrderIdentity : Nat
+  finalOrderIdentityInServiceBundle : Nat
+  caseReference : String
+  caseReferenceInCourtRecord : String
+  complainantIdentity : Nat
+  complainantIdentityInServiceBundle : Nat
+  issuingCourtIdentity : Nat
+  issuingCourtIdentityInCourtRecord : Nat
+  issuingJudicialOfficerIdentity : Nat
+  issuingJudicialOfficerIdentityInCourtRecord : Nat
+  sourceOriginRecorded : Prop
+  authenticityAssessmentRecorded : Prop
+  artifactMatchesCourtRecord : Prop
+  issuanceRecordMatchesCourtRecord : Prop
+
+def Regulation23WarrantSourceEvidenceLinked
+    (join : Regulation23ComplainantTo32ServiceJoin)
+    (source : Regulation23WarrantSourceEvidence) : Prop :=
+  Regulation23ComplainantTo32ServiceJoinCompliant join ∧
+  0 < source.sourceDocumentIdentity ∧
+  source.sourceDocumentIdentity = source.sourceDocumentIdentityInCourtRecord ∧
+  0 < source.sourceArtifactIdentity ∧
+  source.sourceArtifactIdentity = source.sourceArtifactIdentityInCourtRecord ∧
+  0 < source.warrantIdentity ∧
+  source.warrantIdentity = source.warrantIdentityInCourtRecord ∧
+  source.warrantIdentity = join.identityLink.warrantIdentityInWarrantRecord ∧
+  source.warrantIdentity = source.warrantIdentityInServiceBundle ∧
+  source.finalOrderIdentity = join.identityLink.finalOrderIdentityInOrder ∧
+  source.finalOrderIdentity = source.finalOrderIdentityInServiceBundle ∧
+  source.caseReference = join.identityLink.caseReferenceInOrder ∧
+  source.caseReference = source.caseReferenceInCourtRecord ∧
+  source.complainantIdentity = join.identityLink.complainantIdentityInOrder ∧
+  source.complainantIdentity = source.complainantIdentityInServiceBundle ∧
+  0 < source.issuingCourtIdentity ∧
+  source.issuingCourtIdentity = source.issuingCourtIdentityInCourtRecord ∧
+  0 < source.issuingJudicialOfficerIdentity ∧
+  source.issuingJudicialOfficerIdentity =
+    source.issuingJudicialOfficerIdentityInCourtRecord ∧
+  source.sourceOriginRecorded ∧
+  source.authenticityAssessmentRecorded ∧
+  source.artifactMatchesCourtRecord ∧
+  source.issuanceRecordMatchesCourtRecord
+
+/-- Source evidence for a Regulation 23 hand-service return. The return
+is tied to one recipient and service event; respondent and complainant
+service events are never collapsed into a single event. -/
+structure Regulation23ServiceReturnSourceEvidence where
+  sourceDocumentIdentity : Nat
+  sourceDocumentIdentityInCourtRecord : Nat
+  sourceArtifactIdentity : Nat
+  sourceArtifactIdentityInRepository : Nat
+  serviceEventIdentity : Nat
+  serviceEventIdentityInReturn : Nat
+  caseReference : String
+  caseReferenceInReturn : String
+  intendedRecipientIdentity : Nat
+  intendedRecipientIdentityInReturn : Nat
+  actualPersonServedIdentity : Nat
+  actualPersonServedIdentityInReturn : Nat
+  sourceOriginRecorded : Prop
+  authenticityAssessmentRecorded : Prop
+  artifactMatchesCourtRecord : Prop
+  returnMatchesServiceRecord : Prop
+
+def Regulation23ServiceReturnSourceEvidenceLinked
+    (source : Regulation23ServiceReturnSourceEvidence)
+    (serviceEventIdentity : Nat)
+    (caseReference : String)
+    (intendedRecipientIdentity actualPersonServedIdentity : Nat) : Prop :=
+  0 < source.sourceDocumentIdentity ∧
+  source.sourceDocumentIdentity = source.sourceDocumentIdentityInCourtRecord ∧
+  0 < source.sourceArtifactIdentity ∧
+  source.sourceArtifactIdentity = source.sourceArtifactIdentityInRepository ∧
+  source.serviceEventIdentity = serviceEventIdentity ∧
+  source.serviceEventIdentity = source.serviceEventIdentityInReturn ∧
+  source.caseReference = caseReference ∧
+  source.caseReference = source.caseReferenceInReturn ∧
+  source.intendedRecipientIdentity = intendedRecipientIdentity ∧
+  source.intendedRecipientIdentity =
+    source.intendedRecipientIdentityInReturn ∧
+  source.actualPersonServedIdentity = actualPersonServedIdentity ∧
+  source.actualPersonServedIdentity =
+    source.actualPersonServedIdentityInReturn ∧
+  source.sourceOriginRecorded ∧
+  source.authenticityAssessmentRecorded ∧
+  source.artifactMatchesCourtRecord ∧
+  source.returnMatchesServiceRecord
+
+def Regulation23RespondentServiceSourceProvenanceLinked
+    (join : Regulation23RespondentTo32ServiceJoin)
+    (orderSource : Regulation23FinalOrderSourceEvidence)
+    (returnSource : Regulation23ServiceReturnSourceEvidence) : Prop :=
+  Regulation23RespondentTo32ServiceJoinCompliant join ∧
+  Regulation23FinalOrderSourceEvidenceLinked join.finalOrder orderSource ∧
+  orderSource.finalOrderIdentity =
+    join.identityLink.finalOrderIdentityInOrder ∧
+  orderSource.caseReference = join.identityLink.caseReferenceInOrder ∧
+  Regulation23ServiceReturnSourceEvidenceLinked returnSource
+    join.identityLink.serviceEventIdentity
+    join.identityLink.caseReferenceInOrder
+    join.identityLink.respondentIdentityInOrder
+    join.identityLink.actualPersonServedIdentity
+
+def Regulation23ComplainantServiceSourceProvenanceLinked
+    (join : Regulation23ComplainantTo32ServiceJoin)
+    (orderSource : Regulation23FinalOrderSourceEvidence)
+    (warrantSource : Regulation23WarrantSourceEvidence)
+    (returnSource : Regulation23ServiceReturnSourceEvidence) : Prop :=
+  Regulation23ComplainantTo32ServiceJoinCompliant join ∧
+  Regulation23FinalOrderSourceEvidenceLinked join.finalOrder orderSource ∧
+  orderSource.finalOrderIdentity =
+    join.identityLink.finalOrderIdentityInOrder ∧
+  orderSource.caseReference = join.identityLink.caseReferenceInOrder ∧
+  Regulation23WarrantSourceEvidenceLinked join warrantSource ∧
+  Regulation23ServiceReturnSourceEvidenceLinked returnSource
+    join.identityLink.serviceEventIdentity
+    join.identityLink.caseReferenceInOrder
+    join.identityLink.complainantIdentityInOrder
+    join.identityLink.actualPersonServedIdentity
+
 theorem regulation23_respondent_service_preserves_final_order_identity
     (j : Regulation23RespondentTo32ServiceJoin)
     (h : Regulation23RespondentTo32ServiceJoinCompliant j) :
