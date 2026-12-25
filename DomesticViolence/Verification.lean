@@ -31056,6 +31056,84 @@ def regulation25ValidWarrantJoin : Regulation25WarrantJoin :=
       policeSubmissionDay := 20261224
     } }
 
+def regulation25ValidWarrantSource : Regulation25WarrantSourceEvidence :=
+  { warrantDocumentIdentity := 25001
+    warrantDocumentIdentityInCourtRecord := 25001
+    warrantArtifactIdentity := 25002
+    warrantArtifactIdentityInCourtRecord := 25002
+    warrantIdentity := 251
+    warrantIdentityInICMSCapture := 251
+    warrantIdentityInRepository := 251
+    warrantIdentityInPoliceBundle := 251
+    form33Identity := 25003
+    form33IdentityInWarrant := 25003
+    form33IdentityInCourtRecord := 25003
+    protectionOrderDocumentIdentity := 25004
+    protectionOrderDocumentIdentityInCourtRecord := 25004
+    protectionOrderArtifactIdentity := 25005
+    protectionOrderArtifactIdentityInCourtRecord := 25005
+    protectionOrderIdentity := 250
+    protectionOrderIdentityInWarrant := 250
+    protectionOrderIdentityInRepository := 250
+    protectionOrderIdentityInPoliceBundle := 250
+    caseIdentity := 2500
+    caseIdentityInWarrant := 2500
+    caseIdentityInICMSCapture := 2500
+    caseIdentityInRepository := 2500
+    caseIdentityInPoliceBundle := 2500
+    complainantIdentity := 100
+    complainantIdentityInOrder := 100
+    complainantIdentityInStationChoice := 100
+    chosenPoliceStationIdentity := 252
+    chosenPoliceStationIdentityInSubmission := 252
+    icmsCaptureRecordIdentity := 25006
+    repositoryUploadRecordIdentity := 25007
+    policeSubmissionRecordIdentity := 25008
+    issueDay := 20261224
+    icmsCaptureDay := 20261224
+    repositoryUploadDay := 20261224
+    policeSubmissionDay := 20261224
+    warrantSourceOriginRecorded := True
+    warrantAuthenticityAssessmentRecorded := True
+    form33SourceOriginRecorded := True
+    form33AuthenticityAssessmentRecorded := True
+    protectionOrderSourceOriginRecorded := True
+    protectionOrderAuthenticityAssessmentRecorded := True
+    icmsCaptureSourceOriginRecorded := True
+    repositoryUploadSourceOriginRecorded := True
+    policeSubmissionSourceOriginRecorded := True
+    warrantArtifactMatchesCourtRecord := True
+    form33MatchesWarrantRecord := True
+    protectionOrderArtifactMatchesCourtRecord := True
+    icmsCaptureMatchesWarrant := True
+    repositoryUploadMatchesWarrant := True
+    policeSubmissionMatchesWarrant := True }
+
+example : Regulation25WarrantSourceEvidenceLinked
+    regulation25ValidWarrantJoin regulation25ValidWarrantSource := by
+  simp [Regulation25WarrantSourceEvidenceLinked,
+    Regulation25WarrantJoinCompliant, Regulation25WarrantIdentityLinked,
+    Regulation25Compliant, regulation25ValidWarrantJoin,
+    regulation25ValidWarrantIssue, regulation25ValidWarrantSource]
+
+example : ¬ Regulation25WarrantSourceEvidenceLinked
+    regulation25ValidWarrantJoin
+    { regulation25ValidWarrantSource with
+      policeSubmissionRecordIdentity := 0 } := by
+  simp [Regulation25WarrantSourceEvidenceLinked,
+    Regulation25WarrantJoinCompliant, Regulation25WarrantIdentityLinked,
+    Regulation25Compliant, regulation25ValidWarrantJoin,
+    regulation25ValidWarrantIssue, regulation25ValidWarrantSource]
+
+example : ¬ Regulation25WarrantSourceEvidenceLinked
+    regulation25ValidWarrantJoin
+    { regulation25ValidWarrantSource with
+      repositoryUploadDay := 20261225 } := by
+  simp [Regulation25WarrantSourceEvidenceLinked,
+    Regulation25WarrantJoinCompliant, Regulation25WarrantIdentityLinked,
+    Regulation25Compliant, regulation25ValidWarrantJoin,
+    regulation25ValidWarrantIssue, regulation25ValidWarrantSource]
+
 example : Regulation25WarrantJoinCompliant regulation25ValidWarrantJoin := by
   simp [Regulation25WarrantJoinCompliant, Regulation25WarrantIdentityLinked,
     Regulation25Compliant, regulation25ValidWarrantJoin,
