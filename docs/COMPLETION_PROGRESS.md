@@ -7051,3 +7051,12 @@ The first variation-term CI attempt [51839335377](https://github.com/zharia/lega
 ## 25 December 2026 — Section 5B(6)(b)-(d) challenge continuity
 
 Joined the typed variation instrument to the provider's challenge application and the court's variation decision. The variation route now requires the same provider as the original order recipient, application within fourteen days, prescribed affidavit, court consideration, good-cause finding and outcome notification. Added negative regressions for a late application and absence of good cause. Exact-head CI pending; the fourteen-day clock still depends on actual service evidence.
+
+
+## 25 December 2026 — Section 5B(11)(c) Act/Regulation 20 lifecycle join
+
+Implemented `Section5BRemovalOrderRegulation20LifecycleLink` in `DomesticViolence/RegulationSemantics.lean`. The composite consumes the existing typed Act issuance/command event and Regulation 20 Form 23 service, Form 24 challenge filing and Form 27 variation service records. It binds the same original order, communication and provider across Act and Form 23; carries the exact Form 23 service-event identity into the Form 24 fourteen-day challenge record; and binds Form 27's challenge, variation instrument, communication, provider and operative removal terms to the Act-side variation and s 17(3) assessment. The original-order/no-challenge and original-order/challenged-but-unvaried branches remain distinct from the variation route.
+
+Added executable positive/negative examples in `DomesticViolence/Verification.lean` for the variation lifecycle, Form 24 service-event substitution, Form 23 communication substitution and Form 27 operative-term substitution. The composite has a dedicated s 17(3) projection; the earlier Act-only projection remains a separate, weaker model rather than being silently overwritten. Source/audit note: `source/section-5b-11c-regulation20-event-continuity-audit-2026-12-25.md`.
+
+**Verification pending:** exact-head full CI [51840697489](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51840697489) is queued for code head `40d2175a33fdaa858d9f2e401a8b7264c1d982d1`. Do not accept the cross-module increment until every workflow stage, including executable model inventory, passes for that exact head. The previously accepted Act-side typed variation-term increment remains accepted at [51839615210](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51839615210).
