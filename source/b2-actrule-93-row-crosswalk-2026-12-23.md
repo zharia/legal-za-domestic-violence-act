@@ -360,3 +360,8 @@ Exact-head full CI [51761518876](https://github.com/zharia/legal-za-domestic-vio
 ## Section 17(1)(b)-(c) charged actor identity — accepted
 
 Exact-head full CI [51761851311](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51761851311) passed for code head `7a169f81bf902f1ff8ecf8a5fb9935787b62fdc3`, including the full Lean build and executable model inventory. The publication offence now binds the charged publisher to the publication event; the direction-breach offence binds the charged actor to the person recorded in the actual non-compliance event. Both identity-substitution regressions passed.
+
+
+## Integrated offence-date and penalty selection — 25 December 2026
+
+Added `Section17VersionedSubsection1OffencePenaltyFacts` and `Section17VersionedSubsection1OffencePenaltyAllowed`. The integrated predicate now requires a valid subsection (1) offence and checks the penalty against the offence paragraph and offence date. The paragraph mapping is explicit: s 17(1)(a) maps to the distinct paragraph (a) band; paragraphs (b)–(d) map to the shared subsection (1)(ii) band. Regressions accept the original pre-14-April-2023 five-year paragraph (a) maximum, accept the amended repeat-conviction ten-year profile from 14 April 2023, and reject borrowing the paragraphs (b)–(d) four-year repeat profile for paragraph (a). Exact-head CI pending.
