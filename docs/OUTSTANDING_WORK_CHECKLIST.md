@@ -3443,3 +3443,6 @@ Regulation 24 alternative-service source: [x] wrong Form 41 document/request ide
 - [x] Same-day issue/capture/upload/submission identity constraints.
 - [x] Positive fixture and negative missing-submission / late-upload regressions.
 - [ ] Exact-head CI for `ab4e243b3a5111b43db4efe12153d7804d1dcdc6`.
+
+
+Regulation 25 source provenance: [x] positive identities for order, case, complainant and chosen station; [x] wrong Form 33 court-record identity; [x] wrong police station in submission. Exact-head CI pending for `7e7abf0235f6bdd73424add03e45fabef64d7d4d`.
