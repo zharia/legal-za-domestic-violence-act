@@ -3138,3 +3138,6 @@ Regulation 34 fixture/proof corrections: source suite relocated after semantic f
 
 
 Regulation 34 order/cost/means identities now have explicit source document, artifact and court-record correspondence, with negative mismatched court-record identity tests; exact-head CI pending.
+
+
+Regulations 35–37 semantic regressions added: Regulation 35 scope omissions, Regulation 36 conditional preservation of prior acts, and Regulation 37 commencement date `2023-04-14`. Exact-head CI pending.
