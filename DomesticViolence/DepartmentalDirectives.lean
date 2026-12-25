@@ -353,8 +353,9 @@ permutation prevents omission and substitution; institution identities are
 not required to be pairwise distinct. -/
 def Section18BComplaintInstitutionCoverageComplete
     (routes : List Section18BComplaintInstitutionRoute) : Prop :=
-  List.Perm (routes.map Section18BComplaintInstitutionRoute.subject)
-      section18BRequiredComplaintSubjects ∧
+  routes.length = section18BRequiredComplaintSubjects.length ∧
+    section18BRequiredComplaintSubjects.all (fun subject =>
+      decide (subject ∈ routes.map Section18BComplaintInstitutionRoute.subject)) = true ∧
     routes.all (fun route =>
       route.institutionIdentifiedInDirective &&
         route.complaintsMayBeLodgedThere) = true
@@ -362,9 +363,10 @@ def Section18BComplaintInstitutionCoverageComplete
 theorem section18b_complaint_institution_coverage_requires_all_subjects
     (routes : List Section18BComplaintInstitutionRoute)
     (h : Section18BComplaintInstitutionCoverageComplete routes) :
-    List.Perm (routes.map Section18BComplaintInstitutionRoute.subject)
-      section18BRequiredComplaintSubjects :=
-  h.1
+    routes.length = section18BRequiredComplaintSubjects.length ∧
+      section18BRequiredComplaintSubjects.all (fun subject =>
+        decide (subject ∈ routes.map Section18BComplaintInstitutionRoute.subject)) = true :=
+  ⟨h.1, h.2.1⟩
 
 theorem section18b_complaint_institution_coverage_requires_each_route_valid
     (routes : List Section18BComplaintInstitutionRoute)
@@ -372,7 +374,7 @@ theorem section18b_complaint_institution_coverage_requires_each_route_valid
     routes.all (fun route =>
       route.institutionIdentifiedInDirective &&
         route.complaintsMayBeLodgedThere) = true :=
-  h.2
+  h.2.2
 
 /-- Section 18B(2)(e): public education must address the Act, relevant
 functionary obligations (including SAPS) and complaint institutions for
