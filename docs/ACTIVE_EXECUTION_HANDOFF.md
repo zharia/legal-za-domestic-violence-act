@@ -1,3 +1,15 @@
+## Current execution state — 25 December 2026
+
+The user-directed CPA s 60(11B)(a)–(d) bail-disclosure interface is accepted at exact-head full CI [51806632489](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51806632489). The bounded A5 disability-definition consumer reconciliation is closed for the identified consumer set (ss 2A(2), 2B(1), s 7(4), s 18B(2)(a)–(b), s 19(1)(c), and the s 1 care-giver referent); the s 19 and care-giver increments passed exact-head CI [51807355881](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51807355881) and [51807729837](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51807729837). This does not close the wider A5 audit.
+
+A1/A2 targeted Gazette image verification for Act 14/2021 ss 19–28 is complete for English printed folios 54, 56, 58, 60 and 62; folios 64 and 66 are covered by the s 20/Schedule audit. The user's scope boundary against blanket character-by-character/token-level redlines remains in force. A1/A2 remain partial for historical intervals, transitional/savings analysis and source-to-model reconciliation. The s 6A commencement state remains unverified; do not infer commencement or non-commencement without a verified proclamation.
+
+B1 section 18 hierarchy is reconciled in the nested register and locator ledger. The trailing authorisation proviso is recorded within s 18(1)(ii); its legal reach beyond that branch is open as U-096, because the current model applies authorisation to all qualifying s 18(1) cases. Sections 18A and the Schedule labelled units are now validated in the B1 nested register. The register has 14 remaining section 1 definition-parent candidates after validating “medical practitioner”.
+
+**Next bounded B1 source task:** validate the section 1 “member of the South African Police Service” definition parent (current working-text lines 445–446), using the existing Act 14/2021 s 2 Gazette collation and preserving the external SAPS Act s 1 qualification as an external input. Do not broaden this into a character-level comparison or an SAPS Act formalisation. Continue with the remaining provisional section 1 definition parents in register order.
+
+---
+
 ## Latest implementation tranche — sections 4–6 evidence continuity (25 December 2026)
 
 Implemented directly on `main`, no branch or pull request:
