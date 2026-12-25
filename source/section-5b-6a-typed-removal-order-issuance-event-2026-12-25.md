@@ -18,7 +18,7 @@ Retained the original-order and variation positive cases and the wrong-communica
 
 ## Verification
 
-Exact-head CI pending. The immediately preceding event-link model passed full CI in [run 51838332549](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51838332549), but that result does not verify this typed-event refinement.
+**Accepted:** exact-head full CI [51838970977](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51838970977) passed for code head `46784a94c713f00da97eb073632e4b7d9b88e7c4`, including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
 
 ## Evidentiary boundary
 
