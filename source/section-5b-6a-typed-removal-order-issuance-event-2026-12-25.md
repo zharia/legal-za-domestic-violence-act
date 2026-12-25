@@ -28,3 +28,20 @@ The typed event is a structured representation, not proof that the underlying co
 ## Variation instrument refinement
 
 Added `Section5BRemovalOrderVariationEvent` with its own instrument identity, parent-order identity, original and operative removal-terms identities, issuance status and set-aside status. The event-linked predicate now requires the variation to point to the original issuance event, the operative order identity to match the variation instrument, and the terms used by the compliance assessment to match the variation's operative terms. Original-order cases instead require the original terms identity and no variation event. Regressions now include a valid variation, wrong parent, mismatched operative terms and set-aside. Exact-head CI pending.
+
+
+## 25 December 2026 — typed variation instrument and term continuity
+
+Section5BRemovalOrderVariationEvent now records a distinct variation instrument, its parent order, original removal-term identity and operative removal-term identity, together with issuance and set-aside status. The event-linked offence predicate now distinguishes:
+- the original-order route, which requires no variation event and consumes the original order's term identity; and
+- the variation route, which requires an issued, non-set-aside variation whose parent is the original order, whose own identity is the operative order, and whose operative terms are the terms assessed for compliance.
+
+Regression coverage includes a valid variation, wrong parent, wrong operative instrument, missing variation event, set-aside, original/operative term substitution and an original-order term mismatch. These tests prevent a compliance assessment from silently borrowing terms from a different order or variation.
+
+## Verification record
+
+The first exact-head run for the typed variation-term refinement, [51839335377](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51839335377), **failed** in the executable model build. Whitespace validation, proof-hole scan, Lake resolution and the full Lean build passed. The executable build exposed one missing unfolding of Section5BRemovalOrderVariationEventLinked in the positive variation regression. That proof was corrected in commit 496605de0693ef84b8fb84616fd878c26aadfb68; additional negative regressions were added in the same continuation tranche. No passing CI result is claimed for the corrected head yet.
+
+## Remaining evidentiary work
+
+The variation event currently correlates instrument and term identities, but does not authenticate the order text or establish actual service. The next model increment should introduce a typed service event tied to the original order, the hosting/disclosing provider and the challenge's fourteen-day clock. The challenge/variation route must consume the same service event; it must not rely on a detached removalOrderServedOnProvider proposition. Regulation 20/Form 23–27 service and variation records must be reconciled before adding any service method, timestamp or deadline not already supported by the enacted text and prescribed instrument.
