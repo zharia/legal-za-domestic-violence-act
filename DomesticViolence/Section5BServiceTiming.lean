@@ -417,6 +417,7 @@ theorem section5b_provider_decision_requires_same_direction
     (h : Section5BProviderApplicationDecisionIdentityLinked link) :
     link.directionIdentity = link.applicationDirectionIdentity ∧
       link.directionIdentity = link.decisionDirectionIdentity := by
+  simp only [Section5BProviderApplicationDecisionIdentityLinked] at h
   rcases h with ⟨_, _, _, _, _, sameApplicationDirection,
     sameDecisionDirection, _, _, _, _, _, _⟩
   exact ⟨sameApplicationDirection, sameDecisionDirection⟩
@@ -426,6 +427,7 @@ theorem section5b_provider_decision_requires_same_application
     (h : Section5BProviderApplicationDecisionIdentityLinked link) :
     link.applicationIdentity = link.decisionApplicationIdentity :=
   by
+    simp only [Section5BProviderApplicationDecisionIdentityLinked] at h
     rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, sameApplication, _⟩
     exact sameApplication
 
