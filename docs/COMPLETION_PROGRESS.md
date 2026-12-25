@@ -7297,3 +7297,14 @@ Run [51854539506](https://github.com/zharia/legal-za-domestic-violence-act/actio
 Exact-head full CI [51854827630](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51854827630) passed for code head `f30df15165eef57571391293fdfb5fcd9396ee74`, including executable model inventory. The response proposition is explicitly `requiredInformationFurnishedWithinApplicablePeriod`; Form 18 source evidence retains filing date/time and court-record copies plus a response-date calendar tied to the same service-date anchor. The calendar-derived result applies the default five ordinary court days or ten only where the service-linked extension predicate is satisfied. A day-six response under the default route remains late.
 
 The Form 19/Form 22 application-decision source evidence types and extended provenance wrapper have also been added and compile in this head. Their scenario fixtures and executable positive/negative regression proofs are the next task; do not mark that source join accepted until the inventory covers it.
+
+
+## Form 19/Form 22 source provenance — implementation added, verification pending (26 December 2026)
+
+Added source-level evidence records for the Regulation 17 Form 19 application and Regulation 19 Form 22 outcome/service packet in `DomesticViolence/RegulationSemantics.lean`:
+
+- `Regulation17ApplicationSourceEvidence` ties the source document/artifact to the court record, application identity, direction, provider, case reference, ICMS capture and court submission. Source-origin and authenticity assessments remain explicit evidence inputs.
+- `Regulation19OutcomeSourceEvidence` ties the Form 22 document/artifact to the court record, underlying application, outcome, direction, provider, case reference, ICMS capture, service return and common service-event identity. It separately records source-origin, authenticity, outcome-record and service-return correspondence.
+- `Regulation17And19SourceProvenanceLink` composes these records with the existing Regulation 19-to-32 service join and preserves the application/outcome relief identity.
+
+Added a positive source-packet fixture and a negative regression rejecting a substituted Form 22 artifact in `DomesticViolence/Verification.lean`. Code commits: `00c99711d5381fc45dfe9467ab510852609397e7`, `820b0855c332c02cdc5bb188b6ff1eed83a5b823`, `e050f59d5a99223ac1a90ff1f1433d9f1c28b9ab`. Exact-head CI for `e050f59d5a99223ac1a90ff1f1433d9f1c28b9ab` has not yet appeared; do not mark accepted until the full Lean build and executable inventory pass.
