@@ -29,4 +29,4 @@ The model correlates records and propositions; it does not decide evidential adm
 
 ## Verification
 
-Exact-head workflow [51756903424](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51756903424) was queued when this note was written. Acceptance is pending its complete Lean build and executable inventory. Earlier adjacent code head `be3d7c7384cb5e38738417b6562f5547d1b03cc1` passed exact-head CI [51756729329](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51756729329).
+**Accepted:** exact-head workflow [51756903424](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51756903424) completed successfully, including the full Lean build and executable model inventory. Earlier adjacent code head `be3d7c7384cb5e38738417b6562f5547d1b03cc1` passed exact-head CI [51756729329](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51756729329).
