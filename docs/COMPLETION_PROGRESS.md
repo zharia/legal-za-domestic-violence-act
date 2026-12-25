@@ -7074,3 +7074,10 @@ A further regression extension adds the original-order/no-challenge positive rou
 
 
 **Follow-on s 5B(11)(c) regression extension accepted:** exact-head full CI [51841431638](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51841431638) passed for code head `02d9a13c563aec3635d0392ae488ce5719dd985a`. This verifies the original-order/no-challenge positive route, rejection of an omitted Form 24 record where the provider challenge exists, and rejection of a Form 27 communication substitution, in addition to the core variation lifecycle tests. The cross-module event continuity tranche is accepted at this head. Remaining content gap: Form 23's distinct removal/disable-access instruction identity is not yet bound to the Act-side original removal-terms identity; see the audit note.
+
+
+## 25 December 2026 — Form 23 original removal-term identity
+
+Extended `Regulation20RemovalOrderIdentityLink` with `removalTermsIdentityInOrder`. `Section5BRemovalOrderRegulation20LifecycleLinked` now requires this Form 23 term identity to equal the Act-side s 5B(6)(a) issuance event's original removal-term identity. This closes the content-identity gap between a Form 23 order number/communication and the actual removal/disable-access instruction being assessed. Added a negative regression where Form 23 has the correct order, communication and provider but a substituted removal-term identity.
+
+Exact-head full CI [51841783359](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51841783359) is queued for code head `38aa984a68e7cffc2530a03fe4bc15b63fada6fe`; acceptance pending. Previous cross-module lifecycle tranche passed exact-head full CI [51841431638](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51841431638).
