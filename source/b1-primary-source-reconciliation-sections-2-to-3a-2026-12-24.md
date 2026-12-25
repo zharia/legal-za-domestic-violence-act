@@ -103,3 +103,18 @@ Register update commit: `42c0027b8863d4e2727aedf9af96cf5f3beaa100`.
 ## 6. Next work
 
 Continue the B1/A1 reconciliation in provision order with sections 4 and 4A, paying particular attention to the nested (aa)/(bb) application routes, electronic lodgement, the section 4(3) representative-applicant consent exceptions, and the multi-stage section 4A safety-monitoring notice process. Preserve separate treatment for statutory text, amendment effect and commencement.
+
+
+## 7. Section 2A(3) and 2B(3)-(4) semantic identity composition — 25 December 2026
+
+The reporting-protection routes have since been strengthened to compose the validated statutory units with the same identified actor and report record:
+
+- AR-004 / s 2A(3): `Section2AFunctionaryReportingProtectionLink` composes the s 2A(2) section 1 functionary qualification with the s 2A(3) report/protection link over the same `Section2AReportFacts`.
+- AR-006 / s 2B(3): `Section2BReportingProtectionFailureOffenceLink` composes s 2B(3) protection and s 2B(4) offence conditions over the same `Section2BReportFacts` and qualified adult reporter.
+
+The B1 candidate source-unit join already records the corresponding statutory locators:
+- s 2A(3), (a), (b): `DVA:s-2a:L648:3`, `DVA:s-2a:L650:a`, `DVA:s-2a:L654:b`;
+- s 2B(3), (a), (b): `DVA:s-2b:L676:3`, `DVA:s-2b:L678:a`, `DVA:s-2b:L682:b`;
+- s 2B(4): `DVA:s-2b:L685:4`.
+
+Exact-head full CI [51760592626](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51760592626) passed for code head `2a9fec9c27912fafb7c5f54d5f00bbf0ff124c61`, including the full Lean build and executable model inventory. This closes the two declaration-level partial mappings in B2; it does not close the remaining B1/A1 source-authority or independent legal-review work.
