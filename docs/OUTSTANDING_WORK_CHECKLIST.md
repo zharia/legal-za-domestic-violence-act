@@ -3036,3 +3036,6 @@ Regression examples cover a valid variation lifecycle, wrong Form 24 service eve
 
 
 **Follow-on CI correction:** [51841201875](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51841201875) reached Verification but the original-order/no-challenge positive proof omitted inherited Regulation 32 service-fixture unfoldings. Corrected in `02d9a13c563aec3635d0392ae488ce5719dd985a`. Exact-head full CI [51841431638](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51841431638) is running; acceptance pending.
+
+
+**Follow-on s 5B(11)(c) regression extension accepted:** exact-head full CI [51841431638](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51841431638) passed for `02d9a13c563aec3635d0392ae488ce5719dd985a`, including the original-order/no-challenge route, omitted-Form24 rejection when a provider challenge exists, and Form27 communication-identity substitution rejection. Cross-module Act/Regulation20 lifecycle continuity is accepted. Next: bind Form23's removal/disable-access terms identity to the Act-side original removal-term identity, then continue documentary provenance/authenticity and the complete scenario matrix.
