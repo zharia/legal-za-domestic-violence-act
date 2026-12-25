@@ -1423,3 +1423,8 @@ Renamed the failure-assessment proposition to `requiredInformationFurnishedWithi
 ### Response-time provenance proof correction — 25 December 2026
 
 Run [51853926174](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51853926174) passed the aggregate module build but failed model inventory because the calendar-validity theorem did not match the unfolded fixture expression, and the composite source proof was not reusable. Added named Form 18 source-link and response-timeliness theorems; unfolded the calendar fixture in the validity hypothesis; reused the source-link theorem in the composite. Code head `e69e14d71308d9f15261b72b50210091485a06ee`; exact-head CI [51854233211](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51854233211) queued.
+
+
+### Response-time proof correction — calendar count reduction (25 December 2026)
+
+Run [51854233211](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51854233211) passed module build but failed inventory on the timeliness lemma because the response calendar fixture had been unfolded in the goal while the count hypothesis remained opaque. Unfolded the fixture in both `hValid` and `hCount`. Code head `fbe6cda4969a142d3af96dc2aaafa83858905714`; exact-head CI pending.
