@@ -1362,3 +1362,7 @@ The amended declaration route now requires evidence that a declaration was actua
 ## Section 17(2) — witness offence commencement overlay (25 December 2026)
 
 The s 17(2) wrapper now carries the 14 April 2023 commencement gate while retaining the complete s 5A(3) predicate (subpoena or warning plus an enumerated failure). Positive and pre-commencement negative regressions added. Exact-head CI pending; source note: `source/section-17-2-witness-offence-commencement-2026-12-25.md`.
+
+## Section 17(2)–(4) — inserted offence commencement overlays (25 December 2026)
+
+The section 17(2), (3) and (4) wrappers now each require conduct on or after 14 April 2023 while preserving the complete underlying s 5A(3), s 5B(11)(a)–(d), and s 2B(4) offence predicates. Positive commencement-day and negative pre-commencement regressions added. Exact-head CI pending; see `source/section-17-2-to-4-commencement-overlays-2026-12-25.md`.
