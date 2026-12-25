@@ -42,3 +42,8 @@ Code commits:
 - `f7aeb9258fd9522a4cd4a6e62613800e5a29fdf1` — explicit record type annotations in the calendar-source regression fixtures after CI exposed Lean elaboration ambiguity.
 
 Exact-head CI for `f7aeb9258fd9522a4cd4a6e62613800e5a29fdf1` is running. This increment is not accepted until the full Lean build and executable model inventory pass.
+
+
+## Verification correction — 25 December 2026
+
+The first proof correction (`09f336e3dd2c62257eb1e0445961fe57876532d8`) still left the lifecycle fixture projections opaque in the source-link regression goals. The next correction (`eb4f7167246b0ccf8d5f098c64a8454502677862`) explicitly unfolds the underlying original-order and variation lifecycle fixtures and their Form 23/Form 24/Form 27 source fixtures in the simp sets. Exact-head full CI [51850394660](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51850394660) has passed whitespace, proof-hole, Lake and full Lean build steps; executable model inventory is still running. Do not mark the source-provenance increment accepted until that final step passes.
