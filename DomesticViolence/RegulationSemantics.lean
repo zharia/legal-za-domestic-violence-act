@@ -1351,6 +1351,9 @@ structure Regulation21ProviderListSourceEvidence where
   listIdentity : Nat
   listIdentityInWebsitePublication : Nat
   listIdentityInJusticeDistribution : Nat
+  amendmentIdentity : Nat
+  amendmentIdentityInPublishedList : Nat
+  listContentMatchesActProviderFacts : Prop
   communicationsDirectorGeneralIdentity : Nat
   communicationsDirectorGeneralIdentityInChangeNotice : Option Nat
   communicationsDirectorGeneralIdentityInDistribution : Nat
@@ -5686,6 +5689,11 @@ def Regulation21ProviderListSourceEvidenceLinked
   source.listIdentity = join.identityLink.listIdentityOnDepartmentWebsite ∧
   source.listIdentity = source.listIdentityInJusticeDistribution ∧
   source.listIdentity = join.identityLink.listIdentityDeliveredToJustice ∧
+  source.amendmentIdentity = join.identityLink.amendmentIdentity ∧
+  source.amendmentIdentityInPublishedList =
+    join.identityLink.amendmentIdentityInPublishedList ∧
+  source.amendmentIdentity = source.amendmentIdentityInPublishedList ∧
+  source.listContentMatchesActProviderFacts ∧
   source.communicationsDirectorGeneralIdentity =
     join.identityLink.communicationsDGIdentity ∧
   source.communicationsDirectorGeneralIdentity =
