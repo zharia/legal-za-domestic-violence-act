@@ -23,7 +23,7 @@ The existing disability link remains unchanged. No age threshold is invented for
 
 ## Verification
 
-Exact-head full CI pending.
+**Status:** Accepted; exact-head full CI passed in [run 51696985632](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51696985632) for code head `124906331aae8d7ba9992e2ab55a1a36974e0378`.
 
 ## Verification fixture declaration-order correction — 25 December 2026
 

@@ -24,7 +24,7 @@ No clinical protocol, service catalogue, staffing ratio, response time or distin
 
 ## Verification
 
-Exact-head full CI pending.
+**Status:** Accepted; exact-head full CI passed in [run 51696985632](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51696985632) for code head `124906331aae8d7ba9992eab55a1a36974e0378`.
 
 ## Operational-content fixture migration — 25 December 2026
 

@@ -19,7 +19,7 @@ No service catalogue, service level or treatment protocol is inferred.
 
 ## Verification
 
-Exact-head full CI pending.
+**Status:** Accepted; exact-head full CI passed in [run 51697393425](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51697393425) for code head `20dd7632841603945c164c097d1a77d063800e35`.
 
 ## Adult-class exclusion proof correction — 25 December 2026
 

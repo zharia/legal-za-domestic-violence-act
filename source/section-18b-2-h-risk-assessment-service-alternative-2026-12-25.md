@@ -26,4 +26,4 @@ No clinical risk instrument, scoring system, threshold, mandatory referral, serv
 
 ## Verification
 
-Exact-head full CI pending.
+**Status:** Accepted; exact-head full CI passed in [run 51696274723](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51696274723) for code head `c0dd8d504f676fa0fdd254e0c86914e8c20bc028`.
