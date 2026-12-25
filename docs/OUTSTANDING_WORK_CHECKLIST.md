@@ -3362,3 +3362,19 @@ Regulation 21 conditional notice coverage: [x] changed particulars requires a li
 - [x] Form 18 timestamp/source record and court-day timeliness proof accepted.
 - [x] Form 19/Form 22 source-linked extension decision and cancellation-state relation accepted.
 - [x] Two-day extension day-seven/day-eight boundary regressions accepted.
+
+
+### Accepted G — Regulations 21–22 source provenance
+
+- [x] Exact-head CI `51857096614` passed for `1caef4276d7fd221c9267902a83ef0228d6c94b3`.
+- [x] Regulation 21 list/version, publication, DG distribution, change-notice and no-change source branches verified.
+- [x] Regulation 22 Form 28, State-payment, optional refund-payment and no-payment source branches verified.
+- [x] Positive and negative source identity regressions passed executable inventory.
+
+### H — Regulations 23–24 source provenance audit
+
+- [ ] Map source artifacts for Form 29/Form 30 final orders and the warrant.
+- [ ] Preserve separate service events/recipients for respondent and complainant.
+- [ ] Audit Form 31/Form 32 extension/discharge and extended-date notices.
+- [ ] Add conditional Form 40/Form 41 non-service/alternative-service source records.
+- [ ] Preserve the Regulation 23(3)(a) original-order wording issue; do not collapse it into generic certified-copy service.
