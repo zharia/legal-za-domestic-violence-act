@@ -595,7 +595,7 @@ theorem section3_bail_link_requires_information_order_same_accused
     (h : Section3CPASection60BailLinkedCompliant link) :
     link.execution.arrestedRespondentIdentity =
       link.informationOrder.accusedIdentity := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hIdentity, _⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hIdentity, _, _, _⟩
   exact hIdentity
 
 theorem section3_bail_link_requires_information_order
@@ -610,7 +610,7 @@ theorem section3_bail_link_requires_schedule5_DVA_threshold_same_accused
     (h : Section3CPASection60BailLinkedCompliant link) :
     link.execution.arrestedRespondentIdentity =
       link.schedule5AndDVAThreshold.accusedIdentity := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hIdentity, _, _, _⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hIdentity, _⟩
   exact hIdentity
 
 theorem section3_bail_link_requires_schedule5_DVA_threshold
