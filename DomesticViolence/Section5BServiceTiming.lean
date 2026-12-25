@@ -1358,4 +1358,61 @@ example : Section5BNotificationFailure
         issuingCourtAddressIncluded := False } } := by
   simp [Section5BNotificationFailure, Section5BRespondentNotificationCompliant]
 
+
+/-! Section 5B(11)(a) actor/provider identity regressions. -/
+def section5BFailureToFurnishIdentityFixture :
+    Section5BFailureToFurnishIdentityLink :=
+  { failure := section5BCalendarVerifiedFailureFixture 6
+    directionProviderIdentity := 11
+    servedProviderIdentity := 11
+    assessedProviderIdentity := 11
+    actorIdentity := 11
+    actorProviderIdentity := 11
+    actorIsEmployeeOfProvider := False }
+
+example : Section5BFailureToFurnishIdentityLinked
+    section5BFailureToFurnishIdentityFixture := by
+  exact ⟨section5b_calendar_six_day_failure_accepted,
+    rfl, rfl, rfl, rfl⟩
+
+example : Section17ECSPOffenceCommitted
+    (section5BFailureToFurnishIdentitySection17OffenceFacts
+      section5BFailureToFurnishIdentityFixture) := by
+  exact (section5b_failure_to_furnish_identity_projects_to_section17
+    section5BFailureToFurnishIdentityFixture).2
+      (section5BFailureToFurnishIdentityLinked
+        section5BFailureToFurnishIdentityFixture
+        |>.intro section5b_calendar_six_day_failure_accepted rfl rfl rfl rfl)
+
+example : ¬ Section5BFailureToFurnishIdentityLinked
+    { section5BFailureToFurnishIdentityFixture with
+      servedProviderIdentity := 12 } := by
+  intro h
+  exact Nat.noConfusion h.2.1
+
+example : Section5BFailureToFurnishIdentityLinked
+    { section5BFailureToFurnishIdentityFixture with
+      failure := {
+        section5BFailureToFurnishIdentityFixture.failure with
+        failure := {
+          section5BFailureToFurnishIdentityFixture.failure.failure with
+          actor := .employee } }
+      actorIdentity := 91
+      actorIsEmployeeOfProvider := True } := by
+  exact ⟨section5b_calendar_six_day_failure_accepted,
+    rfl, rfl, rfl, True.intro⟩
+
+example : ¬ Section5BFailureToFurnishIdentityLinked
+    { section5BFailureToFurnishIdentityFixture with
+      failure := {
+        section5BFailureToFurnishIdentityFixture.failure with
+        failure := {
+          section5BFailureToFurnishIdentityFixture.failure.failure with
+          actor := .employee } }
+      actorIdentity := 91
+      actorIsEmployeeOfProvider := False } := by
+  intro h
+  exact h.2.2.2.2.elim
+
+
 end DomesticViolenceAct
