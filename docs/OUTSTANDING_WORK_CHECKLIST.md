@@ -3446,3 +3446,19 @@ Regulation 24 alternative-service source: [x] wrong Form 41 document/request ide
 
 
 Regulation 25 source provenance: [x] positive identities for order, case, complainant and chosen station; [x] wrong Form 33 court-record identity; [x] wrong police station in submission. Exact-head CI pending for `7e7abf0235f6bdd73424add03e45fabef64d7d4d`.
+
+### Accepted J — Regulation 25 source provenance
+
+- [x] Exact-head CI `51859439334` passed for `7e7abf0235f6bdd73424add03e45fabef64d7d4d`.
+- [x] Form 33 warrant and parent protection-order source identities.
+- [x] ICMS capture, repository upload and police submission source records.
+- [x] Same-day issue/capture/upload/submission and chosen-station continuity.
+- [x] Positive and negative source regressions passed.
+
+### K — Regulation 26 further-warrant source provenance
+
+- [x] Form 34 affidavit and existing-warrant disposition source identities.
+- [x] Further warrant, repository and relevant-information capture, police bundle and electronic complainant notification.
+- [x] Preserve Regulation 26's repository capture route; do not import Regulation 25's ICMS condition.
+- [x] Positive source packet and negative existing-warrant / notification-day regressions.
+- [ ] Exact-head CI for `a3df100144582d6fd248b05cd8159589fcb891b3`.
