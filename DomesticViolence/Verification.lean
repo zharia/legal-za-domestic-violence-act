@@ -21096,7 +21096,7 @@ def section2aReportDefinitionExample : Section2AReportDefinitionLink :=
 example : Section2AReportDefinitionLinkedCompliant
     section2aReportDefinitionExample := by
   simp [Section2AReportDefinitionLinkedCompliant, Section2ACompliant,
-    DomesticViolenceDefinitionQualifies, DomesticViolenceFormEvidence.form,
+    DomesticViolenceDefinitionQualifies, DomesticViolenceFormEvidence.targetMatches, DomesticViolenceFormEvidence.form,
     DomesticViolenceFormEvidence.qualifies, PhysicalAbuseQualifies,
     section2aReportDefinitionExample, section1PhysicalAbuseDefinitionExample,
     ReasonableGroundsAssessment.FunctionaryDetermined]
@@ -21106,7 +21106,7 @@ example : ¬ Section2AReportDefinitionLinkedCompliant
       reportFacts := { section2aReportDefinitionExample.reportFacts with
         incidentIdentity := some 9999 } } := by
   simp [Section2AReportDefinitionLinkedCompliant, Section2ACompliant,
-    DomesticViolenceDefinitionQualifies, DomesticViolenceFormEvidence.form,
+    DomesticViolenceDefinitionQualifies, DomesticViolenceFormEvidence.targetMatches, DomesticViolenceFormEvidence.form,
     DomesticViolenceFormEvidence.qualifies, PhysicalAbuseQualifies,
     section2aReportDefinitionExample, section1PhysicalAbuseDefinitionExample,
     ReasonableGroundsAssessment.FunctionaryDetermined]
@@ -21116,7 +21116,7 @@ example : ¬ Section2AReportDefinitionLinkedCompliant
       reportFacts := { section2aReportDefinitionExample.reportFacts with
         complainantIdentity := some 9998 } } := by
   simp [Section2AReportDefinitionLinkedCompliant, Section2ACompliant,
-    DomesticViolenceDefinitionQualifies, DomesticViolenceFormEvidence.form,
+    DomesticViolenceDefinitionQualifies, DomesticViolenceFormEvidence.targetMatches, DomesticViolenceFormEvidence.form,
     DomesticViolenceFormEvidence.qualifies, PhysicalAbuseQualifies,
     section2aReportDefinitionExample, section1PhysicalAbuseDefinitionExample,
     ReasonableGroundsAssessment.FunctionaryDetermined]
@@ -21261,7 +21261,7 @@ example : Section2AProtectedComplainantLinkedCompliant
     VulnerableComplainantQualification.Qualifies,
     section2aProtectedComplainantExample, section2aReportDefinitionExample,
     section1ChildProtectedQualification, section1PhysicalAbuseDefinitionExample,
-    DomesticViolenceDefinitionQualifies, DomesticViolenceFormEvidence.form,
+    DomesticViolenceDefinitionQualifies, DomesticViolenceFormEvidence.targetMatches, DomesticViolenceFormEvidence.form,
     DomesticViolenceFormEvidence.qualifies, PhysicalAbuseQualifies,
     ReasonableGroundsAssessment.FunctionaryDetermined, IsChild]
 
@@ -21274,7 +21274,7 @@ example : ¬ Section2AProtectedComplainantLinkedCompliant
     VulnerableComplainantQualification.Qualifies,
     section2aProtectedComplainantExample, section2aReportDefinitionExample,
     section1ChildProtectedQualification, section1PhysicalAbuseDefinitionExample,
-    DomesticViolenceDefinitionQualifies, DomesticViolenceFormEvidence.form,
+    DomesticViolenceDefinitionQualifies, DomesticViolenceFormEvidence.targetMatches, DomesticViolenceFormEvidence.form,
     DomesticViolenceFormEvidence.qualifies, PhysicalAbuseQualifies,
     ReasonableGroundsAssessment.FunctionaryDetermined, IsChild]
 
@@ -21290,7 +21290,7 @@ example : Section2BProtectedComplainantLinkedCompliant
     VulnerableComplainantQualification.Qualifies,
     section2bProtectedComplainantExample, section2bReportDefinitionExample,
     section1ChildProtectedQualification, section1PhysicalAbuseDefinitionExample,
-    DomesticViolenceDefinitionQualifies, DomesticViolenceFormEvidence.form,
+    DomesticViolenceDefinitionQualifies, DomesticViolenceFormEvidence.targetMatches, DomesticViolenceFormEvidence.form,
     DomesticViolenceFormEvidence.qualifies, PhysicalAbuseQualifies,
     ReasonableGroundsAssessment.AdultReporterDetermined, IsChild]
 
@@ -21305,7 +21305,7 @@ example : ¬ Section2BProtectedComplainantLinkedCompliant
     VulnerableComplainantQualification.Qualifies,
     section2bProtectedComplainantExample, section2bReportDefinitionExample,
     section1ChildProtectedQualification, section1PhysicalAbuseDefinitionExample,
-    DomesticViolenceDefinitionQualifies, DomesticViolenceFormEvidence.form,
+    DomesticViolenceDefinitionQualifies, DomesticViolenceFormEvidence.targetMatches, DomesticViolenceFormEvidence.form,
     DomesticViolenceFormEvidence.qualifies, PhysicalAbuseQualifies,
     ReasonableGroundsAssessment.AdultReporterDetermined, IsChild]
 
