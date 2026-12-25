@@ -334,3 +334,8 @@ The regression examples had the same comment-delimiter collision as the model do
 ## Section 17(1) penalty selector verification — accepted
 
 Exact-head full CI [51760269322](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51760269322) passed for code head `c31b3652fbdf104b4840f074db2ee3d48b0398a2`, including the full Lean build and executable model inventory. This accepts the offence-class/conviction-history penalty selector and regressions for all four s 17(1) offence classes across first and repeat convictions.
+
+
+## Reporting-protection composition verification — accepted
+
+Exact-head full CI [51760592626](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51760592626) passed for code head `2a9fec9c27912fafb7c5f54d5f00bbf0ff124c61`, including the full Lean build and executable model inventory. This accepts the s 2A functionary/report/protection composition and the s 2B same-report/adult-reporter/protection/offence composition, with regressions rejecting reporter-identity mismatches.
