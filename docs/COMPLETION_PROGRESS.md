@@ -7217,3 +7217,12 @@ The exact-head run [51850394660](https://github.com/zharia/legal-za-domestic-vio
 Exact-head run [51850758100](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51850758100) completed with failure: whitespace, proof-hole, Lake resolution and the full Lean build passed, but executable model inventory failed on two Verification proofs whose goals retained `Section5BRemovalOrderIssuanceEventLinked` and `Section5BRemovalCommandEventIdentityLinked` as opaque propositions. The failure is in the regression proof simplification, not the Lean module build.
 
 Added explicit unfolding of the issuance-event predicate, command-event identity predicate and removal-order duty to the seven source-provenance regression simp sets. Correction commit: `fcb5f7658c2a6c7df6bca2a5d6d1da30ed81d8bc`. Exact-head CI has not yet been observed for this commit; acceptance remains pending. Do not mark s 5B(11)(c) provenance complete until the corrected exact-head workflow passes its executable inventory.
+
+
+## 25 December 2026 — authoritative calendar-source model verified
+
+**Accepted verification:** exact-head full CI [51851318774](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51851318774), commit `0305e0c4b25c62791d70e0ea10dc5078adc0de66`, passed the pinned Lean build, proof-hole scan and executable model inventory.
+
+The ordinary-court-day evidence now requires three separate source records: a weekday-anchor source, a national public-holiday schedule source and a court-specific closure schedule source. Each record carries source/schedule/publisher-or-court identity copies; the public-holiday and closure records also bind the date list and coverage interval; the weekday anchor binds its date and weekday to the service-date calculation. `Section5BCourtDayCalendarEvidence.Valid` now requires all three source joins. Negative regressions reject absent schedules, altered date lists, a substituted court identity and an inconsistent weekday anchor.
+
+The fixture identifiers are synthetic. This verifies the source-provenance contract, not the real-world authenticity or completeness of any national holiday publication or court closure notice. U-028 therefore remains open for identifying and reconciling actual authoritative calendar sources and for the wider proportionate source/form/provider-list/service/costs scenario audit. The exact-head inventory also reports 19 public-facing forms, 23 court-official forms and one office-use-only attachment.
