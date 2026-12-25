@@ -29948,4 +29948,106 @@ example : ¬ Section3FurtherAssistanceDirectiveLinkedCompliant
     section3_further_assistance_requires_applicable_directive_set _ h
   exact (by decide : (1801 : Nat) ≠ 1800) hIdentity
 
+
+namespace DomesticViolenceAct
+
+/-! ## Section 3 arrest execution: CPA s 39 and Constitution s 35(1)(a)-(c) -/
+
+def section3TestArrestExecutionLink : Section3ArrestExecutionLink :=
+  { arrest := {
+      section3TestPeaceOfficerArrestLink with
+      facts := {
+        section3TestPeaceOfficerArrestLink.facts with
+        incidentIdentity := some 33
+        respondentIdentity := some 44 } }
+    manner := {
+      submitsToCustody := False
+      bodyActuallyTouched := True
+      circumstancesRequireForcibleConfinement := False
+      bodyForciblyConfined := False }
+    causeNotice := {
+      causeCommunicatedAtTimeOrImmediatelyAfter := True
+      arrestUnderWarrant := False
+      warrantCopyDemanded := False
+      warrantCopyHandedAtTimeOrImmediatelyAfter := False }
+    arrestingPeaceOfficerIdentity := 301
+    arrestedRespondentIdentity := 44
+    incidentIdentity := 33 }
+
+example : Section3ArrestExecutionLinkedCompliant
+    section3TestArrestExecutionLink := by
+  simp [Section3ArrestExecutionLinkedCompliant, Section3MayArrest,
+    Section3MustArrest, Section3PeaceOfficerArrestDefinitionLinked,
+    CPAArrestMannerCompliant, CPAArrestCauseNoticeCompliant,
+    section3TestArrestExecutionLink, section3TestPeaceOfficerArrestLink,
+    IsDvaPeaceOfficer, OpenTexturedEvidenceBasis.Supported]
+
+/-- CPA s 39(1) does not require physical touching where the person submits
+to custody; it does require a recognised manner in the non-submission case. -/
+example : ¬ CPAArrestMannerCompliant
+    { submitsToCustody := False
+      bodyActuallyTouched := False
+      circumstancesRequireForcibleConfinement := False
+      bodyForciblyConfined := False } := by
+  simp [CPAArrestMannerCompliant]
+
+/-- CPA s 39(2): cause notice cannot be omitted merely because the arrest is
+warrantless. -/
+example : ¬ CPAArrestCauseNoticeCompliant
+    { causeCommunicatedAtTimeOrImmediatelyAfter := False
+      arrestUnderWarrant := False
+      warrantCopyDemanded := False
+      warrantCopyHandedAtTimeOrImmediatelyAfter := False } := by
+  simp [CPAArrestCauseNoticeCompliant]
+
+/-- Where a warrant is used and a copy is demanded, the timely copy branch
+is mandatory. -/
+example : ¬ CPAArrestCauseNoticeCompliant
+    { causeCommunicatedAtTimeOrImmediatelyAfter := True
+      arrestUnderWarrant := True
+      warrantCopyDemanded := True
+      warrantCopyHandedAtTimeOrImmediatelyAfter := False } := by
+  simp [CPAArrestCauseNoticeCompliant]
+
+def section3TestConstitutionalArrestRightsLink :
+    Section3ConstitutionalArrestRightsLink :=
+  { execution := section3TestArrestExecutionLink
+    rights := {
+      arrestedPersonIdentity := 44
+      rightToRemainSilentRespected := True
+      rightToRemainSilentPromptlyExplained := True
+      consequencesOfNotRemainingSilentPromptlyExplained := True
+      notCompelledToMakeConfessionOrAdmission := True } }
+
+example : Section3ConstitutionalArrestRightsLinkedCompliant
+    section3TestConstitutionalArrestRightsLink := by
+  have hExecution : Section3ArrestExecutionLinkedCompliant
+      section3TestArrestExecutionLink := by
+    exact (by
+      simpa [section3TestArrestExecutionLink] using
+        (show Section3ArrestExecutionLinkedCompliant
+          section3TestArrestExecutionLink from by
+            simp [Section3ArrestExecutionLinkedCompliant, Section3MayArrest,
+              Section3MustArrest, Section3PeaceOfficerArrestDefinitionLinked,
+              CPAArrestMannerCompliant, CPAArrestCauseNoticeCompliant,
+              section3TestArrestExecutionLink,
+              section3TestPeaceOfficerArrestLink,
+              IsDvaPeaceOfficer, OpenTexturedEvidenceBasis.Supported]))
+  exact ⟨hExecution, by rfl, by
+    simp [ConstitutionSection35ArrestRightsCompliant,
+      section3TestConstitutionalArrestRightsLink]⟩
+
+/-- The rights record must concern the respondent in this very arrest. -/
+example : ¬ Section3ConstitutionalArrestRightsLinkedCompliant
+    { section3TestConstitutionalArrestRightsLink with
+      rights := {
+        section3TestConstitutionalArrestRightsLink.rights with
+        arrestedPersonIdentity := 45 } } := by
+  intro h
+  have hIdentity :=
+    section3_constitutional_arrest_requires_same_person _ h
+  exact (by decide : (44 : Nat) ≠ 45) hIdentity.symm
+
+end DomesticViolenceAct
+
 end DomesticViolenceAct
