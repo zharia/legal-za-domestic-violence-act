@@ -692,7 +692,7 @@ for an unrelated shelter or scope cannot satisfy the required pair. -/
 def Section18BShelterStandardsComplete
     (serviceScopes : List Section18BShelterServiceScope)
     (standards : List Section18BShelterServiceStandard) : Prop :=
-  serviceScopes ≠ [] ∧
+  serviceScopes.length > 0 ∧
     standards.all (fun standard =>
       standard.contentSpecified &&
         serviceScopes.any (fun scope =>
@@ -708,7 +708,7 @@ with no orphan condition attached to another shelter or scope. -/
 def Section18BShelterMinimumConditionsComplete
     (serviceScopes : List Section18BShelterServiceScope)
     (conditions : List Section18BShelterMinimumCondition) : Prop :=
-  serviceScopes ≠ [] ∧
+  serviceScopes.length > 0 ∧
     conditions.all (fun condition =>
       condition.contentSpecified &&
         serviceScopes.any (fun scope =>
