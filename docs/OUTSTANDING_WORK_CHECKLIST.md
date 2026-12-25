@@ -3560,3 +3560,13 @@ Add a source-evidence layer that separately identifies the Form 34 affidavit and
 - [x] Record notification/service/capture times and require service before capture.
 - [x] Reject aliasing the two recipient return records.
 - [ ] Exact-head CI for `943d28cdbd7a2cb8748229d174917d141c5afb54` (run `51861016427`).
+
+
+### O — Regulation 30 Form 38 application provenance
+
+- [x] Link Form 38 to clerk record and forwarded copy to other-party forwarding record.
+- [x] Bind case, application, applicant, other party and existing protection-order identities.
+- [x] Record source origin/authenticity and submission mode.
+- [x] Add positive and negative artifact/recipient/record-alias tests.
+- [ ] Exact-head CI for `23be32b93ddfc44581e6d234eab032ea697425f3` (run `51861155604`).
+- [ ] Exact-head CI for `86277ba4673af80e7f5371981fde3091c293d57c` (run `51861191125`).
