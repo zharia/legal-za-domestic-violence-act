@@ -19322,6 +19322,118 @@ example : Regulation33Compliant regulation33NoOutcomeCourtOrder := by
   simp [Regulation33Compliant, Regulation33RecordIdentityLinked,
     regulation33NoOutcomeCourtOrder, regulation33ValidRegister]
 
+def regulation34ComplainantOnlyJoin : Regulation34FinancialAssistanceJoin :=
+  { assistance := regulation34ComplainantOnlyOrder
+    identity := {
+      caseIdentity := 3400
+      serviceEventIdentity := some 3401
+      complainantIdentity := 3402
+      respondentIdentity := 3403
+      orderIdentity := some 3404
+      costEvidenceIdentity := some 3405
+      meansProofIdentity := some 3406 } }
+
+def regulation34ComplainantOnlySource : Regulation34FinancialAssistanceSourceEvidence :=
+  { caseIdentity := 3400
+    serviceEventIdentity := some 3401
+    complainantIdentity := 3402
+    respondentIdentity := 3403
+    orderIdentity := some 3404
+    costEvidenceIdentity := some 3405
+    meansProofIdentity := some 3406
+    orderDocumentIdentity := some 34001
+    orderDocumentIdentityInCourtRecord := some 34001
+    orderArtifactIdentity := some 34002
+    orderArtifactIdentityInCourtRecord := some 34002
+    costEvidenceDocumentIdentity := some 34003
+    costEvidenceDocumentIdentityInCourtRecord := some 34003
+    costEvidenceArtifactIdentity := some 34004
+    costEvidenceArtifactIdentityInCourtRecord := some 34004
+    meansProofRecordIdentity := some 34005
+    meansProofArtifactIdentity := some 34006
+    courtOrderRecordIdentity := some 34007
+    orderSourceOriginRecorded := True
+    orderAuthenticityAssessmentRecorded := True
+    costEvidenceSourceOriginRecorded := True
+    costEvidenceAuthenticityAssessmentRecorded := True
+    meansProofSourceOriginRecorded := True
+    meansProofAuthenticityAssessmentRecorded := True
+    orderArtifactMatchesCourtRecord := True
+    costEvidenceMatchesCourtRecord := True
+    meansProofMatchesCourtRecord := True }
+
+example : Regulation34FinancialAssistanceSourceEvidenceLinked
+    regulation34ComplainantOnlyJoin regulation34ComplainantOnlySource := by
+  simp [Regulation34FinancialAssistanceSourceEvidenceLinked,
+    Regulation34FinancialAssistanceJoinCompliant,
+    Regulation34FinancialAssistanceIdentityLinked,
+    Regulation34Compliant, regulation34ComplainantOnlyJoin,
+    regulation34ComplainantOnlyOrder, regulation34ComplainantOnlySource]
+
+def regulation34NoOrderJoin : Regulation34FinancialAssistanceJoin :=
+  { assistance := regulation34NoOrderDespiteEligibility
+    identity := {
+      caseIdentity := 3400
+      serviceEventIdentity := none
+      complainantIdentity := 3402
+      respondentIdentity := 3403
+      orderIdentity := none
+      costEvidenceIdentity := none
+      meansProofIdentity := none } }
+
+def regulation34NoOrderSource : Regulation34FinancialAssistanceSourceEvidence :=
+  { regulation34ComplainantOnlySource with
+      serviceEventIdentity := none
+      orderIdentity := none
+      costEvidenceIdentity := none
+      meansProofIdentity := none
+      orderDocumentIdentity := none
+      orderDocumentIdentityInCourtRecord := none
+      orderArtifactIdentity := none
+      orderArtifactIdentityInCourtRecord := none
+      costEvidenceDocumentIdentity := none
+      costEvidenceDocumentIdentityInCourtRecord := none
+      costEvidenceArtifactIdentity := none
+      costEvidenceArtifactIdentityInCourtRecord := none
+      meansProofRecordIdentity := none
+      meansProofArtifactIdentity := none
+      courtOrderRecordIdentity := none
+      orderSourceOriginRecorded := False
+      orderAuthenticityAssessmentRecorded := False
+      costEvidenceSourceOriginRecorded := False
+      costEvidenceAuthenticityAssessmentRecorded := False
+      meansProofSourceOriginRecorded := False
+      meansProofAuthenticityAssessmentRecorded := False
+      orderArtifactMatchesCourtRecord := False
+      costEvidenceMatchesCourtRecord := False
+      meansProofMatchesCourtRecord := False }
+
+example : Regulation34FinancialAssistanceSourceEvidenceLinked
+    regulation34NoOrderJoin regulation34NoOrderSource := by
+  simp [Regulation34FinancialAssistanceSourceEvidenceLinked,
+    Regulation34FinancialAssistanceJoinCompliant,
+    Regulation34FinancialAssistanceIdentityLinked,
+    Regulation34Compliant, regulation34NoOrderJoin,
+    regulation34NoOrderDespiteEligibility, regulation34NoOrderSource]
+
+example : ¬ Regulation34FinancialAssistanceSourceEvidenceLinked
+    regulation34ComplainantOnlyJoin
+    { regulation34ComplainantOnlySource with courtOrderRecordIdentity := none } := by
+  simp [Regulation34FinancialAssistanceSourceEvidenceLinked,
+    Regulation34FinancialAssistanceJoinCompliant,
+    Regulation34FinancialAssistanceIdentityLinked,
+    Regulation34Compliant, regulation34ComplainantOnlyJoin,
+    regulation34ComplainantOnlyOrder, regulation34ComplainantOnlySource]
+
+example : ¬ Regulation34FinancialAssistanceSourceEvidenceLinked
+    regulation34ComplainantOnlyJoin
+    { regulation34ComplainantOnlySource with costEvidenceArtifactIdentity := none } := by
+  simp [Regulation34FinancialAssistanceSourceEvidenceLinked,
+    Regulation34FinancialAssistanceJoinCompliant,
+    Regulation34FinancialAssistanceIdentityLinked,
+    Regulation34Compliant, regulation34ComplainantOnlyJoin,
+    regulation34ComplainantOnlyOrder, regulation34ComplainantOnlySource]
+
 def regulation34NoOrderDespiteEligibility : Regulation34FinancialAssistance :=
   { complainantLacksMeansAtTimeServiceRequired := True
     respondentLacksMeansAtTimeServiceRequired := False
