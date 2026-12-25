@@ -180,4 +180,83 @@ theorem cpa_60_11b_wilful_noncompliance_triggers_offence
       f.paragraphDMaximumImprisonmentMonths = 24 := by
   exact h.2 hconduct
 
+
+/-- A fully disclosed bail record is accepted by the expanded predicate. -/
+def cpa60_11b_completeDisclosureFixture : CPASection60_11B_DisclosureFacts where
+  accusedIdentity := 1
+  bailProceedings := True
+  previousConvictionStatusDisclosed := True
+  pendingChargesStatusDisclosed := True
+  bailStatusForPendingChargesDisclosed := True
+  dvaSection5Or6OrderIssuedToProtectComplainant := True
+  dvaOrderIssueStatusDisclosed := True
+  dvaOrderStillInForce := True
+  dvaOrderForceStatusDisclosed := True
+  phaSection3Or9OrderIssuedToProtectComplainant := True
+  phaOrderIssueStatusDisclosed := True
+  phaOrderStillInForce := True
+  phaOrderForceStatusDisclosed := True
+  similarOrderUnderOtherLawIssuedToProtectComplainant := True
+  similarOrderIssueStatusDisclosed := True
+  similarOrderStillInForce := True
+  similarOrderForceStatusDisclosed := True
+  correctionalSupervisionStatusDisclosed := True
+  dayParoleStatusDisclosed := True
+  paroleStatusDisclosed := True
+  medicalParoleStatusDisclosed := True
+  legalAdviserSubmittedInformationInWritingOrOrally := True
+  accusedRequiredToDeclareWhetherInformationConfirmed := True
+  bailRecordExcludingParagraphAInformationFormsPartOfTrialRecord := True
+  paragraphAInformationExcludedFromTrialRecord := True
+  accusedElectsToTestifyDuringBailProceedings := True
+  courtWarnsTestimonyMayBeUsedAtTrial := True
+  bailTestimonyAdmissibleInSubsequentProceedings := True
+  wilfulFailureOrRefusalToDiscloseParagraphAInformation := False
+  wilfulFurnishingOfFalseParagraphAInformation := False
+  paragraphDOffenceEstablished := False
+  paragraphDMaximumImprisonmentMonths := 24
+
+example : CPASection60_11B_DisclosureCompliant
+    cpa60_11b_completeDisclosureFixture := by
+  simp [CPASection60_11B_DisclosureCompliant,
+    cpa60_11b_completeDisclosureFixture]
+
+/-- An issued PHA order cannot be represented as compliant if its continuing
+force status is not disclosed. -/
+example :
+    ¬ CPASection60_11B_DisclosureCompliant
+      { cpa60_11b_completeDisclosureFixture with
+        phaOrderForceStatusDisclosed := False } := by
+  simp [CPASection60_11B_DisclosureCompliant,
+    cpa60_11b_completeDisclosureFixture]
+
+/-- Where no PHA order was issued, no continuing-force disclosure is
+required; the court must still be told whether an order was issued. -/
+example :
+    CPASection60_11B_DisclosureCompliant
+      { cpa60_11b_completeDisclosureFixture with
+        phaSection3Or9OrderIssuedToProtectComplainant := False
+        phaOrderForceStatusDisclosed := False } := by
+  simp [CPASection60_11B_DisclosureCompliant,
+    cpa60_11b_completeDisclosureFixture]
+
+/-- The four correctional-status disclosures are independent requirements:
+omitting day-parole status fails the bail disclosure rule. -/
+example :
+    ¬ CPASection60_11B_DisclosureCompliant
+      { cpa60_11b_completeDisclosureFixture with
+        dayParoleStatusDisclosed := False } := by
+  simp [CPASection60_11B_DisclosureCompliant,
+    cpa60_11b_completeDisclosureFixture]
+
+/-- A wilful paragraph (a) failure activates the paragraph (d) offence
+consequence and its statutory two-year maximum. -/
+example :
+    CPASection60_11B_DisclosureCompliant
+      { cpa60_11b_completeDisclosureFixture with
+        wilfulFailureOrRefusalToDiscloseParagraphAInformation := True
+        paragraphDOffenceEstablished := True } := by
+  simp [CPASection60_11B_DisclosureCompliant,
+    cpa60_11b_completeDisclosureFixture]
+
 end DomesticViolenceAct
