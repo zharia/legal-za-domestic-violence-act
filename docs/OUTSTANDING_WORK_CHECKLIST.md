@@ -2884,3 +2884,8 @@ Run [51812517268](https://github.com/zharia/legal-za-domestic-violence-act/actio
 ## A5 — Child definition consumers in ss 4(4) and 5(1A) accepted (25 December 2026)
 
 The s 4(4) child-to-application/record subject link and the separate Family Advocate/designated social-worker s 5(1A) same-child links are accepted. Age, identity and no-investigation-order boundaries are covered by positive/negative regressions. Exact-head full CI [51657087659](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51657087659) passed at code head `1438c95f6ed2ba375e90d43af35790d68cc96413`. U-088 remains open only for E2 Children’s Act definition/version verification and any further source-grounded consumer discovery; the DVA-side A5 link is complete.
+
+
+### A5 weapon proof — second CI correction (25 December 2026)
+
+Run [51812779913](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51812779913) failed because the proof used the wrong equality in the dependent qualification predicate. The existential field now uses `rfl`; `WeaponThreatEvidenceQualified` receives the original case equation `hEvidence`. Corrected head `2d5009819e66618f71ee7932f74bc9a210fa2633`; exact-head full CI [51813216723](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51813216723) in progress.
