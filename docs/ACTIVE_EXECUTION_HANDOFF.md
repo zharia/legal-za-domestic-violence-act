@@ -1696,3 +1696,6 @@ Regulation 22 source provenance is accepted by exact-head full CI `51866879550` 
 
 
 Regulation 21 publication capture now explicitly names the website it captures, and that website must match the one owned by the Communications DG. Negative capture-website substitution test added; exact-head CI pending for `4428f28693913f682d3348e7cb0e6284bc8b6c3c` and `7e4b4069f16b872b4825ecff855d26effa9d5d9a`.
+
+
+Regulation 21 website-owner-to-Communications-DG correspondence passed exact-head full CI `51867081738`. The follow-on requirement that the archived capture identify that exact website is still awaiting exact-head verification in `51867286177`.
