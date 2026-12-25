@@ -29949,8 +29949,6 @@ example : ¬ Section3FurtherAssistanceDirectiveLinkedCompliant
   exact (by decide : (1801 : Nat) ≠ 1800) hIdentity
 
 
-namespace DomesticViolenceAct
-
 /-! ## Section 3 arrest execution: CPA s 39 and Constitution s 35(1)(a)-(c) -/
 
 def section3TestArrestExecutionLink : Section3ArrestExecutionLink :=
@@ -30023,16 +30021,12 @@ example : Section3ConstitutionalArrestRightsLinkedCompliant
     section3TestConstitutionalArrestRightsLink := by
   have hExecution : Section3ArrestExecutionLinkedCompliant
       section3TestArrestExecutionLink := by
-    exact (by
-      simpa [section3TestArrestExecutionLink] using
-        (show Section3ArrestExecutionLinkedCompliant
-          section3TestArrestExecutionLink from by
-            simp [Section3ArrestExecutionLinkedCompliant, Section3MayArrest,
-              Section3MustArrest, Section3PeaceOfficerArrestDefinitionLinked,
-              CPAArrestMannerCompliant, CPAArrestCauseNoticeCompliant,
-              section3TestArrestExecutionLink,
-              section3TestPeaceOfficerArrestLink,
-              IsDvaPeaceOfficer, OpenTexturedEvidenceBasis.Supported]))
+    simp [Section3ArrestExecutionLinkedCompliant, Section3MayArrest,
+      Section3MustArrest, Section3PeaceOfficerArrestDefinitionLinked,
+      CPAArrestMannerCompliant, CPAArrestCauseNoticeCompliant,
+      section3TestArrestExecutionLink,
+      section3TestPeaceOfficerArrestLink,
+      IsDvaPeaceOfficer, OpenTexturedEvidenceBasis.Supported]
   exact ⟨hExecution, by rfl, by
     simp [ConstitutionSection35ArrestRightsCompliant,
       section3TestConstitutionalArrestRightsLink]⟩
@@ -30046,8 +30040,6 @@ example : ¬ Section3ConstitutionalArrestRightsLinkedCompliant
   intro h
   have hIdentity :=
     section3_constitutional_arrest_requires_same_person _ h
-  exact (by decide : (44 : Nat) ≠ 45) hIdentity.symm
-
-end DomesticViolenceAct
+  exact (by decide : (44 : Nat) ≠ 45) hIdentity
 
 end DomesticViolenceAct
