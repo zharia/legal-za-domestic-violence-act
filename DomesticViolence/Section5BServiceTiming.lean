@@ -988,10 +988,12 @@ def Section5BNotificationFailureIdentityLinked
     (match link.failure.actor with
     | .serviceProvider => link.actorIdentity = link.furnishingProviderIdentity
     | .employee => link.actorIsEmployeeOfProvider) ∧
-    (match link.failure.notificationOccurred, link.notificationIdentityEvidence with
-    | false, none => True
-    | true, some evidence =>
-        evidence.notification = link.failure.notification ∧
+    ((¬ link.failure.notificationOccurred ∧
+        link.notificationIdentityEvidence = none) ∨
+      (∃ evidence,
+        link.failure.notificationOccurred ∧
+          link.notificationIdentityEvidence = some evidence ∧
+          evidence.notification = link.failure.notification ∧
           evidence.furnishingProviderIdentity = link.furnishingProviderIdentity ∧
           evidence.intendedRespondentIdentity = link.intendedRespondentIdentity ∧
           evidence.furnishedInformationIdentity = link.furnishedInformationIdentity ∧
@@ -999,8 +1001,7 @@ def Section5BNotificationFailureIdentityLinked
             evidence.notifyingProviderIdentity ≠ link.furnishingProviderIdentity ∨
             evidence.notifiedRespondentIdentity ≠ link.intendedRespondentIdentity ∨
             evidence.notifiedInformationIdentity ≠ link.furnishedInformationIdentity ∨
-            link.notificationDirectionIdentity ≠ some link.directionIdentity)
-    | _, _ => False)
+            link.notificationDirectionIdentity ≠ some link.directionIdentity)))
 
 def section5BNotificationFailureSection17OffenceFacts
     (link : Section5BNotificationFailureIdentityLink) : Section17ECSPOffenceFacts :=
