@@ -1834,3 +1834,5 @@ Exact-head CI [51859049698](https://github.com/zharia/legal-za-domestic-violence
 ### Regulation 25 source provenance
 
 Initial Form 33 warrant, order, ICMS, repository and police-submission source evidence is implemented. Exact-head verification pending for `ab4e243b3a5111b43db4efe12153d7804d1dcdc6`.
+
+Regulation 25 source provenance now rejects Form 33 court-record and chosen-station substitutions and requires positive source identities for the order/case/complainant/station. Exact-head CI pending.
