@@ -3143,3 +3143,10 @@ Added negative regressions for a wrong furnishing-record court reference, wrong 
 - [x] Pass exact-head full CI and executable model inventory — [51848656534](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51848656534), head `965ea3f066253bb3b0b670c77be68a4f7625d181`.
 - [ ] Add typed source provenance for weekday anchor, public-holiday schedule and court-closure schedule to U-028 calendar evidence.
 - [ ] Complete proportionate source/form/provider-list/service/costs scenario assurance; do not use character-by-character source comparison.
+
+
+## 25 December 2026 — s 5B(11)(d) furnishing-source join verified
+
+The furnishing-to-notice increment is now accepted. Exact-head full CI [51848916244](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51848916244) passed for code head `501d53e604a45fefeef8830d83c53a62bac2b51b`, including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The first two attempts exposed missing simplifier unfoldings for the new identity predicate; the corrected proof set passed. The source provenance model now checks the furnishing record, its court-file identity, provider, direction and information-item identity before evaluating the distinct respondent-notification/transmission leg. Negative regressions reject substituted furnishing-record identity, information-item identity and provider. This is documentary continuity, not source authenticity or proof of delivery/read receipt.
+
+**Next U-028 target:** source-artifact provenance for the original removal order and the Form 27 variation instrument. The existing lifecycle binds artifact/communication/term identities across order, return and capture, but does not yet carry an explicit source-origin/authenticity evidence record. Keep identity continuity separate from an external authenticity determination.
