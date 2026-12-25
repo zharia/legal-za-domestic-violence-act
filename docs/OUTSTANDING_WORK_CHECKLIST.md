@@ -2837,3 +2837,8 @@ Validated the retained definition as one unnumbered parent with no labelled chil
 ## B1 — Section 1 “social worker” definition parent (25 December 2026)
 
 Validated the inserted definition as one unnumbered parent with no child units. It requires registration as a social worker under section 17 of the Social Service Professions Act, 1978. The incorporated registration test remains an external qualification/evidence input; the DVA definition does not reproduce that Act's full regime or prove an individual's current registration. The existing Gazette collation and page-image register are reused (Act 14/2021 s 2, GG 45824 printed p. 16). Updated the B1 nested register, locator ledger and exact collation. No Lean code changed. Source: `source/section-1-new-definitions-social-worker-through-weapon-exact-collation.md`. Next unvalidated definition parent: “third party actor”.
+
+
+## B1 — Section 1 “third party actor” definition parent (25 December 2026)
+
+Validated the unnumbered parent and nested source hierarchy. Paragraphs (a), (b) and (c) are cumulative: outsider status relative to the complainant; the respondent connection (conspired with, procured by or used by); and qualifying actor conduct. Paragraph (c) contains two alternative subparagraphs: commission/alleged commission or aiding/alleged aiding. The three alternatives within paragraph (b) remain alternatives, while paragraphs (a)–(c) remain cumulative. Updated the B1 nested register and exact Gazette collation; the locator ledger already contained the validated parent row. No Lean code changed. Source: `source/b1-primary-source-reconciliation-section-1-third-party-actor-2026-12-25.md`. Next unvalidated definition parent: “this Act”.
