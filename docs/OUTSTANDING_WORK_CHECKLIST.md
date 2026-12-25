@@ -2623,3 +2623,5 @@ The initial s 17(2)–(4) wrapper build found a declaration-order issue (shared 
 The date structure/comparison definitions have now been moved ahead of the shared commencement gate and all s 17(2)–(4) wrappers. Earlier runs failed on this declaration-order dependency; exact-head verification pending.
 
 The first regression run compiled the offence model but failed in Verification because the new tests were outside the `DomesticViolenceAct` namespace. Corrected the namespace boundary; exact-head CI pending.
+
+Added projection theorems proving that the s 17(3) and s 17(4) commencement wrappers preserve their complete incorporated s 5B(11) and s 2B(4) offence predicates. Exact-head CI pending.
