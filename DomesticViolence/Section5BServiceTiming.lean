@@ -1378,17 +1378,18 @@ example : Section5BFailureToFurnishIdentityLinked
 example : Section17ECSPOffenceCommitted
     (section5BFailureToFurnishIdentitySection17OffenceFacts
       section5BFailureToFurnishIdentityFixture) := by
+  have hLinked : Section5BFailureToFurnishIdentityLinked
+      section5BFailureToFurnishIdentityFixture :=
+    ⟨section5b_calendar_six_day_failure_accepted, rfl, rfl, rfl, rfl⟩
   exact (section5b_failure_to_furnish_identity_projects_to_section17
-    section5BFailureToFurnishIdentityFixture).2
-      (section5BFailureToFurnishIdentityLinked
-        section5BFailureToFurnishIdentityFixture
-        |>.intro section5b_calendar_six_day_failure_accepted rfl rfl rfl rfl)
+    section5BFailureToFurnishIdentityFixture).2 hLinked
 
 example : ¬ Section5BFailureToFurnishIdentityLinked
     { section5BFailureToFurnishIdentityFixture with
       servedProviderIdentity := 12 } := by
   intro h
-  exact Nat.noConfusion h.2.1
+  have hMismatch : (11 : Nat) = 12 := h.2.1
+  omega
 
 example : Section5BFailureToFurnishIdentityLinked
     { section5BFailureToFurnishIdentityFixture with
