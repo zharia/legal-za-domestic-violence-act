@@ -6796,3 +6796,8 @@ Validated the inserted “social worker” definition as one unnumbered parent w
 ## 25 December 2026 — B1 section 1 third-party-actor parent validation
 
 Validated the inserted “third party actor” definition at current working-text lines 563–576. Its top-level limbs (a) outsider status, (b) respondent connection and (c) actor conduct are cumulative. Within (b), conspiracy, procurement and use are alternatives; within (c), commission/alleged commission and aiding/alleged aiding are alternatives. The shared complainant/object wording remains within the relevant limbs and is not a fourth route. Updated the nested register and locator ledger; the respondent/third-party identity composition remains separately accepted. No Lean code changed in this B1 increment. Source: `source/b1-primary-source-reconciliation-section-1-third-party-actor-2026-12-25.md`. Two section 1 parent candidates remain.
+
+
+## 25 December 2026 — B1 section 1 third-party-actor hierarchy validated
+
+Validated the “third party actor” parent as an unnumbered definition with three cumulative labelled requirements: outsider status relative to the complainant; a respondent connection by conspiracy, procurement or use; and qualifying actor conduct. The third requirement contains two alternative subparagraphs—commission/alleged commission or aiding/alleged aiding. Within paragraph (b), conspiracy, procurement and use remain alternatives. The hierarchy is parent → cumulative (a)/(b)/(c) → alternative (c)(i)/(ii). The locator ledger already carried the validated parent disposition; the nested register and exact Gazette collation were reconciled. No Lean code or CI claim was added. Next section 1 parent candidate: “this Act”.
