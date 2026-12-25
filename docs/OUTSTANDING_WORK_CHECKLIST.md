@@ -2792,3 +2792,8 @@ Validated the retained s 1(xvii) definition against the original Act 116/1998 Ga
 ## B1 — Section 1 “Minister” parent locator (25 December 2026)
 
 Validated the inserted s 1(1) definition at current working-text line 448 as one unnumbered parent sentence with no child units. Act 14/2021 s 2, GG 45824 printed p. 14; exact-text collation and page-image coverage apply. The definition identifies the Cabinet member responsible for administration of justice but does not formalise portfolio assignment. Updated the nested register and locator ledger. Source: `source/b1-primary-source-reconciliation-section-1-minister-2026-12-25.md`. Next unvalidated definition parent: “official in the employ of a public health establishment”.
+
+
+## B1 — Section 1 “official in the employ of a public health establishment” parent hierarchy (25 December 2026)
+
+Validated the inserted s 1(1) definition parent at line 450 and its two cumulative child limbs: (a) National Health Act public-health-establishment employment; (b) D-G:Health designation under a DVA s 18B directive. The source conjunction is preserved; these are not alternatives. Act 14/2021 s 2, GG 45824 printed p. 14. Updated the nested register and locator ledger. Source: `source/b1-primary-source-reconciliation-section-1-public-health-official-2026-12-25.md`. Next unvalidated definition parent: “peace officer”.
