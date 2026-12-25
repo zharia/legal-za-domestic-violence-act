@@ -1857,3 +1857,8 @@ The semantic model already distinguishes Form 34 affidavit submission, existing-
 ### Regulation 26 further-warrant source-event separation — verification pending
 
 The source predicate now requires positive protection-order and chosen-station identities and distinct record identities for repository capture, police submission and complainant notification. Five negative regressions cover those constraints. Exact-head CI pending for `3540e6aadf15ed5bea9a44744ac08e94739ec4a1` and `cd7f1e7b775971b4c5832b033929815bfc6e0b5f`. Remaining audit: determine whether the source-origin/authenticity evidence is sufficiently explicit for relevant-information capture and whether the affidavit's recorded existing-warrant disposition needs a distinct evidence link. Do not infer additional statutory requirements.
+
+
+### Regulation 25/26 refinement CI — duplicate declaration correction
+
+The initial refinement CI failed because `Verification.lean` contained duplicate declarations for the Regulation 26 valid-warrant fixtures. The duplicate declarations have been removed without altering the original fixture or the new regression cases. Exact-head run `51860115464` for `1f5d8c19358ab5de2a00e10f1164d78313b3c3e9` is pending. The source-predicate changes remain unaccepted until this run passes.
