@@ -6050,3 +6050,7 @@ The definition parent DVA:s1-def:L159:damage-to-property is validated with two e
 ## B1 — Section 1 electronic-disclosure definition hierarchy validated (25 December 2026)
 
 The definition parent DVA:s1-def:L168:disclose-by-means-of-an-electronic-communications-service is validated with three enacted paragraph children: direct sending, storage, and making available a link to stored content. The service condition applies to all three; the view/copy/download condition applies only to storage and link. Existing exact Gazette collation and page-image coverage record were reused. The existing ElectronicDisclosureFacts / IsDvaElectronicDisclosure model and s 5B consumer remain unchanged; no new Lean verification is claimed. Source note: source/b1-primary-source-reconciliation-section-1-electronic-disclosure-2026-12-25.md.
+
+## B1 — Section 1 “Director-General” definition parent validated (25 December 2026)
+
+The canonical parent DVA:s1-def:L180:director-general is one unnumbered definition with no enacted child units. The office title and colon match the existing Act 14/2021 s 2 Gazette collation. The term identifies the relevant office; it does not itself appoint an office-holder or create a duty/power. Existing IsDvaDirectorGeneral and statutory consumers remain unchanged. No Lean code changed and no fresh CI claim is made. Source note: source/b1-primary-source-reconciliation-section-1-director-general-2026-12-25.md.

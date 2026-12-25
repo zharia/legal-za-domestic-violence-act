@@ -2383,3 +2383,7 @@ The canonical definition parent DVA:s1-def:L159:damage-to-property has two valid
 ## B1 source hierarchy — section 1 electronic-disclosure definition (25 December 2026)
 
 The canonical parent DVA:s1-def:L168:disclose-by-means-of-an-electronic-communications-service has three validated paragraph children: direct sending, storage and link provision. The service condition applies to all; view/copy/download accessibility applies only to the storage and link routes. Existing exact Gazette collation records no transcription discrepancy. Source note: source/b1-primary-source-reconciliation-section-1-electronic-disclosure-2026-12-25.md. This is a source-hierarchy validation only; no new Lean verification is claimed.
+
+## B1 source hierarchy — section 1 “Director-General” (25 December 2026)
+
+The canonical parent DVA:s1-def:L180:director-general is validated as one unnumbered definition parent with no enacted children. The existing exact Gazette collation records the full office title and colon without discrepancy. Source note: source/b1-primary-source-reconciliation-section-1-director-general-2026-12-25.md. No new Lean verification is claimed.
