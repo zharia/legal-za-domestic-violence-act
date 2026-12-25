@@ -3062,3 +3062,13 @@ Regulation 24 source provenance accepted at `aa62a7d692d59166826c615f2501ab9d6f3
 Regulation 25 source provenance additionally checks nonzero order/case/complainant/station identities and negative Form 33/station substitutions. Exact-head verification pending.
 
 Regulation 25 source provenance accepted at `7e7abf0235f6bdd73424add03e45fabef64d7d4d` (CI [51859439334](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51859439334)). Regulation 26 now separately models Form 34 affidavit and existing-warrant disposition, further warrant, repository-only capture, police submission and electronic complainant notification. Exact-head verification pending.
+
+## Regulations 25–27 documentary source provenance — 26 December 2026
+
+| Regulation | Documentary chain | Formal evidence link | Verification status |
+|---|---|---|---|
+| 25 | Form 33, warrant and protection order; ICMS capture; repository upload; selected police-station submission | `Regulation25WarrantSourceEvidenceLinked` | Base packet CI passed (`51859439334`); pairwise-distinct operational record refinement pending (`51859807999`, `51859830293`) |
+| 26 | Form 34 affidavit/clerk record; existing warrant disposition; court-issued further warrant; repository capture; police bundle; electronic complainant notification | `Regulation26FurtherWarrantSourceEvidenceLinked` | Identity/event separation refinement pending; fixture placement corrected, runs `51860459517`, `51860490262`, `51860511513` |
+| 27 | Form 35 affidavit/police receipt; protection-order and warrant bundle; case, parties, breached term, breach event and station | `Regulation27BreachSourceEvidenceLinked` | Initial positive/negative packet and expanded negative tests pending exact-head CI |
+
+The source-evidence predicates do not establish that the alleged breach occurred, prove criminal liability, or infer authenticity from matching identifiers. Regulation 27's paper and electronic bundle branches remain distinct: the paper branch retains certified protection-order copy/original warrant requirements; the electronic branch follows the explicit electronic-copy alternative.
