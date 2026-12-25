@@ -2797,3 +2797,8 @@ Validated the inserted s 1(1) definition at current working-text line 448 as one
 ## B1 — Section 1 “official in the employ of a public health establishment” parent hierarchy (25 December 2026)
 
 Validated the inserted s 1(1) definition parent at line 450 and its two cumulative child limbs: (a) National Health Act public-health-establishment employment; (b) D-G:Health designation under a DVA s 18B directive. The source conjunction is preserved; these are not alternatives. Act 14/2021 s 2, GG 45824 printed p. 14. Updated the nested register and locator ledger. Source: `source/b1-primary-source-reconciliation-section-1-public-health-official-2026-12-25.md`. Next unvalidated definition parent: “peace officer”.
+
+
+## B1 — Section 1 “peace officer” parent locator (25 December 2026)
+
+Validated the retained s 1 definition at current working-text line 458 as one unnumbered parent with no child units. Original Act 116/1998, GG 19537 printed p. 6, s 1(xxii), confirmed against the Gazette page image; retained in Act 14/2021 s 2. The CPA s 1 qualification remains external. Updated the nested register, locator ledger and identity crosswalk. Source: `source/b1-primary-source-reconciliation-section-1-peace-officer-2026-12-25.md`. Next unvalidated definition parent: “prescribed”.
