@@ -3245,3 +3245,8 @@ Renamed the proposition to `requiredInformationFurnishedWithinApplicablePeriod`;
 ### F — response-time proof correction (25 December 2026)
 
 Run [51853926174](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51853926174) passed the module build but failed executable inventory on calendar fixture validity and proof reuse. Added named Form 18 source-link/timeliness theorems and unfolded the calendar fixture in the validity hypothesis. Correction commit `e69e14d71308d9f15261b72b50210091485a06ee`; exact-head CI [51854233211](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51854233211) queued.
+
+
+### F — response-time calendar proof correction (25 December 2026)
+
+Run [51854233211](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51854233211) passed the full build but left one court-day count/timeliness proof open because the count hypothesis did not share the unfolded fixture expression. Corrected in `fbe6cda4969a142d3af96dc2aaafa83858905714`; exact-head CI pending.
