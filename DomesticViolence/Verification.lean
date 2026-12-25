@@ -30500,8 +30500,9 @@ example : ¬ Regulation22RefundOrderSourceEvidenceLinked
       refundPaymentObserved := True }) := by
   simp [Regulation22RefundOrderSourceEvidenceLinked,
     Regulation22RefundOrderJoinCompliant, Regulation22Compliant,
-    Regulation22RefundOrderDetailsCompliant, regulation22ValidRefundJoin,
-    regulation22NoRefundToStateSource, regulation22ValidRefundOrderSource]
+    Regulation22RefundOrderDetailsCompliant, regulation22NoRefundToStateSourceJoin,
+    regulation22ValidRefundJoin, regulation22NoRefundToStateSource,
+    regulation22ValidRefundOrderSource]
 
 def regulation22RefundOrderedNotYetPaidSource : Regulation22RefundOrderSourceEvidence :=
   { regulation22ValidRefundOrderSource with
