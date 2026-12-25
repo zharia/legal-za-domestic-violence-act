@@ -10,7 +10,7 @@
 
 Corrected `Section3NoOrderOrPendingApplication`: the Act says the section 3(3)(b) information duties apply where no protection order has been issued **or** where no application is pending. The former model incorrectly required both absences. The predicate now uses the enacted disjunction. Added positive regressions for each single-absence branch and a boundary fixture confirming that the trigger is false only where an order exists and an application is pending.
 
-Primary source: Act 14 of 2021 s 5, GG 45824, printed pp. 20–21, substituting DVA s 3(3)(b). Exact-head full CI pending. Source note: `source/section-3-assistance-arrest-actor-continuity-2026-12-25.md`.
+Primary source: Act 14 of 2021 s 5, GG 45824, printed pp. 20–21, substituting DVA s 3(3)(b). Exact-head full CI passed for code head `1dbccb481849e01c9ba4af7944a64ec79c43046e` in [run 51775598641](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51775598641), including the full Lean build and executable model inventory. Source note: `source/section-3-assistance-arrest-actor-continuity-2026-12-25.md`.
 
 
 ## 25 December 2026 — section 3 arrest-assessment support audit
@@ -6339,7 +6339,7 @@ The s 18A(3) disciplinary class is linked by exact equivalence to the DVA's defi
 
 ## Section 18A(4) — amendment/withdrawal procedure (25 December 2026)
 
-The model now requires any actual amendment or withdrawal event to follow the original s 18A issuance route: Director-General issuance, Gazette publication, Ministerial submission to Parliament, and submission before taking effect. Officeholder identity may change; the procedural sequence is compared. A no-change path is explicit. Positive/negative regressions cover pre-effect submission and missing change evidence. Exact-head full CI pending. The construction of "in like manner" remains subject to independent legal review. Source: `source/section-18a-4-amendment-withdrawal-like-manner-2026-12-25.md`.
+The model now requires any actual amendment or withdrawal event to follow the original s 18A issuance route: Director-General issuance, Gazette publication, Ministerial submission to Parliament, and submission before taking effect. Officeholder identity may change; the procedural sequence is compared. A no-change path is explicit. Positive/negative regressions cover pre-effect submission and missing change evidence. Exact-head full CI passed at code head `1dbccb481849e01c9ba4af7944a64ec79c43046e` ([run 51775598641](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51775598641)). The construction of "in like manner" remains subject to independent legal review. Source: `source/section-18a-4-amendment-withdrawal-like-manner-2026-12-25.md`.
 
 ## Section 18A(4) change-kind refinement (25 December 2026)
 
