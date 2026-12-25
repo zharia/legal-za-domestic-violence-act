@@ -12391,6 +12391,9 @@ example : Section18BOperationalContentComplete section18bTestOperationalContent 
   simp [Section18BOperationalContentComplete,
     Section18BVulnerableServicesComplete, Section18BAdultServicesComplete,
     Section18BSceneAssistanceComplete, Section18BPublicEducationComplete,
+    Section18BComplaintInstitutionCoverageComplete,
+    section18BRequiredComplaintSubjects,
+    section18bTestComplaintInstitutionRoutes,
     Section18BShelterGovernanceComplete, Section18BRiskAssessmentComplete,
     Section18BDisciplineComplete, section18bTestOperationalContent]
 
@@ -12403,6 +12406,9 @@ example : ¬ Section18BOperationalContentComplete
   simp [Section18BOperationalContentComplete,
     Section18BVulnerableServicesComplete, Section18BAdultServicesComplete,
     Section18BSceneAssistanceComplete, Section18BPublicEducationComplete,
+    Section18BComplaintInstitutionCoverageComplete,
+    section18BRequiredComplaintSubjects,
+    section18bTestComplaintInstitutionRoutes,
     Section18BShelterGovernanceComplete, Section18BRiskAssessmentComplete,
     Section18BDisciplineComplete, section18bTestOperationalContent]
 
@@ -12413,6 +12419,9 @@ example : ¬ Section18BOperationalContentComplete
   simp [Section18BOperationalContentComplete,
     Section18BVulnerableServicesComplete, Section18BAdultServicesComplete,
     Section18BSceneAssistanceComplete, Section18BPublicEducationComplete,
+    Section18BComplaintInstitutionCoverageComplete,
+    section18BRequiredComplaintSubjects,
+    section18bTestComplaintInstitutionRoutes,
     Section18BShelterGovernanceComplete, Section18BRiskAssessmentComplete,
     Section18BDisciplineComplete, section18bTestOperationalContent]
 
@@ -12426,6 +12435,9 @@ example : ¬ Section18BOperationalContentComplete
   simp [Section18BOperationalContentComplete,
     Section18BVulnerableServicesComplete, Section18BAdultServicesComplete,
     Section18BSceneAssistanceComplete, Section18BPublicEducationComplete,
+    Section18BComplaintInstitutionCoverageComplete,
+    section18BRequiredComplaintSubjects,
+    section18bTestComplaintInstitutionRoutes,
     Section18BShelterGovernanceComplete, Section18BRiskAssessmentComplete,
     Section18BDisciplineComplete, section18bTestOperationalContent]
 
@@ -12447,6 +12459,9 @@ example : ¬ Section18BOperationalContentComplete
   simp [Section18BOperationalContentComplete,
     Section18BVulnerableServicesComplete, Section18BAdultServicesComplete,
     Section18BSceneAssistanceComplete, Section18BPublicEducationComplete,
+    Section18BComplaintInstitutionCoverageComplete,
+    section18BRequiredComplaintSubjects,
+    section18bTestComplaintInstitutionRoutes,
     Section18BComplaintInstitutionCoverageComplete,
     section18BRequiredComplaintSubjects,
     Section18BShelterGovernanceComplete, Section18BRiskAssessmentComplete,
@@ -12491,6 +12506,9 @@ example : ¬ Section18BOperationalContentComplete
   simp [Section18BOperationalContentComplete,
     Section18BVulnerableServicesComplete, Section18BAdultServicesComplete,
     Section18BSceneAssistanceComplete, Section18BPublicEducationComplete,
+    Section18BComplaintInstitutionCoverageComplete,
+    section18BRequiredComplaintSubjects,
+    section18bTestComplaintInstitutionRoutes,
     Section18BShelterGovernanceComplete, Section18BRiskAssessmentComplete,
     Section18BDisciplineComplete, section18bTestOperationalContent]
 
@@ -12504,6 +12522,9 @@ example : ¬ Section18BOperationalContentComplete
   simp [Section18BOperationalContentComplete,
     Section18BVulnerableServicesComplete, Section18BAdultServicesComplete,
     Section18BSceneAssistanceComplete, Section18BPublicEducationComplete,
+    Section18BComplaintInstitutionCoverageComplete,
+    section18BRequiredComplaintSubjects,
+    section18bTestComplaintInstitutionRoutes,
     Section18BShelterGovernanceComplete, Section18BRiskAssessmentComplete,
     Section18BDisciplineComplete, section18bTestOperationalContent]
 
@@ -12517,6 +12538,9 @@ example : ¬ Section18BOperationalContentComplete
   simp [Section18BOperationalContentComplete,
     Section18BVulnerableServicesComplete, Section18BAdultServicesComplete,
     Section18BSceneAssistanceComplete, Section18BPublicEducationComplete,
+    Section18BComplaintInstitutionCoverageComplete,
+    section18BRequiredComplaintSubjects,
+    section18bTestComplaintInstitutionRoutes,
     Section18BShelterGovernanceComplete, Section18BRiskAssessmentComplete,
     Section18BDisciplineComplete, section18bTestOperationalContent]
 
@@ -12855,9 +12879,7 @@ example (f : Section18BPublicEducation)
     (h : Section18BPublicEducationComplete f) :
     f.provisionsOfActExplained ∧ f.relevantFunctionaryObligationsExplained ∧
       f.sapsObligationsIncluded ∧
-      f.institutionsForComplaintsAgainstFunctionariesIdentified ∧
-      f.institutionsForComplaintsAgainstSapsMembersIdentified ∧
-      f.institutionsForComplaintsAgainstPeaceOfficersIdentified :=
+      Section18BComplaintInstitutionCoverageComplete f.complaintInstitutionRoutes :=
   h
 
 /-! ## Integrated section 18B acceptance regressions
@@ -12883,6 +12905,9 @@ example : Section18BFullDirectiveCompliant
     Section18BOperationalContentComplete,
     Section18BVulnerableServicesComplete, Section18BAdultServicesComplete,
     Section18BSceneAssistanceComplete, Section18BPublicEducationComplete,
+    Section18BComplaintInstitutionCoverageComplete,
+    section18BRequiredComplaintSubjects,
+    section18bTestComplaintInstitutionRoutes,
     Section18BShelterGovernanceComplete, Section18BRiskAssessmentComplete,
     Section18BDisciplineComplete,
     section18BJointIssuingDepartments, section18BRequiredCabinetPortfolios,
@@ -12914,6 +12939,9 @@ example : ¬ Section18BFullDirectiveCompliant
     Section18BOperationalContentComplete,
     Section18BVulnerableServicesComplete, Section18BAdultServicesComplete,
     Section18BSceneAssistanceComplete, Section18BPublicEducationComplete,
+    Section18BComplaintInstitutionCoverageComplete,
+    section18BRequiredComplaintSubjects,
+    section18bTestComplaintInstitutionRoutes,
     Section18BShelterGovernanceComplete, Section18BRiskAssessmentComplete,
     Section18BDisciplineComplete,
     section18BJointIssuingDepartments, section18BRequiredCabinetPortfolios,
@@ -12948,6 +12976,9 @@ example : ¬ Section18BFullDirectiveCompliant
     Section18BOperationalContentComplete,
     Section18BVulnerableServicesComplete, Section18BAdultServicesComplete,
     Section18BSceneAssistanceComplete, Section18BPublicEducationComplete,
+    Section18BComplaintInstitutionCoverageComplete,
+    section18BRequiredComplaintSubjects,
+    section18bTestComplaintInstitutionRoutes,
     Section18BShelterGovernanceComplete, Section18BRiskAssessmentComplete,
     Section18BDisciplineComplete,
     section18BJointIssuingDepartments, section18BRequiredCabinetPortfolios,

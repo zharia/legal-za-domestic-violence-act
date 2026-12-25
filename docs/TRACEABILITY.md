@@ -2419,3 +2419,7 @@ IsDvaDisability requires the moderate-to-severe threshold, functional/daily-acti
 ## Section 18B(2)(e) — complaint-institution coverage (25 December 2026)
 
 The public-education complaint-institution element is represented by Section18BComplaintSubject and Section18BComplaintInstitutionRoute. Section18BComplaintInstitutionCoverageComplete requires an exact permutation of the three statutory subjects (functionary, SAPS member, peace officer), with each mapped institution identified in the directive and represented as able to receive complaints against that subject. No distinct-institution requirement is imposed. Numeric institution identity is a correlation token, not authentication. Source: `source/section-18b-2-e-complaint-institution-coverage-2026-12-25.md`. Exact-head full CI pending.
+
+## Executable-inventory correction — 25 December 2026
+
+The first exact-head attempt compiled the formalisation module but the executable inventory exposed one stale Verification.lean projection that still named the three superseded Boolean fields. It also identified the need to unfold the new typed route-coverage predicate and fixture in the operational-content and integrated-directive simplification sets. The projection now returns the typed coverage proposition, and the relevant simplification sets include the coverage predicate, required subject list and positive fixture. No statutory requirement was added or removed. Corrected exact-head CI pending.

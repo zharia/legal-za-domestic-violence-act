@@ -2352,3 +2352,7 @@ The latest run showed that unfolding IsDvaDisability before rewriting with secti
 ## Section 18B(2)(e) — complaint-institution route coverage (25 December 2026)
 
 Added typed subject classes for complaints against functionaries, SAPS members and peace officers. Each class must map to an identified institution at which the relevant complaint may be lodged. Exact subject permutation prevents omissions and duplicate substitution; institution identities may repeat across classes. Positive/negative regressions added. Exact-head full CI pending. This is statutory-content formalisation only; actual institution identities/powers and final directive evidence remain external gates. Source: `source/section-18b-2-e-complaint-institution-coverage-2026-12-25.md`.
+
+## Executable-inventory correction — 25 December 2026
+
+The first exact-head attempt compiled the formalisation module but the executable inventory exposed one stale Verification.lean projection that still named the three superseded Boolean fields. It also identified the need to unfold the new typed route-coverage predicate and fixture in the operational-content and integrated-directive simplification sets. The projection now returns the typed coverage proposition, and the relevant simplification sets include the coverage predicate, required subject list and positive fixture. No statutory requirement was added or removed. Corrected exact-head CI pending.

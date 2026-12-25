@@ -42,3 +42,7 @@ Exact-head full CI is pending for this increment. Acceptance requires the comple
 ## Remaining work
 
 This increment formalises the completeness and structure of the s 18B(2)(e) complaint-institution content requirement. It does not close U-003: the actual final directives, institution identities and powers, Gazette publication, prior parliamentary submission, effective date and amendment/withdrawal history remain external evidence requirements.
+
+## Executable-inventory correction — 25 December 2026
+
+The first exact-head attempt compiled the formalisation module but the executable inventory exposed one stale Verification.lean projection that still named the three superseded Boolean fields. It also identified the need to unfold the new typed route-coverage predicate and fixture in the operational-content and integrated-directive simplification sets. The projection now returns the typed coverage proposition, and the relevant simplification sets include the coverage predicate, required subject list and positive fixture. No statutory requirement was added or removed. Corrected exact-head CI pending.

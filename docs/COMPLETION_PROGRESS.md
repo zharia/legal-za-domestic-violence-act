@@ -6086,3 +6086,7 @@ The section 1 disability predicate expresses the moderate-to-severe threshold, f
 ## Section 18B(2)(e) — complaint-institution coverage (25 December 2026)
 
 Replaced the three independent complaint-institution Boolean fields in Section18BPublicEducation with a typed route inventory. The three statutory subject classes are functionaries, SAPS members and peace officers. Coverage requires each class exactly once and a mapped institution identified in the directive as a place where the relevant complaint may be lodged. Reusing one institution for multiple classes is permitted; no distinct-institution rule is invented. Positive and negative regressions cover complete, omitted, duplicated and non-receiving routes. Exact-head full CI pending. The external directive evidence gate remains open. Source: `source/section-18b-2-e-complaint-institution-coverage-2026-12-25.md`.
+
+## Executable-inventory correction — 25 December 2026
+
+The first exact-head attempt compiled the formalisation module but the executable inventory exposed one stale Verification.lean projection that still named the three superseded Boolean fields. It also identified the need to unfold the new typed route-coverage predicate and fixture in the operational-content and integrated-directive simplification sets. The projection now returns the typed coverage proposition, and the relevant simplification sets include the coverage predicate, required subject list and positive fixture. No statutory requirement was added or removed. Corrected exact-head CI pending.
