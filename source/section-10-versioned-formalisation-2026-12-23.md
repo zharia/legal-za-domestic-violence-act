@@ -52,3 +52,12 @@ The Gazette substitution boundary is confirmed against Act 14/2021 s 16. B1 line
 ## 5. Verification
 
 **Verified code head:** `c0ea4bed8741c48aacd2fd7c77a5c356cfdd6170`. Exact-head full CI [run 51437413227](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51437413227) passed, including pinned Lean toolchain, full module build, proof-hole scan and executable model inventory. Earlier failed intermediate proof attempts are retained as debugging history and are not counted as passes.
+
+
+## Version-selector correction — 25 December 2026
+
+A source-to-semantics review found that both versioned s 10 models had named their effective-date field conductDate. That field was being used to choose the pre-/post-14-April-2023 procedural rule. The underlying domestic-violence incident date is not the event that determines which s 10 variation/set-aside application procedure is being used. The field is now applicationDate in both Section10VersionedOppositionFacts and Section10VersionedMeritsFacts, and the verification examples now test the application-date boundary.
+
+This correction removes the erroneous dependence on the date of the underlying conduct. It does **not** purport to settle every transitional question for an application already pending on 14 April 2023, or an opposition step taken after commencement in a pre-commencement application. The present version selector uses the s 10 application date; pending proceedings that straddle commencement remain an explicit legal-review issue and must not be silently inferred from the date of domestic violence.
+
+Code commits: bf0af10f8a27dcdb1e735ec4cd869afe9d675067 and e7bbd311ab6a032817650e2cd4126aabd34b1762. Exact-head CI [51773109284](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51773109284) is queued; acceptance pending.
