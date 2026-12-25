@@ -1152,3 +1152,6 @@ The latest code head is `29790f84a120e7b3559e5b6e865f0d195e92a121`. Full exact-h
 ## 25 December 2026 — latest verified code head
 
 The latest code head is `510e145c5233b70ca944efa858fe4474f8d3b2c4`. Full exact-head CI [51685214684](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51685214684) passed all stages, including the executable model inventory. This includes the previously verified s 3A and s 5C–11 increments plus the respondent-definition-to-issued-protection-order identity link. The DVA is not complete: A5's full 52-term consumer reconciliation, A1/B1/B2, A3 and independent legal review remain open.
+
+
+**Latest B1 external-definition increment — elder abuse:** Older Persons Act s 30(2) is now decomposed into conduct/omission, expected trust, and harm/distress OR likely harm/distress. The separate DVA domestic-relationship and older-person age requirements remain. The 2025 OPA amendments are not applied before commencement. Regressions include target identity mismatch. Exact-head CI pending.
