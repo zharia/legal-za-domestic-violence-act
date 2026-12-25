@@ -3504,6 +3504,7 @@ structure Regulation20RemovalOrderIdentityLink where
   removalOrderIdentity : Nat
   removalOrderIdentityInReturn : Nat
   removalOrderIdentityInCapture : Nat
+  communicationIdentityInOrder : Nat
   providerIdentityInOrder : Nat
   intendedProviderIdentityInReturn : Nat
   actualPersonServedIdentity : Nat
@@ -3744,6 +3745,7 @@ structure Regulation20VariationOrderIdentityLink where
   challengeIdentityInVariationOrder : Nat
   variationOrderIdentity : Nat
   operativeRemovalTermsIdentity : Nat
+  communicationIdentityInVariationOrder : Nat
   variationOrderIdentityInReturn : Nat
   variationOrderIdentityInCapture : Nat
   providerIdentityInChallenge : Nat
@@ -3830,9 +3832,12 @@ def Section5BRemovalOrderRegulation20LifecycleLinked
     link.actIssuanceEvent.hostingOrDisclosureProviderIdentity ∧
   link.form23Service.identityLink.actualPersonServedIdentity =
     link.actIssuanceEvent.removalOrderRecipientIdentity ∧
+  link.form23Service.identityLink.communicationIdentityInOrder =
+    link.actIssuanceEvent.communicationIdentity ∧
   (match link.form24Challenge with
     | none =>
         link.form27VariationService = none ∧
+        ¬ link.form23Service.removalOrder.providerChallengeMade ∧
         link.actCommandEvent.assessment.commandSource =
           .originalOrderUnder5B6a ∧
         link.actCommandEvent.variationEvent = none
@@ -3863,6 +3868,8 @@ def Section5BRemovalOrderRegulation20LifecycleLinked
                   challenge.identityLink.challengeIdentity ∧
                 form27.identityLink.variationOrderIdentity =
                   variation.variationOrderIdentity ∧
+                form27.identityLink.communicationIdentityInVariationOrder =
+                  link.actIssuanceEvent.communicationIdentity ∧
                 form27.identityLink.operativeRemovalTermsIdentity =
                   variation.operativeRemovalTermsIdentity ∧
                 form27.identityLink.providerIdentityInChallenge =
