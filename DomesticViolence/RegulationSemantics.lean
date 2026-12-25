@@ -1615,10 +1615,13 @@ def Regulation25WarrantSourceEvidenceLinked
   0 < source.form33Identity ∧
   source.form33Identity = source.form33IdentityInWarrant ∧
   source.form33Identity = source.form33IdentityInCourtRecord ∧
+  0 < source.protectionOrderDocumentIdentity ∧
   source.protectionOrderDocumentIdentity =
     source.protectionOrderDocumentIdentityInCourtRecord ∧
+  0 < source.protectionOrderArtifactIdentity ∧
   source.protectionOrderArtifactIdentity =
     source.protectionOrderArtifactIdentityInCourtRecord ∧
+  0 < source.protectionOrderIdentity ∧
   source.protectionOrderIdentity =
     join.identityLink.protectionOrderIdentity ∧
   source.protectionOrderIdentity = source.protectionOrderIdentityInWarrant ∧
@@ -1626,15 +1629,18 @@ def Regulation25WarrantSourceEvidenceLinked
     source.protectionOrderIdentityInRepository ∧
   source.protectionOrderIdentity =
     source.protectionOrderIdentityInPoliceBundle ∧
+  0 < source.caseIdentity ∧
   source.caseIdentity = join.identityLink.caseIdentity ∧
   source.caseIdentity = source.caseIdentityInWarrant ∧
   source.caseIdentity = source.caseIdentityInICMSCapture ∧
   source.caseIdentity = source.caseIdentityInRepository ∧
   source.caseIdentity = source.caseIdentityInPoliceBundle ∧
+  0 < source.complainantIdentity ∧
   source.complainantIdentity = join.identityLink.complainantIdentityInOrder ∧
   source.complainantIdentity = source.complainantIdentityInOrder ∧
   source.complainantIdentity =
     source.complainantIdentityInStationChoice ∧
+  0 < source.chosenPoliceStationIdentity ∧
   source.chosenPoliceStationIdentity =
     join.identityLink.chosenPoliceStationIdentity ∧
   source.chosenPoliceStationIdentity =
