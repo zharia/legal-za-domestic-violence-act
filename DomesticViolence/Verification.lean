@@ -23147,7 +23147,7 @@ example : Section7CommunicationDefinitionLinkedCompliant {
     specifiedInProtectionOrder := True } := by
   simp [Section7CommunicationDefinitionLinkedCompliant,
     Section7ProhibitionPermitted, Section7CommunicationEvidence.identity,
-    Section7CommunicationEvidence.Qualifies, IsDvaElectronicCommunication,
+    Section7CommunicationEvidence.Qualifies, IsDvaElectronicCommunication, ElectronicPayloadQualifies,
     ElectronicPayloadQualifies]
 
 /-- The alternative "making available any communication" limb consumes
@@ -23179,7 +23179,7 @@ example : ¬ Section7CommunicationDefinitionLinkedCompliant {
     specifiedInProtectionOrder := False } := by
   simp [Section7CommunicationDefinitionLinkedCompliant,
     Section7ProhibitionPermitted, Section7CommunicationEvidence.identity,
-    Section7CommunicationEvidence.Qualifies, IsDvaElectronicCommunication,
+    Section7CommunicationEvidence.Qualifies, IsDvaElectronicCommunication, ElectronicPayloadQualifies,
     ElectronicPayloadQualifies]
 
 /-- The order's specified communication and the evidence must refer to
@@ -23227,7 +23227,7 @@ example : ¬ Section7CommunicationDefinitionLinkedCompliant {
     specifiedInProtectionOrder := True } := by
   simp [Section7CommunicationDefinitionLinkedCompliant,
     Section7ProhibitionPermitted, Section7CommunicationEvidence.identity,
-    Section7CommunicationEvidence.Qualifies, IsDvaElectronicCommunication,
+    Section7CommunicationEvidence.Qualifies, IsDvaElectronicCommunication, ElectronicPayloadQualifies,
     ElectronicPayloadQualifies]
 
 
