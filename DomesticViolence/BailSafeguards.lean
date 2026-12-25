@@ -43,6 +43,60 @@ def CPASection60BailGrantCompliant
     (f : CPASection60BailRiskGroundsFacts) : Prop :=
   f.bailGranted → ¬ CPASection60InterestsOfJusticeProhibitRelease f
 
+/-! ## CPA s 60(11B)(a)(iii), (b): disclosure of DVA protection orders -/
+
+structure CPASection60DVAPriorOrderDisclosureFacts where
+  accusedIdentity : Nat
+  bailProceedings : Prop
+  DVASection5Or6OrderIssuedToProtectComplainant : Prop
+  orderRemainsInForce : Prop
+  courtInformedWhetherOrderWasIssued : Prop
+  courtInformedWhetherOrderRemainsInForce : Prop
+  legalAdviserSubmittedInformationOnAccusedBehalf : Prop
+  accusedRequiredToConfirmOrDenyInformation : Prop
+
+def CPASection60DVAPriorOrderDisclosureCompliant
+    (f : CPASection60DVAPriorOrderDisclosureFacts) : Prop :=
+  f.bailProceedings →
+    (f.courtInformedWhetherOrderWasIssued ∧
+      (f.DVASection5Or6OrderIssuedToProtectComplainant →
+        f.courtInformedWhetherOrderRemainsInForce) ∧
+      (f.legalAdviserSubmittedInformationOnAccusedBehalf →
+        f.accusedRequiredToConfirmOrDenyInformation))
+
+/-! ## CPA s 60(12)(a): victim safety in bail-condition discretion -/
+
+structure CPASection60DVABailConditionFacts where
+  accusedIdentity : Nat
+  bailConditionImposed : Prop
+  courtConsidersConditionInInterestsOfJustice : Prop
+  complainantSafetyRelevantToConditionDecision : Prop
+  complainantSafetyIncludedInInterestsOfJusticeAssessment : Prop
+
+def CPASection60DVABailConditionCompliant
+    (f : CPASection60DVABailConditionFacts) : Prop :=
+  f.bailConditionImposed →
+    (f.courtConsidersConditionInInterestsOfJustice ∧
+      (f.complainantSafetyRelevantToConditionDecision →
+        f.complainantSafetyIncludedInInterestsOfJusticeAssessment))
+
+/-! ## CPA s 60(12)(b): mandatory DVA protection order on qualifying bail release -/
+
+structure CPASection60DVAProtectionOrderOnBailFacts where
+  accusedIdentity : Nat
+  bailGranted : Prop
+  offenceAllegedlyCommittedAgainstPersonInDomesticRelationship : Prop
+  DVAProtectionOrderAlreadyIssuedAgainstAccused : Prop
+  courtEnquiryHeld : Prop
+  section6ProtectionOrderIssuedAgainstAccused : Prop
+
+def CPASection60DVAProtectionOrderOnBailCompliant
+    (f : CPASection60DVAProtectionOrderOnBailFacts) : Prop :=
+  (f.bailGranted ∧
+    f.offenceAllegedlyCommittedAgainstPersonInDomesticRelationship ∧
+    ¬ f.DVAProtectionOrderAlreadyIssuedAgainstAccused) →
+      (f.courtEnquiryHeld ∧ f.section6ProtectionOrderIssuedAgainstAccused)
+
 /-! ## CPA s 60(5)(e): DVA-related past-conduct risk factors
 
 These are permissive statutory factors ("may, where applicable, take into
@@ -90,6 +144,9 @@ structure Section3CPASection60BailLink where
   schedule6 : CPASection60Schedule6BailFacts
   generalRiskGrounds : CPASection60BailRiskGroundsFacts
   dvaRiskFactors : CPASection60DVABailRiskFactors
+  priorOrderDisclosure : CPASection60DVAPriorOrderDisclosureFacts
+  bailConditions : CPASection60DVABailConditionFacts
+  protectionOrderOnBail : CPASection60DVAProtectionOrderOnBailFacts
 
 def Section3CPASection60BailLinkedCompliant
     (link : Section3CPASection60BailLink) : Prop :=
@@ -97,11 +154,16 @@ def Section3CPASection60BailLinkedCompliant
     link.execution.arrestedRespondentIdentity = link.safety.accusedIdentity ∧
     link.execution.arrestedRespondentIdentity = link.schedule6.accusedIdentity ∧
     link.execution.arrestedRespondentIdentity = link.generalRiskGrounds.accusedIdentity ∧
-    link.execution.arrestedRespondentIdentity =
-      link.dvaRiskFactors.accusedIdentity ∧
+    link.execution.arrestedRespondentIdentity = link.dvaRiskFactors.accusedIdentity ∧
+    link.execution.arrestedRespondentIdentity = link.priorOrderDisclosure.accusedIdentity ∧
+    link.execution.arrestedRespondentIdentity = link.bailConditions.accusedIdentity ∧
+    link.execution.arrestedRespondentIdentity = link.protectionOrderOnBail.accusedIdentity ∧
     CPASection60SafetyConsiderationsCompliant link.safety ∧
     CPASection60Schedule6BailCompliant link.schedule6 ∧
-    CPASection60BailGrantCompliant link.generalRiskGrounds
+    CPASection60BailGrantCompliant link.generalRiskGrounds ∧
+    CPASection60DVAPriorOrderDisclosureCompliant link.priorOrderDisclosure ∧
+    CPASection60DVABailConditionCompliant link.bailConditions ∧
+    CPASection60DVAProtectionOrderOnBailCompliant link.protectionOrderOnBail
 
 theorem section3_bail_link_requires_same_accused
     (link : Section3CPASection60BailLink)
@@ -109,27 +171,42 @@ theorem section3_bail_link_requires_same_accused
     link.execution.arrestedRespondentIdentity = link.safety.accusedIdentity ∧
       link.execution.arrestedRespondentIdentity = link.schedule6.accusedIdentity ∧
       link.execution.arrestedRespondentIdentity = link.generalRiskGrounds.accusedIdentity ∧
-      link.execution.arrestedRespondentIdentity =
-        link.dvaRiskFactors.accusedIdentity :=
-  ⟨h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2.1⟩
+      link.execution.arrestedRespondentIdentity = link.dvaRiskFactors.accusedIdentity ∧
+      link.execution.arrestedRespondentIdentity = link.priorOrderDisclosure.accusedIdentity ∧
+      link.execution.arrestedRespondentIdentity = link.bailConditions.accusedIdentity ∧
+      link.execution.arrestedRespondentIdentity = link.protectionOrderOnBail.accusedIdentity := by
+  rcases h with ⟨_, hSafety, hSchedule, hGeneral, hDva, hDisclosure,
+    hConditions, hProtection, _, _, _, _, _, _⟩
+  exact ⟨hSafety, hSchedule, hGeneral, hDva, hDisclosure,
+    hConditions, hProtection⟩
 
 theorem section3_bail_link_requires_safety_considerations
     (link : Section3CPASection60BailLink)
     (h : Section3CPASection60BailLinkedCompliant link) :
-    CPASection60SafetyConsiderationsCompliant link.safety :=
-  h.2.2.2.2.2.1
+    CPASection60SafetyConsiderationsCompliant link.safety := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, hSafety, _, _, _, _, _⟩
+  exact hSafety
 
 theorem section3_bail_link_requires_general_risk_compliance
     (link : Section3CPASection60BailLink)
     (h : Section3CPASection60BailLinkedCompliant link) :
-    CPASection60BailGrantCompliant link.generalRiskGrounds :=
-  h.2.2.2.2.2.2.2
+    CPASection60BailGrantCompliant link.generalRiskGrounds := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, hRisk, _, _, _⟩
+  exact hRisk
 
 theorem section3_bail_link_requires_schedule6_merits_compliance
     (link : Section3CPASection60BailLink)
     (h : Section3CPASection60BailLinkedCompliant link) :
-    CPASection60Schedule6BailCompliant link.schedule6 :=
-  h.2.2.2.2.2.2.1
+    CPASection60Schedule6BailCompliant link.schedule6 := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, hSchedule, _, _, _, _⟩
+  exact hSchedule
+
+theorem section3_bail_link_requires_DVA_protection_order_on_bail
+    (link : Section3CPASection60BailLink)
+    (h : Section3CPASection60BailLinkedCompliant link) :
+    CPASection60DVAProtectionOrderOnBailCompliant link.protectionOrderOnBail := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, hProtection⟩
+  exact hProtection
 
 /-! ## CPA s 68(1)(cA) and (eA): DVA protection-order bail-cancellation grounds
 
