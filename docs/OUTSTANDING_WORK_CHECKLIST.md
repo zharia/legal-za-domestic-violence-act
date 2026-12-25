@@ -3335,3 +3335,9 @@ Added the missing closing delimiter in `Regulation22RefundSourceEvidenceLinked` 
 
 
 Regulations 21–22 parser correction: [x] remove redundant documentation comment and close nested Form 28/refund source predicate. Exact-head CI for `9cf7a3cd5878cf4532e47bb60a83be41467d0072` pending.
+
+Regulations 21–22 regression coverage expansion:
+- [x] Wrong list version, absent change notice, wrong DG recipient, wrong distribution mode and wrong publisher rejected.
+- [x] Wrong State-payment order/application, refund recipient/amount and payment ledger artifact rejected.
+- [x] A refund order without a payment record remains representable without claiming payment.
+- [ ] Exact-head CI for `7036e7d67937dcb8be80725019cff2b80fc8f400`.
