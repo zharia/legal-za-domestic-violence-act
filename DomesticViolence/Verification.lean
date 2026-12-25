@@ -30051,6 +30051,7 @@ def section3TestArrestForceLink : Section3ArrestForceLink :=
       suspectIdentity := 44
       arrestorIdentity := 301
       arrestorAuthorisedToArrestOrAssist := True
+      suspectReasonablySuspectedOfCommittingOrHavingCommittedAnOffence := True
       arrestAttempted := True
       arrestAttemptClearToSuspect := True
       suspectResists := True
