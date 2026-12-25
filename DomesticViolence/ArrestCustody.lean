@@ -301,6 +301,11 @@ def CPA50BailPostponementCompliant
         f.stateNeedsOpportunityToPerformSection37Functions ∨
         f.postponementNecessaryInInterestsOfJustice))
 
+def CPA50EarlyReleaseRequiresFirstAppearance :
+    CPA50EarlyReleaseBasis → Bool
+  | .noChargeToBeBrought => false
+  | _ => true
+
 structure CPA50PostArrestProcedureFacts where
   initial : CPA50InitialPostArrestFacts
   releasedBeforeCourt : Prop
@@ -319,8 +324,11 @@ def CPA50PostArrestProcedureCompliant
     CPA50Schedule6BailForumCompliant f.schedule6Forum ∧
     CPA50BailPostponementCompliant f.bailPostponement ∧
     (¬ f.releasedBeforeCourt →
-      (CPA50CourtAppearanceDeadlineCompliant f.courtDeadline ∧
-        CPA50FirstAppearanceCompliant f.firstAppearance))
+      CPA50CourtAppearanceDeadlineCompliant f.courtDeadline) ∧
+    ((¬ f.releasedBeforeCourt ∨
+        (∃ basis, f.earlyReleaseBasis = some basis ∧
+          CPA50EarlyReleaseRequiresFirstAppearance basis = true)) →
+      CPA50FirstAppearanceCompliant f.firstAppearance)
 
 /-! ## Constitution s 35(1)(d)–(f) — court appearance and release -/
 
