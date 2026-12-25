@@ -1555,3 +1555,8 @@ All 19 labelled section 6A source units have been reconciled in both B1 register
 **Section 6A accepted verification:** exact-head full CI [51772689590](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51772689590) passed, including the executable model inventory. The administrator appointment is now a mandatory element of a commenced implementation. Section 6A itself remains dormant pending a verified express commencement proclamation.
 
 **Sections 10–14 B1 audit:** no unassessed/provisional rows remain in the locator ledger for these sections. The unnumbered operative sentence in s 14 has now also been added to the nested-source register separately from the component heading. This closes a B1 registration omission, not the remaining B2 semantic-review items.
+
+
+## Section 10 version-selector correction — 25 December 2026
+
+The versioned opposition and merits models now select the s 10 procedural regime using the date of the s 10 variation/set-aside application, not the date of the underlying domestic-violence conduct. This removes an incorrect temporal dependency. The transitional treatment of applications pending across 14 April 2023 remains open for independent legal review. Full Lean build and executable model inventory are pending in [51773109284](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51773109284).
