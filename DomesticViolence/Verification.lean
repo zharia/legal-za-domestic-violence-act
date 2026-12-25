@@ -28678,7 +28678,6 @@ example : Section17VersionedSubsection1OffencePenaltyAllowed {
     conductDate := ⟨2023,4,13⟩
     offenceFacts := {
       offence := .contraventionOfSection7OrderTerm
-      contravenesSection7ProhibitionConditionObligation := True
       contravenesSection7ProhibitionConditionObligationOrOrder := True
       publicationMayIdentifyParty := False
       publicationOccurs := False
