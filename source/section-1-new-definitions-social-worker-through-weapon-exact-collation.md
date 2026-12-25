@@ -87,3 +87,12 @@ Dedicated new-definition exact-text collation records now cover **31 of the 31 n
 ## Section 18(1) operative use of the “weapon” definition
 
 The s 18(1) threat-with-a-weapon aggravator is now linked to the s 1 definition through `WeaponDefinitionEvidence` / `IsDvaWeapon` in `Definitions.lean` and `Section18AggravatingFacts` in `Prosecution.lean`. The model separates the six Firearms Control Act s 1 categories from the residual-object likelihood limb. It does not model the Firearms Control Act itself; the six-category classification is an external evidence input. The residual object must be likely to inflict grievous bodily harm or a dangerous wound if used to commit an assault. The boolean threat fact and optional typed evidence must correspond. Exact-head CI passed in [run 51339565025](https://github.com/zharia/legal-za-domestic-violence-act).
+
+
+## B1 source-hierarchy disposition — “social worker” (25 December 2026)
+
+The definition is one unnumbered parent at current working-text line 548, with no enacted paragraph or subparagraph children. Its operative qualification is registration as a social worker in terms of section 17 of the Social Service Professions Act, 1978 (Act 110 of 1978). That incorporated registration reference is part of the parent definition; it is not a separate DVA paragraph or a DVA-issued designation route.
+
+The exact Gazette-to-transcription comparison above confirms the wording and citation. The DVA definition does not itself reproduce the full Social Service Professions Act registration regime. Registration status remains an external qualification/evidence input, and no current registration fact is inferred from a person's title or employment.
+
+**B1 validated:** one unnumbered definition parent, no child units; incorporated s 17 registration requirement retained. Act 14/2021 s 2, GG 45824 printed p. 16; commencement 14 April 2023. Existing A5 social-worker/functionary consumer link is documented in `source/section-1-social-worker-functionary-consumer-link.md`. No Lean code changed in this source-hierarchy increment.
