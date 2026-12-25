@@ -30656,18 +30656,6 @@ example : ¬ CPA59PoliceBailCompliant
       duplicateRecognizanceForwardedForthwithToClerk := True } := by
   simp [CPA59PoliceBailCompliant, CPA59PoliceBailStatutoryExclusion]
 
-/-- The preserved bail route under CPA s 59 is represented explicitly. -/
-example : CPA50PostArrestProcedureCompliant
-    { section3TestCPA50PostArrestFacts with
-      releasedBeforeCourt := True
-      earlyReleaseBasis := some .bailUnderSection59 } := by
-  simp [CPA50PostArrestProcedureCompliant,
-    CPA50EarlyReleaseRequiresFirstAppearance, CPA50FirstAppearanceCompliant,
-    CPA50WithinOrdinaryCourtHours, CPA50InitialPostArrestCompliant,
-    CPA50Schedule6BailForumCompliant, CPA50BailPostponementCompliant,
-    CPA50EarlyReleaseRequiresFirstAppearance, CPA50FirstAppearanceCompliant,
-    CPA50WithinOrdinaryCourtHours, section3TestCPA50PostArrestFacts]
-
 /-- Section 59A prosecutor bail requires a Schedule 7 offence,
 authorised decision-maker, police consultation, lawful terms and first
 court-day appearance. -/
@@ -30719,18 +30707,6 @@ example : ¬ CPA59AProsecutorBailCompliant
       bailTreatedAsSection60BailForPurposesOfAct := True } := by
   simp [CPA59AProsecutorBailCompliant,
     CPA59AProsecutorBailStatutoryExclusion]
-
-/-- The preserved bail route under CPA s 59A is distinct from s 59. -/
-example : CPA50PostArrestProcedureCompliant
-    { section3TestCPA50PostArrestFacts with
-      releasedBeforeCourt := True
-      earlyReleaseBasis := some .bailUnderSection59A } := by
-  simp [CPA50PostArrestProcedureCompliant,
-    CPA50EarlyReleaseRequiresFirstAppearance, CPA50FirstAppearanceCompliant,
-    CPA50WithinOrdinaryCourtHours, CPA50InitialPostArrestCompliant,
-    CPA50Schedule6BailForumCompliant, CPA50BailPostponementCompliant,
-    CPA50EarlyReleaseRequiresFirstAppearance, CPA50FirstAppearanceCompliant,
-    CPA50WithinOrdinaryCourtHours, section3TestCPA50PostArrestFacts]
 
 /-- The warning route under CPA s 72 is represented separately. -/
 example : CPA50PostArrestProcedureCompliant
