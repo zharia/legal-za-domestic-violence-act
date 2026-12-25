@@ -18768,6 +18768,69 @@ def regulation30ValidApplication : Regulation30VariationApplication :=
     submittedToClerk := True
     copyForwardedToOtherParty := True }
 
+def regulation30ValidApplicationSource : Regulation30ApplicationSourceEvidence :=
+  { form38DocumentIdentity := 30001
+    form38DocumentIdentityInClerkRecord := 30001
+    form38ArtifactIdentity := 30002
+    form38ArtifactIdentityInClerkRecord := 30002
+    forwardedCopyDocumentIdentity := 30003
+    forwardedCopyDocumentIdentityInForwardingRecord := 30003
+    forwardedCopyArtifactIdentity := 30004
+    forwardedCopyArtifactIdentityInForwardingRecord := 30004
+    caseIdentity := 303
+    caseIdentityInForm38 := 303
+    applicationIdentity := 304
+    applicationIdentityInForm38 := 304
+    applicantIdentity := 300
+    applicantIdentityInForm38 := 300
+    otherPartyIdentity := 301
+    otherPartyIdentityInForwardedCopy := 301
+    protectionOrderIdentity := 302
+    protectionOrderIdentityInForm38 := 302
+    clerkSubmissionRecordIdentity := 30005
+    otherPartyForwardingRecordIdentity := 30006
+    clerkSubmissionMode := .electronic
+    form38SourceOriginRecorded := True
+    form38AuthenticityAssessmentRecorded := True
+    forwardedCopySourceOriginRecorded := True
+    forwardedCopyAuthenticityAssessmentRecorded := True
+    form38ArtifactMatchesClerkRecord := True
+    forwardedCopyArtifactMatchesForwardingRecord := True }
+
+example : Regulation30ApplicationSourceEvidenceLinked
+    regulation30ValidApplication regulation30ValidApplicationSource := by
+  simp [Regulation30ApplicationSourceEvidenceLinked,
+    Regulation30Compliant, Regulation30IdentityLinked,
+    Regulation30Form38ContentComplete, regulation30ValidApplication,
+    regulation30ValidForm38, regulation30ValidApplicationSource]
+
+example : ¬ Regulation30ApplicationSourceEvidenceLinked
+    regulation30ValidApplication
+    { regulation30ValidApplicationSource with
+      forwardedCopyArtifactIdentityInForwardingRecord := 999 } := by
+  simp [Regulation30ApplicationSourceEvidenceLinked,
+    Regulation30Compliant, Regulation30IdentityLinked,
+    Regulation30Form38ContentComplete, regulation30ValidApplication,
+    regulation30ValidForm38, regulation30ValidApplicationSource]
+
+example : ¬ Regulation30ApplicationSourceEvidenceLinked
+    regulation30ValidApplication
+    { regulation30ValidApplicationSource with
+      otherPartyIdentityInForwardedCopy := 999 } := by
+  simp [Regulation30ApplicationSourceEvidenceLinked,
+    Regulation30Compliant, Regulation30IdentityLinked,
+    Regulation30Form38ContentComplete, regulation30ValidApplication,
+    regulation30ValidForm38, regulation30ValidApplicationSource]
+
+example : ¬ Regulation30ApplicationSourceEvidenceLinked
+    regulation30ValidApplication
+    { regulation30ValidApplicationSource with
+      clerkSubmissionRecordIdentity := 30006 } := by
+  simp [Regulation30ApplicationSourceEvidenceLinked,
+    Regulation30Compliant, Regulation30IdentityLinked,
+    Regulation30Form38ContentComplete, regulation30ValidApplication,
+    regulation30ValidForm38, regulation30ValidApplicationSource]
+
 example : Regulation30Compliant regulation30ValidApplication := by
   simp [Regulation30Compliant, Regulation30IdentityLinked,
     Regulation30Form38ContentComplete, regulation30ValidApplication,
