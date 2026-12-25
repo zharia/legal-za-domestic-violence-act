@@ -6972,3 +6972,8 @@ Added explicit calendar evidence for the s 5B response clock. The new count excl
 
 
 **Calendar/offence integration acceptance — 25 December 2026:** exact-head full CI [51833766013](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51833766013) passed for code head `55b0ee3ee3ddfd0ab0fb3706e3bac44d22d2e9b6`. The s 5B(11)(a) → s 17(3) offence projection now requires a calendar-verified failure assessment; the abstract scalar clock alone can no longer project into the offence interface. Weekend exclusion, service-date boundary, holiday/closure exclusion, date-order and same-direction/service-event tests are included. U-028 remains open for authoritative calendar provenance and the wider source/form/provider-list/service/costs scenario audit.
+
+
+## 25 December 2026 — Section 5B(11)(b) affidavit route completeness
+
+Expanded the false-affidavit offence route enum to cover all four affidavits expressly referenced by s 5B(11)(b): s 5B(1)(b), s 5B(3)(b), s 5B(6)(b) and s 5B(6)(c). The additional-evidence affidavit under s 5B(6)(c) is not conflated with the provider's variation/set-aside application affidavit under s 5B(6)(b). Positive regressions cover each route; a negative case rejects non-material falsity. The enacted paragraph requires falsity in a material respect but does not add a wilfulness element, so none is invented. Exact-head CI pending. Document identity, event continuity and factual falsity remain evidence-level work.
