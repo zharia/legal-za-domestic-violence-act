@@ -34682,4 +34682,328 @@ example : ¬ Section5BFailureToFurnishDocumentaryProvenanceLinked
   cases hResponsePair
 
 
+/-! ## Form 19 / Form 22 extension-decision source provenance -/
+
+def section5BFailureToFurnishExtensionIdentityFixture :
+    Section5BFailureToFurnishIdentityLink :=
+  { section5BFailureToFurnishIdentityFixture with
+    failure := {
+      section5BFailureToFurnishIdentityFixture.failure with
+      failure := {
+        section5BFailureToFurnishIdentityFixture.failure.failure with
+        response := section5BResponseFixture 11 True True True True
+        requiredInformationFurnishedWithinApplicablePeriod := False
+      }
+      calendar := section5BCalendarFixture 11
+      ordinaryCourtDaysFromService := 11
+    } }
+
+def section5BFailureToFurnishExtensionForm18Source :
+    Section5BProviderResponseSourceEvidence :=
+  { section5BFailureToFurnishForm18ResponseSource with
+    responseDateSerial := 115
+    responseDateSerialInCourtRecord := 115
+    responseCalendar := section5BCalendarFixture 11 }
+
+def section5BFailureToFurnishExtensionBaseFixture :
+    Section5BFailureToFurnishDocumentaryProvenanceLink :=
+  { section5BFailureToFurnishDocumentaryProvenanceWithForm18Fixture with
+    failure := section5BFailureToFurnishExtensionIdentityFixture
+    providerResponseSource := some section5BFailureToFurnishExtensionForm18Source }
+
+theorem section5BFailureToFurnishExtensionIdentityLinked :
+    Section5BFailureToFurnishIdentityLinked
+      section5BFailureToFurnishExtensionIdentityFixture := by
+  have hCount :
+      Section5BOrdinaryCourtDaysElapsed (section5BCalendarFixture 11) = 11 := by
+    decide
+  have hValid := section5BCalendarFixture_valid 11
+  simp [section5BCalendarFixture] at hValid hCount
+  simp [Section5BFailureToFurnishIdentityLinked,
+    Section5BCalendarVerifiedFailureToFurnish,
+    Section5BFailureToFurnishInTime,
+    Section5BServiceLinkedExtensionPermitted,
+    Section5BExtensionPermitted,
+    section5BFailureToFurnishExtensionIdentityFixture,
+    section5BFailureToFurnishIdentityFixture,
+    section5BCalendarVerifiedFailureFixture,
+    section5BCalendarFixture, section5BResponseFixture,
+    section5BDirectServiceFixture, Section5BDirectionServed,
+    Section5BDirectionServiceCompliant, hCount, hValid]
+
+theorem section5BFailureToFurnishExtensionForm18SourceLinked :
+    Section5BProviderResponseSourceEvidenceLinked
+      section5BFailureToFurnishForm18Response
+      section5BFailureToFurnishExtensionForm18Source := by
+  have hValid := section5BCalendarFixture_valid 11
+  simp [section5BCalendarFixture] at hValid
+  simp [Section5BProviderResponseSourceEvidenceLinked,
+    section5BFailureToFurnishForm18Response,
+    section5BFailureToFurnishExtensionForm18Source,
+    regulation16ValidFilingJoin, regulation16ValidProviderAffidavit,
+    Regulation16FilingJoinCompliant, Regulation16Compliant,
+    Regulation16FilingIdentityLinked, section5BCalendarFixture, hValid]
+
+theorem section5BFailureToFurnishExtensionForm18TimelinessLinked :
+    Section5BProviderResponseTimelinessLinked
+      section5BFailureToFurnishExtensionIdentityFixture.failure.failure
+      section5BFailureToFurnishExtensionIdentityFixture.failure.calendar.serviceDateSerial
+      section5BFailureToFurnishExtensionForm18Source := by
+  have hCount :
+      Section5BOrdinaryCourtDaysElapsed (section5BCalendarFixture 11) = 11 := by
+    decide
+  have hValid := section5BCalendarFixture_valid 11
+  simp [section5BCalendarFixture] at hValid hCount
+  simp [Section5BProviderResponseTimelinessLinked,
+    Section5BProviderResponseWithinApplicablePeriod,
+    section5BFailureToFurnishExtensionIdentityFixture,
+    section5BFailureToFurnishIdentityFixture,
+    section5BCalendarVerifiedFailureFixture,
+    section5BCalendarFixture, section5BResponseFixture,
+    section5BDirectServiceFixture, Section5BServiceLinkedExtensionPermitted,
+    Section5BExtensionPermitted, Section5BDirectionServed,
+    Section5BDirectionServiceCompliant, hCount, hValid]
+
+theorem section5BFailureToFurnishDirectionServiceJoinCompliant :
+    Regulation15DirectionTo32ServiceJoinCompliant
+      section5BFailureToFurnishDirectionServiceJoin := by
+  simp [Regulation15DirectionTo32ServiceJoinCompliant,
+    Regulation15DirectionTo32IdentityLinked,
+    section5BFailureToFurnishDirectionServiceJoin,
+    regulation15DirectionTo32ValidInPersonJoin,
+    regulation15ValidDirection, regulation15ClerkHandAuthority,
+    Regulation32Compliant, Regulation32AuthorityCompliant,
+    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
+    IsRegulation32HandServiceActor, regulation11To32ValidInPersonJoin]
+
+theorem section5BFailureToFurnishDirectionServiceSourceLinked :
+    Section5BDirectionServiceSourceEvidenceLinked
+      section5BFailureToFurnishDirectionServiceJoin
+      section5BFailureToFurnishDirectionServiceSource := by
+  simp [Section5BDirectionServiceSourceEvidenceLinked,
+    section5BFailureToFurnishDirectionServiceJoin,
+    section5BFailureToFurnishDirectionServiceSource,
+    regulation15DirectionTo32ValidInPersonJoin]
+
+theorem section5BFailureToFurnishExtensionBaseDocumentaryLinked :
+    Section5BFailureToFurnishDocumentaryProvenanceLinked
+      section5BFailureToFurnishExtensionBaseFixture := by
+  refine ⟨section5BFailureToFurnishExtensionIdentityLinked,
+    section5BFailureToFurnishDirectionServiceJoinCompliant,
+    section5BFailureToFurnishDirectionServiceSourceLinked,
+    rfl, rfl, rfl, rfl, ?_⟩
+  exact ⟨section5BFailureToFurnishExtensionForm18SourceLinked,
+    section5BFailureToFurnishExtensionForm18TimelinessLinked, rfl, rfl⟩
+
+def section5BFailureToFurnishReg17ExtensionJoin : Regulation17FilingJoin :=
+  { regulation17ValidExtensionJoin with
+    identityLink := {
+      regulation17ValidExtensionJoin.identityLink with
+      directionIdentity := 700
+      directionIdentityInApplication := 700
+      providerIdentityInDirection := 11
+      providerIdentityInApplication := 11
+      caseReferenceInDirection := "DVA-2026-011"
+      caseReferenceInApplication := "DVA-2026-011"
+      caseReferenceInICMSCapture := "DVA-2026-011"
+      caseReferenceInCourtSubmission := "DVA-2026-011"
+    } }
+
+def section5BFailureToFurnishReg19ExtensionServiceJoin :
+    Regulation19To32ServiceJoin :=
+  { regulation19To32ValidInPersonJoin with
+    application := section5BFailureToFurnishReg17ExtensionJoin
+    identityLink := {
+      regulation19To32ValidInPersonJoin.identityLink with
+      serviceEventIdentity := 800
+      outcomeServiceEventIdentity := 800
+      serviceReturnEventIdentity := 800
+      electronicProofServiceEventIdentity := none
+      caseReferenceInOutcome := "DVA-2026-011"
+      caseReferenceInApplication := "DVA-2026-011"
+      caseReferenceInReturn := "DVA-2026-011"
+      caseReferenceInCapture := "DVA-2026-011"
+      outcomeIdentity := 2201
+      outcomeIdentityInReturn := 2201
+      outcomeIdentityInCapture := 2201
+      applicationIdentityInOutcome := 1901
+      directionIdentityInOutcome := 700
+      providerIdentityInOutcome := 11
+      intendedProviderIdentityInReturn := 11
+      actualPersonServedIdentity := 11
+    } }
+
+def section5BFailureToFurnishExtensionDecision :
+    Section5BProviderApplicationDecisionIdentityLink :=
+  { section5BExtensionDecisionFixture with
+    response := section5BResponseFixture 11 True True True True
+    directionIdentity := 700
+    serviceDirectionIdentity := 700
+    applicationDirectionIdentity := 700
+    decisionDirectionIdentity := 700
+    providerIdentity := 11
+    directedProviderIdentity := 11
+    servedProviderIdentity := 11
+    applicationProviderIdentity := 11
+    decisionProviderIdentity := 11
+    applicationIdentity := 1901
+    decisionApplicationIdentity := 1901
+    serviceEventIdentity := 800
+    serviceEventIdentityInApplication := 800
+    serviceEventIdentityInDecision := 800
+    applicationAffidavitIdentity := 7002
+    applicationAffidavitIdentityInApplication := 7002
+    applicationAffidavitIdentityInCourtRecord := 7002
+    applicationAffidavitDeponentIdentity := 502
+    applicationAffidavitDeponentIdentityInApplication := 502
+    applicationAffidavitDeponentIdentityInCourtRecord := 502 }
+
+def section5BFailureToFurnishApplicationSource :
+    Section5BProviderApplicationSourceEvidence :=
+  { sourceDocumentIdentity := 1902
+    sourceDocumentIdentityInCourtRecord := 1902
+    artifactIdentity := 1903
+    artifactIdentityInICMSCapture := 1903
+    artifactIdentityInCourtSubmission := 1903
+    applicationIdentity := 1901
+    directionIdentity := 700
+    providerIdentity := 11
+    caseReference := "DVA-2026-011"
+    affidavitIdentity := 7002
+    deponentIdentity := 502
+    sourceOriginRecorded := True
+    authenticityAssessmentRecorded := True
+    artifactMatchesCourtRecord := True }
+
+def section5BFailureToFurnishOutcomeSource :
+    Section5BProviderOutcomeSourceEvidence :=
+  { outcomeDocumentIdentity := 2202
+    outcomeDocumentIdentityInCourtRecord := 2202
+    outcomeArtifactIdentity := 2203
+    outcomeArtifactIdentityInICMSCapture := 2203
+    outcomeIdentity := 2201
+    outcomeIdentityInReturn := 2201
+    outcomeIdentityInCapture := 2201
+    applicationIdentity := 1901
+    directionIdentity := 700
+    providerIdentity := 11
+    caseReference := "DVA-2026-011"
+    serviceEventIdentity := 800
+    serviceReturnDocumentIdentity := 2204
+    serviceReturnDocumentIdentityInCourtRecord := 2204
+    serviceReturnArtifactIdentity := 2205
+    serviceReturnArtifactIdentityInCapture := 2205
+    serviceReturnEventIdentity := 800
+    electronicProofDocumentIdentity := none
+    electronicProofDocumentIdentityInCourtRecord := none
+    electronicProofArtifactIdentity := none
+    electronicProofArtifactIdentityInCapture := none
+    sourceOriginRecorded := True
+    authenticityAssessmentRecorded := True
+    serviceReturnSourceOriginRecorded := True
+    serviceReturnAuthenticityAssessmentRecorded := True
+    electronicProofSourceOriginRecorded := False
+    electronicProofAuthenticityAssessmentRecorded := False
+    outcomeArtifactMatchesCourtRecord := True
+    serviceReturnArtifactMatchesCourtRecord := True
+    electronicProofArtifactMatchesCourtRecord := False }
+
+theorem section5BFailureToFurnishExtensionDecisionIdentityLinked :
+    Section5BProviderApplicationDecisionIdentityLinked
+      section5BFailureToFurnishExtensionDecision := by
+  simp [Section5BProviderApplicationDecisionIdentityLinked,
+    section5BFailureToFurnishExtensionDecision,
+    section5BExtensionDecisionFixture, section5BResponseFixture,
+    section5BDirectServiceFixture, Section5BDirectionServed,
+    Section5BDirectionServiceCompliant,
+    Section5BProviderApplicationDecisionCompliant,
+    Section5BServiceLinkedExtensionPermitted, Section5BExtensionPermitted]
+
+theorem section5BFailureToFurnishReg17ExtensionJoinCompliant :
+    Regulation17FilingJoinCompliant
+      section5BFailureToFurnishReg17ExtensionJoin := by
+  simp [Regulation17FilingJoinCompliant, Regulation17Compliant,
+    Regulation17FilingIdentityLinked,
+    section5BFailureToFurnishReg17ExtensionJoin,
+    regulation17ValidExtensionJoin, regulation17ValidProviderApplication]
+
+theorem section5BFailureToFurnishReg19ExtensionServiceJoinCompliant :
+    Regulation19To32ServiceJoinCompliant
+      section5BFailureToFurnishReg19ExtensionServiceJoin := by
+  simp [Regulation19To32ServiceJoinCompliant, Regulation19Compliant,
+    Regulation19To32IdentityLinked,
+    section5BFailureToFurnishReg19ExtensionServiceJoin,
+    section5BFailureToFurnishReg17ExtensionJoin,
+    regulation19To32ValidInPersonJoin, regulation19ValidProviderOutcome,
+    regulation17ValidExtensionJoin, regulation17ValidProviderApplication,
+    Regulation17FilingJoinCompliant, Regulation17Compliant,
+    Regulation17FilingIdentityLinked, regulation15ClerkHandAuthority,
+    Regulation32Compliant, Regulation32AuthorityCompliant,
+    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
+    IsRegulation32HandServiceActor, regulation11To32ValidInPersonJoin]
+
+theorem section5BFailureToFurnishApplicationSourceLinked :
+    Section5BProviderApplicationSourceEvidenceLinked
+      section5BFailureToFurnishExtensionDecision
+      section5BFailureToFurnishReg17ExtensionJoin
+      section5BFailureToFurnishApplicationSource := by
+  simp [Section5BProviderApplicationSourceEvidenceLinked,
+    section5BFailureToFurnishExtensionDecision,
+    section5BFailureToFurnishReg17ExtensionJoin,
+    section5BFailureToFurnishApplicationSource,
+    regulation17ValidExtensionJoin, regulation17ValidProviderApplication,
+    Regulation17FilingJoinCompliant, Regulation17Compliant,
+    Regulation17FilingIdentityLinked]
+
+theorem section5BFailureToFurnishOutcomeSourceLinked :
+    Section5BProviderOutcomeSourceEvidenceLinked
+      section5BFailureToFurnishReg19ExtensionServiceJoin
+      section5BFailureToFurnishOutcomeSource := by
+  refine ⟨section5BFailureToFurnishReg19ExtensionServiceJoinCompliant, ?_⟩
+  simp [Section5BProviderOutcomeSourceEvidenceLinked,
+    section5BFailureToFurnishReg19ExtensionServiceJoin,
+    section5BFailureToFurnishReg17ExtensionJoin,
+    section5BFailureToFurnishOutcomeSource,
+    regulation19To32ValidInPersonJoin, regulation19ValidProviderOutcome,
+    regulation17ValidExtensionJoin, regulation17ValidProviderApplication]
+
+theorem section5BFailureToFurnishExtensionApplicationDecisionSourceLinked :
+    Section5BProviderApplicationDecisionSourceLinked
+      section5BFailureToFurnishExtensionDecision
+      section5BFailureToFurnishReg17ExtensionJoin
+      section5BFailureToFurnishApplicationSource
+      section5BFailureToFurnishReg19ExtensionServiceJoin
+      section5BFailureToFurnishOutcomeSource := by
+  have hDecision := section5BFailureToFurnishExtensionDecisionIdentityLinked
+  have hApplication := section5BFailureToFurnishApplicationSourceLinked
+  have hOutcome := section5BFailureToFurnishOutcomeSourceLinked
+  refine ⟨hDecision, hApplication, hOutcome, rfl, rfl, rfl, rfl, rfl,
+    rfl, rfl, rfl, rfl, ?_⟩
+  simp [section5BFailureToFurnishExtensionDecision,
+    section5BFailureToFurnishReg17ExtensionJoin,
+    section5BFailureToFurnishReg19ExtensionServiceJoin,
+    regulation19ValidProviderOutcome]
+
+def section5BFailureToFurnishExtensionApplicationDecisionSourceFixture :
+    Section5BFailureToFurnishApplicationDecisionSourceLink :=
+  { base := section5BFailureToFurnishExtensionBaseFixture
+    decision := section5BFailureToFurnishExtensionDecision
+    applicationFiling := section5BFailureToFurnishReg17ExtensionJoin
+    applicationSource := section5BFailureToFurnishApplicationSource
+    outcomeService := section5BFailureToFurnishReg19ExtensionServiceJoin
+    outcomeSource := section5BFailureToFurnishOutcomeSource }
+
+theorem section5BFailureToFurnishExtensionApplicationDecisionSourceLinked :
+    Section5BFailureToFurnishApplicationDecisionSourceLinked
+      section5BFailureToFurnishExtensionApplicationDecisionSourceFixture := by
+  have hBase := section5BFailureToFurnishExtensionBaseDocumentaryLinked
+  have hDecision := section5BFailureToFurnishExtensionApplicationDecisionSourceLinked
+  refine ⟨hBase, hDecision, rfl, rfl, rfl, rfl, rfl, ?_⟩
+  simp [section5BFailureToFurnishExtensionApplicationDecisionSourceFixture,
+    section5BFailureToFurnishExtensionDecision,
+    section5BFailureToFurnishExtensionBaseFixture,
+    section5BFailureToFurnishExtensionIdentityFixture]
+
 end DomesticViolenceAct
