@@ -28324,6 +28324,7 @@ def section5BRegulation20Form23Service :
         removalOrderIdentity := 401
         removalOrderIdentityInReturn := 401
         removalOrderIdentityInCapture := 401
+        communicationIdentityInOrder := 301
       } }
 
 def section5BRegulation20Form24Challenge :
@@ -28348,6 +28349,7 @@ def section5BRegulation20Form27VariationService :
         removalOrderIdentityInVariationOrder := 401
         variationOrderIdentity := 402
         operativeRemovalTermsIdentity := 702
+        communicationIdentityInVariationOrder := 301
         variationOrderIdentityInReturn := 402
         variationOrderIdentityInCapture := 402
       } }
@@ -28414,6 +28416,59 @@ example : ¬ Section5BRemovalOrderRegulation20LifecycleLinked
           section5BRegulation20Form24Challenge.identityLink with
           removalOrderServiceEventIdentity := 801
           removalOrderServiceEventIdentityInChallenge := 801
+        } } } := by
+  simp [Section5BRemovalOrderRegulation20LifecycleLinked,
+    Section5BRemovalOrderIssuanceEventLinked,
+    Section5BRemovalCommandEventIdentityLinked,
+    Section5BRemovalOrderDuty,
+    Section5BRemovalCommandIdentityLinked,
+    Section5BRemovalCommandNotCompliedWith,
+    Section5BRemovalOrderVariationEventLinked,
+    Section5BRemovalChallengeProviderIdentityLinked,
+    Section5BRemovalChallengeInTime,
+    Section5BRemovalChallengeCompliant,
+    Regulation20RemovalOrderTo32ServiceJoinCompliant,
+    Regulation20RemovalOrderIdentityLinked,
+    Regulation20ChallengeFilingJoinCompliant,
+    Regulation20ChallengeFilingIdentityLinked,
+    Regulation20VariationOrderTo32ServiceJoinCompliant,
+    Regulation20VariationOrderIdentityLinked,
+    Regulation20Compliant,
+    GoodCauseAssessment.CourtDetermined,
+    section5BValidRemovalChallengeProviderLink,
+    regulation20ValidRemovalChallenge,
+    regulation20GoodCauseVariationOrder,
+    regulation20ValidRemovalOrderJoin,
+    regulation20ValidChallengeFiling,
+    regulation20ValidVariationOrderJoin,
+    regulation11To32ValidElectronicJoin,
+    regulation11To32ValidInPersonJoin,
+    regulation15ClerkHandAuthority,
+    Regulation32Compliant,
+    Regulation32AuthorityCompliant,
+    Regulation32ReturnCompliant,
+    Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant,
+    Regulation32AmendedDocumentCompliant,
+    IsRegulation32HandServiceActor,
+    section5BRemovalCommandEventFixture,
+    section5BOriginalRemovalFailureFixture,
+    section5BRegulation20ActVariationCommand,
+    section5BRegulation20Form23Service,
+    section5BRegulation20Form24Challenge,
+    section5BRegulation20Form27VariationService,
+    section5BRegulation20VariationLifecycleFixture]
+
+/-- Form 23 must identify the same electronic communication as the
+Act-side issuance event; a correct order/provider pair cannot substitute a
+different communication. -/
+example : ¬ Section5BRemovalOrderRegulation20LifecycleLinked
+    { section5BRegulation20VariationLifecycleFixture with
+      form23Service := {
+        section5BRegulation20Form23Service with
+        identityLink := {
+          section5BRegulation20Form23Service.identityLink with
+          communicationIdentityInOrder := 999
         } } } := by
   simp [Section5BRemovalOrderRegulation20LifecycleLinked,
     Section5BRemovalOrderIssuanceEventLinked,
