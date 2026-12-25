@@ -1219,3 +1219,10 @@ The latest source/model tranches cover economic abuse, elder abuse, educator, el
 `67a95ffc0d7e9756c59c4a2662b14e9f371fbbaf` passed full Lean CI and executable inventory in [run 51771861073](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51771861073). The nested B1 source-unit register now has 678 unique IDs after 57 provisional duplicates were removed; the B1 locator ledger has 663 rows.
 
 The next work is not another cosmetic expansion. Continue the remaining section 1 B1 source units in enacted order; finish emotional-abuse example annotations and electronic disclosure event/service/provider joins; resolve U-003 without inventing designation contents; and keep U-078/U-083 open for independent legal interpretation. Then resume the B2 element/cross-reference audit, commencement/schedule/delegated-regulation checks and independent review.
+
+
+## 25 December 2026 — active subsection 5B(11)(c) continuation
+
+Added a first typed model for failure to comply with an original s 5B(6)(a) removal/disabling order or a s 5B(6)(d) variation order. It distinguishes a set-aside from an operative variation, binds the order recipient to the hosting/disclosure provider, and projects the failure predicate to s 17(3). The first exact-head build exposed a predicate identifier typo after the Lean compile stage; that was corrected in code head `ed24c44729152beafbced7a0c4779810c0b72ed1`. Exact-head CI [51836758265](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51836758265) is currently running; do not mark the increment accepted until the executable model inventory also passes.
+
+**Next:** strengthen the subsection (11)(c) event join so the compliance assessment is explicitly continuous with the previously modelled order-issuance/hosting-provider record; then complete a subsection (11)(a) actor/provider/service identity audit. Keep the qualitative statutory word "immediately" free of invented numerical deadlines. Full DVA source reconciliation, external version/commencement assurance and independent legal review remain open.
