@@ -496,6 +496,162 @@ theorem section5b_removal_order_targets_hosting_or_disclosing_provider
     link.hostingOrDisclosureProviderIdentity = link.removalOrderRecipientIdentity :=
   h.2.2
 
+/-- Section 5B(11)(c): the operative removal obligation may arise from the
+original s 5B(6)(a) order or from a variation made under s 5B(6)(d).
+A set-aside is not treated as an operative removal command. -/
+inductive Section5BRemovalCommandSource
+  | originalOrderUnder5B6a
+  | variationOrderUnder5B6d
+  deriving DecidableEq, Repr
+
+structure Section5BRemovalCommandComplianceAssessment where
+  actor : Section17ECSPActor
+  commandSource : Section5BRemovalCommandSource
+  protectionOrderIssued : Prop
+  removalOrderIssued : Prop
+  variationIssued : Prop
+  variationSetsAsideOrder : Prop
+  operativeRemovalCommand : Prop
+  communicationIdentity : Nat
+  orderIdentity : Nat
+  providerIdentity : Nat
+  orderRecipientIdentity : Nat
+  actorIdentity : Nat
+  actorProviderIdentity : Nat
+  actorIsEmployeeOfProvider : Prop
+  providerHostsOrDisclosesCommunication : Prop
+  communicationRemovedOrAccessDisabled : Prop
+  removalOrDisablementImmediate : Prop
+
+def Section5BRemovalCommandNotCompliedWith
+    (f : Section5BRemovalCommandComplianceAssessment) : Prop :=
+  f.operativeRemovalCommand ∧
+    (¬ f.communicationRemovedOrAccessDisabled ∨
+      ¬ f.removalOrDisablementImmediate)
+
+def Section5BRemovalCommandIdentityLinked
+    (f : Section5BRemovalCommandComplianceAssessment) : Prop :=
+  (match f.commandSource with
+    | .originalOrderUnder5B6a =>
+        f.protectionOrderIssued ∧ f.removalOrderIssued
+    | .variationOrderUnder5B6d =>
+        f.variationIssued ∧ ¬ f.variationSetsAsideOrder) ∧
+  f.operativeRemovalCommand ∧
+  f.providerHostsOrDisclosesCommunication ∧
+  f.providerIdentity = f.orderRecipientIdentity ∧
+  f.actorProviderIdentity = f.providerIdentity ∧
+  (match f.actor with
+    | .serviceProvider => f.actorIdentity = f.providerIdentity
+    | .employee => f.actorIsEmployeeOfProvider) ∧
+  Section5BRemovalCommandNotCompliedWith f
+
+def section5BRemovalCommandSection17OffenceFacts
+    (f : Section5BRemovalCommandComplianceAssessment) :
+    Section17ECSPOffenceFacts :=
+  { actor := f.actor
+    failure := .failureToComplyWithRemovalOrDisablingOrder
+    requiredInformationNotProvidedWithinFiveDaysOrExtension := False
+    materiallyFalseStatementInSpecifiedAffidavit := False
+    removalOrDisablingOrderNotCompliedWith :=
+      Section5BRemovalCommandIdentityLinked f
+    respondentNotNotifiedWithin48Hours := False }
+
+theorem section5b_removal_command_projects_to_section17
+    (f : Section5BRemovalCommandComplianceAssessment) :
+    Section17ECSPOffenceCommitted
+      (section5BRemovalCommandSection17OffenceFacts f) ↔
+        Section5BRemovalCommandIdentityLinked f := by
+  rfl
+
+/-- Failure to remove the identified communication under the original
+order is a subsection (11)(c) route when the same provider received it. -/
+def section5BOriginalRemovalFailureFixture :
+    Section5BRemovalCommandComplianceAssessment :=
+  { actor := .serviceProvider
+    commandSource := .originalOrderUnder5B6a
+    protectionOrderIssued := True
+    removalOrderIssued := True
+    variationIssued := False
+    variationSetsAsideOrder := False
+    operativeRemovalCommand := True
+    communicationIdentity := 301
+    orderIdentity := 401
+    providerIdentity := 501
+    orderRecipientIdentity := 501
+    actorIdentity := 501
+    actorProviderIdentity := 501
+    actorIsEmployeeOfProvider := False
+    providerHostsOrDisclosesCommunication := True
+    communicationRemovedOrAccessDisabled := False
+    removalOrDisablementImmediate := False }
+
+example : Section5BRemovalCommandIdentityLinked
+    section5BOriginalRemovalFailureFixture := by
+  simp [Section5BRemovalCommandIdentityLinked,
+    Section5BRemovalCommandNotCompliedWith,
+    section5BOriginalRemovalFailureFixture]
+
+/-- A variation order is independently capable of grounding the offence. -/
+example : Section5BRemovalCommandIdentityLinked
+    { section5BOriginalRemovalFailureFixture with
+      commandSource := .variationOrderUnder5B6d
+      variationIssued := True
+      protectionOrderIssued := False
+      removalOrderIssued := False } := by
+  simp [Section5BRemovalCommandIdentityLinked,
+    Section5BRemovalCommandNotCompliedWith,
+    section5BOriginalRemovalFailureFixture]
+
+/-- A set-aside does not leave an operative removal command and cannot
+ground a failure-to-comply offence under this model. -/
+example : ¬ Section5BRemovalCommandIdentityLinked
+    { section5BOriginalRemovalFailureFixture with
+      commandSource := .variationOrderUnder5B6d
+      variationIssued := True
+      variationSetsAsideOrder := True
+      protectionOrderIssued := False
+      removalOrderIssued := False } := by
+  simp [Section5BRemovalCommandIdentityLinked,
+    section5BRemovalCommandNotCompliedWith,
+    section5BOriginalRemovalFailureFixture]
+
+/-- Compliance by immediate removal defeats the offence predicate. -/
+example : ¬ Section5BRemovalCommandIdentityLinked
+    { section5BOriginalRemovalFailureFixture with
+      communicationRemovedOrAccessDisabled := True
+      removalOrDisablementImmediate := True } := by
+  simp [Section5BRemovalCommandIdentityLinked,
+    section5BRemovalCommandNotCompliedWith,
+    section5BOriginalRemovalFailureFixture]
+
+/-- A different order recipient cannot be silently substituted for the
+provider whose service hosts or discloses the communication. -/
+example : ¬ Section5BRemovalCommandIdentityLinked
+    { section5BOriginalRemovalFailureFixture with
+      orderRecipientIdentity := 502 } := by
+  simp [Section5BRemovalCommandIdentityLinked,
+    Section5BRemovalCommandNotCompliedWith,
+    section5BOriginalRemovalFailureFixture]
+
+/-- An employee route requires the employee-to-provider relationship. -/
+example : Section5BRemovalCommandIdentityLinked
+    { section5BOriginalRemovalFailureFixture with
+      actor := .employee
+      actorIdentity := 601
+      actorIsEmployeeOfProvider := True } := by
+  simp [Section5BRemovalCommandIdentityLinked,
+    Section5BRemovalCommandNotCompliedWith,
+    section5BOriginalRemovalFailureFixture]
+
+example : ¬ Section5BRemovalCommandIdentityLinked
+    { section5BOriginalRemovalFailureFixture with
+      actor := .employee
+      actorIdentity := 601
+      actorIsEmployeeOfProvider := False } := by
+  simp [Section5BRemovalCommandIdentityLinked,
+    Section5BRemovalCommandNotCompliedWith,
+    section5BOriginalRemovalFailureFixture]
+
 /-- Section 5B(6)(b)-(d): the provider challenging a removal order, the
 provider on whom it was served, and the provider notified of the outcome
 must be the same provider to whom the order was directed. The challenge
