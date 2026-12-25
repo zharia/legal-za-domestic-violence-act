@@ -1539,3 +1539,5 @@ Regulation 24 alternative-service source suite now explicitly rejects Form 41 do
 ### Accepted Regulation 24 source provenance
 
 Exact-head full CI [51859049698](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51859049698) passed for `aa62a7d692d59166826c615f2501ab9d6f3a5db7`. Party-specific successful-service evidence and the Form 40/41/42 alternative-service source packet are accepted. The Form 40/41 capture-timing textual issue remains open. Continue with the Regulation 25 Form 33 warrant issue and same-day ICMS/repository/police-submission provenance now implemented at `ab4e243b3a5111b43db4efe12153d7804d1dcdc6`; exact-head CI pending.
+
+Regulation 25 source model tightened with nonzero order/case/complainant/station identities and negative tests for wrong Form 33 court record and wrong police station. Current code head `7e7abf0235f6bdd73424add03e45fabef64d7d4d`; exact-head CI pending.
