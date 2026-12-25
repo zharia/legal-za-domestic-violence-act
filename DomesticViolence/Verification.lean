@@ -23956,7 +23956,7 @@ example : Section18AChangeLifecycleLinkedCompliant {
 example : ¬ Section18AChangeLifecycleLinkedCompliant {
     originalDirectiveFacts := section18aTestOriginalDirectiveFacts
     changeProcedure := some {
-      changeKind := True
+      changeKind := .amendment
       directorGeneralIssuedChange := True
       changePublishedInGazette := True
       ministerSubmittedChangeToParliament := True
