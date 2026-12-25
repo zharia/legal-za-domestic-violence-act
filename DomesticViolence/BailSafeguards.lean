@@ -372,7 +372,7 @@ theorem section3_bail_cancellation_requires_same_accused
         link.contravention.accusedIdentity ∧
       link.execution.arrestedRespondentIdentity =
         link.nonDisclosure.accusedIdentity :=
-  ⟨h.2.1, h.2.2⟩
+  ⟨h.2.1, h.2.2.1⟩
 
 theorem section3_bail_cancellation_urgent_procedure_requires_same_accused
     (link : Section3CPASection68DVACancellationLink)
