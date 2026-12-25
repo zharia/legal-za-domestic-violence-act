@@ -179,7 +179,7 @@ theorem section5b_prescribed_service_requires_s19_regulation_manner
   (h.2.2 ⟨hIssued, hServable⟩).1
 
 /-- Section 5B(3): five ordinary court days is the default; the court may
-extend by one further five-day period or cancel on one of three grounds. -/
+extend by a further period not exceeding five ordinary court days, or cancel on one of three grounds. -/
 structure Section5BResponseTiming where
   ordinaryCourtDaysFromService : Nat
   extensionGranted : Prop
@@ -197,7 +197,7 @@ def Section5BDefaultResponseInTime (f : Section5BResponseTiming) : Prop :=
 def Section5BExtensionPermitted (f : Section5BResponseTiming) : Prop :=
   f.extensionGranted →
     (f.affidavitForExtensionOrCancellation ∧ f.cannotProvideTimeously ∧
-      f.furtherOrdinaryCourtDays = 5)
+      (0 < f.furtherOrdinaryCourtDays ∧ f.furtherOrdinaryCourtDays ≤ 5))
 
 def Section5BCancellationPermitted (f : Section5BResponseTiming) : Prop :=
   f.cancellationRequested →
