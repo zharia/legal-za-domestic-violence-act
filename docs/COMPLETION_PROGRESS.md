@@ -7643,3 +7643,8 @@ The first proof correction exposed the actual cause: the source regressions refe
 ### Regulation 21 publication authority link — 26 December 2026
 
 Extended the provider-list publication chain to identify the Communications DG as owner/authority for the publication website, rather than merely recording an unrelated website ID and a DG identity in parallel. The publication website owner must equal the Communications DG identity. Added a negative regression rejecting a substituted website owner. Predicate commit `8d491608501cecb6831bd971e431e3944f8c3aff`; fixture/test commit `24ea60cddd7ce4c5d301dde2e4cfc935b950c33c`; exact-head CI pending.
+
+
+### Regulation 22 source provenance — accepted
+
+Exact-head full CI [51866879550](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51866879550) and [51866913659](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51866913659) passed. This verifies the optional Form 28 source packet, explicit no-order absence, separate no-refund-to-State route, order-issued/not-yet-paid route, and actual payment record/artifact/transaction identity requirements, including negative source-substitution and incomplete-payment regressions. Regulation 22 source-provenance increment is accepted at these heads; later Regulation 21 website-authority refinement remains pending.
