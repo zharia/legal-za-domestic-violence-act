@@ -7012,3 +7012,8 @@ Added an event-identity wrapper joining the original s 5B(6)(a) order/provider n
 
 
 **Section 5B(11)(c) event-identity verification accepted — 25 December 2026:** exact-head full CI [51838332549](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51838332549) passed for code head `bcb00805c296823c70444a4cd5343ff8d6046e7b`. The event-linked s 17(3) removal-failure route passed full Lean build and executable model inventory. The event identity contract joins the original order/provider nexus to the operative order, communication, provider and recipient. A first-class typed issuance record and documentary provenance remain outstanding.
+
+
+## 25 December 2026 — First-class s 5B(6)(a) issuance event
+
+Refined the subsection 5B(11)(c) route by replacing detached identity tokens and the separate provider-link reference with a typed `Section5BRemovalOrderIssuanceEvent`. The event contains the order-duty facts and order, communication, hosting/disclosure provider and recipient identities. The s 17(3) event-linked offence predicate now consumes this event and preserves the original-order/variation-parent relationship. Exact-head CI pending; legal instrument authenticity, service and operative variation terms remain outside the model's present evidentiary guarantees.
