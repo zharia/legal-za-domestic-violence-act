@@ -6741,3 +6741,8 @@ The B1 nested register had 15 section 1 definition-parent candidates still marke
 ## 25 December 2026 — B1 section 1 SAPS-member parent validation
 
 Validated the next section 1 definition-parent candidate, “member of the South African Police Service”, as one retained, unnumbered definition at current working-text lines 445–446, with no child units. The original Act 116/1998 Gazette page image (GG 19537, printed p. 6, s 1(xvii)) was inspected and confirms the definition's reference to s 1 of the South African Police Service Act 1995. Act 14/2021 s 2 does not substantively amend this definition. Updated the nested source-unit register, locator ledger and definition identity crosswalk. The SAPS Act's full membership categories remain external; no Lean code changed. Source: `source/b1-primary-source-reconciliation-section-1-member-saps-2026-12-25.md`. Thirteen section 1 parent candidates remain.
+
+
+## 25 December 2026 — B1 section 1 Minister parent validation
+
+Validated the next section 1 definition-parent candidate, “Minister”, as one inserted unnumbered definition at current working-text line 448, with no child units. Act 14/2021 s 2, GG 45824 printed p. 14, inserts the definition; the existing exact-text collation and page-image coverage apply. The definition identifies the Cabinet member responsible for administration of justice; it does not formalise Cabinet portfolio assignment or constitutional appointment powers. Updated the nested register and locator ledger; no Lean code changed. Source: `source/b1-primary-source-reconciliation-section-1-minister-2026-12-25.md`. Twelve section 1 parent candidates remain.
