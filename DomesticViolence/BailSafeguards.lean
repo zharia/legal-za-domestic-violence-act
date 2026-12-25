@@ -620,4 +620,103 @@ theorem section3_bail_link_requires_schedule5_DVA_threshold
   rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hThreshold⟩
   exact hThreshold
 
+
+/-! ## CPA s 60(7): witness-influence and evidence-interference factors -/
+
+/-- Section 60(7) factors are discretionary ("may, where applicable").
+The model checks that a factor the court elects to use has an evidential
+basis; it does not require the court to use every available factor. -/
+structure CPASection60WitnessRiskFactorFacts where
+  witnessIdentityAndEvidenceFamiliarityAvailable : Prop
+  witnessesHaveMadeStatementsAndAgreedToTestify : Prop
+  investigationCompleted : Prop
+  relationshipCreatesInfluenceOrIntimidationRisk : Prop
+  nonCommunicationConditionsEffectiveAndEnforceable : Prop
+  accusedHasAccessToTrialEvidence : Prop
+  evidenceCanBeConcealedOrDestroyed : Prop
+  otherRelevantWitnessRiskFactorAvailable : Prop
+  courtConsidersWitnessIdentityAndEvidenceFamiliarity : Prop
+  courtConsidersStatementsAndTestimonyReadiness : Prop
+  courtConsidersInvestigationCompletion : Prop
+  courtConsidersRelationshipAndInfluenceRisk : Prop
+  courtConsidersNonCommunicationConditions : Prop
+  courtConsidersAccessToTrialEvidence : Prop
+  courtConsidersConcealmentOrDestructionRisk : Prop
+  courtConsidersOtherWitnessRiskFactor : Prop
+
+def CPASection60WitnessRiskFactorsCompliant
+    (f : CPASection60WitnessRiskFactorFacts) : Prop :=
+  (f.courtConsidersWitnessIdentityAndEvidenceFamiliarity →
+    f.witnessIdentityAndEvidenceFamiliarityAvailable) ∧
+  (f.courtConsidersStatementsAndTestimonyReadiness →
+    f.witnessesHaveMadeStatementsAndAgreedToTestify) ∧
+  (f.courtConsidersInvestigationCompletion → f.investigationCompleted) ∧
+  (f.courtConsidersRelationshipAndInfluenceRisk →
+    f.relationshipCreatesInfluenceOrIntimidationRisk) ∧
+  (f.courtConsidersNonCommunicationConditions →
+    f.nonCommunicationConditionsEffectiveAndEnforceable) ∧
+  (f.courtConsidersAccessToTrialEvidence →
+    f.accusedHasAccessToTrialEvidence) ∧
+  (f.courtConsidersConcealmentOrDestructionRisk →
+    f.evidenceCanBeConcealedOrDestroyed) ∧
+  (f.courtConsidersOtherWitnessRiskFactor →
+    f.otherRelevantWitnessRiskFactorAvailable)
+
+/-! ## CPA s 60(9): mandatory interests-of-justice / personal-freedom balance -/
+
+structure CPASection60LibertyPrejudiceFacts where
+  bailDecisionMade : Prop
+  courtWeighsInterestsOfJusticeAgainstPersonalFreedom : Prop
+  periodAlreadyInCustodyApplicable : Prop
+  periodAlreadyInCustodyConsidered : Prop
+  probableFutureDetentionApplicable : Prop
+  probableFutureDetentionConsidered : Prop
+  delayReasonAndAccusedFaultApplicable : Prop
+  delayReasonAndAccusedFaultConsidered : Prop
+  financialLossFromDetentionApplicable : Prop
+  financialLossFromDetentionConsidered : Prop
+  defencePreparationOrLegalRepresentationImpedimentApplicable : Prop
+  defencePreparationOrLegalRepresentationImpedimentConsidered : Prop
+  accusedHealthApplicable : Prop
+  accusedHealthConsidered : Prop
+  otherRelevantPrejudiceFactorApplicable : Prop
+  otherRelevantPrejudiceFactorConsidered : Prop
+
+def CPASection60LibertyPrejudiceCompliant
+    (f : CPASection60LibertyPrejudiceFacts) : Prop :=
+  f.bailDecisionMade →
+    (f.courtWeighsInterestsOfJusticeAgainstPersonalFreedom ∧
+      (f.periodAlreadyInCustodyApplicable →
+        f.periodAlreadyInCustodyConsidered) ∧
+      (f.probableFutureDetentionApplicable →
+        f.probableFutureDetentionConsidered) ∧
+      (f.delayReasonAndAccusedFaultApplicable →
+        f.delayReasonAndAccusedFaultConsidered) ∧
+      (f.financialLossFromDetentionApplicable →
+        f.financialLossFromDetentionConsidered) ∧
+      (f.defencePreparationOrLegalRepresentationImpedimentApplicable →
+        f.defencePreparationOrLegalRepresentationImpedimentConsidered) ∧
+      (f.accusedHealthApplicable → f.accusedHealthConsidered) ∧
+      (f.otherRelevantPrejudiceFactorApplicable →
+        f.otherRelevantPrejudiceFactorConsidered))
+
+structure Section3CPASection60WitnessAndLibertyLink where
+  execution : Section3ArrestExecutionLink
+  accusedIdentity : Nat
+  witnessRisk : CPASection60WitnessRiskFactorFacts
+  libertyPrejudice : CPASection60LibertyPrejudiceFacts
+
+def Section3CPASection60WitnessAndLibertyLinkedCompliant
+    (link : Section3CPASection60WitnessAndLibertyLink) : Prop :=
+  Section3ArrestExecutionLinkedCompliant link.execution ∧
+    link.execution.arrestedRespondentIdentity = link.accusedIdentity ∧
+    CPASection60WitnessRiskFactorsCompliant link.witnessRisk ∧
+    CPASection60LibertyPrejudiceCompliant link.libertyPrejudice
+
+theorem section3_bail_witness_and_liberty_link_requires_same_accused
+    (link : Section3CPASection60WitnessAndLibertyLink)
+    (h : Section3CPASection60WitnessAndLibertyLinkedCompliant link) :
+    link.execution.arrestedRespondentIdentity = link.accusedIdentity :=
+  h.2.1
+
 end DomesticViolenceAct
