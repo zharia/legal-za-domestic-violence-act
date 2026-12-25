@@ -30115,9 +30115,9 @@ def section3TestCPA50PostArrestFacts : CPA50PostArrestProcedureFacts :=
     releasedBeforeCourt := False
     earlyReleaseWasLawful := False
     courtDeadline := {
-      hoursFromArrestToCourt := 48
+      minutesFromArrestToCourt := 2880
       broughtAsSoonAsReasonablyPossible := True
-      hourOf48HourExpiry := 12
+      minutesAfter48HourExpiry := 720
       ordinaryCourtDayAt48HourExpiry := True
       broughtByEndOfFirstCourtDay := False
       illnessExtension := {
@@ -30135,7 +30135,7 @@ def section3TestCPA50PostArrestFacts : CPA50PostArrestProcedureFacts :=
         broughtByEndOfNextCourtDay := False } }
     firstAppearance := {
       firstAppearanceOccurred := True
-      firstAppearanceHour := 10
+      firstAppearanceMinutesAfterMidnight := 600
       charged := True
       entitledToApplyForBail := True
       reasonForFurtherDetentionGivenByCourt := False
@@ -30145,9 +30145,9 @@ def section3TestConstitutionSection35PostArrestFacts :
     ConstitutionSection35PostArrestFacts :=
   { arrestedPersonIdentity := 44
     courtAppearance := {
-      hoursFromArrestToCourt := 48
+      minutesFromArrestToCourt := 2880
       broughtAsSoonAsReasonablyPossible := True
-      hourOf48HourExpiry := 12
+      minutesAfter48HourExpiry := 720
       ordinaryCourtDayAt48HourExpiry := True
       broughtByEndOfFirstCourtDay := False }
     firstAppearance := {
@@ -30193,7 +30193,7 @@ example : Section3PostArrestProcedureLinkedCompliant
 /-- A court appearance after 48 hours needs a valid statutory exception. -/
 example : ¬ CPA50CourtAppearanceDeadlineCompliant
     { section3TestCPA50PostArrestFacts.courtDeadline with
-      hoursFromArrestToCourt := 49 } := by
+      minutesFromArrestToCourt := 2940 } := by
   simp [CPA50CourtAppearanceDeadlineCompliant,
     CPA50IllnessExtensionCompliant, CPA50TransitExtensionCompliant,
     CPA50WithinOrdinaryCourtHours, section3TestCPA50PostArrestFacts]
@@ -30258,8 +30258,8 @@ example : CPAArrestForceCompliant
 appearance by the end of the first court day is the alternative deadline. -/
 example : CPA50CourtAppearanceDeadlineCompliant
     { section3TestCPA50PostArrestFacts.courtDeadline with
-      hoursFromArrestToCourt := 50
-      hourOf48HourExpiry := 18
+      minutesFromArrestToCourt := 3000
+      minutesAfter48HourExpiry := 1080
       ordinaryCourtDayAt48HourExpiry := True
       broughtByEndOfFirstCourtDay := True } := by
   simp [CPA50CourtAppearanceDeadlineCompliant,
@@ -30270,7 +30270,7 @@ example : CPA50CourtAppearanceDeadlineCompliant
 medical certificate and court-authorisation chain. -/
 example : CPA50CourtAppearanceDeadlineCompliant
     { section3TestCPA50PostArrestFacts.courtDeadline with
-      hoursFromArrestToCourt := 60
+      minutesFromArrestToCourt := 3600
       illnessExtension := {
         physicalConditionPreventsAppearanceAtDeemedExpiry := True
         prosecutorApplicationMade := True
@@ -30287,7 +30287,7 @@ example : CPA50CourtAppearanceDeadlineCompliant
 jurisdiction, transit and deemed-expiry conditions. -/
 example : CPA50CourtAppearanceDeadlineCompliant
     { section3TestCPA50PostArrestFacts.courtDeadline with
-      hoursFromArrestToCourt := 60
+      minutesFromArrestToCourt := 3600
       transitExtension := {
         outsideCourtJurisdictionAtDeemedExpiry := True
         inTransitFromDetentionToCourt := True
@@ -30300,8 +30300,8 @@ example : CPA50CourtAppearanceDeadlineCompliant
 /-- Constitution s 35(1)(d) has its own first-court-day alternative. -/
 example : ConstitutionSection35CourtAppearanceCompliant
     { section3TestConstitutionSection35PostArrestFacts.courtAppearance with
-      hoursFromArrestToCourt := 50
-      hourOf48HourExpiry := 18
+      minutesFromArrestToCourt := 3000
+      minutesAfter48HourExpiry := 1080
       ordinaryCourtDayAt48HourExpiry := True
       broughtByEndOfFirstCourtDay := True } := by
   simp [ConstitutionSection35CourtAppearanceCompliant,
