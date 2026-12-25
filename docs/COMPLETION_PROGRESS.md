@@ -7434,3 +7434,7 @@ Added negative source regressions for a substituted Form 40 repository artifact,
 ### Regulation 24 alternative-source identity-field correction — 26 December 2026
 
 Run [51858489241](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51858489241) passed earlier modules but failed the RegulationSemantics build because the new alternative-source predicate referred to identity-field names from the Regulation 23 route rather than the Regulation 24 route. Corrected the joins to Regulation 24's actual `caseReferenceInNotice`, `interimOrderIdentityInNotice`, `partyIdentityInNotice` and `serviceRequesterIdentityInNotice` fields. No requirements were removed. Corrected head `8da38efadc7580051d4847bfc3ad69bb091f3b30`; exact-head CI pending.
+
+### Regulation 24 Form 41/Form 42 identity tightening — 26 December 2026
+
+The alternative-service source predicate now binds the Form 41 document identity directly to the alternative-request identity and the Form 42 document identity directly to the alternative-order identity. The fixture has been aligned to those identities. This prevents a validly linked request/order identifier from being paired with an unrelated Form 41/Form 42 document. Code head `d26f678a542111d2f8fba7a5a90381a8c7e0007a`; exact-head CI pending.
