@@ -3079,3 +3079,11 @@ The source-evidence predicates do not establish that the alleged breach occurred
 - Regulation 25 source-event identity refinement accepted by exact-head full CI `51860490262`.
 - Regulation 26 source identity/event-separation refinement accepted by exact-head full CI `51860511513`.
 - Fixture placement cleanup accepted by exact-head full CI `51860459517`.
+
+
+### Regulation 27/28 source provenance update — 26 December 2026
+
+| Regulation | Formal source predicate | Verification |
+|---|---|---|
+| 27 — Form 35 breach report | `Regulation27BreachSourceEvidenceLinked` | Accepted exact-head CI `51860583626` |
+| 28 — Form 36 notice and warrant gateway | `Regulation28NoticeSourceEvidenceLinked` | Pending exact-head CI `51860764436` |
