@@ -1302,6 +1302,7 @@ def OlderPersonsActAbuseQualifies (f : OlderPersonsActAbuseFacts) : Prop :=
 older-person threshold and s 30(2) abuse definition, and separately requires
 the abuse to occur within a domestic relationship. -/
 structure ElderAbuseFacts where
+  olderPersonIdentity : Person
   olderPersonCategory : OlderPersonStatutoryCategory
   olderPersonAgeInYears : Nat
   abuseFacts : OlderPersonsActAbuseFacts
@@ -1389,10 +1390,17 @@ structure DomesticViolenceDefinitionFacts where
   classification : DomesticViolenceAct
   formEvidence : DomesticViolenceFormEvidence
 
+def DomesticViolenceFormEvidence.targetMatches
+    (e : DomesticViolenceFormEvidence) (target : Person) : Prop :=
+  match e with
+  | .elderAbuse facts => facts.olderPersonIdentity = target
+  | _ => True
+
 def DomesticViolenceDefinitionQualifies
     (f : DomesticViolenceDefinitionFacts) : Prop :=
   f.classification.form = f.formEvidence.form ∧
-  f.formEvidence.qualifies
+  f.formEvidence.qualifies ∧
+  f.formEvidence.targetMatches f.classification.target
 
 theorem domestic_violence_form_evidence_is_listed
     (e : DomesticViolenceFormEvidence) :
@@ -1403,7 +1411,8 @@ theorem domestic_violence_definition_requires_form_match_and_constituent_qualifi
     (f : DomesticViolenceDefinitionFacts)
     (h : DomesticViolenceDefinitionQualifies f) :
     f.classification.form = f.formEvidence.form ∧
-    f.formEvidence.qualifies := h
+    f.formEvidence.qualifies ∧
+    f.formEvidence.targetMatches f.classification.target := h
 
 theorem child_iff_under_eighteen (age : Nat) :
     IsChild age ↔ age < 18 := Iff.rfl
