@@ -2900,3 +2900,8 @@ The s 5B(1)(b) route-context, affidavit and court-record copies are aligned to t
 ## 25 December 2026 — s 5B(11)(b) source joins verified
 
 The four source-join predicates are now CI-verified: `Section5BDirectionInformationAffidavitSourceLinked`, `Section5BExtensionCancellationAffidavitSourceLinked`, `Section5BRemovalOrderChallengeAffidavitSourceLinked` and `Section5BAdditionalEvidenceAffidavitSourceLinked`. Exact-head run [51846819425](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51846819425) passed the full Lean build and executable model inventory. The next traceability gap is the s 5B(11)(d) electronic-message provenance chain; U-028 remains open.
+
+
+## 25 December 2026 — s 5B(11)(d) electronic-message provenance trace
+
+The s 5B(11)(d) notification route now has a first-class provider transmission record and source-provenance predicate. `Section5BProviderTransmissionRecord` records the transmission record, message artefact/content, provider, destination/destination owner, information item, direction and transmission-attempt time. `Section5BRespondentNotificationProvenanceLinked` correlates these to the notification and court-record copies; `Section5BNotificationFailureSourceProvenanceLinked` preserves explicit absence where no notification occurred. Exact-head CI [51847705441](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51847705441) passed. No delivery/read acknowledgement is inferred. Next traceability target: U-028 and s 5B(11)(c) varied-order terms.
