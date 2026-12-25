@@ -1693,3 +1693,8 @@ The fourth exact-head attempt [51852766212](https://github.com/zharia/legal-za-d
 ### U-028 s 5B(11)(a) response-time semantics — next audit target
 
 The current failure assessment carries a proposition named `requiredInformationFurnished`, while `Section5BFailureToFurnishInTime` uses its negation as the non-furnishing limb. Its intended meaning must be made explicit as **furnished within the applicable response period**, not merely furnished at some later point. The Form 18 source record currently identifies the filing/artifact and capture/submission copies but does not yet carry a filing timestamp joined to a second court-day calendar assessment. Next refinement: clarify the proposition name, retain the actual response date/time in source evidence, and join it to the same service-date anchor and applicable five-day/valid-extension deadline. Late furnishing must not erase an already accrued failure; a missing response artifact must not be treated as proof of non-response. This is separate from the outstanding Form 19/Form 22 grant/refusal source join.
+
+
+### U-028 s 5B(11)(a) fifth proof correction — 25 December 2026
+
+The fifth exact-head attempt [51852993777](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51852993777) passed the module build but failed inventory on a tactic availability issue and incomplete source-fixture unfolding. Both are corrected in `8a81628232df998c3e002f520cb24abf66597759`; exact-head CI pending. No weakening of the provenance predicate.
