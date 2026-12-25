@@ -1321,17 +1321,17 @@ The first identity-linked implementation used proposition-level list membership 
 **Disposition — RESOLVED:** the bounded DVA s 1 “child” → s 19(1)(c) legal-aid recipient link is closed. The older-person recipient qualification remains an external dependency; the other recipient classes remain independent. No general Children's Act formalisation or individual legal-aid entitlement is claimed. Source note: source/section-1-child-definition-section-19-legal-aid-link-2026-12-25.md.
 
 
-## U-098 — Section 19(1)(c) complainant/respondent legal-aid recipients lack DVA definition identity links
+## U-098 — Section 19(1)(c) complainant/respondent legal-aid recipient definition links — RESOLVED
 
 **Severity:** Medium  
 **Category:** A5 definition-use / versioned regulation-power semantics  
 **Anchors:** DVA s 1(1), definitions “complainant” and “respondent”; s 19(1)(c), substituted by Act 14 of 2021 s 25, effective 14 April 2023.  
 **Primary source:** Act 14/2021, GG 45824, s 2 printed pp. 4–6 and s 25 printed pp. 60–62; Proclamation R.117/2023, GG 48419.
 
-**Gap:** Section19LegalAidRecipient enumerates complainant and respondent, but the recipient identity is not linked to the corresponding DVA section 1 definition assessment. The class enum therefore acts as an unverified label for those two routes.
+**Implementation:** `Section19LegalAidScopeFacts` now carries optional `ComplainantDefinitionAssessment` and `RespondentDefinitionAssessment` evidence. For `.complainant`, the assessment person must equal `recipientIdentity` and `Qualifies` must hold; for `.respondent`, the same identity binding and `Qualifies` predicate apply. The complainant child-in-care alternative and respondent direct-act OR third-party-use alternative are preserved. The child, disability and older-person recipient routes do not activate either gate.
 
-**Required implementation:** for the complainant route, require a ComplainantDefinitionAssessment whose person equals recipientIdentity and whose Qualifies predicate holds. For the respondent route, require a RespondentDefinitionAssessment with the same identity and Qualifies predicate. Preserve the complainant child-in-care alternative and the respondent direct-act OR third-party-use alternative. Other recipient classes remain independent.
+**Regressions:** positive complainant and respondent routes; absent evidence; identity mismatch; complainant missing the principal allegation; respondent with neither personal act nor third-party use; existing child/disability independence. The positive respondent fixture deliberately exercises the third-party-use alternative.
 
-**Required regressions:** positive complainant/respondent routes; absent definition evidence; identity mismatch; complainant missing principal allegation; respondent with neither personal act nor third-party use; independence of child/disability/older-person routes.
+**Accepted:** exact-head full CI passed for code head `3c4473ce3b28fa73443d74a7ee018a98561b7600` in [run 51817055464](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51817055464), including whitespace, proof-hole scan, Lake resolution, full Lean build and executable model inventory. An initial build exposed two regression examples that had not unfolded the shared base fixture; the fixture simplification was corrected without changing the statutory predicate.
 
-**Source note:** source/section-1-complainant-respondent-definition-section-19-legal-aid-link-2026-12-25.md. This is a bounded DVA s 1 consumer gap; no external law is required for these two defined terms. Older-person qualification remains a separate external dependency.
+**Disposition — RESOLVED:** the DVA section 1 complainant and respondent definitions are now consumed by the corresponding s 19(1)(c) recipient routes. Older-person qualification remains a separate external dependency; no broader Older Persons Act formalisation is claimed. Source note: `source/section-1-complainant-respondent-definition-section-19-legal-aid-link-2026-12-25.md`.
