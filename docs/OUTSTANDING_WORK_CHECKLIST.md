@@ -2625,3 +2625,5 @@ The date structure/comparison definitions have now been moved ahead of the share
 The first regression run compiled the offence model but failed in Verification because the new tests were outside the `DomesticViolenceAct` namespace. Corrected the namespace boundary; exact-head CI pending.
 
 Added projection theorems proving that the s 17(3) and s 17(4) commencement wrappers preserve their complete incorporated s 5B(11) and s 2B(4) offence predicates. Exact-head CI pending.
+
+Added an identity-complete versioned s 17(3) interface joining commencement, the s 5B(11) offence and the provider/employee identity record. Regressions cover provider success and employee/provider identity substitution. Exact-head CI pending.
