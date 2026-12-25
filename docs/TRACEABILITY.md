@@ -2892,3 +2892,6 @@ The four affidavit routes named in s 5B(11)(b) now have source-record joins in L
 - s 5B(6)(c): `Section5BAdditionalEvidenceAffidavitSourceLinked` binds Form 26 affidavit/deponent to the Form 25 request and Regulation 32 service event.
 
 Each route has positive and negative cross-model regression cases. Verification remains pending exact-head CI; these are documentary continuity links, not findings of authenticity, truth or admissibility.
+
+
+The s 5B(1)(b) route-context, affidavit and court-record copies are aligned to the source bundle's section 4 application, prescribed direction, service event and provider. The s 5B(3)(b) application/decision source join now also verifies affidavit artefact/deponent and service-event identity continuity across the application and court decision records. Verification remains pending exact-head CI.
