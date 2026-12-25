@@ -7004,3 +7004,8 @@ Added an identity-bound failure-to-furnish contract that links the provider name
 
 
 **Section 5B(11)(a) verification acceptance — 25 December 2026:** exact-head full CI [51837372543](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51837372543) passed for code head `90576f354a81a73c82ec4e1c08abcea491e249f2`. The provider/service/actor identity-bound s 17(3) route passed full Lean build and executable model inventory. U-028 remains open for source-document provenance, external calendar evidence and complete scenario assurance.
+
+
+## 25 December 2026 — Section 5B(11)(c) event identity
+
+Added an event-identity wrapper joining the original s 5B(6)(a) order/provider nexus to the s 17(3) removal-failure assessment. The wrapper checks the operative order identity, communication identity, provider identity and recipient continuity. A variation order must retain its original-order parent; a set-aside cannot qualify. Added positive original/variation and negative wrong-communication/provider/variation-parent regressions. Exact-head CI pending. Further refinement should make the issuance event itself a first-class typed record rather than detached evidence tokens.
