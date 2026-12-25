@@ -3936,6 +3936,101 @@ def Section5BRemovalOrderRegulation20LifecycleLinked
                 variation.operativeRemovalTermsIdentity =
                   link.actCommandEvent.assessedRemovalTermsIdentity))
 
+/-- Documentary source evidence for a court-issued removal order or
+variation instrument. The parent reference is absent for an original order
+and identifies the original order for a variation. Authenticity assessment
+is an explicit external evidence input; these identity fields do not prove
+that the court or judicial officer actually issued the instrument. -/
+structure Regulation20CourtInstrumentSourceEvidence where
+  sourceDocumentIdentity : Nat
+  sourceDocumentIdentityInCourtRecord : Nat
+  sourceArtifactIdentity : Nat
+  sourceArtifactIdentityInCourtRecord : Nat
+  instrumentIdentity : Nat
+  instrumentIdentityInCourtRecord : Nat
+  parentInstrumentIdentity : Option Nat
+  parentInstrumentIdentityInCourtRecord : Option Nat
+  communicationIdentity : Nat
+  communicationIdentityInCourtRecord : Nat
+  removalTermsIdentity : Nat
+  removalTermsIdentityInCourtRecord : Nat
+  issuingCourtIdentity : Nat
+  issuingCourtIdentityInCourtRecord : Nat
+  issuingJudicialOfficerIdentity : Nat
+  issuingJudicialOfficerIdentityInCourtRecord : Nat
+  sourceOriginRecorded : Prop
+  authenticityAssessmentRecorded : Prop
+  sourceArtifactMatchesCourtRecord : Prop
+  issuanceRecordMatchesCourtRecord : Prop
+
+def Regulation20CourtInstrumentSourceEvidenceLinked
+    (source : Regulation20CourtInstrumentSourceEvidence) : Prop :=
+  0 < source.sourceDocumentIdentity ∧
+  0 < source.sourceArtifactIdentity ∧
+  0 < source.instrumentIdentity ∧
+  0 < source.issuingCourtIdentity ∧
+  0 < source.issuingJudicialOfficerIdentity ∧
+  source.sourceDocumentIdentity = source.sourceDocumentIdentityInCourtRecord ∧
+  source.sourceArtifactIdentity = source.sourceArtifactIdentityInCourtRecord ∧
+  source.instrumentIdentity = source.instrumentIdentityInCourtRecord ∧
+  source.parentInstrumentIdentity = source.parentInstrumentIdentityInCourtRecord ∧
+  source.communicationIdentity = source.communicationIdentityInCourtRecord ∧
+  source.removalTermsIdentity = source.removalTermsIdentityInCourtRecord ∧
+  source.issuingCourtIdentity = source.issuingCourtIdentityInCourtRecord ∧
+  source.issuingJudicialOfficerIdentity =
+    source.issuingJudicialOfficerIdentityInCourtRecord ∧
+  source.sourceOriginRecorded ∧
+  source.authenticityAssessmentRecorded ∧
+  source.sourceArtifactMatchesCourtRecord ∧
+  source.issuanceRecordMatchesCourtRecord
+
+/-- Stronger provenance wrapper for the accepted Act/Regulation 20
+lifecycle. It binds the source original-order artifact to Form 23 and the
+Act issuance event, and, where a variation exists, binds its source artifact
+to Form 27, the same parent order and the operative terms. -/
+structure Section5BRemovalOrderRegulation20SourceProvenanceLink where
+  lifecycle : Section5BRemovalOrderRegulation20LifecycleLink
+  originalOrderSource : Regulation20CourtInstrumentSourceEvidence
+  variationOrderSource : Option Regulation20CourtInstrumentSourceEvidence
+
+def Section5BRemovalOrderRegulation20SourceProvenanceLinked
+    (link : Section5BRemovalOrderRegulation20SourceProvenanceLink) : Prop :=
+  Section5BRemovalOrderRegulation20LifecycleLinked link.lifecycle ∧
+  Regulation20CourtInstrumentSourceEvidenceLinked link.originalOrderSource ∧
+  link.originalOrderSource.parentInstrumentIdentity = none ∧
+  link.originalOrderSource.sourceArtifactIdentity =
+    link.lifecycle.form23Service.identityLink.orderArtifactIdentityInOrder ∧
+  link.originalOrderSource.instrumentIdentity =
+    link.lifecycle.actIssuanceEvent.orderIdentity ∧
+  link.originalOrderSource.communicationIdentity =
+    link.lifecycle.actIssuanceEvent.communicationIdentity ∧
+  link.originalOrderSource.removalTermsIdentity =
+    link.lifecycle.actIssuanceEvent.removalTermsIdentity ∧
+  (match link.lifecycle.form27VariationService with
+    | none => link.variationOrderSource = none
+    | some form27 =>
+        ∃ source,
+          link.variationOrderSource = some source ∧
+          Regulation20CourtInstrumentSourceEvidenceLinked source ∧
+          source.parentInstrumentIdentity =
+            some link.lifecycle.actIssuanceEvent.orderIdentity ∧
+          source.sourceArtifactIdentity =
+            form27.identityLink.variationArtifactIdentityInOrder ∧
+          source.instrumentIdentity =
+            form27.identityLink.variationOrderIdentity ∧
+          source.communicationIdentity =
+            form27.identityLink.communicationIdentityInVariationOrder ∧
+          source.removalTermsIdentity =
+            form27.identityLink.operativeRemovalTermsIdentity ∧
+          source.issuingCourtIdentity =
+            link.originalOrderSource.issuingCourtIdentity)
+
+theorem section5b_removal_order_source_provenance_preserves_lifecycle
+    (link : Section5BRemovalOrderRegulation20SourceProvenanceLink)
+    (h : Section5BRemovalOrderRegulation20SourceProvenanceLinked link) :
+    Section5BRemovalOrderRegulation20LifecycleLinked link.lifecycle :=
+  h.1
+
 /-- The composite lifecycle projects the s 17(3) removal-failure offence
 only when the Act event, actual Form 23 service, Form 24 challenge and (if
 varied) Form 27 instrument/service all retain their common identities. -/
