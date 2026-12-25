@@ -7587,3 +7587,10 @@ The corrected source fixtures and no-order route passed exact-head full CI [5186
 ### Accepted Regulations 35–37 semantic regression coverage — 26 December 2026
 
 Exact-head full CI [51862966106](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51862966106) passed, including model inventory. Regulation 35 now has negative coverage for missing complainant coverage and omission of the Legal Aid Regulations 2017 import; Regulation 36 has both the mandatory preservation case and the no-corresponding-act case; Regulation 37's commencement date remains fixed at 14 April 2023. The Regulations 21–37 semantic/provenance coverage pass is now complete at the current bounded scope, with Regulations 21–22 operational source evidence still outstanding.
+
+
+### Regulations 21–22 operational provenance extension — 26 December 2026
+
+The existing Reg 21 source model has been extended rather than duplicated. It now links actual list/version and website capture to repository publication evidence; the delivered list/version and sender/recipient identities; the email artifact or hand-delivery acknowledgement; conditional provider-change notice and changed-particulars identity; published amendment identity; and evidence that list content matches the Act s 5B(8) particulars. The source predicate preserves the existing Act-linked Regulation21ProviderListJoin.
+
+Reg 22 now has a detailed Form 28 source join binding the refund order, State payment order and actual State payment documents/artifacts/records, case/application/provider identities, amount in cents, decision and recipient. Optional actual refund-payment evidence must match the order; no-refund-to-State explicitly forbids a fabricated refund transaction. Existing Regulation22RefundSourceEvidence remains available as the base source packet. Code heads `8f58225`, `dd21ee2`, `3ba6b17`, `d022c87`, `8016a45`, `b180e06`, `cd816c9`, `021235d`, `11bb930`, `244c150` and follow-up `9767fd0`, `64a9abb`, `65a0655` are in the current verification sequence. Exact-head runs `51864175572` through `51864326924` are running; no acceptance is claimed yet.
