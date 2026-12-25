@@ -7378,3 +7378,7 @@ Run [51856366862](https://github.com/zharia/legal-za-domestic-violence-act/actio
 - Replaced brittle `decide` calls for `ProviderInformationDeadline.Valid` with explicit simplification of its definition.
 
 Code head `794f74bee7ea8337c172f8fc0b835d80d8d1574b`; exact-head CI [51856743954](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51856743954) queued. No acceptance until executable inventory passes.
+
+### s 5B extension verification — second proof correction set (26 December 2026)
+
+The exact-head run [51856743954](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51856743954) passed the module build but left three inventory proof obligations: the extension theorem omitted the positive lower bound already required by `Section5BExtensionPermitted`; the composite extension source proof needed the calendar-verified fixture unfolded to discharge the non-cancelled condition; and the two-day extension day-eight failure regression needed the underlying failure fixture unfolded to expose the same condition. Added the positive lower bound and explicit fixture reductions. Code head `5580fe5ae656b2d84d723f422286bb807b22401b`; exact-head CI pending.
