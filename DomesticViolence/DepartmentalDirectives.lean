@@ -406,7 +406,7 @@ theorem section18b_adult_service_class_excludes_child
     (age : Nat) (hChild : IsChild age) :
     ¬ link.classDefinition age := by
   intro hAdult
-  exact hChild ((h.2 age).1 hAdult)
+  exact ((h.2 age).1 hAdult) hChild
 
 /-- Responder classes expressly named in s 18B(2)(d). -/
 inductive Section18BSceneResponder

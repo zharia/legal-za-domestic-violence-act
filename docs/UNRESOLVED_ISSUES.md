@@ -1100,3 +1100,7 @@ The class-specific protective-handling refinement was applied to the earlier dis
 The first child/older-person class-link inventory attempt found that both new link fixtures referenced section18bTestOperationalContent before its declaration. Each class-link fixture now supplies its own explicit vulnerable-service record, avoiding a forward reference while retaining the same six positive class/service conditions. Exact-head CI pending.
 
 **U-003 interpretive refinement — section 18B(2)(c), 25 December 2026:** the adult service class is explicitly modelled as the complement of the DVA under-18 child class. The subsection does not separately define "adult"; the derived boundary is recorded for independent legal review. Boundary tests accept age 18 and exclude age 17. Exact-head full CI pending. Source: `source/section-18b-2-c-adult-service-class-definition-2026-12-25.md`.
+
+## Adult-class exclusion proof correction — 25 December 2026
+
+The first adult-class CI run caught an argument-order error in the theorem excluding a child from the derived adult class. The equivalence yields a proof of not-IsChild from an adult-class assumption; that negation must be applied to the child proof. The theorem now applies the two propositions in the correct order. Exact-head CI pending.

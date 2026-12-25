@@ -2483,3 +2483,7 @@ The first child/older-person class-link inventory attempt found that both new li
 ## Section 18B(2)(c) — adult class traceability (25 December 2026)
 
 Section18BAdultServiceClassDefinitionLinkedCompliant equates the adult service class with the complement of IsChild. The DVA child definition supplies the under-18 boundary; this is a derived interpretation exposed for review, not a separately enacted adult definition. Source: `source/section-18b-2-c-adult-service-class-definition-2026-12-25.md`. Exact-head full CI pending.
+
+## Adult-class exclusion proof correction — 25 December 2026
+
+The first adult-class CI run caught an argument-order error in the theorem excluding a child from the derived adult class. The equivalence yields a proof of not-IsChild from an adult-class assumption; that negation must be applied to the child proof. The theorem now applies the two propositions in the correct order. Exact-head CI pending.

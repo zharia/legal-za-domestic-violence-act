@@ -2416,3 +2416,7 @@ The first child/older-person class-link inventory attempt found that both new li
 ## Section 18B(2)(c) — adult service-class boundary (25 December 2026)
 
 Added an explicit adult-class link derived as the complement of the DVA under-18 child class. The Act does not separately define "adult" in this subsection; the derivation is marked for legal review. Regressions establish age 18 inclusion and age 17 exclusion. Exact-head full CI pending. Source: `source/section-18b-2-c-adult-service-class-definition-2026-12-25.md`.
+
+## Adult-class exclusion proof correction — 25 December 2026
+
+The first adult-class CI run caught an argument-order error in the theorem excluding a child from the derived adult class. The equivalence yields a proof of not-IsChild from an adult-class assumption; that negation must be applied to the child proof. The theorem now applies the two propositions in the correct order. Exact-head CI pending.
