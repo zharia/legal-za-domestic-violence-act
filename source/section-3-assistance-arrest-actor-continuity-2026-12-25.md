@@ -24,3 +24,16 @@ Regression projections establish that a compliant assistance link entails one of
 ## Limits retained
 
 The Criminal Procedure Act peace-officer qualification remains an external evidenced input. The model does not formalise general CPA arrest powers, arrest execution, custody, bail, use-of-force outside section 3A, or the operational detail of section 18B. Source/commencement assurance and independent South African legal review remain open. The code change is not accepted until exact-head CI, including executable model inventory, passes.
+
+
+## Follow-on audit — incident continuity (25 December 2026)
+
+The first cross-record join closed officer identity but left a second correlation gap: the same officer can attend multiple domestic-violence incidents. A matching officer token therefore does not establish that a section 3(3) assistance record responds to the incident grounding the subsection (1) or (2) arrest route.
+
+The current source text expressly describes the subsection (3) officer as one contemplated in subsection (1) or (2) who responds to an incident of domestic violence. The model now gives both `Section3ArrestFacts` and `Section3AssistanceFacts` an optional incident-correlation token. The composite link requires a present token on each record and equality between them, in addition to the existing same-officer join and either arrest route. Missing tokens do not silently match: `none` is not accepted as an incident identity.
+
+Added projection and negative regression theorems for incident continuity. These are correlation keys within the formal model; they do not prove that a real-world event record is accurate or that two reports concern the same occurrence. The statutory wording does not prescribe a technical incident identifier, so this is a traceability requirement for the model, not a claim that the Act mandates a particular identifier scheme.
+
+**Primary source:** Act 116 of 1998, s 3(1)–(3), as substituted by Act 14 of 2021 s 5, effective 14 April 2023. The official Justice consolidation states the separate discretionary and mandatory arrest thresholds and the subsection (3) cross-reference to a peace officer contemplated in either route. See https://justice.gov.za/legislation/acts/1998-116.pdf and https://www.justice.gov.za/legislation/acts/2021-014.pdf.
+
+**Verification status:** code changes committed directly to `main`; exact-head full CI must pass before acceptance.
