@@ -34,3 +34,8 @@ These are offence-event and identity correlations. They do not determine common-
 ## Publisher and non-complying actor identity continuity
 
 The s 17(1)(b) publication event now records the publisher identity, and the offence link requires the charged publisher identity to match it. The s 17(1)(c) breach event now records the non-complying person, and the offence link requires the charged actor to match that event identity. Positive fixtures retain the same actor; negative regressions reject publisher and non-complying-person substitutions. Exact-head CI pending.
+
+
+## Section 17(1)(b)-(c) charged actor identity — accepted
+
+Exact-head full CI [51761851311](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51761851311) passed for code head `7a169f81bf902f1ff8ecf8a5fb9935787b62fdc3`, including the full Lean build and executable model inventory. The publication offence now binds the charged publisher to the publication event; the direction-breach offence binds the charged actor to the person recorded in the actual non-compliance event. Both identity-substitution regressions passed.
