@@ -3164,3 +3164,6 @@ Regulation 21/22 source-model reconciliation baseline passed `51865815667`. Addi
 
 
 Regulation 21 no-change route and absent-notice branch passed `51865914090`. Regulation 22 actual refund payment now requires both record and artifact identities; negative regressions added and awaiting CI.
+
+
+Regulation 22 distinguishes order issuance from actual refund payment. A not-yet-paid order carries no payment transaction/receipt identities or payment provenance flags; positive and negative regressions added, CI pending.
