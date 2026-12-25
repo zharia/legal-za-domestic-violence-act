@@ -1742,3 +1742,76 @@ theorem third_party_outsider_link_requires_all_six_routes
 
 
 end DomesticViolenceAct
+
+
+namespace DomesticViolenceAct
+
+/-! ## Section 1: respondent use of a third-party actor — cross-definition join
+
+The respondent definition's third-party-use limb and the third-party-actor
+definition are separate statutory tests. This composition binds them to the
+same respondent, complainant and actor, while retaining the independently
+typed outsider-status evidence and respondent/actor involvement alternatives.
+-/
+
+/-- A respondent's reliance on a third-party actor is joined to the
+third-party actor's own definition assessment. The respondent link retains
+the evidence-backed domestic relationship; the attribution link retains the
+actor's outsider status, respondent involvement and commission/aiding
+alternatives. -/
+structure RespondentThirdPartyAttributionLink where
+  respondentRelationshipLink : RespondentDefinitionRelationshipLink
+  attributionOutsiderLink : ThirdPartyAttributionOutsiderLink
+
+/-- The composite route is available only where the respondent definition
+selects the third-party-use limb and the linked attribution identifies that
+same respondent and complainant. -/
+def RespondentThirdPartyAttributionLinked
+    (link : RespondentThirdPartyAttributionLink) : Prop :=
+  RespondentDefinitionRelationshipLinked link.respondentRelationshipLink ∧
+  link.respondentRelationshipLink.assessment.usedOrAllegedlyUsedThirdPartyActor ∧
+  link.attributionOutsiderLink.attribution.respondent =
+    link.respondentRelationshipLink.assessment.person ∧
+  link.attributionOutsiderLink.complainantIdentity =
+    link.respondentRelationshipLink.assessment.relationship.complainant ∧
+  ThirdPartyAttributionOutsiderLinked link.attributionOutsiderLink
+
+theorem respondent_third_party_attribution_requires_selected_use_limb
+    (link : RespondentThirdPartyAttributionLink)
+    (h : RespondentThirdPartyAttributionLinked link) :
+    link.respondentRelationshipLink.assessment.usedOrAllegedlyUsedThirdPartyActor :=
+  h.2.1
+
+theorem respondent_third_party_attribution_requires_same_respondent
+    (link : RespondentThirdPartyAttributionLink)
+    (h : RespondentThirdPartyAttributionLinked link) :
+    link.attributionOutsiderLink.attribution.respondent =
+      link.respondentRelationshipLink.assessment.person :=
+  h.2.2.1
+
+theorem respondent_third_party_attribution_requires_same_complainant
+    (link : RespondentThirdPartyAttributionLink)
+    (h : RespondentThirdPartyAttributionLinked link) :
+    link.attributionOutsiderLink.complainantIdentity =
+      link.respondentRelationshipLink.assessment.relationship.complainant :=
+  h.2.2.2.1
+
+theorem respondent_third_party_attribution_rejects_wrong_respondent
+    (link : RespondentThirdPartyAttributionLink)
+    (hMismatch :
+      link.attributionOutsiderLink.attribution.respondent ≠
+        link.respondentRelationshipLink.assessment.person) :
+    ¬ RespondentThirdPartyAttributionLinked link := by
+  intro h
+  exact hMismatch h.2.2.1
+
+theorem respondent_third_party_attribution_rejects_wrong_complainant
+    (link : RespondentThirdPartyAttributionLink)
+    (hMismatch :
+      link.attributionOutsiderLink.complainantIdentity ≠
+        link.respondentRelationshipLink.assessment.relationship.complainant) :
+    ¬ RespondentThirdPartyAttributionLinked link := by
+  intro h
+  exact hMismatch h.2.2.2.1
+
+end DomesticViolenceAct
