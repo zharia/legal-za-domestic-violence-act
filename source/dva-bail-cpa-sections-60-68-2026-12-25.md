@@ -1,7 +1,7 @@
 # DVA-related bail interfaces — Criminal Procedure Act sections 60 and 68
 
 **Date:** 25 December 2026  
-**Status:** Lean model and regression fixtures committed on `main`; exact-head CI [6694 / 51793396603](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51793396603) is in progress.
+**Status:** exact-head full CI [6694 / 51793396603](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51793396603) passed for code head `fdbc79551c72abd67a69f14ae4420ea35d6f5f3f`.
 
 ## Primary source
 
