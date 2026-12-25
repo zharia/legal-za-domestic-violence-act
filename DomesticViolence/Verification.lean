@@ -18297,6 +18297,119 @@ def regulation28ValidIntegratedNotice : Regulation28IntegratedNotice :=
       noticeIdentityInDuplicate := 284 }
     warrant := regulation28ValidWarrant }
 
+def regulation28ValidNoticeSource : Regulation28NoticeSourceEvidence :=
+  { noticeDocumentIdentity := 28001
+    noticeDocumentIdentityInDocket := 28001
+    noticeArtifactIdentity := 28002
+    noticeArtifactIdentityInDocket := 28002
+    duplicateNoticeDocumentIdentity := 28003
+    duplicateNoticeDocumentIdentityInCourtRecord := 28003
+    duplicateNoticeArtifactIdentity := 28004
+    duplicateNoticeArtifactIdentityInCourtRecord := 28004
+    handingCertificateDocumentIdentity := 28005
+    handingCertificateArtifactIdentity := 28006
+    explanationCertificateDocumentIdentity := 28007
+    explanationCertificateArtifactIdentity := 28008
+    noticeIdentity := 284
+    noticeIdentityInICMS := 284
+    noticeIdentityInDocket := 284
+    noticeIdentityInClerkCopy := 284
+    noticeIdentityInDuplicate := 284
+    caseIdentity := 280
+    caseIdentityInNotice := 280
+    caseIdentityInDocket := 280
+    caseIdentityInClerkCopy := 280
+    respondentIdentity := 281
+    respondentIdentityInNotice := 281
+    respondentIdentityInHandingCertificate := 281
+    respondentIdentityInDuplicateNotice := 281
+    policeMemberIdentity := 282
+    policeMemberIdentityInHandingCertificate := 282
+    policeMemberIdentityInExplanationCertificate := 282
+    hearingIdentity := 283
+    hearingIdentityInNotice := 283
+    hearingIdentityInDocket := 283
+    icmsCaptureRecordIdentity := 28010
+    prosecutorDocketFilingRecordIdentity := 28011
+    clerkCopyDispatchRecordIdentity := 28012
+    duplicateNoticeRecordIdentity := 28013
+    hearingDay := 20261230
+    docketFilingDay := 20261229
+    noticeSourceOriginRecorded := True
+    noticeAuthenticityAssessmentRecorded := True
+    duplicateNoticeSourceOriginRecorded := True
+    duplicateNoticeAuthenticityAssessmentRecorded := True
+    handingCertificateSourceOriginRecorded := True
+    handingCertificateAuthenticityAssessmentRecorded := True
+    explanationCertificateSourceOriginRecorded := True
+    explanationCertificateAuthenticityAssessmentRecorded := True
+    icmsCaptureSourceOriginRecorded := True
+    docketFilingSourceOriginRecorded := True
+    clerkCopyDispatchSourceOriginRecorded := True
+    noticeArtifactMatchesDocket := True
+    duplicateNoticeArtifactMatchesCourtRecord := True
+    handingCertificateMatchesNoticeAndRespondent := True
+    explanationCertificateMatchesPoliceMember := True
+    duplicateNoticeShowsOriginalHandedToRespondent := True
+    duplicateNoticeShowsFailureToAppear := True
+    duplicateNoticeShowsFailureToRemain := False }
+
+example : Regulation28NoticeSourceEvidenceLinked
+    regulation28ValidIntegratedNotice regulation28ValidNoticeSource := by
+  simp [Regulation28NoticeSourceEvidenceLinked,
+    Regulation28IntegratedNoticeCompliant, Regulation28Compliant,
+    Regulation28Form36ContentComplete, Regulation28IdentityLinked,
+    Regulation28WarrantIssueLawful, Regulation28WarrantGatewaySatisfied,
+    regulation28ValidIntegratedNotice, regulation28ValidNotice,
+    regulation28ValidForm36, regulation28ValidWarrant,
+    regulation28ValidNoticeSource]
+
+example : ¬ Regulation28NoticeSourceEvidenceLinked
+    regulation28ValidIntegratedNotice
+    { regulation28ValidNoticeSource with noticeArtifactIdentityInDocket := 999 } := by
+  simp [Regulation28NoticeSourceEvidenceLinked,
+    Regulation28IntegratedNoticeCompliant, Regulation28Compliant,
+    Regulation28Form36ContentComplete, Regulation28IdentityLinked,
+    Regulation28WarrantIssueLawful, Regulation28WarrantGatewaySatisfied,
+    regulation28ValidIntegratedNotice, regulation28ValidNotice,
+    regulation28ValidForm36, regulation28ValidWarrant,
+    regulation28ValidNoticeSource]
+
+example : ¬ Regulation28NoticeSourceEvidenceLinked
+    regulation28ValidIntegratedNotice
+    { regulation28ValidNoticeSource with docketFilingDay := 20261231 } := by
+  simp [Regulation28NoticeSourceEvidenceLinked,
+    Regulation28IntegratedNoticeCompliant, Regulation28Compliant,
+    Regulation28Form36ContentComplete, Regulation28IdentityLinked,
+    Regulation28WarrantIssueLawful, Regulation28WarrantGatewaySatisfied,
+    regulation28ValidIntegratedNotice, regulation28ValidNotice,
+    regulation28ValidForm36, regulation28ValidWarrant,
+    regulation28ValidNoticeSource]
+
+example : ¬ Regulation28NoticeSourceEvidenceLinked
+    regulation28ValidIntegratedNotice
+    { regulation28ValidNoticeSource with
+      respondentIdentityInHandingCertificate := 999 } := by
+  simp [Regulation28NoticeSourceEvidenceLinked,
+    Regulation28IntegratedNoticeCompliant, Regulation28Compliant,
+    Regulation28Form36ContentComplete, Regulation28IdentityLinked,
+    Regulation28WarrantIssueLawful, Regulation28WarrantGatewaySatisfied,
+    regulation28ValidIntegratedNotice, regulation28ValidNotice,
+    regulation28ValidForm36, regulation28ValidWarrant,
+    regulation28ValidNoticeSource]
+
+example : ¬ Regulation28NoticeSourceEvidenceLinked
+    regulation28ValidIntegratedNotice
+    { regulation28ValidNoticeSource with
+      duplicateNoticeShowsFailureToAppear := False } := by
+  simp [Regulation28NoticeSourceEvidenceLinked,
+    Regulation28IntegratedNoticeCompliant, Regulation28Compliant,
+    Regulation28Form36ContentComplete, Regulation28IdentityLinked,
+    Regulation28WarrantIssueLawful, Regulation28WarrantGatewaySatisfied,
+    regulation28ValidIntegratedNotice, regulation28ValidNotice,
+    regulation28ValidForm36, regulation28ValidWarrant,
+    regulation28ValidNoticeSource]
+
 example : Regulation28IntegratedNoticeCompliant
     regulation28ValidIntegratedNotice := by
   simp [Regulation28IntegratedNoticeCompliant, Regulation28Compliant,
