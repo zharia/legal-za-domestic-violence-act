@@ -264,6 +264,12 @@ theorem section17_section8_affidavit_offence_requires_complainant_maker
     link.affidavitMakerIdentity = link.complainantIdentity :=
   h.2.2.2.2
 
+/-- Act 14 of 2021's replacement section 17(2)-(4) commenced on
+14 April 2023. Shared gate for the three inserted offence/penalty routes. -/
+def Section17Subsections2to4Applicable
+    (date : Section17EffectiveDate) : Prop :=
+  ¬ LegalDateBefore date ⟨2023,4,14⟩
+
 /-- Section 17(2): the section 5A(3) witness offence. -/
 def Section17WitnessOffence (f : Section5AWitnessDutyFacts) : Prop :=
   Section5AWitnessOffence f
@@ -794,10 +800,6 @@ def Section17VersionedPenaltyAllowed
   (¬ LegalDateBefore f.offenceDate ⟨2023,4,14⟩ ∧
     Section17PenaltyMatches f.penalty
       (Section17AmendedPenaltyForParagraph f.paragraph f.convictionHistory))
-
-def Section17Subsections2to4Applicable
-    (date : Section17EffectiveDate) : Prop :=
-  ¬ LegalDateBefore date ⟨2023,4,14⟩
 
 theorem section17_original_false_statement_affidavit_route
     (f : Section17OriginalFalseStatementFacts)
