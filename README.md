@@ -1540,3 +1540,8 @@ The B1 nested-source and locator ledgers now mark 15 additional section 1 units 
 
 
 **Accepted verification:** exact-head full CI [51772188889](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51772188889) passed for code head `c71f72ac834256b451846183d72eaec548761004`, including the executable model inventory. This accepts the economic-abuse fixture correction and respondent/third-party attribution identity composition. It does not close the remaining B1, B2, A1/A2 or legal-review gates.
+
+
+## Verified formalisation milestone — 25 December 2026
+
+The combined code head `67a95ffc0d7e9756c59c4a2662b14e9f371fbbaf` passed full Lean CI and executable model inventory in [run 51771861073](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51771861073). The B1 nested source-unit register now contains 678 unique IDs after 57 provisional duplicates were removed; the locator ledger contains 663 rows. The Act remains open for source-to-semantics reconciliation, external instrument and commencement checks, B2 element/cross-reference completion and independent legal review.
