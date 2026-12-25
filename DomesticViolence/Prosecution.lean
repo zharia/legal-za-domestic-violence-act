@@ -54,6 +54,37 @@ def Section18AggravatingFacts.WeaponThreatEvidenceQualified
     (f : Section18AggravatingFacts) : Prop :=
   ∀ evidence, f.weaponThreatEvidence = some evidence → IsDvaWeapon evidence
 
+/-- A complainant- or related-person weapon threat in the section 18(1)(ii)
+branch must carry evidence classified by the DVA section 1 weapon definition. -/
+theorem section18_weapon_threat_requires_dva_weapon
+    (f : Section18AggravatingFacts)
+    (hThreat : f.complainantThreatenedWithWeapon ∨
+      f.relatedPersonThreatenedWithWeapon.isSome)
+    (hLinked : f.WeaponThreatDefinitionLinked)
+    (hQualified : f.WeaponThreatEvidenceQualified) :
+    ∃ evidence, f.weaponThreatEvidence = some evidence ∧ IsDvaWeapon evidence := by
+  have hSome : f.weaponThreatEvidence.isSome := hLinked.mp hThreat
+  cases hEvidence : f.weaponThreatEvidence with
+  | none => simp [hEvidence] at hSome
+  | some evidence => exact ⟨evidence, hEvidence, hQualified evidence hEvidence⟩
+
+/-- A typed section 1 weapon record cannot be attached to a section 18
+weapon-threat branch when neither the complainant nor a related person was
+threatened with a weapon. -/
+theorem section18_no_weapon_threat_no_dva_weapon_evidence
+    (f : Section18AggravatingFacts)
+    (hNoThreat : ¬ (f.complainantThreatenedWithWeapon ∨
+      f.relatedPersonThreatenedWithWeapon.isSome))
+    (hLinked : f.WeaponThreatDefinitionLinked) :
+    f.weaponThreatEvidence = none := by
+  cases hEvidence : f.weaponThreatEvidence with
+  | none => rfl
+  | some evidence =>
+      have hThreat : f.complainantThreatenedWithWeapon ∨
+          f.relatedPersonThreatenedWithWeapon.isSome :=
+        hLinked.mpr (by simp [hEvidence])
+      exact False.elim (hNoThreat hThreat)
+
 structure Section18ProtectedProsecution where
   offenceClass : Section18OffenceClass
   /-- Identity of the complainant against whom the related-person definition
