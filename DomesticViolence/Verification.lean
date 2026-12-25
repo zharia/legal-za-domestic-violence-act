@@ -30579,6 +30579,8 @@ def regulation21ValidProviderListSource : Regulation21ProviderListSourceEvidence
   { listDocumentIdentity := 211
     listArtifactIdentity := 2101
     listVersionIdentity := 4
+    listSourceOriginRecorded := True
+    listAuthenticityAssessmentRecorded := True
     websiteIdentity := 70
     publishingCommunicationsDGIdentity := 70
     publicationCaptureIdentity := 2102
