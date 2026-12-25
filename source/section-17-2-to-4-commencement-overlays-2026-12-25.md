@@ -28,3 +28,8 @@ The first CI attempt exposed a Lean declaration-order issue: the shared commence
 A subsequent compile attempt showed that the shared date comparator and date structure were also declared below the new wrapper layer. Those date definitions have now been moved alongside the commencement gate, before all consumers. This is declaration ordering only; the date representation and 14 April 2023 boundary are unchanged.
 
 The date structure and comparison functions are now physically placed before the commencement helper and all three wrappers. The prior run still failed because the first relocation had left those definitions below their consumers; this corrected move addresses that precise dependency ordering. Exact-head verification pending.
+
+
+## Regression namespace correction
+
+The full Lean build passed, but the executable regression module then exposed a namespace placement error: the newly appended tests were outside `DomesticViolenceAct`, while the offence definitions live inside it. Reopened the correct namespace around the entire s 17(2)–(4) regression block and closed it at EOF. No offence semantics were changed. Exact-head CI for this correction is pending.
