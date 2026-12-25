@@ -13263,6 +13263,37 @@ example : ¬ DomesticViolenceDefinitionQualifies
 
 
 
+
+/-! Regulation 25 source records are distinct events, not three labels for
+one reused record. -/
+
+example : ¬ Regulation25WarrantSourceEvidenceLinked
+    regulation25ValidWarrantJoin
+    { regulation25ValidWarrantSource with
+      repositoryUploadRecordIdentity := 25006 } := by
+  simp [Regulation25WarrantSourceEvidenceLinked,
+    Regulation25WarrantJoinCompliant, Regulation25WarrantIdentityLinked,
+    Regulation25Compliant, regulation25ValidWarrantJoin,
+    regulation25ValidWarrantIssue, regulation25ValidWarrantSource]
+
+example : ¬ Regulation25WarrantSourceEvidenceLinked
+    regulation25ValidWarrantJoin
+    { regulation25ValidWarrantSource with
+      policeSubmissionRecordIdentity := 25006 } := by
+  simp [Regulation25WarrantSourceEvidenceLinked,
+    Regulation25WarrantJoinCompliant, Regulation25WarrantIdentityLinked,
+    Regulation25Compliant, regulation25ValidWarrantJoin,
+    regulation25ValidWarrantIssue, regulation25ValidWarrantSource]
+
+example : ¬ Regulation25WarrantSourceEvidenceLinked
+    regulation25ValidWarrantJoin
+    { regulation25ValidWarrantSource with
+      policeSubmissionRecordIdentity := 25007 } := by
+  simp [Regulation25WarrantSourceEvidenceLinked,
+    Regulation25WarrantJoinCompliant, Regulation25WarrantIdentityLinked,
+    Regulation25Compliant, regulation25ValidWarrantJoin,
+    regulation25ValidWarrantIssue, regulation25ValidWarrantSource]
+
 end DomesticViolenceAct
 
 
