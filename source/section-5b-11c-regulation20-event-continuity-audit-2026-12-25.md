@@ -74,3 +74,8 @@ Further regressions were then added for the original-order/no-challenge route, o
 ## Provider challenge / good-cause continuity
 
 The Act-side typed variation event also now carries `Section5BRemovalChallengeProviderIdentityLink`. The variation route requires an actual provider application, the original-order service/provider identity, the fourteen-day and prescribed-affidavit conditions, court consideration, a court-determined good-cause finding and provider notification of the outcome. The provider applicant must remain the same provider that received the original order. Regressions include a late application and absence of a good-cause finding. This remains distinct from the Regulation 20/Form 24/Form 27 cross-module record join described above; both layers must hold.
+
+
+## Remaining content-identity gap
+
+Form 23's prescribed field inventory distinguishes communication/link identification from the removal/disable-access instruction and required action/compliance time. The composite currently binds the Form 23 communication identity to the Act issuance event, but the Form 23 identity link does not yet carry a distinct removal-terms identity. Add that identity and require it to match the Act issuance event's original removal-term identity. This is necessary to prove that the Form 23 instrument being served contains the same operative instruction as the Act-side offence model; order-number and communication identity alone are not sufficient. The Form 27 variation route already binds a separate operative-removal-terms identity to the Act variation.
