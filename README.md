@@ -1607,3 +1607,6 @@ The CPA s 60 interface now includes DVA protection-order disclosure in bail proc
 
 
 The DVA-related CPA s 60 bail safeguards passed exact-head full CI [51793100955](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51793100955). A separate urgent CPA s 68(2) route for DVA protection-order contravention and non-disclosure has since been added; its exact-head CI is pending. See the [s 68(2) source note](source/cpa-section-68-2-urgent-dva-bail-cancellation-2026-12-25.md).
+
+
+**Bail affordability:** CPA s 60(2B) is now modelled, including the separate ability-to-pay inquiry and non-monetary / guarantee alternatives. Exact-head CI is pending; see [the bail source note](source/dva-bail-cpa-sections-60-68-2026-12-25.md).
