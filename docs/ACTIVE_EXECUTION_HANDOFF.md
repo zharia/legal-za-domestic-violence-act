@@ -1433,3 +1433,8 @@ Run [51854233211](https://github.com/zharia/legal-za-domestic-violence-act/actio
 ### Response-time proof correction — calendar-verified wrapper unfolding (25 December 2026)
 
 Run [51854539506](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51854539506) passed module build but left the timeliness proof open because the outer calendar-verified failure fixture was not unfolded to its calendar fixture. Added `section5BCalendarVerifiedFailureFixture` to the simp set. Code head `f30df15165eef57571391293fdfb5fcd9396ee74`; exact-head CI pending.
+
+
+## Response-time/calendar provenance accepted — 25 December 2026
+
+Exact-head full CI [51854827630](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51854827630) passed for `f30df15165eef57571391293fdfb5fcd9396ee74`, including executable inventory. The Form 18 timestamp/calendar link now ties response date to the same service-date anchor and derives the five-day default or valid-extension ten-day result. Late furnishing is represented as late, not as a cure. The Form 19/Form 22 source types and extension/cancellation wrapper compile, but their scenario fixtures/proofs remain to be added and verified.
