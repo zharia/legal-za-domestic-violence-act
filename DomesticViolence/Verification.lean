@@ -30127,7 +30127,10 @@ def section3TestCPA50PostArrestFacts : CPA50PostArrestProcedureFacts :=
       courtTermsProper := False
       courtTermsConsistentWithAct := False
       insufficientInformationOrEvidenceForDecision := False
-      prosecutorInformedCourtOfReferralForSection60_11AConfirmation := False }
+      prosecutorInformedCourtOfReferralForSection60_11AConfirmation := False
+      stateNeedsOpportunityToProcureMaterialEvidenceAtRiskOfLoss := False
+      stateNeedsOpportunityToPerformSection37Functions := False
+      postponementNecessaryInInterestsOfJustice := False }
     courtDeadline := {
       minutesFromArrestToCourt := 2880
       broughtAsSoonAsReasonablyPossible := True
@@ -30641,7 +30644,10 @@ example : CPA50BailPostponementCompliant
       courtTermsProper := True
       courtTermsConsistentWithAct := True
       insufficientInformationOrEvidenceForDecision := True
-      prosecutorInformedCourtOfReferralForSection60_11AConfirmation := False } := by
+      prosecutorInformedCourtOfReferralForSection60_11AConfirmation := False
+      stateNeedsOpportunityToProcureMaterialEvidenceAtRiskOfLoss := False
+      stateNeedsOpportunityToPerformSection37Functions := False
+      postponementNecessaryInInterestsOfJustice := False } := by
   simp [CPA50BailPostponementCompliant]
 
 /-- The alternative s 50(6)(d) ground is the prosecutor's notice of referral
@@ -30655,6 +30661,46 @@ example : CPA50BailPostponementCompliant
       prosecutorInformedCourtOfReferralForSection60_11AConfirmation := True } := by
   simp [CPA50BailPostponementCompliant]
 
+/-- The State may seek the postponement to preserve material evidence
+that may be lost if bail is granted. -/
+example : CPA50BailPostponementCompliant
+    { bailProceedingsPostponed := True
+      postponementPeriodDays := 7
+      courtTermsProper := True
+      courtTermsConsistentWithAct := True
+      insufficientInformationOrEvidenceForDecision := False
+      prosecutorInformedCourtOfReferralForSection60_11AConfirmation := False
+      stateNeedsOpportunityToProcureMaterialEvidenceAtRiskOfLoss := True
+      stateNeedsOpportunityToPerformSection37Functions := False
+      postponementNecessaryInInterestsOfJustice := False } := by
+  simp [CPA50BailPostponementCompliant]
+
+/-- The State may seek the postponement to perform the functions in CPA s 37. -/
+example : CPA50BailPostponementCompliant
+    { bailProceedingsPostponed := True
+      postponementPeriodDays := 7
+      courtTermsProper := True
+      courtTermsConsistentWithAct := True
+      insufficientInformationOrEvidenceForDecision := False
+      prosecutorInformedCourtOfReferralForSection60_11AConfirmation := False
+      stateNeedsOpportunityToProcureMaterialEvidenceAtRiskOfLoss := False
+      stateNeedsOpportunityToPerformSection37Functions := True
+      postponementNecessaryInInterestsOfJustice := False } := by
+  simp [CPA50BailPostponementCompliant]
+
+/-- The court may postpone where it is necessary in the interests of justice. -/
+example : CPA50BailPostponementCompliant
+    { bailProceedingsPostponed := True
+      postponementPeriodDays := 7
+      courtTermsProper := True
+      courtTermsConsistentWithAct := True
+      insufficientInformationOrEvidenceForDecision := False
+      prosecutorInformedCourtOfReferralForSection60_11AConfirmation := False
+      stateNeedsOpportunityToProcureMaterialEvidenceAtRiskOfLoss := False
+      stateNeedsOpportunityToPerformSection37Functions := False
+      postponementNecessaryInInterestsOfJustice := True } := by
+  simp [CPA50BailPostponementCompliant]
+
 /-- A postponement exceeding seven days at a time is invalid. -/
 example : ¬ CPA50BailPostponementCompliant
     { bailProceedingsPostponed := True
@@ -30662,7 +30708,10 @@ example : ¬ CPA50BailPostponementCompliant
       courtTermsProper := True
       courtTermsConsistentWithAct := True
       insufficientInformationOrEvidenceForDecision := True
-      prosecutorInformedCourtOfReferralForSection60_11AConfirmation := False } := by
+      prosecutorInformedCourtOfReferralForSection60_11AConfirmation := False
+      stateNeedsOpportunityToProcureMaterialEvidenceAtRiskOfLoss := False
+      stateNeedsOpportunityToPerformSection37Functions := False
+      postponementNecessaryInInterestsOfJustice := False } := by
   simp [CPA50BailPostponementCompliant]
 
 /-- A postponement without either operative statutory ground is invalid. -/
@@ -30672,7 +30721,10 @@ example : ¬ CPA50BailPostponementCompliant
       courtTermsProper := True
       courtTermsConsistentWithAct := True
       insufficientInformationOrEvidenceForDecision := False
-      prosecutorInformedCourtOfReferralForSection60_11AConfirmation := False } := by
+      prosecutorInformedCourtOfReferralForSection60_11AConfirmation := False
+      stateNeedsOpportunityToProcureMaterialEvidenceAtRiskOfLoss := False
+      stateNeedsOpportunityToPerformSection37Functions := False
+      postponementNecessaryInInterestsOfJustice := False } := by
   simp [CPA50BailPostponementCompliant]
 
 end DomesticViolenceAct
