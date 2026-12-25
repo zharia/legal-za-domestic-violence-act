@@ -7613,3 +7613,8 @@ The next inventory attempt isolated missing list-level source-origin and authent
 Exact-head run [51865815667](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51865815667) passed after removal of the duplicate Reg 22 model and completion of the Reg 21 list-level provenance fixture. The next Reg 21 no-change scenario and additional Reg 22 no-refund/source-identity regressions were added afterwards; those later heads remain subject to their own exact-head CI.
 
 Reg 22 now also has explicit tests for the no-refund-to-State outcome: no actual refund transaction/receipt is recorded, and fabricating one is rejected. Added negative tests for a Form 28 identity mismatch in the court record and a State-payment artifact mismatch in the payment record. Test commit `624417d7b329c3dcc92dbb94b3315baf483a1212`; exact-head CI pending.
+
+
+### Regulation 21 no-change route — CI passed; refund-payment evidence tightened
+
+Exact-head full CI [51865914090](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51865914090) passed, including the no-particulars-change route and rejection of an invented provider-change notice. The subsequent Reg 22 test increment rejects an observed refund payment that lacks either its payment record identity or its payment artifact identity. Commit `42f97aea44878c7118d3021148b8f02cb1aae3df`; exact-head CI pending.
