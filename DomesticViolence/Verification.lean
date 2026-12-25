@@ -4619,7 +4619,7 @@ example : ¬ Section17Section7OrderBreachLinkedOffenceCommitted
   simp [Section17Section7OrderBreachLinkedOffenceCommitted,
     Section17Subsection1OffenceCommitted, section17Section7OrderBreachFacts]
 
-/-! ## Section 17(1)(b) — identity-publication event continuity -/
+/-! ## Section 17(1)(b) — identified publication-event continuity -/
 
 def section17IdentityPublicationLink : Section17IdentityPublicationLink :=
   { facts := {
@@ -4633,19 +4633,22 @@ def section17IdentityPublicationLink : Section17IdentityPublicationLink :=
       declarationRelatingToAnyApplicationUnderAct := False
       statementFalseInMaterialRespect := False
       statementMadeWilfully := False }
-    publicationFacts := {
-      publicationDate := ⟨2026,12,25⟩
-      publicationMayIdentifyParty := True
-      publicationOccurs := True
-      courtDirectionProhibitsInformation := False
-      informationIsFurtherToIdentityProhibition := False
-      interestsOfJustice := False
-      bonaFideLawReport := False
-      lawReportIdentifiesPartyOrWitness := False }
+    publicationEvent := {
+      eventIdentity := 1710
+      publicationIdentity := 1711
+      affectedPartyIdentity := 1712
+      facts := {
+        publicationDate := ⟨2026,12,25⟩
+        publicationMayIdentifyParty := True
+        publicationOccurs := True
+        courtDirectionProhibitsInformation := False
+        informationIsFurtherToIdentityProhibition := False
+        interestsOfJustice := False
+        bonaFideLawReport := False
+        lawReportIdentifiesPartyOrWitness := False } }
+    allegedPublicationEventIdentity := 1710
     offencePublicationIdentity := 1711
-    section11PublicationIdentity := 1711
-    offencePartyIdentity := 1712
-    publicationPartyIdentity := 1712 }
+    offencePartyIdentity := 1712 }
 
 example : Section17IdentityPublicationLinkedOffenceCommitted
     section17IdentityPublicationLink := by
@@ -4656,7 +4659,7 @@ example : Section17IdentityPublicationLinkedOffenceCommitted
 
 example : ¬ Section17IdentityPublicationLinkedOffenceCommitted
     { section17IdentityPublicationLink with
-      section11PublicationIdentity := 1791 } := by
+      allegedPublicationEventIdentity := 1790 } := by
   simp [Section17IdentityPublicationLinkedOffenceCommitted,
     Section17Subsection1OffenceCommitted,
     Section11VersionedPublicationProhibited,
@@ -4664,7 +4667,7 @@ example : ¬ Section17IdentityPublicationLinkedOffenceCommitted
 
 example : ¬ Section17IdentityPublicationLinkedOffenceCommitted
     { section17IdentityPublicationLink with
-      publicationPartyIdentity := 1792 } := by
+      offencePublicationIdentity := 1791 } := by
   simp [Section17IdentityPublicationLinkedOffenceCommitted,
     Section17Subsection1OffenceCommitted,
     Section11VersionedPublicationProhibited,
@@ -4672,28 +4675,36 @@ example : ¬ Section17IdentityPublicationLinkedOffenceCommitted
 
 example : ¬ Section17IdentityPublicationLinkedOffenceCommitted
     { section17IdentityPublicationLink with
-      publicationFacts := {
-        section17IdentityPublicationLink.publicationFacts with
-        publicationMayIdentifyParty := False } } := by
+      offencePartyIdentity := 1792 } := by
   simp [Section17IdentityPublicationLinkedOffenceCommitted,
     Section17Subsection1OffenceCommitted,
     Section11VersionedPublicationProhibited,
     Section11DateBefore, section17IdentityPublicationLink]
 
-/-- A publication allegation cannot be established by a prohibited
-publication category alone: the linked publication event must actually occur. -/
 example : ¬ Section17IdentityPublicationLinkedOffenceCommitted
     { section17IdentityPublicationLink with
-      publicationFacts := {
-        section17IdentityPublicationLink.publicationFacts with
-        publicationOccurs := False } } := by
+      publicationEvent := {
+        section17IdentityPublicationLink.publicationEvent with
+        facts := {
+          section17IdentityPublicationLink.publicationEvent.facts with
+          publicationMayIdentifyParty := False } } } := by
   simp [Section17IdentityPublicationLinkedOffenceCommitted,
     Section17Subsection1OffenceCommitted,
     Section11VersionedPublicationProhibited,
     Section11DateBefore, section17IdentityPublicationLink]
 
-/-- The generic offence facts and the typed section 11 publication record
-must agree that a publication occurred. -/
+example : ¬ Section17IdentityPublicationLinkedOffenceCommitted
+    { section17IdentityPublicationLink with
+      publicationEvent := {
+        section17IdentityPublicationLink.publicationEvent with
+        facts := {
+          section17IdentityPublicationLink.publicationEvent.facts with
+          publicationOccurs := False } } } := by
+  simp [Section17IdentityPublicationLinkedOffenceCommitted,
+    Section17Subsection1OffenceCommitted,
+    Section11VersionedPublicationProhibited,
+    Section11DateBefore, section17IdentityPublicationLink]
+
 example : ¬ Section17IdentityPublicationLinkedOffenceCommitted
     { section17IdentityPublicationLink with
       facts := {
@@ -4704,7 +4715,7 @@ example : ¬ Section17IdentityPublicationLinkedOffenceCommitted
     Section11VersionedPublicationProhibited,
     Section11DateBefore, section17IdentityPublicationLink]
 
-/-! ## Section 17(1)(c) — court-direction identity and version continuity -/
+/-! ## Section 17(1)(c) — identified court-direction breach-event continuity -/
 
 def section17QualifiedDirectionLink : Section11VersionedCourtRestrictionLink :=
   { facts := {
@@ -4737,9 +4748,14 @@ def section17CourtDirectionBreachLink : Section17CourtDirectionBreachLink :=
     direction := section17QualifiedDirectionLink
     directionDate := ⟨2026,12,25⟩
     directionIdentity := 1713
-    breachDirectionIdentity := 1713
     directionCourtIdentity := 1714
     qualificationCourtIdentity := 1714
+    allegedBreachEventIdentity := 1715
+    breachEvent := {
+      eventIdentity := 1715
+      directionIdentity := 1713
+      courtIdentity := 1714
+      actualFailureToComply := True }
     directionIssued := True }
 
 example : Section17CourtDirectionBreachLinkedOffenceCommitted
@@ -4753,7 +4769,19 @@ example : Section17CourtDirectionBreachLinkedOffenceCommitted
 
 example : ¬ Section17CourtDirectionBreachLinkedOffenceCommitted
     { section17CourtDirectionBreachLink with
-      breachDirectionIdentity := 1793 } := by
+      allegedBreachEventIdentity := 1790 } := by
+  simp [Section17CourtDirectionBreachLinkedOffenceCommitted,
+    Section17Subsection1OffenceCommitted,
+    Section11VersionedCourtRestrictionLinkedPermitted,
+    Section11VersionedCourtRestrictionPermitted,
+    Section11DateBefore, section17CourtDirectionBreachLink,
+    section17QualifiedDirectionLink, IsDvaCourt]
+
+example : ¬ Section17CourtDirectionBreachLinkedOffenceCommitted
+    { section17CourtDirectionBreachLink with
+      breachEvent := {
+        section17CourtDirectionBreachLink.breachEvent with
+        directionIdentity := 1793 } } := by
   simp [Section17CourtDirectionBreachLinkedOffenceCommitted,
     Section17Subsection1OffenceCommitted,
     Section11VersionedCourtRestrictionLinkedPermitted,
@@ -4764,6 +4792,18 @@ example : ¬ Section17CourtDirectionBreachLinkedOffenceCommitted
 example : ¬ Section17CourtDirectionBreachLinkedOffenceCommitted
     { section17CourtDirectionBreachLink with
       directionCourtIdentity := 1794 } := by
+  simp [Section17CourtDirectionBreachLinkedOffenceCommitted,
+    Section17Subsection1OffenceCommitted,
+    Section11VersionedCourtRestrictionLinkedPermitted,
+    Section11VersionedCourtRestrictionPermitted,
+    Section11DateBefore, section17CourtDirectionBreachLink,
+    section17QualifiedDirectionLink, IsDvaCourt]
+
+example : ¬ Section17CourtDirectionBreachLinkedOffenceCommitted
+    { section17CourtDirectionBreachLink with
+      breachEvent := {
+        section17CourtDirectionBreachLink.breachEvent with
+        courtIdentity := 1795 } } := by
   simp [Section17CourtDirectionBreachLinkedOffenceCommitted,
     Section17Subsection1OffenceCommitted,
     Section11VersionedCourtRestrictionLinkedPermitted,
@@ -4786,9 +4826,9 @@ example : ¬ Section17CourtDirectionBreachLinkedOffenceCommitted
 existence of a valid and issued court direction. -/
 example : ¬ Section17CourtDirectionBreachLinkedOffenceCommitted
     { section17CourtDirectionBreachLink with
-      facts := {
-        section17CourtDirectionBreachLink.facts with
-        failsToComplyWithCourtPublicationDirection := False } } := by
+      breachEvent := {
+        section17CourtDirectionBreachLink.breachEvent with
+        actualFailureToComply := False } } := by
   simp [Section17CourtDirectionBreachLinkedOffenceCommitted,
     Section17Subsection1OffenceCommitted,
     Section11VersionedCourtRestrictionLinkedPermitted,
