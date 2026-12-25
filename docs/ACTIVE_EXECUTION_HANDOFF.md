@@ -1503,3 +1503,7 @@ Run [51856366862](https://github.com/zharia/legal-za-domestic-violence-act/actio
 Second proof correction: the further-extension theorem now states both the positive lower bound and five-day maximum. The composite extension provenance proof and the day-eight two-day-extension failure regression now unfold the underlying calendar-verified failure fixture so the non-cancellation condition is discharged. Code head `5580fe5ae656b2d84d723f422286bb807b22401b`; retrieve exact-head CI.
 
 Regulation 21 now has a positive no-change case: no provider-change notice is represented when no particulars changed, while list publication and DG distribution evidence remain required. Exact-head CI pending for `1caef4276d7fd221c9267902a83ef0228d6c94b3`.
+
+### Accepted s 5B extension/source proof set
+
+Exact-head full CI [51856985549](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51856985549) passed for `5580fe5ae656b2d84d723f422286bb807b22401b`. The full Lean build and executable model inventory passed. This accepts the bounded extension duration theorem, Form 18 response-source timing evidence, source-linked Form 19/Form 22 extension decision, cancellation-state equivalence and day-seven/day-eight two-day extension boundary regressions. Continue with the Regulations 21–22 source evidence fixtures now in the next code head.
