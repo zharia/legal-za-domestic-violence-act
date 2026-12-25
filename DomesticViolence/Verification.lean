@@ -19402,7 +19402,9 @@ example : DomesticViolenceDefinitionQualifies
     { classification := {
         incident := 1, actor := 2, target := 7001,
         form := .economicAbuse, harmBasis := .notRequired },
-      formEvidence := .economicAbuse economicAbuseOtherBaseFacts } := by
+      formEvidence := .economicAbuse {
+        economicAbuseOtherBaseFacts with
+        otherConductFallsWithinEconomicAbuseMeaning := True } } := by
   simp [DomesticViolenceDefinitionQualifies,
     DomesticViolenceFormEvidence.actorMatches,
     DomesticViolenceFormEvidence.form,
@@ -19414,7 +19416,9 @@ example : ¬ DomesticViolenceDefinitionQualifies
     { classification := {
         incident := 1, actor := 2, target := 4,
         form := .economicAbuse, harmBasis := .notRequired },
-      formEvidence := .economicAbuse economicAbuseOtherBaseFacts } := by
+      formEvidence := .economicAbuse {
+        economicAbuseOtherBaseFacts with
+        otherConductFallsWithinEconomicAbuseMeaning := True } } := by
   simp [DomesticViolenceDefinitionQualifies,
     DomesticViolenceFormEvidence.actorMatches,
     DomesticViolenceFormEvidence.form,
