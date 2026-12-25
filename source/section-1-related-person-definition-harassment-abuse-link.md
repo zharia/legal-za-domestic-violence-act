@@ -12,7 +12,7 @@ The harassment definition permits a related person as the target only in the fol
 
 Updated `HarassmentFacts` with complainant identity and optional related-person evidence. `HarassmentTargetDefinitionLinked` requires a related-person target to satisfy `IsRelatedPersonByStatutoryDefinition` relative to the complainant; complainant-targeted routes require no related-person evidence. The non-following/loitering harassment mechanisms remain complainant-only.
 
-Replaced the unqualified combined target proposition in `RelatedPersonAbuseFacts` with four explicit route constructors, a typed related-person record and the statutory complainant-harm capability condition. Every route now requires the target's s 1 related-person qualification relative to the same complainant.
+Replaced the generic route event proposition in `RelatedPersonAbuseFacts` with four data-bearing route constructors. Each constructor retains its own threat/act and threatened-harm facts; the statutory 'or' alternatives remain disjunctive. The fourth completed-act route also preserves violence OR property damage. The separate statutory complainant-harm capability condition and same-complainant related-person qualification remain mandatory.
 
 ## Regressions
 
@@ -25,3 +25,10 @@ Related-person-abuse positives exercise all four statutory routes with qualifyin
 The model does not determine the underlying facts of family/household membership, the court's close-relationship evaluation, the reasonableness/belief thresholds, or whether the conduct is capable of harming the complainant. It formalises their typed dependencies. No shared-residence requirement is added to the related-person definition. The 52-term reconciliation and A1/A2/A3 dependencies remain open.
 
 **Status:** verified. Exact-head CI passed in [run 51386327020](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51386327020) for code head `f7d7e6af14a99ac5efe661036111ffb515c9550a`, including pinned Lean 4.19.0, whitespace, proof-hole, Lake resolution, full build and executable model inventory.
+
+
+## Route-element increment — 25 December 2026
+
+The four route constructors now carry route-specific event evidence rather than relying on a single undifferentiated `specifiedThreatOrActForRoute` proposition. Paragraphs (a)–(c) preserve the two alternative threatened-harm modes as a disjunction; paragraph (d) preserves completed physical violence OR property damage. The overall capability-of-harming-the-complainant condition remains cumulative and is not confused with the alternative event elements.
+
+Regressions now prove each alternative independently and reject paragraph (a) without either threatened-harm mode and paragraph (d) without either completed-act mode. The exact-head full CI remains pending.
