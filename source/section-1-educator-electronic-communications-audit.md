@@ -33,3 +33,8 @@ Official Justice consolidation, section 1 definitions:
 https://www.justice.gov.za/legislation/acts/1998-116.pdf
 
 The DVA incorporates ECA s 1 for the network concept and refers to the ECA Chapter 3 licensing/exemption scheme. The institutional scope of educator is incorporated by reference to the three education statutes identified above. No licence status, institutional registration status or individual professional qualification is inferred by this model.
+
+
+## B1 source-unit updates — 25 December 2026
+
+The educator definition and electronic-communication definition are each one unnumbered s 1 parent with no enacted paragraph children. B1 dispositions: `source/b1-primary-source-reconciliation-section-1-educator-2026-12-25.md` and `source/b1-primary-source-reconciliation-section-1-electronic-communication-2026-12-25.md`. The electronic payload type now preserves the non-exhaustive “includes without limitation” wording. The qualifying-service condition remains separate; event/service/provider identity linkage remains a distinct open consumer obligation.
