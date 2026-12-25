@@ -1683,3 +1683,8 @@ The corrected run [51852228329](https://github.com/zharia/legal-za-domestic-viol
 ### U-028 s 5B(11)(a) third proof correction — 25 December 2026
 
 The third exact-head attempt [51852488500](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51852488500) passed the full Lean build but failed executable inventory on a remaining in-person branch reduction, an over-broad arithmetic proof, and a missing proof introduction. Corrected with explicit fixture unfolding, direct simplification and an explicit hypothesis introduction in commit `75bba3a3be2cd5d3f5a3aa3fded302cbffb12208`. Exact-head run [51852766212](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51852766212) running; acceptance remains withheld.
+
+
+### U-028 s 5B(11)(a) fourth proof correction — 25 December 2026
+
+The fourth exact-head attempt [51852766212](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51852766212) again passed the full Lean build but failed model inventory on proof discharge only. The event mismatch, artifact mismatch and optional response-pair negative regressions now use direct hypothesis extraction and contradiction. Correction head `ac9f2d6f2df9128146943003a8652e1755f89f44`; exact-head CI pending. No source predicates have been weakened.
