@@ -28,7 +28,7 @@ Added `Section5InterimDomesticViolenceEvidenceLink` and `Section5InterimDomestic
 
 The wrapper binds the classified incident, form evidence, complainant identity and respondent attribution to the prima facie proposition in `Section5InterimThresholdFacts`. The incident target must be the complainant, the classification form must match the typed form evidence, and the actor must be the respondent or a properly attributed third party.
 
-The prima facie proposition is explicitly equivalent to the supplied prima facie evidence of (i) the constituent form and (ii) the section 1 umbrella harm/reasonable-belief condition. The link does **not** require `formEvidence.qualifies` as a final merits finding. The separate section 5(2) harm and immediate-necessity requirements remain independent and cumulative.
+The prima facie proposition is equivalent to supplied prima facie evidence of the **complete selected constituent form**, including any qualifier internal to that form. The harm/reasonable-belief phrase in section 1 belongs to residual paragraph (j) only; it is not a separate condition for forms (a)–(i). The link does **not** require `formEvidence.qualifies` as a final merits finding. Section 5(2)(b)'s complainant-harm and immediate-necessity requirements remain independent and cumulative.
 
 The model does not authenticate the evidence, decide whether it is admissible, or make the court's prima facie assessment. The evidence and assessment propositions remain inputs.
 
@@ -48,8 +48,13 @@ Added executable examples in `DomesticViolence/Verification.lean`:
 
 - The current increment tests direct-respondent and un-attributed-third-party boundaries; a positive third-party-attribution fixture should also be added before treating that branch as fully exercised.
 - The 16-form composition remains a definition-level model; provision-specific consumers beyond the bounded s 4 and s 5 links remain part of the 52-term A5 audit.
-- The definition of “domestic violence” and its harm basis remain distinct from s 5(2)'s separate harm finding.
+- The selected constituent-form requirements remain distinct from s 5(2)(b)'s separate complainant-harm finding; paragraph (j)'s own threshold is internal to that residual form.
 - The model's person and incident identifiers are correlation tokens, not proof of real-world identity or event occurrence.
 - A1 source authority, A3 commencement and independent legal review remain open.
 
 The first integrated code head exposed two missing simplification unfoldings for the violence-form inventory and form mapping; these were corrected. The unused proof argument in the section 5 threshold theorem was also removed. Positive third-party fixtures for both section 4 and section 5, plus the controlling-behaviour no-example case, were then added. Exact-head full CI passed for code head `42b8c94c00548adf21a32043045249a7afda2fa4` in [run 51656930600](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51656930600), including the full Lean build and executable model inventory. Two further regressions were then added: the section 4 child-in-care applicant route (with the alleged act still directed at the principal complainant) and a section 5 boundary showing that the typed prima facie link does not itself satisfy the separate harm / immediate-necessity limbs. The expanded code head `1438c95f6ed2ba375e90d43af35790d68cc96413` passed exact-head full CI in [run 51657087659](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51657087659), including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
+
+
+## 25 December 2026 correction — residual paragraph (j) only
+
+The original version of this note incorrectly described the s 1 harm/reasonable-belief phrase as a separate section-wide condition. The enacted syntax places it within paragraph (j). `Section5InterimDomesticViolenceEvidenceLink` now binds prima facie evidence of the complete selected constituent form without a global harm field. The separate s 5(2)(b) harm and immediate-necessity limbs remain. See `source/section-5-2-prima-facie-domestic-violence-definition-boundary-2026-12-25.md`; exact-head full CI for the correction passed in run 51766164181.
