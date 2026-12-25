@@ -1935,3 +1935,6 @@ The optional related-order branch now requires an actual source document, artifa
 
 
 Regulation 33 initial source packet passed exact-head CI `51861627601`. The tightened conditional-order evidence requirement is not yet accepted; exact-head run `51861747009` remains in progress.
+
+
+Regulation 33 source provenance and conditional related-order completeness are accepted by exact-head full CI `51861747009`.
