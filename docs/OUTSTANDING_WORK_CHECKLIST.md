@@ -2420,3 +2420,7 @@ Added an explicit adult-class link derived as the complement of the DVA under-18
 ## Adult-class exclusion proof correction — 25 December 2026
 
 The first adult-class CI run caught an argument-order error in the theorem excluding a child from the derived adult class. The equivalence yields a proof of not-IsChild from an adult-class assumption; that negation must be applied to the child proof. The theorem now applies the two propositions in the correct order. Exact-head CI pending.
+
+## Section 18B(2)(e) — complaint-subject definition links (25 December 2026)
+
+The three complaint-subject labels are now linked by exact equivalence to IsFunctionary, IsDvaSAPSMember and IsDvaPeaceOfficer. The model does not assert mutual exclusivity. Positive/negative regressions cover each class. Exact-head full CI pending. Source: `source/section-18b-2-e-complaint-subject-definition-links-2026-12-25.md`.

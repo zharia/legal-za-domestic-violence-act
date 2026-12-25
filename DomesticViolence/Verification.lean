@@ -12412,6 +12412,64 @@ example (status : OlderPersonStatus)
   section18b_older_person_service_class_excludes_nonqualifying_status
     section18bTestOlderPersonServiceClassDefinitionLink h status hNotOlder
 
+/-- The three complaint labels are linked to their separate
+qualification predicates from the Act and imported legislation. -/
+def section18bTestFunctionary : FunctionaryQualification :=
+  { registeredMedicalPractitioner := False
+    qualifiesAsSocialWorker := False
+    educator := False
+    careGiver := False
+    healthCarePersonnelUnderNationalHealthAct := False
+    healthCarePersonnelCategoryDesignatedByDGHealthUnder18B := False
+    employedByPublicHealthEstablishment := False
+    publicHealthOfficialCategoryDesignatedByDGHealthUnder18B := False
+    otherPersonInGazettedMinisterialClassOrCategoryUnder2A1 := True
+    otherPersonEmployedByGazettedMinisterialClassOrCategoryOfEntitiesUnder2A1 := False }
+
+def section18bTestSAPSMember : SAPSMemberQualification :=
+  { qualifiesAsMemberUnderSAPSActSection1 := True }
+
+def section18bTestPeaceOfficer : PeaceOfficerQualification :=
+  { qualifiesAsPeaceOfficerUnderCriminalProcedureActSection1 := True }
+
+def section18bTestComplaintSubjectDefinitions :
+    Section18BComplaintSubjectDefinitions :=
+  { functionaryClassDefinition := IsFunctionary
+    sapsMemberClassDefinition := IsDvaSAPSMember
+    peaceOfficerClassDefinition := IsDvaPeaceOfficer }
+
+example : Section18BComplaintSubjectDefinitionsComplete
+    section18bTestComplaintSubjectDefinitions := by
+  simp [Section18BComplaintSubjectDefinitionsComplete,
+    section18bTestComplaintSubjectDefinitions]
+
+example : ¬ Section18BComplaintSubjectDefinitionsComplete
+    { section18bTestComplaintSubjectDefinitions with
+      functionaryClassDefinition := fun _ => False } := by
+  intro h
+  have hFunctionary := h.1 section18bTestFunctionary
+  have hQualifies : IsFunctionary section18bTestFunctionary := by
+    simp [IsFunctionary, section18bTestFunctionary]
+  exact hFunctionary.2 hQualifies
+
+example : ¬ Section18BComplaintSubjectDefinitionsComplete
+    { section18bTestComplaintSubjectDefinitions with
+      sapsMemberClassDefinition := fun _ => False } := by
+  intro h
+  have hMember := h.2.1 section18bTestSAPSMember
+  have hQualifies : IsDvaSAPSMember section18bTestSAPSMember := by
+    simp [IsDvaSAPSMember, section18bTestSAPSMember]
+  exact hMember.2 hQualifies
+
+example : ¬ Section18BComplaintSubjectDefinitionsComplete
+    { section18bTestComplaintSubjectDefinitions with
+      peaceOfficerClassDefinition := fun _ => False } := by
+  intro h
+  have hOfficer := h.2.2 section18bTestPeaceOfficer
+  have hQualifies : IsDvaPeaceOfficer section18bTestPeaceOfficer := by
+    simp [IsDvaPeaceOfficer, section18bTestPeaceOfficer]
+  exact hOfficer.2 hQualifies
+
 /-- Three statutory complaint subjects are represented. The same
 institution token is deliberately reused: s 18B(2)(e) does not require
 separate institutions for each subject class. -/
@@ -12453,7 +12511,8 @@ def section18bTestOperationalContent : Section18BOperationalContent :=
       provisionsOfActExplained := True
       relevantFunctionaryObligationsExplained := True
       sapsObligationsIncluded := True
-      complaintInstitutionRoutes := section18bTestComplaintInstitutionRoutes }
+      complaintInstitutionRoutes := section18bTestComplaintInstitutionRoutes
+      complaintSubjectDefinitions := section18bTestComplaintSubjectDefinitions }
     shelterGovernance := {
       designationOfAccreditedSheltersSpecified := True
       standardsForAccreditedShelterServicesSpecified := True
@@ -12478,7 +12537,8 @@ example : Section18BOperationalContentComplete section18bTestOperationalContent 
   simp [Section18BOperationalContentComplete,
     Section18BVulnerableServicesComplete, Section18BAdultServicesComplete,
     Section18BSceneAssistanceComplete, section18bTestSceneAssistanceComplete,
-    section18BRequiredSceneAssistanceRoutes, Section18BPublicEducationComplete,
+    section18BRequiredSceneAssistanceRoutes, Section18BPublicEducationComplete, Section18BComplaintSubjectDefinitionsComplete,
+    section18bTestComplaintSubjectDefinitions,
     Section18BComplaintInstitutionCoverageComplete,
     section18BRequiredComplaintSubjects,
     section18bTestComplaintInstitutionRoutes,
@@ -12494,7 +12554,8 @@ example : ¬ Section18BOperationalContentComplete
   simp [Section18BOperationalContentComplete,
     Section18BVulnerableServicesComplete, Section18BAdultServicesComplete,
     Section18BSceneAssistanceComplete, section18bTestSceneAssistanceComplete,
-    section18BRequiredSceneAssistanceRoutes, Section18BPublicEducationComplete,
+    section18BRequiredSceneAssistanceRoutes, Section18BPublicEducationComplete, Section18BComplaintSubjectDefinitionsComplete,
+    section18bTestComplaintSubjectDefinitions,
     Section18BComplaintInstitutionCoverageComplete,
     section18BRequiredComplaintSubjects,
     section18bTestComplaintInstitutionRoutes,
@@ -12508,7 +12569,8 @@ example : ¬ Section18BOperationalContentComplete
   simp [Section18BOperationalContentComplete,
     Section18BVulnerableServicesComplete, Section18BAdultServicesComplete,
     Section18BSceneAssistanceComplete, section18bTestSceneAssistanceComplete,
-    section18BRequiredSceneAssistanceRoutes, Section18BPublicEducationComplete,
+    section18BRequiredSceneAssistanceRoutes, Section18BPublicEducationComplete, Section18BComplaintSubjectDefinitionsComplete,
+    section18bTestComplaintSubjectDefinitions,
     Section18BComplaintInstitutionCoverageComplete,
     section18BRequiredComplaintSubjects,
     section18bTestComplaintInstitutionRoutes,
@@ -12528,7 +12590,8 @@ example : ¬ Section18BOperationalContentComplete
     Section18BVulnerableServicesComplete, Section18BAdultServicesComplete,
     Section18BSceneAssistanceComplete, section18bTestSceneAssistanceComplete,
     section18BRequiredSceneAssistanceRoutes, section18BRequiredSceneAssistanceRoutes,
-    Section18BPublicEducationComplete, Section18BComplaintInstitutionCoverageComplete,
+    Section18BPublicEducationComplete, Section18BComplaintSubjectDefinitionsComplete,
+    section18bTestComplaintSubjectDefinitions, Section18BComplaintInstitutionCoverageComplete,
     section18BRequiredComplaintSubjects, section18bTestComplaintInstitutionRoutes,
     Section18BShelterGovernanceComplete, Section18BRiskAssessmentComplete,
     Section18BDisciplineComplete, section18bTestOperationalContent]
@@ -12604,7 +12667,8 @@ example : ¬ Section18BOperationalContentComplete
   simp [Section18BOperationalContentComplete,
     Section18BVulnerableServicesComplete, Section18BAdultServicesComplete,
     Section18BSceneAssistanceComplete, section18bTestSceneAssistanceComplete,
-    section18BRequiredSceneAssistanceRoutes, Section18BPublicEducationComplete,
+    section18BRequiredSceneAssistanceRoutes, Section18BPublicEducationComplete, Section18BComplaintSubjectDefinitionsComplete,
+    section18bTestComplaintSubjectDefinitions,
     Section18BComplaintInstitutionCoverageComplete,
     section18BRequiredComplaintSubjects,
     section18bTestComplaintInstitutionRoutes,
@@ -12679,7 +12743,8 @@ example : ¬ Section18BOperationalContentComplete
   simp [Section18BOperationalContentComplete,
     Section18BVulnerableServicesComplete, Section18BAdultServicesComplete,
     Section18BSceneAssistanceComplete, section18bTestSceneAssistanceComplete,
-    section18BRequiredSceneAssistanceRoutes, Section18BPublicEducationComplete,
+    section18BRequiredSceneAssistanceRoutes, Section18BPublicEducationComplete, Section18BComplaintSubjectDefinitionsComplete,
+    section18bTestComplaintSubjectDefinitions,
     Section18BComplaintInstitutionCoverageComplete,
     section18BRequiredComplaintSubjects,
     section18bTestComplaintInstitutionRoutes,
@@ -12697,7 +12762,8 @@ example : ¬ Section18BOperationalContentComplete
   simp [Section18BOperationalContentComplete,
     Section18BVulnerableServicesComplete, Section18BAdultServicesComplete,
     Section18BSceneAssistanceComplete, section18bTestSceneAssistanceComplete,
-    section18BRequiredSceneAssistanceRoutes, Section18BPublicEducationComplete,
+    section18BRequiredSceneAssistanceRoutes, Section18BPublicEducationComplete, Section18BComplaintSubjectDefinitionsComplete,
+    section18bTestComplaintSubjectDefinitions,
     Section18BComplaintInstitutionCoverageComplete,
     section18BRequiredComplaintSubjects,
     section18bTestComplaintInstitutionRoutes,
@@ -12714,7 +12780,8 @@ example : ¬ Section18BOperationalContentComplete
   simp [Section18BOperationalContentComplete,
     Section18BVulnerableServicesComplete, Section18BAdultServicesComplete,
     Section18BSceneAssistanceComplete, section18bTestSceneAssistanceComplete,
-    section18BRequiredSceneAssistanceRoutes, Section18BPublicEducationComplete,
+    section18BRequiredSceneAssistanceRoutes, Section18BPublicEducationComplete, Section18BComplaintSubjectDefinitionsComplete,
+    section18bTestComplaintSubjectDefinitions,
     Section18BComplaintInstitutionCoverageComplete,
     section18BRequiredComplaintSubjects,
     section18bTestComplaintInstitutionRoutes,
@@ -13058,7 +13125,8 @@ example (f : Section18BPublicEducation)
     (h : Section18BPublicEducationComplete f) :
     f.provisionsOfActExplained ∧ f.relevantFunctionaryObligationsExplained ∧
       f.sapsObligationsIncluded ∧
-      Section18BComplaintInstitutionCoverageComplete f.complaintInstitutionRoutes :=
+      Section18BComplaintInstitutionCoverageComplete f.complaintInstitutionRoutes ∧
+      Section18BComplaintSubjectDefinitionsComplete f.complaintSubjectDefinitions :=
   h
 
 /-! ## Integrated section 18B acceptance regressions
@@ -13084,7 +13152,8 @@ example : Section18BFullDirectiveCompliant
     Section18BOperationalContentComplete,
     Section18BVulnerableServicesComplete, Section18BAdultServicesComplete,
     Section18BSceneAssistanceComplete, section18bTestSceneAssistanceComplete,
-    section18BRequiredSceneAssistanceRoutes, Section18BPublicEducationComplete,
+    section18BRequiredSceneAssistanceRoutes, Section18BPublicEducationComplete, Section18BComplaintSubjectDefinitionsComplete,
+    section18bTestComplaintSubjectDefinitions,
     Section18BComplaintInstitutionCoverageComplete,
     section18BRequiredComplaintSubjects,
     section18bTestComplaintInstitutionRoutes,
@@ -13119,7 +13188,8 @@ example : ¬ Section18BFullDirectiveCompliant
     Section18BOperationalContentComplete,
     Section18BVulnerableServicesComplete, Section18BAdultServicesComplete,
     Section18BSceneAssistanceComplete, section18bTestSceneAssistanceComplete,
-    section18BRequiredSceneAssistanceRoutes, Section18BPublicEducationComplete,
+    section18BRequiredSceneAssistanceRoutes, Section18BPublicEducationComplete, Section18BComplaintSubjectDefinitionsComplete,
+    section18bTestComplaintSubjectDefinitions,
     Section18BComplaintInstitutionCoverageComplete,
     section18BRequiredComplaintSubjects,
     section18bTestComplaintInstitutionRoutes,
@@ -13158,7 +13228,8 @@ example : ¬ Section18BFullDirectiveCompliant
     Section18BOperationalContentComplete,
     Section18BVulnerableServicesComplete, Section18BAdultServicesComplete,
     Section18BSceneAssistanceComplete, section18bTestSceneAssistanceComplete,
-    section18BRequiredSceneAssistanceRoutes, Section18BPublicEducationComplete,
+    section18BRequiredSceneAssistanceRoutes, Section18BPublicEducationComplete, Section18BComplaintSubjectDefinitionsComplete,
+    section18bTestComplaintSubjectDefinitions,
     Section18BComplaintInstitutionCoverageComplete,
     section18BRequiredComplaintSubjects,
     section18bTestComplaintInstitutionRoutes,
@@ -13196,7 +13267,8 @@ example : ¬ Section18BFullDirectiveCompliant
     Section18BOperationalContentComplete,
     Section18BVulnerableServicesComplete, Section18BAdultServicesComplete,
     Section18BSceneAssistanceComplete, section18bTestSceneAssistanceComplete,
-    section18BRequiredSceneAssistanceRoutes, Section18BPublicEducationComplete,
+    section18BRequiredSceneAssistanceRoutes, Section18BPublicEducationComplete, Section18BComplaintSubjectDefinitionsComplete,
+    section18bTestComplaintSubjectDefinitions,
     Section18BComplaintInstitutionCoverageComplete,
     section18BRequiredComplaintSubjects,
     section18bTestComplaintInstitutionRoutes,

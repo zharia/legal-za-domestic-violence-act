@@ -1,4 +1,10 @@
-## Latest formalisation increment — section 18B(2)(c) adult service-class boundary (25 December 2026)
+## Latest formalisation increment — section 18B(2)(e) complaint-subject definitions (25 December 2026)
+
+The three complaint-subject labels are now bound to their controlling qualification predicates: functionary, SAPS member and peace officer. Exact equivalences prevent a route label from silently expanding or contracting its legal class. The model does not assume the three classes are mutually exclusive. Positive and negative regressions cover all three. Exact-head full CI pending.
+
+Source note: [section 18B(2)(e) complaint-subject definition links](source/section-18b-2-e-complaint-subject-definition-links-2026-12-25.md).
+
+## Previous formalisation increment — section 18B(2)(c) adult service-class boundary (25 December 2026)
 
 The adult service class now has an explicit definition link. Because the DVA separately defines a child as under 18 but does not separately define "adult" in this subsection, the model uses the complement of the child class and makes that interpretive step visible for review. Tests establish the age-18 boundary and exclude age 17. Exact-head full CI pending.
 

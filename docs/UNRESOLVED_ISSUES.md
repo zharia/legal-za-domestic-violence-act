@@ -1104,3 +1104,5 @@ The first child/older-person class-link inventory attempt found that both new li
 ## Adult-class exclusion proof correction — 25 December 2026
 
 The first adult-class CI run caught an argument-order error in the theorem excluding a child from the derived adult class. The equivalence yields a proof of not-IsChild from an adult-class assumption; that negation must be applied to the child proof. The theorem now applies the two propositions in the correct order. Exact-head CI pending.
+
+**U-003/A5 refinement — section 18B(2)(e), 25 December 2026:** complaint-subject labels now have exact definition links to functionary, SAPS-member and peace-officer qualification predicates. The model does not assume the classes are mutually exclusive. Positive/negative regressions added. Exact-head full CI pending. Source: `source/section-18b-2-e-complaint-subject-definition-links-2026-12-25.md`.

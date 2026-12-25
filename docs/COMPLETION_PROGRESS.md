@@ -6154,3 +6154,7 @@ The adult service class is linked to the complement of the DVA child class. This
 ## Adult-class exclusion proof correction — 25 December 2026
 
 The first adult-class CI run caught an argument-order error in the theorem excluding a child from the derived adult class. The equivalence yields a proof of not-IsChild from an adult-class assumption; that negation must be applied to the child proof. The theorem now applies the two propositions in the correct order. Exact-head CI pending.
+
+## Section 18B(2)(e) — complaint-subject definition links (25 December 2026)
+
+The public-education complaint routes now include exact class-definition links for functionaries, SAPS members and peace officers. The classes remain separately named without an assumption of mutual exclusivity. Positive and negative regressions added. Exact-head full CI pending. Source: `source/section-18b-2-e-complaint-subject-definition-links-2026-12-25.md`.

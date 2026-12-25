@@ -496,6 +496,44 @@ theorem section18b_complaint_institution_coverage_requires_each_route_valid
         route.complaintsMayBeLodgedThere) = true :=
   h.2.2
 
+/-- The complaint-subject labels in s 18B(2)(e) are linked to the
+corresponding statutory qualification predicates. The three classes are
+not asserted to be disjoint. -/
+structure Section18BComplaintSubjectDefinitions where
+  functionaryClassDefinition : FunctionaryQualification → Prop
+  sapsMemberClassDefinition : SAPSMemberQualification → Prop
+  peaceOfficerClassDefinition : PeaceOfficerQualification → Prop
+
+def Section18BComplaintSubjectDefinitionsComplete
+    (definitions : Section18BComplaintSubjectDefinitions) : Prop :=
+  (∀ functionary,
+    definitions.functionaryClassDefinition functionary ↔ IsFunctionary functionary) ∧
+  (∀ member,
+    definitions.sapsMemberClassDefinition member ↔ IsDvaSAPSMember member) ∧
+  (∀ officer,
+    definitions.peaceOfficerClassDefinition officer ↔ IsDvaPeaceOfficer officer)
+
+theorem section18b_complaint_functionary_class_uses_section1_definition
+    (definitions : Section18BComplaintSubjectDefinitions)
+    (h : Section18BComplaintSubjectDefinitionsComplete definitions) :
+    ∀ functionary,
+      definitions.functionaryClassDefinition functionary ↔ IsFunctionary functionary :=
+  h.1
+
+theorem section18b_complaint_saps_class_uses_section1_definition
+    (definitions : Section18BComplaintSubjectDefinitions)
+    (h : Section18BComplaintSubjectDefinitionsComplete definitions) :
+    ∀ member,
+      definitions.sapsMemberClassDefinition member ↔ IsDvaSAPSMember member :=
+  h.2.1
+
+theorem section18b_complaint_peace_officer_class_uses_section1_definition
+    (definitions : Section18BComplaintSubjectDefinitions)
+    (h : Section18BComplaintSubjectDefinitionsComplete definitions) :
+    ∀ officer,
+      definitions.peaceOfficerClassDefinition officer ↔ IsDvaPeaceOfficer officer :=
+  h.2.2
+
 /-- Section 18B(2)(e): public education must address the Act, relevant
 functionary obligations (including SAPS) and complaint institutions for
 each of the three actor classes expressly named by the subsection. -/
@@ -504,11 +542,13 @@ structure Section18BPublicEducation where
   relevantFunctionaryObligationsExplained : Prop
   sapsObligationsIncluded : Prop
   complaintInstitutionRoutes : List Section18BComplaintInstitutionRoute
+  complaintSubjectDefinitions : Section18BComplaintSubjectDefinitions
 
 def Section18BPublicEducationComplete (f : Section18BPublicEducation) : Prop :=
   f.provisionsOfActExplained ∧ f.relevantFunctionaryObligationsExplained ∧
   f.sapsObligationsIncluded ∧
-  Section18BComplaintInstitutionCoverageComplete f.complaintInstitutionRoutes
+  Section18BComplaintInstitutionCoverageComplete f.complaintInstitutionRoutes ∧
+  Section18BComplaintSubjectDefinitionsComplete f.complaintSubjectDefinitions
 
 /-- Sections 18B(2)(f)–(g): shelter designation and standards/minimum
 conditions for provision of services in accredited shelters are distinct. -/
