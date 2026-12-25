@@ -727,10 +727,10 @@ theorem section5b_removal_challenge_continues_host_provider_identity
     (link : Section5BRemovalChallengeContinuityLink)
     (h : Section5BRemovalChallengeContinuityLinked link)
     (hApplies : link.challengeLink.facts.providerAppliesToVaryOrSetAside) :
-    link.issuanceEvent.hostingOrDisclosureProviderIdentity =
+    link.removalOrderLink.hostingOrDisclosureProviderIdentity =
       link.challengeLink.challengeApplicantProviderIdentity := by
   calc
-    link.issuanceEvent.hostingOrDisclosureProviderIdentity =
+    link.removalOrderLink.hostingOrDisclosureProviderIdentity =
         link.removalOrderLink.removalOrderRecipientIdentity := h.1.2.2
     _ = link.challengeLink.removalOrderRecipientIdentity := h.2.2
     _ = link.challengeLink.challengeApplicantProviderIdentity :=
