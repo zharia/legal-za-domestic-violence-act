@@ -279,6 +279,7 @@ do not automatically cancel bail. -/
 structure CPASection68DVAContraventionCancellationFacts where
   accusedIdentity : Nat
   bailGranted : Prop
+  chargePendingBeforeThisCourt : Prop
   informationOnOathReceived : Prop
   accusedContravenedSection7ProtectionOrder : Prop
   orderIssuedToProtectComplainantFromAccused : Prop
@@ -286,6 +287,7 @@ structure CPASection68DVAContraventionCancellationFacts where
 def CPASection68DVAContraventionCancellationGround
     (f : CPASection68DVAContraventionCancellationFacts) : Prop :=
   f.bailGranted ∧
+    f.chargePendingBeforeThisCourt ∧
     f.informationOnOathReceived ∧
     f.accusedContravenedSection7ProtectionOrder ∧
     f.orderIssuedToProtectComplainantFromAccused
@@ -293,6 +295,7 @@ def CPASection68DVAContraventionCancellationGround
 structure CPASection68DVANonDisclosureCancellationFacts where
   accusedIdentity : Nat
   bailGranted : Prop
+  chargePendingBeforeThisCourt : Prop
   informationOnOathReceived : Prop
   protectionOrderUnderSection5Or6Issued : Prop
   orderIssuedToProtectComplainantFromAccused : Prop
@@ -302,6 +305,7 @@ structure CPASection68DVANonDisclosureCancellationFacts where
 def CPASection68DVANonDisclosureCancellationGround
     (f : CPASection68DVANonDisclosureCancellationFacts) : Prop :=
   f.bailGranted ∧
+    f.chargePendingBeforeThisCourt ∧
     f.informationOnOathReceived ∧
     f.protectionOrderUnderSection5Or6Issued ∧
     f.orderIssuedToProtectComplainantFromAccused ∧
