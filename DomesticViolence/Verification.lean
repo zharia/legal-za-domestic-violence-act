@@ -31759,4 +31759,106 @@ example : CPASection60DVAPriorOrderDisclosureCompliant
   simp [CPASection60DVAPriorOrderDisclosureCompliant,
     section3TestCPASection60BailLink]
 
+
+/-! ## CPA s 60(7) and s 60(9): witness risk and liberty balancing -/
+
+def section3TestCPASection60WitnessRiskFacts :
+    CPASection60WitnessRiskFactorFacts :=
+  { witnessIdentityAndEvidenceFamiliarityAvailable := True
+    witnessesHaveMadeStatementsAndAgreedToTestify := True
+    investigationCompleted := True
+    relationshipCreatesInfluenceOrIntimidationRisk := True
+    nonCommunicationConditionsEffectiveAndEnforceable := True
+    accusedHasAccessToTrialEvidence := True
+    evidenceCanBeConcealedOrDestroyed := True
+    otherRelevantWitnessRiskFactorAvailable := True
+    courtConsidersWitnessIdentityAndEvidenceFamiliarity := True
+    courtConsidersStatementsAndTestimonyReadiness := True
+    courtConsidersInvestigationCompletion := True
+    courtConsidersRelationshipAndInfluenceRisk := True
+    courtConsidersNonCommunicationConditions := True
+    courtConsidersAccessToTrialEvidence := True
+    courtConsidersConcealmentOrDestructionRisk := True
+    courtConsidersOtherWitnessRiskFactor := True }
+
+def section3TestCPASection60LibertyPrejudiceFacts :
+    CPASection60LibertyPrejudiceFacts :=
+  { bailDecisionMade := True
+    courtWeighsInterestsOfJusticeAgainstPersonalFreedom := True
+    periodAlreadyInCustodyApplicable := True
+    periodAlreadyInCustodyConsidered := True
+    probableFutureDetentionApplicable := True
+    probableFutureDetentionConsidered := True
+    delayReasonAndAccusedFaultApplicable := True
+    delayReasonAndAccusedFaultConsidered := True
+    financialLossFromDetentionApplicable := True
+    financialLossFromDetentionConsidered := True
+    defencePreparationOrLegalRepresentationImpedimentApplicable := True
+    defencePreparationOrLegalRepresentationImpedimentConsidered := True
+    accusedHealthApplicable := True
+    accusedHealthConsidered := True
+    otherRelevantPrejudiceFactorApplicable := True
+    otherRelevantPrejudiceFactorConsidered := True }
+
+example : CPASection60WitnessRiskFactorsCompliant
+    section3TestCPASection60WitnessRiskFacts := by
+  simp [CPASection60WitnessRiskFactorsCompliant,
+    section3TestCPASection60WitnessRiskFacts]
+
+/-- The court cannot rely on witness familiarity as a factor without an
+available factual basis for that consideration. -/
+example : ¬ CPASection60WitnessRiskFactorsCompliant
+    { section3TestCPASection60WitnessRiskFacts with
+      courtConsidersWitnessIdentityAndEvidenceFamiliarity := True
+      witnessIdentityAndEvidenceFamiliarityAvailable := False } := by
+  simp [CPASection60WitnessRiskFactorsCompliant,
+    section3TestCPASection60WitnessRiskFacts]
+
+/-- The discretionary wording of s 60(7) does not compel consideration of
+every available factor. -/
+example : CPASection60WitnessRiskFactorsCompliant
+    { section3TestCPASection60WitnessRiskFacts with
+      courtConsidersWitnessIdentityAndEvidenceFamiliarity := False } := by
+  simp [CPASection60WitnessRiskFactorsCompliant,
+    section3TestCPASection60WitnessRiskFacts]
+
+example : CPASection60LibertyPrejudiceCompliant
+    section3TestCPASection60LibertyPrejudiceFacts := by
+  simp [CPASection60LibertyPrejudiceCompliant,
+    section3TestCPASection60LibertyPrejudiceFacts]
+
+/-- A bail decision must weigh the interests of justice against personal
+freedom and the prejudice likely to result from detention. -/
+example : ¬ CPASection60LibertyPrejudiceCompliant
+    { section3TestCPASection60LibertyPrejudiceFacts with
+      courtWeighsInterestsOfJusticeAgainstPersonalFreedom := False } := by
+  simp [CPASection60LibertyPrejudiceCompliant,
+    section3TestCPASection60LibertyPrejudiceFacts]
+
+/-- An applicable period already spent in custody cannot be omitted from
+the s 60(9) balancing exercise. -/
+example : ¬ CPASection60LibertyPrejudiceCompliant
+    { section3TestCPASection60LibertyPrejudiceFacts with
+      periodAlreadyInCustodyConsidered := False } := by
+  simp [CPASection60LibertyPrejudiceCompliant,
+    section3TestCPASection60LibertyPrejudiceFacts]
+
+/-- An applicable impediment to defence preparation or legal representation
+must be weighed. -/
+example : ¬ CPASection60LibertyPrejudiceCompliant
+    { section3TestCPASection60LibertyPrejudiceFacts with
+      defencePreparationOrLegalRepresentationImpedimentConsidered := False } := by
+  simp [CPASection60LibertyPrejudiceCompliant,
+    section3TestCPASection60LibertyPrejudiceFacts]
+
+/-- The balancing duty is conditional on a bail decision being made. -/
+example : CPASection60LibertyPrejudiceCompliant
+    { section3TestCPASection60LibertyPrejudiceFacts with
+      bailDecisionMade := False
+      courtWeighsInterestsOfJusticeAgainstPersonalFreedom := False
+      periodAlreadyInCustodyApplicable := False
+      periodAlreadyInCustodyConsidered := False } := by
+  simp [CPASection60LibertyPrejudiceCompliant,
+    section3TestCPASection60LibertyPrejudiceFacts]
+
 end DomesticViolenceAct
