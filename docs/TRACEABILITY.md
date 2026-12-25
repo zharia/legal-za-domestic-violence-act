@@ -3054,3 +3054,5 @@ Regulation 24 alternative-service source negative coverage includes requester, F
 Regulation 24 alternative-service source predicate now binds to the Regulation 24-specific notice, interim-order, party and requester identity fields. Verification pending.
 
 Regulation 24 Form 41 and Form 42 source document identities are explicitly bound to the alternative request and court-order identities. Exact-head verification pending.
+
+Regulation 24 Form 41/Form 42 source tests now cover both artifact/court-record identity and the underlying request/order document identity. Exact-head verification pending.
