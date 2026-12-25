@@ -2978,3 +2978,15 @@ The source-origin and authenticity-assessment propositions are explicit inputs, 
 | Extension/cancellation evidence wrapper | `Section5BFailureToFurnishApplicationDecisionSourceLink` | Type compiles; scenario verification pending |
 
 The base offence projection is restricted to cases where no extension or cancellation is relied upon. The extended source-linked projection requires the paired Form 19/Form 22 decision chain. A filing alone does not create an extension or cancellation.
+
+
+## Form 19/Form 22 source provenance — implementation pending CI (26 December 2026)
+
+| Instrument / record | Formal representation | Source linkage | Status |
+|---|---|---|---|
+| Regulation 17, Form 19 | `Regulation17FilingJoin` | `Regulation17ApplicationSourceEvidence` | Implemented; exact-head CI pending |
+| Regulation 19, Form 22 | `Regulation19ProviderOutcome` | `Regulation19OutcomeSourceEvidence` | Implemented; exact-head CI pending |
+| Regulation 19 outcome service | `Regulation19To32ServiceJoin` | Outcome/service-return/event identities in `Regulation19OutcomeSourceEvidence` | Implemented; exact-head CI pending |
+| Combined application/outcome provenance | `Regulation17And19SourceProvenanceLink` | `Regulation17And19SourceProvenanceLinked` | Implemented; exact-head CI pending |
+
+Source-origin and authenticity are explicit inputs. A Form 22 outcome is not proof of service; the source join therefore requires distinct court-record, ICMS, service-return and common-event correspondences.
