@@ -58,3 +58,8 @@ The identity-complete s 17(3) interface now derives its penalty profile from the
 ## Employee-branch positive regression
 
 Added a positive joined s 17(3) regression for an employee whose identity differs from the employer/provider identity but is linked to that provider through the employment relation. The same test verifies selection of the employee penalty profile (fine permitted, imprisonment maximum six months, both permitted). This complements the negative substitution test and the provider-branch positive case. Exact-head CI pending.
+
+
+## Verification milestone — identity-complete s 17(3) core accepted
+
+Exact-head full CI [51759408652](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51759408652) passed for code head `7821e75b064ca48914f3d93ada2e5b76f09f0988`, including the full Lean build and executable model inventory. This accepts the shared s 17(2)–(4) commencement wrappers, the s 17(3) actor-route composition, and the theorem that penalty selection follows the offence actor class. A further positive employee-profile regression was added afterwards; its exact-head run remains pending and will be recorded separately.
