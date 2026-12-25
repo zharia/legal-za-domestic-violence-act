@@ -30418,4 +30418,46 @@ example : ¬ Section3ConstitutionalDetentionRightsLinkedCompliant
     section3_detention_rights_require_same_person _ h
   exact (by decide : (44 : Nat) ≠ 45) hIdentity
 
+
+/-- CPA s 50(2) ordinary court hours include 09:00. -/
+example : CPA50WithinOrdinaryCourtHours 540 := by decide
+
+/-- CPA s 50(2) ordinary court hours end before 16:00. -/
+example : ¬ CPA50WithinOrdinaryCourtHours 960 := by decide
+
+/-- A 48-hour appearance limit does not displace the separate requirement
+to act as soon as reasonably possible. -/
+example : ¬ CPA50CourtAppearanceDeadlineCompliant
+    { section3TestCPA50PostArrestFacts.courtDeadline with
+      broughtAsSoonAsReasonablyPossible := False } := by
+  simp [CPA50CourtAppearanceDeadlineCompliant,
+    CPA50WithinOrdinaryCourtHours,
+    CPA50IllnessExtensionCompliant, CPA50TransitExtensionCompliant,
+    section3TestCPA50PostArrestFacts]
+
+/-- CPA s 50(1)(d)(i) also covers expiry on a non-ordinary court day even
+when the expiry time itself falls within ordinary court hours. -/
+example : CPA50CourtAppearanceDeadlineCompliant
+    { section3TestCPA50PostArrestFacts.courtDeadline with
+      minutesFromArrestToCourt := 3000
+      minutesAfter48HourExpiry := 720
+      ordinaryCourtDayAt48HourExpiry := False
+      broughtByEndOfFirstCourtDay := True } := by
+  simp [CPA50CourtAppearanceDeadlineCompliant,
+    CPA50WithinOrdinaryCourtHours,
+    CPA50IllnessExtensionCompliant, CPA50TransitExtensionCompliant,
+    section3TestCPA50PostArrestFacts]
+
+/-- Constitution s 35(1)(d) uses the same non-ordinary-court-day
+alternative independently of the CPA s 50 record. -/
+example : ConstitutionSection35CourtAppearanceCompliant
+    { section3TestConstitutionSection35PostArrestFacts.courtAppearance with
+      minutesFromArrestToCourt := 3000
+      minutesAfter48HourExpiry := 720
+      ordinaryCourtDayAt48HourExpiry := False
+      broughtByEndOfFirstCourtDay := True } := by
+  simp [ConstitutionSection35CourtAppearanceCompliant,
+    CPA50WithinOrdinaryCourtHours,
+    section3TestConstitutionSection35PostArrestFacts]
+
 end DomesticViolenceAct
