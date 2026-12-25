@@ -6565,3 +6565,8 @@ Added a distinct urgent s 68(2) magistrate/peace-officer route for DVA s 7 prote
 ## Acceptance — CPA s 60 DVA bail safeguards (25 December 2026)
 
 The DVA-specific CPA s 60 disclosure, legal-adviser confirmation, victim-safety bail-condition and mandatory s 6 protection-order-on-bail models passed exact-head full CI [run 51793100955](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51793100955) at code/verification head `e25a8c140dca3d55d2f085ca3135b84e25146eac`, including proof-hole checks, full Lean build and executable model inventory. The s 68(2) urgent route is a subsequent increment and remains pending acceptance.
+
+
+## 25 December 2026 — CPA s 60(2B) bail affordability
+
+Added a separate, accused-identity-linked s 60(2B) model. Where release is in the interests of justice and a monetary bail condition is considered, a separate ability-to-pay inquiry is required. If the accused cannot pay any sum, the model requires consideration of non-monetary conditions or the s 60(13)(b) guarantee route; if the accused can pay, it requires consideration of bail conditions and an amount appropriate to the circumstances. Regressions cover missing inquiry, failure to consider either inability-to-pay alternative, both lawful alternatives, an appropriate sum, and the case where no monetary condition is considered. Current code head `fdbc79551c72abd67a69f14ae4420ea35d6f5f3f`; exact-head CI [6694 / 51793396603](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51793396603) is running. See `source/dva-bail-cpa-sections-60-68-2026-12-25.md`.
