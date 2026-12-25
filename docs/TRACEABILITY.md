@@ -3167,3 +3167,6 @@ Regulation 21 no-change route and absent-notice branch passed `51865914090`. Reg
 
 
 Regulation 22 distinguishes order issuance from actual refund payment. A not-yet-paid order carries no payment transaction/receipt identities or payment provenance flags; positive and negative regressions added, CI pending.
+
+
+Regulation 22 no-refund source regressions now explicitly unfold the semantic join fixture before proof reduction; CI pending.
