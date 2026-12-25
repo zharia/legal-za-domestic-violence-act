@@ -30,3 +30,7 @@ These are offence-event and identity correlations. They do not determine common-
 ## Verification
 
 **Accepted:** exact-head full CI [51757811280](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51757811280) passed for code head `b37b158c61ca6e03894da110fb2c7706f62826b2`, including the full Lean build and executable model inventory.
+
+## Publisher and non-complying actor identity continuity
+
+The s 17(1)(b) publication event now records the publisher identity, and the offence link requires the charged publisher identity to match it. The s 17(1)(c) breach event now records the non-complying person, and the offence link requires the charged actor to match that event identity. Positive fixtures retain the same actor; negative regressions reject publisher and non-complying-person substitutions. Exact-head CI pending.
