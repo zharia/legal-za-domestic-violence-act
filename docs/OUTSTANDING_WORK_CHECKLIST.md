@@ -3759,3 +3759,7 @@ Add a source-evidence layer that separately identifies the Form 34 affidavit and
 - [x] Bind Regulation 21 archived publication capture to exact website identity.
 - [x] Reject a capture referring to a different website.
 - [ ] Exact-head CI for `4428f28693913f682d3348e7cb0e6284bc8b6c3c` and `7e4b4069f16b872b4825ecff855d26effa9d5d9a`.
+
+
+- [x] Regulation 21 website-owner-to-Communications-DG correspondence passed `51867081738`.
+- [ ] Exact-head CI for archived capture-to-website identity (`51867286177`).
