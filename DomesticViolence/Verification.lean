@@ -28177,6 +28177,9 @@ example : ¬ Section5BRemovalOrderChallengeAffidavitSourceLinked
 artifact remains the same. -/
 example : ¬ Section5BRemovalOrderChallengeAffidavitSourceLinked
     { section5BFalseAffidavitChallengeProvenanceFixture with
+      assessment := {
+        section5BFalseAffidavitChallengeProvenanceFixture.assessment with
+        actor := .employee }
       deponentIdentity := 502
       deponentIdentityInAffidavit := 502
       actorIdentity := 502
@@ -33813,7 +33816,7 @@ example : Section5BDirectionInformationAffidavitSourceLinked
     Section5BFalseAffidavitDocumentIdentityLinked,
     Section5BFalseAffidavitOffence, Section5BFalseAffidavitContextMatchesRoute,
     Section5BFalseAffidavitRouteContext.providerIdentity,
-    Section5BFalseAffidavitDirectionProvenanceFixture,
+    section5BFalseAffidavitDirectionProvenanceFixture,
     Section5BDirectionApplicationSourceLinked,
     section5bDirectionApplicationSourceFixture,
     section5bInfrastructureFixture, section5bValidDirectionGateway,
@@ -33840,7 +33843,7 @@ example : ¬ Section5BDirectionInformationAffidavitSourceLinked
     Section5BFalseAffidavitDocumentIdentityLinked,
     Section5BFalseAffidavitOffence, Section5BFalseAffidavitContextMatchesRoute,
     Section5BFalseAffidavitRouteContext.providerIdentity,
-    Section5BFalseAffidavitDirectionProvenanceFixture]
+    section5BFalseAffidavitDirectionProvenanceFixture]
 
 /-- A different deponent cannot be substituted for the deponent identified
 by the direction/application source record. -/
@@ -33858,6 +33861,6 @@ example : ¬ Section5BDirectionInformationAffidavitSourceLinked
     Section5BFalseAffidavitDocumentIdentityLinked,
     Section5BFalseAffidavitOffence, Section5BFalseAffidavitContextMatchesRoute,
     Section5BFalseAffidavitRouteContext.providerIdentity,
-    Section5BFalseAffidavitDirectionProvenanceFixture]
+    section5BFalseAffidavitDirectionProvenanceFixture]
 
 end DomesticViolenceAct
