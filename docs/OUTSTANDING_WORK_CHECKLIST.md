@@ -3354,3 +3354,11 @@ Regulations 21–22 regression coverage expansion:
 s 5B second proof correction: [x] state the full positive-and-upper-bound extension condition; [x] unfold calendar-verified failure fixture in extension provenance and day-eight expiry regression. Exact-head CI pending for `5580fe5ae656b2d84d723f422286bb807b22401b`.
 
 Regulation 21 conditional notice coverage: [x] changed particulars requires a linked written notice; [x] unchanged particulars permits explicit absence of a notice without invented source evidence. Exact-head CI pending for `1caef4276d7fd221c9267902a83ef0228d6c94b3`.
+
+### Accepted s 5B extension/source verification
+
+- [x] Exact-head CI `51856985549` passed for `5580fe5ae656b2d84d723f422286bb807b22401b`.
+- [x] Full Lean build and executable model inventory passed.
+- [x] Form 18 timestamp/source record and court-day timeliness proof accepted.
+- [x] Form 19/Form 22 source-linked extension decision and cancellation-state relation accepted.
+- [x] Two-day extension day-seven/day-eight boundary regressions accepted.
