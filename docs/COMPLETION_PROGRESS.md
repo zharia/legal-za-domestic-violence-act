@@ -6670,3 +6670,8 @@ A composite link binds the expanded record to the same accused as the DVA sectio
 ### CPA s 60(11B) — order-state consistency refinement (25 December 2026)
 
 The expanded order disclosure model now rejects impossible fact combinations in which an order is marked as still in force although no corresponding DVA/PHA/similar order is recorded as having been issued. The condition is applied independently to all three order families. The earlier model already required force-status disclosure when an order was issued; this refinement additionally validates the internal relation between order existence and continuing force. A negative regression covers the impossible PHA state. Code head: `739e9a0c910c59c11bf91930f62e5d4d5dfad105`. Exact-head CI is pending; the preceding consistency commit's build passed, with its executable inventory still running.
+
+
+### CPA s 60(11B)(a)(ii) — conditional bail-status disclosure (25 December 2026)
+
+The first expanded predicate required a pending-charge bail-status disclosure unconditionally. The statute asks whether charges are pending and, if so, whether the accused has been released on bail in respect of those charges. Added the explicit `chargesPending` fact and made bail-status disclosure conditional on that fact. Two boundary regressions now prove that no bail-status statement is demanded where no charge is pending, while omission of bail status when charges are pending is rejected. Legacy-record consistency now reflects this conditional rule. Code head: `42f2f0e6936ff8c44563cf6d40c068e52413eb0d`; exact-head CI pending.
