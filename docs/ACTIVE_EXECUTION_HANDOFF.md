@@ -1564,3 +1564,10 @@ Runs [51859807999](https://github.com/zharia/legal-za-domestic-violence-act/acti
 ### Regulation 27 — Form 35 and police bundle source provenance (26 December 2026)
 
 First documentary layer implemented. `Regulation27BreachSourceEvidence` joins the Form 35 affidavit and police receipt, protection-order copy, warrant record/bundle and police station to the existing case/party/term/breach-event identities. Origin and authenticity are separate recorded propositions. Paper and electronic document-bundle routes remain conditional and follow the existing `Regulation27Compliant` branch; no paper certification requirement is imposed on electronic copies. Positive tests cover both modes; negative tests reject affidavit artifact substitution and breach-event substitution. Code commits `f60733fd8cd7797b5764bcc4b783e238825be2df` and `f09db0411e712be1e0d140d7439acc708bd8a3a6`; runs [51860245854](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51860245854) and [51860289625](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51860289625) running. Next: add negative tests for order/warrant artifacts, police receipt and conditional bundle evidence; then assess Regulation 28 Form 36 and ICMS/SAPS source records.
+
+
+### Verification placement correction — Regulations 25/26
+
+The initial new negative regressions were placed in an earlier namespace before the relevant fixture declarations. The model inventory correctly rejected the forward references. Moved the Regulation 25 cases to the Regulation 25 fixture block and the Regulation 26 cases to the Regulation 26 source fixture block. Commits: `94f1815c5d17b68bd5634d636791a8af5a190197`, `a73d56bbe31a3209c60cf45ba869580b14698405`, `340cee02db2184c8f3e5fa464ded0f14f4f673c9`. Exact-head runs `51860459517`, `51860490262`, `51860511513` running.
+
+Regulation 27 source negative coverage now also rejects substituted protection-order/warrant bundle artifacts, a zero police-receipt record, missing police-receipt origin and missing warrant-authenticity assessment. Test head `a540eee924d3751920b6b76cb2ec3c3ef3e08a79`; exact-head CI pending.
