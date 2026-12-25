@@ -2644,3 +2644,5 @@ Exact-head full CI [51759408652](https://github.com/zharia/legal-za-domestic-vio
 
 Exact-head full CI [51759596207](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51759596207) passed for code head `f2ef9dd14a2a6bd9cce93fd20c7c110369daa4ce`, including whitespace validation, proof-hole scan, Lake workspace resolution, full Lean build and executable model inventory. The accepted s 17(3) actor-complete tranche now covers a positive provider route, a positive employee route with distinct employee/provider identities and the employee penalty profile, and a negative employee/provider identity substitution.
 Section 17(1) now has an explicit offence-class/conviction-history penalty selector and regression coverage for each of paragraphs (a)–(d) across first and repeat convictions. Exact-head CI pending.
+
+The first build of the section 17(1) penalty selector found a Lean doc-comment delimiter collision. Reworded the comment without changing code semantics; corrected exact-head CI pending.
