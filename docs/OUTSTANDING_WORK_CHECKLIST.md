@@ -3417,3 +3417,5 @@ Regulation 24 alternative-service source evidence:
 - [x] Tie party, requester, case, interim order, non-service event, request and order identities.
 - [x] Positive source packet and wrong requester regression.
 - [ ] Exact-head CI for `05c5f0f5c2f067dbb0a88f9c425994669906fc3c`.
+
+Regulation 24 alternative-source declaration order: [x] place the linked predicate after `Regulation24AlternativeServiceJoinCompliant`. Exact-head CI pending for `fa917a3d95e473dcd101fcd5ff025a51d31fa2be`.
