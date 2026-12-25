@@ -3492,3 +3492,16 @@ Add a source-evidence layer that separately identifies the Form 34 affidavit and
 - [x] Remove duplicate Regulation 26 fixture declarations that blocked Lean compilation.
 - [ ] Exact-head build and executable inventory for `1f5d8c19358ab5de2a00e10f1164d78313b3c3e9` (run `51860115464`).
 - [ ] Re-run/confirm the Regulation 25 and Regulation 26 identity regressions against the corrected head.
+
+
+### L — Regulation 27 Form 35 source provenance
+
+- [x] Add affidavit, police receipt, protection-order and warrant source records.
+- [x] Link case, parties, breach term, breach event and police station identities.
+- [x] Keep source origin and authenticity assessments explicit.
+- [x] Preserve paper certified-copy/original-warrant versus electronic-copy alternatives.
+- [x] Add positive paper/electronic fixtures and negative affidavit-artifact/breach-event tests.
+- [ ] Exact-head CI for `f60733fd8cd7797b5764bcc4b783e238825be2df` (run `51860245854`).
+- [ ] Exact-head CI for `f09db0411e712be1e0d140d7439acc708bd8a3a6` (run `51860289625`).
+- [ ] Add negative order/warrant artifact and police receipt substitution tests.
+- [ ] Continue Regulation 28 Form 36 source provenance.
