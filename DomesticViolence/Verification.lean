@@ -19134,6 +19134,7 @@ example : SexualHarassmentQualifies
       complainantIdentity := 3,
       unwelcomeConductOccurred := True,
       conductKind := some .electronicCommunicationDisclosed,
+      expressionMode := some .implicit,
       contentNature := some .regardingComplainantSexualOrientationGenderOrGenderExpression,
       conductOffendsIntimidatesOrHumiliatesComplainant := True } := by
   simp [SexualHarassmentQualifies]
@@ -19144,6 +19145,7 @@ example : ¬ SexualHarassmentQualifies
       complainantIdentity := 3,
       unwelcomeConductOccurred := True,
       conductKind := some .remark,
+      expressionMode := some .explicit,
       contentNature := some .sexualNature,
       conductOffendsIntimidatesOrHumiliatesComplainant := False } := by
   simp [SexualHarassmentQualifies]
@@ -19189,7 +19191,7 @@ example : SexualHarassmentQualifies
     { mechanism := .promiseOfRewardForSexualCompliance,
       respondentIdentity := 2,
       complainantIdentity := 3,
-      promiseOfRewardMadeToComplainant := True,
+      promiseOfRewardIfComplainantCompliesWithSexuallyOrientedRequest := True,
       sexuallyOrientedRequest := True } := by
   simp [SexualHarassmentQualifies]
 
@@ -19207,7 +19209,7 @@ example : SexualHarassmentQualifies
     { mechanism := .threatOrReprisalForRefusal,
       respondentIdentity := 2,
       complainantIdentity := 3,
-      threatOfReprisalMadeToComplainant := True,
+      threatOfReprisalForRefusalMadeToComplainant := True,
       sexuallyOrientedRequest := True,
       refusalToComplyWithSexuallyOrientedRequest := True } := by
   simp [SexualHarassmentQualifies]
@@ -19216,7 +19218,7 @@ example : ¬ SexualHarassmentQualifies
     { mechanism := .threatOrReprisalForRefusal,
       respondentIdentity := 2,
       complainantIdentity := 3,
-      actualReprisalAgainstComplainant := True,
+      actualReprisalForRefusalAgainstComplainant := True,
       sexuallyOrientedRequest := True,
       refusalToComplyWithSexuallyOrientedRequest := False } := by
   simp [SexualHarassmentQualifies]
@@ -19245,6 +19247,18 @@ example : ¬ DomesticViolenceDefinitionQualifies
     DomesticViolenceFormEvidence.qualifies,
     DomesticViolenceFormEvidence.targetMatches,
     DomesticViolenceFormEvidence.actorMatches,
+    SexualHarassmentQualifies, sexualHarassmentAttentionExample]
+
+
+example : ¬ DomesticViolenceDefinitionQualifies
+    { classification := {
+        incident := 1, actor := 2, target := 4,
+        form := .sexualHarassment, harmBasis := .notRequired },
+      formEvidence := .sexualHarassment sexualHarassmentAttentionExample } := by
+  simp [DomesticViolenceDefinitionQualifies, DomesticViolenceFormEvidence.actorMatches,
+    DomesticViolenceFormEvidence.form,
+    DomesticViolenceFormEvidence.qualifies,
+    DomesticViolenceFormEvidence.targetMatches,
     SexualHarassmentQualifies, sexualHarassmentAttentionExample]
 
 
