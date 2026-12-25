@@ -7628,3 +7628,8 @@ Tightened the no-payment branch: where the Form 28 order exists but no refund pa
 ### Regulation 22 no-refund proof reduction correction
 
 The exact-head inventory exposed a Lean proof-reduction issue in the no-refund-to-State source tests: the composite join fixture was not being reduced reliably through the simp set. The proof now explicitly unfolds `regulation22NoRefundToState` before simplifying the source predicate. This changes proof reduction only, not the statutory predicate or fixture semantics. Correction commit `517acdba197c4d3fd67440784fdb8059de3b2222`; exact-head CI pending.
+
+
+### Regulation 22 refund transaction identity — 26 December 2026
+
+Extended actual refund-payment evidence to require a distinct transaction identity in addition to the payment record and artifact identities. The transaction identity must be present when payment is observed and absent when payment has not occurred. Updated paid, no-refund and not-yet-paid fixtures; added a negative regression rejecting an observed payment without a transaction identity. Predicate commit `80238eed1215cabbd4f24d6d12806d4b3aa1625e`; fixture/test commits `a9a47d686c03c15933f19adf57269f7eb9184920`, `a17512440df84cad848c1c116397da7dcdcb21b3`. Exact-head CI pending.
