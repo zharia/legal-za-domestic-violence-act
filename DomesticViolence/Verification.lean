@@ -34953,4 +34953,116 @@ theorem section5BFailureToFurnishExtensionApplicationDecisionSourceLinked :
     section5BFailureToFurnishExtensionBaseFixture,
     section5BFailureToFurnishExtensionIdentityFixture]
 
+
+/-! ## Short extension duration boundary regressions -/
+
+def section5BResponseFixtureWithFurtherDays
+    (elapsed furtherDays : Nat) : Section5BServiceLinkedResponse :=
+  let base := section5BResponseFixture elapsed True True True True
+  { base with
+    responseTiming := { base.responseTiming with
+      furtherOrdinaryCourtDays := furtherDays } }
+
+def section5BTwoDayExtensionFailureAssessment
+    (elapsed : Nat) : Section5BFailureToFurnishAssessment :=
+  { section5BFailureToFurnishIdentityFixture.failure.failure with
+    response := section5BResponseFixtureWithFurtherDays elapsed 2
+    requiredInformationFurnishedWithinApplicablePeriod := False }
+
+example :
+    Section5BExtensionPermitted
+      (section5BResponseFixtureWithFurtherDays 7 2).responseTiming := by
+  simp [Section5BExtensionPermitted,
+    section5BResponseFixtureWithFurtherDays, section5BResponseFixture]
+
+example :
+    ¬ Section5BExtensionPermitted
+      (section5BResponseFixtureWithFurtherDays 7 6).responseTiming := by
+  simp [Section5BExtensionPermitted,
+    section5BResponseFixtureWithFurtherDays, section5BResponseFixture]
+
+/-- A two-day extension makes day seven inclusive; the offence clock has
+not expired at the end of the actual period granted. -/
+example :
+    ¬ Section5BFailureToFurnishInTime
+      (section5BTwoDayExtensionFailureAssessment 7) := by
+  simp [Section5BFailureToFurnishInTime,
+    section5BTwoDayExtensionFailureAssessment,
+    section5BResponseFixtureWithFurtherDays,
+    section5BResponseFixture, section5BDirectServiceFixture,
+    Section5BDirectionServed, Section5BDirectionServiceCompliant,
+    Section5BServiceLinkedExtensionPermitted, Section5BExtensionPermitted]
+
+/-- The same two-day extension has expired on day eight. -/
+example :
+    Section5BFailureToFurnishInTime
+      (section5BTwoDayExtensionFailureAssessment 8) := by
+  simp [Section5BFailureToFurnishInTime,
+    section5BTwoDayExtensionFailureAssessment,
+    section5BResponseFixtureWithFurtherDays,
+    section5BResponseFixture, section5BDirectServiceFixture,
+    Section5BDirectionServed, Section5BDirectionServiceCompliant,
+    Section5BServiceLinkedExtensionPermitted, Section5BExtensionPermitted]
+
+def section5BTwoDayExtensionResponseSource
+    (elapsed : Nat) : Section5BProviderResponseSourceEvidence :=
+  { section5BFailureToFurnishForm18ResponseSource with
+    responseDateSerial := (section5BCalendarFixture elapsed).evaluationDateSerial
+    responseDateSerialInCourtRecord :=
+      (section5BCalendarFixture elapsed).evaluationDateSerial
+    responseCalendar := section5BCalendarFixture elapsed }
+
+def section5BTwoDayExtensionAssessment
+    (elapsed : Nat) (furnishedWithinPeriod : Prop) :
+    Section5BFailureToFurnishAssessment :=
+  { section5BFailureToFurnishIdentityFixture.failure.failure with
+    response := section5BResponseFixtureWithFurtherDays elapsed 2
+    requiredInformationFurnishedWithinApplicablePeriod := furnishedWithinPeriod }
+
+theorem section5BTwoDayExtensionResponseTimelyOnDaySeven :
+    Section5BProviderResponseTimelinessLinked
+      (section5BTwoDayExtensionAssessment 7 True)
+      100
+      (section5BTwoDayExtensionResponseSource 7) := by
+  have hCount :
+      Section5BOrdinaryCourtDaysElapsed (section5BCalendarFixture 7) = 7 := by
+    decide
+  have hValid := section5BCalendarFixture_valid 7
+  simp [section5BCalendarFixture] at hCount hValid
+  simp [Section5BProviderResponseTimelinessLinked,
+    Section5BProviderResponseWithinApplicablePeriod,
+    section5BTwoDayExtensionAssessment,
+    section5BTwoDayExtensionResponseSource,
+    section5BResponseFixtureWithFurtherDays,
+    section5BResponseFixture, section5BDirectServiceFixture,
+    Section5BServiceLinkedExtensionPermitted, Section5BExtensionPermitted,
+    Section5BDirectionServed, Section5BDirectionServiceCompliant,
+    section5BCalendarFixture, hCount, hValid]
+
+theorem section5BTwoDayExtensionResponseLateOnDayEight :
+    Section5BProviderResponseTimelinessLinked
+      (section5BTwoDayExtensionAssessment 8 False)
+      100
+      (section5BTwoDayExtensionResponseSource 8) := by
+  have hCount :
+      Section5BOrdinaryCourtDaysElapsed (section5BCalendarFixture 8) = 8 := by
+    decide
+  have hValid := section5BCalendarFixture_valid 8
+  simp [section5BCalendarFixture] at hCount hValid
+  simp [Section5BProviderResponseTimelinessLinked,
+    Section5BProviderResponseWithinApplicablePeriod,
+    section5BTwoDayExtensionAssessment,
+    section5BTwoDayExtensionResponseSource,
+    section5BResponseFixtureWithFurtherDays,
+    section5BResponseFixture, section5BDirectServiceFixture,
+    Section5BServiceLinkedExtensionPermitted, Section5BExtensionPermitted,
+    Section5BDirectionServed, Section5BDirectionServiceCompliant,
+    section5BCalendarFixture, hCount, hValid]
+
+example : (ProviderInformationDeadline.mk 7 true 2).Valid := by
+  decide
+
+example : ¬ (ProviderInformationDeadline.mk 8 true 2).Valid := by
+  decide
+
 end DomesticViolenceAct
