@@ -78,3 +78,25 @@ The first build of the new subsection (1) penalty selector found that the prose 
 ## Section 17(1) penalty selector verification — accepted
 
 Exact-head full CI [51760269322](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51760269322) passed for code head `c31b3652fbdf104b4840f074db2ee3d48b0398a2`, including the full Lean build and executable model inventory. This accepts the offence-class/conviction-history penalty selector and regressions for all four s 17(1) offence classes across first and repeat convictions.
+
+
+## Actor-identity and integrated-penalty semantic updates — 25 December 2026
+
+The B1 hierarchy and source locators above now have stronger implementation joins:
+
+- s 17(1)(b): publisher identity in the alleged publication event must equal the charged publisher identity.
+- s 17(1)(c): the person recorded as failing to comply with the issued direction must equal the charged actor.
+- s 17(1)(d): the integrated offence/penalty predicate preserves the original affidavit-only route, the Act 14 affidavit-only interval, and the Act 15 declaration alternative from 3 April 2024.
+- s 17(1)(i)–(ii): offence class, conduct date and conviction history select the correct historical/current penalty profile.
+- s 17(2): the charged witness, subpoena/warning subject and failure-event subject must be the same identity.
+- s 17(3): the provider/employee actor identity is joined to the underlying s 5B(11)(a)–(d) offence, and actor-specific penalty selection follows that identity.
+- s 17(4): the s 2B(4) failure is joined to the same qualified adult reporter identity and age threshold.
+
+Exact-head full CI acceptance:
+- s 17(1)(b)–(c) actor identity: [51761851311](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51761851311).
+- s 17(2) witness identity: [51761518876](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51761518876).
+- s 17(3) provider/employee identity and penalty selection: [51759596207](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51759596207).
+- s 17(4) adult reporter identity: [51761330427](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51761330427).
+- integrated s 17(1) offence/date/penalty and declaration commencement: [51763297068](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51763297068).
+
+These are implementation verification results, not independent legal opinions or real-world identity authentication. The source-unit hierarchy remains the validated candidate snapshot described above; the Act-wide A1/B1 programme and independent legal review remain open.
