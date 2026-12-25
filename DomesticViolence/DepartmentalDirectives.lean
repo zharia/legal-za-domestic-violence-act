@@ -929,8 +929,8 @@ theorem complete_section18b_operational_content_covers_discipline
 The section 3(3)(c) event-level duty and the section 18B directive-content
 requirements are distinct propositions. This bridge requires both: the
 section 3(3) assistance record asserts that further assistance was provided,
-and the applicable section 18B directive set specifies the peace-officer /
-complainant scene-assistance route. The event carries a correlation token
+and the applicable section 18B directive set specifies a peace-officer route
+for the recipient actually recorded in the event. The event carries a correlation token
 for the applicable directive set; this is a traceability device, not a
 statutory document or proof that the service assertion is factually true.
 -/
