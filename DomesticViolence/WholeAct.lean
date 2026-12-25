@@ -1507,14 +1507,17 @@ theorem section5b_linked_direction_requires_defined_provider
 
 
 /-- Section 5B deadline is five ordinary court days, not five elapsed days.
-The optional extension is a further five ordinary court days. -/
+The optional extension is a further period not exceeding five ordinary court days. -/
 structure ProviderInformationDeadline where
   ordinaryCourtDaysElapsed : Nat
   extensionGranted : Bool
+  furtherOrdinaryCourtDays : Nat
   deriving DecidableEq, Repr
 
 def ProviderInformationDeadline.Valid (d : ProviderInformationDeadline) : Prop :=
-  if d.extensionGranted then d.ordinaryCourtDaysElapsed ≤ 10
+  if d.extensionGranted then
+    0 < d.furtherOrdinaryCourtDays ∧ d.furtherOrdinaryCourtDays ≤ 5 ∧
+      d.ordinaryCourtDaysElapsed ≤ 5 + d.furtherOrdinaryCourtDays
   else d.ordinaryCourtDaysElapsed ≤ 5
 
 /-- The 48-hour respondent notification clock begins when the provider gives
