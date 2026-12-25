@@ -695,11 +695,13 @@ def Section18BShelterStandardsComplete
   serviceScopes ≠ [] ∧
     standards.all (fun standard =>
       standard.contentSpecified &&
-        decide ((standard.shelterIdentity, standard.serviceScopeIdentity) ∈
-          serviceScopes.map (fun scope => (scope.shelterIdentity, scope.serviceScopeIdentity)))) = true ∧
+        serviceScopes.any (fun scope =>
+          standard.shelterIdentity == scope.shelterIdentity &&
+            standard.serviceScopeIdentity == scope.serviceScopeIdentity)) = true ∧
     serviceScopes.all (fun scope =>
-      decide ((scope.shelterIdentity, scope.serviceScopeIdentity) ∈
-        standards.map (fun standard => (standard.shelterIdentity, standard.serviceScopeIdentity))) = true)
+      standards.any (fun standard =>
+        scope.shelterIdentity == standard.shelterIdentity &&
+          scope.serviceScopeIdentity == standard.serviceScopeIdentity)) = true)
 
 /-- Every shelter/scope pair has at least one specified minimum condition,
 with no orphan condition attached to another shelter or scope. -/
@@ -709,11 +711,13 @@ def Section18BShelterMinimumConditionsComplete
   serviceScopes ≠ [] ∧
     conditions.all (fun condition =>
       condition.contentSpecified &&
-        decide ((condition.shelterIdentity, condition.serviceScopeIdentity) ∈
-          serviceScopes.map (fun scope => (scope.shelterIdentity, scope.serviceScopeIdentity)))) = true ∧
+        serviceScopes.any (fun scope =>
+          condition.shelterIdentity == scope.shelterIdentity &&
+            condition.serviceScopeIdentity == scope.serviceScopeIdentity)) = true ∧
     serviceScopes.all (fun scope =>
-      decide ((scope.shelterIdentity, scope.serviceScopeIdentity) ∈
-        conditions.map (fun condition => (condition.shelterIdentity, condition.serviceScopeIdentity))) = true)
+      conditions.any (fun condition =>
+        scope.shelterIdentity == condition.shelterIdentity &&
+          scope.serviceScopeIdentity == condition.serviceScopeIdentity)) = true
 
 /-- Sections 18B(2)(f)–(g): designation of accredited shelters, service
 standards and minimum conditions are distinct obligations. Every service
