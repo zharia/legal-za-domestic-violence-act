@@ -44,3 +44,6 @@ The model does not decide whether a particular person actually performed an educ
 - [ ] Independent legal review of the full incorporated-definition boundary.
 
 **This closes one bounded B1 definition hierarchy only; A5, E2 and Act-wide acceptance remain open.**
+
+
+The current model build passed in run 51771861073. ECA version/licensing and event-level service/provider joins remain open external and consumer obligations.
