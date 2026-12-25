@@ -12534,6 +12534,7 @@ def section18bTestOperationalContent : Section18BOperationalContent :=
       affectedChildClassDefinition := IsDvaAffectedChild }
     publicEducation := {
       provisionsOfActExplained := True
+      publicCommunicationAboutActSpecified := True
       relevantFunctionaryObligationsExplained := True
       sapsObligationsIncluded := True
       complaintInstitutionRoutes := section18bTestComplaintInstitutionRoutes
@@ -13361,10 +13362,18 @@ example : ¬ Section18BJointIssuanceIdentityLinkedCompliant
     section18bTestJointIssuanceIdentityLink, section18bTestIssuer]
 
 
+/-- Section 18B(2)(e) requires public communication about the Act,
+not merely explanation of its provisions in an internal education model. -/
+example : ¬ Section18BPublicEducationComplete
+    { section18bTestOperationalContent.publicEducation with
+      publicCommunicationAboutActSpecified := False } := by
+  intro h
+  exact h.2.1
+
 example (f : Section18BPublicEducation)
     (h : Section18BPublicEducationComplete f) :
-    f.provisionsOfActExplained ∧ f.relevantFunctionaryObligationsExplained ∧
-      f.sapsObligationsIncluded ∧
+    f.provisionsOfActExplained ∧ f.publicCommunicationAboutActSpecified ∧
+      f.relevantFunctionaryObligationsExplained ∧ f.sapsObligationsIncluded ∧
       Section18BComplaintInstitutionCoverageComplete f.complaintInstitutionRoutes ∧
       Section18BComplaintSubjectDefinitionsComplete f.complaintSubjectDefinitions ∧
       Section18BFunctionaryObligationCoverageComplete f.functionaryObligationAnchorsExplained ∧
