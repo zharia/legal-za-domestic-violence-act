@@ -1376,16 +1376,16 @@ The first identity-linked implementation used proposition-level list membership 
 **Disposition — RESOLVED:** the s 5A(2)(b) warning path is bound to the same person and same warning event in the s 5A(3) offence record. This is model-level continuity, not proof that a real warning was validly issued or that an offence occurred. Source note: `source/section-5a-warning-offence-identity-link-2026-12-25.md`.
 
 
-## U-101 — Section 5A(1) subpoena not identity-linked to the s 5A(3) offence record
+## U-101 — Section 5A(1) subpoena-to-s 5A(3) offence identity continuity — RESOLVED
 
 **Severity:** Medium  
 **Category:** A5 event/person continuity  
 **Anchors:** DVA s 5A(1) and s 5A(3), inserted by Act 14 of 2021 s 7; effective 14 April 2023.
 
-**Gap:** The subpoena route was represented by a Boolean in the s 5A(3) offence trigger. The subpoena record and offence record did not identify the same subpoenaed person and same subpoena event.
-
-**Implementation under CI:** `Section5ASubpoenaOffenceIdentityLinked` composes the prescribed-manner, evidence-essentiality and qualified-court subpoena predicate with the s 5A(3) offence predicate. It binds subpoenaed-person identity to offence-subject identity and requires a present, matching subpoena-event token. The subpoena-specific route rejects warning-branch substitution; the separate warning route remains covered by U-100.
+**Implementation:** `Section5ASubpoenaOffenceIdentityLinked` composes the prescribed-manner, evidence-essentiality and qualified-court subpoena predicate with the s 5A(3) offence predicate. It binds subpoenaed-person identity to offence-subject identity and requires a present, matching subpoena-event token. The subpoena-specific route rejects warning-branch substitution; the separate warning route remains covered by U-100.
 
 **Regressions:** positive same-person/same-event case; wrong subpoenaed person; wrong offence subject; event mismatch; missing event token; warning-branch substitution.
 
-**Source note:** `source/section-5a-subpoena-offence-identity-link-2026-12-25.md`. Exact-head full CI [51819827563](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51819827563) for code head `8609c8a0600ca95616e1af0a1f5f33859af78e60` was queued when recorded. Do not close until executable model inventory passes.
+**Accepted:** exact-head full CI passed for code head `8609c8a0600ca95616e1af0a1f5f33859af78e60` in [run 51819827563](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51819827563), including whitespace, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
+
+**Disposition — RESOLVED:** the s 5A(1) subpoena route is bound to the same subpoenaed person and same subpoena event in the s 5A(3) offence record. The warning route remains separately linked under U-100. This is model-level continuity, not proof of service, receipt, culpability or an actual offence. Source note: `source/section-5a-subpoena-offence-identity-link-2026-12-25.md`.
