@@ -2947,7 +2947,10 @@ def Regulation33RegisterSourceEvidenceLinked
   source.noticeMatchesICMSAndRepository ∧
   source.outcomeMatchesRepository ∧
   (register.identity.relatedOrderIdentity.isSome →
-    (source.relatedOrderIdentityInDocument = register.identity.relatedOrderIdentity ∧
+    (source.relatedOrderDocumentIdentity.isSome ∧
+     source.relatedOrderArtifactIdentity.isSome ∧
+     source.relatedOrderRegisterRecordIdentity.isSome ∧
+     source.relatedOrderIdentityInDocument = register.identity.relatedOrderIdentity ∧
      source.relatedOrderIdentityInArtifact = register.identity.relatedOrderIdentity ∧
      source.relatedOrderDocumentIdentity = source.relatedOrderDocumentIdentityInRegister ∧
      source.relatedOrderArtifactIdentity = source.relatedOrderArtifactIdentityInRegister ∧
