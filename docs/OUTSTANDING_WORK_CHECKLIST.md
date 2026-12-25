@@ -3672,3 +3672,15 @@ Add a source-evidence layer that separately identifies the Form 34 affidavit and
 - [x] Corrected source suite and explicit no-order path passed exact-head CI `51862624419`.
 - [x] Order/cost/means identity-to-document/artifact/court-record correspondence passed `51862775542`.
 - [x] Three negative court-record identity substitutions passed `51862823345`.
+
+
+### Accepted S — Regulations 35–37
+
+- [x] Regulation 35 legal-aid scope/import negative tests passed exact-head CI `51862966106`.
+- [x] Regulation 36 conditional transitional preservation tests passed `51862966106`.
+- [x] Regulation 37 commencement assertion passed `51862966106`.
+
+### T — Regulations 21–22 operational source evidence
+
+- [ ] Regulation 21: link actual provider-list version, publication artifact/capture, change notice and DG distribution evidence.
+- [ ] Regulation 22: link Form 28 refund order, underlying State-payment evidence, recipient/amount and refund payment/receipt where available.
