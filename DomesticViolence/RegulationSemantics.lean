@@ -1543,6 +1543,125 @@ def Regulation25WarrantJoinCompliant (j : Regulation25WarrantJoin) : Prop :=
   Regulation25Compliant j.warrant ∧
   Regulation25WarrantIdentityLinked j
 
+/-- Source evidence for Regulation 25's Form 33 warrant issue and
+same-day ICMS, repository and chosen-police-station transmission. -/
+structure Regulation25WarrantSourceEvidence where
+  warrantDocumentIdentity : Nat
+  warrantDocumentIdentityInCourtRecord : Nat
+  warrantArtifactIdentity : Nat
+  warrantArtifactIdentityInCourtRecord : Nat
+  warrantIdentity : Nat
+  warrantIdentityInICMSCapture : Nat
+  warrantIdentityInRepository : Nat
+  warrantIdentityInPoliceBundle : Nat
+  form33Identity : Nat
+  form33IdentityInWarrant : Nat
+  form33IdentityInCourtRecord : Nat
+  protectionOrderDocumentIdentity : Nat
+  protectionOrderDocumentIdentityInCourtRecord : Nat
+  protectionOrderArtifactIdentity : Nat
+  protectionOrderArtifactIdentityInCourtRecord : Nat
+  protectionOrderIdentity : Nat
+  protectionOrderIdentityInWarrant : Nat
+  protectionOrderIdentityInRepository : Nat
+  protectionOrderIdentityInPoliceBundle : Nat
+  caseIdentity : Nat
+  caseIdentityInWarrant : Nat
+  caseIdentityInICMSCapture : Nat
+  caseIdentityInRepository : Nat
+  caseIdentityInPoliceBundle : Nat
+  complainantIdentity : Nat
+  complainantIdentityInOrder : Nat
+  complainantIdentityInStationChoice : Nat
+  chosenPoliceStationIdentity : Nat
+  chosenPoliceStationIdentityInSubmission : Nat
+  icmsCaptureRecordIdentity : Nat
+  repositoryUploadRecordIdentity : Nat
+  policeSubmissionRecordIdentity : Nat
+  issueDay : Nat
+  icmsCaptureDay : Nat
+  repositoryUploadDay : Nat
+  policeSubmissionDay : Nat
+  warrantSourceOriginRecorded : Prop
+  warrantAuthenticityAssessmentRecorded : Prop
+  form33SourceOriginRecorded : Prop
+  form33AuthenticityAssessmentRecorded : Prop
+  protectionOrderSourceOriginRecorded : Prop
+  protectionOrderAuthenticityAssessmentRecorded : Prop
+  icmsCaptureSourceOriginRecorded : Prop
+  repositoryUploadSourceOriginRecorded : Prop
+  policeSubmissionSourceOriginRecorded : Prop
+  warrantArtifactMatchesCourtRecord : Prop
+  form33MatchesWarrantRecord : Prop
+  protectionOrderArtifactMatchesCourtRecord : Prop
+  icmsCaptureMatchesWarrant : Prop
+  repositoryUploadMatchesWarrant : Prop
+  policeSubmissionMatchesWarrant : Prop
+
+def Regulation25WarrantSourceEvidenceLinked
+    (join : Regulation25WarrantJoin)
+    (source : Regulation25WarrantSourceEvidence) : Prop :=
+  Regulation25WarrantJoinCompliant join ∧
+  0 < source.warrantDocumentIdentity ∧
+  source.warrantDocumentIdentity =
+    source.warrantDocumentIdentityInCourtRecord ∧
+  0 < source.warrantArtifactIdentity ∧
+  source.warrantArtifactIdentity =
+    source.warrantArtifactIdentityInCourtRecord ∧
+  source.warrantIdentity = join.identityLink.warrantIdentity ∧
+  source.warrantIdentity = source.warrantIdentityInICMSCapture ∧
+  source.warrantIdentity = source.warrantIdentityInRepository ∧
+  source.warrantIdentity = source.warrantIdentityInPoliceBundle ∧
+  0 < source.form33Identity ∧
+  source.form33Identity = source.form33IdentityInWarrant ∧
+  source.form33Identity = source.form33IdentityInCourtRecord ∧
+  source.protectionOrderDocumentIdentity =
+    source.protectionOrderDocumentIdentityInCourtRecord ∧
+  source.protectionOrderArtifactIdentity =
+    source.protectionOrderArtifactIdentityInCourtRecord ∧
+  source.protectionOrderIdentity =
+    join.identityLink.protectionOrderIdentity ∧
+  source.protectionOrderIdentity = source.protectionOrderIdentityInWarrant ∧
+  source.protectionOrderIdentity =
+    source.protectionOrderIdentityInRepository ∧
+  source.protectionOrderIdentity =
+    source.protectionOrderIdentityInPoliceBundle ∧
+  source.caseIdentity = join.identityLink.caseIdentity ∧
+  source.caseIdentity = source.caseIdentityInWarrant ∧
+  source.caseIdentity = source.caseIdentityInICMSCapture ∧
+  source.caseIdentity = source.caseIdentityInRepository ∧
+  source.caseIdentity = source.caseIdentityInPoliceBundle ∧
+  source.complainantIdentity = join.identityLink.complainantIdentityInOrder ∧
+  source.complainantIdentity = source.complainantIdentityInOrder ∧
+  source.complainantIdentity =
+    source.complainantIdentityInStationChoice ∧
+  source.chosenPoliceStationIdentity =
+    join.identityLink.chosenPoliceStationIdentity ∧
+  source.chosenPoliceStationIdentity =
+    source.chosenPoliceStationIdentityInSubmission ∧
+  0 < source.icmsCaptureRecordIdentity ∧
+  0 < source.repositoryUploadRecordIdentity ∧
+  0 < source.policeSubmissionRecordIdentity ∧
+  source.issueDay = join.identityLink.issueDay ∧
+  source.issueDay = source.icmsCaptureDay ∧
+  source.issueDay = source.repositoryUploadDay ∧
+  source.issueDay = source.policeSubmissionDay ∧
+  source.warrantSourceOriginRecorded ∧
+  source.warrantAuthenticityAssessmentRecorded ∧
+  source.form33SourceOriginRecorded ∧
+  source.form33AuthenticityAssessmentRecorded ∧
+  source.protectionOrderSourceOriginRecorded ∧
+  source.protectionOrderAuthenticityAssessmentRecorded ∧
+  source.icmsCaptureSourceOriginRecorded ∧
+  source.repositoryUploadSourceOriginRecorded ∧
+  source.policeSubmissionSourceOriginRecorded ∧
+  source.warrantArtifactMatchesCourtRecord ∧
+  source.form33MatchesWarrantRecord ∧
+  source.protectionOrderArtifactMatchesCourtRecord ∧
+  source.icmsCaptureMatchesWarrant ∧
+  source.repositoryUploadMatchesWarrant ∧
+  source.policeSubmissionMatchesWarrant
+
 /-- Regulation 26(2)(b): the existing warrant must have been executed
 and cancelled, or lost, or destroyed. -/
 inductive Regulation26ExistingWarrantDisposition
