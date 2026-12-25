@@ -1687,3 +1687,6 @@ Regulation 22 actual refund-payment evidence now requires a transaction identity
 
 
 Reg 22 no-refund proof root cause: source tests forward-referenced a later semantic join, causing Lean to treat the name as a local variable. Added a source-specific no-refund join fixture before the source tests and unfolded it in both proofs. Commits `2d9eb7a51269407348d7e5020db35952a1f085eb`, `1acf0ca678d8dd276c6574766f14f9c57602bcda`; exact-head CI pending.
+
+
+Regulation 21 publication provenance now binds the publication website's owning authority to the Communications DG; added a negative website-owner substitution regression. Commits `8d491608501cecb6831bd971e431e3944f8c3aff`, `24ea60cddd7ce4c5d301dde2e4cfc935b950c33c`; exact-head CI pending.
