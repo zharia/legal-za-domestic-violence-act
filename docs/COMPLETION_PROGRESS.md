@@ -6781,3 +6781,8 @@ Validated the materially revised s 1 definition of “residence” at current wo
 ## 25 December 2026 — B1 section 1 respondent definition hierarchy validated
 
 Validated the respondent definition parent and reconciled the source grammar: a shared domestic-relationship gateway governs two sibling alternatives, direct commission/alleged commission (a) or use/alleged use of a third-party actor (b). The trailing unnumbered object “an act of domestic violence against the complainant” is a common continuation applying to both routes, not a third route and not a child exclusive to (b). The third-party actor remains a distinct statutory identity; s 1(2)(c) supplies the attribution rule. Updated the B1 nested source-unit register, locator ledger and exact collation. This is a source-hierarchy increment; no Lean code or CI claim was added. Next section 1 parent candidate: “sexual abuse”.
+
+
+## 25 December 2026 — B1 section 1 sexual-abuse parent and non-limitation qualifier
+
+Validated the section 1 “sexual abuse” definition as one materially clarified unnumbered parent at current working-text line 518, with a trailing non-limitation qualifier. The original Act 116/1998 s 1(xix), GG 19537 printed p. 6, contained the core sexual-integrity definition; Act 14/2021 s 2, GG 45824 p. 16, added the express rule that the conduct is included irrespective of whether it constitutes a Sexual Offences Act offence. This external offence reference is not an element or threshold for the DVA definition. Added the qualifier as a nested source unit and updated the locator ledger and identity crosswalk. No Lean code changed. Source: `source/b1-primary-source-reconciliation-section-1-sexual-abuse-2026-12-25.md`. Six section 1 parent candidates remain.
