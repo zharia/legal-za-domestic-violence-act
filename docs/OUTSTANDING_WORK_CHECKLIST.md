@@ -2684,3 +2684,8 @@ Exact-head full CI [51761518876](https://github.com/zharia/legal-za-domestic-vio
 ## Section 17(1)(b)-(c) charged actor identity — accepted
 
 Exact-head full CI [51761851311](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51761851311) passed for code head `7a169f81bf902f1ff8ecf8a5fb9935787b62fdc3`, including the full Lean build and executable model inventory. The publication offence now binds the charged publisher to the publication event; the direction-breach offence binds the charged actor to the person recorded in the actual non-compliance event. Both identity-substitution regressions passed.
+
+
+## Section 17 consolidated formalisation — 25 December 2026
+
+Section 17(1)(a)–(d) now has event/identity-linked offence routes and offence-specific penalty-band selection. Section 17(2)–(4) now has versioned, incorporated-offence and identity-complete routes, with accepted exact-head CI for witness, provider/employee and adult-reporter identity continuity. See the consolidated matrix in `source/section-17-exact-gazette-collation.md`. Criminal fault/defences/proof, A1/B1 source closure and independent legal review remain outstanding.
