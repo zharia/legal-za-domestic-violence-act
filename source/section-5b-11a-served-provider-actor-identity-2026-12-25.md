@@ -81,3 +81,8 @@ Exact-head full CI [51853434677](https://github.com/zharia/legal-za-domestic-vio
 ### Response timestamp/calendar refinement — 25 December 2026
 
 The failure-assessment proposition is now explicit as `requiredInformationFurnishedWithinApplicablePeriod`. Form 18 source evidence carries response date/time and court-record copies plus a response-date calendar using the same service-date anchor. `Section5BProviderResponseTimelinessLinked` checks the five-day default or a validly extended ten-day period. A day-six Form 18 under the default period remains late even though the filing is source-linked. Code commit `d63705ff870be9b90a29b24f76b47a70d51559f0`; exact-head CI pending.
+
+
+### Response-time proof correction — 25 December 2026
+
+Run [51853926174](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51853926174) passed the full module build but failed executable inventory on calendar validity simplification and composite proof reuse. Added named Form 18 source-link/timeliness theorems and explicitly reduced the calendar fixture validity hypothesis. Correction commit `e69e14d71308d9f15261b72b50210091485a06ee`; exact-head CI [51854233211](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51854233211) queued.
