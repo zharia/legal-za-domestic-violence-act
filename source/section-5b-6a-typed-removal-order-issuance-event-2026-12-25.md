@@ -27,7 +27,7 @@ The typed event is a structured representation, not proof that the underlying co
 
 ## Variation instrument refinement
 
-Added `Section5BRemovalOrderVariationEvent` with its own instrument identity, parent-order identity, original and operative removal-terms identities, issuance status and set-aside status. The event-linked predicate now requires the variation to point to the original issuance event, the operative order identity to match the variation instrument, and the terms used by the compliance assessment to match the variation's operative terms. Original-order cases instead require the original terms identity and no variation event. Regressions now include a valid variation, wrong parent, mismatched operative terms and set-aside. Exact-head CI pending.
+Added `Section5BRemovalOrderVariationEvent` with its own instrument identity, parent-order identity, original and operative removal-terms identities, issuance status and set-aside status. The event-linked predicate now requires the variation to point to the original issuance event, the operative order identity to match the variation instrument, and the terms used by the compliance assessment to match the variation's operative terms. Original-order cases instead require the original terms identity and no variation event. Regressions now include a valid variation, wrong parent, mismatched operative terms and set-aside. **Accepted:** exact-head full CI [51839615210](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51839615210) passed for code head `41ec0ee0c8d368acbaf9efc708a50b7f1db3e3b2`, including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
 
 
 ## 25 December 2026 — typed variation instrument and term continuity
