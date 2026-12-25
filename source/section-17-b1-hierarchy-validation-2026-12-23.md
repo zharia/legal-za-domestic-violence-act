@@ -73,3 +73,8 @@ Added `Section17Subsection1PenaltyFor`, which selects the penalty band from both
 ## Lean comment delimiter correction
 
 The first build of the new subsection (1) penalty selector found that the prose phrase `five-/ten-year` contained Lean's block-comment closing delimiter. Reworded the doc comment as `five-year and ten-year` (and likewise for the two-/four-year description) without changing the selector or penalty values. Corrected exact-head CI pending.
+
+
+## Section 17(1) penalty selector verification — accepted
+
+Exact-head full CI [51760269322](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51760269322) passed for code head `c31b3652fbdf104b4840f074db2ee3d48b0398a2`, including the full Lean build and executable model inventory. This accepts the offence-class/conviction-history penalty selector and regressions for all four s 17(1) offence classes across first and repeat convictions.
