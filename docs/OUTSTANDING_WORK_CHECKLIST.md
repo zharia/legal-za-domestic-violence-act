@@ -2663,3 +2663,5 @@ Composed s 2A(3) protection with the same report and section 1-qualified functio
 ## Reporting-protection composition verification — accepted
 
 Exact-head full CI [51760592626](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51760592626) passed for code head `2a9fec9c27912fafb7c5f54d5f00bbf0ff124c61`, including the full Lean build and executable model inventory. This accepts the s 2A functionary/report/protection composition and the s 2B same-report/adult-reporter/protection/offence composition, with regressions rejecting reporter-identity mismatches.
+
+Added an identity-complete s 17(4) wrapper joining commencement, the full s 2B(4) failure predicate and the same qualified adult reporter. Tests reject identity mismatch and an under-18 reporter. Exact-head CI pending.
