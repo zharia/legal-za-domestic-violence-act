@@ -66,3 +66,8 @@ The current failure assessment field `requiredInformationFurnished` must be made
 ### Fifth verification correction — 25 December 2026
 
 Run [51852993777](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51852993777) passed the module build but failed executable inventory on the unsupported tactic and missing base Form 16 source fixture unfolding in the electronic branch. Corrected with simplification and the explicit shared source fixture. Correction commit `8a81628232df998c3e002f520cb24abf66597759`; exact-head CI pending.
+
+
+### Sixth verification correction — 25 December 2026
+
+Run [51853243808](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51853243808) passed the full Lean build but left one negative service-event mismatch proof open. Replaced the simplifier step with direct equality elimination in `ee507d83e57cae7016539be821d5690eba963cc1`; exact-head CI pending.
