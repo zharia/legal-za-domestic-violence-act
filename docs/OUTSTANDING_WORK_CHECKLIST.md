@@ -3225,3 +3225,8 @@ Run [51852993777](https://github.com/zharia/legal-za-domestic-violence-act/actio
 ### F — s 5B(11)(a) sixth proof correction (25 December 2026)
 
 Run [51853243808](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51853243808) passed the full Lean build but left one negative service-event identity goal. Replaced simplification with direct equality elimination in `ee507d83e57cae7016539be821d5690eba963cc1`; exact-head CI pending.
+
+
+### U-028 — Regulations 21–22 operational source provenance
+
+After the s 5B(11)(a) Form 19/Form 22 extension-decision and response-time joins, add documentary source packets for (i) the Regulation 21 provider-list version, publication/website capture, change notice where applicable, and Director-General email/hand-delivery distribution record; and (ii) the Regulation 22 Form 28 refund order, underlying State-payment evidence, amount, recipient and payment/receipt record where available. Existing semantic joins do not, by themselves, prove that the actual list was published/distributed or that a refund was paid. Do not infer those real-world events from a compliance boolean or order alone.
