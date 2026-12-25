@@ -13042,6 +13042,51 @@ example : ¬ Section18BOperationalContentComplete
     Section18BRiskAssessmentComplete,
     Section18BDisciplineComplete, section18BRequiredDisciplineActorClasses, section18bTestOperationalContent]
 
+/-- Section 18B(2)(h): referral is an independently sufficient
+further-services route; direct provision need not also be specified. -/
+example : Section18BRiskAssessmentComplete
+    { mannerOfRiskAssessmentSpecified := True
+      riskAssessmentInRespectOfComplainantSpecified := True
+      furtherServicesDirectProvisionSpecified := False
+      furtherServicesReferralSpecified := True } := by
+  simp [Section18BRiskAssessmentComplete]
+
+/-- Section 18B(2)(h): direct provision is an independently sufficient
+further-services route; referral need not also be specified. -/
+example : Section18BRiskAssessmentComplete
+    { mannerOfRiskAssessmentSpecified := True
+      riskAssessmentInRespectOfComplainantSpecified := True
+      furtherServicesDirectProvisionSpecified := True
+      furtherServicesReferralSpecified := False } := by
+  simp [Section18BRiskAssessmentComplete]
+
+/-- Section 18B(2)(h): a directive may provide for both further-service
+routes without making either route exclusive. -/
+example : Section18BRiskAssessmentComplete
+    { mannerOfRiskAssessmentSpecified := True
+      riskAssessmentInRespectOfComplainantSpecified := True
+      furtherServicesDirectProvisionSpecified := True
+      furtherServicesReferralSpecified := True } := by
+  simp [Section18BRiskAssessmentComplete]
+
+/-- Section 18B(2)(h): naming a further-service route cannot cure omission
+of the prescribed manner of risk assessment. -/
+example : ¬ Section18BRiskAssessmentComplete
+    { mannerOfRiskAssessmentSpecified := False
+      riskAssessmentInRespectOfComplainantSpecified := True
+      furtherServicesDirectProvisionSpecified := True
+      furtherServicesReferralSpecified := False } := by
+  simp [Section18BRiskAssessmentComplete]
+
+/-- Section 18B(2)(h): a method not specified as being in respect of a
+complainant is insufficient even if a further-service route is named. -/
+example : ¬ Section18BRiskAssessmentComplete
+    { mannerOfRiskAssessmentSpecified := True
+      riskAssessmentInRespectOfComplainantSpecified := False
+      furtherServicesDirectProvisionSpecified := False
+      furtherServicesReferralSpecified := True } := by
+  simp [Section18BRiskAssessmentComplete]
+
 /-- Both s 18B(3) actor labels must be represented. -/
 example : ¬ Section18BDisciplineComplete {
     routes := [
