@@ -3185,3 +3185,6 @@ Regulation 22 Form 28 and State-payment source provenance accepted by `518668795
 
 
 Regulation 21 publication evidence chain now runs from Communications DG website ownership to exact website capture and list artifact. Negative capture-website substitution regression added; CI pending.
+
+
+Regulation 21 website-owner authority link passed `51867081738`; exact capture-to-website identity refinement pending `51867286177`.
