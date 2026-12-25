@@ -19406,6 +19406,32 @@ example : ¬ ChildExposureQualifies
       childExperiencesEffectsOfDomesticViolence := False } := by
   simp [ChildExposureQualifies, childExposureSeeExample, IsChild]
 
+/-- Economic-abuse evidence is attached to the same complainant as the
+incident target. -/
+example : DomesticViolenceDefinitionQualifies
+    { classification := {
+        incident := 1, actor := 2, target := 3,
+        form := .economicAbuse, harmBasis := .notRequired },
+      formEvidence := .economicAbuse economicAbuseOtherBaseFacts } := by
+  simp [DomesticViolenceDefinitionQualifies,
+    DomesticViolenceFormEvidence.actorMatches,
+    DomesticViolenceFormEvidence.form,
+    DomesticViolenceFormEvidence.qualifies,
+    DomesticViolenceFormEvidence.targetMatches,
+    EconomicAbuseQualifies, economicAbuseOtherBaseFacts]
+
+example : ¬ DomesticViolenceDefinitionQualifies
+    { classification := {
+        incident := 1, actor := 2, target := 4,
+        form := .economicAbuse, harmBasis := .notRequired },
+      formEvidence := .economicAbuse economicAbuseOtherBaseFacts } := by
+  simp [DomesticViolenceDefinitionQualifies,
+    DomesticViolenceFormEvidence.actorMatches,
+    DomesticViolenceFormEvidence.form,
+    DomesticViolenceFormEvidence.qualifies,
+    DomesticViolenceFormEvidence.targetMatches,
+    EconomicAbuseQualifies, economicAbuseOtherBaseFacts]
+
 /-- The exposed child is the same person as the incident target. -/
 example : DomesticViolenceDefinitionQualifies
     { classification := {
