@@ -4906,6 +4906,7 @@ def section17ApplicationDeclarationLink :
       declarationIdentity := 1721
       applicationIdentity := 1722
       declarantIdentity := 1723
+      declarationMade := True
       applicationUnderAct := True
       declarationRelatesToApplication := True }
     offenceDeclarationIdentity := 1721
@@ -4948,6 +4949,18 @@ example : ¬ Section17ApplicationDeclarationLinkedOffenceCommitted
       evidence := {
         section17ApplicationDeclarationLink.evidence with
         applicationUnderAct := False } } := by
+  simp [Section17ApplicationDeclarationLinkedOffenceCommitted,
+    Section17FalseStatementVersionedOffenceCommitted,
+    LegalDateOnOrAfter, LegalDateBefore,
+    section17ApplicationDeclarationLink]
+
+/-- A declaration alternative requires an actual declaration, not merely
+an application/declarant record with a declaration identifier. -/
+example : ¬ Section17ApplicationDeclarationLinkedOffenceCommitted
+    { section17ApplicationDeclarationLink with
+      evidence := {
+        section17ApplicationDeclarationLink.evidence with
+        declarationMade := False } } := by
   simp [Section17ApplicationDeclarationLinkedOffenceCommitted,
     Section17FalseStatementVersionedOffenceCommitted,
     LegalDateOnOrAfter, LegalDateBefore,
