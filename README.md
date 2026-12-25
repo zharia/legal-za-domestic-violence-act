@@ -1396,3 +1396,4 @@ Exact-head full CI [51759408652](https://github.com/zharia/legal-za-domestic-vio
 ## Employee-branch verification — accepted
 
 Exact-head full CI [51759596207](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51759596207) passed for code head `f2ef9dd14a2a6bd9cce93fd20c7c110369daa4ce`, including whitespace validation, proof-hole scan, Lake workspace resolution, full Lean build and executable model inventory. The accepted s 17(3) actor-complete tranche now covers a positive provider route, a positive employee route with distinct employee/provider identities and the employee penalty profile, and a negative employee/provider identity substitution.
+Added an offence-class/conviction-history selector for section 17(1), with regressions confirming the distinct paragraph (a) five-/ten-year bands and the shared paragraphs (b)–(d) two-/four-year bands. Exact-head CI pending.
