@@ -19154,7 +19154,7 @@ def spiritualAbuseBaseFacts : SpiritualAbuseFacts :=
     directedAtComplainant := True,
     hatredAdvocatedBecauseOfReligiousOrSpiritualBeliefs := True,
     advocacyConstitutesIncitementToCauseHarm := True,
-    preventsConstitutionalFreedomOrExternalManifestation := False,
+    spiritualFreedomInterferences := [],
     manipulatesBeliefsToJustifyOrRationaliseAbuse := False }
 
 example : SpiritualAbuseQualifies spiritualAbuseBaseFacts := by
@@ -19977,7 +19977,7 @@ example : SpiritualAbuseQualifies
       directedAtComplainant := True,
       hatredAdvocatedBecauseOfReligiousOrSpiritualBeliefs := True,
       advocacyConstitutesIncitementToCauseHarm := True,
-      preventsConstitutionalFreedomOrExternalManifestation := False,
+      spiritualFreedomInterferences := [],
       manipulatesBeliefsToJustifyOrRationaliseAbuse := False } := by
   simp [SpiritualAbuseQualifies]
 
@@ -19987,7 +19987,7 @@ example : ¬ SpiritualAbuseQualifies
       directedAtComplainant := True,
       hatredAdvocatedBecauseOfReligiousOrSpiritualBeliefs := True,
       advocacyConstitutesIncitementToCauseHarm := False,
-      preventsConstitutionalFreedomOrExternalManifestation := False,
+      spiritualFreedomInterferences := [],
       manipulatesBeliefsToJustifyOrRationaliseAbuse := False } := by
   simp [SpiritualAbuseQualifies]
 
@@ -19998,7 +19998,29 @@ example : SpiritualAbuseQualifies
       directedAtComplainant := True,
       hatredAdvocatedBecauseOfReligiousOrSpiritualBeliefs := False,
       advocacyConstitutesIncitementToCauseHarm := False,
-      preventsConstitutionalFreedomOrExternalManifestation := True,
+      spiritualFreedomInterferences := [.religion],
+      manipulatesBeliefsToJustifyOrRationaliseAbuse := False } := by
+  simp [SpiritualAbuseQualifies]
+
+/-- External manifestation of religious or spiritual convictions is
+one of the independently represented constitutional-freedom interests. -/
+example : SpiritualAbuseQualifies
+    { mechanism := .preventionOfConstitutionalReligiousOrConscienceFreedom,
+      directedAtComplainant := True,
+      hatredAdvocatedBecauseOfReligiousOrSpiritualBeliefs := False,
+      advocacyConstitutesIncitementToCauseHarm := False,
+      spiritualFreedomInterferences := [.externalManifestationOfConvictions],
+      manipulatesBeliefsToJustifyOrRationaliseAbuse := False } := by
+  simp [SpiritualAbuseQualifies]
+
+/-- The prevention route fails when no listed constitutional freedom or
+external manifestation is interfered with. -/
+example : ¬ SpiritualAbuseQualifies
+    { mechanism := .preventionOfConstitutionalReligiousOrConscienceFreedom,
+      directedAtComplainant := True,
+      hatredAdvocatedBecauseOfReligiousOrSpiritualBeliefs := False,
+      advocacyConstitutesIncitementToCauseHarm := False,
+      spiritualFreedomInterferences := [],
       manipulatesBeliefsToJustifyOrRationaliseAbuse := False } := by
   simp [SpiritualAbuseQualifies]
 
@@ -20008,7 +20030,7 @@ example : SpiritualAbuseQualifies
       directedAtComplainant := True,
       hatredAdvocatedBecauseOfReligiousOrSpiritualBeliefs := False,
       advocacyConstitutesIncitementToCauseHarm := False,
-      preventsConstitutionalFreedomOrExternalManifestation := False,
+      spiritualFreedomInterferences := [],
       manipulatesBeliefsToJustifyOrRationaliseAbuse := True } := by
   simp [SpiritualAbuseQualifies]
 
@@ -20019,7 +20041,7 @@ example : ¬ SpiritualAbuseQualifies
       directedAtComplainant := False,
       hatredAdvocatedBecauseOfReligiousOrSpiritualBeliefs := False,
       advocacyConstitutesIncitementToCauseHarm := False,
-      preventsConstitutionalFreedomOrExternalManifestation := False,
+      spiritualFreedomInterferences := [],
       manipulatesBeliefsToJustifyOrRationaliseAbuse := True } := by
   simp [SpiritualAbuseQualifies]
 
