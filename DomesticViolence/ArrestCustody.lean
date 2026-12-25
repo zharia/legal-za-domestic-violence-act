@@ -62,13 +62,20 @@ theorem cpa_arrest_force_requires_authorised_arrestor
     f.arrestorAuthorisedToArrestOrAssist :=
   (h.1 used).1
 
+theorem cpa_arrest_force_requires_reasonable_suspicion
+    (f : CPAArrestForceFacts)
+    (h : CPAArrestForceCompliant f)
+    (used : f.forceUsed) :
+    f.suspectReasonablySuspectedOfCommittingOrHavingCommittedAnOffence :=
+  (h.1 used).2.1
+
 theorem cpa_arrest_force_requires_necessity_and_proportionality
     (f : CPAArrestForceFacts)
     (h : CPAArrestForceCompliant f)
     (used : f.forceUsed) :
     f.forceReasonablyNecessary ∧ f.forceProportional := by
   rcases h.1 used with
-    ⟨_, _, _, _, _, hNecessary, hProportional⟩
+    ⟨_, _, _, _, _, _, hNecessary, hProportional⟩
   exact ⟨hNecessary, hProportional⟩
 
 theorem cpa_deadly_force_requires_statutory_gateway
