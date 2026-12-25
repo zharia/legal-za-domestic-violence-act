@@ -3015,3 +3015,5 @@ Regulations 21–22 source fixture coverage: Regulation 21 has a positive list-v
 Regulation 21 source evidence is now tied to the `Regulation21ProviderListJoin` identity link: list/version, communications DG, justice DG, distribution mode and changed-particulars notice. This avoids an unanchored evidence packet that could name a different recipient or list version. Exact-head CI pending: [51856166602](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51856166602).
 
 The Regulation 21–22 source model is at code head `9cf7a3cd5878cf4532e47bb60a83be41467d0072` following parser corrections. Verification status remains pending.
+
+Additional Regulation 21 negative coverage rejects list-version, publisher, recipient, distribution-mode and conditional change-notice mismatches. Regulation 22 negative coverage rejects application/order, amount, recipient and ledger-artifact mismatches. A positive unpaid-order case records that Form 28 alone does not establish subsequent refund payment. Exact-head CI pending.
