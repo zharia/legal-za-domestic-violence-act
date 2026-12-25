@@ -28235,3 +28235,52 @@ example : ¬ Section17VersionedWitnessOffenceCommitted {
   simp [Section17VersionedWitnessOffenceCommitted,
     Section17Subsections2to4Applicable, Section17WitnessOffence,
     Section5AWitnessOffence, LegalDateBefore]
+
+
+/-! ## Section 17(3)-(4) — offence commencement overlays -/
+
+/-- Section 17(3) cannot apply the provider/employee offence penalty
+before the replacement section 17 commenced, whatever the underlying
+section 5B(11) offence facts. -/
+example (facts : Section17ECSPOffenceFacts) :
+    ¬ Section17VersionedECSPOffenceCommitted {
+      conductDate := ⟨2023,4,13⟩
+      offenceFacts := facts } := by
+  simp [Section17VersionedECSPOffenceCommitted,
+    Section17Subsections2to4Applicable, LegalDateBefore]
+
+/-- Once commenced, section 17(3) preserves the selected s 5B(11) offence
+and actor record rather than manufacturing an offence from the penalty
+classification. -/
+example (facts : Section17VersionedECSPOffenceFacts)
+    (hDate : facts.conductDate = ⟨2023,4,14⟩)
+    (hOffence : Section17ECSPOffenceCommitted facts.offenceFacts) :
+    Section17VersionedECSPOffenceCommitted facts := by
+  unfold Section17VersionedECSPOffenceCommitted
+  constructor
+  · unfold Section17Subsections2to4Applicable LegalDateBefore
+    rw [hDate]
+    decide
+  · exact hOffence
+
+/-- Section 17(4) cannot apply the s 2B(4) offence penalty before
+14 April 2023, even where the underlying report facts are supplied. -/
+example (facts : Section17AdultReportingOffenceFacts) :
+    ¬ Section17VersionedAdultReportingOffenceCommitted {
+      conductDate := ⟨2023,4,13⟩
+      offenceFacts := facts } := by
+  simp [Section17VersionedAdultReportingOffenceCommitted,
+    Section17Subsections2to4Applicable, LegalDateBefore]
+
+/-- From commencement, section 17(4) retains the complete s 2B(4)
+offence predicate. -/
+example (facts : Section17VersionedAdultReportingOffenceFacts)
+    (hDate : facts.conductDate = ⟨2023,4,14⟩)
+    (hOffence : Section17AdultReportingOffenceCommitted facts.offenceFacts) :
+    Section17VersionedAdultReportingOffenceCommitted facts := by
+  unfold Section17VersionedAdultReportingOffenceCommitted
+  constructor
+  · unfold Section17Subsections2to4Applicable LegalDateBefore
+    rw [hDate]
+    decide
+  · exact hOffence
