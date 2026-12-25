@@ -1,0 +1,96 @@
+# Section 5B(11)(b) direct source-record join audit
+
+**Date:** 25 December 2026  
+**Scope:** direct joins from the accepted affidavit identity/provenance link to the existing Act-side and Regulation 20 source records.  
+**Status:** source-to-model audit completed; implementation increment remains open.
+
+## Governing distinction
+
+The accepted `Section5BFalseAffidavitDocumentIdentityLink` is a useful document-identity skeleton, but its route contexts are duplicated values. Equality between `contextInAffidavit` and `contextInCourtRecord` proves only that the model's copies agree. It does not prove that either value was extracted from the application, court filing, direction, request, or prescribed form actually used in the proceeding.
+
+This audit therefore treats a direct source join as a typed relationship to an existing record, not as another copy of its identifiers.
+
+## Existing records and joinable fields
+
+### Route: s 5B(3)(b) extension/cancellation affidavit
+
+Existing source-side objects:
+
+- `Section5BProviderApplicationDecisionIdentityLink` in `DomesticViolence/Section5BServiceTiming.lean` carries the service-linked response, application/decision, direction, provider and application identity correlations.
+- `Section5BProviderApplicationDecision` in `DomesticViolence/ElectronicCommunications.lean` carries receipt, consideration, decision and prescribed-form/manner outcome facts.
+
+Required direct join:
+
+- Bind the affidavit's route to the same `applicationIdentity` and `directionIdentity` in the decision identity link.
+- Bind provider identity to the application provider and decision provider.
+- Retain the service-event identity as the event from which the application route derives.
+- Do not infer that the decision record authenticates the affidavit or establishes the truth of its statements.
+
+### Route: s 5B(6)(b) challenge affidavit (Form 24)
+
+Existing source-side object:
+
+- `Regulation20ChallengeFilingJoin` and `Regulation20ChallengeFilingIdentityLink` in `DomesticViolence/RegulationSemantics.lean`.
+
+The existing link binds case reference, provider, original removal order, originating Form 23 service-event identity, and challenge identity in the court file. The challenge join also represents the Form 24 filing channel and fourteen-day limit.
+
+Material limitation:
+
+- The Form 24 identity link has no distinct affidavit/document identity field and no deponent identity field.
+- It therefore cannot, by itself, establish that the affidavit being assessed under s 5B(11)(b) is the affidavit filed with that Form 24 challenge.
+- The next implementation must add or compose a separately typed Form 24 affidavit artifact identity and deponent identity, grounded in the actual form schema/source record. Do not silently equate challenge identity with affidavit identity.
+
+### Route: s 5B(6)(c) additional-evidence affidavit (Forms 25 and 26)
+
+Existing source-side objects:
+
+- `Regulation20AdditionalEvidenceTo32ServiceJoin`
+- `Regulation20AdditionalEvidenceIdentityLink`
+- `Regulation20AdditionalEvidenceDetails`
+
+These already correlate the original order, challenge, Form 25 request, Form 26 provider affidavit, request/service event, return, capture, court submission, provider and provider-affidavit identity. The Form 26 details also represent the designated deponent/authority and declaration/oath content through the form schema and compliance facts.
+
+Required direct join:
+
+- Bind the s 5B(11)(b) affidavit identity to `providerAffidavitIdentity` and its capture/court-submission identities.
+- Bind the route's request identity to `requestIdentity`.
+- Bind original order, challenge, provider and service-event identities to the same Form 23/Form 24 lifecycle.
+- Bind the deponent identity to the Form 26 designated deponent, and then to the offence actor/provider relationship.
+- Preserve the statutory record-inclusion condition for this subsection (6)(c) route.
+- Do not require the additional-evidence affidavit for the subsection (6)(b) challenge route unless the court actually requested it.
+
+### Route: s 5B(1)(b) direction-information affidavit
+
+Existing source-side objects include the typed direction gateway and direction/service facts, but the current affidavit context is not yet tied to a first-class direction/application document identity record.
+
+Required direct join:
+
+- Introduce a source-record identity for the s 4 application and the s 5B(1)(b) direction.
+- Bind the affidavit's application, direction and provider identities to those records.
+- Keep the direction's issue/authority facts distinct from proof of service and from the later provider response.
+- Do not treat the presence of a direction model as proof that an authentic direction document exists.
+
+## Proposed implementation shape
+
+Add route-specific source-link constructors in a module that can import both the affidavit provenance model and the Regulation 20 / provider-application source records without creating an import cycle. The resulting proposition should be a disjunction over the four routes, with each branch consuming its actual source record.
+
+The common affidavit identity/deponent/provider/form/oath checks should remain in the existing provenance link. Route-specific source joins should supply the originating transaction identities rather than duplicated context copies.
+
+Negative regressions must reject at least:
+
+1. A valid affidavit identity paired with a different provider application.
+2. A Form 24 affidavit substituted from another challenge concerning the same order.
+3. A Form 26 affidavit substituted from another additional-evidence request concerning the same challenge.
+4. A Form 26 deponent substituted while the provider and request remain correct.
+5. A direction-information affidavit attached to another application or direction.
+6. Cross-route substitution (for example, a Form 26 artifact offered as the Form 24 challenge affidavit).
+
+Positive regressions must retain all four independent statutory routes, including a valid Form 24 challenge without a Form 25/26 additional-evidence request.
+
+## Verification boundary
+
+No Lean source was changed by this audit. It is not a verified implementation increment and does not close U-028. The accepted baseline remains the s 5B(11)(b) provenance increment at exact-head full CI [51842452736](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51842452736), code head `d96542d304e06dbb33669396c04636cbe2984a15`.
+
+The next code increment is the direct source-record join, beginning with the Form 25/Form 26 join because it already exposes explicit request and affidavit artifact identities; then Form 24's missing affidavit/deponent identity; then the s 5B(3)(b) decision and s 5B(1)(b) direction/application source record.
+
+Document identity, record provenance, authenticity, admissibility, and factual falsity remain distinct questions.
