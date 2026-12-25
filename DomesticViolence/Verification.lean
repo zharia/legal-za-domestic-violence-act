@@ -34598,7 +34598,8 @@ theorem section5BFailureToFurnishForm18ResponseSourceLinked :
     section5BFailureToFurnishForm18ResponseSource,
     regulation16ValidFilingJoin, regulation16ValidProviderAffidavit,
     Regulation16FilingJoinCompliant, Regulation16Compliant,
-    Regulation16FilingIdentityLinked, section5BCalendarFixture, hValid]
+    Regulation16FilingIdentityLinked, section5BFailureToFurnishForm18ResponseSource,
+    section5BCalendarFixture, hValid]
 
 
 theorem section5BFailureToFurnishForm18ResponseTimelinessLinked :
@@ -34673,7 +34674,6 @@ def section5BFailureToFurnishExtensionIdentityFixture :
         requiredInformationFurnishedWithinApplicablePeriod := False
       }
       calendar := section5BCalendarFixture 11
-      ordinaryCourtDaysFromService := 11
     } }
 
 def section5BFailureToFurnishExtensionForm18Source :
@@ -34740,7 +34740,9 @@ theorem section5BFailureToFurnishExtensionForm18TimelinessLinked :
     section5BCalendarFixture, section5BResponseFixture,
     section5BDirectServiceFixture, Section5BServiceLinkedExtensionPermitted,
     Section5BExtensionPermitted, Section5BDirectionServed,
-    Section5BDirectionServiceCompliant, hCount, hValid]
+    Section5BDirectionServiceCompliant,
+    section5BFailureToFurnishExtensionForm18Source,
+    section5BFailureToFurnishForm18ResponseSource, hCount, hValid]
 
 theorem section5BFailureToFurnishDirectionServiceJoinCompliant :
     Regulation15DirectionTo32ServiceJoinCompliant
@@ -34947,7 +34949,7 @@ theorem section5BFailureToFurnishOutcomeSourceLinked :
     regulation19To32ValidInPersonJoin, regulation19ValidProviderOutcome,
     regulation17ValidExtensionJoin, regulation17ValidProviderApplication]
 
-theorem section5BFailureToFurnishExtensionApplicationDecisionSourceLinked :
+theorem section5BFailureToFurnishExtensionProviderDecisionSourceLinked :
     Section5BProviderApplicationDecisionSourceLinked
       section5BFailureToFurnishExtensionDecision
       section5BFailureToFurnishReg17ExtensionJoin
@@ -34962,6 +34964,7 @@ theorem section5BFailureToFurnishExtensionApplicationDecisionSourceLinked :
   simp [section5BFailureToFurnishExtensionDecision,
     section5BFailureToFurnishReg17ExtensionJoin,
     section5BFailureToFurnishReg19ExtensionServiceJoin,
+    regulation17ValidExtensionJoin, regulation19To32ValidInPersonJoin,
     regulation19ValidProviderOutcome]
 
 def section5BFailureToFurnishExtensionApplicationDecisionSourceFixture :
@@ -34977,7 +34980,7 @@ theorem section5BFailureToFurnishExtensionApplicationDecisionSourceLinked :
     Section5BFailureToFurnishApplicationDecisionSourceLinked
       section5BFailureToFurnishExtensionApplicationDecisionSourceFixture := by
   have hBase := section5BFailureToFurnishExtensionBaseDocumentaryLinked
-  have hDecision := section5BFailureToFurnishExtensionApplicationDecisionSourceLinked
+  have hDecision := section5BFailureToFurnishExtensionProviderDecisionSourceLinked
   refine ⟨hBase, hDecision, rfl, rfl, rfl, rfl, rfl, ?_⟩
   simp [section5BFailureToFurnishExtensionApplicationDecisionSourceFixture,
     section5BFailureToFurnishExtensionDecision,
