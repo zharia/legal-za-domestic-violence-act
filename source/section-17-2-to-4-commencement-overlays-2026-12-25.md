@@ -19,3 +19,8 @@ This is a temporal overlay on the inserted s 17 offence/penalty provisions. It d
 ## Verification
 
 Exact-head CI is pending for code head `67549448d52870098c9beb733e724622a13dcbf9`.
+
+
+## Declaration-order correction
+
+The first CI attempt exposed a Lean declaration-order issue: the shared commencement predicate was declared below the new wrappers that referenced it. The predicate has been moved ahead of those wrappers. No offence element, date or penalty rule was changed. The corrected exact-head run is pending.
