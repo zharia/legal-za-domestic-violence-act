@@ -95,6 +95,10 @@ theorem section3_arrest_force_requires_same_respondent
 
 /-! ## Criminal Procedure Act s 50 — procedure after arrest -/
 
+/- CPA s 50(2): ordinary court hours run from 09:00 until 16:00. -/
+def CPA50WithinOrdinaryCourtHours (hourOfDay : Nat) : Prop :=
+  9 ≤ hourOfDay ∧ hourOfDay < 16
+
 structure CPA50InitialPostArrestFacts where
   arrestedPersonIdentity : Nat
   broughtToPoliceStationAsSoonAsPossible : Prop
@@ -109,7 +113,7 @@ def CPA50InitialPostArrestCompliant
 another physical condition prevents appearance. Application timing abstracts
 the statutory before-expiry / next-succeeding-court-day alternatives. -/
 structure CPA50IllnessExtensionFacts where
-  physicalConditionPreventsCourtAppearance : Prop
+  physicalConditionPreventsAppearanceAtDeemedExpiry : Prop
   prosecutorApplicationMade : Prop
   applicationTimingCompliant : Prop
   medicalPractitionerCertificateProvided : Prop
@@ -119,7 +123,7 @@ structure CPA50IllnessExtensionFacts where
 
 def CPA50IllnessExtensionCompliant
     (f : CPA50IllnessExtensionFacts) : Prop :=
-  f.physicalConditionPreventsCourtAppearance ∧
+  f.physicalConditionPreventsAppearanceAtDeemedExpiry ∧
     f.prosecutorApplicationMade ∧
     f.applicationTimingCompliant ∧
     f.medicalPractitionerCertificateProvided ∧
@@ -147,8 +151,8 @@ first-court-day, illness-authorisation and transit-deemed-expiry routes. -/
 structure CPA50CourtAppearanceDeadlineFacts where
   hoursFromArrestToCourt : Nat
   broughtAsSoonAsReasonablyPossible : Prop
-  fortyEightHoursExpireOutsideOrdinaryCourtHours : Prop
-  fortyEightHoursExpireOnNonOrdinaryCourtDay : Prop
+  hourOf48HourExpiry : Nat
+  ordinaryCourtDayAt48HourExpiry : Prop
   broughtByEndOfFirstCourtDay : Prop
   illnessExtension : CPA50IllnessExtensionFacts
   transitExtension : CPA50TransitExtensionFacts
@@ -157,8 +161,8 @@ def CPA50CourtAppearanceDeadlineCompliant
     (f : CPA50CourtAppearanceDeadlineFacts) : Prop :=
   f.broughtAsSoonAsReasonablyPossible ∧
     (f.hoursFromArrestToCourt ≤ 48 ∨
-      ((f.fortyEightHoursExpireOutsideOrdinaryCourtHours ∨
-        f.fortyEightHoursExpireOnNonOrdinaryCourtDay) ∧
+      ((¬ CPA50WithinOrdinaryCourtHours f.hourOf48HourExpiry ∨
+        ¬ f.ordinaryCourtDayAt48HourExpiry) ∧
         f.broughtByEndOfFirstCourtDay) ∨
       CPA50IllnessExtensionCompliant f.illnessExtension ∨
       CPA50TransitExtensionCompliant f.transitExtension)
@@ -169,7 +173,7 @@ if neither occurs, release follows. The appearance is within ordinary court
 hours. -/
 structure CPA50FirstAppearanceFacts where
   firstAppearanceOccurred : Prop
-  firstAppearanceWithinOrdinaryCourtHours : Prop
+  firstAppearanceHour : Nat
   charged : Prop
   entitledToApplyForBail : Prop
   reasonForFurtherDetentionGivenByCourt : Prop
@@ -178,7 +182,7 @@ structure CPA50FirstAppearanceFacts where
 def CPA50FirstAppearanceCompliant
     (f : CPA50FirstAppearanceFacts) : Prop :=
   f.firstAppearanceOccurred ∧
-    f.firstAppearanceWithinOrdinaryCourtHours ∧
+    CPA50WithinOrdinaryCourtHours f.firstAppearanceHour ∧
     ((f.charged ∧ f.entitledToApplyForBail) ∨
       f.reasonForFurtherDetentionGivenByCourt ∨
       (¬ f.charged ∧
@@ -205,16 +209,16 @@ def CPA50PostArrestProcedureCompliant
 structure ConstitutionSection35CourtAppearanceFacts where
   hoursFromArrestToCourt : Nat
   broughtAsSoonAsReasonablyPossible : Prop
-  fortyEightHoursExpireOutsideOrdinaryCourtHours : Prop
-  fortyEightHoursExpireOnNonOrdinaryCourtDay : Prop
+  hourOf48HourExpiry : Nat
+  ordinaryCourtDayAt48HourExpiry : Prop
   broughtByEndOfFirstCourtDay : Prop
 
 def ConstitutionSection35CourtAppearanceCompliant
     (f : ConstitutionSection35CourtAppearanceFacts) : Prop :=
   f.broughtAsSoonAsReasonablyPossible ∧
     (f.hoursFromArrestToCourt ≤ 48 ∨
-      ((f.fortyEightHoursExpireOutsideOrdinaryCourtHours ∨
-        f.fortyEightHoursExpireOnNonOrdinaryCourtDay) ∧
+      ((¬ CPA50WithinOrdinaryCourtHours f.hourOf48HourExpiry ∨
+        ¬ f.ordinaryCourtDayAt48HourExpiry) ∧
         f.broughtByEndOfFirstCourtDay))
 
 structure ConstitutionSection35FirstAppearanceFacts where
