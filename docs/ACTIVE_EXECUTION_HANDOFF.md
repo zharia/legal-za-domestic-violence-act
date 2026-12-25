@@ -1287,3 +1287,10 @@ All four s 5B(11)(b) affidavit routes now have source joins: s 5B(1)(b), s 5B(3)
 
 
 Latest code correction: the s 5B(1)(b) affidavit fixture now uses the same application, direction, service-event and provider identities in its route context, affidavit copy and court-record copy as the source bundle. The s 5B(3)(b) source identity record also now carries application-affidavit artefact/deponent and service-event copies. These changes have regression coverage, but remain unverified until an exact-head Lean CI run is available.
+
+
+## Verified milestone — 25 December 2026
+
+The four s 5B(11)(b) affidavit routes now have direct source joins and positive/negative regressions. Exact-head Actions run [51846819425](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51846819425) passed the pinned Lean build, proof-hole scan, and executable model inventory on `39f123a8ab7a9b679d8f874cf5195d9a59ce6d5`. Treat this increment as verified. The source joins establish identity continuity only, not authenticity, truth or admissibility.
+
+**Next active target:** s 5B(11)(d) electronic-message provenance. Audit the existing electronic communications/service event and evidence records; identify the message artifact, sender/provider, recipient, transmission event, delivery/receipt evidence, and direction/order/request context needed to join the affidavit record to the underlying communication. Preserve the distinction between transmission, delivery, receipt and proof. U-028 remains open. Continue directly on `main`, no branches or PRs.
