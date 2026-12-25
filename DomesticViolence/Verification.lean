@@ -18534,6 +18534,132 @@ def regulation29ValidNotification : Regulation29FinalOrderNotification :=
     bothServicesCompletedBeforeCapture := True
     formAndBothReturnsCapturedOnICMS := True }
 
+def regulation29ValidNotificationSource : Regulation29NotificationSourceEvidence :=
+  { form37DocumentIdentity := 29001
+    form37DocumentIdentityInCourtRecord := 29001
+    form37ArtifactIdentity := 29002
+    form37ArtifactIdentityInCourtRecord := 29002
+    finalOrderDocumentIdentity := 29003
+    finalOrderDocumentIdentityInCourtRecord := 29003
+    finalOrderArtifactIdentity := 29004
+    finalOrderArtifactIdentityInCourtRecord := 29004
+    stationNotificationArtifactIdentity := 29005
+    stationNotificationArtifactIdentityInServicePacket := 29005
+    commissionerNotificationArtifactIdentity := 29006
+    commissionerNotificationArtifactIdentityInServicePacket := 29006
+    stationReturnArtifactIdentity := 29007
+    stationReturnArtifactIdentityInICMS := 29007
+    commissionerReturnArtifactIdentity := 29008
+    commissionerReturnArtifactIdentityInICMS := 29008
+    stationReturnRecordIdentity := 29010
+    commissionerReturnRecordIdentity := 29011
+    icmsCaptureRecordIdentity := 29012
+    caseIdentity := 290
+    caseIdentityInForm37 := 290
+    caseIdentityInStationService := 290
+    caseIdentityInCommissionerService := 290
+    complainantIdentity := 291
+    complainantIdentityInForm37 := 291
+    respondentIdentity := 292
+    respondentIdentityInForm37 := 292
+    respondentIdentityInFinalOrder := 292
+    finalOrderIdentity := 293
+    finalOrderIdentityInForm37 := 293
+    finalOrderIdentityInStationService := 293
+    finalOrderIdentityInCommissionerService := 293
+    stationCommanderIdentity := 294
+    stationCommanderIdentityInForm37 := 294
+    stationCommanderIdentityInService := 294
+    policeStationIdentity := 295
+    policeStationIdentityInForm37 := 295
+    respondentAreaIdentity := 296
+    respondentAreaIdentityInStationSelection := 296
+    nationalCommissionerIdentity := 297
+    nationalCommissionerIdentityInForm37 := 297
+    nationalCommissionerIdentityInService := 297
+    clerkIdentity := 298
+    clerkIdentityInForm37 := 298
+    clerkIdentityInStationService := 298
+    clerkIdentityInCommissionerService := 298
+    form37Identity := 299
+    form37IdentityInStationService := 299
+    form37IdentityInCommissionerService := 299
+    protectionOrderIssueTimeHours := 100
+    notificationTimeHours := 124
+    stationServiceTimeHours := 125
+    commissionerServiceTimeHours := 126
+    icmsCaptureTimeHours := 127
+    form37SourceOriginRecorded := True
+    form37AuthenticityAssessmentRecorded := True
+    finalOrderSourceOriginRecorded := True
+    finalOrderAuthenticityAssessmentRecorded := True
+    stationNotificationSourceOriginRecorded := True
+    commissionerNotificationSourceOriginRecorded := True
+    stationReturnSourceOriginRecorded := True
+    commissionerReturnSourceOriginRecorded := True
+    icmsCaptureSourceOriginRecorded := True
+    form37ArtifactMatchesCourtRecord := True
+    finalOrderArtifactMatchesCourtRecord := True
+    stationReturnMatchesServiceAndICMS := True
+    commissionerReturnMatchesServiceAndICMS := True }
+
+example : Regulation29NotificationSourceEvidenceLinked
+    regulation29ValidNotification regulation29ValidNotificationSource := by
+  simp [Regulation29NotificationSourceEvidenceLinked,
+    Regulation29Compliant, Regulation29IdentityLinked,
+    Regulation29Form37ContentComplete, Regulation29Within24Hours,
+    Regulation29RecipientServiceCompliant, Regulation32ReturnCompliant,
+    regulation29ValidNotification, regulation29ValidForm37,
+    regulation29ValidHandService, regulation29ValidElectronicService,
+    regulation29ValidServiceReturn, regulation29ValidNotificationSource]
+
+example : ¬ Regulation29NotificationSourceEvidenceLinked
+    regulation29ValidNotification
+    { regulation29ValidNotificationSource with
+      commissionerReturnRecordIdentity := 29010 } := by
+  simp [Regulation29NotificationSourceEvidenceLinked,
+    Regulation29Compliant, Regulation29IdentityLinked,
+    Regulation29Form37ContentComplete, Regulation29Within24Hours,
+    Regulation29RecipientServiceCompliant, Regulation32ReturnCompliant,
+    regulation29ValidNotification, regulation29ValidForm37,
+    regulation29ValidHandService, regulation29ValidElectronicService,
+    regulation29ValidServiceReturn, regulation29ValidNotificationSource]
+
+example : ¬ Regulation29NotificationSourceEvidenceLinked
+    regulation29ValidNotification
+    { regulation29ValidNotificationSource with
+      nationalCommissionerIdentityInService := 999 } := by
+  simp [Regulation29NotificationSourceEvidenceLinked,
+    Regulation29Compliant, Regulation29IdentityLinked,
+    Regulation29Form37ContentComplete, Regulation29Within24Hours,
+    Regulation29RecipientServiceCompliant, Regulation32ReturnCompliant,
+    regulation29ValidNotification, regulation29ValidForm37,
+    regulation29ValidHandService, regulation29ValidElectronicService,
+    regulation29ValidServiceReturn, regulation29ValidNotificationSource]
+
+example : ¬ Regulation29NotificationSourceEvidenceLinked
+    regulation29ValidNotification
+    { regulation29ValidNotificationSource with stationServiceTimeHours := 128 } := by
+  simp [Regulation29NotificationSourceEvidenceLinked,
+    Regulation29Compliant, Regulation29IdentityLinked,
+    Regulation29Form37ContentComplete, Regulation29Within24Hours,
+    Regulation29RecipientServiceCompliant, Regulation32ReturnCompliant,
+    regulation29ValidNotification, regulation29ValidForm37,
+    regulation29ValidHandService, regulation29ValidElectronicService,
+    regulation29ValidServiceReturn, regulation29ValidNotificationSource]
+
+example : ¬ Regulation29NotificationSourceEvidenceLinked
+    regulation29ValidNotification
+    { regulation29ValidNotificationSource with
+      stationReturnArtifactIdentityInICMS := 999 } := by
+  simp [Regulation29NotificationSourceEvidenceLinked,
+    Regulation29Compliant, Regulation29IdentityLinked,
+    Regulation29Form37ContentComplete, Regulation29Within24Hours,
+    Regulation29RecipientServiceCompliant, Regulation32ReturnCompliant,
+    regulation29ValidNotification, regulation29ValidForm37,
+    regulation29ValidHandService, regulation29ValidElectronicService,
+    regulation29ValidServiceReturn, regulation29ValidNotificationSource]
+
 example : Regulation29Compliant regulation29ValidNotification := by
   simp [Regulation29Compliant, Regulation29IdentityLinked,
     Regulation29Form37ContentComplete, Regulation29Within24Hours,
