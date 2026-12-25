@@ -28963,6 +28963,7 @@ def section5BRegulation20OriginalSourceProvenanceFixture :
 example : Section5BRemovalOrderRegulation20SourceProvenanceLinked
     section5BRegulation20VariationSourceProvenanceFixture := by
   simp [Section5BRemovalOrderRegulation20SourceProvenanceLinked,
+    Section5BRemovalOrderRegulation20LifecycleLinked,
     section5BRegulation20VariationLifecycleLinked,
     section5BRegulation20VariationSourceProvenanceFixture,
     section5BOriginalOrderSourceEvidence,
@@ -28984,6 +28985,7 @@ example : Section5BRemovalOrderRegulation20SourceProvenanceLinked
 example : Section5BRemovalOrderRegulation20SourceProvenanceLinked
     section5BRegulation20OriginalSourceProvenanceFixture := by
   simp [Section5BRemovalOrderRegulation20SourceProvenanceLinked,
+    Section5BRemovalOrderRegulation20LifecycleLinked,
     section5BRegulation20OriginalNoChallengeLinked,
     section5BRegulation20OriginalSourceProvenanceFixture,
     section5BOriginalOrderSourceEvidence,
@@ -29011,6 +29013,7 @@ example : ¬ Section5BRemovalOrderRegulation20SourceProvenanceLinked
         section5BOriginalOrderSourceEvidence with
         sourceArtifactIdentity := 999
         sourceArtifactIdentityInCourtRecord := 999 } } := by  simp [Section5BRemovalOrderRegulation20SourceProvenanceLinked,
+    Section5BRemovalOrderRegulation20LifecycleLinked,
     section5BRegulation20VariationLifecycleLinked,
     section5BRegulation20VariationSourceProvenanceFixture,
     section5BOriginalOrderSourceEvidence,
@@ -29038,6 +29041,7 @@ example : ¬ Section5BRemovalOrderRegulation20SourceProvenanceLinked
         section5BVariationOrderSourceEvidence with
         parentInstrumentIdentity := some 499
         parentInstrumentIdentityInCourtRecord := some 499 } } := by  simp [Section5BRemovalOrderRegulation20SourceProvenanceLinked,
+    Section5BRemovalOrderRegulation20LifecycleLinked,
     section5BRegulation20VariationLifecycleLinked,
     section5BRegulation20VariationSourceProvenanceFixture,
     section5BOriginalOrderSourceEvidence,
@@ -29065,6 +29069,7 @@ example : ¬ Section5BRemovalOrderRegulation20SourceProvenanceLinked
       originalOrderSource := {
         section5BOriginalOrderSourceEvidence with
         authenticityAssessmentRecorded := False } } := by  simp [Section5BRemovalOrderRegulation20SourceProvenanceLinked,
+    Section5BRemovalOrderRegulation20LifecycleLinked,
     section5BRegulation20VariationLifecycleLinked,
     section5BRegulation20VariationSourceProvenanceFixture,
     section5BOriginalOrderSourceEvidence,
@@ -29092,6 +29097,7 @@ example : ¬ Section5BRemovalOrderRegulation20SourceProvenanceLinked
       variationOrderSource := some {
         section5BVariationOrderSourceEvidence with
         sourceDocumentIdentityInCourtRecord := 999 } } := by  simp [Section5BRemovalOrderRegulation20SourceProvenanceLinked,
+    Section5BRemovalOrderRegulation20LifecycleLinked,
     section5BRegulation20VariationLifecycleLinked,
     section5BRegulation20VariationSourceProvenanceFixture,
     section5BOriginalOrderSourceEvidence,
