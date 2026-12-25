@@ -1781,3 +1781,6 @@ Regulation 21 source evidence now binds to the existing provider-list identity j
 ### U-028 build correction — Regulation 22 refund evidence predicate
 
 The latest run [51856098495](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51856098495) exposed a pre-existing unmatched closing delimiter in the Regulation 22 refund source predicate. Corrected without changing semantics in `f3b25a7195122a3fa5b27d9d2f0bc6cf2c9df578`; exact-head CI pending.
+
+
+The Regulation 21–22 source model's parser errors have been corrected at `9cf7a3cd5878cf4532e47bb60a83be41467d0072`. This does not constitute acceptance; full Lean build and executable model inventory remain required.
