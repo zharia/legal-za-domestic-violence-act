@@ -2876,8 +2876,10 @@ structure Regulation33RegisterSourceEvidence where
   outcomeArtifactIdentityInRegister : Nat
   relatedOrderDocumentIdentity : Option Nat
   relatedOrderDocumentIdentityInRegister : Option Nat
+  relatedOrderIdentityInDocument : Option Nat
   relatedOrderArtifactIdentity : Option Nat
   relatedOrderArtifactIdentityInRegister : Option Nat
+  relatedOrderIdentityInArtifact : Option Nat
   noticeRegisterRecordIdentity : Nat
   outcomeRegisterRecordIdentity : Nat
   relatedOrderRegisterRecordIdentity : Option Nat
@@ -2945,8 +2947,8 @@ def Regulation33RegisterSourceEvidenceLinked
   source.noticeMatchesICMSAndRepository ∧
   source.outcomeMatchesRepository ∧
   (register.identity.relatedOrderIdentity.isSome →
-    (source.relatedOrderDocumentIdentity = register.identity.relatedOrderIdentity ∧
-     source.relatedOrderArtifactIdentity = register.identity.relatedOrderIdentity ∧
+    (source.relatedOrderIdentityInDocument = register.identity.relatedOrderIdentity ∧
+     source.relatedOrderIdentityInArtifact = register.identity.relatedOrderIdentity ∧
      source.relatedOrderDocumentIdentity = source.relatedOrderDocumentIdentityInRegister ∧
      source.relatedOrderArtifactIdentity = source.relatedOrderArtifactIdentityInRegister ∧
      source.relatedOrderRegisterRecordIdentity.isSome ∧
