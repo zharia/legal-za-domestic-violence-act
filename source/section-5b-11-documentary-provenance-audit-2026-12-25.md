@@ -1,0 +1,46 @@
+# Section 5B(11)(a)–(d) — documentary provenance audit
+
+**Date:** 25 December 2026  
+**Primary source:** `source/domestic-violence-act-116-of-1998.md`, s 5B(11), read with ss 5B(1)–(7), and the Domestic Violence Regulations, 2022.  
+**Purpose:** distinguish statutory offence elements, typed identity continuity, and documentary evidence provenance. A successful identity equality proof does not establish authenticity or factual truth.
+
+## (a) Failure to furnish information within the response period
+
+**Accepted structure:** `Section5BCalendarVerifiedFailureAssessment` binds the direction identity to the service-direction identity and the service-event identity to the calendar evidence. `Section5BFailureToFurnishIdentityLink` binds direction provider, served provider, assessed provider and provider/employee actor.
+
+**Provenance gap:** the offence projection does not yet consume a single typed documentary service packet for the direction, return of service, electronic transmission proof and the provider response/affidavit. The service facts and service-event identity exist, but the source artifact identities and their capture/record relationships are not yet joined into the offence projection. The authoritative court-day calendar's source identity and version also remain an external evidence issue.
+
+## (b) Materially false statement in a specified affidavit
+
+**Accepted structure:** `Section5BFalseAffidavitRoute` enumerates exactly the four routes named in s 5B(11)(b): the s 5B(1)(b) information affidavit, s 5B(3)(b) extension/cancellation affidavit, s 5B(6)(b) provider challenge affidavit, and s 5B(6)(c) additional-evidence affidavit. The latter two remain distinct. The offence requires material falsity; no wilfulness element is added.
+
+**Provenance gap:** `Section5BFalseAffidavitAssessment` currently contains only actor, route and a material-falsity proposition. It does not identify the affidavit, deponent, provider, prescribed-form instance, source context, court-record item or (for s 5B(6)(c)) the record entry. The four route labels are therefore complete, but the document itself is not yet tied to the event or record that makes it one of the specified affidavits.
+
+**Next implementation:** introduce a typed route-context sum with the minimum identifiers for each affidavit:
+- s 5B(1)(b): application, direction and provider;
+- s 5B(3)(b): direction, service event, extension/cancellation application and provider;
+- s 5B(6)(b): original removal order, Form 23 service event, challenge application and provider;
+- s 5B(6)(c): original removal order, challenge, additional-evidence request and provider.
+
+Bind the affidavit identity to its court-record/context identity, the deponent to the offence actor, and the actor to the provider (or employee relationship). Require prescribed-form and oath/declaration evidence as provenance of an affidavit. Only the s 5B(6)(c) route should require the additional affidavit to form part of the proceedings record, because that is the express statutory condition for that route. The model must not infer that a statement is false; the factual falsity assessment remains an external evidentiary/legal input.
+
+## (c) Failure to comply with the removal/disable-access order
+
+**Accepted structure:** the Act-side s 5B(6)(a) issuance event and s 5B(6)(d) variation event are joined to Regulation 20/Form 23 service, Form 24 challenge and Form 27 variation service. Order, communication, original and operative removal-term, provider, service-event, challenge and variation identities are linked. Exact-head CI passed in [51841783359](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51841783359) for code head `38aa984a68e7cffc2530a03fe4bc15b63fada6fe`.
+
+**Provenance gap:** the join proves that the records identify the same order/communication/provider and terms; it does not authenticate the magistrate's order, the service return, the electronic transmission proof, Form 24 affidavit or Form 26 additional-evidence affidavit, nor prove the provider's actual post-order system state. The latter is evidence of non-compliance, not a new statutory documentary duty.
+
+## (d) Failure to notify the respondent within 48 hours
+
+**Accepted structure:** `Section5BNotificationFailureIdentityLink` binds the direction provider, furnishing provider, actor/provider relationship, intended respondent, furnished information, direction and (where a notification occurred) the notification identity evidence. Wrong provider, respondent, information or direction remains a failure; absence of a notification is distinct.
+
+**Provenance gap:** the notification record has time/content fields and identity equality, but no first-class electronic-message artifact identity, provider transmission-record identity or source record linking the message to the respondent's destination. The model does not yet distinguish a message composed/sent from evidence that the provider's system recorded the transmission. Do not impose a receipt/read requirement absent statutory text.
+
+## Execution order
+
+1. Implement and verify the s 5B(11)(b) affidavit-document provenance link, starting with the four route contexts above.
+2. Add typed source-artifact links for s 5B(11)(a) direction service and response records, while preserving the calendar proof as a separate input.
+3. Extend the s 5B(11)(c) record join with provenance for Form 24/Form 26 affidavits and service evidence; do not conflate identity matching with authenticity.
+4. Add a s 5B(11)(d) electronic-notification artifact link, without adding delivery/read receipt as a statutory element.
+5. Reconcile each artifact type against the enacted forms, Regulations 19–20/32 and the prescribed forms before asserting any field or workflow.
+
