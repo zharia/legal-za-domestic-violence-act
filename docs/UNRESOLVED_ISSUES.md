@@ -1622,3 +1622,8 @@ Added negative regressions for a wrong furnishing-record court reference, wrong 
 **Verification status:** Lean build and model inventory were running for commit `16311d718b5ffc4aa4cac633a023904a98b36957` when the additional negative regression commit `015c681e1252e70e1a0faa8fd464bfe587de51a3` was added. Exact-head verification of the latter remains pending. Do not mark this increment complete until its exact-head CI passes.
 
 The s 5B(11)(d) source provenance implementation is in progress and must not yet be treated as accepted; exact-head CI remains outstanding.
+
+
+## 25 December 2026 — Form 23/Form 27 source-copy refinement accepted
+
+The Form 23 removal-term, communication and order-artifact identities now persist through return and capture; Form 27 variation-artifact, communication and operative-term identities do likewise. Exact-head full CI [51848656534](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51848656534) passed on `965ea3f066253bb3b0b670c77be68a4f7625d181`. This strengthens documentary continuity but does not authenticate the source instrument. U-028 remains open for authoritative calendar-source provenance and the proportionate source/form/provider-list/service/costs scenario audit.
