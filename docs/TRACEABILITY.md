@@ -2965,3 +2965,16 @@ The exact-head run [51850394660](https://github.com/zharia/legal-za-domestic-vio
 | s 5B(11)(a) failure assessment | `Section5BFailureToFurnishIdentityLink` | `Section5BFailureToFurnishDocumentaryProvenanceLink` | Accepted; run 51853434677 |
 
 The source-origin and authenticity-assessment propositions are explicit inputs, not consequences of identifier equality. A missing response artifact is not proof of non-response. A Form 18 artifact does not, by itself, prove timely or sufficient furnishing. The Form 19/Regulation 17 application and Form 22/Regulation 19 outcome/service source join remains outstanding where an extension or cancellation is relied upon.
+
+
+## s 5B(11)(a) response-time and extension-decision provenance — 25 December 2026
+
+| Record / rule | Formal representation | Status |
+|---|---|---|
+| Form 18 response filing timestamp | `Section5BProviderResponseSourceEvidence.responseDateSerial` and `responseTimeMinuteOfDay` with court-record copies | CI accepted; run 51854827630 |
+| Response deadline | `Section5BProviderResponseTimelinessLinked` and `Section5BProviderResponseWithinApplicablePeriod` | CI accepted; same service-date calendar; five/valid-extension-ten-day check |
+| Form 19 application source | `Section5BProviderApplicationSourceEvidence` | Type compiles; scenario verification pending |
+| Form 22 outcome and service source | `Section5BProviderOutcomeSourceEvidence` | Type compiles; scenario verification pending |
+| Extension/cancellation evidence wrapper | `Section5BFailureToFurnishApplicationDecisionSourceLink` | Type compiles; scenario verification pending |
+
+The base offence projection is restricted to cases where no extension or cancellation is relied upon. The extended source-linked projection requires the paired Form 19/Form 22 decision chain. A filing alone does not create an extension or cancellation.
