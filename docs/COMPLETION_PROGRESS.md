@@ -6828,3 +6828,8 @@ Validated the inserted “weapon” definition at current working-text lines 580
 ## 25 December 2026 — A5 weapon-definition proof extraction (CI pending)
 
 Added two explicit Lean theorems in `DomesticViolence/Prosecution.lean`: `section18_weapon_threat_requires_dva_weapon` proves that a weapon-threat fact must carry typed evidence satisfying `IsDvaWeapon`; `section18_no_weapon_threat_no_dva_weapon_evidence` proves the converse absence boundary. The model still activates these constraints only for the s 18(1)(b) other-offence limb; the s 17(1)(a) class remains independent. Updated the section 1 definition coverage matrix and s 18 source collation. Code head `e124cbb3c6034c8afae814348cb30833c21dcb88`; exact-head full CI [51812517268](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51812517268) is in progress. Do not mark accepted until the complete workflow passes.
+
+
+### A5 weapon proof — first CI failure and correction (25 December 2026)
+
+Exact-head run [51812517268](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51812517268) exposed a Lean dependent-elimination equality mismatch in the new theorem's `some evidence` branch. The formalisation build step completed, but the executable model inventory compiled the module and failed. Corrected the proof to use `rfl` after the option case split. Corrected code head: `19542e43d4d850dee8db5c26b50de66e604c3c23`; replacement exact-head full CI [51812779913](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51812779913) is queued. Acceptance remains pending.
