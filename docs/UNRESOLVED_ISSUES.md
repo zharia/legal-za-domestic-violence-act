@@ -1708,3 +1708,8 @@ The sixth exact-head attempt [51853243808](https://github.com/zharia/legal-za-do
 ### U-028 Regulations 21–22 source provenance
 
 The existing Regulation 21 model captures list particulars, publication availability and the permitted DG distribution modes; the Regulation 22 model captures the Form 28 refund decision, amount and recipient constraints. The remaining evidence gap is a source-level packet for the actual list version/publication snapshot/change notice/distribution record, and for the underlying State payment plus Form 28/refund payment/receipt records. Semantic compliance and documentary identity do not establish that a list was actually published or that money was actually paid. These are follow-on evidence tasks after the s 5B(11)(a) response/extension chain.
+
+
+### U-028 s 5B(11)(a) bounded provenance acceptance — 25 December 2026
+
+Exact-head full CI [51853434677](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51853434677) passed for `ee507d83e57cae7016539be821d5690eba963cc1`, including the executable inventory. Accepted: Form 16 direction, Regulation 32 return, conditional electronic transmission proof and optional Form 18 response source provenance joined to the failure identity/calendar chain. Still open: Form 19/Form 22 source join for relied-upon extension/cancellation; response timestamp and court-day derivation; broader Regulations 21–22 source provenance. U-028 remains open.
