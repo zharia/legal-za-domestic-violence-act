@@ -625,6 +625,15 @@ structure Section5BProviderApplicationDecisionIdentityLink where
   decisionProviderIdentity : Nat
   applicationIdentity : Nat
   decisionApplicationIdentity : Nat
+  serviceEventIdentity : Nat
+  serviceEventIdentityInApplication : Nat
+  serviceEventIdentityInDecision : Nat
+  applicationAffidavitIdentity : Nat
+  applicationAffidavitIdentityInApplication : Nat
+  applicationAffidavitIdentityInCourtRecord : Nat
+  applicationAffidavitDeponentIdentity : Nat
+  applicationAffidavitDeponentIdentityInApplication : Nat
+  applicationAffidavitDeponentIdentityInCourtRecord : Nat
   extensionApplicationMade : Prop
   cancellationApplicationMade : Prop
 
@@ -646,6 +655,16 @@ def Section5BProviderApplicationDecisionIdentityLinked
     link.providerIdentity = link.applicationProviderIdentity ∧
     link.providerIdentity = link.decisionProviderIdentity ∧
     link.applicationIdentity = link.decisionApplicationIdentity ∧
+    link.serviceEventIdentity = link.serviceEventIdentityInApplication ∧
+    link.serviceEventIdentity = link.serviceEventIdentityInDecision ∧
+    link.applicationAffidavitIdentity =
+      link.applicationAffidavitIdentityInApplication ∧
+    link.applicationAffidavitIdentity =
+      link.applicationAffidavitIdentityInCourtRecord ∧
+    link.applicationAffidavitDeponentIdentity =
+      link.applicationAffidavitDeponentIdentityInApplication ∧
+    link.applicationAffidavitDeponentIdentity =
+      link.applicationAffidavitDeponentIdentityInCourtRecord ∧
     match link.applicationKind, link.outcome with
     | .extension, .extensionGranted =>
         link.extensionApplicationMade ∧
@@ -708,6 +727,15 @@ def section5BExtensionDecisionFixture :
   decisionProviderIdentity := 20
   applicationIdentity := 300
   decisionApplicationIdentity := 300
+  serviceEventIdentity := 8001
+  serviceEventIdentityInApplication := 8001
+  serviceEventIdentityInDecision := 8001
+  applicationAffidavitIdentity := 7002
+  applicationAffidavitIdentityInApplication := 7002
+  applicationAffidavitIdentityInCourtRecord := 7002
+  applicationAffidavitDeponentIdentity := 502
+  applicationAffidavitDeponentIdentityInApplication := 502
+  applicationAffidavitDeponentIdentityInCourtRecord := 502
   extensionApplicationMade := True
   cancellationApplicationMade := False
 
@@ -795,6 +823,15 @@ def section5BCancellationDecisionFixture :
   decisionProviderIdentity := 21
   applicationIdentity := 301
   decisionApplicationIdentity := 301
+  serviceEventIdentity := 8002
+  serviceEventIdentityInApplication := 8002
+  serviceEventIdentityInDecision := 8002
+  applicationAffidavitIdentity := 7005
+  applicationAffidavitIdentityInApplication := 7005
+  applicationAffidavitIdentityInCourtRecord := 7005
+  applicationAffidavitDeponentIdentity := 502
+  applicationAffidavitDeponentIdentityInApplication := 502
+  applicationAffidavitDeponentIdentityInCourtRecord := 502
   extensionApplicationMade := False
   cancellationApplicationMade := True
 
@@ -1028,6 +1065,27 @@ def Section5BRemovalOrderChallengeAffidavitSourceLinked
           source.identityLink.challengeAffidavitDeponentIdentity
     | _ => False)
 
+/-- Direct source-record join for the s 5B(11)(b) application affidavit
+under subsection (3)(b). The affidavit artefact and deponent are correlated
+with the provider's application, completed service event and court decision.
+This is record continuity, not a finding of authenticity or truth. -/
+def Section5BExtensionCancellationAffidavitSourceLinked
+    (affidavit : Section5BFalseAffidavitDocumentIdentityLink)
+    (source : Section5BProviderApplicationDecisionIdentityLink) : Prop :=
+  Section5BFalseAffidavitDocumentIdentityLinked affidavit ∧
+  Section5BProviderApplicationDecisionIdentityLinked source ∧
+  (match affidavit.context with
+    | .extensionCancellation direction serviceEvent application provider =>
+        affidavit.assessment.affidavitRoute =
+          .extensionOrCancellationApplicationUnder5B3b ∧
+        direction = source.directionIdentity ∧
+        serviceEvent = source.serviceEventIdentity ∧
+        application = source.applicationIdentity ∧
+        provider = source.providerIdentity ∧
+        affidavit.affidavitIdentity = source.applicationAffidavitIdentity ∧
+        affidavit.deponentIdentity = source.applicationAffidavitDeponentIdentity
+    | _ => False)
+
 def section5BFalseAffidavitSection17OffenceFacts
     (link : Section5BFalseAffidavitDocumentIdentityLink) :
     Section17ECSPOffenceFacts :=
@@ -1075,9 +1133,11 @@ def section5BFalseAffidavitExtensionProvenanceFixture :
         actor := .employee
         affidavitRoute := .extensionOrCancellationApplicationUnder5B3b
         affidavitContainsMateriallyFalseStatement := True }
-      context := .extensionCancellation 1002 8001 7002 501
-      contextInAffidavit := .extensionCancellation 1002 8001 7002 501
-      contextInCourtRecord := .extensionCancellation 1002 8001 7002 501
+      context := .extensionCancellation 100 8001 300 20
+      contextInAffidavit := .extensionCancellation 100 8001 300 20
+      contextInCourtRecord := .extensionCancellation 100 8001 300 20
+      providerIdentity := 20
+      actorProviderIdentity := 20
       affidavitIdentity := 7002
       affidavitIdentityInCourtRecord := 7002
       affidavitIdentityInContextRecord := 7002
