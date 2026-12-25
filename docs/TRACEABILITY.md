@@ -2760,3 +2760,13 @@ Positive and negative regressions cover same-person/same-event continuity, ident
 | DVA s 5A(3) | `Section5AWitnessDutyFacts` | The offence route relies on the subpoenaed-person branch, not the separate warned-attendee branch; the existing four enumerated failure alternatives remain unchanged. |
 
 Positive/negative regressions cover same-person/same-event continuity, person mismatch, event mismatch, missing event token and warning-branch substitution. Exact-head full CI passed for code head `8609c8a0600ca95616e1af0a1f5f33859af78e60` in [run 51819827563](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51819827563), including executable model inventory. U-101 is closed for the subpoena-specific route; service/receipt and criminal-proof questions remain external/evidential.
+
+
+## Section 5A(1) → section 5A(3)(d) specified-material identity continuity (25 December 2026)
+
+| Source | Model | Required relationship |
+|---|---|---|
+| DVA s 5A(1) | `Section5ASubpoenaFacts` | The subpoena record carries the identity of the particular book, document or object specified for production, alongside the existing prescribed-manner, evidence-essentiality and court-power conditions. |
+| DVA s 5A(3)(d) | `Section5AWitnessDutyFacts` / `Section5ASubpoenaMaterialOffenceIdentityLinked` | The alleged failure must be non-production; the offence record's material identity must equal the subpoena's material identity. The existing same-person and same-subpoena-event requirements remain prerequisites. |
+
+Positive and negative regressions cover same material, subpoena material mismatch, offence material mismatch and missing subpoena material identity. Exact-head full CI [51823679810](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51823679810) passed for corrected code head `68ecbf2b254a55b2c08f264119125cc4c5540c70`, including executable model inventory. U-102 is resolved for the bounded specified-material identity link. Service, control, legal duty to produce, culpability and criminal proof remain external/evidential questions.
