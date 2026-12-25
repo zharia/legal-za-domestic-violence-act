@@ -3708,3 +3708,10 @@ Add a source-evidence layer that separately identifies the Form 34 affidavit and
 - [x] Add explicit no-particulars-change route with no provider notice/artifacts.
 - [x] Reject a fabricated provider-change notice where no particulars changed.
 - [ ] Exact-head CI for the latest Regulation 21/22 source and scenario refinements.
+
+
+- [x] Corrected Regulation 21/22 source model and fixture baseline passed exact-head CI `51865815667`.
+- [x] Add Reg 21 no-particulars-change/no-notice route and fabricated-notice negative test.
+- [x] Add Reg 22 no-refund-to-State route and reject fabricated refund-payment evidence.
+- [x] Add Reg 22 negative court-record Form 28 identity and payment-record artifact identity tests.
+- [ ] Exact-head CI for the later scenario/test commits (`7bf0a779e19ba3704fb812d128e5fe18e492bbce`, `624417d7b329c3dcc92dbb94b3315baf483a1212`).
