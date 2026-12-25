@@ -508,6 +508,85 @@ example : ¬ ({ section5BCalendarFixture 5 with
     Section5BCourtClosureScheduleSourceLinked,
     section5BCalendarFixture]
 
+/-- A provisional national holiday schedule is not sufficient for a
+final court-day count. -/
+example : ¬ ({ section5BCalendarFixture 5 with
+    publicHolidaySource := some ({
+      sourceDocumentIdentity := 8201
+      sourceDocumentIdentityInCalendar := 8201
+      scheduleIdentity := 8202
+      scheduleIdentityInCalendar := 8202
+      publisherIdentity := 8203
+      publisherIdentityInCalendar := 8203
+      scheduleStatus := .provisional
+      scheduleStatusInCalendar := .provisional
+      supplementalProclamationIdentities := []
+      supplementalProclamationIdentitiesInCalendar := []
+      coverageStartSerial := 100
+      coverageStartSerialInCalendar := 100
+      coverageEndSerial := 107
+      coverageEndSerialInCalendar := 107
+      dateSerials := []
+      dateSerialsInCalendar := [] } : Section5BPublicHolidayScheduleSourceEvidence) }.Valid) := by
+  simp [Section5BCourtDayCalendarEvidence.Valid,
+    Section5BCourtDayCalendarSourceLinked,
+    Section5BWeekdayAnchorSourceLinked,
+    Section5BPublicHolidayScheduleSourceLinked,
+    Section5BCourtClosureScheduleSourceLinked,
+    section5BCalendarFixture]
+
+/-- Additional section 2A public-holiday proclamations must be preserved in
+the calendar source record; an omitted proclamation identity breaks the join. -/
+example : ¬ ({ section5BCalendarFixture 5 with
+    publicHolidaySource := some ({
+      sourceDocumentIdentity := 8201
+      sourceDocumentIdentityInCalendar := 8201
+      scheduleIdentity := 8202
+      scheduleIdentityInCalendar := 8202
+      publisherIdentity := 8203
+      publisherIdentityInCalendar := 8203
+      scheduleStatus := .confirmed
+      scheduleStatusInCalendar := .confirmed
+      supplementalProclamationIdentities := [9999]
+      supplementalProclamationIdentitiesInCalendar := []
+      coverageStartSerial := 100
+      coverageStartSerialInCalendar := 100
+      coverageEndSerial := 107
+      coverageEndSerialInCalendar := 107
+      dateSerials := []
+      dateSerialsInCalendar := [] } : Section5BPublicHolidayScheduleSourceEvidence) }.Valid) := by
+  simp [Section5BCourtDayCalendarEvidence.Valid,
+    Section5BCourtDayCalendarSourceLinked,
+    Section5BWeekdayAnchorSourceLinked,
+    Section5BPublicHolidayScheduleSourceLinked,
+    Section5BCourtClosureScheduleSourceLinked,
+    section5BCalendarFixture]
+
+/-- A provisional court-recess schedule is not treated as a confirmed
+court-closure source for a final statutory deadline calculation. -/
+example : ¬ ({ section5BCalendarFixture 5 with
+    courtClosureSource := some ({
+      sourceDocumentIdentity := 8301
+      sourceDocumentIdentityInCalendar := 8301
+      scheduleIdentity := 8302
+      scheduleIdentityInCalendar := 8302
+      courtIdentity := 8303
+      courtIdentityInCalendar := 8303
+      scheduleStatus := .provisional
+      scheduleStatusInCalendar := .provisional
+      coverageStartSerial := 100
+      coverageStartSerialInCalendar := 100
+      coverageEndSerial := 107
+      coverageEndSerialInCalendar := 107
+      dateSerials := []
+      dateSerialsInCalendar := [] } : Section5BCourtClosureScheduleSourceEvidence) }.Valid) := by
+  simp [Section5BCourtDayCalendarEvidence.Valid,
+    Section5BCourtDayCalendarSourceLinked,
+    Section5BWeekdayAnchorSourceLinked,
+    Section5BPublicHolidayScheduleSourceLinked,
+    Section5BCourtClosureScheduleSourceLinked,
+    section5BCalendarFixture]
+
 /-- A court-closure schedule must identify the court whose closure days it
 supplies; a substituted court identity breaks the source join. -/
 example : ¬ ({ section5BCalendarFixture 5 with
@@ -518,6 +597,8 @@ example : ¬ ({ section5BCalendarFixture 5 with
       scheduleIdentityInCalendar := 8302
       courtIdentity := 8303
       courtIdentityInCalendar := 999
+      scheduleStatus := .confirmed
+      scheduleStatusInCalendar := .confirmed
       coverageStartSerial := 100
       coverageStartSerialInCalendar := 100
       coverageEndSerial := 107
