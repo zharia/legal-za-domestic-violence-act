@@ -71,3 +71,8 @@ Run [51852993777](https://github.com/zharia/legal-za-domestic-violence-act/actio
 ### Sixth verification correction — 25 December 2026
 
 Run [51853243808](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51853243808) passed the full Lean build but left one negative service-event mismatch proof open. Replaced the simplifier step with direct equality elimination in `ee507d83e57cae7016539be821d5690eba963cc1`; exact-head CI pending.
+
+
+## Bounded increment accepted — 25 December 2026
+
+Exact-head full CI [51853434677](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51853434677) passed for `ee507d83e57cae7016539be821d5690eba963cc1`, including whitespace, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The Form 16/Regulation 32/Form 18 source provenance layer is accepted at the model/verification level. This acceptance does not close the full s 5B(11)(a) chain: Form 19/Form 22 application-decision source provenance and Form 18 filing timestamp/calendar semantics remain open.
