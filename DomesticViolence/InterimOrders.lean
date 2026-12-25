@@ -855,7 +855,7 @@ theorem section5_interim_domestic_violence_evidence_preserves_prima_facie_standa
     (h : Section5InterimDomesticViolenceEvidenceLinkedCompliant link)
     (hPrimaFacie :
       link.threshold.primaFacieEvidenceRespondentCommittedOrIsCommittingDomesticViolence) :
-    link.primaFacieEvidenceOfConstituentForm :=
+    link.primaFacieEvidenceOfCompleteConstituentForm :=
   h.2.2.2.mp hPrimaFacie
 
 theorem section5_interim_link_keeps_harm_and_necessity_separate
