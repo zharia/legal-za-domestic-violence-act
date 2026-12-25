@@ -31891,4 +31891,111 @@ example : CPASection60LibertyPrejudiceCompliant
   simp [CPASection60LibertyPrejudiceCompliant,
     section3TestCPASection60LibertyPrejudiceFacts]
 
+
+/-! ## CPA s 60(6), s 60(8), s 60(8A): remaining risk-factor catalogues -/
+
+def section3TestCPASection60FlightRiskFacts :
+    CPASection60FlightRiskFactorFacts :=
+  { tiesToTrialPlaceAvailable := True
+    assetsAndLocationsAvailable := True
+    meansAndTravelDocumentsAvailable := True
+    abilityToForfeitBailAvailable := True
+    extraditionFeasibilityAvailable := True
+    chargeNatureAndGravityAvailable := True
+    caseStrengthAndEvasionIncentiveAvailable := True
+    likelyPunishmentNatureAndGravityAvailable := True
+    bailConditionsEnforceabilityAndBreachRiskAvailable := True
+    otherFlightRiskFactorAvailable := True
+    courtConsidersTiesToTrialPlace := True
+    courtConsidersAssetsAndLocations := True
+    courtConsidersMeansAndTravelDocuments := True
+    courtConsidersAbilityToForfeitBail := True
+    courtConsidersExtraditionFeasibility := True
+    courtConsidersChargeNatureAndGravity := True
+    courtConsidersCaseStrengthAndEvasionIncentive := True
+    courtConsidersLikelyPunishment := True
+    courtConsidersBailConditionsEnforceability := True
+    courtConsidersOtherFlightRiskFactor := True }
+
+def section3TestCPASection60JusticeSystemRiskFacts :
+    CPASection60JusticeSystemRiskFactorFacts :=
+  { knowinglyFalseInformationAtArrestOrBailAvailable := True
+    custodyOnAnotherChargeOrParoleAvailable := True
+    previousBailConditionFailureOrLikelyNonComplianceAvailable := True
+    otherJusticeSystemRiskFactorAvailable := True
+    courtConsidersFalseInformationAtArrestOrBail := True
+    courtConsidersOtherCustodyOrParole := True
+    courtConsidersPreviousBailConditionFailure := True
+    courtConsidersOtherJusticeSystemRiskFactor := True }
+
+def section3TestCPASection60PublicOrderRiskFacts :
+    CPASection60PublicOrderRiskFactorFacts :=
+  { offenceOrCircumstancesLikelyToShockCommunityAvailable := True
+    communityOutrageMayCausePublicDisorderAvailable := True
+    accusedSafetyJeopardisedByReleaseAvailable := True
+    publicPeaceAndSecurityJeopardisedAvailable := True
+    publicConfidenceInJusticeSystemUnderminedAvailable := True
+    otherPublicOrderRiskFactorAvailable := True
+    courtConsidersShockOrOutrage := True
+    courtConsidersPublicDisorderRisk := True
+    courtConsidersAccusedSafety := True
+    courtConsidersPublicPeaceAndSecurity := True
+    courtConsidersPublicConfidence := True
+    courtConsidersOtherPublicOrderFactor := True }
+
+example : CPASection60FlightRiskFactorsCompliant
+    section3TestCPASection60FlightRiskFacts := by
+  simp [CPASection60FlightRiskFactorsCompliant,
+    section3TestCPASection60FlightRiskFacts]
+
+/-- Travel documents may be considered as a flight-risk factor only where
+their existence is established. -/
+example : ¬ CPASection60FlightRiskFactorsCompliant
+    { section3TestCPASection60FlightRiskFacts with
+      meansAndTravelDocumentsAvailable := False } := by
+  simp [CPASection60FlightRiskFactorsCompliant,
+    section3TestCPASection60FlightRiskFacts]
+
+/-- The court's discretionary s 60(6) factors are not all mandatory merely
+because they are available. -/
+example : CPASection60FlightRiskFactorsCompliant
+    { section3TestCPASection60FlightRiskFacts with
+      courtConsidersTiesToTrialPlace := False } := by
+  simp [CPASection60FlightRiskFactorsCompliant,
+    section3TestCPASection60FlightRiskFacts]
+
+example : CPASection60JusticeSystemRiskFactorsCompliant
+    section3TestCPASection60JusticeSystemRiskFacts := by
+  simp [CPASection60JusticeSystemRiskFactorsCompliant,
+    section3TestCPASection60JusticeSystemRiskFacts]
+
+/-- Knowingly false information at arrest or bail can be considered under
+s 60(8)(a), but the court must have a factual basis for doing so. -/
+example : ¬ CPASection60JusticeSystemRiskFactorsCompliant
+    { section3TestCPASection60JusticeSystemRiskFacts with
+      knowinglyFalseInformationAtArrestOrBailAvailable := False } := by
+  simp [CPASection60JusticeSystemRiskFactorsCompliant,
+    section3TestCPASection60JusticeSystemRiskFacts]
+
+example : CPASection60PublicOrderRiskFactorsCompliant
+    section3TestCPASection60PublicOrderRiskFacts := by
+  simp [CPASection60PublicOrderRiskFactorsCompliant,
+    section3TestCPASection60PublicOrderRiskFacts]
+
+/-- The court cannot rely on alleged community outrage without a factual
+basis for the likelihood of public disorder. -/
+example : ¬ CPASection60PublicOrderRiskFactorsCompliant
+    { section3TestCPASection60PublicOrderRiskFacts with
+      communityOutrageMayCausePublicDisorderAvailable := False } := by
+  simp [CPASection60PublicOrderRiskFactorsCompliant,
+    section3TestCPASection60PublicOrderRiskFacts]
+
+/-- These s 60(8A) factors are discretionary; their availability does not
+force the court to use every one. -/
+example : CPASection60PublicOrderRiskFactorsCompliant
+    { section3TestCPASection60PublicOrderRiskFacts with
+      courtConsidersAccusedSafety := False } := by
+  simp [CPASection60PublicOrderRiskFactorsCompliant,
+    section3TestCPASection60PublicOrderRiskFacts]
+
 end DomesticViolenceAct
