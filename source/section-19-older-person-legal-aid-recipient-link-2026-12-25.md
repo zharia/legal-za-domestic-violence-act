@@ -21,4 +21,5 @@ Positive older-person recipient with same-identity qualifying status; missing ev
 
 ## CI status
 
-Code head `4dc1c77076b937d68eb86a9abb39178966812f2e`; exact-head full CI [run 51817603771](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51817603771) was running when this note was prepared. Do not mark accepted until executable model inventory passes.
+**Accepted:** corrected code head `dad668ae702cd64e23065947212df25ee9a6f354` passed exact-head full CI [run 51818130657](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51818130657), including whitespace, proof-hole scan, Lake resolution, full Lean build and executable model inventory. An earlier run exposed a legacy positive fixture that assumed an older-person recipient could pass without evidence; it was corrected to a negative case. U-099 is resolved for the DVA s 19(1)(c) recipient link.
+
