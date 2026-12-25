@@ -1798,3 +1798,7 @@ Regulation 21 now has both changed-particulars and no-change positive cases. The
 ### s 5B extension/source verification — closed bounded increment
 
 The s 5B extension/source proof correction set passed exact-head CI [51856985549](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51856985549), including executable inventory. This bounded increment is accepted. Broader negative source-identity tests and the Regulations 21–22 source provenance increment remain open.
+
+### Regulations 21–22 source provenance — closed bounded increment
+
+Exact-head CI [51857096614](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51857096614) passed for `1caef4276d7fd221c9267902a83ef0228d6c94b3`. The initial source provenance models and scenario regressions for Regulations 21–22 are accepted. The next open documentary evidence gap is Regulations 23–24.
