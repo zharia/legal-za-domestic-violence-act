@@ -31225,4 +31225,93 @@ example : ¬ CPA50FirstAppearanceCompliant
   simp [CPA50FirstAppearanceCompliant,
     section3TestCPA50PostArrestFacts]
 
+
+/-! ## CPA s 60(2B): affordability and non-monetary bail alternatives -/
+
+def section3TestCPASection60AffordabilityLink :
+    Section3CPASection60AffordabilityLink :=
+  { execution := section3TestArrestExecutionLink
+    affordability := {
+      accusedIdentity := 44
+      interestsOfJusticePermitRelease := True
+      monetarySumConsideredAsBailCondition := True
+      separateAbilityToPayInquiryHeld := True
+      ableToPayAnySum := False
+      nonMonetaryConditionsConsidered := True
+      guaranteeUnderSection60_13_bConsidered := False
+      bailConditionsConsidered := False
+      sumAppropriateInCircumstancesConsidered := False } }
+
+example : Section3CPASection60AffordabilityLinkedCompliant
+    section3TestCPASection60AffordabilityLink := by
+  have hExecution : Section3ArrestExecutionLinkedCompliant
+      section3TestArrestExecutionLink := by
+    simp [Section3ArrestExecutionLinkedCompliant, Section3MayArrest,
+      Section3MustArrest, Section3PeaceOfficerArrestDefinitionLinked,
+      CPAArrestMannerCompliant, CPAArrestCauseNoticeCompliant,
+      section3TestArrestExecutionLink,
+      section3TestPeaceOfficerArrestLink,
+      IsDvaPeaceOfficer, OpenTexturedEvidenceBasis.Supported]
+  exact ⟨hExecution, by rfl, by
+    simp [CPASection60BailAffordabilityCompliant,
+      section3TestCPASection60AffordabilityLink]⟩
+
+/-- A separate ability-to-pay inquiry is mandatory when release is in the
+interests of justice and a monetary bail condition is considered. -/
+example : ¬ CPASection60BailAffordabilityCompliant
+    { section3TestCPASection60AffordabilityLink.affordability with
+      separateAbilityToPayInquiryHeld := False } := by
+  simp [CPASection60BailAffordabilityCompliant,
+    section3TestCPASection60AffordabilityLink]
+
+/-- If the accused cannot pay any sum, the court must consider non-monetary
+conditions or the statutory guarantee route. -/
+example : ¬ CPASection60BailAffordabilityCompliant
+    { section3TestCPASection60AffordabilityLink.affordability with
+      nonMonetaryConditionsConsidered := False
+      guaranteeUnderSection60_13_bConsidered := False } := by
+  simp [CPASection60BailAffordabilityCompliant,
+    section3TestCPASection60AffordabilityLink]
+
+/-- The guarantee route is an alternative where the accused cannot pay any
+sum of money. -/
+example : CPASection60BailAffordabilityCompliant
+    { section3TestCPASection60AffordabilityLink.affordability with
+      nonMonetaryConditionsConsidered := False
+      guaranteeUnderSection60_13_bConsidered := True } := by
+  simp [CPASection60BailAffordabilityCompliant,
+    section3TestCPASection60AffordabilityLink]
+
+/-- Where the accused can pay a sum, the conditions and appropriate amount
+must be considered. -/
+example : CPASection60BailAffordabilityCompliant
+    { section3TestCPASection60AffordabilityLink.affordability with
+      ableToPayAnySum := True
+      bailConditionsConsidered := True
+      sumAppropriateInCircumstancesConsidered := True } := by
+  simp [CPASection60BailAffordabilityCompliant,
+    section3TestCPASection60AffordabilityLink]
+
+/-- A monetary sum is not selected without considering its appropriateness
+to the circumstances. -/
+example : ¬ CPASection60BailAffordabilityCompliant
+    { section3TestCPASection60AffordabilityLink.affordability with
+      ableToPayAnySum := True
+      bailConditionsConsidered := True
+      sumAppropriateInCircumstancesConsidered := False } := by
+  simp [CPASection60BailAffordabilityCompliant,
+    section3TestCPASection60AffordabilityLink]
+
+/-- If no monetary condition is considered, s 60(2B)'s separate inquiry is
+not spuriously required. -/
+example : CPASection60BailAffordabilityCompliant
+    { section3TestCPASection60AffordabilityLink.affordability with
+      monetarySumConsideredAsBailCondition := False
+      separateAbilityToPayInquiryHeld := False
+      ableToPayAnySum := False
+      nonMonetaryConditionsConsidered := False
+      guaranteeUnderSection60_13_bConsidered := False } := by
+  simp [CPASection60BailAffordabilityCompliant,
+    section3TestCPASection60AffordabilityLink]
+
 end DomesticViolenceAct
