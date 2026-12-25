@@ -6570,3 +6570,8 @@ The DVA-specific CPA s 60 disclosure, legal-adviser confirmation, victim-safety 
 ## 25 December 2026 — CPA s 60(2B) bail affordability
 
 Added a separate, accused-identity-linked s 60(2B) model. Where release is in the interests of justice and a monetary bail condition is considered, a separate ability-to-pay inquiry is required. If the accused cannot pay any sum, the model requires consideration of non-monetary conditions or the s 60(13)(b) guarantee route; if the accused can pay, it requires consideration of bail conditions and an amount appropriate to the circumstances. Regressions cover missing inquiry, failure to consider either inability-to-pay alternative, both lawful alternatives, an appropriate sum, and the case where no monetary condition is considered. Current code head `fdbc79551c72abd67a69f14ae4420ea35d6f5f3f`; exact-head CI [6694 / 51793396603](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51793396603) is running. See `source/dva-bail-cpa-sections-60-68-2026-12-25.md`.
+
+
+## 25 December 2026 — exact-head acceptance: CPA s 60 bail interfaces
+
+Exact-head full CI [6694](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51793396603) passed for code head `fdbc79551c72abd67a69f14ae4420ea35d6f5f3f`. The proof-hole scan, Lean build and executable model inventory all passed. This acceptance covers the DVA-related CPA s 60/s 68 bail interfaces and the s 60(2B) affordability model, in addition to the preceding arrest/custody and constitutional layers. The full s 60(5) factor catalogue, other s 68 grounds, evidence-object integration and precise s 50 illness-application timing remain outstanding.
