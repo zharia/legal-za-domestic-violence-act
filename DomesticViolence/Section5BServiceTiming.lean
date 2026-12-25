@@ -905,22 +905,235 @@ structure Section5BFalseAffidavitAssessment where
 def Section5BFalseAffidavitOffence (f : Section5BFalseAffidavitAssessment) : Prop :=
   f.affidavitContainsMateriallyFalseStatement
 
+/-- Route-specific event context for each affidavit named in s 5B(11)(b).
+The fields identify the statutory transaction to which the affidavit belongs;
+they do not assert the truth of its contents. -/
+inductive Section5BFalseAffidavitRouteContext
+  | directionInformation
+      (applicationIdentity directionIdentity providerIdentity : Nat)
+  | extensionCancellation
+      (directionIdentity serviceEventIdentity applicationIdentity providerIdentity : Nat)
+  | removalOrderChallenge
+      (removalOrderIdentity serviceEventIdentity challengeIdentity providerIdentity : Nat)
+  | additionalEvidence
+      (removalOrderIdentity challengeIdentity evidenceRequestIdentity providerIdentity : Nat)
+  deriving DecidableEq, Repr
+
+def Section5BFalseAffidavitRouteContext.providerIdentity :
+    Section5BFalseAffidavitRouteContext → Nat
+  | .directionInformation _ _ provider => provider
+  | .extensionCancellation _ _ _ provider => provider
+  | .removalOrderChallenge _ _ _ provider => provider
+  | .additionalEvidence _ _ _ provider => provider
+
+def Section5BFalseAffidavitContextMatchesRoute
+    (route : Section5BFalseAffidavitRoute)
+    (context : Section5BFalseAffidavitRouteContext) : Prop :=
+  match route, context with
+  | .directionInformationAffidavitUnder5B1b, .directionInformation .. => True
+  | .extensionOrCancellationApplicationUnder5B3b, .extensionCancellation .. => True
+  | .removalOrderVariationApplicationUnder5B6b, .removalOrderChallenge .. => True
+  | .additionalEvidenceAffidavitUnder5B6c, .additionalEvidence .. => True
+  | _, _ => False
+
+/-- Documentary identity and provenance for one specified affidavit. The
+court-record and route-context copies must identify the same affidavit and
+transaction; the deponent must be the offence actor. This does not decide
+whether the statement is factually false or whether the source document is
+authentic. -/
+structure Section5BFalseAffidavitDocumentIdentityLink where
+  assessment : Section5BFalseAffidavitAssessment
+  context : Section5BFalseAffidavitRouteContext
+  contextInAffidavit : Section5BFalseAffidavitRouteContext
+  contextInCourtRecord : Section5BFalseAffidavitRouteContext
+  affidavitIdentity : Nat
+  affidavitIdentityInCourtRecord : Nat
+  affidavitIdentityInContextRecord : Nat
+  deponentIdentity : Nat
+  deponentIdentityInAffidavit : Nat
+  providerIdentity : Nat
+  actorIdentity : Nat
+  actorProviderIdentity : Nat
+  actorIsEmployeeOfProvider : Prop
+  prescribedFormUsed : Prop
+  oathOrAffirmationRecorded : Prop
+  additionalEvidenceFormsPartOfRecord : Prop
+
+def Section5BFalseAffidavitDocumentIdentityLinked
+    (link : Section5BFalseAffidavitDocumentIdentityLink) : Prop :=
+  Section5BFalseAffidavitOffence link.assessment ∧
+    Section5BFalseAffidavitContextMatchesRoute
+      link.assessment.affidavitRoute link.context ∧
+    link.context = link.contextInAffidavit ∧
+    link.context = link.contextInCourtRecord ∧
+    link.affidavitIdentity = link.affidavitIdentityInCourtRecord ∧
+    link.affidavitIdentity = link.affidavitIdentityInContextRecord ∧
+    link.deponentIdentity = link.deponentIdentityInAffidavit ∧
+    link.actorIdentity = link.deponentIdentity ∧
+    link.providerIdentity = link.actorProviderIdentity ∧
+    link.providerIdentity = link.context.providerIdentity ∧
+    link.prescribedFormUsed ∧
+    link.oathOrAffirmationRecorded ∧
+    (match link.assessment.actor with
+      | .serviceProvider => link.actorIdentity = link.providerIdentity
+      | .employee => link.actorIsEmployeeOfProvider) ∧
+    (match link.context with
+      | .additionalEvidence .. => link.additionalEvidenceFormsPartOfRecord
+      | _ => True)
+
 def section5BFalseAffidavitSection17OffenceFacts
-    (f : Section5BFalseAffidavitAssessment) : Section17ECSPOffenceFacts :=
-  { actor := f.actor
+    (link : Section5BFalseAffidavitDocumentIdentityLink) :
+    Section17ECSPOffenceFacts :=
+  { actor := link.assessment.actor
     failure := .materiallyFalseAffidavitStatement
     requiredInformationNotProvidedWithinFiveDaysOrExtension := False
     materiallyFalseStatementInSpecifiedAffidavit :=
-      Section5BFalseAffidavitOffence f
+      Section5BFalseAffidavitDocumentIdentityLinked link
     removalOrDisablingOrderNotCompliedWith := False
     respondentNotNotifiedWithin48Hours := False }
 
 theorem section5b_false_affidavit_projects_to_section17
-    (f : Section5BFalseAffidavitAssessment) :
+    (link : Section5BFalseAffidavitDocumentIdentityLink) :
     Section17ECSPOffenceCommitted
-      (section5BFalseAffidavitSection17OffenceFacts f) ↔
-        Section5BFalseAffidavitOffence f := by
+      (section5BFalseAffidavitSection17OffenceFacts link) ↔
+        Section5BFalseAffidavitDocumentIdentityLinked link := by
   rfl
+
+def section5BFalseAffidavitDirectionProvenanceFixture :
+    Section5BFalseAffidavitDocumentIdentityLink :=
+  { assessment := {
+      actor := .serviceProvider
+      affidavitRoute := .directionInformationAffidavitUnder5B1b
+      affidavitContainsMateriallyFalseStatement := True }
+    context := .directionInformation 1001 1002 501
+    contextInAffidavit := .directionInformation 1001 1002 501
+    contextInCourtRecord := .directionInformation 1001 1002 501
+    affidavitIdentity := 7001
+    affidavitIdentityInCourtRecord := 7001
+    affidavitIdentityInContextRecord := 7001
+    deponentIdentity := 501
+    deponentIdentityInAffidavit := 501
+    providerIdentity := 501
+    actorIdentity := 501
+    actorProviderIdentity := 501
+    actorIsEmployeeOfProvider := False
+    prescribedFormUsed := True
+    oathOrAffirmationRecorded := True
+    additionalEvidenceFormsPartOfRecord := False }
+
+def section5BFalseAffidavitExtensionProvenanceFixture :
+    Section5BFalseAffidavitDocumentIdentityLink :=
+  { section5BFalseAffidavitDirectionProvenanceFixture with
+      assessment := {
+        actor := .employee
+        affidavitRoute := .extensionOrCancellationApplicationUnder5B3b
+        affidavitContainsMateriallyFalseStatement := True }
+      context := .extensionCancellation 1002 8001 7002 501
+      contextInAffidavit := .extensionCancellation 1002 8001 7002 501
+      contextInCourtRecord := .extensionCancellation 1002 8001 7002 501
+      affidavitIdentity := 7002
+      affidavitIdentityInCourtRecord := 7002
+      affidavitIdentityInContextRecord := 7002
+      deponentIdentity := 502
+      deponentIdentityInAffidavit := 502
+      actorIdentity := 502
+      actorIsEmployeeOfProvider := True }
+
+def section5BFalseAffidavitChallengeProvenanceFixture :
+    Section5BFalseAffidavitDocumentIdentityLink :=
+  { section5BFalseAffidavitDirectionProvenanceFixture with
+      assessment := {
+        actor := .serviceProvider
+        affidavitRoute := .removalOrderVariationApplicationUnder5B6b
+        affidavitContainsMateriallyFalseStatement := True }
+      context := .removalOrderChallenge 401 800 2401 501
+      contextInAffidavit := .removalOrderChallenge 401 800 2401 501
+      contextInCourtRecord := .removalOrderChallenge 401 800 2401 501
+      affidavitIdentity := 7003
+      affidavitIdentityInCourtRecord := 7003
+      affidavitIdentityInContextRecord := 7003 }
+
+def section5BFalseAffidavitAdditionalEvidenceProvenanceFixture :
+    Section5BFalseAffidavitDocumentIdentityLink :=
+  { section5BFalseAffidavitDirectionProvenanceFixture with
+      assessment := {
+        actor := .employee
+        affidavitRoute := .additionalEvidenceAffidavitUnder5B6c
+        affidavitContainsMateriallyFalseStatement := True }
+      context := .additionalEvidence 401 2401 2501 501
+      contextInAffidavit := .additionalEvidence 401 2401 2501 501
+      contextInCourtRecord := .additionalEvidence 401 2401 2501 501
+      affidavitIdentity := 7004
+      affidavitIdentityInCourtRecord := 7004
+      affidavitIdentityInContextRecord := 7004
+      deponentIdentity := 502
+      deponentIdentityInAffidavit := 502
+      actorIdentity := 502
+      actorIsEmployeeOfProvider := True
+      additionalEvidenceFormsPartOfRecord := True }
+
+example : Section5BFalseAffidavitDocumentIdentityLinked
+    section5BFalseAffidavitDirectionProvenanceFixture := by
+  simp [Section5BFalseAffidavitDocumentIdentityLinked,
+    Section5BFalseAffidavitOffence,
+    Section5BFalseAffidavitContextMatchesRoute,
+    Section5BFalseAffidavitRouteContext.providerIdentity,
+    section5BFalseAffidavitDirectionProvenanceFixture]
+
+example : Section5BFalseAffidavitDocumentIdentityLinked
+    section5BFalseAffidavitExtensionProvenanceFixture := by
+  simp [Section5BFalseAffidavitDocumentIdentityLinked,
+    Section5BFalseAffidavitOffence,
+    Section5BFalseAffidavitContextMatchesRoute,
+    Section5BFalseAffidavitRouteContext.providerIdentity,
+    section5BFalseAffidavitDirectionProvenanceFixture,
+    section5BFalseAffidavitExtensionProvenanceFixture]
+
+example : Section5BFalseAffidavitDocumentIdentityLinked
+    section5BFalseAffidavitChallengeProvenanceFixture := by
+  simp [Section5BFalseAffidavitDocumentIdentityLinked,
+    Section5BFalseAffidavitOffence,
+    Section5BFalseAffidavitContextMatchesRoute,
+    Section5BFalseAffidavitRouteContext.providerIdentity,
+    section5BFalseAffidavitDirectionProvenanceFixture,
+    section5BFalseAffidavitChallengeProvenanceFixture]
+
+example : Section5BFalseAffidavitDocumentIdentityLinked
+    section5BFalseAffidavitAdditionalEvidenceProvenanceFixture := by
+  simp [Section5BFalseAffidavitDocumentIdentityLinked,
+    Section5BFalseAffidavitOffence,
+    Section5BFalseAffidavitContextMatchesRoute,
+    Section5BFalseAffidavitRouteContext.providerIdentity,
+    section5BFalseAffidavitDirectionProvenanceFixture,
+    section5BFalseAffidavitAdditionalEvidenceProvenanceFixture]
+
+example : ¬ Section5BFalseAffidavitDocumentIdentityLinked
+    { section5BFalseAffidavitDirectionProvenanceFixture with
+      affidavitIdentityInCourtRecord := 7999 } := by
+  simp [Section5BFalseAffidavitDocumentIdentityLinked,
+    Section5BFalseAffidavitOffence,
+    Section5BFalseAffidavitContextMatchesRoute,
+    Section5BFalseAffidavitRouteContext.providerIdentity,
+    section5BFalseAffidavitDirectionProvenanceFixture]
+
+example : ¬ Section5BFalseAffidavitDocumentIdentityLinked
+    { section5BFalseAffidavitDirectionProvenanceFixture with
+      contextInCourtRecord := .extensionCancellation 1002 8001 7002 501 } := by
+  simp [Section5BFalseAffidavitDocumentIdentityLinked,
+    Section5BFalseAffidavitOffence,
+    Section5BFalseAffidavitContextMatchesRoute,
+    Section5BFalseAffidavitRouteContext.providerIdentity,
+    section5BFalseAffidavitDirectionProvenanceFixture]
+
+example : ¬ Section5BFalseAffidavitDocumentIdentityLinked
+    { section5BFalseAffidavitAdditionalEvidenceProvenanceFixture with
+      additionalEvidenceFormsPartOfRecord := False } := by
+  simp [Section5BFalseAffidavitDocumentIdentityLinked,
+    Section5BFalseAffidavitOffence,
+    Section5BFalseAffidavitContextMatchesRoute,
+    Section5BFalseAffidavitRouteContext.providerIdentity,
+    section5BFalseAffidavitDirectionProvenanceFixture,
+    section5BFalseAffidavitAdditionalEvidenceProvenanceFixture]
 
 /-- The s 5B(1)(b) information affidavit is one of the specified
 s 5B(11)(b) document routes. -/
