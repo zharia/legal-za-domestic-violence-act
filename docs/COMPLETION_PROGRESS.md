@@ -6761,3 +6761,8 @@ Validated the retained section 1 definition of “peace officer” as one unnumb
 ## 25 December 2026 — B1 section 1 prescribed parent validation
 
 Validated the retained section 1 definition of “prescribed” as one unnumbered parent at current working-text line 482, with no child units. The original Act 116/1998 Gazette page image (GG 19537, printed p. 6, s 1(xxi)) confirms the one-sentence reference to regulations made under s 19; Act 14/2021 s 2 retains it. This internal cross-reference does not itself prescribe any regulation. Updated the nested register and locator ledger; no Lean code changed. Source: `source/b1-primary-source-reconciliation-section-1-prescribed-2026-12-25.md`. Nine section 1 parent candidates remain.
+
+
+## 25 December 2026 — B1 section 1 protection-order parent and contextual qualifier
+
+Validated the retained s 1 definition of “protection order” as one unnumbered parent at current working-text line 484, with a trailing contextual exclusion. The original Act 116/1998 Gazette page image (GG 19537, printed p. 6, s 1(iv)) confirms the definition; Act 14/2021 s 2 retains it. The qualifier is context-specific: s 5 interim protection orders remain within the definition, while an interim order is excluded when the term is used in s 6. Added the qualifier as a nested source unit, updated the locator ledger and corrected the definition identity crosswalk. No Lean code changed. Source: `source/b1-primary-source-reconciliation-section-1-protection-order-2026-12-25.md`. Eight section 1 parent candidates remain.
