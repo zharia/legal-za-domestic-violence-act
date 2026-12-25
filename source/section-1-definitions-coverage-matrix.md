@@ -23,7 +23,7 @@ All 52 defined terms in the repository's consolidated section 1 text now have a 
 | domestic relationship | `DomesticRelationshipEstablished` |
 | domestic violence | `DomesticViolenceAct`; `violenceForms` |
 | economic abuse | `EconomicAbuseMechanism` |
-| educator | `IsDvaEducator` |
+| educator | `IsDvaEducator`; typed direct functionary branch embedded in `FunctionaryQualification`; inherited by s 2A(2), s 4(3) and GN R.3289 reg 4(1) through canonical `IsFunctionary`; positive/negative route regressions and no-bypass acceptance in exact-head CI 51374992843. Institutional class and educational activity remain evidence inputs; incorporated education-statute versioning remains external. |
 | elder abuse | `ElderAbuseQualifies` |
 | electronic communication | `IsDvaElectronicCommunication` |
 | electronic communications identity number | `IsDvaElectronicCommunicationsIdentityNumber` |
