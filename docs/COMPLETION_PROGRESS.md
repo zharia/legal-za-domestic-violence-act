@@ -7442,3 +7442,9 @@ The alternative-service source predicate now binds the Form 41 document identity
 ### Regulation 24 Form 41/Form 42 identity regressions — 26 December 2026
 
 Added negative cases that substitute the Form 41 document identity independently of the alternative-request identity, and the Form 42 document identity independently of the alternative-order identity. These directly exercise the newly tightened source predicates. Code head `aa62a7d692d59166826c615f2501ab9d6f3a5db7`; exact-head CI pending.
+
+### Regulation 24 source provenance — accepted initial increment (26 December 2026)
+
+Exact-head CI [51859049698](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51859049698) passed for `aa62a7d692d59166826c615f2501ab9d6f3a5db7`, including full Lean build and executable model inventory. Accepted coverage includes party-specific Form 31/Form 32 notice and service-return provenance, distinct complainant/respondent service events and returns, and the Form 40/Form 41/Form 42 plus requester-notification alternative-service source packet. Negative tests reject collapsed service events, wrong requester, Form 40/Form 42 artifact substitutions, requester-notification substitution and Form 41/Form 42 document/request/order mismatches. The Regulation 24(5) textual capture-timing issue remains explicitly unresolved.
+
+Regulation 25 source provenance has now been added for Form 33 warrant issue, protection-order source, ICMS capture, repository upload and chosen-station police submission, including same-day identities. Code head `ab4e243b3a5111b43db4efe12153d7804d1dcdc6`; exact-head CI pending.
