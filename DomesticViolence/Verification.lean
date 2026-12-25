@@ -28967,7 +28967,19 @@ example : Section5BRemovalOrderRegulation20SourceProvenanceLinked
     section5BRegulation20VariationSourceProvenanceFixture,
     section5BOriginalOrderSourceEvidence,
     section5BVariationOrderSourceEvidence,
-    Regulation20CourtInstrumentSourceEvidenceLinked]
+    Regulation20CourtInstrumentSourceEvidenceLinked,
+    section5BRegulation20VariationLifecycleFixture,
+    section5BRegulation20ActVariationCommand,
+    section5BRegulation20Form23Service,
+    section5BRegulation20Form24Challenge,
+    section5BRegulation20Form27VariationService,
+    section5BRemovalCommandEventFixture,
+    section5BOriginalRemovalFailureFixture,
+    regulation20ValidRemovalOrderJoin,
+    regulation20ValidVariationOrderJoin,
+    regulation20GoodCauseVariationOrder,
+    regulation20ValidRemovalChallenge,
+    section5BValidRemovalChallengeProviderLink]
 
 example : Section5BRemovalOrderRegulation20SourceProvenanceLinked
     section5BRegulation20OriginalSourceProvenanceFixture := by
