@@ -7063,3 +7063,8 @@ Added executable positive/negative examples in `DomesticViolence/Verification.le
 
 
 **CI correction for the cross-module join:** [51840697489](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51840697489) compiled the new RegulationSemantics/ElectronicCommunications modules but failed Verification because the base Form 23 and Form 27 fixtures lacked the newly required communication-identity fields. Those fixtures were corrected in `bf20b8322cd467cdea5e68bc119b90901797b568`. Exact-head full CI [51840975661](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51840975661) is now running on the corrected code head. Acceptance remains pending.
+
+
+**Core composite verification accepted:** exact-head full CI [51840975661](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51840975661) passed for code head `bf20b8322cd467cdea5e68bc119b90901797b568`, including the complete Lean build and executable model inventory. The core Act/Regulation 20 lifecycle link is accepted at that head.
+
+A further regression extension adds the original-order/no-challenge positive route, rejects omission of Form 24 where the provider challenge exists, and rejects a Form 27 communication-identity substitution. These tests are on code head `9ad0021a9b3561f4bfb8e6e98d785c7d9e96a602`; exact-head full CI [51841201875](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51841201875) is queued. Do not mark this latest extension accepted until it passes.
