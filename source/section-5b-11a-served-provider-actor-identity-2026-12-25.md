@@ -22,3 +22,12 @@ Identity tokens and the employment relation are evidence inputs, not authenticat
 
 
 **Verification accepted:** exact-head full CI [51837372543](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51837372543) passed for code head `90576f354a81a73c82ec4e1c08abcea491e249f2`, including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
+
+
+## Documentary provenance continuation — 25 December 2026
+
+Added a second layer beyond the accepted served-provider/actor identity link. `Section5BDirectionServiceSourceEvidence` links the Form 16 direction source document/artifact, the Regulation 32 service-return source document/artifact, provider/direction/case identities and the actual service event to the Regulation 15 service join. On electronic service, a distinct transmission-proof source document/artifact is mandatory and tied to the same service event; on in-person service, the electronic-proof source is explicitly absent.
+
+`Section5BProviderResponseSourceEvidence` optionally links a Regulation 16/Form 18 filing to its source document, artifact, ICMS capture, court submission, direction, provider, case and affidavit. The composite `Section5BFailureToFurnishDocumentaryProvenanceLink` joins these records to the existing calendar-verified failure and actor/provider identity link. A present Form 18 record does not prove complete/timely furnishing; absence of a response artifact does not prove non-response. Authenticity remains an explicit assessment input, not an inference from matching identifiers.
+
+Positive and negative regressions were added for the in-person route, electronic-proof route, wrong service event, substituted direction artifact, Form 18 source linkage and an unpaired response-source record. Code commit `f081eb50c3a19a1e5459ab6174fdc8d612db3fc7`; exact-head full CI pending. This increment is not accepted until the full build and executable inventory pass.
