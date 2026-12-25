@@ -1,5 +1,10 @@
 # Outstanding work checklist — Domestic Violence Act formalisation
 
+## Latest section 18B shelter-governance correction — executable regression proof (25 December 2026)
+
+The first exact-head run after the shelter-identity increment failed in the executable verification module: Lean could not synthesise decidability for a proposition containing unreduced record projections in the literal fixture proof. The pinned Lean build itself succeeded. The fixture proof now simplifies the governance, standards and minimum-condition predicates together. The immediately preceding implementation commit also expresses the non-empty service-scope requirement as a cardinality predicate. Corrective code head: `9b11633d3fcf8487ed5befa97e6b71d9edbdd634`. Exact-head CI [51755588149](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51755588149) was in progress when recorded; acceptance remains pending. Source note: `source/section-18b-shelter-governance-regression-correction-2026-12-25.md`.
+
+
 ## Latest A5 tranche — disability definition consumed by sections 2A, 2B and 7(4) (25 December 2026)
 
 VulnerableComplainantQualification now requires IsDvaDisability for the person-with-disability route used by sections 2A and 2B. EmergencyMaintenanceFacts requires the same typed evidence when the section 7(4) maintenance beneficiary is a person with a disability. Section18BDisabilityServiceClassDefinitionLink binds the aggregate s 18B(2)(a)–(b) disability-service class to the same predicate without imposing individual medical evidence. Positive/negative regressions cover the definition and consumers. Exact-head full CI [51692881816](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51692881816) passed for code head a2013a3b23a0f3cf5811a1b2ae3ffe12d884170f. Source notes: source/b1-b2-primary-source-reconciliation-section-1-disability-2026-12-25.md, source/section-1-disability-definition-consumer-links-sections-2a-2b-and-7-4-2026-12-25.md and source/section-1-disability-definition-section-18b-class-link-2026-12-25.md. Remaining disability consumers and s 18B operational duties remain open.
