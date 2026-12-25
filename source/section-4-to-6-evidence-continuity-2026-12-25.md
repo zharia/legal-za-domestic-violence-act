@@ -27,11 +27,11 @@ Code commits:
 - `0394ce5f60db2c023597660ea8af45b3147cc96b` — section 4 affidavit submission identity model.
 - `24900931046ddc8f01f6598b1bcc483faad31411` — section 4 route and omission/substitution regressions.
 
-Exact-head full CI for code head `24900931046ddc8f01f6598b1bcc483faad31411` is workflow [51675242674](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51675242674). Its final result is to be recorded after the run completes. The preceding intermediate workflow [51675155991](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51675155991) was for an earlier intermediate code head and failed during executable inventory; it is not the verification result for this final code head.
+The first exact-head full CI for `24900931046ddc8f01f6598b1bcc483faad31411` was workflow [51675242674](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51675242674); it passed the build but failed during executable inventory because two projection proofs were malformed. The proofs were corrected in code head `c1b62083e1c1bb651caaece514ba234387de0f83`. **Accepted:** exact-head full CI [51675417813](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51675417813) passed all stages, including whitespace, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
 
 ## Boundaries and remaining work
 
-These are model-level identity and lifecycle constraints. They do not prove real-world document completeness, actual submission, repository operation, authenticity, admissibility, truth, evidential weight or judicial findings. They do not close U-082 or U-087. Continue source/consumer reconciliation, inventory completeness, and independent legal review. The wider A1/A2/A3 source and commencement gates remain open.
+These are model-level identity and lifecycle constraints. They do not prove real-world document completeness, actual submission, repository operation, authenticity, admissibility, truth, evidential weight or judicial findings. U-087 is resolved for the DVA statutory lifecycle represented by ss 4(6)–(7), 5(1) and 6(1A)/6(2): the source-supported application, affidavit, additional-evidence, receipt, record-inclusion and hearing-stage distinctions are represented and exact-head CI-verified. Authentication, admissibility and evidential weight are not additional elements created by these DVA provisions; they remain outside this Act-specific model unless a precise DVA source requires otherwise. U-082 remains open for document-universe assurance and the external s 6A repository/directive commencement and operation boundary. The wider A1/A2/A3 source and commencement gates remain open.
 
 
 ## Verification correction
