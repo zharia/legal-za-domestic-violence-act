@@ -2963,3 +2963,8 @@ Expanded `Section5BFalseAffidavitRoute` to all four cross-referenced affidavits:
 ## U-028 — Section 5B(11)(d) respondent-notification identity continuity (25 December 2026)
 
 `Section5BNotificationFailureIdentityLink` joins the notification duty to the same directed/furnishing provider, provider/employee actor, intended respondent, information item and direction. Actual identity mismatches are preserved as failure grounds; absent notification remains a separate branch. The s 17(3) projection now consumes the identity-linked predicate. Regressions cover no notice, wrong notifying provider, compliant matching notice and missing event record. **Accepted:** exact-head full CI [51835608772](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51835608772) passed for code head `60ccd04c398c6b0aea623f2e74b88e27475c331f`, including executable model inventory. Source: `source/section-5b-11d-respondent-notification-identity-link-2026-12-25.md`.
+
+
+## U-028 — Section 5B(11)(c) removal-command and variation identity (25 December 2026)
+
+Added `Section5BRemovalCommandComplianceAssessment` and `Section5BRemovalCommandIdentityLinked`, distinguishing original s 5B(6)(a) orders from s 5B(6)(d) variation orders. The offence projection requires an operative removal command, the hosting/disclosure provider nexus, provider/recipient identity continuity and a qualified provider/employee actor. A set-aside is not treated as an operative command. Regressions cover original/variation routes, set-aside, immediate compliance, wrong recipient and actor qualification. Exact-head CI pending. Source: `source/section-5b-11c-removal-command-identity-and-variation-2026-12-25.md`.
