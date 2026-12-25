@@ -11027,13 +11027,13 @@ example :
         actor := 2
         target := 1
         form := .coerciveBehaviour
-        harmBasis := .actualHarm }
+        harmBasis := .notRequired }
       formEvidence := .coerciveBehaviour {
         route := .forcedAbstention True True }
       complainantIdentity := 1
       respondentIdentity := 2
       primaFacieEvidenceOfConstituentForm := True
-      primaFacieEvidenceOfUmbrellaHarmCondition := True } := by
+      } := by
   simp [Section5InterimDomesticViolenceEvidenceLinkedCompliant,
     Section5InterimActAttributedToRespondent,
     DomesticViolenceFormEvidence.form]
@@ -11051,13 +11051,13 @@ example :
         actor := 2
         target := 3
         form := .coerciveBehaviour
-        harmBasis := .actualHarm }
+        harmBasis := .notRequired }
       formEvidence := .coerciveBehaviour {
         route := .forcedAbstention True True }
       complainantIdentity := 1
       respondentIdentity := 2
       primaFacieEvidenceOfConstituentForm := True
-      primaFacieEvidenceOfUmbrellaHarmCondition := True } := by
+      } := by
   simp [Section5InterimDomesticViolenceEvidenceLinkedCompliant,
     Section5InterimActAttributedToRespondent,
     DomesticViolenceFormEvidence.form]
@@ -11075,13 +11075,13 @@ example :
         actor := 3
         target := 1
         form := .coerciveBehaviour
-        harmBasis := .actualHarm }
+        harmBasis := .notRequired }
       formEvidence := .coerciveBehaviour {
         route := .forcedAbstention True True }
       complainantIdentity := 1
       respondentIdentity := 2
       primaFacieEvidenceOfConstituentForm := True
-      primaFacieEvidenceOfUmbrellaHarmCondition := True } := by
+      } := by
   simp [Section5InterimDomesticViolenceEvidenceLinkedCompliant,
     Section5InterimActAttributedToRespondent,
     DomesticViolenceFormEvidence.form]
@@ -11152,7 +11152,7 @@ example :
         actor := 3
         target := 1
         form := .controllingBehaviour
-        harmBasis := .actualHarm }
+        harmBasis := .notRequired }
       formEvidence := .controllingBehaviour {
         makesComplainantDependentOnRespondent := True
         makesComplainantSubservientToRespondent := False
@@ -11241,7 +11241,7 @@ example :
         actor := 2
         target := 1
         form := .controllingBehaviour
-        harmBasis := .actualHarm }
+        harmBasis := .notRequired }
       formEvidence := .controllingBehaviour {
         makesComplainantDependentOnRespondent := True
         makesComplainantSubservientToRespondent := False
@@ -11249,7 +11249,7 @@ example :
       complainantIdentity := 1
       respondentIdentity := 2
       primaFacieEvidenceOfConstituentForm := True
-      primaFacieEvidenceOfUmbrellaHarmCondition := True } := by
+      } := by
   simp [Section5InterimDomesticViolenceEvidenceLinkedCompliant,
     Section5InterimActAttributedToRespondent,
     DomesticViolenceFormEvidence.form]
