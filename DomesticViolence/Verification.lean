@@ -30478,21 +30478,21 @@ def regulation22NoRefundToStateSource : Regulation22RefundOrderSourceEvidence :=
 
 example : Regulation22RefundOrderSourceEvidenceLinked
     regulation22NoRefundToState (some regulation22NoRefundToStateSource) := by
+  unfold regulation22NoRefundToState
   simp [Regulation22RefundOrderSourceEvidenceLinked,
     Regulation22RefundOrderJoinCompliant, Regulation22Compliant,
-    Regulation22RefundOrderDetailsCompliant, regulation22NoRefundToState,
-    regulation22ValidRefundJoin, regulation22NoRefundToStateSource,
-    regulation22ValidRefundOrderSource]
+    Regulation22RefundOrderDetailsCompliant, regulation22ValidRefundJoin,
+    regulation22NoRefundToStateSource, regulation22ValidRefundOrderSource]
 
 example : ¬ Regulation22RefundOrderSourceEvidenceLinked
     regulation22NoRefundToState
     (some { regulation22NoRefundToStateSource with
       refundPaymentObserved := True }) := by
+  unfold regulation22NoRefundToState
   simp [Regulation22RefundOrderSourceEvidenceLinked,
     Regulation22RefundOrderJoinCompliant, Regulation22Compliant,
-    Regulation22RefundOrderDetailsCompliant, regulation22NoRefundToState,
-    regulation22ValidRefundJoin, regulation22NoRefundToStateSource,
-    regulation22ValidRefundOrderSource]
+    Regulation22RefundOrderDetailsCompliant, regulation22ValidRefundJoin,
+    regulation22NoRefundToStateSource, regulation22ValidRefundOrderSource]
 
 def regulation22RefundOrderedNotYetPaidSource : Regulation22RefundOrderSourceEvidence :=
   { regulation22ValidRefundOrderSource with
