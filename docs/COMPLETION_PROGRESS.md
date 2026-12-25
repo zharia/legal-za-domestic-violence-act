@@ -6589,3 +6589,12 @@ Added the separate ability-to-pay inquiry where a monetary bail sum is contempla
 ## Acceptance — CPA ss 59/59A DVA bail exclusions (25 December 2026)
 
 The s 50 early-release link now rejects police bail for DVA domestic-relationship/protection-order offence classes under s 59(1)(a)(ii)–(iii), applies the additional s 59(1)(a)(i) Schedule 2 exclusion, and checks the s 59 officer/consultation/deposit/recognizance steps. The s 59A route separately checks Schedule 7, DPP/written-authorised prosecutor authority, investigating-officer consultation, the s 59(1)(a)(ii)–(iii) exclusions, release terms, first-court-day appearance and s 60/recording consequences. Exact-head full CI passed in [run 51793895690](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51793895690) for code head `93c9174568f9bdd1d6239d7ed26edffce4f981c3`, including the executable model inventory.
+
+
+## 25 December 2026 — CPA s 60(5)(a)–(h) complete bail-risk factor catalogue
+
+Added a typed catalogue for the full s 60(5) list: violence implicit in the charge; threats; resentment; disposition to violence; disposition to Schedule 1, domestic-relationship, DVA s 17(1)(a), PHA s 18(1)(a) and protective-order contravention offences; offence prevalence; prior offending while on bail or correctional supervision/day parole/parole/medical parole; and any other factor the court considers relevant. The predicate is deliberately permissive: it checks that a factor the court elects to consider is available, but does not require consideration of every available factor or turn these factors into automatic bail bars. The catalogue is identity-linked to the same accused as the s 3 arrest and the s 60 bail interface. Regressions cover no mandatory consideration, supported DVA s 17(1)(a) disposition, unsupported consideration, and prior DVA offending while on release. Source note: `source/cpa-section-60-dva-bail-safeguards-2026-12-25.md`. Module head `6e5ba7986b5a8f41fa1a6d601266bad7daf71141`; verification head `e411117486ab9f9529383dae12314e0e7477ed26`; exact-head CI pending.
+
+## Acceptance — CPA s 60(2B) affordability inquiry (25 December 2026)
+
+The separate ability-to-pay inquiry, unable-to-pay alternatives (non-monetary conditions or s 60(13)(b) guarantee), and able-to-pay appropriate-sum/conditions route passed full CI at code head `63160e5b036fc0619f150fb18970b9e7156a0d24` in [run 51794403401](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51794403401), including the executable model inventory.
