@@ -8,13 +8,13 @@ Validated the canonical s 1(1) parent DVA:s1-def:L117:clerk-of-the-court against
 
 Section5NoInterimServiceReturnCaptureDefinitionLink now connects the defined capture qualification to the clerk's s 5(4)(c) return-of-service capture duty on the no-interim-order route. The same section 5 event, clerk and service-return document are bound to the integrated repository, prescribed manner, prescribed format and storage predicates. The interim-order route does not acquire this capture event. Positive, wrong-document, missing-format and interim-route boundary regressions are in DomesticViolence/Verification.lean.
 
-Source note: source/section-1-capture-definition-section-5-4c-service-return-link-2026-12-25.md. Exact-head full CI pending. U-082 and A5 remain open for other consumers, inventory assurance, provenance and s 6A commencement/operability.
+Source note: source/section-1-capture-definition-section-5-4c-service-return-link-2026-12-25.md. Exact-head full CI [51690043788](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51690043788) passed for code head 962452d4bfc903e3f0a8393ada6aaedccd3a7261, including the full Lean build and executable model inventory. U-082 and A5 remain open for external completeness, provenance and s 6A commencement/operability.
 
 ## Previous A5 implementation tranche — section 1 capture consumed by section 5(5)(b) (25 December 2026)
 
 Section5AnticipatedNoticeCaptureDefinitionLink now connects the defined capture qualification to the clerk's s 5(5)(b) capture duty for the respondent's written anticipated-return-date notice. The link binds the same section 5 event, responsible clerk and notice document to the integrated-repository, prescribed-manner and prescribed-format limbs. It activates only on the anticipated-date route; the ordinary ten-day route does not acquire this notice-capture event. Positive, wrong-document, wrong-actor, missing-manner and ordinary-route regressions are in DomesticViolence/Verification.lean.
 
-Source note: source/section-1-capture-definition-section-5-5b-notice-link-2026-12-25.md. Code and documentation are committed atomically; exact-head full CI pending. This is a second bounded s 5 consumer link, not closure of U-082 or A5. Document-universe assurance, evidence provenance and s 6A commencement/operability remain open.
+Source note: source/section-1-capture-definition-section-5-5b-notice-link-2026-12-25.md. Exact-head full CI [51689929455](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51689929455) passed for code head 94a6f63969fa92accb71a5978c9c17bd3bb919fe, including the full Lean build and executable model inventory. This is a second bounded s 5 consumer link, not closure of U-082 or A5. Document-universe assurance, evidence provenance and s 6A commencement/operability remain open.
 
 ## Previous A5 implementation tranche — section 1 capture consumed by section 5(3)(c) (25 December 2026)
 

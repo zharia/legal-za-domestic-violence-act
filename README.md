@@ -1098,3 +1098,7 @@ The clerk's capture of the respondent's written notice on the anticipated-return
 ## Latest A5 increment — section 1 capture definition consumed by section 5(4)(c) (25 December 2026)
 
 The clerk's capture of the return of service on the no-interim-order route is now bound to the same section 5 event and return document under the defined capture requirements. The interim-order route does not acquire this duty. Positive and negative regressions cover wrong-document identity, missing format and the no-capture boundary. Source note: [section 1 capture definition → section 5(4)(c) service-return link](source/section-1-capture-definition-section-5-4c-service-return-link-2026-12-25.md). Exact-head full CI pending. U-082 and A5 remain open.
+
+## A5 increment — section 5 capture consumers verified (25 December 2026)
+
+The three distinct section 5 capture events are now linked to the defined capture term: s 5(3)(c) interim-order capture, s 5(4)(c) no-interim service-return capture, and s 5(5)(b) anticipated-return notice capture. Exact-head full CI passed in runs [51689552942](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51689552942), [51690043788](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51690043788) and [51689929455](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51689929455). The identified model consumer layer for ss 4, 4A, 5 and 6 is now implemented. U-082 remains open for real-world inventory completeness, evidence provenance and s 6A commencement/operability evidence.
