@@ -1824,3 +1824,5 @@ Regulation 24 alternative-service source tests now reject wrong requester, Form 
 The Regulation 24 alternative-source predicate's mismatched identity-field names have been corrected at `8da38efadc7580051d4847bfc3ad69bb091f3b30`; verification pending.
 
 Regulation 24 alternative-source predicate now ties the actual Form 41/Form 42 document identities to the request/order identities, not merely their copied identity fields. Exact-head verification pending.
+
+Additional Regulation 24 negative tests now reject Form 41 document/request and Form 42 document/order identity mismatches. Exact-head verification pending.
