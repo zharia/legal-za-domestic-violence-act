@@ -891,6 +891,28 @@ def Section17OffenceParagraphFor :
   | .failureToComplyWithSection11_2_bDirection => .paragraphC
   | .wilfullyFalseMaterialStatementInAffidavitOrDeclaration => .paragraphD
 
+/-- Version-aware subsection (1) offence predicate. Paragraph (d) keeps
+the original affidavit-only route before 14 April 2023 and the Act 14
+affidavit-only route until the Act 15 declaration alternative commences
+on 3 April 2024. -/
+def Section17VersionedSubsection1OffenceCommitted
+    (date : Section17EffectiveDate)
+    (facts : Section17Subsection1Facts) : Prop :=
+  match facts.offence with
+  | .wilfullyFalseMaterialStatementInAffidavitOrDeclaration =>
+      (LegalDateBefore date ⟨2023,4,14⟩ ∧
+        facts.affidavitMadeUnderSection8_4_a ∧
+        facts.statementFalseInMaterialRespect ∧ facts.statementMadeWilfully) ∨
+      (¬ LegalDateBefore date ⟨2023,4,14⟩ ∧
+        Section17FalseStatementVersionedOffenceCommitted {
+          conductDate := date
+          affidavitUnderSection8_4_a := facts.affidavitMadeUnderSection8_4_a
+          declarationRelatingToAnyActApplication :=
+            facts.declarationRelatingToAnyApplicationUnderAct
+          falseInMaterialRespect := facts.statementFalseInMaterialRespect
+          madeWilfully := facts.statementMadeWilfully })
+  | _ => Section17Subsection1OffenceCommitted facts
+
 /-- Integrated subsection (1) offence and penalty record. The offence class,
 offence date and conviction history jointly determine the only accepted
 penalty profile. -/
@@ -902,7 +924,8 @@ structure Section17VersionedSubsection1OffencePenaltyFacts where
 
 def Section17VersionedSubsection1OffencePenaltyAllowed
     (f : Section17VersionedSubsection1OffencePenaltyFacts) : Prop :=
-  Section17Subsection1OffenceCommitted f.offenceFacts ∧
+  Section17VersionedSubsection1OffenceCommitted
+    f.conductDate f.offenceFacts ∧
     Section17VersionedPenaltyAllowed {
       offenceDate := f.conductDate
       paragraph := Section17OffenceParagraphFor f.offenceFacts.offence
@@ -912,7 +935,8 @@ def Section17VersionedSubsection1OffencePenaltyAllowed
 theorem section17_versioned_penalty_requires_offence
     (f : Section17VersionedSubsection1OffencePenaltyFacts)
     (h : Section17VersionedSubsection1OffencePenaltyAllowed f) :
-    Section17Subsection1OffenceCommitted f.offenceFacts :=
+    Section17VersionedSubsection1OffenceCommitted
+      f.conductDate f.offenceFacts :=
   h.1
 
 theorem section17_original_false_statement_affidavit_route
