@@ -1203,9 +1203,9 @@ def section5BFalseAffidavitChallengeProvenanceFixture :
         actor := .serviceProvider
         affidavitRoute := .removalOrderVariationApplicationUnder5B6b
         affidavitContainsMateriallyFalseStatement := True }
-      context := .removalOrderChallenge 401 800 2401 501
-      contextInAffidavit := .removalOrderChallenge 401 800 2401 501
-      contextInCourtRecord := .removalOrderChallenge 401 800 2401 501
+      context := .removalOrderChallenge 2301 800 2401 501
+      contextInAffidavit := .removalOrderChallenge 2301 800 2401 501
+      contextInCourtRecord := .removalOrderChallenge 2301 800 2401 501
       affidavitIdentity := 7003
       affidavitIdentityInCourtRecord := 7003
       affidavitIdentityInContextRecord := 7003 }
@@ -1218,8 +1218,8 @@ def section5BFalseAffidavitAdditionalEvidenceProvenanceFixture :
         affidavitRoute := .additionalEvidenceAffidavitUnder5B6c
         affidavitContainsMateriallyFalseStatement := True }
       context := .additionalEvidence 2301 2401 2501 820 501
-      contextInAffidavit := .additionalEvidence 401 2401 2501 501
-      contextInCourtRecord := .additionalEvidence 401 2401 2501 501
+      contextInAffidavit := .additionalEvidence 2301 2401 2501 820 501
+      contextInCourtRecord := .additionalEvidence 2301 2401 2501 820 501
       affidavitIdentity := 7004
       affidavitIdentityInCourtRecord := 7004
       affidavitIdentityInContextRecord := 7004
