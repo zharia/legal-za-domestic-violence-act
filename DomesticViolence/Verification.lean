@@ -24022,7 +24022,7 @@ example (h : Section18AClerkDisciplineImplementationLinkedCompliant
   (section18a_clerk_discipline_implementation_preserves_misconduct_consequence
     section18aTestClerkDisciplineImplementationLink h
     (by simp [section18aTestClerkDisciplineImplementationLink,
-      section18aTestDirective9ClerkRoute]))
+      section18aTestDirective9ClerkRoute])).1
 
 example : ¬ Section18AClerkDisciplineImplementationLinkedCompliant
     { section18aTestClerkDisciplineImplementationLink with
