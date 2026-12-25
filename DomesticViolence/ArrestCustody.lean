@@ -66,7 +66,7 @@ theorem cpa_arrest_force_requires_necessity_and_proportionality
     (used : f.forceUsed) :
     f.forceReasonablyNecessary ∧ f.forceProportional := by
   rcases h.1 used with
-    ⟨_, _, _, _, _, _, hNecessary, hProportional⟩
+    ⟨_, _, _, _, _, hNecessary, hProportional⟩
   exact ⟨hNecessary, hProportional⟩
 
 theorem cpa_deadly_force_requires_statutory_gateway
