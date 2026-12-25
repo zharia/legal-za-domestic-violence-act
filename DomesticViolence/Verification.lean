@@ -18869,7 +18869,9 @@ def elderAbuseBaseAbuseFacts : OlderPersonsActAbuseFacts :=
     likelyToCauseHarmOrDistress := False }
 
 def elderAbuseBaseFacts : ElderAbuseFacts :=
-  { olderPersonCategory := .male,
+  { olderPersonIdentity := 3,
+    olderPersonIdentity := 3,
+    olderPersonCategory := .male,
     olderPersonAgeInYears := 65,
     abuseFacts := elderAbuseBaseAbuseFacts,
     occursWithinDomesticRelationship := True }
@@ -19457,6 +19459,36 @@ example : ¬ DomesticViolenceDefinitionQualifies
         substanceAdministrationWithoutConsent := False } } := by
   simp [DomesticViolenceDefinitionQualifies,
     DomesticViolenceFormEvidence.form]
+
+/-- The elder-abuse form must concern the same older person identified
+as the incident's complainant/target. -/
+example : DomesticViolenceDefinitionQualifies
+    { classification := {
+        incident := 1, actor := 2, target := 3,
+        form := .elderAbuse, harmBasis := .notRequired },
+      formEvidence := .elderAbuse elderAbuseBaseFacts } := by
+  simp [DomesticViolenceDefinitionQualifies,
+    DomesticViolenceFormEvidence.form,
+    DomesticViolenceFormEvidence.qualifies,
+    DomesticViolenceFormEvidence.targetMatches,
+    ElderAbuseQualifies, OlderPersonsActAbuseQualifies,
+    elderAbuseBaseFacts, elderAbuseBaseAbuseFacts,
+    olderPersonAgeDetermination]
+
+/-- An otherwise qualifying elder-abuse record cannot be attached to a
+different complainant identity. -/
+example : ¬ DomesticViolenceDefinitionQualifies
+    { classification := {
+        incident := 1, actor := 2, target := 4,
+        form := .elderAbuse, harmBasis := .notRequired },
+      formEvidence := .elderAbuse elderAbuseBaseFacts } := by
+  simp [DomesticViolenceDefinitionQualifies,
+    DomesticViolenceFormEvidence.form,
+    DomesticViolenceFormEvidence.qualifies,
+    DomesticViolenceFormEvidence.targetMatches,
+    ElderAbuseQualifies, OlderPersonsActAbuseQualifies,
+    elderAbuseBaseFacts, elderAbuseBaseAbuseFacts,
+    olderPersonAgeDetermination]
 
 /-- Residual paragraph (j) retains its express harm/reasonable-belief
 qualification through ResidualConductQualifies. -/
