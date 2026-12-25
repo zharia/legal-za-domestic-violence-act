@@ -518,6 +518,24 @@ def section18BRegisteredFunctionaryObligationAnchors : List String :=
     decide (rule.actor = .functionary ∧ rule.force = .duty))).map
       (fun rule => rule.anchor)
 
+/-- Registered SAPS-member duty anchors from the current Whole-Act
+catalogue. As with the functionary register, this is exact coverage of the
+current catalogue, not a claim that the catalogue is exhaustive. -/
+def section18BRegisteredSAPSObligationAnchors : List String :=
+  (wholeActRules.filter (fun rule =>
+    decide (rule.actor = .sapsMember ∧ rule.force = .duty))).map
+      (fun rule => rule.anchor)
+
+theorem section18b_registered_saps_duty_anchors_are_currently_six :
+    section18BRegisteredSAPSObligationAnchors =
+      ["s 2(a)-(c)", "s 3A(2)", "s 4A(7),(10)", "s 8(4)",
+       "s 8(5)-(6)", "s 9(2)-(3)"] := by
+  decide
+
+def Section18BSAPSObligationCoverageComplete
+    (explainedAnchors : List String) : Prop :=
+  explainedAnchors = section18BRegisteredSAPSObligationAnchors
+
 /-- Public education must cover every functionary duty currently registered
 in the Whole-Act catalogue. The broader statutory duty to explain all
 functionary obligations remains a separate proposition on PublicEducation. -/
@@ -630,6 +648,7 @@ structure Section18BPublicEducation where
   complaintSubjectDefinitions : Section18BComplaintSubjectDefinitions
   functionaryObligationAnchorsExplained : List String
   functionaryDutiesExplained : List Section18BFunctionaryDuty
+  sapsObligationAnchorsExplained : List String
 
 def Section18BPublicEducationComplete (f : Section18BPublicEducation) : Prop :=
   f.provisionsOfActExplained ∧ f.relevantFunctionaryObligationsExplained ∧
@@ -637,7 +656,8 @@ def Section18BPublicEducationComplete (f : Section18BPublicEducation) : Prop :=
   Section18BComplaintInstitutionCoverageComplete f.complaintInstitutionRoutes ∧
   Section18BComplaintSubjectDefinitionsComplete f.complaintSubjectDefinitions ∧
   Section18BFunctionaryObligationCoverageComplete f.functionaryObligationAnchorsExplained ∧
-  Section18BFunctionaryDutyCoverageComplete f.functionaryDutiesExplained
+  Section18BFunctionaryDutyCoverageComplete f.functionaryDutiesExplained ∧
+  Section18BSAPSObligationCoverageComplete f.sapsObligationAnchorsExplained
 
 /-- A service-scope identity is a correlation key supplied by the
 directive model. It does not define a service or certify real-world delivery. -/

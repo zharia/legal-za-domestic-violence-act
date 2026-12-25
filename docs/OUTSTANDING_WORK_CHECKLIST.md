@@ -2474,3 +2474,7 @@ The next executable-inventory run isolated the remaining shelter proof issue: th
 ## Section 18B shelter literal-fixture simp correction — 25 December 2026
 
 The inventory expands the operational-content fixture to a literal shelter-governance record before simplification, so a simp theorem stated only for the fixture projection did not match the residual goal. The regression now proves and registers the exact literal record as a simp theorem, then derives the projection theorem from it. This preserves the model and makes the integrated proof's reduction path explicit. Exact-head full CI pending.
+
+## Section 18B(2)(e) — registered SAPS duty coverage (25 December 2026)
+
+Public education now requires exact coverage of the six SAPS-member duty anchors currently registered in WholeAct: ss 2(a)–(c), 3A(2), 4A(7)/(10), 8(4), 8(5)–(6), and 9(2)–(3). Positive, omission and duplication regressions added. This is register-relative, not a claim of exhaustive SAPS-duty semantics. Exact-head full CI pending. Source: `source/section-18b-2-e-saps-obligation-coverage-2026-12-25.md`.
