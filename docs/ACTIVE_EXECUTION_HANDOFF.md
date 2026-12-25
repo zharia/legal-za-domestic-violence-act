@@ -1251,3 +1251,6 @@ Added `Section5BRemovalCommandEventIdentityLink` in `DomesticViolence/Electronic
 
 
 **Active s 5B(6)(d) variation refinement:** `Section5BRemovalOrderVariationEvent` now records the original parent order, variation instrument identity, original and operative removal terms, issuance and set-aside status. The s 5B(11)(c) event-linked predicate binds the terms assessed for compliance to the variation. Regressions cover valid variation, wrong parent, wrong terms and set-aside. Exact-head CI pending. Next: tie variation/service evidence to source documents and add explicit event chronology where the statute requires it.
+
+
+**Typed variation-term increment accepted:** exact-head full CI [51839615210](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51839615210) passed for code head `41ec0ee0c8d368acbaf9efc708a50b7f1db3e3b2`, including executable model inventory. Next: join the variation event to the provider's s 5B(6)(b) application, fourteen-day service window, prescribed affidavit, court consideration/good-cause decision and outcome notification; retain the original provider and order identity throughout.
