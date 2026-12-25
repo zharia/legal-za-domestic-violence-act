@@ -6690,3 +6690,8 @@ The first exact-head run for the legacy-consistency refinement failed during agg
 ### Regression audit correction — CPA s 60(11B) expanded conditional limbs (25 December 2026)
 
 The exact-head workflow exposed stale positional proof destructuring after the predicate gained three additional order-state consistency implications. The projection theorems have been updated to destructure the full 20-part conjunction. It also exposed a boundary fixture that marked a PHA order as still in force while simultaneously setting the issued-order fact to false; the fixture now clears both facts. These were test/proof-shape defects, not changes to the statutory interpretation. Corrected code head: `4ce238c4716e03617c3e097795e844bfed23ccac`; exact-head CI pending. Earlier workflow [51806420224](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51806420224) had a successful Lean build but failed the inventory because of these projection/fixture errors.
+
+
+### CPA s 60(11B) full disclosure increment — accepted (25 December 2026)
+
+The expanded disclosure interface, all ten positive/negative/boundary regression examples, legacy-record consistency guard and order-state/conditional-bail-status refinements passed exact-head full CI [51806632489](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51806632489) for code head `4ce238c4716e03617c3e097795e844bfed23ccac`. The run passed whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. This accepts the bounded s 60(11B)(a)–(d) interface only. It does not close the wider CPA interface, all s 68 grounds, the underlying DVA order procedures, A1/A2/A3 dependencies or independent legal review.
