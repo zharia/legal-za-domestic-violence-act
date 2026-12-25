@@ -19,4 +19,4 @@ The predicate does not turn the existence of a direction into proof of breach. T
 
 ## Verification
 
-Exact-head CI is pending for code commit `54625623b1863d8e02b353a05b83b2cd8803423c`. The preceding exact-head CI for section 17(1)(b) is [51756991973](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51756991973), queued at the time this note was prepared. No pass is claimed for the new head until the full workflow completes.
+**Accepted:** exact-head full CI [51757072988](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51757072988) passed for code commit `54625623b1863d8e02b353a05b83b2cd8803423c`, including the full Lean build and executable model inventory.
