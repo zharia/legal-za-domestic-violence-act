@@ -2376,3 +2376,7 @@ The pinned core Lean environment does not provide a decidable procedure for the 
 ## Section 18B — operational-content directive-set continuity (25 December 2026)
 
 Section18BOperationalContent now carries the directive-set identity, and Section18BFullDirectiveCompliant requires equality with the five issuers' joint directive-set identity. This prevents content from a different directive set being paired with issuer/consultation evidence. Positive and mismatched-set regression added. Exact-head full CI pending. Source: `source/section-18b-operational-content-directive-set-identity-2026-12-25.md`.
+
+## Proof elaboration correction — 25 December 2026
+
+The executable inventory now reduces the positive route-coverage fixture by explicit simplification rather than asking Lean to synthesize a generic Decidable instance for the full proposition. The fixed finite subject list and Boolean evidence fold are unfolded directly. The previous run had already passed the remaining route coverage regressions and operational-content simplifications; this was the sole reported failure. Exact-head CI pending.

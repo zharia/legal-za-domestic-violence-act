@@ -2443,3 +2443,7 @@ The pinned core Lean environment does not provide a decidable procedure for the 
 ## Section 18B — same-set operational-content traceability (25 December 2026)
 
 Section18BOperationalContent.directiveSetIdentity must equal Section18BJointIssuanceIdentityLink.jointDirectiveSetIdentity under Section18BFullDirectiveCompliant. This joins the content evidence to the same joint directive set as the five issuers and consultation records. A mismatched-set regression is included. Source: `source/section-18b-operational-content-directive-set-identity-2026-12-25.md`. Exact-head full CI pending.
+
+## Proof elaboration correction — 25 December 2026
+
+The executable inventory now reduces the positive route-coverage fixture by explicit simplification rather than asking Lean to synthesize a generic Decidable instance for the full proposition. The fixed finite subject list and Boolean evidence fold are unfolded directly. The previous run had already passed the remaining route coverage regressions and operational-content simplifications; this was the sole reported failure. Exact-head CI pending.

@@ -12495,7 +12495,9 @@ example : ¬ Section18BComplaintInstitutionCoverageComplete [
 the statute does not impose an institutional-distinctness condition. -/
 example : Section18BComplaintInstitutionCoverageComplete
     section18bTestComplaintInstitutionRoutes := by
-  decide
+  simp [Section18BComplaintInstitutionCoverageComplete,
+    section18BRequiredComplaintSubjects,
+    section18bTestComplaintInstitutionRoutes]
 
 /-- Missing minimum shelter-service conditions defeats s 18B(2)(g)
 content. -/
