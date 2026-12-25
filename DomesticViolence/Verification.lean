@@ -565,6 +565,26 @@ example (link : Section3AssistanceArrestLink)
       link.arrestFacts.incidentIdentity = some incidentIdentity :=
   section3_assistance_and_arrest_share_incident_identity link h
 
+/-- A matching officer token and two absent incident tokens do not
+satisfy the section 3(3) composite link. -/
+example (link : Section3AssistanceArrestLink)
+    (missing : link.assistance.facts.incidentIdentity = none) :
+    ¬ Section3AssistanceArrestLinkedCompliant link := by
+  intro h
+  rcases h.2.2.2 with ⟨incidentIdentity, hAssistance, _⟩
+  rw [missing] at hAssistance
+  cases hAssistance
+
+/-- An absent incident token on the arrest-route assessment cannot be
+repaired by a present token on the assistance record. -/
+example (link : Section3AssistanceArrestLink)
+    (missing : link.arrestFacts.incidentIdentity = none) :
+    ¬ Section3AssistanceArrestLinkedCompliant link := by
+  intro h
+  rcases h.2.2.2 with ⟨incidentIdentity, _, hArrest⟩
+  rw [missing] at hArrest
+  cases hArrest
+
 /-- Distinct incident identifiers cannot satisfy the section 3(3)
 assistance-to-arrest continuity requirement. -/
 example (link : Section3AssistanceArrestLink)
