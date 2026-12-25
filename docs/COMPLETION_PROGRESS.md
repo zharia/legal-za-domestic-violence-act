@@ -6736,3 +6736,8 @@ The section 18 nested source-unit register was inconsistent with the existing pr
 ## 25 December 2026 — B1 section 1 medical-practitioner parent validation
 
 The B1 nested register had 15 section 1 definition-parent candidates still marked as locator-only. The next alphabetic parent, “medical practitioner”, is now validated as a single unnumbered definition parent at working-text lines 442–443, with no child units. Act 14/2021 s 2, GG 45824 printed p. 14, inserts the definition; the exact Gazette collation and section 1 page-image register already cover it. The Health Professions Act registration criterion remains an external qualification input and is not formalised here. Updated the nested register and B1 locator ledger; no Lean code changed. Source: `source/b1-primary-source-reconciliation-section-1-medical-practitioner-2026-12-25.md`. Fourteen section 1 parent candidates remain.
+
+
+## 25 December 2026 — B1 section 1 SAPS-member parent validation
+
+Validated the next section 1 definition-parent candidate, “member of the South African Police Service”, as one retained, unnumbered definition at current working-text lines 445–446, with no child units. The original Act 116/1998 Gazette page image (GG 19537, printed p. 6, s 1(xiv)) was inspected and confirms the definition's reference to s 1 of the South African Police Service Act 1995. Act 14/2021 s 2 does not substantively amend this definition. Updated the nested source-unit register, locator ledger and definition identity crosswalk. The SAPS Act's full membership categories remain external; no Lean code changed. Source: `source/b1-primary-source-reconciliation-section-1-member-saps-2026-12-25.md`. Thirteen section 1 parent candidates remain.
