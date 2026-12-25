@@ -24,3 +24,7 @@ The existing disability link remains unchanged. No age threshold is invented for
 ## Verification
 
 Exact-head full CI pending.
+
+## Verification fixture declaration-order correction — 25 December 2026
+
+The first child/older-person class-link inventory attempt found that both new link fixtures referenced section18bTestOperationalContent before its declaration. Each class-link fixture now supplies its own explicit vulnerable-service record, avoiding a forward reference while retaining the same six positive class/service conditions. Exact-head CI pending.

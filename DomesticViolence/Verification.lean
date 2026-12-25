@@ -12342,7 +12342,13 @@ example (f : Section18BOperationalContent)
 /-- The child service class uses the DVA child definition. -/
 def section18bTestChildServiceClassDefinitionLink :
     Section18BChildServiceClassDefinitionLink :=
-  { services := section18bTestOperationalContent.vulnerableServices
+  { services := {
+      servicesForChildComplainantSpecified := True
+      servicesForComplainantWithDisabilitySpecified := True
+      servicesForOlderComplainantSpecified := True
+      protectiveHandlingForChildComplainantsSpecified := True
+      protectiveHandlingForComplainantsWithDisabilitiesSpecified := True
+      protectiveHandlingForOlderComplainantsSpecified := True }
     classDefinition := IsChild
     classMatchesDvaDefinition := fun _ => Iff.rfl }
 
@@ -12363,7 +12369,13 @@ example (age : Nat)
 without inventing an age threshold. -/
 def section18bTestOlderPersonServiceClassDefinitionLink :
     Section18BOlderPersonServiceClassDefinitionLink :=
-  { services := section18bTestOperationalContent.vulnerableServices
+  { services := {
+      servicesForChildComplainantSpecified := True
+      servicesForComplainantWithDisabilitySpecified := True
+      servicesForOlderComplainantSpecified := True
+      protectiveHandlingForChildComplainantsSpecified := True
+      protectiveHandlingForComplainantsWithDisabilitiesSpecified := True
+      protectiveHandlingForOlderComplainantsSpecified := True }
     classDefinition := fun status => status.qualifiesUnderOlderPersonsAct
     classMatchesExternalDefinition := fun _ => Iff.rfl }
 
