@@ -1560,3 +1560,8 @@ All 19 labelled section 6A source units have been reconciled in both B1 register
 ## Section 10 version-selector correction — 25 December 2026
 
 The versioned opposition and merits models now select the s 10 procedural regime using the date of the s 10 variation/set-aside application, not the date of the underlying domestic-violence conduct. This removes an incorrect temporal dependency. The transitional treatment of applications pending across 14 April 2023 remains open for independent legal review. Full Lean build and executable model inventory are pending in [51773109284](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51773109284).
+
+
+## U-003 external directive evidence update — 25 December 2026
+
+DBE's 2024/25 Annual Report records approval of draft s 18B directives, not final issuance or publication. Parliament's Internal Question Paper No. 11 of 2026 records questions to Health and C&DT about directive tabling and s 19A failure reports, but does not contain answers. The Justice Minister's reference to NPA Part 28 is not treated as an s 18B departmental directive. U-003 remains open pending each issuer's final instrument, Gazette and parliamentary records, and consultation evidence. See [U-003 evidence update](source/u-003-section-18b-external-directive-evidence-update-2026-12-25.md).
