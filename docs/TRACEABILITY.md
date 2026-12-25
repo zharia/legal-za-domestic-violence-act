@@ -3147,3 +3147,8 @@ Regulation 34 `Regulation34FinancialAssistanceSourceEvidenceLinked` accepted by 
 
 
 Regulations 35–37 semantic coverage accepted by exact-head full CI `51862966106`. Remaining Regulation 21–22 source gap: provider-list publication/distribution records and Form 28/State-payment/refund records.
+
+
+### Regulations 21–22 source provenance — 26 December 2026
+
+Regulation 21 now has actual list/version, publication capture, Justice DG distribution, email/hand-delivery, conditional change notice and published-amendment evidence, integrated with the existing Act-linked provider-list join. Regulation 22 now links Form 28, State payment order and actual State payment records, with optional actual refund payment and explicit no-refund prohibition. Exact-head CI pending (`51864175572`–`51864326924`).
