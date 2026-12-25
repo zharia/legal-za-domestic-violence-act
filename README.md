@@ -1,4 +1,10 @@
-## Latest formalisation increment — section 18B(2)(e) complaint-subject definitions (25 December 2026)
+## Latest formalisation increment — section 18B(2)(d) affected-child boundary (25 December 2026)
+
+The affected-child recipient class is now linked to the DVA under-18 child predicate plus a separate factual affectedness input. The model does not invent a closed definition of what counts as affected. The scene-assistance content must use that same class boundary. Positive and negative regressions cover age and affectedness. Exact-head full CI pending.
+
+Source note: [section 18B(2)(d) affected-child recipient boundary](source/section-18b-2-d-affected-child-recipient-definition-2026-12-25.md).
+
+## Previous formalisation increment — section 18B(2)(e) complaint-subject definitions (25 December 2026)
 
 The three complaint-subject labels are now bound to their controlling qualification predicates: functionary, SAPS member and peace officer. Exact equivalences prevent a route label from silently expanding or contracting its legal class. The model does not assume the three classes are mutually exclusive. Positive and negative regressions cover all three. Exact-head full CI pending.
 

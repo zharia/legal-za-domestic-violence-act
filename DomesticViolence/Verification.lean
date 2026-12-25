@@ -12506,7 +12506,8 @@ def section18bTestOperationalContent : Section18BOperationalContent :=
         { responder := .sapsMember, recipient := .complainant, assistanceSpecified := true },
         { responder := .sapsMember, recipient := .affectedChild, assistanceSpecified := true },
         { responder := .peaceOfficer, recipient := .complainant, assistanceSpecified := true },
-        { responder := .peaceOfficer, recipient := .affectedChild, assistanceSpecified := true }] }
+        { responder := .peaceOfficer, recipient := .affectedChild, assistanceSpecified := true }]
+      affectedChildClassDefinition := IsDvaAffectedChild }
     publicEducation := {
       provisionsOfActExplained := True
       relevantFunctionaryObligationsExplained := True
@@ -12529,9 +12530,14 @@ def section18bTestOperationalContent : Section18BOperationalContent :=
 theorem section18bTestSceneAssistanceComplete :
     Section18BSceneAssistanceComplete section18bTestOperationalContent.sceneAssistance := by
   unfold Section18BSceneAssistanceComplete
-  simp only [section18bTestOperationalContent,
-    section18BRequiredSceneAssistanceRoutes]
-  decide
+  constructor
+  · simp [section18bTestOperationalContent, section18BRequiredSceneAssistanceRoutes]
+  constructor
+  · simp [section18bTestOperationalContent, section18BRequiredSceneAssistanceRoutes]
+  constructor
+  · simp [section18bTestOperationalContent]
+  · intro child
+    rfl
 
 example : Section18BOperationalContentComplete section18bTestOperationalContent := by
   simp [Section18BOperationalContentComplete,
@@ -12585,7 +12591,8 @@ example : ¬ Section18BOperationalContentComplete
         routes := [
           { responder := .sapsMember, recipient := .complainant, assistanceSpecified := true },
           { responder := .sapsMember, recipient := .affectedChild, assistanceSpecified := true },
-          { responder := .peaceOfficer, recipient := .complainant, assistanceSpecified := true }] } } := by
+          { responder := .peaceOfficer, recipient := .complainant, assistanceSpecified := true }]
+        affectedChildClassDefinition := IsDvaAffectedChild } } := by
   simp [Section18BOperationalContentComplete,
     Section18BVulnerableServicesComplete, Section18BAdultServicesComplete,
     Section18BSceneAssistanceComplete, section18bTestSceneAssistanceComplete,
@@ -12603,7 +12610,8 @@ example : ¬ Section18BSceneAssistanceComplete {
       { responder := .sapsMember, recipient := .complainant, assistanceSpecified := true },
       { responder := .sapsMember, recipient := .affectedChild, assistanceSpecified := true },
       { responder := .peaceOfficer, recipient := .complainant, assistanceSpecified := true },
-      { responder := .peaceOfficer, recipient := .complainant, assistanceSpecified := true }] } := by
+      { responder := .peaceOfficer, recipient := .complainant, assistanceSpecified := true }]
+    affectedChildClassDefinition := IsDvaAffectedChild } := by
   simp [Section18BSceneAssistanceComplete, section18bTestSceneAssistanceComplete,
     section18BRequiredSceneAssistanceRoutes, section18BRequiredSceneAssistanceRoutes]
 
@@ -12613,9 +12621,40 @@ example : ¬ Section18BSceneAssistanceComplete {
       { responder := .sapsMember, recipient := .complainant, assistanceSpecified := true },
       { responder := .sapsMember, recipient := .affectedChild, assistanceSpecified := true },
       { responder := .peaceOfficer, recipient := .complainant, assistanceSpecified := true },
-      { responder := .peaceOfficer, recipient := .affectedChild, assistanceSpecified := false }] } := by
+      { responder := .peaceOfficer, recipient := .affectedChild, assistanceSpecified := false }]
+    affectedChildClassDefinition := IsDvaAffectedChild } := by
   simp [Section18BSceneAssistanceComplete, section18bTestSceneAssistanceComplete,
     section18BRequiredSceneAssistanceRoutes, section18BRequiredSceneAssistanceRoutes]
+
+/-- Affected-child status combines the DVA child boundary with the
+separate factual affectedness limb. -/
+example : IsDvaAffectedChild {
+    ageInYears := 17
+    affectedByDomesticViolence := True } := by
+  simp [IsDvaAffectedChild, IsChild]
+
+example : ¬ IsDvaAffectedChild {
+    ageInYears := 18
+    affectedByDomesticViolence := True } := by
+  simp [IsDvaAffectedChild, IsChild]
+
+example : ¬ IsDvaAffectedChild {
+    ageInYears := 17
+    affectedByDomesticViolence := False } := by
+  simp [IsDvaAffectedChild]
+
+/-- The scene-assistance recipient class cannot redefine affected child
+to include a person outside the DVA child/affectedness predicate. -/
+example : ¬ Section18BSceneAssistanceComplete
+    { section18bTestOperationalContent.sceneAssistance with
+      affectedChildClassDefinition := fun _ => False } := by
+  intro h
+  have hClass := h.2.2.2
+    { ageInYears := 17, affectedByDomesticViolence := True }
+  have hAffected : IsDvaAffectedChild
+      { ageInYears := 17, affectedByDomesticViolence := True } := by
+    simp [IsDvaAffectedChild, IsChild]
+  exact hClass.2 hAffected
 
 /-- Section 18B(2)(b) must address protective handling of child
 complainants. -/

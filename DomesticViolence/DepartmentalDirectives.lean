@@ -408,6 +408,16 @@ theorem section18b_adult_service_class_excludes_child
   intro hAdult
   exact ((h.2 age).1 hAdult) hChild
 
+/-- A child who is affected by domestic violence for the s 18B(2)(d)
+scene-assistance recipient class. The affectedness limb remains an explicit
+factual input; the age boundary comes from the DVA child definition. -/
+structure Section18BAffectedChildQualification where
+  ageInYears : Nat
+  affectedByDomesticViolence : Prop
+
+def IsDvaAffectedChild (child : Section18BAffectedChildQualification) : Prop :=
+  IsChild child.ageInYears ∧ child.affectedByDomesticViolence
+
 /-- Responder classes expressly named in s 18B(2)(d). -/
 inductive Section18BSceneResponder
   | sapsMember
@@ -439,12 +449,14 @@ SAPS member/peace officer × complainant/affected child. Route order is
 irrelevant; omissions and duplicate substitutions are rejected. -/
 structure Section18BSceneAssistance where
   routes : List Section18BSceneAssistanceRoute
+  affectedChildClassDefinition : Section18BAffectedChildQualification → Prop
 
 def Section18BSceneAssistanceComplete (f : Section18BSceneAssistance) : Prop :=
   f.routes.length = section18BRequiredSceneAssistanceRoutes.length ∧
     section18BRequiredSceneAssistanceRoutes.all (fun key =>
       decide (key ∈ f.routes.map (fun route => (route.responder, route.recipient)))) = true ∧
-    f.routes.all (fun route => route.assistanceSpecified) = true
+    f.routes.all (fun route => route.assistanceSpecified) = true ∧
+    (∀ child, f.affectedChildClassDefinition child ↔ IsDvaAffectedChild child)
 
 /-- The three complaint-subject classes expressly named in
 s 18B(2)(e). A single institution may serve more than one class; the Act

@@ -2491,3 +2491,7 @@ The first adult-class CI run caught an argument-order error in the theorem exclu
 ## Section 18B(2)(e) — complaint-subject class traceability (25 December 2026)
 
 Section18BComplaintSubjectDefinitionsComplete equates the three route classes with IsFunctionary, IsDvaSAPSMember and IsDvaPeaceOfficer respectively. The class links are exact; no mutual-exclusivity assumption is added. Source: `source/section-18b-2-e-complaint-subject-definition-links-2026-12-25.md`. Exact-head full CI pending.
+
+## Section 18B(2)(d) — affected-child recipient traceability (25 December 2026)
+
+IsDvaAffectedChild is the conjunction of IsChild and a separate affected-by-domestic-violence input. Section18BSceneAssistanceComplete requires its affected-child class definition to be equivalent to that predicate. Source: `source/section-18b-2-d-affected-child-recipient-definition-2026-12-25.md`. Exact-head full CI pending.

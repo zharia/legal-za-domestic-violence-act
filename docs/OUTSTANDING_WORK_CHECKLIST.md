@@ -2424,3 +2424,7 @@ The first adult-class CI run caught an argument-order error in the theorem exclu
 ## Section 18B(2)(e) — complaint-subject definition links (25 December 2026)
 
 The three complaint-subject labels are now linked by exact equivalence to IsFunctionary, IsDvaSAPSMember and IsDvaPeaceOfficer. The model does not assert mutual exclusivity. Positive/negative regressions cover each class. Exact-head full CI pending. Source: `source/section-18b-2-e-complaint-subject-definition-links-2026-12-25.md`.
+
+## Section 18B(2)(d) — affected-child recipient boundary (25 December 2026)
+
+Scene assistance now links its affected-child recipient class to the DVA under-18 predicate plus a separate factual affectedness input. No closed definition of affectedness is invented. Positive/negative regressions cover age and affectedness. Exact-head full CI pending. Source: `source/section-18b-2-d-affected-child-recipient-definition-2026-12-25.md`.
