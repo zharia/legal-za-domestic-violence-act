@@ -32678,4 +32678,64 @@ example : ¬ CPASection68GeneralCancellationCompliant
   simp [CPASection68GeneralCancellationCompliant,
     section3TestCPASection68GeneralCancellationFacts]
 
+
+/-! ## R.3282 directive 2: individual clerk annual-training identity -/
+
+def r3282TestClerkTrainingFacts : R3282TrainingAndCompliance :=
+  { updatedActRegulationsCodeAndDirectivesProvided := True
+    workingKnowledgeAndAbilityToApplyEnsured := True
+    courtManagersComply := True
+    officeManagersComply := True
+    supervisorsComply := True
+    clerksComply := True
+    annualTrainingAttendedByAllFourRoles := True }
+
+def r3282TestClerkTrainingLink : R3282ClerkTrainingParticipantLink :=
+  { trainingFacts := r3282TestClerkTrainingFacts
+    clerkQualification :=
+      { appointedUnderMagistratesCourtsActSection13 := True
+        isAssistantClerkSoAppointed := False }
+    clerkIdentity := 801
+    trainingRegisterClerkIdentity := 801
+    annualTrainingAttendanceRecorded := True }
+
+example : R3282ClerkTrainingParticipantLinkedCompliant
+    r3282TestClerkTrainingLink := by
+  simp [R3282ClerkTrainingParticipantLinkedCompliant,
+    r3282TestClerkTrainingLink, r3282TestClerkTrainingFacts,
+    IsDvaClerkOfCourt]
+
+/-- An assistant clerk appointed under the same statutory provision is
+included by the DVA definition. -/
+example : R3282ClerkTrainingParticipantLinkedCompliant
+    { r3282TestClerkTrainingLink with
+      clerkQualification :=
+        { appointedUnderMagistratesCourtsActSection13 := False
+          isAssistantClerkSoAppointed := True } } := by
+  simp [R3282ClerkTrainingParticipantLinkedCompliant,
+    r3282TestClerkTrainingLink, r3282TestClerkTrainingFacts,
+    IsDvaClerkOfCourt]
+
+example : ¬ R3282ClerkTrainingParticipantLinkedCompliant
+    { r3282TestClerkTrainingLink with trainingRegisterClerkIdentity := 802 } := by
+  simp [R3282ClerkTrainingParticipantLinkedCompliant,
+    r3282TestClerkTrainingLink, r3282TestClerkTrainingFacts,
+    IsDvaClerkOfCourt]
+
+example : ¬ R3282ClerkTrainingParticipantLinkedCompliant
+    { r3282TestClerkTrainingLink with
+      clerkQualification :=
+        { appointedUnderMagistratesCourtsActSection13 := False
+          isAssistantClerkSoAppointed := False } } := by
+  simp [R3282ClerkTrainingParticipantLinkedCompliant,
+    r3282TestClerkTrainingLink, r3282TestClerkTrainingFacts,
+    IsDvaClerkOfCourt]
+
+example : ¬ R3282ClerkTrainingParticipantLinkedCompliant
+    { r3282TestClerkTrainingLink with
+      annualTrainingAttendanceRecorded := False } := by
+  simp [R3282ClerkTrainingParticipantLinkedCompliant,
+    r3282TestClerkTrainingLink, r3282TestClerkTrainingFacts,
+    IsDvaClerkOfCourt]
+
 end DomesticViolenceAct
