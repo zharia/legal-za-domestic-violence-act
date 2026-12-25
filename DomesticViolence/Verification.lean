@@ -9678,6 +9678,34 @@ example (link : Section2AFunctionaryReportingProtectionLink)
     IsFunctionary link.functionaryLink.reporterQualification :=
   section2a_functionary_protection_preserves_functionary_qualification link h
 
+/-! ## Section 2B(3)-(4) — same adult reporter, report and protection record -/
+
+/-- The joined protection/offence route retains the full s 2B(4) failure
+predicate and the same qualified adult reporter used by s 2B(3). -/
+example (link : Section2BReportingProtectionFailureOffenceLink)
+    (h : Section2BReportingProtectionFailureOffenceLinked link) :
+    Section2BFailureOffence link.reportFacts ∧
+      link.reportFacts.reporterIdentity =
+        some link.adultQualification.reporterIdentity :=
+  ⟨section2b_protection_and_offence_share_failure_record link h,
+    section2b_protection_and_offence_share_reporter link h⟩
+
+/-- The protection record cannot refer to a different person from the
+adult reporter whose identity and age satisfy the s 2B(1) route. -/
+example (link : Section2BReportingProtectionFailureOffenceLink)
+    (hMismatch :
+      link.protectionFacts.reporterIdentity ≠
+        link.adultQualification.reporterIdentity) :
+    ¬ Section2BReportingProtectionFailureOffenceLinked link := by
+  intro h
+  have hAdult :
+      link.protectionFacts.reporterIdentity =
+        link.adultQualification.reporterIdentity :=
+    section2b_protection_identity_is_same_as_qualified_adult
+      { protectionLink := ⟨link.reportFacts, link.protectionFacts⟩
+        adultQualification := link.adultQualification } h.1
+  exact hMismatch hAdult
+
 /-! ## Section 11(2)(b) court-definition link verification -/
 
 /-- A defined Magistrates' Court may issue the additional publication
