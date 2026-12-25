@@ -3019,3 +3019,5 @@ The Regulation 21–22 source model is at code head `9cf7a3cd5878cf4532e47bb60a8
 Additional Regulation 21 negative coverage rejects list-version, publisher, recipient, distribution-mode and conditional change-notice mismatches. Regulation 22 negative coverage rejects application/order, amount, recipient and ledger-artifact mismatches. A positive unpaid-order case records that Form 28 alone does not establish subsequent refund payment. Exact-head CI pending.
 
 s 5B extension verification now states the actual maximum of five further ordinary court days rather than an exact five-day duration. The Form 18 source fixture, Form 19/Form 22 decision fixture and cancellation-state equivalence have explicit reductions in their proofs. Exact-head verification pending at `794f74bee7ea8337c172f8fc0b835d80d8d1574b`.
+
+The extension duration proposition now preserves both statutory conditions: a positive further period no greater than five ordinary court days. The day-eight failure and source-linked cancellation-state proofs explicitly reduce the calendar-verified failure fixture. Exact-head CI pending.
