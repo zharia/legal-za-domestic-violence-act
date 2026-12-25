@@ -1,0 +1,21 @@
+# Section 17(2)–(4) — commencement gates for inserted offence/penalty routes
+
+**Date:** 25 December 2026  
+**Code commits:** `e582275c6aa72e4bfa1a92f73703ed40196c2f4d`, `549d91585117889d14f16ed651a5f8b0c32d6d9a`, `f10c25a582bfd359b62c86025c9553ec49c738a4`, `67549448d52870098c9beb733e724622a13dcbf9`
+
+## Formalisation increment
+
+Act 14 of 2021 inserted section 17(2), (3) and (4), with the replacement section 17 commencing on 14 April 2023. The underlying offence models were already present:
+- s 17(2) reuses the complete s 5A(3) witness offence (subpoena or warning plus an enumerated failure);
+- s 17(3) reuses the four typed s 5B(11)(a)–(d) provider/employee offence routes, retaining actor identity for the separate penalty selection;
+- s 17(4) reuses the complete s 2B(4) failure-to-report predicate.
+
+The gap was that these s 17 offence/penalty interfaces did not themselves carry the commencement date. Added versioned wrappers for all three subsections. Each requires conduct on or after 14 April 2023 and retains the complete underlying offence predicate. Positive commencement-day and negative pre-commencement regressions were added for each route.
+
+## Legal boundary
+
+This is a temporal overlay on the inserted s 17 offence/penalty provisions. It does not change the underlying s 5A, s 5B or s 2B elements, nor does it settle case-specific retrospective-application questions. For s 17(3), actor-specific sentencing remains separately represented; the service-provider and employee penalty regimes are not conflated.
+
+## Verification
+
+Exact-head CI is pending for code head `67549448d52870098c9beb733e724622a13dcbf9`.
