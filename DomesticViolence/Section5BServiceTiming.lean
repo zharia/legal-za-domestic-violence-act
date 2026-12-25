@@ -2526,7 +2526,9 @@ def section5BFailureToFurnishDocumentaryProvenanceSection17OffenceFacts
   { actor := link.failure.failure.failure.actor
     failure := .failureToProvideRequiredInformationInTime
     requiredInformationNotProvidedWithinFiveDaysOrExtension :=
-      Section5BFailureToFurnishDocumentaryProvenanceLinked link
+      Section5BFailureToFurnishDocumentaryProvenanceLinked link ∧
+      ¬ link.failure.failure.failure.response.responseTiming.extensionGranted ∧
+      ¬ link.failure.failure.failure.response.responseTiming.cancellationRequested
     materiallyFalseStatementInSpecifiedAffidavit := False
     removalOrDisablingOrderNotCompliedWith := False
     respondentNotNotifiedWithin48Hours := False }
@@ -2731,7 +2733,27 @@ def Section5BFailureToFurnishApplicationDecisionSourceLinked
   link.decision.serviceEventIdentity =
     link.base.failure.failure.serviceEventIdentity ∧
   link.decision.providerIdentity =
-    link.base.failure.assessedProviderIdentity
+    link.base.failure.assessedProviderIdentity ∧
+  link.decision.response.responseTiming.extensionGranted =
+    link.base.failure.failure.failure.response.responseTiming.extensionGranted ∧
+  link.decision.response.responseTiming.cancellationRequested =
+    link.base.failure.failure.failure.response.responseTiming.cancellationRequested ∧
+  ((link.decision.outcome = .directionCancelled) ↔
+    link.base.failure.failure.failure.directionCancelledByCourt)
 
+
+
+/-- Evidence-grade s 5B(11)(a) offence projection when a Form 19/Form 22
+extension or cancellation decision is relied upon. -/
+def section5BFailureToFurnishApplicationDecisionSourceSection17OffenceFacts
+    (link : Section5BFailureToFurnishApplicationDecisionSourceLink) :
+    Section17ECSPOffenceFacts :=
+  { actor := link.base.failure.failure.failure.actor
+    failure := .failureToProvideRequiredInformationInTime
+    requiredInformationNotProvidedWithinFiveDaysOrExtension :=
+      Section5BFailureToFurnishApplicationDecisionSourceLinked link
+    materiallyFalseStatementInSpecifiedAffidavit := False
+    removalOrDisablingOrderNotCompliedWith := False
+    respondentNotNotifiedWithin48Hours := False }
 
 end DomesticViolenceAct
