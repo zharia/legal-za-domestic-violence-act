@@ -3230,3 +3230,8 @@ Run [51853243808](https://github.com/zharia/legal-za-domestic-violence-act/actio
 ### U-028 — Regulations 21–22 operational source provenance
 
 After the s 5B(11)(a) Form 19/Form 22 extension-decision and response-time joins, add documentary source packets for (i) the Regulation 21 provider-list version, publication/website capture, change notice where applicable, and Director-General email/hand-delivery distribution record; and (ii) the Regulation 22 Form 28 refund order, underlying State-payment evidence, amount, recipient and payment/receipt record where available. Existing semantic joins do not, by themselves, prove that the actual list was published/distributed or that a refund was paid. Do not infer those real-world events from a compliance boolean or order alone.
+
+
+### F — s 5B(11)(a) Form 16/service/Regulation 32/Form 18 provenance
+
+<badge>Accepted</badge> Exact-head full CI [51853434677](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51853434677) passed for `ee507d83e57cae7016539be821d5690eba963cc1`, including executable inventory. The bounded source packet covers Form 16, service return, conditional electronic proof and optional Form 18 source record. Remaining s 5B(11)(a) work: Form 19/Form 22 application-decision source join and response timestamp/calendar semantics. This does not close U-028.
