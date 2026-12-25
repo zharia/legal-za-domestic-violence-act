@@ -443,6 +443,31 @@ theorem section17_4_versioned_offence_projects_to_s2b
     Section17AdultReportingOffenceCommitted f.offenceFacts :=
   h.2
 
+/-- Identity-complete s 17(4) interface: the commencement gate, s 2B(4)
+failure predicate and the qualified adult reporter identity are joined in
+one offence/penalty route. -/
+structure Section17VersionedAdultReportingOffenceIdentityFacts where
+  conductDate : Section17EffectiveDate
+  offenceIdentityLink : Section2BFailureOffenceIdentityLink
+
+def Section17VersionedAdultReportingOffenceIdentityCommitted
+    (f : Section17VersionedAdultReportingOffenceIdentityFacts) : Prop :=
+  Section17Subsections2to4Applicable f.conductDate ∧
+    Section2BFailureOffenceAdultReporterLinked f.offenceIdentityLink
+
+theorem section17_4_versioned_identity_route_projects_to_s2b_failure
+    (f : Section17VersionedAdultReportingOffenceIdentityFacts)
+    (h : Section17VersionedAdultReportingOffenceIdentityCommitted f) :
+    Section2BFailureOffence f.offenceIdentityLink.facts :=
+  h.2.1
+
+theorem section17_4_versioned_identity_route_preserves_adult_reporter
+    (f : Section17VersionedAdultReportingOffenceIdentityFacts)
+    (h : Section17VersionedAdultReportingOffenceIdentityCommitted f) :
+    f.offenceIdentityLink.facts.reporterIdentity =
+      some f.offenceIdentityLink.adultQualification.reporterIdentity :=
+  h.2.2.1
+
 def Section17AdultReportingOffenceFacts.fromSection2B
     (f : Section2BReportFacts) : Section17AdultReportingOffenceFacts :=
   ⟨f⟩
