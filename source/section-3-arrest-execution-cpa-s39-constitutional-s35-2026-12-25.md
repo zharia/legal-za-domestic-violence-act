@@ -1,7 +1,7 @@
 # Section 3 arrest execution — CPA section 39 and Constitution section 35(1)(a)–(c)
 
 **Date:** 25 December 2026  
-**Status:** Lean implementation and regression fixtures committed on `main`; exact-head CI pending.
+**Status:** exact-head full CI passed for code head `357879613943f34df8896323d414f764627c9b81` in [run 51789538373](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51789538373).
 
 ## Primary sources
 
