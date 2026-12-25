@@ -96,3 +96,8 @@ Run [51854233211](https://github.com/zharia/legal-za-domestic-violence-act/actio
 ### Response-time proof correction — wrapper fixture (25 December 2026)
 
 Run [51854539506](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51854539506) passed the full Lean build but left the response calendar proof open because the calendar-verified failure wrapper was not unfolded to the calendar fixture. Added the wrapper fixture to the simp set in `f30df15165eef57571391293fdfb5fcd9396ee74`; exact-head CI pending.
+
+
+### Form 18 response timestamp/calendar accepted — 25 December 2026
+
+Exact-head full CI [51854827630](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51854827630) passed for `f30df15165eef57571391293fdfb5fcd9396ee74`, including executable inventory. Response date/time and court-record copies are linked to a valid response-date calendar with the same service-date anchor; the five-day default and valid-extension ten-day result are derived. The Form 19/Form 22 source evidence types compile but their scenario verification remains outstanding.
