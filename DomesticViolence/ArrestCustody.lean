@@ -230,17 +230,30 @@ def CPA50FirstAppearanceCompliant
         ¬ f.reasonForFurtherDetentionGivenByCourt ∧
         f.releasedIfNeitherChargedNorInformed))
 
+/-- CPA s 50(1)(c) and s 50(3): recognised pre-court release routes.
+The substantive requirements of CPA ss 56, 59, 59A and 72 remain separate
+external procedures. -/
+inductive CPA50EarlyReleaseBasis
+  | noChargeToBeBrought
+  | bailUnderSection59
+  | bailUnderSection59A
+  | warningUnderSection72
+  | writtenNoticeUnderSection56
+  deriving DecidableEq, Repr
+
 structure CPA50PostArrestProcedureFacts where
   initial : CPA50InitialPostArrestFacts
   releasedBeforeCourt : Prop
-  earlyReleaseWasLawful : Prop
+  earlyReleaseBasis : Option CPA50EarlyReleaseBasis
   courtDeadline : CPA50CourtAppearanceDeadlineFacts
   firstAppearance : CPA50FirstAppearanceFacts
 
 def CPA50PostArrestProcedureCompliant
     (f : CPA50PostArrestProcedureFacts) : Prop :=
   CPA50InitialPostArrestCompliant f.initial ∧
-    (f.releasedBeforeCourt → f.earlyReleaseWasLawful) ∧
+    (f.releasedBeforeCourt →
+      ∃ basis, f.earlyReleaseBasis = some basis) ∧
+    (¬ f.releasedBeforeCourt → f.earlyReleaseBasis = none) ∧
     (¬ f.releasedBeforeCourt →
       (CPA50CourtAppearanceDeadlineCompliant f.courtDeadline ∧
         CPA50FirstAppearanceCompliant f.firstAppearance))
