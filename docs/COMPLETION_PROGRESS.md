@@ -6845,3 +6845,8 @@ U-087 is resolved for the DVA statutory lifecycle. Authentication, admissibility
 ## 25 December 2026 — U-088 DVA-side child consumer link accepted
 
 The bounded s 4(4)/s 5(1A) child identity links are accepted. `Section4ChildApplicationSubjectLink`, `Section5FamilyAdvocateChildIdentityLink` and `Section5DesignatedSocialWorkerChildIdentityLink` bind the same child subject and under-18 condition where the relevant investigation order activates the route. Positive/negative regressions cover age 17, age 18, wrong-child, s 4(4) personal/on-behalf capacity and the s 5 no-order boundary. Exact-head full CI [51657087659](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51657087659) passed at code head `1438c95f6ed2ba375e90d43af35790d68cc96413`, including executable model inventory. U-088 remains open only for E2 verification of the incorporated Children’s Act definition/version and any additional source-grounded consumer discovery; the DVA-side A5 consumer gap is closed.
+
+
+### A5 weapon proof — second CI failure and correction (25 December 2026)
+
+Run [51812779913](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51812779913) still failed in the same theorem: after dependent option elimination, the existential equality requires `rfl`, but the dependent `WeaponThreatEvidenceQualified` predicate requires the original case equation `hEvidence`. Corrected the proof to use the two distinct equalities in commit `2d5009819e66618f71ee7932f74bc9a210fa2633`. New exact-head full CI [51813216723](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51813216723) is in progress. Acceptance remains pending.
