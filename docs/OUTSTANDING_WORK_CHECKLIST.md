@@ -2609,3 +2609,7 @@ The Act 15 declaration route now distinguishes an actual declaration from a bare
 ## Section 17(2) — witness offence commencement overlay (25 December 2026)
 
 The s 17(2) offence/penalty wrapper now requires both the complete s 5A(3) witness-offence predicate and conduct on or after 14 April 2023. Added positive commencement-day and pre-commencement rejection regressions. Exact-head CI pending for code head `549d91585117889d14f16ed651a5f8b0c32d6d9a`. Source: `source/section-17-2-witness-offence-commencement-2026-12-25.md`.
+
+## Section 17(2)–(4) — inserted offence commencement overlays (25 December 2026)
+
+Added versioned offence/penalty wrappers for s 17(2), (3) and (4), each requiring conduct on or after 14 April 2023 and preserving its complete incorporated offence predicate. Positive and pre-commencement negative regressions added. Exact-head CI pending for code head `67549448d52870098c9beb733e724622a13dcbf9`. Source: `source/section-17-2-to-4-commencement-overlays-2026-12-25.md`.
