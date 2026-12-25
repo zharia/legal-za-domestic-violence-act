@@ -3109,3 +3109,9 @@ The source-evidence predicates do not establish that the alleged breach occurred
 
 
 Regulation 30 `Regulation30ApplicationSourceEvidenceLinked` accepted by exact-head full CI `51861155604` and `51861191125`.
+
+
+### Regulation 31/33 verification update — 26 December 2026
+
+- Regulation 31 `Regulation31NoticeSourceEvidenceLinked`: accepted exact-head CI `51861317770`.
+- Regulation 33 `Regulation33RegisterSourceEvidenceLinked`: pending exact-head CI `51861589241` and fixture/test follow-up.
