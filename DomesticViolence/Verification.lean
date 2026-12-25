@@ -32738,4 +32738,79 @@ example : ¬ R3282ClerkTrainingParticipantLinkedCompliant
     r3282TestClerkTrainingLink, r3282TestClerkTrainingFacts,
     IsDvaClerkOfCourt]
 
+
+/-! ## Section 4A: application/notice court-definition continuity -/
+
+/-- A compliant safety-monitoring application must be made to a court
+satisfying the DVA section 1 definition. If a notice is issued, the decision
+must be made by that same court. -/
+example (application : Section4AApplicationFacts)
+    (lifecycle : Section4ANoticeLifecycleFacts)
+    (qualification : CourtQualification)
+    (hApplication : Section4AApplicationPermitted application)
+    (hLifecycle : Section4ANoticeLifecycleCompliant lifecycle)
+    (hApplicationCourt : application.applicationCourtIdentity = some 740)
+    (hQualification : IsDvaCourt qualification)
+    (hDecisionCourt : lifecycle.noticeIssued →
+      lifecycle.issuance.decisionCourtIdentity = some 740) :
+    Section4ACourtDefinitionLinkedCompliant
+      { application := application
+        lifecycle := lifecycle
+        qualificationIdentity := 740
+        qualification := qualification } := by
+  refine ⟨hApplication, hLifecycle, hApplicationCourt, hQualification, ?_⟩
+  intro hIssued
+  rw [hApplicationCourt]
+  exact hDecisionCourt hIssued
+
+/-- A court outside the DVA section 1 class cannot receive a compliant
+section 4A application through the linked route. -/
+example (link : Section4ACourtDefinitionLink)
+    (hNotDvaCourt : ¬ IsDvaCourt link.qualification) :
+    ¬ Section4ACourtDefinitionLinkedCompliant link := by
+  intro h
+  exact hNotDvaCourt (section4a_application_requires_defined_court link h)
+
+/-- The application court identity must be the identity of the qualified
+DVA court, not a different court. -/
+example (link : Section4ACourtDefinitionLink)
+    (hWrongCourt :
+      link.application.applicationCourtIdentity ≠
+        some link.qualificationIdentity) :
+    ¬ Section4ACourtDefinitionLinkedCompliant link := by
+  intro h
+  exact hWrongCourt (section4a_application_court_identity_is_qualified link h)
+
+/-- If a notice is issued, a different decision court cannot replace the
+qualified court that received the application. -/
+example (link : Section4ACourtDefinitionLink)
+    (hIssued : link.lifecycle.noticeIssued)
+    (hWrongDecisionCourt :
+      link.lifecycle.issuance.decisionCourtIdentity ≠
+        link.application.applicationCourtIdentity) :
+    ¬ Section4ACourtDefinitionLinkedCompliant link := by
+  intro h
+  exact hWrongDecisionCourt
+    (section4a_application_and_notice_use_same_court link h hIssued)
+
+/-- The court qualification for the application remains necessary when
+the court declines to issue a notice, but no separate decision-court
+identity is invented for that no-issue outcome. -/
+example (application : Section4AApplicationFacts)
+    (lifecycle : Section4ANoticeLifecycleFacts)
+    (qualification : CourtQualification)
+    (hApplication : Section4AApplicationPermitted application)
+    (hLifecycle : Section4ANoticeLifecycleCompliant lifecycle)
+    (hApplicationCourt : application.applicationCourtIdentity = some 741)
+    (hQualification : IsDvaCourt qualification)
+    (hNoNotice : ¬ lifecycle.noticeIssued) :
+    Section4ACourtDefinitionLinkedCompliant
+      { application := application
+        lifecycle := lifecycle
+        qualificationIdentity := 741
+        qualification := qualification } := by
+  refine ⟨hApplication, hLifecycle, hApplicationCourt, hQualification, ?_⟩
+  intro hIssued
+  exact False.elim (hNoNotice hIssued)
+
 end DomesticViolenceAct
