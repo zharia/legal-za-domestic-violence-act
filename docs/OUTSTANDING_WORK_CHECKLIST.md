@@ -3475,3 +3475,13 @@ Regulation 25 source provenance: [x] positive identities for order, case, compla
 ### K — Regulation 26 Form 34 / further warrant provenance
 
 Add a source-evidence layer that separately identifies the Form 34 affidavit and its submission to the clerk; existing-warrant disposition evidence; court-issued further warrant and court-record copy; repository upload/capture; certified further-warrant copy and protection-order copy sent to the chosen station; and electronic complainant notification. Preserve the statutory conditionality of the existing-warrant disposition and the hand/electronic submission distinctions. Do not import Regulation 25's ICMS capture rule into Regulation 26.
+
+
+### K — Regulation 26 further-warrant provenance refinement
+
+- [x] Require nonzero protection-order and chosen police-station source identities.
+- [x] Require distinct repository-capture, police-submission and complainant-notification record identities.
+- [x] Add five negative regressions: missing order identity, missing station identity, and each pairwise record alias.
+- [ ] Exact-head CI for predicate `3540e6aadf15ed5bea9a44744ac08e94739ec4a1` (run `51859935715`).
+- [ ] Exact-head CI for tests `cd7f1e7b775971b4c5832b033929815bfc6e0b5f` (run `51859955981`).
+- [ ] Audit source-origin/authenticity coverage for the relevant-information capture and the Form 34 affidavit's recorded existing-warrant disposition. Do not add an extra statutory documentary condition without source support.
