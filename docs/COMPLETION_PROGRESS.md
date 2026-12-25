@@ -6,6 +6,11 @@
 
 ## Current result
 
+
+
+## 25 December 2026 — economic-abuse B1 and open-ended definition route
+
+Validated the s 1 economic-abuse parent, four top-level paragraphs and nested paragraph (d)(i)–(ii) hierarchy against the existing exact Gazette collation. Preserved the five specified routes and the non-exhaustive word “includes” by adding an open additional-conduct constructor with positive/negative regressions. Source: `source/b1-primary-source-reconciliation-section-1-economic-abuse-2026-12-25.md`. Exact-head CI pending.
 ## 25 December 2026 — B1 source hierarchy and domestic-violence definition correction
 
 Section 2's unnumbered opening trigger is registered separately; the original Gazette locator was corrected to printed p. 6. Section 1's domestic-relationship definition parent and six sibling paragraphs, and the domestic-violence definition's sixteen top-level paragraphs plus paragraph (i)'s two subparagraphs, are now validated in the B1 nested register. The B1 locator ledger now has 664 rows; the 589 labelled candidates remain unchanged. Source notes: `source/section-2-primary-source-unit-reconciliation-2026-12-25.md`, `source/b1-primary-source-reconciliation-section-1-domestic-relationship-2026-12-25.md`, `source/b1-primary-source-reconciliation-section-1-domestic-violence-2026-12-25.md`.
@@ -2226,12 +2231,12 @@ A further audit of the primary amendment sequence found that the earlier machine
 
 ## Section 1 violence-form umbrella composition — 20 December 2026
 
-**Checklist:** A5. **DVA anchor:** s 1(1), definition of “domestic violence”. **Acceptance:** each of the sixteen enumerated forms must map to its matching model constructor, carry its own qualification evidence, and satisfy the separate umbrella harm/reasonable-belief condition.
+**Checklist:** A5. **DVA anchor:** s 1(1), definition of “domestic violence”. **Acceptance:** each of the sixteen enumerated forms must map to its matching model constructor and carry its own qualification evidence; the paragraph (j) harm/reasonable-belief condition is internal to residual conduct only.
 
 - Added `DomesticViolenceFormEvidence` with sixteen constructors, one for each s 1(1) constituent form. Each constructor carries the corresponding dedicated facts structure.
 - Added `DomesticViolenceFormEvidence.form` to map each evidence constructor to its exact `ViolenceForm` constructor, and `DomesticViolenceFormEvidence.qualifies` to delegate to the corresponding definition predicate.
-- Added `DomesticViolenceDefinitionFacts` / `DomesticViolenceDefinitionQualifies`. It requires the incident classification's form to match the evidence form, the selected form predicate to qualify, and the separate statutory harm/reasonable-belief condition.
-- Added an exhaustive membership theorem showing every typed evidence constructor maps to one of the sixteen entries in `violenceForms`, plus Verification examples for a valid composition, form mismatch, missing umbrella harm condition and exhaustive form-list membership.
+- Added `DomesticViolenceDefinitionFacts` / `DomesticViolenceDefinitionQualifies`. It requires the incident classification's form to match the evidence form and the selected form predicate to qualify; residual paragraph (j) retains its own harm/reasonable-belief condition.
+- Added an exhaustive membership theorem showing every typed evidence constructor maps to one of the sixteen entries in `violenceForms`, plus Verification examples for a valid composition, form mismatch, residual paragraph (j) missing harm condition and exhaustive form-list membership.
 - The four category-only gaps (physical abuse, economic abuse, harassment and spiritual abuse) now have typed qualification predicates and adversarial regressions. Their exact-head CI passed in [run 50561932983](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50561932983).
 - Composition code commit: `a6b8cf2`; Verification commit: `f3cdd86`. Exact-head CI for the composition and Verification commit passed all steps in [run 50562058487](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50562058487).
 - Remaining A5 work includes complete 52-term cross-section reconciliation, functionary-route linkage, incorporated-definition version intervals, historical definitions and the remaining source discrepancies. A5 remains partial.
