@@ -192,8 +192,8 @@ theorem cpa_60_11b_requires_all_four_disclosure_categories
     f.paroleStatusDisclosed ∧
     f.medicalParoleStatusDisclosed := by
   rcases h.1 hbail with
-    ⟨hConv, hPending, hPendingBail, hDva, _, hPha, _, hSimilar, _,
-      hSupervision, hDay, hParole, hMedical, _, _, _, _⟩
+    ⟨hConv, hPending, hPendingBail, hDva, _, _, hPha, _, _, hSimilar, _,
+      _, hSupervision, hDay, hParole, hMedical, _, _, _, _⟩
   exact ⟨hConv, hPending, hPendingBail, hDva, hPha, hSimilar,
     hSupervision, hDay, hParole, hMedical⟩
 
@@ -204,7 +204,7 @@ theorem cpa_60_11b_order_force_status_required_when_order_exists
     (horder : f.phaSection3Or9OrderIssuedToProtectComplainant) :
     f.phaOrderForceStatusDisclosed := by
   rcases h.1 hbail with
-    ⟨_, _, _, _, _, _, hPhaForce, _, _, _, _, _, _, _, _, _, _⟩
+    ⟨_, _, _, _, _, _, _, _, hPhaForce, _, _, _, _, _, _, _, _, _, _, _⟩
   exact hPhaForce horder
 
 theorem cpa_60_11b_counsel_submission_requires_accused_declaration
@@ -214,7 +214,7 @@ theorem cpa_60_11b_counsel_submission_requires_accused_declaration
     (hcounsel : f.legalAdviserSubmittedInformationInWritingOrOrally) :
     f.accusedRequiredToDeclareWhetherInformationConfirmed := by
   rcases h.1 hbail with
-    ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, hCounsel, _, _, _⟩
+    ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hCounsel, _, _, _⟩
   exact hCounsel hcounsel
 
 theorem cpa_60_11b_testimony_requires_warning_and_admissibility
@@ -225,7 +225,7 @@ theorem cpa_60_11b_testimony_requires_warning_and_admissibility
     f.courtWarnsTestimonyMayBeUsedAtTrial ∧
       f.bailTestimonyAdmissibleInSubsequentProceedings := by
   rcases h.1 hbail with
-    ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hTestify⟩
+    ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hTestify⟩
   exact hTestify htestify
 
 theorem cpa_60_11b_wilful_noncompliance_triggers_offence
@@ -299,6 +299,7 @@ example :
     CPASection60_11B_DisclosureCompliant
       { cpa60_11b_completeDisclosureFixture with
         phaSection3Or9OrderIssuedToProtectComplainant := False
+        phaOrderStillInForce := False
         phaOrderForceStatusDisclosed := False } := by
   simp [CPASection60_11B_DisclosureCompliant,
     cpa60_11b_completeDisclosureFixture]
