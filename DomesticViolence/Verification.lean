@@ -12579,6 +12579,9 @@ theorem section18bTestFunctionaryDutyCoverageComplete :
   constructor
   · trivial
   constructor
+  · intro scope hScope
+    trivial
+  constructor
   · unfold Section18BShelterStandardsComplete
     decide
   · unfold Section18BShelterMinimumConditionsComplete
