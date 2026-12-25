@@ -2,7 +2,7 @@
 
 The event-level record that further assistance was provided is now distinct from the section 18B directive-content model. A new composite link requires both, joins the event to its applicable directive-set correlation token, and requires the directive to specify the section 18B(2)(d) peace-officer/complainant assistance route. This prevents either directive content or an event assertion from being treated as proof of the other. The correlation token is internal traceability, not a statutory formality or authentication.
 
-Source note: [section 3(3)(c) further assistance / section 18B link](source/section-3-3c-further-assistance-section-18b-link-2026-12-25.md). Exact-head full CI pending; this increment is not yet accepted.
+Implementation: `DomesticViolence/DepartmentalDirectives.lean`. Exact-head full CI [51776486409](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51776486409) passed, including the Lean build and executable model inventory. Additional positive/negative regressions for event delivery and directive-set identity were added in `ff2463db203fc9ce7d11ef2f487567369e33763e`; their CI [51788071228](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51788071228) is pending. See the [source note](source/section-3-3c-further-assistance-section-18b-link-2026-12-25.md).
 
 ## Latest section 3(3)(b) trigger correction — statutory disjunction (25 December 2026)
 
