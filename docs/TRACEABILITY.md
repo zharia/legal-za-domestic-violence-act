@@ -3144,3 +3144,6 @@ Regulations 35–37 semantic regressions added: Regulation 35 scope omissions, R
 
 
 Regulation 34 `Regulation34FinancialAssistanceSourceEvidenceLinked` accepted by exact-head full CI `51862624419`, `51862775542` and `51862823345`.
+
+
+Regulations 35–37 semantic coverage accepted by exact-head full CI `51862966106`. Remaining Regulation 21–22 source gap: provider-list publication/distribution records and Form 28/State-payment/refund records.
