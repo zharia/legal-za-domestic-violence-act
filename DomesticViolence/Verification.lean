@@ -19370,6 +19370,38 @@ example : Regulation34FinancialAssistanceSourceEvidenceLinked
     Regulation34Compliant, regulation34ComplainantOnlyJoin,
     regulation34ComplainantOnlyOrder, regulation34ComplainantOnlySource]
 
+example : ¬ Regulation34FinancialAssistanceSourceEvidenceLinked
+    regulation34ComplainantOnlyJoin
+    { regulation34ComplainantOnlySource with courtOrderRecordIdentity := none } := by
+  simp [Regulation34FinancialAssistanceSourceEvidenceLinked,
+    Regulation34FinancialAssistanceJoinCompliant,
+    Regulation34FinancialAssistanceIdentityLinked,
+    Regulation34Compliant, regulation34ComplainantOnlyJoin,
+    regulation34ComplainantOnlyOrder, regulation34ComplainantOnlySource]
+
+example : ¬ Regulation34FinancialAssistanceSourceEvidenceLinked
+    regulation34ComplainantOnlyJoin
+    { regulation34ComplainantOnlySource with costEvidenceArtifactIdentity := none } := by
+  simp [Regulation34FinancialAssistanceSourceEvidenceLinked,
+    Regulation34FinancialAssistanceJoinCompliant,
+    Regulation34FinancialAssistanceIdentityLinked,
+    Regulation34Compliant, regulation34ComplainantOnlyJoin,
+    regulation34ComplainantOnlyOrder, regulation34ComplainantOnlySource]
+
+def regulation34NoOrderDespiteEligibility : Regulation34FinancialAssistance :=
+  { complainantLacksMeansAtTimeServiceRequired := True
+    respondentLacksMeansAtTimeServiceRequired := False
+    courtConsidersProofItRequires := False
+    courtSatisfiedPartyLacksMeans := False
+    serviceCostsIdentified := False
+    financialAssistanceOrderMade := False
+    courtOrdersStateToPayServiceCosts := False
+    witnessFinancialAssistanceInIssue := False
+    witnessAssistanceGovernedByMagistratesCourtsAct := False }
+
+example : Regulation34Compliant regulation34NoOrderDespiteEligibility := by
+  simp [Regulation34Compliant, regulation34NoOrderDespiteEligibility]
+
 def regulation34NoOrderJoin : Regulation34FinancialAssistanceJoin :=
   { assistance := regulation34NoOrderDespiteEligibility
     identity := {
@@ -19416,37 +19448,6 @@ example : Regulation34FinancialAssistanceSourceEvidenceLinked
     Regulation34Compliant, regulation34NoOrderJoin,
     regulation34NoOrderDespiteEligibility, regulation34NoOrderSource]
 
-example : ¬ Regulation34FinancialAssistanceSourceEvidenceLinked
-    regulation34ComplainantOnlyJoin
-    { regulation34ComplainantOnlySource with courtOrderRecordIdentity := none } := by
-  simp [Regulation34FinancialAssistanceSourceEvidenceLinked,
-    Regulation34FinancialAssistanceJoinCompliant,
-    Regulation34FinancialAssistanceIdentityLinked,
-    Regulation34Compliant, regulation34ComplainantOnlyJoin,
-    regulation34ComplainantOnlyOrder, regulation34ComplainantOnlySource]
-
-example : ¬ Regulation34FinancialAssistanceSourceEvidenceLinked
-    regulation34ComplainantOnlyJoin
-    { regulation34ComplainantOnlySource with costEvidenceArtifactIdentity := none } := by
-  simp [Regulation34FinancialAssistanceSourceEvidenceLinked,
-    Regulation34FinancialAssistanceJoinCompliant,
-    Regulation34FinancialAssistanceIdentityLinked,
-    Regulation34Compliant, regulation34ComplainantOnlyJoin,
-    regulation34ComplainantOnlyOrder, regulation34ComplainantOnlySource]
-
-def regulation34NoOrderDespiteEligibility : Regulation34FinancialAssistance :=
-  { complainantLacksMeansAtTimeServiceRequired := True
-    respondentLacksMeansAtTimeServiceRequired := False
-    courtConsidersProofItRequires := False
-    courtSatisfiedPartyLacksMeans := False
-    serviceCostsIdentified := False
-    financialAssistanceOrderMade := False
-    courtOrdersStateToPayServiceCosts := False
-    witnessFinancialAssistanceInIssue := False
-    witnessAssistanceGovernedByMagistratesCourtsAct := False }
-
-example : Regulation34Compliant regulation34NoOrderDespiteEligibility := by
-  simp [Regulation34Compliant, regulation34NoOrderDespiteEligibility]
 
 def regulation34ComplainantOnlyOrder : Regulation34FinancialAssistance :=
   { complainantLacksMeansAtTimeServiceRequired := True
