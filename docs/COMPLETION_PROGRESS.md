@@ -6,6 +6,11 @@
 
 ## Current result
 
+## 25 December 2026 — B1 source hierarchy and domestic-violence definition correction
+
+Section 2's unnumbered opening trigger is registered separately; the original Gazette locator was corrected to printed p. 6. Section 1's domestic-relationship definition parent and six sibling paragraphs, and the domestic-violence definition's sixteen top-level paragraphs plus paragraph (i)'s two subparagraphs, are now validated in the B1 nested register. The B1 locator ledger now has 664 rows; the 589 labelled candidates remain unchanged. Source notes: `source/section-2-primary-source-unit-reconciliation-2026-12-25.md`, `source/b1-primary-source-reconciliation-section-1-domestic-relationship-2026-12-25.md`, `source/b1-primary-source-reconciliation-section-1-domestic-violence-2026-12-25.md`.
+
+The source hierarchy exposed an over-constraint: the harm/reasonable-belief phrase in s 1's domestic-violence definition belongs to residual paragraph (j), not to all forms (a)–(i). `DomesticViolenceDefinitionQualifies` now requires matching form classification and the selected constituent predicate; `ResidualConductQualifies` retains the paragraph (j) threshold. `HarmBasis.notRequired` represents listed forms without an invented global threshold. Section 5(2)(a) now requires prima facie evidence of the complete selected constituent form, while s 5(2)(b)'s complainant-harm and immediate-necessity limbs remain independent. Source note: `source/section-5-2-prima-facie-domestic-violence-definition-boundary-2026-12-25.md`. Exact-head full CI, including executable inventory, is pending; earlier intermediate runs are not acceptance.
 ## B1 — Section 1 “clerk of the court” parent validated (25 December 2026)
 
 The canonical source parent DVA:s1-def:L117:clerk-of-the-court is validated as one unnumbered definition. The assistant-clerk inclusion is internal text, not a separate enacted child. The original appointment-based definition is unchanged by Act 31/2008 Schedule 1 item 1 and is retained without substantive amendment marking by Act 14/2021 s 2. The existing IsDvaClerkOfCourt predicate represents appointment under Magistrates’ Courts Act s 13 and the assistant-clerk-so-appointed alternative. No Lean code changed and no new CI claim is made. Source note: source/b1-primary-source-reconciliation-section-1-clerk-of-the-court-2026-12-25.md.
