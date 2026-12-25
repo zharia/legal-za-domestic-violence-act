@@ -3585,7 +3585,23 @@ structure Regulation17And19SourceProvenanceLink where
 
 def Regulation17And19SourceProvenanceLinked
     (link : Regulation17And19SourceProvenanceLink) : Prop :=
-  Regulation19To32ServiceJoinCompliant link.serviceJoin ∧
+  Regulation19Compliant link.serviceJoin.outcome ∧
+  Regulation32Compliant link.serviceJoin.authority
+    link.serviceJoin.serviceReturn link.serviceJoin.electronicProof
+    link.serviceJoin.nonServiceAndAlternative link.serviceJoin.amendedDocument ∧
+  link.serviceJoin.authority.actor = .clerkOfCourt ∧
+  link.serviceJoin.authority.serviceMode = link.serviceJoin.serviceMode ∧
+  link.serviceJoin.serviceReturn.serviceOccurred ∧
+  ¬ link.serviceJoin.serviceReturn.nonServiceOccurred ∧
+  (link.serviceJoin.serviceMode = .inPerson →
+    (link.serviceJoin.authority.certifiedCopyHandedToPersonServed ∧
+     link.serviceJoin.serviceReturn.serviceWasByHand ∧
+     ¬ link.serviceJoin.electronicProof.documentServedElectronically)) ∧
+  (link.serviceJoin.serviceMode = .electronic →
+    (¬ link.serviceJoin.serviceReturn.serviceWasByHand ∧
+     link.serviceJoin.electronicProof.electronicTransmissionUsed ∧
+     link.serviceJoin.electronicProof.documentServedElectronically)) ∧
+  Regulation19To32IdentityLinked link.serviceJoin ∧
   Regulation17ApplicationSourceEvidenceLinked link.applicationSource ∧
   Regulation19OutcomeSourceEvidenceLinked link.outcomeSource ∧
   link.applicationSource.applicationIdentity =
