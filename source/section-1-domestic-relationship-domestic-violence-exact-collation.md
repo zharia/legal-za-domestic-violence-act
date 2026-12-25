@@ -115,3 +115,8 @@ The original definitions applied from commencement of Act 116 of 1998 on 15 Dece
 - Proclamation R.117/2023, commencement of Act 14/2021: https://www.gov.za/sites/default/files/gcis_document/202304/48419rg11571proc117.pdf
 
 **Disposition:** exact Gazette collation completed for “domestic relationship” and “domestic violence”. A1 remains **OPEN**.
+
+
+## B1 hierarchy clarification — residual paragraph (j)
+
+The concluding “where such conduct harms, or inspires the reasonable belief that harm may be caused to the complainant” phrase is part of paragraph (j), the residual “any other behaviour” limb. It is not a section-wide proviso for paragraphs (a)–(i). The current B1 hierarchy and model disposition are recorded in `source/b1-primary-source-reconciliation-section-1-domestic-violence-2026-12-25.md`. The earlier global harm conjunct in `DomesticViolenceDefinitionQualifies` has been removed; `ResidualConductQualifies` continues to enforce the paragraph (j) threshold.
