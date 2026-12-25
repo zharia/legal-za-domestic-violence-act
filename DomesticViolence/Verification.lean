@@ -27836,6 +27836,104 @@ example : Regulation19To32ServiceJoinCompliant regulation19To32ValidInPersonJoin
     Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
     IsRegulation32HandServiceActor, regulation11To32ValidInPersonJoin]
 
+def regulation17ValidApplicationSource : Regulation17ApplicationSourceEvidence :=
+  { sourceDocumentIdentity := 3001
+    sourceDocumentIdentityInCourtRecord := 3001
+    sourceArtifactIdentity := 3002
+    sourceArtifactIdentityInCourtRecord := 3002
+    applicationIdentity := 1901
+    applicationIdentityInICMSCapture := 1901
+    applicationIdentityInCourtSubmission := 1901
+    directionIdentity := 1701
+    directionIdentityInApplication := 1701
+    providerIdentity := 501
+    providerIdentityInApplication := 501
+    caseReference := "DVA-2026-017"
+    caseReferenceInApplication := "DVA-2026-017"
+    caseReferenceInICMSCapture := "DVA-2026-017"
+    caseReferenceInCourtSubmission := "DVA-2026-017"
+    sourceOriginRecorded := True
+    authenticityAssessmentRecorded := True
+    sourceArtifactMatchesCourtRecord := True
+    filingRecordMatchesCourtRecord := True }
+
+def regulation19ValidOutcomeSource : Regulation19OutcomeSourceEvidence :=
+  { sourceDocumentIdentity := 4001
+    sourceDocumentIdentityInCourtRecord := 4001
+    sourceArtifactIdentity := 4002
+    sourceArtifactIdentityInCourtRecord := 4002
+    applicationIdentity := 1901
+    applicationIdentityInOutcome := 1901
+    outcomeIdentity := 2201
+    outcomeIdentityInCourtRecord := 2201
+    outcomeIdentityInICMSCapture := 2201
+    outcomeIdentityInServiceReturn := 2201
+    directionIdentity := 1701
+    directionIdentityInOutcome := 1701
+    providerIdentity := 501
+    providerIdentityInOutcome := 501
+    caseReference := "DVA-2026-017"
+    caseReferenceInOutcome := "DVA-2026-017"
+    caseReferenceInICMSCapture := "DVA-2026-017"
+    caseReferenceInServiceReturn := "DVA-2026-017"
+    serviceEventIdentity := 790
+    serviceEventIdentityInOutcome := 790
+    serviceEventIdentityInReturn := 790
+    sourceOriginRecorded := True
+    authenticityAssessmentRecorded := True
+    sourceArtifactMatchesCourtRecord := True
+    outcomeRecordMatchesCourtRecord := True
+    serviceReturnMatchesRecord := True }
+
+def regulation17And19ValidSourcePacket : Regulation17And19SourceProvenanceLink :=
+  { serviceJoin := regulation19To32ValidInPersonJoin
+    applicationSource := regulation17ValidApplicationSource
+    outcomeSource := regulation19ValidOutcomeSource }
+
+example : Regulation17And19SourceProvenanceLinked
+    regulation17And19ValidSourcePacket := by
+  simp [Regulation17And19SourceProvenanceLinked,
+    regulation17And19ValidSourcePacket,
+    Regulation17ApplicationSourceEvidenceLinked,
+    Regulation19OutcomeSourceEvidenceLinked,
+    regulation17ValidApplicationSource, regulation19ValidOutcomeSource,
+    Regulation19Compliant, Regulation32Compliant,
+    Regulation32AuthorityCompliant, Regulation32ReturnCompliant,
+    Regulation32ElectronicCompliant, Regulation32NonServiceCompliant,
+    Regulation32AmendedDocumentCompliant,
+    Regulation19To32IdentityLinked, regulation19To32ValidInPersonJoin,
+    regulation19ValidProviderOutcome, regulation17ValidExtensionJoin,
+    regulation17ValidProviderApplication, Regulation17FilingJoinCompliant,
+    Regulation17Compliant, Regulation17FilingIdentityLinked,
+    regulation15ClerkHandAuthority, IsRegulation32HandServiceActor,
+    regulation11To32ValidInPersonJoin]
+
+def regulation19WrongOutcomeArtifactSource : Regulation17And19SourceProvenanceLink :=
+  { regulation17And19ValidSourcePacket with
+      outcomeSource := {
+        regulation19ValidOutcomeSource with
+        sourceArtifactIdentityInCourtRecord := 999
+      } }
+
+example : ¬ Regulation17And19SourceProvenanceLinked
+    regulation19WrongOutcomeArtifactSource := by
+  simp [Regulation17And19SourceProvenanceLinked,
+    regulation19WrongOutcomeArtifactSource,
+    regulation17And19ValidSourcePacket,
+    Regulation17ApplicationSourceEvidenceLinked,
+    Regulation19OutcomeSourceEvidenceLinked,
+    regulation17ValidApplicationSource, regulation19ValidOutcomeSource,
+    Regulation19Compliant, Regulation32Compliant,
+    Regulation32AuthorityCompliant, Regulation32ReturnCompliant,
+    Regulation32ElectronicCompliant, Regulation32NonServiceCompliant,
+    Regulation32AmendedDocumentCompliant,
+    Regulation19To32IdentityLinked, regulation19To32ValidInPersonJoin,
+    regulation19ValidProviderOutcome, regulation17ValidExtensionJoin,
+    regulation17ValidProviderApplication, Regulation17FilingJoinCompliant,
+    Regulation17Compliant, Regulation17FilingIdentityLinked,
+    regulation15ClerkHandAuthority, IsRegulation32HandServiceActor,
+    regulation11To32ValidInPersonJoin]
+
 def regulation19To32ValidElectronicJoin : Regulation19To32ServiceJoin :=
   { regulation19To32ValidInPersonJoin with
       serviceMode := .electronic
