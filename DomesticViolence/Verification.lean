@@ -28998,6 +28998,7 @@ example : Section5BRemovalOrderRegulation20SourceProvenanceLinked
   unfold Section5BRemovalOrderRegulation20SourceProvenanceLinked
   refine ⟨section5BRegulation20VariationLifecycleLinked, ?_, rfl, rfl, rfl, rfl, rfl, ?_⟩
   · simp [Regulation20CourtInstrumentSourceEvidenceLinked,
+      section5BRegulation20VariationSourceProvenanceFixture,
       section5BOriginalOrderSourceEvidence]
   · simp [section5BRegulation20VariationSourceProvenanceFixture,
       section5BOriginalOrderSourceEvidence,
@@ -29021,6 +29022,7 @@ example : Section5BRemovalOrderRegulation20SourceProvenanceLinked
   unfold Section5BRemovalOrderRegulation20SourceProvenanceLinked
   refine ⟨section5BRegulation20OriginalNoChallengeLinked, ?_, rfl, rfl, rfl, rfl, rfl, ?_⟩
   · simp [Regulation20CourtInstrumentSourceEvidenceLinked,
+      section5BRegulation20OriginalSourceProvenanceFixture,
       section5BOriginalOrderSourceEvidence]
   · simp [section5BRegulation20OriginalSourceProvenanceFixture,
       section5BRegulation20OriginalNoChallengeFixture]
