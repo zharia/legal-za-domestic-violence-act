@@ -1293,11 +1293,18 @@ theorem controlling_behaviour_can_qualify_without_listed_example
   Or.inl hEffect
 
 structure ChildExposureFacts where
+  childIdentity : Person
+  childAgeInYears : Nat
   intentional : Prop
-  childSeesHearsOrExperiencesEffectsOfDomesticViolence : Prop
+  childSeesDomesticViolence : Prop
+  childHearsDomesticViolence : Prop
+  childExperiencesEffectsOfDomesticViolence : Prop
 
 def ChildExposureQualifies (f : ChildExposureFacts) : Prop :=
-  f.intentional ∧ f.childSeesHearsOrExperiencesEffectsOfDomesticViolence
+  IsChild f.childAgeInYears ∧
+  f.intentional ∧
+  (f.childSeesDomesticViolence ∨ f.childHearsDomesticViolence ∨
+    f.childExperiencesEffectsOfDomesticViolence)
 
 inductive UnauthorisedEntryPlace
   | separatePermanentOrTemporaryResidence
@@ -1423,6 +1430,7 @@ def DomesticViolenceFormEvidence.targetMatches
     (e : DomesticViolenceFormEvidence) (target : Person) : Prop :=
   match e with
   | .elderAbuse facts => facts.olderPersonIdentity = target
+  | .exposeChild facts => facts.childIdentity = target
   | _ => True
 
 def DomesticViolenceDefinitionQualifies
