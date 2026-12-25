@@ -6931,3 +6931,8 @@ The related-person definition retains family OR household OR court-assessed clos
 ## 25 December 2026 — A5 SAPS-member consumer crosswalk
 
 The section 1 matrix now records the distinct SAPS-member uses across reporting, evidence entry, safety monitoring, warrant handover, seizure, National Instructions, non-compliance/discipline, scene assistance and complaint-subject coverage. The s 2B initial SAPS institution route remains institution-level, while its later prescribed-submission recipient is an individual social worker or SAPS member; no same-person constraint is invented between stages. This is a crosswalk update to already implemented and source-recorded links; no Lean source changed and no new CI claim is made. SAPS Act/CPA qualification and actual membership/assignment remain external evidence inputs.
+
+
+## 25 December 2026 — A5 DG Health functionary route crosswalk
+
+The coverage matrix now distinguishes the two DG Health designation routes: (1) National Health Act-defined health-care personnel in a category/class designated under DVA s 18B(1); and (2) an employee of a National Health Act-defined public health establishment who also belongs to a designated category/class. Both remain separate from the directly enumerated medical-practitioner, social-worker, educator and care-giver routes and from the Ministerial Gazette designation route. Their functionary qualification is consumed by s 2A(2), s 4(3) and GN R.3289 regulation 4(1). No assumption is made that all health-care personnel or public-health employees qualify. Actual directive categories, employment and incorporated NHA version remain evidence/source dependencies; this is a crosswalk update only, not a new CI claim.
