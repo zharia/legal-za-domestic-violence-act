@@ -1484,3 +1484,7 @@ The model no longer assumes every granted extension is exactly five days. It now
 
 
 Regulation 21 source provenance was tightened after review: it now consumes the existing `Regulation21ProviderListJoin` rather than the bare list, and ties list identity/version, sender, recipient, channel and provider-change notice identity to the established join. It reuses `Regulation21ListDistributionMode`. The Regulation 22 predicate's missing closing parenthesis has been corrected. Exact-head CI [51856166602](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51856166602) queued for `0b256baabaa7614c16f5cafafee221d8e4bbca90`.
+
+### Build correction — Regulation 22 source predicate delimiter (25 December 2026)
+
+The short-extension run [51856098495](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51856098495) exposed an unmatched parenthesis at the end of the Regulation 22 refund-source evidence predicate. Added the missing closing delimiter only; no semantics changed. Commit `f3b25a7195122a3fa5b27d9d2f0bc6cf2c9df578`; exact-head CI pending.
