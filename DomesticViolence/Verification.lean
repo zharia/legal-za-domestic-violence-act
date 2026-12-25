@@ -19099,7 +19099,7 @@ example : EconomicAbuseQualifies
 /-- The statutory word “includes” leaves the economic-abuse examples
 non-exhaustive; additional conduct can be classified under the open route. -/
 def economicAbuseOtherBaseFacts : EconomicAbuseFacts :=
-  { complainantIdentity := 3,
+  { complainantIdentity := 7001,
       mechanism := .otherIncludedEconomicAbuse,
     deprivationOfResourcesOccurred := False,
     resourcesLegallyDueUnderLaw := False,
