@@ -909,6 +909,7 @@ example : Section5BRemovalCommandEventIdentityLinked
   simp [Section5BRemovalCommandEventIdentityLinked,
     Section5BRemovalOrderIssuanceEventLinked,
     Section5BRemovalOrderDuty,
+    Section5BRemovalOrderVariationEventLinked,
     Section5BRemovalCommandIdentityLinked,
     Section5BRemovalCommandNotCompliedWith,
     section5BRemovalCommandEventFixture,
