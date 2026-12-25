@@ -296,6 +296,29 @@ def Section17VersionedWitnessOffenceCommitted
   Section17Subsections2to4Applicable f.conductDate ∧
     Section17WitnessOffence f.witnessFacts
 
+/-- Identity-complete s 17(2) route: the witness named by the subpoena or
+warning, the person associated with the alleged failure event, and the
+charged witness must be the same person. -/
+structure Section17VersionedWitnessOffenceIdentityFacts where
+  conductDate : Section17EffectiveDate
+  witnessFacts : Section5AWitnessDutyFacts
+  chargedWitnessIdentity : Nat
+  compulsionSubjectIdentity : Nat
+  failureEventSubjectIdentity : Nat
+
+def Section17VersionedWitnessOffenceIdentityCommitted
+    (f : Section17VersionedWitnessOffenceIdentityFacts) : Prop :=
+  Section17Subsections2to4Applicable f.conductDate ∧
+    Section17WitnessOffence f.witnessFacts ∧
+    f.chargedWitnessIdentity = f.compulsionSubjectIdentity ∧
+    f.chargedWitnessIdentity = f.failureEventSubjectIdentity
+
+theorem section17_2_versioned_identity_route_projects_to_s5a
+    (f : Section17VersionedWitnessOffenceIdentityFacts)
+    (h : Section17VersionedWitnessOffenceIdentityCommitted f) :
+    Section5AWitnessOffence f.witnessFacts :=
+  h.2.1
+
 theorem section17_2_witness_offence_projects_to_section5a
     (f : Section17VersionedWitnessOffenceFacts)
     (h : Section17VersionedWitnessOffenceCommitted f) :
