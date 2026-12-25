@@ -1020,4 +1020,145 @@ example : ¬ Section5BRemovalCommandEventIdentityLinked
     section5BRemovalCommandEventFixture,
     section5BOriginalRemovalFailureFixture]
 
+
+/-- A variation cannot be assessed as operative when the event record is
+missing, even if the detached assessment says that a variation was issued. -/
+example : ¬ Section5BRemovalCommandEventIdentityLinked
+    { section5BRemovalCommandEventFixture with
+      assessment := {
+        section5BOriginalRemovalFailureFixture with
+        commandSource := .variationOrderUnder5B6d
+        variationIssued := True
+        orderIdentity := 402 }
+      operativeOrderIdentity := 402
+      assessedRemovalTermsIdentity := 702 } := by
+  simp [Section5BRemovalCommandEventIdentityLinked,
+    Section5BRemovalOrderIssuanceEventLinked,
+    Section5BRemovalOrderDuty,
+    Section5BRemovalCommandIdentityLinked,
+    Section5BRemovalCommandNotCompliedWith,
+    section5BRemovalCommandEventFixture,
+    section5BOriginalRemovalFailureFixture]
+
+/-- A variation that sets the original order aside is not a live variation
+command for this subsection (11)(c) route. -/
+example : ¬ Section5BRemovalCommandEventIdentityLinked
+    { section5BRemovalCommandEventFixture with
+      assessment := {
+        section5BOriginalRemovalFailureFixture with
+        commandSource := .variationOrderUnder5B6d
+        variationIssued := True
+        variationSetsAsideOrder := True
+        orderIdentity := 402 }
+      operativeOrderIdentity := 402
+      variationEvent := some {
+        variationIssued := True
+        setsAsideOriginalOrder := True
+        originalOrderIdentity := 401
+        variationOrderIdentity := 402
+        originalRemovalTermsIdentity := 701
+        operativeRemovalTermsIdentity := 702 }
+      assessedRemovalTermsIdentity := 702 } := by
+  simp [Section5BRemovalCommandEventIdentityLinked,
+    Section5BRemovalOrderIssuanceEventLinked,
+    Section5BRemovalOrderDuty,
+    Section5BRemovalOrderVariationEventLinked,
+    Section5BRemovalCommandIdentityLinked,
+    Section5BRemovalCommandNotCompliedWith,
+    section5BRemovalCommandEventFixture,
+    section5BOriginalRemovalFailureFixture]
+
+/-- The operative variation instrument identity must be the instrument
+whose terms are assessed; a different variation cannot be substituted. -/
+example : ¬ Section5BRemovalCommandEventIdentityLinked
+    { section5BRemovalCommandEventFixture with
+      assessment := {
+        section5BOriginalRemovalFailureFixture with
+        commandSource := .variationOrderUnder5B6d
+        variationIssued := True
+        orderIdentity := 402 }
+      operativeOrderIdentity := 402
+      variationEvent := some {
+        variationIssued := True
+        setsAsideOriginalOrder := False
+        originalOrderIdentity := 401
+        variationOrderIdentity := 403
+        originalRemovalTermsIdentity := 701
+        operativeRemovalTermsIdentity := 702 }
+      assessedRemovalTermsIdentity := 702 } := by
+  simp [Section5BRemovalCommandEventIdentityLinked,
+    Section5BRemovalOrderIssuanceEventLinked,
+    Section5BRemovalOrderDuty,
+    Section5BRemovalOrderVariationEventLinked,
+    Section5BRemovalCommandIdentityLinked,
+    Section5BRemovalCommandNotCompliedWith,
+    section5BRemovalCommandEventFixture,
+    section5BOriginalRemovalFailureFixture]
+
+/-- A variation cannot silently change the original order's term identity. -/
+example : ¬ Section5BRemovalCommandEventIdentityLinked
+    { section5BRemovalCommandEventFixture with
+      assessment := {
+        section5BOriginalRemovalFailureFixture with
+        commandSource := .variationOrderUnder5B6d
+        variationIssued := True
+        orderIdentity := 402 }
+      operativeOrderIdentity := 402
+      variationEvent := some {
+        variationIssued := True
+        setsAsideOriginalOrder := False
+        originalOrderIdentity := 401
+        variationOrderIdentity := 402
+        originalRemovalTermsIdentity := 799
+        operativeRemovalTermsIdentity := 702 }
+      assessedRemovalTermsIdentity := 702 } := by
+  simp [Section5BRemovalCommandEventIdentityLinked,
+    Section5BRemovalOrderIssuanceEventLinked,
+    Section5BRemovalOrderDuty,
+    Section5BRemovalOrderVariationEventLinked,
+    Section5BRemovalCommandIdentityLinked,
+    Section5BRemovalCommandNotCompliedWith,
+    section5BRemovalCommandEventFixture,
+    section5BOriginalRemovalFailureFixture]
+
+/-- The assessment must consume the operative variation terms, not another
+term set that happens to belong to the same variation. -/
+example : ¬ Section5BRemovalCommandEventIdentityLinked
+    { section5BRemovalCommandEventFixture with
+      assessment := {
+        section5BOriginalRemovalFailureFixture with
+        commandSource := .variationOrderUnder5B6d
+        variationIssued := True
+        orderIdentity := 402 }
+      operativeOrderIdentity := 402
+      variationEvent := some {
+        variationIssued := True
+        setsAsideOriginalOrder := False
+        originalOrderIdentity := 401
+        variationOrderIdentity := 402
+        originalRemovalTermsIdentity := 701
+        operativeRemovalTermsIdentity := 702 }
+      assessedRemovalTermsIdentity := 799 } := by
+  simp [Section5BRemovalCommandEventIdentityLinked,
+    Section5BRemovalOrderIssuanceEventLinked,
+    Section5BRemovalOrderDuty,
+    Section5BRemovalOrderVariationEventLinked,
+    Section5BRemovalCommandIdentityLinked,
+    Section5BRemovalCommandNotCompliedWith,
+    section5BRemovalCommandEventFixture,
+    section5BOriginalRemovalFailureFixture]
+
+/-- The original-order route must consume the terms of the original issued
+instrument; it cannot import a term identity from a later variation. -/
+example : ¬ Section5BRemovalCommandEventIdentityLinked
+    { section5BRemovalCommandEventFixture with
+      assessedRemovalTermsIdentity := 702 } := by
+  simp [Section5BRemovalCommandEventIdentityLinked,
+    Section5BRemovalOrderIssuanceEventLinked,
+    Section5BRemovalOrderDuty,
+    Section5BRemovalCommandIdentityLinked,
+    Section5BRemovalCommandNotCompliedWith,
+    section5BRemovalCommandEventFixture,
+    section5BOriginalRemovalFailureFixture]
+
 end DomesticViolenceAct
