@@ -29544,6 +29544,121 @@ example : ¬ Regulation22RefundOrderJoinCompliant
     regulation22ValidRefundJoin]
 
 
+def regulation21ValidProviderListSource : Regulation21ProviderListSourceEvidence :=
+  { listDocumentIdentity := 211
+    listArtifactIdentity := 2101
+    listVersionIdentity := 4
+    websiteIdentity := 70
+    publishingCommunicationsDGIdentity := 70
+    publicationCaptureIdentity := 2102
+    publicationCaptureIdentityInRepository := 2102
+    listArtifactIdentityInPublicationCapture := 2101
+    distributionRecordIdentity := 2103
+    distributionArtifactIdentity := 2104
+    distributionArtifactIdentityInRepository := 2104
+    distributionListVersionIdentity := 4
+    distributionSenderIdentity := 70
+    distributionRecipientJusticeDGIdentity := 71
+    distributionChannel := .email
+    providerChangeNoticeIdentity := some 210
+    providerChangeNoticeArtifactIdentity := some 2105
+    providerChangeNoticeProviderIdentity := some 501
+    changedParticularsIdentity := some 210
+    providerChangeNoticeRecordedInWriting := True
+    publicationSourceOriginRecorded := True
+    publicationAuthenticityAssessmentRecorded := True
+    distributionSourceOriginRecorded := True
+    distributionAuthenticityAssessmentRecorded := True
+    changeNoticeSourceOriginRecorded := True
+    changeNoticeAuthenticityAssessmentRecorded := True
+    publicationArtifactMatchesWebsiteCapture := True
+    distributionArtifactMatchesRepositoryRecord := True
+    changeNoticeArtifactMatchesRecord := True }
+
+example : Regulation21ProviderListSourceEvidenceLinked
+    regulation21ValidProviderListJoin regulation21ValidProviderListSource := by
+  simp [Regulation21ProviderListSourceEvidenceLinked,
+    Regulation21ProviderListJoinCompliant,
+    Regulation21ProviderListIdentityLinked, Regulation21Compliant,
+    Section5BProviderListCompliant,
+    regulation21ValidProviderListJoin, regulation21ValidProviderList,
+    regulation21ValidProviderListSource]
+
+example : ¬ Regulation21ProviderListSourceEvidenceLinked
+    regulation21ValidProviderListJoin
+    { regulation21ValidProviderListSource with
+      distributionRecipientJusticeDGIdentity := 999 } := by
+  simp [Regulation21ProviderListSourceEvidenceLinked,
+    Regulation21ProviderListJoinCompliant,
+    Regulation21ProviderListIdentityLinked, Regulation21Compliant,
+    Section5BProviderListCompliant,
+    regulation21ValidProviderListJoin, regulation21ValidProviderList,
+    regulation21ValidProviderListSource]
+
+def regulation22ValidRefundPaymentSource : Regulation22RefundPaymentSourceEvidence :=
+  { paymentDocumentIdentity := 22001
+    paymentArtifactIdentity := 22002
+    paymentArtifactIdentityInLedger := 22002
+    paymentTransactionIdentity := 22003
+    amountCents := 15000
+    recipientIdentity := 100
+    sourceOriginRecorded := True
+    authenticityAssessmentRecorded := True
+    paymentArtifactMatchesLedger := True }
+
+def regulation22ValidRefundSource : Regulation22RefundSourceEvidence :=
+  { orderDocumentIdentity := 22101
+    orderDocumentIdentityInCourtRecord := 22101
+    orderArtifactIdentity := 22102
+    orderArtifactIdentityInCourtRecord := 22102
+    statePaymentDocumentIdentity := 22103
+    statePaymentDocumentIdentityInLedger := 22103
+    statePaymentArtifactIdentity := 22104
+    statePaymentArtifactIdentityInLedger := 22104
+    statePaymentIdentity := 2801
+    statePaymentOrderIdentity := 2802
+    caseReference := "DVA-2026-022"
+    applicationIdentity := 2201
+    providerIdentity := 501
+    statePaidAmountCents := 15000
+    refundPayment := some regulation22ValidRefundPaymentSource
+    orderSourceOriginRecorded := True
+    orderAuthenticityAssessmentRecorded := True
+    statePaymentSourceOriginRecorded := True
+    statePaymentAuthenticityAssessmentRecorded := True
+    orderArtifactMatchesCourtRecord := True
+    statePaymentArtifactMatchesLedger := True }
+
+example : Regulation22RefundSourceEvidenceLinked
+    regulation22ValidRefundJoin regulation22ValidRefundSource := by
+  simp [Regulation22RefundSourceEvidenceLinked,
+    Regulation22RefundOrderJoinCompliant, Regulation22Compliant,
+    Regulation22RefundOrderDetailsCompliant,
+    regulation22ValidRefundJoin, regulation22ValidRefundSource,
+    regulation22ValidRefundPaymentSource]
+
+example : ¬ Regulation22RefundSourceEvidenceLinked
+    regulation22ValidRefundJoin
+    { regulation22ValidRefundSource with
+      refundPayment := some {
+        regulation22ValidRefundPaymentSource with
+        recipientIdentity := 999
+      } } := by
+  simp [Regulation22RefundSourceEvidenceLinked,
+    Regulation22RefundOrderJoinCompliant, Regulation22Compliant,
+    Regulation22RefundOrderDetailsCompliant,
+    regulation22ValidRefundJoin, regulation22ValidRefundSource,
+    regulation22ValidRefundPaymentSource]
+
+example : Regulation22RefundSourceEvidenceLinked
+    regulation22NoRefundToState
+    { regulation22ValidRefundSource with refundPayment := none } := by
+  simp [Regulation22RefundSourceEvidenceLinked,
+    Regulation22RefundOrderJoinCompliant, Regulation22Compliant,
+    Regulation22RefundOrderDetailsCompliant,
+    regulation22NoRefundToState, regulation22ValidRefundJoin,
+    regulation22ValidRefundSource]
+
 /-! ## Regulation 23 final-order and Regulation 32 service regressions -/
 
 def regulation23ValidInterimOrder : Regulation23FinalProtectionOrder :=
