@@ -18832,6 +18832,32 @@ example : EconomicAbuseQualifies
   simp [EconomicAbuseQualifies]
 
 
+/-- The statutory word “includes” leaves the economic-abuse examples
+non-exhaustive; additional conduct can be classified under the open route. -/
+def economicAbuseOtherBaseFacts : EconomicAbuseFacts :=
+  { mechanism := .otherIncludedEconomicAbuse,
+    deprivationOfResourcesOccurred := False,
+    resourcesLegallyDueUnderLaw := False,
+    resourcesRequiredOutOfNecessity := False,
+    disposalOfHouseholdEffectsOccurred := False,
+    disposalOfOtherPropertyInWhichComplainantHasInterestOccurred := False,
+    disposalWithoutComplainantPermission := False,
+    useOfComplainantFinancialResourcesOccurred := False,
+    useWithoutComplainantPermission := False,
+    coercedRelinquishmentOfAssetOrIncomeControl := False,
+    coercedSignatureOfFinancialManagementDocument := False }
+
+example : EconomicAbuseQualifies
+    { economicAbuseOtherBaseFacts with
+      otherConductFallsWithinEconomicAbuseMeaning := True } := by
+  simp [EconomicAbuseQualifies, economicAbuseOtherBaseFacts]
+
+example : ¬ EconomicAbuseQualifies
+    { economicAbuseOtherBaseFacts with
+      otherConductFallsWithinEconomicAbuseMeaning := False } := by
+  simp [EconomicAbuseQualifies, economicAbuseOtherBaseFacts]
+
+
 /-! ## Section 1: harassment and spiritual-abuse qualification -/
 
 /-- A compact false baseline keeps every mechanism's operative facts
