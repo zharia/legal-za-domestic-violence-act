@@ -1,4 +1,12 @@
-## Latest A5 increment — disability definition and statutory consumers (25 December 2026)
+## Latest formalisation increment — section 18B(2)(e) complaint-institution coverage (25 December 2026)
+
+Section18BPublicEducation no longer treats the three complaint-institution categories as unrelated Boolean assertions. A typed route inventory now requires coverage of complaints against functionaries, SAPS members and peace officers. Exact subject coverage prevents omission and duplicate substitution; each route must identify an institution and represent it as a place where the relevant complaint may be lodged. The same institution may serve multiple categories; no unsupported distinct-institution requirement is imposed.
+
+Positive and negative regressions cover complete coverage, omission, duplicate substitution and an institution that cannot receive the relevant complaint. The identity token is correlation evidence, not authentication. Exact-head full CI pending.
+
+Source note: [section 18B(2)(e) typed complaint-institution coverage](source/section-18b-2-e-complaint-institution-coverage-2026-12-25.md).
+
+## Previous A5 increment — disability definition and statutory consumers (25 December 2026)
 
 The section 1 disability definition now requires a moderate-to-severe limitation of functioning or daily activities caused by one of the six enumerated impairment domains. The typed predicate is consumed by the s 2A/s 2B protected-complainant qualification and the s 7(4) emergency-maintenance beneficiary route. Section 18B(2)(a)–(b)'s aggregate disability-service category is linked to the same definition by pointwise class equivalence, without requiring an individual medical record to define the directive class.
 

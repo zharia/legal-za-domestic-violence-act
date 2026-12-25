@@ -326,23 +326,68 @@ def Section18BSceneAssistanceComplete (f : Section18BSceneAssistance) : Prop :=
   f.peaceOfficerAssistanceToComplainantSpecified ∧
   f.peaceOfficerAssistanceToAffectedChildrenSpecified
 
+/-- The three complaint-subject classes expressly named in
+s 18B(2)(e). A single institution may serve more than one class; the Act
+does not require three distinct institutions. -/
+inductive Section18BComplaintSubject
+  | functionary
+  | sapsMember
+  | peaceOfficer
+  deriving DecidableEq, Repr
+
+def section18BRequiredComplaintSubjects : List Section18BComplaintSubject :=
+  [.functionary, .sapsMember, .peaceOfficer]
+
+/-- Typed public-education route evidence. institutionIdentity is a
+correlation token only; it neither authenticates the institution nor proves
+that an external complaint was actually accepted. -/
+structure Section18BComplaintInstitutionRoute where
+  subject : Section18BComplaintSubject
+  institutionIdentity : Nat
+  institutionIdentifiedInDirective : Prop
+  complaintsMayBeLodgedThere : Prop
+
+/-- Each statutory complaint-subject class must be mapped to an identified
+institution at which complaints against that class may be lodged. Exact
+permutation prevents omission and substitution; institution identities are
+not required to be pairwise distinct. -/
+def Section18BComplaintInstitutionCoverageComplete
+    (routes : List Section18BComplaintInstitutionRoute) : Prop :=
+  List.Perm (routes.map Section18BComplaintInstitutionRoute.subject)
+      section18BRequiredComplaintSubjects ∧
+    ∀ route, route ∈ routes →
+      (route.institutionIdentifiedInDirective ∧
+        route.complaintsMayBeLodgedThere)
+
+theorem section18b_complaint_institution_coverage_requires_all_subjects
+    (routes : List Section18BComplaintInstitutionRoute)
+    (h : Section18BComplaintInstitutionCoverageComplete routes) :
+    List.Perm (routes.map Section18BComplaintInstitutionRoute.subject)
+      section18BRequiredComplaintSubjects :=
+  h.1
+
+theorem section18b_complaint_institution_route_must_be_identified_and_receiving
+    (routes : List Section18BComplaintInstitutionRoute)
+    (h : Section18BComplaintInstitutionCoverageComplete routes)
+    (route : Section18BComplaintInstitutionRoute)
+    (hRoute : route ∈ routes) :
+    route.institutionIdentifiedInDirective ∧
+      route.complaintsMayBeLodgedThere :=
+  h.2 route hRoute
+
 /-- Section 18B(2)(e): public education must address the Act, relevant
-functionary obligations (including SAPS) and institutions for complaints
-against functionaries, SAPS members and peace officers. -/
+functionary obligations (including SAPS) and complaint institutions for
+each of the three actor classes expressly named by the subsection. -/
 structure Section18BPublicEducation where
   provisionsOfActExplained : Prop
   relevantFunctionaryObligationsExplained : Prop
   sapsObligationsIncluded : Prop
-  institutionsForComplaintsAgainstFunctionariesIdentified : Prop
-  institutionsForComplaintsAgainstSapsMembersIdentified : Prop
-  institutionsForComplaintsAgainstPeaceOfficersIdentified : Prop
+  complaintInstitutionRoutes : List Section18BComplaintInstitutionRoute
 
 def Section18BPublicEducationComplete (f : Section18BPublicEducation) : Prop :=
   f.provisionsOfActExplained ∧ f.relevantFunctionaryObligationsExplained ∧
   f.sapsObligationsIncluded ∧
-  f.institutionsForComplaintsAgainstFunctionariesIdentified ∧
-  f.institutionsForComplaintsAgainstSapsMembersIdentified ∧
-  f.institutionsForComplaintsAgainstPeaceOfficersIdentified
+  Section18BComplaintInstitutionCoverageComplete f.complaintInstitutionRoutes
 
 /-- Sections 18B(2)(f)–(g): shelter designation and standards/minimum
 conditions for provision of services in accredited shelters are distinct. -/

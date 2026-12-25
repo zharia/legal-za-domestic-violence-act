@@ -2348,3 +2348,7 @@ The previous run showed that the shared qualifying disability fixture was declar
 ## Disability positive-proof rewrite ordering — 25 December 2026
 
 The latest run showed that unfolding IsDvaDisability before rewriting with section1DisabilityEvidenceQualifies prevented the named proof from matching. The two positive consumer examples now retain the predicate as an opaque proposition long enough for the explicit qualification theorem to rewrite it. Negative cases continue to unfold IsDvaDisability. Exact-head CI pending.
+
+## Section 18B(2)(e) — complaint-institution route coverage (25 December 2026)
+
+Added typed subject classes for complaints against functionaries, SAPS members and peace officers. Each class must map to an identified institution at which the relevant complaint may be lodged. Exact subject permutation prevents omissions and duplicate substitution; institution identities may repeat across classes. Positive/negative regressions added. Exact-head full CI pending. This is statutory-content formalisation only; actual institution identities/powers and final directive evidence remain external gates. Source: `source/section-18b-2-e-complaint-institution-coverage-2026-12-25.md`.

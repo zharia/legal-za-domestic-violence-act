@@ -12337,6 +12337,24 @@ example (f : Section18BOperationalContent)
     (h : Section18BOperationalContentComplete f) :
     Section18BDisciplineComplete f.discipline := h.2.2.2.2.2.2
 
+/-- Three statutory complaint subjects are represented. The same
+institution token is deliberately reused: s 18B(2)(e) does not require
+separate institutions for each subject class. -/
+def section18bTestComplaintInstitutionRoutes :
+    List Section18BComplaintInstitutionRoute :=
+  [ { subject := .functionary
+      institutionIdentity := 41
+      institutionIdentifiedInDirective := True
+      complaintsMayBeLodgedThere := True }
+  , { subject := .sapsMember
+      institutionIdentity := 41
+      institutionIdentifiedInDirective := True
+      complaintsMayBeLodgedThere := True }
+  , { subject := .peaceOfficer
+      institutionIdentity := 41
+      institutionIdentifiedInDirective := True
+      complaintsMayBeLodgedThere := True } ]
+
 /-- Complete section 18B operational-content fixture. Each statutory
 content cluster is independently represented; this is a proof fixture,
 not an assertion that the directives have in fact been issued. -/
@@ -12356,9 +12374,7 @@ def section18bTestOperationalContent : Section18BOperationalContent :=
       provisionsOfActExplained := True
       relevantFunctionaryObligationsExplained := True
       sapsObligationsIncluded := True
-      institutionsForComplaintsAgainstFunctionariesIdentified := True
-      institutionsForComplaintsAgainstSapsMembersIdentified := True
-      institutionsForComplaintsAgainstPeaceOfficersIdentified := True }
+      complaintInstitutionRoutes := section18bTestComplaintInstitutionRoutes }
     shelterGovernance := {
       designationOfAccreditedSheltersSpecified := True
       standardsForAccreditedShelterServicesSpecified := True
@@ -12413,18 +12429,57 @@ example : ¬ Section18BOperationalContentComplete
     Section18BShelterGovernanceComplete, Section18BRiskAssessmentComplete,
     Section18BDisciplineComplete, section18bTestOperationalContent]
 
-/-- Missing the complaints institution for SAPS members defeats
-s 18B(2)(e) content. -/
+/-- Omitting one of the three complaint-subject classes defeats
+s 18B(2)(e) coverage. -/
 example : ¬ Section18BOperationalContentComplete
     { section18bTestOperationalContent with
       publicEducation := {
         section18bTestOperationalContent.publicEducation with
-        institutionsForComplaintsAgainstSapsMembersIdentified := False } } := by
+        complaintInstitutionRoutes := [
+          { subject := .functionary
+            institutionIdentity := 41
+            institutionIdentifiedInDirective := True
+            complaintsMayBeLodgedThere := True },
+          { subject := .peaceOfficer
+            institutionIdentity := 41
+            institutionIdentifiedInDirective := True
+            complaintsMayBeLodgedThere := True }] } } := by
   simp [Section18BOperationalContentComplete,
     Section18BVulnerableServicesComplete, Section18BAdultServicesComplete,
     Section18BSceneAssistanceComplete, Section18BPublicEducationComplete,
+    Section18BComplaintInstitutionCoverageComplete,
+    section18BRequiredComplaintSubjects,
     Section18BShelterGovernanceComplete, Section18BRiskAssessmentComplete,
-    Section18BDisciplineComplete, section18bTestOperationalContent]
+    Section18BDisciplineComplete, section18bTestOperationalContent,
+    section18bTestComplaintInstitutionRoutes]
+
+/-- Repeating a subject cannot disguise omission of another subject. -/
+example : ¬ Section18BComplaintInstitutionCoverageComplete [
+    { subject := .functionary, institutionIdentity := 41,
+      institutionIdentifiedInDirective := True, complaintsMayBeLodgedThere := True },
+    { subject := .sapsMember, institutionIdentity := 41,
+      institutionIdentifiedInDirective := True, complaintsMayBeLodgedThere := True },
+    { subject := .sapsMember, institutionIdentity := 41,
+      institutionIdentifiedInDirective := True, complaintsMayBeLodgedThere := True }] := by
+  simp [Section18BComplaintInstitutionCoverageComplete,
+    section18BRequiredComplaintSubjects]
+
+/-- Naming an institution that cannot receive complaints is insufficient. -/
+example : ¬ Section18BComplaintInstitutionCoverageComplete [
+    { subject := .functionary, institutionIdentity := 41,
+      institutionIdentifiedInDirective := True, complaintsMayBeLodgedThere := True },
+    { subject := .sapsMember, institutionIdentity := 41,
+      institutionIdentifiedInDirective := True, complaintsMayBeLodgedThere := False },
+    { subject := .peaceOfficer, institutionIdentity := 41,
+      institutionIdentifiedInDirective := True, complaintsMayBeLodgedThere := True }] := by
+  simp [Section18BComplaintInstitutionCoverageComplete,
+    section18BRequiredComplaintSubjects]
+
+/-- The typed coverage accepts one institution serving all three classes;
+the statute does not impose an institutional-distinctness condition. -/
+example : Section18BComplaintInstitutionCoverageComplete
+    section18bTestComplaintInstitutionRoutes := by
+  decide
 
 /-- Missing minimum shelter-service conditions defeats s 18B(2)(g)
 content. -/
