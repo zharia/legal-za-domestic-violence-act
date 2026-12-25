@@ -1376,9 +1376,14 @@ structure Regulation21ProviderListSourceEvidence where
   changeNoticeDocumentIdentity : Option Nat
   changeNoticeArtifactIdentity : Option Nat
   changeNoticeRecordIdentity : Option Nat
+  changeNoticeIdentityInDocument : Option Nat
+  changeNoticeIdentityInArtifact : Option Nat
+  changeNoticeIdentityInRecord : Option Nat
   providerIdentity : Nat
   providerIdentityInList : Nat
   providerListVersionIdentity : Nat
+  providerListVersionIdentityInListDocument : Nat
+  providerListVersionIdentityInListArtifact : Nat
   providerListVersionIdentityInPublication : Nat
   communicationsDirectorGeneralIdentity : Nat
   communicationsDirectorGeneralIdentityInChangeNotice : Option Nat
@@ -1418,6 +1423,10 @@ def Regulation21ProviderListSourceEvidenceLinked
   source.providerListVersionIdentity =
     join.identity.providerListVersionIdentity ∧
   source.providerListVersionIdentity =
+    source.providerListVersionIdentityInListDocument ∧
+  source.providerListVersionIdentity =
+    source.providerListVersionIdentityInListArtifact ∧
+  source.providerListVersionIdentity =
     source.providerListVersionIdentityInPublication ∧
   source.communicationsDirectorGeneralIdentity =
     join.identity.communicationsDirectorGeneralIdentity ∧
@@ -1449,7 +1458,9 @@ def Regulation21ProviderListSourceEvidenceLinked
     (source.changeNoticeDocumentIdentity.isSome ∧
      source.changeNoticeArtifactIdentity.isSome ∧
      source.changeNoticeRecordIdentity.isSome ∧
-     source.changeNoticeDocumentIdentity = join.identity.changeNoticeIdentity ∧
+     source.changeNoticeIdentityInDocument = join.identity.changeNoticeIdentity ∧
+     source.changeNoticeIdentityInArtifact = join.identity.changeNoticeIdentity ∧
+     source.changeNoticeIdentityInRecord = join.identity.changeNoticeIdentity ∧
      source.changeNoticeSourceOriginRecorded ∧
      source.changeNoticeAuthenticityAssessmentRecorded ∧
      source.changeNoticeMatchesProviderAndList ∧
@@ -1459,6 +1470,9 @@ def Regulation21ProviderListSourceEvidenceLinked
     (source.changeNoticeDocumentIdentity.isNone ∧
      source.changeNoticeArtifactIdentity.isNone ∧
      source.changeNoticeRecordIdentity.isNone ∧
+     source.changeNoticeIdentityInDocument.isNone ∧
+     source.changeNoticeIdentityInArtifact.isNone ∧
+     source.changeNoticeIdentityInRecord.isNone ∧
      source.communicationsDirectorGeneralIdentityInChangeNotice.isNone))
 
 /-- Regulation 22: State tariff refund order uses Form 28. -/
