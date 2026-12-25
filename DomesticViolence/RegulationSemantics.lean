@@ -2926,6 +2926,86 @@ def Regulation24PartyServiceJoinCompliant
   ¬ j.serviceReturn.nonServiceOccurred ∧
   Regulation24PartyServiceIdentityLinked j
 
+/-- Source evidence for a successful Regulation 24 party-specific service
+event. Form 31/Form 32 are independently identified in the notice and
+service record; absent forms remain explicit none values. -/
+structure Regulation24PartyServiceSourceEvidence where
+  noticeDocumentIdentity : Nat
+  noticeDocumentIdentityInCourtRecord : Nat
+  noticeArtifactIdentity : Nat
+  noticeArtifactIdentityInRepository : Nat
+  interimOrderIdentity : Nat
+  interimOrderIdentityInNotice : Nat
+  form31Identity : Option Nat
+  form31IdentityInNotice : Option Nat
+  form31IdentityInServiceRecord : Option Nat
+  form32Identity : Option Nat
+  form32IdentityInNotice : Option Nat
+  form32IdentityInServiceRecord : Option Nat
+  serviceReturnDocumentIdentity : Nat
+  serviceReturnDocumentIdentityInCourtRecord : Nat
+  serviceReturnArtifactIdentity : Nat
+  serviceReturnArtifactIdentityInRepository : Nat
+  serviceEventIdentity : Nat
+  serviceEventIdentityInReturn : Nat
+  caseReference : String
+  caseReferenceInReturn : String
+  partyIdentity : Nat
+  partyIdentityInNotice : Nat
+  partyIdentityInServiceRecord : Nat
+  partyIdentityInReturn : Nat
+  actualPersonServedIdentity : Nat
+  actualPersonServedIdentityInReturn : Nat
+  noticeSourceOriginRecorded : Prop
+  noticeAuthenticityAssessmentRecorded : Prop
+  returnSourceOriginRecorded : Prop
+  returnAuthenticityAssessmentRecorded : Prop
+  noticeArtifactMatchesCourtRecord : Prop
+  returnArtifactMatchesCourtRecord : Prop
+
+def Regulation24PartyServiceSourceEvidenceLinked
+    (join : Regulation24PartyServiceJoin)
+    (source : Regulation24PartyServiceSourceEvidence) : Prop :=
+  Regulation24PartyServiceJoinCompliant join ∧
+  0 < source.noticeDocumentIdentity ∧
+  source.noticeDocumentIdentity =
+    source.noticeDocumentIdentityInCourtRecord ∧
+  0 < source.noticeArtifactIdentity ∧
+  source.noticeArtifactIdentity = source.noticeArtifactIdentityInRepository ∧
+  source.interimOrderIdentity =
+    join.identityLink.interimOrderIdentityInNotice ∧
+  source.interimOrderIdentity = source.interimOrderIdentityInNotice ∧
+  source.form31Identity = join.identityLink.form31IdentityInNotice ∧
+  source.form31Identity = source.form31IdentityInNotice ∧
+  source.form31Identity = source.form31IdentityInServiceRecord ∧
+  source.form32Identity = join.identityLink.form32IdentityInNotice ∧
+  source.form32Identity = source.form32IdentityInNotice ∧
+  source.form32Identity = source.form32IdentityInServiceRecord ∧
+  0 < source.serviceReturnDocumentIdentity ∧
+  source.serviceReturnDocumentIdentity =
+    source.serviceReturnDocumentIdentityInCourtRecord ∧
+  0 < source.serviceReturnArtifactIdentity ∧
+  source.serviceReturnArtifactIdentity =
+    source.serviceReturnArtifactIdentityInRepository ∧
+  source.serviceEventIdentity = join.identityLink.serviceEventIdentity ∧
+  source.serviceEventIdentity = source.serviceEventIdentityInReturn ∧
+  source.caseReference = join.identityLink.caseReferenceInNotice ∧
+  source.caseReference = source.caseReferenceInReturn ∧
+  source.partyIdentity = join.identityLink.partyIdentityInNotice ∧
+  source.partyIdentity = source.partyIdentityInNotice ∧
+  source.partyIdentity = source.partyIdentityInServiceRecord ∧
+  source.partyIdentity = source.partyIdentityInReturn ∧
+  source.actualPersonServedIdentity =
+    join.identityLink.actualPersonServedIdentity ∧
+  source.actualPersonServedIdentity =
+    source.actualPersonServedIdentityInReturn ∧
+  source.noticeSourceOriginRecorded ∧
+  source.noticeAuthenticityAssessmentRecorded ∧
+  source.returnSourceOriginRecorded ∧
+  source.returnAuthenticityAssessmentRecorded ∧
+  source.noticeArtifactMatchesCourtRecord ∧
+  source.returnArtifactMatchesCourtRecord
+
 structure Regulation24AlternativeServiceIdentityLink where
   serviceEventIdentity : Nat
   returnEventIdentity : Nat
