@@ -355,9 +355,9 @@ def Section18BComplaintInstitutionCoverageComplete
     (routes : List Section18BComplaintInstitutionRoute) : Prop :=
   List.Perm (routes.map Section18BComplaintInstitutionRoute.subject)
       section18BRequiredComplaintSubjects ∧
-    ∀ route, route ∈ routes →
-      (route.institutionIdentifiedInDirective ∧
-        route.complaintsMayBeLodgedThere)
+    List.Forall
+      (fun route => route.institutionIdentifiedInDirective ∧
+        route.complaintsMayBeLodgedThere) routes
 
 theorem section18b_complaint_institution_coverage_requires_all_subjects
     (routes : List Section18BComplaintInstitutionRoute)
@@ -366,14 +366,13 @@ theorem section18b_complaint_institution_coverage_requires_all_subjects
       section18BRequiredComplaintSubjects :=
   h.1
 
-theorem section18b_complaint_institution_route_must_be_identified_and_receiving
+theorem section18b_complaint_institution_coverage_requires_each_route_valid
     (routes : List Section18BComplaintInstitutionRoute)
-    (h : Section18BComplaintInstitutionCoverageComplete routes)
-    (route : Section18BComplaintInstitutionRoute)
-    (hRoute : route ∈ routes) :
-    route.institutionIdentifiedInDirective ∧
-      route.complaintsMayBeLodgedThere :=
-  h.2 route hRoute
+    (h : Section18BComplaintInstitutionCoverageComplete routes) :
+    List.Forall
+      (fun route => route.institutionIdentifiedInDirective ∧
+        route.complaintsMayBeLodgedThere) routes :=
+  h.2
 
 /-- Section 18B(2)(e): public education must address the Act, relevant
 functionary obligations (including SAPS) and complaint institutions for
