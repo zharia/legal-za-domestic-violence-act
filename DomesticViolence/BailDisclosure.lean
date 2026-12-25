@@ -1,0 +1,179 @@
+import DomesticViolence.BailSafeguards
+
+namespace DomesticViolenceAct
+
+/-!
+## CPA s 60(11B): complete disclosure and trial-record consequences
+
+This module refines the DVA-specific first-pass record in BailSafeguards.lean.
+It models the full paragraph (a)(i)-(iv) disclosure categories, paragraph
+(b)'s counsel-submission safeguard, paragraph (c)'s trial-record rule and
+testimony warning, and paragraph (d)'s wilful non-disclosure/false-information
+offence. It is a narrow external-statute interface required by the DVA bail
+path, not a general formalisation of the CPA.
+-/
+
+/-- The four independent categories which the accused or legal adviser must
+disclose in bail proceedings under CPA s 60(11B)(a). The protection-order
+category is decomposed by enactment so that the DVA, PHA and residual
+"similar order" limbs cannot be conflated. -/
+structure CPASection60_11B_DisclosureFacts where
+  accusedIdentity : Nat
+  bailProceedings : Prop
+
+  previousConvictionStatusDisclosed : Prop
+
+  pendingChargesStatusDisclosed : Prop
+  bailStatusForPendingChargesDisclosed : Prop
+
+  dvaSection5Or6OrderIssuedToProtectComplainant : Prop
+  dvaOrderIssueStatusDisclosed : Prop
+  dvaOrderStillInForce : Prop
+  dvaOrderForceStatusDisclosed : Prop
+
+  phaSection3Or9OrderIssuedToProtectComplainant : Prop
+  phaOrderIssueStatusDisclosed : Prop
+  phaOrderStillInForce : Prop
+  phaOrderForceStatusDisclosed : Prop
+
+  similarOrderUnderOtherLawIssuedToProtectComplainant : Prop
+  similarOrderIssueStatusDisclosed : Prop
+  similarOrderStillInForce : Prop
+  similarOrderForceStatusDisclosed : Prop
+
+  correctionalSupervisionStatusDisclosed : Prop
+  dayParoleStatusDisclosed : Prop
+  paroleStatusDisclosed : Prop
+  medicalParoleStatusDisclosed : Prop
+
+  legalAdviserSubmittedInformationInWritingOrOrally : Prop
+  accusedRequiredToDeclareWhetherInformationConfirmed : Prop
+
+  bailRecordExcludingParagraphAInformationFormsPartOfTrialRecord : Prop
+  paragraphAInformationExcludedFromTrialRecord : Prop
+
+  accusedElectsToTestifyDuringBailProceedings : Prop
+  courtWarnsTestimonyMayBeUsedAtTrial : Prop
+  bailTestimonyAdmissibleInSubsequentProceedings : Prop
+
+  wilfulFailureOrRefusalToDiscloseParagraphAInformation : Prop
+  wilfulFurnishingOfFalseParagraphAInformation : Prop
+  paragraphDOffenceEstablished : Prop
+  paragraphDMaximumImprisonmentMonths : Nat
+
+/-- Statutory compliance is conditional on bail proceedings being held.
+Each protection-order family requires disclosure of whether an order was
+issued and, if issued, whether it remains in force. The correctional-status
+limbs remain separate because the statute names four statuses. -/
+def CPASection60_11B_DisclosureCompliant
+    (f : CPASection60_11B_DisclosureFacts) : Prop :=
+  (f.bailProceedings →
+    (f.previousConvictionStatusDisclosed ∧
+      f.pendingChargesStatusDisclosed ∧
+      f.bailStatusForPendingChargesDisclosed ∧
+      f.dvaOrderIssueStatusDisclosed ∧
+      (f.dvaSection5Or6OrderIssuedToProtectComplainant →
+        f.dvaOrderForceStatusDisclosed) ∧
+      f.phaOrderIssueStatusDisclosed ∧
+      (f.phaSection3Or9OrderIssuedToProtectComplainant →
+        f.phaOrderForceStatusDisclosed) ∧
+      f.similarOrderIssueStatusDisclosed ∧
+      (f.similarOrderUnderOtherLawIssuedToProtectComplainant →
+        f.similarOrderForceStatusDisclosed) ∧
+      f.correctionalSupervisionStatusDisclosed ∧
+      f.dayParoleStatusDisclosed ∧
+      f.paroleStatusDisclosed ∧
+      f.medicalParoleStatusDisclosed ∧
+      (f.legalAdviserSubmittedInformationInWritingOrOrally →
+        f.accusedRequiredToDeclareWhetherInformationConfirmed) ∧
+      f.bailRecordExcludingParagraphAInformationFormsPartOfTrialRecord ∧
+      f.paragraphAInformationExcludedFromTrialRecord ∧
+      (f.accusedElectsToTestifyDuringBailProceedings →
+        (f.courtWarnsTestimonyMayBeUsedAtTrial ∧
+          f.bailTestimonyAdmissibleInSubsequentProceedings)))) ∧
+  ((f.wilfulFailureOrRefusalToDiscloseParagraphAInformation ∨
+      f.wilfulFurnishingOfFalseParagraphAInformation) →
+    (f.paragraphDOffenceEstablished ∧
+      f.paragraphDMaximumImprisonmentMonths = 24))
+
+/-- The expanded disclosure record is bound to the same accused identity as
+the DVA section 3 arrest execution and the existing bail-path model. -/
+structure Section3CPASection60_11B_Link where
+  execution : Section3ArrestExecutionLink
+  existingBail : Section3CPASection60BailLink
+  disclosure : CPASection60_11B_DisclosureFacts
+
+def Section3CPASection60_11B_LinkedCompliant
+    (link : Section3CPASection60_11B_Link) : Prop :=
+  Section3ArrestExecutionLinkedCompliant link.execution ∧
+  Section3CPASection60BailLinkedCompliant link.existingBail ∧
+  link.execution.arrestedRespondentIdentity =
+    link.existingBail.execution.arrestedRespondentIdentity ∧
+  link.execution.arrestedRespondentIdentity = link.disclosure.accusedIdentity ∧
+  CPASection60_11B_DisclosureCompliant link.disclosure
+
+theorem section3_cpa_60_11b_link_requires_same_accused
+    (link : Section3CPASection60_11B_Link)
+    (h : Section3CPASection60_11B_LinkedCompliant link) :
+    link.execution.arrestedRespondentIdentity =
+      link.disclosure.accusedIdentity := by
+  exact h.2.2.2.1
+
+theorem cpa_60_11b_requires_all_four_disclosure_categories
+    (f : CPASection60_11B_DisclosureFacts)
+    (h : CPASection60_11B_DisclosureCompliant f)
+    (hbail : f.bailProceedings) :
+    f.previousConvictionStatusDisclosed ∧
+    f.pendingChargesStatusDisclosed ∧
+    f.bailStatusForPendingChargesDisclosed ∧
+    f.dvaOrderIssueStatusDisclosed ∧
+    f.phaOrderIssueStatusDisclosed ∧
+    f.similarOrderIssueStatusDisclosed ∧
+    f.correctionalSupervisionStatusDisclosed ∧
+    f.dayParoleStatusDisclosed ∧
+    f.paroleStatusDisclosed ∧
+    f.medicalParoleStatusDisclosed := by
+  exact ⟨(h.1 hbail).1, (h.1 hbail).2.1, (h.1 hbail).2.2.1,
+    (h.1 hbail).2.2.2.1, (h.1 hbail).2.2.2.2.2.1,
+    (h.1 hbail).2.2.2.2.2.2.2.1,
+    (h.1 hbail).2.2.2.2.2.2.2.2.2.1,
+    (h.1 hbail).2.2.2.2.2.2.2.2.2.2.1,
+    (h.1 hbail).2.2.2.2.2.2.2.2.2.2.2.1,
+    (h.1 hbail).2.2.2.2.2.2.2.2.2.2.2.2.1⟩
+
+theorem cpa_60_11b_order_force_status_required_when_order_exists
+    (f : CPASection60_11B_DisclosureFacts)
+    (h : CPASection60_11B_DisclosureCompliant f)
+    (hbail : f.bailProceedings)
+    (horder : f.phaSection3Or9OrderIssuedToProtectComplainant) :
+    f.phaOrderForceStatusDisclosed := by
+  exact (h.1 hbail).2.2.2.2.2.2.1 horder
+
+theorem cpa_60_11b_counsel_submission_requires_accused_declaration
+    (f : CPASection60_11B_DisclosureFacts)
+    (h : CPASection60_11B_DisclosureCompliant f)
+    (hbail : f.bailProceedings)
+    (hcounsel : f.legalAdviserSubmittedInformationInWritingOrOrally) :
+    f.accusedRequiredToDeclareWhetherInformationConfirmed := by
+  exact (h.1 hbail).2.2.2.2.2.2.2.2.2.2.2.2.2.1 hcounsel
+
+theorem cpa_60_11b_testimony_requires_warning_and_admissibility
+    (f : CPASection60_11B_DisclosureFacts)
+    (h : CPASection60_11B_DisclosureCompliant f)
+    (hbail : f.bailProceedings)
+    (htestify : f.accusedElectsToTestifyDuringBailProceedings) :
+    f.courtWarnsTestimonyMayBeUsedAtTrial ∧
+      f.bailTestimonyAdmissibleInSubsequentProceedings := by
+  exact (h.1 hbail).2.2.2.2.2.2.2.2.2.2.2.2.2.2.2 htestify
+
+theorem cpa_60_11b_wilful_noncompliance_triggers_offence
+    (f : CPASection60_11B_DisclosureFacts)
+    (h : CPASection60_11B_DisclosureCompliant f)
+    (hconduct :
+      f.wilfulFailureOrRefusalToDiscloseParagraphAInformation ∨
+        f.wilfulFurnishingOfFalseParagraphAInformation) :
+    f.paragraphDOffenceEstablished ∧
+      f.paragraphDMaximumImprisonmentMonths = 24 := by
+  exact h.2 hconduct
+
+end DomesticViolenceAct
