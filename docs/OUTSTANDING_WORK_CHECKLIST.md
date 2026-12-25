@@ -3215,3 +3215,8 @@ Run [51852488500](https://github.com/zharia/legal-za-domestic-violence-act/actio
 ### F — s 5B(11)(a) fourth proof correction (25 December 2026)
 
 Run [51852766212](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51852766212) passed module build but failed executable inventory on three proof discharges. Replaced broad simplification with direct predicate unfolding, extraction of the source-artifact equality, and explicit elimination of the unpaired optional response branch. Correction commit `ac9f2d6f2df9128146943003a8652e1755f89f44`; exact-head CI pending.
+
+
+### F — s 5B(11)(a) fifth proof correction (25 December 2026)
+
+Run [51852993777](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51852993777) passed the full Lean build but failed executable inventory on an unavailable tactic and one missing base source fixture unfolding. Corrected in `8a81628232df998c3e002f520cb24abf66597759`; exact-head CI pending.
