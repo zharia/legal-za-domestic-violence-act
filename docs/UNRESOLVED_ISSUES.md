@@ -1458,7 +1458,7 @@ The first identity-linked implementation used proposition-level list membership 
 **Disposition — RESOLVED (bounded s 5B consumer):** the event-level section 1 infrastructure join is accepted. This is only the s 5B(1)(b)(i) direction consumer, not a universal requirement for every electronic disclosure in the Act. ECA version/licensing evidence, actual provider capability, subscriber identity, authenticity and real-world event evidence remain external.
 
 
-## U-106 — Section 1 protection-order context predicate not consumed by section 8(1)
+## U-106 — Section 1 protection-order context predicate not consumed by section 8(1) — RESOLVED
 
 **Severity:** Medium  
 **Category:** A5 definition-to-operative-use / contextual status  
@@ -1469,6 +1469,6 @@ The first identity-linked implementation used proposition-level list membership 
 
 **Implementation in progress:** `DvaProtectionOrderDefinitionLink` / `DvaProtectionOrderDefinitionLinked` in `ProtectionOrders.lean` binds the context assessment to the same issued order identity. The interim route is s 5 context only; the final route is s 6 context and excludes interim status. `Section8WarrantProtectionOrderDefinitionLink` composes this with the existing s 8 court/warrant link and requires the warrant to refer to the same order. The contextual gate is conditional on the s 8 order-issued trigger. Source note: `source/section-1-protection-order-definition-section-8-warrant-link-2026-12-25.md`.
 
-**Regressions added:** valid interim and final routes; interim order rejected in s 6 context; assessment/order mismatch; warrant/order mismatch; no-order boundary. Exact-head full CI pending; do not close U-106 until executable model inventory passes.
+**Regressions accepted:** valid interim and final routes; interim order rejected in s 6 context; assessment/order mismatch; warrant/order mismatch; no-order boundary. Exact-head full CI passed for code head `36a60964ef9aff70bc590b887f956016fd6b1a8c` in [run 51830997026](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51830997026), including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
 
-**Boundary:** this is a bounded s 8(1) consumer. Other occurrences of “protection order” require their own contextual analysis. The model does not prove real-world issuance, service, authenticity or legal effect.
+**Disposition — RESOLVED (bounded s 8(1) consumer):** the section 1 context-sensitive protection-order definition is now consumed by the s 8(1) warrant route. Other occurrences of “protection order” require their own contextual analysis. The model does not prove real-world issuance, service, authenticity or legal effect.
