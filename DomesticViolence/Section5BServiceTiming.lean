@@ -887,7 +887,7 @@ example : Section5BFalseAffidavitOffence
     { actor := .serviceProvider
       affidavitRoute := .directionInformationAffidavitUnder5B1b
       affidavitContainsMateriallyFalseStatement := True } := by
-  rfl
+  simp [Section5BFalseAffidavitOffence]
 
 /-- The s 5B(3)(b) extension/cancellation application affidavit is a
 specified s 5B(11)(b) document route. -/
@@ -895,7 +895,7 @@ example : Section5BFalseAffidavitOffence
     { actor := .employee
       affidavitRoute := .extensionOrCancellationApplicationUnder5B3b
       affidavitContainsMateriallyFalseStatement := True } := by
-  rfl
+  simp [Section5BFalseAffidavitOffence]
 
 /-- The s 5B(6)(b) provider application affidavit is a specified
 s 5B(11)(b) document route. -/
@@ -903,7 +903,7 @@ example : Section5BFalseAffidavitOffence
     { actor := .serviceProvider
       affidavitRoute := .removalOrderVariationApplicationUnder5B6b
       affidavitContainsMateriallyFalseStatement := True } := by
-  rfl
+  simp [Section5BFalseAffidavitOffence]
 
 /-- The additional-evidence affidavit requested under s 5B(6)(c) is a
 separate specified s 5B(11)(b) document route. -/
@@ -911,7 +911,7 @@ example : Section5BFalseAffidavitOffence
     { actor := .employee
       affidavitRoute := .additionalEvidenceAffidavitUnder5B6c
       affidavitContainsMateriallyFalseStatement := True } := by
-  rfl
+  simp [Section5BFalseAffidavitOffence]
 
 /-- A statement that is not false in a material respect does not satisfy
 the s 5B(11)(b) offence predicate, regardless of the specified route. -/
@@ -919,7 +919,7 @@ example : ¬ Section5BFalseAffidavitOffence
     { actor := .serviceProvider
       affidavitRoute := .additionalEvidenceAffidavitUnder5B6c
       affidavitContainsMateriallyFalseStatement := False } := by
-  rfl
+  simp [Section5BFalseAffidavitOffence]
 
 /-- Section 5B(11)(c): non-compliance with the removal/disable-access order
 is a separate route, tied to the order recipient's provider/employee actor. -/
