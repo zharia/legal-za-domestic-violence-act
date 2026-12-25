@@ -3040,3 +3040,5 @@ Regulations 21–22 source provenance accepted at code head `1caef4276d7fd221c92
 The Regulation 23(3)(a) original-order wording remains separate from the complainant's certified-copy wording; the source model does not collapse them into a generic service rule. Exact-head CI pending.
 
 Regulation 23 source mismatch coverage expanded to include Form 29 route, issuing judicial officer, respondent return artifact and complainant intended recipient. Exact-head verification pending.
+
+The respondent service source proof retains the Regulation 23 respondent-absent hand-service actor restriction and now explicitly unfolds the authorised hand-service actor predicate. Verification pending.
