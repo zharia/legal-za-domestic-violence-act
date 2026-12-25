@@ -86,3 +86,8 @@ The amended s 18(1) aggravating alternatives refer to grievous bodily harm, a da
 Regression coverage accepts a family-member target, rejects a target satisfying none of the statutory alternatives, and rejects a target whose relationship evidence is relative to another complainant. The independent s 17(1)(a) offence class and the complainant-only weapon-threat route remain separately tested.
 
 **Source/version:** Act 14 of 2021 s 2 and s 23(a), GG 45824, 28 January 2022; relevant provisions commenced 14 April 2023 under Proclamation R.117, GG 48419. This is a consumer-link increment, not a new transcription or page-image pass.
+
+
+## Source-hierarchy qualification — trailing authorisation proviso (25 December 2026)
+
+The enacted s 18(1)(b)(ii) text places “unless authorised thereto, whether in general or in any specific case…” at the end of the weapon-threat subparagraph. The B1 hierarchy records this as a trailing qualifier within (ii), not as a sibling of the shared offence-scope clause. The source placement alone does not resolve whether the proviso also qualifies the earlier s 17(1)(a) alternative and the grievous-harm/dangerous-wound branch. The current `Section18DecisionPermitted` model applies authorisation to all `Section18ProtectedProsecution.Qualifies` cases. That is a broader reading and remains an explicit legal interpretation assumption under U-096. Do not silently treat the model as a definitive statement of the proviso's scope.
