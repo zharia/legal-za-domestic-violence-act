@@ -6801,3 +6801,8 @@ Validated the inserted “third party actor” definition at current working-tex
 ## 25 December 2026 — B1 section 1 third-party-actor hierarchy validated
 
 Validated the “third party actor” parent as an unnumbered definition with three cumulative labelled requirements: outsider status relative to the complainant; a respondent connection by conspiracy, procurement or use; and qualifying actor conduct. The third requirement contains two alternative subparagraphs—commission/alleged commission or aiding/alleged aiding. Within paragraph (b), conspiracy, procurement and use remain alternatives. The hierarchy is parent → cumulative (a)/(b)/(c) → alternative (c)(i)/(ii). The locator ledger already carried the validated parent disposition; the nested register and exact Gazette collation were reconciled. No Lean code or CI claim was added. Next section 1 parent candidate: “this Act”.
+
+
+## 25 December 2026 — B1 section 1 “this Act” definition parent validated
+
+Validated the retained “this Act” definition as one unnumbered parent with no labelled children. Its substantive meaning remains the inclusion of regulations. The 2021 replacement removes the original terminal full stop, supplies a semicolon and places “and” as the definition-list connective before the newly inserted “weapon” definition. The connective is not an additional condition within the definition. The s 1(2)(a)–(c) interpretation rules remain separate. Updated the B1 nested register, locator ledger and exact collation. No Lean code or CI claim was added. Next section 1 parent candidate: “weapon”.
