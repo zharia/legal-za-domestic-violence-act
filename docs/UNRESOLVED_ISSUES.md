@@ -1938,3 +1938,8 @@ Regulation 33 initial source packet passed exact-head CI `51861627601`. The tigh
 
 
 Regulation 33 source provenance and conditional related-order completeness are accepted by exact-head full CI `51861747009`.
+
+
+### Regulation 34 status
+
+The first financial-assistance source packet is implemented with an identity-bound case/party/service/order/cost/means chain. Evidence requirements are conditional on an order actually being made; the no-order path has explicit absent records. Exact-head CI pending for `51862045029`, `51862074653`, `51862113009`, `51862145834`.
