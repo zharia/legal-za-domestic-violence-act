@@ -4680,6 +4680,30 @@ example : ¬ Section17IdentityPublicationLinkedOffenceCommitted
     Section11VersionedPublicationProhibited,
     Section11DateBefore, section17IdentityPublicationLink]
 
+/-- A publication allegation cannot be established by a prohibited
+publication category alone: the linked publication event must actually occur. -/
+example : ¬ Section17IdentityPublicationLinkedOffenceCommitted
+    { section17IdentityPublicationLink with
+      publicationFacts := {
+        section17IdentityPublicationLink.publicationFacts with
+        publicationOccurs := False } } := by
+  simp [Section17IdentityPublicationLinkedOffenceCommitted,
+    Section17Subsection1OffenceCommitted,
+    Section11VersionedPublicationProhibited,
+    Section11DateBefore, section17IdentityPublicationLink]
+
+/-- The generic offence facts and the typed section 11 publication record
+must agree that a publication occurred. -/
+example : ¬ Section17IdentityPublicationLinkedOffenceCommitted
+    { section17IdentityPublicationLink with
+      facts := {
+        section17IdentityPublicationLink.facts with
+        publicationOccurs := False } } := by
+  simp [Section17IdentityPublicationLinkedOffenceCommitted,
+    Section17Subsection1OffenceCommitted,
+    Section11VersionedPublicationProhibited,
+    Section11DateBefore, section17IdentityPublicationLink]
+
 /-! ## Section 17(1)(c) — court-direction identity and version continuity -/
 
 def section17QualifiedDirectionLink : Section11VersionedCourtRestrictionLink :=
