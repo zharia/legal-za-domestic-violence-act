@@ -3118,3 +3118,6 @@ Regulation 30 `Regulation30ApplicationSourceEvidenceLinked` accepted by exact-he
 
 
 Regulation 33 conditional related-order provenance now requires document/artifact/register evidence only when the register contains a related order; absent-order cases remain absent. Three negative regressions added; exact-head CI pending (`51861747009` and follow-up).
+
+
+Regulation 33 initial source packet passed exact-head CI `51861627601`; the follow-up conditional related-order completeness refinement remains pending in `51861747009`.
