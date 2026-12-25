@@ -18858,6 +18858,72 @@ example : ¬ EconomicAbuseQualifies
   simp [EconomicAbuseQualifies, economicAbuseOtherBaseFacts]
 
 
+/-! ## Section 1: elder-abuse incorporation from the Older Persons Act -/
+
+/-- A male aged 65, abuse within a relationship of expected trust, harm,
+and a DVA domestic relationship satisfy the incorporated route. -/
+def elderAbuseBaseAbuseFacts : OlderPersonsActAbuseFacts :=
+  { conductOrLackOfAppropriateAction := True,
+    relationshipWhereTrustIsExpected := True,
+    causesHarmOrDistress := True,
+    likelyToCauseHarmOrDistress := False }
+
+def elderAbuseBaseFacts : ElderAbuseFacts :=
+  { olderPersonCategory := .male,
+    olderPersonAgeInYears := 65,
+    abuseFacts := elderAbuseBaseAbuseFacts,
+    occursWithinDomesticRelationship := True }
+
+example : ElderAbuseQualifies elderAbuseBaseFacts := by
+  simp [ElderAbuseQualifies, OlderPersonsActAbuseQualifies,
+    elderAbuseBaseFacts, elderAbuseBaseAbuseFacts,
+    olderPersonAgeDetermination]
+
+/-- The s 30(2) trust relationship is a separate cumulative condition. -/
+example : ¬ ElderAbuseQualifies
+    { elderAbuseBaseFacts with
+      abuseFacts := { elderAbuseBaseAbuseFacts with
+        relationshipWhereTrustIsExpected := False } } := by
+  simp [ElderAbuseQualifies, OlderPersonsActAbuseQualifies,
+    elderAbuseBaseFacts, elderAbuseBaseAbuseFacts,
+    olderPersonAgeDetermination]
+
+/-- Either actual harm/distress or likely harm/distress is required. -/
+example : ¬ ElderAbuseQualifies
+    { elderAbuseBaseFacts with
+      abuseFacts := { elderAbuseBaseAbuseFacts with
+        causesHarmOrDistress := False,
+        likelyToCauseHarmOrDistress := False } } := by
+  simp [ElderAbuseQualifies, OlderPersonsActAbuseQualifies,
+    elderAbuseBaseFacts, elderAbuseBaseAbuseFacts,
+    olderPersonAgeDetermination]
+
+/-- The DVA domestic-relationship condition is additional to the Older
+Persons Act relationship-of-trust condition. -/
+example : ¬ ElderAbuseQualifies
+    { elderAbuseBaseFacts with
+      occursWithinDomesticRelationship := False } := by
+  simp [ElderAbuseQualifies, OlderPersonsActAbuseQualifies,
+    elderAbuseBaseFacts, elderAbuseBaseAbuseFacts,
+    olderPersonAgeDetermination]
+
+/-- A male below the operative Older Persons Act threshold is excluded. -/
+example : ¬ ElderAbuseQualifies
+    { elderAbuseBaseFacts with olderPersonAgeInYears := 64 } := by
+  simp [ElderAbuseQualifies, OlderPersonsActAbuseQualifies,
+    elderAbuseBaseFacts, elderAbuseBaseAbuseFacts,
+    olderPersonAgeDetermination]
+
+/-- A category not specified by the current Older Persons Act definition
+remains undetermined rather than being assigned an invented age threshold. -/
+example : ¬ ElderAbuseQualifies
+    { elderAbuseBaseFacts with
+      olderPersonCategory := .notSpecifiedByCurrentDefinition } := by
+  simp [ElderAbuseQualifies, OlderPersonsActAbuseQualifies,
+    elderAbuseBaseFacts, elderAbuseBaseAbuseFacts,
+    olderPersonAgeDetermination]
+
+
 /-! ## Section 1: harassment and spiritual-abuse qualification -/
 
 /-- A compact false baseline keeps every mechanism's operative facts
