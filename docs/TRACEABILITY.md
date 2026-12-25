@@ -2479,3 +2479,7 @@ The class-specific protective-handling refinement was applied to the earlier dis
 ## Verification fixture declaration-order correction — 25 December 2026
 
 The first child/older-person class-link inventory attempt found that both new link fixtures referenced section18bTestOperationalContent before its declaration. Each class-link fixture now supplies its own explicit vulnerable-service record, avoiding a forward reference while retaining the same six positive class/service conditions. Exact-head CI pending.
+
+## Section 18B(2)(c) — adult class traceability (25 December 2026)
+
+Section18BAdultServiceClassDefinitionLinkedCompliant equates the adult service class with the complement of IsChild. The DVA child definition supplies the under-18 boundary; this is a derived interpretation exposed for review, not a separately enacted adult definition. Source: `source/section-18b-2-c-adult-service-class-definition-2026-12-25.md`. Exact-head full CI pending.

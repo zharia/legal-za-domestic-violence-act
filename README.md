@@ -1,4 +1,10 @@
-## Latest formalisation increment — section 18B(2)(a)–(b) class-specific protection (25 December 2026)
+## Latest formalisation increment — section 18B(2)(c) adult service-class boundary (25 December 2026)
+
+The adult service class now has an explicit definition link. Because the DVA separately defines a child as under 18 but does not separately define "adult" in this subsection, the model uses the complement of the child class and makes that interpretive step visible for review. Tests establish the age-18 boundary and exclude age 17. Exact-head full CI pending.
+
+Source note: [section 18B(2)(c) adult service-class definition](source/section-18b-2-c-adult-service-class-definition-2026-12-25.md).
+
+## Previous formalisation increment — section 18B(2)(a)–(b) class-specific protection (25 December 2026)
 
 The vulnerable-person service model now distinguishes the three service categories from the three corresponding protective-handling requirements. Directives must address children, complainants with disabilities and older complainants in both dimensions. A common policy may cover multiple classes; the model does not demand different procedures. Negative regressions reject omission of any class's protective-handling coverage. Exact-head full CI pending.
 

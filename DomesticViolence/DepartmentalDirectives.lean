@@ -379,6 +379,35 @@ structure Section18BAdultServices where
 def Section18BAdultServicesComplete (f : Section18BAdultServices) : Prop :=
   f.servicesForAdultComplainantSpecified
 
+/-- The Act does not separately define "adult" in s 18B(2)(c). This
+formalisation treats the adult service class as the complement of the DVA
+under-18 child class; the interpretive boundary remains visible for review. -/
+structure Section18BAdultServiceClassDefinitionLink where
+  services : Section18BAdultServices
+  classDefinition : Nat → Prop
+  classMatchesChildComplement :
+    ∀ age, classDefinition age ↔ ¬ IsChild age
+
+def Section18BAdultServiceClassDefinitionLinkedCompliant
+    (link : Section18BAdultServiceClassDefinitionLink) : Prop :=
+  Section18BAdultServicesComplete link.services ∧
+    (∀ age, link.classDefinition age ↔ ¬ IsChild age)
+
+theorem section18b_adult_service_class_includes_nonchild
+    (link : Section18BAdultServiceClassDefinitionLink)
+    (h : Section18BAdultServiceClassDefinitionLinkedCompliant link)
+    (age : Nat) (hAdult : ¬ IsChild age) :
+    link.classDefinition age :=
+  (h.2 age).2 hAdult
+
+theorem section18b_adult_service_class_excludes_child
+    (link : Section18BAdultServiceClassDefinitionLink)
+    (h : Section18BAdultServiceClassDefinitionLinkedCompliant link)
+    (age : Nat) (hChild : IsChild age) :
+    ¬ link.classDefinition age := by
+  intro hAdult
+  exact hChild ((h.2 age).1 hAdult)
+
 /-- Responder classes expressly named in s 18B(2)(d). -/
 inductive Section18BSceneResponder
   | sapsMember

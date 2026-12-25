@@ -12339,6 +12339,26 @@ example (f : Section18BOperationalContent)
     (h : Section18BOperationalContentComplete f) :
     Section18BDisciplineComplete f.discipline := h.2.2.2.2.2.2
 
+/-- The adult service category is modelled as the complement of the
+DVA child class; the boundary at age 18 is explicit. -/
+def section18bTestAdultServiceClassDefinitionLink :
+    Section18BAdultServiceClassDefinitionLink :=
+  { services := { servicesForAdultComplainantSpecified := True }
+    classDefinition := fun age => ¬ IsChild age
+    classMatchesChildComplement := fun _ => Iff.rfl }
+
+example : Section18BAdultServiceClassDefinitionLinkedCompliant
+    section18bTestAdultServiceClassDefinitionLink := by
+  simp [Section18BAdultServiceClassDefinitionLinkedCompliant,
+    section18bTestAdultServiceClassDefinitionLink,
+    Section18BAdultServicesComplete]
+
+example : section18bTestAdultServiceClassDefinitionLink.classDefinition 18 := by
+  simp [section18bTestAdultServiceClassDefinitionLink, IsChild]
+
+example : ¬ section18bTestAdultServiceClassDefinitionLink.classDefinition 17 := by
+  simp [section18bTestAdultServiceClassDefinitionLink, IsChild]
+
 /-- The child service class uses the DVA child definition. -/
 def section18bTestChildServiceClassDefinitionLink :
     Section18BChildServiceClassDefinitionLink :=
