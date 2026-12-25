@@ -30728,13 +30728,13 @@ def regulation24ValidAlternativeSource : Regulation24AlternativeServiceSourceEvi
     form40ArtifactIdentity := 24042
     form40ArtifactIdentityInICMSCapture := 24042
     form40ArtifactIdentityInRepository := 24042
-    form41DocumentIdentity := 24051
-    form41DocumentIdentityInRecord := 24051
+    form41DocumentIdentity := 2441
+    form41DocumentIdentityInRecord := 2441
     form41ArtifactIdentity := 24052
     form41ArtifactIdentityInICMSCapture := 24052
     form41ArtifactIdentityInRepository := 24052
-    form42DocumentIdentity := 24061
-    form42DocumentIdentityInCourtRecord := 24061
+    form42DocumentIdentity := 2442
+    form42DocumentIdentityInCourtRecord := 2442
     form42ArtifactIdentity := 24062
     form42ArtifactIdentityInCourtRecord := 24062
     requesterNotificationDocumentIdentity := 24071
