@@ -1,4 +1,9 @@
 
+## Latest B1 section 1 “third party actor” source hierarchy — 25 December 2026
+
+Validated the definition's nested hierarchy: three cumulative conditions (outsider status, respondent connection and qualifying actor conduct), with commission and aiding as alternative subparagraphs under the conduct condition. Conspiracy, procurement and use are alternatives within the respondent-connection limb. The nested register and Gazette collation now preserve the parent/child structure; the locator ledger already recorded it. No new Lean code or CI claim is made. See [the B1 source reconciliation](source/b1-primary-source-reconciliation-section-1-third-party-actor-2026-12-25.md).
+
+
 ## Latest B1 section 1 “social worker” source hierarchy — 25 December 2026
 
 Validated the inserted definition as one unnumbered parent requiring registration under s 17 of the Social Service Professions Act 1978. The external registration regime remains an evidence dependency, not a DVA subparagraph or an assumed personal fact. Updated the nested source-unit register, locator ledger and exact Gazette collation. No new Lean code or CI claim is made. See [the exact collation](source/section-1-new-definitions-social-worker-through-weapon-exact-collation.md).
