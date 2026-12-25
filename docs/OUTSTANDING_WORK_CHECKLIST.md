@@ -3271,3 +3271,13 @@ Run [51854539506](https://github.com/zharia/legal-za-domestic-violence-act/actio
 - [ ] Obtain exact-head CI for `e050f59d5a99223ac1a90ff1f1433d9f1c28b9ab`; full Lean build and executable inventory must pass.
 - [ ] Add negative regressions for wrong application, direction/provider, service event and relief mismatch.
 - [ ] Extend the s 5B(11)(a) documentary packet to carry this source join and the operative extension decision into the deadline assessment.
+
+
+### F — Form 19/Form 22 source mismatch regression expansion (26 December 2026)
+
+- [x] Wrong Form 22 source-artifact/court-record identity rejected.
+- [x] Wrong Form 19 application identity in court submission rejected.
+- [x] Wrong Form 22 service-return event identity rejected.
+- [x] Form 22 requested-relief mismatch rejected.
+- [ ] Exact-head CI for `e25ccebc8caf35d57144d4f3a5a0ec5cf4abb1a8` and executable inventory.
+- [ ] Add explicit wrong direction/provider and wrong outcome/application identity regressions if not already covered by the composite source-link negative suite.
