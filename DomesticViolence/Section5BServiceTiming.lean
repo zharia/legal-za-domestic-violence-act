@@ -338,6 +338,174 @@ theorem section5b_direction_and_service_share_provider
   exact h.2.1.2
 
 
+/-! ## Section 5B(3)-(4): same-direction provider application/decision lifecycle -/
+
+/-- The two application kinds are kept distinct: an extension request and a
+request to cancel the direction are not interchangeable. -/
+inductive Section5BProviderApplicationKind
+  | extension
+  | cancellation
+  deriving DecidableEq, Repr
+
+/-- Section 5B(4) outcomes are typed against the application kind. -/
+inductive Section5BProviderApplicationOutcome
+  | extensionGranted
+  | extensionRefused
+  | directionCancelled
+  | cancellationRefused
+  deriving DecidableEq, Repr
+
+/-- Correlate the provider application and the court's subsection (4)
+decision with the exact direction and completed service event. The explicit
+identities are correlation tokens, not proof of real-world authenticity. -/
+structure Section5BProviderApplicationDecisionIdentityLink where
+  response : Section5BServiceLinkedResponse
+  decision : Section5BProviderApplicationDecision
+  applicationKind : Section5BProviderApplicationKind
+  outcome : Section5BProviderApplicationOutcome
+  directionIdentity : Nat
+  serviceDirectionIdentity : Nat
+  applicationDirectionIdentity : Nat
+  decisionDirectionIdentity : Nat
+  providerIdentity : Nat
+  directedProviderIdentity : Nat
+  servedProviderIdentity : Nat
+  applicationProviderIdentity : Nat
+  decisionProviderIdentity : Nat
+  applicationIdentity : Nat
+  decisionApplicationIdentity : Nat
+  extensionApplicationMade : Prop
+  cancellationApplicationMade : Prop
+
+/-- A valid subsection (4) lifecycle preserves direction, service, provider
+and application identity. The outcome constructor must match the application
+kind. A granted extension or allowed cancellation must also satisfy the
+existing service-linked substantive gate; a refusal remains representable. -/
+def Section5BProviderApplicationDecisionIdentityLinked
+    (link : Section5BProviderApplicationDecisionIdentityLink) : Prop :=
+  Section5BDirectionServed link.response.serviceCompletion ∧
+    link.response.providerApplicationMadeInPrescribedMannerByAffidavitInPrescribedForm ∧
+    link.decision.providerApplicationReceived ∧
+    Section5BProviderApplicationDecisionCompliant link.decision ∧
+    link.directionIdentity = link.serviceDirectionIdentity ∧
+    link.directionIdentity = link.applicationDirectionIdentity ∧
+    link.directionIdentity = link.decisionDirectionIdentity ∧
+    link.providerIdentity = link.directedProviderIdentity ∧
+    link.providerIdentity = link.servedProviderIdentity ∧
+    link.providerIdentity = link.applicationProviderIdentity ∧
+    link.providerIdentity = link.decisionProviderIdentity ∧
+    link.applicationIdentity = link.decisionApplicationIdentity ∧
+    match link.applicationKind, link.outcome with
+    | .extension, .extensionGranted =>
+        link.extensionApplicationMade ∧
+          link.response.responseTiming.extensionGranted ∧
+          Section5BServiceLinkedExtensionPermitted link.response
+    | .extension, .extensionRefused =>
+        link.extensionApplicationMade ∧
+          ¬ link.response.responseTiming.extensionGranted
+    | .cancellation, .directionCancelled =>
+        link.cancellationApplicationMade ∧
+          link.response.responseTiming.cancellationRequested ∧
+          Section5BServiceLinkedCancellationPermitted link.response
+    | .cancellation, .cancellationRefused =>
+        link.cancellationApplicationMade ∧
+          link.response.responseTiming.cancellationRequested
+    | _, _ => False
+
+theorem section5b_provider_decision_requires_same_direction
+    (link : Section5BProviderApplicationDecisionIdentityLink)
+    (h : Section5BProviderApplicationDecisionIdentityLinked link) :
+    link.directionIdentity = link.applicationDirectionIdentity ∧
+      link.directionIdentity = link.decisionDirectionIdentity := by
+  exact ⟨h.2.2.2.2.2.1.2.1, h.2.2.2.2.2.1.2.2.1⟩
+
+theorem section5b_provider_decision_requires_same_application
+    (link : Section5BProviderApplicationDecisionIdentityLink)
+    (h : Section5BProviderApplicationDecisionIdentityLinked link) :
+    link.applicationIdentity = link.decisionApplicationIdentity :=
+  h.2.2.2.2.2.2.2.2.2.2.2.2.1
+
+/-- A positive extension application/decision fixture. -/
+def section5BExtensionDecisionFixture :
+    Section5BProviderApplicationDecisionIdentityLink where
+  response := section5BResponseFixture 6 True True True True
+  decision := {
+    providerApplicationReceived := True
+    courtConsidersApplication := True
+    courtRequestsAdditionalAffidavitEvidence := False
+    additionalEvidenceReceived := False
+    additionalEvidenceFormsPartOfRecord := False
+    courtDecidesApplication := True
+    providerInformedOfOutcomeInPrescribedForm := True
+    providerInformedOfOutcomeInPrescribedManner := True }
+  applicationKind := .extension
+  outcome := .extensionGranted
+  directionIdentity := 100
+  serviceDirectionIdentity := 100
+  applicationDirectionIdentity := 100
+  decisionDirectionIdentity := 100
+  providerIdentity := 20
+  directedProviderIdentity := 20
+  servedProviderIdentity := 20
+  applicationProviderIdentity := 20
+  decisionProviderIdentity := 20
+  applicationIdentity := 300
+  decisionApplicationIdentity := 300
+  extensionApplicationMade := True
+  cancellationApplicationMade := False
+
+example : Section5BProviderApplicationDecisionIdentityLinked
+    section5BExtensionDecisionFixture := by
+  simp [Section5BProviderApplicationDecisionIdentityLinked,
+    section5BExtensionDecisionFixture, section5BResponseFixture,
+    section5BDirectServiceFixture, Section5BDirectionServed,
+    Section5BDirectionServiceCompliant,
+    Section5BProviderApplicationDecisionCompliant,
+    Section5BServiceLinkedExtensionPermitted, Section5BExtensionPermitted]
+
+example : ¬ Section5BProviderApplicationDecisionIdentityLinked
+    { section5BExtensionDecisionFixture with
+      applicationDirectionIdentity := 101 } := by
+  simp [Section5BProviderApplicationDecisionIdentityLinked,
+    section5BExtensionDecisionFixture, section5BResponseFixture,
+    section5BDirectServiceFixture, Section5BDirectionServed,
+    Section5BDirectionServiceCompliant,
+    Section5BProviderApplicationDecisionCompliant,
+    Section5BServiceLinkedExtensionPermitted, Section5BExtensionPermitted]
+
+example : ¬ Section5BProviderApplicationDecisionIdentityLinked
+    { section5BExtensionDecisionFixture with
+      decisionApplicationIdentity := 301 } := by
+  simp [Section5BProviderApplicationDecisionIdentityLinked,
+    section5BExtensionDecisionFixture, section5BResponseFixture,
+    section5BDirectServiceFixture, Section5BDirectionServed,
+    Section5BDirectionServiceCompliant,
+    Section5BProviderApplicationDecisionCompliant,
+    Section5BServiceLinkedExtensionPermitted, Section5BExtensionPermitted]
+
+example : ¬ Section5BProviderApplicationDecisionIdentityLinked
+    { section5BExtensionDecisionFixture with
+      servedProviderIdentity := 21 } := by
+  simp [Section5BProviderApplicationDecisionIdentityLinked,
+    section5BExtensionDecisionFixture, section5BResponseFixture,
+    section5BDirectServiceFixture, Section5BDirectionServed,
+    Section5BDirectionServiceCompliant,
+    Section5BProviderApplicationDecisionCompliant,
+    Section5BServiceLinkedExtensionPermitted, Section5BExtensionPermitted]
+
+/-- An extension outcome cannot be used to label a cancellation application. -/
+example : ¬ Section5BProviderApplicationDecisionIdentityLinked
+    { section5BExtensionDecisionFixture with
+      applicationKind := .cancellation
+      outcome := .extensionGranted } := by
+  simp [Section5BProviderApplicationDecisionIdentityLinked,
+    section5BExtensionDecisionFixture, section5BResponseFixture,
+    section5BDirectServiceFixture, Section5BDirectionServed,
+    Section5BDirectionServiceCompliant,
+    Section5BProviderApplicationDecisionCompliant,
+    Section5BServiceLinkedExtensionPermitted, Section5BExtensionPermitted]
+
+
 /-! ## Section 5B(7)-(8): notification and provider-list identity continuity -/
 
 /-- The respondent notice must concern the same information item furnished
