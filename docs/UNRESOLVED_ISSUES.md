@@ -1993,3 +1993,6 @@ Regulation 21 no-change route passed exact-head CI `51865914090`. Regulation 22 
 
 
 Regulation 22 now explicitly models an order that has been issued but not yet paid; payment evidence and provenance must be absent until payment occurs. New regressions await exact-head CI (`49c6d7d88783b771e0b64898e02aec0db791eb24`, `98bfb46bbfc1250dc5ee5944793145591333c05f`).
+
+
+Regulation 22 no-refund source proof needed explicit unfolding of the composite join fixture. Corrected; exact-head CI pending for `517acdba197c4d3fd67440784fdb8059de3b2222`.
