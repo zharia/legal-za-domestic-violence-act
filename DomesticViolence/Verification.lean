@@ -28343,4 +28343,36 @@ example (facts : Section17VersionedAdultReportingOffenceFacts)
     decide
   · exact hOffence
 
+
+/-- The employee branch accepts the employee's own identity, links that
+employee to the relevant provider, and consequently selects the employee
+penalty profile rather than the provider's fine-only profile. -/
+example :
+    let facts : Section17VersionedECSPOffenceActorFacts := {
+      conductDate := ⟨2023,4,14⟩
+      actorRoute := {
+        offenceFacts := {
+          actor := .employee
+          failure := .failureToProvideRequiredInformationInTime
+          requiredInformationNotProvidedWithinFiveDaysOrExtension := True
+          materiallyFalseStatementInSpecifiedAffidavit := False
+          removalOrDisablingOrderNotCompliedWith := False
+          respondentNotNotifiedWithin48Hours := False }
+        actorIdentity := {
+          actor := .employee
+          actorIdentity := 99
+          relevantServiceProviderIdentity := 41
+          relevantEmployeeIdentity := 99
+          employingServiceProviderIdentity := 41 } } }
+    Section17VersionedECSPOffenceActorCommitted facts ∧
+      (Section17VersionedECSPOffencePenalty facts).imprisonmentMaximumMonths =
+        some 6 ∧
+      (Section17VersionedECSPOffencePenalty facts).fineMayBeImposed ∧
+      (Section17VersionedECSPOffencePenalty facts).bothFineAndImprisonmentMayBeImposed := by
+  simp [Section17VersionedECSPOffenceActorCommitted,
+    Section17Subsections2to4Applicable, Section17ECSPOffenceActorRouteLinked,
+    Section17ECSPOffenceCommitted, Section17ECSPActorIdentityLinked,
+    Section17VersionedECSPOffencePenalty, Section17_3PenaltyForActor,
+    LegalDateBefore]
+
 end DomesticViolenceAct
