@@ -25,4 +25,4 @@ These predicates do not authenticate age, recipient class, care responsibility o
 
 ## Disposition
 
-B1 wording and the identified direct functionary consumers are reconciled at this bounded scope. The original age/contact and functionary-consumer work remains accepted; the new protected-person referent refinement is a separate A5 increment and awaits exact-head CI. Continue the section 1 audit in enacted order; preserve the separate external-law and factual-evidence dependencies.
+B1 wording and the identified direct functionary consumers are reconciled at this bounded scope. The original age/contact and functionary-consumer work remains accepted; the new protected-person referent refinement is accepted by exact-head full CI [51807729837](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51807729837), including executable model inventory. See `source/section-1-care-giver-protected-person-class-link-2026-12-25.md`. Continue the section 1 audit in enacted order; preserve the separate external-law and factual-evidence dependencies.
