@@ -3341,3 +3341,12 @@ Regulations 21–22 regression coverage expansion:
 - [x] Wrong State-payment order/application, refund recipient/amount and payment ledger artifact rejected.
 - [x] A refund order without a payment record remains representable without claiming payment.
 - [ ] Exact-head CI for `7036e7d67937dcb8be80725019cff2b80fc8f400`.
+
+### F — s 5B extension/source verification corrections
+
+- [x] Correct extension duration statement to a maximum of five further ordinary court days.
+- [x] Unfold base Form 18 source evidence in the extension response-source proof.
+- [x] Unfold extension outcome fixture in Form 19/Form 22 source-chain proof.
+- [x] Unfold cancellation-state fixture in composite failure provenance proof.
+- [x] Use simplification for `ProviderInformationDeadline.Valid` examples.
+- [ ] Exact-head CI for `794f74bee7ea8337c172f8fc0b835d80d8d1574b` / run `51856743954`.
