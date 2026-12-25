@@ -1244,7 +1244,6 @@ def IntimidationQualifies (f : IntimidationFacts) : Prop :=
   IntimidationRouteQualifies f.route ∧
   f.intentToCompelLawfulActOrAbstention
 
-/-- The four enacted related-person-abuse routes in section 1(1). -/
 /-- Each related-person-abuse route carries its own event facts.
 Where the enacted paragraph says "or", the alternative harm modes remain
 disjunctive rather than being collapsed into a combined requirement. -/
