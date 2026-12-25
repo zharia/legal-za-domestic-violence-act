@@ -23983,6 +23983,71 @@ example : ¬ Section18AChangeLifecycleLinkedCompliant {
     Section18AClerkDirectivesCompliant,
     section18aTestOriginalDirectiveFacts]
 
+/- Section 18A(3) / R.3282 directive 9: bind the Act-level
+disciplinary requirement to the concrete clerk route in the instrument. -/
+
+def section18aTestDirective9ClerkRoute : R3282ClerkDisciplinaryDefinitionLink :=
+  { qualification := {
+      appointedUnderMagistratesCourtsActSection13 := True
+      isAssistantClerkSoAppointed := False }
+    facts := {
+      role := .clerkOfCourt
+      failedToComplyWithDirective := True
+      misconductConstituted := True
+      publicServiceRegulationsAndResolution2Applied := True }
+    sameClerkAsDirective9Actor := True }
+
+def section18aTestClerkDisciplineImplementationLink :
+    Section18AClerkDisciplineImplementationLink :=
+  { actDirectiveFacts := section18aTestOriginalDirectiveFacts
+    directive9ClerkRoute := section18aTestDirective9ClerkRoute
+    actDirectiveIdentity := 1800
+    directive9InstrumentIdentity := 1800
+    adequacyOfDirective9StepsForSection18A3 := True }
+
+example : Section18AClerkDisciplineImplementationLinkedCompliant
+    section18aTestClerkDisciplineImplementationLink := by
+  simp [Section18AClerkDisciplineImplementationLinkedCompliant,
+    Section18AClerkDirectivesCompliant,
+    R3282ClerkDisciplinaryDefinitionLinkedCompliant,
+    R3282DisciplinaryConsequence,
+    section18aTestClerkDisciplineImplementationLink,
+    section18aTestOriginalDirectiveFacts,
+    section18aTestDirective9ClerkRoute,
+    IsDvaClerkOfCourt]
+
+example (h : Section18AClerkDisciplineImplementationLinkedCompliant
+    section18aTestClerkDisciplineImplementationLink) :
+    section18aTestClerkDisciplineImplementationLink.directive9ClerkRoute.facts.misconductConstituted :=
+  (section18a_clerk_discipline_implementation_preserves_misconduct_consequence
+    section18aTestClerkDisciplineImplementationLink h
+    (by simp [section18aTestClerkDisciplineImplementationLink,
+      section18aTestDirective9ClerkRoute]))
+
+example : ¬ Section18AClerkDisciplineImplementationLinkedCompliant
+    { section18aTestClerkDisciplineImplementationLink with
+      directive9InstrumentIdentity := 1801 } := by
+  simp [Section18AClerkDisciplineImplementationLinkedCompliant,
+    Section18AClerkDirectivesCompliant,
+    R3282ClerkDisciplinaryDefinitionLinkedCompliant,
+    R3282DisciplinaryConsequence,
+    section18aTestClerkDisciplineImplementationLink,
+    section18aTestOriginalDirectiveFacts,
+    section18aTestDirective9ClerkRoute,
+    IsDvaClerkOfCourt]
+
+example : ¬ Section18AClerkDisciplineImplementationLinkedCompliant
+    { section18aTestClerkDisciplineImplementationLink with
+      adequacyOfDirective9StepsForSection18A3 := False } := by
+  simp [Section18AClerkDisciplineImplementationLinkedCompliant,
+    Section18AClerkDirectivesCompliant,
+    R3282ClerkDisciplinaryDefinitionLinkedCompliant,
+    R3282DisciplinaryConsequence,
+    section18aTestClerkDisciplineImplementationLink,
+    section18aTestOriginalDirectiveFacts,
+    section18aTestDirective9ClerkRoute,
+    IsDvaClerkOfCourt]
+
 /- Sections 2A(3) and 2B(3): report-specific protection identity regressions. -/
 
 example (report : Section2AReportFacts) (protection : ReportingProtectionFacts)
