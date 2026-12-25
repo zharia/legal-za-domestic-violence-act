@@ -82,3 +82,6 @@ A separate source-to-model review found a polarity error in `Section3NoOrderOrPe
 Added regressions for both single-absence cases: no order despite a pending application, and an issued order despite no pending application. A further fixture verifies that the trigger is false only when an order exists and an application is pending. This change is based on the express “or” in Act 14 of 2021 s 5's substituted s 3(3)(b), GG 45824, printed pp. 20–21. See the official Act: https://www.justice.gov.za/legislation/acts/2021-014.pdf.
 
 **Verification:** exact-head full CI pending for code head `1dbccb481849e01c9ba4af7944a64ec79c43046e`.
+
+
+The B1 nested-source-unit register row `DVA:s-3:L704:b` has also been updated to state the express disjunction and point to `Section3NoOrderOrPendingApplication`.
