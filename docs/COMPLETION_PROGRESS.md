@@ -7648,3 +7648,8 @@ Extended the provider-list publication chain to identify the Communications DG a
 ### Regulation 22 source provenance — accepted
 
 Exact-head full CI [51866879550](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51866879550) and [51866913659](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51866913659) passed. This verifies the optional Form 28 source packet, explicit no-order absence, separate no-refund-to-State route, order-issued/not-yet-paid route, and actual payment record/artifact/transaction identity requirements, including negative source-substitution and incomplete-payment regressions. Regulation 22 source-provenance increment is accepted at these heads; later Regulation 21 website-authority refinement remains pending.
+
+
+### Regulation 21 publication capture identity — 26 December 2026
+
+Extended the publication chain one step further: the archived publication capture must identify the exact website whose owner is linked to the Communications DG. Added a negative regression rejecting a capture associated with another website. Predicate commit `4428f28693913f682d3348e7cb0e6284bc8b6c3c`; fixture/test commit `7e4b4069f16b872b4825ecff855d26effa9d5d9a`; exact-head CI pending.
