@@ -58,3 +58,8 @@ The first full CI attempt for the new supported-basis predicates built the main 
 ## Verification repair — verification projections (25 December 2026)
 
 The corrected module theorem proofs exposed the same changed-conjunction issue in two older `Verification.lean` projection examples: the s 3(1) example omitted the new supported-basis component, and the s 3(2) example expected the former shorter theorem result. Both examples now expose the supported-basis proposition; the discretionary example uses explicit conjunction destructuring. Correction commit: `9560d11a52c45f158481dbf9ac8fba45cc688edd`. Exact-head CI pending.
+
+
+## Actor-route boundary clarification (25 December 2026)
+
+The cross-record structure is named for the arrest provisions, but `Section3MayArrest` and `Section3MustArrest` encode the legal circumstances authorising or requiring arrest; they are not evidence that an arrest was actually effected. Section 3(3) refers to a peace officer contemplated in subsection (1) or (2), so the join identifies the officer through those statutory circumstances and binds the responding assistance to the same incident. The model does not require proof of a completed arrest. The code comment in `WholeAct.lean` now states this boundary expressly. The official consolidated text and Act 14 of 2021 s 5 support the distinction between the two arrest routes and the cross-reference in subsection (3).
