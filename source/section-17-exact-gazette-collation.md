@@ -163,3 +163,8 @@ Exact-head full CI [51763297068](https://github.com/zharia/legal-za-domestic-vio
 ## Original Act 116/1998 section 17 historical collation — 25 December 2026
 
 Added `section-17-original-act-gazette-collation-2026-12-25.md` using the Parliament-hosted Gazette PDF, GG 19537, printed p. 18. It records the original unnumbered s 17 structure, paragraphs (a)–(d), original five-year/two-year penalty classes without repeat bands, and the affidavit-only paragraph (d). It also preserves the source wording “referred to section 8(4)(a)” rather than silently importing the “referred to in” wording from the Act 14 replacement. The Act 15 declaration alternative is kept as a separate 2024 overlay. This is a focused historical collation, not an Act-wide redline.
+
+
+## Latest repository-head verification — 25 December 2026
+
+The current `main` head `04123e190eef5c64dd6118975e78ad769daa2f70` passed full CI [51763821950](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51763821950), including whitespace validation, proof-hole scan, Lake workspace resolution, full Lean build and executable model inventory. This run includes the consolidated section 17 source note, the original 1998 Gazette collation and the corrected B2 AR-004/AR-006 status summary.
