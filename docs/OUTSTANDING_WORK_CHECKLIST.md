@@ -2328,3 +2328,7 @@ Section18BDisabilityServiceClassDefinitionLink binds the aggregate s 18B(2)(a)�
 ## Disability predicate and consumer regression correction — 25 December 2026
 
 The first disability increment's Lean build exposed an incomplete simplification and malformed nested record separators in the new protected-person regression cases. The proof list now unfolds IsDvaDisability, and the nested DisabilityStatus records use explicit field separators. The next exact-head CI is the acceptance gate; no pass is claimed until the executable model inventory succeeds.
+
+## Disability regression fixture refinement — 25 December 2026
+
+The remaining executable-inventory failure came from nested DisabilityStatus literals inside Option-valued test records. Those fixtures are now named top-level DisabilityStatus values and passed by identity, removing parser ambiguity while retaining the same positive/negative conditions. Exact-head CI pending.
