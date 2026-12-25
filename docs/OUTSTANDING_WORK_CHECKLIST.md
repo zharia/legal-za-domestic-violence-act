@@ -3741,3 +3741,8 @@ Add a source-evidence layer that separately identifies the Form 34 affidavit and
 - [x] Remove Reg 22 no-refund forward reference by declaring a source-specific join fixture before its source tests.
 - [x] Use that fixture in both positive and negative no-refund proofs.
 - [ ] Exact-head CI for `2d9eb7a51269407348d7e5020db35952a1f085eb` and `1acf0ca678d8dd276c6574766f14f9c57602bcda`.
+
+
+- [x] Bind Regulation 21 publication website owner to Communications DG identity.
+- [x] Reject substituted website-owner identity.
+- [ ] Exact-head CI for `8d491608501cecb6831bd971e431e3944f8c3aff` and `24ea60cddd7ce4c5d301dde2e4cfc935b950c33c`.
