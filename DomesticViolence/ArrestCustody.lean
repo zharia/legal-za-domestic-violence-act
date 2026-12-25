@@ -238,6 +238,86 @@ def CPA50FirstAppearanceCompliant
 /-- CPA s 50(1)(c) and s 50(3): recognised pre-court release routes.
 The substantive requirements of CPA ss 56, 59, 59A and 72 remain separate
 external procedures. -/
+/-! ## CPA s 59: police-bail eligibility and procedure -/
+
+structure CPA59PoliceBailFacts where
+  accusedIdentity : Nat
+  policeBailGranted : Prop
+  offenceInSchedule2PartIIOrIII : Prop
+  offenceAgainstPersonInDomesticRelationship : Prop
+  offenceUnderDVASection17_1a : Prop
+  offenceUnderPHASection18_1a : Prop
+  offenceUnderLawCriminalisingProtectiveOrderContravention : Prop
+  policeOfficialAtLeastNonCommissionedOfficer : Prop
+  consultationWithInvestigatingOfficer : Prop
+  bailSumDetermined : Prop
+  bailSumDeposited : Prop
+  recognizanceCompletedAndHandedToAccused : Prop
+  receiptForDepositProvided : Prop
+  offenceAndTrialPlaceDateTimeRecorded : Prop
+  duplicateRecognizanceForwardedForthwithToClerk : Prop
+
+def CPA59PoliceBailStatutoryExclusion
+    (f : CPA59PoliceBailFacts) : Prop :=
+  f.offenceInSchedule2PartIIOrIII ∨
+    f.offenceAgainstPersonInDomesticRelationship ∨
+    f.offenceUnderDVASection17_1a ∨
+    f.offenceUnderPHASection18_1a ∨
+    f.offenceUnderLawCriminalisingProtectiveOrderContravention
+
+def CPA59PoliceBailCompliant (f : CPA59PoliceBailFacts) : Prop :=
+  f.policeBailGranted →
+    (¬ CPA59PoliceBailStatutoryExclusion f ∧
+      f.policeOfficialAtLeastNonCommissionedOfficer ∧
+      f.consultationWithInvestigatingOfficer ∧
+      f.bailSumDetermined ∧
+      f.bailSumDeposited ∧
+      f.recognizanceCompletedAndHandedToAccused ∧
+      f.receiptForDepositProvided ∧
+      f.offenceAndTrialPlaceDateTimeRecorded ∧
+      f.duplicateRecognizanceForwardedForthwithToClerk)
+
+/-! ## CPA s 59A: prosecutor-authorised bail and DVA exclusions -/
+
+structure CPA59AProsecutorBailFacts where
+  accusedIdentity : Nat
+  prosecutorBailGranted : Prop
+  offenceInSchedule7 : Prop
+  authorisedByDPPOrProsecutorAuthorisedInWriting : Prop
+  consultationWithInvestigatingOfficer : Prop
+  offenceAgainstPersonInDomesticRelationship : Prop
+  offenceUnderDVASection17_1a : Prop
+  offenceUnderPHASection18_1a : Prop
+  offenceUnderLawCriminalisingProtectiveOrderContravention : Prop
+  releaseByPaymentOrGuarantee : Prop
+  reasonableConditionsImposed : Prop
+  appearsOnFirstCourtDayAtDeterminedCourtAndTime : Prop
+  courtExtendedOrAmendedOrAddedConditions : Prop
+  courtConsideredBailApplicationUnderSection60 : Prop
+  bailProceedingsRecordedInFull : Prop
+  bailTreatedAsSection60BailForPurposesOfAct : Prop
+
+def CPA59AProsecutorBailStatutoryExclusion
+    (f : CPA59AProsecutorBailFacts) : Prop :=
+  f.offenceAgainstPersonInDomesticRelationship ∨
+    f.offenceUnderDVASection17_1a ∨
+    f.offenceUnderPHASection18_1a ∨
+    f.offenceUnderLawCriminalisingProtectiveOrderContravention
+
+def CPA59AProsecutorBailCompliant
+    (f : CPA59AProsecutorBailFacts) : Prop :=
+  f.prosecutorBailGranted →
+    (f.offenceInSchedule7 ∧
+      f.authorisedByDPPOrProsecutorAuthorisedInWriting ∧
+      f.consultationWithInvestigatingOfficer ∧
+      ¬ CPA59AProsecutorBailStatutoryExclusion f ∧
+      (f.releaseByPaymentOrGuarantee ∨ f.reasonableConditionsImposed) ∧
+      f.appearsOnFirstCourtDayAtDeterminedCourtAndTime ∧
+      (f.courtExtendedOrAmendedOrAddedConditions ∨
+        f.courtConsideredBailApplicationUnderSection60) ∧
+      f.bailProceedingsRecordedInFull ∧
+      f.bailTreatedAsSection60BailForPurposesOfAct)
+
 inductive CPA50EarlyReleaseBasis
   | noChargeToBeBrought
   | bailUnderSection59
@@ -312,6 +392,8 @@ structure CPA50PostArrestProcedureFacts where
   earlyReleaseBasis : Option CPA50EarlyReleaseBasis
   schedule6Forum : CPA50Schedule6BailForumFacts
   bailPostponement : CPA50BailPostponementFacts
+  section59PoliceBail : CPA59PoliceBailFacts
+  section59AProsecutorBail : CPA59AProsecutorBailFacts
   courtDeadline : CPA50CourtAppearanceDeadlineFacts
   firstAppearance : CPA50FirstAppearanceFacts
 
@@ -321,6 +403,16 @@ def CPA50PostArrestProcedureCompliant
     (f.releasedBeforeCourt →
       ∃ basis, f.earlyReleaseBasis = some basis) ∧
     (¬ f.releasedBeforeCourt → f.earlyReleaseBasis = none) ∧
+    (f.earlyReleaseBasis = some .bailUnderSection59 →
+      (f.section59PoliceBail.policeBailGranted ∧
+        f.section59PoliceBail.accusedIdentity =
+          f.initial.arrestedPersonIdentity ∧
+        CPA59PoliceBailCompliant f.section59PoliceBail)) ∧
+    (f.earlyReleaseBasis = some .bailUnderSection59A →
+      (f.section59AProsecutorBail.prosecutorBailGranted ∧
+        f.section59AProsecutorBail.accusedIdentity =
+          f.initial.arrestedPersonIdentity ∧
+        CPA59AProsecutorBailCompliant f.section59AProsecutorBail)) ∧
     CPA50Schedule6BailForumCompliant f.schedule6Forum ∧
     CPA50BailPostponementCompliant f.bailPostponement ∧
     (¬ f.releasedBeforeCourt →
