@@ -6969,3 +6969,6 @@ Added explicit calendar evidence for the s 5B response clock. The new count excl
 
 
 **Calendar-core verification — 25 December 2026:** exact-head full CI [51833471142](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51833471142) passed for the ordinary-court-day calendar model at code head `29a212d2c53b07d40e1952cf7ae8b6fae34f71f8`. The count and evidence model compiled and the executable inventory passed. The next refinement tightens the s 17(3) projection so that the offence route can only consume a calendar-verified response assessment; weekend-specific and explicit offence-projection regressions are awaiting exact-head CI.
+
+
+**Calendar/offence integration acceptance — 25 December 2026:** exact-head full CI [51833766013](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51833766013) passed for code head `55b0ee3ee3ddfd0ab0fb3706e3bac44d22d2e9b6`. The s 5B(11)(a) → s 17(3) offence projection now requires a calendar-verified failure assessment; the abstract scalar clock alone can no longer project into the offence interface. Weekend exclusion, service-date boundary, holiday/closure exclusion, date-order and same-direction/service-event tests are included. U-028 remains open for authoritative calendar provenance and the wider source/form/provider-list/service/costs scenario audit.
