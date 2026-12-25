@@ -1,4 +1,5 @@
 import DomesticViolence.ElectronicCommunications
+import DomesticViolence.RegulationSemantics
 
 namespace DomesticViolenceAct
 
@@ -924,7 +925,7 @@ def Section5BFalseAffidavitRouteContext.providerIdentity :
   | .directionInformation _ _ provider => provider
   | .extensionCancellation _ _ _ provider => provider
   | .removalOrderChallenge _ _ _ provider => provider
-  | .additionalEvidence _ _ _ provider => provider
+  | .additionalEvidence _ _ _ _ provider => provider
 
 def Section5BFalseAffidavitContextMatchesRoute
     (route : Section5BFalseAffidavitRoute)
@@ -980,6 +981,30 @@ def Section5BFalseAffidavitDocumentIdentityLinked
     (match link.context with
       | .additionalEvidence .. => link.additionalEvidenceFormsPartOfRecord
       | _ => True)
+
+/-- Direct source-record join for the s 5B(11)(b) affidavit under
+subsection (6)(c). The affidavit's own document/deponent identity is joined
+to the Form 25 request and Form 26 provider affidavit, including the
+Regulation 32 service event. This establishes record continuity, not the
+truth of the affidavit or its admissibility. -/
+def Section5BAdditionalEvidenceAffidavitSourceLinked
+    (affidavit : Section5BFalseAffidavitDocumentIdentityLink)
+    (source : Regulation20AdditionalEvidenceTo32ServiceJoin) : Prop :=
+  Section5BFalseAffidavitDocumentIdentityLinked affidavit ∧
+  Regulation20AdditionalEvidenceTo32ServiceJoinCompliant source ∧
+  (match affidavit.context with
+    | .additionalEvidence removalOrder challenge request serviceEvent provider =>
+        affidavit.assessment.affidavitRoute =
+          .additionalEvidenceAffidavitUnder5B6c ∧
+        removalOrder = source.identityLink.removalOrderIdentity ∧
+        challenge = source.identityLink.challengeIdentity ∧
+        request = source.identityLink.requestIdentity ∧
+        serviceEvent = source.identityLink.serviceEventIdentity ∧
+        provider = source.identityLink.providerIdentityInChallenge ∧
+        affidavit.affidavitIdentity = source.identityLink.providerAffidavitIdentity ∧
+        affidavit.deponentIdentity =
+          source.identityLink.providerAffidavitDeponentIdentity
+    | _ => False)
 
 def section5BFalseAffidavitSection17OffenceFacts
     (link : Section5BFalseAffidavitDocumentIdentityLink) :
@@ -1060,7 +1085,7 @@ def section5BFalseAffidavitAdditionalEvidenceProvenanceFixture :
         actor := .employee
         affidavitRoute := .additionalEvidenceAffidavitUnder5B6c
         affidavitContainsMateriallyFalseStatement := True }
-      context := .additionalEvidence 401 2401 2501 501
+      context := .additionalEvidence 2301 2401 2501 820 501
       contextInAffidavit := .additionalEvidence 401 2401 2501 501
       contextInCourtRecord := .additionalEvidence 401 2401 2501 501
       affidavitIdentity := 7004
