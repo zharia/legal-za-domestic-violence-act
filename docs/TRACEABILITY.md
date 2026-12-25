@@ -3021,3 +3021,5 @@ Additional Regulation 21 negative coverage rejects list-version, publisher, reci
 s 5B extension verification now states the actual maximum of five further ordinary court days rather than an exact five-day duration. The Form 18 source fixture, Form 19/Form 22 decision fixture and cancellation-state equivalence have explicit reductions in their proofs. Exact-head verification pending at `794f74bee7ea8337c172f8fc0b835d80d8d1574b`.
 
 The extension duration proposition now preserves both statutory conditions: a positive further period no greater than five ordinary court days. The day-eight failure and source-linked cancellation-state proofs explicitly reduce the calendar-verified failure fixture. Exact-head CI pending.
+
+Regulation 21 source evidence now has both conditional branches: a changed-particulars notice with source provenance, and an explicit no-notice state when no particulars changed. Publication and distribution evidence remain mandatory in either case.
