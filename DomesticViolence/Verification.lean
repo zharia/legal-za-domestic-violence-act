@@ -30470,11 +30470,11 @@ example : ¬ Section3ConstitutionalDetentionRightsLinkedCompliant
 
 /-- CPA s 50(2) ordinary court hours include 09:00. -/
 example : CPA50WithinOrdinaryCourtHours 540 := by
-  decide
+  simp [CPA50WithinOrdinaryCourtHours]
 
 /-- CPA s 50(2) ordinary court hours end before 16:00. -/
 example : ¬ CPA50WithinOrdinaryCourtHours 960 := by
-  norm_num [CPA50WithinOrdinaryCourtHours]
+  simp [CPA50WithinOrdinaryCourtHours]
 
 /-- A 48-hour appearance limit does not displace the separate requirement
 to act as soon as reasonably possible. -/
