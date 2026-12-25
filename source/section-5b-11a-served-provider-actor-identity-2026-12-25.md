@@ -51,3 +51,8 @@ This increment's optional response record is the Regulation 16/Form 18 filing. I
 ### Third verification correction — 25 December 2026
 
 Run [51852488500](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51852488500) passed the module build but failed executable inventory on the in-person mode source branch, a negative event proof, and an unpaired optional-response proof missing its introduction. Corrected by unfolding the base Reg 15 fixture, reducing the event mismatch directly, and introducing/eliminating the option-pair hypothesis. Correction commit `75bba3a3be2cd5d3f5a3aa3fded302cbffb12208`; exact-head CI [51852766212](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51852766212) running.
+
+
+### Fourth verification correction — 25 December 2026
+
+Run [51852766212](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51852766212) passed the module build but failed executable inventory on direct proof discharge for the event mismatch, source-artifact mismatch and unpaired response pair. Rewrote those regressions to unfold the predicates, extract the exact equality/option proposition and eliminate the contradiction. Correction commit `ac9f2d6f2df9128146943003a8652e1755f89f44`; exact-head CI pending.
