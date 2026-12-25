@@ -6249,3 +6249,8 @@ The integrated directive model now requires four cumulative s 18B(1) components:
 ## Section 18B(3) discipline proof-script repair — 25 December 2026
 
 The rerun of the earlier discipline-fixture commit identified the precise remaining Lean error: the positive finite-route proof's `simp` already discharged the goal, leaving a trailing `decide` with no goals. The redundant tactic is removed. This is a proof-script correction only; the two actor labels and adequate-steps requirements are unchanged. The subsequent section 18B(1) purpose-boundary increment is independently committed and awaits exact-head verification.
+
+
+## Section 18B(1) purpose-model declaration-boundary repair — 25 December 2026
+
+The first purpose-boundary CI run found that the source replacement had left the superseded integrated-compliance declaration appended after the new theorem set. The Lean parser therefore encountered duplicate declarations. The obsolete tail is removed; the new purpose-bearing record and its integrated identity link remain the sole declarations. This is a structural source repair, not a change to statutory meaning. The separate discipline proof's redundant tactic has also been removed. Exact-head full CI pending.
