@@ -34465,6 +34465,7 @@ theorem section5BFailureToFurnishForm18ResponseTimelinessLinked :
   simp [Section5BProviderResponseTimelinessLinked,
     Section5BProviderResponseWithinApplicablePeriod,
     section5BFailureToFurnishIdentityFixture,
+    section5BCalendarVerifiedFailureFixture,
     section5BFailureToFurnishForm18ResponseSource,
     section5BCalendarFixture,
     Section5BServiceLinkedExtensionPermitted,
