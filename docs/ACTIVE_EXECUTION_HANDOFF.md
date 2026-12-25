@@ -1681,3 +1681,6 @@ Regulation 22 now distinguishes an issued refund order from actual payment: the 
 
 
 Regulation 22 no-refund proof correction: explicitly unfold the composite `regulation22NoRefundToState` fixture before simplifying the evidence predicate. This addresses proof reduction, not a change to legal semantics. Commit `517acdba197c4d3fd67440784fdb8059de3b2222`; exact-head CI pending.
+
+
+Regulation 22 actual refund-payment evidence now requires a transaction identity as well as a record and artifact. The transaction reference must be absent on no-payment and not-yet-paid routes. Positive/negative fixtures updated; exact-head CI pending for `80238eed1215cabbd4f24d6d12806d4b3aa1625e`, `a9a47d686c03c15933f19adf57269f7eb9184920`, `a17512440df84cad848c1c116397da7dcdcb21b3`.
