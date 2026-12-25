@@ -1253,3 +1253,14 @@ The new shelter governance predicate adds a designated-class membership conjunct
 ## Section 18B shelter coverage predicate refinement (25 December 2026)
 
 The first identity-linked implementation used proposition-level list membership inside Boolean list folds; Lean could not synthesize the required decidability for the record expressions. The coverage predicates now use explicit Boolean pairwise identity comparisons using Nat equality with List.any/List.all. The substantive contract is unchanged: every standard and minimum-condition record must correspond to a declared shelter/scope pair, and every declared pair must have at least one record of each kind. Additional regressions reject cross-shelter substitution and orphan standards, alongside the existing missing-record, mismatched-scope, unspecified-content and non-designated-shelter cases. Exact-head full CI pending.
+
+
+## B1 and semantic issues retained open — 25 December 2026
+
+- **U-078:** the scope of the trailing belief clause in harassment paragraph (a) remains an explicit model parameter; no definitive construction is selected pending independent legal interpretation.
+- Emotional/verbal/psychological abuse: source children (a)–(h) are reconciled, but their individual qualifiers are not yet represented as typed evidence annotations. The “including” list remains non-exhaustive.
+- Electronic communications: payload openness is modelled, but each disclosure event is not yet identity-joined to a particular qualifying network, service and provider. ECA version and licensing/exemption evidence remain E2 work.
+- Emergency monetary relief: the assessment date for child/older-person beneficiary status during pending maintenance proceedings remains for legal review.
+- Older Persons Act: the 2025 age-definition and s 30(3) amendments are not imported before commencement; commencement monitoring remains open.
+- Educator and electronic communications infrastructure: incorporated education-statute/ECA currency and actual institution/provider status remain external-source obligations.
+- Combined code head `31970306031d3bcffc6f8839b4a9d4382f65623f` remains unaccepted pending full CI run 51770442140.
