@@ -6685,3 +6685,8 @@ Refined the offence consequence to represent both statutory penalty alternatives
 ### Verification correction — CPA s 60(11B) module (25 December 2026)
 
 The first exact-head run for the legacy-consistency refinement failed during aggregate inventory because two Lean documentation comments were adjacent before a declaration; the Lean build step itself had passed. The comment boundary was corrected. The subsequent exact-head run [51806497418](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51806497418) for `06bc57c7e037dadaaa9608f871010173152eb363` has passed whitespace checks, proof-hole scan, Lake resolution and the full Lean build; executable model inventory remains in progress. Do not mark the increment closed until that final step succeeds.
+
+
+### Regression audit correction — CPA s 60(11B) expanded conditional limbs (25 December 2026)
+
+The exact-head workflow exposed stale positional proof destructuring after the predicate gained three additional order-state consistency implications. The projection theorems have been updated to destructure the full 20-part conjunction. It also exposed a boundary fixture that marked a PHA order as still in force while simultaneously setting the issued-order fact to false; the fixture now clears both facts. These were test/proof-shape defects, not changes to the statutory interpretation. Corrected code head: `4ce238c4716e03617c3e097795e844bfed23ccac`; exact-head CI pending. Earlier workflow [51806420224](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51806420224) had a successful Lean build but failed the inventory because of these projection/fixture errors.
