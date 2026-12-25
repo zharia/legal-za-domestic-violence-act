@@ -2909,3 +2909,12 @@ The `.complainant` recipient route now requires a same-identity `ComplainantDefi
 ## A5 — Section 19(1)(c) older-person recipient definition link (25 December 2026)
 
 The `.olderPerson` recipient route now requires an `OlderPersonStatus` with `qualifiesUnderOlderPersonsAct` and evidence identity equal to `recipientIdentity`. No numeric age threshold is invented. Regressions cover same-recipient positive status, missing evidence, identity mismatch and failed external qualification. **Accepted:** exact-head full CI [51818130657](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51818130657) passed for code head `dad668ae702cd64e23065947212df25ee9a6f354`, including executable model inventory. U-099 closed; external Older Persons Act qualification remains a bounded external interface.
+
+
+## A5 — Section 1 “court” definition → section 6 judicial decisions (25 December 2026)
+
+`Section6FinalOrderCourtDefinitionLink` now binds the proceeding court, decision court and qualification record for s 6(1), (1A), (2), (2A), (2B), (3)(b) and (4), conditionally on each relevant judicial event. Administrative clerk/service/capture duties in s 6(5)–(6) remain distinct. **Accepted:** exact-head full CI [51683788876](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51683788876) passed for combined code head `fdb3d62d27d9795148f1541ac836620563b8da0c`, including executable model inventory. The identified s 6 court-definition consumer set is closed; broader A5 remains open.
+
+## A5 — Section 3A supported evidence and assessment sufficiency (25 December 2026)
+
+`Section3AMayEnter` requires a determined, SAPS-member-attributed reasonable-suspicion assessment with identified source, contemporaneously available facts and relevant-factor consideration. If force is used, refusal, resistance, a determined supported necessity assessment and SAPS-member attribution are additionally required; no-force entry does not acquire a necessity gate. Positive supported-force, no-force boundary and unsupported-basis negative regressions passed exact-head full CI [51683788876](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51683788876). U-090 is resolved for this bounded model; National Instruction source/version and legal-hierarchy review remain open.
