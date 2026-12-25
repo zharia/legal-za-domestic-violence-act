@@ -1016,3 +1016,17 @@ The model binds record identities and supplied qualification evidence; it does n
 **B1 source-parent increment — section 1 “clerk of the court”, 25 December 2026:** the unnumbered parent DVA:s1-def:L117:clerk-of-the-court is validated against the existing historical identity ledger and current 52-term sequence. The assistant-clerk inclusion is part of the same parent; no B1 child unit or locator count is invented. The appointment-based definition is unchanged by Act 31/2008 item 1 and retained without substantive amendment marking in Act 14/2021 s 2. Source note: source/b1-primary-source-reconciliation-section-1-clerk-of-the-court-2026-12-25.md. This does not close the remaining A1/B1/A5 work.
 
 **A5 consumer increment — s 5 capture branches (25 December 2026):** The three section 5 capture events are now separately linked to the defined term: s 5(3)(c) interim-order capture, s 5(4)(c) no-interim return-of-service capture, and s 5(5)(b) anticipated-return notice capture. Exact-head full CI passed in runs 51689552942, 51690043788 and 51689929455 respectively, each including the executable model inventory. The identified statutory consumer links across ss 4, 4A, 5 and 6 are now implemented; U-082 remains open for complete real-world document inventory, omission/duplication resistance, provenance and s 6A commencement/operability evidence.
+
+## U-094 — Disability definition predicate lacks full enacted semantic conditions and consumer links
+
+**Severity:** Medium  
+**Category:** B2 semantic formalisation / A5 definition-use traceability  
+**Anchors:** DVA s 1(1), definition “disability”; DisabilityStatus and IsDvaDisability in DomesticViolence/Definitions.lean.
+
+**Enacted structure:** The definition requires a moderate-to-severe limitation of a person's ability to function or perform daily activities as a result of an impairment in one of six domains: physical, sensory, communication, intellectual, mental or psychological. The six domains are alternatives; the severity, functional-effect and causal conditions are cumulative.
+
+**Implementation:** DisabilityStatus now records the moderate-to-severe threshold, functional/daily-activity limitation, causal connection and one of the six typed domains. IsDvaDisability requires all three cumulative conditions. Verification adds six positive domain cases and negative cases for insufficient severity, no functional/daily-activity limitation and no impairment causation. Exact-head CI remains pending.
+
+**Remaining A5 work:** identify and connect each operative consumer of “person with a disability” to IsDvaDisability or a source-grounded external qualification contract. Preserve distinctions between DVA's own definition and imported external statutory statuses. Do not treat this predicate as a diagnosis or authenticated medical finding.
+
+**Source:** source/b1-b2-primary-source-reconciliation-section-1-disability-2026-12-25.md; existing exact Gazette collation source/section-1-new-definitions-disclosure-through-electronic-identity-number-exact-collation.md.

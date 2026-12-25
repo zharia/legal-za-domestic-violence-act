@@ -12027,6 +12027,63 @@ example :
   simp [Section5NoInterimServiceReturnCaptureDefinitionLinkedCompliant,
     Section5NoInterimRouteCompliant]
 
+
+/-! ## Section 1 “disability” definition semantics -/
+
+private def disabilityFixture (domain : DisabilityDomain) : DisabilityStatus :=
+  { moderatelyToSeverelyLimited := True
+    abilityToFunctionOrPerformDailyActivitiesLimited := True
+    limitationResultsFromImpairment := True
+    impairmentDomain := domain }
+
+/-- All six enacted impairment domains remain valid typed alternatives. -/
+example : IsDvaDisability (disabilityFixture .physical) := by
+  simp [IsDvaDisability, disabilityFixture]
+
+example : IsDvaDisability (disabilityFixture .sensory) := by
+  simp [IsDvaDisability, disabilityFixture]
+
+example : IsDvaDisability (disabilityFixture .communication) := by
+  simp [IsDvaDisability, disabilityFixture]
+
+example : IsDvaDisability (disabilityFixture .intellectual) := by
+  simp [IsDvaDisability, disabilityFixture]
+
+example : IsDvaDisability (disabilityFixture .mental) := by
+  simp [IsDvaDisability, disabilityFixture]
+
+example : IsDvaDisability (disabilityFixture .psychological) := by
+  simp [IsDvaDisability, disabilityFixture]
+
+/-- A limitation that is not moderate to severe is insufficient. -/
+example :
+    ¬ IsDvaDisability
+      { moderatelyToSeverelyLimited := False
+        abilityToFunctionOrPerformDailyActivitiesLimited := True
+        limitationResultsFromImpairment := True
+        impairmentDomain := .physical } := by
+  simp [IsDvaDisability]
+
+/-- An impairment without a limitation of functioning or daily activities
+does not satisfy the definition. -/
+example :
+    ¬ IsDvaDisability
+      { moderatelyToSeverelyLimited := True
+        abilityToFunctionOrPerformDailyActivitiesLimited := False
+        limitationResultsFromImpairment := True
+        impairmentDomain := .sensory } := by
+  simp [IsDvaDisability]
+
+/-- A qualifying degree and functional limitation without causation by the
+enumerated impairment does not satisfy the definition. -/
+example :
+    ¬ IsDvaDisability
+      { moderatelyToSeverelyLimited := True
+        abilityToFunctionOrPerformDailyActivitiesLimited := True
+        limitationResultsFromImpairment := False
+        impairmentDomain := .mental } := by
+  simp [IsDvaDisability]
+
 end DomesticViolenceAct
 
 

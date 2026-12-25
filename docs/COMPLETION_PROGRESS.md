@@ -6054,3 +6054,7 @@ The definition parent DVA:s1-def:L168:disclose-by-means-of-an-electronic-communi
 ## B1 — Section 1 “Director-General” definition parent validated (25 December 2026)
 
 The canonical parent DVA:s1-def:L180:director-general is one unnumbered definition with no enacted child units. The office title and colon match the existing Act 14/2021 s 2 Gazette collation. The term identifies the relevant office; it does not itself appoint an office-holder or create a duty/power. Existing IsDvaDirectorGeneral and statutory consumers remain unchanged. No Lean code changed and no fresh CI claim is made. Source note: source/b1-primary-source-reconciliation-section-1-director-general-2026-12-25.md.
+
+## B1/B2 — Section 1 “disability” definition formalised (25 December 2026)
+
+The canonical parent DVA:s1-def:L182:disability is one unnumbered definition parent; the six impairment domains remain unlabelled alternatives within the sentence. DisabilityStatus now represents the moderate-to-severe threshold, functional/daily-activity limitation and causal connection to an enumerated impairment. IsDvaDisability requires all three. Verification adds six positive domain cases and negative severity, functional-effect and causation cases. Exact-head CI pending. Source note: source/b1-b2-primary-source-reconciliation-section-1-disability-2026-12-25.md. No medical diagnosis or external eligibility determination is inferred.

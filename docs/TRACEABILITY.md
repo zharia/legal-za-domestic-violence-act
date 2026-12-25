@@ -2387,3 +2387,7 @@ The canonical parent DVA:s1-def:L168:disclose-by-means-of-an-electronic-communic
 ## B1 source hierarchy — section 1 “Director-General” (25 December 2026)
 
 The canonical parent DVA:s1-def:L180:director-general is validated as one unnumbered definition parent with no enacted children. The existing exact Gazette collation records the full office title and colon without discrepancy. Source note: source/b1-primary-source-reconciliation-section-1-director-general-2026-12-25.md. No new Lean verification is claimed.
+
+## B1/B2 — section 1 “disability” definition (25 December 2026)
+
+The definition parent DVA:s1-def:L182:disability is validated as one unnumbered parent with six unlabelled impairment-domain alternatives. IsDvaDisability now requires a moderate-to-severe functional/daily-activity limitation caused by one of those enumerated impairment domains. Six positive and three negative regressions are included; exact-head CI pending. The predicate is not yet claimed as consumed by every operative use of the defined class. Source note: source/b1-b2-primary-source-reconciliation-section-1-disability-2026-12-25.md.

@@ -29,7 +29,29 @@ inductive DisabilityDomain
 
 structure DisabilityStatus where
   moderatelyToSeverelyLimited : Prop
+  abilityToFunctionOrPerformDailyActivitiesLimited : Prop
+  limitationResultsFromImpairment : Prop
   impairmentDomain : DisabilityDomain
+
+/-- Section 1(1) disability qualification: a moderate-to-severe limitation
+of functioning or daily activities must result from one of the six
+enumerated impairment domains. The domain is closed by DisabilityDomain. -/
+def IsDvaDisability (d : DisabilityStatus) : Prop :=
+  d.moderatelyToSeverelyLimited ∧
+    d.abilityToFunctionOrPerformDailyActivitiesLimited ∧
+    d.limitationResultsFromImpairment
+
+theorem dva_disability_requires_moderate_to_severe_limitation
+    (d : DisabilityStatus) (h : IsDvaDisability d) :
+    d.moderatelyToSeverelyLimited := h.1
+
+theorem dva_disability_requires_functional_or_daily_activity_limitation
+    (d : DisabilityStatus) (h : IsDvaDisability d) :
+    d.abilityToFunctionOrPerformDailyActivitiesLimited := h.2.1
+
+theorem dva_disability_requires_impairment_causation
+    (d : DisabilityStatus) (h : IsDvaDisability d) :
+    d.limitationResultsFromImpairment := h.2.2
 
 /-- The DVA imports the National Health Act definition of health-care
 personnel, then adds a separate DG Health designation gate under s 18B. -/

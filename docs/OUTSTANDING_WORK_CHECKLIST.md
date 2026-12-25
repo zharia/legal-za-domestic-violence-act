@@ -1,5 +1,9 @@
 # Outstanding work checklist — Domestic Violence Act formalisation
 
+## Latest B1/B2 tranche — section 1 “disability” definition (25 December 2026)
+
+Validated the unnumbered DVA:s1-def:L182:disability parent and formalised its cumulative semantic conditions: moderate-to-severe limitation, functional/daily-activity effect, and causation by one of six listed impairment domains. The six domains remain alternatives, not fabricated B1 children. Positive/negative regressions added; exact-head CI pending. Source note: source/b1-b2-primary-source-reconciliation-section-1-disability-2026-12-25.md. A5 consumer links remain outstanding.
+
 ## Latest B1 tranche — section 1 “Director-General” definition parent (25 December 2026)
 
 Validated DVA:s1-def:L180:director-general as one unnumbered definition parent with no enacted children. The colon and full office title are retained. Existing exact Gazette collation is reused; no Lean code or CI claim is added. Source note: source/b1-primary-source-reconciliation-section-1-director-general-2026-12-25.md.
