@@ -3185,3 +3185,8 @@ The source-provenance implementation and aggregate Lean build compile, but exact
 - [x] Pass exact-head full CI and executable model inventory — [51851318774](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51851318774), head `0305e0c4b25c62791d70e0ea10dc5078adc0de66`.
 - [ ] Reconcile the synthetic calendar source identities with actual authoritative public-holiday and court-closure source documents.
 - [ ] Complete the proportionate source/form/provider-list/service/tariff/refund scenario audit for U-028.
+
+
+### F — s 5B(11)(a) direction/service/response documentary provenance (25 December 2026)
+
+Added a composite source packet joining the Regulation 15/Form 16 direction, Regulation 32 service return, conditional electronic transmission proof and optional Regulation 16/Form 18 response filing to the calendar-verified, provider/actor-bound failure assessment. Positive and negative regression coverage is committed in `f081eb50c3a19a1e5459ab6174fdc8d612db3fc7`. **Status: verification pending.** The model's origin/authenticity propositions are evidence inputs; identity equality is not authentication. A missing response artifact is not itself proof of non-response. Do not accept before exact-head full CI and executable model inventory pass.
