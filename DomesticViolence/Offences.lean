@@ -268,6 +268,25 @@ theorem section17_section8_affidavit_offence_requires_complainant_maker
 def Section17WitnessOffence (f : Section5AWitnessDutyFacts) : Prop :=
   Section5AWitnessOffence f
 
+/-- The inserted s 17(2) penalty/offence route is temporally available only
+from commencement of Act 14 of 2021's replacement section 17. The underlying
+s 5A(3) offence remains the complete subpoena-or-warning plus enumerated-
+failure predicate; this wrapper adds the section 17 commencement boundary. -/
+structure Section17VersionedWitnessOffenceFacts where
+  conductDate : Section17EffectiveDate
+  witnessFacts : Section5AWitnessDutyFacts
+
+def Section17VersionedWitnessOffenceCommitted
+    (f : Section17VersionedWitnessOffenceFacts) : Prop :=
+  Section17Subsections2to4Applicable f.conductDate ∧
+    Section17WitnessOffence f.witnessFacts
+
+theorem section17_2_witness_offence_projects_to_section5a
+    (f : Section17VersionedWitnessOffenceFacts)
+    (h : Section17VersionedWitnessOffenceCommitted f) :
+    Section5AWitnessOffence f.witnessFacts :=
+  h.2
+
 /-- Section 17(3): the four alternative section 5B(11) provider/employee
 offence routes. -/
 inductive Section17ECSPFailure
