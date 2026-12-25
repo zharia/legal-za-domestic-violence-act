@@ -17,4 +17,4 @@ The affidavit alternative remains separately linked to the section 8(4)(a) warra
 
 ## Verification
 
-The exact-head CI run for code head `e7530775724862d1da27ff1392d2f85b02c4ea58` is required before acceptance is claimed.
+**Accepted:** exact-head full CI [51757616235](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51757616235) passed for code head `e7530775724862d1da27ff1392d2f85b02c4ea58`, including whitespace, proof-hole checks, Lake workspace resolution, full Lean build and executable model inventory.
