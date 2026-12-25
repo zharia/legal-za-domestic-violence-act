@@ -1876,3 +1876,8 @@ Initial CI exposed forward references because the new negative tests preceded fi
 ### Regulation 27 negative source suite
 
 Expanded negative coverage for protection-order artifact, warrant artifact, police receipt identity, receipt source origin and warrant authenticity. Exact-head CI pending for `a540eee924d3751920b6b76cb2ec3c3ef3e08a79`.
+
+
+### Regulations 25/26 refinement status
+
+The corrected exact-head runs passed: Regulation 25 source-event distinctness in `51860490262`; Regulation 26 source identity/event separation in `51860511513`; fixture placement cleanup in `51860459517`. These bounded increments are accepted. No outstanding issue remains from the earlier forward-reference/duplicate-fixture corrections.
