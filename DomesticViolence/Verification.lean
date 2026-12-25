@@ -19159,6 +19159,107 @@ def regulation33ValidRegister : Regulation33AppealReviewRegister :=
     noticeUploadedToRepository := True
     outcomeUploadedToRepository := True }
 
+def regulation33ValidRegisterSource : Regulation33RegisterSourceEvidence :=
+  { noticeDocumentIdentity := 33001
+    noticeDocumentIdentityInRegister := 33001
+    noticeArtifactIdentity := 33002
+    noticeArtifactIdentityInRegister := 33002
+    outcomeDocumentIdentity := 33003
+    outcomeDocumentIdentityInRegister := 33003
+    outcomeArtifactIdentity := 33004
+    outcomeArtifactIdentityInRegister := 33004
+    relatedOrderDocumentIdentity := some 33005
+    relatedOrderDocumentIdentityInRegister := some 33005
+    relatedOrderIdentityInDocument := some 333
+    relatedOrderArtifactIdentity := some 33006
+    relatedOrderArtifactIdentityInRegister := some 33006
+    relatedOrderIdentityInArtifact := some 333
+    noticeRegisterRecordIdentity := 33007
+    outcomeRegisterRecordIdentity := 33008
+    relatedOrderRegisterRecordIdentity := some 33009
+    noticeICMSCaptureRecordIdentity := 33010
+    outcomeOrderICMSCaptureRecordIdentity := some 33011
+    noticeRepositoryUploadRecordIdentity := 33012
+    outcomeRepositoryUploadRecordIdentity := 33013
+    matterIdentity := 330
+    noticeIdentity := 331
+    outcomeIdentity := 332
+    relatedOrderIdentity := some 333
+    outcomeOrderIdentity := some 333
+    clerkIdentity := 334
+    registerMaintainerIdentity := 334
+    noticeSourceOriginRecorded := True
+    noticeAuthenticityAssessmentRecorded := True
+    outcomeSourceOriginRecorded := True
+    outcomeAuthenticityAssessmentRecorded := True
+    relatedOrderSourceOriginRecorded := True
+    relatedOrderAuthenticityAssessmentRecorded := True
+    registerSourceOriginRecorded := True
+    icmsCaptureSourceOriginRecorded := True
+    repositoryUploadSourceOriginRecorded := True
+    noticeArtifactMatchesRegister := True
+    outcomeArtifactMatchesRegister := True
+    relatedOrderArtifactMatchesRegister := True
+    noticeMatchesICMSAndRepository := True
+    outcomeMatchesRepository := True
+    outcomeOrderMatchesICMS := True }
+
+example : Regulation33RegisterSourceEvidenceLinked
+    regulation33ValidRegister regulation33ValidRegisterSource := by
+  simp [Regulation33RegisterSourceEvidenceLinked, Regulation33Compliant,
+    Regulation33RecordIdentityLinked, regulation33ValidRegister,
+    regulation33ValidRegisterSource]
+
+def regulation33NoRelatedOrderRegister : Regulation33AppealReviewRegister :=
+  { regulation33ValidRegister with
+      identity := { regulation33ValidRegister.identity with
+        relatedOrderIdentity := none
+        relatedOrderIdentityInRegister := none
+        outcomeOrderIdentity := none
+        outcomeOrderIdentityOnICMS := none }
+      relatedCourtOrderRecordedInRegister := False
+      outcomeCourtOrderCapturedOnICMS := False }
+
+def regulation33NoRelatedOrderSource : Regulation33RegisterSourceEvidence :=
+  { regulation33ValidRegisterSource with
+      relatedOrderDocumentIdentity := none
+      relatedOrderDocumentIdentityInRegister := none
+      relatedOrderIdentityInDocument := none
+      relatedOrderArtifactIdentity := none
+      relatedOrderArtifactIdentityInRegister := none
+      relatedOrderIdentityInArtifact := none
+      relatedOrderRegisterRecordIdentity := none
+      outcomeOrderICMSCaptureRecordIdentity := none
+      relatedOrderIdentity := none
+      outcomeOrderIdentity := none
+      relatedOrderSourceOriginRecorded := False
+      relatedOrderAuthenticityAssessmentRecorded := False
+      relatedOrderArtifactMatchesRegister := False
+      outcomeOrderMatchesICMS := False }
+
+example : Regulation33RegisterSourceEvidenceLinked
+    regulation33NoRelatedOrderRegister regulation33NoRelatedOrderSource := by
+  simp [Regulation33RegisterSourceEvidenceLinked, Regulation33Compliant,
+    Regulation33RecordIdentityLinked, regulation33NoRelatedOrderRegister,
+    regulation33NoRelatedOrderSource, regulation33ValidRegister,
+    regulation33ValidRegisterSource]
+
+example : ¬ Regulation33RegisterSourceEvidenceLinked
+    regulation33ValidRegister
+    { regulation33ValidRegisterSource with
+      outcomeArtifactIdentityInRegister := 999 } := by
+  simp [Regulation33RegisterSourceEvidenceLinked, Regulation33Compliant,
+    Regulation33RecordIdentityLinked, regulation33ValidRegister,
+    regulation33ValidRegisterSource]
+
+example : ¬ Regulation33RegisterSourceEvidenceLinked
+    regulation33ValidRegister
+    { regulation33ValidRegisterSource with
+      outcomeOrderICMSCaptureRecordIdentity := none } := by
+  simp [Regulation33RegisterSourceEvidenceLinked, Regulation33Compliant,
+    Regulation33RecordIdentityLinked, regulation33ValidRegister,
+    regulation33ValidRegisterSource]
+
 example : Regulation33Compliant regulation33ValidRegister := by
   simp [Regulation33Compliant, Regulation33RecordIdentityLinked,
     regulation33ValidRegister]
