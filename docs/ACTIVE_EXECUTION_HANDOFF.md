@@ -1284,3 +1284,6 @@ The remaining two source joins are implemented:
 - `Section5BDirectionInformationAffidavitSourceLinked` joins the s 5B(1)(b) direction-information affidavit/deponent to the disclosure-infrastructure gateway, prescribed direction/service record, section 4 application and provider.
 
 All four s 5B(11)(b) affidavit routes now have source joins: s 5B(1)(b), s 5B(3)(b), s 5B(6)(b)/Form 24 and s 5B(6)(c)/Forms 25–26. Positive and negative regressions exist for each. The combined code is still unverified because no exact-head Actions run has been returned; do not mark accepted until Lean build and executable inventory pass. U-028 remains open. Next work after verification: inspect any failed proofs, then audit cross-route substitution and remaining electronic-message provenance under s 5B(11)(d).
+
+
+Latest code correction: the s 5B(1)(b) affidavit fixture now uses the same application, direction, service-event and provider identities in its route context, affidavit copy and court-record copy as the source bundle. The s 5B(3)(b) source identity record also now carries application-affidavit artefact/deponent and service-event copies. These changes have regression coverage, but remain unverified until an exact-head Lean CI run is available.
