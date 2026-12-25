@@ -622,16 +622,26 @@ inductive EmergencyLossKind
   | educationExpenses
   | transportationCosts
   | psychosocialServicesOrCounselling
+  | otherMonetaryLoss
   deriving DecidableEq, Repr
 
 structure EmergencyCompensationFacts where
   lossKind : EmergencyLossKind
   lossSufferedBeforeOrAtProtectionOrderIssue : Prop
   lossResultedFromDomesticViolence : Prop
+  /-- External characterisation for monetary losses outside the illustrative
+  categories listed in the non-exhaustive statutory definition. -/
+  otherLossFallsWithinCompensableMeaning : Prop := False
+
+def EmergencyLossKindQualifies (f : EmergencyCompensationFacts) : Prop :=
+  match f.lossKind with
+  | .otherMonetaryLoss => f.otherLossFallsWithinCompensableMeaning
+  | _ => True
 
 def QualifiesAsEmergencyCompensation (f : EmergencyCompensationFacts) : Prop :=
   f.lossSufferedBeforeOrAtProtectionOrderIssue ∧
-  f.lossResultedFromDomesticViolence
+  f.lossResultedFromDomesticViolence ∧
+  EmergencyLossKindQualifies f
 
 inductive EmergencyMaintenanceBeneficiary
   | child
