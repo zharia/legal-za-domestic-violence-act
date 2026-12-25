@@ -6786,3 +6786,8 @@ Validated the section 1 “sexual abuse” definition as one materially clarifie
 ## 25 December 2026 — B1 section 1 sexual-abuse definition parent validated
 
 Validated the retained “sexual abuse” definition as one unnumbered parent with no labelled children. The original conduct descriptors remain; Act 14/2021 s 2 adds a concluding clarification that the conduct need not constitute a sexual offence under the Criminal Law (Sexual Offences and Related Matters) Amendment Act 2007. The added text is a parent-level clarification, not a new child route and not an offence-element requirement. Updated the B1 nested register, locator ledger, exact collation and identity crosswalk. No Lean code or CI claim was added. Next section 1 parent candidate: “sheriff”.
+
+
+## 25 December 2026 — B1 section 1 social-worker parent validated
+
+Validated the inserted “social worker” definition as one unnumbered parent with no labelled children. Its statutory qualification is registration under s 17 of the Social Service Professions Act 1978. That incorporated registration status remains an external evidence input; the DVA definition does not formalise the full external Act or establish an individual's current registration. Reused the existing exact Gazette-to-transcription collation and Act 14/2021 s 2 page-image coverage, printed p. 16. Updated the B1 nested register, locator ledger and exact collation. No Lean code or CI claim was added. Next section 1 parent candidate: “third party actor”.
