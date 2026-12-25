@@ -98,6 +98,51 @@ def CPASection60_11B_DisclosureCompliant
 
 /-- The expanded disclosure record is bound to the same accused identity as
 the DVA section 3 arrest execution and the existing bail-path model. -/
+/-- The earlier DVA-only record remains a legacy consumer inside the
+existing bail-link aggregate. This equivalence guard prevents the expanded
+record and legacy record from silently asserting different values for their
+overlapping facts. The four correctional-status disclosures refine the
+legacy aggregate correctional/parole disclosure field. -/
+def CPASection60_11B_LegacyRecordConsistent
+    (old : CPASection60DVAPriorOrderDisclosureFacts)
+    (new : CPASection60_11B_DisclosureFacts) : Prop :=
+  old.accusedIdentity = new.accusedIdentity ∧
+  (old.bailProceedings ↔ new.bailProceedings) ∧
+  (old.previousConvictionStatusDisclosed ↔
+    new.previousConvictionStatusDisclosed) ∧
+  (old.pendingChargesAndBailStatusDisclosed ↔
+    (new.pendingChargesStatusDisclosed ∧
+      new.bailStatusForPendingChargesDisclosed)) ∧
+  (old.DVASection5Or6OrderIssuedToProtectComplainant ↔
+    new.dvaSection5Or6OrderIssuedToProtectComplainant) ∧
+  (old.orderRemainsInForce ↔ new.dvaOrderStillInForce) ∧
+  (old.courtInformedWhetherOrderWasIssued ↔
+    new.dvaOrderIssueStatusDisclosed) ∧
+  (old.courtInformedWhetherOrderRemainsInForce ↔
+    new.dvaOrderForceStatusDisclosed) ∧
+  (old.correctionalSupervisionOrParoleStatusDisclosed ↔
+    (new.correctionalSupervisionStatusDisclosed ∧
+      new.dayParoleStatusDisclosed ∧ new.paroleStatusDisclosed ∧
+      new.medicalParoleStatusDisclosed)) ∧
+  (old.legalAdviserSubmittedInformationOnAccusedBehalf ↔
+    new.legalAdviserSubmittedInformationInWritingOrOrally) ∧
+  (old.accusedRequiredToConfirmOrDenyInformation ↔
+    new.accusedRequiredToDeclareWhetherInformationConfirmed) ∧
+  (old.recordExcludesParagraphAInformation ↔
+    new.paragraphAInformationExcludedFromTrialRecord) ∧
+  (old.accusedElectsToTestifyAtBailProceedings ↔
+    new.accusedElectsToTestifyDuringBailProceedings) ∧
+  (old.courtWarnedThatTestimonyMayBeUsedAtTrial ↔
+    new.courtWarnsTestimonyMayBeUsedAtTrial) ∧
+  (old.testimonyAdmissibleInSubsequentProceedings ↔
+    new.bailTestimonyAdmissibleInSubsequentProceedings) ∧
+  (old.wilfulFailureOrRefusalToDisclose ↔
+    new.wilfulFailureOrRefusalToDiscloseParagraphAInformation) ∧
+  (old.wilfullyFurnishedFalseInformation ↔
+    new.wilfulFurnishingOfFalseParagraphAInformation) ∧
+  (old.statutoryOffenceElementsRecorded ↔
+    new.paragraphDOffenceEstablished)
+
 structure Section3CPASection60_11B_Link where
   execution : Section3ArrestExecutionLink
   existingBail : Section3CPASection60BailLink
@@ -110,6 +155,8 @@ def Section3CPASection60_11B_LinkedCompliant
   link.execution.arrestedRespondentIdentity =
     link.existingBail.execution.arrestedRespondentIdentity ∧
   link.execution.arrestedRespondentIdentity = link.disclosure.accusedIdentity ∧
+  CPASection60_11B_LegacyRecordConsistent
+    link.existingBail.priorOrderDisclosure link.disclosure ∧
   CPASection60_11B_DisclosureCompliant link.disclosure
 
 theorem section3_cpa_60_11b_link_requires_same_accused
