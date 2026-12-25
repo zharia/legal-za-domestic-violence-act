@@ -3020,3 +3020,10 @@ The typed variation-term code has an initial CI failure at executable inventory;
 
 
 **U-028 — challenge-to-variation continuity:** variation event now consumes the provider-specific challenge link and requires the application/time/affidavit, court consideration, good-cause and outcome-notification predicates. Added late-application and no-good-cause negative regressions. Exact-head CI pending; actual service evidence and source provenance remain open.
+
+
+## 25 December 2026 — U-028 Act/Regulation 20 composite event link implemented
+
+`Section5BRemovalOrderRegulation20LifecycleLink` now composes the Act-side s 5B(6)(a) issuance and s 5B(6)(d) variation events with the Regulation 20/Form 23 service, Form 24 challenge and Form 27 variation-service joins. Form 24 now carries the exact Form 23 service-event identity for the fourteen-day clock. Form 23 and Form 27 now carry communication identity fields that must match the Act issuance event; Form 27 operative removal terms must match the Act variation and offence assessment. The composite has a dedicated s 17(3) projection and preserves the original-order route separately.
+
+Regression examples cover a valid variation lifecycle, wrong Form 24 service event, wrong Form 23 communication and wrong Form 27 operative terms. Exact-head full CI [51840697489](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51840697489) is queued for code head `40d2175a33fdaa858d9f2e401a8b7264c1d982d1`; acceptance remains pending. Keep U-028 open for exact-head verification, documentary provenance/authenticity and the complete source/form/provider-list/service/costs scenario audit.
