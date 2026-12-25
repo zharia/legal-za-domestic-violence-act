@@ -2677,6 +2677,127 @@ def Regulation30To31WorkflowCompliant (w : Regulation30To31Workflow) : Prop :=
     w.notice.identity.existingProtectionOrderIdentity ∧
   w.application.requestedRelief = w.notice.form39.requestedRelief
 
+
+
+/-- Source provenance for the Form 39 court outcome and its separate
+forwarding to the complainant and respondent. The workflow input preserves
+continuity with the underlying Form 38 application. -/
+structure Regulation31NoticeSourceEvidence where
+  form39DocumentIdentity : Nat
+  form39DocumentIdentityInCourtRecord : Nat
+  form39ArtifactIdentity : Nat
+  form39ArtifactIdentityInCourtRecord : Nat
+  complainantCopyDocumentIdentity : Nat
+  complainantCopyDocumentIdentityInForwardingRecord : Nat
+  complainantCopyArtifactIdentity : Nat
+  complainantCopyArtifactIdentityInForwardingRecord : Nat
+  respondentCopyDocumentIdentity : Nat
+  respondentCopyDocumentIdentityInForwardingRecord : Nat
+  respondentCopyArtifactIdentity : Nat
+  respondentCopyArtifactIdentityInForwardingRecord : Nat
+  caseIdentity : Nat
+  caseIdentityInForm39 : Nat
+  applicationIdentity : Nat
+  applicationIdentityInForm39 : Nat
+  complainantIdentity : Nat
+  complainantIdentityInForm39 : Nat
+  complainantIdentityInForwardedCopy : Nat
+  respondentIdentity : Nat
+  respondentIdentityInForm39 : Nat
+  respondentIdentityInForwardedCopy : Nat
+  applicantIdentity : Nat
+  applicantIdentityInForm39 : Nat
+  protectionOrderIdentity : Nat
+  protectionOrderIdentityInForm39 : Nat
+  form39Identity : Nat
+  form39IdentityInComplainantForwarding : Nat
+  form39IdentityInRespondentForwarding : Nat
+  clerkIdentity : Nat
+  clerkIdentityInForm39 : Nat
+  clerkIdentityInComplainantForwarding : Nat
+  clerkIdentityInRespondentForwarding : Nat
+  complainantForwardingRecordIdentity : Nat
+  respondentForwardingRecordIdentity : Nat
+  form39SourceOriginRecorded : Prop
+  form39AuthenticityAssessmentRecorded : Prop
+  complainantCopySourceOriginRecorded : Prop
+  complainantCopyAuthenticityAssessmentRecorded : Prop
+  respondentCopySourceOriginRecorded : Prop
+  respondentCopyAuthenticityAssessmentRecorded : Prop
+  form39ArtifactMatchesCourtRecord : Prop
+  complainantCopyMatchesForwardingRecord : Prop
+  respondentCopyMatchesForwardingRecord : Prop
+
+def Regulation31NoticeSourceEvidenceLinked
+    (workflow : Regulation30To31Workflow)
+    (source : Regulation31NoticeSourceEvidence) : Prop :=
+  Regulation30To31WorkflowCompliant workflow ∧
+  0 < source.form39DocumentIdentity ∧
+  source.form39DocumentIdentity = source.form39DocumentIdentityInCourtRecord ∧
+  0 < source.form39ArtifactIdentity ∧
+  source.form39ArtifactIdentity = source.form39ArtifactIdentityInCourtRecord ∧
+  0 < source.complainantCopyDocumentIdentity ∧
+  source.complainantCopyDocumentIdentity =
+    source.complainantCopyDocumentIdentityInForwardingRecord ∧
+  0 < source.complainantCopyArtifactIdentity ∧
+  source.complainantCopyArtifactIdentity =
+    source.complainantCopyArtifactIdentityInForwardingRecord ∧
+  0 < source.respondentCopyDocumentIdentity ∧
+  source.respondentCopyDocumentIdentity =
+    source.respondentCopyDocumentIdentityInForwardingRecord ∧
+  0 < source.respondentCopyArtifactIdentity ∧
+  source.respondentCopyArtifactIdentity =
+    source.respondentCopyArtifactIdentityInForwardingRecord ∧
+  0 < source.caseIdentity ∧
+  source.caseIdentity = workflow.notice.identity.caseIdentity ∧
+  source.caseIdentity = source.caseIdentityInForm39 ∧
+  source.caseIdentity = workflow.application.identity.caseIdentity ∧
+  0 < source.applicationIdentity ∧
+  source.applicationIdentity = workflow.notice.identity.applicationIdentity ∧
+  source.applicationIdentity = source.applicationIdentityInForm39 ∧
+  source.applicationIdentity = workflow.application.identity.applicationIdentity ∧
+  0 < source.complainantIdentity ∧
+  source.complainantIdentity = workflow.notice.identity.complainantIdentity ∧
+  source.complainantIdentity = source.complainantIdentityInForm39 ∧
+  source.complainantIdentity = source.complainantIdentityInForwardedCopy ∧
+  0 < source.respondentIdentity ∧
+  source.respondentIdentity = workflow.notice.identity.respondentIdentity ∧
+  source.respondentIdentity = source.respondentIdentityInForm39 ∧
+  source.respondentIdentity = source.respondentIdentityInForwardedCopy ∧
+  0 < source.applicantIdentity ∧
+  source.applicantIdentity = workflow.notice.identity.applicantIdentity ∧
+  source.applicantIdentity = source.applicantIdentityInForm39 ∧
+  0 < source.protectionOrderIdentity ∧
+  source.protectionOrderIdentity =
+    workflow.notice.identity.existingProtectionOrderIdentity ∧
+  source.protectionOrderIdentity = source.protectionOrderIdentityInForm39 ∧
+  0 < source.form39Identity ∧
+  source.form39Identity = workflow.notice.identity.form39Identity ∧
+  source.form39Identity = source.form39IdentityInComplainantForwarding ∧
+  source.form39Identity = source.form39IdentityInRespondentForwarding ∧
+  0 < source.clerkIdentity ∧
+  source.clerkIdentity = workflow.notice.identity.clerkIdentity ∧
+  source.clerkIdentity = source.clerkIdentityInForm39 ∧
+  source.clerkIdentity = source.clerkIdentityInComplainantForwarding ∧
+  source.clerkIdentity = source.clerkIdentityInRespondentForwarding ∧
+  0 < source.complainantForwardingRecordIdentity ∧
+  0 < source.respondentForwardingRecordIdentity ∧
+  source.complainantForwardingRecordIdentity ≠
+    source.respondentForwardingRecordIdentity ∧
+  source.form39SourceOriginRecorded ∧
+  source.form39AuthenticityAssessmentRecorded ∧
+  source.complainantCopySourceOriginRecorded ∧
+  source.complainantCopyAuthenticityAssessmentRecorded ∧
+  source.respondentCopySourceOriginRecorded ∧
+  source.respondentCopyAuthenticityAssessmentRecorded ∧
+  source.form39ArtifactMatchesCourtRecord ∧
+  source.complainantCopyMatchesForwardingRecord ∧
+  source.respondentCopyMatchesForwardingRecord ∧
+  workflow.notice.complainantForwarding.recipientIdentity =
+    source.complainantIdentity ∧
+  workflow.notice.respondentForwarding.recipientIdentity =
+    source.respondentIdentity
+
 /-- Identity continuity for one appeal/review record. Regulation 33
 requires a register entry for notices, outcomes and related court orders;
 the same notice and outcome must be captured in the systems specified by
