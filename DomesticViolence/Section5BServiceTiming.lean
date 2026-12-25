@@ -954,7 +954,7 @@ inductive Section5BFalseAffidavitRouteContext
   | removalOrderChallenge
       (removalOrderIdentity serviceEventIdentity challengeIdentity providerIdentity : Nat)
   | additionalEvidence
-      (removalOrderIdentity challengeIdentity evidenceRequestIdentity providerIdentity : Nat)
+      (removalOrderIdentity challengeIdentity evidenceRequestIdentity serviceEventIdentity providerIdentity : Nat)
   deriving DecidableEq, Repr
 
 def Section5BFalseAffidavitRouteContext.providerIdentity :
