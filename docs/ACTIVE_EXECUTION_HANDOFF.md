@@ -1609,3 +1609,10 @@ Regulation 31 source evidence now links Form 39 and its court record to distinct
 
 
 Regulation 30 is accepted: exact-head full CI `51861155604` and `51861191125` passed, including all Form 38 source provenance regressions. Continue with Regulation 31 and then Regulation 33 register provenance.
+
+
+### Accepted Regulation 31; Regulation 33 source layer underway
+
+Regulation 31 Form 39 and separate complainant/respondent forwarding provenance passed exact-head full CI [51861317770](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51861317770).
+
+Regulation 33 now has source evidence for the appeal/review notice and outcome register entries, ICMS/repository capture, and optional related-order records. The model preserves the no-related-order case explicitly and only requires outcome-order ICMS capture when an outcome order exists. Code heads `ba294fa6eb05bff39d8789cf88bec348bf5d13ee` and `c620423de9ad118585fd1e542d20abed230dc3f7`; exact-head CI pending.
