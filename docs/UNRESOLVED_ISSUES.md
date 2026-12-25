@@ -1818,3 +1818,5 @@ Exact-head CI [51857869220](https://github.com/zharia/legal-za-domestic-violence
 Regulation 24 now has an initial Form 40/Form 41/Form 42 and requester-notification source packet, with positive and wrong-requester fixtures. Exact-head CI pending for `05c5f0f5c2f067dbb0a88f9c425994669906fc3c`. The separate textual issue concerning the Regulation 24(5) Forms 40/41 capture timing remains open; this model does not invent chronology.
 
 The Regulation 24 alternative-source predicate's forward reference was corrected by moving it after the compliance definition. Verification remains pending at `fa917a3d95e473dcd101fcd5ff025a51d31fa2be`.
+
+Regulation 24 alternative-service source tests now reject wrong requester, Form 40 repository artifact, Form 42 court artifact and requester-notification record. Exact-head CI pending for `09518031d935a6883bb83c7ff5fb597200d14e55`.
