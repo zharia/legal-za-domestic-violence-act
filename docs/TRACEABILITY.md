@@ -2947,3 +2947,8 @@ The first proof correction (`09f336e3dd2c62257eb1e0445961fe57876532d8`) still le
 ## Verification correction — 25 December 2026 (latest)
 
 The exact-head run [51850394660](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51850394660) still failed because the source-provenance proofs left the lifecycle predicate opaque. The latest proof revision, `941862f8eb3c0111242c8bb4cbfad84ca1980f15`, now unfolds `Section5BRemovalOrderRegulation20LifecycleLinked` itself in the six source-provenance regression proof sets, in addition to the underlying lifecycle fixtures. Exact-head full CI [51850758100](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51850758100) has passed whitespace, proof-hole, Lake and full Lean build steps; executable model inventory remains in progress. Acceptance remains pending.
+
+
+## 25 December 2026 — court-day calendar source trace
+
+`Section5BWeekdayAnchorSourceLinked`, `Section5BPublicHolidayScheduleSourceLinked`, `Section5BCourtClosureScheduleSourceLinked` and `Section5BCourtDayCalendarSourceLinked` now form part of `Section5BCourtDayCalendarEvidence.Valid`. The weekday anchor's date/weekday, public-holiday list/publisher/coverage and court-closure list/court/coverage are joined to the calendar used for the count. Exact-head CI [51851318774](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51851318774) passed. Fixture IDs remain synthetic; actual source reconciliation is outstanding under U-028.
