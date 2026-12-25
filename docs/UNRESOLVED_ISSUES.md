@@ -1456,3 +1456,19 @@ The first identity-linked implementation used proposition-level list membership 
 **Regressions accepted:** positive event; destination-only identity rejected; service/network mismatch rejected; provider substitution rejected; broadcasting service rejected; disclosure-event mismatch rejected. Exact-head full CI passed for code head `f50ec5b709e695ada00b97292b165250027e7c64` in [run 51830127862](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51830127862), including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
 
 **Disposition — RESOLVED (bounded s 5B consumer):** the event-level section 1 infrastructure join is accepted. This is only the s 5B(1)(b)(i) direction consumer, not a universal requirement for every electronic disclosure in the Act. ECA version/licensing evidence, actual provider capability, subscriber identity, authenticity and real-world event evidence remain external.
+
+
+## U-106 — Section 1 protection-order context predicate not consumed by section 8(1)
+
+**Severity:** Medium  
+**Category:** A5 definition-to-operative-use / contextual status  
+**Anchors:** DVA s 1(1), definition “protection order”; ss 5(2), 6 and 8(1).  
+**Primary source:** Act 116 of 1998 s 1; Act 14 of 2021 ss 2 and 14, GG 45824.
+
+**Gap:** `ProtectionOrderDefinitionAssessment` / `IsDvaProtectionOrder` represented the context-sensitive rule that an interim s 5 order is included generally but excluded when s 6 uses “protection order”. No operative consumer used that predicate. Section 8(1) expressly applies whenever an interim or final protection order issues.
+
+**Implementation in progress:** `DvaProtectionOrderDefinitionLink` / `DvaProtectionOrderDefinitionLinked` in `ProtectionOrders.lean` binds the context assessment to the same issued order identity. The interim route is s 5 context only; the final route is s 6 context and excludes interim status. `Section8WarrantProtectionOrderDefinitionLink` composes this with the existing s 8 court/warrant link and requires the warrant to refer to the same order. The contextual gate is conditional on the s 8 order-issued trigger. Source note: `source/section-1-protection-order-definition-section-8-warrant-link-2026-12-25.md`.
+
+**Regressions added:** valid interim and final routes; interim order rejected in s 6 context; assessment/order mismatch; warrant/order mismatch; no-order boundary. Exact-head full CI pending; do not close U-106 until executable model inventory passes.
+
+**Boundary:** this is a bounded s 8(1) consumer. Other occurrences of “protection order” require their own contextual analysis. The model does not prove real-world issuance, service, authenticity or legal effect.
