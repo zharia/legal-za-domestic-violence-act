@@ -1,0 +1,59 @@
+# B1 primary-source reconciliation — section 1 “harassment” definition
+
+**Review date:** 25 December 2026  
+**DVA anchor:** s 1(1), definition of “harassment”  
+**Primary source:** Act 14 of 2021 s 2, GG 45824, printed pp. 10–12  
+**Commencement:** 14 April 2023 under Proclamation R.117/2023  
+**Status:** full source hierarchy and principal element mapping reconciled; paragraph (a) belief-clause scope remains open under U-078; latest entry/property corrections await exact-head CI.
+
+## 1. Canonical source hierarchy
+
+Canonical parent: `DVA:s1-def:L361:harassment`.
+
+The definition is one unnumbered parent with nine top-level paragraphs:
+- (a) unreasonable following/watching/stalking/pursuing/accosting, or loitering near a relevant place; paragraph (a) has children (i) and (ii);
+- (b) repeated contact by electronic communications service; children (i) and (ii) state “whether or not” a conversation ensues or information is conveyed;
+- (c) repeated sending/delivery of packages, communications or objects, or leaving them where they may be found/brought to the complainant's attention;
+- (d) unauthorised access to a complainant's communication **or** electronic communication;
+- (e) monitoring/tracking without consent;
+- (f) unauthorised entry into an exclusive part of a joint residence **or** other property of the complainant;
+- (g) unreasonable interference with property exclusively used/possessed by the complainant **or** property in which the complainant has a vested interest;
+- (h) disclosure to, or causing receipt by, the complainant, with one of three statutory effects; children (i)–(iii);
+- (i) disclosure/making available to another person, with one of four statutory effects; children (i)–(iv).
+
+Paragraph (a) has two children; paragraph (b) has two “whether or not” clarifiers; paragraph (h) has three effect alternatives; paragraph (i) has four effect alternatives. These are contextual parent-child relationships, not a flat list of siblings.
+
+## 2. Semantic mapping
+
+`HarassmentMechanism` has distinct constructors for the ten operative routes, preserving the paragraph (a) alternatives and paragraphs (b)–(i). `HarassmentQualifiesUnder` preserves:
+- unreasonable conduct and the explicit belief condition for the loitering route;
+- related-person targeting only for paragraph (a), with the related-person definition linked to the same complainant;
+- repeated electronic-service contact without requiring a conversation or information transfer, because the text says “whether or not”;
+- the separate repeated-delivery and placement alternatives;
+- communication identity/event matching and electronic/non-electronic content distinctions;
+- the no-consent condition for monitoring/tracking and entry;
+- the three paragraph (h) effects and four paragraph (i) effects.
+
+The disputed scope of paragraph (a)'s trailing belief clause remains explicit in `HarassmentParagraphABeliefScope`. The default reading is retained, but U-078 preserves the alternative “loitering only” reading pending independent legal interpretation.
+
+## 3. Corrections from the element audit
+
+Two property-nexus alternatives were previously compressed:
+- paragraph (f) now separately represents entry into an exclusive part of a joint residence **or** entry into other property of the complainant, with no permission;
+- paragraph (g) now separately represents property exclusively used/possessed by the complainant **or** property in which the complainant has a vested interest, with unreasonable interference.
+
+These alternatives are now explicit in `HarassmentFacts` and have positive regressions. The source hierarchy and these corrections do not resolve U-078.
+
+## 4. Acceptance
+
+- [x] Validate one definition parent, nine top-level paragraphs and all nested Roman children.
+- [x] Preserve paragraph (b)'s “whether or not” clarifiers without turning them into required events.
+- [x] Preserve communication/event identity and electronic/non-electronic distinctions.
+- [x] Preserve the paragraph (a) belief-scope ambiguity as an explicit parameter.
+- [x] Split paragraph (f)'s joint-residence/other-property alternatives.
+- [x] Add paragraph (g)'s vested-interest property alternative.
+- [ ] Exact-head full Lean CI, including executable model inventory.
+- [ ] Resolve U-078 through independent legal interpretation.
+- [ ] Complete the remaining A5 consumer and cross-reference review.
+
+**This closes the source hierarchy and two bounded element corrections only. It does not close U-078, A5, B1 or the Act as a whole.**
