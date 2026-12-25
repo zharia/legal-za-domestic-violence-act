@@ -3,7 +3,7 @@
 **Generated:** 23 December 2026  
 **Source:** `source/domestic-violence-act-116-of-1998.md`, SAFLII comparison transcription updated 3 April 2024.  
 **Authority boundary:** structural worklist derived from the comparison transcription; Gazette source authority remains in the A1 registers.  
-**Status:** structural parent/child worklist with bounded primary-source hierarchy and legal-effect validations recorded on individual rows. Unvalidated rows remain provisional; no legal-effect classification or formalisation is inferred from a locator. Section 18 now has 16 labelled units plus two separately tracked unnumbered units (shared scope clause and trailing authorisation qualifier).
+**Status:** all current nested-register rows have a primary-source hierarchy disposition; no provisional parent-candidate rows remain. Section 18 has 16 labelled units plus two separately tracked unnumbered units (shared scope clause and trailing authorisation qualifier). The schedule table's four amendment rows are separately validated in the locator ledger; the nested register records its four labelled PHA child units.
 
 ## 1. Extraction result
 
@@ -602,10 +602,10 @@ These context-specific rules prevent repeated labels from being collapsed into o
 | `DVA:s-18:L1988:d` | s 18 | 1988 | d | s 18(5)(d) | s 18(5) | (d)    The National Commissioner of the South African Police Service must, every six months, | Validated against Act 14/2021 s 23(a), GG 45824 pp. 56–58 and Act 1/2011 Sch 1 item 1, GG 34298 pp. 34, 36; see b1-primary-source-reconciliation-section-18-2026-12-24.md. |
 | `DVA:s-18:L1991:iii` | s 18 | 1991 | iii | s 18(5)(d)(iii) | s 18(5)(d) | (iii)     steps taken as a result of recommendations made by the Secretariat. | Validated against Act 14/2021 s 23(a), GG 45824 pp. 56–58 and Act 1/2011 Sch 1 item 1, GG 34298 pp. 34, 36; see b1-primary-source-reconciliation-section-18-2026-12-24.md. |
 | `DVA:component:s-18a` | s 18A | 1994 | s 18A | s 18A | Act | — | Component heading |
-| `DVA:s-18a:L1996:1` | s 18A | 1996 | 1 | s 18A(1) | s 18A | (1)   The Director-General must issue directives with which clerks of the court must comply in the | Provisional parent candidate; verify against primary source |
-| `DVA:s-18a:L2000:2` | s 18A | 2000 | 2 | s 18A(2) | s 18A | (2)   The Minister must submit any directives issued in terms of subsection (1) to Parliament before | Provisional parent candidate; verify against primary source |
-| `DVA:s-18a:L2003:3` | s 18A | 2003 | 3 | s 18A(3) | s 18A | (3)   The directives referred to in this section must ensure that adequate disciplinary steps will be | Provisional parent candidate; verify against primary source |
-| `DVA:s-18a:L2005:4` | s 18A | 2005 | 4 | s 18A(4) | s 18A | (4)   Any directive issued under this section may be amended or withdrawn in like manner. | Provisional parent candidate; verify against primary source |
+| `DVA:s-18a:L1996:1` | s 18A | 1996 | 1 | s 18A(1) | s 18A | (1)   The Director-General must issue directives with which clerks of the court must comply in the | Validated against Act 14/2021 s 24, GG 45824 folio 58; mandatory Director-General directive issuance, clerk compliance and Gazette publication; see b1-primary-source-reconciliation-section-18a-2026-12-24.md. |
+| `DVA:s-18a:L2000:2` | s 18A | 2000 | 2 | s 18A(2) | s 18A | (2)   The Minister must submit any directives issued in terms of subsection (1) to Parliament before | Validated against Act 14/2021 s 24, GG 45824 folio 58; Ministerial submission to Parliament before directives take effect; see b1-primary-source-reconciliation-section-18a-2026-12-24.md. |
+| `DVA:s-18a:L2003:3` | s 18A | 2003 | 3 | s 18A(3) | s 18A | (3)   The directives referred to in this section must ensure that adequate disciplinary steps will be | Validated against Act 14/2021 s 24, GG 45824 folio 58; mandatory disciplinary-content requirement; see b1-primary-source-reconciliation-section-18a-2026-12-24.md. |
+| `DVA:s-18a:L2005:4` | s 18A | 2005 | 4 | s 18A(4) | s 18A | (4)   Any directive issued under this section may be amended or withdrawn in like manner. | Validated against Act 14/2021 s 24, GG 45824 folio 58; permissive amendment/withdrawal in like manner; see b1-primary-source-reconciliation-section-18a-2026-12-24.md. |
 | `DVA:component:s-18b` | s 18B | 2008 | s 18B | s 18B | Act | — | Component heading |
 | `DVA:s-18b:L2012:1` | s 18B | 2012 | 1 | s 18B(1) | s 18B | (1)   The Directors-General: Health, Social Development, Basic Education, Higher Education and | Hierarchy verified against Act 14/2021 s 24, GG 45824 printed pp. 58–60; commencement 14 Apr 2023. |
 | `DVA:s-18b:L2015:a` | s 18B | 2015 | a | s 18B(1)(a) | s 18B(1) | (a)   in consultation with the Cabinet members responsible for health, social development, basic | Paragraph/child hierarchy verified against Act 14/2021 s 24, GG 45824 printed pp. 58–60; commencement 14 Apr 2023. |
@@ -651,10 +651,10 @@ These context-specific rules prevent repeated labels from being collapsed into o
 | `DVA:s-22:short-title:L2147` | s 22 | 2147 | short-title | s 22 short title | s 22 | This Act shall be called the Domestic Violence Act, 1998 | Source unit split from compound sentence by legal effect; original Act 116/1998, GG 19537, printed folio 20; no amendment identified in bounded five-Act corpus. |
 | `DVA:s-22:commencement-clause:L2147` | s 22 | 2147 | commencement | s 22 commencement mechanism | s 22 | comes into operation on a date fixed by the President by proclamation in the Gazette | Source unit split from compound sentence by legal effect; original Act 116/1998, GG 19537, printed folio 20; actual commencement 15 Dec 1999 under Proclamation R.97. |
 | `DVA:component:schedule` | Schedule | 2150 | Schedule | Schedule | Act | — | Component heading |
-| `DVA:schedule:L2181:a` | Schedule | 2181 | a | Schedule(a) | Schedule | (a) by the substitution for subsection (2) of | Provisional parent candidate; verify against primary source |
-| `DVA:schedule:L2191:b` | Schedule | 2191 | b | Schedule(b) | Schedule | (b) by the substitution in subsection (5) of | Provisional parent candidate; verify against primary source |
-| `DVA:schedule:L2202:i` | Schedule | 2202 | i | Schedule(b)(i) | Schedule(b) | (i) to issue a protection order; or | Provisional parent candidate; verify against primary source |
-| `DVA:schedule:L2203:ii` | Schedule | 2203 | ii | Schedule(b)(ii) | Schedule(b) | (ii) to impose any condition or make | Provisional parent candidate; verify against primary source |
+| `DVA:schedule:L2181:a` | Schedule | 2181 | a | Schedule(a) | Schedule | (a) by the substitution for subsection (2) of | Validated against Act 14/2021 s 27 and Schedule, GG 45824 folios 64 and 66; PHA s 1(2) amendment operation (Schedule row 3); see act14-2021-s20-schedule-audit.md. |
+| `DVA:schedule:L2191:b` | Schedule | 2191 | b | Schedule(b) | Schedule | (b) by the substitution in subsection (5) of | Validated against Act 14/2021 s 27 and Schedule, GG 45824 folios 64 and 66; PHA s 10(5)(a) amendment operation and parent of (i)/(ii); see act14-2021-s20-schedule-audit.md. |
+| `DVA:schedule:L2202:i` | Schedule | 2202 | i | Schedule(b)(i) | Schedule(b) | (i) to issue a protection order; or | Validated against Act 14/2021 s 27 and Schedule, GG 45824 folios 64 and 66; PHA s 10(5)(a) non-refusal outcome (i); see act14-2021-s20-schedule-audit.md. |
+| `DVA:schedule:L2203:ii` | Schedule | 2203 | ii | Schedule(b)(ii) | Schedule(b) | (ii) to impose any condition or make | Validated against Act 14/2021 s 27 and Schedule, GG 45824 folios 64 and 66; PHA s 10(5)(a) non-refusal outcome (ii); see act14-2021-s20-schedule-audit.md. |
 
 ## 4. Excluded compound/reference continuations
 
