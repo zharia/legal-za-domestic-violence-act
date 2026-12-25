@@ -30,4 +30,4 @@ Identity equality is an in-model correlation token, not real-world authenticatio
 
 ## Verification
 
-Exact-head full CI is pending for the current implementation. The first build exposed an incorrect theorem projection for the attendance-record conjunct; that projection was corrected without changing the predicate. Do not mark accepted until the full Lean build and executable model inventory pass.
+The first build exposed an incorrect theorem projection for the attendance-record conjunct; the projection was corrected without changing the predicate. **Accepted:** exact-head full CI [run 51824841247](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51824841247) passed for code head `fd17c9a9f0f42aecfba18b4fc21f063a64341cbe`, including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
