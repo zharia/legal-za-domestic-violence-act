@@ -34,10 +34,10 @@ structure Section6AAdministratorAppointmentFacts where
 
 def Section6AAdministratorAppointmentCompliant
     (f : Section6AAdministratorAppointmentFacts) : Prop :=
-  f.appointedOrDesignated →
-    (f.fitAndProper ∧ f.relevantExpertiseConsidered ∧
-      f.experienceConsidered ∧ f.conscientiousnessConsidered ∧
-      f.integrityConsidered)
+  f.appointedOrDesignated ∧
+    f.fitAndProper ∧ f.relevantExpertiseConsidered ∧
+    f.experienceConsidered ∧ f.conscientiousnessConsidered ∧
+    f.integrityConsidered
 
 /-- Section 6A(2)(b): the administrator's four statutory duties and
 accountability relationship. -/
@@ -124,6 +124,18 @@ theorem section6a_commenced_requires_repository_establishment
     (f : Section6AImplementationFacts)
     (h : Section6AImplementationCompliant .commenced f) :
     Section6ARepositoryDutySatisfied f.repositoryDuty := h.1
+
+theorem section6a_commenced_requires_administrator_appointment
+    (f : Section6AImplementationFacts)
+    (h : Section6AImplementationCompliant .commenced f) :
+    f.administratorAppointment.appointedOrDesignated := h.2.1.1
+
+theorem section6a_commenced_rejects_missing_administrator_appointment
+    (f : Section6AImplementationFacts)
+    (hMissing : ¬ f.administratorAppointment.appointedOrDesignated) :
+    ¬ Section6AImplementationCompliant .commenced f := by
+  intro h
+  exact hMissing h.2.1.1
 
 
 /-- Evidence object required before the commencement status can be changed.
