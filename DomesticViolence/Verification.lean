@@ -31035,12 +31035,22 @@ def section3TestCPASection60BailLink : Section3CPASection60BailLink :=
     priorOrderDisclosure := {
       accusedIdentity := 44
       bailProceedings := True
+      previousConvictionStatusDisclosed := True
+      pendingChargesAndBailStatusDisclosed := True
       DVASection5Or6OrderIssuedToProtectComplainant := True
       orderRemainsInForce := True
       courtInformedWhetherOrderWasIssued := True
       courtInformedWhetherOrderRemainsInForce := True
+      correctionalSupervisionOrParoleStatusDisclosed := True
       legalAdviserSubmittedInformationOnAccusedBehalf := True
-      accusedRequiredToConfirmOrDenyInformation := True }
+      accusedRequiredToConfirmOrDenyInformation := True
+      recordExcludesParagraphAInformation := True
+      accusedElectsToTestifyAtBailProceedings := False
+      courtWarnedThatTestimonyMayBeUsedAtTrial := False
+      testimonyAdmissibleInSubsequentProceedings := False
+      wilfulFailureOrRefusalToDisclose := False
+      wilfullyFurnishedFalseInformation := False
+      statutoryOffenceElementsRecorded := False }
     bailConditions := {
       accusedIdentity := 44
       bailConditionImposed := True
@@ -31674,5 +31684,79 @@ example : CPASection60BailAffordabilityCompliant
   simp [CPASection60BailAffordabilityCompliant,
     section3TestCPASection60BailLink]
 
+
+
+/-! ## CPA s 60(11B): disclosure and bail-record procedural safeguards -/
+
+/-- The accused must disclose the previous-conviction status in bail
+proceedings under s 60(11B)(a)(i). -/
+example : ¬ CPASection60DVAPriorOrderDisclosureCompliant
+    { section3TestCPASection60BailLink.priorOrderDisclosure with
+      previousConvictionStatusDisclosed := False } := by
+  simp [CPASection60DVAPriorOrderDisclosureCompliant,
+    section3TestCPASection60BailLink]
+
+/-- Pending charges and whether bail was granted in respect of them must be
+disclosed under s 60(11B)(a)(ii). -/
+example : ¬ CPASection60DVAPriorOrderDisclosureCompliant
+    { section3TestCPASection60BailLink.priorOrderDisclosure with
+      pendingChargesAndBailStatusDisclosed := False } := by
+  simp [CPASection60DVAPriorOrderDisclosureCompliant,
+    section3TestCPASection60BailLink]
+
+/-- The accused's correctional-supervision and parole status is part of the
+mandatory s 60(11B)(a)(iv) disclosure. -/
+example : ¬ CPASection60DVAPriorOrderDisclosureCompliant
+    { section3TestCPASection60BailLink.priorOrderDisclosure with
+      correctionalSupervisionOrParoleStatusDisclosed := False } := by
+  simp [CPASection60DVAPriorOrderDisclosureCompliant,
+    section3TestCPASection60BailLink]
+
+/-- If counsel supplies the paragraph (a) information, the court must
+require the accused to confirm or deny it. -/
+example : ¬ CPASection60DVAPriorOrderDisclosureCompliant
+    { section3TestCPASection60BailLink.priorOrderDisclosure with
+      accusedRequiredToConfirmOrDenyInformation := False } := by
+  simp [CPASection60DVAPriorOrderDisclosureCompliant,
+    section3TestCPASection60BailLink]
+
+/-- Paragraph (a) information is excluded from the bail record that forms
+part of the subsequent trial record under s 60(11B)(c). -/
+example : ¬ CPASection60DVAPriorOrderDisclosureCompliant
+    { section3TestCPASection60BailLink.priorOrderDisclosure with
+      recordExcludesParagraphAInformation := False } := by
+  simp [CPASection60DVAPriorOrderDisclosureCompliant,
+    section3TestCPASection60BailLink]
+
+/-- If the accused elects to testify in bail proceedings, the court must
+warn that the testimony may be used at trial. -/
+example : ¬ CPASection60DVAPriorOrderDisclosureCompliant
+    { section3TestCPASection60BailLink.priorOrderDisclosure with
+      accusedElectsToTestifyAtBailProceedings := True
+      courtWarnedThatTestimonyMayBeUsedAtTrial := False
+      testimonyAdmissibleInSubsequentProceedings := True } := by
+  simp [CPASection60DVAPriorOrderDisclosureCompliant,
+    section3TestCPASection60BailLink]
+
+/-- The model records the statutory offence trigger when non-disclosure or
+false information is wilful; it does not treat inadvertence as the offence. -/
+example : ¬ CPASection60DVAPriorOrderDisclosureCompliant
+    { section3TestCPASection60BailLink.priorOrderDisclosure with
+      wilfullyFurnishedFalseInformation := True
+      statutoryOffenceElementsRecorded := False } := by
+  simp [CPASection60DVAPriorOrderDisclosureCompliant,
+    section3TestCPASection60BailLink]
+
+/-- The bail-record trial rule does not apply outside bail proceedings. -/
+example : CPASection60DVAPriorOrderDisclosureCompliant
+    { section3TestCPASection60BailLink.priorOrderDisclosure with
+      bailProceedings := False
+      previousConvictionStatusDisclosed := False
+      pendingChargesAndBailStatusDisclosed := False
+      courtInformedWhetherOrderWasIssued := False
+      correctionalSupervisionOrParoleStatusDisclosed := False
+      recordExcludesParagraphAInformation := False } := by
+  simp [CPASection60DVAPriorOrderDisclosureCompliant,
+    section3TestCPASection60BailLink]
 
 end DomesticViolenceAct
