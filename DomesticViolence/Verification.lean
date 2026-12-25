@@ -5792,7 +5792,7 @@ example (f : Section5BResponseTiming)
     (h : Section5BExtensionPermitted f)
     (hExtension : f.extensionGranted) :
     f.affidavitForExtensionOrCancellation ∧
-      f.cannotProvideTimeously ∧ f.furtherOrdinaryCourtDays = 5 :=
+      f.cannotProvideTimeously ∧ f.furtherOrdinaryCourtDays ≤ 5 :=
   h hExtension
 
 /-- Section 5B(7): the respondent notification deadline is 48 hours and
@@ -34793,7 +34793,8 @@ theorem section5BFailureToFurnishExtensionForm18SourceLinked :
     section5BFailureToFurnishExtensionForm18Source,
     regulation16ValidFilingJoin, regulation16ValidProviderAffidavit,
     Regulation16FilingJoinCompliant, Regulation16Compliant,
-    Regulation16FilingIdentityLinked, section5BCalendarFixture, hValid]
+    Regulation16FilingIdentityLinked, section5BFailureToFurnishForm18ResponseSource,
+    section5BCalendarFixture, hValid]
 
 theorem section5BFailureToFurnishExtensionForm18TimelinessLinked :
     Section5BProviderResponseTimelinessLinked
@@ -35038,7 +35039,7 @@ theorem section5BFailureToFurnishExtensionProviderDecisionSourceLinked :
     section5BFailureToFurnishReg17ExtensionJoin,
     section5BFailureToFurnishReg19ExtensionServiceJoin,
     regulation17ValidExtensionJoin, regulation19To32ValidInPersonJoin,
-    regulation19ValidProviderOutcome]
+    regulation19ValidProviderOutcome, section5BExtensionDecisionFixture]
 
 def section5BFailureToFurnishExtensionApplicationDecisionSourceFixture :
     Section5BFailureToFurnishApplicationDecisionSourceLink :=
@@ -35058,7 +35059,9 @@ theorem section5BFailureToFurnishExtensionApplicationDecisionSourceLinked :
   simp [section5BFailureToFurnishExtensionApplicationDecisionSourceFixture,
     section5BFailureToFurnishExtensionDecision,
     section5BFailureToFurnishExtensionBaseFixture,
-    section5BFailureToFurnishExtensionIdentityFixture]
+    section5BFailureToFurnishExtensionIdentityFixture,
+    section5BFailureToFurnishIdentityFixture,
+    section5BExtensionDecisionFixture]
 
 
 /-! ## Short extension duration boundary regressions -/
@@ -35167,9 +35170,9 @@ theorem section5BTwoDayExtensionResponseLateOnDayEight :
     section5BCalendarFixture, hCount, hValid]
 
 example : (ProviderInformationDeadline.mk 7 true 2).Valid := by
-  decide
+  simp [ProviderInformationDeadline.Valid]
 
 example : ¬ (ProviderInformationDeadline.mk 8 true 2).Valid := by
-  decide
+  simp [ProviderInformationDeadline.Valid]
 
 end DomesticViolenceAct
