@@ -80,3 +80,8 @@ The first build of the new subsection (1) penalty selector found that the prose 
 
 
 The regression examples had the same comment-delimiter collision as the model doc comment. Reworded the descriptive prose in Verification.lean; no propositions or expected penalty values changed. Corrected exact-head CI pending.
+
+
+## Section 17(1) penalty selector verification — accepted
+
+Exact-head full CI [51760269322](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51760269322) passed for code head `c31b3652fbdf104b4840f074db2ee3d48b0398a2`, including the full Lean build and executable model inventory. This accepts the offence-class/conviction-history penalty selector and regressions for all four s 17(1) offence classes across first and repeat convictions.
