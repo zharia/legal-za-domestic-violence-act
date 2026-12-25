@@ -4479,7 +4479,7 @@ example :
         madeWilfully := True } := by
   simp [Section17FalseStatementOffenceCommitted]
 
-/-! ## Section 17(1)(a) — issued section 7 order-term and respondent continuity -/
+/-! ## Section 17(1)(a) — typed section 7 term and actual breach-event continuity -/
 
 def section17Section7OrderBreachFacts : Section17Section7OrderBreachLink :=
   { facts := {
@@ -4493,58 +4493,88 @@ def section17Section7OrderBreachFacts : Section17Section7OrderBreachLink :=
       declarationRelatingToAnyApplicationUnderAct := False
       statementFalseInMaterialRespect := False
       statementMadeWilfully := False }
-    orderFacts := {
-      complainantIdentity := 1701
+    issuedProtectionOrderIdentity := 1703
+    orderTerm := {
+      protectionOrderIdentity := 1703
+      termIdentity := 1704
       respondentIdentity := 1702
-      prohibition := .enteringWorkplaceOrStudyPlace
-      bestInterestsOfComplainant := True }
-    protectionOrderIdentity := 1703
-    breachProtectionOrderIdentity := 1703
-    orderTermIdentity := 1704
-    breachTermIdentity := 1704
-    orderIssued := True
-    termIncludedInProtectionOrder := True
-    breachRespondentIdentity := 1702
-    breachContravenesOrderTerm := True }
+      provision := .subsection1Prohibition
+      includedInIssuedProtectionOrder := True }
+    breachEvent := {
+      eventIdentity := 1705
+      protectionOrderIdentity := 1703
+      termIdentity := 1704
+      respondentIdentity := 1702
+      actualConductContravenesTerm := True }
+    orderIssued := True }
 
 example : Section17Section7OrderBreachLinkedOffenceCommitted
     section17Section7OrderBreachFacts := by
   simp [Section17Section7OrderBreachLinkedOffenceCommitted,
-    Section17Subsection1OffenceCommitted, Section7ProhibitionPermitted, section17Section7OrderBreachFacts]
+    Section17Subsection1OffenceCommitted, section17Section7OrderBreachFacts]
 
 example : ¬ Section17Section7OrderBreachLinkedOffenceCommitted
     { section17Section7OrderBreachFacts with orderIssued := False } := by
   simp [Section17Section7OrderBreachLinkedOffenceCommitted,
-    Section17Subsection1OffenceCommitted, Section7ProhibitionPermitted, section17Section7OrderBreachFacts]
+    Section17Subsection1OffenceCommitted, section17Section7OrderBreachFacts]
 
 example : ¬ Section17Section7OrderBreachLinkedOffenceCommitted
     { section17Section7OrderBreachFacts with
-      breachProtectionOrderIdentity := 1799 } := by
+      breachEvent := {
+        section17Section7OrderBreachFacts.breachEvent with
+        protectionOrderIdentity := 1799 } } := by
   simp [Section17Section7OrderBreachLinkedOffenceCommitted,
-    Section17Subsection1OffenceCommitted, Section7ProhibitionPermitted, section17Section7OrderBreachFacts]
+    Section17Subsection1OffenceCommitted, section17Section7OrderBreachFacts]
 
-example : ¬ Section17Section7OrderBreachLinkedOffenceCommitted
-    { section17Section7OrderBreachFacts with breachTermIdentity := 1799 } := by
-  simp [Section17Section7OrderBreachLinkedOffenceCommitted,
-    Section17Subsection1OffenceCommitted, Section7ProhibitionPermitted, section17Section7OrderBreachFacts]
-
-example : ¬ Section17Section7OrderBreachLinkedOffenceCommitted
-    { section17Section7OrderBreachFacts with breachRespondentIdentity := 1799 } := by
-  simp [Section17Section7OrderBreachLinkedOffenceCommitted,
-    Section17Subsection1OffenceCommitted, Section7ProhibitionPermitted, section17Section7OrderBreachFacts]
-
-/-- The s 17(1)(a) linkage does not turn a prohibited s 7 shared-
-residence term into a valid order term when its statutory best-interests
-condition is absent. -/
 example : ¬ Section17Section7OrderBreachLinkedOffenceCommitted
     { section17Section7OrderBreachFacts with
-      orderFacts := {
-        section17Section7OrderBreachFacts.orderFacts with
-        prohibition := .enteringSharedResidence
-        bestInterestsOfComplainant := False } } := by
+      breachEvent := {
+        section17Section7OrderBreachFacts.breachEvent with
+        termIdentity := 1799 } } := by
   simp [Section17Section7OrderBreachLinkedOffenceCommitted,
-    Section17Subsection1OffenceCommitted, Section7ProhibitionPermitted,
-    section17Section7OrderBreachFacts]
+    Section17Subsection1OffenceCommitted, section17Section7OrderBreachFacts]
+
+example : ¬ Section17Section7OrderBreachLinkedOffenceCommitted
+    { section17Section7OrderBreachFacts with
+      breachEvent := {
+        section17Section7OrderBreachFacts.breachEvent with
+        respondentIdentity := 1799 } } := by
+  simp [Section17Section7OrderBreachLinkedOffenceCommitted,
+    Section17Subsection1OffenceCommitted, section17Section7OrderBreachFacts]
+
+example : ¬ Section17Section7OrderBreachLinkedOffenceCommitted
+    { section17Section7OrderBreachFacts with
+      orderTerm := {
+        section17Section7OrderBreachFacts.orderTerm with
+        includedInIssuedProtectionOrder := False } } := by
+  simp [Section17Section7OrderBreachLinkedOffenceCommitted,
+    Section17Subsection1OffenceCommitted, section17Section7OrderBreachFacts]
+
+example : ¬ Section17Section7OrderBreachLinkedOffenceCommitted
+    { section17Section7OrderBreachFacts with
+      orderTerm := {
+        section17Section7OrderBreachFacts.orderTerm with
+        protectionOrderIdentity := 1799 } } := by
+  simp [Section17Section7OrderBreachLinkedOffenceCommitted,
+    Section17Subsection1OffenceCommitted, section17Section7OrderBreachFacts]
+
+example : ¬ Section17Section7OrderBreachLinkedOffenceCommitted
+    { section17Section7OrderBreachFacts with
+      facts := {
+        section17Section7OrderBreachFacts.facts with
+        contravenesSection7ProhibitionConditionObligationOrOrder := False } } := by
+  simp [Section17Section7OrderBreachLinkedOffenceCommitted,
+    Section17Subsection1OffenceCommitted, section17Section7OrderBreachFacts]
+
+/-- The offence link also accepts a section 7(2) condition/recommendation
+term; it does not accidentally treat every s 7 term as a prohibition. -/
+example : Section17Section7OrderBreachLinkedOffenceCommitted
+    { section17Section7OrderBreachFacts with
+      orderTerm := {
+        section17Section7OrderBreachFacts.orderTerm with
+        provision := .subsection2AdditionalConditionOrRecommendation } } := by
+  simp [Section17Section7OrderBreachLinkedOffenceCommitted,
+    Section17Subsection1OffenceCommitted, section17Section7OrderBreachFacts]
 
 example : ¬ Section17Section7OrderBreachLinkedOffenceCommitted
     { section17Section7OrderBreachFacts with
@@ -4552,7 +4582,7 @@ example : ¬ Section17Section7OrderBreachLinkedOffenceCommitted
         section17Section7OrderBreachFacts.facts with
         offence := .identityRevealingPublicationUnderSection11_2_a } } := by
   simp [Section17Section7OrderBreachLinkedOffenceCommitted,
-    Section17Subsection1OffenceCommitted, Section7ProhibitionPermitted, section17Section7OrderBreachFacts]
+    Section17Subsection1OffenceCommitted, section17Section7OrderBreachFacts]
 
 /-! ## Section 17(1)(b) — identity-publication event continuity -/
 
