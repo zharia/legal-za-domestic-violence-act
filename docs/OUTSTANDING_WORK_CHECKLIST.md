@@ -2987,3 +2987,8 @@ Added `Section5BRemovalCommandEventIdentityLink` and an event-linked s 17(3) pro
 
 
 **Section 5B(11)(c) event-identity join accepted:** exact-head full CI [51838332549](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51838332549) passed for code head `bcb00805c296823c70444a4cd5343ff8d6046e7b`, including executable model inventory. First-class typed issuance event, operative variation terms and evidence provenance remain open. Source: `source/section-5b-11c-removal-command-event-identity-2026-12-25.md`.
+
+
+## U-028 — First-class s 5B(6)(a) issuance event
+
+Added `Section5BRemovalOrderIssuanceEvent` to bind the order-duty facts to order, communication, hosting-provider and recipient identities. `Section5BRemovalCommandEventIdentityLink` now consumes this event and links the s 17(3) failure assessment to it. Exact-head CI pending. Variation terms, source-document provenance and service evidence remain open. Source: `source/section-5b-6a-typed-removal-order-issuance-event-2026-12-25.md`.
