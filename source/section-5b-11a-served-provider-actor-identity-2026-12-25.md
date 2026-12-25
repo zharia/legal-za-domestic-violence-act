@@ -91,3 +91,8 @@ Run [51853926174](https://github.com/zharia/legal-za-domestic-violence-act/actio
 ### Response-time calendar proof correction — 25 December 2026
 
 Run [51854233211](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51854233211) passed the full Lean build but left one court-day count proof open because the calendar fixture was unfolded in the goal but not in the count hypothesis. Corrected by unfolding both count and validity hypotheses. Commit `fbe6cda4969a142d3af96dc2aaafa83858905714`; exact-head CI pending.
+
+
+### Response-time proof correction — wrapper fixture (25 December 2026)
+
+Run [51854539506](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51854539506) passed the full Lean build but left the response calendar proof open because the calendar-verified failure wrapper was not unfolded to the calendar fixture. Added the wrapper fixture to the simp set in `f30df15165eef57571391293fdfb5fcd9396ee74`; exact-head CI pending.
