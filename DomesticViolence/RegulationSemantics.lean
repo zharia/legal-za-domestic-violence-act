@@ -5739,75 +5739,78 @@ structure Regulation22RefundOrderSourceEvidence where
 
 def Regulation22RefundOrderSourceEvidenceLinked
     (join : Regulation22RefundOrderJoin)
-    (source : Regulation22RefundOrderSourceEvidence) : Prop :=
+    (source : Option Regulation22RefundOrderSourceEvidence) : Prop :=
   Regulation22RefundOrderJoinCompliant join ∧
-  0 < source.form28DocumentIdentity ∧
-  source.form28DocumentIdentity = source.form28DocumentIdentityInCourtRecord ∧
-  0 < source.form28ArtifactIdentity ∧
-  source.form28ArtifactIdentity = source.form28ArtifactIdentityInCourtRecord ∧
-  0 < source.form28Identity ∧
-  source.form28Identity = source.form28IdentityInDocument ∧
-  source.form28Identity = source.form28IdentityInArtifact ∧
-  source.form28Identity = source.form28IdentityInCourtRecord ∧
-  0 < source.statePaymentOrderDocumentIdentity ∧
-  source.statePaymentOrderDocumentIdentity =
-    source.statePaymentOrderDocumentIdentityInCourtRecord ∧
-  0 < source.statePaymentOrderArtifactIdentity ∧
-  source.statePaymentOrderArtifactIdentity =
-    source.statePaymentOrderArtifactIdentityInCourtRecord ∧
-  source.statePaymentOrderIdentityInDocument = join.details.statePaymentOrderIdentity ∧
-  source.statePaymentOrderIdentityInArtifact = join.details.statePaymentOrderIdentity ∧
-  0 < source.statePaymentDocumentIdentity ∧
-  source.statePaymentDocumentIdentity = source.statePaymentDocumentIdentityInPaymentRecord ∧
-  0 < source.statePaymentArtifactIdentity ∧
-  source.statePaymentArtifactIdentity = source.statePaymentArtifactIdentityInPaymentRecord ∧
-  source.statePaymentIdentityInDocument = join.details.statePaymentIdentity ∧
-  source.statePaymentIdentityInArtifact = join.details.statePaymentIdentity ∧
-  0 < source.statePaymentRecordIdentity ∧
-  source.caseReferenceInOrder = join.details.caseReferenceInOrder ∧
-  source.caseReferenceInStatePayment = join.details.caseReferenceInStatePayment ∧
-  source.applicationIdentityInOrder = join.details.applicationIdentityInOrder ∧
-  source.applicationIdentityInStatePayment = join.details.applicationIdentityInStatePayment ∧
-  source.statePaymentIdentity = join.details.statePaymentIdentity ∧
-  source.statePaymentIdentityInOrder = join.details.statePaymentIdentityInOrder ∧
-  source.statePaymentIdentityInPaymentRecord = join.details.statePaymentIdentity ∧
-  source.statePaymentOrderIdentity = join.details.statePaymentOrderIdentity ∧
-  source.statePaymentOrderIdentityInRefundOrder =
+  (join.refund.refundOrderMade →
+    ∃ evidence, source = some evidence ∧
+      (0 < evidence.form28DocumentIdentity ∧
+  evidence.form28DocumentIdentity = evidence.form28DocumentIdentityInCourtRecord ∧
+  0 < evidence.form28ArtifactIdentity ∧
+  evidence.form28ArtifactIdentity = evidence.form28ArtifactIdentityInCourtRecord ∧
+  0 < evidence.form28Identity ∧
+  evidence.form28Identity = evidence.form28IdentityInDocument ∧
+  evidence.form28Identity = evidence.form28IdentityInArtifact ∧
+  evidence.form28Identity = evidence.form28IdentityInCourtRecord ∧
+  0 < evidence.statePaymentOrderDocumentIdentity ∧
+  evidence.statePaymentOrderDocumentIdentity =
+    evidence.statePaymentOrderDocumentIdentityInCourtRecord ∧
+  0 < evidence.statePaymentOrderArtifactIdentity ∧
+  evidence.statePaymentOrderArtifactIdentity =
+    evidence.statePaymentOrderArtifactIdentityInCourtRecord ∧
+  evidence.statePaymentOrderIdentityInDocument = join.details.statePaymentOrderIdentity ∧
+  evidence.statePaymentOrderIdentityInArtifact = join.details.statePaymentOrderIdentity ∧
+  0 < evidence.statePaymentDocumentIdentity ∧
+  evidence.statePaymentDocumentIdentity = evidence.statePaymentDocumentIdentityInPaymentRecord ∧
+  0 < evidence.statePaymentArtifactIdentity ∧
+  evidence.statePaymentArtifactIdentity = evidence.statePaymentArtifactIdentityInPaymentRecord ∧
+  evidence.statePaymentIdentityInDocument = join.details.statePaymentIdentity ∧
+  evidence.statePaymentIdentityInArtifact = join.details.statePaymentIdentity ∧
+  0 < evidence.statePaymentRecordIdentity ∧
+  evidence.caseReferenceInOrder = join.details.caseReferenceInOrder ∧
+  evidence.caseReferenceInStatePayment = join.details.caseReferenceInStatePayment ∧
+  evidence.applicationIdentityInOrder = join.details.applicationIdentityInOrder ∧
+  evidence.applicationIdentityInStatePayment = join.details.applicationIdentityInStatePayment ∧
+  evidence.statePaymentIdentity = join.details.statePaymentIdentity ∧
+  evidence.statePaymentIdentityInOrder = join.details.statePaymentIdentityInOrder ∧
+  evidence.statePaymentIdentityInPaymentRecord = join.details.statePaymentIdentity ∧
+  evidence.statePaymentOrderIdentity = join.details.statePaymentOrderIdentity ∧
+  evidence.statePaymentOrderIdentityInRefundOrder =
     join.details.statePaymentOrderIdentityInRefundOrder ∧
-  source.providerIdentityInStatePayment = join.details.providerIdentityInStatePayment ∧
-  source.providerIdentityInPaymentRecord = join.details.providerIdentityInPaymentRecord ∧
-  source.statePaidAmountCents = join.details.statePaidAmountCents ∧
-  source.statePaidAmountCentsInPaymentRecord = join.details.statePaidAmountCents ∧
-  source.refundAmountCents = join.details.refundAmountCents ∧
-  source.refundAmountCentsInOrder = join.details.refundAmountCents ∧
-  source.refundDecision = join.details.refundDecision ∧
-  source.refundDecisionInOrder = join.details.refundDecision ∧
-  source.refundRecipientIdentityInOrder = join.details.refundRecipientIdentityInOrder ∧
-  source.orderSourceOriginRecorded ∧
-  source.orderAuthenticityAssessmentRecorded ∧
-  source.statePaymentOrderSourceOriginRecorded ∧
-  source.statePaymentOrderAuthenticityAssessmentRecorded ∧
-  source.statePaymentSourceOriginRecorded ∧
-  source.statePaymentAuthenticityAssessmentRecorded ∧
-  source.form28ArtifactMatchesCourtRecord ∧
-  source.statePaymentOrderArtifactMatchesCourtRecord ∧
-  source.statePaymentArtifactMatchesPaymentRecord ∧
+  evidence.providerIdentityInStatePayment = join.details.providerIdentityInStatePayment ∧
+  evidence.providerIdentityInPaymentRecord = join.details.providerIdentityInPaymentRecord ∧
+  evidence.statePaidAmountCents = join.details.statePaidAmountCents ∧
+  evidence.statePaidAmountCentsInPaymentRecord = join.details.statePaidAmountCents ∧
+  evidence.refundAmountCents = join.details.refundAmountCents ∧
+  evidence.refundAmountCentsInOrder = join.details.refundAmountCents ∧
+  evidence.refundDecision = join.details.refundDecision ∧
+  evidence.refundDecisionInOrder = join.details.refundDecision ∧
+  evidence.refundRecipientIdentityInOrder = join.details.refundRecipientIdentityInOrder ∧
+  evidence.orderSourceOriginRecorded ∧
+  evidence.orderAuthenticityAssessmentRecorded ∧
+  evidence.statePaymentOrderSourceOriginRecorded ∧
+  evidence.statePaymentOrderAuthenticityAssessmentRecorded ∧
+  evidence.statePaymentSourceOriginRecorded ∧
+  evidence.statePaymentAuthenticityAssessmentRecorded ∧
+  evidence.form28ArtifactMatchesCourtRecord ∧
+  evidence.statePaymentOrderArtifactMatchesCourtRecord ∧
+  evidence.statePaymentArtifactMatchesPaymentRecord ∧
   (join.details.refundDecision = .noRefundToState →
-    ¬ source.refundPaymentObserved) ∧
-  (source.refundPaymentObserved →
-    (source.refundPaymentRecordIdentity.isSome ∧
-     source.refundPaymentArtifactIdentity.isSome ∧
-     source.refundPaymentAmountCents = some join.details.refundAmountCents ∧
-     source.refundPaymentRecipientIdentity =
+    ¬ evidence.refundPaymentObserved) ∧
+  (evidence.refundPaymentObserved →
+    (evidence.refundPaymentRecordIdentity.isSome ∧
+     evidence.refundPaymentArtifactIdentity.isSome ∧
+     evidence.refundPaymentAmountCents = some join.details.refundAmountCents ∧
+     evidence.refundPaymentRecipientIdentity =
        some join.details.refundRecipientIdentityInOrder ∧
-     source.refundPaymentSourceOriginRecorded ∧
-     source.refundPaymentAuthenticityAssessmentRecorded ∧
-     source.refundPaymentMatchesOrderAndRecipient)) ∧
-  (¬ source.refundPaymentObserved →
-    (source.refundPaymentRecordIdentity.isNone ∧
-     source.refundPaymentArtifactIdentity.isNone ∧
-     source.refundPaymentAmountCents.isNone ∧
-     source.refundPaymentRecipientIdentity.isNone))
+     evidence.refundPaymentSourceOriginRecorded ∧
+     evidence.refundPaymentAuthenticityAssessmentRecorded ∧
+     evidence.refundPaymentMatchesOrderAndRecipient)) ∧
+  (¬ evidence.refundPaymentObserved →
+    (evidence.refundPaymentRecordIdentity.isNone ∧
+     evidence.refundPaymentArtifactIdentity.isNone ∧
+     evidence.refundPaymentAmountCents.isNone ∧
+     evidence.refundPaymentRecipientIdentity.isNone)))) ∧
+  (¬ join.refund.refundOrderMade → source = none)
 
 theorem regulation32_return_deadline_is_24_hours
     (r : Regulation32ServiceReturn)
