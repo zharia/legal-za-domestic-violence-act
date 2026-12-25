@@ -6980,3 +6980,8 @@ Expanded the false-affidavit offence route enum to cover all four affidavits exp
 
 
 **Section 5B(11)(b) verification acceptance — 25 December 2026:** exact-head full CI [51834564323](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51834564323) passed for code head `4c2f7f93f39f227ee3382df8330fa62e16968b72`, including the full Lean build and executable model inventory. All four affidavit sources expressly named in the subsection are now represented separately; the material-falsity requirement is preserved without adding an unstated wilfulness element. Evidence identity and factual falsity remain open.
+
+
+## 25 December 2026 — Section 5B(11)(d) notification identity continuity
+
+Added an identity-bound s 5B(11)(d) failure contract. It binds the direction provider, furnishing provider, provider/employee actor, intended respondent, furnished information item and direction. If notice did not occur, the absent-notice branch is explicit. If notice occurred, its actual identity record is retained and mismatches in notifying provider, recipient, information item or direction can constitute non-compliance even where the content/timing flags are otherwise positive. The s 17(3) offence projection now consumes this identity-linked predicate. Positive/negative regressions cover no notice, wrong notifying provider, compliant matching notice and missing event evidence. Exact-head CI pending; evidence provenance and full subsection scenario assurance remain open.
