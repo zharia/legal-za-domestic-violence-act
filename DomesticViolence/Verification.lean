@@ -30083,20 +30083,20 @@ example : ¬ CPAArrestForceCompliant
     { section3TestArrestForceLink.force with
       suspectResists := False
       suspectFlees := False } := by
-  simp [CPAArrestForceCompliant]
+  simp [CPAArrestForceCompliant, section3TestArrestForceLink]
 
 /-- Force is not authorised by s 49 unless the statutory suspect
 definition is met by reasonable suspicion. -/
 example : ¬ CPAArrestForceCompliant
     { section3TestArrestForceLink.force with
       suspectReasonablySuspectedOfCommittingOrHavingCommittedAnOffence := False } := by
-  simp [CPAArrestForceCompliant]
+  simp [CPAArrestForceCompliant, section3TestArrestForceLink]
 
 /-- Force must be reasonably necessary and proportional. -/
 example : ¬ CPAArrestForceCompliant
     { section3TestArrestForceLink.force with
       forceProportional := False } := by
-  simp [CPAArrestForceCompliant]
+  simp [CPAArrestForceCompliant, section3TestArrestForceLink]
 
 /-- Deadly force requires at least one of the two statutory gateways. -/
 example : ¬ CPAArrestForceCompliant
@@ -30105,7 +30105,7 @@ example : ¬ CPAArrestForceCompliant
       suspectThreatensSeriousViolenceToAnyPerson := False
       reasonableGroundsForSeriousBodilyHarmOffence := False
       noOtherReasonableMeansOfEffectingArrest := False } := by
-  simp [CPAArrestForceCompliant]
+  simp [CPAArrestForceCompliant, section3TestArrestForceLink]
 
 def section3TestCPA50PostArrestFacts : CPA50PostArrestProcedureFacts :=
   { initial := {
@@ -30180,7 +30180,8 @@ example : Section3PostArrestProcedureLinkedCompliant
       CPA50InitialPostArrestCompliant,
       CPA50CourtAppearanceDeadlineCompliant,
       CPA50IllnessExtensionCompliant, CPA50TransitExtensionCompliant,
-      CPA50FirstAppearanceCompliant, section3TestPostArrestProcedureLink,
+      CPA50FirstAppearanceCompliant, CPA50WithinOrdinaryCourtHours,
+      section3TestPostArrestProcedureLink,
       section3TestCPA50PostArrestFacts],
     by simp [ConstitutionSection35PostArrestCompliant,
       ConstitutionSection35CourtAppearanceCompliant,
@@ -30195,7 +30196,7 @@ example : ¬ CPA50CourtAppearanceDeadlineCompliant
       hoursFromArrestToCourt := 49 } := by
   simp [CPA50CourtAppearanceDeadlineCompliant,
     CPA50IllnessExtensionCompliant, CPA50TransitExtensionCompliant,
-    section3TestCPA50PostArrestFacts]
+    CPA50WithinOrdinaryCourtHours, section3TestCPA50PostArrestFacts]
 
 /-- The CPA first-appearance fallback requires release if neither charging
 nor a reason for continued detention is supplied. -/
@@ -30233,7 +30234,7 @@ example : ¬ Section3PostArrestProcedureLinkedCompliant
 example : ¬ CPAArrestForceCompliant
     { section3TestArrestForceLink.force with
       arrestorAuthorisedToArrestOrAssist := False } := by
-  simp [CPAArrestForceCompliant]
+  simp [CPAArrestForceCompliant, section3TestArrestForceLink]
 
 /-- Deadly force is permitted by the first statutory gateway where the
 suspect threatens serious violence to any person. -/
@@ -30304,6 +30305,7 @@ example : ConstitutionSection35CourtAppearanceCompliant
       ordinaryCourtDayAt48HourExpiry := True
       broughtByEndOfFirstCourtDay := True } := by
   simp [ConstitutionSection35CourtAppearanceCompliant,
+    CPA50WithinOrdinaryCourtHours,
     section3TestConstitutionSection35PostArrestFacts]
 
 /-- Constitution s 35(1)(e): release is a valid first-appearance outcome
