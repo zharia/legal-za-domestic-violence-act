@@ -2482,3 +2482,7 @@ Public education now requires exact coverage of the six SAPS-member duty anchors
 ## Section 18B shelter simplifier declaration-order correction — 25 December 2026
 
 The literal shelter-governance simp theorem was correct but declared after the integrated operational-content example that needed it. Lean processes declarations sequentially, so it was unavailable to that earlier proof. The theorem and its projection lemma are now placed immediately after the fixture and before the integrated inventory examples. No predicates or tests were weakened. Exact-head full CI pending.
+
+## Section 18B integrated proof projection completion — 25 December 2026
+
+The latest inventory identified two further proof-maintenance points: the literal shelter fixture theorem needed to be explicitly supplied to the integrated simplifier after record reduction, and the public-education projection theorem still exposed the pre-SAPS-coverage conjunction. The integrated simp calls now include the exact literal shelter theorem, and the projection theorem includes the new SAPS duty coverage conjunct. No statutory predicate was relaxed. Exact-head full CI pending.

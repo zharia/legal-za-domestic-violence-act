@@ -12637,6 +12637,7 @@ example : Section18BOperationalContentComplete section18bTestOperationalContent 
     section18bTestFunctionaryDutyCoverageComplete,
     Section18BSAPSObligationCoverageComplete,
     section18bTestSAPSObligationCoverageComplete,
+    section18bTestShelterGovernanceLiteralComplete,
     section18bTestComplaintSubjectDefinitions,
     Section18BComplaintInstitutionCoverageComplete,
     section18BRequiredComplaintSubjects,
@@ -12660,6 +12661,7 @@ example : ¬ Section18BOperationalContentComplete
     section18bTestFunctionaryDutyCoverageComplete,
     Section18BSAPSObligationCoverageComplete,
     section18bTestSAPSObligationCoverageComplete,
+    section18bTestShelterGovernanceLiteralComplete,
     section18bTestComplaintSubjectDefinitions,
     Section18BComplaintInstitutionCoverageComplete,
     section18BRequiredComplaintSubjects,
@@ -12681,6 +12683,7 @@ example : ¬ Section18BOperationalContentComplete
     section18bTestFunctionaryDutyCoverageComplete,
     Section18BSAPSObligationCoverageComplete,
     section18bTestSAPSObligationCoverageComplete,
+    section18bTestShelterGovernanceLiteralComplete,
     section18bTestComplaintSubjectDefinitions,
     Section18BComplaintInstitutionCoverageComplete,
     section18BRequiredComplaintSubjects,
@@ -12709,6 +12712,7 @@ example : ¬ Section18BOperationalContentComplete
     section18bTestFunctionaryDutyCoverageComplete,
     Section18BSAPSObligationCoverageComplete,
     section18bTestSAPSObligationCoverageComplete,
+    section18bTestShelterGovernanceLiteralComplete,
     section18bTestComplaintSubjectDefinitions, Section18BComplaintInstitutionCoverageComplete,
     section18BRequiredComplaintSubjects, section18bTestComplaintInstitutionRoutes,
     Section18BRiskAssessmentComplete,
@@ -12824,6 +12828,7 @@ example : ¬ Section18BOperationalContentComplete
     section18bTestFunctionaryDutyCoverageComplete,
     Section18BSAPSObligationCoverageComplete,
     section18bTestSAPSObligationCoverageComplete,
+    section18bTestShelterGovernanceLiteralComplete,
     section18bTestComplaintSubjectDefinitions,
     Section18BComplaintInstitutionCoverageComplete,
     section18BRequiredComplaintSubjects,
@@ -12965,6 +12970,7 @@ example : ¬ Section18BOperationalContentComplete
     section18bTestFunctionaryDutyCoverageComplete,
     Section18BSAPSObligationCoverageComplete,
     section18bTestSAPSObligationCoverageComplete,
+    section18bTestShelterGovernanceLiteralComplete,
     section18bTestComplaintSubjectDefinitions,
     Section18BComplaintInstitutionCoverageComplete,
     section18BRequiredComplaintSubjects,
@@ -12989,6 +12995,7 @@ example : ¬ Section18BOperationalContentComplete
     section18bTestFunctionaryDutyCoverageComplete,
     Section18BSAPSObligationCoverageComplete,
     section18bTestSAPSObligationCoverageComplete,
+    section18bTestShelterGovernanceLiteralComplete,
     section18bTestComplaintSubjectDefinitions,
     Section18BComplaintInstitutionCoverageComplete,
     section18BRequiredComplaintSubjects,
@@ -13336,7 +13343,8 @@ example (f : Section18BPublicEducation)
       Section18BComplaintInstitutionCoverageComplete f.complaintInstitutionRoutes ∧
       Section18BComplaintSubjectDefinitionsComplete f.complaintSubjectDefinitions ∧
       Section18BFunctionaryObligationCoverageComplete f.functionaryObligationAnchorsExplained ∧
-      Section18BFunctionaryDutyCoverageComplete f.functionaryDutiesExplained :=
+      Section18BFunctionaryDutyCoverageComplete f.functionaryDutiesExplained ∧
+      Section18BSAPSObligationCoverageComplete f.sapsObligationAnchorsExplained :=
   h
 
 /-! ## Integrated section 18B acceptance regressions
@@ -13369,6 +13377,7 @@ example : Section18BFullDirectiveCompliant
     section18bTestFunctionaryDutyCoverageComplete,
     Section18BSAPSObligationCoverageComplete,
     section18bTestSAPSObligationCoverageComplete,
+    section18bTestShelterGovernanceLiteralComplete,
     section18bTestComplaintSubjectDefinitions,
     Section18BComplaintInstitutionCoverageComplete,
     section18BRequiredComplaintSubjects,
@@ -13411,6 +13420,7 @@ example : ¬ Section18BFullDirectiveCompliant
     section18bTestFunctionaryDutyCoverageComplete,
     Section18BSAPSObligationCoverageComplete,
     section18bTestSAPSObligationCoverageComplete,
+    section18bTestShelterGovernanceLiteralComplete,
     section18bTestComplaintSubjectDefinitions,
     Section18BComplaintInstitutionCoverageComplete,
     section18BRequiredComplaintSubjects,
@@ -13457,6 +13467,7 @@ example : ¬ Section18BFullDirectiveCompliant
     section18bTestFunctionaryDutyCoverageComplete,
     Section18BSAPSObligationCoverageComplete,
     section18bTestSAPSObligationCoverageComplete,
+    section18bTestShelterGovernanceLiteralComplete,
     section18bTestComplaintSubjectDefinitions,
     Section18BComplaintInstitutionCoverageComplete,
     section18BRequiredComplaintSubjects,
@@ -13502,6 +13513,7 @@ example : ¬ Section18BFullDirectiveCompliant
     section18bTestFunctionaryDutyCoverageComplete,
     Section18BSAPSObligationCoverageComplete,
     section18bTestSAPSObligationCoverageComplete,
+    section18bTestShelterGovernanceLiteralComplete,
     section18bTestComplaintSubjectDefinitions,
     Section18BComplaintInstitutionCoverageComplete,
     section18BRequiredComplaintSubjects,
