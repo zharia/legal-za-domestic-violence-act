@@ -18936,6 +18936,102 @@ def regulation30To31ValidWorkflow : Regulation30To31Workflow :=
   { application := regulation30ValidApplication
     notice := regulation31ValidNotice }
 
+def regulation31ValidNoticeSource : Regulation31NoticeSourceEvidence :=
+  { form39DocumentIdentity := 31001
+    form39DocumentIdentityInCourtRecord := 31001
+    form39ArtifactIdentity := 31002
+    form39ArtifactIdentityInCourtRecord := 31002
+    complainantCopyDocumentIdentity := 31003
+    complainantCopyDocumentIdentityInForwardingRecord := 31003
+    complainantCopyArtifactIdentity := 31004
+    complainantCopyArtifactIdentityInForwardingRecord := 31004
+    respondentCopyDocumentIdentity := 31005
+    respondentCopyDocumentIdentityInForwardingRecord := 31005
+    respondentCopyArtifactIdentity := 31006
+    respondentCopyArtifactIdentityInForwardingRecord := 31006
+    caseIdentity := 303
+    caseIdentityInForm39 := 303
+    applicationIdentity := 304
+    applicationIdentityInForm39 := 304
+    complainantIdentity := 300
+    complainantIdentityInForm39 := 300
+    complainantIdentityInForwardedCopy := 300
+    respondentIdentity := 301
+    respondentIdentityInForm39 := 301
+    respondentIdentityInForwardedCopy := 301
+    applicantIdentity := 300
+    applicantIdentityInForm39 := 300
+    protectionOrderIdentity := 302
+    protectionOrderIdentityInForm39 := 302
+    form39Identity := 313
+    form39IdentityInComplainantForwarding := 313
+    form39IdentityInRespondentForwarding := 313
+    clerkIdentity := 314
+    clerkIdentityInForm39 := 314
+    clerkIdentityInComplainantForwarding := 314
+    clerkIdentityInRespondentForwarding := 314
+    complainantForwardingRecordIdentity := 31007
+    respondentForwardingRecordIdentity := 31008
+    form39SourceOriginRecorded := True
+    form39AuthenticityAssessmentRecorded := True
+    complainantCopySourceOriginRecorded := True
+    complainantCopyAuthenticityAssessmentRecorded := True
+    respondentCopySourceOriginRecorded := True
+    respondentCopyAuthenticityAssessmentRecorded := True
+    form39ArtifactMatchesCourtRecord := True
+    complainantCopyMatchesForwardingRecord := True
+    respondentCopyMatchesForwardingRecord := True }
+
+example : Regulation31NoticeSourceEvidenceLinked
+    regulation30To31ValidWorkflow regulation31ValidNoticeSource := by
+  simp [Regulation31NoticeSourceEvidenceLinked,
+    Regulation30To31WorkflowCompliant, Regulation30Compliant,
+    Regulation30IdentityLinked, Regulation30Form38ContentComplete,
+    Regulation31Compliant, Regulation31IdentityLinked,
+    Regulation31Form39ContentComplete, Regulation31PartyForwardingCompliant,
+    regulation30To31ValidWorkflow, regulation30ValidApplication,
+    regulation30ValidForm38, regulation31ValidNotice, regulation31ValidForm39,
+    regulation31ValidNoticeSource]
+
+example : ¬ Regulation31NoticeSourceEvidenceLinked
+    regulation30To31ValidWorkflow
+    { regulation31ValidNoticeSource with
+      respondentCopyArtifactIdentityInForwardingRecord := 999 } := by
+  simp [Regulation31NoticeSourceEvidenceLinked,
+    Regulation30To31WorkflowCompliant, Regulation30Compliant,
+    Regulation30IdentityLinked, Regulation30Form38ContentComplete,
+    Regulation31Compliant, Regulation31IdentityLinked,
+    Regulation31Form39ContentComplete, Regulation31PartyForwardingCompliant,
+    regulation30To31ValidWorkflow, regulation30ValidApplication,
+    regulation30ValidForm38, regulation31ValidNotice, regulation31ValidForm39,
+    regulation31ValidNoticeSource]
+
+example : ¬ Regulation31NoticeSourceEvidenceLinked
+    regulation30To31ValidWorkflow
+    { regulation31ValidNoticeSource with
+      respondentIdentityInForwardedCopy := 999 } := by
+  simp [Regulation31NoticeSourceEvidenceLinked,
+    Regulation30To31WorkflowCompliant, Regulation30Compliant,
+    Regulation30IdentityLinked, Regulation30Form38ContentComplete,
+    Regulation31Compliant, Regulation31IdentityLinked,
+    Regulation31Form39ContentComplete, Regulation31PartyForwardingCompliant,
+    regulation30To31ValidWorkflow, regulation30ValidApplication,
+    regulation30ValidForm38, regulation31ValidNotice, regulation31ValidForm39,
+    regulation31ValidNoticeSource]
+
+example : ¬ Regulation31NoticeSourceEvidenceLinked
+    regulation30To31ValidWorkflow
+    { regulation31ValidNoticeSource with
+      respondentForwardingRecordIdentity := 31007 } := by
+  simp [Regulation31NoticeSourceEvidenceLinked,
+    Regulation30To31WorkflowCompliant, Regulation30Compliant,
+    Regulation30IdentityLinked, Regulation30Form38ContentComplete,
+    Regulation31Compliant, Regulation31IdentityLinked,
+    Regulation31Form39ContentComplete, Regulation31PartyForwardingCompliant,
+    regulation30To31ValidWorkflow, regulation30ValidApplication,
+    regulation30ValidForm38, regulation31ValidNotice, regulation31ValidForm39,
+    regulation31ValidNoticeSource]
+
 example : Regulation30To31WorkflowCompliant regulation30To31ValidWorkflow := by
   simp [Regulation30To31WorkflowCompliant, Regulation30Compliant,
     Regulation30IdentityLinked, Regulation30Form38ContentComplete,
