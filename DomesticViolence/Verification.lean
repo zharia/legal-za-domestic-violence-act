@@ -30501,6 +30501,7 @@ def regulation22RefundOrderedNotYetPaidSource : Regulation22RefundOrderSourceEvi
       refundPaymentObserved := False
       refundPaymentRecordIdentity := none
       refundPaymentArtifactIdentity := none
+      refundPaymentTransactionIdentity := none
       refundPaymentAmountCents := none
       refundPaymentRecipientIdentity := none
       refundPaymentSourceOriginRecorded := False
