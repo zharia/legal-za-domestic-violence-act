@@ -1411,3 +1411,8 @@ Exact-head full CI [51760269322](https://github.com/zharia/legal-za-domestic-vio
 ## B2 reporting-protection identity composition — 25 December 2026
 
 The s 2A(3) protection route is now composed with the same identified section 1 functionary and report record used by s 2A(2). The s 2B(3) protection and s 2B(4) offence routes are now composed over the same report facts and qualified adult reporter. This closes the two declaration-level partial mappings (AR-004 and AR-006) in the 93-row B2 crosswalk. Exact-head CI pending; see `source/section-2a-2b-reporting-protection-identity-composition-2026-12-25.md`.
+
+
+## Reporting-protection composition verification — accepted
+
+Exact-head full CI [51760592626](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51760592626) passed for code head `2a9fec9c27912fafb7c5f54d5f00bbf0ff124c61`, including the full Lean build and executable model inventory. This accepts the s 2A functionary/report/protection composition and the s 2B same-report/adult-reporter/protection/offence composition, with regressions rejecting reporter-identity mismatches.
