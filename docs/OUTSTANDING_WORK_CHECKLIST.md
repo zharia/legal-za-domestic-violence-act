@@ -3642,3 +3642,11 @@ Add a source-evidence layer that separately identifies the Form 34 affidavit and
 
 - [x] Bind the order, cost-evidence and means-proof identities inside their source documents/artifacts.
 - [ ] Exact-head CI for the identity-to-artifact refinement (`51862258768`, `51862283312`).
+
+
+### R — Regulation 34 proof/fixture correction
+
+- [x] Move source fixtures after their semantic fixture declarations.
+- [x] Populate order/cost/means identity-to-artifact fields.
+- [x] Unfold the base source fixture in the no-order proof.
+- [ ] Exact-head CI for `195fab933960ccb3587886dfdcc1c0aebf122961` and `cd74fe20e088b346e99df68b20e14a26164f98b9`.
