@@ -28056,8 +28056,6 @@ example : Regulation20RemovalOrderTo32ServiceJoinCompliant
     Regulation32AmendedDocumentCompliant]
 
 
-/-- Form 23 service at two hours is outside Regulation 20(2)'s one-hour
-maximum even where the other service and return facts are satisfied. -/
 /-- Form 23's removal terms must survive unchanged into both the
 service return and the captured court record. -/
 example : ¬ Regulation20RemovalOrderIdentityLinked
@@ -28079,6 +28077,8 @@ example : ¬ Regulation20RemovalOrderIdentityLinked
 def regulation20LateRemovalOrderService : Regulation20RemovalOrderTo32ServiceJoin :=
   { regulation20ValidRemovalOrderJoin with hoursFromOrderToService := 2 }
 
+/-- Form 23 service at two hours is outside Regulation 20(2)'s one-hour
+maximum even where the other service and return facts are satisfied. -/
 example : ¬ Regulation20RemovalOrderTo32ServiceJoinCompliant
     regulation20LateRemovalOrderService := by
   simp [Regulation20RemovalOrderTo32ServiceJoinCompliant,
