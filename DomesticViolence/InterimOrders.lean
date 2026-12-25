@@ -669,6 +669,8 @@ structure Section5ASubpoenaFacts where
   subpoenaedPersonIdentity : Option Nat := none
   /-- Correlation token for the particular s 5A(1) subpoena event. -/
   subpoenaEventIdentity : Option Nat := none
+  /-- Identity of the book, document or object specified for production. -/
+  subpoenaedMaterialIdentity : Option Nat := none
 
 def Section5ASubpoenaPermitted (f : Section5ASubpoenaFacts) : Prop :=
   f.proceedingsUnderThisAct ∧ f.subpoenaIssuedInPrescribedManner ∧
