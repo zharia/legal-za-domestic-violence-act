@@ -81,3 +81,10 @@ The Act-side typed variation event also now carries `Section5BRemovalChallengePr
 Form 23's prescribed field inventory distinguishes communication/link identification from the removal/disable-access instruction and required action/compliance time. The Regulation 20 Form 23 identity link now carries a distinct `removalTermsIdentityInOrder`; the composite requires it to equal the Act issuance event's original `removalTermsIdentity`. A negative regression rejects a Form 23 record whose instruction-term identity differs even when order, communication and provider identities match. The Form 27 variation route separately binds its operative-removal-terms identity to the Act variation.
 
 **Accepted:** the Form 23 term-identity refinement passed exact-head full CI [51841783359](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51841783359) for code head `38aa984a68e7cffc2530a03fe4bc15b63fada6fe`, including whitespace validation, proof-hole checks, Lake resolution, full Lean build and executable model inventory.
+
+
+## Form 23/Form 27 source-copy continuity — 25 December 2026
+
+The Regulation 20 identity links have been extended beyond instrument/order IDs. Form 23 now binds its order artifact, communication identity and removal-term identity across the order, service return and captured court record. Form 27 binds its variation artifact, communication identity and operative-removal-term identity across the variation instrument, service return and capture. Negative regressions reject substituted Form 23 terms/artifact and Form 27 operative terms/artifact in capture. Exact-head full CI [51848656534](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51848656534) passed for `965ea3f066253bb3b0b670c77be68a4f7625d181`.
+
+This is documentary identity continuity, not authentication or proof that the court issued the instrument. U-028 remains open for authoritative calendar-source provenance and the wider proportionate source/form/provider-list/service/costs scenario audit.
