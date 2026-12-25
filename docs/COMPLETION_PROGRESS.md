@@ -6695,3 +6695,10 @@ The exact-head workflow exposed stale positional proof destructuring after the p
 ### CPA s 60(11B) full disclosure increment — accepted (25 December 2026)
 
 The expanded disclosure interface, all ten positive/negative/boundary regression examples, legacy-record consistency guard and order-state/conditional-bail-status refinements passed exact-head full CI [51806632489](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51806632489) for code head `4ce238c4716e03617c3e097795e844bfed23ccac`. The run passed whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. This accepts the bounded s 60(11B)(a)–(d) interface only. It does not close the wider CPA interface, all s 68 grounds, the underlying DVA order procedures, A1/A2/A3 dependencies or independent legal review.
+
+
+## 25 December 2026 — A5 disability definition consumed by section 19 legal-aid recipient class
+
+The remaining direct operative use of the DVA-defined “person with a disability” class has been linked to the s 19(1)(c) State-funded legal-aid regulation-making subject. `Section19LegalAidScopeFacts` now carries the recipient identity and optional typed disability evidence. The disability recipient route requires `IsDvaDisability` evidence for that same person; complainant, respondent, older-person and child routes remain independent alternatives. The link composes with the existing “appropriate cases”, State expense, Legal Aid South Africa consultation and protection-order-application-purpose conditions. It does not create an individual entitlement or authenticate a medical record.
+
+Positive regressions cover a qualified disability recipient and the resulting s 19 regulation subject. Negative regressions reject missing evidence, mismatched recipient/evidence identity and insufficient severity. Source: `source/section-1-disability-definition-section-19-legal-aid-link-2026-12-25.md`. Code commit `b5df6059a762de79606ae1fd4e9563fd20de772f`; exact-head CI [51807113028](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51807113028) is running. Status: **implemented, verification pending**.
