@@ -30091,6 +30091,76 @@ example : ¬ Regulation23ComplainantServiceSourceProvenanceLinked
     regulation23FinalOrderSource, regulation23WarrantSource,
     regulation23ComplainantReturnSource]
 
+example : ¬ Regulation23RespondentServiceSourceProvenanceLinked
+    regulation23RespondentJoin
+    { regulation23FinalOrderSource with
+      form29Identity := none }
+    regulation23RespondentReturnSource := by
+  simp [Regulation23RespondentServiceSourceProvenanceLinked,
+    Regulation23FinalOrderSourceEvidenceLinked,
+    Regulation23ServiceReturnSourceEvidenceLinked,
+    Regulation23RespondentTo32ServiceJoinCompliant,
+    Regulation23RespondentServiceIdentityLinked,
+    Regulation23Compliant, Regulation32ReturnCompliant,
+    Regulation32ElectronicCompliant, Regulation32NonServiceCompliant,
+    Regulation32AmendedDocumentCompliant,
+    regulation23RespondentJoin, regulation23ValidInterimOrder,
+    regulation11To32ValidInPersonJoin,
+    regulation23FinalOrderSource, regulation23RespondentReturnSource]
+
+example : ¬ Regulation23RespondentServiceSourceProvenanceLinked
+    regulation23RespondentJoin
+    { regulation23FinalOrderSource with
+      issuingJudicialOfficerIdentityInCourtRecord := 999 }
+    regulation23RespondentReturnSource := by
+  simp [Regulation23RespondentServiceSourceProvenanceLinked,
+    Regulation23FinalOrderSourceEvidenceLinked,
+    Regulation23ServiceReturnSourceEvidenceLinked,
+    Regulation23RespondentTo32ServiceJoinCompliant,
+    Regulation23RespondentServiceIdentityLinked,
+    Regulation23Compliant, Regulation32ReturnCompliant,
+    Regulation32ElectronicCompliant, Regulation32NonServiceCompliant,
+    Regulation32AmendedDocumentCompliant,
+    regulation23RespondentJoin, regulation23ValidInterimOrder,
+    regulation11To32ValidInPersonJoin,
+    regulation23FinalOrderSource, regulation23RespondentReturnSource]
+
+example : ¬ Regulation23ComplainantServiceSourceProvenanceLinked
+    regulation23ComplainantJoin regulation23FinalOrderSource
+    regulation23WarrantSource
+    { regulation23ComplainantReturnSource with
+      intendedRecipientIdentity := 999 } := by
+  simp [Regulation23ComplainantServiceSourceProvenanceLinked,
+    Regulation23FinalOrderSourceEvidenceLinked,
+    Regulation23WarrantSourceEvidenceLinked,
+    Regulation23ServiceReturnSourceEvidenceLinked,
+    Regulation23ComplainantTo32ServiceJoinCompliant,
+    Regulation23ComplainantServiceIdentityLinked,
+    Regulation23Compliant, Regulation32Compliant,
+    Regulation32AuthorityCompliant, Regulation32ReturnCompliant,
+    Regulation32ElectronicCompliant, Regulation32NonServiceCompliant,
+    Regulation32AmendedDocumentCompliant,
+    regulation23ComplainantJoin, regulation23ValidInterimOrder,
+    regulation11To32ValidInPersonJoin,
+    regulation23FinalOrderSource, regulation23WarrantSource,
+    regulation23ComplainantReturnSource]
+
+example : ¬ Regulation23RespondentServiceSourceProvenanceLinked
+    regulation23RespondentJoin regulation23FinalOrderSource
+    { regulation23RespondentReturnSource with
+      sourceArtifactIdentityInRepository := 999 } := by
+  simp [Regulation23RespondentServiceSourceProvenanceLinked,
+    Regulation23FinalOrderSourceEvidenceLinked,
+    Regulation23ServiceReturnSourceEvidenceLinked,
+    Regulation23RespondentTo32ServiceJoinCompliant,
+    Regulation23RespondentServiceIdentityLinked,
+    Regulation23Compliant, Regulation32ReturnCompliant,
+    Regulation32ElectronicCompliant, Regulation32NonServiceCompliant,
+    Regulation32AmendedDocumentCompliant,
+    regulation23RespondentJoin, regulation23ValidInterimOrder,
+    regulation11To32ValidInPersonJoin,
+    regulation23FinalOrderSource, regulation23RespondentReturnSource]
+
 example : Regulation23To32ServiceBundleCompliant
     regulation23RespondentJoin regulation23ComplainantJoin := by
   simp [Regulation23To32ServiceBundleCompliant,
