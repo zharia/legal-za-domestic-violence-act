@@ -2814,11 +2814,6 @@ Validated the retained s 1(xxi) definition at current working-text line 482 as o
 Validated the retained s 1(iv) definition at current working-text line 484 as one parent with a trailing contextual qualifier. Original Act 116/1998, GG 19537 printed p. 6; retained in Act 14/2021 s 2. The s 6 exclusion is contextual: s 5 interim orders remain within the definition; an interim order is excluded when the term is used in s 6. Added the qualifier as a nested source unit, updated the locator ledger and corrected the identity crosswalk. Source: `source/b1-primary-source-reconciliation-section-1-protection-order-2026-12-25.md`. Next unvalidated definition parent: “residence”.
 
 
-## B1 — Section 1 “residence” definition parent (25 December 2026)
-
-Validated the current definition at working-text line 506 as one retained, unnumbered parent with no labelled paragraph children. The original 1998 definition's inclusion of institutions for children, older persons and persons with disabilities was replaced by the 2021 definition covering any part of any structure or other place used as a natural person's residence, irrespective of co-occupancy. This is a substantive replacement, not a mere clarification of the former institutional examples. Existing exact original/replacement collation and Gazette page-image checks are reused: original Act 116/1998, GG 19537 printed p. 6; Act 14/2021 s 2, GG 45824 printed p. 16; effective 14 April 2023. Updated the B1 nested register, source-unit locator ledger and definition identity crosswalk. No Lean code changed. Source: `source/section-1-residence-respondent-sexual-abuse-exact-collation.md` (B1 source-hierarchy disposition). Next unvalidated definition parent: “respondent”.
-
-
 ## B1 — Section 1 “residence” parent and qualifying-use units (25 December 2026)
 
 Validated the materially revised s 1 definition at current working-text line 506 as one parent with a non-exhaustive examples list and a final natural-person-use condition. Original Act 116/1998 s 1(xxiv), GG 19537 p. 6, was replaced by Act 14/2021 s 2, GG 45824 p. 16. Retain the enacted phrase “irrespective of whether” rather than the Justice consolidation variant; U-053 remains open. Updated the nested register, locator ledger and identity crosswalk. Source: `source/b1-primary-source-reconciliation-section-1-residence-2026-12-25.md`. Next unvalidated definition parent: “respondent”.
@@ -2832,3 +2827,8 @@ Validated the retained respondent definition parent and its full grammatical hie
 ## B1 — Section 1 “sexual abuse” parent and non-limitation qualifier (25 December 2026)
 
 Validated the s 1 definition at current working-text line 518 as one parent with a trailing qualifier that DVA sexual abuse is included irrespective of whether the conduct constitutes a Sexual Offences Act offence. Original Act 116/1998 s 1(xix), GG 19537 p. 6; express clarification added by Act 14/2021 s 2, GG 45824 p. 16. Added the qualifier as a nested source unit and updated the locator ledger and identity crosswalk. Source: `source/b1-primary-source-reconciliation-section-1-sexual-abuse-2026-12-25.md`. Next unvalidated definition parent: “sheriff”.
+
+
+## B1 — Section 1 “sexual abuse” definition parent (25 December 2026)
+
+Validated the retained definition as one unnumbered parent with no labelled child units. The 2021 replacement retains the original conduct descriptors and adds a concluding clarification that the conduct need not constitute a sexual offence under the named Sexual Offences Act. The clarification is not a separate route and must not be misread as requiring a sexual offence; the complainant's sexual-integrity nexus remains part of the definition. Updated the nested register, locator ledger, exact collation and identity crosswalk. No Lean code changed. Source: `source/section-1-residence-respondent-sexual-abuse-exact-collation.md`. Next unvalidated definition parent: “sheriff”.
