@@ -3085,3 +3085,14 @@ Audit: `source/section-5b-11b-direct-source-record-join-audit-2026-12-25.md`. Th
 - [x] Join the s 5B(11)(b) (6)(b) affidavit/deponent to the Form 24 source record and originating Form 23 service event.
 - [x] Add positive and negative Form 24 cross-model regressions.
 - [ ] Verify the combined Form 24 and Form 25/26 increment with exact-head Lean CI.
+
+
+### 25 December 2026 — s 5B(11)(b) route coverage
+
+- [x] Join the s 5B(1)(b) direction-information affidavit to the disclosure-infrastructure gateway, prescribed direction/service, section 4 application and provider.
+- [x] Join the s 5B(3)(b) extension/cancellation application affidavit to the application/decision source record, including direction, service event, provider, artifact and deponent.
+- [x] Join the s 5B(6)(b) Form 24 affidavit to the Regulation 20 challenge filing and originating Form 23 service event.
+- [x] Join the s 5B(6)(c) Form 26 affidavit to the Regulation 20 Form 25 request and Regulation 32 service event.
+- [x] Add positive and negative cross-model identity regressions for all four routes.
+- [ ] Verify the combined implementation with exact-head Lean CI and executable model inventory.
+- [ ] Audit cross-route substitution and complete outstanding s 5B(11)(d) electronic-message provenance.
