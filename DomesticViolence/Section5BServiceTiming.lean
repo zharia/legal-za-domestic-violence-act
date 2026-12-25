@@ -1049,6 +1049,76 @@ example : Section5BNotificationFailureIdentityLinked
   simp [Section5BNotificationFailureIdentityLinked,
     section5BNotificationFailureNoNoticeFixture]
 
+def section5BValidRespondentNotification : Section5BRespondentNotification :=
+  { informationFurnishedToCourtAtHour := 100
+    respondentNotifiedAtHour := 148
+    electronicCommunicationUsed := True
+    informationProvidedToCourtDisclosed := True
+    directionReferenceNumberIncluded := True
+    issuingCourtAddressIncluded := True }
+
+def section5BNotificationFailureWithNoticeFixture
+    (notifyingProvider notifiedRespondent notifiedInformation direction : Nat) :
+    Section5BNotificationFailureIdentityLink :=
+  { section5BNotificationFailureNoNoticeFixture with
+    failure := {
+      section5BNotificationFailureNoNoticeFixture.failure with
+      notificationOccurred := True
+      notification := section5BValidRespondentNotification }
+    notificationDirectionIdentity := some direction
+    notificationIdentityEvidence := some {
+      notification := section5BValidRespondentNotification
+      furnishingProviderIdentity := 11
+      notifyingProviderIdentity := notifyingProvider
+      intendedRespondentIdentity := 22
+      notifiedRespondentIdentity := notifiedRespondent
+      furnishedInformationIdentity := 33
+      notifiedInformationIdentity := notifiedInformation } }
+
+example : Section5BNotificationFailureIdentityLinked
+    (section5BNotificationFailureWithNoticeFixture 11 23 33 44) := by
+  simp [Section5BNotificationFailureIdentityLinked,
+    section5BNotificationFailureWithNoticeFixture,
+    section5BNotificationFailureNoNoticeFixture,
+    section5BValidRespondentNotification,
+    Section5BRespondentNotificationCompliant]
+
+example : Section5BNotificationFailureIdentityLinked
+    (section5BNotificationFailureWithNoticeFixture 11 22 34 44) := by
+  simp [Section5BNotificationFailureIdentityLinked,
+    section5BNotificationFailureWithNoticeFixture,
+    section5BNotificationFailureNoNoticeFixture,
+    section5BValidRespondentNotification,
+    Section5BRespondentNotificationCompliant]
+
+example : Section5BNotificationFailureIdentityLinked
+    (section5BNotificationFailureWithNoticeFixture 11 22 33 45) := by
+  simp [Section5BNotificationFailureIdentityLinked,
+    section5BNotificationFailureWithNoticeFixture,
+    section5BNotificationFailureNoNoticeFixture,
+    section5BValidRespondentNotification,
+    Section5BRespondentNotificationCompliant]
+
+example : Section5BNotificationFailureIdentityLinked
+    { section5BNotificationFailureNoNoticeFixture with
+      failure := {
+        section5BNotificationFailureNoNoticeFixture.failure with
+        actor := .employee }
+      actorIdentity := 91
+      actorIsEmployeeOfProvider := True } := by
+  simp [Section5BNotificationFailureIdentityLinked,
+    section5BNotificationFailureNoNoticeFixture]
+
+example : ¬ Section5BNotificationFailureIdentityLinked
+    { section5BNotificationFailureNoNoticeFixture with
+      failure := {
+        section5BNotificationFailureNoNoticeFixture.failure with
+        actor := .employee }
+      actorIdentity := 91
+      actorIsEmployeeOfProvider := False } := by
+  simp [Section5BNotificationFailureIdentityLinked,
+    section5BNotificationFailureNoNoticeFixture]
+
 /-- A notice that is otherwise complete but is sent by a different provider
 still fails the identity-bound s 5B(7) duty. -/
 example : Section5BNotificationFailureIdentityLinked
