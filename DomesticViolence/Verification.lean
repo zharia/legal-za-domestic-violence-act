@@ -19400,7 +19400,7 @@ example : ¬ ChildExposureQualifies
 incident target. -/
 example : DomesticViolenceDefinitionQualifies
     { classification := {
-        incident := 1, actor := 2, target := 3,
+        incident := 1, actor := 2, target := 7001,
         form := .economicAbuse, harmBasis := .notRequired },
       formEvidence := .economicAbuse economicAbuseOtherBaseFacts } := by
   simp [DomesticViolenceDefinitionQualifies,
