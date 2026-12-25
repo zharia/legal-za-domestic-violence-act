@@ -3520,6 +3520,133 @@ def section8QualifiedWarrantCourtLink : Section8WarrantCourtDefinitionLink :=
       contemplatedByMagistratesCourtsAct := True
       districtIdentity := 80 } }
 
+def section8InterimOrderDefinitionLink : DvaProtectionOrderDefinitionLink :=
+  { order := {
+      id := 810
+      kind := .interim
+      complainant := 1
+      respondent := 2
+      court := 80
+      terms := []
+      issued := True
+      respondentServed := True }
+    assessment := {
+      issuedUnderSection5 := True
+      issuedUnderSection6 := False
+      interimProtectionOrder := True
+      termUsedInSection6 := False }
+    assessmentOrderIdentity := 810 }
+
+def section8FinalOrderDefinitionLink : DvaProtectionOrderDefinitionLink :=
+  { order := {
+      id := 811
+      kind := .final
+      complainant := 1
+      respondent := 2
+      court := 80
+      terms := []
+      issued := True
+      respondentServed := True }
+    assessment := {
+      issuedUnderSection5 := False
+      issuedUnderSection6 := True
+      interimProtectionOrder := False
+      termUsedInSection6 := True }
+    assessmentOrderIdentity := 811 }
+
+def section8InterimWarrantProtectionOrderLink :
+    Section8WarrantProtectionOrderDefinitionLink :=
+  { courtLink := section8QualifiedWarrantCourtLink
+    orderLink := section8InterimOrderDefinitionLink
+    protectionOrderIdentity := 810
+    warrantOrderIdentity := 810 }
+
+def section8FinalWarrantProtectionOrderLink :
+    Section8WarrantProtectionOrderDefinitionLink :=
+  { courtLink := section8QualifiedWarrantCourtLink
+    orderLink := section8FinalOrderDefinitionLink
+    protectionOrderIdentity := 811
+    warrantOrderIdentity := 811 }
+
+example : DvaProtectionOrderDefinitionLinked
+    section8InterimOrderDefinitionLink := by
+  simp [DvaProtectionOrderDefinitionLinked, IsDvaProtectionOrder,
+    section8InterimOrderDefinitionLink]
+
+example : DvaProtectionOrderDefinitionLinked
+    section8FinalOrderDefinitionLink := by
+  simp [DvaProtectionOrderDefinitionLinked, IsDvaProtectionOrder,
+    section8FinalOrderDefinitionLink]
+
+example : Section8WarrantProtectionOrderDefinitionLinkedCompliant
+    section8InterimWarrantProtectionOrderLink := by
+  simp [Section8WarrantProtectionOrderDefinitionLinkedCompliant,
+    Section8WarrantCourtDefinitionLinkedCompliant,
+    Section8WarrantIssueDuty, DvaProtectionOrderDefinitionLinked,
+    IsDvaProtectionOrder, IsDvaCourt,
+    section8InterimWarrantProtectionOrderLink,
+    section8InterimOrderDefinitionLink,
+    section8QualifiedWarrantCourtLink]
+
+example : Section8WarrantProtectionOrderDefinitionLinkedCompliant
+    section8FinalWarrantProtectionOrderLink := by
+  simp [Section8WarrantProtectionOrderDefinitionLinkedCompliant,
+    Section8WarrantCourtDefinitionLinkedCompliant,
+    Section8WarrantIssueDuty, DvaProtectionOrderDefinitionLinked,
+    IsDvaProtectionOrder, IsDvaCourt,
+    section8FinalWarrantProtectionOrderLink,
+    section8FinalOrderDefinitionLink,
+    section8QualifiedWarrantCourtLink]
+
+/-- An interim order cannot be treated as a protection order in the s 6
+context, even though it is included by the general s 5 definition. -/
+example : ¬ DvaProtectionOrderDefinitionLinked
+    { section8InterimOrderDefinitionLink with
+      assessment := {
+        section8InterimOrderDefinitionLink.assessment with
+        termUsedInSection6 := True } } := by
+  simp [DvaProtectionOrderDefinitionLinked, IsDvaProtectionOrder,
+    section8InterimOrderDefinitionLink]
+
+example : ¬ DvaProtectionOrderDefinitionLinked
+    { section8FinalOrderDefinitionLink with
+      assessmentOrderIdentity := 812 } := by
+  simp [DvaProtectionOrderDefinitionLinked, IsDvaProtectionOrder,
+    section8FinalOrderDefinitionLink]
+
+example : ¬ Section8WarrantProtectionOrderDefinitionLinkedCompliant
+    { section8InterimWarrantProtectionOrderLink with
+      warrantOrderIdentity := 811 } := by
+  simp [Section8WarrantProtectionOrderDefinitionLinkedCompliant,
+    Section8WarrantCourtDefinitionLinkedCompliant,
+    Section8WarrantIssueDuty, DvaProtectionOrderDefinitionLinked,
+    IsDvaProtectionOrder, IsDvaCourt,
+    section8InterimWarrantProtectionOrderLink,
+    section8InterimOrderDefinitionLink,
+    section8QualifiedWarrantCourtLink]
+
+/-- No issued protection order means the contextual definition link is not
+activated by the s 8 warrant duty. -/
+example : Section8WarrantProtectionOrderDefinitionLinkedCompliant
+    { section8InterimWarrantProtectionOrderLink with
+      courtLink := {
+        section8InterimWarrantProtectionOrderLink.courtLink with
+        facts := {
+          section8InterimWarrantProtectionOrderLink.courtLink.facts with
+          section5_2OrSection6ProtectionOrderIssued := False } }
+      orderLink := {
+        section8InterimWarrantProtectionOrderLink.orderLink with
+        order := {
+          section8InterimWarrantProtectionOrderLink.orderLink.order with
+          issued := False } } } := by
+  simp [Section8WarrantProtectionOrderDefinitionLinkedCompliant,
+    Section8WarrantCourtDefinitionLinkedCompliant,
+    Section8WarrantIssueDuty, DvaProtectionOrderDefinitionLinked,
+    IsDvaProtectionOrder, IsDvaCourt,
+    section8InterimWarrantProtectionOrderLink,
+    section8InterimOrderDefinitionLink,
+    section8QualifiedWarrantCourtLink]
+
 example : Section8WarrantCourtDefinitionLinkedCompliant
     section8QualifiedWarrantCourtLink := by
   simp [Section8WarrantCourtDefinitionLinkedCompliant,
