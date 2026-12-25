@@ -3161,3 +3161,6 @@ Regulation 21 source model distinguishes actual provider-particulars changes (wi
 
 
 Regulation 21/22 source-model reconciliation baseline passed `51865815667`. Additional conditional no-change/no-refund and source-identity mismatch regressions are recorded in the active handoff and await exact-head verification.
+
+
+Regulation 21 no-change route and absent-notice branch passed `51865914090`. Regulation 22 actual refund payment now requires both record and artifact identities; negative regressions added and awaiting CI.
