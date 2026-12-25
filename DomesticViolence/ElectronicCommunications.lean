@@ -964,4 +964,60 @@ example : ¬ Section5BRemovalCommandEventIdentityLinked
     section5BRemovalCommandEventFixture,
     section5BOriginalRemovalFailureFixture]
 
+
+/-- A variation cannot be used to assess compliance against terms other
+than the operative terms recorded in that variation instrument. -/
+example : ¬ Section5BRemovalCommandEventIdentityLinked
+    { section5BRemovalCommandEventFixture with
+      assessment := {
+        section5BOriginalRemovalFailureFixture with
+        commandSource := .variationOrderUnder5B6d
+        variationIssued := True
+        orderIdentity := 402 }
+      operativeOrderIdentity := 402
+      variationEvent := some {
+        variationIssued := True
+        setsAsideOriginalOrder := False
+        originalOrderIdentity := 401
+        variationOrderIdentity := 402
+        originalRemovalTermsIdentity := 701
+        operativeRemovalTermsIdentity := 702 }
+      assessedRemovalTermsIdentity := 703 } := by
+  simp [Section5BRemovalCommandEventIdentityLinked,
+    Section5BRemovalOrderIssuanceEventLinked,
+    Section5BRemovalOrderDuty,
+    Section5BRemovalOrderVariationEventLinked,
+    Section5BRemovalCommandIdentityLinked,
+    Section5BRemovalCommandNotCompliedWith,
+    section5BRemovalCommandEventFixture,
+    section5BOriginalRemovalFailureFixture]
+
+/-- A set-aside variation cannot be treated as an operative removal
+command for the subsection (11)(c) failure route. -/
+example : ¬ Section5BRemovalCommandEventIdentityLinked
+    { section5BRemovalCommandEventFixture with
+      assessment := {
+        section5BOriginalRemovalFailureFixture with
+        commandSource := .variationOrderUnder5B6d
+        variationIssued := True
+        variationSetsAsideOrder := True
+        orderIdentity := 402 }
+      operativeOrderIdentity := 402
+      variationEvent := some {
+        variationIssued := True
+        setsAsideOriginalOrder := True
+        originalOrderIdentity := 401
+        variationOrderIdentity := 402
+        originalRemovalTermsIdentity := 701
+        operativeRemovalTermsIdentity := 702 }
+      assessedRemovalTermsIdentity := 702 } := by
+  simp [Section5BRemovalCommandEventIdentityLinked,
+    Section5BRemovalOrderIssuanceEventLinked,
+    Section5BRemovalOrderDuty,
+    Section5BRemovalOrderVariationEventLinked,
+    Section5BRemovalCommandIdentityLinked,
+    Section5BRemovalCommandNotCompliedWith,
+    section5BRemovalCommandEventFixture,
+    section5BOriginalRemovalFailureFixture]
+
 end DomesticViolenceAct
