@@ -34344,7 +34344,7 @@ example : ¬ Section5BFailureToFurnishDocumentaryProvenanceLinked
   intro h
   unfold Section5BFailureToFurnishDocumentaryProvenanceLinked at h
   rcases h with ⟨_, _, _, _, _, hEvent, _, _⟩
-  simp at hEvent
+  cases hEvent
 
 /-- A source-artifact copy mismatch is rejected even where the direction,
 provider, case and service-event identities remain aligned. -/
