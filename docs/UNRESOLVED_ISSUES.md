@@ -1814,3 +1814,5 @@ The Regulation 23 respondent source proof's remaining actor predicate has been e
 ### Regulation 23 source provenance — closed initial increment
 
 Exact-head CI [51857869220](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51857869220) passed. Initial Form 29/Form 30, original warrant and respondent/complainant service-return source provenance is accepted. Regulation 24 party-service source evidence is now in progress; exact-head CI pending for `539724559f344fd8cb59449dfc7a825acb13b89f`.
+
+Regulation 24 now has an initial Form 40/Form 41/Form 42 and requester-notification source packet, with positive and wrong-requester fixtures. Exact-head CI pending for `05c5f0f5c2f067dbb0a88f9c425994669906fc3c`. The separate textual issue concerning the Regulation 24(5) Forms 40/41 capture timing remains open; this model does not invent chronology.
