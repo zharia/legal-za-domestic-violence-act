@@ -2487,6 +2487,80 @@ def Regulation30Compliant (a : Regulation30VariationApplication) : Prop :=
   a.applicationCorrespondsSubstantiallyWithForm38 ∧
   a.submittedToClerk ∧ a.copyForwardedToOtherParty
 
+
+
+/-- Source provenance for the Form 38 variation/set-aside application,
+its filing with the clerk and the copy forwarded to the other party. -/
+structure Regulation30ApplicationSourceEvidence where
+  form38DocumentIdentity : Nat
+  form38DocumentIdentityInClerkRecord : Nat
+  form38ArtifactIdentity : Nat
+  form38ArtifactIdentityInClerkRecord : Nat
+  forwardedCopyDocumentIdentity : Nat
+  forwardedCopyDocumentIdentityInForwardingRecord : Nat
+  forwardedCopyArtifactIdentity : Nat
+  forwardedCopyArtifactIdentityInForwardingRecord : Nat
+  caseIdentity : Nat
+  caseIdentityInForm38 : Nat
+  applicationIdentity : Nat
+  applicationIdentityInForm38 : Nat
+  applicantIdentity : Nat
+  applicantIdentityInForm38 : Nat
+  otherPartyIdentity : Nat
+  otherPartyIdentityInForwardedCopy : Nat
+  protectionOrderIdentity : Nat
+  protectionOrderIdentityInForm38 : Nat
+  clerkSubmissionRecordIdentity : Nat
+  otherPartyForwardingRecordIdentity : Nat
+  clerkSubmissionMode : Regulation30SubmissionMode
+  form38SourceOriginRecorded : Prop
+  form38AuthenticityAssessmentRecorded : Prop
+  forwardedCopySourceOriginRecorded : Prop
+  forwardedCopyAuthenticityAssessmentRecorded : Prop
+  form38ArtifactMatchesClerkRecord : Prop
+  forwardedCopyArtifactMatchesForwardingRecord : Prop
+
+def Regulation30ApplicationSourceEvidenceLinked
+    (application : Regulation30VariationApplication)
+    (source : Regulation30ApplicationSourceEvidence) : Prop :=
+  Regulation30Compliant application ∧
+  0 < source.form38DocumentIdentity ∧
+  source.form38DocumentIdentity = source.form38DocumentIdentityInClerkRecord ∧
+  0 < source.form38ArtifactIdentity ∧
+  source.form38ArtifactIdentity = source.form38ArtifactIdentityInClerkRecord ∧
+  0 < source.forwardedCopyDocumentIdentity ∧
+  source.forwardedCopyDocumentIdentity =
+    source.forwardedCopyDocumentIdentityInForwardingRecord ∧
+  0 < source.forwardedCopyArtifactIdentity ∧
+  source.forwardedCopyArtifactIdentity =
+    source.forwardedCopyArtifactIdentityInForwardingRecord ∧
+  0 < source.caseIdentity ∧
+  source.caseIdentity = application.identity.caseIdentity ∧
+  source.caseIdentity = source.caseIdentityInForm38 ∧
+  0 < source.applicationIdentity ∧
+  source.applicationIdentity = application.identity.applicationIdentity ∧
+  source.applicationIdentity = source.applicationIdentityInForm38 ∧
+  0 < source.applicantIdentity ∧
+  source.applicantIdentity = application.identity.applicantIdentity ∧
+  source.applicantIdentity = source.applicantIdentityInForm38 ∧
+  0 < source.otherPartyIdentity ∧
+  source.otherPartyIdentity = application.identity.otherPartyIdentity ∧
+  source.otherPartyIdentity = source.otherPartyIdentityInForwardedCopy ∧
+  0 < source.protectionOrderIdentity ∧
+  source.protectionOrderIdentity =
+    application.identity.existingProtectionOrderIdentity ∧
+  source.protectionOrderIdentity = source.protectionOrderIdentityInForm38 ∧
+  0 < source.clerkSubmissionRecordIdentity ∧
+  0 < source.otherPartyForwardingRecordIdentity ∧
+  source.clerkSubmissionRecordIdentity ≠ source.otherPartyForwardingRecordIdentity ∧
+  source.clerkSubmissionMode = application.submittedToClerkMode ∧
+  source.form38SourceOriginRecorded ∧
+  source.form38AuthenticityAssessmentRecorded ∧
+  source.forwardedCopySourceOriginRecorded ∧
+  source.forwardedCopyAuthenticityAssessmentRecorded ∧
+  source.form38ArtifactMatchesClerkRecord ∧
+  source.forwardedCopyArtifactMatchesForwardingRecord
+
 inductive Regulation31CourtOutcome
   | setAside
   | vary
