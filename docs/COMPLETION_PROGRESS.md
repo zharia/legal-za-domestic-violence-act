@@ -7567,3 +7567,8 @@ The initial packet was strengthened so the court-order document and artifact eac
 ### Regulation 34 verification correction — fixture order and explicit source identities (26 December 2026)
 
 The first inventory attempts exposed fixture-order and record-field omissions: the source fixture referenced the semantic order fixture before declaration, and the identity-to-artifact refinement added fields that had not yet been populated in the fixture. Moved the entire source suite after the semantic fixtures, populated order/cost/means identity correspondence, and unfolded the base source fixture in the no-order proof. Correction heads `195fab933960ccb3587886dfdcc1c0aebf122961` and `cd74fe20e088b346e99df68b20e14a26164f98b9`; exact-head CI pending. The failures were in verification fixture construction/proof reduction, not in the substantive predicates.
+
+
+### Regulation 34 court-record identity refinement — 26 December 2026
+
+Extended the source join so the order, cost-evidence and means-proof identities must agree not only with their document and artifact copies but also with their court-record references. Added three negative regressions for mismatched order, cost and means identities in the court-record copies. Predicate commit `df1bb029b07d6ca772427dafdbbd1dbd2ca2f167`; fixture commit `f27f53f635f61929cafd24b667413d06d36bd667`; tests `2c500e3588c340a5f88c9411f812b783f91fe885`. Exact-head runs `51862752669`, `51862775542` and follow-up pending.
