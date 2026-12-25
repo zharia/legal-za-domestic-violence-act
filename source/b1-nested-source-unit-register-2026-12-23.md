@@ -3,7 +3,7 @@
 **Generated:** 23 December 2026  
 **Source:** `source/domestic-violence-act-116-of-1998.md`, SAFLII comparison transcription updated 3 April 2024.  
 **Authority boundary:** structural worklist derived from the comparison transcription; Gazette source authority remains in the A1 registers.  
-**Status:** all section-level labelled units and their recorded unnumbered operative continuations have primary-source hierarchy dispositions. Four section 1 definition-parent candidates remain provisional for targeted parent/child source review. Eight other rows have validated source hierarchy but retain exact-head CI-pending notes for their semantic/model increments. Section 18 has 16 labelled units plus two separately tracked unnumbered units (shared scope clause and trailing authorisation qualifier). The Schedule's four amendment rows are separately validated in the locator ledger; the nested register records its four labelled PHA child units.
+**Status:** all section-level labelled units and their recorded unnumbered operative continuations have primary-source hierarchy dispositions. Three section 1 definition-parent candidates remain provisional for targeted parent/child source review. Eight other rows have validated source hierarchy but retain exact-head CI-pending notes for their semantic/model increments. Section 18 has 16 labelled units plus two separately tracked unnumbered units (shared scope clause and trailing authorisation qualifier). The Schedule's four amendment rows are separately validated in the locator ledger; the nested register records its four labelled PHA child units.
 
 ## 1. Extraction result
 
