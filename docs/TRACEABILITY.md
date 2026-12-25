@@ -3009,3 +3009,5 @@ The authoritative evidence path is the existing s 5B-specific model in `Section5
 | Regulation 22 actual refund | Optional refund payment source | Order is not proof of payment; recorded payment must match amount and recipient. |
 
 Exact-head verification and scenario fixtures pending.
+
+Regulations 21–22 source fixture coverage: Regulation 21 has a positive list-version/publication/distribution/change-notice packet and a negative Justice DG recipient substitution. Regulation 22 has a positive Form 28/State payment/refund payment packet, a negative refund-recipient substitution, and a no-refund case with no payment record. Exact-head CI pending for `547035bbbdb1f8c1794fd9e6ac719d53015d6287`.
