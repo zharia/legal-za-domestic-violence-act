@@ -17925,6 +17925,9 @@ def regulation21ValidProviderListSource : Regulation21ProviderListSourceEvidence
     listIdentity := 211
     listIdentityInWebsitePublication := 211
     listIdentityInJusticeDistribution := 211
+    amendmentIdentity := 212
+    amendmentIdentityInPublishedList := 212
+    listContentMatchesActProviderFacts := True
     communicationsDirectorGeneralIdentity := 70
     communicationsDirectorGeneralIdentityInChangeNotice := some 70
     communicationsDirectorGeneralIdentityInDistribution := 70
