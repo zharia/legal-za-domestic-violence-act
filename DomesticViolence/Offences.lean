@@ -495,8 +495,8 @@ def Section17_1_b_to_dPenalty :
 def Section17_2Penalty : Section17PenaltyMaximum := ⟨6,true,true,true⟩
 
 /-- Select the subsection (1) penalty branch from the actual offence class
-and conviction history. Paragraph (a) alone uses the five-/ten-year bands;
-paragraphs (b)-(d) share the two-/four-year bands. -/
+and conviction history. Paragraph (a) alone uses the five-year and ten-year bands;
+paragraphs (b)-(d) share the two-year and four-year bands. -/
 def Section17Subsection1PenaltyFor
     (offence : Section17Subsection1Offence)
     (history : Section17ConvictionHistory) : Section17PenaltyMaximum :=
