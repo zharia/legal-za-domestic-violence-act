@@ -2646,3 +2646,5 @@ Exact-head full CI [51759596207](https://github.com/zharia/legal-za-domestic-vio
 Section 17(1) now has an explicit offence-class/conviction-history penalty selector and regression coverage for each of paragraphs (a)–(d) across first and repeat convictions. Exact-head CI pending.
 
 The first build of the section 17(1) penalty selector found a Lean doc-comment delimiter collision. Reworded the comment without changing code semantics; corrected exact-head CI pending.
+
+The penalty regression documentation had a second Lean block-comment delimiter collision. Descriptive wording corrected; test propositions and expected values unchanged. Corrected exact-head CI pending.
