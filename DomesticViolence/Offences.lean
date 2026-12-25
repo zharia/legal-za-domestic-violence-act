@@ -414,25 +414,6 @@ theorem section17_3_versioned_offence_projects_to_s5b
     Section17ECSPOffenceCommitted f.offenceFacts :=
   h.2
 
-/-- Stronger section 17(3) penalty interface: commencement, the complete
-s 5B(11) offence and the identity of the actual provider/employee actor are
-joined in one record. This prevents an actor-specific penalty selection
-from being based on a disconnected identity assertion. -/
-structure Section17VersionedECSPOffenceActorFacts where
-  conductDate : Section17EffectiveDate
-  actorRoute : Section17ECSPOffenceActorRouteLink
-
-def Section17VersionedECSPOffenceActorCommitted
-    (f : Section17VersionedECSPOffenceActorFacts) : Prop :=
-  Section17Subsections2to4Applicable f.conductDate ∧
-    Section17ECSPOffenceActorRouteLinked f.actorRoute
-
-theorem section17_3_versioned_actor_route_projects_to_s5b
-    (f : Section17VersionedECSPOffenceActorFacts)
-    (h : Section17VersionedECSPOffenceActorCommitted f) :
-    Section17ECSPOffenceCommitted f.actorRoute.offenceFacts :=
-  h.2.1
-
 /-- Section 17(4) applies the penalty to the actual s 2B failure
 predicate. Reusing the complete s 2B facts prevents the penalty interface
 from weakening the statutory adult, residual-route, epistemic-trigger and
@@ -1082,6 +1063,25 @@ def Section17ECSPOffenceActorRouteLinked
   Section17ECSPOffenceCommitted link.offenceFacts ∧
     link.actorIdentity.actor = link.offenceFacts.actor ∧
     Section17ECSPActorIdentityLinked link.actorIdentity
+
+/-- Stronger section 17(3) penalty interface: commencement, the complete
+s 5B(11) offence and the identity of the actual provider/employee actor are
+joined in one record. This prevents an actor-specific penalty selection
+from being based on a disconnected identity assertion. -/
+structure Section17VersionedECSPOffenceActorFacts where
+  conductDate : Section17EffectiveDate
+  actorRoute : Section17ECSPOffenceActorRouteLink
+
+def Section17VersionedECSPOffenceActorCommitted
+    (f : Section17VersionedECSPOffenceActorFacts) : Prop :=
+  Section17Subsections2to4Applicable f.conductDate ∧
+    Section17ECSPOffenceActorRouteLinked f.actorRoute
+
+theorem section17_3_versioned_actor_route_projects_to_s5b
+    (f : Section17VersionedECSPOffenceActorFacts)
+    (h : Section17VersionedECSPOffenceActorCommitted f) :
+    Section17ECSPOffenceCommitted f.actorRoute.offenceFacts :=
+  h.2.1
 
 theorem section17_3_offence_actor_identity_is_same_actor_class
     (link : Section17ECSPOffenceActorRouteLink)
