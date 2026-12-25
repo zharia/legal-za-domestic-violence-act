@@ -7243,3 +7243,8 @@ The first exact-head run [51851901863](https://github.com/zharia/legal-za-domest
 ### s 5B(11)(a) proof simplification follow-up — 25 December 2026
 
 Corrected exact-head run [51852228329](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51852228329) again passed the full module build but failed executable inventory. Remaining goals showed the regression simp sets had not unfolded the outer composite fixture/base Reg 15 fixture; the unpaired optional Form 18 source test also needed direct elimination of the mismatched option pair. Updated those proof sets, replaced the unsupported arithmetic tactic with `omega`, and made the optional-pair negative proof explicit. Correction commit: `039f29b1ef1be4686ec427c9ab85d15acf1e93a0`. Exact-head CI pending; no acceptance claim.
+
+
+### s 5B(11)(a) third verification correction — 25 December 2026
+
+Run [51852488500](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51852488500) again passed the full Lean module build but failed in executable inventory. The remaining obligations were the in-person service-mode reduction in the source-link proof, a brittle negative event proof, and a missing introduction in the unpaired-response proof. Added the base in-person fixture to the source simp set, rewrote the event-mismatch regression as direct simplification, and explicitly introduced/eliminated the unpaired response proof. Correction commit: `75bba3a3be2cd5d3f5a3aa3fded302cbffb12208`. Exact-head CI [51852766212](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51852766212) is running; acceptance pending.
