@@ -3391,3 +3391,5 @@ Regulation 21 conditional notice coverage: [x] changed particulars requires a li
 
 
 Regulation 23 source negative coverage expansion: [x] missing Form 29 identity; [x] wrong issuing judicial officer; [x] wrong complainant recipient; [x] substituted respondent return artifact. Exact-head CI pending for `e70ec697c856a58354ffe0f24fff8d28acbcda05`.
+
+Regulation 23 actor proof correction: [x] unfold `IsRegulation32HandServiceActor` in respondent-present/absent source proof branches. Exact-head CI pending for `fc950244cd57a68eee5dd97296712eeeae38a53a`.
