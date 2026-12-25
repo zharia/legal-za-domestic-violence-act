@@ -7408,3 +7408,7 @@ Added `Regulation23ServiceReturnSourceEvidence` and route-specific source proven
 ### Regulation 23 negative source regressions expanded — 26 December 2026
 
 Added four additional negative cases: missing Form 29 source identity on an interim-order route; issuing judicial officer mismatch against the court-record copy; substituted complainant intended recipient; and substituted respondent return artifact in the repository. These complement the wrong respondent event and wrong warrant identity tests. Code head `e70ec697c856a58354ffe0f24fff8d28acbcda05`; exact-head CI pending. Earlier head `00140bbf33560b381779a274c370b574f42ce885` has passed full Lean build and is still running model inventory under [51857594498](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51857594498).
+
+### Regulation 23 respondent actor proof correction — 26 December 2026
+
+The first exact-head run [51857594498](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51857594498) passed the module build but failed inventory on the respondent service source proof: the respondent-absent route requires the sheriff/authorised hand-service actor predicate to be unfolded. Added `IsRegulation32HandServiceActor` to the relevant positive and negative proof simp sets. Code head `fc950244cd57a68eee5dd97296712eeeae38a53a`; exact-head CI pending.
