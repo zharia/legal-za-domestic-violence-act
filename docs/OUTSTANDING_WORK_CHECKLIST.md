@@ -2995,3 +2995,6 @@ Added `Section5BRemovalOrderIssuanceEvent` to bind the order-duty facts to order
 
 
 **First-class s 5B(6)(a) issuance event accepted:** exact-head full CI [51838970977](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51838970977) passed for code head `46784a94c713f00da97eb073632e4b7d9b88e7c4`, including executable model inventory. Explicit variation terms and evidence provenance remain open. Source: `source/section-5b-6a-typed-removal-order-issuance-event-2026-12-25.md`.
+
+
+**U-028 — variation instrument terms:** typed `Section5BRemovalOrderVariationEvent` added with parent, instrument and operative terms identities. Assessment must use the variation's operative terms; set-aside excluded. Positive and negative regressions added. Exact-head CI pending.
