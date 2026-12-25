@@ -7486,3 +7486,8 @@ The first Regulation 25/26 regression insertion landed before the corresponding 
 ### Regulation 27 negative source coverage — 26 December 2026
 
 Expanded the Form 35 source suite to reject substituted protection-order and warrant bundle artifacts, a missing police-receipt record, absent receipt source-origin evidence and absent warrant-authenticity assessment. Test commit `a540eee924d3751920b6b76cb2ec3c3ef3e08a79`; exact-head CI lookup pending. These tests complement the positive paper/electronic route fixtures and the earlier affidavit-artifact/breach-event mismatch tests.
+
+
+### Accepted Regulation 25/26 source identity refinements — 26 December 2026
+
+The corrected exact-head run [51860490262](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51860490262) passed for the Regulation 25 source predicate plus its three record-alias regressions. Exact-head run [51860511513](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51860511513) passed for the Regulation 26 source predicate plus five identity/event-alias regressions. The preceding cleanup run [51860459517](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51860459517) also passed after removal of the misplaced forward-reference tests. This accepts the distinct-event constraints without changing the statutory warrant, capture or service requirements. Regulation 27 and 28 source layers are now in CI.
