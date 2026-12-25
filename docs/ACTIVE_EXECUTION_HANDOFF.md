@@ -1616,3 +1616,8 @@ Regulation 30 is accepted: exact-head full CI `51861155604` and `51861191125` pa
 Regulation 31 Form 39 and separate complainant/respondent forwarding provenance passed exact-head full CI [51861317770](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51861317770).
 
 Regulation 33 now has source evidence for the appeal/review notice and outcome register entries, ICMS/repository capture, and optional related-order records. The model preserves the no-related-order case explicitly and only requires outcome-order ICMS capture when an outcome order exists. Code heads `ba294fa6eb05bff39d8789cf88bec348bf5d13ee` and `c620423de9ad118585fd1e542d20abed230dc3f7`; exact-head CI pending.
+
+
+### Regulation 33 conditional related-order evidence refinement
+
+Tightened the optional-order branch: when the register contains a related court order, the source packet must contain its document, artifact and register-record identities. When no related order exists, all corresponding source options remain absent; no dummy order is fabricated. Three negative tests reject missing document, artifact and register entry. Commits `a8f7efe4667a73300a213e06132f65f509b226e4` and `7e65f32761dc6eab6ee38a1626b9fc9db5b5622b`; exact-head CI pending.
