@@ -7253,3 +7253,8 @@ Run [51852488500](https://github.com/zharia/legal-za-domestic-violence-act/actio
 ### s 5B(11)(a) fourth verification correction — 25 December 2026
 
 Run [51852766212](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51852766212) passed the full module build but still failed executable inventory. The negative event test had simplified a negated conjunction into unresolved implications; the source-artifact mismatch test was simplifying the whole predicate rather than extracting the precise artifact equality; and the unpaired response test needed explicit elimination of the final false option match. Rewrote these as direct hypothesis extraction and contradiction proofs. Correction commit: `ac9f2d6f2df9128146943003a8652e1755f89f44`. Exact-head CI pending.
+
+
+### s 5B(11)(a) fifth verification correction — 25 December 2026
+
+Run [51852993777](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51852993777) passed the full Lean build but failed executable inventory on two remaining proof issues: the chosen arithmetic tactic was unavailable in this verification context, and the electronic-service source fixture needed its shared base source fixture unfolded. Replaced the tactic with direct simplification and added the missing source fixture to the simp set. Correction commit: `8a81628232df998c3e002f520cb24abf66597759`. Exact-head CI pending.
