@@ -44,3 +44,6 @@ The electronic-communication definition's payload openness is recorded separatel
 - [ ] Independent legal review of imported ECA definitions.
 
 **This closes four bounded B1 source hierarchies only; E2, A5 and Act-wide acceptance remain open.**
+
+
+The current model build passed in run 51771861073. ECA version/licensing and event-level service/provider joins remain open external and consumer obligations.
