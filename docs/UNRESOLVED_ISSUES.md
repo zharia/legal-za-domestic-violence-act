@@ -2008,3 +2008,6 @@ Regulation 21 publication authority now includes an explicit website-owner-to-Co
 
 
 Regulation 22 Form 28/State-payment source provenance is accepted by exact-head full CI `51866879550` and `51866913659`. Remaining operational source work in this increment is Regulation 21 publication website authority verification.
+
+
+Regulation 21 now links the publication capture to the exact website identity, in addition to website ownership by the Communications DG. Negative substitution test added; CI pending.
