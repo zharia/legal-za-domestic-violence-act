@@ -3010,3 +3010,10 @@ Next: introduce and consume typed service-event identity across original issuanc
 
 
 **Section 5B(6)(d) typed variation terms accepted:** exact-head full CI [51839615210](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51839615210) passed for code head `41ec0ee0c8d368acbaf9efc708a50b7f1db3e3b2`, including executable model inventory. Provider application, good-cause decision and outcome-notification event continuity remain open.
+
+
+## 25 December 2026 — s 5B(11)(c) Act/Regulation 20 event join
+
+Source audit completed in `source/section-5b-11c-regulation20-event-continuity-audit-2026-12-25.md`. Regulation 20 already models Form 23 electronic service and Regulation 32 return/proof identity, Form 24 challenge filing and the fourteen-day limit, and Form 27 variation-order service. The remaining gap is a composite link from those records to the Act-side typed issuance/variation events and s 17(3) assessment. The exact Form 23 service-event identity must flow into the Form 24 clock; Form 27's variation identity and operative terms must match the variation assessed in the offence route. This is not yet implemented.
+
+The typed variation-term code has an initial CI failure at executable inventory; the subsequent proof correction and expanded regressions have no verified exact-head full-CI result yet. Keep U-028 open. Next implementation must consume existing Regulation 20/32 records, not duplicate them, and must include wrong-order/provider/service-event/challenge/variation/term negatives.
