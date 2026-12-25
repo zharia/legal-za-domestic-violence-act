@@ -24652,55 +24652,51 @@ example : ¬ HarassmentQualifies
 
 example : RelatedPersonAbuseQualifies
     { complainantIdentity := 10
-      route := .threatenComplainantThroughRelatedPerson
+      route := .threatenComplainantThroughRelatedPerson True True False
       relatedPersonEvidence :=
         { complainant := 10
           person := 100
           familyMemberOfComplainant := True
           memberOfComplainantHousehold := False
           closeRelationshipAssessment := none }
-      specifiedThreatOrActForRoute := True
       capableInCircumstancesOfHarmingComplainant := True } := by
-  simp [RelatedPersonAbuseQualifies, IsRelatedPersonByStatutoryDefinition]
+  simp [RelatedPersonAbuseQualifies, RelatedPersonAbuseRouteQualifies, IsRelatedPersonByStatutoryDefinition]
 
 example : RelatedPersonAbuseQualifies
     { complainantIdentity := 10
-      route := .threatenRelatedPerson
+      route := .threatenRelatedPerson True False True
       relatedPersonEvidence :=
         { complainant := 10
           person := 101
           familyMemberOfComplainant := False
           memberOfComplainantHousehold := True
           closeRelationshipAssessment := none }
-      specifiedThreatOrActForRoute := True
       capableInCircumstancesOfHarmingComplainant := True } := by
-  simp [RelatedPersonAbuseQualifies, IsRelatedPersonByStatutoryDefinition]
+  simp [RelatedPersonAbuseQualifies, RelatedPersonAbuseRouteQualifies, IsRelatedPersonByStatutoryDefinition]
 
 example : RelatedPersonAbuseQualifies
     { complainantIdentity := 10
-      route := .threatenRelatedPersonThroughComplainant
+      route := .threatenRelatedPersonThroughComplainant True True False
       relatedPersonEvidence :=
         { complainant := 10
           person := 102
           familyMemberOfComplainant := True
           memberOfComplainantHousehold := False
           closeRelationshipAssessment := none }
-      specifiedThreatOrActForRoute := True
       capableInCircumstancesOfHarmingComplainant := True } := by
-  simp [RelatedPersonAbuseQualifies, IsRelatedPersonByStatutoryDefinition]
+  simp [RelatedPersonAbuseQualifies, RelatedPersonAbuseRouteQualifies, IsRelatedPersonByStatutoryDefinition]
 
 example : RelatedPersonAbuseQualifies
     { complainantIdentity := 10
-      route := .actAgainstRelatedPerson
+      route := .actAgainstRelatedPerson True False
       relatedPersonEvidence :=
         { complainant := 10
           person := 103
           familyMemberOfComplainant := False
           memberOfComplainantHousehold := True
           closeRelationshipAssessment := none }
-      specifiedThreatOrActForRoute := True
       capableInCircumstancesOfHarmingComplainant := True } := by
-  simp [RelatedPersonAbuseQualifies, IsRelatedPersonByStatutoryDefinition]
+  simp [RelatedPersonAbuseQualifies, RelatedPersonAbuseRouteQualifies, IsRelatedPersonByStatutoryDefinition]
 
 example : ¬ RelatedPersonAbuseQualifies
     { complainantIdentity := 10
@@ -24711,9 +24707,8 @@ example : ¬ RelatedPersonAbuseQualifies
           familyMemberOfComplainant := True
           memberOfComplainantHousehold := False
           closeRelationshipAssessment := none }
-      specifiedThreatOrActForRoute := True
       capableInCircumstancesOfHarmingComplainant := True } := by
-  simp [RelatedPersonAbuseQualifies, IsRelatedPersonByStatutoryDefinition]
+  simp [RelatedPersonAbuseQualifies, RelatedPersonAbuseRouteQualifies, IsRelatedPersonByStatutoryDefinition]
 
 example : ¬ RelatedPersonAbuseQualifies
     { complainantIdentity := 10
@@ -24724,9 +24719,36 @@ example : ¬ RelatedPersonAbuseQualifies
           familyMemberOfComplainant := False
           memberOfComplainantHousehold := False
           closeRelationshipAssessment := none }
-      specifiedThreatOrActForRoute := True
       capableInCircumstancesOfHarmingComplainant := True } := by
-  simp [RelatedPersonAbuseQualifies, IsRelatedPersonByStatutoryDefinition]
+  simp [RelatedPersonAbuseQualifies, RelatedPersonAbuseRouteQualifies, IsRelatedPersonByStatutoryDefinition]
+
+
+
+/-- Paragraph (a)'s threatened violence and threatened property damage
+are alternatives; either one suffices when the complainant is threatened. -/
+example : RelatedPersonAbuseRouteQualifies
+    (.threatenComplainantThroughRelatedPerson True True False) := by
+  simp [RelatedPersonAbuseRouteQualifies]
+
+example : RelatedPersonAbuseRouteQualifies
+    (.threatenComplainantThroughRelatedPerson True False True) := by
+  simp [RelatedPersonAbuseRouteQualifies]
+
+/-- Paragraph (d)'s completed act likewise permits physical violence OR
+property damage; it does not require both. -/
+example : RelatedPersonAbuseRouteQualifies
+    (.actAgainstRelatedPerson False True) := by
+  simp [RelatedPersonAbuseRouteQualifies]
+
+example : ¬ RelatedPersonAbuseRouteQualifies
+    (.actAgainstRelatedPerson False False) := by
+  simp [RelatedPersonAbuseRouteQualifies]
+
+/-- A threat to the complainant without either specified threatened harm
+does not satisfy paragraph (a). -/
+example : ¬ RelatedPersonAbuseRouteQualifies
+    (.threatenComplainantThroughRelatedPerson True False False) := by
+  simp [RelatedPersonAbuseRouteQualifies]
 
 
 /- Section 18(3)–(5): national instructions, SAPS accountability and
