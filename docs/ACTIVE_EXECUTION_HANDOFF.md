@@ -1254,3 +1254,6 @@ Added `Section5BRemovalCommandEventIdentityLink` in `DomesticViolence/Electronic
 
 
 **Typed variation-term increment accepted:** exact-head full CI [51839615210](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51839615210) passed for code head `41ec0ee0c8d368acbaf9efc708a50b7f1db3e3b2`, including executable model inventory. Next: join the variation event to the provider's s 5B(6)(b) application, fourteen-day service window, prescribed affidavit, court consideration/good-cause decision and outcome notification; retain the original provider and order identity throughout.
+
+
+**Active challenge-to-variation linkage:** the typed variation now consumes the provider-specific challenge link and requires a timely application, prescribed affidavit, court consideration, good cause and outcome notification, tied to the original order recipient. Regressions cover late application and no good-cause finding. Exact-head CI pending. Next: replace the service boolean/day count with a typed service event tied to the original order/provider and the applicable prescribed service route.
