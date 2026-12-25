@@ -31076,7 +31076,15 @@ def section3TestCPASection60BailLink : Section3CPASection60BailLink :=
       accusedIdentity := 44
       courtLacksReliableOrSufficientInformationOrEvidence := False
       courtLacksImportantInformationForBailDecision := False
-      presidingOfficerOrdersInformationOrEvidencePlacedBeforeCourt := False } }
+      presidingOfficerOrdersInformationOrEvidencePlacedBeforeCourt := False }
+    schedule5AndDVAThreshold := {
+      accusedIdentity := 44
+      bailGranted := False
+      chargedWithSchedule5ButNotSchedule6Offence := False
+      offenceContemplatedInSection59_1_a_ii_or_iii := False
+      reasonableOpportunityToAdduceEvidence := False
+      accusedAdducedEvidence := False
+      evidenceSatisfiesInterestsOfJusticePermitRelease := False } }
 
 example : Section3CPASection60BailLinkedCompliant
     section3TestCPASection60BailLink := by
@@ -31115,7 +31123,48 @@ example : Section3CPASection60BailLinkedCompliant
       section3TestCPASection60BailLink],
     by rfl,
     by simp [CPASection60InformationOrderCompliant,
+      section3TestCPASection60BailLink],
+    by rfl,
+    by simp [CPASection60Schedule5AndDVABailCompliant,
       section3TestCPASection60BailLink]⟩
+
+/-- A Schedule 5 bail release requires a reasonable opportunity to
+adduce evidence, evidence actually adduced, and satisfaction of the
+interests-of-justice release threshold. -/
+example : CPASection60Schedule5AndDVABailCompliant
+    { accusedIdentity := 44
+      bailGranted := True
+      chargedWithSchedule5ButNotSchedule6Offence := True
+      offenceContemplatedInSection59_1_a_ii_or_iii := False
+      reasonableOpportunityToAdduceEvidence := True
+      accusedAdducedEvidence := True
+      evidenceSatisfiesInterestsOfJusticePermitRelease := True } := by
+  simp [CPASection60Schedule5AndDVABailCompliant]
+
+/-- The Schedule 5 threshold is not satisfied where the accused was not
+given a reasonable opportunity to adduce evidence. -/
+example : ¬ CPASection60Schedule5AndDVABailCompliant
+    { accusedIdentity := 44
+      bailGranted := True
+      chargedWithSchedule5ButNotSchedule6Offence := True
+      offenceContemplatedInSection59_1_a_ii_or_iii := False
+      reasonableOpportunityToAdduceEvidence := False
+      accusedAdducedEvidence := True
+      evidenceSatisfiesInterestsOfJusticePermitRelease := True } := by
+  simp [CPASection60Schedule5AndDVABailCompliant]
+
+/-- CPA s 60(11)(c) applies the interests-of-justice evidence threshold to
+offences contemplated in s 59(1)(a)(ii) or (iii), including DVA-related
+domestic-relationship and protection-order offences. -/
+example : CPASection60Schedule5AndDVABailCompliant
+    { accusedIdentity := 44
+      bailGranted := True
+      chargedWithSchedule5ButNotSchedule6Offence := False
+      offenceContemplatedInSection59_1_a_ii_or_iii := True
+      reasonableOpportunityToAdduceEvidence := True
+      accusedAdducedEvidence := True
+      evidenceSatisfiesInterestsOfJusticePermitRelease := True } := by
+  simp [CPASection60Schedule5AndDVABailCompliant]
 
 /-- Where the prosecutor does not oppose bail in a Schedule 6 matter,
 the reasons for not opposing must be placed on record. -/
