@@ -3100,3 +3100,12 @@ Audit: `source/section-5b-11b-direct-source-record-join-audit-2026-12-25.md`. Th
 
 - [x] Align the s 5B(1)(b) route-context, affidavit and court-record copies with the source application/direction/service/provider identities.
 - [x] Extend the s 5B(3)(b) source record with application-affidavit artefact/deponent and service-event identity continuity.
+
+
+## 25 December 2026 — verified s 5B(11)(b) milestone
+
+- [x] Implement all four s 5B(11)(b) route-specific source joins.
+- [x] Add positive and negative cross-model regressions for affidavit artefact and deponent substitution.
+- [x] Pass exact-head Lean build, proof-hole scan and executable model inventory — run [51846819425](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51846819425), head `39f123a8ab7a9b679d8f874cf5195d9a59ce6d5`.
+- [ ] Complete s 5B(11)(d) electronic-message provenance and distinguish transmission, delivery, receipt and proof.
+- [ ] Continue U-028 and remaining open formalisation work.
