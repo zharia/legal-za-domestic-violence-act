@@ -4223,9 +4223,6 @@ theorem regulation7_representative_requires_material_interest_and_capacity
   have hFields := hRep hRepresentative
   exact ⟨hFields.1, hFields.2.1⟩
 
-/-- Regulation 21 distribution channels are distinct documentary events;
-the list being available on an internal website does not prove delivery to
-the Justice Director-General. -/
 /-- Documentary evidence for a specific provider-list version, its
 publication snapshot, conditional provider-change notice, and distribution
 to the Justice Director-General. The sender and recipient offices remain
