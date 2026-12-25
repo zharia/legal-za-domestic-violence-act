@@ -2403,3 +2403,5 @@ The s 18B(2)(a)–(b) service class for complainants with disabilities is now li
 The initial disability CI failed only in Verification.lean: the protected-person positive example needed IsDvaDisability unfolded, and nested DisabilityStatus record literals needed explicit separators. Both corrections are committed; the latest combined head must pass full CI before acceptance.
 
 A second CI attempt found only parser ambiguity in nested DisabilityStatus record literals inside the Option-valued regression records. The tests now use named status fixtures, preserving all conditions. Exact-head full CI pending.
+
+The named fixture revision exposed two remaining proof simplifications that needed section1DisabilityEvidence unfolded in the s 7(4) and s 2A/s 2B examples. Both are corrected in the latest commit; exact-head CI pending.

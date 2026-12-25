@@ -6070,3 +6070,5 @@ The s 18B(2)(a)–(b) aggregate service category for complainants with disabilit
 The first disability increment's model-inventory run exposed one missing IsDvaDisability simplification and nested-record syntax errors in Verification.lean. The proof and record separators have been corrected; exact-head CI is pending. The section 18B disability-class link is included in the current combined head and will be accepted only after its executable regressions pass.
 
 The second disability CI attempt still failed only on nested record-literal parsing in the protected-person negative examples. The fixtures are now named DisabilityStatus constants and referenced through Option values; no statutory predicate was weakened. Exact-head CI pending.
+
+The named DisabilityStatus fixtures removed the nested-record syntax errors. The subsequent inventory then identified two positive examples requiring the named section1DisabilityEvidence definition to be unfolded. Those simplification lists are corrected; exact-head full CI pending.

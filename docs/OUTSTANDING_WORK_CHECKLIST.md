@@ -2332,3 +2332,7 @@ The first disability increment's Lean build exposed an incomplete simplification
 ## Disability regression fixture refinement — 25 December 2026
 
 The remaining executable-inventory failure came from nested DisabilityStatus literals inside Option-valued test records. Those fixtures are now named top-level DisabilityStatus values and passed by identity, removing parser ambiguity while retaining the same positive/negative conditions. Exact-head CI pending.
+
+## Disability evidence unfolding correction — 25 December 2026
+
+The latest executable inventory found two remaining positive-proof goals where the named section1DisabilityEvidence fixture needed to be unfolded explicitly. Both the s 7(4) maintenance and s 2A/s 2B protected-person examples now unfold that fixture. No legal predicate or acceptance condition was weakened. Exact-head CI pending.
