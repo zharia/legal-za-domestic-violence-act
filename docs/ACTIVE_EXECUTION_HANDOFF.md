@@ -1391,3 +1391,8 @@ Run [51852488500](https://github.com/zharia/legal-za-domestic-violence-act/actio
 ### s 5B(11)(a) fourth verification correction — 25 December 2026
 
 Run [51852766212](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51852766212) passed the aggregate build but failed inventory on proof shape: the negative event mismatch was left as implications after simplification; the source artifact mismatch needed direct extraction of the fourth source-link conjunct; the unpaired response branch needed explicit elimination after simplifying the option match. Rewritten as direct unfolding/rcases/equality contradiction. Code head `ac9f2d6f2df9128146943003a8652e1755f89f44`; exact-head CI pending.
+
+
+### Next semantic correction: furnishing within time versus late furnishing
+
+The field `requiredInformationFurnished` in `Section5BFailureToFurnishAssessment` is used as the negation of the non-furnishing limb, but its name does not expressly distinguish timely furnishing from a late response. Clarify it to mean `requiredInformationFurnishedWithinApplicablePeriod`; preserve late furnishing as a failure once the statutory deadline has elapsed. Add actual Form 18 filing date/time to the source evidence and join that timestamp to the service date and court-day calendar/deadline. Do not infer response absence from a missing artifact. The extension branch must be supported by the paired Form 19/Form 22 source join before the ten-day extension is treated as operative.
