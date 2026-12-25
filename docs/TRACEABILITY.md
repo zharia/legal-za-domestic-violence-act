@@ -2770,3 +2770,13 @@ Positive/negative regressions cover same-person/same-event continuity, person mi
 | DVA s 5A(3)(d) | `Section5AWitnessDutyFacts` / `Section5ASubpoenaMaterialOffenceIdentityLinked` | The alleged failure must be non-production; the offence record's material identity must equal the subpoena's material identity. The existing same-person and same-subpoena-event requirements remain prerequisites. |
 
 Positive and negative regressions cover same material, subpoena material mismatch, offence material mismatch and missing subpoena material identity. Exact-head full CI [51823679810](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51823679810) passed for corrected code head `68ecbf2b254a55b2c08f264119125cc4c5540c70`, including executable model inventory. U-102 is resolved for the bounded specified-material identity link. Service, control, legal duty to produce, culpability and criminal proof remain external/evidential questions.
+
+
+## DVA s 1 “clerk of the court” → R.3282 directive 2(2) annual-training record (25 December 2026)
+
+| Source | Model | Required relationship |
+|---|---|---|
+| DVA s 1(1), “clerk of the court” | `ClerkQualification` / `IsDvaClerkOfCourt` | A qualifying clerk is appointed under s 13 of the Magistrates' Courts Act or is an assistant clerk so appointed. |
+| DVA s 18A(1)–(2); R.3282 directive 2(2) | `R3282ClerkTrainingParticipantLink` / `R3282ClerkTrainingParticipantLinkedCompliant` | The individual training-register entry must identify the same clerk as the DVA qualification record, require clerk compliance and annual training, and carry an individual attendance record. |
+
+Regressions accept both statutory appointment alternatives and reject wrong register identity, absence of both appointment routes and missing attendance evidence. Exact-head full CI [51824841247](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51824841247) passed for code head `fd17c9a9f0f42aecfba18b4fc21f063a64341cbe`, including executable model inventory. U-103 is resolved for this bounded actor-to-training-record link. Identity equality is not authentication; training content/adequacy and R.3282's prior parliamentary-submission/effect evidence remain separate.
