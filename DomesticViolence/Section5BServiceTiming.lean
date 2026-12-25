@@ -1207,6 +1207,8 @@ def section5BFalseAffidavitChallengeProvenanceFixture :
       providerIdentity := 501
       actorIdentity := 501
       actorProviderIdentity := 501
+      deponentIdentity := 501
+      deponentIdentityInAffidavit := 501
       affidavitIdentity := 7003
       affidavitIdentityInCourtRecord := 7003
       affidavitIdentityInContextRecord := 7003 }
