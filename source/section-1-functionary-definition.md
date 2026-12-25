@@ -70,3 +70,6 @@ The other routes remain distinct: health-care personnel still require the Nation
 ## B1 source-unit hierarchy update — 25 December 2026
 
 The definition is registered as one unnumbered parent with paragraphs (a) and (b) as children. Paragraph (a) retains the direct occupational categories and separate s 18B DG Health designation gates; paragraph (b) is the distinct s 2A(1) Ministerial Gazette designation route. The B1 locator and nested registers now record this hierarchy. Actual directive and designation notices remain external evidence obligations.
+
+
+**Combined verification:** current functionary predicates are included in full CI pass [51771861073](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51771861073), code head `67a95ffc0d7e9756c59c4a2662b14e9f371fbbaf`. Actual external designation instruments remain open.
