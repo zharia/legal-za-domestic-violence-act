@@ -7354,3 +7354,7 @@ Corrected a deeper timing assumption: s 5B(3) permits a further period **not exc
 ### Regulation 21 source-link tightening and syntax correction — 26 December 2026
 
 The first exact-head attempt for the Regulation 21–22 source layer failed at Lean parsing because the Regulation 22 refund predicate was missing a closing parenthesis. Corrected that syntax. A follow-up audit also removed a duplicate distribution-mode enum and bound the source packet directly to the existing `Regulation21ProviderListJoin`: list identity/version, Communications DG publisher/sender, Justice DG recipient, distribution mode and provider-change notice identity now agree with the semantic join. Current code head `0b256baabaa7614c16f5cafafee221d8e4bbca90`; CI [51856166602](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51856166602) queued.
+
+### Build correction — Regulation 22 refund provenance delimiter (25 December 2026)
+
+Run [51856098495](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51856098495) passed the formalisation build until `RegulationSemantics.lean`, where the existing Regulation 22 refund-source predicate had one unmatched opening parenthesis at the namespace terminator. Added the missing closing delimiter; no predicate semantics changed. Correction commit `f3b25a7195122a3fa5b27d9d2f0bc6cf2c9df578`; next exact-head CI pending.
