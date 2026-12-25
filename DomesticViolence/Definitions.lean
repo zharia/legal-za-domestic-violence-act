@@ -1355,31 +1355,30 @@ def DomesticViolenceFormEvidence.qualifies : DomesticViolenceFormEvidence → Pr
   | .unauthorisedEntry facts => UnauthorisedEntryQualifies facts
   | .residualConduct facts => ResidualConductQualifies facts
 
-/-- The umbrella definition requires a qualifying constituent form and the
-separate statutory harm/reasonable-belief condition. Its form must match the
-incident classification consumed by the wider Act model. -/
+/-- The section 1 list is disjunctive: each listed form is governed by
+its own constituent definition. The harm/reasonable-belief qualification
+belongs to residual paragraph (j) and is already represented inside
+ResidualConductQualifies; it is not a further threshold for paragraphs (a)-(i).
+The selected form must match the incident classification. -/
 structure DomesticViolenceDefinitionFacts where
   classification : DomesticViolenceAct
   formEvidence : DomesticViolenceFormEvidence
-  harmOrReasonableBeliefOfHarm : Prop
 
 def DomesticViolenceDefinitionQualifies
     (f : DomesticViolenceDefinitionFacts) : Prop :=
   f.classification.form = f.formEvidence.form ∧
-  f.formEvidence.qualifies ∧
-  f.harmOrReasonableBeliefOfHarm
+  f.formEvidence.qualifies
 
 theorem domestic_violence_form_evidence_is_listed
     (e : DomesticViolenceFormEvidence) :
     e.form ∈ violenceForms := by
   cases e <;> simp [DomesticViolenceFormEvidence.form, violenceForms]
 
-theorem domestic_violence_definition_requires_form_and_harm
+theorem domestic_violence_definition_requires_form_match_and_constituent_qualification
     (f : DomesticViolenceDefinitionFacts)
     (h : DomesticViolenceDefinitionQualifies f) :
     f.classification.form = f.formEvidence.form ∧
-    f.formEvidence.qualifies ∧
-    f.harmOrReasonableBeliefOfHarm := h
+    f.formEvidence.qualifies := h
 
 theorem child_iff_under_eighteen (age : Nat) :
     IsChild age ↔ age < 18 := Iff.rfl
