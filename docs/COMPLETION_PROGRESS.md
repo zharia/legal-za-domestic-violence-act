@@ -6608,3 +6608,8 @@ The urgent magistrate/peace-officer route for DVA s 7 protection-order contraven
 ## Acceptance — CPA s 60(5)(a)–(h) permissive risk-factor catalogue (25 December 2026)
 
 The complete s 60(5)(a)–(h) factor catalogue passed exact-head full CI [run 51795039215](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51795039215) at verification head `1f9b70fefec192b86bcfa973abe810e668717dea`, including the executable model inventory. The model preserves the statutory permissive character: factors elected for consideration must be available, but the court is not compelled to consider every factor and no factor becomes an automatic bail bar.
+
+
+## Acceptance — CPA s 60(2)(d) and s 60(3) (25 December 2026)
+
+The conditional duty to put reasons on record where the prosecutor does not oppose bail in Schedule 6, Schedule 5 or s 59(1)(a)(ii)/(iii) matters, and the presiding officer's duty to order missing reliable/sufficient or important information to be placed before the court, passed exact-head full CI [run 51795278163](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51795278163) at verification head `4780446cd94bcba423e08542c578c7a81fd7de7e`, including the executable model inventory.
