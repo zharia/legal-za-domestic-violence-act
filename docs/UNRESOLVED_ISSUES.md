@@ -1703,3 +1703,8 @@ The fifth exact-head attempt [51852993777](https://github.com/zharia/legal-za-do
 ### U-028 s 5B(11)(a) sixth proof correction — 25 December 2026
 
 The sixth exact-head attempt [51853243808](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51853243808) passed the full Lean build but left the negative service-event equality proof open. The proof now eliminates the impossible equality directly in commit `ee507d83e57cae7016539be821d5690eba963cc1`; exact-head CI pending.
+
+
+### U-028 Regulations 21–22 source provenance
+
+The existing Regulation 21 model captures list particulars, publication availability and the permitted DG distribution modes; the Regulation 22 model captures the Form 28 refund decision, amount and recipient constraints. The remaining evidence gap is a source-level packet for the actual list version/publication snapshot/change notice/distribution record, and for the underlying State payment plus Form 28/refund payment/receipt records. Semantic compliance and documentary identity do not establish that a list was actually published or that money was actually paid. These are follow-on evidence tasks after the s 5B(11)(a) response/extension chain.
