@@ -1440,3 +1440,19 @@ The first identity-linked implementation used proposition-level list membership 
 **Accepted:** exact-head full CI [51825814800](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51825814800) passed for corrected code head `b06285fda89566095714b88adfee802f5e5e7518`, including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. An initial projection error was corrected using explicit conjunction elimination without changing the predicate.
 
 **Disposition — RESOLVED:** the identified s 4A application and notice-decision uses are now linked to the DVA-defined court. Identity tokens do not authenticate a real court or prove territorial jurisdiction. This closes only the s 4A court-definition link; other A5, source and external-law work remains open. Source: `source/section-1-court-definition-section-4a-monitoring-link-2026-12-25.md`.
+
+
+## U-105 — Section 5B disclosure event not joined to section 1 electronic infrastructure definitions
+
+**Severity:** Medium  
+**Category:** A5 definition-to-operative-use / event identity continuity  
+**Anchors:** DVA s 1(1), electronic disclosure, electronic communication, electronic communications identity number, network, service and service provider; s 5B(1)(b)(i).  
+**Primary source:** Act 14 of 2021 ss 2 and 10, GG 45824, printed pp. 8–10 and 38–42.
+
+**Gap:** the section 1 definitions had separate typed predicates and the s 5B provider link joined provider qualification to the direction gateway, but the selected disclosure event was not joined to the same typed communication, service, network, provider and originating identity-number record. In particular, the general identity-number definition permits origin OR destination, whereas s 5B(1)(b)(i) asks for the number from which the communication was disclosed.
+
+**Implementation in progress:** `Section5BDisclosureInfrastructureLink` and `Section5BDisclosureInfrastructureLinkedPermitted` in `DomesticViolence/ElectronicCommunications.lean` compose the s 5B direction gateway with the section 1 disclosure, payload, service, network, provider and identity-number qualifications. Event/service/network/provider correlation tokens bind the records; the s 5B identity-number limb specifically requires `representsOrigin`. The provider's licence/exemption qualification remains distinct from the court's belief that the provider can furnish particulars. Source note: `source/section-1-electronic-disclosure-section-5b-infrastructure-link-2026-12-25.md`.
+
+**Regressions added:** positive event; destination-only identity rejected; service/network mismatch rejected; provider substitution rejected; broadcasting service rejected; disclosure-event mismatch rejected. Exact-head full CI is pending; do not close U-105 until the executable model inventory passes.
+
+**Boundaries:** this is only the s 5B(1)(b)(i) direction consumer, not a universal requirement for every electronic disclosure in the Act. ECA version/licensing evidence, actual provider capability, subscriber identity, authenticity and real-world event evidence remain external.
