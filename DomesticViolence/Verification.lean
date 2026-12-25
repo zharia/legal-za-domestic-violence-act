@@ -14418,10 +14418,23 @@ example : ¬ Section19FinancialAssistanceWithinPower
 
 def section19TestChildLegalAid : Section19LegalAidScopeFacts :=
   { recipient := .child
+    recipientIdentity := 1
+    disabilityEvidence := none
     appropriateCase := True
     legalAidAtStateExpense := True
     consultationWithLegalAidSouthAfrica := True
     assistsWithProtectionOrderApplication := True }
+
+def section19TestDisabilityEvidence : DisabilityStatus :=
+  { moderatelyToSeverelyLimited := True
+    abilityToFunctionOrPerformDailyActivitiesLimited := True
+    limitationResultsFromImpairment := True
+    impairmentDomain := .physical }
+
+def section19TestDisabilityLegalAid : Section19LegalAidScopeFacts :=
+  { section19TestChildLegalAid with
+    recipient := .personWithDisability
+    disabilityEvidence := some (1, section19TestDisabilityEvidence) }
 
 example : Section19LegalAidWithinPower section19TestChildLegalAid := by
   simp [Section19LegalAidWithinPower, section19TestChildLegalAid]
@@ -14539,8 +14552,47 @@ example : Section19LegalAidWithinPower
   simp [Section19LegalAidWithinPower, section19TestChildLegalAid]
 
 example : Section19LegalAidWithinPower
+    section19TestDisabilityLegalAid := by
+  simp [Section19LegalAidWithinPower,
+    Section19LegalAidDisabilityRecipientQualified,
+    section19TestDisabilityLegalAid,
+    section19TestDisabilityEvidence,
+    section19TestChildLegalAid, IsDvaDisability]
+
+example : Section19SubstitutedRegulationSubjectWithinPower
+    (.stateLegalAid section19TestDisabilityLegalAid) := by
+  simp [Section19SubstitutedRegulationSubjectWithinPower,
+    Section19LegalAidWithinPower,
+    Section19LegalAidDisabilityRecipientQualified,
+    section19TestDisabilityLegalAid,
+    section19TestDisabilityEvidence,
+    section19TestChildLegalAid, IsDvaDisability]
+
+example : ¬ Section19LegalAidWithinPower
     { section19TestChildLegalAid with recipient := .personWithDisability } := by
-  simp [Section19LegalAidWithinPower, section19TestChildLegalAid]
+  simp [Section19LegalAidWithinPower,
+    Section19LegalAidDisabilityRecipientQualified,
+    section19TestChildLegalAid]
+
+example : ¬ Section19LegalAidWithinPower
+    { section19TestDisabilityLegalAid with
+      disabilityEvidence := some (2, section19TestDisabilityEvidence) } := by
+  simp [Section19LegalAidWithinPower,
+    Section19LegalAidDisabilityRecipientQualified,
+    section19TestDisabilityLegalAid,
+    section19TestDisabilityEvidence,
+    section19TestChildLegalAid, IsDvaDisability]
+
+example : ¬ Section19LegalAidWithinPower
+    { section19TestDisabilityLegalAid with
+      disabilityEvidence := some (1, {
+        section19TestDisabilityEvidence with
+        moderatelyToSeverelyLimited := False }) } := by
+  simp [Section19LegalAidWithinPower,
+    Section19LegalAidDisabilityRecipientQualified,
+    section19TestDisabilityLegalAid,
+    section19TestDisabilityEvidence,
+    section19TestChildLegalAid, IsDvaDisability]
 
 example : Section19LegalAidWithinPower
     { section19TestChildLegalAid with recipient := .olderPerson } := by
