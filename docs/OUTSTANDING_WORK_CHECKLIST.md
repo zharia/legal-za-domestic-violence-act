@@ -3650,3 +3650,8 @@ Add a source-evidence layer that separately identifies the Form 34 affidavit and
 - [x] Populate order/cost/means identity-to-artifact fields.
 - [x] Unfold the base source fixture in the no-order proof.
 - [ ] Exact-head CI for `195fab933960ccb3587886dfdcc1c0aebf122961` and `cd74fe20e088b346e99df68b20e14a26164f98b9`.
+
+
+- [x] Bind order, cost and means identities to court-record copies.
+- [x] Add negative mismatched court-record identity tests for all three evidence types.
+- [ ] Exact-head CI for `df1bb029b07d6ca772427dafdbbd1dbd2ca2f167`, `f27f53f635f61929cafd24b667413d06d36bd667`, `2c500e3588c340a5f88c9411f812b783f91fe885`.
