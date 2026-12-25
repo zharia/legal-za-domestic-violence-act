@@ -612,7 +612,7 @@ example : ¬ Section5BRemovalCommandIdentityLinked
       protectionOrderIssued := False
       removalOrderIssued := False } := by
   simp [Section5BRemovalCommandIdentityLinked,
-    section5BRemovalCommandNotCompliedWith,
+    Section5BRemovalCommandNotCompliedWith,
     section5BOriginalRemovalFailureFixture]
 
 /-- Compliance by immediate removal defeats the offence predicate. -/
@@ -621,7 +621,7 @@ example : ¬ Section5BRemovalCommandIdentityLinked
       communicationRemovedOrAccessDisabled := True
       removalOrDisablementImmediate := True } := by
   simp [Section5BRemovalCommandIdentityLinked,
-    section5BRemovalCommandNotCompliedWith,
+    Section5BRemovalCommandNotCompliedWith,
     section5BOriginalRemovalFailureFixture]
 
 /-- A different order recipient cannot be silently substituted for the
