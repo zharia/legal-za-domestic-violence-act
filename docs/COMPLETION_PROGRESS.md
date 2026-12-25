@@ -7452,3 +7452,9 @@ Regulation 25 source provenance has now been added for Form 33 warrant issue, pr
 ### Regulation 25 source identity strengthening — 26 December 2026
 
 The Regulation 25 source predicate now requires positive identities for the protection-order source document/artifact, parent order, case, complainant and chosen police station, in addition to the warrant, Form 33, capture, upload and submission records. Added negative regressions for a Form 33 court-record identity mismatch and a substituted chosen police station in the submission. Code head `7e7abf0235f6bdd73424add03e45fabef64d7d4d`; exact-head CI pending.
+
+### Regulation 25 source provenance — accepted initial increment (26 December 2026)
+
+Exact-head CI [51859439334](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51859439334) passed for `7e7abf0235f6bdd73424add03e45fabef64d7d4d`, including full Lean build and executable inventory. Accepted source evidence ties the Form 33 warrant, protection order, case, complainant and chosen station to court, ICMS, repository and police-submission records, with same-day issue/capture/upload/submission. Negative cases reject Form 33 record substitution, station substitution, missing submission identity and late repository upload.
+
+Regulation 26 source provenance has now been added for the Form 34 affidavit, existing-warrant disposition, further warrant, repository capture, relevant information, police bundle and same-day electronic complainant notification. Code head `a3df100144582d6fd248b05cd8159589fcb891b3`; exact-head CI queued as [51859755309](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51859755309).
