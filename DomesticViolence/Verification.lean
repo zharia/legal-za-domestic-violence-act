@@ -32031,10 +32031,12 @@ example : CPASection68GeneralCancellationCompliant
   simp [CPASection68GeneralCancellationCompliant,
     section3TestCPASection68GeneralCancellationFacts]
 
-/-- The DVA s 7 contravention ground is independently sufficient to enter
-the s 68(1) grounds disjunction, subject to the procedural prerequisites. -/
+/-- A Protection from Harassment Act s 10 contravention is a distinct
+protective-order ground under CPA s 68(1)(cA). -/
 example : CPASection68GeneralCancellationCompliant
-    section3TestCPASection68GeneralCancellationFacts := by
+    { section3TestCPASection68GeneralCancellationFacts with
+      accusedContravenedDVASection7ProtectiveOrder := False
+      accusedContravenedPHASection10ProtectiveOrder := True } := by
   simp [CPASection68GeneralCancellationCompliant,
     section3TestCPASection68GeneralCancellationFacts]
 
