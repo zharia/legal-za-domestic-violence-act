@@ -7025,3 +7025,12 @@ Refined the subsection 5B(11)(c) route by replacing detached identity tokens and
 ## 25 December 2026 — Section 5B(6)(d) variation terms
 
 Added a typed variation event with parent-order identity, variation instrument identity, original and operative removal-term identities, issuance status and set-aside status. The subsection 5B(11)(c) event-linked route now binds the compliance assessment to the variation's operative terms. Added regressions for a valid variation, wrong parent, mismatched terms and set-aside. Exact-head CI pending.
+
+
+## 25 December 2026 — s 5B(6)(d) variation instrument/term continuity
+
+Added a typed Section5BRemovalOrderVariationEvent. The original-order route consumes the original order's removal-term identity; the variation route requires a distinct variation instrument linked to its original parent, its operative order identity, and its operative removal-term identity. The compliance assessment must consume the variation's operative terms. Regression coverage now distinguishes wrong parent, wrong operative instrument, missing variation record, set-aside, wrong terms and original-order term substitution.
+
+Verification: exact-head full CI [51839335377](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51839335377) **failed** at executable model inventory. Whitespace validation, proof-hole scan, Lake resolution and Lean build passed. The inventory exposed a missing simp unfolding of Section5BRemovalOrderVariationEventLinked in the positive variation example. Corrected in `496605de0693ef84b8fb84616fd878c26aadfb68`; further negative regressions were added. The corrected head has not yet received a verified full-CI result. Do not treat the passing Lean build from the failed run as acceptance.
+
+Source note: `source/section-5b-6a-typed-removal-order-issuance-event-2026-12-25.md`. Next: add a typed order-service event and bind it to the same original order/provider and the challenge's fourteen-day period, after reconciling Regulation 20 and Forms 23–27. Authentication, actual service and evidentiary provenance remain open.
