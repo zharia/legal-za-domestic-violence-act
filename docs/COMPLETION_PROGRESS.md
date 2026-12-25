@@ -6200,3 +6200,7 @@ Replaced the opaque shelter-governance propositions with typed service-scope, se
 ## Section 18B shelter/duty inventory regression repair — 25 December 2026
 
 The first shelter-scope CI attempt exposed two verification-fixture issues, not a defect in the shelter predicates: the newly expanded positive shelter test retained the tail of the replaced aggregate test's old proof script, and the functionary-duty fixture theorem used `rfl` where list coverage required unfolding the inventory definition. The orphaned proof tail is removed and the duty-coverage theorem now unfolds the exact required list. The substantive model and regression cases are unchanged. Exact-head full CI pending.
+
+## Section 18B shelter proof projection refinement — 25 December 2026
+
+The next executable-inventory run isolated the remaining shelter proof issue: the service-scope predicates were not being reduced by the broad integrated `simp` calls. A named, independently proved shelter-governance theorem now discharges the concrete service-scope fixture by computation and is registered as a simplification theorem for the integrated directive tests. The direct shelter negative tests continue to unfold the predicates and test missing/orphaned requirements. Exact-head full CI pending.

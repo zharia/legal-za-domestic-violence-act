@@ -12592,7 +12592,7 @@ example : Section18BOperationalContentComplete section18bTestOperationalContent 
     Section18BComplaintInstitutionCoverageComplete,
     section18BRequiredComplaintSubjects,
     section18bTestComplaintInstitutionRoutes,
-    Section18BShelterGovernanceComplete, Section18BRiskAssessmentComplete,
+    Section18BRiskAssessmentComplete,
     Section18BDisciplineComplete, section18bTestOperationalContent]
 
 /-- Missing the child-service specification defeats s 18B(2)(a) content. -/
@@ -12613,7 +12613,7 @@ example : ¬ Section18BOperationalContentComplete
     Section18BComplaintInstitutionCoverageComplete,
     section18BRequiredComplaintSubjects,
     section18bTestComplaintInstitutionRoutes,
-    Section18BShelterGovernanceComplete, Section18BRiskAssessmentComplete,
+    Section18BRiskAssessmentComplete,
     Section18BDisciplineComplete, section18bTestOperationalContent]
 
 /-- Missing the adult-service specification defeats s 18B(2)(c) content. -/
@@ -12632,7 +12632,7 @@ example : ¬ Section18BOperationalContentComplete
     Section18BComplaintInstitutionCoverageComplete,
     section18BRequiredComplaintSubjects,
     section18bTestComplaintInstitutionRoutes,
-    Section18BShelterGovernanceComplete, Section18BRiskAssessmentComplete,
+    Section18BRiskAssessmentComplete,
     Section18BDisciplineComplete, section18bTestOperationalContent]
 
 /-- Omitting one responder/recipient combination defeats
@@ -12656,7 +12656,7 @@ example : ¬ Section18BOperationalContentComplete
     section18bTestFunctionaryDutyCoverageComplete,
     section18bTestComplaintSubjectDefinitions, Section18BComplaintInstitutionCoverageComplete,
     section18BRequiredComplaintSubjects, section18bTestComplaintInstitutionRoutes,
-    Section18BShelterGovernanceComplete, Section18BRiskAssessmentComplete,
+    Section18BRiskAssessmentComplete,
     Section18BDisciplineComplete, section18bTestOperationalContent]
 
 /-- A duplicated responder/recipient pair cannot substitute for the
@@ -12773,7 +12773,7 @@ example : ¬ Section18BOperationalContentComplete
     section18bTestComplaintInstitutionRoutes,
     Section18BComplaintInstitutionCoverageComplete,
     section18BRequiredComplaintSubjects,
-    Section18BShelterGovernanceComplete, Section18BRiskAssessmentComplete,
+    Section18BRiskAssessmentComplete,
     Section18BDisciplineComplete, section18bTestOperationalContent,
     section18bTestComplaintInstitutionRoutes]
 
@@ -12887,12 +12887,31 @@ example : ¬ Section18BShelterGovernanceComplete {
   simp [Section18BShelterGovernanceComplete,
     Section18BShelterStandardsComplete, Section18BShelterMinimumConditionsComplete]
 
-/-- The complete fixture satisfies both shelter governance limbs. -/
+/-- The complete fixture satisfies both shelter governance limbs.
+This named proof is also used by the integrated operational-content inventory. -/
+@[simp] theorem section18bTestShelterGovernanceComplete :
+    Section18BShelterGovernanceComplete
+      section18bTestOperationalContent.shelterGovernance := by
+  unfold Section18BShelterGovernanceComplete
+  constructor
+  · trivial
+  constructor
+  · unfold Section18BShelterStandardsComplete
+    constructor
+    · decide
+    constructor
+    · decide
+    · decide
+  · unfold Section18BShelterMinimumConditionsComplete
+    constructor
+    · decide
+    constructor
+    · decide
+    · decide
+
 example : Section18BShelterGovernanceComplete
-    section18bTestOperationalContent.shelterGovernance := by
-  simp [Section18BShelterGovernanceComplete,
-    Section18BShelterStandardsComplete, Section18BShelterMinimumConditionsComplete,
-    section18bTestOperationalContent]
+    section18bTestOperationalContent.shelterGovernance :=
+  section18bTestShelterGovernanceComplete
 /-- Missing the link between risk assessment and further services defeats
 s 18B(2)(h) content. -/
 example : ¬ Section18BOperationalContentComplete
@@ -12913,7 +12932,7 @@ example : ¬ Section18BOperationalContentComplete
     Section18BComplaintInstitutionCoverageComplete,
     section18BRequiredComplaintSubjects,
     section18bTestComplaintInstitutionRoutes,
-    Section18BShelterGovernanceComplete, Section18BRiskAssessmentComplete,
+    Section18BRiskAssessmentComplete,
     Section18BDisciplineComplete, section18bTestOperationalContent]
 
 /-- Omitting adequate steps for an ordinary non-functionary who breaches
@@ -12935,7 +12954,7 @@ example : ¬ Section18BOperationalContentComplete
     Section18BComplaintInstitutionCoverageComplete,
     section18BRequiredComplaintSubjects,
     section18bTestComplaintInstitutionRoutes,
-    Section18BShelterGovernanceComplete, Section18BRiskAssessmentComplete,
+    Section18BRiskAssessmentComplete,
     Section18BDisciplineComplete, section18bTestOperationalContent]
 
 end DomesticViolenceAct
@@ -13313,7 +13332,7 @@ example : Section18BFullDirectiveCompliant
     Section18BComplaintInstitutionCoverageComplete,
     section18BRequiredComplaintSubjects,
     section18bTestComplaintInstitutionRoutes,
-    Section18BShelterGovernanceComplete, Section18BRiskAssessmentComplete,
+    Section18BRiskAssessmentComplete,
     Section18BDisciplineComplete,
     section18BJointIssuingDepartments, section18BRequiredCabinetPortfolios,
     section18BRequiredAdditionalConsultedOffices,
@@ -13353,7 +13372,7 @@ example : ¬ Section18BFullDirectiveCompliant
     Section18BComplaintInstitutionCoverageComplete,
     section18BRequiredComplaintSubjects,
     section18bTestComplaintInstitutionRoutes,
-    Section18BShelterGovernanceComplete, Section18BRiskAssessmentComplete,
+    Section18BRiskAssessmentComplete,
     Section18BDisciplineComplete,
     section18BJointIssuingDepartments, section18BRequiredCabinetPortfolios,
     section18BRequiredAdditionalConsultedOffices,
@@ -13397,7 +13416,7 @@ example : ¬ Section18BFullDirectiveCompliant
     Section18BComplaintInstitutionCoverageComplete,
     section18BRequiredComplaintSubjects,
     section18bTestComplaintInstitutionRoutes,
-    Section18BShelterGovernanceComplete, Section18BRiskAssessmentComplete,
+    Section18BRiskAssessmentComplete,
     Section18BDisciplineComplete,
     section18BJointIssuingDepartments, section18BRequiredCabinetPortfolios,
     section18BRequiredAdditionalConsultedOffices,
@@ -13440,7 +13459,7 @@ example : ¬ Section18BFullDirectiveCompliant
     Section18BComplaintInstitutionCoverageComplete,
     section18BRequiredComplaintSubjects,
     section18bTestComplaintInstitutionRoutes,
-    Section18BShelterGovernanceComplete, Section18BRiskAssessmentComplete,
+    Section18BRiskAssessmentComplete,
     Section18BDisciplineComplete,
     section18BJointIssuingDepartments, section18BRequiredCabinetPortfolios,
     section18BRequiredAdditionalConsultedOffices,
