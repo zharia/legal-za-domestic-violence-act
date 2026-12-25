@@ -1881,3 +1881,12 @@ Expanded negative coverage for protection-order artifact, warrant artifact, poli
 ### Regulations 25/26 refinement status
 
 The corrected exact-head runs passed: Regulation 25 source-event distinctness in `51860490262`; Regulation 26 source identity/event separation in `51860511513`; fixture placement cleanup in `51860459517`. These bounded increments are accepted. No outstanding issue remains from the earlier forward-reference/duplicate-fixture corrections.
+
+
+### Regulation 27 status
+
+Regulation 27 Form 35 source provenance is accepted by exact-head full CI `51860583626` for `a540eee924d3751920b6b76cb2ec3c3ef3e08a79`. The model concerns source provenance and identity continuity, not proof of the alleged breach or criminal guilt.
+
+### Regulation 28 status
+
+The Form 36/duplicate-notice source packet is implemented. It links the notice and duplicate, ICMS capture, prosecutor docket filing, clerk dispatch, respondent handover and explanation certificates, and warrant-gateway content. Exact-head CI pending for `f1f4e1f58ad218b03d7c4e9cb270692a1af7cbf0` / run `51860764436`.
