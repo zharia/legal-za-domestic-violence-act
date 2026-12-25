@@ -1428,3 +1428,8 @@ Run [51853926174](https://github.com/zharia/legal-za-domestic-violence-act/actio
 ### Response-time proof correction — calendar count reduction (25 December 2026)
 
 Run [51854233211](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51854233211) passed module build but failed inventory on the timeliness lemma because the response calendar fixture had been unfolded in the goal while the count hypothesis remained opaque. Unfolded the fixture in both `hValid` and `hCount`. Code head `fbe6cda4969a142d3af96dc2aaafa83858905714`; exact-head CI pending.
+
+
+### Response-time proof correction — calendar-verified wrapper unfolding (25 December 2026)
+
+Run [51854539506](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51854539506) passed module build but left the timeliness proof open because the outer calendar-verified failure fixture was not unfolded to its calendar fixture. Added `section5BCalendarVerifiedFailureFixture` to the simp set. Code head `f30df15165eef57571391293fdfb5fcd9396ee74`; exact-head CI pending.
