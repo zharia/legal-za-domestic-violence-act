@@ -1882,6 +1882,7 @@ def Regulation26FurtherWarrantSourceEvidenceLinked
     source.furtherWarrantIdentityInPoliceBundle ∧
   source.furtherWarrantIdentity =
     source.furtherWarrantIdentityInNotification ∧
+  0 < source.protectionOrderIdentity ∧
   source.protectionOrderIdentity =
     join.identityLink.protectionOrderIdentity ∧
   source.protectionOrderIdentity =
@@ -1901,6 +1902,7 @@ def Regulation26FurtherWarrantSourceEvidenceLinked
   source.complainantIdentity = source.complainantIdentityInAffidavit ∧
   source.complainantIdentity = source.complainantIdentityInOrder ∧
   source.complainantIdentity = source.complainantIdentityInNotification ∧
+  0 < source.chosenPoliceStationIdentity ∧
   source.chosenPoliceStationIdentity =
     join.identityLink.chosenPoliceStationIdentity ∧
   source.chosenPoliceStationIdentity =
@@ -1909,6 +1911,9 @@ def Regulation26FurtherWarrantSourceEvidenceLinked
   0 < source.relevantInformationCaptureRecordIdentity ∧
   0 < source.policeSubmissionRecordIdentity ∧
   0 < source.complainantNotificationRecordIdentity ∧
+  source.repositoryCaptureRecordIdentity ≠ source.policeSubmissionRecordIdentity ∧
+  source.repositoryCaptureRecordIdentity ≠ source.complainantNotificationRecordIdentity ∧
+  source.policeSubmissionRecordIdentity ≠ source.complainantNotificationRecordIdentity ∧
   source.issueDay = join.identityLink.issueDay ∧
   source.issueDay = source.repositoryCaptureDay ∧
   source.issueDay = source.relevantInformationCaptureDay ∧
