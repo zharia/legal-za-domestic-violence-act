@@ -23,4 +23,4 @@ Positive examples cover a qualified disability recipient and the resulting subst
 
 ## Verification
 
-The first inventory run exposed a proof/test simplification issue: the new helper was not unfolded in existing recipient examples, and its existential form made the positive evidence witness opaque to simplification. The helper was rewritten as an explicit optional-evidence match and the regression simplification sets now unfold it. Corrected code head `d136568aac0f5ebd35478fde68e1f9ad72d8df8e`; exact-head CI [51807355881](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51807355881) is running. Do not mark the A5 consumer link accepted until the full Lean build and executable model inventory pass.
+**Accepted:** corrected code head `d136568aac0f5ebd35478fde68e1f9ad72d8df8e` passed exact-head full CI [51807355881](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51807355881), including full Lean build and executable model inventory. The first inventory run exposed a proof/test simplification issue; the helper was rewritten as an explicit optional-evidence match and the regression simplification sets now unfold it.
