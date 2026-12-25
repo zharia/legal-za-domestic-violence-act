@@ -2795,3 +2795,14 @@ The existing territorial-jurisdiction and sworn-information assessment predicate
 ## Section 1 “court” definition — identified operative consumer closure (25 December 2026)
 
 The 3 April 2024 comparison snapshot's identified operative DVA court uses in ss 4, 4A, 5, 5A, 5B, 5C, 6–13 and 15 now have typed court-qualification links. The s 4A link binds the application-receiving court and any issued-notice decision court to the same `IsDvaCourt` identity. Literal hits in s 16 (external statute title), s 18A (clerk actor wording) and the Schedule (amendments to external Acts) are classified separately and are not additional DVA court-power uses. Combined exact-head full CI [51825814800](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51825814800) passed for code head `b06285fda89566095714b88adfee802f5e5e7518`, including the s 4A link and executable model inventory. Bounded A5 disposition: the identified “court” consumer tranche is closed for this comparison snapshot; source authority/version and independent legal review remain open.
+
+
+## Section 1 occupational and ministerial definition-use crosswalk — 25 December 2026
+
+The A5 crosswalk now records the identified direct consumers together rather than leaving the definition matrix at declaration-only status:
+
+- **Functionary / medical practitioner / social worker / educator / care giver:** `IsFunctionary` requires typed embedded evidence for the four direct occupational/care branches; the NHA/designated health-care-personnel, public-health-employment/DG Health, and Ministerial Gazette routes remain distinct. The typed evidence is inherited by the original s 2A(2), s 4(3) and GN R.3289 regulation 4 consumers. Exact-head full CI [51374992843](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51374992843) passed for code head `16c27471103dae5d06d6c647de7bb99a224b1ca3`.
+- **Social worker:** in addition to the s 5(1A)(b) designated-investigation actor and s 2A/s 2B report-recipient stages, the direct functionary branch now consumes `IsDvaSocialWorker` through the s 2A reporter and s 4(3) representative routes. Registration, Children's Act designation and actual identity remain external/evidence inputs. The canonical functionary invariant prevents bypass of the direct typed qualification.
+- **Minister:** the section 1 office qualification is consumed by the s 2A(1) Gazette designation, s 5B(9) tariff notice, s 9(3)(b)(i) weapon-value determination, s 18(2) consultation, s 19A(2) regulation-reporting responsibility and R.3282 parliamentary-submission route. These are separate statutory/instrument events; qualification does not prove that a notice, consultation or submission occurred.
+
+This is a traceability crosswalk, not closure of A5 as a whole. External enactment currency, actual appointment/registration/designation and instrument/source evidence remain separately gated.
