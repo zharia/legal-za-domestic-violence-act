@@ -259,10 +259,51 @@ def CPASection68DVANonDisclosureCancellationGround
     f.accusedFailedToDiscloseOrderInBailProceedings ∧
     f.whetherOrderRemainsInForceNotDisclosed
 
+/-! ## CPA s 68(2)(d), (f): urgent DVA bail-cancellation pathway
+
+This is a distinct magistrate/peace-officer route. It is not the ordinary
+s 68(1) information-on-oath application: it additionally requires that
+obtaining a warrant under s 68(1) is not practicable, an application by a
+peace officer, and that officer's written statement on oath. The DVA grounds
+are modelled alongside an open other-ground alternative. -/
+
+structure CPASection68DVAUrgentCancellationFacts where
+  accusedIdentity : Nat
+  bailGranted : Prop
+  obtainingSection68_1WarrantNotPracticable : Prop
+  peaceOfficerApplicationMade : Prop
+  peaceOfficerWrittenStatementOnOath : Prop
+  accusedContravenedSection7ProtectionOrder : Prop
+  accusedFailedToDiscloseSection5Or6ProtectionOrder : Prop
+  accusedFailedToDiscloseWhetherOrderRemainsInForce : Prop
+  otherSection68_2GroundEstablished : Prop
+  magistrateIssuesWarrant : Prop
+  magistrateSatisfiedEndsOfJusticeWouldBeDefeatedWithoutCustody : Prop
+  bailCancelled : Prop
+  accusedCommittedToPrison : Prop
+
+def CPASection68DVAUrgentCancellationCompliant
+    (f : CPASection68DVAUrgentCancellationFacts) : Prop :=
+  (f.magistrateIssuesWarrant →
+    (f.bailGranted ∧
+      f.obtainingSection68_1WarrantNotPracticable ∧
+      f.peaceOfficerApplicationMade ∧
+      f.peaceOfficerWrittenStatementOnOath ∧
+      (f.accusedContravenedSection7ProtectionOrder ∨
+        f.accusedFailedToDiscloseSection5Or6ProtectionOrder ∨
+        f.accusedFailedToDiscloseWhetherOrderRemainsInForce ∨
+        f.otherSection68_2GroundEstablished))) ∧
+  (f.bailCancelled →
+    (f.magistrateIssuesWarrant ∧
+      f.magistrateSatisfiedEndsOfJusticeWouldBeDefeatedWithoutCustody ∧
+      f.accusedCommittedToPrison)) ∧
+  (f.accusedCommittedToPrison → f.bailCancelled)
+
 structure Section3CPASection68DVACancellationLink where
   execution : Section3ArrestExecutionLink
   contravention : CPASection68DVAContraventionCancellationFacts
   nonDisclosure : CPASection68DVANonDisclosureCancellationFacts
+  urgentProcedure : CPASection68DVAUrgentCancellationFacts
 
 def Section3CPASection68DVACancellationLinked
     (link : Section3CPASection68DVACancellationLink) : Prop :=
@@ -270,7 +311,10 @@ def Section3CPASection68DVACancellationLinked
     link.execution.arrestedRespondentIdentity =
       link.contravention.accusedIdentity ∧
     link.execution.arrestedRespondentIdentity =
-      link.nonDisclosure.accusedIdentity
+      link.nonDisclosure.accusedIdentity ∧
+    link.execution.arrestedRespondentIdentity =
+      link.urgentProcedure.accusedIdentity ∧
+    CPASection68DVAUrgentCancellationCompliant link.urgentProcedure
 
 theorem section3_bail_cancellation_requires_same_accused
     (link : Section3CPASection68DVACancellationLink)
@@ -280,5 +324,18 @@ theorem section3_bail_cancellation_requires_same_accused
       link.execution.arrestedRespondentIdentity =
         link.nonDisclosure.accusedIdentity :=
   ⟨h.2.1, h.2.2⟩
+
+theorem section3_bail_cancellation_urgent_procedure_requires_same_accused
+    (link : Section3CPASection68DVACancellationLink)
+    (h : Section3CPASection68DVACancellationLinked link) :
+    link.execution.arrestedRespondentIdentity =
+      link.urgentProcedure.accusedIdentity :=
+  h.2.2.2.1
+
+theorem section3_bail_cancellation_requires_urgent_procedure_compliance
+    (link : Section3CPASection68DVACancellationLink)
+    (h : Section3CPASection68DVACancellationLinked link) :
+    CPASection68DVAUrgentCancellationCompliant link.urgentProcedure :=
+  h.2.2.2.2
 
 end DomesticViolenceAct
