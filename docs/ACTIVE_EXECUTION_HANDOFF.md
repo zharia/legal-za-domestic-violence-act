@@ -1599,3 +1599,10 @@ Regulation 29 now has a Form 37/final-order source packet, separate station-comm
 ### Regulation 30 — Form 38 application source packet
 
 Implemented the Form 38/clerk-record and forwarded-copy/forwarding-record source links. It binds case, application, applicant, other party and existing protection order; records origin/authenticity separately; ties clerk submission mode to the application; and rejects reuse of one record ID for clerk filing and other-party forwarding. Positive and three negative fixtures added. Predicate commit `23be32b93ddfc44581e6d234eab032ea697425f3`; fixture/test commit `86277ba4673af80e7f5371981fde3091c293d57c`. Runs `51861155604` and `51861191125` pending. Next: Regulation 31 Form 39 outcome/notice provenance.
+
+
+### Accepted Regulation 29; Regulation 31 in progress
+
+Regulation 29 Form 37 and dual-recipient service provenance passed exact-head full CI [51861016427](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51861016427). This closes the separate station-commander/National Commissioner notification and service-return source chain, including respondent-area station selection, 24-hour notification and both service completions before ICMS capture.
+
+Regulation 31 source evidence now links Form 39 and its court record to distinct complainant/respondent forwarding records and artifacts, preserving continuity with the Form 38 application. Predicate head `2e5512d3df5cacaec4279600b6e65eab3de28905`; fixture/tests `9c73af661b02868d0c0c3ae03537b6196e43ed74`; exact-head run `51861317770` running.
