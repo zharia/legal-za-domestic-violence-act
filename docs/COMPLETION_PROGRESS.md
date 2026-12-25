@@ -7396,3 +7396,11 @@ Exact-head CI [51856985549](https://github.com/zharia/legal-za-domestic-violence
 Exact-head CI [51857096614](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51857096614) passed for code commit `1caef4276d7fd221c9267902a83ef0228d6c94b3`, including the full Lean build and executable model inventory. Accepted coverage includes Regulation 21 list/version publication capture, separate DG distribution, publisher/recipient/channel identities and conditional changed-particulars notice (including explicit no-change/no-notice). Regulation 22 Form 28 and underlying State-payment source linkage, optional actual refund payment/receipt, and negative mismatches for application, payment order, amount, recipient and ledger artifact. The no-payment case confirms that an order is not evidence of actual payment.
 
 Next audit target: Regulations 23–24 documentary provenance, preserving separate respondent/complainant service routes, Form 29/Form 30 and warrant identities, Form 31/Form 32 notices, and conditional Forms 40/41 non-service/alternative-service evidence.
+
+## Regulation 23 source provenance — implementation added, verification pending (26 December 2026)
+
+Added `Regulation23FinalOrderSourceEvidence` and `Regulation23FinalOrderSourceEvidenceLinked`, tying the final-order document/artifact to the court record, order identity, case reference, issuing court and judicial officer. The source predicate preserves the Form 29/Form 30 route: Form 29 identity is present only where the interim-order route applies; Form 30 identity is present only for the no-interim-order / CPA s 60(12) route.
+
+Added `Regulation23WarrantSourceEvidence` and `Regulation23WarrantSourceEvidenceLinked`, separately tying the original warrant to its court record and to the complainant's service bundle, including the final order and complainant identities.
+
+Added `Regulation23ServiceReturnSourceEvidence` and route-specific source provenance predicates for respondent and complainant service. The respondent original-order service and complainant certified-copy-plus-original-warrant service remain distinct service events and recipients. Added positive fixtures for both routes and negative regressions for a substituted respondent service event and substituted warrant identity. Code head `00140bbf33560b381779a274c370b574f42ce885`; exact-head CI pending.
