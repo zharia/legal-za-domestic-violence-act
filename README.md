@@ -8,7 +8,7 @@ Source note: [section 3 assistance/arrest actor and incident continuity](source/
 
 ## Latest section 3 cross-record audit — incident continuity (25 December 2026)
 
-The section 3(3) assistance-to-arrest join now requires more than a matching peace-officer identity: the arrest and assistance records must also carry the same present incident-correlation token. This prevents one officer's separate incident records from being joined merely because the officer identity matches. The token is a model traceability device, not a statutory identifier requirement or proof of real-world event accuracy.
+The section 3(3) assistance join now requires more than a matching peace-officer identity: the arrest and assistance records must also carry the same present incident-correlation token. This prevents one officer's separate incident records from being joined merely because the officer identity matches. The linked s 3(1)/(2) predicates describe the statutory arrest circumstances, not proof that an arrest actually occurred. The token is a model traceability device, not a statutory identifier requirement or proof of real-world event accuracy.
 
 Source note: [section 3 assistance/arrest actor and incident continuity](source/section-3-assistance-arrest-actor-continuity-2026-12-25.md). Exact-head full CI pending.
 
