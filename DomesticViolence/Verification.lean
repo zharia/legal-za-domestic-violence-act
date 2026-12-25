@@ -31998,4 +31998,106 @@ example : CPASection60PublicOrderRiskFactorsCompliant
   simp [CPASection60PublicOrderRiskFactorsCompliant,
     section3TestCPASection60PublicOrderRiskFacts]
 
+
+/-! ## CPA s 68(1): general cancellation grounds and ordinary warrant path -/
+
+def section3TestCPASection68GeneralCancellationFacts :
+    CPASection68GeneralCancellationFacts :=
+  { accusedIdentity := 44
+    bailGranted := True
+    chargePendingBeforeThisCourt := True
+    informationOnOathReceived := True
+    accusedAboutToEvadeJusticeOrAbscond := False
+    accusedInterferedThreatenedOrAttemptedToInterfereWithWitness := False
+    accusedDefeatedOrAttemptedToDefeatEndsOfJustice := False
+    accusedThreatensSafetyOfPublicComplainantOrOtherPerson := False
+    previousConvictionsNotDisclosedOrIncorrectlyDisclosed := False
+    accusedContravenedDVASection7ProtectiveOrder := True
+    accusedContravenedPHASection10ProtectiveOrder := False
+    accusedContravenedOtherProtectiveOrder := False
+    DVASection5Or6OrderNotDisclosedOrForceStatusNotDisclosed := False
+    PHASection3Or9OrderNotDisclosedOrForceStatusNotDisclosed := False
+    otherProtectiveOrderNotDisclosedOrForceStatusNotDisclosed := False
+    correctionalSupervisionOrParoleStatusNotDisclosedOrIncorrect := False
+    furtherEvidenceOrFactorsIncludingFalseBailInformationMightAffectDecision := False
+    interestsOfJusticeToCancelBail := False
+    courtIssuesWarrant := True
+    courtCancelsBail := False
+    accusedCommittedToPrison := False
+    committalContinuesUntilConclusionOfProceedings := False }
+
+example : CPASection68GeneralCancellationCompliant
+    section3TestCPASection68GeneralCancellationFacts := by
+  simp [CPASection68GeneralCancellationCompliant,
+    section3TestCPASection68GeneralCancellationFacts]
+
+/-- The DVA s 7 contravention ground is independently sufficient to enter
+the s 68(1) grounds disjunction, subject to the procedural prerequisites. -/
+example : CPASection68GeneralCancellationCompliant
+    section3TestCPASection68GeneralCancellationFacts := by
+  simp [CPASection68GeneralCancellationCompliant,
+    section3TestCPASection68GeneralCancellationFacts]
+
+/-- A warrant under s 68(1) cannot issue on an unsworn report. -/
+example : ¬ CPASection68GeneralCancellationCompliant
+    { section3TestCPASection68GeneralCancellationFacts with
+      informationOnOathReceived := False } := by
+  simp [CPASection68GeneralCancellationCompliant,
+    section3TestCPASection68GeneralCancellationFacts]
+
+/-- Failure to disclose previous convictions is a distinct s 68(1)(e)
+ground and need not be conflated with DVA order non-disclosure. -/
+example : CPASection68GeneralCancellationCompliant
+    { section3TestCPASection68GeneralCancellationFacts with
+      accusedContravenedDVASection7ProtectiveOrder := False
+      previousConvictionsNotDisclosedOrIncorrectlyDisclosed := True } := by
+  simp [CPASection68GeneralCancellationCompliant,
+    section3TestCPASection68GeneralCancellationFacts]
+
+/-- Non-disclosure of correctional-supervision or parole status is
+separately represented under s 68(1)(eB). -/
+example : CPASection68GeneralCancellationCompliant
+    { section3TestCPASection68GeneralCancellationFacts with
+      accusedContravenedDVASection7ProtectiveOrder := False
+      correctionalSupervisionOrParoleStatusNotDisclosedOrIncorrect := True } := by
+  simp [CPASection68GeneralCancellationCompliant,
+    section3TestCPASection68GeneralCancellationFacts]
+
+/-- A later-evidenced fact that might have affected the bail decision is a
+separate ground under s 68(1)(f). -/
+example : CPASection68GeneralCancellationCompliant
+    { section3TestCPASection68GeneralCancellationFacts with
+      accusedContravenedDVASection7ProtectiveOrder := False
+      furtherEvidenceOrFactorsIncludingFalseBailInformationMightAffectDecision := True } := by
+  simp [CPASection68GeneralCancellationCompliant,
+    section3TestCPASection68GeneralCancellationFacts]
+
+/-- The statutory grounds do not themselves force bail cancellation: a
+court may issue a warrant without exercising the separate cancellation
+power. -/
+example : CPASection68GeneralCancellationCompliant
+    { section3TestCPASection68GeneralCancellationFacts with
+      courtCancelsBail := False
+      accusedCommittedToPrison := False } := by
+  simp [CPASection68GeneralCancellationCompliant,
+    section3TestCPASection68GeneralCancellationFacts]
+
+/-- Bail cannot be cancelled through this route without the warrant step. -/
+example : ¬ CPASection68GeneralCancellationCompliant
+    { section3TestCPASection68GeneralCancellationFacts with
+      courtIssuesWarrant := False
+      courtCancelsBail := True } := by
+  simp [CPASection68GeneralCancellationCompliant,
+    section3TestCPASection68GeneralCancellationFacts]
+
+/-- Committal after cancellation must continue until conclusion of the
+relevant criminal proceedings. -/
+example : ¬ CPASection68GeneralCancellationCompliant
+    { section3TestCPASection68GeneralCancellationFacts with
+      courtCancelsBail := True
+      accusedCommittedToPrison := True
+      committalContinuesUntilConclusionOfProceedings := False } := by
+  simp [CPASection68GeneralCancellationCompliant,
+    section3TestCPASection68GeneralCancellationFacts]
+
 end DomesticViolenceAct
