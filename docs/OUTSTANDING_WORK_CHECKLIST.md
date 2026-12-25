@@ -2697,3 +2697,5 @@ The first integrated s 17(1) penalty regression build found two stale fixture fi
 The integrated section 17(1)(d) offence/penalty route now enforces the Act 15 declaration commencement boundary: declaration-only cases fail on 2 April 2024 and pass on 3 April 2024. Exact-head CI pending.
 
 The first build found the integrated s 17(1) offence predicate preceded its versioned false-statement dependency. Moved the integrated block below the dependency without changing legal conditions. Corrected exact-head CI pending.
+
+The executable inventory found two integrated penalty examples still needed the version-aware offence dispatcher unfolded. Updated their simp sets without changing the offence predicate. Corrected exact-head CI pending.
