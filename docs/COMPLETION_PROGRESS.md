@@ -6118,3 +6118,7 @@ The executable inventory now reduces the positive route-coverage fixture by expl
 ## Section 18B(2)(d) — typed scene-assistance coverage (25 December 2026)
 
 The s 18B(2)(d) content model now enumerates both responder classes and both recipient classes as four required routes. It rejects missing combinations, duplicate substitutions and routes without specified assistance. It does not add protocols, time limits or service levels absent from the enacted text. Exact-head full CI pending. Source: `source/section-18b-2-d-scene-assistance-coverage-2026-12-25.md`.
+
+## Executable simplification-set completion — 25 December 2026
+
+The scene-assistance route model introduces a named finite four-pair requirement list. The operational-content and integrated-directive regression simplification sets now unfold that list wherever Section18BSceneAssistanceComplete is reduced. This ensures the positive fixture and all surrounding content tests evaluate the four combinations rather than leaving the required-list constant opaque. Exact-head CI pending.

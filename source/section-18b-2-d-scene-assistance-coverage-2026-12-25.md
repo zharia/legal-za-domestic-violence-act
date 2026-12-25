@@ -25,3 +25,7 @@ The model concerns the contents required of directives, not proof that a respond
 ## Verification
 
 Exact-head full CI pending.
+
+## Executable simplification-set completion — 25 December 2026
+
+The scene-assistance route model introduces a named finite four-pair requirement list. The operational-content and integrated-directive regression simplification sets now unfold that list wherever Section18BSceneAssistanceComplete is reduced. This ensures the positive fixture and all surrounding content tests evaluate the four combinations rather than leaving the required-list constant opaque. Exact-head CI pending.

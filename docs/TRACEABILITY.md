@@ -2451,3 +2451,7 @@ The executable inventory now reduces the positive route-coverage fixture by expl
 ## Section 18B(2)(d) — scene-assistance route traceability (25 December 2026)
 
 Section18BSceneAssistanceComplete requires all four responder/recipient pairs under s 18B(2)(d): SAPS member/complainant, SAPS member/affected child, peace officer/complainant and peace officer/affected child. The route inventory rejects omission, duplicate substitution and unspecified assistance. Source: `source/section-18b-2-d-scene-assistance-coverage-2026-12-25.md`. Exact-head full CI pending.
+
+## Executable simplification-set completion — 25 December 2026
+
+The scene-assistance route model introduces a named finite four-pair requirement list. The operational-content and integrated-directive regression simplification sets now unfold that list wherever Section18BSceneAssistanceComplete is reduced. This ensures the positive fixture and all surrounding content tests evaluate the four combinations rather than leaving the required-list constant opaque. Exact-head CI pending.
