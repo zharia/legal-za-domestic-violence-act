@@ -7280,3 +7280,8 @@ Clarified `Section5BFailureToFurnishAssessment.requiredInformationFurnished` to 
 ### Response-time provenance proof correction — 25 December 2026
 
 Run [51853926174](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51853926174) passed the full Lean module build but failed executable inventory on the calendar-validity proofs for the Form 18 source and timeliness links, plus reuse of the source-link proof in the composite. The calendar fixture was unfolded before its validity theorem could discharge the resulting record expression. Introduced named source-link and timeliness lemmas, unfolded the fixture in the validity hypothesis, and reused the named source theorem in the composite. Correction commit `e69e14d71308d9f15261b72b50210091485a06ee`; exact-head run [51854233211](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51854233211) queued.
+
+
+### Response-time proof correction — calendar count reduction (25 December 2026)
+
+The follow-up run [51854233211](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51854233211) passed the full module build and left one response-timeliness proof open. The calendar fixture was unfolded before the six-day count hypothesis was applied, so the hypothesis no longer matched the expression in the goal. The proof now unfolds the same fixture in both the validity and count hypotheses before simplifying. Correction commit `fbe6cda4969a142d3af96dc2aaafa83858905714`; exact-head CI pending.
