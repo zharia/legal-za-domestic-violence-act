@@ -19106,6 +19106,60 @@ example : ¬ IsDvaElectronicCommunication
   simp [IsDvaElectronicCommunication, ElectronicPayloadQualifies]
 
 
+/-! ## Section 1: spiritual-abuse definition -/
+
+/-- The complainant and respondent identities are carried alongside the
+three statutory spiritual-abuse routes. -/
+def spiritualAbuseBaseFacts : SpiritualAbuseFacts :=
+  { mechanism := .advocacyOfHatredConstitutingIncitement,
+    respondentIdentity := 2,
+    complainantIdentity := 3,
+    directedAtComplainant := True,
+    hatredAdvocatedBecauseOfReligiousOrSpiritualBeliefs := True,
+    advocacyConstitutesIncitementToCauseHarm := True,
+    preventsConstitutionalFreedomOrExternalManifestation := False,
+    manipulatesBeliefsToJustifyOrRationaliseAbuse := False }
+
+example : SpiritualAbuseQualifies spiritualAbuseBaseFacts := by
+  simp [SpiritualAbuseQualifies, spiritualAbuseBaseFacts]
+
+example : DomesticViolenceDefinitionQualifies
+    { classification := {
+        incident := 1, actor := 2, target := 3,
+        form := .spiritualAbuse, harmBasis := .notRequired },
+      formEvidence := .spiritualAbuse spiritualAbuseBaseFacts } := by
+  simp [DomesticViolenceDefinitionQualifies,
+    DomesticViolenceFormEvidence.actorMatches,
+    DomesticViolenceFormEvidence.form,
+    DomesticViolenceFormEvidence.qualifies,
+    DomesticViolenceFormEvidence.targetMatches,
+    SpiritualAbuseQualifies, spiritualAbuseBaseFacts]
+
+example : ¬ DomesticViolenceDefinitionQualifies
+    { classification := {
+        incident := 1, actor := 4, target := 3,
+        form := .spiritualAbuse, harmBasis := .notRequired },
+      formEvidence := .spiritualAbuse spiritualAbuseBaseFacts } := by
+  simp [DomesticViolenceDefinitionQualifies,
+    DomesticViolenceFormEvidence.actorMatches,
+    DomesticViolenceFormEvidence.form,
+    DomesticViolenceFormEvidence.qualifies,
+    DomesticViolenceFormEvidence.targetMatches,
+    SpiritualAbuseQualifies, spiritualAbuseBaseFacts]
+
+example : ¬ DomesticViolenceDefinitionQualifies
+    { classification := {
+        incident := 1, actor := 2, target := 4,
+        form := .spiritualAbuse, harmBasis := .notRequired },
+      formEvidence := .spiritualAbuse spiritualAbuseBaseFacts } := by
+  simp [DomesticViolenceDefinitionQualifies,
+    DomesticViolenceFormEvidence.actorMatches,
+    DomesticViolenceFormEvidence.form,
+    DomesticViolenceFormEvidence.qualifies,
+    DomesticViolenceFormEvidence.targetMatches,
+    SpiritualAbuseQualifies, spiritualAbuseBaseFacts]
+
+
 /-! ## Section 1: sexual-harassment definition -/
 
 /-- A sexual-attention route requires the respondent to know or ought
