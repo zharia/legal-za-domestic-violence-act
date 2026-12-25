@@ -1488,3 +1488,6 @@ Regulation 21 source provenance was tightened after review: it now consumes the 
 ### Build correction — Regulation 22 source predicate delimiter (25 December 2026)
 
 The short-extension run [51856098495](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51856098495) exposed an unmatched parenthesis at the end of the Regulation 22 refund-source evidence predicate. Added the missing closing delimiter only; no semantics changed. Commit `f3b25a7195122a3fa5b27d9d2f0bc6cf2c9df578`; exact-head CI pending.
+
+
+Parser correction: the Regulation 21 duplicate distribution-mode comment has been removed; the Regulation 22 refund source predicate now explicitly closes its nested match, evidence conjunction and conditional. Current code head `9cf7a3cd5878cf4532e47bb60a83be41467d0072`; retrieve exact-head CI before proceeding to further source regressions.
