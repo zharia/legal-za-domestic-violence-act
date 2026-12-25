@@ -705,6 +705,10 @@ structure Section5AWitnessWarningFacts where
   personPresentAtProceedings : Prop
   personSubpoenaedAsWitness : Prop
   courtWarnsPersonToRemain : Prop
+  /-- Correlation token for the person actually warned by the court. -/
+  warnedPersonIdentity : Option Nat := none
+  /-- Correlation token for this specific warning event. -/
+  warningEventIdentity : Option Nat := none
 
 def Section5AWitnessWarningCourtDefinitionCompliant
     (link : Section5ACourtDefinitionLink)
@@ -735,6 +739,10 @@ structure Section5AWitnessDutyFacts where
   failsToAppearAtAdjournedProceedings : Prop
   failsToRemainAtAdjournedProceedings : Prop
   failsToProduceSpecifiedSubpoenaedMaterial : Prop
+  /-- Subject identity carried by the alleged s 5A(3) failure record. -/
+  offenceSubjectIdentity : Option Nat := none
+  /-- Warning event to which the warned-person offence branch refers. -/
+  warningEventIdentity : Option Nat := none
 
 def Section5AWitnessOffence (f : Section5AWitnessDutyFacts) : Prop :=
   (f.personSubpoenaedUnderSubsection1 ∨ f.personWarnedUnderSubsection2) ∧
@@ -742,6 +750,24 @@ def Section5AWitnessOffence (f : Section5AWitnessDutyFacts) : Prop :=
       f.failsToAppearAtAdjournedProceedings ∨
       f.failsToRemainAtAdjournedProceedings ∨
       f.failsToProduceSpecifiedSubpoenaedMaterial)
+
+/-- Identity-complete s 5A(2)(b) warning-to-s 5A(3) offence link.
+The warning must be a court warning to the same person and the offence
+record must refer to that same warning event. This does not alter the
+separate subpoena branch. -/
+def Section5AWarningOffenceIdentityLinked
+    (courtLink : Section5ACourtDefinitionLink)
+    (warning : Section5AWitnessWarningFacts)
+    (offence : Section5AWitnessDutyFacts) : Prop :=
+  Section5AWitnessWarningCourtDefinitionCompliant courtLink warning ∧
+    Section5AWitnessOffence offence ∧
+    warning.courtWarnsPersonToRemain ∧
+    offence.personWarnedUnderSubsection2 ∧
+    ¬ offence.personSubpoenaedUnderSubsection1 ∧
+    warning.warnedPersonIdentity.isSome ∧
+    offence.offenceSubjectIdentity = warning.warnedPersonIdentity ∧
+    warning.warningEventIdentity.isSome ∧
+    offence.warningEventIdentity = warning.warningEventIdentity
 
 theorem section5a_witness_offence_requires_subpoena_or_warning
     (f : Section5AWitnessDutyFacts)
