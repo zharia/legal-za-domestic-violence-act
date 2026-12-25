@@ -1155,3 +1155,6 @@ The latest code head is `510e145c5233b70ca944efa858fe4474f8d3b2c4`. Full exact-h
 
 
 **Latest B1 external-definition increment — elder abuse:** Older Persons Act s 30(2) is now decomposed into conduct/omission, expected trust, and harm/distress OR likely harm/distress. The separate DVA domestic-relationship and older-person age requirements remain. The 2025 OPA amendments are not applied before commencement. Regressions include target identity mismatch. Exact-head CI pending.
+
+
+**Latest B1 definition tranche — educator and electronic communication:** both source parents are registered. The electronic payload type now has an open additional-representation constructor; the service/network/provider conditions remain separate, with event-level identity linkage outstanding. Exact-head CI pending.
