@@ -19169,7 +19169,8 @@ def harassmentBaseFacts : HarassmentFacts :=
     unauthorisedAccessToComplainantCommunicationOccurred := False
     monitoringOrTrackingOfComplainantOccurred := False
     complainantConsentToMonitoringOrTracking := False
-    entryIntoQualifyingJointResidenceAreaOrOtherPropertyOccurred := False
+    entryIntoPartOfJointResidenceExclusivelyUsedByComplainant := False
+    entryIntoOtherPropertyOfComplainant := False
     entryWithoutComplainantPermission := False
     propertyInterferenceOccurred := False
     propertyIsExclusivelyUsedOrPossessedByComplainant := False
@@ -19408,7 +19409,7 @@ complainant requires absence of the complainant's permission. -/
 example : HarassmentQualifies
     { harassmentBaseFacts with
       mechanism := .unauthorisedEntryIntoExclusiveArea
-      entryIntoQualifyingJointResidenceAreaOrOtherPropertyOccurred := True
+      entryIntoPartOfJointResidenceExclusivelyUsedByComplainant := True
       entryWithoutComplainantPermission := True } := by
   simp [HarassmentQualifies, HarassmentQualifiesUnder,
     HarassmentCommunicationEvidenceLinked,
@@ -19420,6 +19421,18 @@ example : ¬ HarassmentQualifies
       mechanism := .unauthorisedEntryIntoExclusiveArea
       entryIntoQualifyingJointResidenceAreaOrOtherPropertyOccurred := True
       entryWithoutComplainantPermission := False } := by
+  simp [HarassmentQualifies, HarassmentQualifiesUnder,
+    HarassmentCommunicationEvidenceLinked,
+    HarassmentCommunicationEvidence.QualifiesFor,
+    IsDvaCommunication, IsDvaElectronicCommunication, ElectronicPayloadQualifies, harassmentBaseFacts]
+
+/-- Entry into other property of the complainant is a separate
+alternative to entry into an exclusive part of a joint residence. -/
+example : HarassmentQualifies
+    { harassmentBaseFacts with
+      mechanism := .unauthorisedEntryIntoExclusiveArea
+      entryIntoOtherPropertyOfComplainant := True
+      entryWithoutComplainantPermission := True } := by
   simp [HarassmentQualifies, HarassmentQualifiesUnder,
     HarassmentCommunicationEvidenceLinked,
     HarassmentCommunicationEvidence.QualifiesFor,
@@ -19442,6 +19455,20 @@ example : ¬ HarassmentQualifies
     { harassmentBaseFacts with
       mechanism := .interferenceWithExclusiveProperty
       propertyInterferenceOccurred := True
+      propertyInterferenceIsUnreasonable := True } := by
+  simp [HarassmentQualifies, HarassmentQualifiesUnder,
+    HarassmentCommunicationEvidenceLinked,
+    HarassmentCommunicationEvidence.QualifiesFor,
+    IsDvaCommunication, IsDvaElectronicCommunication, ElectronicPayloadQualifies, harassmentBaseFacts]
+
+
+/-- A vested interest is a separate property nexus alternative to exclusive
+use or possession. -/
+example : HarassmentQualifies
+    { harassmentBaseFacts with
+      mechanism := .interferenceWithExclusiveProperty
+      propertyInterferenceOccurred := True
+      propertyInWhichComplainantHasVestedInterest := True
       propertyInterferenceIsUnreasonable := True } := by
   simp [HarassmentQualifies, HarassmentQualifiesUnder,
     HarassmentCommunicationEvidenceLinked,
