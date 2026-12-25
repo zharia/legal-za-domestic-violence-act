@@ -406,14 +406,17 @@ example (f : Section3ArrestFacts) (h : Section3MayArrest f) :
     f.attendsSceneOfDomesticViolence ∧
       f.reasonableSuspicionAssessment.decisionMaker = .peaceOfficer ∧
       f.reasonableSuspicionAssessment.reasonableSuspicionFound ∧
+      f.reasonableSuspicionAssessment.basis.Supported ∧
       f.offenceUnderAnyLaw := by
-  exact ⟨h.2.1,h.2.2.1,h.2.2.2.1,h.2.2.2.2⟩
+  rcases h with ⟨_, hScene, hDecision, hFound, hBasis, hOffence⟩
+  exact ⟨hScene, hDecision, hFound, hBasis, hOffence⟩
 
 /-- Section 3(2): mandatory arrest has the distinct reasonable-belief and
 violence-element threshold. -/
 example (f : Section3ArrestFacts) (h : Section3MustArrest f) :
     f.reasonableGroundsBeliefAssessment.decisionMaker = .peaceOfficer ∧
       f.reasonableGroundsBeliefAssessment.reasonableBeliefFound ∧
+      f.reasonableGroundsBeliefAssessment.basis.Supported ∧
       f.offenceContainsElementOfViolenceAgainstComplainant :=
   section3_mandatory_arrest_requires_violence_offence f h
 
