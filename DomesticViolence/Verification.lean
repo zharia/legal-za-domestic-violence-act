@@ -31022,7 +31022,21 @@ def section3TestCPA68CancellationLink :
       protectionOrderUnderSection5Or6Issued := True
       orderIssuedToProtectComplainantFromAccused := True
       accusedFailedToDiscloseOrderInBailProceedings := True
-      whetherOrderRemainsInForceNotDisclosed := True } }
+      whetherOrderRemainsInForceNotDisclosed := True }
+    urgentProcedure := {
+      accusedIdentity := 44
+      bailGranted := True
+      obtainingSection68_1WarrantNotPracticable := True
+      peaceOfficerApplicationMade := True
+      peaceOfficerWrittenStatementOnOath := True
+      accusedContravenedSection7ProtectionOrder := True
+      accusedFailedToDiscloseSection5Or6ProtectionOrder := False
+      accusedFailedToDiscloseWhetherOrderRemainsInForce := False
+      otherSection68_2GroundEstablished := False
+      magistrateIssuesWarrant := True
+      magistrateSatisfiedEndsOfJusticeWouldBeDefeatedWithoutCustody := True
+      bailCancelled := True
+      accusedCommittedToPrison := True } }
 
 example : CPASection68DVAContraventionCancellationGround
     section3TestCPA68CancellationLink.contravention := by
@@ -31060,7 +31074,26 @@ example : Section3CPASection68DVACancellationLinked
       section3TestArrestExecutionLink,
       section3TestPeaceOfficerArrestLink,
       IsDvaPeaceOfficer, OpenTexturedEvidenceBasis.Supported]
-  exact ⟨hExecution, by rfl, by rfl⟩
+  exact ⟨hExecution, by rfl, by rfl, by rfl,
+    by simp [CPASection68DVAUrgentCancellationCompliant,
+      section3TestCPA68CancellationLink]⟩
+
+/-- The urgent s 68(2) route requires the warrant-not-practicable
+condition, peace-officer application and written statement on oath. -/
+example : ¬ CPASection68DVAUrgentCancellationCompliant
+    { section3TestCPA68CancellationLink.urgentProcedure with
+      peaceOfficerWrittenStatementOnOath := False } := by
+  simp [CPASection68DVAUrgentCancellationCompliant,
+    section3TestCPA68CancellationLink]
+
+/-- A magistrate cannot cancel bail and commit the accused under s 68(2)
+without being satisfied that the ends of justice would be defeated if the
+accused were not placed in custody. -/
+example : ¬ CPASection68DVAUrgentCancellationCompliant
+    { section3TestCPA68CancellationLink.urgentProcedure with
+      magistrateSatisfiedEndsOfJusticeWouldBeDefeatedWithoutCustody := False } := by
+  simp [CPASection68DVAUrgentCancellationCompliant,
+    section3TestCPA68CancellationLink]
 
 /-- Bail cancellation records cannot be joined to a different accused. -/
 example : ¬ Section3CPASection68DVACancellationLinked
