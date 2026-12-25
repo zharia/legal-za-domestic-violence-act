@@ -156,6 +156,31 @@ def CPASection60DVAProtectionOrderOnBailCompliant
     ¬ f.DVAProtectionOrderAlreadyIssuedAgainstAccused) →
       (f.courtEnquiryHeld ∧ f.section6ProtectionOrderIssuedAgainstAccused)
 
+/-! ## CPA s 60(11)(b)–(c): Schedule 5 and DVA-related merits thresholds
+
+These routes are distinct from the exceptional-circumstances threshold for
+Schedule 6 offences. The accused must have a reasonable opportunity to adduce
+evidence, and must adduce evidence satisfying the interests-of-justice
+release threshold. -/
+
+structure CPASection60Schedule5AndDVABailFacts where
+  accusedIdentity : Nat
+  bailGranted : Prop
+  chargedWithSchedule5ButNotSchedule6Offence : Prop
+  offenceContemplatedInSection59_1_a_ii_or_iii : Prop
+  reasonableOpportunityToAdduceEvidence : Prop
+  accusedAdducedEvidence : Prop
+  evidenceSatisfiesInterestsOfJusticePermitRelease : Prop
+
+def CPASection60Schedule5AndDVABailCompliant
+    (f : CPASection60Schedule5AndDVABailFacts) : Prop :=
+  (f.bailGranted ∧
+    (f.chargedWithSchedule5ButNotSchedule6Offence ∨
+      f.offenceContemplatedInSection59_1_a_ii_or_iii)) →
+    (f.reasonableOpportunityToAdduceEvidence ∧
+      f.accusedAdducedEvidence ∧
+      f.evidenceSatisfiesInterestsOfJusticePermitRelease)
+
 /-! ## CPA s 60(5)(e): DVA-related past-conduct risk factors
 
 These are permissive statutory factors ("may, where applicable, take into
@@ -283,6 +308,7 @@ structure Section3CPASection60BailLink where
   riskFactorCatalogue : CPASection60BailRiskFactorCatalogueFacts
   unopposedBailReasons : CPASection60UnopposedBailReasonsFacts
   informationOrder : CPASection60InformationOrderFacts
+  schedule5AndDVAThreshold : CPASection60Schedule5AndDVABailFacts
 
 def Section3CPASection60BailLinkedCompliant
     (link : Section3CPASection60BailLink) : Prop :=
@@ -311,7 +337,10 @@ def Section3CPASection60BailLinkedCompliant
     CPASection60UnopposedBailReasonsCompliant link.unopposedBailReasons ∧
     link.execution.arrestedRespondentIdentity =
       link.informationOrder.accusedIdentity ∧
-    CPASection60InformationOrderCompliant link.informationOrder
+    CPASection60InformationOrderCompliant link.informationOrder ∧
+    link.execution.arrestedRespondentIdentity =
+      link.schedule5AndDVAThreshold.accusedIdentity ∧
+    CPASection60Schedule5AndDVABailCompliant link.schedule5AndDVAThreshold
 
 theorem section3_bail_link_requires_same_accused
     (link : Section3CPASection60BailLink)
@@ -324,7 +353,7 @@ theorem section3_bail_link_requires_same_accused
       link.execution.arrestedRespondentIdentity = link.bailConditions.accusedIdentity ∧
       link.execution.arrestedRespondentIdentity = link.protectionOrderOnBail.accusedIdentity := by
   rcases h with ⟨_, hSafety, hSchedule, hGeneral, hDva, hDisclosure,
-    hConditions, hProtection, _, _, _, _, _, _, _, _, _, _, _, _, _, _⟩
+    hConditions, hProtection, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _⟩
   exact ⟨hSafety, hSchedule, hGeneral, hDva, hDisclosure,
     hConditions, hProtection⟩
 
@@ -332,35 +361,35 @@ theorem section3_bail_link_requires_safety_considerations
     (link : Section3CPASection60BailLink)
     (h : Section3CPASection60BailLinkedCompliant link) :
     CPASection60SafetyConsiderationsCompliant link.safety := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, hSafety, _, _, _, _, _, _, _, _, _, _, _, _, _⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, hSafety, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _⟩
   exact hSafety
 
 theorem section3_bail_link_requires_general_risk_compliance
     (link : Section3CPASection60BailLink)
     (h : Section3CPASection60BailLinkedCompliant link) :
     CPASection60BailGrantCompliant link.generalRiskGrounds := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, hRisk, _, _, _, _, _, _, _, _, _, _, _⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, hRisk, _, _, _, _, _, _, _, _, _, _, _, _, _⟩
   exact hRisk
 
 theorem section3_bail_link_requires_schedule6_merits_compliance
     (link : Section3CPASection60BailLink)
     (h : Section3CPASection60BailLinkedCompliant link) :
     CPASection60Schedule6BailCompliant link.schedule6 := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, hSchedule, _, _, _, _, _, _, _, _, _, _, _, _⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, hSchedule, _, _, _, _, _, _, _, _, _, _, _, _, _, _⟩
   exact hSchedule
 
 theorem section3_bail_link_requires_DVA_order_disclosure
     (link : Section3CPASection60BailLink)
     (h : Section3CPASection60BailLinkedCompliant link) :
     CPASection60DVAPriorOrderDisclosureCompliant link.priorOrderDisclosure := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, hDisclosure, _, _, _, _, _, _, _, _, _, _⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, hDisclosure, _, _, _, _, _, _, _, _, _, _, _, _⟩
   exact hDisclosure
 
 theorem section3_bail_link_requires_DVA_bail_condition_compliance
     (link : Section3CPASection60BailLink)
     (h : Section3CPASection60BailLinkedCompliant link) :
     CPASection60DVABailConditionCompliant link.bailConditions := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, hConditions, _, _, _, _, _, _, _, _, _⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, hConditions, _, _, _, _, _, _, _, _, _, _, _⟩
   exact hConditions
 
 theorem section3_bail_link_requires_affordability_same_accused
@@ -368,21 +397,21 @@ theorem section3_bail_link_requires_affordability_same_accused
     (h : Section3CPASection60BailLinkedCompliant link) :
     link.execution.arrestedRespondentIdentity =
       link.affordability.accusedIdentity := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, hIdentity, _, _, _, _, _, _, _⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, hIdentity, _, _, _, _, _, _, _, _, _⟩
   exact hIdentity
 
 theorem section3_bail_link_requires_affordability_inquiry
     (link : Section3CPASection60BailLink)
     (h : Section3CPASection60BailLinkedCompliant link) :
     CPASection60BailAffordabilityCompliant link.affordability := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hAffordability, _, _, _, _, _, _⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hAffordability, _, _, _, _, _, _, _, _⟩
   exact hAffordability
 
 theorem section3_bail_link_requires_DVA_protection_order_on_bail
     (link : Section3CPASection60BailLink)
     (h : Section3CPASection60BailLinkedCompliant link) :
     CPASection60DVAProtectionOrderOnBailCompliant link.protectionOrderOnBail := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, hProtection, _, _, _, _, _, _, _, _⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, hProtection, _, _, _, _, _, _, _, _, _, _⟩
   exact hProtection
 
 /-! ## CPA s 68(1)(cA) and (eA): DVA protection-order bail-cancellation grounds
@@ -516,14 +545,14 @@ theorem section3_bail_link_requires_risk_catalogue_same_accused
     (h : Section3CPASection60BailLinkedCompliant link) :
     link.execution.arrestedRespondentIdentity =
       link.riskFactorCatalogue.accusedIdentity := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hIdentity, _, _, _, _, _⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hIdentity, _, _, _, _, _, _, _⟩
   exact hIdentity
 
 theorem section3_bail_link_requires_risk_catalogue_compliance
     (link : Section3CPASection60BailLink)
     (h : Section3CPASection60BailLinkedCompliant link) :
     CPASection60BailRiskFactorCatalogueCompliant link.riskFactorCatalogue := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hCatalogue, _, _, _, _⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hCatalogue, _, _, _, _, _, _⟩
   exact hCatalogue
 
 theorem section3_bail_link_requires_unopposed_reasons_same_accused
@@ -531,14 +560,14 @@ theorem section3_bail_link_requires_unopposed_reasons_same_accused
     (h : Section3CPASection60BailLinkedCompliant link) :
     link.execution.arrestedRespondentIdentity =
       link.unopposedBailReasons.accusedIdentity := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hIdentity, _, _, _⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hIdentity, _, _, _, _, _⟩
   exact hIdentity
 
 theorem section3_bail_link_requires_unopposed_reasons_recorded
     (link : Section3CPASection60BailLink)
     (h : Section3CPASection60BailLinkedCompliant link) :
     CPASection60UnopposedBailReasonsCompliant link.unopposedBailReasons := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hReasons, _, _⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hReasons, _, _, _, _⟩
   exact hReasons
 
 theorem section3_bail_link_requires_information_order_same_accused
@@ -546,14 +575,29 @@ theorem section3_bail_link_requires_information_order_same_accused
     (h : Section3CPASection60BailLinkedCompliant link) :
     link.execution.arrestedRespondentIdentity =
       link.informationOrder.accusedIdentity := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hIdentity, _⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hIdentity, _, _, _⟩
   exact hIdentity
 
 theorem section3_bail_link_requires_information_order
     (link : Section3CPASection60BailLink)
     (h : Section3CPASection60BailLinkedCompliant link) :
     CPASection60InformationOrderCompliant link.informationOrder := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hOrder⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hOrder, _, _⟩
   exact hOrder
+
+theorem section3_bail_link_requires_schedule5_DVA_threshold_same_accused
+    (link : Section3CPASection60BailLink)
+    (h : Section3CPASection60BailLinkedCompliant link) :
+    link.execution.arrestedRespondentIdentity =
+      link.schedule5AndDVAThreshold.accusedIdentity := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hIdentity, _, _, _⟩
+  exact hIdentity
+
+theorem section3_bail_link_requires_schedule5_DVA_threshold
+    (link : Section3CPASection60BailLink)
+    (h : Section3CPASection60BailLinkedCompliant link) :
+    CPASection60Schedule5AndDVABailCompliant link.schedule5AndDVAThreshold := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hThreshold, _, _⟩
+  exact hThreshold
 
 end DomesticViolenceAct
