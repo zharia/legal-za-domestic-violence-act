@@ -30220,4 +30220,98 @@ example : ¬ Section3PostArrestProcedureLinkedCompliant
     section3_post_arrest_requires_same_person _ h
   exact (by decide : (44 : Nat) ≠ 45) hIdentity.1
 
+
+/-- CPA s 49 requires an authorised arrestor before force is used. -/
+example : ¬ CPAArrestForceCompliant
+    { section3TestArrestForceLink.force with
+      arrestorAuthorisedToArrestOrAssist := False } := by
+  simp [CPAArrestForceCompliant]
+
+/-- Deadly force is permitted by the first statutory gateway where the
+suspect threatens serious violence to any person. -/
+example : CPAArrestForceCompliant
+    { section3TestArrestForceLink.force with
+      deadlyForceUsed := True
+      suspectThreatensSeriousViolenceToAnyPerson := True } := by
+  simp [CPAArrestForceCompliant, section3TestArrestForceLink]
+
+/-- The alternative deadly-force gateway requires reasonable grounds for a
+serious-bodily-harm crime and no other reasonable means of arrest. -/
+example : CPAArrestForceCompliant
+    { section3TestArrestForceLink.force with
+      deadlyForceUsed := True
+      suspectThreatensSeriousViolenceToAnyPerson := False
+      reasonableGroundsForSeriousBodilyHarmOffence := True
+      noOtherReasonableMeansOfEffectingArrest := True } := by
+  simp [CPAArrestForceCompliant, section3TestArrestForceLink]
+
+/-- CPA s 50(1)(d)(i): where 48 hours expire outside ordinary court hours,
+appearance by the end of the first court day is the alternative deadline. -/
+example : CPA50CourtAppearanceDeadlineCompliant
+    { section3TestCPA50PostArrestFacts.courtDeadline with
+      hoursFromArrestToCourt := 50
+      48HoursExpireOutsideOrdinaryCourtHours := True
+      broughtByEndOfFirstCourtDay := True } := by
+  simp [CPA50CourtAppearanceDeadlineCompliant,
+    CPA50IllnessExtensionCompliant, CPA50TransitExtensionCompliant,
+    section3TestCPA50PostArrestFacts]
+
+/-- CPA s 50(1)(d)(ii): illness-based extension requires the prosecutor,
+medical certificate and court-authorisation chain. -/
+example : CPA50CourtAppearanceDeadlineCompliant
+    { section3TestCPA50PostArrestFacts.courtDeadline with
+      hoursFromArrestToCourt := 60
+      illnessExtension := {
+        physicalConditionPreventsCourtAppearance := True
+        prosecutorApplicationMade := True
+        applicationTimingCompliant := True
+        medicalPractitionerCertificateProvided := True
+        courtAuthorisedDetention := True
+        courtSpecifiedPlace := True
+        courtSpecifiedPeriod := True } } := by
+  simp [CPA50CourtAppearanceDeadlineCompliant,
+    CPA50IllnessExtensionCompliant, CPA50TransitExtensionCompliant,
+    section3TestCPA50PostArrestFacts]
+
+/-- CPA s 50(1)(d)(iii): the transit exception has its own cumulative
+jurisdiction, transit and deemed-expiry conditions. -/
+example : CPA50CourtAppearanceDeadlineCompliant
+    { section3TestCPA50PostArrestFacts.courtDeadline with
+      hoursFromArrestToCourt := 60
+      transitExtension := {
+        outsideCourtJurisdictionAtDeemedExpiry := True
+        inTransitFromDetentionToCourt := True
+        broughtWithinCourtJurisdiction := True
+        broughtByEndOfNextCourtDay := True } } := by
+  simp [CPA50CourtAppearanceDeadlineCompliant,
+    CPA50IllnessExtensionCompliant, CPA50TransitExtensionCompliant,
+    section3TestCPA50PostArrestFacts]
+
+/-- Constitution s 35(1)(d) has its own first-court-day alternative. -/
+example : ConstitutionSection35CourtAppearanceCompliant
+    { section3TestConstitutionSection35PostArrestFacts.courtAppearance with
+      hoursFromArrestToCourt := 50
+      48HoursExpireOutsideOrdinaryCourtHours := True
+      broughtByEndOfFirstCourtDay := True } := by
+  simp [ConstitutionSection35CourtAppearanceCompliant,
+    section3TestConstitutionSection35PostArrestFacts]
+
+/-- Constitution s 35(1)(e): release is a valid first-appearance outcome
+when neither a charge nor a continued-detention reason is supplied. -/
+example : ConstitutionSection35FirstAppearanceCompliant
+    { section3TestConstitutionSection35PostArrestFacts.firstAppearance with
+      charged := False
+      reasonForContinuedDetentionGiven := False
+      releasedIfNeitherChargedNorInformed := True } := by
+  simp [ConstitutionSection35FirstAppearanceCompliant,
+    section3TestConstitutionSection35PostArrestFacts]
+
+/-- Constitution s 35(1)(f): release, where the interests of justice permit
+it, remains subject only to reasonable conditions. -/
+example : ConstitutionSection35ReleaseCompliant
+    { interestsOfJusticePermitRelease := True
+      releasedFromDetention := True
+      conditionsIfAnyAreReasonable := True } := by
+  simp [ConstitutionSection35ReleaseCompliant]
+
 end DomesticViolenceAct
