@@ -12496,6 +12496,71 @@ example : ¬ EmotionalAbuseIllustrationQualifies 7001
   simp [EmotionalAbuseIllustrationQualifies]
 
 
+
+/-! ## Section 1: intimidation statutory route alternatives -/
+
+/-- Each enacted paragraph is independently represented; the concluding
+compulsion-intent condition is applied to every route. -/
+example : IntimidationQualifies
+    { route := .physicalViolence 7002 True,
+      intentToCompelLawfulActOrAbstention := True } := by
+  simp [IntimidationQualifies, IntimidationRouteQualifies]
+
+example : IntimidationQualifies
+    { route := .propertyDamage 7002 True,
+      intentToCompelLawfulActOrAbstention := True } := by
+  simp [IntimidationQualifies, IntimidationRouteQualifies]
+
+example : IntimidationQualifies
+    { route := .threatOfPhysicalViolence 7002 True,
+      intentToCompelLawfulActOrAbstention := True } := by
+  simp [IntimidationQualifies, IntimidationRouteQualifies]
+
+example : IntimidationQualifies
+    { route := .threatOfPropertyDamage 7002 True,
+      intentToCompelLawfulActOrAbstention := True } := by
+  simp [IntimidationQualifies, IntimidationRouteQualifies]
+
+example : IntimidationQualifies
+    { route := .deprivationOfLiberty 7002 True,
+      intentToCompelLawfulActOrAbstention := True } := by
+  simp [IntimidationQualifies, IntimidationRouteQualifies]
+
+example : IntimidationQualifies
+    { route := .threatOfLibertyDeprivation 7002 True,
+      intentToCompelLawfulActOrAbstention := True } := by
+  simp [IntimidationQualifies, IntimidationRouteQualifies]
+
+example : IntimidationQualifies
+    { route := .electronicThreatOfPhysicalViolence 7002 True True,
+      intentToCompelLawfulActOrAbstention := True } := by
+  simp [IntimidationQualifies, IntimidationRouteQualifies]
+
+example : IntimidationQualifies
+    { route := .electronicThreatOfPropertyDamage 7002 True True,
+      intentToCompelLawfulActOrAbstention := True } := by
+  simp [IntimidationQualifies, IntimidationRouteQualifies]
+
+/-- Paragraph (d) cannot be satisfied without electronic conveyance. -/
+example : ¬ IntimidationQualifies
+    { route := .electronicThreatOfPhysicalViolence 7002 False True,
+      intentToCompelLawfulActOrAbstention := True } := by
+  simp [IntimidationQualifies, IntimidationRouteQualifies]
+
+/-- Paragraph (d) requires induced fear in the complainant. -/
+example : ¬ IntimidationQualifies
+    { route := .electronicThreatOfPropertyDamage 7002 True False,
+      intentToCompelLawfulActOrAbstention := True } := by
+  simp [IntimidationQualifies, IntimidationRouteQualifies]
+
+/-- The closing intent requirement applies even to completed physical
+violence and property damage under paragraphs (a) and (b). -/
+example : ¬ IntimidationQualifies
+    { route := .physicalViolence 7002 True,
+      intentToCompelLawfulActOrAbstention := False } := by
+  simp [IntimidationQualifies, IntimidationRouteQualifies]
+
+
 end DomesticViolenceAct
 
 
