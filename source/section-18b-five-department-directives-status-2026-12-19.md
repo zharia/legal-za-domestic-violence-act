@@ -110,3 +110,8 @@ C5 may close only after obtaining and verifying:
 11. Independent South African legal review.
 
 Until those records are obtained, section 18B's statutory minimum architecture is modelled, but the five departmental instruments are not formally complete and C5 remains open.
+
+
+## Evidence update — 25 December 2026
+
+The DBE Annual Report 2024/25, printed p. 27, reports that the Director-General approved draft s 18B departmental directives. This is evidence of draft approval only, not final issuance, Gazette publication or prior parliamentary submission. National Assembly Internal Question Paper No. 11 of 2026, dated 27 March 2026, contains NW2083E to C&DT and NW2084E to Health asking whether the directives and s 19A failure reports had been tabled; the paper contains the questions, not the answers. The 6 December 2025 Justice Minister statement about NPA Part 28 is not counted as an s 18B departmental directive. Full source disposition: source/u-003-section-18b-external-directive-evidence-update-2026-12-25.md. U-003 remains critical/open; no finding of blanket non-compliance is made.
