@@ -1,3 +1,5 @@
+**Status:** Accepted; exact-head full CI [51692881816](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51692881816) passed for code head a2013a3b23a0f3cf5811a1b2ae3ffe12d884170f.
+
 # A5 disability definition consumers — sections 2A, 2B and 7(4) (25 December 2026)
 
 The section 1 disability definition now has explicit semantic conditions and two bounded consumer integrations.

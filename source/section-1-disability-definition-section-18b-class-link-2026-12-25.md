@@ -2,7 +2,7 @@
 
 **Date:** 25 December 2026  
 **Statutory anchors:** DVA s 1(1), “disability”; s 18B(2)(a)–(b)  
-**Status:** Implemented; exact-head CI pending.
+**Status:** Accepted; exact-head full CI [51692881816](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51692881816) passed for code head a2013a3b23a0f3cf5811a1b2ae3ffe12d884170f.
 
 ## Legal relationship
 

@@ -4,7 +4,7 @@
 **DVA anchor:** s 1(1), defined term “disability”  
 **Primary source:** Domestic Violence Amendment Act 14 of 2021, s 2, GG 45824, printed folio 6  
 **Commencement:** 14 April 2023 under Proclamation R.117 of 2023, GG 48419  
-**Status:** B1 parent hierarchy validated; B2 predicate and bounded A5 consumer links implemented; exact-head CI pending.
+**Status:** Accepted; B1 parent hierarchy, B2 predicate and bounded A5 consumer links passed exact-head full CI [51692881816](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51692881816), code head a2013a3b23a0f3cf5811a1b2ae3ffe12d884170f.
 
 ## 1. Source and B1 hierarchy
 
