@@ -6398,3 +6398,8 @@ A cross-check of the B1 source-unit rows against the existing Lean implementatio
 ## 25 December 2026 — exact-head acceptance: section 1 B1 and respondent attribution
 
 Exact-head full CI [51772188889](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51772188889) passed for code head `c71f72ac834256b451846183d72eaec548761004`: whitespace, proof-hole/admitted-proof scan, Lake workspace resolution, full Lean build and executable model inventory. Accepted code changes include the corrected economic-abuse identity fixture and the composite respondent/third-party attribution link with respondent/complainant mismatch regressions. The B1 nested-source and locator ledgers also reconcile 15 section 1 units and point s 1(2)(a)–(b) to their existing semantics; these register changes are documentation-only commits after the accepted code head. Source records: `source/section-1-economic-abuse-identity-regression-correction-2026-12-25.md`; `source/section-1-respondent-third-party-attribution-identity-link-2026-12-25.md`.
+
+
+## 25 December 2026 — combined B1 code acceptance and register reconciliation
+
+The combined code head `67a95ffc0d7e9756c59c4a2662b14e9f371fbbaf` passed the pinned Lean build, proof-hole/whitespace checks and executable model inventory in [run 51771861073](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51771861073). The B1 nested source-unit register was reconciled to 678 unique IDs after removing 57 provisional duplicate rows; the locator ledger contains 663 rows. This acceptance covers the current code head only, not independent legal review or closure of remaining source, commencement, external-instrument and cross-reference work.
