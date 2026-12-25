@@ -1335,3 +1335,19 @@ The first identity-linked implementation used proposition-level list membership 
 **Accepted:** exact-head full CI passed for code head `3c4473ce3b28fa73443d74a7ee018a98561b7600` in [run 51817055464](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51817055464), including whitespace, proof-hole scan, Lake resolution, full Lean build and executable model inventory. An initial build exposed two regression examples that had not unfolded the shared base fixture; the fixture simplification was corrected without changing the statutory predicate.
 
 **Disposition — RESOLVED:** the DVA section 1 complainant and respondent definitions are now consumed by the corresponding s 19(1)(c) recipient routes. Older-person qualification remains a separate external dependency; no broader Older Persons Act formalisation is claimed. Source note: `source/section-1-complainant-respondent-definition-section-19-legal-aid-link-2026-12-25.md`.
+
+
+## U-099 — Section 19(1)(c) older-person legal-aid recipient lacks same-recipient qualification link
+
+**Severity:** Medium  
+**Category:** A5 definition-use / external statutory interface  
+**Anchor:** DVA s 19(1)(c), as substituted by Act 14 of 2021 s 25.  
+**External-law boundary:** Older Persons Act qualification via the existing `OlderPersonStatus` interface; see `source/older-person-definition-external-statute-audit-2026-12-19.md`.
+
+**Gap:** The `.olderPerson` recipient class was enumerated but did not require a same-recipient Older Persons Act qualification record.
+
+**Implementation under CI:** `Section19LegalAidScopeFacts` carries optional `(identity, OlderPersonStatus)` evidence. The older-person route requires identity equality with `recipientIdentity` and `qualifiesUnderOlderPersonsAct`. No age threshold is invented and no external-law formalisation is claimed.
+
+**Regressions:** qualifying same-identity status; missing evidence; identity mismatch; failed external qualification. Other four recipient classes remain independent.
+
+**Source note:** `source/section-19-older-person-legal-aid-recipient-link-2026-12-25.md`. Exact-head full CI [51817603771](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51817603771) for code head `4dc1c77076b937d68eb86a9abb39178966812f2e` was running when this issue was recorded. Do not close until executable model inventory passes.
