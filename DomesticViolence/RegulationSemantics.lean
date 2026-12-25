@@ -5873,12 +5873,17 @@ structure Regulation21ProviderListSourceEvidence where
   distributionArtifactIdentity : Nat
   distributionArtifactIdentityInRepository : Nat
   distributionListVersionIdentity : Nat
+  distributionListIdentity : Nat
+  publishedAmendmentIdentity : Nat
   distributionSenderIdentity : Nat
   distributionRecipientJusticeDGIdentity : Nat
   distributionChannel : Regulation21ListDistributionMode
+  emailArtifactIdentity : Option Nat
+  handDeliveryAcknowledgementIdentity : Option Nat
   providerChangeNoticeIdentity : Option Nat
   providerChangeNoticeArtifactIdentity : Option Nat
   providerChangeNoticeProviderIdentity : Option Nat
+  providerChangeNoticeRecipientDGIdentity : Option Nat
   changedParticularsIdentity : Option Nat
   providerChangeNoticeRecordedInWriting : Prop
   publicationSourceOriginRecorded : Prop
@@ -5889,6 +5894,7 @@ structure Regulation21ProviderListSourceEvidence where
   changeNoticeAuthenticityAssessmentRecorded : Prop
   publicationArtifactMatchesWebsiteCapture : Prop
   distributionArtifactMatchesRepositoryRecord : Prop
+  listContentMatchesActProviderFacts : Prop
   changeNoticeArtifactMatchesRecord : Prop
 
 def Regulation21ProviderListSourceEvidenceLinked
@@ -5917,6 +5923,20 @@ def Regulation21ProviderListSourceEvidenceLinked
   source.distributionArtifactIdentity =
     source.distributionArtifactIdentityInRepository ∧
   source.distributionListVersionIdentity = source.listVersionIdentity ∧
+  source.distributionListIdentity =
+    join.identityLink.listIdentityDeliveredToJustice ∧
+  source.publishedAmendmentIdentity =
+    join.identityLink.amendmentIdentity ∧
+  source.publishedAmendmentIdentity =
+    join.identityLink.amendmentIdentityInPublishedList ∧
+  source.listContentMatchesActProviderFacts ∧
+  (match source.distributionChannel with
+   | .email =>
+       source.emailArtifactIdentity = some source.distributionArtifactIdentity ∧
+       source.handDeliveryAcknowledgementIdentity.isNone
+   | .byHand =>
+       source.handDeliveryAcknowledgementIdentity = some source.distributionArtifactIdentity ∧
+       source.emailArtifactIdentity.isNone) ∧
   source.distributionSenderIdentity =
     source.publishingCommunicationsDGIdentity ∧
   source.distributionChannel = join.distributionMode ∧
@@ -5932,6 +5952,8 @@ def Regulation21ProviderListSourceEvidenceLinked
       notice = join.identityLink.changedParticularsIdentityInNotice ∧
       source.providerChangeNoticeArtifactIdentity = some artifact ∧
       source.providerChangeNoticeProviderIdentity = some provider ∧
+      source.providerChangeNoticeRecipientDGIdentity =
+        some join.identityLink.changeNoticeRecipientDGIdentity ∧
       source.changedParticularsIdentity =
         some join.identityLink.changedParticularsIdentity ∧
       provider = join.identityLink.providerIdentity ∧
@@ -5944,6 +5966,7 @@ def Regulation21ProviderListSourceEvidenceLinked
     source.providerChangeNoticeIdentity = none ∧
     source.providerChangeNoticeArtifactIdentity = none ∧
     source.providerChangeNoticeProviderIdentity = none ∧
+    source.providerChangeNoticeRecipientDGIdentity = none ∧
     source.changedParticularsIdentity = none)
 
 /-- An actual refund payment is optional evidence. A Form 28 order and
