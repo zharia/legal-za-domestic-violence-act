@@ -1386,3 +1386,8 @@ The current Form 16/Regulation 32/Form 18 packet does **not yet** directly join 
 ### s 5B(11)(a) third verification correction — 25 December 2026
 
 Run [51852488500](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51852488500) passed the aggregate build but failed executable inventory on three proof-only issues: in-person mode simplification, the negative event mismatch proof, and the missing `intro h` in the unpaired response-source test. Corrected by unfolding the base Reg 15 fixture, using direct simplification for the event mismatch, and explicitly introducing/eliminating the response-pair hypothesis. Code head `75bba3a3be2cd5d3f5a3aa3fded302cbffb12208`; exact-head CI [51852766212](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51852766212) is running. No acceptance until model inventory passes.
+
+
+### s 5B(11)(a) fourth verification correction — 25 December 2026
+
+Run [51852766212](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51852766212) passed the aggregate build but failed inventory on proof shape: the negative event mismatch was left as implications after simplification; the source artifact mismatch needed direct extraction of the fourth source-link conjunct; the unpaired response branch needed explicit elimination after simplifying the option match. Rewritten as direct unfolding/rcases/equality contradiction. Code head `ac9f2d6f2df9128146943003a8652e1755f89f44`; exact-head CI pending.
