@@ -61,3 +61,8 @@ Run [51852766212](https://github.com/zharia/legal-za-domestic-violence-act/actio
 ### Further timing-provenance gap
 
 The current failure assessment field `requiredInformationFurnished` must be made explicit as furnishing **within the applicable period**. The source packet's Form 18 evidence does not yet retain a filing date/time joined to the service-date court-day calendar. A late Form 18 must not be treated as curing a failure that accrued at the deadline. Next refinement: preserve the response timestamp, tie it to the same direction/service event and calendar evidence, and derive/record whether it fell within the default five ordinary court days or a validly extended period. The extension outcome itself must be linked to Form 19/Form 22 source records. A missing response artifact is not proof that no response occurred.
+
+
+### Fifth verification correction — 25 December 2026
+
+Run [51852993777](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51852993777) passed the module build but failed executable inventory on the unsupported tactic and missing base Form 16 source fixture unfolding in the electronic branch. Corrected with simplification and the explicit shared source fixture. Correction commit `8a81628232df998c3e002f520cb24abf66597759`; exact-head CI pending.
