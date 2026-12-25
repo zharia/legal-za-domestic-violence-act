@@ -244,6 +244,9 @@ inductive CPA50EarlyReleaseBasis
   | bailUnderSection59A
   | warningUnderSection72
   | writtenNoticeUnderSection56
+  | bailUnderOtherLaw
+  | warningUnderOtherLaw
+  | writtenNoticeUnderOtherLaw
   deriving DecidableEq, Repr
 
 /-- CPA s 50(6)(c): a Schedule 6 bail application is heard by a
