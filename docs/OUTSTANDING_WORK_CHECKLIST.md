@@ -2691,3 +2691,5 @@ Exact-head full CI [51761851311](https://github.com/zharia/legal-za-domestic-vio
 Section 17(1)(a)–(d) now has event/identity-linked offence routes and offence-specific penalty-band selection. Section 17(2)–(4) now has versioned, incorporated-offence and identity-complete routes, with accepted exact-head CI for witness, provider/employee and adult-reporter identity continuity. See the consolidated matrix in `source/section-17-exact-gazette-collation.md`. Criminal fault/defences/proof, A1/B1 source closure and independent legal review remain outstanding.
 
 Added an integrated s 17(1) offence-date/penalty predicate, with regression coverage for the original and amended paragraph (a) bands and rejection of cross-class penalty substitution. Exact-head CI pending.
+
+The first integrated s 17(1) penalty regression build found two stale fixture field names. Removed the obsolete names; no model predicate changed. Corrected exact-head CI pending.
