@@ -3045,3 +3045,6 @@ Regression examples cover a valid variation lifecycle, wrong Form 24 service eve
 
 
 **Form 23 original-term identity accepted:** exact-head full CI [51841783359](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51841783359) passed for `38aa984a68e7cffc2530a03fe4bc15b63fada6fe`. The Form 23 order's communication and removal instruction now match the Act issuance event; Form 27's variation terms match the Act variation. Next: documentary provenance/authenticity across all four s 5B(11) routes and complete the remaining source/form/service/provider-list/costs matrix.
+
+
+**s 5B(11)(b) affidavit provenance model added:** all four statutory affidavit contexts are now typed with route-specific identifiers; affidavit identity is bound across court record and context, deponent to actor, actor to provider/employee, and prescribed-form/oath provenance. The s 5B(6)(c) route additionally requires record inclusion. The s 17(3) projection consumes this link. Exact-head CI [51842452736](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51842452736) is queued for `d96542d304e06dbb33669396c04636cbe2984a15`; acceptance pending.
