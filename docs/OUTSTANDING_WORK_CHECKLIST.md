@@ -3609,3 +3609,12 @@ Add a source-evidence layer that separately identifies the Form 34 affidavit and
 - [x] Add negative outcome-artifact and missing outcome-order ICMS tests.
 - [ ] Exact-head CI for `ba294fa6eb05bff39d8789cf88bec348bf5d13ee` (run `51861589241`).
 - [ ] Exact-head CI for `c620423de9ad118585fd1e542d20abed230dc3f7`.
+
+
+### Q — Regulation 33 conditional related-order evidence refinement
+
+- [x] Require document, artifact and register-record evidence when related order is present.
+- [x] Preserve the explicit absent-order route with no fabricated source records.
+- [x] Add negative tests for missing related-order document, artifact and register entry.
+- [ ] Exact-head CI for `a8f7efe4667a73300a213e06132f65f509b226e4` (run `51861747009`).
+- [ ] Exact-head CI for `7e65f32761dc6eab6ee38a1626b9fc9db5b5622b`.
