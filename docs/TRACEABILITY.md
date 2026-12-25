@@ -3072,3 +3072,10 @@ Regulation 25 source provenance accepted at `7e7abf0235f6bdd73424add03e45fabef64
 | 27 | Form 35 affidavit/police receipt; protection-order and warrant bundle; case, parties, breached term, breach event and station | `Regulation27BreachSourceEvidenceLinked` | Initial positive/negative packet and expanded negative tests pending exact-head CI |
 
 The source-evidence predicates do not establish that the alleged breach occurred, prove criminal liability, or infer authenticity from matching identifiers. Regulation 27's paper and electronic bundle branches remain distinct: the paper branch retains certified protection-order copy/original warrant requirements; the electronic branch follows the explicit electronic-copy alternative.
+
+
+### Regulations 25/26 verification update — 26 December 2026
+
+- Regulation 25 source-event identity refinement accepted by exact-head full CI `51860490262`.
+- Regulation 26 source identity/event-separation refinement accepted by exact-head full CI `51860511513`.
+- Fixture placement cleanup accepted by exact-head full CI `51860459517`.
