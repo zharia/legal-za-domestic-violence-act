@@ -133,6 +133,7 @@ affected party and versioned s 11 facts. -/
 structure Section17IdentityPublicationEvent where
   eventIdentity : Nat
   publicationIdentity : Nat
+  publisherIdentity : Person
   affectedPartyIdentity : Person
   facts : Section11VersionedPublicationFacts
 
@@ -144,6 +145,7 @@ structure Section17IdentityPublicationLink where
   publicationEvent : Section17IdentityPublicationEvent
   allegedPublicationEventIdentity : Nat
   offencePublicationIdentity : Nat
+  offencePublisherIdentity : Person
   offencePartyIdentity : Person
 
 def Section17IdentityPublicationLinkedOffenceCommitted
@@ -156,6 +158,7 @@ def Section17IdentityPublicationLinkedOffenceCommitted
     link.allegedPublicationEventIdentity =
       link.publicationEvent.eventIdentity ∧
     link.offencePublicationIdentity = link.publicationEvent.publicationIdentity ∧
+    link.offencePublisherIdentity = link.publicationEvent.publisherIdentity ∧
     link.offencePartyIdentity = link.publicationEvent.affectedPartyIdentity ∧
     link.facts.publicationMayIdentifyParty =
       link.publicationEvent.facts.publicationMayIdentifyParty ∧
