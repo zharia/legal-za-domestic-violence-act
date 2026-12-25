@@ -365,3 +365,6 @@ Exact-head full CI [51761851311](https://github.com/zharia/legal-za-domestic-vio
 ## Integrated offence-date and penalty selection — 25 December 2026
 
 Added `Section17VersionedSubsection1OffencePenaltyFacts` and `Section17VersionedSubsection1OffencePenaltyAllowed`. The integrated predicate now requires a valid subsection (1) offence and checks the penalty against the offence paragraph and offence date. The paragraph mapping is explicit: s 17(1)(a) maps to the distinct paragraph (a) band; paragraphs (b)–(d) map to the shared subsection (1)(ii) band. Regressions accept the original pre-14-April-2023 five-year paragraph (a) maximum, accept the amended repeat-conviction ten-year profile from 14 April 2023, and reject borrowing the paragraphs (b)–(d) four-year repeat profile for paragraph (a). Exact-head CI pending.
+
+
+The first exact-head build found that two copied test records retained an obsolete field name from an earlier fixture. Removed the non-existent field; the actual model field `contravenesSection7ProhibitionConditionObligationOrOrder` remains the only proposition used. No statutory or penalty condition changed. Corrected exact-head CI pending.
