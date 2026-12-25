@@ -2780,3 +2780,13 @@ Positive and negative regressions cover same material, subpoena material mismatc
 | DVA s 18A(1)–(2); R.3282 directive 2(2) | `R3282ClerkTrainingParticipantLink` / `R3282ClerkTrainingParticipantLinkedCompliant` | The individual training-register entry must identify the same clerk as the DVA qualification record, require clerk compliance and annual training, and carry an individual attendance record. |
 
 Regressions accept both statutory appointment alternatives and reject wrong register identity, absence of both appointment routes and missing attendance evidence. Exact-head full CI [51824841247](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51824841247) passed for code head `fd17c9a9f0f42aecfba18b4fc21f063a64341cbe`, including executable model inventory. U-103 is resolved for this bounded actor-to-training-record link. Identity equality is not authentication; training content/adequacy and R.3282's prior parliamentary-submission/effect evidence remain separate.
+
+
+## Section 1 “court” → section 4A application and safety-monitoring notice (25 December 2026)
+
+| Source | Model | Required relationship |
+|---|---|---|
+| DVA s 1(1), “court” | `CourtQualification` / `IsDvaCourt` | The application-receiving court must be a Magistrates' Court for a district contemplated by the Magistrates' Courts Act. |
+| DVA s 4A(1)(b), (4)–(6) | `Section4ACourtDefinitionLink` | The application court identity must equal the qualified-court identity. If a notice is issued, the decision-court identity must equal the application court identity. No notice means no fictitious decision-court identity, but does not waive qualification of the application court. |
+
+The existing territorial-jurisdiction and sworn-information assessment predicates remain independent. Regressions cover same-court continuity, non-DVA court, application/qualification mismatch, decision-court substitution and the no-notice boundary. Exact-head full CI [51825814800](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51825814800) passed for code head `b06285fda89566095714b88adfee802f5e5e7518`, including executable model inventory. U-104 is resolved for the bounded s 4A court-definition link.
