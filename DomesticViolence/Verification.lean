@@ -23930,7 +23930,20 @@ def section18aTestOriginalDirectiveFacts : Section18AClerkDirectiveFacts :=
 example : Section18AChangeLifecycleLinkedCompliant {
     originalDirectiveFacts := section18aTestOriginalDirectiveFacts
     changeProcedure := some {
-      changeKind := True
+      changeKind := .amendment
+      directorGeneralIssuedChange := True
+      changePublishedInGazette := True
+      ministerSubmittedChangeToParliament := True
+      changeSubmittedBeforeTakingEffect := True } } := by
+  simp [Section18AChangeLifecycleLinkedCompliant,
+    Section18AChangeProcedureMatchesOriginal,
+    Section18AClerkDirectivesCompliant,
+    section18aTestOriginalDirectiveFacts]
+
+example : Section18AChangeLifecycleLinkedCompliant {
+    originalDirectiveFacts := section18aTestOriginalDirectiveFacts
+    changeProcedure := some {
+      changeKind := .withdrawal
       directorGeneralIssuedChange := True
       changePublishedInGazette := True
       ministerSubmittedChangeToParliament := True

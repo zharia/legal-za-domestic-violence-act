@@ -1,6 +1,6 @@
 ## Latest formalisation increment — section 18A(4) amendment/withdrawal process (25 December 2026)
 
-The section 18A change-lifecycle model now represents amendment or withdrawal as an optional typed event. If a change occurs, its procedure must match the original Director-General issuance, Gazette publication, Ministerial parliamentary submission and pre-effect submission sequence. The model does not require the same officeholders to remain in place. No change event is required where no change occurred. The interpretation of "in like manner" remains subject to independent legal review. Exact-head full CI pending.
+The section 18A change-lifecycle model now represents amendment or withdrawal as an optional typed event, with an explicit amendment/withdrawal discriminator. If a change occurs, its procedure must match the original Director-General issuance, Gazette publication, Ministerial parliamentary submission and pre-effect submission sequence. The model does not require the same officeholders to remain in place. No change event is required where no change occurred. The interpretation of "in like manner" remains subject to independent legal review. Exact-head full CI pending.
 
 Source note: [section 18A(4) amendment/withdrawal process](source/section-18a-4-amendment-withdrawal-like-manner-2026-12-25.md).
 

@@ -352,12 +352,18 @@ def Section18AClerkDirectivesCompliant
     f.adequateDisciplinaryStepsSpecified ∧
     (f.amendedOrWithdrawn → f.amendedOrWithdrawnInLikeManner)
 
+/-- The two change forms expressly contemplated by s 18A(4). -/
+inductive Section18AChangeKind
+  | amendment
+  | withdrawal
+  deriving DecidableEq, Repr
+
 /-- A concrete amendment or withdrawal procedure under s 18A(4).
 The four procedure flags mirror the original s 18A(1)–(2) issuance route;
 their exact correspondence is checked below rather than left as a free
 "like manner" assertion. -/
 structure Section18AChangeProcedure where
-  changeKind : Bool
+  changeKind : Section18AChangeKind
   directorGeneralIssuedChange : Prop
   changePublishedInGazette : Prop
   ministerSubmittedChangeToParliament : Prop

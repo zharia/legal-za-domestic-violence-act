@@ -20,11 +20,12 @@ The phrase "in like manner" is operationalised by reference to the express s 18A
 
 ## Regression coverage
 
-- Positive: change follows all four original procedural steps.
+- Positive: amendment follows all four original procedural steps.
+- Positive: withdrawal follows all four original procedural steps.
 - Negative: change takes effect without prior parliamentary submission.
 - Positive: no change event where no amendment or withdrawal has occurred.
 - Negative: no change event despite an asserted amendment/withdrawal.
 
 ## Verification
 
-Exact-head full CI pending.
+The change event is explicitly discriminated as an amendment or withdrawal; both branches have positive regression coverage. Exact-head full CI pending.
