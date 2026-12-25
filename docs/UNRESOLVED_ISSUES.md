@@ -2002,3 +2002,6 @@ Regulation 22 now requires a transaction identity for an observed refund payment
 
 
 Regulation 22 no-refund source tests had a forward reference to a later semantic fixture. Replaced it with an earlier source-specific join fixture; exact-head CI pending for `2d9eb7a51269407348d7e5020db35952a1f085eb` and `1acf0ca678d8dd276c6574766f14f9c57602bcda`.
+
+
+Regulation 21 publication authority now includes an explicit website-owner-to-Communications-DG identity link with a negative substitution test; exact-head CI pending.
