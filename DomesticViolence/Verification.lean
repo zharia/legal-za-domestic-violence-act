@@ -31516,6 +31516,16 @@ def regulation26DestroyedExistingWarrant : Regulation26FurtherWarrant :=
   { regulation26ValidFurtherWarrant with
       existingWarrantDisposition := .destroyed }
 
+example : ¬ Regulation26FurtherWarrantSourceEvidenceLinked
+    regulation26ValidFurtherWarrantJoin
+    { regulation26ValidFurtherWarrantSource with
+      chosenPoliceStationIdentityInSubmission := 999 } := by
+  simp [Regulation26FurtherWarrantSourceEvidenceLinked,
+    Regulation26FurtherWarrantJoinCompliant,
+    Regulation26FurtherWarrantIdentityLinked, Regulation26Compliant,
+    regulation26ValidFurtherWarrantJoin, regulation26ValidFurtherWarrant,
+    regulation26ValidFurtherWarrantSource]
+
 example : Regulation26Compliant regulation26DestroyedExistingWarrant := by
   simp [Regulation26Compliant, regulation26DestroyedExistingWarrant,
     regulation26ValidFurtherWarrant]
