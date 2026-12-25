@@ -7328,3 +7328,12 @@ A subsequent audit found that `Section5BServiceTiming.lean` already contained th
 ### Form 19/Form 22 scenario proof correction — 25 December 2026
 
 Run [51855406413](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51855406413) passed the full module build but failed Verification on a mistaken field update in the calendar-verified wrapper, unexpanded Form 18 source fixtures, an unexpanded Regulation 17/19 base outcome in the decision-result match, and a duplicate theorem name. Removed the non-existent wrapper field, unfolded the shared source/calendar fixtures, unfolded the Reg 17/19 source fixtures in the outcome match, and separated the provider-decision theorem from the full wrapper theorem. Also tightened Form 22 artifact provenance by requiring the artifact identity to match its ICMS capture identity. Correction commit `f9b941f2b97dd67858f9ca8c2347ea0a83cb4693`; exact-head CI [51855727227](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51855727227) running.
+
+
+## Regulations 21–22 source-provenance model — implementation pending CI (26 December 2026)
+
+Added `Regulation21ProviderListSourceEvidence` and `Regulation21ProviderListSourceEvidenceLinked`. The evidence distinguishes the communications department's internal publication snapshot from the separate distribution event to the Justice Director-General, records the list version and repository artifacts, and preserves the communications DG as sender and Justice DG as recipient. Provider-change notice evidence is conditional on changed particulars; no notice is fabricated when no change occurred.
+
+Added `Regulation22RefundSourceEvidence` and `Regulation22RefundSourceEvidenceLinked`. The source packet ties Form 28 to its court record and the underlying State-payment record/ledger, including application, provider, case, payment order and amount. A subsequent refund payment/receipt is optional evidence: a refund order does not imply payment. If payment evidence is supplied, its transaction, amount, recipient and ledger artifact must agree with the order.
+
+Code commit `192d718c2dff693fa143016f9c9ac78d8dfbdbe5`; included in current exact-head verification chain `333a800a7579a509500c6708f975252151543dfd` (run [51855759911](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51855759911)). Positive and negative fixtures remain to be added after the build is confirmed.
