@@ -3132,3 +3132,6 @@ Regulation 33 `Regulation33RegisterSourceEvidenceLinked` accepted by exact-head 
 
 
 Regulation 34 source evidence now binds each order/cost/means document and artifact to the corresponding substantive identity; exact-head CI pending (`51862258768`, `51862283312`).
+
+
+Regulation 34 fixture/proof corrections: source suite relocated after semantic fixtures; order/cost/means identity-to-artifact values populated; no-order proof unfolds its base source fixture. Exact-head CI pending (`195fab933960ccb3587886dfdcc1c0aebf122961`, `cd74fe20e088b346e99df68b20e14a26164f98b9`).
