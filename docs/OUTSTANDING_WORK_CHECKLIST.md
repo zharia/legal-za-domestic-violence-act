@@ -2706,3 +2706,8 @@ The executable inventory found two integrated penalty examples still needed the 
 Exact-head full CI [51763297068](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51763297068) passed for code head `01bd409e43f30aa8099a8da0eb563850dc54098b`, including whitespace validation, proof-hole scan, Lake workspace resolution, full Lean build and executable model inventory. The integrated predicate now joins offence class, offence date, conviction history and penalty profile. It also preserves the paragraph (d) temporal boundary: original affidavit-only before 14 April 2023, Act 14 affidavit-only from 14 April 2023, and the Act 15 declaration alternative from 3 April 2024. Regressions cover the original/amended paragraph (a) penalty distinction, reject cross-class penalty substitution, and reject/accept declaration-only cases on 2/3 April 2024.
 
 Added a focused original Act 116/1998 s 17 Gazette collation: original unnumbered section structure, paragraphs (a)–(d), original penalty classes and affidavit-only paragraph (d). The original “referred to section” wording is distinguished from the later Act 14 replacement's “referred to in” wording. See `source/section-17-original-act-gazette-collation-2026-12-25.md`.
+
+
+## Latest repository-head verification — 25 December 2026
+
+The current `main` head `04123e190eef5c64dd6118975e78ad769daa2f70` passed full CI [51763821950](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51763821950), including whitespace validation, proof-hole scan, Lake workspace resolution, full Lean build and executable model inventory. This run includes the consolidated section 17 source note, the original 1998 Gazette collation and the corrected B2 AR-004/AR-006 status summary.
