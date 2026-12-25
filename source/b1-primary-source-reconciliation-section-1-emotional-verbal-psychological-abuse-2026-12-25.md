@@ -49,3 +49,6 @@ Each illustration is linked to the same complainant identity carried by `Emotion
 - [ ] Independent South African legal review.
 
 **This closes a bounded B1 source hierarchy only; the example-level semantic mapping remains open.**
+
+
+The broad opening-standard predicate is included in the full passing build. The eight illustrative paragraph examples and their individual qualifiers remain open for typed evidence annotations; the “including” list is not treated as exhaustive.
