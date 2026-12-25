@@ -1083,6 +1083,20 @@ theorem section17_3_versioned_actor_route_projects_to_s5b
     Section17ECSPOffenceCommitted f.actorRoute.offenceFacts :=
   h.2.1
 
+/-- The penalty profile is selected from the identity-linked actor class,
+not from a disconnected or caller-supplied actor label. -/
+def Section17VersionedECSPOffencePenalty
+    (f : Section17VersionedECSPOffenceActorFacts) : Section17ECSPPenalty :=
+  Section17_3PenaltyForActor f.actorRoute.actorIdentity.actor
+
+theorem section17_3_versioned_penalty_uses_offence_actor
+    (f : Section17VersionedECSPOffenceActorFacts)
+    (h : Section17VersionedECSPOffenceActorCommitted f) :
+    Section17VersionedECSPOffencePenalty f =
+      Section17_3PenaltyForActor f.actorRoute.offenceFacts.actor := by
+  unfold Section17VersionedECSPOffencePenalty
+  rw [h.2.2.1]
+
 theorem section17_3_offence_actor_identity_is_same_actor_class
     (link : Section17ECSPOffenceActorRouteLink)
     (h : Section17ECSPOffenceActorRouteLinked link) :
