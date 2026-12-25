@@ -7412,3 +7412,9 @@ Added four additional negative cases: missing Form 29 source identity on an inte
 ### Regulation 23 respondent actor proof correction — 26 December 2026
 
 The first exact-head run [51857594498](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51857594498) passed the module build but failed inventory on the respondent service source proof: the respondent-absent route requires the sheriff/authorised hand-service actor predicate to be unfolded. Added `IsRegulation32HandServiceActor` to the relevant positive and negative proof simp sets. Code head `fc950244cd57a68eee5dd97296712eeeae38a53a`; exact-head CI pending.
+
+### Regulation 23 source provenance — accepted initial increment (26 December 2026)
+
+Exact-head CI [51857869220](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51857869220) passed for `fc950244cd57a68eee5dd97296712eeeae38a53a`, including full Lean build and executable model inventory. Accepted coverage: Form 29/Form 30 source document/artifact and court/issuing-officer identity; original warrant source provenance; separate respondent and complainant service-return evidence; wrong respondent event, wrong warrant, missing Form 29, wrong issuing officer, wrong complainant recipient and substituted return-artifact regressions.
+
+The next increment adds Regulation 24 party-specific notice/service-return source evidence and an explicit requirement that complainant and respondent service be represented as distinct service events and returns. Code head `539724559f344fd8cb59449dfc7a825acb13b89f`; exact-head CI pending.
