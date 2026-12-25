@@ -2821,3 +2821,13 @@ The peace-officer row now records the identified DVA consumers separately: s 3(1
 - **Emergency monetary relief:** `Section7EmergencyReliefDefinitionLink` binds an ordered s 7(4) relief item to one of the two s 1 categories and preserves the no-order boundary, the domestic-violence causation condition for compensation, the respondent's duty-of-care condition for maintenance, and the separate financial-needs/resources consideration. Exact-head full CI [51377000145](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51377000145).
 
 These entries consolidate already accepted consumer links into the 52-term A5 crosswalk. They do not establish current external statutory versions, actual provider licensing/capability, the occurrence of real-world events, or legal correctness beyond the bounded source/model correspondence.
+
+
+## Section 1 domestic-relationship and related-person consumer crosswalk — 25 December 2026
+
+The coverage matrix now records the typed operative consumers of the two relational definitions:
+
+- **Domestic relationship:** the six statutory routes remain distinct. The close-relationship route requires the DVA-defined close-relationship assessment and shared/formerly-shared residence, with typed `IsDvaResidence` and same-party residence evidence. The complainant and respondent definitions consume the evidence-backed relationship; the respondent route additionally binds to the same complainant/respondent pair on an issued protection order.
+- **Related person:** family membership, household membership and court-assessed close relationship remain alternative routes. No shared-residence condition is imported. Same-complainant evidence is consumed by harassment, sexual harassment, all related-person-abuse routes, s 7(5) address protection, s 8(5)(a)/(d) breach considerations, s 9(1)(a)/(b) seizure grounds and s 18(1) aggravating targets. The related-person-abuse model separately retains its complainant-harm capability condition.
+
+The model identity values are correlation tokens, not authentication. The open interpretation reservation concerning the number of close-relationship criteria a court must consider remains U-083; this crosswalk does not settle that legal question. See `source/section-1-related-person-definition-audit.md`, `source/section-1-related-person-definition-section-9-seizure-link.md`, `source/section-1-related-person-definition-section-8-breach-assessment-link.md`, `source/section-1-related-person-definition-section-7-address-protection-link.md` and `source/section-18-exact-gazette-collation.md`.
