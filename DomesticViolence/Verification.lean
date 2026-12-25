@@ -28514,6 +28514,154 @@ example : ¬ Section5BRemovalOrderRegulation20LifecycleLinked
     section5BRegulation20Form27VariationService,
     section5BRegulation20VariationLifecycleFixture]
 
+
+/-- A Form 27 service record must identify the same communication as the
+original Form 23 order; a variation number alone is insufficient. -/
+example : ¬ Section5BRemovalOrderRegulation20LifecycleLinked
+    { section5BRegulation20VariationLifecycleFixture with
+      form27VariationService := some {
+        section5BRegulation20Form27VariationService with
+        identityLink := {
+          section5BRegulation20Form27VariationService.identityLink with
+          communicationIdentityInVariationOrder := 999
+        } } } := by
+  simp [Section5BRemovalOrderRegulation20LifecycleLinked,
+    Section5BRemovalOrderIssuanceEventLinked,
+    Section5BRemovalCommandEventIdentityLinked,
+    Section5BRemovalOrderDuty,
+    Section5BRemovalCommandIdentityLinked,
+    Section5BRemovalCommandNotCompliedWith,
+    Section5BRemovalOrderVariationEventLinked,
+    Section5BRemovalChallengeProviderIdentityLinked,
+    Section5BRemovalChallengeInTime,
+    Section5BRemovalChallengeCompliant,
+    Regulation20RemovalOrderTo32ServiceJoinCompliant,
+    Regulation20RemovalOrderIdentityLinked,
+    Regulation20ChallengeFilingJoinCompliant,
+    Regulation20ChallengeFilingIdentityLinked,
+    Regulation20VariationOrderTo32ServiceJoinCompliant,
+    Regulation20VariationOrderIdentityLinked,
+    Regulation20Compliant,
+    GoodCauseAssessment.CourtDetermined,
+    section5BValidRemovalChallengeProviderLink,
+    regulation20ValidRemovalChallenge,
+    regulation20GoodCauseVariationOrder,
+    regulation20ValidRemovalOrderJoin,
+    regulation20ValidChallengeFiling,
+    regulation20ValidVariationOrderJoin,
+    regulation11To32ValidElectronicJoin,
+    regulation11To32ValidInPersonJoin,
+    regulation15ClerkHandAuthority,
+    Regulation32Compliant,
+    Regulation32AuthorityCompliant,
+    Regulation32ReturnCompliant,
+    Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant,
+    Regulation32AmendedDocumentCompliant,
+    IsRegulation32HandServiceActor,
+    section5BRemovalCommandEventFixture,
+    section5BOriginalRemovalFailureFixture,
+    section5BRegulation20ActVariationCommand,
+    section5BRegulation20Form23Service,
+    section5BRegulation20Form24Challenge,
+    section5BRegulation20Form27VariationService,
+    section5BRegulation20VariationLifecycleFixture]
+
+def section5BRegulation20NoChallengeFacts : Regulation20RemovalAndChallenge :=
+  { regulation20ValidRemovalChallenge with
+      providerChallengeMade := False
+      providerChallengeAffidavitCorrespondsWithForm24 := False
+      providerChallengeWithin14DaysAfterService := False
+      providerChallengeServedOnClerkByHandOrElectronically := False
+      goodCauseAssessment := {
+        basis := {
+          evidenceSourceIdentified := False
+          factsAvailableAtDecision := False
+          relevantFactorsConsidered := False
+          reasonsRecorded := False }
+        decisionMaker := .court
+        goodCauseFound := False }
+      variationOrSetAsideOrderCorrespondsWithForm27 := False
+      clerkServesVariationOrSetAsideOrderOnProvider := False }
+
+def section5BRegulation20OriginalNoChallengeFixture :
+    Section5BRemovalOrderRegulation20LifecycleLink :=
+  { actIssuanceEvent := section5BRemovalCommandEventFixture.issuanceEvent
+    actCommandEvent := section5BRemovalCommandEventFixture
+    form23Service := {
+      regulation20ValidRemovalOrderJoin with
+      removalOrder := section5BRegulation20NoChallengeFacts
+      identityLink := {
+        regulation20ValidRemovalOrderJoin.identityLink with
+        removalOrderIdentity := 401
+        removalOrderIdentityInReturn := 401
+        removalOrderIdentityInCapture := 401
+        communicationIdentityInOrder := 301
+      } }
+    form24Challenge := none
+    form27VariationService := none }
+
+example : Section5BRemovalOrderRegulation20LifecycleLinked
+    section5BRegulation20OriginalNoChallengeFixture := by
+  simp [Section5BRemovalOrderRegulation20LifecycleLinked,
+    Section5BRemovalOrderIssuanceEventLinked,
+    Section5BRemovalCommandEventIdentityLinked,
+    Section5BRemovalOrderDuty,
+    Section5BRemovalCommandIdentityLinked,
+    Section5BRemovalCommandNotCompliedWith,
+    Regulation20RemovalOrderTo32ServiceJoinCompliant,
+    Regulation20RemovalOrderIdentityLinked,
+    Regulation20Compliant,
+    GoodCauseAssessment.CourtDetermined,
+    section5BRegulation20NoChallengeFacts,
+    regulation20ValidRemovalChallenge,
+    regulation20ValidRemovalOrderJoin,
+    regulation11To32ValidElectronicJoin,
+    Regulation32Compliant,
+    Regulation32AuthorityCompliant,
+    Regulation32ReturnCompliant,
+    Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant,
+    Regulation32AmendedDocumentCompliant,
+    section5BRemovalCommandEventFixture,
+    section5BOriginalRemovalFailureFixture,
+    section5BRegulation20OriginalNoChallengeFixture]
+
+/-- A challenge record cannot be omitted while the Form 23 facts say that
+the provider actually challenged the original order. -/
+example : ¬ Section5BRemovalOrderRegulation20LifecycleLinked
+    { section5BRegulation20VariationLifecycleFixture with
+      form24Challenge := none } := by
+  simp [Section5BRemovalOrderRegulation20LifecycleLinked,
+    Section5BRemovalOrderIssuanceEventLinked,
+    Section5BRemovalCommandEventIdentityLinked,
+    Section5BRemovalOrderDuty,
+    Section5BRemovalCommandIdentityLinked,
+    Section5BRemovalCommandNotCompliedWith,
+    Section5BRemovalOrderVariationEventLinked,
+    Section5BRemovalChallengeProviderIdentityLinked,
+    Section5BRemovalChallengeInTime,
+    Section5BRemovalChallengeCompliant,
+    Regulation20RemovalOrderTo32ServiceJoinCompliant,
+    Regulation20RemovalOrderIdentityLinked,
+    Regulation20Compliant,
+    GoodCauseAssessment.CourtDetermined,
+    section5BValidRemovalChallengeProviderLink,
+    regulation20GoodCauseVariationOrder,
+    regulation20ValidRemovalOrderJoin,
+    regulation11To32ValidElectronicJoin,
+    Regulation32Compliant,
+    Regulation32AuthorityCompliant,
+    Regulation32ReturnCompliant,
+    Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant,
+    Regulation32AmendedDocumentCompliant,
+    section5BRemovalCommandEventFixture,
+    section5BOriginalRemovalFailureFixture,
+    section5BRegulation20ActVariationCommand,
+    section5BRegulation20Form23Service,
+    section5BRegulation20VariationLifecycleFixture]
+
 /-- Form 27 must carry the operative terms used by the Act-side variation
 assessment, not merely the same variation instrument number. -/
 example : ¬ Section5BRemovalOrderRegulation20LifecycleLinked
