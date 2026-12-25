@@ -1156,6 +1156,8 @@ inductive SpiritualAbuseMechanism
 and incitement to cause harm. The other two routes are separate alternatives. -/
 structure SpiritualAbuseFacts where
   mechanism : SpiritualAbuseMechanism
+  respondentIdentity : Person := 0
+  complainantIdentity : Person := 0
   directedAtComplainant : Prop
   hatredAdvocatedBecauseOfReligiousOrSpiritualBeliefs : Prop
   advocacyConstitutesIncitementToCauseHarm : Prop
@@ -1576,12 +1578,14 @@ def DomesticViolenceFormEvidence.targetMatches
   | .elderAbuse facts => facts.olderPersonIdentity = target
   | .exposeChild facts => facts.childIdentity = target
   | .sexualHarassment facts => facts.complainantIdentity = target
+  | .spiritualAbuse facts => facts.complainantIdentity = target
   | _ => True
 
 def DomesticViolenceFormEvidence.actorMatches
     (e : DomesticViolenceFormEvidence) (actor : Person) : Prop :=
   match e with
   | .sexualHarassment facts => facts.respondentIdentity = actor
+  | .spiritualAbuse facts => facts.respondentIdentity = actor
   | _ => True
 
 def DomesticViolenceDefinitionQualifies
