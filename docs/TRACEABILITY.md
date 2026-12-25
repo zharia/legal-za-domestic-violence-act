@@ -2875,3 +2875,8 @@ The accepted `Section5BFalseAffidavitDocumentIdentityLink` still uses duplicated
 ## 25 December 2026 — s 5B(11)(b) Form 25/26 provenance trace
 
 The s 5B(11)(b) route for an additional-evidence affidavit under s 5B(6)(c) is now connected to the underlying Regulation 20 Form 25/26 and Regulation 32 source transaction through `Section5BAdditionalEvidenceAffidavitSourceLinked`. The join covers the removal order, challenge, Form 25 request, service event, provider, Form 26 affidavit artifact and deponent. The Regulation 20 identity record separately requires the deponent identity to persist across source, capture and court submission. Positive and negative regression cases are included in `Verification.lean`. Verification status: pending exact-head CI; this trace must not be treated as an accepted milestone until the build and executable inventory pass.
+
+
+### Form 24 trace — 25 December 2026
+
+The s 5B(11)(b) affidavit under s 5B(6)(b) is now connected to the Regulation 20 Form 24 challenge-filing record by `Section5BRemovalOrderChallengeAffidavitSourceLinked`. The source record distinguishes the Form 24 affidavit artefact and deponent from the challenge identity, and joins the case reference, provider, removal order, challenge, originating Form 23 service event, affidavit artefact and deponent. Positive and negative cross-model regressions are included. Verification remains pending exact-head CI.
