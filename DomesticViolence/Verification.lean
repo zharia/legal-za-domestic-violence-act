@@ -13260,6 +13260,228 @@ example : ¬ DomesticViolenceDefinitionQualifies
     PhysicalAbuseQualifies]
 
 
+
+/-! ## Section 5B(11)(a): direction/service documentary provenance -/
+
+/-- Align the existing Regulation 15 service fixture with the calendar-bound
+s 5B(11)(a) failure fixture. -/
+def section5BFailureToFurnishDirectionServiceJoin :
+    Regulation15DirectionTo32ServiceJoin :=
+  { regulation15DirectionTo32ValidInPersonJoin with
+    identityLink := {
+      regulation15DirectionTo32ValidInPersonJoin.identityLink with
+      serviceEventIdentity := 11
+      directionServiceEventIdentity := 11
+      serviceReturnEventIdentity := 11
+      electronicProofServiceEventIdentity := none
+      caseReferenceInDirection := "DVA-2026-011"
+      caseReferenceInReturn := "DVA-2026-011"
+      caseReferenceInCapture := "DVA-2026-011"
+      directionIdentity := 11
+      directionIdentityInReturn := 11
+      directionIdentityInCapture := 11
+      providerIdentityInDirection := 11
+      intendedProviderIdentityInReturn := 11
+      actualPersonServedIdentity := 11
+    } }
+
+def section5BFailureToFurnishDirectionServiceSource :
+    Section5BDirectionServiceSourceEvidence :=
+  { directionDocumentIdentity := 1101
+    directionDocumentIdentityInCourtRecord := 1101
+    directionArtifactIdentity := 1102
+    directionArtifactIdentityInServiceRecord := 1102
+    directionIdentity := 11
+    directionIdentityInCourtRecord := 11
+    directionIdentityInReturn := 11
+    directionIdentityInCapture := 11
+    providerIdentity := 11
+    providerIdentityInCourtRecord := 11
+    providerIdentityInReturn := 11
+    caseReference := "DVA-2026-011"
+    caseReferenceInCourtRecord := "DVA-2026-011"
+    caseReferenceInReturn := "DVA-2026-011"
+    serviceReturnDocumentIdentity := 1103
+    serviceReturnDocumentIdentityInCourtRecord := 1103
+    serviceReturnArtifactIdentity := 1104
+    serviceReturnArtifactIdentityInCapture := 1104
+    serviceEventIdentity := 11
+    serviceEventIdentityInReturn := 11
+    electronicProofDocumentIdentity := none
+    electronicProofDocumentIdentityInCourtRecord := none
+    electronicProofArtifactIdentity := none
+    electronicProofArtifactIdentityInCapture := none
+    directionSourceOriginRecorded := True
+    directionAuthenticityAssessmentRecorded := True
+    serviceReturnSourceOriginRecorded := True
+    serviceReturnAuthenticityAssessmentRecorded := True
+    electronicProofSourceOriginRecorded := False
+    electronicProofAuthenticityAssessmentRecorded := False
+    directionArtifactMatchesCourtRecord := True
+    serviceReturnArtifactMatchesCourtRecord := True
+    electronicProofArtifactMatchesCourtRecord := False }
+
+def section5BFailureToFurnishDocumentaryProvenanceFixture :
+    Section5BFailureToFurnishDocumentaryProvenanceLink :=
+  { failure := section5BFailureToFurnishIdentityFixture
+    directionService := section5BFailureToFurnishDirectionServiceJoin
+    directionServiceSource := section5BFailureToFurnishDirectionServiceSource
+    providerResponse := none
+    providerResponseSource := none }
+
+example : Section5BFailureToFurnishDocumentaryProvenanceLinked
+    section5BFailureToFurnishDocumentaryProvenanceFixture := by
+  refine ⟨?_, ?_, ?_, rfl, rfl, rfl, rfl, True.intro⟩
+  · exact ⟨section5b_calendar_six_day_failure_accepted,
+      rfl, rfl, rfl, rfl⟩
+  · simp [Regulation15DirectionTo32ServiceJoinCompliant,
+      Regulation15DirectionTo32IdentityLinked,
+      section5BFailureToFurnishDirectionServiceJoin,
+      regulation15DirectionTo32ValidInPersonJoin,
+      regulation15ValidDirection, regulation15ClerkHandAuthority,
+      Regulation32Compliant, Regulation32AuthorityCompliant,
+      Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+      Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
+      IsRegulation32HandServiceActor, regulation11To32ValidInPersonJoin]
+  · simp [Section5BDirectionServiceSourceEvidenceLinked,
+      section5BFailureToFurnishDirectionServiceJoin,
+      section5BFailureToFurnishDirectionServiceSource]
+
+/-- A substituted service event cannot be used to start the offence clock. -/
+example : ¬ Section5BFailureToFurnishDocumentaryProvenanceLinked
+    { section5BFailureToFurnishDocumentaryProvenanceFixture with
+      directionService := {
+        section5BFailureToFurnishDirectionServiceJoin with
+        identityLink := {
+          section5BFailureToFurnishDirectionServiceJoin.identityLink with
+          serviceEventIdentity := 12
+          directionServiceEventIdentity := 12
+          serviceReturnEventIdentity := 12
+        } } } := by
+  intro h
+  rcases h with ⟨_, _, _, _, _, hEvent, _, _⟩
+  norm_num at hEvent
+
+/-- A source-artifact copy mismatch is rejected even where the direction,
+provider, case and service-event identities remain aligned. -/
+example : ¬ Section5BDirectionServiceSourceEvidenceLinked
+    section5BFailureToFurnishDirectionServiceJoin
+    { section5BFailureToFurnishDirectionServiceSource with
+      directionArtifactIdentityInServiceRecord := 999 } := by
+  simp [Section5BDirectionServiceSourceEvidenceLinked,
+    section5BFailureToFurnishDirectionServiceJoin,
+    section5BFailureToFurnishDirectionServiceSource]
+
+/-- The electronic-service route requires a separately identified
+transmission-proof artifact tied to the same service event. -/
+def section5BFailureToFurnishElectronicServiceJoin :
+    Regulation15DirectionTo32ServiceJoin :=
+  { regulation15DirectionTo32ValidElectronicJoin with
+    identityLink := {
+      regulation15DirectionTo32ValidElectronicJoin.identityLink with
+      serviceEventIdentity := 11
+      directionServiceEventIdentity := 11
+      serviceReturnEventIdentity := 11
+      electronicProofServiceEventIdentity := some 11
+      caseReferenceInDirection := "DVA-2026-011"
+      caseReferenceInReturn := "DVA-2026-011"
+      caseReferenceInCapture := "DVA-2026-011"
+      directionIdentity := 11
+      directionIdentityInReturn := 11
+      directionIdentityInCapture := 11
+      providerIdentityInDirection := 11
+      intendedProviderIdentityInReturn := 11
+      actualPersonServedIdentity := 11
+    } }
+
+def section5BFailureToFurnishElectronicServiceSource :
+    Section5BDirectionServiceSourceEvidence :=
+  { section5BFailureToFurnishDirectionServiceSource with
+    electronicProofDocumentIdentity := some 1105
+    electronicProofDocumentIdentityInCourtRecord := some 1105
+    electronicProofArtifactIdentity := some 1106
+    electronicProofArtifactIdentityInCapture := some 1106
+    electronicProofSourceOriginRecorded := True
+    electronicProofAuthenticityAssessmentRecorded := True
+    electronicProofArtifactMatchesCourtRecord := True }
+
+example : Section5BDirectionServiceSourceEvidenceLinked
+    section5BFailureToFurnishElectronicServiceJoin
+    section5BFailureToFurnishElectronicServiceSource := by
+  simp [Section5BDirectionServiceSourceEvidenceLinked,
+    section5BFailureToFurnishElectronicServiceJoin,
+    section5BFailureToFurnishElectronicServiceSource,
+    regulation15DirectionTo32ValidElectronicJoin,
+    regulation15DirectionTo32ValidInPersonJoin]
+
+/-- Form 18 response provenance remains independently linked to its
+direction, provider, case, affidavit, ICMS capture and court submission. -/
+def section5BFailureToFurnishForm18Response :
+    Regulation16FilingJoin :=
+  { regulation16ValidFilingJoin with
+    identityLink := {
+      regulation16ValidFilingJoin.identityLink with
+      directionIdentity := 11
+      directionIdentityInAffidavit := 11
+      providerIdentityInDirection := 11
+      providerIdentityInAffidavit := 11
+      caseReferenceInDirection := "DVA-2026-011"
+      caseReferenceInAffidavit := "DVA-2026-011"
+      caseReferenceInICMSCapture := "DVA-2026-011"
+      caseReferenceInCourtSubmission := "DVA-2026-011"
+    } }
+
+def section5BFailureToFurnishForm18ResponseSource :
+    Section5BProviderResponseSourceEvidence :=
+  { sourceDocumentIdentity := 1802
+    sourceDocumentIdentityInCourtRecord := 1802
+    artifactIdentity := 1803
+    artifactIdentityInICMSCapture := 1803
+    artifactIdentityInCourtSubmission := 1803
+    directionIdentity := 11
+    providerIdentity := 11
+    caseReference := "DVA-2026-011"
+    affidavitIdentity := 1801
+    sourceOriginRecorded := True
+    authenticityAssessmentRecorded := True
+    artifactMatchesCourtRecord := True }
+
+example : Section5BProviderResponseSourceEvidenceLinked
+    section5BFailureToFurnishForm18Response
+    section5BFailureToFurnishForm18ResponseSource := by
+  simp [Section5BProviderResponseSourceEvidenceLinked,
+    section5BFailureToFurnishForm18Response,
+    section5BFailureToFurnishForm18ResponseSource,
+    regulation16ValidFilingJoin, regulation16ValidProviderAffidavit,
+    Regulation16FilingJoinCompliant, Regulation16Compliant,
+    Regulation16FilingIdentityLinked]
+
+/-- A response source cannot be attached to the failure packet without its
+corresponding Regulation 16 filing record. -/
+example : ¬ Section5BFailureToFurnishDocumentaryProvenanceLinked
+    { section5BFailureToFurnishDocumentaryProvenanceFixture with
+      providerResponseSource :=
+        some section5BFailureToFurnishForm18ResponseSource } := by
+  simp [Section5BFailureToFurnishDocumentaryProvenanceLinked,
+    section5BFailureToFurnishDocumentaryProvenanceFixture,
+    section5BFailureToFurnishDirectionServiceJoin,
+    section5BFailureToFurnishDirectionServiceSource,
+    section5BFailureToFurnishIdentityFixture,
+    section5BFailureToFurnishForm18ResponseSource,
+    Section5BFailureToFurnishIdentityLinked,
+    Section5BCalendarVerifiedFailureToFurnish,
+    Section5BFailureToFurnishInTime,
+    Section5BDirectionServed,
+    Section5BDirectionServiceCompliant,
+    Section5BServiceLinkedExtensionPermitted,
+    Section5BExtensionPermitted,
+    Section5BDefaultResponseInTime,
+    Section5BOrdinaryCourtDaysElapsed,
+    section5BDirectServiceFixture,
+    section5BResponseFixture,
+    section5BCalendarFixture,
+    section5b_calendar_six_day_failure_accepted]
+
 end DomesticViolenceAct
 
 
