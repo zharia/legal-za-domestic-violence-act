@@ -73,3 +73,12 @@ Added explicit negative regressions for each side of the cross-record join: an a
 ## Accepted code verification and follow-on tests (25 December 2026)
 
 Exact-head full CI passed at code head `5de82047ea8e3a49839bee660bc175081b8dde2c` in [run 51775102401](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51775102401), including the full Lean build and executable model inventory. This accepts the incident-continuity join, supported-basis arrest predicates, verification projection repairs and actor-route boundary clarification. A subsequent test-only extension explicitly rejects a missing incident token on either side; code head `322588f1fc90410ee4b5b4ac26e3242e0946ddbf` is undergoing its own exact-head CI and is not yet accepted.
+
+
+## Section 3(3)(b) disjunction correction (25 December 2026)
+
+A separate source-to-model review found a polarity error in `Section3NoOrderOrPendingApplication`. The enacted wording is disjunctive: the prescribed shelter/health list and conditional rights-notice duties apply where no protection order has been issued **or** where no application is pending. The former Lean predicate required both absences (`¬ issued ∧ ¬ pending`), narrowing the trigger. It now preserves the statutory disjunction (`¬ issued ∨ ¬ pending`).
+
+Added regressions for both single-absence cases: no order despite a pending application, and an issued order despite no pending application. A further fixture verifies that the trigger is false only when an order exists and an application is pending. This change is based on the express “or” in Act 14 of 2021 s 5's substituted s 3(3)(b), GG 45824, printed pp. 20–21. See the official Act: https://www.justice.gov.za/legislation/acts/2021-014.pdf.
+
+**Verification:** exact-head full CI pending for code head `1dbccb481849e01c9ba4af7944a64ec79c43046e`.
