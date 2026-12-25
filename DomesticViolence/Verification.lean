@@ -4768,11 +4768,13 @@ def section17CourtDirectionBreachLink : Section17CourtDirectionBreachLink :=
     directionIdentity := 1713
     directionCourtIdentity := 1714
     qualificationCourtIdentity := 1714
+    offenceActorIdentity := 1716
     allegedBreachEventIdentity := 1715
     breachEvent := {
       eventIdentity := 1715
       directionIdentity := 1713
       courtIdentity := 1714
+      nonComplyingPersonIdentity := 1716
       actualFailureToComply := True }
     directionIssued := True }
 
@@ -4847,6 +4849,18 @@ example : ¬ Section17CourtDirectionBreachLinkedOffenceCommitted
       breachEvent := {
         section17CourtDirectionBreachLink.breachEvent with
         actualFailureToComply := False } } := by
+  simp [Section17CourtDirectionBreachLinkedOffenceCommitted,
+    Section17Subsection1OffenceCommitted,
+    Section11VersionedCourtRestrictionLinkedPermitted,
+    Section11VersionedCourtRestrictionPermitted,
+    Section11DateBefore, section17CourtDirectionBreachLink,
+    section17QualifiedDirectionLink, IsDvaCourt]
+
+/-- The same court direction and failure event cannot be attributed to a
+different person as the charged non-complying actor. -/
+example : ¬ Section17CourtDirectionBreachLinkedOffenceCommitted
+    { section17CourtDirectionBreachLink with
+      offenceActorIdentity := 1795 } := by
   simp [Section17CourtDirectionBreachLinkedOffenceCommitted,
     Section17Subsection1OffenceCommitted,
     Section11VersionedCourtRestrictionLinkedPermitted,
