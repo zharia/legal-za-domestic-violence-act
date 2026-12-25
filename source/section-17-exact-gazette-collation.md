@@ -147,3 +147,6 @@ The first exact-head build found that two copied test records retained an obsole
 ## Versioned false-statement route in the integrated penalty predicate
 
 A review of the integrated s 17(1) penalty interface exposed an important temporal boundary: the generic paragraph (d) fact predicate must not permit a declaration-only route before Act 15 of 2023 s 19 commenced on 3 April 2024. Added `Section17VersionedSubsection1OffenceCommitted`. Before 14 April 2023 it preserves the original affidavit-only route; from 14 April 2023 it uses the Act 14 versioned predicate, which permits the declaration alternative only from 3 April 2024. The integrated offence/penalty predicate now uses this version-aware offence check. Positive and negative regressions exercise 2 and 3 April 2024. Exact-head CI pending.
+
+
+The first build of the version-aware integrated offence predicate exposed a declaration-order dependency: the new helper was above `Section17FalseStatementVersionedOffenceCommitted`. Moved the integrated helper and penalty record below that definition. No date boundary or offence condition changed. Corrected exact-head CI pending.
