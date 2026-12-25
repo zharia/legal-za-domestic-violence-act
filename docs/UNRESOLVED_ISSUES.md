@@ -1407,3 +1407,19 @@ The first identity-linked implementation used proposition-level list membership 
 
 
 **Disposition — RESOLVED:** the specified book/document/object identity is now continuous from the s 5A(1) subpoena to the s 5A(3)(d) alleged non-production event, on the same subpoenaed-person and subpoena-event link. Service, control, legal duty to produce, culpability and criminal proof remain separate evidential questions.
+
+## U-103 — R.3282 directive 2 clerk training record lacks DVA-defined actor identity — RESOLVED
+
+**Severity:** Medium  
+**Category:** A5 defined-actor / delegated-instrument record continuity  
+**Anchors:** DVA s 1(1), “clerk of the court”; s 18A(1)–(2); R.3282 directive 2(2), GG 48419, 14 April 2023.
+
+**Gap:** `R3282TrainingAndCompliance` represented the aggregate clerk-compliance and annual-training duties, but an individual annual-training register entry was not bound to the same person who satisfies the DVA clerk-of-court definition.
+
+**Implementation:** `R3282ClerkTrainingParticipantLink` carries the training facts, `ClerkQualification`, clerk identity, training-register identity and individual attendance-record evidence. The linked predicate requires the directive's clerk-compliance and all-role training requirements, same-identity equality, `IsDvaClerkOfCourt`, and an individual attendance record. The definition's appointed-clerk OR appointed-assistant-clerk alternatives are preserved.
+
+**Regressions:** positive appointed clerk; positive appointed assistant clerk; register identity mismatch; neither statutory appointment route; missing individual attendance record.
+
+**Accepted:** exact-head full CI [51824841247](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51824841247) passed for code head `fd17c9a9f0f42aecfba18b4fc21f063a64341cbe`, including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The first build exposed an incorrect theorem projection for the attendance-record conjunct; it was corrected without changing the predicate.
+
+**Disposition — RESOLVED:** the individual R.3282 directive 2 annual-training record is now linked to the same DVA-defined clerk identity. Identity is an in-model correlation, not authentication. This does not establish record genuineness, training adequacy or R.3282's effective date; s 18A(2) prior parliamentary-submission evidence remains unverified. Source: `source/section-18a-r3282-clerk-training-identity-link-2026-12-25.md`.
