@@ -29945,6 +29945,152 @@ def regulation23ComplainantJoin : Regulation23ComplainantTo32ServiceJoin :=
       actualPersonServedIdentity := 100
     } }
 
+def regulation23FinalOrderSource : Regulation23FinalOrderSourceEvidence :=
+  { sourceDocumentIdentity := 23001
+    sourceDocumentIdentityInCourtRecord := 23001
+    sourceArtifactIdentity := 23002
+    sourceArtifactIdentityInCourtRecord := 23002
+    finalOrderIdentity := 230
+    finalOrderIdentityInCourtRecord := 230
+    form29Identity := some 23029
+    form30Identity := none
+    caseReference := "DVA-23-001"
+    caseReferenceInCourtRecord := "DVA-23-001"
+    issuingCourtIdentity := 80
+    issuingCourtIdentityInCourtRecord := 80
+    issuingJudicialOfficerIdentity := 800
+    issuingJudicialOfficerIdentityInCourtRecord := 800
+    sourceOriginRecorded := True
+    authenticityAssessmentRecorded := True
+    artifactMatchesCourtRecord := True
+    issuanceRecordMatchesCourtRecord := True }
+
+def regulation23WarrantSource : Regulation23WarrantSourceEvidence :=
+  { sourceDocumentIdentity := 23101
+    sourceDocumentIdentityInCourtRecord := 23101
+    sourceArtifactIdentity := 23102
+    sourceArtifactIdentityInCourtRecord := 23102
+    warrantIdentity := 231
+    warrantIdentityInCourtRecord := 231
+    warrantIdentityInServiceBundle := 231
+    finalOrderIdentity := 230
+    finalOrderIdentityInServiceBundle := 230
+    caseReference := "DVA-23-001"
+    caseReferenceInCourtRecord := "DVA-23-001"
+    complainantIdentity := 100
+    complainantIdentityInServiceBundle := 100
+    issuingCourtIdentity := 80
+    issuingCourtIdentityInCourtRecord := 80
+    issuingJudicialOfficerIdentity := 800
+    issuingJudicialOfficerIdentityInCourtRecord := 800
+    sourceOriginRecorded := True
+    authenticityAssessmentRecorded := True
+    artifactMatchesCourtRecord := True
+    issuanceRecordMatchesCourtRecord := True }
+
+def regulation23RespondentReturnSource : Regulation23ServiceReturnSourceEvidence :=
+  { sourceDocumentIdentity := 23011
+    sourceDocumentIdentityInCourtRecord := 23011
+    sourceArtifactIdentity := 23012
+    sourceArtifactIdentityInRepository := 23012
+    serviceEventIdentity := 2301
+    serviceEventIdentityInReturn := 2301
+    caseReference := "DVA-23-001"
+    caseReferenceInReturn := "DVA-23-001"
+    intendedRecipientIdentity := 200
+    intendedRecipientIdentityInReturn := 200
+    actualPersonServedIdentity := 200
+    actualPersonServedIdentityInReturn := 200
+    sourceOriginRecorded := True
+    authenticityAssessmentRecorded := True
+    artifactMatchesCourtRecord := True
+    returnMatchesServiceRecord := True }
+
+def regulation23ComplainantReturnSource : Regulation23ServiceReturnSourceEvidence :=
+  { sourceDocumentIdentity := 23021
+    sourceDocumentIdentityInCourtRecord := 23021
+    sourceArtifactIdentity := 23022
+    sourceArtifactIdentityInRepository := 23022
+    serviceEventIdentity := 2302
+    serviceEventIdentityInReturn := 2302
+    caseReference := "DVA-23-001"
+    caseReferenceInReturn := "DVA-23-001"
+    intendedRecipientIdentity := 100
+    intendedRecipientIdentityInReturn := 100
+    actualPersonServedIdentity := 100
+    actualPersonServedIdentityInReturn := 100
+    sourceOriginRecorded := True
+    authenticityAssessmentRecorded := True
+    artifactMatchesCourtRecord := True
+    returnMatchesServiceRecord := True }
+
+example : Regulation23RespondentServiceSourceProvenanceLinked
+    regulation23RespondentJoin regulation23FinalOrderSource
+    regulation23RespondentReturnSource := by
+  simp [Regulation23RespondentServiceSourceProvenanceLinked,
+    Regulation23FinalOrderSourceEvidenceLinked,
+    Regulation23ServiceReturnSourceEvidenceLinked,
+    Regulation23RespondentTo32ServiceJoinCompliant,
+    Regulation23RespondentServiceIdentityLinked,
+    Regulation23Compliant, Regulation32ReturnCompliant,
+    Regulation32ElectronicCompliant, Regulation32NonServiceCompliant,
+    Regulation32AmendedDocumentCompliant, Regulation32ElectronicCompliant,
+    regulation23RespondentJoin, regulation23ValidInterimOrder,
+    regulation11To32ValidInPersonJoin,
+    regulation23FinalOrderSource, regulation23RespondentReturnSource]
+
+example : Regulation23ComplainantServiceSourceProvenanceLinked
+    regulation23ComplainantJoin regulation23FinalOrderSource
+    regulation23WarrantSource regulation23ComplainantReturnSource := by
+  simp [Regulation23ComplainantServiceSourceProvenanceLinked,
+    Regulation23FinalOrderSourceEvidenceLinked,
+    Regulation23WarrantSourceEvidenceLinked,
+    Regulation23ServiceReturnSourceEvidenceLinked,
+    Regulation23ComplainantTo32ServiceJoinCompliant,
+    Regulation23ComplainantServiceIdentityLinked,
+    Regulation23Compliant, Regulation32Compliant,
+    Regulation32AuthorityCompliant, Regulation32ReturnCompliant,
+    Regulation32ElectronicCompliant, Regulation32NonServiceCompliant,
+    Regulation32AmendedDocumentCompliant,
+    regulation23ComplainantJoin, regulation23ValidInterimOrder,
+    regulation11To32ValidInPersonJoin,
+    regulation23FinalOrderSource, regulation23WarrantSource,
+    regulation23ComplainantReturnSource]
+
+example : ¬ Regulation23RespondentServiceSourceProvenanceLinked
+    regulation23RespondentJoin regulation23FinalOrderSource
+    { regulation23RespondentReturnSource with serviceEventIdentity := 999 } := by
+  simp [Regulation23RespondentServiceSourceProvenanceLinked,
+    Regulation23FinalOrderSourceEvidenceLinked,
+    Regulation23ServiceReturnSourceEvidenceLinked,
+    Regulation23RespondentTo32ServiceJoinCompliant,
+    Regulation23RespondentServiceIdentityLinked,
+    Regulation23Compliant, Regulation32ReturnCompliant,
+    Regulation32ElectronicCompliant, Regulation32NonServiceCompliant,
+    Regulation32AmendedDocumentCompliant,
+    regulation23RespondentJoin, regulation23ValidInterimOrder,
+    regulation11To32ValidInPersonJoin,
+    regulation23FinalOrderSource, regulation23RespondentReturnSource]
+
+example : ¬ Regulation23ComplainantServiceSourceProvenanceLinked
+    regulation23ComplainantJoin regulation23FinalOrderSource
+    { regulation23WarrantSource with warrantIdentityInServiceBundle := 999 }
+    regulation23ComplainantReturnSource := by
+  simp [Regulation23ComplainantServiceSourceProvenanceLinked,
+    Regulation23FinalOrderSourceEvidenceLinked,
+    Regulation23WarrantSourceEvidenceLinked,
+    Regulation23ServiceReturnSourceEvidenceLinked,
+    Regulation23ComplainantTo32ServiceJoinCompliant,
+    Regulation23ComplainantServiceIdentityLinked,
+    Regulation23Compliant, Regulation32Compliant,
+    Regulation32AuthorityCompliant, Regulation32ReturnCompliant,
+    Regulation32ElectronicCompliant, Regulation32NonServiceCompliant,
+    Regulation32AmendedDocumentCompliant,
+    regulation23ComplainantJoin, regulation23ValidInterimOrder,
+    regulation11To32ValidInPersonJoin,
+    regulation23FinalOrderSource, regulation23WarrantSource,
+    regulation23ComplainantReturnSource]
+
 example : Regulation23To32ServiceBundleCompliant
     regulation23RespondentJoin regulation23ComplainantJoin := by
   simp [Regulation23To32ServiceBundleCompliant,
