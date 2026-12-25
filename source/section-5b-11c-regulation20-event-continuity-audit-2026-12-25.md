@@ -45,7 +45,7 @@ Positive and negative regressions should cover wrong order, wrong communication,
 
 ## Verification status
 
-The first exact-head CI for the Act-side typed variation-term increment, [51839335377](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51839335377), failed during executable model inventory because the positive variation proof omitted unfolding of `Section5BRemovalOrderVariationEventLinked`. Whitespace validation, proof-hole scan, Lake resolution and the Lean build passed. The proof was corrected and negative regressions expanded in later `main` commits, but no passing exact-head CI result for that corrected code head is recorded here. The composite cross-module link described above is an audit target, not an implemented or accepted feature.
+The first exact-head CI, [51839335377](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51839335377), failed during executable model inventory because the positive variation proof omitted unfolding of `Section5BRemovalOrderVariationEventLinked`. The correction was propagated across the variation regressions. **Accepted:** exact-head full CI [51839615210](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51839615210) passed for code head `41ec0ee0c8d368acbaf9efc708a50b7f1db3e3b2`, including the full Lean build and executable model inventory. The composite cross-module link described above remains an audit target, not an implemented or accepted feature.
 
 ## Evidentiary boundary
 
