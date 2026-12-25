@@ -30472,6 +30472,8 @@ def regulation24ValidComplainantServiceJoin : Regulation24PartyServiceJoin :=
       recipient := .complainant
       identityLink := {
         regulation24ValidPartyServiceJoin.identityLink with
+        serviceEventIdentity := 2403
+        returnEventIdentity := 2403
         partyIdentityInNotice := 100
         partyIdentityInServiceRecord := 100
         partyIdentityInReturn := 100
@@ -30530,6 +30532,126 @@ example : ¬ Regulation24PartyServiceJoinCompliant
 
 
 
+
+def regulation24RespondentServiceSource : Regulation24PartyServiceSourceEvidence :=
+  { noticeDocumentIdentity := 24001
+    noticeDocumentIdentityInCourtRecord := 24001
+    noticeArtifactIdentity := 24002
+    noticeArtifactIdentityInRepository := 24002
+    interimOrderIdentity := 240
+    interimOrderIdentityInNotice := 240
+    form31Identity := some 241
+    form31IdentityInNotice := some 241
+    form31IdentityInServiceRecord := some 241
+    form32Identity := some 242
+    form32IdentityInNotice := some 242
+    form32IdentityInServiceRecord := some 242
+    serviceReturnDocumentIdentity := 24011
+    serviceReturnDocumentIdentityInCourtRecord := 24011
+    serviceReturnArtifactIdentity := 24012
+    serviceReturnArtifactIdentityInRepository := 24012
+    serviceEventIdentity := 2401
+    serviceEventIdentityInReturn := 2401
+    caseReference := "DVA-24-001"
+    caseReferenceInReturn := "DVA-24-001"
+    partyIdentity := 200
+    partyIdentityInNotice := 200
+    partyIdentityInServiceRecord := 200
+    partyIdentityInReturn := 200
+    actualPersonServedIdentity := 200
+    actualPersonServedIdentityInReturn := 200
+    noticeSourceOriginRecorded := True
+    noticeAuthenticityAssessmentRecorded := True
+    returnSourceOriginRecorded := True
+    returnAuthenticityAssessmentRecorded := True
+    noticeArtifactMatchesCourtRecord := True
+    returnArtifactMatchesCourtRecord := True }
+
+def regulation24ComplainantServiceSource : Regulation24PartyServiceSourceEvidence :=
+  { regulation24RespondentServiceSource with
+    noticeDocumentIdentity := 24021
+    noticeDocumentIdentityInCourtRecord := 24021
+    noticeArtifactIdentity := 24022
+    noticeArtifactIdentityInRepository := 24022
+    serviceReturnDocumentIdentity := 24031
+    serviceReturnDocumentIdentityInCourtRecord := 24031
+    serviceReturnArtifactIdentity := 24032
+    serviceReturnArtifactIdentityInRepository := 24032
+    serviceEventIdentity := 2403
+    serviceEventIdentityInReturn := 2403
+    partyIdentity := 100
+    partyIdentityInNotice := 100
+    partyIdentityInServiceRecord := 100
+    partyIdentityInReturn := 100
+    actualPersonServedIdentity := 100
+    actualPersonServedIdentityInReturn := 100 }
+
+example : Regulation24PartyServiceSourceEvidenceLinked
+    regulation24ValidPartyServiceJoin
+    regulation24RespondentServiceSource := by
+  simp [Regulation24PartyServiceSourceEvidenceLinked,
+    Regulation24PartyServiceJoinCompliant,
+    Regulation24PartyServiceIdentityLinked,
+    Regulation24Compliant, Regulation24FormsRequired,
+    Regulation32Compliant, Regulation32AuthorityCompliant,
+    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
+    IsRegulation32HandServiceActor, regulation24ValidPartyServiceJoin,
+    regulation24Extended, regulation24DischargeOnly, regulation24NoChange,
+    regulation11To32ValidInPersonJoin,
+    regulation24RespondentServiceSource]
+
+example : Regulation24PartyServiceSourceEvidenceLinked
+    regulation24ValidComplainantServiceJoin
+    regulation24ComplainantServiceSource := by
+  simp [Regulation24PartyServiceSourceEvidenceLinked,
+    Regulation24PartyServiceJoinCompliant,
+    Regulation24PartyServiceIdentityLinked,
+    Regulation24Compliant, Regulation24FormsRequired,
+    Regulation32Compliant, Regulation32AuthorityCompliant,
+    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
+    IsRegulation32HandServiceActor, regulation24ValidComplainantServiceJoin,
+    regulation24ValidPartyServiceJoin, regulation24Extended,
+    regulation24DischargeOnly, regulation24NoChange,
+    regulation11To32ValidInPersonJoin,
+    regulation24RespondentServiceSource,
+    regulation24ComplainantServiceSource]
+
+example : Regulation24BothPartiesServiceBundleCompliant
+    regulation24ValidPartyServiceJoin
+    regulation24ValidComplainantServiceJoin := by
+  simp [Regulation24BothPartiesServiceBundleCompliant,
+    Regulation24PartyServiceJoinCompliant,
+    Regulation24PartyServiceIdentityLinked,
+    Regulation24Compliant, Regulation24FormsRequired,
+    Regulation32Compliant, Regulation32AuthorityCompliant,
+    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
+    IsRegulation32HandServiceActor, regulation24ValidPartyServiceJoin,
+    regulation24ValidComplainantServiceJoin, regulation24Extended,
+    regulation24DischargeOnly, regulation24NoChange,
+    regulation11To32ValidInPersonJoin]
+
+example : ¬ Regulation24BothPartiesServiceBundleCompliant
+    regulation24ValidPartyServiceJoin
+    { regulation24ValidComplainantServiceJoin with
+      identityLink := {
+        regulation24ValidComplainantServiceJoin.identityLink with
+        serviceEventIdentity := 2401
+        returnEventIdentity := 2401
+      } } := by
+  simp [Regulation24BothPartiesServiceBundleCompliant,
+    Regulation24PartyServiceJoinCompliant,
+    Regulation24PartyServiceIdentityLinked,
+    Regulation24Compliant, Regulation24FormsRequired,
+    Regulation32Compliant, Regulation32AuthorityCompliant,
+    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
+    IsRegulation32HandServiceActor, regulation24ValidPartyServiceJoin,
+    regulation24ValidComplainantServiceJoin, regulation24Extended,
+    regulation24DischargeOnly, regulation24NoChange,
+    regulation11To32ValidInPersonJoin]
 
 /-! ## Regulation 24 non-service and alternative-service regressions -/
 
