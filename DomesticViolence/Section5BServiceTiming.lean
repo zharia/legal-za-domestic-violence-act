@@ -165,10 +165,56 @@ def Section5BFailureToFurnishInTime
       (f.response.responseTiming.ordinaryCourtDaysFromService > 10 ∧
         Section5BServiceLinkedExtensionPermitted f.response))
 
-/-- Calendar evidence for counting ordinary court days after actual
-service. Weekday numbering is Monday=0 through Sunday=6. The weekday anchor,
+/-- Source record for the weekday anchor used to derive the service
+date's weekday. Identity copies are retained in the calendar evidence. -/
+structure Section5BWeekdayAnchorSourceEvidence where
+  sourceDocumentIdentity : Nat
+  sourceDocumentIdentityInCalendar : Nat
+  anchorDateSerial : Nat
+  anchorDateSerialInCalendar : Nat
+  anchorWeekday : Nat
+  anchorWeekdayInCalendar : Nat
+
+/-- Source record for the national public-holiday schedule applicable to a
+calendar interval. The schedule's publisher, identity, coverage and date list
+are copied into the calendar evidence. -/
+structure Section5BPublicHolidayScheduleSourceEvidence where
+  sourceDocumentIdentity : Nat
+  sourceDocumentIdentityInCalendar : Nat
+  scheduleIdentity : Nat
+  scheduleIdentityInCalendar : Nat
+  publisherIdentity : Nat
+  publisherIdentityInCalendar : Nat
+  coverageStartSerial : Nat
+  coverageStartSerialInCalendar : Nat
+  coverageEndSerial : Nat
+  coverageEndSerialInCalendar : Nat
+  dateSerials : List Nat
+  dateSerialsInCalendar : List Nat
+
+/-- Source record for court-specific closure dates. A national public-holiday
+schedule is not treated as a substitute for a particular court's closure
+calendar. -/
+structure Section5BCourtClosureScheduleSourceEvidence where
+  sourceDocumentIdentity : Nat
+  sourceDocumentIdentityInCalendar : Nat
+  scheduleIdentity : Nat
+  scheduleIdentityInCalendar : Nat
+  courtIdentity : Nat
+  courtIdentityInCalendar : Nat
+  coverageStartSerial : Nat
+  coverageStartSerialInCalendar : Nat
+  coverageEndSerial : Nat
+  coverageEndSerialInCalendar : Nat
+  dateSerials : List Nat
+  dateSerialsInCalendar : List Nat
+
+/-- Calendar evidence for counting ordinary court days after actual service.
+Weekday numbering is Monday=0 through Sunday=6. The weekday anchor,
 public-holiday list and court-closure list are explicit evidence inputs; this
-model does not assume that every court shares an identical closure calendar. -/
+model does not assume that every court shares an identical closure calendar.
+Their source-document, schedule, publisher/court, coverage and date-list
+identities are recorded separately. -/
 structure Section5BCourtDayCalendarEvidence where
   serviceDateSerial : Nat
   evaluationDateSerial : Nat
@@ -178,6 +224,66 @@ structure Section5BCourtDayCalendarEvidence where
   weekdayAnchorSupported : Prop
   publicHolidayCalendarSupported : Prop
   courtClosureCalendarSupported : Prop
+  weekdayAnchorSource : Option Section5BWeekdayAnchorSourceEvidence
+  publicHolidaySource : Option Section5BPublicHolidayScheduleSourceEvidence
+  courtClosureSource : Option Section5BCourtClosureScheduleSourceEvidence
+
+def Section5BWeekdayAnchorSourceLinked
+    (calendar : Section5BCourtDayCalendarEvidence) : Prop :=
+  ∃ source,
+    calendar.weekdayAnchorSource = some source ∧
+    0 < source.sourceDocumentIdentity ∧
+    source.sourceDocumentIdentity = source.sourceDocumentIdentityInCalendar ∧
+    source.anchorDateSerial = source.anchorDateSerialInCalendar ∧
+    source.anchorWeekday = source.anchorWeekdayInCalendar ∧
+    source.anchorDateSerial ≤ calendar.serviceDateSerial ∧
+    source.anchorWeekday < 7 ∧
+    calendar.weekdayOfServiceDate =
+      (source.anchorWeekday +
+        (calendar.serviceDateSerial - source.anchorDateSerial)) % 7
+
+def Section5BPublicHolidayScheduleSourceLinked
+    (calendar : Section5BCourtDayCalendarEvidence) : Prop :=
+  ∃ source,
+    calendar.publicHolidaySource = some source ∧
+    0 < source.sourceDocumentIdentity ∧
+    0 < source.scheduleIdentity ∧
+    0 < source.publisherIdentity ∧
+    source.sourceDocumentIdentity = source.sourceDocumentIdentityInCalendar ∧
+    source.scheduleIdentity = source.scheduleIdentityInCalendar ∧
+    source.publisherIdentity = source.publisherIdentityInCalendar ∧
+    source.coverageStartSerial = source.coverageStartSerialInCalendar ∧
+    source.coverageEndSerial = source.coverageEndSerialInCalendar ∧
+    source.dateSerials = source.dateSerialsInCalendar ∧
+    source.dateSerials = calendar.publicHolidayDateSerials ∧
+    source.coverageStartSerial ≤ calendar.serviceDateSerial ∧
+    calendar.evaluationDateSerial ≤ source.coverageEndSerial
+
+def Section5BCourtClosureScheduleSourceLinked
+    (calendar : Section5BCourtDayCalendarEvidence) : Prop :=
+  ∃ source,
+    calendar.courtClosureSource = some source ∧
+    0 < source.sourceDocumentIdentity ∧
+    0 < source.scheduleIdentity ∧
+    0 < source.courtIdentity ∧
+    source.sourceDocumentIdentity = source.sourceDocumentIdentityInCalendar ∧
+    source.scheduleIdentity = source.scheduleIdentityInCalendar ∧
+    source.courtIdentity = source.courtIdentityInCalendar ∧
+    source.coverageStartSerial = source.coverageStartSerialInCalendar ∧
+    source.coverageEndSerial = source.coverageEndSerialInCalendar ∧
+    source.dateSerials = source.dateSerialsInCalendar ∧
+    source.dateSerials = calendar.courtClosureDateSerials ∧
+    source.coverageStartSerial ≤ calendar.serviceDateSerial ∧
+    calendar.evaluationDateSerial ≤ source.coverageEndSerial
+
+/-- All three calendar inputs must be linked to source records whose copied
+identities, date lists and coverage periods agree with the calendar used for
+the statutory count. This is provenance continuity, not source authenticity. -/
+def Section5BCourtDayCalendarSourceLinked
+    (calendar : Section5BCourtDayCalendarEvidence) : Prop :=
+  Section5BWeekdayAnchorSourceLinked calendar ∧
+  Section5BPublicHolidayScheduleSourceLinked calendar ∧
+  Section5BCourtClosureScheduleSourceLinked calendar
 
 /-- A date after service is an ordinary court day only if it is a weekday
 and is absent from both the public-holiday and court-closure evidence lists. -/
@@ -203,7 +309,8 @@ def Section5BCourtDayCalendarEvidence.Valid
     calendar.weekdayOfServiceDate < 7 ∧
     calendar.weekdayAnchorSupported ∧
     calendar.publicHolidayCalendarSupported ∧
-    calendar.courtClosureCalendarSupported
+    calendar.courtClosureCalendarSupported ∧
+    Section5BCourtDayCalendarSourceLinked calendar
 
 /-- Stronger failure assessment: the abstract elapsed-day field used by the
 legacy clock is accepted only when it equals the count derived from explicit
@@ -298,11 +405,48 @@ def section5BCalendarFixture (ordinaryDays : Nat) :
     courtClosureDateSerials := []
     weekdayAnchorSupported := True
     publicHolidayCalendarSupported := True
-    courtClosureCalendarSupported := True }
+    courtClosureCalendarSupported := True
+    weekdayAnchorSource := some {
+      sourceDocumentIdentity := 8101
+      sourceDocumentIdentityInCalendar := 8101
+      anchorDateSerial := 100
+      anchorDateSerialInCalendar := 100
+      anchorWeekday := 0
+      anchorWeekdayInCalendar := 0 }
+    publicHolidaySource := some {
+      sourceDocumentIdentity := 8201
+      sourceDocumentIdentityInCalendar := 8201
+      scheduleIdentity := 8202
+      scheduleIdentityInCalendar := 8202
+      publisherIdentity := 8203
+      publisherIdentityInCalendar := 8203
+      coverageStartSerial := 100
+      coverageStartSerialInCalendar := 100
+      coverageEndSerial := 100 + ordinaryDays + 2 * (ordinaryDays / 5)
+      coverageEndSerialInCalendar := 100 + ordinaryDays + 2 * (ordinaryDays / 5)
+      dateSerials := []
+      dateSerialsInCalendar := [] }
+    courtClosureSource := some {
+      sourceDocumentIdentity := 8301
+      sourceDocumentIdentityInCalendar := 8301
+      scheduleIdentity := 8302
+      scheduleIdentityInCalendar := 8302
+      courtIdentity := 8303
+      courtIdentityInCalendar := 8303
+      coverageStartSerial := 100
+      coverageStartSerialInCalendar := 100
+      coverageEndSerial := 100 + ordinaryDays + 2 * (ordinaryDays / 5)
+      coverageEndSerialInCalendar := 100 + ordinaryDays + 2 * (ordinaryDays / 5)
+      dateSerials := []
+      dateSerialsInCalendar := [] } }
 
 theorem section5BCalendarFixture_valid (ordinaryDays : Nat) :
     (section5BCalendarFixture ordinaryDays).Valid := by
-  simp [Section5BCourtDayCalendarEvidence.Valid, section5BCalendarFixture]
+  simp [Section5BCourtDayCalendarEvidence.Valid,
+    Section5BCourtDayCalendarSourceLinked,
+    Section5BWeekdayAnchorSourceLinked,
+    Section5BPublicHolidayScheduleSourceLinked,
+    Section5BCourtClosureScheduleSourceLinked, section5BCalendarFixture]
   exact Nat.le_trans
     (Nat.le_add_right 100 ordinaryDays)
     (Nat.le_add_right (100 + ordinaryDays) (2 * (ordinaryDays / 5)))
@@ -342,18 +486,15 @@ example :
 
 /-- A calendar without a supported weekday anchor is not valid evidence. -/
 def section5BUnsupportedCalendarFixture : Section5BCourtDayCalendarEvidence :=
-  { serviceDateSerial := 100
-    evaluationDateSerial := 107
-    weekdayOfServiceDate := 0
-    publicHolidayDateSerials := []
-    courtClosureDateSerials := []
-    weekdayAnchorSupported := False
-    publicHolidayCalendarSupported := True
-    courtClosureCalendarSupported := True }
+  { section5BCalendarFixture 7 with weekdayAnchorSupported := False }
 
 example : ¬ section5BUnsupportedCalendarFixture.Valid := by
-  change ¬ (100 ≤ 107 ∧ 0 < 7 ∧ False ∧ True ∧ True)
-  simp
+  simp [Section5BCourtDayCalendarEvidence.Valid,
+    Section5BCourtDayCalendarSourceLinked,
+    Section5BWeekdayAnchorSourceLinked,
+    Section5BPublicHolidayScheduleSourceLinked,
+    Section5BCourtClosureScheduleSourceLinked,
+    section5BUnsupportedCalendarFixture, section5BCalendarFixture]
 
 def section5BCalendarVerifiedFailureFixture (ordinaryDays : Nat) :
     Section5BCalendarVerifiedFailureAssessment :=
