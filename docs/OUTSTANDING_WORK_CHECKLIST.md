@@ -3570,3 +3570,21 @@ Add a source-evidence layer that separately identifies the Form 34 affidavit and
 - [x] Add positive and negative artifact/recipient/record-alias tests.
 - [ ] Exact-head CI for `23be32b93ddfc44581e6d234eab032ea697425f3` (run `51861155604`).
 - [ ] Exact-head CI for `86277ba4673af80e7f5371981fde3091c293d57c` (run `51861191125`).
+
+
+### Accepted N — Regulation 29 Form 37 / dual-service provenance
+
+- [x] Exact-head full CI `51861016427` passed.
+- [x] Form 37/final-order and separate station/Commissioner notification artifacts.
+- [x] Distinct Regulation 32 service-return records and ICMS capture provenance.
+- [x] Identity, respondent-area selection, 24-hour notification and service-before-capture constraints.
+- [x] Positive and negative source regressions passed.
+
+### P — Regulation 31 Form 39 and party-forwarding provenance
+
+- [x] Tie Form 39 court record to complainant and respondent forwarded copies.
+- [x] Preserve case/application/party/applicant/order/clerk identities.
+- [x] Require distinct complainant and respondent forwarding records.
+- [x] Add positive and negative artifact/recipient/record-alias regressions.
+- [ ] Exact-head CI for `2e5512d3df5cacaec4279600b6e65eab3de28905` / run `51861317770`.
+- [ ] Exact-head CI for fixture/test commit `9c73af661b02868d0c0c3ae03537b6196e43ed74`.
