@@ -32,9 +32,9 @@ The list is illustrative because it is introduced by “including”; it must no
 
 ## 3. Current semantic model and open mapping
 
-`EmotionalAbuseFacts` currently models the substituted opening standard and the express mental/psychological-harm condition. It does not yet represent the eight illustrative paragraph children as separate typed evidence annotations or encode their individual internal qualifiers (especially the serious-invasion condition in paragraph (c), the close-vicinity condition in (d), the animal-welfare condition in (e), and the consent/privacy conditions in (f)).
+`EmotionalAbuseFacts` now models the substituted opening standard and the express mental/psychological-harm condition. Its optional `illustrativeEvidence` field carries one of eight typed examples. `EmotionalAbuseIllustrationQualifies` preserves the example-specific conditions: serious invasion for (c), close vicinity for (d), animal-welfare relevance for (e), non-consent and private-information character for (f), and the specified threat target for (g). The examples (a), (b) and (h) retain their respective conduct/threat facts.
 
-This note therefore validates source hierarchy and the broad predicate, but does **not** claim full B1 element-level completion for (a)–(h). The next model increment should preserve the examples as non-exhaustive evidence annotations without making any one example a mandatory element of the general definition.
+Each illustration is linked to the same complainant identity carried by `EmotionalAbuseFacts`. Paragraphs (d) and (e) additionally bind the close-vicinity and animal-welfare relation to that complainant. The optional route is not a mandatory gateway: the opening standard and mental/psychological harm remain the general predicate, and the illustrative list remains non-exhaustive. The evidence model does not itself decide whether the underlying factual propositions are proven; those remain evidence-backed inputs.
 
 ## 4. Acceptance
 
@@ -42,9 +42,10 @@ This note therefore validates source hierarchy and the broad predicate, but does
 - [x] Reconcile heading, opening standard, deleted repetition/pattern qualifiers and 2021 additions.
 - [x] Preserve the non-exhaustive “including” construction.
 - [x] Confirm the current general model's mental/psychological-harm condition.
-- [ ] Add typed evidence annotations for the eight examples and their individual qualifiers.
-- [ ] Ensure the illustrative list remains optional/non-exhaustive in the predicate.
-- [ ] Exact-head full Lean CI after the next semantic increment.
+- [x] Add typed evidence annotations for all eight examples and their individual qualifiers.
+- [x] Keep the illustrative list optional/non-exhaustive in the predicate.
+- [x] Bind each illustration to the same complainant; bind close-vicinity and animal-welfare relationships to that complainant.
+- [ ] Exact-head full Lean CI, including executable model inventory.
 - [ ] Independent South African legal review.
 
 **This closes a bounded B1 source hierarchy only; the example-level semantic mapping remains open.**
