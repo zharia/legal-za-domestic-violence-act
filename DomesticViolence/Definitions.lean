@@ -1190,13 +1190,45 @@ def ResidualConductQualifies (f : ResidualConductFacts) : Prop :=
   f.intimidatingThreateningAbusiveDegradingOffensiveOrHumiliating ∧
   f.directedAtComplainant ∧ f.harmOrReasonableBeliefOfHarm
 
-/-- Intimidation additionally contains the statutory compulsion/abstention intent. -/
+/-- The four intimidation paragraphs are alternatives. The electronic
+communication and fear conditions are confined to paragraph (d); the final
+lawful-conduct compulsion intent qualifies every route. -/
+inductive IntimidationRoute
+  | physicalViolence (target : Person) (violenceOccurs : Prop)
+  | propertyDamage (propertyOwner : Person) (damageOccurs : Prop)
+  | threatOfPhysicalViolence (target : Person) (threatOccurs : Prop)
+  | threatOfPropertyDamage (propertyOwner : Person) (threatOccurs : Prop)
+  | deprivationOfLiberty (target : Person) (deprivationOccurs : Prop)
+  | threatOfLibertyDeprivation (target : Person) (threatOccurs : Prop)
+  | electronicThreatOfPhysicalViolence
+      (target : Person) (conveyedElectronically : Prop)
+      (inducesFearInComplainant : Prop)
+  | electronicThreatOfPropertyDamage
+      (propertyOwner : Person) (conveyedElectronically : Prop)
+      (inducesFearInComplainant : Prop)
+
+def IntimidationRouteQualifies (route : IntimidationRoute) : Prop :=
+  match route with
+  | .physicalViolence _ violence => violence
+  | .propertyDamage _ damage => damage
+  | .threatOfPhysicalViolence _ threat => threat
+  | .threatOfPropertyDamage _ threat => threat
+  | .deprivationOfLiberty _ deprivation => deprivation
+  | .threatOfLibertyDeprivation _ threat => threat
+  | .electronicThreatOfPhysicalViolence _ electronic fear =>
+      electronic ∧ fear
+  | .electronicThreatOfPropertyDamage _ electronic fear =>
+      electronic ∧ fear
+
+/-- The route target may be the complainant or another person, as the
+statutory text expressly provides. The paragraph (d) fear condition is
+specifically fear induced in the complainant. -/
 structure IntimidationFacts where
-  specifiedThreatOrViolenceOrLibertyDeprivation : Prop
+  route : IntimidationRoute
   intentToCompelLawfulActOrAbstention : Prop
 
 def IntimidationQualifies (f : IntimidationFacts) : Prop :=
-  f.specifiedThreatOrViolenceOrLibertyDeprivation ∧
+  IntimidationRouteQualifies f.route ∧
   f.intentToCompelLawfulActOrAbstention
 
 /-- The four enacted related-person-abuse routes in section 1(1). -/
