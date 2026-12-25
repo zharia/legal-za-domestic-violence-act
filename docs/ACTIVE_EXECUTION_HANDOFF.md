@@ -1418,3 +1418,8 @@ Continue with the remaining s 5B(11)(a) evidence: paired Form 19/Regulation 17 a
 ## Response-time provenance refinement — 25 December 2026 (verification pending)
 
 Renamed the failure-assessment proposition to `requiredInformationFurnishedWithinApplicablePeriod`. Form 18 source evidence now records filing date/time, court-record copies and a separate response-date court-day calendar. `Section5BProviderResponseTimelinessLinked` requires the response calendar to use the same service-date anchor and to agree with the applicable five-day/valid-extension ten-day limit. The new late-response regression retains a Form 18 artifact on day six without treating it as timely. Code head `d63705ff870be9b90a29b24f76b47a70d51559f0`; exact-head CI pending. Next: join Form 19/Form 22 source records so an extended deadline is not accepted from abstract identity/boolean fields alone.
+
+
+### Response-time provenance proof correction — 25 December 2026
+
+Run [51853926174](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51853926174) passed the aggregate module build but failed model inventory because the calendar-validity theorem did not match the unfolded fixture expression, and the composite source proof was not reusable. Added named Form 18 source-link and response-timeliness theorems; unfolded the calendar fixture in the validity hypothesis; reused the source-link theorem in the composite. Code head `e69e14d71308d9f15261b72b50210091485a06ee`; exact-head CI [51854233211](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51854233211) queued.
