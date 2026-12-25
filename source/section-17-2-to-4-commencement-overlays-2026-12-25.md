@@ -85,3 +85,8 @@ The regression examples had the same comment-delimiter collision as the model do
 ## Section 17(1) penalty selector verification — accepted
 
 Exact-head full CI [51760269322](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51760269322) passed for code head `c31b3652fbdf104b4840f074db2ee3d48b0398a2`, including the full Lean build and executable model inventory. This accepts the offence-class/conviction-history penalty selector and regressions for all four s 17(1) offence classes across first and repeat convictions.
+
+
+## Section 17(4) adult-reporter identity composition
+
+Added `Section17VersionedAdultReportingOffenceIdentityFacts`. It joins the 14 April 2023 commencement gate, the full s 2B(4) failure predicate, and the same identified adult reporter whose age meets the statutory threshold. Projection theorems expose both the complete failure predicate and the reporter identity. Regressions accept an adult reporter with a matching identity and reject both an identity mismatch and an under-18 reporter. Exact-head CI pending.
