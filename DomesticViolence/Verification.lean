@@ -5504,15 +5504,28 @@ example (f : Section6AImplementationFacts)
     Section6ARepositoryDutySatisfied f.repositoryDuty :=
   section6a_commenced_requires_repository_establishment f h
 
-/-- Section 6A(2): an administrator appointment/designation must meet the
-fit-and-proper standard and all four statutory assessment criteria. -/
+/-- Section 6A(2)(a): compliance requires the appointment/designation
+itself, a fit-and-proper person, and due regard to all four statutory
+assessment criteria. -/
 example (f : Section6AAdministratorAppointmentFacts)
-    (hAppointed : f.appointedOrDesignated)
     (h : Section6AAdministratorAppointmentCompliant f) :
-    f.fitAndProper ∧ f.relevantExpertiseConsidered ∧
-      f.experienceConsidered ∧ f.conscientiousnessConsidered ∧
-      f.integrityConsidered :=
-  h hAppointed
+    f.appointedOrDesignated ∧ f.fitAndProper ∧
+      f.relevantExpertiseConsidered ∧ f.experienceConsidered ∧
+      f.conscientiousnessConsidered ∧ f.integrityConsidered := h
+
+/-- A commenced implementation cannot be compliant if the Director-General
+has not appointed or designated an administrator. -/
+example (f : Section6AImplementationFacts)
+    (hMissing : ¬ f.administratorAppointment.appointedOrDesignated) :
+    ¬ Section6AImplementationCompliant .commenced f :=
+  section6a_commenced_rejects_missing_administrator_appointment f hMissing
+
+/-- A compliant commenced implementation entails an actual appointment
+or designation, not merely a compliant hypothetical candidate. -/
+example (f : Section6AImplementationFacts)
+    (h : Section6AImplementationCompliant .commenced f) :
+    f.administratorAppointment.appointedOrDesignated :=
+  section6a_commenced_requires_administrator_appointment f h
 
 /-- Section 6A(3): directives require consultation with both the repository
 administrator and Information Regulator and coverage of all ten subjects. -/
