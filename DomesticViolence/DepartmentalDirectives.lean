@@ -782,13 +782,113 @@ def Section18BOperationalContentComplete (f : Section18BOperationalContent) : Pr
   Section18BDisciplineComplete f.discipline
 
 
+/-! ## Section 18B(1) — directive subject-matter and statutory-purpose boundary
+
+The five issuing Directors-General do not have an unbounded directive
+mandate. Subsection (1) confines the subject matter to matters reasonably
+necessary or expedient for functionaries and other relevant persons dealing
+with domestic-violence incidents, to achieve the objects of the Act. These
+open-textured evaluations remain explicit inputs rather than being replaced
+by an invented checklist of permissible policy content. -/
+
+structure Section18BDirectivePurpose where
+  directiveSetIdentity : Nat
+  mattersReasonablyNecessaryOrExpedient : Prop
+  forFunctionariesOrOtherRelevantPersons : Prop
+  concernsDealingWithDomesticViolenceIncidents : Prop
+  directedToAchieveObjectsOfAct : Prop
+
+def Section18BDirectivePurposeComplete
+    (purpose : Section18BDirectivePurpose) : Prop :=
+  purpose.mattersReasonablyNecessaryOrExpedient ∧
+    purpose.forFunctionariesOrOtherRelevantPersons ∧
+    purpose.concernsDealingWithDomesticViolenceIncidents ∧
+    purpose.directedToAchieveObjectsOfAct
+
+def Section18BDirectivePurposeLinkedComplete
+    (purpose : Section18BDirectivePurpose) (directiveSetIdentity : Nat) : Prop :=
+  Section18BDirectivePurposeComplete purpose ∧
+    purpose.directiveSetIdentity = directiveSetIdentity
+
+theorem section18b_directive_purpose_requires_reasonable_necessity_or_expediency
+    (purpose : Section18BDirectivePurpose)
+    (h : Section18BDirectivePurposeComplete purpose) :
+    purpose.mattersReasonablyNecessaryOrExpedient := h.1
+
+theorem section18b_directive_purpose_requires_act_object_alignment
+    (purpose : Section18BDirectivePurpose)
+    (h : Section18BDirectivePurposeComplete purpose) :
+    purpose.directedToAchieveObjectsOfAct := h.2.2.2
+
 /-! ## Section 18B — integrated directive compliance
 
-Issuer identity, consultation and prescribed directive content are not
-independent alternative routes. They must concern the same directive set
-and the same lifecycle evidence. -/
+Issuer identity, consultation, statutory purpose and prescribed directive
+content are not independent alternative routes. They must concern the same
+directive set and the same lifecycle evidence. -/
 
 structure Section18BFullDirectiveComplianceLink where
+  issuanceIdentity : Section18BJointIssuanceIdentityLink
+  consultationIdentity : Section18BConsultationIdentityLink
+  purpose : Section18BDirectivePurpose
+  operationalContent : Section18BOperationalContent
+
+def Section18BFullDirectiveCompliant
+    (link : Section18BFullDirectiveComplianceLink) : Prop :=
+  Section18BJointIssuanceIdentityLinkedCompliant link.issuanceIdentity ∧
+    Section18BConsultationIdentityLinkedCompliant link.consultationIdentity ∧
+    link.consultationIdentity.jointDirectiveSetIdentity =
+      link.issuanceIdentity.jointDirectiveSetIdentity ∧
+    link.consultationIdentity.instrumentEvidence =
+      link.issuanceIdentity.lifecycleEvidence ∧
+    Section18BDirectivePurposeLinkedComplete link.purpose
+      link.issuanceIdentity.jointDirectiveSetIdentity ∧
+    link.operationalContent.directiveSetIdentity =
+      link.issuanceIdentity.jointDirectiveSetIdentity ∧
+    Section18BOperationalContentComplete link.operationalContent
+
+theorem section18b_full_directive_requires_same_joint_set
+    (link : Section18BFullDirectiveComplianceLink)
+    (h : Section18BFullDirectiveCompliant link) :
+    link.consultationIdentity.jointDirectiveSetIdentity =
+      link.issuanceIdentity.jointDirectiveSetIdentity :=
+  h.2.2.1
+
+theorem section18b_full_directive_requires_same_lifecycle_evidence
+    (link : Section18BFullDirectiveComplianceLink)
+    (h : Section18BFullDirectiveCompliant link) :
+    link.consultationIdentity.instrumentEvidence =
+      link.issuanceIdentity.lifecycleEvidence :=
+  h.2.2.2.1
+
+theorem section18b_full_directive_requires_purpose_same_joint_set
+    (link : Section18BFullDirectiveComplianceLink)
+    (h : Section18BFullDirectiveCompliant link) :
+    link.purpose.directiveSetIdentity =
+      link.issuanceIdentity.jointDirectiveSetIdentity :=
+  h.2.2.2.2.1.2
+
+theorem section18b_full_directive_requires_statutory_purpose
+    (link : Section18BFullDirectiveComplianceLink)
+    (h : Section18BFullDirectiveCompliant link) :
+    Section18BDirectivePurposeComplete link.purpose :=
+  h.2.2.2.2.1.1
+
+theorem section18b_full_directive_requires_content_same_joint_set
+    (link : Section18BFullDirectiveComplianceLink)
+    (h : Section18BFullDirectiveCompliant link) :
+    link.operationalContent.directiveSetIdentity =
+      link.issuanceIdentity.jointDirectiveSetIdentity :=
+  h.2.2.2.2.2.1
+
+theorem section18b_full_directive_requires_operational_content
+    (link : Section18BFullDirectiveComplianceLink)
+    (h : Section18BFullDirectiveCompliant link) :
+    Section18BOperationalContentComplete link.operationalContent :=
+  h.2.2.2.2.2.2
+
+theorem complete_section18b_operational_content_covers_discipline
+    (f : Section18BOperationalContent) (h : Section18BOperationalContentComplete f) :
+    Section18BDisciplineComplete f.discipline := h.2.2.2.2.2.2
   issuanceIdentity : Section18BJointIssuanceIdentityLink
   consultationIdentity : Section18BConsultationIdentityLink
   operationalContent : Section18BOperationalContent

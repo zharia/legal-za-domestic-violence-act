@@ -2585,3 +2585,7 @@ The first disciplinary-route CI run exposed a record-shape omission: the operati
 ## Section 18B(3) disciplinary route proof migration — 25 December 2026
 
 The route-record wrapper is now in place. The first follow-up inventory identified residual verification fixtures from the former two-field structure and a finite-list membership goal not reduced by the prior simp set. The full-directive negative fixture now supplies the typed functionary/person routes; integrated proof lists explicitly unfold the required actor-class inventory, and the positive route proof evaluates the finite record. No disciplinary requirement was removed. Exact-head full CI pending.
+
+## Section 18B(1) — directive subject-matter and purpose boundary (25 December 2026)
+
+The integrated directive model now requires four cumulative s 18B(1) components: reasonable necessity/expediency, for functionaries or other relevant persons, concerning their dealing with domestic-violence incidents, and directed to achieving the Act's objects. The purpose record must share the joint directive-set identity already used for issuance, consultation and operational content. Open-textured assessments remain explicit inputs. Positive/negative regressions cover missing limbs and mismatched directive-set identity. Exact-head full CI pending. Source: `source/section-18b-1-directive-purpose-boundary-2026-12-25.md`.

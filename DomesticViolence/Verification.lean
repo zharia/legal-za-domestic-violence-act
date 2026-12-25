@@ -13382,11 +13382,19 @@ def section18bTestFullDirectiveComplianceLink :
     Section18BFullDirectiveComplianceLink :=
   { issuanceIdentity := section18bTestJointIssuanceIdentityLink
     consultationIdentity := section18bTestConsultationIdentityLink
+    purpose := {
+      directiveSetIdentity := 1800
+      mattersReasonablyNecessaryOrExpedient := True
+      forFunctionariesOrOtherRelevantPersons := True
+      concernsDealingWithDomesticViolenceIncidents := True
+      directedToAchieveObjectsOfAct := True }
     operationalContent := section18bTestOperationalContent }
 
 example : Section18BFullDirectiveCompliant
     section18bTestFullDirectiveComplianceLink := by
   simp [Section18BFullDirectiveCompliant,
+    Section18BDirectivePurposeLinkedComplete,
+    Section18BDirectivePurposeComplete,
     Section18BJointIssuanceIdentityLinkedCompliant,
     Section18BConsultationIdentityLinkedCompliant,
     Section18BInstrumentLifecycleEstablished,
@@ -13420,6 +13428,53 @@ example : Section18BFullDirectiveCompliant
     section18bTestCabinetConsultationRecord,
     section18bTestAdditionalOfficeConsultationRecord]
 
+/-- The section 18B(1) purpose boundary is cumulative: all four
+statutory subject-matter and purpose limbs are required. -/
+example : ¬ Section18BDirectivePurposeComplete {
+    directiveSetIdentity := 1800
+    mattersReasonablyNecessaryOrExpedient := False
+    forFunctionariesOrOtherRelevantPersons := True
+    concernsDealingWithDomesticViolenceIncidents := True
+    directedToAchieveObjectsOfAct := True } := by
+  simp [Section18BDirectivePurposeComplete]
+
+example : ¬ Section18BDirectivePurposeComplete {
+    directiveSetIdentity := 1800
+    mattersReasonablyNecessaryOrExpedient := True
+    forFunctionariesOrOtherRelevantPersons := True
+    concernsDealingWithDomesticViolenceIncidents := True
+    directedToAchieveObjectsOfAct := False } := by
+  simp [Section18BDirectivePurposeComplete]
+
+/-- Purpose evidence for a different directive set cannot be borrowed
+to satisfy the integrated subsection (1)–(4) model. -/
+def section18bTestPurposeForDifferentDirectiveSet :
+    Section18BFullDirectiveComplianceLink :=
+  { section18bTestFullDirectiveComplianceLink with
+    purpose := {
+      section18bTestFullDirectiveComplianceLink.purpose with
+      directiveSetIdentity := 1801 } }
+
+example : ¬ Section18BFullDirectiveCompliant
+    section18bTestPurposeForDifferentDirectiveSet := by
+  simp [Section18BFullDirectiveCompliant,
+    Section18BJointIssuanceIdentityLinkedCompliant,
+    Section18BConsultationIdentityLinkedCompliant,
+    Section18BInstrumentLifecycleEstablished,
+    Section18BDepartmentIssuedInEvidence,
+    Section18BCabinetConsultationCoverageComplete,
+    Section18BAdditionalOfficeConsultationCoverageComplete,
+    Section18BDirectivePurposeLinkedComplete,
+    Section18BDirectivePurposeComplete,
+    section18bTestPurposeForDifferentDirectiveSet,
+    section18bTestFullDirectiveComplianceLink,
+    section18bTestJointIssuanceIdentityLink,
+    section18bTestConsultationIdentityLink,
+    section18bTestOperationalContent,
+    section18bTestIssuer,
+    section18bTestCabinetConsultationRecord,
+    section18bTestAdditionalOfficeConsultationRecord]
+
 def section18bTestConsultationForDifferentDirectiveSet :
     Section18BFullDirectiveComplianceLink :=
   { section18bTestFullDirectiveComplianceLink with
@@ -13430,6 +13485,8 @@ def section18bTestConsultationForDifferentDirectiveSet :
 example : ¬ Section18BFullDirectiveCompliant
     section18bTestConsultationForDifferentDirectiveSet := by
   simp [Section18BFullDirectiveCompliant,
+    Section18BDirectivePurposeLinkedComplete,
+    Section18BDirectivePurposeComplete,
     Section18BJointIssuanceIdentityLinkedCompliant,
     Section18BConsultationIdentityLinkedCompliant,
     Section18BInstrumentLifecycleEstablished,
@@ -13477,6 +13534,8 @@ def section18bTestContentForDifferentDirectiveSet :
 example : ¬ Section18BFullDirectiveCompliant
     section18bTestContentForDifferentDirectiveSet := by
   simp [Section18BFullDirectiveCompliant,
+    Section18BDirectivePurposeLinkedComplete,
+    Section18BDirectivePurposeComplete,
     Section18BJointIssuanceIdentityLinkedCompliant,
     Section18BConsultationIdentityLinkedCompliant,
     Section18BInstrumentLifecycleEstablished,
@@ -13524,6 +13583,8 @@ def section18bTestIncompleteFullDirectiveContent :
 example : ¬ Section18BFullDirectiveCompliant
     section18bTestIncompleteFullDirectiveContent := by
   simp [Section18BFullDirectiveCompliant,
+    Section18BDirectivePurposeLinkedComplete,
+    Section18BDirectivePurposeComplete,
     Section18BJointIssuanceIdentityLinkedCompliant,
     Section18BConsultationIdentityLinkedCompliant,
     Section18BInstrumentLifecycleEstablished,
