@@ -53,7 +53,7 @@ The first executable inventory found that the complaint-route coverage predicate
 
 ## Executable data refinement — 25 December 2026
 
-The next CI run showed that List.Forall over proposition-valued route fields still lacked a decidable instance for the executable inventory. The two route-evidence fields are now Bool values, and the acceptance predicate requires each to equal true. This keeps the route inventory finite and executable while distinguishing the presence of documentary evidence from a proof of the real-world fact. No new substantive statutory criterion has been introduced. Exact-head full CI pending.
+The next CI run showed that List.Forall over proposition-valued route fields still lacked a decidable instance for the executable inventory. The two route-evidence fields are now Bool values, and the acceptance predicate requires each to equal true. This keeps the route inventory finite and executable while distinguishing the presence of documentary evidence from a proof of the real-world fact. No new substantive statutory criterion has been introduced. **Status:** Accepted; exact-head full CI passed in [run 51695444869](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51695444869) for code head `ec5482e694d2f740cd22dc6dcd47c6f295cc9b74`.
 
 ## Executable predicate correction — 25 December 2026
 

@@ -19,4 +19,4 @@ The numeric identity remains a correlation token, not authentication. This refin
 
 ## Verification
 
-Exact-head full CI pending.
+**Status:** Accepted; exact-head full CI passed in [run 51695444869](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51695444869) for code head `ec5482e694d2f740cd22dc6dcd47c6f295cc9b74`.

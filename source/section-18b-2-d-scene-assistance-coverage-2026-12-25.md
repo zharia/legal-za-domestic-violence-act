@@ -24,7 +24,7 @@ The model concerns the contents required of directives, not proof that a respond
 
 ## Verification
 
-Exact-head full CI pending.
+**Status:** Accepted; exact-head full CI passed in [run 51696027034](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51696027034) for code head `031587fd94e7e69eac102558726f447b580f035e`.
 
 ## Executable simplification-set completion — 25 December 2026
 
