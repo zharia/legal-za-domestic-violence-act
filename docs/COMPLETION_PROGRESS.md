@@ -14,7 +14,7 @@ Both arrest routes now require `OpenTexturedEvidenceBasis.Supported` for their r
 
 This is an evidence-support control over the formal record, not a closed legal definition of reasonableness. Human assessment and independent legal review remain necessary.
 
-The first full CI attempt compiled the changed module but the executable inventory caught stale conjunction projections in two proof theorems; those proofs were rewritten with explicit `rcases` destructuring in commit `a1406f3beed3a2a2ec96a83e65d503917ce3eaa6`. The first attempt is a failure, not an acceptance. Corrected exact-head full CI pending.
+The first full CI attempt exposed stale conjunction projections in the module theorems; those were rewritten with explicit `rcases` destructuring in commit `a1406f3beed3a2a2ec96a83e65d503917ce3eaa6`. The next executable-inventory run then exposed two older Verification projections that still expected the former shorter result shape. Those examples now expose the supported-basis component in commit `9560d11a52c45f158481dbf9ac8fba45cc688edd`. Both failures are recorded as failures, not acceptances. Corrected exact-head full CI pending.
 
 Source note: `source/section-3-assistance-arrest-actor-continuity-2026-12-25.md`. Exact-head full CI pending.
 
