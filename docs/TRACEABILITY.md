@@ -3056,3 +3056,5 @@ Regulation 24 alternative-service source predicate now binds to the Regulation 2
 Regulation 24 Form 41 and Form 42 source document identities are explicitly bound to the alternative request and court-order identities. Exact-head verification pending.
 
 Regulation 24 Form 41/Form 42 source tests now cover both artifact/court-record identity and the underlying request/order document identity. Exact-head verification pending.
+
+Regulation 24 source provenance accepted at `aa62a7d692d59166826c615f2501ab9d6f3a5db7` (CI [51859049698](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51859049698)). This covers party-specific Form 31/Form 32 service and Form 40/41/42 alternative-service evidence. The Regulation 24(5) capture-timing textual issue remains open. Regulation 25 source evidence now maps Form 33 warrant, protection order, ICMS capture, repository upload and chosen-station police submission; exact-head CI pending.
