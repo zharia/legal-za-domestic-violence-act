@@ -37,3 +37,14 @@ Added projection and negative regression theorems for incident continuity. These
 **Primary source:** Act 116 of 1998, s 3(1)–(3), as substituted by Act 14 of 2021 s 5, effective 14 April 2023. The official Justice consolidation states the separate discretionary and mandatory arrest thresholds and the subsection (3) cross-reference to a peace officer contemplated in either route. See https://justice.gov.za/legislation/acts/1998-116.pdf and https://www.justice.gov.za/legislation/acts/2021-014.pdf.
 
 **Verification status:** code changes committed directly to `main`; exact-head full CI must pass before acceptance.
+
+
+## Follow-on audit — supported arrest assessments (25 December 2026)
+
+A further review of the section 3(1) and (2) predicates found that each required the correct decision-maker and a positive reasonable-suspicion/belief assertion, but neither required the associated evidential basis to be supported. The generic assessment types distinguish a bare determination from a supported determination; section 3A already consumes both. The omission allowed a record with no identified evidence source, no facts available at the decision and no relevant-factor consideration to satisfy either arrest threshold merely by setting the result proposition to true.
+
+The discretionary and mandatory arrest predicates now additionally require `OpenTexturedEvidenceBasis.Supported` for their respective assessments. This requires an identified source, facts available at the decision and consideration of relevant factors. It does **not** require the `reasonsRecorded` field: that field is not part of the shared `Supported` predicate, and no separate statutory reasons-recording duty is inferred here. The two arrest routes remain distinct and retain their different thresholds and offence classes.
+
+Added negative regressions for unsupported positive suspicion and unsupported positive belief, and strengthened the projection theorems to expose the basis condition. This is an evidential-support invariant for the formal record, not a judicially settled definition of reasonable suspicion or reasonable grounds. The open-textured legal standard remains a human/legal assessment.
+
+**Verification:** exact-head CI pending for the assessment-support increment.
