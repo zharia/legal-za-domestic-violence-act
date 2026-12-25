@@ -22,4 +22,4 @@ The scene-assistance content is complete only when its affected-child class defi
 
 ## Verification
 
-Exact-head full CI pending.
+**Status:** Accepted; exact-head full CI passed in [run 51697992305](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51697992305) for code head `770f74bb971478c71ec8063e68f441713205607e`.

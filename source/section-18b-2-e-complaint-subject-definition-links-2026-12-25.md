@@ -24,4 +24,4 @@ The complaint-institution route inventory and its no-distinct-institution rule r
 
 ## Verification
 
-Exact-head full CI pending.
+**Status:** Accepted; exact-head full CI passed in [run 51697574325](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51697574325) for code head `8e6ec22091fbf91e051c930e2c7a70bf6f306221`.
