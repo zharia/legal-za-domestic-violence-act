@@ -2,7 +2,7 @@
 
 Both section 3 arrest routes now require a supported evidential basis in addition to the statutory positive assessment and correct peace-officer decision-maker. Unsupported positive suspicion or belief assertions are rejected. The discretionary and mandatory routes remain distinct; no separate duty to record reasons is inferred.
 
-Source note: [section 3 assistance/arrest actor and incident continuity](source/section-3-assistance-arrest-actor-continuity-2026-12-25.md). Exact-head full CI pending.
+Source note: [section 3 assistance/arrest actor and incident continuity](source/section-3-assistance-arrest-actor-continuity-2026-12-25.md). Exact-head full CI passed for the incident-continuity and supported-assessment implementation at code head `5de82047ea8e3a49839bee660bc175081b8dde2c` ([run 51775102401](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51775102401)); explicit missing-token regressions are a subsequent test-only increment with CI pending.
 
 
 
