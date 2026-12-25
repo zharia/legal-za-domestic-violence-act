@@ -1,0 +1,49 @@
+# Section 1 “court” — identified operative consumer closure
+
+**Date:** 25 December 2026  
+**Gate:** A5 — section 1 defined-term-to-operative-use reconciliation  
+**DVA anchor:** s 1(1), definition of “court”.  
+**Comparison snapshot:** `source/domestic-violence-act-116-of-1998.md`, consolidated text dated 3 April 2024.  
+**Discovery map:** `source/section-1-defined-term-textual-use-inventory.md`.
+
+## 1. Scope and method
+
+The comparison snapshot records literal “court” hits in ss 4, 4A, 5, 5A, 5B, 5C, 6–13, 15, 16, 18A and the Schedule. Each candidate was classified as an operative DVA-defined court use, a different defined actor term, a statutory title, or text belonging to an external enactment amended by the Schedule. A literal hit alone does not establish that the DVA definition governs the occurrence.
+
+## 2. Operative DVA uses and links
+
+The identified operative DVA court uses in the snapshot are now linked to `CourtQualification` / `IsDvaCourt` and, where relevant, to same-court identity continuity:
+
+| DVA provision | Link | Bounded effect |
+|---|---|---|
+| s 4(1) | `Section4CourtDefinitionLink` | Application-receiving court and district qualification. |
+| s 4A(1)(b), (4)–(6) | `Section4ACourtDefinitionLink` | Application court qualification; any issued-notice decision must use the same court. |
+| s 5(1)–(2) | `Section5CourtDefinitionLink` | Application consideration and interim-order decision court. |
+| s 5A(1)–(2)(b) | `Section5ACourtDefinitionLink` | Subpoena and warning powers. |
+| s 5B(1)(a)–(b) | `Section5BCourtDefinitionLink` | Adjournment and provider-direction powers. |
+| s 5C(1)–(3) | `Section5CCourtDefinitionLink` | Existing-order inquiry, consolidation and related judicial decisions. |
+| s 6(1)–(4) | `Section6FinalOrderCourtDefinitionLink` | Final-order, hearing, extension/discharge and protected-questioning decisions. |
+| s 7(1)–(2) | `Section7CourtDefinitionLink` | Prohibition and additional-condition powers. |
+| s 8(1) | `Section8WarrantCourtDefinitionLink` | Warrant authorisation/suspension. |
+| s 9(1), (3) | `Section9CourtDefinitionLink` | Seizure, custody-period and return decisions. |
+| s 10(1)(a) | `Section10CourtDefinitionLink` | Variation/set-aside application court. |
+| s 11(1)(a), (2)(b) | `Section11AttendanceCourtDefinitionLink`; `Section11CourtRestrictionDefinitionLink` | Discretionary attendance/exclusion and publication-restriction powers. |
+| s 12(1)–(3) | `Section12VersionedCourtDefinitionLink` | Date-sensitive territorial-jurisdiction court, with district continuity. |
+| s 13(1)(c) | `Section13AlternativeServiceJudicialLink` | Court-authorised alternative service. |
+| s 15(1)–(2) | `Section15DiscretionaryCostsCourtLink`; `Section15MandatoryCostsCourtLink` | Discretionary and final-order mandatory costs powers. |
+
+The links preserve the distinct statutory triggers and independent conditions: qualification as a DVA court does not itself prove territorial jurisdiction, the merits of an application, evidential sufficiency or the appropriateness of a discretionary order. Court IDs are model correlation tokens, not real-world authentication.
+
+## 3. Non-operative or different-scope hits
+
+- **Section 16:** the literal hit is in the title “Magistrates' Courts Act” within the provision applying external appeal/review enactments. It is not a separate operative use of the DVA-defined term “court”.
+- **Section 18A:** “clerks of court” is the actor description governed by the separate DVA definition “clerk of the court”. It is not an additional judicial decision-maker use. The clerk qualification is modelled separately through `IsDvaClerkOfCourt` and the s 18A/R.3282 links.
+- **Schedule:** the “court” occurrences are within amendments to the Protection from Harassment Act and Superior Courts Act. They operate as text of those amended enactments, not as a DVA judicial-power consumer. No DVA court qualification is imported into the external Acts by this inventory.
+
+## 4. Combined verification
+
+Exact-head full CI [51825814800](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51825814800) passed for code head `b06285fda89566095714b88adfee802f5e5e7518`, including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. This combined head includes the section 4A link and the other listed court-definition consumer links.
+
+## 5. Disposition and limits
+
+**A5 disposition — RESOLVED for the identified operative DVA “court” consumers in the 3 April 2024 comparison snapshot.** The s 16, s 18A and Schedule hits are classified as described above, not left as unexplained gaps. This does not certify that the 3 April 2024 comparison text is a complete authoritative current consolidation, close A1/B1 source verification, resolve incorporated-law versioning, or complete A5 for the other 51 defined terms. Later amendments, additional primary-source discoveries and independent South African legal review remain outside this bounded closure.
