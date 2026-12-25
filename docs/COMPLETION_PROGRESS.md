@@ -7132,3 +7132,8 @@ Completed the remaining two direct source integrations:
 - **s 5B(1)(b) direction-information affidavit:** `Section5BDirectionInformationAffidavitSourceLinked` composes the disclosure-infrastructure gateway and prescribed direction/service record with the section 4 application, provider, affidavit artifact and deponent identities.
 
 Positive and negative cross-model regressions have been added for both routes. Together with the earlier Form 24 and Form 25/26 work, all four s 5B(11)(b) affidavit routes now have explicit source-join predicates in Lean. This is implementation status only: exact-head CI and executable verification remain outstanding, so the increment is not accepted as verified. U-028 remains open.
+
+
+### Source-join completion detail — 25 December 2026
+
+The four route-specific source joins are now implemented in Lean and exercised by positive/negative regression examples. The s 5B(1)(b) direction fixture was aligned to the same application, prescribed direction, service event and provider identifiers carried by its source bundle. The s 5B(3)(b) application/decision source record now carries application affidavit artefact/deponent and service-event identity continuity. These are implementation claims only; no exact-head CI run has yet been observed for this combined head.
