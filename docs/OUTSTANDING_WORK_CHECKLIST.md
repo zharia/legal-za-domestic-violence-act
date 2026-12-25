@@ -2943,3 +2943,8 @@ The `.olderPerson` recipient route now requires an `OlderPersonStatus` with `qua
 ## A5 — Section 1 court definition → section 4A application and notice decision (25 December 2026)
 
 `Section4ACourtDefinitionLink` requires the application court to match a `CourtQualification` satisfying `IsDvaCourt`; if a safety-monitoring notice is issued, its decision court must match the same application court. A no-notice outcome does not invent a decision event, and territorial jurisdiction remains a separate predicate. Positive/negative regressions cover same court, non-DVA court, identity mismatch, decision-court substitution and no-notice boundary. **Accepted:** exact-head full CI [51825814800](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51825814800) passed for code head `b06285fda89566095714b88adfee802f5e5e7518`, including executable model inventory. U-104 closed.
+
+
+## U-028 — Section 5B provider application/decision identity continuity (25 December 2026)
+
+`Section5BProviderApplicationDecisionIdentityLink` now correlates direction, completed service, provider application and court decision using shared direction/provider/application identity tokens. Typed application-kind/outcome constructors prevent extension/cancellation cross-labeling. Positive extension and negative identity/kind regressions added. Exact-head CI pending. Remaining: cancellation/refusal regressions, ordinary-court-day arithmetic, provenance and complete subsection/form/provider-list/service/costs scenario audit. Source: `source/section-5b-provider-application-decision-identity-link-2026-12-25.md`.
