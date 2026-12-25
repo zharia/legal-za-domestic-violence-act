@@ -2667,3 +2667,8 @@ Exact-head full CI [51760592626](https://github.com/zharia/legal-za-domestic-vio
 Added an identity-complete s 17(4) wrapper joining commencement, the full s 2B(4) failure predicate and the same qualified adult reporter. Tests reject identity mismatch and an under-18 reporter. Exact-head CI pending.
 
 Added an identity-complete s 17(2) route joining the charged witness, subpoena/warning subject and failure-event subject. Positive and identity-mismatch regressions added. Exact-head CI pending.
+
+
+## Section 17(4) adult-reporter identity route — accepted
+
+Exact-head full CI [51761330427](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51761330427) passed for code head `7d89cb1a07a09a66721bf9ee3197328ee0c40d85`, including the full Lean build and executable model inventory. The s 17(4) identity-complete route therefore has accepted positive same-identity, identity-mismatch and under-18 reporter regressions.
