@@ -7084,3 +7084,12 @@ Exact-head full CI [51841783359](https://github.com/zharia/legal-za-domestic-vio
 
 
 **Form 23 original-term identity accepted:** exact-head full CI [51841783359](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51841783359) passed for code head `38aa984a68e7cffc2530a03fe4bc15b63fada6fe`, including executable model inventory. The composite now binds Form 23's communication and removal-instruction identities to the Act-side original order, while Form 27 separately binds its operative variation terms. The next tranche is documentary provenance/authenticity across the four s 5B(11) offence routes and the remaining source/form/service/provider-list/costs scenario audit.
+
+
+## 25 December 2026 — s 5B(11)(b) affidavit documentary provenance
+
+Added a route-specific `Section5BFalseAffidavitRouteContext` sum and `Section5BFalseAffidavitDocumentIdentityLink` in `DomesticViolence/Section5BServiceTiming.lean`. It distinguishes the four statutory affidavit contexts and binds the affidavit identity across its court-record and route-context references; binds deponent to actor and actor to provider/employee; and records prescribed-form and oath/affirmation provenance. The s 5B(6)(c) branch additionally requires the affidavit to form part of the proceedings record, the express condition in that paragraph.
+
+The s 17(3) false-affidavit projection now consumes the document-identity link rather than the bare route/falsity assessment. Material falsity and authenticity are not proved by identity matching. Positive examples cover all four routes; negatives cover affidavit identity mismatch, route-context substitution and missing record inclusion for s 5B(6)(c). Source note: `source/section-5b-11-documentary-provenance-audit-2026-12-25.md`.
+
+Exact-head full CI [51842452736](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51842452736) is queued for code head `d96542d304e06dbb33669396c04636cbe2984a15`; acceptance pending.
