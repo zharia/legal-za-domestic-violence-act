@@ -21,7 +21,7 @@ The subsection (6)(c) additional-evidence affidavit remains distinct from the pr
 
 ## Regressions
 
-Positive cases cover all four specified affidavit routes; a negative case rejects a statement that is not false in a material respect. Exact-head full CI is pending.
+Positive cases cover all four specified affidavit routes; a negative case rejects a statement that is not false in a material respect. Exact-head full CI passed for code head `4c2f7f93f39f227ee3382df8330fa62e16968b72` in [run 51834564323](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51834564323), including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
 
 ## Boundaries
 
