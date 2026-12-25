@@ -12561,6 +12561,26 @@ example : ¬ IntimidationQualifies
   simp [IntimidationQualifies, IntimidationRouteQualifies]
 
 
+
+/-- A physical-abuse fact record for a different complainant cannot be
+transferred to the incident target. -/
+example : ¬ DomesticViolenceDefinitionQualifies
+    { classification := {
+        incident := 6101, actor := 6102, target := 6104,
+        form := .physicalAbuse, harmBasis := .actualHarm },
+      formEvidence := .physicalAbuse {
+        complainantIdentity := 6103,
+        mechanism := .physicalViolence,
+        directedAtComplainant := True,
+        substanceClass := none,
+        substanceAdministrationWithoutConsent := False } } := by
+  simp [DomesticViolenceDefinitionQualifies,
+    DomesticViolenceFormEvidence.form,
+    DomesticViolenceFormEvidence.qualifies,
+    DomesticViolenceFormEvidence.targetMatches,
+    PhysicalAbuseQualifies]
+
+
 end DomesticViolenceAct
 
 
@@ -18876,7 +18896,8 @@ example :
 /-- Physical violence is complainant-directed and has no substance-consent
 condition. -/
 example : PhysicalAbuseQualifies
-    { mechanism := .physicalViolence,
+    { complainantIdentity := 7001,
+      mechanism := .physicalViolence,
       directedAtComplainant := True,
       substanceClass := none,
       substanceAdministrationWithoutConsent := False } := by
@@ -18884,7 +18905,8 @@ example : PhysicalAbuseQualifies
 
 /-- A mechanism directed away from the complainant does not qualify. -/
 example : ¬ PhysicalAbuseQualifies
-    { mechanism := .physicalViolence,
+    { complainantIdentity := 7001,
+      mechanism := .physicalViolence,
       directedAtComplainant := False,
       substanceClass := none,
       substanceAdministrationWithoutConsent := True } := by
@@ -18892,7 +18914,8 @@ example : ¬ PhysicalAbuseQualifies
 
 /-- Attempted administration of a defined drug without consent qualifies. -/
 example : PhysicalAbuseQualifies
-    { mechanism := .attemptedAdministration,
+    { complainantIdentity := 7001,
+      mechanism := .attemptedAdministration,
       directedAtComplainant := True,
       substanceClass := some .drugDefinedByDrugsAndDrugTraffickingAct,
       substanceAdministrationWithoutConsent := True } := by
@@ -18901,7 +18924,8 @@ example : PhysicalAbuseQualifies
 /-- A scheduled substance route is represented only with its statutory
 effect-or-harm qualification and absence of consent. -/
 example : PhysicalAbuseQualifies
-    { mechanism := .threatenedAdministration,
+    { complainantIdentity := 7001,
+      mechanism := .threatenedAdministration,
       directedAtComplainant := True,
       substanceClass := some .scheduledSubstanceAffectingJudgementOrHarmful,
       substanceAdministrationWithoutConsent := True } := by
@@ -18909,7 +18933,8 @@ example : PhysicalAbuseQualifies
 
 /-- Substance administration with consent does not satisfy the definition. -/
 example : ¬ PhysicalAbuseQualifies
-    { mechanism := .threatenedAdministration,
+    { complainantIdentity := 7001,
+      mechanism := .threatenedAdministration,
       directedAtComplainant := True,
       substanceClass := some .harmfulChemicalOrOtherSubstance,
       substanceAdministrationWithoutConsent := False } := by
@@ -18918,7 +18943,8 @@ example : ¬ PhysicalAbuseQualifies
 /-- A substance-administration route without a qualifying substance class
 is insufficient even where consent is absent. -/
 example : ¬ PhysicalAbuseQualifies
-    { mechanism := .nonConsensualHarmfulSubstanceAdministration,
+    { complainantIdentity := 7001,
+      mechanism := .nonConsensualHarmfulSubstanceAdministration,
       directedAtComplainant := True,
       substanceClass := none,
       substanceAdministrationWithoutConsent := True } := by
@@ -18926,7 +18952,8 @@ example : ¬ PhysicalAbuseQualifies
 
 /-- Deprivation qualifies through legal entitlement. -/
 example : EconomicAbuseQualifies
-    { mechanism := .deprivationOfLegallyDueOrNecessaryResources,
+    { complainantIdentity := 7001,
+      mechanism := .deprivationOfLegallyDueOrNecessaryResources,
       deprivationOfResourcesOccurred := True,
       resourcesLegallyDueUnderLaw := True,
       resourcesRequiredOutOfNecessity := False,
@@ -18941,7 +18968,8 @@ example : EconomicAbuseQualifies
 
 /-- Deprivation also qualifies through necessity without legal entitlement. -/
 example : EconomicAbuseQualifies
-    { mechanism := .deprivationOfLegallyDueOrNecessaryResources,
+    { complainantIdentity := 7001,
+      mechanism := .deprivationOfLegallyDueOrNecessaryResources,
       deprivationOfResourcesOccurred := True,
       resourcesLegallyDueUnderLaw := False,
       resourcesRequiredOutOfNecessity := True,
@@ -18956,7 +18984,8 @@ example : EconomicAbuseQualifies
 
 /-- Deprivation without either statutory resource basis is insufficient. -/
 example : ¬ EconomicAbuseQualifies
-    { mechanism := .deprivationOfLegallyDueOrNecessaryResources,
+    { complainantIdentity := 7001,
+      mechanism := .deprivationOfLegallyDueOrNecessaryResources,
       deprivationOfResourcesOccurred := True,
       resourcesLegallyDueUnderLaw := False,
       resourcesRequiredOutOfNecessity := False,
@@ -18971,7 +19000,8 @@ example : ¬ EconomicAbuseQualifies
 
 /-- Disposal of household effects without permission is a qualifying route. -/
 example : EconomicAbuseQualifies
-    { mechanism := .unauthorisedDisposalOfHouseholdEffectsOrOtherPropertyInterest,
+    { complainantIdentity := 7001,
+      mechanism := .unauthorisedDisposalOfHouseholdEffectsOrOtherPropertyInterest,
       deprivationOfResourcesOccurred := False,
       resourcesLegallyDueUnderLaw := False,
       resourcesRequiredOutOfNecessity := False,
@@ -18986,7 +19016,8 @@ example : EconomicAbuseQualifies
 
 /-- Disposal of other property requires the complainant's property interest. -/
 example : EconomicAbuseQualifies
-    { mechanism := .unauthorisedDisposalOfHouseholdEffectsOrOtherPropertyInterest,
+    { complainantIdentity := 7001,
+      mechanism := .unauthorisedDisposalOfHouseholdEffectsOrOtherPropertyInterest,
       deprivationOfResourcesOccurred := False,
       resourcesLegallyDueUnderLaw := False,
       resourcesRequiredOutOfNecessity := False,
@@ -19001,7 +19032,8 @@ example : EconomicAbuseQualifies
 
 /-- Disposal with permission does not satisfy the statutory limb. -/
 example : ¬ EconomicAbuseQualifies
-    { mechanism := .unauthorisedDisposalOfHouseholdEffectsOrOtherPropertyInterest,
+    { complainantIdentity := 7001,
+      mechanism := .unauthorisedDisposalOfHouseholdEffectsOrOtherPropertyInterest,
       deprivationOfResourcesOccurred := False,
       resourcesLegallyDueUnderLaw := False,
       resourcesRequiredOutOfNecessity := False,
@@ -19017,7 +19049,8 @@ example : ¬ EconomicAbuseQualifies
 /-- Unauthorised use of the complainant's financial resources is distinct
 from disposal of property. -/
 example : EconomicAbuseQualifies
-    { mechanism := .unauthorisedUseOfFinancialResources,
+    { complainantIdentity := 7001,
+      mechanism := .unauthorisedUseOfFinancialResources,
       deprivationOfResourcesOccurred := False,
       resourcesLegallyDueUnderLaw := False,
       resourcesRequiredOutOfNecessity := False,
@@ -19032,7 +19065,8 @@ example : EconomicAbuseQualifies
 
 /-- Coercion to relinquish asset or income control is its own alternative. -/
 example : EconomicAbuseQualifies
-    { mechanism := .coercionToRelinquishAssetOrIncomeControl,
+    { complainantIdentity := 7001,
+      mechanism := .coercionToRelinquishAssetOrIncomeControl,
       deprivationOfResourcesOccurred := False,
       resourcesLegallyDueUnderLaw := False,
       resourcesRequiredOutOfNecessity := False,
@@ -19047,7 +19081,8 @@ example : EconomicAbuseQualifies
 
 /-- Coercion to sign a financial-management document is a separate route. -/
 example : EconomicAbuseQualifies
-    { mechanism := .coercionToSignFinancialManagementDocument,
+    { complainantIdentity := 7001,
+      mechanism := .coercionToSignFinancialManagementDocument,
       deprivationOfResourcesOccurred := False,
       resourcesLegallyDueUnderLaw := False,
       resourcesRequiredOutOfNecessity := False,
@@ -19064,7 +19099,8 @@ example : EconomicAbuseQualifies
 /-- The statutory word “includes” leaves the economic-abuse examples
 non-exhaustive; additional conduct can be classified under the open route. -/
 def economicAbuseOtherBaseFacts : EconomicAbuseFacts :=
-  { mechanism := .otherIncludedEconomicAbuse,
+  { complainantIdentity := 7001,
+      mechanism := .otherIncludedEconomicAbuse,
     deprivationOfResourcesOccurred := False,
     resourcesLegallyDueUnderLaw := False,
     resourcesRequiredOutOfNecessity := False,
@@ -19111,7 +19147,8 @@ example : ¬ IsDvaElectronicCommunication
 /-- The complainant and respondent identities are carried alongside the
 three statutory spiritual-abuse routes. -/
 def spiritualAbuseBaseFacts : SpiritualAbuseFacts :=
-  { mechanism := .advocacyOfHatredConstitutingIncitement,
+  { complainantIdentity := 7001,
+      mechanism := .advocacyOfHatredConstitutingIncitement,
     respondentIdentity := 2,
     complainantIdentity := 3,
     directedAtComplainant := True,
@@ -19165,7 +19202,8 @@ example : ¬ DomesticViolenceDefinitionQualifies
 /-- A sexual-attention route requires the respondent to know or ought
 reasonably to know that the attention is unwelcome. -/
 def sexualHarassmentAttentionExample : SexualHarassmentFacts :=
-  { mechanism := .unwelcomeSexualAttention,
+  { complainantIdentity := 7001,
+      mechanism := .unwelcomeSexualAttention,
     respondentIdentity := 2,
     complainantIdentity := 3,
     sexualAttentionOccurred := True,
@@ -19183,7 +19221,8 @@ example : ¬ SexualHarassmentQualifies
 the specified forms and one of the two subject-matter alternatives, plus
 the statutory offending/intimidating/humiliating effect. -/
 example : SexualHarassmentQualifies
-    { mechanism := .unwelcomeSexualConductOrCommunication,
+    { complainantIdentity := 7001,
+      mechanism := .unwelcomeSexualConductOrCommunication,
       respondentIdentity := 2,
       complainantIdentity := 3,
       unwelcomeConductOccurred := True,
@@ -19194,7 +19233,8 @@ example : SexualHarassmentQualifies
   simp [SexualHarassmentQualifies]
 
 example : ¬ SexualHarassmentQualifies
-    { mechanism := .unwelcomeSexualConductOrCommunication,
+    { complainantIdentity := 7001,
+      mechanism := .unwelcomeSexualConductOrCommunication,
       respondentIdentity := 2,
       complainantIdentity := 3,
       unwelcomeConductOccurred := True,
@@ -19215,7 +19255,8 @@ def sexualHarassmentRelatedPersonEvidence : RelatedPersonDefinitionEvidence :=
 who satisfies the statutory related-person definition relative to the same
 complainant. -/
 example : SexualHarassmentQualifies
-    { mechanism := .unwelcomeSexualConductOrCommunication,
+    { complainantIdentity := 7001,
+      mechanism := .unwelcomeSexualConductOrCommunication,
       respondentIdentity := 2,
       complainantIdentity := 3,
       unwelcomeConductOccurred := True,
@@ -19227,7 +19268,8 @@ example : SexualHarassmentQualifies
     IsRelatedPersonByStatutoryDefinition]
 
 example : ¬ SexualHarassmentQualifies
-    { mechanism := .unwelcomeSexualConductOrCommunication,
+    { complainantIdentity := 7001,
+      mechanism := .unwelcomeSexualConductOrCommunication,
       respondentIdentity := 2,
       complainantIdentity := 3,
       unwelcomeConductOccurred := True,
@@ -19242,7 +19284,8 @@ example : ¬ SexualHarassmentQualifies
 /-- A promise of reward is a separate alternative tied to a sexually
 oriented request. -/
 example : SexualHarassmentQualifies
-    { mechanism := .promiseOfRewardForSexualCompliance,
+    { complainantIdentity := 7001,
+      mechanism := .promiseOfRewardForSexualCompliance,
       respondentIdentity := 2,
       complainantIdentity := 3,
       promiseOfRewardIfComplainantCompliesWithSexuallyOrientedRequest := True,
@@ -19250,7 +19293,8 @@ example : SexualHarassmentQualifies
   simp [SexualHarassmentQualifies]
 
 example : ¬ SexualHarassmentQualifies
-    { mechanism := .promiseOfRewardForSexualCompliance,
+    { complainantIdentity := 7001,
+      mechanism := .promiseOfRewardForSexualCompliance,
       respondentIdentity := 2,
       complainantIdentity := 3,
       promiseOfRewardMadeToComplainant := True,
@@ -19260,7 +19304,8 @@ example : ¬ SexualHarassmentQualifies
 /-- Threatened reprisal OR actual reprisal is the fourth route; both
 require refusal to comply with the sexually oriented request. -/
 example : SexualHarassmentQualifies
-    { mechanism := .threatOrReprisalForRefusal,
+    { complainantIdentity := 7001,
+      mechanism := .threatOrReprisalForRefusal,
       respondentIdentity := 2,
       complainantIdentity := 3,
       threatOfReprisalForRefusalMadeToComplainant := True,
@@ -19269,7 +19314,8 @@ example : SexualHarassmentQualifies
   simp [SexualHarassmentQualifies]
 
 example : ¬ SexualHarassmentQualifies
-    { mechanism := .threatOrReprisalForRefusal,
+    { complainantIdentity := 7001,
+      mechanism := .threatOrReprisalForRefusal,
       respondentIdentity := 2,
       complainantIdentity := 3,
       actualReprisalForRefusalAgainstComplainant := True,
