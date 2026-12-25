@@ -2733,3 +2733,22 @@ The s 1 “elder abuse” definition is now reconciled as one unnumbered parent 
 ## B1 educator and electronic-communication definitions — 25 December 2026
 
 The educator definition is validated as one unnumbered parent with no paragraph children. The model preserves the teaching/educating/training OR professional-educational-services activity routes, the statutory institution classes and the express extracurricular inclusion. The electronic-communication definition is likewise one unnumbered parent; its “in any form” and “includes without limitation” payload list is now open in the model through an externally characterised additional-representation route. Positive/negative regressions added. The electronic disclosure-by-service condition remains a separate proposition; service-instance/provider identity linkage across all consumers remains open. Source notes: `source/b1-primary-source-reconciliation-section-1-educator-2026-12-25.md` and `source/b1-primary-source-reconciliation-section-1-electronic-communication-2026-12-25.md`. Exact-head CI pending.
+
+
+## B1 section 1 definition tranches — 25 December 2026
+
+Completed source-hierarchy and semantic increments now recorded:
+- Economic abuse: four top-level paragraphs, two nested paragraph (d) alternatives, and an open additional-conduct route preserving “includes”; [CI passed in run 51766279832](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51766279832).
+- Elder abuse: Older Persons Act s 30(2) decomposed into conduct/omission, expected trust, and harm/distress OR likely harm; separate DVA domestic relationship, current older-person threshold and same-target link.
+- Educator: activity OR, institution classes and extracurricular inclusion.
+- Electronic communication: open payload route preserving “in any form” / “includes without limitation”; service-instance join remains open.
+- Electronic identity number/network/service/provider: four separate unnumbered parents and ECA dependencies recorded; E2 licensing/version audit remains open.
+- Emergency monetary relief: compensation and maintenance limbs separated; open additional-loss route; child/disability/older-person beneficiary status gates now explicit.
+- Exposing a child: under-18 threshold, intentionality, see OR hear OR experience-effects, same-target link.
+- Harassment: nine top-level paragraphs and nested units; paragraph (f) joint-residence/other-property alternatives and paragraph (g) vested-interest alternative made explicit; U-078 remains open.
+- Sexual harassment: four routes, explicit/implicit conduct, complainant/related-person content, conditional reward/reprisal and actor/target identity links.
+- Spiritual abuse: three routes, typed constitutional-freedom interests, actor/target identity links.
+- Emotional/verbal/psychological abuse: source hierarchy validated; example-specific mapping for (a)–(h) remains open and must not make the “including” list exhaustive.
+- Functionary: paragraph (a) occupational/designation routes and paragraph (b) s 2A(1) Gazette route reconciled.
+
+**Current exact code head:** `31970306031d3bcffc6f8839b4a9d4382f65623f`. Full Lean build and executable inventory are pending in [run 51770442140](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51770442140). Do not treat the later unverified code as accepted until both jobs pass.
