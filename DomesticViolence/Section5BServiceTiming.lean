@@ -845,12 +845,15 @@ theorem section5b_provider_list_update_is_attributed_to_listed_provider
 
 /-! ## Section 5B(11)(b)-(d): explicit offence-route projections to s 17(3) -/
 
-/-- Section 5B(11)(b): materially false statement in the specified provider
-affidavit is a distinct offence route. The model does not extend it to every
-statement made by a provider. -/
+/-- Section 5B(11)(b) applies only to an affidavit referred to in one
+of four identified statutory provisions. The additional-evidence affidavit
+under subsection (6)(c) is distinct from the provider's application affidavit
+under subsection (6)(b). -/
 inductive Section5BFalseAffidavitRoute
+  | directionInformationAffidavitUnder5B1b
   | extensionOrCancellationApplicationUnder5B3b
-  | removalOrderChallengeUnder5B6b
+  | removalOrderVariationApplicationUnder5B6b
+  | additionalEvidenceAffidavitUnder5B6c
   deriving DecidableEq, Repr
 
 structure Section5BFalseAffidavitAssessment where
@@ -876,6 +879,46 @@ theorem section5b_false_affidavit_projects_to_section17
     Section17ECSPOffenceCommitted
       (section5BFalseAffidavitSection17OffenceFacts f) ↔
         Section5BFalseAffidavitOffence f := by
+  rfl
+
+/-- The s 5B(1)(b) information affidavit is one of the specified
+s 5B(11)(b) document routes. -/
+example : Section5BFalseAffidavitOffence
+    { actor := .serviceProvider
+      affidavitRoute := .directionInformationAffidavitUnder5B1b
+      affidavitContainsMateriallyFalseStatement := True } := by
+  rfl
+
+/-- The s 5B(3)(b) extension/cancellation application affidavit is a
+specified s 5B(11)(b) document route. -/
+example : Section5BFalseAffidavitOffence
+    { actor := .employee
+      affidavitRoute := .extensionOrCancellationApplicationUnder5B3b
+      affidavitContainsMateriallyFalseStatement := True } := by
+  rfl
+
+/-- The s 5B(6)(b) provider application affidavit is a specified
+s 5B(11)(b) document route. -/
+example : Section5BFalseAffidavitOffence
+    { actor := .serviceProvider
+      affidavitRoute := .removalOrderVariationApplicationUnder5B6b
+      affidavitContainsMateriallyFalseStatement := True } := by
+  rfl
+
+/-- The additional-evidence affidavit requested under s 5B(6)(c) is a
+separate specified s 5B(11)(b) document route. -/
+example : Section5BFalseAffidavitOffence
+    { actor := .employee
+      affidavitRoute := .additionalEvidenceAffidavitUnder5B6c
+      affidavitContainsMateriallyFalseStatement := True } := by
+  rfl
+
+/-- A statement that is not false in a material respect does not satisfy
+the s 5B(11)(b) offence predicate, regardless of the specified route. -/
+example : ¬ Section5BFalseAffidavitOffence
+    { actor := .serviceProvider
+      affidavitRoute := .additionalEvidenceAffidavitUnder5B6c
+      affidavitContainsMateriallyFalseStatement := False } := by
   rfl
 
 /-- Section 5B(11)(c): non-compliance with the removal/disable-access order
