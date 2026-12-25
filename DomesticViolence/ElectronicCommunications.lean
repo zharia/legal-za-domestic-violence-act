@@ -849,7 +849,7 @@ example : Section17ECSPOffenceCommitted
     section5BRemovalCommandEventFixture).2
       (by
         simp [Section5BRemovalCommandEventIdentityLinked,
-          Section5BRemovalOrderProviderIdentityLinked,
+          Section5BRemovalOrderIssuanceEventLinked,
           Section5BRemovalOrderDuty,
           Section5BRemovalCommandIdentityLinked,
           Section5BRemovalCommandNotCompliedWith,
