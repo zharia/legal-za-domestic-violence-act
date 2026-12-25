@@ -14437,22 +14437,26 @@ def section19TestDisabilityLegalAid : Section19LegalAidScopeFacts :=
     disabilityEvidence := some (1, section19TestDisabilityEvidence) }
 
 example : Section19LegalAidWithinPower section19TestChildLegalAid := by
-  simp [Section19LegalAidWithinPower, section19TestChildLegalAid]
+  simp [Section19LegalAidWithinPower, Section19LegalAidDisabilityRecipientQualified,
+    section19TestChildLegalAid]
 
 example : Section19SubstitutedRegulationSubjectWithinPower
     (.stateLegalAid section19TestChildLegalAid) := by
   simp [Section19SubstitutedRegulationSubjectWithinPower,
-    Section19LegalAidWithinPower, section19TestChildLegalAid]
+    Section19LegalAidWithinPower, Section19LegalAidDisabilityRecipientQualified,
+    section19TestChildLegalAid]
 
 example : ¬ Section19LegalAidWithinPower
     { section19TestChildLegalAid with
       consultationWithLegalAidSouthAfrica := False } := by
-  simp [Section19LegalAidWithinPower, section19TestChildLegalAid]
+  simp [Section19LegalAidWithinPower, Section19LegalAidDisabilityRecipientQualified,
+    section19TestChildLegalAid]
 
 example : ¬ Section19LegalAidWithinPower
     { section19TestChildLegalAid with
       assistsWithProtectionOrderApplication := False } := by
-  simp [Section19LegalAidWithinPower, section19TestChildLegalAid]
+  simp [Section19LegalAidWithinPower, Section19LegalAidDisabilityRecipientQualified,
+    section19TestChildLegalAid]
 
 def section19TestAmendedWitnessPower : Section19VersionedRegulationScopeFacts :=
   { regulationDate := ⟨2023,4,14⟩
@@ -14545,11 +14549,13 @@ example : ¬ Section19FullRegulationCompliant
 restricting disability, older-person or child recipients to complainants. -/
 example : Section19LegalAidWithinPower
     { section19TestChildLegalAid with recipient := .complainant } := by
-  simp [Section19LegalAidWithinPower, section19TestChildLegalAid]
+  simp [Section19LegalAidWithinPower, Section19LegalAidDisabilityRecipientQualified,
+    section19TestChildLegalAid]
 
 example : Section19LegalAidWithinPower
     { section19TestChildLegalAid with recipient := .respondent } := by
-  simp [Section19LegalAidWithinPower, section19TestChildLegalAid]
+  simp [Section19LegalAidWithinPower, Section19LegalAidDisabilityRecipientQualified,
+    section19TestChildLegalAid]
 
 example : Section19LegalAidWithinPower
     section19TestDisabilityLegalAid := by
@@ -14596,7 +14602,8 @@ example : ¬ Section19LegalAidWithinPower
 
 example : Section19LegalAidWithinPower
     { section19TestChildLegalAid with recipient := .olderPerson } := by
-  simp [Section19LegalAidWithinPower, section19TestChildLegalAid]
+  simp [Section19LegalAidWithinPower, Section19LegalAidDisabilityRecipientQualified,
+    section19TestChildLegalAid]
 
 example : Section19FinancialAssistanceWithinPower
     { section19TestComplainantFinancialAssistance with
