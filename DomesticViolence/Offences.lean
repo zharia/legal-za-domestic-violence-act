@@ -698,6 +698,8 @@ structure Section19LegalAidScopeFacts where
   recipientIdentity : Nat
   disabilityEvidence : Option (Nat × DisabilityStatus)
   childAgeEvidence : Option (Nat × Nat)
+  complainantEvidence : Option ComplainantDefinitionAssessment
+  respondentEvidence : Option RespondentDefinitionAssessment
   appropriateCase : Prop
   legalAidAtStateExpense : Prop
   consultationWithLegalAidSouthAfrica : Prop
@@ -730,13 +732,39 @@ def Section19LegalAidChildRecipientQualified
       | none => False
   | _ => True
 
+/-- The s 19(1)(c) complainant route consumes the DVA complainant definition
+for the same recipient identity. -/
+def Section19LegalAidComplainantRecipientQualified
+    (f : Section19LegalAidScopeFacts) : Prop :=
+  match f.recipient with
+  | .complainant =>
+      match f.complainantEvidence with
+      | some assessment =>
+          assessment.person = f.recipientIdentity ∧ assessment.Qualifies
+      | none => False
+  | _ => True
+
+/-- The s 19(1)(c) respondent route consumes the DVA respondent definition
+for the same recipient identity, preserving direct-act OR third-party use. -/
+def Section19LegalAidRespondentRecipientQualified
+    (f : Section19LegalAidScopeFacts) : Prop :=
+  match f.recipient with
+  | .respondent =>
+      match f.respondentEvidence with
+      | some assessment =>
+          assessment.person = f.recipientIdentity ∧ assessment.Qualifies
+      | none => False
+  | _ => True
+
 def Section19LegalAidWithinPower
     (f : Section19LegalAidScopeFacts) : Prop :=
   f.appropriateCase ∧ f.legalAidAtStateExpense ∧
     f.consultationWithLegalAidSouthAfrica ∧
     f.assistsWithProtectionOrderApplication ∧
     Section19LegalAidDisabilityRecipientQualified f ∧
-    Section19LegalAidChildRecipientQualified f
+    Section19LegalAidChildRecipientQualified f ∧
+    Section19LegalAidComplainantRecipientQualified f ∧
+    Section19LegalAidRespondentRecipientQualified f
 
 inductive Section19SubstitutedRegulationSubject where
   | prescribedForm (requiredByAct : Prop)
