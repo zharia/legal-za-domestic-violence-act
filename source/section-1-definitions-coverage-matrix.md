@@ -42,7 +42,7 @@ All 52 defined terms in the repository's consolidated section 1 text now have a 
 | member of the South African Police Service | `IsDvaSAPSMember` |
 | Minister | `IsDvaMinister`; `Section2AMinisterialDesignationDefinitionLink` (s 2A(1)); `Section5BMinisterialTariffDefinitionLink` (s 5B(9)); `Section9MinisterWeaponValueDefinitionLink` (s 9(3)(b)(i)); `Section18MinisterConsultationDefinitionLink` (s 18(2)); `Section19ARegulationReportingDefinitionLink` (s 19A(2)); `R3282MinisterialSubmissionDefinitionLink` (R.3282 parliamentary-submission route). Issuer/consultee identity and effective portfolio are separate evidence conditions; actual notices/submissions remain unproven. |
 | official in the employ of a public health establishment | `IsDvaPublicHealthOfficial` |
-| peace officer | `IsDvaPeaceOfficer` |
+| peace officer | `IsDvaPeaceOfficer`; s 3(1) discretionary arrest, s 3(2) mandatory arrest and s 3(3) non-SAPS assistance (`Section3PeaceOfficerArrestDefinitionLink`, `Section3AssistanceDefinitionLink`); s 5(3)(a) interim-order service; s 7(2)(a)(ii) court-conditioned personal-property accompaniment; s 13(1)(a) alternative service actor; s 18B(2)(d) scene-assistance responder and s 18B(2)(e) complaint-subject class. Each route remains conditional on its own trigger; CPA qualification and actual officer identity remain evidence inputs. |
 | physical abuse | `PhysicalAbuseMechanism` |
 | prescribed | `IsDvaPrescribed` |
 | protection order | `IsDvaProtectionOrder` |
