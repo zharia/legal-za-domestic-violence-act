@@ -1450,3 +1450,5 @@ The first integrated-penalty regression build found two stale fixture field name
 The integrated section 17(1)(d) offence/penalty route now enforces the declaration's 3 April 2024 commencement separately from the 14 April 2023 affidavit-only replacement. A declaration-only offence is rejected on 2 April and accepted on 3 April 2024. Exact-head CI pending.
 
 The integrated version-aware offence predicate was moved below its versioned false-statement dependency after a Lean declaration-order failure. No statutory conditions changed; corrected exact-head CI pending.
+
+The executable inventory required the new version-aware offence dispatcher to be unfolded in the non-paragraph-(d) integrated penalty fixtures. Added it to the simplification sets; no predicate changed. Corrected exact-head CI pending.
