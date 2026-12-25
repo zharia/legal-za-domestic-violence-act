@@ -1282,3 +1282,20 @@ The first identity-linked implementation used proposition-level list membership 
 **Bounded correction:** both predicates now use applicationDate, the date of the s 10 variation/set-aside application. The field rename and regression update passed exact-head full CI [51773324420](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51773324420) for code head 75efba06e1fe647800b14bf6725e143d952c71d6, including full Lean build and executable model inventory. Source notes: source/section-10-versioned-formalisation-2026-12-23.md and source/section-10-1b-opposition-notice-destinations-2026-12-23.md.
 
 **Remaining legal question:** the source record does not yet settle the transition for an application already pending on 14 April 2023, particularly where the opposing party takes the s 10(1)(b) step after commencement in an application filed before commencement. The current model uses applicationDate as its version selector, but does not claim that this resolves every pending-proceeding case. Obtain authoritative transitional analysis and independent South African legal review before closing U-095. Do not revert to underlying conduct date or silently apply a single version to all straddling proceedings.
+
+
+## U-096 — Section 18(1) trailing authorisation proviso scope
+
+**Severity:** High  
+**Category:** B1 source hierarchy / B2 statutory interpretation  
+**Anchors:** DVA s 18(1), especially the final words of s 18(1)(b)(ii); Act 14 of 2021 s 23(a), GG 45824, printed pp. 56–58; commencement 14 April 2023 under Proclamation R.117.
+
+**Source fact:** the enacted words “unless authorised thereto, whether in general or in any specific case…” appear at the end of the weapon-threat subparagraph (ii). The preceding shared scope clause covers a contravention of s 17(1)(a), or an offence against a person in a domestic relationship involving either the grievous-harm/dangerous-wound branch (i) or weapon-threat branch (ii).
+
+**Interpretive question:** does the trailing authorisation proviso qualify only the weapon-threat branch (ii), or does it qualify the entire s 18(1) prohibition, including the s 17(1)(a) alternative and branch (i)? The source hierarchy now records the words as a continuation within (ii); placement alone does not settle the broader legal effect.
+
+**Current model assumption:** `Section18DecisionPermitted` requires valid authorisation for every `Section18ProtectedProsecution.Qualifies` case, including the s 17(1)(a) and branch (i) alternatives. This is a provisional broader reading, not a settled legal conclusion.
+
+**Required disposition:** obtain independent South African legal interpretation before changing the predicate or declaring AR-082 complete. Preserve the current source text and model assumption explicitly; do not silently narrow or broaden the gate. No code change is authorised by this issue alone.
+
+**Source notes:** `source/b1-primary-source-reconciliation-section-18-2026-12-24.md`; `source/section-18-1-authorisation-identity-link-2026-12-23.md`; `source/section-18-exact-gazette-collation.md`.
