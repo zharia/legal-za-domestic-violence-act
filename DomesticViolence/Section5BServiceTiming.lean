@@ -873,9 +873,25 @@ example : ¬ Section5BProviderApplicationDecisionIdentityLinked
 
 /-! ## Section 5B(7)-(8): notification and provider-list identity continuity -/
 
+/-- A provider-side source record for an electronic notification attempt.
+It records the message artifact, content, sending provider, destination,
+destination owner, information item and transmission time. It does not
+assert successful delivery, opening or reading by the respondent. -/
+structure Section5BProviderTransmissionRecord where
+  transmissionRecordIdentity : Nat
+  messageArtifactIdentity : Nat
+  messageContentIdentity : Nat
+  providerIdentity : Nat
+  destinationIdentity : Nat
+  destinationOwnerIdentity : Nat
+  informationItemIdentity : Nat
+  transmittedAtHour : Nat
+  transmissionAttemptRecorded : Prop
+
 /-- The respondent notice must concern the same information item furnished
 by the provider, and must be sent by that provider to the respondent
-identified by the statutory notice route. -/
+identified by the statutory notice route. Message and transmission-record
+identities are separate from the legal notification facts. -/
 structure Section5BRespondentNotificationIdentityLink where
   notification : Section5BRespondentNotification
   furnishingProviderIdentity : Nat
@@ -884,20 +900,68 @@ structure Section5BRespondentNotificationIdentityLink where
   notifiedRespondentIdentity : Nat
   furnishedInformationIdentity : Nat
   notifiedInformationIdentity : Nat
+  intendedRespondentDestinationIdentity : Nat
+  notifiedRespondentDestinationIdentity : Nat
+  intendedRespondentDestinationIdentityInCourtRecord : Nat
+  notifiedRespondentDestinationIdentityInCourtRecord : Nat
+  notificationMessageIdentity : Nat
+  notificationMessageIdentityInCourtRecord : Nat
+  notificationMessageContentIdentity : Nat
+  notificationMessageContentIdentityInCourtRecord : Nat
+  providerTransmissionRecordIdentityInCourtRecord : Option Nat
+  providerTransmissionRecord : Option Section5BProviderTransmissionRecord
 
 def Section5BRespondentNotificationIdentityLinked
     (link : Section5BRespondentNotificationIdentityLink) : Prop :=
   Section5BRespondentNotificationCompliant link.notification ∧
     link.furnishingProviderIdentity = link.notifyingProviderIdentity ∧
     link.intendedRespondentIdentity = link.notifiedRespondentIdentity ∧
-    link.furnishedInformationIdentity = link.notifiedInformationIdentity
+    link.furnishedInformationIdentity = link.notifiedInformationIdentity ∧
+    link.intendedRespondentDestinationIdentity =
+      link.notifiedRespondentDestinationIdentity ∧
+    link.intendedRespondentDestinationIdentity =
+      link.intendedRespondentDestinationIdentityInCourtRecord ∧
+    link.notifiedRespondentDestinationIdentity =
+      link.notifiedRespondentDestinationIdentityInCourtRecord ∧
+    link.notificationMessageIdentity = link.notificationMessageIdentityInCourtRecord ∧
+    link.notificationMessageContentIdentity =
+      link.notificationMessageContentIdentityInCourtRecord
+
+/-- Documentary provenance for the electronic message: the provider-side
+transmission record must identify the same message artifact and content,
+actual sending provider, destination and destination owner, information item
+and transmission time as the notification record and court-file copies.
+This is a record-continuity predicate, not a delivery/read receipt. -/
+def Section5BRespondentNotificationProvenanceLinked
+    (link : Section5BRespondentNotificationIdentityLink) : Prop :=
+  link.notification.electronicCommunicationUsed ∧
+  link.notificationMessageIdentity =
+    link.notificationMessageIdentityInCourtRecord ∧
+  link.notificationMessageContentIdentity =
+    link.notificationMessageContentIdentityInCourtRecord ∧
+  link.notifiedRespondentDestinationIdentity =
+    link.notifiedRespondentDestinationIdentityInCourtRecord ∧
+  (∃ record,
+    link.providerTransmissionRecord = some record ∧
+    link.providerTransmissionRecordIdentityInCourtRecord =
+      some record.transmissionRecordIdentity ∧
+    record.transmissionAttemptRecorded ∧
+    record.providerIdentity = link.notifyingProviderIdentity ∧
+    record.messageArtifactIdentity = link.notificationMessageIdentity ∧
+    record.messageContentIdentity = link.notificationMessageContentIdentity ∧
+    record.destinationIdentity = link.notifiedRespondentDestinationIdentity ∧
+    record.destinationOwnerIdentity = link.notifiedRespondentIdentity ∧
+    record.informationItemIdentity = link.notifiedInformationIdentity ∧
+    record.transmittedAtHour = link.notification.respondentNotifiedAtHour)
 
 theorem section5b_notification_preserves_provider_respondent_and_information
     (link : Section5BRespondentNotificationIdentityLink)
     (h : Section5BRespondentNotificationIdentityLinked link) :
     link.furnishingProviderIdentity = link.notifyingProviderIdentity ∧
       link.intendedRespondentIdentity = link.notifiedRespondentIdentity ∧
-      link.furnishedInformationIdentity = link.notifiedInformationIdentity :=
+      link.furnishedInformationIdentity = link.notifiedInformationIdentity ∧
+      link.intendedRespondentDestinationIdentity =
+        link.notifiedRespondentDestinationIdentity :=
   h.2
 
 /-- Section 5B(8): the maintained list entry and the provider's update
@@ -1418,7 +1482,26 @@ def Section5BNotificationFailureIdentityLinked
             evidence.notifyingProviderIdentity ≠ link.furnishingProviderIdentity ∨
             evidence.notifiedRespondentIdentity ≠ link.intendedRespondentIdentity ∨
             evidence.notifiedInformationIdentity ≠ link.furnishedInformationIdentity ∨
+            evidence.notifiedRespondentDestinationIdentity ≠
+              evidence.intendedRespondentDestinationIdentity ∨
             link.notificationDirectionIdentity ≠ some link.directionIdentity)))
+
+/-- Source provenance for the notification branch of s 5B(11)(d).
+No-notification is represented by the explicit absence branch. Where a
+notification occurred, the message and provider transmission record must be
+linked; this does not add a receipt/read requirement to the statutory duty. -/
+def Section5BNotificationFailureSourceProvenanceLinked
+    (link : Section5BNotificationFailureIdentityLink) : Prop :=
+  link.failure.informationFurnishedToCourt ∧
+  (match link.failure.notificationOccurred, link.notificationIdentityEvidence with
+    | False, none => True
+    | True, some evidence =>
+        evidence.notification = link.failure.notification ∧
+        evidence.furnishingProviderIdentity = link.furnishingProviderIdentity ∧
+        evidence.intendedRespondentIdentity = link.intendedRespondentIdentity ∧
+        evidence.furnishedInformationIdentity = link.furnishedInformationIdentity ∧
+        Section5BRespondentNotificationProvenanceLinked evidence
+    | _, _ => False)
 
 def section5BNotificationFailureSection17OffenceFacts
     (link : Section5BNotificationFailureIdentityLink) : Section17ECSPOffenceFacts :=
@@ -1474,6 +1557,36 @@ def section5BValidRespondentNotification : Section5BRespondentNotification :=
     directionReferenceNumberIncluded := True
     issuingCourtAddressIncluded := True }
 
+def section5BRespondentNotificationIdentityFixture
+    (notifyingProvider notifiedRespondent notifiedInformation : Nat) :
+    Section5BRespondentNotificationIdentityLink :=
+  { notification := section5BValidRespondentNotification
+    furnishingProviderIdentity := 11
+    notifyingProviderIdentity := notifyingProvider
+    intendedRespondentIdentity := 22
+    notifiedRespondentIdentity := notifiedRespondent
+    furnishedInformationIdentity := 33
+    notifiedInformationIdentity := notifiedInformation
+    intendedRespondentDestinationIdentity := 221
+    notifiedRespondentDestinationIdentity := 221
+    intendedRespondentDestinationIdentityInCourtRecord := 221
+    notifiedRespondentDestinationIdentityInCourtRecord := 221
+    notificationMessageIdentity := 7001
+    notificationMessageIdentityInCourtRecord := 7001
+    notificationMessageContentIdentity := 7002
+    notificationMessageContentIdentityInCourtRecord := 7002
+    providerTransmissionRecordIdentityInCourtRecord := some 9001
+    providerTransmissionRecord := some {
+      transmissionRecordIdentity := 9001
+      messageArtifactIdentity := 7001
+      messageContentIdentity := 7002
+      providerIdentity := notifyingProvider
+      destinationIdentity := 221
+      destinationOwnerIdentity := notifiedRespondent
+      informationItemIdentity := notifiedInformation
+      transmittedAtHour := 148
+      transmissionAttemptRecorded := True } }
+
 def section5BNotificationFailureWithNoticeFixture
     (notifyingProvider notifiedRespondent notifiedInformation direction : Nat) :
     Section5BNotificationFailureIdentityLink :=
@@ -1483,14 +1596,9 @@ def section5BNotificationFailureWithNoticeFixture
       notificationOccurred := True
       notification := section5BValidRespondentNotification }
     notificationDirectionIdentity := some direction
-    notificationIdentityEvidence := some {
-      notification := section5BValidRespondentNotification
-      furnishingProviderIdentity := 11
-      notifyingProviderIdentity := notifyingProvider
-      intendedRespondentIdentity := 22
-      notifiedRespondentIdentity := notifiedRespondent
-      furnishedInformationIdentity := 33
-      notifiedInformationIdentity := notifiedInformation } }
+    notificationIdentityEvidence :=
+      some (section5BRespondentNotificationIdentityFixture
+        notifyingProvider notifiedRespondent notifiedInformation) }
 
 example : Section5BNotificationFailureIdentityLinked
     (section5BNotificationFailureWithNoticeFixture 11 23 33 44) := by
