@@ -3064,3 +3064,15 @@ Regression examples cover a valid variation lifecycle, wrong Form 24 service eve
 - [ ] Preserve the separation between record identity, provenance, authenticity, admissibility and factual falsity.
 
 Audit: `source/section-5b-11b-direct-source-record-join-audit-2026-12-25.md`. This is an audit, not a completed Lean increment.
+
+
+## 25 December 2026 progress — s 5B(11)(b) direct source joins
+
+- [x] Add distinct Form 26 provider-affidavit deponent identity across source, capture and court-submission records.
+- [x] Carry the Form 25/26 Regulation 32 service-event identity into the s 5B(11)(b) route context.
+- [x] Join s 5B additional-evidence affidavit/deponent identity to the Regulation 20 Form 25/26 source record.
+- [x] Add positive and negative cross-model regressions for the affidavit artifact and deponent identity.
+- [ ] Confirm exact-head Lean CI and executable model inventory; implementation is pending verification.
+- [ ] Add the distinct Form 24 affidavit artifact and deponent identities and join them to the Regulation 20 challenge-filing source record.
+- [ ] Join the s 5B(3)(b) affidavit route to its application/decision source record.
+- [ ] Join the s 5B(1)(b) affidavit route to its direction/application source record.
