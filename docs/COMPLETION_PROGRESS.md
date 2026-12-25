@@ -6675,3 +6675,8 @@ The expanded order disclosure model now rejects impossible fact combinations in 
 ### CPA s 60(11B)(a)(ii) — conditional bail-status disclosure (25 December 2026)
 
 The first expanded predicate required a pending-charge bail-status disclosure unconditionally. The statute asks whether charges are pending and, if so, whether the accused has been released on bail in respect of those charges. Added the explicit `chargesPending` fact and made bail-status disclosure conditional on that fact. Two boundary regressions now prove that no bail-status statement is demanded where no charge is pending, while omission of bail status when charges are pending is rejected. Legacy-record consistency now reflects this conditional rule. Code head: `42f2f0e6936ff8c44563cf6d40c068e52413eb0d`; exact-head CI pending.
+
+
+### CPA s 60(11B)(d) — alternative penalty routes (25 December 2026)
+
+Refined the offence consequence to represent both statutory penalty alternatives expressly: a fine, or imprisonment for a period not exceeding two years. The model now records the fine route and imprisonment route separately and retains the 24-month maximum; it does not invent a fine ceiling or assume that both penalties are imposed cumulatively. Added positive and negative examples for the alternative penalty representation. Code head: `09a3dd13368ceb982a45fdac8e9304a6376d6e1d`; exact-head CI pending.
