@@ -84,16 +84,18 @@ theorem section3_discretionary_arrest_requires_scene_and_suspicion
     f.reasonableSuspicionAssessment.decisionMaker = .peaceOfficer ∧
     f.reasonableSuspicionAssessment.reasonableSuspicionFound ∧
     f.reasonableSuspicionAssessment.basis.Supported ∧
-    f.offenceUnderAnyLaw :=
-  ⟨h.2.1,h.2.2.1,h.2.2.2.1,h.2.2.2.2.1,h.2.2.2.2.2⟩
+    f.offenceUnderAnyLaw := by
+  rcases h with ⟨_, hScene, hDecision, hFound, hBasis, hOffence⟩
+  exact ⟨hScene, hDecision, hFound, hBasis, hOffence⟩
 
 theorem section3_mandatory_arrest_requires_violence_offence
     (f : Section3ArrestFacts) (h : Section3MustArrest f) :
     f.reasonableGroundsBeliefAssessment.decisionMaker = .peaceOfficer ∧
     f.reasonableGroundsBeliefAssessment.reasonableBeliefFound ∧
     f.reasonableGroundsBeliefAssessment.basis.Supported ∧
-    f.offenceContainsElementOfViolenceAgainstComplainant :=
-  ⟨h.2.2.2.1,h.2.2.2.2.1,h.2.2.2.2.2.1,h.2.2.2.2.2.2⟩
+    f.offenceContainsElementOfViolenceAgainstComplainant := by
+  rcases h with ⟨_, _, _, hDecision, hBelief, hBasis, hOffence⟩
+  exact ⟨hDecision, hBelief, hBasis, hOffence⟩
 
 structure Section3AssistanceFacts where
   peaceOfficer : Prop
