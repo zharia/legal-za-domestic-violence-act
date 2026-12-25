@@ -2197,7 +2197,7 @@ Source note: `source/section-2a-2b-recipient-and-further-services-2026-12-25.md`
 
 | Provision | Formalisation | Regression / boundary |
 |---|---|---|
-| ss 1 and 2A | `Section2AReportDefinitionLink` joins a compliant functionary report to qualifying section 1 form evidence and requires exact incident and complainant/target identity continuity. | Positive join; wrong incident and wrong complainant rejected; separate harm-threshold failure rejected. A report remains an allegation/reporting record, not a finding. |
+| ss 1 and 2A | `Section2AReportDefinitionLink` joins a compliant functionary report to qualifying section 1 form evidence and requires exact incident and complainant/target identity continuity. | Positive join; wrong incident and wrong complainant rejected; residual paragraph (j) threshold failure rejected. A report remains an allegation/reporting record, not a finding. |
 | ss 1 and 2B | `Section2BReportDefinitionLink` joins the compliant residual adult-reporting route to the same section 1 definition evidence and exact incident/complainant identities. | Positive join and wrong complainant rejection. Reporter/recipient qualifications remain separately modelled. |
 
 Implementation: `DomesticViolence/Reporting.lean`; regressions: `DomesticViolence/Verification.lean`. Code head `eca78df44f301f3a8576472fadd4e2729b358fa0`. Exact-head workflow not yet returned; acceptance pending.
