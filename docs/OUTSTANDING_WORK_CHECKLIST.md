@@ -2984,3 +2984,6 @@ Added `Section5BFailureToFurnishIdentityLink`: the directed provider, served pro
 ## U-028 — Section 5B(11)(c) order/communication/provider event join (25 December 2026)
 
 Added `Section5BRemovalCommandEventIdentityLink` and an event-linked s 17(3) projection. Requires the assessment's operative order, communication, provider and recipient to continue the original order-issuance provider record; variation route requires a matching original-order parent and excludes set-aside. Regressions cover original/variation, wrong communication, wrong provider and wrong variation parent. Exact-head CI pending. The underlying issuance record still needs first-class typed order and communication identifiers and documentary provenance. Source: `source/section-5b-11c-removal-command-event-identity-2026-12-25.md`.
+
+
+**Section 5B(11)(c) event-identity join accepted:** exact-head full CI [51838332549](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51838332549) passed for code head `bcb00805c296823c70444a4cd5343ff8d6046e7b`, including executable model inventory. First-class typed issuance event, operative variation terms and evidence provenance remain open. Source: `source/section-5b-11c-removal-command-event-identity-2026-12-25.md`.
