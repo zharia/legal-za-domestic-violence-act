@@ -1953,3 +1953,6 @@ The source predicate now binds the order, cost evidence and means-proof identiti
 ### Regulation 34 verification fixture correction
 
 The initial CI exposed forward references and missing fixture values for the newly added identity-to-artifact fields. The suite has been moved after semantic fixture declarations and all identity fields populated. The no-order proof now unfolds its base source fixture. Exact-head CI pending for `195fab933960ccb3587886dfdcc1c0aebf122961` and `cd74fe20e088b346e99df68b20e14a26164f98b9`.
+
+
+Regulation 34 source evidence now ties each order/cost/means identity through the source document, artifact and court-record copy. Three negative mismatches are covered; exact-head CI pending for `51862752669`, `51862775542` and the follow-up test commit.
