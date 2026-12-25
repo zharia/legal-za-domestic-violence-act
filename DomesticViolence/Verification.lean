@@ -14486,7 +14486,8 @@ example : Section19LegalAidWithinPower section19TestChildLegalAid := by
     Section19LegalAidComplainantRecipientQualified,
     Section19LegalAidRespondentRecipientQualified,
     ComplainantDefinitionAssessment.Qualifies,
-    RespondentDefinitionAssessment.Qualifies]
+    RespondentDefinitionAssessment.Qualifies,
+    Section19LegalAidOlderPersonRecipientQualified]
 
 example : Section19SubstitutedRegulationSubjectWithinPower
     (.stateLegalAid section19TestChildLegalAid) := by
@@ -14497,7 +14498,8 @@ example : Section19SubstitutedRegulationSubjectWithinPower
     Section19LegalAidComplainantRecipientQualified,
     Section19LegalAidRespondentRecipientQualified,
     ComplainantDefinitionAssessment.Qualifies,
-    RespondentDefinitionAssessment.Qualifies]
+    RespondentDefinitionAssessment.Qualifies,
+    Section19LegalAidOlderPersonRecipientQualified]
 
 /-- A child legal-aid recipient must carry age evidence. -/
 example : ¬ Section19LegalAidWithinPower
@@ -14508,7 +14510,8 @@ example : ¬ Section19LegalAidWithinPower
     Section19LegalAidComplainantRecipientQualified,
     Section19LegalAidRespondentRecipientQualified,
     ComplainantDefinitionAssessment.Qualifies,
-    RespondentDefinitionAssessment.Qualifies]
+    RespondentDefinitionAssessment.Qualifies,
+    Section19LegalAidOlderPersonRecipientQualified]
 
 /-- The child-age evidence must refer to the same legal-aid recipient. -/
 example : ¬ Section19LegalAidWithinPower
@@ -14519,7 +14522,8 @@ example : ¬ Section19LegalAidWithinPower
     Section19LegalAidComplainantRecipientQualified,
     Section19LegalAidRespondentRecipientQualified,
     ComplainantDefinitionAssessment.Qualifies,
-    RespondentDefinitionAssessment.Qualifies]
+    RespondentDefinitionAssessment.Qualifies,
+    Section19LegalAidOlderPersonRecipientQualified]
 
 /-- A person aged eighteen does not qualify under the DVA child definition. -/
 example : ¬ Section19LegalAidWithinPower
@@ -14530,7 +14534,8 @@ example : ¬ Section19LegalAidWithinPower
     Section19LegalAidComplainantRecipientQualified,
     Section19LegalAidRespondentRecipientQualified,
     ComplainantDefinitionAssessment.Qualifies,
-    RespondentDefinitionAssessment.Qualifies]
+    RespondentDefinitionAssessment.Qualifies,
+    Section19LegalAidOlderPersonRecipientQualified]
 
 /-- The substituted regulation-subject wrapper cannot bypass the child-age gate. -/
 example : ¬ Section19SubstitutedRegulationSubjectWithinPower
@@ -14543,7 +14548,8 @@ example : ¬ Section19SubstitutedRegulationSubjectWithinPower
     Section19LegalAidComplainantRecipientQualified,
     Section19LegalAidRespondentRecipientQualified,
     ComplainantDefinitionAssessment.Qualifies,
-    RespondentDefinitionAssessment.Qualifies]
+    RespondentDefinitionAssessment.Qualifies,
+    Section19LegalAidOlderPersonRecipientQualified]
 
 /-- A non-child legal-aid route does not acquire a child-age requirement. -/
 example : Section19LegalAidWithinPower section19TestDisabilityLegalAid := by
@@ -14553,7 +14559,8 @@ example : Section19LegalAidWithinPower section19TestDisabilityLegalAid := by
     Section19LegalAidComplainantRecipientQualified,
     Section19LegalAidRespondentRecipientQualified,
     ComplainantDefinitionAssessment.Qualifies,
-    RespondentDefinitionAssessment.Qualifies]
+    RespondentDefinitionAssessment.Qualifies,
+    Section19LegalAidOlderPersonRecipientQualified]
 
 example : ¬ Section19LegalAidWithinPower
     { section19TestChildLegalAid with
@@ -14563,7 +14570,8 @@ example : ¬ Section19LegalAidWithinPower
     Section19LegalAidComplainantRecipientQualified,
     Section19LegalAidRespondentRecipientQualified,
     ComplainantDefinitionAssessment.Qualifies,
-    RespondentDefinitionAssessment.Qualifies]
+    RespondentDefinitionAssessment.Qualifies,
+    Section19LegalAidOlderPersonRecipientQualified]
 
 example : ¬ Section19LegalAidWithinPower
     { section19TestChildLegalAid with
@@ -14573,7 +14581,8 @@ example : ¬ Section19LegalAidWithinPower
     Section19LegalAidComplainantRecipientQualified,
     Section19LegalAidRespondentRecipientQualified,
     ComplainantDefinitionAssessment.Qualifies,
-    RespondentDefinitionAssessment.Qualifies]
+    RespondentDefinitionAssessment.Qualifies,
+    Section19LegalAidOlderPersonRecipientQualified]
 
 def section19TestAmendedWitnessPower : Section19VersionedRegulationScopeFacts :=
   { regulationDate := ⟨2023,4,14⟩
@@ -14669,7 +14678,8 @@ example : Section19LegalAidWithinPower section19TestComplainantLegalAid := by
     Section19LegalAidRespondentRecipientQualified, section19TestComplainantLegalAid, section19TestChildLegalAid,
     section19TestLegalAidComplainantAssessment, section19TestLegalAidRelationship,
     ComplainantDefinitionAssessment.Qualifies,
-    RespondentDefinitionAssessment.Qualifies]
+    RespondentDefinitionAssessment.Qualifies,
+    Section19LegalAidOlderPersonRecipientQualified]
 
 example : ¬ Section19LegalAidWithinPower
     { section19TestComplainantLegalAid with complainantEvidence := none } := by
@@ -14678,7 +14688,8 @@ example : ¬ Section19LegalAidWithinPower
     section19TestComplainantLegalAid, section19TestChildLegalAid,
     Section19LegalAidRespondentRecipientQualified,
     ComplainantDefinitionAssessment.Qualifies,
-    RespondentDefinitionAssessment.Qualifies]
+    RespondentDefinitionAssessment.Qualifies,
+    Section19LegalAidOlderPersonRecipientQualified]
 
 example : ¬ Section19LegalAidWithinPower
     { section19TestComplainantLegalAid with recipientIdentity := 11 } := by
@@ -14687,7 +14698,8 @@ example : ¬ Section19LegalAidWithinPower
     section19TestComplainantLegalAid, section19TestChildLegalAid, section19TestLegalAidComplainantAssessment,
     ComplainantDefinitionAssessment.Qualifies,
     Section19LegalAidRespondentRecipientQualified,
-    RespondentDefinitionAssessment.Qualifies]
+    RespondentDefinitionAssessment.Qualifies,
+    Section19LegalAidOlderPersonRecipientQualified]
 
 example : ¬ Section19LegalAidWithinPower
     { section19TestComplainantLegalAid with
@@ -14699,7 +14711,8 @@ example : ¬ Section19LegalAidWithinPower
     section19TestComplainantLegalAid, section19TestChildLegalAid, section19TestLegalAidComplainantAssessment,
     ComplainantDefinitionAssessment.Qualifies,
     Section19LegalAidRespondentRecipientQualified,
-    RespondentDefinitionAssessment.Qualifies]
+    RespondentDefinitionAssessment.Qualifies,
+    Section19LegalAidOlderPersonRecipientQualified]
 
 /-- The respondent recipient route preserves the direct-act OR third-party-use alternative. -/
 example : Section19LegalAidWithinPower section19TestRespondentLegalAid := by
@@ -14708,7 +14721,8 @@ example : Section19LegalAidWithinPower section19TestRespondentLegalAid := by
     Section19LegalAidRespondentRecipientQualified, section19TestRespondentLegalAid, section19TestChildLegalAid,
     section19TestLegalAidRespondentAssessment, section19TestLegalAidRelationship,
     RespondentDefinitionAssessment.Qualifies,
-    ComplainantDefinitionAssessment.Qualifies]
+    ComplainantDefinitionAssessment.Qualifies,
+    Section19LegalAidOlderPersonRecipientQualified]
 
 example : ¬ Section19LegalAidWithinPower
     { section19TestRespondentLegalAid with respondentEvidence := none } := by
@@ -14717,7 +14731,8 @@ example : ¬ Section19LegalAidWithinPower
     section19TestRespondentLegalAid, section19TestChildLegalAid,
     Section19LegalAidComplainantRecipientQualified,
     ComplainantDefinitionAssessment.Qualifies,
-    RespondentDefinitionAssessment.Qualifies]
+    RespondentDefinitionAssessment.Qualifies,
+    Section19LegalAidOlderPersonRecipientQualified]
 
 example : ¬ Section19LegalAidWithinPower
     { section19TestRespondentLegalAid with recipientIdentity := 21 } := by
@@ -14726,7 +14741,8 @@ example : ¬ Section19LegalAidWithinPower
     section19TestRespondentLegalAid, section19TestChildLegalAid, section19TestLegalAidRespondentAssessment,
     RespondentDefinitionAssessment.Qualifies,
     Section19LegalAidComplainantRecipientQualified,
-    ComplainantDefinitionAssessment.Qualifies]
+    ComplainantDefinitionAssessment.Qualifies,
+    Section19LegalAidOlderPersonRecipientQualified]
 
 example : ¬ Section19LegalAidWithinPower
     { section19TestRespondentLegalAid with
@@ -14739,7 +14755,8 @@ example : ¬ Section19LegalAidWithinPower
     section19TestRespondentLegalAid, section19TestChildLegalAid, section19TestLegalAidRespondentAssessment,
     RespondentDefinitionAssessment.Qualifies,
     Section19LegalAidComplainantRecipientQualified,
-    ComplainantDefinitionAssessment.Qualifies]
+    ComplainantDefinitionAssessment.Qualifies,
+    Section19LegalAidOlderPersonRecipientQualified]
 
 example : Section19LegalAidWithinPower
     section19TestDisabilityLegalAid := by
@@ -14751,7 +14768,8 @@ example : Section19LegalAidWithinPower
     Section19LegalAidComplainantRecipientQualified,
     Section19LegalAidRespondentRecipientQualified,
     ComplainantDefinitionAssessment.Qualifies,
-    RespondentDefinitionAssessment.Qualifies]
+    RespondentDefinitionAssessment.Qualifies,
+    Section19LegalAidOlderPersonRecipientQualified]
 
 example : Section19SubstitutedRegulationSubjectWithinPower
     (.stateLegalAid section19TestDisabilityLegalAid) := by
@@ -14764,7 +14782,8 @@ example : Section19SubstitutedRegulationSubjectWithinPower
     Section19LegalAidComplainantRecipientQualified,
     Section19LegalAidRespondentRecipientQualified,
     ComplainantDefinitionAssessment.Qualifies,
-    RespondentDefinitionAssessment.Qualifies]
+    RespondentDefinitionAssessment.Qualifies,
+    Section19LegalAidOlderPersonRecipientQualified]
 
 example : ¬ Section19LegalAidWithinPower
     { section19TestChildLegalAid with recipient := .personWithDisability } := by
@@ -14774,7 +14793,8 @@ example : ¬ Section19LegalAidWithinPower
     Section19LegalAidComplainantRecipientQualified,
     Section19LegalAidRespondentRecipientQualified,
     ComplainantDefinitionAssessment.Qualifies,
-    RespondentDefinitionAssessment.Qualifies]
+    RespondentDefinitionAssessment.Qualifies,
+    Section19LegalAidOlderPersonRecipientQualified]
 
 example : ¬ Section19LegalAidWithinPower
     { section19TestDisabilityLegalAid with
@@ -14787,7 +14807,8 @@ example : ¬ Section19LegalAidWithinPower
     Section19LegalAidComplainantRecipientQualified,
     Section19LegalAidRespondentRecipientQualified,
     ComplainantDefinitionAssessment.Qualifies,
-    RespondentDefinitionAssessment.Qualifies]
+    RespondentDefinitionAssessment.Qualifies,
+    Section19LegalAidOlderPersonRecipientQualified]
 
 example : ¬ Section19LegalAidWithinPower
     { section19TestDisabilityLegalAid with
@@ -14802,7 +14823,8 @@ example : ¬ Section19LegalAidWithinPower
     Section19LegalAidComplainantRecipientQualified,
     Section19LegalAidRespondentRecipientQualified,
     ComplainantDefinitionAssessment.Qualifies,
-    RespondentDefinitionAssessment.Qualifies]
+    RespondentDefinitionAssessment.Qualifies,
+    Section19LegalAidOlderPersonRecipientQualified]
 
 example : Section19LegalAidWithinPower
     { section19TestChildLegalAid with recipient := .olderPerson } := by
@@ -14811,7 +14833,8 @@ example : Section19LegalAidWithinPower
     Section19LegalAidComplainantRecipientQualified,
     Section19LegalAidRespondentRecipientQualified,
     ComplainantDefinitionAssessment.Qualifies,
-    RespondentDefinitionAssessment.Qualifies]
+    RespondentDefinitionAssessment.Qualifies,
+    Section19LegalAidOlderPersonRecipientQualified]
 
 
 /-- The older-person legal-aid route consumes the external Older Persons Act
