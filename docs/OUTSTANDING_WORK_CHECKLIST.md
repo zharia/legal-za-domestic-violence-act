@@ -3051,3 +3051,16 @@ Regression examples cover a valid variation lifecycle, wrong Form 24 service eve
 
 
 **s 5B(11)(b) affidavit provenance accepted:** exact-head full CI [51842452736](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51842452736) passed for `d96542d304e06dbb33669396c04636cbe2984a15`. The offence projection now requires typed affidavit identity, route context, court-record identity, deponent/actor/provider attribution, prescribed form and oath provenance; s 5B(6)(c) requires record inclusion. Outstanding: direct joins from the context sum to the s 5B(3)(b) provider-application record, Form 24 challenge filing, Form 25/Form 26 additional-evidence record, and s 5B(1)(b) direction/application source. Authenticity/factual falsity are not proven by identity equality.
+
+
+## s 5B(11)(b) direct source joins — 25 December 2026
+
+- [ ] Replace duplicated route-context identity copies with source-record joins.
+- [ ] First: bind the s 5B(6)(c) affidavit to Form 25 request and Form 26 affidavit/capture/court-submission identities, including deponent identity and same provider/order/challenge.
+- [ ] Add a distinct Form 24 affidavit artifact and deponent identity; do not equate challenge identity with affidavit identity.
+- [ ] Bind s 5B(3)(b) affidavit to the provider application/decision identity link and same service event.
+- [ ] Create a first-class s 5B(1)(b) application/direction source identity link.
+- [ ] Add positive route tests and negative same-order/different-challenge, same-challenge/different-request, wrong-deponent, wrong-provider and cross-route substitution regressions.
+- [ ] Preserve the separation between record identity, provenance, authenticity, admissibility and factual falsity.
+
+Audit: `source/section-5b-11b-direct-source-record-join-audit-2026-12-25.md`. This is an audit, not a completed Lean increment.
