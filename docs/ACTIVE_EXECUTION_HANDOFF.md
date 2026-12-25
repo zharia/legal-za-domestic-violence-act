@@ -1519,3 +1519,7 @@ New evidence types in `RegulationSemantics.lean`: `Regulation23FinalOrderSourceE
 Regulation 23 source negative coverage now also rejects absent Form 29 identity, issuing-officer court-record mismatch, complainant recipient substitution and respondent return-artifact substitution. Current code head `e70ec697c856a58354ffe0f24fff8d28acbcda05`; exact-head CI pending.
 
 Regulation 23 proof correction: the respondent was not present at court in the fixture, so the hand-service authority branch requires `IsRegulation32HandServiceActor` to be unfolded in the source-provenance proofs. Added it to the respondent-route proof reductions. Code head `fc950244cd57a68eee5dd97296712eeeae38a53a`; exact-head CI pending.
+
+### Accepted Regulation 23 source provenance
+
+Exact-head full CI [51857869220](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51857869220) passed for `fc950244cd57a68eee5dd97296712eeeae38a53a`. Regulation 23's initial source provenance layer is accepted. Continue with the Regulation 24 party-specific source evidence and ensure respondent/complainant successful-service events are distinct; the existing fixture had reused one event/return identity for both recipients, so the complainant fixture now carries its own event/return identity.
