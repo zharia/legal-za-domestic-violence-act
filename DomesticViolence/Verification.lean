@@ -29036,6 +29036,9 @@ example : ¬ Section5BRemovalOrderRegulation20SourceProvenanceLinked
         sourceArtifactIdentity := 999
         sourceArtifactIdentityInCourtRecord := 999 } } := by  simp [Section5BRemovalOrderRegulation20SourceProvenanceLinked,
     Section5BRemovalOrderRegulation20LifecycleLinked,
+    Section5BRemovalOrderIssuanceEventLinked,
+    Section5BRemovalCommandEventIdentityLinked,
+    Section5BRemovalOrderDuty,
     section5BRegulation20VariationLifecycleLinked,
     section5BRegulation20VariationSourceProvenanceFixture,
     section5BOriginalOrderSourceEvidence,
@@ -29062,6 +29065,9 @@ example : ¬ Section5BRemovalOrderRegulation20SourceProvenanceLinked
         parentInstrumentIdentity := some 499
         parentInstrumentIdentityInCourtRecord := some 499 } } := by  simp [Section5BRemovalOrderRegulation20SourceProvenanceLinked,
     Section5BRemovalOrderRegulation20LifecycleLinked,
+    Section5BRemovalOrderIssuanceEventLinked,
+    Section5BRemovalCommandEventIdentityLinked,
+    Section5BRemovalOrderDuty,
     section5BRegulation20VariationLifecycleLinked,
     section5BRegulation20VariationSourceProvenanceFixture,
     section5BOriginalOrderSourceEvidence,
@@ -29088,6 +29094,9 @@ example : ¬ Section5BRemovalOrderRegulation20SourceProvenanceLinked
         section5BOriginalOrderSourceEvidence with
         authenticityAssessmentRecorded := False } } := by  simp [Section5BRemovalOrderRegulation20SourceProvenanceLinked,
     Section5BRemovalOrderRegulation20LifecycleLinked,
+    Section5BRemovalOrderIssuanceEventLinked,
+    Section5BRemovalCommandEventIdentityLinked,
+    Section5BRemovalOrderDuty,
     section5BRegulation20VariationLifecycleLinked,
     section5BRegulation20VariationSourceProvenanceFixture,
     section5BOriginalOrderSourceEvidence,
@@ -29114,6 +29123,9 @@ example : ¬ Section5BRemovalOrderRegulation20SourceProvenanceLinked
         section5BVariationOrderSourceEvidence with
         sourceDocumentIdentityInCourtRecord := 999 } } := by  simp [Section5BRemovalOrderRegulation20SourceProvenanceLinked,
     Section5BRemovalOrderRegulation20LifecycleLinked,
+    Section5BRemovalOrderIssuanceEventLinked,
+    Section5BRemovalCommandEventIdentityLinked,
+    Section5BRemovalOrderDuty,
     section5BRegulation20VariationLifecycleLinked,
     section5BRegulation20VariationSourceProvenanceFixture,
     section5BOriginalOrderSourceEvidence,
@@ -29138,6 +29150,9 @@ example : ¬ Section5BRemovalOrderRegulation20LifecycleLinked
     { section5BRegulation20VariationLifecycleFixture with
       form24Challenge := none } := by
   simp [Section5BRemovalOrderRegulation20LifecycleLinked,
+    Section5BRemovalOrderIssuanceEventLinked,
+    Section5BRemovalCommandEventIdentityLinked,
+    Section5BRemovalOrderDuty,
     Section5BRemovalOrderIssuanceEventLinked,
     Section5BRemovalCommandEventIdentityLinked,
     Section5BRemovalOrderDuty,
@@ -29178,6 +29193,9 @@ example : ¬ Section5BRemovalOrderRegulation20LifecycleLinked
           removalTermsIdentityInOrder := 799
         } } } := by
   simp [Section5BRemovalOrderRegulation20LifecycleLinked,
+    Section5BRemovalOrderIssuanceEventLinked,
+    Section5BRemovalCommandEventIdentityLinked,
+    Section5BRemovalOrderDuty,
     Section5BRemovalOrderIssuanceEventLinked,
     Section5BRemovalCommandEventIdentityLinked,
     Section5BRemovalOrderDuty,
@@ -29230,6 +29248,9 @@ example : ¬ Section5BRemovalOrderRegulation20LifecycleLinked
           operativeRemovalTermsIdentity := 799
         } } } := by
   simp [Section5BRemovalOrderRegulation20LifecycleLinked,
+    Section5BRemovalOrderIssuanceEventLinked,
+    Section5BRemovalCommandEventIdentityLinked,
+    Section5BRemovalOrderDuty,
     Section5BRemovalOrderIssuanceEventLinked,
     Section5BRemovalCommandEventIdentityLinked,
     Section5BRemovalOrderDuty,
