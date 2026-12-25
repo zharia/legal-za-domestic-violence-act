@@ -259,6 +259,10 @@ def section5BCalendarFixture (ordinaryDays : Nat) :
     publicHolidayCalendarSupported := True
     courtClosureCalendarSupported := True }
 
+theorem section5BCalendarFixture_valid (ordinaryDays : Nat) :
+    (section5BCalendarFixture ordinaryDays).Valid := by
+  simp [Section5BCourtDayCalendarEvidence.Valid, section5BCalendarFixture]
+
 example : Section5BOrdinaryCourtDaysElapsed (section5BCalendarFixture 5) = 5 := by
   decide
 
@@ -320,13 +324,13 @@ example :
   have hCount :
       Section5BOrdinaryCourtDaysElapsed (section5BCalendarFixture 6) = 6 := by
     decide
+  have hValid := section5BCalendarFixture_valid 6
   simp [Section5BCalendarVerifiedFailureToFurnish,
     section5BCalendarVerifiedFailureFixture, Section5BFailureToFurnishInTime,
     section5BResponseFixture, section5BDirectServiceFixture,
     Section5BDirectionServed, Section5BDirectionServiceCompliant,
-    Section5BCourtDayCalendarEvidence.Valid, section5BCalendarFixture,
     Section5BServiceLinkedExtensionPermitted, Section5BExtensionPermitted,
-    hCount]
+    hCount, hValid]
 
 example :
     ¬ Section5BCalendarVerifiedFailureToFurnish
@@ -334,13 +338,13 @@ example :
   have hCount :
       Section5BOrdinaryCourtDaysElapsed (section5BCalendarFixture 5) = 5 := by
     decide
+  have hValid := section5BCalendarFixture_valid 5
   simp [Section5BCalendarVerifiedFailureToFurnish,
     section5BCalendarVerifiedFailureFixture, Section5BFailureToFurnishInTime,
     section5BResponseFixture, section5BDirectServiceFixture,
     Section5BDirectionServed, Section5BDirectionServiceCompliant,
-    Section5BCourtDayCalendarEvidence.Valid, section5BCalendarFixture,
     Section5BServiceLinkedExtensionPermitted, Section5BExtensionPermitted,
-    hCount]
+    hCount, hValid]
 
 example :
     ¬ Section5BCalendarVerifiedFailureToFurnish
@@ -349,13 +353,13 @@ example :
   have hCount :
       Section5BOrdinaryCourtDaysElapsed (section5BCalendarFixture 6) = 6 := by
     decide
+  have hValid := section5BCalendarFixture_valid 6
   simp [Section5BCalendarVerifiedFailureToFurnish,
     section5BCalendarVerifiedFailureFixture, Section5BFailureToFurnishInTime,
     section5BResponseFixture, section5BDirectServiceFixture,
     Section5BDirectionServed, Section5BDirectionServiceCompliant,
-    Section5BCourtDayCalendarEvidence.Valid, section5BCalendarFixture,
     Section5BServiceLinkedExtensionPermitted, Section5BExtensionPermitted,
-    hCount]
+    hCount, hValid]
 
 /-- The s 5B(11)(a) assessment projects into the existing s 17(3) actor- and
 failure-specific offence interface without collapsing the other three routes. -/
