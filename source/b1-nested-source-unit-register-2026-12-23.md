@@ -574,70 +574,13 @@ These context-specific rules prevent repeated labels from being collapsed into o
 | `DVA:s-9:L1728:ii` | s 9 | 1728 | ii | s 9(4)(b)(ii) | s 9(4)(b) | (ii)    in terms of section 102 of the Firearms Control Act, 2000, determine whether the | Primary Gazette reconciled; see source/b1-primary-source-reconciliation-section-9-2026-12-24.md. |
 | `DVA:s-9:L1731:iii` | s 9 | 1731 | iii | s 9(4)(b)(iii) | s 9(4)(b) | (iii)   inform the National Commissioner of the South African Police Service of their | Primary Gazette reconciled; see source/b1-primary-source-reconciliation-section-9-2026-12-24.md. |
 | `DVA:component:s-10` | s 10 | 1735 | s 10 | s 10 | Act | — | Component heading |
-| `DVA:s-10:L1737:1` | s 10 | 1737 | 1 | s 10(1) | s 10 | (1) | Provisional parent candidate; verify against primary source |
-| `DVA:s-10:L1738:a` | s 10 | 1738 | a | s 10(1)(a) | s 10(1) | (a)    A complainant or a respondent may, upon written notice to the other party and the court | Provisional parent candidate; verify against primary source |
-| `DVA:s-10:L1742:b` | s 10 | 1742 | b | s 10(1)(b) | s 10(1) | (b)    The other party must, if they oppose the application, within 10 days of the notice referred | Provisional parent candidate; verify against primary source |
-| `DVA:s-10:L1747:2` | s 10 | 1747 | 2 | s 10(2) | s 10 | (2)   If the court is satisfied that— | Provisional parent candidate; verify against primary source |
-| `DVA:s-10:L1749:a` | s 10 | 1749 | a | s 10(2)(a) | s 10(2) | (a)    circumstances have changed materially since the granting of the original protection order; | Provisional parent candidate; verify against primary source |
-| `DVA:s-10:L1751:b` | s 10 | 1751 | b | s 10(2)(b) | s 10(2) | (b)    good cause has been shown for the variation or setting aside of the protection order; and | Provisional parent candidate; verify against primary source |
-| `DVA:s-10:L1753:c` | s 10 | 1753 | c | s 10(2)(c) | s 10(2) | (c)    proper service has been effected on the respondent, | Provisional parent candidate; verify against primary source |
-| `DVA:s-10:L1759:3` | s 10 | 1759 | 3 | s 10(3) | s 10 | (3)   The clerk of the court must forward a notice as prescribed to the complainant and the respondent | Provisional parent candidate; verify against primary source |
 | `DVA:component:s-11` | s 11 | 1762 | s 11 | s 11 | Act | — | Component heading |
-| `DVA:s-11:L1764:1` | s 11 | 1764 | 1 | s 11(1) | s 11 | (1) | Provisional parent candidate; verify against primary source |
-| `DVA:s-11:L1765:a` | s 11 | 1765 | a | s 11(1)(a) | s 11(1) | (a)   No person may be present during any proceedings in terms of this Act except— | Provisional parent candidate; verify against primary source |
-| `DVA:s-11:L1767:a` | s 11 | 1767 | a | s 11(1)(a)(a) | s 11(1)(a) | (a)    officers of the court; | Provisional parent candidate; verify against primary source |
-| `DVA:s-11:L1769:b` | s 11 | 1769 | b | s 11(1)(a)(b) | s 11(1)(a) | (b)    the parties to the proceedings; | Provisional parent candidate; verify against primary source |
-| `DVA:s-11:L1771:c` | s 11 | 1771 | c | s 11(1)(a)(c) | s 11(1)(a) | (c)    any person bringing an application on behalf of the complainant in terms of section | Provisional parent candidate; verify against primary source |
-| `DVA:s-11:L1774:d` | s 11 | 1774 | d | s 11(1)(a)(d) | s 11(1)(a) | (d)    any legal representative representing any party to the proceedings; | Provisional parent candidate; verify against primary source |
-| `DVA:s-11:L1776:e` | s 11 | 1776 | e | s 11(1)(a)(e) | s 11(1)(a) | (e)    witnesses; | Provisional parent candidate; verify against primary source |
-| `DVA:s-11:L1778:f` | s 11 | 1778 | f | s 11(1)(a)(f) | s 11(1)(a) | (f)    not more than three persons for the purpose of providing support to the complainant; | Provisional parent candidate; verify against primary source |
-| `DVA:s-11:L1780:g` | s 11 | 1780 | g | s 11(1)(a)(g) | s 11(1)(a) | (g)    not more than three persons for the purpose of providing support to the respondent; | Provisional parent candidate; verify against primary source |
-| `DVA:s-11:L1783:h` | s 11 | 1783 | h | s 11(1)(a)(h) | s 11(1)(a) | (h)    any other person whom the court permits to be present: | Provisional parent candidate; verify against primary source |
-| `DVA:s-11:L1788:b` | s 11 | 1788 | b | s 11(1)(b) | s 11(1) | (b)   Nothing in this subsection limits any other power of the court to hear proceedings in camera | Provisional parent candidate; verify against primary source |
-| `DVA:s-11:L1791:2` | s 11 | 1791 | 2 | s 11(2) | s 11 | (2) | Provisional parent candidate; verify against primary source |
-| `DVA:s-11:L1792:a` | s 11 | 1792 | a | s 11(2)(a) | s 11(2) | (a)   No person may publish in any manner any information which might, directly or indirectly, | Provisional parent candidate; verify against primary source |
-| `DVA:s-11:L1795:b` | s 11 | 1795 | b | s 11(2)(b) | s 11(2) | (b)   The court, if it is satisfied that it is in the interests of justice, may direct that any information | Provisional parent candidate; verify against primary source |
 | `DVA:component:s-12` | s 12 | 1802 | s 12 | s 12 | Act | — | Component heading |
-| `DVA:s-12:L1804:1` | s 12 | 1804 | 1 | s 12(1) | s 12 | (1)   Any court within the area in which— | Provisional parent candidate; verify against primary source |
-| `DVA:s-12:L1806:a` | s 12 | 1806 | a | s 12(1)(a) | s 12(1) | (a)   the complainant permanently or temporarily resides, studies, carries on business or is | Provisional parent candidate; verify against primary source |
-| `DVA:s-12:L1809:b` | s 12 | 1809 | b | s 12(1)(b) | s 12(1) | (b)   the respondent permanently or temporarily resides, studies, carries on business or is | Provisional parent candidate; verify against primary source |
-| `DVA:s-12:L1812:c` | s 12 | 1812 | c | s 12(1)(c) | s 12(1) | (c)   the cause of action arose, | Provisional parent candidate; verify against primary source |
-| `DVA:s-12:L1817:2` | s 12 | 1817 | 2 | s 12(2) | s 12 | (2)   No specific minimum period is required in relation to subsection (1)(a) or (b). | Provisional parent candidate; verify against primary source |
-| `DVA:s-12:L1820:3` | s 12 | 1820 | 3 | s 12(3) | s 12 | (3)   A protection order is enforceable throughout the Republic. | Provisional parent candidate; verify against primary source |
 | `DVA:component:s-13` | s 13 | 1822 | s 13 | s 13 | Act | — | Component heading |
-| `DVA:s-13:L1824:1` | s 13 | 1824 | 1 | s 13(1) | s 13 | (1) | Provisional parent candidate; verify against primary source |
-| `DVA:s-13:L1825:a` | s 13 | 1825 | a | s 13(1)(a) | s 13(1) | (a)   Service of any document in terms of this Act must [forthwith] be effected immediately on | Provisional parent candidate; verify against primary source |
-| `DVA:s-13:L1829:b` | s 13 | 1829 | b | s 13(1)(b) | s 13(1) | (b)   Where the complainant and respondent share the same residence, the service of | Provisional parent candidate; verify against primary source |
-| `DVA:s-13:L1832:i` | s 13 | 1832 | i | s 13(1)(b)(i) | s 13(1)(b) | (i)      referred to in sections 5(3)(a) or (4) and 6(5)(a), must be effected by hand on the | Provisional parent candidate; verify against primary source |
-| `DVA:s-13:L1835:ii` | s 13 | 1835 | ii | s 13(1)(b)(ii) | s 13(1)(b) | (ii)     referred to in sections 5(7)(c) and 6(5)(b), must be effected by hand on the | Provisional parent candidate; verify against primary source |
-| `DVA:s-13:L1838:c` | s 13 | 1838 | c | s 13(1)(c) | s 13(1) | (c)    If the court is satisfied that service of any document cannot be effected in the prescribed | Provisional parent candidate; verify against primary source |
-| `DVA:s-13:L1843:2` | s 13 | 1843 | 2 | s 13(2) | s 13 | (2)   The regulations contemplated in section 19 must make provision for financial assistance by the | Provisional parent candidate; verify against primary source |
 | `DVA:component:s-14` | s 14 | 1847 | s 14 | s 14 | Act | — | Component heading |
 | `DVA:component:s-15` | s 15 | 1851 | s 15 | s 15 | Act | — | Component heading |
-| `DVA:s-15:L1853:1` | s 15 | 1853 | 1 | s 15(1) | s 15 | (1)   The court may, having regard to the conduct of the parties as far as it may be relevant, make an | Provisional parent candidate; verify against primary source |
-| `DVA:s-15:L1857:2` | s 15 | 1857 | 2 | s 15(2) | s 15 | (2)   Notwithstanding subsection (1), the court must where a final protection order is issued in terms | Provisional parent candidate; verify against primary source |
-| `DVA:s-15:L1860:a` | s 15 | 1860 | a | s 15(2)(a) | s 15(2) | (a)    service of any process or documents; | Provisional parent candidate; verify against primary source |
-| `DVA:s-15:L1862:b` | s 15 | 1862 | b | s 15(2)(b) | s 15(2) | (b)    obtaining of information as contemplated in section 5B(1)(b); | Provisional parent candidate; verify against primary source |
-| `DVA:s-15:L1864:c` | s 15 | 1864 | c | s 15(2)(c) | s 15(2) | (c)    providing of the information referred to in section 5B(6); or | Provisional parent candidate; verify against primary source |
-| `DVA:s-15:L1866:d` | s 15 | 1866 | d | s 15(2)(d) | s 15(2) | (d)    removal of, or disabling of access to, electronic communication contemplated in section | Provisional parent candidate; verify against primary source |
 | `DVA:component:s-16` | s 16 | 1870 | s 16 | s 16 | Act | — | Component heading |
 | `DVA:component:s-17` | s 17 | 1876 | s 17 | s 17 | Act | — | Component heading |
-| `DVA:s-17:L1878:1` | s 17 | 1878 | 1 | s 17(1) | s 17 | (1)   Notwithstanding the provisions of any other law, any person who— | Hierarchy and statutory unit verified against Act 14/2021 s 22, GG 45824, printed p. 56; s 17(1)(d) has later Act 15/2023 s 19 overlay where applicable. |
-| `DVA:s-17:L1880:a` | s 17 | 1880 | a | s 17(1)(a) | s 17(1) | (a)    contravenes any prohibition, condition, obligation or order imposed in terms of section 7; | Hierarchy and statutory unit verified against Act 14/2021 s 22, GG 45824, printed p. 56; s 17(1)(d) has later Act 15/2023 s 19 overlay where applicable. |
-| `DVA:s-17:L1882:b` | s 17 | 1882 | b | s 17(1)(b) | s 17(1) | (b)    contravenes the provisions of section 11(2)(a); | Hierarchy and statutory unit verified against Act 14/2021 s 22, GG 45824, printed p. 56; s 17(1)(d) has later Act 15/2023 s 19 overlay where applicable. |
-| `DVA:s-17:L1884:c` | s 17 | 1884 | c | s 17(1)(c) | s 17(1) | (c)    fails to comply with any direction in terms of the provisions of section 11(2)(b); or | Hierarchy and statutory unit verified against Act 14/2021 s 22, GG 45824, printed p. 56; s 17(1)(d) has later Act 15/2023 s 19 overlay where applicable. |
-| `DVA:s-17:L1886:d` | s 17 | 1886 | d | s 17(1)(d) | s 17(1) | (d)    in an affidavit referred to in section 8(4)(a), or in a declaration relating to any application | Hierarchy and Act 14/2021 p. 56 / Act 15/2023 s 19 p. 22 version overlay verified; affidavit/declaration interval recorded. |
-| `DVA:s-17:L1892:i` | s 17 | 1892 | i | s 17(1)(i) | s 17(1) | (i)    in the case of an offence referred to in paragraph (a)— | Hierarchy and statutory unit verified against Act 14/2021 s 22, GG 45824, printed p. 56; s 17(1)(d) has later Act 15/2023 s 19 overlay where applicable. |
-| `DVA:s-17:L1894:aa` | s 17 | 1894 | aa | s 17(1)(i)(aa) | s 17(1)(i) | (aa)   if it is a first conviction, to a fine or imprisonment for a period not exceeding five | Hierarchy and statutory unit verified against Act 14/2021 s 22, GG 45824, printed p. 56; s 17(1)(d) has later Act 15/2023 s 19 overlay where applicable. |
-| `DVA:s-17:L1897:bb` | s 17 | 1897 | bb | s 17(1)(i)(bb) | s 17(1)(i) | (bb)   if it is a second or subsequent conviction, to a fine or imprisonment for a period not | Hierarchy and statutory unit verified against Act 14/2021 s 22, GG 45824, printed p. 56; s 17(1)(d) has later Act 15/2023 s 19 overlay where applicable. |
-| `DVA:s-17:L1900:ii` | s 17 | 1900 | ii | s 17(1)(ii) | s 17(1) | (ii)   in the case of an offence contemplated in paragraph (b), (c), or (d)— | Hierarchy and statutory unit verified against Act 14/2021 s 22, GG 45824, printed p. 56; s 17(1)(d) has later Act 15/2023 s 19 overlay where applicable. |
-| `DVA:s-17:L1902:aa` | s 17 | 1902 | aa | s 17(1)(ii)(aa) | s 17(1)(ii) | (aa)   if it is a first conviction, to a fine or imprisonment for a period not exceeding two | Hierarchy and statutory unit verified against Act 14/2021 s 22, GG 45824, printed p. 56; s 17(1)(d) has later Act 15/2023 s 19 overlay where applicable. |
-| `DVA:s-17:L1905:bb` | s 17 | 1905 | bb | s 17(1)(ii)(bb) | s 17(1)(ii) | (bb)   if it is a second or subsequent conviction, to a fine or imprisonment for a period not | Hierarchy and statutory unit verified against Act 14/2021 s 22, GG 45824, printed p. 56; s 17(1)(d) has later Act 15/2023 s 19 overlay where applicable. |
-| `DVA:s-17:L1908:2` | s 17 | 1908 | 2 | s 17(2) | s 17 | (2)   Any person who is convicted of an offence referred to in section 5A(3), is liable on conviction to | Hierarchy and statutory unit verified against Act 14/2021 s 22, GG 45824, printed p. 56; s 17(1)(d) has later Act 15/2023 s 19 overlay where applicable. |
-| `DVA:s-17:L1912:3` | s 17 | 1912 | 3 | s 17(3) | s 17 | (3)   Any electronic communications service provider or employee of an electronic communications | Hierarchy and folio verified against Act 14/2021 s 22, GG 45824 p. 56; s 17(3) reference to s 5B(11)(a)–(d) matches the four offence paragraphs. Prior U-077 source-note/model error resolved 24 Dec 2026; see `source/section-17-s5b-cross-reference-verification-correction-2026-12-24.md`. |
-| `DVA:s-17:L1916:a` | s 17 | 1916 | a | s 17(3)(a) | s 17(3) | (a)     an electronic communications service provider, to a fine not exceeding R10 000; or | Hierarchy and statutory unit verified against Act 14/2021 s 22, GG 45824, printed p. 56; s 17(1)(d) has later Act 15/2023 s 19 overlay where applicable. |
-| `DVA:s-17:L1918:b` | s 17 | 1918 | b | s 17(3)(b) | s 17(3) | (b)     an employee of an electronic communications service provider, to a fine or imprisonment | Hierarchy and statutory unit verified against Act 14/2021 s 22, GG 45824, printed p. 56; s 17(1)(d) has later Act 15/2023 s 19 overlay where applicable. |
-| `DVA:s-17:L1921:4` | s 17 | 1921 | 4 | s 17(4) | s 17 | (4)   A person who is convicted of an offence referred to in section 2B(4), is liable on conviction to a | Hierarchy and statutory unit verified against Act 14/2021 s 22, GG 45824, printed p. 56; s 17(1)(d) has later Act 15/2023 s 19 overlay where applicable. |
 | `DVA:component:s-18` | s 18 | 1926 | s 18 | s 18 | Act | — | Component heading |
 | `DVA:s-18:L1928:1` | s 18 | 1928 | 1 | s 18(1) | s 18 | (1)   No prosecutor may— | Provisional parent candidate; verify against primary source |
 | `DVA:s-18:L1930:a` | s 18 | 1930 | a | s 18(1)(a) | s 18(1) | (a)     refuse to institute a prosecution; or | Provisional parent candidate; verify against primary source |
@@ -753,12 +696,6 @@ The following candidate hierarchy has been checked against the Act 14/2021 secti
 
 | B1 candidate ID | Confirmed statutory unit | Primary Gazette locator | Effective interval | Legal-effect class / source disposition |
 |---|---|---|---|---|
-| `DVA:s-15:L1853:1` | s 15(1) | Act 14/2021 s 20, GG 45824, printed p. 54 | From 14 Apr 2023 | Discretionary costs power; three disjunctive conduct grounds, with the court's satisfaction threshold. |
-| `DVA:s-15:L1857:2` | s 15(2) | Act 14/2021 s 20, GG 45824, printed p. 54 | From 14 Apr 2023 | Mandatory respondent-cost duty, triggered when a final s 6 protection order is issued; parent of (a)–(d). |
-| `DVA:s-15:L1860:a` | s 15(2)(a) | Act 14/2021 s 20, GG 45824, printed p. 54 | From 14 Apr 2023 | Mandatory cost head: service of process or documents. |
-| `DVA:s-15:L1862:b` | s 15(2)(b) | Act 14/2021 s 20, GG 45824, printed p. 54 | From 14 Apr 2023 | Mandatory cost head: obtaining information under s 5B(1)(b); this cross-reference aligns with the information-provision operation. |
-| `DVA:s-15:L1864:c` | s 15(2)(c) | Act 14/2021 s 20, GG 45824, printed p. 54 | From 14 Apr 2023 | Mandatory cost head text says providing information but literally cites s 5B(6); preserve as enacted. Subject/reference mismatch formally represented; interpretation open under U-076. |
-| `DVA:s-15:L1866:d` | s 15(2)(d) | Act 14/2021 s 20, GG 45824, printed p. 54 | From 14 Apr 2023 | Mandatory cost head text says removal/disabling but literally cites s 5B(7); preserve as enacted. Subject/reference mismatch formally represented; interpretation open under U-076. |
 
 The s 5B target units are themselves enacted by Act 14/2021 s 10, GG 45824, printed pp. 34–38: s 5B(6) is the removal/disabling order and s 5B(7) the respondent notification duty. The same Act therefore contains both sides of the apparent mismatch. No transposition has been made.
 
@@ -771,24 +708,6 @@ This slice validates the candidate hierarchy against the principal Act and the e
 
 | B1 candidate ID | Confirmed statutory unit | Primary source locator | Effective interval / operation | Legal-effect class |
 |---|---|---|---|---|
-| `DVA:s-10:L1737:1` | s 10(1) | Act 14/2021 s 16, GG 45824, printed p. 52 | Substituted subsection; from 14 Apr 2023 | Application entitlement and opposition procedure parent. |
-| `DVA:s-10:L1738:a` | s 10(1)(a) | Act 14/2021 s 16, GG 45824, printed p. 52 | From 14 Apr 2023 | Complainant/respondent application entitlement by written notice to other party and court, in prescribed manner. |
-| `DVA:s-10:L1742:b` | s 10(1)(b) | Act 14/2021 s 16, GG 45824, printed p. 52 | Inserted by substitution; from 14 Apr 2023 | Opposing party's ten-day written-notice duty to other party and court, with grounds and facts. |
-| `DVA:s-10:L1747:2` | s 10(2) | Act 14/2021 s 16, GG 45824, printed p. 52 | Substituted subsection; from 14 Apr 2023 | Court power subject to material change, good cause and proper service; complainant-only free-and-voluntary proviso. |
-| `DVA:s-10:L1749:a` | s 10(2)(a) | Act 14/2021 s 16, GG 45824, printed p. 52 | From 14 Apr 2023 | Material-change condition. |
-| `DVA:s-10:L1751:b` | s 10(2)(b) | Act 14/2021 s 16, GG 45824, printed p. 52 | From 14 Apr 2023 | Good-cause condition. |
-| `DVA:s-10:L1753:c` | s 10(2)(c) | Act 14/2021 s 16, GG 45824, printed p. 52 | From 14 Apr 2023 | Proper-service condition. |
-| `DVA:s-10:L1759:3` | s 10(3) | Act 116/1998, GG 19537, printed p. 16 | Original subsection from 15 Dec 1999; retained by Act 14/2021 s 16 | Clerk's prescribed notice duty to complainant and respondent if order varied/set aside. |
-| `DVA:s-11:L1791:2` | s 11(2) | Act 14/2021 s 17, GG 45824, printed p. 52 | Substituted subsection; from 14 Apr 2023 | Publication prohibition and discretionary court direction parent. |
-| `DVA:s-11:L1792:a` | s 11(2)(a) | Act 14/2021 s 17, GG 45824, printed p. 52 | From 14 Apr 2023 | Absolute identity-publication prohibition; wording “shall” changed to “may” without relaxing the prohibition. |
-| `DVA:s-11:L1795:b` | s 11(2)(b) | Act 14/2021 s 17, GG 45824, printed p. 52 | From 14 Apr 2023 | Discretionary interests-of-justice direction; deletion of “further” expands scope; bona fide non-identifying law-report exception retained. |
-| `DVA:s-13:L1824:1` | s 13(1) | Act 14/2021 s 19, GG 45824, printed p. 54 | Substituted subsection; from 14 Apr 2023 | Service-of-documents duty parent; immediate service, shared-residence personal service and court-authorised alternative service. |
-| `DVA:s-13:L1825:a` | s 13(1)(a) | Act 14/2021 s 19, GG 45824, printed p. 54 | From 14 Apr 2023 | Immediate prescribed service on affected person at residence/business/employment/study by clerk, sheriff or peace officer. |
-| `DVA:s-13:L1829:b` | s 13(1)(b) | Act 14/2021 s 19, GG 45824, printed p. 54 | From 14 Apr 2023 | Shared-residence hand-service rule; parent of (i) and (ii). |
-| `DVA:s-13:L1832:i` | s 13(1)(b)(i) | Act 14/2021 s 19, GG 45824, printed p. 54 | From 14 Apr 2023 | Personal hand service on respondent for listed application/return-date documents. |
-| `DVA:s-13:L1835:ii` | s 13(1)(b)(ii) | Act 14/2021 s 19, GG 45824, printed p. 54 | From 14 Apr 2023 | Personal hand service on complainant for listed final-order documents. |
-| `DVA:s-13:L1838:c` | s 13(1)(c) | Act 14/2021 s 19, GG 45824, printed p. 54 | From 14 Apr 2023 | Court-authorised alternative form/manner only where prescribed service cannot be effected. |
-| `DVA:s-13:L1843:2` | s 13(2) | Act 116/1998, GG 19537, printed p. 18 | Original subsection from 15 Dec 1999; not substituted by Act 14/2021 s 19 (which replaces s 13(1) only) | Regulatory duty to provide State financial assistance to complainants/respondents without means to pay service fees. |
 
 The original s 10(1) and (2), and original s 11(2), appear in Act 116/1998, GG 19537, printed p. 16. Their original version is preserved in the section-specific versioned Lean models. Act 14/2021 s 16 substitutes only s 10(1) and (2), leaving s 10(3) intact; s 17 substitutes s 11(2); s 19 substitutes only s 13(1), leaving s 13(2) intact. The date boundaries above reflect the general commencement under Proclamation R.117, not the 2022 publication date of the amending Act.
 
@@ -806,17 +725,6 @@ The s 11(1) candidate hierarchy is confirmed against Act 116/1998, GG 19537, pri
 
 | B1 candidate ID | Confirmed statutory unit | Primary source locator | Hierarchy / legal-effect class |
 |---|---|---|---|
-| `DVA:s-11:L1764:1` | s 11(1) | Act 116/1998, GG 19537, printed p. 16 | Subsection parent; closed-attendance prohibition with statutory exceptions and proviso. |
-| `DVA:s-11:L1765:a` | s 11(1)(a) | Act 116/1998, GG 19537, printed p. 16 | Opening exception clause; parent of the nested permitted-attendee list (a)–(h). |
-| `DVA:s-11:L1767:a` | s 11(1)(a), nested list item (a) | Act 116/1998, GG 19537, printed p. 16 | Court officers permitted to attend. |
-| `DVA:s-11:L1769:b` | s 11(1)(a), nested list item (b) | Act 116/1998, GG 19537, printed p. 16 | Parties permitted to attend. |
-| `DVA:s-11:L1771:c` | s 11(1)(a), nested list item (c) | Act 116/1998, GG 19537, printed p. 16 | Person bringing an application on behalf of complainant under s 4(3). |
-| `DVA:s-11:L1774:d` | s 11(1)(a), nested list item (d) | Act 116/1998, GG 19537, printed p. 16 | Legal representative permitted to attend. |
-| `DVA:s-11:L1776:e` | s 11(1)(a), nested list item (e) | Act 116/1998, GG 19537, printed p. 16 | Witnesses permitted to attend. |
-| `DVA:s-11:L1778:f` | s 11(1)(a), nested list item (f) | Act 116/1998, GG 19537, printed p. 16 | Up to three complainant support persons. |
-| `DVA:s-11:L1780:g` | s 11(1)(a), nested list item (g) | Act 116/1998, GG 19537, printed p. 16 | Up to three respondent support persons. |
-| `DVA:s-11:L1783:h` | s 11(1)(a), nested list item (h) | Act 116/1998, GG 19537, printed p. 16 | Any other person whom the court permits; followed by interests-of-justice exclusion proviso. |
-| `DVA:s-11:L1788:b` | s 11(1)(b) | Act 116/1998, GG 19537, printed p. 16 | Separate non-derogation rule preserving other court powers to hear in camera or exclude persons. |
 
 The source hierarchy rule is contextual: the (a)–(h) attendee list is nested under the opening s 11(1)(a), not treated as siblings of the later s 11(1)(b). This matches the original Gazette layout and syntax. The current Lean models for the attendance cap, interests-of-justice exclusion and s 11(1)(b) preservation remain distinct. This validates the s 11(1) source slice only; AR-066 remains partial pending full subunit/semantic review.
 
@@ -827,12 +735,6 @@ The s 12 B1 candidate hierarchy is checked against Act 116/1998, GG 19537, print
 
 | B1 candidate ID | Confirmed statutory unit | Primary source locator | Effective interval / legal-effect class |
 |---|---|---|---|
-| `DVA:s-12:L1804:1` | s 12(1) | Act 14/2021 s 18, GG 45824, printed p. 54 | Substituted from 14 Apr 2023; territorial jurisdiction parent. |
-| `DVA:s-12:L1806:a` | s 12(1)(a) | Act 14/2021 s 18, GG 45824, printed p. 54 | Complainant connections: permanent/temporary residence, study, business, employment. |
-| `DVA:s-12:L1809:b` | s 12(1)(b) | Act 14/2021 s 18, GG 45824, printed p. 54 | Respondent connections: permanent/temporary residence, study, business, employment. |
-| `DVA:s-12:L1812:c` | s 12(1)(c) | Act 14/2021 s 18, GG 45824, printed p. 54 | Cause-of-action location gateway, retained in substituted subsection. |
-| `DVA:s-12:L1817:2` | s 12(2) | Act 14/2021 s 18, GG 45824, printed p. 54 | Substituted from 14 Apr 2023; no specific minimum period for both (1)(a) and (b). Original rule applied only to (1)(a). |
-| `DVA:s-12:L1820:3` | s 12(3) | Act 116/1998, GG 19537, printed p. 16 | Original subsection from 15 Dec 1999; retained by Act 14/2021 s 18; Republic-wide enforceability distinct from issuing-court territorial jurisdiction. |
 
 The original version is checked against the principal Act: no study gateway, and the no-minimum-period rule only for complainant connections under (1)(a). The substituted version adds study for both parties and extends the no-minimum-period rule to both (1)(a) and (b). This B1 validation does not close all section 12 source units or B2 semantic acceptance. Source note: source/section-12-versioned-jurisdiction-formalisation-2026-12-23.md.
 
@@ -848,22 +750,6 @@ The current s 17 hierarchy is established by Act 14/2021 s 22, GG 45824, printed
 
 | B1 candidate ID | Confirmed statutory unit | Primary source locator | Effective interval / legal-effect class |
 |---|---|---|---|
-| `DVA:s-17:L1878:1` | s 17(1) | Act 14/2021 s 22, GG 45824, printed p. 56 | Parent for four offence paragraphs and graduated penalty bands; from 14 Apr 2023. |
-| `DVA:s-17:L1880:a` | s 17(1)(a) | Act 14/2021 s 22, GG 45824, printed p. 56 | Contravention of s 7 order/prohibition; first/repeat penalty bands. |
-| `DVA:s-17:L1882:b` | s 17(1)(b) | Act 14/2021 s 22, GG 45824, printed p. 56 | Contravention of s 11(2)(a); first/repeat penalty bands. |
-| `DVA:s-17:L1884:c` | s 17(1)(c) | Act 14/2021 s 22, GG 45824, printed p. 56 | Failure to comply with s 11(2)(b) direction; first/repeat penalty bands. |
-| `DVA:s-17:L1886:d` | s 17(1)(d) | Act 14/2021 s 22, GG 45824, p. 56; Act 15/2023 s 19, GG 50430, p. 22 | Affidavit-only route from 14 Apr 2023; declaration alternative added from 3 Apr 2024. |
-| `DVA:s-17:L1892:i` | s 17(1)(i) | Act 14/2021 s 22, GG 45824, printed p. 56 | Penalty branch for paragraph (a). |
-| `DVA:s-17:L1894:aa` | s 17(1)(i)(aa) | Act 14/2021 s 22, GG 45824, printed p. 56 | First-conviction fine/imprisonment maximum five years or both. |
-| `DVA:s-17:L1897:bb` | s 17(1)(i)(bb) | Act 14/2021 s 22, GG 45824, printed p. 56 | Second/subsequent conviction maximum ten years; fine or imprisonment. |
-| `DVA:s-17:L1900:ii` | s 17(1)(ii) | Act 14/2021 s 22, GG 45824, printed p. 56 | Penalty branch for paragraphs (b), (c) and (d). |
-| `DVA:s-17:L1902:aa` | s 17(1)(ii)(aa) | Act 14/2021 s 22, GG 45824, printed p. 56 | First-conviction fine/imprisonment maximum two years or both. |
-| `DVA:s-17:L1905:bb` | s 17(1)(ii)(bb) | Act 14/2021 s 22, GG 45824, printed p. 56 | Second/subsequent conviction fine/imprisonment maximum four years or both. |
-| `DVA:s-17:L1908:2` | s 17(2) | Act 14/2021 s 22, GG 45824, printed p. 56 | New offence/penalty linked to s 5A(3); from 14 Apr 2023. |
-| `DVA:s-17:L1912:3` | s 17(3) | Act 14/2021 s 22, GG 45824, printed p. 56 | New electronic communications service provider/employee offence and penalty; from 14 Apr 2023. |
-| `DVA:s-17:L1916:a` | s 17(3)(a) | Act 14/2021 s 22, GG 45824, printed p. 56 | Provider fine maximum R10,000. |
-| `DVA:s-17:L1918:b` | s 17(3)(b) | Act 14/2021 s 22, GG 45824, printed p. 56 | Employee fine or imprisonment maximum six months or both. |
-| `DVA:s-17:L1921:4` | s 17(4) | Act 14/2021 s 22, GG 45824, printed p. 56 | New offence/penalty linked to s 2B(4); from 14 Apr 2023. |
 
 The original s 17 penalty rule applies to offences committed before 14 April 2023: paragraph (a), maximum five years; paragraphs (b)–(d), maximum two years, with fine, imprisonment or both and no repeat-conviction band. The amendment's penalty version is keyed to offence date, not conviction date. The s 17(1)(d) source unit has a further interval split at 3 April 2024 due to Act 15/2023 s 19. Source note: source/section-17-versioned-offence-penalties-2026-12-23.md.
 
@@ -914,3 +800,8 @@ The canonical parent DVA:s1-def:L180:director-general is one unnumbered definiti
 ## Section 1 “disability” — B1 parent and B2 semantic predicate (25 December 2026)
 
 The canonical parent DVA:s1-def:L182:disability is one unnumbered definition parent. Its six impairment domains are alternatives within the sentence, not enacted child units. The Lean predicate IsDvaDisability now requires moderate-to-severe functional/daily-activity limitation caused by an enumerated impairment. Six positive and three negative regressions were added. Source note: source/b1-b2-primary-source-reconciliation-section-1-disability-2026-12-25.md.
+
+
+## Register integrity reconciliation — 25 December 2026
+
+A duplicate-ID audit found 56 repeated source-unit IDs across the section 10–17 register tranche. In each pair, the later row carried the reconciled source/version disposition while the earlier row remained a provisional extraction candidate. The earlier provisional duplicates have been removed; the later reconciled row is retained. All source-unit IDs are now unique in this register. This is a register-integrity cleanup, not a claim that every underlying legal rule is independently accepted.
