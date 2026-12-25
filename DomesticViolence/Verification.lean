@@ -28995,45 +28995,35 @@ def section5BRegulation20OriginalSourceProvenanceFixture :
 
 example : Section5BRemovalOrderRegulation20SourceProvenanceLinked
     section5BRegulation20VariationSourceProvenanceFixture := by
-  simp [Section5BRemovalOrderRegulation20SourceProvenanceLinked,
-    Section5BRemovalOrderRegulation20LifecycleLinked,
-    section5BRegulation20VariationLifecycleLinked,
-    section5BRegulation20VariationSourceProvenanceFixture,
-    section5BOriginalOrderSourceEvidence,
-    section5BVariationOrderSourceEvidence,
-    Regulation20CourtInstrumentSourceEvidenceLinked,
-    section5BRegulation20ActVariationCommand,
-    section5BRegulation20Form23Service,
-    section5BRegulation20Form24Challenge,
-    section5BRegulation20Form27VariationService,
-    section5BRemovalCommandEventFixture,
-    section5BOriginalRemovalFailureFixture,
-    regulation20ValidRemovalOrderJoin,
-    regulation20ValidVariationOrderJoin,
-    regulation20GoodCauseVariationOrder,
-    regulation20ValidRemovalChallenge,
-    section5BValidRemovalChallengeProviderLink]
+  unfold Section5BRemovalOrderRegulation20SourceProvenanceLinked
+  refine ⟨section5BRegulation20VariationLifecycleLinked, ?_, rfl, rfl, rfl, rfl, rfl, ?_⟩
+  · simp [Regulation20CourtInstrumentSourceEvidenceLinked,
+      section5BOriginalOrderSourceEvidence]
+  · simp [section5BRegulation20VariationSourceProvenanceFixture,
+      section5BOriginalOrderSourceEvidence,
+      section5BVariationOrderSourceEvidence,
+      Regulation20CourtInstrumentSourceEvidenceLinked,
+      section5BRegulation20VariationLifecycleFixture,
+      section5BRegulation20ActVariationCommand,
+      section5BRegulation20Form23Service,
+      section5BRegulation20Form24Challenge,
+      section5BRegulation20Form27VariationService,
+      section5BRemovalCommandEventFixture,
+      section5BOriginalRemovalFailureFixture,
+      regulation20ValidRemovalOrderJoin,
+      regulation20ValidVariationOrderJoin,
+      regulation20GoodCauseVariationOrder,
+      regulation20ValidRemovalChallenge,
+      section5BValidRemovalChallengeProviderLink]
 
 example : Section5BRemovalOrderRegulation20SourceProvenanceLinked
     section5BRegulation20OriginalSourceProvenanceFixture := by
-  simp [Section5BRemovalOrderRegulation20SourceProvenanceLinked,
-    Section5BRemovalOrderRegulation20LifecycleLinked,
-    section5BRegulation20OriginalNoChallengeLinked,
-    section5BRegulation20OriginalSourceProvenanceFixture,
-    section5BOriginalOrderSourceEvidence,
-    Regulation20CourtInstrumentSourceEvidenceLinked,
-    section5BRegulation20ActVariationCommand,
-    section5BRegulation20Form23Service,
-    section5BRegulation20Form24Challenge,
-    section5BRegulation20Form27VariationService,
-    section5BRemovalCommandEventFixture,
-    section5BOriginalRemovalFailureFixture,
-    regulation20ValidRemovalOrderJoin,
-    regulation20ValidChallengeFiling,
-    regulation20ValidVariationOrderJoin,
-    regulation20GoodCauseVariationOrder,
-    regulation20ValidRemovalChallenge,
-    section5BValidRemovalChallengeProviderLink]
+  unfold Section5BRemovalOrderRegulation20SourceProvenanceLinked
+  refine ⟨section5BRegulation20OriginalNoChallengeLinked, ?_, rfl, rfl, rfl, rfl, rfl, ?_⟩
+  · simp [Regulation20CourtInstrumentSourceEvidenceLinked,
+      section5BOriginalOrderSourceEvidence]
+  · simp [section5BRegulation20OriginalSourceProvenanceFixture,
+      section5BRegulation20OriginalNoChallengeFixture]
 
 /-- The source artifact must be the same artifact recorded in Form 23;
 matching order and term numbers cannot substitute another document. -/
