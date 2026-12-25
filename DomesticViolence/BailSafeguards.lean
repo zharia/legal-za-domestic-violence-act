@@ -323,6 +323,7 @@ are modelled alongside an open other-ground alternative. -/
 structure CPASection68DVAUrgentCancellationFacts where
   accusedIdentity : Nat
   bailGranted : Prop
+  chargePendingBeforeThisCourt : Prop
   obtainingSection68_1WarrantNotPracticable : Prop
   peaceOfficerApplicationMade : Prop
   peaceOfficerWrittenStatementOnOath : Prop
@@ -330,27 +331,32 @@ structure CPASection68DVAUrgentCancellationFacts where
   accusedFailedToDiscloseSection5Or6ProtectionOrder : Prop
   accusedFailedToDiscloseWhetherOrderRemainsInForce : Prop
   otherSection68_2GroundEstablished : Prop
+  interestsOfJusticeToIssueWarrant : Prop
   magistrateIssuesWarrant : Prop
   magistrateSatisfiedEndsOfJusticeWouldBeDefeatedWithoutCustody : Prop
   bailCancelled : Prop
   accusedCommittedToPrison : Prop
+  committalRemainsUntilConclusionOrBailReinstated : Prop
 
 def CPASection68DVAUrgentCancellationCompliant
     (f : CPASection68DVAUrgentCancellationFacts) : Prop :=
   (f.magistrateIssuesWarrant →
     (f.bailGranted ∧
+      f.chargePendingBeforeThisCourt ∧
       f.obtainingSection68_1WarrantNotPracticable ∧
       f.peaceOfficerApplicationMade ∧
       f.peaceOfficerWrittenStatementOnOath ∧
       (f.accusedContravenedSection7ProtectionOrder ∨
-        f.accusedFailedToDiscloseSection5Or6ProtectionOrder ∨
-        f.accusedFailedToDiscloseWhetherOrderRemainsInForce ∨
-        f.otherSection68_2GroundEstablished))) ∧
+        (f.accusedFailedToDiscloseSection5Or6ProtectionOrder ∧
+          f.accusedFailedToDiscloseWhetherOrderRemainsInForce) ∨
+        f.otherSection68_2GroundEstablished ∨
+        f.interestsOfJusticeToIssueWarrant))) ∧
   (f.bailCancelled →
     (f.magistrateIssuesWarrant ∧
       f.magistrateSatisfiedEndsOfJusticeWouldBeDefeatedWithoutCustody ∧
       f.accusedCommittedToPrison)) ∧
-  (f.accusedCommittedToPrison → f.bailCancelled)
+  (f.accusedCommittedToPrison →
+    (f.bailCancelled ∧ f.committalRemainsUntilConclusionOrBailReinstated))
 
 structure Section3CPASection68DVACancellationLink where
   execution : Section3ArrestExecutionLink
