@@ -911,6 +911,7 @@ effects or other property in which the complainant has an interest plus no
 permission; use requires financial resources plus no permission. -/
 structure EconomicAbuseFacts where
   mechanism : EconomicAbuseMechanism
+  complainantIdentity : Person
   deprivationOfResourcesOccurred : Prop
   resourcesLegallyDueUnderLaw : Prop
   resourcesRequiredOutOfNecessity : Prop
@@ -1614,6 +1615,7 @@ def DomesticViolenceFormEvidence.targetMatches
   | .exposeChild facts => facts.childIdentity = target
   | .sexualHarassment facts => facts.complainantIdentity = target
   | .spiritualAbuse facts => facts.complainantIdentity = target
+  | .economicAbuse facts => facts.complainantIdentity = target
   | _ => True
 
 def DomesticViolenceFormEvidence.actorMatches
