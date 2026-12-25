@@ -3694,3 +3694,11 @@ Add a source-evidence layer that separately identifies the Form 34 affidavit and
 - [x] Add detailed Form 28/State-payment document, artifact and record correspondence.
 - [x] Keep actual refund payment optional and prohibit it on no-refund-to-State.
 - [ ] Exact-head CI for runs `51864175572`–`51864326924`.
+
+
+### T — Regulation 21–22 verification correction
+
+- [x] Remove superseded duplicate Regulation 22 source structure and six obsolete fixture examples.
+- [x] Make Form 28 source evidence conditional on an order actually being made.
+- [x] Require explicit `none` when no refund order exists; reject a source packet on the no-order route.
+- [ ] Exact-head CI for `51865546945` and `51865611884`.
