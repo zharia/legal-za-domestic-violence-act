@@ -7386,3 +7386,7 @@ The exact-head run [51856743954](https://github.com/zharia/legal-za-domestic-vio
 ### Regulation 21 no-change case — 26 December 2026
 
 Added a positive no-change provider-list fixture. When particulars have not changed, the source packet explicitly represents the absence of a provider-change notice and does not require notice-origin/authenticity evidence; publication and DG distribution remain independently evidenced. This complements the changed-particulars positive case and missing-notice negative case. Code head `1caef4276d7fd221c9267902a83ef0228d6c94b3`; exact-head CI pending.
+
+### s 5B extension/source provenance — exact-head acceptance (26 December 2026)
+
+Exact-head CI [51856985549](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51856985549) passed for code commit `5580fe5ae656b2d84d723f422286bb807b22401b`, including whitespace checks, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The accepted verification set covers the bounded extension period, Form 18 source timestamp/court-record identity, source-linked Form 19/Form 22 granted/refused/cancelled decision chain, and two-day extension boundary (day seven timely, day eight expired). This closes the current s 5B(11)(a) source/timing proof correction set; the remaining Form 19/Form 22 negative source identity coverage remains a separate strengthening task.
