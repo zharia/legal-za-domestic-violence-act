@@ -7633,3 +7633,8 @@ The exact-head inventory exposed a Lean proof-reduction issue in the no-refund-t
 ### Regulation 22 refund transaction identity — 26 December 2026
 
 Extended actual refund-payment evidence to require a distinct transaction identity in addition to the payment record and artifact identities. The transaction identity must be present when payment is observed and absent when payment has not occurred. Updated paid, no-refund and not-yet-paid fixtures; added a negative regression rejecting an observed payment without a transaction identity. Predicate commit `80238eed1215cabbd4f24d6d12806d4b3aa1625e`; fixture/test commits `a9a47d686c03c15933f19adf57269f7eb9184920`, `a17512440df84cad848c1c116397da7dcdcb21b3`. Exact-head CI pending.
+
+
+### Regulation 22 no-refund fixture-order correction
+
+The first proof correction exposed the actual cause: the source regressions referenced the later semantic `regulation22NoRefundToState` fixture before its declaration, so Lean treated it as a local variable and `unfold` could not operate on it. Introduced an equivalent source-specific no-refund join fixture immediately before the source evidence tests and made both proofs unfold that local fixture. This removes the forward reference rather than masking it. Commits `2d9eb7a51269407348d7e5020db35952a1f085eb` and `1acf0ca678d8dd276c6574766f14f9c57602bcda`; exact-head CI pending.
