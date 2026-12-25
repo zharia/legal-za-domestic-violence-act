@@ -2869,3 +2869,8 @@ Validated the unnumbered parent and its two sibling alternatives. Paragraph (a) 
 Validated the inserted s 1 definition at current working-text lines 580–586 as one parent with two alternative child paragraphs: (a) six Firearms Control Act s 1 classes; (b) residual objects, excluding (a), likely to inflict grievous bodily harm or a dangerous wound if used to commit an assault. The FCA taxonomy remains external. Updated the nested register and locator ledger. Source: `source/b1-primary-source-reconciliation-section-1-weapon-2026-12-25.md`.
 
 **B1 section 1 parent tranche complete:** all 52 current section 1 definition parents have a bounded hierarchy disposition; zero provisional parent candidates remain. Eight rows still carry exact-head CI-pending notes for separate semantic/model increments. This does not close the full B1 ledger or A1/A2/A3/A5 gates.
+
+
+## A5 — Section 1 “weapon” definition → section 18(1)(b)(ii) proof extraction (25 December 2026)
+
+Added `section18_weapon_threat_requires_dva_weapon` and `section18_no_weapon_threat_no_dva_weapon_evidence` in `DomesticViolence/Prosecution.lean`. The first proves typed weapon evidence is present and satisfies `IsDvaWeapon` whenever a complainant or related person is threatened; the second prevents orphan weapon evidence without a threat. The s 17(1)(a) branch remains independent. Code head `e124cbb3c6034c8afae814348cb30833c21dcb88`; exact-head full CI [51812517268](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51812517268) pending.
