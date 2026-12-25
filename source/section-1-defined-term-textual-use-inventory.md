@@ -392,3 +392,6 @@ The issued-order respondent-definition link passed exact-head full CI [516852146
 ## Court — section 15(1)–(2) costs powers — 25 December 2026
 
 `Section15DiscretionaryCostsCourtLink` binds the exercised s 15(1) discretionary costs power to a qualification satisfying `IsDvaCourt`; no court event is fabricated when costs are not ordered. `Section15MandatoryCostsCourtLink` binds the s 15(2) final-order court, costs-order court and qualification record to the same DVA court when a final protection order has issued. The two statutory routes remain distinct, as do the existing conduct assessment, costs-party identity and mandatory respondent-costs scope. Regressions cover qualified court, non-Magistrates' Court, wrong court and no-trigger boundaries. Source: `source/section-1-court-definition-section-15-costs-link-2026-12-25.md`. Exact-head CI pending; U-076 remains open.
+
+
+The s 1 “elder abuse” term now has an explicit B1 source-to-model disposition: Older Persons Act s 30(2) is decomposed into its conduct/omission, expected-trust and harm/distress elements; the DVA domestic-relationship and same-target conditions remain additional. See `source/b1-primary-source-reconciliation-section-1-elder-abuse-2026-12-25.md`.
