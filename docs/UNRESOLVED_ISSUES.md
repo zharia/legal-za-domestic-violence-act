@@ -1533,3 +1533,6 @@ The first identity-linked implementation used proposition-level list membership 
 
 
 **Section 5B(6)(a) first-class issuance event refinement — 25 December 2026:** replaced detached order/communication tokens plus a provider-link reference with `Section5BRemovalOrderIssuanceEvent`, which contains the order-duty facts and order, communication, hosting-provider and recipient identities. The s 17(3) event-linked predicate now consumes this typed event. The prior wrapper increment passed CI, but this refinement is pending exact-head verification. Variation terms and service authenticity remain evidentiary gaps. Source: `source/section-5b-6a-typed-removal-order-issuance-event-2026-12-25.md`.
+
+
+**Section 5B(6)(a) first-class issuance event accepted — 25 December 2026:** exact-head full CI [51838970977](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51838970977) passed for code head `46784a94c713f00da97eb073632e4b7d9b88e7c4`, including executable model inventory. `Section5BRemovalOrderIssuanceEvent` binds order-duty facts to order, communication, hosting/disclosure provider and recipient identities; the s 17(3) event-linked predicate consumes it. U-028 remains open for explicit variation terms, source-document provenance and service/authenticity evidence.
