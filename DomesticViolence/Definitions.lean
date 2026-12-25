@@ -1449,7 +1449,8 @@ inductive SexualHarassmentConductKind
 
 inductive SexualHarassmentContentNature
   | sexualNature
-  | regardingSexualOrientationGenderOrGenderExpression
+  | regardingComplainantSexualOrientationGenderOrGenderExpression
+  | regardingRelatedPersonSexualOrientationGenderOrGenderExpression
   deriving DecidableEq, Repr
 
 structure SexualHarassmentFacts where
@@ -1461,6 +1462,7 @@ structure SexualHarassmentFacts where
   respondentKnowsOrOughtToKnowUnwelcome : Prop := False
   conductKind : Option SexualHarassmentConductKind := none
   contentNature : Option SexualHarassmentContentNature := none
+  relatedPersonEvidence : Option RelatedPersonDefinitionEvidence := none
   conductOffendsIntimidatesOrHumiliatesComplainant : Prop := False
   promiseOfRewardMadeToComplainant : Prop := False
   sexuallyOrientedRequest : Prop := False
@@ -1476,7 +1478,13 @@ def SexualHarassmentQualifies (f : SexualHarassmentFacts) : Prop :=
   | .unwelcomeSexualConductOrCommunication =>
       f.unwelcomeConductOccurred ∧
       f.conductKind.isSome ∧
-      f.contentNature.isSome ∧
+      (match f.contentNature with
+       | some .regardingRelatedPersonSexualOrientationGenderOrGenderExpression =>
+           ∃ evidence, f.relatedPersonEvidence = some evidence ∧
+             evidence.complainant = f.complainantIdentity ∧
+             IsRelatedPersonByStatutoryDefinition evidence
+       | some _ => f.relatedPersonEvidence = none
+       | none => False) ∧
       f.conductOffendsIntimidatesOrHumiliatesComplainant
   | .promiseOfRewardForSexualCompliance =>
       f.promiseOfRewardMadeToComplainant ∧
