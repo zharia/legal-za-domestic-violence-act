@@ -485,8 +485,19 @@ example : ¬ ({ section5BCalendarFixture 5 with
 supplies; a substituted court identity breaks the source join. -/
 example : ¬ ({ section5BCalendarFixture 5 with
     courtClosureSource := some {
-      (section5BCalendarFixture 5).courtClosureSource.get! with
-      courtIdentityInCalendar := 999 } }.Valid) := by
+      {
+        sourceDocumentIdentity := 8301
+        sourceDocumentIdentityInCalendar := 8301
+        scheduleIdentity := 8302
+        scheduleIdentityInCalendar := 8302
+        courtIdentity := 8303
+        courtIdentityInCalendar := 999
+        coverageStartSerial := 100
+        coverageStartSerialInCalendar := 100
+        coverageEndSerial := 107
+        coverageEndSerialInCalendar := 107
+        dateSerials := []
+        dateSerialsInCalendar := [] } } }.Valid) := by
   simp [Section5BCourtDayCalendarEvidence.Valid,
     Section5BCourtDayCalendarSourceLinked,
     Section5BWeekdayAnchorSourceLinked,
@@ -498,8 +509,13 @@ example : ¬ ({ section5BCalendarFixture 5 with
 different weekday anchor cannot silently alter the court-day count. -/
 example : ¬ ({ section5BCalendarFixture 5 with
     weekdayAnchorSource := some {
-      (section5BCalendarFixture 5).weekdayAnchorSource.get! with
-      anchorWeekdayInCalendar := 1 } }.Valid) := by
+      {
+        sourceDocumentIdentity := 8101
+        sourceDocumentIdentityInCalendar := 8101
+        anchorDateSerial := 100
+        anchorDateSerialInCalendar := 100
+        anchorWeekday := 0
+        anchorWeekdayInCalendar := 1 } } }.Valid) := by
   simp [Section5BCourtDayCalendarEvidence.Valid,
     Section5BCourtDayCalendarSourceLinked,
     Section5BWeekdayAnchorSourceLinked,
