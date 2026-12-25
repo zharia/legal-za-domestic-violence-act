@@ -14461,7 +14461,7 @@ example :
           disabilityEvidence := some section1DisabilityEvidence }) := by
   simp [QualifiesAsEmergencyMonetaryRelief,
     QualifiesAsEmergencyMaintenance, IsDvaDisability,
-    section1DisabilityEvidence]
+    section1DisabilityEvidenceQualifies]
 
 example :
     ¬ QualifiesAsEmergencyMaintenance
@@ -19930,6 +19930,11 @@ private def section1DisabilityEvidence : DisabilityStatus :=
     abilityToFunctionOrPerformDailyActivitiesLimited := True
     limitationResultsFromImpairment := True
     impairmentDomain := .communication }
+
+private theorem section1DisabilityEvidenceQualifies :
+    IsDvaDisability section1DisabilityEvidence := by
+  change True ∧ True ∧ True
+  exact ⟨trivial, trivial, trivial⟩
 
 private def section1InsufficientSeverity : DisabilityStatus :=
   { moderatelyToSeverelyLimited := False

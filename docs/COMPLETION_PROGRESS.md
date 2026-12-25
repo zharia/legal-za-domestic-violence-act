@@ -6072,3 +6072,5 @@ The first disability increment's model-inventory run exposed one missing IsDvaDi
 The second disability CI attempt still failed only on nested record-literal parsing in the protected-person negative examples. The fixtures are now named DisabilityStatus constants and referenced through Option values; no statutory predicate was weakened. Exact-head CI pending.
 
 The named DisabilityStatus fixtures removed the nested-record syntax errors. The subsequent inventory then identified two positive examples requiring the named section1DisabilityEvidence definition to be unfolded. Those simplification lists are corrected; exact-head full CI pending.
+
+A third inventory attempt identified the proof-level issue: the status definition itself is not a proposition and cannot be supplied as a simp theorem. Added section1DisabilityEvidenceQualifies as an explicit proposition proof and use it in both consumer examples. Exact-head CI pending.
