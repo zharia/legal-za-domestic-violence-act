@@ -24,3 +24,5 @@ Exact-head CI is pending for code head `67549448d52870098c9beb733e724622a13dcbf9
 ## Declaration-order correction
 
 The first CI attempt exposed a Lean declaration-order issue: the shared commencement predicate was declared below the new wrappers that referenced it. The predicate has been moved ahead of those wrappers. No offence element, date or penalty rule was changed. The corrected exact-head run is pending.
+
+A subsequent compile attempt showed that the shared date comparator and date structure were also declared below the new wrapper layer. Those date definitions have now been moved alongside the commencement gate, before all consumers. This is declaration ordering only; the date representation and 14 April 2023 boundary are unchanged.
