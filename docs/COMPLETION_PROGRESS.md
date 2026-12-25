@@ -7438,3 +7438,7 @@ Run [51858489241](https://github.com/zharia/legal-za-domestic-violence-act/actio
 ### Regulation 24 Form 41/Form 42 identity tightening — 26 December 2026
 
 The alternative-service source predicate now binds the Form 41 document identity directly to the alternative-request identity and the Form 42 document identity directly to the alternative-order identity. The fixture has been aligned to those identities. This prevents a validly linked request/order identifier from being paired with an unrelated Form 41/Form 42 document. Code head `d26f678a542111d2f8fba7a5a90381a8c7e0007a`; exact-head CI pending.
+
+### Regulation 24 Form 41/Form 42 identity regressions — 26 December 2026
+
+Added negative cases that substitute the Form 41 document identity independently of the alternative-request identity, and the Form 42 document identity independently of the alternative-order identity. These directly exercise the newly tightened source predicates. Code head `aa62a7d692d59166826c615f2501ab9d6f3a5db7`; exact-head CI pending.
