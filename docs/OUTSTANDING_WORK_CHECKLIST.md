@@ -3527,3 +3527,20 @@ Add a source-evidence layer that separately identifies the Form 34 affidavit and
 - [x] Regulation 25 source-event record distinctness; exact-head full CI `51860490262` passed.
 - [x] Regulation 26 positive protection-order/station identity and pairwise distinct repository capture, police submission and complainant notification records; exact-head full CI `51860511513` passed.
 - [x] Fixture/namespace correction exact-head CI `51860459517` passed.
+
+
+### Accepted L — Regulation 27 Form 35 source provenance
+
+- [x] Exact-head full CI `51860583626` passed.
+- [x] Form 35, police receipt, protection-order/warrant artifacts and identity chain.
+- [x] Paper/electronic bundle alternatives preserved.
+- [x] Positive and negative source regressions passed.
+
+### M — Regulation 28 Form 36 source provenance
+
+- [x] Add notice, duplicate notice, handing/explanation certificates and ICMS/docket/clerk-dispatch source records.
+- [x] Tie case, respondent, police member, hearing and notice identities.
+- [x] Enforce distinct operational record identities and docket filing by hearing date.
+- [x] Tie duplicate notice content to warrant-gateway facts.
+- [ ] Exact-head CI for `f1f4e1f58ad218b03d7c4e9cb270692a1af7cbf0` (run `51860764436`).
+- [ ] Add negative artifact/record substitution cases if needed after first CI.
