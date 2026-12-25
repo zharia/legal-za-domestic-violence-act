@@ -3174,3 +3174,14 @@ The exact-head run [51850394660](https://github.com/zharia/legal-za-domestic-vio
 ### F — s 5B(11)(c) order-instrument provenance: executable-inventory proof correction (25 December 2026)
 
 The source-provenance implementation and aggregate Lean build compile, but exact-head run [51850758100](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51850758100) failed in executable model inventory on two Verification proofs. The residual goals retained the issuance-event and command-event identity predicates. Added explicit unfolding of those predicates and the underlying removal-order duty in seven source-provenance regression simp sets; correction commit `fcb5f7658c2a6c7df6bca2a5d6d1da30ed81d8bc`. **Status: pending corrected exact-head full CI.** Do not accept the increment on the strength of the successful module build alone.
+
+
+## 25 December 2026 — calendar-source provenance model verified
+
+- [x] Add typed weekday-anchor, public-holiday schedule and court-closure schedule source records.
+- [x] Bind source identities, date-list copies and coverage periods to court-day calendar evidence.
+- [x] Require source-linked calendar evidence for the calendar validity predicate.
+- [x] Add negative regressions for missing public-holiday source, changed holiday list, substituted court identity and weekday-anchor mismatch.
+- [x] Pass exact-head full CI and executable model inventory — [51851318774](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51851318774), head `0305e0c4b25c62791d70e0ea10dc5078adc0de66`.
+- [ ] Reconcile the synthetic calendar source identities with actual authoritative public-holiday and court-closure source documents.
+- [ ] Complete the proportionate source/form/provider-list/service/tariff/refund scenario audit for U-028.
