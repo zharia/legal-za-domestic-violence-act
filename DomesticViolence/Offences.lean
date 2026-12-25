@@ -264,6 +264,20 @@ theorem section17_section8_affidavit_offence_requires_complainant_maker
     link.affidavitMakerIdentity = link.complainantIdentity :=
   h.2.2.2.2
 
+structure Section17EffectiveDate where
+  year : Nat
+  month : Nat
+  day : Nat
+  deriving DecidableEq, Repr
+
+def LegalDateBefore (left right : Section17EffectiveDate) : Prop :=
+  left.year < right.year ∨
+    (left.year = right.year ∧ left.month < right.month) ∨
+    (left.year = right.year ∧ left.month = right.month ∧ left.day < right.day)
+
+def LegalDateOnOrAfter (date boundary : Section17EffectiveDate) : Prop :=
+  ¬ LegalDateBefore date boundary
+
 /-- Act 14 of 2021's replacement section 17(2)-(4) commenced on
 14 April 2023. Shared gate for the three inserted offence/penalty routes. -/
 def Section17Subsections2to4Applicable
@@ -537,20 +551,6 @@ the declaration relating to any application under the Act, effective on
 publication on 3 April 2024. This temporal interface deliberately starts
 at the 2021 replacement; it does not purport to restate the original
 pre-14-April-2023 paragraph. -/
-
-structure Section17EffectiveDate where
-  year : Nat
-  month : Nat
-  day : Nat
-  deriving DecidableEq, Repr
-
-def LegalDateBefore (left right : Section17EffectiveDate) : Prop :=
-  left.year < right.year ∨
-    (left.year = right.year ∧ left.month < right.month) ∨
-    (left.year = right.year ∧ left.month = right.month ∧ left.day < right.day)
-
-def LegalDateOnOrAfter (date boundary : Section17EffectiveDate) : Prop :=
-  ¬ LegalDateBefore date boundary
 
 
 /-! ## Section 19 — original and substituted regulation-making powers
