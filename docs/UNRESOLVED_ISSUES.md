@@ -1774,3 +1774,6 @@ Positive and negative source fixtures have now been added. Regulation 21 covers 
 ### U-028 s 5B(3) extension-duration semantics — 25 December 2026
 
 The earlier fixed ten-day branch incorrectly assumed every extension was the full five additional days. Corrected to use the actual further period granted, constrained to 1–5 ordinary court days. The failure predicate, Form 18 timestamp/calendar predicate and whole-act deadline projection now agree. Two-day boundary scenarios added. Commit `2416bdbb5a62af9ae8c2499682e8c75824f4f2f0`; exact-head CI [51856098495](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51856098495) queued.
+
+
+Regulation 21 source evidence now binds to the existing provider-list identity join, including the distinct Communications DG and Justice DG identities and the actual distribution mode. Regulation 22 source predicate syntax has been corrected. Exact-head verification remains pending under run [51856166602](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51856166602).
