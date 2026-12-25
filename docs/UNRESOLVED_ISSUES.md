@@ -2011,3 +2011,6 @@ Regulation 22 Form 28/State-payment source provenance is accepted by exact-head 
 
 
 Regulation 21 now links the publication capture to the exact website identity, in addition to website ownership by the Communications DG. Negative substitution test added; CI pending.
+
+
+Regulation 21 website ownership/Communications DG correspondence passed `51867081738`; archived capture-to-exact-website correspondence is pending `51867286177`.
