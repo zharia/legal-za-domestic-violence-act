@@ -8,17 +8,6 @@ def IsCareGiver (ageInYears : Nat) (meetsDailyNeeds substantialContact : Prop) :
   18 < ageInYears ∧ (meetsDailyNeeds ∨ substantialContact)
 
 
-/-- Typed evidence for the DVA care-giver definition, preserving the
-strictly-over-eighteen threshold and alternative care/contact limbs. -/
-structure CareGiverQualification where
-  ageInYears : Nat
-  responsibleForDailyNeeds : Prop
-  substantialContactWithProtectedPerson : Prop
-
-def IsDvaCareGiver (c : CareGiverQualification) : Prop :=
-  IsCareGiver c.ageInYears
-    c.responsibleForDailyNeeds c.substantialContactWithProtectedPerson
-
 /-- The Act imports the definition of older person from external legislation. -/
 structure OlderPersonStatus where
   qualifiesUnderOlderPersonsAct : Prop
@@ -52,6 +41,35 @@ theorem dva_disability_requires_functional_or_daily_activity_limitation
 theorem dva_disability_requires_impairment_causation
     (d : DisabilityStatus) (h : IsDvaDisability d) :
     d.limitationResultsFromImpairment := h.2.2
+
+/-- The care-giver definition's protected-person referent has three
+independent statutory classes. Disability uses the DVA's own section 1
+definition; child uses the under-eighteen definition; older person remains
+qualified under the Older Persons Act. -/
+inductive CareGiverProtectedPersonQualification
+  | child (ageInYears : Nat)
+  | personWithDisability (evidence : DisabilityStatus)
+  | olderPerson (status : OlderPersonStatus)
+
+def CareGiverProtectedPersonQualification.Qualifies :
+    CareGiverProtectedPersonQualification → Prop
+  | .child ageInYears => IsChildByAge ageInYears
+  | .personWithDisability evidence => IsDvaDisability evidence
+  | .olderPerson status => status.qualifiesUnderOlderPersonsAct
+
+/-- Typed evidence for the DVA care-giver definition, preserving the
+strictly-over-eighteen threshold, the qualifying protected-person class,
+and the alternative care/contact limbs. -/
+structure CareGiverQualification where
+  ageInYears : Nat
+  protectedPerson : CareGiverProtectedPersonQualification
+  responsibleForDailyNeeds : Prop
+  substantialContactWithProtectedPerson : Prop
+
+def IsDvaCareGiver (c : CareGiverQualification) : Prop :=
+  IsCareGiver c.ageInYears
+    c.responsibleForDailyNeeds c.substantialContactWithProtectedPerson ∧
+  c.protectedPerson.Qualifies
 
 /-- The DVA imports the National Health Act definition of health-care
 personnel, then adds a separate DG Health designation gate under s 18B. -/
