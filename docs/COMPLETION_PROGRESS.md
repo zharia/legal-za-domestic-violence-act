@@ -6988,3 +6988,8 @@ Added an identity-bound s 5B(11)(d) failure contract. It binds the direction pro
 
 
 **Section 5B(11)(d) verification acceptance — 25 December 2026:** exact-head full CI [51835608772](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51835608772) passed for code head `60ccd04c398c6b0aea623f2e74b88e27475c331f`. The identity-bound s 5B(7)/s 5B(11)(d) route passed full Lean build and executable model inventory. Expanded regressions cover missing notice, wrong provider, wrong respondent, wrong information item, wrong direction, a fully compliant matching notice, absent event identity, and provider versus employee actor qualification. U-028 remains open for provenance and the subsection (11)(c) variation-order route.
+
+
+## 25 December 2026 — Section 5B(11)(c) removal-command identity
+
+Added a typed original-order/variation-order source and an identity-bound removal-command compliance assessment. The s 17(3) offence projection requires an operative command, the provider whose service hosts/discloses the communication, the matching order recipient, and the provider or a properly linked employee. A set-aside does not remain an operative removal command. The statutory word "immediately" is modelled as a qualitative evidence input; no numerical deadline has been invented. Regressions cover both order sources, set-aside, compliance, wrong recipient and actor qualification. Exact-head CI pending; evidence authentication, precise variation terms and complete subsection scenario assurance remain open.
