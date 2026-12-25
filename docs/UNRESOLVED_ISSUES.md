@@ -1718,3 +1718,8 @@ Exact-head full CI [51853434677](https://github.com/zharia/legal-za-domestic-vio
 ### U-028 s 5B(11)(a) response-time semantics refinement — 25 December 2026
 
 The response proposition is now explicitly named `requiredInformationFurnishedWithinApplicablePeriod`; Form 18 source evidence carries a date/time and a response-date calendar linked to the service-date anchor. The model derives whether the response fell within five ordinary court days or a validly extended ten-day period. Late furnishing is retained as evidence but does not negate an accrued failure. Implementation commit `d63705ff870be9b90a29b24f76b47a70d51559f0`; exact-head CI pending. Form 19/Form 22 source provenance remains outstanding for extension/cancellation decisions.
+
+
+### U-028 response-time provenance proof correction — 25 December 2026
+
+The first response timestamp/calendar exact-head run [51853926174](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51853926174) passed the module build but failed executable inventory on calendar validity simplification and proof reuse. Corrected with named source-link/timeliness lemmas and explicit fixture validity reduction in `e69e14d71308d9f15261b72b50210091485a06ee`; exact-head CI [51854233211](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51854233211) queued.
