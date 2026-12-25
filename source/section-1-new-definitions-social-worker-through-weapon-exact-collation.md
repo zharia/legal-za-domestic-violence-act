@@ -105,3 +105,12 @@ The definition is one unnumbered parent at current working-text line 563. Paragr
 The source hierarchy is therefore parent → three cumulative paragraph-level conditions (a), (b), (c) → two sibling alternatives (c)(i)/(ii). Do not flatten (c)(i)/(ii) into top-level siblings of (a)/(b), and do not treat conspiracy/procurement/use as alternatives to the outsider or actor-conduct requirements. The third-party actor's outsider status is relative to the complainant; its respondent connection is separately expressed in paragraph (b). The distinct respondent attribution route remains governed by s 1(2)(c).
 
 **B1 validated:** one unnumbered parent, three cumulative labelled children, with paragraph (c) containing two alternative subparagraphs. Exact Gazette text and current transcription match as recorded above; Act 14/2021 s 2, GG 45824 printed p. 18; commencement 14 April 2023. No Lean code changed in this source-hierarchy increment.
+
+
+## B1 source-hierarchy disposition — “weapon” (25 December 2026)
+
+The definition is one unnumbered parent at current working-text line 580 with two sibling paragraph alternatives. Paragraph (a) covers six incorporated firearm-related classes under s 1 of the Firearms Control Act 2000: airgun, ammunition, imitation firearm, muzzle loading firearm, firearm and handgun. Paragraph (b) is the residual-object route: an object other than one referred to in paragraph (a), which is likely to inflict grievous bodily harm or a dangerous wound if used to commit an assault. The two paragraphs are alternatives; paragraph (b) expressly excludes objects already within paragraph (a).
+
+The six categories in paragraph (a) are an internal list of incorporated classes, not six independently numbered DVA subparagraphs. The Firearms Control Act classification remains an external evidence input. Paragraph (b)'s likelihood condition is conditional on use to commit an assault; it is not a general dangerousness test detached from that statutory hypothetical. The two harm outcomes (grievous bodily harm or a dangerous wound) remain alternatives.
+
+**B1 validated:** one unnumbered parent, two sibling paragraph alternatives (a)/(b), with six incorporated classes within (a) and a residual-object/assault-likelihood condition in (b). Existing typed evidence and s 18 consumer link are recorded in `DomesticViolence/Definitions.lean` and the section 18 source collation. No Lean code changed in this B1 increment.
