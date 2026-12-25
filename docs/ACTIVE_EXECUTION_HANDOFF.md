@@ -6,7 +6,7 @@ A1/A2 targeted Gazette image verification for Act 14/2021 ss 19–28 is complete
 
 B1 section 18 hierarchy is reconciled in the nested register and locator ledger. The trailing authorisation proviso is recorded within s 18(1)(ii); its legal reach beyond that branch is open as U-096, because the current model applies authorisation to all qualifying s 18(1) cases. Sections 18A and the Schedule labelled units are now validated in the B1 nested register. The register has 14 remaining section 1 definition-parent candidates after validating “medical practitioner”.
 
-**Next bounded B1 source task:** validate the section 1 “sheriff” definition parent (current working-text line 545), including the incorporated Sheriffs Act appointment references, against the original and amended Gazette sources. Preserve the external statute as a qualification input; do not formalise the Sheriffs Act generally. Continue with the remaining six provisional section 1 definition parents in register order.
+**Next bounded B1 source task:** validate the section 1 “this Act” definition parent (current working-text line 578), including its regulations inclusion and connective punctuation, against the original and amended Gazette sources. Preserve the distinction between a defined-term expansion and the separate s 19 regulation-making power. Continue with the remaining two provisional section 1 definition parents in register order.
 
 ---
 
