@@ -2658,3 +2658,8 @@ Exact-head full CI [51760269322](https://github.com/zharia/legal-za-domestic-vio
 ## B2 AR-004 / AR-006 — reporting-protection identity composition (25 December 2026)
 
 Composed s 2A(3) protection with the same report and section 1-qualified functionary used for s 2A(2); composed s 2B(3) protection with the same report and qualified adult reporter used by the s 2B(4) offence route. This removes the two declaration-level partial mappings in B2; all 93 ActRule rows now have a substantive or conditional declaration-level mapping. Exact-head CI pending. Source: `source/section-2a-2b-reporting-protection-identity-composition-2026-12-25.md`.
+
+
+## Reporting-protection composition verification — accepted
+
+Exact-head full CI [51760592626](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51760592626) passed for code head `2a9fec9c27912fafb7c5f54d5f00bbf0ff124c61`, including the full Lean build and executable model inventory. This accepts the s 2A functionary/report/protection composition and the s 2B same-report/adult-reporter/protection/offence composition, with regressions rejecting reporter-identity mismatches.
