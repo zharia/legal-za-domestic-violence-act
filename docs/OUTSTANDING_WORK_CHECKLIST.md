@@ -2918,3 +2918,8 @@ The `.olderPerson` recipient route now requires an `OlderPersonStatus` with `qua
 ## A5 — Section 3A supported evidence and assessment sufficiency (25 December 2026)
 
 `Section3AMayEnter` requires a determined, SAPS-member-attributed reasonable-suspicion assessment with identified source, contemporaneously available facts and relevant-factor consideration. If force is used, refusal, resistance, a determined supported necessity assessment and SAPS-member attribution are additionally required; no-force entry does not acquire a necessity gate. Positive supported-force, no-force boundary and unsupported-basis negative regressions passed exact-head full CI [51683788876](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51683788876). U-090 is resolved for this bounded model; National Instruction source/version and legal-hierarchy review remain open.
+
+
+## A5 — Section 5A(2)(b) warning → section 5A(3) offence identity continuity (25 December 2026)
+
+`Section5AWarningOffenceIdentityLinked` joins the court-qualified warning-to-remain event to the warned-person offence route. It requires the same person identity and same present warning-event token, and rejects the warning route if the offence record instead claims the subpoena branch. Regressions cover positive continuity, wrong warned person, wrong offence subject, warning-event mismatch, missing event identity and subpoena substitution. **Accepted:** exact-head full CI [51819298604](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51819298604) passed for code head `1d69f51e3d9c295ba725cd54c264af2b9fbdcf48`, including executable model inventory. U-100 closed.
