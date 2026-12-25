@@ -34315,6 +34315,7 @@ example : Section5BFailureToFurnishDocumentaryProvenanceLinked
   · exact ⟨section5b_calendar_six_day_failure_accepted,
       rfl, rfl, rfl, rfl⟩
   · simp [Regulation15DirectionTo32ServiceJoinCompliant,
+      section5BFailureToFurnishDocumentaryProvenanceFixture,
       Regulation15DirectionTo32IdentityLinked,
       section5BFailureToFurnishDirectionServiceJoin,
       regulation15DirectionTo32ValidInPersonJoin,
@@ -34324,6 +34325,7 @@ example : Section5BFailureToFurnishDocumentaryProvenanceLinked
       Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
       IsRegulation32HandServiceActor, regulation11To32ValidInPersonJoin]
   · simp [Section5BDirectionServiceSourceEvidenceLinked,
+      section5BFailureToFurnishDocumentaryProvenanceFixture,
       section5BFailureToFurnishDirectionServiceJoin,
       section5BFailureToFurnishDirectionServiceSource]
 
@@ -34340,7 +34342,7 @@ example : ¬ Section5BFailureToFurnishDocumentaryProvenanceLinked
         } } } := by
   intro h
   rcases h with ⟨_, _, _, _, _, hEvent, _, _⟩
-  norm_num at hEvent
+  omega
 
 /-- A source-artifact copy mismatch is rejected even where the direction,
 provider, case and service-event identities remain aligned. -/
@@ -34350,7 +34352,8 @@ example : ¬ Section5BDirectionServiceSourceEvidenceLinked
       directionArtifactIdentityInServiceRecord := 999 } := by
   simp [Section5BDirectionServiceSourceEvidenceLinked,
     section5BFailureToFurnishDirectionServiceJoin,
-    section5BFailureToFurnishDirectionServiceSource]
+    section5BFailureToFurnishDirectionServiceSource,
+    regulation15DirectionTo32ValidInPersonJoin]
 
 /-- The electronic-service route requires a separately identified
 transmission-proof artifact tied to the same service event. -/
@@ -34442,25 +34445,9 @@ example : ¬ Section5BFailureToFurnishDocumentaryProvenanceLinked
     { section5BFailureToFurnishDocumentaryProvenanceFixture with
       providerResponseSource :=
         some section5BFailureToFurnishForm18ResponseSource } := by
-  simp [Section5BFailureToFurnishDocumentaryProvenanceLinked,
-    section5BFailureToFurnishDocumentaryProvenanceFixture,
-    section5BFailureToFurnishDirectionServiceJoin,
-    section5BFailureToFurnishDirectionServiceSource,
-    section5BFailureToFurnishIdentityFixture,
-    section5BFailureToFurnishForm18ResponseSource,
-    Section5BFailureToFurnishIdentityLinked,
-    Section5BCalendarVerifiedFailureToFurnish,
-    Section5BFailureToFurnishInTime,
-    Section5BDirectionServed,
-    Section5BDirectionServiceCompliant,
-    Section5BServiceLinkedExtensionPermitted,
-    Section5BExtensionPermitted,
-    Section5BDefaultResponseInTime,
-    Section5BOrdinaryCourtDaysElapsed,
-    section5BDirectServiceFixture,
-    section5BResponseFixture,
-    section5BCalendarFixture,
-    section5b_calendar_six_day_failure_accepted]
+  unfold Section5BFailureToFurnishDocumentaryProvenanceLinked at h
+  rcases h with ⟨_, _, _, _, _, _, _, hResponsePair⟩
+  simp at hResponsePair
 
 
 end DomesticViolenceAct
