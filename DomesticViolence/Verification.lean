@@ -15564,9 +15564,11 @@ example :
         { beneficiary := .olderPerson
           beneficiaryInComplainantCare := True
           respondentHasDutyOfCare := True
-          maintenanceProceedingsUnderMaintenanceActPendingFinalisation := True }) := by
+          maintenanceProceedingsUnderMaintenanceActPendingFinalisation := True
+          olderPersonCategory := some .male
+          olderPersonAgeInYears := some 65 }) := by
   simp [QualifiesAsEmergencyMonetaryRelief,
-    QualifiesAsEmergencyMaintenance]
+    QualifiesAsEmergencyMaintenance, olderPersonAgeDetermination]
 
 example :
     QualifiesAsEmergencyMonetaryRelief
@@ -15579,6 +15581,47 @@ example :
   simp [QualifiesAsEmergencyMonetaryRelief,
     QualifiesAsEmergencyMaintenance,
     section1DisabilityEvidenceQualifies]
+
+
+example :
+    QualifiesAsEmergencyMonetaryRelief
+      (.maintenance
+        { beneficiary := .child
+          beneficiaryInComplainantCare := True
+          respondentHasDutyOfCare := True
+          maintenanceProceedingsUnderMaintenanceActPendingFinalisation := True
+          childAgeInYears := some 17 }) := by
+  simp [QualifiesAsEmergencyMonetaryRelief,
+    QualifiesAsEmergencyMaintenance, IsChild]
+
+example :
+    ¬ QualifiesAsEmergencyMaintenance
+      { beneficiary := .child
+        beneficiaryInComplainantCare := True
+        respondentHasDutyOfCare := True
+        maintenanceProceedingsUnderMaintenanceActPendingFinalisation := True
+        childAgeInYears := some 18 } := by
+  simp [QualifiesAsEmergencyMaintenance, IsChild]
+
+example :
+    ¬ QualifiesAsEmergencyMaintenance
+      { beneficiary := .olderPerson
+        beneficiaryInComplainantCare := True
+        respondentHasDutyOfCare := True
+        maintenanceProceedingsUnderMaintenanceActPendingFinalisation := True
+        olderPersonCategory := some .male
+        olderPersonAgeInYears := some 64 } := by
+  simp [QualifiesAsEmergencyMaintenance, olderPersonAgeDetermination]
+
+example :
+    QualifiesAsEmergencyMaintenance
+      { beneficiary := .olderPerson
+        beneficiaryInComplainantCare := True
+        respondentHasDutyOfCare := True
+        maintenanceProceedingsUnderMaintenanceActPendingFinalisation := True
+        olderPersonCategory := some .female
+        olderPersonAgeInYears := some 60 } := by
+  simp [QualifiesAsEmergencyMaintenance, olderPersonAgeDetermination]
 
 example :
     ¬ QualifiesAsEmergencyMaintenance
