@@ -1823,3 +1823,5 @@ The negative suite additionally rejects empty attempt evidence and attempt entri
 **Regulation 32(2)(a) refinement:** certified-copy handover evidence is now joined to the exact Form 40 service event, document and actual recipient. Regressions reject document substitution, recipient substitution and service-event detachment. Exact-head verification is tracked in [the completion ledger](docs/COMPLETION_PROGRESS.md).
 
 **Regulation 32(2)(b) refinement:** forwarding is now modelled separately from service, with distinct electronic-transmission and certified-copy hand-delivery routes. Both are bound to the exact document and recipient, with route-specific evidence identities and negative regressions. Exact-head verification is tracked in [the completion ledger](docs/COMPLETION_PROGRESS.md).
+
+Police-assistance evidence is additionally joined to the originating Form 40 event and server identity, with negative regressions for event/server substitution. Exact-head verification remains pending.
