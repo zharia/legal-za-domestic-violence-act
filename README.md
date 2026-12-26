@@ -1864,3 +1864,6 @@ Police-assistance evidence is additionally joined to the originating Form 40 eve
 
 
 **Source-boundary correction:** the electronic-service join does not prohibit a Form 40 from also recording hand service. The Gazette does not impose mutual exclusivity; the model now requires the electronic branch and its matching evidence without adding that unsupported restriction.
+
+
+**Verification refinement:** the positive SAPS re-routing case now keeps the Form 40 filer and failed-service actor identical, and the amended-document capture join regressions unfold the underlying Form 40 event. Exact-head executable inventory is pending.
