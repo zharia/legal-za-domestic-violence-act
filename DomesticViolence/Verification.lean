@@ -36605,7 +36605,17 @@ example : ¬ Regulation23To25WarrantContinuityCompliant
         identityLink := {
           regulation23To25ValidWarrantJoin.identityLink with
           warrantIdentity := 232
+          warrantIdentityInICMS := 232
+          warrantIdentityInRepository := 232
+          warrantIdentityInPoliceBundle := 232
         }
+      }
+      regulation25WarrantSource := {
+        regulation23To25ValidWarrantSource with
+        warrantIdentity := 232
+        warrantIdentityInICMSCapture := 232
+        warrantIdentityInRepository := 232
+        warrantIdentityInPoliceBundle := 232
       } } := by
   simp [Regulation23To25WarrantContinuityCompliant,
     Regulation23ComplainantTo32ServiceJoinCompliant,
