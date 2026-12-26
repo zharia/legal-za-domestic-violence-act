@@ -140,3 +140,6 @@ The minute-resolution 24-hour bound is now tied to the source timestamp carried 
 ### Regulation 32(8) — concrete attempt provenance (26 December 2026)
 
 The Form 40 event model now represents each non-service attempt as a distinct evidence record with its own positive identity, attempted-at minute serial, attempt description and outcome/reason presence. Each attempt is joined to the enclosing Form 40 service-event identity, document identity and intended-recipient identity. The non-service branch requires at least one such record. Regressions reject an empty attempt list and mismatches in event, document, recipient or attempt identity. This implements the existing audit disposition without treating a Boolean “attempts recorded” as proof of which attempts were made. No statutory minimum count, prescribed attempt sequence or success condition is inferred. Exact-head verification pending.
+
+
+The final regression tranche additionally rejects an empty concrete-attempt list (even when the legacy Form 40 Boolean is true), an attempt without a description and an attempt without an outcome/reason. These are distinct from the identity-substitution cases above. The latest test commit is `b04dced77c3b9b80b2f2af957cfc8f62d8db345d`; exact-head CI pending.
