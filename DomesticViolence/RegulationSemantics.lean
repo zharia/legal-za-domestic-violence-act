@@ -5557,7 +5557,8 @@ def Regulation24PartialServiceAndAlternativeSourceLinked
     successfulService.identityLink.interimOrderIdentityInNotice =
       alternativeJoin.identityLink.interimOrderIdentityInNotice ∧
     successfulService.identityLink.partyIdentityInNotice ≠
-      alternativeJoin.identityLink.partyIdentityInNotice) ∧
+      alternativeJoin.identityLink.partyIdentityInNotice ∧
+    successfulService.recipient ≠ alternativeJoin.recipient) ∧
   (∀ evidence, serviceSource = some evidence →
     ∃ successfulService, serviceJoin = some successfulService ∧
       Regulation24PartyServiceSourceEvidenceLinked successfulService evidence)
