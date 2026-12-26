@@ -7746,3 +7746,8 @@ During review of the new Form 16 source packet, I corrected an identity-model co
 ### s 5B(11)(b) composite documentary source links — implementation added
 
 Added composite predicates that consume both sides of each source chain: the s 5B(11)(b) offence-side affidavit/deponent link and the Regulation 20 source-document/artifact packet. Form 24 challenge and affidavit provenance now compose through `Section5BRemovalOrderChallengeAffidavitDocumentarySourceLinked`; Form 25/Form 26 request and provider-affidavit provenance compose through `Section5BAdditionalEvidenceAffidavitDocumentarySourceLinked`. Positive composite examples added. Code head `ee76a47f2b419e78ef37ea2c841fe502f72fd5a3`; exact-head CI pending.
+
+
+### s 5B(1)(b) application/direction source provenance — accepted
+
+Exact-head full CI [51873023892](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51873023892) passed for `8494663a16d2355225cd18d23d0ade8689e6481b`. The verified source link includes distinct s 4 application, Form 16 direction and application-affidavit source-document/artifact identities, court/capture copies, source-origin/authenticity/artifact-match propositions, and separate direction instrument versus artifact keys. Negative application-artifact, direction-artifact and direction-instrument identity substitutions passed.
