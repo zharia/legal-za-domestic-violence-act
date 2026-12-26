@@ -1694,3 +1694,6 @@ The Regulation 32(1) special actor correction (sheriff/peace officer/SAPS member
 
 
 Regulation 32(3)–(4) police-assistance and service-cost allocation refinements have also passed full CI, including model inventory, on run [51941041002](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51941041002). Work has moved to identity-bound non-service re-routing and immediate notice under 32(13)–(14); that latest increment is awaiting exact-head CI. See the [completion ledger](docs/COMPLETION_PROGRESS.md).
+
+
+The expanded Form 40 fields (including recipient age, conditional relationship and non-service attempts) passed full CI on run [51941159728](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51941159728). The next live target is Regulation 32(13)–(14) event-bound re-routing and notice.
