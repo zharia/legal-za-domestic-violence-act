@@ -37101,7 +37101,8 @@ def section5BFailureToFurnishRefusedExtensionOutcomeService :
       outcome := {
         section5BFailureToFurnishReg19ExtensionServiceJoin.outcome with
         outcomeMarkedSuccessful := False
-        outcomeMarkedUnsuccessful := True } }
+        outcomeMarkedUnsuccessful := True
+        reasonsForUnsuccessfulOutcomeRecorded := True } }
 
 theorem section5BFailureToFurnishRefusedExtensionSourceLinked :
     Section5BProviderApplicationDecisionSourceLinked
@@ -37200,6 +37201,15 @@ def section5BFailureToFurnishGrantedCancellationDecision :
       extensionApplicationMade := False
       cancellationApplicationMade := True }
 
+def section5BFailureToFurnishReg19RefusedCancellationServiceJoin :
+    Regulation19To32ServiceJoin :=
+  { section5BFailureToFurnishReg19CancellationServiceJoin with
+      outcome := {
+        section5BFailureToFurnishReg19CancellationServiceJoin.outcome with
+        outcomeMarkedSuccessful := False
+        outcomeMarkedUnsuccessful := True
+        reasonsForUnsuccessfulOutcomeRecorded := True } }
+
 def section5BFailureToFurnishRefusedCancellationDecision :
     Section5BProviderApplicationDecisionIdentityLink :=
   { section5BFailureToFurnishGrantedCancellationDecision with
@@ -37210,7 +37220,7 @@ theorem section5BFailureToFurnishGrantedCancellationSourceLinked :
       section5BFailureToFurnishGrantedCancellationDecision
       section5BFailureToFurnishReg17CancellationJoin
       section5BFailureToFurnishApplicationSource
-      section5BFailureToFurnishReg19CancellationServiceJoin
+      section5BFailureToFurnishReg19RefusedCancellationServiceJoin
       section5BFailureToFurnishOutcomeSource := by
   have hDecision :
       Section5BProviderApplicationDecisionIdentityLinked
@@ -37274,6 +37284,7 @@ theorem section5BFailureToFurnishGrantedCancellationSourceLinked :
     section5BFailureToFurnishExtensionDecision,
     section5BFailureToFurnishReg17CancellationJoin,
     section5BFailureToFurnishReg17ExtensionJoin,
+    section5BFailureToFurnishReg19RefusedCancellationServiceJoin,
     section5BFailureToFurnishReg19CancellationServiceJoin,
     section5BFailureToFurnishReg19ExtensionServiceJoin,
     regulation17ValidExtensionJoin, regulation19To32ValidInPersonJoin,
@@ -37317,11 +37328,38 @@ theorem section5BFailureToFurnishRefusedCancellationSourceLinked :
             regulation17ValidExtensionJoin, regulation17ValidProviderApplication,
             Regulation17FilingJoinCompliant, Regulation17Compliant,
             Regulation17FilingIdentityLinked])
+  have hOutcomeJoin :
+      Regulation19To32ServiceJoinCompliant
+        section5BFailureToFurnishReg19RefusedCancellationServiceJoin := by
+    simp [Regulation19To32ServiceJoinCompliant, Regulation19Compliant,
+      Regulation19To32IdentityLinked,
+      section5BFailureToFurnishReg19RefusedCancellationServiceJoin,
+      section5BFailureToFurnishReg19CancellationServiceJoin,
+      section5BFailureToFurnishReg19ExtensionServiceJoin,
+      section5BFailureToFurnishReg17CancellationJoin,
+      section5BFailureToFurnishReg17ExtensionJoin,
+      regulation19To32ValidInPersonJoin, regulation19ValidProviderOutcome,
+      regulation17ValidExtensionJoin, regulation17ValidProviderApplication,
+      Regulation17FilingJoinCompliant, Regulation17Compliant,
+      Regulation17FilingIdentityLinked, regulation15ClerkHandAuthority,
+      Regulation32Compliant, Regulation32AuthorityCompliant,
+      Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+      Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
+      IsRegulation32HandServiceActor, regulation11To32ValidInPersonJoin]
   have hOutcome :
       Section5BProviderOutcomeSourceEvidenceLinked
-        section5BFailureToFurnishReg19CancellationServiceJoin
+        section5BFailureToFurnishReg19RefusedCancellationServiceJoin
         section5BFailureToFurnishOutcomeSource := by
-    exact section5BFailureToFurnishGrantedCancellationSourceLinked.2.2.1
+    refine ⟨hOutcomeJoin, ?_⟩
+    simp [Section5BProviderOutcomeSourceEvidenceLinked,
+      section5BFailureToFurnishReg19RefusedCancellationServiceJoin,
+      section5BFailureToFurnishReg19CancellationServiceJoin,
+      section5BFailureToFurnishReg19ExtensionServiceJoin,
+      section5BFailureToFurnishReg17CancellationJoin,
+      section5BFailureToFurnishReg17ExtensionJoin,
+      section5BFailureToFurnishOutcomeSource,
+      regulation19To32ValidInPersonJoin, regulation19ValidProviderOutcome,
+      regulation17ValidExtensionJoin, regulation17ValidProviderApplication]
   refine ⟨hDecision, hApplication, hOutcome,
     rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, ?_⟩
   simp [section5BFailureToFurnishRefusedCancellationDecision,
