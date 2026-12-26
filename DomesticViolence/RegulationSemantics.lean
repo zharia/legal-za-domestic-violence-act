@@ -1809,6 +1809,13 @@ structure Regulation26FurtherWarrantSourceEvidence where
   furtherWarrantDocumentIdentityInCourtRecord : Nat
   furtherWarrantArtifactIdentity : Nat
   furtherWarrantArtifactIdentityInCourtRecord : Nat
+  furtherWarrantArtifactIdentityInPoliceBundle : Nat
+  protectionOrderDocumentIdentity : Nat
+  protectionOrderDocumentIdentityInCourtRecord : Nat
+  protectionOrderDocumentIdentityInPoliceBundle : Nat
+  protectionOrderArtifactIdentity : Nat
+  protectionOrderArtifactIdentityInCourtRecord : Nat
+  protectionOrderArtifactIdentityInPoliceBundle : Nat
   furtherWarrantIdentity : Nat
   furtherWarrantIdentityInRepository : Nat
   furtherWarrantIdentityInRelevantInformation : Nat
@@ -1841,12 +1848,17 @@ structure Regulation26FurtherWarrantSourceEvidence where
   complainantNotificationDay : Nat
   affidavitSourceOriginRecorded : Prop
   affidavitAuthenticityAssessmentRecorded : Prop
+  protectionOrderSourceOriginRecorded : Prop
+  protectionOrderAuthenticityAssessmentRecorded : Prop
   warrantSourceOriginRecorded : Prop
   warrantAuthenticityAssessmentRecorded : Prop
   repositoryCaptureSourceOriginRecorded : Prop
   policeSubmissionSourceOriginRecorded : Prop
   complainantNotificationSourceOriginRecorded : Prop
   affidavitArtifactMatchesClerkRecord : Prop
+  protectionOrderArtifactMatchesCourtRecord : Prop
+  protectionOrderArtifactMatchesPoliceBundle : Prop
+  furtherWarrantArtifactMatchesPoliceBundle : Prop
   warrantArtifactMatchesCourtRecord : Prop
   repositoryCaptureMatchesWarrant : Prop
   relevantInformationMatchesWarrant : Prop
@@ -1874,6 +1886,18 @@ def Regulation26FurtherWarrantSourceEvidenceLinked
   0 < source.furtherWarrantArtifactIdentity ∧
   source.furtherWarrantArtifactIdentity =
     source.furtherWarrantArtifactIdentityInCourtRecord ∧
+  source.furtherWarrantArtifactIdentity =
+    source.furtherWarrantArtifactIdentityInPoliceBundle ∧
+  0 < source.protectionOrderDocumentIdentity ∧
+  source.protectionOrderDocumentIdentity =
+    source.protectionOrderDocumentIdentityInCourtRecord ∧
+  source.protectionOrderDocumentIdentity =
+    source.protectionOrderDocumentIdentityInPoliceBundle ∧
+  0 < source.protectionOrderArtifactIdentity ∧
+  source.protectionOrderArtifactIdentity =
+    source.protectionOrderArtifactIdentityInCourtRecord ∧
+  source.protectionOrderArtifactIdentity =
+    source.protectionOrderArtifactIdentityInPoliceBundle ∧
   0 < source.furtherWarrantIdentity ∧
   source.furtherWarrantIdentity =
     join.identityLink.furtherWarrantIdentity ∧
@@ -1929,12 +1953,17 @@ def Regulation26FurtherWarrantSourceEvidenceLinked
   source.issueDay = source.complainantNotificationDay ∧
   source.affidavitSourceOriginRecorded ∧
   source.affidavitAuthenticityAssessmentRecorded ∧
+  source.protectionOrderSourceOriginRecorded ∧
+  source.protectionOrderAuthenticityAssessmentRecorded ∧
   source.warrantSourceOriginRecorded ∧
   source.warrantAuthenticityAssessmentRecorded ∧
   source.repositoryCaptureSourceOriginRecorded ∧
   source.policeSubmissionSourceOriginRecorded ∧
   source.complainantNotificationSourceOriginRecorded ∧
   source.affidavitArtifactMatchesClerkRecord ∧
+  source.protectionOrderArtifactMatchesCourtRecord ∧
+  source.protectionOrderArtifactMatchesPoliceBundle ∧
+  source.furtherWarrantArtifactMatchesPoliceBundle ∧
   source.warrantArtifactMatchesCourtRecord ∧
   source.repositoryCaptureMatchesWarrant ∧
   source.relevantInformationMatchesWarrant ∧
