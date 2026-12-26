@@ -36586,7 +36586,7 @@ example : Regulation23To25WarrantContinuityCompliant
     Regulation23WarrantSourceEvidenceLinked,
     Regulation25WarrantSourceEvidenceLinked,
     Regulation25WarrantJoinCompliant, Regulation25WarrantIdentityLinked,
-    Regulation25Compliant, Regulation32Compliant,
+    Regulation25Compliant, Regulation23OrderAndRouteCompliant, Regulation32Compliant,
     Regulation32AuthorityCompliant, Regulation32ReturnCompliant,
     Regulation32ElectronicCompliant, Regulation32NonServiceCompliant,
     Regulation32AmendedDocumentCompliant,
