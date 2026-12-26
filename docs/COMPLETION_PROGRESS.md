@@ -7751,3 +7751,10 @@ Added composite predicates that consume both sides of each source chain: the s 5
 ### s 5B(1)(b) application/direction source provenance — accepted
 
 Exact-head full CI [51873023892](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51873023892) passed for `8494663a16d2355225cd18d23d0ade8689e6481b`. The verified source link includes distinct s 4 application, Form 16 direction and application-affidavit source-document/artifact identities, court/capture copies, source-origin/authenticity/artifact-match propositions, and separate direction instrument versus artifact keys. Negative application-artifact, direction-artifact and direction-instrument identity substitutions passed.
+
+
+### s 5B(11)(b) composite Form 24 and Form 25/Form 26 provenance — accepted
+
+Exact-head full CI [51873233200](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51873233200) passed for `ee76a47f2b419e78ef37ea2c841fe502f72fd5a3`. Both composite predicates successfully join the offence-side affidavit/deponent identity to the same Regulation 20 transaction whose Form 24 or Form 25/Form 26 source documents and artifacts are independently linked to court/service/capture records.
+
+Further strengthening adds positive-identity guards and negative source-document/deponent substitutions across Form 24, Form 25 and Form 26. Latest code head `705d4027d8c46bf7d17bb4e2f838625ffc82f0e8`; exact-head CI pending.
