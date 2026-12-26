@@ -326,3 +326,8 @@ The Regulation 17 Form 19 filing now has a typed content model for provider/depo
 
 
 Form 19 relief is mutually exclusive: extension requires the further five-court-day request without a cancellation ground; cancellation requires a prescribed cancellation ground and cannot simultaneously request the extension. Negative regression added.
+
+
+### Cross-regulation evidence joins — Form 18 and Form 19 content
+
+The field-level Form 18 and Form 19 records are propagated into the section 5B documentary/application provenance composites and downstream Regulation 18/19 service joins. Content identities are aligned with the originating direction, provider and application/affidavit records; the cancellation path carries a cancellation ground rather than inheriting the extension form's content.
