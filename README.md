@@ -1753,3 +1753,6 @@ The complete delegated-instrument reconciliation has commenced at Regulation 1. 
 
 
 **Regulation 9 refinement:** each repository-capture record now identifies the clerk and requires the actor to be the clerk of the court, in addition to the existing 19-document inventory, metadata, reference and timing rules. Exact-head CI is pending.
+
+
+**Regulation 10 refinement:** Form 10's expiry-report submitter is now identity-bound to the station commander or to an expressly identified, authorised delegate. Regressions reject mismatched and contradictory actor identities. Exact-head verification is pending; see the [completion ledger](docs/COMPLETION_PROGRESS.md) and [Regulation 10 source note](source/regulation-10-safety-monitoring-identity-and-report-2026-12-24.md).
