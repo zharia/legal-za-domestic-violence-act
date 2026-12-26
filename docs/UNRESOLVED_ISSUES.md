@@ -2084,3 +2084,6 @@ Form 35 Part A now explicitly requires the complainant as deponent. The harm-ris
 
 
 Regulation 27 Form 35 deponent identity is now required to equal the complainant identity and is copied through the Form 35 and police receipt records. A negative substituted-deponent regression was added. Exact-head CI pending at `e07f2ed0df14417524a6da7a10365e73d7c31e18`.
+
+
+The Form 35 field-level model, complainant-deponent condition and conditional harm-risk reasons semantics passed exact-head full CI `51928373735` (`3317693a0f7b2cb9e7179629d9cbedb34c500bf6`). The further source identity join binding the deponent to the complainant and police receipt awaits exact-head CI `51928601936`.
