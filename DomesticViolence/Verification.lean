@@ -30019,6 +30019,17 @@ example : ¬ Regulation17FilingJoinCompliant
     regulation17ValidExtensionJoin, regulation17ValidProviderApplication,
     regulation17ValidForm19ExtensionContent]
 
+
+
+/-- Form 19 cannot simultaneously seek cancellation and an extension of the
+five-court-day filing period. -/
+example : ¬ Regulation17Form19ContentCompliant
+    { regulation17ValidForm19CancellationContent with
+      extensionOfFurtherFiveCourtDaysRequested := True } := by
+  simp [Regulation17Form19ContentCompliant,
+    regulation17ValidForm19CancellationContent,
+    regulation17ValidForm19ExtensionContent]
+
 def regulation17WrongDirectionIdentity : Regulation17FilingJoin :=
   { regulation17ValidExtensionJoin with
       identityLink := {
