@@ -35146,6 +35146,24 @@ example : ¬ Regulation23AlternativeServiceSourceEvidenceLinked
     regulation23ValidComplainantAlternativeSource,
     regulation23ValidRespondentAlternativeSource]
 
+/-- A respondent original-order-only alternative-service packet
+cannot claim warrant source evidence that its bundle does not contain. -/
+example : ¬ Regulation23AlternativeServiceSourceEvidenceLinked
+    regulation23ValidRespondentAlternativeService
+    { regulation23ValidRespondentAlternativeSource with
+      warrantSourceOriginRecorded := True } := by
+  simp [Regulation23AlternativeServiceSourceEvidenceLinked,
+    Regulation23AlternativeServiceJoinCompliant,
+    Regulation23AlternativeServiceIdentityLinked,
+    Regulation23Compliant, Regulation32ReturnCompliant,
+    Regulation32NonServiceCompliant, LikelihoodAssessment.ServiceRequesterDetermined,
+    IsRegulation32HandServiceActor,
+    regulation23ValidRespondentAlternativeService,
+    regulation23ValidAlternativeNonServiceReturn,
+    regulation23ValidAlternativeNonServiceFacts,
+    regulation23ValidInterimOrder, regulation11To32ValidInPersonJoin,
+    regulation23ValidRespondentAlternativeSource]
+
 /-- A missing source-authenticity assessment for Form 42 is rejected. -/
 example : ¬ Regulation23AlternativeServiceSourceEvidenceLinked
     regulation23ValidRespondentAlternativeService
