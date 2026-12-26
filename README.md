@@ -1998,3 +1998,8 @@ Tightened the event-level Regulation 36 transition model. A prior act may be dee
 
 
 Regulation 36 now has a documentary correspondence-assessment model linking the prior act, the repealed and replacement instruments/provisions, and a distinct assessment artifact. The model checks source provenance and internal consistency; legal correspondence remains subject to source review. Exact-head CI is pending.
+
+
+## 27 December 2026 — Regulation 37 commencement source provenance
+
+Added `Regulation37CommencementSourceEvidence` and its linked predicate. The commencement event is now tied to distinct Gazette instrument document/artifact identities, Gazette 48428, notice R.3289, publication date 14 April 2023, an official source locator, source-origin/authenticity assertions and a recorded commencement entry. Positive and negative regressions cover a complete source packet, substituted Gazette number, missing source locator and absent authenticity assessment. This makes source provenance explicit; it does not independently authenticate the Gazette or determine commencement beyond the enacted publication rule. Exact-head CI pending.
