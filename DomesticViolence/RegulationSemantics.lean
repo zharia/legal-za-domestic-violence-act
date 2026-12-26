@@ -4366,6 +4366,7 @@ structure Regulation36CorrespondenceSourceEvidence where
 def Regulation36CorrespondenceSourceEvidenceLinked
     (act : Regulation36TransitionalActLink)
     (source : Regulation36CorrespondenceSourceEvidence) : Prop :=
+  act.actDoneUnderRepealedProvision ∧
   Regulation36TransitionalActLinkedCompliant
     { priorRegulationsR1311Repealed := True
       priorActCouldHaveBeenDoneUnderCorrespondingNewProvision :=
