@@ -1694,6 +1694,8 @@ structure Regulation18AdditionalEvidence where
   providerAffidavitRespondsToRequestedEvidence : Prop
   providerAffidavitProperlySwornOrAffirmed : Prop
   providerAffidavitSubmittedBySpecifiedDeadline : Prop
+  providerAffidavitSubmissionDateSerial : Nat
+  providerAffidavitSubmissionMinuteOfDay : Nat
   providerAffidavitSubmittedToClerkByHandOrElectronically : Prop
   clerkCapturesAdditionalEvidenceOnICMS : Prop
   clerkSubmitsAdditionalEvidenceToCourt : Prop
@@ -1722,6 +1724,12 @@ def Regulation18Compliant (e : Regulation18AdditionalEvidence) : Prop :=
   e.providerAffidavitRespondsToRequestedEvidence ∧
   e.providerAffidavitProperlySwornOrAffirmed ∧
   e.providerAffidavitSubmittedBySpecifiedDeadline ∧
+  0 < e.providerAffidavitSubmissionDateSerial ∧
+  e.providerAffidavitSubmissionMinuteOfDay < 1440 ∧
+  (e.providerAffidavitSubmissionDateSerial < e.form20Content.affidavitDeadlineDateSerial ∨
+   (e.providerAffidavitSubmissionDateSerial = e.form20Content.affidavitDeadlineDateSerial ∧
+    e.providerAffidavitSubmissionMinuteOfDay ≤
+      e.form20Content.affidavitDeadlineMinuteOfDay)) ∧
   e.providerAffidavitSubmittedToClerkByHandOrElectronically ∧
   e.clerkCapturesAdditionalEvidenceOnICMS ∧
   e.clerkSubmitsAdditionalEvidenceToCourt
