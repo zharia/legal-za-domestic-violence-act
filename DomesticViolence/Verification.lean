@@ -21466,6 +21466,38 @@ example : Regulation31NoticeSourceEvidenceLinked
     regulation30ValidForm38, regulation31ValidNotice, regulation31ValidForm39,
     regulation31ValidNoticeSource]
 
+/-- The complainant and respondent must receive distinct forwarding
+artifacts; one artifact cannot stand in for both party copies. -/
+example : ¬ Regulation31NoticeSourceEvidenceLinked
+    regulation30To31ValidWorkflow
+    { regulation31ValidNoticeSource with
+      respondentCopyArtifactIdentity := 31004
+      respondentCopyArtifactIdentityInForwardingRecord := 31004 } := by
+  simp [Regulation31NoticeSourceEvidenceLinked,
+    Regulation30To31WorkflowCompliant, Regulation30Compliant,
+    Regulation30IdentityLinked, Regulation30Form38ContentComplete,
+    Regulation31Compliant, Regulation31IdentityLinked,
+    Regulation31Form39ContentComplete, Regulation31PartyForwardingCompliant,
+    regulation30To31ValidWorkflow, regulation30ValidApplication,
+    regulation30ValidForm38, regulation31ValidNotice, regulation31ValidForm39,
+    regulation31ValidNoticeSource]
+
+/-- A forwarded party copy is a distinct artifact from the court's
+source Form 39 record. -/
+example : ¬ Regulation31NoticeSourceEvidenceLinked
+    regulation30To31ValidWorkflow
+    { regulation31ValidNoticeSource with
+      complainantCopyArtifactIdentity := 31002
+      complainantCopyArtifactIdentityInForwardingRecord := 31002 } := by
+  simp [Regulation31NoticeSourceEvidenceLinked,
+    Regulation30To31WorkflowCompliant, Regulation30Compliant,
+    Regulation30IdentityLinked, Regulation30Form38ContentComplete,
+    Regulation31Compliant, Regulation31IdentityLinked,
+    Regulation31Form39ContentComplete, Regulation31PartyForwardingCompliant,
+    regulation30To31ValidWorkflow, regulation30ValidApplication,
+    regulation30ValidForm38, regulation31ValidNotice, regulation31ValidForm39,
+    regulation31ValidNoticeSource]
+
 example : ¬ Regulation31NoticeSourceEvidenceLinked
     regulation30To31ValidWorkflow
     { regulation31ValidNoticeSource with
