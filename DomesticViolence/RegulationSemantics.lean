@@ -7123,6 +7123,7 @@ statutory service record. The numeric tokens are internal identity keys, not
 statutory form fields. -/
 structure Regulation32Form40EventLink where
   serviceEventIdentity : Nat
+  serviceOrAttemptTimeMinutes : Nat
   returnEventIdentity : Nat
   returnFiler : Regulation32ServiceActor
   returnFilerIdentity : Nat
@@ -7387,6 +7388,8 @@ def Regulation32ReturnFilingEventLinkedCompliant
   0 < j.filingEventIdentity ∧
   j.serviceEventIdentity = j.filingServiceEventIdentity ∧
   j.serviceEventIdentity = j.returnRecord.serviceEventIdentity ∧
+  j.filing.serviceOrAttemptTimeMinutes =
+    j.returnRecord.serviceOrAttemptTimeMinutes ∧
   j.returnEventIdentity = j.filingReturnIdentity ∧
   j.returnEventIdentity = j.returnRecord.returnEventIdentity ∧
   0 < j.returnFilerIdentity ∧
