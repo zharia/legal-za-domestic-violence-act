@@ -7198,6 +7198,7 @@ def Regulation32Form41Compliant (f : Regulation32Form41) : Prop :=
 
 structure Regulation32Form41EventLink where
   failedServiceEventIdentity : Nat
+  form40Return : Regulation32Form40EventLink
   formApplicationNumber : Nat
   underlyingApplicationNumber : Nat
   intendedRecipientIdentity : Nat
@@ -7207,7 +7208,10 @@ structure Regulation32Form41EventLink where
 def Regulation32Form41EventLinkedCompliant
     (j : Regulation32Form41EventLink) : Prop :=
   Regulation32Form41Compliant j.form ∧
+  Regulation32Form40EventLinkedCompliant j.form40Return ∧
   0 < j.failedServiceEventIdentity ∧
+  j.form40Return.serviceEventIdentity = j.failedServiceEventIdentity ∧
+  j.form40Return.intendedRecipientIdentity = j.intendedRecipientIdentity ∧
   j.formApplicationNumber = j.underlyingApplicationNumber ∧
   j.form.applicationNumber = j.underlyingApplicationNumber ∧
   0 < j.intendedRecipientIdentity ∧
