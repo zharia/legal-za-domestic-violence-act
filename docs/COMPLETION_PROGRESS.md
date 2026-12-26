@@ -7799,3 +7799,8 @@ A focused cross-regulation audit found a substantive omission: Regulation 26 dis
 ### Regulation 25 source-key positivity — follow-on hardening
 
 The source audit found two identity domains that could still be consistently zero: the issued warrant key and the issue-day token. Added explicit positivity guards and negative regressions in which the source packet and every corresponding transaction copy agree on zero; these now fail. Head `44876378f642fb66817bddbe563e8dde4812734e`; exact-head CI [51927184980](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51927184980) running. The Regulation 26 certification correction remains under its separate exact-head verification.
+
+
+### Regulation 26 protection-order and police-bundle provenance — implementation added
+
+A second source audit found that the Form 34/further-warrant packet had logical protection-order continuity but no independent source-document/artifact continuity for the protection-order copy actually sent to the chosen police station. It also linked the further-warrant artifact to the court record without an explicit police-bundle artifact key. Added separate protection-order document/artifact identities in court and police records, source-origin and authenticity assertions, artifact-match predicates, and a police-bundle artifact identity for the further warrant. Added negative substitutions for the protection-order artifact, protection-order document and further-warrant bundle artifact. Head `f822ad14b48439c50ad2a65c3aacf636cdfadac6`; exact-head CI pending.
