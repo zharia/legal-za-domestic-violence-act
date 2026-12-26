@@ -1897,3 +1897,6 @@ Police-assistance evidence is additionally joined to the originating Form 40 eve
 
 
 **Section 21(2) model-boundary correction:** the unexpressed pending-at-commencement prerequisite has been removed from the text-level deeming predicate. The pending fact remains available as contextual evidence; the three saved matter classes and predecessor-Act origin requirement remain. U-081 closed as a model-fidelity defect; exact-head CI pending.
+
+
+**Exact-head verification (26 December 2026):** run [51998406451](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51998406451) passed both the pinned Lean build and executable model inventory for code head `f8c45f10ae81a3c8a7843fc4ec0b34dea13df5f0`. This includes the current Regulation 26–31 refinements and Section 21(2) text-first model. Independent legal review remains open.
