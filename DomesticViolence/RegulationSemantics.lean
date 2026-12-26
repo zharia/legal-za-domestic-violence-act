@@ -7775,6 +7775,35 @@ def Regulation32ElectronicServiceEventCompliant
   e.electronicallyServedDocumentRegardedAsOriginalWithoutCertification
 
 
+/-- Join the electronic transmission proof to the actual Form 40
+electronic return. This prevents a delivery report or return from a parallel
+document, recipient, sender or service event being reused. -/
+structure Regulation32ElectronicServiceReturnJoin where
+  electronicService : Regulation32ElectronicServiceEvent
+  form40Return : Regulation32Form40EventLink
+
+def Regulation32ElectronicServiceReturnJoinCompliant
+    (j : Regulation32ElectronicServiceReturnJoin) : Prop :=
+  Regulation32ElectronicServiceEventCompliant j.electronicService ∧
+  Regulation32Form40EventLinkedCompliant j.form40Return ∧
+  j.form40Return.form.electronicSendingDeclared ∧
+  ¬ j.form40Return.form.handServiceDeclared ∧
+  j.electronicService.serviceEventIdentity =
+    j.form40Return.serviceEventIdentity ∧
+  j.electronicService.senderIdentity =
+    j.form40Return.form.serverIdentity ∧
+  j.electronicService.documentIdentity =
+    j.form40Return.documentIdentity ∧
+  j.electronicService.intendedRecipientIdentity =
+    j.form40Return.intendedRecipientIdentity ∧
+  j.electronicService.returnOfServiceIdentity =
+    some j.form40Return.returnEventIdentity ∧
+  j.electronicService.returnServiceEventIdentity =
+    j.form40Return.serviceEventIdentity ∧
+  j.form40Return.form.transmissionVerificationAttached
+
+
+
 
 /-! Regulation 32(13)(c) × 32(17): the amended routing document is the
 same document captured and updated in the case systems. -/
