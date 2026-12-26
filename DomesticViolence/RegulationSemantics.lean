@@ -312,6 +312,7 @@ def Regulation6Compliant (f : Regulation6ListAndNotice) : Prop :=
 additional evidence for representative applications. -/
 structure Regulation7Application where
   formCorrespondsSubstantiallyWithForm6 : Prop
+  applicationSubmittedToClerk : Prop
   channel : RegulationSubmissionChannel
   affidavitStatesUnderlyingFacts : Prop
   affidavitStatesNatureOfOrder : Prop
@@ -327,6 +328,7 @@ structure Regulation7Application where
 
 def Regulation7Compliant (a : Regulation7Application) : Prop :=
   a.formCorrespondsSubstantiallyWithForm6 ∧
+  a.applicationSubmittedToClerk ∧
   (a.channel = .byHand ∨ a.channel = .electronically ∨
     a.channel = .onlinePortal) ∧
   a.affidavitStatesUnderlyingFacts ∧
