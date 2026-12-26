@@ -155,6 +155,14 @@ structure Section5BFailureToFurnishAssessment where
   requiredInformationFurnishedWithinApplicablePeriod : Prop
   directionCancelledByCourt : Prop
 
+/-- A refused or absent extension cannot activate the further-period
+branch: the service-linked extension predicate requires the grant flag. -/
+example (f : Section5BServiceLinkedResponse)
+    (hNotGranted : ¬ f.responseTiming.extensionGranted) :
+    ¬ Section5BServiceLinkedExtensionPermitted f := by
+  intro h
+  exact hNotGranted h.2.1
+
 def Section5BFailureToFurnishInTime
     (f : Section5BFailureToFurnishAssessment) : Prop :=
   Section5BDirectionServed f.response.serviceCompletion ∧
@@ -165,6 +173,21 @@ def Section5BFailureToFurnishInTime
       (f.response.responseTiming.ordinaryCourtDaysFromService >
           5 + f.response.responseTiming.furtherOrdinaryCourtDays ∧
         Section5BServiceLinkedExtensionPermitted f.response))
+
+/-- Once more than five ordinary court days have elapsed after completed
+service, a non-response with no court cancellation is a failure where no
+extension was granted. A refused application does not defer that threshold. -/
+example (f : Section5BFailureToFurnishAssessment)
+    (hServed : Section5BDirectionServed f.response.serviceCompletion)
+    (hLate : 5 < f.response.responseTiming.ordinaryCourtDaysFromService)
+    (hNotFurnished : ¬ f.requiredInformationFurnishedWithinApplicablePeriod)
+    (hNotCancelled : ¬ f.directionCancelledByCourt)
+    (hNoGrant : ¬ f.response.responseTiming.extensionGranted) :
+    Section5BFailureToFurnishInTime f := by
+  refine ⟨hServed, hNotFurnished, hNotCancelled, Or.inl ?_⟩
+  refine ⟨hLate, ?_⟩
+  intro hExtension
+  exact hNoGrant hExtension.2.1
 
 /-- Status of a calendar source schedule. Provisional schedules are useful
 evidence of a proposed calendar but cannot by themselves support a final
