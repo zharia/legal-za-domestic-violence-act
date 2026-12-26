@@ -3212,3 +3212,6 @@ s 5B(11)(a) response-clock consequences accepted by exact-head full CI `51871488
 
 
 s 5B(1)(b) application/direction source-document and artifact provenance accepted by exact-head full CI `51873023892` (`8494663a16d2355225cd18d23d0ade8689e6481b`), including independent direction instrument/artifact identity and negative substitution regressions.
+
+
+Regulation 26 police-station submission consumes Regulation 32(2)(b)(ii): the protection-order copy is certified when forwarded by hand; no certification is added for electronic forwarding. Regression coverage and exact-head verification are tracked at `844a4072f8bac3549d58ea457422755802c39e50` / CI `51926619719` (pending).
