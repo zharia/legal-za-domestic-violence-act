@@ -8,6 +8,7 @@
 
 | Regulation | Formalised content | Lean model |
 |---|---|---|
+| 1 | Act-term incorporation; electronic service media; ICMS; material interest; official languages; older-person thresholds; online portal; social media; Act identity; original-document status; conditional audio-visual oath procedure. | Regulation1ElectronicServiceMedium / Regulation1OfficialLanguage / Regulation1OlderPersonAgeThreshold / Regulation1DocumentOrigin / Regulation1ElectronicOathProcedure and associated predicates. |
 | 2 | Section 2(b) notice must correspond substantially with Form 1. | Regulation2Notice / Regulation2Compliant |
 | 3 | If reasonably possible, explain the statutory assistance, protection-order and monitoring options, criminal-complaint right and notice purpose; hand/read/direct to website; inquire about understanding and further information; provide requested explanation; identify clerk and online routes. | Regulation3Explanation / Regulation3Compliant |
 | 4 | Functionary report corresponds substantially with Form 2, is prepared and signed, and is submitted by hand or electronically to a social worker or SAPS member. | Regulation4FunctionaryReport / Regulation4Compliant |
@@ -36,6 +37,11 @@ The Lean rules now use the shared `ReasonableGroundsAssessment` with role-specif
 - Regulation 7's literal requirement that a representative affidavit state grounds for material interest is recorded. Its interaction with the Act's distinct functionary and materially-interested-person routes under s 4(3) requires qualified legal review; the model does not silently resolve any tension.
 - Regulation 8's portal confirmation is conditional on portal use; it is not imposed on hand/electronic applicants. Its multilingual portal availability requirement is separately represented.
 - `DomesticViolence/RegulationSemantics.lean` now contains typed models for regulations 9–37, including regulations 10 and 32. This is an implementation inventory, not closure of C1: source-unit reconciliation, paragraph-level legal-effect mapping, identity/case joins, exception coverage, amendment overlays and cross-regulation workflows remain outstanding. Regulation 9 repository capture, interim/final order process, ECSP, costs, appeals and financial assistance still require source-to-model audit and integration.
+
+
+## Regulation 1 — definitions and interpretation (26 December 2026)
+
+Regulation 1 is now explicitly represented rather than being omitted from the substantive audit. The model covers the defined electronic-service media, ICMS meaning, material-interest categories, the exact 11 official languages, sex-specific older-person age thresholds, the open-ended online-portal and social-media definitions, Act identity, original-document effect for all four source classes, and the conditional audio-visual oath route with signature-before-oath ordering. See `source/regulation-1-definitions-interpretation-2026-12-26.md` for the source-unit table, modelling boundaries and review questions. This closes the previously unrepresented Regulation 1 definition layer; it does not close the overall Regulations 1–37 reconciliation.
 
 ## Code and tests
 
