@@ -13346,6 +13346,66 @@ example : ¬ Section5BProviderApplicationDecisionIdentityLinked
     Section5BDirectionServiceCompliant,
     Section5BProviderApplicationDecisionCompliant]
 
+/-- Partial service: one party is served under Regulation 24(3), while
+the clerk cannot serve the other. Forms 40/41 are completed and, after
+service under (3), captured and recorded as Regulation 24(5) directs. -/
+def regulation24PartialServiceCaptureTiming :
+    Regulation24Subreg45CaptureTiming :=
+  { clerkUnableToServeOneOrBothParties := True
+    serviceEffectedUnderSubreg3 := True
+    form40CompletedUnderSubreg4 := True
+    form41CompletedUnderSubreg4 := True
+    form40CapturedOnICMS := True
+    form41CapturedOnICMS := True
+    form40RelevantInformationRecordedInRepository := True
+    form41RelevantInformationRecordedInRepository := True }
+
+example : Regulation24Subreg45CaptureTimingCompliant
+    regulation24PartialServiceCaptureTiming := by
+  simp [Regulation24Subreg45CaptureTimingCompliant,
+    regulation24PartialServiceCaptureTiming]
+
+/-- Total non-service: subregulation (4)'s forms are completed, but the
+express subregulation (5) trigger ("after the service has been effected in
+terms of subregulation (3)") has not occurred. This model does not invent a
+capture deadline or negate the possibility of voluntary/other-rule capture. -/
+def regulation24TotalNonServiceCaptureTiming :
+    Regulation24Subreg45CaptureTiming :=
+  { clerkUnableToServeOneOrBothParties := True
+    serviceEffectedUnderSubreg3 := False
+    form40CompletedUnderSubreg4 := True
+    form41CompletedUnderSubreg4 := True
+    form40CapturedOnICMS := False
+    form41CapturedOnICMS := False
+    form40RelevantInformationRecordedInRepository := False
+    form41RelevantInformationRecordedInRepository := False }
+
+example : Regulation24Subreg45CaptureTimingCompliant
+    regulation24TotalNonServiceCaptureTiming := by
+  simp [Regulation24Subreg45CaptureTimingCompliant,
+    regulation24TotalNonServiceCaptureTiming]
+
+/-- If service under subregulation (3) has occurred, omitting either
+capture is non-compliant with the express subregulation (5) condition. -/
+example : ¬ Regulation24Subreg45CaptureTimingCompliant
+    { regulation24PartialServiceCaptureTiming with
+      form41CapturedOnICMS := False } := by
+  simp [Regulation24Subreg45CaptureTimingCompliant,
+    regulation24PartialServiceCaptureTiming]
+
+/-- Without inability to serve and without service under subregulation (3),
+the conditional subregulations (4)–(5) duties are not activated. -/
+example : Regulation24Subreg45CaptureTimingCompliant
+    { clerkUnableToServeOneOrBothParties := False
+      serviceEffectedUnderSubreg3 := False
+      form40CompletedUnderSubreg4 := False
+      form41CompletedUnderSubreg4 := False
+      form40CapturedOnICMS := False
+      form41CapturedOnICMS := False
+      form40RelevantInformationRecordedInRepository := False
+      form41RelevantInformationRecordedInRepository := False } := by
+  simp [Regulation24Subreg45CaptureTimingCompliant]
+
 end DomesticViolenceAct
 
 
