@@ -3536,6 +3536,17 @@ structure Regulation33RecordIdentityLink where
   registerMaintainerIdentity : Nat
 
 def Regulation33RecordIdentityLinked (i : Regulation33RecordIdentityLink) : Prop :=
+  0 < i.matterIdentity ∧
+  0 < i.noticeIdentity ∧
+  0 < i.outcomeIdentity ∧
+  0 < i.clerkIdentity ∧
+  i.clerkIdentity = i.registerMaintainerIdentity ∧
+  (match i.relatedOrderIdentity with
+   | some order => 0 < order
+   | none => True) ∧
+  (match i.outcomeOrderIdentity with
+   | some order => 0 < order
+   | none => True) ∧
   i.matterIdentity = i.matterIdentityInNotice ∧
   i.matterIdentity = i.matterIdentityInOutcome ∧
   i.noticeIdentity = i.noticeIdentityInRegister ∧
