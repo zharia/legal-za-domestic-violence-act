@@ -19985,6 +19985,9 @@ def regulation26ValidFurtherWarrantJoin : Regulation26FurtherWarrantJoin :=
     identityLink := {
       caseIdentity := 2600
       caseIdentityInAffidavit := 2600
+      courtIdentity := 2603
+      courtIdentityInAffidavit := 2603
+      courtIdentityInProtectionOrder := 2603
       caseIdentityInWarrant := 2600
       caseIdentityInRepository := 2600
       caseIdentityInPoliceBundle := 2600
@@ -20045,6 +20048,9 @@ def regulation26ValidFurtherWarrantSource : Regulation26FurtherWarrantSourceEvid
     protectionOrderIdentityInPoliceBundle := 260
     caseIdentity := 2600
     caseIdentityInAffidavit := 2600
+    courtIdentity := 2603
+    courtIdentityInAffidavit := 2603
+    courtIdentityInProtectionOrder := 2603
     caseIdentityInWarrant := 2600
     caseIdentityInRepository := 2600
     caseIdentityInPoliceBundle := 2600
@@ -20152,6 +20158,28 @@ example : ¬ Regulation26FurtherWarrantSourceEvidenceLinked
     regulation26ValidFurtherWarrantJoin
     { regulation26ValidFurtherWarrantSource with
       relevantInformationCaptureRecordIdentity := 26013 } := by
+  simp [Regulation26FurtherWarrantSourceEvidenceLinked,
+    Regulation26FurtherWarrantJoinCompliant,
+    Regulation26FurtherWarrantIdentityLinked, Regulation26Compliant,
+    Regulation26Form34ContentCompliant, regulation26ValidForm34Content,
+    regulation26ValidFurtherWarrantJoin, regulation26ValidFurtherWarrant,
+    regulation26ValidFurtherWarrantSource]
+
+example : ¬ Regulation26FurtherWarrantSourceEvidenceLinked
+    regulation26ValidFurtherWarrantJoin
+    { regulation26ValidFurtherWarrantSource with
+      respondentIdentityInProtectionOrder := 999 } := by
+  simp [Regulation26FurtherWarrantSourceEvidenceLinked,
+    Regulation26FurtherWarrantJoinCompliant,
+    Regulation26FurtherWarrantIdentityLinked, Regulation26Compliant,
+    Regulation26Form34ContentCompliant, regulation26ValidForm34Content,
+    regulation26ValidFurtherWarrantJoin, regulation26ValidFurtherWarrant,
+    regulation26ValidFurtherWarrantSource]
+
+example : ¬ Regulation26FurtherWarrantSourceEvidenceLinked
+    regulation26ValidFurtherWarrantJoin
+    { regulation26ValidFurtherWarrantSource with
+      courtIdentityInProtectionOrder := 999 } := by
   simp [Regulation26FurtherWarrantSourceEvidenceLinked,
     Regulation26FurtherWarrantJoinCompliant,
     Regulation26FurtherWarrantIdentityLinked, Regulation26Compliant,
