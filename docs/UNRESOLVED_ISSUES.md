@@ -2087,3 +2087,6 @@ Regulation 27 Form 35 deponent identity is now required to equal the complainant
 
 
 The Form 35 field-level model, complainant-deponent condition and conditional harm-risk reasons semantics passed exact-head full CI `51928373735` (`3317693a0f7b2cb9e7179629d9cbedb34c500bf6`). The further source identity join binding the deponent to the complainant and police receipt awaits exact-head CI `51928601936`.
+
+
+Regulation 27 complainant/deponent identity continuity passed exact-head full CI `51928601936`. The next increment adds a distinct police receipt artifact, its record copy, authenticity assessment and match predicate; negative tests reject artifact substitution and missing authenticity assessment. Exact-head CI pending at `2af4c4f55e4bfca0dd05e6f8b7e83432bad56b42` (`51928976874`).
