@@ -3788,3 +3788,9 @@ Add a source-evidence layer that separately identifies the Form 34 affidavit and
 - [x] Add distinct Form 24 challenge and affidavit source-document/artifact records with court-file/capture copies.
 - [x] Add positive and negative Form 24 challenge-artifact and affidavit-artifact regressions.
 - [ ] Exact-head full CI for Form 24 source provenance head `f29b5adec4e60168273ec8d5413d5c21206f766d` (run `51872513065`).
+
+
+- [x] Exact-head full CI for Form 24 challenge/affidavit source provenance: `51872513065` passed at `f29b5adec4e60168273ec8d5413d5c21206f766d`.
+- [x] Extend s 5B(1)(b) source link with s 4 application, Form 16 direction and application-affidavit source documents/artifacts and provenance propositions.
+- [x] Add negative s 4 application-artifact and Form 16 direction-artifact substitutions.
+- [ ] Exact-head CI for s 5B(1)(b) source provenance head `996b4fe8a93afa09ae5a59d1b7ac4c89c1f29fce`.
