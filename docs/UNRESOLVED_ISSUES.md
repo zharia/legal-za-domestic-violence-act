@@ -2031,3 +2031,6 @@ Form 24 source-document/artifact provenance is accepted by exact-head full CI `5
 
 
 Form 16 source provenance was refined to keep the legal direction identity distinct from its source artifact identity; the former links to the prescribed-direction record and the latter to the artifact court-record copy. Negative substitution coverage added. Corrected head `8494663a16d2355225cd18d23d0ade8689e6481b`; exact-head CI pending.
+
+
+The Form 24 and Form 25/Form 26 documentary source packets are now composed directly with the corresponding s 5B(11)(b) affidavit/deponent source links, using `Section5BRemovalOrderChallengeAffidavitDocumentarySourceLinked` and `Section5BAdditionalEvidenceAffidavitDocumentarySourceLinked`. Positive composite examples are committed at `ee76a47f2b419e78ef37ea2c841fe502f72fd5a3`; exact-head CI pending.
