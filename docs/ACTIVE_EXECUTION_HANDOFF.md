@@ -1724,3 +1724,6 @@ Added negative cross-route Form 24/Form 26 substitution tests, plus same-order/d
 ### Regulation 20 Form 25/Form 26 provenance increment
 
 A new typed source layer now distinguishes Form 25 request source document/artifact from Form 26 provider-affidavit source document/artifact. Each is linked to court/capture/service copies and both are joined to the same Form 23 order, Form 24 challenge, Form 25 request, provider, Form 32 service event and Form 26 deponent. Added positive and negative artifact-substitution regressions. Code head `e8d67319c598a97a5e921ea75a5f2232cf9a5e4c`; exact-head CI pending. This is a source-provenance layer; it does not establish authenticity merely by recording an authenticity assessment.
+
+
+**Accepted:** s 5B(11)(b) cross-route source regressions passed exact-head full CI `51872038073` at `e9e7ab7f597d5273616e509aea2fda6007814b18`. Form 24 and Form 26 cannot be substituted for one another; a same-order/different-challenge Form 26 source and same-challenge/different-request Form 25 source are rejected. The next provenance gap is the direct source-document/artifact layer for Form 24 itself, analogous to the newly added Form 25/Form 26 source packet.
