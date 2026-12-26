@@ -8092,3 +8092,8 @@ The corrected projection run [51951111639](https://github.com/zharia/legal-za-do
 ### Regulation 10 — theorem projection correction after adding expiry-report evidence — 26 December 2026
 
 The first Form 10 actor-linkage run [51951245032](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51951245032) failed during Lean compilation, not because of the new actor predicate, but because five existing helper theorems destructured the Form 10 compliance conjunction using the old field order. The new report identity, submitter, station-commander, court, submission and actor-authorisation conditions precede the pre-existing order terms. Updated the five destructuring proofs to project the same original obligations at their new positions. The earlier failing runs [51951245032](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51951245032), [51951270803](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51951270803) and [51951313290](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51951313290) remain recorded as failures. Correction committed at 9a53bdbae2e69a95a655cc641324dbd584e6bac2; exact-head CI pending.
+
+
+### Regulation 9 — explicit actor/reference boundary regressions — 26 December 2026
+
+Refactored the standalone Regulation 9 positive example into a named capture fixture and added three independent negative regressions: zero clerk identity, a non-clerk actor, and an empty case/unique reference. This makes the new actor qualification and the reference requirement directly executable rather than relying only on the larger Regulation 9–10 repository-join fixture. Commit: f736c9cf9ac50d5753e09b97199aca6d5a39115d; exact-head CI pending.
