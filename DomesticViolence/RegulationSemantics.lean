@@ -7224,7 +7224,7 @@ structure Regulation32Form42 where
   necessityOrExpediencyFinding : Prop
   outcome : Regulation32AlternativeServiceOutcome
   authorisedMannerIdentity : Option Nat
-  magistrateIdentityRecorded : Prop
+  magistrateSignatureRecorded : Prop
   orderDateRecorded : Prop
 
 def Regulation32Form42Compliant (f : Regulation32Form42) : Prop :=
@@ -7237,7 +7237,7 @@ def Regulation32Form42Compliant (f : Regulation32Form42) : Prop :=
   f.respondentIdentityRecorded ∧
   f.prescribedServiceCannotBeEffectedFinding ∧
   f.necessityOrExpediencyFinding ∧
-  f.magistrateIdentityRecorded ∧
+  f.magistrateSignatureRecorded ∧
   f.orderDateRecorded ∧
   (match f.outcome, f.authorisedMannerIdentity with
    | .authorised, some manner => 0 < manner
