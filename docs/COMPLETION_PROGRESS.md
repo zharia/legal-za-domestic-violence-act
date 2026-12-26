@@ -8457,3 +8457,10 @@ Lean change: `e4ec8833ea6f394f321ed78525948bc78160779d`; regressions: `316d58557
 ### Exact-head CI success — Form 40 return to filing-sender provenance — 26 December 2026
 
 The full Form 40→return-filing provenance chain, including the nested return record and negative tests that mutate the embedded server identity and service-event identity, passed the complete workflow on commit `4f0cd2ff985ec50f58c7f43a00289eba052ecdab`: [run 51982853729](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51982853729). The subsequent completion-ledger and source-audit updates passed on runs [51982882650](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51982882650) and [51982902981](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51982902981). Earlier attempts failed first on the missing new filing-filer field, then on the missing nested Form 40 return field, then on proof unfolding; the fixture and regression unfolding were corrected before the successful exact-head run. Those failures remain part of the audit trail.
+
+
+### Regulation 32(12) — retained evidence artifact identity and provenance — 26 December 2026
+
+The filing model previously represented retained filing proof, delivery report and return using Boolean flags. Those flags did not identify which artifacts were retained or which originating event each artifact evidenced. Added explicit artifact identities for the retained return and, for electronic filing, the filing-proof and delivery-report artifacts. The event link now binds filing proof to the filing event, delivery proof to the originating service event, and the retained return to the return event. The electronic channels require concrete positive artifact identities; the return artifact is required for every channel. Added negative regressions for absent artifacts and mismatched source-event identities.
+
+Lean change: `06ddb1662e1272c2d17d18658643dac5232ba3fc`; regressions: `04ae99c857f224809ca63693b872f04cb0cd47d7`. Exact-head CI pending.
