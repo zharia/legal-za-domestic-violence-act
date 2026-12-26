@@ -26498,8 +26498,8 @@ example :
             suspicionOnReasonableGrounds := False }
           functionaryIdentity := some 41
           reportPrepared := True
-        potentialComplainantProtectedClass := some .child
-        reportSubmitted := True
+          potentialComplainantProtectedClass := some .child
+          reportSubmitted := True
           reportCorrespondsSubstantiallyWithForm2 := True
           reportSignedByFunctionary := True
           recipient := .socialWorker
@@ -26539,8 +26539,8 @@ example :
             suspicionOnReasonableGrounds := False }
           functionaryIdentity := some 41
           reportPrepared := True
-        potentialComplainantProtectedClass := some .child
-        reportSubmitted := True
+          potentialComplainantProtectedClass := some .child
+          reportSubmitted := True
           reportCorrespondsSubstantiallyWithForm2 := True
           reportSignedByFunctionary := True
           recipient := .socialWorker
@@ -26578,8 +26578,8 @@ example :
             suspicionOnReasonableGrounds := False }
           functionaryIdentity := some 42
           reportPrepared := True
-        potentialComplainantProtectedClass := some .child
-        reportSubmitted := True
+          potentialComplainantProtectedClass := some .child
+          reportSubmitted := True
           reportCorrespondsSubstantiallyWithForm2 := True
           reportSignedByFunctionary := True
           recipient := .socialWorker
