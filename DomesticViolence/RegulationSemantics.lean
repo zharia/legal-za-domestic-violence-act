@@ -2657,7 +2657,102 @@ inductive Regulation27DocumentBundleMode
 /-- Regulation 27(1)–(3): Form 35, precise breach particulars and the
 complainant's police-report bundle. The affidavit itself is handed to police;
 the order/warrant pair may be paper or electronic. -/
+/-- Typed Form 35 Part A and Part B content. Identity keys connect
+the named parties, protection order, breached term, breach event and
+destination police station to the police-report packet. -/
+structure Regulation27Form35Content where
+  complainantIdentity : Nat
+  respondentIdentity : Nat
+  protectionOrderIdentity : Nat
+  breachedTermIdentity : Nat
+  breachEventIdentity : Nat
+  policeStationIdentity : Nat
+  complainantSurnameRecorded : Prop
+  complainantFullNamesRecorded : Prop
+  complainantIdOrDateOfBirthRecorded : Prop
+  complainantHomeOrTemporaryAddressRecorded : Prop
+  complainantHomeContactTelephoneRecorded : Prop
+  complainantWorkAddressRecorded : Prop
+  complainantWorkTelephoneRecorded : Prop
+  complainantOccupationRecorded : Prop
+  protectionOrderDateAndCourtRecorded : Prop
+  respondentNameRecorded : Prop
+  respondentSurnameRecorded : Prop
+  respondentFullNamesRecorded : Prop
+  respondentIdOrDateOfBirthRecorded : Prop
+  respondentHomeAddressRecorded : Prop
+  respondentHomeTelephoneRecorded : Prop
+  respondentWorkAddressRecorded : Prop
+  respondentWorkTelephoneRecorded : Prop
+  breachDatesRecorded : Prop
+  breachPlacesRecorded : Prop
+  breachedTermIdentified : Prop
+  fullMannerOrExtentDetailsRecorded : Prop
+  deponentSignatureRecorded : Prop
+  deponentDateRecorded : Prop
+  commissionerAskedWhetherContentsUnderstood : Prop
+  answerAboutUnderstandingRecorded : Prop
+  commissionerAskedWhetherOathObjectedTo : Prop
+  answerAboutOathObjectionRecorded : Prop
+  commissionerAskedWhetherOathBindingOnConscience : Prop
+  answerAboutConscienceRecorded : Prop
+  commissionerAcknowledgementRecorded : Prop
+  deponentSignatureOrMarkPlacedInCommissionerPresence : Prop
+  swornOrAffirmedAtPlaceRecorded : Prop
+  swornOrAffirmedDateRecorded : Prop
+  commissionerFullNamesRecorded : Prop
+  commissionerDesignationRecorded : Prop
+  commissionerAppointmentAreaRecorded : Prop
+  commissionerWorkAddressRecorded : Prop
+
+def Regulation27Form35ContentCompliant
+    (f : Regulation27Form35Content) : Prop :=
+  0 < f.complainantIdentity ∧
+  0 < f.respondentIdentity ∧
+  0 < f.protectionOrderIdentity ∧
+  0 < f.breachedTermIdentity ∧
+  0 < f.breachEventIdentity ∧
+  0 < f.policeStationIdentity ∧
+  f.complainantSurnameRecorded ∧
+  f.complainantFullNamesRecorded ∧
+  f.complainantIdOrDateOfBirthRecorded ∧
+  f.complainantHomeOrTemporaryAddressRecorded ∧
+  f.complainantHomeContactTelephoneRecorded ∧
+  f.complainantWorkAddressRecorded ∧
+  f.complainantWorkTelephoneRecorded ∧
+  f.complainantOccupationRecorded ∧
+  f.protectionOrderDateAndCourtRecorded ∧
+  f.respondentNameRecorded ∧
+  f.respondentSurnameRecorded ∧
+  f.respondentFullNamesRecorded ∧
+  f.respondentIdOrDateOfBirthRecorded ∧
+  f.respondentHomeAddressRecorded ∧
+  f.respondentHomeTelephoneRecorded ∧
+  f.respondentWorkAddressRecorded ∧
+  f.respondentWorkTelephoneRecorded ∧
+  f.breachDatesRecorded ∧
+  f.breachPlacesRecorded ∧
+  f.breachedTermIdentified ∧
+  f.fullMannerOrExtentDetailsRecorded ∧
+  f.deponentSignatureRecorded ∧
+  f.deponentDateRecorded ∧
+  f.commissionerAskedWhetherContentsUnderstood ∧
+  f.answerAboutUnderstandingRecorded ∧
+  f.commissionerAskedWhetherOathObjectedTo ∧
+  f.answerAboutOathObjectionRecorded ∧
+  f.commissionerAskedWhetherOathBindingOnConscience ∧
+  f.answerAboutConscienceRecorded ∧
+  f.commissionerAcknowledgementRecorded ∧
+  f.deponentSignatureOrMarkPlacedInCommissionerPresence ∧
+  f.swornOrAffirmedAtPlaceRecorded ∧
+  f.swornOrAffirmedDateRecorded ∧
+  f.commissionerFullNamesRecorded ∧
+  f.commissionerDesignationRecorded ∧
+  f.commissionerAppointmentAreaRecorded ∧
+  f.commissionerWorkAddressRecorded
+
 structure Regulation27BreachAffidavit where
+  form35Content : Regulation27Form35Content
   affidavitCorrespondsSubstantiallyWithForm35 : Prop
   /-- Form 35 Part A is completed by the complainant. -/
   affidavitMadeByComplainant : Prop
@@ -2688,6 +2783,7 @@ structure Regulation27BreachAffidavit where
   electronicCopiesNeedNotBeCertified : Prop
 
 def Regulation27Compliant (b : Regulation27BreachAffidavit) : Prop :=
+  Regulation27Form35ContentCompliant b.form35Content ∧
   b.affidavitCorrespondsSubstantiallyWithForm35 ∧
   b.affidavitMadeByComplainant ∧
   b.identifiesComplainantParticulars ∧
@@ -2746,6 +2842,12 @@ structure Regulation27BreachReportJoin where
 
 def Regulation27BreachIdentityLinked (j : Regulation27BreachReportJoin) : Prop :=
   let l := j.identityLink
+  j.affidavit.form35Content.complainantIdentity = l.complainantIdentity ∧
+  j.affidavit.form35Content.respondentIdentity = l.respondentIdentity ∧
+  j.affidavit.form35Content.protectionOrderIdentity = l.protectionOrderIdentity ∧
+  j.affidavit.form35Content.breachedTermIdentity = l.breachedTermIdentity ∧
+  j.affidavit.form35Content.breachEventIdentity = l.breachEventIdentity ∧
+  j.affidavit.form35Content.policeStationIdentity = l.policeStationIdentity ∧
   l.caseIdentity = l.caseIdentityInAffidavit ∧
   l.caseIdentity = l.caseIdentityInPoliceReport ∧
   l.protectionOrderIdentity = l.protectionOrderIdentityInAffidavit ∧
