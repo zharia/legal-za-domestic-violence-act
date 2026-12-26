@@ -111,3 +111,8 @@ The expanded Form 10 expiry/report and distinct service-semantics tranche passed
 This is a formalisation of regulation 10's source-bounded workflow, not a complete formalisation of the DVA regulations. It does not model SAPS internal assignment systems, the actual ICMS implementation, delivery-provider reliability, or factual truth of the complainant/member evidence. The Reg 9–10 join now binds the application capture, notice capture and workflow to one case/unique reference. It remains partial: the respondent return, station-commander return and Form 11/ICMS capture are not yet all joined to the same repository case record.
 
 The source-to-model audit for regulations 1–37 remains open. The older statements in `source/r3289-regulations-full-formalisation.md` that regulations 9–37 are unmodelled, or that regulation 32 is unmodelled, are stale and have been corrected in that source note.
+
+
+## Exact-head verification — 26 December 2026
+
+The combined identity refinement passed the complete pinned CI workflow, including Lean build and executable model inventory, on code head `f8cea664772117df623fa41ec54c8ca9626a371c`: [run 51972526029](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51972526029). Later changes to the completion ledger are documentation-only; the verified code is unchanged.
