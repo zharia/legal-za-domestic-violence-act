@@ -33,3 +33,8 @@ The typed content is joined to the Regulation 26 case, complainant, protection-o
 ## Verification
 
 Positive regressions cover the executed-and-cancelled branch and the lost branch with circumstances recorded. Negative regressions reject missing complainant work-address information, missing conscience-answer evidence, a lost/destroyed branch without circumstances, and a respondent identity substituted in Form 34. Exact-head CI is pending.
+
+
+### Identity provenance extension
+
+Form 34's court identity is joined to the court identity in both the affidavit and the protection-order record. The respondent identity is joined between Form 34, the affidavit source record and the protection-order record. The corresponding source-evidence predicate requires positive identity keys and equality across these records. Regressions reject a substituted court or respondent identity in the protection-order source evidence. Exact-head CI pending.
