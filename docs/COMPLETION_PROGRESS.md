@@ -7741,3 +7741,8 @@ Extended `Section5BDirectionApplicationSourceLink` to carry distinct s 4 applica
 ### s 5B(1)(b) source-key refinement — 26 December 2026
 
 During review of the new Form 16 source packet, I corrected an identity-model conflation: the Form 16 direction's logical instrument identity must not be equated with the artifact identity of the document carrying it. `Section5BDirectionApplicationSourceLink` now carries separate direction identity and artifact identity copies, with independent court-record continuity. Added a negative direction-instrument identity substitution regression. The source-link artifact and instrument keys are now distinct. Latest code head `8494663a16d2355225cd18d23d0ade8689e6481b`; exact-head CI pending.
+
+
+### s 5B(11)(b) composite documentary source links — implementation added
+
+Added composite predicates that consume both sides of each source chain: the s 5B(11)(b) offence-side affidavit/deponent link and the Regulation 20 source-document/artifact packet. Form 24 challenge and affidavit provenance now compose through `Section5BRemovalOrderChallengeAffidavitDocumentarySourceLinked`; Form 25/Form 26 request and provider-affidavit provenance compose through `Section5BAdditionalEvidenceAffidavitDocumentarySourceLinked`. Positive composite examples added. Code head `ee76a47f2b419e78ef37ea2c841fe502f72fd5a3`; exact-head CI pending.
