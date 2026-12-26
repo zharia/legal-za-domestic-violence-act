@@ -1500,6 +1500,27 @@ structure Section5BDirectionApplicationSourceLink where
   applicationAffidavitIdentityInCourtRecord : Nat
   deponentIdentity : Nat
   deponentIdentityInAffidavit : Nat
+  section4ApplicationSourceDocumentIdentity : Nat
+  section4ApplicationSourceDocumentIdentityInCourtRecord : Nat
+  section4ApplicationArtifactIdentity : Nat
+  section4ApplicationArtifactIdentityInCapture : Nat
+  directionSourceDocumentIdentity : Nat
+  directionSourceDocumentIdentityInCourtRecord : Nat
+  directionArtifactIdentity : Nat
+  directionArtifactIdentityInCourtRecord : Nat
+  applicationAffidavitSourceDocumentIdentity : Nat
+  applicationAffidavitSourceDocumentIdentityInCourtRecord : Nat
+  applicationAffidavitArtifactIdentity : Nat
+  applicationAffidavitArtifactIdentityInCapture : Nat
+  applicationSourceOriginRecorded : Prop
+  applicationAuthenticityAssessmentRecorded : Prop
+  applicationArtifactMatchesCourtRecord : Prop
+  directionSourceOriginRecorded : Prop
+  directionAuthenticityAssessmentRecorded : Prop
+  directionArtifactMatchesCourtRecord : Prop
+  affidavitSourceOriginRecorded : Prop
+  affidavitAuthenticityAssessmentRecorded : Prop
+  affidavitArtifactMatchesCourtRecord : Prop
 
 def Section5BDirectionApplicationSourceLinked
     (source : Section5BDirectionApplicationSourceLink) : Prop :=
@@ -1514,7 +1535,39 @@ def Section5BDirectionApplicationSourceLinked
   source.providerIdentityInDirection = source.infrastructure.providerIdentity ∧
   source.applicationAffidavitIdentity =
     source.applicationAffidavitIdentityInCourtRecord ∧
-  source.deponentIdentity = source.deponentIdentityInAffidavit
+  source.deponentIdentity = source.deponentIdentityInAffidavit ∧
+  0 < source.section4ApplicationSourceDocumentIdentity ∧
+  source.section4ApplicationSourceDocumentIdentity =
+    source.section4ApplicationSourceDocumentIdentityInCourtRecord ∧
+  0 < source.section4ApplicationArtifactIdentity ∧
+  source.section4ApplicationArtifactIdentity =
+    source.section4ApplicationArtifactIdentityInCapture ∧
+  source.section4ApplicationIdentityInDirection =
+    source.infrastructure.section4ApplicationIdentity ∧
+  0 < source.directionSourceDocumentIdentity ∧
+  source.directionSourceDocumentIdentity =
+    source.directionSourceDocumentIdentityInCourtRecord ∧
+  0 < source.directionArtifactIdentity ∧
+  source.directionArtifactIdentity = source.directionArtifactIdentityInCourtRecord ∧
+  source.directionArtifactIdentity =
+    source.prescribedDirection.directionIdentity ∧
+  0 < source.applicationAffidavitSourceDocumentIdentity ∧
+  source.applicationAffidavitSourceDocumentIdentity =
+    source.applicationAffidavitSourceDocumentIdentityInCourtRecord ∧
+  0 < source.applicationAffidavitArtifactIdentity ∧
+  source.applicationAffidavitArtifactIdentity =
+    source.applicationAffidavitArtifactIdentityInCapture ∧
+  source.applicationAffidavitIdentity =
+    source.applicationAffidavitIdentityInCourtRecord ∧
+  source.applicationSourceOriginRecorded ∧
+  source.applicationAuthenticityAssessmentRecorded ∧
+  source.applicationArtifactMatchesCourtRecord ∧
+  source.directionSourceOriginRecorded ∧
+  source.directionAuthenticityAssessmentRecorded ∧
+  source.directionArtifactMatchesCourtRecord ∧
+  source.affidavitSourceOriginRecorded ∧
+  source.affidavitAuthenticityAssessmentRecorded ∧
+  source.affidavitArtifactMatchesCourtRecord
 
 /-- Join the s 5B(11)(b) direction-information affidavit to its underlying
 s 5B(1)(b) application, prescribed direction, provider and service event. -/
