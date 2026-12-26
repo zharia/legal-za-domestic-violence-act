@@ -2072,3 +2072,6 @@ Regulation 26's protection-order copy and further-warrant copy now have explicit
 
 
 Regulation 26 hand-forwarding certification and initial source-key hardening are accepted by exact-head full CI `51926962459` (`97e8d809ea9c1897cebec6ab27cb899e156d63fd`). Regulation 25 positive warrant/issue-day source-key guards and zero-value negative tests are accepted by exact-head full CI `51927184980` (`44876378f642fb66817bddbe563e8dde4812734e`). Expanded Regulation 26 protection-order/further-warrant police-bundle artifact provenance awaits exact-head CI `51927466113`.
+
+
+Regulation 26 expanded protection-order/further-warrant police-bundle provenance is accepted by exact-head full CI `51927466113` (`f822ad14b48439c50ad2a65c3aacf636cdfadac6`). Regulation 27 remains the next detailed audit: Form 35 field-level reconciliation and the source receipt chain need explicit review.
