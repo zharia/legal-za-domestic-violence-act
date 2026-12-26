@@ -2063,3 +2063,6 @@ Regulation 26 cross-regulation audit identified and corrected a missing Regulati
 
 
 The first Regulation 26 certification run `51926619719` failed in `Verification.lean` because an older inline record literal omitted the new certification field; the semantic module compiled. The literal has been corrected at `97e8d809ea9c1897cebec6ab27cb899e156d63fd`. Exact-head CI is not yet visible; acceptance remains pending.
+
+
+Regulation 25 source evidence now rejects zero-valued warrant and issue-day identities even when all copied values agree. Negative regressions added; exact-head CI pending at `44876378f642fb66817bddbe563e8dde4812734e` (`51927184980`). Regulation 26 hand-delivery certification correction and its fixture repair remain pending exact-head full CI.
