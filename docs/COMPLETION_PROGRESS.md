@@ -8295,3 +8295,8 @@ The non-service routing event previously required the correct return identity an
 ### Exact-head CI success — Regulation 32 actor and provenance baseline — 26 December 2026
 
 The complete workflow passed on commit `4d5e5f557e19d28118452de58f5d25391c330d81`: [run 51977808062](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51977808062). All stages passed, including whitespace checks, proof-hole scan, pinned Lake resolution, Lean build and executable model inventory. This exact head verifies the separate 32(1), 32(7) and 32(13)(a) actor sets; Form 40 non-service routing tests; the return-to-service-event foreign key; electronic delivery-evidence/return/attachment identity continuity; and the typed server/SAPS consistency condition. It does not include the subsequent 32(13)–(14) receipt/notification chronology refinement, which remains pending its own exact-head run.
+
+
+### Regulation 32(13)(c) — typed re-routing destination — 26 December 2026
+
+The non-service model previously required an identified new service area and a generic assertion that the clerk forwarded the amended document to the correct area. Refined the destination into a closed type: the police station or sheriff serving the respondent's new area. The rerouting branch now requires both the area identity and one of those destination types, in addition to the amended document, clerk signature and forwarding event. Added a negative regression for an unspecified destination. Commits: `d72914c3badfd2ab1c7fdddba6157d3a871606ca`, `a1dbd193531a0f99ebf024c7084b7be63ff3260b`. Exact-head CI pending.
