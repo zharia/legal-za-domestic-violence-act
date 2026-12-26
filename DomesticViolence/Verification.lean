@@ -18437,13 +18437,42 @@ example :
 def regulation28ValidForm36 : Regulation28Form36Content :=
   { identifiesCourtAndCase := True
     identifiesRespondent := True
+    identifiesRespondentHomeAddress := True
+    identifiesRespondentSex := True
+    identifiesRespondentOccupationOrStatus := True
+    identifiesRespondentIdOrDateOfBirth := True
     specifiesPersonalAppearance := True
     specifiesHearingPlaceDateAndTime := True
     identifiesSection17_1_aCharge := True
     statesDatePlaceAndDistrictOfAllegedContravention := True
     statesParticularsOfAllegedContravention := True
+    statesFailureToAppearWarning := True
     memberCertifiesHandingOriginalToRespondent := True
     memberCertifiesExplanationToRespondent := True }
+
+/-- Form 36 must identify the respondent's home address and
+prescribed personal particulars. -/
+example : ¬ Regulation28Form36ContentComplete
+    { regulation28ValidForm36 with identifiesRespondentHomeAddress := False } := by
+  simp [Regulation28Form36ContentComplete, regulation28ValidForm36]
+
+example : ¬ Regulation28Form36ContentComplete
+    { regulation28ValidForm36 with identifiesRespondentSex := False } := by
+  simp [Regulation28Form36ContentComplete, regulation28ValidForm36]
+
+example : ¬ Regulation28Form36ContentComplete
+    { regulation28ValidForm36 with identifiesRespondentOccupationOrStatus := False } := by
+  simp [Regulation28Form36ContentComplete, regulation28ValidForm36]
+
+example : ¬ Regulation28Form36ContentComplete
+    { regulation28ValidForm36 with identifiesRespondentIdOrDateOfBirth := False } := by
+  simp [Regulation28Form36ContentComplete, regulation28ValidForm36]
+
+/-- The Form 36 warning about failure to appear is a distinct notice
+particular, not supplied merely by the statutory offence predicate. -/
+example : ¬ Regulation28Form36ContentComplete
+    { regulation28ValidForm36 with statesFailureToAppearWarning := False } := by
+  simp [Regulation28Form36ContentComplete, regulation28ValidForm36]
 
 def regulation28ValidNotice : Regulation28WrittenNotice :=
   { form36 := regulation28ValidForm36
