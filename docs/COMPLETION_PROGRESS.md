@@ -7675,3 +7675,8 @@ The two additional negative regressions for substituted Form 19 court-submission
 ### s 5B(11)(a) refused-extension source scenario — 26 December 2026
 
 Added a complete source-linked refused-extension scenario. It pairs a Form 19 extension application with a Form 22 unsuccessful outcome and Regulation 32 service return; the provider decision records refusal and does not set the extension-granted flag. The same application/direction/provider/service-event identities and source records are retained. This tests that a filed application and a Form 22 refusal do not create an extended response period. The identity-level outcome matrix is in `9533636da465f4d4c3ebcc0d652a9b43bc200541`; source-linked refusal theorem commit `f08faf9aeab90fb4d7d09b3164a9677411fc633d`. Exact-head CI pending.
+
+
+### s 5B(11)(a) cancellation source scenarios — 26 December 2026
+
+Added source-linked granted-cancellation and refused-cancellation scenarios. Both pair a Form 19 cancellation application with a Form 22 cancellation outcome and Regulation 32 service return, retaining the same direction/provider/application/service-event/source identities. The granted branch requires a permitted cancellation ground; the refused branch remains a refusal and does not mark the direction cancelled. This completes source-linked positive coverage for all four Form 19/Form 22 decision outcomes: extension granted, extension refused, cancellation granted and cancellation refused. Code head `72671015ee93e0ff7cd050d6be9f79a52a20f812`; exact-head CI pending.
