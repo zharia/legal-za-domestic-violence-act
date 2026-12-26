@@ -126,3 +126,8 @@ Added negative regressions rejecting Form 26 additional-evidence affidavit evide
 Added `Regulation20AdditionalEvidenceSourceEvidence` and `Regulation20AdditionalEvidenceSourceEvidenceLinked` in `RegulationSemantics.lean`. The typed packet has separate source-document and artifact identities for the Form 25 request and Form 26 provider affidavit. Form 25's artifact is linked to the service return and capture; Form 26's artifact is linked to capture and court submission. Both are bound to their court-record identities and to the same removal order, challenge, request, provider, service event and deponent. Source-origin, authenticity-assessment and artifact-to-record propositions are separately represented for both instruments.
 
 A positive source-link example and negative substitutions of the Form 25 service-return artifact and Form 26 court-submission artifact were added in `Verification.lean`. Code head `e8d67319c598a97a5e921ea75a5f2232cf9a5e4c`; exact-head CI pending. This closes the identified missing typed source-artifact layer if verification passes; it does not establish actual source authenticity or truth.
+
+
+### Cross-route and same-parent substitution regressions — accepted
+
+Exact-head full CI [51872038073](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51872038073) passed for `e9e7ab7f597d5273616e509aea2fda6007814b18`. The Form 24/Form 26 cross-route substitutions, different challenge under the same order, and different Form 25 request under the same challenge are rejected. This closes that bounded scenario audit. Form 24's direct source-document/artifact provenance remains the next refinement; identity linkage alone is not source provenance.
