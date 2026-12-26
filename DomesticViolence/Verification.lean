@@ -13388,6 +13388,26 @@ example : ¬ Regulation24Subreg45CaptureTimingCompliant
   simp [Regulation24Subreg45CaptureTimingCompliant,
     regulation24PartialServiceCaptureTiming]
 
+/-- Full service: no party was unserved, so the Form 40/41
+non-service and alternative-service workflow is not activated. -/
+def regulation24FullServiceCaptureTiming :
+    Regulation24Subreg45CaptureTiming :=
+  { clerkUnableToServeOneOrBothParties := False
+    serviceEffectedUnderSubreg3 := True
+    form40CompletedUnderSubreg4 := False
+    form41CompletedUnderSubreg4 := False
+    form40CapturedOnICMS := False
+    form41CapturedOnICMS := False
+    form40RelevantInformationRecordedInRepository := False
+    form41RelevantInformationRecordedInRepository := False }
+
+example : Regulation24Subreg45CaptureTimingCompliant
+    regulation24FullServiceCaptureTiming := by
+  simp [Regulation24Subreg45CaptureTimingCompliant,
+    regulation24FullServiceCaptureTiming]
+
+/-- Partial service triggers the capture duty; a missing Form 41 ICMS
+capture is non-compliant. -/
 /-- Without inability to serve and without service under subregulation (3),
 the conditional subregulations (4)–(5) duties are not activated. -/
 example : Regulation24Subreg45CaptureTimingCompliant
