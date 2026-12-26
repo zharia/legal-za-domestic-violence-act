@@ -29,3 +29,7 @@ The Form 37 final-order notification workflow now rejects zero-valued canonical 
 ### Exact-head CI acceptance — 26 December 2026
 
 The Form 37 positive-identity regressions passed the pinned Lean build and executable model inventory in [run 51998406451](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51998406451), code head `f8c45f10ae81a3c8a7843fc4ec0b34dea13df5f0`).
+
+### Regulation 29 deadline precision — 26 December 2026
+
+Regulation 29(1) requires the clerk to notify the area-relevant station commander and National Commissioner as soon as reasonably possible, but no later than 24 hours after issue of the final protection order. The deadline model has been upgraded from whole-hour timestamps to minute-resolution timestamps. The 24-hour bound is now 1,440 minutes; the independent "as soon as reasonably possible" requirement remains a separate compliance predicate. The positive fixture tests the exact 1,440-minute boundary, while negative regressions reject a notification one minute late and a timestamp before order issue. Documentary provenance now carries minute-resolution issue, notification, service and ICMS-capture times, retaining the requirement that service precedes capture. Statutory source: Government Gazette 48428, 14 April 2023, Regulation 29(1)–(3), pp. 15–16. Exact-head CI pending.
