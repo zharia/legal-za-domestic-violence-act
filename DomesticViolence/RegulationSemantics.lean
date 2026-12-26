@@ -29,9 +29,6 @@ inductive Regulation1ElectronicServiceMedium where
   | otherElectronicMedium
   deriving DecidableEq, Repr
 
-def Regulation1ElectronicServiceMediumIncluded
-    (_medium : Regulation1ElectronicServiceMedium) : Prop := True
-
 inductive Regulation1MaterialInterestKind where
   | economic
   | financial
@@ -104,17 +101,15 @@ def Regulation1ElectronicOathCompliant
 structure Regulation1OnlinePortalCharacteristics where
   webBasedPlatform : Prop
   speciallyDesignedForDomesticViolenceAccess : Prop
-  complainantCanApplyForProtectionOrder : Prop
-  anyPersonCanAccessRelatedInformation : Prop
-  relatedDocumentsAccessible : Prop
+  complainantOrAnyPersonCanApplyForProtectionOrder : Prop
+  complainantOrAnyPersonCanAccessRelatedInformationAndDocuments : Prop
 
 def Regulation1OnlinePortalCompliant
     (p : Regulation1OnlinePortalCharacteristics) : Prop :=
   p.webBasedPlatform ∧
   p.speciallyDesignedForDomesticViolenceAccess ∧
-  p.complainantCanApplyForProtectionOrder ∧
-  p.anyPersonCanAccessRelatedInformation ∧
-  p.relatedDocumentsAccessible
+  p.complainantOrAnyPersonCanApplyForProtectionOrder ∧
+  p.complainantOrAnyPersonCanAccessRelatedInformationAndDocuments
 
 structure Regulation1SocialMediaCharacteristics where
   onlineTechnologyToolOrForm : Prop
