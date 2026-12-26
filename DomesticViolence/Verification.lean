@@ -20836,8 +20836,8 @@ def regulation29ValidNotificationSource : Regulation29NotificationSourceEvidence
     form37Identity := 299
     form37IdentityInStationService := 299
     form37IdentityInCommissionerService := 299
-    protectionOrderIssueTimeMinutes := 100
-    notificationTimeMinutes := 124
+    protectionOrderIssueTimeMinutes := 6000
+    notificationTimeMinutes := 7440
     stationServiceTimeMinutes := 7441
     commissionerServiceTimeMinutes := 7442
     icmsCaptureTimeMinutes := 7443
