@@ -1885,3 +1885,6 @@ Police-assistance evidence is additionally joined to the originating Form 40 eve
 
 
 **Regulation 29 refinement:** the Form 37/final-order notification packet now rejects zero-valued canonical identities even when duplicated records agree. Positive identity checks cover the parties, order, station commander, police station, respondent-area basis, National Commissioner, clerk and Form 37. Exact-head CI pending.
+
+
+**Regulations 30–31 refinement:** Form 38 and Form 39 identity joins now reject zero-valued canonical case, application, party, order, notice and clerk identities even when the corresponding copies agree. Existing complainant/respondent role mapping and two-party forwarding remain unchanged. Exact-head CI pending.
