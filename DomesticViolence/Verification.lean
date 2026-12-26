@@ -13668,6 +13668,7 @@ def regulation32ReturnFilingEventFixture : Regulation32ReturnFilingEventLink :=
     filingEventIdentity := 91
     filingServiceEventIdentity := 90
     filingReturnIdentity := 92
+    returnFilerIdentity := 1
     clerkRecipientIdentity := 2
     filing := regulation32EmailFilingFixture }
 
@@ -14221,6 +14222,24 @@ example : ¬ Regulation32Form40EventLinkedCompliant
     { regulation32Form40EventFixture with actualRecipientIdentity := some 0 } := by
   simp [Regulation32Form40EventLinkedCompliant, Regulation32Form40Compliant,
     regulation32Form40EventFixture, regulation32Form40Fixture]
+
+
+/-- The return filing sender must be the same person identified as the
+originating service-return filer. -/
+example : ¬ Regulation32ReturnFilingEventLinkedCompliant
+    { regulation32ReturnFilingEventFixture with returnFilerIdentity := 3 } := by
+  simp [Regulation32ReturnFilingEventLinkedCompliant,
+    Regulation32ReturnFilingCompliant, regulation32ReturnFilingEventFixture,
+    regulation32EmailFilingFixture, regulation32HandFilingFixture]
+
+/-- A filing event cannot substitute a sender identity different from the
+return-filer identity it purports to carry. -/
+example : ¬ Regulation32ReturnFilingEventLinkedCompliant
+    { regulation32ReturnFilingEventFixture with
+      filing := { regulation32ReturnFilingEventFixture.filing with senderIdentity := 3 } } := by
+  simp [Regulation32ReturnFilingEventLinkedCompliant,
+    Regulation32ReturnFilingCompliant, regulation32ReturnFilingEventFixture,
+    regulation32EmailFilingFixture, regulation32HandFilingFixture]
 
 end DomesticViolenceAct
 
