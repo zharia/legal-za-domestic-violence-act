@@ -14047,6 +14047,7 @@ def regulation32NonServiceRoutingFixture : Regulation32NonServiceRoutingEvent :=
     returnEventIdentity := 141
     clerkIdentity := 142
     personRequiringServiceIdentity := 143
+    failedHandServiceActor := .sheriff
     handServiceRequired := True
     respondentCannotBeLocatedOrMovedToOtherServiceArea := True
     returnRecordsCannotLocateOrMoved := True
@@ -14092,6 +14093,34 @@ fails because the respondent cannot be found or has moved. -/
 example : ¬ Regulation32NonServiceRoutingCompliant
     { regulation32NonServiceRoutingFixture with
       clerkContactsPersonRequiringServiceForNewDetails := False } := by
+  simp [Regulation32NonServiceRoutingCompliant,
+    regulation32NonServiceRoutingFixture]
+
+
+
+
+/-! The Regulation 32(1) special hand-service list and 32(7) return-filer
+list are deliberately different statutory actor sets. -/
+
+/-- A peace officer is permitted for the special hand-service documents,
+but is not one of the three return filers enumerated in subregulation (7). -/
+example : ¬ Regulation32ReturnCompliant
+    { regulation29ValidServiceReturn with returnFiler := .peaceOfficer } := by
+  simp [Regulation32ReturnCompliant, IsRegulation32ReturnFiler,
+    regulation29ValidServiceReturn]
+
+/-- A SAPS member may file the Regulation 32(7) return without thereby
+becoming an actor in the Regulation 32(1) special hand-service list. -/
+example : Regulation32ReturnCompliant
+    { regulation29ValidServiceReturn with returnFiler := .sapsMember } := by
+  simp [Regulation32ReturnCompliant, IsRegulation32ReturnFiler,
+    regulation29ValidServiceReturn]
+
+/-- Regulation 32(13)(a) assigns the failed hand-service re-routing step
+to a member of SAPS or a sheriff, not a peace officer generally. -/
+example : ¬ Regulation32NonServiceRoutingCompliant
+    { regulation32NonServiceRoutingFixture with
+      failedHandServiceActor := .peaceOfficer } := by
   simp [Regulation32NonServiceRoutingCompliant,
     regulation32NonServiceRoutingFixture]
 
@@ -19645,6 +19674,7 @@ example : ¬ Regulation29Form37ContentComplete
 
 def regulation29ValidServiceReturn : Regulation32ServiceReturn :=
   { serviceOccurred := True
+    returnFiler := .clerkOfCourt
     returnOfServiceFiledByHandOrElectronically := True
     serviceDateAndTimeRecorded := True
     emailPhysicalAddressOrSocialMediaDestinationRecorded := True
