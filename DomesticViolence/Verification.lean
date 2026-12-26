@@ -13406,8 +13406,6 @@ example : Regulation24Subreg45CaptureTimingCompliant
   simp [Regulation24Subreg45CaptureTimingCompliant,
     regulation24FullServiceCaptureTiming]
 
-/-- Partial service triggers the capture duty; a missing Form 41 ICMS
-capture is non-compliant. -/
 /-- Without inability to serve and without service under subregulation (3),
 the conditional subregulations (4)–(5) duties are not activated. -/
 example : Regulation24Subreg45CaptureTimingCompliant
