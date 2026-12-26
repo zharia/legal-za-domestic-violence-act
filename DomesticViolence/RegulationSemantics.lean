@@ -6751,4 +6751,48 @@ def Regulation32ReturnFilingEventLinkedCompliant
   j.serviceEventIdentity = j.filingServiceEventIdentity ∧
   j.intendedRecipientIdentity = j.filing.intendedRecipientIdentity
 
+
+/-! ## Regulation 32(3)–(4) — police assistance and service-cost allocation
+
+The authority predicate above captures the statutory conditions for requesting
+police assistance and the general cost-bearing rule. These event-linked records
+make the requesting server, police recipient and cost-bearing party explicit. -/
+
+structure Regulation32PoliceAssistanceEvent where
+  serviceEventIdentity : Nat
+  serverIdentity : Nat
+  serverIsSapsMember : Prop
+  resistanceEncounteredOrReasonablyAnticipated : Prop
+  policeAssistanceRequested : Prop
+  requestedPoliceMemberIdentity : Option Nat
+  policeAssistanceRendered : Prop
+
+def Regulation32PoliceAssistanceCompliant
+    (a : Regulation32PoliceAssistanceEvent) : Prop :=
+  0 < a.serviceEventIdentity ∧
+  0 < a.serverIdentity ∧
+  (a.policeAssistanceRequested →
+    (¬ a.serverIsSapsMember ∧
+     a.resistanceEncounteredOrReasonablyAnticipated ∧
+     a.requestedPoliceMemberIdentity.isSome = true)) ∧
+  (a.policeAssistanceRendered →
+    (a.policeAssistanceRequested ∧
+     a.requestedPoliceMemberIdentity.isSome = true))
+
+structure Regulation32ServiceCostAllocation where
+  serviceEventIdentity : Nat
+  partyRequiringServiceIdentity : Nat
+  serviceCostIncurred : Prop
+  costBearerIdentity : Option Nat
+  serviceCostBorneByRequiringParty : Prop
+
+def Regulation32ServiceCostAllocationCompliant
+    (c : Regulation32ServiceCostAllocation) : Prop :=
+  0 < c.serviceEventIdentity ∧
+  0 < c.partyRequiringServiceIdentity ∧
+  (c.serviceCostIncurred →
+    (c.serviceCostBorneByRequiringParty ∧
+     c.costBearerIdentity = some c.partyRequiringServiceIdentity)) ∧
+  (¬ c.serviceCostIncurred → c.costBearerIdentity = none)
+
 end DomesticViolenceAct
