@@ -8300,3 +8300,8 @@ The complete workflow passed on commit `4d5e5f557e19d28118452de58f5d25391c330d81
 ### Regulation 32(13)(c) — typed re-routing destination — 26 December 2026
 
 The non-service model previously required an identified new service area and a generic assertion that the clerk forwarded the amended document to the correct area. Refined the destination into a closed type: the police station or sheriff serving the respondent's new area. The rerouting branch now requires both the area identity and one of those destination types, in addition to the amended document, clerk signature and forwarding event. Added a negative regression for an unspecified destination. Commits: `d72914c3badfd2ab1c7fdddba6157d3a871606ca`, `a1dbd193531a0f99ebf024c7084b7be63ff3260b`. Exact-head CI pending.
+
+
+### Exact-head CI success — Regulation 32(13)–(14) receipt chronology — 26 December 2026
+
+The return-receipt and notification-order refinement passed the complete workflow on commit `b5eba47911b59ff8b06ebfc8e1626fd2744d92f3`: [run 51978014406](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51978014406). All workflow stages passed, including the executable model inventory. This verifies the explicit non-service return-to-originating-attempt identity, receipt by the clerk before new-details handling, and receipt-before-immediate-notice chronology. The later typed destination refinement (police station or sheriff serving the new area) is not included in this success claim and awaits its own exact-head run.
