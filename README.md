@@ -1729,3 +1729,6 @@ The complete delegated-instrument reconciliation has commenced at Regulation 1. 
 
 
 **Regulation 3 source refinement:** the model now distinguishes the SAPS-member duty-holder from the person receiving the substantive explanation (complainant or a person acting on their behalf), binds those roles to identities, and keeps the subsequent notice handover/read/inquiry steps complainant-directed. The reasonable-possibility qualifier is preserved. New regressions and source mapping are documented in the [Regulation 3 reconciliation](source/regulation-3-actor-recipient-reconciliation-2026-12-26.md); exact-head CI is pending.
+
+
+**Regulation 4 refinement:** Form 2 compliance now requires an actual submission event, not merely preparation, signature and a permitted channel. The recipient and hand/electronic channel remain explicit; no extra deadline is inferred. See the [source reconciliation](source/regulation-4-form2-submission-reconciliation-2026-12-26.md). Exact-head CI is pending.
