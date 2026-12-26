@@ -348,7 +348,7 @@ The original long title, 15 Preamble propositions and enacting formula are ancho
 ## Previous A1/B1 source increment — sections 21 and 22 hierarchy (24 December 2026)
 
 
-Section 21's limited repeal of five PFVA provisions is distinguished from its three-class deeming/savings rule. Section 22's single sentence is split into the short-title designation and proclamation-based commencement mechanism; Proclamation R.97 fixed the actual commencement at 15 December 1999. The B1 note flags U-081: the current s 21 model adds a pending-at-commencement condition not expressly stated in s 21(2), and no code change is made pending legal interpretation. Source note: [sections 21 and 22 B1 reconciliation](source/b1-primary-source-reconciliation-sections-21-and-22-2026-12-24.md). No Lean code changed in this source-only tranche.
+Section 21's limited repeal of five PFVA provisions is distinguished from its three-class deeming/savings rule. Section 22's single sentence is split into the short-title designation and proclamation-based commencement mechanism; Proclamation R.97 fixed the actual commencement at 15 December 1999. The s 21 model now follows the enacted text: predecessor-Act origin is the trigger for the three-class deeming rule; pending-at-commencement remains contextual evidence, not an extra statutory prerequisite. U-081 is closed as a model-boundary defect, while case-specific consequences remain reserved for legal review. Source note: [sections 21 and 22 B1 reconciliation](source/b1-primary-source-reconciliation-sections-21-and-22-2026-12-24.md). No Lean code changed in this source-only tranche.
 
 ## Previous A1/B1 source increment — section 20 and Schedule hierarchy (24 December 2026)
 
@@ -1894,3 +1894,6 @@ Police-assistance evidence is additionally joined to the originating Form 40 eve
 
 
 **A1 source-currency refresh (26 December 2026):** the official Government and Justice indexes still list the same five principal-Act amending Acts. The 2025 Form 6 and 2026 Regulation 1(1) amendments are delegated-instrument changes, not principal-Act amendments. The DOJ consolidation remains updated to GG 48419; the 2024 s 17(1)(d) overlay remains separately sourced. No s 6A commencement proclamation was found in this bounded refresh. See [the source manifest](source/primary-source-instrument-manifest.md) and [currency review](source/primary-act-currency-review-2026-12-23.md).
+
+
+**Section 21(2) model-boundary correction:** the unexpressed pending-at-commencement prerequisite has been removed from the text-level deeming predicate. The pending fact remains available as contextual evidence; the three saved matter classes and predecessor-Act origin requirement remain. U-081 closed as a model-fidelity defect; exact-head CI pending.
