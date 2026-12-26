@@ -905,7 +905,7 @@ theorem regulation10_form10_requires_immediate_receipt_contact
     (o : Regulation10Form10Order)
     (h : Regulation10Form10OrderCompliant o) :
     o.memberContactsComplainantImmediatelyAfterReceivingCourtOrder := by
-  rcases h with ⟨_, _, _, _, _, _, hContact, _, _, _, _, _, _, _, _, _, _, _⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, hContact, _, _, _, _, _, _, _, _, _, _, _⟩
   exact hContact
 
 theorem regulation10_form10_requires_entry_and_reasonable_force_if_prevented
@@ -914,7 +914,7 @@ theorem regulation10_form10_requires_entry_and_reasonable_force_if_prevented
     (hPrevented : o.memberPreventedFromSeeingComplainant) :
     o.memberEntersJointResidenceIfPrevented ∧
       o.memberOvercomesResistanceUsingReasonableForceIfNecessary := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, hConditional, _, _, _, _⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hConditional, _, _, _, _⟩
   exact hConditional hPrevented
 
 theorem regulation10_form10_requires_whereabouts_contact_if_notice_unserved
@@ -923,21 +923,21 @@ theorem regulation10_form10_requires_whereabouts_contact_if_notice_unserved
     (hUnserved : o.noticeCouldNotBeServed) :
     o.memberContactsComplainantOrRepresentativeForWhereaboutsIfNoticeUnserved ∧
       o.memberUsesInPersonOrTelephonicWhereaboutsContact := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, hWhereabouts, _, _, _⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hWhereabouts, _, _, _⟩
   exact hWhereabouts hUnserved
 
 theorem regulation10_form10_requires_six_hour_return
     (o : Regulation10Form10Order)
     (h : Regulation10Form10OrderCompliant o) :
     o.memberSubmitsReturnWithin6HoursOfReceivingCourtOrder := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hSixHours, _, _⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hSixHours, _, _⟩
   exact hSixHours
 
 theorem regulation10_form10_requires_return_by_hand_or_electronically
     (o : Regulation10Form10Order)
     (h : Regulation10Form10OrderCompliant o) :
     o.memberSubmitsReturnByHandOrElectronically := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hMethod, _⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hMethod, _⟩
   exact hMethod
 
 theorem regulation10_report_records_information_when_hurt_or_threatened
