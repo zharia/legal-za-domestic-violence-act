@@ -8598,3 +8598,8 @@ Refined the act-level transition predicate so a corresponding new provision is r
 ### Regulation 32 electronic-service branch correction — 26 December 2026
 
 Removed an unnecessary exclusivity condition that had rejected a Form 40 record declaring both electronic sending and hand service. The Gazette does not state that these declarations are mutually exclusive, so the model now requires the electronic-sending declaration and its matching evidence without forbidding an additional hand-service declaration. This narrows the predicate to source-supported requirements; no positive electronic-service evidence or identity join was removed. Exact-head CI pending.
+
+
+### CI fixture reconciliation — Regulation 32(13) actor and Regulation 36 conditional branch
+
+The positive Regulation 32(13)(a) SAPS rerouting regression now changes both the failed-service actor and the actor on the embedded Form 40 return; this respects the explicit same-actor provenance invariant rather than treating the two records independently. The Regulation 32(13)(c) × 32(17) amended-document capture join regressions now expand the underlying Form 40 event and concrete-attempt predicates. The Regulation 36 conditional non-corresponding-provision test is retained with its documentation comment correctly attached. Exact-head model inventory is pending on runs 51992492688 and 51992532375.
