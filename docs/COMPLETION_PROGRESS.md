@@ -7977,3 +7977,8 @@ The corrected statutory actor list and removal of the erroneous SAPS-member test
 ### Regulation 32(5)–(6), (11) and (18) — electronic-service event join — 26 December 2026
 
 Added `Regulation32ElectronicServiceEvent` and its compliance predicate. The event binds sender, document, intended recipient, destination, medium, section 13(1)(b) permissibility, transmission, original-force effect for the received/printed document, delivery evidence, return of service, proof attachment and the no-certification/original treatment under 32(18). Added positive and negative regressions for section 13(1)(b), missing delivery evidence, missing return and omitted original/no-certification effect. Exact-head CI is pending.
+
+
+### Regulation 32(3) — authorised-server precondition — 26 December 2026
+
+Tightened the police-assistance event: a request is now conditional not only on the server being non-SAPS and resistance being encountered or reasonably anticipated, but also on the server being authorised to effect service contemplated in Regulation 32(1). Added a negative regression for a person outside that authorised class. Exact-head CI is pending.
