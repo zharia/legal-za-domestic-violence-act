@@ -29482,6 +29482,106 @@ example : ¬ Section5BAdditionalEvidenceAffidavitSourceLinked
     Regulation32ElectronicCompliant, Regulation32NonServiceCompliant,
     Regulation32AmendedDocumentCompliant, IsRegulation32HandServiceActor]
 
+/-- A Form 26 affidavit cannot be substituted into the Form 24
+challenge-affidavit route, even when the same general removal-order lifecycle
+is present. -/
+example : ¬ Section5BRemovalOrderChallengeAffidavitSourceLinked
+    section5BFalseAffidavitAdditionalEvidenceProvenanceFixture
+    regulation20ValidChallengeFiling := by
+  simp [Section5BRemovalOrderChallengeAffidavitSourceLinked,
+    Section5BFalseAffidavitDocumentIdentityLinked,
+    Section5BFalseAffidavitOffence, Section5BFalseAffidavitContextMatchesRoute,
+    Section5BFalseAffidavitRouteContext.providerIdentity,
+    section5BFalseAffidavitAdditionalEvidenceProvenanceFixture,
+    section5BFalseAffidavitDirectionProvenanceFixture,
+    Regulation20ChallengeFilingJoinCompliant,
+    Regulation20ChallengeFilingIdentityLinked, regulation20ValidChallengeFiling,
+    regulation20ValidRemovalChallenge, GoodCauseAssessment.CourtDetermined,
+    Regulation20Compliant]
+
+/-- A Form 24 challenge affidavit cannot be substituted into the Form 25/26
+additional-evidence route. -/
+example : ¬ Section5BAdditionalEvidenceAffidavitSourceLinked
+    section5BFalseAffidavitChallengeProvenanceFixture
+    regulation20ValidAdditionalEvidenceJoin := by
+  simp [Section5BAdditionalEvidenceAffidavitSourceLinked,
+    Section5BFalseAffidavitDocumentIdentityLinked,
+    Section5BFalseAffidavitOffence, Section5BFalseAffidavitContextMatchesRoute,
+    Section5BFalseAffidavitRouteContext.providerIdentity,
+    section5BFalseAffidavitChallengeProvenanceFixture,
+    section5BFalseAffidavitDirectionProvenanceFixture,
+    Regulation20AdditionalEvidenceTo32ServiceJoinCompliant,
+    Regulation20AdditionalEvidenceDetailsCompliant,
+    Regulation20AdditionalEvidenceIdentityLinked,
+    regulation20ValidAdditionalEvidenceJoin,
+    regulation20AdditionalEvidenceRequested,
+    regulation20ValidAdditionalEvidenceDetails,
+    regulation20ValidRemovalChallenge, GoodCauseAssessment.CourtDetermined,
+    Regulation20Compliant, regulation15ClerkHandAuthority,
+    regulation11To32ValidInPersonJoin, Regulation32Compliant,
+    Regulation32AuthorityCompliant, Regulation32ReturnCompliant,
+    Regulation32ElectronicCompliant, Regulation32NonServiceCompliant,
+    Regulation32AmendedDocumentCompliant, IsRegulation32HandServiceActor]
+
+/-- A Form 26 source transaction for a different challenge to the same
+removal order is rejected; matching order identity alone is insufficient. -/
+example : ¬ Section5BAdditionalEvidenceAffidavitSourceLinked
+    section5BFalseAffidavitAdditionalEvidenceProvenanceFixture
+    { regulation20ValidAdditionalEvidenceJoin with
+      identityLink := {
+        regulation20ValidAdditionalEvidenceJoin.identityLink with
+        challengeIdentity := 2402
+        challengeIdentityInRequest := 2402
+        challengeIdentityInAffidavit := 2402 } } := by
+  simp [Section5BAdditionalEvidenceAffidavitSourceLinked,
+    Section5BFalseAffidavitDocumentIdentityLinked,
+    Section5BFalseAffidavitOffence, Section5BFalseAffidavitContextMatchesRoute,
+    Section5BFalseAffidavitRouteContext.providerIdentity,
+    section5BFalseAffidavitAdditionalEvidenceProvenanceFixture,
+    section5BFalseAffidavitDirectionProvenanceFixture,
+    Regulation20AdditionalEvidenceTo32ServiceJoinCompliant,
+    Regulation20AdditionalEvidenceDetailsCompliant,
+    Regulation20AdditionalEvidenceIdentityLinked,
+    regulation20ValidAdditionalEvidenceJoin,
+    regulation20AdditionalEvidenceRequested,
+    regulation20ValidAdditionalEvidenceDetails,
+    regulation20ValidRemovalChallenge, GoodCauseAssessment.CourtDetermined,
+    Regulation20Compliant, regulation15ClerkHandAuthority,
+    regulation11To32ValidInPersonJoin, Regulation32Compliant,
+    Regulation32AuthorityCompliant, Regulation32ReturnCompliant,
+    Regulation32ElectronicCompliant, Regulation32NonServiceCompliant,
+    Regulation32AmendedDocumentCompliant, IsRegulation32HandServiceActor]
+
+/-- A Form 26 source request with a substituted request identity cannot be
+joined merely because its order and challenge remain unchanged. -/
+example : ¬ Section5BAdditionalEvidenceAffidavitSourceLinked
+    section5BFalseAffidavitAdditionalEvidenceProvenanceFixture
+    { regulation20ValidAdditionalEvidenceJoin with
+      identityLink := {
+        regulation20ValidAdditionalEvidenceJoin.identityLink with
+        requestIdentity := 2502
+        requestIdentityInReturn := 2502
+        requestIdentityInCapture := 2502
+        requestIdentityInAffidavit := 2502 } } := by
+  simp [Section5BAdditionalEvidenceAffidavitSourceLinked,
+    Section5BFalseAffidavitDocumentIdentityLinked,
+    Section5BFalseAffidavitOffence, Section5BFalseAffidavitContextMatchesRoute,
+    Section5BFalseAffidavitRouteContext.providerIdentity,
+    section5BFalseAffidavitAdditionalEvidenceProvenanceFixture,
+    section5BFalseAffidavitDirectionProvenanceFixture,
+    Regulation20AdditionalEvidenceTo32ServiceJoinCompliant,
+    Regulation20AdditionalEvidenceDetailsCompliant,
+    Regulation20AdditionalEvidenceIdentityLinked,
+    regulation20ValidAdditionalEvidenceJoin,
+    regulation20AdditionalEvidenceRequested,
+    regulation20ValidAdditionalEvidenceDetails,
+    regulation20ValidRemovalChallenge, GoodCauseAssessment.CourtDetermined,
+    Regulation20Compliant, regulation15ClerkHandAuthority,
+    regulation11To32ValidInPersonJoin, Regulation32Compliant,
+    Regulation32AuthorityCompliant, Regulation32ReturnCompliant,
+    Regulation32ElectronicCompliant, Regulation32NonServiceCompliant,
+    Regulation32AmendedDocumentCompliant, IsRegulation32HandServiceActor]
+
 def regulation20GoodCauseVariationOrder : Regulation20RemovalAndChallenge :=
   { regulation20ValidRemovalChallenge with
       goodCauseAssessment := {
