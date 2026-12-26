@@ -8568,3 +8568,8 @@ Strengthened `Regulation33RecordIdentityLinked` to require positive matter, noti
 ### CI correction — Regulation 32 event predicate ordering
 
 The first integrated CI pass after the new Form 41 trigger and Form 42 workflow surfaced two classes of unresolved verification goals. The non-service routing fixture had already been corrected to use the same service/return event identity; the remaining failures were negative regressions whose simplification encountered the embedded Form 40 compliance predicate before reaching the decisive actor or filing-recipient identity mismatch. The routing and return-filing event predicates have been reordered so direct identity contradictions are checked before the full embedded Form 40 compliance condition. No statutory requirement or compliance condition has been removed. Exact-head CI for this predicate-order correction is pending.
+
+
+## 26 December 2026 — Regulation 36 act-level transitional provenance
+
+Added `Regulation36TransitionalActLink` and `Regulation36TransitionalActLinkedCompliant`. The transition is no longer represented only as a global Boolean implication: each prior act can be tied to a positive act identity, the repealed provision under which it was done, and an identified corresponding provision in the 2022 Regulations. The record preserves the conditional rule: only acts that could have been done under the corresponding new provision must be treated as done under it. Negative regressions reject a missing deemed-continuation treatment for a qualifying act, an absent corresponding provision and a zero prior-act identity. This does not invent a one-to-one mapping for every historical act; the correspondence remains a case-specific evidence input. Exact-head CI pending.
