@@ -115,3 +115,8 @@ The filing-event model now embeds the originating Form 40 event link. The filed 
 
 
 The negative suite also mutates the server and service-event identities inside the nested Form 40 return while leaving the filing link's duplicated values intact. The joined predicate rejects both cases, demonstrating that the nested return is authoritative for provenance. Exact-head verification for the filing-to-return join and its expanded negative suite is pending.
+
+
+## 26 December 2026 — Form 41 requester-capacity identity consistency
+
+Form 41's requester capacity is now checked against the positive applicant/respondent identity values. A complainant requester must match the applicant; a respondent requester must match the respondent; a person acting for the complainant must have a distinct requester identity. Clerk capacity remains separately represented without assuming that the clerk is one of the parties. Negative regressions cover each mismatch. Exact-head CI pending.
