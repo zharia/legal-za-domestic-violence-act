@@ -1812,3 +1812,8 @@ Regulation 30 Form 38 field audit is implemented: applicant/respondent names and
 
 
 Regulation 29 Form 37 field audit now explicitly records six recipient contact channels (email/fax/telephone for station commander and National Commissioner) when available, and the clerk's date. Negative omission tests and positive unavailable-channel test added. Existing 24-hour deadline, respondent-area station selection, distinct recipient services/returns and ICMS capture remain in force. Source note `source/regulation-29-form37-recipient-particulars-2026-12-26.md`; head `3d78f22c80f1e6a383e210ce2fa9bf74937b46fb`; CI `51937810430` running.
+
+
+Form 38 CI correction: failed runs `51937516473` and `51937810430` identified a stale respondent-address test using the removed unconditional field. Corrected the test to the availability-conditioned field pair; exact-head CI `51938122180` queued at `54ab065fcbd46675bd9f0222f10300af45ce97e4`. Do not mark Form 38 accepted until that run passes.
+
+Regulation 31 Form 39 now explicitly models both parties' ID/DOB, original-order issuing court and court-order place, with negative regressions. Source note `source/regulation-31-form39-party-order-reconciliation-2026-12-26.md`; exact-head CI `51938337876` queued at `24ef7965edf37dce6494ff0c85127b04fc2a34e5`.
