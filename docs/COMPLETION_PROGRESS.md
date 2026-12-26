@@ -8260,3 +8260,8 @@ The electronic-service event previously required a delivery-evidence identity, r
 ### CI correction — explicit return-filer fields in integrated fixtures — 26 December 2026
 
 The first build after making the Regulation 32(7) return-filer actor explicit correctly rejected older anonymous service-return fixtures that had no actor field. Lean exposed the omitted fields as unresolved propositions in the integrated Regulation 11/20/23/29 verification examples. Updated those legacy fixture literals with their actual actor (sheriff for the integrated hand-service fixture; clerk for the non-service-only record). The actor requirement was not weakened and the incomplete fixtures were not accepted. Corrected in `95a43bd7017ab15428788b4f72fb816aa5039cb0`; exact-head CI pending.
+
+
+### Regulation 32(13) — non-service return-to-attempt identity join — 26 December 2026
+
+The non-service routing record already distinguished the originating service attempt and the return record by identity, but did not state the foreign-key relation between them. Added `returnServiceEventIdentity` and require it to equal `serviceEventIdentity`; the regression rejects a return associated with a different service attempt. This ensures the actor, return, requesting party and subsequent re-routing all remain anchored to one failed service event. Commits: `83074da1add5243acd27eec04f9b718eeba3ea04`, `954be1450bda8ad4a628cadb1f8c506ad3db31e9`. Exact-head CI pending.
