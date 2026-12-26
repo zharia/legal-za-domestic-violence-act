@@ -1679,3 +1679,10 @@ Website-owner-to-Communications-DG correspondence passed exact-head CI 518670817
 Latest source commits: 4428f28693913f682d3348e7cb0e6284bc8b6c3c, 7e4b4069f16b872b4825ecff855d26effa9d5d9a.
 
 **Next target after acceptance:** continue the Act-level documentary chain for s 5B(11)(a), especially direction, service, transmission, provider response and the evidential distinction between attempted transmission and confirmed delivery.
+
+
+### Regulation 21–22 closure; s 5B(11)(a) source-link regression expansion
+
+Regulation 21's archived publication capture now matches the exact website owned by the Communications DG; exact-head full CI `51867286177` passed. Together with `51867081738`, Regulation 21 source provenance is accepted. Regulation 22 source provenance is accepted by `51866879550` and `51866913659`.
+
+The s 5B(11)(a) Form 16/Regulation 32/Form 18 packet and response-time/calendar layer passed `51853434677` and `51854827630`. The existing s 5B-specific Form 19/Form 22 source join is integrated through `Section5BFailureToFurnishApplicationDecisionSourceLink`; a positive extension packet is in Verification. Added negative Form 19 artifact and Form 22 service-return-event substitutions (`eb1111f449f33273ebcd33ce95289b28c71fa2a8`). Exact-head CI pending. Next: verify these negatives, then add the refused-extension and cancellation outcome cases so the four statutory decision outcomes are not represented solely by a granted extension.
