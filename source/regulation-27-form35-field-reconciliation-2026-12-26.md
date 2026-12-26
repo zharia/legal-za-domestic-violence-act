@@ -108,3 +108,8 @@ The electronic-bundle compliance example now unfolds the typed Form 35 content p
 ### Positive identity integrity
 
 The Form 35 identity join now requires positive case, protection-order, warrant, complainant, deponent, respondent, breached-term, breach-event and police-station identities. Matching zero-valued IDs are rejected even where every duplicated record agrees. Exact-head CI pending.
+
+
+### Exact-head CI acceptance — 26 December 2026
+
+The Form 35 field-level content, identity joins and paper/electronic regressions passed the pinned Lean build and executable model inventory in [run 51998406451](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51998406451), code head `f8c45f10ae81a3c8a7843fc4ec0b34dea13df5f0`).
