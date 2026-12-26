@@ -650,7 +650,7 @@ theorem regulation9_requires_nonempty_case_or_unique_reference
     (c : Regulation9Capture)
     (h : Regulation9Compliant c) :
     c.caseOrUniqueReference ≠ "" :=
-  h.2.2.1
+  h.2.2.2.2.1
 
 /-- The prescribed Form 10 court-order terms under regulation 10(2).
 These are kept distinct from the later member duties in regulation 10(5)(b):
@@ -6486,7 +6486,7 @@ theorem regulation32_electronic_service_is_original
 theorem regulation9_requires_case_or_unique_reference
     (c : Regulation9Capture)
     (h : Regulation9Compliant c) :
-    c.uploadedUnderCaseOrUniqueReference := h.2.1
+    c.uploadedUnderCaseOrUniqueReference := h.2.2.2.1
 
 theorem regulation4_rejects_portal_submission
     (r : Regulation4FunctionaryReport)
