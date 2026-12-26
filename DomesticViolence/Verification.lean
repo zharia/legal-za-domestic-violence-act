@@ -13451,6 +13451,7 @@ def regulation32Form40Fixture : Regulation32Form40 :=
 def regulation32Form40EventFixture : Regulation32Form40EventLink :=
   { serviceEventIdentity := 10
     serviceOrAttemptTimeMinutes := 6000
+    nonServiceAttempts := []
     returnEventIdentity := 10
     returnFiler := .sheriff
     returnFilerIdentity := 41
@@ -13468,6 +13469,81 @@ example : Regulation32Form40EventLinkedCompliant
     regulation32Form40EventFixture := by
   simp [Regulation32Form40EventLinkedCompliant, Regulation32Form40Compliant,
     regulation32Form40EventFixture, regulation32Form40Fixture]
+
+/-- A non-service Form 40 must carry at least one concrete attempt
+record, rather than satisfying the prescribed field with a bare flag. -/
+def regulation32NonServiceAttemptFixture : Regulation32NonServiceAttemptEvidence :=
+  { attemptIdentity := 101
+    serviceEventIdentity := 10
+    documentIdentity := 20
+    intendedRecipientIdentity := 60
+    attemptedAtMinutes := 6000
+    attemptDescriptionRecorded := True
+    outcomeOrReasonRecorded := True }
+
+example : Regulation32Form40EventLinkedCompliant
+    { regulation32Form40EventFixture with
+      nonServiceAttempts := [regulation32NonServiceAttemptFixture]
+      form := { regulation32Form40Fixture with
+        handServiceDeclared := False
+        electronicSendingDeclared := False
+        nonServiceDeclared := True } } := by
+  simp [Regulation32Form40EventLinkedCompliant, Regulation32Form40Compliant,
+    regulation32Form40EventFixture, regulation32Form40Fixture,
+    regulation32NonServiceAttemptFixture]
+
+/-- A non-service attempt cannot be attributed to a different document. -/
+example : ¬ Regulation32Form40EventLinkedCompliant
+    { regulation32Form40EventFixture with
+      nonServiceAttempts := [{ regulation32NonServiceAttemptFixture with
+        documentIdentity := 21 }]
+      form := { regulation32Form40Fixture with
+        handServiceDeclared := False
+        electronicSendingDeclared := False
+        nonServiceDeclared := True } } := by
+  simp [Regulation32Form40EventLinkedCompliant, Regulation32Form40Compliant,
+    regulation32Form40EventFixture, regulation32Form40Fixture,
+    regulation32NonServiceAttemptFixture]
+
+/-- A non-service attempt cannot be attributed to a different intended
+recipient, even when its service-event and document identifiers match. -/
+example : ¬ Regulation32Form40EventLinkedCompliant
+    { regulation32Form40EventFixture with
+      nonServiceAttempts := [{ regulation32NonServiceAttemptFixture with
+        intendedRecipientIdentity := 61 }]
+      form := { regulation32Form40Fixture with
+        handServiceDeclared := False
+        electronicSendingDeclared := False
+        nonServiceDeclared := True } } := by
+  simp [Regulation32Form40EventLinkedCompliant, Regulation32Form40Compliant,
+    regulation32Form40EventFixture, regulation32Form40Fixture,
+    regulation32NonServiceAttemptFixture]
+
+/-- A non-service attempt cannot be attached to a different service event. -/
+example : ¬ Regulation32Form40EventLinkedCompliant
+    { regulation32Form40EventFixture with
+      nonServiceAttempts := [{ regulation32NonServiceAttemptFixture with
+        serviceEventIdentity := 11 }]
+      form := { regulation32Form40Fixture with
+        handServiceDeclared := False
+        electronicSendingDeclared := False
+        nonServiceDeclared := True } } := by
+  simp [Regulation32Form40EventLinkedCompliant, Regulation32Form40Compliant,
+    regulation32Form40EventFixture, regulation32Form40Fixture,
+    regulation32NonServiceAttemptFixture]
+
+/-- The attempt record must contain a positive identity. -/
+example : ¬ Regulation32Form40EventLinkedCompliant
+    { regulation32Form40EventFixture with
+      nonServiceAttempts := [{ regulation32NonServiceAttemptFixture with
+        attemptIdentity := 0 }]
+      form := { regulation32Form40Fixture with
+        handServiceDeclared := False
+        electronicSendingDeclared := False
+        nonServiceDeclared := True } } := by
+  simp [Regulation32Form40EventLinkedCompliant, Regulation32Form40Compliant,
+    regulation32Form40EventFixture, regulation32Form40Fixture,
+    regulation32NonServiceAttemptFixture]
 
 /-- Form 40 must record what was done when the respondent refused the
 hand-served document. -/
