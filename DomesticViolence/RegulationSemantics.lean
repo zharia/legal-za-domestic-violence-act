@@ -1726,10 +1726,52 @@ def Regulation18Compliant (e : Regulation18AdditionalEvidence) : Prop :=
   e.clerkCapturesAdditionalEvidenceOnICMS ∧
   e.clerkSubmitsAdditionalEvidenceToCourt
 
+/-- Field-level Form 22 outcome notice. It identifies the underlying
+application, direction and provider; records the court's outcome and reasons;
+and identifies the court-directed clerk and service particulars. -/
+structure Regulation19Form22Content where
+  outcomeIdentity : Nat
+  applicationIdentity : Nat
+  directionIdentity : Nat
+  providerIdentity : Nat
+  requestedRelief : Regulation17RequestedRelief
+  outcomeMarkedSuccessful : Prop
+  outcomeMarkedUnsuccessful : Prop
+  reasonsForUnsuccessfulOutcomeRecorded : Prop
+  courtIdentifiedClerkIdentity : Nat
+  providerServiceFaxOrEmailRecorded : Prop
+  magistrateSignatureRecorded : Prop
+  magistrateDateRecorded : Prop
+  clerkIdentity : Nat
+  clerkContactDetailsRecorded : Prop
+  clerkSignatureRecorded : Prop
+  clerkPersalNumberRecorded : Prop
+  clerkDateRecorded : Prop
+  officeStampRecorded : Prop
+
+def Regulation19Form22ContentCompliant (f : Regulation19Form22Content) : Prop :=
+  0 < f.outcomeIdentity ∧
+  0 < f.applicationIdentity ∧
+  0 < f.directionIdentity ∧
+  0 < f.providerIdentity ∧
+  (f.outcomeMarkedSuccessful ≠ f.outcomeMarkedUnsuccessful) ∧
+  (f.outcomeMarkedUnsuccessful → f.reasonsForUnsuccessfulOutcomeRecorded) ∧
+  0 < f.courtIdentifiedClerkIdentity ∧
+  f.providerServiceFaxOrEmailRecorded ∧
+  f.magistrateSignatureRecorded ∧
+  f.magistrateDateRecorded ∧
+  0 < f.clerkIdentity ∧
+  f.clerkContactDetailsRecorded ∧
+  f.clerkSignatureRecorded ∧
+  f.clerkPersalNumberRecorded ∧
+  f.clerkDateRecorded ∧
+  f.officeStampRecorded
+
 /-- Regulation 19 Form 22 records the application type and the court's
 successful/unsuccessful outcome; reasons are required for an unsuccessful
 application. -/
 structure Regulation19ProviderOutcome where
+  form22Content : Regulation19Form22Content
   outcomeCorrespondsSubstantiallyWithForm22 : Prop
   requestedRelief : Regulation17RequestedRelief
   outcomeMarkedSuccessful : Prop
@@ -1739,6 +1781,12 @@ structure Regulation19ProviderOutcome where
   outcomeAndReturnCapturedOnICMSAndRepository : Prop
 
 def Regulation19Compliant (o : Regulation19ProviderOutcome) : Prop :=
+  Regulation19Form22ContentCompliant o.form22Content ∧
+  o.form22Content.requestedRelief = o.requestedRelief ∧
+  o.form22Content.outcomeMarkedSuccessful = o.outcomeMarkedSuccessful ∧
+  o.form22Content.outcomeMarkedUnsuccessful = o.outcomeMarkedUnsuccessful ∧
+  o.form22Content.reasonsForUnsuccessfulOutcomeRecorded =
+    o.reasonsForUnsuccessfulOutcomeRecorded ∧
   o.outcomeCorrespondsSubstantiallyWithForm22 ∧
   (o.outcomeMarkedSuccessful ≠ o.outcomeMarkedUnsuccessful) ∧
   (o.outcomeMarkedUnsuccessful → o.reasonsForUnsuccessfulOutcomeRecorded) ∧
