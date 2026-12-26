@@ -13463,6 +13463,109 @@ example : ¬ Regulation24AlternativeServiceTimingAndSourceLinked
     Regulation24Subreg45CaptureTimingCompliant,
     regulation24PartialServiceCaptureTiming]
 
+/-- Integrated partial-service case: the complainant was served
+under subregulation (3), the respondent could not be served, and the
+alternative-service/source chain identifies that respondent. Both service
+events share the case and interim order but not the party identity. -/
+example : Regulation24PartialServiceAndAlternativeSourceLinked
+    regulation24ValidAlternativeJoin
+    (some regulation24ValidComplainantServiceJoin)
+    (some regulation24ComplainantServiceSource)
+    regulation24PartialServiceCaptureTiming
+    (some regulation24ValidAlternativeSource) := by
+  have hAlternative :
+      Regulation24AlternativeServiceTimingAndSourceLinked
+        regulation24ValidAlternativeJoin
+        regulation24PartialServiceCaptureTiming
+        (some regulation24ValidAlternativeSource) := by
+    simp [Regulation24AlternativeServiceTimingAndSourceLinked,
+      Regulation24Subreg45CaptureTimingCompliant,
+      Regulation24AlternativeServiceSourceEvidenceLinked,
+      Regulation24AlternativeServiceJoinCompliant,
+      Regulation24AlternativeServiceIdentityLinked,
+      Regulation24Compliant, Regulation24FormsRequired,
+      Regulation32Compliant, Regulation32AuthorityCompliant,
+      Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+      Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
+      LikelihoodAssessment.ServiceRequesterDetermined,
+      IsRegulation32HandServiceActor, regulation24ValidAlternativeJoin,
+      regulation24ValidAlternativeNotice, regulation24Extended,
+      regulation24DischargeOnly, regulation24NoChange,
+      regulation24ValidAlternativeFacts,
+      regulation23ValidAlternativeNonServiceReturn,
+      regulation23ValidAlternativeNonServiceFacts,
+      regulation11To32ValidInPersonJoin,
+      regulation24ValidAlternativeSource,
+      regulation24PartialServiceCaptureTiming]
+  have hService : Regulation24PartyServiceJoinCompliant
+      regulation24ValidComplainantServiceJoin := by
+    simp [Regulation24PartyServiceJoinCompliant,
+      Regulation24PartyServiceIdentityLinked, Regulation24Compliant,
+      Regulation24FormsRequired, Regulation32Compliant,
+      Regulation32AuthorityCompliant, Regulation32ReturnCompliant,
+      Regulation32ElectronicCompliant, Regulation32NonServiceCompliant,
+      Regulation32AmendedDocumentCompliant, IsRegulation32HandServiceActor,
+      regulation24ValidComplainantServiceJoin, regulation24ValidPartyServiceJoin,
+      regulation24Extended, regulation24DischargeOnly, regulation24NoChange,
+      regulation11To32ValidInPersonJoin]
+  have hServiceSource : Regulation24PartyServiceSourceEvidenceLinked
+      regulation24ValidComplainantServiceJoin
+      regulation24ComplainantServiceSource := by
+    simp [Regulation24PartyServiceSourceEvidenceLinked,
+      Regulation24PartyServiceJoinCompliant,
+      Regulation24PartyServiceIdentityLinked, Regulation24Compliant,
+      Regulation24FormsRequired, Regulation32Compliant,
+      Regulation32AuthorityCompliant, Regulation32ReturnCompliant,
+      Regulation32ElectronicCompliant, Regulation32NonServiceCompliant,
+      Regulation32AmendedDocumentCompliant, IsRegulation32HandServiceActor,
+      regulation24ValidComplainantServiceJoin, regulation24ValidPartyServiceJoin,
+      regulation24Extended, regulation24DischargeOnly, regulation24NoChange,
+      regulation11To32ValidInPersonJoin,
+      regulation24RespondentServiceSource,
+      regulation24ComplainantServiceSource]
+  refine ⟨hAlternative, by simp [regulation24PartialServiceCaptureTiming],
+    ?_, ?_⟩
+  · intro successfulService hIdentity
+    cases hIdentity
+    exact ⟨hService, by rfl, by rfl, by decide⟩
+  · intro evidence hIdentity
+    cases hIdentity
+    exact ⟨regulation24ValidComplainantServiceJoin, rfl, hServiceSource⟩
+
+/-- A successful service record for the same party named in the
+alternative-service request cannot be misrepresented as partial service
+of the other party. -/
+example : ¬ Regulation24PartialServiceAndAlternativeSourceLinked
+    regulation24ValidAlternativeJoin
+    (some regulation24ValidPartyServiceJoin)
+    (some regulation24RespondentServiceSource)
+    regulation24PartialServiceCaptureTiming
+    (some regulation24ValidAlternativeSource) := by
+  simp [Regulation24PartialServiceAndAlternativeSourceLinked,
+    Regulation24AlternativeServiceTimingAndSourceLinked,
+    Regulation24Subreg45CaptureTimingCompliant,
+    Regulation24AlternativeServiceSourceEvidenceLinked,
+    Regulation24AlternativeServiceJoinCompliant,
+    Regulation24AlternativeServiceIdentityLinked,
+    Regulation24PartyServiceJoinCompliant,
+    Regulation24PartyServiceIdentityLinked,
+    Regulation24Compliant, Regulation24FormsRequired,
+    Regulation32Compliant, Regulation32AuthorityCompliant,
+    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
+    LikelihoodAssessment.ServiceRequesterDetermined,
+    IsRegulation32HandServiceActor, regulation24ValidAlternativeJoin,
+    regulation24ValidAlternativeNotice, regulation24Extended,
+    regulation24DischargeOnly, regulation24NoChange,
+    regulation24ValidAlternativeFacts,
+    regulation23ValidAlternativeNonServiceReturn,
+    regulation23ValidAlternativeNonServiceFacts,
+    regulation11To32ValidInPersonJoin,
+    regulation24ValidAlternativeSource,
+    regulation24ValidPartyServiceJoin,
+    regulation24Extended, regulation24DischargeOnly, regulation24NoChange,
+    regulation24PartialServiceCaptureTiming]
+
 end DomesticViolenceAct
 
 
