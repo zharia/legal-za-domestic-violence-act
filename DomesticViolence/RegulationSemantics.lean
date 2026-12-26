@@ -1623,7 +1623,6 @@ def Regulation25WarrantSourceEvidenceLinked
   source.protectionOrderArtifactIdentity =
     source.protectionOrderArtifactIdentityInCourtRecord ∧
   0 < source.protectionOrderIdentity ∧
-  0 < source.protectionOrderIdentity ∧
   source.protectionOrderIdentity =
     join.identityLink.protectionOrderIdentity ∧
   source.protectionOrderIdentity = source.protectionOrderIdentityInWarrant ∧
@@ -1631,7 +1630,6 @@ def Regulation25WarrantSourceEvidenceLinked
     source.protectionOrderIdentityInRepository ∧
   source.protectionOrderIdentity =
     source.protectionOrderIdentityInPoliceBundle ∧
-  0 < source.caseIdentity ∧
   0 < source.caseIdentity ∧
   source.caseIdentity = join.identityLink.caseIdentity ∧
   source.caseIdentity = source.caseIdentityInWarrant ∧
@@ -1643,7 +1641,6 @@ def Regulation25WarrantSourceEvidenceLinked
   source.complainantIdentity = source.complainantIdentityInOrder ∧
   source.complainantIdentity =
     source.complainantIdentityInStationChoice ∧
-  0 < source.chosenPoliceStationIdentity ∧
   0 < source.chosenPoliceStationIdentity ∧
   source.chosenPoliceStationIdentity =
     join.identityLink.chosenPoliceStationIdentity ∧
@@ -1709,6 +1706,7 @@ structure Regulation26FurtherWarrant where
   warrantAndRelevantInformationUploadedAndCapturedOnRepositoryOnDayOfIssue : Prop
   certifiedCopyOfFurtherWarrantSentToChosenPoliceStation : Prop
   copyOfProtectionOrderSentToChosenPoliceStation : Prop
+  protectionOrderCopyCertifiedIfHandDelivered : Prop
   policeSubmissionMode : Regulation26PoliceSubmissionMode
   complainantNotifiedElectronicallyOfSubmission : Prop
   complainantNotificationOnDayOfIssue : Prop
@@ -1725,6 +1723,8 @@ def Regulation26Compliant (w : Regulation26FurtherWarrant) : Prop :=
   w.warrantAndRelevantInformationUploadedAndCapturedOnRepositoryOnDayOfIssue ∧
   w.certifiedCopyOfFurtherWarrantSentToChosenPoliceStation ∧
   w.copyOfProtectionOrderSentToChosenPoliceStation ∧
+  (w.policeSubmissionMode = .handDelivery →
+    w.protectionOrderCopyCertifiedIfHandDelivered) ∧
   w.complainantNotifiedElectronicallyOfSubmission ∧
   w.complainantNotificationOnDayOfIssue
 
@@ -1892,6 +1892,7 @@ def Regulation26FurtherWarrantSourceEvidenceLinked
     source.protectionOrderIdentityInRepository ∧
   source.protectionOrderIdentity =
     source.protectionOrderIdentityInPoliceBundle ∧
+  0 < source.caseIdentity ∧
   source.caseIdentity = join.identityLink.caseIdentity ∧
   source.caseIdentity = source.caseIdentityInAffidavit ∧
   source.caseIdentity = source.caseIdentityInWarrant ∧
@@ -1912,9 +1913,13 @@ def Regulation26FurtherWarrantSourceEvidenceLinked
   0 < source.relevantInformationCaptureRecordIdentity ∧
   0 < source.policeSubmissionRecordIdentity ∧
   0 < source.complainantNotificationRecordIdentity ∧
+  source.repositoryCaptureRecordIdentity ≠ source.relevantInformationCaptureRecordIdentity ∧
   source.repositoryCaptureRecordIdentity ≠ source.policeSubmissionRecordIdentity ∧
   source.repositoryCaptureRecordIdentity ≠ source.complainantNotificationRecordIdentity ∧
+  source.relevantInformationCaptureRecordIdentity ≠ source.policeSubmissionRecordIdentity ∧
+  source.relevantInformationCaptureRecordIdentity ≠ source.complainantNotificationRecordIdentity ∧
   source.policeSubmissionRecordIdentity ≠ source.complainantNotificationRecordIdentity ∧
+  0 < source.issueDay ∧
   source.issueDay = join.identityLink.issueDay ∧
   source.issueDay = source.repositoryCaptureDay ∧
   source.issueDay = source.relevantInformationCaptureDay ∧
