@@ -40231,9 +40231,14 @@ example : ¬ Regulation32NonServiceRoutingCompliant
 request, not merely from the same case number and intended recipient. -/
 example : ¬ Regulation32Form42OrderLinkedCompliant
     { regulation32Form42LinkFixture with
-      requestFailedServiceEventIdentity := 81 } := by
-  simp [Regulation32Form42OrderLinkedCompliant, Regulation32Form41Compliant,
-    Regulation32Form42Compliant, regulation32Form42LinkFixture,
+      requestEvent := { regulation32Form41EventFixture with
+        failedServiceEventIdentity := 11 } } := by
+  simp [Regulation32Form42OrderLinkedCompliant,
+    Regulation32Form41EventLinkedCompliant, Regulation32Form40EventLinkedCompliant,
+    Regulation32Form40Compliant, IsRegulation32ReturnFiler,
+    Regulation32Form41Compliant, Regulation32Form42Compliant,
+    regulation32Form42LinkFixture, regulation32Form41EventFixture,
+    regulation32Form40EventFixture, regulation32Form40Fixture,
     regulation32Form41Fixture, regulation32Form42GrantFixture]
 
 
