@@ -1774,3 +1774,6 @@ The Form 20 request's selected cancellation ground is also constrained to match 
 
 
 **Regulation 19 refinement:** Form 22 now has typed outcome, relief, reasons, clerk, magistrate and service particulars, identity-linked to the underlying Form 19 application and Regulation 32 service record. Exact-head CI for the combined Regulations 18–19 field-level tranche is pending; see the [completion ledger](docs/COMPLETION_PROGRESS.md).
+
+
+Form 22's cancellation ground must now match the underlying Form 19 application, with positive and negative cancellation-branch regressions. Exact-head CI for the combined Form 20–22 tranche remains pending; see the [completion ledger](docs/COMPLETION_PROGRESS.md).
