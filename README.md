@@ -1858,3 +1858,6 @@ Police-assistance evidence is additionally joined to the originating Form 40 eve
 
 
 **Regulation 34 refinement:** optional service, order, cost-evidence, means-proof, document and artifact identities must be positive when present. Absence remains valid when no assistance order was made. Regressions reject zero-valued order and means-proof artifact identifiers. Exact-head CI is pending; see [the completion ledger](docs/COMPLETION_PROGRESS.md).
+
+
+**Verification note:** CI found fixture-order and simplification issues in the new Regulation 32/34 regressions. These have been corrected without relaxing the legal predicates; corrected exact-head verification is queued ([run 51991843193](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51991843193)).
