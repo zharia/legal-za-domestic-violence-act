@@ -8514,3 +8514,12 @@ Added a typed forwarding method with two mutually exclusive alternatives: electr
 
 
 The police-assistance record is now also joined to the originating Form 40 event: the service-event identity and server identity must match the Form 40 event and its named server. Additional negative regressions reject a different service event and a substituted server identity. This closes the cross-packet provenance gap while preserving the distinction between the person requesting assistance, the SAPS member requested and the member who actually rendered assistance. Exact-head CI pending.
+
+
+## 26 December 2026 — Regulation 32(1) authority-to-service provenance
+
+Added `Regulation32ServiceAuthorityEventLink`. The special hand-service authority decision is now joined to the originating Form 40 packet by service-event, document, intended-recipient and server identities; the actor in the authority decision must equal the actor identified for the service event. The underlying authority predicate continues to distinguish the Regulation 32(1) special hand-service actor set (clerk of court, sheriff or peace officer) from the general clerk-service rule. Positive coverage and negative regressions reject a substituted actor and a substituted document. This is an internal identity/provenance join; it does not establish the truth of the recorded service event.
+
+## 26 December 2026 — Regulation 32(4) service-cost allocation provenance
+
+Added `Regulation32ServiceCostEventLink`. A cost allocation must now refer to the same service-event identity, document and intended recipient as the Form 40 packet, and its cost-bearer identity must be the identified person requiring service. The model deliberately does not assume that this person is always the complainant or always the respondent. Positive coverage and negative regressions reject a substituted cost-bearer and a cost record detached to another service event. Exact-head CI is pending for both Regulation 32 increments; do not treat them as verified until the executable model inventory completes.
