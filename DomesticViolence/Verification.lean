@@ -17974,49 +17974,43 @@ example :
         supportingAffidavitSubmitted := False } := by
   simp [Regulation7Compliant]
 
-example :
-    Regulation8Compliant
-      { complainantNotRepresented := True
-        beforeApplication := True
-        noticeCorrespondsSubstantiallyWithForm8 := True
-        writtenNoticeHandedToComplainant := True
-        noticeInChosenOfficialLanguage := True
-        complainantUnableToRead := False
-        noticeReadIfUnableToRead := False
-        asksWhetherNoticeUnderstood := True
-        asksWhetherFurtherInformationRequired := True
-        furtherExplanationRequested := False
-        furtherExplanationProvided := False
-        informsWrittenConfirmationRequired := True
-        confirmationScannedAndCapturedOnICMS := True
-        confirmationFiledInCourtFile := True
-        form8AvailableOnPortalInAllOfficialLanguages := True
-        onlinePortalUsed := False
-        portalUserConfirmsNoticeReadAndUnderstood := False
-        applicantIsSection4_3Representative := False } := by
-  simp [Regulation8Compliant]
+def regulation8InformationFixture : Regulation8ClerkInformation :=
+  { complainantNotRepresented := True
+    beforeApplication := True
+    clerkIdentity := 501
+    actorIsClerkOfCourt := True
+    noticeCorrespondsSubstantiallyWithForm8 := True
+    writtenNoticeHandedToComplainant := True
+    noticeInChosenOfficialLanguage := True
+    complainantUnableToRead := False
+    noticeReadIfUnableToRead := False
+    asksWhetherNoticeUnderstood := True
+    asksWhetherFurtherInformationRequired := True
+    furtherExplanationRequested := False
+    furtherExplanationProvided := False
+    informsWrittenConfirmationRequired := True
+    confirmationScannedAndCapturedOnICMS := True
+    confirmationFiledInCourtFile := True
+    form8AvailableOnPortalInAllOfficialLanguages := True
+    onlinePortalUsed := False
+    portalUserConfirmsNoticeReadAndUnderstood := False
+    applicantIsSection4_3Representative := False }
 
-example :
-    ¬ Regulation8Compliant
-      { complainantNotRepresented := True
-        beforeApplication := True
-        noticeCorrespondsSubstantiallyWithForm8 := True
-        writtenNoticeHandedToComplainant := True
-        noticeInChosenOfficialLanguage := True
-        complainantUnableToRead := False
-        noticeReadIfUnableToRead := False
-        asksWhetherNoticeUnderstood := True
-        asksWhetherFurtherInformationRequired := True
-        furtherExplanationRequested := False
-        furtherExplanationProvided := False
-        informsWrittenConfirmationRequired := True
-        confirmationScannedAndCapturedOnICMS := True
-        confirmationFiledInCourtFile := True
-        form8AvailableOnPortalInAllOfficialLanguages := True
-        onlinePortalUsed := True
-        portalUserConfirmsNoticeReadAndUnderstood := False
-        applicantIsSection4_3Representative := False } := by
-  simp [Regulation8Compliant]
+example : Regulation8Compliant regulation8InformationFixture := by
+  simp [Regulation8Compliant, regulation8InformationFixture]
+
+/-- The Regulation 8 duty is assigned to the clerk of the court, not an
+unqualified actor merely performing the same steps. -/
+example : ¬ Regulation8Compliant
+    { regulation8InformationFixture with actorIsClerkOfCourt := False } := by
+  simp [Regulation8Compliant, regulation8InformationFixture]
+
+/-- A portal applicant must confirm that the notice was read and understood. -/
+example : ¬ Regulation8Compliant
+    { regulation8InformationFixture with
+      onlinePortalUsed := True
+      portalUserConfirmsNoticeReadAndUnderstood := False } := by
+  simp [Regulation8Compliant, regulation8InformationFixture]
 
 
 
