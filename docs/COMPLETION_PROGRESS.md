@@ -8648,3 +8648,8 @@ The Regulation 29 source model already distinguishes the area-relevant station c
 ### CI inventory corrections — Regulation 26 Form 34 and Regulation 27 Form 35
 
 The Lean build passed, but the executable model inventory found fixture integration omissions: two pre-existing direct record literals had not been extended with the new `form34Content`/`form35Content` fields; several Regulation 26 proof scripts did not unfold the new Form 34 content predicate; and the lost/destroyed positive fixtures needed their Form 34 disposition and circumstances fields updated together with the outer event. These are now corrected. The lost/destroyed paths explicitly carry circumstances; the executed-and-cancelled path does not. The corrected verification source is queued for exact-head inventory. No statutory predicate has been relaxed.
+
+
+## 26 December 2026 — Regulations 30–31 positive identity integrity
+
+Strengthened `Regulation30IdentityLinked` and `Regulation31IdentityLinked` with positive canonical identities while retaining the existing equality and applicant-role joins. Regulation 30 now requires positive case, application, applicant, complainant, respondent, existing protection-order and other-party identities. Regulation 31 now requires positive case, application, complainant, respondent, applicant, existing protection-order, Form 39 and clerk identities. New regressions reject matching zero case/application identities in Form 38 and matching zero Form 39/clerk identities in the Form 39 forwarding chain. Exact-head CI pending.
