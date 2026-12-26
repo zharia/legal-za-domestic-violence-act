@@ -8530,3 +8530,12 @@ Added `Regulation32ServiceCostEventLink`. A cost allocation must now refer to th
 The re-routing/immediate-notice event now embeds the originating Form 40 event. It requires a compliant non-service return, the same service-event and return-event identities, and the failed hand-service actor to match the Form 40 return filer. New service-area and amended-document identifiers must be positive values, not merely present optional values. Added regressions for detached return identity and substituted failed-service actor, retaining the prior missing-area, missing-signature, wrong-notification-recipient and missing-contact cases.
 
 The first exact-head attempts for the preceding Regulation 32(1)/(4) additions failed during Lean compilation because the authority event link was declared before its Form 40 dependency. The declaration was moved after the Form 40 event definition; the subsequent workflow for the next source revision has passed the Lean build and is executing the model inventory. Exact-head success remains pending until that inventory completes. The Regulation 32(13)–(14) additions are also awaiting exact-head verification.
+
+
+## 26 December 2026 — Regulation 32(5)–(6), (11) and (18) electronic-service/Form 40 join
+
+Added `Regulation32ElectronicServiceReturnJoin`. The electronic transmission event is now joined to the Form 40 electronic return. The join requires the electronic branch (and excludes a simultaneous hand-service declaration in this event model), matching service-event, sender/server, document, intended-recipient and return identities, plus the Form 40 transmission-verification attachment. This closes a provenance gap in which a separately compliant transmission record and a separately compliant Form 40 could previously refer to different service events or parties.
+
+Positive coverage and negative regressions reject a detached service event, substituted document, substituted sender and substituted return. The join does not independently prove actual delivery, the truth of the destination details or that the electronic medium was legally appropriate in the circumstances; those remain evidential and section 13(1)(b) inputs. Exact-head CI has been queued; the Lean build and executable inventory must both pass before this increment is marked verified.
+
+The latest Regulation 32(1)/(4) and 32(13)–(14) source revisions remain subject to the previously recorded CI status. Do not infer completion from a queued or long-running model-inventory job.
