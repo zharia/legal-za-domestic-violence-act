@@ -39,3 +39,8 @@ The extension and cancellation routes are mutually exclusive. An extension requi
 ## Deponent-to-authorisation identity join
 
 The Form 19 model now links the named deponent identity in the affidavit content to the person identity recorded in the attached provider authorisation. A positive filing fixture uses the same identity in both places; a negative regression rejects a substituted authorisation identity. This closes a gap left by separately requiring (i) a positive deponent identity and (ii) an attached authorisation, without previously proving that the authorisation belongs to that deponent. The predicate does not decide the legal sufficiency or truth of the authorisation instrument; it formalises identity continuity only. Exact-head CI pending.
+
+
+## Exact-head verification — 26 December 2026
+
+The combined identity refinement passed the complete pinned CI workflow, including Lean build and executable model inventory, on code head `f8cea664772117df623fa41ec54c8ca9626a371c`: [run 51972526029](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51972526029). Later changes to the completion ledger are documentation-only; the verified code is unchanged.
