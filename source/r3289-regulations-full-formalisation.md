@@ -368,3 +368,6 @@ Form 22's selected cancellation ground is now bound to the same ground in the un
 
 
 The Form 22 content model also requires the provider's complete fax, email, telephone and physical-address contact particulars, separately from the directed clerk's service destination.
+
+
+Regulation 18 now compares the actual Form 21 affidavit submission timestamp with the date/time deadline stated in Form 20, with a negative test for submission one minute late. See the Regulation 18–19 source note and completion ledger for exact-head CI status.
