@@ -21035,6 +21035,7 @@ def regulation11To32ValidInPersonJoin : Regulation11To32ServiceJoin :=
     }
     serviceReturn := {
       serviceOccurred := True
+      returnFiler := .sheriff
       returnOfServiceFiledByHandOrElectronically := True
       serviceDateAndTimeRecorded := True
       emailPhysicalAddressOrSocialMediaDestinationRecorded := True
@@ -21272,6 +21273,7 @@ example :
 example :
     Regulation32ReturnCompliant
       { serviceOccurred := True
+        returnFiler := .sheriff
         returnOfServiceFiledByHandOrElectronically := True
         serviceDateAndTimeRecorded := True
         emailPhysicalAddressOrSocialMediaDestinationRecorded := True
@@ -21289,6 +21291,7 @@ example :
 example :
     Regulation32ReturnCompliant
       { serviceOccurred := False
+        returnFiler := .clerkOfCourt
         returnOfServiceFiledByHandOrElectronically := True
         serviceDateAndTimeRecorded := False
         emailPhysicalAddressOrSocialMediaDestinationRecorded := False
