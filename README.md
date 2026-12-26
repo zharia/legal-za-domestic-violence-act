@@ -1888,3 +1888,6 @@ Police-assistance evidence is additionally joined to the originating Form 40 eve
 
 
 **Regulations 30–31 refinement:** Form 38 and Form 39 identity joins now reject zero-valued canonical case, application, party, order, notice and clerk identities even when the corresponding copies agree. Existing complainant/respondent role mapping and two-party forwarding remain unchanged. Exact-head CI pending.
+
+
+**Regulations 27–28 refinement:** Form 35 and Form 36 identity chains now reject zero-valued canonical identities even when all duplicated records agree. The checks cover the relevant case, party, warrant, breach, police-member, hearing and notice identities. Exact-head CI pending; see the completion ledger.
