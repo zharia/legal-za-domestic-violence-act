@@ -8208,3 +8208,8 @@ Added a typed Form 22 content record for application/direction/provider/outcome 
 ### CI integration corrections — Forms 20–22 typed-content predicates — 26 December 2026
 
 The first Form 20/21 and Form 22 builds compiled the semantic modules but the executable verification file still contained older anonymous positive examples using the former coarse record shapes, and several composite proofs unfolded `Regulation18Compliant`/`Regulation19Compliant` without unfolding their newly introduced typed content predicates. Removed the superseded anonymous Form 20/21 and Form 22 examples; the valid Regulation 18–32 and Regulation 19–32 joined fixtures now serve as the positive integrated examples. Updated the relevant simplification sets to unfold `Regulation18Form20ContentCompliant`, `Regulation18Form21ContentCompliant` and `Regulation19Form22ContentCompliant`. No content predicate was weakened. Current exact-head runs [51974265937](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51974265937) and [51974342438](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51974342438) have passed Lean build and are executing model inventory; final completion remains pending.
+
+
+### Regulation 19 — Form 22 cancellation-ground continuity — 26 December 2026
+
+Form 22 now explicitly records a typed cancellation ground. The Regulation 19–32 identity join requires it to equal the ground in the underlying Form 19 application; the extension branch requires no cancellation ground. Added a positive cancellation outcome and a negative regression where Form 22 substitutes a different cancellation ground. Exact-head CI pending; commits `78bd27c9d8b9`, `660d12140df2`, `cdde34fa44e9`, `f1d26359287f`.
