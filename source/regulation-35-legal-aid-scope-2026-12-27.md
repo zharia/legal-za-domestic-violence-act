@@ -43,3 +43,8 @@ The Regulation 34 conditional order-identity and source-artifact separation chan
 ### Regulation 35 CI correction — 27 December 2026
 
 The first person-level model revision used an invalid Lean field identifier beginning with a numeral. It has been renamed to `legalAidRegulations2017Apply`; the corrected code's pinned Lean build has passed and executable model inventory is in progress at run 52017607189. The initial failed run 52017538879 remains in Actions history. Exact-head acceptance is not yet claimed.
+
+
+### Regulation 35 exact-head CI acceptance — 27 December 2026
+
+The person-level case-scope model and its positive/negative regressions passed the pinned Lean build, proof-hole scan and executable model inventory at code head `f13b88972f8bf2c4bf6e8b1010f2c82e3a07a751` in [CI run 52017607189](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52017607189). This verifies the model implementation, not legal-aid eligibility or the grant of assistance.
