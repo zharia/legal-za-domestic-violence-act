@@ -120,3 +120,8 @@ The negative suite also mutates the server and service-event identities inside t
 ## 26 December 2026 — Form 41 requester-capacity identity consistency
 
 Form 41's requester capacity is now checked against the positive applicant/respondent identity values. A complainant requester must match the applicant; a respondent requester must match the respondent; a person acting for the complainant must have a distinct requester identity. Clerk capacity remains separately represented without assuming that the clerk is one of the parties. Negative regressions cover each mismatch. Exact-head CI pending.
+
+
+## 26 December 2026 — retained evidence artifact identities and provenance
+
+The return-filing record now identifies each retained artifact rather than relying solely on Boolean retention flags. Electronic filing requires positive identities for filing proof and delivery report; all channels require an identified retained return. The event join binds filing proof to the filing event, delivery report to the service event and the retained return to the return event. Negative regressions independently reject missing artifacts and mismatched source-event identities. Exact-head CI pending.
