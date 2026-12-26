@@ -13896,6 +13896,20 @@ example : ¬ Regulation3Compliant
       explainsCriminalComplaintRight := False } := by
   simp [Regulation3Compliant, regulation3ExplanationFixture]
 
+/-- The assistance explanation must include suitable shelter and
+medical-treatment arrangements, not merely a generic assistance statement. -/
+example : ¬ Regulation3Compliant
+    { regulation3ExplanationFixture with
+      explainsSuitableShelterAndMedicalTreatmentArrangements := False } := by
+  simp [Regulation3Compliant, regulation3ExplanationFixture]
+
+/-- The safety-monitoring option must be explained as a simultaneous
+application route for the complainant's safety, health and wellbeing. -/
+example : ¬ Regulation3Compliant
+    { regulation3ExplanationFixture with
+      explainsSimultaneousSafetyMonitoringNoticeForSafetyHealthWellbeing := False } := by
+  simp [Regulation3Compliant, regulation3ExplanationFixture]
+
 /-- The regulation's reasonable-possibility qualifier is preserved: this
 predicate does not impose the listed steps when performance is not reasonably
 possible. -/
