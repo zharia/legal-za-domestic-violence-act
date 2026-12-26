@@ -6803,4 +6803,49 @@ def Regulation32ServiceCostAllocationCompliant
      c.costBearerIdentity = some c.partyRequiringServiceIdentity)) ∧
   (¬ c.serviceCostIncurred → c.costBearerIdentity = none)
 
+
+/-! ## Regulation 32(13)–(14) — non-service re-routing and notice identity
+
+This record refines the existing workflow predicates with the clerk, return,
+requesting party, amended document and destination-area identities. It keeps
+the re-routing branch distinct from the immediate substituted-service notice
+branch. -/
+
+structure Regulation32NonServiceRoutingEvent where
+  serviceEventIdentity : Nat
+  returnEventIdentity : Nat
+  clerkIdentity : Nat
+  personRequiringServiceIdentity : Nat
+  handServiceRequired : Prop
+  respondentCannotBeLocatedOrMovedToOtherServiceArea : Prop
+  returnRecordsCannotLocateOrMoved : Prop
+  clerkContactsPersonRequiringServiceForNewDetails : Prop
+  newDetailsObtained : Prop
+  newServiceAreaIdentity : Option Nat
+  amendedDocumentIdentity : Option Nat
+  clerkSignsNextToAmendment : Prop
+  clerkSendsDocumentToCorrectArea : Prop
+  personCannotBeServedByAnyPermittedMeans : Prop
+  clerkImmediatelyNotifiesPersonRequiringService : Prop
+  notificationRecipientIdentity : Nat
+
+def Regulation32NonServiceRoutingCompliant
+    (n : Regulation32NonServiceRoutingEvent) : Prop :=
+  0 < n.serviceEventIdentity ∧
+  0 < n.returnEventIdentity ∧
+  0 < n.clerkIdentity ∧
+  0 < n.personRequiringServiceIdentity ∧
+  (n.handServiceRequired ∧
+    n.respondentCannotBeLocatedOrMovedToOtherServiceArea →
+      (n.returnRecordsCannotLocateOrMoved ∧
+       n.clerkContactsPersonRequiringServiceForNewDetails ∧
+       (n.newDetailsObtained →
+         (n.newServiceAreaIdentity.isSome = true ∧
+          n.amendedDocumentIdentity.isSome = true ∧
+          n.clerkSignsNextToAmendment ∧
+          n.clerkSendsDocumentToCorrectArea)))) ∧
+  (n.personCannotBeServedByAnyPermittedMeans →
+    (n.clerkImmediatelyNotifiesPersonRequiringService ∧
+     n.notificationRecipientIdentity = n.personRequiringServiceIdentity))
+
 end DomesticViolenceAct
