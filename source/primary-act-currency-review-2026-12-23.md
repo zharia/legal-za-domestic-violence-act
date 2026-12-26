@@ -50,3 +50,16 @@ The 17 April 2026 notice GN R.7372, GG 54519, amends regulation 1(1) of the Dome
 - [Department of Justice — Ministerial replies, 3 December 2025](https://justice.gov.za/m_speeches/2025/20251203-Oral-Replies-Min.html).
 - [Department of Justice — Deputy Minister's speech, 29 September 2026](https://www.justice.gov.za/m_speeches/2026/20260929-Violence-Against-Women-DMin.html).
 - GN R.7372, GG 54519, 17 April 2026: `source/primary-source-instrument-manifest.md`.
+
+
+## 6. Bounded official-source refresh — 26 December 2026
+
+A further targeted currency check was performed against the official South African Government and Department of Justice indexes:
+
+- The [South African Government DVA Act record](https://www.gov.za/documents/domestic-violence-act) still identifies the same five principal-Act amending Acts: Acts 55/2003, 31/2008, 1/2011, 14/2021 and 15/2023. No additional principal-Act amending Act was listed.
+- The [Department of Justice Acts-administered index](https://www.justice.gov.za/legislation/acts/acts_full.html) continues to list Act 14/2021 as the amendment under the Domestic Violence Act entry; it does not list a later DVA amending Act.
+- The [DOJ consolidated Act PDF](https://justice.gov.za/legislation/acts/1998-116.pdf) continues to state that it is updated to GG 48419 (14 April 2023). The 3 April 2024 s 17(1)(d) change therefore remains separately sourced to Act 15/2023.
+- The [DOJ 2025 notices index](https://www.justice.gov.za/legislation/notices/notice2025.html) identifies GN R.5966, GG 52228 (7 March 2025), as an amendment to Regulation 7/Form 6. The [17 April 2026 GN R.7372 notice](https://www.gov.za/sites/default/files/gcis_document/202604/54519rg11932gon7372.pdf) amends regulation 1(1) of the 2022 Regulations. Both are delegated-instrument amendments under s 19, not amendments to Act 116/1998.
+- The 29 September 2026 Deputy Minister's general statement that the Amendment Act has been operationalised does not identify a s 6A commencement proclamation. The 2026/27 DOJ performance plan still describes the integrated repository as a planned rollout. Neither is a substitute for a commencement instrument. No later s 6A commencement proclamation was located in this bounded refresh.
+
+**Disposition:** no sixth principal-Act amending Act was identified in this refresh. The known five-Act corpus remains the bounded source set; the 2025 and 2026 delegated-instrument amendments remain in the Regulations workstream. Section 6A remains enacted but without verified commencement evidence. This is not universal absence proof.
