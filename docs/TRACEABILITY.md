@@ -3206,3 +3206,6 @@ s 5B(11)(a): source-linked Form 19/Form 22 scenarios now cover all four decision
 
 
 s 5B(11)(a) Form 19/Form 22 source-linked four-outcome matrix accepted by exact-head full CI `51871276907` (`76e2412b31caf4f2e5ae22130c2b435ad13198c5`), including the negative unreasoned-Form-22-refusal regression. Response-clock consequence increment is separately pending CI `51871488544`.
+
+
+s 5B(11)(a) response-clock consequences accepted by exact-head full CI `51871488544` (`188fe55f5f34444937432232938e3929a5f5a2c9`): refused/ungranted extension does not defer the five-ordinary-court-day threshold; late non-furnishing after completed service, absent cancellation and granted extension, satisfies the failure predicate.
