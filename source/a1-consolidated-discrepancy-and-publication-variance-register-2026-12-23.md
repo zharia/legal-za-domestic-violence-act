@@ -105,3 +105,8 @@ The current Act-to-source crosswalk is `a1-current-act-to-source-register-crossw
 ## U-053 operative-text disposition (24 December 2026)
 
 The Act 14/2021 Gazette clearly retains “stalking” in harassment para (a)(i), while deleting the standalone definition and separate domestic-violence list item. The DOJ consolidated omission is a secondary-publication variance, not an enacted amendment. U-053 is closed for controlling-text selection; continue to monitor for a later promulgated correction. See `source/u-053-stalking-harassment-disposition-2026-12-24.md`. The existing Lean mechanism and regressions are aligned. A1 remains open for B1 nested-unit reconciliation and independent review.
+
+
+## U-081 disposition — 26 December 2026
+
+The unsupported pending-at-commencement prerequisite has been removed from the Section 21(2) text-level model. The predicate now follows the enacted trigger (predecessor-Act origin) for applications, instituted proceedings and granted interdicts. The pending flag remains contextual evidence only. U-081 is closed as a model-boundary/source-fidelity defect; case-specific transitional consequences remain for independent South African legal review.
