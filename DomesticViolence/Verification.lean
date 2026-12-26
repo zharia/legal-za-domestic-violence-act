@@ -35999,6 +35999,13 @@ example : ¬ Regulation26Form34ContentCompliant
       lostOrDestroyedCircumstancesRecorded := False } := by
   simp [Regulation26Form34ContentCompliant, regulation26ValidForm34Content]
 
+/-- A completed-warrant branch may still carry additional
+circumstances; the form does not prohibit such information. -/
+example : Regulation26Form34ContentCompliant
+    { regulation26ValidForm34Content with
+      lostOrDestroyedCircumstancesRecorded := True } := by
+  simp [Regulation26Form34ContentCompliant, regulation26ValidForm34Content]
+
 example : ¬ Regulation26FurtherWarrantJoinCompliant
     { regulation26ValidFurtherWarrantJoin with
       warrant := { regulation26ValidFurtherWarrantJoin.warrant with
