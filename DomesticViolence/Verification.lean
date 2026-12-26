@@ -18489,7 +18489,7 @@ by the actor selected in the order, and a delegate must be authorised. -/
 example : Regulation10Form10OrderCompliant
     regulation10ValidForm10Order := by
   simp [Regulation10Form10OrderCompliant, Regulation10ExpiryReportCompliant, regulation10ValidForm10Order,
-    RegulationDateOnOrAfter] <;> decide
+    RegulationDateOnOrAfter, RegulationDateBefore] <;> decide
 
 example : Regulation10Form10OrderCompliant
     { regulation10ValidForm10Order with
@@ -18497,7 +18497,7 @@ example : Regulation10Form10OrderCompliant
       expiryReportSubmitterIdentity := 123
       delegateAuthorisedByStationCommander := True } := by
   simp [Regulation10Form10OrderCompliant, Regulation10ExpiryReportCompliant, regulation10ValidForm10Order,
-    RegulationDateOnOrAfter] <;> decide
+    RegulationDateOnOrAfter, RegulationDateBefore] <;> decide
 
 /-- A station-commander report cannot be attributed to a different person. -/
 example : ¬ Regulation10Form10OrderCompliant
@@ -38818,7 +38818,8 @@ theorem section5BFailureToFurnishForm18ResponseSourceLinked :
     section5BFailureToFurnishForm18ResponseSource,
     regulation16ValidFilingJoin, regulation16ValidProviderAffidavit,
     Regulation16FilingJoinCompliant, Regulation16Compliant,
-    Regulation16FilingIdentityLinked, section5BFailureToFurnishForm18ResponseSource,
+    Regulation16Form18ContentCompliant, Regulation16FilingIdentityLinked,
+    regulation16ValidForm18Content, section5BFailureToFurnishForm18ResponseSource,
     section5BCalendarFixture, hValid]
 
 
