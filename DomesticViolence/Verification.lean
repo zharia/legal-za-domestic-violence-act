@@ -13536,6 +13536,7 @@ def regulation32Form42RefusalFixture : Regulation32Form42 :=
 
 def regulation32Form42LinkFixture : Regulation32Form42OrderLink :=
   { originatingServiceEventIdentity := 80
+    requestFailedServiceEventIdentity := 80
     originatingApplicationNumber := 7
     requestApplicationNumber := 7
     orderApplicationNumber := 7
@@ -40192,6 +40193,18 @@ example : ¬ Regulation32NonServiceRoutingCompliant
       newServiceAreaDestination := none } := by
   simp [Regulation32NonServiceRoutingCompliant,
     regulation32NonServiceRoutingFixture]
+
+
+
+
+/-- Form 42 must arise from the same failed-service event as the Form 41
+request, not merely from the same case number and intended recipient. -/
+example : ¬ Regulation32Form42OrderLinkedCompliant
+    { regulation32Form42LinkFixture with
+      requestFailedServiceEventIdentity := 81 } := by
+  simp [Regulation32Form42OrderLinkedCompliant, Regulation32Form41Compliant,
+    Regulation32Form42Compliant, regulation32Form42LinkFixture,
+    regulation32Form41Fixture, regulation32Form42GrantFixture]
 
 
 end DomesticViolenceAct
