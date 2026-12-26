@@ -3808,3 +3808,9 @@ Add a source-evidence layer that separately identifies the Form 34 affidavit and
 
 
 - [x] Exact-head full CI for s 5B(1)(b) application/direction source provenance: `51873023892` passed at `8494663a16d2355225cd18d23d0ade8689e6481b`.
+
+
+- [x] Exact-head full CI for composite Form 24 and Form 25/Form 26 source links: `51873233200` passed at `ee76a47f2b419e78ef37ea2c841fe502f72fd5a3`.
+- [x] Add nonzero source transaction identity requirements for Form 24/25/26 records.
+- [x] Add Form 24/25/26 source-document and deponent substitution regressions.
+- [ ] Exact-head CI for source identity/deponent hardening head `705d4027d8c46bf7d17bb4e2f838625ffc82f0e8`.
