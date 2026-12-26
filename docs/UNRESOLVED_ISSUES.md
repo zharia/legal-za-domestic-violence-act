@@ -1996,3 +1996,8 @@ U-028 now includes a source-linked refused-extension scenario: Form 19 filing, F
 
 
 U-028 now includes source-linked Form 19/Form 22 scenarios for all four decision outcomes: extension granted, extension refused, cancellation granted and cancellation refused. Granted cancellation requires a permitted ground; refusal is not treated as cancellation. Exact-head CI pending for `72671015ee93e0ff7cd050d6be9f79a52a20f812`.
+
+
+### U-028 — s 5B(11)(a) Form 19/Form 22 outcome verification
+
+The four outcome scenarios have been implemented, but are not accepted pending CI. The initial runs found proof defects in outcome-join pairing and in the Regulation 19 refusal fixture: an unsuccessful Form 22 outcome must carry recorded reasons. The join pairing was corrected at `072d9bd4e8efdcd132b45f469d36bc122fb41535`, with exact-head run `51870821616` in progress at last inspection. A negative regression for an unreasoned unsuccessful outcome was added at `fc3434f8188925e5fce1cdf4f6ae7d3f75a7ceaf`; exact-head CI pending. Do not close this item until both exact-head checks pass.
