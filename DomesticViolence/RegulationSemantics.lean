@@ -1389,7 +1389,6 @@ structure Regulation24ExtendedDateNotice where
   form40NonServiceReturnCompleted : Prop
   form41AlternativeServiceRequestCompleted : Prop
   clerkApproachesCourtForAlternativeService : Prop
-  forms40And41CapturedOnICMSAndRepositoryAfterService : Prop
 
 def Regulation24FormsRequired (n : Regulation24ExtendedDateNotice) : Prop :=
   n.interimOrderExtendedOrDischarged ∨ n.interimOrderExtended
@@ -1411,8 +1410,7 @@ def Regulation24Compliant (n : Regulation24ExtendedDateNotice) : Prop :=
     (Regulation24FormsRequired n ∧
      n.form40NonServiceReturnCompleted ∧
      n.form41AlternativeServiceRequestCompleted ∧
-     n.clerkApproachesCourtForAlternativeService ∧
-     n.forms40And41CapturedOnICMSAndRepositoryAfterService))
+     n.clerkApproachesCourtForAlternativeService))
 
 /-- Documentary source packet for Regulation 24's alternative-service
 route. Form 40, Form 41, the requester's immediate notification and Form 42
