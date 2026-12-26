@@ -694,8 +694,8 @@ structure Regulation10Form10Order where
   memberSubmitsReturnByHandOrElectronically : Prop
   expiryReportSubmittedToCourtWithin48Hours : Prop
 
-def Regulation10Form10OrderCompliant (o : Regulation10Form10Order) : Prop :=
-  RegulationDateOnOrAfter o.orderValidUntilDate o.orderServiceDate ∧
+def Regulation10ExpiryReportCompliant
+    (o : Regulation10Form10Order) : Prop :=
   0 < o.expiryReportIdentity ∧
   0 < o.expiryReportSubmitterIdentity ∧
   0 < o.stationCommanderIdentity ∧
@@ -704,7 +704,14 @@ def Regulation10Form10OrderCompliant (o : Regulation10Form10Order) : Prop :=
   (match o.expiryReportActor with
    | .stationCommander =>
        o.expiryReportSubmitterIdentity = o.stationCommanderIdentity
-   | .delegate => o.delegateAuthorisedByStationCommander) ∧
+   | .delegate => o.delegateAuthorisedByStationCommander)
+
+/-- Form 10's expiry report is distinct from Form 11: it is filed by the
+station commander or an authorised delegate with the court within 48 hours
+after expiry of the order. -/
+def Regulation10Form10OrderCompliant (o : Regulation10Form10Order) : Prop :=
+  RegulationDateOnOrAfter o.orderValidUntilDate o.orderServiceDate ∧
+  Regulation10ExpiryReportCompliant o ∧
   o.protectionOrderAlreadyGranted ∧
   o.complainantAndRespondentShareSameResidence ∧
   o.complainantAppliedForSafetyMonitoringNotice ∧
