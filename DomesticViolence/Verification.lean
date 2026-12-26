@@ -13769,6 +13769,15 @@ example : ¬ Regulation32ElectronicServiceEventCompliant
   simp [Regulation32ElectronicServiceEventCompliant,
     regulation32ElectronicServiceEventFixture]
 
+
+/-- Police assistance is only available to a person authorised to effect the
+service contemplated in Regulation 32(1). -/
+example : ¬ Regulation32PoliceAssistanceCompliant
+    { regulation32PoliceAssistanceFixture with
+      serverAuthorisedUnderRegulation32_1 := False } := by
+  simp [Regulation32PoliceAssistanceCompliant,
+    regulation32PoliceAssistanceFixture]
+
 end DomesticViolenceAct
 
 
