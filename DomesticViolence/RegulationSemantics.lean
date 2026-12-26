@@ -5122,6 +5122,77 @@ def Regulation20ChallengeFilingJoinCompliant
   Regulation20ChallengeFilingIdentityLinked j
 
 
+/-- Documentary provenance for the Form 24 challenge and its supporting
+affidavit. Challenge identity and affidavit identity are separate: the
+challenge form must not be treated as the affidavit artifact. -/
+structure Regulation20ChallengeFilingSourceEvidence where
+  challengeSourceDocumentIdentity : Nat
+  challengeSourceDocumentIdentityInCourtFile : Nat
+  challengeArtifactIdentity : Nat
+  challengeArtifactIdentityInCourtFile : Nat
+  challengeArtifactIdentityInCapture : Nat
+  challengeIdentity : Nat
+  challengeIdentityInCourtFile : Nat
+  challengeAffidavitSourceDocumentIdentity : Nat
+  challengeAffidavitSourceDocumentIdentityInCourtFile : Nat
+  challengeAffidavitArtifactIdentity : Nat
+  challengeAffidavitArtifactIdentityInCourtFile : Nat
+  challengeAffidavitArtifactIdentityInCapture : Nat
+  challengeAffidavitIdentity : Nat
+  challengeAffidavitIdentityInCourtFile : Nat
+  removalOrderIdentity : Nat
+  removalOrderServiceEventIdentity : Nat
+  providerIdentity : Nat
+  caseReference : String
+  deponentIdentity : Nat
+  challengeSourceOriginRecorded : Prop
+  challengeAuthenticityAssessmentRecorded : Prop
+  challengeArtifactMatchesCourtFile : Prop
+  challengeAffidavitSourceOriginRecorded : Prop
+  challengeAffidavitAuthenticityAssessmentRecorded : Prop
+  challengeAffidavitArtifactMatchesCourtFile : Prop
+
+/-- Both Form 24 instruments must have their own source-document and
+artifact continuity, and must resolve to the same order, originating service
+event, provider, case, challenge and affidavit deponent. -/
+def Regulation20ChallengeFilingSourceEvidenceLinked
+    (join : Regulation20ChallengeFilingJoin)
+    (source : Regulation20ChallengeFilingSourceEvidence) : Prop :=
+  Regulation20ChallengeFilingJoinCompliant join ∧
+  0 < source.challengeSourceDocumentIdentity ∧
+  source.challengeSourceDocumentIdentity =
+    source.challengeSourceDocumentIdentityInCourtFile ∧
+  0 < source.challengeArtifactIdentity ∧
+  source.challengeArtifactIdentity = source.challengeArtifactIdentityInCourtFile ∧
+  source.challengeArtifactIdentity = source.challengeArtifactIdentityInCapture ∧
+  source.challengeIdentity = join.identityLink.challengeIdentity ∧
+  source.challengeIdentity = source.challengeIdentityInCourtFile ∧
+  0 < source.challengeAffidavitSourceDocumentIdentity ∧
+  source.challengeAffidavitSourceDocumentIdentity =
+    source.challengeAffidavitSourceDocumentIdentityInCourtFile ∧
+  0 < source.challengeAffidavitArtifactIdentity ∧
+  source.challengeAffidavitArtifactIdentity =
+    source.challengeAffidavitArtifactIdentityInCourtFile ∧
+  source.challengeAffidavitArtifactIdentity =
+    source.challengeAffidavitArtifactIdentityInCapture ∧
+  source.challengeAffidavitIdentity =
+    join.identityLink.challengeAffidavitIdentity ∧
+  source.challengeAffidavitIdentity =
+    source.challengeAffidavitIdentityInCourtFile ∧
+  source.removalOrderIdentity = join.identityLink.removalOrderIdentity ∧
+  source.removalOrderServiceEventIdentity =
+    join.identityLink.removalOrderServiceEventIdentity ∧
+  source.providerIdentity = join.identityLink.providerIdentityInChallenge ∧
+  source.caseReference = join.identityLink.caseReferenceInChallenge ∧
+  source.deponentIdentity =
+    join.identityLink.challengeAffidavitDeponentIdentity ∧
+  source.challengeSourceOriginRecorded ∧
+  source.challengeAuthenticityAssessmentRecorded ∧
+  source.challengeArtifactMatchesCourtFile ∧
+  source.challengeAffidavitSourceOriginRecorded ∧
+  source.challengeAffidavitAuthenticityAssessmentRecorded ∧
+  source.challengeAffidavitArtifactMatchesCourtFile
+
 /-- Form 25/26 details are separate from the service and filing mechanics.
 Unlike Form 20/21, the Form 25/26 forms are not marked confidential in the
 prescribed annexure; no confidentiality condition is imported here. -/
