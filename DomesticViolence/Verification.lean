@@ -17814,6 +17814,7 @@ example : ¬ Regulation4Compliant
         decisionMaker := .functionary
         beliefOnReasonableGrounds := False
         suspicionOnReasonableGrounds := True }
+        functionaryIdentity := none
         potentialComplainantProtectedClass := none
         reportPrepared := True
         reportSubmitted := True
