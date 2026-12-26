@@ -7872,3 +7872,12 @@ The next source-order increment has been reframed against the current repository
 Audited Regulation 32(1)–(18) against GN R.3289, printed pp. 19–21, and Forms 40–42, printed pp. 94–96. The source audit identifies the specific residuals: Form 40's application/direction identifiers, distinct hand/electronic/non-service declarations, server particulars, refusal handling and transmission report; Form 41's requester capacity, target party, proposed method and success reasons; Form 42's refusal/grant distinction, court findings and concrete authorised terms. It also records the finer filing-channel distinction in Regulation 32(10), event/artifact identity joins and the limits of the existing Boolean predicates.
 
 Source note: [Regulation 32 Forms 40–42 field-level audit](../source/regulation-32-forms40-42-field-audit-2026-12-26.md). This is an audit milestone, not a claim that the field-level Lean refinement or Regulation 32 is complete. Next implementation: add the Form 40 field model and service-event identity join, then Form 41/42 records and positive/negative regressions. Exact-head CI for this new implementation is not yet claimed.
+
+
+### Form 40 — first field-level Lean increment — 26 December 2026
+
+Added `Regulation32Form40` and `Regulation32Form40Compliant` to `DomesticViolence/RegulationSemantics.lean`. The predicate distinguishes hand-service, electronic-sending and non-service declarations and applies branch-specific requirements: hand address/document/recipient fields and refusal disposition; electronic destination/document/transmission-verification fields; non-service reason. Common application/direction, server identity/employment, declaration and execution particulars are also represented.
+
+Added `Regulation32Form40EventLink` to bind the return to the originating service event, document and intended recipient, with a required actual recipient identity on the hand-service branch. Added executable positive regressions and negative regressions for omitted refusal disposition, omitted electronic transmission verification, mismatched service-event identity and mismatched intended recipient.
+
+The Lean build was triggered on `main` at `fcf7f5c4e60a8000f23dc9ececd71469752bfe1c` (Actions run [51940153567](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51940153567)). At the time of this entry the run was in progress; this increment is **not yet CI-verified**. Next: resolve any build findings, then add Form 41 and Form 42 typed models and their negative regressions.
