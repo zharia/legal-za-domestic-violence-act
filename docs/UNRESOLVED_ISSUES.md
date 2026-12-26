@@ -2028,3 +2028,6 @@ Regulation 20 Form 25/Form 26 source provenance is accepted by exact-head full C
 
 
 Form 24 source-document/artifact provenance is accepted by exact-head full CI `51872513065`. The s 5B(1)(b) application/direction source link has now been extended to carry s 4 application, Form 16 direction and application-affidavit source documents/artifacts and their source-origin/authenticity/record-match propositions; negative artifact substitutions are added at `996b4fe8a93afa09ae5a59d1b7ac4c89c1f29fce`, exact-head CI pending.
+
+
+Form 16 source provenance was refined to keep the legal direction identity distinct from its source artifact identity; the former links to the prescribed-direction record and the latter to the artifact court-record copy. Negative substitution coverage added. Corrected head `8494663a16d2355225cd18d23d0ade8689e6481b`; exact-head CI pending.
