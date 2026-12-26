@@ -13526,7 +13526,7 @@ def regulation32Form42GrantFixture : Regulation32Form42 :=
     necessityOrExpediencyFinding := True
     outcome := .authorised
     authorisedMannerIdentity := some 71
-    magistrateIdentityRecorded := True
+    magistrateSignatureRecorded := True
     orderDateRecorded := True }
 
 def regulation32Form42RefusalFixture : Regulation32Form42 :=
@@ -40233,6 +40233,16 @@ example : ¬ Regulation32Form41Compliant
       likelySuccessReasonsRecorded := False
       courtDeterminedMannerRequested := False } := by
   simp [Regulation32Form41Compliant, regulation32Form41Fixture]
+
+
+
+
+/-- Form 42 requires the magistrate's signature, not merely an assertion
+that a magistrate identity is known. -/
+example : ¬ Regulation32Form42Compliant
+    { regulation32Form42GrantFixture with
+      magistrateSignatureRecorded := False } := by
+  simp [Regulation32Form42Compliant, regulation32Form42GrantFixture]
 
 
 end DomesticViolenceAct
