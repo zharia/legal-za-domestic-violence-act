@@ -13455,8 +13455,8 @@ def regulation32Form40EventFixture : Regulation32Form40EventLink :=
     returnFilerIdentity := 41
     documentIdentity := 20
     returnDocumentIdentity := 20
-    intendedRecipientIdentity := 30
-    returnIntendedRecipientIdentity := 30
+    intendedRecipientIdentity := 60
+    returnIntendedRecipientIdentity := 60
     actualRecipientIdentity := some 40
     form := regulation32Form40Fixture }
 
@@ -13573,15 +13573,32 @@ example : ¬ Regulation32Form41Compliant
   simp [Regulation32Form41Compliant, regulation32Form41Fixture]
 
 /-- A Form 41 must identify the same person as the failed service event. -/
+def regulation32Form41EventFixture : Regulation32Form41EventLink :=
+  { failedServiceEventIdentity := 10
+    form40Return := regulation32Form40EventFixture
+    formApplicationNumber := 7
+    underlyingApplicationNumber := 7
+    intendedRecipientIdentity := 60
+    formPersonToBeServedIdentity := 60
+    form := regulation32Form41Fixture }
+
+example : Regulation32Form41EventLinkedCompliant
+    regulation32Form41EventFixture := by
+  simp [Regulation32Form41EventLinkedCompliant,
+    Regulation32Form40EventLinkedCompliant, Regulation32Form40Compliant,
+    IsRegulation32ReturnFiler, Regulation32Form41Compliant,
+    regulation32Form41EventFixture, regulation32Form40EventFixture,
+    regulation32Form40Fixture, regulation32Form41Fixture]
+
+/-- A Form 41 request cannot be linked to a different failed-service event
+than the Form 40 return which records the failed attempt. -/
 example : ¬ Regulation32Form41EventLinkedCompliant
-    { failedServiceEventIdentity := 80
-      formApplicationNumber := 7
-      underlyingApplicationNumber := 7
-      intendedRecipientIdentity := 60
-      formPersonToBeServedIdentity := 61
-      form := regulation32Form41Fixture } := by
-  simp [Regulation32Form41EventLinkedCompliant, Regulation32Form41Compliant,
-    regulation32Form41Fixture]
+    { regulation32Form41EventFixture with failedServiceEventIdentity := 11 } := by
+  simp [Regulation32Form41EventLinkedCompliant,
+    Regulation32Form40EventLinkedCompliant, Regulation32Form40Compliant,
+    IsRegulation32ReturnFiler, Regulation32Form41Compliant,
+    regulation32Form41EventFixture, regulation32Form40EventFixture,
+    regulation32Form40Fixture, regulation32Form41Fixture]
 
 /-- A grant without concrete authorised terms is not a complete Form 42. -/
 example : ¬ Regulation32Form42Compliant
