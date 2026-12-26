@@ -3794,3 +3794,8 @@ Add a source-evidence layer that separately identifies the Form 34 affidavit and
 - [x] Extend s 5B(1)(b) source link with s 4 application, Form 16 direction and application-affidavit source documents/artifacts and provenance propositions.
 - [x] Add negative s 4 application-artifact and Form 16 direction-artifact substitutions.
 - [ ] Exact-head CI for s 5B(1)(b) source provenance head `996b4fe8a93afa09ae5a59d1b7ac4c89c1f29fce`.
+
+
+- [x] Separate Form 16 direction instrument identity from its source artifact identity; bind each to its own court-record copy.
+- [x] Add negative Form 16 direction instrument-identity substitution test.
+- [ ] Exact-head CI for corrected s 5B(1)(b) source link `8494663a16d2355225cd18d23d0ade8689e6481b`.
