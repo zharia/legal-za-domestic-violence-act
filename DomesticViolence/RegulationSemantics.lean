@@ -2046,6 +2046,9 @@ structure Regulation27BreachIdentityLink where
   complainantIdentity : Nat
   complainantIdentityInAffidavit : Nat
   complainantIdentityInPoliceReport : Nat
+  affidavitDeponentIdentity : Nat
+  affidavitDeponentIdentityInForm35 : Nat
+  affidavitDeponentIdentityInPoliceReceipt : Nat
   respondentIdentity : Nat
   respondentIdentityInAffidavit : Nat
   respondentIdentityInProtectionOrder : Nat
@@ -2072,6 +2075,9 @@ def Regulation27BreachIdentityLinked (j : Regulation27BreachReportJoin) : Prop :
   l.warrantIdentity = l.warrantIdentityInPoliceBundle ∧
   l.complainantIdentity = l.complainantIdentityInAffidavit ∧
   l.complainantIdentity = l.complainantIdentityInPoliceReport ∧
+  l.affidavitDeponentIdentity = l.complainantIdentity ∧
+  l.affidavitDeponentIdentity = l.affidavitDeponentIdentityInForm35 ∧
+  l.affidavitDeponentIdentity = l.affidavitDeponentIdentityInPoliceReceipt ∧
   l.respondentIdentity = l.respondentIdentityInAffidavit ∧
   l.respondentIdentity = l.respondentIdentityInProtectionOrder ∧
   l.breachedTermIdentity = l.breachedTermIdentityInAffidavit ∧
@@ -2117,6 +2123,9 @@ structure Regulation27BreachSourceEvidence where
   complainantIdentity : Nat
   complainantIdentityInAffidavit : Nat
   complainantIdentityInPoliceReport : Nat
+  deponentIdentity : Nat
+  deponentIdentityInForm35 : Nat
+  deponentIdentityInPoliceReceipt : Nat
   respondentIdentity : Nat
   respondentIdentityInAffidavit : Nat
   respondentIdentityInProtectionOrder : Nat
@@ -2172,6 +2181,11 @@ def Regulation27BreachSourceEvidenceLinked
   source.complainantIdentity = join.identityLink.complainantIdentity ∧
   source.complainantIdentity = source.complainantIdentityInAffidavit ∧
   source.complainantIdentity = source.complainantIdentityInPoliceReport ∧
+  0 < source.deponentIdentity ∧
+  source.deponentIdentity = join.identityLink.affidavitDeponentIdentity ∧
+  source.deponentIdentity = source.complainantIdentity ∧
+  source.deponentIdentity = source.deponentIdentityInForm35 ∧
+  source.deponentIdentity = source.deponentIdentityInPoliceReceipt ∧
   0 < source.respondentIdentity ∧
   source.respondentIdentity = join.identityLink.respondentIdentity ∧
   source.respondentIdentity = source.respondentIdentityInAffidavit ∧
