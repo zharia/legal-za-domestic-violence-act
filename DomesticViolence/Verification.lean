@@ -13424,7 +13424,7 @@ example : Regulation24AlternativeServiceTimingAndSourceLinked
       Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
       LikelihoodAssessment.ServiceRequesterDetermined,
       IsRegulation32HandServiceActor, regulation24ValidAlternativeJoin,
-      regulation24ValidAlternativeNotice, regulation24Extended,
+ regulation24Extended,
       regulation24DischargeOnly, regulation24NoChange,
       regulation24ValidAlternativeFacts,
       regulation23ValidAlternativeNonServiceReturn,
@@ -13434,7 +13434,7 @@ example : Regulation24AlternativeServiceTimingAndSourceLinked
   refine ⟨by simp [Regulation24Subreg45CaptureTimingCompliant,
       regulation24PartialServiceCaptureTiming],
     by simp [regulation24ValidAlternativeJoin,
-      regulation24ValidAlternativeNotice],
+      regulation24ValidAlternativeJoin],
     by simp [regulation24PartialServiceCaptureTiming],
     ?_⟩
   intro evidence hEvidence
@@ -13489,7 +13489,7 @@ example : Regulation24PartialServiceAndAlternativeSourceLinked
       Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
       LikelihoodAssessment.ServiceRequesterDetermined,
       IsRegulation32HandServiceActor, regulation24ValidAlternativeJoin,
-      regulation24ValidAlternativeNotice, regulation24Extended,
+ regulation24Extended,
       regulation24DischargeOnly, regulation24NoChange,
       regulation24ValidAlternativeFacts,
       regulation23ValidAlternativeNonServiceReturn,
