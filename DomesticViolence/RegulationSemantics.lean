@@ -761,6 +761,7 @@ structure Regulation10IdentityLink where
   noticeIdentity : Nat
   form10OrderNoticeIdentity : Nat
   form10ReturnNoticeIdentity : Nat
+  stationCommanderIdentity : Nat
   noticeServedOnStationCommanderIdentity : Nat
   noticeAssignedToMemberIdentity : Nat
   noticeSubmittedForRespondentServiceIdentity : Nat
@@ -843,6 +844,7 @@ def Regulation10IdentityLinked
   l.noticeIdentity = l.form10OrderNoticeIdentity ∧
   l.noticeIdentity = l.form10ReturnNoticeIdentity ∧
   l.noticeIdentity = l.noticeServedOnStationCommanderIdentity ∧
+  l.stationCommanderIdentity = w.form10Order.stationCommanderIdentity ∧
   l.noticeIdentity = l.noticeAssignedToMemberIdentity ∧
   l.noticeIdentity = l.noticeSubmittedForRespondentServiceIdentity ∧
   l.noticeIdentity = l.form11NoticeIdentity
