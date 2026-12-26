@@ -7993,3 +7993,8 @@ The event-linked amended-document model and its listed/unlisted-document regress
 The identity-bound electronic-service event and its section 13(1)(b), delivery-proof, return and original/no-certification regressions passed the full workflow on commit `c6e6b37e2c553060c593b3023bf1181314d65d25`: run [51941891671](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51941891671) completed successfully, including model inventory.
 
 The follow-on Regulation 32(3) refinement now also requires that the requesting server be authorised under Regulation 32(1), not merely non-SAPS with resistance anticipated. Its exact-head run [51942002841](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51942002841) was in progress after the pinned Lean build passed; the latest README/progress documentation updates are queued separately.
+
+
+### Regulation 32(3) — replace eligibility flag with typed actor — 26 December 2026
+
+Strengthened the police-assistance model again: rather than trusting a Boolean `serverAuthorisedUnderRegulation32_1`, the event now carries a `Regulation32ServiceActor` and derives eligibility from the actual Regulation 32(1) actor predicate. The request still requires a non-SAPS server, resistance encountered or reasonably anticipated, and an identified police member. The regression rejects an otherwise-authorised actor outside the Regulation 32(1) set. This avoids an unsupported caller-supplied assertion of statutory authority. Exact-head CI is pending on commit `27bfceb579853181a6e799678607bd005d54d80d`.
