@@ -2706,7 +2706,7 @@ structure Regulation27Form35Content where
   commissionerFullNamesRecorded : Prop
   commissionerDesignationRecorded : Prop
   commissionerAppointmentAreaRecorded : Prop
-  commissionerWorkAddressRecorded : Prop
+  commissionerBusinessAddressRecorded : Prop
 
 def Regulation27Form35ContentCompliant
     (f : Regulation27Form35Content) : Prop :=
@@ -2752,7 +2752,7 @@ def Regulation27Form35ContentCompliant
   f.commissionerFullNamesRecorded ∧
   f.commissionerDesignationRecorded ∧
   f.commissionerAppointmentAreaRecorded ∧
-  f.commissionerWorkAddressRecorded
+  f.commissionerBusinessAddressRecorded
 
 /-- Regulation 27(1)–(3): Form 35, precise breach particulars and the
 complainant's police-report bundle. The affidavit itself is handed to police;
