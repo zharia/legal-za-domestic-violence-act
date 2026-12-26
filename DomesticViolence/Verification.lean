@@ -13486,6 +13486,105 @@ example : ¬ Regulation32Form40EventLinkedCompliant
       returnIntendedRecipientIdentity := 31 } := by
   decide
 
+
+/-! Regulation 32 / Forms 41–42: requester, target and court-order regressions. -/
+
+def regulation32Form41Fixture : Regulation32Form41 :=
+  { applicationNumber := 7
+    courtDistrictRecorded := True
+    courtPlaceRecorded := True
+    applicantNameRecorded := True
+    applicantIdentityRecorded := True
+    respondentNameRecorded := True
+    respondentIdentityRecorded := True
+    requesterIdentity := 50
+    requesterCapacity := .complainant
+    personToBeServedIdentity := 60
+    proposedMannerIdentity := 70
+    likelySuccessReasonsRecorded := True
+    courtDeterminedMannerRequested := False
+    placeAndDateRecorded := True
+    requesterSignatureRecorded := True }
+
+def regulation32Form42GrantFixture : Regulation32Form42 :=
+  { applicationNumber := 7
+    courtDistrictRecorded := True
+    courtPlaceRecorded := True
+    applicantNameRecorded := True
+    applicantIdentityRecorded := True
+    respondentNameRecorded := True
+    respondentIdentityRecorded := True
+    prescribedServiceCannotBeEffectedFinding := True
+    necessityOrExpediencyFinding := True
+    outcome := .authorised
+    authorisedMannerIdentity := some 71
+    magistrateIdentityRecorded := True
+    orderDateRecorded := True }
+
+def regulation32Form42RefusalFixture : Regulation32Form42 :=
+  { regulation32Form42GrantFixture with
+    outcome := .refused
+    authorisedMannerIdentity := none }
+
+def regulation32Form42LinkFixture : Regulation32Form42OrderLink :=
+  { originatingServiceEventIdentity := 80
+    originatingApplicationNumber := 7
+    requestApplicationNumber := 7
+    orderApplicationNumber := 7
+    intendedRecipientIdentity := 60
+    requestTargetIdentity := 60
+    orderRespondentIdentity := 60
+    request := regulation32Form41Fixture
+    order := regulation32Form42GrantFixture }
+
+example : Regulation32Form41Compliant regulation32Form41Fixture := by
+  decide
+
+example : Regulation32Form42Compliant regulation32Form42GrantFixture := by
+  decide
+
+example : Regulation32Form42Compliant regulation32Form42RefusalFixture := by
+  decide
+
+example : Regulation32Form42OrderLinkedCompliant
+    regulation32Form42LinkFixture := by
+  decide
+
+/-- A Form 41 without reasons why the proposed manner is likely to succeed
+is incomplete. -/
+example : ¬ Regulation32Form41Compliant
+    { regulation32Form41Fixture with
+      likelySuccessReasonsRecorded := False } := by
+  decide
+
+/-- A Form 41 must identify the same person as the failed service event. -/
+example : ¬ Regulation32Form41EventLinkedCompliant
+    { failedServiceEventIdentity := 80
+      formApplicationNumber := 7
+      underlyingApplicationNumber := 7
+      intendedRecipientIdentity := 60
+      formPersonToBeServedIdentity := 61
+      form := regulation32Form41Fixture } := by
+  decide
+
+/-- A grant without concrete authorised terms is not a complete Form 42. -/
+example : ¬ Regulation32Form42Compliant
+    { regulation32Form42GrantFixture with
+      authorisedMannerIdentity := none } := by
+  decide
+
+/-- A refusal must not be represented as if it authorised a service method. -/
+example : ¬ Regulation32Form42Compliant
+    { regulation32Form42RefusalFixture with
+      authorisedMannerIdentity := some 71 } := by
+  decide
+
+/-- The order must remain attached to the application and intended respondent
+identified in the Form 41 request. -/
+example : ¬ Regulation32Form42OrderLinkedCompliant
+    { regulation32Form42LinkFixture with orderApplicationNumber := 8 } := by
+  decide
+
 end DomesticViolenceAct
 
 
