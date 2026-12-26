@@ -14055,6 +14055,7 @@ def regulation32NonServiceRoutingFixture : Regulation32NonServiceRoutingEvent :=
     handServiceRequired := True
     respondentCannotBeLocatedOrMovedToOtherServiceArea := True
     returnRecordsCannotLocateOrMoved := True
+    returnReceivedByClerk := True
     clerkContactsPersonRequiringServiceForNewDetails := True
     newDetailsObtained := True
     newServiceAreaIdentity := some 144
@@ -14063,6 +14064,7 @@ def regulation32NonServiceRoutingFixture : Regulation32NonServiceRoutingEvent :=
     clerkSendsDocumentToCorrectArea := True
     personCannotBeServedByAnyPermittedMeans := True
     clerkImmediatelyNotifiesPersonRequiringService := True
+    notificationOccursAfterReturnReceipt := True
     notificationRecipientIdentity := 143 }
 
 example : Regulation32NonServiceRoutingCompliant
@@ -40159,6 +40161,25 @@ example : ¬ Regulation32PoliceAssistanceCompliant
   simp [Regulation32PoliceAssistanceCompliant,
     regulation32PoliceAssistanceFixture, IsRegulation32HandServiceActor]
 
+
+
+
+
+/-- The clerk cannot commence the new-details workflow before receiving the
+non-service return. -/
+example : ¬ Regulation32NonServiceRoutingCompliant
+    { regulation32NonServiceRoutingFixture with
+      returnReceivedByClerk := False } := by
+  simp [Regulation32NonServiceRoutingCompliant,
+    regulation32NonServiceRoutingFixture]
+
+/-- The immediate substituted-service notice follows receipt of the
+non-service return. -/
+example : ¬ Regulation32NonServiceRoutingCompliant
+    { regulation32NonServiceRoutingFixture with
+      notificationOccursAfterReturnReceipt := False } := by
+  simp [Regulation32NonServiceRoutingCompliant,
+    regulation32NonServiceRoutingFixture]
 
 
 end DomesticViolenceAct
