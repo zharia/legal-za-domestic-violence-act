@@ -20,3 +20,7 @@ The existing identity model preserves the respondent-area-to-station selection a
 ## Verification
 
 Added negative tests for omitted available station-commander email/fax, National Commissioner telephone, and clerk date. A positive test confirms that unavailable contact channels need not be fabricated. Code head 3d78f22c80f1e6a383e210ce2fa9bf74937b46fb; exact-head CI pending.
+
+### Positive identity integrity
+
+The Form 37 final-order notification workflow now rejects zero-valued canonical identities even when duplicated records agree. Positive checks cover the case, complainant, respondent, final order, station commander, police station, respondent-area basis, National Commissioner, clerk and Form 37. The existing area-relevant station-commander versus National Commissioner distinction remains. Exact-head CI pending.
