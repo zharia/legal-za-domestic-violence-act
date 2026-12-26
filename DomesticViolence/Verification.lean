@@ -17717,6 +17717,7 @@ example :
           decisionMaker := .functionary
           beliefOnReasonableGrounds := False
           suspicionOnReasonableGrounds := True }
+        functionaryIdentity := none
         potentialComplainantProtectedClass := some .child
 
         reportPrepared := True
@@ -17741,6 +17742,7 @@ example :
           decisionMaker := .functionary
           beliefOnReasonableGrounds := False
           suspicionOnReasonableGrounds := True }
+        functionaryIdentity := none
         potentialComplainantProtectedClass := some .child
 
         reportPrepared := True
