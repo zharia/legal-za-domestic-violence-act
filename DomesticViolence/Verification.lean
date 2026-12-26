@@ -13422,6 +13422,7 @@ def regulation32Form40Fixture : Regulation32Form40 :=
     socialMediaDestinationRecorded := True
     addressedPersonOrOrganisationRecorded := True
     serverFullNameRecorded := True
+    serverIdentity := 41
     serverIdentityNumberRecorded := True
     serverDesignationRecorded := True
     serverEmployerRecorded := True
@@ -13451,6 +13452,7 @@ def regulation32Form40EventFixture : Regulation32Form40EventLink :=
   { serviceEventIdentity := 10
     returnEventIdentity := 10
     returnFiler := .sheriff
+    returnFilerIdentity := 41
     documentIdentity := 20
     returnDocumentIdentity := 20
     intendedRecipientIdentity := 30
@@ -40260,6 +40262,17 @@ example : ¬ Regulation32Form40EventLinkedCompliant
 return-filer set. -/
 example : Regulation32Form40EventLinkedCompliant
     { regulation32Form40EventFixture with returnFiler := .sapsMember } := by
+  simp [Regulation32Form40EventLinkedCompliant,
+    Regulation32Form40Compliant, IsRegulation32ReturnFiler,
+    regulation32Form40EventFixture, regulation32Form40Fixture]
+
+
+
+
+/-- The typed identity of the Form 40 server must match the identity of
+the filer recorded on the return event. -/
+example : ¬ Regulation32Form40EventLinkedCompliant
+    { regulation32Form40EventFixture with returnFilerIdentity := 42 } := by
   simp [Regulation32Form40EventLinkedCompliant,
     Regulation32Form40Compliant, IsRegulation32ReturnFiler,
     regulation32Form40EventFixture, regulation32Form40Fixture]
