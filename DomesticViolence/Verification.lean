@@ -29963,7 +29963,7 @@ def regulation17ValidExtensionJoin : Regulation17FilingJoin :=
 
 example : Regulation17FilingJoinCompliant regulation17ValidExtensionJoin := by
   simp [Regulation17FilingJoinCompliant, Regulation17Compliant,
-    Regulation17Form19ContentCompliant, Regulation17FilingIdentityLinked,
+    Regulation17Form19ContentCompliant, Regulation17Form19ContentCompliant, Regulation17FilingIdentityLinked, regulation17ValidForm19ExtensionContent, regulation17ValidForm19CancellationContent,
     regulation17ValidExtensionJoin, regulation17ValidProviderApplication,
     regulation17ValidForm19ExtensionContent]
 
@@ -29974,7 +29974,7 @@ def regulation17ValidCancellationJoin : Regulation17FilingJoin :=
 
 example : Regulation17FilingJoinCompliant regulation17ValidCancellationJoin := by
   simp [Regulation17FilingJoinCompliant, Regulation17Compliant,
-    Regulation17Form19ContentCompliant, Regulation17FilingIdentityLinked,
+    Regulation17Form19ContentCompliant, Regulation17Form19ContentCompliant, Regulation17FilingIdentityLinked, regulation17ValidForm19ExtensionContent, regulation17ValidForm19CancellationContent,
     regulation17ValidCancellationJoin, regulation17ValidExtensionJoin,
     regulation17ValidProviderApplication, regulation17ValidForm19CancellationContent,
     regulation17ValidForm19ExtensionContent]
@@ -30015,7 +30015,7 @@ example : ¬ Regulation17FilingJoinCompliant
         directionIdentity := 1799
       } } := by
   simp [Regulation17FilingJoinCompliant, Regulation17Compliant,
-    Regulation17Form19ContentCompliant, Regulation17FilingIdentityLinked,
+    Regulation17Form19ContentCompliant, Regulation17Form19ContentCompliant, Regulation17FilingIdentityLinked, regulation17ValidForm19ExtensionContent, regulation17ValidForm19CancellationContent,
     regulation17ValidExtensionJoin, regulation17ValidProviderApplication,
     regulation17ValidForm19ExtensionContent]
 
@@ -30028,7 +30028,7 @@ def regulation17WrongDirectionIdentity : Regulation17FilingJoin :=
 
 example : ¬ Regulation17FilingJoinCompliant regulation17WrongDirectionIdentity := by
   simp [Regulation17FilingJoinCompliant, Regulation17Compliant,
-    Regulation17Form19ContentCompliant, Regulation17FilingIdentityLinked,
+    Regulation17Form19ContentCompliant, Regulation17Form19ContentCompliant, Regulation17FilingIdentityLinked, regulation17ValidForm19ExtensionContent, regulation17ValidForm19CancellationContent,
     regulation17WrongDirectionIdentity, regulation17ValidExtensionJoin,
     regulation17ValidProviderApplication, regulation17ValidForm19ExtensionContent]
 
@@ -30104,7 +30104,7 @@ example : Regulation18To32ServiceJoinCompliant regulation18To32ValidInPersonJoin
     Regulation18To32IdentityLinked, regulation18To32ValidInPersonJoin,
     regulation18ValidAdditionalEvidence, regulation17ValidExtensionJoin,
     regulation17ValidProviderApplication, Regulation17FilingJoinCompliant,
-    Regulation17Compliant, Regulation17FilingIdentityLinked,
+    Regulation17Compliant, Regulation17Form19ContentCompliant, Regulation17FilingIdentityLinked, regulation17ValidForm19ExtensionContent, regulation17ValidForm19CancellationContent,
     regulation15ClerkHandAuthority, Regulation32Compliant, Regulation32AuthorityCompliant,
     Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
     Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
@@ -30138,7 +30138,7 @@ example : Regulation18To32ServiceJoinCompliant regulation18To32ValidElectronicJo
     regulation18To32ValidInPersonJoin, regulation18ValidAdditionalEvidence,
     regulation17ValidExtensionJoin, regulation17ValidProviderApplication,
     Regulation17FilingJoinCompliant, Regulation17Compliant,
-    Regulation17FilingIdentityLinked, regulation15ClerkHandAuthority, Regulation32Compliant,
+    Regulation17Form19ContentCompliant, Regulation17FilingIdentityLinked, regulation17ValidForm19ExtensionContent, regulation17ValidForm19CancellationContent, regulation15ClerkHandAuthority, Regulation32Compliant,
     Regulation32AuthorityCompliant, Regulation32ReturnCompliant,
     Regulation32ElectronicCompliant, Regulation32NonServiceCompliant,
     Regulation32AmendedDocumentCompliant, IsRegulation32HandServiceActor,
@@ -30206,7 +30206,7 @@ example : Regulation19To32ServiceJoinCompliant regulation19To32ValidInPersonJoin
     Regulation19To32IdentityLinked, regulation19To32ValidInPersonJoin,
     regulation19ValidProviderOutcome, regulation17ValidExtensionJoin,
     regulation17ValidProviderApplication, Regulation17FilingJoinCompliant,
-    Regulation17Compliant, Regulation17FilingIdentityLinked,
+    Regulation17Compliant, Regulation17Form19ContentCompliant, Regulation17FilingIdentityLinked, regulation17ValidForm19ExtensionContent, regulation17ValidForm19CancellationContent,
     regulation15ClerkHandAuthority,
     Regulation32Compliant, Regulation32AuthorityCompliant,
     Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
@@ -30240,7 +30240,7 @@ example : Regulation19To32ServiceJoinCompliant regulation19To32ValidElectronicJo
     regulation19To32ValidInPersonJoin, regulation19ValidProviderOutcome,
     regulation17ValidExtensionJoin, regulation17ValidProviderApplication,
     Regulation17FilingJoinCompliant, Regulation17Compliant,
-    Regulation17FilingIdentityLinked, regulation15ClerkHandAuthority, Regulation32Compliant,
+    Regulation17Form19ContentCompliant, Regulation17FilingIdentityLinked, regulation17ValidForm19ExtensionContent, regulation17ValidForm19CancellationContent, regulation15ClerkHandAuthority, Regulation32Compliant,
     Regulation32AuthorityCompliant, Regulation32ReturnCompliant,
     Regulation32ElectronicCompliant, Regulation32NonServiceCompliant,
     Regulation32AmendedDocumentCompliant, IsRegulation32HandServiceActor,
@@ -30300,7 +30300,7 @@ example : ¬ Regulation18To32ServiceJoinCompliant
     regulation18To32ValidInPersonJoin, regulation18ValidAdditionalEvidence,
     regulation17ValidExtensionJoin, regulation17ValidProviderApplication,
     Regulation17FilingJoinCompliant, Regulation17Compliant,
-    Regulation17FilingIdentityLinked, regulation15ClerkHandAuthority,
+    Regulation17Form19ContentCompliant, Regulation17FilingIdentityLinked, regulation17ValidForm19ExtensionContent, regulation17ValidForm19CancellationContent, regulation15ClerkHandAuthority,
     Regulation32Compliant, Regulation32AuthorityCompliant,
     Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
     Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
@@ -30325,7 +30325,7 @@ example : ¬ Regulation19To32ServiceJoinCompliant
     regulation19To32ValidInPersonJoin, regulation19ValidProviderOutcome,
     regulation17ValidExtensionJoin, regulation17ValidProviderApplication,
     Regulation17FilingJoinCompliant, Regulation17Compliant,
-    Regulation17FilingIdentityLinked, regulation15ClerkHandAuthority,
+    Regulation17Form19ContentCompliant, Regulation17FilingIdentityLinked, regulation17ValidForm19ExtensionContent, regulation17ValidForm19CancellationContent, regulation15ClerkHandAuthority,
     Regulation32Compliant, Regulation32AuthorityCompliant,
     Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
     Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
@@ -30347,7 +30347,7 @@ example : ¬ Regulation19To32ServiceJoinCompliant
     regulation19To32ValidInPersonJoin, regulation19ValidProviderOutcome,
     regulation17ValidExtensionJoin, regulation17ValidProviderApplication,
     Regulation17FilingJoinCompliant, Regulation17Compliant,
-    Regulation17FilingIdentityLinked, regulation15ClerkHandAuthority,
+    Regulation17Form19ContentCompliant, Regulation17FilingIdentityLinked, regulation17ValidForm19ExtensionContent, regulation17ValidForm19CancellationContent, regulation15ClerkHandAuthority,
     Regulation32Compliant, Regulation32AuthorityCompliant,
     Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
     Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
@@ -38999,6 +38999,11 @@ theorem section5BFailureToFurnishExtensionBaseDocumentaryLinked :
 
 def section5BFailureToFurnishReg17ExtensionJoin : Regulation17FilingJoin :=
   { regulation17ValidExtensionJoin with
+    form19Content := {
+      regulation17ValidExtensionJoin.form19Content with
+      directionIdentity := 700
+      providerIdentity := 11
+    }
     identityLink := {
       regulation17ValidExtensionJoin.identityLink with
       directionIdentity := 700
@@ -39125,7 +39130,7 @@ theorem section5BFailureToFurnishReg17ExtensionJoinCompliant :
     Regulation17FilingJoinCompliant
       section5BFailureToFurnishReg17ExtensionJoin := by
   simp [Regulation17FilingJoinCompliant, Regulation17Compliant,
-    Regulation17FilingIdentityLinked,
+    Regulation17Form19ContentCompliant, Regulation17FilingIdentityLinked, regulation17ValidForm19ExtensionContent, regulation17ValidForm19CancellationContent,
     section5BFailureToFurnishReg17ExtensionJoin,
     regulation17ValidExtensionJoin, regulation17ValidProviderApplication]
 
@@ -39139,7 +39144,7 @@ theorem section5BFailureToFurnishReg19ExtensionServiceJoinCompliant :
     regulation19To32ValidInPersonJoin, regulation19ValidProviderOutcome,
     regulation17ValidExtensionJoin, regulation17ValidProviderApplication,
     Regulation17FilingJoinCompliant, Regulation17Compliant,
-    Regulation17FilingIdentityLinked, regulation15ClerkHandAuthority,
+    Regulation17Form19ContentCompliant, Regulation17FilingIdentityLinked, regulation17ValidForm19ExtensionContent, regulation17ValidForm19CancellationContent, regulation15ClerkHandAuthority,
     Regulation32Compliant, Regulation32AuthorityCompliant,
     Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
     Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
@@ -39156,7 +39161,7 @@ theorem section5BFailureToFurnishApplicationSourceLinked :
     section5BFailureToFurnishApplicationSource,
     regulation17ValidExtensionJoin, regulation17ValidProviderApplication,
     Regulation17FilingJoinCompliant, Regulation17Compliant,
-    Regulation17FilingIdentityLinked]
+    Regulation17Form19ContentCompliant, Regulation17FilingIdentityLinked, regulation17ValidForm19ExtensionContent, regulation17ValidForm19CancellationContent]
 
 theorem section5BFailureToFurnishOutcomeSourceLinked :
     Section5BProviderOutcomeSourceEvidenceLinked
@@ -39199,7 +39204,7 @@ example : ¬ Section5BProviderApplicationSourceEvidenceLinked
     section5BFailureToFurnishApplicationSource,
     regulation17ValidExtensionJoin, regulation17ValidProviderApplication,
     Regulation17FilingJoinCompliant, Regulation17Compliant,
-    Regulation17FilingIdentityLinked]
+    Regulation17Form19ContentCompliant, Regulation17FilingIdentityLinked, regulation17ValidForm19ExtensionContent, regulation17ValidForm19CancellationContent]
 
 example : ¬ Section5BProviderOutcomeSourceEvidenceLinked
     section5BFailureToFurnishReg19ExtensionServiceJoin
@@ -39212,7 +39217,7 @@ example : ¬ Section5BProviderOutcomeSourceEvidenceLinked
     regulation19To32ValidInPersonJoin, regulation19ValidProviderOutcome,
     regulation17ValidExtensionJoin, regulation17ValidProviderApplication,
     Regulation17FilingJoinCompliant, Regulation17Compliant,
-    Regulation17FilingIdentityLinked, regulation15ClerkHandAuthority,
+    Regulation17Form19ContentCompliant, Regulation17FilingIdentityLinked, regulation17ValidForm19ExtensionContent, regulation17ValidForm19CancellationContent, regulation15ClerkHandAuthority,
     Regulation32Compliant, Regulation32AuthorityCompliant,
     Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
     Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
@@ -39266,7 +39271,7 @@ theorem section5BFailureToFurnishRefusedExtensionSourceLinked :
       section5BFailureToFurnishApplicationSource,
       regulation17ValidExtensionJoin, regulation17ValidProviderApplication,
       Regulation17FilingJoinCompliant, Regulation17Compliant,
-      Regulation17FilingIdentityLinked]
+      Regulation17Form19ContentCompliant, Regulation17FilingIdentityLinked, regulation17ValidForm19ExtensionContent, regulation17ValidForm19CancellationContent]
   have hOutcomeJoin :
       Regulation19To32ServiceJoinCompliant
         section5BFailureToFurnishRefusedExtensionOutcomeService := by
@@ -39278,7 +39283,7 @@ theorem section5BFailureToFurnishRefusedExtensionSourceLinked :
       regulation19To32ValidInPersonJoin, regulation19ValidProviderOutcome,
       regulation17ValidExtensionJoin, regulation17ValidProviderApplication,
       Regulation17FilingJoinCompliant, Regulation17Compliant,
-      Regulation17FilingIdentityLinked, regulation15ClerkHandAuthority,
+      Regulation17Form19ContentCompliant, Regulation17FilingIdentityLinked, regulation17ValidForm19ExtensionContent, regulation17ValidForm19CancellationContent, regulation15ClerkHandAuthority,
       Regulation32Compliant, Regulation32AuthorityCompliant,
       Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
       Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
@@ -39307,6 +39312,12 @@ theorem section5BFailureToFurnishRefusedExtensionSourceLinked :
 
 def section5BFailureToFurnishReg17CancellationJoin : Regulation17FilingJoin :=
   { section5BFailureToFurnishReg17ExtensionJoin with
+      form19Content := {
+        section5BFailureToFurnishReg17ExtensionJoin.form19Content with
+        requestedRelief := .cancellation
+        cancellationGround := some .noServiceToRespondent
+        extensionOfFurtherFiveCourtDaysRequested := False
+      }
       requestedRelief := .cancellation }
 
 def section5BFailureToFurnishReg19CancellationServiceJoin :
@@ -39380,7 +39391,7 @@ theorem section5BFailureToFurnishGrantedCancellationSourceLinked :
       section5BFailureToFurnishApplicationSource,
       regulation17ValidExtensionJoin, regulation17ValidProviderApplication,
       Regulation17FilingJoinCompliant, Regulation17Compliant,
-      Regulation17FilingIdentityLinked]
+      Regulation17Form19ContentCompliant, Regulation17FilingIdentityLinked, regulation17ValidForm19ExtensionContent, regulation17ValidForm19CancellationContent]
   have hOutcomeJoin :
       Regulation19To32ServiceJoinCompliant
         section5BFailureToFurnishReg19CancellationServiceJoin := by
@@ -39393,7 +39404,7 @@ theorem section5BFailureToFurnishGrantedCancellationSourceLinked :
       regulation19To32ValidInPersonJoin, regulation19ValidProviderOutcome,
       regulation17ValidExtensionJoin, regulation17ValidProviderApplication,
       Regulation17FilingJoinCompliant, Regulation17Compliant,
-      Regulation17FilingIdentityLinked, regulation15ClerkHandAuthority,
+      Regulation17Form19ContentCompliant, Regulation17FilingIdentityLinked, regulation17ValidForm19ExtensionContent, regulation17ValidForm19CancellationContent, regulation15ClerkHandAuthority,
       Regulation32Compliant, Regulation32AuthorityCompliant,
       Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
       Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
@@ -39460,7 +39471,7 @@ theorem section5BFailureToFurnishRefusedCancellationSourceLinked :
             section5BFailureToFurnishApplicationSource,
             regulation17ValidExtensionJoin, regulation17ValidProviderApplication,
             Regulation17FilingJoinCompliant, Regulation17Compliant,
-            Regulation17FilingIdentityLinked])
+            Regulation17Form19ContentCompliant, Regulation17FilingIdentityLinked, regulation17ValidForm19ExtensionContent, regulation17ValidForm19CancellationContent])
   have hOutcomeJoin :
       Regulation19To32ServiceJoinCompliant
         section5BFailureToFurnishReg19RefusedCancellationServiceJoin := by
@@ -39474,7 +39485,7 @@ theorem section5BFailureToFurnishRefusedCancellationSourceLinked :
       regulation19To32ValidInPersonJoin, regulation19ValidProviderOutcome,
       regulation17ValidExtensionJoin, regulation17ValidProviderApplication,
       Regulation17FilingJoinCompliant, Regulation17Compliant,
-      Regulation17FilingIdentityLinked, regulation15ClerkHandAuthority,
+      Regulation17Form19ContentCompliant, Regulation17FilingIdentityLinked, regulation17ValidForm19ExtensionContent, regulation17ValidForm19CancellationContent, regulation15ClerkHandAuthority,
       Regulation32Compliant, Regulation32AuthorityCompliant,
       Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
       Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
