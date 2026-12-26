@@ -7763,3 +7763,8 @@ Further strengthening adds positive-identity guards and negative source-document
 ### Form 24/25/26 source identity hardening — first pass accepted
 
 Exact-head full CI [51873586687](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51873586687) passed for `705d4027d8c46bf7d17bb4e2f838625ffc82f0e8`. This verifies nonzero transaction identities and negative Form 24/25/26 source-document and deponent substitutions. A further refinement now binds the source artifacts to the corresponding Regulation 20 identity-link copies, rather than only to copies inside the source packet: Form 24 challenge/affidavit artifacts are tied to filing identity records; Form 25 request artifacts to service-return/capture identity records; and Form 26 affidavit artifacts to capture/court-submission identity records. Code head `97b28a1a08cba2591bb14a306313082af8fa8d0c`; exact-head CI pending.
+
+
+### Form 24/25/26 artifact-to-Regulation-20 identity joins — accepted
+
+Exact-head full CI [51873857067](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51873857067) passed for `97b28a1a08cba2591bb14a306313082af8fa8d0c`. Form 24 challenge and supporting-affidavit artifacts are now matched to their distinct filing identity-link copies; Form 25 request artifacts are matched to service-return/capture identity copies; Form 26 affidavit artifacts are matched to capture/court-submission identity copies. The source packet is no longer validated only against its own internal duplicate fields.
