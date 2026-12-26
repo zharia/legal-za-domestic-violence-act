@@ -8573,3 +8573,8 @@ The first integrated CI pass after the new Form 41 trigger and Form 42 workflow 
 ## 26 December 2026 — Regulation 36 act-level transitional provenance
 
 Added `Regulation36TransitionalActLink` and `Regulation36TransitionalActLinkedCompliant`. The transition is no longer represented only as a global Boolean implication: each prior act can be tied to a positive act identity, the repealed provision under which it was done, and an identified corresponding provision in the 2022 Regulations. The record preserves the conditional rule: only acts that could have been done under the corresponding new provision must be treated as done under it. Negative regressions reject a missing deemed-continuation treatment for a qualifying act, an absent corresponding provision and a zero prior-act identity. This does not invent a one-to-one mapping for every historical act; the correspondence remains a case-specific evidence input. Exact-head CI pending.
+
+
+## 26 December 2026 — Regulation 37 publication-linked commencement
+
+Added `Regulation37CommencementEvent` and `Regulation37CommencementCompliant`. Commencement is now represented as a relation between the identified instrument, Gazette publication date and commencement date, rather than only as a date constant. The predicate requires the Domestic Violence Regulations, 2022 to commence on the Gazette publication date recorded as 14 April 2023. Negative regressions reject a later commencement date and a substituted instrument title. This models Regulation 37's commencement rule without inferring a different commencement date from the instrument's “2022” title. Exact-head CI pending.
