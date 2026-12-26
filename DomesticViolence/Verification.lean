@@ -21115,6 +21115,20 @@ def regulation30ValidApplication : Regulation30VariationApplication :=
     submittedToClerk := True
     copyForwardedToOtherParty := True }
 
+/-- Regulation 30 equality joins do not legitimise zero-valued
+case or application identifiers. -/
+example : ¬ Regulation30IdentityLinked
+    { regulation30ValidApplication.identity with
+      caseIdentity := 0
+      caseIdentityInForm38 := 0 } := by
+  simp [Regulation30IdentityLinked, regulation30ValidApplication]
+
+example : ¬ Regulation30IdentityLinked
+    { regulation30ValidApplication.identity with
+      applicationIdentity := 0
+      applicationIdentityInForm38 := 0 } := by
+  simp [Regulation30IdentityLinked, regulation30ValidApplication]
+
 def regulation30ValidApplicationSource : Regulation30ApplicationSourceEvidence :=
   { form38DocumentIdentity := 30001
     form38DocumentIdentityInClerkRecord := 30001
@@ -21302,6 +21316,22 @@ example : Regulation31Compliant regulation31ValidNotice := by
     regulation31ValidNotice, regulation31ValidForm39]
 
 
+
+/-- Regulation 31 requires positive identities for both the
+underlying application and the issued Form 39 notice. -/
+example : ¬ Regulation31IdentityLinked
+    { regulation31ValidNotice.identity with
+      form39Identity := 0
+      form39IdentityInComplainantForwarding := 0
+      form39IdentityInRespondentForwarding := 0 } := by
+  simp [Regulation31IdentityLinked, regulation31ValidNotice]
+
+example : ¬ Regulation31IdentityLinked
+    { regulation31ValidNotice.identity with
+      clerkIdentity := 0
+      clerkIdentityInComplainantForwarding := 0
+      clerkIdentityInRespondentForwarding := 0 } := by
+  simp [Regulation31IdentityLinked, regulation31ValidNotice]
 
 def regulation30To31ValidWorkflow : Regulation30To31Workflow :=
   { application := regulation30ValidApplication
