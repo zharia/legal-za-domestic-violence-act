@@ -1478,6 +1478,7 @@ structure Regulation17FilingIdentityLink where
   applicationIdentity : Nat
   applicationIdentityInICMSCapture : Nat
   applicationIdentityInCourtSubmission : Nat
+  deponentIdentityInAuthorisation : Nat
 
 inductive Regulation17RequestedRelief
   | extension
@@ -1558,6 +1559,7 @@ def Regulation17FilingIdentityLinked (j : Regulation17FilingJoin) : Prop :=
   j.form19Content.applicationIdentity = l.applicationIdentity ∧
   j.form19Content.directionIdentity = l.directionIdentity ∧
   j.form19Content.providerIdentity = l.providerIdentityInApplication ∧
+  j.form19Content.deponentIdentity = l.deponentIdentityInAuthorisation ∧
   j.form19Content.requestedRelief = j.requestedRelief
 
 def Regulation17FilingJoinCompliant (j : Regulation17FilingJoin) : Prop :=
