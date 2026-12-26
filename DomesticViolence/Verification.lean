@@ -7993,7 +7993,7 @@ example :
             form6AApplicationIdentity := 42
             application :=
               { formCorrespondsSubstantiallyWithForm6 := True
-              applicationSubmittedToClerk := True
+                applicationSubmittedToClerk := True
                 channel := .byHand
                 affidavitStatesUnderlyingFacts := True
                 affidavitStatesNatureOfOrder := True
@@ -17929,7 +17929,7 @@ example :
 example :
     ¬ Regulation7Compliant
       { formCorrespondsSubstantiallyWithForm6 := True
-      applicationSubmittedToClerk := True
+        applicationSubmittedToClerk := True
         channel := .onlinePortal
         affidavitStatesUnderlyingFacts := True
         affidavitStatesNatureOfOrder := True
@@ -17947,7 +17947,7 @@ example :
 example :
     Regulation7Compliant
       { formCorrespondsSubstantiallyWithForm6 := True
-      applicationSubmittedToClerk := True
+        applicationSubmittedToClerk := True
         channel := .onlinePortal
         affidavitStatesUnderlyingFacts := True
         affidavitStatesNatureOfOrder := True
@@ -28557,7 +28557,7 @@ example : ¬ RegulationSocialMediaCompliant
 
 def regulation7TestBaseApplication : Regulation7Application :=
   { formCorrespondsSubstantiallyWithForm6 := True
-  applicationSubmittedToClerk := True
+    applicationSubmittedToClerk := True
     channel := .byHand
     affidavitStatesUnderlyingFacts := True
     affidavitStatesNatureOfOrder := True
@@ -28574,7 +28574,7 @@ def regulation7TestBaseApplication : Regulation7Application :=
 /-- A Form 6 that is completed but never submitted to the clerk does
 not satisfy Regulation 7(1). -/
 example : ¬ Regulation7Compliant
-    { regulation7TestBaseApplication with applicationSubmittedToClerk := False } := by
+  { regulation7TestBaseApplication with applicationSubmittedToClerk := False } := by
   simp [Regulation7Compliant, regulation7TestBaseApplication]
 
 def regulation7TestForm6AHandling : Form6InformationHandling :=
