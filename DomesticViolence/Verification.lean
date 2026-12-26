@@ -35249,7 +35249,7 @@ example : ¬ Regulation24PartyServiceSourceEvidenceLinked
 example : ¬ Regulation24PartyServiceSourceEvidenceLinked
     regulation24ValidPartyServiceJoin
     { regulation24RespondentServiceSource with
-      serviceEventIdentity := 0
+      serviceEventIdentity := 0,
       serviceEventIdentityInReturn := 0 } := by
   simp [Regulation24PartyServiceSourceEvidenceLinked,
     Regulation24PartyServiceJoinCompliant,
@@ -35464,7 +35464,7 @@ when the Form 42 copy carries the same sentinel. -/
 example : ¬ Regulation24AlternativeServiceSourceEvidenceLinked
     regulation24ValidAlternativeJoin
     { regulation24ValidAlternativeSource with
-      alternativeOrderIdentity := 0
+      alternativeOrderIdentity := 0,
       alternativeOrderIdentityInForm42 := 0 } := by
   simp [Regulation24AlternativeServiceSourceEvidenceLinked,
     Regulation24AlternativeServiceJoinCompliant,
