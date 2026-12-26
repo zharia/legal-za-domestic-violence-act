@@ -32,3 +32,10 @@ Added negative regressions for omitted breach dates, breach places, protection-o
 
 **Code head:** `3b544ef12c188d740c5c98cce296a3f7fa442c2e`.  
 **Exact-head CI:** run [51928035068](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51928035068), pending at the time of this audit.
+
+
+## Optional harm-risk reasons and complainant-deponent condition
+
+A further semantic review preserved two qualifications in the form. Part A is completed by the complainant, so the model now explicitly requires the affidavit to be made by the complainant. The reasons field is expressly qualified by **“if any”**; it is not a universal requirement to assert that harm is likely or that reasons exist. The predicate is conditional: where such reasons exist, they must be recorded; where none exist, the field may remain blank. Positive/negative regressions cover both branches.
+
+Corrected code head `3317693a0f7b2cb9e7179629d9cbedb34c500bf6`; exact-head CI pending.
