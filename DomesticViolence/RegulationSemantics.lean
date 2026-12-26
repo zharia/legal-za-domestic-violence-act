@@ -4264,7 +4264,7 @@ structure Regulation35PersonScope where
   isPersonWithDisability : Prop
   isOlderPerson : Prop
   isChild : Prop
-  2017LegalAidRegulationsApply : Prop
+  legalAidRegulations2017Apply : Prop
 
 structure Regulation35CaseScope where
   caseIdentity : Nat
@@ -4274,7 +4274,7 @@ def Regulation35PersonScopeCompliant (person : Regulation35PersonScope) : Prop :
   0 < person.personIdentity ∧
   (person.isComplainant ∨ person.isRespondent ∨
    person.isPersonWithDisability ∨ person.isOlderPerson ∨ person.isChild) ∧
-  person.2017LegalAidRegulationsApply
+  person.legalAidRegulations2017Apply
 
 def Regulation35CaseScopeCompliant (scope : Regulation35CaseScope) : Prop :=
   0 < scope.caseIdentity ∧
