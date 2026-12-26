@@ -14257,6 +14257,33 @@ example : ¬ Regulation32ReturnFilingEventLinkedCompliant
     IsRegulation32ReturnFiler, regulation32Form40EventFixture,
     regulation32Form40Fixture]
 
+
+/-- The filing link cannot substitute a different server from the embedded
+Form 40 return, even if its separate filer/sender fields agree. -/
+example : ¬ Regulation32ReturnFilingEventLinkedCompliant
+    { regulation32ReturnFilingEventFixture with
+      returnRecord := { regulation32ReturnFilingEventFixture.returnRecord with
+        returnFilerIdentity := 42 } } := by
+  simp [Regulation32ReturnFilingEventLinkedCompliant,
+    Regulation32ReturnFilingCompliant, regulation32ReturnFilingEventFixture,
+    regulation32EmailFilingFixture, regulation32HandFilingFixture,
+    Regulation32Form40EventLinkedCompliant, Regulation32Form40Compliant,
+    IsRegulation32ReturnFiler, regulation32Form40EventFixture,
+    regulation32Form40Fixture]
+
+/-- The embedded Form 40 return must belong to the same service event as the
+filing event. -/
+example : ¬ Regulation32ReturnFilingEventLinkedCompliant
+    { regulation32ReturnFilingEventFixture with
+      returnRecord := { regulation32ReturnFilingEventFixture.returnRecord with
+        serviceEventIdentity := 11 } } := by
+  simp [Regulation32ReturnFilingEventLinkedCompliant,
+    Regulation32ReturnFilingCompliant, regulation32ReturnFilingEventFixture,
+    regulation32EmailFilingFixture, regulation32HandFilingFixture,
+    Regulation32Form40EventLinkedCompliant, Regulation32Form40Compliant,
+    IsRegulation32ReturnFiler, regulation32Form40EventFixture,
+    regulation32Form40Fixture]
+
 end DomesticViolenceAct
 
 
