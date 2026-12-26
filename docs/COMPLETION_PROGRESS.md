@@ -8147,3 +8147,8 @@ The section 5B Form 18 response fixture now uses a separately named Form 18 cont
 ### Regulation 16 — Form 18 signature-presence precision — 26 December 2026
 
 The Form 18 declaration model now records that the deponent's signature was placed in the commissioner's presence. It no longer asserts that the signature was placed before administration of the oath/affirmation; the prescribed Form 18 text establishes presence but does not expressly impose that relative ordering. The source note and fixture have been corrected accordingly. Commits: d121a36bea2a1c7303518d3698d36ceb29f5eb73, ac927a65a76e21d64ba769d316a5026b6910695a. Exact-head CI pending.
+
+
+### Section 5B / Regulation 16 — extension Form 18 source-proof repair — 26 December 2026
+
+The latest exact-head runs for the Form 18 signature-presence refinement reached the Lean build successfully but failed in the executable model inventory. The failing goal was isolated to `section5BFailureToFurnishExtensionForm18SourceLinked`: after the Form 18 content record was extracted into the named definition `section5BFailureToFurnishForm18Content`, the extension-variant proof still unfolded the old base record but not the named content variant or `Regulation16Form18ContentCompliant`. This left the content predicate and its affidavit/direction/provider identity equalities unreduced. The proof now unfolds the content predicate, canonical valid content, and named variant explicitly, matching the already-working base Form 18 source proof. No substantive predicate was weakened. Corrective commit: `49b05a97352b4b03c7108d92345eb04ac267ee5a`; exact-head CI is pending.
