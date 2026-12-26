@@ -29849,6 +29849,7 @@ def regulation16ValidFilingJoin : Regulation16FilingJoin :=
       affidavitIdentity := 1801
       affidavitIdentityInICMSCapture := 1801
       affidavitIdentityInCourtSubmission := 1801
+      deponentIdentityInAuthorisation := 502
     } }
 
 example : Regulation16FilingJoinCompliant regulation16ValidFilingJoin := by
@@ -29858,6 +29859,22 @@ example : Regulation16FilingJoinCompliant regulation16ValidFilingJoin := by
     regulation16ValidForm18Content]
 
 
+
+/-- Form 18's named deponent must match the person identified in the
+attached provider authorisation. -/
+def regulation16MismatchedAuthorisationDeponent : Regulation16FilingJoin :=
+  { regulation16ValidFilingJoin with
+      identityLink := {
+        regulation16ValidFilingJoin.identityLink with
+        deponentIdentityInAuthorisation := 599
+      } }
+
+example : ¬ Regulation16FilingJoinCompliant
+    regulation16MismatchedAuthorisationDeponent := by
+  simp [Regulation16FilingJoinCompliant, Regulation16Compliant,
+    Regulation16Form18ContentCompliant, Regulation16FilingIdentityLinked,
+    regulation16MismatchedAuthorisationDeponent, regulation16ValidFilingJoin,
+    regulation16ValidProviderAffidavit, regulation16ValidForm18Content]
 
 /-! Form 18: conditional information branches, 48-hour respondent notice,
 deponent authority and sworn declaration. -/
