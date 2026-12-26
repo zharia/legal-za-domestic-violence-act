@@ -119,3 +119,10 @@ The four route-specific joins described in this audit are verified by exact-head
 ## Cross-route and same-parent substitution regressions — 26 December 2026
 
 Added negative regressions rejecting Form 26 additional-evidence affidavit evidence used as a Form 24 challenge affidavit and vice versa. Added two same-parent substitution cases: a different Form 24 challenge under the same Form 23 order, and a different Form 25 request under the same Form 24 challenge. The source-link tests ensure that a matching parent order or challenge does not collapse the subordinate transaction identities. Code head `e9e7ab7f597d5273616e509aea2fda6007814b18`; exact-head CI pending. These are identity/route-continuity checks, not authenticity or truth findings.
+
+
+## Form 25/Form 26 documentary provenance — 26 December 2026
+
+Added `Regulation20AdditionalEvidenceSourceEvidence` and `Regulation20AdditionalEvidenceSourceEvidenceLinked` in `RegulationSemantics.lean`. The typed packet has separate source-document and artifact identities for the Form 25 request and Form 26 provider affidavit. Form 25's artifact is linked to the service return and capture; Form 26's artifact is linked to capture and court submission. Both are bound to their court-record identities and to the same removal order, challenge, request, provider, service event and deponent. Source-origin, authenticity-assessment and artifact-to-record propositions are separately represented for both instruments.
+
+A positive source-link example and negative substitutions of the Form 25 service-return artifact and Form 26 court-submission artifact were added in `Verification.lean`. Code head `e8d67319c598a97a5e921ea75a5f2232cf9a5e4c`; exact-head CI pending. This closes the identified missing typed source-artifact layer if verification passes; it does not establish actual source authenticity or truth.
