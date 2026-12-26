@@ -3900,3 +3900,9 @@ Add a source-evidence layer that separately identifies the Form 34 affidavit and
 - [x] Represent protection-order/warrant attachments, police-station destination, deponent signature/date and oath/affirmation certification.
 - [x] Add negative tests for omitted dates, places, court/date, police station, signature/date and certification.
 - [ ] Exact-head full CI for `3b544ef12c188d740c5c98cce296a3f7fa442c2e` (run `51928035068`).
+
+
+- [x] Bind Form 35 Part A to the complainant as deponent.
+- [x] Model Form 35 harm-risk reasons as optional and require recording only where reasons exist.
+- [x] Add positive/negative tests for both optional-reasons branches.
+- [ ] Exact-head full CI for corrected Form 35 head `3317693a0f7b2cb9e7179629d9cbedb34c500bf6`.
