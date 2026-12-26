@@ -7919,7 +7919,6 @@ def Regulation32ElectronicServiceReturnJoinCompliant
   Regulation32ElectronicServiceEventCompliant j.electronicService ∧
   Regulation32Form40EventLinkedCompliant j.form40Return ∧
   j.form40Return.form.electronicSendingDeclared ∧
-  ¬ j.form40Return.form.handServiceDeclared ∧
   j.electronicService.serviceEventIdentity =
     j.form40Return.serviceEventIdentity ∧
   j.electronicService.senderIdentity =
