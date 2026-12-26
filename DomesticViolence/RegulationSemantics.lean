@@ -5249,10 +5249,13 @@ def Regulation24PartialServiceAndAlternativeSourceLinked
     Prop :=
   Regulation24AlternativeServiceTimingAndSourceLinked
     alternativeJoin timing alternativeSource ∧
-  (timing.serviceEffectedUnderSubreg3 →
-    (serviceJoin.isSome ∧ serviceSource.isSome)) ∧
+  (timing.serviceEffectedUnderSubreg3 → serviceJoin.isSome) ∧
+  (serviceJoin.isSome → timing.serviceEffectedUnderSubreg3) ∧
+  (timing.serviceEffectedUnderSubreg3 → serviceSource.isSome) ∧
   (∀ successfulService, serviceJoin = some successfulService →
     Regulation24PartyServiceJoinCompliant successfulService ∧
+    successfulService.serviceReturn.serviceOccurred ∧
+    ¬ successfulService.serviceReturn.nonServiceOccurred ∧
     successfulService.identityLink.caseReferenceInNotice =
       alternativeJoin.identityLink.caseReferenceInNotice ∧
     successfulService.identityLink.interimOrderIdentityInNotice =
