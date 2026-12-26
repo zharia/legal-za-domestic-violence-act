@@ -7257,7 +7257,6 @@ def Regulation32Form42Compliant (f : Regulation32Form42) : Prop :=
 
 structure Regulation32Form42OrderLink where
   originatingServiceEventIdentity : Nat
-  requestFailedServiceEventIdentity : Nat
   originatingApplicationNumber : Nat
   requestApplicationNumber : Nat
   orderApplicationNumber : Nat
@@ -7265,14 +7264,18 @@ structure Regulation32Form42OrderLink where
   requestTargetIdentity : Nat
   orderRespondentIdentity : Nat
   request : Regulation32Form41
+  requestEvent : Regulation32Form41EventLink
   order : Regulation32Form42
 
 def Regulation32Form42OrderLinkedCompliant
     (j : Regulation32Form42OrderLink) : Prop :=
   Regulation32Form41Compliant j.request ∧
+  Regulation32Form41EventLinkedCompliant j.requestEvent ∧
+  j.requestEvent.form = j.request ∧
   Regulation32Form42Compliant j.order ∧
   0 < j.originatingServiceEventIdentity ∧
-  j.requestFailedServiceEventIdentity = j.originatingServiceEventIdentity ∧
+  j.requestEvent.failedServiceEventIdentity = j.originatingServiceEventIdentity ∧
+  j.requestEvent.intendedRecipientIdentity = j.intendedRecipientIdentity ∧
   j.originatingApplicationNumber = j.requestApplicationNumber ∧
   j.originatingApplicationNumber = j.orderApplicationNumber ∧
   j.request.applicationNumber = j.requestApplicationNumber ∧
