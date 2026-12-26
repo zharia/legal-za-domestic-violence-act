@@ -131,3 +131,12 @@ A positive source-link example and negative substitutions of the Form 25 service
 ### Cross-route and same-parent substitution regressions — accepted
 
 Exact-head full CI [51872038073](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51872038073) passed for `e9e7ab7f597d5273616e509aea2fda6007814b18`. The Form 24/Form 26 cross-route substitutions, different challenge under the same order, and different Form 25 request under the same challenge are rejected. This closes that bounded scenario audit. Form 24's direct source-document/artifact provenance remains the next refinement; identity linkage alone is not source provenance.
+
+
+### Form 25/Form 26 source-provenance verification — accepted
+
+Exact-head full CI [51872225535](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51872225535) passed for `e8d67319c598a97a5e921ea75a5f2232cf9a5e4c`, including executable inventory. The separate Form 25 request and Form 26 affidavit source documents/artifacts and their copies are verified.
+
+### Form 24 source-document/artifact provenance — implementation
+
+Added `Regulation20ChallengeFilingSourceEvidence` and `Regulation20ChallengeFilingSourceEvidenceLinked`. The Form 24 challenge instrument and its supporting affidavit now have separate source-document and artifact identities, court-file/capture copies, and independent source-origin/authenticity/artifact-match propositions. Both are linked to the same Form 23 order, originating service event, provider, case reference, challenge and deponent. Positive and negative challenge-artifact and affidavit-artifact substitution examples are in Verification. Code head `f29b5adec4e60168273ec8d5413d5c21206f766d`; exact-head CI `51872513065` queued.
