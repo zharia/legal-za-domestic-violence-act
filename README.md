@@ -1913,3 +1913,8 @@ The first zero-identity regression commit failed Lean parsing because Lean recor
 ### Regulation 24 partial-service recipient-role continuity — 26 December 2026
 
 The integrated partial-service predicate now requires the successful-service branch and the alternative-service branch to name different `Regulation24ServiceRecipient` roles, in addition to their already distinct party identities. The positive fixture serves the complainant and routes the respondent through the alternative-service branch. A new negative regression preserves distinct numeric party IDs but changes the successful-service role to respondent; the combined predicate rejects that inconsistent packet. This closes a role/identity split in the composition rather than inferring roles from arbitrary numeric IDs. Exact-head CI pending.
+
+
+### Exact-head verification — 26 December 2026
+
+The Regulation 24 source-provenance guards, zero-identity/empty-reference regressions, and partial-service recipient-role continuity passed the pinned Lean build and executable model inventory in [run 52001046100](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52001046100), code head `6b205c56578db01da7a47686f8dde6e725a88e30`. Later commits in this documentation tranche only update the source-unit ledger and progress records; no Lean source changed after the verified code head.
