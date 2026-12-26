@@ -7982,3 +7982,14 @@ Added `Regulation32ElectronicServiceEvent` and its compliance predicate. The eve
 ### Regulation 32(3) — authorised-server precondition — 26 December 2026
 
 Tightened the police-assistance event: a request is now conditional not only on the server being non-SAPS and resistance being encountered or reasonably anticipated, but also on the server being authorised to effect service contemplated in Regulation 32(1). Added a negative regression for a person outside that authorised class. Exact-head CI is pending.
+
+
+### Exact-head verification — Regulation 32(17) amended-document capture — 26 December 2026
+
+The event-linked amended-document model and its listed/unlisted-document regressions passed the full workflow on commit `ef63e4581c3106f171311e2120e6560696c32081`: run [51941681995](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51941681995) completed successfully, including model inventory.
+
+### Exact-head verification — Regulation 32(5)–(6), (11), (18) electronic service — 26 December 2026
+
+The identity-bound electronic-service event and its section 13(1)(b), delivery-proof, return and original/no-certification regressions passed the full workflow on commit `c6e6b37e2c553060c593b3023bf1181314d65d25`: run [51941891671](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51941891671) completed successfully, including model inventory.
+
+The follow-on Regulation 32(3) refinement now also requires that the requesting server be authorised under Regulation 32(1), not merely non-SAPS with resistance anticipated. Its exact-head run [51942002841](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51942002841) was in progress after the pinned Lean build passed; the latest README/progress documentation updates are queued separately.
