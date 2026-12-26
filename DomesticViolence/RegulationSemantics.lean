@@ -4308,6 +4308,19 @@ structure Regulation36TransitionalActLink where
   actCouldHaveBeenDoneUnderNewProvision : Prop
   treatedAsDoneUnderNewProvision : Prop
 
+def Regulation36CorrespondenceCompliant
+    (a : Regulation36TransitionalActLink) : Prop :=
+  (a.actCouldHaveBeenDoneUnderNewProvision →
+    (a.correspondingProvisionExists ∧
+     (match a.correspondingNewProvisionIdentity with
+      | some provision => 0 < provision
+      | none => False) ∧
+     a.treatedAsDoneUnderNewProvision)) ∧
+  (¬ a.actCouldHaveBeenDoneUnderNewProvision →
+    (¬ a.correspondingProvisionExists ∧
+     a.correspondingNewProvisionIdentity = none ∧
+     ¬ a.treatedAsDoneUnderNewProvision))
+
 def Regulation36TransitionalActLinkedCompliant
     (t : Regulation36Transitional) (a : Regulation36TransitionalActLink) : Prop :=
   Regulation36Compliant t ∧
@@ -4318,16 +4331,7 @@ def Regulation36TransitionalActLinkedCompliant
        t.priorActCouldHaveBeenDoneUnderCorrespondingNewProvision ∧
      a.treatedAsDoneUnderNewProvision =
        t.priorActTreatedAsDoneUnderNewProvision ∧
-     (a.actCouldHaveBeenDoneUnderNewProvision →
-       (a.correspondingProvisionExists ∧
-        (match a.correspondingNewProvisionIdentity with
-         | some provision => 0 < provision
-         | none => False) ∧
-        a.treatedAsDoneUnderNewProvision)) ∧
-     (¬ a.actCouldHaveBeenDoneUnderNewProvision →
-       (¬ a.correspondingProvisionExists ∧
-        a.correspondingNewProvisionIdentity = none ∧
-        ¬ a.treatedAsDoneUnderNewProvision)))
+     Regulation36CorrespondenceCompliant a))
 
 
 /-- Regulation 37 commenced the 2022 Regulations on Gazette publication,
