@@ -7826,3 +7826,10 @@ The Form 35 Part A rule that the complainant completes the affidavit is now carr
 
 
 **Accepted — Form 35 prescribed-field model and conditional semantics:** exact-head full CI [51928373735](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51928373735) passed at `3317693a0f7b2cb9e7179629d9cbedb34c500bf6`, including full Lean build and executable inventory. This verifies the Form 35 field expansion, complainant-deponent requirement, optional harm-risk reasons branch and its regressions. The follow-on identity continuity increment (`e07f2ed0df14417524a6da7a10365e73d7c31e18`) remains in CI `51928601936`.
+
+
+**Accepted — Regulation 27 complainant/deponent continuity:** exact-head full CI [51928601936](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51928601936) passed at `e07f2ed0df14417524a6da7a10365e73d7c31e18`, including the full build and executable inventory. The deponent must be the complainant and the same identity must persist through Form 35 and the police receipt.
+
+### Regulation 27 police-receipt artifact provenance — implementation added
+
+The police receipt was previously represented by a record identity and source-origin assertion, but not by its own captured artifact and authenticity assessment. Added a distinct receipt-artifact identity, its record copy, an authenticity assessment and a record-match predicate. Negative regressions reject an artifact substitution and an absent authenticity assessment. Code head `2af4c4f55e4bfca0dd05e6f8b7e83432bad56b42`; exact-head CI [51928976874](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51928976874) queued.
