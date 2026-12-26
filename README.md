@@ -1765,3 +1765,6 @@ The complete delegated-instrument reconciliation has commenced at Regulation 1. 
 
 
 **Regulation 16 refinement:** Form 18's named deponent is now identity-linked to the person named in the attached provider authorisation, with a negative substitution regression. This extends the same evidence-continuity rule already added to Form 19. Exact-head CI is pending; see the [completion ledger](docs/COMPLETION_PROGRESS.md).
+
+
+**Regulation 18 refinement:** Forms 20 and 21 now have typed field-level content models, including the Form 20 deadline and directed-clerk particulars, Form 21 deponent and oath/commissioner particulars, and identity joins through the Regulation 32 service and evidence-submission records. Negative regressions cover deadline, oath-answer and deponent mismatches. Exact-head CI pending; see the [completion ledger](docs/COMPLETION_PROGRESS.md).
