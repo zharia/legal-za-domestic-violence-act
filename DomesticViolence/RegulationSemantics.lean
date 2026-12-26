@@ -3859,6 +3859,37 @@ def Regulation36Compliant (t : Regulation36Transitional) : Prop :=
   (t.priorActCouldHaveBeenDoneUnderCorrespondingNewProvision →
     t.priorActTreatedAsDoneUnderNewProvision)
 
+/-- Event-level transitional treatment for an act performed under the
+repealed 1999 regulations. The identity of the prior act and the corresponding
+new provision is explicit; preservation applies only where the act could
+have been done under that corresponding provision. -/
+structure Regulation36TransitionalActLink where
+  priorActIdentity : Nat
+  repealedProvisionIdentity : Nat
+  correspondingNewProvisionIdentity : Option Nat
+  actDoneUnderRepealedProvision : Prop
+  correspondingProvisionExists : Prop
+  actCouldHaveBeenDoneUnderNewProvision : Prop
+  treatedAsDoneUnderNewProvision : Prop
+
+def Regulation36TransitionalActLinkedCompliant
+    (t : Regulation36Transitional) (a : Regulation36TransitionalActLink) : Prop :=
+  Regulation36Compliant t ∧
+  (a.actDoneUnderRepealedProvision →
+    (0 < a.priorActIdentity ∧
+     0 < a.repealedProvisionIdentity ∧
+     a.correspondingProvisionExists ∧
+     (match a.correspondingNewProvisionIdentity with
+      | some provision => 0 < provision
+      | none => False) ∧
+     a.actCouldHaveBeenDoneUnderNewProvision =
+       t.priorActCouldHaveBeenDoneUnderCorrespondingNewProvision ∧
+     a.treatedAsDoneUnderNewProvision =
+       t.priorActTreatedAsDoneUnderNewProvision ∧
+     (a.actCouldHaveBeenDoneUnderNewProvision →
+       a.treatedAsDoneUnderNewProvision)))
+
+
 /-- Regulation 37 commenced the 2022 Regulations on Gazette publication,
 14 April 2023. -/
 def Regulation37CommencementDate : String := "2023-04-14"
