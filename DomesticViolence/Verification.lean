@@ -21529,6 +21529,34 @@ example : ¬ Regulation33RegisterSourceEvidenceLinked
     Regulation33RecordIdentityLinked, regulation33ValidRegister,
     regulation33ValidRegisterSource]
 
+/-- Regulation 33 register identities must be positive internal keys;
+zero is not an admissible matter identity. -/
+example : ¬ Regulation33Compliant
+    { regulation33ValidRegister with
+      identity := { regulation33ValidRegister.identity with
+        matterIdentity := 0 } } := by
+  simp [Regulation33Compliant, Regulation33RecordIdentityLinked,
+    regulation33ValidRegister]
+
+/-- An optional related court order, when present, must identify a real
+order record rather than the zero sentinel. -/
+example : ¬ Regulation33Compliant
+    { regulation33ValidRegister with
+      identity := { regulation33ValidRegister.identity with
+        relatedOrderIdentity := some 0
+        relatedOrderIdentityInRegister := some 0 } } := by
+  simp [Regulation33Compliant, Regulation33RecordIdentityLinked,
+    regulation33ValidRegister]
+
+/-- The register maintainer identity must itself be a positive actor key. -/
+example : ¬ Regulation33Compliant
+    { regulation33ValidRegister with
+      identity := { regulation33ValidRegister.identity with
+        clerkIdentity := 0
+        registerMaintainerIdentity := 0 } } := by
+  simp [Regulation33Compliant, Regulation33RecordIdentityLinked,
+    regulation33ValidRegister]
+
 example : Regulation33Compliant regulation33ValidRegister := by
   simp [Regulation33Compliant, Regulation33RecordIdentityLinked,
     regulation33ValidRegister]
