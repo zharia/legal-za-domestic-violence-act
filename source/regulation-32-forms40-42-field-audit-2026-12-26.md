@@ -173,3 +173,10 @@ The next source-to-model pass should focus on Regulation 32(13)–(18) residual 
 ### 26 December 2026 — Regulation 32(13)–(14) Form 40 join
 
 The non-service routing event now embeds the Form 40 event and checks the underlying non-service declaration, service-event identity, return-event identity and failed-service actor against the originating return. Positive identities are enforced for the newly obtained service area and amended document. Regression coverage rejects a detached return and substituted actor, alongside the existing missing-details, unsigned-amendment, wrong-notice-recipient and missing-contact cases. The record still treats the truth of the respondent's whereabouts, new address and clerk's real-world actions as evidential inputs.
+
+
+### 26 December 2026 — Regulation 32(5)–(6), (11) and (18): electronic service joined to Form 40
+
+The electronic service record now joins directly to the Form 40 event. It checks that the Form 40 declares electronic sending and does not simultaneously declare hand service in this event representation; service-event, sender/Form 40 server, document, intended-recipient and return identities agree; and transmission verification is attached in the Form 40. The electronic event's delivery-evidence record continues to bind its own document, destination and recipient, while its proof attachment must identify the same return.
+
+Regression cases reject a different Form 40 service event, a different document, a different sender and a different return. The model does not claim to prove real-world receipt or the truth of destination details. Statutory grounding: Regulation 32(5)–(6), (11) and (18), Gazette 48428, pp. 19–20.
