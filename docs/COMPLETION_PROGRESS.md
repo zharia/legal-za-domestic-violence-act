@@ -8056,3 +8056,8 @@ Intermediate failures were retained as failures and corrected before the success
 ### Regulation 8 — designated clerk actor and identity — 26 December 2026
 
 A source-to-model review of Regulation 8(1)–(3) found that the procedural duties were represented but the designated actor, the clerk of the court, was not independently encoded. Added `clerkIdentity` and `actorIsClerkOfCourt`, required when the pre-application duty is triggered. Refactored the regressions around a named positive fixture and added a negative test rejecting a non-clerk actor, while preserving the s 4(3) extension, all-official-languages portal availability and conditional portal confirmation. Source note: [Regulation 8 clerk identity reconciliation](../source/regulation-8-clerk-identity-reconciliation-2026-12-26.md). Exact-head CI pending.
+
+
+### Regulation 9 — designated clerk identity for repository capture — 26 December 2026
+
+Regulation 9(1) assigns capture of the prescribed 19 document classes to the clerk of the court. The capture predicate already covered document-kind completeness, conversion, case/unique reference, party/legal-practitioner metadata, applicable return date and prompt upload, but did not identify the designated actor. Added a positive clerk identity and explicit clerk-of-court qualification to `Regulation9Capture`, required by `Regulation9Compliant`, with projection theorems for both requirements. Source record updated: [Regulations 9–10 case-reference integration](../source/regulation-9-10-case-reference-integration-2026-12-24.md). Exact-head CI pending.
