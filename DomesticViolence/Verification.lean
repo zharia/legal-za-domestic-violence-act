@@ -30189,6 +30189,7 @@ def regulation18To32ValidInPersonJoin : Regulation18To32ServiceJoin :=
 
 example : Regulation18To32ServiceJoinCompliant regulation18To32ValidInPersonJoin := by
   simp [Regulation18To32ServiceJoinCompliant, Regulation18Compliant,
+    Regulation18Form20ContentCompliant, Regulation18Form21ContentCompliant,
     Regulation18To32IdentityLinked, regulation18To32ValidInPersonJoin,
     regulation18ValidAdditionalEvidence, regulation17ValidExtensionJoin,
     regulation17ValidProviderApplication, Regulation17FilingJoinCompliant,
@@ -30301,6 +30302,7 @@ def regulation18To32ValidElectronicJoin : Regulation18To32ServiceJoin :=
 
 example : Regulation18To32ServiceJoinCompliant regulation18To32ValidElectronicJoin := by
   simp [Regulation18To32ServiceJoinCompliant, Regulation18Compliant,
+    Regulation18Form20ContentCompliant, Regulation18Form21ContentCompliant,
     Regulation18To32IdentityLinked, regulation18To32ValidElectronicJoin,
     regulation18To32ValidInPersonJoin, regulation18ValidAdditionalEvidence,
     regulation17ValidExtensionJoin, regulation17ValidProviderApplication,
@@ -30321,6 +30323,7 @@ def regulation18WrongCourtIdentifiedClerk : Regulation18To32ServiceJoin :=
 example : ¬ Regulation18To32ServiceJoinCompliant
     regulation18WrongCourtIdentifiedClerk := by
   simp [Regulation18To32ServiceJoinCompliant, Regulation18Compliant,
+    Regulation18Form20ContentCompliant, Regulation18Form21ContentCompliant,
     Regulation18To32IdentityLinked, regulation18WrongCourtIdentifiedClerk,
     regulation18To32ValidInPersonJoin, regulation18ValidAdditionalEvidence,
     regulation15ClerkHandAuthority, Regulation32Compliant,
@@ -30469,6 +30472,7 @@ def regulation18WrongRequestInAffidavit : Regulation18To32ServiceJoin :=
 example : ¬ Regulation18To32ServiceJoinCompliant
     regulation18WrongRequestInAffidavit := by
   simp [Regulation18To32ServiceJoinCompliant, Regulation18Compliant,
+    Regulation18Form20ContentCompliant, Regulation18Form21ContentCompliant,
     Regulation18To32IdentityLinked, regulation18WrongRequestInAffidavit,
     regulation18To32ValidInPersonJoin, regulation18ValidAdditionalEvidence,
     regulation15ClerkHandAuthority, Regulation32Compliant,
@@ -30489,6 +30493,7 @@ def regulation18WrongUnderlyingRelief : Regulation18To32ServiceJoin :=
 example : ¬ Regulation18To32ServiceJoinCompliant
     regulation18WrongUnderlyingRelief := by
   simp [Regulation18To32ServiceJoinCompliant, Regulation18Compliant,
+    Regulation18Form20ContentCompliant, Regulation18Form21ContentCompliant,
     Regulation18To32IdentityLinked, regulation18WrongUnderlyingRelief,
     regulation18To32ValidInPersonJoin, regulation18ValidAdditionalEvidence,
     regulation17ValidExtensionJoin, regulation17ValidProviderApplication,
