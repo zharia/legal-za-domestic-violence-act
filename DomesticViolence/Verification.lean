@@ -33344,7 +33344,8 @@ example : Regulation24AlternativeServiceTimingAndSourceLinked
   refine ⟨by simp [Regulation24Subreg45CaptureTimingCompliant,
       regulation24PartialServiceCaptureTiming],
     by simp [regulation24ValidAlternativeJoin,
-      regulation24ValidAlternativeNotice],
+      regulation24ValidAlternativeNotice,
+      regulation24PartialServiceCaptureTiming],
     by simp [regulation24PartialServiceCaptureTiming],
     ?_⟩
   intro evidence hEvidence
