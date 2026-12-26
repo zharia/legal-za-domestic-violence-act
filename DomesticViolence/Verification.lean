@@ -35945,8 +35945,54 @@ example : ¬ Regulation26FurtherWarrantJoinCompliant
 
 /-! ## Regulation 27 Form 35 breach report and police bundle regressions -/
 
+def regulation27ValidForm35Content : Regulation27Form35Content :=
+  { complainantIdentity := 100
+    respondentIdentity := 200
+    protectionOrderIdentity := 270
+    breachedTermIdentity := 272
+    breachEventIdentity := 273
+    policeStationIdentity := 274
+    complainantSurnameRecorded := True
+    complainantFullNamesRecorded := True
+    complainantIdOrDateOfBirthRecorded := True
+    complainantHomeOrTemporaryAddressRecorded := True
+    complainantHomeContactTelephoneRecorded := True
+    complainantWorkAddressRecorded := True
+    complainantWorkTelephoneRecorded := True
+    complainantOccupationRecorded := True
+    protectionOrderDateAndCourtRecorded := True
+    respondentNameRecorded := True
+    respondentSurnameRecorded := True
+    respondentFullNamesRecorded := True
+    respondentIdOrDateOfBirthRecorded := True
+    respondentHomeAddressRecorded := True
+    respondentHomeTelephoneRecorded := True
+    respondentWorkAddressRecorded := True
+    respondentWorkTelephoneRecorded := True
+    breachDatesRecorded := True
+    breachPlacesRecorded := True
+    breachedTermIdentified := True
+    fullMannerOrExtentDetailsRecorded := True
+    deponentSignatureRecorded := True
+    deponentDateRecorded := True
+    commissionerAskedWhetherContentsUnderstood := True
+    answerAboutUnderstandingRecorded := True
+    commissionerAskedWhetherOathObjectedTo := True
+    answerAboutOathObjectionRecorded := True
+    commissionerAskedWhetherOathBindingOnConscience := True
+    answerAboutConscienceRecorded := True
+    commissionerAcknowledgementRecorded := True
+    deponentSignatureOrMarkPlacedInCommissionerPresence := True
+    swornOrAffirmedAtPlaceRecorded := True
+    swornOrAffirmedDateRecorded := True
+    commissionerFullNamesRecorded := True
+    commissionerDesignationRecorded := True
+    commissionerAppointmentAreaRecorded := True
+    commissionerWorkAddressRecorded := True }
+
 def regulation27ValidPaperBreach : Regulation27BreachAffidavit :=
-  { affidavitCorrespondsSubstantiallyWithForm35 := True
+  { form35Content := regulation27ValidForm35Content
+    affidavitCorrespondsSubstantiallyWithForm35 := True
     affidavitMadeByComplainant := True
     identifiesComplainantParticulars := True
     identifiesProtectionOrderDateAndCourt := True
@@ -35968,6 +36014,34 @@ def regulation27ValidPaperBreach : Regulation27BreachAffidavit :=
     certifiedCopyOfProtectionOrderSubmitted := True
     originalWarrantSubmitted := True
     electronicCopiesNeedNotBeCertified := False }
+
+example : Regulation27Form35ContentCompliant regulation27ValidForm35Content := by
+  simp [Regulation27Form35ContentCompliant, regulation27ValidForm35Content]
+
+example : ¬ Regulation27Form35ContentCompliant
+    { regulation27ValidForm35Content with
+      complainantWorkAddressRecorded := False } := by
+  simp [Regulation27Form35ContentCompliant, regulation27ValidForm35Content]
+
+example : ¬ Regulation27Form35ContentCompliant
+    { regulation27ValidForm35Content with
+      fullMannerOrExtentDetailsRecorded := False } := by
+  simp [Regulation27Form35ContentCompliant, regulation27ValidForm35Content]
+
+example : ¬ Regulation27Form35ContentCompliant
+    { regulation27ValidForm35Content with
+      answerAboutConscienceRecorded := False } := by
+  simp [Regulation27Form35ContentCompliant, regulation27ValidForm35Content]
+
+example : ¬ Regulation27BreachReportJoinCompliant
+    { regulation27ValidBreachReportJoin with
+      affidavit := { regulation27ValidBreachReportJoin.affidavit with
+        form35Content := { regulation27ValidForm35Content with
+          breachedTermIdentity := 999 } } } := by
+  simp [Regulation27BreachReportJoinCompliant, Regulation27Compliant,
+    Regulation27Form35ContentCompliant, Regulation27BreachIdentityLinked,
+    regulation27ValidBreachReportJoin, regulation27ValidPaperBreach,
+    regulation27ValidForm35Content]
 
 def regulation27ValidElectronicBreach : Regulation27BreachAffidavit :=
   { regulation27ValidPaperBreach with
