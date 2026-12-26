@@ -21848,6 +21848,33 @@ example :
 
 example : Regulation37CommencementDate = "2023-04-14" := rfl
 
+def regulation37CommencementFixture : Regulation37CommencementEvent :=
+  { instrumentTitle := "Domestic Violence Regulations, 2022"
+    gazettePublicationDate := "2023-04-14"
+    commencementDate := "2023-04-14"
+    commencementOccursUponPublication := True }
+
+example : Regulation37CommencementCompliant regulation37CommencementFixture := by
+  simp [Regulation37CommencementCompliant, regulation37CommencementFixture,
+    Regulation37CommencementDate]
+
+/-- The commencement date cannot be later than the publication date when
+Regulation 37 says commencement occurs upon publication. -/
+example : ¬ Regulation37CommencementCompliant
+    { regulation37CommencementFixture with commencementDate := "2023-04-15" } := by
+  simp [Regulation37CommencementCompliant, regulation37CommencementFixture,
+    Regulation37CommencementDate]
+
+/-- The commencement record must identify the actual 2022 Regulations
+instrument rather than a different delegated instrument. -/
+example : ¬ Regulation37CommencementCompliant
+    { regulation37CommencementFixture with
+      instrumentTitle := "Domestic Violence Amendment Regulations" } := by
+  simp [Regulation37CommencementCompliant, regulation37CommencementFixture,
+    Regulation37CommencementDate]
+
+
+
 
 
 
