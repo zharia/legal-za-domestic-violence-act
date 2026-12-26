@@ -17805,7 +17805,7 @@ example : ¬ Regulation4Compliant
           factsAvailableAtDecision := False
           relevantFactorsConsidered := False
           reasonsRecorded := False }
-          potentialComplainantProtectedClass := none
+        potentialComplainantProtectedClass := none
         reportPrepared := True
         reportSubmitted := True
         reportCorrespondsSubstantiallyWithForm2 := True
@@ -26498,7 +26498,7 @@ example :
             suspicionOnReasonableGrounds := False }
           functionaryIdentity := some 41
           reportPrepared := True
-          potentialComplainantProtectedClass := some .child
+        potentialComplainantProtectedClass := some .child
         reportSubmitted := True
           reportCorrespondsSubstantiallyWithForm2 := True
           reportSignedByFunctionary := True
@@ -26539,7 +26539,7 @@ example :
             suspicionOnReasonableGrounds := False }
           functionaryIdentity := some 41
           reportPrepared := True
-          potentialComplainantProtectedClass := some .child
+        potentialComplainantProtectedClass := some .child
         reportSubmitted := True
           reportCorrespondsSubstantiallyWithForm2 := True
           reportSignedByFunctionary := True
@@ -26578,7 +26578,7 @@ example :
             suspicionOnReasonableGrounds := False }
           functionaryIdentity := some 42
           reportPrepared := True
-          potentialComplainantProtectedClass := some .child
+        potentialComplainantProtectedClass := some .child
         reportSubmitted := True
           reportCorrespondsSubstantiallyWithForm2 := True
           reportSignedByFunctionary := True
