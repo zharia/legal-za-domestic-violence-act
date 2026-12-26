@@ -3865,3 +3865,7 @@ Add a source-evidence layer that separately identifies the Form 34 affidavit and
 - [x] Require all four Regulation 26 operational record identities to be pairwise distinct.
 - [x] Remove redundant duplicate positivity conjuncts in Regulation 25 source predicate.
 - [ ] Exact-head full CI for `844a4072f8bac3549d58ea457422755802c39e50` (run `51926619719`).
+
+
+- [x] Correct the existing inline Regulation 26 verification literal after the new conditional certification field was introduced.
+- [ ] Obtain and pass exact-head full CI for corrected fixture head `97e8d809ea9c1897cebec6ab27cb899e156d63fd`.
