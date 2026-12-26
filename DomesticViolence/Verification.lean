@@ -17651,7 +17651,13 @@ example :
 example :
     Regulation3Compliant
       { reasonablyPossibleToPerformRegulation3 := False
+        actorIdentity := 0
+        actorIsSapsMember := False
+        complainantIdentity := 0
+        explanationRecipient := .complainant
+        explanationRecipientIdentity := 0
         explainsSapsAssistanceAsCircumstancesRequire := False
+        explainsSuitableShelterAndMedicalTreatmentArrangements := False
         explainsProtectionOrderRightEvenWithoutCriminalComplaint := False
         explainsSimultaneousSafetyMonitoringNoticeForSafetyHealthWellbeing := False
         explainsCriminalComplaintRight := False
