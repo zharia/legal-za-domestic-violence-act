@@ -81,3 +81,8 @@ The previously missing complainant-specific alternative-service scenario is now 
 The identity link now uses an optional warrant identity: it must be absent for the respondent bundle and present, positive and identical across the warrant record and alternative-service request for the complainant bundle. Positive and negative regressions cover both branches, wrong initial actor, substituted warrant identity and omission of the complainant warrant link. The original/certified-copy wording discrepancy for the respondent remains open for legal review.
 
 The new source-evidence record links distinct Form 40, Form 41, Form 42 and requester-notification document/artifact identities to their court or case records, together with final order, case, intended recipient, requester, service event, request and order identities. It also conditionally links the warrant for the complainant bundle. Positive fixtures cover both bundles; negative regressions reject a substituted warrant and missing Form 42 authenticity assessment. Exact-head CI pending.
+
+
+### Conditional warrant source-artifact provenance — 26 December 2026
+
+The complainant alternative-service source packet now requires more than a matching warrant number: it carries the warrant's separate source-document identity and source-artifact identity, each matched to the court record, together with source-origin, authenticity-assessment and artifact-match assertions. These warrant source fields must all be present and positive for the complainant certified-order-plus-original-warrant bundle; all must be absent for the respondent original-order-only bundle. Regressions reject a missing warrant artifact and a substituted court-record artifact identity. Exact-head CI pending.
