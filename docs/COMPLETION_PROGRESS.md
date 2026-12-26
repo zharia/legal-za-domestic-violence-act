@@ -8789,3 +8789,8 @@ The executable model inventory exposed a proof regression after extracting `Regu
 ### Exact-head CI restored for Regulation 23–25 warrant continuity — 26 December 2026
 
 After the initial proof adjustment left the executable inventory unsatisfied, the continuity fixture was simplified further by using Lean's kernel decision procedure on the fully concrete positive fixture. The exact code head `860660a9610fac79bbff64c519ff0be06818384f` passed the pinned Lean build, proof-hole checks and executable model inventory in [CI run 52012549858](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52012549858). A subsequent proof-only simplification to `by decide` is under exact-head verification in run 52012769687; this later head is not yet claimed green.
+
+
+### Regulation 29 deadline precision — 26 December 2026
+
+Regulation 29(1) requires the clerk to notify the area-relevant station commander and National Commissioner as soon as reasonably possible, but no later than 24 hours after issue of the final protection order. The deadline model has been upgraded from whole-hour timestamps to minute-resolution timestamps. The 24-hour bound is now 1,440 minutes; the independent "as soon as reasonably possible" requirement remains a separate compliance predicate. The positive fixture tests the exact 1,440-minute boundary, while negative regressions reject a notification one minute late and a timestamp before order issue. Documentary provenance now carries minute-resolution issue, notification, service and ICMS-capture times, retaining the requirement that service precedes capture. Statutory source: Government Gazette 48428, 14 April 2023, Regulation 29(1)–(3), pp. 15–16. Exact-head CI pending.
