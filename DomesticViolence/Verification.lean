@@ -17752,7 +17752,7 @@ example :
 example :
     Regulation5Compliant
       { reporterIsAdult := True
-      reportedPersonProtectedClass := some .child
+        reportedPersonProtectedClass := some .child
         knows := True
         reasonableGroundsAssessment := {
           basis := {
@@ -17775,7 +17775,7 @@ example :
 example :
     ¬ Regulation5Compliant
       { reporterIsAdult := True
-      reportedPersonProtectedClass := some .child
+        reportedPersonProtectedClass := some .child
         knows := True
         reasonableGroundsAssessment := {
           basis := {
@@ -17819,7 +17819,7 @@ example : ¬ Regulation4Compliant
 person: the target must be a child, person with a disability or older person. -/
 example : ¬ Regulation5ReportingTrigger
     { reporterIsAdult := True
-    reportedPersonProtectedClass := none
+      reportedPersonProtectedClass := none
       knows := True
       reasonableGroundsAssessment := {
         basis := {
@@ -17867,7 +17867,7 @@ there is no reasonable-grounds belief or suspicion. -/
 example :
     Regulation5ReportingTrigger
       { reporterIsAdult := True
-      reportedPersonProtectedClass := some .child
+        reportedPersonProtectedClass := some .child
         knows := True
         reasonableGroundsAssessment := {
           basis := {
@@ -17892,7 +17892,7 @@ the adult reporter has neither knowledge nor their own reasonable grounds. -/
 example :
     ¬ Regulation5ReportingTrigger
       { reporterIsAdult := True
-      reportedPersonProtectedClass := some .child
+        reportedPersonProtectedClass := some .child
         knows := False
         reasonableGroundsAssessment := {
           basis := {
