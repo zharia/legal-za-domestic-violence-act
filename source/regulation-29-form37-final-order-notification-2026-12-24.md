@@ -61,3 +61,8 @@ Added an explicit distinctness invariant for the Form 37 notification artifact s
 ### Isolated recipient-artifact distinctness regression — 26 December 2026
 
 Refined the negative test so it changes both the Commissioner's notification artifact identity and its service-packet identity to the station notification's artifact. The only violated condition is now the explicit distinct-artifact invariant, rather than a mismatch between an artifact and its own packet reference. Exact-head CI pending.
+
+
+### Minute-resolution Regulation 29 verification accepted — 26 December 2026
+
+The minute-resolution Regulation 29 deadline, exact 1,440-minute boundary, one-minute-late rejection, pre-issue rejection, and issue → notification → both recipient services → ICMS capture ordering passed the pinned Lean build, proof-hole checks and executable model inventory at code head `8e1acc0aaa7af40ada84fadcbb307be5924a2124` in [CI run 52014752963](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52014752963). The subsequent isolated distinct-recipient-artifact regression is a later change and remains under exact-head verification.
