@@ -3822,3 +3822,14 @@ Add a source-evidence layer that separately identifies the Form 34 affidavit and
 
 
 - [x] Exact-head full CI for Form 24/25/26 artifact-to-Regulation-20-identity joins: `51873857067` passed at `97b28a1a08cba2591bb14a306313082af8fa8d0c`.
+
+
+### Regulation 24(4)–(5) conditional capture timing
+
+- [x] Reconcile the wording against official GN R.3289, GG 48428, printed p. 280.
+- [x] Model the separate inability-to-serve trigger in subregulation (4) and service-effected trigger in subregulation (5).
+- [x] Add partial-service positive scenario with Form 40/41 capture and repository recording.
+- [x] Add total-non-service scenario without inventing the subregulation (5) capture trigger.
+- [x] Add negative test for missing capture after service under subregulation (3).
+- [ ] Exact-head full CI for `f77217e008d8b90141e068311f37fe7afb11190e` (run `51916537832`).
+- [ ] Reconcile `Regulation24AlternativeServiceSourceEvidenceLinked` so Form 40/41 capture evidence is conditional on the actual subregulation (5) trigger, without losing provenance where capture exists outside that trigger.
