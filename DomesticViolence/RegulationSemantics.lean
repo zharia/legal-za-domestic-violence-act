@@ -668,6 +668,7 @@ structure Regulation10Form10Order where
   expiryReportActor : Regulation10ExpiryReportActor
   expiryReportIdentity : Nat
   expiryReportSubmitterIdentity : Nat
+  expiryReportDelegateIdentity : Option Nat
   stationCommanderIdentity : Nat
   expiryReportCourtIdentity : Nat
   delegateAuthorisedByStationCommander : Prop
@@ -703,8 +704,11 @@ def Regulation10ExpiryReportCompliant
   o.expiryReportSubmittedToCourt ∧
   (match o.expiryReportActor with
    | .stationCommander =>
-       o.expiryReportSubmitterIdentity = o.stationCommanderIdentity
-   | .delegate => o.delegateAuthorisedByStationCommander)
+       o.expiryReportSubmitterIdentity = o.stationCommanderIdentity ∧
+       o.expiryReportDelegateIdentity = none
+   | .delegate =>
+       o.delegateAuthorisedByStationCommander ∧
+       o.expiryReportDelegateIdentity = some o.expiryReportSubmitterIdentity)
 
 /-- Form 10's expiry report is distinct from Form 11: it is filed by the
 station commander or an authorised delegate with the court within 48 hours
