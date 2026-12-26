@@ -7858,3 +7858,8 @@ The Form 37 audit added station-commander email/facsimile/telephone and National
 ### Regulation 31 Form 39 party and order particulars — implementation added
 
 Added explicit applicant/respondent ID-number-or-date-of-birth particulars, original-order issuing court and court-order place. Negative regressions reject omission of each. Existing distinction between applicant's requested relief and the court's actual outcome, conditional variation terms, dual recipient forwarding and Regulation 30–31 identity continuity remain intact. Source note `source/regulation-31-form39-party-order-reconciliation-2026-12-26.md`. Code head `24ef7965edf37dce6494ff0c85127b04fc2a34e5`; exact-head CI `51938337876` queued.
+
+
+**Accepted — Regulation 30 Form 38 field-level reconciliation:** exact-head full CI [51938122180](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51938122180) passed at `54ab065fcbd46675bd9f0222f10300af45ce97e4`, including the full Lean build and executable model inventory. The stale test was corrected; all new prescribed-field and optional-contact regressions now pass.
+
+**Accepted — Regulation 31 Form 39 party/order particulars:** exact-head full CI [51938337876](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51938337876) passed at `24ef7965edf37dce6494ff0c85127b04fc2a34e5`, including the full Lean build and executable model inventory.
