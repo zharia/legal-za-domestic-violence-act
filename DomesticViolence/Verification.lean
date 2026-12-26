@@ -13669,6 +13669,58 @@ example : ¬ Regulation32ReturnFilingEventLinkedCompliant
     Regulation32ReturnFilingCompliant, regulation32ReturnFilingEventFixture,
     regulation32EmailFilingFixture, regulation32HandFilingFixture]
 
+
+/-! Regulation 32(1): special hand-service actors are the sheriff, a peace
+officer or a member of the police service. The clerk is not in this list. -/
+
+example :
+    Regulation32AuthorityCompliant
+      { serviceMode := .inPerson
+        specialHandServiceDocument := True
+        actor := .sapsMember
+        otherwiseSpecifiedByActOrRegulations := False
+        clerkServesByCertifiedCopyOrElectronicService := False
+        certifiedCopyHandedToPersonServed := True
+        documentForwardedRatherThanServed := False
+        forwardedElectronicallyOrCertifiedCopyByHand := False
+        resistanceEncounteredOrReasonablyAnticipated := False
+        serverIsNotSapsMember := False
+        policeAssistanceRequested := False
+        partyRequiringServiceBearsServiceCosts := True } := by
+  simp [Regulation32AuthorityCompliant, IsRegulation32HandServiceActor]
+
+example :
+    ¬ Regulation32AuthorityCompliant
+      { serviceMode := .inPerson
+        specialHandServiceDocument := True
+        actor := .clerkOfCourt
+        otherwiseSpecifiedByActOrRegulations := False
+        clerkServesByCertifiedCopyOrElectronicService := True
+        certifiedCopyHandedToPersonServed := True
+        documentForwardedRatherThanServed := False
+        forwardedElectronicallyOrCertifiedCopyByHand := False
+        resistanceEncounteredOrReasonablyAnticipated := False
+        serverIsNotSapsMember := False
+        policeAssistanceRequested := False
+        partyRequiringServiceBearsServiceCosts := True } := by
+  simp [Regulation32AuthorityCompliant, IsRegulation32HandServiceActor]
+
+example :
+    ¬ Regulation32AuthorityCompliant
+      { serviceMode := .inPerson
+        specialHandServiceDocument := True
+        actor := .otherActorAuthorisedByActOrRegulations
+        otherwiseSpecifiedByActOrRegulations := True
+        clerkServesByCertifiedCopyOrElectronicService := False
+        certifiedCopyHandedToPersonServed := True
+        documentForwardedRatherThanServed := False
+        forwardedElectronicallyOrCertifiedCopyByHand := False
+        resistanceEncounteredOrReasonablyAnticipated := False
+        serverIsNotSapsMember := False
+        policeAssistanceRequested := False
+        partyRequiringServiceBearsServiceCosts := True } := by
+  simp [Regulation32AuthorityCompliant, IsRegulation32HandServiceActor]
+
 end DomesticViolenceAct
 
 
