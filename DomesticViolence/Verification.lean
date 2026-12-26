@@ -18496,6 +18496,7 @@ example : Regulation10Form10OrderCompliant
     { regulation10ValidForm10Order with
       expiryReportActor := .delegate
       expiryReportSubmitterIdentity := 123
+      expiryReportDelegateIdentity := some 123
       delegateAuthorisedByStationCommander := True } := by
   simp [Regulation10Form10OrderCompliant, Regulation10ExpiryReportCompliant, regulation10ValidForm10Order,
     RegulationDateOnOrAfter, RegulationDateBefore] <;> decide
