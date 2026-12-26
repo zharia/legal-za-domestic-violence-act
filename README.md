@@ -1709,3 +1709,6 @@ Regulation 32(17) now has an event-linked amended-document model: all amendments
 
 
 The corrected Regulation 32(1) actor rule (clerk of the court, sheriff or peace officer) has now passed exact-head CI, including model inventory, on run [51941513513](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51941513513). This supersedes the earlier run for the reverted actor interpretation.
+
+
+Regulation 32(5)–(6), (11) and (18) now have an identity-bound electronic-service event model linking the sender, document, intended recipient, destination, section 13(1)(b) condition, delivery evidence, return and original-document effect. Positive/negative regressions are present; exact-head CI is pending.
