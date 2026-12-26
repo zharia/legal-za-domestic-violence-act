@@ -1708,3 +1708,6 @@ Latest verification correction: runs `51870821616` and `51870923466` failed only
 
 
 Added direct response-clock consequences at `188fe55f5f34444937432232938e3929a5f5a2c9`: no granted extension means the service-linked extension predicate is false; after five ordinary court days, unremedied non-furnishing with no cancellation satisfies the failure predicate. The proof does not treat a filed/refused application as an extension. Exact-head full CI `51871488544` queued. Continue to verify the source-linked outcome matrix and the statutory grounds for cancellation; no acceptance until the full model inventory passes.
+
+
+**Accepted:** the Form 19/Form 22 four-outcome source matrix and the unreasoned-refusal negative test passed exact-head full CI `51871276907` at `76e2412b31caf4f2e5ae22130c2b435ad13198c5`. The failure was the missing unfold of the refused-cancellation join; after correcting that, full Lean build and executable inventory passed. The separate response-clock consequence proofs at `188fe55f5f34444937432232938e3929a5f5a2c9` are under exact-head CI `51871488544`.
