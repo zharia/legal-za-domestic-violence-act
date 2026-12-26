@@ -65,3 +65,12 @@ Exact-head full CI [51580676451](https://github.com/zharia/legal-za-domestic-vio
 The model is source-bounded and still abstracts individual Form 20/21/22 particulars into semantic predicates. It does not prove the truth or sufficiency of provider evidence, the correctness of a court's decision, or the operation of deployed ICMS/repository systems. The Form 20 deadline is represented as a compliance condition; this model does not yet calculate court-day deadlines or resolve all section 5B timing questions.
 
 The detailed field-level reconciliation of Forms 18 and 19 remains open. Regulations 20–31 and the complete Regulations 1–37 source-to-model audit remain outstanding. Independent South African legal review is required.
+
+
+## Form 20 and Form 21 field-level content refinement — 26 December 2026
+
+The previous Reg 18 predicates grouped individual Form 20 and Form 21 particulars into broad propositions. The field-level model now records Form 20's application/direction/provider/request identities; the selected extension or cancellation ground; Magistrate's Court fax, email and telephone particulars; the additional evidence requested; the court-directed clerk identity and qualification; the provider service destination; the affidavit deadline date and time; confidentiality; magistrate signature/date; and the directed clerk's fax, telephone, cellular, email and physical address, signature, Persal number and date.
+
+Form 21 now separately records the affidavit/request/application/direction/provider/deponent/clerk identities; clerk contact details; designated person and provider contact details; deponent name, identity, designation, provider and address; response to the requested evidence; signature and date; all three oath-question answers; the commissioner's acknowledgement of understanding; signature in the commissioner's presence; oath/affirmation administration; commissioner identity and appointment/work particulars; and confidentiality. The Form 20 and Form 21 request, application, direction, provider and clerk identities are bound across the form pair and Regulation 32 service join; Form 21 affidavit and deponent identities are bound to capture/court-submission provenance.
+
+Negative regressions reject an invalid Form 20 deadline time, an omitted Form 21 oath-conscience answer and a substituted Form 21 deponent. The model formalises prescribed fields and identity continuity, not the truth or legal sufficiency of the affidavit's substantive assertions. Exact-head CI pending.
