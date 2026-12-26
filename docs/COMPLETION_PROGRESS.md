@@ -7680,3 +7680,10 @@ Added a complete source-linked refused-extension scenario. It pairs a Form 19 ex
 ### s 5B(11)(a) cancellation source scenarios — 26 December 2026
 
 Added source-linked granted-cancellation and refused-cancellation scenarios. Both pair a Form 19 cancellation application with a Form 22 cancellation outcome and Regulation 32 service return, retaining the same direction/provider/application/service-event/source identities. The granted branch requires a permitted cancellation ground; the refused branch remains a refusal and does not mark the direction cancelled. This completes source-linked positive coverage for all four Form 19/Form 22 decision outcomes: extension granted, extension refused, cancellation granted and cancellation refused. Code head `72671015ee93e0ff7cd050d6be9f79a52a20f812`; exact-head CI pending.
+
+
+### s 5B(11)(a) Form 19/Form 22 outcome proof correction — 26 December 2026
+
+The first integrated outcome-matrix runs exposed genuine proof defects: the granted-cancellation theorem had been paired with the refused-outcome join, and the refused-outcome fixtures did not satisfy Regulation 19's requirement that reasons for an unsuccessful Form 22 outcome be recorded. These were corrected; no proof holes or weakened predicates were used. The corrected cancellation theorem head `072d9bd4e8efdcd132b45f469d36bc122fb41535` is undergoing exact-head full CI `51870821616`.
+
+A further negative regression now explicitly rejects a Form 22 unsuccessful outcome where reasons are not recorded. Test head `fc3434f8188925e5fce1cdf4f6ae7d3f75a7ceaf`; exact-head CI pending. The four source-linked decision scenarios remain provisional until the exact-head run passes.
