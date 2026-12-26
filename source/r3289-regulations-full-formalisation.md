@@ -64,6 +64,10 @@ The source requires the Form 5 notice to be **handed to the complainant** (Regul
 
 The Gazette's Regulation 6(3) cross-reference to the notice “referred to in subregulation (3)” is retained as a source-text anomaly; the model encodes the accessibility duty without silently correcting the printed cross-reference. See `source/regulation-6-form5-handover-reconciliation-2026-12-26.md`.
 
+## Regulation 7 — actual Form 6 submission event (26 December 2026)
+
+Regulation 7(1) requires the completed Form 6 to be submitted to the clerk in person, electronically or through the online portal. The prior model recorded the channel but not the fact of submission. Added `applicationSubmittedToClerk` as an independent requirement; the versioned Form 6A path inherits it through `Regulation7Compliant`. Added a negative regression for a completed application that was never submitted. The representative-application and s 4(3)(b) consent branches are unchanged. See `source/regulation-7-form6-submission-reconciliation-2026-12-26.md`.
+
 ## Regulations 9–10 — additional substantive model
 
 Regulation 9(1)(a)–(s) is now represented by a closed 19-constructor document-kind type, with a completeness theorem proving every constructor appears in the inventory. Each capture record requires scan/conversion to a repository-compatible format, upload under a case/unique reference, party names, identity numbers and dates of birth, legal-practitioner particulars, return date when applicable, and upload as soon as possible after submission/filing. This does not deem the integrated repository operational or s 6A commenced; those remain separate status/evidence gates.
