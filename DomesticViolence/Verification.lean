@@ -18090,7 +18090,7 @@ example :
         clerkUnableToServeOneOrBothParties := False
         form40NonServiceReturnCompleted := False
         form41AlternativeServiceRequestCompleted := False
-        clerkApproachesCourtForAlternativeService := False
+        clerkApproachesCourtForAlternativeService := False } := by
   simp [Regulation24Compliant]
 
 example :
@@ -33344,7 +33344,7 @@ example : Regulation24AlternativeServiceTimingAndSourceLinked
   refine ⟨by simp [Regulation24Subreg45CaptureTimingCompliant,
       regulation24PartialServiceCaptureTiming],
     by simp [regulation24ValidAlternativeJoin,
-      regulation24ValidAlternativeJoin],
+      regulation24ValidAlternativeNotice],
     by simp [regulation24PartialServiceCaptureTiming],
     ?_⟩
   intro evidence hEvidence
