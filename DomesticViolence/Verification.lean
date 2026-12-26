@@ -20731,12 +20731,14 @@ def regulation29ValidHandService : Regulation29RecipientService :=
   { serviceMode := .inPerson
     effectedByClerkOfCourt := True
     certifiedCopyHandedIfInPerson := True
+    serviceTimeMinutes := 7441
     returnOfService := regulation29ValidServiceReturn }
 
 def regulation29ValidElectronicService : Regulation29RecipientService :=
   { serviceMode := .electronic
     effectedByClerkOfCourt := True
     certifiedCopyHandedIfInPerson := False
+    serviceTimeMinutes := 7442
     returnOfService := {
       regulation29ValidServiceReturn with
       serviceWasByHand := False
@@ -20936,6 +20938,20 @@ example : ¬ Regulation29NotificationSourceEvidenceLinked
     regulation29ValidNotification
     { regulation29ValidNotificationSource with
       stationServiceTimeMinutes := 7439 } := by
+  simp [Regulation29NotificationSourceEvidenceLinked,
+    Regulation29Compliant, Regulation29IdentityLinked,
+    Regulation29Form37ContentComplete, Regulation29Within24Hours,
+    Regulation29RecipientServiceCompliant, Regulation32ReturnCompliant,
+    regulation29ValidNotification, regulation29ValidForm37,
+    regulation29ValidHandService, regulation29ValidElectronicService,
+    regulation29ValidServiceReturn, regulation29ValidNotificationSource]
+
+/-- Source service timestamps must agree with the actual recipient
+service events, not merely satisfy a plausible chronological order. -/
+example : ¬ Regulation29NotificationSourceEvidenceLinked
+    regulation29ValidNotification
+    { regulation29ValidNotificationSource with
+      stationServiceTimeMinutes := 7440 } := by
   simp [Regulation29NotificationSourceEvidenceLinked,
     Regulation29Compliant, Regulation29IdentityLinked,
     Regulation29Form37ContentComplete, Regulation29Within24Hours,
