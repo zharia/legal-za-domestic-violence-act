@@ -3705,3 +3705,15 @@ Add a source-evidence layer that separately identifies the Form 34 affidavit and
 - [ ] Link provider response evidence to the relevant direction, service event, content, provider and court record.
 - [ ] Preserve explicit absence where no notification or response event occurred.
 
+
+
+### Accepted Regulations 21–22 and s 5B(11)(a) follow-on
+
+- [x] Regulation 21 website-owner authority and exact publication-capture identity passed `51867081738` and `51867286177`.
+- [x] Regulation 22 Form 28/State-payment/refund source provenance passed `51866879550` and `51866913659`.
+- [x] s 5B(11)(a) Form 16/Regulation 32/Form 18 source packet passed `51853434677`.
+- [x] s 5B(11)(a) Form 18 response-time/calendar provenance passed `51854827630`.
+- [x] Integrated positive Form 19/Form 22 extension source scenario included in current full CI `51867286177`.
+- [x] Add negative Form 19 court-submission artifact and Form 22 service-return-event substitution regressions.
+- [ ] Exact-head CI for `eb1111f449f33273ebcd33ce95289b28c71fa2a8`.
+- [ ] Add source-linked refused-extension, granted-cancellation and refused-cancellation scenarios.
