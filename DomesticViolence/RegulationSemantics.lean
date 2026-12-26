@@ -7245,6 +7245,7 @@ def Regulation32Form42Compliant (f : Regulation32Form42) : Prop :=
 
 structure Regulation32Form42OrderLink where
   originatingServiceEventIdentity : Nat
+  requestFailedServiceEventIdentity : Nat
   originatingApplicationNumber : Nat
   requestApplicationNumber : Nat
   orderApplicationNumber : Nat
@@ -7259,6 +7260,7 @@ def Regulation32Form42OrderLinkedCompliant
   Regulation32Form41Compliant j.request ∧
   Regulation32Form42Compliant j.order ∧
   0 < j.originatingServiceEventIdentity ∧
+  j.requestFailedServiceEventIdentity = j.originatingServiceEventIdentity ∧
   j.originatingApplicationNumber = j.requestApplicationNumber ∧
   j.originatingApplicationNumber = j.orderApplicationNumber ∧
   j.request.applicationNumber = j.requestApplicationNumber ∧
