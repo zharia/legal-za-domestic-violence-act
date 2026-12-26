@@ -8250,3 +8250,8 @@ Added `sapsMember` to the shared actor enumeration without admitting it to `IsRe
 ### Regulation 32 actor-set regressions — full enumerated coverage — 26 December 2026
 
 Extended the actor regressions beyond the first separation proof: sheriff and SAPS member are both positively accepted as 32(7) return filers; peace officer and an otherwise-authorised actor are rejected as 32(7) return filers; SAPS member is positively accepted and peace officer rejected for the 32(13)(a) re-routing role. The 32(1) special hand-service predicate remains clerk/sheriff/peace officer. Commit: `d63d2722c29dfd443215bbccc12979716ef2ed8c`. Exact-head CI pending.
+
+
+### Regulation 32(5)–(6), (11)–(12), (18) — electronic proof identity continuity — 26 December 2026
+
+The electronic-service event previously required a delivery-evidence identity, return identity and a proposition that proof was attached, but did not explicitly bind either evidence record to the service event or the attachment to the particular return. Added `deliveryEvidenceServiceEventIdentity`, `returnServiceEventIdentity` and `proofAttachedToReturnIdentity`; compliance now requires both evidence records to identify the same service event and the proof-attachment identity to equal the return identity. Added negative regressions for a delivery report from another service event, a return from another event and proof attached to a different return. This is provenance integrity, not an additional substantive delivery requirement. Commits: `9d50d701f224e08dc31e27462ca03328aa02b30f`, `830fef1e4276a67c900ff1d96edd92cd57665d2e`. Exact-head CI pending.
