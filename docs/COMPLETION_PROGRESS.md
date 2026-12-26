@@ -7851,3 +7851,10 @@ Reconciled Form 38 Parts A/B against the official Gazette (printed pp. 355–357
 ### Regulation 29 Form 37 recipient particulars — implementation added
 
 The Form 37 audit added station-commander email/facsimile/telephone and National Commissioner email/facsimile/telephone as six distinct, availability-conditioned fields. The clerk's date is explicit alongside the existing signature. Tests reject omission of available channels and clerk date, while accepting genuinely unavailable contact channels without invented data. Existing Regulation 29 deadline, area-based station selection, two-recipient service/returns and ICMS capture chain remain intact. Source note `source/regulation-29-form37-recipient-particulars-2026-12-26.md`. Code head `3d78f22c80f1e6a383e210ce2fa9bf74937b46fb`; exact-head CI `51937810430` running.
+
+
+**Verification correction:** the first two Form 38 exact-head runs (`51937516473`, `51937810430`) exposed one stale regression still referring to the former unconditional respondent-address field after the model was refined to availability-conditioned recording. The regression now tests the new field pair (`respondentHomeAddressAvailable` → `recordsRespondentHomeAddressWhenAvailable`). Corrected code head `54ab065fcbd46675bd9f0222f10300af45ce97e4`; exact-head CI `51938122180` queued. The earlier failed runs are not counted as accepted verification.
+
+### Regulation 31 Form 39 party and order particulars — implementation added
+
+Added explicit applicant/respondent ID-number-or-date-of-birth particulars, original-order issuing court and court-order place. Negative regressions reject omission of each. Existing distinction between applicant's requested relief and the court's actual outcome, conditional variation terms, dual recipient forwarding and Regulation 30–31 identity continuity remain intact. Source note `source/regulation-31-form39-party-order-reconciliation-2026-12-26.md`. Code head `24ef7965edf37dce6494ff0c85127b04fc2a34e5`; exact-head CI `51938337876` queued.
