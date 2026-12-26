@@ -46,3 +46,8 @@ The legal correspondence conclusion remains an externally reviewable classificat
 ### Regression tactic correction — 27 December 2026
 
 The first source-evidence fixtures used `by decide` over predicates containing proposition-valued evidence assertions. Lean correctly rejected synthesis of `Decidable` for those opaque proposition fields; this was a verification tactic issue, not a model-build failure. The fixtures now explicitly unfold the source-link and transitional predicates with `simp`. Failed inventory runs 52022814656, 52022858926, 52022952352, 52023000021, 52023149160 and 52023188812 remain visible in Actions history. Corrected code head `6127936b289085fe16ea17dddb7118f58f286e9e` is under pinned Lean and executable-inventory verification in run 52023346250.
+
+
+### Exact-head CI acceptance — Regulation 36 and 37 source evidence — 27 December 2026
+
+The combined Regulation 36 correspondence-source model and Regulation 37 commencement-source model passed the pinned Lean build, proof-hole scan and executable model inventory at code head `6127936b289085fe16ea17dddb7118f58f286e9e` in [CI run 52023346250](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52023346250). The failed intermediate inventory runs are retained and documented above. This acceptance verifies the Lean implementation and regression inventory, not the external authenticity of source artifacts or the legal correctness of a supplied Regulation 36 correspondence classification.
