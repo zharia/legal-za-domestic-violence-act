@@ -3944,3 +3944,12 @@ Add a source-evidence layer that separately identifies the Form 34 affidavit and
 - [x] Model all three Form 38 Part B oath-question answers, deponent acknowledgement/execution, oath place/date and commissioner particulars.
 - [x] Add omission regressions and positive no-invented-contact-data regression.
 - [ ] Exact-head full CI for Form 38 field reconciliation head `8e529953fb9abbbc034950a8a0b7adc07a55e77b`.
+
+
+### Regulation 29 — Form 37 recipient particulars
+
+- [x] Model station-commander email/fax/telephone and National Commissioner email/fax/telephone as distinct channels.
+- [x] Require recording of each available channel without inventing unavailable contact data.
+- [x] Model the clerk's date separately from signature.
+- [x] Add negative and positive availability regressions.
+- [ ] Exact-head full CI for Form 37 recipient particulars head `3d78f22c80f1e6a383e210ce2fa9bf74937b46fb` (run `51937810430`).
