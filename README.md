@@ -1667,3 +1667,10 @@ The CPA s 50 early-release path now enforces the DVA-specific exclusions and cor
 
 
 The CPA s 60 interface now represents the complete permissive s 60(5)(a)–(h) bail-risk factor catalogue. Factors are not mandatory findings: the model only validates factors the court elects to consider. The same accused identity is carried through the s 3 arrest and bail records. See the [s 60 DVA bail-safeguards note](source/cpa-section-60-dva-bail-safeguards-2026-12-25.md); exact-head CI is pending.
+
+
+## Current Regulations 1–37 work target — Regulation 32 Forms 40–42
+
+Regulation 32 already has a shared Lean core for service authority, returns, electronic proof, non-service/alternative service and amended-document capture. The current refinement target is field-level reconciliation of prescribed Forms 40–42 and identity continuity across each service event, rather than duplicating the existing core. The source audit covers Regulation 32(1)–(18), Form 40's hand/electronic/non-service declarations and server particulars, Form 41 requester/target/method/reasons, Form 42 refusal/grant and authorised terms, and the filing-channel and artifact-retention distinctions. See [the Regulation 32 Forms 40–42 audit](source/regulation-32-forms40-42-field-audit-2026-12-26.md) and [completion progress](docs/COMPLETION_PROGRESS.md).
+
+This is a documented audit milestone only. Form-level Lean refinement and exact-head verification remain outstanding. The complete Regulations 1–37 source-to-model reconciliation and the Act's source-authority, B1/B2 and independent legal-review gates remain open.
