@@ -8285,3 +8285,8 @@ The police-assistance event carried both a typed server actor and a separate `se
 ### CI correction — Regulation 32 regression declaration order — 26 December 2026
 
 The first return-filer simp-normalisation run exposed a separate file-organisation defect: the new actor/provenance regressions had been inserted at an earlier namespace boundary, before the later Regulation 29 and electronic-service fixtures they referenced. Lean therefore treated those references as unresolved structures. Moved the complete Regulation 32 regression block to the final verification namespace, after all fixture declarations. This preserves every test and changes no semantic predicate. Corrected in `4d5e5f557e19d28118452de58f5d25391c330d81`; exact-head CI pending.
+
+
+### Regulation 32(13)–(14) — return receipt and notification chronology — 26 December 2026
+
+The non-service routing event previously required the correct return identity and clerk action, but did not explicitly state that the clerk had received the return before commencing the follow-up steps. Added `returnReceivedByClerk` and made receipt a precondition for both the new-details contact/re-routing branch and the immediate substituted-service notification branch. Added `notificationOccursAfterReturnReceipt` so the 32(14) notice cannot be represented as occurring before receipt. Negative regressions reject missing receipt and reversed notification chronology. Commits: `6a1aae1d1d7c1eb23e761ef89b4992ac2ea409e2`, `b5eba47911b59ff8b06ebfc8e1626fd2744d92f3`. Exact-head CI pending.
