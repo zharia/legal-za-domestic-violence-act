@@ -138,7 +138,7 @@ The Regulation 23 alternative-service join passed exact-head full CI [5158865636
 | R3289:24(5)(a)–(b) | Regulation 24(5) | After service under subreg (3), capture Forms 40/41 on ICMS and repository. | Capture requirement represented when clerk cannot serve; the textual timing relationship remains unresolved and is not silently rewritten. |
 | R3289:32(1)–(18) | Regulation 32 | Service actor/method, returns, proof, non-service and alternative service. | Consumed by Regulation 24 successful and unsuccessful party-specific joins. |
 
-The Form 31/Form 32 issuance predicates are conditional: no event means no form/service duty; discharge requires Form 31; extension requires both Form 31 and Form 32. The Reg 24(5) capture-timing issue remains open. Source note: `source/regulation-24-forms31-32-party-service-2026-12-24.md`. Exact-head full CI [51589815063](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51589815063) passed.
+The Form 31/Form 32 issuance predicates are conditional: no event means no form/service duty; discharge requires Form 31; extension requires both Form 31 and Form 32. Regulation 24(5)'s capture timing is now represented explicitly: where the clerk cannot serve one/both parties and service under (3) has nevertheless been effected for the other party, Forms 40/41 and the relevant repository information must be captured; total non-service does not trigger this post-service capture limb. The positive and negative timing fixtures are in `DomesticViolence/Verification.lean`. Source note: `source/regulation-24-forms31-32-party-service-2026-12-24.md`. Exact-head full CI [51589815063](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51589815063) passed.
 
 
 ## Regulation 25 source-unit disposition — 24 December 2026
@@ -210,3 +210,8 @@ Form 37 fields and the case/party/order/recipient/station/area/clerk/form identi
 | R3289:34(2) | Regulation 34(2) | Magistrates' Courts Act provisions apply to financial assistance for witnesses. | Separate conditional witness-assistance reference represented; no external tariff machinery imported. |
 
 Exact-head full CI [51610978458](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51610978458) passed against `5bbda98a6ccbf8960b637ba1062cea9940415a05`. This supplementary delegated-instrument work does not close A1 or change the principal-Act-first execution priority. See `source/regulations-30-34-variation-appeal-assistance-2026-12-24.md`.
+
+
+### Regulation 24(5) timing status correction — 26 December 2026
+
+The earlier ledger statement that the textual timing relationship remained unresolved is superseded. The current predicate separates (i) the Regulation 24(4) obligation to complete Forms 40 and 41 when the clerk cannot serve one or both parties, from (ii) the Regulation 24(5) obligation to capture those forms on ICMS and record the relevant repository information after service under (3) has been effected. The latter is triggered only by the conjunction of inability to serve one/both and service under (3); a total non-service case does not satisfy that post-service trigger. The integrated predicate also requires the documentary source packet when the capture trigger is active. This is a text-level operational model, not an inference that the clerk may omit the Form 40/41 completion duty in total non-service cases.
