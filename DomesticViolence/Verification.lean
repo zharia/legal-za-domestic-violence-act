@@ -13880,15 +13880,15 @@ example : ¬ Regulation1ElectronicOathCompliant
 def regulation1OnlinePortalFixture : Regulation1OnlinePortalCharacteristics :=
   { webBasedPlatform := True
     speciallyDesignedForDomesticViolenceAccess := True
-    complainantCanApplyForProtectionOrder := True
-    anyPersonCanAccessRelatedInformation := True
-    relatedDocumentsAccessible := True }
+    complainantOrAnyPersonCanApplyForProtectionOrder := True
+    complainantOrAnyPersonCanAccessRelatedInformationAndDocuments := True }
 
 example : Regulation1OnlinePortalCompliant regulation1OnlinePortalFixture := by
   simp [Regulation1OnlinePortalCompliant, regulation1OnlinePortalFixture]
 
 example : ¬ Regulation1OnlinePortalCompliant
-    { regulation1OnlinePortalFixture with relatedDocumentsAccessible := False } := by
+    { regulation1OnlinePortalFixture with
+      complainantOrAnyPersonCanAccessRelatedInformationAndDocuments := False } := by
   simp [Regulation1OnlinePortalCompliant, regulation1OnlinePortalFixture]
 
 def regulation1SocialMediaFixture : Regulation1SocialMediaCharacteristics :=
