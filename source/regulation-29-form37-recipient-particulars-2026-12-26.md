@@ -1,0 +1,22 @@
+# Regulation 29 — Form 37 recipient particulars reconciliation
+
+**Instrument:** Domestic Violence Regulations, 2022, GN R.3289, GG 48428, 14 April 2023.  
+**Primary source:** [Official Gazette PDF](https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf), regulation 29 at printed p. 283 and Form 37 at printed pp. 354–355.  
+**Related Act provision:** DVA s 9(4)(a).  
+**Lean:** DomesticViolence/RegulationSemantics.lean; regressions in DomesticViolence/Verification.lean.
+
+## Form 37 field audit
+
+The existing model already covered court district/sitting place, application number, complainant/respondent, station commander and police station, National Commissioner, final-order notification, order issue date/court, s 9(4) reference and clerk signature.
+
+The field-level pass added the six recipient contact channels shown on Form 37: station-commander email, facsimile and telephone; National Commissioner email, facsimile and telephone. These use availability-conditioned predicates: an available channel must be recorded, but the model does not invent an address or number where none is available. The clerk's date field is also separately represented rather than being subsumed by the signature predicate.
+
+## Regulation 29 workflow preserved
+
+Regulation 29(1) requires notification as soon as reasonably possible and no later than 24 hours after issue of the final protection order, to the station commander of the station serving the area where the respondent resides, studies, carries on business or is employed, and to the National Commissioner. Regulation 29(2) requires service on both recipients under Regulation 32; after service, Regulation 29(3) requires the clerk to capture Form 37 and both returns of service on ICMS.
+
+The existing identity model preserves the respondent-area-to-station selection and the distinct recipient identities, and the service model keeps the two recipient services and returns separate. The new Form 37 field predicates do not replace or relax those event, deadline, service or ICMS obligations.
+
+## Verification
+
+Added negative tests for omitted available station-commander email/fax, National Commissioner telephone, and clerk date. A positive test confirms that unavailable contact channels need not be fabricated. Code head 3d78f22c80f1e6a383e210ce2fa9bf74937b46fb; exact-head CI pending.
