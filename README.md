@@ -1891,3 +1891,6 @@ Police-assistance evidence is additionally joined to the originating Form 40 eve
 
 
 **Regulations 27–28 refinement:** Form 35 and Form 36 identity chains now reject zero-valued canonical identities even when all duplicated records agree. The checks cover the relevant case, party, warrant, breach, police-member, hearing and notice identities. Exact-head CI pending; see the completion ledger.
+
+
+**A1 source-currency refresh (26 December 2026):** the official Government and Justice indexes still list the same five principal-Act amending Acts. The 2025 Form 6 and 2026 Regulation 1(1) amendments are delegated-instrument changes, not principal-Act amendments. The DOJ consolidation remains updated to GG 48419; the 2024 s 17(1)(d) overlay remains separately sourced. No s 6A commencement proclamation was found in this bounded refresh. See [the source manifest](source/primary-source-instrument-manifest.md) and [currency review](source/primary-act-currency-review-2026-12-23.md).
