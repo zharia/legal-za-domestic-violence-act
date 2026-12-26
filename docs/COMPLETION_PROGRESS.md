@@ -8539,3 +8539,10 @@ Added `Regulation32ElectronicServiceReturnJoin`. The electronic transmission eve
 Positive coverage and negative regressions reject a detached service event, substituted document, substituted sender and substituted return. The join does not independently prove actual delivery, the truth of the destination details or that the electronic medium was legally appropriate in the circumstances; those remain evidential and section 13(1)(b) inputs. Exact-head CI has been queued; the Lean build and executable inventory must both pass before this increment is marked verified.
 
 The latest Regulation 32(1)/(4) and 32(13)–(14) source revisions remain subject to the previously recorded CI status. Do not infer completion from a queued or long-running model-inventory job.
+
+
+## 26 December 2026 — Regulation 32(14)–(15) alternative-service request trigger
+
+Added `Regulation32AlternativeServiceRequestTrigger`. A Form 41 request is now required to be linked to the same Form 40 non-service return and service event that records the clerk's Regulation 32(14) notice condition. The trigger requires that the person cannot be served by any of the means provided in Regulation 32; a failed hand-service attempt alone is insufficient. The Form 41 request's intended recipient must remain the same as the originating Form 40 event.
+
+Positive coverage and negative regressions reject a request made without the Regulation 32(14) inability-to-serve condition and a request attached to a parallel Form 40 return. The existing Form 41 predicate continues to require reasons for likely success where a proposed alternative manner is specified. This models the request trigger and record continuity; it does not decide whether the court ought to authorise the proposed method. Exact-head CI pending.
