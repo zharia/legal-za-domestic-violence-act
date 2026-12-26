@@ -8097,3 +8097,8 @@ The first Form 10 actor-linkage run [51951245032](https://github.com/zharia/lega
 ### Regulation 9 — explicit actor/reference boundary regressions — 26 December 2026
 
 Refactored the standalone Regulation 9 positive example into a named capture fixture and added three independent negative regressions: zero clerk identity, a non-clerk actor, and an empty case/unique reference. This makes the new actor qualification and the reference requirement directly executable rather than relying only on the larger Regulation 9–10 repository-join fixture. Commit: f736c9cf9ac50d5753e09b97199aca6d5a39115d; exact-head CI pending.
+
+
+### Regulation 10 — expiry-report actor linked to the operational station commander — 26 December 2026
+
+Further tightened the Form 10 identity chain. The station-commander identity named in the expiry-report record must now equal the station commander who received the safety-monitoring notice in the operational workflow. All three Regulation 10 service-outcome fixtures carry the commander identity, and a negative regression rejects a substituted commander. The report submitter remains governed by the selected actor: station commander identity match, or explicit delegate authorisation. Source note updated: [Form 10 expiry-report actor linkage](../source/regulation-10-form10-expiry-report-actor-linkage-2026-12-26.md). Commits: b9e5dd6c7d2c4a1672799808258c154df0f0495a, d7cc17ec25b33a365cf0a1d8499dea582800053e, 29b0ae741e4bcd10a4bfa21781eb31123ac9d70c. Exact-head CI pending.
