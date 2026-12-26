@@ -361,3 +361,8 @@ The first source-evidence fixtures used `by decide` over predicates containing p
 ## 27 December 2026 — Regulation 37 commencement source provenance
 
 Added `Regulation37CommencementSourceEvidence` and its linked predicate. The commencement event is now tied to distinct Gazette instrument document/artifact identities, Gazette 48428, notice R.3289, publication date 14 April 2023, an official source locator, source-origin/authenticity assertions and a recorded commencement entry. Positive and negative regressions cover a complete source packet, substituted Gazette number, missing source locator and absent authenticity assessment. This makes source provenance explicit; it does not independently authenticate the Gazette or determine commencement beyond the enacted publication rule. Exact-head CI pending.
+
+
+### Exact-head CI acceptance — Regulation 36 and 37 source evidence — 27 December 2026
+
+The combined Regulation 36 correspondence-source model and Regulation 37 commencement-source model passed the pinned Lean build, proof-hole scan and executable model inventory at code head `6127936b289085fe16ea17dddb7118f58f286e9e` in [CI run 52023346250](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52023346250). The failed intermediate inventory runs are retained and documented above. This acceptance verifies the Lean implementation and regression inventory, not the external authenticity of source artifacts or the legal correctness of a supplied Regulation 36 correspondence classification.
