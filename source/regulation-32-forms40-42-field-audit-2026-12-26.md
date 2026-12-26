@@ -158,3 +158,6 @@ A new event-level record ties the certified-copy artifact to the same service ev
 ### Regulation 32(2)(b) — forwarding routes
 
 The Gazette distinguishes forwarding from service and prescribes two forwarding methods: electronic transmission, or handing a certified copy to the person who must receive it. The model now uses a closed method type and an event record bound to the exact document and intended recipient. The electronic route requires transmission-artifact identity; the certified-copy route requires certified-copy artifact identity; cross-route artifact substitution is disallowed. Regressions cover both valid routes and document/recipient/evidence omissions. This is an internal evidence model, not proof that the external transmission or physical handover actually occurred. Exact-head CI pending.
+
+
+The police-assistance event now also embeds the Form 40 event link. Its service-event identity and server identity must match the originating Form 40 event and Form 40 server. Negative regressions reject event and server substitution. This completes the internal event join; the actual presence and conduct of the responding SAPS member remain external evidential facts. Exact-head CI pending.
