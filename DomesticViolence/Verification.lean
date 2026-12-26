@@ -22244,6 +22244,69 @@ example : ¬ Regulation34Compliant regulation34WitnessRuleNotApplied := by
   simp [Regulation34Compliant, regulation34WitnessRuleNotApplied,
     regulation34WitnessAssistance, regulation34NoOrderDespiteEligibility]
 
+def regulation35ComplainantPerson : Regulation35PersonScope :=
+  { personIdentity := 3501
+    isComplainant := True
+    isRespondent := False
+    isPersonWithDisability := False
+    isOlderPerson := False
+    isChild := False
+    legalAidRegulations2017Apply := True }
+
+def regulation35ChildWithDisabilityPerson : Regulation35PersonScope :=
+  { personIdentity := 3502
+    isComplainant := False
+    isRespondent := False
+    isPersonWithDisability := True
+    isOlderPerson := False
+    isChild := True
+    legalAidRegulations2017Apply := True }
+
+def regulation35ValidCaseScope : Regulation35CaseScope :=
+  { caseIdentity := 3500
+    persons := [regulation35ComplainantPerson,
+      regulation35ChildWithDisabilityPerson] }
+
+example : Regulation35CaseScopeCompliant regulation35ValidCaseScope := by
+  simp [Regulation35CaseScopeCompliant, Regulation35PersonScopeCompliant,
+    regulation35ValidCaseScope, regulation35ComplainantPerson,
+    regulation35ChildWithDisabilityPerson]
+
+/-- A person in a Regulation 35 class cannot be omitted from the legal-aid
+applicability record. -/
+example : ¬ Regulation35CaseScopeCompliant
+    { regulation35ValidCaseScope with
+      persons := [regulation35ComplainantPerson,
+        { regulation35ChildWithDisabilityPerson with
+          legalAidRegulations2017Apply := False }] } := by
+  simp [Regulation35CaseScopeCompliant, Regulation35PersonScopeCompliant,
+    regulation35ValidCaseScope, regulation35ComplainantPerson,
+    regulation35ChildWithDisabilityPerson]
+
+/-- The case-level scope does not classify an unrelated person as a
+Regulation 35 subject merely by attaching the case to them. -/
+example : ¬ Regulation35CaseScopeCompliant
+    { regulation35ValidCaseScope with
+      persons := [{ regulation35ComplainantPerson with
+        isComplainant := False
+        isRespondent := False
+        isPersonWithDisability := False
+        isOlderPerson := False
+        isChild := False }] } := by
+  simp [Regulation35CaseScopeCompliant, Regulation35PersonScopeCompliant,
+    regulation35ValidCaseScope, regulation35ComplainantPerson,
+    regulation35ChildWithDisabilityPerson]
+
+/-- One natural-person identity cannot be duplicated as two distinct
+persons merely to satisfy separate category entries. -/
+example : ¬ Regulation35CaseScopeCompliant
+    { regulation35ValidCaseScope with
+      persons := [regulation35ComplainantPerson,
+        { regulation35ChildWithDisabilityPerson with personIdentity := 3501 }] } := by
+  simp [Regulation35CaseScopeCompliant, Regulation35PersonScopeCompliant,
+    regulation35ValidCaseScope, regulation35ComplainantPerson,
+    regulation35ChildWithDisabilityPerson]
+
 example :
     Regulation35Compliant
       { complainantCovered := True
