@@ -2741,18 +2741,26 @@ structure Regulation31Form39Content where
   requestedRelief : Regulation30RequestedRelief
   identifiesCourtAndCase : Prop
   identifiesComplainantAndRespondent : Prop
+  recordsApplicantIdNumberOrDateOfBirth : Prop
+  recordsRespondentIdNumberOrDateOfBirth : Prop
   identifiesExistingProtectionOrderAndDate : Prop
+  recordsOriginalOrderIssuingCourt : Prop
   identifiesWhetherSetAsideOrVaried : Prop
   variationTermsRecordedWhenVaried : Prop
   statesCourtOrderDate : Prop
+  recordsCourtOrderPlace : Prop
   magistrateSignsOrder : Prop
 
 def Regulation31Form39ContentComplete (f : Regulation31Form39Content) : Prop :=
   f.identifiesCourtAndCase ∧ f.identifiesComplainantAndRespondent ∧
+  f.recordsApplicantIdNumberOrDateOfBirth ∧
+  f.recordsRespondentIdNumberOrDateOfBirth ∧
   f.identifiesExistingProtectionOrderAndDate ∧
+  f.recordsOriginalOrderIssuingCourt ∧
   f.identifiesWhetherSetAsideOrVaried ∧
   (f.courtOutcome = .vary → f.variationTermsRecordedWhenVaried) ∧
-  f.statesCourtOrderDate ∧ f.magistrateSignsOrder
+  f.statesCourtOrderDate ∧ f.recordsCourtOrderPlace ∧
+  f.magistrateSignsOrder
 
 structure Regulation31PartyForwarding where
   recipientIdentity : Nat
