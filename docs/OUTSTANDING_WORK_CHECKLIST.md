@@ -3841,3 +3841,10 @@ Add a source-evidence layer that separately identifies the Form 34 affidavit and
 - [x] Permit absent source packet where subregulation (3) service has not occurred, without forbidding optional capture.
 - [x] Add partial-service, total-non-service and missing-source regressions.
 - [ ] Exact-head full CI for integration head `74b74a1b9dd97ce35c3e5afd8279c49aa6d1cb85` (run `51916912243`).
+
+
+- [x] Remove the unconditional Form 40/41 capture conjunct from `Regulation24Compliant`; retain the distinct subregulation (4) completion/approach duties.
+- [x] Make subregulation (5) capture conditional on service having been effected under subregulation (3).
+- [x] Keep source provenance as an optional documentary packet where capture exists; require it when the subregulation (5) capture trigger is active.
+- [x] Compose the partial-service route with the other party's successful service join and source record; reject same-party substitution.
+- [ ] Exact-head full CI for corrected Regulation 24 base predicate and integrated partial-service proofs: `3a9caa80f3a1da64774aec922fcc580f4e1e395a` (run `51918316317`).
