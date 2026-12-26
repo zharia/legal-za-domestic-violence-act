@@ -8583,3 +8583,8 @@ Added `Regulation37CommencementEvent` and `Regulation37CommencementCompliant`. C
 ## 26 December 2026 — Regulation 34 positive source-identity integrity
 
 Added `Regulation34OptionalIdentityPositive` and applied it to optional service-event, order, cost-evidence and means-proof identities, and to the associated source-document, artifact, court-record and provenance identifiers. A present optional identity must now be positive; absence remains permitted where the discretionary assistance order and its supporting records are absent. Added negative regressions for a zero order identity and a zero means-proof artifact identity. The discretionary nature of the State-assistance power and its means-at-time-of-service conditions are unchanged. Exact-head CI pending.
+
+
+### CI correction — executable model inventory fixture dependencies and optional identities
+
+The executable inventory found four proof-support issues in the latest verification tranche: early Regulation 32 filing tests referenced a later-defined routing fixture; the Regulation 34 optional-identity predicate did not reduce automatically in existing source-evidence tests; a negative return-filer proof used `decide` over a proposition containing non-decidable proposition fields; and the non-service Form 40 fixture inherited identity projections that the simplifier did not reduce. The early references have been removed, the optional-identity predicate is now a simp lemma, the return-filer regression uses an explicit contradiction, and the non-service Form 40 fixture now supplies its server/filer/document/recipient identities explicitly. These are verification corrections; no statutory condition was relaxed. Corrected exact-head run 51991843193 is queued.
