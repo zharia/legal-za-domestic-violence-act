@@ -3782,3 +3782,9 @@ Add a source-evidence layer that separately identifies the Form 34 affidavit and
 
 
 - [x] Exact-head full CI for s 5B(11)(b) Form 24/Form 26 cross-route and same-parent substitution tests: `51872038073` passed at `e9e7ab7f597d5273616e509aea2fda6007814b18`.
+
+
+- [x] Exact-head full CI for Form 25/Form 26 source provenance and artifact-substitution tests: `51872225535` passed at `e8d67319c598a97a5e921ea75a5f2232cf9a5e4c`.
+- [x] Add distinct Form 24 challenge and affidavit source-document/artifact records with court-file/capture copies.
+- [x] Add positive and negative Form 24 challenge-artifact and affidavit-artifact regressions.
+- [ ] Exact-head full CI for Form 24 source provenance head `f29b5adec4e60168273ec8d5413d5c21206f766d` (run `51872513065`).
