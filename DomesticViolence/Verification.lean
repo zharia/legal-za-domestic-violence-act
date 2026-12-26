@@ -17686,11 +17686,34 @@ example :
           beliefOnReasonableGrounds := False
           suspicionOnReasonableGrounds := True }
         reportPrepared := True
+        reportSubmitted := True
         reportCorrespondsSubstantiallyWithForm2 := True
         reportSignedByFunctionary := True
         recipient := .socialWorker
         channel := .electronically } := by
   simp [Regulation4Compliant]
+
+/-- A prepared and signed Form 2 is not compliant unless it is
+actually submitted by one of the permitted channels. -/
+example :
+    ¬ Regulation4Compliant
+      { reasonableGroundsAssessment := {
+          basis := {
+            evidenceSourceIdentified := False
+            factsAvailableAtDecision := False
+            relevantFactorsConsidered := False
+            reasonsRecorded := False }
+          decisionMaker := .functionary
+          beliefOnReasonableGrounds := False
+          suspicionOnReasonableGrounds := True }
+        reportPrepared := True
+        reportSubmitted := False
+        reportCorrespondsSubstantiallyWithForm2 := True
+        reportSignedByFunctionary := True
+        recipient := .socialWorker
+        channel := .electronically } := by
+  simp [Regulation4Compliant, Regulation4ReportingTrigger,
+    ReasonableGroundsAssessment.FunctionaryDetermined]
 
 example :
     Regulation5Compliant
@@ -17751,6 +17774,7 @@ example :
           beliefOnReasonableGrounds := True
           suspicionOnReasonableGrounds := False }
         reportPrepared := True
+        reportSubmitted := True
         reportCorrespondsSubstantiallyWithForm2 := True
         reportSignedByFunctionary := True
         recipient := .socialWorker
@@ -26389,6 +26413,7 @@ example :
             suspicionOnReasonableGrounds := False }
           functionaryIdentity := some 41
           reportPrepared := True
+        reportSubmitted := True
           reportCorrespondsSubstantiallyWithForm2 := True
           reportSignedByFunctionary := True
           recipient := .socialWorker
@@ -26428,6 +26453,7 @@ example :
             suspicionOnReasonableGrounds := False }
           functionaryIdentity := some 41
           reportPrepared := True
+        reportSubmitted := True
           reportCorrespondsSubstantiallyWithForm2 := True
           reportSignedByFunctionary := True
           recipient := .socialWorker
@@ -26465,6 +26491,7 @@ example :
             suspicionOnReasonableGrounds := False }
           functionaryIdentity := some 42
           reportPrepared := True
+        reportSubmitted := True
           reportCorrespondsSubstantiallyWithForm2 := True
           reportSignedByFunctionary := True
           recipient := .socialWorker
@@ -26504,6 +26531,7 @@ example :
             suspicionOnReasonableGrounds := False }
           functionaryIdentity := none
           reportPrepared := False
+          reportSubmitted := False
           reportCorrespondsSubstantiallyWithForm2 := False
           reportSignedByFunctionary := False
           recipient := .socialWorker
