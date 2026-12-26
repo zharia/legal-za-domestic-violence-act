@@ -1735,3 +1735,6 @@ The complete delegated-instrument reconciliation has commenced at Regulation 1. 
 
 
 **Regulation 6 refinement:** Form 5 compliance now separately requires the notice to be handed to the complainant; Form 4 list delivery to the complainant or representative remains a distinct route. The Gazette's Regulation 6(3) cross-reference anomaly is recorded without silently rewriting it. See the [source reconciliation](source/regulation-6-form5-handover-reconciliation-2026-12-26.md).
+
+
+**Regulation 7 refinement:** the Form 6 model now requires actual submission to the clerk in addition to a valid form and channel; the versioned Form 6A route inherits this requirement. A regression rejects a completed but unsubmitted application. See the [source reconciliation](source/regulation-7-form6-submission-reconciliation-2026-12-26.md).
