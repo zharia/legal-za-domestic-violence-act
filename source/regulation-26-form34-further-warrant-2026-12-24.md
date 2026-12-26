@@ -37,3 +37,10 @@ Exact-head full CI [51591491206](https://github.com/zharia/legal-za-domestic-vio
 The model does not establish factual sufficiency of the affidavit, actual warrant grounds, real-world repository operation, successful police delivery or electronic-notice delivery. Paragraph-level Form 34 field reconciliation and whole-Regulation source audit remain open.
 
 **Next:** Regulation 27 cost order, ICMS/repository capture and Regulation 32 service/return integration, preserving payer/provider/case/order identities.
+
+
+## Cross-regulation correction — Regulation 32 hand-forwarding rule (26 December 2026)
+
+A subsequent cross-regulation audit found that the initial Regulation 26 model required a certified copy of the further warrant but did not separately condition certification of the protection-order copy when the police bundle was delivered by hand. The model now requires `protectionOrderCopyCertifiedIfHandDelivered` when `policeSubmissionMode = .handDelivery`, consuming Regulation 32(2)(b)(ii). Electronic submission remains exempt from this additional certification condition. Positive electronic and negative hand-delivery regressions have been added.
+
+The source packet now also requires a positive case identity and issue-day token, and pairwise distinct record identities for the warrant repository capture, relevant-information capture, police submission and complainant notification. Exact-head code `844a4072f8bac3549d58ea457422755802c39e50`; CI `51926619719` queued, acceptance pending.
