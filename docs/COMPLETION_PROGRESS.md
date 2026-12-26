@@ -7818,3 +7818,8 @@ Reconciled Regulation 27(1)–(3) and the official Form 35 (printed pp. 352–35
 
 
 **Semantic refinement:** Form 35 Part A is completed by the complainant, now an explicit predicate. The harm-risk reasons field is worded “reasons, if any”; I corrected the first draft so it does not make reasons mandatory. The model now requires recording only when such reasons exist and accepts their absence otherwise. Positive and negative branch regressions added. Corrected code head `3317693a0f7b2cb9e7179629d9cbedb34c500bf6`; exact-head CI pending.
+
+
+### Regulation 27 complainant/deponent identity continuity — implementation added
+
+The Form 35 Part A rule that the complainant completes the affidavit is now carried through the identity layer, not left as an unconnected Boolean. `Regulation27BreachIdentityLink` binds the affidavit deponent to the complainant and to the Form 35 and police-receipt identity copies. The source packet independently repeats and joins the deponent identity. A negative regression rejects a police receipt naming a different deponent. Code head `e07f2ed0df14417524a6da7a10365e73d7c31e18`; exact-head CI pending.
