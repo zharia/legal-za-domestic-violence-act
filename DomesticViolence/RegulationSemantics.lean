@@ -6700,12 +6700,6 @@ hand/electronic; this record preserves the statutory distinction and binds
 filing proof to the event and recipient. Time values are measured in a common
 hour serial supplied by the surrounding case record. -/
 
-inductive Regulation32FilingChannel where
-  | hand
-  | emailOrFax
-  | onlinePortal
-  deriving DecidableEq, Repr
-
 structure Regulation32ReturnFiling where
   channel : Regulation32FilingChannel
   serviceOrAttemptTimeHours : Nat
@@ -6729,8 +6723,8 @@ def Regulation32ReturnFilingCompliant (f : Regulation32ReturnFiling) : Prop :=
   f.returnCompleted ∧
   f.returnKept ∧
   (match f.channel with
-   | .hand => True
-   | .emailOrFax =>
+   | .handDelivery => True
+   | .emailOrFacsimile =>
        f.destinationRecorded ∧
        f.electronicDeliveryConfirmationObtained ∧
        f.proofOfFilingKept ∧
