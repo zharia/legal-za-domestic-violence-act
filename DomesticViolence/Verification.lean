@@ -33187,6 +33187,40 @@ def regulation27ValidElectronicBreach : Regulation27BreachAffidavit :=
 example : Regulation27Compliant regulation27ValidPaperBreach := by
   simp [Regulation27Compliant, regulation27ValidPaperBreach]
 
+/-- Form 35 must identify the dates and places of the alleged breach,
+not merely assert that a breach occurred. -/
+example : ¬ Regulation27Compliant
+    { regulation27ValidPaperBreach with recordsBreachDates := False } := by
+  simp [Regulation27Compliant, regulation27ValidPaperBreach]
+
+example : ¬ Regulation27Compliant
+    { regulation27ValidPaperBreach with recordsBreachPlaces := False } := by
+  simp [Regulation27Compliant, regulation27ValidPaperBreach]
+
+/-- The prescribed form's attestation and deponent execution are
+independent requirements of the Form 35 record. -/
+example : ¬ Regulation27Compliant
+    { regulation27ValidPaperBreach with
+      oathOrAffirmationCertificationComplete := False } := by
+  simp [Regulation27Compliant, regulation27ValidPaperBreach]
+
+example : ¬ Regulation27Compliant
+    { regulation27ValidPaperBreach with
+      deponentSignatureAndDateRecorded := False } := by
+  simp [Regulation27Compliant, regulation27ValidPaperBreach]
+
+/-- The Form 35 record must identify the protection-order date/court
+and the police station to which the documents were forwarded. -/
+example : ¬ Regulation27Compliant
+    { regulation27ValidPaperBreach with
+      identifiesProtectionOrderDateAndCourt := False } := by
+  simp [Regulation27Compliant, regulation27ValidPaperBreach]
+
+example : ¬ Regulation27Compliant
+    { regulation27ValidPaperBreach with
+      identifiesPoliceStationToWhichDocumentsWereForwarded := False } := by
+  simp [Regulation27Compliant, regulation27ValidPaperBreach]
+
 example : Regulation27Compliant regulation27ValidElectronicBreach := by
   simp [Regulation27Compliant, regulation27ValidElectronicBreach,
     regulation27ValidPaperBreach]
