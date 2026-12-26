@@ -1840,3 +1840,6 @@ Police-assistance evidence is additionally joined to the originating Form 40 eve
 
 
 **Regulation 32(15)–(16) refinement:** the Form 41 alternative-service request now continues through to its corresponding Form 42 court decision, preserving request, failed-service event and intended-recipient identity. Both grant and refusal remain valid outcomes; the model does not prejudge the court's discretion. Exact-head CI is pending; see [the completion ledger](docs/COMPLETION_PROGRESS.md).
+
+
+**Verification note:** the initial Form 41 trigger regressions exposed a mismatched service/return identity in the test fixture. The fixture has been corrected without weakening the invariant; corrected exact-head CI is pending (run [51990067829](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51990067829)).
