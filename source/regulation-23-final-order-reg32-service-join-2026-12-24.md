@@ -115,3 +115,8 @@ The first implementation attempt referenced the later Regulation 32 authority-ev
 ### Concrete Form 40 attempt records — 26 December 2026
 
 Refined the Regulation 23-local initial Form 40 evidence from a positive attempt count to a list of concrete attempt records. Each attempt carries its own positive identity, event identity, served-document identity, intended-recipient identity, attempt time, description assertion and outcome/reason assertion. The predicate requires a non-empty list and verifies that every attempt belongs to the same failed service event, final-order document and intended recipient. Respondent and complainant fixtures carry separate attempt records. Regressions reject an empty attempt list and an attempt referring to a different document. This preserves the distinction between a Form 40 declaration and evidence of the attempts it reports. Exact-head CI pending.
+
+
+### Exact-head verification — 26 December 2026
+
+The Regulation 23 initial Form 40 event model, including concrete per-attempt records and the new negative regressions, passed the pinned Lean build, proof-hole checks and executable model inventory at code head `49fa97f860ee23fe66b4c4181505312e69dff3fe` in [CI run 52007050385](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52007050385). Earlier failed runs during the refinement are retained in Actions history; the forward-reference and incomplete-attempt-record issues were corrected before this accepted head. Subsequent documentation-only updates do not alter the verified Lean code.
