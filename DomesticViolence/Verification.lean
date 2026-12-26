@@ -13773,7 +13773,7 @@ example : ¬ Regulation32ElectronicServiceEventCompliant
 def regulation32PoliceAssistanceFixture : Regulation32PoliceAssistanceEvent :=
   { serviceEventIdentity := 100
     serverIdentity := 101
-    serverAuthorisedUnderRegulation32_1 := True
+    serverActor := .sheriff
     serverIsSapsMember := False
     resistanceEncounteredOrReasonablyAnticipated := True
     policeAssistanceRequested := True
@@ -13830,9 +13830,9 @@ example : ¬ Regulation32ServiceCostAllocationCompliant
 service contemplated in Regulation 32(1). -/
 example : ¬ Regulation32PoliceAssistanceCompliant
     { regulation32PoliceAssistanceFixture with
-      serverAuthorisedUnderRegulation32_1 := False } := by
+      serverActor := .otherActorAuthorisedByActOrRegulations } := by
   simp [Regulation32PoliceAssistanceCompliant,
-    regulation32PoliceAssistanceFixture]
+    regulation32PoliceAssistanceFixture, IsRegulation32HandServiceActor]
 
 end DomesticViolenceAct
 
