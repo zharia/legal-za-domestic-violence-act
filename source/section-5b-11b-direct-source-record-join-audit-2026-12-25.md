@@ -178,3 +178,8 @@ A further source-record hardening increment adds nonzero transaction identity re
 Exact-head full CI [51873586687](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51873586687) passed for `705d4027d8c46bf7d17bb4e2f838625ffc82f0e8`. This includes nonzero source transaction identities and negative Form 24/25/26 source-document and deponent substitutions.
 
 A further refinement binds each source artifact to the relevant Regulation 20 identity-link copy: Form 24 challenge and affidavit artifacts, Form 25 request service-return/capture artifacts, and Form 26 affidavit capture/court-submission artifacts. Code head `97b28a1a08cba2591bb14a306313082af8fa8d0c`; exact-head CI pending.
+
+
+### Form 24/25/26 artifact-to-transaction identity joins — accepted
+
+Exact-head full CI [51873857067](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51873857067) passed for `97b28a1a08cba2591bb14a306313082af8fa8d0c`. The Form 24 challenge and affidavit artifacts match their Regulation 20 filing identity-link copies; Form 25 request artifacts match service-return/capture copies; Form 26 affidavit artifacts match capture/court-submission copies. This closes the bounded Form 24–26 source-record join refinement.
