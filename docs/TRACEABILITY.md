@@ -3227,3 +3227,6 @@ Regulation 26(4) source provenance for the certified further warrant and protect
 
 
 Regulation 27(1)–(3) and Form 35 Parts A/B: field-level predicates added for party/order/breach particulars, attachments, police destination, deponent execution and oath/affirmation certification. Source note `source/regulation-27-form35-field-reconciliation-2026-12-26.md`; code head `3b544ef12c188d740c5c98cce296a3f7fa442c2e`, exact-head CI `51928035068` pending.
+
+
+Regulation 28(1) Form 36: added field-level predicates for respondent home address, sex, occupation/status, identity number/date of birth and failure-to-appear warning, with negative omission regressions. Source note `source/regulation-28-form36-field-reconciliation-2026-12-26.md`; exact-head CI `51929398239` pending.
