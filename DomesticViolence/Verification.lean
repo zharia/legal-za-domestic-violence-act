@@ -30333,6 +30333,7 @@ def regulation19ValidProviderOutcome : Regulation19ProviderOutcome :=
       outcomeMarkedUnsuccessful := False
       reasonsForUnsuccessfulOutcomeRecorded := False
       courtIdentifiedClerkIdentity := 78
+      providerFaxEmailPhoneAndPhysicalAddressRecorded := True
       providerServiceFaxOrEmailRecorded := True
       magistrateSignatureRecorded := True
       magistrateDateRecorded := True
