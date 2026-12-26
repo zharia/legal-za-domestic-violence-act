@@ -394,3 +394,8 @@ These are typed model refinements and regression coverage, not proof of real-wor
 ### Regulation 32 electronic-method conditionality correction
 
 The electronic-service/Form 40 join requires the electronic-sending declaration and matching transmission/return evidence but does not forbid a simultaneous hand-service declaration. Regulation 32 does not state that the methods are mutually exclusive; each method's own conditional fields remain independently applicable.
+
+
+### Regulations 25–26 — positive warrant identity integrity (26 December 2026)
+
+The Regulation 25 and Regulation 26 warrant joins now require positive core identity keys for the case, protection order, warrant(s), complainant, chosen police station and issue day. Equality across the existing court, ICMS/repository, police bundle, affidavit and notification records is retained. Regression coverage rejects mutually consistent zero-valued warrant and case identities. Exact-head CI pending.
