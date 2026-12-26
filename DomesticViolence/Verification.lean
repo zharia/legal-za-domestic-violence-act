@@ -13506,7 +13506,7 @@ def regulation32Form41Fixture : Regulation32Form41 :=
     courtPlaceRecorded := True
     applicantNameRecorded := True
     applicantIdentityRecorded := True
-    applicantIdentity := 51
+    applicantIdentity := 50
     respondentNameRecorded := True
     respondentIdentityRecorded := True
     respondentIdentity := 60
@@ -13525,7 +13525,7 @@ def regulation32Form42GrantFixture : Regulation32Form42 :=
     courtPlaceRecorded := True
     applicantNameRecorded := True
     applicantIdentityRecorded := True
-    applicantIdentity := 51
+    applicantIdentity := 50
     respondentNameRecorded := True
     respondentIdentityRecorded := True
     respondentIdentity := 60
@@ -14283,6 +14283,27 @@ example : ¬ Regulation32ReturnFilingEventLinkedCompliant
     Regulation32Form40EventLinkedCompliant, Regulation32Form40Compliant,
     IsRegulation32ReturnFiler, regulation32Form40EventFixture,
     regulation32Form40Fixture]
+
+
+/-- A requester claiming complainant capacity must be the named applicant. -/
+example : ¬ Regulation32Form41Compliant
+    { regulation32Form41Fixture with requesterIdentity := 52 } := by
+  simp [Regulation32Form41Compliant, regulation32Form41Fixture]
+
+/-- A requester claiming respondent capacity must be the named respondent. -/
+example : ¬ Regulation32Form41Compliant
+    { regulation32Form41Fixture with
+      requesterCapacity := .respondent
+      requesterIdentity := 50 } := by
+  simp [Regulation32Form41Compliant, regulation32Form41Fixture]
+
+/-- A person acting for the complainant is not silently identified as the
+complainant herself/himself. -/
+example : ¬ Regulation32Form41Compliant
+    { regulation32Form41Fixture with
+      requesterCapacity := .personActingForComplainant
+      requesterIdentity := 50 } := by
+  simp [Regulation32Form41Compliant, regulation32Form41Fixture]
 
 end DomesticViolenceAct
 
