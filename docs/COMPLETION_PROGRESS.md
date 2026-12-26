@@ -8265,3 +8265,8 @@ The first build after making the Regulation 32(7) return-filer actor explicit co
 ### Regulation 32(13) — non-service return-to-attempt identity join — 26 December 2026
 
 The non-service routing record already distinguished the originating service attempt and the return record by identity, but did not state the foreign-key relation between them. Added `returnServiceEventIdentity` and require it to equal `serviceEventIdentity`; the regression rejects a return associated with a different service attempt. This ensures the actor, return, requesting party and subsequent re-routing all remain anchored to one failed service event. Commits: `83074da1add5243acd27eec04f9b718eeba3ea04`, `954be1450bda8ad4a628cadb1f8c506ad3db31e9`. Exact-head CI pending.
+
+
+### Regulation 32 consolidated source-ledger refresh — 26 December 2026
+
+Refreshed the consolidated R.3289 audit so its Regulation 32 inventory no longer calls the implementation merely "five models" or leaves the distinct actor sets implicit. It now enumerates the current typed families: authority/method, return and return-filer, filing channel/deadline, electronic transmission/proof, non-service routing, alternative-service request/authorisation, and amended-document capture. It also records the identity joins and the exact 32(1), 32(7) and 32(13)(a) actor sets. Commit: `b8c9840fc88d9c43d98057be522e0b3f47037107`.
