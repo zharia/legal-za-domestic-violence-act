@@ -1780,3 +1780,6 @@ Form 22's cancellation ground must now match the underlying Form 19 application,
 
 
 The Form 21 filing deadline is now checked against an actual submission timestamp and the date/time specified in Form 20, not merely a deadline-compliance assertion. A one-minute-late regression is included; exact-head CI is pending.
+
+
+**Regulation 32 actor-set precision:** the special hand-service actors under 32(1) (clerk, sheriff, peace officer), the return-of-service filers under 32(7) (clerk, SAPS member, sheriff), and the failed-hand-service actors under 32(13)(a) (SAPS member, sheriff) are now modelled as distinct sets. The exact Gazette reconciliation and verification status are in the [completion ledger](docs/COMPLETION_PROGRESS.md) and [consolidated regulation audit](source/r3289-regulations-full-formalisation.md).
