@@ -8082,3 +8082,8 @@ The Form 10 field `expiryReportActor` previously distinguished the station comma
 ### Verification queue note — Regulation 9 and Regulation 10
 
 The Regulation 9 projection correction is committed at `df76483d3af6c905c1abfb66b1570d6e32724b83`; run [51951111639](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51951111639) must pass both the Lean build and executable model inventory before the clerk-identity refinement is considered verified. The subsequent Regulation 10 model and regression commits have queued runs [51951245032](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51951245032) and [51951270803](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51951270803). No exact-head pass is claimed at this point.
+
+
+### Regulation 9 — complete fixture migration following inventory failure — 26 December 2026
+
+The corrected projection run [51951111639](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51951111639) confirmed the projections themselves now type-check, but the executable inventory exposed five older Regulation 9 capture literals that had not been migrated when the clerk identity fields were added. Each now supplies a positive clerk identity and the clerk-of-court actor qualification, including the standalone Regulation 9 example and all four records in the Regulation 9–10 repository join. The same inventory log also showed downstream proof-recovery warnings caused by those incomplete record literals; they are not accepted as proof. The fixture migration is committed at c15498d6d8c0bc1b4f0e8900a672e297c87d2454; exact-head CI pending.
