@@ -1797,3 +1797,6 @@ Regulation 27 deponent continuity is now identity-linked: the Form 35 deponent m
 
 
 **Accepted:** Form 35 prescribed-field formalisation and conditional “reasons, if any” semantics passed exact-head full CI `51928373735` at `3317693a0f7b2cb9e7179629d9cbedb34c500bf6`. The follow-on binding of the deponent to the complainant and police receipt is being verified at `e07f2ed0df14417524a6da7a10365e73d7c31e18` / CI `51928601936`.
+
+
+**Accepted:** Regulation 27 complainant/deponent identity continuity passed exact-head full CI `51928601936` at `e07f2ed0df14417524a6da7a10365e73d7c31e18`. A follow-on now gives the police receipt its own artifact identity, record copy, authenticity assessment and match predicate, with negative substitution/authenticity tests. Head `2af4c4f55e4bfca0dd05e6f8b7e83432bad56b42`; exact-head CI `51928976874` queued.
