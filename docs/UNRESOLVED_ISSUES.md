@@ -2004,3 +2004,6 @@ The four outcome scenarios have been implemented, but are not accepted pending C
 
 
 The refused-cancellation theorem still failed in runs `51870821616` and `51870923466` because the final proof did not unfold its exact refused-cancellation join fixture. The proof's simplification set was corrected at `76e2412b31caf4f2e5ae22130c2b435ad13198c5`; exact-head verification pending.
+
+
+Response-clock semantics have been strengthened with direct proofs that an ungranted extension cannot activate the further period and that non-furnishing after five ordinary court days (after completed service, absent cancellation) satisfies the failure predicate when no extension was granted. Head `188fe55f5f34444937432232938e3929a5f5a2c9`; exact-head run `51871488544` queued. The outcome/source matrix remains open pending CI.
