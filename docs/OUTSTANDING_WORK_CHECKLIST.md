@@ -3874,3 +3874,10 @@ Add a source-evidence layer that separately identifies the Form 34 affidavit and
 - [x] Require positive Regulation 25 source warrant identity and issue-day token.
 - [x] Add negative tests for consistently zero-valued warrant and issue-day identities.
 - [ ] Exact-head full CI for Regulation 25/26 hardening head `44876378f642fb66817bddbe563e8dde4812734e` (run `51927184980`).
+
+
+- [x] Add Regulation 26 protection-order source-document and artifact identities in court and police-bundle records.
+- [x] Add source-origin, authenticity and artifact-match predicates for the protection-order copy.
+- [x] Bind the further-warrant artifact to a separate police-bundle artifact identity.
+- [x] Add negative protection-order document/artifact and further-warrant bundle-artifact substitution regressions.
+- [ ] Exact-head full CI for Regulation 26 expanded provenance head `f822ad14b48439c50ad2a65c3aacf636cdfadac6`.
