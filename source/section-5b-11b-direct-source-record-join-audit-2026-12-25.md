@@ -154,3 +154,8 @@ Extended `Section5BDirectionApplicationSourceLink` with source-document/artifact
 ### Form 16 source-key separation correction — 26 December 2026
 
 The first s 5B(1)(b) source-link draft equated the Form 16 artifact identity with the logical direction identity. These are different key domains and must remain distinct. The source link now carries `directionIdentity` and its court-record copy separately from `directionArtifactIdentity` and its court-record copy. The direction identity is joined to the prescribed-direction definition; the artifact is joined to its record copy. A negative instrument-identity substitution regression was added. Latest head `8494663a16d2355225cd18d23d0ade8689e6481b`; exact-head CI pending.
+
+
+### Composite Form 24 and Form 25/Form 26 source links — implementation
+
+Added two composite predicates in `Section5BServiceTiming.lean`. `Section5BRemovalOrderChallengeAffidavitDocumentarySourceLinked` composes the offence-side Form 24 affidavit/deponent route with `Regulation20ChallengeFilingSourceEvidenceLinked`. `Section5BAdditionalEvidenceAffidavitDocumentarySourceLinked` composes the Form 26 offence-side affidavit/deponent route with `Regulation20AdditionalEvidenceSourceEvidenceLinked`. Positive examples demonstrate that the offence-side route and documentary source packet consume the same Regulation 20 join. Code head `ee76a47f2b419e78ef37ea2c841fe502f72fd5a3`; exact-head CI pending.
