@@ -42,3 +42,7 @@ The Form 38 and Form 39 identity predicates now require positive canonical ident
 ### Exact-head CI acceptance — 26 December 2026
 
 The Regulation 30–31 positive-identity regressions passed the pinned Lean build and executable model inventory in [run 51998406451](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51998406451), code head `f8c45f10ae81a3c8a7843fc4ec0b34dea13df5f0`).
+
+## 27 December 2026 — Regulation 31 recipient-copy artifact separation
+
+Strengthened `Regulation31NoticeSourceEvidenceLinked`: the court-record Form 39 artifact, complainant forwarding artifact and respondent forwarding artifact must be three distinct positive artifact identities. The underlying notice/document identity may remain common where the same Form 39 content is copied; the model distinguishes the separate rendered/delivered artifacts rather than inventing different legal notices. Added negative regressions that make the two party copies the same artifact and that reuse the court-record artifact as a forwarded copy. Existing recipient-specific forwarding-record identities and party/document joins remain in force. This models documentary artifact distinction; actual delivery still depends on the separately represented forwarding/service evidence. Exact-head CI pending.
