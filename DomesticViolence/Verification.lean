@@ -20915,6 +20915,20 @@ example : ¬ Regulation29NotificationSourceEvidenceLinked
     regulation29ValidHandService, regulation29ValidElectronicService,
     regulation29ValidServiceReturn, regulation29ValidNotificationSource]
 
+/-- Station-commander and National Commissioner notifications are
+separate recipient artifacts, not one artifact relabelled twice. -/
+example : ¬ Regulation29NotificationSourceEvidenceLinked
+    regulation29ValidNotification
+    { regulation29ValidNotificationSource with
+      commissionerNotificationArtifactIdentity := 29005 } := by
+  simp [Regulation29NotificationSourceEvidenceLinked,
+    Regulation29Compliant, Regulation29IdentityLinked,
+    Regulation29Form37ContentComplete, Regulation29Within24Hours,
+    Regulation29RecipientServiceCompliant, Regulation32ReturnCompliant,
+    regulation29ValidNotification, regulation29ValidForm37,
+    regulation29ValidHandService, regulation29ValidElectronicService,
+    regulation29ValidServiceReturn, regulation29ValidNotificationSource]
+
 /-- Neither recipient may be served before the Form 37 notification
 is issued. -/
 example : ¬ Regulation29NotificationSourceEvidenceLinked
