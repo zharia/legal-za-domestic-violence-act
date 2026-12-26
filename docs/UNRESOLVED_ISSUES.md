@@ -2102,3 +2102,6 @@ Regulation 30 Form 38 field-level reconciliation now models applicant/respondent
 
 
 Regulation 29 Form 37 now has six availability-conditioned recipient contact fields and a separate clerk date predicate. Tests cover omitted available channels, unavailable channels and omitted clerk date. Exact-head CI pending at `3d78f22c80f1e6a383e210ce2fa9bf74937b46fb` (`51937810430`).
+
+
+Form 38 field-level CI has not yet passed: runs `51937516473` and `51937810430` failed because one regression referenced a removed unconditional address field. Corrected in head `54ab065fcbd46675bd9f0222f10300af45ce97e4`; exact-head run `51938122180` queued. Regulation 31 Form 39 party-ID, original-order court and order-place fields are implemented with negative regressions; exact-head run `51938337876` pending.
