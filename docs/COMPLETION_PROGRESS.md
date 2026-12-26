@@ -8132,3 +8132,8 @@ The first Form 18 field-level inventory exposed a downstream Act-side s 5B docum
 ### Regulation 17 — extension/cancellation relief exclusivity — 26 December 2026
 
 Tightened the Form 19 predicate so the two relief routes cannot be combined: an extension requires the further five-court-day request and no cancellation ground; cancellation requires one of the prescribed grounds and must not also request the extension period. Added a negative regression for a cancellation form that simultaneously requests the extension. Source note updated. Commits: b306c027d6a6d1a642f2a1623c55cf988fa6c3e3 and 8fae6627cf37a61cb7145e303b6d4566268b808b. Exact-head CI pending.
+
+
+### Section 5B composite joins — Form 18/Form 19 content identity propagation — 26 December 2026
+
+The new Form 18/Form 19 content predicates are now carried through the Act-side section 5B documentary and application-provenance joins, not merely the standalone Regulations fixtures. The Form 18 response fixture's content record is updated to the same direction/provider identities as its service and court-source records. The Form 19 extension/cancellation joins likewise carry matching content identities, and the cancellation branch now supplies a cancellation-specific ground rather than inheriting extension content. Downstream Regulation 18/19 service joins and section 5B decision/source proofs unfold the field-level Form 19 predicate. The first exact-head runs exposed the expected fixture/proof dependencies; these are being resolved without weakening the content predicates. Commits: 010c675bb7339450782098eeedff654a445df934 and 980863947a8d34cebddb64da8ee5ec4ed6cbc5a4; exact-head CI pending.
