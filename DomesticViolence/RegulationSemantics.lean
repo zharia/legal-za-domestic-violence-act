@@ -57,7 +57,7 @@ inductive Regulation1OfficialLanguage where
   deriving DecidableEq, Repr
 
 def Regulation1OfficialLanguages : List Regulation1OfficialLanguage :=
-  [.sepedi, .sesotho, .setswana, .siSwati, .tshivenda, .itsonga,
+  [.sepedi, .sesotho, .setswana, .siSwati, .tshivenda, .xitsonga,
    .afrikaans, .english, .isiNdebele, .isiXhosa, .isiZulu]
 
 inductive Regulation1AgeCategory where
