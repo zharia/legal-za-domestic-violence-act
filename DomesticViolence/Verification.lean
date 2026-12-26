@@ -13614,6 +13614,71 @@ example : ¬ Regulation32Form40EventLinkedCompliant
     regulation32Form40EventFixture, regulation32Form40Fixture]
 
 
+/-! Regulation 32(2)(b): forwarding route and identity regressions. -/
+
+def regulation32ElectronicForwardingFixture : Regulation32ForwardingEvent :=
+  { forwardingEventIdentity := 301
+    serviceEventIdentity := 10
+    documentIdentity := 20
+    intendedRecipientIdentity := 60
+    method := .electronicTransmission
+    forwardedDocumentIdentity := 20
+    forwardedRecipientIdentity := 60
+    transmissionArtifactIdentity := some 302
+    certifiedCopyArtifactIdentity := none
+    forwardingCompleted := True }
+
+def regulation32CertifiedCopyForwardingFixture : Regulation32ForwardingEvent :=
+  { forwardingEventIdentity := 303
+    serviceEventIdentity := 10
+    documentIdentity := 20
+    intendedRecipientIdentity := 60
+    method := .certifiedCopyHandDelivery
+    forwardedDocumentIdentity := 20
+    forwardedRecipientIdentity := 60
+    transmissionArtifactIdentity := none
+    certifiedCopyArtifactIdentity := some 304
+    forwardingCompleted := True }
+
+example : Regulation32ForwardingEventCompliant
+    regulation32ElectronicForwardingFixture := by
+  simp [Regulation32ForwardingEventCompliant,
+    regulation32ElectronicForwardingFixture]
+
+example : Regulation32ForwardingEventCompliant
+    regulation32CertifiedCopyForwardingFixture := by
+  simp [Regulation32ForwardingEventCompliant,
+    regulation32CertifiedCopyForwardingFixture]
+
+/-- Forwarding a different document does not satisfy the forwarding duty. -/
+example : ¬ Regulation32ForwardingEventCompliant
+    { regulation32ElectronicForwardingFixture with
+      forwardedDocumentIdentity := 21 } := by
+  simp [Regulation32ForwardingEventCompliant,
+    regulation32ElectronicForwardingFixture]
+
+/-- Forwarding to a different person does not satisfy the forwarding duty. -/
+example : ¬ Regulation32ForwardingEventCompliant
+    { regulation32ElectronicForwardingFixture with
+      forwardedRecipientIdentity := 61 } := by
+  simp [Regulation32ForwardingEventCompliant,
+    regulation32ElectronicForwardingFixture]
+
+/-- An electronic forwarding record cannot omit its transmission artifact. -/
+example : ¬ Regulation32ForwardingEventCompliant
+    { regulation32ElectronicForwardingFixture with
+      transmissionArtifactIdentity := none } := by
+  simp [Regulation32ForwardingEventCompliant,
+    regulation32ElectronicForwardingFixture]
+
+/-- The certified-copy route cannot be represented by an electronic
+transmission artifact alone. -/
+example : ¬ Regulation32ForwardingEventCompliant
+    { regulation32CertifiedCopyForwardingFixture with
+      certifiedCopyArtifactIdentity := none } := by
+  simp [Regulation32ForwardingEventCompliant,
+    regulation32CertifiedCopyForwardingFixture]
+
 /-! Regulation 32(2)(a): certified-copy handover event regressions. -/
 
 def regulation32CertifiedCopyHandoverFixture : Regulation32CertifiedCopyHandoverEvent :=
