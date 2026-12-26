@@ -1715,3 +1715,6 @@ Regulation 32(5)–(6), (11) and (18) now have an identity-bound electronic-serv
 
 
 Regulation 32(3) police assistance is now explicitly limited to a server authorised under Regulation 32(1), who is not a SAPS member, where resistance is encountered or reasonably anticipated. A negative regression covers an unauthorised requester; exact-head CI is pending.
+
+
+The Regulation 32(17) amended-document event model passed full CI on run [51941681995](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51941681995), and the electronic-service event model under 32(5)–(6), (11) and (18) passed on run [51941891671](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51941891671). The 32(3) authorised-server refinement is in its own verification cycle.
