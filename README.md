@@ -1985,3 +1985,8 @@ Tightened the discretionary State-payment branch. A canonical court-order identi
 ## 27 December 2026 — Regulation 35 case-level legal-aid applicability
 
 Added a person-level Regulation 35 scope model in addition to the instrument-level class coverage predicate. Each case now has a finite, non-empty set of person records; each person must have a positive identity, belong to at least one of the statutory classes (complainant, respondent, person with a disability, older person or child), and have the 2017 legal-aid regulations marked as applicable. Person identity is unique across the case scope, while one person may occupy multiple statutory classes. Positive and negative regressions cover a complainant, a child who is also a person with a disability, omitted applicability, an unclassified subject and duplicate person identity. The model expresses applicability only: it does not decide legal-aid eligibility, entitlement or grant. A dedicated source note records the enacted scope and model boundary: `source/regulation-35-legal-aid-scope-2026-12-27.md`. Exact-head CI pending.
+
+
+### Regulation 35 exact-head CI acceptance — 27 December 2026
+
+The person-level case-scope model and its positive/negative regressions passed the pinned Lean build, proof-hole scan and executable model inventory at code head `f13b88972f8bf2c4bf6e8b1010f2c82e3a07a751` in [CI run 52017607189](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52017607189). This verifies the model implementation, not legal-aid eligibility or the grant of assistance.
