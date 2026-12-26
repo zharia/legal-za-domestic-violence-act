@@ -22336,6 +22336,47 @@ example : Regulation37CommencementCompliant regulation37CommencementFixture := b
   simp [Regulation37CommencementCompliant, regulation37CommencementFixture,
     Regulation37CommencementDate]
 
+def regulation37CommencementSourceFixture :
+    Regulation37CommencementSourceEvidence :=
+  { instrumentDocumentIdentity := 3701
+    instrumentArtifactIdentity := 3702
+    gazetteNumber := "48428"
+    regulationNoticeNumber := "R.3289"
+    gazettePublicationDate := "2023-04-14"
+    officialSourceLocator :=
+      "https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf"
+    sourceOriginRecorded := True
+    authenticityAssessed := True
+    commencementEntryRecorded := True }
+
+example : Regulation37CommencementSourceEvidenceLinked
+    regulation37CommencementFixture regulation37CommencementSourceFixture := by
+  decide
+
+/-- A source packet citing a different Gazette number cannot ground
+Regulation 37 commencement. -/
+example : ¬ Regulation37CommencementSourceEvidenceLinked
+    regulation37CommencementFixture
+    { regulation37CommencementSourceFixture with
+      gazetteNumber := "48429" } := by
+  decide
+
+/-- A source locator is required; an instrument number alone is not
+documentary source provenance. -/
+example : ¬ Regulation37CommencementSourceEvidenceLinked
+    regulation37CommencementFixture
+    { regulation37CommencementSourceFixture with
+      officialSourceLocator := "" } := by
+  decide
+
+/-- A commencement record without a source-authenticity assessment is
+not accepted as a linked source packet. -/
+example : ¬ Regulation37CommencementSourceEvidenceLinked
+    regulation37CommencementFixture
+    { regulation37CommencementSourceFixture with
+      authenticityAssessed := False } := by
+  decide
+
 /-- The commencement date cannot be later than the publication date when
 Regulation 37 says commencement occurs upon publication. -/
 example : ¬ Regulation37CommencementCompliant
