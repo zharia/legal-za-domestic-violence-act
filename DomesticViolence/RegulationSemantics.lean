@@ -3918,11 +3918,9 @@ def Regulation33RegisterCollectionCompliant
     (register : Regulation33RegisterCollection) : Prop :=
   0 < register.clerkIdentity ∧
   register.entries ≠ [] ∧
-  List.Forall
-    (fun entry =>
-      Regulation33Compliant entry ∧
-      entry.identity.clerkIdentity = register.clerkIdentity)
-    register.entries ∧
+  (∀ entry, entry ∈ register.entries →
+    (Regulation33Compliant entry ∧
+     entry.identity.clerkIdentity = register.clerkIdentity)) ∧
   List.Nodup
     (register.entries.map fun entry => entry.identity.noticeIdentity)
 
