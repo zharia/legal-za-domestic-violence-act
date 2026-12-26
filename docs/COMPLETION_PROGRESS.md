@@ -7823,3 +7823,6 @@ Reconciled Regulation 27(1)–(3) and the official Form 35 (printed pp. 352–35
 ### Regulation 27 complainant/deponent identity continuity — implementation added
 
 The Form 35 Part A rule that the complainant completes the affidavit is now carried through the identity layer, not left as an unconnected Boolean. `Regulation27BreachIdentityLink` binds the affidavit deponent to the complainant and to the Form 35 and police-receipt identity copies. The source packet independently repeats and joins the deponent identity. A negative regression rejects a police receipt naming a different deponent. Code head `e07f2ed0df14417524a6da7a10365e73d7c31e18`; exact-head CI pending.
+
+
+**Accepted — Form 35 prescribed-field model and conditional semantics:** exact-head full CI [51928373735](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51928373735) passed at `3317693a0f7b2cb9e7179629d9cbedb34c500bf6`, including full Lean build and executable inventory. This verifies the Form 35 field expansion, complainant-deponent requirement, optional harm-risk reasons branch and its regressions. The follow-on identity continuity increment (`e07f2ed0df14417524a6da7a10365e73d7c31e18`) remains in CI `51928601936`.
