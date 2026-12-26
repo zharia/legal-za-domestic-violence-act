@@ -48,3 +48,8 @@ The executable inventory identified two old direct `Regulation26FurtherWarrant`/
 ### Conditional-field precision
 
 The Form 34 loss/destruction narrative is an implication, not an exclusive branch. It is required for a lost or destroyed existing warrant; the executed-and-cancelled branch is not required to omit any additional circumstances. A positive regression covers additional circumstances on the executed branch, while a negative regression still rejects omission on the destroyed branch.
+
+
+### Exact-head CI acceptance — 26 December 2026
+
+The Form 34 field-level model, court/respondent identity joins and conditional loss/destruction rule passed the pinned Lean build and executable model inventory in [run 51998406451](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51998406451), code head `f8c45f10ae81a3c8a7843fc4ec0b34dea13df5f0`).
