@@ -8698,3 +8698,8 @@ Revised `Section21TransitionSavingsRule` to reflect the enacted trigger: a matte
 ### Section 21(2) U-081 source-fidelity correction
 
 The enacted text does not state a pending-at-commencement requirement. The Lean savings rule now requires predecessor-Act origin only; the pending flag remains contextual evidence outside the statutory predicate. The three saved matter classes are unchanged. U-081 is closed as a model-boundary defect. The change does not determine the legal consequences of a particular historical concluded matter. Exact-head CI pending.
+
+
+### Form 35 electronic-bundle regression correction
+
+The latest inventory reached the electronic-bundle Form 35 regression and found that its record-update proof unfolded the base Form 35 fixture but not the `Regulation27Form35ContentCompliant` predicate after the update. Added the content predicate to every Regulation 27 compliance proof context that uses a Form 35 record update. The paper/electronic rules are unchanged. Corrected exact-head workflow queued.
