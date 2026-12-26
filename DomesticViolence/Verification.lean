@@ -36356,6 +36356,41 @@ example : Regulation24PartialServiceAndAlternativeSourceLinked
 /-- A successful service record for the same party named in the
 alternative-service request cannot be misrepresented as partial service
 of the other party. -/
+/-- The Regulation 24(5) timing flag cannot be false while a successful
+party-service join is present. The successful service record itself is the
+event that activates the capture duty. -/
+example : ¬ Regulation24PartialServiceAndAlternativeSourceLinked
+    regulation24ValidAlternativeJoin
+    (some regulation24ValidComplainantServiceJoin)
+    (some regulation24ComplainantServiceSource)
+    { regulation24PartialServiceCaptureTiming with
+      serviceEffectedUnderSubreg3 := False }
+    (some regulation24ValidAlternativeSource) := by
+  simp [Regulation24PartialServiceAndAlternativeSourceLinked,
+    Regulation24AlternativeServiceTimingAndSourceLinked,
+    Regulation24Subreg45CaptureTimingCompliant,
+    Regulation24AlternativeServiceSourceEvidenceLinked,
+    Regulation24AlternativeServiceJoinCompliant,
+    Regulation24AlternativeServiceIdentityLinked,
+    Regulation24PartyServiceJoinCompliant,
+    Regulation24PartyServiceIdentityLinked,
+    Regulation24Compliant, Regulation24FormsRequired,
+    Regulation32Compliant, Regulation32AuthorityCompliant,
+    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
+    LikelihoodAssessment.ServiceRequesterDetermined,
+    IsRegulation32HandServiceActor, regulation24ValidAlternativeJoin,
+    regulation24ValidAlternativeNotice, regulation24Extended,
+    regulation24DischargeOnly, regulation24NoChange,
+    regulation24ValidAlternativeFacts,
+    regulation23ValidAlternativeNonServiceReturn,
+    regulation23ValidAlternativeNonServiceFacts,
+    regulation11To32ValidInPersonJoin,
+    regulation24ValidAlternativeSource,
+    regulation24ValidComplainantServiceJoin,
+    regulation24ComplainantServiceSource,
+    regulation24PartialServiceCaptureTiming]
+
 example : ¬ Regulation24PartialServiceAndAlternativeSourceLinked
     regulation24ValidAlternativeJoin
     (some regulation24ValidPartyServiceJoin)
