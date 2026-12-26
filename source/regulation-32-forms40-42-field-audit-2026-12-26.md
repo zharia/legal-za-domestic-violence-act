@@ -143,3 +143,8 @@ The Form 40 event model now represents each non-service attempt as a distinct ev
 
 
 The final regression tranche additionally rejects an empty concrete-attempt list (even when the legacy Form 40 Boolean is true), an attempt without a description and an attempt without an outcome/reason. These are distinct from the identity-substitution cases above. The latest test commit is `b04dced77c3b9b80b2f2af957cfc8f62d8db345d`; exact-head CI pending.
+
+
+### Regulation 32(3) — police-assistance request and performance provenance
+
+The event record now distinguishes the request itself (positive request identity and requested SAPS-member identity) from assistance actually rendered (separate rendering-member identity). If assistance is rendered, the responding member must match the requested member; if no assistance is rendered, the record cannot claim a rendering member. New negative regressions reject a substituted responding member and zero request identity. Existing constraints continue to require resistance encountered or reasonably anticipated, an authorised non-SAPS service actor and the distinct SAPS recipient. Exact-head CI pending.
