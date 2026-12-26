@@ -7195,6 +7195,11 @@ def Regulation32Form41Compliant (f : Regulation32Form41) : Prop :=
   f.respondentIdentityRecorded ∧
   0 < f.respondentIdentity ∧
   0 < f.requesterIdentity ∧
+  (match f.requesterCapacity with
+   | .complainant => f.requesterIdentity = f.applicantIdentity
+   | .personActingForComplainant => f.requesterIdentity ≠ f.applicantIdentity
+   | .respondent => f.requesterIdentity = f.respondentIdentity
+   | .clerk => True) ∧
   0 < f.personToBeServedIdentity ∧
   (match f.proposedMannerIdentity with
    | some manner => 0 < manner ∧ f.likelySuccessReasonsRecorded
