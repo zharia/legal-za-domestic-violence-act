@@ -5102,6 +5102,7 @@ structure Regulation23AlternativeServiceJoin where
   bundleKind : Regulation23ServiceBundleKind
   respondentWasPresentAtCourt : Prop
   initialServiceAuthority : Regulation32ServiceAuthority
+  initialServiceEvent : Regulation32ServiceAuthorityEventLink
   nonServiceReturn : Regulation32ServiceReturn
   nonServiceAndAlternative : Regulation32NonServiceAndAlternative
   identityLink : Regulation23AlternativeServiceIdentityLink
@@ -5144,6 +5145,23 @@ def Regulation23AlternativeServiceJoinCompliant
        (¬ j.initialServiceAuthority.specialHandServiceDocument ∧
         j.initialServiceAuthority.actor = .clerkOfCourt)) ∧
   j.initialServiceAuthority.partyRequiringServiceBearsServiceCosts ∧
+  Regulation32ServiceAuthorityEventLinkedCompliant j.initialServiceEvent ∧
+  j.initialServiceEvent.authority.actor = j.initialServiceAuthority.actor ∧
+  j.initialServiceEvent.authority.serviceMode = j.initialServiceAuthority.serviceMode ∧
+  j.initialServiceEvent.authority.specialHandServiceDocument =
+    j.initialServiceAuthority.specialHandServiceDocument ∧
+  j.initialServiceEvent.authority.partyRequiringServiceBearsServiceCosts =
+    j.initialServiceAuthority.partyRequiringServiceBearsServiceCosts ∧
+  j.initialServiceEvent.form40Event.form.handServiceDeclared ∧
+  j.initialServiceEvent.form40Event.form.nonServiceDeclared ∧
+  j.initialServiceEvent.form40Event.serviceEventIdentity =
+    j.identityLink.serviceEventIdentity ∧
+  j.initialServiceEvent.form40Event.returnEventIdentity =
+    j.identityLink.returnEventIdentity ∧
+  j.initialServiceEvent.form40Event.documentIdentity =
+    j.identityLink.finalOrderIdentityInOrder ∧
+  j.initialServiceEvent.form40Event.intendedRecipientIdentity =
+    j.identityLink.intendedRecipientIdentityInOrder ∧
   Regulation32ReturnCompliant j.nonServiceReturn ∧
   ¬ j.nonServiceReturn.serviceOccurred ∧
   j.nonServiceReturn.nonServiceOccurred ∧
