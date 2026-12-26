@@ -3236,3 +3236,6 @@ Regulation 30(1)–(2), Form 38 Parts A/B: field-level applicant/respondent iden
 
 
 Regulation 29(1)–(3), Form 37: station-commander and National Commissioner email/fax/telephone fields, availability-conditioned recording, and clerk date. Existing 24-hour, area-selection, dual-service/return and ICMS requirements retained. Source note `source/regulation-29-form37-recipient-particulars-2026-12-26.md`; CI `51937810430` pending.
+
+
+Regulation 31(1)–(2), Form 39: applicant/respondent ID-or-DOB, original protection-order issuing court, and place of court order; negative regressions. Source note `source/regulation-31-form39-party-order-reconciliation-2026-12-26.md`; exact-head CI `51938337876` pending.
