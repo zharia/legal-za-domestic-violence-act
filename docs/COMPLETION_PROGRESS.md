@@ -7833,3 +7833,6 @@ The Form 35 Part A rule that the complainant completes the affidavit is now carr
 ### Regulation 27 police-receipt artifact provenance — implementation added
 
 The police receipt was previously represented by a record identity and source-origin assertion, but not by its own captured artifact and authenticity assessment. Added a distinct receipt-artifact identity, its record copy, an authenticity assessment and a record-match predicate. Negative regressions reject an artifact substitution and an absent authenticity assessment. Code head `2af4c4f55e4bfca0dd05e6f8b7e83432bad56b42`; exact-head CI [51928976874](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51928976874) queued.
+
+
+**Accepted — Regulation 27 police-receipt artifact provenance:** exact-head full CI [51928976874](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51928976874) passed at `2af4c4f55e4bfca0dd05e6f8b7e83432bad56b42`, including the full Lean build and executable inventory. The police receipt now has a separate artifact key, record-copy continuity, authenticity assessment and artifact/record match; substitutions and missing authenticity are rejected.
