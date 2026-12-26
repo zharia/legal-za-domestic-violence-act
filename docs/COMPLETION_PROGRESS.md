@@ -7736,3 +7736,8 @@ Exact-head full CI [51872513065](https://github.com/zharia/legal-za-domestic-vio
 ### s 5B(1)(b) direction/application source provenance — implementation expanded
 
 Extended `Section5BDirectionApplicationSourceLink` to carry distinct s 4 application, Form 16 direction and application-affidavit source-document/artifact identities, court/capture copies, and source-origin/authenticity/artifact-match propositions. Added negative application-artifact and direction-artifact substitution tests. Code head `996b4fe8a93afa09ae5a59d1b7ac4c89c1f29fce`; exact-head CI pending.
+
+
+### s 5B(1)(b) source-key refinement — 26 December 2026
+
+During review of the new Form 16 source packet, I corrected an identity-model conflation: the Form 16 direction's logical instrument identity must not be equated with the artifact identity of the document carrying it. `Section5BDirectionApplicationSourceLink` now carries separate direction identity and artifact identity copies, with independent court-record continuity. Added a negative direction-instrument identity substitution regression. The source-link artifact and instrument keys are now distinct. Latest code head `8494663a16d2355225cd18d23d0ade8689e6481b`; exact-head CI pending.
