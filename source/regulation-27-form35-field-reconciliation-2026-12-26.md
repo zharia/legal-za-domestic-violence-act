@@ -44,3 +44,8 @@ Corrected code head `3317693a0f7b2cb9e7179629d9cbedb34c500bf6`; exact-head CI pe
 ## Deponent-to-complainant identity continuity
 
 The Form 35 Part A complainant-deponent requirement is now linked through the transaction identity model: the affidavit deponent identity must equal the complainant identity and must match the Form 35 and police-receipt copies. The source packet carries the same identity. A negative substitution regression rejects a different deponent in the police receipt. Code head `e07f2ed0df14417524a6da7a10365e73d7c31e18`; exact-head CI pending.
+
+
+## Police receipt artifact provenance
+
+The police handover receipt now has a distinct artifact identity and a matching identity in its receipt record, together with source-origin, authenticity-assessment and artifact/record-match predicates. The receipt remains separate from the Form 35 affidavit, the protection-order copy and the warrant. Negative tests reject a substituted receipt artifact and missing authenticity assessment. Code head `2af4c4f55e4bfca0dd05e6f8b7e83432bad56b42`; exact-head CI `51928976874` queued.
