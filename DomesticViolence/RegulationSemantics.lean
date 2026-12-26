@@ -7309,8 +7309,9 @@ def Regulation32Form42OrderLinkedCompliant
 Regulation 32(10) names hand filing, email/fax and the online portal as
 distinct channels. The earlier shared return predicate grouped these as
 hand/electronic; this record preserves the statutory distinction and binds
-filing proof to the event and recipient. Time values are measured in a common
-hour serial supplied by the surrounding case record. -/
+filing proof to the event and recipient. The filing deadline uses
+minute-resolution serials, with the originating service/attempt timestamp taken
+from the identity-linked Form 40 event rather than independently supplied by the filing. -/
 
 structure Regulation32ReturnFiling where
   channel : Regulation32FilingChannel
