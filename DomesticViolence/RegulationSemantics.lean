@@ -4419,6 +4419,35 @@ def Regulation37CommencementCompliant
   e.commencementDate = e.gazettePublicationDate ∧
   e.commencementOccursUponPublication
 
+/-- Source provenance for Regulation 37's commencement event. The Gazette
+instrument and its publication record are distinct from the event being
+modelled; the source assertions remain reviewable inputs. -/
+structure Regulation37CommencementSourceEvidence where
+  instrumentDocumentIdentity : Nat
+  instrumentArtifactIdentity : Nat
+  gazetteNumber : String
+  regulationNoticeNumber : String
+  gazettePublicationDate : String
+  officialSourceLocator : String
+  sourceOriginRecorded : Prop
+  authenticityAssessed : Prop
+  commencementEntryRecorded : Prop
+
+def Regulation37CommencementSourceEvidenceLinked
+    (event : Regulation37CommencementEvent)
+    (source : Regulation37CommencementSourceEvidence) : Prop :=
+  Regulation37CommencementCompliant event ∧
+  0 < source.instrumentDocumentIdentity ∧
+  0 < source.instrumentArtifactIdentity ∧
+  source.gazetteNumber = "48428" ∧
+  source.regulationNoticeNumber = "R.3289" ∧
+  source.gazettePublicationDate = event.gazettePublicationDate ∧
+  source.officialSourceLocator ≠ "" ∧
+  source.sourceOriginRecorded ∧
+  source.authenticityAssessed ∧
+  source.commencementEntryRecorded
+
+
 
 
 
