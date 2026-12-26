@@ -35,3 +35,8 @@ Negative cases:
 This refinement binds the prescribed Form 10 actor selection to the identity and court destination in the expiry-report record. It does not infer that a delegate is authorised merely because a name is present; authorisation remains an explicit evidence proposition to be supported by the source instrument or case record. The 48-hour temporal predicate remains an abstract verified condition, not a calendar-arithmetic implementation in this increment.
 
 Exact-head CI for the complete change is pending; see [the completion ledger](../docs/COMPLETION_PROGRESS.md).
+
+
+## Operational station-commander identity join
+
+The expiry-report station-commander identity is now also linked to the station commander who receives the safety-monitoring notice in the Regulation 10 operational identity record. This prevents the Form 10 report from naming a different commander from the operational recipient. A negative regression rejects a substituted commander identity. The report submitter remains separately bound according to the selected actor route: station commander identity equality, or explicit delegate authorisation.
