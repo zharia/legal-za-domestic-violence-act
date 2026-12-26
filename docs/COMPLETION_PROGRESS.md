@@ -8290,3 +8290,8 @@ The first return-filer simp-normalisation run exposed a separate file-organisati
 ### Regulation 32(13)–(14) — return receipt and notification chronology — 26 December 2026
 
 The non-service routing event previously required the correct return identity and clerk action, but did not explicitly state that the clerk had received the return before commencing the follow-up steps. Added `returnReceivedByClerk` and made receipt a precondition for both the new-details contact/re-routing branch and the immediate substituted-service notification branch. Added `notificationOccursAfterReturnReceipt` so the 32(14) notice cannot be represented as occurring before receipt. Negative regressions reject missing receipt and reversed notification chronology. Commits: `6a1aae1d1d7c1eb23e761ef89b4992ac2ea409e2`, `b5eba47911b59ff8b06ebfc8e1626fd2744d92f3`. Exact-head CI pending.
+
+
+### Exact-head CI success — Regulation 32 actor and provenance baseline — 26 December 2026
+
+The complete workflow passed on commit `4d5e5f557e19d28118452de58f5d25391c330d81`: [run 51977808062](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51977808062). All stages passed, including whitespace checks, proof-hole scan, pinned Lake resolution, Lean build and executable model inventory. This exact head verifies the separate 32(1), 32(7) and 32(13)(a) actor sets; Form 40 non-service routing tests; the return-to-service-event foreign key; electronic delivery-evidence/return/attachment identity continuity; and the typed server/SAPS consistency condition. It does not include the subsequent 32(13)–(14) receipt/notification chronology refinement, which remains pending its own exact-head run.
