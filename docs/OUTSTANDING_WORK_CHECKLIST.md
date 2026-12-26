@@ -3886,3 +3886,8 @@ Add a source-evidence layer that separately identifies the Form 34 affidavit and
 - [x] Exact-head full CI for Regulation 26 conditional hand-forwarding certification and initial source-key hardening: `51926962459` passed at `97e8d809ea9c1897cebec6ab27cb899e156d63fd`.
 - [x] Exact-head full CI for Regulation 25 positive warrant/issue-day source keys and zero-value regressions: `51927184980` passed at `44876378f642fb66817bddbe563e8dde4812734e`.
 - [ ] Exact-head full CI for expanded Regulation 26 protection-order/further-warrant police-bundle artifact provenance: `51927466113` at `f822ad14b48439c50ad2a65c3aacf636cdfadac6`.
+
+
+- [x] Exact-head full CI for Regulation 26 protection-order/further-warrant police-bundle provenance: `51927466113` passed at `f822ad14b48439c50ad2a65c3aacf636cdfadac6`.
+- [ ] Reconcile Regulation 27 Form 35 fields against the official Gazette form and identify any omitted required fields.
+- [ ] Audit Regulation 27 affidavit, protection-order and warrant receipt provenance against the police-report join.
