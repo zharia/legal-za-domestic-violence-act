@@ -8804,3 +8804,8 @@ Extended the source-evidence predicate to require a coherent event sequence: fin
 ### Distinct recipient-notification artifacts — 26 December 2026
 
 Added an explicit distinctness invariant for the Form 37 notification artifact served on the area-relevant station commander and the separate notification artifact served on the National Commissioner. Each artifact remains independently joined to its respective service packet; a single artifact cannot be relabelled as both notifications. Added a negative regression that substitutes the station notification artifact as the Commissioner's notification. Exact-head CI pending.
+
+
+### Isolated recipient-artifact distinctness regression — 26 December 2026
+
+Refined the negative test so it changes both the Commissioner's notification artifact identity and its service-packet identity to the station notification's artifact. The only violated condition is now the explicit distinct-artifact invariant, rather than a mismatch between an artifact and its own packet reference. Exact-head CI pending.
