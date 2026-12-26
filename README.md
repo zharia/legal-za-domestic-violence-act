@@ -1828,3 +1828,6 @@ Police-assistance evidence is additionally joined to the originating Form 40 eve
 
 
 **Regulations 32(1) and 32(4) provenance refinement:** service-authority decisions and service-cost allocations are now joined to the originating Form 40 service packet. The authority actor, server, event, document and intended recipient must agree; the cost allocation must identify the same service event/document/recipient and the party requiring service as cost bearer. Negative regressions reject actor, document, cost-bearer and event substitution. Exact-head verification is pending; see [the completion ledger](docs/COMPLETION_PROGRESS.md) and [the Forms 40–42 source audit](source/regulation-32-forms40-42-field-audit-2026-12-26.md).
+
+
+**Regulations 32(13)–(14) refinement:** the re-routing and immediate-notification workflow is now joined to its actual Form 40 non-service return. It requires matching service/return identities and the same failed-service actor, and validates positive service-area and amended-document identifiers. Additional negative regressions reject a detached return and substituted actor. Exact-head CI is pending; see [the completion ledger](docs/COMPLETION_PROGRESS.md).
