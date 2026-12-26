@@ -13967,8 +13967,10 @@ def regulation32PoliceAssistanceFixture : Regulation32PoliceAssistanceEvent :=
     serverIsSapsMember := False
     resistanceEncounteredOrReasonablyAnticipated := True
     policeAssistanceRequested := True
+    policeAssistanceRequestIdentity := some 104
     requestedPoliceMemberIdentity := some 102
-    policeAssistanceRendered := False }
+    policeAssistanceRendered := False
+    renderingPoliceMemberIdentity := none }
 
 def regulation32ServiceCostFixture : Regulation32ServiceCostAllocation :=
   { serviceEventIdentity := 100
@@ -13983,7 +13985,9 @@ example : Regulation32PoliceAssistanceCompliant
     regulation32PoliceAssistanceFixture, IsRegulation32HandServiceActor]
 
 example : Regulation32PoliceAssistanceCompliant
-    { regulation32PoliceAssistanceFixture with policeAssistanceRendered := True } := by
+    { regulation32PoliceAssistanceFixture with
+      policeAssistanceRendered := True
+      renderingPoliceMemberIdentity := some 102 } := by
   simp [Regulation32PoliceAssistanceCompliant,
     regulation32PoliceAssistanceFixture, IsRegulation32HandServiceActor]
 
@@ -13995,6 +13999,23 @@ example : ¬ Regulation32PoliceAssistanceCompliant
 example : ¬ Regulation32PoliceAssistanceCompliant
     { regulation32PoliceAssistanceFixture with
       requestedPoliceMemberIdentity := none } := by
+  simp [Regulation32PoliceAssistanceCompliant,
+    regulation32PoliceAssistanceFixture, IsRegulation32HandServiceActor]
+
+/-- Assistance rendered by a different SAPS member from the one
+identified in the request is not accepted as the requested assistance event. -/
+example : ¬ Regulation32PoliceAssistanceCompliant
+    { regulation32PoliceAssistanceFixture with
+      policeAssistanceRendered := True
+      renderingPoliceMemberIdentity := some 105 } := by
+  simp [Regulation32PoliceAssistanceCompliant,
+    regulation32PoliceAssistanceFixture, IsRegulation32HandServiceActor]
+
+/-- A request must have its own positive identity, not merely a named
+intended police member. -/
+example : ¬ Regulation32PoliceAssistanceCompliant
+    { regulation32PoliceAssistanceFixture with
+      policeAssistanceRequestIdentity := some 0 } := by
   simp [Regulation32PoliceAssistanceCompliant,
     regulation32PoliceAssistanceFixture, IsRegulation32HandServiceActor]
 
