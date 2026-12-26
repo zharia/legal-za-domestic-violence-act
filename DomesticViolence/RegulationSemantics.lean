@@ -2181,6 +2181,10 @@ def Regulation25WarrantSourceEvidenceLinked
   source.caseIdentity = source.caseIdentityInICMSCapture ∧
   source.caseIdentity = source.caseIdentityInRepository ∧
   source.caseIdentity = source.caseIdentityInPoliceBundle ∧
+  0 < source.respondentIdentity ∧
+  source.respondentIdentity = join.identityLink.respondentIdentity ∧
+  source.respondentIdentity = source.respondentIdentityInAffidavit ∧
+  source.respondentIdentity = source.respondentIdentityInProtectionOrder ∧
   0 < source.complainantIdentity ∧
   source.complainantIdentity = join.identityLink.complainantIdentityInOrder ∧
   source.complainantIdentity = source.complainantIdentityInOrder ∧
@@ -2240,9 +2244,104 @@ inductive Regulation26PoliceSubmissionMode
 police delivery and electronic complainant notice. Unlike Regulation 25,
 the express capture destination here is the integrated repository; no ICMS
 capture condition is imported. -/
+/-- Field-level Form 34 content. The record distinguishes the
+complainant's affidavit particulars, the existing-warrant disposition,
+and the commissioner's oath/affirmation certification. -/
+structure Regulation26Form34Content where
+  caseIdentity : Nat
+  courtIdentity : Nat
+  complainantIdentity : Nat
+  protectionOrderIdentity : Nat
+  respondentIdentity : Nat
+  complainantSurnameRecorded : Prop
+  complainantFullNamesRecorded : Prop
+  complainantIdOrDateOfBirthRecorded : Prop
+  complainantHomeOrTemporaryAddressRecorded : Prop
+  complainantHomeContactTelephoneRecorded : Prop
+  complainantWorkAddressRecorded : Prop
+  complainantWorkTelephoneRecorded : Prop
+  complainantOccupationRecorded : Prop
+  protectionOrderDateRecorded : Prop
+  protectionOrderCourtRecorded : Prop
+  respondentNameRecorded : Prop
+  respondentSurnameRecorded : Prop
+  respondentFullNamesRecorded : Prop
+  respondentIdOrDateOfBirthRecorded : Prop
+  respondentHomeAddressRecorded : Prop
+  respondentHomeTelephoneRecorded : Prop
+  respondentWorkAddressRecorded : Prop
+  respondentWorkTelephoneRecorded : Prop
+  warrantRequiredForComplainantProtectionRecorded : Prop
+  existingWarrantDisposition : Regulation26ExistingWarrantDisposition
+  lostOrDestroyedCircumstancesRecorded : Prop
+  deponentSignatureRecorded : Prop
+  deponentDateRecorded : Prop
+  commissionerAskedWhetherContentsUnderstood : Prop
+  answerAboutUnderstandingRecorded : Prop
+  commissionerAskedWhetherOathObjectedTo : Prop
+  answerAboutOathObjectionRecorded : Prop
+  commissionerAskedWhetherOathBindingOnConscience : Prop
+  answerAboutConscienceRecorded : Prop
+  commissionerAcknowledgementRecorded : Prop
+  deponentSignatureOrMarkPlacedInCommissionerPresence : Prop
+  swornOrAffirmedAtPlaceRecorded : Prop
+  swornOrAffirmedDateRecorded : Prop
+  commissionerFullNamesRecorded : Prop
+  commissionerDesignationRecorded : Prop
+  commissionerAppointmentAreaRecorded : Prop
+  commissionerBusinessAddressRecorded : Prop
+
+def Regulation26Form34ContentCompliant
+    (f : Regulation26Form34Content) : Prop :=
+  0 < f.caseIdentity ∧
+  0 < f.courtIdentity ∧
+  0 < f.complainantIdentity ∧
+  0 < f.protectionOrderIdentity ∧
+  0 < f.respondentIdentity ∧
+  f.complainantSurnameRecorded ∧
+  f.complainantFullNamesRecorded ∧
+  f.complainantIdOrDateOfBirthRecorded ∧
+  f.complainantHomeOrTemporaryAddressRecorded ∧
+  f.complainantHomeContactTelephoneRecorded ∧
+  f.complainantWorkAddressRecorded ∧
+  f.complainantWorkTelephoneRecorded ∧
+  f.complainantOccupationRecorded ∧
+  f.protectionOrderDateRecorded ∧
+  f.protectionOrderCourtRecorded ∧
+  f.respondentNameRecorded ∧
+  f.respondentSurnameRecorded ∧
+  f.respondentFullNamesRecorded ∧
+  f.respondentIdOrDateOfBirthRecorded ∧
+  f.respondentHomeAddressRecorded ∧
+  f.respondentHomeTelephoneRecorded ∧
+  f.respondentWorkAddressRecorded ∧
+  f.respondentWorkTelephoneRecorded ∧
+  f.warrantRequiredForComplainantProtectionRecorded ∧
+  f.lostOrDestroyedCircumstancesRecorded =
+    (match f.existingWarrantDisposition with
+     | .lost | .destroyed => True
+     | .executedAndCancelled => False) ∧
+  f.deponentSignatureRecorded ∧
+  f.deponentDateRecorded ∧
+  f.commissionerAskedWhetherContentsUnderstood ∧
+  f.answerAboutUnderstandingRecorded ∧
+  f.commissionerAskedWhetherOathObjectedTo ∧
+  f.answerAboutOathObjectionRecorded ∧
+  f.commissionerAskedWhetherOathBindingOnConscience ∧
+  f.answerAboutConscienceRecorded ∧
+  f.commissionerAcknowledgementRecorded ∧
+  f.deponentSignatureOrMarkPlacedInCommissionerPresence ∧
+  f.swornOrAffirmedAtPlaceRecorded ∧
+  f.swornOrAffirmedDateRecorded ∧
+  f.commissionerFullNamesRecorded ∧
+  f.commissionerDesignationRecorded ∧
+  f.commissionerAppointmentAreaRecorded ∧
+  f.commissionerBusinessAddressRecorded
+
 structure Regulation26FurtherWarrant where
   furtherWarrantAuthorisedAndIssuedByCourt : Prop
   affidavitCorrespondsSubstantiallyWithForm34 : Prop
+  form34Content : Regulation26Form34Content
   affidavitStatesWarrantRequiredForComplainantProtection : Prop
   affidavitRecordsExistingWarrantDisposition : Prop
   affidavitSubmittedToClerk : Prop
@@ -2260,6 +2359,8 @@ structure Regulation26FurtherWarrant where
 def Regulation26Compliant (w : Regulation26FurtherWarrant) : Prop :=
   w.furtherWarrantAuthorisedAndIssuedByCourt ∧
   w.affidavitCorrespondsSubstantiallyWithForm34 ∧
+  Regulation26Form34ContentCompliant w.form34Content ∧
+  w.form34Content.existingWarrantDisposition = w.existingWarrantDisposition ∧
   w.affidavitStatesWarrantRequiredForComplainantProtection ∧
   w.affidavitRecordsExistingWarrantDisposition ∧
   w.affidavitSubmittedToClerk ∧
@@ -2294,6 +2395,9 @@ structure Regulation26FurtherWarrantIdentityLink where
   furtherWarrantIdentityInNotification : Nat
   complainantIdentity : Nat
   complainantIdentityInAffidavit : Nat
+  respondentIdentity : Nat
+  respondentIdentityInAffidavit : Nat
+  respondentIdentityInProtectionOrder : Nat
   complainantIdentityInOrder : Nat
   complainantIdentityInNotification : Nat
   chosenPoliceStationIdentity : Nat
@@ -2331,9 +2435,16 @@ def Regulation26FurtherWarrantIdentityLinked
   l.furtherWarrantIdentity = l.furtherWarrantIdentityInRelevantInfo ∧
   l.furtherWarrantIdentity = l.furtherWarrantIdentityInPoliceBundle ∧
   l.furtherWarrantIdentity = l.furtherWarrantIdentityInNotification ∧
+  l.respondentIdentity > 0 ∧
+  l.respondentIdentity = l.respondentIdentityInAffidavit ∧
+  l.respondentIdentity = l.respondentIdentityInProtectionOrder ∧
   l.complainantIdentity = l.complainantIdentityInAffidavit ∧
   l.complainantIdentity = l.complainantIdentityInOrder ∧
   l.complainantIdentity = l.complainantIdentityInNotification ∧
+  j.warrant.form34Content.caseIdentity = l.caseIdentity ∧
+  j.warrant.form34Content.complainantIdentity = l.complainantIdentity ∧
+  j.warrant.form34Content.protectionOrderIdentity = l.protectionOrderIdentity ∧
+  j.warrant.form34Content.respondentIdentity = l.respondentIdentity ∧
   l.chosenPoliceStationIdentity = l.chosenPoliceStationIdentityInSubmission ∧
   l.issueDay = l.warrantRepositoryCaptureDay ∧
   l.issueDay = l.relevantInfoCaptureDay ∧
@@ -2384,6 +2495,9 @@ structure Regulation26FurtherWarrantSourceEvidence where
   caseIdentityInNotification : Nat
   complainantIdentity : Nat
   complainantIdentityInAffidavit : Nat
+  respondentIdentity : Nat
+  respondentIdentityInAffidavit : Nat
+  respondentIdentityInProtectionOrder : Nat
   complainantIdentityInOrder : Nat
   complainantIdentityInNotification : Nat
   chosenPoliceStationIdentity : Nat
