@@ -8028,3 +8028,12 @@ A source-to-model comparison found that the prior Regulation 6 predicate require
 ### Regulation 7 — actual Form 6 submission to clerk — 26 December 2026
 
 Regulation 7(1) requires the completed Form 6 to be submitted to the clerk in person, electronically or through the online portal. The previous model stored the selected channel but did not independently represent that submission occurred. Added `applicationSubmittedToClerk` as a mandatory predicate; the versioned Form 6A path inherits it through `Regulation7Compliant`. Updated all Form 6/6A fixtures and added a negative regression for a completed form that was never submitted. Representative-applicant particulars and the s 4(3)(b) consent exception remain unchanged. Source note: [Regulation 7 Form 6 submission reconciliation](../source/regulation-7-form6-submission-reconciliation-2026-12-26.md). Exact-head CI pending.
+
+
+### Exact-head verification — Regulation 3 actor/recipient and content refinement — 26 December 2026
+
+The Regulation 3 actor/recipient model, including the SAPS-member duty-holder, complainant/representative recipient distinction, identity checks, precise shelter/medical and simultaneous safety-monitoring explanations, and reasonable-possibility boundary, passed the full pinned workflow on commit `75d38fe5fa6672622e522817aa53e27eb381ad1f`: run [51946925359](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51946925359) completed successfully. Earlier failed runs in this increment are retained as failed; they exposed incomplete updates to a legacy boundary fixture and were superseded by the passing exact-head run.
+
+### CI correction record — Regulation 4/7 submission refinements — 26 December 2026
+
+The first Regulation 4/7 builds exposed theorem projection paths that still reflected the old conjunction shape after adding explicit submission predicates. The model and regressions compiled through the affected declarations, but the dependent helper theorems needed updated projections. Corrected the Regulation 4 non-portal theorem and Regulation 7 representative-requirement theorem in commit `0e4b422158cc97acc1c2607aba6aff940fc19e49`. Regulation 6/7 and the combined latest head remain pending full CI; no pass is claimed yet. Earlier failing runs [51946981990](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51946981990) and [51947015972](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51947015972) are not verification evidence.
