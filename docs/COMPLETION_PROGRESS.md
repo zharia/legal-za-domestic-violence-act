@@ -7707,3 +7707,8 @@ The corrected outcome matrix passed exact-head full CI [51871276907](https://git
 ### s 5B(11)(a) response-clock consequence — accepted
 
 Exact-head full CI [51871488544](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51871488544) passed for `188fe55f5f34444937432232938e3929a5f5a2c9`, including full Lean build and executable model inventory. The accepted proofs establish that an ungranted/refused extension cannot activate the further period and that, after more than five ordinary court days from completed service, non-furnishing with no cancellation satisfies the failure predicate when no extension was granted. The proof does not infer grant from filing.
+
+
+### s 5B(11)(b) cross-route substitution audit — 26 December 2026
+
+The four affidavit routes have direct source joins and individual identity/deponent regressions. Added further adversarial cases for Form 24/Form 26 cross-route substitution, a Form 26 request attached to a different challenge on the same removal order, and a substituted Form 25 request identity while the order/challenge remain otherwise aligned. These test the route boundary rather than merely duplicate identifier equality. Code head `e9e7ab7f597d5273616e509aea2fda6007814b18`; exact-head full CI pending.
