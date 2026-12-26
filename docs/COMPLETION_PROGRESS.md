@@ -7658,3 +7658,10 @@ Extended the publication chain one step further: the archived publication captur
 ### Regulation 21 website-authority link — CI passed
 
 Exact-head full CI [51867081738](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51867081738) passed for the Communications DG website-ownership link and negative owner-substitution test. The later archived-capture-to-exact-website refinement remains pending in [51867286177](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51867286177).
+
+
+### Regulation 21–22 closure and s 5B(11)(a) continuation — 26 December 2026
+
+Regulation 21 archived-capture-to-exact-website identity passed exact-head full CI `51867286177`; combined with website-owner authority pass `51867081738`, the Regulation 21 publication/distribution source increment is accepted. Regulation 22 is accepted by `51866879550` and `51866913659`.
+
+The s 5B(11)(a) direction/service/transmission/Form 18 source packet and response-time/calendar layer were previously accepted by `51853434677` and `51854827630`. The integrated Form 19/Form 22 extension/cancellation source wrapper and positive extension scenario are present in `Section5BServiceTiming.lean` and `Verification.lean`; the full current repository build/inventory passed as part of `51867286177`. Added two further negative source regressions rejecting a substituted Form 19 court-submission artifact identity and a substituted Form 22 service-return event identity. Test commit `eb1111f449f33273ebcd33ce95289b28c71fa2a8`; exact-head CI pending.
