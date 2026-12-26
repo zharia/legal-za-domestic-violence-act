@@ -1777,3 +1777,6 @@ The Form 20 request's selected cancellation ground is also constrained to match 
 
 
 Form 22's cancellation ground must now match the underlying Form 19 application, with positive and negative cancellation-branch regressions. Exact-head CI for the combined Form 20–22 tranche remains pending; see the [completion ledger](docs/COMPLETION_PROGRESS.md).
+
+
+The Form 21 filing deadline is now checked against an actual submission timestamp and the date/time specified in Form 20, not merely a deadline-compliance assertion. A one-minute-late regression is included; exact-head CI is pending.
