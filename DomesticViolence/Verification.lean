@@ -13638,8 +13638,8 @@ example : ¬ Regulation32Form42OrderLinkedCompliant
 
 def regulation32HandFilingFixture : Regulation32ReturnFiling :=
   { channel := .handDelivery
-    serviceOrAttemptTimeHours := 100
-    filingTimeHours := 101
+    serviceOrAttemptTimeMinutes := 6000
+    filingTimeMinutes := 6001
     filedAsSoonAsPossible := True
     senderIdentity := 41
     clerkRecipientIdentity := 2
@@ -13656,7 +13656,7 @@ def regulation32HandFilingFixture : Regulation32ReturnFiling :=
 def regulation32EmailFilingFixture : Regulation32ReturnFiling :=
   { regulation32HandFilingFixture with
     channel := .emailOrFacsimile
-    filingTimeHours := 124
+    filingTimeMinutes := 7440
     destinationRecorded := True
     electronicDeliveryConfirmationObtained := True
     proofOfFilingKept := True
@@ -13706,7 +13706,7 @@ example : Regulation32ReturnFilingEventLinkedCompliant
 
 /-- The twenty-four-hour outer limit is inclusive but cannot be exceeded. -/
 example : ¬ Regulation32ReturnFilingCompliant
-    { regulation32EmailFilingFixture with filingTimeHours := 125 } := by
+    { regulation32EmailFilingFixture with filingTimeMinutes := 7441 } := by
   simp [Regulation32ReturnFilingCompliant, regulation32EmailFilingFixture,
     regulation32HandFilingFixture]
 
@@ -14361,6 +14361,20 @@ example : ¬ Regulation32ReturnFilingEventLinkedCompliant
     Regulation32Form40EventLinkedCompliant, Regulation32Form40Compliant,
     IsRegulation32ReturnFiler, regulation32Form40EventFixture,
     regulation32Form40Fixture]
+
+
+/-- The statutory 24-hour filing limit is minute-precise: one minute beyond
+the inclusive deadline is non-compliant. -/
+example : ¬ Regulation32ReturnFilingCompliant
+    { regulation32EmailFilingFixture with filingTimeMinutes := 7441 } := by
+  simp [Regulation32ReturnFilingCompliant, regulation32EmailFilingFixture,
+    regulation32HandFilingFixture]
+
+/-- A return cannot be filed before the service or attempt it records. -/
+example : ¬ Regulation32ReturnFilingCompliant
+    { regulation32EmailFilingFixture with filingTimeMinutes := 5999 } := by
+  simp [Regulation32ReturnFilingCompliant, regulation32EmailFilingFixture,
+    regulation32HandFilingFixture]
 
 end DomesticViolenceAct
 
