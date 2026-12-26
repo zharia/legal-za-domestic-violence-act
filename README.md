@@ -1718,3 +1718,6 @@ Regulation 32(3) police assistance is now explicitly limited to a server authori
 
 
 The Regulation 32(17) amended-document event model passed full CI on run [51941681995](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51941681995), and the electronic-service event model under 32(5)–(6), (11) and (18) passed on run [51941891671](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51941891671). The 32(3) authorised-server refinement is in its own verification cycle.
+
+
+Regulation 32(3) now derives assistance eligibility from the typed Regulation 32(1) service-actor enumeration rather than a caller-supplied Boolean authority flag. Exact-head CI for this strengthening is pending.
