@@ -8315,3 +8315,8 @@ The Form 42 order join already preserved the originating case/application and in
 ### Exact-head CI success — Regulation 32(13)(c) typed destination — 26 December 2026
 
 The typed re-routing destination (police station or sheriff serving the respondent's new area) passed the complete workflow on commit `13ccfebd1bf1`: [run 51978298822](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51978298822). All stages passed, including the executable model inventory. This exact-head success includes the preceding Regulation 32 actor-set, electronic-proof provenance, failed-service return identity, receipt/notification chronology and typed destination refinements. The later Form 42 failed-service-event join is a subsequent increment and remains pending exact-head CI.
+
+
+### Exact-head CI success — Form 42 failed-service provenance — 26 December 2026
+
+The Form 42 order's failed-service event foreign key and its negative regression passed the full workflow on commit `e81c9d1c62e08d1289b1aca32787c55cebaf9b79`: [run 51978529075](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51978529075). All stages passed, including model inventory. The preceding run [51978490657](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51978490657) failed because the new identity field had not yet been supplied in the existing positive fixture; the fixture was corrected, and the subsequent exact-head run passed. This verifies the Form 41/Form 42 chain's case, intended-recipient and originating failed-service event continuity.
