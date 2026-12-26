@@ -8829,3 +8829,8 @@ Strengthened the Regulation 33 documentary source predicate. The notice and appe
 ## 27 December 2026 — Regulation 33 finite register completeness
 
 Extended the model beyond a single illustrative appeal/review row. Added `Regulation33RegisterCollection` and a collection-level compliance predicate requiring a non-empty finite register, compliance of every entry, one consistent clerk-maintainer identity across all entries, and uniqueness of notice identities. Regressions accept a valid singleton collection and reject duplicate notice entries, an empty register, and an entry belonging to a different clerk. This closes the previously identified gap between a compliant sample record and collection-wide completeness for an explicitly represented finite register. The source-evidence predicate remains record-level and is applied per entry; the model does not claim to ingest or validate an external production register automatically. Exact-head CI pending.
+
+
+### Regulation 33 finite-register proof correction — 27 December 2026
+
+The first collection predicate used a nonexistent `List.Forall` constant in the pinned Lean 4.19 environment. The predicate has been corrected to an explicit membership-guarded universal quantification, retaining non-emptiness, per-entry compliance, common clerk ownership and notice-identity uniqueness. The initial failures are preserved in Actions runs 52016121478 and 52016185453; they were caused by that API-name error, not by a weakened predicate. Corrected code head `8dab147ef8feee3386d16bf2ad906e77a07f547f` has passed the pinned Lean build and is undergoing executable model inventory in run 52016394832.
