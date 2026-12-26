@@ -1934,35 +1934,6 @@ def Regulation23Compliant (o : Regulation23FinalProtectionOrder) : Prop :=
   o.certifiedFinalOrderCopyServedOnComplainant ∧
   o.originalWarrantServedOnComplainant
 
-/-- Cross-regulation continuity between Regulation 23(3)(b)'s
-complainant service bundle and Regulation 25's same warrant/order issue,
-repository capture and police-station submission. The source records are
-kept separate but must identify the same order, warrant, complainant and
-case reference. -/
-structure Regulation23To25WarrantContinuity where
-  complainantService : Regulation23ComplainantTo32ServiceJoin
-  regulation23WarrantSource : Regulation23WarrantSourceEvidence
-  warrantIssue : Regulation25WarrantJoin
-  regulation25WarrantSource : Regulation25WarrantSourceEvidence
-
-def Regulation23To25WarrantContinuityCompliant
-    (j : Regulation23To25WarrantContinuity) : Prop :=
-  Regulation23ComplainantTo32ServiceJoinCompliant j.complainantService ∧
-  Regulation23WarrantSourceEvidenceLinked
-    j.complainantService j.regulation23WarrantSource ∧
-  Regulation25WarrantSourceEvidenceLinked
-    j.warrantIssue j.regulation25WarrantSource ∧
-  j.complainantService.identityLink.finalOrderIdentityInOrder =
-    j.warrantIssue.identityLink.protectionOrderIdentity ∧
-  j.complainantService.identityLink.warrantIdentityInWarrantRecord =
-    j.warrantIssue.identityLink.warrantIdentity ∧
-  j.complainantService.identityLink.complainantIdentityInOrder =
-    j.warrantIssue.identityLink.complainantIdentityInOrder ∧
-  j.complainantService.identityLink.caseReferenceInOrder =
-    j.warrantIssue.identityLink.caseReference ∧
-  j.warrantIssue.identityLink.caseReference =
-    j.regulation25WarrantSource.caseReference
-
 /-- Regulation 24: extension/discharge and extended-date notices, service
 on both parties, and conditional alternative-service request. -/
 structure Regulation24ExtendedDateNotice where
@@ -5417,6 +5388,35 @@ def Regulation23AlternativeServiceSourceEvidenceLinked
 /-- A Regulation 24 party-specific service event. Form 31 is present
 when the interim order is extended or discharged; Form 32 is present only
 when the return date is extended. -/
+/-- Cross-regulation continuity between Regulation 23(3)(b)'s
+complainant service bundle and Regulation 25's same warrant/order issue,
+repository capture and police-station submission. The source records are
+kept separate but must identify the same order, warrant, complainant and
+case reference. -/
+structure Regulation23To25WarrantContinuity where
+  complainantService : Regulation23ComplainantTo32ServiceJoin
+  regulation23WarrantSource : Regulation23WarrantSourceEvidence
+  warrantIssue : Regulation25WarrantJoin
+  regulation25WarrantSource : Regulation25WarrantSourceEvidence
+
+def Regulation23To25WarrantContinuityCompliant
+    (j : Regulation23To25WarrantContinuity) : Prop :=
+  Regulation23ComplainantTo32ServiceJoinCompliant j.complainantService ∧
+  Regulation23WarrantSourceEvidenceLinked
+    j.complainantService j.regulation23WarrantSource ∧
+  Regulation25WarrantSourceEvidenceLinked
+    j.warrantIssue j.regulation25WarrantSource ∧
+  j.complainantService.identityLink.finalOrderIdentityInOrder =
+    j.warrantIssue.identityLink.protectionOrderIdentity ∧
+  j.complainantService.identityLink.warrantIdentityInWarrantRecord =
+    j.warrantIssue.identityLink.warrantIdentity ∧
+  j.complainantService.identityLink.complainantIdentityInOrder =
+    j.warrantIssue.identityLink.complainantIdentityInOrder ∧
+  j.complainantService.identityLink.caseReferenceInOrder =
+    j.warrantIssue.identityLink.caseReference ∧
+  j.warrantIssue.identityLink.caseReference =
+    j.regulation25WarrantSource.caseReference
+
 inductive Regulation24ServiceRecipient
   | complainant
   | respondent
