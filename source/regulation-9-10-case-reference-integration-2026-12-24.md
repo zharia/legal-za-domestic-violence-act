@@ -70,3 +70,8 @@ A separate `Regulation10Form11RepositoryCapture` now models the Form 11 report a
 Regression coverage includes rejection of a Form 11 record with a substituted case reference, a substituted notice identity and a missing ICMS capture. The positive service and non-service repository joins both include Form 11 capture. Exact-head full CI [51564262344](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51564262344) passed against code head `df7b8c2d1a1aeb11132e5fd0dad391f9e3373c52`, including the Lean build, proof-hole check and executable model inventory.
 
 This is a typed model of the required record linkage, not proof that the deployed ICMS stores or enforces those identities correctly. The next tranche is the Regulation 11–32 service join, beginning with interim-order service and the common service authority/return/electronic-proof rules.
+
+
+## Regulation 9 designated actor refinement (26 December 2026)
+
+Regulation 9(1) assigns repository capture to the clerk of the court. The capture record now also carries a positive clerk identity and an explicit clerk-of-court qualification; `Regulation9Compliant` requires both before the format, metadata, reference and timing requirements can satisfy the rule. Projection theorems expose the designated-actor and identity requirements. This is an accountability binding, not proof that the actual ICMS/repository operation occurred.
