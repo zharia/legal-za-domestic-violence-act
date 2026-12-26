@@ -13770,6 +13770,62 @@ example : ¬ Regulation32ElectronicServiceEventCompliant
     regulation32ElectronicServiceEventFixture]
 
 
+def regulation32PoliceAssistanceFixture : Regulation32PoliceAssistanceEvent :=
+  { serviceEventIdentity := 100
+    serverIdentity := 101
+    serverAuthorisedUnderRegulation32_1 := True
+    serverIsSapsMember := False
+    resistanceEncounteredOrReasonablyAnticipated := True
+    policeAssistanceRequested := True
+    requestedPoliceMemberIdentity := some 102
+    policeAssistanceRendered := False }
+
+def regulation32ServiceCostFixture : Regulation32ServiceCostAllocation :=
+  { serviceEventIdentity := 100
+    partyRequiringServiceIdentity := 103
+    serviceCostIncurred := True
+    costBearerIdentity := some 103
+    serviceCostBorneByRequiringParty := True }
+
+example : Regulation32PoliceAssistanceCompliant
+    regulation32PoliceAssistanceFixture := by
+  simp [Regulation32PoliceAssistanceCompliant,
+    regulation32PoliceAssistanceFixture]
+
+example : Regulation32PoliceAssistanceCompliant
+    { regulation32PoliceAssistanceFixture with policeAssistanceRendered := True } := by
+  simp [Regulation32PoliceAssistanceCompliant,
+    regulation32PoliceAssistanceFixture]
+
+example : ¬ Regulation32PoliceAssistanceCompliant
+    { regulation32PoliceAssistanceFixture with serverIsSapsMember := True } := by
+  simp [Regulation32PoliceAssistanceCompliant,
+    regulation32PoliceAssistanceFixture]
+
+example : ¬ Regulation32PoliceAssistanceCompliant
+    { regulation32PoliceAssistanceFixture with
+      requestedPoliceMemberIdentity := none } := by
+  simp [Regulation32PoliceAssistanceCompliant,
+    regulation32PoliceAssistanceFixture]
+
+example : Regulation32ServiceCostAllocationCompliant
+    regulation32ServiceCostFixture := by
+  simp [Regulation32ServiceCostAllocationCompliant,
+    regulation32ServiceCostFixture]
+
+example : Regulation32ServiceCostAllocationCompliant
+    { regulation32ServiceCostFixture with
+      serviceCostIncurred := False
+      costBearerIdentity := none
+      serviceCostBorneByRequiringParty := False } := by
+  simp [Regulation32ServiceCostAllocationCompliant,
+    regulation32ServiceCostFixture]
+
+example : ¬ Regulation32ServiceCostAllocationCompliant
+    { regulation32ServiceCostFixture with costBearerIdentity := some 104 } := by
+  simp [Regulation32ServiceCostAllocationCompliant,
+    regulation32ServiceCostFixture]
+
 /-- Police assistance is only available to a person authorised to effect the
 service contemplated in Regulation 32(1). -/
 example : ¬ Regulation32PoliceAssistanceCompliant
