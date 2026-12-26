@@ -97,3 +97,8 @@ These are formal model and executable-regression milestones. They do not prove r
 ## 26 December 2026 — electronic delivery-proof identity closure
 
 The electronic-service event was refined so the delivery-evidence artifact is not accepted solely because it references the same service-event identity. It must also identify the exact transmitted document, destination and intended recipient. Negative Lean regressions independently reject evidence with a substituted document, destination or recipient. This closes the identity mismatch noted in the source-unit disposition for Regulation 32(5)–(6) and (11)–(12); exact-head CI is pending and is recorded in `docs/COMPLETION_PROGRESS.md`.
+
+
+## 26 December 2026 — Form 41/Form 42 party identity continuity
+
+The Form 41 and Form 42 field records now retain positive applicant and respondent identifiers as values, not only propositions indicating that an identity field was completed. The Form 42 order join compares both identifiers with the Form 41 request, and separately binds the order respondent to the intended recipient in the failed-service/Form 40 chain. Negative Lean regressions reject missing identifiers and either party being substituted between request and order. Exact-head verification remains pending; see `docs/COMPLETION_PROGRESS.md`.
