@@ -882,6 +882,73 @@ def Section4ANoticeLifecycleCompliant
     Section4AClerkAdministrationCompliant f.clerkAdministration ∧
     Section4AExpiryReportDuty f.expiryReport
 
+/-- Identity and artifact continuity for the Section 4A(8)-(9) notice
+service chain. The notice is separately evidenced as served on the
+respondent and station commander; the certified copy forwarded to the
+complainant is a third delivery artifact. The confidential annexure remains
+withheld from the respondent. -/
+structure Section4ANoticeServiceIdentityEvidence where
+  noticeIdentity : Nat
+  noticeDocumentIdentity : Nat
+  noticeArtifactIdentity : Nat
+  respondentServiceEventIdentity : Nat
+  respondentServiceArtifactIdentity : Nat
+  respondentIdentityInServiceRecord : Person
+  respondentServedDocumentIdentity : Nat
+  stationCommanderServiceEventIdentity : Nat
+  stationCommanderServiceArtifactIdentity : Nat
+  stationCommanderIdentity : Nat
+  stationCommanderIdentityInServiceRecord : Nat
+  stationCommanderServedDocumentIdentity : Nat
+  complainantIdentity : Person
+  respondentIdentity : Person
+  complainantForwardingEventIdentity : Nat
+  complainantCertifiedCopyArtifactIdentity : Nat
+  complainantIdentityInForwardingRecord : Person
+  complainantForwardedDocumentIdentity : Nat
+  clerkIdentity : Nat
+  annexureIdentity : Nat
+  annexureArtifactIdentity : Nat
+  annexureWithheldFromRespondent : Prop
+
+def Section4ANoticeServiceIdentityEvidenceLinked
+    (notice : Section4ANoticeIssuanceFacts)
+    (service : Section4ANoticeServiceFacts)
+    (clerk : Section4AClerkAdministrationFacts)
+    (e : Section4ANoticeServiceIdentityEvidence) : Prop :=
+  Section4ANoticeIssuanceGateway notice ∧
+  Section4ANoticeServiceCompliant service ∧
+  Section4AClerkAdministrationCompliant clerk ∧
+  notice.noticeIdentity = some e.noticeIdentity ∧
+  0 < e.noticeIdentity ∧
+  0 < e.noticeDocumentIdentity ∧
+  0 < e.noticeArtifactIdentity ∧
+  notice.complainantIdentity = e.complainantIdentity ∧
+  notice.respondentIdentity = e.respondentIdentity ∧
+  0 < e.respondentServiceEventIdentity ∧
+  0 < e.respondentServiceArtifactIdentity ∧
+  e.respondentIdentityInServiceRecord = e.respondentIdentity ∧
+  e.respondentServedDocumentIdentity = e.noticeDocumentIdentity ∧
+  0 < e.stationCommanderServiceEventIdentity ∧
+  0 < e.stationCommanderServiceArtifactIdentity ∧
+  0 < e.stationCommanderIdentity ∧
+  e.stationCommanderIdentityInServiceRecord = e.stationCommanderIdentity ∧
+  e.stationCommanderServedDocumentIdentity = e.noticeDocumentIdentity ∧
+  0 < e.complainantForwardingEventIdentity ∧
+  0 < e.complainantCertifiedCopyArtifactIdentity ∧
+  e.complainantIdentityInForwardingRecord = e.complainantIdentity ∧
+  e.complainantForwardedDocumentIdentity = e.noticeDocumentIdentity ∧
+  0 < e.clerkIdentity ∧
+  clerk.clerkIdentity = e.clerkIdentity ∧
+  clerk.noticeIssued ∧
+  clerk.noticeServedOnRespondent = service.servedOnRespondent ∧
+  clerk.certifiedNoticeCopyForwardedToComplainant ∧
+  0 < e.annexureIdentity ∧
+  0 < e.annexureArtifactIdentity ∧
+  e.annexureWithheldFromRespondent ∧
+  ¬ service.annexureDisclosedToRespondent
+
+
 /-- The defined section 1 court governs both the s 4A application and any
 s 4A(6) notice decision. The issuing-court identity is required only when
 the court actually issues a notice; a compliant no-issue outcome remains
