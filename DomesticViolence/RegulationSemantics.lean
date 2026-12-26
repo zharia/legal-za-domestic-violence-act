@@ -6565,4 +6565,130 @@ def Regulation32Form40EventLinkedCompliant
   (j.form.handServiceDeclared →
     j.actualRecipientIdentity.isSome = true)
 
+
+/-! ## Regulation 32 — Forms 41 and 42
+
+Form 41 is a request, not an order: its requester capacity, target person,
+proposed method and reasons for likely success remain explicit. Form 42 records
+the court's distinct grant/refusal outcome and, only on a grant, the method
+actually authorised. -/
+
+inductive Regulation32RequesterCapacity where
+  | complainant
+  | personActingForComplainant
+  | respondent
+  | clerk
+  deriving DecidableEq, Repr
+
+structure Regulation32Form41 where
+  applicationNumber : Nat
+  courtDistrictRecorded : Prop
+  courtPlaceRecorded : Prop
+  applicantNameRecorded : Prop
+  applicantIdentityRecorded : Prop
+  respondentNameRecorded : Prop
+  respondentIdentityRecorded : Prop
+  requesterIdentity : Nat
+  requesterCapacity : Regulation32RequesterCapacity
+  personToBeServedIdentity : Nat
+  proposedMannerIdentity : Nat
+  likelySuccessReasonsRecorded : Prop
+  courtDeterminedMannerRequested : Prop
+  placeAndDateRecorded : Prop
+  requesterSignatureRecorded : Prop
+
+def Regulation32Form41Compliant (f : Regulation32Form41) : Prop :=
+  0 < f.applicationNumber ∧
+  f.courtDistrictRecorded ∧
+  f.courtPlaceRecorded ∧
+  f.applicantNameRecorded ∧
+  f.applicantIdentityRecorded ∧
+  f.respondentNameRecorded ∧
+  f.respondentIdentityRecorded ∧
+  0 < f.requesterIdentity ∧
+  0 < f.personToBeServedIdentity ∧
+  0 < f.proposedMannerIdentity ∧
+  f.likelySuccessReasonsRecorded ∧
+  f.placeAndDateRecorded ∧
+  f.requesterSignatureRecorded
+
+structure Regulation32Form41EventLink where
+  failedServiceEventIdentity : Nat
+  formApplicationNumber : Nat
+  underlyingApplicationNumber : Nat
+  intendedRecipientIdentity : Nat
+  formPersonToBeServedIdentity : Nat
+  form : Regulation32Form41
+
+def Regulation32Form41EventLinkedCompliant
+    (j : Regulation32Form41EventLink) : Prop :=
+  Regulation32Form41Compliant j.form ∧
+  0 < j.failedServiceEventIdentity ∧
+  j.formApplicationNumber = j.underlyingApplicationNumber ∧
+  j.form.applicationNumber = j.underlyingApplicationNumber ∧
+  0 < j.intendedRecipientIdentity ∧
+  j.formPersonToBeServedIdentity = j.intendedRecipientIdentity ∧
+  j.form.personToBeServedIdentity = j.intendedRecipientIdentity
+
+inductive Regulation32AlternativeServiceOutcome where
+  | refused
+  | authorised
+  deriving DecidableEq, Repr
+
+structure Regulation32Form42 where
+  applicationNumber : Nat
+  courtDistrictRecorded : Prop
+  courtPlaceRecorded : Prop
+  applicantNameRecorded : Prop
+  applicantIdentityRecorded : Prop
+  respondentNameRecorded : Prop
+  respondentIdentityRecorded : Prop
+  prescribedServiceCannotBeEffectedFinding : Prop
+  necessityOrExpediencyFinding : Prop
+  outcome : Regulation32AlternativeServiceOutcome
+  authorisedMannerIdentity : Option Nat
+  magistrateIdentityRecorded : Prop
+  orderDateRecorded : Prop
+
+def Regulation32Form42Compliant (f : Regulation32Form42) : Prop :=
+  0 < f.applicationNumber ∧
+  f.courtDistrictRecorded ∧
+  f.courtPlaceRecorded ∧
+  f.applicantNameRecorded ∧
+  f.applicantIdentityRecorded ∧
+  f.respondentNameRecorded ∧
+  f.respondentIdentityRecorded ∧
+  f.prescribedServiceCannotBeEffectedFinding ∧
+  f.necessityOrExpediencyFinding ∧
+  f.magistrateIdentityRecorded ∧
+  f.orderDateRecorded ∧
+  (match f.outcome, f.authorisedMannerIdentity with
+   | .authorised, some manner => 0 < manner
+   | .refused, none => True
+   | _, _ => False)
+
+structure Regulation32Form42OrderLink where
+  originatingServiceEventIdentity : Nat
+  originatingApplicationNumber : Nat
+  requestApplicationNumber : Nat
+  orderApplicationNumber : Nat
+  intendedRecipientIdentity : Nat
+  requestTargetIdentity : Nat
+  orderRespondentIdentity : Nat
+  request : Regulation32Form41
+  order : Regulation32Form42
+
+def Regulation32Form42OrderLinkedCompliant
+    (j : Regulation32Form42OrderLink) : Prop :=
+  Regulation32Form41Compliant j.request ∧
+  Regulation32Form42Compliant j.order ∧
+  0 < j.originatingServiceEventIdentity ∧
+  j.originatingApplicationNumber = j.requestApplicationNumber ∧
+  j.originatingApplicationNumber = j.orderApplicationNumber ∧
+  j.request.applicationNumber = j.requestApplicationNumber ∧
+  j.order.applicationNumber = j.orderApplicationNumber ∧
+  0 < j.intendedRecipientIdentity ∧
+  j.requestTargetIdentity = j.intendedRecipientIdentity ∧
+  j.orderRespondentIdentity = j.intendedRecipientIdentity
+
 end DomesticViolenceAct
