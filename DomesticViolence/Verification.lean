@@ -13265,6 +13265,87 @@ example : ¬ DomesticViolenceDefinitionQualifies
 
 
 
+
+
+/-! ## Section 5B(4) provider-application outcome matrix -/
+
+/-- A refused extension is a valid decision outcome, but it does not extend
+the response period. -/
+def section5BRefusedExtensionDecisionFixture :
+    Section5BProviderApplicationDecisionIdentityLink :=
+  { section5BExtensionDecisionFixture with
+      response := {
+        section5BExtensionDecisionFixture.response with
+        responseTiming := {
+          section5BExtensionDecisionFixture.response.responseTiming with
+          extensionGranted := False } }
+      outcome := .extensionRefused }
+
+example : Section5BProviderApplicationDecisionIdentityLinked
+    section5BRefusedExtensionDecisionFixture := by
+  simp [Section5BProviderApplicationDecisionIdentityLinked,
+    section5BRefusedExtensionDecisionFixture,
+    section5BExtensionDecisionFixture, section5BResponseFixture,
+    section5BDirectServiceFixture, Section5BDirectionServed,
+    Section5BDirectionServiceCompliant,
+    Section5BProviderApplicationDecisionCompliant]
+
+/-- A cancellation application and a granted cancellation remain distinct
+from an extension. The permitted ground is represented independently. -/
+def section5BGrantedCancellationDecisionFixture :
+    Section5BProviderApplicationDecisionIdentityLink :=
+  { section5BExtensionDecisionFixture with
+      response := {
+        section5BExtensionDecisionFixture.response with
+        responseTiming := {
+          section5BExtensionDecisionFixture.response.responseTiming with
+          extensionGranted := False
+          cancellationRequested := True
+          noServiceToComplainantOrRespondent := True } }
+      applicationKind := .cancellation
+      outcome := .directionCancelled
+      extensionApplicationMade := False
+      cancellationApplicationMade := True }
+
+example : Section5BProviderApplicationDecisionIdentityLinked
+    section5BGrantedCancellationDecisionFixture := by
+  simp [Section5BProviderApplicationDecisionIdentityLinked,
+    section5BGrantedCancellationDecisionFixture,
+    section5BExtensionDecisionFixture, section5BResponseFixture,
+    section5BDirectServiceFixture, Section5BDirectionServed,
+    Section5BDirectionServiceCompliant,
+    Section5BProviderApplicationDecisionCompliant,
+    Section5BServiceLinkedCancellationPermitted,
+    Section5BCancellationPermitted]
+
+/-- A refused cancellation is not treated as a cancellation of the
+underlying direction. -/
+def section5BRefusedCancellationDecisionFixture :
+    Section5BProviderApplicationDecisionIdentityLink :=
+  { section5BGrantedCancellationDecisionFixture with
+      outcome := .cancellationRefused }
+
+example : Section5BProviderApplicationDecisionIdentityLinked
+    section5BRefusedCancellationDecisionFixture := by
+  simp [Section5BProviderApplicationDecisionIdentityLinked,
+    section5BRefusedCancellationDecisionFixture,
+    section5BGrantedCancellationDecisionFixture,
+    section5BExtensionDecisionFixture, section5BResponseFixture,
+    section5BDirectServiceFixture, Section5BDirectionServed,
+    Section5BDirectionServiceCompliant,
+    Section5BProviderApplicationDecisionCompliant]
+
+/-- A cancellation outcome cannot be paired with an extension application. -/
+example : ¬ Section5BProviderApplicationDecisionIdentityLinked
+    { section5BRefusedExtensionDecisionFixture with
+        outcome := .directionCancelled } := by
+  simp [Section5BProviderApplicationDecisionIdentityLinked,
+    section5BRefusedExtensionDecisionFixture,
+    section5BExtensionDecisionFixture, section5BResponseFixture,
+    section5BDirectServiceFixture, Section5BDirectionServed,
+    Section5BDirectionServiceCompliant,
+    Section5BProviderApplicationDecisionCompliant]
+
 end DomesticViolenceAct
 
 
