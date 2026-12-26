@@ -11,8 +11,8 @@
 |---|---|---|
 | 3(1), opening | A member of SAPS bears the duty, if reasonably possible | `actorIdentity`, `actorIsSapsMember`; all duties remain under the reasonable-possibility implication |
 | 3(1)(a), opening | Explanation is given to the complainant or a person acting on the complainant's behalf | Typed `Regulation3ExplanationRecipient` with distinct complainant/representative routes; recipient identity is joined to the complainant identity |
-| 3(1)(a)(i) | SAPS assistance as circumstances require, including shelter and medical arrangements | `explainsShelterAndMedicalAssistance` |
-| 3(1)(a)(ii) | Right to apply for a protection order even without a criminal complaint, and simultaneous safety-monitoring notice option | Separate protection-order and monitoring-option predicates |
+| 3(1)(a)(i) | SAPS assistance as circumstances require, including assisting or arranging suitable shelter and medical treatment | Separate `explainsSapsAssistanceAsCircumstancesRequire` and `explainsSuitableShelterAndMedicalTreatmentArrangements` predicates |
+| 3(1)(a)(ii) | Right to apply for a protection order even without a criminal complaint, and right to apply simultaneously for a safety-monitoring notice to ensure safety, health and wellbeing | Separate protection-order and `explainsSimultaneousSafetyMonitoringNoticeForSafetyHealthWellbeing` predicates |
 | 3(1)(a)(iii)–(iv) | Criminal-complaint right and purpose of notice | Separate predicates |
 | 3(1)(b)–(d) | Hand notice to complainant, read it, and direct complainant to website | Separate complainant-directed predicates |
 | 3(1)(e) | Ask whether contents are understood and whether further information is required | Separate inquiry predicates |
@@ -32,6 +32,7 @@ The refined `Regulation3Explanation` now records the responsible actor identity 
 - Negative non-SAPS actor.
 - Negative representative path that reuses the complainant identity.
 - Negative missing complainant identity.
+- Negative omission of shelter/medical arrangements or the simultaneous safety-monitoring explanation when performance is reasonably possible.
 - Negative omission of the criminal-complaint explanation when performance is reasonably possible.
 - Positive boundary showing the reasonable-possibility qualifier is not erased.
 
