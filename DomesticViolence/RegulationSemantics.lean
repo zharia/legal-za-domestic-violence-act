@@ -1899,7 +1899,11 @@ structure Regulation23FinalProtectionOrder where
   certifiedFinalOrderCopyServedOnComplainant : Prop
   originalWarrantServedOnComplainant : Prop
 
-def Regulation23Compliant (o : Regulation23FinalProtectionOrder) : Prop :=
+/-- Regulation 23's order-form selection and criminal-court transfer
+requirements are independent of whether a particular service attempt has
+succeeded. -/
+@[simp] def Regulation23OrderAndRouteCompliant
+    (o : Regulation23FinalProtectionOrder) : Prop :=
   (o.interimOrderWasIssued ∧
     ¬ o.issuedUnderCriminalProcedureActSection60_12 →
       (o.finalOrderForm29CorrespondsSubstantially ∧
@@ -1910,7 +1914,12 @@ def Regulation23Compliant (o : Regulation23FinalProtectionOrder) : Prop :=
        ¬ o.finalOrderForm29CorrespondsSubstantially)) ∧
   (o.issuedUnderCriminalProcedureActSection60_12 →
     (o.criminalCourtOrderDealtWithAsActOrder ∧
-     o.criminalCourtRecordSubmittedToProtectionOrderClerk)) ∧
+     o.criminalCourtRecordSubmittedToProtectionOrderClerk))
+
+/-- Complete Regulation 23 status: order/route requirements plus the
+separate successful-service outcomes for respondent, complainant and warrant. -/
+def Regulation23Compliant (o : Regulation23FinalProtectionOrder) : Prop :=
+  Regulation23OrderAndRouteCompliant o ∧
   o.originalFinalOrderServedOnRespondent ∧
   o.certifiedFinalOrderCopyServedOnComplainant ∧
   o.originalWarrantServedOnComplainant
@@ -4765,7 +4774,7 @@ def Regulation23RespondentServiceIdentityLinked
 
 def Regulation23RespondentTo32ServiceJoinCompliant
     (j : Regulation23RespondentTo32ServiceJoin) : Prop :=
-  Regulation23Compliant j.finalOrder ∧
+  Regulation23OrderAndRouteCompliant j.finalOrder ∧
   j.finalOrder.originalFinalOrderServedOnRespondent ∧
   j.authority.serviceMode = .inPerson ∧
   (j.authority.specialHandServiceDocument ↔
@@ -4825,7 +4834,7 @@ def Regulation23ComplainantServiceIdentityLinked
 
 def Regulation23ComplainantTo32ServiceJoinCompliant
     (j : Regulation23ComplainantTo32ServiceJoin) : Prop :=
-  Regulation23Compliant j.finalOrder ∧
+  Regulation23OrderAndRouteCompliant j.finalOrder ∧
   j.finalOrder.certifiedFinalOrderCopyServedOnComplainant ∧
   j.finalOrder.originalWarrantServedOnComplainant ∧
   j.authority.serviceMode = .inPerson ∧
@@ -4878,7 +4887,7 @@ structure Regulation23FinalOrderSourceEvidence where
 def Regulation23FinalOrderSourceEvidenceLinked
     (order : Regulation23FinalProtectionOrder)
     (source : Regulation23FinalOrderSourceEvidence) : Prop :=
-  Regulation23Compliant order ∧
+  Regulation23OrderAndRouteCompliant order ∧
   0 < source.sourceDocumentIdentity ∧
   source.sourceDocumentIdentity = source.sourceDocumentIdentityInCourtRecord ∧
   0 < source.sourceArtifactIdentity ∧
@@ -5111,7 +5120,7 @@ def Regulation23AlternativeServiceIdentityLinked
 
 def Regulation23AlternativeServiceJoinCompliant
     (j : Regulation23AlternativeServiceJoin) : Prop :=
-  Regulation23Compliant j.finalOrder ∧
+  Regulation23OrderAndRouteCompliant j.finalOrder ∧
   j.initialServiceAuthority.serviceMode = .inPerson ∧
   (match j.bundleKind with
    | .respondentOriginalFinalOrder =>
