@@ -20915,6 +20915,33 @@ example : ¬ Regulation29NotificationSourceEvidenceLinked
     regulation29ValidHandService, regulation29ValidElectronicService,
     regulation29ValidServiceReturn, regulation29ValidNotificationSource]
 
+/-- Neither recipient may be served before the Form 37 notification
+is issued. -/
+example : ¬ Regulation29NotificationSourceEvidenceLinked
+    regulation29ValidNotification
+    { regulation29ValidNotificationSource with
+      stationServiceTimeMinutes := 7439 } := by
+  simp [Regulation29NotificationSourceEvidenceLinked,
+    Regulation29Compliant, Regulation29IdentityLinked,
+    Regulation29Form37ContentComplete, Regulation29Within24Hours,
+    Regulation29RecipientServiceCompliant, Regulation32ReturnCompliant,
+    regulation29ValidNotification, regulation29ValidForm37,
+    regulation29ValidHandService, regulation29ValidElectronicService,
+    regulation29ValidServiceReturn, regulation29ValidNotificationSource]
+
+/-- The ICMS capture cannot precede either completed recipient service. -/
+example : ¬ Regulation29NotificationSourceEvidenceLinked
+    regulation29ValidNotification
+    { regulation29ValidNotificationSource with
+      icmsCaptureTimeMinutes := 7441 } := by
+  simp [Regulation29NotificationSourceEvidenceLinked,
+    Regulation29Compliant, Regulation29IdentityLinked,
+    Regulation29Form37ContentComplete, Regulation29Within24Hours,
+    Regulation29RecipientServiceCompliant, Regulation32ReturnCompliant,
+    regulation29ValidNotification, regulation29ValidForm37,
+    regulation29ValidHandService, regulation29ValidElectronicService,
+    regulation29ValidServiceReturn, regulation29ValidNotificationSource]
+
 example : ¬ Regulation29NotificationSourceEvidenceLinked
     regulation29ValidNotification
     { regulation29ValidNotificationSource with
