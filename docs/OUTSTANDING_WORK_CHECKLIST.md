@@ -3819,3 +3819,6 @@ Add a source-evidence layer that separately identifies the Form 34 affidavit and
 - [x] Exact-head full CI for Form 24/25/26 nonzero identity and source-document/deponent negative tests: `51873586687` passed at `705d4027d8c46bf7d17bb4e2f838625ffc82f0e8`.
 - [x] Bind Form 24/25/26 source artifact identities to the corresponding Regulation 20 transaction identity-link copies.
 - [ ] Exact-head CI for artifact-to-Regulation-20-identity joins `97b28a1a08cba2591bb14a306313082af8fa8d0c`.
+
+
+- [x] Exact-head full CI for Form 24/25/26 artifact-to-Regulation-20-identity joins: `51873857067` passed at `97b28a1a08cba2591bb14a306313082af8fa8d0c`.
