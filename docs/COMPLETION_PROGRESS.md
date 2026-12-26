@@ -8275,3 +8275,8 @@ Refreshed the consolidated R.3289 audit so its Regulation 32 inventory no longer
 ### CI proof correction — return-filer classification in composed Regulation 32 joins — 26 December 2026
 
 The build accepted the new return-filer field, but executable inventory exposed a proof-normalisation issue: many existing cross-regulation examples unfolded `Regulation32ReturnCompliant` without explicitly unfolding `IsRegulation32ReturnFiler`, leaving the expected sheriff/clerk proposition unsolved. Made the small classification definition a simp-normal form so the enumerated actor equalities reduce consistently in all composed joins. No actor category or legal condition was removed. Corrected in `a299d2fabd6cf754fa193c614c1eea6bc0d2973c`; exact-head CI pending.
+
+
+### Regulation 32(3) police-assistance actor consistency — 26 December 2026
+
+The police-assistance event carried both a typed server actor and a separate `serverIsSapsMember` proposition. Without an explicit consistency condition, those fields could contradict each other. The predicate now requires the proposition to be equivalent to the actor being `.sapsMember`; regressions reject both directions of mismatch. The separate requirement that the requesting server be a non-SAPS member and one of the authorised 32(1) service actors remains in force. Commits: `d584dcfeb0921561acce81ec7ce5f8a69367460c`, `b362985e98b30b42427309b3393dae5116e08399`. Exact-head CI pending.
