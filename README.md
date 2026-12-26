@@ -1744,3 +1744,6 @@ The complete delegated-instrument reconciliation has commenced at Regulation 1. 
 
 
 **Regulations 4–5 refinement:** both reporting triggers now explicitly restrict the subject to the statutory protected-person classes (child, person with a disability or older person). Regulation 5 retains knowledge as an independent trigger and keeps belief/suspicion attributed to the adult reporter. Negative regressions reject an unclassified subject. See the [source reconciliation](source/regulations-4-5-protected-person-trigger-reconciliation-2026-12-26.md).
+
+
+**Verification update:** the combined Regulation 4–7 refinements (Form 2 submission, protected-person trigger scope, Form 5 handover and Form 6 submission/Form 6A inheritance) passed the full pinned CI workflow, including executable model inventory, on commit `49fb9cafb67bc5d295ef1ed3e174710afaa3167a` (run [51949876303](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51949876303)). Regulation 3's separate actor/recipient refinement passed on run [51946925359](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51946925359).
