@@ -3848,3 +3848,9 @@ Add a source-evidence layer that separately identifies the Form 34 affidavit and
 - [x] Keep source provenance as an optional documentary packet where capture exists; require it when the subregulation (5) capture trigger is active.
 - [x] Compose the partial-service route with the other party's successful service join and source record; reject same-party substitution.
 - [ ] Exact-head full CI for corrected Regulation 24 base predicate and integrated partial-service proofs: `3a9caa80f3a1da64774aec922fcc580f4e1e395a` (run `51918316317`).
+
+
+- [x] Exact-head full CI for corrected Regulation 24 base predicate and integrated partial-service proofs: `51918942796` passed at `fb4b83912834859d5d0ec4838a06c5b3cdcadf95`.
+- [x] Bind `serviceEffectedUnderSubreg3` to an actual successful party-service join, with matching case/order and a distinct party from the non-service route.
+- [x] Reject same-party substitution between successful service and alternative-service branches.
+- [x] Preserve optional Form 40/41/42 source evidence when subregulation (5)'s trigger is absent; do not treat absence as prohibited capture.
