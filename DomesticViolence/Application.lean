@@ -955,13 +955,17 @@ structure Section4AExpiryReportIdentityEvidence where
   noticeIdentity : Nat
   noticeIdentityInExpiryRecord : Nat
   expiryEventIdentity : Nat
+  expiryEventIdentityInReport : Nat
   reportIdentity : Nat
   reportDocumentIdentity : Nat
+  reportDocumentIdentityInClerkRecord : Nat
   reportArtifactIdentity : Nat
+  reportArtifactIdentityInClerkRecord : Nat
   reportIdentityInClerkRecord : Nat
   submitterIdentity : Nat
   stationCommanderIdentity : Nat
   stationCommanderIdentityInDelegationRecord : Nat
+  delegateIdentityInDelegationRecord : Option Nat
   clerkIdentity : Nat
   clerkIdentityInFilingRecord : Nat
   delegationIdentity : Option Nat
@@ -980,9 +984,12 @@ def Section4AExpiryReportIdentityEvidenceLinked
   0 < e.noticeIdentity ∧
   e.noticeIdentityInExpiryRecord = e.noticeIdentity ∧
   0 < e.expiryEventIdentity ∧
+  e.expiryEventIdentityInReport = e.expiryEventIdentity ∧
   0 < e.reportIdentity ∧
   0 < e.reportDocumentIdentity ∧
+  e.reportDocumentIdentityInClerkRecord = e.reportDocumentIdentity ∧
   0 < e.reportArtifactIdentity ∧
+  e.reportArtifactIdentityInClerkRecord = e.reportArtifactIdentity ∧
   e.reportIdentityInClerkRecord = e.reportIdentity ∧
   0 < e.submitterIdentity ∧
   0 < e.stationCommanderIdentity ∧
@@ -995,12 +1002,15 @@ def Section4AExpiryReportIdentityEvidenceLinked
        e.stationCommanderIdentityInDelegationRecord = e.stationCommanderIdentity ∧
        e.delegationIdentity = none ∧
        e.delegationArtifactIdentity = none ∧
+       e.delegateIdentityInDelegationRecord = none ∧
        ¬ e.delegationRecorded
    | .stationCommanderDelegate =>
        e.submitterIdentity ≠ e.stationCommanderIdentity ∧
        e.stationCommanderIdentityInDelegationRecord = e.stationCommanderIdentity ∧
        (∃ delegation, e.delegationIdentity = some delegation ∧ 0 < delegation) ∧
        (∃ artifact, e.delegationArtifactIdentity = some artifact ∧ 0 < artifact) ∧
+       (∃ delegate, e.delegateIdentityInDelegationRecord = some delegate ∧
+         delegate = e.submitterIdentity ∧ 0 < delegate) ∧
        e.delegationRecorded)
 
 
