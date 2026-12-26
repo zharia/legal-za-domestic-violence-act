@@ -2016,3 +2016,6 @@ The s 5B(11)(a) response-clock consequence increment is accepted: exact-head ful
 
 
 s 5B(11)(b) follow-on: cross-route Form 24/Form 26 substitution, same-order/different-challenge and same-challenge/different-request negative regressions have been added at `e9e7ab7f597d5273616e509aea2fda6007814b18`. Exact-head full CI pending. This supplements the previously accepted four-route source joins and does not alter the authenticity/admissibility boundary.
+
+
+Regulation 20 Form 25/Form 26 source provenance has been added at `e8d67319c598a97a5e921ea75a5f2232cf9a5e4c`. It distinguishes the request and affidavit instruments and binds their separate source documents/artifacts to court, service-return, capture and submission copies and to the same transaction context. Positive and negative artifact tests are included; exact-head CI pending.
