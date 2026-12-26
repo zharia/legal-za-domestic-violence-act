@@ -1005,6 +1005,22 @@ def Section4ACourtDefinitionLinkedCompliant
       link.lifecycle.issuance.decisionCourtIdentity =
         link.application.applicationCourtIdentity)
 
+/-- Fully composed Section 4A court and service record. The court issuing
+the notice is qualified and is the same court handling the application;
+where a notice issues, the service/certified-copy identity packet is
+mandatory, while a no-issue outcome carries no phantom packet. -/
+structure Section4ACourtDefinitionServiceIdentityLink where
+  courtLink : Section4ACourtDefinitionLink
+  serviceIdentityEvidence : Option Section4ANoticeServiceIdentityEvidence
+
+def Section4ACourtDefinitionServiceIdentityLinkedCompliant
+    (link : Section4ACourtDefinitionServiceIdentityLink) : Prop :=
+  Section4ACourtDefinitionLinkedCompliant link.courtLink ∧
+  Section4ANoticeLifecycleServiceIdentityLinkedCompliant {
+    lifecycle := link.courtLink.lifecycle
+    serviceIdentityEvidence := link.serviceIdentityEvidence }
+
+
 theorem section4a_application_requires_defined_court
     (link : Section4ACourtDefinitionLink)
     (h : Section4ACourtDefinitionLinkedCompliant link) :
