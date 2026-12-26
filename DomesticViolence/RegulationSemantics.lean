@@ -3972,9 +3972,12 @@ def Regulation33RegisterSourceEvidenceLinked
   0 < source.noticeRegisterRecordIdentity ∧
   0 < source.outcomeRegisterRecordIdentity ∧
   source.noticeRegisterRecordIdentity ≠ source.outcomeRegisterRecordIdentity ∧
+  source.noticeArtifactIdentity ≠ source.outcomeArtifactIdentity ∧
   0 < source.noticeICMSCaptureRecordIdentity ∧
   0 < source.noticeRepositoryUploadRecordIdentity ∧
   0 < source.outcomeRepositoryUploadRecordIdentity ∧
+  source.noticeRepositoryUploadRecordIdentity ≠
+    source.outcomeRepositoryUploadRecordIdentity ∧
   source.matterIdentity = register.identity.matterIdentity ∧
   source.noticeIdentity = register.identity.noticeIdentity ∧
   source.outcomeIdentity = register.identity.outcomeIdentity ∧
@@ -4002,9 +4005,26 @@ def Regulation33RegisterSourceEvidenceLinked
      source.relatedOrderDocumentIdentity = source.relatedOrderDocumentIdentityInRegister ∧
      source.relatedOrderArtifactIdentity = source.relatedOrderArtifactIdentityInRegister ∧
      source.relatedOrderRegisterRecordIdentity.isSome ∧
+     source.relatedOrderArtifactIdentity ≠ some source.noticeArtifactIdentity ∧
+     source.relatedOrderArtifactIdentity ≠ some source.outcomeArtifactIdentity ∧
+     source.relatedOrderRegisterRecordIdentity ≠
+       some source.noticeRegisterRecordIdentity ∧
+     source.relatedOrderRegisterRecordIdentity ≠
+       some source.outcomeRegisterRecordIdentity ∧
      source.relatedOrderSourceOriginRecorded ∧
      source.relatedOrderAuthenticityAssessmentRecorded ∧
      source.relatedOrderArtifactMatchesRegister)) ∧
+  (register.identity.relatedOrderIdentity.isNone →
+    (source.relatedOrderDocumentIdentity = none ∧
+     source.relatedOrderDocumentIdentityInRegister = none ∧
+     source.relatedOrderIdentityInDocument = none ∧
+     source.relatedOrderArtifactIdentity = none ∧
+     source.relatedOrderArtifactIdentityInRegister = none ∧
+     source.relatedOrderIdentityInArtifact = none ∧
+     source.relatedOrderRegisterRecordIdentity = none ∧
+     ¬ source.relatedOrderSourceOriginRecorded ∧
+     ¬ source.relatedOrderAuthenticityAssessmentRecorded ∧
+     ¬ source.relatedOrderArtifactMatchesRegister)) ∧
   (register.identity.outcomeOrderIdentity.isSome →
     (source.outcomeOrderICMSCaptureRecordIdentity.isSome ∧
      source.outcomeOrderMatchesICMS))
