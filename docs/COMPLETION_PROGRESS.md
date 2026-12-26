@@ -8164,3 +8164,8 @@ During this increment, the Form 18 extension-source proof repair at `49b05a97352
 ### Regulation 17 — Form 19 deponent-authorisation identity join — 26 December 2026
 
 The Form 19 content predicate already required a positive deponent identity and separately required an attached provider authorisation, but the filing join did not prove that the authorisation identified the same person as the named deponent. Added `deponentIdentityInAuthorisation` to `Regulation17FilingIdentityLink` and require equality with `form19Content.deponentIdentity`. The valid fixture uses identity 502 in both places; a negative regression rejects a substituted authorisation identity. This is a narrow identity-continuity rule, not an assessment of the legal sufficiency or truth of the authorisation document. Exact-head CI pending.
+
+
+### CI correction — Form 10 delegate positive fixture — 26 December 2026
+
+The first Regulation 10 identity-bound run exposed an incomplete positive delegate fixture: the model correctly required the newly explicit delegate identity to equal the submitter, but the pre-existing valid-delegate example had only supplied the authorisation proposition and submitter identity. Updated that fixture to identify the same person as both delegate and submitter (identity 123). The model rule was retained; no proof condition was weakened. The other failure in the first run was an older in-flight head whose base Form 10 fixture had not yet been updated with the new field. Corrected in commit `f8cea664772117df623fa41ec54c8ca9626a371c`; exact-head CI pending.
