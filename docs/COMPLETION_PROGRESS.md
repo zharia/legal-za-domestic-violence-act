@@ -8745,3 +8745,10 @@ Expanded the Regulation 23 alternative-service model from a respondent-only fixt
 ### Conditional warrant source-artifact provenance — 26 December 2026
 
 The complainant alternative-service source packet now requires more than a matching warrant number: it carries the warrant's separate source-document identity and source-artifact identity, each matched to the court record, together with source-origin, authenticity-assessment and artifact-match assertions. These warrant source fields must all be present and positive for the complainant certified-order-plus-original-warrant bundle; all must be absent for the respondent original-order-only bundle. Regressions reject a missing warrant artifact and a substituted court-record artifact identity. Exact-head CI pending.
+
+
+### Regulation 23 order-form compliance separated from service outcome — 26 December 2026
+
+A substantive modelling conflation has been corrected. The earlier `Regulation23Compliant` predicate combined Form 29/Form 30 and CPA s 60(12) route requirements with completed service to the respondent, complainant and warrant delivery. That complete-case predicate was being reused inside the alternative-service authorisation path, thereby requiring the very successful service outcome that the Form 40 non-service branch says has not yet occurred.
+
+The model now separates `Regulation23OrderAndRouteCompliant` (form selection and conditional criminal-court transfer) from `Regulation23Compliant` (the complete order/route plus all three successful-service outcomes). Successful respondent and complainant service joins require only their own respective service outcomes; the two-party bundle composes both. The alternative-service join and final-order source provenance require order/route compliance but do not assert that service has succeeded. The positive respondent alternative-service fixture now has respondent service false; the complainant alternative-service fixture has complainant order-copy and warrant service false. Both remain valid request/authorisation paths. Exact-head CI pending.
