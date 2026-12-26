@@ -5261,6 +5261,13 @@ def Regulation24PartyServiceSourceEvidenceLinked
   0 < source.serviceReturnArtifactIdentity ∧
   source.serviceReturnArtifactIdentity =
     source.serviceReturnArtifactIdentityInRepository ∧
+  0 < source.interimOrderIdentity ∧
+  0 < source.partyIdentity ∧
+  0 < source.actualPersonServedIdentity ∧
+  0 < source.serviceEventIdentity ∧
+  source.caseReference ≠ "" ∧
+  (source.form31Identity.isSome → ∃ formId, source.form31Identity = some formId ∧ 0 < formId) ∧
+  (source.form32Identity.isSome → ∃ formId, source.form32Identity = some formId ∧ 0 < formId) ∧
   source.serviceEventIdentity = join.identityLink.serviceEventIdentity ∧
   source.serviceEventIdentity = source.serviceEventIdentityInReturn ∧
   source.caseReference = join.identityLink.caseReferenceInNotice ∧
@@ -5405,6 +5412,13 @@ def Regulation24AlternativeServiceSourceEvidenceLinked
   0 < source.requesterNotificationArtifactIdentity ∧
   source.requesterNotificationArtifactIdentity =
     source.requesterNotificationArtifactIdentityInRecord ∧
+  0 < source.nonServiceEventIdentity ∧
+  0 < source.interimOrderIdentity ∧
+  0 < source.partyIdentity ∧
+  0 < source.serviceRequesterIdentity ∧
+  0 < source.alternativeRequestIdentity ∧
+  0 < source.alternativeOrderIdentity ∧
+  source.caseReference ≠ "" ∧
   source.nonServiceEventIdentity =
     join.identityLink.serviceEventIdentity ∧
   source.nonServiceEventIdentity = source.nonServiceEventIdentityInReturn ∧
