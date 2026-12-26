@@ -2078,3 +2078,6 @@ Regulation 26 expanded protection-order/further-warrant police-bundle provenance
 
 
 Regulation 27 Form 35 field-level formalisation has been expanded to represent the prescribed fields in Parts A and B, including party particulars, protection-order court/date, breach dates/places, harm-risk reasons, attachments, police-station destination and deponent/oath certification. Negative regressions added. Exact-head CI pending at `3b544ef12c188d740c5c98cce296a3f7fa442c2e` (`51928035068`).
+
+
+Form 35 Part A now explicitly requires the complainant as deponent. The harm-risk reasons field is conditional (“if any”), not a mandatory assertion; absence is permitted, while existing reasons must be recorded. Both branches have regression coverage. Exact-head CI pending for `3317693a0f7b2cb9e7179629d9cbedb34c500bf6`.
