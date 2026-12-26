@@ -7174,6 +7174,36 @@ def Regulation32Form40EventLinkedCompliant
     | none => False)
 
 
+/-- Event-level evidence that the certified copy required for hand service
+is the copy of the same document and was handed to the actual person recorded
+in the originating Form 40 event. -/
+structure Regulation32CertifiedCopyHandoverEvent where
+  serviceEventIdentity : Nat
+  documentIdentity : Nat
+  certifiedCopyArtifactIdentity : Nat
+  certifiedCopyDocumentIdentity : Nat
+  actualRecipientIdentity : Nat
+  handoverRecipientIdentity : Nat
+  certifiedCopyHandedToActualRecipient : Prop
+  form40Event : Regulation32Form40EventLink
+
+def Regulation32CertifiedCopyHandoverCompliant
+    (e : Regulation32CertifiedCopyHandoverEvent) : Prop :=
+  Regulation32Form40EventLinkedCompliant e.form40Event ∧
+  e.form40Event.form.handServiceDeclared ∧
+  0 < e.serviceEventIdentity ∧
+  e.serviceEventIdentity = e.form40Event.serviceEventIdentity ∧
+  0 < e.documentIdentity ∧
+  e.documentIdentity = e.form40Event.documentIdentity ∧
+  0 < e.certifiedCopyArtifactIdentity ∧
+  e.certifiedCopyDocumentIdentity = e.documentIdentity ∧
+  0 < e.actualRecipientIdentity ∧
+  (match e.form40Event.actualRecipientIdentity with
+   | some recipient => e.actualRecipientIdentity = recipient
+   | none => False) ∧
+  e.handoverRecipientIdentity = e.actualRecipientIdentity ∧
+  e.certifiedCopyHandedToActualRecipient
+
 /-! ## Regulation 32 — Forms 41 and 42
 
 Form 41 is a request, not an order: its requester capacity, target person,
