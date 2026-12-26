@@ -3911,16 +3911,16 @@ def Regulation36TransitionalActLinkedCompliant
   (a.actDoneUnderRepealedProvision →
     (0 < a.priorActIdentity ∧
      0 < a.repealedProvisionIdentity ∧
-     a.correspondingProvisionExists ∧
-     (match a.correspondingNewProvisionIdentity with
-      | some provision => 0 < provision
-      | none => False) ∧
      a.actCouldHaveBeenDoneUnderNewProvision =
        t.priorActCouldHaveBeenDoneUnderCorrespondingNewProvision ∧
      a.treatedAsDoneUnderNewProvision =
        t.priorActTreatedAsDoneUnderNewProvision ∧
      (a.actCouldHaveBeenDoneUnderNewProvision →
-       a.treatedAsDoneUnderNewProvision)))
+       (a.correspondingProvisionExists ∧
+        (match a.correspondingNewProvisionIdentity with
+         | some provision => 0 < provision
+         | none => False) ∧
+        a.treatedAsDoneUnderNewProvision))))
 
 
 /-- Regulation 37 commenced the 2022 Regulations on Gazette publication,
