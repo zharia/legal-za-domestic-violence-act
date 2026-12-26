@@ -41192,7 +41192,9 @@ example : ¬ Regulation32ReturnCompliant
 /-- A member of SAPS is a permitted Regulation 32(13)(a) re-routing actor. -/
 example : Regulation32NonServiceRoutingCompliant
     { regulation32NonServiceRoutingFixture with
-      failedHandServiceActor := .sapsMember } := by
+      failedHandServiceActor := .sapsMember
+      form40Event := { regulation32NonServiceRoutingFixture.form40Event with
+        returnFiler := .sapsMember } } := by
   simp [Regulation32NonServiceRoutingCompliant,
     Regulation32Form40EventLinkedCompliant, Regulation32Form40Compliant,
     regulation32NonServiceRoutingFixture, regulation32Form40EventFixture,
@@ -41432,10 +41434,12 @@ example : Regulation32NonServiceAmendmentCaptureJoinCompliant
     regulation32NonServiceAmendmentCaptureJoinFixture := by
   simp [Regulation32NonServiceAmendmentCaptureJoinCompliant,
     Regulation32NonServiceRoutingCompliant,
+    Regulation32Form40EventLinkedCompliant, Regulation32Form40Compliant,
     Regulation32AmendedDocumentEventCompliant,
     regulation32NonServiceAmendmentCaptureJoinFixture,
-    regulation32NonServiceRoutingFixture,
-    regulation32AmendedDocumentFixture]
+    regulation32NonServiceRoutingFixture, regulation32Form40EventFixture,
+    regulation32Form40Fixture, regulation32NonServiceAttemptFixture,
+    regulation32AmendedDocumentFixture, IsRegulation32ReturnFiler]
 
 /-- The amended document captured in the repository must be the document
 identified in the clerk's re-routing record. -/
@@ -41447,10 +41451,12 @@ example : ¬ Regulation32NonServiceAmendmentCaptureJoinCompliant
       } } := by
   simp [Regulation32NonServiceAmendmentCaptureJoinCompliant,
     Regulation32NonServiceRoutingCompliant,
+    Regulation32Form40EventLinkedCompliant, Regulation32Form40Compliant,
     Regulation32AmendedDocumentEventCompliant,
     regulation32NonServiceAmendmentCaptureJoinFixture,
-    regulation32NonServiceRoutingFixture,
-    regulation32AmendedDocumentFixture]
+    regulation32NonServiceRoutingFixture, regulation32Form40EventFixture,
+    regulation32Form40Fixture, regulation32NonServiceAttemptFixture,
+    regulation32AmendedDocumentFixture, IsRegulation32ReturnFiler]
 
 /-- The amendment-capture record must belong to the same failed service
 event as the re-routing operation. -/
@@ -41462,10 +41468,12 @@ example : ¬ Regulation32NonServiceAmendmentCaptureJoinCompliant
       } } := by
   simp [Regulation32NonServiceAmendmentCaptureJoinCompliant,
     Regulation32NonServiceRoutingCompliant,
+    Regulation32Form40EventLinkedCompliant, Regulation32Form40Compliant,
     Regulation32AmendedDocumentEventCompliant,
     regulation32NonServiceAmendmentCaptureJoinFixture,
-    regulation32NonServiceRoutingFixture,
-    regulation32AmendedDocumentFixture]
+    regulation32NonServiceRoutingFixture, regulation32Form40EventFixture,
+    regulation32Form40Fixture, regulation32NonServiceAttemptFixture,
+    regulation32AmendedDocumentFixture, IsRegulation32ReturnFiler]
 
 
 end DomesticViolenceAct
