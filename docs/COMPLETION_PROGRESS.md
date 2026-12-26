@@ -7810,3 +7810,8 @@ A second source audit found that the Form 34/further-warrant packet had logical 
 
 
 **Accepted — Regulation 26 protection-order/further-warrant police-bundle provenance:** exact-head full CI [51927466113](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51927466113) passed for `f822ad14b48439c50ad2a65c3aacf636cdfadac6`, including full Lean build and executable inventory. The source packet now verifies the actual protection-order document and artifact in both court and police-bundle records, and separately binds the further-warrant artifact to the police bundle. The new negative substitution regressions passed.
+
+
+### Regulation 27 Form 35 field-level formalisation — implementation added
+
+Reconciled Regulation 27(1)–(3) and the official Form 35 (printed pp. 352–353) against the Lean model. The prior predicate represented the three core breach assertions but did not separately model several prescribed-form fields. Added explicit predicates for complainant particulars; protection-order date/court; respondent particulars; breach dates and places; reasons, if any, for believing harm may result; the attached protection-order copy indicating terms and original warrant; the destination police station; deponent signature/date; and oath/affirmation certification. Added negative regressions for omitted dates, places, protection-order court/date, station, signature/date and certification. The Regulation 27(3)(b) electronic-form exception remains limited to certification. Source reconciliation: `source/regulation-27-form35-field-reconciliation-2026-12-26.md`. Code head `3b544ef12c188d740c5c98cce296a3f7fa442c2e`; exact-head CI `51928035068` running.
