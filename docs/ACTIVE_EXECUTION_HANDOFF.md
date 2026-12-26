@@ -1788,3 +1788,6 @@ Regulation 26 source provenance now separately tracks the protection-order docum
 
 
 Regulation 27 Form 35 now has explicit prescribed-field predicates beyond the original core breach assertions: complainant/respondent particulars, protection-order date/court, breach dates/places, harm-risk reasons, attachment and police-station particulars, deponent execution and oath/affirmation certification. Negative regressions cover omissions. Source note `source/regulation-27-form35-field-reconciliation-2026-12-26.md`. Code head `3b544ef12c188d740c5c98cce296a3f7fa442c2e`; exact-head CI `51928035068` running. Next audit the Form 35 field mapping and source receipt join; do not treat form completion as proof the alleged breach occurred or as a substitute for the s 8(4)(a) decision.
+
+
+Form 35 semantic refinement: the affidavit must be made by the complainant (Part A), but harm-risk reasons are conditional because the form says “if any”. The model now requires reasons to be recorded only when they exist; no reason is invented where none exists. Both branches are tested. Latest code head `3317693a0f7b2cb9e7179629d9cbedb34c500bf6`; exact-head CI pending.
