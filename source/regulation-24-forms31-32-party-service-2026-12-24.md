@@ -98,3 +98,8 @@ The identity joins now additionally reject zero-valued case, protection-order, w
 ## Regulation 24 source identity integrity — 26 December 2026
 
 The two Regulation 24 source-packet predicates now reject zero-valued canonical identity keys even where all duplicated values agree. Successful party-service source evidence requires positive interim-order, party, actual-recipient and service-event identities; nonempty case reference; and positive Form 31/Form 32 identifiers when those optional forms are present. Alternative-service source evidence requires positive non-service event, interim-order, party, service requester, alternative-request and alternative-order identities, plus a nonempty case reference. Existing positive fixtures remain accepted; negative regressions cover a matching zero party identity, empty matching case references and a matching zero requester identity. This is an integrity guard against sentinel values, not proof of the truth of source documents or underlying service events. Lean build passed for the semantic predicate update; full exact-head inventory is pending on the current commits.
+
+
+### Regression syntax correction — 26 December 2026
+
+The first zero-identity regression commit failed Lean parsing because Lean record-update fields require comma separators. The predicates themselves compiled successfully in the preceding semantic commit; the verification fixtures have now been corrected with explicit separators. The failed run is retained in Actions history (52000302983); corrected exact-head CI pending.
