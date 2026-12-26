@@ -3963,3 +3963,8 @@ Add a source-evidence layer that separately identifies the Form 34 affidavit and
 - [x] Add original-order issuing court and court-order place.
 - [x] Add negative omission regressions.
 - [ ] Exact-head full CI for Form 39 field reconciliation head `24ef7965edf37dce6494ff0c85127b04fc2a34e5` (run `51938337876`).
+
+
+- [x] Exact-head full CI for Regulation 30 Form 38 field model: `51938122180` passed at `54ab065fcbd46675bd9f0222f10300af45ce97e4`.
+- [x] Exact-head full CI for Regulation 31 Form 39 party/order particulars: `51938337876` passed at `24ef7965edf37dce6494ff0c85127b04fc2a34e5`.
+- [ ] Audit Form 40 field-level service return and link its record/artifact provenance to Regulation 32 route semantics.
