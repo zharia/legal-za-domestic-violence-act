@@ -3417,6 +3417,13 @@ structure Regulation30IdentityLink where
   otherPartyIdentityInForwardedCopy : Nat
 
 def Regulation30IdentityLinked (i : Regulation30IdentityLink) : Prop :=
+  0 < i.caseIdentity ∧
+  0 < i.applicationIdentity ∧
+  0 < i.applicantIdentity ∧
+  0 < i.complainantIdentity ∧
+  0 < i.respondentIdentity ∧
+  0 < i.existingProtectionOrderIdentity ∧
+  0 < i.otherPartyIdentity ∧
   i.caseIdentity = i.caseIdentityInForm38 ∧
   i.applicationIdentity = i.applicationIdentityInForm38 ∧
   i.applicantIdentity = i.applicantIdentityInForm38 ∧
@@ -3585,6 +3592,14 @@ structure Regulation31IdentityLink where
   clerkIdentityInRespondentForwarding : Nat
 
 def Regulation31IdentityLinked (i : Regulation31IdentityLink) : Prop :=
+  0 < i.caseIdentity ∧
+  0 < i.applicationIdentity ∧
+  0 < i.complainantIdentity ∧
+  0 < i.respondentIdentity ∧
+  0 < i.applicantIdentity ∧
+  0 < i.existingProtectionOrderIdentity ∧
+  0 < i.form39Identity ∧
+  0 < i.clerkIdentity ∧
   i.caseIdentity = i.caseIdentityInForm39 ∧
   i.applicationIdentity = i.applicationIdentityInForm39 ∧
   i.complainantIdentity = i.complainantIdentityInForm39 ∧
