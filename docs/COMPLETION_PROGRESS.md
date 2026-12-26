@@ -8703,3 +8703,10 @@ The enacted text does not state a pending-at-commencement requirement. The Lean 
 ### Form 35 electronic-bundle regression correction
 
 The latest inventory reached the electronic-bundle Form 35 regression and found that its record-update proof unfolded the base Form 35 fixture but not the `Regulation27Form35ContentCompliant` predicate after the update. Added the content predicate to every Regulation 27 compliance proof context that uses a Form 35 record update. The paper/electronic rules are unchanged. Corrected exact-head workflow queued.
+
+
+## 26 December 2026 — Exact-head formalisation verification
+
+<badge>Run 51998406451 passed</badge>
+
+The exact code head `f8c45f10ae81a3c8a7843fc4ec0b34dea13df5f0` passed both the pinned Lean build and the executable model inventory. This includes the Form 34/Form 35 typed field models, Regulations 27–31 positive identity guards, the Section 21(2) text-first savings rule, and the existing emotional-abuse eight-example model. Earlier failed inventory runs remain in the history; this successful run is the verification basis for the current code head. Independent South African legal review remains open.
