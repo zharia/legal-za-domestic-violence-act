@@ -8416,3 +8416,10 @@ Lean change: `d1e0e52a1a5ef662f6b43520bd1622735deb2752`; regression change: `b90
 The Form 40 event join required an actual-recipient identifier for hand service, but previously checked only that the optional value was present. A placeholder `some 0` therefore satisfied the identity-presence test. Tightened the predicate to require a strictly positive identifier when hand service is declared; electronic-only and non-service returns do not acquire an irrelevant actual-hand-recipient requirement. Added a negative regression for the zero placeholder.
 
 Lean change: `be3fc8872b39cdb00aab5d9d08258192f151d75c`; regression change: `9375e116714c7b663e3247fc3520af99db0dd0f1`. Exact-head CI pending.
+
+
+### Exact-head CI success — electronic delivery-proof identity refinement — 26 December 2026
+
+The electronic delivery-proof identity refinement passed the complete workflow on commit `f74fa34fe32f9c9addb64796305715143d0368e9`: [run 51981772743](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51981772743). All stages passed, including the pinned Lean build, proof-hole scan and executable model inventory. This exact-head success verifies that delivery evidence must identify the same document, destination and intended recipient as the electronic service event. The immediately preceding model-only commit `660311adb30fcab1969577a35410ee9d58718895` failed because the existing Form 40/41/42 fixture had not yet been extended with the new evidence identity fields; the fixture and negative regressions were then added, and the subsequent full run passed.
+
+The non-service amended-document-to-Regulation 32(17) capture join also passed full CI on run [51981551681](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51981551681), and its documentation update passed on [51981634106](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51981634106). Form 41/42 stable party-identity fields and Form 40 positive actual-recipient identity are later increments; their latest runs have passed the Lean build and are still executing model inventory, so exact-head success remains pending for those changes.
