@@ -13835,6 +13835,71 @@ example : ¬ Regulation32PoliceAssistanceCompliant
     regulation32PoliceAssistanceFixture, IsRegulation32HandServiceActor]
 
 
+/-! Regulation 3 — actor qualification and explanation-recipient scope. -/
+
+def regulation3ExplanationFixture : Regulation3Explanation :=
+  { reasonablyPossibleToPerformRegulation3 := True
+    actorIsSapsMember := True
+    explanationRecipient := .complainant
+    explainsShelterAndMedicalAssistance := True
+    explainsProtectionOrderRightEvenWithoutCriminalComplaint := True
+    explainsSafetyMonitoringNoticeOption := True
+    explainsCriminalComplaintRight := True
+    explainsPurposeOfNotice := True
+    handsNoticeToComplainant := True
+    readsNoticeToComplainant := True
+    directsComplainantToWebsiteForNotice := True
+    asksWhetherContentsUnderstood := True
+    asksWhetherFurtherInformationRequired := True
+    complainantRequestsFurtherExplanation := False
+    explainsUnunderstoodNoticePartOnRequest := False
+    explainsRemediesAndComplaintRightOnRequest := False
+    informsClerkCanAnswerRemainingQuestions := True
+    informsOfOnlineApplicationOptionAndAccess := True }
+
+example : Regulation3Compliant regulation3ExplanationFixture := by
+  simp [Regulation3Compliant, regulation3ExplanationFixture]
+
+/-- Regulation 3(1)(a) permits the explanation to be given to a person
+acting on the complainant's behalf; the separate notice steps remain intact. -/
+example : Regulation3Compliant
+    { regulation3ExplanationFixture with
+      explanationRecipient := .personActingOnComplainantBehalf } := by
+  simp [Regulation3Compliant, regulation3ExplanationFixture]
+
+/-- The duty is assigned to a member of the South African Police Service. -/
+example : ¬ Regulation3Compliant
+    { regulation3ExplanationFixture with actorIsSapsMember := False } := by
+  simp [Regulation3Compliant, regulation3ExplanationFixture]
+
+/-- Where performance is reasonably possible, the criminal-complaint right
+must be explained. -/
+example : ¬ Regulation3Compliant
+    { regulation3ExplanationFixture with
+      explainsCriminalComplaintRight := False } := by
+  simp [Regulation3Compliant, regulation3ExplanationFixture]
+
+/-- The regulation's reasonable-possibility qualifier is preserved: this
+predicate does not impose the listed steps when performance is not reasonably
+possible. -/
+example : Regulation3Compliant
+    { regulation3ExplanationFixture with
+      reasonablyPossibleToPerformRegulation3 := False
+      actorIsSapsMember := False
+      explainsShelterAndMedicalAssistance := False
+      explainsProtectionOrderRightEvenWithoutCriminalComplaint := False
+      explainsSafetyMonitoringNoticeOption := False
+      explainsCriminalComplaintRight := False
+      explainsPurposeOfNotice := False
+      handsNoticeToComplainant := False
+      readsNoticeToComplainant := False
+      directsComplainantToWebsiteForNotice := False
+      asksWhetherContentsUnderstood := False
+      asksWhetherFurtherInformationRequired := False
+      informsClerkCanAnswerRemainingQuestions := False
+      informsOfOnlineApplicationOptionAndAccess := False } := by
+  simp [Regulation3Compliant, regulation3ExplanationFixture]
+
 /-! Regulation 1 — definitions, original-document effect and interpretation. -/
 
 example : Regulation1ActName = "Domestic Violence Act, 1998" := rfl
