@@ -32061,7 +32061,7 @@ def regulation24NoChange : Regulation24ExtendedDateNotice :=
     form40NonServiceReturnCompleted := False
     form41AlternativeServiceRequestCompleted := False
     clerkApproachesCourtForAlternativeService := False
-    forms40And41CapturedOnICMSAndRepositoryAfterService := False }
+ }
 
 example : Regulation24Compliant regulation24NoChange := by
   simp [Regulation24Compliant, Regulation24FormsRequired, regulation24NoChange]
@@ -32350,7 +32350,7 @@ def regulation24ValidAlternativeNotice : Regulation24ExtendedDateNotice :=
       form40NonServiceReturnCompleted := True
       form41AlternativeServiceRequestCompleted := True
       clerkApproachesCourtForAlternativeService := True
-      forms40And41CapturedOnICMSAndRepositoryAfterService := True }
+ }
 
 def regulation24ValidAlternativeFacts : Regulation32NonServiceAndAlternative :=
   { regulation23ValidAlternativeNonServiceFacts with
@@ -32678,33 +32678,6 @@ example : ¬ Regulation24AlternativeServiceJoinCompliant
     regulation23ValidAlternativeNonServiceReturn,
     regulation23ValidAlternativeNonServiceFacts,
     regulation11To32ValidInPersonJoin]
-
-def regulation24AlternativeMissingForm41Capture : Regulation24AlternativeServiceJoin :=
-  { regulation24ValidAlternativeJoin with
-      notice := {
-        regulation24ValidAlternativeJoin.notice with
-        forms40And41CapturedOnICMSAndRepositoryAfterService := False
-      } }
-
-example : ¬ Regulation24AlternativeServiceJoinCompliant
-    regulation24AlternativeMissingForm41Capture := by
-  simp [Regulation24AlternativeServiceJoinCompliant,
-    Regulation24AlternativeServiceIdentityLinked,
-    Regulation24Compliant, Regulation24FormsRequired,
-    Regulation32Compliant, Regulation32AuthorityCompliant,
-    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
-    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
-    LikelihoodAssessment.ServiceRequesterDetermined,
-    IsRegulation32HandServiceActor, regulation24AlternativeMissingForm41Capture,
-    regulation24ValidAlternativeJoin, regulation24ValidAlternativeNotice,
-    regulation24Extended, regulation24DischargeOnly, regulation24NoChange,
-    regulation24ValidAlternativeFacts,
-    regulation23ValidAlternativeNonServiceReturn,
-    regulation23ValidAlternativeNonServiceFacts,
-    regulation11To32ValidInPersonJoin]
-
-
-
 
 /-! ## Regulation 25 Form 33 warrant, same-day capture and police delivery -/
 
