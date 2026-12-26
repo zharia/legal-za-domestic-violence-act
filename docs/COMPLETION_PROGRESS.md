@@ -8255,3 +8255,8 @@ Extended the actor regressions beyond the first separation proof: sheriff and SA
 ### Regulation 32(5)–(6), (11)–(12), (18) — electronic proof identity continuity — 26 December 2026
 
 The electronic-service event previously required a delivery-evidence identity, return identity and a proposition that proof was attached, but did not explicitly bind either evidence record to the service event or the attachment to the particular return. Added `deliveryEvidenceServiceEventIdentity`, `returnServiceEventIdentity` and `proofAttachedToReturnIdentity`; compliance now requires both evidence records to identify the same service event and the proof-attachment identity to equal the return identity. Added negative regressions for a delivery report from another service event, a return from another event and proof attached to a different return. This is provenance integrity, not an additional substantive delivery requirement. Commits: `9d50d701f224e08dc31e27462ca03328aa02b30f`, `830fef1e4276a67c900ff1d96edd92cd57665d2e`. Exact-head CI pending.
+
+
+### CI correction — explicit return-filer fields in integrated fixtures — 26 December 2026
+
+The first build after making the Regulation 32(7) return-filer actor explicit correctly rejected older anonymous service-return fixtures that had no actor field. Lean exposed the omitted fields as unresolved propositions in the integrated Regulation 11/20/23/29 verification examples. Updated those legacy fixture literals with their actual actor (sheriff for the integrated hand-service fixture; clerk for the non-service-only record). The actor requirement was not weakened and the incomplete fixtures were not accepted. Corrected in `95a43bd7017ab15428788b4f72fb816aa5039cb0`; exact-head CI pending.
