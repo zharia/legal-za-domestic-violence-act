@@ -331,3 +331,6 @@ Form 19 relief is mutually exclusive: extension requires the further five-court-
 ### Cross-regulation evidence joins — Form 18 and Form 19 content
 
 The field-level Form 18 and Form 19 records are propagated into the section 5B documentary/application provenance composites and downstream Regulation 18/19 service joins. Content identities are aligned with the originating direction, provider and application/affidavit records; the cancellation path carries a cancellation ground rather than inheriting the extension form's content.
+
+
+Form 18 signature semantics were narrowed to the prescribed requirement that the deponent signs in the commissioner's presence; the model does not impose an unstated ordering relative to oath/affirmation administration.
