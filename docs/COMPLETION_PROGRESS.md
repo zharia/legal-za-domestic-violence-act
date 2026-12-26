@@ -8588,3 +8588,8 @@ Added `Regulation34OptionalIdentityPositive` and applied it to optional service-
 ### CI correction — executable model inventory fixture dependencies and optional identities
 
 The executable inventory found four proof-support issues in the latest verification tranche: early Regulation 32 filing tests referenced a later-defined routing fixture; the Regulation 34 optional-identity predicate did not reduce automatically in existing source-evidence tests; a negative return-filer proof used `decide` over a proposition containing non-decidable proposition fields; and the non-service Form 40 fixture inherited identity projections that the simplifier did not reduce. The early references have been removed, the optional-identity predicate is now a simp lemma, the return-filer regression uses an explicit contradiction, and the non-service Form 40 fixture now supplies its server/filer/document/recipient identities explicitly. These are verification corrections; no statutory condition was relaxed. Corrected exact-head run 51991843193 is queued.
+
+
+### Regulation 36 conditionality refinement — 26 December 2026
+
+Refined the act-level transition predicate so a corresponding new provision is required only when the prior act could have been done under that provision. If no corresponding provision exists and the prior act does not qualify for deemed continuation, the model permits the prior-act record without inventing a mapping or preservation. Added a positive regression for that non-corresponding branch. This preserves the conditional words of regulation 36(2) and avoids over-constraining historical acts. Exact-head CI pending.
