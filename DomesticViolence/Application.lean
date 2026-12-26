@@ -1047,7 +1047,24 @@ theorem section4a_lifecycle_no_notice_has_no_identity_packet
     (h : Section4ANoticeLifecycleServiceIdentityLinkedCompliant link)
     (hNotIssued : ¬ link.lifecycle.noticeIssued) :
     link.serviceIdentityEvidence = none :=
-  h.2.2 hNotIssued
+  h.2.2.1 hNotIssued
+
+theorem section4a_lifecycle_expiry_requires_identity_packet
+    (link : Section4ANoticeLifecycleServiceIdentityLink)
+    (h : Section4ANoticeLifecycleServiceIdentityLinkedCompliant link)
+    (hExpired : link.lifecycle.expiryReport.noticePeriodExpired) :
+    ∃ evidence, link.expiryReportIdentityEvidence = some evidence ∧
+      Section4AExpiryReportIdentityEvidenceLinked
+        link.lifecycle.issuance link.lifecycle.expiryReport
+        link.lifecycle.clerkAdministration evidence :=
+  h.2.2.2.1 hExpired
+
+theorem section4a_lifecycle_unexpired_has_no_expiry_identity_packet
+    (link : Section4ANoticeLifecycleServiceIdentityLink)
+    (h : Section4ANoticeLifecycleServiceIdentityLinkedCompliant link)
+    (hNotExpired : ¬ link.lifecycle.expiryReport.noticePeriodExpired) :
+    link.expiryReportIdentityEvidence = none :=
+  h.2.2.2.2 hNotExpired
 
 
 /-- The defined section 1 court governs both the s 4A application and any
