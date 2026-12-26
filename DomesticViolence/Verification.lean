@@ -34935,6 +34935,124 @@ example : Regulation23AlternativeServiceJoinCompliant
     regulation23ValidAlternativeNonServiceFacts,
     regulation23ValidInterimOrder, regulation11To32ValidInPersonJoin]
 
+def regulation23ValidRespondentAlternativeSource :
+    Regulation23AlternativeServiceSourceEvidence :=
+  { form40DocumentIdentity := 23040
+    form40DocumentIdentityInCourtRecord := 23040
+    form40ArtifactIdentity := 23041
+    form40ArtifactIdentityInCourtRecord := 23041
+    form41DocumentIdentity := 23042
+    form41DocumentIdentityInCourtRecord := 23042
+    form41ArtifactIdentity := 23043
+    form41ArtifactIdentityInCourtRecord := 23043
+    form42DocumentIdentity := 23044
+    form42DocumentIdentityInCourtRecord := 23044
+    form42ArtifactIdentity := 23045
+    form42ArtifactIdentityInCourtRecord := 23045
+    requesterNotificationDocumentIdentity := 23046
+    requesterNotificationDocumentIdentityInRecord := 23046
+    requesterNotificationArtifactIdentity := 23047
+    requesterNotificationArtifactIdentityInRecord := 23047
+    finalOrderIdentity := 230
+    caseReference := "DVA-23-001"
+    intendedRecipientIdentity := 200
+    serviceRequesterIdentity := 100
+    alternativeRequestIdentity := 2341
+    alternativeOrderIdentity := 2342
+    serviceEventIdentity := 2303
+    warrantIdentity := none
+    form40SourceOriginRecorded := True
+    form40AuthenticityAssessmentRecorded := True
+    form41SourceOriginRecorded := True
+    form41AuthenticityAssessmentRecorded := True
+    form42SourceOriginRecorded := True
+    form42AuthenticityAssessmentRecorded := True
+    requesterNotificationSourceOriginRecorded := True
+    requesterNotificationAuthenticityAssessmentRecorded := True
+    form40ArtifactMatchesCourtRecord := True
+    form41ArtifactMatchesCourtRecord := True
+    form42ArtifactMatchesCourtRecord := True
+    requesterNotificationArtifactMatchesRecord := True }
+
+def regulation23ValidComplainantAlternativeSource :
+    Regulation23AlternativeServiceSourceEvidence :=
+  { regulation23ValidRespondentAlternativeSource with
+    intendedRecipientIdentity := 100
+    serviceRequesterIdentity := 300
+    alternativeRequestIdentity := 2343
+    alternativeOrderIdentity := 2344
+    serviceEventIdentity := 2304
+    warrantIdentity := some 2301 }
+
+example : Regulation23AlternativeServiceSourceEvidenceLinked
+    regulation23ValidRespondentAlternativeService
+    regulation23ValidRespondentAlternativeSource := by
+  simp [Regulation23AlternativeServiceSourceEvidenceLinked,
+    Regulation23AlternativeServiceJoinCompliant,
+    Regulation23AlternativeServiceIdentityLinked,
+    Regulation23Compliant, Regulation32ReturnCompliant,
+    Regulation32NonServiceCompliant, LikelihoodAssessment.ServiceRequesterDetermined,
+    IsRegulation32HandServiceActor,
+    regulation23ValidRespondentAlternativeService,
+    regulation23ValidAlternativeNonServiceReturn,
+    regulation23ValidAlternativeNonServiceFacts,
+    regulation23ValidInterimOrder, regulation11To32ValidInPersonJoin,
+    regulation23ValidRespondentAlternativeSource]
+
+example : Regulation23AlternativeServiceSourceEvidenceLinked
+    regulation23ValidComplainantAlternativeService
+    regulation23ValidComplainantAlternativeSource := by
+  simp [Regulation23AlternativeServiceSourceEvidenceLinked,
+    Regulation23AlternativeServiceJoinCompliant,
+    Regulation23AlternativeServiceIdentityLinked,
+    Regulation23Compliant, Regulation32ReturnCompliant,
+    Regulation32NonServiceCompliant, LikelihoodAssessment.ServiceRequesterDetermined,
+    IsRegulation32HandServiceActor,
+    regulation23ValidComplainantAlternativeService,
+    regulation23ValidRespondentAlternativeService,
+    regulation23ValidAlternativeNonServiceReturn,
+    regulation23ValidAlternativeNonServiceFacts,
+    regulation23ValidInterimOrder, regulation11To32ValidInPersonJoin,
+    regulation23ValidComplainantAlternativeSource,
+    regulation23ValidRespondentAlternativeSource]
+
+/-- A complainant-side source packet cannot substitute a different
+warrant from the one identified in the alternative-service request. -/
+example : ¬ Regulation23AlternativeServiceSourceEvidenceLinked
+    regulation23ValidComplainantAlternativeService
+    { regulation23ValidComplainantAlternativeSource with
+      warrantIdentity := some 2302 } := by
+  simp [Regulation23AlternativeServiceSourceEvidenceLinked,
+    Regulation23AlternativeServiceJoinCompliant,
+    Regulation23AlternativeServiceIdentityLinked,
+    Regulation23Compliant, Regulation32ReturnCompliant,
+    Regulation32NonServiceCompliant, LikelihoodAssessment.ServiceRequesterDetermined,
+    IsRegulation32HandServiceActor,
+    regulation23ValidComplainantAlternativeService,
+    regulation23ValidRespondentAlternativeService,
+    regulation23ValidAlternativeNonServiceReturn,
+    regulation23ValidAlternativeNonServiceFacts,
+    regulation23ValidInterimOrder, regulation11To32ValidInPersonJoin,
+    regulation23ValidComplainantAlternativeSource,
+    regulation23ValidRespondentAlternativeSource]
+
+/-- A missing source-authenticity assessment for Form 42 is rejected. -/
+example : ¬ Regulation23AlternativeServiceSourceEvidenceLinked
+    regulation23ValidRespondentAlternativeService
+    { regulation23ValidRespondentAlternativeSource with
+      form42AuthenticityAssessmentRecorded := False } := by
+  simp [Regulation23AlternativeServiceSourceEvidenceLinked,
+    Regulation23AlternativeServiceJoinCompliant,
+    Regulation23AlternativeServiceIdentityLinked,
+    Regulation23Compliant, Regulation32ReturnCompliant,
+    Regulation32NonServiceCompliant, LikelihoodAssessment.ServiceRequesterDetermined,
+    IsRegulation32HandServiceActor,
+    regulation23ValidRespondentAlternativeService,
+    regulation23ValidAlternativeNonServiceReturn,
+    regulation23ValidAlternativeNonServiceFacts,
+    regulation23ValidInterimOrder, regulation11To32ValidInPersonJoin,
+    regulation23ValidRespondentAlternativeSource]
+
 /-- A complainant alternative-service request must carry the same
 positive warrant identity as the original warrant in the service bundle. -/
 example : ¬ Regulation23AlternativeServiceJoinCompliant
