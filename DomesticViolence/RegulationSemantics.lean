@@ -5169,6 +5169,13 @@ structure Regulation23AlternativeServiceSourceEvidence where
   alternativeOrderIdentity : Nat
   serviceEventIdentity : Nat
   warrantIdentity : Option Nat
+  warrantSourceDocumentIdentity : Option Nat
+  warrantSourceDocumentIdentityInCourtRecord : Option Nat
+  warrantSourceArtifactIdentity : Option Nat
+  warrantSourceArtifactIdentityInCourtRecord : Option Nat
+  warrantSourceOriginRecorded : Prop
+  warrantAuthenticityAssessmentRecorded : Prop
+  warrantArtifactMatchesCourtRecord : Prop
   form40SourceOriginRecorded : Prop
   form40AuthenticityAssessmentRecorded : Prop
   form41SourceOriginRecorded : Prop
@@ -5237,9 +5244,20 @@ def Regulation23AlternativeServiceSourceEvidenceLinked
   source.serviceEventIdentity = join.identityLink.serviceEventIdentity ∧
   source.warrantIdentity = join.identityLink.warrantIdentityInWarrantRecord ∧
   source.warrantIdentity = join.identityLink.warrantIdentityInAlternativeRequest ∧
-  (match source.warrantIdentity with
-   | some warrant => 0 < warrant
-   | none => True) ∧
+  (match source.warrantIdentity, source.warrantSourceDocumentIdentity,
+      source.warrantSourceDocumentIdentityInCourtRecord,
+      source.warrantSourceArtifactIdentity,
+      source.warrantSourceArtifactIdentityInCourtRecord with
+   | none, none, none, none, none => True
+   | some warrant, some document, some documentInRecord,
+       some artifact, some artifactInRecord =>
+       0 < warrant ∧
+       0 < document ∧ document = documentInRecord ∧
+       0 < artifact ∧ artifact = artifactInRecord ∧
+       source.warrantSourceOriginRecorded ∧
+       source.warrantAuthenticityAssessmentRecorded ∧
+       source.warrantArtifactMatchesCourtRecord
+   | _, _, _, _, _ => False) ∧
   source.form40SourceOriginRecorded ∧
   source.form40AuthenticityAssessmentRecorded ∧
   source.form41SourceOriginRecorded ∧
