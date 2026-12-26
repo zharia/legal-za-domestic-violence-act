@@ -1900,3 +1900,6 @@ Police-assistance evidence is additionally joined to the originating Form 40 eve
 
 
 **Exact-head verification (26 December 2026):** run [51998406451](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51998406451) passed both the pinned Lean build and executable model inventory for code head `f8c45f10ae81a3c8a7843fc4ec0b34dea13df5f0`. This includes the current Regulation 26–31 refinements and Section 21(2) text-first model. Independent legal review remains open.
+
+
+**Regulation 24 source-provenance integrity:** party-service and alternative-service source packets now require positive canonical case/event/party/request/order identities and nonempty case references; optional Form 31/Form 32 identifiers must be positive when present. Negative regressions reject matching zero identities and empty references. Full exact-head CI pending.
