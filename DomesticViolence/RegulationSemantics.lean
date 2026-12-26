@@ -5262,6 +5262,79 @@ def Regulation20AdditionalEvidenceTo32ServiceJoinCompliant
      j.electronicProof.documentServedElectronically)) ∧
   Regulation20AdditionalEvidenceIdentityLinked j
 
+/-- Documentary provenance for the Form 25 request and Form 26
+additional-evidence affidavit. The request and affidavit are separate
+instruments with separate source documents and artifacts; their common
+order/challenge/provider context does not collapse their identities. -/
+structure Regulation20AdditionalEvidenceSourceEvidence where
+  requestSourceDocumentIdentity : Nat
+  requestSourceDocumentIdentityInCourtRecord : Nat
+  requestArtifactIdentity : Nat
+  requestArtifactIdentityInServiceReturn : Nat
+  requestArtifactIdentityInCapture : Nat
+  requestIdentity : Nat
+  requestIdentityInCourtRecord : Nat
+  providerAffidavitSourceDocumentIdentity : Nat
+  providerAffidavitSourceDocumentIdentityInCourtRecord : Nat
+  providerAffidavitArtifactIdentity : Nat
+  providerAffidavitArtifactIdentityInCapture : Nat
+  providerAffidavitArtifactIdentityInCourtSubmission : Nat
+  providerAffidavitIdentity : Nat
+  providerAffidavitIdentityInCourtRecord : Nat
+  removalOrderIdentity : Nat
+  challengeIdentity : Nat
+  serviceEventIdentity : Nat
+  providerIdentity : Nat
+  deponentIdentity : Nat
+  requestSourceOriginRecorded : Prop
+  requestAuthenticityAssessmentRecorded : Prop
+  requestArtifactMatchesCourtRecord : Prop
+  providerAffidavitSourceOriginRecorded : Prop
+  providerAffidavitAuthenticityAssessmentRecorded : Prop
+  providerAffidavitArtifactMatchesCourtRecord : Prop
+
+/-- The Form 25 and Form 26 source records must each be identifiable and
+correspond to their court/service copies, while both remain joined to the
+same Form 23 order, Form 24 challenge, provider and Form 32 service event. -/
+def Regulation20AdditionalEvidenceSourceEvidenceLinked
+    (join : Regulation20AdditionalEvidenceTo32ServiceJoin)
+    (source : Regulation20AdditionalEvidenceSourceEvidence) : Prop :=
+  Regulation20AdditionalEvidenceTo32ServiceJoinCompliant join ∧
+  0 < source.requestSourceDocumentIdentity ∧
+  source.requestSourceDocumentIdentity =
+    source.requestSourceDocumentIdentityInCourtRecord ∧
+  0 < source.requestArtifactIdentity ∧
+  source.requestArtifactIdentity = source.requestArtifactIdentityInServiceReturn ∧
+  source.requestArtifactIdentity = source.requestArtifactIdentityInCapture ∧
+  0 < source.requestIdentity ∧
+  source.requestIdentity = source.requestIdentityInCourtRecord ∧
+  0 < source.providerAffidavitSourceDocumentIdentity ∧
+  source.providerAffidavitSourceDocumentIdentity =
+    source.providerAffidavitSourceDocumentIdentityInCourtRecord ∧
+  0 < source.providerAffidavitArtifactIdentity ∧
+  source.providerAffidavitArtifactIdentity =
+    source.providerAffidavitArtifactIdentityInCapture ∧
+  source.providerAffidavitArtifactIdentity =
+    source.providerAffidavitArtifactIdentityInCourtSubmission ∧
+  0 < source.providerAffidavitIdentity ∧
+  source.providerAffidavitIdentity =
+    source.providerAffidavitIdentityInCourtRecord ∧
+  source.requestIdentity = join.identityLink.requestIdentity ∧
+  source.providerAffidavitIdentity =
+    join.identityLink.providerAffidavitIdentity ∧
+  source.removalOrderIdentity = join.identityLink.removalOrderIdentity ∧
+  source.challengeIdentity = join.identityLink.challengeIdentity ∧
+  source.serviceEventIdentity = join.identityLink.serviceEventIdentity ∧
+  source.providerIdentity = join.identityLink.providerIdentityInChallenge ∧
+  source.deponentIdentity =
+    join.identityLink.providerAffidavitDeponentIdentity ∧
+  source.requestSourceOriginRecorded ∧
+  source.requestAuthenticityAssessmentRecorded ∧
+  source.requestArtifactMatchesCourtRecord ∧
+  source.providerAffidavitSourceOriginRecorded ∧
+  source.providerAffidavitAuthenticityAssessmentRecorded ∧
+  source.providerAffidavitArtifactMatchesCourtRecord
+
 structure Regulation20VariationOrderIdentityLink where
   serviceEventIdentity : Nat
   variationOrderServiceEventIdentity : Nat
