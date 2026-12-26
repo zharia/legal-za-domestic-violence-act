@@ -7945,3 +7945,8 @@ The event-linked police-assistance and service-cost records passed the full CI w
 ### Regulation 32(13)–(14) — event-bound non-service routing and notice — 26 December 2026
 
 Added `Regulation32NonServiceRoutingEvent` to bind the non-service return, clerk, person requiring service, amended document, new service area and substituted-service notification. The predicate requires the recorded inability-to-locate/move return and contact for new details; where new details are obtained it requires an identified new service area, amended document, clerk signature and forwarding to the correct area. Where service by any permitted means is impossible, it requires immediate notification to the same person requiring service. Added positive and negative regressions for missing signature, wrong notice recipient and missing new service area. Exact-head CI for this increment is pending.
+
+
+### Exact-head verification — Form 40 recipient and non-service fields — 26 December 2026
+
+The expanded Form 40 model passed the complete CI workflow on commit `f3a8e78d98ee2cbbafa670c35f75db0327321f7e`: run [51941159728](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51941159728) completed successfully, including model inventory. This verifies the added recipient-age requirement, conditional relationship detail where the hand recipient differs from the intended recipient, and the non-service attempts requirement alongside the earlier Form 40 fields and joins. The intermediate run [51941122602](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51941122602) failed because the structure fields had been extended before the fixture was updated; the fixture and regressions were corrected, and the subsequent exact-head run passed.
