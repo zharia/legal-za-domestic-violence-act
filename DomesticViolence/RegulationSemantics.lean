@@ -11,6 +11,125 @@ does not treat form presence as proof that statutory facts are true.
 
 namespace DomesticViolenceAct
 
+/-! ## Regulation 1 — definitions and interpretation
+
+These definitions are kept at the delegated-instrument layer. They do not
+silently redefine terms already assigned meanings by the Act. -/
+
+def Regulation1ActName : String := "Domestic Violence Act, 1998"
+def Regulation1ActNumber : Nat := 116
+def Regulation1ICMSMeaning : String := "integrated case management system"
+
+inductive Regulation1ElectronicServiceMedium where
+  | facsimile
+  | electronicMail
+  | shortMessageService
+  | multimediaMessagingService
+  | socialMedia
+  | otherElectronicMedium
+  deriving DecidableEq, Repr
+
+def Regulation1ElectronicServiceMediumIncluded
+    (_medium : Regulation1ElectronicServiceMedium) : Prop := True
+
+inductive Regulation1MaterialInterestKind where
+  | economic
+  | financial
+  | physical
+  | psychological
+  | medical
+  | emotional
+  | otherMaterialInterest
+  deriving DecidableEq, Repr
+
+inductive Regulation1OfficialLanguage where
+  | sepedi
+  | sesotho
+  | setswana
+  | siSwati
+  | tshivenda
+  | xitsonga
+  | afrikaans
+  | english
+  | isiNdebele
+  | isiXhosa
+  | isiZulu
+  deriving DecidableEq, Repr
+
+def Regulation1OfficialLanguages : List Regulation1OfficialLanguage :=
+  [.sepedi, .sesotho, .setswana, .siSwati, .tshivenda, .itsonga,
+   .afrikaans, .english, .isiNdebele, .isiXhosa, .isiZulu]
+
+inductive Regulation1AgeCategory where
+  | male
+  | female
+  deriving DecidableEq, Repr
+
+def Regulation1OlderPersonAgeThreshold (category : Regulation1AgeCategory) : Nat :=
+  match category with
+  | .male => 65
+  | .female => 60
+
+def Regulation1IsOlderPerson
+    (category : Regulation1AgeCategory) (age : Nat) : Prop :=
+  Regulation1OlderPersonAgeThreshold category ≤ age
+
+inductive Regulation1DocumentOrigin where
+  | scannedFromOriginal
+  | createdElectronically
+  | uploadedFromIntegratedRepository
+  | downloadedFromIntegratedRepository
+  | uploadedFromOnlinePortal
+  | downloadedFromOnlinePortal
+  deriving DecidableEq, Repr
+
+def Regulation1DocumentIsOriginal
+    (_origin : Regulation1DocumentOrigin) : Prop := True
+
+structure Regulation1ElectronicOathProcedure where
+  documentRequiresOathOrAffirmation : Prop
+  documentSubmittedElectronicallyOrPortal : Prop
+  audioVisualOathUsed : Prop
+  clerkAdministersOathOrAffirmationByAudioVisual : Prop
+  documentSignedBeforeOathOrAffirmation : Prop
+
+def Regulation1ElectronicOathCompliant
+    (o : Regulation1ElectronicOathProcedure) : Prop :=
+  o.audioVisualOathUsed →
+    (o.documentRequiresOathOrAffirmation ∧
+     o.documentSubmittedElectronicallyOrPortal ∧
+     o.clerkAdministersOathOrAffirmationByAudioVisual ∧
+     o.documentSignedBeforeOathOrAffirmation)
+
+structure Regulation1OnlinePortalCharacteristics where
+  webBasedPlatform : Prop
+  speciallyDesignedForDomesticViolenceAccess : Prop
+  complainantCanApplyForProtectionOrder : Prop
+  anyPersonCanAccessRelatedInformation : Prop
+  relatedDocumentsAccessible : Prop
+
+def Regulation1OnlinePortalCompliant
+    (p : Regulation1OnlinePortalCharacteristics) : Prop :=
+  p.webBasedPlatform ∧
+  p.speciallyDesignedForDomesticViolenceAccess ∧
+  p.complainantCanApplyForProtectionOrder ∧
+  p.anyPersonCanAccessRelatedInformation ∧
+  p.relatedDocumentsAccessible
+
+structure Regulation1SocialMediaCharacteristics where
+  onlineTechnologyToolOrForm : Prop
+  electronicCommunicationViaInternet : Prop
+  usersCreateOnlineCommunities : Prop
+  usersShareInformationIdeasMessagesOrContent : Prop
+
+def Regulation1SocialMediaCompliant
+    (s : Regulation1SocialMediaCharacteristics) : Prop :=
+  s.onlineTechnologyToolOrForm ∧
+  s.electronicCommunicationViaInternet ∧
+  s.usersCreateOnlineCommunities ∧
+  s.usersShareInformationIdeasMessagesOrContent
+
+
 inductive RegulationRecipient
   | socialWorker
   | sapsMember
