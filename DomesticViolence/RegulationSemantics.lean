@@ -4333,6 +4333,72 @@ def Regulation36TransitionalActLinkedCompliant
        t.priorActTreatedAsDoneUnderNewProvision ∧
      Regulation36CorrespondenceCompliant a))
 
+/-- Documentary trace for the Regulation 36 correspondence assessment.
+It records the prior act, the repealed and replacement instruments, and the
+assessment artefact that supports the supplied correspondence classification.
+The truth of the legal comparison remains an externally reviewable judgement. -/
+structure Regulation36CorrespondenceSourceEvidence where
+  priorActIdentity : Nat
+  priorActEvidenceDocumentIdentity : Nat
+  priorActEvidenceArtifactIdentity : Nat
+  priorActEvidenceOriginRecorded : Prop
+  priorActEvidenceAuthenticityAssessed : Prop
+  repealedInstrumentDocumentIdentity : Nat
+  repealedInstrumentArtifactIdentity : Nat
+  repealedInstrumentSourceLocator : String
+  repealedInstrumentOriginRecorded : Prop
+  repealedInstrumentAuthenticityAssessed : Prop
+  repealedProvisionIdentity : Nat
+  newInstrumentDocumentIdentity : Nat
+  newInstrumentArtifactIdentity : Nat
+  newInstrumentSourceLocator : String
+  newInstrumentOriginRecorded : Prop
+  newInstrumentAuthenticityAssessed : Prop
+  correspondingNewProvisionIdentity : Option Nat
+  assessmentDocumentIdentity : Nat
+  assessmentArtifactIdentity : Nat
+  assessmentSourceLocator : String
+  assessmentOriginRecorded : Prop
+  assessmentAuthenticityAssessed : Prop
+  comparisonReasonRecorded : Prop
+  assessmentConclusionMatchesClassification : Prop
+
+def Regulation36CorrespondenceSourceEvidenceLinked
+    (act : Regulation36TransitionalActLink)
+    (source : Regulation36CorrespondenceSourceEvidence) : Prop :=
+  Regulation36TransitionalActLinkedCompliant
+    { priorRegulationsR1311Repealed := True
+      priorActCouldHaveBeenDoneUnderCorrespondingNewProvision :=
+        act.actCouldHaveBeenDoneUnderNewProvision
+      priorActTreatedAsDoneUnderNewProvision :=
+        act.treatedAsDoneUnderNewProvision } act ∧
+  source.priorActIdentity = act.priorActIdentity ∧
+  0 < source.priorActEvidenceDocumentIdentity ∧
+  0 < source.priorActEvidenceArtifactIdentity ∧
+  source.priorActEvidenceOriginRecorded ∧
+  source.priorActEvidenceAuthenticityAssessed ∧
+  0 < source.repealedInstrumentDocumentIdentity ∧
+  0 < source.repealedInstrumentArtifactIdentity ∧
+  source.repealedInstrumentSourceLocator ≠ "" ∧
+  source.repealedInstrumentOriginRecorded ∧
+  source.repealedInstrumentAuthenticityAssessed ∧
+  source.repealedProvisionIdentity = act.repealedProvisionIdentity ∧
+  0 < source.newInstrumentDocumentIdentity ∧
+  0 < source.newInstrumentArtifactIdentity ∧
+  source.newInstrumentSourceLocator ≠ "" ∧
+  source.newInstrumentOriginRecorded ∧
+  source.newInstrumentAuthenticityAssessed ∧
+  source.correspondingNewProvisionIdentity =
+    act.correspondingNewProvisionIdentity ∧
+  0 < source.assessmentDocumentIdentity ∧
+  0 < source.assessmentArtifactIdentity ∧
+  source.assessmentSourceLocator ≠ "" ∧
+  source.assessmentOriginRecorded ∧
+  source.assessmentAuthenticityAssessed ∧
+  source.comparisonReasonRecorded ∧
+  source.assessmentConclusionMatchesClassification
+
+
 
 /-- Regulation 37 commenced the 2022 Regulations on Gazette publication,
 14 April 2023. -/
