@@ -8051,3 +8051,8 @@ The combined Regulation 4–7 changes passed the complete pinned CI workflow on 
 ### CI correction record — Regulations 4–7 fixture and theorem integration — 26 December 2026
 
 Intermediate failures were retained as failures and corrected before the successful exact-head run. The sequence exposed: (1) dependent theorem projections that needed to follow the expanded Regulation 4/7 conjunctions; (2) record-field alignment/order errors in the newly extended Form 6 and reporting fixtures; and (3) an incomplete Regulation 4 negative fixture whose nested reasonable-grounds assessment lacked its decision-maker and belief/suspicion fields. The final correction aligned the record fields with their enclosing structures and completed the assessment fixture. The final run confirms both the Lean build and model inventory pass; earlier failed runs are not treated as verification evidence.
+
+
+### Regulation 8 — designated clerk actor and identity — 26 December 2026
+
+A source-to-model review of Regulation 8(1)–(3) found that the procedural duties were represented but the designated actor, the clerk of the court, was not independently encoded. Added `clerkIdentity` and `actorIsClerkOfCourt`, required when the pre-application duty is triggered. Refactored the regressions around a named positive fixture and added a negative test rejecting a non-clerk actor, while preserving the s 4(3) extension, all-official-languages portal availability and conditional portal confirmation. Source note: [Regulation 8 clerk identity reconciliation](../source/regulation-8-clerk-identity-reconciliation-2026-12-26.md). Exact-head CI pending.
