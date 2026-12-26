@@ -7169,7 +7169,6 @@ structure Regulation32Form41 where
   personToBeServedIdentity : Nat
   proposedMannerIdentity : Nat
   likelySuccessReasonsRecorded : Prop
-  courtDeterminedMannerRequested : Prop
   placeAndDateRecorded : Prop
   requesterSignatureRecorded : Prop
 
