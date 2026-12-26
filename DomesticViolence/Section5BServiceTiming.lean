@@ -1506,6 +1506,8 @@ structure Section5BDirectionApplicationSourceLink where
   section4ApplicationArtifactIdentityInCapture : Nat
   directionSourceDocumentIdentity : Nat
   directionSourceDocumentIdentityInCourtRecord : Nat
+  directionIdentity : Nat
+  directionIdentityInCourtRecord : Nat
   directionArtifactIdentity : Nat
   directionArtifactIdentityInCourtRecord : Nat
   applicationAffidavitSourceDocumentIdentity : Nat
@@ -1547,10 +1549,11 @@ def Section5BDirectionApplicationSourceLinked
   0 < source.directionSourceDocumentIdentity ∧
   source.directionSourceDocumentIdentity =
     source.directionSourceDocumentIdentityInCourtRecord ∧
+  0 < source.directionIdentity ∧
+  source.directionIdentity = source.directionIdentityInCourtRecord ∧
+  source.directionIdentity = source.prescribedDirection.directionIdentity ∧
   0 < source.directionArtifactIdentity ∧
   source.directionArtifactIdentity = source.directionArtifactIdentityInCourtRecord ∧
-  source.directionArtifactIdentity =
-    source.prescribedDirection.directionIdentity ∧
   0 < source.applicationAffidavitSourceDocumentIdentity ∧
   source.applicationAffidavitSourceDocumentIdentity =
     source.applicationAffidavitSourceDocumentIdentityInCourtRecord ∧
