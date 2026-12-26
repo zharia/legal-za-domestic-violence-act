@@ -371,3 +371,21 @@ The Form 22 content model also requires the provider's complete fax, email, tele
 
 
 Regulation 18 now compares the actual Form 21 affidavit submission timestamp with the date/time deadline stated in Form 20, with a negative test for submission one minute late. See the Regulation 18–19 source note and completion ledger for exact-head CI status.
+
+
+## Regulation 32–37 provenance and conditionality updates — 26 December 2026
+
+The Forms 40–42 work now includes additional cross-record joins beyond the earlier Form 40/41/42 field models:
+
+- **Regulation 32(1), (4):** service-authority actor/server/document/recipient are joined to the Form 40 event; the service-cost allocation identifies the party requiring service and is tied to the same service event/document/recipient.
+- **Regulation 32(2)(a)–(b):** certified-copy handover and the two forwarding methods are separate typed event records, with document and recipient continuity.
+- **Regulation 32(3):** the police-assistance request, requested SAPS member and actual rendering member are distinct and joined to the same Form 40 event/server.
+- **Regulation 32(8)–(9):** non-service attempts are concrete records joined to event/document/recipient; the filing deadline is minute-precise at 1,440 minutes and uses the Form 40 event timestamp.
+- **Regulation 32(5)–(6), (11), (18):** electronic transmission, delivery proof and Form 40 return are joined by service event, sender/server, document, intended recipient and return identity.
+- **Regulation 32(13)–(17):** the re-routing and immediate-notice branches are joined to the same non-service return; Form 41 is conditional on the Regulation 32(14) inability-to-serve branch; the Form 41 request is carried into the corresponding Form 42 decision; amended-document identity is joined to capture and system updates.
+- **Regulation 33:** register matter, notice, outcome, clerk and optional related-order identities must be positive; the separate register, ICMS and repository duties and conditional order capture remain distinct.
+- **Regulation 34:** optional service, order, cost-evidence and means-proof identities, plus their source document/artifact/court-record identifiers, must be positive when present. The State-assistance order remains discretionary and conditional on the statutory means/proof assessment.
+- **Regulation 36:** transitional preservation is now linked to an identified prior act and corresponding new provision; only a qualifying act is treated as done under the new Regulations.
+- **Regulation 37:** commencement is represented as occurring upon Gazette publication of the Domestic Violence Regulations, 2022 on 14 April 2023.
+
+These are typed model refinements and regression coverage, not proof of real-world service, receipt, document authenticity, factual truth, judicial merits or operational system behaviour. Exact-head verification is tracked in the completion ledger; do not mark these increments complete until both Lean build and executable model inventory pass. The full Regulations 1–37 source-to-model reconciliation and independent South African legal review remain open.
