@@ -2013,3 +2013,6 @@ The Form 19/Form 22 source-linked four-outcome matrix is now accepted: exact-hea
 
 
 The s 5B(11)(a) response-clock consequence increment is accepted: exact-head full CI `51871488544` passed for `188fe55f5f34444937432232938e3929a5f5a2c9`. Refused/ungranted extension cannot activate the further period; non-furnishing after five ordinary court days from completed service, absent cancellation and a granted extension, satisfies the failure predicate. Remaining U-028 work moves to the Regulation 20/Form 24–26 and related service/cost scenarios plus source reconciliation.
+
+
+s 5B(11)(b) follow-on: cross-route Form 24/Form 26 substitution, same-order/different-challenge and same-challenge/different-request negative regressions have been added at `e9e7ab7f597d5273616e509aea2fda6007814b18`. Exact-head full CI pending. This supplements the previously accepted four-route source joins and does not alter the authenticity/admissibility boundary.
