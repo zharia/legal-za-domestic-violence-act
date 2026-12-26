@@ -7053,6 +7053,7 @@ structure Regulation32Form40 where
   socialMediaDestinationRecorded : Prop
   addressedPersonOrOrganisationRecorded : Prop
   serverFullNameRecorded : Prop
+  serverIdentity : Nat
   serverIdentityNumberRecorded : Prop
   serverDesignationRecorded : Prop
   serverEmployerRecorded : Prop
@@ -7084,6 +7085,7 @@ def Regulation32Form40Compliant (f : Regulation32Form40) : Prop :=
   (f.handServiceDeclared ∨ f.electronicSendingDeclared ∨
     f.nonServiceDeclared) ∧
   f.serverFullNameRecorded ∧
+  0 < f.serverIdentity ∧
   f.serverIdentityNumberRecorded ∧
   f.serverDesignationRecorded ∧
   f.serverEmployerRecorded ∧
@@ -7123,6 +7125,7 @@ structure Regulation32Form40EventLink where
   serviceEventIdentity : Nat
   returnEventIdentity : Nat
   returnFiler : Regulation32ServiceActor
+  returnFilerIdentity : Nat
   documentIdentity : Nat
   returnDocumentIdentity : Nat
   intendedRecipientIdentity : Nat
@@ -7135,6 +7138,8 @@ def Regulation32Form40EventLinkedCompliant
   Regulation32Form40Compliant j.form ∧
   0 < j.serviceEventIdentity ∧
   IsRegulation32ReturnFiler j.returnFiler ∧
+  0 < j.returnFilerIdentity ∧
+  j.returnFilerIdentity = j.form.serverIdentity ∧
   j.serviceEventIdentity = j.returnEventIdentity ∧
   0 < j.documentIdentity ∧
   j.documentIdentity = j.returnDocumentIdentity ∧
