@@ -79,3 +79,10 @@ The existing `Regulation24AlternativeServiceSourceEvidenceLinked` still treats F
 ### Conditional timing/provenance composition
 
 The follow-on predicate `Regulation24AlternativeServiceTimingAndSourceLinked` composes the subregulation (4)–(5) timing rule with optional documentary source evidence. When service under (3) has occurred, the source packet must be present and satisfy the Form 40/41/42/requester-notification source link. When service under (3) has not occurred, the source packet may be absent or present; no prohibition on capture is inferred. Tests cover partial service, total non-service and the missing-source case after service. Exact-head CI for `74b74a1b9dd97ce35c3e5afd8279c49aa6d1cb85` is pending (`51916912243`). The remaining integration point is to bind the timing proposition to the actual successful party-service join.
+
+
+### Base predicate correction and party-service composition
+
+Removed the stale requirement in `Regulation24Compliant` that Form 40/41 capture must occur whenever the clerk cannot serve one or both parties. Subregulation (4) requires the forms to be completed and the court approached; subregulation (5) separately requires capture/recording after service under (3) has been effected. The capture field was therefore removed from `Regulation24ExtendedDateNotice`, and the earlier blanket missing-capture negative test was superseded by the conditional timing regression.
+
+`Regulation24PartialServiceAndAlternativeSourceLinked` further composes the alternative-service join with the successful service join for the other party. It requires shared case and interim-order identity, distinct party identity, and the source evidence for both branches when partial service is asserted. A same-party service substitution is rejected. Exact-head CI for `3a9caa80f3a1da64774aec922fcc580f4e1e395a` is pending (`51918316317`).
