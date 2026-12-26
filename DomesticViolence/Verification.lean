@@ -13721,6 +13721,67 @@ example :
         partyRequiringServiceBearsServiceCosts := True } := by
   simp [Regulation32AuthorityCompliant, IsRegulation32HandServiceActor]
 
+
+/-! Regulation 32(3)–(4): event-bound police assistance and cost payer. -/
+
+def regulation32PoliceAssistanceFixture : Regulation32PoliceAssistanceEvent :=
+  { serviceEventIdentity := 100
+    serverIdentity := 101
+    serverIsSapsMember := False
+    resistanceEncounteredOrReasonablyAnticipated := True
+    policeAssistanceRequested := True
+    requestedPoliceMemberIdentity := some 102
+    policeAssistanceRendered := False }
+
+def regulation32ServiceCostFixture : Regulation32ServiceCostAllocation :=
+  { serviceEventIdentity := 100
+    partyRequiringServiceIdentity := 103
+    serviceCostIncurred := True
+    costBearerIdentity := some 103
+    serviceCostBorneByRequiringParty := True }
+
+example : Regulation32PoliceAssistanceCompliant
+    regulation32PoliceAssistanceFixture := by
+  simp [Regulation32PoliceAssistanceCompliant,
+    regulation32PoliceAssistanceFixture]
+
+example : Regulation32PoliceAssistanceCompliant
+    { regulation32PoliceAssistanceFixture with policeAssistanceRendered := True } := by
+  simp [Regulation32PoliceAssistanceCompliant,
+    regulation32PoliceAssistanceFixture]
+
+/-- A SAPS member does not invoke the non-SAPS server assistance exception. -/
+example : ¬ Regulation32PoliceAssistanceCompliant
+    { regulation32PoliceAssistanceFixture with serverIsSapsMember := True } := by
+  simp [Regulation32PoliceAssistanceCompliant,
+    regulation32PoliceAssistanceFixture]
+
+/-- A request must identify the police member approached for assistance. -/
+example : ¬ Regulation32PoliceAssistanceCompliant
+    { regulation32PoliceAssistanceFixture with
+      requestedPoliceMemberIdentity := none } := by
+  simp [Regulation32PoliceAssistanceCompliant,
+    regulation32PoliceAssistanceFixture]
+
+example : Regulation32ServiceCostAllocationCompliant
+    regulation32ServiceCostFixture := by
+  simp [Regulation32ServiceCostAllocationCompliant,
+    regulation32ServiceCostFixture]
+
+example : Regulation32ServiceCostAllocationCompliant
+    { regulation32ServiceCostFixture with
+      serviceCostIncurred := False
+      costBearerIdentity := none
+      serviceCostBorneByRequiringParty := False } := by
+  simp [Regulation32ServiceCostAllocationCompliant,
+    regulation32ServiceCostFixture]
+
+/-- Costs cannot be charged to a party other than the party requiring service. -/
+example : ¬ Regulation32ServiceCostAllocationCompliant
+    { regulation32ServiceCostFixture with costBearerIdentity := some 104 } := by
+  simp [Regulation32ServiceCostAllocationCompliant,
+    regulation32ServiceCostFixture]
+
 end DomesticViolenceAct
 
 
