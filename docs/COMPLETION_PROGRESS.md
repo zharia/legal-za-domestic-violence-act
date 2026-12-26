@@ -8558,3 +8558,8 @@ Positive coverage and negative regressions reject a detached Form 42 request eve
 ### CI correction — non-service return identity fixture
 
 The first Form 41 trigger/workflow CI attempts exposed a fixture inconsistency: the embedded Form 40 event used a service-event identity of 140 but a return-event identity of 141, while the shared Form 40 event predicate requires the return to be tied to that service event. The fixture has been corrected so both identities are 140. This is a test-fixture correction, not a relaxation of the model. The failed runs remain part of the audit trail; exact-head CI for the corrected fixture is queued as run 51990067829.
+
+
+## 26 December 2026 — Regulation 33 register identity integrity
+
+Strengthened `Regulation33RecordIdentityLinked` to require positive matter, notice, outcome and clerk identities, plus positive identities for optional related court orders when present. This prevents zero from being accepted as a valid internal identity while preserving the conditional nature of related-order records. Added negative regressions for zero matter identity, zero related-order identity and zero clerk/maintainer identity. Existing source-provenance joins continue to distinguish the register, ICMS and integrated repository records. Exact-head CI pending.
