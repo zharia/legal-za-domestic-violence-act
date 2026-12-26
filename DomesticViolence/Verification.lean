@@ -35087,6 +35087,27 @@ example : ¬ Regulation23AlternativeServiceJoinCompliant
     regulation23ValidAlternativeNonServiceFacts,
     regulation23ValidInterimOrder, regulation11To32ValidInPersonJoin]
 
+/-- The return filer and declared server must be the same actor in
+the Form 40 record for the initial Regulation 23 attempt. -/
+example : ¬ Regulation23AlternativeServiceJoinCompliant
+    { regulation23ValidRespondentAlternativeService with
+      initialServiceEvent := {
+        regulation23RespondentNonServiceAuthorityEvent with
+        returnFiler := .clerkOfCourt
+      } } := by
+  simp [Regulation23AlternativeServiceJoinCompliant,
+    Regulation23AlternativeServiceIdentityLinked,
+    Regulation23InitialForm40EventEvidenceCompliant,
+    regulation23RespondentNonServiceAuthorityEvent,
+    regulation23ComplainantNonServiceAuthorityEvent,
+    Regulation23Compliant, Regulation32ReturnCompliant,
+    Regulation32NonServiceCompliant, LikelihoodAssessment.ServiceRequesterDetermined,
+    IsRegulation32HandServiceActor,
+    regulation23ValidRespondentAlternativeService,
+    regulation23ValidAlternativeNonServiceReturn,
+    regulation23ValidAlternativeNonServiceFacts,
+    regulation23ValidInterimOrder, regulation11To32ValidInPersonJoin]
+
 def regulation23ValidRespondentAlternativeSource :
     Regulation23AlternativeServiceSourceEvidence :=
   { form40DocumentIdentity := 23040
