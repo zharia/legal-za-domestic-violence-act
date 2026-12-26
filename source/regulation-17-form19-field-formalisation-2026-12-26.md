@@ -29,3 +29,8 @@ The Form 19 content is joined to the existing filing record by application, dire
 ## Interpretation limits
 
 The model does not calculate ordinary court days or adjudicate whether the supporting facts establish a valid cancellation ground. It formalises the selected ground and required affidavit particulars; it does not establish the truth of the provider's assertions. Exact-head CI is pending.
+
+
+## Relief exclusivity
+
+The extension and cancellation routes are mutually exclusive. An extension requires the further five-court-day request and no cancellation ground; cancellation requires one prescribed ground and must not simultaneously request the extension period. A dedicated negative regression rejects a Form 19 record that selects cancellation while also requesting the extension.
