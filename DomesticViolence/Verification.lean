@@ -19918,9 +19918,54 @@ example :
         submissionOnDayOfIssue := True } := by
   simp [Regulation25Compliant]
 
+def regulation26ValidForm34Content : Regulation26Form34Content :=
+  { caseIdentity := 2600
+    courtIdentity := 2603
+    complainantIdentity := 100
+    protectionOrderIdentity := 260
+    respondentIdentity := 101
+    complainantSurnameRecorded := True
+    complainantFullNamesRecorded := True
+    complainantIdOrDateOfBirthRecorded := True
+    complainantHomeOrTemporaryAddressRecorded := True
+    complainantHomeContactTelephoneRecorded := True
+    complainantWorkAddressRecorded := True
+    complainantWorkTelephoneRecorded := True
+    complainantOccupationRecorded := True
+    protectionOrderDateRecorded := True
+    protectionOrderCourtRecorded := True
+    respondentNameRecorded := True
+    respondentSurnameRecorded := True
+    respondentFullNamesRecorded := True
+    respondentIdOrDateOfBirthRecorded := True
+    respondentHomeAddressRecorded := True
+    respondentHomeTelephoneRecorded := True
+    respondentWorkAddressRecorded := True
+    respondentWorkTelephoneRecorded := True
+    warrantRequiredForComplainantProtectionRecorded := True
+    existingWarrantDisposition := .executedAndCancelled
+    lostOrDestroyedCircumstancesRecorded := False
+    deponentSignatureRecorded := True
+    deponentDateRecorded := True
+    commissionerAskedWhetherContentsUnderstood := True
+    answerAboutUnderstandingRecorded := True
+    commissionerAskedWhetherOathObjectedTo := True
+    answerAboutOathObjectionRecorded := True
+    commissionerAskedWhetherOathBindingOnConscience := True
+    answerAboutConscienceRecorded := True
+    commissionerAcknowledgementRecorded := True
+    deponentSignatureOrMarkPlacedInCommissionerPresence := True
+    swornOrAffirmedAtPlaceRecorded := True
+    swornOrAffirmedDateRecorded := True
+    commissionerFullNamesRecorded := True
+    commissionerDesignationRecorded := True
+    commissionerAppointmentAreaRecorded := True
+    commissionerBusinessAddressRecorded := True }
+
 def regulation26ValidFurtherWarrant : Regulation26FurtherWarrant :=
   { furtherWarrantAuthorisedAndIssuedByCourt := True
     affidavitCorrespondsSubstantiallyWithForm34 := True
+    form34Content := regulation26ValidForm34Content
     affidavitStatesWarrantRequiredForComplainantProtection := True
     affidavitRecordsExistingWarrantDisposition := True
     affidavitSubmittedToClerk := True
@@ -19957,6 +20002,9 @@ def regulation26ValidFurtherWarrantJoin : Regulation26FurtherWarrantJoin :=
       furtherWarrantIdentityInNotification := 261
       complainantIdentity := 100
       complainantIdentityInAffidavit := 100
+      respondentIdentity := 101
+      respondentIdentityInAffidavit := 101
+      respondentIdentityInProtectionOrder := 101
       complainantIdentityInOrder := 100
       complainantIdentityInNotification := 100
       chosenPoliceStationIdentity := 262
@@ -20003,6 +20051,9 @@ def regulation26ValidFurtherWarrantSource : Regulation26FurtherWarrantSourceEvid
     caseIdentityInNotification := 2600
     complainantIdentity := 100
     complainantIdentityInAffidavit := 100
+    respondentIdentity := 101
+    respondentIdentityInAffidavit := 101
+    respondentIdentityInProtectionOrder := 101
     complainantIdentityInOrder := 100
     complainantIdentityInNotification := 100
     chosenPoliceStationIdentity := 262
@@ -20041,6 +20092,7 @@ example : Regulation26FurtherWarrantSourceEvidenceLinked
   simp [Regulation26FurtherWarrantSourceEvidenceLinked,
     Regulation26FurtherWarrantJoinCompliant,
     Regulation26FurtherWarrantIdentityLinked, Regulation26Compliant,
+    Regulation26Form34ContentCompliant, regulation26ValidForm34Content,
     regulation26ValidFurtherWarrantJoin, regulation26ValidFurtherWarrant,
     regulation26ValidFurtherWarrantSource]
 
@@ -20053,6 +20105,7 @@ example : ¬ Regulation26FurtherWarrantSourceEvidenceLinked
   simp [Regulation26FurtherWarrantSourceEvidenceLinked,
     Regulation26FurtherWarrantJoinCompliant,
     Regulation26FurtherWarrantIdentityLinked, Regulation26Compliant,
+    Regulation26Form34ContentCompliant, regulation26ValidForm34Content,
     regulation26ValidFurtherWarrantJoin, regulation26ValidFurtherWarrant,
     regulation26ValidFurtherWarrantSource]
 
@@ -20065,6 +20118,7 @@ example : ¬ Regulation26FurtherWarrantSourceEvidenceLinked
   simp [Regulation26FurtherWarrantSourceEvidenceLinked,
     Regulation26FurtherWarrantJoinCompliant,
     Regulation26FurtherWarrantIdentityLinked, Regulation26Compliant,
+    Regulation26Form34ContentCompliant, regulation26ValidForm34Content,
     regulation26ValidFurtherWarrantJoin, regulation26ValidFurtherWarrant,
     regulation26ValidFurtherWarrantSource]
 
@@ -20077,6 +20131,7 @@ example : ¬ Regulation26FurtherWarrantSourceEvidenceLinked
   simp [Regulation26FurtherWarrantSourceEvidenceLinked,
     Regulation26FurtherWarrantJoinCompliant,
     Regulation26FurtherWarrantIdentityLinked, Regulation26Compliant,
+    Regulation26Form34ContentCompliant, regulation26ValidForm34Content,
     regulation26ValidFurtherWarrantJoin, regulation26ValidFurtherWarrant,
     regulation26ValidFurtherWarrantSource]
 
@@ -20087,6 +20142,7 @@ example : ¬ Regulation26FurtherWarrantSourceEvidenceLinked
   simp [Regulation26FurtherWarrantSourceEvidenceLinked,
     Regulation26FurtherWarrantJoinCompliant,
     Regulation26FurtherWarrantIdentityLinked, Regulation26Compliant,
+    Regulation26Form34ContentCompliant, regulation26ValidForm34Content,
     regulation26ValidFurtherWarrantJoin, regulation26ValidFurtherWarrant,
     regulation26ValidFurtherWarrantSource]
 
@@ -20099,6 +20155,7 @@ example : ¬ Regulation26FurtherWarrantSourceEvidenceLinked
   simp [Regulation26FurtherWarrantSourceEvidenceLinked,
     Regulation26FurtherWarrantJoinCompliant,
     Regulation26FurtherWarrantIdentityLinked, Regulation26Compliant,
+    Regulation26Form34ContentCompliant, regulation26ValidForm34Content,
     regulation26ValidFurtherWarrantJoin, regulation26ValidFurtherWarrant,
     regulation26ValidFurtherWarrantSource]
 
@@ -20109,6 +20166,7 @@ example : ¬ Regulation26FurtherWarrantSourceEvidenceLinked
   simp [Regulation26FurtherWarrantSourceEvidenceLinked,
     Regulation26FurtherWarrantJoinCompliant,
     Regulation26FurtherWarrantIdentityLinked, Regulation26Compliant,
+    Regulation26Form34ContentCompliant, regulation26ValidForm34Content,
     regulation26ValidFurtherWarrantJoin, regulation26ValidFurtherWarrant,
     regulation26ValidFurtherWarrantSource]
 
@@ -20119,6 +20177,7 @@ example : ¬ Regulation26FurtherWarrantSourceEvidenceLinked
   simp [Regulation26FurtherWarrantSourceEvidenceLinked,
     Regulation26FurtherWarrantJoinCompliant,
     Regulation26FurtherWarrantIdentityLinked, Regulation26Compliant,
+    Regulation26Form34ContentCompliant, regulation26ValidForm34Content,
     regulation26ValidFurtherWarrantJoin, regulation26ValidFurtherWarrant,
     regulation26ValidFurtherWarrantSource]
 
@@ -20133,6 +20192,7 @@ example : ¬ Regulation26FurtherWarrantSourceEvidenceLinked
   simp [Regulation26FurtherWarrantSourceEvidenceLinked,
     Regulation26FurtherWarrantJoinCompliant,
     Regulation26FurtherWarrantIdentityLinked, Regulation26Compliant,
+    Regulation26Form34ContentCompliant, regulation26ValidForm34Content,
     regulation26ValidFurtherWarrantJoin, regulation26ValidFurtherWarrant,
     regulation26ValidFurtherWarrantSource]
 
@@ -20143,6 +20203,7 @@ example : ¬ Regulation26FurtherWarrantSourceEvidenceLinked
   simp [Regulation26FurtherWarrantSourceEvidenceLinked,
     Regulation26FurtherWarrantJoinCompliant,
     Regulation26FurtherWarrantIdentityLinked, Regulation26Compliant,
+    Regulation26Form34ContentCompliant, regulation26ValidForm34Content,
     regulation26ValidFurtherWarrantJoin, regulation26ValidFurtherWarrant,
     regulation26ValidFurtherWarrantSource]
 
@@ -20153,6 +20214,7 @@ example : ¬ Regulation26FurtherWarrantSourceEvidenceLinked
   simp [Regulation26FurtherWarrantSourceEvidenceLinked,
     Regulation26FurtherWarrantJoinCompliant,
     Regulation26FurtherWarrantIdentityLinked, Regulation26Compliant,
+    Regulation26Form34ContentCompliant, regulation26ValidForm34Content,
     regulation26ValidFurtherWarrantJoin, regulation26ValidFurtherWarrant,
     regulation26ValidFurtherWarrantSource]
 
@@ -20163,6 +20225,7 @@ example : ¬ Regulation26FurtherWarrantSourceEvidenceLinked
   simp [Regulation26FurtherWarrantSourceEvidenceLinked,
     Regulation26FurtherWarrantJoinCompliant,
     Regulation26FurtherWarrantIdentityLinked, Regulation26Compliant,
+    Regulation26Form34ContentCompliant, regulation26ValidForm34Content,
     regulation26ValidFurtherWarrantJoin, regulation26ValidFurtherWarrant,
     regulation26ValidFurtherWarrantSource]
 
@@ -20173,6 +20236,7 @@ example : ¬ Regulation26FurtherWarrantSourceEvidenceLinked
   simp [Regulation26FurtherWarrantSourceEvidenceLinked,
     Regulation26FurtherWarrantJoinCompliant,
     Regulation26FurtherWarrantIdentityLinked, Regulation26Compliant,
+    Regulation26Form34ContentCompliant, regulation26ValidForm34Content,
     regulation26ValidFurtherWarrantJoin, regulation26ValidFurtherWarrant,
     regulation26ValidFurtherWarrantSource]
 
@@ -35726,6 +35790,7 @@ example : ¬ Regulation26FurtherWarrantJoinCompliant
     regulation26WrongExistingWarrantIdentity := by
   simp [Regulation26FurtherWarrantJoinCompliant,
     Regulation26FurtherWarrantIdentityLinked, Regulation26Compliant,
+    Regulation26Form34ContentCompliant, regulation26ValidForm34Content,
     regulation26WrongExistingWarrantIdentity,
     regulation26ValidFurtherWarrantJoin, regulation26ValidFurtherWarrant]
 
@@ -35802,6 +35867,7 @@ example : ¬ Regulation26FurtherWarrantSourceEvidenceLinked
   simp [Regulation26FurtherWarrantSourceEvidenceLinked,
     Regulation26FurtherWarrantJoinCompliant,
     Regulation26FurtherWarrantIdentityLinked, Regulation26Compliant,
+    Regulation26Form34ContentCompliant, regulation26ValidForm34Content,
     regulation26ValidFurtherWarrantJoin, regulation26ValidFurtherWarrant,
     regulation26ValidFurtherWarrantSource]
 
@@ -35811,6 +35877,43 @@ example : Regulation26Compliant regulation26DestroyedExistingWarrant := by
 
 
 
+
+/-! Regulation 26 Form 34: field-level and conditional-content regressions. -/
+
+example : Regulation26Form34ContentCompliant regulation26ValidForm34Content := by
+  simp [Regulation26Form34ContentCompliant, regulation26ValidForm34Content]
+
+example : ¬ Regulation26Form34ContentCompliant
+    { regulation26ValidForm34Content with
+      complainantWorkAddressRecorded := False } := by
+  simp [Regulation26Form34ContentCompliant, regulation26ValidForm34Content]
+
+example : ¬ Regulation26Form34ContentCompliant
+    { regulation26ValidForm34Content with
+      answerAboutConscienceRecorded := False } := by
+  simp [Regulation26Form34ContentCompliant, regulation26ValidForm34Content]
+
+example : Regulation26Form34ContentCompliant
+    { regulation26ValidForm34Content with
+      existingWarrantDisposition := .lost
+      lostOrDestroyedCircumstancesRecorded := True } := by
+  simp [Regulation26Form34ContentCompliant, regulation26ValidForm34Content]
+
+example : ¬ Regulation26Form34ContentCompliant
+    { regulation26ValidForm34Content with
+      existingWarrantDisposition := .destroyed
+      lostOrDestroyedCircumstancesRecorded := False } := by
+  simp [Regulation26Form34ContentCompliant, regulation26ValidForm34Content]
+
+example : ¬ Regulation26FurtherWarrantJoinCompliant
+    { regulation26ValidFurtherWarrantJoin with
+      warrant := { regulation26ValidFurtherWarrantJoin.warrant with
+        form34Content := { regulation26ValidForm34Content with
+          respondentIdentity := 999 } } } := by
+  simp [Regulation26FurtherWarrantJoinCompliant,
+    Regulation26FurtherWarrantIdentityLinked, Regulation26Compliant,
+    Regulation26Form34ContentCompliant, regulation26ValidForm34Content,
+    regulation26ValidFurtherWarrantJoin, regulation26ValidFurtherWarrant]
 
 /-! ## Regulation 27 Form 35 breach report and police bundle regressions -/
 
