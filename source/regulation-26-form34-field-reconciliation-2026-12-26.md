@@ -1,0 +1,35 @@
+# Regulation 26 Form 34 field-level source reconciliation — 26 December 2026
+
+## Authority
+
+Government Gazette 48428, 14 April 2023, Domestic Violence Regulations, 2022:
+- Regulation 26(1)–(4), Gazette pp. 281–282.
+- Form 34, Gazette pp. 349–351.
+
+Official instrument: https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf
+
+## Field reconciliation
+
+| Form 34 source field / requirement | Lean representation |
+|---|---|
+| Court district, court location and application reference | Positive court and case identities in `Regulation26Form34Content`; the case identity is joined to the Regulation 26 identity packet. |
+| Complainant surname, full names, ID number/date of birth, home/temporary address, home/contact telephone, work address, work telephone and occupation | Separate required propositions in `Regulation26Form34Content`. |
+| Protection-order date, issuing court and respondent | Separate required propositions; protection-order identity is joined to the originating protection-order identity. |
+| Respondent surname, full names, ID number/date of birth, home address, home telephone, work address and work telephone | Separate required propositions; respondent identity is joined between Form 34 and the protection-order record. |
+| Request for second/further warrant for complainant's protection | `warrantRequiredForComplainantProtectionRecorded`. |
+| Existing warrant executed and cancelled, or lost/destroyed | Typed `Regulation26ExistingWarrantDisposition`; Form 34 content must agree with the top-level Regulation 26 disposition. |
+| Circumstances of loss/destruction | Required only for `.lost` or `.destroyed`; not imposed for `.executedAndCancelled`. |
+| Deponent signature and date | Separate required propositions. |
+| Commissioner questions and recorded answers: understanding; objection to oath; oath binding on conscience | Separate question/answer propositions for all three Form 34 Part B checks. |
+| Commissioner's acknowledgement; deponent signature/thumb print/mark in commissioner's presence; sworn/affirmed place and date | Separate required propositions. |
+| Commissioner full names, designation, appointment area and business address | Separate required propositions. |
+
+## Model boundaries
+
+The content model verifies that the prescribed information and certification fields are represented as completed. It does not establish that the answers are true, that the commissioner is legally qualified, that the oath/affirmation was validly administered, or that the affidavit satisfies every legal rule outside the stated Regulations and Form 34. Those remain evidential/legal-review matters.
+
+The typed content is joined to the Regulation 26 case, complainant, protection-order and respondent identities. The existing-warrant identity remains linked to the affidavit; the further-warrant identity remains linked to the repository, relevant-information capture, police bundle and complainant notification. Same-day capture, police submission and electronic complainant notification remain separately modelled under Regulation 26(4).
+
+## Verification
+
+Positive regressions cover the executed-and-cancelled branch and the lost branch with circumstances recorded. Negative regressions reject missing complainant work-address information, missing conscience-answer evidence, a lost/destroyed branch without circumstances, and a respondent identity substituted in Form 34. Exact-head CI is pending.
