@@ -35209,9 +35209,10 @@ example : Regulation24PartyServiceSourceEvidenceLinked
 /-- A matching zero-valued party identity is not valid source provenance. -/
 example : ¬ Regulation24PartyServiceSourceEvidenceLinked
     regulation24ValidPartyServiceJoin
-    { regulation24RespondentServiceSource with partyIdentity := 0
-      partyIdentityInNotice := 0
-      partyIdentityInServiceRecord := 0
+    { regulation24RespondentServiceSource with
+      partyIdentity := 0,
+      partyIdentityInNotice := 0,
+      partyIdentityInServiceRecord := 0,
       partyIdentityInReturn := 0 } := by
   simp [Regulation24PartyServiceSourceEvidenceLinked,
     Regulation24PartyServiceJoinCompliant,
@@ -35420,8 +35421,8 @@ zero-valued requester identity. -/
 example : ¬ Regulation24AlternativeServiceSourceEvidenceLinked
     regulation24ValidAlternativeJoin
     { regulation24ValidAlternativeSource with
-      serviceRequesterIdentity := 0
-      serviceRequesterIdentityInNotification := 0
+      serviceRequesterIdentity := 0,
+      serviceRequesterIdentityInNotification := 0,
       serviceRequesterIdentityInForm41 := 0 } := by
   simp [Regulation24AlternativeServiceSourceEvidenceLinked,
     Regulation24AlternativeServiceJoinCompliant,
