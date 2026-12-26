@@ -4323,7 +4323,11 @@ def Regulation36TransitionalActLinkedCompliant
         (match a.correspondingNewProvisionIdentity with
          | some provision => 0 < provision
          | none => False) ∧
-        a.treatedAsDoneUnderNewProvision))))
+        a.treatedAsDoneUnderNewProvision)) ∧
+     (¬ a.actCouldHaveBeenDoneUnderNewProvision →
+       (¬ a.correspondingProvisionExists ∧
+        a.correspondingNewProvisionIdentity = none ∧
+        ¬ a.treatedAsDoneUnderNewProvision)))
 
 
 /-- Regulation 37 commenced the 2022 Regulations on Gazette publication,
