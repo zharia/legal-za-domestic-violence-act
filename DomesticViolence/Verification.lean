@@ -36210,7 +36210,7 @@ example : ¬ Regulation27BreachReportJoinCompliant
         form35Content := { regulation27ValidForm35Content with
           breachedTermIdentity := 999 } } } := by
   simp [Regulation27BreachReportJoinCompliant, Regulation27Compliant,
-    Regulation27Form35ContentCompliant, Regulation27BreachIdentityLinked,
+    Regulation27Form35ContentCompliant, Regulation27BreachIdentityLinked, Regulation27Form35ContentCompliant,
     regulation27ValidBreachReportJoin, regulation27ValidPaperBreach,
     regulation27ValidForm35Content]
 
@@ -36223,7 +36223,7 @@ example : ¬ Regulation27BreachReportJoinCompliant
         caseIdentityInAffidavit := 0
         caseIdentityInPoliceReport := 0 } } := by
   simp [Regulation27BreachReportJoinCompliant, Regulation27Compliant,
-    Regulation27Form35ContentCompliant, Regulation27BreachIdentityLinked,
+    Regulation27Form35ContentCompliant, Regulation27BreachIdentityLinked, Regulation27Form35ContentCompliant,
     regulation27ValidBreachReportJoin, regulation27ValidPaperBreach,
     regulation27ValidForm35Content]
 
@@ -36234,7 +36234,7 @@ example : ¬ Regulation27BreachReportJoinCompliant
         warrantIdentityInWarrantRecord := 0
         warrantIdentityInPoliceBundle := 0 } } := by
   simp [Regulation27BreachReportJoinCompliant, Regulation27Compliant,
-    Regulation27Form35ContentCompliant, Regulation27BreachIdentityLinked,
+    Regulation27Form35ContentCompliant, Regulation27BreachIdentityLinked, Regulation27Form35ContentCompliant,
     regulation27ValidBreachReportJoin, regulation27ValidPaperBreach,
     regulation27ValidForm35Content]
 
@@ -36299,14 +36299,14 @@ def regulation27ValidElectronicBreachReportJoin : Regulation27BreachReportJoin :
 example : Regulation27BreachSourceEvidenceLinked
     regulation27ValidBreachReportJoin regulation27ValidBreachSource := by
   simp [Regulation27BreachSourceEvidenceLinked,
-    Regulation27BreachReportJoinCompliant, Regulation27BreachIdentityLinked,
+    Regulation27BreachReportJoinCompliant, Regulation27BreachIdentityLinked, Regulation27Form35ContentCompliant,
     Regulation27Compliant, regulation27ValidBreachReportJoin,
     regulation27ValidPaperBreach, regulation27ValidForm35Content, regulation27ValidBreachSource]
 
 example : Regulation27BreachSourceEvidenceLinked
     regulation27ValidElectronicBreachReportJoin regulation27ValidBreachSource := by
   simp [Regulation27BreachSourceEvidenceLinked,
-    Regulation27BreachReportJoinCompliant, Regulation27BreachIdentityLinked,
+    Regulation27BreachReportJoinCompliant, Regulation27BreachIdentityLinked, Regulation27Form35ContentCompliant,
     Regulation27Compliant, regulation27ValidElectronicBreachReportJoin,
     regulation27ValidElectronicBreach, regulation27ValidPaperBreach,
     regulation27ValidForm35Content,
@@ -36317,7 +36317,7 @@ example : ¬ Regulation27BreachSourceEvidenceLinked
     { regulation27ValidBreachSource with
       affidavitArtifactIdentityInPoliceReceipt := 999 } := by
   simp [Regulation27BreachSourceEvidenceLinked,
-    Regulation27BreachReportJoinCompliant, Regulation27BreachIdentityLinked,
+    Regulation27BreachReportJoinCompliant, Regulation27BreachIdentityLinked, Regulation27Form35ContentCompliant,
     Regulation27Compliant, regulation27ValidBreachReportJoin,
     regulation27ValidPaperBreach, regulation27ValidForm35Content, regulation27ValidBreachSource]
 
@@ -36327,7 +36327,7 @@ example : ¬ Regulation27BreachSourceEvidenceLinked
     regulation27ValidBreachReportJoin
     { regulation27ValidBreachSource with deponentIdentityInPoliceReceipt := 999 } := by
   simp [Regulation27BreachSourceEvidenceLinked,
-    Regulation27BreachReportJoinCompliant, Regulation27BreachIdentityLinked,
+    Regulation27BreachReportJoinCompliant, Regulation27BreachIdentityLinked, Regulation27Form35ContentCompliant,
     Regulation27Compliant, regulation27ValidBreachReportJoin,
     regulation27ValidPaperBreach, regulation27ValidForm35Content, regulation27ValidBreachSource]
 
@@ -36336,7 +36336,7 @@ example : ¬ Regulation27BreachSourceEvidenceLinked
     { regulation27ValidBreachSource with
       breachEventIdentityInPoliceReport := 999 } := by
   simp [Regulation27BreachSourceEvidenceLinked,
-    Regulation27BreachReportJoinCompliant, Regulation27BreachIdentityLinked,
+    Regulation27BreachReportJoinCompliant, Regulation27BreachIdentityLinked, Regulation27Form35ContentCompliant,
     Regulation27Compliant, regulation27ValidBreachReportJoin,
     regulation27ValidPaperBreach, regulation27ValidForm35Content, regulation27ValidBreachSource]
 
@@ -36345,7 +36345,7 @@ example : ¬ Regulation27BreachSourceEvidenceLinked
     { regulation27ValidBreachSource with
       protectionOrderArtifactIdentityInPoliceBundle := 999 } := by
   simp [Regulation27BreachSourceEvidenceLinked,
-    Regulation27BreachReportJoinCompliant, Regulation27BreachIdentityLinked,
+    Regulation27BreachReportJoinCompliant, Regulation27BreachIdentityLinked, Regulation27Form35ContentCompliant,
     Regulation27Compliant, regulation27ValidBreachReportJoin,
     regulation27ValidPaperBreach, regulation27ValidForm35Content, regulation27ValidBreachSource]
 
@@ -36354,7 +36354,7 @@ example : ¬ Regulation27BreachSourceEvidenceLinked
     { regulation27ValidBreachSource with
       warrantArtifactIdentityInPoliceBundle := 999 } := by
   simp [Regulation27BreachSourceEvidenceLinked,
-    Regulation27BreachReportJoinCompliant, Regulation27BreachIdentityLinked,
+    Regulation27BreachReportJoinCompliant, Regulation27BreachIdentityLinked, Regulation27Form35ContentCompliant,
     Regulation27Compliant, regulation27ValidBreachReportJoin,
     regulation27ValidPaperBreach, regulation27ValidForm35Content, regulation27ValidBreachSource]
 
@@ -36365,7 +36365,7 @@ example : ¬ Regulation27BreachSourceEvidenceLinked
     { regulation27ValidBreachSource with
       policeReceiptArtifactIdentityInRecord := 999 } := by
   simp [Regulation27BreachSourceEvidenceLinked,
-    Regulation27BreachReportJoinCompliant, Regulation27BreachIdentityLinked,
+    Regulation27BreachReportJoinCompliant, Regulation27BreachIdentityLinked, Regulation27Form35ContentCompliant,
     Regulation27Compliant, regulation27ValidBreachReportJoin,
     regulation27ValidPaperBreach, regulation27ValidForm35Content, regulation27ValidBreachSource]
 
@@ -36374,7 +36374,7 @@ example : ¬ Regulation27BreachSourceEvidenceLinked
     { regulation27ValidBreachSource with
       policeReceiptAuthenticityAssessmentRecorded := False } := by
   simp [Regulation27BreachSourceEvidenceLinked,
-    Regulation27BreachReportJoinCompliant, Regulation27BreachIdentityLinked,
+    Regulation27BreachReportJoinCompliant, Regulation27BreachIdentityLinked, Regulation27Form35ContentCompliant,
     Regulation27Compliant, regulation27ValidBreachReportJoin,
     regulation27ValidPaperBreach, regulation27ValidForm35Content, regulation27ValidBreachSource]
 
@@ -36382,7 +36382,7 @@ example : ¬ Regulation27BreachSourceEvidenceLinked
     regulation27ValidBreachReportJoin
     { regulation27ValidBreachSource with policeReceiptRecordIdentity := 0 } := by
   simp [Regulation27BreachSourceEvidenceLinked,
-    Regulation27BreachReportJoinCompliant, Regulation27BreachIdentityLinked,
+    Regulation27BreachReportJoinCompliant, Regulation27BreachIdentityLinked, Regulation27Form35ContentCompliant,
     Regulation27Compliant, regulation27ValidBreachReportJoin,
     regulation27ValidPaperBreach, regulation27ValidForm35Content, regulation27ValidBreachSource]
 
@@ -36391,7 +36391,7 @@ example : ¬ Regulation27BreachSourceEvidenceLinked
     { regulation27ValidBreachSource with
       policeReceiptSourceOriginRecorded := False } := by
   simp [Regulation27BreachSourceEvidenceLinked,
-    Regulation27BreachReportJoinCompliant, Regulation27BreachIdentityLinked,
+    Regulation27BreachReportJoinCompliant, Regulation27BreachIdentityLinked, Regulation27Form35ContentCompliant,
     Regulation27Compliant, regulation27ValidBreachReportJoin,
     regulation27ValidPaperBreach, regulation27ValidForm35Content, regulation27ValidBreachSource]
 
@@ -36400,14 +36400,14 @@ example : ¬ Regulation27BreachSourceEvidenceLinked
     { regulation27ValidBreachSource with
       warrantAuthenticityAssessmentRecorded := False } := by
   simp [Regulation27BreachSourceEvidenceLinked,
-    Regulation27BreachReportJoinCompliant, Regulation27BreachIdentityLinked,
+    Regulation27BreachReportJoinCompliant, Regulation27BreachIdentityLinked, Regulation27Form35ContentCompliant,
     Regulation27Compliant, regulation27ValidBreachReportJoin,
     regulation27ValidPaperBreach, regulation27ValidForm35Content, regulation27ValidBreachSource]
 
 example : Regulation27BreachReportJoinCompliant
     regulation27ValidBreachReportJoin := by
   simp [Regulation27BreachReportJoinCompliant,
-    Regulation27BreachIdentityLinked, Regulation27Compliant,
+    Regulation27BreachIdentityLinked, Regulation27Form35ContentCompliant, Regulation27Compliant,
     regulation27ValidBreachReportJoin, regulation27ValidPaperBreach]
 
 def regulation27WrongBreachedTerm : Regulation27BreachReportJoin :=
@@ -36420,7 +36420,7 @@ def regulation27WrongBreachedTerm : Regulation27BreachReportJoin :=
 example : ¬ Regulation27BreachReportJoinCompliant
     regulation27WrongBreachedTerm := by
   simp [Regulation27BreachReportJoinCompliant,
-    Regulation27BreachIdentityLinked, Regulation27Compliant,
+    Regulation27BreachIdentityLinked, Regulation27Form35ContentCompliant, Regulation27Compliant,
     regulation27WrongBreachedTerm, regulation27ValidBreachReportJoin,
     regulation27ValidPaperBreach]
 
@@ -36434,7 +36434,7 @@ def regulation27WrongWarrantInBundle : Regulation27BreachReportJoin :=
 example : ¬ Regulation27BreachReportJoinCompliant
     regulation27WrongWarrantInBundle := by
   simp [Regulation27BreachReportJoinCompliant,
-    Regulation27BreachIdentityLinked, Regulation27Compliant,
+    Regulation27BreachIdentityLinked, Regulation27Form35ContentCompliant, Regulation27Compliant,
     regulation27WrongWarrantInBundle, regulation27ValidBreachReportJoin,
     regulation27ValidPaperBreach]
 
