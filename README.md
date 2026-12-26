@@ -1738,3 +1738,6 @@ The complete delegated-instrument reconciliation has commenced at Regulation 1. 
 
 
 **Regulation 7 refinement:** the Form 6 model now requires actual submission to the clerk in addition to a valid form and channel; the versioned Form 6A route inherits this requirement. A regression rejects a completed but unsubmitted application. See the [source reconciliation](source/regulation-7-form6-submission-reconciliation-2026-12-26.md).
+
+
+**Verification:** Regulation 3's actor/recipient and exact-content refinement passed full CI on run [51946925359](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51946925359). Regulation 4 Form 2 submission, Regulation 6 Form 5 handover and Regulation 7 Form 6 submission refinements are in the next verification batch; a dependent-theorem projection correction has been committed, and exact-head CI is pending.
