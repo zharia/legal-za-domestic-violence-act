@@ -5111,7 +5111,7 @@ structure Regulation23InitialForm40EventEvidence where
   serverActor : Regulation32ServiceActor
   returnFiler : Regulation32ServiceActor
   authorityActor : Regulation32ServiceActor
-  serviceMode : Regulation32ServiceMode
+  serviceMode : RegulationServiceMode
   specialHandServiceDocument : Prop
   handServiceDeclared : Prop
   nonServiceDeclared : Prop
