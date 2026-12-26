@@ -21960,6 +21960,21 @@ example : Regulation36TransitionalActLinkedCompliant
 
 /-- A prior act that qualifies for transitional treatment cannot be silently
 omitted from the deemed-continuation rule. -/
+/-- If no corresponding provision exists and the prior act could not
+have been done under the new Regulations, no deemed-continuation record is
+invented. -/
+example : Regulation36TransitionalActLinkedCompliant
+    { regulation36PreservingTransitionFixture with
+      priorActCouldHaveBeenDoneUnderCorrespondingNewProvision := False
+      priorActTreatedAsDoneUnderNewProvision := False }
+    { regulation36TransitionalActFixture with
+      correspondingNewProvisionIdentity := none
+      correspondingProvisionExists := False
+      actCouldHaveBeenDoneUnderNewProvision := False
+      treatedAsDoneUnderNewProvision := False } := by
+  simp [Regulation36TransitionalActLinkedCompliant, Regulation36Compliant,
+    regulation36PreservingTransitionFixture, regulation36TransitionalActFixture]
+
 example : ¬ Regulation36TransitionalActLinkedCompliant
     regulation36PreservingTransitionFixture
     { regulation36TransitionalActFixture with
