@@ -8233,3 +8233,8 @@ The next inventory run showed that the Section 5B cross-regulation outcome fixtu
 ### Regulation 18 — Form 21 actual submission timestamp against Form 20 deadline — 26 December 2026
 
 Replaced reliance on the deadline assertion alone with an actual provider-affidavit submission date/time in the Regulation 18 event record. Compliance now compares the submitted timestamp to the Form 20 deadline date/time, allowing submission at the deadline minute but rejecting any later timestamp. The evidence assertion that the affidavit was submitted by the specified deadline remains necessary but cannot override a late timestamp. Added a negative regression for a filing one minute after the deadline. Exact-head CI pending; commits `73922047bcd7`, `886cf8269c25`, `9480a17c7df4`, `9d0d95222772`.
+
+
+### Regulation 32(13)–(14) — executable non-service routing regressions — 26 December 2026
+
+The semantic record `Regulation32NonServiceRoutingEvent` was present in `RegulationSemantics.lean`, but a repository audit found that its promised positive/negative regression set had not actually been added to `Verification.lean`. Added an integrated fixture with distinct service-event, return, clerk, requesting-party, destination-area and amended-document identities. Added a positive proof and negative proofs for: missing new service area, missing clerk signature beside the amendment, failure to contact the requesting party for new details, and a notice sent to the wrong recipient when service by all permitted means is impossible. This closes a verification gap in the previous progress note; it does not yet establish source completeness or exact-head CI success. Commit: `ea201466d75e41e30224f2f686533f9ee626fc94`. Exact-head workflow pending.
