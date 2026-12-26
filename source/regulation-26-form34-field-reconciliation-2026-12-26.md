@@ -43,3 +43,8 @@ Form 34's court identity is joined to the court identity in both the affidavit a
 ### Verification integration corrections
 
 The executable inventory identified two old direct `Regulation26FurtherWarrant`/`Regulation27BreachAffidavit` examples that needed the new typed content fields. Those literals now include the positive Form 34/Form 35 content fixtures. The Regulation 26 lost/destroyed examples now change both the outer disposition and Form 34's disposition/circumstances together, preserving the conditional Form 34 semantics. The relevant proof scripts now unfold the content predicate. Corrected exact-head CI pending.
+
+
+### Conditional-field precision
+
+The Form 34 loss/destruction narrative is an implication, not an exclusive branch. It is required for a lost or destroyed existing warrant; the executed-and-cancelled branch is not required to omit any additional circumstances. A positive regression covers additional circumstances on the executed branch, while a negative regression still rejects omission on the destroyed branch.
