@@ -6847,4 +6847,33 @@ def Regulation32NonServiceRoutingCompliant
     (n.clerkImmediatelyNotifiesPersonRequiringService ∧
      n.notificationRecipientIdentity = n.personRequiringServiceIdentity))
 
+
+/-! ## Regulation 32(17) — amended-document capture and system-record join
+
+Regulation 32(17)(b) applies to every amended document: capture the amendment,
+update ICMS and update the relevant integrated-repository information.
+Subregulation (17)(a) adds the specific repository-capture requirement where
+the amended document is listed in regulation 9(1). -/
+
+structure Regulation32AmendedDocumentEvent where
+  serviceEventIdentity : Nat
+  amendedDocumentIdentity : Nat
+  amendedDocumentExists : Prop
+  amendedDocumentListedInRegulation9 : Prop
+  amendedDocumentCaptured : Prop
+  icmsInformationUpdated : Prop
+  repositoryInformationUpdated : Prop
+  listedDocumentCapturedInIntegratedRepository : Prop
+
+def Regulation32AmendedDocumentEventCompliant
+    (a : Regulation32AmendedDocumentEvent) : Prop :=
+  (a.amendedDocumentExists →
+    (0 < a.serviceEventIdentity ∧
+     0 < a.amendedDocumentIdentity ∧
+     a.amendedDocumentCaptured ∧
+     a.icmsInformationUpdated ∧
+     a.repositoryInformationUpdated)) ∧
+  (a.amendedDocumentExists ∧ a.amendedDocumentListedInRegulation9 →
+    a.listedDocumentCapturedInIntegratedRepository)
+
 end DomesticViolenceAct
