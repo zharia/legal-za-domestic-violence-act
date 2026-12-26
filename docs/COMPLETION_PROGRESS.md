@@ -8627,3 +8627,12 @@ Added positive coverage for the executed-and-cancelled and lost branches, plus n
 The Form 34 content identity join has been extended to bind the court identity to both the affidavit and the protection-order record, and the respondent identity to both the affidavit and protection-order record. The source-evidence predicate now checks these same court/respondent identities, rather than treating Form 34's respondent particulars as unlinked text. Negative regressions reject substituted respondent and court identities in the protection-order source record.
 
 The first CI attempt exposed a misplaced source predicate insertion into the Regulation 25 source-evidence definition; this was corrected and the subsequent Lean build passed. A later refinement added the court/respondent source joins and is awaiting its own exact-head executable inventory. See `source/regulation-26-form34-field-reconciliation-2026-12-26.md`.
+
+
+## 26 December 2026 — Regulation 27 Form 35 field-level formalisation
+
+Added typed `Regulation27Form35Content` and integrated it into the Form 35 affidavit predicate. The model now records the separate complainant and respondent particulars, protection-order date/court, breach dates and places, exact breached term, full manner/extent details, deponent signature/date and each Part B commissioner question/answer and attestation field. The Form 35 identity keys for complainant, respondent, protection order, breached term, breach event and destination police station are joined to the existing police-report identity packet.
+
+Positive coverage and negative regressions reject missing complainant work-address data, missing full breach details, missing oath/conscience answer and a substituted breached-term identity. The existing conditional treatment of reasons for believing harm may be suffered remains intact: reasons are required only where they exist. The existing paper/electronic police-bundle distinction is unchanged.
+
+CI exposed two implementation defects during this increment: a declaration-order problem in the new Reg 26 comment placement, and a Reg 27 regression placed before the fixture it referenced. Both were corrected; the corrected source is in a fresh exact-head workflow. Exact-head full verification remains pending for the combined Reg 26/27 additions.
