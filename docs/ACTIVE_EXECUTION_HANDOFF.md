@@ -1817,3 +1817,6 @@ Regulation 29 Form 37 field audit now explicitly records six recipient contact c
 Form 38 CI correction: failed runs `51937516473` and `51937810430` identified a stale respondent-address test using the removed unconditional field. Corrected the test to the availability-conditioned field pair; exact-head CI `51938122180` queued at `54ab065fcbd46675bd9f0222f10300af45ce97e4`. Do not mark Form 38 accepted until that run passes.
 
 Regulation 31 Form 39 now explicitly models both parties' ID/DOB, original-order issuing court and court-order place, with negative regressions. Source note `source/regulation-31-form39-party-order-reconciliation-2026-12-26.md`; exact-head CI `51938337876` queued at `24ef7965edf37dce6494ff0c85127b04fc2a34e5`.
+
+
+**Accepted:** Regulation 30 Form 38 field-level model passed exact-head full CI `51938122180` at `54ab065fcbd46675bd9f0222f10300af45ce97e4`. Regulation 31 Form 39 party/order particulars passed exact-head full CI `51938337876` at `24ef7965edf37dce6494ff0c85127b04fc2a34e5`. Next increment: Form 40 / Regulation 32 return-of-service field-level and source-provenance reconciliation; preserve conditional route semantics and do not conflate transmission attempt with successful delivery.
