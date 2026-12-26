@@ -99,3 +99,8 @@ The Form 35 commissioner address field is named `commissionerBusinessAddressReco
 ### Identity-join proof correction
 
 The positive Regulation 27 report-join proof now unfolds the shared Form 35 content fixture as well as the field-compliance predicate. This discharges the complainant, respondent, protection-order, breached-term, breach-event and police-station identity equalities against the packet. No model requirement changed.
+
+
+### Electronic-bundle proof integration
+
+The electronic-bundle compliance example now unfolds the typed Form 35 content predicate after applying the electronic delivery-mode record update. This keeps the same prescribed Form 35 fields mandatory in both paper and electronic paths.
