@@ -3727,3 +3727,9 @@ Add a source-evidence layer that separately identifies the Form 34 affidavit and
 
 - [x] Add source-linked refused-extension Form 19/Form 22 scenario; ensure refusal does not grant an extension.
 - [ ] Exact-head CI for `f08faf9aeab90fb4d7d09b3164a9677411fc633d`.
+
+
+- [x] Add source-linked granted-cancellation Form 19/Form 22 scenario.
+- [x] Add source-linked refused-cancellation Form 19/Form 22 scenario.
+- [x] Cover all four source-linked Form 19/Form 22 outcomes: extension granted/refused and cancellation granted/refused.
+- [ ] Exact-head CI for `72671015ee93e0ff7cd050d6be9f79a52a20f812`.
