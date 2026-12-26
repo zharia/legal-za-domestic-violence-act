@@ -8834,3 +8834,13 @@ Extended the model beyond a single illustrative appeal/review row. Added `Regula
 ### Regulation 33 finite-register proof correction — 27 December 2026
 
 The first collection predicate used a nonexistent `List.Forall` constant in the pinned Lean 4.19 environment. The predicate has been corrected to an explicit membership-guarded universal quantification, retaining non-emptiness, per-entry compliance, common clerk ownership and notice-identity uniqueness. The initial failures are preserved in Actions runs 52016121478 and 52016185453; they were caused by that API-name error, not by a weakened predicate. Corrected code head `8dab147ef8feee3386d16bf2ad906e77a07f547f` has passed the pinned Lean build and is undergoing executable model inventory in run 52016394832.
+
+
+### Regulation 33 finite register collection accepted — 27 December 2026
+
+The collection-level Regulation 33 model, including non-empty finite register, per-entry compliance, common clerk ownership and unique notice identity, passed pinned Lean build, proof-hole scan and executable model inventory at code head `8dab147ef8feee3386d16bf2ad906e77a07f547f` in [CI run 52016394832](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52016394832).
+
+
+## 27 December 2026 — Regulation 34 conditional State-payment order provenance
+
+Tightened the discretionary State-payment branch. A canonical court-order identity is now required if, and only if, a Regulation 34(1) financial-assistance order is made; a no-order decision cannot carry a phantom order identity. Source evidence for an actual order requires three distinct artifacts for the court order, service-cost evidence and means proof. Where no order is made, all order-specific document/artifact/court-record identities and order authenticity/match assertions must be absent/false. Added negative regressions for reusing the cost-evidence artifact as the court-order artifact, orphan court-order artifact on the no-order branch, and a court-order identity on a no-order decision. Existing positive order and no-order fixtures remain the control cases. This does not turn the discretionary power into a duty, nor does it require cost/means evidence to be absent merely because the court declines an order. Exact-head CI pending.
