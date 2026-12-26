@@ -3203,3 +3203,6 @@ s 5B(11)(a) Form 19/Form 22 source-linked decision coverage now includes all fou
 
 
 s 5B(11)(a): source-linked Form 19/Form 22 scenarios now cover all four decision outcomes. Verification remains open after CI exposed outcome-join pairing and missing-reasons defects in unsuccessful Form 22 fixtures. Corrected join head `072d9bd4e8efdcd132b45f469d36bc122fb41535` (run `51870821616`); added negative unreasoned-refusal test at `fc3434f8188925e5fce1cdf4f6ae7d3f75a7ceaf`. Neither increment is accepted pending exact-head CI.
+
+
+s 5B(11)(a) Form 19/Form 22 source-linked four-outcome matrix accepted by exact-head full CI `51871276907` (`76e2412b31caf4f2e5ae22130c2b435ad13198c5`), including the negative unreasoned-Form-22-refusal regression. Response-clock consequence increment is separately pending CI `51871488544`.
