@@ -3779,3 +3779,6 @@ Add a source-evidence layer that separately identifies the Form 34 affidavit and
 - [x] Preserve source-origin and authenticity-assessment propositions separately for each instrument.
 - [x] Add positive source-link and negative Form 25/Form 26 artifact-substitution regressions.
 - [ ] Exact-head CI for `e8d67319c598a97a5e921ea75a5f2232cf9a5e4c`.
+
+
+- [x] Exact-head full CI for s 5B(11)(b) Form 24/Form 26 cross-route and same-parent substitution tests: `51872038073` passed at `e9e7ab7f597d5273616e509aea2fda6007814b18`.
