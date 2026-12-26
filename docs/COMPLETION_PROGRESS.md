@@ -8330,3 +8330,8 @@ The Form 41 typed request record contained an unused `courtDeterminedMannerReque
 ### Form 41 source reconciliation — both prescribed manner-request branches — 26 December 2026
 
 A deeper reading of Form 41 exposed that the field previously called `courtDeterminedMannerRequested` was not extraneous after all: paragraph (a) lets the requester propose a manner and give reasons why it will succeed; paragraph (b) lets the requester ask for a manner or form which the court determines appropriate. The earlier schema cleanup removed this field prematurely. Restored it with correct semantics and changed `proposedMannerIdentity` to an optional identity. Compliance now requires either (i) an identified proposed manner with reasons for likely success, or (ii) an explicit request for the court to determine the appropriate manner. Added positive coverage for the court-determined branch and negative coverage for a proposed method without reasons and for leaving both branches blank. Commits: `ca4ae3050fb9481a59fb715cb5c2eabac2a6fd05`, `b1f51a73a239a1d4c9ab6bba6e2871a556990766`. Exact-head CI pending.
+
+
+### Form 42 signature field precision — 26 December 2026
+
+A source-to-form check found that the typed Form 42 record called its execution field `magistrateIdentityRecorded`, whereas the Gazette form supplies a magistrate signature line and a date line. Renamed the field to `magistrateSignatureRecorded` and added a negative regression rejecting an unsigned Form 42. This avoids substituting identity knowledge for the prescribed act of signing. Commits: `0db1dde914eef6622116f069c22bc9cd9d2c1fbe`, `8e7be0abc47388217c0b0842ab192cf4bf0a7956`. Exact-head CI pending.
