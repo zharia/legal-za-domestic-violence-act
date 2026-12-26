@@ -36798,7 +36798,7 @@ example : Regulation24PartialServiceAndAlternativeSourceLinked
     cases hIdentity
     have hServiceCopy := hService
     rcases hService with ⟨_, _, _, _, hOccurred, hNotNonService, _⟩
-    exact ⟨hServiceCopy, hOccurred, hNotNonService, by rfl, by rfl, by decide⟩
+    exact ⟨hServiceCopy, hOccurred, hNotNonService, by rfl, by rfl, by decide, by decide⟩
   · intro evidence hIdentity
     cases hIdentity
     exact ⟨regulation24ValidComplainantServiceJoin, rfl, hServiceSource⟩
@@ -36872,6 +36872,40 @@ example : ¬ Regulation24PartialServiceAndAlternativeSourceLinked
     regulation24Extended, regulation24DischargeOnly, regulation24NoChange,
     regulation24PartialServiceCaptureTiming]
 
+
+/-- Distinct numeric party IDs are insufficient if both branches
+claim the same recipient role. -/
+example : ¬ Regulation24PartialServiceAndAlternativeSourceLinked
+    regulation24ValidAlternativeJoin
+    (some { regulation24ValidComplainantServiceJoin with recipient := .respondent })
+    (some regulation24ComplainantServiceSource)
+    regulation24PartialServiceCaptureTiming
+    (some regulation24ValidAlternativeSource) := by
+  simp [Regulation24PartialServiceAndAlternativeSourceLinked,
+    Regulation24AlternativeServiceTimingAndSourceLinked,
+    Regulation24Subreg45CaptureTimingCompliant,
+    Regulation24AlternativeServiceSourceEvidenceLinked,
+    Regulation24AlternativeServiceJoinCompliant,
+    Regulation24AlternativeServiceIdentityLinked,
+    Regulation24PartyServiceSourceEvidenceLinked,
+    Regulation24PartyServiceJoinCompliant,
+    Regulation24PartyServiceIdentityLinked,
+    Regulation24Compliant, Regulation24FormsRequired,
+    Regulation32Compliant, Regulation32AuthorityCompliant,
+    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
+    LikelihoodAssessment.ServiceRequesterDetermined,
+    IsRegulation32HandServiceActor, regulation24ValidAlternativeJoin,
+    regulation24ValidAlternativeNotice, regulation24Extended,
+    regulation24DischargeOnly, regulation24NoChange,
+    regulation24ValidAlternativeFacts,
+    regulation23ValidAlternativeNonServiceReturn,
+    regulation23ValidAlternativeNonServiceFacts,
+    regulation11To32ValidInPersonJoin,
+    regulation24ValidAlternativeSource,
+    regulation24ValidComplainantServiceJoin,
+    regulation24ComplainantServiceSource,
+    regulation24PartialServiceCaptureTiming]
 
 end DomesticViolenceAct
 
