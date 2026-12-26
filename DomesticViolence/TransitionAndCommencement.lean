@@ -47,35 +47,41 @@ theorem section21_saved_matter_classes_are_distinct :
 structure Section21TransitionSavingsFacts where
   matter : Section21SavedMatter
   madeInstitutedOrGrantedUnderPreventionFamilyViolenceAct : Prop
+  /-- Retained contextual fact; not an express s 21(2) trigger. -/
   pendingAtCommencementOfDomesticViolenceAct : Prop
   deemedMadeInstitutedOrGrantedUnderDomesticViolenceAct : Prop
 
-/-- The deeming rule applies to each of the three enumerated classes only
-when the matter was made, instituted or granted under the predecessor Act. -/
+/-- Text-level s 21(2) rule: any matter made, instituted or granted
+under one of the repealed predecessor-Act provisions is deemed to have been
+made, instituted or granted under the DVA. The enacted subsection does not
+state a pending-at-commencement condition; that fact remains available as
+contextual evidence, not as an extra statutory trigger. -/
 def Section21TransitionSavingsRule (f : Section21TransitionSavingsFacts) : Prop :=
-  (f.madeInstitutedOrGrantedUnderPreventionFamilyViolenceAct ∧
-    f.pendingAtCommencementOfDomesticViolenceAct) →
+  f.madeInstitutedOrGrantedUnderPreventionFamilyViolenceAct →
     f.deemedMadeInstitutedOrGrantedUnderDomesticViolenceAct
 
-theorem section21_savings_requires_predecessor_origin_and_pending_at_commencement
+theorem section21_savings_requires_predecessor_origin
     (f : Section21TransitionSavingsFacts) (h : Section21TransitionSavingsRule f)
-    (hOrigin : f.madeInstitutedOrGrantedUnderPreventionFamilyViolenceAct)
-    (hPending : f.pendingAtCommencementOfDomesticViolenceAct) :
+    (hOrigin : f.madeInstitutedOrGrantedUnderPreventionFamilyViolenceAct) :
     f.deemedMadeInstitutedOrGrantedUnderDomesticViolenceAct :=
-  h ⟨hOrigin, hPending⟩
+  h hOrigin
 
 theorem section21_savings_does_not_deem_unrelated_matter
     (f : Section21TransitionSavingsFacts)
     (hNotOrigin :
       ¬ f.madeInstitutedOrGrantedUnderPreventionFamilyViolenceAct) :
     Section21TransitionSavingsRule f :=
-  fun hOriginAndPending => False.elim (hNotOrigin hOriginAndPending.1)
+  fun hOrigin => False.elim (hNotOrigin hOrigin)
 
-theorem section21_savings_does_not_deem_matter_not_pending_at_commencement
+/-- Pending status is retained as contextual evidence but is not an
+additional prerequisite in the text-level s 21(2) predicate. -/
+theorem section21_savings_does_not_add_pending_condition
     (f : Section21TransitionSavingsFacts)
-    (hNotPending : ¬ f.pendingAtCommencementOfDomesticViolenceAct) :
-    Section21TransitionSavingsRule f :=
-  fun hOriginAndPending => False.elim (hNotPending hOriginAndPending.2)
+    (h : Section21TransitionSavingsRule f)
+    (hOrigin : f.madeInstitutedOrGrantedUnderPreventionFamilyViolenceAct)
+    (_hNotPending : ¬ f.pendingAtCommencementOfDomesticViolenceAct) :
+    f.deemedMadeInstitutedOrGrantedUnderDomesticViolenceAct :=
+  h hOrigin
 
 /-- Section 22's short title is fixed by the Act. -/
 def section22ShortTitle : String := "Domestic Violence Act, 1998"
