@@ -13834,6 +13834,77 @@ example : ¬ Regulation32PoliceAssistanceCompliant
   simp [Regulation32PoliceAssistanceCompliant,
     regulation32PoliceAssistanceFixture, IsRegulation32HandServiceActor]
 
+
+/-! Regulation 1 — definitions, original-document effect and interpretation. -/
+
+example : Regulation1ActName = "Domestic Violence Act, 1998" := rfl
+example : Regulation1ActNumber = 116 := rfl
+example : Regulation1ICMSMeaning = "integrated case management system" := rfl
+example : Regulation1OfficialLanguages.length = 11 := by decide
+
+example : Regulation1OfficialLanguages =
+    [.sepedi, .sesotho, .setswana, .siSwati, .tshivenda, .xitsonga,
+     .afrikaans, .english, .isiNdebele, .isiXhosa, .isiZulu] := rfl
+
+example : Regulation1OlderPersonAgeThreshold .male = 65 := rfl
+example : Regulation1OlderPersonAgeThreshold .female = 60 := rfl
+example : ¬ Regulation1IsOlderPerson .male 64 := by decide
+example : Regulation1IsOlderPerson .male 65 := by decide
+example : ¬ Regulation1IsOlderPerson .female 59 := by decide
+example : Regulation1IsOlderPerson .female 60 := by decide
+
+example (origin : Regulation1DocumentOrigin) :
+    Regulation1DocumentIsOriginal origin := by
+  trivial
+
+def regulation1ElectronicOathFixture : Regulation1ElectronicOathProcedure :=
+  { documentRequiresOathOrAffirmation := True
+    documentSubmittedElectronicallyOrPortal := True
+    audioVisualOathUsed := True
+    clerkAdministersOathOrAffirmationByAudioVisual := True
+    documentSignedBeforeOathOrAffirmation := True }
+
+example : Regulation1ElectronicOathCompliant
+    regulation1ElectronicOathFixture := by
+  simp [Regulation1ElectronicOathCompliant, regulation1ElectronicOathFixture]
+
+example : Regulation1ElectronicOathCompliant
+    { regulation1ElectronicOathFixture with audioVisualOathUsed := False } := by
+  simp [Regulation1ElectronicOathCompliant, regulation1ElectronicOathFixture]
+
+example : ¬ Regulation1ElectronicOathCompliant
+    { regulation1ElectronicOathFixture with
+      documentSignedBeforeOathOrAffirmation := False } := by
+  simp [Regulation1ElectronicOathCompliant, regulation1ElectronicOathFixture]
+
+def regulation1OnlinePortalFixture : Regulation1OnlinePortalCharacteristics :=
+  { webBasedPlatform := True
+    speciallyDesignedForDomesticViolenceAccess := True
+    complainantCanApplyForProtectionOrder := True
+    anyPersonCanAccessRelatedInformation := True
+    relatedDocumentsAccessible := True }
+
+example : Regulation1OnlinePortalCompliant regulation1OnlinePortalFixture := by
+  simp [Regulation1OnlinePortalCompliant, regulation1OnlinePortalFixture]
+
+example : ¬ Regulation1OnlinePortalCompliant
+    { regulation1OnlinePortalFixture with relatedDocumentsAccessible := False } := by
+  simp [Regulation1OnlinePortalCompliant, regulation1OnlinePortalFixture]
+
+def regulation1SocialMediaFixture : Regulation1SocialMediaCharacteristics :=
+  { onlineTechnologyToolOrForm := True
+    electronicCommunicationViaInternet := True
+    usersCreateOnlineCommunities := True
+    usersShareInformationIdeasMessagesOrContent := True }
+
+example : Regulation1SocialMediaCompliant regulation1SocialMediaFixture := by
+  simp [Regulation1SocialMediaCompliant, regulation1SocialMediaFixture]
+
+example : ¬ Regulation1SocialMediaCompliant
+    { regulation1SocialMediaFixture with
+      usersCreateOnlineCommunities := False } := by
+  simp [Regulation1SocialMediaCompliant, regulation1SocialMediaFixture]
+
 end DomesticViolenceAct
 
 
