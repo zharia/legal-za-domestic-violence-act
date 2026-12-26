@@ -30246,6 +30246,37 @@ example : ¬ Regulation18To32ServiceJoinCompliant
     Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
     IsRegulation32HandServiceActor, regulation11To32ValidInPersonJoin]
 
+/-- A Form 20 cancellation request must carry the same cancellation
+ground as the underlying Form 19 application. -/
+def regulation18CancellationGroundMismatch : Regulation18To32ServiceJoin :=
+  { regulation18To32ValidInPersonJoin with
+    application := regulation17ValidCancellationJoin
+    additionalEvidence := {
+      regulation18ValidAdditionalEvidence with
+      requestRelief := .cancellation
+      form20Content := {
+        regulation18ValidAdditionalEvidence.form20Content with
+        requestedRelief := .cancellation
+        cancellationGround := some .noServiceToComplainant
+      }
+    } }
+
+example : ¬ Regulation18To32ServiceJoinCompliant
+    regulation18CancellationGroundMismatch := by
+  simp [Regulation18To32ServiceJoinCompliant, Regulation18Compliant,
+    Regulation18Form20ContentCompliant, Regulation18Form21ContentCompliant,
+    Regulation18To32IdentityLinked, regulation18CancellationGroundMismatch,
+    regulation18To32ValidInPersonJoin, regulation18ValidAdditionalEvidence,
+    regulation17ValidCancellationJoin, regulation17ValidForm19CancellationContent,
+    regulation17ValidExtensionJoin, regulation17ValidProviderApplication,
+    Regulation17FilingJoinCompliant, Regulation17Compliant,
+    Regulation17Form19ContentCompliant, Regulation17FilingIdentityLinked,
+    regulation17ValidForm19ExtensionContent, regulation15ClerkHandAuthority,
+    Regulation32Compliant, Regulation32AuthorityCompliant,
+    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
+    IsRegulation32HandServiceActor, regulation11To32ValidInPersonJoin]
+
 def regulation18To32ValidElectronicJoin : Regulation18To32ServiceJoin :=
   { regulation18To32ValidInPersonJoin with
       serviceMode := .electronic
