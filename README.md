@@ -1703,3 +1703,6 @@ The expanded Form 40 fields (including recipient age, conditional relationship a
 
 
 Regulation 32(13)–(14) non-service routing and immediate-notice modelling passed full CI, including model inventory, on run [51941323999](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51941323999). The Gazette-based correction to the Regulation 32(1) actor list is undergoing its own verification; see the [completion ledger](docs/COMPLETION_PROGRESS.md).
+
+
+Regulation 32(17) now has an event-linked amended-document model: all amendments require capture and ICMS/repository information updates, while Regulation 9(1)-listed amendments additionally require repository capture. Positive and negative regressions are in place; exact-head CI is pending. See the [completion ledger](docs/COMPLETION_PROGRESS.md).
