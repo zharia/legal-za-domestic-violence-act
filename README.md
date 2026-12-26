@@ -1812,3 +1812,6 @@ The Form 40 non-service return is now explicitly joined to the subsequent Form 4
 ### Regulation 32(9) — filing deadline provenance
 
 The 24-hour return-filing clock now uses the timestamp from the originating Form 40 service/attempt event. The filing record cannot substitute a separate start time while retaining the same event identifier. Minute-resolution boundary tests remain in place; “as soon as possible” is preserved as a separate evaluative requirement rather than assigned an invented numerical threshold. Exact-head verification status is tracked in [the completion ledger](docs/COMPLETION_PROGRESS.md).
+
+
+**Regulation 32(8) refinement:** non-service Form 40 returns now require concrete attempt evidence joined to the same service event, document and intended recipient. Negative regressions reject missing attempt records and substituted event/document/recipient identities. The model records attempt descriptions and outcomes without inventing a statutory minimum number or sequence of attempts. Exact-head verification is tracked in [the completion ledger](docs/COMPLETION_PROGRESS.md).
