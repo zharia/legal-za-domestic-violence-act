@@ -8735,3 +8735,8 @@ Clarified the two separate triggers: Regulation 24(4) requires Forms 40/41 whene
 ### Exact-head verification — 26 December 2026
 
 The Regulation 24 source-provenance guards, zero-identity/empty-reference regressions, and partial-service recipient-role continuity passed the pinned Lean build and executable model inventory in [run 52001046100](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52001046100), code head `6b205c56578db01da7a47686f8dde6e725a88e30`. Later commits in this documentation tranche only update the source-unit ledger and progress records; no Lean source changed after the verified code head.
+
+
+## 26 December 2026 — Regulation 23 complainant alternative-service and provenance
+
+Expanded the Regulation 23 alternative-service model from a respondent-only fixture to both statutory service bundles. The complainant route now requires the clerk as initial service actor and models the certified final-order copy plus original warrant. Added a conditional warrant identity to the alternative-service link: no warrant for the respondent-original-order branch; a positive, matching warrant identity for the complainant bundle. Added source provenance for Form 40, Form 41, Form 42 and immediate requester notification, including distinct document/artifact identities, court/case-record matching, source-origin/authenticity assertions and cross-document identity continuity. Positive fixtures cover both bundles; negative tests cover wrong actor, substituted/missing warrant identity, missing Form 42 authenticity assessment and existing Form 41/requester mismatches. Exact-head CI pending.
