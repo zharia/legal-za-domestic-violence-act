@@ -13932,6 +13932,37 @@ example : Regulation3Compliant
       informsOfOnlineApplicationOptionAndAccess := False } := by
   simp [Regulation3Compliant, regulation3ExplanationFixture]
 
+/-! Regulation 6(2) — Form 5 notice handover. -/
+
+def regulation6ListAndNoticeFixture : Regulation6ListAndNotice :=
+  { listCorrespondsSubstantiallyWithForm4 := True
+    listPublishedOnHealthJusticeAndSocialDevelopmentWebsites := True
+    listGivenByHandOrElectronically := True
+    recipientOrRepresentativeDirectedToAccessLocation := True
+    reasonablyPossibleToProvideChosenOfficialLanguage := True
+    listProvidedInChosenOfficialLanguage := True
+    noticeHandedToComplainant := True
+    noticeCorrespondsSubstantiallyWithForm5 := True
+    listAndNoticeAccessibleOnJusticeWebsite := True
+    relevantDepartmentWebsiteAddressIncluded := True }
+
+example : Regulation6Compliant regulation6ListAndNoticeFixture := by
+  simp [Regulation6Compliant, regulation6ListAndNoticeFixture]
+
+/-- A Form 5 notice that corresponds substantially with the prescribed form
+is still deficient if it is not handed to the complainant. -/
+example : ¬ Regulation6Compliant
+    { regulation6ListAndNoticeFixture with
+      noticeHandedToComplainant := False } := by
+  simp [Regulation6Compliant, regulation6ListAndNoticeFixture]
+
+/-- The chosen-language duty remains conditional on reasonable possibility. -/
+example : Regulation6Compliant
+    { regulation6ListAndNoticeFixture with
+      reasonablyPossibleToProvideChosenOfficialLanguage := False
+      listProvidedInChosenOfficialLanguage := False } := by
+  simp [Regulation6Compliant, regulation6ListAndNoticeFixture]
+
 /-! Regulation 1 — definitions, original-document effect and interpretation. -/
 
 example : Regulation1ActName = "Domestic Violence Act, 1998" := rfl
