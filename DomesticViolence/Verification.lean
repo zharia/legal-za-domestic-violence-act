@@ -30358,6 +30358,12 @@ def regulation19ValidProviderOutcome : Regulation19ProviderOutcome :=
     outcomeServedOnProviderByHandOrElectronically := True
     outcomeAndReturnCapturedOnICMSAndRepository := True }
 
+/-- Form 22's clerk completion block includes the clerk's Persal number. -/
+example : ¬ Regulation19Form22ContentCompliant
+    { regulation19ValidProviderOutcome.form22Content with
+      clerkPersalNumberRecorded := False } := by
+  simp [Regulation19Form22ContentCompliant, regulation19ValidProviderOutcome]
+
 def regulation19To32ValidInPersonJoin : Regulation19To32ServiceJoin :=
   { application := regulation17ValidExtensionJoin
     outcome := regulation19ValidProviderOutcome
