@@ -125,3 +125,8 @@ Form 41's requester capacity is now checked against the positive applicant/respo
 ## 26 December 2026 — retained evidence artifact identities and provenance
 
 The return-filing record now identifies each retained artifact rather than relying solely on Boolean retention flags. Electronic filing requires positive identities for filing proof and delivery report; all channels require an identified retained return. The event join binds filing proof to the filing event, delivery report to the service event and the retained return to the return event. Negative regressions independently reject missing artifacts and mismatched source-event identities. Exact-head full CI passed on commit `04ae99c857f224809ca63693b872f04cb0cd47d7` (run [51983315496](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51983315496)), including the executable model inventory.
+
+
+## 26 December 2026 — minute-precise Regulation 32(9) deadline
+
+The 24-hour filing limit is now represented at minute resolution, with an inclusive 1,440-minute bound from the service/attempt time. Regressions establish acceptance at the exact boundary, rejection one minute late, and rejection of a filing time preceding service/attempt. This removes the rounding ambiguity inherent in the earlier hour-serial model. Exact-head CI pending.
