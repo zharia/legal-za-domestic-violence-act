@@ -3194,3 +3194,6 @@ Regulation 21 publication/distribution provenance accepted by `51867081738` and 
 
 
 s 5B(11)(a) Form 19/Form 22 source-link negative regressions passed `51867929774`. Added identity-level coverage for refused extension, granted cancellation and refused cancellation, with application-kind/outcome mismatch rejection; exact-head CI pending.
+
+
+s 5B(11)(a) now has a source-linked Form 19/Form 22 refused-extension scenario; refusal does not activate an extended response period. Exact-head CI pending.
