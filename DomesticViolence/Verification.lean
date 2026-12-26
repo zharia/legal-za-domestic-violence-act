@@ -14189,6 +14189,24 @@ example : ¬ Regulation32NonServiceRoutingCompliant
     regulation32NonServiceRoutingFixture]
 
 
+
+
+/-- A server's typed actor and SAPS-membership flag cannot contradict each
+other. -/
+example : ¬ Regulation32PoliceAssistanceCompliant
+    { regulation32PoliceAssistanceFixture with
+      serverActor := .sapsMember
+      serverIsSapsMember := False } := by
+  simp [Regulation32PoliceAssistanceCompliant,
+    regulation32PoliceAssistanceFixture, IsRegulation32HandServiceActor]
+
+example : ¬ Regulation32PoliceAssistanceCompliant
+    { regulation32PoliceAssistanceFixture with
+      serverIsSapsMember := True } := by
+  simp [Regulation32PoliceAssistanceCompliant,
+    regulation32PoliceAssistanceFixture, IsRegulation32HandServiceActor]
+
+
 end DomesticViolenceAct
 
 
