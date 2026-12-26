@@ -1,0 +1,24 @@
+# Regulation 28 — Form 36 prescribed-field reconciliation
+
+**Instrument:** Domestic Violence Regulations, 2022, GN R.3289, GG 48428, 14 April 2023.  
+**Primary source:** [Official Gazette PDF](https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf), regulation 28 at printed p. 282 and Form 36 at printed pp. 353–354.  
+**Related Act provision:** DVA s 8(4)(c).  
+**Lean:** `DomesticViolence/RegulationSemantics.lean`; regressions in `DomesticViolence/Verification.lean`.
+
+## Form 36 field reconciliation
+
+The existing model already represented court/case, respondent, personal appearance, hearing place/date/time, the s 17(1)(a) charge, particulars of the alleged contravention, the member's handing certificate and the explanation certificate. The field audit added separate predicates for the Form 36 respondent particulars that were previously collapsed into a generic respondent-presence assertion:
+
+- home address;
+- sex;
+- occupation/status; and
+- identity number or date of birth.
+
+It also separately represents the Form 36 warning that failure to appear as notified may result in conviction and a fine or imprisonment up to one year. The form's warning is not used to collapse the two statutory offence branches in regulation 28(3): failure to appear and failure to remain in attendance remain separate.
+
+## Verification
+
+Negative regressions reject omission of each respondent particular and the failure-to-appear warning. Existing notice/docket/clerk-copy and duplicate-notice identity joins remain unchanged. The discretionary warrant gateway continues to require satisfaction from the duplicate notice that the original was handed to the respondent and that either failure-to-appear or failure-to-remain is evidenced; issuing the warrant remains discretionary.
+
+**Code head:** `4b1e438340cfbed21aec17187791dab78814cb9e`.  
+**Exact-head CI:** run [51929398239](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51929398239), running at the time of this audit.
