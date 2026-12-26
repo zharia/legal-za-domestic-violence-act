@@ -8678,3 +8678,8 @@ The prior run still found that source-evidence proofs unfolded the Form 35 fixtu
 ### Form 34 conditional-field precision correction
 
 A review of the new Form 34 predicate found that the first encoding required the loss/destruction narrative field to be absent on the executed-and-cancelled branch. The Gazette requires circumstances when a warrant is lost or destroyed; it does not prohibit additional information in the completed/cancelled branch. The predicate is now an implication: lost/destroyed requires the circumstances field, while executed/cancelled imposes no condition on it. A positive regression confirms the executed branch may also carry additional circumstances; the negative destroyed-without-circumstances regression remains. This removes an unsupported restriction without weakening the actual conditional duty. Exact-head CI pending.
+
+
+### Form 35 terminology precision
+
+Renamed the Form 35 commissioner address field in the Lean record and fixtures from a generic “work address” label to `commissionerBusinessAddressRecorded`, matching the prescribed form's “Business Address” label. This is a source-alignment correction only; the required field and compliance effect are unchanged. Exact-head CI pending.
