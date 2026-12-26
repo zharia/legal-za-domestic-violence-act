@@ -3908,6 +3908,32 @@ def Regulation32AuthorityCompliant (a : Regulation32ServiceAuthority) : Prop :=
      a.serverIsNotSapsMember)) ∧
   a.partyRequiringServiceBearsServiceCosts
 
+/-- Bind the Regulation 32(1) authority decision to the actual Form 40
+service packet. The authority actor, server identity, document and intended
+recipient cannot be supplied by a parallel or unrelated record. -/
+structure Regulation32ServiceAuthorityEventLink where
+  serviceEventIdentity : Nat
+  documentIdentity : Nat
+  intendedRecipientIdentity : Nat
+  serverIdentity : Nat
+  serverActor : Regulation32ServiceActor
+  authority : Regulation32ServiceAuthority
+  form40Event : Regulation32Form40EventLink
+
+def Regulation32ServiceAuthorityEventLinkedCompliant
+    (j : Regulation32ServiceAuthorityEventLink) : Prop :=
+  Regulation32AuthorityCompliant j.authority ∧
+  Regulation32Form40EventLinkedCompliant j.form40Event ∧
+  0 < j.serviceEventIdentity ∧
+  j.serviceEventIdentity = j.form40Event.serviceEventIdentity ∧
+  0 < j.documentIdentity ∧
+  j.documentIdentity = j.form40Event.documentIdentity ∧
+  0 < j.intendedRecipientIdentity ∧
+  j.intendedRecipientIdentity = j.form40Event.intendedRecipientIdentity ∧
+  0 < j.serverIdentity ∧
+  j.serverIdentity = j.form40Event.form.serverIdentity ∧
+  j.authority.actor = j.serverActor
+
 structure Regulation32ServiceReturn where
   serviceOccurred : Prop
   returnFiler : Regulation32ServiceActor
@@ -7562,6 +7588,32 @@ def Regulation32ServiceCostAllocationCompliant
      c.costBearerIdentity = some c.partyRequiringServiceIdentity)) ∧
   (¬ c.serviceCostIncurred → c.costBearerIdentity = none)
 
+
+/-- Tie the Regulation 32(4) cost allocation to the same service
+packet and identify the party requiring that service. The model does not
+presume whether that party is complainant or respondent. -/
+structure Regulation32ServiceCostEventLink where
+  serviceEventIdentity : Nat
+  documentIdentity : Nat
+  intendedRecipientIdentity : Nat
+  partyRequiringServiceIdentity : Nat
+  allocation : Regulation32ServiceCostAllocation
+  form40Event : Regulation32Form40EventLink
+
+def Regulation32ServiceCostEventLinkedCompliant
+    (j : Regulation32ServiceCostEventLink) : Prop :=
+  Regulation32ServiceCostAllocationCompliant j.allocation ∧
+  Regulation32Form40EventLinkedCompliant j.form40Event ∧
+  0 < j.serviceEventIdentity ∧
+  j.serviceEventIdentity = j.form40Event.serviceEventIdentity ∧
+  j.allocation.serviceEventIdentity = j.serviceEventIdentity ∧
+  0 < j.documentIdentity ∧
+  j.documentIdentity = j.form40Event.documentIdentity ∧
+  0 < j.intendedRecipientIdentity ∧
+  j.intendedRecipientIdentity = j.form40Event.intendedRecipientIdentity ∧
+  0 < j.partyRequiringServiceIdentity ∧
+  j.allocation.partyRequiringServiceIdentity =
+    j.partyRequiringServiceIdentity
 
 /-! ## Regulation 32(13)–(14) — non-service re-routing and notice identity
 
