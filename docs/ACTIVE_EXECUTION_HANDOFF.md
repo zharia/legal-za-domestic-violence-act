@@ -1695,3 +1695,10 @@ Added the source-linked refused-extension scenario: Form 19 extension filing + F
 
 
 Added source-linked granted- and refused-cancellation scenarios to complement the granted- and refused-extension cases. All four decision outcomes now have Form 19/Form 22 source-link coverage with Regulation 32 return identity continuity. The granted cancellation requires a permitted cancellation ground; refusal does not cancel the direction. Code head `72671015ee93e0ff7cd050d6be9f79a52a20f812`; exact-head CI pending.
+
+
+### Current execution — s 5B(11)(a) outcome matrix
+
+Do not mark the four-outcome Form 19/Form 22 matrix accepted yet. CI `51868400369` and `51868529351` exposed proof failures in the new scenarios; `51868761190` exposed incorrectly paired granted/refused cancellation joins and an unsuccessful Form 22 fixture lacking recorded reasons. The theorem join pairing was corrected at `072d9bd4e8efdcd132b45f469d36bc122fb41535`; exact-head full CI `51870821616` is running. A new negative test rejects unsuccessful Form 22 outcomes without recorded reasons (`fc3434f8188925e5fce1cdf4f6ae7d3f75a7ceaf`); its exact-head CI is pending. The underlying Regulation 19 condition remains intact.
+
+Next actions: obtain exact-head result for `072d9bd...`; verify `fc3434...`; correct any remaining theorem failures at source. Then test that refusal does not change the response clock and that only a properly grounded, granted cancellation changes the direction's status. Continue the service/cost scenario audit after these predicates are sound.
