@@ -18024,7 +18024,8 @@ example (kind : Regulation9DocumentKind) :
   every_regulation9_document_kind_is_registered kind
 
 def regulation9CaptureFixture : Regulation9Capture :=
-  { documentKind := .applicationAndSupportingAffidavit
+  {
+    documentKind := .applicationAndSupportingAffidavit
     clerkIdentity := 900
     actorIsClerkOfCourt := True
     caseOrUniqueReference := "DVA-2026-BASE"
