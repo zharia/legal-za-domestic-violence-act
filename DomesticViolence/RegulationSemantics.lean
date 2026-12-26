@@ -6495,6 +6495,9 @@ structure Regulation32Form40 where
   handDocumentDateRecorded : Prop
   handRecipientNameRecorded : Prop
   handRecipientAddressRecorded : Prop
+  handRecipientAgeRecorded : Prop
+  actualRecipientIsIntendedRecipient : Prop
+  handRecipientRelationshipRecorded : Prop
   respondentRefusalOccurred : Prop
   refusalDispositionRecorded : Prop
   electronicDocumentDescriptionRecorded : Prop
@@ -6502,6 +6505,7 @@ structure Regulation32Form40 where
   electronicDocumentDateRecorded : Prop
   transmissionVerificationAttached : Prop
   nonServiceReasonRecorded : Prop
+  nonServiceAttemptsRecorded : Prop
   declarationDateRecorded : Prop
   serverSignatureRecorded : Prop
   executionDesignationRecorded : Prop
@@ -6530,6 +6534,9 @@ def Regulation32Form40Compliant (f : Regulation32Form40) : Prop :=
      f.handDocumentDateRecorded ∧
      f.handRecipientNameRecorded ∧
      f.handRecipientAddressRecorded ∧
+     f.handRecipientAgeRecorded ∧
+     (¬ f.actualRecipientIsIntendedRecipient →
+       f.handRecipientRelationshipRecorded) ∧
      (f.respondentRefusalOccurred → f.refusalDispositionRecorded))) ∧
   (f.electronicSendingDeclared →
     (f.dateAndTimeRecorded ∧
@@ -6539,7 +6546,8 @@ def Regulation32Form40Compliant (f : Regulation32Form40) : Prop :=
      f.electronicDocumentReferenceRecorded ∧
      f.electronicDocumentDateRecorded ∧
      f.transmissionVerificationAttached)) ∧
-  (f.nonServiceDeclared → f.nonServiceReasonRecorded)
+  (f.nonServiceDeclared →
+    (f.nonServiceReasonRecorded ∧ f.nonServiceAttemptsRecorded))
 
 /-- A Form 40 is tied to the same service event and document as the underlying
 statutory service record. The numeric tokens are internal identity keys, not
