@@ -94,3 +94,8 @@ Source-evidence proof contexts now explicitly unfold both the Form 35 content fi
 ### Prescribed field label
 
 The Form 35 commissioner address field is named `commissionerBusinessAddressRecorded` in the model, matching the form's “Business Address” label rather than using the generic “work address” label. No substantive requirement changed.
+
+
+### Identity-join proof correction
+
+The positive Regulation 27 report-join proof now unfolds the shared Form 35 content fixture as well as the field-compliance predicate. This discharges the complainant, respondent, protection-order, breached-term, breach-event and police-station identity equalities against the packet. No model requirement changed.
