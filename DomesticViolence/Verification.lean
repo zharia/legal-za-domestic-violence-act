@@ -13763,6 +13763,9 @@ def regulation32ElectronicServiceEventFixture : Regulation32ElectronicServiceEve
     receivedOrPrintedDocumentHasForceOfOriginal := True
     deliveryEvidenceIdentity := some 135
     deliveryEvidenceServiceEventIdentity := 130
+    deliveryEvidenceDocumentIdentity := 132
+    deliveryEvidenceDestinationIdentity := 134
+    deliveryEvidenceRecipientIdentity := 133
     returnOfServiceIdentity := some 136
     returnServiceEventIdentity := 130
     proofAttachedToReturn := True
@@ -14137,6 +14140,29 @@ example : ¬ Regulation32NonServiceRoutingCompliant
 
 
 
+
+
+/-- A delivery report for another document cannot prove this transmission. -/
+example : ¬ Regulation32ElectronicServiceEventCompliant
+    { regulation32ElectronicServiceEventFixture with
+      deliveryEvidenceDocumentIdentity := 139 } := by
+  simp [Regulation32ElectronicServiceEventCompliant,
+    regulation32ElectronicServiceEventFixture]
+
+/-- Delivery evidence must identify the destination to which this document
+was transmitted. -/
+example : ¬ Regulation32ElectronicServiceEventCompliant
+    { regulation32ElectronicServiceEventFixture with
+      deliveryEvidenceDestinationIdentity := 138 } := by
+  simp [Regulation32ElectronicServiceEventCompliant,
+    regulation32ElectronicServiceEventFixture]
+
+/-- Delivery evidence must identify the intended recipient of this service. -/
+example : ¬ Regulation32ElectronicServiceEventCompliant
+    { regulation32ElectronicServiceEventFixture with
+      deliveryEvidenceRecipientIdentity := 137 } := by
+  simp [Regulation32ElectronicServiceEventCompliant,
+    regulation32ElectronicServiceEventFixture]
 
 end DomesticViolenceAct
 
