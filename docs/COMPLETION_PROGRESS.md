@@ -8169,3 +8169,8 @@ The Form 19 content predicate already required a positive deponent identity and 
 ### CI correction — Form 10 delegate positive fixture — 26 December 2026
 
 The first Regulation 10 identity-bound run exposed an incomplete positive delegate fixture: the model correctly required the newly explicit delegate identity to equal the submitter, but the pre-existing valid-delegate example had only supplied the authorisation proposition and submitter identity. Updated that fixture to identify the same person as both delegate and submitter (identity 123). The model rule was retained; no proof condition was weakened. The other failure in the first run was an older in-flight head whose base Form 10 fixture had not yet been updated with the new field. Corrected in commit `f8cea664772117df623fa41ec54c8ca9626a371c`; exact-head CI pending.
+
+
+### CI correction — Form 19 authorisation identity fixture — 26 December 2026
+
+The first Form 19 deponent-authorisation identity run reached the Lean build but the executable inventory exposed a missing field in the canonical `Regulation17FilingIdentityLink` fixture. The consequent unresolved goals were all the same equality (`502 = sorry`) propagated through the Regulation 18/19 and section 5B joins that reuse that fixture; no independent semantic counterexample was reported. Added the canonical authorisation-side identity (502) to the fixture, matching the Form 19 content's deponent identity (502). The negative regression continues to substitute a different authorisation identity. Earlier failed runs are retained as failures; the corrected combined head needs a fresh full CI result. Fixture correction is included in the current `main` head after `ba294e26a148ca64e9cea5844cd1a894112137ad`.
