@@ -2046,3 +2046,8 @@ Form 24/25/26 source identity hardening passed exact-head full CI `51873586687`.
 
 
 Form 24/25/26 source artifact joins to Regulation 20 identity-link copies are accepted by exact-head full CI `51873857067` (`97b28a1a08cba2591bb14a306313082af8fa8d0c`). Remaining U-028 work includes the source/legal review of Regulation 24(5)'s Form 40/41 capture timing; do not encode a chronology until the wording is resolved.
+
+
+### Regulation 24(4)–(5) capture timing — conditional model added, integration open
+
+The official text distinguishes inability to serve (subregulation (4), Forms 40/41 completion and court approach) from capture/recording after service under subregulation (3) (subregulation (5)). The new `Regulation24Subreg45CaptureTiming` model captures the distinction and tests partial service, total non-service and missing capture after service. It deliberately does not say capture is prohibited where no service under (3) occurs. The existing alternative-service source packet still requires integration with this conditional trigger; exact-head CI for `f77217e008d8b90141e068311f37fe7afb11190e` is pending (`51916537832`).
