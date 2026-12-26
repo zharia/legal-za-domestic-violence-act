@@ -13626,7 +13626,8 @@ def regulation32PortalFilingFixture : Regulation32ReturnFiling :=
 
 def regulation32ReturnFilingEventFixture : Regulation32ReturnFilingEventLink :=
   { serviceEventIdentity := 90
-    filingEventIdentity := 90
+    filingEventIdentity := 91
+    filingServiceEventIdentity := 90
     intendedRecipientIdentity := 2
     filing := regulation32EmailFilingFixture }
 
@@ -13663,7 +13664,7 @@ example : ¬ Regulation32ReturnFilingCompliant
 
 /-- A filing record cannot be attached to a different service event. -/
 example : ¬ Regulation32ReturnFilingEventLinkedCompliant
-    { regulation32ReturnFilingEventFixture with filingEventIdentity := 91 } := by
+    { regulation32ReturnFilingEventFixture with filingServiceEventIdentity := 92 } := by
   simp [Regulation32ReturnFilingEventLinkedCompliant,
     Regulation32ReturnFilingCompliant, regulation32ReturnFilingEventFixture,
     regulation32EmailFilingFixture, regulation32HandFilingFixture]
