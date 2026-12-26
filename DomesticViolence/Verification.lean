@@ -18411,8 +18411,19 @@ example :
 example :
     Regulation27Compliant
       { affidavitCorrespondsSubstantiallyWithForm35 := True
+        identifiesComplainantParticulars := True
+        identifiesProtectionOrderDateAndCourt := True
+        identifiesRespondentParticulars := True
+        recordsBreachDates := True
+        recordsBreachPlaces := True
         identifiesContravenedProhibitionConditionObligationOrOrder := True
         statesMannerOrExtentOfContravention := True
+        recordsReasonsForBelievingHarmMayBeSuffered := True
+        attachesProtectionOrderCopyIndicatingTerms := True
+        attachesOriginalWarrantToAffidavit := True
+        identifiesPoliceStationToWhichDocumentsWereForwarded := True
+        deponentSignatureAndDateRecorded := True
+        oathOrAffirmationCertificationComplete := True
         affidavitHandedToPolice := True
         orderAndWarrantSubmittedWithAffidavit := True
         documentBundleMode := .electronic
@@ -33146,8 +33157,19 @@ example : Regulation26Compliant regulation26DestroyedExistingWarrant := by
 
 def regulation27ValidPaperBreach : Regulation27BreachAffidavit :=
   { affidavitCorrespondsSubstantiallyWithForm35 := True
+    identifiesComplainantParticulars := True
+    identifiesProtectionOrderDateAndCourt := True
+    identifiesRespondentParticulars := True
+    recordsBreachDates := True
+    recordsBreachPlaces := True
     identifiesContravenedProhibitionConditionObligationOrOrder := True
     statesMannerOrExtentOfContravention := True
+    recordsReasonsForBelievingHarmMayBeSuffered := True
+    attachesProtectionOrderCopyIndicatingTerms := True
+    attachesOriginalWarrantToAffidavit := True
+    identifiesPoliceStationToWhichDocumentsWereForwarded := True
+    deponentSignatureAndDateRecorded := True
+    oathOrAffirmationCertificationComplete := True
     affidavitHandedToPolice := True
     orderAndWarrantSubmittedWithAffidavit := True
     documentBundleMode := .paper
