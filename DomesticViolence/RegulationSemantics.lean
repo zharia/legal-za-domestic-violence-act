@@ -4710,6 +4710,8 @@ def Regulation29NotificationSourceEvidenceLinked
   0 < source.commissionerNotificationArtifactIdentity ∧
   source.commissionerNotificationArtifactIdentity =
     source.commissionerNotificationArtifactIdentityInServicePacket ∧
+  source.stationNotificationArtifactIdentity ≠
+    source.commissionerNotificationArtifactIdentity ∧
   0 < source.stationReturnArtifactIdentity ∧
   source.stationReturnArtifactIdentity = source.stationReturnArtifactIdentityInICMS ∧
   0 < source.commissionerReturnArtifactIdentity ∧
