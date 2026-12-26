@@ -19019,16 +19019,24 @@ def regulation30ValidForm38 : Regulation30Form38Content :=
     identifiesApplicantAndRespondent := True
     recordsApplicantSurnameAndFullNames := True
     recordsApplicantIdNumberOrDateOfBirth := True
-    recordsApplicantHomeOrTemporaryAddress := True
-    recordsApplicantHomeContactTelephone := True
-    recordsApplicantWorkAddress := True
-    recordsApplicantWorkTelephone := True
+    applicantHomeOrTemporaryAddressAvailable := True
+    recordsApplicantAddressWhenAvailable := True
+    applicantHomeContactTelephoneAvailable := True
+    recordsApplicantHomeContactWhenAvailable := True
+    applicantWorkAddressAvailable := True
+    recordsApplicantWorkAddressWhenAvailable := True
+    applicantWorkTelephoneAvailable := True
+    recordsApplicantWorkTelephoneWhenAvailable := True
     recordsRespondentSurnameAndFullNames := True
     recordsRespondentIdNumberOrDateOfBirth := True
-    recordsRespondentHomeAddress := True
-    recordsRespondentHomeContactTelephone := True
-    recordsRespondentWorkAddress := True
-    recordsRespondentWorkTelephone := True
+    respondentHomeAddressAvailable := True
+    recordsRespondentHomeAddressWhenAvailable := True
+    respondentHomeContactTelephoneAvailable := True
+    recordsRespondentHomeContactWhenAvailable := True
+    respondentWorkAddressAvailable := True
+    recordsRespondentWorkAddressWhenAvailable := True
+    respondentWorkTelephoneAvailable := True
+    recordsRespondentWorkTelephoneWhenAvailable := True
     identifiesExistingProtectionOrderAndCourtDate := True
     recordsProtectionOrderRespondentName := True
     identifiesRequestedRelief := True
@@ -19055,11 +19063,25 @@ example : ¬ Regulation30Form38ContentComplete
   simp [Regulation30Form38ContentComplete, regulation30ValidForm38]
 
 example : ¬ Regulation30Form38ContentComplete
-    { regulation30ValidForm38 with recordsApplicantHomeOrTemporaryAddress := False } := by
+    { regulation30ValidForm38 with
+      applicantHomeOrTemporaryAddressAvailable := True
+      recordsApplicantAddressWhenAvailable := False } := by
   simp [Regulation30Form38ContentComplete, regulation30ValidForm38]
 
 example : ¬ Regulation30Form38ContentComplete
-    { regulation30ValidForm38 with recordsApplicantWorkTelephone := False } := by
+    { regulation30ValidForm38 with
+      applicantWorkTelephoneAvailable := True
+      recordsApplicantWorkTelephoneWhenAvailable := False } := by
+  simp [Regulation30Form38ContentComplete, regulation30ValidForm38]
+
+/-- The form does not compel invention of contact particulars that do
+not exist or are unavailable. -/
+example : Regulation30Form38ContentComplete
+    { regulation30ValidForm38 with
+      applicantHomeContactTelephoneAvailable := False
+      recordsApplicantHomeContactWhenAvailable := False
+      respondentWorkAddressAvailable := False
+      recordsRespondentWorkAddressWhenAvailable := False } := by
   simp [Regulation30Form38ContentComplete, regulation30ValidForm38]
 
 /-- The respondent's Form 38 identification is independently required. -/
