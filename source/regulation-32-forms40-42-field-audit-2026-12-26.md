@@ -111,7 +111,7 @@ The hand-service branch of the Form 40 event join now requires a positive actual
 
 ## 26 December 2026 — Form 40 return-filer to filing-sender provenance
 
-The filing-event model now embeds the originating Form 40 event link. The filed return's service-event and return-event identities must match that Form 40 record, and the filing sender identity must match the Form 40 server identity. Negative regressions reject a substituted filer and a substituted sender. This makes the return filing a continuation of the actual return event rather than an independent record that merely repeats compatible-looking identifiers. Exact-head CI pending; see the completion ledger.
+The filing-event model now embeds the originating Form 40 event link. The filed return's service-event and return-event identities must match that Form 40 record, and the filing sender identity must match the Form 40 server identity. Negative regressions reject a substituted filer and a substituted sender. This makes the return filing a continuation of the actual return event rather than an independent record that merely repeats compatible-looking identifiers. Exact-head full CI passed on commit `4f0cd2ff985ec50f58c7f43a00289eba052ecdab` (run [51982853729](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51982853729)), including the executable model inventory; see the completion ledger.
 
 
 The negative suite also mutates the server and service-event identities inside the nested Form 40 return while leaving the filing link's duplicated values intact. The joined predicate rejects both cases, demonstrating that the nested return is authoritative for provenance. Exact-head verification for the filing-to-return join and its expanded negative suite is pending.
