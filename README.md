@@ -1721,3 +1721,8 @@ The Regulation 32(17) amended-document event model passed full CI on run [519416
 
 
 Regulation 32(3) now derives assistance eligibility from the typed Regulation 32(1) service-actor enumeration rather than a caller-supplied Boolean authority flag. Exact-head CI for this strengthening is pending.
+
+
+## Regulations 1–37 source reconciliation
+
+The complete delegated-instrument reconciliation has commenced at Regulation 1. The first increment adds the previously missing Regulation 1 definitions and interpretation model (electronic media, ICMS, material interest, official languages, older-person thresholds, portal/social-media definitions, original-document effect and conditional audio-visual oath procedure). See [the Regulation 1 source audit](source/regulation-1-definitions-interpretation-2026-12-26.md) and [the full Regulations 1–37 formalisation audit](source/r3289-regulations-full-formalisation.md). Exact-head CI is pending; the remaining regulations and cross-regulation joins remain under reconciliation.
