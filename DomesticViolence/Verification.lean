@@ -20901,6 +20901,22 @@ example : Regulation29Compliant regulation29ValidNotification := by
     regulation29ValidHandService, regulation29ValidElectronicService,
     regulation29ValidServiceReturn]
 
+/-- Matching zero sentinels do not establish a real case identity. -/
+example : ¬ Regulation29IdentityLinked
+    { regulation29ValidNotification.identity with
+      caseIdentity := 0
+      caseIdentityInForm37 := 0 } := by
+  simp [Regulation29IdentityLinked, regulation29ValidNotification]
+
+/-- All recipient, party and process identities must be positive, even
+when every duplicated record agrees. -/
+example : ¬ Regulation29IdentityLinked
+    { regulation29ValidNotification.identity with
+      stationCommanderIdentity := 0
+      stationCommanderIdentityInForm37 := 0
+      stationCommanderIdentityInService := 0 } := by
+  simp [Regulation29IdentityLinked, regulation29ValidNotification]
+
 def regulation29LateNotification : Regulation29FinalOrderNotification :=
   { regulation29ValidNotification with notificationTimeHours := 125 }
 
