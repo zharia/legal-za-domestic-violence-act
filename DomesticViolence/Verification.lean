@@ -13506,8 +13506,10 @@ def regulation32Form41Fixture : Regulation32Form41 :=
     courtPlaceRecorded := True
     applicantNameRecorded := True
     applicantIdentityRecorded := True
+    applicantIdentity := 51
     respondentNameRecorded := True
     respondentIdentityRecorded := True
+    respondentIdentity := 60
     requesterIdentity := 50
     requesterCapacity := .complainant
     personToBeServedIdentity := 60
@@ -13523,8 +13525,10 @@ def regulation32Form42GrantFixture : Regulation32Form42 :=
     courtPlaceRecorded := True
     applicantNameRecorded := True
     applicantIdentityRecorded := True
+    applicantIdentity := 51
     respondentNameRecorded := True
     respondentIdentityRecorded := True
+    respondentIdentity := 60
     prescribedServiceCannotBeEffectedFinding := True
     necessityOrExpediencyFinding := True
     outcome := .authorised
@@ -14163,6 +14167,52 @@ example : ¬ Regulation32ElectronicServiceEventCompliant
       deliveryEvidenceRecipientIdentity := 137 } := by
   simp [Regulation32ElectronicServiceEventCompliant,
     regulation32ElectronicServiceEventFixture]
+
+
+/-- Form 41 must contain a positive applicant identity, not merely a checked
+"identity recorded" flag. -/
+example : ¬ Regulation32Form41Compliant
+    { regulation32Form41Fixture with applicantIdentity := 0 } := by
+  simp [Regulation32Form41Compliant, regulation32Form41Fixture]
+
+/-- Form 41 must contain a positive respondent identity. -/
+example : ¬ Regulation32Form41Compliant
+    { regulation32Form41Fixture with respondentIdentity := 0 } := by
+  simp [Regulation32Form41Compliant, regulation32Form41Fixture]
+
+/-- Form 42's applicant identity must be present as a positive identifier. -/
+example : ¬ Regulation32Form42Compliant
+    { regulation32Form42GrantFixture with applicantIdentity := 0 } := by
+  simp [Regulation32Form42Compliant, regulation32Form42GrantFixture]
+
+/-- Form 42's respondent identity must be present as a positive identifier. -/
+example : ¬ Regulation32Form42Compliant
+    { regulation32Form42GrantFixture with respondentIdentity := 0 } := by
+  simp [Regulation32Form42Compliant, regulation32Form42GrantFixture]
+
+/-- Form 42 cannot silently change the applicant named in the Form 41 request. -/
+example : ¬ Regulation32Form42OrderLinkedCompliant
+    { regulation32Form42LinkFixture with
+      order := { regulation32Form42LinkFixture.order with applicantIdentity := 52 } } := by
+  simp [Regulation32Form42OrderLinkedCompliant,
+    Regulation32Form41EventLinkedCompliant, Regulation32Form40EventLinkedCompliant,
+    Regulation32Form40Compliant, IsRegulation32ReturnFiler,
+    Regulation32Form41Compliant, Regulation32Form42Compliant,
+    regulation32Form42LinkFixture, regulation32Form41EventFixture,
+    regulation32Form40EventFixture, regulation32Form40Fixture,
+    regulation32Form41Fixture, regulation32Form42GrantFixture]
+
+/-- Form 42 cannot silently change the respondent named in the Form 41 request. -/
+example : ¬ Regulation32Form42OrderLinkedCompliant
+    { regulation32Form42LinkFixture with
+      order := { regulation32Form42LinkFixture.order with respondentIdentity := 61 } } := by
+  simp [Regulation32Form42OrderLinkedCompliant,
+    Regulation32Form41EventLinkedCompliant, Regulation32Form40EventLinkedCompliant,
+    Regulation32Form40Compliant, IsRegulation32ReturnFiler,
+    Regulation32Form41Compliant, Regulation32Form42Compliant,
+    regulation32Form42LinkFixture, regulation32Form41EventFixture,
+    regulation32Form40EventFixture, regulation32Form40Fixture,
+    regulation32Form41Fixture, regulation32Form42GrantFixture]
 
 end DomesticViolenceAct
 
