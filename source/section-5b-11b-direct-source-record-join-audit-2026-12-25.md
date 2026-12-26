@@ -114,3 +114,8 @@ The final fixture alignment for the s 5B(1)(b) route now makes the affidavit, af
 ## Verification result — 25 December 2026
 
 The four route-specific joins described in this audit are verified by exact-head Actions run [51846819425](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51846819425), commit `39f123a8ab7a9b679d8f874cf5195d9a59ce6d5`. Lean build, proof-hole scan and executable model inventory passed. This closes the audit's s 5B(11)(b) direct-source-join increment. It does not close s 5B(11)(d) electronic-message provenance or U-028.
+
+
+## Cross-route and same-parent substitution regressions — 26 December 2026
+
+Added negative regressions rejecting Form 26 additional-evidence affidavit evidence used as a Form 24 challenge affidavit and vice versa. Added two same-parent substitution cases: a different Form 24 challenge under the same Form 23 order, and a different Form 25 request under the same Form 24 challenge. The source-link tests ensure that a matching parent order or challenge does not collapse the subordinate transaction identities. Code head `e9e7ab7f597d5273616e509aea2fda6007814b18`; exact-head CI pending. These are identity/route-continuity checks, not authenticity or truth findings.
