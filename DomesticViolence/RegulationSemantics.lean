@@ -158,8 +158,11 @@ explanation. The responsible actor and the two recipient routes are explicit;
 request-dependent explanations remain conditional. -/
 structure Regulation3Explanation where
   reasonablyPossibleToPerformRegulation3 : Prop
+  actorIdentity : Nat
   actorIsSapsMember : Prop
+  complainantIdentity : Nat
   explanationRecipient : Regulation3ExplanationRecipient
+  explanationRecipientIdentity : Nat
   explainsShelterAndMedicalAssistance : Prop
   explainsProtectionOrderRightEvenWithoutCriminalComplaint : Prop
   explainsSafetyMonitoringNoticeOption : Prop
@@ -178,10 +181,15 @@ structure Regulation3Explanation where
 
 def Regulation3Compliant (e : Regulation3Explanation) : Prop :=
   e.reasonablyPossibleToPerformRegulation3 →
-    (e.actorIsSapsMember ∧
+    (0 < e.actorIdentity ∧
+     e.actorIsSapsMember ∧
+     0 < e.complainantIdentity ∧
+     0 < e.explanationRecipientIdentity ∧
      (match e.explanationRecipient with
-      | .complainant => True
-      | .personActingOnComplainantBehalf => True) ∧
+      | .complainant =>
+          e.explanationRecipientIdentity = e.complainantIdentity
+      | .personActingOnComplainantBehalf =>
+          e.explanationRecipientIdentity ≠ e.complainantIdentity) ∧
      e.explainsShelterAndMedicalAssistance ∧
      e.explainsProtectionOrderRightEvenWithoutCriminalComplaint ∧
      e.explainsSafetyMonitoringNoticeOption ∧
