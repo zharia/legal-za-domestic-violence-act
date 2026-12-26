@@ -4751,6 +4751,9 @@ def Regulation29NotificationSourceEvidenceLinked
   source.form37Identity = source.form37IdentityInCommissionerService ∧
   source.protectionOrderIssueTimeMinutes = join.protectionOrderIssueTimeMinutes ∧
   source.notificationTimeMinutes = join.notificationTimeMinutes ∧
+  source.protectionOrderIssueTimeMinutes ≤ source.notificationTimeMinutes ∧
+  source.notificationTimeMinutes ≤ source.stationServiceTimeMinutes ∧
+  source.notificationTimeMinutes ≤ source.commissionerServiceTimeMinutes ∧
   source.stationServiceTimeMinutes ≤ source.icmsCaptureTimeMinutes ∧
   source.commissionerServiceTimeMinutes ≤ source.icmsCaptureTimeMinutes ∧
   source.form37SourceOriginRecorded ∧
