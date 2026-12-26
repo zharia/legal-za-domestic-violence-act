@@ -29239,6 +29239,31 @@ example : ¬ Regulation20ChallengeFilingSourceEvidenceLinked
     regulation20ValidRemovalChallenge, GoodCauseAssessment.CourtDetermined,
     Regulation20Compliant]
 
+/-- A substituted Form 24 challenge source document is rejected
+even if the logical challenge and affidavit identities still match. -/
+example : ¬ Regulation20ChallengeFilingSourceEvidenceLinked
+    regulation20ValidChallengeFiling
+    { regulation20ValidChallengeFilingSource with
+      challengeSourceDocumentIdentityInCourtFile := 999 } := by
+  simp [Regulation20ChallengeFilingSourceEvidenceLinked,
+    regulation20ValidChallengeFilingSource,
+    Regulation20ChallengeFilingJoinCompliant,
+    Regulation20ChallengeFilingIdentityLinked, regulation20ValidChallengeFiling,
+    regulation20ValidRemovalChallenge, GoodCauseAssessment.CourtDetermined,
+    Regulation20Compliant]
+
+/-- The Form 24 affidavit deponent is independently source-bound. -/
+example : ¬ Regulation20ChallengeFilingSourceEvidenceLinked
+    regulation20ValidChallengeFiling
+    { regulation20ValidChallengeFilingSource with
+      deponentIdentity := 503 } := by
+  simp [Regulation20ChallengeFilingSourceEvidenceLinked,
+    regulation20ValidChallengeFilingSource,
+    Regulation20ChallengeFilingJoinCompliant,
+    Regulation20ChallengeFilingIdentityLinked, regulation20ValidChallengeFiling,
+    regulation20ValidRemovalChallenge, GoodCauseAssessment.CourtDetermined,
+    Regulation20Compliant]
+
 /-- A Form 24 challenge filed on day 15 is outside the fourteen-day
 period following service of Form 23. -/
 def regulation20LateChallengeFiling : Regulation20ChallengeFilingJoin :=
@@ -29763,6 +29788,69 @@ example : ¬ Regulation20AdditionalEvidenceSourceEvidenceLinked
     regulation20ValidAdditionalEvidenceJoin
     { regulation20ValidAdditionalEvidenceSource with
       providerAffidavitArtifactIdentityInCourtSubmission := 999 } := by
+  simp [Regulation20AdditionalEvidenceSourceEvidenceLinked,
+    regulation20ValidAdditionalEvidenceSource,
+    Regulation20AdditionalEvidenceTo32ServiceJoinCompliant,
+    Regulation20AdditionalEvidenceDetailsCompliant,
+    Regulation20AdditionalEvidenceIdentityLinked,
+    regulation20ValidAdditionalEvidenceJoin,
+    regulation20AdditionalEvidenceRequested,
+    regulation20ValidAdditionalEvidenceDetails,
+    regulation20ValidRemovalChallenge, GoodCauseAssessment.CourtDetermined,
+    Regulation20Compliant, regulation15ClerkHandAuthority,
+    regulation11To32ValidInPersonJoin, Regulation32Compliant,
+    Regulation32AuthorityCompliant, Regulation32ReturnCompliant,
+    Regulation32ElectronicCompliant, Regulation32NonServiceCompliant,
+    Regulation32AmendedDocumentCompliant, IsRegulation32HandServiceActor]
+
+/-- A Form 25 source document cannot be substituted independently of
+its service-return artifact. -/
+example : ¬ Regulation20AdditionalEvidenceSourceEvidenceLinked
+    regulation20ValidAdditionalEvidenceJoin
+    { regulation20ValidAdditionalEvidenceSource with
+      requestSourceDocumentIdentityInCourtRecord := 999 } := by
+  simp [Regulation20AdditionalEvidenceSourceEvidenceLinked,
+    regulation20ValidAdditionalEvidenceSource,
+    Regulation20AdditionalEvidenceTo32ServiceJoinCompliant,
+    Regulation20AdditionalEvidenceDetailsCompliant,
+    Regulation20AdditionalEvidenceIdentityLinked,
+    regulation20ValidAdditionalEvidenceJoin,
+    regulation20AdditionalEvidenceRequested,
+    regulation20ValidAdditionalEvidenceDetails,
+    regulation20ValidRemovalChallenge, GoodCauseAssessment.CourtDetermined,
+    Regulation20Compliant, regulation15ClerkHandAuthority,
+    regulation11To32ValidInPersonJoin, Regulation32Compliant,
+    Regulation32AuthorityCompliant, Regulation32ReturnCompliant,
+    Regulation32ElectronicCompliant, Regulation32NonServiceCompliant,
+    Regulation32AmendedDocumentCompliant, IsRegulation32HandServiceActor]
+
+/-- A Form 26 source document cannot be substituted while retaining its
+artifact and the same Form 25 request. -/
+example : ¬ Regulation20AdditionalEvidenceSourceEvidenceLinked
+    regulation20ValidAdditionalEvidenceJoin
+    { regulation20ValidAdditionalEvidenceSource with
+      providerAffidavitSourceDocumentIdentityInCourtRecord := 999 } := by
+  simp [Regulation20AdditionalEvidenceSourceEvidenceLinked,
+    regulation20ValidAdditionalEvidenceSource,
+    Regulation20AdditionalEvidenceTo32ServiceJoinCompliant,
+    Regulation20AdditionalEvidenceDetailsCompliant,
+    Regulation20AdditionalEvidenceIdentityLinked,
+    regulation20ValidAdditionalEvidenceJoin,
+    regulation20AdditionalEvidenceRequested,
+    regulation20ValidAdditionalEvidenceDetails,
+    regulation20ValidRemovalChallenge, GoodCauseAssessment.CourtDetermined,
+    Regulation20Compliant, regulation15ClerkHandAuthority,
+    regulation11To32ValidInPersonJoin, Regulation32Compliant,
+    Regulation32AuthorityCompliant, Regulation32ReturnCompliant,
+    Regulation32ElectronicCompliant, Regulation32NonServiceCompliant,
+    Regulation32AmendedDocumentCompliant, IsRegulation32HandServiceActor]
+
+/-- A Form 26 source deponent must be the deponent recorded for the same
+provider affidavit, not merely a person associated with the provider. -/
+example : ¬ Regulation20AdditionalEvidenceSourceEvidenceLinked
+    regulation20ValidAdditionalEvidenceJoin
+    { regulation20ValidAdditionalEvidenceSource with
+      deponentIdentity := 503 } := by
   simp [Regulation20AdditionalEvidenceSourceEvidenceLinked,
     regulation20ValidAdditionalEvidenceSource,
     Regulation20AdditionalEvidenceTo32ServiceJoinCompliant,
