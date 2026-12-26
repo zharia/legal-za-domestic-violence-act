@@ -3911,3 +3911,7 @@ Add a source-evidence layer that separately identifies the Form 34 affidavit and
 - [x] Bind Form 35 deponent identity to complainant identity and its Form 35/police-receipt copies.
 - [x] Add negative deponent substitution regression at police receipt.
 - [ ] Exact-head CI for Regulation 27 deponent continuity head `e07f2ed0df14417524a6da7a10365e73d7c31e18`.
+
+
+- [x] Exact-head full CI for Form 35 prescribed-field model and conditional harm-risk reasons: `51928373735` passed at `3317693a0f7b2cb9e7179629d9cbedb34c500bf6`.
+- [ ] Exact-head full CI for Form 35 complainant/deponent source continuity: `51928601936` at `e07f2ed0df14417524a6da7a10365e73d7c31e18`.
