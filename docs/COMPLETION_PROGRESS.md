@@ -7863,3 +7863,12 @@ Added explicit applicant/respondent ID-number-or-date-of-birth particulars, orig
 **Accepted — Regulation 30 Form 38 field-level reconciliation:** exact-head full CI [51938122180](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51938122180) passed at `54ab065fcbd46675bd9f0222f10300af45ce97e4`, including the full Lean build and executable model inventory. The stale test was corrected; all new prescribed-field and optional-contact regressions now pass.
 
 **Accepted — Regulation 31 Form 39 party/order particulars:** exact-head full CI [51938337876](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51938337876) passed at `24ef7965edf37dce6494ff0c85127b04fc2a34e5`, including the full Lean build and executable model inventory.
+
+
+## Regulation 32 — Forms 40–42 field-level audit — 26 December 2026
+
+The next source-order increment has been reframed against the current repository state: Regulation 32 already has a shared semantic core for service authority, returns, electronic proof, non-service/alternative service and amended-document capture. The remaining work is not to recreate that core, but to refine it to the prescribed forms and bind the evidence to one service event.
+
+Audited Regulation 32(1)–(18) against GN R.3289, printed pp. 19–21, and Forms 40–42, printed pp. 94–96. The source audit identifies the specific residuals: Form 40's application/direction identifiers, distinct hand/electronic/non-service declarations, server particulars, refusal handling and transmission report; Form 41's requester capacity, target party, proposed method and success reasons; Form 42's refusal/grant distinction, court findings and concrete authorised terms. It also records the finer filing-channel distinction in Regulation 32(10), event/artifact identity joins and the limits of the existing Boolean predicates.
+
+Source note: [Regulation 32 Forms 40–42 field-level audit](../source/regulation-32-forms40-42-field-audit-2026-12-26.md). This is an audit milestone, not a claim that the field-level Lean refinement or Regulation 32 is complete. Next implementation: add the Form 40 field model and service-event identity join, then Form 41/42 records and positive/negative regressions. Exact-head CI for this new implementation is not yet claimed.
