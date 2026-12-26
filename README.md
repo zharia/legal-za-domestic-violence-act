@@ -1952,3 +1952,6 @@ Regulation 29(1) requires the clerk to notify the area-relevant station commande
 ### Regulation 29 temporal provenance chain — 26 December 2026
 
 Extended the source-evidence predicate to require a coherent event sequence: final-order issue ≤ Form 37 notification ≤ station-commander service and National Commissioner service ≤ ICMS capture. The source timestamps are joined to the notification event's issue/notification timestamps, and both service events must precede the shared capture. Negative regressions reject service before notification and capture before completed service. This temporal ordering complements (and does not replace) the 1,440-minute outer deadline and the independent "as soon as reasonably possible" requirement. Exact-head CI pending.
+
+
+Regulation 29's Form 37 notification deadline is modelled at minute resolution, with the 24-hour boundary, late and pre-issue cases, and the complete issue → notification → dual-recipient service → ICMS capture sequence covered by regressions. The timing refinement passed exact-head CI in [run 52014752963](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52014752963); the subsequent distinct-notification-artifact regression is undergoing its own verification.
