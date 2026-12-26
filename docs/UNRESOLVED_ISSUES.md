@@ -2010,3 +2010,6 @@ Response-clock semantics have been strengthened with direct proofs that an ungra
 
 
 The Form 19/Form 22 source-linked four-outcome matrix is now accepted: exact-head full CI `51871276907` passed at `76e2412b31caf4f2e5ae22130c2b435ad13198c5`, including the Regulation 19 negative test for an unsuccessful Form 22 without recorded reasons. The follow-on response-clock consequence proof is pending exact-head CI `51871488544`.
+
+
+The s 5B(11)(a) response-clock consequence increment is accepted: exact-head full CI `51871488544` passed for `188fe55f5f34444937432232938e3929a5f5a2c9`. Refused/ungranted extension cannot activate the further period; non-furnishing after five ordinary court days from completed service, absent cancellation and a granted extension, satisfies the failure predicate. Remaining U-028 work moves to the Regulation 20/Form 24–26 and related service/cost scenarios plus source reconciliation.
