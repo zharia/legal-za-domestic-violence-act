@@ -36061,7 +36061,7 @@ def regulation27ValidForm35Content : Regulation27Form35Content :=
     commissionerFullNamesRecorded := True
     commissionerDesignationRecorded := True
     commissionerAppointmentAreaRecorded := True
-    commissionerWorkAddressRecorded := True }
+    commissionerBusinessAddressRecorded := True }
 
 @[simp] theorem regulation27ValidForm35Content_compliant :
     Regulation27Form35ContentCompliant regulation27ValidForm35Content := by
