@@ -3745,3 +3745,7 @@ Add a source-evidence layer that separately identifies the Form 34 affidavit and
 - [ ] Exact-head full CI for corrected outcome join head `072d9bd4e8efdcd132b45f469d36bc122fb41535` (run `51870821616`).
 - [ ] Exact-head full CI for unreasoned-refusal negative test head `fc3434f8188925e5fce1cdf4f6ae7d3f75a7ceaf`.
 - [ ] Confirm response-clock behaviour for refused extension and granted/refused cancellation against the operative statutory text and integrated failure assessment.
+
+
+- [x] Add the refused-cancellation join to the final source-link proof's unfolding set after CI exposed the residual goal.
+- [ ] Exact-head CI for `76e2412b31caf4f2e5ae22130c2b435ad13198c5`.
