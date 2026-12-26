@@ -5139,6 +5139,120 @@ def Regulation23AlternativeServiceJoinCompliant
   Regulation32NonServiceCompliant j.nonServiceAndAlternative ∧
   Regulation23AlternativeServiceIdentityLinked j
 
+/-- Documentary provenance for the Regulation 23 non-service and
+alternative-service chain. The Form 40 return, Form 41 request, Form 42
+order and immediate requester notification remain distinct artifacts.
+The warrant is conditional: present for the complainant order-and-warrant
+bundle, absent for the respondent original-order bundle. -/
+structure Regulation23AlternativeServiceSourceEvidence where
+  form40DocumentIdentity : Nat
+  form40DocumentIdentityInCourtRecord : Nat
+  form40ArtifactIdentity : Nat
+  form40ArtifactIdentityInCourtRecord : Nat
+  form41DocumentIdentity : Nat
+  form41DocumentIdentityInCourtRecord : Nat
+  form41ArtifactIdentity : Nat
+  form41ArtifactIdentityInCourtRecord : Nat
+  form42DocumentIdentity : Nat
+  form42DocumentIdentityInCourtRecord : Nat
+  form42ArtifactIdentity : Nat
+  form42ArtifactIdentityInCourtRecord : Nat
+  requesterNotificationDocumentIdentity : Nat
+  requesterNotificationDocumentIdentityInRecord : Nat
+  requesterNotificationArtifactIdentity : Nat
+  requesterNotificationArtifactIdentityInRecord : Nat
+  finalOrderIdentity : Nat
+  caseReference : String
+  intendedRecipientIdentity : Nat
+  serviceRequesterIdentity : Nat
+  alternativeRequestIdentity : Nat
+  alternativeOrderIdentity : Nat
+  serviceEventIdentity : Nat
+  warrantIdentity : Option Nat
+  form40SourceOriginRecorded : Prop
+  form40AuthenticityAssessmentRecorded : Prop
+  form41SourceOriginRecorded : Prop
+  form41AuthenticityAssessmentRecorded : Prop
+  form42SourceOriginRecorded : Prop
+  form42AuthenticityAssessmentRecorded : Prop
+  requesterNotificationSourceOriginRecorded : Prop
+  requesterNotificationAuthenticityAssessmentRecorded : Prop
+  form40ArtifactMatchesCourtRecord : Prop
+  form41ArtifactMatchesCourtRecord : Prop
+  form42ArtifactMatchesCourtRecord : Prop
+  requesterNotificationArtifactMatchesRecord : Prop
+
+def Regulation23AlternativeServiceSourceEvidenceLinked
+    (join : Regulation23AlternativeServiceJoin)
+    (source : Regulation23AlternativeServiceSourceEvidence) : Prop :=
+  Regulation23AlternativeServiceJoinCompliant join ∧
+  0 < source.form40DocumentIdentity ∧
+  source.form40DocumentIdentity = source.form40DocumentIdentityInCourtRecord ∧
+  0 < source.form40ArtifactIdentity ∧
+  source.form40ArtifactIdentity = source.form40ArtifactIdentityInCourtRecord ∧
+  0 < source.form41DocumentIdentity ∧
+  source.form41DocumentIdentity = source.form41DocumentIdentityInCourtRecord ∧
+  0 < source.form41ArtifactIdentity ∧
+  source.form41ArtifactIdentity = source.form41ArtifactIdentityInCourtRecord ∧
+  0 < source.form42DocumentIdentity ∧
+  source.form42DocumentIdentity = source.form42DocumentIdentityInCourtRecord ∧
+  0 < source.form42ArtifactIdentity ∧
+  source.form42ArtifactIdentity = source.form42ArtifactIdentityInCourtRecord ∧
+  0 < source.requesterNotificationDocumentIdentity ∧
+  source.requesterNotificationDocumentIdentity =
+    source.requesterNotificationDocumentIdentityInRecord ∧
+  0 < source.requesterNotificationArtifactIdentity ∧
+  source.requesterNotificationArtifactIdentity =
+    source.requesterNotificationArtifactIdentityInRecord ∧
+  0 < source.finalOrderIdentity ∧
+  source.finalOrderIdentity = join.identityLink.finalOrderIdentityInOrder ∧
+  source.caseReference ≠ "" ∧
+  source.caseReference = join.identityLink.caseReferenceInOrder ∧
+  source.caseReference = join.identityLink.caseReferenceInReturn ∧
+  0 < source.intendedRecipientIdentity ∧
+  source.intendedRecipientIdentity =
+    join.identityLink.intendedRecipientIdentityInOrder ∧
+  source.intendedRecipientIdentity =
+    join.identityLink.intendedRecipientIdentityInReturn ∧
+  source.intendedRecipientIdentity =
+    join.identityLink.intendedRecipientIdentityInForm41 ∧
+  0 < source.serviceRequesterIdentity ∧
+  source.serviceRequesterIdentity =
+    join.identityLink.serviceRequesterIdentityInRecord ∧
+  source.serviceRequesterIdentity =
+    join.identityLink.serviceRequesterIdentityInNotification ∧
+  source.serviceRequesterIdentity =
+    join.identityLink.serviceRequesterIdentityInForm41 ∧
+  0 < source.alternativeRequestIdentity ∧
+  source.alternativeRequestIdentity =
+    join.identityLink.alternativeRequestIdentity ∧
+  source.alternativeRequestIdentity =
+    join.identityLink.alternativeRequestIdentityInForm41 ∧
+  0 < source.alternativeOrderIdentity ∧
+  source.alternativeOrderIdentity =
+    join.identityLink.alternativeOrderIdentity ∧
+  source.alternativeOrderIdentity =
+    join.identityLink.alternativeOrderIdentityInForm42 ∧
+  0 < source.serviceEventIdentity ∧
+  source.serviceEventIdentity = join.identityLink.serviceEventIdentity ∧
+  source.warrantIdentity = join.identityLink.warrantIdentityInWarrantRecord ∧
+  source.warrantIdentity = join.identityLink.warrantIdentityInAlternativeRequest ∧
+  (match source.warrantIdentity with
+   | some warrant => 0 < warrant
+   | none => True) ∧
+  source.form40SourceOriginRecorded ∧
+  source.form40AuthenticityAssessmentRecorded ∧
+  source.form41SourceOriginRecorded ∧
+  source.form41AuthenticityAssessmentRecorded ∧
+  source.form42SourceOriginRecorded ∧
+  source.form42AuthenticityAssessmentRecorded ∧
+  source.requesterNotificationSourceOriginRecorded ∧
+  source.requesterNotificationAuthenticityAssessmentRecorded ∧
+  source.form40ArtifactMatchesCourtRecord ∧
+  source.form41ArtifactMatchesCourtRecord ∧
+  source.form42ArtifactMatchesCourtRecord ∧
+  source.requesterNotificationArtifactMatchesRecord
+
 /-- A Regulation 24 party-specific service event. Form 31 is present
 when the interim order is extended or discharged; Form 32 is present only
 when the return date is extended. -/
