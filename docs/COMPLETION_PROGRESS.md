@@ -7972,3 +7972,8 @@ Added `Regulation32AmendedDocumentEvent` to bind each amended document to its or
 ### Exact-head verification — corrected Regulation 32(1) actor list — 26 December 2026
 
 The corrected statutory actor list and removal of the erroneous SAPS-member test passed the full CI workflow on commit `010f8241b30a3130473bfcf04f8eb02d521e168c`: run [51941513513](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51941513513) completed successfully, including model inventory. This supersedes the earlier successful run for the incorrect actor interpretation. The model now matches the official wording: clerk of the court, sheriff or peace officer; the separate police-assistance rule remains separately represented.
+
+
+### Regulation 32(5)–(6), (11) and (18) — electronic-service event join — 26 December 2026
+
+Added `Regulation32ElectronicServiceEvent` and its compliance predicate. The event binds sender, document, intended recipient, destination, medium, section 13(1)(b) permissibility, transmission, original-force effect for the received/printed document, delivery evidence, return of service, proof attachment and the no-certification/original treatment under 32(18). Added positive and negative regressions for section 13(1)(b), missing delivery evidence, missing return and omitted original/no-certification effect. Exact-head CI is pending.
