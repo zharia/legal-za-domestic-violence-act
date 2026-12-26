@@ -190,3 +190,8 @@ The Form 41 request is now explicitly conditional on the Regulation 32(14) branc
 ### 26 December 2026 — Regulation 32(15)–(16): Form 41 to Form 42 continuity
 
 The alternative-service workflow now joins the Form 41 request to the corresponding Form 42 court decision. It requires the decision to use the same request event, originating failed-service event and intended recipient as the request trigger. The trigger itself is joined to the precise Form 40 non-service return and Regulation 32(14) inability-to-serve condition. Both grant and refusal outcomes remain modelled; the court's decision is not inferred from the request or its stated reasons. Regressions reject a detached request event and substituted service event.
+
+
+### Verification note — Form 41 trigger fixture correction
+
+CI identified that the non-service routing fixture's embedded Form 40 service and return event identifiers diverged, violating the existing Form 40 event-link invariant. The fixture now uses the same identity for both. No compliance predicate was weakened. Corrected exact-head run: [51990067829](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51990067829), queued at time of this update.
