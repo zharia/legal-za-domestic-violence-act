@@ -135,3 +135,8 @@ The 24-hour filing limit is now represented at minute resolution, with an inclus
 ### Regulation 32(9) — filing-clock provenance refinement (26 December 2026)
 
 The minute-resolution 24-hour bound is now tied to the source timestamp carried by the same identity-linked Form 40 service/attempt event. The filing event cannot supply a different start time while retaining the same service-event identity. A negative regression substitutes the filing-side timestamp and requires rejection. The inclusive 1,440-minute bound remains unchanged. “As soon as possible” remains an explicit evaluative proposition: no unsupported numerical grace period or mechanical proxy is introduced. Exact-head verification pending.
+
+
+### Regulation 32(8) — concrete attempt provenance (26 December 2026)
+
+The Form 40 event model now represents each non-service attempt as a distinct evidence record with its own positive identity, attempted-at minute serial, attempt description and outcome/reason presence. Each attempt is joined to the enclosing Form 40 service-event identity, document identity and intended-recipient identity. The non-service branch requires at least one such record. Regressions reject an empty attempt list and mismatches in event, document, recipient or attempt identity. This implements the existing audit disposition without treating a Boolean “attempts recorded” as proof of which attempts were made. No statutory minimum count, prescribed attempt sequence or success condition is inferred. Exact-head verification pending.
