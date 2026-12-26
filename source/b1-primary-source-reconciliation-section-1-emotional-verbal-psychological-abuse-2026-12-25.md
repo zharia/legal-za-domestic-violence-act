@@ -4,7 +4,7 @@
 **DVA anchor:** s 1(1), definition of “emotional, verbal or psychological abuse”  
 **Primary source:** Act 14 of 2021 s 2, GG 45824, printed pp. 10–11  
 **Commencement:** 14 April 2023 under Proclamation R.117/2023  
-**Status:** source hierarchy and version operation validated; example-level semantic mapping remains open.
+**Status:** source hierarchy, typed example mapping and exact-head Lean verification validated; independent South African legal review remains open.
 
 ## 1. Source hierarchy and version operation
 
@@ -45,10 +45,15 @@ Each illustration is linked to the same complainant identity carried by `Emotion
 - [x] Add typed evidence annotations for all eight examples and their individual qualifiers.
 - [x] Keep the illustrative list optional/non-exhaustive in the predicate.
 - [x] Bind each illustration to the same complainant; bind close-vicinity and animal-welfare relationships to that complainant.
-- [ ] Exact-head full Lean CI, including executable model inventory.
+- [x] Exact-head full Lean CI, including executable model inventory — run 51998406451, code head `f8c45f10ae81a3c8a7843fc4ec0b34dea13df5f0`.
 - [ ] Independent South African legal review.
 
-**This closes a bounded B1 source hierarchy only; the example-level semantic mapping remains open.**
+**The bounded B1 source hierarchy and typed example-level semantic mapping are implemented and exact-head CI-verified; independent legal review remains open.**
 
 
 The broad opening-standard predicate is included in the full passing build. The eight illustrative paragraph examples and their individual qualifiers remain open for typed evidence annotations; the “including” list is not treated as exhaustive.
+
+
+## 5.1 Exact-head acceptance — 26 December 2026
+
+The full Lean workflow passed on code head `f8c45f10ae81a3c8a7843fc4ec0b34dea13df5f0`: run [51998406451](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51998406451). Both the pinned Lean build and executable model inventory passed. This verifies the typed eight-example mapping and the general opening-standard predicate in the current formalisation. It does not constitute independent legal review or establish the truth of underlying factual evidence.
