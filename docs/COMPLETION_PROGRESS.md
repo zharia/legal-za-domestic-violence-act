@@ -8483,3 +8483,8 @@ The retained-evidence artifact model and its source-event provenance regressions
 The existing event-relative filing predicate used an hour serial and an inclusive `+24` bound. That representation could not distinguish a filing exactly 24 hours after service from one that was late by less than an hour if times were rounded. Replaced the time fields with minute-resolution serials and enforce the inclusive `+1440` minute boundary. Updated fixtures to place the electronic filing exactly at the 24-hour boundary and added explicit rejection of a filing one minute late and of a filing timestamp preceding the service/attempt. This is a precision improvement to the statutory deadline model, not a change to the legal period.
 
 Lean change: `57818b4056b848600a39ae04de9810c516f06520`; regression change: `a7a0da56e323668a809c8971a1b09b3c5cc1ed49`. Exact-head CI pending.
+
+
+## 26 December 2026 — Regulation 32(9) filing-clock provenance
+
+The minute-resolution 24-hour filing calculation is now anchored to the originating Form 40 service/attempt event. `Regulation32Form40EventLink` carries the source event's minute-serial timestamp, and `Regulation32ReturnFilingEventLinkedCompliant` requires the filing record's start timestamp to equal that value. This prevents a filing record from choosing a more favourable independent start time while retaining the same service-event identifier. Added a negative executable regression that substitutes the filing-side timestamp and confirms rejection. The model retains the inclusive 1,440-minute outer limit and does not invent a numerical definition of “as soon as possible”; that remains an expressly recorded evaluative condition. Exact-head CI pending.
