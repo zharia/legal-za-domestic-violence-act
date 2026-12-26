@@ -13647,8 +13647,11 @@ def regulation32HandFilingFixture : Regulation32ReturnFiling :=
     electronicDeliveryConfirmationObtained := False
     returnCompleted := True
     proofOfFilingKept := False
+    filingProofArtifactIdentity := none
     deliveryReportKept := False
-    returnKept := True }
+    deliveryReportArtifactIdentity := none
+    returnKept := True
+    retainedReturnArtifactIdentity := some 3 }
 
 def regulation32EmailFilingFixture : Regulation32ReturnFiling :=
   { regulation32HandFilingFixture with
@@ -13657,7 +13660,9 @@ def regulation32EmailFilingFixture : Regulation32ReturnFiling :=
     destinationRecorded := True
     electronicDeliveryConfirmationObtained := True
     proofOfFilingKept := True
-    deliveryReportKept := True }
+    filingProofArtifactIdentity := some 4
+    deliveryReportKept := True
+    deliveryReportArtifactIdentity := some 5 }
 
 def regulation32PortalFilingFixture : Regulation32ReturnFiling :=
   { regulation32EmailFilingFixture with channel := .onlinePortal }
@@ -13670,6 +13675,9 @@ def regulation32ReturnFilingEventFixture : Regulation32ReturnFilingEventLink :=
     filingReturnIdentity := 10
     returnFilerIdentity := 41
     clerkRecipientIdentity := 2
+    filingProofSourceEventIdentity := 91
+    deliveryReportSourceEventIdentity := 10
+    retainedReturnSourceEventIdentity := 10
     returnRecord := regulation32Form40EventFixture
     filing := regulation32EmailFilingFixture }
 
@@ -14304,6 +14312,55 @@ example : ¬ Regulation32Form41Compliant
       requesterCapacity := .personActingForComplainant
       requesterIdentity := 50 } := by
   simp [Regulation32Form41Compliant, regulation32Form41Fixture]
+
+
+/-- Electronic filing must retain a concrete filing-proof artifact. -/
+example : ¬ Regulation32ReturnFilingCompliant
+    { regulation32EmailFilingFixture with filingProofArtifactIdentity := none } := by
+  simp [Regulation32ReturnFilingCompliant, regulation32EmailFilingFixture,
+    regulation32HandFilingFixture]
+
+/-- Electronic filing must retain a concrete delivery-report artifact. -/
+example : ¬ Regulation32ReturnFilingCompliant
+    { regulation32EmailFilingFixture with deliveryReportArtifactIdentity := none } := by
+  simp [Regulation32ReturnFilingCompliant, regulation32EmailFilingFixture,
+    regulation32HandFilingFixture]
+
+/-- The retained return itself must have an artifact identity. -/
+example : ¬ Regulation32ReturnFilingCompliant
+    { regulation32EmailFilingFixture with retainedReturnArtifactIdentity := none } := by
+  simp [Regulation32ReturnFilingCompliant, regulation32EmailFilingFixture,
+    regulation32HandFilingFixture]
+
+/-- Filing proof is evidence of the filing event, not a different event. -/
+example : ¬ Regulation32ReturnFilingEventLinkedCompliant
+    { regulation32ReturnFilingEventFixture with filingProofSourceEventIdentity := 92 } := by
+  simp [Regulation32ReturnFilingEventLinkedCompliant,
+    Regulation32ReturnFilingCompliant, regulation32ReturnFilingEventFixture,
+    regulation32EmailFilingFixture, regulation32HandFilingFixture,
+    Regulation32Form40EventLinkedCompliant, Regulation32Form40Compliant,
+    IsRegulation32ReturnFiler, regulation32Form40EventFixture,
+    regulation32Form40Fixture]
+
+/-- Delivery proof is evidence of the originating service event. -/
+example : ¬ Regulation32ReturnFilingEventLinkedCompliant
+    { regulation32ReturnFilingEventFixture with deliveryReportSourceEventIdentity := 92 } := by
+  simp [Regulation32ReturnFilingEventLinkedCompliant,
+    Regulation32ReturnFilingCompliant, regulation32ReturnFilingEventFixture,
+    regulation32EmailFilingFixture, regulation32HandFilingFixture,
+    Regulation32Form40EventLinkedCompliant, Regulation32Form40Compliant,
+    IsRegulation32ReturnFiler, regulation32Form40EventFixture,
+    regulation32Form40Fixture]
+
+/-- The retained return artifact is tied to the return event itself. -/
+example : ¬ Regulation32ReturnFilingEventLinkedCompliant
+    { regulation32ReturnFilingEventFixture with retainedReturnSourceEventIdentity := 93 } := by
+  simp [Regulation32ReturnFilingEventLinkedCompliant,
+    Regulation32ReturnFilingCompliant, regulation32ReturnFilingEventFixture,
+    regulation32EmailFilingFixture, regulation32HandFilingFixture,
+    Regulation32Form40EventLinkedCompliant, Regulation32Form40Compliant,
+    IsRegulation32ReturnFiler, regulation32Form40EventFixture,
+    regulation32Form40Fixture]
 
 end DomesticViolenceAct
 
