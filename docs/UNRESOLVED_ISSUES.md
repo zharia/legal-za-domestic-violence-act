@@ -1987,3 +1987,6 @@ The next Act-level documentary target is s 5B(11)(a): direction, service, transm
 Regulation 21 source provenance is accepted by exact-head full CI `51867081738` and `51867286177`, including website ownership, archived capture identity, provider-list publication, Justice DG distribution and conditional provider-change notice. Regulation 22 Form 28/State-payment/refund provenance is accepted by `51866879550` and `51866913659`.
 
 The bounded s 5B(11)(a) Form 16/Regulation 32/Form 18 source packet and response-time/calendar layer passed `51853434677` and `51854827630`. A positive Form 19/Form 22 extension source join is integrated and included in the full repository pass `51867286177`. New negative Form 19 artifact and Form 22 service-return-event substitutions await exact-head CI `eb1111f449f33273ebcd33ce95289b28c71fa2a8`. Remaining scenario coverage: refused extension, granted cancellation and refused cancellation.
+
+
+U-028 Form 19/Form 22 source identity regressions passed exact-head full CI `51867929774`. Identity-level scenarios now cover refused extension, granted cancellation and refused cancellation, and reject mismatched application-kind/outcome pairings. Exact-head CI pending for `9533636da465f4d4c3ebcc0d652a9b43bc200541`.
