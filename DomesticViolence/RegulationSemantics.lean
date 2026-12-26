@@ -1334,7 +1334,8 @@ structure Regulation16Form18Content where
   originNumberFoundInProviderRecords : Prop
   hostingProviderInformationRecorded : Prop
   removalAndDisablingCapabilityAssessmentRecorded : Prop
-  additionalRemovalFacilitationInformationRecorded : Prop
+  respondentOrProviderIdentificationInformationAvailable : Prop
+  respondentOrProviderIdentificationInformationRecorded : Prop
   respondentNotifiedWithin48HoursOfProvidingInformation : Prop
   respondentNotificationElectronicMethodRecorded : Prop
   respondentNotificationRecipientIdentity : Nat
@@ -1374,10 +1375,11 @@ def Regulation16Form18ContentCompliant
            f.communicationOutcomeRecorded ∧
            (f.originNumberContactedRecipient →
              f.communicationDateTimeAndDurationRecorded))) ∧
-        (f.otherProviderKnown → f.otherProviderDetailsRecorded))) ∧
+        (f.otherProviderKnown → f.otherProviderDetailsRecorded) ∧
+        (f.respondentOrProviderIdentificationInformationAvailable →
+          f.respondentOrProviderIdentificationInformationRecorded))) ∧
   f.hostingProviderInformationRecorded ∧
   f.removalAndDisablingCapabilityAssessmentRecorded ∧
-  f.additionalRemovalFacilitationInformationRecorded ∧
   f.respondentNotifiedWithin48HoursOfProvidingInformation ∧
   f.respondentNotificationElectronicMethodRecorded ∧
   0 < f.respondentNotificationRecipientIdentity ∧
