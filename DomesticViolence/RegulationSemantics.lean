@@ -2849,6 +2849,15 @@ structure Regulation27BreachReportJoin where
 
 def Regulation27BreachIdentityLinked (j : Regulation27BreachReportJoin) : Prop :=
   let l := j.identityLink
+  0 < l.caseIdentity ∧
+  0 < l.protectionOrderIdentity ∧
+  0 < l.warrantIdentity ∧
+  0 < l.complainantIdentity ∧
+  0 < l.affidavitDeponentIdentity ∧
+  0 < l.respondentIdentity ∧
+  0 < l.breachedTermIdentity ∧
+  0 < l.breachEventIdentity ∧
+  0 < l.policeStationIdentity ∧
   j.affidavit.form35Content.complainantIdentity = l.complainantIdentity ∧
   j.affidavit.form35Content.respondentIdentity = l.respondentIdentity ∧
   j.affidavit.form35Content.protectionOrderIdentity = l.protectionOrderIdentity ∧
@@ -3142,6 +3151,11 @@ structure Regulation28IntegratedNotice where
 
 def Regulation28IdentityLinked (j : Regulation28IntegratedNotice) : Prop :=
   let i := j.identity
+  0 < i.caseIdentity ∧
+  0 < i.respondentIdentity ∧
+  0 < i.policeMemberIdentity ∧
+  0 < i.hearingIdentity ∧
+  0 < i.noticeIdentity ∧
   i.caseIdentity = i.caseIdentityInNotice ∧
   i.caseIdentity = i.caseIdentityInDocket ∧
   i.caseIdentity = i.caseIdentityInClerkCopy ∧
