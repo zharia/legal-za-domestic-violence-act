@@ -21680,6 +21680,43 @@ def regulation33ValidRegister : Regulation33AppealReviewRegister :=
     noticeUploadedToRepository := True
     outcomeUploadedToRepository := True }
 
+def regulation33ValidRegisterCollection : Regulation33RegisterCollection :=
+  { entries := [regulation33ValidRegister]
+    clerkIdentity := 334 }
+
+example : Regulation33RegisterCollectionCompliant
+    regulation33ValidRegisterCollection := by
+  simp [Regulation33RegisterCollectionCompliant, Regulation33Compliant,
+    Regulation33RecordIdentityLinked, regulation33ValidRegisterCollection,
+    regulation33ValidRegister]
+
+/-- A register collection cannot contain the same notice twice. -/
+example : ¬ Regulation33RegisterCollectionCompliant
+    { regulation33ValidRegisterCollection with
+      entries := [regulation33ValidRegister, regulation33ValidRegister] } := by
+  simp [Regulation33RegisterCollectionCompliant, Regulation33Compliant,
+    Regulation33RecordIdentityLinked, regulation33ValidRegisterCollection,
+    regulation33ValidRegister]
+
+/-- A register collection must contain its clerk's records; an empty
+list is not a complete register. -/
+example : ¬ Regulation33RegisterCollectionCompliant
+    { regulation33ValidRegisterCollection with entries := [] } := by
+  simp [Regulation33RegisterCollectionCompliant,
+    regulation33ValidRegisterCollection]
+
+/-- Entries from another clerk cannot be silently merged into this
+clerk-maintained register. -/
+example : ¬ Regulation33RegisterCollectionCompliant
+    { regulation33ValidRegisterCollection with
+      entries := [{ regulation33ValidRegister with
+        identity := { regulation33ValidRegister.identity with
+          clerkIdentity := 335
+          registerMaintainerIdentity := 335 } }] } := by
+  simp [Regulation33RegisterCollectionCompliant, Regulation33Compliant,
+    Regulation33RecordIdentityLinked, regulation33ValidRegisterCollection,
+    regulation33ValidRegister]
+
 def regulation33ValidRegisterSource : Regulation33RegisterSourceEvidence :=
   { noticeDocumentIdentity := 33001
     noticeDocumentIdentityInRegister := 33001
