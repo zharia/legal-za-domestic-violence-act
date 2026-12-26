@@ -35245,6 +35245,24 @@ example : ¬ Regulation24PartyServiceSourceEvidenceLinked
     regulation11To32ValidInPersonJoin,
     regulation24RespondentServiceSource]
 
+/-- Matching zero service-event identities cannot establish a source join. -/
+example : ¬ Regulation24PartyServiceSourceEvidenceLinked
+    regulation24ValidPartyServiceJoin
+    { regulation24RespondentServiceSource with
+      serviceEventIdentity := 0
+      serviceEventIdentityInReturn := 0 } := by
+  simp [Regulation24PartyServiceSourceEvidenceLinked,
+    Regulation24PartyServiceJoinCompliant,
+    Regulation24PartyServiceIdentityLinked,
+    Regulation24Compliant, Regulation24FormsRequired,
+    Regulation32Compliant, Regulation32AuthorityCompliant,
+    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
+    IsRegulation32HandServiceActor, regulation24ValidPartyServiceJoin,
+    regulation24Extended, regulation24DischargeOnly, regulation24NoChange,
+    regulation11To32ValidInPersonJoin,
+    regulation24RespondentServiceSource]
+
 example : Regulation24BothPartiesServiceBundleCompliant
     regulation24ValidPartyServiceJoin
     regulation24ValidComplainantServiceJoin := by
@@ -35424,6 +35442,30 @@ example : ¬ Regulation24AlternativeServiceSourceEvidenceLinked
       serviceRequesterIdentity := 0,
       serviceRequesterIdentityInNotification := 0,
       serviceRequesterIdentityInForm41 := 0 } := by
+  simp [Regulation24AlternativeServiceSourceEvidenceLinked,
+    Regulation24AlternativeServiceJoinCompliant,
+    Regulation24AlternativeServiceIdentityLinked,
+    Regulation24Compliant, Regulation24FormsRequired,
+    Regulation32Compliant, Regulation32AuthorityCompliant,
+    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
+    LikelihoodAssessment.ServiceRequesterDetermined,
+    IsRegulation32HandServiceActor, regulation24ValidAlternativeJoin,
+    regulation24ValidAlternativeNotice, regulation24Extended,
+    regulation24DischargeOnly, regulation24NoChange,
+    regulation24ValidAlternativeFacts,
+    regulation23ValidAlternativeNonServiceReturn,
+    regulation23ValidAlternativeNonServiceFacts,
+    regulation11To32ValidInPersonJoin,
+    regulation24ValidAlternativeSource]
+
+/-- A zero-valued alternative-order identity is rejected even
+when the Form 42 copy carries the same sentinel. -/
+example : ¬ Regulation24AlternativeServiceSourceEvidenceLinked
+    regulation24ValidAlternativeJoin
+    { regulation24ValidAlternativeSource with
+      alternativeOrderIdentity := 0
+      alternativeOrderIdentityInForm42 := 0 } := by
   simp [Regulation24AlternativeServiceSourceEvidenceLinked,
     Regulation24AlternativeServiceJoinCompliant,
     Regulation24AlternativeServiceIdentityLinked,
