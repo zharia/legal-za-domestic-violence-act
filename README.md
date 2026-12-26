@@ -1691,3 +1691,6 @@ The Regulation 32(1) actor audit also corrected the special hand-service whiteli
 
 
 The Regulation 32(1) special actor correction (sheriff/peace officer/SAPS member; clerk excluded from this special route) passed the full CI workflow, including model inventory, on run [51940939650](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51940939650). A further Form 40 refinement now adds recipient age, conditional relationship particulars and non-service attempt records; this and the cost/police-assistance records are undergoing separate exact-head verification. Details are in the [completion ledger](docs/COMPLETION_PROGRESS.md).
+
+
+Regulation 32(3)–(4) police-assistance and service-cost allocation refinements have also passed full CI, including model inventory, on run [51941041002](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51941041002). Work has moved to identity-bound non-service re-routing and immediate notice under 32(13)–(14); that latest increment is awaiting exact-head CI. See the [completion ledger](docs/COMPLETION_PROGRESS.md).
