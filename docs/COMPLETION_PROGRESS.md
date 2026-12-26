@@ -8683,3 +8683,8 @@ A review of the new Form 34 predicate found that the first encoding required the
 ### Form 35 terminology precision
 
 Renamed the Form 35 commissioner address field in the Lean record and fixtures from a generic “work address” label to `commissionerBusinessAddressRecorded`, matching the prescribed form's “Business Address” label. This is a source-alignment correction only; the required field and compliance effect are unchanged. Exact-head CI pending.
+
+
+### Form 35 identity-join proof correction
+
+The latest inventory narrowed the remaining Form 35 failure to the positive Regulation 27 join example: it unfolded the Form 35 compliance predicate but did not unfold the shared Form 35 fixture, leaving the six field-to-packet identity equalities opaque. The shared fixture is now explicitly unfolded in every remaining Regulation 27 proof context that uses it. The field requirements and identity joins are unchanged. Exact-head CI queued.
