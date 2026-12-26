@@ -7722,3 +7722,8 @@ Added `Regulation20AdditionalEvidenceSourceEvidence` and `Regulation20Additional
 ### s 5B(11)(b) cross-route substitution audit — accepted
 
 Exact-head full CI [51872038073](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51872038073) passed for `e9e7ab7f597d5273616e509aea2fda6007814b18`. The verified negatives reject Form 24/Form 26 cross-route substitution in both directions, a Form 26 source transaction from a different challenge under the same removal order, and a substituted Form 25 request identity. The four affidavit source routes remain distinct.
+
+
+### Regulation 20 Form 25/Form 26 source provenance — accepted
+
+Exact-head full CI [51872225535](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51872225535) passed for `e8d67319c598a97a5e921ea75a5f2232cf9a5e4c`. The positive Form 25/Form 26 source packet and negative request-service-return and provider-affidavit-court-submission artifact substitutions passed full Lean build and executable inventory. Form 24 source-document/artifact provenance has now been added separately at code head `f29b5adec4e60168273ec8d5413d5c21206f766d`; exact-head CI `51872513065` is queued.
