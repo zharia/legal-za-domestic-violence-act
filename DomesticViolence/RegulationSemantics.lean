@@ -2238,22 +2238,32 @@ section 17(1)(a) charge particulars. -/
 structure Regulation28Form36Content where
   identifiesCourtAndCase : Prop
   identifiesRespondent : Prop
+  identifiesRespondentHomeAddress : Prop
+  identifiesRespondentSex : Prop
+  identifiesRespondentOccupationOrStatus : Prop
+  identifiesRespondentIdOrDateOfBirth : Prop
   specifiesPersonalAppearance : Prop
   specifiesHearingPlaceDateAndTime : Prop
   identifiesSection17_1_aCharge : Prop
   statesDatePlaceAndDistrictOfAllegedContravention : Prop
   statesParticularsOfAllegedContravention : Prop
+  statesFailureToAppearWarning : Prop
   memberCertifiesHandingOriginalToRespondent : Prop
   memberCertifiesExplanationToRespondent : Prop
 
 def Regulation28Form36ContentComplete (f : Regulation28Form36Content) : Prop :=
   f.identifiesCourtAndCase ∧
   f.identifiesRespondent ∧
+  f.identifiesRespondentHomeAddress ∧
+  f.identifiesRespondentSex ∧
+  f.identifiesRespondentOccupationOrStatus ∧
+  f.identifiesRespondentIdOrDateOfBirth ∧
   f.specifiesPersonalAppearance ∧
   f.specifiesHearingPlaceDateAndTime ∧
   f.identifiesSection17_1_aCharge ∧
   f.statesDatePlaceAndDistrictOfAllegedContravention ∧
   f.statesParticularsOfAllegedContravention ∧
+  f.statesFailureToAppearWarning ∧
   f.memberCertifiesHandingOriginalToRespondent ∧
   f.memberCertifiesExplanationToRespondent
 
