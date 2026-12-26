@@ -153,3 +153,8 @@ The event record now distinguishes the request itself (positive request identity
 ### Regulation 32(2)(a) — certified-copy handover event
 
 A new event-level record ties the certified-copy artifact to the same service event, document and actual recipient in the Form 40 record. The model requires a hand-service branch, positive artifact/document/recipient identities, document identity equality, actual-recipient equality and handover-recipient equality. Regressions reject a different document, different recipient and detached service event. This resolves the identified identity-binding gap; it does not independently prove real-world certification or handover. Exact-head CI pending.
+
+
+### Regulation 32(2)(b) — forwarding routes
+
+The Gazette distinguishes forwarding from service and prescribes two forwarding methods: electronic transmission, or handing a certified copy to the person who must receive it. The model now uses a closed method type and an event record bound to the exact document and intended recipient. The electronic route requires transmission-artifact identity; the certified-copy route requires certified-copy artifact identity; cross-route artifact substitution is disallowed. Regressions cover both valid routes and document/recipient/evidence omissions. This is an internal evidence model, not proof that the external transmission or physical handover actually occurred. Exact-head CI pending.
