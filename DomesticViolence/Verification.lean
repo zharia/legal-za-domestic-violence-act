@@ -38954,7 +38954,9 @@ theorem section5BFailureToFurnishExtensionForm18SourceLinked :
     section5BFailureToFurnishExtensionForm18Source,
     regulation16ValidFilingJoin, regulation16ValidProviderAffidavit,
     Regulation16FilingJoinCompliant, Regulation16Compliant,
-    Regulation16FilingIdentityLinked, section5BFailureToFurnishForm18ResponseSource,
+    Regulation16Form18ContentCompliant, Regulation16FilingIdentityLinked,
+    regulation16ValidForm18Content, section5BFailureToFurnishForm18Content,
+    section5BFailureToFurnishForm18ResponseSource,
     section5BCalendarFixture, hValid]
 
 theorem section5BFailureToFurnishExtensionForm18TimelinessLinked :
