@@ -8814,3 +8814,8 @@ Refined the negative test so it changes both the Commissioner's notification art
 ### Minute-resolution Regulation 29 verification accepted — 26 December 2026
 
 The minute-resolution Regulation 29 deadline, exact 1,440-minute boundary, one-minute-late rejection, pre-issue rejection, and issue → notification → both recipient services → ICMS capture ordering passed the pinned Lean build, proof-hole checks and executable model inventory at code head `8e1acc0aaa7af40ada84fadcbb307be5924a2124` in [CI run 52014752963](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52014752963). The subsequent isolated distinct-recipient-artifact regression is a later change and remains under exact-head verification.
+
+
+## 27 December 2026 — Regulation 31 recipient-copy artifact separation
+
+Strengthened `Regulation31NoticeSourceEvidenceLinked`: the court-record Form 39 artifact, complainant forwarding artifact and respondent forwarding artifact must be three distinct positive artifact identities. The underlying notice/document identity may remain common where the same Form 39 content is copied; the model distinguishes the separate rendered/delivered artifacts rather than inventing different legal notices. Added negative regressions that make the two party copies the same artifact and that reuse the court-record artifact as a forwarded copy. Existing recipient-specific forwarding-record identities and party/document joins remain in force. This models documentary artifact distinction; actual delivery still depends on the separately represented forwarding/service evidence. Exact-head CI pending.
