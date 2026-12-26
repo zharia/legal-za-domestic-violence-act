@@ -86,3 +86,10 @@ The follow-on predicate `Regulation24AlternativeServiceTimingAndSourceLinked` co
 Removed the stale requirement in `Regulation24Compliant` that Form 40/41 capture must occur whenever the clerk cannot serve one or both parties. Subregulation (4) requires the forms to be completed and the court approached; subregulation (5) separately requires capture/recording after service under (3) has been effected. The capture field was therefore removed from `Regulation24ExtendedDateNotice`, and the earlier blanket missing-capture negative test was superseded by the conditional timing regression.
 
 `Regulation24PartialServiceAndAlternativeSourceLinked` further composes the alternative-service join with the successful service join for the other party. It requires shared case and interim-order identity, distinct party identity, and the source evidence for both branches when partial service is asserted. A same-party service substitution is rejected. Exact-head CI for `3a9caa80f3a1da64774aec922fcc580f4e1e395a` is pending (`51918316317`).
+
+
+## Regulation 25–26 warrant identity follow-through — 26 December 2026
+
+The next warrant tranche is now implemented in `DomesticViolence/RegulationSemantics.lean` and `DomesticViolence/Verification.lean`. Regulation 25's Form 33 warrant, same-day ICMS/repository capture and submission of the certified warrant and protection-order copy to the complainant's chosen police station remain separately modelled and source-linked. Regulation 26's Form 34 affidavit, existing-warrant disposition, further warrant, repository capture, chosen-station submission and electronic complainant notification remain separately modelled; no Regulation 25 ICMS duty is imported into Regulation 26.
+
+The identity joins now additionally reject zero-valued case, protection-order, warrant, complainant, chosen-station and issue-day keys. Positive and negative regressions are included. Exact-head CI for this latest identity refinement is pending; see [completion progress](../docs/COMPLETION_PROGRESS.md). The Regulation 24(5) capture-trigger integration noted above remains a separate open item.
