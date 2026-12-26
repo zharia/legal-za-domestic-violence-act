@@ -21877,6 +21877,51 @@ def regulation35MissingImportedRegulations : Regulation35LegalAidScope :=
 example : ¬ Regulation35Compliant regulation35MissingImportedRegulations := by
   simp [Regulation35Compliant, regulation35MissingImportedRegulations]
 
+def regulation36TransitionalActFixture : Regulation36TransitionalActLink :=
+  { priorActIdentity := 3601
+    repealedProvisionIdentity := 3602
+    correspondingNewProvisionIdentity := some 3603
+    actDoneUnderRepealedProvision := True
+    correspondingProvisionExists := True
+    actCouldHaveBeenDoneUnderNewProvision := True
+    treatedAsDoneUnderNewProvision := True }
+
+def regulation36PreservingTransitionFixture : Regulation36Transitional :=
+  { priorRegulationsR1311Repealed := True
+    priorActCouldHaveBeenDoneUnderCorrespondingNewProvision := True
+    priorActTreatedAsDoneUnderNewProvision := True }
+
+example : Regulation36TransitionalActLinkedCompliant
+    regulation36PreservingTransitionFixture regulation36TransitionalActFixture := by
+  simp [Regulation36TransitionalActLinkedCompliant, Regulation36Compliant,
+    regulation36PreservingTransitionFixture, regulation36TransitionalActFixture]
+
+/-- A prior act that qualifies for transitional treatment cannot be silently
+omitted from the deemed-continuation rule. -/
+example : ¬ Regulation36TransitionalActLinkedCompliant
+    regulation36PreservingTransitionFixture
+    { regulation36TransitionalActFixture with
+      treatedAsDoneUnderNewProvision := False } := by
+  simp [Regulation36TransitionalActLinkedCompliant, Regulation36Compliant,
+    regulation36PreservingTransitionFixture, regulation36TransitionalActFixture]
+
+/-- The transitional rule requires an identified corresponding new provision;
+it does not permit an ungrounded assertion that a prior act qualifies. -/
+example : ¬ Regulation36TransitionalActLinkedCompliant
+    regulation36PreservingTransitionFixture
+    { regulation36TransitionalActFixture with
+      correspondingNewProvisionIdentity := none } := by
+  simp [Regulation36TransitionalActLinkedCompliant, Regulation36Compliant,
+    regulation36PreservingTransitionFixture, regulation36TransitionalActFixture]
+
+/-- A record cannot claim that an act was done under the repealed regulations
+without identifying the act itself. -/
+example : ¬ Regulation36TransitionalActLinkedCompliant
+    regulation36PreservingTransitionFixture
+    { regulation36TransitionalActFixture with priorActIdentity := 0 } := by
+  simp [Regulation36TransitionalActLinkedCompliant, Regulation36Compliant,
+    regulation36PreservingTransitionFixture, regulation36TransitionalActFixture]
+
 def regulation36UnpreservedPriorAct : Regulation36Transitional :=
   { priorRegulationsR1311Repealed := True
     priorActCouldHaveBeenDoneUnderCorrespondingNewProvision := True
