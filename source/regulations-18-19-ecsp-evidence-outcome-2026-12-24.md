@@ -74,3 +74,8 @@ The previous Reg 18 predicates grouped individual Form 20 and Form 21 particular
 Form 21 now separately records the affidavit/request/application/direction/provider/deponent/clerk identities; clerk contact details; designated person and provider contact details; deponent name, identity, designation, provider and address; response to the requested evidence; signature and date; all three oath-question answers; the commissioner's acknowledgement of understanding; signature in the commissioner's presence; oath/affirmation administration; commissioner identity and appointment/work particulars; and confidentiality. The Form 20 and Form 21 request, application, direction, provider and clerk identities are bound across the form pair and Regulation 32 service join; Form 21 affidavit and deponent identities are bound to capture/court-submission provenance.
 
 Negative regressions reject an invalid Form 20 deadline time, an omitted Form 21 oath-conscience answer and a substituted Form 21 deponent. The model formalises prescribed fields and identity continuity, not the truth or legal sufficiency of the affidavit's substantive assertions. Exact-head CI pending.
+
+
+### Form 20 cancellation-ground continuity
+
+The Form 20 selected cancellation ground is now required to equal the ground selected in the underlying Form 19 application. A negative Regulation 18–32 regression constructs a valid Form 19 cancellation application but substitutes a different Form 20 cancellation ground; the joined workflow rejects it. Extension remains the no-cancellation-ground branch. Exact-head CI pending.
