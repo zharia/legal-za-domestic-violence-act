@@ -36654,8 +36654,10 @@ def section5bDirectionApplicationSourceFixture :
     section4ApplicationArtifactIdentityInCapture := 10012
     directionSourceDocumentIdentity := 9011
     directionSourceDocumentIdentityInCourtRecord := 9011
-    directionArtifactIdentity := 901
-    directionArtifactIdentityInCourtRecord := 901
+    directionIdentity := 901
+    directionIdentityInCourtRecord := 901
+    directionArtifactIdentity := 9012
+    directionArtifactIdentityInCourtRecord := 9012
     applicationAffidavitSourceDocumentIdentity := 70011
     applicationAffidavitSourceDocumentIdentityInCourtRecord := 70011
     applicationAffidavitArtifactIdentity := 70012
@@ -36716,6 +36718,25 @@ is rejected by the s 5B(1)(b) source link. -/
 example : ¬ Section5BDirectionApplicationSourceLinked
     { section5bDirectionApplicationSourceFixture with
       directionArtifactIdentityInCourtRecord := 999 } := by
+  simp [Section5BDirectionApplicationSourceLinked,
+    section5bDirectionApplicationSourceFixture,
+    section5bInfrastructureFixture, section5bValidDirectionGateway,
+    Section5BDisclosureInfrastructureLinkedPermitted,
+    Section5BDirectionPermitted, IsDvaElectronicDisclosure,
+    IsDvaElectronicCommunication, ElectronicPayloadQualifies,
+    IsDvaElectronicCommunicationsService,
+    IsDvaElectronicCommunicationsNetwork,
+    IsDvaElectronicCommunicationsServiceProvider,
+    IsDvaElectronicCommunicationsIdentityNumber,
+    Section5BPrescribedDirectionDefinitionLinkedCompliant,
+    Section5BDirectionServiceCompliant, IsDvaPrescribed,
+    section5bPrescribedDirectionFixture]
+
+/-- The direction instrument identity is a separate key from the
+artifact carrying the Form 16 document. -/
+example : ¬ Section5BDirectionApplicationSourceLinked
+    { section5bDirectionApplicationSourceFixture with
+      directionIdentityInCourtRecord := 999 } := by
   simp [Section5BDirectionApplicationSourceLinked,
     section5bDirectionApplicationSourceFixture,
     section5bInfrastructureFixture, section5bValidDirectionGateway,
