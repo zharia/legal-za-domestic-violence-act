@@ -30500,6 +30500,12 @@ def regulation19UnreasonedUnsuccessfulOutcome : Regulation19To32ServiceJoin :=
   { regulation19To32ValidInPersonJoin with
       outcome := {
         regulation19ValidProviderOutcome with
+        form22Content := {
+          regulation19ValidProviderOutcome.form22Content with
+          outcomeMarkedSuccessful := False
+          outcomeMarkedUnsuccessful := True
+          reasonsForUnsuccessfulOutcomeRecorded := False
+        }
         outcomeMarkedSuccessful := False
         outcomeMarkedUnsuccessful := True
         reasonsForUnsuccessfulOutcomeRecorded := False
