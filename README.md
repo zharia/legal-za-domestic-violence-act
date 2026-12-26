@@ -1995,3 +1995,6 @@ The person-level case-scope model and its positive/negative regressions passed t
 ## 27 December 2026 — Regulation 36 transitional correspondence guard
 
 Tightened the event-level Regulation 36 transition model. A prior act may be deemed done under the new Regulations only when it could have been done under an identified corresponding new provision. The negative branch now rejects a claimed corresponding provision, a new-provision identity, or deemed continuation when the correspondence condition is false. Added two negative regressions alongside the existing positive continuation and missing-provision regressions. The model enforces the consequence of a supplied legal correspondence classification; it does not itself decide whether a real prior act legally qualifies. Dedicated source note: `source/regulation-36-transitional-correspondence-2026-12-27.md`. Exact-head CI pending.
+
+
+Regulation 36 now has a documentary correspondence-assessment model linking the prior act, the repealed and replacement instruments/provisions, and a distinct assessment artifact. The model checks source provenance and internal consistency; legal correspondence remains subject to source review. Exact-head CI is pending.
