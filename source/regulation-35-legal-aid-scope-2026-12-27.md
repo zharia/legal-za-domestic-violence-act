@@ -48,8 +48,3 @@ The first person-level model revision used an invalid Lean field identifier begi
 ### Regulation 35 exact-head CI acceptance — 27 December 2026
 
 The person-level case-scope model and its positive/negative regressions passed the pinned Lean build, proof-hole scan and executable model inventory at code head `f13b88972f8bf2c4bf6e8b1010f2c82e3a07a751` in [CI run 52017607189](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52017607189). This verifies the model implementation, not legal-aid eligibility or the grant of assistance.
-
-
-### Exact-head CI acceptance — Regulation 36 and 37 source evidence — 27 December 2026
-
-The combined Regulation 36 correspondence-source model and Regulation 37 commencement-source model passed the pinned Lean build, proof-hole scan and executable model inventory at code head `6127936b289085fe16ea17dddb7118f58f286e9e` in [CI run 52023346250](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52023346250). The failed intermediate inventory runs are retained and documented above. This acceptance verifies the Lean implementation and regression inventory, not the external authenticity of source artifacts or the legal correctness of a supplied Regulation 36 correspondence classification.
