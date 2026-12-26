@@ -1795,3 +1795,6 @@ The Regulation 32 non-service re-routing model now uses a closed destination typ
 
 
 The Form 41/Form 42 chain now preserves the originating failed-service event as well as the case and intended recipient. This refinement passed full CI on exact commit `e81c9d1c62e08d1289b1aca32787c55cebaf9b79` ([run 51978529075](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51978529075)).
+
+
+The Form 40 event now enforces the Regulation 32(7) return-filer actor set (clerk, SAPS member or sheriff), independently of the 32(1) hand-service actor set. This increment passed full CI on exact commit `d73bf59e7c32c779edd9c0c35d818d5d9c9008ca` ([run 51979708883](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51979708883)).
