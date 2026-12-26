@@ -8270,3 +8270,8 @@ The non-service routing record already distinguished the originating service att
 ### Regulation 32 consolidated source-ledger refresh — 26 December 2026
 
 Refreshed the consolidated R.3289 audit so its Regulation 32 inventory no longer calls the implementation merely "five models" or leaves the distinct actor sets implicit. It now enumerates the current typed families: authority/method, return and return-filer, filing channel/deadline, electronic transmission/proof, non-service routing, alternative-service request/authorisation, and amended-document capture. It also records the identity joins and the exact 32(1), 32(7) and 32(13)(a) actor sets. Commit: `b8c9840fc88d9c43d98057be522e0b3f47037107`.
+
+
+### CI proof correction — return-filer classification in composed Regulation 32 joins — 26 December 2026
+
+The build accepted the new return-filer field, but executable inventory exposed a proof-normalisation issue: many existing cross-regulation examples unfolded `Regulation32ReturnCompliant` without explicitly unfolding `IsRegulation32ReturnFiler`, leaving the expected sheriff/clerk proposition unsolved. Made the small classification definition a simp-normal form so the enumerated actor equalities reduce consistently in all composed joins. No actor category or legal condition was removed. Corrected in `a299d2fabd6cf754fa193c614c1eea6bc0d2973c`; exact-head CI pending.
