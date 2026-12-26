@@ -7444,8 +7444,10 @@ structure Regulation32PoliceAssistanceEvent where
   serverIsSapsMember : Prop
   resistanceEncounteredOrReasonablyAnticipated : Prop
   policeAssistanceRequested : Prop
+  policeAssistanceRequestIdentity : Option Nat
   requestedPoliceMemberIdentity : Option Nat
   policeAssistanceRendered : Prop
+  renderingPoliceMemberIdentity : Option Nat
 
 def Regulation32PoliceAssistanceCompliant
     (a : Regulation32PoliceAssistanceEvent) : Prop :=
@@ -7456,10 +7458,19 @@ def Regulation32PoliceAssistanceCompliant
     (IsRegulation32HandServiceActor a.serverActor ∧
      ¬ a.serverIsSapsMember ∧
      a.resistanceEncounteredOrReasonablyAnticipated ∧
-     a.requestedPoliceMemberIdentity.isSome = true)) ∧
+     (match a.policeAssistanceRequestIdentity with
+      | some request => 0 < request
+      | none => False) ∧
+     (match a.requestedPoliceMemberIdentity with
+      | some member => 0 < member
+      | none => False))) ∧
   (a.policeAssistanceRendered →
     (a.policeAssistanceRequested ∧
-     a.requestedPoliceMemberIdentity.isSome = true))
+     a.policeAssistanceRequestIdentity.isSome = true ∧
+     a.requestedPoliceMemberIdentity.isSome = true ∧
+     a.renderingPoliceMemberIdentity = a.requestedPoliceMemberIdentity)) ∧
+  (¬ a.policeAssistanceRendered →
+    a.renderingPoliceMemberIdentity = none)
 
 structure Regulation32ServiceCostAllocation where
   serviceEventIdentity : Nat
