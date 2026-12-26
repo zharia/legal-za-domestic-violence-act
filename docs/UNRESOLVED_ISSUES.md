@@ -2090,3 +2090,6 @@ The Form 35 field-level model, complainant-deponent condition and conditional ha
 
 
 Regulation 27 complainant/deponent identity continuity passed exact-head full CI `51928601936`. The next increment adds a distinct police receipt artifact, its record copy, authenticity assessment and match predicate; negative tests reject artifact substitution and missing authenticity assessment. Exact-head CI pending at `2af4c4f55e4bfca0dd05e6f8b7e83432bad56b42` (`51928976874`).
+
+
+Regulation 27 Form 35 prescribed-field, optional-reasons, complainant/deponent identity and police-receipt artifact provenance layers have passed their exact-head CI runs, latest `51928976874` (`2af4c4f55e4bfca0dd05e6f8b7e83432bad56b42`). Regulation 28 Form 36 field-level reconciliation is the next detailed audit.
