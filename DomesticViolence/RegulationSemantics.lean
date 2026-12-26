@@ -6691,4 +6691,67 @@ def Regulation32Form42OrderLinkedCompliant
   j.requestTargetIdentity = j.intendedRecipientIdentity ∧
   j.orderRespondentIdentity = j.intendedRecipientIdentity
 
+
+/-! ## Regulation 32 — filing-channel and retained-evidence refinement
+
+Regulation 32(10) names hand filing, email/fax and the online portal as
+distinct channels. The earlier shared return predicate grouped these as
+hand/electronic; this record preserves the statutory distinction and binds
+filing proof to the event and recipient. Time values are measured in a common
+hour serial supplied by the surrounding case record. -/
+
+inductive Regulation32FilingChannel where
+  | hand
+  | emailOrFax
+  | onlinePortal
+  deriving DecidableEq, Repr
+
+structure Regulation32ReturnFiling where
+  channel : Regulation32FilingChannel
+  serviceOrAttemptTimeHours : Nat
+  filingTimeHours : Nat
+  filedAsSoonAsPossible : Prop
+  senderIdentity : Nat
+  intendedRecipientIdentity : Nat
+  destinationRecorded : Prop
+  electronicDeliveryConfirmationObtained : Prop
+  returnCompleted : Prop
+  proofOfFilingKept : Prop
+  deliveryReportKept : Prop
+  returnKept : Prop
+
+def Regulation32ReturnFilingCompliant (f : Regulation32ReturnFiling) : Prop :=
+  f.serviceOrAttemptTimeHours ≤ f.filingTimeHours ∧
+  f.filingTimeHours ≤ f.serviceOrAttemptTimeHours + 24 ∧
+  f.filedAsSoonAsPossible ∧
+  0 < f.senderIdentity ∧
+  0 < f.intendedRecipientIdentity ∧
+  f.returnCompleted ∧
+  f.returnKept ∧
+  (match f.channel with
+   | .hand => True
+   | .emailOrFax =>
+       f.destinationRecorded ∧
+       f.electronicDeliveryConfirmationObtained ∧
+       f.proofOfFilingKept ∧
+       f.deliveryReportKept
+   | .onlinePortal =>
+       f.destinationRecorded ∧
+       f.electronicDeliveryConfirmationObtained ∧
+       f.proofOfFilingKept ∧
+       f.deliveryReportKept)
+
+structure Regulation32ReturnFilingEventLink where
+  serviceEventIdentity : Nat
+  filingEventIdentity : Nat
+  intendedRecipientIdentity : Nat
+  filing : Regulation32ReturnFiling
+
+def Regulation32ReturnFilingEventLinkedCompliant
+    (j : Regulation32ReturnFilingEventLink) : Prop :=
+  Regulation32ReturnFilingCompliant j.filing ∧
+  0 < j.serviceEventIdentity ∧
+  j.serviceEventIdentity = j.filingEventIdentity ∧
+  j.intendedRecipientIdentity = j.filing.intendedRecipientIdentity
+
 end DomesticViolenceAct
