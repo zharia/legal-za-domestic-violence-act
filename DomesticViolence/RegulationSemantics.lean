@@ -2532,19 +2532,68 @@ inductive Regulation30SubmissionMode
 structure Regulation30Form38Content where
   identifiesCourtAndCase : Prop
   identifiesApplicantAndRespondent : Prop
+  /-- Form 38 Part A, §1: applicant identity and contact particulars. -/
+  recordsApplicantSurnameAndFullNames : Prop
+  recordsApplicantIdNumberOrDateOfBirth : Prop
+  recordsApplicantHomeOrTemporaryAddress : Prop
+  recordsApplicantHomeContactTelephone : Prop
+  recordsApplicantWorkAddress : Prop
+  recordsApplicantWorkTelephone : Prop
+  /-- Form 38 Part A, §2: respondent identity and contact particulars. -/
+  recordsRespondentSurnameAndFullNames : Prop
+  recordsRespondentIdNumberOrDateOfBirth : Prop
+  recordsRespondentHomeAddress : Prop
+  recordsRespondentHomeContactTelephone : Prop
+  recordsRespondentWorkAddress : Prop
+  recordsRespondentWorkTelephone : Prop
+  /-- Form 38 Part A, §3: the existing order and its issuing court/date. -/
   identifiesExistingProtectionOrderAndCourtDate : Prop
+  recordsProtectionOrderRespondentName : Prop
+  /-- §4: exactly which statutory form of relief is sought is recorded. -/
   identifiesRequestedRelief : Prop
   variationTermsProvidedWhenVariationRequested : Prop
   reasonsForRequestedReliefProvided : Prop
   applicantDeclarationSignedAndDated : Prop
+  /-- Form 38 Part B: the prescribed questions and the deponent's answers. -/
+  recordsDeponentUnderstandsDeclarationAnswer : Prop
+  recordsDeponentObjectionToOathAnswer : Prop
+  recordsDeponentConscienceAnswer : Prop
+  certifiesDeponentAcknowledgedUnderstanding : Prop
+  recordsSignatureThumbprintOrMarkInCommissionersPresence : Prop
+  recordsPlaceAndDateOfOathOrAffirmation : Prop
   oathOrAffirmationCertificationCompleted : Prop
   commissionerOfOathsParticularsRecorded : Prop
+  recordsCommissionerFullNames : Prop
+  recordsCommissionerDesignation : Prop
+  recordsCommissionerAppointmentArea : Prop
+  recordsCommissionerWorkAddress : Prop
 
 def Regulation30Form38ContentComplete (f : Regulation30Form38Content) : Prop :=
   f.identifiesCourtAndCase ∧ f.identifiesApplicantAndRespondent ∧
-  f.identifiesExistingProtectionOrderAndCourtDate ∧ f.identifiesRequestedRelief ∧
-  f.reasonsForRequestedReliefProvided ∧ f.applicantDeclarationSignedAndDated ∧
-  f.oathOrAffirmationCertificationCompleted ∧ f.commissionerOfOathsParticularsRecorded
+  f.recordsApplicantSurnameAndFullNames ∧
+  f.recordsApplicantIdNumberOrDateOfBirth ∧
+  f.recordsApplicantHomeOrTemporaryAddress ∧
+  f.recordsApplicantHomeContactTelephone ∧
+  f.recordsApplicantWorkAddress ∧ f.recordsApplicantWorkTelephone ∧
+  f.recordsRespondentSurnameAndFullNames ∧
+  f.recordsRespondentIdNumberOrDateOfBirth ∧
+  f.recordsRespondentHomeAddress ∧
+  f.recordsRespondentHomeContactTelephone ∧
+  f.recordsRespondentWorkAddress ∧ f.recordsRespondentWorkTelephone ∧
+  f.identifiesExistingProtectionOrderAndCourtDate ∧
+  f.recordsProtectionOrderRespondentName ∧
+  f.identifiesRequestedRelief ∧ f.reasonsForRequestedReliefProvided ∧
+  f.applicantDeclarationSignedAndDated ∧
+  f.recordsDeponentUnderstandsDeclarationAnswer ∧
+  f.recordsDeponentObjectionToOathAnswer ∧
+  f.recordsDeponentConscienceAnswer ∧
+  f.certifiesDeponentAcknowledgedUnderstanding ∧
+  f.recordsSignatureThumbprintOrMarkInCommissionersPresence ∧
+  f.recordsPlaceAndDateOfOathOrAffirmation ∧
+  f.oathOrAffirmationCertificationCompleted ∧
+  f.commissionerOfOathsParticularsRecorded ∧
+  f.recordsCommissionerFullNames ∧ f.recordsCommissionerDesignation ∧
+  f.recordsCommissionerAppointmentArea ∧ f.recordsCommissionerWorkAddress
 
 structure Regulation30IdentityLink where
   caseIdentity : Nat
