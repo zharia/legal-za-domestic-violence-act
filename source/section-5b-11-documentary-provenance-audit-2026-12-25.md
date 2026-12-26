@@ -114,3 +114,8 @@ The first exact-head runs exposed two classes of proof defect: a granted-cancell
 A further negative test rejects an unsuccessful Form 22 outcome when reasons for refusal are not recorded. This preserves the Regulation 19 compliance requirement; an unsuccessful outcome is not accepted merely because the outcome flag is set. Test head `fc3434f8188925e5fce1cdf4f6ae7d3f75a7ceaf`; its own exact-head run `51870923466` also encountered the still-unfixed refused-cancellation theorem and therefore does not yet verify the whole increment.
 
 **Acceptance remains withheld** until the corrected exact-head run passes the full Lean build and executable model inventory. Then verify the response-clock consequence explicitly: a refused extension must not activate further ordinary court days; only a granted extension satisfying the affidavit, inability-to-provide-timeously and maximum-period conditions may do so. A cancellation application must not cancel the direction absent a granted cancellation supported by a statutory ground.
+
+
+### Response-clock consequence proofs — 26 December 2026
+
+The response clock is now tested at the failure predicate, not only at the isolated extension flag. Added a theorem that a refused/ungranted extension cannot satisfy `Section5BServiceLinkedExtensionPermitted`; and a theorem that, after more than five ordinary court days from completed service, non-furnishing plus no court cancellation satisfies `Section5BFailureToFurnishInTime` when no extension was granted. The proof uses the grant flag, not mere application existence. Code head `188fe55f5f34444937432232938e3929a5f5a2c9`; exact-head CI `51871488544` queued. This does not yet close the source-linked outcome matrix or external court-calendar source reconciliation.
