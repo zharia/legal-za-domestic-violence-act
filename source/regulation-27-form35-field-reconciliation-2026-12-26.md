@@ -79,3 +79,8 @@ The model preserves the conditional “reasons, if any” requirement and does n
 ### Verification integration corrections
 
 The older direct electronic-bundle Form 35 example now supplies `regulation27ValidForm35Content`, and its proof unfolds the new field-level predicate. This preserves the prior paper/electronic distinction while ensuring every Form 35 record carries the new field model. Corrected exact-head CI pending.
+
+
+### Executable inventory correction
+
+The source-evidence examples now unfold the typed Form 35 fixture so the identity equalities between the Form 35 and the police packet reduce explicitly. The composed Regulation 24 proof now retains the original service-compliance proof while extracting its service-occurrence and non-service facts. These are proof-script/fixture corrections only; no statutory condition was removed. Corrected exact-head CI queued.
