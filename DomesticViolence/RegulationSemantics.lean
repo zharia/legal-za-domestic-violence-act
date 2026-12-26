@@ -1303,7 +1303,6 @@ def Regulation15Compliant (d : Regulation15ProviderDirection) : Prop :=
     (d.tariffOrderCorrespondsSubstantiallyWithForm17 ∧
      d.tariffOrderServedOnPersonLiableToPay))
 
-/-- Regulation 16: provider Form 18 affidavit and clerk submission workflow. -/
 /-- Form 18's substantive affidavit content. The two information-basis
 routes correspond to the direction's identified-originating-number and
 originating-number-unavailable branches. The model records conditional
