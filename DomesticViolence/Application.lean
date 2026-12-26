@@ -948,6 +948,63 @@ def Section4ANoticeServiceIdentityEvidenceLinked
   e.annexureWithheldFromRespondent ∧
   ¬ service.annexureDisclosedToRespondent
 
+/-- Section 4A(11): expiry reporting is tied to the same issued notice, a
+specific expiry event and report artifact, the filing clerk, and either the
+station commander or a positively evidenced delegate. -/
+structure Section4AExpiryReportIdentityEvidence where
+  noticeIdentity : Nat
+  noticeIdentityInExpiryRecord : Nat
+  expiryEventIdentity : Nat
+  reportIdentity : Nat
+  reportDocumentIdentity : Nat
+  reportArtifactIdentity : Nat
+  reportIdentityInClerkRecord : Nat
+  submitterIdentity : Nat
+  stationCommanderIdentity : Nat
+  stationCommanderIdentityInDelegationRecord : Nat
+  clerkIdentity : Nat
+  clerkIdentityInFilingRecord : Nat
+  delegationIdentity : Option Nat
+  delegationArtifactIdentity : Option Nat
+  delegationRecorded : Prop
+
+def Section4AExpiryReportIdentityEvidenceLinked
+    (notice : Section4ANoticeIssuanceFacts)
+    (report : Section4AExpiryReportFacts)
+    (clerk : Section4AClerkAdministrationFacts)
+    (e : Section4AExpiryReportIdentityEvidence) : Prop :=
+  Section4AExpiryReportDuty report ∧
+  report.noticePeriodExpired ∧
+  Section4AClerkAdministrationCompliant clerk ∧
+  notice.noticeIdentity = some e.noticeIdentity ∧
+  0 < e.noticeIdentity ∧
+  e.noticeIdentityInExpiryRecord = e.noticeIdentity ∧
+  0 < e.expiryEventIdentity ∧
+  0 < e.reportIdentity ∧
+  0 < e.reportDocumentIdentity ∧
+  0 < e.reportArtifactIdentity ∧
+  e.reportIdentityInClerkRecord = e.reportIdentity ∧
+  0 < e.submitterIdentity ∧
+  0 < e.stationCommanderIdentity ∧
+  0 < e.clerkIdentity ∧
+  e.clerkIdentity = clerk.clerkIdentity ∧
+  e.clerkIdentityInFilingRecord = e.clerkIdentity ∧
+  (match report.submitter with
+   | .stationCommander =>
+       e.submitterIdentity = e.stationCommanderIdentity ∧
+       e.stationCommanderIdentityInDelegationRecord = e.stationCommanderIdentity ∧
+       e.delegationIdentity = none ∧
+       e.delegationArtifactIdentity = none ∧
+       ¬ e.delegationRecorded
+   | .stationCommanderDelegate =>
+       e.submitterIdentity ≠ e.stationCommanderIdentity ∧
+       e.stationCommanderIdentityInDelegationRecord = e.stationCommanderIdentity ∧
+       (∃ delegation, e.delegationIdentity = some delegation ∧ 0 < delegation) ∧
+       (∃ artifact, e.delegationArtifactIdentity = some artifact ∧ 0 < artifact) ∧
+       e.delegationRecorded)
+
+
+
 
 /-- Full Section 4A lifecycle composition. An issued notice must carry the
 identity-linked respondent/station-commander service and complainant-copy
@@ -955,6 +1012,7 @@ packet; a no-issue outcome must not carry a phantom service packet. -/
 structure Section4ANoticeLifecycleServiceIdentityLink where
   lifecycle : Section4ANoticeLifecycleFacts
   serviceIdentityEvidence : Option Section4ANoticeServiceIdentityEvidence
+  expiryReportIdentityEvidence : Option Section4AExpiryReportIdentityEvidence := none
 
 def Section4ANoticeLifecycleServiceIdentityLinkedCompliant
     (link : Section4ANoticeLifecycleServiceIdentityLink) : Prop :=
@@ -965,7 +1023,14 @@ def Section4ANoticeLifecycleServiceIdentityLinkedCompliant
         link.lifecycle.issuance link.lifecycle.service
         link.lifecycle.clerkAdministration evidence) ∧
   (¬ link.lifecycle.noticeIssued →
-    link.serviceIdentityEvidence = none)
+    link.serviceIdentityEvidence = none) ∧
+  (link.lifecycle.expiryReport.noticePeriodExpired →
+    ∃ evidence, link.expiryReportIdentityEvidence = some evidence ∧
+      Section4AExpiryReportIdentityEvidenceLinked
+        link.lifecycle.issuance link.lifecycle.expiryReport
+        link.lifecycle.clerkAdministration evidence) ∧
+  (¬ link.lifecycle.expiryReport.noticePeriodExpired →
+    link.expiryReportIdentityEvidence = none)
 
 theorem section4a_lifecycle_issued_notice_requires_identity_packet
     (link : Section4ANoticeLifecycleServiceIdentityLink)
@@ -1012,13 +1077,15 @@ mandatory, while a no-issue outcome carries no phantom packet. -/
 structure Section4ACourtDefinitionServiceIdentityLink where
   courtLink : Section4ACourtDefinitionLink
   serviceIdentityEvidence : Option Section4ANoticeServiceIdentityEvidence
+  expiryReportIdentityEvidence : Option Section4AExpiryReportIdentityEvidence := none
 
 def Section4ACourtDefinitionServiceIdentityLinkedCompliant
     (link : Section4ACourtDefinitionServiceIdentityLink) : Prop :=
   Section4ACourtDefinitionLinkedCompliant link.courtLink ∧
   Section4ANoticeLifecycleServiceIdentityLinkedCompliant {
     lifecycle := link.courtLink.lifecycle
-    serviceIdentityEvidence := link.serviceIdentityEvidence }
+    serviceIdentityEvidence := link.serviceIdentityEvidence
+    expiryReportIdentityEvidence := link.expiryReportIdentityEvidence }
 
 
 theorem section4a_application_requires_defined_court
