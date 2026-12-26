@@ -13808,6 +13808,55 @@ example : ¬ Regulation32Form40Compliant
       nonServiceAttemptsRecorded := False } := by
   simp [Regulation32Form40Compliant, regulation32Form40Fixture]
 
+
+/-! Regulation 32(13)–(14): amended-address routing and immediate notice. -/
+
+def regulation32NonServiceRoutingFixture : Regulation32NonServiceRoutingEvent :=
+  { serviceEventIdentity := 110
+    returnEventIdentity := 111
+    clerkIdentity := 112
+    personRequiringServiceIdentity := 113
+    handServiceRequired := True
+    respondentCannotBeLocatedOrMovedToOtherServiceArea := True
+    returnRecordsCannotLocateOrMoved := True
+    clerkContactsPersonRequiringServiceForNewDetails := True
+    newDetailsObtained := True
+    newServiceAreaIdentity := some 114
+    amendedDocumentIdentity := some 115
+    clerkSignsNextToAmendment := True
+    clerkSendsDocumentToCorrectArea := True
+    personCannotBeServedByAnyPermittedMeans := True
+    clerkImmediatelyNotifiesPersonRequiringService := True
+    notificationRecipientIdentity := 113 }
+
+example : Regulation32NonServiceRoutingCompliant
+    regulation32NonServiceRoutingFixture := by
+  simp [Regulation32NonServiceRoutingCompliant,
+    regulation32NonServiceRoutingFixture]
+
+/-- New service details require a signed amendment and forwarding to the
+correct service area. -/
+example : ¬ Regulation32NonServiceRoutingCompliant
+    { regulation32NonServiceRoutingFixture with
+      clerkSignsNextToAmendment := False } := by
+  simp [Regulation32NonServiceRoutingCompliant,
+    regulation32NonServiceRoutingFixture]
+
+/-- An immediate substituted-service notice must reach the person requiring
+service, not an unrelated party. -/
+example : ¬ Regulation32NonServiceRoutingCompliant
+    { regulation32NonServiceRoutingFixture with
+      notificationRecipientIdentity := 116 } := by
+  simp [Regulation32NonServiceRoutingCompliant,
+    regulation32NonServiceRoutingFixture]
+
+/-- A re-routing event with new details must identify the new service area. -/
+example : ¬ Regulation32NonServiceRoutingCompliant
+    { regulation32NonServiceRoutingFixture with
+      newServiceAreaIdentity := none } := by
+  simp [Regulation32NonServiceRoutingCompliant,
+    regulation32NonServiceRoutingFixture]
+
 end DomesticViolenceAct
 
 
