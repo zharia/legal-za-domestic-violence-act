@@ -6876,4 +6876,48 @@ def Regulation32AmendedDocumentEventCompliant
   (a.amendedDocumentExists ∧ a.amendedDocumentListedInRegulation9 →
     a.listedDocumentCapturedInIntegratedRepository)
 
+
+/-! ## Regulation 32(5)–(6), (11) and (18) — electronic service event
+
+This event-level record binds the statutory electronic-service conditions to
+the exact sender, document, intended recipient, destination and retained proof.
+It supplements, rather than replaces, the shared electronic-proof predicate
+and the Form 40 return. -/
+
+inductive Regulation32ElectronicMedium where
+  | facsimile
+  | email
+  | otherElectronicMedium
+  deriving DecidableEq, Repr
+
+structure Regulation32ElectronicServiceEvent where
+  serviceEventIdentity : Nat
+  senderIdentity : Nat
+  documentIdentity : Nat
+  intendedRecipientIdentity : Nat
+  destinationIdentity : Nat
+  medium : Regulation32ElectronicMedium
+  transmissionPermittedSubjectToSection13_1b : Prop
+  documentTransmitted : Prop
+  receivedOrPrintedDocumentHasForceOfOriginal : Prop
+  deliveryEvidenceIdentity : Option Nat
+  returnOfServiceIdentity : Option Nat
+  proofAttachedToReturn : Prop
+  electronicallyServedDocumentRegardedAsOriginalWithoutCertification : Prop
+
+def Regulation32ElectronicServiceEventCompliant
+    (e : Regulation32ElectronicServiceEvent) : Prop :=
+  0 < e.serviceEventIdentity ∧
+  0 < e.senderIdentity ∧
+  0 < e.documentIdentity ∧
+  0 < e.intendedRecipientIdentity ∧
+  0 < e.destinationIdentity ∧
+  e.transmissionPermittedSubjectToSection13_1b ∧
+  e.documentTransmitted ∧
+  e.receivedOrPrintedDocumentHasForceOfOriginal ∧
+  e.deliveryEvidenceIdentity.isSome = true ∧
+  e.returnOfServiceIdentity.isSome = true ∧
+  e.proofAttachedToReturn ∧
+  e.electronicallyServedDocumentRegardedAsOriginalWithoutCertification
+
 end DomesticViolenceAct
