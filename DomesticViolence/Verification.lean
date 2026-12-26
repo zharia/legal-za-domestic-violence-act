@@ -14048,6 +14048,7 @@ example : ¬ Regulation1SocialMediaCompliant
 def regulation32NonServiceRoutingFixture : Regulation32NonServiceRoutingEvent :=
   { serviceEventIdentity := 140
     returnEventIdentity := 141
+    returnServiceEventIdentity := 140
     clerkIdentity := 142
     personRequiringServiceIdentity := 143
     failedHandServiceActor := .sheriff
@@ -14176,6 +14177,16 @@ example : ¬ Regulation32ElectronicServiceEventCompliant
       proofAttachedToReturnIdentity := some 138 } := by
   simp [Regulation32ElectronicServiceEventCompliant,
     regulation32ElectronicServiceEventFixture]
+
+
+
+
+/-- The non-service return must refer to the originating service attempt. -/
+example : ¬ Regulation32NonServiceRoutingCompliant
+    { regulation32NonServiceRoutingFixture with
+      returnServiceEventIdentity := 147 } := by
+  simp [Regulation32NonServiceRoutingCompliant,
+    regulation32NonServiceRoutingFixture]
 
 
 end DomesticViolenceAct
