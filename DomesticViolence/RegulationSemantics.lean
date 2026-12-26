@@ -7118,12 +7118,26 @@ def Regulation32Form40Compliant (f : Regulation32Form40) : Prop :=
   (f.nonServiceDeclared →
     (f.nonServiceReasonRecorded ∧ f.nonServiceAttemptsRecorded))
 
+/-- One concrete attempt recorded in support of a Regulation 32(8)
+non-service return. These identifiers join the attempt to the same document,
+intended recipient and service event; they are internal evidence keys, not
+additional prescribed Form 40 fields. -/
+structure Regulation32NonServiceAttemptEvidence where
+  attemptIdentity : Nat
+  serviceEventIdentity : Nat
+  documentIdentity : Nat
+  intendedRecipientIdentity : Nat
+  attemptedAtMinutes : Nat
+  attemptDescriptionRecorded : Prop
+  outcomeOrReasonRecorded : Prop
+
 /-- A Form 40 is tied to the same service event and document as the underlying
 statutory service record. The numeric tokens are internal identity keys, not
 statutory form fields. -/
 structure Regulation32Form40EventLink where
   serviceEventIdentity : Nat
   serviceOrAttemptTimeMinutes : Nat
+  nonServiceAttempts : List Regulation32NonServiceAttemptEvidence
   returnEventIdentity : Nat
   returnFiler : Regulation32ServiceActor
   returnFilerIdentity : Nat
@@ -7146,6 +7160,14 @@ def Regulation32Form40EventLinkedCompliant
   j.documentIdentity = j.returnDocumentIdentity ∧
   0 < j.intendedRecipientIdentity ∧
   j.intendedRecipientIdentity = j.returnIntendedRecipientIdentity ∧
+  (j.form.nonServiceDeclared → j.nonServiceAttempts ≠ []) ∧
+  (∀ attempt ∈ j.nonServiceAttempts,
+    0 < attempt.attemptIdentity ∧
+    attempt.serviceEventIdentity = j.serviceEventIdentity ∧
+    attempt.documentIdentity = j.documentIdentity ∧
+    attempt.intendedRecipientIdentity = j.intendedRecipientIdentity ∧
+    attempt.attemptDescriptionRecorded ∧
+    attempt.outcomeOrReasonRecorded) ∧
   (j.form.handServiceDeclared →
     match j.actualRecipientIdentity with
     | some actualRecipient => 0 < actualRecipient
