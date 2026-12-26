@@ -8320,3 +8320,8 @@ The typed re-routing destination (police station or sheriff serving the responde
 ### Exact-head CI success — Form 42 failed-service provenance — 26 December 2026
 
 The Form 42 order's failed-service event foreign key and its negative regression passed the full workflow on commit `e81c9d1c62e08d1289b1aca32787c55cebaf9b79`: [run 51978529075](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51978529075). All stages passed, including model inventory. The preceding run [51978490657](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51978490657) failed because the new identity field had not yet been supplied in the existing positive fixture; the fixture was corrected, and the subsequent exact-head run passed. This verifies the Form 41/Form 42 chain's case, intended-recipient and originating failed-service event continuity.
+
+
+### Form 41 schema cleanup — remove non-prescribed court-determination field — 26 December 2026
+
+The Form 41 typed request record contained an unused `courtDeterminedMannerRequested` field. This was not a requester-supplied field in Form 41; court authorisation is represented separately and correctly by the Form 42 outcome. Removed the misleading field from the Form 41 schema and its fixture, leaving the requester capacity, intended recipient, proposed manner and reasons for likely success intact. Commits: `5ceee5895f8918c85c28b807876eb4a7eced14f3`, `6d2dce3d27516af1b5b7f98853af3775ac95c712`. Exact-head CI pending.
