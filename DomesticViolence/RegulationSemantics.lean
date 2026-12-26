@@ -3908,32 +3908,6 @@ def Regulation32AuthorityCompliant (a : Regulation32ServiceAuthority) : Prop :=
      a.serverIsNotSapsMember)) ∧
   a.partyRequiringServiceBearsServiceCosts
 
-/-- Bind the Regulation 32(1) authority decision to the actual Form 40
-service packet. The authority actor, server identity, document and intended
-recipient cannot be supplied by a parallel or unrelated record. -/
-structure Regulation32ServiceAuthorityEventLink where
-  serviceEventIdentity : Nat
-  documentIdentity : Nat
-  intendedRecipientIdentity : Nat
-  serverIdentity : Nat
-  serverActor : Regulation32ServiceActor
-  authority : Regulation32ServiceAuthority
-  form40Event : Regulation32Form40EventLink
-
-def Regulation32ServiceAuthorityEventLinkedCompliant
-    (j : Regulation32ServiceAuthorityEventLink) : Prop :=
-  Regulation32AuthorityCompliant j.authority ∧
-  Regulation32Form40EventLinkedCompliant j.form40Event ∧
-  0 < j.serviceEventIdentity ∧
-  j.serviceEventIdentity = j.form40Event.serviceEventIdentity ∧
-  0 < j.documentIdentity ∧
-  j.documentIdentity = j.form40Event.documentIdentity ∧
-  0 < j.intendedRecipientIdentity ∧
-  j.intendedRecipientIdentity = j.form40Event.intendedRecipientIdentity ∧
-  0 < j.serverIdentity ∧
-  j.serverIdentity = j.form40Event.form.serverIdentity ∧
-  j.authority.actor = j.serverActor
-
 structure Regulation32ServiceReturn where
   serviceOccurred : Prop
   returnFiler : Regulation32ServiceActor
@@ -7199,6 +7173,32 @@ def Regulation32Form40EventLinkedCompliant
     | some actualRecipient => 0 < actualRecipient
     | none => False)
 
+
+/-- Bind the Regulation 32(1) authority decision to the actual Form 40
+service packet. The authority actor, server identity, document and intended
+recipient cannot be supplied by a parallel or unrelated record. -/
+structure Regulation32ServiceAuthorityEventLink where
+  serviceEventIdentity : Nat
+  documentIdentity : Nat
+  intendedRecipientIdentity : Nat
+  serverIdentity : Nat
+  serverActor : Regulation32ServiceActor
+  authority : Regulation32ServiceAuthority
+  form40Event : Regulation32Form40EventLink
+
+def Regulation32ServiceAuthorityEventLinkedCompliant
+    (j : Regulation32ServiceAuthorityEventLink) : Prop :=
+  Regulation32AuthorityCompliant j.authority ∧
+  Regulation32Form40EventLinkedCompliant j.form40Event ∧
+  0 < j.serviceEventIdentity ∧
+  j.serviceEventIdentity = j.form40Event.serviceEventIdentity ∧
+  0 < j.documentIdentity ∧
+  j.documentIdentity = j.form40Event.documentIdentity ∧
+  0 < j.intendedRecipientIdentity ∧
+  j.intendedRecipientIdentity = j.form40Event.intendedRecipientIdentity ∧
+  0 < j.serverIdentity ∧
+  j.serverIdentity = j.form40Event.form.serverIdentity ∧
+  j.authority.actor = j.serverActor
 
 /-- Regulation 32(2)(b) has two forwarding routes. They are represented
 as alternatives rather than a generic “forwarded” Boolean. -/
