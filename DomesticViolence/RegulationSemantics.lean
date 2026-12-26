@@ -1441,6 +1441,7 @@ structure Regulation16FilingIdentityLink where
   affidavitIdentity : Nat
   affidavitIdentityInICMSCapture : Nat
   affidavitIdentityInCourtSubmission : Nat
+  deponentIdentityInAuthorisation : Nat
 
 structure Regulation16FilingJoin where
   affidavit : Regulation16ProviderAffidavit
