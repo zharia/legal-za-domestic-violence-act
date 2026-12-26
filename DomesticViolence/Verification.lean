@@ -29837,6 +29837,55 @@ example : Regulation16FilingJoinCompliant regulation16ValidFilingJoin := by
     regulation16ValidFilingJoin, regulation16ValidProviderAffidavit,
     regulation16ValidForm18Content]
 
+
+
+/-! Form 18: conditional information branches, 48-hour respondent notice,
+deponent authority and sworn declaration. -/
+
+example : Regulation16Form18ContentCompliant
+    { regulation16ValidForm18Content with
+      informationBasis := .originatingNumberUnavailableInDirection
+      originNumberSearchInProviderRecordsCompleted := True
+      originNumberFoundInProviderRecords := True } := by
+  simp [Regulation16Form18ContentCompliant, regulation16ValidForm18Content]
+
+/-- The provider must notify the respondent within 48 hours after furnishing
+the information to court. -/
+example : ¬ Regulation16Form18ContentCompliant
+    { regulation16ValidForm18Content with
+      respondentNotifiedWithin48HoursOfProvidingInformation := False } := by
+  simp [Regulation16Form18ContentCompliant, regulation16ValidForm18Content]
+
+/-- The deponent's authority to depose to Form 18 must be attached. -/
+example : ¬ Regulation16Form18ContentCompliant
+    { regulation16ValidForm18Content with deponentAuthorisationAttached := False } := by
+  simp [Regulation16Form18ContentCompliant, regulation16ValidForm18Content]
+
+/-- If the originating number is assigned to this provider, the client
+particulars must be recorded. -/
+example : ¬ Regulation16Form18ContentCompliant
+    { regulation16ValidForm18Content with clientParticularsRecorded := False } := by
+  simp [Regulation16Form18ContentCompliant, regulation16ValidForm18Content]
+
+/-- If the originating number contacted the complainant's number, the
+communication date, time and duration must be recorded. -/
+example : ¬ Regulation16Form18ContentCompliant
+    { regulation16ValidForm18Content with
+      communicationDateTimeAndDurationRecorded := False } := by
+  simp [Regulation16Form18ContentCompliant, regulation16ValidForm18Content]
+
+/-- The Form 18 identity cannot be detached from the filed affidavit. -/
+example : ¬ Regulation16FilingJoinCompliant
+    { regulation16ValidFilingJoin with
+      form18Content := {
+        regulation16ValidFilingJoin.form18Content with
+        affidavitIdentity := 1888
+      } } := by
+  simp [Regulation16FilingJoinCompliant, Regulation16Compliant,
+    Regulation16Form18ContentCompliant, Regulation16FilingIdentityLinked,
+    regulation16ValidFilingJoin, regulation16ValidProviderAffidavit,
+    regulation16ValidForm18Content]
+
 def regulation16WrongProviderIdentity : Regulation16FilingJoin :=
   { regulation16ValidFilingJoin with
       identityLink := {
