@@ -21765,6 +21765,49 @@ example : Regulation33RegisterSourceEvidenceLinked
     regulation33NoRelatedOrderSource, regulation33ValidRegister,
     regulation33ValidRegisterSource]
 
+/-- The appeal/review notice and its recorded outcome must remain
+distinct source artifacts. -/
+example : ¬ Regulation33RegisterSourceEvidenceLinked
+    regulation33ValidRegister
+    { regulation33ValidRegisterSource with
+      outcomeArtifactIdentity := 33002
+      outcomeArtifactIdentityInRegister := 33002 } := by
+  simp [Regulation33RegisterSourceEvidenceLinked, Regulation33Compliant,
+    Regulation33RecordIdentityLinked, regulation33ValidRegister,
+    regulation33ValidRegisterSource]
+
+/-- The notice and outcome are separately uploaded repository records. -/
+example : ¬ Regulation33RegisterSourceEvidenceLinked
+    regulation33ValidRegister
+    { regulation33ValidRegisterSource with
+      outcomeRepositoryUploadRecordIdentity := 33012 } := by
+  simp [Regulation33RegisterSourceEvidenceLinked, Regulation33Compliant,
+    Regulation33RecordIdentityLinked, regulation33ValidRegister,
+    regulation33ValidRegisterSource]
+
+/-- A related court order is a distinct register artifact and entry,
+not a relabelled copy of the appeal/review notice. -/
+example : ¬ Regulation33RegisterSourceEvidenceLinked
+    regulation33ValidRegister
+    { regulation33ValidRegisterSource with
+      relatedOrderArtifactIdentity := some 33002
+      relatedOrderArtifactIdentityInRegister := some 33002
+      relatedOrderRegisterRecordIdentity := some 33007 } := by
+  simp [Regulation33RegisterSourceEvidenceLinked, Regulation33Compliant,
+    Regulation33RecordIdentityLinked, regulation33ValidRegister,
+    regulation33ValidRegisterSource]
+
+/-- When there is no related court order, source evidence for one cannot
+be left attached to the otherwise valid no-order record. -/
+example : ¬ Regulation33RegisterSourceEvidenceLinked
+    regulation33NoRelatedOrderRegister
+    { regulation33NoRelatedOrderSource with
+      relatedOrderArtifactIdentity := some 33006 } := by
+  simp [Regulation33RegisterSourceEvidenceLinked, Regulation33Compliant,
+    Regulation33RecordIdentityLinked, regulation33NoRelatedOrderRegister,
+    regulation33NoRelatedOrderSource, regulation33ValidRegister,
+    regulation33ValidRegisterSource]
+
 example : ¬ Regulation33RegisterSourceEvidenceLinked
     regulation33ValidRegister
     { regulation33ValidRegisterSource with
