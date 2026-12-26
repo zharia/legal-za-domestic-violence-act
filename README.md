@@ -1879,3 +1879,6 @@ Police-assistance evidence is additionally joined to the originating Form 40 eve
 
 
 **Regulation 26 source-provenance refinement:** Form 34's court and respondent identities are now cross-checked against the affidavit and protection-order records, with negative substitution regressions. Exact-head CI pending; see [the Form 34 source reconciliation](source/regulation-26-form34-field-reconciliation-2026-12-26.md).
+
+
+**Regulation 27 Form 35 refinement:** Form 35 is now modelled field-by-field, including party particulars, breach particulars, the exact breached term, full circumstances, and commissioner/deponent certification. The identities are joined to the police-report packet; conditional harm-risk reasons and paper/electronic bundle rules remain intact. Exact-head CI pending; see [the completion ledger](docs/COMPLETION_PROGRESS.md).
