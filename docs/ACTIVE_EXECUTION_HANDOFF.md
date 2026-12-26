@@ -1765,3 +1765,8 @@ Official Gazette review confirms separate triggers: (4) requires Forms 40/41 whe
 
 
 **Accepted:** Regulation 24(4)–(5) correction and partial-service composition passed exact-head full CI `51918942796` at `fb4b83912834859d5d0ec4838a06c5b3cdcadf95`. The base predicate requires Forms 40/41 completion and court approach when the clerk cannot serve one or both parties; capture/recording is separately conditional on service under (3). Partial-service composition joins the successfully served party to the other party's alternative-service route by shared case/order and distinct party identity, with source records linked. Total non-service does not invent the subregulation (5) trigger. Proceed to the next Regulation 25/26 documentary and scenario audit.
+
+
+### Regulation 26 cross-regulation correction — 26 December 2026
+
+Regulation 26's police-submission mode now consumes Regulation 32(2)(b)(ii): where the protection-order copy is forwarded by hand, its certification is required; electronic forwarding does not receive an invented certification requirement. Added both negative/positive mode regressions. Also hardened source evidence: positive case identity and issue-day token; pairwise distinct identities for the warrant capture, relevant-information capture, police submission and complainant notification records. Removed duplicate positivity conjuncts in the Regulation 25 source predicate. Code head `844a4072f8bac3549d58ea457422755802c39e50`; exact-head CI `51926619719` queued, not yet accepted. Next: inspect exact-head CI; then audit Regs 25–26 source-to-transaction identity coverage and continue to Regulation 27's cost/service/capture joins.
