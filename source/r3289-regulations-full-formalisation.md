@@ -323,3 +323,6 @@ The Regulation 16 Form 18 filing is now supported by a typed field-level record 
 ### Regulation 17 — Form 19 relief-specific semantics
 
 The Regulation 17 Form 19 filing now has a typed content model for provider/deponent identity and authority, clerk/provider contact details, supporting grounds, the five-court-day extension route and the four distinct cancellation grounds. The content is bound to the originating direction, provider and application identities in the filing join. Form 19 is not assigned a confidentiality requirement. Exact-head CI pending; see [source reconciliation](regulation-17-form19-field-formalisation-2026-12-26.md).
+
+
+Form 19 relief is mutually exclusive: extension requires the further five-court-day request without a cancellation ground; cancellation requires a prescribed cancellation ground and cannot simultaneously request the extension. Negative regression added.
