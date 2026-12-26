@@ -1855,3 +1855,6 @@ Police-assistance evidence is additionally joined to the originating Form 40 eve
 
 
 **Regulation 37 refinement:** commencement is now modelled as occurring upon Gazette publication, with the instrument identified as the Domestic Violence Regulations, 2022 and the publication/commencement date fixed to 14 April 2023. Regressions reject a later date and a substituted instrument. Exact-head CI is pending; see [the completion ledger](docs/COMPLETION_PROGRESS.md).
+
+
+**Regulation 34 refinement:** optional service, order, cost-evidence, means-proof, document and artifact identities must be positive when present. Absence remains valid when no assistance order was made. Regressions reject zero-valued order and means-proof artifact identifiers. Exact-head CI is pending; see [the completion ledger](docs/COMPLETION_PROGRESS.md).
