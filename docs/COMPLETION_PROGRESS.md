@@ -8643,3 +8643,8 @@ CI exposed two implementation defects during this increment: a declaration-order
 Strengthened `Regulation29IdentityLinked` so every canonical identity in the Form 37/final-order/service workflow must be positive: case, complainant, respondent, final order, station commander, police station, respondent-area basis, National Commissioner, clerk and Form 37. Existing equality joins remain. Added regressions rejecting matching zero case identifiers and matching zero station-commander identifiers. This prevents equality-only joins from accepting zero sentinels as valid provenance.
 
 The Regulation 29 source model already distinguishes the area-relevant station commander from the National Commissioner, the two separate Regulation 32 service returns, the 24-hour outer limit and the subsequent ICMS capture. The new positive-identity increment is awaiting exact-head CI.
+
+
+### CI inventory corrections — Regulation 26 Form 34 and Regulation 27 Form 35
+
+The Lean build passed, but the executable model inventory found fixture integration omissions: two pre-existing direct record literals had not been extended with the new `form34Content`/`form35Content` fields; several Regulation 26 proof scripts did not unfold the new Form 34 content predicate; and the lost/destroyed positive fixtures needed their Form 34 disposition and circumstances fields updated together with the outer event. These are now corrected. The lost/destroyed paths explicitly carry circumstances; the executed-and-cancelled path does not. The corrected verification source is queued for exact-head inventory. No statutory predicate has been relaxed.
