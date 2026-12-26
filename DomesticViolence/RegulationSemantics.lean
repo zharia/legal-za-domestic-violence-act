@@ -4486,6 +4486,16 @@ structure Regulation29IdentityLink where
   form37IdentityInCommissionerService : Nat
 
 def Regulation29IdentityLinked (i : Regulation29IdentityLink) : Prop :=
+  0 < i.caseIdentity ∧
+  0 < i.complainantIdentity ∧
+  0 < i.respondentIdentity ∧
+  0 < i.finalOrderIdentity ∧
+  0 < i.stationCommanderIdentity ∧
+  0 < i.policeStationIdentity ∧
+  0 < i.respondentAreaIdentity ∧
+  0 < i.nationalCommissionerIdentity ∧
+  0 < i.clerkIdentity ∧
+  0 < i.form37Identity ∧
   i.caseIdentity = i.caseIdentityInForm37 ∧
   i.complainantIdentity = i.complainantIdentityInForm37 ∧
   i.respondentIdentity = i.respondentIdentityInForm37 ∧
