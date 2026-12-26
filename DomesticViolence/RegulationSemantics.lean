@@ -130,6 +130,13 @@ inductive RegulationRecipient
   | sapsMember
   deriving DecidableEq, Repr
 
+/-- Protected-person classes expressly named in Regulations 4(1) and 5(1). -/
+inductive RegulationProtectedPersonClass
+  | child
+  | personWithDisability
+  | olderPerson
+  deriving DecidableEq, Repr
+
 inductive RegulationSubmissionChannel
   | byHand
   | electronically
@@ -214,6 +221,7 @@ structure Regulation4FunctionaryReport where
   reasonableGroundsAssessment : ReasonableGroundsAssessment
   /-- Correlation token for the functionary who makes the regulation 4 report. -/
   functionaryIdentity : Option Nat := none
+  potentialComplainantProtectedClass : Option RegulationProtectedPersonClass := none
   reportPrepared : Prop
   reportSubmitted : Prop
   reportCorrespondsSubstantiallyWithForm2 : Prop
@@ -226,7 +234,8 @@ def Regulation4ReportingTrigger (r : Regulation4FunctionaryReport) : Prop :=
 
 def Regulation4Compliant (r : Regulation4FunctionaryReport) : Prop :=
   Regulation4ReportingTrigger r →
-    (r.reportPrepared ∧ r.reportSubmitted ∧
+    (r.potentialComplainantProtectedClass.isSome = true ∧
+     r.reportPrepared ∧ r.reportSubmitted ∧
      r.reportCorrespondsSubstantiallyWithForm2 ∧
      r.reportSignedByFunctionary ∧ r.channel ≠ .onlinePortal)
 
@@ -263,6 +272,7 @@ theorem regulation4_link_requires_same_functionary_identity
 with Form 3 and is submitted as soon as possible. -/
 structure Regulation5AdultReport where
   reporterIsAdult : Prop
+  reportedPersonProtectedClass : Option RegulationProtectedPersonClass := none
   knows : Prop
   reasonableGroundsAssessment : ReasonableGroundsAssessment
   submittedAsSoonAsPossible : Prop
@@ -274,6 +284,7 @@ structure Regulation5AdultReport where
 
 def Regulation5ReportingTrigger (r : Regulation5AdultReport) : Prop :=
   r.reporterIsAdult ∧
+    r.reportedPersonProtectedClass.isSome = true ∧
     (r.knows ∨ r.reasonableGroundsAssessment.AdultReporterDetermined)
 
 def Regulation5Compliant (r : Regulation5AdultReport) : Prop :=
