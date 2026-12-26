@@ -3906,3 +3906,8 @@ Add a source-evidence layer that separately identifies the Form 34 affidavit and
 - [x] Model Form 35 harm-risk reasons as optional and require recording only where reasons exist.
 - [x] Add positive/negative tests for both optional-reasons branches.
 - [ ] Exact-head full CI for corrected Form 35 head `3317693a0f7b2cb9e7179629d9cbedb34c500bf6`.
+
+
+- [x] Bind Form 35 deponent identity to complainant identity and its Form 35/police-receipt copies.
+- [x] Add negative deponent substitution regression at police receipt.
+- [ ] Exact-head CI for Regulation 27 deponent continuity head `e07f2ed0df14417524a6da7a10365e73d7c31e18`.
