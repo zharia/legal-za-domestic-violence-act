@@ -13450,6 +13450,7 @@ def regulation32Form40Fixture : Regulation32Form40 :=
 def regulation32Form40EventFixture : Regulation32Form40EventLink :=
   { serviceEventIdentity := 10
     returnEventIdentity := 10
+    returnFiler := .sheriff
     documentIdentity := 20
     returnDocumentIdentity := 20
     intendedRecipientIdentity := 30
@@ -40243,6 +40244,25 @@ example : ¬ Regulation32Form42Compliant
     { regulation32Form42GrantFixture with
       magistrateSignatureRecorded := False } := by
   simp [Regulation32Form42Compliant, regulation32Form42GrantFixture]
+
+
+
+
+/-- A Form 40 server who is a peace officer cannot be treated as a
+Regulation 32(7) return filer. -/
+example : ¬ Regulation32Form40EventLinkedCompliant
+    { regulation32Form40EventFixture with returnFiler := .peaceOfficer } := by
+  simp [Regulation32Form40EventLinkedCompliant,
+    Regulation32Form40Compliant, IsRegulation32ReturnFiler,
+    regulation32Form40EventFixture, regulation32Form40Fixture]
+
+/-- A Form 40 filed by a SAPS member is within the Regulation 32(7)
+return-filer set. -/
+example : Regulation32Form40EventLinkedCompliant
+    { regulation32Form40EventFixture with returnFiler := .sapsMember } := by
+  simp [Regulation32Form40EventLinkedCompliant,
+    Regulation32Form40Compliant, IsRegulation32ReturnFiler,
+    regulation32Form40EventFixture, regulation32Form40Fixture]
 
 
 end DomesticViolenceAct
