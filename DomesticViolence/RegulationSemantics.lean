@@ -1460,7 +1460,8 @@ def Regulation16FilingIdentityLinked (j : Regulation16FilingJoin) : Prop :=
   l.affidavitIdentity = l.affidavitIdentityInCourtSubmission ∧
   j.form18Content.affidavitIdentity = l.affidavitIdentity ∧
   j.form18Content.directionIdentity = l.directionIdentity ∧
-  j.form18Content.providerIdentity = l.providerIdentityInAffidavit
+  j.form18Content.providerIdentity = l.providerIdentityInAffidavit ∧
+  j.form18Content.deponentIdentity = l.deponentIdentityInAuthorisation
 
 def Regulation16FilingJoinCompliant (j : Regulation16FilingJoin) : Prop :=
   Regulation16Compliant j.affidavit ∧
