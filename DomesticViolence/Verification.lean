@@ -13716,6 +13716,59 @@ example : ¬ Regulation32AmendedDocumentEventCompliant
   simp [Regulation32AmendedDocumentEventCompliant,
     regulation32AmendedDocumentFixture]
 
+
+/-! Regulation 32(5)–(6), (11) and (18): electronic service event identity. -/
+
+def regulation32ElectronicServiceEventFixture : Regulation32ElectronicServiceEvent :=
+  { serviceEventIdentity := 130
+    senderIdentity := 131
+    documentIdentity := 132
+    intendedRecipientIdentity := 133
+    destinationIdentity := 134
+    medium := .email
+    transmissionPermittedSubjectToSection13_1b := True
+    documentTransmitted := True
+    receivedOrPrintedDocumentHasForceOfOriginal := True
+    deliveryEvidenceIdentity := some 135
+    returnOfServiceIdentity := some 136
+    proofAttachedToReturn := True
+    electronicallyServedDocumentRegardedAsOriginalWithoutCertification := True }
+
+example : Regulation32ElectronicServiceEventCompliant
+    regulation32ElectronicServiceEventFixture := by
+  simp [Regulation32ElectronicServiceEventCompliant,
+    regulation32ElectronicServiceEventFixture]
+
+/-- Electronic transmission remains subject to Act section 13(1)(b). -/
+example : ¬ Regulation32ElectronicServiceEventCompliant
+    { regulation32ElectronicServiceEventFixture with
+      transmissionPermittedSubjectToSection13_1b := False } := by
+  simp [Regulation32ElectronicServiceEventCompliant,
+    regulation32ElectronicServiceEventFixture]
+
+/-- The transmission report must be retained as evidence for the same
+electronic service event. -/
+example : ¬ Regulation32ElectronicServiceEventCompliant
+    { regulation32ElectronicServiceEventFixture with
+      deliveryEvidenceIdentity := none } := by
+  simp [Regulation32ElectronicServiceEventCompliant,
+    regulation32ElectronicServiceEventFixture]
+
+/-- The electronic return must exist and be attached to the delivery proof. -/
+example : ¬ Regulation32ElectronicServiceEventCompliant
+    { regulation32ElectronicServiceEventFixture with
+      returnOfServiceIdentity := none } := by
+  simp [Regulation32ElectronicServiceEventCompliant,
+    regulation32ElectronicServiceEventFixture]
+
+/-- Electronic service does not require certification: it is treated as an
+original, but the model must explicitly record that legal effect. -/
+example : ¬ Regulation32ElectronicServiceEventCompliant
+    { regulation32ElectronicServiceEventFixture with
+      electronicallyServedDocumentRegardedAsOriginalWithoutCertification := False } := by
+  simp [Regulation32ElectronicServiceEventCompliant,
+    regulation32ElectronicServiceEventFixture]
+
 end DomesticViolenceAct
 
 
