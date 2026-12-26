@@ -18733,11 +18733,60 @@ def regulation29ValidForm37 : Regulation29Form37Content :=
     identifiesComplainant := True
     identifiesRespondent := True
     identifiesStationCommanderAndPoliceStation := True
+    stationCommanderEmailAvailable := True
+    recordsStationCommanderEmailWhenAvailable := True
+    stationCommanderFacsimileAvailable := True
+    recordsStationCommanderFacsimileWhenAvailable := True
+    stationCommanderPhoneAvailable := True
+    recordsStationCommanderPhoneWhenAvailable := True
     identifiesNationalCommissioner := True
+    nationalCommissionerEmailAvailable := True
+    recordsNationalCommissionerEmailWhenAvailable := True
+    nationalCommissionerFacsimileAvailable := True
+    recordsNationalCommissionerFacsimileWhenAvailable := True
+    nationalCommissionerPhoneAvailable := True
+    recordsNationalCommissionerPhoneWhenAvailable := True
     statesFinalOrderWasGranted := True
     statesFinalOrderIssueDateAndCourt := True
     drawsAttentionToSection9_4 := True
-    completedAndSignedByClerk := True }
+    completedAndSignedByClerk := True
+    clerkDateRecorded := True }
+
+/-- Form 37 records available contact details for each recipient;
+it must not silently omit an available station-commander channel. -/
+example : ¬ Regulation29Form37ContentComplete
+    { regulation29ValidForm37 with
+      stationCommanderEmailAvailable := True
+      recordsStationCommanderEmailWhenAvailable := False } := by
+  simp [Regulation29Form37ContentComplete, regulation29ValidForm37]
+
+example : ¬ Regulation29Form37ContentComplete
+    { regulation29ValidForm37 with
+      stationCommanderFacsimileAvailable := True
+      recordsStationCommanderFacsimileWhenAvailable := False } := by
+  simp [Regulation29Form37ContentComplete, regulation29ValidForm37]
+
+example : ¬ Regulation29Form37ContentComplete
+    { regulation29ValidForm37 with
+      nationalCommissionerPhoneAvailable := True
+      recordsNationalCommissionerPhoneWhenAvailable := False } := by
+  simp [Regulation29Form37ContentComplete, regulation29ValidForm37]
+
+/-- Form 37 provides email, fax and telephone spaces for both recipients,
+but unavailable channels need not be invented. -/
+example : Regulation29Form37ContentComplete
+    { regulation29ValidForm37 with
+      stationCommanderEmailAvailable := False
+      recordsStationCommanderEmailWhenAvailable := False
+      stationCommanderFacsimileAvailable := False
+      recordsStationCommanderFacsimileWhenAvailable := False
+      nationalCommissionerPhoneAvailable := False
+      recordsNationalCommissionerPhoneWhenAvailable := False } := by
+  simp [Regulation29Form37ContentComplete, regulation29ValidForm37]
+
+example : ¬ Regulation29Form37ContentComplete
+    { regulation29ValidForm37 with clerkDateRecorded := False } := by
+  simp [Regulation29Form37ContentComplete, regulation29ValidForm37]
 
 def regulation29ValidServiceReturn : Regulation32ServiceReturn :=
   { serviceOccurred := True
