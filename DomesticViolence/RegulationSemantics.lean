@@ -5642,6 +5642,8 @@ def Regulation18To32IdentityLinked (j : Regulation18To32ServiceJoin) : Prop :=
   j.additionalEvidence.form21Content.affidavitIdentity = l.providerAffidavitIdentity ∧
   j.additionalEvidence.form21Content.deponentIdentity = l.providerAffidavitDeponentIdentity ∧
   j.additionalEvidence.requestRelief = j.application.requestedRelief ∧
+  j.additionalEvidence.form20Content.cancellationGround =
+    j.application.form19Content.cancellationGround ∧
   l.caseReferenceInRequest = l.caseReferenceInReturn ∧
   l.caseReferenceInRequest = l.caseReferenceInICMSRepositoryCapture ∧
   l.caseReferenceInRequest = l.caseReferenceInProviderAffidavit ∧
