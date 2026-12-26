@@ -39284,6 +39284,14 @@ def section5BFailureToFurnishReg19ExtensionServiceJoin :
     Regulation19To32ServiceJoin :=
   { regulation19To32ValidInPersonJoin with
     application := section5BFailureToFurnishReg17ExtensionJoin
+    outcome := {
+      regulation19To32ValidInPersonJoin.outcome with
+      form22Content := {
+        regulation19To32ValidInPersonJoin.outcome.form22Content with
+        directionIdentity := 700
+        providerIdentity := 11
+      }
+    }
     identityLink := {
       regulation19To32ValidInPersonJoin.identityLink with
       serviceEventIdentity := 800
