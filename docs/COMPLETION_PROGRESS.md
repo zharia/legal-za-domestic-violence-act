@@ -8636,3 +8636,10 @@ Added typed `Regulation27Form35Content` and integrated it into the Form 35 affid
 Positive coverage and negative regressions reject missing complainant work-address data, missing full breach details, missing oath/conscience answer and a substituted breached-term identity. The existing conditional treatment of reasons for believing harm may be suffered remains intact: reasons are required only where they exist. The existing paper/electronic police-bundle distinction is unchanged.
 
 CI exposed two implementation defects during this increment: a declaration-order problem in the new Reg 26 comment placement, and a Reg 27 regression placed before the fixture it referenced. Both were corrected; the corrected source is in a fresh exact-head workflow. Exact-head full verification remains pending for the combined Reg 26/27 additions.
+
+
+## 26 December 2026 — Regulation 29 positive identity integrity
+
+Strengthened `Regulation29IdentityLinked` so every canonical identity in the Form 37/final-order/service workflow must be positive: case, complainant, respondent, final order, station commander, police station, respondent-area basis, National Commissioner, clerk and Form 37. Existing equality joins remain. Added regressions rejecting matching zero case identifiers and matching zero station-commander identifiers. This prevents equality-only joins from accepting zero sentinels as valid provenance.
+
+The Regulation 29 source model already distinguishes the area-relevant station commander from the National Commissioner, the two separate Regulation 32 service returns, the 24-hour outer limit and the subsequent ICMS capture. The new positive-identity increment is awaiting exact-head CI.
