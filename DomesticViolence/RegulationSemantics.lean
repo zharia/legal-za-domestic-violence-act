@@ -4383,6 +4383,36 @@ theorem regulation24_subreg5_service_requires_source_packet
     source.isSome :=
   h.2.2.1 hService
 
+/-- Full partial-service composition for Regulation 24(3)–(5).
+Where the clerk cannot serve one party but has effected service on the
+other, the successful party-specific service join and its source record
+must identify the same case and interim order, and a different party from
+the one in the alternative-service join. The non-service branch and the
+successful-service branch therefore cannot silently describe the same
+party. -/
+def Regulation24PartialServiceAndAlternativeSourceLinked
+    (alternativeJoin : Regulation24AlternativeServiceJoin)
+    (serviceJoin : Option Regulation24PartyServiceJoin)
+    (serviceSource : Option Regulation24PartyServiceSourceEvidence)
+    (timing : Regulation24Subreg45CaptureTiming)
+    (alternativeSource : Option Regulation24AlternativeServiceSourceEvidence) :
+    Prop :=
+  Regulation24AlternativeServiceTimingAndSourceLinked
+    alternativeJoin timing alternativeSource ∧
+  (timing.serviceEffectedUnderSubreg3 →
+    (serviceJoin.isSome ∧ serviceSource.isSome)) ∧
+  (∀ successfulService, serviceJoin = some successfulService →
+    Regulation24PartyServiceJoinCompliant successfulService ∧
+    successfulService.identityLink.caseReferenceInNotice =
+      alternativeJoin.identityLink.caseReferenceInNotice ∧
+    successfulService.identityLink.interimOrderIdentityInNotice =
+      alternativeJoin.identityLink.interimOrderIdentityInNotice ∧
+    successfulService.identityLink.partyIdentityInNotice ≠
+      alternativeJoin.identityLink.partyIdentityInNotice) ∧
+  (∀ evidence, serviceSource = some evidence →
+    ∃ successfulService, serviceJoin = some successfulService ∧
+      Regulation24PartyServiceSourceEvidenceLinked successfulService evidence)
+
 /-- Identity continuity across Regulation 11's service bundle and the
 common Regulation 32 return/proof records. The intended respondent remains
 the same person across the interim order, application, supporting affidavit
