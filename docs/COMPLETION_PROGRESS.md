@@ -8223,3 +8223,8 @@ The first Form 22 field-level run exposed four Section 5B composite fixtures tha
 ### Form 22 provider contact field completion — 26 December 2026
 
 A final Form 22 field check against the Gazette form added the provider's complete fax, email, telephone and physical-address contact block as a required typed field, distinct from the service fax/email destination used by the directed clerk. The fixture now records both. Exact-head CI pending.
+
+
+### CI correction — Section 5B Form 22 identity continuity — 26 December 2026
+
+The next inventory run showed that the Section 5B cross-regulation outcome fixture still inherited the generic Form 22 direction/provider identities (1701/501), while its actual originating Form 19 application and service join carry direction/provider identities (700/11). The new Form 22 identity join correctly rejected that mismatch. Updated the Section 5B Form 22 content fixture to carry the originating direction 700 and provider 11; the application identity, outcome identity and clerk identity already matched. This is a real provenance correction, not a proof-script workaround. Corrected in `7823a2621bd94e26eefe2bc63acedf9036ddd4a4`; exact-head CI pending.
