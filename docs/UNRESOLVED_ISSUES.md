@@ -2099,3 +2099,6 @@ Regulation 28 Form 36 now separately models respondent home address, sex, occupa
 
 
 Regulation 30 Form 38 field-level reconciliation now models applicant/respondent identity, available contact/work/address particulars, the underlying order's respondent, all three oath questions and commissioner particulars. The conditional variation-term rule is preserved. Exact-head CI pending for `8e529953fb9abbbc034950a8a0b7adc07a55e77b`.
+
+
+Regulation 29 Form 37 now has six availability-conditioned recipient contact fields and a separate clerk date predicate. Tests cover omitted available channels, unavailable channels and omitted clerk date. Exact-head CI pending at `3d78f22c80f1e6a383e210ce2fa9bf74937b46fb` (`51937810430`).
