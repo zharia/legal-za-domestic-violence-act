@@ -8325,3 +8325,8 @@ The Form 42 order's failed-service event foreign key and its negative regression
 ### Form 41 schema cleanup — remove non-prescribed court-determination field — 26 December 2026
 
 The Form 41 typed request record contained an unused `courtDeterminedMannerRequested` field. This was not a requester-supplied field in Form 41; court authorisation is represented separately and correctly by the Form 42 outcome. Removed the misleading field from the Form 41 schema and its fixture, leaving the requester capacity, intended recipient, proposed manner and reasons for likely success intact. Commits: `5ceee5895f8918c85c28b807876eb4a7eced14f3`, `6d2dce3d27516af1b5b7f98853af3775ac95c712`. Exact-head CI pending.
+
+
+### Form 41 source reconciliation — both prescribed manner-request branches — 26 December 2026
+
+A deeper reading of Form 41 exposed that the field previously called `courtDeterminedMannerRequested` was not extraneous after all: paragraph (a) lets the requester propose a manner and give reasons why it will succeed; paragraph (b) lets the requester ask for a manner or form which the court determines appropriate. The earlier schema cleanup removed this field prematurely. Restored it with correct semantics and changed `proposedMannerIdentity` to an optional identity. Compliance now requires either (i) an identified proposed manner with reasons for likely success, or (ii) an explicit request for the court to determine the appropriate manner. Added positive coverage for the court-determined branch and negative coverage for a proposed method without reasons and for leaving both branches blank. Commits: `ca4ae3050fb9481a59fb715cb5c2eabac2a6fd05`, `b1f51a73a239a1d4c9ab6bba6e2871a556990766`. Exact-head CI pending.
