@@ -3907,6 +3907,24 @@ def Regulation33Compliant (r : Regulation33AppealReviewRegister) : Prop :=
   r.noticeUploadedToRepository ∧
   r.outcomeUploadedToRepository
 
+/-- A finite register is more than a single compliant sample row: every
+entry must satisfy Regulation 33, all entries must belong to the same
+clerk-maintained register, and notice identities must be unique. -/
+structure Regulation33RegisterCollection where
+  entries : List Regulation33AppealReviewRegister
+  clerkIdentity : Nat
+
+def Regulation33RegisterCollectionCompliant
+    (register : Regulation33RegisterCollection) : Prop :=
+  0 < register.clerkIdentity ∧
+  register.entries ≠ [] ∧
+  List.Forall
+    (fun entry =>
+      Regulation33Compliant entry ∧
+      entry.identity.clerkIdentity = register.clerkIdentity)
+    register.entries ∧
+  List.Nodup
+    (register.entries.map fun entry => entry.identity.noticeIdentity)
 
 
 /-- Documentary provenance for Regulation 33's appeal/review register,
