@@ -1712,3 +1712,6 @@ The corrected Regulation 32(1) actor rule (clerk of the court, sheriff or peace 
 
 
 Regulation 32(5)–(6), (11) and (18) now have an identity-bound electronic-service event model linking the sender, document, intended recipient, destination, section 13(1)(b) condition, delivery evidence, return and original-document effect. Positive/negative regressions are present; exact-head CI is pending.
+
+
+Regulation 32(3) police assistance is now explicitly limited to a server authorised under Regulation 32(1), who is not a SAPS member, where resistance is encountered or reasonably anticipated. A negative regression covers an unauthorised requester; exact-head CI is pending.
