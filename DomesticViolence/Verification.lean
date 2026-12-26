@@ -13537,6 +13537,15 @@ def regulation32Form42RefusalFixture : Regulation32Form42 :=
     outcome := .refused
     authorisedMannerIdentity := none }
 
+def regulation32Form41EventFixture : Regulation32Form41EventLink :=
+  { failedServiceEventIdentity := 10
+    form40Return := regulation32Form40EventFixture
+    formApplicationNumber := 7
+    underlyingApplicationNumber := 7
+    intendedRecipientIdentity := 60
+    formPersonToBeServedIdentity := 60
+    form := regulation32Form41Fixture }
+
 def regulation32Form42LinkFixture : Regulation32Form42OrderLink :=
   { originatingServiceEventIdentity := 10
     originatingApplicationNumber := 7
@@ -13577,15 +13586,6 @@ example : ¬ Regulation32Form41Compliant
   simp [Regulation32Form41Compliant, regulation32Form41Fixture]
 
 /-- A Form 41 must identify the same person as the failed service event. -/
-def regulation32Form41EventFixture : Regulation32Form41EventLink :=
-  { failedServiceEventIdentity := 10
-    form40Return := regulation32Form40EventFixture
-    formApplicationNumber := 7
-    underlyingApplicationNumber := 7
-    intendedRecipientIdentity := 60
-    formPersonToBeServedIdentity := 60
-    form := regulation32Form41Fixture }
-
 example : Regulation32Form41EventLinkedCompliant
     regulation32Form41EventFixture := by
   simp [Regulation32Form41EventLinkedCompliant,
@@ -13621,8 +13621,12 @@ example : ¬ Regulation32Form42Compliant
 identified in the Form 41 request. -/
 example : ¬ Regulation32Form42OrderLinkedCompliant
     { regulation32Form42LinkFixture with orderApplicationNumber := 8 } := by
-  simp [Regulation32Form42OrderLinkedCompliant, Regulation32Form41Compliant,
-    Regulation32Form42Compliant, regulation32Form42LinkFixture,
+  simp [Regulation32Form42OrderLinkedCompliant,
+    Regulation32Form41EventLinkedCompliant, Regulation32Form40EventLinkedCompliant,
+    Regulation32Form40Compliant, IsRegulation32ReturnFiler,
+    Regulation32Form41Compliant, Regulation32Form42Compliant,
+    regulation32Form42LinkFixture, regulation32Form41EventFixture,
+    regulation32Form40EventFixture, regulation32Form40Fixture,
     regulation32Form41Fixture, regulation32Form42GrantFixture]
 
 
