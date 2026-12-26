@@ -36593,7 +36593,8 @@ example : Regulation23To25WarrantContinuityCompliant
     regulation23To25ValidWarrantContinuity,
     regulation23ComplainantJoin, regulation23ValidInterimOrder,
     regulation11To32ValidInPersonJoin, regulation23WarrantSource,
-    regulation23To25ValidWarrantJoin, regulation25ValidWarrantIssue,
+    regulation23To25ValidWarrantJoin, regulation25ValidWarrantJoin,
+    regulation25ValidWarrantIssue,
     regulation23To25ValidWarrantSource, regulation25ValidWarrantSource]
 
 /-- Regulation 25 cannot refer to a different warrant from the one served
