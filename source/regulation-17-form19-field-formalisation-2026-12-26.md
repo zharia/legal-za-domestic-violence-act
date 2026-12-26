@@ -34,3 +34,8 @@ The model does not calculate ordinary court days or adjudicate whether the suppo
 ## Relief exclusivity
 
 The extension and cancellation routes are mutually exclusive. An extension requires the further five-court-day request and no cancellation ground; cancellation requires one prescribed ground and must not simultaneously request the extension period. A dedicated negative regression rejects a Form 19 record that selects cancellation while also requesting the extension.
+
+
+## Deponent-to-authorisation identity join
+
+The Form 19 model now links the named deponent identity in the affidavit content to the person identity recorded in the attached provider authorisation. A positive filing fixture uses the same identity in both places; a negative regression rejects a substituted authorisation identity. This closes a gap left by separately requiring (i) a positive deponent identity and (ii) an attached authorisation, without previously proving that the authorisation belongs to that deponent. The predicate does not decide the legal sufficiency or truth of the authorisation instrument; it formalises identity continuity only. Exact-head CI pending.
