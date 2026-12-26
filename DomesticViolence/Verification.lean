@@ -32826,6 +32826,40 @@ example : Regulation25WarrantSourceEvidenceLinked
     Regulation25Compliant, regulation25ValidWarrantJoin,
     regulation25ValidWarrantIssue, regulation25ValidWarrantSource]
 
+/-- A zero warrant identity cannot identify the issued Form 33
+warrant, even if all copied zero values happen to agree. -/
+example : ¬ Regulation25WarrantSourceEvidenceLinked
+    { regulation25ValidWarrantJoin with
+      identityLink := {
+        regulation25ValidWarrantJoin.identityLink with
+        warrantIdentity := 0
+        warrantIdentityInICMS := 0
+        warrantIdentityInRepository := 0
+        warrantIdentityInPoliceBundle := 0
+      } }
+    { regulation25ValidWarrantSource with
+      warrantIdentity := 0
+      warrantIdentityInICMSCapture := 0
+      warrantIdentityInRepository := 0
+      warrantIdentityInPoliceBundle := 0 } := by
+  simp [Regulation25WarrantSourceEvidenceLinked,
+    Regulation25WarrantJoinCompliant, Regulation25WarrantIdentityLinked,
+    Regulation25Compliant, regulation25ValidWarrantJoin,
+    regulation25ValidWarrantIssue, regulation25ValidWarrantSource]
+
+/-- A zero issue-day token is not a valid same-day provenance date. -/
+example : ¬ Regulation25WarrantSourceEvidenceLinked
+    regulation25ValidWarrantJoin
+    { regulation25ValidWarrantSource with
+      issueDay := 0
+      icmsCaptureDay := 0
+      repositoryUploadDay := 0
+      policeSubmissionDay := 0 } := by
+  simp [Regulation25WarrantSourceEvidenceLinked,
+    Regulation25WarrantJoinCompliant, Regulation25WarrantIdentityLinked,
+    Regulation25Compliant, regulation25ValidWarrantJoin,
+    regulation25ValidWarrantIssue, regulation25ValidWarrantSource]
+
 example : ¬ Regulation25WarrantSourceEvidenceLinked
     regulation25ValidWarrantJoin
     { regulation25ValidWarrantSource with
