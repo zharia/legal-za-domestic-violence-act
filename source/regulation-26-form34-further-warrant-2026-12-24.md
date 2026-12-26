@@ -44,3 +44,10 @@ The model does not establish factual sufficiency of the affidavit, actual warran
 A subsequent cross-regulation audit found that the initial Regulation 26 model required a certified copy of the further warrant but did not separately condition certification of the protection-order copy when the police bundle was delivered by hand. The model now requires `protectionOrderCopyCertifiedIfHandDelivered` when `policeSubmissionMode = .handDelivery`, consuming Regulation 32(2)(b)(ii). Electronic submission remains exempt from this additional certification condition. Positive electronic and negative hand-delivery regressions have been added.
 
 The source packet now also requires a positive case identity and issue-day token, and pairwise distinct record identities for the warrant repository capture, relevant-information capture, police submission and complainant notification. Exact-head code `844a4072f8bac3549d58ea457422755802c39e50`; CI `51926619719` queued, acceptance pending.
+
+
+## Protection-order and police-bundle artifact provenance — 26 December 2026
+
+The source packet now distinguishes the legal protection-order identity from the actual protection-order document and artifact sent in the Regulation 26(4) police bundle. The source document and artifact each have court-record and police-bundle identity copies, with source-origin, authenticity and artifact-match propositions. The further-warrant artifact likewise has an explicit police-bundle identity in addition to its court-record identity. Negative substitutions reject a different protection-order document, a different protection-order artifact and a different further-warrant bundle artifact even where the logical order/warrant identities remain unchanged.
+
+Code head `f822ad14b48439c50ad2a65c3aacf636cdfadac6`; exact-head CI pending.
