@@ -3934,3 +3934,13 @@ Add a source-evidence layer that separately identifies the Form 34 affidavit and
 - [x] Represent the Form 36 failure-to-appear warning.
 - [x] Add negative regressions for each omitted respondent particular and warning.
 - [ ] Exact-head full CI for Form 36 field reconciliation head `4b1e438340cfbed21aec17187791dab78814cb9e` (run `51929398239`).
+
+
+### Regulation 30 — Form 38 field-level reconciliation
+
+- [x] Add applicant/respondent surname/full names and ID-number-or-date-of-birth particulars.
+- [x] Add conditional recording of available address, telephone and work particulars; do not invent unavailable details.
+- [x] Identify respondent named in underlying protection order.
+- [x] Model all three Form 38 Part B oath-question answers, deponent acknowledgement/execution, oath place/date and commissioner particulars.
+- [x] Add omission regressions and positive no-invented-contact-data regression.
+- [ ] Exact-head full CI for Form 38 field reconciliation head `8e529953fb9abbbc034950a8a0b7adc07a55e77b`.
