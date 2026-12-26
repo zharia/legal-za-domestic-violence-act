@@ -4254,6 +4254,35 @@ def Regulation35Compliant (a : Regulation35LegalAidScope) : Prop :=
   a.complainantCovered ∧ a.respondentCovered ∧
   a.personWithDisabilityCovered ∧ a.olderPersonCovered ∧ a.childCovered
 
+/-- Case-level subject classification for Regulation 35. A single person
+may occupy more than one statutory class; identity, rather than class,
+is the unit of person uniqueness. -/
+structure Regulation35PersonScope where
+  personIdentity : Nat
+  isComplainant : Prop
+  isRespondent : Prop
+  isPersonWithDisability : Prop
+  isOlderPerson : Prop
+  isChild : Prop
+  2017LegalAidRegulationsApply : Prop
+
+structure Regulation35CaseScope where
+  caseIdentity : Nat
+  persons : List Regulation35PersonScope
+
+def Regulation35PersonScopeCompliant (person : Regulation35PersonScope) : Prop :=
+  0 < person.personIdentity ∧
+  (person.isComplainant ∨ person.isRespondent ∨
+   person.isPersonWithDisability ∨ person.isOlderPerson ∨ person.isChild) ∧
+  person.2017LegalAidRegulationsApply
+
+def Regulation35CaseScopeCompliant (scope : Regulation35CaseScope) : Prop :=
+  0 < scope.caseIdentity ∧
+  scope.persons ≠ [] ∧
+  (∀ person, person ∈ scope.persons →
+    Regulation35PersonScopeCompliant person) ∧
+  List.Nodup (scope.persons.map fun person => person.personIdentity)
+
 /-- Regulation 36 repeals R.1311/1999 while preserving prior acts that could
 have been done under a corresponding provision of the new regulations. -/
 structure Regulation36Transitional where
