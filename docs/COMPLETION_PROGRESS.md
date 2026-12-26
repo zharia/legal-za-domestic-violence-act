@@ -8693,3 +8693,8 @@ The latest inventory narrowed the remaining Form 35 failure to the positive Regu
 ## 26 December 2026 — U-081 closed: Section 21(2) text-first transition rule
 
 Revised `Section21TransitionSavingsRule` to reflect the enacted trigger: a matter made, instituted or granted under one of the five repealed PFVA provisions is deemed made, instituted or granted under the DVA. The separate `pendingAtCommencementOfDomesticViolenceAct` fact remains recorded but is no longer an additional statutory prerequisite. Updated the proof obligations for applications, instituted proceedings and granted interdicts; added a regression deriving the deeming consequence even when the pending flag is false. This is a model-boundary correction, not a legal conclusion about the enforceability of every historical concluded matter. U-081 is closed as an unsupported model restriction; case-specific transitional consequences remain for independent legal review. Exact-head CI pending.
+
+
+### Section 21(2) U-081 source-fidelity correction
+
+The enacted text does not state a pending-at-commencement requirement. The Lean savings rule now requires predecessor-Act origin only; the pending flag remains contextual evidence outside the statutory predicate. The three saved matter classes are unchanged. U-081 is closed as a model-boundary defect. The change does not determine the legal consequences of a particular historical concluded matter. Exact-head CI pending.
