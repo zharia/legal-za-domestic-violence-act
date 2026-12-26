@@ -1745,3 +1745,6 @@ The Form 24 and Form 25/Form 26 source-document layers are now explicitly compos
 
 
 **Accepted:** the composite s 5B(11)(b) Form 24 and Form 25/Form 26 documentary source links passed exact-head full CI `51873233200` at `ee76a47f2b419e78ef37ea2c841fe502f72fd5a3`. The offence-side affidavit/deponent route and documentary artifact packet are now consumed together through the same Regulation 20 join. A further hardening increment adds nonzero transaction identities and negative source-document/deponent substitutions across Forms 24–26; code head `705d4027d8c46bf7d17bb4e2f838625ffc82f0e8`, exact-head CI pending.
+
+
+**Accepted:** source identity hardening for Forms 24–26 passed exact-head full CI `51873586687` at `705d4027d8c46bf7d17bb4e2f838625ffc82f0e8`. Added a further join refinement so source packet artifact identities must match the corresponding Regulation 20 identity-link copies: Form 24 challenge/affidavit artifacts; Form 25 request service-return/capture artifacts; Form 26 affidavit capture/court-submission artifacts. Code head `97b28a1a08cba2591bb14a306313082af8fa8d0c`; exact-head CI pending.
