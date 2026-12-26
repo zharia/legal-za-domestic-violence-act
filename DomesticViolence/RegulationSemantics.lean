@@ -7474,8 +7474,11 @@ structure Regulation32ElectronicServiceEvent where
   documentTransmitted : Prop
   receivedOrPrintedDocumentHasForceOfOriginal : Prop
   deliveryEvidenceIdentity : Option Nat
+  deliveryEvidenceServiceEventIdentity : Nat
   returnOfServiceIdentity : Option Nat
+  returnServiceEventIdentity : Nat
   proofAttachedToReturn : Prop
+  proofAttachedToReturnIdentity : Option Nat
   electronicallyServedDocumentRegardedAsOriginalWithoutCertification : Prop
 
 def Regulation32ElectronicServiceEventCompliant
@@ -7489,8 +7492,11 @@ def Regulation32ElectronicServiceEventCompliant
   e.documentTransmitted ∧
   e.receivedOrPrintedDocumentHasForceOfOriginal ∧
   e.deliveryEvidenceIdentity.isSome = true ∧
+  e.deliveryEvidenceServiceEventIdentity = e.serviceEventIdentity ∧
   e.returnOfServiceIdentity.isSome = true ∧
+  e.returnServiceEventIdentity = e.serviceEventIdentity ∧
   e.proofAttachedToReturn ∧
+  e.proofAttachedToReturnIdentity = e.returnOfServiceIdentity ∧
   e.electronicallyServedDocumentRegardedAsOriginalWithoutCertification
 
 end DomesticViolenceAct
