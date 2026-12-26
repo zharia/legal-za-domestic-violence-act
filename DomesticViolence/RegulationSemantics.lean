@@ -3733,11 +3733,20 @@ structure Regulation34FinancialAssistanceJoin where
   assistance : Regulation34FinancialAssistance
   identity : Regulation34FinancialAssistanceIdentityLink
 
+def Regulation34OptionalIdentityPositive (identity : Option Nat) : Prop :=
+  match identity with
+  | some value => 0 < value
+  | none => True
+
 def Regulation34FinancialAssistanceIdentityLinked
     (join : Regulation34FinancialAssistanceJoin) : Prop :=
   0 < join.identity.caseIdentity ∧
   0 < join.identity.complainantIdentity ∧
   0 < join.identity.respondentIdentity ∧
+  Regulation34OptionalIdentityPositive join.identity.serviceEventIdentity ∧
+  Regulation34OptionalIdentityPositive join.identity.orderIdentity ∧
+  Regulation34OptionalIdentityPositive join.identity.costEvidenceIdentity ∧
+  Regulation34OptionalIdentityPositive join.identity.meansProofIdentity ∧
   (join.assistance.financialAssistanceOrderMade →
     (join.identity.serviceEventIdentity.isSome ∧
      join.identity.orderIdentity.isSome ∧
@@ -3791,6 +3800,30 @@ def Regulation34FinancialAssistanceSourceEvidenceLinked
     (join : Regulation34FinancialAssistanceJoin)
     (source : Regulation34FinancialAssistanceSourceEvidence) : Prop :=
   Regulation34FinancialAssistanceJoinCompliant join ∧
+  Regulation34OptionalIdentityPositive source.serviceEventIdentity ∧
+  Regulation34OptionalIdentityPositive source.orderIdentity ∧
+  Regulation34OptionalIdentityPositive source.costEvidenceIdentity ∧
+  Regulation34OptionalIdentityPositive source.meansProofIdentity ∧
+  Regulation34OptionalIdentityPositive source.orderDocumentIdentity ∧
+  Regulation34OptionalIdentityPositive source.orderDocumentIdentityInCourtRecord ∧
+  Regulation34OptionalIdentityPositive source.orderIdentityInDocument ∧
+  Regulation34OptionalIdentityPositive source.orderArtifactIdentity ∧
+  Regulation34OptionalIdentityPositive source.orderArtifactIdentityInCourtRecord ∧
+  Regulation34OptionalIdentityPositive source.orderIdentityInCourtRecord ∧
+  Regulation34OptionalIdentityPositive source.orderIdentityInArtifact ∧
+  Regulation34OptionalIdentityPositive source.costEvidenceDocumentIdentity ∧
+  Regulation34OptionalIdentityPositive source.costEvidenceDocumentIdentityInCourtRecord ∧
+  Regulation34OptionalIdentityPositive source.costEvidenceIdentityInDocument ∧
+  Regulation34OptionalIdentityPositive source.costEvidenceArtifactIdentity ∧
+  Regulation34OptionalIdentityPositive source.costEvidenceArtifactIdentityInCourtRecord ∧
+  Regulation34OptionalIdentityPositive source.costEvidenceIdentityInCourtRecord ∧
+  Regulation34OptionalIdentityPositive source.costEvidenceIdentityInArtifact ∧
+  Regulation34OptionalIdentityPositive source.meansProofRecordIdentity ∧
+  Regulation34OptionalIdentityPositive source.meansProofIdentityInRecord ∧
+  Regulation34OptionalIdentityPositive source.meansProofIdentityInCourtRecord ∧
+  Regulation34OptionalIdentityPositive source.meansProofArtifactIdentity ∧
+  Regulation34OptionalIdentityPositive source.meansProofIdentityInArtifact ∧
+  Regulation34OptionalIdentityPositive source.courtOrderRecordIdentity ∧
   source.caseIdentity = join.identity.caseIdentity ∧
   source.serviceEventIdentity = join.identity.serviceEventIdentity ∧
   source.complainantIdentity = join.identity.complainantIdentity ∧
