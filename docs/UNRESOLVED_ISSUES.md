@@ -2019,3 +2019,6 @@ s 5B(11)(b) follow-on: cross-route Form 24/Form 26 substitution, same-order/diff
 
 
 Regulation 20 Form 25/Form 26 source provenance has been added at `e8d67319c598a97a5e921ea75a5f2232cf9a5e4c`. It distinguishes the request and affidavit instruments and binds their separate source documents/artifacts to court, service-return, capture and submission copies and to the same transaction context. Positive and negative artifact tests are included; exact-head CI pending.
+
+
+s 5B(11)(b) cross-route and same-parent source substitutions are accepted by exact-head full CI `51872038073` (`e9e7ab7f597d5273616e509aea2fda6007814b18`). Remaining source refinement: Form 24 challenge/affidavit document and artifact provenance, distinct from the already linked Form 24 challenge and affidavit identities.
