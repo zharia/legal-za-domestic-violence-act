@@ -313,3 +313,8 @@ The repository-capture predicate now identifies the clerk of the court and requi
 ### Regulation 10 — Form 10 expiry-report actor linkage
 
 The Form 10 expiry-report actor selection is now bound to the actual submitter and receiving court. A station-commander selection requires the submitter identity to match the station commander; a delegate selection requires explicit authorisation. The record requires positive report, submitter, station-commander and court identities, submission to court, and retains the independent 48-hour deadline. Positive and negative regressions cover both actor routes and the principal failure modes. See [source reconciliation](regulation-10-form10-expiry-report-actor-linkage-2026-12-26.md); exact-head CI pending.
+
+
+### Regulation 16 — Form 18 field semantics
+
+The Regulation 16 Form 18 filing is now supported by a typed field-level record for the two originating-number information routes, conditional provider/client and communication details, hosting-provider information, removal/disabling assessment, respondent notification within 48 hours and required notice contents, deponent authorisation, confidentiality and sworn-declaration particulars. The Form 18 affidavit/direction/provider identities are joined to the existing ICMS and court-submission identity record. The optional additional-information Part B is not treated as universally mandatory. Exact-head CI pending; see [source reconciliation](regulation-16-form18-field-formalisation-2026-12-26.md).
