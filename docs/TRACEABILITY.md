@@ -3197,3 +3197,6 @@ s 5B(11)(a) Form 19/Form 22 source-link negative regressions passed `51867929774
 
 
 s 5B(11)(a) now has a source-linked Form 19/Form 22 refused-extension scenario; refusal does not activate an extended response period. Exact-head CI pending.
+
+
+s 5B(11)(a) Form 19/Form 22 source-linked decision coverage now includes all four outcomes: extension granted/refused and cancellation granted/refused. CI pending for the latest scenario matrix.
