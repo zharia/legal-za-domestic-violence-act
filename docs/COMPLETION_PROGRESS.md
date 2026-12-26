@@ -8228,3 +8228,8 @@ A final Form 22 field check against the Gazette form added the provider's comple
 ### CI correction — Section 5B Form 22 identity continuity — 26 December 2026
 
 The next inventory run showed that the Section 5B cross-regulation outcome fixture still inherited the generic Form 22 direction/provider identities (1701/501), while its actual originating Form 19 application and service join carry direction/provider identities (700/11). The new Form 22 identity join correctly rejected that mismatch. Updated the Section 5B Form 22 content fixture to carry the originating direction 700 and provider 11; the application identity, outcome identity and clerk identity already matched. This is a real provenance correction, not a proof-script workaround. Corrected in `7823a2621bd94e26eefe2bc63acedf9036ddd4a4`; exact-head CI pending.
+
+
+### Regulation 18 — Form 21 actual submission timestamp against Form 20 deadline — 26 December 2026
+
+Replaced reliance on the deadline assertion alone with an actual provider-affidavit submission date/time in the Regulation 18 event record. Compliance now compares the submitted timestamp to the Form 20 deadline date/time, allowing submission at the deadline minute but rejecting any later timestamp. The evidence assertion that the affidavit was submitted by the specified deadline remains necessary but cannot override a late timestamp. Added a negative regression for a filing one minute after the deadline. Exact-head CI pending; commits `73922047bcd7`, `886cf8269c25`, `9480a17c7df4`, `9d0d95222772`.
