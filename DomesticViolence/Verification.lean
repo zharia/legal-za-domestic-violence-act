@@ -36301,7 +36301,7 @@ example : Regulation27BreachSourceEvidenceLinked
   simp [Regulation27BreachSourceEvidenceLinked,
     Regulation27BreachReportJoinCompliant, Regulation27BreachIdentityLinked,
     Regulation27Compliant, regulation27ValidBreachReportJoin,
-    regulation27ValidPaperBreach, regulation27ValidBreachSource]
+    regulation27ValidPaperBreach, regulation27ValidForm35Content, regulation27ValidBreachSource]
 
 example : Regulation27BreachSourceEvidenceLinked
     regulation27ValidElectronicBreachReportJoin regulation27ValidBreachSource := by
@@ -36319,7 +36319,7 @@ example : ¬ Regulation27BreachSourceEvidenceLinked
   simp [Regulation27BreachSourceEvidenceLinked,
     Regulation27BreachReportJoinCompliant, Regulation27BreachIdentityLinked,
     Regulation27Compliant, regulation27ValidBreachReportJoin,
-    regulation27ValidPaperBreach, regulation27ValidBreachSource]
+    regulation27ValidPaperBreach, regulation27ValidForm35Content, regulation27ValidBreachSource]
 
 /-- The Form 35 deponent must be the complainant, and the same
 person must appear in the police receipt. -/
@@ -36329,7 +36329,7 @@ example : ¬ Regulation27BreachSourceEvidenceLinked
   simp [Regulation27BreachSourceEvidenceLinked,
     Regulation27BreachReportJoinCompliant, Regulation27BreachIdentityLinked,
     Regulation27Compliant, regulation27ValidBreachReportJoin,
-    regulation27ValidPaperBreach, regulation27ValidBreachSource]
+    regulation27ValidPaperBreach, regulation27ValidForm35Content, regulation27ValidBreachSource]
 
 example : ¬ Regulation27BreachSourceEvidenceLinked
     regulation27ValidBreachReportJoin
@@ -36338,7 +36338,7 @@ example : ¬ Regulation27BreachSourceEvidenceLinked
   simp [Regulation27BreachSourceEvidenceLinked,
     Regulation27BreachReportJoinCompliant, Regulation27BreachIdentityLinked,
     Regulation27Compliant, regulation27ValidBreachReportJoin,
-    regulation27ValidPaperBreach, regulation27ValidBreachSource]
+    regulation27ValidPaperBreach, regulation27ValidForm35Content, regulation27ValidBreachSource]
 
 example : ¬ Regulation27BreachSourceEvidenceLinked
     regulation27ValidBreachReportJoin
@@ -36347,7 +36347,7 @@ example : ¬ Regulation27BreachSourceEvidenceLinked
   simp [Regulation27BreachSourceEvidenceLinked,
     Regulation27BreachReportJoinCompliant, Regulation27BreachIdentityLinked,
     Regulation27Compliant, regulation27ValidBreachReportJoin,
-    regulation27ValidPaperBreach, regulation27ValidBreachSource]
+    regulation27ValidPaperBreach, regulation27ValidForm35Content, regulation27ValidBreachSource]
 
 example : ¬ Regulation27BreachSourceEvidenceLinked
     regulation27ValidBreachReportJoin
@@ -36356,7 +36356,7 @@ example : ¬ Regulation27BreachSourceEvidenceLinked
   simp [Regulation27BreachSourceEvidenceLinked,
     Regulation27BreachReportJoinCompliant, Regulation27BreachIdentityLinked,
     Regulation27Compliant, regulation27ValidBreachReportJoin,
-    regulation27ValidPaperBreach, regulation27ValidBreachSource]
+    regulation27ValidPaperBreach, regulation27ValidForm35Content, regulation27ValidBreachSource]
 
 /-- The police receipt's captured artifact must be independently
 identified and matched to its receipt record. -/
@@ -36367,7 +36367,7 @@ example : ¬ Regulation27BreachSourceEvidenceLinked
   simp [Regulation27BreachSourceEvidenceLinked,
     Regulation27BreachReportJoinCompliant, Regulation27BreachIdentityLinked,
     Regulation27Compliant, regulation27ValidBreachReportJoin,
-    regulation27ValidPaperBreach, regulation27ValidBreachSource]
+    regulation27ValidPaperBreach, regulation27ValidForm35Content, regulation27ValidBreachSource]
 
 example : ¬ Regulation27BreachSourceEvidenceLinked
     regulation27ValidBreachReportJoin
@@ -36376,7 +36376,7 @@ example : ¬ Regulation27BreachSourceEvidenceLinked
   simp [Regulation27BreachSourceEvidenceLinked,
     Regulation27BreachReportJoinCompliant, Regulation27BreachIdentityLinked,
     Regulation27Compliant, regulation27ValidBreachReportJoin,
-    regulation27ValidPaperBreach, regulation27ValidBreachSource]
+    regulation27ValidPaperBreach, regulation27ValidForm35Content, regulation27ValidBreachSource]
 
 example : ¬ Regulation27BreachSourceEvidenceLinked
     regulation27ValidBreachReportJoin
@@ -36384,7 +36384,7 @@ example : ¬ Regulation27BreachSourceEvidenceLinked
   simp [Regulation27BreachSourceEvidenceLinked,
     Regulation27BreachReportJoinCompliant, Regulation27BreachIdentityLinked,
     Regulation27Compliant, regulation27ValidBreachReportJoin,
-    regulation27ValidPaperBreach, regulation27ValidBreachSource]
+    regulation27ValidPaperBreach, regulation27ValidForm35Content, regulation27ValidBreachSource]
 
 example : ¬ Regulation27BreachSourceEvidenceLinked
     regulation27ValidBreachReportJoin
@@ -36393,7 +36393,7 @@ example : ¬ Regulation27BreachSourceEvidenceLinked
   simp [Regulation27BreachSourceEvidenceLinked,
     Regulation27BreachReportJoinCompliant, Regulation27BreachIdentityLinked,
     Regulation27Compliant, regulation27ValidBreachReportJoin,
-    regulation27ValidPaperBreach, regulation27ValidBreachSource]
+    regulation27ValidPaperBreach, regulation27ValidForm35Content, regulation27ValidBreachSource]
 
 example : ¬ Regulation27BreachSourceEvidenceLinked
     regulation27ValidBreachReportJoin
@@ -36402,7 +36402,7 @@ example : ¬ Regulation27BreachSourceEvidenceLinked
   simp [Regulation27BreachSourceEvidenceLinked,
     Regulation27BreachReportJoinCompliant, Regulation27BreachIdentityLinked,
     Regulation27Compliant, regulation27ValidBreachReportJoin,
-    regulation27ValidPaperBreach, regulation27ValidBreachSource]
+    regulation27ValidPaperBreach, regulation27ValidForm35Content, regulation27ValidBreachSource]
 
 example : Regulation27BreachReportJoinCompliant
     regulation27ValidBreachReportJoin := by
@@ -36648,13 +36648,14 @@ example : Regulation24PartialServiceAndAlternativeSourceLinked
     ?_, ?_⟩
   · intro successfulService hIdentity
     cases hIdentity
+    have hServiceCopy := hService
     rcases hService with ⟨_, _, _, _, hOccurred, hNotNonService, _⟩
-    exact ⟨hService, hOccurred, hNotNonService, by rfl, by rfl, by decide⟩
+    exact ⟨hServiceCopy, hOccurred, hNotNonService, by rfl, by rfl, by decide⟩
   · intro evidence hIdentity
     cases hIdentity
     exact ⟨regulation24ValidComplainantServiceJoin, rfl, hServiceSource⟩
 
-/-- A successful service record for the same party named in the
+/- A successful service record for the same party named in the
 alternative-service request cannot be misrepresented as partial service
 of the other party. -/
 /-- The Regulation 24(5) timing flag cannot be false while a successful
