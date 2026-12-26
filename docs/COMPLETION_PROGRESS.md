@@ -8280,3 +8280,8 @@ The build accepted the new return-filer field, but executable inventory exposed 
 ### Regulation 32(3) police-assistance actor consistency — 26 December 2026
 
 The police-assistance event carried both a typed server actor and a separate `serverIsSapsMember` proposition. Without an explicit consistency condition, those fields could contradict each other. The predicate now requires the proposition to be equivalent to the actor being `.sapsMember`; regressions reject both directions of mismatch. The separate requirement that the requesting server be a non-SAPS member and one of the authorised 32(1) service actors remains in force. Commits: `d584dcfeb0921561acce81ec7ce5f8a69367460c`, `b362985e98b30b42427309b3393dae5116e08399`. Exact-head CI pending.
+
+
+### CI correction — Regulation 32 regression declaration order — 26 December 2026
+
+The first return-filer simp-normalisation run exposed a separate file-organisation defect: the new actor/provenance regressions had been inserted at an earlier namespace boundary, before the later Regulation 29 and electronic-service fixtures they referenced. Lean therefore treated those references as unresolved structures. Moved the complete Regulation 32 regression block to the final verification namespace, after all fixture declarations. This preserves every test and changes no semantic predicate. Corrected in `4d5e5f557e19d28118452de58f5d25391c330d81`; exact-head CI pending.
