@@ -2093,3 +2093,6 @@ Regulation 27 complainant/deponent identity continuity passed exact-head full CI
 
 
 Regulation 27 Form 35 prescribed-field, optional-reasons, complainant/deponent identity and police-receipt artifact provenance layers have passed their exact-head CI runs, latest `51928976874` (`2af4c4f55e4bfca0dd05e6f8b7e83432bad56b42`). Regulation 28 Form 36 field-level reconciliation is the next detailed audit.
+
+
+Regulation 28 Form 36 now separately models respondent home address, sex, occupation/status, ID/date of birth and the failure-to-appear warning; negative regressions added. Existing two-branch offence model and discretionary duplicate-notice warrant gateway remain unchanged. Exact-head CI pending at `4b1e438340cfbed21aec17187791dab78814cb9e` (`51929398239`).
