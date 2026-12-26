@@ -429,3 +429,8 @@ The Form 38 application and Form 39 notice workflow now reject zero-valued canon
 ### Regulations 27–28 — positive identity integrity
 
 Regulation 27's Form 35/police packet now requires positive case, protection-order, warrant, complainant, deponent, respondent, breached-term, breach-event and police-station identities. Regulation 28's Form 36/docket/duplicate-notice workflow now requires positive case, respondent, SAPS-member, hearing and notice identities. Regressions reject matching zero case/warrant identities in Regulation 27 and matching zero case/notice identities in Regulation 28. Existing content, handover, docket, clerk-copy and discretionary warrant-gateway rules remain unchanged. Exact-head CI pending.
+
+
+### Regulations 27–28 identity checks — verification queue
+
+The positive-identity predicates and zero-sentinel regressions for Regulations 27–28 are in the current source head. The Form 35 source-evidence simplification and the adjacent Regulation 24 proof integration were corrected after the previous inventory run failed. Exact-head verification remains pending until the queued workflow completes.
