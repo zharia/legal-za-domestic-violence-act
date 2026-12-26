@@ -7347,6 +7347,7 @@ def Regulation32PoliceAssistanceCompliant
     (a : Regulation32PoliceAssistanceEvent) : Prop :=
   0 < a.serviceEventIdentity ∧
   0 < a.serverIdentity ∧
+  (a.serverIsSapsMember ↔ a.serverActor = .sapsMember) ∧
   (a.policeAssistanceRequested →
     (IsRegulation32HandServiceActor a.serverActor ∧
      ¬ a.serverIsSapsMember ∧
