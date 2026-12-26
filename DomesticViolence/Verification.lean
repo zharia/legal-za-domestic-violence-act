@@ -18462,7 +18462,7 @@ example (w : Regulation10SafetyMonitoringWorkflow)
     ¬ Regulation10Compliant w := by
   intro h
   have hLinked := h.2.2.2
-  rcases hLinked with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hNotice⟩
+  rcases hLinked with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hNotice⟩
   exact hMismatch hNotice
 
 
@@ -18481,7 +18481,7 @@ example : ¬ Regulation10Compliant
     Regulation10ReportCompliant, Regulation10Form10OrderCompliant,
     Regulation10ExpiryReportCompliant, Regulation10IdentityLinked,
     regulation10SuccessfulService, regulation10ValidForm10Order,
-    RegulationDateOnOrAfter, RegulationDateBefore]
+    RegulationDateOnOrAfter, RegulationDateBefore] <;> decide
 
 /-! Regulation 10 Form 10: the expiry report must be filed with the court
 by the actor selected in the order, and a delegate must be authorised. -/
@@ -18497,7 +18497,7 @@ example : Regulation10Form10OrderCompliant
       expiryReportSubmitterIdentity := 123
       delegateAuthorisedByStationCommander := True } := by
   simp [Regulation10Form10OrderCompliant, Regulation10ExpiryReportCompliant, regulation10ValidForm10Order,
-    RegulationDateOnOrAfter]
+    RegulationDateOnOrAfter] <;> decide
 
 /-- A station-commander report cannot be attributed to a different person. -/
 example : ¬ Regulation10Form10OrderCompliant
@@ -38770,6 +38770,11 @@ direction, provider, case, affidavit, ICMS capture and court submission. -/
 def section5BFailureToFurnishForm18Response :
     Regulation16FilingJoin :=
   { regulation16ValidFilingJoin with
+    form18Content := {
+      regulation16ValidFilingJoin.form18Content with
+      directionIdentity := 700
+      providerIdentity := 11
+    }
     identityLink := {
       regulation16ValidFilingJoin.identityLink with
       directionIdentity := 700
