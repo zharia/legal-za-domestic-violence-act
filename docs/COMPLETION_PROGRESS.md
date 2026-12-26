@@ -7836,3 +7836,8 @@ The police receipt was previously represented by a record identity and source-or
 
 
 **Accepted — Regulation 27 police-receipt artifact provenance:** exact-head full CI [51928976874](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51928976874) passed at `2af4c4f55e4bfca0dd05e6f8b7e83432bad56b42`, including the full Lean build and executable inventory. The police receipt now has a separate artifact key, record-copy continuity, authenticity assessment and artifact/record match; substitutions and missing authenticity are rejected.
+
+
+### Regulation 28 Form 36 field-level reconciliation — implementation added
+
+Audited Form 36 against the official Gazette (printed pp. 353–354). The model already represented court/case, hearing particulars, charge particulars and the SAPS handing/explanation certificates. Added distinct predicates for respondent home address, sex, occupation/status and identity number/date of birth, plus the form's failure-to-appear warning. Negative regressions reject each omission. The statutory failure-to-appear and failure-to-remain offence branches and discretionary duplicate-notice warrant gateway remain distinct. Source note: `source/regulation-28-form36-field-reconciliation-2026-12-26.md`. Code head `4b1e438340cfbed21aec17187791dab78814cb9e`; exact-head CI `51929398239` running.
