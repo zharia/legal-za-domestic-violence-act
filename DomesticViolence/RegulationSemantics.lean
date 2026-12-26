@@ -2313,10 +2313,9 @@ def Regulation26Form34ContentCompliant
   f.respondentWorkAddressRecorded ∧
   f.respondentWorkTelephoneRecorded ∧
   f.warrantRequiredForComplainantProtectionRecorded ∧
-  f.lostOrDestroyedCircumstancesRecorded =
-    (match f.existingWarrantDisposition with
-     | .lost | .destroyed => True
-     | .executedAndCancelled => False) ∧
+  (match f.existingWarrantDisposition with
+   | .lost | .destroyed => f.lostOrDestroyedCircumstancesRecorded
+   | .executedAndCancelled => True) ∧
   f.deponentSignatureRecorded ∧
   f.deponentDateRecorded ∧
   f.commissionerAskedWhetherContentsUnderstood ∧
