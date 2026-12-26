@@ -1756,3 +1756,6 @@ The complete delegated-instrument reconciliation has commenced at Regulation 1. 
 
 
 **Regulation 10 refinement:** Form 10's expiry-report submitter is now identity-bound to the station commander or to an expressly identified, authorised delegate. Regressions reject mismatched and contradictory actor identities. Exact-head verification is pending; see the [completion ledger](docs/COMPLETION_PROGRESS.md) and [Regulation 10 source note](source/regulation-10-safety-monitoring-identity-and-report-2026-12-24.md).
+
+
+**Regulation 17 refinement:** Form 19's named deponent is now identity-linked to the person named in the attached provider authorisation, with a negative substitution regression. The Regulation 10 Form 10 expiry-report actor identity refinement is also in CI. Both exact-head statuses are tracked in the [completion ledger](docs/COMPLETION_PROGRESS.md).
