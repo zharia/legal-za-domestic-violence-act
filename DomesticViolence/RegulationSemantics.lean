@@ -7313,8 +7313,8 @@ hour serial supplied by the surrounding case record. -/
 
 structure Regulation32ReturnFiling where
   channel : Regulation32FilingChannel
-  serviceOrAttemptTimeHours : Nat
-  filingTimeHours : Nat
+  serviceOrAttemptTimeMinutes : Nat
+  filingTimeMinutes : Nat
   filedAsSoonAsPossible : Prop
   senderIdentity : Nat
   clerkRecipientIdentity : Nat
@@ -7329,8 +7329,8 @@ structure Regulation32ReturnFiling where
   retainedReturnArtifactIdentity : Option Nat
 
 def Regulation32ReturnFilingCompliant (f : Regulation32ReturnFiling) : Prop :=
-  f.serviceOrAttemptTimeHours ≤ f.filingTimeHours ∧
-  f.filingTimeHours ≤ f.serviceOrAttemptTimeHours + 24 ∧
+  f.serviceOrAttemptTimeMinutes ≤ f.filingTimeMinutes ∧
+  f.filingTimeMinutes ≤ f.serviceOrAttemptTimeMinutes + 1440 ∧
   f.filedAsSoonAsPossible ∧
   0 < f.senderIdentity ∧
   0 < f.clerkRecipientIdentity ∧
