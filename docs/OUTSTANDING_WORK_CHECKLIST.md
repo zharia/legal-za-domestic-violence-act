@@ -3761,3 +3761,11 @@ Add a source-evidence layer that separately identifies the Form 34 affidavit and
 
 
 - [x] Exact-head full CI for response-clock consequence head `188fe55f5f34444937432232938e3929a5f5a2c9`: `51871488544` passed full build and executable inventory.
+
+
+### s 5B(11)(b) cross-route source regression follow-up
+
+- [x] Add Form 24/Form 26 cross-route substitution negatives in both directions.
+- [x] Reject Form 26 evidence from a different challenge concerning the same removal order.
+- [x] Reject substituted Form 25 request identity while retaining order/challenge identity.
+- [ ] Exact-head full CI for `e9e7ab7f597d5273616e509aea2fda6007814b18`.
