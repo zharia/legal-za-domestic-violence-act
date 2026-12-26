@@ -7292,7 +7292,7 @@ structure Regulation32ReturnFiling where
   filingTimeHours : Nat
   filedAsSoonAsPossible : Prop
   senderIdentity : Nat
-  intendedRecipientIdentity : Nat
+  clerkRecipientIdentity : Nat
   destinationRecorded : Prop
   electronicDeliveryConfirmationObtained : Prop
   returnCompleted : Prop
@@ -7305,7 +7305,7 @@ def Regulation32ReturnFilingCompliant (f : Regulation32ReturnFiling) : Prop :=
   f.filingTimeHours ≤ f.serviceOrAttemptTimeHours + 24 ∧
   f.filedAsSoonAsPossible ∧
   0 < f.senderIdentity ∧
-  0 < f.intendedRecipientIdentity ∧
+  0 < f.clerkRecipientIdentity ∧
   f.returnCompleted ∧
   f.returnKept ∧
   (match f.channel with
@@ -7323,18 +7323,23 @@ def Regulation32ReturnFilingCompliant (f : Regulation32ReturnFiling) : Prop :=
 
 structure Regulation32ReturnFilingEventLink where
   serviceEventIdentity : Nat
+  returnEventIdentity : Nat
   filingEventIdentity : Nat
   filingServiceEventIdentity : Nat
-  intendedRecipientIdentity : Nat
+  filingReturnIdentity : Nat
+  clerkRecipientIdentity : Nat
   filing : Regulation32ReturnFiling
 
 def Regulation32ReturnFilingEventLinkedCompliant
     (j : Regulation32ReturnFilingEventLink) : Prop :=
   Regulation32ReturnFilingCompliant j.filing ∧
   0 < j.serviceEventIdentity ∧
+  0 < j.returnEventIdentity ∧
   0 < j.filingEventIdentity ∧
   j.serviceEventIdentity = j.filingServiceEventIdentity ∧
-  j.intendedRecipientIdentity = j.filing.intendedRecipientIdentity
+  j.returnEventIdentity = j.filingReturnIdentity ∧
+  0 < j.clerkRecipientIdentity ∧
+  j.clerkRecipientIdentity = j.filing.clerkRecipientIdentity
 
 
 /-! ## Regulation 32(3)–(4) — police assistance and service-cost allocation
