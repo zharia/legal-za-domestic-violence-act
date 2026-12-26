@@ -8613,3 +8613,10 @@ The integrated Regulation 32/33/34/36/37 increment, including the Form 40 event 
 ## 26 December 2026 — Regulations 25–26 warrant identity integrity
 
 Strengthened `Regulation25WarrantIdentityLinked` and `Regulation26FurtherWarrantIdentityLinked` to require positive identities for the underlying protection order, issued warrant(s), case, complainant, chosen police station and issue day, in addition to the existing cross-record equality joins. Added negative regressions rejecting a zero warrant identity in the Regulation 25 warrant/ICMS/repository/police bundle and a zero case identity in the Regulation 26 affidavit/warrant/repository/police/notification chain. This prevents mutually consistent zero sentinels from satisfying identity continuity. Exact-head CI pending.
+
+
+## 26 December 2026 — Regulation 26 Form 34 field-level formalisation
+
+Replaced the Regulation 26 model's reliance on a single generic Form 34 conformity proposition with a typed `Regulation26Form34Content` record. It captures the Form 34 Part A complainant particulars, protection-order particulars, respondent particulars, complainant-protection purpose, existing-warrant disposition, and Part B deponent/commissioner oath-or-affirmation particulars. The lost/destroyed circumstances field is conditional: it must be recorded for the lost or destroyed branches and is not imposed on the executed-and-cancelled branch. The Form 34 case, complainant, protection-order and respondent identities are joined to the Regulation 26 warrant identity packet; respondent identity is also cross-checked against the protection-order record.
+
+Added positive coverage for the executed-and-cancelled and lost branches, plus negative regressions for missing complainant work-address data, missing conscience-answer evidence, omitted lost/destroyed circumstances and a substituted respondent identity. Exact-head CI is pending; do not count the new Form 34 content predicate as verified until both Lean build and executable model inventory pass. Source: Gazette 48428, Regulation 26(1)–(4), Form 34 Parts A–B (pp. 281, 349–351).
