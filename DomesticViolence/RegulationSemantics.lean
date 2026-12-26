@@ -7391,6 +7391,7 @@ structure Regulation32NonServiceRoutingEvent where
   handServiceRequired : Prop
   respondentCannotBeLocatedOrMovedToOtherServiceArea : Prop
   returnRecordsCannotLocateOrMoved : Prop
+  returnReceivedByClerk : Prop
   clerkContactsPersonRequiringServiceForNewDetails : Prop
   newDetailsObtained : Prop
   newServiceAreaIdentity : Option Nat
@@ -7399,6 +7400,7 @@ structure Regulation32NonServiceRoutingEvent where
   clerkSendsDocumentToCorrectArea : Prop
   personCannotBeServedByAnyPermittedMeans : Prop
   clerkImmediatelyNotifiesPersonRequiringService : Prop
+  notificationOccursAfterReturnReceipt : Prop
   notificationRecipientIdentity : Nat
 
 def Regulation32NonServiceRoutingCompliant
@@ -7413,6 +7415,7 @@ def Regulation32NonServiceRoutingCompliant
       ((n.failedHandServiceActor = .sapsMember ∨
         n.failedHandServiceActor = .sheriff) ∧
        n.returnRecordsCannotLocateOrMoved ∧
+       n.returnReceivedByClerk ∧
        n.clerkContactsPersonRequiringServiceForNewDetails ∧
        (n.newDetailsObtained →
          (n.newServiceAreaIdentity.isSome = true ∧
@@ -7420,7 +7423,9 @@ def Regulation32NonServiceRoutingCompliant
           n.clerkSignsNextToAmendment ∧
           n.clerkSendsDocumentToCorrectArea)))) ∧
   (n.personCannotBeServedByAnyPermittedMeans →
-    (n.clerkImmediatelyNotifiesPersonRequiringService ∧
+    (n.returnReceivedByClerk ∧
+     n.clerkImmediatelyNotifiesPersonRequiringService ∧
+     n.notificationOccursAfterReturnReceipt ∧
      n.notificationRecipientIdentity = n.personRequiringServiceIdentity))
 
 
