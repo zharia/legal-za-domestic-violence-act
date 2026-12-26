@@ -29979,6 +29979,46 @@ example : Regulation17FilingJoinCompliant regulation17ValidCancellationJoin := b
     regulation17ValidProviderApplication, regulation17ValidForm19CancellationContent,
     regulation17ValidForm19ExtensionContent]
 
+
+
+/-! Form 19: relief-specific application content and provider-deponent authority. -/
+
+/-- An extension request must ask for the prescribed further five court days. -/
+example : ¬ Regulation17Form19ContentCompliant
+    { regulation17ValidForm19ExtensionContent with
+      extensionOfFurtherFiveCourtDaysRequested := False } := by
+  simp [Regulation17Form19ContentCompliant,
+    regulation17ValidForm19ExtensionContent]
+
+/-- A cancellation application must identify one of the prescribed grounds. -/
+example : ¬ Regulation17Form19ContentCompliant
+    { regulation17ValidForm19CancellationContent with
+      cancellationGround := none } := by
+  simp [Regulation17Form19ContentCompliant,
+    regulation17ValidForm19CancellationContent,
+    regulation17ValidForm19ExtensionContent]
+
+/-- The designated provider deponent must be authorised and attach that
+authorisation to Form 19. -/
+example : ¬ Regulation17Form19ContentCompliant
+    { regulation17ValidForm19ExtensionContent with
+      deponentAuthorisationAttached := False } := by
+  simp [Regulation17Form19ContentCompliant,
+    regulation17ValidForm19ExtensionContent]
+
+/-- Form 19's direction reference must remain joined to the originating
+direction in the filing record. -/
+example : ¬ Regulation17FilingJoinCompliant
+    { regulation17ValidExtensionJoin with
+      form19Content := {
+        regulation17ValidExtensionJoin.form19Content with
+        directionIdentity := 1799
+      } } := by
+  simp [Regulation17FilingJoinCompliant, Regulation17Compliant,
+    Regulation17Form19ContentCompliant, Regulation17FilingIdentityLinked,
+    regulation17ValidExtensionJoin, regulation17ValidProviderApplication,
+    regulation17ValidForm19ExtensionContent]
+
 def regulation17WrongDirectionIdentity : Regulation17FilingJoin :=
   { regulation17ValidExtensionJoin with
       identityLink := {
