@@ -32,9 +32,9 @@ The s 21(1) repeal is limited to five enumerated predecessor-Act provisions. The
 
 ### B2 interpretation reservation — express “pending” qualifier
 
-The enacted wording of s 21(2) does **not** expressly use the word “pending”. It refers to any application made, proceedings instituted or interdict granted under the provisions in subsection (1). The current Lean structure `Section21TransitionSavingsFacts` and `Section21TransitionSavingsRule` additionally require `pendingAtCommencementOfDomesticViolenceAct`.
+The enacted wording of s 21(2) does **not** expressly use the word “pending”. It refers to any application made, proceedings instituted or interdict granted under the provisions in subsection (1). The model has therefore been adjusted to make predecessor-Act origin the text-level trigger for the deeming rule. `pendingAtCommencementOfDomesticViolenceAct` remains available in `Section21TransitionSavingsFacts` as contextual evidence, but it is not a statutory prerequisite in `Section21TransitionSavingsRule`.
 
-That additional pending-at-commencement condition may be a defensible transitional interpretation, but it is not an express textual element in s 21(2). This B1 source disposition does not decide whether it is implied by context or necessary to the deeming rule. Record the difference as an open B2/legal-interpretation issue (U-081); do not silently treat the model's extra condition as enacted wording. No Lean change is made in this source tranche.
+This is a model-boundary correction, not a legal opinion that every concluded historical matter must be treated as presently enforceable. The Lean predicate now captures the enacted words without importing an unexpressed pending condition; any further temporal/legal consequence of the status of a particular application, proceeding or interdict remains for case-specific South African legal analysis. U-081 is closed as an unsupported model restriction; the underlying interpretive boundary remains disclosed for legal review.
 
 ## 3. Source and version controls
 
@@ -52,7 +52,7 @@ Existing model anchors include:
 - `Section21TransitionSavingsRule` and its origin/pending/deeming regressions;
 - the original-Act commencement chronology and Proclamation R.97 source evidence in `DomesticViolence/TransitionAndCommencement.lean` and `DomesticViolence/AmendmentChronology.lean`.
 
-The s 21 model's pending-at-commencement requirement is expressly flagged above for B2/legal review. The s 22 source split does not require two separate runtime events; it records the two legal effects of the one statutory sentence. This source note does not claim independent validation of the model's complete transition semantics.
+The s 21 model now treats predecessor-Act origin as the text-level trigger and retains pending status only as contextual evidence. The s 22 source split does not require two separate runtime events; it records the two legal effects of the one statutory sentence. This source note does not claim independent validation of every case-specific transitional consequence.
 
 ## 5. Acceptance and remaining boundary
 
@@ -62,7 +62,7 @@ The s 21 model's pending-at-commencement requirement is expressly flagged above 
 - [x] Preserve Proclamation R.97 as the actual 15 December 1999 commencement evidence.
 - [x] Confirm no amendment to ss 21–22 in the bounded five-Act corpus.
 - [x] Flag the model's additional pending-at-commencement condition as a B2/legal-interpretation issue, not an enacted textual requirement.
-- [ ] Resolve U-081 through reasoned South African legal review or a justified model boundary change.
+- [x] Resolve U-081 at the model boundary by removing the unexpressed pending-at-commencement prerequisite while retaining pending status as contextual evidence; independent legal review of case-specific consequences remains open.
 - [ ] Complete A1 global source-currency/discrepancy disposition and independent legal review.
 
 **No Lean code changed and no Lean CI was run in this source-only increment.**
@@ -72,3 +72,10 @@ The s 21 model's pending-at-commencement requirement is expressly flagged above 
 - Domestic Violence Act 116 of 1998, GG 19537, printed folio 20: https://www.parliament.gov.za/storage/app/media/Acts/1998/Act_116_of_1998_Domestic_Violence_Act.pdf
 - Proclamation R.97, fixing commencement at 15 December 1999: https://www.gov.za/documents/domestic-violence-act
 - Existing retained-text collation: `source/sections-21-to-22-retained-text-collation.md`.
+
+
+## 7. U-081 model-boundary disposition — 26 December 2026
+
+The original rule made deeming follow only from the conjunction of predecessor-Act origin and pending-at-commencement status. The enacted s 21(2) text names the predecessor provisions and the three saved matter classes but does not state that additional pending condition. The rule is now text-first: predecessor-Act origin implies the stated deeming effect. The pending fact remains recorded in the facts structure but is not a gate in the statutory predicate. Positive coverage confirms the deeming consequence can be derived when the pending fact is false; the three matter classes remain separately represented.
+
+This closes U-081 as a model-boundary/source-fidelity defect. It does not decide the case-specific legal consequences of a concluded application, completed proceedings or discharged interdict; those require legal interpretation of the transitional provision and relevant procedural law. No broader transitional rule is inferred.
