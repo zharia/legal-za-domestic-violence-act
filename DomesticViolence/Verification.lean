@@ -34908,6 +34908,8 @@ def regulation23ValidComplainantAlternativeService : Regulation23AlternativeServ
       }
       identityLink := {
         regulation23ValidRespondentAlternativeService.identityLink with
+        serviceEventIdentity := 2304
+        returnEventIdentity := 2304
         warrantIdentityInWarrantRecord := some 2301
         warrantIdentityInAlternativeRequest := some 2301
         intendedRecipientIdentityInOrder := 100
