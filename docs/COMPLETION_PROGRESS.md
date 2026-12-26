@@ -7717,3 +7717,8 @@ The four affidavit routes have direct source joins and individual identity/depon
 ### Regulation 20 Form 25/Form 26 source provenance — implementation added
 
 Added `Regulation20AdditionalEvidenceSourceEvidence` and `Regulation20AdditionalEvidenceSourceEvidenceLinked`. The source packet separately identifies the Form 25 request document/artifact and Form 26 provider-affidavit document/artifact, binds each to its court/service/capture copies, and joins both to the same removal order, challenge, request, provider, service event and affidavit deponent. Explicit source-origin, authenticity-assessment and artifact-to-record propositions are retained for each instrument. Added a positive source packet and negative Form 25 service-return-artifact and Form 26 court-submission-artifact substitutions. Code head `e8d67319c598a97a5e921ea75a5f2232cf9a5e4c`; exact-head CI pending.
+
+
+### s 5B(11)(b) cross-route substitution audit — accepted
+
+Exact-head full CI [51872038073](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51872038073) passed for `e9e7ab7f597d5273616e509aea2fda6007814b18`. The verified negatives reject Form 24/Form 26 cross-route substitution in both directions, a Form 26 source transaction from a different challenge under the same removal order, and a substituted Form 25 request identity. The four affidavit source routes remain distinct.
