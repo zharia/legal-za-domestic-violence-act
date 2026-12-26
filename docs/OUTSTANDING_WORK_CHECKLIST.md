@@ -3953,3 +3953,13 @@ Add a source-evidence layer that separately identifies the Form 34 affidavit and
 - [x] Model the clerk's date separately from signature.
 - [x] Add negative and positive availability regressions.
 - [ ] Exact-head full CI for Form 37 recipient particulars head `3d78f22c80f1e6a383e210ce2fa9bf74937b46fb` (run `51937810430`).
+
+
+- [ ] Exact-head CI for corrected Form 38 field model: `51938122180` at `54ab065fcbd46675bd9f0222f10300af45ce97e4` (prior runs failed on stale test; not accepted).
+
+### Regulation 31 — Form 39 field reconciliation
+
+- [x] Add applicant and respondent ID-number-or-date-of-birth particulars.
+- [x] Add original-order issuing court and court-order place.
+- [x] Add negative omission regressions.
+- [ ] Exact-head full CI for Form 39 field reconciliation head `24ef7965edf37dce6494ff0c85127b04fc2a34e5` (run `51938337876`).
