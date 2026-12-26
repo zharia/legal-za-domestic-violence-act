@@ -13613,7 +13613,7 @@ def regulation32HandFilingFixture : Regulation32ReturnFiling :=
     filingTimeHours := 101
     filedAsSoonAsPossible := True
     senderIdentity := 1
-    intendedRecipientIdentity := 2
+    clerkRecipientIdentity := 2
     destinationRecorded := False
     electronicDeliveryConfirmationObtained := False
     returnCompleted := True
@@ -13635,9 +13635,11 @@ def regulation32PortalFilingFixture : Regulation32ReturnFiling :=
 
 def regulation32ReturnFilingEventFixture : Regulation32ReturnFilingEventLink :=
   { serviceEventIdentity := 90
+    returnEventIdentity := 92
     filingEventIdentity := 91
     filingServiceEventIdentity := 90
-    intendedRecipientIdentity := 2
+    filingReturnIdentity := 92
+    clerkRecipientIdentity := 2
     filing := regulation32EmailFilingFixture }
 
 example : Regulation32ReturnFilingCompliant regulation32HandFilingFixture := by
@@ -40276,6 +40278,24 @@ example : ¬ Regulation32Form40EventLinkedCompliant
   simp [Regulation32Form40EventLinkedCompliant,
     Regulation32Form40Compliant, IsRegulation32ReturnFiler,
     regulation32Form40EventFixture, regulation32Form40Fixture]
+
+
+
+
+/-- The filing event must identify the exact Form 40 return it files. -/
+example : ¬ Regulation32ReturnFilingEventLinkedCompliant
+    { regulation32ReturnFilingEventFixture with filingReturnIdentity := 93 } := by
+  simp [Regulation32ReturnFilingEventLinkedCompliant,
+    Regulation32ReturnFilingCompliant, regulation32ReturnFilingEventFixture,
+    regulation32EmailFilingFixture, regulation32HandFilingFixture]
+
+/-- The electronic return filing destination is the clerk, not the person
+who was the intended recipient of the underlying service event. -/
+example : ¬ Regulation32ReturnFilingEventLinkedCompliant
+    { regulation32ReturnFilingEventFixture with clerkRecipientIdentity := 94 } := by
+  simp [Regulation32ReturnFilingEventLinkedCompliant,
+    Regulation32ReturnFilingCompliant, regulation32ReturnFilingEventFixture,
+    regulation32EmailFilingFixture, regulation32HandFilingFixture]
 
 
 end DomesticViolenceAct
