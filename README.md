@@ -1819,3 +1819,5 @@ The 24-hour return-filing clock now uses the timestamp from the originating Form
 The negative suite additionally rejects empty attempt evidence and attempt entries missing either their description or outcome/reason. Latest test head: `b04dced77c3b9b80b2f2af957cfc8f62d8db345d`; exact-head CI pending.
 
 **Regulation 32(3) refinement:** police-assistance requests and actual assistance are now separate identity-bearing events. The member who rendered assistance must match the member identified in the request; a request cannot be treated as proof that assistance occurred. Negative regressions cover substituted responding-member identity and an invalid request identity. Exact-head verification is tracked in [the completion ledger](docs/COMPLETION_PROGRESS.md).
+
+**Regulation 32(2)(a) refinement:** certified-copy handover evidence is now joined to the exact Form 40 service event, document and actual recipient. Regressions reject document substitution, recipient substitution and service-event detachment. Exact-head verification is tracked in [the completion ledger](docs/COMPLETION_PROGRESS.md).
