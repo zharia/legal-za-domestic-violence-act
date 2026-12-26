@@ -29195,6 +29195,24 @@ example : Regulation20ChallengeFilingSourceEvidenceLinked
     regulation20ValidRemovalChallenge, GoodCauseAssessment.CourtDetermined,
     Regulation20Compliant]
 
+example : Section5BRemovalOrderChallengeAffidavitDocumentarySourceLinked
+    section5BFalseAffidavitChallengeProvenanceFixture
+    regulation20ValidChallengeFiling
+    regulation20ValidChallengeFilingSource := by
+  simp [Section5BRemovalOrderChallengeAffidavitDocumentarySourceLinked,
+    Section5BRemovalOrderChallengeAffidavitSourceLinked,
+    Section5BFalseAffidavitDocumentIdentityLinked,
+    Section5BFalseAffidavitOffence, Section5BFalseAffidavitContextMatchesRoute,
+    Section5BFalseAffidavitRouteContext.providerIdentity,
+    section5BFalseAffidavitChallengeProvenanceFixture,
+    section5BFalseAffidavitDirectionProvenanceFixture,
+    Regulation20ChallengeFilingSourceEvidenceLinked,
+    regulation20ValidChallengeFilingSource,
+    Regulation20ChallengeFilingJoinCompliant,
+    Regulation20ChallengeFilingIdentityLinked, regulation20ValidChallengeFiling,
+    regulation20ValidRemovalChallenge, GoodCauseAssessment.CourtDetermined,
+    Regulation20Compliant]
+
 /-- A substituted Form 24 challenge artifact cannot be joined to the court
 file merely by retaining the challenge's logical identity. -/
 example : ¬ Regulation20ChallengeFilingSourceEvidenceLinked
@@ -29678,6 +29696,32 @@ example : Regulation20AdditionalEvidenceSourceEvidenceLinked
     regulation20ValidAdditionalEvidenceJoin
     regulation20ValidAdditionalEvidenceSource := by
   simp [Regulation20AdditionalEvidenceSourceEvidenceLinked,
+    regulation20ValidAdditionalEvidenceSource,
+    Regulation20AdditionalEvidenceTo32ServiceJoinCompliant,
+    Regulation20AdditionalEvidenceDetailsCompliant,
+    Regulation20AdditionalEvidenceIdentityLinked,
+    regulation20ValidAdditionalEvidenceJoin,
+    regulation20AdditionalEvidenceRequested,
+    regulation20ValidAdditionalEvidenceDetails,
+    regulation20ValidRemovalChallenge, GoodCauseAssessment.CourtDetermined,
+    Regulation20Compliant, regulation15ClerkHandAuthority,
+    regulation11To32ValidInPersonJoin, Regulation32Compliant,
+    Regulation32AuthorityCompliant, Regulation32ReturnCompliant,
+    Regulation32ElectronicCompliant, Regulation32NonServiceCompliant,
+    Regulation32AmendedDocumentCompliant, IsRegulation32HandServiceActor]
+
+example : Section5BAdditionalEvidenceAffidavitDocumentarySourceLinked
+    section5BFalseAffidavitAdditionalEvidenceProvenanceFixture
+    regulation20ValidAdditionalEvidenceJoin
+    regulation20ValidAdditionalEvidenceSource := by
+  simp [Section5BAdditionalEvidenceAffidavitDocumentarySourceLinked,
+    Section5BAdditionalEvidenceAffidavitSourceLinked,
+    Section5BFalseAffidavitDocumentIdentityLinked,
+    Section5BFalseAffidavitOffence, Section5BFalseAffidavitContextMatchesRoute,
+    Section5BFalseAffidavitRouteContext.providerIdentity,
+    section5BFalseAffidavitAdditionalEvidenceProvenanceFixture,
+    section5BFalseAffidavitDirectionProvenanceFixture,
+    Regulation20AdditionalEvidenceSourceEvidenceLinked,
     regulation20ValidAdditionalEvidenceSource,
     Regulation20AdditionalEvidenceTo32ServiceJoinCompliant,
     Regulation20AdditionalEvidenceDetailsCompliant,
