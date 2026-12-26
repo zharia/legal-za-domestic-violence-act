@@ -339,3 +339,8 @@ Form 18 signature semantics were narrowed to the prescribed requirement that the
 ### Regulation 10 — Form 10 expiry-report person attribution (26 December 2026)
 
 The Form 10 expiry-report actor is no longer represented only by a role category and an authorisation proposition. The model now binds the report submitter to the station commander identity when that route is used, or to an explicit delegate identity when the delegate route is used; the delegate route also requires station-commander authorisation. Contradictory/mismatched identities are rejected. Source reconciliation and exact-head CI status are tracked in `source/regulation-10-safety-monitoring-identity-and-report-2026-12-24.md` and `docs/COMPLETION_PROGRESS.md`.
+
+
+### Regulation 17 — Form 19 deponent-authorisation identity (26 December 2026)
+
+The filing identity join now requires the person identified as Form 19's deponent to match the person identified in the attached provider authorisation. The new negative regression rejects a substituted authorisation identity. This strengthens identity continuity without purporting to adjudicate the instrument's legal sufficiency. Exact-head CI pending; details are in `source/regulation-17-form19-field-formalisation-2026-12-26.md`.
