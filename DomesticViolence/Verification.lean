@@ -34891,6 +34891,65 @@ example : Regulation23AlternativeServiceJoinCompliant
     regulation23ValidAlternativeNonServiceFacts,
     regulation23ValidInterimOrder, regulation11To32ValidInPersonJoin]
 
+/-- Complainant-side non-service follows the distinct Regulation 23(3)(b)
+bundle: clerk attempt, certified order copy and original warrant, with the
+complainant as the intended recipient. -/
+def regulation23ValidComplainantAlternativeService : Regulation23AlternativeServiceJoin :=
+  { regulation23ValidRespondentAlternativeService with
+      bundleKind := .complainantCertifiedOrderAndWarrant
+      initialServiceAuthority := {
+        regulation23ValidRespondentAlternativeService.initialServiceAuthority with
+        actor := .clerkOfCourt
+        specialHandServiceDocument := False
+        otherwiseSpecifiedByActOrRegulations := False
+        clerkServesByCertifiedCopyOrElectronicService := True
+      }
+      identityLink := {
+        regulation23ValidRespondentAlternativeService.identityLink with
+        intendedRecipientIdentityInOrder := 100
+        intendedRecipientIdentityInReturn := 100
+        intendedRecipientIdentityInForm41 := 100
+        serviceRequesterIdentityInRecord := 300
+        serviceRequesterIdentityInNotification := 300
+        serviceRequesterIdentityInForm41 := 300
+        alternativeRequestIdentity := 2343
+        alternativeRequestIdentityInForm41 := 2343
+        alternativeOrderIdentity := 2344
+        alternativeOrderIdentityInForm42 := 2344
+      } }
+
+example : Regulation23AlternativeServiceJoinCompliant
+    regulation23ValidComplainantAlternativeService := by
+  simp [Regulation23AlternativeServiceJoinCompliant,
+    Regulation23AlternativeServiceIdentityLinked,
+    Regulation23Compliant, Regulation32ReturnCompliant,
+    Regulation32NonServiceCompliant, LikelihoodAssessment.ServiceRequesterDetermined,
+    IsRegulation32HandServiceActor,
+    regulation23ValidComplainantAlternativeService,
+    regulation23ValidRespondentAlternativeService,
+    regulation23ValidAlternativeNonServiceReturn,
+    regulation23ValidAlternativeNonServiceFacts,
+    regulation23ValidInterimOrder, regulation11To32ValidInPersonJoin]
+
+/-- The complainant bundle cannot be serviced initially by a non-clerk
+actor under Regulation 23(3)(b). -/
+example : ¬ Regulation23AlternativeServiceJoinCompliant
+    { regulation23ValidComplainantAlternativeService with
+      initialServiceAuthority := {
+        regulation23ValidComplainantAlternativeService.initialServiceAuthority with
+        actor := .sheriff
+      } } := by
+  simp [Regulation23AlternativeServiceJoinCompliant,
+    Regulation23AlternativeServiceIdentityLinked,
+    Regulation23Compliant, Regulation32ReturnCompliant,
+    Regulation32NonServiceCompliant, LikelihoodAssessment.ServiceRequesterDetermined,
+    IsRegulation32HandServiceActor,
+    regulation23ValidComplainantAlternativeService,
+    regulation23ValidRespondentAlternativeService,
+    regulation23ValidAlternativeNonServiceReturn,
+    regulation23ValidAlternativeNonServiceFacts,
+    regulation23ValidInterimOrder, regulation11To32ValidInPersonJoin]
+
 def regulation23AlternativeWrongForm41Identity : Regulation23AlternativeServiceJoin :=
   { regulation23ValidRespondentAlternativeService with
       identityLink := {
