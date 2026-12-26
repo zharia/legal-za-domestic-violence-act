@@ -14693,6 +14693,67 @@ example : ¬ Regulation32NonServiceRoutingCompliant
 
 
 
+/-! Regulation 32(14)–(15): Form 41 must follow the failed-service notice. -/
+
+def regulation32AlternativeServiceRequestTriggerFixture :
+    Regulation32AlternativeServiceRequestTrigger :=
+  { routing := regulation32NonServiceRoutingFixture
+    requestEvent :=
+      { regulation32Form41EventFixture with
+        failedServiceEventIdentity := 140
+        form40Return := regulation32NonServiceRoutingFixture.form40Event } }
+
+example : Regulation32AlternativeServiceRequestTriggerCompliant
+    regulation32AlternativeServiceRequestTriggerFixture := by
+  simp [Regulation32AlternativeServiceRequestTriggerCompliant,
+    Regulation32NonServiceRoutingCompliant,
+    Regulation32Form41EventLinkedCompliant,
+    Regulation32Form40EventLinkedCompliant, Regulation32Form40Compliant,
+    Regulation32Form41Compliant,
+    regulation32AlternativeServiceRequestTriggerFixture,
+    regulation32NonServiceRoutingFixture, regulation32Form41EventFixture,
+    regulation32Form41Fixture, regulation32Form40EventFixture,
+    regulation32Form40Fixture, regulation32NonServiceAttemptFixture,
+    IsRegulation32ReturnFiler]
+
+/-- A Form 41 request is not triggered merely by a failed hand attempt:
+the clerk must have reached the Regulation 32(14) inability-to-serve branch. -/
+example : ¬ Regulation32AlternativeServiceRequestTriggerCompliant
+    { regulation32AlternativeServiceRequestTriggerFixture with
+      routing := {
+        regulation32AlternativeServiceRequestTriggerFixture.routing with
+        personCannotBeServedByAnyPermittedMeans := False
+      } } := by
+  simp [Regulation32AlternativeServiceRequestTriggerCompliant,
+    Regulation32NonServiceRoutingCompliant,
+    Regulation32Form41EventLinkedCompliant,
+    Regulation32Form40EventLinkedCompliant, Regulation32Form40Compliant,
+    Regulation32Form41Compliant,
+    regulation32AlternativeServiceRequestTriggerFixture,
+    regulation32NonServiceRoutingFixture, regulation32Form41EventFixture,
+    regulation32Form41Fixture, regulation32Form40EventFixture,
+    regulation32Form40Fixture, regulation32NonServiceAttemptFixture,
+    IsRegulation32ReturnFiler]
+
+/-- The Form 41 request must use the same Form 40 return, not a parallel
+return that happens to reuse the service-event identifier. -/
+example : ¬ Regulation32AlternativeServiceRequestTriggerCompliant
+    { regulation32AlternativeServiceRequestTriggerFixture with
+      requestEvent := {
+        regulation32AlternativeServiceRequestTriggerFixture.requestEvent with
+        form40Return := regulation32Form40EventFixture
+      } } := by
+  simp [Regulation32AlternativeServiceRequestTriggerCompliant,
+    Regulation32NonServiceRoutingCompliant,
+    Regulation32Form41EventLinkedCompliant,
+    Regulation32Form40EventLinkedCompliant, Regulation32Form40Compliant,
+    Regulation32Form41Compliant,
+    regulation32AlternativeServiceRequestTriggerFixture,
+    regulation32NonServiceRoutingFixture, regulation32Form41EventFixture,
+    regulation32Form41Fixture, regulation32Form40EventFixture,
+    regulation32Form40Fixture, regulation32NonServiceAttemptFixture,
+    IsRegulation32ReturnFiler]
+
 /-- A delivery report for another document cannot prove this transmission. -/
 example : ¬ Regulation32ElectronicServiceEventCompliant
     { regulation32ElectronicServiceEventFixture with
