@@ -14074,8 +14074,9 @@ example : ¬ Regulation32ElectronicServiceEventCompliant
 
 
 def regulation32PoliceAssistanceFixture : Regulation32PoliceAssistanceEvent :=
-  { serviceEventIdentity := 100
-    serverIdentity := 101
+  { serviceEventIdentity := 10
+    serverIdentity := 41
+    form40Event := regulation32Form40EventFixture
     serverActor := .sheriff
     serverIsSapsMember := False
     resistanceEncounteredOrReasonablyAnticipated := True
@@ -14095,25 +14096,33 @@ def regulation32ServiceCostFixture : Regulation32ServiceCostAllocation :=
 example : Regulation32PoliceAssistanceCompliant
     regulation32PoliceAssistanceFixture := by
   simp [Regulation32PoliceAssistanceCompliant,
-    regulation32PoliceAssistanceFixture, IsRegulation32HandServiceActor]
+    Regulation32Form40EventLinkedCompliant, Regulation32Form40Compliant,
+    regulation32PoliceAssistanceFixture, regulation32Form40EventFixture,
+    regulation32Form40Fixture, IsRegulation32HandServiceActor]
 
 example : Regulation32PoliceAssistanceCompliant
     { regulation32PoliceAssistanceFixture with
       policeAssistanceRendered := True
       renderingPoliceMemberIdentity := some 102 } := by
   simp [Regulation32PoliceAssistanceCompliant,
-    regulation32PoliceAssistanceFixture, IsRegulation32HandServiceActor]
+    Regulation32Form40EventLinkedCompliant, Regulation32Form40Compliant,
+    regulation32PoliceAssistanceFixture, regulation32Form40EventFixture,
+    regulation32Form40Fixture, IsRegulation32HandServiceActor]
 
 example : ¬ Regulation32PoliceAssistanceCompliant
     { regulation32PoliceAssistanceFixture with serverIsSapsMember := True } := by
   simp [Regulation32PoliceAssistanceCompliant,
-    regulation32PoliceAssistanceFixture, IsRegulation32HandServiceActor]
+    Regulation32Form40EventLinkedCompliant, Regulation32Form40Compliant,
+    regulation32PoliceAssistanceFixture, regulation32Form40EventFixture,
+    regulation32Form40Fixture, IsRegulation32HandServiceActor]
 
 example : ¬ Regulation32PoliceAssistanceCompliant
     { regulation32PoliceAssistanceFixture with
       requestedPoliceMemberIdentity := none } := by
   simp [Regulation32PoliceAssistanceCompliant,
-    regulation32PoliceAssistanceFixture, IsRegulation32HandServiceActor]
+    Regulation32Form40EventLinkedCompliant, Regulation32Form40Compliant,
+    regulation32PoliceAssistanceFixture, regulation32Form40EventFixture,
+    regulation32Form40Fixture, IsRegulation32HandServiceActor]
 
 /-- Assistance rendered by a different SAPS member from the one
 identified in the request is not accepted as the requested assistance event. -/
@@ -14122,7 +14131,9 @@ example : ¬ Regulation32PoliceAssistanceCompliant
       policeAssistanceRendered := True
       renderingPoliceMemberIdentity := some 105 } := by
   simp [Regulation32PoliceAssistanceCompliant,
-    regulation32PoliceAssistanceFixture, IsRegulation32HandServiceActor]
+    Regulation32Form40EventLinkedCompliant, Regulation32Form40Compliant,
+    regulation32PoliceAssistanceFixture, regulation32Form40EventFixture,
+    regulation32Form40Fixture, IsRegulation32HandServiceActor]
 
 /-- A request must have its own positive identity, not merely a named
 intended police member. -/
@@ -14130,7 +14141,9 @@ example : ¬ Regulation32PoliceAssistanceCompliant
     { regulation32PoliceAssistanceFixture with
       policeAssistanceRequestIdentity := some 0 } := by
   simp [Regulation32PoliceAssistanceCompliant,
-    regulation32PoliceAssistanceFixture, IsRegulation32HandServiceActor]
+    Regulation32Form40EventLinkedCompliant, Regulation32Form40Compliant,
+    regulation32PoliceAssistanceFixture, regulation32Form40EventFixture,
+    regulation32Form40Fixture, IsRegulation32HandServiceActor]
 
 example : Regulation32ServiceCostAllocationCompliant
     regulation32ServiceCostFixture := by
@@ -14150,13 +14163,32 @@ example : ¬ Regulation32ServiceCostAllocationCompliant
   simp [Regulation32ServiceCostAllocationCompliant,
     regulation32ServiceCostFixture]
 
+/-- Police assistance must refer to the same service event as the
+Form 40 return. -/
+example : ¬ Regulation32PoliceAssistanceCompliant
+    { regulation32PoliceAssistanceFixture with serviceEventIdentity := 11 } := by
+  simp [Regulation32PoliceAssistanceCompliant,
+    Regulation32Form40EventLinkedCompliant, Regulation32Form40Compliant,
+    regulation32PoliceAssistanceFixture, regulation32Form40EventFixture,
+    regulation32Form40Fixture, IsRegulation32HandServiceActor]
+
+/-- The police-assistance server must be the server named in Form 40. -/
+example : ¬ Regulation32PoliceAssistanceCompliant
+    { regulation32PoliceAssistanceFixture with serverIdentity := 105 } := by
+  simp [Regulation32PoliceAssistanceCompliant,
+    Regulation32Form40EventLinkedCompliant, Regulation32Form40Compliant,
+    regulation32PoliceAssistanceFixture, regulation32Form40EventFixture,
+    regulation32Form40Fixture, IsRegulation32HandServiceActor]
+
 /-- Police assistance is only available to a person authorised to effect the
 service contemplated in Regulation 32(1). -/
 example : ¬ Regulation32PoliceAssistanceCompliant
     { regulation32PoliceAssistanceFixture with
       serverActor := .otherActorAuthorisedByActOrRegulations } := by
   simp [Regulation32PoliceAssistanceCompliant,
-    regulation32PoliceAssistanceFixture, IsRegulation32HandServiceActor]
+    Regulation32Form40EventLinkedCompliant, Regulation32Form40Compliant,
+    regulation32PoliceAssistanceFixture, regulation32Form40EventFixture,
+    regulation32Form40Fixture, IsRegulation32HandServiceActor]
 
 
 /-! Regulation 3 — actor qualification and explanation-recipient scope. -/
@@ -40686,13 +40718,17 @@ example : ¬ Regulation32PoliceAssistanceCompliant
       serverActor := .sapsMember
       serverIsSapsMember := False } := by
   simp [Regulation32PoliceAssistanceCompliant,
-    regulation32PoliceAssistanceFixture, IsRegulation32HandServiceActor]
+    Regulation32Form40EventLinkedCompliant, Regulation32Form40Compliant,
+    regulation32PoliceAssistanceFixture, regulation32Form40EventFixture,
+    regulation32Form40Fixture, IsRegulation32HandServiceActor]
 
 example : ¬ Regulation32PoliceAssistanceCompliant
     { regulation32PoliceAssistanceFixture with
       serverIsSapsMember := True } := by
   simp [Regulation32PoliceAssistanceCompliant,
-    regulation32PoliceAssistanceFixture, IsRegulation32HandServiceActor]
+    Regulation32Form40EventLinkedCompliant, Regulation32Form40Compliant,
+    regulation32PoliceAssistanceFixture, regulation32Form40EventFixture,
+    regulation32Form40Fixture, IsRegulation32HandServiceActor]
 
 
 
