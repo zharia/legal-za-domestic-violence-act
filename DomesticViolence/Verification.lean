@@ -14485,6 +14485,18 @@ example : ¬ Regulation1SocialMediaCompliant
 def regulation32NonServiceRoutingFixture : Regulation32NonServiceRoutingEvent :=
   { serviceEventIdentity := 140
     returnEventIdentity := 141
+    form40Event :=
+      { regulation32Form40EventFixture with
+        serviceEventIdentity := 140
+        serviceOrAttemptTimeMinutes := 7000
+        nonServiceAttempts :=
+          [{ regulation32NonServiceAttemptFixture with
+              serviceEventIdentity := 140 }]
+        returnEventIdentity := 141
+        actualRecipientIdentity := none
+        form := { regulation32Form40Fixture with
+          handServiceDeclared := False
+          nonServiceDeclared := True } }
     returnServiceEventIdentity := 140
     clerkIdentity := 142
     personRequiringServiceIdentity := 143
@@ -14508,21 +14520,53 @@ def regulation32NonServiceRoutingFixture : Regulation32NonServiceRoutingEvent :=
 example : Regulation32NonServiceRoutingCompliant
     regulation32NonServiceRoutingFixture := by
   simp [Regulation32NonServiceRoutingCompliant,
-    regulation32NonServiceRoutingFixture]
+    Regulation32Form40EventLinkedCompliant, Regulation32Form40Compliant,
+    regulation32NonServiceRoutingFixture, regulation32Form40EventFixture,
+    regulation32Form40Fixture, regulation32NonServiceAttemptFixture,
+    IsRegulation32ReturnFiler]
+
+/-- A non-service routing workflow must use the same Form 40 return,
+not merely duplicate its service and return identifiers. -/
+example : ¬ Regulation32NonServiceRoutingCompliant
+    { regulation32NonServiceRoutingFixture with
+      form40Event := { regulation32NonServiceRoutingFixture.form40Event with
+        returnEventIdentity := 142 } } := by
+  simp [Regulation32NonServiceRoutingCompliant,
+    Regulation32Form40EventLinkedCompliant, Regulation32Form40Compliant,
+    regulation32NonServiceRoutingFixture, regulation32Form40EventFixture,
+    regulation32Form40Fixture, regulation32NonServiceAttemptFixture,
+    IsRegulation32ReturnFiler]
+
+/-- A routing record cannot claim a different failed-service actor from
+the server who filed the linked Form 40. -/
+example : ¬ Regulation32NonServiceRoutingCompliant
+    { regulation32NonServiceRoutingFixture with
+      failedHandServiceActor := .sapsMember } := by
+  simp [Regulation32NonServiceRoutingCompliant,
+    Regulation32Form40EventLinkedCompliant, Regulation32Form40Compliant,
+    regulation32NonServiceRoutingFixture, regulation32Form40EventFixture,
+    regulation32Form40Fixture, regulation32NonServiceAttemptFixture,
+    IsRegulation32ReturnFiler]
 
 /-- New details require a destination service area and amended document. -/
 example : ¬ Regulation32NonServiceRoutingCompliant
     { regulation32NonServiceRoutingFixture with
       newServiceAreaIdentity := none } := by
   simp [Regulation32NonServiceRoutingCompliant,
-    regulation32NonServiceRoutingFixture]
+    Regulation32Form40EventLinkedCompliant, Regulation32Form40Compliant,
+    regulation32NonServiceRoutingFixture, regulation32Form40EventFixture,
+    regulation32Form40Fixture, regulation32NonServiceAttemptFixture,
+    IsRegulation32ReturnFiler]
 
 /-- The clerk must sign next to the amendment before forwarding. -/
 example : ¬ Regulation32NonServiceRoutingCompliant
     { regulation32NonServiceRoutingFixture with
       clerkSignsNextToAmendment := False } := by
   simp [Regulation32NonServiceRoutingCompliant,
-    regulation32NonServiceRoutingFixture]
+    Regulation32Form40EventLinkedCompliant, Regulation32Form40Compliant,
+    regulation32NonServiceRoutingFixture, regulation32Form40EventFixture,
+    regulation32Form40Fixture, regulation32NonServiceAttemptFixture,
+    IsRegulation32ReturnFiler]
 
 /-- A substituted-service impossibility notice must reach the person
 requiring service, not an unrelated recipient. -/
@@ -14530,7 +14574,10 @@ example : ¬ Regulation32NonServiceRoutingCompliant
     { regulation32NonServiceRoutingFixture with
       notificationRecipientIdentity := 146 } := by
   simp [Regulation32NonServiceRoutingCompliant,
-    regulation32NonServiceRoutingFixture]
+    Regulation32Form40EventLinkedCompliant, Regulation32Form40Compliant,
+    regulation32NonServiceRoutingFixture, regulation32Form40EventFixture,
+    regulation32Form40Fixture, regulation32NonServiceAttemptFixture,
+    IsRegulation32ReturnFiler]
 
 /-- The clerk must contact the person requiring service when hand service
 fails because the respondent cannot be found or has moved. -/
@@ -14538,7 +14585,10 @@ example : ¬ Regulation32NonServiceRoutingCompliant
     { regulation32NonServiceRoutingFixture with
       clerkContactsPersonRequiringServiceForNewDetails := False } := by
   simp [Regulation32NonServiceRoutingCompliant,
-    regulation32NonServiceRoutingFixture]
+    Regulation32Form40EventLinkedCompliant, Regulation32Form40Compliant,
+    regulation32NonServiceRoutingFixture, regulation32Form40EventFixture,
+    regulation32Form40Fixture, regulation32NonServiceAttemptFixture,
+    IsRegulation32ReturnFiler]
 
 
 
