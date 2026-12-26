@@ -1700,3 +1700,6 @@ The expanded Form 40 fields (including recipient age, conditional relationship a
 
 
 **Source correction:** the statutory Regulation 32(1) actor list is clerk of the court, sheriff or peace officer. An intermediate refinement that excluded the clerk was reversed after direct Gazette verification; the separate Regulation 32(3) police-assistance rule remains distinct. The correction and superseded CI claim are recorded explicitly in the [completion ledger](docs/COMPLETION_PROGRESS.md).
+
+
+Regulation 32(13)–(14) non-service routing and immediate-notice modelling passed full CI, including model inventory, on run [51941323999](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51941323999). The Gazette-based correction to the Regulation 32(1) actor list is undergoing its own verification; see the [completion ledger](docs/COMPLETION_PROGRESS.md).
