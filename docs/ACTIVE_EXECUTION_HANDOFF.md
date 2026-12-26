@@ -1689,3 +1689,6 @@ The s 5B(11)(a) Form 16/Regulation 32/Form 18 packet and response-time/calendar 
 
 
 The Form 19/Form 22 negative source identity regressions passed exact-head full CI `51867929774`. The next scenario increment adds identity-level positive cases for refused extension, granted cancellation and refused cancellation, plus rejection of a cancellation outcome paired with an extension application. Head `9533636da465f4d4c3ebcc0d652a9b43bc200541`; exact-head CI pending. After it passes, extend the source-linked decision predicate tests to the non-granted outcomes if useful, then continue U-028's proportionate service/cost scenario audit.
+
+
+Added the source-linked refused-extension scenario: Form 19 extension filing + Form 22 refusal + Regulation 32 service return, with consistent direction/provider/application/service-event identities and no extension-granted flag. This verifies refusal does not extend the response clock. Code head `f08faf9aeab90fb4d7d09b3164a9677411fc633d`; exact-head CI pending.
