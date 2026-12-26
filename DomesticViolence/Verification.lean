@@ -13631,34 +13631,42 @@ def regulation32ReturnFilingEventFixture : Regulation32ReturnFilingEventLink :=
     filing := regulation32EmailFilingFixture }
 
 example : Regulation32ReturnFilingCompliant regulation32HandFilingFixture := by
-  decide
+  simp [Regulation32ReturnFilingCompliant, regulation32HandFilingFixture]
 
 example : Regulation32ReturnFilingCompliant regulation32EmailFilingFixture := by
-  decide
+  simp [Regulation32ReturnFilingCompliant, regulation32EmailFilingFixture,
+    regulation32HandFilingFixture]
 
 example : Regulation32ReturnFilingCompliant regulation32PortalFilingFixture := by
-  decide
+  simp [Regulation32ReturnFilingCompliant, regulation32PortalFilingFixture,
+    regulation32EmailFilingFixture, regulation32HandFilingFixture]
 
 example : Regulation32ReturnFilingEventLinkedCompliant
     regulation32ReturnFilingEventFixture := by
-  decide
+  simp [Regulation32ReturnFilingEventLinkedCompliant,
+    Regulation32ReturnFilingCompliant, regulation32ReturnFilingEventFixture,
+    regulation32EmailFilingFixture, regulation32HandFilingFixture]
 
 /-- The twenty-four-hour outer limit is inclusive but cannot be exceeded. -/
 example : ¬ Regulation32ReturnFilingCompliant
     { regulation32EmailFilingFixture with filingTimeHours := 125 } := by
-  decide
+  simp [Regulation32ReturnFilingCompliant, regulation32EmailFilingFixture,
+    regulation32HandFilingFixture]
 
 /-- Electronic filing cannot be treated as proof-complete without delivery
 confirmation and retained transmission evidence. -/
 example : ¬ Regulation32ReturnFilingCompliant
     { regulation32EmailFilingFixture with
       electronicDeliveryConfirmationObtained := False } := by
-  decide
+  simp [Regulation32ReturnFilingCompliant, regulation32EmailFilingFixture,
+    regulation32HandFilingFixture]
 
 /-- A filing record cannot be attached to a different service event. -/
 example : ¬ Regulation32ReturnFilingEventLinkedCompliant
     { regulation32ReturnFilingEventFixture with filingEventIdentity := 91 } := by
-  decide
+  simp [Regulation32ReturnFilingEventLinkedCompliant,
+    Regulation32ReturnFilingCompliant, regulation32ReturnFilingEventFixture,
+    regulation32EmailFilingFixture, regulation32HandFilingFixture]
 
 end DomesticViolenceAct
 
