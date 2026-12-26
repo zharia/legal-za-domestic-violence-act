@@ -8142,3 +8142,8 @@ The new Form 18/Form 19 content predicates are now carried through the Act-side 
 ### Section 5B Form 18 response fixture — named content identity variant — 26 December 2026
 
 The section 5B Form 18 response fixture now uses a separately named Form 18 content record with its direction and provider identities aligned to the corresponding direction-service and response-source evidence. The previous inline record update left the executable inventory unable to reduce the field-level content predicate in the composite proof. Extracting the content variant makes the identity alignment explicit and independently reusable. Commit f639a08159170b448b04b36e14100c14f5f04144; exact-head CI pending.
+
+
+### Regulation 16 — Form 18 signature-presence precision — 26 December 2026
+
+The Form 18 declaration model now records that the deponent's signature was placed in the commissioner's presence. It no longer asserts that the signature was placed before administration of the oath/affirmation; the prescribed Form 18 text establishes presence but does not expressly impose that relative ordering. The source note and fixture have been corrected accordingly. Commits: d121a36bea2a1c7303518d3698d36ceb29f5eb73, ac927a65a76e21d64ba769d316a5026b6910695a. Exact-head CI pending.
