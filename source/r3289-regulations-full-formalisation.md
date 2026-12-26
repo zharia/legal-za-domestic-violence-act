@@ -365,3 +365,6 @@ Form 22 now has a typed field-level record for outcome/application/direction/pro
 
 
 Form 22's selected cancellation ground is now bound to the same ground in the underlying Form 19 application; positive cancellation and negative mismatch regressions have been added. See the Regulation 18–19 source note and completion ledger for exact-head CI status.
+
+
+The Form 22 content model also requires the provider's complete fax, email, telephone and physical-address contact particulars, separately from the directed clerk's service destination.
