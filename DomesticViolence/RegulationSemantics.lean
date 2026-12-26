@@ -1980,6 +1980,8 @@ complainant's police-report bundle. The affidavit itself is handed to police;
 the order/warrant pair may be paper or electronic. -/
 structure Regulation27BreachAffidavit where
   affidavitCorrespondsSubstantiallyWithForm35 : Prop
+  /-- Form 35 Part A is completed by the complainant. -/
+  affidavitMadeByComplainant : Prop
   /-- Form 35 Part 1: complainant particulars. -/
   identifiesComplainantParticulars : Prop
   /-- Form 35 Part 2: protection-order date and issuing court. -/
@@ -1991,8 +1993,9 @@ structure Regulation27BreachAffidavit where
   recordsBreachPlaces : Prop
   identifiesContravenedProhibitionConditionObligationOrOrder : Prop
   statesMannerOrExtentOfContravention : Prop
-  /-- Form 35 records the reasons, if any, for believing harm may result. -/
-  recordsReasonsForBelievingHarmMayBeSuffered : Prop
+  /-- Form 35 asks for reasons only if any exist; absence is not a defect. -/
+  reasonsForBelievingHarmMayBeSufferedExist : Prop
+  reasonsRecordedWhenProvided : Prop
   attachesProtectionOrderCopyIndicatingTerms : Prop
   attachesOriginalWarrantToAffidavit : Prop
   identifiesPoliceStationToWhichDocumentsWereForwarded : Prop
@@ -2007,6 +2010,7 @@ structure Regulation27BreachAffidavit where
 
 def Regulation27Compliant (b : Regulation27BreachAffidavit) : Prop :=
   b.affidavitCorrespondsSubstantiallyWithForm35 ∧
+  b.affidavitMadeByComplainant ∧
   b.identifiesComplainantParticulars ∧
   b.identifiesProtectionOrderDateAndCourt ∧
   b.identifiesRespondentParticulars ∧
@@ -2014,7 +2018,8 @@ def Regulation27Compliant (b : Regulation27BreachAffidavit) : Prop :=
   b.recordsBreachPlaces ∧
   b.identifiesContravenedProhibitionConditionObligationOrOrder ∧
   b.statesMannerOrExtentOfContravention ∧
-  b.recordsReasonsForBelievingHarmMayBeSuffered ∧
+  (b.reasonsForBelievingHarmMayBeSufferedExist →
+    b.reasonsRecordedWhenProvided) ∧
   b.attachesProtectionOrderCopyIndicatingTerms ∧
   b.attachesOriginalWarrantToAffidavit ∧
   b.identifiesPoliceStationToWhichDocumentsWereForwarded ∧
