@@ -20276,8 +20276,8 @@ def regulation26HandDeliveryWithoutCertifiedOrderCopy : Regulation26FurtherWarra
 
 example : ¬ Regulation26Compliant
     regulation26HandDeliveryWithoutCertifiedOrderCopy := by
-  simp [Regulation26Compliant,
-    regulation26HandDeliveryWithoutCertifiedOrderCopy,
+  simp [Regulation26Compliant, Regulation26Form34ContentCompliant,
+    regulation26ValidForm34Content, regulation26HandDeliveryWithoutCertifiedOrderCopy,
     regulation26ValidFurtherWarrant]
 
 /-- Electronic forwarding does not acquire a certification requirement
@@ -20289,14 +20289,15 @@ def regulation26ElectronicSubmissionWithoutCertifiedOrderCopy : Regulation26Furt
 
 example : Regulation26Compliant
     regulation26ElectronicSubmissionWithoutCertifiedOrderCopy := by
-  simp [Regulation26Compliant,
-    regulation26ElectronicSubmissionWithoutCertifiedOrderCopy,
+  simp [Regulation26Compliant, Regulation26Form34ContentCompliant,
+    regulation26ValidForm34Content, regulation26ElectronicSubmissionWithoutCertifiedOrderCopy,
     regulation26ValidFurtherWarrant]
 
 example :
     Regulation26Compliant
       { furtherWarrantAuthorisedAndIssuedByCourt := True
         affidavitCorrespondsSubstantiallyWithForm34 := True
+        form34Content := regulation26ValidForm34Content
         affidavitStatesWarrantRequiredForComplainantProtection := True
         affidavitRecordsExistingWarrantDisposition := True
         affidavitSubmittedToClerk := True
@@ -20310,11 +20311,13 @@ example :
         policeSubmissionMode := .handDelivery
         complainantNotifiedElectronicallyOfSubmission := True
         complainantNotificationOnDayOfIssue := True } := by
-  simp [Regulation26Compliant]
+  simp [Regulation26Compliant, Regulation26Form34ContentCompliant,
+    regulation26ValidForm34Content]
 
 example :
     Regulation27Compliant
-      { affidavitCorrespondsSubstantiallyWithForm35 := True
+      { form35Content := regulation27ValidForm35Content
+        affidavitCorrespondsSubstantiallyWithForm35 := True
         affidavitMadeByComplainant := True
         identifiesComplainantParticulars := True
         identifiesProtectionOrderDateAndCourt := True
@@ -20336,7 +20339,8 @@ example :
         certifiedCopyOfProtectionOrderSubmitted := False
         originalWarrantSubmitted := False
         electronicCopiesNeedNotBeCertified := True } := by
-  simp [Regulation27Compliant]
+  simp [Regulation27Compliant, Regulation27Form35ContentCompliant,
+    regulation27ValidForm35Content]
 
 def regulation28ValidForm36 : Regulation28Form36Content :=
   { identifiesCourtAndCase := True
@@ -35815,12 +35819,14 @@ example : ¬ Regulation26FurtherWarrantJoinCompliant
         caseIdentityInNotification := 0 } } := by
   simp [Regulation26FurtherWarrantJoinCompliant,
     Regulation26FurtherWarrantIdentityLinked, Regulation26Compliant,
+    Regulation26Form34ContentCompliant, regulation26ValidForm34Content,
     regulation26ValidFurtherWarrantJoin, regulation26ValidFurtherWarrant]
 
 example : Regulation26FurtherWarrantJoinCompliant
     regulation26ValidFurtherWarrantJoin := by
   simp [Regulation26FurtherWarrantJoinCompliant,
     Regulation26FurtherWarrantIdentityLinked, Regulation26Compliant,
+    Regulation26Form34ContentCompliant, regulation26ValidForm34Content,
     regulation26ValidFurtherWarrantJoin, regulation26ValidFurtherWarrant]
 
 def regulation26WrongExistingWarrantIdentity : Regulation26FurtherWarrantJoin :=
@@ -35849,6 +35855,7 @@ example : ¬ Regulation26FurtherWarrantJoinCompliant
     regulation26WrongChosenStation := by
   simp [Regulation26FurtherWarrantJoinCompliant,
     Regulation26FurtherWarrantIdentityLinked, Regulation26Compliant,
+    Regulation26Form34ContentCompliant, regulation26ValidForm34Content,
     regulation26WrongChosenStation,
     regulation26ValidFurtherWarrantJoin, regulation26ValidFurtherWarrant]
 
@@ -35880,7 +35887,8 @@ def regulation26NotCourtIssued : Regulation26FurtherWarrant :=
       furtherWarrantAuthorisedAndIssuedByCourt := False }
 
 example : ¬ Regulation26Compliant regulation26NotCourtIssued := by
-  simp [Regulation26Compliant, regulation26NotCourtIssued,
+  simp [Regulation26Compliant, Regulation26Form34ContentCompliant,
+    regulation26ValidForm34Content, regulation26NotCourtIssued,
     regulation26ValidFurtherWarrant]
 
 def regulation26ElectronicSubmissionModes : Regulation26FurtherWarrant :=
@@ -35889,20 +35897,28 @@ def regulation26ElectronicSubmissionModes : Regulation26FurtherWarrant :=
       policeSubmissionMode := .electronic }
 
 example : Regulation26Compliant regulation26ElectronicSubmissionModes := by
-  simp [Regulation26Compliant, regulation26ElectronicSubmissionModes,
+  simp [Regulation26Compliant, Regulation26Form34ContentCompliant,
+    regulation26ValidForm34Content, regulation26ElectronicSubmissionModes,
     regulation26ValidFurtherWarrant]
 
 def regulation26LostExistingWarrant : Regulation26FurtherWarrant :=
   { regulation26ValidFurtherWarrant with
-      existingWarrantDisposition := .lost }
+      existingWarrantDisposition := .lost
+      form34Content := { regulation26ValidForm34Content with
+        existingWarrantDisposition := .lost
+        lostOrDestroyedCircumstancesRecorded := True } }
 
 example : Regulation26Compliant regulation26LostExistingWarrant := by
-  simp [Regulation26Compliant, regulation26LostExistingWarrant,
+  simp [Regulation26Compliant, Regulation26Form34ContentCompliant,
+    regulation26ValidForm34Content, regulation26LostExistingWarrant,
     regulation26ValidFurtherWarrant]
 
 def regulation26DestroyedExistingWarrant : Regulation26FurtherWarrant :=
   { regulation26ValidFurtherWarrant with
-      existingWarrantDisposition := .destroyed }
+      existingWarrantDisposition := .destroyed
+      form34Content := { regulation26ValidForm34Content with
+        existingWarrantDisposition := .destroyed
+        lostOrDestroyedCircumstancesRecorded := True } }
 
 example : ¬ Regulation26FurtherWarrantSourceEvidenceLinked
     regulation26ValidFurtherWarrantJoin
@@ -35916,7 +35932,8 @@ example : ¬ Regulation26FurtherWarrantSourceEvidenceLinked
     regulation26ValidFurtherWarrantSource]
 
 example : Regulation26Compliant regulation26DestroyedExistingWarrant := by
-  simp [Regulation26Compliant, regulation26DestroyedExistingWarrant,
+  simp [Regulation26Compliant, Regulation26Form34ContentCompliant,
+    regulation26ValidForm34Content, regulation26DestroyedExistingWarrant,
     regulation26ValidFurtherWarrant]
 
 
