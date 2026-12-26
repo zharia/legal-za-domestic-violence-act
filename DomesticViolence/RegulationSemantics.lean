@@ -7169,8 +7169,10 @@ structure Regulation32Form41 where
   courtPlaceRecorded : Prop
   applicantNameRecorded : Prop
   applicantIdentityRecorded : Prop
+  applicantIdentity : Nat
   respondentNameRecorded : Prop
   respondentIdentityRecorded : Prop
+  respondentIdentity : Nat
   requesterIdentity : Nat
   requesterCapacity : Regulation32RequesterCapacity
   personToBeServedIdentity : Nat
@@ -7186,8 +7188,10 @@ def Regulation32Form41Compliant (f : Regulation32Form41) : Prop :=
   f.courtPlaceRecorded ∧
   f.applicantNameRecorded ∧
   f.applicantIdentityRecorded ∧
+  0 < f.applicantIdentity ∧
   f.respondentNameRecorded ∧
   f.respondentIdentityRecorded ∧
+  0 < f.respondentIdentity ∧
   0 < f.requesterIdentity ∧
   0 < f.personToBeServedIdentity ∧
   (match f.proposedMannerIdentity with
@@ -7229,8 +7233,10 @@ structure Regulation32Form42 where
   courtPlaceRecorded : Prop
   applicantNameRecorded : Prop
   applicantIdentityRecorded : Prop
+  applicantIdentity : Nat
   respondentNameRecorded : Prop
   respondentIdentityRecorded : Prop
+  respondentIdentity : Nat
   prescribedServiceCannotBeEffectedFinding : Prop
   necessityOrExpediencyFinding : Prop
   outcome : Regulation32AlternativeServiceOutcome
@@ -7244,8 +7250,10 @@ def Regulation32Form42Compliant (f : Regulation32Form42) : Prop :=
   f.courtPlaceRecorded ∧
   f.applicantNameRecorded ∧
   f.applicantIdentityRecorded ∧
+  0 < f.applicantIdentity ∧
   f.respondentNameRecorded ∧
   f.respondentIdentityRecorded ∧
+  0 < f.respondentIdentity ∧
   f.prescribedServiceCannotBeEffectedFinding ∧
   f.necessityOrExpediencyFinding ∧
   f.magistrateSignatureRecorded ∧
@@ -7280,9 +7288,12 @@ def Regulation32Form42OrderLinkedCompliant
   j.originatingApplicationNumber = j.orderApplicationNumber ∧
   j.request.applicationNumber = j.requestApplicationNumber ∧
   j.order.applicationNumber = j.orderApplicationNumber ∧
+  j.request.applicantIdentity = j.order.applicantIdentity ∧
+  j.request.respondentIdentity = j.order.respondentIdentity ∧
   0 < j.intendedRecipientIdentity ∧
   j.requestTargetIdentity = j.intendedRecipientIdentity ∧
-  j.orderRespondentIdentity = j.intendedRecipientIdentity
+  j.orderRespondentIdentity = j.intendedRecipientIdentity ∧
+  j.order.respondentIdentity = j.orderRespondentIdentity
 
 
 /-! ## Regulation 32 — filing-channel and retained-evidence refinement
