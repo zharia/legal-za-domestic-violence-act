@@ -7702,3 +7702,8 @@ Added two direct semantic regressions in `Section5BServiceTiming.lean`: (1) an u
 ### s 5B(11)(a) Form 19/Form 22 outcome matrix — accepted
 
 The corrected outcome matrix passed exact-head full CI [51871276907](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51871276907) at code head `76e2412b31caf4f2e5ae22130c2b435ad13198c5`. The pass includes source-linked granted/refused extension and granted/refused cancellation, the Form 19 artifact and Form 22 service-return identity checks, and the negative Regulation 19 test rejecting an unsuccessful Form 22 outcome without recorded reasons. The subsequent response-clock consequence increment is separate and remains in CI `51871488544`.
+
+
+### s 5B(11)(a) response-clock consequence — accepted
+
+Exact-head full CI [51871488544](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51871488544) passed for `188fe55f5f34444937432232938e3929a5f5a2c9`, including full Lean build and executable model inventory. The accepted proofs establish that an ungranted/refused extension cannot activate the further period and that, after more than five ordinary court days from completed service, non-furnishing with no cancellation satisfies the failure predicate when no extension was granted. The proof does not infer grant from filing.
