@@ -164,3 +164,10 @@ Added two composite predicates in `Section5BServiceTiming.lean`. `Section5BRemov
 ### s 5B(1)(b) application/direction source provenance — accepted
 
 Exact-head full CI [51873023892](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51873023892) passed for `8494663a16d2355225cd18d23d0ade8689e6481b`, including executable inventory. The source packet now carries distinct s 4 application, Form 16 direction and application-affidavit source documents/artifacts and their copies. Direction instrument identity is distinct from its artifact identity. Negative substitution regressions passed.
+
+
+### Composite Form 24 and Form 25/Form 26 source links — accepted
+
+Exact-head full CI [51873233200](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51873233200) passed for `ee76a47f2b419e78ef37ea2c841fe502f72fd5a3`. The Form 24 and Form 25/Form 26 source-document/artifact packets are composed with the matching s 5B(11)(b) affidavit/deponent route links through their shared Regulation 20 source joins.
+
+A further source-record hardening increment adds nonzero transaction identity requirements and rejects Form 24/25/26 source-document and deponent substitutions. Head `705d4027d8c46bf7d17bb4e2f838625ffc82f0e8`; exact-head CI pending.
