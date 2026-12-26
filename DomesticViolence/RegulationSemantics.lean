@@ -6563,6 +6563,6 @@ def Regulation32Form40EventLinkedCompliant
   0 < j.intendedRecipientIdentity ∧
   j.intendedRecipientIdentity = j.returnIntendedRecipientIdentity ∧
   (j.form.handServiceDeclared →
-    j.actualRecipientIdentity.isSome)
+    j.actualRecipientIdentity.isSome = true)
 
 end DomesticViolenceAct
