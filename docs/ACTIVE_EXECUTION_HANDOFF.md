@@ -1748,3 +1748,6 @@ The Form 24 and Form 25/Form 26 source-document layers are now explicitly compos
 
 
 **Accepted:** source identity hardening for Forms 24–26 passed exact-head full CI `51873586687` at `705d4027d8c46bf7d17bb4e2f838625ffc82f0e8`. Added a further join refinement so source packet artifact identities must match the corresponding Regulation 20 identity-link copies: Form 24 challenge/affidavit artifacts; Form 25 request service-return/capture artifacts; Form 26 affidavit capture/court-submission artifacts. Code head `97b28a1a08cba2591bb14a306313082af8fa8d0c`; exact-head CI pending.
+
+
+**Accepted:** Form 24/25/26 source artifacts are joined to the corresponding Regulation 20 transaction identity-link copies; exact-head full CI `51873857067` passed for `97b28a1a08cba2591bb14a306313082af8fa8d0c`. The source document/artifact continuity is now checked across the independent source packet and service/filing transaction record. Next U-028 target: review the remaining Reg 24(5) textual capture-timing ambiguity and proceed with any other source/semantic gaps without inventing chronology.
