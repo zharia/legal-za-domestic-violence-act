@@ -2069,3 +2069,6 @@ Regulation 25 source evidence now rejects zero-valued warrant and issue-day iden
 
 
 Regulation 26's protection-order copy and further-warrant copy now have explicit artifact provenance in the police bundle, not merely logical order/warrant identity continuity. Court-record and police-bundle document/artifact keys are joined, with source-origin/authenticity and artifact-match propositions; negative substitution tests added. Exact-head CI pending at `f822ad14b48439c50ad2a65c3aacf636cdfadac6`.
+
+
+Regulation 26 hand-forwarding certification and initial source-key hardening are accepted by exact-head full CI `51926962459` (`97e8d809ea9c1897cebec6ab27cb899e156d63fd`). Regulation 25 positive warrant/issue-day source-key guards and zero-value negative tests are accepted by exact-head full CI `51927184980` (`44876378f642fb66817bddbe563e8dde4812734e`). Expanded Regulation 26 protection-order/further-warrant police-bundle artifact provenance awaits exact-head CI `51927466113`.
