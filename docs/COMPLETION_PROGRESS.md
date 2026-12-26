@@ -8501,3 +8501,8 @@ The negative suite was expanded on code commit `b04dced77c3b9b80b2f2af957cfc8f62
 ## 26 December 2026 — Regulation 32(3) police-assistance request/response identity
 
 The police-assistance event now has a distinct positive request identity, a requested SAPS-member identity, and a separate identity for the member who actually rendered assistance. Where assistance is rendered, the rendering member must be the member identified in the request; where it is not rendered, no rendering-member identity may be asserted. A request requires a positive request identity and positive requested-member identity. Added regressions for a substituted rendering member and a zero request identity, retaining the existing server-actor, resistance and non-SAPS-server constraints. This distinguishes a request from performance and prevents an unrelated police attendance from being represented as fulfilment of the request. Exact-head CI pending.
+
+
+## 26 December 2026 — Regulation 32(2)(a) certified-copy handover provenance
+
+Added `Regulation32CertifiedCopyHandoverEvent` to bind the certified-copy artifact to the exact document, service event and actual recipient recorded in Form 40. The handover recipient must equal the actual recipient; the copy must identify the same document; and the event must be a hand-service event with positive artifact/document/recipient identities. Positive and negative regressions cover the valid join, substituted document, substituted handover recipient and detached service event. This narrows the remaining 32(2)(a) gap: the record now proves internal identity continuity, not the real-world authenticity of the copy or that a witness actually observed handover. Exact-head CI pending.
