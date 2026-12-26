@@ -1789,3 +1789,6 @@ The Form 21 filing deadline is now checked against an actual submission timestam
 
 
 The Regulation 32(13)–(14) return-receipt and notification chronology refinements also passed complete CI on commit `b5eba47911b59ff8b06ebfc8e1626fd2744d92f3` ([run 51978014406](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51978014406)). A further typed destination refinement is now being verified.
+
+
+The Regulation 32 non-service re-routing model now uses a closed destination type (police station or sheriff serving the respondent's new area), and this increment passed full CI on exact commit `13ccfebd1bf1` ([run 51978298822](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51978298822)). The subsequent Form 42 failed-service-event provenance join is under verification.
