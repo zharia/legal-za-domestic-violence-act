@@ -24,3 +24,8 @@ Added negative tests for omitted available station-commander email/fax, National
 ### Positive identity integrity
 
 The Form 37 final-order notification workflow now rejects zero-valued canonical identities even when duplicated records agree. Positive checks cover the case, complainant, respondent, final order, station commander, police station, respondent-area basis, National Commissioner, clerk and Form 37. The existing area-relevant station-commander versus National Commissioner distinction remains. Exact-head CI pending.
+
+
+### Exact-head CI acceptance — 26 December 2026
+
+The Form 37 positive-identity regressions passed the pinned Lean build and executable model inventory in [run 51998406451](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51998406451), code head `f8c45f10ae81a3c8a7843fc4ec0b34dea13df5f0`).
