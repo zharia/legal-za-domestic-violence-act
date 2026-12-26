@@ -33266,6 +33266,9 @@ def regulation27ValidBreachReportJoin : Regulation27BreachReportJoin :=
       complainantIdentity := 100
       complainantIdentityInAffidavit := 100
       complainantIdentityInPoliceReport := 100
+      affidavitDeponentIdentity := 100
+      affidavitDeponentIdentityInForm35 := 100
+      affidavitDeponentIdentityInPoliceReceipt := 100
       respondentIdentity := 200
       respondentIdentityInAffidavit := 200
       respondentIdentityInProtectionOrder := 200
@@ -33305,6 +33308,9 @@ def regulation27ValidBreachSource : Regulation27BreachSourceEvidence :=
     complainantIdentity := 100
     complainantIdentityInAffidavit := 100
     complainantIdentityInPoliceReport := 100
+    deponentIdentity := 100
+    deponentIdentityInForm35 := 100
+    deponentIdentityInPoliceReceipt := 100
     respondentIdentity := 200
     respondentIdentityInAffidavit := 200
     respondentIdentityInProtectionOrder := 200
@@ -33349,6 +33355,16 @@ example : ¬ Regulation27BreachSourceEvidenceLinked
     regulation27ValidBreachReportJoin
     { regulation27ValidBreachSource with
       affidavitArtifactIdentityInPoliceReceipt := 999 } := by
+  simp [Regulation27BreachSourceEvidenceLinked,
+    Regulation27BreachReportJoinCompliant, Regulation27BreachIdentityLinked,
+    Regulation27Compliant, regulation27ValidBreachReportJoin,
+    regulation27ValidPaperBreach, regulation27ValidBreachSource]
+
+/-- The Form 35 deponent must be the complainant, and the same
+person must appear in the police receipt. -/
+example : ¬ Regulation27BreachSourceEvidenceLinked
+    regulation27ValidBreachReportJoin
+    { regulation27ValidBreachSource with deponentIdentityInPoliceReceipt := 999 } := by
   simp [Regulation27BreachSourceEvidenceLinked,
     Regulation27BreachReportJoinCompliant, Regulation27BreachIdentityLinked,
     Regulation27Compliant, regulation27ValidBreachReportJoin,
