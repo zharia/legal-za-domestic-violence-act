@@ -1569,9 +1569,114 @@ def Regulation17FilingJoinCompliant (j : Regulation17FilingJoin) : Prop :=
   Regulation17Form19ContentCompliant j.form19Content ∧
   Regulation17FilingIdentityLinked j
 
+/-- Field-level content for prescribed Form 20. The court's request is
+bound to the underlying application, direction and provider; the directed
+clerk and destination are explicit, and the affidavit deadline is a date/time. -/
+structure Regulation18Form20Content where
+  requestIdentity : Nat
+  applicationIdentity : Nat
+  directionIdentity : Nat
+  providerIdentity : Nat
+  requestedRelief : Regulation17RequestedRelief
+  cancellationGround : Option Regulation17CancellationGround
+  magistrateCourtFaxRecorded : Prop
+  magistrateCourtEmailRecorded : Prop
+  magistrateCourtPhoneRecorded : Prop
+  additionalEvidenceParticularsRecorded : Prop
+  directedClerkIdentity : Nat
+  directedClerkIsClerkOfCourt : Prop
+  providerServiceFaxOrEmailRecorded : Prop
+  affidavitDeadlineDateSerial : Nat
+  affidavitDeadlineMinuteOfDay : Nat
+  confidentialMarking : Prop
+  magistrateSignatureRecorded : Prop
+  magistrateDateRecorded : Prop
+  clerkFaxTelephoneCellularEmailAndPhysicalAddressRecorded : Prop
+  clerkSignatureRecorded : Prop
+  clerkPersalNumberRecorded : Prop
+  clerkDateRecorded : Prop
+
+def Regulation18Form20ContentCompliant (f : Regulation18Form20Content) : Prop :=
+  0 < f.requestIdentity ∧
+  0 < f.applicationIdentity ∧
+  0 < f.directionIdentity ∧
+  0 < f.providerIdentity ∧
+  (match f.requestedRelief with
+   | .extension => f.cancellationGround = none
+   | .cancellation => f.cancellationGround.isSome = true) ∧
+  f.magistrateCourtFaxRecorded ∧
+  f.magistrateCourtEmailRecorded ∧
+  f.magistrateCourtPhoneRecorded ∧
+  f.additionalEvidenceParticularsRecorded ∧
+  0 < f.directedClerkIdentity ∧
+  f.directedClerkIsClerkOfCourt ∧
+  f.providerServiceFaxOrEmailRecorded ∧
+  0 < f.affidavitDeadlineDateSerial ∧
+  f.affidavitDeadlineMinuteOfDay < 1440 ∧
+  f.confidentialMarking ∧
+  f.magistrateSignatureRecorded ∧
+  f.magistrateDateRecorded ∧
+  f.clerkFaxTelephoneCellularEmailAndPhysicalAddressRecorded ∧
+  f.clerkSignatureRecorded ∧
+  f.clerkPersalNumberRecorded ∧
+  f.clerkDateRecorded
+
+/-- Field-level content for prescribed Form 21, including the designated
+provider deponent, response to the request, oath-question answers and
+commissioner particulars. -/
+structure Regulation18Form21Content where
+  affidavitIdentity : Nat
+  requestIdentity : Nat
+  applicationIdentity : Nat
+  directionIdentity : Nat
+  providerIdentity : Nat
+  deponentIdentity : Nat
+  clerkIdentity : Nat
+  clerkNameAndFaxEmailRecorded : Prop
+  designatedPersonAndProviderContactDetailsRecorded : Prop
+  deponentNameIdentityDesignationProviderAndAddressRecorded : Prop
+  responseToRequestedEvidenceRecorded : Prop
+  declarationSignatureRecorded : Prop
+  declarationDateRecorded : Prop
+  deponentUnderstandsDeclarationAnswerRecorded : Prop
+  oathObjectionAnswerRecorded : Prop
+  oathConscienceAnswerRecorded : Prop
+  commissionerAcknowledgesUnderstanding : Prop
+  signaturePlacedInCommissionerPresence : Prop
+  oathOrAffirmationAdministered : Prop
+  commissionerOfOathsIdentity : Nat
+  commissionerFullNameDesignationAreaAndWorkAddressRecorded : Prop
+  confidentialMarking : Prop
+
+def Regulation18Form21ContentCompliant (f : Regulation18Form21Content) : Prop :=
+  0 < f.affidavitIdentity ∧
+  0 < f.requestIdentity ∧
+  0 < f.applicationIdentity ∧
+  0 < f.directionIdentity ∧
+  0 < f.providerIdentity ∧
+  0 < f.deponentIdentity ∧
+  0 < f.clerkIdentity ∧
+  f.clerkNameAndFaxEmailRecorded ∧
+  f.designatedPersonAndProviderContactDetailsRecorded ∧
+  f.deponentNameIdentityDesignationProviderAndAddressRecorded ∧
+  f.responseToRequestedEvidenceRecorded ∧
+  f.declarationSignatureRecorded ∧
+  f.declarationDateRecorded ∧
+  f.deponentUnderstandsDeclarationAnswerRecorded ∧
+  f.oathObjectionAnswerRecorded ∧
+  f.oathConscienceAnswerRecorded ∧
+  f.commissionerAcknowledgesUnderstanding ∧
+  f.signaturePlacedInCommissionerPresence ∧
+  f.oathOrAffirmationAdministered ∧
+  0 < f.commissionerOfOathsIdentity ∧
+  f.commissionerFullNameDesignationAreaAndWorkAddressRecorded ∧
+  f.confidentialMarking
+
 /-- Regulation 18: Form 20 court request, service/capture, and Form 21
 provider affidavit with court submission. -/
 structure Regulation18AdditionalEvidence where
+  form20Content : Regulation18Form20Content
+  form21Content : Regulation18Form21Content
   requestCorrespondsSubstantiallyWithForm20 : Prop
   requestRelief : Regulation17RequestedRelief
   requestMarkedConfidential : Prop
@@ -1594,6 +1699,13 @@ structure Regulation18AdditionalEvidence where
   clerkSubmitsAdditionalEvidenceToCourt : Prop
 
 def Regulation18Compliant (e : Regulation18AdditionalEvidence) : Prop :=
+  Regulation18Form20ContentCompliant e.form20Content ∧
+  Regulation18Form21ContentCompliant e.form21Content ∧
+  e.form20Content.requestedRelief = e.requestRelief ∧
+  e.form21Content.requestIdentity = e.form20Content.requestIdentity ∧
+  e.form21Content.applicationIdentity = e.form20Content.applicationIdentity ∧
+  e.form21Content.directionIdentity = e.form20Content.directionIdentity ∧
+  e.form21Content.providerIdentity = e.form20Content.providerIdentity ∧
   e.requestCorrespondsSubstantiallyWithForm20 ∧
   e.requestMarkedConfidential ∧
   e.requestIdentifiesApplicationAndDirection ∧
