@@ -3494,11 +3494,24 @@ structure Regulation29Form37Content where
   identifiesComplainant : Prop
   identifiesRespondent : Prop
   identifiesStationCommanderAndPoliceStation : Prop
+  stationCommanderEmailAvailable : Prop
+  recordsStationCommanderEmailWhenAvailable : Prop
+  stationCommanderFacsimileAvailable : Prop
+  recordsStationCommanderFacsimileWhenAvailable : Prop
+  stationCommanderPhoneAvailable : Prop
+  recordsStationCommanderPhoneWhenAvailable : Prop
   identifiesNationalCommissioner : Prop
+  nationalCommissionerEmailAvailable : Prop
+  recordsNationalCommissionerEmailWhenAvailable : Prop
+  nationalCommissionerFacsimileAvailable : Prop
+  recordsNationalCommissionerFacsimileWhenAvailable : Prop
+  nationalCommissionerPhoneAvailable : Prop
+  recordsNationalCommissionerPhoneWhenAvailable : Prop
   statesFinalOrderWasGranted : Prop
   statesFinalOrderIssueDateAndCourt : Prop
   drawsAttentionToSection9_4 : Prop
   completedAndSignedByClerk : Prop
+  clerkDateRecorded : Prop
 
 def Regulation29Form37ContentComplete (f : Regulation29Form37Content) : Prop :=
   f.identifiesCourtDistrictAndSittingPlace ∧
@@ -3506,11 +3519,24 @@ def Regulation29Form37ContentComplete (f : Regulation29Form37Content) : Prop :=
   f.identifiesComplainant ∧
   f.identifiesRespondent ∧
   f.identifiesStationCommanderAndPoliceStation ∧
+  (f.stationCommanderEmailAvailable →
+    f.recordsStationCommanderEmailWhenAvailable) ∧
+  (f.stationCommanderFacsimileAvailable →
+    f.recordsStationCommanderFacsimileWhenAvailable) ∧
+  (f.stationCommanderPhoneAvailable →
+    f.recordsStationCommanderPhoneWhenAvailable) ∧
   f.identifiesNationalCommissioner ∧
+  (f.nationalCommissionerEmailAvailable →
+    f.recordsNationalCommissionerEmailWhenAvailable) ∧
+  (f.nationalCommissionerFacsimileAvailable →
+    f.recordsNationalCommissionerFacsimileWhenAvailable) ∧
+  (f.nationalCommissionerPhoneAvailable →
+    f.recordsNationalCommissionerPhoneWhenAvailable) ∧
   f.statesFinalOrderWasGranted ∧
   f.statesFinalOrderIssueDateAndCourt ∧
   f.drawsAttentionToSection9_4 ∧
-  f.completedAndSignedByClerk
+  f.completedAndSignedByClerk ∧
+  f.clerkDateRecorded
 
 /-- Regulation 32 service as incorporated by Regulation 29(2). The clerk
 must serve each recipient; hand service requires a certified copy, while
