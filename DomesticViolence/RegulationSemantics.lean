@@ -7146,7 +7146,9 @@ def Regulation32Form40EventLinkedCompliant
   0 < j.intendedRecipientIdentity ∧
   j.intendedRecipientIdentity = j.returnIntendedRecipientIdentity ∧
   (j.form.handServiceDeclared →
-    j.actualRecipientIdentity.isSome = true)
+    match j.actualRecipientIdentity with
+    | some actualRecipient => 0 < actualRecipient
+    | none => False)
 
 
 /-! ## Regulation 32 — Forms 41 and 42
