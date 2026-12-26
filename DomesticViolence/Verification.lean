@@ -13585,6 +13585,71 @@ example : ¬ Regulation32Form42OrderLinkedCompliant
     { regulation32Form42LinkFixture with orderApplicationNumber := 8 } := by
   decide
 
+
+/-! Regulation 32(9)–(12): filing channel, deadline and evidence retention. -/
+
+def regulation32HandFilingFixture : Regulation32ReturnFiling :=
+  { channel := .hand
+    serviceOrAttemptTimeHours := 100
+    filingTimeHours := 101
+    filedAsSoonAsPossible := True
+    senderIdentity := 1
+    intendedRecipientIdentity := 2
+    destinationRecorded := False
+    electronicDeliveryConfirmationObtained := False
+    returnCompleted := True
+    proofOfFilingKept := False
+    deliveryReportKept := False
+    returnKept := True }
+
+def regulation32EmailFilingFixture : Regulation32ReturnFiling :=
+  { regulation32HandFilingFixture with
+    channel := .emailOrFax
+    filingTimeHours := 124
+    destinationRecorded := True
+    electronicDeliveryConfirmationObtained := True
+    proofOfFilingKept := True
+    deliveryReportKept := True }
+
+def regulation32PortalFilingFixture : Regulation32ReturnFiling :=
+  { regulation32EmailFilingFixture with channel := .onlinePortal }
+
+def regulation32ReturnFilingEventFixture : Regulation32ReturnFilingEventLink :=
+  { serviceEventIdentity := 90
+    filingEventIdentity := 90
+    intendedRecipientIdentity := 2
+    filing := regulation32EmailFilingFixture }
+
+example : Regulation32ReturnFilingCompliant regulation32HandFilingFixture := by
+  decide
+
+example : Regulation32ReturnFilingCompliant regulation32EmailFilingFixture := by
+  decide
+
+example : Regulation32ReturnFilingCompliant regulation32PortalFilingFixture := by
+  decide
+
+example : Regulation32ReturnFilingEventLinkedCompliant
+    regulation32ReturnFilingEventFixture := by
+  decide
+
+/-- The twenty-four-hour outer limit is inclusive but cannot be exceeded. -/
+example : ¬ Regulation32ReturnFilingCompliant
+    { regulation32EmailFilingFixture with filingTimeHours := 125 } := by
+  decide
+
+/-- Electronic filing cannot be treated as proof-complete without delivery
+confirmation and retained transmission evidence. -/
+example : ¬ Regulation32ReturnFilingCompliant
+    { regulation32EmailFilingFixture with
+      electronicDeliveryConfirmationObtained := False } := by
+  decide
+
+/-- A filing record cannot be attached to a different service event. -/
+example : ¬ Regulation32ReturnFilingEventLinkedCompliant
+    { regulation32ReturnFilingEventFixture with filingEventIdentity := 91 } := by
+  decide
+
 end DomesticViolenceAct
 
 
