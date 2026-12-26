@@ -29157,6 +29157,70 @@ example : ¬ Regulation20ChallengeFilingJoinCompliant
 
 
 
+def regulation20ValidChallengeFilingSource :
+    Regulation20ChallengeFilingSourceEvidence :=
+  { challengeSourceDocumentIdentity := 24011
+    challengeSourceDocumentIdentityInCourtFile := 24011
+    challengeArtifactIdentity := 24012
+    challengeArtifactIdentityInCourtFile := 24012
+    challengeArtifactIdentityInCapture := 24012
+    challengeIdentity := 2401
+    challengeIdentityInCourtFile := 2401
+    challengeAffidavitSourceDocumentIdentity := 24501
+    challengeAffidavitSourceDocumentIdentityInCourtFile := 24501
+    challengeAffidavitArtifactIdentity := 24502
+    challengeAffidavitArtifactIdentityInCourtFile := 24502
+    challengeAffidavitArtifactIdentityInCapture := 24502
+    challengeAffidavitIdentity := 2450
+    challengeAffidavitIdentityInCourtFile := 2450
+    removalOrderIdentity := 2301
+    removalOrderServiceEventIdentity := 800
+    providerIdentity := 501
+    caseReference := "DVA-2026-020"
+    deponentIdentity := 501
+    challengeSourceOriginRecorded := True
+    challengeAuthenticityAssessmentRecorded := True
+    challengeArtifactMatchesCourtFile := True
+    challengeAffidavitSourceOriginRecorded := True
+    challengeAffidavitAuthenticityAssessmentRecorded := True
+    challengeAffidavitArtifactMatchesCourtFile := True }
+
+example : Regulation20ChallengeFilingSourceEvidenceLinked
+    regulation20ValidChallengeFiling
+    regulation20ValidChallengeFilingSource := by
+  simp [Regulation20ChallengeFilingSourceEvidenceLinked,
+    regulation20ValidChallengeFilingSource,
+    Regulation20ChallengeFilingJoinCompliant,
+    Regulation20ChallengeFilingIdentityLinked, regulation20ValidChallengeFiling,
+    regulation20ValidRemovalChallenge, GoodCauseAssessment.CourtDetermined,
+    Regulation20Compliant]
+
+/-- A substituted Form 24 challenge artifact cannot be joined to the court
+file merely by retaining the challenge's logical identity. -/
+example : ¬ Regulation20ChallengeFilingSourceEvidenceLinked
+    regulation20ValidChallengeFiling
+    { regulation20ValidChallengeFilingSource with
+      challengeArtifactIdentityInCapture := 999 } := by
+  simp [Regulation20ChallengeFilingSourceEvidenceLinked,
+    regulation20ValidChallengeFilingSource,
+    Regulation20ChallengeFilingJoinCompliant,
+    Regulation20ChallengeFilingIdentityLinked, regulation20ValidChallengeFiling,
+    regulation20ValidRemovalChallenge, GoodCauseAssessment.CourtDetermined,
+    Regulation20Compliant]
+
+/-- A substituted Form 24 affidavit artifact is rejected independently of
+the challenge-form artifact and challenge identity. -/
+example : ¬ Regulation20ChallengeFilingSourceEvidenceLinked
+    regulation20ValidChallengeFiling
+    { regulation20ValidChallengeFilingSource with
+      challengeAffidavitArtifactIdentityInCapture := 999 } := by
+  simp [Regulation20ChallengeFilingSourceEvidenceLinked,
+    regulation20ValidChallengeFilingSource,
+    Regulation20ChallengeFilingJoinCompliant,
+    Regulation20ChallengeFilingIdentityLinked, regulation20ValidChallengeFiling,
+    regulation20ValidRemovalChallenge, GoodCauseAssessment.CourtDetermined,
+    Regulation20Compliant]
+
 /-- A Form 24 challenge filed on day 15 is outside the fourteen-day
 period following service of Form 23. -/
 def regulation20LateChallengeFiling : Regulation20ChallengeFilingJoin :=
