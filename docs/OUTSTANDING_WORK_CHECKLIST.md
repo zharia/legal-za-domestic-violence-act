@@ -3869,3 +3869,8 @@ Add a source-evidence layer that separately identifies the Form 34 affidavit and
 
 - [x] Correct the existing inline Regulation 26 verification literal after the new conditional certification field was introduced.
 - [ ] Obtain and pass exact-head full CI for corrected fixture head `97e8d809ea9c1897cebec6ab27cb899e156d63fd`.
+
+
+- [x] Require positive Regulation 25 source warrant identity and issue-day token.
+- [x] Add negative tests for consistently zero-valued warrant and issue-day identities.
+- [ ] Exact-head full CI for Regulation 25/26 hardening head `44876378f642fb66817bddbe563e8dde4812734e` (run `51927184980`).
