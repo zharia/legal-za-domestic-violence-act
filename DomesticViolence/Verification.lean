@@ -18066,6 +18066,7 @@ def regulation10ValidForm10Order : Regulation10Form10Order :=
     expiryReportActor := .stationCommander
     expiryReportIdentity := 120
     expiryReportSubmitterIdentity := 121
+    expiryReportDelegateIdentity := none
     stationCommanderIdentity := 121
     expiryReportCourtIdentity := 122
     delegateAuthorisedByStationCommander := False
@@ -18514,6 +18515,23 @@ example : ¬ Regulation10Form10OrderCompliant
       delegateAuthorisedByStationCommander := False } := by
   simp [Regulation10Form10OrderCompliant, Regulation10ExpiryReportCompliant, regulation10ValidForm10Order,
     RegulationDateOnOrAfter]
+
+/-- A delegate report must identify the same delegate as its submitter. -/
+example : ¬ Regulation10Form10OrderCompliant
+    { regulation10ValidForm10Order with
+      expiryReportActor := .delegate
+      expiryReportSubmitterIdentity := 123
+      expiryReportDelegateIdentity := some 124
+      delegateAuthorisedByStationCommander := True } := by
+  simp [Regulation10Form10OrderCompliant, Regulation10ExpiryReportCompliant,
+    regulation10ValidForm10Order, RegulationDateOnOrAfter, RegulationDateBefore]
+
+/-- The station-commander route cannot carry a contradictory delegate identity. -/
+example : ¬ Regulation10Form10OrderCompliant
+    { regulation10ValidForm10Order with
+      expiryReportDelegateIdentity := some 123 } := by
+  simp [Regulation10Form10OrderCompliant, Regulation10ExpiryReportCompliant,
+    regulation10ValidForm10Order, RegulationDateOnOrAfter, RegulationDateBefore]
 
 /-- The expiry report must identify the court to which it is submitted. -/
 example : ¬ Regulation10Form10OrderCompliant
