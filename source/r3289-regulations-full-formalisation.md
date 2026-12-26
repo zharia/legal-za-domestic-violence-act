@@ -354,3 +354,6 @@ The Form 18 filing join now binds the affidavit's deponent identity to the ident
 ### Regulation 18 — Forms 20 and 21 field-level content (26 December 2026)
 
 Form 20 and Form 21 are now represented by typed field-level content records rather than only grouped compliance propositions. The model captures the prescribed court/provider/clerk contact and identity particulars, selected relief and cancellation ground, request contents, affidavit deadline date/time, confidentiality, signatures and dates, Form 21 response and oath/commissioner particulars. Their request/application/direction/provider/clerk identities and Form 21 affidavit/deponent provenance are joined to the Regulation 32 service event and downstream capture/submission. Negative regressions cover invalid deadline time, missing oath-question answer and deponent substitution. Exact-head CI pending; see `source/regulations-18-19-ecsp-evidence-outcome-2026-12-24.md`.
+
+
+Form 20's selected cancellation ground is additionally bound to the same cancellation ground in the underlying Form 19 application; a negative Regulation 18–32 regression rejects a mismatch. See the Regulation 18–19 source reconciliation and completion ledger for exact-head CI status.
