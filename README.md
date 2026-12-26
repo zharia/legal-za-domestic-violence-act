@@ -1876,3 +1876,6 @@ Police-assistance evidence is additionally joined to the originating Form 40 eve
 
 
 **Regulation 26 Form 34 refinement:** the affidavit is now represented field-by-field, including complainant, protection-order and respondent particulars, existing-warrant disposition, conditional loss/destruction circumstances, and commissioner/deponent certification. The Form 34 identities are joined to the further-warrant packet. Exact-head CI pending; see [the completion ledger](docs/COMPLETION_PROGRESS.md).
+
+
+**Regulation 26 source-provenance refinement:** Form 34's court and respondent identities are now cross-checked against the affidavit and protection-order records, with negative substitution regressions. Exact-head CI pending; see [the Form 34 source reconciliation](source/regulation-26-form34-field-reconciliation-2026-12-26.md).
