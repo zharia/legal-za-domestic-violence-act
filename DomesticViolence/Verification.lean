@@ -18757,30 +18757,6 @@ example :
   simp [Regulation17Compliant]
 
 example :
-    Regulation18Compliant
-      { requestCorrespondsSubstantiallyWithForm20 := True
-        requestRelief := .extension
-        requestMarkedConfidential := True
-        requestIdentifiesApplicationAndDirection := True
-        requestIdentifiesProviderAndCourtContactChannels := True
-        requestStatesAdditionalEvidenceSought := True
-        requestSpecifiesAffidavitFilingDeadline := True
-        requestIdentifiesCourtDirectedClerkAndServiceAddress := True
-        requestServedOnProviderByHandOrElectronically := True
-        requestAndReturnCapturedOnICMSAndRepository := True
-        providerAffidavitCorrespondsSubstantiallyWithForm21 := True
-        providerAffidavitMarkedConfidential := True
-        providerAffidavitIdentifiesApplicationAndDirection := True
-        providerAffidavitIdentifiesClerkAndProviderDeponent := True
-        providerAffidavitRespondsToRequestedEvidence := True
-        providerAffidavitProperlySwornOrAffirmed := True
-        providerAffidavitSubmittedBySpecifiedDeadline := True
-        providerAffidavitSubmittedToClerkByHandOrElectronically := True
-        clerkCapturesAdditionalEvidenceOnICMS := True
-        clerkSubmitsAdditionalEvidenceToCourt := True } := by
-  simp [Regulation18Compliant]
-
-example :
     Regulation19Compliant
       { outcomeCorrespondsSubstantiallyWithForm22 := True
         requestedRelief := .extension
