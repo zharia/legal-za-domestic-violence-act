@@ -8127,3 +8127,8 @@ Extended the Regulation 17 model beyond the coarse Form 19 correspondence assert
 ### Regulation 10 / Regulation 16 composite — Form 18 identity and proof projection corrections — 26 December 2026
 
 The first Form 18 field-level inventory exposed a downstream Act-side s 5B documentary-provenance fixture that reused the generic Form 18 filing but changed its direction/provider identities without changing the new field-level content record. The composite now updates the Form 18 content identities to the same direction and provider, and its proof unfolds the Form 18 content predicate. The same verification pass identified the additional station-commander identity conjunct in the Regulation 10 identity link and date/projection proof obligations; the Form 10 notice-identity regression now projects the final conjunct, and the date-dependent examples use explicit decidable evaluation after simplification. Commit: 194f2c37c6754b1829cc4b45b85ca526e1bccc8f; exact-head CI pending.
+
+
+### Regulation 17 — extension/cancellation relief exclusivity — 26 December 2026
+
+Tightened the Form 19 predicate so the two relief routes cannot be combined: an extension requires the further five-court-day request and no cancellation ground; cancellation requires one of the prescribed grounds and must not also request the extension period. Added a negative regression for a cancellation form that simultaneously requests the extension. Source note updated. Commits: b306c027d6a6d1a642f2a1623c55cf988fa6c3e3 and 8fae6627cf37a61cb7145e303b6d4566268b808b. Exact-head CI pending.
