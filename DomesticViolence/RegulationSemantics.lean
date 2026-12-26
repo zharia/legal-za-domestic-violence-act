@@ -7539,4 +7539,21 @@ def Regulation32ElectronicServiceEventCompliant
   e.proofAttachedToReturnIdentity = e.returnOfServiceIdentity ∧
   e.electronicallyServedDocumentRegardedAsOriginalWithoutCertification
 
+
+
+/-! Regulation 32(13)(c) × 32(17): the amended routing document is the
+same document captured and updated in the case systems. -/
+
+structure Regulation32NonServiceAmendmentCaptureJoin where
+  routing : Regulation32NonServiceRoutingEvent
+  amendmentCapture : Regulation32AmendedDocumentEvent
+
+def Regulation32NonServiceAmendmentCaptureJoinCompliant
+    (j : Regulation32NonServiceAmendmentCaptureJoin) : Prop :=
+  Regulation32NonServiceRoutingCompliant j.routing ∧
+  Regulation32AmendedDocumentEventCompliant j.amendmentCapture ∧
+  j.routing.serviceEventIdentity = j.amendmentCapture.serviceEventIdentity ∧
+  j.routing.amendedDocumentIdentity = some j.amendmentCapture.amendedDocumentIdentity
+
+
 end DomesticViolenceAct
