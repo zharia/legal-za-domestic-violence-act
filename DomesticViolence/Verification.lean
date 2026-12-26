@@ -37367,6 +37367,7 @@ theorem section5BFailureToFurnishRefusedCancellationSourceLinked :
     section5BFailureToFurnishExtensionDecision,
     section5BFailureToFurnishReg17CancellationJoin,
     section5BFailureToFurnishReg17ExtensionJoin,
+    section5BFailureToFurnishReg19RefusedCancellationServiceJoin,
     section5BFailureToFurnishReg19CancellationServiceJoin,
     section5BFailureToFurnishReg19ExtensionServiceJoin,
     regulation17ValidExtensionJoin, regulation19To32ValidInPersonJoin,
