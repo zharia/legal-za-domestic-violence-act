@@ -119,3 +119,8 @@ A further negative test rejects an unsuccessful Form 22 outcome when reasons for
 ### Response-clock consequence proofs — 26 December 2026
 
 The response clock is now tested at the failure predicate, not only at the isolated extension flag. Added a theorem that a refused/ungranted extension cannot satisfy `Section5BServiceLinkedExtensionPermitted`; and a theorem that, after more than five ordinary court days from completed service, non-furnishing plus no court cancellation satisfies `Section5BFailureToFurnishInTime` when no extension was granted. The proof uses the grant flag, not mere application existence. Code head `188fe55f5f34444937432232938e3929a5f5a2c9`; exact-head CI `51871488544` queued. This does not yet close the source-linked outcome matrix or external court-calendar source reconciliation.
+
+
+### Form 19/Form 22 outcome matrix — accepted, 26 December 2026
+
+The corrected four-outcome source-linked matrix passed exact-head full CI [51871276907](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51871276907) at `76e2412b31caf4f2e5ae22130c2b435ad13198c5`. This includes extension granted/refused, cancellation granted/refused, Form 19 artifact and Form 22 service-return identity continuity, and rejection of an unsuccessful Form 22 outcome lacking recorded reasons. The distinct response-clock consequence theorem increment is pending run `51871488544`.
