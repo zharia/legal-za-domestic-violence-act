@@ -13691,7 +13691,10 @@ example : Regulation32ReturnFilingEventLinkedCompliant
     regulation32ReturnFilingEventFixture := by
   simp [Regulation32ReturnFilingEventLinkedCompliant,
     Regulation32ReturnFilingCompliant, regulation32ReturnFilingEventFixture,
-    regulation32EmailFilingFixture, regulation32HandFilingFixture]
+    regulation32EmailFilingFixture, regulation32HandFilingFixture,
+    Regulation32Form40EventLinkedCompliant, Regulation32Form40Compliant,
+    IsRegulation32ReturnFiler, regulation32Form40EventFixture,
+    regulation32Form40Fixture]
 
 /-- The twenty-four-hour outer limit is inclusive but cannot be exceeded. -/
 example : ¬ Regulation32ReturnFilingCompliant
@@ -13712,7 +13715,10 @@ example : ¬ Regulation32ReturnFilingEventLinkedCompliant
     { regulation32ReturnFilingEventFixture with filingServiceEventIdentity := 92 } := by
   simp [Regulation32ReturnFilingEventLinkedCompliant,
     Regulation32ReturnFilingCompliant, regulation32ReturnFilingEventFixture,
-    regulation32EmailFilingFixture, regulation32HandFilingFixture]
+    regulation32EmailFilingFixture, regulation32HandFilingFixture,
+    Regulation32Form40EventLinkedCompliant, Regulation32Form40Compliant,
+    IsRegulation32ReturnFiler, regulation32Form40EventFixture,
+    regulation32Form40Fixture]
 
 
 
@@ -14234,7 +14240,10 @@ example : ¬ Regulation32ReturnFilingEventLinkedCompliant
     { regulation32ReturnFilingEventFixture with returnFilerIdentity := 3 } := by
   simp [Regulation32ReturnFilingEventLinkedCompliant,
     Regulation32ReturnFilingCompliant, regulation32ReturnFilingEventFixture,
-    regulation32EmailFilingFixture, regulation32HandFilingFixture]
+    regulation32EmailFilingFixture, regulation32HandFilingFixture,
+    Regulation32Form40EventLinkedCompliant, Regulation32Form40Compliant,
+    IsRegulation32ReturnFiler, regulation32Form40EventFixture,
+    regulation32Form40Fixture]
 
 /-- A filing event cannot substitute a sender identity different from the
 return-filer identity it purports to carry. -/
@@ -14243,7 +14252,10 @@ example : ¬ Regulation32ReturnFilingEventLinkedCompliant
       filing := { regulation32ReturnFilingEventFixture.filing with senderIdentity := 3 } } := by
   simp [Regulation32ReturnFilingEventLinkedCompliant,
     Regulation32ReturnFilingCompliant, regulation32ReturnFilingEventFixture,
-    regulation32EmailFilingFixture, regulation32HandFilingFixture]
+    regulation32EmailFilingFixture, regulation32HandFilingFixture,
+    Regulation32Form40EventLinkedCompliant, Regulation32Form40Compliant,
+    IsRegulation32ReturnFiler, regulation32Form40EventFixture,
+    regulation32Form40Fixture]
 
 end DomesticViolenceAct
 
@@ -40424,7 +40436,10 @@ example : ¬ Regulation32ReturnFilingEventLinkedCompliant
     { regulation32ReturnFilingEventFixture with filingReturnIdentity := 93 } := by
   simp [Regulation32ReturnFilingEventLinkedCompliant,
     Regulation32ReturnFilingCompliant, regulation32ReturnFilingEventFixture,
-    regulation32EmailFilingFixture, regulation32HandFilingFixture]
+    regulation32EmailFilingFixture, regulation32HandFilingFixture,
+    Regulation32Form40EventLinkedCompliant, Regulation32Form40Compliant,
+    IsRegulation32ReturnFiler, regulation32Form40EventFixture,
+    regulation32Form40Fixture]
 
 /-- The electronic return filing destination is the clerk, not the person
 who was the intended recipient of the underlying service event. -/
@@ -40432,7 +40447,10 @@ example : ¬ Regulation32ReturnFilingEventLinkedCompliant
     { regulation32ReturnFilingEventFixture with clerkRecipientIdentity := 94 } := by
   simp [Regulation32ReturnFilingEventLinkedCompliant,
     Regulation32ReturnFilingCompliant, regulation32ReturnFilingEventFixture,
-    regulation32EmailFilingFixture, regulation32HandFilingFixture]
+    regulation32EmailFilingFixture, regulation32HandFilingFixture,
+    Regulation32Form40EventLinkedCompliant, Regulation32Form40Compliant,
+    IsRegulation32ReturnFiler, regulation32Form40EventFixture,
+    regulation32Form40Fixture]
 
 
 
