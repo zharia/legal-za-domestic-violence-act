@@ -2043,3 +2043,6 @@ The composite Form 24 and Form 25/Form 26 s 5B(11)(b) documentary source links a
 
 
 Form 24/25/26 source identity hardening passed exact-head full CI `51873586687`. A further increment ties the source artifact identities to the corresponding Regulation 20 identity-link copies (Form 24 challenge/affidavit, Form 25 request, Form 26 affidavit); exact-head CI pending for `97b28a1a08cba2591bb14a306313082af8fa8d0c`.
+
+
+Form 24/25/26 source artifact joins to Regulation 20 identity-link copies are accepted by exact-head full CI `51873857067` (`97b28a1a08cba2591bb14a306313082af8fa8d0c`). Remaining U-028 work includes the source/legal review of Regulation 24(5)'s Form 40/41 capture timing; do not encode a chronology until the wording is resolved.
