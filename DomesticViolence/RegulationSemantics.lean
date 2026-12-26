@@ -7167,8 +7167,9 @@ structure Regulation32Form41 where
   requesterIdentity : Nat
   requesterCapacity : Regulation32RequesterCapacity
   personToBeServedIdentity : Nat
-  proposedMannerIdentity : Nat
+  proposedMannerIdentity : Option Nat
   likelySuccessReasonsRecorded : Prop
+  courtDeterminedMannerRequested : Prop
   placeAndDateRecorded : Prop
   requesterSignatureRecorded : Prop
 
@@ -7182,8 +7183,9 @@ def Regulation32Form41Compliant (f : Regulation32Form41) : Prop :=
   f.respondentIdentityRecorded ∧
   0 < f.requesterIdentity ∧
   0 < f.personToBeServedIdentity ∧
-  0 < f.proposedMannerIdentity ∧
-  f.likelySuccessReasonsRecorded ∧
+  (match f.proposedMannerIdentity with
+   | some manner => 0 < manner ∧ f.likelySuccessReasonsRecorded
+   | none => f.courtDeterminedMannerRequested) ∧
   f.placeAndDateRecorded ∧
   f.requesterSignatureRecorded
 
