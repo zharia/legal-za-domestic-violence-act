@@ -3218,3 +3218,6 @@ Regulation 26 police-station submission consumes Regulation 32(2)(b)(ii): the pr
 
 
 Regulation 25 Form 33 source evidence requires positive issued-warrant and issue-day identities; internally consistent zero-valued copies are rejected. Exact-head verification: `44876378f642fb66817bddbe563e8dde4812734e`, CI `51927184980` (running).
+
+
+Regulation 26(4) police bundle: protection-order source document/artifact and further-warrant artifact are explicitly joined to court-record and police-bundle copies; source-origin/authenticity and artifact-match checks are represented. Negative substitution regressions at `f822ad14b48439c50ad2a65c3aacf636cdfadac6`; exact-head CI pending.
