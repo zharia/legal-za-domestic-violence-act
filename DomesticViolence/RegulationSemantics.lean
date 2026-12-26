@@ -2062,6 +2062,11 @@ structure Regulation25WarrantIdentityLink where
   warrantIdentityInRepository : Nat
   warrantIdentityInPoliceBundle : Nat
   caseIdentity : Nat
+  caseReference : String
+  caseReferenceInWarrant : String
+  caseReferenceInICMS : String
+  caseReferenceInRepository : String
+  caseReferenceInPoliceBundle : String
   caseIdentityInWarrant : Nat
   caseIdentityInICMS : Nat
   caseIdentityInRepository : Nat
@@ -2084,6 +2089,11 @@ def Regulation25WarrantIdentityLinked (j : Regulation25WarrantJoin) : Prop :=
   0 < l.protectionOrderIdentity ∧
   0 < l.warrantIdentity ∧
   0 < l.caseIdentity ∧
+  l.caseReference ≠ "" ∧
+  l.caseReference = l.caseReferenceInWarrant ∧
+  l.caseReference = l.caseReferenceInICMS ∧
+  l.caseReference = l.caseReferenceInRepository ∧
+  l.caseReference = l.caseReferenceInPoliceBundle ∧
   0 < l.complainantIdentityInOrder ∧
   0 < l.chosenPoliceStationIdentity ∧
   0 < l.issueDay ∧
@@ -2130,6 +2140,11 @@ structure Regulation25WarrantSourceEvidence where
   protectionOrderIdentityInRepository : Nat
   protectionOrderIdentityInPoliceBundle : Nat
   caseIdentity : Nat
+  caseReference : String
+  caseReferenceInWarrant : String
+  caseReferenceInICMSCapture : String
+  caseReferenceInRepository : String
+  caseReferenceInPoliceBundle : String
   caseIdentityInWarrant : Nat
   caseIdentityInICMSCapture : Nat
   caseIdentityInRepository : Nat
@@ -2196,6 +2211,12 @@ def Regulation25WarrantSourceEvidenceLinked
     source.protectionOrderIdentityInPoliceBundle ∧
   0 < source.caseIdentity ∧
   source.caseIdentity = join.identityLink.caseIdentity ∧
+  source.caseReference ≠ "" ∧
+  source.caseReference = join.identityLink.caseReference ∧
+  source.caseReference = source.caseReferenceInWarrant ∧
+  source.caseReference = source.caseReferenceInICMSCapture ∧
+  source.caseReference = source.caseReferenceInRepository ∧
+  source.caseReference = source.caseReferenceInPoliceBundle ∧
   source.caseIdentity = source.caseIdentityInWarrant ∧
   source.caseIdentity = source.caseIdentityInICMSCapture ∧
   source.caseIdentity = source.caseIdentityInRepository ∧
