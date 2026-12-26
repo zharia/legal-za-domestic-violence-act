@@ -18367,7 +18367,7 @@ this is not the Regulation 10(5)(b)(i) deadline for service of the notice. -/
 example (o : Regulation10Form10Order)
     (h : Regulation10Form10OrderCompliant o) :
     o.memberServesOrderWithin24HoursOfAssignment :=
-  h.2.2.2.2.2.2.2.2.2.1
+  h.2.2.2.2.2.2.2.2.2.2.1
 
 /-- Form 10's stated expiry date cannot precede the date on which the order
 is served. -/
@@ -18419,7 +18419,7 @@ example : ¬ Regulation10Form10OrderCompliant
   simp [Regulation10Form10OrderCompliant, Regulation10ExpiryReportCompliant,
     regulation10Form10UnservedWithoutPermittedChannel,
     regulation10UnservedForm10Order, regulation10ValidForm10Order,
-    RegulationDateOnOrAfter, RegulationDateBefore]
+    RegulationDateOnOrAfter, RegulationDateBefore] <;> decide
 
 
 /-- Regulation 10: the assigned member must contact the complainant for
@@ -18489,7 +18489,7 @@ by the actor selected in the order, and a delegate must be authorised. -/
 example : Regulation10Form10OrderCompliant
     regulation10ValidForm10Order := by
   simp [Regulation10Form10OrderCompliant, Regulation10ExpiryReportCompliant, regulation10ValidForm10Order,
-    RegulationDateOnOrAfter]
+    RegulationDateOnOrAfter] <;> decide
 
 example : Regulation10Form10OrderCompliant
     { regulation10ValidForm10Order with
