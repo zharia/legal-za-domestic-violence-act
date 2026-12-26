@@ -107,3 +107,8 @@ The Form 41 and Form 42 field records now retain positive applicant and responde
 ## 26 December 2026 — Form 40 actual-recipient identifier validation
 
 The hand-service branch of the Form 40 event join now requires a positive actual-recipient identifier, rather than mere optional-value presence. The zero-placeholder negative regression prevents a syntactically present but invalid identity token from satisfying the join. The requirement remains conditional on hand service and does not impose an actual hand-recipient identity on electronic-only or non-service returns. Exact-head full CI passed on commit `9375e116714c7b663e3247fc3520af99db0dd0f1` (run [51982145701](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51982145701)), including the executable model inventory; see the completion ledger.
+
+
+## 26 December 2026 — Form 40 return-filer to filing-sender provenance
+
+The filing-event model now embeds the originating Form 40 event link. The filed return's service-event and return-event identities must match that Form 40 record, and the filing sender identity must match the Form 40 server identity. Negative regressions reject a substituted filer and a substituted sender. This makes the return filing a continuation of the actual return event rather than an independent record that merely repeats compatible-looking identifiers. Exact-head CI pending; see the completion ledger.
