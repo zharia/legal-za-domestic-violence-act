@@ -18167,6 +18167,13 @@ def regulation26ValidFurtherWarrantSource : Regulation26FurtherWarrantSourceEvid
     furtherWarrantDocumentIdentityInCourtRecord := 26011
     furtherWarrantArtifactIdentity := 26012
     furtherWarrantArtifactIdentityInCourtRecord := 26012
+    furtherWarrantArtifactIdentityInPoliceBundle := 26012
+    protectionOrderDocumentIdentity := 26017
+    protectionOrderDocumentIdentityInCourtRecord := 26017
+    protectionOrderDocumentIdentityInPoliceBundle := 26017
+    protectionOrderArtifactIdentity := 26018
+    protectionOrderArtifactIdentityInCourtRecord := 26018
+    protectionOrderArtifactIdentityInPoliceBundle := 26018
     furtherWarrantIdentity := 261
     furtherWarrantIdentityInRepository := 261
     furtherWarrantIdentityInRelevantInformation := 261
@@ -18199,12 +18206,17 @@ def regulation26ValidFurtherWarrantSource : Regulation26FurtherWarrantSourceEvid
     complainantNotificationDay := 20261224
     affidavitSourceOriginRecorded := True
     affidavitAuthenticityAssessmentRecorded := True
+    protectionOrderSourceOriginRecorded := True
+    protectionOrderAuthenticityAssessmentRecorded := True
     warrantSourceOriginRecorded := True
     warrantAuthenticityAssessmentRecorded := True
     repositoryCaptureSourceOriginRecorded := True
     policeSubmissionSourceOriginRecorded := True
     complainantNotificationSourceOriginRecorded := True
     affidavitArtifactMatchesClerkRecord := True
+    protectionOrderArtifactMatchesCourtRecord := True
+    protectionOrderArtifactMatchesPoliceBundle := True
+    furtherWarrantArtifactMatchesPoliceBundle := True
     warrantArtifactMatchesCourtRecord := True
     repositoryCaptureMatchesWarrant := True
     relevantInformationMatchesWarrant := True
@@ -18214,6 +18226,42 @@ def regulation26ValidFurtherWarrantSource : Regulation26FurtherWarrantSourceEvid
 example : Regulation26FurtherWarrantSourceEvidenceLinked
     regulation26ValidFurtherWarrantJoin
     regulation26ValidFurtherWarrantSource := by
+  simp [Regulation26FurtherWarrantSourceEvidenceLinked,
+    Regulation26FurtherWarrantJoinCompliant,
+    Regulation26FurtherWarrantIdentityLinked, Regulation26Compliant,
+    regulation26ValidFurtherWarrantJoin, regulation26ValidFurtherWarrant,
+    regulation26ValidFurtherWarrantSource]
+
+/-- The protection-order copy in the police bundle is a separate
+artifact and cannot be substituted while retaining the same legal order. -/
+example : ¬ Regulation26FurtherWarrantSourceEvidenceLinked
+    regulation26ValidFurtherWarrantJoin
+    { regulation26ValidFurtherWarrantSource with
+      protectionOrderArtifactIdentityInPoliceBundle := 999 } := by
+  simp [Regulation26FurtherWarrantSourceEvidenceLinked,
+    Regulation26FurtherWarrantJoinCompliant,
+    Regulation26FurtherWarrantIdentityLinked, Regulation26Compliant,
+    regulation26ValidFurtherWarrantJoin, regulation26ValidFurtherWarrant,
+    regulation26ValidFurtherWarrantSource]
+
+/-- The protection-order source document is independently tied to the
+court record and the police bundle. -/
+example : ¬ Regulation26FurtherWarrantSourceEvidenceLinked
+    regulation26ValidFurtherWarrantJoin
+    { regulation26ValidFurtherWarrantSource with
+      protectionOrderDocumentIdentityInPoliceBundle := 999 } := by
+  simp [Regulation26FurtherWarrantSourceEvidenceLinked,
+    Regulation26FurtherWarrantJoinCompliant,
+    Regulation26FurtherWarrantIdentityLinked, Regulation26Compliant,
+    regulation26ValidFurtherWarrantJoin, regulation26ValidFurtherWarrant,
+    regulation26ValidFurtherWarrantSource]
+
+/-- The further-warrant artifact in the police bundle must match the
+court-record artifact, not merely the warrant's logical identity. -/
+example : ¬ Regulation26FurtherWarrantSourceEvidenceLinked
+    regulation26ValidFurtherWarrantJoin
+    { regulation26ValidFurtherWarrantSource with
+      furtherWarrantArtifactIdentityInPoliceBundle := 999 } := by
   simp [Regulation26FurtherWarrantSourceEvidenceLinked,
     Regulation26FurtherWarrantJoinCompliant,
     Regulation26FurtherWarrantIdentityLinked, Regulation26Compliant,
