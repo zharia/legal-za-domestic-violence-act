@@ -18026,6 +18026,8 @@ example (kind : Regulation9DocumentKind) :
 example :
     Regulation9Compliant
       { documentKind := .applicationAndSupportingAffidavit
+      clerkIdentity := 900
+      actorIsClerkOfCourt := True
         caseOrUniqueReference := "DVA-2026-BASE"
         relatedSafetyMonitoringNoticeIdentity := none
         scannedOrConvertedToRepositoryCompatibleFormat := True
@@ -28805,6 +28807,8 @@ one case/unique reference for both the application and the notice. -/
 def regulation9To10ValidRepositoryJoin : Regulation9To10RepositoryJoin :=
   { applicationCapture := {
       documentKind := .safetyMonitoringApplication
+      clerkIdentity := 900
+      actorIsClerkOfCourt := True
       caseOrUniqueReference := "DVA-2026-001"
       relatedSafetyMonitoringNoticeIdentity := some 300
       scannedOrConvertedToRepositoryCompatibleFormat := True
@@ -28818,6 +28822,8 @@ def regulation9To10ValidRepositoryJoin : Regulation9To10RepositoryJoin :=
     }
     noticeCapture := {
       documentKind := .safetyMonitoringNotice
+      clerkIdentity := 900
+      actorIsClerkOfCourt := True
       caseOrUniqueReference := "DVA-2026-001"
       relatedSafetyMonitoringNoticeIdentity := some 300
       scannedOrConvertedToRepositoryCompatibleFormat := True
@@ -28831,6 +28837,8 @@ def regulation9To10ValidRepositoryJoin : Regulation9To10RepositoryJoin :=
     }
     respondentReturnCapture := {
       documentKind := .safetyMonitoringReturnOnRespondent
+      clerkIdentity := 900
+      actorIsClerkOfCourt := True
       caseOrUniqueReference := "DVA-2026-001"
       relatedSafetyMonitoringNoticeIdentity := some 300
       scannedOrConvertedToRepositoryCompatibleFormat := True
@@ -28844,6 +28852,8 @@ def regulation9To10ValidRepositoryJoin : Regulation9To10RepositoryJoin :=
     }
     stationCommanderReturnCapture := {
       documentKind := .safetyMonitoringReturnOnStationCommander
+      clerkIdentity := 900
+      actorIsClerkOfCourt := True
       caseOrUniqueReference := "DVA-2026-001"
       relatedSafetyMonitoringNoticeIdentity := some 300
       scannedOrConvertedToRepositoryCompatibleFormat := True
