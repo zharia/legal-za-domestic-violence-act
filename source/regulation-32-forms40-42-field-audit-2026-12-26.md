@@ -185,3 +185,8 @@ Regression cases reject a different Form 40 service event, a different document,
 ### 26 December 2026 — Regulation 32(14)–(15): Form 41 trigger and provenance
 
 The Form 41 request is now explicitly conditional on the Regulation 32(14) branch: the person intended to be served cannot be served by any of the means provided in Regulation 32, and the clerk has recorded the linked non-service return/notice workflow. The request event must embed that exact Form 40 return, match its service-event identity and retain the same intended recipient. Regression coverage rejects a mere failed hand-service attempt without the inability-to-serve condition and rejects a parallel Form 40 return with a reused event identifier. The Form 41 likely-success reasons remain required where an alternative manner is proposed. The court's discretion under Regulation 32(15) and the substantive merits of the reasons are not mechanically decided by this predicate.
+
+
+### 26 December 2026 — Regulation 32(15)–(16): Form 41 to Form 42 continuity
+
+The alternative-service workflow now joins the Form 41 request to the corresponding Form 42 court decision. It requires the decision to use the same request event, originating failed-service event and intended recipient as the request trigger. The trigger itself is joined to the precise Form 40 non-service return and Regulation 32(14) inability-to-serve condition. Both grant and refusal outcomes remain modelled; the court's decision is not inferred from the request or its stated reasons. Regressions reject a detached request event and substituted service event.
