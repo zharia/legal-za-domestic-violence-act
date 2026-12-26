@@ -7993,7 +7993,7 @@ example :
             form6AApplicationIdentity := 42
             application :=
               { formCorrespondsSubstantiallyWithForm6 := True
-                 applicationSubmittedToClerk := True
+              applicationSubmittedToClerk := True
                 channel := .byHand
                 affidavitStatesUnderlyingFacts := True
                 affidavitStatesNatureOfOrder := True
@@ -17752,7 +17752,7 @@ example :
 example :
     Regulation5Compliant
       { reporterIsAdult := True
-        reportedPersonProtectedClass := some .child
+      reportedPersonProtectedClass := some .child
         knows := True
         reasonableGroundsAssessment := {
           basis := {
@@ -17775,7 +17775,7 @@ example :
 example :
     ¬ Regulation5Compliant
       { reporterIsAdult := True
-        reportedPersonProtectedClass := some .child
+      reportedPersonProtectedClass := some .child
         knows := True
         reasonableGroundsAssessment := {
           basis := {
@@ -17805,7 +17805,7 @@ example : ¬ Regulation4Compliant
           factsAvailableAtDecision := False
           relevantFactorsConsidered := False
           reasonsRecorded := False }
-        potentialComplainantProtectedClass := none
+          potentialComplainantProtectedClass := none
         reportPrepared := True
         reportSubmitted := True
         reportCorrespondsSubstantiallyWithForm2 := True
@@ -17819,7 +17819,7 @@ example : ¬ Regulation4Compliant
 person: the target must be a child, person with a disability or older person. -/
 example : ¬ Regulation5ReportingTrigger
     { reporterIsAdult := True
-      reportedPersonProtectedClass := none
+    reportedPersonProtectedClass := none
       knows := True
       reasonableGroundsAssessment := {
         basis := {
@@ -17867,7 +17867,7 @@ there is no reasonable-grounds belief or suspicion. -/
 example :
     Regulation5ReportingTrigger
       { reporterIsAdult := True
-        reportedPersonProtectedClass := some .child
+      reportedPersonProtectedClass := some .child
         knows := True
         reasonableGroundsAssessment := {
           basis := {
@@ -17892,7 +17892,7 @@ the adult reporter has neither knowledge nor their own reasonable grounds. -/
 example :
     ¬ Regulation5ReportingTrigger
       { reporterIsAdult := True
-        reportedPersonProtectedClass := some .child
+      reportedPersonProtectedClass := some .child
         knows := False
         reasonableGroundsAssessment := {
           basis := {
@@ -17928,7 +17928,7 @@ example :
 example :
     ¬ Regulation7Compliant
       { formCorrespondsSubstantiallyWithForm6 := True
-                 applicationSubmittedToClerk := True
+      applicationSubmittedToClerk := True
         channel := .onlinePortal
         affidavitStatesUnderlyingFacts := True
         affidavitStatesNatureOfOrder := True
@@ -17946,7 +17946,7 @@ example :
 example :
     Regulation7Compliant
       { formCorrespondsSubstantiallyWithForm6 := True
-                 applicationSubmittedToClerk := True
+      applicationSubmittedToClerk := True
         channel := .onlinePortal
         affidavitStatesUnderlyingFacts := True
         affidavitStatesNatureOfOrder := True
@@ -26497,7 +26497,7 @@ example :
             suspicionOnReasonableGrounds := False }
           functionaryIdentity := some 41
           reportPrepared := True
-        potentialComplainantProtectedClass := some .child
+          potentialComplainantProtectedClass := some .child
         reportSubmitted := True
           reportCorrespondsSubstantiallyWithForm2 := True
           reportSignedByFunctionary := True
@@ -26538,7 +26538,7 @@ example :
             suspicionOnReasonableGrounds := False }
           functionaryIdentity := some 41
           reportPrepared := True
-        potentialComplainantProtectedClass := some .child
+          potentialComplainantProtectedClass := some .child
         reportSubmitted := True
           reportCorrespondsSubstantiallyWithForm2 := True
           reportSignedByFunctionary := True
@@ -26577,7 +26577,7 @@ example :
             suspicionOnReasonableGrounds := False }
           functionaryIdentity := some 42
           reportPrepared := True
-        potentialComplainantProtectedClass := some .child
+          potentialComplainantProtectedClass := some .child
         reportSubmitted := True
           reportCorrespondsSubstantiallyWithForm2 := True
           reportSignedByFunctionary := True
@@ -28556,7 +28556,7 @@ example : ¬ RegulationSocialMediaCompliant
 
 def regulation7TestBaseApplication : Regulation7Application :=
   { formCorrespondsSubstantiallyWithForm6 := True
-                 applicationSubmittedToClerk := True
+  applicationSubmittedToClerk := True
     channel := .byHand
     affidavitStatesUnderlyingFacts := True
     affidavitStatesNatureOfOrder := True
