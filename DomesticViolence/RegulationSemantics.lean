@@ -6463,4 +6463,106 @@ def Regulation21ProviderListSourceEvidenceLinked
     source.changedParticularsIdentity = none)
 
 
+
+/-! ## Regulation 32 — Form 40 prescribed return fields
+
+The shared Regulation 32 return predicate above captures the general statutory
+minimum. Form 40 additionally records the service actor, the document and
+reference, the destination/recipient, the applicable hand/electronic/non-service
+declaration, and the actor's execution particulars. These fields are conditional
+on the declaration actually made; this avoids demanding an electronic report
+for hand service or a hand recipient for a non-service return. -/
+
+structure Regulation32Form40 where
+  applicationNumber : Nat
+  directionNumberRecorded : Prop
+  handServiceDeclared : Prop
+  electronicSendingDeclared : Prop
+  nonServiceDeclared : Prop
+  dateAndTimeRecorded : Prop
+  physicalServiceAddressRecorded : Prop
+  faxOrEmailDestinationRecorded : Prop
+  socialMediaDestinationRecorded : Prop
+  addressedPersonOrOrganisationRecorded : Prop
+  serverFullNameRecorded : Prop
+  serverIdentityNumberRecorded : Prop
+  serverDesignationRecorded : Prop
+  serverEmployerRecorded : Prop
+  serverEmployerAddressRecorded : Prop
+  handDocumentDescriptionRecorded : Prop
+  handDocumentReferenceRecorded : Prop
+  handDocumentDateRecorded : Prop
+  handRecipientNameRecorded : Prop
+  handRecipientAddressRecorded : Prop
+  respondentRefusalOccurred : Prop
+  refusalDispositionRecorded : Prop
+  electronicDocumentDescriptionRecorded : Prop
+  electronicDocumentReferenceRecorded : Prop
+  electronicDocumentDateRecorded : Prop
+  transmissionVerificationAttached : Prop
+  nonServiceReasonRecorded : Prop
+  declarationDateRecorded : Prop
+  serverSignatureRecorded : Prop
+  executionDesignationRecorded : Prop
+  forceOrPersalNumberRecorded : Prop
+
+def Regulation32Form40Compliant (f : Regulation32Form40) : Prop :=
+  0 < f.applicationNumber ∧
+  f.directionNumberRecorded ∧
+  (f.handServiceDeclared ∨ f.electronicSendingDeclared ∨
+    f.nonServiceDeclared) ∧
+  f.serverFullNameRecorded ∧
+  f.serverIdentityNumberRecorded ∧
+  f.serverDesignationRecorded ∧
+  f.serverEmployerRecorded ∧
+  f.serverEmployerAddressRecorded ∧
+  f.declarationDateRecorded ∧
+  f.serverSignatureRecorded ∧
+  f.executionDesignationRecorded ∧
+  f.forceOrPersalNumberRecorded ∧
+  (f.handServiceDeclared →
+    (f.dateAndTimeRecorded ∧
+     f.physicalServiceAddressRecorded ∧
+     f.addressedPersonOrOrganisationRecorded ∧
+     f.handDocumentDescriptionRecorded ∧
+     f.handDocumentReferenceRecorded ∧
+     f.handDocumentDateRecorded ∧
+     f.handRecipientNameRecorded ∧
+     f.handRecipientAddressRecorded ∧
+     (f.respondentRefusalOccurred → f.refusalDispositionRecorded))) ∧
+  (f.electronicSendingDeclared →
+    (f.dateAndTimeRecorded ∧
+     (f.faxOrEmailDestinationRecorded ∨ f.socialMediaDestinationRecorded) ∧
+     f.addressedPersonOrOrganisationRecorded ∧
+     f.electronicDocumentDescriptionRecorded ∧
+     f.electronicDocumentReferenceRecorded ∧
+     f.electronicDocumentDateRecorded ∧
+     f.transmissionVerificationAttached)) ∧
+  (f.nonServiceDeclared → f.nonServiceReasonRecorded)
+
+/-- A Form 40 is tied to the same service event and document as the underlying
+statutory service record. The numeric tokens are internal identity keys, not
+statutory form fields. -/
+structure Regulation32Form40EventLink where
+  serviceEventIdentity : Nat
+  returnEventIdentity : Nat
+  documentIdentity : Nat
+  returnDocumentIdentity : Nat
+  intendedRecipientIdentity : Nat
+  returnIntendedRecipientIdentity : Nat
+  actualRecipientIdentity : Option Nat
+  form : Regulation32Form40
+
+def Regulation32Form40EventLinkedCompliant
+    (j : Regulation32Form40EventLink) : Prop :=
+  Regulation32Form40Compliant j.form ∧
+  0 < j.serviceEventIdentity ∧
+  j.serviceEventIdentity = j.returnEventIdentity ∧
+  0 < j.documentIdentity ∧
+  j.documentIdentity = j.returnDocumentIdentity ∧
+  0 < j.intendedRecipientIdentity ∧
+  j.intendedRecipientIdentity = j.returnIntendedRecipientIdentity ∧
+  (j.form.handServiceDeclared →
+    j.actualRecipientIdentity.isSome)
+
 end DomesticViolenceAct
