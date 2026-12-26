@@ -30328,6 +30328,7 @@ def regulation19ValidProviderOutcome : Regulation19ProviderOutcome :=
       directionIdentity := 1701
       providerIdentity := 501
       requestedRelief := .extension
+      cancellationGround := none
       outcomeMarkedSuccessful := True
       outcomeMarkedUnsuccessful := False
       reasonsForUnsuccessfulOutcomeRecorded := False
