@@ -18443,6 +18443,54 @@ example (w : Regulation10SafetyMonitoringWorkflow)
   rcases hLinked with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hNotice⟩
   exact hMismatch hNotice
 
+
+
+/-! Regulation 10 Form 10: the expiry report must be filed with the court
+by the actor selected in the order, and a delegate must be authorised. -/
+
+example : Regulation10Form10OrderCompliant
+    regulation10ValidForm10Order := by
+  simp [Regulation10Form10OrderCompliant, regulation10ValidForm10Order,
+    RegulationDateOnOrAfter]
+
+example : Regulation10Form10OrderCompliant
+    { regulation10ValidForm10Order with
+      expiryReportActor := .delegate
+      expiryReportSubmitterIdentity := 123
+      delegateAuthorisedByStationCommander := True } := by
+  simp [Regulation10Form10OrderCompliant, regulation10ValidForm10Order,
+    RegulationDateOnOrAfter]
+
+/-- A station-commander report cannot be attributed to a different person. -/
+example : ¬ Regulation10Form10OrderCompliant
+    { regulation10ValidForm10Order with
+      expiryReportSubmitterIdentity := 123 } := by
+  simp [Regulation10Form10OrderCompliant, regulation10ValidForm10Order,
+    RegulationDateOnOrAfter]
+
+/-- A delegate cannot submit the expiry report without authorisation. -/
+example : ¬ Regulation10Form10OrderCompliant
+    { regulation10ValidForm10Order with
+      expiryReportActor := .delegate
+      expiryReportSubmitterIdentity := 123
+      delegateAuthorisedByStationCommander := False } := by
+  simp [Regulation10Form10OrderCompliant, regulation10ValidForm10Order,
+    RegulationDateOnOrAfter]
+
+/-- The expiry report must identify the court to which it is submitted. -/
+example : ¬ Regulation10Form10OrderCompliant
+    { regulation10ValidForm10Order with expiryReportCourtIdentity := 0 } := by
+  simp [Regulation10Form10OrderCompliant, regulation10ValidForm10Order,
+    RegulationDateOnOrAfter]
+
+/-- The 48-hour requirement is not satisfied by a report never submitted
+to the court. -/
+example : ¬ Regulation10Form10OrderCompliant
+    { regulation10ValidForm10Order with
+      expiryReportSubmittedToCourt := False } := by
+  simp [Regulation10Form10OrderCompliant, regulation10ValidForm10Order,
+    RegulationDateOnOrAfter]
+
 /-! ## R.3289 regulations 11–13: interim order and notice service -/
 
 example :
