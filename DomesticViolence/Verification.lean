@@ -14214,6 +14214,14 @@ example : ¬ Regulation32Form42OrderLinkedCompliant
     regulation32Form40EventFixture, regulation32Form40Fixture,
     regulation32Form41Fixture, regulation32Form42GrantFixture]
 
+
+/-- A hand-service return cannot use zero as a placeholder for the actual
+recipient's identity number. -/
+example : ¬ Regulation32Form40EventLinkedCompliant
+    { regulation32Form40EventFixture with actualRecipientIdentity := some 0 } := by
+  simp [Regulation32Form40EventLinkedCompliant, Regulation32Form40Compliant,
+    regulation32Form40EventFixture, regulation32Form40Fixture]
+
 end DomesticViolenceAct
 
 
