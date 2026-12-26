@@ -1730,3 +1730,6 @@ A new typed source layer now distinguishes Form 25 request source document/artif
 
 
 **Accepted:** the Regulation 20 Form 25/Form 26 source-provenance layer passed exact-head full CI `51872225535` at `e8d67319c598a97a5e921ea75a5f2232cf9a5e4c`. Form 25 request and Form 26 affidavit source documents/artifacts are distinct and bound to their court/service/capture/submission copies and common transaction. Form 24 now has its own parallel source-document/artifact provenance for the challenge form and its supporting affidavit; positive and negative artifact tests are at `f29b5adec4e60168273ec8d5413d5c21206f766d`, exact-head CI `51872513065` queued.
+
+
+**Accepted:** Form 24 challenge/affidavit source provenance passed exact-head full CI `51872513065` at `f29b5adec4e60168273ec8d5413d5c21206f766d`. New s 5B(1)(b) source provenance extends the direction/application source link with separate source documents and artifacts for the s 4 application, Form 16 direction and application affidavit, with record/capture copies and explicit source-origin/authenticity assessment fields. Negative substitutions for application and direction artifacts are added at `996b4fe8a93afa09ae5a59d1b7ac4c89c1f29fce`; exact-head CI pending.
