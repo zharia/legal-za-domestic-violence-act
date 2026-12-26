@@ -8370,3 +8370,8 @@ The return-filing event previously linked to the service event and a generic "in
 ### Exact-head CI success — Form 40 server identity continuity — 26 December 2026
 
 The Form 40 server-to-return-filer identity join passed the complete workflow on commit `4817b2c075ee1c72395b214cda3ad7b49848b62a`: [run 51979924242](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51979924242). All stages passed, including model inventory. This verifies the server identity value in Form 40 equals the typed return-filer identity and that the actor remains within the Regulation 32(7) whitelist. The later return-filing-to-Form40/clerk-destination provenance join is separate and pending.
+
+
+### Regulation 32(14)–(15) — Form 41 request joined to Form 40 non-service return — 26 December 2026
+
+The Form 41 event link previously bound the request to a failed-service event number, application and intended recipient, but did not carry the actual Form 40 return event. Added the Form 40 event link as an explicit component of the Form 41 event link. Compliance now requires the Form 40 return itself to be complete, its service-event identity to match the failed-service event, and its intended recipient to match the Form 41 target. Added a positive end-to-end Form 40→Form 41 event proof and a negative mismatched-failed-service-event regression. This closes a provenance gap between the return that triggers the alternative-service process and the request that follows it. Commits: `7602aee511751356580012a8127f173841d35a79`, `95d7e371b19c477ef61e8ee735a819747c871cbc`. Exact-head CI pending.
