@@ -19139,7 +19139,9 @@ example : ¬ Regulation30Form38ContentComplete
   simp [Regulation30Form38ContentComplete, regulation30ValidForm38]
 
 example : ¬ Regulation30Form38ContentComplete
-    { regulation30ValidForm38 with recordsRespondentHomeAddress := False } := by
+    { regulation30ValidForm38 with
+      respondentHomeAddressAvailable := True
+      recordsRespondentHomeAddressWhenAvailable := False } := by
   simp [Regulation30Form38ContentComplete, regulation30ValidForm38]
 
 /-- Form 38 identifies the respondent named in the underlying protection
