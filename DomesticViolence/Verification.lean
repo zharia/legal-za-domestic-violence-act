@@ -35039,6 +35039,46 @@ example : Regulation23AlternativeServiceJoinCompliant
     regulation23ValidAlternativeNonServiceFacts,
     regulation23ValidInterimOrder, regulation11To32ValidInPersonJoin]
 
+/-- The Form 40 non-service event cannot describe a different
+document from the final order that the initial service attempt concerned. -/
+example : ¬ Regulation23AlternativeServiceJoinCompliant
+    { regulation23ValidRespondentAlternativeService with
+      initialServiceEvent := {
+        regulation23RespondentNonServiceAuthorityEvent with
+        documentIdentity := 231
+      } } := by
+  simp [Regulation23AlternativeServiceJoinCompliant,
+    Regulation23AlternativeServiceIdentityLinked,
+    Regulation23InitialForm40EventEvidenceCompliant,
+    Regulation23Compliant, Regulation32ReturnCompliant,
+    Regulation32NonServiceCompliant, LikelihoodAssessment.ServiceRequesterDetermined,
+    IsRegulation32HandServiceActor,
+    regulation23ValidRespondentAlternativeService,
+    regulation23RespondentNonServiceAuthorityEvent,
+    regulation23ValidAlternativeNonServiceReturn,
+    regulation23ValidAlternativeNonServiceFacts,
+    regulation23ValidInterimOrder, regulation11To32ValidInPersonJoin]
+
+/-- A bare Form 40 assertion without at least one concrete non-service
+attempt is insufficient for the Regulation 23 alternative-service path. -/
+example : ¬ Regulation23AlternativeServiceJoinCompliant
+    { regulation23ValidRespondentAlternativeService with
+      initialServiceEvent := {
+        regulation23RespondentNonServiceAuthorityEvent with
+        concreteAttemptCount := 0
+      } } := by
+  simp [Regulation23AlternativeServiceJoinCompliant,
+    Regulation23AlternativeServiceIdentityLinked,
+    Regulation23InitialForm40EventEvidenceCompliant,
+    Regulation23Compliant, Regulation32ReturnCompliant,
+    Regulation32NonServiceCompliant, LikelihoodAssessment.ServiceRequesterDetermined,
+    IsRegulation32HandServiceActor,
+    regulation23ValidRespondentAlternativeService,
+    regulation23RespondentNonServiceAuthorityEvent,
+    regulation23ValidAlternativeNonServiceReturn,
+    regulation23ValidAlternativeNonServiceFacts,
+    regulation23ValidInterimOrder, regulation11To32ValidInPersonJoin]
+
 def regulation23ValidRespondentAlternativeSource :
     Regulation23AlternativeServiceSourceEvidence :=
   { form40DocumentIdentity := 23040
