@@ -200,3 +200,8 @@ CI identified that the non-service routing fixture's embedded Form 40 service an
 ### Verification note — Regulation 32 event predicate ordering
 
 CI exposed proof-order friction in negative regressions after the Form 40 event was embedded into the non-service routing and return-filing links. The predicates now expose decisive identity equalities/inequalities before evaluating the complete embedded Form 40 compliance predicate. This is a proof-structure change only: the same requirements remain conjunctive. No statutory condition has been relaxed. Corrected exact-head verification pending.
+
+
+### Verification note — exact-head inventory correction
+
+The model inventory identified unresolved fixture/simplification dependencies rather than a missing statutory branch. The Form 40 non-service fixture now explicitly supplies the embedded filer/server/document/recipient identities; early filing tests no longer refer forward to the later routing fixture; and optional Regulation 34 source identities reduce under the simp set. The peace-officer return-filer regression now proves the contradiction from the actor membership condition without requesting a Decidable instance for arbitrary Prop fields. Corrected run: [51991843193](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51991843193), queued.
