@@ -39502,6 +39502,12 @@ def section5BFailureToFurnishRefusedExtensionOutcomeService :
   { section5BFailureToFurnishReg19ExtensionServiceJoin with
       outcome := {
         section5BFailureToFurnishReg19ExtensionServiceJoin.outcome with
+        form22Content := {
+          section5BFailureToFurnishReg19ExtensionServiceJoin.outcome.form22Content with
+          outcomeMarkedSuccessful := False
+          outcomeMarkedUnsuccessful := True
+          reasonsForUnsuccessfulOutcomeRecorded := True
+        }
         outcomeMarkedSuccessful := False
         outcomeMarkedUnsuccessful := True
         reasonsForUnsuccessfulOutcomeRecorded := True } }
@@ -39622,6 +39628,12 @@ def section5BFailureToFurnishReg19RefusedCancellationServiceJoin :
   { section5BFailureToFurnishReg19CancellationServiceJoin with
       outcome := {
         section5BFailureToFurnishReg19CancellationServiceJoin.outcome with
+        form22Content := {
+          section5BFailureToFurnishReg19CancellationServiceJoin.outcome.form22Content with
+          outcomeMarkedSuccessful := False
+          outcomeMarkedUnsuccessful := True
+          reasonsForUnsuccessfulOutcomeRecorded := True
+        }
         outcomeMarkedSuccessful := False
         outcomeMarkedUnsuccessful := True
         reasonsForUnsuccessfulOutcomeRecorded := True } }
@@ -39796,6 +39808,12 @@ outcome. A negative result without those reasons is not compliant. -/
 def section5BFailureToFurnishUnreasonedRefusalOutcome :
     Regulation19ProviderOutcome :=
   { section5BFailureToFurnishReg19ExtensionServiceJoin.outcome with
+      form22Content := {
+        section5BFailureToFurnishReg19ExtensionServiceJoin.outcome.form22Content with
+        outcomeMarkedSuccessful := False
+        outcomeMarkedUnsuccessful := True
+        reasonsForUnsuccessfulOutcomeRecorded := False
+      }
       outcomeMarkedSuccessful := False
       outcomeMarkedUnsuccessful := True
       reasonsForUnsuccessfulOutcomeRecorded := False }
