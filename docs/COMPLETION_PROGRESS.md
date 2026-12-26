@@ -8546,3 +8546,10 @@ The latest Regulation 32(1)/(4) and 32(13)–(14) source revisions remain subjec
 Added `Regulation32AlternativeServiceRequestTrigger`. A Form 41 request is now required to be linked to the same Form 40 non-service return and service event that records the clerk's Regulation 32(14) notice condition. The trigger requires that the person cannot be served by any of the means provided in Regulation 32; a failed hand-service attempt alone is insufficient. The Form 41 request's intended recipient must remain the same as the originating Form 40 event.
 
 Positive coverage and negative regressions reject a request made without the Regulation 32(14) inability-to-serve condition and a request attached to a parallel Form 40 return. The existing Form 41 predicate continues to require reasons for likely success where a proposed alternative manner is specified. This models the request trigger and record continuity; it does not decide whether the court ought to authorise the proposed method. Exact-head CI pending.
+
+
+## 26 December 2026 — Regulation 32(15)–(16) Form 41-to-Form 42 workflow
+
+Added `Regulation32AlternativeServiceDecisionWorkflow`. The workflow now carries the Form 41 request, already linked to the Regulation 32(14) inability-to-serve branch and its exact Form 40 return, through to the corresponding Form 42 court decision. The Form 42 link must reuse the same Form 41 event, failed-service event and intended recipient. Both authorised and refused outcomes remain representable; the model does not compel authorisation or replace the court's discretion.
+
+Positive coverage and negative regressions reject a detached Form 42 request event and a substituted originating service event. Exact-head CI pending.
