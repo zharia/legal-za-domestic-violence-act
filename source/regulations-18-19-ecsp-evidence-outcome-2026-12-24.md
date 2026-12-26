@@ -84,3 +84,8 @@ The Form 20 selected cancellation ground is now required to equal the ground sel
 ## Form 22 field-level outcome content refinement — 26 December 2026
 
 Form 22 is now represented by a typed content record with outcome, application, direction and provider identities; the extension/cancellation selection; mutually exclusive successful/unsuccessful selections; reasons where unsuccessful; the court-identified clerk and provider service destination; magistrate signature/date; and the clerk's identity, contact details, signature, Persal number, date and office stamp. The Form 22 outcome/application/direction/provider/clerk identities are joined to the Regulation 19 application and Regulation 32 service record. The unsuccessful-outcome regression now changes the typed Form 22 fields themselves, and a separate regression rejects omission of the clerk's Persal particulars. Exact-head CI pending.
+
+
+### Form 22 cancellation-ground continuity
+
+Form 22 now records the selected cancellation ground as a typed field. The Form 22 ground must equal the ground in the underlying Form 19 application. A positive cancellation path and a negative mismatched-ground path are both represented in the Regulation 19–32 joined regressions. The extension branch requires no cancellation ground. Exact-head CI pending.
