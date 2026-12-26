@@ -8061,3 +8061,8 @@ A source-to-model review of Regulation 8(1)–(3) found that the procedural duti
 ### Regulation 9 — designated clerk identity for repository capture — 26 December 2026
 
 Regulation 9(1) assigns capture of the prescribed 19 document classes to the clerk of the court. The capture predicate already covered document-kind completeness, conversion, case/unique reference, party/legal-practitioner metadata, applicable return date and prompt upload, but did not identify the designated actor. Added a positive clerk identity and explicit clerk-of-court qualification to `Regulation9Capture`, required by `Regulation9Compliant`, with projection theorems for both requirements. Source record updated: [Regulations 9–10 case-reference integration](../source/regulation-9-10-case-reference-integration-2026-12-24.md). Exact-head CI pending.
+
+
+### Exact-head verification — Regulation 8 clerk identity — 26 December 2026
+
+The Regulation 8 designated-clerk refinement and its complainant/representative, non-clerk and portal-confirmation regressions passed the full pinned workflow on commit `3c7eb02f0fd9f1dbbdef5da1e4416d140f5b71`: run [51950352160](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51950352160) completed successfully, including the Lean build and executable model inventory.
