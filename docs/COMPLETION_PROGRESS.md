@@ -7692,3 +7692,8 @@ A further negative regression now explicitly rejects a Form 22 unsuccessful outc
 ### Refused-cancellation proof refinement — 26 December 2026
 
 Exact-head runs `51870821616` and `51870923466` still failed in the refused-cancellation source theorem. The remaining goal was not a semantic defect in Regulation 19; the final simplification omitted the specific refused-cancellation join definition, leaving its requested-relief and unsuccessful/successful outcome fields opaque. Added the missing unfolding at code head `76e2412b31caf4f2e5ae22130c2b435ad13198c5`. Exact-head CI pending. The negative Regulation 19 reasons test is retained.
+
+
+### s 5B(11)(a) response-clock consequence — 26 December 2026
+
+Added two direct semantic regressions in `Section5BServiceTiming.lean`: (1) an ungranted/refused extension cannot satisfy the service-linked extension predicate; and (2) after more than five ordinary court days from completed service, non-furnishing with no court cancellation satisfies the failure predicate where no extension was granted. The proof derives the failure branch from the actual grant flag; filing an application is not treated as a grant. Code head `188fe55f5f34444937432232938e3929a5f5a2c9`; exact-head full CI `51871488544` queued.
