@@ -92,3 +92,8 @@ Form 22 now records the selected cancellation ground as a typed field. The Form 
 
 
 Form 22's provider contact block also explicitly requires the provider fax, email, telephone and physical address particulars, in addition to the service destination used by the directed clerk.
+
+
+### Form 21 submission deadline as an actual timestamp
+
+The Form 20 deadline is recorded as a date and time. The Form 21 submission event now records its actual filing date and time, and Regulation 18 compliance compares the two timestamps directly (including the inclusive deadline minute). The legacy deadline-compliance proposition remains as an evidence assertion, but it cannot override a timestamp that is later than the Form 20 deadline. A negative regression rejects a filing one minute after the specified deadline.
