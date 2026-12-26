@@ -1742,3 +1742,6 @@ The Form 24 and Form 25/Form 26 source-document layers are now explicitly compos
 
 
 **Accepted:** s 5B(1)(b) application/direction source provenance passed exact-head full CI `51873023892` at `8494663a16d2355225cd18d23d0ade8689e6481b`, including full Lean build and executable inventory. The Form 16 instrument identity is distinct from its source artifact identity; source documents/artifacts for the s 4 application, direction and application affidavit are independently linked. Composite Form 24/Form 25/26 affidavit source links are now the next verification gate (`51873233200`).
+
+
+**Accepted:** the composite s 5B(11)(b) Form 24 and Form 25/Form 26 documentary source links passed exact-head full CI `51873233200` at `ee76a47f2b419e78ef37ea2c841fe502f72fd5a3`. The offence-side affidavit/deponent route and documentary artifact packet are now consumed together through the same Regulation 20 join. A further hardening increment adds nonzero transaction identities and negative source-document/deponent substitutions across Forms 24–26; code head `705d4027d8c46bf7d17bb4e2f838625ffc82f0e8`, exact-head CI pending.
