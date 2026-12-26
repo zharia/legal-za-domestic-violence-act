@@ -8476,3 +8476,10 @@ The retained-artifact model's first Lean-only attempt failed because the hand/el
 ### Exact-head CI success — Regulation 32 retained evidence artifact identities — 26 December 2026
 
 The retained-evidence artifact model and its source-event provenance regressions passed full CI on commit `04ae99c857f224809ca63693b872f04cb0cd47d7`: [run 51983315496](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51983315496). The complete Lean/source-model commit passed on [run 51983348413](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51983348413), and the subsequent source-audit update passed on [run 51983366109](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51983366109). All runs completed the pinned Lean build, proof-hole checks and executable model inventory. The earlier failed attempt is retained above as a fixture omission and was corrected before the accepted exact-head verification.
+
+
+### Regulation 32(9) — minute-precise 24-hour return-filing deadline — 26 December 2026
+
+The existing event-relative filing predicate used an hour serial and an inclusive `+24` bound. That representation could not distinguish a filing exactly 24 hours after service from one that was late by less than an hour if times were rounded. Replaced the time fields with minute-resolution serials and enforce the inclusive `+1440` minute boundary. Updated fixtures to place the electronic filing exactly at the 24-hour boundary and added explicit rejection of a filing one minute late and of a filing timestamp preceding the service/attempt. This is a precision improvement to the statutory deadline model, not a change to the legal period.
+
+Lean change: `57818b4056b848600a39ae04de9810c516f06520`; regression change: `a7a0da56e323668a809c8971a1b09b3c5cc1ed49`. Exact-head CI pending.
