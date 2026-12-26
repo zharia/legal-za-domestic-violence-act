@@ -1970,3 +1970,13 @@ Strengthened the Regulation 33 documentary source predicate. The notice and appe
 ## 27 December 2026 — Regulation 33 finite register completeness
 
 Extended the model beyond a single illustrative appeal/review row. Added `Regulation33RegisterCollection` and a collection-level compliance predicate requiring a non-empty finite register, compliance of every entry, one consistent clerk-maintainer identity across all entries, and uniqueness of notice identities. Regressions accept a valid singleton collection and reject duplicate notice entries, an empty register, and an entry belonging to a different clerk. This closes the previously identified gap between a compliant sample record and collection-wide completeness for an explicitly represented finite register. The source-evidence predicate remains record-level and is applied per entry; the model does not claim to ingest or validate an external production register automatically. Exact-head CI pending.
+
+
+### Regulation 33 finite register collection accepted — 27 December 2026
+
+The collection-level Regulation 33 model, including non-empty finite register, per-entry compliance, common clerk ownership and unique notice identity, passed pinned Lean build, proof-hole scan and executable model inventory at code head `8dab147ef8feee3386d16bf2ad906e77a07f547f` in [CI run 52016394832](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52016394832).
+
+
+## 27 December 2026 — Regulation 34 conditional State-payment order provenance
+
+Tightened the discretionary State-payment branch. A canonical court-order identity is now required if, and only if, a Regulation 34(1) financial-assistance order is made; a no-order decision cannot carry a phantom order identity. Source evidence for an actual order requires three distinct artifacts for the court order, service-cost evidence and means proof. Where no order is made, all order-specific document/artifact/court-record identities and order authenticity/match assertions must be absent/false. Added negative regressions for reusing the cost-evidence artifact as the court-order artifact, orphan court-order artifact on the no-order branch, and a court-order identity on a no-order decision. Existing positive order and no-order fixtures remain the control cases. This does not turn the discretionary power into a duty, nor does it require cost/means evidence to be absent merely because the court declines an order. Exact-head CI pending.
