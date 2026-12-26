@@ -7967,3 +7967,8 @@ The identity-bound non-service routing and immediate-notice record passed the fu
 ### Regulation 32(17) — amended-document system-record join — 26 December 2026
 
 Added `Regulation32AmendedDocumentEvent` to bind each amended document to its originating service event and document identity. The predicate reflects the two distinct duties in the Gazette: under 32(17)(b), every amended document must be captured, ICMS information updated and relevant integrated-repository information updated; under 32(17)(a), an amended document listed in Regulation 9(1) must additionally be captured on the integrated electronic repository. Added positive regressions for listed and unlisted amendments and negative regressions for missing repository update and missing capture of a Regulation 9(1)-listed document. Exact-head CI is pending.
+
+
+### Exact-head verification — corrected Regulation 32(1) actor list — 26 December 2026
+
+The corrected statutory actor list and removal of the erroneous SAPS-member test passed the full CI workflow on commit `010f8241b30a3130473bfcf04f8eb02d521e168c`: run [51941513513](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51941513513) completed successfully, including model inventory. This supersedes the earlier successful run for the incorrect actor interpretation. The model now matches the official wording: clerk of the court, sheriff or peace officer; the separate police-assistance rule remains separately represented.
