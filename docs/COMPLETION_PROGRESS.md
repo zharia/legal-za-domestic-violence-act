@@ -8603,3 +8603,8 @@ Removed an unnecessary exclusivity condition that had rejected a Form 40 record 
 ### CI fixture reconciliation — Regulation 32(13) actor and Regulation 36 conditional branch
 
 The positive Regulation 32(13)(a) SAPS rerouting regression now changes both the failed-service actor and the actor on the embedded Form 40 return; this respects the explicit same-actor provenance invariant rather than treating the two records independently. The Regulation 32(13)(c) × 32(17) amended-document capture join regressions now expand the underlying Form 40 event and concrete-attempt predicates. The Regulation 36 conditional non-corresponding-provision test is retained with its documentation comment correctly attached. Exact-head model inventory is pending on runs 51992492688 and 51992532375.
+
+
+## Exact-head verification — 26 December 2026
+
+The integrated Regulation 32/33/34/36/37 increment, including the Form 40 event joins, Form 41→Form 42 workflow, positive optional identities and conditional transitional/commencement records, passed the full `Lean formalisation` workflow on commit `75f7a09b9afb7975fdabc2cb42d36f502dc356f3`. Run [51992532375](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51992532375) passed all stages: pinned Lean toolchain, whitespace check, proof-hole/admitted-proof scan, formalisation build and executable model inventory. Earlier failed runs are retained above and their fixture/proof issues corrected; they are not counted as successful verification. Documentation-only commits followed the verified code commit; their own CI runs are pending.
