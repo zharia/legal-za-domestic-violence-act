@@ -7778,3 +7778,8 @@ Added `Regulation24Subreg45CaptureTiming` and `Regulation24Subreg45CaptureTiming
 
 
 **Accepted timing layer:** exact-head full CI [51916537832](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51916537832) passed for `f77217e008d8b90141e068311f37fe7afb11190e`, including Lean build and executable inventory. A further integration now composes the conditional timing rule with optional Form 40/41/42 source provenance: where subregulation (3) service occurred, a source packet is required; where it did not, the source packet may be absent (or may exist, since capture is not prohibited). Positive partial-service, positive total-non-service and negative missing-source tests added. Latest code head `74b74a1b9dd97ce35c3e5afd8279c49aa6d1cb85`; exact-head CI run `51916912243` queued.
+
+
+### Regulation 24 base-predicate correction — capture no longer unconditional
+
+The follow-through audit found that the original `Regulation24Compliant` predicate still required Forms 40/41 to be captured whenever the clerk could not serve one or both parties. That silently collapsed subregulation (4)'s form-completion trigger into subregulation (5)'s separate post-service capture trigger. Removed the capture field from `Regulation24ExtendedDateNotice` and removed that unconditional conjunct from `Regulation24Compliant`. The subregulation (4) predicate now requires Forms 40/41 completion and court approach; capture/recording is handled by `Regulation24Subreg45CaptureTimingCompliant` and the optional source-packet composition. Replaced the old blanket missing-capture rejection with the conditional timing negative test. Exact-head CI is pending for current head `3a9caa80f3a1da64774aec922fcc580f4e1e395a` (run `51918316317`).
