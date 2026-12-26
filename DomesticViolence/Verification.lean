@@ -13453,11 +13453,12 @@ def regulation32Form40EventFixture : Regulation32Form40EventLink :=
     form := regulation32Form40Fixture }
 
 example : Regulation32Form40Compliant regulation32Form40Fixture := by
-  decide
+  simp [Regulation32Form40Compliant, regulation32Form40Fixture]
 
 example : Regulation32Form40EventLinkedCompliant
     regulation32Form40EventFixture := by
-  decide
+  simp [Regulation32Form40EventLinkedCompliant, Regulation32Form40Compliant,
+    regulation32Form40EventFixture, regulation32Form40Fixture]
 
 /-- Form 40 must record what was done when the respondent refused the
 hand-served document. -/
@@ -13465,7 +13466,7 @@ example : ¬ Regulation32Form40Compliant
     { regulation32Form40Fixture with
       respondentRefusalOccurred := True
       refusalDispositionRecorded := False } := by
-  decide
+  simp [Regulation32Form40Compliant, regulation32Form40Fixture]
 
 /-- Electronic sending requires the transmission-verification report. -/
 example : ¬ Regulation32Form40Compliant
@@ -13473,18 +13474,20 @@ example : ¬ Regulation32Form40Compliant
       handServiceDeclared := False
       electronicSendingDeclared := True
       transmissionVerificationAttached := False } := by
-  decide
+  simp [Regulation32Form40Compliant, regulation32Form40Fixture]
 
 /-- The Form 40 return cannot be detached from its originating service event. -/
 example : ¬ Regulation32Form40EventLinkedCompliant
     { regulation32Form40EventFixture with returnEventIdentity := 11 } := by
-  decide
+  simp [Regulation32Form40EventLinkedCompliant, Regulation32Form40Compliant,
+    regulation32Form40EventFixture, regulation32Form40Fixture]
 
 /-- The Form 40 return must refer to the same intended recipient. -/
 example : ¬ Regulation32Form40EventLinkedCompliant
     { regulation32Form40EventFixture with
       returnIntendedRecipientIdentity := 31 } := by
-  decide
+  simp [Regulation32Form40EventLinkedCompliant, Regulation32Form40Compliant,
+    regulation32Form40EventFixture, regulation32Form40Fixture]
 
 
 /-! Regulation 32 / Forms 41–42: requester, target and court-order regressions. -/
@@ -13538,24 +13541,27 @@ def regulation32Form42LinkFixture : Regulation32Form42OrderLink :=
     order := regulation32Form42GrantFixture }
 
 example : Regulation32Form41Compliant regulation32Form41Fixture := by
-  decide
+  simp [Regulation32Form41Compliant, regulation32Form41Fixture]
 
 example : Regulation32Form42Compliant regulation32Form42GrantFixture := by
-  decide
+  simp [Regulation32Form42Compliant, regulation32Form42GrantFixture]
 
 example : Regulation32Form42Compliant regulation32Form42RefusalFixture := by
-  decide
+  simp [Regulation32Form42Compliant, regulation32Form42RefusalFixture,
+    regulation32Form42GrantFixture]
 
 example : Regulation32Form42OrderLinkedCompliant
     regulation32Form42LinkFixture := by
-  decide
+  simp [Regulation32Form42OrderLinkedCompliant, Regulation32Form41Compliant,
+    Regulation32Form42Compliant, regulation32Form42LinkFixture,
+    regulation32Form41Fixture, regulation32Form42GrantFixture]
 
 /-- A Form 41 without reasons why the proposed manner is likely to succeed
 is incomplete. -/
 example : ¬ Regulation32Form41Compliant
     { regulation32Form41Fixture with
       likelySuccessReasonsRecorded := False } := by
-  decide
+  simp [Regulation32Form41Compliant, regulation32Form41Fixture]
 
 /-- A Form 41 must identify the same person as the failed service event. -/
 example : ¬ Regulation32Form41EventLinkedCompliant
@@ -13565,25 +13571,29 @@ example : ¬ Regulation32Form41EventLinkedCompliant
       intendedRecipientIdentity := 60
       formPersonToBeServedIdentity := 61
       form := regulation32Form41Fixture } := by
-  decide
+  simp [Regulation32Form41EventLinkedCompliant, Regulation32Form41Compliant,
+    regulation32Form41Fixture]
 
 /-- A grant without concrete authorised terms is not a complete Form 42. -/
 example : ¬ Regulation32Form42Compliant
     { regulation32Form42GrantFixture with
       authorisedMannerIdentity := none } := by
-  decide
+  simp [Regulation32Form42Compliant, regulation32Form42GrantFixture]
 
 /-- A refusal must not be represented as if it authorised a service method. -/
 example : ¬ Regulation32Form42Compliant
     { regulation32Form42RefusalFixture with
       authorisedMannerIdentity := some 71 } := by
-  decide
+  simp [Regulation32Form42Compliant, regulation32Form42RefusalFixture,
+    regulation32Form42GrantFixture]
 
 /-- The order must remain attached to the application and intended respondent
 identified in the Form 41 request. -/
 example : ¬ Regulation32Form42OrderLinkedCompliant
     { regulation32Form42LinkFixture with orderApplicationNumber := 8 } := by
-  decide
+  simp [Regulation32Form42OrderLinkedCompliant, Regulation32Form41Compliant,
+    Regulation32Form42Compliant, regulation32Form42LinkFixture,
+    regulation32Form41Fixture, regulation32Form42GrantFixture]
 
 
 /-! Regulation 32(9)–(12): filing channel, deadline and evidence retention. -/
