@@ -215,6 +215,7 @@ structure Regulation4FunctionaryReport where
   /-- Correlation token for the functionary who makes the regulation 4 report. -/
   functionaryIdentity : Option Nat := none
   reportPrepared : Prop
+  reportSubmitted : Prop
   reportCorrespondsSubstantiallyWithForm2 : Prop
   reportSignedByFunctionary : Prop
   recipient : RegulationRecipient
@@ -225,7 +226,8 @@ def Regulation4ReportingTrigger (r : Regulation4FunctionaryReport) : Prop :=
 
 def Regulation4Compliant (r : Regulation4FunctionaryReport) : Prop :=
   Regulation4ReportingTrigger r →
-    (r.reportPrepared ∧ r.reportCorrespondsSubstantiallyWithForm2 ∧
+    (r.reportPrepared ∧ r.reportSubmitted ∧
+     r.reportCorrespondsSubstantiallyWithForm2 ∧
      r.reportSignedByFunctionary ∧ r.channel ≠ .onlinePortal)
 
 /-- The functionary who makes the regulation 4(1) assessment/report must
