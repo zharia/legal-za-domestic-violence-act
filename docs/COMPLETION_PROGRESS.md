@@ -8218,3 +8218,8 @@ Form 22 now explicitly records a typed cancellation ground. The Regulation 19–
 ### CI correction — Section 5B Form 22 outcome variants — 26 December 2026
 
 The first Form 22 field-level run exposed four Section 5B composite fixtures that changed only the outer outcome record while leaving the nested typed Form 22 content unchanged. This was especially material for cancellation: the Form 22 content must carry the same cancellation ground as the underlying Form 19. Updated the cancellation service fixture to carry the matching cancellation ground, and updated extension-refusal, cancellation-refusal and unreasoned-refusal fixtures so their nested Form 22 success/unsuccessful/reasons fields agree with the outer outcome. The tests now exercise the actual typed fields rather than failing merely because the two representations disagree. Corrected in commit `d41ca054a726da900e25eb222f7baf5f82e3106a`; exact-head CI pending.
+
+
+### Form 22 provider contact field completion — 26 December 2026
+
+A final Form 22 field check against the Gazette form added the provider's complete fax, email, telephone and physical-address contact block as a required typed field, distinct from the service fax/email destination used by the directed clerk. The fixture now records both. Exact-head CI pending.
