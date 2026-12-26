@@ -2003,3 +2003,12 @@ Regulation 36 now has a documentary correspondence-assessment model linking the 
 ## 27 December 2026 — Regulation 37 commencement source provenance
 
 Added `Regulation37CommencementSourceEvidence` and its linked predicate. The commencement event is now tied to distinct Gazette instrument document/artifact identities, Gazette 48428, notice R.3289, publication date 14 April 2023, an official source locator, source-origin/authenticity assertions and a recorded commencement entry. Positive and negative regressions cover a complete source packet, substituted Gazette number, missing source locator and absent authenticity assessment. This makes source provenance explicit; it does not independently authenticate the Gazette or determine commencement beyond the enacted publication rule. Exact-head CI pending.
+
+
+## Section 4A(8)-(9) notice-service identity and artifact continuity — 27 December 2026
+
+The earlier Section 4A lifecycle model checked that an issued notice was served on the respondent and station commander in the prescribed manner, that the confidential annexure was not disclosed to the respondent, and that the clerk notified the complainant and forwarded a certified copy. It did not yet join those outcomes to the same identified notice and the three separate delivery artifacts.
+
+Added `Section4ANoticeServiceIdentityEvidence` and `Section4ANoticeServiceIdentityEvidenceLinked` in `Application.lean`. The link requires the notice identity and its document/artifact identity; separate respondent and station-commander service-event/artifact identities; recipient identity continuity for each service record; a separately identified complainant forwarding event and certified-copy artifact; clerk identity continuity; and a positive annexure identity/artifact with an explicit non-disclosure condition. The notice's complainant/respondent identities must match the service packet, and the respondent/station-commander served-document identities and complainant-forwarded certified-copy document must all identify the same notice document. The existing issuance, service and clerk-administration compliance predicates remain independently required.
+
+Positive and negative regressions cover a coherent packet, substituted notice identity, substituted station-commander recipient, substituted complainant copy recipient and disclosure of the confidential annexure. This increment adds identity/artifact continuity; it does not prove that service or forwarding occurred in the external world. Exact-head CI pending.
