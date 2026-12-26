@@ -8198,3 +8198,8 @@ The Form 20/Form 21 identities are joined across the same request, application, 
 ### Regulation 18 — Form 20/Form 19 cancellation-ground continuity — 26 December 2026
 
 The Form 20 content's selected cancellation ground is now explicitly equal to the ground selected in the underlying Form 19 application. Added a negative joined-workflow regression in which both forms select cancellation but identify different grounds; the Regulation 18–32 join rejects the mismatch. This prevents a court request for additional evidence from silently changing the basis of the provider's underlying cancellation application. Exact-head CI pending. Commits `18d56d193757` and `fe9876a6ea61`.
+
+
+### Regulation 19 — Form 22 field-level outcome and clerk particulars — 26 December 2026
+
+Added a typed Form 22 content record for application/direction/provider/outcome identities, selected relief, mutually exclusive successful/unsuccessful outcomes, conditional reasons, court-identified clerk and provider destination, magistrate signature/date, and clerk identity/contact/signature/Persal/date/office-stamp particulars. The record is bound to the Regulation 19 application and Regulation 32 service join. The unsuccessful-outcome regression now alters the typed Form 22 content, and a separate negative regression rejects missing clerk Persal particulars. Exact-head CI pending; commits `3c66218c75da`, `7474075cb66f`, `2dd3551574a7`, `5c9a8da7c246`, `1062c47b32a7`, `85c343abf543`.
