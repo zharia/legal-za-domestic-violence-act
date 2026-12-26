@@ -72,6 +72,10 @@ The Gazette's Regulation 6(3) cross-reference to the notice “referred to in su
 
 Regulation 7(1) requires the completed Form 6 to be submitted to the clerk in person, electronically or through the online portal. The prior model recorded the channel but not the fact of submission. Added `applicationSubmittedToClerk` as an independent requirement; the versioned Form 6A path inherits it through `Regulation7Compliant`. Added a negative regression for a completed application that was never submitted. The representative-application and s 4(3)(b) consent branches are unchanged. See `source/regulation-7-form6-submission-reconciliation-2026-12-26.md`.
 
+## Regulation 8 — designated clerk actor in pre-application information process (26 December 2026)
+
+The Regulation 8 procedure already represented the Form 8 handover, reading assistance, inquiries, requested explanation, written confirmation, ICMS/court-file capture, multilingual portal availability and portal confirmation. The model did not separately encode that the duties are assigned to the clerk of the court. Added clerk identity and clerk-office qualification, required when the pre-application trigger applies, with a negative regression for a non-clerk actor. The s 4(3) extension and portal confirmation condition remain intact. See `source/regulation-8-clerk-identity-reconciliation-2026-12-26.md`.
+
 ## Regulations 9–10 — additional substantive model
 
 Regulation 9(1)(a)–(s) is now represented by a closed 19-constructor document-kind type, with a completeness theorem proving every constructor appears in the inventory. Each capture record requires scan/conversion to a repository-compatible format, upload under a case/unique reference, party names, identity numbers and dates of birth, legal-practitioner particulars, return date when applicable, and upload as soon as possible after submission/filing. This does not deem the integrated repository operational or s 6A commenced; those remain separate status/evidence gates.
