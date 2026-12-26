@@ -119,7 +119,7 @@ The negative suite also mutates the server and service-event identities inside t
 
 ## 26 December 2026 — Form 41 requester-capacity identity consistency
 
-Form 41's requester capacity is now checked against the positive applicant/respondent identity values. A complainant requester must match the applicant; a respondent requester must match the respondent; a person acting for the complainant must have a distinct requester identity. Clerk capacity remains separately represented without assuming that the clerk is one of the parties. Negative regressions cover each mismatch. Exact-head CI pending.
+Form 41's requester capacity is now checked against the positive applicant/respondent identity values. A complainant requester must match the applicant; a respondent requester must match the respondent; a person acting for the complainant must have a distinct requester identity. Clerk capacity remains separately represented without assuming that the clerk is one of the parties. Negative regressions cover each mismatch. Exact-head full CI passed on commit `316d5855788088fa0da179e174838543f4d7b7b5` (run [51983081727](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51983081727)), including the executable model inventory.
 
 
 ## 26 December 2026 — retained evidence artifact identities and provenance
