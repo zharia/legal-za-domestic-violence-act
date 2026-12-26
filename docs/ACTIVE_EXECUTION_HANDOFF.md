@@ -1705,3 +1705,6 @@ Next actions: obtain exact-head result for `072d9bd...`; verify `fc3434...`; cor
 
 
 Latest verification correction: runs `51870821616` and `51870923466` failed only in the refused-cancellation theorem's final simplification. The remaining goal showed the refused cancellation join's requested relief and outcome flags still opaque; the final simp set omitted that exact fixture. Added the missing unfold at `76e2412b31caf4f2e5ae22130c2b435ad13198c5`. Await exact-head full CI. Do not mark the four-outcome matrix accepted before it passes.
+
+
+Added direct response-clock consequences at `188fe55f5f34444937432232938e3929a5f5a2c9`: no granted extension means the service-linked extension predicate is false; after five ordinary court days, unremedied non-furnishing with no cancellation satisfies the failure predicate. The proof does not treat a filed/refused application as an extension. Exact-head full CI `51871488544` queued. Continue to verify the source-linked outcome matrix and the statutory grounds for cancellation; no acceptance until the full model inventory passes.
