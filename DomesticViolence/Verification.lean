@@ -20920,7 +20920,8 @@ separate recipient artifacts, not one artifact relabelled twice. -/
 example : ¬ Regulation29NotificationSourceEvidenceLinked
     regulation29ValidNotification
     { regulation29ValidNotificationSource with
-      commissionerNotificationArtifactIdentity := 29005 } := by
+      commissionerNotificationArtifactIdentity := 29005
+      commissionerNotificationArtifactIdentityInServicePacket := 29005 } := by
   simp [Regulation29NotificationSourceEvidenceLinked,
     Regulation29Compliant, Regulation29IdentityLinked,
     Regulation29Form37ContentComplete, Regulation29Within24Hours,
