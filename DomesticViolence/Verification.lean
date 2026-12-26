@@ -13508,8 +13508,9 @@ def regulation32Form41Fixture : Regulation32Form41 :=
     requesterIdentity := 50
     requesterCapacity := .complainant
     personToBeServedIdentity := 60
-    proposedMannerIdentity := 70
+    proposedMannerIdentity := some 70
     likelySuccessReasonsRecorded := True
+    courtDeterminedMannerRequested := False
     placeAndDateRecorded := True
     requesterSignatureRecorded := True }
 
@@ -40204,6 +40205,34 @@ example : ¬ Regulation32Form42OrderLinkedCompliant
   simp [Regulation32Form42OrderLinkedCompliant, Regulation32Form41Compliant,
     Regulation32Form42Compliant, regulation32Form42LinkFixture,
     regulation32Form41Fixture, regulation32Form42GrantFixture]
+
+
+
+
+/-- Form 41 permits the requester to ask the court to determine an
+appropriate manner without pretending that a specific method was proposed. -/
+example : Regulation32Form41Compliant
+    { regulation32Form41Fixture with
+      proposedMannerIdentity := none
+      likelySuccessReasonsRecorded := False
+      courtDeterminedMannerRequested := True } := by
+  simp [Regulation32Form41Compliant, regulation32Form41Fixture]
+
+/-- If a specific alternative manner is proposed, reasons for likely
+successful service are mandatory. -/
+example : ¬ Regulation32Form41Compliant
+    { regulation32Form41Fixture with
+      likelySuccessReasonsRecorded := False } := by
+  simp [Regulation32Form41Compliant, regulation32Form41Fixture]
+
+/-- A Form 41 cannot leave both the proposed method and the court-determined
+method route unspecified. -/
+example : ¬ Regulation32Form41Compliant
+    { regulation32Form41Fixture with
+      proposedMannerIdentity := none
+      likelySuccessReasonsRecorded := False
+      courtDeterminedMannerRequested := False } := by
+  simp [Regulation32Form41Compliant, regulation32Form41Fixture]
 
 
 end DomesticViolenceAct
