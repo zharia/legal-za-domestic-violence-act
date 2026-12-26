@@ -1882,3 +1882,6 @@ Police-assistance evidence is additionally joined to the originating Form 40 eve
 
 
 **Regulation 27 Form 35 refinement:** Form 35 is now modelled field-by-field, including party particulars, breach particulars, the exact breached term, full circumstances, and commissioner/deponent certification. The identities are joined to the police-report packet; conditional harm-risk reasons and paper/electronic bundle rules remain intact. Exact-head CI pending; see [the completion ledger](docs/COMPLETION_PROGRESS.md).
+
+
+**Regulation 29 refinement:** the Form 37/final-order notification packet now rejects zero-valued canonical identities even when duplicated records agree. Positive identity checks cover the parties, order, station commander, police station, respondent-area basis, National Commissioner, clerk and Form 37. Exact-head CI pending.
