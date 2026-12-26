@@ -1739,3 +1739,6 @@ Form 16 provenance refinement: separated the direction instrument identity from 
 
 
 The Form 24 and Form 25/Form 26 source-document layers are now explicitly composed with the s 5B(11)(b) offence-side affidavit/deponent route links, rather than left as parallel but separately verified predicates. Positive composite examples are at `ee76a47f2b419e78ef37ea2c841fe502f72fd5a3`; exact-head CI pending. Next verify the full chain, then apply the same compositional check to the s 5B(1)(b) application/direction route and close any remaining source substitution cases.
+
+
+**Accepted:** s 5B(1)(b) application/direction source provenance passed exact-head full CI `51873023892` at `8494663a16d2355225cd18d23d0ade8689e6481b`, including full Lean build and executable inventory. The Form 16 instrument identity is distinct from its source artifact identity; source documents/artifacts for the s 4 application, direction and application affidavit are independently linked. Composite Form 24/Form 25/26 affidavit source links are now the next verification gate (`51873233200`).
