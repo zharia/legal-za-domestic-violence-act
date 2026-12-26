@@ -17805,7 +17805,7 @@ example :
 /-- Regulation 4's functionary assessment is insufficient unless the
 person who may be a complainant is in one of the three protected classes. -/
 example : ¬ Regulation4Compliant
-    { reasonableGroundsAssessment := {
+      { reasonableGroundsAssessment := {
         basis := {
           evidenceSourceIdentified := False
           factsAvailableAtDecision := False
