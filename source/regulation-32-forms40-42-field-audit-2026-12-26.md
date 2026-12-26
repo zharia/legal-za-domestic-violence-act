@@ -195,3 +195,8 @@ The alternative-service workflow now joins the Form 41 request to the correspond
 ### Verification note — Form 41 trigger fixture correction
 
 CI identified that the non-service routing fixture's embedded Form 40 service and return event identifiers diverged, violating the existing Form 40 event-link invariant. The fixture now uses the same identity for both. No compliance predicate was weakened. Corrected exact-head run: [51990067829](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51990067829), queued at time of this update.
+
+
+### Verification note — Regulation 32 event predicate ordering
+
+CI exposed proof-order friction in negative regressions after the Form 40 event was embedded into the non-service routing and return-filing links. The predicates now expose decisive identity equalities/inequalities before evaluating the complete embedded Form 40 compliance predicate. This is a proof-structure change only: the same requirements remain conjunctive. No statutory condition has been relaxed. Corrected exact-head verification pending.
