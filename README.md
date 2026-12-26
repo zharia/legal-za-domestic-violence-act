@@ -1768,3 +1768,6 @@ The complete delegated-instrument reconciliation has commenced at Regulation 1. 
 
 
 **Regulation 18 refinement:** Forms 20 and 21 now have typed field-level content models, including the Form 20 deadline and directed-clerk particulars, Form 21 deponent and oath/commissioner particulars, and identity joins through the Regulation 32 service and evidence-submission records. Negative regressions cover deadline, oath-answer and deponent mismatches. Exact-head CI pending; see the [completion ledger](docs/COMPLETION_PROGRESS.md).
+
+
+The Form 20 request's selected cancellation ground is also constrained to match the underlying Form 19 application; the joined model rejects mismatched grounds. Exact-head CI for the combined Form 18–19 field-level refinements is pending in the [completion ledger](docs/COMPLETION_PROGRESS.md).
