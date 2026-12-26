@@ -7670,3 +7670,8 @@ The s 5B(11)(a) direction/service/transmission/Form 18 source packet and respons
 ### s 5B(11)(a) Form 19/Form 22 source identity regressions — CI passed
 
 The two additional negative regressions for substituted Form 19 court-submission artifact identity and Form 22 service-return event identity passed exact-head full CI [51867929774](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51867929774). This verifies the existing source-linked extension wrapper's source continuity. A further outcome-matrix increment now adds positive identity-level scenarios for refused extension, granted cancellation and refused cancellation, plus a negative extension/cancellation kind mismatch. Test head `9533636da465f4d4c3ebcc0d652a9b43bc200541`; exact-head CI pending.
+
+
+### s 5B(11)(a) refused-extension source scenario — 26 December 2026
+
+Added a complete source-linked refused-extension scenario. It pairs a Form 19 extension application with a Form 22 unsuccessful outcome and Regulation 32 service return; the provider decision records refusal and does not set the extension-granted flag. The same application/direction/provider/service-event identities and source records are retained. This tests that a filed application and a Form 22 refusal do not create an extended response period. The identity-level outcome matrix is in `9533636da465f4d4c3ebcc0d652a9b43bc200541`; source-linked refusal theorem commit `f08faf9aeab90fb4d7d09b3164a9677411fc633d`. Exact-head CI pending.
