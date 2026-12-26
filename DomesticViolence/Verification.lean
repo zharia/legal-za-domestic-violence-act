@@ -22416,6 +22416,34 @@ example : Regulation36TransitionalActLinkedCompliant
   simp [Regulation36TransitionalActLinkedCompliant, Regulation36Compliant,
     regulation36PreservingTransitionFixture, regulation36TransitionalActFixture]
 
+/-- A prior act that cannot be carried into the new Regulations cannot
+claim a corresponding provision merely by attaching an identity. -/
+example : ¬ Regulation36TransitionalActLinkedCompliant
+    { regulation36PreservingTransitionFixture with
+      priorActCouldHaveBeenDoneUnderCorrespondingNewProvision := False
+      priorActTreatedAsDoneUnderNewProvision := False }
+    { regulation36TransitionalActFixture with
+      correspondingNewProvisionIdentity := some 3603
+      correspondingProvisionExists := True
+      actCouldHaveBeenDoneUnderNewProvision := False
+      treatedAsDoneUnderNewProvision := False } := by
+  simp [Regulation36TransitionalActLinkedCompliant, Regulation36Compliant,
+    regulation36PreservingTransitionFixture, regulation36TransitionalActFixture]
+
+/-- A prior act outside the corresponding-provision condition cannot be
+deemed continued under the new Regulations. -/
+example : ¬ Regulation36TransitionalActLinkedCompliant
+    { regulation36PreservingTransitionFixture with
+      priorActCouldHaveBeenDoneUnderCorrespondingNewProvision := False
+      priorActTreatedAsDoneUnderNewProvision := False }
+    { regulation36TransitionalActFixture with
+      correspondingNewProvisionIdentity := none
+      correspondingProvisionExists := False
+      actCouldHaveBeenDoneUnderNewProvision := False
+      treatedAsDoneUnderNewProvision := True } := by
+  simp [Regulation36TransitionalActLinkedCompliant, Regulation36Compliant,
+    regulation36PreservingTransitionFixture, regulation36TransitionalActFixture]
+
 /-- A prior act that qualifies for transitional treatment cannot be silently
 omitted from the deemed-continuation rule. -/
 example : ¬ Regulation36TransitionalActLinkedCompliant
