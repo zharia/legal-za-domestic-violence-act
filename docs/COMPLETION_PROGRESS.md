@@ -8523,3 +8523,10 @@ Added `Regulation32ServiceAuthorityEventLink`. The special hand-service authorit
 ## 26 December 2026 — Regulation 32(4) service-cost allocation provenance
 
 Added `Regulation32ServiceCostEventLink`. A cost allocation must now refer to the same service-event identity, document and intended recipient as the Form 40 packet, and its cost-bearer identity must be the identified person requiring service. The model deliberately does not assume that this person is always the complainant or always the respondent. Positive coverage and negative regressions reject a substituted cost-bearer and a cost record detached to another service event. Exact-head CI is pending for both Regulation 32 increments; do not treat them as verified until the executable model inventory completes.
+
+
+## 26 December 2026 — Regulation 32(13)–(14) non-service return provenance
+
+The re-routing/immediate-notice event now embeds the originating Form 40 event. It requires a compliant non-service return, the same service-event and return-event identities, and the failed hand-service actor to match the Form 40 return filer. New service-area and amended-document identifiers must be positive values, not merely present optional values. Added regressions for detached return identity and substituted failed-service actor, retaining the prior missing-area, missing-signature, wrong-notification-recipient and missing-contact cases.
+
+The first exact-head attempts for the preceding Regulation 32(1)/(4) additions failed during Lean compilation because the authority event link was declared before its Form 40 dependency. The declaration was moved after the Form 40 event definition; the subsequent workflow for the next source revision has passed the Lean build and is executing the model inventory. Exact-head success remains pending until that inventory completes. The Regulation 32(13)–(14) additions are also awaiting exact-head verification.
