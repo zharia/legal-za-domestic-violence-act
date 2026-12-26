@@ -1843,3 +1843,6 @@ Police-assistance evidence is additionally joined to the originating Form 40 eve
 
 
 **Verification note:** the initial Form 41 trigger regressions exposed a mismatched service/return identity in the test fixture. The fixture has been corrected without weakening the invariant; corrected exact-head CI is pending (run [51990067829](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51990067829)).
+
+
+**Regulation 33 refinement:** register records now reject zero-valued matter, notice, outcome, clerk and optional related-order identities. Conditional court-order records remain optional where no related order exists. Regression coverage rejects zero identity sentinels. Exact-head CI is pending; see [the completion ledger](docs/COMPLETION_PROGRESS.md).
