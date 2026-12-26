@@ -1825,3 +1825,6 @@ The negative suite additionally rejects empty attempt evidence and attempt entri
 **Regulation 32(2)(b) refinement:** forwarding is now modelled separately from service, with distinct electronic-transmission and certified-copy hand-delivery routes. Both are bound to the exact document and recipient, with route-specific evidence identities and negative regressions. Exact-head verification is tracked in [the completion ledger](docs/COMPLETION_PROGRESS.md).
 
 Police-assistance evidence is additionally joined to the originating Form 40 event and server identity, with negative regressions for event/server substitution. Exact-head verification remains pending.
+
+
+**Regulations 32(1) and 32(4) provenance refinement:** service-authority decisions and service-cost allocations are now joined to the originating Form 40 service packet. The authority actor, server, event, document and intended recipient must agree; the cost allocation must identify the same service event/document/recipient and the party requiring service as cost bearer. Negative regressions reject actor, document, cost-bearer and event substitution. Exact-head verification is pending; see [the completion ledger](docs/COMPLETION_PROGRESS.md) and [the Forms 40–42 source audit](source/regulation-32-forms40-42-field-audit-2026-12-26.md).
