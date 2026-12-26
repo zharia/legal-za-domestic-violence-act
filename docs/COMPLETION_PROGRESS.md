@@ -8345,3 +8345,8 @@ The Form 41 request model now correctly accepts either a specific proposed manne
 ### Form 40 filer-to-actor join — Regulation 32(7) — 26 December 2026
 
 The Form 40 field-level model recorded the server's name, identity number, designation, employer and Force/Persal number, while the shared service-return model separately enforced the Regulation 32(7) filer set. The Form 40 event join did not yet connect those representations. Added a typed `returnFiler` to `Regulation32Form40EventLink` and require it to be a clerk, SAPS member or sheriff. Added a negative peace-officer regression and a positive SAPS-member regression. This prevents a Form 40 event from bypassing the return-filer whitelist simply because its fields are individually complete. Commits: `fa7baa17dc08850d019cfb2c9cfaab292bcfb3b0`, `d73bf59e7c32c779edd9c0c35d818d5d9c9008ca`. Exact-head CI pending.
+
+
+### Exact-head CI success — Form 42 magistrate signature — 26 December 2026
+
+The Form 42 execution-field correction passed the complete workflow on commit `8e7be0abc47388217c0b0842ab192cf4bf0a7956`: [run 51979386299](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51979386299). All stages passed, including model inventory. The model now requires the magistrate's signature and order date, rather than a generic magistrate-identity assertion. The later Form 40-to-32(7) return-filer join is a subsequent increment and remains pending.
