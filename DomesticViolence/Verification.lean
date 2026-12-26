@@ -28054,6 +28054,164 @@ end DomesticViolenceAct
 
 namespace DomesticViolenceAct
 
+/-! ## Section 4A(8)-(9): notice service and certified-copy identity continuity -/
+
+/-- Concrete notice-service packet: the same issued notice is served on the
+respondent and station commander, with a separately identified certified
+copy forwarded to the complainant and the confidential annexure withheld. -/
+def section4ATestNoticeServiceIdentityEvidence :
+    Section4ANoticeServiceIdentityEvidence :=
+  { noticeIdentity := 900
+    noticeDocumentIdentity := 901
+    noticeArtifactIdentity := 902
+    respondentServiceEventIdentity := 903
+    respondentServiceArtifactIdentity := 904
+    respondentIdentityInServiceRecord := 22
+    respondentServedDocumentIdentity := 901
+    stationCommanderServiceEventIdentity := 905
+    stationCommanderServiceArtifactIdentity := 906
+    stationCommanderIdentity := 121
+    stationCommanderIdentityInServiceRecord := 121
+    stationCommanderServedDocumentIdentity := 901
+    complainantIdentity := 11
+    respondentIdentity := 22
+    complainantForwardingEventIdentity := 907
+    complainantCertifiedCopyArtifactIdentity := 908
+    complainantIdentityInForwardingRecord := 11
+    complainantForwardedDocumentIdentity := 901
+    clerkIdentity := 300
+    annexureIdentity := 909
+    annexureArtifactIdentity := 910
+    annexureWithheldFromRespondent := True }
+
+def section4ATestNoticeIssuance : Section4ANoticeIssuanceFacts :=
+  { complainantIdentity := 11
+    respondentIdentity := 22
+    noticeIdentity := some 900
+    informationOnOathOrAffirmation := True
+    swornInformationRecordId := 42
+    jointResidenceAssessmentRecordId := 42
+    personalSafetyAssessmentRecordId := 42
+    reasonableGroundsJointResidence := {
+      basis := {
+        evidenceSourceIdentified := True
+        factsAvailableAtDecision := True
+        relevantFactorsConsidered := True
+        reasonsRecorded := True }
+      decisionMaker := .court
+      reasonableBeliefFound := True }
+    reasonableGroundsToSuspectPersonalSafetyThreat := {
+      basis := {
+        evidenceSourceIdentified := True
+        factsAvailableAtDecision := True
+        relevantFactorsConsidered := True
+        reasonsRecorded := True }
+      decisionMaker := .court
+      reasonableSuspicionFound := True } }
+
+def section4ATestNoticeServiceFacts : Section4ANoticeServiceFacts :=
+  { servedOnStationCommander := True
+    servedOnRespondent := True
+    servedInPrescribedManner := True
+    annexureDisclosedToRespondent := False }
+
+def section4ATestNoticeClerkAdministration :
+    Section4AClerkAdministrationFacts :=
+  { clerkIdentity := 300
+    qualification := {
+      appointedUnderMagistratesCourtsActSection13 := False
+      isAssistantClerkSoAppointed := True }
+    applicationOutcomeNotified := True
+    noticeIssued := True
+    noticeServedOnRespondent := True
+    respondentReturnOfServiceReceived := True
+    stationCommanderReturnOfServiceReceived := True
+    complainantNotifiedOfService := True
+    certifiedNoticeCopyForwardedToComplainant := True
+    applicationCaptured := True
+    noticeCaptured := True
+    respondentReturnOfServiceCaptured := True
+    stationCommanderReturnOfServiceCaptured := True
+    otherPrescribedInformationCaptured := True }
+
+example : Section4ANoticeServiceIdentityEvidenceLinked
+    section4ATestNoticeIssuance section4ATestNoticeServiceFacts
+    section4ATestNoticeClerkAdministration
+    section4ATestNoticeServiceIdentityEvidence := by
+  simp [Section4ANoticeServiceIdentityEvidenceLinked,
+    Section4ANoticeIssuanceGateway, Section4ANoticeServiceCompliant,
+    Section4AClerkAdministrationCompliant, IsDvaClerkOfCourt,
+    section4ATestNoticeIssuance, section4ATestNoticeServiceFacts,
+    section4ATestNoticeClerkAdministration,
+    section4ATestNoticeServiceIdentityEvidence,
+    ReasonableBeliefAssessment.CourtDetermined,
+    ReasonableSuspicionAssessment.CourtDetermined]
+
+/-- The respondent's service record cannot be attached to a different
+issued notice. -/
+example : ¬ Section4ANoticeServiceIdentityEvidenceLinked
+    section4ATestNoticeIssuance section4ATestNoticeServiceFacts
+    section4ATestNoticeClerkAdministration
+    { section4ATestNoticeServiceIdentityEvidence with
+      noticeIdentity := 999 } := by
+  simp [Section4ANoticeServiceIdentityEvidenceLinked,
+    Section4ANoticeIssuanceGateway, Section4ANoticeServiceCompliant,
+    Section4AClerkAdministrationCompliant, IsDvaClerkOfCourt,
+    section4ATestNoticeIssuance, section4ATestNoticeServiceFacts,
+    section4ATestNoticeClerkAdministration,
+    section4ATestNoticeServiceIdentityEvidence,
+    ReasonableBeliefAssessment.CourtDetermined,
+    ReasonableSuspicionAssessment.CourtDetermined]
+
+/-- The station-commander delivery cannot be recorded against a different
+recipient identity. -/
+example : ¬ Section4ANoticeServiceIdentityEvidenceLinked
+    section4ATestNoticeIssuance section4ATestNoticeServiceFacts
+    section4ATestNoticeClerkAdministration
+    { section4ATestNoticeServiceIdentityEvidence with
+      stationCommanderIdentityInServiceRecord := 122 } := by
+  simp [Section4ANoticeServiceIdentityEvidenceLinked,
+    Section4ANoticeIssuanceGateway, Section4ANoticeServiceCompliant,
+    Section4AClerkAdministrationCompliant, IsDvaClerkOfCourt,
+    section4ATestNoticeIssuance, section4ATestNoticeServiceFacts,
+    section4ATestNoticeClerkAdministration,
+    section4ATestNoticeServiceIdentityEvidence,
+    ReasonableBeliefAssessment.CourtDetermined,
+    ReasonableSuspicionAssessment.CourtDetermined]
+
+/-- The certified copy forwarded to the complainant must identify the
+complainant on the notice. -/
+example : ¬ Section4ANoticeServiceIdentityEvidenceLinked
+    section4ATestNoticeIssuance section4ATestNoticeServiceFacts
+    section4ATestNoticeClerkAdministration
+    { section4ATestNoticeServiceIdentityEvidence with
+      complainantIdentityInForwardingRecord := 12 } := by
+  simp [Section4ANoticeServiceIdentityEvidenceLinked,
+    Section4ANoticeIssuanceGateway, Section4ANoticeServiceCompliant,
+    Section4AClerkAdministrationCompliant, IsDvaClerkOfCourt,
+    section4ATestNoticeIssuance, section4ATestNoticeServiceFacts,
+    section4ATestNoticeClerkAdministration,
+    section4ATestNoticeServiceIdentityEvidence,
+    ReasonableBeliefAssessment.CourtDetermined,
+    ReasonableSuspicionAssessment.CourtDetermined]
+
+/-- A service packet that discloses the confidential annexure to the
+respondent is rejected even if both service destinations are recorded. -/
+example : ¬ Section4ANoticeServiceIdentityEvidenceLinked
+    section4ATestNoticeIssuance
+    { section4ATestNoticeServiceFacts with
+      annexureDisclosedToRespondent := True }
+    section4ATestNoticeClerkAdministration
+    section4ATestNoticeServiceIdentityEvidence := by
+  simp [Section4ANoticeServiceIdentityEvidenceLinked,
+    Section4ANoticeIssuanceGateway, Section4ANoticeServiceCompliant,
+    Section4AClerkAdministrationCompliant, IsDvaClerkOfCourt,
+    section4ATestNoticeIssuance, section4ATestNoticeServiceFacts,
+    section4ATestNoticeClerkAdministration,
+    section4ATestNoticeServiceIdentityEvidence,
+    ReasonableBeliefAssessment.CourtDetermined,
+    ReasonableSuspicionAssessment.CourtDetermined]
+
 /-! ## Section 4A(10): same qualified SAPS member across notice and execution -/
 
 def section4ATestExecutionContinuity : Section4AExecutionMemberContinuityLink :=
