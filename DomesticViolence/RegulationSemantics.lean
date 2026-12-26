@@ -7710,6 +7710,27 @@ def Regulation32AlternativeServiceRequestTriggerCompliant
   j.requestEvent.intendedRecipientIdentity =
     j.routing.form40Event.intendedRecipientIdentity
 
+/-! ## Regulation 32(15)–(16) — alternative-service court decision workflow
+
+This join carries the Form 41 request, triggered by the Regulation 32(14)
+non-service branch, through to the corresponding Form 42 court decision.
+It preserves both authorised and refused outcomes; it does not replace the
+court's discretion or merits assessment. -/
+
+structure Regulation32AlternativeServiceDecisionWorkflow where
+  requestTrigger : Regulation32AlternativeServiceRequestTrigger
+  courtDecision : Regulation32Form42OrderLink
+
+def Regulation32AlternativeServiceDecisionWorkflowCompliant
+    (w : Regulation32AlternativeServiceDecisionWorkflow) : Prop :=
+  Regulation32AlternativeServiceRequestTriggerCompliant w.requestTrigger ∧
+  Regulation32Form42OrderLinkedCompliant w.courtDecision ∧
+  w.courtDecision.requestEvent = w.requestTrigger.requestEvent ∧
+  w.courtDecision.originatingServiceEventIdentity =
+    w.requestTrigger.routing.serviceEventIdentity ∧
+  w.courtDecision.intendedRecipientIdentity =
+    w.requestTrigger.routing.form40Event.intendedRecipientIdentity
+
 /-! ## Regulation 32(17) — amended-document capture and system-record join
 
 Regulation 32(17)(b) applies to every amended document: capture the amendment,
