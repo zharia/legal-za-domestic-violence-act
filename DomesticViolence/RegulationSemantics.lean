@@ -5165,6 +5165,7 @@ def Regulation20ChallengeFilingSourceEvidenceLinked
   0 < source.challengeArtifactIdentity ∧
   source.challengeArtifactIdentity = source.challengeArtifactIdentityInCourtFile ∧
   source.challengeArtifactIdentity = source.challengeArtifactIdentityInCapture ∧
+  0 < source.challengeIdentity ∧
   source.challengeIdentity = join.identityLink.challengeIdentity ∧
   source.challengeIdentity = source.challengeIdentityInCourtFile ∧
   0 < source.challengeAffidavitSourceDocumentIdentity ∧
@@ -5175,15 +5176,21 @@ def Regulation20ChallengeFilingSourceEvidenceLinked
     source.challengeAffidavitArtifactIdentityInCourtFile ∧
   source.challengeAffidavitArtifactIdentity =
     source.challengeAffidavitArtifactIdentityInCapture ∧
+  0 < source.challengeAffidavitIdentity ∧
   source.challengeAffidavitIdentity =
     join.identityLink.challengeAffidavitIdentity ∧
   source.challengeAffidavitIdentity =
     source.challengeAffidavitIdentityInCourtFile ∧
+  0 < source.removalOrderIdentity ∧
   source.removalOrderIdentity = join.identityLink.removalOrderIdentity ∧
+  0 < source.removalOrderServiceEventIdentity ∧
   source.removalOrderServiceEventIdentity =
     join.identityLink.removalOrderServiceEventIdentity ∧
+  0 < source.providerIdentity ∧
   source.providerIdentity = join.identityLink.providerIdentityInChallenge ∧
+  source.caseReference ≠ "" ∧
   source.caseReference = join.identityLink.caseReferenceInChallenge ∧
+  0 < source.deponentIdentity ∧
   source.deponentIdentity =
     join.identityLink.challengeAffidavitDeponentIdentity ∧
   source.challengeSourceOriginRecorded ∧
@@ -5391,12 +5398,18 @@ def Regulation20AdditionalEvidenceSourceEvidenceLinked
   source.providerAffidavitIdentity =
     source.providerAffidavitIdentityInCourtRecord ∧
   source.requestIdentity = join.identityLink.requestIdentity ∧
+  0 < source.providerAffidavitIdentity ∧
   source.providerAffidavitIdentity =
     join.identityLink.providerAffidavitIdentity ∧
+  0 < source.removalOrderIdentity ∧
   source.removalOrderIdentity = join.identityLink.removalOrderIdentity ∧
+  0 < source.challengeIdentity ∧
   source.challengeIdentity = join.identityLink.challengeIdentity ∧
+  0 < source.serviceEventIdentity ∧
   source.serviceEventIdentity = join.identityLink.serviceEventIdentity ∧
+  0 < source.providerIdentity ∧
   source.providerIdentity = join.identityLink.providerIdentityInChallenge ∧
+  0 < source.deponentIdentity ∧
   source.deponentIdentity =
     join.identityLink.providerAffidavitDeponentIdentity ∧
   source.requestSourceOriginRecorded ∧
