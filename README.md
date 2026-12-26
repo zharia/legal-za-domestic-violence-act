@@ -1849,3 +1849,6 @@ Police-assistance evidence is additionally joined to the originating Form 40 eve
 
 
 **Verification note:** event-link predicates were reordered after CI exposed proof-order friction in negative identity-substitution regressions. The compliance conditions remain intact; only the order of conjunctions changed. Exact-head CI is pending.
+
+
+**Regulation 36 refinement:** transitional preservation is now modelled at the level of an identified prior act and corresponding new provision. The deemed-continuation duty applies only where the prior act could have been done under that corresponding provision. Regressions reject missing preservation, missing provision identity and zero act identity. Exact-head CI is pending; see [the completion ledger](docs/COMPLETION_PROGRESS.md).
