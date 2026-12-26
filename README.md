@@ -1697,3 +1697,6 @@ Regulation 32(3)–(4) police-assistance and service-cost allocation refinements
 
 
 The expanded Form 40 fields (including recipient age, conditional relationship and non-service attempts) passed full CI on run [51941159728](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51941159728). The next live target is Regulation 32(13)–(14) event-bound re-routing and notice.
+
+
+**Source correction:** the statutory Regulation 32(1) actor list is clerk of the court, sheriff or peace officer. An intermediate refinement that excluded the clerk was reversed after direct Gazette verification; the separate Regulation 32(3) police-assistance rule remains distinct. The correction and superseded CI claim are recorded explicitly in the [completion ledger](docs/COMPLETION_PROGRESS.md).
