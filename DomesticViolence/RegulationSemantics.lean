@@ -7510,6 +7510,7 @@ make the requesting server, police recipient and cost-bearing party explicit. -/
 structure Regulation32PoliceAssistanceEvent where
   serviceEventIdentity : Nat
   serverIdentity : Nat
+  form40Event : Regulation32Form40EventLink
   serverActor : Regulation32ServiceActor
   serverIsSapsMember : Prop
   resistanceEncounteredOrReasonablyAnticipated : Prop
@@ -7521,8 +7522,11 @@ structure Regulation32PoliceAssistanceEvent where
 
 def Regulation32PoliceAssistanceCompliant
     (a : Regulation32PoliceAssistanceEvent) : Prop :=
+  Regulation32Form40EventLinkedCompliant a.form40Event ∧
   0 < a.serviceEventIdentity ∧
+  a.serviceEventIdentity = a.form40Event.serviceEventIdentity ∧
   0 < a.serverIdentity ∧
+  a.serverIdentity = a.form40Event.form.serverIdentity ∧
   (a.serverIsSapsMember ↔ a.serverActor = .sapsMember) ∧
   (a.policeAssistanceRequested →
     (IsRegulation32HandServiceActor a.serverActor ∧
