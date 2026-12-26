@@ -1304,6 +1304,94 @@ def Regulation15Compliant (d : Regulation15ProviderDirection) : Prop :=
      d.tariffOrderServedOnPersonLiableToPay))
 
 /-- Regulation 16: provider Form 18 affidavit and clerk submission workflow. -/
+/-- Form 18's substantive affidavit content. The two information-basis
+routes correspond to the direction's identified-originating-number and
+originating-number-unavailable branches. The model records conditional
+provider/client and communication particulars without treating absent data as
+a positive fact. -/
+inductive Regulation16Form18InformationBasis
+  | originatingNumberSpecifiedInDirection
+  | originatingNumberUnavailableInDirection
+  deriving DecidableEq, Repr
+
+structure Regulation16Form18Content where
+  affidavitIdentity : Nat
+  directionIdentity : Nat
+  providerIdentity : Nat
+  deponentIdentity : Nat
+  informationBasis : Regulation16Form18InformationBasis
+  applicationAndDirectionNumbersRecorded : Prop
+  clerkNameAndContactDetailsRecorded : Prop
+  deponentNameDesignationProviderAndAddressRecorded : Prop
+  originNumberAssignedToThisProvider : Prop
+  clientParticularsRecorded : Prop
+  communicationOutcomeRecorded : Prop
+  originNumberContactedRecipient : Prop
+  communicationDateTimeAndDurationRecorded : Prop
+  otherProviderKnown : Prop
+  otherProviderDetailsRecorded : Prop
+  originNumberSearchInProviderRecordsCompleted : Prop
+  originNumberFoundInProviderRecords : Prop
+  hostingProviderInformationRecorded : Prop
+  removalAndDisablingCapabilityAssessmentRecorded : Prop
+  additionalRemovalFacilitationInformationRecorded : Prop
+  respondentNotifiedWithin48HoursOfProvidingInformation : Prop
+  respondentNotificationElectronicMethodRecorded : Prop
+  respondentNotificationRecipientIdentity : Nat
+  respondentNotificationIdentifiesInformationProvided : Prop
+  respondentNotificationIncludesDirectionReference : Prop
+  respondentNotificationIncludesCourtNameAndAddress : Prop
+  deponentAuthorisationAttached : Prop
+  confidentialityMarked : Prop
+  declarationSigned : Prop
+  oathOrAffirmationAdministered : Prop
+  signaturePlacedBeforeOathOrAffirmation : Prop
+  commissionerOfOathsIdentity : Nat
+  commissionerDetailsRecorded : Prop
+  additionalPartBInformationProvided : Prop
+
+def Regulation16Form18ContentCompliant
+    (f : Regulation16Form18Content) : Prop :=
+  0 < f.affidavitIdentity ∧
+  0 < f.directionIdentity ∧
+  0 < f.providerIdentity ∧
+  0 < f.deponentIdentity ∧
+  f.applicationAndDirectionNumbersRecorded ∧
+  f.clerkNameAndContactDetailsRecorded ∧
+  f.deponentNameDesignationProviderAndAddressRecorded ∧
+  (match f.informationBasis with
+   | .originatingNumberSpecifiedInDirection =>
+       ((f.originNumberAssignedToThisProvider → f.clientParticularsRecorded) ∧
+        f.communicationOutcomeRecorded ∧
+        (f.originNumberContactedRecipient →
+          f.communicationDateTimeAndDurationRecorded) ∧
+        (¬ f.originNumberAssignedToThisProvider ∧ f.otherProviderKnown →
+          f.otherProviderDetailsRecorded))
+   | .originatingNumberUnavailableInDirection =>
+       (f.originNumberSearchInProviderRecordsCompleted ∧
+        (f.originNumberFoundInProviderRecords →
+          ((f.originNumberAssignedToThisProvider → f.clientParticularsRecorded) ∧
+           f.communicationOutcomeRecorded ∧
+           (f.originNumberContactedRecipient →
+             f.communicationDateTimeAndDurationRecorded))) ∧
+        (f.otherProviderKnown → f.otherProviderDetailsRecorded)) ∧
+  f.hostingProviderInformationRecorded ∧
+  f.removalAndDisablingCapabilityAssessmentRecorded ∧
+  f.additionalRemovalFacilitationInformationRecorded ∧
+  f.respondentNotifiedWithin48HoursOfProvidingInformation ∧
+  f.respondentNotificationElectronicMethodRecorded ∧
+  0 < f.respondentNotificationRecipientIdentity ∧
+  f.respondentNotificationIdentifiesInformationProvided ∧
+  f.respondentNotificationIncludesDirectionReference ∧
+  f.respondentNotificationIncludesCourtNameAndAddress ∧
+  f.deponentAuthorisationAttached ∧
+  f.confidentialityMarked ∧
+  f.declarationSigned ∧
+  f.oathOrAffirmationAdministered ∧
+  f.signaturePlacedBeforeOathOrAffirmation ∧
+  0 < f.commissionerOfOathsIdentity ∧
+  f.commissionerDetailsRecorded
+
 structure Regulation16ProviderAffidavit where
   affidavitCorrespondsSubstantiallyWithForm18 : Prop
   affidavitSentToClerkByHandOrElectronically : Prop
@@ -1351,6 +1439,7 @@ structure Regulation16FilingIdentityLink where
 
 structure Regulation16FilingJoin where
   affidavit : Regulation16ProviderAffidavit
+  form18Content : Regulation16Form18Content
   channel : RegulationECSPSubmissionChannel
   identityLink : Regulation16FilingIdentityLink
 
@@ -1362,10 +1451,14 @@ def Regulation16FilingIdentityLinked (j : Regulation16FilingJoin) : Prop :=
   l.caseReferenceInDirection = l.caseReferenceInICMSCapture ∧
   l.caseReferenceInDirection = l.caseReferenceInCourtSubmission ∧
   l.affidavitIdentity = l.affidavitIdentityInICMSCapture ∧
-  l.affidavitIdentity = l.affidavitIdentityInCourtSubmission
+  l.affidavitIdentity = l.affidavitIdentityInCourtSubmission ∧
+  j.form18Content.affidavitIdentity = l.affidavitIdentity ∧
+  j.form18Content.directionIdentity = l.directionIdentity ∧
+  j.form18Content.providerIdentity = l.providerIdentityInAffidavit
 
 def Regulation16FilingJoinCompliant (j : Regulation16FilingJoin) : Prop :=
   Regulation16Compliant j.affidavit ∧
+  Regulation16Form18ContentCompliant j.form18Content ∧
   Regulation16FilingIdentityLinked j
 
 structure Regulation17FilingIdentityLink where
