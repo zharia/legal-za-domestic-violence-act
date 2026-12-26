@@ -3209,3 +3209,6 @@ s 5B(11)(a) Form 19/Form 22 source-linked four-outcome matrix accepted by exact-
 
 
 s 5B(11)(a) response-clock consequences accepted by exact-head full CI `51871488544` (`188fe55f5f34444937432232938e3929a5f5a2c9`): refused/ungranted extension does not defer the five-ordinary-court-day threshold; late non-furnishing after completed service, absent cancellation and granted extension, satisfies the failure predicate.
+
+
+s 5B(1)(b) application/direction source-document and artifact provenance accepted by exact-head full CI `51873023892` (`8494663a16d2355225cd18d23d0ade8689e6481b`), including independent direction instrument/artifact identity and negative substitution regressions.
