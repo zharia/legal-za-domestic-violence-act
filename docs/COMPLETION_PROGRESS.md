@@ -7881,3 +7881,12 @@ Added `Regulation32Form40` and `Regulation32Form40Compliant` to `DomesticViolenc
 Added `Regulation32Form40EventLink` to bind the return to the originating service event, document and intended recipient, with a required actual recipient identity on the hand-service branch. Added executable positive regressions and negative regressions for omitted refusal disposition, omitted electronic transmission verification, mismatched service-event identity and mismatched intended recipient.
 
 The Lean build was triggered on `main` at `fcf7f5c4e60a8000f23dc9ececd71469752bfe1c` (Actions run [51940153567](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51940153567)). At the time of this entry the run was in progress; this increment is **not yet CI-verified**. Next: resolve any build findings, then add Form 41 and Form 42 typed models and their negative regressions.
+
+
+### Forms 41 and 42 — field-level models added — 26 December 2026
+
+Added typed `Regulation32Form41` and `Regulation32Form42` records and their compliance predicates. Form 41 now captures court district/place, applicant/respondent identity particulars, requester identity and a closed requester-capacity enumeration, the person to be served, proposed manner, reasons for likely success, and execution particulars. Its event join binds the request to the originating failed-service event, application and intended recipient.
+
+Form 42 now distinguishes `authorised` from `refused`. A grant requires a concrete authorised-method identity; a refusal cannot carry an authorised method. The order join binds the court order to the Form 41 application and the same intended respondent. Added positive regressions for both outcomes and negative regressions for missing Form 41 reasons, target mismatch, grant without terms, refusal with purported terms and application mismatch.
+
+The Form 40 pinned Lean build step completed successfully on commit `fcf7f5c4e60a8000f23dc9ececd71469752bfe1c`; the full workflow's executable model inventory was still running when last checked. Forms 41/42 were added afterwards, in commits `25606b6110547775d4cc1a25b50e0d2b8ce9061e` and `347f279d962e7a0f7ac5b66901d7fb265a1d3a9d`; they are **not yet CI-verified**. Next: run and resolve the exact-head workflow for the combined Form 40–42 increment, then extend the shared service-event join to the remaining Regulation 32(1)–(14) filing, timing, cost, assistance, electronic-proof and amended-document fields.
