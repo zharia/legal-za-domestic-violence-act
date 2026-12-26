@@ -4357,6 +4357,32 @@ theorem regulation24_subreg5_capture_follows_service
       t.form41RelevantInformationRecordedInRepository :=
   h.2 hService
 
+/-- Optional documentary source packet composed with the distinct
+Regulation 24(4)–(5) timing rule. A source packet is mandatory when service
+under subregulation (3) activates the capture duty. Where that trigger has
+not occurred, the model permits either an existing source packet or its
+absence; it does not infer that capture is forbidden. -/
+def Regulation24AlternativeServiceTimingAndSourceLinked
+    (join : Regulation24AlternativeServiceJoin)
+    (timing : Regulation24Subreg45CaptureTiming)
+    (source : Option Regulation24AlternativeServiceSourceEvidence) : Prop :=
+  Regulation24Subreg45CaptureTimingCompliant timing ∧
+  timing.clerkUnableToServeOneOrBothParties =
+    join.notice.clerkUnableToServeOneOrBothParties ∧
+  (timing.serviceEffectedUnderSubreg3 → source.isSome) ∧
+  (∀ evidence, source = some evidence →
+    Regulation24AlternativeServiceSourceEvidenceLinked join evidence)
+
+theorem regulation24_subreg5_service_requires_source_packet
+    (join : Regulation24AlternativeServiceJoin)
+    (timing : Regulation24Subreg45CaptureTiming)
+    (source : Option Regulation24AlternativeServiceSourceEvidence)
+    (h : Regulation24AlternativeServiceTimingAndSourceLinked
+      join timing source)
+    (hService : timing.serviceEffectedUnderSubreg3) :
+    source.isSome :=
+  h.2.2.1 hService
+
 /-- Identity continuity across Regulation 11's service bundle and the
 common Regulation 32 return/proof records. The intended respondent remains
 the same person across the interim order, application, supporting affidavit
