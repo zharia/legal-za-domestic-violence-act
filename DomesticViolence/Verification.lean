@@ -19301,11 +19301,35 @@ def regulation31ValidForm39 : Regulation31Form39Content :=
     requestedRelief := .vary
     identifiesCourtAndCase := True
     identifiesComplainantAndRespondent := True
+    recordsApplicantIdNumberOrDateOfBirth := True
+    recordsRespondentIdNumberOrDateOfBirth := True
     identifiesExistingProtectionOrderAndDate := True
+    recordsOriginalOrderIssuingCourt := True
     identifiesWhetherSetAsideOrVaried := True
     variationTermsRecordedWhenVaried := True
     statesCourtOrderDate := True
+    recordsCourtOrderPlace := True
     magistrateSignsOrder := True }
+
+/-- Form 39 identifies both parties using the prescribed ID/DOB
+particulars, rather than only naming them. -/
+example : ¬ Regulation31Form39ContentComplete
+    { regulation31ValidForm39 with recordsApplicantIdNumberOrDateOfBirth := False } := by
+  simp [Regulation31Form39ContentComplete, regulation31ValidForm39]
+
+example : ¬ Regulation31Form39ContentComplete
+    { regulation31ValidForm39 with recordsRespondentIdNumberOrDateOfBirth := False } := by
+  simp [Regulation31Form39ContentComplete, regulation31ValidForm39]
+
+/-- The notice identifies the issuing court of the original order and
+the place at which the variation/set-aside order is dated. -/
+example : ¬ Regulation31Form39ContentComplete
+    { regulation31ValidForm39 with recordsOriginalOrderIssuingCourt := False } := by
+  simp [Regulation31Form39ContentComplete, regulation31ValidForm39]
+
+example : ¬ Regulation31Form39ContentComplete
+    { regulation31ValidForm39 with recordsCourtOrderPlace := False } := by
+  simp [Regulation31Form39ContentComplete, regulation31ValidForm39]
 
 def regulation31ValidNotice : Regulation31VariationNotice :=
   { identity := {
