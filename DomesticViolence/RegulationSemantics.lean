@@ -1735,6 +1735,7 @@ structure Regulation19Form22Content where
   directionIdentity : Nat
   providerIdentity : Nat
   requestedRelief : Regulation17RequestedRelief
+  cancellationGround : Option Regulation17CancellationGround
   outcomeMarkedSuccessful : Prop
   outcomeMarkedUnsuccessful : Prop
   reasonsForUnsuccessfulOutcomeRecorded : Prop
@@ -1754,6 +1755,9 @@ def Regulation19Form22ContentCompliant (f : Regulation19Form22Content) : Prop :=
   0 < f.applicationIdentity ∧
   0 < f.directionIdentity ∧
   0 < f.providerIdentity ∧
+  (match f.requestedRelief with
+   | .extension => f.cancellationGround = none
+   | .cancellation => f.cancellationGround.isSome = true) ∧
   (f.outcomeMarkedSuccessful ≠ f.outcomeMarkedUnsuccessful) ∧
   (f.outcomeMarkedUnsuccessful → f.reasonsForUnsuccessfulOutcomeRecorded) ∧
   0 < f.courtIdentifiedClerkIdentity ∧
@@ -5785,6 +5789,8 @@ def Regulation19To32IdentityLinked (j : Regulation19To32ServiceJoin) : Prop :=
   j.outcome.form22Content.applicationIdentity = l.applicationIdentityInOutcome ∧
   j.outcome.form22Content.directionIdentity = l.directionIdentityInOutcome ∧
   j.outcome.form22Content.providerIdentity = l.providerIdentityInOutcome ∧
+  j.outcome.form22Content.cancellationGround =
+    j.application.form19Content.cancellationGround ∧
   j.outcome.form22Content.courtIdentifiedClerkIdentity = l.courtIdentifiedClerkIdentity ∧
   j.outcome.form22Content.clerkIdentity = l.courtIdentifiedClerkIdentity ∧
   l.caseReferenceInApplication = j.application.identityLink.caseReferenceInApplication ∧
