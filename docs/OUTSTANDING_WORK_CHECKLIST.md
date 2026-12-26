@@ -3749,3 +3749,8 @@ Add a source-evidence layer that separately identifies the Form 34 affidavit and
 
 - [x] Add the refused-cancellation join to the final source-link proof's unfolding set after CI exposed the residual goal.
 - [ ] Exact-head CI for `76e2412b31caf4f2e5ae22130c2b435ad13198c5`.
+
+
+- [x] Prove that an ungranted/refused extension cannot satisfy the service-linked extension predicate.
+- [x] Prove that after five ordinary court days, non-furnishing with no cancellation and no granted extension satisfies the failure predicate.
+- [ ] Exact-head CI for response-clock consequence head `188fe55f5f34444937432232938e3929a5f5a2c9` (run `51871488544`).
