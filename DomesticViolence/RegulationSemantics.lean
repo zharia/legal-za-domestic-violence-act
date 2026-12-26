@@ -4108,7 +4108,9 @@ def Regulation34FinancialAssistanceIdentityLinked
     (join.identity.serviceEventIdentity.isSome ∧
      join.identity.orderIdentity.isSome ∧
      join.identity.costEvidenceIdentity.isSome ∧
-     join.identity.meansProofIdentity.isSome))
+     join.identity.meansProofIdentity.isSome)) ∧
+  (¬ join.assistance.financialAssistanceOrderMade →
+    join.identity.orderIdentity = none)
 
 def Regulation34FinancialAssistanceJoinCompliant
     (join : Regulation34FinancialAssistanceJoin) : Prop :=
@@ -4220,7 +4222,22 @@ def Regulation34FinancialAssistanceSourceEvidenceLinked
      source.meansProofAuthenticityAssessmentRecorded ∧
      source.orderArtifactMatchesCourtRecord ∧
      source.costEvidenceMatchesCourtRecord ∧
-     source.meansProofMatchesCourtRecord))
+     source.meansProofMatchesCourtRecord ∧
+     source.orderArtifactIdentity ≠ source.costEvidenceArtifactIdentity ∧
+     source.orderArtifactIdentity ≠ source.meansProofArtifactIdentity ∧
+     source.costEvidenceArtifactIdentity ≠ source.meansProofArtifactIdentity)) ∧
+  (¬ join.assistance.financialAssistanceOrderMade →
+    (source.orderDocumentIdentity = none ∧
+     source.orderDocumentIdentityInCourtRecord = none ∧
+     source.orderIdentityInDocument = none ∧
+     source.orderArtifactIdentity = none ∧
+     source.orderArtifactIdentityInCourtRecord = none ∧
+     source.orderIdentityInCourtRecord = none ∧
+     source.orderIdentityInArtifact = none ∧
+     source.courtOrderRecordIdentity = none ∧
+     ¬ source.orderSourceOriginRecorded ∧
+     ¬ source.orderAuthenticityAssessmentRecorded ∧
+     ¬ source.orderArtifactMatchesCourtRecord))
 
 /-- Regulation 35 imports the 2017 legal-aid regulations for the listed
 protected classes, insofar as applicable to DVA proceedings. -/
