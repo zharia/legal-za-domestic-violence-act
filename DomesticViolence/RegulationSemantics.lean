@@ -5465,22 +5465,27 @@ def Regulation24Subreg45CaptureTimingCompliant
     (t : Regulation24Subreg45CaptureTiming) : Prop :=
   (t.clerkUnableToServeOneOrBothParties →
     (t.form40CompletedUnderSubreg4 ∧ t.form41CompletedUnderSubreg4)) ∧
-  (t.serviceEffectedUnderSubreg3 →
+  (t.clerkUnableToServeOneOrBothParties ∧
+    t.serviceEffectedUnderSubreg3 →
     (t.form40CapturedOnICMS ∧
      t.form41CapturedOnICMS ∧
      t.form40RelevantInformationRecordedInRepository ∧
      t.form41RelevantInformationRecordedInRepository))
 
-/-- Where service under subregulation (3) has been effected, the
-subregulation (5) capture and repository duties follow. -/
-theorem regulation24_subreg5_capture_follows_service
+/-- Where the clerk could not serve one or both parties and
+service under subregulation (3) has nevertheless been effected for the
+other party, the subregulation (5) capture and repository duties follow.
+Full service, with no Form 40/41 non-service workflow, does not fabricate
+those documents or impose their capture. -/
+theorem regulation24_subreg5_capture_follows_partial_service
     (t : Regulation24Subreg45CaptureTiming)
     (h : Regulation24Subreg45CaptureTimingCompliant t)
+    (hUnable : t.clerkUnableToServeOneOrBothParties)
     (hService : t.serviceEffectedUnderSubreg3) :
     t.form40CapturedOnICMS ∧ t.form41CapturedOnICMS ∧
       t.form40RelevantInformationRecordedInRepository ∧
       t.form41RelevantInformationRecordedInRepository :=
-  h.2 hService
+  h.2 ⟨hUnable, hService⟩
 
 /-- Optional documentary source packet composed with the distinct
 Regulation 24(4)–(5) timing rule. A source packet is mandatory when service
@@ -5494,19 +5499,21 @@ def Regulation24AlternativeServiceTimingAndSourceLinked
   Regulation24Subreg45CaptureTimingCompliant timing ∧
   timing.clerkUnableToServeOneOrBothParties =
     join.notice.clerkUnableToServeOneOrBothParties ∧
-  (timing.serviceEffectedUnderSubreg3 → source.isSome) ∧
+  ((timing.clerkUnableToServeOneOrBothParties ∧
+    timing.serviceEffectedUnderSubreg3) → source.isSome) ∧
   (∀ evidence, source = some evidence →
     Regulation24AlternativeServiceSourceEvidenceLinked join evidence)
 
-theorem regulation24_subreg5_service_requires_source_packet
+theorem regulation24_subreg5_partial_service_requires_source_packet
     (join : Regulation24AlternativeServiceJoin)
     (timing : Regulation24Subreg45CaptureTiming)
     (source : Option Regulation24AlternativeServiceSourceEvidence)
     (h : Regulation24AlternativeServiceTimingAndSourceLinked
       join timing source)
+    (hUnable : timing.clerkUnableToServeOneOrBothParties)
     (hService : timing.serviceEffectedUnderSubreg3) :
     source.isSome :=
-  h.2.2.1 hService
+  h.2.2.1 ⟨hUnable, hService⟩
 
 /-- Full partial-service composition for Regulation 24(3)–(5).
 Where the clerk cannot serve one party but has effected service on the
