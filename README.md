@@ -1706,3 +1706,6 @@ Regulation 32(13)–(14) non-service routing and immediate-notice modelling pass
 
 
 Regulation 32(17) now has an event-linked amended-document model: all amendments require capture and ICMS/repository information updates, while Regulation 9(1)-listed amendments additionally require repository capture. Positive and negative regressions are in place; exact-head CI is pending. See the [completion ledger](docs/COMPLETION_PROGRESS.md).
+
+
+The corrected Regulation 32(1) actor rule (clerk of the court, sheriff or peace officer) has now passed exact-head CI, including model inventory, on run [51941513513](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51941513513). This supersedes the earlier run for the reverted actor interpretation.
