@@ -98,3 +98,8 @@ The model now separates `Regulation23OrderAndRouteCompliant` (form selection and
 ### Verification correction for the Regulation 23 compliance split — 26 December 2026
 
 The first refactor made `Regulation23Compliant` reducible through the new `Regulation23OrderAndRouteCompliant` definition. Existing `decide` regressions explicitly unfolded only the former, so Lean could not synthesize decidability for the opaque intermediate predicate. The model now keeps the complete-case predicate directly reducible, while branch-specific service joins, alternative-service authorisation and final-order source evidence consume the extracted order/route predicate. This preserves the semantic separation without weakening the full-compliance predicate. Failed runs 52002884551, 52002935278, 52003035333 and 52003051629 remain in Actions history. Latest code head `e22990b4be0a9f038ac46e11746e70a7541650dd` has passed the pinned Lean build; executable model inventory is still running in run 52003370481.
+
+
+### Warrant provenance exclusivity — 26 December 2026
+
+The conditional warrant evidence is now exclusive in both directions: the complainant bundle must provide a complete positive warrant document/artifact provenance packet; the respondent-only bundle must omit the warrant identity and all warrant source/authenticity/artifact assertions. Added a negative regression rejecting phantom warrant provenance on the respondent route. Exact-head CI pending.
