@@ -8715,3 +8715,8 @@ The exact code head `f8c45f10ae81a3c8a7843fc4ec0b34dea13df5f0` passed both the p
 ## 26 December 2026 — Regulation 24 source identity integrity
 
 Strengthened `Regulation24PartyServiceSourceEvidenceLinked` and `Regulation24AlternativeServiceSourceEvidenceLinked` to require positive canonical identity values and nonempty case references. Optional Form 31/Form 32 identities, when present, must be positive. Added negative regressions proving that mutually matching zero party identities, empty case references and zero service-requester identities cannot satisfy source provenance. Existing positive source fixtures continue to exercise the full packet joins. The semantic predicate commit's pinned Lean build passed; executable inventory for the current semantic and verification heads is still running. This does not authenticate the underlying records or establish the truth of service.
+
+
+### Regression syntax correction — 26 December 2026
+
+The first zero-identity regression commit failed Lean parsing because Lean record-update fields require comma separators. The predicates themselves compiled successfully in the preceding semantic commit; the verification fixtures have now been corrected with explicit separators. The failed run is retained in Actions history (52000302983); corrected exact-head CI pending.
