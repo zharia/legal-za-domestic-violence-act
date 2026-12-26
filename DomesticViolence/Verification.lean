@@ -29910,6 +29910,32 @@ example : ¬ Regulation16FilingJoinCompliant regulation16WrongProviderIdentity :
     regulation16WrongProviderIdentity, regulation16ValidFilingJoin,
     regulation16ValidProviderAffidavit, regulation16ValidForm18Content]
 
+def regulation17ValidForm19ExtensionContent : Regulation17Form19Content :=
+  { applicationIdentity := 1901
+    directionIdentity := 1701
+    providerIdentity := 501
+    deponentIdentity := 502
+    requestedRelief := .extension
+    cancellationGround := none
+    applicationAndDirectionNumbersRecorded := True
+    clerkNameAndContactDetailsRecorded := True
+    providerContactDetailsRecorded := True
+    deponentNameIdentityDesignationAndProviderAddressRecorded := True
+    supportingGroundsAndFactsRecorded := True
+    extensionOfFurtherFiveCourtDaysRequested := True
+    deponentAuthorisedOnBehalfOfProvider := True
+    deponentAuthorisationAttached := True
+    declarationSigned := True
+    oathOrAffirmationAdministered := True
+    commissionerOfOathsIdentity := 504
+    commissionerDetailsRecorded := True }
+
+def regulation17ValidForm19CancellationContent : Regulation17Form19Content :=
+  { regulation17ValidForm19ExtensionContent with
+    requestedRelief := .cancellation
+    cancellationGround := some .noServiceToRespondent
+    extensionOfFurtherFiveCourtDaysRequested := False }
+
 def regulation17ValidProviderApplication : Regulation17ProviderApplication :=
   { affidavitCorrespondsSubstantiallyWithForm19 := True
     applicationFiledWithClerkByHandOrElectronically := True
@@ -29918,6 +29944,7 @@ def regulation17ValidProviderApplication : Regulation17ProviderApplication :=
 
 def regulation17ValidExtensionJoin : Regulation17FilingJoin :=
   { application := regulation17ValidProviderApplication
+    form19Content := regulation17ValidForm19ExtensionContent
     channel := .byHand
     requestedRelief := .extension
     identityLink := {
@@ -29936,16 +29963,21 @@ def regulation17ValidExtensionJoin : Regulation17FilingJoin :=
 
 example : Regulation17FilingJoinCompliant regulation17ValidExtensionJoin := by
   simp [Regulation17FilingJoinCompliant, Regulation17Compliant,
-    Regulation17FilingIdentityLinked, regulation17ValidExtensionJoin,
-    regulation17ValidProviderApplication]
+    Regulation17Form19ContentCompliant, Regulation17FilingIdentityLinked,
+    regulation17ValidExtensionJoin, regulation17ValidProviderApplication,
+    regulation17ValidForm19ExtensionContent]
 
 def regulation17ValidCancellationJoin : Regulation17FilingJoin :=
-  { regulation17ValidExtensionJoin with requestedRelief := .cancellation }
+  { regulation17ValidExtensionJoin with
+      form19Content := regulation17ValidForm19CancellationContent
+      requestedRelief := .cancellation }
 
 example : Regulation17FilingJoinCompliant regulation17ValidCancellationJoin := by
   simp [Regulation17FilingJoinCompliant, Regulation17Compliant,
-    Regulation17FilingIdentityLinked, regulation17ValidCancellationJoin,
-    regulation17ValidExtensionJoin, regulation17ValidProviderApplication]
+    Regulation17Form19ContentCompliant, Regulation17FilingIdentityLinked,
+    regulation17ValidCancellationJoin, regulation17ValidExtensionJoin,
+    regulation17ValidProviderApplication, regulation17ValidForm19CancellationContent,
+    regulation17ValidForm19ExtensionContent]
 
 def regulation17WrongDirectionIdentity : Regulation17FilingJoin :=
   { regulation17ValidExtensionJoin with
@@ -29956,8 +29988,9 @@ def regulation17WrongDirectionIdentity : Regulation17FilingJoin :=
 
 example : ¬ Regulation17FilingJoinCompliant regulation17WrongDirectionIdentity := by
   simp [Regulation17FilingJoinCompliant, Regulation17Compliant,
-    Regulation17FilingIdentityLinked, regulation17WrongDirectionIdentity,
-    regulation17ValidExtensionJoin, regulation17ValidProviderApplication]
+    Regulation17Form19ContentCompliant, Regulation17FilingIdentityLinked,
+    regulation17WrongDirectionIdentity, regulation17ValidExtensionJoin,
+    regulation17ValidProviderApplication, regulation17ValidForm19ExtensionContent]
 
 
 /-! ## Regulations 18–19 court-identified clerk service and provider evidence -/
