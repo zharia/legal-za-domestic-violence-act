@@ -36535,6 +36535,94 @@ example : Regulation25Compliant regulation25ElectronicSubmission := by
 
 
 
+/-! ## Regulation 23-to-25 warrant continuity -/
+
+def regulation23To25ValidWarrantJoin : Regulation25WarrantJoin :=
+  { regulation25ValidWarrantJoin with
+    identityLink := {
+      regulation25ValidWarrantJoin.identityLink with
+      protectionOrderIdentity := 230
+      protectionOrderIdentityInWarrant := 230
+      protectionOrderIdentityInRepository := 230
+      protectionOrderIdentityInPoliceBundle := 230
+      warrantIdentity := 231
+      warrantIdentityInICMS := 231
+      warrantIdentityInRepository := 231
+      warrantIdentityInPoliceBundle := 231
+      caseReference := "DVA-23-001"
+      caseReferenceInWarrant := "DVA-23-001"
+      caseReferenceInICMS := "DVA-23-001"
+      caseReferenceInRepository := "DVA-23-001"
+      caseReferenceInPoliceBundle := "DVA-23-001"
+    } }
+
+def regulation23To25ValidWarrantSource : Regulation25WarrantSourceEvidence :=
+  { regulation25ValidWarrantSource with
+    warrantIdentity := 231
+    warrantIdentityInICMSCapture := 231
+    warrantIdentityInRepository := 231
+    warrantIdentityInPoliceBundle := 231
+    protectionOrderIdentity := 230
+    protectionOrderIdentityInWarrant := 230
+    protectionOrderIdentityInRepository := 230
+    protectionOrderIdentityInPoliceBundle := 230
+    caseReference := "DVA-23-001"
+    caseReferenceInWarrant := "DVA-23-001"
+    caseReferenceInICMSCapture := "DVA-23-001"
+    caseReferenceInRepository := "DVA-23-001"
+    caseReferenceInPoliceBundle := "DVA-23-001" }
+
+def regulation23To25ValidWarrantContinuity : Regulation23To25WarrantContinuity :=
+  { complainantService := regulation23ComplainantJoin
+    regulation23WarrantSource := regulation23WarrantSource
+    warrantIssue := regulation23To25ValidWarrantJoin
+    regulation25WarrantSource := regulation23To25ValidWarrantSource }
+
+example : Regulation23To25WarrantContinuityCompliant
+    regulation23To25ValidWarrantContinuity := by
+  simp [Regulation23To25WarrantContinuityCompliant,
+    Regulation23ComplainantTo32ServiceJoinCompliant,
+    Regulation23ComplainantServiceIdentityLinked,
+    Regulation23WarrantSourceEvidenceLinked,
+    Regulation25WarrantSourceEvidenceLinked,
+    Regulation25WarrantJoinCompliant, Regulation25WarrantIdentityLinked,
+    Regulation25Compliant, Regulation32Compliant,
+    Regulation32AuthorityCompliant, Regulation32ReturnCompliant,
+    Regulation32ElectronicCompliant, Regulation32NonServiceCompliant,
+    Regulation32AmendedDocumentCompliant,
+    regulation23To25ValidWarrantContinuity,
+    regulation23ComplainantJoin, regulation23ValidInterimOrder,
+    regulation11To32ValidInPersonJoin, regulation23WarrantSource,
+    regulation23To25ValidWarrantJoin, regulation25ValidWarrantIssue,
+    regulation23To25ValidWarrantSource, regulation25ValidWarrantSource]
+
+/-- Regulation 25 cannot refer to a different warrant from the one served
+on the complainant under Regulation 23(3)(b). -/
+example : ¬ Regulation23To25WarrantContinuityCompliant
+    { regulation23To25ValidWarrantContinuity with
+      warrantIssue := {
+        regulation23To25ValidWarrantJoin with
+        identityLink := {
+          regulation23To25ValidWarrantJoin.identityLink with
+          warrantIdentity := 232
+        }
+      } } := by
+  simp [Regulation23To25WarrantContinuityCompliant,
+    Regulation23ComplainantTo32ServiceJoinCompliant,
+    Regulation23ComplainantServiceIdentityLinked,
+    Regulation23WarrantSourceEvidenceLinked,
+    Regulation25WarrantSourceEvidenceLinked,
+    Regulation25WarrantJoinCompliant, Regulation25WarrantIdentityLinked,
+    Regulation25Compliant, Regulation32Compliant,
+    Regulation32AuthorityCompliant, Regulation32ReturnCompliant,
+    Regulation32ElectronicCompliant, Regulation32NonServiceCompliant,
+    Regulation32AmendedDocumentCompliant,
+    regulation23To25ValidWarrantContinuity,
+    regulation23ComplainantJoin, regulation23ValidInterimOrder,
+    regulation11To32ValidInPersonJoin, regulation23WarrantSource,
+    regulation23To25ValidWarrantJoin, regulation25ValidWarrantIssue,
+    regulation23To25ValidWarrantSource, regulation25ValidWarrantSource]
+
 /-! ## Regulation 26 Form 34 and further-warrant integration -/
 
 example : ¬ Regulation26FurtherWarrantJoinCompliant
