@@ -4316,6 +4316,47 @@ def Regulation24AlternativeServiceSourceEvidenceLinked
   source.requesterNotificationArtifactMatchesRecord
 
 
+/-- Regulation 24(4)–(5) timing is modelled separately from the
+party-specific alternative-service request.
+
+Subregulation (4) requires Forms 40 and 41 where the clerk cannot serve one
+or both parties. Subregulation (5) states that, after service under (3) has
+been effected, those forms must be captured on ICMS and the relevant
+information recorded in the repository. This preserves the textual trigger:
+a partial-service case can satisfy (3) for one party while (4) is engaged
+for the other; a total non-service case does not satisfy the express
+subregulation (5) timing condition. No converse is inferred. -/
+structure Regulation24Subreg45CaptureTiming where
+  clerkUnableToServeOneOrBothParties : Prop
+  serviceEffectedUnderSubreg3 : Prop
+  form40CompletedUnderSubreg4 : Prop
+  form41CompletedUnderSubreg4 : Prop
+  form40CapturedOnICMS : Prop
+  form41CapturedOnICMS : Prop
+  form40RelevantInformationRecordedInRepository : Prop
+  form41RelevantInformationRecordedInRepository : Prop
+
+def Regulation24Subreg45CaptureTimingCompliant
+    (t : Regulation24Subreg45CaptureTiming) : Prop :=
+  (t.clerkUnableToServeOneOrBothParties →
+    (t.form40CompletedUnderSubreg4 ∧ t.form41CompletedUnderSubreg4)) ∧
+  (t.serviceEffectedUnderSubreg3 →
+    (t.form40CapturedOnICMS ∧
+     t.form41CapturedOnICMS ∧
+     t.form40RelevantInformationRecordedInRepository ∧
+     t.form41RelevantInformationRecordedInRepository))
+
+/-- Where service under subregulation (3) has been effected, the
+subregulation (5) capture and repository duties follow. -/
+theorem regulation24_subreg5_capture_follows_service
+    (t : Regulation24Subreg45CaptureTiming)
+    (h : Regulation24Subreg45CaptureTimingCompliant t)
+    (hService : t.serviceEffectedUnderSubreg3) :
+    t.form40CapturedOnICMS ∧ t.form41CapturedOnICMS ∧
+      t.form40RelevantInformationRecordedInRepository ∧
+      t.form41RelevantInformationRecordedInRepository :=
+  h.2 hService
+
 /-- Identity continuity across Regulation 11's service bundle and the
 common Regulation 32 return/proof records. The intended respondent remains
 the same person across the interim order, application, supporting affidavit
