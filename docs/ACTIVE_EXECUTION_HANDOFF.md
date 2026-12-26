@@ -1727,3 +1727,6 @@ A new typed source layer now distinguishes Form 25 request source document/artif
 
 
 **Accepted:** s 5B(11)(b) cross-route source regressions passed exact-head full CI `51872038073` at `e9e7ab7f597d5273616e509aea2fda6007814b18`. Form 24 and Form 26 cannot be substituted for one another; a same-order/different-challenge Form 26 source and same-challenge/different-request Form 25 source are rejected. The next provenance gap is the direct source-document/artifact layer for Form 24 itself, analogous to the newly added Form 25/Form 26 source packet.
+
+
+**Accepted:** the Regulation 20 Form 25/Form 26 source-provenance layer passed exact-head full CI `51872225535` at `e8d67319c598a97a5e921ea75a5f2232cf9a5e4c`. Form 25 request and Form 26 affidavit source documents/artifacts are distinct and bound to their court/service/capture/submission copies and common transaction. Form 24 now has its own parallel source-document/artifact provenance for the challenge form and its supporting affidavit; positive and negative artifact tests are at `f29b5adec4e60168273ec8d5413d5c21206f766d`, exact-head CI `51872513065` queued.
