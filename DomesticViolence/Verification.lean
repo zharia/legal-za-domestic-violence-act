@@ -14125,6 +14125,30 @@ example : ¬ Regulation32NonServiceRoutingCompliant
     regulation32NonServiceRoutingFixture]
 
 
+
+
+/-- A sheriff is a valid return filer under Regulation 32(7). -/
+example : Regulation32ReturnCompliant
+    { regulation29ValidServiceReturn with returnFiler := .sheriff } := by
+  simp [Regulation32ReturnCompliant, IsRegulation32ReturnFiler,
+    regulation29ValidServiceReturn]
+
+/-- An otherwise-authorised actor is not automatically a Regulation 32(7)
+return filer. -/
+example : ¬ Regulation32ReturnCompliant
+    { regulation29ValidServiceReturn with
+      returnFiler := .otherActorAuthorisedByActOrRegulations } := by
+  simp [Regulation32ReturnCompliant, IsRegulation32ReturnFiler,
+    regulation29ValidServiceReturn]
+
+/-- A member of SAPS is a permitted Regulation 32(13)(a) re-routing actor. -/
+example : Regulation32NonServiceRoutingCompliant
+    { regulation32NonServiceRoutingFixture with
+      failedHandServiceActor := .sapsMember } := by
+  simp [Regulation32NonServiceRoutingCompliant,
+    regulation32NonServiceRoutingFixture]
+
+
 end DomesticViolenceAct
 
 
