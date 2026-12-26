@@ -7515,6 +7515,9 @@ structure Regulation32ElectronicServiceEvent where
   receivedOrPrintedDocumentHasForceOfOriginal : Prop
   deliveryEvidenceIdentity : Option Nat
   deliveryEvidenceServiceEventIdentity : Nat
+  deliveryEvidenceDocumentIdentity : Nat
+  deliveryEvidenceDestinationIdentity : Nat
+  deliveryEvidenceRecipientIdentity : Nat
   returnOfServiceIdentity : Option Nat
   returnServiceEventIdentity : Nat
   proofAttachedToReturn : Prop
@@ -7533,6 +7536,9 @@ def Regulation32ElectronicServiceEventCompliant
   e.receivedOrPrintedDocumentHasForceOfOriginal ∧
   e.deliveryEvidenceIdentity.isSome = true ∧
   e.deliveryEvidenceServiceEventIdentity = e.serviceEventIdentity ∧
+  e.deliveryEvidenceDocumentIdentity = e.documentIdentity ∧
+  e.deliveryEvidenceDestinationIdentity = e.destinationIdentity ∧
+  e.deliveryEvidenceRecipientIdentity = e.intendedRecipientIdentity ∧
   e.returnOfServiceIdentity.isSome = true ∧
   e.returnServiceEventIdentity = e.serviceEventIdentity ∧
   e.proofAttachedToReturn ∧
