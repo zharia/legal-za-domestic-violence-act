@@ -1792,3 +1792,6 @@ The Regulation 32(13)–(14) return-receipt and notification chronology refineme
 
 
 The Regulation 32 non-service re-routing model now uses a closed destination type (police station or sheriff serving the respondent's new area), and this increment passed full CI on exact commit `13ccfebd1bf1` ([run 51978298822](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51978298822)). The subsequent Form 42 failed-service-event provenance join is under verification.
+
+
+The Form 41/Form 42 chain now preserves the originating failed-service event as well as the case and intended recipient. This refinement passed full CI on exact commit `e81c9d1c62e08d1289b1aca32787c55cebaf9b79` ([run 51978529075](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51978529075)).
