@@ -20779,8 +20779,8 @@ def regulation29ValidNotification : Regulation29FinalOrderNotification :=
     stationServesSelectedRespondentArea := True
     nationalCommissionerIsCorrectRecipient := True
     notificationAsSoonAsReasonablyPossible := True
-    protectionOrderIssueTimeHours := 100
-    notificationTimeHours := 124
+    protectionOrderIssueTimeMinutes := 6000
+    notificationTimeMinutes := 7440
     stationCommanderService := regulation29ValidHandService
     nationalCommissionerService := regulation29ValidElectronicService
     bothServicesCompletedBeforeCapture := True
@@ -20836,11 +20836,11 @@ def regulation29ValidNotificationSource : Regulation29NotificationSourceEvidence
     form37Identity := 299
     form37IdentityInStationService := 299
     form37IdentityInCommissionerService := 299
-    protectionOrderIssueTimeHours := 100
-    notificationTimeHours := 124
-    stationServiceTimeHours := 125
-    commissionerServiceTimeHours := 126
-    icmsCaptureTimeHours := 127
+    protectionOrderIssueTimeMinutes := 100
+    notificationTimeMinutes := 124
+    stationServiceTimeMinutes := 7441
+    commissionerServiceTimeMinutes := 7442
+    icmsCaptureTimeMinutes := 7443
     form37SourceOriginRecorded := True
     form37AuthenticityAssessmentRecorded := True
     finalOrderSourceOriginRecorded := True
@@ -20854,6 +20854,21 @@ def regulation29ValidNotificationSource : Regulation29NotificationSourceEvidence
     finalOrderArtifactMatchesCourtRecord := True
     stationReturnMatchesServiceAndICMS := True
     commissionerReturnMatchesServiceAndICMS := True }
+
+/-- The Regulation 29 deadline accepts the exact 24-hour boundary. -/
+example : Regulation29Within24Hours regulation29ValidNotification := by
+  decide
+
+/-- One minute beyond Regulation 29's 24-hour outer limit is late. -/
+example : ¬ Regulation29Within24Hours
+    { regulation29ValidNotification with notificationTimeMinutes := 7441 } := by
+  decide
+
+/-- A notification timestamp preceding order issue cannot satisfy the
+elapsed-time requirement. -/
+example : ¬ Regulation29Within24Hours
+    { regulation29ValidNotification with notificationTimeMinutes := 5999 } := by
+  decide
 
 example : Regulation29NotificationSourceEvidenceLinked
     regulation29ValidNotification regulation29ValidNotificationSource := by
@@ -20891,7 +20906,7 @@ example : ¬ Regulation29NotificationSourceEvidenceLinked
 
 example : ¬ Regulation29NotificationSourceEvidenceLinked
     regulation29ValidNotification
-    { regulation29ValidNotificationSource with stationServiceTimeHours := 128 } := by
+    { regulation29ValidNotificationSource with stationServiceTimeMinutes := 128 } := by
   simp [Regulation29NotificationSourceEvidenceLinked,
     Regulation29Compliant, Regulation29IdentityLinked,
     Regulation29Form37ContentComplete, Regulation29Within24Hours,
@@ -20937,7 +20952,7 @@ example : ¬ Regulation29IdentityLinked
   simp [Regulation29IdentityLinked, regulation29ValidNotification]
 
 def regulation29LateNotification : Regulation29FinalOrderNotification :=
-  { regulation29ValidNotification with notificationTimeHours := 125 }
+  { regulation29ValidNotification with notificationTimeMinutes := 125 }
 
 example : ¬ Regulation29Within24Hours regulation29LateNotification := by
   simp [Regulation29Within24Hours, regulation29LateNotification,
