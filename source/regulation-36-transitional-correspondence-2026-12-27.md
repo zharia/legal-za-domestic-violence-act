@@ -1,0 +1,31 @@
+# Regulation 36 — repeal and transitional correspondence
+
+**Instrument:** Domestic Violence Regulations, 2022, GN R.3289, Government Gazette 48428, RG 11572, 14 April 2023.  
+**Primary source:** [Official Gazette PDF](https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf), Regulation 36(1)–(2), printed p. 22.  
+**Lean:** `DomesticViolence/RegulationSemantics.lean`; regressions in `DomesticViolence/Verification.lean`.
+
+## Enacted rule
+
+Regulation 36(1) repeals the regulations published under GN R.1311 of 5 November 1999. Regulation 36(2) preserves an act done under a provision of those repealed regulations only where that act could have been done under a corresponding provision of the 2022 Regulations; in that event it is regarded as having been done under the corresponding new provision.
+
+The correspondence condition is substantive. Repeal alone does not make every prior act transferable, and a deemed continuation must identify the corresponding new provision.
+
+## Model refinement
+
+The existing `Regulation36Transitional` predicate retains the instrument-level repeal and preservation rule. The event-level `Regulation36TransitionalActLink` binds the prior act and repealed provision to a corresponding new provision when the act qualifies.
+
+The predicate now also closes the negative branch: where the prior act could not have been done under a corresponding new provision, the model rejects a claimed corresponding provision, an attached new-provision identity, or deemed continuation. The positive branch continues to require a positive corresponding-provision identity and deemed treatment.
+
+## Verification
+
+Positive regression: a prior act under an identified repealed provision is carried to an identified corresponding new provision.
+
+Negative regressions reject:
+- a qualifying prior act omitted from deemed continuation;
+- a qualifying prior act without an identified corresponding new provision;
+- a prior act outside the correspondence condition that nevertheless claims a corresponding new provision; and
+- deemed continuation where the correspondence condition is false.
+
+The model does not itself decide whether a real-world prior act could legally have been done under a corresponding new provision. That is a source-and-fact classification requiring legal analysis. The model enforces the consequence once that classification is supplied.
+
+Exact-head pinned Lean CI, including executable model inventory, is pending. This is a bounded transitional-rule refinement, not closure of A1 or the DVA as a whole.
