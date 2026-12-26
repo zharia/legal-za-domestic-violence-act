@@ -36580,22 +36580,7 @@ def regulation23To25ValidWarrantContinuity : Regulation23To25WarrantContinuity :
 
 example : Regulation23To25WarrantContinuityCompliant
     regulation23To25ValidWarrantContinuity := by
-  simp [Regulation23To25WarrantContinuityCompliant,
-    Regulation23ComplainantTo32ServiceJoinCompliant,
-    Regulation23ComplainantServiceIdentityLinked,
-    Regulation23WarrantSourceEvidenceLinked,
-    Regulation25WarrantSourceEvidenceLinked,
-    Regulation25WarrantJoinCompliant, Regulation25WarrantIdentityLinked,
-    Regulation25Compliant, Regulation23OrderAndRouteCompliant, Regulation32Compliant,
-    Regulation32AuthorityCompliant, Regulation32ReturnCompliant,
-    Regulation32ElectronicCompliant, Regulation32NonServiceCompliant,
-    Regulation32AmendedDocumentCompliant,
-    regulation23To25ValidWarrantContinuity,
-    regulation23ComplainantJoin, regulation23ValidInterimOrder,
-    regulation11To32ValidInPersonJoin, regulation23WarrantSource,
-    regulation23To25ValidWarrantJoin, regulation25ValidWarrantJoin,
-    regulation25ValidWarrantIssue,
-    regulation23To25ValidWarrantSource, regulation25ValidWarrantSource]
+  decide
 
 /-- Regulation 25 cannot refer to a different warrant from the one served
 on the complainant under Regulation 23(3)(b). -/
