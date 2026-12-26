@@ -254,3 +254,8 @@ Refined the Regulation 23-local initial Form 40 evidence from a positive attempt
 ### Exact-head verification — 26 December 2026
 
 The Regulation 23 initial Form 40 event model, including concrete per-attempt records and the new negative regressions, passed the pinned Lean build, proof-hole checks and executable model inventory at code head `49fa97f860ee23fe66b4c4181505312e69dff3fe` in [CI run 52007050385](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52007050385). Earlier failed runs during the refinement are retained in Actions history; the forward-reference and incomplete-attempt-record issues were corrected before this accepted head. Subsequent documentation-only updates do not alter the verified Lean code.
+
+
+### Regulation 23–25 warrant continuity proof maintenance — 26 December 2026
+
+The executable model inventory exposed a proof regression after extracting `Regulation23OrderAndRouteCompliant`: the pre-existing Regulation 23-to-25 warrant continuity fixture unfolded the complete-case predicate but did not unfold the newly named order/route predicate. The underlying Lean modules compiled; the executable inventory failed at the continuity fixture. The proof now explicitly unfolds the extracted predicate. Failed inventory run 52008403210 is retained in Actions history; the corrected exact-head run is 52012222574 (`ce2fb287b3c1ef3367a6646734384dcf165141e1`) and is pending. No green status is claimed until its model-inventory step completes.
