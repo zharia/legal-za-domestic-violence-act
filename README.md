@@ -1786,3 +1786,6 @@ The Form 21 filing deadline is now checked against an actual submission timestam
 
 
 **Verification milestone:** Regulation 32's distinct actor sets and event-provenance regressions passed the complete CI workflow on exact commit `4d5e5f557e19d28118452de58f5d25391c330d81` ([run 51977808062](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51977808062)). A subsequent receipt/notification chronology refinement for subregulations 32(13)–(14) is being verified separately.
+
+
+The Regulation 32(13)–(14) return-receipt and notification chronology refinements also passed complete CI on commit `b5eba47911b59ff8b06ebfc8e1626fd2744d92f3` ([run 51978014406](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51978014406)). A further typed destination refinement is now being verified.
