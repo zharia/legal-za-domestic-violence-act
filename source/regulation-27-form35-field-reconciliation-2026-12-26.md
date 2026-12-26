@@ -74,3 +74,8 @@ The original grouped Form 35 predicates have been supplemented by a typed `Regul
 The typed record carries positive identities for the complainant, respondent, protection order, breached term, breach event and destination police station. The Regulation 27 identity predicate joins each to the corresponding identity in the existing police-report packet. Regressions reject missing complainant work-address data, missing full breach details, missing conscience-answer evidence and a substituted breached-term identity.
 
 The model preserves the conditional “reasons, if any” requirement and does not infer that completing Form 35 proves the allegation or the occurrence of a breach. Paper and electronic order/warrant bundle rules remain distinct. The first two source revisions had declaration-comment and test-fixture ordering defects; the comments have been separated and the regression moved after its fixture. Current corrected source build passed; executable inventory is still running.
+
+
+### Verification integration corrections
+
+The older direct electronic-bundle Form 35 example now supplies `regulation27ValidForm35Content`, and its proof unfolds the new field-level predicate. This preserves the prior paper/electronic distinction while ensuring every Form 35 record carries the new field model. Corrected exact-head CI pending.
