@@ -424,3 +424,8 @@ The Form 37 notification workflow now requires positive canonical identities for
 ### Regulations 30–31 — positive identity integrity
 
 The Form 38 application and Form 39 notice workflow now reject zero-valued canonical identities even where duplicated records agree. Positive checks cover case, application, applicant, complainant, respondent, existing protection order and other party in Regulation 30, and case, application, parties, applicant, existing order, Form 39 and clerk in Regulation 31. Existing role-specific party joins and forwarding continuity remain. Exact-head CI pending.
+
+
+### Regulations 27–28 — positive identity integrity
+
+Regulation 27's Form 35/police packet now requires positive case, protection-order, warrant, complainant, deponent, respondent, breached-term, breach-event and police-station identities. Regulation 28's Form 36/docket/duplicate-notice workflow now requires positive case, respondent, SAPS-member, hearing and notice identities. Regressions reject matching zero case/warrant identities in Regulation 27 and matching zero case/notice identities in Regulation 28. Existing content, handover, docket, clerk-copy and discretionary warrant-gateway rules remain unchanged. Exact-head CI pending.
