@@ -1480,8 +1480,62 @@ inductive Regulation17RequestedRelief
   | cancellation
   deriving DecidableEq, Repr
 
+inductive Regulation17CancellationGround
+  | noServiceToRespondent
+  | noServiceToComplainant
+  | requestedInformationUnavailableInProviderRecords
+  | providerDoesNotHostOrDiscloseCommunication
+  deriving DecidableEq, Repr
+
+/-- Form 19's selected relief and supporting affidavit particulars. The
+extension route is specifically for a further five court days; cancellation
+must select one of the prescribed grounds. -/
+structure Regulation17Form19Content where
+  applicationIdentity : Nat
+  directionIdentity : Nat
+  providerIdentity : Nat
+  deponentIdentity : Nat
+  requestedRelief : Regulation17RequestedRelief
+  cancellationGround : Option Regulation17CancellationGround
+  applicationAndDirectionNumbersRecorded : Prop
+  clerkNameAndContactDetailsRecorded : Prop
+  providerContactDetailsRecorded : Prop
+  deponentNameIdentityDesignationAndProviderAddressRecorded : Prop
+  supportingGroundsAndFactsRecorded : Prop
+  extensionOfFurtherFiveCourtDaysRequested : Prop
+  deponentAuthorisedOnBehalfOfProvider : Prop
+  deponentAuthorisationAttached : Prop
+  declarationSigned : Prop
+  oathOrAffirmationAdministered : Prop
+  commissionerOfOathsIdentity : Nat
+  commissionerDetailsRecorded : Prop
+
+def Regulation17Form19ContentCompliant
+    (f : Regulation17Form19Content) : Prop :=
+  0 < f.applicationIdentity ∧
+  0 < f.directionIdentity ∧
+  0 < f.providerIdentity ∧
+  0 < f.deponentIdentity ∧
+  f.applicationAndDirectionNumbersRecorded ∧
+  f.clerkNameAndContactDetailsRecorded ∧
+  f.providerContactDetailsRecorded ∧
+  f.deponentNameIdentityDesignationAndProviderAddressRecorded ∧
+  f.supportingGroundsAndFactsRecorded ∧
+  (match f.requestedRelief with
+   | .extension =>
+       (f.cancellationGround = none ∧
+        f.extensionOfFurtherFiveCourtDaysRequested)
+   | .cancellation => f.cancellationGround.isSome = true) ∧
+  f.deponentAuthorisedOnBehalfOfProvider ∧
+  f.deponentAuthorisationAttached ∧
+  f.declarationSigned ∧
+  f.oathOrAffirmationAdministered ∧
+  0 < f.commissionerOfOathsIdentity ∧
+  f.commissionerDetailsRecorded
+
 structure Regulation17FilingJoin where
   application : Regulation17ProviderApplication
+  form19Content : Regulation17Form19Content
   channel : RegulationECSPSubmissionChannel
   requestedRelief : Regulation17RequestedRelief
   identityLink : Regulation17FilingIdentityLink
@@ -1494,10 +1548,15 @@ def Regulation17FilingIdentityLinked (j : Regulation17FilingJoin) : Prop :=
   l.caseReferenceInDirection = l.caseReferenceInICMSCapture ∧
   l.caseReferenceInDirection = l.caseReferenceInCourtSubmission ∧
   l.applicationIdentity = l.applicationIdentityInICMSCapture ∧
-  l.applicationIdentity = l.applicationIdentityInCourtSubmission
+  l.applicationIdentity = l.applicationIdentityInCourtSubmission ∧
+  j.form19Content.applicationIdentity = l.applicationIdentity ∧
+  j.form19Content.directionIdentity = l.directionIdentity ∧
+  j.form19Content.providerIdentity = l.providerIdentityInApplication ∧
+  j.form19Content.requestedRelief = j.requestedRelief
 
 def Regulation17FilingJoinCompliant (j : Regulation17FilingJoin) : Prop :=
   Regulation17Compliant j.application ∧
+  Regulation17Form19ContentCompliant j.form19Content ∧
   Regulation17FilingIdentityLinked j
 
 /-- Regulation 18: Form 20 court request, service/capture, and Form 21
