@@ -58,6 +58,12 @@ Source-unit record: `source/regulation-3-actor-recipient-reconciliation-2026-12-
 
 The source requires more than preparation, substantial correspondence and signature: Regulation 4(2) says the duly completed and signed Form 2 report **must be submitted** to a social worker or SAPS member by hand or electronically. The former predicate restricted the channel to hand/electronic but did not independently encode the submission event. Added `reportSubmitted` as a necessary condition after the Regulation 4 trigger, with a negative regression proving that a prepared and signed report not actually submitted is non-compliant. No deadline beyond the enacted text has been invented. See `source/regulation-4-form2-submission-reconciliation-2026-12-26.md`.
 
+## Regulation 6 — separate Form 5 handover requirement (26 December 2026)
+
+The source requires the Form 5 notice to be **handed to the complainant** (Regulation 6(2)), in addition to corresponding substantially with Form 5. The previous `Regulation6Compliant` predicate encoded form correspondence but not the handover act. Added `noticeHandedToComplainant`, with a negative regression showing that form correspondence alone is insufficient. The Form 4 list's separate hand/electronic delivery to the complainant or representative remains unchanged. The chosen-language condition remains qualified by reasonable possibility.
+
+The Gazette's Regulation 6(3) cross-reference to the notice “referred to in subregulation (3)” is retained as a source-text anomaly; the model encodes the accessibility duty without silently correcting the printed cross-reference. See `source/regulation-6-form5-handover-reconciliation-2026-12-26.md`.
+
 ## Regulations 9–10 — additional substantive model
 
 Regulation 9(1)(a)–(s) is now represented by a closed 19-constructor document-kind type, with a completeness theorem proving every constructor appears in the inventory. Each capture record requires scan/conversion to a repository-compatible format, upload under a case/unique reference, party names, identity numbers and dates of birth, legal-practitioner particulars, return date when applicable, and upload as soon as possible after submission/filing. This does not deem the integrated repository operational or s 6A commenced; those remain separate status/evidence gates.
