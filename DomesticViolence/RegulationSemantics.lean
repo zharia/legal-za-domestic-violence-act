@@ -2374,6 +2374,9 @@ def Regulation26Compliant (w : Regulation26FurtherWarrant) : Prop :=
 structure Regulation26FurtherWarrantIdentityLink where
   caseIdentity : Nat
   caseIdentityInAffidavit : Nat
+  courtIdentity : Nat
+  courtIdentityInAffidavit : Nat
+  courtIdentityInProtectionOrder : Nat
   caseIdentityInWarrant : Nat
   caseIdentityInRepository : Nat
   caseIdentityInPoliceBundle : Nat
@@ -2412,6 +2415,9 @@ def Regulation26FurtherWarrantIdentityLinked
     (j : Regulation26FurtherWarrantJoin) : Prop :=
   let l := j.identityLink
   0 < l.caseIdentity ∧
+  0 < l.courtIdentity ∧
+  l.courtIdentity = l.courtIdentityInAffidavit ∧
+  l.courtIdentity = l.courtIdentityInProtectionOrder ∧
   0 < l.protectionOrderIdentity ∧
   0 < l.existingWarrantIdentity ∧
   0 < l.furtherWarrantIdentity ∧
@@ -2438,6 +2444,7 @@ def Regulation26FurtherWarrantIdentityLinked
   l.complainantIdentity = l.complainantIdentityInOrder ∧
   l.complainantIdentity = l.complainantIdentityInNotification ∧
   j.warrant.form34Content.caseIdentity = l.caseIdentity ∧
+  j.warrant.form34Content.courtIdentity = l.courtIdentity ∧
   j.warrant.form34Content.complainantIdentity = l.complainantIdentity ∧
   j.warrant.form34Content.protectionOrderIdentity = l.protectionOrderIdentity ∧
   j.warrant.form34Content.respondentIdentity = l.respondentIdentity ∧
@@ -2485,6 +2492,9 @@ structure Regulation26FurtherWarrantSourceEvidence where
   protectionOrderIdentityInPoliceBundle : Nat
   caseIdentity : Nat
   caseIdentityInAffidavit : Nat
+  courtIdentity : Nat
+  courtIdentityInAffidavit : Nat
+  courtIdentityInProtectionOrder : Nat
   caseIdentityInWarrant : Nat
   caseIdentityInRepository : Nat
   caseIdentityInPoliceBundle : Nat
@@ -2579,6 +2589,10 @@ def Regulation26FurtherWarrantSourceEvidenceLinked
     source.protectionOrderIdentityInRepository ∧
   source.protectionOrderIdentity =
     source.protectionOrderIdentityInPoliceBundle ∧
+  0 < source.courtIdentity ∧
+  source.courtIdentity = join.identityLink.courtIdentity ∧
+  source.courtIdentity = source.courtIdentityInAffidavit ∧
+  source.courtIdentity = source.courtIdentityInProtectionOrder ∧
   0 < source.caseIdentity ∧
   source.caseIdentity = join.identityLink.caseIdentity ∧
   source.caseIdentity = source.caseIdentityInAffidavit ∧
