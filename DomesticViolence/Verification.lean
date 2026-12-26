@@ -29791,7 +29791,8 @@ def regulation16ValidForm18Content : Regulation16Form18Content :=
     originNumberFoundInProviderRecords := False
     hostingProviderInformationRecorded := True
     removalAndDisablingCapabilityAssessmentRecorded := True
-    additionalRemovalFacilitationInformationRecorded := True
+    respondentOrProviderIdentificationInformationAvailable := False
+    respondentOrProviderIdentificationInformationRecorded := False
     respondentNotifiedWithin48HoursOfProvidingInformation := True
     respondentNotificationElectronicMethodRecorded := True
     respondentNotificationRecipientIdentity := 503
@@ -29854,6 +29855,16 @@ the information to court. -/
 example : ¬ Regulation16Form18ContentCompliant
     { regulation16ValidForm18Content with
       respondentNotifiedWithin48HoursOfProvidingInformation := False } := by
+  simp [Regulation16Form18ContentCompliant, regulation16ValidForm18Content]
+
+/-- In the unavailable-number branch, additional information available
+to identify the respondent/provider must be recorded. -/
+example : ¬ Regulation16Form18ContentCompliant
+    { regulation16ValidForm18Content with
+      informationBasis := .originatingNumberUnavailableInDirection
+      originNumberSearchInProviderRecordsCompleted := True
+      respondentOrProviderIdentificationInformationAvailable := True
+      respondentOrProviderIdentificationInformationRecorded := False } := by
   simp [Regulation16Form18ContentCompliant, regulation16ValidForm18Content]
 
 /-- The deponent's authority to depose to Form 18 must be attached. -/
