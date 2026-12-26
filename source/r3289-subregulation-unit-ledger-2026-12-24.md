@@ -220,3 +220,8 @@ The earlier ledger statement that the textual timing relationship remained unres
 ### Regulation 23 alternative-service source provenance — 26 December 2026
 
 Added `Regulation23AlternativeServiceSourceEvidence` and its linked predicate. It requires distinct positive Form 40/41/42 and requester-notification document/artifact identities, court/case-record equality, source-origin and authenticity assessments, and identity continuity for the final order, case, intended recipient, requester, service event, Form 41 request and Form 42 order. The warrant is optional but conditional on bundle type: absent for respondent-original-order service, present and positive for complainant-certified-order-plus-original-warrant service. Positive source fixtures cover both branches; negative regressions reject a substituted complainant warrant and missing Form 42 authenticity assessment. Exact-head CI pending.
+
+
+### Conditional warrant source-artifact provenance — 26 December 2026
+
+The complainant alternative-service source packet now requires more than a matching warrant number: it carries the warrant's separate source-document identity and source-artifact identity, each matched to the court record, together with source-origin, authenticity-assessment and artifact-match assertions. These warrant source fields must all be present and positive for the complainant certified-order-plus-original-warrant bundle; all must be absent for the respondent original-order-only bundle. Regressions reject a missing warrant artifact and a substituted court-record artifact identity. Exact-head CI pending.
