@@ -33296,6 +33296,8 @@ def regulation27ValidBreachSource : Regulation27BreachSourceEvidence :=
     warrantArtifactIdentity := 27006
     warrantArtifactIdentityInPoliceBundle := 27006
     policeReceiptRecordIdentity := 27007
+    policeReceiptArtifactIdentity := 27008
+    policeReceiptArtifactIdentityInRecord := 27008
     caseIdentity := 2700
     caseIdentityInAffidavit := 2700
     caseIdentityInPoliceReport := 2700
@@ -33329,6 +33331,8 @@ def regulation27ValidBreachSource : Regulation27BreachSourceEvidence :=
     warrantSourceOriginRecorded := True
     warrantAuthenticityAssessmentRecorded := True
     policeReceiptSourceOriginRecorded := True
+    policeReceiptAuthenticityAssessmentRecorded := True
+    policeReceiptArtifactMatchesRecord := True
     affidavitArtifactMatchesPoliceReceipt := True
     protectionOrderArtifactMatchesBundle := True
     warrantArtifactMatchesRecordAndBundle := True }
@@ -33392,6 +33396,26 @@ example : ¬ Regulation27BreachSourceEvidenceLinked
     regulation27ValidBreachReportJoin
     { regulation27ValidBreachSource with
       warrantArtifactIdentityInPoliceBundle := 999 } := by
+  simp [Regulation27BreachSourceEvidenceLinked,
+    Regulation27BreachReportJoinCompliant, Regulation27BreachIdentityLinked,
+    Regulation27Compliant, regulation27ValidBreachReportJoin,
+    regulation27ValidPaperBreach, regulation27ValidBreachSource]
+
+/-- The police receipt's captured artifact must be independently
+identified and matched to its receipt record. -/
+example : ¬ Regulation27BreachSourceEvidenceLinked
+    regulation27ValidBreachReportJoin
+    { regulation27ValidBreachSource with
+      policeReceiptArtifactIdentityInRecord := 999 } := by
+  simp [Regulation27BreachSourceEvidenceLinked,
+    Regulation27BreachReportJoinCompliant, Regulation27BreachIdentityLinked,
+    Regulation27Compliant, regulation27ValidBreachReportJoin,
+    regulation27ValidPaperBreach, regulation27ValidBreachSource]
+
+example : ¬ Regulation27BreachSourceEvidenceLinked
+    regulation27ValidBreachReportJoin
+    { regulation27ValidBreachSource with
+      policeReceiptAuthenticityAssessmentRecorded := False } := by
   simp [Regulation27BreachSourceEvidenceLinked,
     Regulation27BreachReportJoinCompliant, Regulation27BreachIdentityLinked,
     Regulation27Compliant, regulation27ValidBreachReportJoin,
