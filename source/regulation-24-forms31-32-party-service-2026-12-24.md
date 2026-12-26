@@ -92,7 +92,7 @@ Removed the stale requirement in `Regulation24Compliant` that Form 40/41 capture
 
 The next warrant tranche is now implemented in `DomesticViolence/RegulationSemantics.lean` and `DomesticViolence/Verification.lean`. Regulation 25's Form 33 warrant, same-day ICMS/repository capture and submission of the certified warrant and protection-order copy to the complainant's chosen police station remain separately modelled and source-linked. Regulation 26's Form 34 affidavit, existing-warrant disposition, further warrant, repository capture, chosen-station submission and electronic complainant notification remain separately modelled; no Regulation 25 ICMS duty is imported into Regulation 26.
 
-The identity joins now additionally reject zero-valued case, protection-order, warrant, complainant, chosen-station and issue-day keys. Positive and negative regressions are included. Exact-head CI for this latest identity refinement is pending; see [completion progress](../docs/COMPLETION_PROGRESS.md). The Regulation 24(5) capture-trigger integration noted above remains a separate open item.
+The identity joins now additionally reject zero-valued case, protection-order, warrant, complainant, chosen-station and issue-day keys. Positive and negative regressions are included. Exact-head CI for this latest identity refinement is pending; see [completion progress](../docs/COMPLETION_PROGRESS.md). The Regulation 24(5) capture-trigger integration has since been completed: partial service activates the post-service ICMS/repository capture duty; total non-service does not. Forms 40/41 completion remains required whenever the clerk cannot serve one or both parties.
 
 
 ## Regulation 24 source identity integrity — 26 December 2026
@@ -108,3 +108,8 @@ The first zero-identity regression commit failed Lean parsing because Lean recor
 ### Regulation 24 partial-service recipient-role continuity — 26 December 2026
 
 The integrated partial-service predicate now requires the successful-service branch and the alternative-service branch to name different `Regulation24ServiceRecipient` roles, in addition to their already distinct party identities. The positive fixture serves the complainant and routes the respondent through the alternative-service branch. A new negative regression preserves distinct numeric party IDs but changes the successful-service role to respondent; the combined predicate rejects that inconsistent packet. This closes a role/identity split in the composition rather than inferring roles from arbitrary numeric IDs. Exact-head CI pending.
+
+
+### Regulation 24(5) timing predicate closed — 26 December 2026
+
+The timing predicate now distinguishes the Form 40/Form 41 completion duty under (4) from the post-service capture duty under (5). When the clerk cannot serve one or both parties, both forms must be completed. If service under (3) is nevertheless effected for the other party, both forms and the relevant information must then be captured on ICMS and in the repository. Where neither party is served under (3), the post-service capture trigger is not met. The integrated source-packet predicate requires source evidence when that trigger is active. Positive partial-service and negative total-non-service/missing-source regressions cover the distinction.
