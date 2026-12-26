@@ -1785,3 +1785,6 @@ Regulation 26 source provenance now separately tracks the protection-order docum
 
 
 **Accepted:** Regulation 26 protection-order and further-warrant police-bundle artifact provenance passed exact-head full CI `51927466113` at `f822ad14b48439c50ad2a65c3aacf636cdfadac6`. The source model now distinguishes legal order/warrant identity from the document/artifact actually transmitted, and rejects substitution of the protection-order document/artifact or further-warrant bundle artifact. Next: audit Regulation 27 Form 35 field-level requirements and the complaint-to-police source receipt chain; do not infer any additional actor qualification not stated in the regulation.
+
+
+Regulation 27 Form 35 now has explicit prescribed-field predicates beyond the original core breach assertions: complainant/respondent particulars, protection-order date/court, breach dates/places, harm-risk reasons, attachment and police-station particulars, deponent execution and oath/affirmation certification. Negative regressions cover omissions. Source note `source/regulation-27-form35-field-reconciliation-2026-12-26.md`. Code head `3b544ef12c188d740c5c98cce296a3f7fa442c2e`; exact-head CI `51928035068` running. Next audit the Form 35 field mapping and source receipt join; do not treat form completion as proof the alleged breach occurred or as a substitute for the s 8(4)(a) decision.
