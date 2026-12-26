@@ -32,3 +32,8 @@ An intermediate Regulation 33/34 build passed but its executable inventory expos
 Form 38/Form 39 content predicates remain typed completeness summaries rather than a field-by-field data schema for every printed annexure field. Regulation 33 currently formalises one appeal/review record shape; universal completeness over an actual finite register remains a further data-model obligation. Regulation 34 does not formalise the separate Magistrates' Courts Act tariff/administrative machinery. These are explicit remaining tasks, not grounds to overstate whole-instrument closure.
 
 **Execution priority:** this supplementary delegated-instrument increment does not displace the controlling A1 source-authority gate. A1 remains the earliest incomplete gate; continue its outstanding source/version/discrepancy disposition before resuming downstream delegated-instrument expansion.
+
+
+## 26 December 2026 — Regulations 30–31 positive identity refinement
+
+The Form 38 and Form 39 identity predicates now require positive canonical identity keys as well as the prior equality joins. New regressions reject matching zero case and application identities in Regulation 30 and matching zero Form 39 and clerk identities in Regulation 31. This is an identity-integrity guard; it does not alter the role-dependent applicant/other-party mapping or infer that the court's actual outcome must equal the relief requested in Form 38. Exact-head CI pending.
