@@ -13839,8 +13839,11 @@ example : ¬ Regulation32PoliceAssistanceCompliant
 
 def regulation3ExplanationFixture : Regulation3Explanation :=
   { reasonablyPossibleToPerformRegulation3 := True
+    actorIdentity := 301
     actorIsSapsMember := True
+    complainantIdentity := 302
     explanationRecipient := .complainant
+    explanationRecipientIdentity := 302
     explainsShelterAndMedicalAssistance := True
     explainsProtectionOrderRightEvenWithoutCriminalComplaint := True
     explainsSafetyMonitoringNoticeOption := True
@@ -13864,7 +13867,20 @@ example : Regulation3Compliant regulation3ExplanationFixture := by
 acting on the complainant's behalf; the separate notice steps remain intact. -/
 example : Regulation3Compliant
     { regulation3ExplanationFixture with
-      explanationRecipient := .personActingOnComplainantBehalf } := by
+      explanationRecipient := .personActingOnComplainantBehalf
+      explanationRecipientIdentity := 303 } := by
+  simp [Regulation3Compliant, regulation3ExplanationFixture]
+
+/-- The explanation recipient must be the complainant or a distinct
+person acting on the complainant's behalf, with both identities recorded. -/
+example : ¬ Regulation3Compliant
+    { regulation3ExplanationFixture with
+      explanationRecipient := .personActingOnComplainantBehalf
+      explanationRecipientIdentity := 302 } := by
+  simp [Regulation3Compliant, regulation3ExplanationFixture]
+
+example : ¬ Regulation3Compliant
+    { regulation3ExplanationFixture with complainantIdentity := 0 } := by
   simp [Regulation3Compliant, regulation3ExplanationFixture]
 
 /-- The duty is assigned to a member of the South African Police Service. -/
