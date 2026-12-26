@@ -37,3 +37,8 @@ Form 38/Form 39 content predicates remain typed completeness summaries rather th
 ## 26 December 2026 — Regulations 30–31 positive identity refinement
 
 The Form 38 and Form 39 identity predicates now require positive canonical identity keys as well as the prior equality joins. New regressions reject matching zero case and application identities in Regulation 30 and matching zero Form 39 and clerk identities in Regulation 31. This is an identity-integrity guard; it does not alter the role-dependent applicant/other-party mapping or infer that the court's actual outcome must equal the relief requested in Form 38. Exact-head CI pending.
+
+
+### Exact-head CI acceptance — 26 December 2026
+
+The Regulation 30–31 positive-identity regressions passed the pinned Lean build and executable model inventory in [run 51998406451](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51998406451), code head `f8c45f10ae81a3c8a7843fc4ec0b34dea13df5f0`).
