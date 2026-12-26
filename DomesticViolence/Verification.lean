@@ -13641,7 +13641,7 @@ def regulation32HandFilingFixture : Regulation32ReturnFiling :=
     serviceOrAttemptTimeHours := 100
     filingTimeHours := 101
     filedAsSoonAsPossible := True
-    senderIdentity := 1
+    senderIdentity := 41
     clerkRecipientIdentity := 2
     destinationRecorded := False
     electronicDeliveryConfirmationObtained := False
@@ -13663,13 +13663,14 @@ def regulation32PortalFilingFixture : Regulation32ReturnFiling :=
   { regulation32EmailFilingFixture with channel := .onlinePortal }
 
 def regulation32ReturnFilingEventFixture : Regulation32ReturnFilingEventLink :=
-  { serviceEventIdentity := 90
-    returnEventIdentity := 92
+  { serviceEventIdentity := 10
+    returnEventIdentity := 10
     filingEventIdentity := 91
-    filingServiceEventIdentity := 90
-    filingReturnIdentity := 92
-    returnFilerIdentity := 1
+    filingServiceEventIdentity := 10
+    filingReturnIdentity := 10
+    returnFilerIdentity := 41
     clerkRecipientIdentity := 2
+    returnRecord := regulation32Form40EventFixture
     filing := regulation32EmailFilingFixture }
 
 example : Regulation32ReturnFilingCompliant regulation32HandFilingFixture := by
@@ -13681,7 +13682,10 @@ example : Regulation32ReturnFilingCompliant regulation32EmailFilingFixture := by
 
 example : Regulation32ReturnFilingCompliant regulation32PortalFilingFixture := by
   simp [Regulation32ReturnFilingCompliant, regulation32PortalFilingFixture,
-    regulation32EmailFilingFixture, regulation32HandFilingFixture]
+    regulation32EmailFilingFixture, regulation32HandFilingFixture,
+    Regulation32Form40EventLinkedCompliant, Regulation32Form40Compliant,
+    IsRegulation32ReturnFiler, regulation32Form40EventFixture,
+    regulation32Form40Fixture]
 
 example : Regulation32ReturnFilingEventLinkedCompliant
     regulation32ReturnFilingEventFixture := by
