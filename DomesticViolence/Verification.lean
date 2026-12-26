@@ -30330,7 +30330,27 @@ example : ¬ Regulation18To32ServiceJoinCompliant
     regulation11To32ValidInPersonJoin]
 
 def regulation19ValidProviderOutcome : Regulation19ProviderOutcome :=
-  { outcomeCorrespondsSubstantiallyWithForm22 := True
+  { form22Content := {
+      outcomeIdentity := 2201
+      applicationIdentity := 1901
+      directionIdentity := 1701
+      providerIdentity := 501
+      requestedRelief := .extension
+      outcomeMarkedSuccessful := True
+      outcomeMarkedUnsuccessful := False
+      reasonsForUnsuccessfulOutcomeRecorded := False
+      courtIdentifiedClerkIdentity := 78
+      providerServiceFaxOrEmailRecorded := True
+      magistrateSignatureRecorded := True
+      magistrateDateRecorded := True
+      clerkIdentity := 78
+      clerkContactDetailsRecorded := True
+      clerkSignatureRecorded := True
+      clerkPersalNumberRecorded := True
+      clerkDateRecorded := True
+      officeStampRecorded := True
+    }
+    outcomeCorrespondsSubstantiallyWithForm22 := True
     requestedRelief := .extension
     outcomeMarkedSuccessful := True
     outcomeMarkedUnsuccessful := False
