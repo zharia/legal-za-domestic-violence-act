@@ -37220,7 +37220,7 @@ theorem section5BFailureToFurnishGrantedCancellationSourceLinked :
       section5BFailureToFurnishGrantedCancellationDecision
       section5BFailureToFurnishReg17CancellationJoin
       section5BFailureToFurnishApplicationSource
-      section5BFailureToFurnishReg19RefusedCancellationServiceJoin
+      section5BFailureToFurnishReg19CancellationServiceJoin
       section5BFailureToFurnishOutcomeSource := by
   have hDecision :
       Section5BProviderApplicationDecisionIdentityLinked
@@ -37295,7 +37295,7 @@ theorem section5BFailureToFurnishRefusedCancellationSourceLinked :
       section5BFailureToFurnishRefusedCancellationDecision
       section5BFailureToFurnishReg17CancellationJoin
       section5BFailureToFurnishApplicationSource
-      section5BFailureToFurnishReg19CancellationServiceJoin
+      section5BFailureToFurnishReg19RefusedCancellationServiceJoin
       section5BFailureToFurnishOutcomeSource := by
   have hDecision :
       Section5BProviderApplicationDecisionIdentityLinked
