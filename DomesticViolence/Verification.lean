@@ -13922,7 +13922,8 @@ example : Regulation32ReturnFilingCompliant regulation32PortalFilingFixture := b
     regulation32EmailFilingFixture, regulation32HandFilingFixture,
     Regulation32Form40EventLinkedCompliant, Regulation32Form40Compliant,
     IsRegulation32ReturnFiler, regulation32Form40EventFixture,
-    regulation32Form40Fixture]
+    regulation32Form40Fixture, regulation32NonServiceRoutingFixture,
+    regulation32NonServiceAttemptFixture]
 
 example : Regulation32ReturnFilingEventLinkedCompliant
     regulation32ReturnFilingEventFixture := by
@@ -13931,7 +13932,8 @@ example : Regulation32ReturnFilingEventLinkedCompliant
     regulation32EmailFilingFixture, regulation32HandFilingFixture,
     Regulation32Form40EventLinkedCompliant, Regulation32Form40Compliant,
     IsRegulation32ReturnFiler, regulation32Form40EventFixture,
-    regulation32Form40Fixture]
+    regulation32Form40Fixture, regulation32NonServiceRoutingFixture,
+    regulation32NonServiceAttemptFixture]
 
 /-- The twenty-four-hour outer limit is inclusive but cannot be exceeded. -/
 example : ¬ Regulation32ReturnFilingCompliant
@@ -13958,7 +13960,8 @@ example : ¬ Regulation32ReturnFilingEventLinkedCompliant
     regulation32EmailFilingFixture, regulation32HandFilingFixture,
     Regulation32Form40EventLinkedCompliant, Regulation32Form40Compliant,
     IsRegulation32ReturnFiler, regulation32Form40EventFixture,
-    regulation32Form40Fixture]
+    regulation32Form40Fixture, regulation32NonServiceRoutingFixture,
+    regulation32NonServiceAttemptFixture]
 
 /-- A filing record cannot be attached to a different service event. -/
 example : ¬ Regulation32ReturnFilingEventLinkedCompliant
@@ -13968,7 +13971,8 @@ example : ¬ Regulation32ReturnFilingEventLinkedCompliant
     regulation32EmailFilingFixture, regulation32HandFilingFixture,
     Regulation32Form40EventLinkedCompliant, Regulation32Form40Compliant,
     IsRegulation32ReturnFiler, regulation32Form40EventFixture,
-    regulation32Form40Fixture]
+    regulation32Form40Fixture, regulation32NonServiceRoutingFixture,
+    regulation32NonServiceAttemptFixture]
 
 
 
@@ -14914,7 +14918,8 @@ example : ¬ Regulation32ReturnFilingEventLinkedCompliant
     regulation32EmailFilingFixture, regulation32HandFilingFixture,
     Regulation32Form40EventLinkedCompliant, Regulation32Form40Compliant,
     IsRegulation32ReturnFiler, regulation32Form40EventFixture,
-    regulation32Form40Fixture]
+    regulation32Form40Fixture, regulation32NonServiceRoutingFixture,
+    regulation32NonServiceAttemptFixture]
 
 /-- A filing event cannot substitute a sender identity different from the
 return-filer identity it purports to carry. -/
@@ -14926,7 +14931,8 @@ example : ¬ Regulation32ReturnFilingEventLinkedCompliant
     regulation32EmailFilingFixture, regulation32HandFilingFixture,
     Regulation32Form40EventLinkedCompliant, Regulation32Form40Compliant,
     IsRegulation32ReturnFiler, regulation32Form40EventFixture,
-    regulation32Form40Fixture]
+    regulation32Form40Fixture, regulation32NonServiceRoutingFixture,
+    regulation32NonServiceAttemptFixture]
 
 
 /-- The filing link cannot substitute a different server from the embedded
@@ -14940,7 +14946,8 @@ example : ¬ Regulation32ReturnFilingEventLinkedCompliant
     regulation32EmailFilingFixture, regulation32HandFilingFixture,
     Regulation32Form40EventLinkedCompliant, Regulation32Form40Compliant,
     IsRegulation32ReturnFiler, regulation32Form40EventFixture,
-    regulation32Form40Fixture]
+    regulation32Form40Fixture, regulation32NonServiceRoutingFixture,
+    regulation32NonServiceAttemptFixture]
 
 /-- The embedded Form 40 return must belong to the same service event as the
 filing event. -/
@@ -14953,7 +14960,8 @@ example : ¬ Regulation32ReturnFilingEventLinkedCompliant
     regulation32EmailFilingFixture, regulation32HandFilingFixture,
     Regulation32Form40EventLinkedCompliant, Regulation32Form40Compliant,
     IsRegulation32ReturnFiler, regulation32Form40EventFixture,
-    regulation32Form40Fixture]
+    regulation32Form40Fixture, regulation32NonServiceRoutingFixture,
+    regulation32NonServiceAttemptFixture]
 
 
 /-- A requester claiming complainant capacity must be the named applicant. -/
@@ -15003,7 +15011,8 @@ example : ¬ Regulation32ReturnFilingEventLinkedCompliant
     regulation32EmailFilingFixture, regulation32HandFilingFixture,
     Regulation32Form40EventLinkedCompliant, Regulation32Form40Compliant,
     IsRegulation32ReturnFiler, regulation32Form40EventFixture,
-    regulation32Form40Fixture]
+    regulation32Form40Fixture, regulation32NonServiceRoutingFixture,
+    regulation32NonServiceAttemptFixture]
 
 /-- Delivery proof is evidence of the originating service event. -/
 example : ¬ Regulation32ReturnFilingEventLinkedCompliant
@@ -15013,7 +15022,8 @@ example : ¬ Regulation32ReturnFilingEventLinkedCompliant
     regulation32EmailFilingFixture, regulation32HandFilingFixture,
     Regulation32Form40EventLinkedCompliant, Regulation32Form40Compliant,
     IsRegulation32ReturnFiler, regulation32Form40EventFixture,
-    regulation32Form40Fixture]
+    regulation32Form40Fixture, regulation32NonServiceRoutingFixture,
+    regulation32NonServiceAttemptFixture]
 
 /-- The retained return artifact is tied to the return event itself. -/
 example : ¬ Regulation32ReturnFilingEventLinkedCompliant
@@ -15023,7 +15033,8 @@ example : ¬ Regulation32ReturnFilingEventLinkedCompliant
     regulation32EmailFilingFixture, regulation32HandFilingFixture,
     Regulation32Form40EventLinkedCompliant, Regulation32Form40Compliant,
     IsRegulation32ReturnFiler, regulation32Form40EventFixture,
-    regulation32Form40Fixture]
+    regulation32Form40Fixture, regulation32NonServiceRoutingFixture,
+    regulation32NonServiceAttemptFixture]
 
 
 /-- The statutory 24-hour filing limit is minute-precise: one minute beyond
@@ -41098,8 +41109,7 @@ list are deliberately different statutory actor sets. -/
 but is not one of the three return filers enumerated in subregulation (7). -/
 example : ¬ Regulation32ReturnCompliant
     { regulation29ValidServiceReturn with returnFiler := .peaceOfficer } := by
-  simp [Regulation32ReturnCompliant, IsRegulation32ReturnFiler,
-    regulation29ValidServiceReturn]
+  decide
 
 /-- A SAPS member may file the Regulation 32(7) return without thereby
 becoming an actor in the Regulation 32(1) special hand-service list. -/
@@ -41343,7 +41353,8 @@ example : ¬ Regulation32ReturnFilingEventLinkedCompliant
     regulation32EmailFilingFixture, regulation32HandFilingFixture,
     Regulation32Form40EventLinkedCompliant, Regulation32Form40Compliant,
     IsRegulation32ReturnFiler, regulation32Form40EventFixture,
-    regulation32Form40Fixture]
+    regulation32Form40Fixture, regulation32NonServiceRoutingFixture,
+    regulation32NonServiceAttemptFixture]
 
 /-- The electronic return filing destination is the clerk, not the person
 who was the intended recipient of the underlying service event. -/
@@ -41354,7 +41365,8 @@ example : ¬ Regulation32ReturnFilingEventLinkedCompliant
     regulation32EmailFilingFixture, regulation32HandFilingFixture,
     Regulation32Form40EventLinkedCompliant, Regulation32Form40Compliant,
     IsRegulation32ReturnFiler, regulation32Form40EventFixture,
-    regulation32Form40Fixture]
+    regulation32Form40Fixture, regulation32NonServiceRoutingFixture,
+    regulation32NonServiceAttemptFixture]
 
 
 
