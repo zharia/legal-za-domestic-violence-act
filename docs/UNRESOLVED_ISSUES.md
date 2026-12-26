@@ -2075,3 +2075,6 @@ Regulation 26 hand-forwarding certification and initial source-key hardening are
 
 
 Regulation 26 expanded protection-order/further-warrant police-bundle provenance is accepted by exact-head full CI `51927466113` (`f822ad14b48439c50ad2a65c3aacf636cdfadac6`). Regulation 27 remains the next detailed audit: Form 35 field-level reconciliation and the source receipt chain need explicit review.
+
+
+Regulation 27 Form 35 field-level formalisation has been expanded to represent the prescribed fields in Parts A and B, including party particulars, protection-order court/date, breach dates/places, harm-risk reasons, attachments, police-station destination and deponent/oath certification. Negative regressions added. Exact-head CI pending at `3b544ef12c188d740c5c98cce296a3f7fa442c2e` (`51928035068`).
