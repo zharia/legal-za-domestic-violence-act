@@ -17796,6 +17796,49 @@ example :
     ReasonableGroundsAssessment.AdultReporterDetermined]
 
 
+/-- Regulation 4's functionary assessment is insufficient unless the
+person who may be a complainant is in one of the three protected classes. -/
+example : ¬ Regulation4Compliant
+    { reasonableGroundsAssessment := {
+        basis := {
+          evidenceSourceIdentified := False
+          factsAvailableAtDecision := False
+          relevantFactorsConsidered := False
+          reasonsRecorded := False }
+        potentialComplainantProtectedClass := none
+        reportPrepared := True
+        reportSubmitted := True
+        reportCorrespondsSubstantiallyWithForm2 := True
+        reportSignedByFunctionary := True
+        recipient := .socialWorker
+        channel := .byHand } := by
+  simp [Regulation4Compliant, Regulation4ReportingTrigger,
+    ReasonableGroundsAssessment.FunctionaryDetermined]
+
+/-- Regulation 5's adult-reporter trigger does not extend to an unclassified
+person: the target must be a child, person with a disability or older person. -/
+example : ¬ Regulation5ReportingTrigger
+    { reporterIsAdult := True
+      reportedPersonProtectedClass := none
+      knows := True
+      reasonableGroundsAssessment := {
+        basis := {
+          evidenceSourceIdentified := False
+          factsAvailableAtDecision := False
+          relevantFactorsConsidered := False
+          reasonsRecorded := False }
+        decisionMaker := .adultReporter
+        beliefOnReasonableGrounds := False
+        suspicionOnReasonableGrounds := False }
+      submittedAsSoonAsPossible := True
+      affidavitPrepared := True
+      affidavitCorrespondsSubstantiallyWithForm3 := True
+      affidavitSignedByAdultReporter := True
+      recipient := .socialWorker
+      channel := .byHand } := by
+  simp [Regulation5ReportingTrigger,
+    ReasonableGroundsAssessment.AdultReporterDetermined]
+
 /-- Regulation 4 cannot be triggered by an adult reporter's assessment;
 the functionary's own reasonable-grounds determination is required. -/
 example :
