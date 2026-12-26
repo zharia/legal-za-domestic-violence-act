@@ -30222,6 +30222,54 @@ example : Regulation18To32ServiceJoinCompliant regulation18To32ValidInPersonJoin
     Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
     IsRegulation32HandServiceActor, regulation11To32ValidInPersonJoin]
 
+/-- Form 20 must specify a usable date and time for the requested
+additional-evidence deadline. -/
+example : ¬ Regulation18Compliant
+    { regulation18ValidAdditionalEvidence with
+      form20Content := {
+        regulation18ValidAdditionalEvidence.form20Content with
+        affidavitDeadlineMinuteOfDay := 1440
+      } } := by
+  simp [Regulation18Compliant, Regulation18Form20ContentCompliant,
+    Regulation18Form21ContentCompliant, regulation18ValidAdditionalEvidence]
+
+/-- Form 21 must record each of the prescribed oath-question answers. -/
+example : ¬ Regulation18Compliant
+    { regulation18ValidAdditionalEvidence with
+      form21Content := {
+        regulation18ValidAdditionalEvidence.form21Content with
+        oathConscienceAnswerRecorded := False
+      } } := by
+  simp [Regulation18Compliant, Regulation18Form20ContentCompliant,
+    Regulation18Form21ContentCompliant, regulation18ValidAdditionalEvidence]
+
+/-- Form 21's deponent must be the same person identified in the service
+and affidavit provenance record. -/
+def regulation18WrongForm21Deponent : Regulation18To32ServiceJoin :=
+  { regulation18To32ValidInPersonJoin with
+    additionalEvidence := {
+      regulation18ValidAdditionalEvidence with
+      form21Content := {
+        regulation18ValidAdditionalEvidence.form21Content with
+        deponentIdentity := 999
+      }
+    } }
+
+example : ¬ Regulation18To32ServiceJoinCompliant
+    regulation18WrongForm21Deponent := by
+  simp [Regulation18To32ServiceJoinCompliant, Regulation18Compliant,
+    Regulation18Form20ContentCompliant, Regulation18Form21ContentCompliant,
+    Regulation18To32IdentityLinked, regulation18WrongForm21Deponent,
+    regulation18To32ValidInPersonJoin, regulation18ValidAdditionalEvidence,
+    regulation17ValidExtensionJoin, regulation17ValidProviderApplication,
+    Regulation17FilingJoinCompliant, Regulation17Compliant,
+    Regulation17Form19ContentCompliant, Regulation17FilingIdentityLinked,
+    regulation17ValidForm19ExtensionContent, regulation15ClerkHandAuthority,
+    Regulation32Compliant, Regulation32AuthorityCompliant,
+    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
+    IsRegulation32HandServiceActor, regulation11To32ValidInPersonJoin]
+
 def regulation18To32ValidElectronicJoin : Regulation18To32ServiceJoin :=
   { regulation18To32ValidInPersonJoin with
       serviceMode := .electronic
