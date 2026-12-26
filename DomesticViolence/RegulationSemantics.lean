@@ -7122,6 +7122,7 @@ statutory form fields. -/
 structure Regulation32Form40EventLink where
   serviceEventIdentity : Nat
   returnEventIdentity : Nat
+  returnFiler : Regulation32ServiceActor
   documentIdentity : Nat
   returnDocumentIdentity : Nat
   intendedRecipientIdentity : Nat
@@ -7133,6 +7134,7 @@ def Regulation32Form40EventLinkedCompliant
     (j : Regulation32Form40EventLink) : Prop :=
   Regulation32Form40Compliant j.form ∧
   0 < j.serviceEventIdentity ∧
+  IsRegulation32ReturnFiler j.returnFiler ∧
   j.serviceEventIdentity = j.returnEventIdentity ∧
   0 < j.documentIdentity ∧
   j.documentIdentity = j.returnDocumentIdentity ∧
