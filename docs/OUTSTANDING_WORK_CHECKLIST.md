@@ -3922,3 +3922,7 @@ Add a source-evidence layer that separately identifies the Form 34 affidavit and
 - [x] Require police-receipt authenticity assessment and artifact/record match.
 - [x] Add negative receipt-artifact substitution and missing-authenticity regressions.
 - [ ] Exact-head full CI for Regulation 27 receipt artifact provenance: `51928976874` at `2af4c4f55e4bfca0dd05e6f8b7e83432bad56b42`.
+
+
+- [x] Exact-head full CI for Regulation 27 police receipt artifact provenance: `51928976874` passed at `2af4c4f55e4bfca0dd05e6f8b7e83432bad56b42`.
+- [ ] Reconcile Regulation 28 Form 36 fields against the official Gazette and test any missing notice particulars.
