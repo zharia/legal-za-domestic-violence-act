@@ -2060,3 +2060,6 @@ The original unconditional Form 40/41 capture requirement has now been removed f
 
 
 Regulation 26 cross-regulation audit identified and corrected a missing Regulation 32(2)(b)(ii) condition: hand-forwarding the protection-order copy to the chosen police station now requires certification; electronic forwarding does not. Regression coverage added for both modes. Source evidence now requires positive case/issue-day identities and pairwise distinct warrant-capture, relevant-information-capture, police-submission and complainant-notification record IDs. Exact-head CI pending at `844a4072f8bac3549d58ea457422755802c39e50` (`51926619719`).
+
+
+The first Regulation 26 certification run `51926619719` failed in `Verification.lean` because an older inline record literal omitted the new certification field; the semantic module compiled. The literal has been corrected at `97e8d809ea9c1897cebec6ab27cb899e156d63fd`. Exact-head CI is not yet visible; acceptance remains pending.
