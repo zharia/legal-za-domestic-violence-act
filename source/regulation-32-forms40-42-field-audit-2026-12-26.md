@@ -1,0 +1,83 @@
+# Regulation 32 — prescribed service forms and source-unit audit
+
+**Date:** 26 December 2026  
+**Instrument:** Domestic Violence Regulations, 2022, GN R.3289, Government Gazette 48428, RG 11572, 14 April 2023.  
+**Primary source:** [Official Justice Gazette PDF](https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf), printed pp. 19–21 (Regulation 32) and pp. 94–96 (Forms 40–42).  
+**Lean module:** `DomesticViolence/RegulationSemantics.lean`  
+**Regression module:** `DomesticViolence/Verification.lean`
+
+## Scope correction
+
+The repository already contains a shared Regulation 32 semantic core. It is not accurate to describe Regulation 32 as wholly unmodelled. The current core has separate records and predicates for service authority, returns, electronic proof, non-service/alternative service, amended-document capture, and their conjunction. Regulations 10–31 consume portions of that core through their own service joins.
+
+This increment therefore starts with the actual residual gap: the shared semantic predicates are still substantially coarser than the prescribed Forms 40–42 and do not, by themselves, provide a complete field-level, identity-bound record for every service event. This is a refinement task, not a replacement of the existing core.
+
+## Source-unit disposition
+
+| Unit | Enacted requirement | Existing model disposition | Remaining refinement |
+|---|---|---|---|
+| 32(1) | Special hand-service actor list for interim order/show-cause bundle and final order where respondent absent | Actor class and special-document condition represented | Bind the actor, document, recipient, event and return in a single service-event record |
+| 32(2)(a) | Clerk service by certified copy or electronic service, unless otherwise provided | Clerk actor and hand/electronic mode represented | Explicitly bind certification to the exact document and hand-service event |
+| 32(2)(b) | Forwarding: electronic transmission or certified copy handed over | Forwarding mode and certification condition represented | Distinguish forwarding from service in event-level evidence and form fields |
+| 32(3) | Non-SAPS authorised server may request police assistance where resistance is encountered or reasonably anticipated | Conditional resistance and assistance predicates represented | Bind request, assistance and server identities; distinguish request from assistance actually rendered |
+| 32(4) | Party requiring service bears service costs | Boolean obligation represented | Link the cost-bearer to the relevant complainant/respondent and service event |
+| 32(5)–(6) | Electronic transmission subject to Act s 13(1)(b); transmitted/printed document has force of original | Electronic medium, statutory condition and original-effect predicates represented | Bind transmission evidence to the exact document and destination |
+| 32(7) | Return filed by hand/electronically; date/time, destination and (for hand service) recipient full names/age and relationship if not intended recipient | Core return fields represented | Form 40's separate hand/electronic/non-service declarations and server particulars require field-level modelling |
+| 32(8) | Non-service return states reason and attempts | Reason and attempts represented | Join the actual attempts, document and recipient to the same event and return |
+| 32(9) | Return filed as soon as possible and within 24 hours after service/attempt | Both timing predicates represented | Preserve event-relative time arithmetic in the joined event model |
+| 32(10) | Filing with clerk by hand, email/fax, or online portal | Current shared return record only says hand/electronic filing | Add the three distinct filing channels; do not collapse portal upload into email/fax |
+| 32(11) | Sender obtains delivery confirmation, completes return, attaches proof | Confirmation, return and attachment predicates represented | Bind sender, intended recipient, destination, document and proof artifact |
+| 32(12) | Keep electronic filing proof, delivery proof and return as proof of service/filing/submission | Retention predicate represented | Model each retained artifact and its source event separately |
+| 32(13) | Special hand-service failure where respondent cannot be located or moved to another service area; clerk requests new details, amends and signs, forwards to correct station/sheriff | Workflow predicates represented | Bind original and amended address, signed amendment, new service area and re-dispatch |
+| 32(14) | If no permitted means can serve the person, clerk immediately notifies service requester to enable substituted-service application | Notification predicate represented | Bind notice timing and recipient to the failed service event |
+| 32(15) | Form 41 request and reasons why proposed method will likely succeed | Form correspondence and likelihood assessment represented | Field-level Form 41 particulars, applicant capacity, target party, proposed method and reasons |
+| 32(16) | If alternative manner authorised, court issues Form 42 order | Form correspondence predicate represented | Model both authorised and refused outcomes, court identity, date, parties and exact authorised method |
+| 32(17) | Capture amended document; update ICMS and repository; repository capture if document is listed in Reg 9(1) | Conditional capture/update predicates represented | Bind document version, ICMS update and repository artifact; distinguish Reg 9-listed from other amended documents |
+| 32(18) | Electronically served document is original and need not be certified | Predicate represented | Ensure this exception is joined to the same electronic service event and does not silently relax unrelated hand-service rules |
+
+The table is a source-to-model disposition, not a claim that every existing predicate is already a fully adequate implementation of the enacted unit.
+
+## Prescribed forms — field-level work now required
+
+### Form 40 — Return of service
+
+The Gazette form has materially more structure than a generic return-completeness flag. It records:
+
+- application number and direction number;
+- date and time of hand service or electronic sending;
+- physical service address;
+- fax number/email address and social-media page, number or handle, as applicable;
+- person or organisation addressed;
+- server's name, identity number, designation, employer and employer address;
+- the hand-served document description, reference number and date, actual recipient name and address;
+- what was done where the respondent refused to accept the document;
+- the electronically sent document description, reference number and date, destination, and attached transmission-verification report;
+- reason the document could not be served or submitted;
+- declaration date, signature, designation and force number/Persal number.
+
+The field model must be conditional rather than demand mutually exclusive irrelevant data: hand-service details belong to the hand branch, electronic destination/transmission evidence to the electronic branch, and non-service reason to the non-service branch. A Form 40 may contain the applicable declaration(s); the model must not invent a rule that every return can contain only one of the form's declarations.
+
+### Form 41 — Request for alternative manner of service
+
+The request records court district and place, application number, applicant and respondent names with ID number/date of birth, the requester and their statutory capacity (complainant, person acting for complainant, respondent or clerk), the person to be served, the proposed manner, reasons why that manner is likely to result in successful service, any court-determined manner requested, place/date and signature.
+
+The current generic likelihood assessment is not a substitute for these particulars or for identity continuity with the failed service event.
+
+### Form 42 — Court order authorising alternative manner of service
+
+The order records court district/place and application number; applicant/respondent particulars; the findings that prescribed service cannot be effected and alternative service is necessary or expedient; the distinct outcome (not authorised / authorised); the precise manner authorised if granted; and magistrate/date. A Boolean that the court authorised alternative service is insufficient to represent a refusal or the actual terms of an authorisation.
+
+## Required next implementation increment
+
+1. Add explicit Form 40 field records with conditional hand, electronic and non-service branches.
+2. Add an event identity join connecting the underlying document, intended recipient, actual recipient, server, service attempt, Form 40 and retained delivery proof.
+3. Add Form 41 fields and link requester capacity, target person, proposed method and reasons to the same failed service event.
+4. Add Form 42 outcome and order particulars; require a concrete authorised method only on the granted branch and preserve the refused branch.
+5. Add positive and negative regressions for omitted required fields, wrong-party substitution, document/destination mismatch, missing electronic proof, missing refusal handling, incomplete non-service reason, wrong requester capacity, and a Form 42 grant without terms.
+6. Run exact-head full CI, including the pinned Lean build, proof-hole scan and executable model inventory. Record failed runs as failed; do not count them as accepted verification.
+
+## Boundaries
+
+This refinement does not prove that a sheriff, police officer, clerk, court, ICMS, repository or electronic delivery provider actually performed or retained the recorded event. It does not decide disputed legal interpretation of section 13(1)(b), substituted service or the interaction of a specific statutory hand-service route with the general electronic-document rule. Those remain explicit review questions.
+
+The full Regulations 1–37 source-to-model reconciliation remains open. A successful Regulation 32 refinement will not close the controlling A1 source-authority gate or the Act's B1/B2 and independent legal-review gates.
