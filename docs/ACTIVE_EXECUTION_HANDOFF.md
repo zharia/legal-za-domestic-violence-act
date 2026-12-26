@@ -1773,3 +1773,6 @@ Regulation 26's police-submission mode now consumes Regulation 32(2)(b)(ii): whe
 
 
 The first run `51926619719` failed only because an existing inline `Regulation26FurtherWarrant` fixture literal omitted the newly required `protectionOrderCopyCertifiedIfHandDelivered` field; the RegulationSemantics module itself compiled. Corrected the fixture at `97e8d809ea9c1897cebec6ab27cb899e156d63fd`. Exact-head workflow run has not yet appeared; do not mark accepted until the full Lean build and executable inventory pass.
+
+
+Regulation 25 source provenance follow-on: require nonzero issued-warrant identity and issue-day token, with negative tests proving that internally consistent zero-valued copies are rejected. Head `44876378f642fb66817bddbe563e8dde4812734e`; exact-head full CI `51927184980` running. The prior Regulation 26 source correction's verification runs `51926962459` and `51927099781` are still being monitored; do not mark either increment accepted without a passing exact-head full run.
