@@ -7174,6 +7174,46 @@ def Regulation32Form40EventLinkedCompliant
     | none => False)
 
 
+/-- Regulation 32(2)(b) has two forwarding routes. They are represented
+as alternatives rather than a generic “forwarded” Boolean. -/
+inductive Regulation32ForwardingMethod where
+  | electronicTransmission
+  | certifiedCopyHandDelivery
+  deriving DecidableEq, Repr
+
+structure Regulation32ForwardingEvent where
+  forwardingEventIdentity : Nat
+  serviceEventIdentity : Nat
+  documentIdentity : Nat
+  intendedRecipientIdentity : Nat
+  method : Regulation32ForwardingMethod
+  forwardedDocumentIdentity : Nat
+  forwardedRecipientIdentity : Nat
+  transmissionArtifactIdentity : Option Nat
+  certifiedCopyArtifactIdentity : Option Nat
+  forwardingCompleted : Prop
+
+def Regulation32ForwardingEventCompliant
+    (f : Regulation32ForwardingEvent) : Prop :=
+  0 < f.forwardingEventIdentity ∧
+  0 < f.serviceEventIdentity ∧
+  0 < f.documentIdentity ∧
+  0 < f.intendedRecipientIdentity ∧
+  f.forwardedDocumentIdentity = f.documentIdentity ∧
+  f.forwardedRecipientIdentity = f.intendedRecipientIdentity ∧
+  f.forwardingCompleted ∧
+  (match f.method with
+   | .electronicTransmission =>
+       (match f.transmissionArtifactIdentity with
+        | some artifact => 0 < artifact
+        | none => False) ∧
+       f.certifiedCopyArtifactIdentity = none
+   | .certifiedCopyHandDelivery =>
+       f.transmissionArtifactIdentity = none ∧
+       (match f.certifiedCopyArtifactIdentity with
+        | some artifact => 0 < artifact
+        | none => False))
+
 /-- Event-level evidence that the certified copy required for hand service
 is the copy of the same document and was handed to the actual person recorded
 in the originating Form 40 event. -/
