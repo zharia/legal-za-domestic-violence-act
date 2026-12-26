@@ -8608,3 +8608,8 @@ The positive Regulation 32(13)(a) SAPS rerouting regression now changes both the
 ## Exact-head verification — 26 December 2026
 
 The integrated Regulation 32/33/34/36/37 increment, including the Form 40 event joins, Form 41→Form 42 workflow, positive optional identities and conditional transitional/commencement records, passed the full `Lean formalisation` workflow on commit `75f7a09b9afb7975fdabc2cb42d36f502dc356f3`. Run [51992532375](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51992532375) passed all stages: pinned Lean toolchain, whitespace check, proof-hole/admitted-proof scan, formalisation build and executable model inventory. Earlier failed runs are retained above and their fixture/proof issues corrected; they are not counted as successful verification. Documentation-only commits followed the verified code commit; their own CI runs are pending.
+
+
+## 26 December 2026 — Regulations 25–26 warrant identity integrity
+
+Strengthened `Regulation25WarrantIdentityLinked` and `Regulation26FurtherWarrantIdentityLinked` to require positive identities for the underlying protection order, issued warrant(s), case, complainant, chosen police station and issue day, in addition to the existing cross-record equality joins. Added negative regressions rejecting a zero warrant identity in the Regulation 25 warrant/ICMS/repository/police bundle and a zero case identity in the Regulation 26 affidavit/warrant/repository/police/notification chain. This prevents mutually consistent zero sentinels from satisfying identity continuity. Exact-head CI pending.
