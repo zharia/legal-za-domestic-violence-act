@@ -3321,12 +3321,11 @@ inductive Regulation32ServiceActor
   | clerkOfCourt
   | sheriff
   | peaceOfficer
-  | sapsMember
   | otherActorAuthorisedByActOrRegulations
   deriving DecidableEq, Repr
 
 def IsRegulation32HandServiceActor (actor : Regulation32ServiceActor) : Prop :=
-  actor = .sheriff ∨ actor = .peaceOfficer ∨ actor = .sapsMember
+  actor = .clerkOfCourt ∨ actor = .sheriff ∨ actor = .peaceOfficer
 
 inductive Regulation32FilingChannel
   | handDelivery
