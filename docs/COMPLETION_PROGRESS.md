@@ -7846,3 +7846,8 @@ Audited Form 36 against the official Gazette (printed pp. 353–354). The model 
 ### Regulation 30 Form 38 field-level reconciliation — implementation added
 
 Reconciled Form 38 Parts A/B against the official Gazette (printed pp. 355–357). Added separate applicant and respondent name/ID-or-DOB fields; availability-conditioned address/contact/work-detail recording; explicit identity of the respondent named in the underlying order; and the three Part B oath-question answers, deponent acknowledgment, signature/thumbprint/mark, oath place/date and commissioner appointment particulars. Negative omission regressions and a positive no-invented-contact-data regression added. Variation terms remain conditional on variation relief, not setting aside. Source note: `source/regulation-30-form38-field-reconciliation-2026-12-26.md`. Code head `8e529953fb9abbbc034950a8a0b7adc07a55e77b`; exact-head CI pending.
+
+
+### Regulation 29 Form 37 recipient particulars — implementation added
+
+The Form 37 audit added station-commander email/facsimile/telephone and National Commissioner email/facsimile/telephone as six distinct, availability-conditioned fields. The clerk's date is explicit alongside the existing signature. Tests reject omission of available channels and clerk date, while accepting genuinely unavailable contact channels without invented data. Existing Regulation 29 deadline, area-based station selection, two-recipient service/returns and ICMS capture chain remain intact. Source note `source/regulation-29-form37-recipient-particulars-2026-12-26.md`. Code head `3d78f22c80f1e6a383e210ce2fa9bf74937b46fb`; exact-head CI `51937810430` running.
