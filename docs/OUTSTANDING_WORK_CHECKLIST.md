@@ -3769,3 +3769,13 @@ Add a source-evidence layer that separately identifies the Form 34 affidavit and
 - [x] Reject Form 26 evidence from a different challenge concerning the same removal order.
 - [x] Reject substituted Form 25 request identity while retaining order/challenge identity.
 - [ ] Exact-head full CI for `e9e7ab7f597d5273616e509aea2fda6007814b18`.
+
+
+### Regulation 20 Form 25/Form 26 source provenance
+
+- [x] Add distinct Form 25 request document and artifact identities with court, service-return and capture copies.
+- [x] Add distinct Form 26 affidavit document and artifact identities with court, capture and court-submission copies.
+- [x] Bind Form 25/Form 26 source records to the same order, challenge, request, provider, service event and deponent.
+- [x] Preserve source-origin and authenticity-assessment propositions separately for each instrument.
+- [x] Add positive source-link and negative Form 25/Form 26 artifact-substitution regressions.
+- [ ] Exact-head CI for `e8d67319c598a97a5e921ea75a5f2232cf9a5e4c`.
