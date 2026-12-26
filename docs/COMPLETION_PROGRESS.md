@@ -7758,3 +7758,8 @@ Exact-head full CI [51873023892](https://github.com/zharia/legal-za-domestic-vio
 Exact-head full CI [51873233200](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51873233200) passed for `ee76a47f2b419e78ef37ea2c841fe502f72fd5a3`. Both composite predicates successfully join the offence-side affidavit/deponent identity to the same Regulation 20 transaction whose Form 24 or Form 25/Form 26 source documents and artifacts are independently linked to court/service/capture records.
 
 Further strengthening adds positive-identity guards and negative source-document/deponent substitutions across Form 24, Form 25 and Form 26. Latest code head `705d4027d8c46bf7d17bb4e2f838625ffc82f0e8`; exact-head CI pending.
+
+
+### Form 24/25/26 source identity hardening — first pass accepted
+
+Exact-head full CI [51873586687](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51873586687) passed for `705d4027d8c46bf7d17bb4e2f838625ffc82f0e8`. This verifies nonzero transaction identities and negative Form 24/25/26 source-document and deponent substitutions. A further refinement now binds the source artifacts to the corresponding Regulation 20 identity-link copies, rather than only to copies inside the source packet: Form 24 challenge/affidavit artifacts are tied to filing identity records; Form 25 request artifacts to service-return/capture identity records; and Form 26 affidavit artifacts to capture/court-submission identity records. Code head `97b28a1a08cba2591bb14a306313082af8fa8d0c`; exact-head CI pending.
