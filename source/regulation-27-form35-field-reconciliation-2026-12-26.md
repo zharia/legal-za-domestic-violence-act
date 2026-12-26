@@ -65,3 +65,12 @@ The typed content carries positive identities for complainant, respondent, prote
 The earlier grouped predicates remain as compatibility-level assertions and are not treated as substitutes for the new field-level record. The conditional “reasons, if any” rule and paper/electronic attachment distinction remain unchanged. The Form 35 field model does not establish the truth of allegations or actual occurrence of the breach.
 
 The first compile attempt found that the Form 34 model's documentation comment had been left immediately before the new Form 34 content declaration; this was corrected by separating the section note from the declaration docstring. The first Reg 27 test placement also referenced a later fixture; it was moved after the fixture and a simplification theorem was added for the populated Form 35 content. Exact-head full CI is pending on the corrected code head.
+
+
+## 26 December 2026 — Typed Form 35 content and identity provenance
+
+The original grouped Form 35 predicates have been supplemented by a typed `Regulation27Form35Content` record. It separates the complainant's surname, full names, ID/date of birth, home/temporary address, home/contact telephone, work address, work telephone and occupation; the protection-order date/court and respondent particulars; breach dates/places, breached term and full manner/extent details; deponent signature/date; and each commissioner Part B question/answer and attestation field.
+
+The typed record carries positive identities for the complainant, respondent, protection order, breached term, breach event and destination police station. The Regulation 27 identity predicate joins each to the corresponding identity in the existing police-report packet. Regressions reject missing complainant work-address data, missing full breach details, missing conscience-answer evidence and a substituted breached-term identity.
+
+The model preserves the conditional “reasons, if any” requirement and does not infer that completing Form 35 proves the allegation or the occurrence of a breach. Paper and electronic order/warrant bundle rules remain distinct. The first two source revisions had declaration-comment and test-fixture ordering defects; the comments have been separated and the regression moved after its fixture. Current corrected source build passed; executable inventory is still running.
