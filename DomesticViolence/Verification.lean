@@ -18023,22 +18023,38 @@ example (kind : Regulation9DocumentKind) :
     kind ∈ regulation9DocumentKinds :=
   every_regulation9_document_kind_is_registered kind
 
-example :
-    Regulation9Compliant
-      { documentKind := .applicationAndSupportingAffidavit
-      clerkIdentity := 900
-      actorIsClerkOfCourt := True
-        caseOrUniqueReference := "DVA-2026-BASE"
-        relatedSafetyMonitoringNoticeIdentity := none
-        scannedOrConvertedToRepositoryCompatibleFormat := True
-        uploadedUnderCaseOrUniqueReference := True
-        partyNamesCaptured := True
-        partyIdentityNumbersCaptured := True
-        partyDatesOfBirthCaptured := True
-        legalPractitionerParticularsCaptured := True
-        returnDateCapturedWhenApplicable := True
-        uploadedAsSoonAsPossibleAfterSubmissionOrFiling := True } := by
-  simp [Regulation9Compliant]
+def regulation9CaptureFixture : Regulation9Capture :=
+  { documentKind := .applicationAndSupportingAffidavit
+    clerkIdentity := 900
+    actorIsClerkOfCourt := True
+    caseOrUniqueReference := "DVA-2026-BASE"
+    relatedSafetyMonitoringNoticeIdentity := none
+    scannedOrConvertedToRepositoryCompatibleFormat := True
+    uploadedUnderCaseOrUniqueReference := True
+    partyNamesCaptured := True
+    partyIdentityNumbersCaptured := True
+    partyDatesOfBirthCaptured := True
+    legalPractitionerParticularsCaptured := True
+    returnDateCapturedWhenApplicable := True
+    uploadedAsSoonAsPossibleAfterSubmissionOrFiling := True }
+
+example : Regulation9Compliant regulation9CaptureFixture := by
+  simp [Regulation9Compliant, regulation9CaptureFixture]
+
+/-- A repository capture cannot be attributed to an unidentified clerk. -/
+example : ¬ Regulation9Compliant
+    { regulation9CaptureFixture with clerkIdentity := 0 } := by
+  simp [Regulation9Compliant, regulation9CaptureFixture]
+
+/-- A non-clerk actor cannot discharge the designated clerk's capture duty. -/
+example : ¬ Regulation9Compliant
+    { regulation9CaptureFixture with actorIsClerkOfCourt := False } := by
+  simp [Regulation9Compliant, regulation9CaptureFixture]
+
+/-- A case/unique reference must be non-empty. -/
+example : ¬ Regulation9Compliant
+    { regulation9CaptureFixture with caseOrUniqueReference := "" } := by
+  simp [Regulation9Compliant, regulation9CaptureFixture]
 
 /-- The Form 10 court-order recitals and operational directions
 are modelled separately from the later regulation 10(5)(b) service returns. -/
