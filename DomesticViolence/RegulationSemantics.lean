@@ -7347,6 +7347,7 @@ structure Regulation32ReturnFilingEventLink where
   filingEventIdentity : Nat
   filingServiceEventIdentity : Nat
   filingReturnIdentity : Nat
+  returnFilerIdentity : Nat
   clerkRecipientIdentity : Nat
   filing : Regulation32ReturnFiling
 
@@ -7358,6 +7359,8 @@ def Regulation32ReturnFilingEventLinkedCompliant
   0 < j.filingEventIdentity ∧
   j.serviceEventIdentity = j.filingServiceEventIdentity ∧
   j.returnEventIdentity = j.filingReturnIdentity ∧
+  0 < j.returnFilerIdentity ∧
+  j.returnFilerIdentity = j.filing.senderIdentity ∧
   0 < j.clerkRecipientIdentity ∧
   j.clerkRecipientIdentity = j.filing.clerkRecipientIdentity
 
