@@ -7383,6 +7383,7 @@ branch. -/
 structure Regulation32NonServiceRoutingEvent where
   serviceEventIdentity : Nat
   returnEventIdentity : Nat
+  returnServiceEventIdentity : Nat
   clerkIdentity : Nat
   personRequiringServiceIdentity : Nat
   failedHandServiceActor : Regulation32ServiceActor
@@ -7403,6 +7404,7 @@ def Regulation32NonServiceRoutingCompliant
     (n : Regulation32NonServiceRoutingEvent) : Prop :=
   0 < n.serviceEventIdentity ∧
   0 < n.returnEventIdentity ∧
+  n.returnServiceEventIdentity = n.serviceEventIdentity ∧
   0 < n.clerkIdentity ∧
   0 < n.personRequiringServiceIdentity ∧
   (n.handServiceRequired ∧
