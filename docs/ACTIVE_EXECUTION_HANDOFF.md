@@ -1711,3 +1711,6 @@ Added direct response-clock consequences at `188fe55f5f34444937432232938e3929a5f
 
 
 **Accepted:** the Form 19/Form 22 four-outcome source matrix and the unreasoned-refusal negative test passed exact-head full CI `51871276907` at `76e2412b31caf4f2e5ae22130c2b435ad13198c5`. The failure was the missing unfold of the refused-cancellation join; after correcting that, full Lean build and executable inventory passed. The separate response-clock consequence proofs at `188fe55f5f34444937432232938e3929a5f5a2c9` are under exact-head CI `51871488544`.
+
+
+**Accepted:** the response-clock consequence proofs passed exact-head full CI `51871488544` at `188fe55f5f34444937432232938e3929a5f5a2c9`. The s 5B(11)(a) source-linked four-outcome matrix and the refused-extension deadline consequence are now verified. Next U-028 focus: proportionate Regulation 20/Form 24–26 challenge evidence, related service and cost scenarios, and unresolved statutory-source reconciliations. Preserve source identity, authenticity and factual statutory compliance as separate predicates.
