@@ -22088,30 +22088,6 @@ example : ¬ Regulation34FinancialAssistanceSourceEvidenceLinked
     regulation34ComplainantOnlyJoin, regulation34ComplainantOnlyOrder,
     regulation34ComplainantOnlySource]
 
-/-- A discretionary decision not to make a State-payment order cannot
-carry an orphan court-order document, artifact or court-order record. -/
-example : ¬ Regulation34FinancialAssistanceSourceEvidenceLinked
-    regulation34NoOrderJoin
-    { regulation34NoOrderSource with
-      orderArtifactIdentity := some 34002 } := by
-  simp [Regulation34FinancialAssistanceSourceEvidenceLinked,
-    Regulation34FinancialAssistanceJoinCompliant,
-    Regulation34FinancialAssistanceIdentityLinked,
-    Regulation34OptionalIdentityPositive, Regulation34Compliant,
-    regulation34NoOrderJoin, regulation34NoOrderDespiteEligibility,
-    regulation34NoOrderSource, regulation34ComplainantOnlySource]
-
-/-- The absence of a State-payment order is reflected in the canonical
-order identity as well as the absence of its documentary artifacts. -/
-example : ¬ Regulation34FinancialAssistanceJoinCompliant
-    { regulation34NoOrderJoin with
-      identity := { regulation34NoOrderJoin.identity with
-        orderIdentity := some 3404 } } := by
-  simp [Regulation34FinancialAssistanceJoinCompliant,
-    Regulation34FinancialAssistanceIdentityLinked,
-    Regulation34OptionalIdentityPositive, Regulation34Compliant,
-    regulation34NoOrderJoin, regulation34NoOrderDespiteEligibility]
-
 example : ¬ Regulation34FinancialAssistanceSourceEvidenceLinked
     regulation34ComplainantOnlyJoin
     { regulation34ComplainantOnlySource with courtOrderRecordIdentity := none } := by
@@ -22215,6 +22191,30 @@ example : Regulation34FinancialAssistanceSourceEvidenceLinked
     Regulation34Compliant, regulation34NoOrderJoin,
     regulation34NoOrderDespiteEligibility, regulation34NoOrderSource,
     regulation34ComplainantOnlySource]
+
+/-- A discretionary decision not to make a State-payment order cannot
+carry an orphan court-order document, artifact or court-order record. -/
+example : ¬ Regulation34FinancialAssistanceSourceEvidenceLinked
+    regulation34NoOrderJoin
+    { regulation34NoOrderSource with
+      orderArtifactIdentity := some 34002 } := by
+  simp [Regulation34FinancialAssistanceSourceEvidenceLinked,
+    Regulation34FinancialAssistanceJoinCompliant,
+    Regulation34FinancialAssistanceIdentityLinked,
+    Regulation34OptionalIdentityPositive, Regulation34Compliant,
+    regulation34NoOrderJoin, regulation34NoOrderDespiteEligibility,
+    regulation34NoOrderSource, regulation34ComplainantOnlySource]
+
+/-- The absence of a State-payment order is reflected in the canonical
+order identity as well as the absence of its documentary artifacts. -/
+example : ¬ Regulation34FinancialAssistanceJoinCompliant
+    { regulation34NoOrderJoin with
+      identity := { regulation34NoOrderJoin.identity with
+        orderIdentity := some 3404 } } := by
+  simp [Regulation34FinancialAssistanceJoinCompliant,
+    Regulation34FinancialAssistanceIdentityLinked,
+    Regulation34OptionalIdentityPositive, Regulation34Compliant,
+    regulation34NoOrderJoin, regulation34NoOrderDespiteEligibility]
 
 
 
