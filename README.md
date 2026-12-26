@@ -1682,3 +1682,6 @@ The field-level Lean models for Forms 40, 41 and 42 are now present, including s
 
 
 Regulation 32 has also been refined to distinguish the three filing channels already defined in the model (hand delivery, email/facsimile and online portal), retain channel-specific delivery/proof artifacts, enforce the event-relative 24-hour limit, and link a distinct filing event back to its originating service event. The latest identity refinement and its regression are recorded in the [completion ledger](docs/COMPLETION_PROGRESS.md); exact-head CI remains pending.
+
+
+The Regulation 32(1) actor audit also corrected the special hand-service whitelist: only a sheriff, peace officer or SAPS member is admitted for the specified documents; the clerk remains a separate Regulation 32(2) service actor and is not admitted to that special list. Positive/negative regressions have been added; see the [completion ledger](docs/COMPLETION_PROGRESS.md) for the exact-head CI status.
