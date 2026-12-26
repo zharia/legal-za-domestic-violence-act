@@ -7962,3 +7962,8 @@ The earlier run [51940939650](https://github.com/zharia/legal-za-domestic-violen
 ### Exact-head verification — Regulation 32(13)–(14) non-service routing — 26 December 2026
 
 The identity-bound non-service routing and immediate-notice record passed the full workflow, including executable model inventory, on commit `00b5350121f71ebd67b59f9eff8cd7d5a49b73bd`: run [51941323999](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51941323999) completed successfully. This verifies the conditional re-routing path, amended-document and new-area identity requirements, clerk signature/forwarding requirements, and notification-recipient identity. The later source correction to Regulation 32(1) actor membership is not included in that run and remains separately pending.
+
+
+### Regulation 32(17) — amended-document system-record join — 26 December 2026
+
+Added `Regulation32AmendedDocumentEvent` to bind each amended document to its originating service event and document identity. The predicate reflects the two distinct duties in the Gazette: under 32(17)(b), every amended document must be captured, ICMS information updated and relevant integrated-repository information updated; under 32(17)(a), an amended document listed in Regulation 9(1) must additionally be captured on the integrated electronic repository. Added positive regressions for listed and unlisted amendments and negative regressions for missing repository update and missing capture of a Regulation 9(1)-listed document. Exact-head CI is pending.
