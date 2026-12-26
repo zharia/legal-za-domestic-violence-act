@@ -8563,3 +8563,8 @@ The first Form 41 trigger/workflow CI attempts exposed a fixture inconsistency: 
 ## 26 December 2026 — Regulation 33 register identity integrity
 
 Strengthened `Regulation33RecordIdentityLinked` to require positive matter, notice, outcome and clerk identities, plus positive identities for optional related court orders when present. This prevents zero from being accepted as a valid internal identity while preserving the conditional nature of related-order records. Added negative regressions for zero matter identity, zero related-order identity and zero clerk/maintainer identity. Existing source-provenance joins continue to distinguish the register, ICMS and integrated repository records. Exact-head CI pending.
+
+
+### CI correction — Regulation 32 event predicate ordering
+
+The first integrated CI pass after the new Form 41 trigger and Form 42 workflow surfaced two classes of unresolved verification goals. The non-service routing fixture had already been corrected to use the same service/return event identity; the remaining failures were negative regressions whose simplification encountered the embedded Form 40 compliance predicate before reaching the decisive actor or filing-recipient identity mismatch. The routing and return-filing event predicates have been reordered so direct identity contradictions are checked before the full embedded Form 40 compliance condition. No statutory requirement or compliance condition has been removed. Exact-head CI for this predicate-order correction is pending.
