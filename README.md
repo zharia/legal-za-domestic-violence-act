@@ -1852,3 +1852,6 @@ Police-assistance evidence is additionally joined to the originating Form 40 eve
 
 
 **Regulation 36 refinement:** transitional preservation is now modelled at the level of an identified prior act and corresponding new provision. The deemed-continuation duty applies only where the prior act could have been done under that corresponding provision. Regressions reject missing preservation, missing provision identity and zero act identity. Exact-head CI is pending; see [the completion ledger](docs/COMPLETION_PROGRESS.md).
+
+
+**Regulation 37 refinement:** commencement is now modelled as occurring upon Gazette publication, with the instrument identified as the Domestic Violence Regulations, 2022 and the publication/commencement date fixed to 14 April 2023. Regressions reject a later date and a substituted instrument. Exact-head CI is pending; see [the completion ledger](docs/COMPLETION_PROGRESS.md).
