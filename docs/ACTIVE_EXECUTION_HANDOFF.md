@@ -1791,3 +1791,6 @@ Regulation 27 Form 35 now has explicit prescribed-field predicates beyond the or
 
 
 Form 35 semantic refinement: the affidavit must be made by the complainant (Part A), but harm-risk reasons are conditional because the form says “if any”. The model now requires reasons to be recorded only when they exist; no reason is invented where none exists. Both branches are tested. Latest code head `3317693a0f7b2cb9e7179629d9cbedb34c500bf6`; exact-head CI pending.
+
+
+Regulation 27 deponent continuity is now identity-linked: the Form 35 deponent must be the complainant, and that same identity must appear in the police receipt/source packet. This closes the gap between the Part A “to be completed by complainant” requirement and the documentary handover chain. Negative police-receipt substitution test added. Code head `e07f2ed0df14417524a6da7a10365e73d7c31e18`; exact-head CI pending.
