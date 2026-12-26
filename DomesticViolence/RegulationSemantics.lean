@@ -7690,6 +7690,26 @@ def Regulation32NonServiceRoutingCompliant
      n.notificationRecipientIdentity = n.personRequiringServiceIdentity))
 
 
+/-! ## Regulation 32(15) — alternative-service request trigger
+
+A Form 41 request is available after the clerk's Regulation 32(14) notice
+that service by the permitted means has failed. The request remains distinct
+from the court's Form 42 decision. -/
+
+structure Regulation32AlternativeServiceRequestTrigger where
+  routing : Regulation32NonServiceRoutingEvent
+  requestEvent : Regulation32Form41EventLink
+
+def Regulation32AlternativeServiceRequestTriggerCompliant
+    (j : Regulation32AlternativeServiceRequestTrigger) : Prop :=
+  Regulation32NonServiceRoutingCompliant j.routing ∧
+  j.routing.personCannotBeServedByAnyPermittedMeans ∧
+  Regulation32Form41EventLinkedCompliant j.requestEvent ∧
+  j.requestEvent.form40Return = j.routing.form40Event ∧
+  j.requestEvent.failedServiceEventIdentity = j.routing.serviceEventIdentity ∧
+  j.requestEvent.intendedRecipientIdentity =
+    j.routing.form40Event.intendedRecipientIdentity
+
 /-! ## Regulation 32(17) — amended-document capture and system-record join
 
 Regulation 32(17)(b) applies to every amended document: capture the amendment,
