@@ -1,0 +1,34 @@
+# Regulation 27 — Form 35 prescribed-field reconciliation
+
+**Instrument:** Domestic Violence Regulations, 2022, GN R.3289, GG 48428, 14 April 2023.  
+**Primary source:** [Official Gazette PDF](https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf), regulation 27 at printed p. 281; Form 35 at printed pp. 352–353.  
+**Related Act provision:** DVA s 8(4)(a).  
+**Lean:** `DomesticViolence/RegulationSemantics.lean`; regressions in `DomesticViolence/Verification.lean`.
+
+## Enacted rule
+
+Regulation 27(1) requires an affidavit on a form corresponding substantially with Form 35. Regulation 27(2) requires the affidavit to state that the respondent contravened a prohibition, condition, obligation or order; identify the specific provision; and state the manner or extent of contravention. Regulation 27(3)(a) requires the complainant to hand the affidavit, a certified copy of the protection order and the original warrant to the police. Under subregulation (3)(b), if the protection order and warrant are in electronic form, they need not be certified.
+
+## Form 35 field inventory
+
+The current model now represents the Form 35 content as separate predicates:
+
+| Form 35 area | Lean predicate |
+|---|---|
+| Part A, §1 — complainant particulars | `identifiesComplainantParticulars` |
+| §2 — protection-order date and issuing court | `identifiesProtectionOrderDateAndCourt` |
+| §3 — respondent particulars | `identifiesRespondentParticulars` |
+| §4 — breach date(s) and place(s) | `recordsBreachDates`, `recordsBreachPlaces` |
+| §4 — specific breached term and full breach details | `identifiesContravenedProhibitionConditionObligationOrOrder`, `statesMannerOrExtentOfContravention` |
+| §4 — reasons, if any, for believing harm may result | `recordsReasonsForBelievingHarmMayBeSuffered` |
+| Attachments and forwarding | `attachesProtectionOrderCopyIndicatingTerms`, `attachesOriginalWarrantToAffidavit`, `identifiesPoliceStationToWhichDocumentsWereForwarded` |
+| Deponent execution and Part B certification | `deponentSignatureAndDateRecorded`, `oathOrAffirmationCertificationComplete` |
+
+The handover to police and the accompanying protection-order/warrant bundle remain separately represented by the Regulation 27(3) predicates. The electronic-form exception applies to certification, not to the requirement to provide the protection order and warrant.
+
+## Verification
+
+Added negative regressions for omitted breach dates, breach places, protection-order date/court, police station, deponent signature/date and oath/affirmation certification. Existing positive paper and electronic fixtures remain distinct. The source model does not treat a completed Form 35 as proof that the alleged breach actually occurred, nor does it establish the underlying s 8(4)(a) arrest decision.
+
+**Code head:** `3b544ef12c188d740c5c98cce296a3f7fa442c2e`.  
+**Exact-head CI:** run [51928035068](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51928035068), pending at the time of this audit.
