@@ -1374,7 +1374,7 @@ def Regulation16Form18ContentCompliant
            f.communicationOutcomeRecorded ∧
            (f.originNumberContactedRecipient →
              f.communicationDateTimeAndDurationRecorded))) ∧
-        (f.otherProviderKnown → f.otherProviderDetailsRecorded)) ∧
+        (f.otherProviderKnown → f.otherProviderDetailsRecorded))) ∧
   f.hostingProviderInformationRecorded ∧
   f.removalAndDisablingCapabilityAssessmentRecorded ∧
   f.additionalRemovalFacilitationInformationRecorded ∧
