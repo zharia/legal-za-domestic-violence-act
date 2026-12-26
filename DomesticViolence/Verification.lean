@@ -18118,6 +18118,7 @@ def regulation26ValidFurtherWarrant : Regulation26FurtherWarrant :=
     warrantAndRelevantInformationUploadedAndCapturedOnRepositoryOnDayOfIssue := True
     certifiedCopyOfFurtherWarrantSentToChosenPoliceStation := True
     copyOfProtectionOrderSentToChosenPoliceStation := True
+    protectionOrderCopyCertifiedIfHandDelivered := True
     policeSubmissionMode := .handDelivery
     complainantNotifiedElectronicallyOfSubmission := True
     complainantNotificationOnDayOfIssue := True }
@@ -18219,6 +18220,28 @@ example : Regulation26FurtherWarrantSourceEvidenceLinked
     regulation26ValidFurtherWarrantJoin, regulation26ValidFurtherWarrant,
     regulation26ValidFurtherWarrantSource]
 
+/-- A source packet with no case identity is not a provenance record. -/
+example : ¬ Regulation26FurtherWarrantSourceEvidenceLinked
+    regulation26ValidFurtherWarrantJoin
+    { regulation26ValidFurtherWarrantSource with caseIdentity := 0 } := by
+  simp [Regulation26FurtherWarrantSourceEvidenceLinked,
+    Regulation26FurtherWarrantJoinCompliant,
+    Regulation26FurtherWarrantIdentityLinked, Regulation26Compliant,
+    regulation26ValidFurtherWarrantJoin, regulation26ValidFurtherWarrant,
+    regulation26ValidFurtherWarrantSource]
+
+/-- The repository record for relevant information is distinct from the
+warrant capture, police submission and complainant notification records. -/
+example : ¬ Regulation26FurtherWarrantSourceEvidenceLinked
+    regulation26ValidFurtherWarrantJoin
+    { regulation26ValidFurtherWarrantSource with
+      relevantInformationCaptureRecordIdentity := 26013 } := by
+  simp [Regulation26FurtherWarrantSourceEvidenceLinked,
+    Regulation26FurtherWarrantJoinCompliant,
+    Regulation26FurtherWarrantIdentityLinked, Regulation26Compliant,
+    regulation26ValidFurtherWarrantJoin, regulation26ValidFurtherWarrant,
+    regulation26ValidFurtherWarrantSource]
+
 example : ¬ Regulation26FurtherWarrantSourceEvidenceLinked
     regulation26ValidFurtherWarrantJoin
     { regulation26ValidFurtherWarrantSource with
@@ -18292,6 +18315,31 @@ example : ¬ Regulation26FurtherWarrantSourceEvidenceLinked
     Regulation26FurtherWarrantIdentityLinked, Regulation26Compliant,
     regulation26ValidFurtherWarrantJoin, regulation26ValidFurtherWarrant,
     regulation26ValidFurtherWarrantSource]
+
+/-- Regulation 32's hand-forwarding certification rule applies to
+the protection-order copy in a Regulation 26 police submission. -/
+def regulation26HandDeliveryWithoutCertifiedOrderCopy : Regulation26FurtherWarrant :=
+  { regulation26ValidFurtherWarrant with
+      protectionOrderCopyCertifiedIfHandDelivered := False }
+
+example : ¬ Regulation26Compliant
+    regulation26HandDeliveryWithoutCertifiedOrderCopy := by
+  simp [Regulation26Compliant,
+    regulation26HandDeliveryWithoutCertifiedOrderCopy,
+    regulation26ValidFurtherWarrant]
+
+/-- Electronic forwarding does not acquire a certification requirement
+for the protection-order copy. -/
+def regulation26ElectronicSubmissionWithoutCertifiedOrderCopy : Regulation26FurtherWarrant :=
+  { regulation26ValidFurtherWarrant with
+      policeSubmissionMode := .electronic
+      protectionOrderCopyCertifiedIfHandDelivered := False }
+
+example : Regulation26Compliant
+    regulation26ElectronicSubmissionWithoutCertifiedOrderCopy := by
+  simp [Regulation26Compliant,
+    regulation26ElectronicSubmissionWithoutCertifiedOrderCopy,
+    regulation26ValidFurtherWarrant]
 
 example :
     Regulation26Compliant
