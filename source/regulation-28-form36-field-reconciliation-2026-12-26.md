@@ -26,3 +26,8 @@ Negative regressions reject omission of each respondent particular and the failu
 ### Positive identity integrity
 
 The Form 36/docket/duplicate-notice identity predicate now requires positive case, respondent, SAPS-member, hearing and notice identities. Regressions reject mutually matching zero case and notice identities, including the duplicated docket/clerk/ICMS records. This does not alter the discretionary nature of warrant issue or the separate failure-to-appear/failure-to-remain gateway. Exact-head CI pending.
+
+
+### Exact-head CI acceptance — 26 December 2026
+
+The Form 36 identity and zero-sentinel regressions passed the pinned Lean build and executable model inventory in [run 51998406451](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51998406451), code head `f8c45f10ae81a3c8a7843fc4ec0b34dea13df5f0`).
