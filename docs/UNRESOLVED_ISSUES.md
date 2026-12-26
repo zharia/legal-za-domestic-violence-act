@@ -2054,3 +2054,6 @@ The official text distinguishes inability to serve (subregulation (4), Forms 40/
 
 
 The Regulation 24(4)–(5) conditional timing layer passed full CI `51916537832`. The follow-on composition with optional Form 40/41/42 provenance is implemented at `74b74a1b9dd97ce35c3e5afd8279c49aa6d1cb85`; exact-head CI `51916912243` pending. Remaining work is to ensure the party-level service event used for `serviceEffectedUnderSubreg3` is itself joined to the successful service record, not merely represented as a free-standing proposition.
+
+
+The original unconditional Form 40/41 capture requirement has now been removed from the base Regulation 24 predicate. Capture is governed by the separate subregulation (5) trigger; the source packet is optional where that trigger has not occurred and required where it has. A further composition binds partial service to the successful service of the other party, with matching case/order and distinct party identities. Exact-head verification remains pending at `3a9caa80f3a1da64774aec922fcc580f4e1e395a` (`51918316317`). The `serviceEffectedUnderSubreg3` proposition must remain grounded in the successful party-service join in the composite predicate.
