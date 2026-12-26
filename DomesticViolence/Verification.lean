@@ -22521,6 +22521,14 @@ example : Regulation36CorrespondenceSourceEvidenceLinked
     regulation36CorrespondenceSourceFixture := by
   decide
 
+/-- Documentary evidence of a prior act cannot be attached to an event
+that was not performed under the repealed regulations. -/
+example : ¬ Regulation36CorrespondenceSourceEvidenceLinked
+    { regulation36TransitionalActFixture with
+      actDoneUnderRepealedProvision := False }
+    regulation36CorrespondenceSourceFixture := by
+  decide
+
 /-- A source assessment that does not attest to the classification supplied
 to the transition model is not a valid documentary trace. -/
 example : ¬ Regulation36CorrespondenceSourceEvidenceLinked
