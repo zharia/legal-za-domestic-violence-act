@@ -35990,6 +35990,10 @@ def regulation27ValidForm35Content : Regulation27Form35Content :=
     commissionerAppointmentAreaRecorded := True
     commissionerWorkAddressRecorded := True }
 
+@[simp] theorem regulation27ValidForm35Content_compliant :
+    Regulation27Form35ContentCompliant regulation27ValidForm35Content := by
+  simp [Regulation27Form35ContentCompliant, regulation27ValidForm35Content]
+
 def regulation27ValidPaperBreach : Regulation27BreachAffidavit :=
   { form35Content := regulation27ValidForm35Content
     affidavitCorrespondsSubstantiallyWithForm35 := True
@@ -36032,16 +36036,6 @@ example : ¬ Regulation27Form35ContentCompliant
     { regulation27ValidForm35Content with
       answerAboutConscienceRecorded := False } := by
   simp [Regulation27Form35ContentCompliant, regulation27ValidForm35Content]
-
-example : ¬ Regulation27BreachReportJoinCompliant
-    { regulation27ValidBreachReportJoin with
-      affidavit := { regulation27ValidBreachReportJoin.affidavit with
-        form35Content := { regulation27ValidForm35Content with
-          breachedTermIdentity := 999 } } } := by
-  simp [Regulation27BreachReportJoinCompliant, Regulation27Compliant,
-    Regulation27Form35ContentCompliant, Regulation27BreachIdentityLinked,
-    regulation27ValidBreachReportJoin, regulation27ValidPaperBreach,
-    regulation27ValidForm35Content]
 
 def regulation27ValidElectronicBreach : Regulation27BreachAffidavit :=
   { regulation27ValidPaperBreach with
@@ -36143,6 +36137,16 @@ def regulation27ValidBreachReportJoin : Regulation27BreachReportJoin :=
       policeStationIdentity := 274
       policeStationIdentityInReceipt := 274
     } }
+
+example : ¬ Regulation27BreachReportJoinCompliant
+    { regulation27ValidBreachReportJoin with
+      affidavit := { regulation27ValidBreachReportJoin.affidavit with
+        form35Content := { regulation27ValidForm35Content with
+          breachedTermIdentity := 999 } } } := by
+  simp [Regulation27BreachReportJoinCompliant, Regulation27Compliant,
+    Regulation27Form35ContentCompliant, Regulation27BreachIdentityLinked,
+    regulation27ValidBreachReportJoin, regulation27ValidPaperBreach,
+    regulation27ValidForm35Content]
 
 def regulation27ValidBreachSource : Regulation27BreachSourceEvidence :=
   { affidavitDocumentIdentity := 27001
