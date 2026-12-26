@@ -7376,7 +7376,15 @@ def Regulation32ServiceCostAllocationCompliant
 
 /-! ## Regulation 32(13)–(14) — non-service re-routing and notice identity
 
-This record refines the existing workflow predicates with the clerk, return,
+The rerouting destination is the police station or sheriff serving the
+respondent's new area; it is not an arbitrary delivery endpoint. -/
+
+inductive Regulation32ServiceAreaDestination where
+  | policeStation
+  | sheriff
+  deriving DecidableEq, Repr
+
+/-- This record refines the existing workflow predicates with the clerk, return,
 requesting party, amended document and destination-area identities. It keeps
 the re-routing branch distinct from the immediate substituted-service notice
 branch. -/
@@ -7395,6 +7403,7 @@ structure Regulation32NonServiceRoutingEvent where
   clerkContactsPersonRequiringServiceForNewDetails : Prop
   newDetailsObtained : Prop
   newServiceAreaIdentity : Option Nat
+  newServiceAreaDestination : Option Regulation32ServiceAreaDestination
   amendedDocumentIdentity : Option Nat
   clerkSignsNextToAmendment : Prop
   clerkSendsDocumentToCorrectArea : Prop
@@ -7419,6 +7428,7 @@ def Regulation32NonServiceRoutingCompliant
        n.clerkContactsPersonRequiringServiceForNewDetails ∧
        (n.newDetailsObtained →
          (n.newServiceAreaIdentity.isSome = true ∧
+          n.newServiceAreaDestination.isSome = true ∧
           n.amendedDocumentIdentity.isSome = true ∧
           n.clerkSignsNextToAmendment ∧
           n.clerkSendsDocumentToCorrectArea)))) ∧
