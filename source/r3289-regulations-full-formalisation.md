@@ -54,6 +54,10 @@ A source-to-model pass against R.3289, regulation 3(1)(a)–(h), identified that
 
 Source-unit record: `source/regulation-3-actor-recipient-reconciliation-2026-12-26.md`. This is a refinement of the existing Regulation 3 rule, not a claim that the full regulation set or Form 1 schema is complete.
 
+## Regulation 4 — explicit Form 2 submission event (26 December 2026)
+
+The source requires more than preparation, substantial correspondence and signature: Regulation 4(2) says the duly completed and signed Form 2 report **must be submitted** to a social worker or SAPS member by hand or electronically. The former predicate restricted the channel to hand/electronic but did not independently encode the submission event. Added `reportSubmitted` as a necessary condition after the Regulation 4 trigger, with a negative regression proving that a prepared and signed report not actually submitted is non-compliant. No deadline beyond the enacted text has been invented. See `source/regulation-4-form2-submission-reconciliation-2026-12-26.md`.
+
 ## Regulations 9–10 — additional substantive model
 
 Regulation 9(1)(a)–(s) is now represented by a closed 19-constructor document-kind type, with a completeness theorem proving every constructor appears in the inventory. Each capture record requires scan/conversion to a repository-compatible format, upload under a case/unique reference, party names, identity numbers and dates of birth, legal-practitioner particulars, return date when applicable, and upload as soon as possible after submission/filing. This does not deem the integrated repository operational or s 6A commenced; those remain separate status/evidence gates.
