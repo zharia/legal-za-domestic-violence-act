@@ -1807,3 +1807,8 @@ Regulation 32 return filing is now bound to the exact Form 40 return and the cle
 
 
 The Form 40 non-service return is now explicitly joined to the subsequent Form 41 alternative-service request, preserving the originating failed-service event and intended recipient. This increment passed full CI on exact commit `95d7e371b19c477ef61e8ee735a819747c871cbc` ([run 51980610897](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51980610897)).
+
+
+### Regulation 32(9) — filing deadline provenance
+
+The 24-hour return-filing clock now uses the timestamp from the originating Form 40 service/attempt event. The filing record cannot substitute a separate start time while retaining the same event identifier. Minute-resolution boundary tests remain in place; “as soon as possible” is preserved as a separate evaluative requirement rather than assigned an invented numerical threshold. Exact-head verification status is tracked in [the completion ledger](docs/COMPLETION_PROGRESS.md).
