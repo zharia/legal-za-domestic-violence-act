@@ -3233,3 +3233,6 @@ Regulation 28(1) Form 36: added field-level predicates for respondent home addre
 
 
 Regulation 30(1)–(2), Form 38 Parts A/B: field-level applicant/respondent identity and contact fields, underlying order/respondent, conditional variation terms, three oath questions and commissioner certification particulars; negative and conditional-availability regressions. Source note `source/regulation-30-form38-field-reconciliation-2026-12-26.md`; code head `8e529953fb9abbbc034950a8a0b7adc07a55e77b`, CI pending.
+
+
+Regulation 29(1)–(3), Form 37: station-commander and National Commissioner email/fax/telephone fields, availability-conditioned recording, and clerk date. Existing 24-hour, area-selection, dual-service/return and ICMS requirements retained. Source note `source/regulation-29-form37-recipient-particulars-2026-12-26.md`; CI `51937810430` pending.
