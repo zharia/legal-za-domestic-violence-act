@@ -2096,3 +2096,6 @@ Regulation 27 Form 35 prescribed-field, optional-reasons, complainant/deponent i
 
 
 Regulation 28 Form 36 now separately models respondent home address, sex, occupation/status, ID/date of birth and the failure-to-appear warning; negative regressions added. Existing two-branch offence model and discretionary duplicate-notice warrant gateway remain unchanged. Exact-head CI pending at `4b1e438340cfbed21aec17187791dab78814cb9e` (`51929398239`).
+
+
+Regulation 30 Form 38 field-level reconciliation now models applicant/respondent identity, available contact/work/address particulars, the underlying order's respondent, all three oath questions and commissioner particulars. The conditional variation-term rule is preserved. Exact-head CI pending for `8e529953fb9abbbc034950a8a0b7adc07a55e77b`.
