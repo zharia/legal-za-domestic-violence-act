@@ -34977,6 +34977,7 @@ example : Regulation23AlternativeServiceJoinCompliant
     regulation23ValidRespondentAlternativeService := by
   simp [Regulation23AlternativeServiceJoinCompliant,
     Regulation23AlternativeServiceIdentityLinked,
+    Regulation23InitialForm40EventEvidenceCompliant,
     Regulation23Compliant, Regulation32ReturnCompliant,
     Regulation32NonServiceCompliant, LikelihoodAssessment.ServiceRequesterDetermined,
     IsRegulation32HandServiceActor,
@@ -35028,6 +35029,7 @@ example : Regulation23AlternativeServiceJoinCompliant
     regulation23ValidComplainantAlternativeService := by
   simp [Regulation23AlternativeServiceJoinCompliant,
     Regulation23AlternativeServiceIdentityLinked,
+    Regulation23InitialForm40EventEvidenceCompliant,
     Regulation23Compliant, Regulation32ReturnCompliant,
     Regulation32NonServiceCompliant, LikelihoodAssessment.ServiceRequesterDetermined,
     IsRegulation32HandServiceActor,
@@ -35110,6 +35112,7 @@ example : Regulation23AlternativeServiceSourceEvidenceLinked
   simp [Regulation23AlternativeServiceSourceEvidenceLinked,
     Regulation23AlternativeServiceJoinCompliant,
     Regulation23AlternativeServiceIdentityLinked,
+    Regulation23InitialForm40EventEvidenceCompliant,
     Regulation23Compliant, Regulation32ReturnCompliant,
     Regulation32NonServiceCompliant, LikelihoodAssessment.ServiceRequesterDetermined,
     IsRegulation32HandServiceActor,
@@ -35125,6 +35128,7 @@ example : Regulation23AlternativeServiceSourceEvidenceLinked
   simp [Regulation23AlternativeServiceSourceEvidenceLinked,
     Regulation23AlternativeServiceJoinCompliant,
     Regulation23AlternativeServiceIdentityLinked,
+    Regulation23InitialForm40EventEvidenceCompliant,
     Regulation23Compliant, Regulation32ReturnCompliant,
     Regulation32NonServiceCompliant, LikelihoodAssessment.ServiceRequesterDetermined,
     IsRegulation32HandServiceActor,
@@ -35145,6 +35149,7 @@ example : ¬ Regulation23AlternativeServiceSourceEvidenceLinked
   simp [Regulation23AlternativeServiceSourceEvidenceLinked,
     Regulation23AlternativeServiceJoinCompliant,
     Regulation23AlternativeServiceIdentityLinked,
+    Regulation23InitialForm40EventEvidenceCompliant,
     Regulation23Compliant, Regulation32ReturnCompliant,
     Regulation32NonServiceCompliant, LikelihoodAssessment.ServiceRequesterDetermined,
     IsRegulation32HandServiceActor,
@@ -35165,6 +35170,7 @@ example : ¬ Regulation23AlternativeServiceSourceEvidenceLinked
   simp [Regulation23AlternativeServiceSourceEvidenceLinked,
     Regulation23AlternativeServiceJoinCompliant,
     Regulation23AlternativeServiceIdentityLinked,
+    Regulation23InitialForm40EventEvidenceCompliant,
     Regulation23Compliant, Regulation32ReturnCompliant,
     Regulation32NonServiceCompliant, LikelihoodAssessment.ServiceRequesterDetermined,
     IsRegulation32HandServiceActor,
@@ -35184,6 +35190,7 @@ example : ¬ Regulation23AlternativeServiceSourceEvidenceLinked
   simp [Regulation23AlternativeServiceSourceEvidenceLinked,
     Regulation23AlternativeServiceJoinCompliant,
     Regulation23AlternativeServiceIdentityLinked,
+    Regulation23InitialForm40EventEvidenceCompliant,
     Regulation23Compliant, Regulation32ReturnCompliant,
     Regulation32NonServiceCompliant, LikelihoodAssessment.ServiceRequesterDetermined,
     IsRegulation32HandServiceActor,
@@ -35204,6 +35211,7 @@ example : ¬ Regulation23AlternativeServiceSourceEvidenceLinked
   simp [Regulation23AlternativeServiceSourceEvidenceLinked,
     Regulation23AlternativeServiceJoinCompliant,
     Regulation23AlternativeServiceIdentityLinked,
+    Regulation23InitialForm40EventEvidenceCompliant,
     Regulation23Compliant, Regulation32ReturnCompliant,
     Regulation32NonServiceCompliant, LikelihoodAssessment.ServiceRequesterDetermined,
     IsRegulation32HandServiceActor,
@@ -35221,6 +35229,7 @@ example : ¬ Regulation23AlternativeServiceSourceEvidenceLinked
   simp [Regulation23AlternativeServiceSourceEvidenceLinked,
     Regulation23AlternativeServiceJoinCompliant,
     Regulation23AlternativeServiceIdentityLinked,
+    Regulation23InitialForm40EventEvidenceCompliant,
     Regulation23Compliant, Regulation32ReturnCompliant,
     Regulation32NonServiceCompliant, LikelihoodAssessment.ServiceRequesterDetermined,
     IsRegulation32HandServiceActor,
@@ -35240,6 +35249,7 @@ example : ¬ Regulation23AlternativeServiceJoinCompliant
       } } := by
   simp [Regulation23AlternativeServiceJoinCompliant,
     Regulation23AlternativeServiceIdentityLinked,
+    Regulation23InitialForm40EventEvidenceCompliant,
     Regulation23Compliant, Regulation32ReturnCompliant,
     Regulation32NonServiceCompliant, LikelihoodAssessment.ServiceRequesterDetermined,
     IsRegulation32HandServiceActor,
@@ -35259,6 +35269,7 @@ example : ¬ Regulation23AlternativeServiceJoinCompliant
       } } := by
   simp [Regulation23AlternativeServiceJoinCompliant,
     Regulation23AlternativeServiceIdentityLinked,
+    Regulation23InitialForm40EventEvidenceCompliant,
     Regulation23Compliant, Regulation32ReturnCompliant,
     Regulation32NonServiceCompliant, LikelihoodAssessment.ServiceRequesterDetermined,
     IsRegulation32HandServiceActor,
@@ -35278,6 +35289,7 @@ example : ¬ Regulation23AlternativeServiceJoinCompliant
       } } := by
   simp [Regulation23AlternativeServiceJoinCompliant,
     Regulation23AlternativeServiceIdentityLinked,
+    Regulation23InitialForm40EventEvidenceCompliant,
     Regulation23Compliant, Regulation32ReturnCompliant,
     Regulation32NonServiceCompliant, LikelihoodAssessment.ServiceRequesterDetermined,
     IsRegulation32HandServiceActor,
@@ -35297,7 +35309,8 @@ def regulation23AlternativeWrongForm41Identity : Regulation23AlternativeServiceJ
 example : ¬ Regulation23AlternativeServiceJoinCompliant
     regulation23AlternativeWrongForm41Identity := by
   simp [Regulation23AlternativeServiceJoinCompliant,
-    Regulation23AlternativeServiceIdentityLinked, Regulation23Compliant,
+    Regulation23AlternativeServiceIdentityLinked,
+    Regulation23InitialForm40EventEvidenceCompliant, Regulation23Compliant,
     Regulation32ReturnCompliant, Regulation32NonServiceCompliant,
     IsRegulation32HandServiceActor, regulation23AlternativeWrongForm41Identity,
     regulation23ValidRespondentAlternativeService,
@@ -35315,7 +35328,8 @@ def regulation23AlternativeWrongServiceRequester : Regulation23AlternativeServic
 example : ¬ Regulation23AlternativeServiceJoinCompliant
     regulation23AlternativeWrongServiceRequester := by
   simp [Regulation23AlternativeServiceJoinCompliant,
-    Regulation23AlternativeServiceIdentityLinked, Regulation23Compliant,
+    Regulation23AlternativeServiceIdentityLinked,
+    Regulation23InitialForm40EventEvidenceCompliant, Regulation23Compliant,
     Regulation32ReturnCompliant, Regulation32NonServiceCompliant,
     IsRegulation32HandServiceActor, regulation23AlternativeWrongServiceRequester,
     regulation23ValidRespondentAlternativeService,
@@ -35333,7 +35347,8 @@ def regulation23AlternativeMissingForm42 : Regulation23AlternativeServiceJoin :=
 example : ¬ Regulation23AlternativeServiceJoinCompliant
     regulation23AlternativeMissingForm42 := by
   simp [Regulation23AlternativeServiceJoinCompliant,
-    Regulation23AlternativeServiceIdentityLinked, Regulation23Compliant,
+    Regulation23AlternativeServiceIdentityLinked,
+    Regulation23InitialForm40EventEvidenceCompliant, Regulation23Compliant,
     Regulation32ReturnCompliant, Regulation32NonServiceCompliant,
     IsRegulation32HandServiceActor, regulation23AlternativeMissingForm42,
     regulation23ValidRespondentAlternativeService,
