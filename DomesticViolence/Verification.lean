@@ -35124,6 +35124,35 @@ example : ¬ Regulation23AlternativeServiceJoinCompliant
     regulation23ValidAlternativeNonServiceFacts,
     regulation23ValidInterimOrder, regulation11To32ValidInPersonJoin]
 
+/-- A concrete attempt in the Form 40 event must identify the same
+document as the failed Regulation 23 service event. -/
+example : ¬ Regulation23AlternativeServiceJoinCompliant
+    { regulation23ValidRespondentAlternativeService with
+      initialServiceEvent := {
+        regulation23RespondentNonServiceAuthorityEvent with
+        nonServiceAttempts := [{
+          attemptIdentity := 23032
+          serviceEventIdentity := 2303
+          documentIdentity := 231
+          intendedRecipientIdentity := 200
+          attemptedAtMinutes := 6000
+          attemptDescriptionRecorded := True
+          outcomeOrReasonRecorded := True
+        }]
+      } } := by
+  simp [Regulation23AlternativeServiceJoinCompliant,
+    Regulation23AlternativeServiceIdentityLinked,
+    Regulation23InitialForm40EventEvidenceCompliant,
+    regulation23RespondentNonServiceAuthorityEvent,
+    regulation23ComplainantNonServiceAuthorityEvent,
+    Regulation23Compliant, Regulation32ReturnCompliant,
+    Regulation32NonServiceCompliant, LikelihoodAssessment.ServiceRequesterDetermined,
+    IsRegulation32HandServiceActor,
+    regulation23ValidRespondentAlternativeService,
+    regulation23ValidAlternativeNonServiceReturn,
+    regulation23ValidAlternativeNonServiceFacts,
+    regulation23ValidInterimOrder, regulation11To32ValidInPersonJoin]
+
 def regulation23ValidRespondentAlternativeSource :
     Regulation23AlternativeServiceSourceEvidence :=
   { form40DocumentIdentity := 23040
