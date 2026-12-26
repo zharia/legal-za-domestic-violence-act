@@ -39,3 +39,8 @@ Added negative regressions for omitted breach dates, breach places, protection-o
 A further semantic review preserved two qualifications in the form. Part A is completed by the complainant, so the model now explicitly requires the affidavit to be made by the complainant. The reasons field is expressly qualified by **“if any”**; it is not a universal requirement to assert that harm is likely or that reasons exist. The predicate is conditional: where such reasons exist, they must be recorded; where none exist, the field may remain blank. Positive/negative regressions cover both branches.
 
 Corrected code head `3317693a0f7b2cb9e7179629d9cbedb34c500bf6`; exact-head CI pending.
+
+
+## Deponent-to-complainant identity continuity
+
+The Form 35 Part A complainant-deponent requirement is now linked through the transaction identity model: the affidavit deponent identity must equal the complainant identity and must match the Form 35 and police-receipt copies. The source packet carries the same identity. A negative substitution regression rejects a different deponent in the police receipt. Code head `e07f2ed0df14417524a6da7a10365e73d7c31e18`; exact-head CI pending.
