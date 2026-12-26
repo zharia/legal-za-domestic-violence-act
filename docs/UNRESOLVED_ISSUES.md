@@ -1990,3 +1990,6 @@ The bounded s 5B(11)(a) Form 16/Regulation 32/Form 18 source packet and response
 
 
 U-028 Form 19/Form 22 source identity regressions passed exact-head full CI `51867929774`. Identity-level scenarios now cover refused extension, granted cancellation and refused cancellation, and reject mismatched application-kind/outcome pairings. Exact-head CI pending for `9533636da465f4d4c3ebcc0d652a9b43bc200541`.
+
+
+U-028 now includes a source-linked refused-extension scenario: Form 19 filing, Form 22 refusal and Regulation 32 service-return evidence remain identity-linked, with no extension granted. Exact-head CI pending for `f08faf9aeab90fb4d7d09b3164a9677411fc633d`.
