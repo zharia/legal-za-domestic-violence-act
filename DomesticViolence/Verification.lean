@@ -34963,6 +34963,13 @@ def regulation23ValidRespondentAlternativeSource :
     alternativeOrderIdentity := 2342
     serviceEventIdentity := 2303
     warrantIdentity := none
+    warrantSourceDocumentIdentity := none
+    warrantSourceDocumentIdentityInCourtRecord := none
+    warrantSourceArtifactIdentity := none
+    warrantSourceArtifactIdentityInCourtRecord := none
+    warrantSourceOriginRecorded := False
+    warrantAuthenticityAssessmentRecorded := False
+    warrantArtifactMatchesCourtRecord := False
     form40SourceOriginRecorded := True
     form40AuthenticityAssessmentRecorded := True
     form41SourceOriginRecorded := True
@@ -34984,7 +34991,14 @@ def regulation23ValidComplainantAlternativeSource :
     alternativeRequestIdentity := 2343
     alternativeOrderIdentity := 2344
     serviceEventIdentity := 2304
-    warrantIdentity := some 2301 }
+    warrantIdentity := some 2301
+    warrantSourceDocumentIdentity := some 23048
+    warrantSourceDocumentIdentityInCourtRecord := some 23048
+    warrantSourceArtifactIdentity := some 23049
+    warrantSourceArtifactIdentityInCourtRecord := some 23049
+    warrantSourceOriginRecorded := True
+    warrantAuthenticityAssessmentRecorded := True
+    warrantArtifactMatchesCourtRecord := True }
 
 example : Regulation23AlternativeServiceSourceEvidenceLinked
     regulation23ValidRespondentAlternativeService
@@ -35024,6 +35038,45 @@ example : ¬ Regulation23AlternativeServiceSourceEvidenceLinked
     regulation23ValidComplainantAlternativeService
     { regulation23ValidComplainantAlternativeSource with
       warrantIdentity := some 2302 } := by
+  simp [Regulation23AlternativeServiceSourceEvidenceLinked,
+    Regulation23AlternativeServiceJoinCompliant,
+    Regulation23AlternativeServiceIdentityLinked,
+    Regulation23Compliant, Regulation32ReturnCompliant,
+    Regulation32NonServiceCompliant, LikelihoodAssessment.ServiceRequesterDetermined,
+    IsRegulation32HandServiceActor,
+    regulation23ValidComplainantAlternativeService,
+    regulation23ValidRespondentAlternativeService,
+    regulation23ValidAlternativeNonServiceReturn,
+    regulation23ValidAlternativeNonServiceFacts,
+    regulation23ValidInterimOrder, regulation11To32ValidInPersonJoin,
+    regulation23ValidComplainantAlternativeSource,
+    regulation23ValidRespondentAlternativeSource]
+
+/-- A warrant identity without its distinct court-record document
+and artifact evidence is not a complete complainant source packet. -/
+example : ¬ Regulation23AlternativeServiceSourceEvidenceLinked
+    regulation23ValidComplainantAlternativeService
+    { regulation23ValidComplainantAlternativeSource with
+      warrantSourceArtifactIdentity := none } := by
+  simp [Regulation23AlternativeServiceSourceEvidenceLinked,
+    Regulation23AlternativeServiceJoinCompliant,
+    Regulation23AlternativeServiceIdentityLinked,
+    Regulation23Compliant, Regulation32ReturnCompliant,
+    Regulation32NonServiceCompliant, LikelihoodAssessment.ServiceRequesterDetermined,
+    IsRegulation32HandServiceActor,
+    regulation23ValidComplainantAlternativeService,
+    regulation23ValidRespondentAlternativeService,
+    regulation23ValidAlternativeNonServiceReturn,
+    regulation23ValidAlternativeNonServiceFacts,
+    regulation23ValidInterimOrder, regulation11To32ValidInPersonJoin,
+    regulation23ValidComplainantAlternativeSource,
+    regulation23ValidRespondentAlternativeSource]
+
+/-- Warrant source artifact provenance must match the court record. -/
+example : ¬ Regulation23AlternativeServiceSourceEvidenceLinked
+    regulation23ValidComplainantAlternativeService
+    { regulation23ValidComplainantAlternativeSource with
+      warrantSourceArtifactIdentityInCourtRecord := some 23050 } := by
   simp [Regulation23AlternativeServiceSourceEvidenceLinked,
     Regulation23AlternativeServiceJoinCompliant,
     Regulation23AlternativeServiceIdentityLinked,
