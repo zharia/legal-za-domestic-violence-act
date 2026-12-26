@@ -3200,3 +3200,6 @@ s 5B(11)(a) now has a source-linked Form 19/Form 22 refused-extension scenario; 
 
 
 s 5B(11)(a) Form 19/Form 22 source-linked decision coverage now includes all four outcomes: extension granted/refused and cancellation granted/refused. CI pending for the latest scenario matrix.
+
+
+s 5B(11)(a): source-linked Form 19/Form 22 scenarios now cover all four decision outcomes. Verification remains open after CI exposed outcome-join pairing and missing-reasons defects in unsuccessful Form 22 fixtures. Corrected join head `072d9bd4e8efdcd132b45f469d36bc122fb41535` (run `51870821616`); added negative unreasoned-refusal test at `fc3434f8188925e5fce1cdf4f6ae7d3f75a7ceaf`. Neither increment is accepted pending exact-head CI.
