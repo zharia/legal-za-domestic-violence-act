@@ -7794,3 +7794,8 @@ A focused cross-regulation audit found a substantive omission: Regulation 26 dis
 
 
 **Verification correction:** the first CI attempt `51926619719` compiled `RegulationSemantics.lean` successfully but failed while compiling `Verification.lean`: one older inline Regulation 26 record literal had not been extended with the new certification field. This was a fixture-construction omission, not a failure of the statutory predicate. Added the missing field to that literal and retained the dedicated hand/electronic mode regressions. Corrected code head `97e8d809ea9c1897cebec6ab27cb899e156d63fd`; exact-head CI has not yet appeared in the workflow-run lookup, so acceptance remains pending.
+
+
+### Regulation 25 source-key positivity — follow-on hardening
+
+The source audit found two identity domains that could still be consistently zero: the issued warrant key and the issue-day token. Added explicit positivity guards and negative regressions in which the source packet and every corresponding transaction copy agree on zero; these now fail. Head `44876378f642fb66817bddbe563e8dde4812734e`; exact-head CI [51927184980](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51927184980) running. The Regulation 26 certification correction remains under its separate exact-head verification.
