@@ -1771,3 +1771,6 @@ The complete delegated-instrument reconciliation has commenced at Regulation 1. 
 
 
 The Form 20 request's selected cancellation ground is also constrained to match the underlying Form 19 application; the joined model rejects mismatched grounds. Exact-head CI for the combined Form 18–19 field-level refinements is pending in the [completion ledger](docs/COMPLETION_PROGRESS.md).
+
+
+**Regulation 19 refinement:** Form 22 now has typed outcome, relief, reasons, clerk, magistrate and service particulars, identity-linked to the underlying Form 19 application and Regulation 32 service record. Exact-head CI for the combined Regulations 18–19 field-level tranche is pending; see the [completion ledger](docs/COMPLETION_PROGRESS.md).
