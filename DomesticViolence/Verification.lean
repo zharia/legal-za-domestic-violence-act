@@ -28296,7 +28296,9 @@ example : Section4AExpiryReportIdentityEvidenceLinked
     Section4AExpiryReportDuty, Section4AClerkAdministrationCompliant,
     IsDvaClerkOfCourt, section4ATestNoticeIssuance,
     section4ATestDelegateExpiryReport,
+    section4ATestExpiryReport,
     section4ATestNoticeClerkAdministration,
+    section4ATestExpiryReportIdentityEvidence,
     section4ATestDelegateExpiryReportEvidence,
     ReasonableBeliefAssessment.CourtDetermined,
     ReasonableSuspicionAssessment.CourtDetermined]
@@ -28312,7 +28314,9 @@ example : ¬ Section4AExpiryReportIdentityEvidenceLinked
     Section4AExpiryReportDuty, Section4AClerkAdministrationCompliant,
     IsDvaClerkOfCourt, section4ATestNoticeIssuance,
     section4ATestDelegateExpiryReport,
+    section4ATestExpiryReport,
     section4ATestNoticeClerkAdministration,
+    section4ATestExpiryReportIdentityEvidence,
     section4ATestDelegateExpiryReportEvidence,
     ReasonableBeliefAssessment.CourtDetermined,
     ReasonableSuspicionAssessment.CourtDetermined]
