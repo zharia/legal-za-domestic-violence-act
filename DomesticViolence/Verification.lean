@@ -13538,8 +13538,7 @@ def regulation32Form42RefusalFixture : Regulation32Form42 :=
     authorisedMannerIdentity := none }
 
 def regulation32Form42LinkFixture : Regulation32Form42OrderLink :=
-  { originatingServiceEventIdentity := 80
-    requestFailedServiceEventIdentity := 80
+  { originatingServiceEventIdentity := 10
     originatingApplicationNumber := 7
     requestApplicationNumber := 7
     orderApplicationNumber := 7
@@ -13547,6 +13546,7 @@ def regulation32Form42LinkFixture : Regulation32Form42OrderLink :=
     requestTargetIdentity := 60
     orderRespondentIdentity := 60
     request := regulation32Form41Fixture
+    requestEvent := regulation32Form41EventFixture
     order := regulation32Form42GrantFixture }
 
 example : Regulation32Form41Compliant regulation32Form41Fixture := by
@@ -13561,8 +13561,12 @@ example : Regulation32Form42Compliant regulation32Form42RefusalFixture := by
 
 example : Regulation32Form42OrderLinkedCompliant
     regulation32Form42LinkFixture := by
-  simp [Regulation32Form42OrderLinkedCompliant, Regulation32Form41Compliant,
-    Regulation32Form42Compliant, regulation32Form42LinkFixture,
+  simp [Regulation32Form42OrderLinkedCompliant,
+    Regulation32Form41EventLinkedCompliant, Regulation32Form40EventLinkedCompliant,
+    Regulation32Form40Compliant, IsRegulation32ReturnFiler,
+    Regulation32Form41Compliant, Regulation32Form42Compliant,
+    regulation32Form42LinkFixture, regulation32Form41EventFixture,
+    regulation32Form40EventFixture, regulation32Form40Fixture,
     regulation32Form41Fixture, regulation32Form42GrantFixture]
 
 /-- A Form 41 without reasons why the proposed manner is likely to succeed
