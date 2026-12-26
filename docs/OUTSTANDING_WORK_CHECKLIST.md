@@ -3891,3 +3891,12 @@ Add a source-evidence layer that separately identifies the Form 34 affidavit and
 - [x] Exact-head full CI for Regulation 26 protection-order/further-warrant police-bundle provenance: `51927466113` passed at `f822ad14b48439c50ad2a65c3aacf636cdfadac6`.
 - [ ] Reconcile Regulation 27 Form 35 fields against the official Gazette form and identify any omitted required fields.
 - [ ] Audit Regulation 27 affidavit, protection-order and warrant receipt provenance against the police-report join.
+
+
+### Regulation 27 — Form 35 field-level reconciliation
+
+- [x] Reconcile Form 35 Part A complainant particulars, protection-order date/court, respondent particulars, breach dates/places and breach particulars.
+- [x] Represent harm-risk reasons, where any, without making them an unconditional substantive arrest finding.
+- [x] Represent protection-order/warrant attachments, police-station destination, deponent signature/date and oath/affirmation certification.
+- [x] Add negative tests for omitted dates, places, court/date, police station, signature/date and certification.
+- [ ] Exact-head full CI for `3b544ef12c188d740c5c98cce296a3f7fa442c2e` (run `51928035068`).
