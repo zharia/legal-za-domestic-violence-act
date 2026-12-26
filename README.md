@@ -1732,3 +1732,6 @@ The complete delegated-instrument reconciliation has commenced at Regulation 1. 
 
 
 **Regulation 4 refinement:** Form 2 compliance now requires an actual submission event, not merely preparation, signature and a permitted channel. The recipient and hand/electronic channel remain explicit; no extra deadline is inferred. See the [source reconciliation](source/regulation-4-form2-submission-reconciliation-2026-12-26.md). Exact-head CI is pending.
+
+
+**Regulation 6 refinement:** Form 5 compliance now separately requires the notice to be handed to the complainant; Form 4 list delivery to the complainant or representative remains a distinct route. The Gazette's Regulation 6(3) cross-reference anomaly is recorded without silently rewriting it. See the [source reconciliation](source/regulation-6-form5-handover-reconciliation-2026-12-26.md).
