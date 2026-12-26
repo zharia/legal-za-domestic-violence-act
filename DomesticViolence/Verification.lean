@@ -20857,18 +20857,18 @@ def regulation29ValidNotificationSource : Regulation29NotificationSourceEvidence
 
 /-- The Regulation 29 deadline accepts the exact 24-hour boundary. -/
 example : Regulation29Within24Hours regulation29ValidNotification := by
-  decide
+  norm_num [Regulation29Within24Hours, regulation29ValidNotification]
 
 /-- One minute beyond Regulation 29's 24-hour outer limit is late. -/
 example : ¬ Regulation29Within24Hours
     { regulation29ValidNotification with notificationTimeMinutes := 7441 } := by
-  decide
+  norm_num [Regulation29Within24Hours, regulation29ValidNotification]
 
 /-- A notification timestamp preceding order issue cannot satisfy the
 elapsed-time requirement. -/
 example : ¬ Regulation29Within24Hours
     { regulation29ValidNotification with notificationTimeMinutes := 5999 } := by
-  decide
+  norm_num [Regulation29Within24Hours, regulation29ValidNotification]
 
 example : Regulation29NotificationSourceEvidenceLinked
     regulation29ValidNotification regulation29ValidNotificationSource := by
