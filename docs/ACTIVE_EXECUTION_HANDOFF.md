@@ -1794,3 +1794,6 @@ Form 35 semantic refinement: the affidavit must be made by the complainant (Part
 
 
 Regulation 27 deponent continuity is now identity-linked: the Form 35 deponent must be the complainant, and that same identity must appear in the police receipt/source packet. This closes the gap between the Part A “to be completed by complainant” requirement and the documentary handover chain. Negative police-receipt substitution test added. Code head `e07f2ed0df14417524a6da7a10365e73d7c31e18`; exact-head CI pending.
+
+
+**Accepted:** Form 35 prescribed-field formalisation and conditional “reasons, if any” semantics passed exact-head full CI `51928373735` at `3317693a0f7b2cb9e7179629d9cbedb34c500bf6`. The follow-on binding of the deponent to the complainant and police receipt is being verified at `e07f2ed0df14417524a6da7a10365e73d7c31e18` / CI `51928601936`.
