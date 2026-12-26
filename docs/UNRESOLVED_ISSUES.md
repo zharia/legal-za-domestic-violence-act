@@ -2007,3 +2007,6 @@ The refused-cancellation theorem still failed in runs `51870821616` and `5187092
 
 
 Response-clock semantics have been strengthened with direct proofs that an ungranted extension cannot activate the further period and that non-furnishing after five ordinary court days (after completed service, absent cancellation) satisfies the failure predicate when no extension was granted. Head `188fe55f5f34444937432232938e3929a5f5a2c9`; exact-head run `51871488544` queued. The outcome/source matrix remains open pending CI.
+
+
+The Form 19/Form 22 source-linked four-outcome matrix is now accepted: exact-head full CI `51871276907` passed at `76e2412b31caf4f2e5ae22130c2b435ad13198c5`, including the Regulation 19 negative test for an unsuccessful Form 22 without recorded reasons. The follow-on response-clock consequence proof is pending exact-head CI `51871488544`.
