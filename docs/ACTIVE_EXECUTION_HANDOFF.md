@@ -1809,3 +1809,6 @@ Regulation 28 Form 36 field audit added explicit respondent home address, sex, o
 
 
 Regulation 30 Form 38 field audit is implemented: applicant/respondent names and ID-or-DOB, conditional contact/work/address detail recording, underlying order's respondent identity, Part B's three oath-question answers, deponent acknowledgement/execution, oath place/date and commissioner particulars. Negative omissions and no-invented-contact-data positive regression added. Variation terms remain required only for a variation request. Source note `source/regulation-30-form38-field-reconciliation-2026-12-26.md`; code head `8e529953fb9abbbc034950a8a0b7adc07a55e77b`; CI pending.
+
+
+Regulation 29 Form 37 field audit now explicitly records six recipient contact channels (email/fax/telephone for station commander and National Commissioner) when available, and the clerk's date. Negative omission tests and positive unavailable-channel test added. Existing 24-hour deadline, respondent-area station selection, distinct recipient services/returns and ICMS capture remain in force. Source note `source/regulation-29-form37-recipient-particulars-2026-12-26.md`; head `3d78f22c80f1e6a383e210ce2fa9bf74937b46fb`; CI `51937810430` running.
