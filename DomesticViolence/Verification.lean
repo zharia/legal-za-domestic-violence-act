@@ -13599,7 +13599,7 @@ example : ¬ Regulation32Form42OrderLinkedCompliant
 /-! Regulation 32(9)–(12): filing channel, deadline and evidence retention. -/
 
 def regulation32HandFilingFixture : Regulation32ReturnFiling :=
-  { channel := .hand
+  { channel := .handDelivery
     serviceOrAttemptTimeHours := 100
     filingTimeHours := 101
     filedAsSoonAsPossible := True
@@ -13614,7 +13614,7 @@ def regulation32HandFilingFixture : Regulation32ReturnFiling :=
 
 def regulation32EmailFilingFixture : Regulation32ReturnFiling :=
   { regulation32HandFilingFixture with
-    channel := .emailOrFax
+    channel := .emailOrFacsimile
     filingTimeHours := 124
     destinationRecorded := True
     electronicDeliveryConfirmationObtained := True
