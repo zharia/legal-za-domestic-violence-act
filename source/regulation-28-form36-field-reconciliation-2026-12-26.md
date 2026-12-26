@@ -22,3 +22,7 @@ Negative regressions reject omission of each respondent particular and the failu
 
 **Code head:** `4b1e438340cfbed21aec17187791dab78814cb9e`.  
 **Exact-head CI:** run [51929398239](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51929398239), running at the time of this audit.
+
+### Positive identity integrity
+
+The Form 36/docket/duplicate-notice identity predicate now requires positive case, respondent, SAPS-member, hearing and notice identities. Regressions reject mutually matching zero case and notice identities, including the duplicated docket/clerk/ICMS records. This does not alter the discretionary nature of warrant issue or the separate failure-to-appear/failure-to-remain gateway. Exact-head CI pending.
