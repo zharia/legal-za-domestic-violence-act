@@ -1733,3 +1733,6 @@ A new typed source layer now distinguishes Form 25 request source document/artif
 
 
 **Accepted:** Form 24 challenge/affidavit source provenance passed exact-head full CI `51872513065` at `f29b5adec4e60168273ec8d5413d5c21206f766d`. New s 5B(1)(b) source provenance extends the direction/application source link with separate source documents and artifacts for the s 4 application, Form 16 direction and application affidavit, with record/capture copies and explicit source-origin/authenticity assessment fields. Negative substitutions for application and direction artifacts are added at `996b4fe8a93afa09ae5a59d1b7ac4c89c1f29fce`; exact-head CI pending.
+
+
+Form 16 provenance refinement: separated the direction instrument identity from the Form 16 artifact identity. The initial implementation had incorrectly equated these different key domains; the source record now requires each to match its own court-record copy and binds the instrument identity to the prescribed-direction record. Added a negative instrument-identity substitution case. Latest head `8494663a16d2355225cd18d23d0ade8689e6481b`; exact-head CI pending. This correction is deliberate: source-document/artifact identity must not be conflated with the legal instrument's identity.
