@@ -8869,3 +8869,10 @@ Tightened the event-level Regulation 36 transition model. A prior act may be dee
 ### Regulation 36 proof-structure correction — 27 December 2026
 
 The first negative-branch edit had a mismatched grouping boundary in the nested implication. The branch conditions have been factored into the named `Regulation36CorrespondenceCompliant` predicate, preserving the positive and negative semantics while making the proof obligation explicit. The syntax-failure run 52018235485 remains in Actions history. Corrected semantics head `527d3b96ace43aba00fcb45b2877d720ed5621de` passed the pinned Lean build; executable model inventory is still running in run 52018518010. The subsequent verification-file unfolding update is being checked separately.
+
+
+### Regulation 36 documentary correspondence assessment — 27 December 2026
+
+Added `Regulation36CorrespondenceSourceEvidence` and `Regulation36CorrespondenceSourceEvidenceLinked`. A prior act can now be connected to its evidence document/artifact, the repealed 1999 instrument and cited provision, the 2022 replacement instrument and cited provision, and a distinct correspondence-assessment document/artifact. The model requires source locators, source-origin and authenticity-assessment assertions for each instrument and evidence record, a recorded comparison rationale, and an explicit assertion that the assessment conclusion matches the classification used by the transitional rule. The source packet is valid only for an act actually performed under the repealed regulations. Positive and negative regressions cover a complete assessment, mismatched assessment conclusion, missing new-instrument authenticity assessment, wrong repealed provision, missing repeal-source locator and a source packet attached to an act outside the repealed regime.
+
+The legal correspondence conclusion remains an externally reviewable classification; the formalisation checks that its documentary basis and identity links are present and internally consistent. It does not mechanically decide whether the prior act could legally have been done under the new provision. Exact-head CI pending.
