@@ -48,3 +48,8 @@ Exact-head full CI [51590502291](https://github.com/zharia/legal-za-domestic-vio
 The model does not establish actual warrant grounds, actual ICMS/repository operation, successful physical delivery, or the accuracy of real-world complainant/station records. The paragraph-level Form 33 field audit and full source-unit reconciliation remain open.
 
 **Next:** Regulation 26 second/further warrant affidavit, capture, police-station delivery and electronic complainant notification, linked to the existing warrant/order/case/station identities.
+
+
+## Source-key integrity refinement — 26 December 2026
+
+The source predicate now rejects zero-valued issued-warrant and issue-day identities even where every copy in the source packet and transaction join agrees on zero. This avoids mistaking equality for identity validity. Negative regressions cover both cases. Code head `44876378f642fb66817bddbe563e8dde4812734e`; exact-head CI `51927184980` running.
