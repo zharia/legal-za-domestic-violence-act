@@ -1837,3 +1837,6 @@ Police-assistance evidence is additionally joined to the originating Form 40 eve
 
 
 **Regulation 32(14)–(15) refinement:** Form 41 is now linked to the exact Form 40 non-service return and is accepted only where the Regulation 32(14) inability-to-serve condition is recorded. A failed hand-service attempt alone does not trigger alternative service. Regression coverage rejects a missing trigger and a parallel return. Exact-head CI is pending; see [the completion ledger](docs/COMPLETION_PROGRESS.md).
+
+
+**Regulation 32(15)–(16) refinement:** the Form 41 alternative-service request now continues through to its corresponding Form 42 court decision, preserving request, failed-service event and intended-recipient identity. Both grant and refusal remain valid outcomes; the model does not prejudge the court's discretion. Exact-head CI is pending; see [the completion ledger](docs/COMPLETION_PROGRESS.md).
