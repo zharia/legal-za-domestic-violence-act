@@ -29771,6 +29771,42 @@ example (channel : RegulationECSPSubmissionChannel) :
     channel = .byHand ∨ channel = .electronically := by
   cases channel <;> simp
 
+def regulation16ValidForm18Content : Regulation16Form18Content :=
+  { affidavitIdentity := 1801
+    directionIdentity := 1601
+    providerIdentity := 501
+    deponentIdentity := 502
+    informationBasis := .originatingNumberSpecifiedInDirection
+    applicationAndDirectionNumbersRecorded := True
+    clerkNameAndContactDetailsRecorded := True
+    deponentNameDesignationProviderAndAddressRecorded := True
+    originNumberAssignedToThisProvider := True
+    clientParticularsRecorded := True
+    communicationOutcomeRecorded := True
+    originNumberContactedRecipient := True
+    communicationDateTimeAndDurationRecorded := True
+    otherProviderKnown := False
+    otherProviderDetailsRecorded := False
+    originNumberSearchInProviderRecordsCompleted := False
+    originNumberFoundInProviderRecords := False
+    hostingProviderInformationRecorded := True
+    removalAndDisablingCapabilityAssessmentRecorded := True
+    additionalRemovalFacilitationInformationRecorded := True
+    respondentNotifiedWithin48HoursOfProvidingInformation := True
+    respondentNotificationElectronicMethodRecorded := True
+    respondentNotificationRecipientIdentity := 503
+    respondentNotificationIdentifiesInformationProvided := True
+    respondentNotificationIncludesDirectionReference := True
+    respondentNotificationIncludesCourtNameAndAddress := True
+    deponentAuthorisationAttached := True
+    confidentialityMarked := True
+    declarationSigned := True
+    oathOrAffirmationAdministered := True
+    signaturePlacedBeforeOathOrAffirmation := True
+    commissionerOfOathsIdentity := 504
+    commissionerDetailsRecorded := True
+    additionalPartBInformationProvided := False }
+
 def regulation16ValidProviderAffidavit : Regulation16ProviderAffidavit :=
   { affidavitCorrespondsSubstantiallyWithForm18 := True
     affidavitSentToClerkByHandOrElectronically := True
@@ -29779,6 +29815,7 @@ def regulation16ValidProviderAffidavit : Regulation16ProviderAffidavit :=
 
 def regulation16ValidFilingJoin : Regulation16FilingJoin :=
   { affidavit := regulation16ValidProviderAffidavit
+    form18Content := regulation16ValidForm18Content
     channel := .electronically
     identityLink := {
       directionIdentity := 1601
@@ -29796,8 +29833,9 @@ def regulation16ValidFilingJoin : Regulation16FilingJoin :=
 
 example : Regulation16FilingJoinCompliant regulation16ValidFilingJoin := by
   simp [Regulation16FilingJoinCompliant, Regulation16Compliant,
-    Regulation16FilingIdentityLinked, regulation16ValidFilingJoin,
-    regulation16ValidProviderAffidavit]
+    Regulation16Form18ContentCompliant, Regulation16FilingIdentityLinked,
+    regulation16ValidFilingJoin, regulation16ValidProviderAffidavit,
+    regulation16ValidForm18Content]
 
 def regulation16WrongProviderIdentity : Regulation16FilingJoin :=
   { regulation16ValidFilingJoin with
@@ -29808,8 +29846,9 @@ def regulation16WrongProviderIdentity : Regulation16FilingJoin :=
 
 example : ¬ Regulation16FilingJoinCompliant regulation16WrongProviderIdentity := by
   simp [Regulation16FilingJoinCompliant, Regulation16Compliant,
-    Regulation16FilingIdentityLinked, regulation16WrongProviderIdentity,
-    regulation16ValidFilingJoin, regulation16ValidProviderAffidavit]
+    Regulation16Form18ContentCompliant, Regulation16FilingIdentityLinked,
+    regulation16WrongProviderIdentity, regulation16ValidFilingJoin,
+    regulation16ValidProviderAffidavit, regulation16ValidForm18Content]
 
 def regulation17ValidProviderApplication : Regulation17ProviderApplication :=
   { affidavitCorrespondsSubstantiallyWithForm19 := True
