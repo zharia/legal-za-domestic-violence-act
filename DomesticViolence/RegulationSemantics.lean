@@ -5063,6 +5063,8 @@ structure Regulation23AlternativeServiceIdentityLink where
   returnEventIdentity : Nat
   finalOrderIdentityInOrder : Nat
   finalOrderIdentityInAlternativeRequest : Nat
+  warrantIdentityInWarrantRecord : Option Nat
+  warrantIdentityInAlternativeRequest : Option Nat
   caseReferenceInOrder : String
   caseReferenceInReturn : String
   intendedRecipientIdentityInOrder : Nat
@@ -5089,6 +5091,14 @@ def Regulation23AlternativeServiceIdentityLinked
     (j : Regulation23AlternativeServiceJoin) : Prop :=
   let l := j.identityLink
   l.finalOrderIdentityInOrder = l.finalOrderIdentityInAlternativeRequest ∧
+  (match j.bundleKind with
+   | .respondentOriginalFinalOrder =>
+       l.warrantIdentityInWarrantRecord = none ∧
+       l.warrantIdentityInAlternativeRequest = none
+   | .complainantCertifiedOrderAndWarrant =>
+       (∃ warrant, l.warrantIdentityInWarrantRecord = some warrant ∧
+         0 < warrant ∧
+         l.warrantIdentityInAlternativeRequest = some warrant)) ∧
   l.caseReferenceInOrder = l.caseReferenceInReturn ∧
   l.intendedRecipientIdentityInOrder = l.intendedRecipientIdentityInReturn ∧
   l.intendedRecipientIdentityInOrder = l.intendedRecipientIdentityInForm41 ∧
