@@ -34645,6 +34645,53 @@ example : Regulation23ComplainantServiceSourceProvenanceLinked
     regulation23FinalOrderSource, regulation23WarrantSource,
     regulation23ComplainantReturnSource]
 
+/-- Respondent service provenance is independent of whether the
+complainant's separate order-and-warrant service has yet succeeded. -/
+example : Regulation23RespondentServiceSourceProvenanceLinked
+    { regulation23RespondentJoin with
+      finalOrder := {
+        regulation23ValidInterimOrder with
+        certifiedFinalOrderCopyServedOnComplainant := False
+        originalWarrantServedOnComplainant := False
+      } }
+    regulation23FinalOrderSource regulation23RespondentReturnSource := by
+  simp [Regulation23RespondentServiceSourceProvenanceLinked,
+    Regulation23FinalOrderSourceEvidenceLinked,
+    Regulation23ServiceReturnSourceEvidenceLinked,
+    Regulation23RespondentTo32ServiceJoinCompliant,
+    Regulation23RespondentServiceIdentityLinked,
+    IsRegulation32HandServiceActor, Regulation23Compliant,
+    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
+    regulation23RespondentJoin, regulation23ValidInterimOrder,
+    regulation11To32ValidInPersonJoin,
+    regulation23FinalOrderSource, regulation23RespondentReturnSource]
+
+/-- Complainant service provenance is independent of the respondent's
+separate original-order service outcome. -/
+example : Regulation23ComplainantServiceSourceProvenanceLinked
+    { regulation23ComplainantJoin with
+      finalOrder := {
+        regulation23ValidInterimOrder with
+        originalFinalOrderServedOnRespondent := False
+      } }
+    regulation23FinalOrderSource regulation23WarrantSource
+    regulation23ComplainantReturnSource := by
+  simp [Regulation23ComplainantServiceSourceProvenanceLinked,
+    Regulation23FinalOrderSourceEvidenceLinked,
+    Regulation23WarrantSourceEvidenceLinked,
+    Regulation23ServiceReturnSourceEvidenceLinked,
+    Regulation23ComplainantTo32ServiceJoinCompliant,
+    Regulation23ComplainantServiceIdentityLinked,
+    Regulation23Compliant, Regulation32Compliant,
+    Regulation32AuthorityCompliant, Regulation32ReturnCompliant,
+    Regulation32ElectronicCompliant, Regulation32NonServiceCompliant,
+    Regulation32AmendedDocumentCompliant,
+    regulation23ComplainantJoin, regulation23ValidInterimOrder,
+    regulation11To32ValidInPersonJoin,
+    regulation23FinalOrderSource, regulation23WarrantSource,
+    regulation23ComplainantReturnSource]
+
 example : ¬ Regulation23RespondentServiceSourceProvenanceLinked
     regulation23RespondentJoin regulation23FinalOrderSource
     { regulation23RespondentReturnSource with serviceEventIdentity := 999 } := by
