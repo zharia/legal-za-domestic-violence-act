@@ -8725,3 +8725,8 @@ The first zero-identity regression commit failed Lean parsing because Lean recor
 ### Regulation 24 partial-service recipient-role continuity — 26 December 2026
 
 The integrated partial-service predicate now requires the successful-service branch and the alternative-service branch to name different `Regulation24ServiceRecipient` roles, in addition to their already distinct party identities. The positive fixture serves the complainant and routes the respondent through the alternative-service branch. A new negative regression preserves distinct numeric party IDs but changes the successful-service role to respondent; the combined predicate rejects that inconsistent packet. This closes a role/identity split in the composition rather than inferring roles from arbitrary numeric IDs. Exact-head CI pending.
+
+
+### Regulation 24(5) timing model and role integrity
+
+Clarified the two separate triggers: Regulation 24(4) requires Forms 40/41 whenever the clerk cannot serve one or both parties; Regulation 24(5) adds ICMS/repository capture after service under (3) has been effected. The capture trigger is therefore the conjunction of inability to serve and successful service under (3), not total non-service. The integrated source predicate requires source evidence when that trigger applies. The partial-service composition now also requires the served party's recipient role to differ from the alternative-service recipient role, not merely different numeric party IDs. Exact-head verification pending.
