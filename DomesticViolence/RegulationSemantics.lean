@@ -6738,6 +6738,7 @@ def Regulation32ReturnFilingCompliant (f : Regulation32ReturnFiling) : Prop :=
 structure Regulation32ReturnFilingEventLink where
   serviceEventIdentity : Nat
   filingEventIdentity : Nat
+  filingServiceEventIdentity : Nat
   intendedRecipientIdentity : Nat
   filing : Regulation32ReturnFiling
 
@@ -6745,7 +6746,8 @@ def Regulation32ReturnFilingEventLinkedCompliant
     (j : Regulation32ReturnFilingEventLink) : Prop :=
   Regulation32ReturnFilingCompliant j.filing ∧
   0 < j.serviceEventIdentity ∧
-  j.serviceEventIdentity = j.filingEventIdentity ∧
+  0 < j.filingEventIdentity ∧
+  j.serviceEventIdentity = j.filingServiceEventIdentity ∧
   j.intendedRecipientIdentity = j.filing.intendedRecipientIdentity
 
 end DomesticViolenceAct
