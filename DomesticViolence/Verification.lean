@@ -14059,6 +14059,7 @@ def regulation32NonServiceRoutingFixture : Regulation32NonServiceRoutingEvent :=
     clerkContactsPersonRequiringServiceForNewDetails := True
     newDetailsObtained := True
     newServiceAreaIdentity := some 144
+    newServiceAreaDestination := some .policeStation
     amendedDocumentIdentity := some 145
     clerkSignsNextToAmendment := True
     clerkSendsDocumentToCorrectArea := True
@@ -40178,6 +40179,17 @@ non-service return. -/
 example : ¬ Regulation32NonServiceRoutingCompliant
     { regulation32NonServiceRoutingFixture with
       notificationOccursAfterReturnReceipt := False } := by
+  simp [Regulation32NonServiceRoutingCompliant,
+    regulation32NonServiceRoutingFixture]
+
+
+
+
+/-- The new destination must be a police station or sheriff serving the
+respondent's new area, not an unspecified endpoint. -/
+example : ¬ Regulation32NonServiceRoutingCompliant
+    { regulation32NonServiceRoutingFixture with
+      newServiceAreaDestination := none } := by
   simp [Regulation32NonServiceRoutingCompliant,
     regulation32NonServiceRoutingFixture]
 
