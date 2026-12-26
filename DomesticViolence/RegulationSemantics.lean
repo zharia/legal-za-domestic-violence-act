@@ -291,6 +291,7 @@ structure Regulation6ListAndNotice where
   recipientOrRepresentativeDirectedToAccessLocation : Prop
   reasonablyPossibleToProvideChosenOfficialLanguage : Prop
   listProvidedInChosenOfficialLanguage : Prop
+  noticeHandedToComplainant : Prop
   noticeCorrespondsSubstantiallyWithForm5 : Prop
   listAndNoticeAccessibleOnJusticeWebsite : Prop
   relevantDepartmentWebsiteAddressIncluded : Prop
@@ -302,6 +303,7 @@ def Regulation6Compliant (f : Regulation6ListAndNotice) : Prop :=
   f.recipientOrRepresentativeDirectedToAccessLocation ∧
   (f.reasonablyPossibleToProvideChosenOfficialLanguage →
     f.listProvidedInChosenOfficialLanguage) ∧
+  f.noticeHandedToComplainant ∧
   f.noticeCorrespondsSubstantiallyWithForm5 ∧
   f.listAndNoticeAccessibleOnJusticeWebsite ∧
   f.relevantDepartmentWebsiteAddressIncluded
