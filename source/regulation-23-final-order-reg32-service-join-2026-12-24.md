@@ -57,7 +57,7 @@ The corrected code passed exact-head full CI [51587755270](https://github.com/zh
 
 ## 6. Remaining limitations and next work
 
-- Only the successful hand-service paths are fully joined. The unsuccessful-service/alternative-service branch for the Regulation 23 respondent and complainant instruments still needs an identity-linked Form 40/Form 41/Form 42 path.
+- The Form 40/Form 41/Form 42 alternative-service path is now modelled for both the respondent original-order bundle and the complainant certified-order-plus-original-warrant bundle. Documentary provenance for these artifacts is being formalised; no actual alternative-service execution is asserted.
 - No actual court service record or operational system behaviour is proved.
 - The original-order/certified-copy wording issue remains open for legal review.
 - Regulations 24–31 and the complete Regulations 1–37 source-unit and legal-effect reconciliation remain open.
@@ -69,6 +69,15 @@ The corrected code passed exact-head full CI [51587755270](https://github.com/zh
 
 The model now also includes an identity-linked unsuccessful-service path for the two Regulation 23 bundles. It requires a hand-service attempt, a Form 40-compliant non-service return stating the reason and attempts, inability to serve by any permitted means, immediate clerk notification to the person requiring service, a Form 41 request, the service requester's positive likelihood assessment, and the court's Form 42 authorisation. It links the original final-order/case/recipient, non-service return, service requester, Form 41 request and Form 42 order identities.
 
-Regressions cover a valid respondent alternative-service route, a substituted Form 41 request identity, a substituted service-requester identity and missing Form 42 correspondence. The alternative-service model represents the request and authorisation path; it does not assert that the alternative method was subsequently carried out successfully.
+Regressions cover valid respondent and complainant alternative-service routes, a substituted Form 41 request identity, a substituted service-requester identity and missing Form 42 correspondence. The alternative-service model represents the request and authorisation path; it does not assert that the alternative method was subsequently carried out successfully.
 
 Exact-head full CI [51588656367](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51588656367) passed against code head `37861e4b724ae1d77779ad60ce152a335510b9ee`, including the Lean build, proof-hole checks and executable model inventory.
+
+
+## 8. Complainant alternative-service branch and warrant identity — 26 December 2026
+
+The previously missing complainant-specific alternative-service scenario is now represented. The complainant branch uses the distinct Regulation 23(3)(b) bundle: initial service by the clerk, no special hand-service actor, certified final-order copy and original warrant, with the complainant as intended recipient. The respondent branch remains the original-final-order route and carries no warrant identity in the alternative request.
+
+The identity link now uses an optional warrant identity: it must be absent for the respondent bundle and present, positive and identical across the warrant record and alternative-service request for the complainant bundle. Positive and negative regressions cover both branches, wrong initial actor, substituted warrant identity and omission of the complainant warrant link. The original/certified-copy wording discrepancy for the respondent remains open for legal review.
+
+The new source-evidence record links distinct Form 40, Form 41, Form 42 and requester-notification document/artifact identities to their court or case records, together with final order, case, intended recipient, requester, service event, request and order identities. It also conditionally links the warrant for the complainant bundle. Positive fixtures cover both bundles; negative regressions reject a substituted warrant and missing Form 42 authenticity assessment. Exact-head CI pending.
