@@ -29582,6 +29582,94 @@ example : ¬ Section5BAdditionalEvidenceAffidavitSourceLinked
     Regulation32ElectronicCompliant, Regulation32NonServiceCompliant,
     Regulation32AmendedDocumentCompliant, IsRegulation32HandServiceActor]
 
+def regulation20ValidAdditionalEvidenceSource :
+    Regulation20AdditionalEvidenceSourceEvidence :=
+  { requestSourceDocumentIdentity := 25011
+    requestSourceDocumentIdentityInCourtRecord := 25011
+    requestArtifactIdentity := 25012
+    requestArtifactIdentityInServiceReturn := 25012
+    requestArtifactIdentityInCapture := 25012
+    requestIdentity := 2501
+    requestIdentityInCourtRecord := 2501
+    providerAffidavitSourceDocumentIdentity := 26011
+    providerAffidavitSourceDocumentIdentityInCourtRecord := 26011
+    providerAffidavitArtifactIdentity := 26012
+    providerAffidavitArtifactIdentityInCapture := 26012
+    providerAffidavitArtifactIdentityInCourtSubmission := 26012
+    providerAffidavitIdentity := 2601
+    providerAffidavitIdentityInCourtRecord := 2601
+    removalOrderIdentity := 2301
+    challengeIdentity := 2401
+    serviceEventIdentity := 820
+    providerIdentity := 501
+    deponentIdentity := 502
+    requestSourceOriginRecorded := True
+    requestAuthenticityAssessmentRecorded := True
+    requestArtifactMatchesCourtRecord := True
+    providerAffidavitSourceOriginRecorded := True
+    providerAffidavitAuthenticityAssessmentRecorded := True
+    providerAffidavitArtifactMatchesCourtRecord := True }
+
+example : Regulation20AdditionalEvidenceSourceEvidenceLinked
+    regulation20ValidAdditionalEvidenceJoin
+    regulation20ValidAdditionalEvidenceSource := by
+  simp [Regulation20AdditionalEvidenceSourceEvidenceLinked,
+    regulation20ValidAdditionalEvidenceSource,
+    Regulation20AdditionalEvidenceTo32ServiceJoinCompliant,
+    Regulation20AdditionalEvidenceDetailsCompliant,
+    Regulation20AdditionalEvidenceIdentityLinked,
+    regulation20ValidAdditionalEvidenceJoin,
+    regulation20AdditionalEvidenceRequested,
+    regulation20ValidAdditionalEvidenceDetails,
+    regulation20ValidRemovalChallenge, GoodCauseAssessment.CourtDetermined,
+    Regulation20Compliant, regulation15ClerkHandAuthority,
+    regulation11To32ValidInPersonJoin, Regulation32Compliant,
+    Regulation32AuthorityCompliant, Regulation32ReturnCompliant,
+    Regulation32ElectronicCompliant, Regulation32NonServiceCompliant,
+    Regulation32AmendedDocumentCompliant, IsRegulation32HandServiceActor]
+
+/-- Form 25 source artifact substitution is rejected even when the request,
+challenge and provider identities remain aligned. -/
+example : ¬ Regulation20AdditionalEvidenceSourceEvidenceLinked
+    regulation20ValidAdditionalEvidenceJoin
+    { regulation20ValidAdditionalEvidenceSource with
+      requestArtifactIdentityInServiceReturn := 999 } := by
+  simp [Regulation20AdditionalEvidenceSourceEvidenceLinked,
+    regulation20ValidAdditionalEvidenceSource,
+    Regulation20AdditionalEvidenceTo32ServiceJoinCompliant,
+    Regulation20AdditionalEvidenceDetailsCompliant,
+    Regulation20AdditionalEvidenceIdentityLinked,
+    regulation20ValidAdditionalEvidenceJoin,
+    regulation20AdditionalEvidenceRequested,
+    regulation20ValidAdditionalEvidenceDetails,
+    regulation20ValidRemovalChallenge, GoodCauseAssessment.CourtDetermined,
+    Regulation20Compliant, regulation15ClerkHandAuthority,
+    regulation11To32ValidInPersonJoin, Regulation32Compliant,
+    Regulation32AuthorityCompliant, Regulation32ReturnCompliant,
+    Regulation32ElectronicCompliant, Regulation32NonServiceCompliant,
+    Regulation32AmendedDocumentCompliant, IsRegulation32HandServiceActor]
+
+/-- Form 26 court-submission artifact substitution is rejected independently
+of the affidavit's document identity and other transaction identities. -/
+example : ¬ Regulation20AdditionalEvidenceSourceEvidenceLinked
+    regulation20ValidAdditionalEvidenceJoin
+    { regulation20ValidAdditionalEvidenceSource with
+      providerAffidavitArtifactIdentityInCourtSubmission := 999 } := by
+  simp [Regulation20AdditionalEvidenceSourceEvidenceLinked,
+    regulation20ValidAdditionalEvidenceSource,
+    Regulation20AdditionalEvidenceTo32ServiceJoinCompliant,
+    Regulation20AdditionalEvidenceDetailsCompliant,
+    Regulation20AdditionalEvidenceIdentityLinked,
+    regulation20ValidAdditionalEvidenceJoin,
+    regulation20AdditionalEvidenceRequested,
+    regulation20ValidAdditionalEvidenceDetails,
+    regulation20ValidRemovalChallenge, GoodCauseAssessment.CourtDetermined,
+    Regulation20Compliant, regulation15ClerkHandAuthority,
+    regulation11To32ValidInPersonJoin, Regulation32Compliant,
+    Regulation32AuthorityCompliant, Regulation32ReturnCompliant,
+    Regulation32ElectronicCompliant, Regulation32NonServiceCompliant,
+    Regulation32AmendedDocumentCompliant, IsRegulation32HandServiceActor]
+
 def regulation20GoodCauseVariationOrder : Regulation20RemovalAndChallenge :=
   { regulation20ValidRemovalChallenge with
       goodCauseAssessment := {
