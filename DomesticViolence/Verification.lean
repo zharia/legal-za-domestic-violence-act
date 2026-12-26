@@ -17718,6 +17718,7 @@ example :
           beliefOnReasonableGrounds := False
           suspicionOnReasonableGrounds := True }
         reportPrepared := True
+        potentialComplainantProtectedClass := some .child
         reportSubmitted := True
         reportCorrespondsSubstantiallyWithForm2 := True
         reportSignedByFunctionary := True
@@ -17739,6 +17740,7 @@ example :
           beliefOnReasonableGrounds := False
           suspicionOnReasonableGrounds := True }
         reportPrepared := True
+        potentialComplainantProtectedClass := some .child
         reportSubmitted := False
         reportCorrespondsSubstantiallyWithForm2 := True
         reportSignedByFunctionary := True
@@ -17750,6 +17752,7 @@ example :
 example :
     Regulation5Compliant
       { reporterIsAdult := True
+        reportedPersonProtectedClass := some .child
         knows := True
         reasonableGroundsAssessment := {
           basis := {
@@ -17772,6 +17775,7 @@ example :
 example :
     ¬ Regulation5Compliant
       { reporterIsAdult := True
+        reportedPersonProtectedClass := some .child
         knows := True
         reasonableGroundsAssessment := {
           basis := {
@@ -17806,6 +17810,7 @@ example :
           beliefOnReasonableGrounds := True
           suspicionOnReasonableGrounds := False }
         reportPrepared := True
+        potentialComplainantProtectedClass := some .child
         reportSubmitted := True
         reportCorrespondsSubstantiallyWithForm2 := True
         reportSignedByFunctionary := True
@@ -17819,6 +17824,7 @@ there is no reasonable-grounds belief or suspicion. -/
 example :
     Regulation5ReportingTrigger
       { reporterIsAdult := True
+        reportedPersonProtectedClass := some .child
         knows := True
         reasonableGroundsAssessment := {
           basis := {
@@ -17843,6 +17849,7 @@ the adult reporter has neither knowledge nor their own reasonable grounds. -/
 example :
     ¬ Regulation5ReportingTrigger
       { reporterIsAdult := True
+        reportedPersonProtectedClass := some .child
         knows := False
         reasonableGroundsAssessment := {
           basis := {
@@ -26447,6 +26454,7 @@ example :
             suspicionOnReasonableGrounds := False }
           functionaryIdentity := some 41
           reportPrepared := True
+        potentialComplainantProtectedClass := some .child
         reportSubmitted := True
           reportCorrespondsSubstantiallyWithForm2 := True
           reportSignedByFunctionary := True
@@ -26487,6 +26495,7 @@ example :
             suspicionOnReasonableGrounds := False }
           functionaryIdentity := some 41
           reportPrepared := True
+        potentialComplainantProtectedClass := some .child
         reportSubmitted := True
           reportCorrespondsSubstantiallyWithForm2 := True
           reportSignedByFunctionary := True
@@ -26525,6 +26534,7 @@ example :
             suspicionOnReasonableGrounds := False }
           functionaryIdentity := some 42
           reportPrepared := True
+        potentialComplainantProtectedClass := some .child
         reportSubmitted := True
           reportCorrespondsSubstantiallyWithForm2 := True
           reportSignedByFunctionary := True
