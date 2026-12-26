@@ -8310,3 +8310,8 @@ The return-receipt and notification-order refinement passed the complete workflo
 ### Regulation 32(15)–(16) — Form 42 failed-service event provenance — 26 December 2026
 
 The Form 42 order join already preserved the originating case/application and intended recipient across the Form 41 request and Form 42 court outcome. It did not explicitly preserve the failed-service event identity through that same request/order chain. Added `requestFailedServiceEventIdentity` and require it to equal the originating service-event identity. A negative regression now rejects a Form 42 order attached to a different failed-service event even where the case and intended recipient remain unchanged. Commit: `29bd7fac9991238534adf971fe11348416f8ee75`, test commit `e81c9d1c62e08d1289b1aca32787c55cebaf9b79`. Exact-head CI pending.
+
+
+### Exact-head CI success — Regulation 32(13)(c) typed destination — 26 December 2026
+
+The typed re-routing destination (police station or sheriff serving the respondent's new area) passed the complete workflow on commit `13ccfebd1bf1`: [run 51978298822](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51978298822). All stages passed, including the executable model inventory. This exact-head success includes the preceding Regulation 32 actor-set, electronic-proof provenance, failed-service return identity, receipt/notification chronology and typed destination refinements. The later Form 42 failed-service-event join is a subsequent increment and remains pending exact-head CI.
