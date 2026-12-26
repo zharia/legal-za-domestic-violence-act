@@ -6473,7 +6473,7 @@ theorem regulation4_rejects_portal_submission
     (hTrigger : Regulation4ReportingTrigger r)
     (hCompliant : Regulation4Compliant r)
     (hPortal : r.channel = .onlinePortal) : False := by
-  have hNotPortal := (hCompliant hTrigger).2.2.2.2
+  have hNotPortal := (hCompliant hTrigger).2.2.2.2.2
   exact hNotPortal hPortal
 
 theorem regulation5_requires_prompt_affidavit
