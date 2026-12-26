@@ -18354,6 +18354,7 @@ example :
         warrantAndRelevantInformationUploadedAndCapturedOnRepositoryOnDayOfIssue := True
         certifiedCopyOfFurtherWarrantSentToChosenPoliceStation := True
         copyOfProtectionOrderSentToChosenPoliceStation := True
+        protectionOrderCopyCertifiedIfHandDelivered := True
         policeSubmissionMode := .handDelivery
         complainantNotifiedElectronicallyOfSubmission := True
         complainantNotificationOnDayOfIssue := True } := by
