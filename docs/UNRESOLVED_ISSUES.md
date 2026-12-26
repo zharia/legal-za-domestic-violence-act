@@ -2022,3 +2022,6 @@ Regulation 20 Form 25/Form 26 source provenance has been added at `e8d67319c598a
 
 
 s 5B(11)(b) cross-route and same-parent source substitutions are accepted by exact-head full CI `51872038073` (`e9e7ab7f597d5273616e509aea2fda6007814b18`). Remaining source refinement: Form 24 challenge/affidavit document and artifact provenance, distinct from the already linked Form 24 challenge and affidavit identities.
+
+
+Regulation 20 Form 25/Form 26 source provenance is accepted by exact-head full CI `51872225535`. Form 24 now has a distinct source-provenance layer for the challenge form and supporting affidavit, including source-document/artifact identities and court-file/capture copies; exact-head CI `51872513065` pending for `f29b5adec4e60168273ec8d5413d5c21206f766d`.
