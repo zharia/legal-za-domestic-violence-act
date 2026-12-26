@@ -7768,3 +7768,10 @@ Exact-head full CI [51873586687](https://github.com/zharia/legal-za-domestic-vio
 ### Form 24/25/26 artifact-to-Regulation-20 identity joins — accepted
 
 Exact-head full CI [51873857067](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51873857067) passed for `97b28a1a08cba2591bb14a306313082af8fa8d0c`. Form 24 challenge and supporting-affidavit artifacts are now matched to their distinct filing identity-link copies; Form 25 request artifacts are matched to service-return/capture identity copies; Form 26 affidavit artifacts are matched to capture/court-submission identity copies. The source packet is no longer validated only against its own internal duplicate fields.
+
+
+### Regulation 24(4)–(5) capture-timing refinement — 26 December 2026
+
+Re-read the enacted text against the official Gazette (GN R.3289, GG 48428, 14 April 2023, printed p. 280). Regulation 24(4) requires Forms 40 and 41 where the clerk cannot serve one or both parties. Regulation 24(5) expressly places ICMS capture and repository-recording after service has been effected under subregulation (3). These are distinct triggers. A partial-service scenario can therefore involve service under (3) for one party and non-service under (4) for the other; a total non-service scenario does not satisfy the express timing condition in (5). The model must not invent a capture deadline for total non-service, nor infer that capture is prohibited.
+
+Added `Regulation24Subreg45CaptureTiming` and `Regulation24Subreg45CaptureTimingCompliant`, with positive partial-service and total-non-service scenarios and a negative missing-capture regression. The existing alternative-service source packet still requires a follow-on reconciliation so its capture evidence is conditional rather than unconditional in total-non-service cases. Code head `f77217e008d8b90141e068311f37fe7afb11190e`; exact-head full CI run `51916537832` queued.
