@@ -949,6 +949,42 @@ def Section4ANoticeServiceIdentityEvidenceLinked
   ¬ service.annexureDisclosedToRespondent
 
 
+/-- Full Section 4A lifecycle composition. An issued notice must carry the
+identity-linked respondent/station-commander service and complainant-copy
+packet; a no-issue outcome must not carry a phantom service packet. -/
+structure Section4ANoticeLifecycleServiceIdentityLink where
+  lifecycle : Section4ANoticeLifecycleFacts
+  serviceIdentityEvidence : Option Section4ANoticeServiceIdentityEvidence
+
+def Section4ANoticeLifecycleServiceIdentityLinkedCompliant
+    (link : Section4ANoticeLifecycleServiceIdentityLink) : Prop :=
+  Section4ANoticeLifecycleCompliant link.lifecycle ∧
+  (link.lifecycle.noticeIssued →
+    ∃ evidence, link.serviceIdentityEvidence = some evidence ∧
+      Section4ANoticeServiceIdentityEvidenceLinked
+        link.lifecycle.issuance link.lifecycle.service
+        link.lifecycle.clerkAdministration evidence) ∧
+  (¬ link.lifecycle.noticeIssued →
+    link.serviceIdentityEvidence = none)
+
+theorem section4a_lifecycle_issued_notice_requires_identity_packet
+    (link : Section4ANoticeLifecycleServiceIdentityLink)
+    (h : Section4ANoticeLifecycleServiceIdentityLinkedCompliant link)
+    (hIssued : link.lifecycle.noticeIssued) :
+    ∃ evidence, link.serviceIdentityEvidence = some evidence ∧
+      Section4ANoticeServiceIdentityEvidenceLinked
+        link.lifecycle.issuance link.lifecycle.service
+        link.lifecycle.clerkAdministration evidence :=
+  h.2.1 hIssued
+
+theorem section4a_lifecycle_no_notice_has_no_identity_packet
+    (link : Section4ANoticeLifecycleServiceIdentityLink)
+    (h : Section4ANoticeLifecycleServiceIdentityLinkedCompliant link)
+    (hNotIssued : ¬ link.lifecycle.noticeIssued) :
+    link.serviceIdentityEvidence = none :=
+  h.2.2 hNotIssued
+
+
 /-- The defined section 1 court governs both the s 4A application and any
 s 4A(6) notice decision. The issuing-court identity is required only when
 the court actually issues a notice; a compliant no-issue outcome remains
