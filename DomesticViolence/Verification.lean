@@ -36647,7 +36647,28 @@ def section5bDirectionApplicationSourceFixture :
     applicationAffidavitIdentity := 7001
     applicationAffidavitIdentityInCourtRecord := 7001
     deponentIdentity := 800
-    deponentIdentityInAffidavit := 800 }
+    deponentIdentityInAffidavit := 800
+    section4ApplicationSourceDocumentIdentity := 10011
+    section4ApplicationSourceDocumentIdentityInCourtRecord := 10011
+    section4ApplicationArtifactIdentity := 10012
+    section4ApplicationArtifactIdentityInCapture := 10012
+    directionSourceDocumentIdentity := 9011
+    directionSourceDocumentIdentityInCourtRecord := 9011
+    directionArtifactIdentity := 901
+    directionArtifactIdentityInCourtRecord := 901
+    applicationAffidavitSourceDocumentIdentity := 70011
+    applicationAffidavitSourceDocumentIdentityInCourtRecord := 70011
+    applicationAffidavitArtifactIdentity := 70012
+    applicationAffidavitArtifactIdentityInCapture := 70012
+    applicationSourceOriginRecorded := True
+    applicationAuthenticityAssessmentRecorded := True
+    applicationArtifactMatchesCourtRecord := True
+    directionSourceOriginRecorded := True
+    directionAuthenticityAssessmentRecorded := True
+    directionArtifactMatchesCourtRecord := True
+    affidavitSourceOriginRecorded := True
+    affidavitAuthenticityAssessmentRecorded := True
+    affidavitArtifactMatchesCourtRecord := True }
 
 example : Section5BDirectionInformationAffidavitSourceLinked
     section5BFalseAffidavitDirectionProvenanceFixture
@@ -36658,6 +36679,44 @@ example : Section5BDirectionInformationAffidavitSourceLinked
     Section5BFalseAffidavitRouteContext.providerIdentity,
     section5BFalseAffidavitDirectionProvenanceFixture,
     Section5BDirectionApplicationSourceLinked,
+    section5bDirectionApplicationSourceFixture,
+    section5bInfrastructureFixture, section5bValidDirectionGateway,
+    Section5BDisclosureInfrastructureLinkedPermitted,
+    Section5BDirectionPermitted, IsDvaElectronicDisclosure,
+    IsDvaElectronicCommunication, ElectronicPayloadQualifies,
+    IsDvaElectronicCommunicationsService,
+    IsDvaElectronicCommunicationsNetwork,
+    IsDvaElectronicCommunicationsServiceProvider,
+    IsDvaElectronicCommunicationsIdentityNumber,
+    Section5BPrescribedDirectionDefinitionLinkedCompliant,
+    Section5BDirectionServiceCompliant, IsDvaPrescribed,
+    section5bPrescribedDirectionFixture]
+
+/-- The s 4 application source artifact must match its capture; the
+application identity alone cannot stand in for the application document. -/
+example : ¬ Section5BDirectionApplicationSourceLinked
+    { section5bDirectionApplicationSourceFixture with
+      section4ApplicationArtifactIdentityInCapture := 999 } := by
+  simp [Section5BDirectionApplicationSourceLinked,
+    section5bDirectionApplicationSourceFixture,
+    section5bInfrastructureFixture, section5bValidDirectionGateway,
+    Section5BDisclosureInfrastructureLinkedPermitted,
+    Section5BDirectionPermitted, IsDvaElectronicDisclosure,
+    IsDvaElectronicCommunication, ElectronicPayloadQualifies,
+    IsDvaElectronicCommunicationsService,
+    IsDvaElectronicCommunicationsNetwork,
+    IsDvaElectronicCommunicationsServiceProvider,
+    IsDvaElectronicCommunicationsIdentityNumber,
+    Section5BPrescribedDirectionDefinitionLinkedCompliant,
+    Section5BDirectionServiceCompliant, IsDvaPrescribed,
+    section5bPrescribedDirectionFixture]
+
+/-- A direction artifact substituted independently of the Form 16 identity
+is rejected by the s 5B(1)(b) source link. -/
+example : ¬ Section5BDirectionApplicationSourceLinked
+    { section5bDirectionApplicationSourceFixture with
+      directionArtifactIdentityInCourtRecord := 999 } := by
+  simp [Section5BDirectionApplicationSourceLinked,
     section5bDirectionApplicationSourceFixture,
     section5bInfrastructureFixture, section5bValidDirectionGateway,
     Section5BDisclosureInfrastructureLinkedPermitted,
