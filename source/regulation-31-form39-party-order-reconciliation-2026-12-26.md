@@ -1,0 +1,27 @@
+# Regulation 31 — Form 39 party and order particulars reconciliation
+
+**Instrument:** Domestic Violence Regulations, 2022, GN R.3289, GG 48428, 14 April 2023.  
+**Primary source:** [Official Gazette PDF](https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf), regulation 31 at printed p. 283 and Form 39 at printed p. 358.  
+**Related Act provision:** DVA s 10(3), read with s 10(1)–(2).  
+**Lean:** DomesticViolence/RegulationSemantics.lean; regressions in DomesticViolence/Verification.lean.
+
+## Form 39 field audit
+
+The existing model represented the court/case, complainant/respondent, existing protection order/date, whether the order is set aside or varied, variation terms where applicable, court-order date and magistrate signature. The field audit added:
+
+- Applicant ID number or date of birth.
+- Respondent ID number or date of birth.
+- The issuing court of the original protection order, independently of the generic order/date reference.
+- The place at which the court's variation/set-aside order is dated.
+
+The existing typed applicant role and requested-relief fields continue to distinguish whether the complainant or respondent applied and whether the relief requested was variation or setting aside. The court outcome remains independent of the requested relief; variation terms are required when the court actually varies the order.
+
+## Workflow and boundaries
+
+Regulation 31(1) requires a notice substantially corresponding with Form 39. Regulation 31(2) requires the clerk to forward it to both complainant and respondent, either by personal handover or electronically. Existing service-forwarding predicates continue to bind the correct recipient, notice and clerk, and apply certified-copy handling to personal handover. The existing Regulation 30–31 workflow join preserves case, application, party, applicant-role and protection-order continuity.
+
+These form particulars do not determine whether the court was entitled to grant relief under s 10(2), nor do they collapse the court's actual outcome into the applicant's requested relief.
+
+## Verification
+
+Added negative regressions for omitted applicant/respondent ID-or-date-of-birth, original-order issuing court and court-order place. Code head 24ef7965edf37dce6494ff0c85127b04fc2a34e5; exact-head CI pending.
