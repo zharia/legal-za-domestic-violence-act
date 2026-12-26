@@ -3188,3 +3188,6 @@ Regulation 21 publication evidence chain now runs from Communications DG website
 
 
 Regulation 21 website-owner authority link passed `51867081738`; exact capture-to-website identity refinement pending `51867286177`.
+
+
+Regulation 21 publication/distribution provenance accepted by `51867081738` and `51867286177`; Regulation 22 Form 28/State-payment/refund provenance accepted by `51866879550` and `51866913659`. s 5B(11)(a) Form 16/Regulation 32/Form 18 and response-time/calendar layers accepted by `51853434677` and `51854827630`; integrated Form 19/Form 22 extension source join has positive coverage. Negative application-artifact and service-return-event regressions added, pending exact-head CI.
