@@ -1719,3 +1719,8 @@ Added direct response-clock consequences at `188fe55f5f34444937432232938e3929a5f
 ### Next s 5B(11)(b) assurance increment
 
 Added negative cross-route Form 24/Form 26 substitution tests, plus same-order/different-challenge and same-challenge/different-Form-25-request substitutions for the Form 26 route. Code head `e9e7ab7f597d5273616e509aea2fda6007814b18`; exact-head full CI pending. If the tests pass, close the direct affidavit-route cross-substitution audit and proceed to the remaining U-028 scenario/source reconciliation; do not infer authenticity or truth from the source joins.
+
+
+### Regulation 20 Form 25/Form 26 provenance increment
+
+A new typed source layer now distinguishes Form 25 request source document/artifact from Form 26 provider-affidavit source document/artifact. Each is linked to court/capture/service copies and both are joined to the same Form 23 order, Form 24 challenge, Form 25 request, provider, Form 32 service event and Form 26 deponent. Added positive and negative artifact-substitution regressions. Code head `e8d67319c598a97a5e921ea75a5f2232cf9a5e4c`; exact-head CI pending. This is a source-provenance layer; it does not establish authenticity merely by recording an authenticity assessment.
