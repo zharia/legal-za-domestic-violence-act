@@ -1800,3 +1800,6 @@ Regulation 27 deponent continuity is now identity-linked: the Form 35 deponent m
 
 
 **Accepted:** Regulation 27 complainant/deponent identity continuity passed exact-head full CI `51928601936` at `e07f2ed0df14417524a6da7a10365e73d7c31e18`. A follow-on now gives the police receipt its own artifact identity, record copy, authenticity assessment and match predicate, with negative substitution/authenticity tests. Head `2af4c4f55e4bfca0dd05e6f8b7e83432bad56b42`; exact-head CI `51928976874` queued.
+
+
+**Accepted:** Regulation 27 police-receipt artifact provenance passed exact-head full CI `51928976874` at `2af4c4f55e4bfca0dd05e6f8b7e83432bad56b42`. The receipt artifact is now distinct from the receipt record and has explicit authenticity/match requirements. Regulation 27 Form 35 field, complainant-deponent and source-receipt layers are all verified. Next target: audit Regulation 28 Form 36 fields against the official Gazette and strengthen any omitted particulars without disturbing the already modelled notice/docket/clerk/duplicate-notice identity chain.
