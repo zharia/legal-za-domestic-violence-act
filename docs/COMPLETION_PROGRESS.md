@@ -8578,3 +8578,8 @@ Added `Regulation36TransitionalActLink` and `Regulation36TransitionalActLinkedCo
 ## 26 December 2026 — Regulation 37 publication-linked commencement
 
 Added `Regulation37CommencementEvent` and `Regulation37CommencementCompliant`. Commencement is now represented as a relation between the identified instrument, Gazette publication date and commencement date, rather than only as a date constant. The predicate requires the Domestic Violence Regulations, 2022 to commence on the Gazette publication date recorded as 14 April 2023. Negative regressions reject a later commencement date and a substituted instrument title. This models Regulation 37's commencement rule without inferring a different commencement date from the instrument's “2022” title. Exact-head CI pending.
+
+
+## 26 December 2026 — Regulation 34 positive source-identity integrity
+
+Added `Regulation34OptionalIdentityPositive` and applied it to optional service-event, order, cost-evidence and means-proof identities, and to the associated source-document, artifact, court-record and provenance identifiers. A present optional identity must now be positive; absence remains permitted where the discretionary assistance order and its supporting records are absent. Added negative regressions for a zero order identity and a zero means-proof artifact identity. The discretionary nature of the State-assistance power and its means-at-time-of-service conditions are unchanged. Exact-head CI pending.
