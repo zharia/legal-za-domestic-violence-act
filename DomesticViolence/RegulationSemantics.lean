@@ -5128,7 +5128,7 @@ structure Regulation23InitialForm40EventEvidence where
   nonServiceDeclared : Prop
   nonServiceReasonRecorded : Prop
   nonServiceAttemptsRecorded : Prop
-  concreteAttemptCount : Nat
+  nonServiceAttempts : List Regulation23InitialNonServiceAttemptEvidence
 
 def Regulation23InitialForm40EventEvidenceCompliant
     (e : Regulation23InitialForm40EventEvidence)
