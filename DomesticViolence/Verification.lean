@@ -17920,6 +17920,7 @@ example :
         recipientOrRepresentativeDirectedToAccessLocation := True
         reasonablyPossibleToProvideChosenOfficialLanguage := False
         listProvidedInChosenOfficialLanguage := False
+        noticeHandedToComplainant := True
         noticeCorrespondsSubstantiallyWithForm5 := True
         listAndNoticeAccessibleOnJusticeWebsite := True
         relevantDepartmentWebsiteAddressIncluded := True } := by
