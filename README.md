@@ -1831,3 +1831,6 @@ Police-assistance evidence is additionally joined to the originating Form 40 eve
 
 
 **Regulations 32(13)–(14) refinement:** the re-routing and immediate-notification workflow is now joined to its actual Form 40 non-service return. It requires matching service/return identities and the same failed-service actor, and validates positive service-area and amended-document identifiers. Additional negative regressions reject a detached return and substituted actor. Exact-head CI is pending; see [the completion ledger](docs/COMPLETION_PROGRESS.md).
+
+
+**Regulation 32 electronic-service provenance refinement:** the electronic transmission and delivery-proof record is now joined to the corresponding Form 40 electronic return by service event, sender/server, document, intended recipient and return identity. Regressions reject event, document, sender and return substitution. Exact-head CI is pending; see [the completion ledger](docs/COMPLETION_PROGRESS.md) and [the Forms 40–42 source audit](source/regulation-32-forms40-42-field-audit-2026-12-26.md).
