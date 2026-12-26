@@ -8380,3 +8380,8 @@ The Form 41 event link previously bound the request to a failed-service event nu
 ### Exact-head CI success — Regulation 32 return filing to Form 40/clerk provenance — 26 December 2026
 
 The return-filing event's Form 40 return identity and clerk-recipient identity join passed the complete workflow on commit `c6bf9d4b0d8636af4e0654758bf10e4c3c9ec15b`: [run 51980248694](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51980248694). All stages passed, including model inventory. The earlier model-only run [51980201876](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51980201876) failed because the updated filing fixture had not yet been extended with the new return and clerk identities; the fixture and negative regressions were added, and the subsequent exact-head run passed. The newer Form 40→Form 41 join remains pending.
+
+
+### Exact-head CI success — Form 40 non-service return to Form 41 request — 26 December 2026
+
+The Form 40→Form 41 provenance join passed the complete workflow on commit `95d7e371b19c477ef61e8ee735a819747c871cbc`: [run 51980610897](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51980610897). All stages passed, including model inventory. The positive example proves that the Form 41 request follows the same failed-service event and names the same intended recipient as the Form 40 return; the negative example rejects a different failed-service event. The Form 42 order is already joined to that same failed-service identity.
