@@ -2236,7 +2236,7 @@ inductive Regulation26PoliceSubmissionMode
   | electronic
   deriving DecidableEq, Repr
 
-/-- Regulation 26: Form 34 affidavit, further warrant, repository capture,
+/- Regulation 26: Form 34 affidavit, further warrant, repository capture,
 police delivery and electronic complainant notice. Unlike Regulation 25,
 the express capture destination here is the integrated repository; no ICMS
 capture condition is imported. -/
@@ -2334,6 +2334,10 @@ def Regulation26Form34ContentCompliant
   f.commissionerAppointmentAreaRecorded ∧
   f.commissionerBusinessAddressRecorded
 
+/-- Regulation 26: Form 34 affidavit, further warrant, repository capture,
+police delivery and electronic complainant notice. Unlike Regulation 25,
+the express capture destination here is the integrated repository; no ICMS
+capture condition is imported. -/
 structure Regulation26FurtherWarrant where
   furtherWarrantAuthorisedAndIssuedByCourt : Prop
   affidavitCorrespondsSubstantiallyWithForm34 : Prop
