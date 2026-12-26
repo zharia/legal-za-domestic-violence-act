@@ -18165,6 +18165,7 @@ def regulation10SuccessfulService : Regulation10SafetyMonitoringWorkflow :=
       noticeIdentity := 300
       form10OrderNoticeIdentity := 300
       form10ReturnNoticeIdentity := 300
+      stationCommanderIdentity := 121
       noticeServedOnStationCommanderIdentity := 300
       noticeAssignedToMemberIdentity := 300
       noticeSubmittedForRespondentServiceIdentity := 300
@@ -18245,6 +18246,7 @@ def regulation10InitialFailureThenService : Regulation10SafetyMonitoringWorkflow
       noticeIdentity := 300
       form10OrderNoticeIdentity := 300
       form10ReturnNoticeIdentity := 300
+      stationCommanderIdentity := 121
       noticeServedOnStationCommanderIdentity := 300
       noticeAssignedToMemberIdentity := 300
       noticeSubmittedForRespondentServiceIdentity := 300
@@ -18324,6 +18326,7 @@ def regulation10UnservedDespiteAssistance : Regulation10SafetyMonitoringWorkflow
       noticeIdentity := 300
       form10OrderNoticeIdentity := 300
       form10ReturnNoticeIdentity := 300
+      stationCommanderIdentity := 121
       noticeServedOnStationCommanderIdentity := 300
       noticeAssignedToMemberIdentity := 300
       noticeSubmittedForRespondentServiceIdentity := 300
