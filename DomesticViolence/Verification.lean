@@ -36067,7 +36067,7 @@ def regulation27ValidForm35Content : Regulation27Form35Content :=
     Regulation27Form35ContentCompliant regulation27ValidForm35Content := by
   simp [Regulation27Form35ContentCompliant, regulation27ValidForm35Content]
 
-def regulation27ValidPaperBreach : Regulation27BreachAffidavit :=
+def regulation27ValidPaperBreach, regulation27ValidForm35Content : Regulation27BreachAffidavit :=
   { form35Content := regulation27ValidForm35Content
     affidavitCorrespondsSubstantiallyWithForm35 := True
     affidavitMadeByComplainant := True
@@ -36111,77 +36111,77 @@ example : ¬ Regulation27Form35ContentCompliant
   simp [Regulation27Form35ContentCompliant, regulation27ValidForm35Content]
 
 def regulation27ValidElectronicBreach : Regulation27BreachAffidavit :=
-  { regulation27ValidPaperBreach with
+  { regulation27ValidPaperBreach, regulation27ValidForm35Content with
       documentBundleMode := .electronic
       certifiedCopyOfProtectionOrderSubmitted := False
       originalWarrantSubmitted := False
       electronicCopiesNeedNotBeCertified := True }
 
-example : Regulation27Compliant regulation27ValidPaperBreach := by
-  simp [Regulation27Compliant, regulation27ValidPaperBreach]
+example : Regulation27Compliant regulation27ValidPaperBreach, regulation27ValidForm35Content := by
+  simp [Regulation27Compliant, regulation27ValidPaperBreach, regulation27ValidForm35Content]
 
 /-- Form 35 Part A is completed by the complainant; a substitute
 deponent cannot be silently treated as the complainant. -/
 example : ¬ Regulation27Compliant
-    { regulation27ValidPaperBreach with affidavitMadeByComplainant := False } := by
-  simp [Regulation27Compliant, regulation27ValidPaperBreach]
+    { regulation27ValidPaperBreach, regulation27ValidForm35Content with affidavitMadeByComplainant := False } := by
+  simp [Regulation27Compliant, regulation27ValidPaperBreach, regulation27ValidForm35Content]
 
 /-- The Form 35 harm-risk explanation is expressly qualified by "if any":
 where no reasons exist, their absence does not invalidate the form. -/
 example : Regulation27Compliant
-    { regulation27ValidPaperBreach with
+    { regulation27ValidPaperBreach, regulation27ValidForm35Content with
       reasonsForBelievingHarmMayBeSufferedExist := False
       reasonsRecordedWhenProvided := False } := by
-  simp [Regulation27Compliant, regulation27ValidPaperBreach]
+  simp [Regulation27Compliant, regulation27ValidPaperBreach, regulation27ValidForm35Content]
 
 /-- If reasons for believing harm may result do exist, Form 35 must
 record them. -/
 example : ¬ Regulation27Compliant
-    { regulation27ValidPaperBreach with
+    { regulation27ValidPaperBreach, regulation27ValidForm35Content with
       reasonsForBelievingHarmMayBeSufferedExist := True
       reasonsRecordedWhenProvided := False } := by
-  simp [Regulation27Compliant, regulation27ValidPaperBreach]
+  simp [Regulation27Compliant, regulation27ValidPaperBreach, regulation27ValidForm35Content]
 
 /-- Form 35 must identify the dates and places of the alleged breach,
 not merely assert that a breach occurred. -/
 example : ¬ Regulation27Compliant
-    { regulation27ValidPaperBreach with recordsBreachDates := False } := by
-  simp [Regulation27Compliant, regulation27ValidPaperBreach]
+    { regulation27ValidPaperBreach, regulation27ValidForm35Content with recordsBreachDates := False } := by
+  simp [Regulation27Compliant, regulation27ValidPaperBreach, regulation27ValidForm35Content]
 
 example : ¬ Regulation27Compliant
-    { regulation27ValidPaperBreach with recordsBreachPlaces := False } := by
-  simp [Regulation27Compliant, regulation27ValidPaperBreach]
+    { regulation27ValidPaperBreach, regulation27ValidForm35Content with recordsBreachPlaces := False } := by
+  simp [Regulation27Compliant, regulation27ValidPaperBreach, regulation27ValidForm35Content]
 
 /-- The prescribed form's attestation and deponent execution are
 independent requirements of the Form 35 record. -/
 example : ¬ Regulation27Compliant
-    { regulation27ValidPaperBreach with
+    { regulation27ValidPaperBreach, regulation27ValidForm35Content with
       oathOrAffirmationCertificationComplete := False } := by
-  simp [Regulation27Compliant, regulation27ValidPaperBreach]
+  simp [Regulation27Compliant, regulation27ValidPaperBreach, regulation27ValidForm35Content]
 
 example : ¬ Regulation27Compliant
-    { regulation27ValidPaperBreach with
+    { regulation27ValidPaperBreach, regulation27ValidForm35Content with
       deponentSignatureAndDateRecorded := False } := by
-  simp [Regulation27Compliant, regulation27ValidPaperBreach]
+  simp [Regulation27Compliant, regulation27ValidPaperBreach, regulation27ValidForm35Content]
 
 /-- The Form 35 record must identify the protection-order date/court
 and the police station to which the documents were forwarded. -/
 example : ¬ Regulation27Compliant
-    { regulation27ValidPaperBreach with
+    { regulation27ValidPaperBreach, regulation27ValidForm35Content with
       identifiesProtectionOrderDateAndCourt := False } := by
-  simp [Regulation27Compliant, regulation27ValidPaperBreach]
+  simp [Regulation27Compliant, regulation27ValidPaperBreach, regulation27ValidForm35Content]
 
 example : ¬ Regulation27Compliant
-    { regulation27ValidPaperBreach with
+    { regulation27ValidPaperBreach, regulation27ValidForm35Content with
       identifiesPoliceStationToWhichDocumentsWereForwarded := False } := by
-  simp [Regulation27Compliant, regulation27ValidPaperBreach]
+  simp [Regulation27Compliant, regulation27ValidPaperBreach, regulation27ValidForm35Content]
 
 example : Regulation27Compliant regulation27ValidElectronicBreach := by
   simp [Regulation27Compliant, regulation27ValidElectronicBreach,
-    regulation27ValidPaperBreach]
+    regulation27ValidPaperBreach, regulation27ValidForm35Content]
 
 def regulation27ValidBreachReportJoin : Regulation27BreachReportJoin :=
-  { affidavit := regulation27ValidPaperBreach
+  { affidavit := regulation27ValidPaperBreach, regulation27ValidForm35Content
     identityLink := {
       caseIdentity := 2700
       caseIdentityInAffidavit := 2700
@@ -36218,7 +36218,7 @@ example : ¬ Regulation27BreachReportJoinCompliant
           breachedTermIdentity := 999 } } } := by
   simp [Regulation27BreachReportJoinCompliant, Regulation27Compliant,
     Regulation27Form35ContentCompliant, Regulation27BreachIdentityLinked, Regulation27Form35ContentCompliant,
-    regulation27ValidBreachReportJoin, regulation27ValidPaperBreach,
+    regulation27ValidBreachReportJoin, regulation27ValidPaperBreach, regulation27ValidForm35Content,
     regulation27ValidForm35Content]
 
 /-- Regulation 27 rejects mutually matching zero case and warrant
@@ -36231,7 +36231,7 @@ example : ¬ Regulation27BreachReportJoinCompliant
         caseIdentityInPoliceReport := 0 } } := by
   simp [Regulation27BreachReportJoinCompliant, Regulation27Compliant,
     Regulation27Form35ContentCompliant, Regulation27BreachIdentityLinked, Regulation27Form35ContentCompliant,
-    regulation27ValidBreachReportJoin, regulation27ValidPaperBreach,
+    regulation27ValidBreachReportJoin, regulation27ValidPaperBreach, regulation27ValidForm35Content,
     regulation27ValidForm35Content]
 
 example : ¬ Regulation27BreachReportJoinCompliant
@@ -36242,7 +36242,7 @@ example : ¬ Regulation27BreachReportJoinCompliant
         warrantIdentityInPoliceBundle := 0 } } := by
   simp [Regulation27BreachReportJoinCompliant, Regulation27Compliant,
     Regulation27Form35ContentCompliant, Regulation27BreachIdentityLinked, Regulation27Form35ContentCompliant,
-    regulation27ValidBreachReportJoin, regulation27ValidPaperBreach,
+    regulation27ValidBreachReportJoin, regulation27ValidPaperBreach, regulation27ValidForm35Content,
     regulation27ValidForm35Content]
 
 def regulation27ValidBreachSource : Regulation27BreachSourceEvidence :=
@@ -36315,7 +36315,7 @@ example : Regulation27BreachSourceEvidenceLinked
   simp [Regulation27BreachSourceEvidenceLinked,
     Regulation27BreachReportJoinCompliant, Regulation27BreachIdentityLinked, Regulation27Form35ContentCompliant,
     Regulation27Compliant, regulation27ValidElectronicBreachReportJoin,
-    regulation27ValidElectronicBreach, regulation27ValidPaperBreach,
+    regulation27ValidElectronicBreach, regulation27ValidPaperBreach, regulation27ValidForm35Content,
     regulation27ValidForm35Content,
     regulation27ValidBreachReportJoin, regulation27ValidBreachSource]
 
@@ -36415,7 +36415,7 @@ example : Regulation27BreachReportJoinCompliant
     regulation27ValidBreachReportJoin := by
   simp [Regulation27BreachReportJoinCompliant,
     Regulation27BreachIdentityLinked, Regulation27Form35ContentCompliant, Regulation27Compliant,
-    regulation27ValidBreachReportJoin, regulation27ValidPaperBreach]
+    regulation27ValidBreachReportJoin, regulation27ValidPaperBreach, regulation27ValidForm35Content]
 
 def regulation27WrongBreachedTerm : Regulation27BreachReportJoin :=
   { regulation27ValidBreachReportJoin with
@@ -36429,7 +36429,7 @@ example : ¬ Regulation27BreachReportJoinCompliant
   simp [Regulation27BreachReportJoinCompliant,
     Regulation27BreachIdentityLinked, Regulation27Form35ContentCompliant, Regulation27Compliant,
     regulation27WrongBreachedTerm, regulation27ValidBreachReportJoin,
-    regulation27ValidPaperBreach]
+    regulation27ValidPaperBreach, regulation27ValidForm35Content]
 
 def regulation27WrongWarrantInBundle : Regulation27BreachReportJoin :=
   { regulation27ValidBreachReportJoin with
@@ -36443,22 +36443,22 @@ example : ¬ Regulation27BreachReportJoinCompliant
   simp [Regulation27BreachReportJoinCompliant,
     Regulation27BreachIdentityLinked, Regulation27Form35ContentCompliant, Regulation27Compliant,
     regulation27WrongWarrantInBundle, regulation27ValidBreachReportJoin,
-    regulation27ValidPaperBreach]
+    regulation27ValidPaperBreach, regulation27ValidForm35Content]
 
 def regulation27PaperOrderNotCertified : Regulation27BreachAffidavit :=
-  { regulation27ValidPaperBreach with
+  { regulation27ValidPaperBreach, regulation27ValidForm35Content with
       certifiedCopyOfProtectionOrderSubmitted := False }
 
 example : ¬ Regulation27Compliant regulation27PaperOrderNotCertified := by
   simp [Regulation27Compliant, regulation27PaperOrderNotCertified,
-    regulation27ValidPaperBreach]
+    regulation27ValidPaperBreach, regulation27ValidForm35Content]
 
 def regulation27AffidavitNotHandedToPolice : Regulation27BreachAffidavit :=
-  { regulation27ValidPaperBreach with affidavitHandedToPolice := False }
+  { regulation27ValidPaperBreach, regulation27ValidForm35Content with affidavitHandedToPolice := False }
 
 example : ¬ Regulation27Compliant regulation27AffidavitNotHandedToPolice := by
   simp [Regulation27Compliant, regulation27AffidavitNotHandedToPolice,
-    regulation27ValidPaperBreach]
+    regulation27ValidPaperBreach, regulation27ValidForm35Content]
 
 
 
