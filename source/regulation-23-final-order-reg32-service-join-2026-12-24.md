@@ -103,3 +103,10 @@ The first refactor made `Regulation23Compliant` reducible through the new `Regul
 ### Warrant provenance exclusivity — 26 December 2026
 
 The conditional warrant evidence is now exclusive in both directions: the complainant bundle must provide a complete positive warrant document/artifact provenance packet; the respondent-only bundle must omit the warrant identity and all warrant source/authenticity/artifact assertions. Added a negative regression rejecting phantom warrant provenance on the respondent route. Exact-head CI pending.
+
+
+### Regulation 23 initial non-service event joined to Form 40 — 26 December 2026
+
+The alternative-service path previously linked a service-event number to a return-event number but did not require the event to carry a coherent Form 40 record for the actual initial hand-service attempt. This gap is now closed with `Regulation23InitialForm40EventEvidence`. It requires positive and matching service/return event identities, final-order document identity, intended-recipient identity, server identity, server/return-filer/authorised-actor continuity, in-person service mode, the applicable hand-service-authority flag, explicit hand-service and non-service declarations, a recorded reason and attempts, and a positive concrete-attempt count. Separate positive fixtures cover the respondent (sheriff/special hand-service route) and complainant (clerk route) bundles. Negative regressions reject a substituted document and a zero concrete-attempt count. The alternative-service source packet also now has distinct Form 40 return-document and artifact identities, joined to the court record and the branch identity link.
+
+The first implementation attempt referenced the later Regulation 32 authority-event predicate before its declaration; CI caught the forward reference. That dependency was removed by introducing a Regulation 23-local evidence structure with the required explicit joins. Failed/intermediate CI runs remain in Actions history. Exact-head verification for the corrected implementation is pending.
