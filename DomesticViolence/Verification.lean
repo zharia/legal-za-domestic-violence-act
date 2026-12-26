@@ -34854,7 +34854,10 @@ def regulation23ValidAlternativeNonServiceFacts : Regulation32NonServiceAndAlter
       courtOrderCorrespondsSubstantiallyWithForm42 := True }
 
 def regulation23ValidRespondentAlternativeService : Regulation23AlternativeServiceJoin :=
-  { finalOrder := regulation23ValidInterimOrder
+  { finalOrder := {
+      regulation23ValidInterimOrder with
+      originalFinalOrderServedOnRespondent := False
+    }
     bundleKind := .respondentOriginalFinalOrder
     respondentWasPresentAtCourt := False
     initialServiceAuthority := regulation11To32ValidInPersonJoin.authority
@@ -34898,6 +34901,11 @@ bundle: clerk attempt, certified order copy and original warrant, with the
 complainant as the intended recipient. -/
 def regulation23ValidComplainantAlternativeService : Regulation23AlternativeServiceJoin :=
   { regulation23ValidRespondentAlternativeService with
+      finalOrder := {
+        regulation23ValidRespondentAlternativeService.finalOrder with
+        certifiedFinalOrderCopyServedOnComplainant := False
+        originalWarrantServedOnComplainant := False
+      }
       bundleKind := .complainantCertifiedOrderAndWarrant
       initialServiceAuthority := {
         regulation23ValidRespondentAlternativeService.initialServiceAuthority with
