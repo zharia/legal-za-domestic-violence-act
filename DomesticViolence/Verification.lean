@@ -18411,6 +18411,7 @@ example :
 example :
     Regulation27Compliant
       { affidavitCorrespondsSubstantiallyWithForm35 := True
+        affidavitMadeByComplainant := True
         identifiesComplainantParticulars := True
         identifiesProtectionOrderDateAndCourt := True
         identifiesRespondentParticulars := True
@@ -18418,7 +18419,8 @@ example :
         recordsBreachPlaces := True
         identifiesContravenedProhibitionConditionObligationOrOrder := True
         statesMannerOrExtentOfContravention := True
-        recordsReasonsForBelievingHarmMayBeSuffered := True
+        reasonsForBelievingHarmMayBeSufferedExist := True
+    reasonsRecordedWhenProvided := True
         attachesProtectionOrderCopyIndicatingTerms := True
         attachesOriginalWarrantToAffidavit := True
         identifiesPoliceStationToWhichDocumentsWereForwarded := True
@@ -33157,6 +33159,7 @@ example : Regulation26Compliant regulation26DestroyedExistingWarrant := by
 
 def regulation27ValidPaperBreach : Regulation27BreachAffidavit :=
   { affidavitCorrespondsSubstantiallyWithForm35 := True
+    affidavitMadeByComplainant := True
     identifiesComplainantParticulars := True
     identifiesProtectionOrderDateAndCourt := True
     identifiesRespondentParticulars := True
@@ -33185,6 +33188,28 @@ def regulation27ValidElectronicBreach : Regulation27BreachAffidavit :=
       electronicCopiesNeedNotBeCertified := True }
 
 example : Regulation27Compliant regulation27ValidPaperBreach := by
+  simp [Regulation27Compliant, regulation27ValidPaperBreach]
+
+/-- Form 35 Part A is completed by the complainant; a substitute
+deponent cannot be silently treated as the complainant. -/
+example : ¬ Regulation27Compliant
+    { regulation27ValidPaperBreach with affidavitMadeByComplainant := False } := by
+  simp [Regulation27Compliant, regulation27ValidPaperBreach]
+
+/-- The Form 35 harm-risk explanation is expressly qualified by "if any":
+where no reasons exist, their absence does not invalidate the form. -/
+example : Regulation27Compliant
+    { regulation27ValidPaperBreach with
+      reasonsForBelievingHarmMayBeSufferedExist := False
+      reasonsRecordedWhenProvided := False } := by
+  simp [Regulation27Compliant, regulation27ValidPaperBreach]
+
+/-- If reasons for believing harm may result do exist, Form 35 must
+record them. -/
+example : ¬ Regulation27Compliant
+    { regulation27ValidPaperBreach with
+      reasonsForBelievingHarmMayBeSufferedExist := True
+      reasonsRecordedWhenProvided := False } := by
   simp [Regulation27Compliant, regulation27ValidPaperBreach]
 
 /-- Form 35 must identify the dates and places of the alleged breach,
