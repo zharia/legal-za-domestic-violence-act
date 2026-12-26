@@ -29,3 +29,8 @@ The model continues to distinguish the statutory recipient (social worker or SAP
 The model does not prove that the report was received, investigated or acted upon by the recipient. It does not add an unexpressed time limit or require an online-portal channel. The underlying reasonable-grounds assessment and the identity/qualification of the functionary remain separately modelled.
 
 The complete Regulations 1–37 source-to-model reconciliation remains open.
+
+
+## Protected-person scope refinement
+
+The related source audit also identified that Regulation 4(1) is limited to a child, person with a disability or older person. The shared `RegulationProtectedPersonClass` type now makes this scope explicit for Regulation 4 and Regulation 5; Regulation 4 compliance requires a class when the functionary trigger applies. The combined source mapping and regressions are recorded in [Regulations 4–5 protected-person trigger reconciliation](regulations-4-5-protected-person-trigger-reconciliation-2026-12-26.md).
