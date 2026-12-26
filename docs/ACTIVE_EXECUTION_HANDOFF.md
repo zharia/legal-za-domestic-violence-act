@@ -1806,3 +1806,6 @@ Regulation 27 deponent continuity is now identity-linked: the Form 35 deponent m
 
 
 Regulation 28 Form 36 field audit added explicit respondent home address, sex, occupation/status, identity number/date of birth and failure-to-appear warning requirements. Negative tests cover omissions. Existing notice/docket/clerk-copy identity continuity, the two offence branches and discretionary duplicate-notice warrant gateway remain intact. Source note `source/regulation-28-form36-field-reconciliation-2026-12-26.md`; head `4b1e438340cfbed21aec17187791dab78814cb9e`; exact-head CI `51929398239` running.
+
+
+Regulation 30 Form 38 field audit is implemented: applicant/respondent names and ID-or-DOB, conditional contact/work/address detail recording, underlying order's respondent identity, Part B's three oath-question answers, deponent acknowledgement/execution, oath place/date and commissioner particulars. Negative omissions and no-invented-contact-data positive regression added. Variation terms remain required only for a variation request. Source note `source/regulation-30-form38-field-reconciliation-2026-12-26.md`; code head `8e529953fb9abbbc034950a8a0b7adc07a55e77b`; CI pending.
