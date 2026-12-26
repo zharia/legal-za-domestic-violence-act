@@ -334,3 +334,8 @@ The field-level Form 18 and Form 19 records are propagated into the section 5B d
 
 
 Form 18 signature semantics were narrowed to the prescribed requirement that the deponent signs in the commissioner's presence; the model does not impose an unstated ordering relative to oath/affirmation administration.
+
+
+### Regulation 10 — Form 10 expiry-report person attribution (26 December 2026)
+
+The Form 10 expiry-report actor is no longer represented only by a role category and an authorisation proposition. The model now binds the report submitter to the station commander identity when that route is used, or to an explicit delegate identity when the delegate route is used; the delegate route also requires station-commander authorisation. Contradictory/mismatched identities are rejected. Source reconciliation and exact-head CI status are tracked in `source/regulation-10-safety-monitoring-identity-and-report-2026-12-24.md` and `docs/COMPLETION_PROGRESS.md`.
