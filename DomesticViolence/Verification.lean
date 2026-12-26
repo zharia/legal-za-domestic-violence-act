@@ -28224,13 +28224,17 @@ def section4ATestExpiryReportIdentityEvidence :
   { noticeIdentity := 900
     noticeIdentityInExpiryRecord := 900
     expiryEventIdentity := 911
+    expiryEventIdentityInReport := 911
     reportIdentity := 912
     reportDocumentIdentity := 913
+    reportDocumentIdentityInClerkRecord := 913
     reportArtifactIdentity := 914
+    reportArtifactIdentityInClerkRecord := 914
     reportIdentityInClerkRecord := 912
     submitterIdentity := 121
     stationCommanderIdentity := 121
     stationCommanderIdentityInDelegationRecord := 121
+    delegateIdentityInDelegationRecord := none
     clerkIdentity := 300
     clerkIdentityInFilingRecord := 300
     delegationIdentity := none
@@ -28286,6 +28290,7 @@ def section4ATestDelegateExpiryReportEvidence :
     submitterIdentity := 122
     delegationIdentity := some 915
     delegationArtifactIdentity := some 916
+    delegateIdentityInDelegationRecord := some 122
     delegationRecorded := True }
 
 example : Section4AExpiryReportIdentityEvidenceLinked
@@ -28300,6 +28305,38 @@ example : Section4AExpiryReportIdentityEvidenceLinked
     section4ATestNoticeClerkAdministration,
     section4ATestExpiryReportIdentityEvidence,
     section4ATestDelegateExpiryReportEvidence,
+    ReasonableBeliefAssessment.CourtDetermined,
+    ReasonableSuspicionAssessment.CourtDetermined]
+
+/-- The delegate identity in the delegation record must be the
+actual submitter recorded on the expiry report. -/
+example : ¬ Section4AExpiryReportIdentityEvidenceLinked
+    section4ATestNoticeIssuance section4ATestDelegateExpiryReport
+    section4ATestNoticeClerkAdministration
+    { section4ATestDelegateExpiryReportEvidence with
+      delegateIdentityInDelegationRecord := some 123 } := by
+  simp [Section4AExpiryReportIdentityEvidenceLinked,
+    Section4AExpiryReportDuty, Section4AClerkAdministrationCompliant,
+    IsDvaClerkOfCourt, section4ATestNoticeIssuance,
+    section4ATestDelegateExpiryReport, section4ATestExpiryReport,
+    section4ATestNoticeClerkAdministration,
+    section4ATestExpiryReportIdentityEvidence,
+    section4ATestDelegateExpiryReportEvidence,
+    ReasonableBeliefAssessment.CourtDetermined,
+    ReasonableSuspicionAssessment.CourtDetermined]
+
+/-- The report's source artifact identity must match the artifact retained
+in the clerk's filing record. -/
+example : ¬ Section4AExpiryReportIdentityEvidenceLinked
+    section4ATestNoticeIssuance section4ATestExpiryReport
+    section4ATestNoticeClerkAdministration
+    { section4ATestExpiryReportIdentityEvidence with
+      reportArtifactIdentityInClerkRecord := 999 } := by
+  simp [Section4AExpiryReportIdentityEvidenceLinked,
+    Section4AExpiryReportDuty, Section4AClerkAdministrationCompliant,
+    IsDvaClerkOfCourt, section4ATestNoticeIssuance,
+    section4ATestExpiryReport, section4ATestNoticeClerkAdministration,
+    section4ATestExpiryReportIdentityEvidence,
     ReasonableBeliefAssessment.CourtDetermined,
     ReasonableSuspicionAssessment.CourtDetermined]
 
