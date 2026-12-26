@@ -2034,3 +2034,6 @@ Form 16 source provenance was refined to keep the legal direction identity disti
 
 
 The Form 24 and Form 25/Form 26 documentary source packets are now composed directly with the corresponding s 5B(11)(b) affidavit/deponent source links, using `Section5BRemovalOrderChallengeAffidavitDocumentarySourceLinked` and `Section5BAdditionalEvidenceAffidavitDocumentarySourceLinked`. Positive composite examples are committed at `ee76a47f2b419e78ef37ea2c841fe502f72fd5a3`; exact-head CI pending.
+
+
+s 5B(1)(b) application/direction source provenance is accepted by exact-head full CI `51873023892` (`8494663a16d2355225cd18d23d0ade8689e6481b`). The direction instrument and Form 16 artifact identities remain separate; s 4 application, Form 16 and application-affidavit source documents/artifacts have linked court/capture copies and explicit provenance propositions.
