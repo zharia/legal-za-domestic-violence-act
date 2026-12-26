@@ -1685,3 +1685,6 @@ Regulation 32 has also been refined to distinguish the three filing channels alr
 
 
 The Regulation 32(1) actor audit also corrected the special hand-service whitelist: only a sheriff, peace officer or SAPS member is admitted for the specified documents; the clerk remains a separate Regulation 32(2) service actor and is not admitted to that special list. Positive/negative regressions have been added; see the [completion ledger](docs/COMPLETION_PROGRESS.md) for the exact-head CI status.
+
+
+**Verification update:** Forms 40–42, their identity joins, the three distinct return-filing channels and the 24-hour filing constraint passed the complete pinned CI workflow on commit `81af4ee4765375c4eacfd984ab73487ec05de33c` (run [51940804849](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51940804849)). Subsequent actor-whitelist, police-assistance and cost-allocation refinements are separate and remain under verification; see the [completion ledger](docs/COMPLETION_PROGRESS.md).
