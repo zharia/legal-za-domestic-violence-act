@@ -35,8 +35,3 @@ Negative cases:
 This refinement binds the prescribed Form 10 actor selection to the identity and court destination in the expiry-report record. It does not infer that a delegate is authorised merely because a name is present; authorisation remains an explicit evidence proposition to be supported by the source instrument or case record. The 48-hour temporal predicate remains an abstract verified condition, not a calendar-arithmetic implementation in this increment.
 
 Exact-head CI for the complete change is pending; see [the completion ledger](../docs/COMPLETION_PROGRESS.md).
-
-
-## Related Regulation 9 regression hardening
-
-The Regulation 9 capture fixture is now a named reusable fixture. Additional negative regressions reject an unidentified clerk, a non-clerk actor and an empty case/unique reference. These tests exercise the newly explicit clerk identity and the pre-existing reference invariant independently.
