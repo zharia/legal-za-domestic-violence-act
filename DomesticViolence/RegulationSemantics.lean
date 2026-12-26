@@ -1980,8 +1980,24 @@ complainant's police-report bundle. The affidavit itself is handed to police;
 the order/warrant pair may be paper or electronic. -/
 structure Regulation27BreachAffidavit where
   affidavitCorrespondsSubstantiallyWithForm35 : Prop
+  /-- Form 35 Part 1: complainant particulars. -/
+  identifiesComplainantParticulars : Prop
+  /-- Form 35 Part 2: protection-order date and issuing court. -/
+  identifiesProtectionOrderDateAndCourt : Prop
+  /-- Form 35 Part 3: respondent particulars. -/
+  identifiesRespondentParticulars : Prop
+  /-- Form 35 Part 4: date(s) and place(s) of the alleged breach. -/
+  recordsBreachDates : Prop
+  recordsBreachPlaces : Prop
   identifiesContravenedProhibitionConditionObligationOrOrder : Prop
   statesMannerOrExtentOfContravention : Prop
+  /-- Form 35 records the reasons, if any, for believing harm may result. -/
+  recordsReasonsForBelievingHarmMayBeSuffered : Prop
+  attachesProtectionOrderCopyIndicatingTerms : Prop
+  attachesOriginalWarrantToAffidavit : Prop
+  identifiesPoliceStationToWhichDocumentsWereForwarded : Prop
+  deponentSignatureAndDateRecorded : Prop
+  oathOrAffirmationCertificationComplete : Prop
   affidavitHandedToPolice : Prop
   orderAndWarrantSubmittedWithAffidavit : Prop
   documentBundleMode : Regulation27DocumentBundleMode
@@ -1991,8 +2007,19 @@ structure Regulation27BreachAffidavit where
 
 def Regulation27Compliant (b : Regulation27BreachAffidavit) : Prop :=
   b.affidavitCorrespondsSubstantiallyWithForm35 ∧
+  b.identifiesComplainantParticulars ∧
+  b.identifiesProtectionOrderDateAndCourt ∧
+  b.identifiesRespondentParticulars ∧
+  b.recordsBreachDates ∧
+  b.recordsBreachPlaces ∧
   b.identifiesContravenedProhibitionConditionObligationOrOrder ∧
   b.statesMannerOrExtentOfContravention ∧
+  b.recordsReasonsForBelievingHarmMayBeSuffered ∧
+  b.attachesProtectionOrderCopyIndicatingTerms ∧
+  b.attachesOriginalWarrantToAffidavit ∧
+  b.identifiesPoliceStationToWhichDocumentsWereForwarded ∧
+  b.deponentSignatureAndDateRecorded ∧
+  b.oathOrAffirmationCertificationComplete ∧
   b.affidavitHandedToPolice ∧
   b.orderAndWarrantSubmittedWithAffidavit ∧
   (match b.documentBundleMode with
