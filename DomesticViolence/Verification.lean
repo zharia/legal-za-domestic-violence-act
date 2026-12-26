@@ -39591,6 +39591,13 @@ def section5BFailureToFurnishReg19CancellationServiceJoin :
       application := section5BFailureToFurnishReg17CancellationJoin
       outcome := {
         section5BFailureToFurnishReg19ExtensionServiceJoin.outcome with
+        form22Content := {
+          section5BFailureToFurnishReg19ExtensionServiceJoin.outcome.form22Content with
+          requestedRelief := .cancellation
+          cancellationGround := some .noServiceToRespondent
+          outcomeMarkedSuccessful := True
+          outcomeMarkedUnsuccessful := False
+        }
         requestedRelief := .cancellation
         outcomeMarkedSuccessful := True
         outcomeMarkedUnsuccessful := False } }
