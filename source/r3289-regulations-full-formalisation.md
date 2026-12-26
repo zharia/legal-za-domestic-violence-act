@@ -304,3 +304,12 @@ The Regulation 30–31 model joins the Form 38 filing and Form 39 notice to the 
 Source note: `source/regulations-30-34-variation-appeal-assistance-2026-12-24.md`. Exact-head full CI [51610978458](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51610978458) passed against `5bbda98a6ccbf8960b637ba1062cea9940415a05`.
 
 This is supplementary delegated-instrument progress; it does not displace the principal-Act A1 source-authority gate.
+
+
+### Regulation 9 — designated capture actor refinement
+
+The repository-capture predicate now identifies the clerk of the court and requires a positive clerk identity as well as the clerk actor qualification. The upload-under-case-or-unique-reference and non-empty reference obligations remain distinct from scan/conversion. The helper theorem projections were corrected after the executable model inventory exposed two incorrect tuple projections; exact-head CI is pending for the corrected head. See [completion progress](../docs/COMPLETION_PROGRESS.md).
+
+### Regulation 10 — Form 10 expiry-report actor linkage
+
+The Form 10 expiry-report actor selection is now bound to the actual submitter and receiving court. A station-commander selection requires the submitter identity to match the station commander; a delegate selection requires explicit authorisation. The record requires positive report, submitter, station-commander and court identities, submission to court, and retains the independent 48-hour deadline. Positive and negative regressions cover both actor routes and the principal failure modes. See [source reconciliation](regulation-10-form10-expiry-report-actor-linkage-2026-12-26.md); exact-head CI pending.
