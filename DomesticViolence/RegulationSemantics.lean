@@ -2111,6 +2111,8 @@ structure Regulation27BreachSourceEvidence where
   warrantArtifactIdentity : Nat
   warrantArtifactIdentityInPoliceBundle : Nat
   policeReceiptRecordIdentity : Nat
+  policeReceiptArtifactIdentity : Nat
+  policeReceiptArtifactIdentityInRecord : Nat
   caseIdentity : Nat
   caseIdentityInAffidavit : Nat
   caseIdentityInPoliceReport : Nat
@@ -2144,6 +2146,8 @@ structure Regulation27BreachSourceEvidence where
   warrantSourceOriginRecorded : Prop
   warrantAuthenticityAssessmentRecorded : Prop
   policeReceiptSourceOriginRecorded : Prop
+  policeReceiptAuthenticityAssessmentRecorded : Prop
+  policeReceiptArtifactMatchesRecord : Prop
   affidavitArtifactMatchesPoliceReceipt : Prop
   protectionOrderArtifactMatchesBundle : Prop
   warrantArtifactMatchesRecordAndBundle : Prop
@@ -2165,6 +2169,9 @@ def Regulation27BreachSourceEvidenceLinked
   0 < source.warrantArtifactIdentity ∧
   source.warrantArtifactIdentity = source.warrantArtifactIdentityInPoliceBundle ∧
   0 < source.policeReceiptRecordIdentity ∧
+  0 < source.policeReceiptArtifactIdentity ∧
+  source.policeReceiptArtifactIdentity =
+    source.policeReceiptArtifactIdentityInRecord ∧
   0 < source.caseIdentity ∧
   source.caseIdentity = join.identityLink.caseIdentity ∧
   source.caseIdentity = source.caseIdentityInAffidavit ∧
@@ -2208,6 +2215,8 @@ def Regulation27BreachSourceEvidenceLinked
   source.warrantSourceOriginRecorded ∧
   source.warrantAuthenticityAssessmentRecorded ∧
   source.policeReceiptSourceOriginRecorded ∧
+  source.policeReceiptAuthenticityAssessmentRecorded ∧
+  source.policeReceiptArtifactMatchesRecord ∧
   source.affidavitArtifactMatchesPoliceReceipt ∧
   source.protectionOrderArtifactMatchesBundle ∧
   source.warrantArtifactMatchesRecordAndBundle ∧
