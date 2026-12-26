@@ -666,6 +666,12 @@ structure Regulation10Form10Order where
   orderServiceDate : RegulationEffectiveDate
   orderValidUntilDate : RegulationEffectiveDate
   expiryReportActor : Regulation10ExpiryReportActor
+  expiryReportIdentity : Nat
+  expiryReportSubmitterIdentity : Nat
+  stationCommanderIdentity : Nat
+  expiryReportCourtIdentity : Nat
+  delegateAuthorisedByStationCommander : Prop
+  expiryReportSubmittedToCourt : Prop
   protectionOrderAlreadyGranted : Prop
   complainantAndRespondentShareSameResidence : Prop
   complainantAppliedForSafetyMonitoringNotice : Prop
@@ -690,6 +696,15 @@ structure Regulation10Form10Order where
 
 def Regulation10Form10OrderCompliant (o : Regulation10Form10Order) : Prop :=
   RegulationDateOnOrAfter o.orderValidUntilDate o.orderServiceDate ∧
+  0 < o.expiryReportIdentity ∧
+  0 < o.expiryReportSubmitterIdentity ∧
+  0 < o.stationCommanderIdentity ∧
+  0 < o.expiryReportCourtIdentity ∧
+  o.expiryReportSubmittedToCourt ∧
+  (match o.expiryReportActor with
+   | .stationCommander =>
+       o.expiryReportSubmitterIdentity = o.stationCommanderIdentity
+   | .delegate => o.delegateAuthorisedByStationCommander) ∧
   o.protectionOrderAlreadyGranted ∧
   o.complainantAndRespondentShareSameResidence ∧
   o.complainantAppliedForSafetyMonitoringNotice ∧
