@@ -3805,3 +3805,6 @@ Add a source-evidence layer that separately identifies the Form 34 affidavit and
 - [x] Compose Form 25/Form 26 source-document/artifact provenance with the s 5B(11)(b) additional-evidence-affidavit/deponent source link.
 - [x] Add positive composite source-link examples for both routes.
 - [ ] Exact-head CI for composite Form 24/Form 25/26 source links at `ee76a47f2b419e78ef37ea2c841fe502f72fd5a3`.
+
+
+- [x] Exact-head full CI for s 5B(1)(b) application/direction source provenance: `51873023892` passed at `8494663a16d2355225cd18d23d0ade8689e6481b`.
