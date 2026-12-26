@@ -3859,11 +3859,17 @@ inductive Regulation32ServiceActor
   | clerkOfCourt
   | sheriff
   | peaceOfficer
+  | sapsMember
   | otherActorAuthorisedByActOrRegulations
   deriving DecidableEq, Repr
 
 def IsRegulation32HandServiceActor (actor : Regulation32ServiceActor) : Prop :=
   actor = .clerkOfCourt ∨ actor = .sheriff ∨ actor = .peaceOfficer
+
+/-- Regulation 32(7) names a distinct return-filer set: clerk, SAPS member,
+or sheriff. This is not the Regulation 32(1) special hand-service set. -/
+def IsRegulation32ReturnFiler (actor : Regulation32ServiceActor) : Prop :=
+  actor = .clerkOfCourt ∨ actor = .sapsMember ∨ actor = .sheriff
 
 inductive Regulation32FilingChannel
   | handDelivery
@@ -3904,6 +3910,7 @@ def Regulation32AuthorityCompliant (a : Regulation32ServiceAuthority) : Prop :=
 
 structure Regulation32ServiceReturn where
   serviceOccurred : Prop
+  returnFiler : Regulation32ServiceActor
   returnOfServiceFiledByHandOrElectronically : Prop
   serviceDateAndTimeRecorded : Prop
   emailPhysicalAddressOrSocialMediaDestinationRecorded : Prop
@@ -3919,7 +3926,8 @@ structure Regulation32ServiceReturn where
 
 def Regulation32ReturnCompliant (r : Regulation32ServiceReturn) : Prop :=
   (r.serviceOccurred →
-    (r.returnOfServiceFiledByHandOrElectronically ∧
+    (IsRegulation32ReturnFiler r.returnFiler ∧
+     r.returnOfServiceFiledByHandOrElectronically ∧
      r.serviceDateAndTimeRecorded ∧
      r.emailPhysicalAddressOrSocialMediaDestinationRecorded ∧
      (r.serviceWasByHand →
@@ -7377,6 +7385,7 @@ structure Regulation32NonServiceRoutingEvent where
   returnEventIdentity : Nat
   clerkIdentity : Nat
   personRequiringServiceIdentity : Nat
+  failedHandServiceActor : Regulation32ServiceActor
   handServiceRequired : Prop
   respondentCannotBeLocatedOrMovedToOtherServiceArea : Prop
   returnRecordsCannotLocateOrMoved : Prop
@@ -7398,7 +7407,9 @@ def Regulation32NonServiceRoutingCompliant
   0 < n.personRequiringServiceIdentity ∧
   (n.handServiceRequired ∧
     n.respondentCannotBeLocatedOrMovedToOtherServiceArea →
-      (n.returnRecordsCannotLocateOrMoved ∧
+      ((n.failedHandServiceActor = .sapsMember ∨
+        n.failedHandServiceActor = .sheriff) ∧
+       n.returnRecordsCannotLocateOrMoved ∧
        n.clerkContactsPersonRequiringServiceForNewDetails ∧
        (n.newDetailsObtained →
          (n.newServiceAreaIdentity.isSome = true ∧
