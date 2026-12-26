@@ -22351,7 +22351,9 @@ def regulation37CommencementSourceFixture :
 
 example : Regulation37CommencementSourceEvidenceLinked
     regulation37CommencementFixture regulation37CommencementSourceFixture := by
-  decide
+  simp [Regulation37CommencementSourceEvidenceLinked,
+    Regulation37CommencementCompliant, regulation37CommencementFixture,
+    regulation37CommencementSourceFixture, Regulation37CommencementDate]
 
 /-- A source packet citing a different Gazette number cannot ground
 Regulation 37 commencement. -/
@@ -22359,7 +22361,9 @@ example : ¬ Regulation37CommencementSourceEvidenceLinked
     regulation37CommencementFixture
     { regulation37CommencementSourceFixture with
       gazetteNumber := "48429" } := by
-  decide
+  simp [Regulation37CommencementSourceEvidenceLinked,
+    Regulation37CommencementCompliant, regulation37CommencementFixture,
+    regulation37CommencementSourceFixture, Regulation37CommencementDate]
 
 /-- A source locator is required; an instrument number alone is not
 documentary source provenance. -/
@@ -22367,7 +22371,9 @@ example : ¬ Regulation37CommencementSourceEvidenceLinked
     regulation37CommencementFixture
     { regulation37CommencementSourceFixture with
       officialSourceLocator := "" } := by
-  decide
+  simp [Regulation37CommencementSourceEvidenceLinked,
+    Regulation37CommencementCompliant, regulation37CommencementFixture,
+    regulation37CommencementSourceFixture, Regulation37CommencementDate]
 
 /-- A commencement record without a source-authenticity assessment is
 not accepted as a linked source packet. -/
@@ -22375,7 +22381,9 @@ example : ¬ Regulation37CommencementSourceEvidenceLinked
     regulation37CommencementFixture
     { regulation37CommencementSourceFixture with
       authenticityAssessed := False } := by
-  decide
+  simp [Regulation37CommencementSourceEvidenceLinked,
+    Regulation37CommencementCompliant, regulation37CommencementFixture,
+    regulation37CommencementSourceFixture, Regulation37CommencementDate]
 
 /-- The commencement date cannot be later than the publication date when
 Regulation 37 says commencement occurs upon publication. -/
@@ -22560,7 +22568,11 @@ def regulation36CorrespondenceSourceFixture :
 example : Regulation36CorrespondenceSourceEvidenceLinked
     regulation36TransitionalActFixture
     regulation36CorrespondenceSourceFixture := by
-  decide
+  simp [Regulation36CorrespondenceSourceEvidenceLinked,
+    Regulation36TransitionalActLinkedCompliant,
+    Regulation36CorrespondenceCompliant, Regulation36Compliant,
+    regulation36TransitionalActFixture,
+    regulation36CorrespondenceSourceFixture]
 
 /-- Documentary evidence of a prior act cannot be attached to an event
 that was not performed under the repealed regulations. -/
@@ -22568,7 +22580,11 @@ example : ¬ Regulation36CorrespondenceSourceEvidenceLinked
     { regulation36TransitionalActFixture with
       actDoneUnderRepealedProvision := False }
     regulation36CorrespondenceSourceFixture := by
-  decide
+  simp [Regulation36CorrespondenceSourceEvidenceLinked,
+    Regulation36TransitionalActLinkedCompliant,
+    Regulation36CorrespondenceCompliant, Regulation36Compliant,
+    regulation36TransitionalActFixture,
+    regulation36CorrespondenceSourceFixture]
 
 /-- A source assessment that does not attest to the classification supplied
 to the transition model is not a valid documentary trace. -/
@@ -22576,7 +22592,11 @@ example : ¬ Regulation36CorrespondenceSourceEvidenceLinked
     regulation36TransitionalActFixture
     { regulation36CorrespondenceSourceFixture with
       assessmentConclusionMatchesClassification := False } := by
-  decide
+  simp [Regulation36CorrespondenceSourceEvidenceLinked,
+    Regulation36TransitionalActLinkedCompliant,
+    Regulation36CorrespondenceCompliant, Regulation36Compliant,
+    regulation36TransitionalActFixture,
+    regulation36CorrespondenceSourceFixture]
 
 /-- A source packet missing authentication assessment for the new
 Regulations cannot ground the claimed provision correspondence. -/
@@ -22584,7 +22604,11 @@ example : ¬ Regulation36CorrespondenceSourceEvidenceLinked
     regulation36TransitionalActFixture
     { regulation36CorrespondenceSourceFixture with
       newInstrumentAuthenticityAssessed := False } := by
-  decide
+  simp [Regulation36CorrespondenceSourceEvidenceLinked,
+    Regulation36TransitionalActLinkedCompliant,
+    Regulation36CorrespondenceCompliant, Regulation36Compliant,
+    regulation36TransitionalActFixture,
+    regulation36CorrespondenceSourceFixture]
 
 /-- The old provision identity in the assessment must be the provision
 under which the prior act was actually recorded. -/
@@ -22592,14 +22616,22 @@ example : ¬ Regulation36CorrespondenceSourceEvidenceLinked
     regulation36TransitionalActFixture
     { regulation36CorrespondenceSourceFixture with
       repealedProvisionIdentity := 3699 } := by
-  decide
+  simp [Regulation36CorrespondenceSourceEvidenceLinked,
+    Regulation36TransitionalActLinkedCompliant,
+    Regulation36CorrespondenceCompliant, Regulation36Compliant,
+    regulation36TransitionalActFixture,
+    regulation36CorrespondenceSourceFixture]
 
 /-- The source locator for the repeal instrument cannot be omitted. -/
 example : ¬ Regulation36CorrespondenceSourceEvidenceLinked
     regulation36TransitionalActFixture
     { regulation36CorrespondenceSourceFixture with
       repealedInstrumentSourceLocator := "" } := by
-  decide
+  simp [Regulation36CorrespondenceSourceEvidenceLinked,
+    Regulation36TransitionalActLinkedCompliant,
+    Regulation36CorrespondenceCompliant, Regulation36Compliant,
+    regulation36TransitionalActFixture,
+    regulation36CorrespondenceSourceFixture]
 
 /-! ## Regulation 11 to Regulation 32 integrated service regressions -/
 
