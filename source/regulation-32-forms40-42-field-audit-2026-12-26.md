@@ -102,3 +102,8 @@ The electronic-service event was refined so the delivery-evidence artifact is no
 ## 26 December 2026 — Form 41/Form 42 party identity continuity
 
 The Form 41 and Form 42 field records now retain positive applicant and respondent identifiers as values, not only propositions indicating that an identity field was completed. The Form 42 order join compares both identifiers with the Form 41 request, and separately binds the order respondent to the intended recipient in the failed-service/Form 40 chain. Negative Lean regressions reject missing identifiers and either party being substituted between request and order. Exact-head verification remains pending; see `docs/COMPLETION_PROGRESS.md`.
+
+
+## 26 December 2026 — Form 40 actual-recipient identifier validation
+
+The hand-service branch of the Form 40 event join now requires a positive actual-recipient identifier, rather than mere optional-value presence. The zero-placeholder negative regression prevents a syntactically present but invalid identity token from satisfying the join. The requirement remains conditional on hand service and does not impose an actual hand-recipient identity on electronic-only or non-service returns. Exact-head CI pending; see the completion ledger.
