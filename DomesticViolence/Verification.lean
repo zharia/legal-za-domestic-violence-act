@@ -13844,9 +13844,10 @@ def regulation3ExplanationFixture : Regulation3Explanation :=
     complainantIdentity := 302
     explanationRecipient := .complainant
     explanationRecipientIdentity := 302
-    explainsShelterAndMedicalAssistance := True
+    explainsSapsAssistanceAsCircumstancesRequire := True
+    explainsSuitableShelterAndMedicalTreatmentArrangements := True
     explainsProtectionOrderRightEvenWithoutCriminalComplaint := True
-    explainsSafetyMonitoringNoticeOption := True
+    explainsSimultaneousSafetyMonitoringNoticeForSafetyHealthWellbeing := True
     explainsCriminalComplaintRight := True
     explainsPurposeOfNotice := True
     handsNoticeToComplainant := True
@@ -13902,9 +13903,10 @@ example : Regulation3Compliant
     { regulation3ExplanationFixture with
       reasonablyPossibleToPerformRegulation3 := False
       actorIsSapsMember := False
-      explainsShelterAndMedicalAssistance := False
+      explainsSapsAssistanceAsCircumstancesRequire := False
+      explainsSuitableShelterAndMedicalTreatmentArrangements := False
       explainsProtectionOrderRightEvenWithoutCriminalComplaint := False
-      explainsSafetyMonitoringNoticeOption := False
+      explainsSimultaneousSafetyMonitoringNoticeForSafetyHealthWellbeing := False
       explainsCriminalComplaintRight := False
       explainsPurposeOfNotice := False
       handsNoticeToComplainant := False
@@ -17635,9 +17637,9 @@ example :
 example :
     Regulation3Compliant
       { reasonablyPossibleToPerformRegulation3 := False
-        explainsShelterAndMedicalAssistance := False
+        explainsSapsAssistanceAsCircumstancesRequire := False
         explainsProtectionOrderRightEvenWithoutCriminalComplaint := False
-        explainsSafetyMonitoringNoticeOption := False
+        explainsSimultaneousSafetyMonitoringNoticeForSafetyHealthWellbeing := False
         explainsCriminalComplaintRight := False
         explainsPurposeOfNotice := False
         handsNoticeToComplainant := False
