@@ -2181,10 +2181,6 @@ def Regulation25WarrantSourceEvidenceLinked
   source.caseIdentity = source.caseIdentityInICMSCapture ∧
   source.caseIdentity = source.caseIdentityInRepository ∧
   source.caseIdentity = source.caseIdentityInPoliceBundle ∧
-  0 < source.respondentIdentity ∧
-  source.respondentIdentity = join.identityLink.respondentIdentity ∧
-  source.respondentIdentity = source.respondentIdentityInAffidavit ∧
-  source.respondentIdentity = source.respondentIdentityInProtectionOrder ∧
   0 < source.complainantIdentity ∧
   source.complainantIdentity = join.identityLink.complainantIdentityInOrder ∧
   source.complainantIdentity = source.complainantIdentityInOrder ∧
@@ -2590,6 +2586,10 @@ def Regulation26FurtherWarrantSourceEvidenceLinked
   source.caseIdentity = source.caseIdentityInRepository ∧
   source.caseIdentity = source.caseIdentityInPoliceBundle ∧
   source.caseIdentity = source.caseIdentityInNotification ∧
+  0 < source.respondentIdentity ∧
+  source.respondentIdentity = join.identityLink.respondentIdentity ∧
+  source.respondentIdentity = source.respondentIdentityInAffidavit ∧
+  source.respondentIdentity = source.respondentIdentityInProtectionOrder ∧
   0 < source.complainantIdentity ∧
   source.complainantIdentity = join.identityLink.complainantIdentity ∧
   source.complainantIdentity = source.complainantIdentityInAffidavit ∧
