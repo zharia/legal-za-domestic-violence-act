@@ -1524,6 +1524,28 @@ structure Section5BDirectionApplicationSourceLink where
   affidavitAuthenticityAssessmentRecorded : Prop
   affidavitArtifactMatchesCourtRecord : Prop
 
+/-- Composite s 5B(11)(b) Form 24 provenance: the offence-side
+challenge affidavit and deponent must match the Regulation 20 filing, while
+the Form 24 challenge and affidavit documents/artifacts must independently
+match their source/court-file records. -/
+def Section5BRemovalOrderChallengeAffidavitDocumentarySourceLinked
+    (affidavit : Section5BFalseAffidavitDocumentIdentityLink)
+    (filing : Regulation20ChallengeFilingJoin)
+    (source : Regulation20ChallengeFilingSourceEvidence) : Prop :=
+  Section5BRemovalOrderChallengeAffidavitSourceLinked affidavit filing ∧
+  Regulation20ChallengeFilingSourceEvidenceLinked filing source
+
+/-- Composite s 5B(11)(b) Form 25/Form 26 provenance: the offence-side
+additional-evidence affidavit is tied to the same request/deponent as the
+Regulation 20 service join, and both prescribed instruments have independent
+source-document/artifact continuity. -/
+def Section5BAdditionalEvidenceAffidavitDocumentarySourceLinked
+    (affidavit : Section5BFalseAffidavitDocumentIdentityLink)
+    (request : Regulation20AdditionalEvidenceTo32ServiceJoin)
+    (source : Regulation20AdditionalEvidenceSourceEvidence) : Prop :=
+  Section5BAdditionalEvidenceAffidavitSourceLinked affidavit request ∧
+  Regulation20AdditionalEvidenceSourceEvidenceLinked request source
+
 def Section5BDirectionApplicationSourceLinked
     (source : Section5BDirectionApplicationSourceLink) : Prop :=
   Section5BDisclosureInfrastructureLinkedPermitted source.infrastructure ∧
