@@ -2535,17 +2535,25 @@ structure Regulation30Form38Content where
   /-- Form 38 Part A, §1: applicant identity and contact particulars. -/
   recordsApplicantSurnameAndFullNames : Prop
   recordsApplicantIdNumberOrDateOfBirth : Prop
-  recordsApplicantHomeOrTemporaryAddress : Prop
-  recordsApplicantHomeContactTelephone : Prop
-  recordsApplicantWorkAddress : Prop
-  recordsApplicantWorkTelephone : Prop
+  applicantHomeOrTemporaryAddressAvailable : Prop
+  recordsApplicantAddressWhenAvailable : Prop
+  applicantHomeContactTelephoneAvailable : Prop
+  recordsApplicantHomeContactWhenAvailable : Prop
+  applicantWorkAddressAvailable : Prop
+  recordsApplicantWorkAddressWhenAvailable : Prop
+  applicantWorkTelephoneAvailable : Prop
+  recordsApplicantWorkTelephoneWhenAvailable : Prop
   /-- Form 38 Part A, §2: respondent identity and contact particulars. -/
   recordsRespondentSurnameAndFullNames : Prop
   recordsRespondentIdNumberOrDateOfBirth : Prop
-  recordsRespondentHomeAddress : Prop
-  recordsRespondentHomeContactTelephone : Prop
-  recordsRespondentWorkAddress : Prop
-  recordsRespondentWorkTelephone : Prop
+  respondentHomeAddressAvailable : Prop
+  recordsRespondentHomeAddressWhenAvailable : Prop
+  respondentHomeContactTelephoneAvailable : Prop
+  recordsRespondentHomeContactWhenAvailable : Prop
+  respondentWorkAddressAvailable : Prop
+  recordsRespondentWorkAddressWhenAvailable : Prop
+  respondentWorkTelephoneAvailable : Prop
+  recordsRespondentWorkTelephoneWhenAvailable : Prop
   /-- Form 38 Part A, §3: the existing order and its issuing court/date. -/
   identifiesExistingProtectionOrderAndCourtDate : Prop
   recordsProtectionOrderRespondentName : Prop
@@ -2572,14 +2580,24 @@ def Regulation30Form38ContentComplete (f : Regulation30Form38Content) : Prop :=
   f.identifiesCourtAndCase ∧ f.identifiesApplicantAndRespondent ∧
   f.recordsApplicantSurnameAndFullNames ∧
   f.recordsApplicantIdNumberOrDateOfBirth ∧
-  f.recordsApplicantHomeOrTemporaryAddress ∧
-  f.recordsApplicantHomeContactTelephone ∧
-  f.recordsApplicantWorkAddress ∧ f.recordsApplicantWorkTelephone ∧
+  (f.applicantHomeOrTemporaryAddressAvailable →
+    f.recordsApplicantAddressWhenAvailable) ∧
+  (f.applicantHomeContactTelephoneAvailable →
+    f.recordsApplicantHomeContactWhenAvailable) ∧
+  (f.applicantWorkAddressAvailable →
+    f.recordsApplicantWorkAddressWhenAvailable) ∧
+  (f.applicantWorkTelephoneAvailable →
+    f.recordsApplicantWorkTelephoneWhenAvailable) ∧
   f.recordsRespondentSurnameAndFullNames ∧
   f.recordsRespondentIdNumberOrDateOfBirth ∧
-  f.recordsRespondentHomeAddress ∧
-  f.recordsRespondentHomeContactTelephone ∧
-  f.recordsRespondentWorkAddress ∧ f.recordsRespondentWorkTelephone ∧
+  (f.respondentHomeAddressAvailable →
+    f.recordsRespondentHomeAddressWhenAvailable) ∧
+  (f.respondentHomeContactTelephoneAvailable →
+    f.recordsRespondentHomeContactWhenAvailable) ∧
+  (f.respondentWorkAddressAvailable →
+    f.recordsRespondentWorkAddressWhenAvailable) ∧
+  (f.respondentWorkTelephoneAvailable →
+    f.recordsRespondentWorkTelephoneWhenAvailable) ∧
   f.identifiesExistingProtectionOrderAndCourtDate ∧
   f.recordsProtectionOrderRespondentName ∧
   f.identifiesRequestedRelief ∧ f.reasonsForRequestedReliefProvided ∧
