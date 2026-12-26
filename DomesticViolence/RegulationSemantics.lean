@@ -4591,16 +4591,19 @@ structure Regulation29FinalOrderNotification where
   stationServesSelectedRespondentArea : Prop
   nationalCommissionerIsCorrectRecipient : Prop
   notificationAsSoonAsReasonablyPossible : Prop
-  protectionOrderIssueTimeHours : Nat
-  notificationTimeHours : Nat
+  protectionOrderIssueTimeMinutes : Nat
+  notificationTimeMinutes : Nat
   stationCommanderService : Regulation29RecipientService
   nationalCommissionerService : Regulation29RecipientService
   bothServicesCompletedBeforeCapture : Prop
   formAndBothReturnsCapturedOnICMS : Prop
 
+/-- Regulation 29(1)'s 24-hour outer limit is represented at minute
+resolution. The separate "as soon as reasonably possible" obligation
+remains an independent predicate in Regulation29Compliant. -/
 def Regulation29Within24Hours (n : Regulation29FinalOrderNotification) : Prop :=
-  n.protectionOrderIssueTimeHours ≤ n.notificationTimeHours ∧
-  n.notificationTimeHours ≤ n.protectionOrderIssueTimeHours + 24
+  n.protectionOrderIssueTimeMinutes ≤ n.notificationTimeMinutes ∧
+  n.notificationTimeMinutes ≤ n.protectionOrderIssueTimeMinutes + 1440
 
 def Regulation29Compliant (n : Regulation29FinalOrderNotification) : Prop :=
   Regulation29IdentityLinked n.identity ∧
@@ -4670,11 +4673,11 @@ structure Regulation29NotificationSourceEvidence where
   form37Identity : Nat
   form37IdentityInStationService : Nat
   form37IdentityInCommissionerService : Nat
-  protectionOrderIssueTimeHours : Nat
-  notificationTimeHours : Nat
-  stationServiceTimeHours : Nat
-  commissionerServiceTimeHours : Nat
-  icmsCaptureTimeHours : Nat
+  protectionOrderIssueTimeMinutes : Nat
+  notificationTimeMinutes : Nat
+  stationServiceTimeMinutes : Nat
+  commissionerServiceTimeMinutes : Nat
+  icmsCaptureTimeMinutes : Nat
   form37SourceOriginRecorded : Prop
   form37AuthenticityAssessmentRecorded : Prop
   finalOrderSourceOriginRecorded : Prop
@@ -4746,10 +4749,10 @@ def Regulation29NotificationSourceEvidenceLinked
   source.form37Identity = join.identity.form37Identity ∧
   source.form37Identity = source.form37IdentityInStationService ∧
   source.form37Identity = source.form37IdentityInCommissionerService ∧
-  source.protectionOrderIssueTimeHours = join.protectionOrderIssueTimeHours ∧
-  source.notificationTimeHours = join.notificationTimeHours ∧
-  source.stationServiceTimeHours ≤ source.icmsCaptureTimeHours ∧
-  source.commissionerServiceTimeHours ≤ source.icmsCaptureTimeHours ∧
+  source.protectionOrderIssueTimeMinutes = join.protectionOrderIssueTimeMinutes ∧
+  source.notificationTimeMinutes = join.notificationTimeMinutes ∧
+  source.stationServiceTimeMinutes ≤ source.icmsCaptureTimeMinutes ∧
+  source.commissionerServiceTimeMinutes ≤ source.icmsCaptureTimeMinutes ∧
   source.form37SourceOriginRecorded ∧
   source.form37AuthenticityAssessmentRecorded ∧
   source.finalOrderSourceOriginRecorded ∧
