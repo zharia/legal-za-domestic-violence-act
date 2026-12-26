@@ -3868,7 +3868,7 @@ def IsRegulation32HandServiceActor (actor : Regulation32ServiceActor) : Prop :=
 
 /-- Regulation 32(7) names a distinct return-filer set: clerk, SAPS member,
 or sheriff. This is not the Regulation 32(1) special hand-service set. -/
-def IsRegulation32ReturnFiler (actor : Regulation32ServiceActor) : Prop :=
+@[simp] def IsRegulation32ReturnFiler (actor : Regulation32ServiceActor) : Prop :=
   actor = .clerkOfCourt ∨ actor = .sapsMember ∨ actor = .sheriff
 
 inductive Regulation32FilingChannel
