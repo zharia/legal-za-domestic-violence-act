@@ -8673,3 +8673,8 @@ Refreshed the official South African Government DVA Act record, DOJ Acts-adminis
 ### Form 35 inventory follow-up — explicit content-predicate unfolding
 
 The prior run still found that source-evidence proofs unfolded the Form 35 fixture but not the `Regulation27Form35ContentCompliant` predicate itself. Added the predicate explicitly to the relevant simplification contexts. The Form 35 record and source identities remain unchanged. The current exact-head run is queued.
+
+
+### Form 34 conditional-field precision correction
+
+A review of the new Form 34 predicate found that the first encoding required the loss/destruction narrative field to be absent on the executed-and-cancelled branch. The Gazette requires circumstances when a warrant is lost or destroyed; it does not prohibit additional information in the completed/cancelled branch. The predicate is now an implication: lost/destroyed requires the circumstances field, while executed/cancelled imposes no condition on it. A positive regression confirms the executed branch may also carry additional circumstances; the negative destroyed-without-circumstances regression remains. This removes an unsupported restriction without weakening the actual conditional duty. Exact-head CI pending.
