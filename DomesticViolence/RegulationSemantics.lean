@@ -2658,7 +2658,7 @@ inductive Regulation27DocumentBundleMode
   | electronic
   deriving DecidableEq, Repr
 
-/-- Regulation 27(1)–(3): Form 35, precise breach particulars and the
+/- Regulation 27(1)–(3): Form 35, precise breach particulars and the
 complainant's police-report bundle. The affidavit itself is handed to police;
 the order/warrant pair may be paper or electronic. -/
 /-- Typed Form 35 Part A and Part B content. Identity keys connect
@@ -2755,6 +2755,9 @@ def Regulation27Form35ContentCompliant
   f.commissionerAppointmentAreaRecorded ∧
   f.commissionerWorkAddressRecorded
 
+/-- Regulation 27(1)–(3): Form 35, precise breach particulars and the
+complainant's police-report bundle. The affidavit itself is handed to police;
+the order/warrant pair may be paper or electronic. -/
 structure Regulation27BreachAffidavit where
   form35Content : Regulation27Form35Content
   affidavitCorrespondsSubstantiallyWithForm35 : Prop
