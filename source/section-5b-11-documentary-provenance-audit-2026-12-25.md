@@ -124,3 +124,8 @@ The response clock is now tested at the failure predicate, not only at the isola
 ### Form 19/Form 22 outcome matrix — accepted, 26 December 2026
 
 The corrected four-outcome source-linked matrix passed exact-head full CI [51871276907](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51871276907) at `76e2412b31caf4f2e5ae22130c2b435ad13198c5`. This includes extension granted/refused, cancellation granted/refused, Form 19 artifact and Form 22 service-return identity continuity, and rejection of an unsuccessful Form 22 outcome lacking recorded reasons. The distinct response-clock consequence theorem increment is pending run `51871488544`.
+
+
+### Response-clock consequence proofs — accepted
+
+Exact-head full CI [51871488544](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51871488544) passed for `188fe55f5f34444937432232938e3929a5f5a2c9`, including the full Lean build and executable model inventory. The model now proves both that an ungranted/refused extension cannot satisfy the service-linked extension predicate and that after more than five ordinary court days from completed service, non-furnishing with no cancellation satisfies the failure predicate where no extension was granted. The four-outcome Form 19/Form 22 source matrix remains accepted under `51871276907`.
