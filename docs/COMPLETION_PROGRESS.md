@@ -8668,3 +8668,8 @@ The next executable inventory exposed three proof-integration defects: Form 35 s
 ## 26 December 2026 — A1 bounded official currency refresh
 
 Refreshed the official South African Government DVA Act record, DOJ Acts-administered index, DOJ consolidated Act, DOJ 2025 notices index and the 17 April 2026 GN R.7372 notice. The official principal-Act record continues to list the same five amending Acts; no sixth DVA amending Act was listed. GN R.5966 (2025) and GN R.7372 (2026) are delegated Regulations amendments, not principal-Act amendments. The DOJ consolidation remains updated to GG 48419 (14 April 2023); Act 15/2023 s 19 remains a separately sourced 3 April 2024 overlay. The general September 2026 implementation speech does not prove s 6A commencement, and no later proclamation was found in this bounded refresh. U-053 remains closed for controlling-text selection. A1's remaining source gate is the complete B1 locator-to-version-interval reconciliation plus independent legal review; A3 remains open for authoritative s 6A commencement evidence.
+
+
+### Form 35 inventory follow-up — explicit content-predicate unfolding
+
+The prior run still found that source-evidence proofs unfolded the Form 35 fixture but not the `Regulation27Form35ContentCompliant` predicate itself. Added the predicate explicitly to the relevant simplification contexts. The Form 35 record and source identities remain unchanged. The current exact-head run is queued.
