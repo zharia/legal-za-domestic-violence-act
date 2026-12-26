@@ -399,3 +399,8 @@ The electronic-service/Form 40 join requires the electronic-sending declaration 
 ### Regulations 25–26 — positive warrant identity integrity (26 December 2026)
 
 The Regulation 25 and Regulation 26 warrant joins now require positive core identity keys for the case, protection order, warrant(s), complainant, chosen police station and issue day. Equality across the existing court, ICMS/repository, police bundle, affidavit and notification records is retained. Regression coverage rejects mutually consistent zero-valued warrant and case identities. Exact-head CI pending.
+
+
+### Regulation 26 — Form 34 field-level content and identity linkage
+
+The Form 34 affidavit now has a typed content record covering the complainant's full prescribed particulars, protection-order and respondent particulars, purpose of the further warrant, existing-warrant disposition, and the deponent/commissioner oath-or-affirmation certification fields. Circumstances are required only for the lost/destroyed disposition, not for the executed-and-cancelled branch. Case, complainant, protection-order and respondent identities are linked to the Regulation 26 event; respondent identity is also aligned with the protection-order record. Positive and negative regressions cover conditional content and identity substitution. Exact-head CI pending; see [the completion ledger](../docs/COMPLETION_PROGRESS.md).
