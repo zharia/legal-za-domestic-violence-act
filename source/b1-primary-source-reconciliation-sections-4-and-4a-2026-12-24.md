@@ -83,3 +83,8 @@ Positive and negative regressions cover a coherent packet, substituted notice id
 ### Section 4A lifecycle composition and no-issue boundary — 27 December 2026
 
 Added `Section4ANoticeLifecycleServiceIdentityLink` and `Section4ANoticeLifecycleServiceIdentityLinkedCompliant`. This composes the new identity/artifact packet with the complete notice lifecycle: an issued notice must have the linked respondent/station-commander service and complainant certified-copy packet; where no notice is issued, the identity packet must be absent. Projection theorems expose both branches. This avoids a detached identity record and prevents phantom service evidence on a no-issue outcome. Exact-head CI pending for code head `cfec3bdf9e510862351977bdd1668240f9aa48d1`.
+
+
+### Section 4A service-packet acceptance and court composition — 27 December 2026
+
+The Section 4A(8)-(9) service identity/artifact packet and its lifecycle wrapper passed pinned Lean build, proof-hole scan and executable model inventory at code head `cfec3bdf9e510862351977bdd1668240f9aa48d1` in [CI run 52024669768](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52024669768). The model now requires an issued notice's identity packet to be present and rejects a phantom packet when no notice issues. A further composition, `Section4ACourtDefinitionServiceIdentityLinkedCompliant`, now combines that lifecycle packet with the qualified-court/application link; exact-head CI for this final composition is pending at code head `546d6de158fca073c048a9b349815c073ef21e7b` (run 52024972353).
