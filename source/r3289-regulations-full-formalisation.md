@@ -404,3 +404,8 @@ The Regulation 25 and Regulation 26 warrant joins now require positive core iden
 ### Regulation 26 — Form 34 field-level content and identity linkage
 
 The Form 34 affidavit now has a typed content record covering the complainant's full prescribed particulars, protection-order and respondent particulars, purpose of the further warrant, existing-warrant disposition, and the deponent/commissioner oath-or-affirmation certification fields. Circumstances are required only for the lost/destroyed disposition, not for the executed-and-cancelled branch. Case, complainant, protection-order and respondent identities are linked to the Regulation 26 event; respondent identity is also aligned with the protection-order record. Positive and negative regressions cover conditional content and identity substitution. Exact-head CI pending; see [the completion ledger](../docs/COMPLETION_PROGRESS.md).
+
+
+### Regulation 26 — Form 34 court/respondent source provenance
+
+The field-level Form 34 model also binds the court identity to the affidavit and protection-order source records, and binds the respondent identity to the affidavit and protection-order record. Source-evidence regressions reject substituted court and respondent identities. Exact-head CI pending; see [the Form 34 source reconciliation](regulation-26-form34-field-reconciliation-2026-12-26.md).
