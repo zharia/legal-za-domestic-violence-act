@@ -8730,3 +8730,8 @@ The integrated partial-service predicate now requires the successful-service bra
 ### Regulation 24(5) timing model and role integrity
 
 Clarified the two separate triggers: Regulation 24(4) requires Forms 40/41 whenever the clerk cannot serve one or both parties; Regulation 24(5) adds ICMS/repository capture after service under (3) has been effected. The capture trigger is therefore the conjunction of inability to serve and successful service under (3), not total non-service. The integrated source predicate requires source evidence when that trigger applies. The partial-service composition now also requires the served party's recipient role to differ from the alternative-service recipient role, not merely different numeric party IDs. Exact-head verification pending.
+
+
+### Exact-head verification — 26 December 2026
+
+The Regulation 24 source-provenance guards, zero-identity/empty-reference regressions, and partial-service recipient-role continuity passed the pinned Lean build and executable model inventory in [run 52001046100](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52001046100), code head `6b205c56578db01da7a47686f8dde6e725a88e30`. Later commits in this documentation tranche only update the source-unit ledger and progress records; no Lean source changed after the verified code head.
