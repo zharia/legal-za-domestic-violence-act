@@ -1873,3 +1873,6 @@ Police-assistance evidence is additionally joined to the originating Form 40 eve
 
 
 **Regulations 25–26 refinement:** warrant event joins now require positive identities for the case, protection order, warrant(s), complainant, chosen police station and issue day, in addition to matching those identities across court, repository, ICMS, police-bundle and notification records. Negative regressions reject zero warrant and case identities. Exact-head CI is pending; see [the completion ledger](docs/COMPLETION_PROGRESS.md).
+
+
+**Regulation 26 Form 34 refinement:** the affidavit is now represented field-by-field, including complainant, protection-order and respondent particulars, existing-warrant disposition, conditional loss/destruction circumstances, and commissioner/deponent certification. The Form 34 identities are joined to the further-warrant packet. Exact-head CI pending; see [the completion ledger](docs/COMPLETION_PROGRESS.md).
