@@ -89,3 +89,6 @@ Form 22 is now represented by a typed content record with outcome, application, 
 ### Form 22 cancellation-ground continuity
 
 Form 22 now records the selected cancellation ground as a typed field. The Form 22 ground must equal the ground in the underlying Form 19 application. A positive cancellation path and a negative mismatched-ground path are both represented in the Regulation 19–32 joined regressions. The extension branch requires no cancellation ground. Exact-head CI pending.
+
+
+Form 22's provider contact block also explicitly requires the provider fax, email, telephone and physical address particulars, in addition to the service destination used by the directed clerk.
