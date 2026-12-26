@@ -210,3 +210,8 @@ The model inventory identified unresolved fixture/simplification dependencies ra
 ### Source-boundary correction — no assumed exclusivity between hand and electronic service
 
 The electronic-service/Form 40 join does not require the hand-service declaration to be false. Regulation 32 does not state that the methods are mutually exclusive, and a Form 40 record may need to preserve both recorded methods. Compliance requires the electronic-sending declaration and the event/document/sender/recipient/return proof joins, while any hand-service fields remain subject to their own conditional requirements.
+
+
+### Verification note — SAPS re-routing actor and amended-document capture join
+
+The positive SAPS re-routing fixture now identifies the same SAPS member as both failed hand-service actor and Form 40 return filer. The amended-document capture join's proof dependencies now unfold the linked Form 40 and concrete attempt record, preserving the exact event/document identity requirements. Exact-head CI pending.
