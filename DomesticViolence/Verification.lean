@@ -40328,4 +40328,60 @@ example : ¬ Regulation32ReturnFilingEventLinkedCompliant
     regulation32EmailFilingFixture, regulation32HandFilingFixture]
 
 
+
+
+/-! The document amended during Regulation 32(13) re-routing is the same
+document captured and updated under Regulation 32(17). -/
+
+def regulation32NonServiceAmendmentCaptureJoinFixture :
+    Regulation32NonServiceAmendmentCaptureJoin :=
+  { routing := regulation32NonServiceRoutingFixture
+    amendmentCapture := {
+      regulation32AmendedDocumentFixture with
+      serviceEventIdentity := 140
+      amendedDocumentIdentity := 145
+      amendedDocumentListedInRegulation9 := True
+      listedDocumentCapturedInIntegratedRepository := True
+    } }
+
+example : Regulation32NonServiceAmendmentCaptureJoinCompliant
+    regulation32NonServiceAmendmentCaptureJoinFixture := by
+  simp [Regulation32NonServiceAmendmentCaptureJoinCompliant,
+    Regulation32NonServiceRoutingCompliant,
+    Regulation32AmendedDocumentEventCompliant,
+    regulation32NonServiceAmendmentCaptureJoinFixture,
+    regulation32NonServiceRoutingFixture,
+    regulation32AmendedDocumentFixture]
+
+/-- The amended document captured in the repository must be the document
+identified in the clerk's re-routing record. -/
+example : ¬ Regulation32NonServiceAmendmentCaptureJoinCompliant
+    { regulation32NonServiceAmendmentCaptureJoinFixture with
+      amendmentCapture := {
+        regulation32NonServiceAmendmentCaptureJoinFixture.amendmentCapture with
+        amendedDocumentIdentity := 146
+      } } := by
+  simp [Regulation32NonServiceAmendmentCaptureJoinCompliant,
+    Regulation32NonServiceRoutingCompliant,
+    Regulation32AmendedDocumentEventCompliant,
+    regulation32NonServiceAmendmentCaptureJoinFixture,
+    regulation32NonServiceRoutingFixture,
+    regulation32AmendedDocumentFixture]
+
+/-- The amendment-capture record must belong to the same failed service
+event as the re-routing operation. -/
+example : ¬ Regulation32NonServiceAmendmentCaptureJoinCompliant
+    { regulation32NonServiceAmendmentCaptureJoinFixture with
+      amendmentCapture := {
+        regulation32NonServiceAmendmentCaptureJoinFixture.amendmentCapture with
+        serviceEventIdentity := 147
+      } } := by
+  simp [Regulation32NonServiceAmendmentCaptureJoinCompliant,
+    Regulation32NonServiceRoutingCompliant,
+    Regulation32AmendedDocumentEventCompliant,
+    regulation32NonServiceAmendmentCaptureJoinFixture,
+    regulation32NonServiceRoutingFixture,
+    regulation32AmendedDocumentFixture]
+
+
 end DomesticViolenceAct
