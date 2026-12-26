@@ -515,6 +515,8 @@ unrepresented applicants and applies with necessary changes to s 4(3) persons. -
 structure Regulation8ClerkInformation where
   complainantNotRepresented : Prop
   beforeApplication : Prop
+  clerkIdentity : Nat
+  actorIsClerkOfCourt : Prop
   noticeCorrespondsSubstantiallyWithForm8 : Prop
   writtenNoticeHandedToComplainant : Prop
   noticeInChosenOfficialLanguage : Prop
@@ -535,7 +537,9 @@ structure Regulation8ClerkInformation where
 def Regulation8Compliant (f : Regulation8ClerkInformation) : Prop :=
   (((f.complainantNotRepresented ∨ f.applicantIsSection4_3Representative) ∧
     f.beforeApplication) →
-    (f.noticeCorrespondsSubstantiallyWithForm8 ∧
+    (0 < f.clerkIdentity ∧
+     f.actorIsClerkOfCourt ∧
+     f.noticeCorrespondsSubstantiallyWithForm8 ∧
      f.writtenNoticeHandedToComplainant ∧
      f.noticeInChosenOfficialLanguage ∧
      (f.complainantUnableToRead → f.noticeReadIfUnableToRead) ∧
