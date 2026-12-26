@@ -81,3 +81,14 @@ The order records court district/place and application number; applicant/respond
 This refinement does not prove that a sheriff, police officer, clerk, court, ICMS, repository or electronic delivery provider actually performed or retained the recorded event. It does not decide disputed legal interpretation of section 13(1)(b), substituted service or the interaction of a specific statutory hand-service route with the general electronic-document rule. Those remain explicit review questions.
 
 The full Regulations 1–37 source-to-model reconciliation remains open. A successful Regulation 32 refinement will not close the controlling A1 source-authority gate or the Act's B1/B2 and independent legal-review gates.
+
+
+## Subsequent implementation and source corrections (26 December 2026)
+
+The actor list in Regulation 32(1) is **clerk of the court, sheriff or peace officer** (official Gazette printed p. 19). An intermediate attempt to replace this with sheriff/peace officer/SAPS member and exclude the clerk was wrong and has been reverted; the corrected rule passed exact-head CI on run 51941513513. Regulation 32(3)'s separate police-assistance condition does expressly refer to a SAPS member and is modelled independently.
+
+Field-level Lean models now exist for Forms 40–42. Form 40 includes hand/electronic/non-service branches, server particulars, recipient age, conditional relationship, refusal handling, non-service reason and attempts, and event/document/recipient identity joins. Forms 41 and 42 model requester capacity, target, proposed method and reasons, court findings, refusal/grant and concrete authorised terms. Filing channels are distinct (hand delivery, email/facsimile, online portal) and have event-relative 24-hour timing and retained-evidence requirements. Electronic service, police assistance, service-cost allocation, non-service routing/notice and amended-document capture have additional event-linked records.
+
+Exact-head full-workflow successes recorded in the completion ledger include runs 51940804849 (Forms 40–42 and filing-channel baseline), 51941041002 (police assistance/cost allocation baseline), 51941159728 (expanded Form 40 fields), 51941323999 (non-service routing), 51941513513 (corrected Regulation 32(1) actor list), 51941681995 (amended-document event), and 51941891671 (electronic-service event). The latest authorised-server police-assistance constraint and the completed police/cost regression fixture are undergoing verification; run 51942436322 had passed the pinned Lean build and was executing model inventory when this note was updated.
+
+These are formal model and executable-regression milestones. They do not prove real-world service, transmission or retention; they do not close the complete Regulations 1–37 source-to-model reconciliation or the Act's A1/B1/B2 and independent legal-review gates.
