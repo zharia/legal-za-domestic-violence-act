@@ -34985,6 +34985,8 @@ def regulation23ValidRespondentAlternativeService : Regulation23AlternativeServi
     identityLink := {
       serviceEventIdentity := 2303
       returnEventIdentity := 2303
+      form40DocumentIdentity := 23040
+      form40ArtifactIdentity := 23041
       finalOrderIdentityInOrder := 230
       finalOrderIdentityInAlternativeRequest := 230
       warrantIdentityInWarrantRecord := none
@@ -35038,6 +35040,8 @@ def regulation23ValidComplainantAlternativeService : Regulation23AlternativeServ
         regulation23ValidRespondentAlternativeService.identityLink with
         serviceEventIdentity := 2304
         returnEventIdentity := 2304
+        form40DocumentIdentity := 23048
+        form40ArtifactIdentity := 23049
         warrantIdentityInWarrantRecord := some 2301
         warrantIdentityInAlternativeRequest := some 2301
         intendedRecipientIdentityInOrder := 100
@@ -35114,6 +35118,10 @@ def regulation23ValidRespondentAlternativeSource :
 def regulation23ValidComplainantAlternativeSource :
     Regulation23AlternativeServiceSourceEvidence :=
   { regulation23ValidRespondentAlternativeSource with
+    form40DocumentIdentity := 23048
+    form40DocumentIdentityInCourtRecord := 23048
+    form40ArtifactIdentity := 23049
+    form40ArtifactIdentityInCourtRecord := 23049
     intendedRecipientIdentity := 100
     serviceRequesterIdentity := 300
     alternativeRequestIdentity := 2343
