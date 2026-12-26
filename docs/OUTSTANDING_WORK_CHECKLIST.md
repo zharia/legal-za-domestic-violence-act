@@ -3915,3 +3915,10 @@ Add a source-evidence layer that separately identifies the Form 34 affidavit and
 
 - [x] Exact-head full CI for Form 35 prescribed-field model and conditional harm-risk reasons: `51928373735` passed at `3317693a0f7b2cb9e7179629d9cbedb34c500bf6`.
 - [ ] Exact-head full CI for Form 35 complainant/deponent source continuity: `51928601936` at `e07f2ed0df14417524a6da7a10365e73d7c31e18`.
+
+
+- [x] Exact-head full CI for Regulation 27 complainant/deponent continuity: `51928601936` passed at `e07f2ed0df14417524a6da7a10365e73d7c31e18`.
+- [x] Add a distinct police-receipt artifact identity and record copy.
+- [x] Require police-receipt authenticity assessment and artifact/record match.
+- [x] Add negative receipt-artifact substitution and missing-authenticity regressions.
+- [ ] Exact-head full CI for Regulation 27 receipt artifact provenance: `51928976874` at `2af4c4f55e4bfca0dd05e6f8b7e83432bad56b42`.
