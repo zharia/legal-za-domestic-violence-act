@@ -8305,3 +8305,8 @@ The non-service model previously required an identified new service area and a g
 ### Exact-head CI success — Regulation 32(13)–(14) receipt chronology — 26 December 2026
 
 The return-receipt and notification-order refinement passed the complete workflow on commit `b5eba47911b59ff8b06ebfc8e1626fd2744d92f3`: [run 51978014406](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51978014406). All workflow stages passed, including the executable model inventory. This verifies the explicit non-service return-to-originating-attempt identity, receipt by the clerk before new-details handling, and receipt-before-immediate-notice chronology. The later typed destination refinement (police station or sheriff serving the new area) is not included in this success claim and awaits its own exact-head run.
+
+
+### Regulation 32(15)–(16) — Form 42 failed-service event provenance — 26 December 2026
+
+The Form 42 order join already preserved the originating case/application and intended recipient across the Form 41 request and Form 42 court outcome. It did not explicitly preserve the failed-service event identity through that same request/order chain. Added `requestFailedServiceEventIdentity` and require it to equal the originating service-event identity. A negative regression now rejects a Form 42 order attached to a different failed-service event even where the case and intended recipient remain unchanged. Commit: `29bd7fac9991238534adf971fe11348416f8ee75`, test commit `e81c9d1c62e08d1289b1aca32787c55cebaf9b79`. Exact-head CI pending.
