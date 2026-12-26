@@ -21700,6 +21700,27 @@ def regulation34ComplainantOnlySource : Regulation34FinancialAssistanceSourceEvi
     costEvidenceMatchesCourtRecord := True
     meansProofMatchesCourtRecord := True }
 
+/-- Optional order identities, when present, must be positive keys. -/
+example : ¬ Regulation34FinancialAssistanceJoinCompliant
+    { regulation34ComplainantOnlyJoin with
+      identity := { regulation34ComplainantOnlyJoin.identity with
+        orderIdentity := some 0 } } := by
+  simp [Regulation34FinancialAssistanceJoinCompliant,
+    Regulation34FinancialAssistanceIdentityLinked,
+    Regulation34OptionalIdentityPositive, Regulation34Compliant,
+    regulation34ComplainantOnlyJoin, regulation34ComplainantOnlyOrder]
+
+/-- A source artifact cannot use zero as the identity of a means-test proof. -/
+example : ¬ Regulation34FinancialAssistanceSourceEvidenceLinked
+    regulation34ComplainantOnlyJoin
+    { regulation34ComplainantOnlySource with meansProofArtifactIdentity := some 0 } := by
+  simp [Regulation34FinancialAssistanceSourceEvidenceLinked,
+    Regulation34FinancialAssistanceJoinCompliant,
+    Regulation34FinancialAssistanceIdentityLinked,
+    Regulation34OptionalIdentityPositive, Regulation34Compliant,
+    regulation34ComplainantOnlyJoin, regulation34ComplainantOnlyOrder,
+    regulation34ComplainantOnlySource]
+
 example : Regulation34FinancialAssistanceSourceEvidenceLinked
     regulation34ComplainantOnlyJoin regulation34ComplainantOnlySource := by
   simp [Regulation34FinancialAssistanceSourceEvidenceLinked,
