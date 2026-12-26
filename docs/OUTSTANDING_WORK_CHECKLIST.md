@@ -3926,3 +3926,11 @@ Add a source-evidence layer that separately identifies the Form 34 affidavit and
 
 - [x] Exact-head full CI for Regulation 27 police receipt artifact provenance: `51928976874` passed at `2af4c4f55e4bfca0dd05e6f8b7e83432bad56b42`.
 - [ ] Reconcile Regulation 28 Form 36 fields against the official Gazette and test any missing notice particulars.
+
+
+### Regulation 28 — Form 36 field-level reconciliation
+
+- [x] Represent respondent home address, sex, occupation/status and identity number/date of birth separately.
+- [x] Represent the Form 36 failure-to-appear warning.
+- [x] Add negative regressions for each omitted respondent particular and warning.
+- [ ] Exact-head full CI for Form 36 field reconciliation head `4b1e438340cfbed21aec17187791dab78814cb9e` (run `51929398239`).
