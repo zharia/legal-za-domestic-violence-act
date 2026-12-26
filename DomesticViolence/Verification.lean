@@ -34904,72 +34904,40 @@ def regulation23ValidAlternativeNonServiceFacts : Regulation32NonServiceAndAlter
 complete Form 40 event and the exact service authority, document, recipient
 and server. The event is distinct for each statutory recipient bundle. -/
 def regulation23RespondentNonServiceAuthorityEvent :
-    Regulation32ServiceAuthorityEventLink :=
+    Regulation23InitialForm40EventEvidence :=
   { serviceEventIdentity := 2303
+    returnEventIdentity := 2303
     documentIdentity := 230
     intendedRecipientIdentity := 200
     serverIdentity := 41
     serverActor := .sheriff
-    authority := regulation11To32ValidInPersonJoin.authority
-    form40Event := {
-      regulation32Form40EventFixture with
-      serviceEventIdentity := 2303
-      nonServiceAttempts := [{
-        regulation32NonServiceAttemptFixture with
-        serviceEventIdentity := 2303
-        documentIdentity := 230
-        intendedRecipientIdentity := 200
-      }]
-      returnEventIdentity := 2303
-      returnFiler := .sheriff
-      documentIdentity := 230
-      returnDocumentIdentity := 230
-      intendedRecipientIdentity := 200
-      returnIntendedRecipientIdentity := 200
-      actualRecipientIdentity := none
-      form := {
-        regulation32Form40Fixture with
-        nonServiceDeclared := True
-        actualRecipientIsIntendedRecipient := False
-      }
-    } }
+    returnFiler := .sheriff
+    authorityActor := .sheriff
+    serviceMode := .inPerson
+    specialHandServiceDocument := True
+    handServiceDeclared := True
+    nonServiceDeclared := True
+    nonServiceReasonRecorded := True
+    nonServiceAttemptsRecorded := True
+    concreteAttemptCount := 1 }
 
 def regulation23ComplainantNonServiceAuthorityEvent :
-    Regulation32ServiceAuthorityEventLink :=
+    Regulation23InitialForm40EventEvidence :=
   { serviceEventIdentity := 2304
+    returnEventIdentity := 2304
     documentIdentity := 230
     intendedRecipientIdentity := 100
     serverIdentity := 41
     serverActor := .clerkOfCourt
-    authority := {
-      regulation11To32ValidInPersonJoin.authority with
-      actor := .clerkOfCourt
-      specialHandServiceDocument := False
-      otherwiseSpecifiedByActOrRegulations := False
-      clerkServesByCertifiedCopyOrElectronicService := True
-    }
-    form40Event := {
-      regulation32Form40EventFixture with
-      serviceEventIdentity := 2304
-      nonServiceAttempts := [{
-        regulation32NonServiceAttemptFixture with
-        serviceEventIdentity := 2304
-        documentIdentity := 230
-        intendedRecipientIdentity := 100
-      }]
-      returnEventIdentity := 2304
-      returnFiler := .clerkOfCourt
-      documentIdentity := 230
-      returnDocumentIdentity := 230
-      intendedRecipientIdentity := 100
-      returnIntendedRecipientIdentity := 100
-      actualRecipientIdentity := none
-      form := {
-        regulation32Form40Fixture with
-        nonServiceDeclared := True
-        actualRecipientIsIntendedRecipient := False
-      }
-    } }
+    returnFiler := .clerkOfCourt
+    authorityActor := .clerkOfCourt
+    serviceMode := .inPerson
+    specialHandServiceDocument := False
+    handServiceDeclared := True
+    nonServiceDeclared := True
+    nonServiceReasonRecorded := True
+    nonServiceAttemptsRecorded := True
+    concreteAttemptCount := 1 }
 
 def regulation23ValidRespondentAlternativeService : Regulation23AlternativeServiceJoin :=
   { finalOrder := {
