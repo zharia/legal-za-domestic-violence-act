@@ -1726,3 +1726,6 @@ Regulation 32(3) now derives assistance eligibility from the typed Regulation 32
 ## Regulations 1–37 source reconciliation
 
 The complete delegated-instrument reconciliation has commenced at Regulation 1. The first increment adds the previously missing Regulation 1 definitions and interpretation model (electronic media, ICMS, material interest, official languages, older-person thresholds, portal/social-media definitions, original-document effect and conditional audio-visual oath procedure). See [the Regulation 1 source audit](source/regulation-1-definitions-interpretation-2026-12-26.md) and [the full Regulations 1–37 formalisation audit](source/r3289-regulations-full-formalisation.md). Exact-head CI is pending; the remaining regulations and cross-regulation joins remain under reconciliation.
+
+
+**Regulation 3 source refinement:** the model now distinguishes the SAPS-member duty-holder from the person receiving the substantive explanation (complainant or a person acting on their behalf), binds those roles to identities, and keeps the subsequent notice handover/read/inquiry steps complainant-directed. The reasonable-possibility qualifier is preserved. New regressions and source mapping are documented in the [Regulation 3 reconciliation](source/regulation-3-actor-recipient-reconciliation-2026-12-26.md); exact-head CI is pending.
