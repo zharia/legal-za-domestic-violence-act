@@ -1525,7 +1525,9 @@ def Regulation17Form19ContentCompliant
    | .extension =>
        (f.cancellationGround = none ∧
         f.extensionOfFurtherFiveCourtDaysRequested)
-   | .cancellation => f.cancellationGround.isSome = true) ∧
+   | .cancellation =>
+       (f.cancellationGround.isSome = true ∧
+        ¬ f.extensionOfFurtherFiveCourtDaysRequested)) ∧
   f.deponentAuthorisedOnBehalfOfProvider ∧
   f.deponentAuthorisationAttached ∧
   f.declarationSigned ∧
