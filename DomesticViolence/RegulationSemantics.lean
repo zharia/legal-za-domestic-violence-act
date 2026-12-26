@@ -5087,6 +5087,10 @@ structure Regulation20ChallengeFilingIdentityLink where
   challengeAffidavitDeponentIdentity : Nat
   challengeAffidavitDeponentIdentityInAffidavit : Nat
   challengeAffidavitDeponentIdentityInCourtFile : Nat
+  challengeArtifactIdentityInCourtFile : Nat
+  challengeArtifactIdentityInCapture : Nat
+  challengeAffidavitArtifactIdentityInCourtFile : Nat
+  challengeAffidavitArtifactIdentityInCapture : Nat
 
 structure Regulation20ChallengeFilingJoin where
   removalOrder : Regulation20RemovalAndChallenge
@@ -5168,6 +5172,8 @@ def Regulation20ChallengeFilingSourceEvidenceLinked
   0 < source.challengeIdentity ∧
   source.challengeIdentity = join.identityLink.challengeIdentity ∧
   source.challengeIdentity = source.challengeIdentityInCourtFile ∧
+  source.challengeArtifactIdentity = join.identityLink.challengeArtifactIdentityInCourtFile ∧
+  source.challengeArtifactIdentity = join.identityLink.challengeArtifactIdentityInCapture ∧
   0 < source.challengeAffidavitSourceDocumentIdentity ∧
   source.challengeAffidavitSourceDocumentIdentity =
     source.challengeAffidavitSourceDocumentIdentityInCourtFile ∧
@@ -5181,6 +5187,10 @@ def Regulation20ChallengeFilingSourceEvidenceLinked
     join.identityLink.challengeAffidavitIdentity ∧
   source.challengeAffidavitIdentity =
     source.challengeAffidavitIdentityInCourtFile ∧
+  source.challengeAffidavitArtifactIdentity =
+    join.identityLink.challengeAffidavitArtifactIdentityInCourtFile ∧
+  source.challengeAffidavitArtifactIdentity =
+    join.identityLink.challengeAffidavitArtifactIdentityInCapture ∧
   0 < source.removalOrderIdentity ∧
   source.removalOrderIdentity = join.identityLink.removalOrderIdentity ∧
   0 < source.removalOrderServiceEventIdentity ∧
@@ -5257,6 +5267,10 @@ structure Regulation20AdditionalEvidenceIdentityLink where
   requestIdentityInReturn : Nat
   requestIdentityInCapture : Nat
   requestIdentityInAffidavit : Nat
+  requestArtifactIdentityInReturn : Nat
+  requestArtifactIdentityInCapture : Nat
+  providerAffidavitArtifactIdentityInCapture : Nat
+  providerAffidavitArtifactIdentityInCourtSubmission : Nat
   providerIdentityInChallenge : Nat
   providerIdentityInRequest : Nat
   intendedProviderIdentityInReturn : Nat
@@ -5384,6 +5398,8 @@ def Regulation20AdditionalEvidenceSourceEvidenceLinked
   0 < source.requestArtifactIdentity ∧
   source.requestArtifactIdentity = source.requestArtifactIdentityInServiceReturn ∧
   source.requestArtifactIdentity = source.requestArtifactIdentityInCapture ∧
+  source.requestArtifactIdentity = join.identityLink.requestArtifactIdentityInReturn ∧
+  source.requestArtifactIdentity = join.identityLink.requestArtifactIdentityInCapture ∧
   0 < source.requestIdentity ∧
   source.requestIdentity = source.requestIdentityInCourtRecord ∧
   0 < source.providerAffidavitSourceDocumentIdentity ∧
@@ -5394,6 +5410,10 @@ def Regulation20AdditionalEvidenceSourceEvidenceLinked
     source.providerAffidavitArtifactIdentityInCapture ∧
   source.providerAffidavitArtifactIdentity =
     source.providerAffidavitArtifactIdentityInCourtSubmission ∧
+  source.providerAffidavitArtifactIdentity =
+    join.identityLink.providerAffidavitArtifactIdentityInCapture ∧
+  source.providerAffidavitArtifactIdentity =
+    join.identityLink.providerAffidavitArtifactIdentityInCourtSubmission ∧
   0 < source.providerAffidavitIdentity ∧
   source.providerAffidavitIdentity =
     source.providerAffidavitIdentityInCourtRecord ∧
