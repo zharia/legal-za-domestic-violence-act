@@ -5099,6 +5099,17 @@ structure Regulation23AlternativeServiceIdentityLink where
   alternativeOrderIdentity : Nat
   alternativeOrderIdentityInForm42 : Nat
 
+/-- One concrete unsuccessful attempt in the initial Regulation 23
+hand-service event. -/
+structure Regulation23InitialNonServiceAttemptEvidence where
+  attemptIdentity : Nat
+  serviceEventIdentity : Nat
+  documentIdentity : Nat
+  intendedRecipientIdentity : Nat
+  attemptedAtMinutes : Nat
+  attemptDescriptionRecorded : Prop
+  outcomeOrReasonRecorded : Prop
+
 /-- The failed initial hand-service attempt for a Regulation 23
 alternative-service request. This local event record avoids treating the
 later Form 40 implementation as an implicit dependency of Regulation 23. -/
@@ -5141,7 +5152,14 @@ def Regulation23InitialForm40EventEvidenceCompliant
   e.nonServiceDeclared ∧
   e.nonServiceReasonRecorded ∧
   e.nonServiceAttemptsRecorded ∧
-  0 < e.concreteAttemptCount
+  e.nonServiceAttempts ≠ [] ∧
+  (∀ attempt ∈ e.nonServiceAttempts,
+    0 < attempt.attemptIdentity ∧
+    attempt.serviceEventIdentity = e.serviceEventIdentity ∧
+    attempt.documentIdentity = e.documentIdentity ∧
+    attempt.intendedRecipientIdentity = e.intendedRecipientIdentity ∧
+    attempt.attemptDescriptionRecorded ∧
+    attempt.outcomeOrReasonRecorded)
 
 structure Regulation23AlternativeServiceJoin where
   finalOrder : Regulation23FinalProtectionOrder
