@@ -113,3 +113,8 @@ The integrated partial-service predicate now requires the successful-service bra
 ### Regulation 24(5) timing predicate closed — 26 December 2026
 
 The timing predicate now distinguishes the Form 40/Form 41 completion duty under (4) from the post-service capture duty under (5). When the clerk cannot serve one or both parties, both forms must be completed. If service under (3) is nevertheless effected for the other party, both forms and the relevant information must then be captured on ICMS and in the repository. Where neither party is served under (3), the post-service capture trigger is not met. The integrated source-packet predicate requires source evidence when that trigger is active. Positive partial-service and negative total-non-service/missing-source regressions cover the distinction.
+
+
+### Exact-head verification — 26 December 2026
+
+The Regulation 24 source-provenance guards, zero-identity/empty-reference regressions, and partial-service recipient-role continuity passed the pinned Lean build and executable model inventory in [run 52001046100](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52001046100), code head `6b205c56578db01da7a47686f8dde6e725a88e30`. Later commits in this documentation tranche only update the source-unit ledger and progress records; no Lean source changed after the verified code head.
