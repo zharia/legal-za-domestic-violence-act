@@ -15,11 +15,11 @@ The Form 18 model now represents:
 - the clerk's name/contact particulars and the deponent's name, designation, provider and address;
 - the identified-number branch, including client particulars, communication outcome, conditional date/time/duration details and other-provider particulars where applicable;
 - the unavailable-number branch, including a provider-record search and conditional particulars where an originating number is found;
-- hosting-provider information and the provider's assessment of its ability to remove communications or disable access, plus further facilitation information;
+- hosting-provider information and the provider's assessment of its ability to remove communications or disable access; in the unavailable-number branch, other information available to identify the respondent or provider is recorded conditionally, rather than imposed on the identified-number branch;
 - the respondent notification within 48 hours after the information is furnished, including the electronic method, destination identity, information supplied, direction reference and court name/address;
 - attached deponent authorisation, confidentiality marking, signed declaration, oath/affirmation and commissioner-of-oaths identity/details.
 
-The additional-information Part B is represented as optional and is not made a universal compliance condition.
+The additional-information Part B is represented as optional and is not made a universal compliance condition. The extra respondent/provider-identification information in Form 18 Part A's unavailable-number route is separately conditional on such information being available.
 
 ## Identity and regression coverage
 
