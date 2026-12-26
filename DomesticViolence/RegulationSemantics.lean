@@ -7322,8 +7322,11 @@ structure Regulation32ReturnFiling where
   electronicDeliveryConfirmationObtained : Prop
   returnCompleted : Prop
   proofOfFilingKept : Prop
+  filingProofArtifactIdentity : Option Nat
   deliveryReportKept : Prop
+  deliveryReportArtifactIdentity : Option Nat
   returnKept : Prop
+  retainedReturnArtifactIdentity : Option Nat
 
 def Regulation32ReturnFilingCompliant (f : Regulation32ReturnFiling) : Prop :=
   f.serviceOrAttemptTimeHours ≤ f.filingTimeHours ∧
@@ -7333,18 +7336,33 @@ def Regulation32ReturnFilingCompliant (f : Regulation32ReturnFiling) : Prop :=
   0 < f.clerkRecipientIdentity ∧
   f.returnCompleted ∧
   f.returnKept ∧
+  (match f.retainedReturnArtifactIdentity with
+   | some artifact => 0 < artifact
+   | none => False) ∧
   (match f.channel with
    | .handDelivery => True
    | .emailOrFacsimile =>
        f.destinationRecorded ∧
        f.electronicDeliveryConfirmationObtained ∧
        f.proofOfFilingKept ∧
-       f.deliveryReportKept
+       (match f.filingProofArtifactIdentity with
+        | some artifact => 0 < artifact
+        | none => False) ∧
+       f.deliveryReportKept ∧
+       (match f.deliveryReportArtifactIdentity with
+        | some artifact => 0 < artifact
+        | none => False)
    | .onlinePortal =>
        f.destinationRecorded ∧
        f.electronicDeliveryConfirmationObtained ∧
        f.proofOfFilingKept ∧
-       f.deliveryReportKept)
+       (match f.filingProofArtifactIdentity with
+        | some artifact => 0 < artifact
+        | none => False) ∧
+       f.deliveryReportKept ∧
+       (match f.deliveryReportArtifactIdentity with
+        | some artifact => 0 < artifact
+        | none => False))
 
 structure Regulation32ReturnFilingEventLink where
   serviceEventIdentity : Nat
@@ -7354,6 +7372,9 @@ structure Regulation32ReturnFilingEventLink where
   filingReturnIdentity : Nat
   returnFilerIdentity : Nat
   clerkRecipientIdentity : Nat
+  filingProofSourceEventIdentity : Nat
+  deliveryReportSourceEventIdentity : Nat
+  retainedReturnSourceEventIdentity : Nat
   returnRecord : Regulation32Form40EventLink
   filing : Regulation32ReturnFiling
 
@@ -7372,7 +7393,16 @@ def Regulation32ReturnFilingEventLinkedCompliant
   j.returnFilerIdentity = j.returnRecord.returnFilerIdentity ∧
   j.returnFilerIdentity = j.filing.senderIdentity ∧
   0 < j.clerkRecipientIdentity ∧
-  j.clerkRecipientIdentity = j.filing.clerkRecipientIdentity
+  j.clerkRecipientIdentity = j.filing.clerkRecipientIdentity ∧
+  j.retainedReturnSourceEventIdentity = j.returnEventIdentity ∧
+  (match j.filing.channel with
+   | .handDelivery => True
+   | .emailOrFacsimile =>
+       j.filingProofSourceEventIdentity = j.filingEventIdentity ∧
+       j.deliveryReportSourceEventIdentity = j.serviceEventIdentity
+   | .onlinePortal =>
+       j.filingProofSourceEventIdentity = j.filingEventIdentity ∧
+       j.deliveryReportSourceEventIdentity = j.serviceEventIdentity)
 
 
 /-! ## Regulation 32(3)–(4) — police assistance and service-cost allocation
