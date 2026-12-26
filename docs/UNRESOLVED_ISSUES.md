@@ -2057,3 +2057,6 @@ The Regulation 24(4)–(5) conditional timing layer passed full CI `51916537832`
 
 
 The original unconditional Form 40/41 capture requirement has now been removed from the base Regulation 24 predicate. Capture is governed by the separate subregulation (5) trigger; the source packet is optional where that trigger has not occurred and required where it has. A further composition binds partial service to the successful service of the other party, with matching case/order and distinct party identities. Exact-head verification remains pending at `3a9caa80f3a1da64774aec922fcc580f4e1e395a` (`51918316317`). The `serviceEffectedUnderSubreg3` proposition must remain grounded in the successful party-service join in the composite predicate.
+
+
+Regulation 26 cross-regulation audit identified and corrected a missing Regulation 32(2)(b)(ii) condition: hand-forwarding the protection-order copy to the chosen police station now requires certification; electronic forwarding does not. Regression coverage added for both modes. Source evidence now requires positive case/issue-day identities and pairwise distinct warrant-capture, relevant-information-capture, police-submission and complainant-notification record IDs. Exact-head CI pending at `844a4072f8bac3549d58ea457422755802c39e50` (`51926619719`).
