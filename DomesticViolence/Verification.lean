@@ -13786,6 +13786,28 @@ example : ¬ Regulation32ServiceCostAllocationCompliant
   simp [Regulation32ServiceCostAllocationCompliant,
     regulation32ServiceCostFixture]
 
+
+/-- The hand-service return must record the recipient's age. -/
+example : ¬ Regulation32Form40Compliant
+    { regulation32Form40Fixture with handRecipientAgeRecorded := False } := by
+  simp [Regulation32Form40Compliant, regulation32Form40Fixture]
+
+/-- If the person handed the document is not the intended recipient, the
+relationship to the intended recipient must be recorded. -/
+example : ¬ Regulation32Form40Compliant
+    { regulation32Form40Fixture with
+      actualRecipientIsIntendedRecipient := False
+      handRecipientRelationshipRecorded := False } := by
+  simp [Regulation32Form40Compliant, regulation32Form40Fixture]
+
+/-- A non-service return records both the reason and the attempts made. -/
+example : ¬ Regulation32Form40Compliant
+    { regulation32Form40Fixture with
+      handServiceDeclared := False
+      nonServiceDeclared := True
+      nonServiceAttemptsRecorded := False } := by
+  simp [Regulation32Form40Compliant, regulation32Form40Fixture]
+
 end DomesticViolenceAct
 
 
