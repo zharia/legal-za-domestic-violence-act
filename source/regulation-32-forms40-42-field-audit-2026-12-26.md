@@ -168,3 +168,8 @@ The police-assistance event now also embeds the Form 40 event link. Its service-
 The source-unit table above has been reconciled with the latest model. Regulation 32(1) authority is now linked to the same Form 40 service packet, with actor, server, event, document and intended-recipient continuity. Regulation 32(4) cost allocation is now linked to that same event/document/recipient tuple and identifies the person requiring service as the cost bearer. Regressions cover actor substitution, document substitution, cost-bearer substitution and event substitution. These latest additions are awaiting exact-head CI; earlier completed work remains independently verified as recorded in the completion ledger.
 
 The next source-to-model pass should focus on Regulation 32(13)–(18) residual event joins and then audit Regulations 1–31 and 33–37 for equivalent identity/provenance gaps. The complete Regulations 1–37 reconciliation remains open.
+
+
+### 26 December 2026 — Regulation 32(13)–(14) Form 40 join
+
+The non-service routing event now embeds the Form 40 event and checks the underlying non-service declaration, service-event identity, return-event identity and failed-service actor against the originating return. Positive identities are enforced for the newly obtained service area and amended document. Regression coverage rejects a detached return and substituted actor, alongside the existing missing-details, unsigned-amendment, wrong-notice-recipient and missing-contact cases. The record still treats the truth of the respondent's whereabouts, new address and clerk's real-world actions as evidential inputs.
