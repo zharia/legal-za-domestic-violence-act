@@ -36974,6 +36974,36 @@ theorem section5BFailureToFurnishExtensionProviderDecisionSourceLinked :
     regulation17ValidExtensionJoin, regulation19To32ValidInPersonJoin,
     regulation19ValidProviderOutcome, section5BExtensionDecisionFixture]
 
+example : ¬ Section5BProviderApplicationSourceEvidenceLinked
+    section5BFailureToFurnishExtensionDecision
+    section5BFailureToFurnishReg17ExtensionJoin
+    { section5BFailureToFurnishApplicationSource with
+      artifactIdentityInCourtSubmission := 999 } := by
+  simp [Section5BProviderApplicationSourceEvidenceLinked,
+    section5BFailureToFurnishExtensionDecision,
+    section5BFailureToFurnishReg17ExtensionJoin,
+    section5BFailureToFurnishApplicationSource,
+    regulation17ValidExtensionJoin, regulation17ValidProviderApplication,
+    Regulation17FilingJoinCompliant, Regulation17Compliant,
+    Regulation17FilingIdentityLinked]
+
+example : ¬ Section5BProviderOutcomeSourceEvidenceLinked
+    section5BFailureToFurnishReg19ExtensionServiceJoin
+    { section5BFailureToFurnishOutcomeSource with
+      serviceReturnEventIdentity := 999 } := by
+  simp [Section5BProviderOutcomeSourceEvidenceLinked,
+    section5BFailureToFurnishReg19ExtensionServiceJoin,
+    section5BFailureToFurnishReg17ExtensionJoin,
+    section5BFailureToFurnishOutcomeSource,
+    regulation19To32ValidInPersonJoin, regulation19ValidProviderOutcome,
+    regulation17ValidExtensionJoin, regulation17ValidProviderApplication,
+    Regulation17FilingJoinCompliant, Regulation17Compliant,
+    Regulation17FilingIdentityLinked, regulation15ClerkHandAuthority,
+    Regulation32Compliant, Regulation32AuthorityCompliant,
+    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
+    IsRegulation32HandServiceActor, regulation11To32ValidInPersonJoin]
+
 def section5BFailureToFurnishExtensionApplicationDecisionSourceFixture :
     Section5BFailureToFurnishApplicationDecisionSourceLink :=
   { base := section5BFailureToFurnishExtensionBaseFixture
