@@ -14103,109 +14103,6 @@ example : ¬ Regulation32NonServiceRoutingCompliant
 
 
 
-/-! The Regulation 32(1) special hand-service list and 32(7) return-filer
-list are deliberately different statutory actor sets. -/
-
-/-- A peace officer is permitted for the special hand-service documents,
-but is not one of the three return filers enumerated in subregulation (7). -/
-example : ¬ Regulation32ReturnCompliant
-    { regulation29ValidServiceReturn with returnFiler := .peaceOfficer } := by
-  simp [Regulation32ReturnCompliant, IsRegulation32ReturnFiler,
-    regulation29ValidServiceReturn]
-
-/-- A SAPS member may file the Regulation 32(7) return without thereby
-becoming an actor in the Regulation 32(1) special hand-service list. -/
-example : Regulation32ReturnCompliant
-    { regulation29ValidServiceReturn with returnFiler := .sapsMember } := by
-  simp [Regulation32ReturnCompliant, IsRegulation32ReturnFiler,
-    regulation29ValidServiceReturn]
-
-/-- Regulation 32(13)(a) assigns the failed hand-service re-routing step
-to a member of SAPS or a sheriff, not a peace officer generally. -/
-example : ¬ Regulation32NonServiceRoutingCompliant
-    { regulation32NonServiceRoutingFixture with
-      failedHandServiceActor := .peaceOfficer } := by
-  simp [Regulation32NonServiceRoutingCompliant,
-    regulation32NonServiceRoutingFixture]
-
-
-
-
-/-- A sheriff is a valid return filer under Regulation 32(7). -/
-example : Regulation32ReturnCompliant
-    { regulation29ValidServiceReturn with returnFiler := .sheriff } := by
-  simp [Regulation32ReturnCompliant, IsRegulation32ReturnFiler,
-    regulation29ValidServiceReturn]
-
-/-- An otherwise-authorised actor is not automatically a Regulation 32(7)
-return filer. -/
-example : ¬ Regulation32ReturnCompliant
-    { regulation29ValidServiceReturn with
-      returnFiler := .otherActorAuthorisedByActOrRegulations } := by
-  simp [Regulation32ReturnCompliant, IsRegulation32ReturnFiler,
-    regulation29ValidServiceReturn]
-
-/-- A member of SAPS is a permitted Regulation 32(13)(a) re-routing actor. -/
-example : Regulation32NonServiceRoutingCompliant
-    { regulation32NonServiceRoutingFixture with
-      failedHandServiceActor := .sapsMember } := by
-  simp [Regulation32NonServiceRoutingCompliant,
-    regulation32NonServiceRoutingFixture]
-
-
-
-
-/-- Delivery evidence must belong to the service event whose transmission
-it proves. -/
-example : ¬ Regulation32ElectronicServiceEventCompliant
-    { regulation32ElectronicServiceEventFixture with
-      deliveryEvidenceServiceEventIdentity := 131 } := by
-  simp [Regulation32ElectronicServiceEventCompliant,
-    regulation32ElectronicServiceEventFixture]
-
-/-- The return of service must identify the same service event. -/
-example : ¬ Regulation32ElectronicServiceEventCompliant
-    { regulation32ElectronicServiceEventFixture with
-      returnServiceEventIdentity := 137 } := by
-  simp [Regulation32ElectronicServiceEventCompliant,
-    regulation32ElectronicServiceEventFixture]
-
-/-- The delivery proof must be attached to the specific return, not merely
-to some return record. -/
-example : ¬ Regulation32ElectronicServiceEventCompliant
-    { regulation32ElectronicServiceEventFixture with
-      proofAttachedToReturnIdentity := some 138 } := by
-  simp [Regulation32ElectronicServiceEventCompliant,
-    regulation32ElectronicServiceEventFixture]
-
-
-
-
-/-- The non-service return must refer to the originating service attempt. -/
-example : ¬ Regulation32NonServiceRoutingCompliant
-    { regulation32NonServiceRoutingFixture with
-      returnServiceEventIdentity := 147 } := by
-  simp [Regulation32NonServiceRoutingCompliant,
-    regulation32NonServiceRoutingFixture]
-
-
-
-
-/-- A server's typed actor and SAPS-membership flag cannot contradict each
-other. -/
-example : ¬ Regulation32PoliceAssistanceCompliant
-    { regulation32PoliceAssistanceFixture with
-      serverActor := .sapsMember
-      serverIsSapsMember := False } := by
-  simp [Regulation32PoliceAssistanceCompliant,
-    regulation32PoliceAssistanceFixture, IsRegulation32HandServiceActor]
-
-example : ¬ Regulation32PoliceAssistanceCompliant
-    { regulation32PoliceAssistanceFixture with
-      serverIsSapsMember := True } := by
-  simp [Regulation32PoliceAssistanceCompliant,
-    regulation32PoliceAssistanceFixture, IsRegulation32HandServiceActor]
-
 
 end DomesticViolenceAct
 
@@ -40157,5 +40054,111 @@ example : (ProviderInformationDeadline.mk 7 true 2).Valid := by
 
 example : ¬ (ProviderInformationDeadline.mk 8 true 2).Valid := by
   simp [ProviderInformationDeadline.Valid]
+
+
+/-! The Regulation 32(1) special hand-service list and 32(7) return-filer
+list are deliberately different statutory actor sets. -/
+
+/-- A peace officer is permitted for the special hand-service documents,
+but is not one of the three return filers enumerated in subregulation (7). -/
+example : ¬ Regulation32ReturnCompliant
+    { regulation29ValidServiceReturn with returnFiler := .peaceOfficer } := by
+  simp [Regulation32ReturnCompliant, IsRegulation32ReturnFiler,
+    regulation29ValidServiceReturn]
+
+/-- A SAPS member may file the Regulation 32(7) return without thereby
+becoming an actor in the Regulation 32(1) special hand-service list. -/
+example : Regulation32ReturnCompliant
+    { regulation29ValidServiceReturn with returnFiler := .sapsMember } := by
+  simp [Regulation32ReturnCompliant, IsRegulation32ReturnFiler,
+    regulation29ValidServiceReturn]
+
+/-- Regulation 32(13)(a) assigns the failed hand-service re-routing step
+to a member of SAPS or a sheriff, not a peace officer generally. -/
+example : ¬ Regulation32NonServiceRoutingCompliant
+    { regulation32NonServiceRoutingFixture with
+      failedHandServiceActor := .peaceOfficer } := by
+  simp [Regulation32NonServiceRoutingCompliant,
+    regulation32NonServiceRoutingFixture]
+
+
+
+
+/-- A sheriff is a valid return filer under Regulation 32(7). -/
+example : Regulation32ReturnCompliant
+    { regulation29ValidServiceReturn with returnFiler := .sheriff } := by
+  simp [Regulation32ReturnCompliant, IsRegulation32ReturnFiler,
+    regulation29ValidServiceReturn]
+
+/-- An otherwise-authorised actor is not automatically a Regulation 32(7)
+return filer. -/
+example : ¬ Regulation32ReturnCompliant
+    { regulation29ValidServiceReturn with
+      returnFiler := .otherActorAuthorisedByActOrRegulations } := by
+  simp [Regulation32ReturnCompliant, IsRegulation32ReturnFiler,
+    regulation29ValidServiceReturn]
+
+/-- A member of SAPS is a permitted Regulation 32(13)(a) re-routing actor. -/
+example : Regulation32NonServiceRoutingCompliant
+    { regulation32NonServiceRoutingFixture with
+      failedHandServiceActor := .sapsMember } := by
+  simp [Regulation32NonServiceRoutingCompliant,
+    regulation32NonServiceRoutingFixture]
+
+
+
+
+/-- Delivery evidence must belong to the service event whose transmission
+it proves. -/
+example : ¬ Regulation32ElectronicServiceEventCompliant
+    { regulation32ElectronicServiceEventFixture with
+      deliveryEvidenceServiceEventIdentity := 131 } := by
+  simp [Regulation32ElectronicServiceEventCompliant,
+    regulation32ElectronicServiceEventFixture]
+
+/-- The return of service must identify the same service event. -/
+example : ¬ Regulation32ElectronicServiceEventCompliant
+    { regulation32ElectronicServiceEventFixture with
+      returnServiceEventIdentity := 137 } := by
+  simp [Regulation32ElectronicServiceEventCompliant,
+    regulation32ElectronicServiceEventFixture]
+
+/-- The delivery proof must be attached to the specific return, not merely
+to some return record. -/
+example : ¬ Regulation32ElectronicServiceEventCompliant
+    { regulation32ElectronicServiceEventFixture with
+      proofAttachedToReturnIdentity := some 138 } := by
+  simp [Regulation32ElectronicServiceEventCompliant,
+    regulation32ElectronicServiceEventFixture]
+
+
+
+
+/-- The non-service return must refer to the originating service attempt. -/
+example : ¬ Regulation32NonServiceRoutingCompliant
+    { regulation32NonServiceRoutingFixture with
+      returnServiceEventIdentity := 147 } := by
+  simp [Regulation32NonServiceRoutingCompliant,
+    regulation32NonServiceRoutingFixture]
+
+
+
+
+/-- A server's typed actor and SAPS-membership flag cannot contradict each
+other. -/
+example : ¬ Regulation32PoliceAssistanceCompliant
+    { regulation32PoliceAssistanceFixture with
+      serverActor := .sapsMember
+      serverIsSapsMember := False } := by
+  simp [Regulation32PoliceAssistanceCompliant,
+    regulation32PoliceAssistanceFixture, IsRegulation32HandServiceActor]
+
+example : ¬ Regulation32PoliceAssistanceCompliant
+    { regulation32PoliceAssistanceFixture with
+      serverIsSapsMember := True } := by
+  simp [Regulation32PoliceAssistanceCompliant,
+    regulation32PoliceAssistanceFixture, IsRegulation32HandServiceActor]
+
+
 
 end DomesticViolenceAct
