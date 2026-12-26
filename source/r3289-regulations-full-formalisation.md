@@ -419,3 +419,8 @@ Form 35 now has a typed field-level record for the complainant/respondent partic
 ### Regulation 29 — positive identity integrity
 
 The Form 37 notification workflow now requires positive canonical identities for the case, complainant, respondent, final order, station commander, police station, respondent-area basis, National Commissioner, clerk and Form 37, while retaining all cross-record equality joins. Regressions reject mutually consistent zero case and station-commander identities. Exact-head CI pending.
+
+
+### Regulations 30–31 — positive identity integrity
+
+The Form 38 application and Form 39 notice workflow now reject zero-valued canonical identities even where duplicated records agree. Positive checks cover case, application, applicant, complainant, respondent, existing protection order and other party in Regulation 30, and case, application, parties, applicant, existing order, Form 39 and clerk in Regulation 31. Existing role-specific party joins and forwarding continuity remain. Exact-head CI pending.
