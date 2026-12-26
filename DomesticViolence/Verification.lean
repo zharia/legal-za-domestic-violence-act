@@ -34865,6 +34865,8 @@ def regulation23ValidRespondentAlternativeService : Regulation23AlternativeServi
       returnEventIdentity := 2303
       finalOrderIdentityInOrder := 230
       finalOrderIdentityInAlternativeRequest := 230
+      warrantIdentityInWarrantRecord := none
+      warrantIdentityInAlternativeRequest := none
       caseReferenceInOrder := "DVA-23-001"
       caseReferenceInReturn := "DVA-23-001"
       intendedRecipientIdentityInOrder := 200
@@ -34906,6 +34908,8 @@ def regulation23ValidComplainantAlternativeService : Regulation23AlternativeServ
       }
       identityLink := {
         regulation23ValidRespondentAlternativeService.identityLink with
+        warrantIdentityInWarrantRecord := some 2301
+        warrantIdentityInAlternativeRequest := some 2301
         intendedRecipientIdentityInOrder := 100
         intendedRecipientIdentityInReturn := 100
         intendedRecipientIdentityInForm41 := 100
@@ -34920,6 +34924,44 @@ def regulation23ValidComplainantAlternativeService : Regulation23AlternativeServ
 
 example : Regulation23AlternativeServiceJoinCompliant
     regulation23ValidComplainantAlternativeService := by
+  simp [Regulation23AlternativeServiceJoinCompliant,
+    Regulation23AlternativeServiceIdentityLinked,
+    Regulation23Compliant, Regulation32ReturnCompliant,
+    Regulation32NonServiceCompliant, LikelihoodAssessment.ServiceRequesterDetermined,
+    IsRegulation32HandServiceActor,
+    regulation23ValidComplainantAlternativeService,
+    regulation23ValidRespondentAlternativeService,
+    regulation23ValidAlternativeNonServiceReturn,
+    regulation23ValidAlternativeNonServiceFacts,
+    regulation23ValidInterimOrder, regulation11To32ValidInPersonJoin]
+
+/-- A complainant alternative-service request must carry the same
+positive warrant identity as the original warrant in the service bundle. -/
+example : ¬ Regulation23AlternativeServiceJoinCompliant
+    { regulation23ValidComplainantAlternativeService with
+      identityLink := {
+        regulation23ValidComplainantAlternativeService.identityLink with
+        warrantIdentityInAlternativeRequest := some 2302
+      } } := by
+  simp [Regulation23AlternativeServiceJoinCompliant,
+    Regulation23AlternativeServiceIdentityLinked,
+    Regulation23Compliant, Regulation32ReturnCompliant,
+    Regulation32NonServiceCompliant, LikelihoodAssessment.ServiceRequesterDetermined,
+    IsRegulation32HandServiceActor,
+    regulation23ValidComplainantAlternativeService,
+    regulation23ValidRespondentAlternativeService,
+    regulation23ValidAlternativeNonServiceReturn,
+    regulation23ValidAlternativeNonServiceFacts,
+    regulation23ValidInterimOrder, regulation11To32ValidInPersonJoin]
+
+/-- The complainant alternative-service path cannot omit the warrant
+identity from the Form 41/request bundle. -/
+example : ¬ Regulation23AlternativeServiceJoinCompliant
+    { regulation23ValidComplainantAlternativeService with
+      identityLink := {
+        regulation23ValidComplainantAlternativeService.identityLink with
+        warrantIdentityInAlternativeRequest := none
+      } } := by
   simp [Regulation23AlternativeServiceJoinCompliant,
     Regulation23AlternativeServiceIdentityLinked,
     Regulation23Compliant, Regulation32ReturnCompliant,
