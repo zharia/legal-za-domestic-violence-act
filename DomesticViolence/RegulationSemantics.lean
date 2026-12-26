@@ -7633,6 +7633,7 @@ branch. -/
 structure Regulation32NonServiceRoutingEvent where
   serviceEventIdentity : Nat
   returnEventIdentity : Nat
+  form40Event : Regulation32Form40EventLink
   returnServiceEventIdentity : Nat
   clerkIdentity : Nat
   personRequiringServiceIdentity : Nat
@@ -7655,8 +7656,13 @@ structure Regulation32NonServiceRoutingEvent where
 
 def Regulation32NonServiceRoutingCompliant
     (n : Regulation32NonServiceRoutingEvent) : Prop :=
+  Regulation32Form40EventLinkedCompliant n.form40Event ∧
+  n.form40Event.form.nonServiceDeclared ∧
+  n.form40Event.returnFiler = n.failedHandServiceActor ∧
   0 < n.serviceEventIdentity ∧
+  n.serviceEventIdentity = n.form40Event.serviceEventIdentity ∧
   0 < n.returnEventIdentity ∧
+  n.returnEventIdentity = n.form40Event.returnEventIdentity ∧
   n.returnServiceEventIdentity = n.serviceEventIdentity ∧
   0 < n.clerkIdentity ∧
   0 < n.personRequiringServiceIdentity ∧
@@ -7668,9 +7674,13 @@ def Regulation32NonServiceRoutingCompliant
        n.returnReceivedByClerk ∧
        n.clerkContactsPersonRequiringServiceForNewDetails ∧
        (n.newDetailsObtained →
-         (n.newServiceAreaIdentity.isSome = true ∧
+         ((match n.newServiceAreaIdentity with
+           | some area => 0 < area
+           | none => False) ∧
           n.newServiceAreaDestination.isSome = true ∧
-          n.amendedDocumentIdentity.isSome = true ∧
+          (match n.amendedDocumentIdentity with
+           | some document => 0 < document
+           | none => False) ∧
           n.clerkSignsNextToAmendment ∧
           n.clerkSendsDocumentToCorrectArea)))) ∧
   (n.personCannotBeServedByAnyPermittedMeans →
