@@ -5385,9 +5385,6 @@ def Regulation23AlternativeServiceSourceEvidenceLinked
   source.form42ArtifactMatchesCourtRecord ∧
   source.requesterNotificationArtifactMatchesRecord
 
-/-- A Regulation 24 party-specific service event. Form 31 is present
-when the interim order is extended or discharged; Form 32 is present only
-when the return date is extended. -/
 /-- Cross-regulation continuity between Regulation 23(3)(b)'s
 complainant service bundle and Regulation 25's same warrant/order issue,
 repository capture and police-station submission. The source records are
@@ -5417,6 +5414,9 @@ def Regulation23To25WarrantContinuityCompliant
   j.warrantIssue.identityLink.caseReference =
     j.regulation25WarrantSource.caseReference
 
+/-- A Regulation 24 party-specific service event. Form 31 is present
+when the interim order is extended or discharged; Form 32 is present only
+when the return date is extended. -/
 inductive Regulation24ServiceRecipient
   | complainant
   | respondent
