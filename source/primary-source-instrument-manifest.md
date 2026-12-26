@@ -1,6 +1,6 @@
 # Primary-source instrument manifest — Domestic Violence Act 116 of 1998
 
-**Review date:** 24 December 2026  
+**Review date:** 26 December 2026  
 **Checklist anchors:** A1 (source authority), A2 (commencement chronology)  
 **Purpose:** inventory the enactment and every identified instrument that changes the principal Act, together with the commencement instruments needed to establish effective dates. This is a source-control manifest, not a claim that every page has been visually collated or every Gazette in the Republic has been exhaustively searched.
 
@@ -44,7 +44,7 @@ The Justice Department consolidation of Act 116/1998 states that it is updated t
 
 ## 5. Reconciliation state and explicit limits
 
-- The five amending Acts currently identified by the South African Government Act page are listed above. The bounded 20 Dec 2026 currency review located no additional principal-Act amending Act. This is not proof that no unindexed instrument exists.
+- The five amending Acts currently identified by the South African Government Act page are listed above. The bounded 26 Dec 2026 refresh of the Government and Justice indexes located no additional principal-Act amending Act. The 2025 Form 6 and 2026 regulation 1(1) changes are delegated-instrument amendments, not principal-Act amendments. This is not proof that no unindexed instrument exists.
 - The official Act consolidation's update boundary (14 Apr 2023) and the SAFLII comparison boundary (3 Apr 2024) are recorded separately.
 - A1 remains open: the 35-component crosswalk links current provisions to their source operations, version intervals and existing collation records. Remaining work is to resolve U-053, finish the nested B1 unit hierarchy, complete the bounded official-source currency check and disposition any specific uncovered retained fragment or ambiguity. No blanket character-by-character comparison of every paragraph or fresh image inspection of every page is required.
 - A2 source chronology/interval-index deliverable is **complete within the bounded five-amending-Act corpus**. `source/dva-provision-version-interval-register.md` supersedes the selected 17-link executable subset as the documentary source-of-truth inventory, enumerates original/inserted/substituted/retained DVA units, assigns effective intervals and records identified transition/savings dispositions. Case-specific temporal application questions and any later-discovered instrument remain expressly reserved; this is not a universal Gazette-search certification or legal opinion.
