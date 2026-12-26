@@ -30100,7 +30100,55 @@ example : ¬ Regulation17FilingJoinCompliant regulation17WrongDirectionIdentity 
 /-! ## Regulations 18–19 court-identified clerk service and provider evidence -/
 
 def regulation18ValidAdditionalEvidence : Regulation18AdditionalEvidence :=
-  { requestCorrespondsSubstantiallyWithForm20 := True
+  { form20Content := {
+      requestIdentity := 2001
+      applicationIdentity := 1901
+      directionIdentity := 1701
+      providerIdentity := 501
+      requestedRelief := .extension
+      cancellationGround := none
+      magistrateCourtFaxRecorded := True
+      magistrateCourtEmailRecorded := True
+      magistrateCourtPhoneRecorded := True
+      additionalEvidenceParticularsRecorded := True
+      directedClerkIdentity := 77
+      directedClerkIsClerkOfCourt := True
+      providerServiceFaxOrEmailRecorded := True
+      affidavitDeadlineDateSerial := 120
+      affidavitDeadlineMinuteOfDay := 720
+      confidentialMarking := True
+      magistrateSignatureRecorded := True
+      magistrateDateRecorded := True
+      clerkFaxTelephoneCellularEmailAndPhysicalAddressRecorded := True
+      clerkSignatureRecorded := True
+      clerkPersalNumberRecorded := True
+      clerkDateRecorded := True
+    }
+    form21Content := {
+      affidavitIdentity := 2101
+      requestIdentity := 2001
+      applicationIdentity := 1901
+      directionIdentity := 1701
+      providerIdentity := 501
+      deponentIdentity := 502
+      clerkIdentity := 77
+      clerkNameAndFaxEmailRecorded := True
+      designatedPersonAndProviderContactDetailsRecorded := True
+      deponentNameIdentityDesignationProviderAndAddressRecorded := True
+      responseToRequestedEvidenceRecorded := True
+      declarationSignatureRecorded := True
+      declarationDateRecorded := True
+      deponentUnderstandsDeclarationAnswerRecorded := True
+      oathObjectionAnswerRecorded := True
+      oathConscienceAnswerRecorded := True
+      commissionerAcknowledgesUnderstanding := True
+      signaturePlacedInCommissionerPresence := True
+      oathOrAffirmationAdministered := True
+      commissionerOfOathsIdentity := 504
+      commissionerFullNameDesignationAreaAndWorkAddressRecorded := True
+      confidentialMarking := True
+    }
+    requestCorrespondsSubstantiallyWithForm20 := True
     requestRelief := .extension
     requestMarkedConfidential := True
     requestIdentifiesApplicationAndDirection := True
