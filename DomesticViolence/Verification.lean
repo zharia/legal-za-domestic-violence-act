@@ -13406,6 +13406,86 @@ example : Regulation24Subreg45CaptureTimingCompliant
       form41RelevantInformationRecordedInRepository := False } := by
   simp [Regulation24Subreg45CaptureTimingCompliant]
 
+
+/-! Regulation 32 / Form 40: prescribed-field and service-event regressions. -/
+
+def regulation32Form40Fixture : Regulation32Form40 :=
+  { applicationNumber := 1
+    directionNumberRecorded := True
+    handServiceDeclared := True
+    electronicSendingDeclared := False
+    nonServiceDeclared := False
+    dateAndTimeRecorded := True
+    physicalServiceAddressRecorded := True
+    faxOrEmailDestinationRecorded := True
+    socialMediaDestinationRecorded := True
+    addressedPersonOrOrganisationRecorded := True
+    serverFullNameRecorded := True
+    serverIdentityNumberRecorded := True
+    serverDesignationRecorded := True
+    serverEmployerRecorded := True
+    serverEmployerAddressRecorded := True
+    handDocumentDescriptionRecorded := True
+    handDocumentReferenceRecorded := True
+    handDocumentDateRecorded := True
+    handRecipientNameRecorded := True
+    handRecipientAddressRecorded := True
+    respondentRefusalOccurred := False
+    refusalDispositionRecorded := True
+    electronicDocumentDescriptionRecorded := True
+    electronicDocumentReferenceRecorded := True
+    electronicDocumentDateRecorded := True
+    transmissionVerificationAttached := True
+    nonServiceReasonRecorded := True
+    declarationDateRecorded := True
+    serverSignatureRecorded := True
+    executionDesignationRecorded := True
+    forceOrPersalNumberRecorded := True }
+
+def regulation32Form40EventFixture : Regulation32Form40EventLink :=
+  { serviceEventIdentity := 10
+    returnEventIdentity := 10
+    documentIdentity := 20
+    returnDocumentIdentity := 20
+    intendedRecipientIdentity := 30
+    returnIntendedRecipientIdentity := 30
+    actualRecipientIdentity := some 40
+    form := regulation32Form40Fixture }
+
+example : Regulation32Form40Compliant regulation32Form40Fixture := by
+  decide
+
+example : Regulation32Form40EventLinkedCompliant
+    regulation32Form40EventFixture := by
+  decide
+
+/-- Form 40 must record what was done when the respondent refused the
+hand-served document. -/
+example : ¬ Regulation32Form40Compliant
+    { regulation32Form40Fixture with
+      respondentRefusalOccurred := True
+      refusalDispositionRecorded := False } := by
+  decide
+
+/-- Electronic sending requires the transmission-verification report. -/
+example : ¬ Regulation32Form40Compliant
+    { regulation32Form40Fixture with
+      handServiceDeclared := False
+      electronicSendingDeclared := True
+      transmissionVerificationAttached := False } := by
+  decide
+
+/-- The Form 40 return cannot be detached from its originating service event. -/
+example : ¬ Regulation32Form40EventLinkedCompliant
+    { regulation32Form40EventFixture with returnEventIdentity := 11 } := by
+  decide
+
+/-- The Form 40 return must refer to the same intended recipient. -/
+example : ¬ Regulation32Form40EventLinkedCompliant
+    { regulation32Form40EventFixture with
+      returnIntendedRecipientIdentity := 31 } := by
+  decide
+
 end DomesticViolenceAct
 
 
