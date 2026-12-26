@@ -215,3 +215,8 @@ The electronic-service/Form 40 join does not require the hand-service declaratio
 ### Verification note — SAPS re-routing actor and amended-document capture join
 
 The positive SAPS re-routing fixture now identifies the same SAPS member as both failed hand-service actor and Form 40 return filer. The amended-document capture join's proof dependencies now unfold the linked Form 40 and concrete attempt record, preserving the exact event/document identity requirements. Exact-head CI pending.
+
+
+### Exact-head verification — 26 December 2026
+
+The integrated service/electronic-return/alternative-service and Regulation 33/34/36/37 refinement tranche passed exact-head full CI on `75f7a09b9afb7975fdabc2cb42d36f502dc356f3`, run [51992532375](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51992532375). Lean build, proof-hole scan and executable model inventory all passed. Subsequent documentation-only commits preserve that code state; their own workflow runs are pending.
