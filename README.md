@@ -1870,3 +1870,6 @@ Police-assistance evidence is additionally joined to the originating Form 40 eve
 
 
 **Exact-head verification:** the integrated Regulation 32/33/34/36/37 code tranche passed full CI, including executable model inventory, on [run 51992532375](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51992532375) at commit `75f7a09b9afb7975fdabc2cb42d36f502dc356f3`. Later commits in this sequence update documentation only.
+
+
+**Regulations 25–26 refinement:** warrant event joins now require positive identities for the case, protection order, warrant(s), complainant, chosen police station and issue day, in addition to matching those identities across court, repository, ICMS, police-bundle and notification records. Negative regressions reject zero warrant and case identities. Exact-head CI is pending; see [the completion ledger](docs/COMPLETION_PROGRESS.md).
