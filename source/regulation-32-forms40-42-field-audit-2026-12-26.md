@@ -130,3 +130,8 @@ The return-filing record now identifies each retained artifact rather than relyi
 ## 26 December 2026 — minute-precise Regulation 32(9) deadline
 
 The 24-hour filing limit is now represented at minute resolution, with an inclusive 1,440-minute bound from the service/attempt time. Regressions establish acceptance at the exact boundary, rejection one minute late, and rejection of a filing time preceding service/attempt. This removes the rounding ambiguity inherent in the earlier hour-serial model. Exact-head CI pending.
+
+
+### Regulation 32(9) — filing-clock provenance refinement (26 December 2026)
+
+The minute-resolution 24-hour bound is now tied to the source timestamp carried by the same identity-linked Form 40 service/attempt event. The filing event cannot supply a different start time while retaining the same service-event identity. A negative regression substitutes the filing-side timestamp and requires rejection. The inclusive 1,440-minute bound remains unchanged. “As soon as possible” remains an explicit evaluative proposition: no unsupported numerical grace period or mechanical proxy is introduced. Exact-head verification pending.
