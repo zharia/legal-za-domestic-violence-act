@@ -1759,3 +1759,6 @@ The complete delegated-instrument reconciliation has commenced at Regulation 1. 
 
 
 **Regulation 17 refinement:** Form 19's named deponent is now identity-linked to the person named in the attached provider authorisation, with a negative substitution regression. The Regulation 10 Form 10 expiry-report actor identity refinement is also in CI. Both exact-head statuses are tracked in the [completion ledger](docs/COMPLETION_PROGRESS.md).
+
+
+**Verification update:** the Regulation 10 Form 10 expiry-report actor identity binding and Regulation 17 Form 19 deponent/authorisation identity join passed the complete pinned CI workflow, including executable model inventory, on code head `f8cea664772117df623fa41ec54c8ca9626a371c` (run [51972526029](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51972526029)). The [completion ledger](docs/COMPLETION_PROGRESS.md) records the correction history and next audit target.
