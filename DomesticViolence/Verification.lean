@@ -28212,6 +28212,111 @@ example : ¬ Section4ANoticeServiceIdentityEvidenceLinked
     ReasonableBeliefAssessment.CourtDetermined,
     ReasonableSuspicionAssessment.CourtDetermined]
 
+def section4ATestExpiryReport : Section4AExpiryReportFacts :=
+  { noticePeriodExpired := True
+    submitter := .stationCommander
+    reportFiled := True
+    prescribedInformationIncluded := True
+    filedWithClerkInPrescribedManner := True }
+
+def section4ATestExpiryReportIdentityEvidence :
+    Section4AExpiryReportIdentityEvidence :=
+  { noticeIdentity := 900
+    noticeIdentityInExpiryRecord := 900
+    expiryEventIdentity := 911
+    reportIdentity := 912
+    reportDocumentIdentity := 913
+    reportArtifactIdentity := 914
+    reportIdentityInClerkRecord := 912
+    submitterIdentity := 121
+    stationCommanderIdentity := 121
+    stationCommanderIdentityInDelegationRecord := 121
+    clerkIdentity := 300
+    clerkIdentityInFilingRecord := 300
+    delegationIdentity := none
+    delegationArtifactIdentity := none
+    delegationRecorded := False }
+
+example : Section4AExpiryReportIdentityEvidenceLinked
+    section4ATestNoticeIssuance section4ATestExpiryReport
+    section4ATestNoticeClerkAdministration
+    section4ATestExpiryReportIdentityEvidence := by
+  simp [Section4AExpiryReportIdentityEvidenceLinked,
+    Section4AExpiryReportDuty, Section4AClerkAdministrationCompliant,
+    IsDvaClerkOfCourt, section4ATestNoticeIssuance,
+    section4ATestExpiryReport, section4ATestNoticeClerkAdministration,
+    section4ATestExpiryReportIdentityEvidence,
+    ReasonableBeliefAssessment.CourtDetermined,
+    ReasonableSuspicionAssessment.CourtDetermined]
+
+/-- The expiry report must refer to the same issued monitoring notice. -/
+example : ¬ Section4AExpiryReportIdentityEvidenceLinked
+    section4ATestNoticeIssuance section4ATestExpiryReport
+    section4ATestNoticeClerkAdministration
+    { section4ATestExpiryReportIdentityEvidence with
+      noticeIdentityInExpiryRecord := 999 } := by
+  simp [Section4AExpiryReportIdentityEvidenceLinked,
+    Section4AExpiryReportDuty, Section4AClerkAdministrationCompliant,
+    IsDvaClerkOfCourt, section4ATestNoticeIssuance,
+    section4ATestExpiryReport, section4ATestNoticeClerkAdministration,
+    section4ATestExpiryReportIdentityEvidence,
+    ReasonableBeliefAssessment.CourtDetermined,
+    ReasonableSuspicionAssessment.CourtDetermined]
+
+/-- The filing clerk identity must match the clerk recorded on the case. -/
+example : ¬ Section4AExpiryReportIdentityEvidenceLinked
+    section4ATestNoticeIssuance section4ATestExpiryReport
+    section4ATestNoticeClerkAdministration
+    { section4ATestExpiryReportIdentityEvidence with
+      clerkIdentityInFilingRecord := 301 } := by
+  simp [Section4AExpiryReportIdentityEvidenceLinked,
+    Section4AExpiryReportDuty, Section4AClerkAdministrationCompliant,
+    IsDvaClerkOfCourt, section4ATestNoticeIssuance,
+    section4ATestExpiryReport, section4ATestNoticeClerkAdministration,
+    section4ATestExpiryReportIdentityEvidence,
+    ReasonableBeliefAssessment.CourtDetermined,
+    ReasonableSuspicionAssessment.CourtDetermined]
+
+def section4ATestDelegateExpiryReport : Section4AExpiryReportFacts :=
+  { section4ATestExpiryReport with submitter := .stationCommanderDelegate }
+
+def section4ATestDelegateExpiryReportEvidence :
+    Section4AExpiryReportIdentityEvidence :=
+  { section4ATestExpiryReportIdentityEvidence with
+    submitterIdentity := 122
+    delegationIdentity := some 915
+    delegationArtifactIdentity := some 916
+    delegationRecorded := True }
+
+example : Section4AExpiryReportIdentityEvidenceLinked
+    section4ATestNoticeIssuance section4ATestDelegateExpiryReport
+    section4ATestNoticeClerkAdministration
+    section4ATestDelegateExpiryReportEvidence := by
+  simp [Section4AExpiryReportIdentityEvidenceLinked,
+    Section4AExpiryReportDuty, Section4AClerkAdministrationCompliant,
+    IsDvaClerkOfCourt, section4ATestNoticeIssuance,
+    section4ATestDelegateExpiryReport,
+    section4ATestNoticeClerkAdministration,
+    section4ATestDelegateExpiryReportEvidence,
+    ReasonableBeliefAssessment.CourtDetermined,
+    ReasonableSuspicionAssessment.CourtDetermined]
+
+/-- A delegate cannot be accepted without a separately identified
+delegation artifact. -/
+example : ¬ Section4AExpiryReportIdentityEvidenceLinked
+    section4ATestNoticeIssuance section4ATestDelegateExpiryReport
+    section4ATestNoticeClerkAdministration
+    { section4ATestDelegateExpiryReportEvidence with
+      delegationArtifactIdentity := none } := by
+  simp [Section4AExpiryReportIdentityEvidenceLinked,
+    Section4AExpiryReportDuty, Section4AClerkAdministrationCompliant,
+    IsDvaClerkOfCourt, section4ATestNoticeIssuance,
+    section4ATestDelegateExpiryReport,
+    section4ATestNoticeClerkAdministration,
+    section4ATestDelegateExpiryReportEvidence,
+    ReasonableBeliefAssessment.CourtDetermined,
+    ReasonableSuspicionAssessment.CourtDetermined]
+
 /-! ## Section 4A(10): same qualified SAPS member across notice and execution -/
 
 def section4ATestExecutionContinuity : Section4AExecutionMemberContinuityLink :=
