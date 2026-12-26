@@ -1903,3 +1903,8 @@ Police-assistance evidence is additionally joined to the originating Form 40 eve
 
 
 **Regulation 24 source-provenance integrity:** party-service and alternative-service source packets now require positive canonical case/event/party/request/order identities and nonempty case references; optional Form 31/Form 32 identifiers must be positive when present. Negative regressions reject matching zero identities and empty references. Full exact-head CI pending.
+
+
+### Regression syntax correction — 26 December 2026
+
+The first zero-identity regression commit failed Lean parsing because Lean record-update fields require comma separators. The predicates themselves compiled successfully in the preceding semantic commit; the verification fixtures have now been corrected with explicit separators. The failed run is retained in Actions history (52000302983); corrected exact-head CI pending.
