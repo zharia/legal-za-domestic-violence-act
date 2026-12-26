@@ -1980,3 +1980,10 @@ Regulation 22 Form 28/State-payment source provenance is accepted by exact-head 
 Regulation 21's list/version, publication, distribution and conditional provider-change evidence is implemented. Website ownership correspondence passed 51867081738. The final archived-capture-to-exact-website identity refinement is awaiting exact-head verification in 51867286177; acceptance remains open until that run passes.
 
 The next Act-level documentary target is s 5B(11)(a): direction, service, transmission, provider response and explicit distinctions between attempted transmission, delivery and reading.
+
+
+### U-028 — Regulation 21–22 source provenance and s 5B(11)(a) extension chain
+
+Regulation 21 source provenance is accepted by exact-head full CI `51867081738` and `51867286177`, including website ownership, archived capture identity, provider-list publication, Justice DG distribution and conditional provider-change notice. Regulation 22 Form 28/State-payment/refund provenance is accepted by `51866879550` and `51866913659`.
+
+The bounded s 5B(11)(a) Form 16/Regulation 32/Form 18 source packet and response-time/calendar layer passed `51853434677` and `51854827630`. A positive Form 19/Form 22 extension source join is integrated and included in the full repository pass `51867286177`. New negative Form 19 artifact and Form 22 service-return-event substitutions await exact-head CI `eb1111f449f33273ebcd33ce95289b28c71fa2a8`. Remaining scenario coverage: refused extension, granted cancellation and refused cancellation.
