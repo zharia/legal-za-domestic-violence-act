@@ -29,3 +29,8 @@ Negative regressions reject:
 The model does not itself decide whether a real-world prior act could legally have been done under a corresponding new provision. That is a source-and-fact classification requiring legal analysis. The model enforces the consequence once that classification is supplied.
 
 Exact-head pinned Lean CI, including executable model inventory, is pending. This is a bounded transitional-rule refinement, not closure of A1 or the DVA as a whole.
+
+
+### Regulation 36 proof-structure correction — 27 December 2026
+
+The first negative-branch edit had a mismatched grouping boundary in the nested implication. The branch conditions have been factored into the named `Regulation36CorrespondenceCompliant` predicate, preserving the positive and negative semantics while making the proof obligation explicit. The syntax-failure run 52018235485 remains in Actions history. Corrected semantics head `527d3b96ace43aba00fcb45b2877d720ed5621de` passed the pinned Lean build; executable model inventory is still running in run 52018518010. The subsequent verification-file unfolding update is being checked separately.
