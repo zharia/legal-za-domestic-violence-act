@@ -13674,6 +13674,48 @@ example : ¬ Regulation32ReturnFilingEventLinkedCompliant
     regulation32EmailFilingFixture, regulation32HandFilingFixture]
 
 
+
+/-! Regulation 32(17): amended-document capture and repository listing. -/
+
+def regulation32AmendedDocumentFixture : Regulation32AmendedDocumentEvent :=
+  { serviceEventIdentity := 120
+    amendedDocumentIdentity := 121
+    amendedDocumentExists := True
+    amendedDocumentListedInRegulation9 := False
+    amendedDocumentCaptured := True
+    icmsInformationUpdated := True
+    repositoryInformationUpdated := True
+    listedDocumentCapturedInIntegratedRepository := False }
+
+example : Regulation32AmendedDocumentEventCompliant
+    regulation32AmendedDocumentFixture := by
+  simp [Regulation32AmendedDocumentEventCompliant,
+    regulation32AmendedDocumentFixture]
+
+example : Regulation32AmendedDocumentEventCompliant
+    { regulation32AmendedDocumentFixture with
+      amendedDocumentListedInRegulation9 := True
+      listedDocumentCapturedInIntegratedRepository := True } := by
+  simp [Regulation32AmendedDocumentEventCompliant,
+    regulation32AmendedDocumentFixture]
+
+/-- Every amended document updates the repository information, even where
+the document is not one of the Regulation 9(1) listed documents. -/
+example : ¬ Regulation32AmendedDocumentEventCompliant
+    { regulation32AmendedDocumentFixture with
+      repositoryInformationUpdated := False } := by
+  simp [Regulation32AmendedDocumentEventCompliant,
+    regulation32AmendedDocumentFixture]
+
+/-- A Regulation 9(1)-listed amended document must itself be captured in the
+integrated electronic repository. -/
+example : ¬ Regulation32AmendedDocumentEventCompliant
+    { regulation32AmendedDocumentFixture with
+      amendedDocumentListedInRegulation9 := True
+      listedDocumentCapturedInIntegratedRepository := False } := by
+  simp [Regulation32AmendedDocumentEventCompliant,
+    regulation32AmendedDocumentFixture]
+
 end DomesticViolenceAct
 
 
