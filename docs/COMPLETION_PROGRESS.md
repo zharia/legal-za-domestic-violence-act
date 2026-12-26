@@ -8355,3 +8355,8 @@ The Form 42 execution-field correction passed the complete workflow on commit `8
 ### Form 40 server identity continuity — 26 December 2026
 
 Extended the Form 40 return-filer join beyond the actor category. The Form 40 now carries a positive typed server identity value, and the event link carries the return-filer identity; compliance requires these values to match. Added a negative regression for a Form 40 whose server identity differs from the filer identity. The existing required identity-number field remains, so the value and the presence of the prescribed field are both represented. Commits: `50e30f71b6935e38da2b04da87f3255354ecb55d`, `4817b2c075ee1c72395b214cda3ad7b49848b62a`. Exact-head CI pending.
+
+
+### Exact-head CI success — Form 40 return-filer actor join — 26 December 2026
+
+The Form 40 event's typed return-filer category passed the full workflow on commit `d73bf59e7c32c779edd9c0c35d818d5d9c9008ca`: [run 51979708883](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51979708883). All stages passed, including model inventory. The event rejects a peace officer as a 32(7) return filer and accepts a SAPS member, while the separate 32(1) hand-service actor whitelist remains unchanged. The subsequent numeric server-identity continuity refinement is a separate pending increment.
