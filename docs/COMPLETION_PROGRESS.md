@@ -8340,3 +8340,8 @@ A source-to-form check found that the typed Form 42 record called its execution 
 ### Exact-head CI success — Form 41 two-branch request semantics — 26 December 2026
 
 The Form 41 request model now correctly accepts either a specific proposed manner with reasons for likely success, or a request that the court determine the appropriate manner. Both branches and the negative incomplete-request cases passed the complete workflow on commit `b1f51a73a239a1d4c9ab6bba6e2871a556990766`: [run 51979133830](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51979133830). All stages passed, including model inventory. The subsequent Form 42 signature-field correction is a separate increment and remains pending exact-head CI.
+
+
+### Form 40 filer-to-actor join — Regulation 32(7) — 26 December 2026
+
+The Form 40 field-level model recorded the server's name, identity number, designation, employer and Force/Persal number, while the shared service-return model separately enforced the Regulation 32(7) filer set. The Form 40 event join did not yet connect those representations. Added a typed `returnFiler` to `Regulation32Form40EventLink` and require it to be a clerk, SAPS member or sheriff. Added a negative peace-officer regression and a positive SAPS-member regression. This prevents a Form 40 event from bypassing the return-filer whitelist simply because its fields are individually complete. Commits: `fa7baa17dc08850d019cfb2c9cfaab292bcfb3b0`, `d73bf59e7c32c779edd9c0c35d818d5d9c9008ca`. Exact-head CI pending.
