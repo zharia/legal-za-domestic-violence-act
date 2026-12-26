@@ -48,6 +48,12 @@ Regulation 1 is now explicitly represented rather than being omitted from the su
 DomesticViolence/RegulationSemantics.lean contains the typed rules and positive/negative regressions are in DomesticViolence/Verification.lean. The module is imported by the public aggregate DomesticViolence.lean. The exact-code CI result is recorded in the completion progress ledger once the aggregate build and model inventory pass.
 
 
+## Regulation 3 — actor and recipient refinement (26 December 2026)
+
+A source-to-model pass against R.3289, regulation 3(1)(a)–(h), identified that the existing explanation predicate represented the content and conditional steps but did not explicitly encode the SAPS-member actor or the alternative explanation recipient. The model now records the responsible actor identity and SAPS qualification, and distinguishes an explanation to the complainant from one to a person acting on the complainant's behalf. The representative route requires a distinct recipient identity; the subsequent notice handover, reading, website direction and inquiries remain directed to the complainant as the regulation specifies. All duties remain conditional on reasonable possibility. Positive and negative regressions cover both recipient routes, identity mismatch, non-SAPS actor, missing identity and omitted statutory content.
+
+Source-unit record: `source/regulation-3-actor-recipient-reconciliation-2026-12-26.md`. This is a refinement of the existing Regulation 3 rule, not a claim that the full regulation set or Form 1 schema is complete.
+
 ## Regulations 9–10 — additional substantive model
 
 Regulation 9(1)(a)–(s) is now represented by a closed 19-constructor document-kind type, with a completeness theorem proving every constructor appears in the inventory. Each capture record requires scan/conversion to a repository-compatible format, upload under a case/unique reference, party names, identity numbers and dates of birth, legal-practitioner particulars, return date when applicable, and upload as soon as possible after submission/filing. This does not deem the integrated repository operational or s 6A commenced; those remain separate status/evidence gates.
