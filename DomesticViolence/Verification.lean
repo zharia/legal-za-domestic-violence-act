@@ -35572,6 +35572,17 @@ example : ¬ Regulation25WarrantSourceEvidenceLinked
     Regulation25Compliant, regulation25ValidWarrantJoin,
     regulation25ValidWarrantIssue, regulation25ValidWarrantSource]
 
+example : ¬ Regulation25WarrantJoinCompliant
+    { regulation25ValidWarrantJoin with
+      identityLink := { regulation25ValidWarrantJoin.identityLink with
+        warrantIdentity := 0
+        warrantIdentityInICMS := 0
+        warrantIdentityInRepository := 0
+        warrantIdentityInPoliceBundle := 0 } } := by
+  simp [Regulation25WarrantJoinCompliant, Regulation25WarrantIdentityLinked,
+    Regulation25Compliant, regulation25ValidWarrantJoin,
+    regulation25ValidWarrantIssue]
+
 example : Regulation25WarrantJoinCompliant regulation25ValidWarrantJoin := by
   simp [Regulation25WarrantJoinCompliant, Regulation25WarrantIdentityLinked,
     Regulation25Compliant, regulation25ValidWarrantJoin,
@@ -35684,6 +35695,19 @@ example : Regulation25Compliant regulation25ElectronicSubmission := by
 
 
 /-! ## Regulation 26 Form 34 and further-warrant integration -/
+
+example : ¬ Regulation26FurtherWarrantJoinCompliant
+    { regulation26ValidFurtherWarrantJoin with
+      identityLink := { regulation26ValidFurtherWarrantJoin.identityLink with
+        caseIdentity := 0
+        caseIdentityInAffidavit := 0
+        caseIdentityInWarrant := 0
+        caseIdentityInRepository := 0
+        caseIdentityInPoliceBundle := 0
+        caseIdentityInNotification := 0 } } := by
+  simp [Regulation26FurtherWarrantJoinCompliant,
+    Regulation26FurtherWarrantIdentityLinked, Regulation26Compliant,
+    regulation26ValidFurtherWarrantJoin, regulation26ValidFurtherWarrant]
 
 example : Regulation26FurtherWarrantJoinCompliant
     regulation26ValidFurtherWarrantJoin := by
