@@ -104,3 +104,7 @@ The positive Regulation 27 report-join proof now unfolds the shared Form 35 cont
 ### Electronic-bundle proof integration
 
 The electronic-bundle compliance example now unfolds the typed Form 35 content predicate after applying the electronic delivery-mode record update. This keeps the same prescribed Form 35 fields mandatory in both paper and electronic paths.
+
+### Positive identity integrity
+
+The Form 35 identity join now requires positive case, protection-order, warrant, complainant, deponent, respondent, breached-term, breach-event and police-station identities. Matching zero-valued IDs are rejected even where every duplicated record agrees. Exact-head CI pending.
