@@ -13492,6 +13492,45 @@ example : Regulation32Form40EventLinkedCompliant
     regulation32Form40EventFixture, regulation32Form40Fixture,
     regulation32NonServiceAttemptFixture]
 
+/-- A non-service return with only the legacy “attempts recorded” flag
+and no concrete attempt evidence is rejected. -/
+example : ¬ Regulation32Form40EventLinkedCompliant
+    { regulation32Form40EventFixture with
+      nonServiceAttempts := []
+      form := { regulation32Form40Fixture with
+        handServiceDeclared := False
+        electronicSendingDeclared := False
+        nonServiceDeclared := True } } := by
+  simp [Regulation32Form40EventLinkedCompliant, Regulation32Form40Compliant,
+    regulation32Form40EventFixture, regulation32Form40Fixture]
+
+/-- An attempt entry without a description is not evidence of what was
+actually attempted. -/
+example : ¬ Regulation32Form40EventLinkedCompliant
+    { regulation32Form40EventFixture with
+      nonServiceAttempts := [{ regulation32NonServiceAttemptFixture with
+        attemptDescriptionRecorded := False }]
+      form := { regulation32Form40Fixture with
+        handServiceDeclared := False
+        electronicSendingDeclared := False
+        nonServiceDeclared := True } } := by
+  simp [Regulation32Form40EventLinkedCompliant, Regulation32Form40Compliant,
+    regulation32Form40EventFixture, regulation32Form40Fixture,
+    regulation32NonServiceAttemptFixture]
+
+/-- An attempt entry without its outcome/reason is incomplete. -/
+example : ¬ Regulation32Form40EventLinkedCompliant
+    { regulation32Form40EventFixture with
+      nonServiceAttempts := [{ regulation32NonServiceAttemptFixture with
+        outcomeOrReasonRecorded := False }]
+      form := { regulation32Form40Fixture with
+        handServiceDeclared := False
+        electronicSendingDeclared := False
+        nonServiceDeclared := True } } := by
+  simp [Regulation32Form40EventLinkedCompliant, Regulation32Form40Compliant,
+    regulation32Form40EventFixture, regulation32Form40Fixture,
+    regulation32NonServiceAttemptFixture]
+
 /-- A non-service attempt cannot be attributed to a different document. -/
 example : ¬ Regulation32Form40EventLinkedCompliant
     { regulation32Form40EventFixture with
