@@ -37372,6 +37372,23 @@ theorem section5BFailureToFurnishRefusedCancellationSourceLinked :
     regulation17ValidExtensionJoin, regulation19To32ValidInPersonJoin,
     regulation19ValidProviderOutcome, section5BExtensionDecisionFixture]
 
+/-- Regulation 19 requires recorded reasons for an unsuccessful Form 22
+outcome. A negative result without those reasons is not compliant. -/
+def section5BFailureToFurnishUnreasonedRefusalOutcome :
+    Regulation19ProviderOutcome :=
+  { section5BFailureToFurnishReg19ExtensionServiceJoin.outcome with
+      outcomeMarkedSuccessful := False
+      outcomeMarkedUnsuccessful := True
+      reasonsForUnsuccessfulOutcomeRecorded := False }
+
+example : ¬ Regulation19Compliant
+    section5BFailureToFurnishUnreasonedRefusalOutcome := by
+  simp [Regulation19Compliant,
+    section5BFailureToFurnishUnreasonedRefusalOutcome,
+    section5BFailureToFurnishReg19ExtensionServiceJoin,
+    section5BFailureToFurnishReg17ExtensionJoin,
+    regulation17ValidExtensionJoin, regulation17ValidProviderApplication]
+
 def section5BFailureToFurnishExtensionApplicationDecisionSourceFixture :
     Section5BFailureToFurnishApplicationDecisionSourceLink :=
   { base := section5BFailureToFurnishExtensionBaseFixture
