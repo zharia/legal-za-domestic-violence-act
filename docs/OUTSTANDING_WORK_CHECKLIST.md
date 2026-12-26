@@ -3833,3 +3833,11 @@ Add a source-evidence layer that separately identifies the Form 34 affidavit and
 - [x] Add negative test for missing capture after service under subregulation (3).
 - [ ] Exact-head full CI for `f77217e008d8b90141e068311f37fe7afb11190e` (run `51916537832`).
 - [ ] Reconcile `Regulation24AlternativeServiceSourceEvidenceLinked` so Form 40/41 capture evidence is conditional on the actual subregulation (5) trigger, without losing provenance where capture exists outside that trigger.
+
+
+- [x] Exact-head full CI for Regulation 24(4)–(5) conditional timing scenarios: `51916537832` passed at `f77217e008d8b90141e068311f37fe7afb11190e`.
+- [x] Compose conditional capture timing with optional Form 40/41/42 source provenance.
+- [x] Require a source packet when subregulation (3) service activates the capture duty.
+- [x] Permit absent source packet where subregulation (3) service has not occurred, without forbidding optional capture.
+- [x] Add partial-service, total-non-service and missing-source regressions.
+- [ ] Exact-head full CI for integration head `74b74a1b9dd97ce35c3e5afd8279c49aa6d1cb85` (run `51916912243`).
