@@ -8854,3 +8854,8 @@ Added a person-level Regulation 35 scope model in addition to the instrument-lev
 ### Regulation 34 CI acceptance and regression-fixture correction — 27 December 2026
 
 The Regulation 34 conditional order-identity and source-artifact separation changes passed pinned Lean build, proof-hole scan and executable model inventory at code head `0fa4fd4ca7342bf67d9af604982ab9422d381815` in [CI run 52017189343](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52017189343). The first verification attempt placed the no-order negative examples before their fixture declarations; the examples have been moved immediately after the no-order fixtures. Failed run 52016787166 remains in Actions history and is not counted as acceptance.
+
+
+### Regulation 35 exact-head CI acceptance — 27 December 2026
+
+The person-level case-scope model and its positive/negative regressions passed the pinned Lean build, proof-hole scan and executable model inventory at code head `f13b88972f8bf2c4bf6e8b1010f2c82e3a07a751` in [CI run 52017607189](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52017607189). This verifies the model implementation, not legal-aid eligibility or the grant of assistance.
