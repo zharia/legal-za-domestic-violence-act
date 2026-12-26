@@ -409,3 +409,8 @@ The Form 34 affidavit now has a typed content record covering the complainant's 
 ### Regulation 26 — Form 34 court/respondent source provenance
 
 The field-level Form 34 model also binds the court identity to the affidavit and protection-order source records, and binds the respondent identity to the affidavit and protection-order record. Source-evidence regressions reject substituted court and respondent identities. Exact-head CI pending; see [the Form 34 source reconciliation](regulation-26-form34-field-reconciliation-2026-12-26.md).
+
+
+### Regulation 27 — Form 35 field-level content
+
+Form 35 now has a typed field-level record for the complainant/respondent particulars, protection-order date and court, breach dates and places, breached term and full manner/extent details, signature/date, and commissioner Part B questions, answers and attestation. Its complainant, respondent, protection-order, breached-term, breach-event and police-station identities are joined to the existing police-report packet. The existing conditional “reasons, if any” treatment and paper/electronic attachment distinction are preserved. Exact-head CI pending; see [the Form 35 source reconciliation](regulation-27-form35-field-reconciliation-2026-12-26.md).
