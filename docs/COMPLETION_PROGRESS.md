@@ -8213,3 +8213,8 @@ The first Form 20/21 and Form 22 builds compiled the semantic modules but the ex
 ### Regulation 19 — Form 22 cancellation-ground continuity — 26 December 2026
 
 Form 22 now explicitly records a typed cancellation ground. The Regulation 19–32 identity join requires it to equal the ground in the underlying Form 19 application; the extension branch requires no cancellation ground. Added a positive cancellation outcome and a negative regression where Form 22 substitutes a different cancellation ground. Exact-head CI pending; commits `78bd27c9d8b9`, `660d12140df2`, `cdde34fa44e9`, `f1d26359287f`.
+
+
+### CI correction — Section 5B Form 22 outcome variants — 26 December 2026
+
+The first Form 22 field-level run exposed four Section 5B composite fixtures that changed only the outer outcome record while leaving the nested typed Form 22 content unchanged. This was especially material for cancellation: the Form 22 content must carry the same cancellation ground as the underlying Form 19. Updated the cancellation service fixture to carry the matching cancellation ground, and updated extension-refusal, cancellation-refusal and unreasoned-refusal fixtures so their nested Form 22 success/unsuccessful/reasons fields agree with the outer outcome. The tests now exercise the actual typed fields rather than failing merely because the two representations disagree. Corrected in commit `d41ca054a726da900e25eb222f7baf5f82e3106a`; exact-head CI pending.
