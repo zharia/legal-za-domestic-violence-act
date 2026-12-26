@@ -8534,7 +8534,7 @@ The first exact-head attempts for the preceding Regulation 32(1)/(4) additions f
 
 ## 26 December 2026 — Regulation 32(5)–(6), (11) and (18) electronic-service/Form 40 join
 
-Added `Regulation32ElectronicServiceReturnJoin`. The electronic transmission event is now joined to the Form 40 electronic return. The join requires the electronic branch (and excludes a simultaneous hand-service declaration in this event model), matching service-event, sender/server, document, intended-recipient and return identities, plus the Form 40 transmission-verification attachment. This closes a provenance gap in which a separately compliant transmission record and a separately compliant Form 40 could previously refer to different service events or parties.
+Added `Regulation32ElectronicServiceReturnJoin`. The electronic transmission event is now joined to the Form 40 electronic return. The join requires the electronic-sending declaration and matching service-event, sender/server, document, intended-recipient and return identities, plus the Form 40 transmission-verification attachment. This closes a provenance gap in which a separately compliant transmission record and a separately compliant Form 40 could previously refer to different service events or parties.
 
 Positive coverage and negative regressions reject a detached service event, substituted document, substituted sender and substituted return. The join does not independently prove actual delivery, the truth of the destination details or that the electronic medium was legally appropriate in the circumstances; those remain evidential and section 13(1)(b) inputs. Exact-head CI has been queued; the Lean build and executable inventory must both pass before this increment is marked verified.
 
@@ -8593,3 +8593,8 @@ The executable inventory found four proof-support issues in the latest verificat
 ### Regulation 36 conditionality refinement — 26 December 2026
 
 Refined the act-level transition predicate so a corresponding new provision is required only when the prior act could have been done under that provision. If no corresponding provision exists and the prior act does not qualify for deemed continuation, the model permits the prior-act record without inventing a mapping or preservation. Added a positive regression for that non-corresponding branch. This preserves the conditional words of regulation 36(2) and avoids over-constraining historical acts. Exact-head CI pending.
+
+
+### Regulation 32 electronic-service branch correction — 26 December 2026
+
+Removed an unnecessary exclusivity condition that had rejected a Form 40 record declaring both electronic sending and hand service. The Gazette does not state that these declarations are mutually exclusive, so the model now requires the electronic-sending declaration and its matching evidence without forbidding an additional hand-service declaration. This narrows the predicate to source-supported requirements; no positive electronic-service evidence or identity join was removed. Exact-head CI pending.
