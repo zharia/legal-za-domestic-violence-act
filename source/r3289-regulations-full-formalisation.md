@@ -349,3 +349,8 @@ The filing identity join now requires the person identified as Form 19's deponen
 ### Regulation 16 — Form 18 deponent-authorisation identity (26 December 2026)
 
 The Form 18 filing join now binds the affidavit's deponent identity to the identity in the attached provider authorisation; a negative regression rejects a substituted authorisation identity. This is identity continuity, not an adjudication of the instrument's legal sufficiency. Exact-head CI pending; see `source/regulation-16-form18-field-formalisation-2026-12-26.md`.
+
+
+### Regulation 18 — Forms 20 and 21 field-level content (26 December 2026)
+
+Form 20 and Form 21 are now represented by typed field-level content records rather than only grouped compliance propositions. The model captures the prescribed court/provider/clerk contact and identity particulars, selected relief and cancellation ground, request contents, affidavit deadline date/time, confidentiality, signatures and dates, Form 21 response and oath/commissioner particulars. Their request/application/direction/provider/clerk identities and Form 21 affidavit/deponent provenance are joined to the Regulation 32 service event and downstream capture/submission. Negative regressions cover invalid deadline time, missing oath-question answer and deponent substitution. Exact-head CI pending; see `source/regulations-18-19-ecsp-evidence-outcome-2026-12-24.md`.
