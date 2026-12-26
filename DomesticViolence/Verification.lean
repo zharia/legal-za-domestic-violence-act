@@ -14754,6 +14754,80 @@ example : ¬ Regulation32AlternativeServiceRequestTriggerCompliant
     regulation32Form40Fixture, regulation32NonServiceAttemptFixture,
     IsRegulation32ReturnFiler]
 
+/-! Regulation 32(15)–(16): Form 41 request through Form 42 decision. -/
+
+def regulation32AlternativeServiceDecisionWorkflowFixture :
+    Regulation32AlternativeServiceDecisionWorkflow :=
+  { requestTrigger := regulation32AlternativeServiceRequestTriggerFixture
+    courtDecision :=
+      { regulation32Form42LinkFixture with
+        originatingServiceEventIdentity := 140
+        requestEvent :=
+          regulation32AlternativeServiceRequestTriggerFixture.requestEvent } }
+
+example : Regulation32AlternativeServiceDecisionWorkflowCompliant
+    regulation32AlternativeServiceDecisionWorkflowFixture := by
+  simp [Regulation32AlternativeServiceDecisionWorkflowCompliant,
+    Regulation32AlternativeServiceRequestTriggerCompliant,
+    Regulation32NonServiceRoutingCompliant,
+    Regulation32Form42OrderLinkedCompliant,
+    Regulation32Form41EventLinkedCompliant,
+    Regulation32Form40EventLinkedCompliant, Regulation32Form40Compliant,
+    Regulation32Form41Compliant, Regulation32Form42Compliant,
+    regulation32AlternativeServiceDecisionWorkflowFixture,
+    regulation32AlternativeServiceRequestTriggerFixture,
+    regulation32NonServiceRoutingFixture, regulation32Form42LinkFixture,
+    regulation32Form42GrantFixture, regulation32Form41EventFixture,
+    regulation32Form41Fixture, regulation32Form40EventFixture,
+    regulation32Form40Fixture, regulation32NonServiceAttemptFixture,
+    IsRegulation32ReturnFiler]
+
+/-- A Form 42 decision cannot be detached from the Form 41 request that
+was made after the Regulation 32(14) notice. -/
+example : ¬ Regulation32AlternativeServiceDecisionWorkflowCompliant
+    { regulation32AlternativeServiceDecisionWorkflowFixture with
+      courtDecision := {
+        regulation32AlternativeServiceDecisionWorkflowFixture.courtDecision with
+        requestEvent := regulation32Form41EventFixture
+      } } := by
+  simp [Regulation32AlternativeServiceDecisionWorkflowCompliant,
+    Regulation32AlternativeServiceRequestTriggerCompliant,
+    Regulation32NonServiceRoutingCompliant,
+    Regulation32Form42OrderLinkedCompliant,
+    Regulation32Form41EventLinkedCompliant,
+    Regulation32Form40EventLinkedCompliant, Regulation32Form40Compliant,
+    Regulation32Form41Compliant, Regulation32Form42Compliant,
+    regulation32AlternativeServiceDecisionWorkflowFixture,
+    regulation32AlternativeServiceRequestTriggerFixture,
+    regulation32NonServiceRoutingFixture, regulation32Form42LinkFixture,
+    regulation32Form42GrantFixture, regulation32Form41EventFixture,
+    regulation32Form41Fixture, regulation32Form40EventFixture,
+    regulation32Form40Fixture, regulation32NonServiceAttemptFixture,
+    IsRegulation32ReturnFiler]
+
+/-- The Form 42 decision must concern the same failed-service event that
+caused the Form 41 request. -/
+example : ¬ Regulation32AlternativeServiceDecisionWorkflowCompliant
+    { regulation32AlternativeServiceDecisionWorkflowFixture with
+      courtDecision := {
+        regulation32AlternativeServiceDecisionWorkflowFixture.courtDecision with
+        originatingServiceEventIdentity := 141
+      } } := by
+  simp [Regulation32AlternativeServiceDecisionWorkflowCompliant,
+    Regulation32AlternativeServiceRequestTriggerCompliant,
+    Regulation32NonServiceRoutingCompliant,
+    Regulation32Form42OrderLinkedCompliant,
+    Regulation32Form41EventLinkedCompliant,
+    Regulation32Form40EventLinkedCompliant, Regulation32Form40Compliant,
+    Regulation32Form41Compliant, Regulation32Form42Compliant,
+    regulation32AlternativeServiceDecisionWorkflowFixture,
+    regulation32AlternativeServiceRequestTriggerFixture,
+    regulation32NonServiceRoutingFixture, regulation32Form42LinkFixture,
+    regulation32Form42GrantFixture, regulation32Form41EventFixture,
+    regulation32Form41Fixture, regulation32Form40EventFixture,
+    regulation32Form40Fixture, regulation32NonServiceAttemptFixture,
+    IsRegulation32ReturnFiler]
+
 /-- A delivery report for another document cannot prove this transmission. -/
 example : ¬ Regulation32ElectronicServiceEventCompliant
     { regulation32ElectronicServiceEventFixture with
