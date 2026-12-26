@@ -1750,3 +1750,6 @@ The complete delegated-instrument reconciliation has commenced at Regulation 1. 
 
 
 **Regulation 8 refinement:** the pre-application Form 8 information workflow now explicitly binds the statutory duties to an identified clerk of the court. The s 4(3) extension and conditional portal confirmation remain intact; a negative regression rejects a non-clerk actor. See the [source reconciliation](source/regulation-8-clerk-identity-reconciliation-2026-12-26.md). Exact-head CI is pending.
+
+
+**Regulation 9 refinement:** each repository-capture record now identifies the clerk and requires the actor to be the clerk of the court, in addition to the existing 19-document inventory, metadata, reference and timing rules. Exact-head CI is pending.
