@@ -14038,6 +14038,64 @@ example : ¬ Regulation1SocialMediaCompliant
       usersCreateOnlineCommunities := False } := by
   simp [Regulation1SocialMediaCompliant, regulation1SocialMediaFixture]
 
+
+
+/-! Regulation 32(13)–(14): non-service re-routing and immediate notice. -/
+
+def regulation32NonServiceRoutingFixture : Regulation32NonServiceRoutingEvent :=
+  { serviceEventIdentity := 140
+    returnEventIdentity := 141
+    clerkIdentity := 142
+    personRequiringServiceIdentity := 143
+    handServiceRequired := True
+    respondentCannotBeLocatedOrMovedToOtherServiceArea := True
+    returnRecordsCannotLocateOrMoved := True
+    clerkContactsPersonRequiringServiceForNewDetails := True
+    newDetailsObtained := True
+    newServiceAreaIdentity := some 144
+    amendedDocumentIdentity := some 145
+    clerkSignsNextToAmendment := True
+    clerkSendsDocumentToCorrectArea := True
+    personCannotBeServedByAnyPermittedMeans := True
+    clerkImmediatelyNotifiesPersonRequiringService := True
+    notificationRecipientIdentity := 143 }
+
+example : Regulation32NonServiceRoutingCompliant
+    regulation32NonServiceRoutingFixture := by
+  simp [Regulation32NonServiceRoutingCompliant,
+    regulation32NonServiceRoutingFixture]
+
+/-- New details require a destination service area and amended document. -/
+example : ¬ Regulation32NonServiceRoutingCompliant
+    { regulation32NonServiceRoutingFixture with
+      newServiceAreaIdentity := none } := by
+  simp [Regulation32NonServiceRoutingCompliant,
+    regulation32NonServiceRoutingFixture]
+
+/-- The clerk must sign next to the amendment before forwarding. -/
+example : ¬ Regulation32NonServiceRoutingCompliant
+    { regulation32NonServiceRoutingFixture with
+      clerkSignsNextToAmendment := False } := by
+  simp [Regulation32NonServiceRoutingCompliant,
+    regulation32NonServiceRoutingFixture]
+
+/-- A substituted-service impossibility notice must reach the person
+requiring service, not an unrelated recipient. -/
+example : ¬ Regulation32NonServiceRoutingCompliant
+    { regulation32NonServiceRoutingFixture with
+      notificationRecipientIdentity := 146 } := by
+  simp [Regulation32NonServiceRoutingCompliant,
+    regulation32NonServiceRoutingFixture]
+
+/-- The clerk must contact the person requiring service when hand service
+fails because the respondent cannot be found or has moved. -/
+example : ¬ Regulation32NonServiceRoutingCompliant
+    { regulation32NonServiceRoutingFixture with
+      clerkContactsPersonRequiringServiceForNewDetails := False } := by
+  simp [Regulation32NonServiceRoutingCompliant,
+    regulation32NonServiceRoutingFixture]
+
+
 end DomesticViolenceAct
 
 
