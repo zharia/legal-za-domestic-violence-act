@@ -17717,8 +17717,10 @@ example :
           decisionMaker := .functionary
           beliefOnReasonableGrounds := False
           suspicionOnReasonableGrounds := True }
-        reportPrepared := True
         potentialComplainantProtectedClass := some .child
+
+        reportPrepared := True
+
         reportSubmitted := True
         reportCorrespondsSubstantiallyWithForm2 := True
         reportSignedByFunctionary := True
@@ -17739,8 +17741,10 @@ example :
           decisionMaker := .functionary
           beliefOnReasonableGrounds := False
           suspicionOnReasonableGrounds := True }
-        reportPrepared := True
         potentialComplainantProtectedClass := some .child
+
+        reportPrepared := True
+
         reportSubmitted := False
         reportCorrespondsSubstantiallyWithForm2 := True
         reportSignedByFunctionary := True
@@ -17805,6 +17809,9 @@ example : ¬ Regulation4Compliant
           factsAvailableAtDecision := False
           relevantFactorsConsidered := False
           reasonsRecorded := False }
+        decisionMaker := .functionary
+        beliefOnReasonableGrounds := False
+        suspicionOnReasonableGrounds := True }
         potentialComplainantProtectedClass := none
         reportPrepared := True
         reportSubmitted := True
@@ -17852,8 +17859,10 @@ example :
           decisionMaker := .adultReporter
           beliefOnReasonableGrounds := True
           suspicionOnReasonableGrounds := False }
-        reportPrepared := True
         potentialComplainantProtectedClass := some .child
+
+        reportPrepared := True
+
         reportSubmitted := True
         reportCorrespondsSubstantiallyWithForm2 := True
         reportSignedByFunctionary := True
@@ -26497,8 +26506,10 @@ example :
             beliefOnReasonableGrounds := True
             suspicionOnReasonableGrounds := False }
           functionaryIdentity := some 41
-          reportPrepared := True
           potentialComplainantProtectedClass := some .child
+
+          reportPrepared := True
+
           reportSubmitted := True
           reportCorrespondsSubstantiallyWithForm2 := True
           reportSignedByFunctionary := True
@@ -26538,8 +26549,10 @@ example :
             beliefOnReasonableGrounds := True
             suspicionOnReasonableGrounds := False }
           functionaryIdentity := some 41
-          reportPrepared := True
           potentialComplainantProtectedClass := some .child
+
+          reportPrepared := True
+
           reportSubmitted := True
           reportCorrespondsSubstantiallyWithForm2 := True
           reportSignedByFunctionary := True
@@ -26577,8 +26590,10 @@ example :
             beliefOnReasonableGrounds := True
             suspicionOnReasonableGrounds := False }
           functionaryIdentity := some 42
-          reportPrepared := True
           potentialComplainantProtectedClass := some .child
+
+          reportPrepared := True
+
           reportSubmitted := True
           reportCorrespondsSubstantiallyWithForm2 := True
           reportSignedByFunctionary := True
