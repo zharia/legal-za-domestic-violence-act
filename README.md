@@ -1804,3 +1804,6 @@ The Form 40 server identity is now joined to the typed return-filer identity and
 
 
 Regulation 32 return filing is now bound to the exact Form 40 return and the clerk receiving the filing; that provenance increment passed full CI on exact commit `c6bf9d4b0d8636af4e0654758bf10e4c3c9ec15b` ([run 51980248694](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51980248694)). The next increment joins the Form 40 non-service return to the Form 41 alternative-service request.
+
+
+The Form 40 non-service return is now explicitly joined to the subsequent Form 41 alternative-service request, preserving the originating failed-service event and intended recipient. This increment passed full CI on exact commit `95d7e371b19c477ef61e8ee735a819747c871cbc` ([run 51980610897](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51980610897)).
