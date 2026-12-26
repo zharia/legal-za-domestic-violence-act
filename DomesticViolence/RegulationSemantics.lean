@@ -1740,6 +1740,7 @@ structure Regulation19Form22Content where
   outcomeMarkedUnsuccessful : Prop
   reasonsForUnsuccessfulOutcomeRecorded : Prop
   courtIdentifiedClerkIdentity : Nat
+  providerFaxEmailPhoneAndPhysicalAddressRecorded : Prop
   providerServiceFaxOrEmailRecorded : Prop
   magistrateSignatureRecorded : Prop
   magistrateDateRecorded : Prop
@@ -1761,6 +1762,7 @@ def Regulation19Form22ContentCompliant (f : Regulation19Form22Content) : Prop :=
   (f.outcomeMarkedSuccessful ≠ f.outcomeMarkedUnsuccessful) ∧
   (f.outcomeMarkedUnsuccessful → f.reasonsForUnsuccessfulOutcomeRecorded) ∧
   0 < f.courtIdentifiedClerkIdentity ∧
+  f.providerFaxEmailPhoneAndPhysicalAddressRecorded ∧
   f.providerServiceFaxOrEmailRecorded ∧
   f.magistrateSignatureRecorded ∧
   f.magistrateDateRecorded ∧
