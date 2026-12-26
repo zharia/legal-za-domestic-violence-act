@@ -20607,6 +20607,37 @@ example : ¬ Regulation28Compliant regulation28NoICMSCapture := by
 
 
 
+/-- Matching zero case or notice IDs are not valid Form 36
+provenance identities. -/
+example : ¬ Regulation28IntegratedNoticeCompliant
+    { regulation28ValidIntegratedNotice with
+      identity := { regulation28ValidIntegratedNotice.identity with
+        caseIdentity := 0
+        caseIdentityInNotice := 0
+        caseIdentityInDocket := 0
+        caseIdentityInClerkCopy := 0 } } := by
+  simp [Regulation28IntegratedNoticeCompliant, Regulation28Compliant,
+    Regulation28IdentityLinked, Regulation28Form36ContentComplete,
+    Regulation28WarrantIssueLawful, Regulation28WarrantGatewaySatisfied,
+    regulation28ValidIntegratedNotice, regulation28ValidNotice,
+    regulation28ValidForm36]
+
+example : ¬ Regulation28IntegratedNoticeCompliant
+    { regulation28ValidIntegratedNotice with
+      identity := { regulation28ValidIntegratedNotice.identity with
+        noticeIdentity := 0
+        noticeIdentityInICMS := 0
+        noticeIdentityInDocket := 0
+        noticeIdentityInClerkCopy := 0
+        noticeIdentityInDuplicate := 0 }
+      warrant := { regulation28ValidIntegratedNotice.warrant with
+        duplicateNoticeIdentity := 0 } } := by
+  simp [Regulation28IntegratedNoticeCompliant, Regulation28Compliant,
+    Regulation28IdentityLinked, Regulation28Form36ContentComplete,
+    Regulation28WarrantIssueLawful, Regulation28WarrantGatewaySatisfied,
+    regulation28ValidIntegratedNotice, regulation28ValidNotice,
+    regulation28ValidForm36]
+
 def regulation29ValidForm37 : Regulation29Form37Content :=
   { identifiesCourtDistrictAndSittingPlace := True
     identifiesApplicationCaseNumber := True
@@ -36178,6 +36209,30 @@ example : ¬ Regulation27BreachReportJoinCompliant
       affidavit := { regulation27ValidBreachReportJoin.affidavit with
         form35Content := { regulation27ValidForm35Content with
           breachedTermIdentity := 999 } } } := by
+  simp [Regulation27BreachReportJoinCompliant, Regulation27Compliant,
+    Regulation27Form35ContentCompliant, Regulation27BreachIdentityLinked,
+    regulation27ValidBreachReportJoin, regulation27ValidPaperBreach,
+    regulation27ValidForm35Content]
+
+/-- Regulation 27 rejects mutually matching zero case and warrant
+identifiers in the affidavit/police bundle. -/
+example : ¬ Regulation27BreachReportJoinCompliant
+    { regulation27ValidBreachReportJoin with
+      identityLink := { regulation27ValidBreachReportJoin.identityLink with
+        caseIdentity := 0
+        caseIdentityInAffidavit := 0
+        caseIdentityInPoliceReport := 0 } } := by
+  simp [Regulation27BreachReportJoinCompliant, Regulation27Compliant,
+    Regulation27Form35ContentCompliant, Regulation27BreachIdentityLinked,
+    regulation27ValidBreachReportJoin, regulation27ValidPaperBreach,
+    regulation27ValidForm35Content]
+
+example : ¬ Regulation27BreachReportJoinCompliant
+    { regulation27ValidBreachReportJoin with
+      identityLink := { regulation27ValidBreachReportJoin.identityLink with
+        warrantIdentity := 0
+        warrantIdentityInWarrantRecord := 0
+        warrantIdentityInPoliceBundle := 0 } } := by
   simp [Regulation27BreachReportJoinCompliant, Regulation27Compliant,
     Regulation27Form35ContentCompliant, Regulation27BreachIdentityLinked,
     regulation27ValidBreachReportJoin, regulation27ValidPaperBreach,
