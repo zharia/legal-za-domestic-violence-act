@@ -41042,7 +41042,10 @@ example : ¬ Regulation32NonServiceRoutingCompliant
     { regulation32NonServiceRoutingFixture with
       failedHandServiceActor := .peaceOfficer } := by
   simp [Regulation32NonServiceRoutingCompliant,
-    regulation32NonServiceRoutingFixture]
+    Regulation32Form40EventLinkedCompliant, Regulation32Form40Compliant,
+    regulation32NonServiceRoutingFixture, regulation32Form40EventFixture,
+    regulation32Form40Fixture, regulation32NonServiceAttemptFixture,
+    IsRegulation32ReturnFiler]
 
 
 
@@ -41066,7 +41069,10 @@ example : Regulation32NonServiceRoutingCompliant
     { regulation32NonServiceRoutingFixture with
       failedHandServiceActor := .sapsMember } := by
   simp [Regulation32NonServiceRoutingCompliant,
-    regulation32NonServiceRoutingFixture]
+    Regulation32Form40EventLinkedCompliant, Regulation32Form40Compliant,
+    regulation32NonServiceRoutingFixture, regulation32Form40EventFixture,
+    regulation32Form40Fixture, regulation32NonServiceAttemptFixture,
+    IsRegulation32ReturnFiler]
 
 
 
@@ -41102,7 +41108,10 @@ example : ¬ Regulation32NonServiceRoutingCompliant
     { regulation32NonServiceRoutingFixture with
       returnServiceEventIdentity := 147 } := by
   simp [Regulation32NonServiceRoutingCompliant,
-    regulation32NonServiceRoutingFixture]
+    Regulation32Form40EventLinkedCompliant, Regulation32Form40Compliant,
+    regulation32NonServiceRoutingFixture, regulation32Form40EventFixture,
+    regulation32Form40Fixture, regulation32NonServiceAttemptFixture,
+    IsRegulation32ReturnFiler]
 
 
 
@@ -41136,7 +41145,10 @@ example : ¬ Regulation32NonServiceRoutingCompliant
     { regulation32NonServiceRoutingFixture with
       returnReceivedByClerk := False } := by
   simp [Regulation32NonServiceRoutingCompliant,
-    regulation32NonServiceRoutingFixture]
+    Regulation32Form40EventLinkedCompliant, Regulation32Form40Compliant,
+    regulation32NonServiceRoutingFixture, regulation32Form40EventFixture,
+    regulation32Form40Fixture, regulation32NonServiceAttemptFixture,
+    IsRegulation32ReturnFiler]
 
 /-- The immediate substituted-service notice follows receipt of the
 non-service return. -/
@@ -41144,7 +41156,10 @@ example : ¬ Regulation32NonServiceRoutingCompliant
     { regulation32NonServiceRoutingFixture with
       notificationOccursAfterReturnReceipt := False } := by
   simp [Regulation32NonServiceRoutingCompliant,
-    regulation32NonServiceRoutingFixture]
+    Regulation32Form40EventLinkedCompliant, Regulation32Form40Compliant,
+    regulation32NonServiceRoutingFixture, regulation32Form40EventFixture,
+    regulation32Form40Fixture, regulation32NonServiceAttemptFixture,
+    IsRegulation32ReturnFiler]
 
 
 
@@ -41155,7 +41170,10 @@ example : ¬ Regulation32NonServiceRoutingCompliant
     { regulation32NonServiceRoutingFixture with
       newServiceAreaDestination := none } := by
   simp [Regulation32NonServiceRoutingCompliant,
-    regulation32NonServiceRoutingFixture]
+    Regulation32Form40EventLinkedCompliant, Regulation32Form40Compliant,
+    regulation32NonServiceRoutingFixture, regulation32Form40EventFixture,
+    regulation32Form40Fixture, regulation32NonServiceAttemptFixture,
+    IsRegulation32ReturnFiler]
 
 
 
