@@ -35206,6 +35206,44 @@ example : Regulation24PartyServiceSourceEvidenceLinked
     regulation24RespondentServiceSource,
     regulation24ComplainantServiceSource]
 
+/-- A matching zero-valued party identity is not valid source provenance. -/
+example : ¬ Regulation24PartyServiceSourceEvidenceLinked
+    regulation24ValidPartyServiceJoin
+    { regulation24RespondentServiceSource with partyIdentity := 0
+      partyIdentityInNotice := 0
+      partyIdentityInServiceRecord := 0
+      partyIdentityInReturn := 0 } := by
+  simp [Regulation24PartyServiceSourceEvidenceLinked,
+    Regulation24PartyServiceJoinCompliant,
+    Regulation24PartyServiceIdentityLinked,
+    Regulation24Compliant, Regulation24FormsRequired,
+    Regulation32Compliant, Regulation32AuthorityCompliant,
+    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
+    IsRegulation32HandServiceActor, regulation24ValidPartyServiceJoin,
+    regulation24Extended, regulation24DischargeOnly, regulation24NoChange,
+    regulation11To32ValidInPersonJoin,
+    regulation24RespondentServiceSource]
+
+/-- The source packet cannot use an empty case reference even where
+the duplicated return reference is equally empty. -/
+example : ¬ Regulation24PartyServiceSourceEvidenceLinked
+    regulation24ValidPartyServiceJoin
+    { regulation24RespondentServiceSource with
+      caseReference := ""
+      caseReferenceInReturn := "" } := by
+  simp [Regulation24PartyServiceSourceEvidenceLinked,
+    Regulation24PartyServiceJoinCompliant,
+    Regulation24PartyServiceIdentityLinked,
+    Regulation24Compliant, Regulation24FormsRequired,
+    Regulation32Compliant, Regulation32AuthorityCompliant,
+    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
+    IsRegulation32HandServiceActor, regulation24ValidPartyServiceJoin,
+    regulation24Extended, regulation24DischargeOnly, regulation24NoChange,
+    regulation11To32ValidInPersonJoin,
+    regulation24RespondentServiceSource]
+
 example : Regulation24BothPartiesServiceBundleCompliant
     regulation24ValidPartyServiceJoin
     regulation24ValidComplainantServiceJoin := by
@@ -35360,6 +35398,54 @@ def regulation24ValidAlternativeSource : Regulation24AlternativeServiceSourceEvi
 
 example : Regulation24AlternativeServiceSourceEvidenceLinked
     regulation24ValidAlternativeJoin regulation24ValidAlternativeSource := by
+  simp [Regulation24AlternativeServiceSourceEvidenceLinked,
+    Regulation24AlternativeServiceJoinCompliant,
+    Regulation24AlternativeServiceIdentityLinked,
+    Regulation24Compliant, Regulation24FormsRequired,
+    Regulation32Compliant, Regulation32AuthorityCompliant,
+    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
+    LikelihoodAssessment.ServiceRequesterDetermined,
+    IsRegulation32HandServiceActor, regulation24ValidAlternativeJoin,
+    regulation24ValidAlternativeNotice, regulation24Extended,
+    regulation24DischargeOnly, regulation24NoChange,
+    regulation24ValidAlternativeFacts,
+    regulation23ValidAlternativeNonServiceReturn,
+    regulation23ValidAlternativeNonServiceFacts,
+    regulation11To32ValidInPersonJoin,
+    regulation24ValidAlternativeSource]
+
+/-- The alternative-service source packet rejects a matching
+zero-valued requester identity. -/
+example : ¬ Regulation24AlternativeServiceSourceEvidenceLinked
+    regulation24ValidAlternativeJoin
+    { regulation24ValidAlternativeSource with
+      serviceRequesterIdentity := 0
+      serviceRequesterIdentityInNotification := 0
+      serviceRequesterIdentityInForm41 := 0 } := by
+  simp [Regulation24AlternativeServiceSourceEvidenceLinked,
+    Regulation24AlternativeServiceJoinCompliant,
+    Regulation24AlternativeServiceIdentityLinked,
+    Regulation24Compliant, Regulation24FormsRequired,
+    Regulation32Compliant, Regulation32AuthorityCompliant,
+    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
+    LikelihoodAssessment.ServiceRequesterDetermined,
+    IsRegulation32HandServiceActor, regulation24ValidAlternativeJoin,
+    regulation24ValidAlternativeNotice, regulation24Extended,
+    regulation24DischargeOnly, regulation24NoChange,
+    regulation24ValidAlternativeFacts,
+    regulation23ValidAlternativeNonServiceReturn,
+    regulation23ValidAlternativeNonServiceFacts,
+    regulation11To32ValidInPersonJoin,
+    regulation24ValidAlternativeSource]
+
+/-- Equal empty case references do not establish source provenance. -/
+example : ¬ Regulation24AlternativeServiceSourceEvidenceLinked
+    regulation24ValidAlternativeJoin
+    { regulation24ValidAlternativeSource with
+      caseReference := ""
+      caseReferenceInReturn := "" } := by
   simp [Regulation24AlternativeServiceSourceEvidenceLinked,
     Regulation24AlternativeServiceJoinCompliant,
     Regulation24AlternativeServiceIdentityLinked,
