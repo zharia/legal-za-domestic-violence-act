@@ -8385,3 +8385,8 @@ The return-filing event's Form 40 return identity and clerk-recipient identity j
 ### Exact-head CI success — Form 40 non-service return to Form 41 request — 26 December 2026
 
 The Form 40→Form 41 provenance join passed the complete workflow on commit `95d7e371b19c477ef61e8ee735a819747c871cbc`: [run 51980610897](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51980610897). All stages passed, including model inventory. The positive example proves that the Form 41 request follows the same failed-service event and names the same intended recipient as the Form 40 return; the negative example rejects a different failed-service event. The Form 42 order is already joined to that same failed-service identity.
+
+
+### Regulation 32(14)–(16) — carry Form 40→41 provenance through Form 42 — 26 December 2026
+
+The Form 42 order join previously duplicated the originating failed-service identity while carrying only the raw Form 41 content. That left the order disconnected from the Form 41 event's embedded Form 40 non-service return. Added the full `Regulation32Form41EventLink` to the Form 42 order link and require the nested Form 41 event, its Form 40 return, the originating service event, the case/application and intended recipient to remain consistent. Replaced the old duplicated-identity negative test with one that mutates the nested Form 41 failed-service event. The complete chain is now represented as Form 40 return → Form 41 request event → Form 42 court order. Commits: `ae7314f0b79280916c1b2fd872a14cfe64ab9a65`, `ed33ab5729bf1bc53048b161c39d060a8be50c40`, `d1161bdcda3ea0d6ca28faf4e895ab311eda74ec`, `b300839094ee192e56610ac9b7da3a78227a7995`. Exact-head CI pending.
