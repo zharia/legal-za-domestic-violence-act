@@ -2037,3 +2037,6 @@ The Form 24 and Form 25/Form 26 documentary source packets are now composed dire
 
 
 s 5B(1)(b) application/direction source provenance is accepted by exact-head full CI `51873023892` (`8494663a16d2355225cd18d23d0ade8689e6481b`). The direction instrument and Form 16 artifact identities remain separate; s 4 application, Form 16 and application-affidavit source documents/artifacts have linked court/capture copies and explicit provenance propositions.
+
+
+The composite Form 24 and Form 25/Form 26 s 5B(11)(b) documentary source links are accepted by exact-head full CI `51873233200`. Further hardening now requires nonzero source transaction identities and rejects Form 24/25/26 source-document and deponent substitutions; exact-head CI pending for `705d4027d8c46bf7d17bb4e2f838625ffc82f0e8`.
