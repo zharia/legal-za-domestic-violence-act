@@ -13450,6 +13450,7 @@ def regulation32Form40Fixture : Regulation32Form40 :=
 
 def regulation32Form40EventFixture : Regulation32Form40EventLink :=
   { serviceEventIdentity := 10
+    serviceOrAttemptTimeMinutes := 6000
     returnEventIdentity := 10
     returnFiler := .sheriff
     returnFilerIdentity := 41
@@ -13717,6 +13718,19 @@ example : ¬ Regulation32ReturnFilingCompliant
       electronicDeliveryConfirmationObtained := False } := by
   simp [Regulation32ReturnFilingCompliant, regulation32EmailFilingFixture,
     regulation32HandFilingFixture]
+
+/-- The 24-hour clock must originate from the timestamp recorded for
+the same Form 40 service/attempt event, not a filing-supplied substitute. -/
+example : ¬ Regulation32ReturnFilingEventLinkedCompliant
+    { regulation32ReturnFilingEventFixture with
+      filing := { regulation32EmailFilingFixture with
+        serviceOrAttemptTimeMinutes := 6001 } } := by
+  simp [Regulation32ReturnFilingEventLinkedCompliant,
+    Regulation32ReturnFilingCompliant, regulation32ReturnFilingEventFixture,
+    regulation32EmailFilingFixture, regulation32HandFilingFixture,
+    Regulation32Form40EventLinkedCompliant, Regulation32Form40Compliant,
+    IsRegulation32ReturnFiler, regulation32Form40EventFixture,
+    regulation32Form40Fixture]
 
 /-- A filing record cannot be attached to a different service event. -/
 example : ¬ Regulation32ReturnFilingEventLinkedCompliant
