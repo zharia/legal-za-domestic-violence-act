@@ -8740,3 +8740,8 @@ The Regulation 24 source-provenance guards, zero-identity/empty-reference regres
 ## 26 December 2026 — Regulation 23 complainant alternative-service and provenance
 
 Expanded the Regulation 23 alternative-service model from a respondent-only fixture to both statutory service bundles. The complainant route now requires the clerk as initial service actor and models the certified final-order copy plus original warrant. Added a conditional warrant identity to the alternative-service link: no warrant for the respondent-original-order branch; a positive, matching warrant identity for the complainant bundle. Added source provenance for Form 40, Form 41, Form 42 and immediate requester notification, including distinct document/artifact identities, court/case-record matching, source-origin/authenticity assertions and cross-document identity continuity. Positive fixtures cover both bundles; negative tests cover wrong actor, substituted/missing warrant identity, missing Form 42 authenticity assessment and existing Form 41/requester mismatches. Exact-head CI pending.
+
+
+### Conditional warrant source-artifact provenance — 26 December 2026
+
+The complainant alternative-service source packet now requires more than a matching warrant number: it carries the warrant's separate source-document identity and source-artifact identity, each matched to the court record, together with source-origin, authenticity-assessment and artifact-match assertions. These warrant source fields must all be present and positive for the complainant certified-order-plus-original-warrant bundle; all must be absent for the respondent original-order-only bundle. Regressions reject a missing warrant artifact and a substituted court-record artifact identity. Exact-head CI pending.
