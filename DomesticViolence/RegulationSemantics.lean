@@ -3733,7 +3733,7 @@ structure Regulation34FinancialAssistanceJoin where
   assistance : Regulation34FinancialAssistance
   identity : Regulation34FinancialAssistanceIdentityLink
 
-def Regulation34OptionalIdentityPositive (identity : Option Nat) : Prop :=
+@[simp] def Regulation34OptionalIdentityPositive (identity : Option Nat) : Prop :=
   match identity with
   | some value => 0 < value
   | none => True
