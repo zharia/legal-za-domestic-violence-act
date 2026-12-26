@@ -7512,7 +7512,6 @@ structure Regulation32ReturnFilingEventLink where
 def Regulation32ReturnFilingEventLinkedCompliant
     (j : Regulation32ReturnFilingEventLink) : Prop :=
   Regulation32ReturnFilingCompliant j.filing ∧
-  Regulation32Form40EventLinkedCompliant j.returnRecord ∧
   0 < j.serviceEventIdentity ∧
   0 < j.returnEventIdentity ∧
   0 < j.filingEventIdentity ∧
@@ -7528,6 +7527,7 @@ def Regulation32ReturnFilingEventLinkedCompliant
   0 < j.clerkRecipientIdentity ∧
   j.clerkRecipientIdentity = j.filing.clerkRecipientIdentity ∧
   j.retainedReturnSourceEventIdentity = j.returnEventIdentity ∧
+  Regulation32Form40EventLinkedCompliant j.returnRecord ∧
   (match j.filing.channel with
    | .handDelivery => True
    | .emailOrFacsimile =>
@@ -7667,7 +7667,6 @@ structure Regulation32NonServiceRoutingEvent where
 
 def Regulation32NonServiceRoutingCompliant
     (n : Regulation32NonServiceRoutingEvent) : Prop :=
-  Regulation32Form40EventLinkedCompliant n.form40Event ∧
   n.form40Event.form.nonServiceDeclared ∧
   n.form40Event.returnFiler = n.failedHandServiceActor ∧
   0 < n.serviceEventIdentity ∧
@@ -7677,6 +7676,7 @@ def Regulation32NonServiceRoutingCompliant
   n.returnServiceEventIdentity = n.serviceEventIdentity ∧
   0 < n.clerkIdentity ∧
   0 < n.personRequiringServiceIdentity ∧
+  Regulation32Form40EventLinkedCompliant n.form40Event ∧
   (n.handServiceRequired ∧
     n.respondentCannotBeLocatedOrMovedToOtherServiceArea →
       ((n.failedHandServiceActor = .sapsMember ∨
