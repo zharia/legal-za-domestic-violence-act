@@ -2040,3 +2040,6 @@ s 5B(1)(b) application/direction source provenance is accepted by exact-head ful
 
 
 The composite Form 24 and Form 25/Form 26 s 5B(11)(b) documentary source links are accepted by exact-head full CI `51873233200`. Further hardening now requires nonzero source transaction identities and rejects Form 24/25/26 source-document and deponent substitutions; exact-head CI pending for `705d4027d8c46bf7d17bb4e2f838625ffc82f0e8`.
+
+
+Form 24/25/26 source identity hardening passed exact-head full CI `51873586687`. A further increment ties the source artifact identities to the corresponding Regulation 20 identity-link copies (Form 24 challenge/affidavit, Form 25 request, Form 26 affidavit); exact-head CI pending for `97b28a1a08cba2591bb14a306313082af8fa8d0c`.
