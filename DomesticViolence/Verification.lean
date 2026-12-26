@@ -13614,6 +13614,54 @@ example : ¬ Regulation32Form40EventLinkedCompliant
     regulation32Form40EventFixture, regulation32Form40Fixture]
 
 
+/-! Regulation 32(2)(a): certified-copy handover event regressions. -/
+
+def regulation32CertifiedCopyHandoverFixture : Regulation32CertifiedCopyHandoverEvent :=
+  { serviceEventIdentity := 10
+    documentIdentity := 20
+    certifiedCopyArtifactIdentity := 201
+    certifiedCopyDocumentIdentity := 20
+    actualRecipientIdentity := 40
+    handoverRecipientIdentity := 40
+    certifiedCopyHandedToActualRecipient := True
+    form40Event := regulation32Form40EventFixture }
+
+example : Regulation32CertifiedCopyHandoverCompliant
+    regulation32CertifiedCopyHandoverFixture := by
+  simp [Regulation32CertifiedCopyHandoverCompliant,
+    Regulation32Form40EventLinkedCompliant, Regulation32Form40Compliant,
+    regulation32CertifiedCopyHandoverFixture,
+    regulation32Form40EventFixture, regulation32Form40Fixture]
+
+/-- A certified copy of a different document cannot prove handover of the
+document identified in Form 40. -/
+example : ¬ Regulation32CertifiedCopyHandoverCompliant
+    { regulation32CertifiedCopyHandoverFixture with
+      certifiedCopyDocumentIdentity := 21 } := by
+  simp [Regulation32CertifiedCopyHandoverCompliant,
+    Regulation32Form40EventLinkedCompliant, Regulation32Form40Compliant,
+    regulation32CertifiedCopyHandoverFixture,
+    regulation32Form40EventFixture, regulation32Form40Fixture]
+
+/-- Handover to a person other than the actual recipient recorded in Form 40
+does not satisfy the certified-copy service requirement. -/
+example : ¬ Regulation32CertifiedCopyHandoverCompliant
+    { regulation32CertifiedCopyHandoverFixture with
+      handoverRecipientIdentity := 41 } := by
+  simp [Regulation32CertifiedCopyHandoverCompliant,
+    Regulation32Form40EventLinkedCompliant, Regulation32Form40Compliant,
+    regulation32CertifiedCopyHandoverFixture,
+    regulation32Form40EventFixture, regulation32Form40Fixture]
+
+/-- The handover event cannot be detached from the originating service event. -/
+example : ¬ Regulation32CertifiedCopyHandoverCompliant
+    { regulation32CertifiedCopyHandoverFixture with
+      serviceEventIdentity := 11 } := by
+  simp [Regulation32CertifiedCopyHandoverCompliant,
+    Regulation32Form40EventLinkedCompliant, Regulation32Form40Compliant,
+    regulation32CertifiedCopyHandoverFixture,
+    regulation32Form40EventFixture, regulation32Form40Fixture]
+
 /-! Regulation 32 / Forms 41–42: requester, target and court-order regressions. -/
 
 def regulation32Form41Fixture : Regulation32Form41 :=
