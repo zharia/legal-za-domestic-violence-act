@@ -22398,7 +22398,7 @@ def regulation36PreservingTransitionFixture : Regulation36Transitional :=
 
 example : Regulation36TransitionalActLinkedCompliant
     regulation36PreservingTransitionFixture regulation36TransitionalActFixture := by
-  simp [Regulation36TransitionalActLinkedCompliant, Regulation36Compliant,
+  simp [Regulation36TransitionalActLinkedCompliant, Regulation36CorrespondenceCompliant, Regulation36Compliant,
     regulation36PreservingTransitionFixture, regulation36TransitionalActFixture]
 
 /-- If no corresponding provision exists and the prior act could not
@@ -22413,7 +22413,7 @@ example : Regulation36TransitionalActLinkedCompliant
       correspondingProvisionExists := False
       actCouldHaveBeenDoneUnderNewProvision := False
       treatedAsDoneUnderNewProvision := False } := by
-  simp [Regulation36TransitionalActLinkedCompliant, Regulation36Compliant,
+  simp [Regulation36TransitionalActLinkedCompliant, Regulation36CorrespondenceCompliant, Regulation36Compliant,
     regulation36PreservingTransitionFixture, regulation36TransitionalActFixture]
 
 /-- A prior act that cannot be carried into the new Regulations cannot
@@ -22427,7 +22427,7 @@ example : ¬ Regulation36TransitionalActLinkedCompliant
       correspondingProvisionExists := True
       actCouldHaveBeenDoneUnderNewProvision := False
       treatedAsDoneUnderNewProvision := False } := by
-  simp [Regulation36TransitionalActLinkedCompliant, Regulation36Compliant,
+  simp [Regulation36TransitionalActLinkedCompliant, Regulation36CorrespondenceCompliant, Regulation36Compliant,
     regulation36PreservingTransitionFixture, regulation36TransitionalActFixture]
 
 /-- A prior act outside the corresponding-provision condition cannot be
@@ -22441,7 +22441,7 @@ example : ¬ Regulation36TransitionalActLinkedCompliant
       correspondingProvisionExists := False
       actCouldHaveBeenDoneUnderNewProvision := False
       treatedAsDoneUnderNewProvision := True } := by
-  simp [Regulation36TransitionalActLinkedCompliant, Regulation36Compliant,
+  simp [Regulation36TransitionalActLinkedCompliant, Regulation36CorrespondenceCompliant, Regulation36Compliant,
     regulation36PreservingTransitionFixture, regulation36TransitionalActFixture]
 
 /-- A prior act that qualifies for transitional treatment cannot be silently
@@ -22450,7 +22450,7 @@ example : ¬ Regulation36TransitionalActLinkedCompliant
     regulation36PreservingTransitionFixture
     { regulation36TransitionalActFixture with
       treatedAsDoneUnderNewProvision := False } := by
-  simp [Regulation36TransitionalActLinkedCompliant, Regulation36Compliant,
+  simp [Regulation36TransitionalActLinkedCompliant, Regulation36CorrespondenceCompliant, Regulation36Compliant,
     regulation36PreservingTransitionFixture, regulation36TransitionalActFixture]
 
 /-- The transitional rule requires an identified corresponding new provision;
@@ -22459,7 +22459,7 @@ example : ¬ Regulation36TransitionalActLinkedCompliant
     regulation36PreservingTransitionFixture
     { regulation36TransitionalActFixture with
       correspondingNewProvisionIdentity := none } := by
-  simp [Regulation36TransitionalActLinkedCompliant, Regulation36Compliant,
+  simp [Regulation36TransitionalActLinkedCompliant, Regulation36CorrespondenceCompliant, Regulation36Compliant,
     regulation36PreservingTransitionFixture, regulation36TransitionalActFixture]
 
 /-- A record cannot claim that an act was done under the repealed regulations
@@ -22467,7 +22467,7 @@ without identifying the act itself. -/
 example : ¬ Regulation36TransitionalActLinkedCompliant
     regulation36PreservingTransitionFixture
     { regulation36TransitionalActFixture with priorActIdentity := 0 } := by
-  simp [Regulation36TransitionalActLinkedCompliant, Regulation36Compliant,
+  simp [Regulation36TransitionalActLinkedCompliant, Regulation36CorrespondenceCompliant, Regulation36Compliant,
     regulation36PreservingTransitionFixture, regulation36TransitionalActFixture]
 
 def regulation36UnpreservedPriorAct : Regulation36Transitional :=
