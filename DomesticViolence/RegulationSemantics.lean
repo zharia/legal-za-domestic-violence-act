@@ -144,10 +144,22 @@ structure Regulation2Notice where
 def Regulation2Compliant (n : Regulation2Notice) : Prop :=
   n.correspondsSubstantiallyWithForm1
 
+/-- Regulation 3(1)(a) permits the substantive explanation to be given
+to either the complainant or a person acting on the complainant's behalf.
+The remaining notice-delivery, reading, inquiry and request steps are
+addressed to the complainant as the regulation separately specifies. -/
+inductive Regulation3ExplanationRecipient where
+  | complainant
+  | personActingOnComplainantBehalf
+  deriving DecidableEq, Repr
+
 /-- Regulation 3 expands the content and delivery steps for the section 2(c)
-explanation. Request-dependent explanations remain conditional. -/
+explanation. The responsible actor and the two recipient routes are explicit;
+request-dependent explanations remain conditional. -/
 structure Regulation3Explanation where
   reasonablyPossibleToPerformRegulation3 : Prop
+  actorIsSapsMember : Prop
+  explanationRecipient : Regulation3ExplanationRecipient
   explainsShelterAndMedicalAssistance : Prop
   explainsProtectionOrderRightEvenWithoutCriminalComplaint : Prop
   explainsSafetyMonitoringNoticeOption : Prop
@@ -166,7 +178,11 @@ structure Regulation3Explanation where
 
 def Regulation3Compliant (e : Regulation3Explanation) : Prop :=
   e.reasonablyPossibleToPerformRegulation3 →
-    (e.explainsShelterAndMedicalAssistance ∧
+    (e.actorIsSapsMember ∧
+     (match e.explanationRecipient with
+      | .complainant => True
+      | .personActingOnComplainantBehalf => True) ∧
+     e.explainsShelterAndMedicalAssistance ∧
      e.explainsProtectionOrderRightEvenWithoutCriminalComplaint ∧
      e.explainsSafetyMonitoringNoticeOption ∧
      e.explainsCriminalComplaintRight ∧
