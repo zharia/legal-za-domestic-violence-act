@@ -1759,3 +1759,6 @@ Official Gazette review confirms separate triggers: (4) requires Forms 40/41 whe
 
 
 **Accepted:** Regulation 24(4)–(5) conditional timing layer passed exact-head full CI `51916537832` at `f77217e008d8b90141e068311f37fe7afb11190e`. Follow-on integration at `74b74a1b9dd97ce35c3e5afd8279c49aa6d1cb85` composes the timing rule with optional Form 40/41/42 provenance: a source packet is required when service under (3) activates capture; absent service leaves the source packet optional. Partial-service and total-non-service positive cases plus a missing-source negative case are included. Exact-head CI `51916912243` queued. This does not establish that capture is prohibited in total non-service cases.
+
+
+**Semantic correction:** removed the stale unconditional Forms 40/41 capture requirement from `Regulation24Compliant`. The subregulation (4) branch now requires form completion and court approach only; the distinct subregulation (5) timing predicate governs ICMS/repository capture after service under (3). The alternative source packet remains a documentary evidence predicate, not a universal requirement that every alternative-service case must contain a capture record. The integrated timing/source/party-service composition is being verified at `3a9caa80f3a1da64774aec922fcc580f4e1e395a` (CI `51918316317` queued).
