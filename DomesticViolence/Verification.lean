@@ -14073,6 +14073,104 @@ example : ¬ Regulation32ElectronicServiceEventCompliant
     regulation32ElectronicServiceEventFixture]
 
 
+/-! Regulation 32(5)–(6), (11) and (18): join electronic service to Form 40. -/
+
+def regulation32ElectronicServiceReturnJoinFixture :
+    Regulation32ElectronicServiceReturnJoin :=
+  { electronicService :=
+      { regulation32ElectronicServiceEventFixture with
+        returnOfServiceIdentity := some 130
+        proofAttachedToReturnIdentity := some 130 }
+    form40Return :=
+      { regulation32Form40EventFixture with
+        serviceEventIdentity := 130
+        returnEventIdentity := 130
+        serviceOrAttemptTimeMinutes := 7000
+        returnFilerIdentity := 131
+        documentIdentity := 132
+        returnDocumentIdentity := 132
+        intendedRecipientIdentity := 133
+        returnIntendedRecipientIdentity := 133
+        actualRecipientIdentity := none
+        form := { regulation32Form40Fixture with
+          serverIdentity := 131
+          handServiceDeclared := False
+          electronicSendingDeclared := True
+          nonServiceDeclared := False } } }
+
+example : Regulation32ElectronicServiceReturnJoinCompliant
+    regulation32ElectronicServiceReturnJoinFixture := by
+  simp [Regulation32ElectronicServiceReturnJoinCompliant,
+    Regulation32ElectronicServiceEventCompliant,
+    Regulation32Form40EventLinkedCompliant, Regulation32Form40Compliant,
+    regulation32ElectronicServiceReturnJoinFixture,
+    regulation32ElectronicServiceEventFixture,
+    regulation32Form40EventFixture, regulation32Form40Fixture,
+    IsRegulation32ReturnFiler]
+
+/-- A transmission cannot be attached to a different Form 40 service event. -/
+example : ¬ Regulation32ElectronicServiceReturnJoinCompliant
+    { regulation32ElectronicServiceReturnJoinFixture with
+      form40Return := {
+        regulation32ElectronicServiceReturnJoinFixture.form40Return with
+        serviceEventIdentity := 131
+        returnEventIdentity := 131
+      } } := by
+  simp [Regulation32ElectronicServiceReturnJoinCompliant,
+    Regulation32ElectronicServiceEventCompliant,
+    Regulation32Form40EventLinkedCompliant, Regulation32Form40Compliant,
+    regulation32ElectronicServiceReturnJoinFixture,
+    regulation32ElectronicServiceEventFixture,
+    regulation32Form40EventFixture, regulation32Form40Fixture,
+    IsRegulation32ReturnFiler]
+
+/-- A delivery report cannot be reused for a different document. -/
+example : ¬ Regulation32ElectronicServiceReturnJoinCompliant
+    { regulation32ElectronicServiceReturnJoinFixture with
+      form40Return := {
+        regulation32ElectronicServiceReturnJoinFixture.form40Return with
+        documentIdentity := 139
+        returnDocumentIdentity := 139
+      } } := by
+  simp [Regulation32ElectronicServiceReturnJoinCompliant,
+    Regulation32ElectronicServiceEventCompliant,
+    Regulation32Form40EventLinkedCompliant, Regulation32Form40Compliant,
+    regulation32ElectronicServiceReturnJoinFixture,
+    regulation32ElectronicServiceEventFixture,
+    regulation32Form40EventFixture, regulation32Form40Fixture,
+    IsRegulation32ReturnFiler]
+
+/-- The sender of the electronic event must be the Form 40 server. -/
+example : ¬ Regulation32ElectronicServiceReturnJoinCompliant
+    { regulation32ElectronicServiceReturnJoinFixture with
+      electronicService := {
+        regulation32ElectronicServiceReturnJoinFixture.electronicService with
+        senderIdentity := 138
+      } } := by
+  simp [Regulation32ElectronicServiceReturnJoinCompliant,
+    Regulation32ElectronicServiceEventCompliant,
+    Regulation32Form40EventLinkedCompliant, Regulation32Form40Compliant,
+    regulation32ElectronicServiceReturnJoinFixture,
+    regulation32ElectronicServiceEventFixture,
+    regulation32Form40EventFixture, regulation32Form40Fixture,
+    IsRegulation32ReturnFiler]
+
+/-- The electronic return must be the same return recorded in Form 40. -/
+example : ¬ Regulation32ElectronicServiceReturnJoinCompliant
+    { regulation32ElectronicServiceReturnJoinFixture with
+      electronicService := {
+        regulation32ElectronicServiceReturnJoinFixture.electronicService with
+        returnOfServiceIdentity := some 137
+        proofAttachedToReturnIdentity := some 137
+      } } := by
+  simp [Regulation32ElectronicServiceReturnJoinCompliant,
+    Regulation32ElectronicServiceEventCompliant,
+    Regulation32Form40EventLinkedCompliant, Regulation32Form40Compliant,
+    regulation32ElectronicServiceReturnJoinFixture,
+    regulation32ElectronicServiceEventFixture,
+    regulation32Form40EventFixture, regulation32Form40Fixture,
+    IsRegulation32ReturnFiler]
+
 def regulation32PoliceAssistanceFixture : Regulation32PoliceAssistanceEvent :=
   { serviceEventIdentity := 10
     serverIdentity := 41
