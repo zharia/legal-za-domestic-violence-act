@@ -89,3 +89,8 @@ The source-evidence examples now unfold the typed Form 35 fixture so the identit
 ### Inventory follow-up
 
 Source-evidence proof contexts now explicitly unfold both the Form 35 content fixture and its compliance predicate. The previous inventory had reduced the fixture to its literal record but left the compliance predicate opaque; this is corrected without changing the field requirements.
+
+
+### Prescribed field label
+
+The Form 35 commissioner address field is named `commissionerBusinessAddressRecorded` in the model, matching the form's “Business Address” label rather than using the generic “work address” label. No substantive requirement changed.
