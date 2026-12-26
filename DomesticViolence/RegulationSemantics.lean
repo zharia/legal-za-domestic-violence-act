@@ -4512,6 +4512,7 @@ structure Regulation29RecipientService where
   serviceMode : RegulationServiceMode
   effectedByClerkOfCourt : Prop
   certifiedCopyHandedIfInPerson : Prop
+  serviceTimeMinutes : Nat
   returnOfService : Regulation32ServiceReturn
 
 def Regulation29RecipientServiceCompliant
@@ -4759,6 +4760,10 @@ def Regulation29NotificationSourceEvidenceLinked
   source.protectionOrderIssueTimeMinutes ≤ source.notificationTimeMinutes ∧
   source.notificationTimeMinutes ≤ source.stationServiceTimeMinutes ∧
   source.notificationTimeMinutes ≤ source.commissionerServiceTimeMinutes ∧
+  source.stationServiceTimeMinutes =
+    join.stationCommanderService.serviceTimeMinutes ∧
+  source.commissionerServiceTimeMinutes =
+    join.nationalCommissionerService.serviceTimeMinutes ∧
   source.stationServiceTimeMinutes ≤ source.icmsCaptureTimeMinutes ∧
   source.commissionerServiceTimeMinutes ≤ source.icmsCaptureTimeMinutes ∧
   source.form37SourceOriginRecorded ∧
