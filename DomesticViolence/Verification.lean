@@ -13731,8 +13731,11 @@ def regulation32ElectronicServiceEventFixture : Regulation32ElectronicServiceEve
     documentTransmitted := True
     receivedOrPrintedDocumentHasForceOfOriginal := True
     deliveryEvidenceIdentity := some 135
+    deliveryEvidenceServiceEventIdentity := 130
     returnOfServiceIdentity := some 136
+    returnServiceEventIdentity := 130
     proofAttachedToReturn := True
+    proofAttachedToReturnIdentity := some 136
     electronicallyServedDocumentRegardedAsOriginalWithoutCertification := True }
 
 example : Regulation32ElectronicServiceEventCompliant
@@ -14147,6 +14150,32 @@ example : Regulation32NonServiceRoutingCompliant
       failedHandServiceActor := .sapsMember } := by
   simp [Regulation32NonServiceRoutingCompliant,
     regulation32NonServiceRoutingFixture]
+
+
+
+
+/-- Delivery evidence must belong to the service event whose transmission
+it proves. -/
+example : ¬ Regulation32ElectronicServiceEventCompliant
+    { regulation32ElectronicServiceEventFixture with
+      deliveryEvidenceServiceEventIdentity := 131 } := by
+  simp [Regulation32ElectronicServiceEventCompliant,
+    regulation32ElectronicServiceEventFixture]
+
+/-- The return of service must identify the same service event. -/
+example : ¬ Regulation32ElectronicServiceEventCompliant
+    { regulation32ElectronicServiceEventFixture with
+      returnServiceEventIdentity := 137 } := by
+  simp [Regulation32ElectronicServiceEventCompliant,
+    regulation32ElectronicServiceEventFixture]
+
+/-- The delivery proof must be attached to the specific return, not merely
+to some return record. -/
+example : ¬ Regulation32ElectronicServiceEventCompliant
+    { regulation32ElectronicServiceEventFixture with
+      proofAttachedToReturnIdentity := some 138 } := by
+  simp [Regulation32ElectronicServiceEventCompliant,
+    regulation32ElectronicServiceEventFixture]
 
 
 end DomesticViolenceAct
