@@ -18467,6 +18467,22 @@ example (w : Regulation10SafetyMonitoringWorkflow)
 
 
 
+
+
+/-- The Form 10 expiry-report station commander must be the same commander
+who received the safety-monitoring notice in the operational workflow. -/
+example : ¬ Regulation10Compliant
+    { regulation10SuccessfulService with
+      identityLink := {
+        regulation10SuccessfulService.identityLink with
+        stationCommanderIdentity := 999
+      } } := by
+  simp [Regulation10Compliant, Regulation10OperationalCompliant,
+    Regulation10ReportCompliant, Regulation10Form10OrderCompliant,
+    Regulation10ExpiryReportCompliant, Regulation10IdentityLinked,
+    regulation10SuccessfulService, regulation10ValidForm10Order,
+    RegulationDateOnOrAfter, RegulationDateBefore]
+
 /-! Regulation 10 Form 10: the expiry report must be filed with the court
 by the actor selected in the order, and a delegate must be authorised. -/
 
