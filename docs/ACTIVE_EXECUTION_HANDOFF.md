@@ -1782,3 +1782,6 @@ Regulation 26 source provenance now separately tracks the protection-order docum
 
 
 **Accepted:** Regulation 26 conditional hand-forwarding certification and initial source-key hardening passed exact-head full CI `51926962459` at `97e8d809ea9c1897cebec6ab27cb899e156d63fd`. **Accepted:** Regulation 25 positive warrant/issue-day source-key requirements and zero-value negative regressions passed exact-head full CI `51927184980` at `44876378f642fb66817bddbe563e8dde4812734e`. The next open verification gate is the expanded Regulation 26 protection-order/further-warrant police-bundle artifact provenance at `f822ad14b48439c50ad2a65c3aacf636cdfadac6` (run `51927466113`).
+
+
+**Accepted:** Regulation 26 protection-order and further-warrant police-bundle artifact provenance passed exact-head full CI `51927466113` at `f822ad14b48439c50ad2a65c3aacf636cdfadac6`. The source model now distinguishes legal order/warrant identity from the document/artifact actually transmitted, and rejects substitution of the protection-order document/artifact or further-warrant bundle artifact. Next: audit Regulation 27 Form 35 field-level requirements and the complaint-to-police source receipt chain; do not infer any additional actor qualification not stated in the regulation.
