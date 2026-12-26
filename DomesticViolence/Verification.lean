@@ -30201,6 +30201,14 @@ example : ¬ Regulation18Compliant
   simp [Regulation18Compliant, Regulation18Form20ContentCompliant,
     Regulation18Form21ContentCompliant, regulation18ValidAdditionalEvidence]
 
+/-- Form 21 submitted one minute after the Form 20 deadline is late,
+even when the filing record claims otherwise. -/
+example : ¬ Regulation18Compliant
+    { regulation18ValidAdditionalEvidence with
+      providerAffidavitSubmissionMinuteOfDay := 721 } := by
+  simp [Regulation18Compliant, Regulation18Form20ContentCompliant,
+    Regulation18Form21ContentCompliant, regulation18ValidAdditionalEvidence]
+
 /-- Form 21 must record each of the prescribed oath-question answers. -/
 example : ¬ Regulation18Compliant
     { regulation18ValidAdditionalEvidence with
