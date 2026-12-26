@@ -608,6 +608,8 @@ theorem every_regulation9_document_kind_is_registered
 
 structure Regulation9Capture where
   documentKind : Regulation9DocumentKind
+  clerkIdentity : Nat
+  actorIsClerkOfCourt : Prop
   caseOrUniqueReference : String
   relatedSafetyMonitoringNoticeIdentity : Option Nat
   scannedOrConvertedToRepositoryCompatibleFormat : Prop
@@ -620,6 +622,8 @@ structure Regulation9Capture where
   uploadedAsSoonAsPossibleAfterSubmissionOrFiling : Prop
 
 def Regulation9Compliant (c : Regulation9Capture) : Prop :=
+  0 < c.clerkIdentity ∧
+  c.actorIsClerkOfCourt ∧
   c.scannedOrConvertedToRepositoryCompatibleFormat ∧
   c.uploadedUnderCaseOrUniqueReference ∧
   c.caseOrUniqueReference ≠ "" ∧
@@ -629,6 +633,18 @@ def Regulation9Compliant (c : Regulation9Capture) : Prop :=
   c.legalPractitionerParticularsCaptured ∧
   c.returnDateCapturedWhenApplicable ∧
   c.uploadedAsSoonAsPossibleAfterSubmissionOrFiling
+
+theorem regulation9_requires_clerk_actor
+    (c : Regulation9Capture)
+    (h : Regulation9Compliant c) :
+    c.actorIsClerkOfCourt :=
+  h.2.1
+
+theorem regulation9_requires_identified_clerk
+    (c : Regulation9Capture)
+    (h : Regulation9Compliant c) :
+    0 < c.clerkIdentity :=
+  h.1
 
 theorem regulation9_requires_nonempty_case_or_unique_reference
     (c : Regulation9Capture)
