@@ -22486,6 +22486,72 @@ def regulation36NoCorrespondingAct : Regulation36Transitional :=
 example : Regulation36Compliant regulation36NoCorrespondingAct := by
   simp [Regulation36Compliant, regulation36NoCorrespondingAct]
 
+/-- Documentary evidence supporting the supplied Regulation 36 provision
+correspondence classification. The fixture is a proof-control record, not a
+claim that a real-world historical act has been legally classified. -/
+def regulation36CorrespondenceSourceFixture :
+    Regulation36CorrespondenceSourceEvidence :=
+  { priorActIdentity := 3601
+    priorActEvidenceDocumentIdentity := 3604
+    priorActEvidenceArtifactIdentity := 3605
+    priorActEvidenceOriginRecorded := True
+    priorActEvidenceAuthenticityAssessed := True
+    repealedInstrumentDocumentIdentity := 3606
+    repealedInstrumentArtifactIdentity := 3607
+    repealedInstrumentSourceLocator := "GN R.1311 of 5 November 1999"
+    repealedInstrumentOriginRecorded := True
+    repealedInstrumentAuthenticityAssessed := True
+    repealedProvisionIdentity := 3602
+    newInstrumentDocumentIdentity := 3608
+    newInstrumentArtifactIdentity := 3609
+    newInstrumentSourceLocator := "GN R.3289, GG 48428, 14 April 2023"
+    newInstrumentOriginRecorded := True
+    newInstrumentAuthenticityAssessed := True
+    correspondingNewProvisionIdentity := some 3603
+    assessmentDocumentIdentity := 3610
+    assessmentArtifactIdentity := 3611
+    assessmentSourceLocator := "Regulation 36 correspondence assessment"
+    assessmentOriginRecorded := True
+    assessmentAuthenticityAssessed := True
+    comparisonReasonRecorded := True
+    assessmentConclusionMatchesClassification := True }
+
+example : Regulation36CorrespondenceSourceEvidenceLinked
+    regulation36TransitionalActFixture
+    regulation36CorrespondenceSourceFixture := by
+  decide
+
+/-- A source assessment that does not attest to the classification supplied
+to the transition model is not a valid documentary trace. -/
+example : ¬ Regulation36CorrespondenceSourceEvidenceLinked
+    regulation36TransitionalActFixture
+    { regulation36CorrespondenceSourceFixture with
+      assessmentConclusionMatchesClassification := False } := by
+  decide
+
+/-- A source packet missing authentication assessment for the new
+Regulations cannot ground the claimed provision correspondence. -/
+example : ¬ Regulation36CorrespondenceSourceEvidenceLinked
+    regulation36TransitionalActFixture
+    { regulation36CorrespondenceSourceFixture with
+      newInstrumentAuthenticityAssessed := False } := by
+  decide
+
+/-- The old provision identity in the assessment must be the provision
+under which the prior act was actually recorded. -/
+example : ¬ Regulation36CorrespondenceSourceEvidenceLinked
+    regulation36TransitionalActFixture
+    { regulation36CorrespondenceSourceFixture with
+      repealedProvisionIdentity := 3699 } := by
+  decide
+
+/-- The source locator for the repeal instrument cannot be omitted. -/
+example : ¬ Regulation36CorrespondenceSourceEvidenceLinked
+    regulation36TransitionalActFixture
+    { regulation36CorrespondenceSourceFixture with
+      repealedInstrumentSourceLocator := "" } := by
+  decide
+
 /-! ## Regulation 11 to Regulation 32 integrated service regressions -/
 
 /-- A complete in-person Regulation 11 service event, with the intended
