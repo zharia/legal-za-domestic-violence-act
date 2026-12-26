@@ -37085,6 +37085,92 @@ example : ¬ Section5BProviderOutcomeSourceEvidenceLinked
     Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
     IsRegulation32HandServiceActor, regulation11To32ValidInPersonJoin]
 
+def section5BFailureToFurnishRefusedExtensionDecision :
+    Section5BProviderApplicationDecisionIdentityLink :=
+  { section5BFailureToFurnishExtensionDecision with
+      response := {
+        section5BFailureToFurnishExtensionDecision.response with
+        responseTiming := {
+          section5BFailureToFurnishExtensionDecision.response.responseTiming with
+          extensionGranted := False } }
+      outcome := .extensionRefused }
+
+def section5BFailureToFurnishRefusedExtensionOutcomeService :
+    Regulation19To32ServiceJoin :=
+  { section5BFailureToFurnishReg19ExtensionServiceJoin with
+      outcome := {
+        section5BFailureToFurnishReg19ExtensionServiceJoin.outcome with
+        outcomeMarkedSuccessful := False
+        outcomeMarkedUnsuccessful := True } }
+
+theorem section5BFailureToFurnishRefusedExtensionSourceLinked :
+    Section5BProviderApplicationDecisionSourceLinked
+      section5BFailureToFurnishRefusedExtensionDecision
+      section5BFailureToFurnishReg17ExtensionJoin
+      section5BFailureToFurnishApplicationSource
+      section5BFailureToFurnishRefusedExtensionOutcomeService
+      section5BFailureToFurnishOutcomeSource := by
+  have hDecision :
+      Section5BProviderApplicationDecisionIdentityLinked
+        section5BFailureToFurnishRefusedExtensionDecision := by
+    simp [Section5BProviderApplicationDecisionIdentityLinked,
+      section5BFailureToFurnishRefusedExtensionDecision,
+      section5BFailureToFurnishExtensionDecision,
+      section5BExtensionDecisionFixture, section5BResponseFixture,
+      section5BDirectServiceFixture, Section5BDirectionServed,
+      Section5BDirectionServiceCompliant,
+      Section5BProviderApplicationDecisionCompliant]
+  have hApplication :
+      Section5BProviderApplicationSourceEvidenceLinked
+        section5BFailureToFurnishRefusedExtensionDecision
+        section5BFailureToFurnishReg17ExtensionJoin
+        section5BFailureToFurnishApplicationSource := by
+    simp [Section5BProviderApplicationSourceEvidenceLinked,
+      section5BFailureToFurnishRefusedExtensionDecision,
+      section5BFailureToFurnishExtensionDecision,
+      section5BFailureToFurnishReg17ExtensionJoin,
+      section5BFailureToFurnishApplicationSource,
+      regulation17ValidExtensionJoin, regulation17ValidProviderApplication,
+      Regulation17FilingJoinCompliant, Regulation17Compliant,
+      Regulation17FilingIdentityLinked]
+  have hOutcomeJoin :
+      Regulation19To32ServiceJoinCompliant
+        section5BFailureToFurnishRefusedExtensionOutcomeService := by
+    simp [Regulation19To32ServiceJoinCompliant, Regulation19Compliant,
+      Regulation19To32IdentityLinked,
+      section5BFailureToFurnishRefusedExtensionOutcomeService,
+      section5BFailureToFurnishReg19ExtensionServiceJoin,
+      section5BFailureToFurnishReg17ExtensionJoin,
+      regulation19To32ValidInPersonJoin, regulation19ValidProviderOutcome,
+      regulation17ValidExtensionJoin, regulation17ValidProviderApplication,
+      Regulation17FilingJoinCompliant, Regulation17Compliant,
+      Regulation17FilingIdentityLinked, regulation15ClerkHandAuthority,
+      Regulation32Compliant, Regulation32AuthorityCompliant,
+      Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+      Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
+      IsRegulation32HandServiceActor, regulation11To32ValidInPersonJoin]
+  have hOutcome :
+      Section5BProviderOutcomeSourceEvidenceLinked
+        section5BFailureToFurnishRefusedExtensionOutcomeService
+        section5BFailureToFurnishOutcomeSource := by
+    refine ⟨hOutcomeJoin, ?_⟩
+    simp [Section5BProviderOutcomeSourceEvidenceLinked,
+      section5BFailureToFurnishRefusedExtensionOutcomeService,
+      section5BFailureToFurnishReg19ExtensionServiceJoin,
+      section5BFailureToFurnishReg17ExtensionJoin,
+      section5BFailureToFurnishOutcomeSource,
+      regulation19To32ValidInPersonJoin, regulation19ValidProviderOutcome,
+      regulation17ValidExtensionJoin, regulation17ValidProviderApplication]
+  refine ⟨hDecision, hApplication, hOutcome, rfl, rfl, rfl, rfl, rfl,
+    rfl, rfl, rfl, rfl, ?_⟩
+  simp [section5BFailureToFurnishRefusedExtensionDecision,
+    section5BFailureToFurnishExtensionDecision,
+    section5BFailureToFurnishRefusedExtensionOutcomeService,
+    section5BFailureToFurnishReg19ExtensionServiceJoin,
+    section5BFailureToFurnishReg17ExtensionJoin,
+    regulation17ValidExtensionJoin, regulation19To32ValidInPersonJoin,
+    regulation19ValidProviderOutcome, section5BExtensionDecisionFixture]
+
 def section5BFailureToFurnishExtensionApplicationDecisionSourceFixture :
     Section5BFailureToFurnishApplicationDecisionSourceLink :=
   { base := section5BFailureToFurnishExtensionBaseFixture
