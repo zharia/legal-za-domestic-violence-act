@@ -38778,14 +38778,15 @@ example : Section5BDirectionServiceSourceEvidenceLinked
 
 /-- Form 18 response provenance remains independently linked to its
 direction, provider, case, affidavit, ICMS capture and court submission. -/
+def section5BFailureToFurnishForm18Content : Regulation16Form18Content :=
+  { regulation16ValidForm18Content with
+    directionIdentity := 700
+    providerIdentity := 11 }
+
 def section5BFailureToFurnishForm18Response :
     Regulation16FilingJoin :=
   { regulation16ValidFilingJoin with
-    form18Content := {
-      regulation16ValidFilingJoin.form18Content with
-      directionIdentity := 700
-      providerIdentity := 11
-    }
+    form18Content := section5BFailureToFurnishForm18Content
     identityLink := {
       regulation16ValidFilingJoin.identityLink with
       directionIdentity := 700
@@ -38830,7 +38831,8 @@ theorem section5BFailureToFurnishForm18ResponseSourceLinked :
     regulation16ValidFilingJoin, regulation16ValidProviderAffidavit,
     Regulation16FilingJoinCompliant, Regulation16Compliant,
     Regulation16Form18ContentCompliant, Regulation16FilingIdentityLinked,
-    regulation16ValidForm18Content, section5BFailureToFurnishForm18ResponseSource,
+    regulation16ValidForm18Content, section5BFailureToFurnishForm18Content,
+    section5BFailureToFurnishForm18ResponseSource,
     section5BCalendarFixture, hValid]
 
 
