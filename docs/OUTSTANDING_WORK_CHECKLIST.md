@@ -3717,3 +3717,9 @@ Add a source-evidence layer that separately identifies the Form 34 affidavit and
 - [x] Add negative Form 19 court-submission artifact and Form 22 service-return-event substitution regressions.
 - [ ] Exact-head CI for `eb1111f449f33273ebcd33ce95289b28c71fa2a8`.
 - [ ] Add source-linked refused-extension, granted-cancellation and refused-cancellation scenarios.
+
+
+- [x] Form 19 court-submission artifact and Form 22 service-return-event negative source regressions passed exact-head CI `51867929774`.
+- [x] Add refused-extension, granted-cancellation and refused-cancellation identity-level scenarios.
+- [x] Reject a cancellation outcome paired with an extension application.
+- [ ] Exact-head CI for outcome-matrix head `9533636da465f4d4c3ebcc0d652a9b43bc200541`.
