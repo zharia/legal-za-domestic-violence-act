@@ -2066,3 +2066,6 @@ The first Regulation 26 certification run `51926619719` failed in `Verification.
 
 
 Regulation 25 source evidence now rejects zero-valued warrant and issue-day identities even when all copied values agree. Negative regressions added; exact-head CI pending at `44876378f642fb66817bddbe563e8dde4812734e` (`51927184980`). Regulation 26 hand-delivery certification correction and its fixture repair remain pending exact-head full CI.
+
+
+Regulation 26's protection-order copy and further-warrant copy now have explicit artifact provenance in the police bundle, not merely logical order/warrant identity continuity. Court-record and police-bundle document/artifact keys are joined, with source-origin/authenticity and artifact-match propositions; negative substitution tests added. Exact-head CI pending at `f822ad14b48439c50ad2a65c3aacf636cdfadac6`.
