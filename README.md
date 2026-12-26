@@ -1846,3 +1846,6 @@ Police-assistance evidence is additionally joined to the originating Form 40 eve
 
 
 **Regulation 33 refinement:** register records now reject zero-valued matter, notice, outcome, clerk and optional related-order identities. Conditional court-order records remain optional where no related order exists. Regression coverage rejects zero identity sentinels. Exact-head CI is pending; see [the completion ledger](docs/COMPLETION_PROGRESS.md).
+
+
+**Verification note:** event-link predicates were reordered after CI exposed proof-order friction in negative identity-substitution regressions. The compliance conditions remain intact; only the order of conjunctions changed. Exact-head CI is pending.
