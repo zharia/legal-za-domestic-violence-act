@@ -1714,3 +1714,8 @@ Added direct response-clock consequences at `188fe55f5f34444937432232938e3929a5f
 
 
 **Accepted:** the response-clock consequence proofs passed exact-head full CI `51871488544` at `188fe55f5f34444937432232938e3929a5f5a2c9`. The s 5B(11)(a) source-linked four-outcome matrix and the refused-extension deadline consequence are now verified. Next U-028 focus: proportionate Regulation 20/Form 24–26 challenge evidence, related service and cost scenarios, and unresolved statutory-source reconciliations. Preserve source identity, authenticity and factual statutory compliance as separate predicates.
+
+
+### Next s 5B(11)(b) assurance increment
+
+Added negative cross-route Form 24/Form 26 substitution tests, plus same-order/different-challenge and same-challenge/different-Form-25-request substitutions for the Form 26 route. Code head `e9e7ab7f597d5273616e509aea2fda6007814b18`; exact-head full CI pending. If the tests pass, close the direct affidavit-route cross-substitution audit and proceed to the remaining U-028 scenario/source reconciliation; do not infer authenticity or truth from the source joins.
