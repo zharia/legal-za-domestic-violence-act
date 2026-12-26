@@ -28,3 +28,8 @@ The Form 18 content record is joined to the existing Regulation 16 filing identi
 ## Interpretation limits
 
 The predicates establish required content/evidence fields, not the truth of provider records, the factual accuracy of supplied identity particulars, or the adequacy of any additional information. The Form 18 fields remain source-bounded to the prescribed form and Regulation 16; they do not purport to decide the separate substantive duties under section 5B or section 17(3). Exact-head CI is pending.
+
+
+## Deponent-to-authorisation identity join
+
+The Form 18 filing join now requires the named deponent identity in the affidavit content to equal the person identity recorded in the attached provider authorisation. The valid fixture binds both to identity 502; a negative regression rejects a substituted authorisation identity. This establishes identity continuity only and does not decide the legal sufficiency or truth of the authorisation instrument. Exact-head CI pending.
