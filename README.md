@@ -1679,3 +1679,6 @@ This is a documented audit milestone only. Form-level Lean refinement and exact-
 ### Regulation 32 implementation status — Forms 40–42
 
 The field-level Lean models for Forms 40, 41 and 42 are now present, including service-event/document/recipient joins, conditional Form 40 hand/electronic/non-service branches, Form 41 requester capacity and success reasons, and Form 42 grant/refusal outcomes with concrete authorised terms. Positive and negative regression examples cover missing and mismatched particulars. The pinned Lean build has passed for the combined implementation; the executable model inventory remains pending on the latest observed run. See [the source audit](source/regulation-32-forms40-42-field-audit-2026-12-26.md) and [the completion ledger](docs/COMPLETION_PROGRESS.md).
+
+
+Regulation 32 has also been refined to distinguish the three filing channels already defined in the model (hand delivery, email/facsimile and online portal), retain channel-specific delivery/proof artifacts, enforce the event-relative 24-hour limit, and link a distinct filing event back to its originating service event. The latest identity refinement and its regression are recorded in the [completion ledger](docs/COMPLETION_PROGRESS.md); exact-head CI remains pending.
