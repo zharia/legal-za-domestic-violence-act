@@ -2051,3 +2051,6 @@ Form 24/25/26 source artifact joins to Regulation 20 identity-link copies are ac
 ### Regulation 24(4)–(5) capture timing — conditional model added, integration open
 
 The official text distinguishes inability to serve (subregulation (4), Forms 40/41 completion and court approach) from capture/recording after service under subregulation (3) (subregulation (5)). The new `Regulation24Subreg45CaptureTiming` model captures the distinction and tests partial service, total non-service and missing capture after service. It deliberately does not say capture is prohibited where no service under (3) occurs. The existing alternative-service source packet still requires integration with this conditional trigger; exact-head CI for `f77217e008d8b90141e068311f37fe7afb11190e` is pending (`51916537832`).
+
+
+The Regulation 24(4)–(5) conditional timing layer passed full CI `51916537832`. The follow-on composition with optional Form 40/41/42 provenance is implemented at `74b74a1b9dd97ce35c3e5afd8279c49aa6d1cb85`; exact-head CI `51916912243` pending. Remaining work is to ensure the party-level service event used for `serviceEffectedUnderSubreg3` is itself joined to the successful service record, not merely represented as a free-standing proposition.
