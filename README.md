@@ -1798,3 +1798,6 @@ The Form 41/Form 42 chain now preserves the originating failed-service event as 
 
 
 The Form 40 event now enforces the Regulation 32(7) return-filer actor set (clerk, SAPS member or sheriff), independently of the 32(1) hand-service actor set. This increment passed full CI on exact commit `d73bf59e7c32c779edd9c0c35d818d5d9c9008ca` ([run 51979708883](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51979708883)).
+
+
+The Form 40 server identity is now joined to the typed return-filer identity and passed full CI on exact commit `4817b2c075ee1c72395b214cda3ad7b49848b62a` ([run 51979924242](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51979924242)). A further return-filing-to-Form40/clerk-destination join is undergoing verification.
