@@ -65,7 +65,7 @@ The s 21 model now treats predecessor-Act origin as the text-level trigger and r
 - [x] Resolve U-081 at the model boundary by removing the unexpressed pending-at-commencement prerequisite while retaining pending status as contextual evidence; independent legal review of case-specific consequences remains open.
 - [ ] Complete A1 global source-currency/discrepancy disposition and independent legal review.
 
-**No Lean code changed and no Lean CI was run in this source-only increment.**
+**Original source-only tranche:** no Lean code changed and no Lean CI was run at that time. The later model-boundary correction is recorded in Section 7 below.
 
 ## 6. Primary authorities
 
