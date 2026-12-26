@@ -148,3 +148,8 @@ The final regression tranche additionally rejects an empty concrete-attempt list
 ### Regulation 32(3) — police-assistance request and performance provenance
 
 The event record now distinguishes the request itself (positive request identity and requested SAPS-member identity) from assistance actually rendered (separate rendering-member identity). If assistance is rendered, the responding member must match the requested member; if no assistance is rendered, the record cannot claim a rendering member. New negative regressions reject a substituted responding member and zero request identity. Existing constraints continue to require resistance encountered or reasonably anticipated, an authorised non-SAPS service actor and the distinct SAPS recipient. Exact-head CI pending.
+
+
+### Regulation 32(2)(a) — certified-copy handover event
+
+A new event-level record ties the certified-copy artifact to the same service event, document and actual recipient in the Form 40 record. The model requires a hand-service branch, positive artifact/document/recipient identities, document identity equality, actual-recipient equality and handover-recipient equality. Regressions reject a different document, different recipient and detached service event. This resolves the identified identity-binding gap; it does not independently prove real-world certification or handover. Exact-head CI pending.
