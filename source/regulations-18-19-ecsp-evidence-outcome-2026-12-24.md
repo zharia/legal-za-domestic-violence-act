@@ -79,3 +79,8 @@ Negative regressions reject an invalid Form 20 deadline time, an omitted Form 21
 ### Form 20 cancellation-ground continuity
 
 The Form 20 selected cancellation ground is now required to equal the ground selected in the underlying Form 19 application. A negative Regulation 18–32 regression constructs a valid Form 19 cancellation application but substitutes a different Form 20 cancellation ground; the joined workflow rejects it. Extension remains the no-cancellation-ground branch. Exact-head CI pending.
+
+
+## Form 22 field-level outcome content refinement — 26 December 2026
+
+Form 22 is now represented by a typed content record with outcome, application, direction and provider identities; the extension/cancellation selection; mutually exclusive successful/unsuccessful selections; reasons where unsuccessful; the court-identified clerk and provider service destination; magistrate signature/date; and the clerk's identity, contact details, signature, Persal number, date and office stamp. The Form 22 outcome/application/direction/provider/clerk identities are joined to the Regulation 19 application and Regulation 32 service record. The unsuccessful-outcome regression now changes the typed Form 22 fields themselves, and a separate regression rejects omission of the clerk's Persal particulars. Exact-head CI pending.
