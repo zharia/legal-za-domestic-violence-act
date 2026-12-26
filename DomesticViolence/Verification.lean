@@ -13790,23 +13790,23 @@ def regulation32ServiceCostFixture : Regulation32ServiceCostAllocation :=
 example : Regulation32PoliceAssistanceCompliant
     regulation32PoliceAssistanceFixture := by
   simp [Regulation32PoliceAssistanceCompliant,
-    regulation32PoliceAssistanceFixture]
+    regulation32PoliceAssistanceFixture, IsRegulation32HandServiceActor]
 
 example : Regulation32PoliceAssistanceCompliant
     { regulation32PoliceAssistanceFixture with policeAssistanceRendered := True } := by
   simp [Regulation32PoliceAssistanceCompliant,
-    regulation32PoliceAssistanceFixture]
+    regulation32PoliceAssistanceFixture, IsRegulation32HandServiceActor]
 
 example : ¬ Regulation32PoliceAssistanceCompliant
     { regulation32PoliceAssistanceFixture with serverIsSapsMember := True } := by
   simp [Regulation32PoliceAssistanceCompliant,
-    regulation32PoliceAssistanceFixture]
+    regulation32PoliceAssistanceFixture, IsRegulation32HandServiceActor]
 
 example : ¬ Regulation32PoliceAssistanceCompliant
     { regulation32PoliceAssistanceFixture with
       requestedPoliceMemberIdentity := none } := by
   simp [Regulation32PoliceAssistanceCompliant,
-    regulation32PoliceAssistanceFixture]
+    regulation32PoliceAssistanceFixture, IsRegulation32HandServiceActor]
 
 example : Regulation32ServiceCostAllocationCompliant
     regulation32ServiceCostFixture := by
@@ -13848,10 +13848,14 @@ example : Regulation1OfficialLanguages =
 
 example : Regulation1OlderPersonAgeThreshold .male = 65 := rfl
 example : Regulation1OlderPersonAgeThreshold .female = 60 := rfl
-example : ¬ Regulation1IsOlderPerson .male 64 := by decide
-example : Regulation1IsOlderPerson .male 65 := by decide
-example : ¬ Regulation1IsOlderPerson .female 59 := by decide
-example : Regulation1IsOlderPerson .female 60 := by decide
+example : ¬ Regulation1IsOlderPerson .male 64 := by
+  simp [Regulation1IsOlderPerson, Regulation1OlderPersonAgeThreshold]
+example : Regulation1IsOlderPerson .male 65 := by
+  simp [Regulation1IsOlderPerson, Regulation1OlderPersonAgeThreshold]
+example : ¬ Regulation1IsOlderPerson .female 59 := by
+  simp [Regulation1IsOlderPerson, Regulation1OlderPersonAgeThreshold]
+example : Regulation1IsOlderPerson .female 60 := by
+  simp [Regulation1IsOlderPerson, Regulation1OlderPersonAgeThreshold]
 
 example (origin : Regulation1DocumentOrigin) :
     Regulation1DocumentIsOriginal origin := by
