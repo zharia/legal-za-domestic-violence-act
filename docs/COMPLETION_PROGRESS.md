@@ -8335,3 +8335,8 @@ A deeper reading of Form 41 exposed that the field previously called `courtDeter
 ### Form 42 signature field precision — 26 December 2026
 
 A source-to-form check found that the typed Form 42 record called its execution field `magistrateIdentityRecorded`, whereas the Gazette form supplies a magistrate signature line and a date line. Renamed the field to `magistrateSignatureRecorded` and added a negative regression rejecting an unsigned Form 42. This avoids substituting identity knowledge for the prescribed act of signing. Commits: `0db1dde914eef6622116f069c22bc9cd9d2c1fbe`, `8e7be0abc47388217c0b0842ab192cf4bf0a7956`. Exact-head CI pending.
+
+
+### Exact-head CI success — Form 41 two-branch request semantics — 26 December 2026
+
+The Form 41 request model now correctly accepts either a specific proposed manner with reasons for likely success, or a request that the court determine the appropriate manner. Both branches and the negative incomplete-request cases passed the complete workflow on commit `b1f51a73a239a1d4c9ab6bba6e2871a556990766`: [run 51979133830](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51979133830). All stages passed, including model inventory. The subsequent Form 42 signature-field correction is a separate increment and remains pending exact-head CI.
