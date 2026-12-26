@@ -344,3 +344,8 @@ The Form 10 expiry-report actor is no longer represented only by a role category
 ### Regulation 17 — Form 19 deponent-authorisation identity (26 December 2026)
 
 The filing identity join now requires the person identified as Form 19's deponent to match the person identified in the attached provider authorisation. The new negative regression rejects a substituted authorisation identity. This strengthens identity continuity without purporting to adjudicate the instrument's legal sufficiency. Exact-head CI pending; details are in `source/regulation-17-form19-field-formalisation-2026-12-26.md`.
+
+
+### Regulation 16 — Form 18 deponent-authorisation identity (26 December 2026)
+
+The Form 18 filing join now binds the affidavit's deponent identity to the identity in the attached provider authorisation; a negative regression rejects a substituted authorisation identity. This is identity continuity, not an adjudication of the instrument's legal sufficiency. Exact-head CI pending; see `source/regulation-16-form18-field-formalisation-2026-12-26.md`.
