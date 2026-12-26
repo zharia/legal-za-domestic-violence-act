@@ -8445,3 +8445,10 @@ Lean change: `00949c6ffaad89ea1b6200c8df0e8d55d3e2b423`; fixture and regression 
 
 
 The return-filing provenance increment has been strengthened with two additional negative cases: one substitutes the server identity inside the embedded Form 40 return while leaving the filing's separate filer/sender fields unchanged; the other substitutes the service-event identity inside the embedded Form 40 return. These tests ensure the nested return itself—not merely the duplicated join keys—is authoritative for the provenance chain. Regression commit: `4f0cd2ff985ec50f58c7f43a00289eba052ecdab`; exact-head CI pending.
+
+
+### Regulation 32(15) — Form 41 requester-capacity identity consistency — 26 December 2026
+
+The Form 41 record carried a requester identity and a requester-capacity enum, but the two were not related to the named parties. Added conditional consistency rules: a requester acting in the complainant capacity must match the applicant identity; a requester acting in the respondent capacity must match the respondent identity; a person acting for the complainant must be separately identified from the complainant. The clerk capacity remains a distinct category without an invented party-identity equivalence. Added negative regressions for mismatched complainant, mismatched respondent and representative identity substitution.
+
+Lean change: `e4ec8833ea6f394f321ed78525948bc78160779d`; regressions: `316d5855788088fa0da179e174838543f4d7b7b5`. Exact-head CI pending.
