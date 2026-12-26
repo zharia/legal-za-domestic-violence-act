@@ -8409,3 +8409,10 @@ Lean change: `660311adb30fcab1969577a35410ee9d58718895`; regression change: `f74
 The Forms 41 and 42 previously recorded applicant/respondent identity particulars using completeness propositions, while the event join carried the target respondent separately. That allowed the form fields to be marked present without carrying actual stable party identifiers, and it left the Form 42 applicant/respondent values unjoined to the Form 41 request. Both forms now carry positive applicant and respondent identity values in addition to their prescribed-field completeness predicates. The Form 42 order join requires the applicant and respondent identities to remain unchanged from Form 41; the order respondent identity must also equal the intended recipient identity already linked to the failed-service/Form 40 chain. Added negative regressions for absent/zero party identifiers and for applicant or respondent substitution between request and order.
 
 Lean change: `d1e0e52a1a5ef662f6b43520bd1622735deb2752`; regression change: `b909c93dec27ac89e7b4ada2fb41b802f630edd9`. Exact-head CI pending. This is a field-level identity correction to the existing Form 40→41→42 provenance chain, not a claim that the court's actual findings or order were made.
+
+
+### Regulation 32(7) — Form 40 actual-recipient identifier validity — 26 December 2026
+
+The Form 40 event join required an actual-recipient identifier for hand service, but previously checked only that the optional value was present. A placeholder `some 0` therefore satisfied the identity-presence test. Tightened the predicate to require a strictly positive identifier when hand service is declared; electronic-only and non-service returns do not acquire an irrelevant actual-hand-recipient requirement. Added a negative regression for the zero placeholder.
+
+Lean change: `be3fc8872b39cdb00aab5d9d08258192f151d75c`; regression change: `9375e116714c7b663e3247fc3520af99db0dd0f1`. Exact-head CI pending.
