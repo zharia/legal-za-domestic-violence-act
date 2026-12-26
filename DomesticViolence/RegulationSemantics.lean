@@ -5080,6 +5080,8 @@ inductive Regulation23ServiceBundleKind
 structure Regulation23AlternativeServiceIdentityLink where
   serviceEventIdentity : Nat
   returnEventIdentity : Nat
+  form40DocumentIdentity : Nat
+  form40ArtifactIdentity : Nat
   finalOrderIdentityInOrder : Nat
   finalOrderIdentityInAlternativeRequest : Nat
   warrantIdentityInWarrantRecord : Option Nat
@@ -5110,6 +5112,8 @@ structure Regulation23AlternativeServiceJoin where
 def Regulation23AlternativeServiceIdentityLinked
     (j : Regulation23AlternativeServiceJoin) : Prop :=
   let l := j.identityLink
+  0 < l.form40DocumentIdentity ∧
+  0 < l.form40ArtifactIdentity ∧
   l.finalOrderIdentityInOrder = l.finalOrderIdentityInAlternativeRequest ∧
   (match j.bundleKind with
    | .respondentOriginalFinalOrder =>
@@ -5232,8 +5236,10 @@ def Regulation23AlternativeServiceSourceEvidenceLinked
   Regulation23AlternativeServiceJoinCompliant join ∧
   0 < source.form40DocumentIdentity ∧
   source.form40DocumentIdentity = source.form40DocumentIdentityInCourtRecord ∧
+  source.form40DocumentIdentity = join.identityLink.form40DocumentIdentity ∧
   0 < source.form40ArtifactIdentity ∧
   source.form40ArtifactIdentity = source.form40ArtifactIdentityInCourtRecord ∧
+  source.form40ArtifactIdentity = join.identityLink.form40ArtifactIdentity ∧
   0 < source.form41DocumentIdentity ∧
   source.form41DocumentIdentity = source.form41DocumentIdentityInCourtRecord ∧
   0 < source.form41ArtifactIdentity ∧
