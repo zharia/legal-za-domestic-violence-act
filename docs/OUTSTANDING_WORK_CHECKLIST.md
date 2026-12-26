@@ -3733,3 +3733,15 @@ Add a source-evidence layer that separately identifies the Form 34 affidavit and
 - [x] Add source-linked refused-cancellation Form 19/Form 22 scenario.
 - [x] Cover all four source-linked Form 19/Form 22 outcomes: extension granted/refused and cancellation granted/refused.
 - [ ] Exact-head CI for `72671015ee93e0ff7cd050d6be9f79a52a20f812`.
+
+
+### U — s 5B(11)(a) Form 19/Form 22 outcome matrix — verification open
+
+- [x] Add source-linked extension-granted and extension-refused scenarios.
+- [x] Add source-linked cancellation-granted and cancellation-refused scenarios.
+- [x] Correct granted/refused cancellation theorem pairing.
+- [x] Preserve Regulation 19 requirement to record reasons for an unsuccessful Form 22 outcome.
+- [x] Add negative test rejecting unsuccessful Form 22 outcome without recorded reasons.
+- [ ] Exact-head full CI for corrected outcome join head `072d9bd4e8efdcd132b45f469d36bc122fb41535` (run `51870821616`).
+- [ ] Exact-head full CI for unreasoned-refusal negative test head `fc3434f8188925e5fce1cdf4f6ae7d3f75a7ceaf`.
+- [ ] Confirm response-clock behaviour for refused extension and granted/refused cancellation against the operative statutory text and integrated failure assessment.
