@@ -2062,6 +2062,12 @@ structure Regulation25WarrantJoin where
 
 def Regulation25WarrantIdentityLinked (j : Regulation25WarrantJoin) : Prop :=
   let l := j.identityLink
+  0 < l.protectionOrderIdentity ∧
+  0 < l.warrantIdentity ∧
+  0 < l.caseIdentity ∧
+  0 < l.complainantIdentityInOrder ∧
+  0 < l.chosenPoliceStationIdentity ∧
+  0 < l.issueDay ∧
   l.protectionOrderIdentity = l.protectionOrderIdentityInWarrant ∧
   l.protectionOrderIdentity = l.protectionOrderIdentityInRepository ∧
   l.protectionOrderIdentity = l.protectionOrderIdentityInPoliceBundle ∧
@@ -2305,6 +2311,13 @@ structure Regulation26FurtherWarrantJoin where
 def Regulation26FurtherWarrantIdentityLinked
     (j : Regulation26FurtherWarrantJoin) : Prop :=
   let l := j.identityLink
+  0 < l.caseIdentity ∧
+  0 < l.protectionOrderIdentity ∧
+  0 < l.existingWarrantIdentity ∧
+  0 < l.furtherWarrantIdentity ∧
+  0 < l.complainantIdentity ∧
+  0 < l.chosenPoliceStationIdentity ∧
+  0 < l.issueDay ∧
   l.caseIdentity = l.caseIdentityInAffidavit ∧
   l.caseIdentity = l.caseIdentityInWarrant ∧
   l.caseIdentity = l.caseIdentityInRepository ∧
