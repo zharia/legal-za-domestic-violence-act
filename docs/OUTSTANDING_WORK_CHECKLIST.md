@@ -3854,3 +3854,14 @@ Add a source-evidence layer that separately identifies the Form 34 affidavit and
 - [x] Bind `serviceEffectedUnderSubreg3` to an actual successful party-service join, with matching case/order and a distinct party from the non-service route.
 - [x] Reject same-party substitution between successful service and alternative-service branches.
 - [x] Preserve optional Form 40/41/42 source evidence when subregulation (5)'s trigger is absent; do not treat absence as prohibited capture.
+
+
+### Regulation 26 — hand-forwarding and source identity correction
+
+- [x] Apply Regulation 32(2)(b)(ii) certification condition to a hand-delivered protection-order copy in Regulation 26.
+- [x] Preserve electronic forwarding without an invented certification requirement.
+- [x] Add hand-delivery negative and electronic-delivery positive regressions.
+- [x] Require positive Regulation 26 source case identity and issue-day token.
+- [x] Require all four Regulation 26 operational record identities to be pairwise distinct.
+- [x] Remove redundant duplicate positivity conjuncts in Regulation 25 source predicate.
+- [ ] Exact-head full CI for `844a4072f8bac3549d58ea457422755802c39e50` (run `51926619719`).
