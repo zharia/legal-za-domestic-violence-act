@@ -140,3 +140,12 @@ Exact-head full CI [51872225535](https://github.com/zharia/legal-za-domestic-vio
 ### Form 24 source-document/artifact provenance — implementation
 
 Added `Regulation20ChallengeFilingSourceEvidence` and `Regulation20ChallengeFilingSourceEvidenceLinked`. The Form 24 challenge instrument and its supporting affidavit now have separate source-document and artifact identities, court-file/capture copies, and independent source-origin/authenticity/artifact-match propositions. Both are linked to the same Form 23 order, originating service event, provider, case reference, challenge and deponent. Positive and negative challenge-artifact and affidavit-artifact substitution examples are in Verification. Code head `f29b5adec4e60168273ec8d5413d5c21206f766d`; exact-head CI `51872513065` queued.
+
+
+### Form 24 source provenance — accepted
+
+Exact-head full CI [51872513065](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51872513065) passed for `f29b5adec4e60168273ec8d5413d5c21206f766d`, including executable inventory. Form 24 challenge and affidavit artifacts are distinct and source-linked to their court-file/capture copies and the originating Form 23 service event.
+
+### s 5B(1)(b) application/direction source provenance — extension
+
+Extended `Section5BDirectionApplicationSourceLink` with source-document/artifact identities for the section 4 application, Form 16 direction and application affidavit, including court/capture copies and explicit source-origin, authenticity-assessment and artifact-match propositions. Added negative substitutions of the application capture artifact and direction court-record artifact. Code head `996b4fe8a93afa09ae5a59d1b7ac4c89c1f29fce`; exact-head CI pending.
