@@ -18757,17 +18757,6 @@ example :
   simp [Regulation17Compliant]
 
 example :
-    Regulation19Compliant
-      { outcomeCorrespondsSubstantiallyWithForm22 := True
-        requestedRelief := .extension
-        outcomeMarkedSuccessful := True
-        outcomeMarkedUnsuccessful := False
-        reasonsForUnsuccessfulOutcomeRecorded := False
-        outcomeServedOnProviderByHandOrElectronically := True
-        outcomeAndReturnCapturedOnICMSAndRepository := True } := by
-  simp [Regulation19Compliant]
-
-example :
     Regulation20Compliant
       { removalOrderCorrespondsSubstantiallyWithForm23 := True
         clerkServesProviderElectronically := True
@@ -30399,6 +30388,7 @@ def regulation19To32ValidInPersonJoin : Regulation19To32ServiceJoin :=
 
 example : Regulation19To32ServiceJoinCompliant regulation19To32ValidInPersonJoin := by
   simp [Regulation19To32ServiceJoinCompliant, Regulation19Compliant,
+    Regulation19Form22ContentCompliant,
     Regulation19To32IdentityLinked, regulation19To32ValidInPersonJoin,
     regulation19ValidProviderOutcome, regulation17ValidExtensionJoin,
     regulation17ValidProviderApplication, Regulation17FilingJoinCompliant,
@@ -30432,6 +30422,7 @@ def regulation19To32ValidElectronicJoin : Regulation19To32ServiceJoin :=
 
 example : Regulation19To32ServiceJoinCompliant regulation19To32ValidElectronicJoin := by
   simp [Regulation19To32ServiceJoinCompliant, Regulation19Compliant,
+    Regulation19Form22ContentCompliant,
     Regulation19To32IdentityLinked, regulation19To32ValidElectronicJoin,
     regulation19To32ValidInPersonJoin, regulation19ValidProviderOutcome,
     regulation17ValidExtensionJoin, regulation17ValidProviderApplication,
@@ -30452,6 +30443,7 @@ def regulation19WrongProviderRecipient : Regulation19To32ServiceJoin :=
 example : ¬ Regulation19To32ServiceJoinCompliant
     regulation19WrongProviderRecipient := by
   simp [Regulation19To32ServiceJoinCompliant, Regulation19Compliant,
+    Regulation19Form22ContentCompliant,
     Regulation19To32IdentityLinked, regulation19WrongProviderRecipient,
     regulation19To32ValidInPersonJoin, regulation19ValidProviderOutcome,
     regulation15ClerkHandAuthority, Regulation32Compliant,
@@ -30525,6 +30517,7 @@ def regulation19UnreasonedUnsuccessfulOutcome : Regulation19To32ServiceJoin :=
 example : ¬ Regulation19To32ServiceJoinCompliant
     regulation19UnreasonedUnsuccessfulOutcome := by
   simp [Regulation19To32ServiceJoinCompliant, Regulation19Compliant,
+    Regulation19Form22ContentCompliant,
     Regulation19To32IdentityLinked, regulation19UnreasonedUnsuccessfulOutcome,
     regulation19To32ValidInPersonJoin, regulation19ValidProviderOutcome,
     regulation17ValidExtensionJoin, regulation17ValidProviderApplication,
@@ -30547,6 +30540,7 @@ def regulation19WrongUnderlyingApplication : Regulation19To32ServiceJoin :=
 example : ¬ Regulation19To32ServiceJoinCompliant
     regulation19WrongUnderlyingApplication := by
   simp [Regulation19To32ServiceJoinCompliant, Regulation19Compliant,
+    Regulation19Form22ContentCompliant,
     Regulation19To32IdentityLinked, regulation19WrongUnderlyingApplication,
     regulation19To32ValidInPersonJoin, regulation19ValidProviderOutcome,
     regulation17ValidExtensionJoin, regulation17ValidProviderApplication,
@@ -39347,6 +39341,7 @@ theorem section5BFailureToFurnishReg19ExtensionServiceJoinCompliant :
     Regulation19To32ServiceJoinCompliant
       section5BFailureToFurnishReg19ExtensionServiceJoin := by
   simp [Regulation19To32ServiceJoinCompliant, Regulation19Compliant,
+    Regulation19Form22ContentCompliant,
     Regulation19To32IdentityLinked,
     section5BFailureToFurnishReg19ExtensionServiceJoin,
     section5BFailureToFurnishReg17ExtensionJoin,
@@ -39485,6 +39480,7 @@ theorem section5BFailureToFurnishRefusedExtensionSourceLinked :
       Regulation19To32ServiceJoinCompliant
         section5BFailureToFurnishRefusedExtensionOutcomeService := by
     simp [Regulation19To32ServiceJoinCompliant, Regulation19Compliant,
+    Regulation19Form22ContentCompliant,
       Regulation19To32IdentityLinked,
       section5BFailureToFurnishRefusedExtensionOutcomeService,
       section5BFailureToFurnishReg19ExtensionServiceJoin,
@@ -39605,6 +39601,7 @@ theorem section5BFailureToFurnishGrantedCancellationSourceLinked :
       Regulation19To32ServiceJoinCompliant
         section5BFailureToFurnishReg19CancellationServiceJoin := by
     simp [Regulation19To32ServiceJoinCompliant, Regulation19Compliant,
+    Regulation19Form22ContentCompliant,
       Regulation19To32IdentityLinked,
       section5BFailureToFurnishReg19CancellationServiceJoin,
       section5BFailureToFurnishReg19ExtensionServiceJoin,
@@ -39685,6 +39682,7 @@ theorem section5BFailureToFurnishRefusedCancellationSourceLinked :
       Regulation19To32ServiceJoinCompliant
         section5BFailureToFurnishReg19RefusedCancellationServiceJoin := by
     simp [Regulation19To32ServiceJoinCompliant, Regulation19Compliant,
+    Regulation19Form22ContentCompliant,
       Regulation19To32IdentityLinked,
       section5BFailureToFurnishReg19RefusedCancellationServiceJoin,
       section5BFailureToFurnishReg19CancellationServiceJoin,
@@ -39738,6 +39736,7 @@ def section5BFailureToFurnishUnreasonedRefusalOutcome :
 example : ¬ Regulation19Compliant
     section5BFailureToFurnishUnreasonedRefusalOutcome := by
   simp [Regulation19Compliant,
+    Regulation19Form22ContentCompliant,
     section5BFailureToFurnishUnreasonedRefusalOutcome,
     section5BFailureToFurnishReg19ExtensionServiceJoin,
     section5BFailureToFurnishReg17ExtensionJoin,
