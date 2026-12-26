@@ -65,3 +65,12 @@ The formalisation now includes `Regulation24PartyServiceSourceEvidenceLinked` fo
 The alternative-service branch now has `Regulation24AlternativeServiceSourceEvidenceLinked`. It separates Form 40, Form 41, Form 42 and the immediate requester notification; ties Forms 40/41 to ICMS and repository captures; ties Form 42 to the court record; and joins the non-service event, case, interim order, party, requester, alternative request and alternative order. The Form 41 document identity is bound to the request identity, and the Form 42 document identity to the court-order identity. Positive and negative fixtures cover the requester, Form 40 artifact, Form 42 artifact and notification record.
 
 Code head `d26f678a542111d2f8fba7a5a90381a8c7e0007a`; exact-head full CI [51858885169](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51858885169) is running. The Regulation 24(5) textual timing issue above remains open and is not resolved by this source model.
+
+
+## Regulation 24(4)–(5) capture trigger refinement — 26 December 2026
+
+The official Gazette wording (GN R.3289, GG 48428, printed p. 280) has two distinct conditions. Under subregulation (4), inability to serve one or both parties triggers completion of Form 40 (non-service return) and Form 41 (alternative-service request), followed by an approach to court. Subregulation (5) says that **after service has been effected in terms of subregulation (3)**, the clerk must capture Forms 40 and 41 on ICMS and record the relevant information in the repository.
+
+The model now represents the triggers separately in `Regulation24Subreg45CaptureTiming`. It accepts a partial-service scenario where one party is served under (3), another cannot be served under (4), and the capture/recording duty follows. It also accepts a total-non-service scenario where Forms 40/41 are completed but the express post-service trigger in (5) has not occurred. This does not declare capture forbidden in the latter case; it declines to invent a capture deadline or statutory trigger. A negative regression rejects missing capture once service under (3) has occurred.
+
+The existing `Regulation24AlternativeServiceSourceEvidenceLinked` still treats Form 40/41 capture evidence as unconditional. That integration remains open: source provenance must be retained when capture exists, while the statutory capture duty must be conditional on the actual subregulation (5) trigger. Code head `f77217e008d8b90141e068311f37fe7afb11190e`; exact-head CI `51916537832` queued.
