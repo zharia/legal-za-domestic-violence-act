@@ -14145,6 +14145,91 @@ example : ¬ Regulation32PoliceAssistanceCompliant
     regulation32PoliceAssistanceFixture, regulation32Form40EventFixture,
     regulation32Form40Fixture, IsRegulation32HandServiceActor]
 
+def regulation32ServiceAuthorityEventFixture :
+    Regulation32ServiceAuthorityEventLink :=
+  { serviceEventIdentity := 10
+    documentIdentity := 20
+    intendedRecipientIdentity := 60
+    serverIdentity := 41
+    serverActor := .sheriff
+    authority :=
+      { serviceMode := .inPerson
+        specialHandServiceDocument := True
+        actor := .sheriff
+        otherwiseSpecifiedByActOrRegulations := False
+        clerkServesByCertifiedCopyOrElectronicService := True
+        certifiedCopyHandedToPersonServed := True
+        documentForwardedRatherThanServed := False
+        forwardedElectronicallyOrCertifiedCopyByHand := True
+        resistanceEncounteredOrReasonablyAnticipated := False
+        serverIsNotSapsMember := True
+        policeAssistanceRequested := False
+        partyRequiringServiceBearsServiceCosts := True }
+    form40Event := regulation32Form40EventFixture }
+
+example : Regulation32ServiceAuthorityEventLinkedCompliant
+    regulation32ServiceAuthorityEventFixture := by
+  simp [Regulation32ServiceAuthorityEventLinkedCompliant,
+    Regulation32AuthorityCompliant, Regulation32Form40EventLinkedCompliant,
+    Regulation32Form40Compliant, regulation32ServiceAuthorityEventFixture,
+    regulation32Form40EventFixture, regulation32Form40Fixture,
+    IsRegulation32HandServiceActor]
+
+example : ¬ Regulation32ServiceAuthorityEventLinkedCompliant
+    { regulation32ServiceAuthorityEventFixture with
+      serverActor := .peaceOfficer } := by
+  simp [Regulation32ServiceAuthorityEventLinkedCompliant,
+    Regulation32AuthorityCompliant, Regulation32Form40EventLinkedCompliant,
+    Regulation32Form40Compliant, regulation32ServiceAuthorityEventFixture,
+    regulation32Form40EventFixture, regulation32Form40Fixture,
+    IsRegulation32HandServiceActor]
+
+example : ¬ Regulation32ServiceAuthorityEventLinkedCompliant
+    { regulation32ServiceAuthorityEventFixture with
+      documentIdentity := 21 } := by
+  simp [Regulation32ServiceAuthorityEventLinkedCompliant,
+    Regulation32AuthorityCompliant, Regulation32Form40EventLinkedCompliant,
+    Regulation32Form40Compliant, regulation32ServiceAuthorityEventFixture,
+    regulation32Form40EventFixture, regulation32Form40Fixture,
+    IsRegulation32HandServiceActor]
+
+def regulation32ServiceCostEventFixture : Regulation32ServiceCostEventLink :=
+  { serviceEventIdentity := 10
+    documentIdentity := 20
+    intendedRecipientIdentity := 60
+    partyRequiringServiceIdentity := 103
+    allocation :=
+      { regulation32ServiceCostFixture with serviceEventIdentity := 10 }
+    form40Event := regulation32Form40EventFixture }
+
+example : Regulation32ServiceCostEventLinkedCompliant
+    regulation32ServiceCostEventFixture := by
+  simp [Regulation32ServiceCostEventLinkedCompliant,
+    Regulation32ServiceCostAllocationCompliant,
+    Regulation32Form40EventLinkedCompliant, Regulation32Form40Compliant,
+    regulation32ServiceCostEventFixture, regulation32ServiceCostFixture,
+    regulation32Form40EventFixture, regulation32Form40Fixture]
+
+example : ¬ Regulation32ServiceCostEventLinkedCompliant
+    { regulation32ServiceCostEventFixture with
+      allocation := { regulation32ServiceCostEventFixture.allocation with
+        partyRequiringServiceIdentity := 104 } } := by
+  simp [Regulation32ServiceCostEventLinkedCompliant,
+    Regulation32ServiceCostAllocationCompliant,
+    Regulation32Form40EventLinkedCompliant, Regulation32Form40Compliant,
+    regulation32ServiceCostEventFixture, regulation32ServiceCostFixture,
+    regulation32Form40EventFixture, regulation32Form40Fixture]
+
+example : ¬ Regulation32ServiceCostEventLinkedCompliant
+    { regulation32ServiceCostEventFixture with
+      allocation := { regulation32ServiceCostEventFixture.allocation with
+        serviceEventIdentity := 11 } } := by
+  simp [Regulation32ServiceCostEventLinkedCompliant,
+    Regulation32ServiceCostAllocationCompliant,
+    Regulation32Form40EventLinkedCompliant, Regulation32Form40Compliant,
+    regulation32ServiceCostEventFixture, regulation32ServiceCostFixture,
+    regulation32Form40EventFixture, regulation32Form40Fixture]
+
 example : Regulation32ServiceCostAllocationCompliant
     regulation32ServiceCostFixture := by
   simp [Regulation32ServiceCostAllocationCompliant,
