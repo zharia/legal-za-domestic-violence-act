@@ -163,9 +163,10 @@ structure Regulation3Explanation where
   complainantIdentity : Nat
   explanationRecipient : Regulation3ExplanationRecipient
   explanationRecipientIdentity : Nat
-  explainsShelterAndMedicalAssistance : Prop
+  explainsSapsAssistanceAsCircumstancesRequire : Prop
+  explainsSuitableShelterAndMedicalTreatmentArrangements : Prop
   explainsProtectionOrderRightEvenWithoutCriminalComplaint : Prop
-  explainsSafetyMonitoringNoticeOption : Prop
+  explainsSimultaneousSafetyMonitoringNoticeForSafetyHealthWellbeing : Prop
   explainsCriminalComplaintRight : Prop
   explainsPurposeOfNotice : Prop
   handsNoticeToComplainant : Prop
@@ -190,9 +191,10 @@ def Regulation3Compliant (e : Regulation3Explanation) : Prop :=
           e.explanationRecipientIdentity = e.complainantIdentity
       | .personActingOnComplainantBehalf =>
           e.explanationRecipientIdentity ≠ e.complainantIdentity) ∧
-     e.explainsShelterAndMedicalAssistance ∧
+     e.explainsSapsAssistanceAsCircumstancesRequire ∧
+     e.explainsSuitableShelterAndMedicalTreatmentArrangements ∧
      e.explainsProtectionOrderRightEvenWithoutCriminalComplaint ∧
-     e.explainsSafetyMonitoringNoticeOption ∧
+     e.explainsSimultaneousSafetyMonitoringNoticeForSafetyHealthWellbeing ∧
      e.explainsCriminalComplaintRight ∧
      e.explainsPurposeOfNotice ∧
      e.handsNoticeToComplainant ∧
