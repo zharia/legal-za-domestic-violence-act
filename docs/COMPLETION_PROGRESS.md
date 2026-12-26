@@ -8710,3 +8710,8 @@ The latest inventory reached the electronic-bundle Form 35 regression and found 
 <badge>Run 51998406451 passed</badge>
 
 The exact code head `f8c45f10ae81a3c8a7843fc4ec0b34dea13df5f0` passed both the pinned Lean build and the executable model inventory. This includes the Form 34/Form 35 typed field models, Regulations 27–31 positive identity guards, the Section 21(2) text-first savings rule, and the existing emotional-abuse eight-example model. Earlier failed inventory runs remain in the history; this successful run is the verification basis for the current code head. Independent South African legal review remains open.
+
+
+## 26 December 2026 — Regulation 24 source identity integrity
+
+Strengthened `Regulation24PartyServiceSourceEvidenceLinked` and `Regulation24AlternativeServiceSourceEvidenceLinked` to require positive canonical identity values and nonempty case references. Optional Form 31/Form 32 identities, when present, must be positive. Added negative regressions proving that mutually matching zero party identities, empty case references and zero service-requester identities cannot satisfy source provenance. Existing positive source fixtures continue to exercise the full packet joins. The semantic predicate commit's pinned Lean build passed; executable inventory for the current semantic and verification heads is still running. This does not authenticate the underlying records or establish the truth of service.
