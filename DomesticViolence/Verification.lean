@@ -18091,7 +18091,6 @@ example :
         form40NonServiceReturnCompleted := False
         form41AlternativeServiceRequestCompleted := False
         clerkApproachesCourtForAlternativeService := False
-        forms40And41CapturedOnICMSAndRepositoryAfterService := False } := by
   simp [Regulation24Compliant]
 
 example :
