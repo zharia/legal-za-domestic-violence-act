@@ -1776,3 +1776,6 @@ The first run `51926619719` failed only because an existing inline `Regulation26
 
 
 Regulation 25 source provenance follow-on: require nonzero issued-warrant identity and issue-day token, with negative tests proving that internally consistent zero-valued copies are rejected. Head `44876378f642fb66817bddbe563e8dde4812734e`; exact-head full CI `51927184980` running. The prior Regulation 26 source correction's verification runs `51926962459` and `51927099781` are still being monitored; do not mark either increment accepted without a passing exact-head full run.
+
+
+Regulation 26 source provenance now separately tracks the protection-order document and artifact in the court record and police bundle, with source-origin/authenticity and artifact-match assertions. The further-warrant artifact also has an explicit police-bundle identity, distinct from its court-record artifact. Negative substitutions cover both documents/artifacts. Code head `f822ad14b48439c50ad2a65c3aacf636cdfadac6`; exact-head CI pending. This closes a gap where logical order identity alone had been standing in for the provenance of the actual copy transmitted.
