@@ -8553,3 +8553,8 @@ Positive coverage and negative regressions reject a request made without the Reg
 Added `Regulation32AlternativeServiceDecisionWorkflow`. The workflow now carries the Form 41 request, already linked to the Regulation 32(14) inability-to-serve branch and its exact Form 40 return, through to the corresponding Form 42 court decision. The Form 42 link must reuse the same Form 41 event, failed-service event and intended recipient. Both authorised and refused outcomes remain representable; the model does not compel authorisation or replace the court's discretion.
 
 Positive coverage and negative regressions reject a detached Form 42 request event and a substituted originating service event. Exact-head CI pending.
+
+
+### CI correction — non-service return identity fixture
+
+The first Form 41 trigger/workflow CI attempts exposed a fixture inconsistency: the embedded Form 40 event used a service-event identity of 140 but a return-event identity of 141, while the shared Form 40 event predicate requires the return to be tied to that service event. The fixture has been corrected so both identities are 140. This is a test-fixture correction, not a relaxation of the model. The failed runs remain part of the audit trail; exact-head CI for the corrected fixture is queued as run 51990067829.
