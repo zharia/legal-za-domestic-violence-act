@@ -7998,3 +7998,10 @@ The follow-on Regulation 32(3) refinement now also requires that the requesting 
 ### Regulation 32(3) — replace eligibility flag with typed actor — 26 December 2026
 
 Strengthened the police-assistance model again: rather than trusting a Boolean `serverAuthorisedUnderRegulation32_1`, the event now carries a `Regulation32ServiceActor` and derives eligibility from the actual Regulation 32(1) actor predicate. The request still requires a non-SAPS server, resistance encountered or reasonably anticipated, and an identified police member. The regression rejects an otherwise-authorised actor outside the Regulation 32(1) set. This avoids an unsupported caller-supplied assertion of statutory authority. Exact-head CI is pending on commit `27bfceb579853181a6e799678607bd005d54d80d`.
+
+
+## Regulations 1–37 source-to-model reconciliation — commenced 26 December 2026
+
+The first full-instrument audit pass has begun at Regulation 1 rather than assuming the existing Regulation 2–37 inventory is exhaustive. Regulation 1 was absent from the substantive formalisation table. Added typed definitions and interpretation rules for 1(1)(a)–(h), 1(2)(a)–(d) and 1(3), together with positive/negative regressions. The model preserves non-exhaustive “includes” language, the “complainant or any person” portal scope, the exact official-language inventory, older-person age thresholds and the conditional/permissive audio-visual oath route.
+
+Source note: [Regulation 1 definitions and interpretation](../source/regulation-1-definitions-interpretation-2026-12-26.md). The substantive formalisation audit now includes Regulation 1. This is the first reconciliation increment, not completion of the 1–37 audit. Next: exact-head CI for Regulation 1, then continue the source-to-model comparison through each regulation and its subregulations, checking forms, cross-references, exceptions, commencement overlays and identity joins against the current Gazette.
