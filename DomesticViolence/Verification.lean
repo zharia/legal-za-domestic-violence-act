@@ -30400,6 +30400,65 @@ example : Regulation19To32ServiceJoinCompliant regulation19To32ValidInPersonJoin
     Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
     IsRegulation32HandServiceActor, regulation11To32ValidInPersonJoin]
 
+/-- A cancellation Form 22 carries the same prescribed ground as the
+underlying Form 19 cancellation application. -/
+def regulation19To32CancellationJoin : Regulation19To32ServiceJoin :=
+  { regulation19To32ValidInPersonJoin with
+    application := regulation17ValidCancellationJoin
+    outcome := {
+      regulation19ValidProviderOutcome with
+      form22Content := {
+        regulation19ValidProviderOutcome.form22Content with
+        requestedRelief := .cancellation
+        cancellationGround := some .noServiceToRespondent
+      }
+      requestedRelief := .cancellation
+    } }
+
+example : Regulation19To32ServiceJoinCompliant
+    regulation19To32CancellationJoin := by
+  simp [Regulation19To32ServiceJoinCompliant, Regulation19Compliant,
+    Regulation19Form22ContentCompliant, Regulation19To32IdentityLinked,
+    regulation19To32CancellationJoin, regulation19To32ValidInPersonJoin,
+    regulation19ValidProviderOutcome, regulation17ValidCancellationJoin,
+    regulation17ValidForm19CancellationContent, regulation17ValidExtensionJoin,
+    regulation17ValidProviderApplication, Regulation17FilingJoinCompliant,
+    Regulation17Compliant, Regulation17Form19ContentCompliant,
+    Regulation17FilingIdentityLinked, regulation17ValidForm19ExtensionContent,
+    regulation15ClerkHandAuthority, Regulation32Compliant,
+    Regulation32AuthorityCompliant, Regulation32ReturnCompliant,
+    Regulation32ElectronicCompliant, Regulation32NonServiceCompliant,
+    Regulation32AmendedDocumentCompliant, IsRegulation32HandServiceActor,
+    regulation11To32ValidInPersonJoin]
+
+/-- A court outcome cannot substitute a different cancellation ground from
+the underlying provider application. -/
+def regulation19WrongForm22CancellationGround : Regulation19To32ServiceJoin :=
+  { regulation19To32CancellationJoin with
+    outcome := {
+      regulation19To32CancellationJoin.outcome with
+      form22Content := {
+        regulation19To32CancellationJoin.outcome.form22Content with
+        cancellationGround := some .noServiceToComplainant
+      }
+    } }
+
+example : ¬ Regulation19To32ServiceJoinCompliant
+    regulation19WrongForm22CancellationGround := by
+  simp [Regulation19To32ServiceJoinCompliant, Regulation19Compliant,
+    Regulation19Form22ContentCompliant, Regulation19To32IdentityLinked,
+    regulation19WrongForm22CancellationGround, regulation19To32CancellationJoin,
+    regulation19To32ValidInPersonJoin, regulation19ValidProviderOutcome,
+    regulation17ValidCancellationJoin, regulation17ValidForm19CancellationContent,
+    regulation17ValidExtensionJoin, regulation17ValidProviderApplication,
+    Regulation17FilingJoinCompliant, Regulation17Compliant,
+    Regulation17Form19ContentCompliant, Regulation17FilingIdentityLinked,
+    regulation17ValidForm19ExtensionContent, regulation15ClerkHandAuthority,
+    Regulation32Compliant, Regulation32AuthorityCompliant,
+    Regulation32ReturnCompliant, Regulation32ElectronicCompliant,
+    Regulation32NonServiceCompliant, Regulation32AmendedDocumentCompliant,
+    IsRegulation32HandServiceActor, regulation11To32ValidInPersonJoin]
+
 def regulation19To32ValidElectronicJoin : Regulation19To32ServiceJoin :=
   { regulation19To32ValidInPersonJoin with
       serviceMode := .electronic
