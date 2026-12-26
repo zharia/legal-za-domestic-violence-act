@@ -84,3 +84,8 @@ The older direct electronic-bundle Form 35 example now supplies `regulation27Val
 ### Executable inventory correction
 
 The source-evidence examples now unfold the typed Form 35 fixture so the identity equalities between the Form 35 and the police packet reduce explicitly. The composed Regulation 24 proof now retains the original service-compliance proof while extracting its service-occurrence and non-service facts. These are proof-script/fixture corrections only; no statutory condition was removed. Corrected exact-head CI queued.
+
+
+### Inventory follow-up
+
+Source-evidence proof contexts now explicitly unfold both the Form 35 content fixture and its compliance predicate. The previous inventory had reduced the fixture to its literal record but left the compliance predicate opaque; this is corrected without changing the field requirements.
