@@ -29132,6 +29132,10 @@ def regulation20ValidChallengeFiling : Regulation20ChallengeFilingJoin :=
       challengeAffidavitDeponentIdentity := 501
       challengeAffidavitDeponentIdentityInAffidavit := 501
       challengeAffidavitDeponentIdentityInCourtFile := 501
+      challengeArtifactIdentityInCourtFile := 24012
+      challengeArtifactIdentityInCapture := 24012
+      challengeAffidavitArtifactIdentityInCourtFile := 24502
+      challengeAffidavitArtifactIdentityInCapture := 24502
     } }
 
 example : Regulation20ChallengeFilingJoinCompliant
@@ -29456,6 +29460,10 @@ def regulation20ValidAdditionalEvidenceJoin : Regulation20AdditionalEvidenceTo32
       requestIdentityInReturn := 2501
       requestIdentityInCapture := 2501
       requestIdentityInAffidavit := 2501
+      requestArtifactIdentityInReturn := 25012
+      requestArtifactIdentityInCapture := 25012
+      providerAffidavitArtifactIdentityInCapture := 26012
+      providerAffidavitArtifactIdentityInCourtSubmission := 26012
       providerIdentityInChallenge := 501
       providerIdentityInRequest := 501
       intendedProviderIdentityInReturn := 501
