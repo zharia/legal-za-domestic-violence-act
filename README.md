@@ -1783,3 +1783,6 @@ The Form 21 filing deadline is now checked against an actual submission timestam
 
 
 **Regulation 32 actor-set precision:** the special hand-service actors under 32(1) (clerk, sheriff, peace officer), the return-of-service filers under 32(7) (clerk, SAPS member, sheriff), and the failed-hand-service actors under 32(13)(a) (SAPS member, sheriff) are now modelled as distinct sets. The exact Gazette reconciliation and verification status are in the [completion ledger](docs/COMPLETION_PROGRESS.md) and [consolidated regulation audit](source/r3289-regulations-full-formalisation.md).
+
+
+**Verification milestone:** Regulation 32's distinct actor sets and event-provenance regressions passed the complete CI workflow on exact commit `4d5e5f557e19d28118452de58f5d25391c330d81` ([run 51977808062](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51977808062)). A subsequent receipt/notification chronology refinement for subregulations 32(13)–(14) is being verified separately.
