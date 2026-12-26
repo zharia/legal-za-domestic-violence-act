@@ -79,8 +79,8 @@ The current Act-to-source crosswalk is `a1-current-act-to-source-register-crossw
 
 ## 6. Remaining A1 acceptance work
 
-1. Reconcile the B1 nested source-unit ledger to the 35 current components and to the provision-version register. Resolve unnumbered operative prose, repeated local labels and parent-child hierarchy.
-3. Complete the bounded currency check against the official principal-Act and amending-Act indexes, with a dated list of sources searched and any later instrument found. The five-Act corpus is a bounded result, not universal absence proof.
+1. Reconcile the B1 nested source-unit ledger to the 35 current components and the provision-version register. The 52 section 1 definition parents and the section-level labelled/unnumbered units have primary-source hierarchy dispositions; remaining acceptance is the complete locator-to-version-interval join and any specifically identified legal-effect/source ambiguity.
+3. Bounded currency check refreshed on 26 December 2026 against the official South African Government DVA Act record, DOJ Acts-administered index, DOJ consolidated Act, DOJ 2025 notices index and the 17 April 2026 regulation-amendment notice. No sixth principal-Act amending Act was listed; the 2025/2026 notices are delegated-instrument changes. This is a bounded result, not universal absence proof.
 4. Confirm no remaining source discrepancy is left without a disposition in the provision-level collations; focus only on known ambiguous, partial-amendment and retained-text boundaries.
 5. Obtain independent South African legal review. This cannot be self-certified by the repository author or Lean proofs.
 
