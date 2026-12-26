@@ -3230,3 +3230,6 @@ Regulation 27(1)–(3) and Form 35 Parts A/B: field-level predicates added for p
 
 
 Regulation 28(1) Form 36: added field-level predicates for respondent home address, sex, occupation/status, identity number/date of birth and failure-to-appear warning, with negative omission regressions. Source note `source/regulation-28-form36-field-reconciliation-2026-12-26.md`; exact-head CI `51929398239` pending.
+
+
+Regulation 30(1)–(2), Form 38 Parts A/B: field-level applicant/respondent identity and contact fields, underlying order/respondent, conditional variation terms, three oath questions and commissioner certification particulars; negative and conditional-availability regressions. Source note `source/regulation-30-form38-field-reconciliation-2026-12-26.md`; code head `8e529953fb9abbbc034950a8a0b7adc07a55e77b`, CI pending.
