@@ -5267,7 +5267,10 @@ def Regulation23AlternativeServiceSourceEvidenceLinked
       source.warrantSourceDocumentIdentityInCourtRecord,
       source.warrantSourceArtifactIdentity,
       source.warrantSourceArtifactIdentityInCourtRecord with
-   | none, none, none, none, none => True
+   | none, none, none, none, none =>
+       ¬ source.warrantSourceOriginRecorded ∧
+       ¬ source.warrantAuthenticityAssessmentRecorded ∧
+       ¬ source.warrantArtifactMatchesCourtRecord
    | some warrant, some document, some documentInRecord,
        some artifact, some artifactInRecord =>
        0 < warrant ∧
