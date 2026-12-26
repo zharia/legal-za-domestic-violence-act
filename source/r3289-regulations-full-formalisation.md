@@ -389,3 +389,8 @@ The Forms 40–42 work now includes additional cross-record joins beyond the ear
 - **Regulation 37:** commencement is represented as occurring upon Gazette publication of the Domestic Violence Regulations, 2022 on 14 April 2023.
 
 These are typed model refinements and regression coverage, not proof of real-world service, receipt, document authenticity, factual truth, judicial merits or operational system behaviour. Exact-head verification is tracked in the completion ledger; do not mark these increments complete until both Lean build and executable model inventory pass. The full Regulations 1–37 source-to-model reconciliation and independent South African legal review remain open.
+
+
+### Regulation 32 electronic-method conditionality correction
+
+The electronic-service/Form 40 join requires the electronic-sending declaration and matching transmission/return evidence but does not forbid a simultaneous hand-service declaration. Regulation 32 does not state that the methods are mutually exclusive; each method's own conditional fields remain independently applicable.
