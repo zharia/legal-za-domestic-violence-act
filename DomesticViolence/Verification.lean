@@ -19017,13 +19017,83 @@ example : ¬ Regulation29Compliant regulation29MissingForm37OrderDate := by
 def regulation30ValidForm38 : Regulation30Form38Content :=
   { identifiesCourtAndCase := True
     identifiesApplicantAndRespondent := True
+    recordsApplicantSurnameAndFullNames := True
+    recordsApplicantIdNumberOrDateOfBirth := True
+    recordsApplicantHomeOrTemporaryAddress := True
+    recordsApplicantHomeContactTelephone := True
+    recordsApplicantWorkAddress := True
+    recordsApplicantWorkTelephone := True
+    recordsRespondentSurnameAndFullNames := True
+    recordsRespondentIdNumberOrDateOfBirth := True
+    recordsRespondentHomeAddress := True
+    recordsRespondentHomeContactTelephone := True
+    recordsRespondentWorkAddress := True
+    recordsRespondentWorkTelephone := True
     identifiesExistingProtectionOrderAndCourtDate := True
+    recordsProtectionOrderRespondentName := True
     identifiesRequestedRelief := True
     variationTermsProvidedWhenVariationRequested := True
     reasonsForRequestedReliefProvided := True
     applicantDeclarationSignedAndDated := True
+    recordsDeponentUnderstandsDeclarationAnswer := True
+    recordsDeponentObjectionToOathAnswer := True
+    recordsDeponentConscienceAnswer := True
+    certifiesDeponentAcknowledgedUnderstanding := True
+    recordsSignatureThumbprintOrMarkInCommissionersPresence := True
+    recordsPlaceAndDateOfOathOrAffirmation := True
     oathOrAffirmationCertificationCompleted := True
-    commissionerOfOathsParticularsRecorded := True }
+    commissionerOfOathsParticularsRecorded := True
+    recordsCommissionerFullNames := True
+    recordsCommissionerDesignation := True
+    recordsCommissionerAppointmentArea := True
+    recordsCommissionerWorkAddress := True }
+
+/-- Form 38 must carry the applicant's prescribed identity/contact
+particulars, rather than relying only on a generic applicant label. -/
+example : ¬ Regulation30Form38ContentComplete
+    { regulation30ValidForm38 with recordsApplicantIdNumberOrDateOfBirth := False } := by
+  simp [Regulation30Form38ContentComplete, regulation30ValidForm38]
+
+example : ¬ Regulation30Form38ContentComplete
+    { regulation30ValidForm38 with recordsApplicantHomeOrTemporaryAddress := False } := by
+  simp [Regulation30Form38ContentComplete, regulation30ValidForm38]
+
+example : ¬ Regulation30Form38ContentComplete
+    { regulation30ValidForm38 with recordsApplicantWorkTelephone := False } := by
+  simp [Regulation30Form38ContentComplete, regulation30ValidForm38]
+
+/-- The respondent's Form 38 identification is independently required. -/
+example : ¬ Regulation30Form38ContentComplete
+    { regulation30ValidForm38 with recordsRespondentIdNumberOrDateOfBirth := False } := by
+  simp [Regulation30Form38ContentComplete, regulation30ValidForm38]
+
+example : ¬ Regulation30Form38ContentComplete
+    { regulation30ValidForm38 with recordsRespondentHomeAddress := False } := by
+  simp [Regulation30Form38ContentComplete, regulation30ValidForm38]
+
+/-- Form 38 identifies the respondent named in the underlying protection
+order, preventing an unanchored order reference. -/
+example : ¬ Regulation30Form38ContentComplete
+    { regulation30ValidForm38 with recordsProtectionOrderRespondentName := False } := by
+  simp [Regulation30Form38ContentComplete, regulation30ValidForm38]
+
+/-- The Part B commissioner must record the deponent's answers to all
+three prescribed oath/affirmation questions. -/
+example : ¬ Regulation30Form38ContentComplete
+    { regulation30ValidForm38 with recordsDeponentUnderstandsDeclarationAnswer := False } := by
+  simp [Regulation30Form38ContentComplete, regulation30ValidForm38]
+
+example : ¬ Regulation30Form38ContentComplete
+    { regulation30ValidForm38 with recordsDeponentObjectionToOathAnswer := False } := by
+  simp [Regulation30Form38ContentComplete, regulation30ValidForm38]
+
+example : ¬ Regulation30Form38ContentComplete
+    { regulation30ValidForm38 with recordsDeponentConscienceAnswer := False } := by
+  simp [Regulation30Form38ContentComplete, regulation30ValidForm38]
+
+example : ¬ Regulation30Form38ContentComplete
+    { regulation30ValidForm38 with recordsCommissionerAppointmentArea := False } := by
+  simp [Regulation30Form38ContentComplete, regulation30ValidForm38]
 
 def regulation30ValidApplication : Regulation30VariationApplication :=
   { identity := {
