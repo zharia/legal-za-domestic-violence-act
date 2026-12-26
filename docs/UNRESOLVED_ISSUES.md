@@ -2025,3 +2025,6 @@ s 5B(11)(b) cross-route and same-parent source substitutions are accepted by exa
 
 
 Regulation 20 Form 25/Form 26 source provenance is accepted by exact-head full CI `51872225535`. Form 24 now has a distinct source-provenance layer for the challenge form and supporting affidavit, including source-document/artifact identities and court-file/capture copies; exact-head CI `51872513065` pending for `f29b5adec4e60168273ec8d5413d5c21206f766d`.
+
+
+Form 24 source-document/artifact provenance is accepted by exact-head full CI `51872513065`. The s 5B(1)(b) application/direction source link has now been extended to carry s 4 application, Form 16 direction and application-affidavit source documents/artifacts and their source-origin/authenticity/record-match propositions; negative artifact substitutions are added at `996b4fe8a93afa09ae5a59d1b7ac4c89c1f29fce`, exact-head CI pending.
