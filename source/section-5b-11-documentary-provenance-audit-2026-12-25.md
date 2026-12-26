@@ -94,3 +94,12 @@ The new source packet optionally links the Regulation 16/Form 18 provider respon
 ### (a) bounded source-provenance acceptance — 25 December 2026
 
 Exact-head full CI [51853434677](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51853434677) passed for `ee507d83e57cae7016539be821d5690eba963cc1`, including executable model inventory. The Form 16 direction, Regulation 32 return, conditional electronic proof and optional Form 18 source link are accepted. The full (a) documentary chain remains open for Form 19/Form 22 extension/cancellation decision provenance and Form 18 timestamp-to-calendar timing. Do not infer authenticity, non-response or timely furnishing from identity continuity alone.
+
+
+## Form 19/Form 22 extension/cancellation source integration — 26 December 2026
+
+The s 5B-specific source model in `Section5BServiceTiming.lean` is now used by the failure-to-furnish documentary wrapper. `Section5BProviderApplicationDecisionSourceLinked` composes the Form 19 filing source, Form 22 outcome/service-return source, the decision identity and the actual outcome semantics. `Section5BFailureToFurnishApplicationDecisionSourceLinked` adds the base Form 16/Regulation 32/Form 18 documentary packet and requires the decision's direction, service event, provider, extension and cancellation state to agree with the failure assessment.
+
+A positive extension source packet is present in Verification and was included in the full repository verification pass [51867286177](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51867286177). Additional negative regressions now reject substitution of the Form 19 court-submission artifact identity and the Form 22 service-return event identity. Test head `eb1111f449f33273ebcd33ce95289b28c71fa2a8`; exact-head CI pending.
+
+Still required before closing this sub-increment: source-linked scenarios for extension refused, cancellation granted and cancellation refused. Keep the decision result tied to the Form 22 outcome/service record; a filed Form 19 alone must never extend or cancel the direction. Authenticity/source-origin assessments remain distinct from identity continuity and the substantive offence predicate.
