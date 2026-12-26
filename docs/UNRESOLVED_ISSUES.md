@@ -2081,3 +2081,6 @@ Regulation 27 Form 35 field-level formalisation has been expanded to represent t
 
 
 Form 35 Part A now explicitly requires the complainant as deponent. The harm-risk reasons field is conditional (“if any”), not a mandatory assertion; absence is permitted, while existing reasons must be recorded. Both branches have regression coverage. Exact-head CI pending for `3317693a0f7b2cb9e7179629d9cbedb34c500bf6`.
+
+
+Regulation 27 Form 35 deponent identity is now required to equal the complainant identity and is copied through the Form 35 and police receipt records. A negative substituted-deponent regression was added. Exact-head CI pending at `e07f2ed0df14417524a6da7a10365e73d7c31e18`.
