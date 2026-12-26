@@ -1861,3 +1861,6 @@ Police-assistance evidence is additionally joined to the originating Form 40 eve
 
 
 **Verification note:** CI found fixture-order and simplification issues in the new Regulation 32/34 regressions. These have been corrected without relaxing the legal predicates; corrected exact-head verification is queued ([run 51991843193](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51991843193)).
+
+
+**Source-boundary correction:** the electronic-service join does not prohibit a Form 40 from also recording hand service. The Gazette does not impose mutual exclusivity; the model now requires the electronic branch and its matching evidence without adding that unsupported restriction.
