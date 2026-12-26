@@ -8496,3 +8496,8 @@ The Form 40 event join now carries a list of concrete non-service attempt eviden
 
 
 The negative suite was expanded on code commit `b04dced77c3b9b80b2f2af957cfc8f62d8db345d` to reject a non-service return with an empty concrete-attempt list, an attempt missing its description, and an attempt missing its outcome/reason. The earlier event/document/recipient/positive-identity regressions remain. Exact-head CI for this latest test head is pending.
+
+
+## 26 December 2026 — Regulation 32(3) police-assistance request/response identity
+
+The police-assistance event now has a distinct positive request identity, a requested SAPS-member identity, and a separate identity for the member who actually rendered assistance. Where assistance is rendered, the rendering member must be the member identified in the request; where it is not rendered, no rendering-member identity may be asserted. A request requires a positive request identity and positive requested-member identity. Added regressions for a substituted rendering member and a zero request identity, retaining the existing server-actor, resistance and non-SAPS-server constraints. This distinguishes a request from performance and prevents an unrelated police attendance from being represented as fulfilment of the request. Exact-head CI pending.
