@@ -14582,7 +14582,7 @@ example : ¬ Regulation1SocialMediaCompliant
 
 def regulation32NonServiceRoutingFixture : Regulation32NonServiceRoutingEvent :=
   { serviceEventIdentity := 140
-    returnEventIdentity := 141
+    returnEventIdentity := 140
     form40Event :=
       { regulation32Form40EventFixture with
         serviceEventIdentity := 140
@@ -14590,7 +14590,7 @@ def regulation32NonServiceRoutingFixture : Regulation32NonServiceRoutingEvent :=
         nonServiceAttempts :=
           [{ regulation32NonServiceAttemptFixture with
               serviceEventIdentity := 140 }]
-        returnEventIdentity := 141
+        returnEventIdentity := 140
         actualRecipientIdentity := none
         form := { regulation32Form40Fixture with
           handServiceDeclared := False
