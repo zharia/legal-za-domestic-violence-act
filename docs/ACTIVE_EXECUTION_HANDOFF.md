@@ -1736,3 +1736,6 @@ A new typed source layer now distinguishes Form 25 request source document/artif
 
 
 Form 16 provenance refinement: separated the direction instrument identity from the Form 16 artifact identity. The initial implementation had incorrectly equated these different key domains; the source record now requires each to match its own court-record copy and binds the instrument identity to the prescribed-direction record. Added a negative instrument-identity substitution case. Latest head `8494663a16d2355225cd18d23d0ade8689e6481b`; exact-head CI pending. This correction is deliberate: source-document/artifact identity must not be conflated with the legal instrument's identity.
+
+
+The Form 24 and Form 25/Form 26 source-document layers are now explicitly composed with the s 5B(11)(b) offence-side affidavit/deponent route links, rather than left as parallel but separately verified predicates. Positive composite examples are at `ee76a47f2b419e78ef37ea2c841fe502f72fd5a3`; exact-head CI pending. Next verify the full chain, then apply the same compositional check to the s 5B(1)(b) application/direction route and close any remaining source substitution cases.
