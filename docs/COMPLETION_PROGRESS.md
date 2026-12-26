@@ -8658,3 +8658,8 @@ Strengthened `Regulation30IdentityLinked` and `Regulation31IdentityLinked` with 
 ### CI inventory correction — Form 35 and Regulation 24 regression projections
 
 The inventory identified that the Form 35 electronic-bundle example duplicated an existing electronic fixture but did not carry the new typed content; that redundant literal has been removed in favour of the shared fixture. The Form 35 source-evidence proofs now unfold the typed content identity record. A Regulation 24 proof was also updated to project the successful-service and non-service facts from the already-established compliant service proof, rather than relying on brittle definitional reduction. These corrections do not relax the statutory predicates. The corrected exact-head run is pending.
+
+
+### CI inventory corrections — Form 35 source proofs and Regulation 24 composed proof
+
+The next executable inventory exposed three proof-integration defects: Form 35 source-evidence examples had not unfolded the newly added typed identity fields; a local Regulation 24 proof destructured and consumed the service-compliance hypothesis before reusing it; and two adjacent documentation comments were both parsed as declaration docstrings. The Form 35 simp contexts now unfold the typed content fixture, the Regulation 24 proof preserves a copy of the established service proof before projecting its facts, and the redundant comment is non-documentation text. No compliance predicate was weakened. Corrected source committed; exact-head CI queued.
