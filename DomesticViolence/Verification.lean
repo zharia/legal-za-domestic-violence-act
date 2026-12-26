@@ -84,16 +84,14 @@ example : section21RepealedProvisions.length = 5 :=
 /-- Section 21(2): the savings model retains all three distinct classes. -/
 example : section21SavedMatterClasses.length = 3 := by decide
 
-/-- Section 21(2): an application is deemed under the DVA only when it
-originated under the predecessor Act and remained pending at commencement. -/
+/-- Section 21(2): an application under a repealed predecessor
+provision is deemed under the DVA; no pending qualifier is imported. -/
 example (f : Section21TransitionSavingsFacts) (h : Section21TransitionSavingsRule f)
     (hClass : f.matter = .application)
-    (hOrigin : f.madeInstitutedOrGrantedUnderPreventionFamilyViolenceAct)
-    (hPending : f.pendingAtCommencementOfDomesticViolenceAct) :
+    (hOrigin : f.madeInstitutedOrGrantedUnderPreventionFamilyViolenceAct) :
     f.matter = .application ∧
       f.deemedMadeInstitutedOrGrantedUnderDomesticViolenceAct :=
-  ⟨hClass, section21_savings_requires_predecessor_origin_and_pending_at_commencement
-    f h hOrigin hPending⟩
+  ⟨hClass, section21_savings_requires_predecessor_origin f h hOrigin⟩
 
 /-- Section 21 savings does not deem unrelated predecessor matters. -/
 example (f : Section21TransitionSavingsFacts)
@@ -101,36 +99,34 @@ example (f : Section21TransitionSavingsFacts)
     Section21TransitionSavingsRule f :=
   section21_savings_does_not_deem_unrelated_matter f h
 
-/-- Section 21 savings excludes predecessor-Act matters that were not
-pending when the DVA commenced. -/
+/-- Pending status is not required by the text-level
+savings predicate when predecessor-Act origin is established. -/
 example (f : Section21TransitionSavingsFacts)
-    (h : ¬ f.pendingAtCommencementOfDomesticViolenceAct) :
-    Section21TransitionSavingsRule f :=
-  section21_savings_does_not_deem_matter_not_pending_at_commencement f h
+    (hOrigin : f.madeInstitutedOrGrantedUnderPreventionFamilyViolenceAct)
+    (hNotPending : ¬ f.pendingAtCommencementOfDomesticViolenceAct)
+    (h : Section21TransitionSavingsRule f) :
+    f.deemedMadeInstitutedOrGrantedUnderDomesticViolenceAct :=
+  section21_savings_does_not_add_pending_condition f h hOrigin hNotPending
 
-/-- Section 21(2): instituted proceedings are preserved only with both
-predecessor-Act origin and pending status at commencement. -/
+/-- Section 21(2): instituted proceedings remain a distinct
+saved-matter class, subject to predecessor-Act origin. -/
 example (f : Section21TransitionSavingsFacts)
     (hClass : f.matter = .institutedProceedings)
     (hOrigin : f.madeInstitutedOrGrantedUnderPreventionFamilyViolenceAct)
-    (hPending : f.pendingAtCommencementOfDomesticViolenceAct)
     (h : Section21TransitionSavingsRule f) :
     f.matter = .institutedProceedings ∧
       f.deemedMadeInstitutedOrGrantedUnderDomesticViolenceAct :=
-  ⟨hClass, section21_savings_requires_predecessor_origin_and_pending_at_commencement
-    f h hOrigin hPending⟩
+  ⟨hClass, section21_savings_requires_predecessor_origin f h hOrigin⟩
 
-/-- Section 21(2): a predecessor-Act interdict is separately preserved,
-subject to the same commencement-pending condition. -/
+/-- Section 21(2): granted interdicts remain a distinct
+saved-matter class, subject to predecessor-Act origin. -/
 example (f : Section21TransitionSavingsFacts)
     (hClass : f.matter = .grantedInterdict)
     (hOrigin : f.madeInstitutedOrGrantedUnderPreventionFamilyViolenceAct)
-    (hPending : f.pendingAtCommencementOfDomesticViolenceAct)
     (h : Section21TransitionSavingsRule f) :
     f.matter = .grantedInterdict ∧
       f.deemedMadeInstitutedOrGrantedUnderDomesticViolenceAct :=
-  ⟨hClass, section21_savings_requires_predecessor_origin_and_pending_at_commencement
-    f h hOrigin hPending⟩
+  ⟨hClass, section21_savings_requires_predecessor_origin f h hOrigin⟩
 
 example : section21SavedMatterClasses.eraseDups.length = 3 :=
   section21_saved_matter_classes_are_distinct
@@ -5659,16 +5655,14 @@ example (f : Section19RegulationMakingFacts)
     f.financeConsultationOccurred :=
   h.2 ⟨hMade, hExpenditure⟩
 
-/-- Section 21(2): a legacy application is deemed under the DVA only
-when it originated under the predecessor Act and remained pending at DVA
-commencement. -/
+/-- Section 21(2): legacy application deeming follows from
+predecessor-Act origin; pending status remains a separate contextual fact. -/
 example (f : Section21TransitionSavingsFacts)
     (hLegacy : f.matter = .application ∧
       f.madeInstitutedOrGrantedUnderPreventionFamilyViolenceAct)
-    (hPending : f.pendingAtCommencementOfDomesticViolenceAct)
     (h : Section21TransitionSavingsRule f) :
     f.deemedMadeInstitutedOrGrantedUnderDomesticViolenceAct :=
-  h ⟨hLegacy.2, hPending⟩
+  h hLegacy.2
 
 /-- Section 17 penalty ceilings remain maxima and preserve the first versus
 subsequent conviction distinction for section 17(1)(a). -/
