@@ -33,3 +33,13 @@ Negative regressions reject:
 - duplication of one natural-person identity as two separate persons.
 
 Exact-head pinned Lean CI, including executable model inventory, is pending. This bounded scope refinement does not close A1 source-authority reconciliation, the complete B1 nested-unit audit, or independent legal review.
+
+
+### Regulation 34 CI acceptance and regression-fixture correction — 27 December 2026
+
+The Regulation 34 conditional order-identity and source-artifact separation changes passed pinned Lean build, proof-hole scan and executable model inventory at code head `0fa4fd4ca7342bf67d9af604982ab9422d381815` in [CI run 52017189343](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52017189343). The first verification attempt placed the no-order negative examples before their fixture declarations; the examples have been moved immediately after the no-order fixtures. Failed run 52016787166 remains in Actions history and is not counted as acceptance.
+
+
+### Regulation 35 CI correction — 27 December 2026
+
+The first person-level model revision used an invalid Lean field identifier beginning with a numeral. It has been renamed to `legalAidRegulations2017Apply`; the corrected code's pinned Lean build has passed and executable model inventory is in progress at run 52017607189. The initial failed run 52017538879 remains in Actions history. Exact-head acceptance is not yet claimed.
