@@ -3894,6 +3894,22 @@ def Regulation36TransitionalActLinkedCompliant
 14 April 2023. -/
 def Regulation37CommencementDate : String := "2023-04-14"
 
+/-- Regulation 37 ties commencement to the Gazette publication date. -/
+structure Regulation37CommencementEvent where
+  instrumentTitle : String
+  gazettePublicationDate : String
+  commencementDate : String
+  commencementOccursUponPublication : Prop
+
+def Regulation37CommencementCompliant
+    (e : Regulation37CommencementEvent) : Prop :=
+  e.instrumentTitle = "Domestic Violence Regulations, 2022" ∧
+  e.gazettePublicationDate = Regulation37CommencementDate ∧
+  e.commencementDate = e.gazettePublicationDate ∧
+  e.commencementOccursUponPublication
+
+
+
 
 /-! ## Regulation 32: common service, filing, electronic proof and substituted service -/
 
