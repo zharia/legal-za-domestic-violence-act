@@ -34919,7 +34919,15 @@ def regulation23RespondentNonServiceAuthorityEvent :
     nonServiceDeclared := True
     nonServiceReasonRecorded := True
     nonServiceAttemptsRecorded := True
-    concreteAttemptCount := 1 }
+    nonServiceAttempts := [{
+      attemptIdentity := 23031
+      serviceEventIdentity := 2303
+      documentIdentity := 230
+      intendedRecipientIdentity := 200
+      attemptedAtMinutes := 6000
+      attemptDescriptionRecorded := True
+      outcomeOrReasonRecorded := True
+    }] }
 
 def regulation23ComplainantNonServiceAuthorityEvent :
     Regulation23InitialForm40EventEvidence :=
@@ -34937,7 +34945,15 @@ def regulation23ComplainantNonServiceAuthorityEvent :
     nonServiceDeclared := True
     nonServiceReasonRecorded := True
     nonServiceAttemptsRecorded := True
-    concreteAttemptCount := 1 }
+    nonServiceAttempts := [{
+      attemptIdentity := 23041
+      serviceEventIdentity := 2304
+      documentIdentity := 230
+      intendedRecipientIdentity := 100
+      attemptedAtMinutes := 6001
+      attemptDescriptionRecorded := True
+      outcomeOrReasonRecorded := True
+    }] }
 
 def regulation23ValidRespondentAlternativeService : Regulation23AlternativeServiceJoin :=
   { finalOrder := {
@@ -35071,7 +35087,7 @@ example : ¬ Regulation23AlternativeServiceJoinCompliant
     { regulation23ValidRespondentAlternativeService with
       initialServiceEvent := {
         regulation23RespondentNonServiceAuthorityEvent with
-        concreteAttemptCount := 0
+        nonServiceAttempts := []
       } } := by
   simp [Regulation23AlternativeServiceJoinCompliant,
     Regulation23AlternativeServiceIdentityLinked,
