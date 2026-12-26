@@ -1688,3 +1688,6 @@ The Regulation 32(1) actor audit also corrected the special hand-service whiteli
 
 
 **Verification update:** Forms 40–42, their identity joins, the three distinct return-filing channels and the 24-hour filing constraint passed the complete pinned CI workflow on commit `81af4ee4765375c4eacfd984ab73487ec05de33c` (run [51940804849](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51940804849)). Subsequent actor-whitelist, police-assistance and cost-allocation refinements are separate and remain under verification; see the [completion ledger](docs/COMPLETION_PROGRESS.md).
+
+
+The Regulation 32(1) special actor correction (sheriff/peace officer/SAPS member; clerk excluded from this special route) passed the full CI workflow, including model inventory, on run [51940939650](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51940939650). A further Form 40 refinement now adds recipient age, conditional relationship particulars and non-service attempt records; this and the cost/police-assistance records are undergoing separate exact-head verification. Details are in the [completion ledger](docs/COMPLETION_PROGRESS.md).
