@@ -29977,6 +29977,7 @@ def regulation17ValidExtensionJoin : Regulation17FilingJoin :=
       applicationIdentity := 1901
       applicationIdentityInICMSCapture := 1901
       applicationIdentityInCourtSubmission := 1901
+      deponentIdentityInAuthorisation := 502
     } }
 
 example : Regulation17FilingJoinCompliant regulation17ValidExtensionJoin := by
@@ -30038,6 +30039,22 @@ example : ¬ Regulation17FilingJoinCompliant
     regulation17ValidForm19ExtensionContent]
 
 
+
+/-- Form 19's named deponent must be the person identified by the
+attached provider authorisation. -/
+def regulation17MismatchedAuthorisationDeponent : Regulation17FilingJoin :=
+  { regulation17ValidExtensionJoin with
+      identityLink := {
+        regulation17ValidExtensionJoin.identityLink with
+        deponentIdentityInAuthorisation := 599
+      } }
+
+example : ¬ Regulation17FilingJoinCompliant
+    regulation17MismatchedAuthorisationDeponent := by
+  simp [Regulation17FilingJoinCompliant, Regulation17Compliant,
+    Regulation17Form19ContentCompliant, Regulation17FilingIdentityLinked,
+    regulation17MismatchedAuthorisationDeponent, regulation17ValidExtensionJoin,
+    regulation17ValidProviderApplication, regulation17ValidForm19ExtensionContent]
 
 /-- Form 19 cannot simultaneously seek cancellation and an extension of the
 five-court-day filing period. -/
