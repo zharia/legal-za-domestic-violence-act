@@ -1919,7 +1919,17 @@ succeeded. -/
 /-- Complete Regulation 23 status: order/route requirements plus the
 separate successful-service outcomes for respondent, complainant and warrant. -/
 def Regulation23Compliant (o : Regulation23FinalProtectionOrder) : Prop :=
-  Regulation23OrderAndRouteCompliant o ∧
+  (o.interimOrderWasIssued ∧
+    ¬ o.issuedUnderCriminalProcedureActSection60_12 →
+      (o.finalOrderForm29CorrespondsSubstantially ∧
+       ¬ o.finalOrderForm30CorrespondsSubstantially)) ∧
+  (¬ o.interimOrderWasIssued ∨
+    o.issuedUnderCriminalProcedureActSection60_12 →
+      (o.finalOrderForm30CorrespondsSubstantially ∧
+       ¬ o.finalOrderForm29CorrespondsSubstantially)) ∧
+  (o.issuedUnderCriminalProcedureActSection60_12 →
+    (o.criminalCourtOrderDealtWithAsActOrder ∧
+     o.criminalCourtRecordSubmittedToProtectionOrderClerk)) ∧
   o.originalFinalOrderServedOnRespondent ∧
   o.certifiedFinalOrderCopyServedOnComplainant ∧
   o.originalWarrantServedOnComplainant
