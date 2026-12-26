@@ -8350,3 +8350,8 @@ The Form 40 field-level model recorded the server's name, identity number, desig
 ### Exact-head CI success — Form 42 magistrate signature — 26 December 2026
 
 The Form 42 execution-field correction passed the complete workflow on commit `8e7be0abc47388217c0b0842ab192cf4bf0a7956`: [run 51979386299](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51979386299). All stages passed, including model inventory. The model now requires the magistrate's signature and order date, rather than a generic magistrate-identity assertion. The later Form 40-to-32(7) return-filer join is a subsequent increment and remains pending.
+
+
+### Form 40 server identity continuity — 26 December 2026
+
+Extended the Form 40 return-filer join beyond the actor category. The Form 40 now carries a positive typed server identity value, and the event link carries the return-filer identity; compliance requires these values to match. Added a negative regression for a Form 40 whose server identity differs from the filer identity. The existing required identity-number field remains, so the value and the presence of the prescribed field are both represented. Commits: `50e30f71b6935e38da2b04da87f3255354ecb55d`, `4817b2c075ee1c72395b214cda3ad7b49848b62a`. Exact-head CI pending.
