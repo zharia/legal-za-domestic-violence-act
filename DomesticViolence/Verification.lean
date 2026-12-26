@@ -18176,7 +18176,7 @@ def regulation10SuccessfulService : Regulation10SafetyMonitoringWorkflow :=
 
 example : Regulation10Compliant regulation10SuccessfulService := by
   simp [Regulation10Compliant, Regulation10OperationalCompliant,
-    Regulation10ReportCompliant, Regulation10Form10OrderCompliant,
+    Regulation10ReportCompliant, Regulation10Form10OrderCompliant, Regulation10ExpiryReportCompliant,
     Regulation10IdentityLinked, regulation10ValidForm10Order,
     regulation10UnservedForm10Order, regulation10SuccessfulService, regulation10ValidForm10Order, regulation10UnservedForm10Order, regulation10ValidForm10Order, RegulationDateOnOrAfter, RegulationDateBefore]
 
@@ -18256,7 +18256,7 @@ def regulation10InitialFailureThenService : Regulation10SafetyMonitoringWorkflow
 
 example : Regulation10Compliant regulation10InitialFailureThenService := by
   simp [Regulation10Compliant, Regulation10OperationalCompliant,
-    Regulation10ReportCompliant, Regulation10Form10OrderCompliant,
+    Regulation10ReportCompliant, Regulation10Form10OrderCompliant, Regulation10ExpiryReportCompliant,
     Regulation10IdentityLinked, regulation10ValidForm10Order,
     regulation10UnservedForm10Order, regulation10InitialFailureThenService, RegulationDateOnOrAfter, RegulationDateBefore]
 
@@ -18335,7 +18335,7 @@ def regulation10UnservedDespiteAssistance : Regulation10SafetyMonitoringWorkflow
 
 example : Regulation10Compliant regulation10UnservedDespiteAssistance := by
   simp [Regulation10Compliant, Regulation10OperationalCompliant,
-    Regulation10ReportCompliant, Regulation10Form10OrderCompliant,
+    Regulation10ReportCompliant, Regulation10Form10OrderCompliant, Regulation10ExpiryReportCompliant,
     Regulation10IdentityLinked, regulation10ValidForm10Order,
     regulation10UnservedForm10Order, regulation10UnservedDespiteAssistance, RegulationDateOnOrAfter, RegulationDateBefore]
 
@@ -18374,7 +18374,7 @@ def regulation10Form10OrderExpiryBeforeService : Regulation10Form10Order :=
 
 example : ¬ Regulation10Form10OrderCompliant
     regulation10Form10OrderExpiryBeforeService := by
-  simp [Regulation10Form10OrderCompliant,
+  simp [Regulation10Form10OrderCompliant, Regulation10ExpiryReportCompliant,
     regulation10Form10OrderExpiryBeforeService,
     regulation10ValidForm10Order, RegulationDateOnOrAfter,
     RegulationDateBefore]
@@ -18387,7 +18387,7 @@ def regulation10Form10MissingExpiryReport : Regulation10Form10Order :=
 
 example : ¬ Regulation10Form10OrderCompliant
     regulation10Form10MissingExpiryReport := by
-  simp [Regulation10Form10OrderCompliant,
+  simp [Regulation10Form10OrderCompliant, Regulation10ExpiryReportCompliant,
     regulation10Form10MissingExpiryReport,
     regulation10ValidForm10Order, RegulationDateOnOrAfter,
     RegulationDateBefore]
@@ -18400,7 +18400,7 @@ def regulation10Form10MissingOrderService : Regulation10Form10Order :=
 
 example : ¬ Regulation10Form10OrderCompliant
     regulation10Form10MissingOrderService := by
-  simp [Regulation10Form10OrderCompliant,
+  simp [Regulation10Form10OrderCompliant, Regulation10ExpiryReportCompliant,
     regulation10Form10MissingOrderService,
     regulation10ValidForm10Order, RegulationDateOnOrAfter,
     RegulationDateBefore]
@@ -18413,7 +18413,7 @@ def regulation10Form10UnservedWithoutPermittedChannel : Regulation10Form10Order 
 
 example : ¬ Regulation10Form10OrderCompliant
     regulation10Form10UnservedWithoutPermittedChannel := by
-  simp [Regulation10Form10OrderCompliant,
+  simp [Regulation10Form10OrderCompliant, Regulation10ExpiryReportCompliant,
     regulation10Form10UnservedWithoutPermittedChannel,
     regulation10UnservedForm10Order, regulation10ValidForm10Order,
     RegulationDateOnOrAfter, RegulationDateBefore]
@@ -18469,7 +18469,7 @@ by the actor selected in the order, and a delegate must be authorised. -/
 
 example : Regulation10Form10OrderCompliant
     regulation10ValidForm10Order := by
-  simp [Regulation10Form10OrderCompliant, regulation10ValidForm10Order,
+  simp [Regulation10Form10OrderCompliant, Regulation10ExpiryReportCompliant, regulation10ValidForm10Order,
     RegulationDateOnOrAfter]
 
 example : Regulation10Form10OrderCompliant
@@ -18477,14 +18477,14 @@ example : Regulation10Form10OrderCompliant
       expiryReportActor := .delegate
       expiryReportSubmitterIdentity := 123
       delegateAuthorisedByStationCommander := True } := by
-  simp [Regulation10Form10OrderCompliant, regulation10ValidForm10Order,
+  simp [Regulation10Form10OrderCompliant, Regulation10ExpiryReportCompliant, regulation10ValidForm10Order,
     RegulationDateOnOrAfter]
 
 /-- A station-commander report cannot be attributed to a different person. -/
 example : ¬ Regulation10Form10OrderCompliant
     { regulation10ValidForm10Order with
       expiryReportSubmitterIdentity := 123 } := by
-  simp [Regulation10Form10OrderCompliant, regulation10ValidForm10Order,
+  simp [Regulation10Form10OrderCompliant, Regulation10ExpiryReportCompliant, regulation10ValidForm10Order,
     RegulationDateOnOrAfter]
 
 /-- A delegate cannot submit the expiry report without authorisation. -/
@@ -18493,13 +18493,13 @@ example : ¬ Regulation10Form10OrderCompliant
       expiryReportActor := .delegate
       expiryReportSubmitterIdentity := 123
       delegateAuthorisedByStationCommander := False } := by
-  simp [Regulation10Form10OrderCompliant, regulation10ValidForm10Order,
+  simp [Regulation10Form10OrderCompliant, Regulation10ExpiryReportCompliant, regulation10ValidForm10Order,
     RegulationDateOnOrAfter]
 
 /-- The expiry report must identify the court to which it is submitted. -/
 example : ¬ Regulation10Form10OrderCompliant
     { regulation10ValidForm10Order with expiryReportCourtIdentity := 0 } := by
-  simp [Regulation10Form10OrderCompliant, regulation10ValidForm10Order,
+  simp [Regulation10Form10OrderCompliant, Regulation10ExpiryReportCompliant, regulation10ValidForm10Order,
     RegulationDateOnOrAfter]
 
 /-- The 48-hour requirement is not satisfied by a report never submitted
@@ -18507,7 +18507,7 @@ to the court. -/
 example : ¬ Regulation10Form10OrderCompliant
     { regulation10ValidForm10Order with
       expiryReportSubmittedToCourt := False } := by
-  simp [Regulation10Form10OrderCompliant, regulation10ValidForm10Order,
+  simp [Regulation10Form10OrderCompliant, Regulation10ExpiryReportCompliant, regulation10ValidForm10Order,
     RegulationDateOnOrAfter]
 
 /-! ## R.3289 regulations 11–13: interim order and notice service -/
@@ -28902,7 +28902,7 @@ example : Regulation9To10RepositoryJoinCompliant
     Regulation9To10ReturnOutcomeMatchesWorkflow,
     Regulation10Form11RepositoryCaptureLinked,
     Regulation10Compliant, Regulation10OperationalCompliant,
-    Regulation10ReportCompliant, Regulation10Form10OrderCompliant, Regulation10IdentityLinked,
+    Regulation10ReportCompliant, Regulation10Form10OrderCompliant, Regulation10ExpiryReportCompliant, Regulation10IdentityLinked,
     regulation9To10ValidRepositoryJoin, regulation10SuccessfulService, regulation10ValidForm10Order, regulation10UnservedForm10Order, regulation10ValidForm10Order, RegulationDateOnOrAfter, RegulationDateBefore]
 
 def regulation9To10WrongNoticeCase : Regulation9To10RepositoryJoin :=
@@ -28919,7 +28919,7 @@ example : ¬ Regulation9To10RepositoryJoinCompliant
     Regulation9To10ReturnOutcomeMatchesWorkflow,
     Regulation10Form11RepositoryCaptureLinked,
     Regulation10Compliant, Regulation10OperationalCompliant,
-    Regulation10ReportCompliant, Regulation10Form10OrderCompliant, Regulation10IdentityLinked,
+    Regulation10ReportCompliant, Regulation10Form10OrderCompliant, Regulation10ExpiryReportCompliant, Regulation10IdentityLinked,
     regulation9To10WrongNoticeCase, regulation9To10ValidRepositoryJoin,
     regulation10SuccessfulService, regulation10ValidForm10Order, regulation10UnservedForm10Order, regulation10ValidForm10Order, RegulationDateOnOrAfter, RegulationDateBefore]
 
@@ -28937,7 +28937,7 @@ example : ¬ Regulation9To10RepositoryJoinCompliant
     Regulation9To10ReturnOutcomeMatchesWorkflow,
     Regulation10Form11RepositoryCaptureLinked,
     Regulation10Compliant, Regulation10OperationalCompliant,
-    Regulation10ReportCompliant, Regulation10Form10OrderCompliant, Regulation10IdentityLinked,
+    Regulation10ReportCompliant, Regulation10Form10OrderCompliant, Regulation10ExpiryReportCompliant, Regulation10IdentityLinked,
     regulation9To10WrongApplicationCase, regulation9To10ValidRepositoryJoin,
     regulation10SuccessfulService, regulation10ValidForm10Order, regulation10UnservedForm10Order, regulation10ValidForm10Order, RegulationDateOnOrAfter, RegulationDateBefore]
 
@@ -29114,7 +29114,7 @@ example : Regulation9To10RepositoryJoinCompliant
     Regulation9To10ReturnOutcomeMatchesWorkflow,
     Regulation10Form11RepositoryCaptureLinked,
     Regulation10Compliant, Regulation10OperationalCompliant,
-    Regulation10ReportCompliant, Regulation10Form10OrderCompliant,
+    Regulation10ReportCompliant, Regulation10Form10OrderCompliant, Regulation10ExpiryReportCompliant,
     Regulation10IdentityLinked, regulation9To10ValidNonServiceJoin,
     regulation9To10ValidRepositoryJoin, regulation10UnservedDespiteAssistance,
     regulation10UnservedForm10Order, regulation10ValidForm10Order, RegulationDateOnOrAfter,
