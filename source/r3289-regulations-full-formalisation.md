@@ -357,3 +357,8 @@ Form 20 and Form 21 are now represented by typed field-level content records rat
 
 
 Form 20's selected cancellation ground is additionally bound to the same cancellation ground in the underlying Form 19 application; a negative Regulation 18–32 regression rejects a mismatch. See the Regulation 18–19 source reconciliation and completion ledger for exact-head CI status.
+
+
+### Regulation 19 — Form 22 field-level outcome (26 December 2026)
+
+Form 22 now has a typed field-level record for outcome/application/direction/provider identities, selected relief and outcome, conditional reasons, court-directed clerk and provider destination, magistrate signature/date, and clerk completion particulars including Persal number and office stamp. These identities are joined to the underlying Form 19 application and Regulation 32 service record. Exact-head CI pending; see `source/regulations-18-19-ecsp-evidence-outcome-2026-12-24.md`.
