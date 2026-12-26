@@ -1345,7 +1345,7 @@ structure Regulation16Form18Content where
   confidentialityMarked : Prop
   declarationSigned : Prop
   oathOrAffirmationAdministered : Prop
-  signaturePlacedBeforeOathOrAffirmation : Prop
+  signaturePlacedInCommissionerPresence : Prop
   commissionerOfOathsIdentity : Nat
   commissionerDetailsRecorded : Prop
   additionalPartBInformationProvided : Prop
@@ -1389,7 +1389,7 @@ def Regulation16Form18ContentCompliant
   f.confidentialityMarked ∧
   f.declarationSigned ∧
   f.oathOrAffirmationAdministered ∧
-  f.signaturePlacedBeforeOathOrAffirmation ∧
+  f.signaturePlacedInCommissionerPresence ∧
   0 < f.commissionerOfOathsIdentity ∧
   f.commissionerDetailsRecorded
 
