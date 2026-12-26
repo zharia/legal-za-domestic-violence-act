@@ -20314,34 +20314,6 @@ example :
   simp [Regulation26Compliant, Regulation26Form34ContentCompliant,
     regulation26ValidForm34Content]
 
-example :
-    Regulation27Compliant
-      { form35Content := regulation27ValidForm35Content
-        affidavitCorrespondsSubstantiallyWithForm35 := True
-        affidavitMadeByComplainant := True
-        identifiesComplainantParticulars := True
-        identifiesProtectionOrderDateAndCourt := True
-        identifiesRespondentParticulars := True
-        recordsBreachDates := True
-        recordsBreachPlaces := True
-        identifiesContravenedProhibitionConditionObligationOrOrder := True
-        statesMannerOrExtentOfContravention := True
-        reasonsForBelievingHarmMayBeSufferedExist := True
-        reasonsRecordedWhenProvided := True
-        attachesProtectionOrderCopyIndicatingTerms := True
-        attachesOriginalWarrantToAffidavit := True
-        identifiesPoliceStationToWhichDocumentsWereForwarded := True
-        deponentSignatureAndDateRecorded := True
-        oathOrAffirmationCertificationComplete := True
-        affidavitHandedToPolice := True
-        orderAndWarrantSubmittedWithAffidavit := True
-        documentBundleMode := .electronic
-        certifiedCopyOfProtectionOrderSubmitted := False
-        originalWarrantSubmitted := False
-        electronicCopiesNeedNotBeCertified := True } := by
-  simp [Regulation27Compliant, Regulation27Form35ContentCompliant,
-    regulation27ValidForm35Content]
-
 def regulation28ValidForm36 : Regulation28Form36Content :=
   { identifiesCourtAndCase := True
     identifiesRespondent := True
@@ -36282,6 +36254,7 @@ example : Regulation27BreachSourceEvidenceLinked
     Regulation27BreachReportJoinCompliant, Regulation27BreachIdentityLinked,
     Regulation27Compliant, regulation27ValidElectronicBreachReportJoin,
     regulation27ValidElectronicBreach, regulation27ValidPaperBreach,
+    regulation27ValidForm35Content,
     regulation27ValidBreachReportJoin, regulation27ValidBreachSource]
 
 example : ¬ Regulation27BreachSourceEvidenceLinked
@@ -36620,7 +36593,8 @@ example : Regulation24PartialServiceAndAlternativeSourceLinked
     ?_, ?_⟩
   · intro successfulService hIdentity
     cases hIdentity
-    exact ⟨hService, by rfl, by rfl, by decide⟩
+    rcases hService with ⟨_, _, _, _, hOccurred, hNotNonService, _⟩
+    exact ⟨hService, hOccurred, hNotNonService, by rfl, by rfl, by decide⟩
   · intro evidence hIdentity
     cases hIdentity
     exact ⟨regulation24ValidComplainantServiceJoin, rfl, hServiceSource⟩
