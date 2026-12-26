@@ -1692,3 +1692,6 @@ The Form 19/Form 22 negative source identity regressions passed exact-head full 
 
 
 Added the source-linked refused-extension scenario: Form 19 extension filing + Form 22 refusal + Regulation 32 service return, with consistent direction/provider/application/service-event identities and no extension-granted flag. This verifies refusal does not extend the response clock. Code head `f08faf9aeab90fb4d7d09b3164a9677411fc633d`; exact-head CI pending.
+
+
+Added source-linked granted- and refused-cancellation scenarios to complement the granted- and refused-extension cases. All four decision outcomes now have Form 19/Form 22 source-link coverage with Regulation 32 return identity continuity. The granted cancellation requires a permitted cancellation ground; refusal does not cancel the direction. Code head `72671015ee93e0ff7cd050d6be9f79a52a20f812`; exact-head CI pending.
