@@ -3221,3 +3221,6 @@ Regulation 25 Form 33 source evidence requires positive issued-warrant and issue
 
 
 Regulation 26(4) police bundle: protection-order source document/artifact and further-warrant artifact are explicitly joined to court-record and police-bundle copies; source-origin/authenticity and artifact-match checks are represented. Negative substitution regressions at `f822ad14b48439c50ad2a65c3aacf636cdfadac6`; exact-head CI pending.
+
+
+Regulation 26(4) source provenance for the certified further warrant and protection-order copy in the police bundle accepted by exact-head full CI `51927466113` (`f822ad14b48439c50ad2a65c3aacf636cdfadac6`).
