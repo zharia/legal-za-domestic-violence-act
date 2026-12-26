@@ -49,3 +49,19 @@ The Form 35 Part A complainant-deponent requirement is now linked through the tr
 ## Police receipt artifact provenance
 
 The police handover receipt now has a distinct artifact identity and a matching identity in its receipt record, together with source-origin, authenticity-assessment and artifact/record-match predicates. The receipt remains separate from the Form 35 affidavit, the protection-order copy and the warrant. Negative tests reject a substituted receipt artifact and missing authenticity assessment. Code head `2af4c4f55e4bfca0dd05e6f8b7e83432bad56b42`; exact-head CI `51928976874` queued.
+
+
+## 26 December 2026 — Typed field and identity expansion
+
+The grouped Form 35 predicates above have now been supplemented by `Regulation27Form35Content`, a typed record with separate fields for:
+- complainant particulars (surname, full names, ID/date of birth, home/temporary address, home/contact telephone, work address, work telephone and occupation);
+- protection-order date/court and respondent particulars;
+- breach dates, places, specific breached term and full manner/extent details;
+- deponent signature/date; and
+- each Part B commissioner question/answer, acknowledgement, deponent signature/mark in the commissioner's presence, sworn/affirmed place/date, and commissioner identity/designation/appointment area/work address.
+
+The typed content carries positive identities for complainant, respondent, protection order, breached term, breach event and destination police station. These are joined to the existing Regulation 27 police-report identity packet. Regressions reject missing complainant work-address data, missing full breach details, missing conscience-answer evidence and a substituted breached-term identity.
+
+The earlier grouped predicates remain as compatibility-level assertions and are not treated as substitutes for the new field-level record. The conditional “reasons, if any” rule and paper/electronic attachment distinction remain unchanged. The Form 35 field model does not establish the truth of allegations or actual occurrence of the breach.
+
+The first compile attempt found that the Form 34 model's documentation comment had been left immediately before the new Form 34 content declaration; this was corrected by separating the section note from the declaration docstring. The first Reg 27 test placement also referenced a later fixture; it was moved after the fixture and a simplification theorem was added for the populated Form 35 content. Exact-head full CI is pending on the corrected code head.
