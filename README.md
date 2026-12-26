@@ -1955,3 +1955,8 @@ Extended the source-evidence predicate to require a coherent event sequence: fin
 
 
 Regulation 29's Form 37 notification deadline is modelled at minute resolution, with the 24-hour boundary, late and pre-issue cases, and the complete issue → notification → dual-recipient service → ICMS capture sequence covered by regressions. The timing refinement passed exact-head CI in [run 52014752963](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52014752963); the subsequent distinct-notification-artifact regression is undergoing its own verification.
+
+
+## 27 December 2026 — Regulation 31 recipient-copy artifact separation
+
+Strengthened `Regulation31NoticeSourceEvidenceLinked`: the court-record Form 39 artifact, complainant forwarding artifact and respondent forwarding artifact must be three distinct positive artifact identities. The underlying notice/document identity may remain common where the same Form 39 content is copied; the model distinguishes the separate rendered/delivered artifacts rather than inventing different legal notices. Added negative regressions that make the two party copies the same artifact and that reuse the court-record artifact as a forwarded copy. Existing recipient-specific forwarding-record identities and party/document joins remain in force. This models documentary artifact distinction; actual delivery still depends on the separately represented forwarding/service evidence. Exact-head CI pending.
