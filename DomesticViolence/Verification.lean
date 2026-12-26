@@ -13510,7 +13510,6 @@ def regulation32Form41Fixture : Regulation32Form41 :=
     personToBeServedIdentity := 60
     proposedMannerIdentity := 70
     likelySuccessReasonsRecorded := True
-    courtDeterminedMannerRequested := False
     placeAndDateRecorded := True
     requesterSignatureRecorded := True }
 
