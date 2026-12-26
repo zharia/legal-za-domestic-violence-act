@@ -8653,3 +8653,8 @@ The Lean build passed, but the executable model inventory found fixture integrat
 ## 26 December 2026 — Regulations 30–31 positive identity integrity
 
 Strengthened `Regulation30IdentityLinked` and `Regulation31IdentityLinked` with positive canonical identities while retaining the existing equality and applicant-role joins. Regulation 30 now requires positive case, application, applicant, complainant, respondent, existing protection-order and other-party identities. Regulation 31 now requires positive case, application, complainant, respondent, applicant, existing protection-order, Form 39 and clerk identities. New regressions reject matching zero case/application identities in Form 38 and matching zero Form 39/clerk identities in the Form 39 forwarding chain. Exact-head CI pending.
+
+
+### CI inventory correction — Form 35 and Regulation 24 regression projections
+
+The inventory identified that the Form 35 electronic-bundle example duplicated an existing electronic fixture but did not carry the new typed content; that redundant literal has been removed in favour of the shared fixture. The Form 35 source-evidence proofs now unfold the typed content identity record. A Regulation 24 proof was also updated to project the successful-service and non-service facts from the already-established compliant service proof, rather than relying on brittle definitional reduction. These corrections do not relax the statutory predicates. The corrected exact-head run is pending.
