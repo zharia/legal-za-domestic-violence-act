@@ -38,3 +38,8 @@ Positive regressions cover the executed-and-cancelled branch and the lost branch
 ### Identity provenance extension
 
 Form 34's court identity is joined to the court identity in both the affidavit and the protection-order record. The respondent identity is joined between Form 34, the affidavit source record and the protection-order record. The corresponding source-evidence predicate requires positive identity keys and equality across these records. Regressions reject a substituted court or respondent identity in the protection-order source evidence. Exact-head CI pending.
+
+
+### Verification integration corrections
+
+The executable inventory identified two old direct `Regulation26FurtherWarrant`/`Regulation27BreachAffidavit` examples that needed the new typed content fields. Those literals now include the positive Form 34/Form 35 content fixtures. The Regulation 26 lost/destroyed examples now change both the outer disposition and Form 34's disposition/circumstances together, preserving the conditional Form 34 semantics. The relevant proof scripts now unfold the content predicate. Corrected exact-head CI pending.
