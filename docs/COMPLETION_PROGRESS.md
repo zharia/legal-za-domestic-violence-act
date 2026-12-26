@@ -8360,3 +8360,8 @@ Extended the Form 40 return-filer join beyond the actor category. The Form 40 no
 ### Exact-head CI success — Form 40 return-filer actor join — 26 December 2026
 
 The Form 40 event's typed return-filer category passed the full workflow on commit `d73bf59e7c32c779edd9c0c35d818d5d9c9008ca`: [run 51979708883](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51979708883). All stages passed, including model inventory. The event rejects a peace officer as a 32(7) return filer and accepts a SAPS member, while the separate 32(1) hand-service actor whitelist remains unchanged. The subsequent numeric server-identity continuity refinement is a separate pending increment.
+
+
+### Regulation 32 return-filing provenance — Form 40 return and clerk destination — 26 December 2026
+
+The return-filing event previously linked to the service event and a generic "intended recipient", but did not identify the particular Form 40 return being filed or distinguish the clerk receiving the filing from the person served by the underlying document. Renamed the filing destination to `clerkRecipientIdentity`, added a positive return-event identity and a `filingReturnIdentity` foreign key, and require the filing to point to that exact return. Added negative regressions for filing a different return and for a mismatched clerk destination. The service event, Form 40 return, filing event and clerk recipient are now separately identified. Commits: `bf3865d1dd92c9c7a450cb14d444ec588bccbdbd`, `c6bf9d4b0d8636af4e0654758bf10e4c3c9ec15b`. Exact-head CI pending.
