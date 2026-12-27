@@ -4857,6 +4857,59 @@ def Regulation35LegalAidContributionSourceEvidenceLinked
   source.authenticityAssessmentRecorded ∧
   source.effectiveForContributionPeriod
 
+/-- Legal Aid Regulation 33 distinguishes discretionary termination
+grounds from mandatory withdrawal grounds in civil matters. Subregulation
+(7) requires withdrawal when one of its four specified civil-benefit,
+proportionality or abuse-of-process grounds is present. Termination for
+policy or resource reasons carries a no-prejudice safeguard. -/
+structure Regulation35LegalAidTerminationAssessment where
+  caseIdentity : Nat
+  applicantIdentity : Nat
+  civilMatter : Prop
+  trivialOrWithoutGroundsAndForAnnoyance : Prop
+  noRealOrSubstantialBenefit : Prop
+  legalCostsDisproportionateToRelief : Prop
+  shouldNotHaveBeenGrantedForFinancialOrOtherReasons : Prop
+  legalAidTerminated : Prop
+  terminationReasonRecorded : Prop
+  ceasesToQualifyUnderMeansTest : Prop
+  failsToAppearWithoutGoodReasonAndWarrantIssued : Prop
+  unreasonablyRefusesSettlement : Prop
+  terminatedDueToPolicyOrResources : Prop
+  recipientNotPrejudicedByPolicyOrResourceTermination : Prop
+  practitionerMandateWithdrawnOrTerminated : Prop
+  practitionerExitReasonRecorded : Prop
+  replacementPractitionerAppointed : Prop
+  recipientContinuesToComply : Prop
+
+def Regulation35LegalAidTerminationAssessmentCompliant
+    (assessment : Regulation35LegalAidTerminationAssessment) : Prop :=
+  0 < assessment.caseIdentity ∧
+  0 < assessment.applicantIdentity ∧
+  (assessment.civilMatter ∧
+    (assessment.trivialOrWithoutGroundsAndForAnnoyance ∨
+     assessment.noRealOrSubstantialBenefit ∨
+     assessment.legalCostsDisproportionateToRelief ∨
+     assessment.shouldNotHaveBeenGrantedForFinancialOrOtherReasons) →
+    assessment.legalAidTerminated) ∧
+  (assessment.legalAidTerminated →
+    assessment.terminationReasonRecorded) ∧
+  (assessment.terminatedDueToPolicyOrResources →
+    (assessment.legalAidTerminated ∧
+     assessment.recipientNotPrejudicedByPolicyOrResourceTermination)) ∧
+  (assessment.practitionerMandateWithdrawnOrTerminated →
+    assessment.practitionerExitReasonRecorded) ∧
+  (assessment.replacementPractitionerAppointed →
+    (assessment.practitionerMandateWithdrawnOrTerminated ∧
+     assessment.recipientContinuesToComply))
+
+def Regulation35LegalAidTerminationAssessmentLinked
+    (application : Regulation35LegalAidApplication)
+    (assessment : Regulation35LegalAidTerminationAssessment) : Prop :=
+  Regulation35LegalAidTerminationAssessmentCompliant assessment ∧
+  assessment.caseIdentity = application.caseIdentity ∧
+  assessment.applicantIdentity = application.applicantIdentity
+
 /-- General policy under Legal Aid Regulation 2, which remains
 relevant to the Regulation 35 incorporation where the DVA proceeding is a
 civil matter. The child-resident route is distinct from the ordinary
