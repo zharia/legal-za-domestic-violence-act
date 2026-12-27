@@ -10077,3 +10077,9 @@ Source records: `source/dva-section1-coercive-behaviour-2026-12-27.md` and `sour
 Added `DVAActOnly/ControllingBehaviour.lean`. Qualification requires behaviour towards the complainant with the effect of making the complainant dependent on OR subservient to the respondent. The four "includes" examples are separately inventoried as non-exhaustive illustrations and do not gate qualification; a positive fixture qualifies with no listed illustration. No pattern, repetition or course-of-conduct condition is added.
 
 The module is imported into `DomesticViolenceActCore`; the executable reports two effects and four express illustrations. The standalone module build and core integration have passed (runs 52171697943 and 52171723080); executable inventory run 52171731823 is in progress, followed by the documentation runs. Full exact-head acceptance is pending. Source records: `source/dva-section1-controlling-behaviour-2026-12-27.md` and `source/b1-primary-source-reconciliation-section-1-controlling-behaviour-2026-12-27.md`.
+
+## DVA section 1 controlling behaviour — integrated and CI-accepted — 27 December 2026
+
+The Act-only module is imported into `DomesticViolenceActCore`; the executable reports two effects and four express illustrations. Exact-head full CI [52171731823](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52171731823) passed at code head `5362803dfae82d870141da6d109506b7be3b3fe5`, including whitespace validation, proof-hole scan, Lake resolution, full DVA-only Lean build and executable inventory. The accepted predicate preserves the dependence OR subservience gateway and does not mistakenly turn the four "includes" examples into a closed list.
+
+Source records: `source/dva-section1-controlling-behaviour-2026-12-27.md` and `source/b1-primary-source-reconciliation-section-1-controlling-behaviour-2026-12-27.md`.
