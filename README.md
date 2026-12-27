@@ -18,7 +18,7 @@ Section 1 economic abuse now has four distinct predicates: deprivation of resour
 
 ### Current statutory coverage
 
-- **Section 1:** child and disability definitions; functionary classes and the two s 2A(1) designation routes; six domestic-relationship routes; related-person routes; the 16-form domestic-violence inventory; detailed physical-abuse and economic-abuse predicates.
+- **Section 1:** child and disability definitions; functionary classes and the two s 2A(1) designation routes; six domestic-relationship routes; related-person routes; the 16-form domestic-violence inventory; detailed physical-abuse, economic-abuse and sexual-abuse predicates.
 - **Sections 2A and 2B:** functionary/adult reporting triggers; same-reporter residual-route exclusion; protected-person and age qualifications; social-worker/SAPS recipient routes; report form/manner/reasons and delay requirements; risk assessment; good-faith immunity and identity confidentiality with the interests-of-justice exception.
 - **Sections 5A and 5B:** witness subpoena/warning gateways and failure routes; provider response deadline/extension, materially false affidavit, removal/disabling order and 48-hour respondent notification.
 - **Section 17:** text-versioned s 17(1)(d) variants without invented commencement dates; all four s 17(1) offence classes and conviction profiles; s 17(2) composed with s 5A(3); s 17(3) composed with all four s 5B(11) predicates and identity-linked provider/employee penalties; s 17(4) composed with s 2B(4).
@@ -2771,3 +2771,8 @@ Regulation 37's commencement-event/source-instrument identity join passed exact-
 ### Regulation 35 contribution classification integrity — 27 December 2026
 
 The contribution event must now identify exactly one matter type, civil or criminal. Regressions reject dual and missing classifications, preventing cross-application of the civil and criminal stopping events. Exact-head CI pending; see [the contribution source audit](source/regulation-35-contribution-period-audit-2026-12-27.md).
+
+
+### Latest accepted section 1 constituent definition — sexual abuse
+
+The four statutory effects—abuses, humiliates, degrades or otherwise violates the complainant's sexual integrity—are formalised. The model proves that the DVA definition does not depend on whether the conduct is a sexual offence under the external Act. No external offence elements are imported. Full CI [52165245832](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52165245832) passed at `9c53b7edbec06c5fbd31f8d7be0c8535325769ca`.
