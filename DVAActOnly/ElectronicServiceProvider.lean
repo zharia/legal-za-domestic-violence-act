@@ -97,7 +97,8 @@ example : ¬ DVASection1ElectronicCommunicationsServiceProviderQualifies
     { providerIdentity := 4
       providerKind := .entity
       authorisationRoute := .exempted
-      qualifiesUnderReferencedChapter3Route := True
+      licensedUnderChapter3ToProvideService := False
+      exemptedFromChapter3LicensingToProvideService := True
       serviceIdentity := 13
       serviceQualifiesUnderDVA := False } := by
   simp [DVASection1ElectronicCommunicationsServiceProviderQualifies]
