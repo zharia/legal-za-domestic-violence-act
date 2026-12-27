@@ -9176,3 +9176,8 @@ Added a negative regression that substitutes the protection-order artifact ident
 Regulation 26 now requires separate artifact identities for repository capture, relevant-information capture, police submission and complainant notification, each matched to its operation record and distinct from the other three. Exact-head CI passed at `ad0f17556ce6deb499a81c756486130c41f9bbb3` (run 52052643839).
 
 Regulation 27 now requires distinct artifacts for the Form 35 affidavit, protection-order copy, original warrant and police receipt. Exact-head CI passed at `d18a917a297b97276d7cceb41fb9a32e35f843a2` (run 52053171234); its semantics commit also passed (run 52053130936).
+
+
+### Regulation 26 relevant-information capture source origin — 27 December 2026
+
+The Regulation 26 source packet now records source-origin evidence separately for the repository capture of the further warrant and for the capture of the relevant information associated with that warrant. These are distinct operations with distinct operation records and artifact identities; a single repository-capture origin assertion cannot stand in for both. Added a negative regression that removes only the relevant-information capture's source-origin assertion. The identity, artifact/record matching, same-day sequence, and warrant/case/party/station joins remain unchanged. This records provenance of the evidence source; it does not prove that the repository operation occurred. Exact-head CI pending.
