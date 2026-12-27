@@ -252,7 +252,8 @@ example : DVASection2ACompliant
       furtherServicesProvided := False
       referralMade := False } := by
   unfold DVASection2ACompliant DVASection2AReportingTrigger
-    DVASection1FunctionaryQualifies DVASection1ProtectedPersonQualifies
+    DVASection1FunctionaryDetailedQualifies functionaryMedical functionarySocialWorker functionaryDesignated
+    DVASection1ProtectedPersonQualifies DVASection1ProtectedPersonQualifies
     DVASection1DisabilityQualifies
   decide
 
@@ -267,7 +268,8 @@ example : ¬ DVASection2AReportingTrigger
       riskAssessmentConducted := False
       furtherServicesProvided := False
       referralMade := False } := by
-  unfold DVASection2AReportingTrigger DVASection1FunctionaryQualifies
+  unfold DVASection2AReportingTrigger DVASection1FunctionaryDetailedQualifies functionaryMedical functionarySocialWorker functionaryDesignated
+    DVASection1ProtectedPersonQualifies
     DVASection1ProtectedPersonQualifies
   decide
 
@@ -284,7 +286,8 @@ example : ¬ DVASection2AReportingTrigger
       riskAssessmentConducted := False
       furtherServicesProvided := False
       referralMade := False } := by
-  unfold DVASection2AReportingTrigger DVASection1FunctionaryQualifies
+  unfold DVASection2AReportingTrigger DVASection1FunctionaryDetailedQualifies functionaryMedical functionarySocialWorker functionaryDesignated
+    DVASection1ProtectedPersonQualifies
     DVASection1ProtectedPersonQualifies DVASection1Child
   decide
 
@@ -303,7 +306,7 @@ example : DVASection2AReportingTrigger
       riskAssessmentConducted := False
       furtherServicesProvided := False
       referralMade := False } := by
-  unfold DVASection2AReportingTrigger DVASection1FunctionaryQualifies
+  unfold DVASection2AReportingTrigger DVASection1FunctionaryDetailedQualifies functionaryMedical functionarySocialWorker functionaryDesignated
     DVASection2A1DesignationValid DVASection1ProtectedPersonQualifies
     DVASection1Child
   decide
@@ -322,7 +325,7 @@ example : ¬ DVASection2AReportingTrigger
       riskAssessmentConducted := False
       furtherServicesProvided := False
       referralMade := False } := by
-  unfold DVASection2AReportingTrigger DVASection1FunctionaryQualifies
+  unfold DVASection2AReportingTrigger DVASection1FunctionaryDetailedQualifies
     DVASection2A1DesignationValid DVASection1ProtectedPersonQualifies
     DVASection1Child
   decide
@@ -341,7 +344,7 @@ example : ¬ DVASection2AReportingTrigger
       riskAssessmentConducted := False
       furtherServicesProvided := False
       referralMade := False } := by
-  unfold DVASection2AReportingTrigger DVASection1FunctionaryQualifies
+  unfold DVASection2AReportingTrigger DVASection1FunctionaryDetailedQualifies
     DVASection2A1DesignationValid DVASection1ProtectedPersonQualifies
     DVASection1Child
   decide
@@ -351,7 +354,7 @@ example : DVASection2AFullCompliance
     { reportingFacts := {
         reporterIdentity := 77
         reportIdentity := 601
-        functionaryEvidence := .medicalPractitioner True
+        functionaryEvidence := functionaryMedical 77
         informationObtainedInCourseOfDuties := True
         protectedPersonEvidence := .child 12
         protectedPersonMayBeComplainant := True
@@ -382,7 +385,7 @@ example : ¬ DVASection2AFullCompliance
     { reportingFacts := {
         reporterIdentity := 77
         reportIdentity := 601
-        functionaryEvidence := .medicalPractitioner True
+        functionaryEvidence := functionaryMedical 77
         informationObtainedInCourseOfDuties := True
         protectedPersonEvidence := .child 12
         protectedPersonMayBeComplainant := True
