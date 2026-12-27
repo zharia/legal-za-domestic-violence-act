@@ -41,3 +41,16 @@ The earlier cross-section list is a search/audit scope, not a claim that every l
 All close-relationship routes above deliberately avoid importing the separate domestic-relationship shared-residence condition. Family/household facts and court assessment remain evidence inputs; the model does not adjudicate them.
 
 The remaining audit is not closed: reconcile all 52 defined terms and their literal operative uses, verify any residual s 3/s 11/s 17 references against the primary instruments (including whether a hit is genuinely a "related person" use), and complete external-definition version intervals, historical definition versions and A1/A2/A3 source gates.
+
+
+## Court-assessment party identity correction — 27 December 2026
+
+The earlier close-relationship model recorded a valid court evaluation but did not bind the assessment itself to the two people whose relationship was being evaluated. The surrounding domestic-relationship and related-person records carried party identities, but the nested judicial assessment did not. A valid assessment about different people could therefore be reused in a consumer record.
+
+`CloseRelationshipJudicialAssessment` now carries optional correlation identities for the assessed complainant and other person. Its generic `Valid` predicate remains an assessment-quality predicate; statutory consumers additionally require `ConcernsParties` to match the relevant pair. The domestic-relationship s 1(1)(f) route binds the assessment to the same complainant/respondent and retains shared/formerly-shared residence. The related-person route binds the assessment to the same complainant/person but deliberately does not acquire a shared-residence condition.
+
+The correction adds same-party projection theorems and updates positive close-route fixtures for s 1 domestic relationship, the respondent relationship bridge, related-person status, and s 7/s 9 consumers. Existing tests of the evaluative five-factor structure remain unchanged; this does not decide whether the statutory factors are exhaustive/cumulative or resolve U-083.
+
+**Code commits:** Model.lean `e548ce92c2206dbc980ade9b39cb89062cbc8afa`; Definitions.lean `b8463e6741d55af1c71d6b7ea3bc7d4aeb734b0e`; Verification.lean / exact code head `1aaf9401f9552405f61864eeb10ac6abccd18017`.
+
+**Verification:** exact-head full CI [52156748150](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52156748150) is in progress. The prior global run for s 1(2)(a)–(b) passed the full Lean build but failed executable inventory in two separate Regulation 35 Legal Aid fixtures; that unrelated issue remains recorded and is not silently treated as accepted verification.
