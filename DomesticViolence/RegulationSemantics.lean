@@ -4415,12 +4415,13 @@ def Regulation34WitnessAllowanceCompliant
        event.companionNecessarilyRequired ∧
        event.witnessYouthOrInfirmityGround) ∧
   ¬ (event.courtOrderedNoAllowance ∧ event.courtOrderedOnlyPortion) ∧
-  (if event.courtOrderedNoAllowance then
-     event.allowedAllowanceAmount = 0
-   else if event.courtOrderedOnlyPortion then
-     event.allowedAllowanceAmount < event.prescribedTariffAmount
-   else
-     event.allowedAllowanceAmount = event.prescribedTariffAmount) ∧
+  (event.courtOrderedNoAllowance →
+    event.allowedAllowanceAmount = 0) ∧
+  (event.courtOrderedOnlyPortion →
+    event.allowedAllowanceAmount < event.prescribedTariffAmount) ∧
+  (¬ event.courtOrderedNoAllowance →
+    ¬ event.courtOrderedOnlyPortion →
+      event.allowedAllowanceAmount = event.prescribedTariffAmount) ∧
   event.allowedAllowanceAmount ≤ event.prescribedTariffAmount
 
 /-- Evidence for the tariff actually applicable to the witness claim.
