@@ -10262,3 +10262,8 @@ Added `DVAActOnly/HealthCarePersonnel.lean`. The definition requires both the op
 ## DVA section 1(1) integrated electronic repository — integrated and CI-accepted — 28 December 2026
 
 Added `DVAActOnly/IntegratedElectronicRepository.lean`. The definition requires both establishment in terms of DVA s 6A and the purpose of serving domestic-violence protection orders. The s 6A establishment reference remains an internal typed integration input pending the s 6A formalisation in statutory order. No repository technical specification, directive, regulation, proclamation or external enactment is imported. Exact-head full CI [52186657487](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52186657487) passed at `fc6908a7fd41b3decb32fdb6c2b9a9d9a20e28e3`.
+
+
+## DVA section 1(1) medical practitioner — integrated and CI-accepted — 28 December 2026
+
+Added `DVAActOnly/MedicalPractitioner.lean`. It requires registration as a medical practitioner under the expressly referenced external Act, kept as an opaque qualification. The typed record is nested in the functionary route and identity-bound to the functionary person. The s 2A, s 2B and reporting-protection consumers continue to use the detailed functionary model. Exact-head full CI [52187191326](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52187191326) passed at `350bbcc15d6b46336d2430a0a9d60ed35bf2fb5d`.
