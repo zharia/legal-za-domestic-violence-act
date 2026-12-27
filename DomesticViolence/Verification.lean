@@ -24753,6 +24753,14 @@ example : ¬ Regulation35ImportedRuleSourceEvidenceCompliant
   simp [Regulation35ImportedRuleSourceEvidenceCompliant,
     regulation35ImportedRuleSourceFixture]
 
+/-- The Regulation 30(2) source locator must identify the reconciled
+subregulation in the source instrument. -/
+example : ¬ Regulation35ImportedRuleSourceEvidenceCompliant
+    { regulation35ImportedRuleSourceFixture with
+      regulation30_2SourceLocator := "" } := by
+  simp [Regulation35ImportedRuleSourceEvidenceCompliant,
+    regulation35ImportedRuleSourceFixture]
+
 def regulation35ExceptionalMeansTestDecision :
     Regulation35ExceptionalMeansTestDiscretion :=
   { caseIdentity := 3500
@@ -24809,6 +24817,22 @@ from exceptional circumstances alone. -/
 example : ¬ Regulation35ExceptionalMeansTestDiscretionCompliant
     { regulation35ExceptionalMeansTestDecision with
       subjectivelyJudgedIndigent := False } := by
+  simp [Regulation35ExceptionalMeansTestDiscretionCompliant,
+    regulation35ExceptionalMeansTestDecision]
+
+/-- The referenced Regulation 3(1)/10(1) qualification must have an
+explicit recorded interpretation; it is not a free-standing Boolean. -/
+example : ¬ Regulation35ExceptionalMeansTestDiscretionCompliant
+    { regulation35ExceptionalMeansTestDecision with
+      referencedQualificationInterpretationRecorded := False } := by
+  simp [Regulation35ExceptionalMeansTestDiscretionCompliant,
+    regulation35ExceptionalMeansTestDecision]
+
+/-- The applicant must actually be assessed as deserving sympathetic
+consideration, separately from the circumstances supporting that view. -/
+example : ¬ Regulation35ExceptionalMeansTestDiscretionCompliant
+    { regulation35ExceptionalMeansTestDecision with
+      deservesSympatheticConsideration := False } := by
   simp [Regulation35ExceptionalMeansTestDiscretionCompliant,
     regulation35ExceptionalMeansTestDecision]
 
