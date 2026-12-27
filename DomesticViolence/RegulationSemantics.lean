@@ -2592,6 +2592,7 @@ structure Regulation26FurtherWarrantSourceEvidence where
   warrantSourceOriginRecorded : Prop
   warrantAuthenticityAssessmentRecorded : Prop
   repositoryCaptureSourceOriginRecorded : Prop
+  relevantInformationCaptureSourceOriginRecorded : Prop
   policeSubmissionSourceOriginRecorded : Prop
   complainantNotificationSourceOriginRecorded : Prop
   affidavitArtifactMatchesClerkRecord : Prop
@@ -2729,6 +2730,7 @@ def Regulation26FurtherWarrantSourceEvidenceLinked
   source.warrantSourceOriginRecorded ∧
   source.warrantAuthenticityAssessmentRecorded ∧
   source.repositoryCaptureSourceOriginRecorded ∧
+  source.relevantInformationCaptureSourceOriginRecorded ∧
   source.policeSubmissionSourceOriginRecorded ∧
   source.complainantNotificationSourceOriginRecorded ∧
   source.affidavitArtifactMatchesClerkRecord ∧
