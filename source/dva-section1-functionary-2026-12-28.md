@@ -23,7 +23,7 @@ The typed routes preserve the DVA's distinctions:
 - **Care giver:** classification remains an opaque input; no external regime is imported.
 - **Additional designated person:** reuses the DVA's own s 2A(1) designation model, including the Minister's designation and Gazette-notice conditions and the two statutory designation routes.
 
-The detailed model is deliberately separate from the older generic `DVASection1FunctionaryEvidence` compatibility type used by the pre-existing s 2A reporting model. A later integration pass should replace that generic input with the detailed model so the s 2A consumer cannot bypass the detailed definition.
+The detailed model now replaces the generic functionary input throughout the DVA s 2A reporting trigger, s 2B failure composition and reporting-protection composition. Each reporting record binds the functionary's person identity to the reporter identity, preventing a qualifying functionary record for one person from being used to satisfy another person's reporting trigger.
 
 ## Regression coverage
 
@@ -36,3 +36,8 @@ No Health Professions Act, National Health Act, professional-registration rules,
 ## Verification
 
 Core and executable integration are committed. Exact-head full CI is pending.
+
+
+## Verification acceptance
+
+The detailed model is consumed by the s 2A reporting trigger and the downstream s 2B/reporting-protection compositions. Those records require the functionary person identity to equal the reporter identity. A negative regression rejects a mismatch. Exact-head full CI [52185898417](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52185898417) passed at `dc277f6c888d32621527b1fddf24ba3bb68bc57f`, including whitespace validation, proof-hole scan, Lake resolution, full DVA-only Lean build and executable inventory.
