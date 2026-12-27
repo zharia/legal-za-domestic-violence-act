@@ -1,3 +1,9 @@
+## DVA Schedule formalisation — text-only, four entries (27 December 2026)
+
+Replaced the prior Schedule model's CPA/Firearms Control Act/PHA legal-effect predicates with a literal inventory of the four amendment instructions in the Schedule to Act 14 of 2021. The DVA Schedule is in scope; the laws it names are not formalised. The model retains each target Act identifier, provision locator and third-column amendment instruction. It is imported into `DomesticViolenceActCore`.
+
+**Exact-head verification:** workflow [52157559410](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52157559410) passed at code head `6e560c7429257e333f79e6f62c4cfe7e9960a398`, including whitespace, proof-hole scan, Lake resolution, full Lean build and executable inventory. Subsequent executable-output and documentation commits have their own workflows pending. Source audit: [DVA Schedule text-only formalisation](source/dva-schedule-text-formalisation-2026-12-27.md).
+
 ## Act-only executable/build boundary — 27 December 2026
 
 `Main.lean` now imports only `DomesticViolenceActCore`; `make build` builds the executable dependency graph, not the legacy aggregate. The broad `DomesticViolence.lean` and broad verification suite are excluded from the executable path and retained as legacy material. The dedicated `make build-act-only` target is available. The core is partial: Schedule and amendment chronology remain to be split/corrected. No successful compilation or exact-head CI is yet recorded.
