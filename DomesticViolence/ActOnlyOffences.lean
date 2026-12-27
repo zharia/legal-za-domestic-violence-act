@@ -128,4 +128,130 @@ theorem dva_s17_3_employee_imprisonment_ceiling :
 theorem dva_s17_3_employee_fine_ceiling_unspecified :
     (DVASection17_3PenaltyForActor .employee).maximumFineRand = none := rfl
 
+
+/-! ## Section 17(1)(a)–(d): offence classes and penalty text
+
+This model separates the offence paragraph from its penalty band. The
+original Act and Act 14 replacement are text versions, not dated operative
+periods: the permitted commencement clauses do not supply the dates needed
+to select a version by calendar date.
+-/
+
+inductive DVASection17TextVersion
+  | originalAct116
+  | act14Of2021Section22
+  | act15Of2023Section19
+  deriving DecidableEq, Repr
+
+inductive DVASection17Subsection1Paragraph
+  | paragraphA
+  | paragraphB
+  | paragraphC
+  | paragraphD
+  deriving DecidableEq, Repr
+
+def dvaSection17Subsection1Paragraphs : List DVASection17Subsection1Paragraph :=
+  [.paragraphA,.paragraphB,.paragraphC,.paragraphD]
+
+theorem dva_s17_subsection1_has_four_paragraphs :
+    dvaSection17Subsection1Paragraphs.length = 4 := by decide
+
+/-- The penalty maxima expressed in years and fine/imprisonment alternatives.
+An absent fine amount is intentional: s 17(1) does not state a rand ceiling. -/
+structure DVASection17PenaltyText where
+  maximumImprisonmentYears : Nat
+  fineMayBeImposed : Bool
+  imprisonmentMayBeImposed : Bool
+  bothMayBeImposed : Bool
+  deriving DecidableEq, Repr
+
+inductive DVASection17ConvictionHistory
+  | firstConviction
+  | subsequentConviction
+  deriving DecidableEq, Repr
+
+def DVASection17OriginalPenaltyFor :
+    DVASection17Subsection1Paragraph → DVASection17PenaltyText
+  | .paragraphA => ⟨5,true,true,true⟩
+  | .paragraphB | .paragraphC | .paragraphD => ⟨2,true,true,true⟩
+
+def DVASection17AmendedPenaltyFor
+    (paragraph : DVASection17Subsection1Paragraph)
+    (history : DVASection17ConvictionHistory) : DVASection17PenaltyText :=
+  match paragraph, history with
+  | .paragraphA, .firstConviction => ⟨5,true,true,true⟩
+  | .paragraphA, .subsequentConviction => ⟨10,true,true,false⟩
+  | .paragraphB, .firstConviction
+  | .paragraphC, .firstConviction
+  | .paragraphD, .firstConviction => ⟨2,true,true,true⟩
+  | .paragraphB, .subsequentConviction
+  | .paragraphC, .subsequentConviction
+  | .paragraphD, .subsequentConviction => ⟨4,true,true,true⟩
+
+theorem dva_s17_original_paragraph_a_penalty_five_years :
+    (DVASection17OriginalPenaltyFor .paragraphA).maximumImprisonmentYears = 5 := rfl
+
+theorem dva_s17_original_paragraphs_b_to_d_penalty_two_years :
+    (DVASection17OriginalPenaltyFor .paragraphD).maximumImprisonmentYears = 2 := rfl
+
+theorem dva_s17_amended_a_first_conviction_five_years :
+    (DVASection17AmendedPenaltyFor .paragraphA .firstConviction).maximumImprisonmentYears = 5 := rfl
+
+theorem dva_s17_amended_a_subsequent_conviction_ten_years :
+    (DVASection17AmendedPenaltyFor .paragraphA .subsequentConviction).maximumImprisonmentYears = 10 := rfl
+
+theorem dva_s17_amended_b_to_d_first_conviction_two_years :
+    (DVASection17AmendedPenaltyFor .paragraphC .firstConviction).maximumImprisonmentYears = 2 := rfl
+
+theorem dva_s17_amended_b_to_d_subsequent_conviction_four_years :
+    (DVASection17AmendedPenaltyFor .paragraphC .subsequentConviction).maximumImprisonmentYears = 4 := rfl
+
+theorem dva_s17_amended_a_subsequent_does_not_allow_both :
+    (DVASection17AmendedPenaltyFor .paragraphA .subsequentConviction).bothMayBeImposed = false := rfl
+
+/-! ## Section 17(2)–(4): statutory cross-references and penalty text
+
+The referenced offence predicates are represented as opaque DVA-internal
+inputs here. Their own provisions (ss 5A, 5B and 2B) are to be formalised
+independently; this module does not import another statute or an external
+instrument to define them.
+-/
+
+structure DVASection17Subsection2Facts where
+  section5A_subsection3_offenceEstablished : Prop
+
+def DVASection17Subsection2OffenceCommitted
+    (f : DVASection17Subsection2Facts) : Prop :=
+  f.section5A_subsection3_offenceEstablished
+
+def DVASection17Subsection2Penalty : DVASection17PenaltyText :=
+  ⟨0,true,true,true⟩
+
+structure DVASection17Subsection4Facts where
+  section2B_subsection4_offenceEstablished : Prop
+
+def DVASection17Subsection4OffenceCommitted
+    (f : DVASection17Subsection4Facts) : Prop :=
+  f.section2B_subsection4_offenceEstablished
+
+def DVASection17Subsection4Penalty : DVASection17PenaltyText :=
+  ⟨3,true,true,true⟩
+
+theorem dva_s17_2_requires_section5A_3_offence
+    (f : DVASection17Subsection2Facts)
+    (h : DVASection17Subsection2OffenceCommitted f) :
+    f.section5A_subsection3_offenceEstablished := h
+
+theorem dva_s17_4_requires_section2B_4_offence
+    (f : DVASection17Subsection4Facts)
+    (h : DVASection17Subsection4OffenceCommitted f) :
+    f.section2B_subsection4_offenceEstablished := h
+
+theorem dva_s17_2_penalty_six_months :
+    (DVASection17Subsection2Penalty).maximumImprisonmentYears = 0 := rfl
+
+theorem dva_s17_4_penalty_three_years :
+    DVASection17Subsection4Penalty.maximumImprisonmentYears = 3 := rfl
+
+
 end DomesticViolenceAct
