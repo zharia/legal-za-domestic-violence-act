@@ -47,7 +47,7 @@ The existing current-schedule threshold, source-provenance and household/asset t
 
 Semantics commits: `82dca20a9ab19e3b8927b251c91f7d0b3459f410` and corrective removal of the stale assessment-date Boolean `a32415de066bfdfc53419304e6260cec707c564c`.  
 Fixture commit: `11b449f39cb7b2d6c87245d000ecc6edb0764220`.  
-Regression commit: `ac242a0bd344e585cb5f61f13d625314718f4932`.
+Regression commits: `ac242a0bd344e585cb5f61f13d625314718f4932` and `f065b5c7920ee7c342674800d63aff58782d1928`.
 
 Exact-head full CI is pending. Acceptance requires patch checks, proof-hole scan, pinned Lean build and executable model inventory.
 
