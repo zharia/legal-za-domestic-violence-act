@@ -1,30 +1,35 @@
 # DVA-only formalisation — controlling scope and current execution
 
-**Scope: Act 116 of 1998 + amendments only.**
+**Scope: South Africa's Domestic Violence Act 116 of 1998 and amendments to that Act only.**
 
-**Binding authority:** [DVA Scope Mandate](docs/DVA_SCOPE_MANDATE.md) and repository [AGENTS.md](AGENTS.md).
+**Binding authority:** [DVA Scope Mandate](docs/DVA_SCOPE_MANDATE.md), [AGENTS.md](AGENTS.md), and [Active Execution Handoff](docs/ACTIVE_EXECUTION_HANDOFF.md).
 
-The sole legal subject is the South African Domestic Violence Act 116 of 1998, including its Schedule and every provision of an amending Act that changes Act 116. Nothing else is included. Regulations, forms, directives, Legal Aid rules, other statutes, National Instructions, case law, manuals, policies and inferred obligations are excluded. A statutory cross-reference to an external source remains an uninterpreted reference; it does not import that source.
+No other statute, regulation, prescribed form, directive, National Instruction, Legal Aid rule/manual, case law, policy, administrative instrument or inferred obligation is within scope. Where the DVA itself cross-refers to an external source, retain only the literal uninterpreted qualification needed to represent that DVA clause; do not import the external source.
 
-## Latest statutory increment — DVA ss 1 and 2A(1) — 27 December 2026
+## Active formalisation path
 
-Section 1's "functionary" definition now includes the exact two s 2A(1) designation routes: a person belonging to a class/category of persons, or a person employed by a class/category of entities. Each requires designation by the Minister by notice in the Gazette. Positive and negative regressions cover both routes and the designation gates. The route count is exposed in the Act-only core and executable inventory.
+The active Lake build is limited to `DVAActOnly` and `DomesticViolenceActCore`. The mixed-scope legacy `DomesticViolence` library is excluded from the active build and completion denominator. Continue directly on `main`; do not create branches or pull requests without explicit authorisation.
 
-The section 1 domestic-relationship and related-person model now tests the six statutory relationship factors, binds the court assessment to the same parties and requires shared/formerly-shared residence only for the domestic-relationship route. Prop-valued fixtures now unfold their predicates explicitly.
+### Current statutory coverage
 
-Source records: `source/dva-section2a1-designation-routes-2026-12-27.md`; `source/dva-section2a-functionary-reporting-2026-12-27.md`.
-Verification: exact-head CI [52162964542](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52162964542) was running at code head `8fc10161aac1dc84785be0d9b07569f5efe21ca3` when this status was written. Prior failures exposed stale designation fixtures and Prop-valued relationship examples; corrections are committed. No acceptance is claimed until exact-head full CI passes.
+- **Section 1:** child and disability definitions; functionary classes and the two s 2A(1) designation routes; six domestic-relationship routes; related-person routes; the 16-form domestic-violence inventory; detailed physical-abuse predicate.
+- **Sections 2A and 2B:** functionary/adult reporting triggers; same-reporter residual-route exclusion; protected-person and age qualifications; social-worker/SAPS recipient routes; report form/manner/reasons and delay requirements; risk assessment; good-faith immunity and identity confidentiality with the interests-of-justice exception.
+- **Sections 5A and 5B:** witness subpoena/warning gateways and failure routes; provider response deadline/extension, materially false affidavit, removal/disabling order and 48-hour respondent notification.
+- **Section 17:** text-versioned s 17(1)(d) variants without invented commencement dates; all four s 17(1) offence classes and conviction profiles; s 17(2) composed with s 5A(3); s 17(3) composed with all four s 5B(11) predicates and identity-linked provider/employee penalties; s 17(4) composed with s 2B(4).
+- **Section 18B:** statutory issuer, consultation, Gazette publication, eight minimum content topics, disciplinary coverage and Parliament-before-effect requirements. The content of directives and National Instructions is not modelled.
 
-## Current execution
+The 16-form inventory is not a claim that all 16 constituent tests are complete. Physical abuse is the first detailed constituent predicate; the other 15 form-specific predicates remain outstanding.
 
-1. Continue the Act-only formalisation on main; no branches or pull requests.
-2. Complete provision-level text/version reconciliation using only Act 116 and amendment clauses that alter it.
-3. Remove or quarantine legacy external-law material from the Act-only dependency path and completion denominator.
-4. Complete traceability, positive/negative/boundary regressions and exact-head full CI.
+## Verification state
 
-The section 17 increment now has a date-free text model for the three paragraph (1)(d) text versions; paragraph and penalty structures for s 17(1); and explicit s 17(2) and s 17(4) cross-reference/penalty interfaces. Section 17(3) retains its four s 5B(11) routes, two actor classes and actor-specific penalty limits. Commencement dates not established by the permitted texts are not encoded.
+- Exact-head full CI passed for the DVA-only core and relationship/functionary work at [52163060055](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52163060055), code head `efdfd761702f28da648e64bd347732dd557036d7`.
+- Exact-head full CI passed for the initial 16-form inventory and physical-abuse module at [52163255021](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52163255021), code head `8bb07117544c6395afee272d474526d639649643`.
+- Subsequent section 2A recipient/procedure, section 18B core inventories and section 2A protection-link refinements are not yet accepted as a combined head. Latest exact-head run [52164359991](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52164359991) is queued at `e292fbade1d91ced75b6efe06b046304df8ffcee`. Do not claim that latest integrated head passes until CI completes.
+- Progress and source traceability are maintained in `docs/COMPLETION_PROGRESS.md` and the dated `source/dva-*.md` records.
 
-**Verification state:** code and core-inventory commits 0ede900cf97f1a301952449cff288e17325f6244, a157484f0bf8b96c5e3459b7b9967ae342fd046f, 1c7ab105888c2c93b8f7f9586c9a79943291194a and 3dc5b124bef7389838246853d40fe0b0d40dd241 have CI queued/running as of this update. No exact-head success is claimed for these commits yet.
+## Next execution target
+
+Continue the section 1 constituent domestic-violence definitions, starting with economic abuse, then the remaining forms. Preserve every statutory qualifier and actor/recipient identity link. Do not use an opaque umbrella Boolean to mark a constituent form complete. Continue through the remaining DVA sections and amendment-version traceability, using only Act 116 and its amending Acts.
 
 > **Historical material warning:** Everything below this current status section is retained as a record of prior repository work. Any item concerning DVA regulations, forms, Legal Aid, other statutes, National Instructions, case law, manuals, policies or delegated instruments is outside the project's scope and is not an active task or DVA progress. The binding rule is docs/DVA_SCOPE_MANDATE.md.
 
