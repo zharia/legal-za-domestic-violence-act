@@ -123,7 +123,12 @@ private def childNoRelationshipEvidence (complainant actor : Nat) :
 
 example : DVASection1ChildExposureQualifies
     (childExposureFixture 12 True [.seeDomesticViolence] True) := by
-  decide
+  simp [childExposureFixture,DVASection1ChildExposureQualifies,
+    DVASection1RespondentAttributionQualifies,
+    DVASection1ThirdPartyActorQualifies,childNoRelationshipEvidence,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1ChildExposureUnderlyingEventLinked,
+    DVASection1Child]
 
 example : DVASection1ChildExposureQualifies
     (childExposureFixture 17 True [.hearDomesticViolence] True) := by
