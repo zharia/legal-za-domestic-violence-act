@@ -4655,8 +4655,7 @@ def Regulation34WitnessAllowanceCompliant
   (match event.claimantKind with
    | .witness =>
        event.claimantIdentity = event.witnessIdentity ∧
-       ¬ event.companionNecessarilyRequired ∧
-       ¬ event.witnessYouthOrInfirmityGround
+       ¬ event.companionNecessarilyRequired
    | .necessaryCompanion =>
        event.claimantIdentity ≠ event.witnessIdentity ∧
        event.companionNecessarilyRequired ∧
