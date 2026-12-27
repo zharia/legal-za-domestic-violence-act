@@ -9181,3 +9181,8 @@ Regulation 27 now requires distinct artifacts for the Form 35 affidavit, protect
 ### Regulation 26 relevant-information capture source origin — 27 December 2026
 
 The Regulation 26 source packet now records source-origin evidence separately for the repository capture of the further warrant and for the capture of the relevant information associated with that warrant. These are distinct operations with distinct operation records and artifact identities; a single repository-capture origin assertion cannot stand in for both. Added a negative regression that removes only the relevant-information capture's source-origin assertion. The identity, artifact/record matching, same-day sequence, and warrant/case/party/station joins remain unchanged. This records provenance of the evidence source; it does not prove that the repository operation occurred. Exact-head CI pending.
+
+
+## 27 December 2026 — Provenance model precision correction
+
+Reviewed the newly added artifact-level constraints against legitimate digital workflows. Regulation 26 retains distinct operation records and per-record artifact matching, but does not require a unique binary file for each destination. Regulation 27 requires distinct identities for the four legal documents (affidavit, protection order, warrant, police receipt) while permitting a common digital container. Positive and negative regressions encode these boundaries. The correction avoids turning evidential bookkeeping into an unsupported statutory packaging requirement.
