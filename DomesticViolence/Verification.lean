@@ -28242,6 +28242,9 @@ def section4ATestExpiryReportIdentityEvidence :
     clerkIdentityInFilingRecord := 300
     delegationIdentity := none
     delegationArtifactIdentity := none
+    delegateIsSapsMember := False
+    delegateUnderStationCommand := False
+    writtenDelegationRecorded := False
     delegationRecorded := False }
 
 example : Section4AExpiryReportIdentityEvidenceLinked
@@ -28309,6 +28312,9 @@ def section4ATestDelegateExpiryReportEvidence :
     delegationIdentity := some 915
     delegationArtifactIdentity := some 916
     delegateIdentityInDelegationRecord := some 122
+    delegateIsSapsMember := True
+    delegateUnderStationCommand := True
+    writtenDelegationRecorded := True
     delegationRecorded := True }
 
 example : Section4AExpiryReportIdentityEvidenceLinked
@@ -28320,6 +28326,56 @@ example : Section4AExpiryReportIdentityEvidenceLinked
     IsDvaClerkOfCourt, section4ATestNoticeIssuance,
     section4ATestDelegateExpiryReport,
     section4ATestExpiryReport,
+    section4ATestNoticeClerkAdministration,
+    section4ATestExpiryReportIdentityEvidence,
+    section4ATestDelegateExpiryReportEvidence,
+    ReasonableBeliefAssessment.CourtDetermined,
+    ReasonableSuspicionAssessment.CourtDetermined]
+
+/-- A delegate who is not a SAPS member under the station
+commander's command cannot submit the expiry report. -/
+example : ¬ Section4AExpiryReportIdentityEvidenceLinked
+    section4ATestNoticeIssuance section4ATestDelegateExpiryReport
+    section4ATestNoticeClerkAdministration
+    { section4ATestDelegateExpiryReportEvidence with
+      delegateUnderStationCommand := False } := by
+  simp [Section4AExpiryReportIdentityEvidenceLinked,
+    Section4AExpiryReportDuty, Section4AClerkAdministrationCompliant,
+    IsDvaClerkOfCourt, section4ATestNoticeIssuance,
+    section4ATestDelegateExpiryReport, section4ATestExpiryReport,
+    section4ATestNoticeClerkAdministration,
+    section4ATestExpiryReportIdentityEvidence,
+    section4ATestDelegateExpiryReportEvidence,
+    ReasonableBeliefAssessment.CourtDetermined,
+    ReasonableSuspicionAssessment.CourtDetermined]
+
+/-- A delegate must have written authority from the station commander. -/
+example : ¬ Section4AExpiryReportIdentityEvidenceLinked
+    section4ATestNoticeIssuance section4ATestDelegateExpiryReport
+    section4ATestNoticeClerkAdministration
+    { section4ATestDelegateExpiryReportEvidence with
+      writtenDelegationRecorded := False } := by
+  simp [Section4AExpiryReportIdentityEvidenceLinked,
+    Section4AExpiryReportDuty, Section4AClerkAdministrationCompliant,
+    IsDvaClerkOfCourt, section4ATestNoticeIssuance,
+    section4ATestDelegateExpiryReport, section4ATestExpiryReport,
+    section4ATestNoticeClerkAdministration,
+    section4ATestExpiryReportIdentityEvidence,
+    section4ATestDelegateExpiryReportEvidence,
+    ReasonableBeliefAssessment.CourtDetermined,
+    ReasonableSuspicionAssessment.CourtDetermined]
+
+/-- A non-SAPS submitter cannot be accepted as the station commander's
+delegate, even where a delegation artefact is present. -/
+example : ¬ Section4AExpiryReportIdentityEvidenceLinked
+    section4ATestNoticeIssuance section4ATestDelegateExpiryReport
+    section4ATestNoticeClerkAdministration
+    { section4ATestDelegateExpiryReportEvidence with
+      delegateIsSapsMember := False } := by
+  simp [Section4AExpiryReportIdentityEvidenceLinked,
+    Section4AExpiryReportDuty, Section4AClerkAdministrationCompliant,
+    IsDvaClerkOfCourt, section4ATestNoticeIssuance,
+    section4ATestDelegateExpiryReport, section4ATestExpiryReport,
     section4ATestNoticeClerkAdministration,
     section4ATestExpiryReportIdentityEvidence,
     section4ATestDelegateExpiryReportEvidence,
