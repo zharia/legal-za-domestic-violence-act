@@ -39625,7 +39625,7 @@ example : Regulation25WarrantSourceEvidenceLinked
     Regulation25WarrantJoinCompliant, Regulation25WarrantIdentityLinked,
     Regulation25Compliant, Regulation25Form33ContentComplete,
     regulation25ValidWarrantJoin, regulation25ValidWarrantIssue,
-    regulation25ValidWarrantSource]
+    regulation25ValidWarrantSource, regulation25ValidForm33Content]
 
 /-- The applicant identity in the actual Form 33 content must agree
 with the complainant identity retained in the warrant source packet. -/
@@ -39998,7 +39998,7 @@ example : Regulation23To25WarrantContinuityCompliant
     regulation23ComplainantJoin, regulation23ValidInterimOrder,
     regulation11To32ValidInPersonJoin, regulation23WarrantSource,
     regulation23To25ValidWarrantJoin, regulation25ValidWarrantJoin,
-    regulation25ValidWarrantIssue,
+    regulation25ValidWarrantIssue, regulation25ValidForm33Content,
     regulation23To25ValidWarrantSource, regulation25ValidWarrantSource]
 
 /-- Regulation 25 cannot refer to a different warrant from the one served
