@@ -10257,3 +10257,8 @@ The seven-route detailed model is integrated into the Act-only core. The DVA s 2
 ## DVA section 1(1) health care personnel — integrated and CI-accepted — 28 December 2026
 
 Added `DVAActOnly/HealthCarePersonnel.lean`. The definition requires both the opaque external health-care-personnel classification and membership of a category/class designated as a functionary under a directive contemplated in DVA s 18B. These are cumulative, not alternative, conditions. The typed record is nested in the functionary route and identity-bound to the same person. No National Health Act or directive content is imported. Exact-head full CI [52186339431](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52186339431) passed at `0c3598bb574d2db4c8feca51dd894eb1bc048c94`.
+
+
+## DVA section 1(1) integrated electronic repository — integrated and CI-accepted — 28 December 2026
+
+Added `DVAActOnly/IntegratedElectronicRepository.lean`. The definition requires both establishment in terms of DVA s 6A and the purpose of serving domestic-violence protection orders. The s 6A establishment reference remains an internal typed integration input pending the s 6A formalisation in statutory order. No repository technical specification, directive, regulation, proclamation or external enactment is imported. Exact-head full CI [52186657487](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52186657487) passed at `fc6908a7fd41b3decb32fdb6c2b9a9d9a20e28e3`.
