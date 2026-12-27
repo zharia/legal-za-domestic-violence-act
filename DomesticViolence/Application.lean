@@ -955,6 +955,7 @@ structure Section4AExpiryReportIdentityEvidence where
   noticeIdentity : Nat
   noticeIdentityInExpiryRecord : Nat
   expiryEventIdentity : Nat
+  expiryEventIdentityInExpiryRecord : Nat
   expiryEventIdentityInReport : Nat
   reportIdentity : Nat
   reportDocumentIdentity : Nat
@@ -984,6 +985,7 @@ def Section4AExpiryReportIdentityEvidenceLinked
   0 < e.noticeIdentity ∧
   e.noticeIdentityInExpiryRecord = e.noticeIdentity ∧
   0 < e.expiryEventIdentity ∧
+  e.expiryEventIdentityInExpiryRecord = e.expiryEventIdentity ∧
   e.expiryEventIdentityInReport = e.expiryEventIdentity ∧
   0 < e.reportIdentity ∧
   0 < e.reportDocumentIdentity ∧
