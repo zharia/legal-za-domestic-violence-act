@@ -23392,6 +23392,7 @@ example : ¬ Regulation34Compliant regulation34WitnessRuleNotApplied := by
 def regulation34WitnessAllowanceFull : Regulation34WitnessAllowanceEvent :=
   { caseIdentity := 3410
     proceedingIdentity := 3411
+    attendanceDateIdentity := 3417
     proceedingIsCivilMatter := True
     witnessIdentity := 3412
     claimantIdentity := 3412
@@ -23409,6 +23410,7 @@ def regulation34WitnessAllowanceSource :
     Regulation34WitnessAllowanceSourceEvidence :=
   { caseIdentity := 3410
     proceedingIdentity := 3411
+    attendanceDateIdentity := 3417
     witnessIdentity := 3412
     claimantIdentity := 3412
     tariffInstrumentIdentity := 3413
@@ -23434,6 +23436,18 @@ example : Regulation34WitnessAllowanceCompliant
       witnessYouthOrInfirmityGround := True } := by
   simp [Regulation34WitnessAllowanceCompliant,
     regulation34WitnessAllowanceFull]
+
+ /-- A tariff may be current in general yet still be the wrong tariff
+for the date on which this witness attended. The source date key must join
+the actual attendance event. -/
+example : ¬ Regulation34WitnessAllowanceSourceEvidenceLinked
+    regulation34WitnessAllowanceFull
+    { regulation34WitnessAllowanceSource with
+      attendanceDateIdentity := 3418 } := by
+  simp [Regulation34WitnessAllowanceSourceEvidenceLinked,
+    Regulation34WitnessAllowanceCompliant,
+    regulation34WitnessAllowanceFull,
+    regulation34WitnessAllowanceSource]
 
 example : Regulation34WitnessAllowanceSourceEvidenceLinked
     regulation34WitnessAllowanceFull
