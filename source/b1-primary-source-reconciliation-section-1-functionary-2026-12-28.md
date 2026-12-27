@@ -1,0 +1,29 @@
+# B1 primary-source reconciliation — DVA section 1(1) "functionary"
+
+**DVA anchor:** s 1(1), definition of "functionary"  
+**Amendment:** Act 14 of 2021 s 2  
+**Primary source:** GG 45824, printed p. 10  
+**Exact-text source:** `source/section-1-new-definitions-expose-child-through-medical-practitioner-exact-collation.md`, §2  
+**Status:** exact Gazette/current-transcription match; detailed Act-only model integrated; exact-head CI pending.
+
+## Enacted hierarchy
+
+One unnumbered definition parent, with two sibling paragraphs:
+- (a) six named classes: medical practitioner; health care personnel; social worker; public health establishment official; educator; care giver.
+- (b) any other person designated in terms of DVA s 2A(1).
+
+No subparagraphs are created beneath either paragraph. Seven routes are represented in total.
+
+## Semantic decomposition
+
+The model preserves each textual qualification instead of treating the six paragraph (a) labels as interchangeable:
+- medical practitioner: registration under the named external Act;
+- health care personnel: the named external definition AND membership of a category/class designated as a functionary under a DVA s 18B directive;
+- public health establishment official: official status AND employment by a public health establishment;
+- educator: the DVA's own educator definition;
+- social worker and care giver: opaque classification inputs because the DVA definition supplies no further internal test;
+- paragraph (b): DVA s 2A(1) designation, reusing the internal designation model.
+
+## Integration boundary
+
+The detailed evidence type is new and integrated into the Act-only core. The pre-existing s 2A reporting consumer still accepts the legacy generic functionary evidence type; replacing that consumer input with the detailed type is an outstanding internal-consistency task. No external enactment or directive content is formalised.
