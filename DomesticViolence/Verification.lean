@@ -20000,6 +20000,7 @@ def regulation26ValidForm34Content : Regulation26Form34Content :=
     commissionerAskedWhetherOathBindingOnConscience := True
     answerAboutConscienceRecorded := True
     commissionerAcknowledgementRecorded := True
+    commissionerSignatureRecorded := True
     deponentSignatureOrMarkPlacedInCommissionerPresence := True
     swornOrAffirmedAtPlaceRecorded := True
     swornOrAffirmedDateRecorded := True
@@ -20039,6 +20040,13 @@ example : ¬ Regulation26Form34ContentCompliant
 example : ¬ Regulation26Form34ContentCompliant
     { regulation26ValidForm34Content with
       respondentHeadingNameRecorded := False } := by
+  simp [Regulation26Form34ContentCompliant, regulation26ValidForm34Content]
+
+/-- Form 34 certification requires the Justice of the Peace or
+Commissioner of Oaths to sign the certification. -/
+example : ¬ Regulation26Form34ContentCompliant
+    { regulation26ValidForm34Content with
+      commissionerSignatureRecorded := False } := by
   simp [Regulation26Form34ContentCompliant, regulation26ValidForm34Content]
 
 /-- Form 34 must identify the magistrate's court district. -/
