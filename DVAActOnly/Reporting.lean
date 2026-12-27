@@ -115,7 +115,17 @@ example : DVASection2BFailureOffence
     DVASection2BReportingTrigger,DVASection2BReportingDutySatisfied,DVASection2AReportingCircumstancesApplyToReporter,DVASection2AReportingTrigger]
 
 example : ¬ DVASection2BFailureOffence
-    { section2AFunctionaryCircumstancesDoNotApply := True
+    { reporterIdentity := 101
+      section2AFacts := {
+        reporterIdentity := 101
+        isFunctionaryUnderDVASection1 := False
+        informationObtainedInCourseOfDuties := False
+        protectedPersonMayBeComplainant := False
+        reasonableGroundsAfterEvaluationToBelieveOrSuspect := False
+        reportCompletedWithoutDelay := False
+        riskAssessmentConducted := False
+        furtherServicesProvided := False
+        referralMade := False }
       reporterAgeInYears := 17
       protectedPersonEvidence := .child 16
       knowsPersonIsOrHasBeenSubjectedToDomesticViolence := True
@@ -124,10 +134,20 @@ example : ¬ DVASection2BFailureOffence
       reportMadeToPermittedSection2B1Recipient := False
       reportMadeAsSoonAsPossible := False } := by
   simp [DVASection2BFailureOffence,DVASection2BAdultReporter,
-    DVASection2BReportingTrigger,DVASection2BReportingDutySatisfied]
+    DVASection2BReportingTrigger,DVASection2BReportingDutySatisfied,DVASection2AReportingCircumstancesApplyToReporter,DVASection2AReportingTrigger]
 
 example : ¬ DVASection2BFailureOffence
-    { section2AFunctionaryCircumstancesDoNotApply := True
+    { reporterIdentity := 101
+      section2AFacts := {
+        reporterIdentity := 101
+        isFunctionaryUnderDVASection1 := False
+        informationObtainedInCourseOfDuties := False
+        protectedPersonMayBeComplainant := False
+        reasonableGroundsAfterEvaluationToBelieveOrSuspect := False
+        reportCompletedWithoutDelay := False
+        riskAssessmentConducted := False
+        furtherServicesProvided := False
+        referralMade := False }
       reporterAgeInYears := 30
       protectedPersonEvidence := .olderPerson True
       knowsPersonIsOrHasBeenSubjectedToDomesticViolence := False
@@ -136,7 +156,7 @@ example : ¬ DVASection2BFailureOffence
       reportMadeToPermittedSection2B1Recipient := False
       reportMadeAsSoonAsPossible := False } := by
   simp [DVASection2BFailureOffence,DVASection2BAdultReporter,
-    DVASection2BReportingTrigger,DVASection2BReportingDutySatisfied]
+    DVASection2BReportingTrigger,DVASection2BReportingDutySatisfied,DVASection2AReportingCircumstancesApplyToReporter,DVASection2AReportingTrigger]
 
 
 end DomesticViolenceAct
