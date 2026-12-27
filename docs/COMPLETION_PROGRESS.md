@@ -9823,3 +9823,12 @@ Corrected stale s 2A designation fixtures and section 1 relationship examples. T
 Code commits: 2e6247067240750566c45f59ad7139b37d95dbd9 (two designation routes); 9bb859e9dc03599d856b753102d95bcf5800231a (positive/negative designation regressions); 8a4b0d0db21ef998b7f647a0ba2e8cadaeb37ece (route theorem); 24499a5967adfa69c2efe6f3ec966d53aa0eb027 (core inventory); 0e731b9f9d0f920b222b8563bbd240c988328b67 (executable inventory); 77b274731a8e5dec0f9f97261b8a374408f3d8c8 (stale fixture correction); 8fc10161aac1dc84785be0d9b07569f5efe21ca3 (relationship proof corrections). Source record: source/dva-section2a1-designation-routes-2026-12-27.md.
 
 Exact-head full CI run 52162964542 is in progress at code head 8fc10161aac1dc84785be0d9b07569f5efe21ca3. No acceptance claim until the full Lean build and executable inventory pass.
+
+
+## DVA section 1 domestic relationship / related person and section 2A(1) designation — 27 December 2026
+
+Added DVAActOnly/Relationships.lean with all six DVA domestic-relationship routes and the three related-person routes. The close-relationship assessment is tied to the same parties and requires the court to consider all six statutory factors (trust, dependence, commitment, duration, frequency of contact and intimacy) before determining that the relationship is close. Shared/former shared residence is required for the domestic-relationship route but deliberately not imposed on the related-person route. Positive/negative fixtures test route evidence, assessment identity, shared residence and household membership. The module built successfully in exact-head workflow 52162964542 before a later module failed.
+
+Expanded the DVA section 1 functionary model and s 2A(1) designation route: the Minister may designate a class/category of persons or a class/category of entities' employees, by Gazette notice. Both designation routes are represented separately and require the ministerial designation and Gazette publication conditions. The first integrated build failed because the designated-functionary fixture needed to unfold DVASection2A1DesignationValid; correction commit efdfd761702f28da648e64bd347732dd557036d7. Exact-head workflow 52163060055 is queued.
+
+Source records: source/dva-section1-domestic-relationship-and-related-person-2026-12-27.md and source/dva-section2a-functionary-reporting-2026-12-27.md.
