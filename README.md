@@ -2496,3 +2496,8 @@ The commencement event is now joined to the source instrument by a positive iden
 ### Regulation 35 Legal Aid contribution scope correction — 27 December 2026
 
 Corrected the incorporated partial-aid contribution model to match Legal Aid Regulations 31(1) and 32(1): this contribution mechanism is confined to criminal matters, and its three statutory stopping events are full cost recovery, trial cessation and conviction followed by direct imprisonment. The unsupported civil-finalisation route has been removed. See [the updated source audit](source/regulation-35-contribution-period-audit-2026-12-27.md). Exact-head full CI pending.
+
+
+### Regulation 35 contribution scope — 2021 amendment correction — 27 December 2026
+
+A source-chronology review reversed an intermediate narrowing that had relied on superseded 2017 wording. GN R.680, GG 44936 (6 August 2021) removed the criminal-only limitation from Legal Aid Regulation 31(1), added the civil Regulation 9(1) consideration, and inserted civil-matter finalisation into Regulation 32(1)'s contribution stopping events. The civil contribution route is restored and protected by regressions. The source audit explicitly supersedes the erroneous intermediate note; exact-head CI pending.
