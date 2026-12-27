@@ -14,6 +14,7 @@ import DVAActOnly.IntegratedElectronicRepository
 import DVAActOnly.MedicalPractitioner
 import DVAActOnly.MemberOfSAPS
 import DVAActOnly.Minister
+import DVAActOnly.PublicHealthEstablishmentOfficial
 import DVAActOnly.ElectronicCommunication
 import DVAActOnly.ElectronicIdentityNumber
 import DVAActOnly.ElectronicNetwork
