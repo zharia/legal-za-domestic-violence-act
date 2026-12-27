@@ -4665,6 +4665,39 @@ def Regulation35ConcurrentCivilMatterDecisionLinked
   decision.applicantIdentity = application.applicantIdentity ∧
   decision.primaryDVAMatterIdentity = application.caseIdentity
 
+/-- Legal Aid Regulation 11(1) bars civil legal aid where Legal Aid
+South Africa considers that there is no substantial and identifiable
+material benefit, subject to the impact-legal-services and equality-court
+exceptions. Regulation 11(9) excludes a civil matter where the applicant is
+entitled to representation at State Attorney or government-department
+expense. These are grant gates, not declarations that every applicant must
+receive legal aid. -/
+structure Regulation35CivilLegalAidExclusionAssessment where
+  caseIdentity : Nat
+  applicantIdentity : Nat
+  legalAidGrantMade : Prop
+  substantialIdentifiableMaterialBenefit : Prop
+  impactLegalServices : Prop
+  equalityCourtLitigation : Prop
+  entitledToStateAttorneyOrGovernmentDepartmentRepresentation : Prop
+
+def Regulation35CivilLegalAidExclusionCompliant
+    (assessment : Regulation35CivilLegalAidExclusionAssessment) : Prop :=
+  0 < assessment.caseIdentity ∧
+  0 < assessment.applicantIdentity ∧
+  (assessment.legalAidGrantMade →
+    ((assessment.substantialIdentifiableMaterialBenefit ∨
+      assessment.impactLegalServices ∨
+      assessment.equalityCourtLitigation) ∧
+     ¬ assessment.entitledToStateAttorneyOrGovernmentDepartmentRepresentation))
+
+def Regulation35CivilLegalAidExclusionLinked
+    (application : Regulation35LegalAidApplication)
+    (assessment : Regulation35CivilLegalAidExclusionAssessment) : Prop :=
+  Regulation35CivilLegalAidExclusionCompliant assessment ∧
+  assessment.caseIdentity = application.caseIdentity ∧
+  assessment.applicantIdentity = application.applicantIdentity
+
 /-- General policy under Legal Aid Regulation 2, which remains
 relevant to the Regulation 35 incorporation where the DVA proceeding is a
 civil matter. The child-resident route is distinct from the ordinary
