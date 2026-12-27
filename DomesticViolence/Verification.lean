@@ -20662,6 +20662,8 @@ def regulation28ValidIntegratedNotice : Regulation28IntegratedNotice :=
       caseIdentityInClerkCopy := 280
       protectionOrderClerkIdentity := 285
       protectionOrderClerkIdentityInDispatch := 285
+      prosecutorDocketIdentity := 287
+      prosecutorDocketIdentityInFilingRecord := 287
       respondentIdentity := 281
       respondentIdentityInNotice := 281
       respondentIdentityInHandingCertificate := 281
@@ -20717,6 +20719,8 @@ def regulation28ValidNoticeSource : Regulation28NoticeSourceEvidence :=
     icmsCaptureArtifactIdentity := 28015
     icmsCaptureArtifactIdentityInRecord := 28015
     prosecutorDocketFilingRecordIdentity := 28011
+    prosecutorDocketIdentity := 287
+    prosecutorDocketIdentityInFilingRecord := 287
     prosecutorDocketFilingCompleted := True
     prosecutorDocketFilingArtifactIdentity := 28016
     prosecutorDocketFilingArtifactIdentityInRecord := 28016
@@ -20768,6 +20772,37 @@ Form 36. The source chronology must use the notice's actual hearing day. -/
 example : ¬ Regulation28NoticeSourceEvidenceLinked
     regulation28ValidIntegratedNotice
     { regulation28ValidNoticeSource with hearingDay := 20261231 } := by
+  simp [Regulation28NoticeSourceEvidenceLinked,
+    Regulation28IntegratedNoticeCompliant, Regulation28Compliant,
+    Regulation28Form36ContentComplete, Regulation28IdentityLinked,
+    Regulation28WarrantIssueLawful, Regulation28WarrantGatewaySatisfied,
+    regulation28ValidIntegratedNotice, regulation28ValidNotice,
+    regulation28ValidForm36, regulation28ValidWarrant,
+    regulation28ValidNoticeSource]
+
+/-- The integrated notice join must identify the prosecutor's
+docket as a distinct destination for the Form 36 copy. -/
+example : ¬ Regulation28IdentityLinked
+    { regulation28ValidIntegratedNotice with
+      identity := { regulation28ValidIntegratedNotice.identity with
+        prosecutorDocketIdentity := 0 } } := by
+  simp [Regulation28IdentityLinked, regulation28ValidIntegratedNotice]
+
+/-- The filing record cannot silently refer to a different prosecutor
+docket from the one identified by the integrated notice. -/
+example : ¬ Regulation28IdentityLinked
+    { regulation28ValidIntegratedNotice with
+      identity := { regulation28ValidIntegratedNotice.identity with
+        prosecutorDocketIdentityInFilingRecord := 288 } } := by
+  simp [Regulation28IdentityLinked, regulation28ValidIntegratedNotice]
+
+/-- A filing record whose docket identity is substituted in both the
+source and filing record still cannot override the integrated docket. -/
+example : ¬ Regulation28NoticeSourceEvidenceLinked
+    regulation28ValidIntegratedNotice
+    { regulation28ValidNoticeSource with
+      prosecutorDocketIdentity := 288
+      prosecutorDocketIdentityInFilingRecord := 288 } := by
   simp [Regulation28NoticeSourceEvidenceLinked,
     Regulation28IntegratedNoticeCompliant, Regulation28Compliant,
     Regulation28Form36ContentComplete, Regulation28IdentityLinked,
