@@ -75,17 +75,15 @@ structure DVASection1PhysicalAbuseFacts where
   substanceClass : Option DVASection1PhysicalAbuseSubstanceClass
   substanceAdministrationWithoutConsent : Prop
 
-def DVASection1PhysicalAbuseRequiresSubstanceConsent
-    (mechanism : DVASection1PhysicalAbuseMechanism) : Prop :=
-  mechanism = .nonConsensualHarmfulSubstanceAdministration ∨
-    mechanism = .attemptedAdministration ∨
-    mechanism = .threatenedAdministration
-
 def DVASection1PhysicalAbuseQualifies
     (f : DVASection1PhysicalAbuseFacts) : Prop :=
   f.directedAtComplainant ∧
-    (DVASection1PhysicalAbuseRequiresSubstanceConsent f.mechanism →
-      f.substanceAdministrationWithoutConsent ∧ f.substanceClass.isSome)
+    match f.mechanism with
+    | .nonConsensualHarmfulSubstanceAdministration
+    | .attemptedAdministration
+    | .threatenedAdministration =>
+        f.substanceAdministrationWithoutConsent ∧ f.substanceClass.isSome
+    | _ => True
 
 def DVASection1PhysicalAbuseFacts.form
     (_f : DVASection1PhysicalAbuseFacts) : DVASection1DomesticViolenceForm :=
@@ -117,9 +115,16 @@ theorem dva_s1_physical_abuse_is_complainant_directed
 theorem dva_s1_substance_physical_abuse_requires_nonconsent_and_qualifying_substance
     (f : DVASection1PhysicalAbuseFacts)
     (h : DVASection1PhysicalAbuseQualifies f)
-    (hMechanism : DVASection1PhysicalAbuseRequiresSubstanceConsent f.mechanism) :
-    f.substanceAdministrationWithoutConsent ∧ f.substanceClass.isSome :=
-  h.2 hMechanism
+    (hMechanism : f.mechanism =
+      .nonConsensualHarmfulSubstanceAdministration ∨
+      f.mechanism = .attemptedAdministration ∨
+      f.mechanism = .threatenedAdministration) :
+    f.substanceAdministrationWithoutConsent ∧ f.substanceClass.isSome := by
+  cases f with
+  | mk complainantIdentity mechanism directedAtComplainant substanceClass
+      substanceAdministrationWithoutConsent =>
+    cases mechanism <;>
+      simp_all [DVASection1PhysicalAbuseQualifies]
 
 example : DVASection1PhysicalAbuseQualifies
     { complainantIdentity := 1
@@ -127,8 +132,7 @@ example : DVASection1PhysicalAbuseQualifies
       directedAtComplainant := True
       substanceClass := none
       substanceAdministrationWithoutConsent := False } := by
-  unfold DVASection1PhysicalAbuseQualifies DVASection1PhysicalAbuseRequiresSubstanceConsent
-  decide
+  simp [DVASection1PhysicalAbuseQualifies]
 
 example : ¬ DVASection1PhysicalAbuseQualifies
     { complainantIdentity := 1
@@ -136,8 +140,7 @@ example : ¬ DVASection1PhysicalAbuseQualifies
       directedAtComplainant := False
       substanceClass := none
       substanceAdministrationWithoutConsent := False } := by
-  unfold DVASection1PhysicalAbuseQualifies DVASection1PhysicalAbuseRequiresSubstanceConsent
-  decide
+  simp [DVASection1PhysicalAbuseQualifies]
 
 example : DVASection1PhysicalAbuseQualifies
     { complainantIdentity := 1
@@ -145,8 +148,7 @@ example : DVASection1PhysicalAbuseQualifies
       directedAtComplainant := True
       substanceClass := some .harmfulChemicalOrOtherSubstance
       substanceAdministrationWithoutConsent := True } := by
-  unfold DVASection1PhysicalAbuseQualifies DVASection1PhysicalAbuseRequiresSubstanceConsent
-  decide
+  simp [DVASection1PhysicalAbuseQualifies]
 
 example : ¬ DVASection1PhysicalAbuseQualifies
     { complainantIdentity := 1
@@ -154,7 +156,6 @@ example : ¬ DVASection1PhysicalAbuseQualifies
       directedAtComplainant := True
       substanceClass := none
       substanceAdministrationWithoutConsent := True } := by
-  unfold DVASection1PhysicalAbuseQualifies DVASection1PhysicalAbuseRequiresSubstanceConsent
-  decide
+  simp [DVASection1PhysicalAbuseQualifies]
 
 end DomesticViolenceAct
