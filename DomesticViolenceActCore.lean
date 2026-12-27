@@ -12,6 +12,7 @@ import DVAActOnly.Harassment
 import DVAActOnly.SexualHarassment
 import DVAActOnly.RelatedPersonAbuse
 import DVAActOnly.SpiritualAbuse
+import DVAActOnly.DamageToProperty
 import DVAActOnly.AmendmentChronology
 import DVAActOnly.Schedule
 import DVAActOnly.Coverage
@@ -75,6 +76,14 @@ theorem act_only_core_reporting_liability_inventory :
 theorem act_only_core_s1_domestic_violence_form_inventory :
     dvaSection1DomesticViolenceForms.length = 16 :=
   dva_s1_domestic_violence_has_sixteen_forms
+
+theorem act_only_core_s1_damage_to_property_mechanism_inventory :
+    dvaSection1DamageToPropertyMechanisms.length = 2 :=
+  dva_s1_damage_to_property_has_two_mechanisms
+
+theorem act_only_core_s1_damage_to_property_nexus_inventory :
+    dvaSection1DamageToPropertyNexusKinds.length = 4 :=
+  dva_s1_damage_to_property_has_four_property_nexuses
 
 theorem act_only_core_s1_spiritual_abuse_route_inventory :
     dvaSection1SpiritualAbuseMechanisms.length = 3 :=
