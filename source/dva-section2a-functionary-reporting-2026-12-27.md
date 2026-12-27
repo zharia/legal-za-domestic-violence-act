@@ -64,3 +64,8 @@ DVASection2AFullCompliance binds the procedure record to the same report and rep
 Section 2A(3) protection has also been tightened: the functionary protection link requires the same report and reporter and the section 2A trigger; immunity requires a good-faith report identified as the report under subsection 2A(2)(a). A separate protection/procedure link binds the prescribed-form/manner report record to that same report and reporter.
 
 Exact-head CI for the latest Section2A procedure/protection refinements remains queued or in progress. Earlier failures identified missing unfolding of Prop-valued predicates in the positive full-compliance and protection fixtures; corrections are committed. No whole-core acceptance is claimed yet.
+
+
+## Exact-head verification accepted
+
+Exact-head full CI [52164865994](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52164865994) passed at code head `1a4d2b618bffed7dc7725abb150aeec3a2ad2b27`, including the section 2A trigger, prescribed report procedure, same-report/same-reporter link, section 2A(3) protection composition and executable inventory.
