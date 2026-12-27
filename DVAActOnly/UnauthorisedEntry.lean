@@ -1,4 +1,5 @@
 import DVAActOnly.Definitions
+import DVAActOnly.RespondentAttribution
 import DVAActOnly.DomesticViolenceForms
 
 namespace DomesticViolenceAct
@@ -45,7 +46,7 @@ structure DVASection1UnauthorisedEntryFacts where
 def DVASection1UnauthorisedEntryQualifies
     (f : DVASection1UnauthorisedEntryFacts) : Prop :=
   DVASection1RespondentAttributionQualifies
-      f.respondentIdentity f.actorIdentity f.actorAttribution ∧
+      f.respondentIdentity f.complainantIdentity f.actorIdentity f.actorAttribution ∧
     f.entryOccurred ∧
     ¬ f.complainantConsentGiven ∧
     match f.premisesKind with
@@ -98,6 +99,19 @@ theorem dva_s1_unauthorised_entry_study_requires_nonsharing
     ¬ f.partiesShareSamePlaceOfStudy := by
   simp [DVASection1UnauthorisedEntryQualifies,hPremises] at h
   exact h.2.2.2
+
+private def entryNoRelationshipEvidence (complainant actor : Nat) :
+    DVASection1DomesticRelationshipEvidence :=
+  { complainantIdentity := complainant
+    respondentIdentity := actor
+    route := .marriedUnderLawCustomOrReligion
+    marriedUnderLawCustomOrReligion := False
+    cohabitedInNatureOfMarriage := False
+    parentOrHadParentalResponsibility := False
+    familyRelatedByConsanguinityAffinityOrAdoption := False
+    engagedDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
+    closeRelationshipAssessment := none
+    sharedOrFormerlySharedResidence := False }
 
 example : DVASection1UnauthorisedEntryQualifies
     { respondentIdentity := 10
@@ -154,7 +168,16 @@ example : DVASection1UnauthorisedEntryQualifies
 example : DVASection1UnauthorisedEntryQualifies
     { respondentIdentity := 10
       actorIdentity := 99
-      actorAttribution := .thirdPartyActorUsedByRespondent True
+      actorAttribution := .thirdPartyActorUsedByRespondent {
+        actorIdentity := 99
+        respondentIdentity := 10
+        complainantIdentity := 20
+        actorDomesticRelationshipEvidence := entryNoRelationshipEvidence 20 99
+        conspiredWithRespondent := False
+        procuredByRespondent := False
+        usedByRespondent := True
+        committedOrAllegedlyCommittedActOfDomesticViolenceAgainstComplainant := True
+        aidedOrAllegedlyAidedRespondentInActOfDomesticViolenceAgainstComplainant := False }
       complainantIdentity := 20
       premisesIdentity := 30
       premisesKind := .permanentResidence
@@ -162,7 +185,8 @@ example : DVASection1UnauthorisedEntryQualifies
       complainantConsentGiven := False
       partiesShareSameResidence := False } := by
   simp [DVASection1UnauthorisedEntryQualifies,
-    DVASection1RespondentAttributionQualifies]
+    DVASection1RespondentAttributionQualifies, DVASection1ThirdPartyActorQualifies,
+    DVASection1DomesticRelationshipEstablished,entryNoRelationshipEvidence]
 
 example : ¬ DVASection1UnauthorisedEntryQualifies
     { respondentIdentity := 10
@@ -232,7 +256,26 @@ example : ¬ DVASection1UnauthorisedEntryQualifies
 example : ¬ DVASection1UnauthorisedEntryQualifies
     { respondentIdentity := 10
       actorIdentity := 99
-      actorAttribution := .thirdPartyActorUsedByRespondent False
+      actorAttribution := .thirdPartyActorUsedByRespondent {
+        actorIdentity := 99
+        respondentIdentity := 10
+        complainantIdentity := 20
+        actorDomesticRelationshipEvidence := {
+          complainantIdentity := 20
+          respondentIdentity := 99
+          route := .familyConsanguinityAffinityOrAdoption
+          marriedUnderLawCustomOrReligion := False
+          cohabitedInNatureOfMarriage := False
+          parentOrHadParentalResponsibility := False
+          familyRelatedByConsanguinityAffinityOrAdoption := True
+          engagedDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
+          closeRelationshipAssessment := none
+          sharedOrFormerlySharedResidence := False }
+        conspiredWithRespondent := False
+        procuredByRespondent := False
+        usedByRespondent := True
+        committedOrAllegedlyCommittedActOfDomesticViolenceAgainstComplainant := True
+        aidedOrAllegedlyAidedRespondentInActOfDomesticViolenceAgainstComplainant := False }
       complainantIdentity := 20
       premisesIdentity := 30
       premisesKind := .permanentResidence
@@ -240,6 +283,7 @@ example : ¬ DVASection1UnauthorisedEntryQualifies
       complainantConsentGiven := False
       partiesShareSameResidence := False } := by
   simp [DVASection1UnauthorisedEntryQualifies,
-    DVASection1RespondentAttributionQualifies]
+    DVASection1RespondentAttributionQualifies, DVASection1ThirdPartyActorQualifies,
+    DVASection1DomesticRelationshipEstablished]
 
 end DomesticViolenceAct
