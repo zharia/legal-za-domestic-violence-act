@@ -9874,3 +9874,12 @@ The resource inventory retains the DVA's examples (education expenses, household
 Code commits: a5e9ededa761cd6bb63599d69619cb4bf8dea57c (economic-abuse model); 8e16d3768236502d5d36f36a1cd7c9e52565d999 (core import/route inventory); 3d004573d3c7eef76d3676b20d7aac931e0f8b44 (executable route inventory); 36b14005a482b53215576c430d7d6b157223afe2 (resource/property/coercion inventories); ea1cdb8bbbd8ec35166cc13e4a6c181881d8839e (core inventories); aa7593e22e56cafd1f0b77d73f36c67298fcb3e6 (executable inventories). Source record: source/dva-section1-economic-abuse-2026-12-27.md.
 
 The section 2A(2)(a) report procedure and section 18B statutory models are also in the active build. The section 2A(3) protection link is bound to the same functionary/report and prescribed-procedure record; section 18B inventories and consultation/Gazette regressions are present. Recent CI failures exposed a detached documentation comment in ReportingProtection and a duplicate section 18B core theorem; both are corrected. Exact-head CI for the combined core remains pending.
+
+
+## Integrated DVA core verification accepted — 27 December 2026
+
+Exact-head full CI [52164865994](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52164865994) passed at code head `1a4d2b618bffed7dc7725abb150aeec3a2ad2b27`. All workflow stages passed: patch whitespace, admitted-proof/proof-hole scan, Lake resolution, full Lean build and executable model inventory. This accepted head includes the section 1 relationship/functionary/violence-form/physical-abuse work; the four-route section 1 economic-abuse model and inventories; the section 2A functionary trigger, both s 2A(1) designation routes, subsection 2A(2)(a) report procedure, same-report/same-reporter and section 2A(3) protection links; section 2B reporting/protection; and section 18B statutory issuer, consultation, minimum-topic, disciplinary and Parliament-before-effect requirements.
+
+The section 1 economic-abuse model deliberately separates household-effects disposal from disposal of other property in which the complainant has an interest. The interest phrase is represented on the latter limb; no additional interest test is imposed on household effects.
+
+**Next active statutory target:** continue the section 1 constituent definitions with sexual abuse, preserving the DVA's express statement that qualification is independent of whether conduct constitutes an offence under the externally referenced Sexual Offences Act. The external Act itself remains outside scope.
