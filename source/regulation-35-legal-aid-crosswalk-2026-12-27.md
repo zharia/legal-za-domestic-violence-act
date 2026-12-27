@@ -1,0 +1,32 @@
+# Regulation 35: incorporated Legal Aid Regulations — civil merits and child-protection exception
+
+**Date:** 27 December 2026  
+**Primary DVA source:** Regulation 35, GG 48428, 14 April 2023.  
+**Imported source:** Legal Aid South Africa Regulations, GN R.745, GG 41005, 26 July 2017, as amended, including GN R.680, GG 44936, 6 August 2021.  
+**Status:** Regulation 13 application gates, Regulation 2 general policy, Regulation 27/28 means-test treatment and Regulations 29/30 have existing formal models. Regulation 9(1) civil-merits gates and Regulation 9(3)(c) child-protection merit-report exception added in this increment.
+
+## Source reconciliation
+
+Regulation 35 of the Domestic Violence Regulations incorporates the 2017 Legal Aid Regulations insofar as applicable to domestic-violence cases and protection-order applications. The 2021 amendment replaced Legal Aid Regulation 13: initial consultation advice concerns rights, procedure and prospects; representation at a court hearing requires good prospects and either a represented/practitioner opposing party or an applicant over 60 or disabled. Existing Regulation 35 application modelling addresses those special gates.
+
+Legal Aid Regulation 9(1), as amended by GN R.680, permits Legal Aid South Africa to grant legal aid in a civil matter, with or without a waiting period, where the matter has good prospects of success, good prospects of enforcement of a court order, and the necessary resources are available, based on a written merit report where applicable. Regulation 9(3)(c) says a merit report is not required for domestic-violence matters to protect the best interests of a child.
+
+Official sources:
+
+- [Domestic Violence Regulations, 2022, GG 48428 (14 April 2023)](https://justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf)
+- [Legal Aid South Africa Regulations, GN R.745, GG 41005 (26 July 2017)](https://www.justice.gov.za/legislation/notices/2017/20170726-gg41005-r745-LegalAidActRegs.pdf)
+- [Legal Aid South Africa Regulations Amendment, GN R.680, GG 44936 (6 August 2021)](https://www.justice.gov.za/legislation/notices/2021/20210806-gg44936rg11320gon680-LASA.pdf)
+
+## Formal model added
+
+Implemented in `DomesticViolence/RegulationSemantics.lean`: `Regulation35CivilLegalAidAssessment` and `Regulation35CivilLegalAidAssessmentCompliant` model the Regulation 9(1) merits, enforcement and resource conditions. The written merit report is required when applicable, except that the child-best-interests domestic-violence branch must not be represented as requiring a merit report. The substantive prospects, enforcement and resource gates remain in force notwithstanding the exception.
+
+`Regulation35CivilLegalAidAssessmentLinked` joins the assessment to the exact Regulation 13 applicant and case in `Regulation35CaseScope`. The child exception now carries a positive protected-child identity and is joined to a person classified as a child in that same case scope; a free-standing boolean assertion is insufficient.
+
+Positive regressions cover an ordinary civil DVA application with a prepared written merit report and a child-protection application without a required merit report. Negative regressions reject absent enforcement prospects, unavailable resources, an omitted required report, a missing prepared report, a mandatory report on the child-protection branch, and substitution of a non-child identity for the protected child.
+
+## Remaining scope
+
+This increment does not claim that every Legal Aid Regulation incorporated by Regulation 35 has been exhausted. The applicability of civil exclusions, multiple-matter restrictions, legal-aid refusal/termination, contributions and other cross-referenced rules still requires an explicit DVA relevance assessment. The special Regulation 13 route must not be conflated with a blanket assumption that every generic civil rule either applies or is displaced. Legal Aid South Africa retains its statutory discretion; a satisfied model gate is not itself a grant decision.
+
+At the time of this note, the pinned Lean build and proof-hole scan had passed for the Regulation 9 model; executable model inventory was still running in the latest code run. Exact-head acceptance is pending.
