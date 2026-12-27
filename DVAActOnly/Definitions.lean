@@ -210,14 +210,14 @@ def DVASection1RespondentAttributionQualifies
 
 
 example : DVASection1RespondentAttributionQualifies 10 10 .respondent := by
-  decide
+  simp [DVASection1RespondentAttributionQualifies]
 
 example : DVASection1RespondentAttributionQualifies 10 99
     (.thirdPartyActorUsedByRespondent True) := by
-  decide
+  simp [DVASection1RespondentAttributionQualifies]
 
 example : ¬ DVASection1RespondentAttributionQualifies 10 99
     (.thirdPartyActorUsedByRespondent False) := by
-  decide
+  simp [DVASection1RespondentAttributionQualifies]
 
 end DomesticViolenceAct
