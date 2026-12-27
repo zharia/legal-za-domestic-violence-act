@@ -1,5 +1,9 @@
 
 
+The corrected application-receipt chronology implementation passed exact-head full CI at `a32415de066bfdfc53419304e6260cec707c564c`, run [52148682784](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52148682784), including executable model inventory. The additional missing-evidence-identity and empty-source-locator regressions in `f065b5c7920ee7c342674800d63aff58782d1928` are undergoing exact-head full CI in [52149084350](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52149084350); final acceptance of the extended test set remains pending.
+
+
+
 The application-receipt evidence regression set now also rejects a missing evidence identity and an empty source locator. Added in commit `f065b5c7920ee7c342674800d63aff58782d1928`; exact-head full CI pending.
 
 
