@@ -9780,3 +9780,14 @@ Added DVAActOnly/Definitions.lean. The DVA child definition is formalised as age
 Code commits: 24142e774af08d4c52c472f0d45ad50400467b41 (section 1 module); 237ef0dbd017ddbeda97f5f870c2f2935cc8951b (section 2B link); fb04546418ec164c7c60f250c01a1cfd09f37739 (age-17 fixture correction); 9239f7e18698fdaa162461e942f7c14d71486eba (section 1 boundary tests); 970dec6bb2f93c124709cf0b1fe6e7bb23228cce (core inventory); 6fcf65796f84cab218f118be892fcbbe23714e17 (executable inventory). The first linked CI attempt failed because the child predicate needed explicit unfolding in the boundary proofs. Corrective commit a6178e09319da60a85df36d608c6ce9199971c3a; exact-head CI pending.
 
 Source record: source/dva-section1-protected-person-definitions-2026-12-27.md.
+
+
+## DVA section 2A functionary trigger and section 2B residual-route composition — 27 December 2026
+
+Added DVAActOnly/Section2AFunctionaryReporting.lean. The trigger now requires a DVA-qualified functionary (including the s 2A(1) designation route), information obtained in the course of duties, a protected person who may be a complainant, and reasonable grounds after evaluation. The facts bind the reporter identity; s 2B excludes the s 2A trigger only for that same reporter. Section 2A compliance requires report completion without delay and a risk assessment; further services/referral are kept as a separate permissive route, not misrepresented as mandatory.
+
+Expanded DVAActOnly/Definitions.lean with the DVA's six functionary classes plus the s 2A(1) designated-person route. Professional/public-service qualifications and actual designation evidence remain opaque cross-reference inputs; no external statutes or designation notices are imported. DVAActOnly.Reporting now composes its residual adult route with the same-reporter s 2A trigger and includes negative/positive identity regressions.
+
+Code commits: 3987a64c7942f0ee93a3620e0a10ee63d0121338 (s 2A trigger); 002babb0e117468ed747e71415503499b2f67b00 (s 1 functionary classes); 25477c5e7fc147f80dc9fd7db1595fa47eaa9b2f (link s 2A trigger to s 1 classes); 3aa872239a0d2010e898940c2c74d7a8af5a4133 (same-reporter residual route); e86291cf389ec167243b3ff1e2434aee004c7227 (predicate correction); 58d8191ce7365d2ff355b0d349fd00e998cc9a40 (fixture corrections); 0879059e80e824be44287551a521ca71068babd2 (same-reporter regression); 7c41fd3feeb4785d9106f9ca8ead47853f95ad91 (s 2A positive/negative tests); 7ff5cb6a0624b70a833f6273c401d0c368856ac0 (child boundary proof correction); 5d58644dada3859afd6c1c97866dc5931b0e7450 (core inventory); ab9176bb21e1d67185f1da174c7487d295d51d19 (executable inventory). Exact-head CI is pending after the latest correction.
+
+Source record: source/dva-section2a-functionary-reporting-2026-12-27.md.
