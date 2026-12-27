@@ -129,3 +129,8 @@ Added a negative regression that substitutes the protection-order artifact ident
 ### Exact-head acceptance — Regulation 27 police-bundle artifact separation
 
 The four-way distinctness invariant for the Form 35 affidavit, protection-order copy, original warrant and police receipt passed the pinned Lean build, proof-hole scan and executable model inventory at code head `d18a917a297b97276d7cceb41fb9a32e35f843a2`, Actions run [52053171234](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52053171234). The paired semantics commit `33d9ab3467653242009620b9efa193bae3155c36` also passed run 52053130936. Documentation updates are being verified separately.
+
+
+### Legal-document identity versus digital packaging correction — 27 December 2026
+
+The preceding revision required four artifact IDs to be pairwise distinct. That could reject a legitimate electronic bundle in which multiple distinct legal documents are packaged in one PDF/container. The model now requires distinct positive document identities for the Form 35 affidavit, protection-order copy, original warrant and police receipt, while allowing a shared digital artifact/container identity where appropriate. The police receipt has its own document identity matched to its receipt record; the affidavit, order and warrant identities are separately required and cannot be collapsed. A positive regression permits a shared artifact container, and a negative regression rejects a substituted protection-order document identity even when its duplicated record field is changed to agree.
