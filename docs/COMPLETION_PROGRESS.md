@@ -10229,3 +10229,12 @@ The communication model now contains typed disclosure evidence binding the same 
 ## DVA section 1(1) emergency monetary relief — integrated, verification pending — 28 December 2026
 
 Added `DVAActOnly/EmergencyMonetaryRelief.lean`. It separates paragraph (a) compensation from paragraph (b) maintenance. Compensation preserves before-or-at-order timing, domestic-violence causation and seven named categories under an open "including" list. Maintenance preserves the three beneficiary classes, complainant-care condition, respondent duty of care and pending proceedings under an opaque external reference. This is the definition only, not s 7(4). Exact-head CI is pending.
+
+
+## DVA section 1(1) emergency monetary relief — accepted — 28 December 2026
+
+The Act-only definition separates compensation from maintenance, preserves the seven named categories and open "including" scope, timing and causation, and the separate three-class maintenance route with complainant-care, respondent duty-of-care and pending-proceedings conditions. The external maintenance-proceedings reference remains opaque. Exact-head full CI [52182187910](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52182187910) passed at `e1d2eb5c005bf959e8b447bb29b7feba5f0644fc`.
+
+## DVA section 1(1) emotional, verbal or psychological abuse — audited and accepted — 28 December 2026
+
+The Act-only module was checked against the exact collation. It preserves the six opening conduct descriptors, conduct towards the complainant, and mental/psychological harm. All eight "including" examples remain optional and non-exhaustive, with typed individual qualifiers. A negative regression rejects conduct not towards the complainant. Exact-head full CI [52182373445](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52182373445) passed at `c8714f2392f17f32ed3d5e18a5484394338316d8`.
