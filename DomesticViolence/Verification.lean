@@ -25644,6 +25644,64 @@ example : ¬ Regulation35ChildMeansTestDecisionCompliant
   simp [Regulation35ChildMeansTestDecisionCompliant,
     regulation35ChildMeansTestDecisionOwnMeans]
 
+/-- A recorded means-test pass/fail outcome cannot contradict the
+income and asset values in the linked assessment. -/
+example : ¬ Regulation35ChildMeansTestDecisionLinked
+    regulation35ValidCaseScope
+    regulation35ChildConsultationApplication
+    regulation35ChildGeneralPolicy
+    regulation35ChildGuardianExceedsMeansTestAssessment
+    regulation35MeansTestSchedule2026
+    regulation35MeansTestScheduleSource2026
+    { regulation35ChildMeansTestDecisionGuardianFails with
+      meansTestPassed := True }
+    regulation35ImportedRuleSourceFixture := by
+  simp [Regulation35ChildMeansTestDecisionLinked,
+    Regulation35ChildMeansTestDecisionCompliant,
+    Regulation35ChildMeansTestAssessmentEvidenceLinked,
+    Regulation35MeansTestWithinLimits,
+    Regulation35LegalAidGeneralPolicyLinked,
+    Regulation35LegalAidApplicationLinked,
+    Regulation35CaseScopeCompliant, Regulation35PersonScopeCompliant,
+    Regulation35MeansTestScheduleSourceCompliant,
+    Regulation35ImportedRuleSourceEvidenceCompliant,
+    regulation35ValidCaseScope, regulation35ComplainantPerson,
+    regulation35ChildWithDisabilityPerson,
+    regulation35ChildConsultationApplication,
+    regulation35ChildGeneralPolicy,
+    regulation35ChildGuardianExceedsMeansTestAssessment,
+    regulation35ChildFamilyMeansTest,
+    regulation35MeansTestSchedule2026,
+    regulation35MeansTestScheduleSource2026,
+    regulation35ChildMeansTestDecisionGuardianFails,
+    regulation35ChildMeansTestDecisionGuardianMeans,
+    regulation35ImportedRuleSourceFixture]
+
+/-- Child means evidence does not bypass the source-backed Legal Aid
+South Africa residence-exception decision when immovable property is owned. -/
+example : ¬ Regulation35ChildMeansTestAssessmentEvidenceLinked
+    regulation35ValidCaseScope
+    regulation35ChildConsultationApplication
+    regulation35ChildGeneralPolicy
+    { regulation35ChildMeansTestAssessment with
+      ownsImmovableProperty := True
+      legalAidSAResidenceException := True }
+    regulation35MeansTestSchedule2026
+    regulation35MeansTestScheduleSource2026 := by
+  simp [Regulation35ChildMeansTestAssessmentEvidenceLinked,
+    Regulation35LegalAidGeneralPolicyLinked,
+    Regulation35LegalAidApplicationLinked,
+    Regulation35CaseScopeCompliant, Regulation35PersonScopeCompliant,
+    Regulation35MeansTestScheduleSourceCompliant,
+    regulation35ValidCaseScope, regulation35ComplainantPerson,
+    regulation35ChildWithDisabilityPerson,
+    regulation35ChildConsultationApplication,
+    regulation35ChildGeneralPolicy,
+    regulation35ChildMeansTestAssessment,
+    regulation35ChildFamilyMeansTest,
+    regulation35MeansTestSchedule2026,
+    regulation35MeansTestScheduleSource2026]
+
 /-- The parent/guardian branch must use that adult's means, not the
 child's own income record. -/
 example : ¬ Regulation35ChildMeansTestDecisionCompliant
