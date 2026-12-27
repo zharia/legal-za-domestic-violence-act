@@ -10063,4 +10063,11 @@ Source records: `source/dva-section1-elder-abuse-2026-12-27.md` and `source/b1-p
 
 Added `DVAActOnly/CoerciveBehaviour.lean` with the two statutory alternatives: compelling/forcing the complainant to abstain from an act they have a lawful right to do, or compelling/forcing them to do an act they have a lawful right to abstain from. Both require compulsion/force and the alternative-specific lawful-right proposition. The latter remains opaque; no external enactment or legal test is imported. No pattern, repetition, course-of-conduct or effect condition is added because the DVA definition does not state one.
 
-The module is imported into `DomesticViolenceActCore`; the executable inventory reports two alternatives. Exact-head workflows 521710??? are pending; the first build is queued. Source records: `source/dva-section1-coercive-behaviour-2026-12-27.md` and `source/b1-primary-source-reconciliation-section-1-coercive-behaviour-2026-12-27.md`.
+The module is imported into `DomesticViolenceActCore`; the executable inventory reports two alternatives. Exact-head full CI [52171372965](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52171372965) passed at code head `1a0e536e15a81dc56b1da4bc69e5ab7b8d894b43`, including full Lean build and executable inventory. Source records: `source/dva-section1-coercive-behaviour-2026-12-27.md` and `source/b1-primary-source-reconciliation-section-1-coercive-behaviour-2026-12-27.md`.
+
+
+## DVA section 1 coercive behaviour — integrated and CI-accepted — 27 December 2026
+
+The Act-only module is imported into `DomesticViolenceActCore`; the executable reports two alternatives. Exact-head full CI [52171372965](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52171372965) passed at code head `1a0e536e15a81dc56b1da4bc69e5ab7b8d894b43`, including whitespace validation, proof-hole scan, Lake resolution, full DVA-only Lean build and executable inventory. The accepted predicate requires compulsion/force and the corresponding lawful-right alternative, without importing external legal tests or adding a pattern/effect condition.
+
+Source records: `source/dva-section1-coercive-behaviour-2026-12-27.md` and `source/b1-primary-source-reconciliation-section-1-coercive-behaviour-2026-12-27.md`.
