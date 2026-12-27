@@ -17,16 +17,12 @@ inductive DVASection1ElectronicIdentityNumberRole
   deriving DecidableEq, Repr
 
 structure DVASection1ElectronicCommunicationsIdentityNumberFacts where
-  technicalIdentificationLabel : Nat
+  technicalIdentificationLabel : String
   role : DVASection1ElectronicIdentityNumberRole
 
 def DVASection1ElectronicCommunicationsIdentityNumberQualifies
     (_f : DVASection1ElectronicCommunicationsIdentityNumberFacts) : Prop :=
   True
-
-theorem dva_s1_electronic_identity_number_is_a_technical_label
-    (f : DVASection1ElectronicCommunicationsIdentityNumberFacts) :
-    f.technicalIdentificationLabel = f.technicalIdentificationLabel := rfl
 
 theorem dva_s1_electronic_identity_number_represents_origin_or_destination
     (f : DVASection1ElectronicCommunicationsIdentityNumberFacts) :
@@ -34,11 +30,11 @@ theorem dva_s1_electronic_identity_number_represents_origin_or_destination
   cases f.role <;> simp
 
 example : DVASection1ElectronicCommunicationsIdentityNumberQualifies
-    { technicalIdentificationLabel := 1, role := .origin } := by
+    { technicalIdentificationLabel := "origin-label", role := .origin } := by
   trivial
 
 example : DVASection1ElectronicCommunicationsIdentityNumberQualifies
-    { technicalIdentificationLabel := 2, role := .destination } := by
+    { technicalIdentificationLabel := "destination-label", role := .destination } := by
   trivial
 
 end DomesticViolenceAct
