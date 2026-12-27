@@ -2033,6 +2033,8 @@ accept an identity number, date of birth, or both, as the prescribed form
 indicates. These form fields do not replace the substantive section 8
 warrant gateway. -/
 structure Regulation25Form33Content where
+  applicantIdentity : Nat
+  respondentIdentity : Nat
   identifiesCourtDistrict : Prop
   identifiesCourtSittingPlace : Prop
   recordsApplicationNumber : Prop
@@ -2055,6 +2057,8 @@ structure Regulation25Form33Content where
   magistrateSignatureRecorded : Prop
 
 def Regulation25Form33ContentComplete (f : Regulation25Form33Content) : Prop :=
+  0 < f.applicantIdentity ∧
+  0 < f.respondentIdentity ∧
   f.identifiesCourtDistrict ∧
   f.identifiesCourtSittingPlace ∧
   f.recordsApplicationNumber ∧
@@ -2250,6 +2254,8 @@ def Regulation25WarrantSourceEvidenceLinked
     (join : Regulation25WarrantJoin)
     (source : Regulation25WarrantSourceEvidence) : Prop :=
   Regulation25WarrantJoinCompliant join ∧
+  source.complainantIdentity = join.warrant.form33Content.applicantIdentity ∧
+  source.respondentIdentity = join.warrant.form33Content.respondentIdentity ∧
   0 < source.warrantDocumentIdentity ∧
   source.warrantDocumentIdentity =
     source.warrantDocumentIdentityInCourtRecord ∧
