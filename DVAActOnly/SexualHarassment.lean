@@ -182,7 +182,7 @@ theorem dva_s1_sexual_harassment_reward_requires_sexually_oriented_request
     (hRoute : f.mechanism = .promiseOfRewardForSexualCompliance) :
     f.sexuallyOrientedRequest := by
   simp [DVASection1SexualHarassmentQualifies,hRoute] at h
-  exact h.2.2
+  exact h.2.2.2
 
 theorem dva_s1_sexual_harassment_reprisal_requires_refusal_and_request
     (f : DVASection1SexualHarassmentFacts)
