@@ -14,6 +14,7 @@ structure DVASection2AFunctionaryReportingFacts where
   reporterIdentity : Nat
   functionaryEvidence : DVASection1FunctionaryEvidence
   informationObtainedInCourseOfDuties : Prop
+  protectedPersonEvidence : DVASection1ProtectedPersonEvidence
   protectedPersonMayBeComplainant : Prop
   reasonableGroundsAfterEvaluationToBelieveOrSuspect : Prop
   reportCompletedWithoutDelay : Prop
@@ -25,6 +26,7 @@ def DVASection2AReportingTrigger
     (f : DVASection2AFunctionaryReportingFacts) : Prop :=
   DVASection1FunctionaryQualifies f.functionaryEvidence ∧
     f.informationObtainedInCourseOfDuties ∧
+    DVASection1ProtectedPersonQualifies f.protectedPersonEvidence ∧
     f.protectedPersonMayBeComplainant ∧
     f.reasonableGroundsAfterEvaluationToBelieveOrSuspect
 
@@ -53,9 +55,10 @@ theorem dva_s2a_trigger_requires_functionary_and_course_of_duties
 theorem dva_s2a_trigger_requires_evaluated_reasonable_grounds
     (f : DVASection2AFunctionaryReportingFacts)
     (h : DVASection2AReportingTrigger f) :
-    f.protectedPersonMayBeComplainant ∧
+    DVASection1ProtectedPersonQualifies f.protectedPersonEvidence ∧
+      f.protectedPersonMayBeComplainant ∧
       f.reasonableGroundsAfterEvaluationToBelieveOrSuspect :=
-  ⟨h.2.2.1,h.2.2.2⟩
+  ⟨h.2.2.1.1,h.2.2.1.2,h.2.2.2⟩
 
 theorem dva_s2a_compliance_requires_report_and_risk_assessment
     (f : DVASection2AFunctionaryReportingFacts)
@@ -76,6 +79,7 @@ example : DVASection2AReportingTrigger
     { reporterIdentity := 77
       functionaryEvidence := .additionalPersonDesignatedUnderSection2A1 True
       informationObtainedInCourseOfDuties := True
+      protectedPersonEvidence := .child 12
       protectedPersonMayBeComplainant := True
       reasonableGroundsAfterEvaluationToBelieveOrSuspect := True
       reportCompletedWithoutDelay := False
@@ -88,6 +92,10 @@ example : DVASection2ACompliant
     { reporterIdentity := 77
       functionaryEvidence := .medicalPractitioner True
       informationObtainedInCourseOfDuties := True
+      protectedPersonEvidence := .personWithDisability {
+        impairment := .physical
+        severity := .moderate
+        limitationOfFunctionOrDailyActivities := True }
       protectedPersonMayBeComplainant := True
       reasonableGroundsAfterEvaluationToBelieveOrSuspect := True
       reportCompletedWithoutDelay := True
@@ -101,6 +109,7 @@ example : ¬ DVASection2AReportingTrigger
     { reporterIdentity := 77
       functionaryEvidence := .socialWorker True
       informationObtainedInCourseOfDuties := True
+      protectedPersonEvidence := .olderPerson True
       protectedPersonMayBeComplainant := True
       reasonableGroundsAfterEvaluationToBelieveOrSuspect := False
       reportCompletedWithoutDelay := False
