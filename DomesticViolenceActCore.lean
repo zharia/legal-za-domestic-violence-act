@@ -156,6 +156,14 @@ theorem act_only_core_s1_electronic_identity_number_origin_or_destination
     f.role = .origin ∨ f.role = .destination :=
   dva_s1_electronic_identity_number_represents_origin_or_destination f
 
+theorem act_only_core_s1_child_exposure_binds_child_and_event
+    (f : DVASection1ChildExposureFacts)
+    (h : DVASection1ChildExposureQualifies f) :
+    f.exposureEvidence.childIdentity = f.childIdentity ∧
+    f.exposureEvidence.underlyingDomesticViolenceEventIdentity =
+      f.underlyingDomesticViolenceEvent.eventIdentity :=
+  dva_s1_child_exposure_binds_same_child_and_underlying_event f h
+
 theorem act_only_core_s1_emotional_abuse_requires_direction_and_harm
     (f : DVASection1EmotionalAbuseFacts)
     (h : DVASection1EmotionalAbuseQualifies f) :
