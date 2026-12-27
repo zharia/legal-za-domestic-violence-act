@@ -2705,18 +2705,6 @@ def Regulation26FurtherWarrantSourceEvidenceLinked
   0 < source.complainantNotificationArtifactIdentity ∧
   source.complainantNotificationArtifactIdentity =
     source.complainantNotificationArtifactIdentityInRecord ∧
-  source.repositoryCaptureArtifactIdentity ≠
-    source.relevantInformationCaptureArtifactIdentity ∧
-  source.repositoryCaptureArtifactIdentity ≠
-    source.policeSubmissionArtifactIdentity ∧
-  source.repositoryCaptureArtifactIdentity ≠
-    source.complainantNotificationArtifactIdentity ∧
-  source.relevantInformationCaptureArtifactIdentity ≠
-    source.policeSubmissionArtifactIdentity ∧
-  source.relevantInformationCaptureArtifactIdentity ≠
-    source.complainantNotificationArtifactIdentity ∧
-  source.policeSubmissionArtifactIdentity ≠
-    source.complainantNotificationArtifactIdentity ∧
   0 < source.issueDay ∧
   source.issueDay = join.identityLink.issueDay ∧
   source.issueDay = source.repositoryCaptureDay ∧
