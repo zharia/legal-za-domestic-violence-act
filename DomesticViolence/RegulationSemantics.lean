@@ -5690,6 +5690,11 @@ must serve each recipient; hand service requires a certified copy, while
 electronic service is an independent permitted mode. The service return
 must satisfy the common Regulation 32 return requirements. -/
 structure Regulation29RecipientService where
+  serviceEventIdentity : Nat
+  recipientIdentity : Nat
+  notificationDocumentIdentity : Nat
+  notificationArtifactIdentity : Nat
+  returnRecordIdentity : Nat
   serviceMode : RegulationServiceMode
   effectedByClerkOfCourt : Prop
   certifiedCopyHandedIfInPerson : Prop
@@ -5698,6 +5703,11 @@ structure Regulation29RecipientService where
 
 def Regulation29RecipientServiceCompliant
     (s : Regulation29RecipientService) : Prop :=
+  0 < s.serviceEventIdentity ∧
+  0 < s.recipientIdentity ∧
+  0 < s.notificationDocumentIdentity ∧
+  0 < s.notificationArtifactIdentity ∧
+  0 < s.returnRecordIdentity ∧
   s.effectedByClerkOfCourt ∧
   (s.serviceMode = .inPerson → s.certifiedCopyHandedIfInPerson) ∧
   s.returnOfService.serviceOccurred ∧
@@ -5889,6 +5899,24 @@ def Regulation29NotificationSourceEvidenceLinked
     (join : Regulation29FinalOrderNotification)
     (source : Regulation29NotificationSourceEvidence) : Prop :=
   Regulation29Compliant join ∧
+  join.stationCommanderService.recipientIdentity =
+    join.identity.stationCommanderIdentity ∧
+  join.nationalCommissionerService.recipientIdentity =
+    join.identity.nationalCommissionerIdentity ∧
+  join.stationCommanderService.serviceEventIdentity ≠
+    join.nationalCommissionerService.serviceEventIdentity ∧
+  join.stationCommanderService.notificationDocumentIdentity =
+    source.form37DocumentIdentity ∧
+  join.nationalCommissionerService.notificationDocumentIdentity =
+    source.form37DocumentIdentity ∧
+  join.stationCommanderService.notificationArtifactIdentity =
+    source.stationNotificationArtifactIdentity ∧
+  join.nationalCommissionerService.notificationArtifactIdentity =
+    source.commissionerNotificationArtifactIdentity ∧
+  join.stationCommanderService.returnRecordIdentity =
+    source.stationReturnRecordIdentity ∧
+  join.nationalCommissionerService.returnRecordIdentity =
+    source.commissionerReturnRecordIdentity ∧
   0 < source.form37DocumentIdentity ∧
   source.form37DocumentIdentity = source.form37DocumentIdentityInCourtRecord ∧
   0 < source.form37ArtifactIdentity ∧
