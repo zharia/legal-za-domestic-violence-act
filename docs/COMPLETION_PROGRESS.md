@@ -9434,3 +9434,8 @@ Strengthened the transitional-correspondence evidence packet. The source model n
 ### Regulation 35 contribution-period source binding — 27 December 2026
 
 Added an explicit contribution-period identity to the partial-aid contribution event and its Legal Aid Manual source evidence. The linked predicate now requires a positive period key, equality with the event period, and equality with the period recorded in the Manual. Added a negative regression for a substituted Manual period. This prevents an otherwise authentic schedule and amount from being treated as applicable to the wrong contribution period solely because a Boolean effective-period assertion is true. The model does not infer dates or payment due dates from a period key; those require the actual schedule and payment rules. Exact-head CI pending.
+
+
+### Regulation 35 contribution-period source audit — 27 December 2026
+
+Added `source/regulation-35-contribution-period-audit-2026-12-27.md`. It records the event-to-Manual period identity join, the negative mismatched-period regression, and the limits of what the internal period key proves. This closes only the stated source-provenance increment; Legal Aid gateway, contribution lifecycle and termination/withdrawal reconciliation remain open. Exact-head full CI is being checked; no acceptance is inferred from Lean compilation alone.
