@@ -9,6 +9,7 @@ import DVAActOnly.SexualAbuse
 import DVAActOnly.EmotionalVerbalPsychologicalAbuse
 import DVAActOnly.Intimidation
 import DVAActOnly.Harassment
+import DVAActOnly.SexualHarassment
 import DVAActOnly.AmendmentChronology
 import DVAActOnly.Schedule
 import DVAActOnly.Coverage
@@ -72,6 +73,22 @@ theorem act_only_core_reporting_liability_inventory :
 theorem act_only_core_s1_domestic_violence_form_inventory :
     dvaSection1DomesticViolenceForms.length = 16 :=
   dva_s1_domestic_violence_has_sixteen_forms
+
+theorem act_only_core_s1_sexual_harassment_route_inventory :
+    dvaSection1SexualHarassmentMechanisms.length = 4 :=
+  dva_s1_sexual_harassment_has_four_routes
+
+theorem act_only_core_s1_sexual_harassment_conduct_inventory :
+    dvaSection1SexualHarassmentConductKinds.length = 6 :=
+  dva_s1_sexual_harassment_has_six_paragraph_b_conduct_kinds
+
+theorem act_only_core_s1_sexual_harassment_expression_mode_inventory :
+    dvaSection1SexualHarassmentExpressionModes.length = 2 :=
+  dva_s1_sexual_harassment_has_two_expression_modes
+
+theorem act_only_core_s1_sexual_harassment_content_nature_inventory :
+    dvaSection1SexualHarassmentContentNatures.length = 3 :=
+  dva_s1_sexual_harassment_has_three_content_natures
 
 theorem act_only_core_s1_harassment_paragraph_inventory :
     dvaSection1HarassmentParagraphs.length = 9 :=
