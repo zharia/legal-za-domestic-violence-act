@@ -21,3 +21,8 @@ The module and core import are committed. Exact-head CI for the sexual-abuse mod
 ## Exact-head verification accepted
 
 Exact-head full CI [52165245832](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52165245832) passed at code head `9c53b7edbec06c5fbd31f8d7be0c8535325769ca`, including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
+
+
+## Verification accepted
+
+Exact-head full CI [52165034871](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52165034871) passed at code head `e29144daf1312693fd3c3c0854fe22560f8d901c`, including the SexualAbuse module, Act-only core import and executable inventory.
