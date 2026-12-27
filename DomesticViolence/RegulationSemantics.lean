@@ -4200,7 +4200,7 @@ structure Regulation34FinancialAssistanceIdentityLink where
   orderIdentity : Option Nat
   costEvidenceIdentity : Option Nat
   meansProofIdentity : Option Nat
-  meansProofSubjectIdentities : List Nat
+  meansFindingSubjectIdentities : List Nat
 
 structure Regulation34FinancialAssistanceJoin where
   assistance : Regulation34FinancialAssistance
@@ -4220,12 +4220,12 @@ def Regulation34FinancialAssistanceIdentityLinked
   Regulation34OptionalIdentityPositive join.identity.orderIdentity ∧
   Regulation34OptionalIdentityPositive join.identity.costEvidenceIdentity ∧
   Regulation34OptionalIdentityPositive join.identity.meansProofIdentity ∧
-  List.Nodup join.identity.meansProofSubjectIdentities ∧
+  List.Nodup join.identity.meansFindingSubjectIdentities ∧
   (join.assistance.complainantLacksMeansAtTimeServiceRequired ↔
-    join.identity.complainantIdentity ∈ join.identity.meansProofSubjectIdentities) ∧
+    join.identity.complainantIdentity ∈ join.identity.meansFindingSubjectIdentities) ∧
   (join.assistance.respondentLacksMeansAtTimeServiceRequired ↔
-    join.identity.respondentIdentity ∈ join.identity.meansProofSubjectIdentities) ∧
-  (∀ subject, subject ∈ join.identity.meansProofSubjectIdentities →
+    join.identity.respondentIdentity ∈ join.identity.meansFindingSubjectIdentities) ∧
+  (∀ subject, subject ∈ join.identity.meansFindingSubjectIdentities →
     subject = join.identity.complainantIdentity ∨
     subject = join.identity.respondentIdentity) ∧
   (join.assistance.financialAssistanceOrderMade →
@@ -4249,8 +4249,8 @@ structure Regulation34FinancialAssistanceSourceEvidence where
   orderIdentity : Option Nat
   costEvidenceIdentity : Option Nat
   meansProofIdentity : Option Nat
-  meansProofSubjectIdentities : List Nat
-  meansProofSubjectIdentitiesInRecord : List Nat
+  meansFindingSubjectIdentities : List Nat
+  meansFindingSubjectIdentitiesInRecord : List Nat
   orderDocumentIdentity : Option Nat
   orderDocumentIdentityInCourtRecord : Option Nat
   orderIdentityInDocument : Option Nat
@@ -4316,10 +4316,10 @@ def Regulation34FinancialAssistanceSourceEvidenceLinked
   source.orderIdentity = join.identity.orderIdentity ∧
   source.costEvidenceIdentity = join.identity.costEvidenceIdentity ∧
   source.meansProofIdentity = join.identity.meansProofIdentity ∧
-  source.meansProofSubjectIdentities =
-    join.identity.meansProofSubjectIdentities ∧
-  source.meansProofSubjectIdentities =
-    source.meansProofSubjectIdentitiesInRecord ∧
+  source.meansFindingSubjectIdentities =
+    join.identity.meansFindingSubjectIdentities ∧
+  source.meansFindingSubjectIdentities =
+    source.meansFindingSubjectIdentitiesInRecord ∧
   (join.assistance.financialAssistanceOrderMade →
     (source.serviceEventIdentity.isSome ∧
      source.orderDocumentIdentity.isSome ∧
