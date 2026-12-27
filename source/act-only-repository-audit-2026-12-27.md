@@ -52,3 +52,11 @@ This initial audit is **Partial**. It establishes confirmed out-of-scope imports
 - establish exact-head CI for an Act-only build.
 
 No legacy external-law implementation is counted as DVA progress. Historical records are retained as history but must be visibly labelled as excluded from the Act-only completion denominator.
+
+## 6. First isolation implementation — 27 December 2026
+
+Added `DomesticViolenceActCore.lean` as a separate root module and registered `lean_lib DomesticViolenceActCore` in `lakefile.lean`. The module imports only `DomesticViolence.Preamble` and `DomesticViolence.WholeAct`, then checks the 35-component and subsection inventory projections. It does not import the broad `DomesticViolence.lean` aggregate, regulation semantics, forms, directives, National Instructions, bail models or delegated-instrument registers.
+
+Added `make build-act-only` to build this isolated core target independently. This is an initial core boundary, not yet a complete Act-only build: the DVA Schedule and amendment chronology remain deliberately excluded pending separation of the Schedule's collateral-amendment effects and the chronology's proclamation-derived commencement dates. The ordinary `make build` still builds the legacy aggregate and has not been redefined.
+
+**Commits:** core module `3e168cb5594db90ebe37c162aeec460e7185bc10`; Lake target `51e2d745ede78e9e7f81f5ad4dc61c337b18a568`; Make target `f7bd16950fd7aed4c613f7e335911aacd4a8b4d3`. No workflow run was returned for the latest commit, so compilation is **not yet verified**. Run `make build-act-only` locally or arrange an exact-head CI run before accepting C0.
