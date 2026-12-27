@@ -49,3 +49,12 @@ The model now adds `meansTestAssessmentIdentity` to `Regulation35MeansTestDiscre
 The evidence join is a provenance/identity control. It does not independently prove that the underlying calculations are correct or that an external document is authentic. Five negative regressions reject a substituted assessment identity, applicant identity, income calculation artefact, net-assets excess amount, and a missing income calculation artefact. The linked predicate also requires both underlying calculation artefact identities to be positive.
 
 Implementation commits: `6800bc86ac7444e4bd2d9099084dc0caccd55d6f` (semantics), `c334c686c933d85a55ae1395a46bd31e95ac0bb3` (positive fixture), `1178d2c5c1adc7b1cc5794f7e430319727c07132` (initial negative regressions), `18b56f5031e3d28dc13300eeef0a1197ec2f2fcc` (positive artefact identity requirements), and `f2ab3bb6937643bcfe8568e983160789ebef34ca` (missing-artefact regression). Exact-head full CI pending.
+
+
+## Verification history
+
+The discretionary-outcome correction and its refusal regression passed the complete workflow at exact code head `10dd82fcf34b4817a4535f2111600193b6ecdf54`, Actions run [52144390026](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52144390026). Patch checks, proof-hole scan, pinned Lean build and executable model inventory all passed.
+
+The preceding iterations are retained rather than hidden. Runs `52144077022`, `52144101649`, `52144122212` and `52144148726` failed during Lean parsing while the predicate correction was being repaired; the first failure exposed the dangling conjunction, and the subsequent parser issue was corrected by moving the explanatory comment before the declaration. Run `52144215144` also passed the complete pipeline for the corrected semantics before the assessment-evidence link was added.
+
+The later assessment/evidence identity refinement is being verified separately. Exact-head runs `52144571561` (verification head) and `52144610657` (subsequent documentation head) have reached executable model inventory; acceptance of the full combined increment remains pending their successful completion.
