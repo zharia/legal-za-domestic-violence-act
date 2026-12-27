@@ -2817,3 +2817,8 @@ The Act-only network model is integrated into the core and executable inventory.
 ### DVA electronic communications service — 28 December 2026
 
 The DVA-only service model is integrated into the core and executable inventory. It preserves wholly-or-mainly conveyance, conveyance by any means, electronic communication over a network, and the broadcasting-services exclusion. The singular network wording remains distinct pending a source-grounded join; external broadcasting classification remains opaque. Exact-head CI is pending. See [traceability](docs/TRACEABILITY.md) and [completion progress](docs/COMPLETION_PROGRESS.md).
+
+
+### DVA electronic communications service provider — 28 December 2026
+
+The Act-only provider model is integrated. It preserves entity/person and licensed/exempted alternatives, keeps Chapter 3 status opaque, and requires nested service evidence satisfying the DVA's own service definition. Exact-head CI is pending. See [traceability](docs/TRACEABILITY.md) and [completion progress](docs/COMPLETION_PROGRESS.md).
