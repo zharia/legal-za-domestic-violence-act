@@ -397,3 +397,8 @@ The Form 35 content record now includes a positive deponent identity and require
 ### Regulation 28 — Form 36 clerk-copy dispatch artifact — 27 December 2026
 
 Added explicit source evidence for the copy sent to the protection-order clerk. The document identity must equal the source Form 36 notice document and the dispatch record's document identity; a distinct positive copy-artifact identity must match the dispatch record and have a recorded artifact-match assertion. This closes the gap where the model identified a dispatch event but did not identify which concrete document/artifact was dispatched. Negative regressions reject a substituted document and artifact.
+
+
+### Exact-head CI acceptance — Form 36 clerk-copy dispatch artifact
+
+The Form 36 clerk-copy document/artifact continuity change passed the pinned Lean build, proof-hole scan and executable model inventory at code head `37a74823cba12db621287593a6fd6a4a29ab1cbd` in [run 52034193892](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52034193892). The earlier semantics-only run `52034155197` failed because it preceded the corresponding verification-fixture update; the subsequent exact code head passed.
