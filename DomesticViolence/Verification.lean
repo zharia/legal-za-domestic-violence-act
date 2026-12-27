@@ -25232,6 +25232,54 @@ example : Regulation35MeansTestAssessmentLinked
     regulation35MeansTestSchedule2026,
     regulation35MeansTestScheduleSource2026]
 
+/-- The ordinary Regulation 27(6) route accepts a property owner
+who resides in an owned property without invoking the exception. -/
+example : Regulation35MeansTestAssessmentLinked
+    regulation35ValidCaseScope regulation35InitialConsultationApplication
+    regulation35ComplainantGeneralPolicy
+    regulation35PropertyOwnerResidingMeansTest
+    regulation35MeansTestSchedule2026
+    regulation35MeansTestScheduleSource2026 := by
+  simp [Regulation35MeansTestAssessmentLinked,
+    Regulation35LegalAidGeneralPolicyLinked,
+    Regulation35LegalAidApplicationLinked,
+    regulation35InitialConsultationApplication,
+    regulation35ChildConsultationApplication,
+    Regulation35CaseScopeCompliant, Regulation35PersonScopeCompliant,
+    Regulation35MeansTestScheduleSourceCompliant,
+    regulation35ValidCaseScope, regulation35ComplainantPerson,
+    regulation35ChildWithDisabilityPerson,
+    regulation35InitialConsultationApplication,
+    regulation35ComplainantGeneralPolicy,
+    regulation35PropertyOwnerResidingMeansTest,
+    regulation35ComplainantMeansTest,
+    regulation35MeansTestSchedule2026,
+    regulation35MeansTestScheduleSource2026]
+
+/-- A non-resident property owner cannot bypass Regulation 27(6) without
+the recorded Legal Aid South Africa exception. -/
+example : ¬ Regulation35MeansTestAssessmentLinked
+    regulation35ValidCaseScope regulation35InitialConsultationApplication
+    regulation35ComplainantGeneralPolicy
+    { regulation35PropertyOwnerResidingMeansTest with
+      residesInOwnedImmovableProperty := False }
+    regulation35MeansTestSchedule2026
+    regulation35MeansTestScheduleSource2026 := by
+  simp [Regulation35MeansTestAssessmentLinked,
+    Regulation35LegalAidGeneralPolicyLinked,
+    Regulation35LegalAidApplicationLinked,
+    regulation35InitialConsultationApplication,
+    Regulation35CaseScopeCompliant, Regulation35PersonScopeCompliant,
+    Regulation35MeansTestScheduleSourceCompliant,
+    regulation35ValidCaseScope, regulation35ComplainantPerson,
+    regulation35ChildWithDisabilityPerson,
+    regulation35InitialConsultationApplication,
+    regulation35ComplainantGeneralPolicy,
+    regulation35PropertyOwnerResidingMeansTest,
+    regulation35ComplainantMeansTest,
+    regulation35MeansTestSchedule2026,
+    regulation35MeansTestScheduleSource2026]
+
 /-- A property-owning applicant who does not reside in the property
 may rely on the exception only where Legal Aid South Africa's contrary
 decision is identified and sourced. -/
