@@ -10038,3 +10038,10 @@ Source records: `source/dva-section1-spiritual-abuse-2026-12-27.md` and `source/
 Added `DVAActOnly/DamageToProperty.lean`. It distinguishes wilful actual damage/destruction from threats to damage/destroy; the actual route alone carries the wilfulness condition. The common property nexus is represented as four alternatives: belonging to the complainant, in the complainant's possession, under the complainant's control, or in which the complainant has a vested interest. Property evidence is bound to the same complainant and property identity; actor is bound to respondent. Regressions cover both mechanisms, all four nexus routes, missing events and identity mismatches.
 
 The module is imported into `DomesticViolenceActCore`; the executable reports two mechanisms and four property nexus classes. Exact-head workflows 52170208279, 52170230687 and 52170242430 are pending. Source records: `source/dva-section1-damage-to-property-2026-12-27.md` and `source/b1-primary-source-reconciliation-section-1-damage-to-property-2026-12-27.md`.
+
+
+## DVA section 1 damage to property — integrated and CI-accepted — 27 December 2026
+
+The Act-only model is imported into `DomesticViolenceActCore`; the executable reports two mechanisms and four property nexus classes. Exact-head full CI [52170531182](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52170531182) passed at code head `95055fb067709c68f3a18279eeb9d27c0682d269`, including whitespace validation, proof-hole scan, Lake resolution, full DVA-only Lean build and executable inventory. The accepted model distinguishes actual wilful damage/destruction from threats, and binds all four property nexus alternatives to the same complainant/property identities.
+
+Source records: `source/dva-section1-damage-to-property-2026-12-27.md` and `source/b1-primary-source-reconciliation-section-1-damage-to-property-2026-12-27.md`.
