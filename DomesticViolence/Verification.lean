@@ -22267,6 +22267,8 @@ def regulation31ValidNoticeSource : Regulation31NoticeSourceEvidence :=
     clerkIdentityInRespondentForwarding := 314
     complainantForwardingRecordIdentity := 31007
     respondentForwardingRecordIdentity := 31008
+    complainantForwardingDeliveryMode := .inPerson
+    respondentForwardingDeliveryMode := .electronic
     form39SourceOriginRecorded := True
     form39AuthenticityAssessmentRecorded := True
     complainantCopySourceOriginRecorded := True
@@ -22279,6 +22281,36 @@ def regulation31ValidNoticeSource : Regulation31NoticeSourceEvidence :=
 
 example : Regulation31NoticeSourceEvidenceLinked
     regulation30To31ValidWorkflow regulation31ValidNoticeSource := by
+  simp [Regulation31NoticeSourceEvidenceLinked,
+    Regulation30To31WorkflowCompliant, Regulation30Compliant,
+    Regulation30IdentityLinked, Regulation30Form38ContentComplete,
+    Regulation31Compliant, Regulation31IdentityLinked,
+    Regulation31Form39ContentComplete, Regulation31PartyForwardingCompliant,
+    regulation30To31ValidWorkflow, regulation30ValidApplication,
+    regulation30ValidForm38, regulation31ValidNotice, regulation31ValidForm39,
+    regulation31ValidNoticeSource]
+
+/-- The complainant's source forwarding record must preserve the
+actual in-person delivery mode in the workflow event. -/
+example : ¬ Regulation31NoticeSourceEvidenceLinked
+    regulation30To31ValidWorkflow
+    { regulation31ValidNoticeSource with
+      complainantForwardingDeliveryMode := .electronic } := by
+  simp [Regulation31NoticeSourceEvidenceLinked,
+    Regulation30To31WorkflowCompliant, Regulation30Compliant,
+    Regulation30IdentityLinked, Regulation30Form38ContentComplete,
+    Regulation31Compliant, Regulation31IdentityLinked,
+    Regulation31Form39ContentComplete, Regulation31PartyForwardingCompliant,
+    regulation30To31ValidWorkflow, regulation30ValidApplication,
+    regulation30ValidForm38, regulation31ValidNotice, regulation31ValidForm39,
+    regulation31ValidNoticeSource]
+
+/-- The respondent's source forwarding record must preserve the
+actual electronic delivery mode in the workflow event. -/
+example : ¬ Regulation31NoticeSourceEvidenceLinked
+    regulation30To31ValidWorkflow
+    { regulation31ValidNoticeSource with
+      respondentForwardingDeliveryMode := .inPerson } := by
   simp [Regulation31NoticeSourceEvidenceLinked,
     Regulation30To31WorkflowCompliant, Regulation30Compliant,
     Regulation30IdentityLinked, Regulation30Form38ContentComplete,
