@@ -4,7 +4,7 @@
 **Amending text:** Act 14 of 2021 s 2, GG 45824, printed pp. 8 and 10  
 **Exact collation:** `source/section-1-new-definitions-educator-through-electronic-service-provider-exact-collation.md`, definition 4  
 **Hierarchy:** one unnumbered definition parent; no enacted paragraph children.  
-**Status:** exact wording/current transcription match; Act-only model integrated; exact-head CI pending.
+**Status:** exact wording/current transcription match; Act-only model accepted in exact-head full CI 52180589278.
 
 ## Semantic decomposition
 
@@ -25,3 +25,6 @@ The DVA uses singular "electronic communication network" here, while the separat
 ## Formalisation boundary
 
 `DVAActOnly/ElectronicService.lean` represents the external broadcasting-service classification as an opaque proposition. It does not import or formalise the Electronic Communications Act.
+
+
+Exact-head full CI [52180589278](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52180589278) passed at `2e52b8c06cc10d483a123207c5f2bfb40a733d1d`.
