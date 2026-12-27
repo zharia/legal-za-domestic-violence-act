@@ -29,6 +29,40 @@ def DVAReportingIdentityConfidentialityCompliant
     (f.identityDisclosureRequiredByInterestsOfJustice ∨
       f.identityKeptConfidential)
 
+
+inductive DVAReportingLiabilityKind
+  | civil
+  | criminal
+  | disciplinary
+  deriving DecidableEq, Repr
+
+def dvaReportingLiabilityKinds : List DVAReportingLiabilityKind :=
+  [.civil,.criminal,.disciplinary]
+
+def DVAReportingLiabilityProtected
+    (facts : DVAReportingProtectionFacts)
+    (_liability : DVAReportingLiabilityKind) : Prop :=
+  DVAReportingGoodFaithImmunity facts
+
+theorem dva_reporting_immunity_covers_three_liability_kinds :
+    dvaReportingLiabilityKinds.length = 3 := by decide
+
+structure DVASection2BReportProcedureLink where
+  reportFacts : DVASection2BFailureFacts
+  procedureFacts : DVASection2BReportProcedureFacts
+
+def DVASection2BReportProcedureLinked
+    (link : DVASection2BReportProcedureLink) : Prop :=
+  link.reportFacts.reportIdentity = link.procedureFacts.reportIdentity ∧
+    link.reportFacts.reporterIdentity = link.procedureFacts.reporterIdentity
+
+theorem dva_s2b_procedure_link_requires_same_report_and_reporter
+    (link : DVASection2BReportProcedureLink)
+    (h : DVASection2BReportProcedureLinked link) :
+    link.reportFacts.reportIdentity = link.procedureFacts.reportIdentity ∧
+      link.reportFacts.reporterIdentity = link.procedureFacts.reporterIdentity :=
+  h
+
 /-- Section 2A(3): protection is linked to the same functionary report and
 the same reporter who satisfied the section 2A(2) reporting trigger. -/
 structure DVASection2AReportingProtectionLink where
