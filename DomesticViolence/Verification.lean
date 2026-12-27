@@ -20913,6 +20913,7 @@ def regulation29ValidHandService : Regulation29RecipientService :=
     notificationDocumentIdentity := 29001
     notificationArtifactIdentity := 29005
     returnRecordIdentity := 29010
+    returnServiceTimeMinutes := 7441
     serviceMode := .inPerson
     effectedByClerkOfCourt := True
     certifiedCopyHandedIfInPerson := True
@@ -20925,6 +20926,7 @@ def regulation29ValidElectronicService : Regulation29RecipientService :=
     notificationDocumentIdentity := 29001
     notificationArtifactIdentity := 29006
     returnRecordIdentity := 29011
+    returnServiceTimeMinutes := 7442
     serviceMode := .electronic
     effectedByClerkOfCourt := True
     certifiedCopyHandedIfInPerson := False
@@ -21158,6 +21160,23 @@ example : ¬ Regulation29NotificationSourceEvidenceLinked
       stationCommanderService := {
         regulation29ValidNotification.stationCommanderService with
         notificationArtifactIdentity := 29099
+      } }
+    regulation29ValidNotificationSource := by
+  simp [Regulation29NotificationSourceEvidenceLinked,
+    Regulation29Compliant, Regulation29IdentityLinked,
+    Regulation29Form37ContentComplete, Regulation29Within24Hours,
+    Regulation29RecipientServiceCompliant, Regulation32ReturnCompliant,
+    regulation29ValidNotification, regulation29ValidForm37,
+    regulation29ValidHandService, regulation29ValidElectronicService,
+    regulation29ValidServiceReturn, regulation29ValidNotificationSource]
+
+/-- The station-commander return's recorded service time must agree
+with the service event timestamp used for chronology. -/
+example : ¬ Regulation29NotificationSourceEvidenceLinked
+    { regulation29ValidNotification with
+      stationCommanderService := {
+        regulation29ValidNotification.stationCommanderService with
+        returnServiceTimeMinutes := 7440
       } }
     regulation29ValidNotificationSource := by
   simp [Regulation29NotificationSourceEvidenceLinked,
