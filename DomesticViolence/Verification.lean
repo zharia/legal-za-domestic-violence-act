@@ -19922,9 +19922,7 @@ example :
       { form33Content := {
           applicantIdentity := 100
           respondentIdentity := 101
-          applicantIdentity := 100
-    respondentIdentity := 101
-    identifiesCourtDistrict := True
+          identifiesCourtDistrict := True
           identifiesCourtSittingPlace := True
           recordsApplicationNumber := True
           identifiesApplicant := True
@@ -39478,8 +39476,6 @@ example : ¬ Regulation24AlternativeServiceJoinCompliant
 
 def regulation25ValidForm33Content : Regulation25Form33Content :=
   { applicantIdentity := 100
-          respondentIdentity := 101
-          applicantIdentity := 100
     respondentIdentity := 101
     identifiesCourtDistrict := True
     identifiesCourtSittingPlace := True
