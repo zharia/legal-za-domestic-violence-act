@@ -6022,6 +6022,9 @@ inductive Regulation35LegalAidAppealAuthority where
 structure Regulation35LegalAidManualSourceEvidence where
   manualVersionIdentity : Nat
   versionNumber : Nat
+  gazetteIdentity : Nat
+  gazetteNumber : Nat
+  gazettePublicationDate : String
   effectiveFrom : String
   sectionLocator : String
   sourceLocator : String
@@ -6032,6 +6035,9 @@ def Regulation35LegalAidManualSourceEvidenceCompliant
     (source : Regulation35LegalAidManualSourceEvidence) : Prop :=
   0 < source.manualVersionIdentity ∧
   source.versionNumber = 7 ∧
+  0 < source.gazetteIdentity ∧
+  source.gazetteNumber = 48429 ∧
+  source.gazettePublicationDate = "2023-04-14" ∧
   source.effectiveFrom = "2023-06-14" ∧
   source.sectionLocator = "Legal Aid Manual Version 7, §§3.5.1–3.5.4" ∧
   source.sourceLocator ≠ "" ∧
