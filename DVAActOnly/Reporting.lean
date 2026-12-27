@@ -96,7 +96,7 @@ example : DVASection2BFailureOffence
     { reporterIdentity := 101
       section2AFacts := {
         reporterIdentity := 101
-        isFunctionaryUnderDVASection1 := False
+        functionaryEvidence := .medicalPractitioner False
         informationObtainedInCourseOfDuties := False
         protectedPersonMayBeComplainant := False
         reasonableGroundsAfterEvaluationToBelieveOrSuspect := False
@@ -118,7 +118,7 @@ example : ¬ DVASection2BFailureOffence
     { reporterIdentity := 101
       section2AFacts := {
         reporterIdentity := 101
-        isFunctionaryUnderDVASection1 := False
+        functionaryEvidence := .medicalPractitioner False
         informationObtainedInCourseOfDuties := False
         protectedPersonMayBeComplainant := False
         reasonableGroundsAfterEvaluationToBelieveOrSuspect := False
@@ -140,7 +140,7 @@ example : ¬ DVASection2BFailureOffence
     { reporterIdentity := 101
       section2AFacts := {
         reporterIdentity := 101
-        isFunctionaryUnderDVASection1 := False
+        functionaryEvidence := .medicalPractitioner False
         informationObtainedInCourseOfDuties := False
         protectedPersonMayBeComplainant := False
         reasonableGroundsAfterEvaluationToBelieveOrSuspect := False
@@ -164,7 +164,7 @@ example : ¬ DVASection2BFailureOffence
     { reporterIdentity := 77
       section2AFacts := {
         reporterIdentity := 77
-        isFunctionaryUnderDVASection1 := True
+        functionaryEvidence := .medicalPractitioner True
         informationObtainedInCourseOfDuties := True
         protectedPersonMayBeComplainant := True
         reasonableGroundsAfterEvaluationToBelieveOrSuspect := True
@@ -187,7 +187,7 @@ example : DVASection2BFailureOffence
     { reporterIdentity := 78
       section2AFacts := {
         reporterIdentity := 77
-        isFunctionaryUnderDVASection1 := True
+        functionaryEvidence := .medicalPractitioner True
         informationObtainedInCourseOfDuties := True
         protectedPersonMayBeComplainant := True
         reasonableGroundsAfterEvaluationToBelieveOrSuspect := True
