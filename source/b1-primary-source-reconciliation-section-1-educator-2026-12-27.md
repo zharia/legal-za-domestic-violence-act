@@ -3,7 +3,7 @@
 **DVA anchor:** s 1(1), definition of "educator"  
 **Amendment:** Act 14 of 2021 s 2, substituting s 1 in full  
 **Exact-text source:** `source/section-1-new-definitions-educator-through-electronic-service-provider-exact-collation.md`, §1  
-**Status:** exact Gazette/current-transcription match; DVA-only model integrated; exact-head CI pending.
+**Status:** exact Gazette/current-transcription match; DVA-only model accepted in exact-head full CI 52177572803.
 
 ## Enacted structure
 
@@ -20,3 +20,6 @@ The institutional scope is four groups: public/independent schools; public/priva
 ## Regression coverage
 
 Teaching, education, training, professional therapy, education psychological services and other professional educational services; all eight institution classes; missing external qualifications; and the exclusively-extracurricular inclusion.
+
+
+Exact-head full CI [52177572803](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52177572803) passed at `495b9d145762d9f536db1db2c38cd59b071eaaa2`.
