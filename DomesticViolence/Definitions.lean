@@ -162,7 +162,8 @@ def DomesticRelationshipEstablished
       e.engagementDatingCustomaryOrActualOrPerceivedIntimateRelationship
   | .closeRelationshipAndSharedResidence =>
       (∃ assessment, e.closeRelationshipAssessment = some assessment ∧
-        assessment.Valid) ∧
+        assessment.Valid ∧
+        assessment.ConcernsParties e.complainantIdentity e.respondentIdentity) ∧
       e.sharedOrFormerlySharedResidence
 
 theorem close_relationship_route_requires_court_assessment_and_shared_residence
@@ -170,10 +171,20 @@ theorem close_relationship_route_requires_court_assessment_and_shared_residence
     (h : DomesticRelationshipEstablished e)
     (hr : e.route = .closeRelationshipAndSharedResidence) :
     (∃ assessment, e.closeRelationshipAssessment = some assessment ∧
-      assessment.Valid) ∧
+      assessment.Valid ∧
+      assessment.ConcernsParties e.complainantIdentity e.respondentIdentity) ∧
       e.sharedOrFormerlySharedResidence := by
   simp [DomesticRelationshipEstablished, hr] at h
   exact h
+
+theorem close_relationship_route_requires_same_assessed_parties
+    (e : DomesticRelationshipEvidence)
+    (h : DomesticRelationshipEstablished e)
+    (hr : e.route = .closeRelationshipAndSharedResidence) :
+    ∃ assessment, e.closeRelationshipAssessment = some assessment ∧
+      assessment.ConcernsParties e.complainantIdentity e.respondentIdentity := by
+  exact (close_relationship_route_requires_court_assessment_and_shared_residence
+    e h hr).1
 
 
 
@@ -195,7 +206,8 @@ def IsRelatedPersonByStatutoryDefinition
   e.memberOfComplainantHousehold ∨
   ∃ assessment,
     e.closeRelationshipAssessment = some assessment ∧
-    assessment.Valid
+    assessment.Valid ∧
+    assessment.ConcernsParties e.complainant e.person
 
 theorem related_person_family_route_suffices
     (e : RelatedPersonDefinitionEvidence)
@@ -215,10 +227,22 @@ theorem related_person_close_route_requires_court_assessment
     (notFamily : ¬ e.familyMemberOfComplainant)
     (notHousehold : ¬ e.memberOfComplainantHousehold) :
     ∃ a, e.closeRelationshipAssessment = some a ∧ a.Valid := by
-  rcases h with hf | hh | ⟨assessment, hAssessment, hValid⟩
+  rcases h with hf | hh | ⟨assessment, hAssessment, hValid, _⟩
   · exact False.elim (notFamily hf)
   · exact False.elim (notHousehold hh)
   · exact ⟨assessment, hAssessment, hValid⟩
+
+theorem related_person_close_route_requires_same_assessed_parties
+    (e : RelatedPersonDefinitionEvidence)
+    (h : IsRelatedPersonByStatutoryDefinition e)
+    (notFamily : ¬ e.familyMemberOfComplainant)
+    (notHousehold : ¬ e.memberOfComplainantHousehold) :
+    ∃ a, e.closeRelationshipAssessment = some a ∧
+      a.ConcernsParties e.complainant e.person := by
+  rcases h with hf | hh | ⟨assessment, hAssessment, _, hParties⟩
+  · exact False.elim (notFamily hf)
+  · exact False.elim (notHousehold hh)
+  · exact ⟨assessment, hAssessment, hParties⟩
 
 inductive CommunicationType
   | nonElectronicCommunication
