@@ -3272,3 +3272,17 @@ Regulation 31(1)–(2), Form 39: applicant/respondent ID-or-DOB, original protec
 | DVA s 20 and Schedule, row 4 | Act 14 of 2021 s 27; Schedule (section 20) | `DVAScheduleEntry` — Act 10/2013, Superior Courts Act s 47(1) | Literal amendment instruction only; no Superior Courts Act semantics |
 
 Source audit: `source/dva-schedule-text-formalisation-2026-12-27.md`. Exact-head CI passed at `6e560c7429257e333f79e6f62c4cfe7e9960a398` in [run 52157559410](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52157559410).
+
+
+## Amendment and commencement source traceability
+
+| DVA target | Permitted amending text | Formalised source rule | Date status |
+|---|---|---|---|
+| DVA s 5(1A) | Act 55 of 2003 s 19; Act 55 s 34 | Presidential proclamation required | No date imported |
+| DVA s 1, definition of court | Act 31 of 2008, Schedule 1 item 1; Act 31 s 11(1) | Presidential proclamation required | No date imported |
+| DVA s 18(4)–(5) | Act 1 of 2011, Schedule 1 items 1(a)–(b); Act 1 s 37 | Presidential proclamation required | No date imported |
+| DVA ss 1–20 affected by Act 14 of 2021 | Act 14 ss 2–25 and 27; Act 14 s 28(1) | Presidential proclamation required | No date imported |
+| DVA s 19A | Act 14 s 26; Act 14 s 28(2) | Commences on publication | 28 January 2022, stated by Act 14 |
+| DVA s 17(1)(d) | Act 15 of 2023 s 19; Act 15 s 35 | s 35(2) addresses s 9 only | Date not specified by permitted text |
+
+The former actual dates derived from proclamations have been removed. DVA s 6A is no longer asserted to be uncommenced; it falls under Act 14 s 28(1)'s proclamation rule in this permitted-text model. See `source/dva-amendment-commencement-permitted-text-2026-12-27.md` and exact-head CI [52157956884](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52157956884).
