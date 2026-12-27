@@ -8946,3 +8946,8 @@ A further actor-qualification gap was found in the newly typed expiry-report ide
 ### Regulation 26 — Form 34 deponent identity — 27 December 2026
 
 Added a distinct deponent identity to `Regulation26Form34ContentCompliant` and require it to equal the complainant identity. This follows Form 34 Part A's explicit instruction that the affidavit is completed by the complainant. Added a negative regression for a substituted deponent. The source audit and completion ledger now record the distinction and the boundary between internal identity consistency and external authentication. Exact-head CI pending.
+
+
+### Regulation 27 — Form 35 deponent identity — 27 December 2026
+
+Added a distinct deponent identity to `Regulation27Form35Content`; compliance requires it to be positive and equal to the complainant identity. The Regulation 27 identity join now explicitly equates the Form 35 content deponent with the affidavit deponent identity already linked to the complainant and police receipt. Added a negative regression for a substituted deponent. This closes the gap between the existing actor-level identity link and the actual typed Form 35 content record.
