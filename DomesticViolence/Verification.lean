@@ -22851,21 +22851,24 @@ def regulation35ImportedRuleSourceFixture :
 
 example : Regulation35ImportedRuleSourceEvidenceCompliant
     regulation35ImportedRuleSourceFixture := by
-  decide
+  simp [Regulation35ImportedRuleSourceEvidenceCompliant,
+    regulation35ImportedRuleSourceFixture]
 
 /-- A source packet cannot rely on the superseded original 2017
 wording for Regulation 13(2) while claiming to represent the amended rule. -/
 example : ¬ Regulation35ImportedRuleSourceEvidenceCompliant
     { regulation35ImportedRuleSourceFixture with
       regulation13_2Substituted := False } := by
-  decide
+  simp [Regulation35ImportedRuleSourceEvidenceCompliant,
+    regulation35ImportedRuleSourceFixture]
 
 /-- Both the original instrument and its amendment need distinct
 document and artifact identities. -/
 example : ¬ Regulation35ImportedRuleSourceEvidenceCompliant
     { regulation35ImportedRuleSourceFixture with
       amendmentInstrumentArtifactIdentity := 0 } := by
-  decide
+  simp [Regulation35ImportedRuleSourceEvidenceCompliant,
+    regulation35ImportedRuleSourceFixture]
 
 example :
     Regulation36Compliant
