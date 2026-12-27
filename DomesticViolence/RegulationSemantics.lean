@@ -5773,6 +5773,7 @@ structure Regulation35ChildMeansTestDecision where
   parentOrGuardianCanAffordRepresentation : Prop
   parentOrGuardianFailsRefusesOrNeglects : Prop
   legalAidMayBeProvidedUnderRegulation22_4c : Prop
+  legalAidGrantedUnderRegulation22_4c : Prop
   recoveryProceedingsInstituted : Prop
   recoveryProceedingIdentity : Option Nat
 
@@ -5834,8 +5835,12 @@ def Regulation35ChildMeansTestDecisionCompliant
        decision.parentOrGuardianFailsRefusesOrNeglects ∧
        ¬ decision.meansTestPassed ∧
        decision.legalAidMayBeProvidedUnderRegulation22_4c) ∧
-  (decision.recoveryProceedingsInstituted →
+  (decision.legalAidGrantedUnderRegulation22_4c →
     (decision.basis = .parentOrGuardianAbleButFails ∧
+     decision.legalAidMayBeProvidedUnderRegulation22_4c)) ∧
+  (decision.recoveryProceedingsInstituted →
+    (decision.legalAidGrantedUnderRegulation22_4c ∧
+     decision.basis = .parentOrGuardianAbleButFails ∧
      decision.legalAidMayBeProvidedUnderRegulation22_4c ∧
      (∃ recoveryIdentity,
        decision.recoveryProceedingIdentity = some recoveryIdentity ∧
