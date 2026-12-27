@@ -9186,3 +9186,8 @@ The Regulation 26 source packet now records source-origin evidence separately fo
 ## 27 December 2026 — Provenance model precision correction
 
 Reviewed the newly added artifact-level constraints against legitimate digital workflows. Regulation 26 retains distinct operation records and per-record artifact matching, but does not require a unique binary file for each destination. Regulation 27 requires distinct identities for the four legal documents (affidavit, protection order, warrant, police receipt) while permitting a common digital container. Positive and negative regressions encode these boundaries. The correction avoids turning evidential bookkeeping into an unsupported statutory packaging requirement.
+
+
+## 27 December 2026 — Regulation 26/27 provenance precision accepted
+
+Regulation 26's operation-record/artifact matching and separate source-origin evidence for relevant-information capture passed exact-head CI at `ce9c511a677c613d73bd666f99cfe72d460ea34d` (run 52053878021); the source-origin addition itself passed at `0253163914a659a41405ea9e9dc6e0e29126766a` (run 52053596277). Regulation 27's separate legal-document identities and shared digital packaging boundary passed at `cbb6b3b7a40de4d8041c01e95a013a55b3fc8a85` (run 52054009777). Build, proof-hole scan and executable model inventory passed.
