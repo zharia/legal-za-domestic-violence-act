@@ -35,3 +35,10 @@ Tests cover all eight minimum topics, rejection of a missing risk-assessment top
 ## Verification
 
 The first full build exposed proof issues in the separate section 1 physical-abuse module, not in Section18BDirectives. The Section18BDirectives Lean module compiled in that run. Physical-abuse proof corrections are committed and exact-head CI is pending. Do not treat the whole core as accepted until the full build and executable inventory pass.
+
+
+## Section 18B(1) and (3) regression strengthening — 27 December 2026
+
+Added a positive section 18B(1) issuance fixture and negative fixtures for omission of the Police Cabinet portfolio from consultation and for Gazette publication being absent. This tests the consultation and publication requirements rather than relying solely on the inventories. Section 18B(3) has a two-class inventory (functionary and other person); disciplinary steps are required conditionally upon failure to comply with a directive. The executable inventory now reports both classes.
+
+The Section18BDirectives module built successfully in the run that exposed unrelated section 1 physical-abuse and section 2A proof issues. Exact-head full CI for the added section 18B(1) regressions and the latest core/executable inventories is queued; no whole-core acceptance is claimed.
