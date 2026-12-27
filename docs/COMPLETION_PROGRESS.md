@@ -9947,3 +9947,12 @@ Source record: source/dva-section1-intimidation-2026-12-27.md.
 ## Emotional-abuse private-information disclosure qualifier — 27 December 2026
 
 Refined the sixth emotional-abuse illustration to require disclosure or threatened disclosure to others, without complainant consent, of private information (including sexual orientation or other private information). This is separately encoded from the subject identity condition. The exact-head regression build for the refinement passed at 52166367814.
+
+
+## DVA section 1 intimidation refinement — 27 December 2026
+
+The existing DVAActOnly/Intimidation.lean model now distinguishes both electronic-threat methods in paragraph (d): conveying a threat, and causing the complainant to receive a threat. Both require electronic communication and fear induced in the complainant. The common concluding intent requirement now also records the two alternatives: compel the complainant to abstain from something they have a lawful right to do, or do something they have a lawful right to abstain from doing. Every regression fixture carries one of these choices.
+
+Core and executable inventories now expose four statutory paragraphs, eight concrete routes, two electronic-threat modes and two lawful compelled choices. The earlier dependent-match proof and Prop-valued decide issues have been replaced with route-specific theorems and explicit simplification. One earlier CI run failed because a dependency download returned HTTP 503 and elan was consequently unavailable; this is recorded as infrastructure failure. Exact-head full CI for the current refinement is queued at workflow 52166854226 (commit f3fd26290c0c2d9d7a22d25cac92d871e250d378).
+
+Source record: source/dva-section1-intimidation-2026-12-27.md.
