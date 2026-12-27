@@ -2476,3 +2476,8 @@ Regulation 36 transitional source evidence now joins prior-act and provision ide
 
 
 Regulation 35 contribution evidence now joins the Legal Aid Manual's contribution-period identity to the actual contribution event, with a regression against a mismatched period. Exact-head CI pending; see the completion ledger.
+
+
+### Regulation 35 contribution-period source audit — 27 December 2026
+
+Added [the Regulation 35 contribution-period audit](source/regulation-35-contribution-period-audit-2026-12-27.md). It documents the event/Legal Aid Manual period-key join and negative mismatch regression, while keeping calendar calculations, actual payments and source authentication outside the internal identity key. The broader incorporated Legal Aid gateway and termination reconciliation remains open; exact-head full CI is required for acceptance.
