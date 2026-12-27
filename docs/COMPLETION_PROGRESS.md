@@ -10193,3 +10193,12 @@ Added `DVAActOnly/ElectronicIdentityNumber.lean`, integrated into the Act-only c
 ## DVA section 1(1) electronic communications network — integrated, verification pending — 28 December 2026
 
 Added `DVAActOnly/ElectronicNetwork.lean`. It preserves the external section 1 definition as an opaque qualification and the DVA's express inclusion of a computer system as a separate route. No Electronic Communications Act content is imported. Core integration and executable inventory are committed; exact-head full CI is pending.
+
+
+## DVA section 1(1) electronic communications identity number — accepted — 28 December 2026
+
+The DVA-only model is integrated into core and executable inventory. It represents a technical identification label with origin OR destination roles, without invented numbering semantics. Exact-head full CI [52179850606](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52179850606) passed at `50c42d684d5165ec7727ab1e0217ef1423f92639`.
+
+## DVA section 1(1) electronic communications network — accepted — 28 December 2026
+
+The DVA-only model preserves the opaque external section 1 cross-reference and the DVA's express computer-system inclusion. Exact-head full CI [52180193109](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52180193109) passed at `78c8726e63fd8ba3589fa4f05b63d4f422bd38a4`.
