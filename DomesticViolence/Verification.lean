@@ -24745,6 +24745,99 @@ example : ¬ Regulation35ImportedRuleSourceEvidenceCompliant
   simp [Regulation35ImportedRuleSourceEvidenceCompliant,
     regulation35ImportedRuleSourceFixture]
 
+/-- The imported source chain must expressly reconcile the distinct
+Regulation 30(2) route, not merely the substituted Regulation 13 text. -/
+example : ¬ Regulation35ImportedRuleSourceEvidenceCompliant
+    { regulation35ImportedRuleSourceFixture with
+      regulation30_2Reconciled := False } := by
+  simp [Regulation35ImportedRuleSourceEvidenceCompliant,
+    regulation35ImportedRuleSourceFixture]
+
+def regulation35ExceptionalMeansTestDecision :
+    Regulation35ExceptionalMeansTestDiscretion :=
+  { caseIdentity := 3500
+    applicantIdentity := 3501
+    doesNotQualifyUnderRegulation27_1_2 := True
+    subjectiveIndigenceAssessmentRecorded := True
+    subjectivelyJudgedIndigent := True
+    deservesSympatheticConsideration := True
+    exceptionalCircumstances := True
+    otherCircumstances := False
+    referencedQualificationInterpretationRecorded := True
+    otherwiseQualifiesUnderRegulation3_1And10_1 := True
+    applicationConsidered := True
+    legalAidGranted := False }
+
+example : Regulation35ExceptionalMeansTestDiscretionLinked
+    regulation35ValidCaseScope
+    regulation35InitialConsultationApplication
+    regulation35ExceptionalMeansTestDecision
+    regulation35ImportedRuleSourceFixture := by
+  simp [Regulation35ExceptionalMeansTestDiscretionLinked,
+    Regulation35ExceptionalMeansTestDiscretionCompliant,
+    Regulation35LegalAidApplicationLinked,
+    Regulation35CaseScopeCompliant,
+    Regulation35PersonScopeCompliant,
+    Regulation35ImportedRuleSourceEvidenceCompliant,
+    regulation35ValidCaseScope,
+    regulation35ComplainantPerson,
+    regulation35ChildWithDisabilityPerson,
+    regulation35InitialConsultationApplication,
+    regulation35ExceptionalMeansTestDecision,
+    regulation35ImportedRuleSourceFixture]
+
+/-- The statutory phrase "exceptional or other circumstances" is a
+disjunction; the other-circumstances route does not require the exceptional
+circumstances flag as well. -/
+example : Regulation35ExceptionalMeansTestDiscretionCompliant
+    { regulation35ExceptionalMeansTestDecision with
+      exceptionalCircumstances := False
+      otherCircumstances := True } := by
+  simp [Regulation35ExceptionalMeansTestDiscretionCompliant,
+    regulation35ExceptionalMeansTestDecision]
+
+/-- A means-test pass cannot be routed through Regulation 30(2), which
+requires non-qualification under the referenced means-test provisions. -/
+example : ¬ Regulation35ExceptionalMeansTestDiscretionCompliant
+    { regulation35ExceptionalMeansTestDecision with
+      doesNotQualifyUnderRegulation27_1_2 := False } := by
+  simp [Regulation35ExceptionalMeansTestDiscretionCompliant,
+    regulation35ExceptionalMeansTestDecision]
+
+/-- Subjective indigence is a distinct required judgement, not inferred
+from exceptional circumstances alone. -/
+example : ¬ Regulation35ExceptionalMeansTestDiscretionCompliant
+    { regulation35ExceptionalMeansTestDecision with
+      subjectivelyJudgedIndigent := False } := by
+  simp [Regulation35ExceptionalMeansTestDiscretionCompliant,
+    regulation35ExceptionalMeansTestDecision]
+
+/-- At least one of exceptional or other circumstances must support the
+sympathetic-consideration route. -/
+example : ¬ Regulation35ExceptionalMeansTestDiscretionCompliant
+    { regulation35ExceptionalMeansTestDecision with
+      exceptionalCircumstances := False
+      otherCircumstances := False } := by
+  simp [Regulation35ExceptionalMeansTestDiscretionCompliant,
+    regulation35ExceptionalMeansTestDecision]
+
+/-- The cross-reference qualification under Regulations 3(1) and 10(1)
+must be assessed rather than assumed. -/
+example : ¬ Regulation35ExceptionalMeansTestDiscretionCompliant
+    { regulation35ExceptionalMeansTestDecision with
+      otherwiseQualifiesUnderRegulation3_1And10_1 := False } := by
+  simp [Regulation35ExceptionalMeansTestDiscretionCompliant,
+    regulation35ExceptionalMeansTestDecision]
+
+/-- A discretionary grant cannot be recorded without the application
+having passed through the exceptional-route consideration. -/
+example : ¬ Regulation35ExceptionalMeansTestDiscretionCompliant
+    { regulation35ExceptionalMeansTestDecision with
+      applicationConsidered := False
+      legalAidGranted := True } := by
+  simp [Regulation35ExceptionalMeansTestDiscretionCompliant,
+    regulation35ExceptionalMeansTestDecision]
+
 def regulation35ComplainantGeneralPolicy :
     Regulation35LegalAidGeneralPolicy :=
   { caseIdentity := 3500
