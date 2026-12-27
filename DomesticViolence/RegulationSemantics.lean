@@ -3577,6 +3577,7 @@ structure Regulation30ApplicationSourceEvidence where
   form38ArtifactIdentityInClerkRecord : Nat
   forwardedCopyDocumentIdentity : Nat
   forwardedCopyDocumentIdentityInForwardingRecord : Nat
+  forwardedCopyOfForm38DocumentIdentity : Nat
   forwardedCopyArtifactIdentity : Nat
   forwardedCopyArtifactIdentityInForwardingRecord : Nat
   caseIdentity : Nat
@@ -3610,6 +3611,8 @@ def Regulation30ApplicationSourceEvidenceLinked
   0 < source.forwardedCopyDocumentIdentity ∧
   source.forwardedCopyDocumentIdentity =
     source.forwardedCopyDocumentIdentityInForwardingRecord ∧
+  source.forwardedCopyOfForm38DocumentIdentity =
+    source.form38DocumentIdentity ∧
   0 < source.forwardedCopyArtifactIdentity ∧
   source.forwardedCopyArtifactIdentity =
     source.forwardedCopyArtifactIdentityInForwardingRecord ∧
