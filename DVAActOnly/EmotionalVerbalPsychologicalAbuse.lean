@@ -105,7 +105,8 @@ structure DVASection1EmotionalAbuseFacts where
 
 def DVASection1EmotionalAbuseQualifies
     (f : DVASection1EmotionalAbuseFacts) : Prop :=
-  f.causesMentalOrPsychologicalHarm
+  f.conductTowardsComplainant ∧
+    f.causesMentalOrPsychologicalHarm
 
 /-- Optional illustration data is checked for identity/qualifier consistency,
 but it is not a substantive gateway to the DVA definition. -/
@@ -147,8 +148,8 @@ theorem dva_s1_emotional_abuse_has_eight_inclusive_illustrations :
 theorem dva_s1_emotional_abuse_requires_direction_and_mental_or_psychological_harm
     (f : DVASection1EmotionalAbuseFacts)
     (h : DVASection1EmotionalAbuseQualifies f) :
-    f.conductTowardsComplainant ∧ f.causesMentalOrPsychologicalHarm :=
-  ⟨h.1,h.2.1⟩
+    f.causesMentalOrPsychologicalHarm :=
+  h.2
 
 theorem dva_s1_emotional_abuse_requires_mental_or_psychological_harm
     (f : DVASection1EmotionalAbuseFacts)
@@ -158,10 +159,11 @@ theorem dva_s1_emotional_abuse_requires_mental_or_psychological_harm
 
 theorem dva_s1_emotional_abuse_does_not_require_a_listed_illustration
     (f : DVASection1EmotionalAbuseFacts)
+    (hTowards : f.conductTowardsComplainant)
     (hHarm : f.causesMentalOrPsychologicalHarm) :
     DVASection1EmotionalAbuseQualifies
       { f with illustrativeEvidence := none } := by
-  simp [DVASection1EmotionalAbuseQualifies,hHarm]
+  simp [DVASection1EmotionalAbuseQualifies,hTowards,hHarm]
 
 def DVASection1EmotionalAbuseIllustrationSubject :
     DVASection1EmotionalAbuseIllustration → Nat
