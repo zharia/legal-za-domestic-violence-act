@@ -29,6 +29,7 @@ def main : IO Unit := do
   IO.println "Section 1(2)(c) third-party personal-attribution rule: formalised"
   IO.println "Section 1(2)(a)–(b) third-party remedy preservation and concurrent application: formalised"
   IO.println s!"Section 1 electronic communication forms: {dvaSection1ElectronicRepresentationExamples.length}"
+  IO.println "Section 1 electronic service provider routes: person OR entity; Chapter 3 licensed OR exempted"
   IO.println "Section 1 electronic service routes: wholly OR mainly conveyance; broadcasting excluded"
   IO.println "Section 1 electronic network routes: referenced definition OR computer system"
   IO.println "Section 1 electronic identity number roles: origin OR destination"
