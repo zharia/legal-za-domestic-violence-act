@@ -120,21 +120,21 @@ private def childExposureFixture
 
 example : DVASection1ChildExposureQualifies
     (childExposureFixture 12 True [.seeDomesticViolence] True) := by
-  simp [DVASection1ChildExposureQualifies,
+  simp [childExposureFixture,DVASection1ChildExposureQualifies,
     DVASection1ChildExposureActorAttributionQualifies,
     DVASection1ChildExposureUnderlyingEventLinked,
     DVASection1Child]
 
 example : DVASection1ChildExposureQualifies
     (childExposureFixture 17 True [.hearDomesticViolence] True) := by
-  simp [DVASection1ChildExposureQualifies,
+  simp [childExposureFixture,DVASection1ChildExposureQualifies,
     DVASection1ChildExposureActorAttributionQualifies,
     DVASection1ChildExposureUnderlyingEventLinked,
     DVASection1Child]
 
 example : DVASection1ChildExposureQualifies
     (childExposureFixture 8 True [.experienceEffectsOfDomesticViolence] True) := by
-  simp [DVASection1ChildExposureQualifies,
+  simp [childExposureFixture,DVASection1ChildExposureQualifies,
     DVASection1ChildExposureActorAttributionQualifies,
     DVASection1ChildExposureUnderlyingEventLinked,
     DVASection1Child]
@@ -142,35 +142,35 @@ example : DVASection1ChildExposureQualifies
 example : DVASection1ChildExposureQualifies
     (childExposureFixture 12 True [.seeDomesticViolence,.hearDomesticViolence] True
       (.thirdPartyActorUsedByRespondent True)) := by
-  simp [DVASection1ChildExposureQualifies,
+  simp [childExposureFixture,DVASection1ChildExposureQualifies,
     DVASection1ChildExposureActorAttributionQualifies,
     DVASection1ChildExposureUnderlyingEventLinked,
     DVASection1Child]
 
 example : ¬ DVASection1ChildExposureQualifies
     (childExposureFixture 18 True [.seeDomesticViolence] True) := by
-  simp [DVASection1ChildExposureQualifies,
+  simp [childExposureFixture,DVASection1ChildExposureQualifies,
     DVASection1ChildExposureActorAttributionQualifies,
     DVASection1ChildExposureUnderlyingEventLinked,
     DVASection1Child]
 
 example : ¬ DVASection1ChildExposureQualifies
     (childExposureFixture 12 False [.seeDomesticViolence] True) := by
-  simp [DVASection1ChildExposureQualifies,
+  simp [childExposureFixture,DVASection1ChildExposureQualifies,
     DVASection1ChildExposureActorAttributionQualifies,
     DVASection1ChildExposureUnderlyingEventLinked,
     DVASection1Child]
 
 example : ¬ DVASection1ChildExposureQualifies
     (childExposureFixture 12 True [] True) := by
-  simp [DVASection1ChildExposureQualifies,
+  simp [childExposureFixture,DVASection1ChildExposureQualifies,
     DVASection1ChildExposureActorAttributionQualifies,
     DVASection1ChildExposureUnderlyingEventLinked,
     DVASection1Child]
 
 example : ¬ DVASection1ChildExposureQualifies
     (childExposureFixture 12 True [.experienceEffectsOfDomesticViolence] False) := by
-  simp [DVASection1ChildExposureQualifies,
+  simp [childExposureFixture,DVASection1ChildExposureQualifies,
     DVASection1ChildExposureActorAttributionQualifies,
     DVASection1ChildExposureUnderlyingEventLinked,
     DVASection1Child]
@@ -178,7 +178,7 @@ example : ¬ DVASection1ChildExposureQualifies
 example : ¬ DVASection1ChildExposureQualifies
     (childExposureFixture 12 True [.seeDomesticViolence] True
       (.thirdPartyActorUsedByRespondent False)) := by
-  simp [DVASection1ChildExposureQualifies,
+  simp [childExposureFixture,DVASection1ChildExposureQualifies,
     DVASection1ChildExposureActorAttributionQualifies,
     DVASection1ChildExposureUnderlyingEventLinked,
     DVASection1Child]
