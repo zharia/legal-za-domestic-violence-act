@@ -9791,3 +9791,8 @@ Expanded DVAActOnly/Definitions.lean with the DVA's six functionary classes plus
 Code commits: 3987a64c7942f0ee93a3620e0a10ee63d0121338 (s 2A trigger); 002babb0e117468ed747e71415503499b2f67b00 (s 1 functionary classes); 25477c5e7fc147f80dc9fd7db1595fa47eaa9b2f (link s 2A trigger to s 1 classes); 3aa872239a0d2010e898940c2c74d7a8af5a4133 (same-reporter residual route); e86291cf389ec167243b3ff1e2434aee004c7227 (predicate correction); 58d8191ce7365d2ff355b0d349fd00e998cc9a40 (fixture corrections); 0879059e80e824be44287551a521ca71068babd2 (same-reporter regression); 7c41fd3feeb4785d9106f9ca8ead47853f95ad91 (s 2A positive/negative tests); 7ff5cb6a0624b70a833f6273c401d0c368856ac0 (child boundary proof correction); 5d58644dada3859afd6c1c97866dc5931b0e7450 (core inventory); ab9176bb21e1d67185f1da174c7487d295d51d19 (executable inventory). Exact-head CI is pending after the latest correction.
 
 Source record: source/dva-section2a-functionary-reporting-2026-12-27.md.
+
+
+## Section 2B same-reporter residual-route build accepted — 27 December 2026
+
+Exact-head CI 52161644783 passed at commit 10335f2259ae6950685ff55d6596ed3d858daa70 after unfolding the section 1 functionary and protected-person qualification predicates in the s 2B regressions. This validates the s 2B offence's composition with the same-reporter s 2A trigger, section 1 child/disability/older-person evidence, age threshold, epistemic alternatives and reporting duty. A further increment now makes the s 2A trigger itself require the protected-person evidence and retains the separate may-be-a-complainant/reasonable-grounds conditions; exact-head CI for that increment remains pending (runs 52161672383 and 52161698881).
