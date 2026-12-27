@@ -33,3 +33,19 @@ This model records the gateway and outcome relationship. It does not determine w
 ## Verification
 
 The semantics correction was committed as `b0a1bd763891ec4cf9fd50c990ea78a58869dd30`; the positive/negative regression extension as `28bbb4920dd01729f31be24fcaf5aa52a548818c`. Exact-head full CI is required before acceptance.
+
+## Assessment and calculation-evidence identity link
+
+A further audit found that the discretion record previously carried case/applicant keys and excess amounts but did not identify the means-test assessment or the calculation artefacts from which those amounts were drawn. The record could therefore be internally compliant while detached from the applicant's actual assessment.
+
+The model now adds `meansTestAssessmentIdentity` to `Regulation35MeansTestDiscretion` and introduces `Regulation35MeansTestDiscretionSourceEvidence`. The linked predicate requires:
+- the decision's case and applicant to match the means-test assessment;
+- the decision's assessment identity to match that assessment;
+- the source evidence to identify the same assessment, case and applicant;
+- the gross-income and net-assets calculation artefact identities to match the artefacts used by the assessment;
+- the source-recorded excess amounts to equal the amounts used by the decision; and
+- positive evidence identity, a source locator, recorded origin and an authenticity assessment.
+
+The evidence join is a provenance/identity control. It does not independently prove that the underlying calculations are correct or that an external document is authentic. Four negative regressions reject a substituted assessment identity, applicant identity, income calculation artefact and net-assets excess amount.
+
+Implementation commits: `6800bc86ac7444e4bd2d9099084dc0caccd55d6f` (semantics), `c334c686c933d85a55ae1395a46bd31e95ac0bb3` (positive fixture), and `1178d2c5c1adc7b1cc5794f7e430319727c07132` (negative regressions). Exact-head full CI pending.
