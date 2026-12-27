@@ -3239,3 +3239,14 @@ Regulation 29(1)–(3), Form 37: station-commander and National Commissioner ema
 
 
 Regulation 31(1)–(2), Form 39: applicant/respondent ID-or-DOB, original protection-order issuing court, and place of court order; negative regressions. Source note `source/regulation-31-form39-party-order-reconciliation-2026-12-26.md`; exact-head CI `51938337876` pending.
+
+
+## DVA s 1(2)(a) — third-party actor definition consumer (27 December 2026)
+
+- **Statutory source:** Act 14 of 2021 s 2, GG 45824, printed pp. 16–18; DVA s 1(2)(a), effective 14 April 2023 under Proclamation R.117/2023.
+- **Definition source:** s 1(1), “third-party actor”; six outsider exclusions are represented by DomesticRelationshipOutsiderEvidence and DomesticRelationshipOutsiderEstablished.
+- **Lean source:** DomesticViolence/Definitions.lean: ThirdPartyActorOutsiderDefinitionLink, ThirdPartyActorOutsiderDefinitionLinked, Section1ThirdPartyHarassmentRemedyFacts, Section1ThirdPartyHarassmentRemedyAvailable.
+- **Regression source:** DomesticViolence/Verification.lean: positive end-to-end remedy case; wrong actor/complainant; absent definition link; each of six omitted outsider routes; missing counterfactual DVA condition; missing PHA harassment condition.
+- **Boundary:** the Protection from Harassment Act merits proposition remains an external input. This is not a general PHA formalisation.
+- **Code head:** 06b49e76a5020a424dc6aa95e825957652877b54. Exact-head CI/inventory pending confirmation.
+- **Status:** partial pending exact-head CI; does not close the full A5 audit or A1/A2/A3.
