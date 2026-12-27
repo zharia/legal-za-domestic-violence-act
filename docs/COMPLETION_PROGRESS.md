@@ -9399,3 +9399,8 @@ The Regulation 31 delivery-mode provenance fields and both negative regressions 
 ### Regulation 33 source-artifact provenance links — 27 December 2026
 
 Regulation33RegisterSourceEvidence now explicitly identifies the source artefact for each relevant capture/upload operation: notice ICMS capture -> notice artefact; notice repository upload -> notice artefact; outcome repository upload -> outcome artefact; and (conditionally) outcome-order ICMS capture -> related-order artefact. The generated capture/upload artefact remains distinct; the new source reference identifies what the operation is about without assuming byte identity between original and derived copies. When no related order exists, its source-artifact reference must also be absent. Four negative regressions reject substituted source references. A focused source audit has been added at source/regulation-33-register-provenance-audit-2026-12-27.md. Exact-head CI pending.
+
+
+### Regulation 33 per-row register identity binding — 27 December 2026
+
+The source-evidence model now carries a separate parent-register identity for the notice register row and outcome register row, and conditionally for the related-order register row. Each must equal the stable register identity already established by the integrated entry. The related-order row's parent-register identity must be absent when no related order exists. Added negative regressions for a notice row, outcome row or related-order row imported from a different register despite otherwise matching notice/matter/clerk identities. This closes a provenance gap where the top-level register identity was correct but an individual source row could have originated from another register. Exact-head CI pending.
