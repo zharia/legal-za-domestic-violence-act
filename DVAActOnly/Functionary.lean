@@ -77,7 +77,7 @@ theorem dva_s1_functionary_health_care_personnel_requires_both_DVA_conditions
     ∃ evidence, f.healthCarePersonnelEvidence = some evidence ∧
       evidence.personIdentity = f.personIdentity ∧
       DVASection1HealthCarePersonnelQualifies evidence := by
-  simpa [DVASection1FunctionaryDetailedQualifies,hRoute] using h
+  simpa [DVASection1FunctionaryDetailedQualifies,DVASection1MedicalPractitionerQualifies,hRoute] using h
 
 theorem dva_s1_functionary_public_health_official_requires_office_and_employment
     (f : DVASection1FunctionaryDetailedEvidence)
@@ -85,7 +85,7 @@ theorem dva_s1_functionary_public_health_official_requires_office_and_employment
     (h : DVASection1FunctionaryDetailedQualifies f) :
     f.publicHealthEstablishmentOfficialStatus ∧
     f.employedByPublicHealthEstablishment := by
-  simp [DVASection1FunctionaryDetailedQualifies,hRoute] at h
+  simp [DVASection1FunctionaryDetailedQualifies,DVASection1MedicalPractitionerQualifies,hRoute] at h
   exact h
 
 theorem dva_s1_functionary_educator_uses_DVA_educator_definition
@@ -95,7 +95,7 @@ theorem dva_s1_functionary_educator_uses_DVA_educator_definition
     ∃ educator, f.educatorEvidence = some educator ∧
       educator.personIdentity = f.personIdentity ∧
       DVASection1EducatorQualifies educator := by
-  simpa [DVASection1FunctionaryDetailedQualifies,hRoute] using h
+  simpa [DVASection1FunctionaryDetailedQualifies,DVASection1MedicalPractitionerQualifies,hRoute] using h
 
 theorem dva_s1_functionary_designated_route_uses_DVA_s2A1
     (f : DVASection1FunctionaryDetailedEvidence)
@@ -103,7 +103,7 @@ theorem dva_s1_functionary_designated_route_uses_DVA_s2A1
     (h : DVASection1FunctionaryDetailedQualifies f) :
     ∃ designation, f.section2A1Designation = some designation ∧
       DVASection2A1DesignationValid designation := by
-  simpa [DVASection1FunctionaryDetailedQualifies,hRoute] using h
+  simpa [DVASection1FunctionaryDetailedQualifies,DVASection1MedicalPractitionerQualifies,hRoute] using h
 
 private def functionaryFixture
     (route : DVASection1FunctionaryRoute)
@@ -127,31 +127,31 @@ private def functionaryFixture
 
 example : DVASection1FunctionaryDetailedQualifies
     (functionaryFixture .medicalPractitioner True False False False False False False) := by
-  simp [functionaryFixture,DVASection1FunctionaryDetailedQualifies,DVASection1HealthCarePersonnelQualifies]
+  simp [functionaryFixture,DVASection1FunctionaryDetailedQualifies,DVASection1MedicalPractitionerQualifies,DVASection1HealthCarePersonnelQualifies]
 
 example : DVASection1FunctionaryDetailedQualifies
     (functionaryFixture .healthCarePersonnel False True True False False False False) := by
-  simp [functionaryFixture,DVASection1FunctionaryDetailedQualifies,DVASection1HealthCarePersonnelQualifies]
+  simp [functionaryFixture,DVASection1FunctionaryDetailedQualifies,DVASection1MedicalPractitionerQualifies,DVASection1HealthCarePersonnelQualifies]
 
 example : ¬ DVASection1FunctionaryDetailedQualifies
     (functionaryFixture .healthCarePersonnel False True False False False False False) := by
-  simp [functionaryFixture,DVASection1FunctionaryDetailedQualifies,DVASection1HealthCarePersonnelQualifies]
+  simp [functionaryFixture,DVASection1FunctionaryDetailedQualifies,DVASection1MedicalPractitionerQualifies,DVASection1HealthCarePersonnelQualifies]
 
 example : DVASection1FunctionaryDetailedQualifies
     (functionaryFixture .socialWorker False False False True False False False) := by
-  simp [functionaryFixture,DVASection1FunctionaryDetailedQualifies,DVASection1HealthCarePersonnelQualifies]
+  simp [functionaryFixture,DVASection1FunctionaryDetailedQualifies,DVASection1MedicalPractitionerQualifies,DVASection1HealthCarePersonnelQualifies]
 
 example : DVASection1FunctionaryDetailedQualifies
     (functionaryFixture .publicHealthEstablishmentOfficial False False False False True True False) := by
-  simp [functionaryFixture,DVASection1FunctionaryDetailedQualifies,DVASection1HealthCarePersonnelQualifies]
+  simp [functionaryFixture,DVASection1FunctionaryDetailedQualifies,DVASection1MedicalPractitionerQualifies,DVASection1HealthCarePersonnelQualifies]
 
 example : ¬ DVASection1FunctionaryDetailedQualifies
     (functionaryFixture .publicHealthEstablishmentOfficial False False False False True False False) := by
-  simp [functionaryFixture,DVASection1FunctionaryDetailedQualifies,DVASection1HealthCarePersonnelQualifies]
+  simp [functionaryFixture,DVASection1FunctionaryDetailedQualifies,DVASection1MedicalPractitionerQualifies,DVASection1HealthCarePersonnelQualifies]
 
 example : DVASection1FunctionaryDetailedQualifies
     (functionaryFixture .careGiver False False False False False False True) := by
-  simp [functionaryFixture,DVASection1FunctionaryDetailedQualifies,DVASection1HealthCarePersonnelQualifies]
+  simp [functionaryFixture,DVASection1FunctionaryDetailedQualifies,DVASection1MedicalPractitionerQualifies,DVASection1HealthCarePersonnelQualifies]
 
 example : DVASection1FunctionaryDetailedQualifies
     { personIdentity := 77
@@ -167,7 +167,7 @@ example : DVASection1FunctionaryDetailedQualifies
         ministerDesignatesPersonOrCategory := True
         designationRoute := .personBelongingToClassOrCategory
         designationPublishedByNoticeInGazette := True } } := by
-  simp [DVASection1FunctionaryDetailedQualifies,
+  simp [DVASection1FunctionaryDetailedQualifies,DVASection1MedicalPractitionerQualifies,
     DVASection2A1DesignationValid]
 
 end DomesticViolenceAct
