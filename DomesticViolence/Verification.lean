@@ -20882,9 +20882,13 @@ def regulation29ValidNotificationSource : Regulation29NotificationSourceEvidence
     finalOrderSourceOriginRecorded := True
     finalOrderAuthenticityAssessmentRecorded := True
     stationNotificationSourceOriginRecorded := True
+    stationNotificationAuthenticityAssessmentRecorded := True
     commissionerNotificationSourceOriginRecorded := True
+    commissionerNotificationAuthenticityAssessmentRecorded := True
     stationReturnSourceOriginRecorded := True
+    stationReturnAuthenticityAssessmentRecorded := True
     commissionerReturnSourceOriginRecorded := True
+    commissionerReturnAuthenticityAssessmentRecorded := True
     icmsCaptureSourceOriginRecorded := True
     form37ArtifactMatchesCourtRecord := True
     finalOrderArtifactMatchesCourtRecord := True
@@ -20908,6 +20912,62 @@ example : ¬ Regulation29Within24Hours
 
 example : Regulation29NotificationSourceEvidenceLinked
     regulation29ValidNotification regulation29ValidNotificationSource := by
+  simp [Regulation29NotificationSourceEvidenceLinked,
+    Regulation29Compliant, Regulation29IdentityLinked,
+    Regulation29Form37ContentComplete, Regulation29Within24Hours,
+    Regulation29RecipientServiceCompliant, Regulation32ReturnCompliant,
+    regulation29ValidNotification, regulation29ValidForm37,
+    regulation29ValidHandService, regulation29ValidElectronicService,
+    regulation29ValidServiceReturn, regulation29ValidNotificationSource]
+
+/-- Station-commander notification evidence needs its own
+authenticity assessment, separate from source-origin recording. -/
+example : ¬ Regulation29NotificationSourceEvidenceLinked
+    regulation29ValidNotification
+    { regulation29ValidNotificationSource with
+      stationNotificationAuthenticityAssessmentRecorded := False } := by
+  simp [Regulation29NotificationSourceEvidenceLinked,
+    Regulation29Compliant, Regulation29IdentityLinked,
+    Regulation29Form37ContentComplete, Regulation29Within24Hours,
+    Regulation29RecipientServiceCompliant, Regulation32ReturnCompliant,
+    regulation29ValidNotification, regulation29ValidForm37,
+    regulation29ValidHandService, regulation29ValidElectronicService,
+    regulation29ValidServiceReturn, regulation29ValidNotificationSource]
+
+/-- National Commissioner notification evidence needs its own
+authenticity assessment. -/
+example : ¬ Regulation29NotificationSourceEvidenceLinked
+    regulation29ValidNotification
+    { regulation29ValidNotificationSource with
+      commissionerNotificationAuthenticityAssessmentRecorded := False } := by
+  simp [Regulation29NotificationSourceEvidenceLinked,
+    Regulation29Compliant, Regulation29IdentityLinked,
+    Regulation29Form37ContentComplete, Regulation29Within24Hours,
+    Regulation29RecipientServiceCompliant, Regulation32ReturnCompliant,
+    regulation29ValidNotification, regulation29ValidForm37,
+    regulation29ValidHandService, regulation29ValidElectronicService,
+    regulation29ValidServiceReturn, regulation29ValidNotificationSource]
+
+/-- The station service return must itself receive an authenticity
+assessment before it is treated as source evidence. -/
+example : ¬ Regulation29NotificationSourceEvidenceLinked
+    regulation29ValidNotification
+    { regulation29ValidNotificationSource with
+      stationReturnAuthenticityAssessmentRecorded := False } := by
+  simp [Regulation29NotificationSourceEvidenceLinked,
+    Regulation29Compliant, Regulation29IdentityLinked,
+    Regulation29Form37ContentComplete, Regulation29Within24Hours,
+    Regulation29RecipientServiceCompliant, Regulation32ReturnCompliant,
+    regulation29ValidNotification, regulation29ValidForm37,
+    regulation29ValidHandService, regulation29ValidElectronicService,
+    regulation29ValidServiceReturn, regulation29ValidNotificationSource]
+
+/-- The National Commissioner service return must itself receive an
+authenticity assessment. -/
+example : ¬ Regulation29NotificationSourceEvidenceLinked
+    regulation29ValidNotification
+    { regulation29ValidNotificationSource with
+      commissionerReturnAuthenticityAssessmentRecorded := False } := by
   simp [Regulation29NotificationSourceEvidenceLinked,
     Regulation29Compliant, Regulation29IdentityLinked,
     Regulation29Form37ContentComplete, Regulation29Within24Hours,
