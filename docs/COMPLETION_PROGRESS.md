@@ -9517,3 +9517,6 @@ Bound the Regulation 13(2) age-over-60 and disability alternatives to the same a
 
 
 The age/disability identity check is scoped to court-hearing representation, where Regulation 13(2)'s alternative gateways apply. It does not impose hearing-specific age/disability conditions on an initial consultation. The refinement is in semantics commit `5aa1646559c66fe6fbc4d9a192109ea329e479de` and positive initial-consultation regression `53ee07a075e34d4cf1c15d116bf5815f8313deee`. Final exact-head CI for this applicant-identity refinement remains pending.
+
+
+The applicant age/disability assertions are one-way checks, not mandatory equivalence: if an application relies on the over-60 or disability gateway, the same person record must support that assertion. The model does not force those declarations when the represented-opposing-party route suffices, or for an initial consultation. This avoids turning an evidential identity check into an additional eligibility condition. Corrective semantics commit `78a359c86e9d7dea7529e54612d14f6873c24bbe`; final CI pending.
