@@ -25334,6 +25334,52 @@ example : ¬ Regulation35MeansTestAssessmentLinked
     regulation35MeansTestSchedule2026,
     regulation35MeansTestScheduleSource2026]
 
+/-- The application-receipt evidence must have a positive identity. -/
+example : ¬ Regulation35MeansTestAssessmentLinked
+    regulation35ValidCaseScope
+    { regulation35InitialConsultationApplication with
+      applicationReceivedDateEvidenceIdentity := 0 }
+    regulation35ComplainantGeneralPolicy
+    regulation35ComplainantMeansTest
+    regulation35MeansTestSchedule2026
+    regulation35MeansTestScheduleSource2026 := by
+  simp [Regulation35MeansTestAssessmentLinked,
+    Regulation35LegalAidGeneralPolicyLinked,
+    Regulation35LegalAidApplicationLinked,
+    regulation35InitialConsultationApplication,
+    regulation35ChildConsultationApplication,
+    Regulation35CaseScopeCompliant, Regulation35PersonScopeCompliant,
+    Regulation35MeansTestScheduleSourceCompliant,
+    regulation35ValidCaseScope, regulation35ComplainantPerson,
+    regulation35ChildWithDisabilityPerson,
+    regulation35ComplainantGeneralPolicy,
+    regulation35ComplainantMeansTest,
+    regulation35MeansTestSchedule2026,
+    regulation35MeansTestScheduleSource2026]
+
+/-- The application-receipt evidence must identify a source record. -/
+example : ¬ Regulation35MeansTestAssessmentLinked
+    regulation35ValidCaseScope
+    { regulation35InitialConsultationApplication with
+      applicationReceivedDateSourceLocator := "" }
+    regulation35ComplainantGeneralPolicy
+    regulation35ComplainantMeansTest
+    regulation35MeansTestSchedule2026
+    regulation35MeansTestScheduleSource2026 := by
+  simp [Regulation35MeansTestAssessmentLinked,
+    Regulation35LegalAidGeneralPolicyLinked,
+    Regulation35LegalAidApplicationLinked,
+    regulation35InitialConsultationApplication,
+    regulation35ChildConsultationApplication,
+    Regulation35CaseScopeCompliant, Regulation35PersonScopeCompliant,
+    Regulation35MeansTestScheduleSourceCompliant,
+    regulation35ValidCaseScope, regulation35ComplainantPerson,
+    regulation35ChildWithDisabilityPerson,
+    regulation35ComplainantGeneralPolicy,
+    regulation35ComplainantMeansTest,
+    regulation35MeansTestSchedule2026,
+    regulation35MeansTestScheduleSource2026]
+
 /-- The ordinary Regulation 27(6) route accepts a property owner
 who resides in an owned property without invoking the exception. -/
 example : Regulation35MeansTestAssessmentLinked
