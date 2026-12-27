@@ -2344,3 +2344,6 @@ The official Form 33 wording does not merely say that execution is suspended unt
 ### Regulation 26 Form 34 court-heading fields — 27 December 2026
 
 The official Form 34 heading separately provides fields for the magistrate's court district, the place at which the court is held, and the application number. The existing Form 34 model had positive court and case identities, but those identities alone did not establish that all three prescribed heading fields were recorded. Added `identifiesCourtDistrict`, `identifiesCourtSittingPlace` and `recordsApplicationNumber` to `Regulation26Form34Content` and made all three mandatory. The positive fixture now records each field; three independent negative regressions reject omission of each field, including omission of the application number despite the model's internal case identity being present. Source: Government Gazette 48428, Form 34, printed pp. 349–350 / PDF pages 84–85, lines 3841–3849. Exact-head CI pending.
+
+
+**Latest Form 34 refinement:** the formalisation now separately checks the applicant/respondent case-heading particulars against their Part A identities, rather than assuming the later affidavit particulars cover the heading. See `source/regulation-26-form34-field-reconciliation-2026-12-26.md`.
