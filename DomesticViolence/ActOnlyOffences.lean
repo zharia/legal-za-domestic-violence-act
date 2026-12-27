@@ -83,6 +83,12 @@ theorem dva_s17_affidavit_route_retained_by_act15_text
     DVASection17ParagraphDTextSatisfied .act15Of2023Section19 f :=
   ⟨Or.inl hAffidavit,hFalse,hWilful⟩
 
+def dvaSection17ParagraphDTextVersions : List DVASection17ParagraphDTextVersion :=
+  [.originalAct116,.act14Of2021Section22,.act15Of2023Section19]
+
+theorem dva_s17_paragraph_d_has_three_text_versions :
+    dvaSection17ParagraphDTextVersions.length = 3 := by decide
+
 /-- The four failure routes referenced by s 17(3) and s 5B(11). -/
 theorem dva_s17_3_has_four_ecsp_failure_routes :
     ([ Section17ECSPFailure.failureToProvideRequiredInformationInTime
@@ -90,6 +96,12 @@ theorem dva_s17_3_has_four_ecsp_failure_routes :
      , .failureToComplyWithRemovalOrDisablingOrder
      , .failureToNotifyRespondentWithin48Hours
      ] : List Section17ECSPFailure).length = 4 := by decide
+
+def dvaSection17ECSPActors : List Section17ECSPActor :=
+  [.serviceProvider,.employee]
+
+theorem dva_s17_3_has_two_actor_classes :
+    dvaSection17ECSPActors.length = 2 := by decide
 
 structure DVASection17ECSPPenalty where
   maximumFineRand : Option Nat
