@@ -20603,6 +20603,23 @@ example : Regulation28OffenceEstablished regulation28ValidFailure := by
 example : Regulation28SentenceLawful regulation28ValidFailure := by
   simp [Regulation28SentenceLawful, regulation28ValidFailure]
 
+def regulation28NoConvictionNoSentence : Regulation28FailureFacts :=
+  { regulation28ValidFailure with
+      convicted := False
+      fineImposed := False
+      imprisonmentImposed := False }
+
+example : Regulation28SentenceLawful regulation28NoConvictionNoSentence := by
+  simp [Regulation28SentenceLawful, regulation28NoConvictionNoSentence]
+
+/-- The penalty cannot be imposed before or without a conviction. -/
+def regulation28PenaltyWithoutConviction : Regulation28FailureFacts :=
+  { regulation28ValidFailure with convicted := False }
+
+example : ¬ Regulation28SentenceLawful regulation28PenaltyWithoutConviction := by
+  simp [Regulation28SentenceLawful, regulation28PenaltyWithoutConviction,
+    regulation28ValidFailure]
+
 def regulation28OverlongSentence : Regulation28FailureFacts :=
   { regulation28ValidFailure with imprisonmentYears := 2 }
 
