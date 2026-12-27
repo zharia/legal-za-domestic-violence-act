@@ -3249,6 +3249,9 @@ inductive Regulation28DocumentDeliveryMode
 respondent particulars, personal attendance, hearing date/time, and the
 section 17(1)(a) charge particulars. -/
 structure Regulation28Form36Content where
+  /-- Calendar day of the hearing stated in Form 36; time/place remain
+  represented by the prescribed-form completeness proposition. -/
+  hearingDay : Nat
   identifiesCourtAndCase : Prop
   identifiesRespondent : Prop
   identifiesRespondentHomeAddress : Prop
@@ -3265,6 +3268,7 @@ structure Regulation28Form36Content where
   memberCertifiesExplanationToRespondent : Prop
 
 def Regulation28Form36ContentComplete (f : Regulation28Form36Content) : Prop :=
+  0 < f.hearingDay ∧
   f.identifiesCourtAndCase ∧
   f.identifiesRespondent ∧
   f.identifiesRespondentHomeAddress ∧
@@ -3560,6 +3564,7 @@ def Regulation28NoticeSourceEvidenceLinked
   source.prosecutorDocketFilingRecordIdentity ≠ source.clerkCopyDispatchRecordIdentity ∧
   source.prosecutorDocketFilingRecordIdentity ≠ source.duplicateNoticeRecordIdentity ∧
   source.clerkCopyDispatchRecordIdentity ≠ source.duplicateNoticeRecordIdentity ∧
+  source.hearingDay = join.notice.form36.hearingDay ∧
   source.docketFilingDay ≤ source.hearingDay ∧
   source.noticeSourceOriginRecorded ∧
   source.noticeAuthenticityAssessmentRecorded ∧
