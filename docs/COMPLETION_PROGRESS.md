@@ -10238,3 +10238,12 @@ The Act-only definition separates compensation from maintenance, preserves the s
 ## DVA section 1(1) emotional, verbal or psychological abuse — audited and accepted — 28 December 2026
 
 The Act-only module was checked against the exact collation. It preserves the six opening conduct descriptors, conduct towards the complainant, and mental/psychological harm. All eight "including" examples remain optional and non-exhaustive, with typed individual qualifiers. A negative regression rejects conduct not towards the complainant. Exact-head full CI [52182373445](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52182373445) passed at `c8714f2392f17f32ed3d5e18a5484394338316d8`.
+
+
+## DVA section 1(1) expose a child — corrected identity regressions accepted — 28 December 2026
+
+The Act-only model continues to require a DVA child (under 18), intentional causation, one of see/hear/experience-effects, a qualifying underlying DVA domestic-violence event and identity linkage to the same child and event. The fixture now defaults to matching event identities, and the proof projections use explicit decomposition. Exact-head full CI [52182894315](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52182894315) passed at `99986d92720c46d24c030f03b1525fdf24519d42`.
+
+## DVA section 1(1) functionary — integrated, verification pending — 28 December 2026
+
+Added `DVAActOnly/Functionary.lean`, integrated into the core and executable. It preserves the six named paragraph (a) classes and the paragraph (b) additional person designated under s 2A(1). The detailed evidence model reuses the DVA educator and s 2A(1) models, preserves the two separate health-care-personnel conditions (external definition plus DVA s 18B directive designation), and requires both public-health official status and employment. External classifications remain opaque. The older s 2A reporting consumer still accepts generic legacy evidence; replacing that input with the detailed model remains outstanding. Exact-head CI is pending.
