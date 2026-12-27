@@ -130,8 +130,7 @@ example : ¬ DVASection2AReportingTrigger
       riskAssessmentConducted := False
       furtherServicesProvided := False
       referralMade := False } := by
-  simp [DVASection2AReportingTrigger,DVASection1FunctionaryQualifies,
-    DVASection1ProtectedPersonQualifies,DVASection1Child]
+  decide
 
 
 end DomesticViolenceAct
