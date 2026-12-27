@@ -8,26 +8,26 @@ Nothing outside the enacted DVA corpus is included. Regulations, prescribed form
 
 ## Latest accepted increment — 27 December 2026
 
-**Latest accepted code increment:** section 1 child exposure. Exact-head run [52172524641](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52172524641) passed at code head `c2062d4a0c7d827b4a1697c90646e7193612afd9`, including whitespace validation, proof-hole scan, Lake resolution, full DVA-only Lean build and executable inventory.
+**Latest accepted code increment:** domestic-violence paragraph (i), unauthorised entry. Exact-head run [52173302218](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52173302218) passed at code head `9525024b37c868185ad802f9889dbae55e7f2d76`, including whitespace validation, proof-hole scan, Lake resolution, full DVA-only Lean build and executable inventory.
 
 ### Current formalisation coverage
 
-- **Section 1:** child and disability definitions; functionary classes and both s 2A(1) designation routes; six domestic-relationship routes; related-person routes; 16-form domestic-violence inventory; detailed physical-abuse, economic-abuse, sexual-abuse, emotional/verbal/psychological-abuse, intimidation, harassment, sexual-harassment, related-person-abuse, spiritual-abuse, damage-to-property, elder-abuse, coercive-behaviour, controlling-behaviour and child-exposure predicates.
+- **Section 1:** child and disability definitions; functionary classes and both s 2A(1) designation routes; six domestic-relationship routes; related-person routes; 16-form domestic-violence inventory; detailed physical-abuse, economic-abuse, sexual-abuse, emotional/verbal/psychological-abuse, intimidation, harassment, sexual-harassment, related-person-abuse, spiritual-abuse, damage-to-property, elder-abuse, coercive-behaviour, controlling-behaviour, child-exposure and unauthorised-entry predicates.
 - **Sections 2A and 2B:** functionary/adult reporting triggers; same-reporter residual-route exclusion; protected-person and age qualifications; social-worker/SAPS recipients; prescribed form/manner/reasons; reporting delay and risk assessment; good-faith immunity and identity confidentiality with the interests-of-justice exception.
 - **Sections 5A and 5B:** witness subpoena/warning gateways and failure routes; provider response deadline/extension, materially false affidavit, removal/disabling order and 48-hour respondent notification.
 - **Section 17:** date-free text-versioned s 17(1)(d) variants; all four s 17(1) offence classes and conviction profiles; s 17(2) composed with s 5A(3); s 17(3) composed with all four s 5B(11) predicates and identity-linked provider/employee penalties; s 17(4) composed with s 2B(4).
 - **Section 18B:** statutory issuer, consultation, Gazette publication, eight minimum topics, disciplinary coverage and Parliament-before-effect requirements. Actual directive and National Instruction content is not modelled.
 
-The 16-form inventory is not semantic completion of all forms. Physical abuse, economic abuse, sexual abuse, emotional/verbal/psychological abuse, intimidation, harassment, sexual harassment, related person abuse, spiritual abuse, damage to property, elder abuse, coercive behaviour, controlling behaviour and child exposure are the fourteen detailed constituent predicates currently completed. Two form-specific predicates remain outstanding.
+The 16-form inventory is not semantic completion of all forms. Physical abuse, economic abuse, sexual abuse, emotional/verbal/psychological abuse, intimidation, harassment, sexual harassment, related person abuse, spiritual abuse, damage to property, elder abuse, coercive behaviour, controlling behaviour, child exposure and unauthorised entry are the fifteen constituent forms currently formalised. One form-specific predicate remains outstanding: residual paragraph (j).
 
 ## Next execution target
 
-**Formalise section 1 unauthorised entry.** Child exposure has passed exact-head full CI; unauthorised entry is the next constituent form in statutory order.
+**Formalise residual domestic-violence paragraph (j).** Unauthorised entry has passed exact-head full CI; paragraph (j) is the final constituent form.
 
 ## Outstanding work, in order
 
-1. Formalise and exact-head CI-accept the DVA section 1 unauthorised-entry definition.
-2. Complete the final residual domestic-violence form predicate, retaining its statutory qualifiers and DVA-defined cross-reference.
+1. Formalise and exact-head CI-accept domestic-violence paragraph (j), preserving its own harm/reasonable-belief condition and not imposing it on paragraphs (a)–(i).
+2. Complete the DVA section 1 definitions/consumer audit, including respondent and third-party actor attribution.
 4. Complete remaining section 1 definitions (including complainant/respondent and other defined terms) and bind form evidence to the same complainant/respondent identities.
 5. Continue through the remaining DVA provisions and amendment-version traceability using only Act 116 and its amending Acts.
 6. Maintain positive, negative and boundary regressions and exact-head full CI after each substantive increment.
