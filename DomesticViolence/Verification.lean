@@ -39745,12 +39745,12 @@ example : ¬ Regulation25WarrantJoinCompliant
         warrantIdentityInPoliceBundle := 0 } } := by
   simp [Regulation25WarrantJoinCompliant, Regulation25WarrantIdentityLinked,
     Regulation25Compliant, regulation25ValidWarrantJoin,
-    regulation25ValidWarrantIssue]
+    regulation25ValidWarrantIssue, regulation25ValidForm33Content]
 
 example : Regulation25WarrantJoinCompliant regulation25ValidWarrantJoin := by
   simp [Regulation25WarrantJoinCompliant, Regulation25WarrantIdentityLinked,
     Regulation25Compliant, regulation25ValidWarrantJoin,
-    regulation25ValidWarrantIssue]
+    regulation25ValidWarrantIssue, regulation25ValidForm33Content]
 
 /-- The applicant identity carried by Form 33 must be the
 complainant identity already joined to the protection order and station
@@ -39897,7 +39897,7 @@ def regulation25WrongChosenStation : Regulation25WarrantJoin :=
 example : ¬ Regulation25WarrantJoinCompliant regulation25WrongChosenStation := by
   simp [Regulation25WarrantJoinCompliant, Regulation25WarrantIdentityLinked,
     Regulation25Compliant, regulation25WrongChosenStation,
-    regulation25ValidWarrantJoin, regulation25ValidWarrantIssue]
+    regulation25ValidWarrantJoin, regulation25ValidWarrantIssue, regulation25ValidForm33Content]
 
 def regulation25WrongWarrantInPoliceBundle : Regulation25WarrantJoin :=
   { regulation25ValidWarrantJoin with
@@ -39910,7 +39910,7 @@ example : ¬ Regulation25WarrantJoinCompliant
     regulation25WrongWarrantInPoliceBundle := by
   simp [Regulation25WarrantJoinCompliant, Regulation25WarrantIdentityLinked,
     Regulation25Compliant, regulation25WrongWarrantInPoliceBundle,
-    regulation25ValidWarrantJoin, regulation25ValidWarrantIssue]
+    regulation25ValidWarrantJoin, regulation25ValidWarrantIssue, regulation25ValidForm33Content]
 
 def regulation25NotSameDay : Regulation25WarrantJoin :=
   { regulation25ValidWarrantJoin with
@@ -39922,7 +39922,7 @@ def regulation25NotSameDay : Regulation25WarrantJoin :=
 example : ¬ Regulation25WarrantJoinCompliant regulation25NotSameDay := by
   simp [Regulation25WarrantJoinCompliant, Regulation25WarrantIdentityLinked,
     Regulation25Compliant, regulation25NotSameDay,
-    regulation25ValidWarrantJoin, regulation25ValidWarrantIssue]
+    regulation25ValidWarrantJoin, regulation25ValidWarrantIssue, regulation25ValidForm33Content]
 
 /-! Regulation 25 capture, repository upload and police submission are
 three distinct operational source records. -/
@@ -39962,7 +39962,7 @@ example : ¬ Regulation25Compliant
     regulation25HandDeliveryWithoutCertifiedOrderCopy := by
   simp [Regulation25Compliant,
     regulation25HandDeliveryWithoutCertifiedOrderCopy,
-    regulation25ValidWarrantIssue]
+    regulation25ValidWarrantIssue, regulation25ValidForm33Content]
 
 def regulation25ElectronicSubmission : Regulation25WarrantIssue :=
   { regulation25ValidWarrantIssue with
@@ -39971,7 +39971,7 @@ def regulation25ElectronicSubmission : Regulation25WarrantIssue :=
 
 example : Regulation25Compliant regulation25ElectronicSubmission := by
   simp [Regulation25Compliant, regulation25ElectronicSubmission,
-    regulation25ValidWarrantIssue]
+    regulation25ValidWarrantIssue, regulation25ValidForm33Content]
 
 
 
