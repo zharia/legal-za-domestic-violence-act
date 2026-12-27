@@ -2507,3 +2507,8 @@ Regulation 35's expanded Legal Aid Regulation 33 termination model and its sourc
 
 
 Regulation 37's commencement-event/source-instrument identity join passed exact-head full CI, including the executable model inventory, in [run 52142931181](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52142931181) and [run 52143016304](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52143016304).
+
+
+### Regulation 35 contribution classification integrity — 27 December 2026
+
+The contribution event must now identify exactly one matter type, civil or criminal. Regressions reject dual and missing classifications, preventing cross-application of the civil and criminal stopping events. Exact-head CI pending; see [the contribution source audit](source/regulation-35-contribution-period-audit-2026-12-27.md).
