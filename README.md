@@ -2352,3 +2352,8 @@ The official Form 34 heading separately provides fields for the magistrate's cou
 ### Form 34 heading regression completion — 27 December 2026
 
 Completed the heading-field regression matrix with an additional independent negative case for omission of the respondent's name from the case-heading block. The complete set now rejects applicant identity mismatch, omitted applicant name, omitted applicant ID/date-of-birth, respondent-heading identity mismatch, omitted respondent heading name, and omitted respondent heading ID/date-of-birth. These are separate from the Part A complainant/respondent particulars. The source comparison uses the Department of Justice's official Form 34 (J591) PDF, page 1, lines 16–26, and page 2, lines 55–60. Exact-head CI pending.
+
+
+### Form 34 commissioner signature — 27 December 2026
+
+A second pass over the official Form 34 (J591), page 2, identified the signature line immediately above the Justice of the Peace/Commissioner of Oaths designation. The model already required the commissioner's acknowledgement, full names, designation, appointment area and work address, but did not separately require the commissioner's signature. Added `commissionerSignatureRecorded` to `Regulation26Form34Content` and made it mandatory; both positive Form 34 fixtures now include it, and a negative regression rejects an otherwise complete certification with the commissioner's signature omitted. Official source: Department of Justice, Form 34 (J591), page 2, lines 83–93. This checks presence of the prescribed signature field, not the authenticity or legal qualification of the signatory. Exact-head CI pending.
