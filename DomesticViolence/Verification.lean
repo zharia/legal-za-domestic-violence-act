@@ -25301,6 +25301,7 @@ def regulation35ChildMeansTestDecisionGuardianMeans :
     parentOrGuardianCanAffordRepresentation := False
     parentOrGuardianFailsRefusesOrNeglects := False
     legalAidMayBeProvidedUnderRegulation22_4c := False
+    legalAidGrantedUnderRegulation22_4c := False
     recoveryProceedingsInstituted := False
     recoveryProceedingIdentity := none }
 
