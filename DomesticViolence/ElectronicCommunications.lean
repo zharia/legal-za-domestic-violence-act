@@ -1,4 +1,4 @@
-import DomesticViolence.Offences
+import DomesticViolence.Section17ECSP
 
 namespace DomesticViolenceAct
 
