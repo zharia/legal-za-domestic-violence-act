@@ -53,3 +53,10 @@ The model does not establish actual warrant grounds, actual ICMS/repository oper
 ## Source-key integrity refinement — 26 December 2026
 
 The source predicate now rejects zero-valued issued-warrant and issue-day identities even where every copy in the source packet and transaction join agrees on zero. This avoids mistaking equality for identity validity. Negative regressions cover both cases. Code head `44876378f642fb66817bddbe563e8dde4812734e`; exact-head CI `51927184980` running.
+
+
+### Regulation 25 destination-artifact provenance — 27 December 2026
+
+Extended `Regulation25WarrantSourceEvidence` so the three downstream operations identify their own concrete artifacts, not merely their record IDs and the warrant identity: the ICMS capture artifact, repository-upload artifact and police-submission artifact each have a positive artifact identity and a separately recorded identity in the corresponding operation record. The linked predicate requires each pair to agree. This is distinct from the already-modelled warrant and protection-order source artifacts and from the three distinct operation-record identities.
+
+Added negative regressions for a mismatched ICMS artifact/record, a zero repository artifact identity and a mismatched police-submission artifact/record. The positive source fixture supplies all three artifact identities. These checks establish model-level provenance joins; they do not prove that a real external system actually captured, uploaded or transmitted the stated artifact. Exact-head CI pending.
