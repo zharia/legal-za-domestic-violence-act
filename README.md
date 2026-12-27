@@ -2254,3 +2254,8 @@ The Regulation 26 source packet now records source-origin evidence separately fo
 
 
 **Verification:** Regulation 26's corrected operation/artifact provenance passed full CI at `ce9c511a677c613d73bd666f99cfe72d460ea34d` (run 52053878021); Regulation 27's document-identity/shared-packaging boundary passed full CI at `cbb6b3b7a40de4d8041c01e95a013a55b3fc8a85` (run 52054009777).
+
+
+### Regulation 26 affidavit submission-mode enforcement — 27 December 2026
+
+A review against Regulation 26(3) found that `affidavitSubmissionMode` was declared but never consumed by `Regulation26Compliant`; the model could therefore label an affidavit as hand-delivered while providing no hand-submission evidence, or claim both routes simultaneously. Added explicit `affidavitSubmittedByHand` and `affidavitSubmittedElectronically` evidence. The selected mode now requires its corresponding submission fact and rejects the opposite route. The positive electronic fixture now proves the electronic path; the base positive fixture proves hand delivery. Negative regressions reject electronic-only evidence under the hand mode and dual-route evidence under the single selected mode. This models the two permitted methods without preferring one. Statutory basis: Regulation 26(3), Gazette 48428, 14 April 2023, printed p. 281. Exact-head CI pending.
