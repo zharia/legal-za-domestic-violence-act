@@ -115,13 +115,21 @@ example : ¬ DVASection1ProtectedPersonQualifies
 external professional or public-service definition is retained as an opaque
 input; the DVA's own list and s 2A(1) designation route are explicit. -/
 
+/-- Section 2A(1): the Minister's designation must use a Gazette notice
+and identify one of the two alternative statutory classes of person. -/
+inductive DVASection2A1DesignationRoute
+  | personBelongingToClassOrCategory
+  | personEmployedByClassOrCategoryOfEntities
+  deriving DecidableEq, Repr
+
 structure DVASection2A1DesignationFacts where
-  ministerDesignatesClassOrCategory : Prop
+  ministerDesignatesPersonOrCategory : Prop
+  designationRoute : DVASection2A1DesignationRoute
   designationPublishedByNoticeInGazette : Prop
 
 def DVASection2A1DesignationValid
     (f : DVASection2A1DesignationFacts) : Prop :=
-  f.ministerDesignatesClassOrCategory ∧
+  f.ministerDesignatesPersonOrCategory ∧
     f.designationPublishedByNoticeInGazette
 
 inductive DVASection1FunctionaryEvidence
@@ -155,7 +163,7 @@ theorem dva_s1_designated_person_requires_section2a1_designation
     (designation : DVASection2A1DesignationFacts)
     (h : DVASection1FunctionaryQualifies
       (.additionalPersonDesignatedUnderSection2A1 designation)) :
-    designation.ministerDesignatesClassOrCategory ∧
+    designation.ministerDesignatesPersonOrCategory ∧
       designation.designationPublishedByNoticeInGazette := h
 
 
