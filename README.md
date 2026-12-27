@@ -2309,3 +2309,8 @@ Added a typed `Regulation25Form33Content` model and made it a mandatory part of 
 ### Form 33 party-identity binding — 27 December 2026
 
 Refined the new typed Form 33 model to carry positive applicant and respondent identities, not merely booleans asserting that identifying particulars are present. The Regulation 25 source-evidence predicate now binds the Form 33 applicant identity to the complainant identity carried through the order and station-choice record, and binds the Form 33 respondent identity to the respondent identity carried through the protection order and warrant. Added negative regressions rejecting zero/unbound applicant and respondent identities. This is an identity-continuity invariant, separate from the form's alternative identifier particulars (identity number or date of birth). Exact-head CI pending.
+
+
+### Form 33 source-packet party identity regressions — 27 December 2026
+
+Added source-link negative cases that preserve the surrounding warrant and court-record packet but substitute the applicant identity recorded in Form 33, or the respondent identity recorded in Form 33. Both are rejected by `Regulation25WarrantSourceEvidenceLinked`. These regressions specifically exercise the new direct equality between Form 33's typed applicant/respondent identity fields and the complainant/respondent identities in the source packet; they are not merely tests of the independent positive-ID guards. Exact-head CI pending.
