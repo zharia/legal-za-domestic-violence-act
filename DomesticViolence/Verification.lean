@@ -23708,6 +23708,22 @@ example : Regulation35CivilLegalAidAssessmentLinked
     regulation35InitialConsultationApplication,
     regulation35CivilLegalAidAssessment]
 
+/-- A civil merits assessment cannot be attached to an application
+classified as non-civil. -/
+example : ¬ Regulation35CivilLegalAidAssessmentLinked
+    regulation35ValidCaseScope
+    { regulation35InitialConsultationApplication with
+      proceedingIsCivilMatter := False }
+    regulation35CivilLegalAidAssessment := by
+  simp [Regulation35CivilLegalAidAssessmentLinked,
+    Regulation35CivilLegalAidAssessmentCompliant,
+    Regulation35LegalAidApplicationLinked,
+    Regulation35CaseScopeCompliant, Regulation35PersonScopeCompliant,
+    regulation35ValidCaseScope, regulation35ComplainantPerson,
+    regulation35ChildWithDisabilityPerson,
+    regulation35InitialConsultationApplication,
+    regulation35CivilLegalAidAssessment]
+
 /-- The child-best-interests exception removes the merit-report requirement
 without removing the substantive merits, enforcement or resource gates. -/
 example : Regulation35CivilLegalAidAssessmentLinked
@@ -23990,6 +24006,18 @@ example : Regulation35PartialLegalAidAssessmentLinked
     regulation35InitialConsultationApplication,
     regulation35PartialAidAssessment]
 
+/-- The civil/criminal classification in a partial-aid assessment
+must agree with the classification of the underlying application. -/
+example : ¬ Regulation35PartialLegalAidAssessmentLinked
+    { regulation35InitialConsultationApplication with
+      proceedingIsCivilMatter := False }
+    regulation35PartialAidAssessment := by
+  simp [Regulation35PartialLegalAidAssessmentLinked,
+    Regulation35PartialLegalAidAssessmentCompliant,
+    Regulation35LegalAidApplicationLinked,
+    regulation35InitialConsultationApplication,
+    regulation35PartialAidAssessment]
+
 /-- The partial-subsidy factors must be considered, but an adverse
 affordability finding is not itself an automatic disqualification. -/
 example : Regulation35PartialLegalAidAssessmentLinked
@@ -24114,6 +24142,21 @@ def regulation35LegalAidContributionSource :
 
 example : Regulation35LegalAidContributionJoinCompliant
     regulation35LegalAidContributionJoin := by
+  simp [Regulation35LegalAidContributionJoinCompliant,
+    Regulation35PartialLegalAidAssessmentCompliant,
+    Regulation35LegalAidContributionEventCompliant,
+    regulation35LegalAidContributionJoin,
+    regulation35PartialAidAssessment,
+    regulation35LegalAidContributionEvent]
+
+/-- A civil partial-aid assessment cannot be paired with a
+criminal contribution lifecycle for the same case and applicant. -/
+example : ¬ Regulation35LegalAidContributionJoinCompliant
+    { regulation35LegalAidContributionJoin with
+      contributionEvent :=
+        { regulation35LegalAidContributionEvent with
+          matterIsCivil := False
+          matterIsCriminal := True } } := by
   simp [Regulation35LegalAidContributionJoinCompliant,
     Regulation35PartialLegalAidAssessmentCompliant,
     Regulation35LegalAidContributionEventCompliant,
@@ -24898,6 +24941,36 @@ def regulation35ChildConsultationApplication :
     Regulation35LegalAidApplication :=
   { regulation35InitialConsultationApplication with
     applicantIdentity := 3502 }
+
+/-- A civil general-policy assessment cannot be switched to the
+non-civil branch while the underlying application remains civil. -/
+example : ¬ Regulation35LegalAidGeneralPolicyLinked
+    regulation35ValidCaseScope regulation35InitialConsultationApplication
+    { regulation35ComplainantGeneralPolicy with
+      proceedingIsCivilMatter := False } := by
+  simp [Regulation35LegalAidGeneralPolicyLinked,
+    Regulation35LegalAidApplicationLinked,
+    Regulation35CaseScopeCompliant, Regulation35PersonScopeCompliant,
+    regulation35ValidCaseScope, regulation35ComplainantPerson,
+    regulation35ChildWithDisabilityPerson,
+    regulation35InitialConsultationApplication,
+    regulation35ComplainantGeneralPolicy]
+
+/-- A genuinely non-civil application and matching general-policy record
+do not inherit the civil-only residence/citizenship gateway. -/
+example : Regulation35LegalAidGeneralPolicyLinked
+    regulation35ValidCaseScope
+    { regulation35InitialConsultationApplication with
+      proceedingIsCivilMatter := False }
+    { regulation35ComplainantGeneralPolicy with
+      proceedingIsCivilMatter := False } := by
+  simp [Regulation35LegalAidGeneralPolicyLinked,
+    Regulation35LegalAidApplicationLinked,
+    Regulation35CaseScopeCompliant, Regulation35PersonScopeCompliant,
+    regulation35ValidCaseScope, regulation35ComplainantPerson,
+    regulation35ChildWithDisabilityPerson,
+    regulation35InitialConsultationApplication,
+    regulation35ComplainantGeneralPolicy]
 
 example : Regulation35LegalAidGeneralPolicyLinked
     regulation35ValidCaseScope regulation35InitialConsultationApplication
