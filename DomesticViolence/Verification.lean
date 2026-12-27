@@ -20874,6 +20874,8 @@ def regulation29ValidNotificationSource : Regulation29NotificationSourceEvidence
     stationReturnRecordIdentity := 29010
     commissionerReturnRecordIdentity := 29011
     icmsCaptureRecordIdentity := 29012
+    icmsCaptureArtifactIdentity := 29013
+    icmsCaptureArtifactIdentityInRecord := 29013
     caseIdentity := 290
     caseIdentityInForm37 := 290
     caseIdentityInStationService := 290
@@ -20926,6 +20928,18 @@ def regulation29ValidNotificationSource : Regulation29NotificationSourceEvidence
     finalOrderArtifactMatchesCourtRecord := True
     stationReturnMatchesServiceAndICMS := True
     commissionerReturnMatchesServiceAndICMS := True }
+
+/-- The ICMS capture record must identify the actual capture artifact. -/
+example : ¬ Regulation29NotificationSourceEvidenceLinked
+    regulation29ValidNotification
+    { regulation29ValidNotificationSource with
+      icmsCaptureArtifactIdentityInRecord := 29014 } := by
+  simp [Regulation29NotificationSourceEvidenceLinked,
+    Regulation29Compliant, Regulation29IdentityLinked,
+    Regulation29Form37ContentComplete, Regulation29Within24Hours,
+    Regulation29RecipientServiceCompliant, Regulation32ReturnCompliant,
+    regulation29ValidNotification, regulation29ValidForm37,
+    regulation29ValidNotificationSource]
 
 /-- The Regulation 29 deadline accepts the exact 24-hour boundary. -/
 example : Regulation29Within24Hours regulation29ValidNotification := by
