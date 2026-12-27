@@ -9942,3 +9942,8 @@ Added DVAActOnly/Intimidation.lean. The four statutory paragraphs are represente
 Positive/negative regressions cover all eight routes, the common intent requirement, and the electronic-route qualifiers. Exact-head module CI 52166410166 passed. Core import and executable inventory are pending in runs 52166437026 and 52166450017.
 
 Source record: source/dva-section1-intimidation-2026-12-27.md.
+
+
+## Emotional-abuse private-information disclosure qualifier — 27 December 2026
+
+Refined the sixth emotional-abuse illustration to require disclosure or threatened disclosure to others, without complainant consent, of private information (including sexual orientation or other private information). This is separately encoded from the subject identity condition. The exact-head regression build for the refinement passed at 52166367814.
