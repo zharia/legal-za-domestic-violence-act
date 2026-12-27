@@ -2379,10 +2379,16 @@ and the commissioner's oath/affirmation certification. -/
 structure Regulation26Form34Content where
   caseIdentity : Nat
   courtIdentity : Nat
+  applicantIdentity : Nat
   complainantIdentity : Nat
   deponentIdentity : Nat
   protectionOrderIdentity : Nat
+  respondentHeadingIdentity : Nat
   respondentIdentity : Nat
+  applicantNameRecorded : Prop
+  applicantIdOrDateOfBirthRecorded : Prop
+  respondentHeadingNameRecorded : Prop
+  respondentHeadingIdOrDateOfBirthRecorded : Prop
   identifiesCourtDistrict : Prop
   identifiesCourtSittingPlace : Prop
   recordsApplicationNumber : Prop
@@ -2428,7 +2434,15 @@ def Regulation26Form34ContentCompliant
     (f : Regulation26Form34Content) : Prop :=
   0 < f.caseIdentity ∧
   0 < f.courtIdentity ∧
+  0 < f.applicantIdentity ∧
+  f.applicantIdentity = f.complainantIdentity ∧
   0 < f.complainantIdentity ∧
+  f.applicantNameRecorded ∧
+  f.applicantIdOrDateOfBirthRecorded ∧
+  0 < f.respondentHeadingIdentity ∧
+  f.respondentHeadingIdentity = f.respondentIdentity ∧
+  f.respondentHeadingNameRecorded ∧
+  f.respondentHeadingIdOrDateOfBirthRecorded ∧
   f.deponentIdentity = f.complainantIdentity ∧
   0 < f.deponentIdentity ∧
   0 < f.protectionOrderIdentity ∧
