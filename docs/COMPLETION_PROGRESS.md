@@ -8941,3 +8941,8 @@ A further actor-qualification gap was found in the newly typed expiry-report ide
 
 
 **Proof correction / CI audit:** the first typed-qualification regressions left `IsDvaSAPSMember` opaque to `simp`, so two concrete proofs remained unsolved. The formalisation build caught this before acceptance. The regressions now explicitly unfold the canonical definition; the failed intermediate run 52029955584 remains in Actions history. Corrected exact-head verification is pending in run 52030550387, which has passed the pinned Lean build and is currently executing the model inventory; no green status is claimed for this correction until the executable inventory completes.
+
+
+### Regulation 26 — Form 34 deponent identity — 27 December 2026
+
+Added a distinct deponent identity to `Regulation26Form34ContentCompliant` and require it to equal the complainant identity. This follows Form 34 Part A's explicit instruction that the affidavit is completed by the complainant. Added a negative regression for a substituted deponent. The source audit and completion ledger now record the distinction and the boundary between internal identity consistency and external authentication. Exact-head CI pending.
