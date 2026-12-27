@@ -25217,10 +25217,35 @@ def regulation35ValidMeansTestDiscretion :
     Regulation35MeansTestDiscretion :=
   { caseIdentity := 3500
     applicantIdentity := 3501
+    meansTestAssessmentIdentity := 35620
     grossMonthlyIncomeExcess := 2000
     netAssetsExcess := 50000
     discretionExercised := True
     fullySubsidizedLegalAidAuthorized := True }
+
+def regulation35ValidMeansTestDiscretionSource :
+    Regulation35MeansTestDiscretionSourceEvidence :=
+  { evidenceIdentity := 35630
+    meansTestAssessmentIdentity := 35620
+    caseIdentity := 3500
+    applicantIdentity := 3501
+    grossIncomeCalculationArtifactIdentity := 35621
+    netAssetsCalculationArtifactIdentity := 35622
+    grossMonthlyIncomeExcess := 2000
+    netAssetsExcess := 50000
+    sourceLocator := "Legal Aid Regulation 30 means-test calculation record"
+    sourceOriginRecorded := True
+    authenticityAssessed := True }
+
+example : Regulation35MeansTestDiscretionLinked
+    regulation35ComplainantMeansTest
+    regulation35ValidMeansTestDiscretion
+    regulation35ValidMeansTestDiscretionSource := by
+  simp [Regulation35MeansTestDiscretionLinked,
+    Regulation35MeansTestDiscretionCompliant,
+    regulation35ComplainantMeansTest,
+    regulation35ValidMeansTestDiscretion,
+    regulation35ValidMeansTestDiscretionSource]
 
 example : Regulation35MeansTestDiscretionCompliant
     regulation35ValidMeansTestDiscretion := by
