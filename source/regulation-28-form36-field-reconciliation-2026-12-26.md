@@ -31,3 +31,7 @@ The Form 36/docket/duplicate-notice identity predicate now requires positive cas
 ### Exact-head CI acceptance — 26 December 2026
 
 The Form 36 identity and zero-sentinel regressions passed the pinned Lean build and executable model inventory in [run 51998406451](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51998406451), code head `f8c45f10ae81a3c8a7843fc4ec0b34dea13df5f0`).
+
+### Form 36 clerk-copy dispatch artifact continuity — 27 December 2026
+
+The source packet previously identified a distinct clerk-copy dispatch record and joined the notice identity to the clerk-copy identity, but did not identify the actual document and artifact carried by that dispatch. Added positive clerk-copy document and artifact identities. The dispatched document must be the same Form 36 notice document; the dispatch artifact must match its own dispatch-record identity, and a recorded artifact-match assertion is required. The copy artifact is not required to be identical to the original notice artifact: the model permits a distinct copy artifact while preserving document identity. Negative regressions reject a substituted dispatched artifact and a substituted document identity.
