@@ -19957,10 +19957,16 @@ example :
 def regulation26ValidForm34Content : Regulation26Form34Content :=
   { caseIdentity := 2600
     courtIdentity := 2603
+    applicantIdentity := 100
     complainantIdentity := 100
     deponentIdentity := 100
     protectionOrderIdentity := 260
+    respondentHeadingIdentity := 101
     respondentIdentity := 101
+    applicantNameRecorded := True
+    applicantIdOrDateOfBirthRecorded := True
+    respondentHeadingNameRecorded := True
+    respondentHeadingIdOrDateOfBirthRecorded := True
     identifiesCourtDistrict := True
     identifiesCourtSittingPlace := True
     recordsApplicationNumber := True
@@ -20001,6 +20007,34 @@ def regulation26ValidForm34Content : Regulation26Form34Content :=
     commissionerDesignationRecorded := True
     commissionerAppointmentAreaRecorded := True
     commissionerBusinessAddressRecorded := True }
+
+/-- The Form 34 heading applicant must be the complainant who
+completes Part A; a separate applicant identity cannot be substituted. -/
+example : ¬ Regulation26Form34ContentCompliant
+    { regulation26ValidForm34Content with applicantIdentity := 102 } := by
+  simp [Regulation26Form34ContentCompliant, regulation26ValidForm34Content]
+
+/-- Form 34's applicant heading must contain a name and an ID number or
+date of birth, independently of the complainant particulars below. -/
+example : ¬ Regulation26Form34ContentCompliant
+    { regulation26ValidForm34Content with applicantNameRecorded := False } := by
+  simp [Regulation26Form34ContentCompliant, regulation26ValidForm34Content]
+
+example : ¬ Regulation26Form34ContentCompliant
+    { regulation26ValidForm34Content with
+      applicantIdOrDateOfBirthRecorded := False } := by
+  simp [Regulation26Form34ContentCompliant, regulation26ValidForm34Content]
+
+/-- The respondent heading identity and particulars must agree with the
+respondent particulars in Part A. -/
+example : ¬ Regulation26Form34ContentCompliant
+    { regulation26ValidForm34Content with respondentHeadingIdentity := 103 } := by
+  simp [Regulation26Form34ContentCompliant, regulation26ValidForm34Content]
+
+example : ¬ Regulation26Form34ContentCompliant
+    { regulation26ValidForm34Content with
+      respondentHeadingIdOrDateOfBirthRecorded := False } := by
+  simp [Regulation26Form34ContentCompliant, regulation26ValidForm34Content]
 
 /-- Form 34 must identify the magistrate's court district. -/
 example : ¬ Regulation26Form34ContentCompliant
