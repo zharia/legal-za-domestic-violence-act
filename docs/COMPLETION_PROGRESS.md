@@ -9892,3 +9892,10 @@ The section 1 economic-abuse module is now fully represented across its four sta
 Exact-head full CI 52164865994 passed at commit 1a4d2b618bffed7dc7725abb150aeec3a2ad2b27, including the DVAActOnly library, DomesticViolenceActCore and executable inventory. This accepted head also includes the section 2A procedure/protection refinements and section 18B statutory model. Subsequent core declaration rename commit e29144daf1312693fd3c3c0854fe22560f8d901c is queued for exact-head verification.
 
 Source record: source/dva-section1-economic-abuse-2026-12-27.md. Section 18B source traceability: source/dva-section18b-statutory-directive-requirements-2026-12-27.md.
+
+
+## DVA section 1 sexual abuse — 27 December 2026
+
+Added DVAActOnly/SexualAbuse.lean and imported it into DomesticViolenceActCore. The DVA definition is represented by four independent routes: conduct that abuses, humiliates, degrades or otherwise violates the complainant's sexual integrity. The model expressly preserves the DVA's rule that qualification is independent of whether the conduct constitutes a sexual offence under the externally referenced Sexual Offences Act. That external classification remains an opaque input and is not a condition of the DVA predicate; no external Act provisions are imported.
+
+Regressions cover each of the four effect routes, conduct that has none of the four effects despite an external sexual-offence classification, and the independence theorem showing that toggling the external classification does not change qualification. The core and executable inventories expose the four effect routes. Source record: source/dva-section1-sexual-abuse-2026-12-27.md. Exact-head CI pending.
