@@ -6,6 +6,8 @@ package «domestic-violence-act-formalisation» where
 
 lean_lib DomesticViolence
 
+lean_lib DVAActOnly
+
 lean_lib DomesticViolenceActCore
 
 lean_exe dvaFormalisation where
