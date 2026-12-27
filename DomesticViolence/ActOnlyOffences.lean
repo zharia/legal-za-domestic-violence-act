@@ -1,0 +1,119 @@
+import DomesticViolence.Section17ECSP
+
+namespace DomesticViolenceAct
+
+/-!
+# Act-only section 17 offence text
+
+This module represents the enacted text variants of DVA s 17(1)(d) without
+assigning commencement dates. The original Act and Act 14 of 2021 state the
+affidavit route. Act 15 of 2023 s 19 substitutes paragraph (d) to add the
+declaration alternative. Act 15 s 35(2) does not state a commencement rule
+for s 19, so the text variants are not converted into dated operative periods.
+-/ 
+
+inductive DVASection17ParagraphDTextVersion
+  | originalAct116
+  | act14Of2021Section22
+  | act15Of2023Section19
+  deriving DecidableEq, Repr
+
+structure DVASection17ParagraphDFacts where
+  affidavitReferredToInSection8_4_a : Prop
+  declarationRelatingToApplicationContemplatedInAct : Prop
+  statementFalseInMaterialRespect : Prop
+  statementMadeWilfully : Prop
+
+/-- Textual offence condition for the original and Act 14 paragraph (d):
+the false statement is in the s 8(4)(a) affidavit. -/
+def DVASection17ParagraphDAffidavitTextSatisfied
+    (f : DVASection17ParagraphDFacts) : Prop :=
+  f.affidavitReferredToInSection8_4_a ∧
+    f.statementFalseInMaterialRespect ∧
+    f.statementMadeWilfully
+
+/-- Textual offence condition for the paragraph (d) substituted by Act 15
+of 2023 s 19: either the s 8(4)(a) affidavit or a declaration relating to
+an application contemplated in the DVA, together with material falsity
+and wilfulness. -/
+def DVASection17ParagraphDAct15TextSatisfied
+    (f : DVASection17ParagraphDFacts) : Prop :=
+  (f.affidavitReferredToInSection8_4_a ∨
+    f.declarationRelatingToApplicationContemplatedInAct) ∧
+    f.statementFalseInMaterialRespect ∧
+    f.statementMadeWilfully
+
+def DVASection17ParagraphDTextSatisfied
+    (version : DVASection17ParagraphDTextVersion)
+    (f : DVASection17ParagraphDFacts) : Prop :=
+  match version with
+  | .originalAct116 => DVASection17ParagraphDAffidavitTextSatisfied f
+  | .act14Of2021Section22 => DVASection17ParagraphDAffidavitTextSatisfied f
+  | .act15Of2023Section19 => DVASection17ParagraphDAct15TextSatisfied f
+
+theorem dva_s17_original_text_requires_s8_4_a_affidavit
+    (f : DVASection17ParagraphDFacts)
+    (h : DVASection17ParagraphDTextSatisfied .originalAct116 f) :
+    f.affidavitReferredToInSection8_4_a := h.1
+
+theorem dva_s17_act14_text_requires_s8_4_a_affidavit
+    (f : DVASection17ParagraphDFacts)
+    (h : DVASection17ParagraphDTextSatisfied .act14Of2021Section22 f) :
+    f.affidavitReferredToInSection8_4_a := h.1
+
+theorem dva_s17_act15_text_accepts_declaration_alternative
+    (f : DVASection17ParagraphDFacts)
+    (hDeclaration : f.declarationRelatingToApplicationContemplatedInAct)
+    (hFalse : f.statementFalseInMaterialRespect)
+    (hWilful : f.statementMadeWilfully) :
+    DVASection17ParagraphDTextSatisfied .act15Of2023Section19 f :=
+  ⟨Or.inr hDeclaration,hFalse,hWilful⟩
+
+theorem dva_s17_act15_text_keeps_materiality_and_wilfulness_cumulative
+    (f : DVASection17ParagraphDFacts)
+    (h : DVASection17ParagraphDTextSatisfied .act15Of2023Section19 f) :
+    f.statementFalseInMaterialRespect ∧ f.statementMadeWilfully :=
+  ⟨h.2.1,h.2.2⟩
+
+theorem dva_s17_affidavit_route_retained_by_act15_text
+    (f : DVASection17ParagraphDFacts)
+    (hAffidavit : f.affidavitReferredToInSection8_4_a)
+    (hFalse : f.statementFalseInMaterialRespect)
+    (hWilful : f.statementMadeWilfully) :
+    DVASection17ParagraphDTextSatisfied .act15Of2023Section19 f :=
+  ⟨Or.inl hAffidavit,hFalse,hWilful⟩
+
+/-- The four failure routes referenced by s 17(3) and s 5B(11). -/
+theorem dva_s17_3_has_four_ecsp_failure_routes :
+    ([ Section17ECSPFailure.failureToProvideRequiredInformationInTime
+     , .materiallyFalseAffidavitStatement
+     , .failureToComplyWithRemovalOrDisablingOrder
+     , .failureToNotifyRespondentWithin48Hours
+     ] : List Section17ECSPFailure).length = 4 := by decide
+
+structure DVASection17ECSPPenalty where
+  maximumFineRand : Option Nat
+  maximumImprisonmentMonths : Option Nat
+  fineMayBeImposed : Bool
+  imprisonmentMayBeImposed : Bool
+  bothMayBeImposed : Bool
+  deriving DecidableEq, Repr
+
+/-- Actor-specific penalty text in DVA s 17(3). -/
+def DVASection17_3PenaltyForActor :
+    Section17ECSPActor → DVASection17ECSPPenalty
+  | .serviceProvider => ⟨some 10000,none,true,false,false⟩
+  | .employee => ⟨none,some 6,true,true,true⟩
+
+theorem dva_s17_3_service_provider_fine_ceiling :
+    (DVASection17_3PenaltyForActor .serviceProvider).maximumFineRand =
+      some 10000 := rfl
+
+theorem dva_s17_3_employee_imprisonment_ceiling :
+    (DVASection17_3PenaltyForActor .employee).maximumImprisonmentMonths =
+      some 6 := rfl
+
+theorem dva_s17_3_employee_fine_ceiling_unspecified :
+    (DVASection17_3PenaltyForActor .employee).maximumFineRand = none := rfl
+
+end DomesticViolenceAct
