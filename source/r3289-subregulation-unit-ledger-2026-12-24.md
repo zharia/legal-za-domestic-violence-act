@@ -407,3 +407,8 @@ The Form 36 clerk-copy document/artifact continuity change passed the pinned Lea
 ### Regulation 29 notification/return authenticity assessments — 27 December 2026
 
 The provenance predicate previously required source-origin assertions for the two recipient-specific notification artifacts and their two distinct service returns, but did not require separate authenticity assessments for those four records. Added four explicit authenticity-assessment propositions: station-commander notification, National Commissioner notification, station return and National Commissioner return. Each is independently required by `Regulation29NotificationSourceEvidenceLinked`. Four negative regressions reject omission of each assessment. This is a documentary-review requirement; it does not itself authenticate external records or prove that either recipient was actually served.
+
+
+### Form 38 typed identity continuity — 27 December 2026
+
+The Form 38 content record now carries positive identities for the case, applicant, respondent and existing protection order. The application predicate binds those four values to the application identity link; the latter continues to enforce whether the applicant is the complainant or respondent and who the other party is. This removes the previous gap where Form 38 had only generic “identifies applicant/respondent/order” propositions while the actual identifiers lived solely in a parallel identity record. Negative regressions reject a substituted applicant and a substituted underlying protection order. The model verifies identity consistency, not the merits or legal sufficiency of the variation/set-aside application.
