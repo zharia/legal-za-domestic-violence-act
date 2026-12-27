@@ -10,21 +10,25 @@ No other statute, regulation, prescribed form, directive, National Instruction, 
 
 The active Lake build is limited to `DVAActOnly` and `DomesticViolenceActCore`. The mixed-scope legacy `DomesticViolence` library is excluded from the active build and completion denominator. Continue directly on `main`; do not create branches or pull requests without explicit authorisation.
 
-### Latest accepted increment — section 1 economic abuse, sections 2A and 18B
+### Latest accepted increment — section 1 intimidation
 
-Section 1 economic abuse now has four distinct predicates: deprivation of resources, unauthorised disposal, unauthorised use of financial resources, and coercion concerning assets/income or financial management. The resource examples and open-ended statutory wording are preserved. Section 2A now includes the two Ministerial designation routes, the prescribed report procedure and permitted recipients, same-report/same-reporter identity links, and section 2A(3) protection. Section 18B models the DVA's own issuance, consultation, Gazette, minimum-content, disciplinary-coverage and Parliament-before-effect requirements; no external directive text is imported.
+Section 1 intimidation now represents all four statutory paragraphs and eight concrete routes, both electronic-threat methods, both lawful compelled-choice alternatives, the common intent condition, and evidence that the complainant has the lawful entitlement corresponding to the selected choice. A negative regression rejects an otherwise complete route where that entitlement is absent.
 
-**Accepted verification:** [Full CI 52164865994](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52164865994) passed at code head `1a4d2b618bffed7dc7725abb150aeec3a2ad2b27`, including full Lean build and executable inventory.
+**Accepted verification:** exact-head full CI [52168003388](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52168003388) passed at code head `16da065cebc7519fa2ab30d4fda5a6d2de2e1b5c`, including full Lean build and executable inventory.
 
 ### Current statutory coverage
 
-- **Section 1:** child and disability definitions; functionary classes and the two s 2A(1) designation routes; six domestic-relationship routes; related-person routes; the 16-form domestic-violence inventory; detailed physical-abuse, economic-abuse, sexual-abuse and emotional/verbal/psychological-abuse predicates.
+- **Section 1:** child and disability definitions; functionary classes and the two s 2A(1) designation routes; six domestic-relationship routes; related-person routes; the 16-form domestic-violence inventory; detailed physical-abuse, economic-abuse, sexual-abuse, emotional/verbal/psychological-abuse and intimidation predicates. The harassment model is in core-integration verification.
 - **Sections 2A and 2B:** functionary/adult reporting triggers; same-reporter residual-route exclusion; protected-person and age qualifications; social-worker/SAPS recipient routes; report form/manner/reasons and delay requirements; risk assessment; good-faith immunity and identity confidentiality with the interests-of-justice exception.
 - **Sections 5A and 5B:** witness subpoena/warning gateways and failure routes; provider response deadline/extension, materially false affidavit, removal/disabling order and 48-hour respondent notification.
 - **Section 17:** text-versioned s 17(1)(d) variants without invented commencement dates; all four s 17(1) offence classes and conviction profiles; s 17(2) composed with s 5A(3); s 17(3) composed with all four s 5B(11) predicates and identity-linked provider/employee penalties; s 17(4) composed with s 2B(4).
 - **Section 18B:** statutory issuer, consultation, Gazette publication, eight minimum content topics, disciplinary coverage and Parliament-before-effect requirements. The content of directives and National Instructions is not modelled.
 
-The 16-form inventory is not a claim that all 16 constituent tests are complete. Physical abuse, economic abuse, sexual abuse and emotional/verbal/psychological abuse are the four detailed constituent predicates accepted in the core; the intimidation module has passed its module build and is awaiting core-integration CI. Eleven further form-specific predicates remain after intimidation is integrated.
+The 16-form inventory is not a claim that all 16 constituent tests are complete. Physical abuse, economic abuse, sexual abuse, emotional/verbal/psychological abuse and intimidation are the five detailed constituent predicates accepted in the core. Eleven further form-specific predicates remain; harassment is the next module in integration verification.
+
+## Current execution target
+
+Complete the DVA-only harassment integration and exact-head executable inventory. The standalone module build passed; core integration has been corrected after two proof/build failures, and the latest exact-head run is pending. Once accepted, the next section 1 form in statutory order is sexual harassment. The paragraph (a) belief-clause ambiguity remains explicitly recorded under U-078.
 
 ## Verification state
 
