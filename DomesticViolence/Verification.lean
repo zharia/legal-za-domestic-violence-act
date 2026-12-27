@@ -39750,6 +39750,33 @@ example : Regulation25WarrantJoinCompliant regulation25ValidWarrantJoin := by
     Regulation25Compliant, regulation25ValidWarrantJoin,
     regulation25ValidWarrantIssue]
 
+/-- The applicant identity carried by Form 33 must be the
+complainant identity already joined to the protection order and station
+choice. -/
+example : ¬ Regulation25WarrantJoinCompliant
+    { regulation25ValidWarrantJoin with
+      identityLink := {
+        regulation25ValidWarrantJoin.identityLink with
+        complainantIdentityInForm33 := 999
+      } } := by
+  simp [Regulation25WarrantJoinCompliant, Regulation25WarrantIdentityLinked,
+    Regulation25Compliant, Regulation25Form33ContentComplete,
+    regulation25ValidWarrantJoin, regulation25ValidWarrantIssue,
+    regulation25ValidForm33Content]
+
+/-- The respondent identity carried by Form 33 must be the same
+respondent identified in the protection order and warrant. -/
+example : ¬ Regulation25WarrantJoinCompliant
+    { regulation25ValidWarrantJoin with
+      identityLink := {
+        regulation25ValidWarrantJoin.identityLink with
+        respondentIdentityInForm33 := 999
+      } } := by
+  simp [Regulation25WarrantJoinCompliant, Regulation25WarrantIdentityLinked,
+    Regulation25Compliant, Regulation25Form33ContentComplete,
+    regulation25ValidWarrantJoin, regulation25ValidWarrantIssue,
+    regulation25ValidForm33Content]
+
 /-- Form 33 must retain the statutory suspension condition; a
 warrant that omits the breach condition is not a complete prescribed form. -/
 example : ¬ Regulation25Form33ContentComplete
