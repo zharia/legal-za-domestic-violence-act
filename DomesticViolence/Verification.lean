@@ -37732,6 +37732,7 @@ example : ¬ Regulation26FurtherWarrantJoinCompliant
 
 def regulation27ValidForm35Content : Regulation27Form35Content :=
   { complainantIdentity := 100
+    deponentIdentity := 100
     respondentIdentity := 200
     protectionOrderIdentity := 270
     breachedTermIdentity := 272
@@ -37805,6 +37806,13 @@ def regulation27ValidPaperBreach : Regulation27BreachAffidavit :=
     electronicCopiesNeedNotBeCertified := False }
 
 example : Regulation27Form35ContentCompliant regulation27ValidForm35Content := by
+  simp [Regulation27Form35ContentCompliant, regulation27ValidForm35Content]
+
+/-- Form 35 Part A is completed by the complainant; a substituted
+deponent identity is rejected even if the complainant's particulars are
+otherwise complete. -/
+example : ¬ Regulation27Form35ContentCompliant
+    { regulation27ValidForm35Content with deponentIdentity := 101 } := by
   simp [Regulation27Form35ContentCompliant, regulation27ValidForm35Content]
 
 example : ¬ Regulation27Form35ContentCompliant
