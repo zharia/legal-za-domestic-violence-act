@@ -9169,3 +9169,10 @@ Positive fixture updated. Negative regressions reject a mismatched repository-ca
 The Form 35 source packet already identified four separate artifact roles: the complainant's affidavit, the protection-order copy, the original warrant and the police receipt. The linked predicate now explicitly requires these four positive artifact identities to be pairwise distinct. This prevents a source packet from satisfying each role by relabelling one physical/electronic artifact as several different documents, even if the duplicated record fields are changed to agree.
 
 Added a negative regression that substitutes the protection-order artifact identity for the affidavit artifact in both the affidavit and police-receipt references; the source predicate rejects the collapsed packet. Existing paper/electronic bundle requirements, document identity joins, police-receipt provenance and party/breach identity continuity remain unchanged. The model checks documentary identity separation, not the truth of the underlying alleged breach. Code commit `33d9ab3467653242009620b9efa193bae3155c36`; verification commit `d18a917a297b97276d7cceb41fb9a32e35f843a2`. Exact-head CI pending.
+
+
+## 27 December 2026 — Regulation 26 and 27 provenance refinements verified
+
+Regulation 26 now requires separate artifact identities for repository capture, relevant-information capture, police submission and complainant notification, each matched to its operation record and distinct from the other three. Exact-head CI passed at `ad0f17556ce6deb499a81c756486130c41f9bbb3` (run 52052643839).
+
+Regulation 27 now requires distinct artifacts for the Form 35 affidavit, protection-order copy, original warrant and police receipt. Exact-head CI passed at `d18a917a297b97276d7cceb41fb9a32e35f843a2` (run 52053171234); its semantics commit also passed (run 52053130936).
