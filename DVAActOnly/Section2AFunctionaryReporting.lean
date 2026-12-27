@@ -235,7 +235,7 @@ example : DVASection2AReportingTrigger
       furtherServicesProvided := False
       referralMade := False } := by
   simp [DVASection2AReportingTrigger, DVASection2ACompliant,
-    DVASection1FunctionaryDetailedQualifies, functionaryMedical,
+    DVASection1FunctionaryDetailedQualifies,DVASection1MedicalPractitionerQualifies, functionaryMedical,
     functionarySocialWorker, functionaryDesignated,
     DVASection2A1DesignationValid, DVASection1ProtectedPersonQualifies,
     DVASection1Child, DVASection1DisabilityQualifies]
@@ -255,7 +255,7 @@ example : DVASection2ACompliant
       furtherServicesProvided := False
       referralMade := False } := by
   simp [DVASection2AReportingTrigger, DVASection2ACompliant,
-    DVASection1FunctionaryDetailedQualifies, functionaryMedical,
+    DVASection1FunctionaryDetailedQualifies,DVASection1MedicalPractitionerQualifies, functionaryMedical,
     functionarySocialWorker, functionaryDesignated,
     DVASection2A1DesignationValid, DVASection1ProtectedPersonQualifies,
     DVASection1Child, DVASection1DisabilityQualifies]
@@ -272,7 +272,7 @@ example : ¬ DVASection2AReportingTrigger
       furtherServicesProvided := False
       referralMade := False } := by
   simp [DVASection2AReportingTrigger, DVASection2ACompliant,
-    DVASection1FunctionaryDetailedQualifies, functionaryMedical,
+    DVASection1FunctionaryDetailedQualifies,DVASection1MedicalPractitionerQualifies, functionaryMedical,
     functionarySocialWorker, functionaryDesignated,
     DVASection2A1DesignationValid, DVASection1ProtectedPersonQualifies,
     DVASection1Child, DVASection1DisabilityQualifies]
@@ -291,7 +291,7 @@ example : ¬ DVASection2AReportingTrigger
       furtherServicesProvided := False
       referralMade := False } := by
   simp [DVASection2AReportingTrigger, DVASection2ACompliant,
-    DVASection1FunctionaryDetailedQualifies, functionaryMedical,
+    DVASection1FunctionaryDetailedQualifies,DVASection1MedicalPractitionerQualifies, functionaryMedical,
     functionarySocialWorker, functionaryDesignated,
     DVASection2A1DesignationValid, DVASection1ProtectedPersonQualifies,
     DVASection1Child, DVASection1DisabilityQualifies]
@@ -312,7 +312,7 @@ example : DVASection2AReportingTrigger
       furtherServicesProvided := False
       referralMade := False } := by
   simp [DVASection2AReportingTrigger, DVASection2ACompliant,
-    DVASection1FunctionaryDetailedQualifies, functionaryMedical,
+    DVASection1FunctionaryDetailedQualifies,DVASection1MedicalPractitionerQualifies, functionaryMedical,
     functionarySocialWorker, functionaryDesignated,
     DVASection2A1DesignationValid, DVASection1ProtectedPersonQualifies,
     DVASection1Child, DVASection1DisabilityQualifies]
@@ -332,7 +332,7 @@ example : ¬ DVASection2AReportingTrigger
       furtherServicesProvided := False
       referralMade := False } := by
   simp [DVASection2AReportingTrigger, DVASection2ACompliant,
-    DVASection1FunctionaryDetailedQualifies, functionaryMedical,
+    DVASection1FunctionaryDetailedQualifies,DVASection1MedicalPractitionerQualifies, functionaryMedical,
     functionarySocialWorker, functionaryDesignated,
     DVASection2A1DesignationValid, DVASection1ProtectedPersonQualifies,
     DVASection1Child, DVASection1DisabilityQualifies]
@@ -352,7 +352,7 @@ example : ¬ DVASection2AReportingTrigger
       furtherServicesProvided := False
       referralMade := False } := by
   simp [DVASection2AReportingTrigger, DVASection2ACompliant,
-    DVASection1FunctionaryDetailedQualifies, functionaryMedical,
+    DVASection1FunctionaryDetailedQualifies,DVASection1MedicalPractitionerQualifies, functionaryMedical,
     functionarySocialWorker, functionaryDesignated,
     DVASection2A1DesignationValid, DVASection1ProtectedPersonQualifies,
     DVASection1Child, DVASection1DisabilityQualifies]
@@ -427,7 +427,7 @@ example : ¬ DVASection2AReportingTrigger
       riskAssessmentConducted := False
       furtherServicesProvided := False
       referralMade := False } := by
-  simp [DVASection2AReportingTrigger, DVASection1FunctionaryDetailedQualifies,
+  simp [DVASection2AReportingTrigger, DVASection1FunctionaryDetailedQualifies,DVASection1MedicalPractitionerQualifies,
     functionaryMedical, DVASection1ProtectedPersonQualifies, DVASection1Child]
 
 end DomesticViolenceAct
