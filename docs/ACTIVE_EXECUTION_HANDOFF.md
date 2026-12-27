@@ -1,3 +1,13 @@
+## Current execution state — 27 December 2026
+
+**Primary scope:** formalise the Domestic Violence Act 116 of 1998 itself. Legal Aid Regulations/Manual material is a separately attributed external dependency and does not count as DVA text or DVA completion. Preserve it without allowing it to displace the DVA statutory backlog.
+
+**Latest DVA code head:** `d70bcc009274d6ef2ee165bc6a89c6dd8c676338`. Sections 1(2)(a)–(b) now compose the third-party remedy with the six-route, same-actor/same-complainant outsider definition and require the concurrent s 4 application to be for the same complainant and made simultaneously. Source note: `source/section-1-third-party-remedy-and-concurrent-application.md`.
+
+**Verification:** exact-head run [52155708593](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52155708593) passed whitespace, proof-hole scan, Lake resolution and the full Lean build. Executable inventory failed in two Regulation 35 Legal Aid child-decision examples at Verification.lean lines 25486 and 25520. No failures were reported in the section 1(2)(a)–(b) examples. Do not claim full CI acceptance. The Legal Aid fixtures remain separate and are not being expanded or repaired as part of this DVA task.
+
+**Next DVA work:** continue A5 section 1 definition-to-operative-use reconciliation, then source-first A1/A2/A3 gaps and B2 element/cross-reference coverage. Reuse accepted capture links for ss 4, 4A, 5 and 6; U-082 now concerns only document-universe/provenance/real-world repository-directive evidence, not missing model links. Continue directly on `main`; no branches or PRs.
+
 ## Current execution state — 25 December 2026 (refreshed)
 
 - **CPA s 60(11B)(a)–(d):** complete disclosure/procedural-consequence model accepted at exact-head full CI [51806632489](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51806632489).
