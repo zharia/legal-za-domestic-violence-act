@@ -972,7 +972,9 @@ structure Section4AExpiryReportIdentityEvidence where
   clerkIdentity : Nat
   clerkIdentityInFilingRecord : Nat
   delegationIdentity : Option Nat
+  delegationIdentityInDelegationRecord : Option Nat
   delegationArtifactIdentity : Option Nat
+  delegationArtifactIdentityInDelegationRecord : Option Nat
   delegateSapsQualification : Option SAPSMemberQualification
   delegateUnderStationCommand : Prop
   writtenDelegationRecorded : Prop
@@ -1010,7 +1012,9 @@ def Section4AExpiryReportIdentityEvidenceLinked
        e.submitterIdentity = e.stationCommanderIdentity ∧
        e.stationCommanderIdentityInDelegationRecord = e.stationCommanderIdentity ∧
        e.delegationIdentity = none ∧
+       e.delegationIdentityInDelegationRecord = none ∧
        e.delegationArtifactIdentity = none ∧
+       e.delegationArtifactIdentityInDelegationRecord = none ∧
        e.delegateIdentityInDelegationRecord = none ∧
        e.delegateSapsQualification = none ∧
        ¬ e.delegateUnderStationCommand ∧
@@ -1019,8 +1023,12 @@ def Section4AExpiryReportIdentityEvidenceLinked
    | .stationCommanderDelegate =>
        e.submitterIdentity ≠ e.stationCommanderIdentity ∧
        e.stationCommanderIdentityInDelegationRecord = e.stationCommanderIdentity ∧
-       (∃ delegation, e.delegationIdentity = some delegation ∧ 0 < delegation) ∧
-       (∃ artifact, e.delegationArtifactIdentity = some artifact ∧ 0 < artifact) ∧
+       (∃ delegation, e.delegationIdentity = some delegation ∧
+         0 < delegation ∧
+         e.delegationIdentityInDelegationRecord = some delegation) ∧
+       (∃ artifact, e.delegationArtifactIdentity = some artifact ∧
+         0 < artifact ∧
+         e.delegationArtifactIdentityInDelegationRecord = some artifact) ∧
        (∃ delegate, e.delegateIdentityInDelegationRecord = some delegate ∧
          delegate = e.submitterIdentity ∧ 0 < delegate) ∧
        (∃ qualification, e.delegateSapsQualification = some qualification ∧
