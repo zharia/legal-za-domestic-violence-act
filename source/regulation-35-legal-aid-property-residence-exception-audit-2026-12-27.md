@@ -22,15 +22,16 @@ The ordinary route remains unchanged: a property-owning applicant who resides in
 
 ## Regressions
 
-Positive coverage accepts a property-owning applicant who does not reside in the property where the contrary decision is identified and source-recorded. Negative regressions reject:
+Positive coverage accepts both the ordinary route (the applicant resides in an owned property, with no exception invoked) and a non-resident property owner with a source-recorded contrary decision. Negative regressions reject:
 - an exception with no decision identity;
 - an exception not made by Legal Aid South Africa; and
-- an exception with no source locator.
+- an exception with no source locator; and
+- a non-resident property owner who has no exception decision.
 
 ## Verification
 
 Semantics commit: `fc95c4cad73c91ae66f1cc18ff65af61bbb266ec`.  
-Fixture commit: `4d47f45e5279c59ea808ef922af58ea41652c0d2`.  
-Regression commit: `1342ba2516d7e6a9f5f0c5184aaedf485046692d`.
+Fixture commits: `4d47f45e5279c59ea808ef922af58ea41652c0d2` and `06e072735900c0ffcb2cd8a94eef3d3cd102794c`.  
+Regression commits: `1342ba2516d7e6a9f5f0c5184aaedf485046692d` and `9273ae4c5d869382b27da43da8e23f161363f7be`.
 
 Exact-head full CI is pending. Acceptance requires patch checks, proof-hole scan, pinned Lean build and executable model inventory.
