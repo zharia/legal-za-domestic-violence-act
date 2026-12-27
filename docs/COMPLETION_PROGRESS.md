@@ -9796,3 +9796,14 @@ Source record: source/dva-section2a-functionary-reporting-2026-12-27.md.
 ## Section 2B same-reporter residual-route build accepted — 27 December 2026
 
 Exact-head CI 52161644783 passed at commit 10335f2259ae6950685ff55d6596ed3d858daa70 after unfolding the section 1 functionary and protected-person qualification predicates in the s 2B regressions. This validates the s 2B offence's composition with the same-reporter s 2A trigger, section 1 child/disability/older-person evidence, age threshold, epistemic alternatives and reporting duty. A further increment now makes the s 2A trigger itself require the protected-person evidence and retains the separate may-be-a-complainant/reasonable-grounds conditions; exact-head CI for that increment remains pending (runs 52161672383 and 52161698881).
+
+
+## DVA sections 2A(3), 2B(2) and 2B(3) — 27 December 2026
+
+The s 2B(2) report procedure is now represented separately: prescribed form, prescribed manner and reasons set out. The actual prescribed schema remains opaque and no regulation/form is imported. These are not incorrectly added to the s 2B(4) offence, which remains tied to s 2B(1).
+
+Added DVAActOnly/ReportingProtection.lean for s 2A(3) and s 2B(3). Shared protection facts include report identity, reporter identity, report made, report made in terms of the DVA, good faith, the interests-of-justice exception and confidentiality. Good-faith immunity requires a DVA report and good faith. Confidentiality compliance requires a DVA report and either the interests-of-justice exception or identity kept confidential. Section 2A and 2B protection links bind the same report and reporter identities as their respective reporting facts. The first regression set covers good-faith immunity, bad-faith rejection, the justice exception, confidentiality rejection and mismatched report identity.
+
+Code commits: 91fea4ecadef8317e36c3209faeccd58dfba3fe4 (s 2B(2) procedure); 25e21b9f1d9ec11f09ba329f8f3c17cc3943326f (s 2A report identity); b254f644858d2b3a9dc0ce50def382ff55a8364b (s 2A(3)/s 2B(3) protection model); 32ef4afa9a6477baf375eb3a59b178bb1ba602b1 (core import). Exact-head CI runs 52162054500 and 52162068811 pending. Section 2A trigger passed run 52161935992; section 2B same-reporter composition passed run 52161644783.
+
+Source record: source/dva-section2a-2b-reporting-protections-2026-12-27.md.
