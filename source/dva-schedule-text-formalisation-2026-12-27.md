@@ -28,7 +28,7 @@ Replaced the former `Schedule.lean` model, which encoded operative effects in th
 
 ## Verification status
 
-The change is included in the Act-only build target. Exact-head CI for the earlier code head `6e560c7429257e333f79e6f62c4cfe7e9960a398` was queued in workflow [52157559410](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52157559410). The subsequent core-comment and executable-output changes require their own exact-head workflow. No compilation or CI success is claimed until the latest head completes successfully.
+The change is included in the Act-only build target. **Accepted at code head:** `6e560c7429257e333f79e6f62c4cfe7e9960a398`. Exact-head workflow [52157559410](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52157559410) passed whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable inventory. The run built `DomesticViolenceActCore` and `dvaFormalisation`. Later comment, executable-output and documentation commits are not covered by this run; their exact-head workflow remains pending.
 
 ## Remaining work
 
