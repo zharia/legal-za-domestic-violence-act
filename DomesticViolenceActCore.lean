@@ -56,6 +56,10 @@ theorem act_only_core_s17_1_paragraph_inventory :
     dvaSection17Subsection1Paragraphs.length = 4 :=
   dva_s17_subsection1_has_four_paragraphs
 
+theorem act_only_core_reporting_liability_inventory :
+    dvaReportingLiabilityKinds.length = 3 :=
+  dva_reporting_immunity_covers_three_liability_kinds
+
 theorem act_only_core_s1_protected_class_inventory :
     dvaSection1ProtectedClasses.length = 3 :=
   dva_s1_has_three_protected_person_classes
