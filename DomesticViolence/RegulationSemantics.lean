@@ -2422,6 +2422,7 @@ structure Regulation26Form34Content where
   commissionerAskedWhetherOathBindingOnConscience : Prop
   answerAboutConscienceRecorded : Prop
   commissionerAcknowledgementRecorded : Prop
+  commissionerSignatureRecorded : Prop
   deponentSignatureOrMarkPlacedInCommissionerPresence : Prop
   swornOrAffirmedAtPlaceRecorded : Prop
   swornOrAffirmedDateRecorded : Prop
@@ -2481,6 +2482,7 @@ def Regulation26Form34ContentCompliant
   f.commissionerAskedWhetherOathBindingOnConscience ∧
   f.answerAboutConscienceRecorded ∧
   f.commissionerAcknowledgementRecorded ∧
+  f.commissionerSignatureRecorded ∧
   f.deponentSignatureOrMarkPlacedInCommissionerPresence ∧
   f.swornOrAffirmedAtPlaceRecorded ∧
   f.swornOrAffirmedDateRecorded ∧
