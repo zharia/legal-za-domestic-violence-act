@@ -1759,26 +1759,59 @@ def ThirdPartyActorOutsiderDefinitionLinked
   DomesticRelationshipOutsiderEstablished link.outsiderEvidence
 
 
+/-- The attribution model is likewise tied to the same actor/complainant
+pair; conspiracy/procurement/use and commission/aiding remain disjunctions
+inside RespondentAttributed. -/
+structure ThirdPartyAttributionOutsiderLink where
+  attribution : ThirdPartyAttribution
+  complainantIdentity : Person
+  outsiderEvidence : DomesticRelationshipOutsiderEvidence
+
+def ThirdPartyAttributionOutsiderLinked
+    (link : ThirdPartyAttributionOutsiderLink) : Prop :=
+  link.outsiderEvidence.actorIdentity = link.attribution.actor ∧
+  link.outsiderEvidence.complainantIdentity = link.complainantIdentity ∧
+  RespondentAttributed link.attribution ∧
+  DomesticRelationshipOutsiderEstablished link.outsiderEvidence
+
+
 /-! ## Section 1(2)(a): preserved Protection from Harassment Act remedy
 
-The DVA's preserved remedy is available only against a person who satisfies
-the section 1 third-party actor definition. Consume the canonical,
-six-route, identity-linked definition contract rather than a free-standing
-qualification proposition. The Protection from Harassment Act merits test
-remains an explicit external-law input. -/
+The preserved remedy is tied to the defined third-party actor and to the
+same respondent/actor/complainant attribution record. The Protection from
+Harassment Act merits test remains an explicit external-law input. -/
 
 structure Section1ThirdPartyHarassmentRemedyFacts where
   complainant : Person
   thirdPartyActor : Person
   actorDefinitionLink : ThirdPartyActorOutsiderDefinitionLink
+  attributionLink : ThirdPartyAttributionOutsiderLink
   conductWouldBeDomesticViolenceIfCommittedByRespondent : Prop
   conductConstitutesHarassmentUnderProtectionFromHarassmentAct : Prop
+
+def Section1ThirdPartyActorAttributionLinked
+    (f : Section1ThirdPartyHarassmentRemedyFacts) : Prop :=
+  ThirdPartyAttributionOutsiderLinked f.attributionLink ∧
+  f.attributionLink.attribution.actor = f.thirdPartyActor ∧
+  f.attributionLink.complainantIdentity = f.complainant ∧
+  f.attributionLink.outsiderEvidence =
+    f.actorDefinitionLink.outsiderEvidence ∧
+  f.attributionLink.attribution.actorIsOrWasInDomesticRelationshipWithComplainant =
+    f.actorDefinitionLink.actorAssessment.isOrWasInDomesticRelationshipWithComplainant ∧
+  (f.attributionLink.attribution.conspiredWithRespondent ∨
+    f.attributionLink.attribution.procuredByRespondent ∨
+    f.attributionLink.attribution.usedByRespondent) =
+      f.actorDefinitionLink.actorAssessment.conspiredOrProcuredOrUsedByRespondent ∧
+  (f.attributionLink.attribution.committedOrAllegedlyCommitted ∨
+    f.attributionLink.attribution.aidedOrAllegedlyAided) =
+      f.actorDefinitionLink.actorAssessment.committedOrAllegedlyCommittedOrAidedAct
 
 def Section1ThirdPartyHarassmentRemedyAvailable
     (f : Section1ThirdPartyHarassmentRemedyFacts) : Prop :=
   ThirdPartyActorOutsiderDefinitionLinked f.actorDefinitionLink ∧
   f.actorDefinitionLink.complainantIdentity = f.complainant ∧
   f.actorDefinitionLink.actorAssessment.actor = f.thirdPartyActor ∧
+  Section1ThirdPartyActorAttributionLinked f ∧
   f.conductWouldBeDomesticViolenceIfCommittedByRespondent ∧
   f.conductConstitutesHarassmentUnderProtectionFromHarassmentAct
 
@@ -1797,24 +1830,24 @@ theorem section1_2a_remedy_requires_same_third_party_actor
     (h : Section1ThirdPartyHarassmentRemedyAvailable f) :
     f.actorDefinitionLink.actorAssessment.actor = f.thirdPartyActor := h.2.2.1
 
+theorem section1_2a_remedy_requires_identity_bound_respondent_attribution
+    (f : Section1ThirdPartyHarassmentRemedyFacts)
+    (h : Section1ThirdPartyHarassmentRemedyAvailable f) :
+    Section1ThirdPartyActorAttributionLinked f := h.2.2.2.1
+
 theorem section1_2a_remedy_requires_counterfactual_domestic_violence
     (f : Section1ThirdPartyHarassmentRemedyFacts)
     (h : Section1ThirdPartyHarassmentRemedyAvailable f) :
-    f.conductWouldBeDomesticViolenceIfCommittedByRespondent := h.2.2.2.1
+    f.conductWouldBeDomesticViolenceIfCommittedByRespondent := h.2.2.2.2.1
 
 theorem section1_2a_remedy_requires_harassment_under_external_act
     (f : Section1ThirdPartyHarassmentRemedyFacts)
     (h : Section1ThirdPartyHarassmentRemedyAvailable f) :
-    f.conductConstitutesHarassmentUnderProtectionFromHarassmentAct := h.2.2.2.2
+    f.conductConstitutesHarassmentUnderProtectionFromHarassmentAct := h.2.2.2.2.2
 
 
-/-! ## Section 1(2)(b): simultaneous DVA/PHA application route
-
-Paragraph (b) applies to the paragraph (a) remedy itself, not to a free-
-standing Boolean saying that such an application qualifies. The DVA s 4
-application must concern the same complainant, and the two applications
-must be made simultaneously. -/
-
+/-- Section 1(2)(b): the concurrent route composes the actual qualifying
+paragraph (a) remedy with the s 4 application for the same complainant. -/
 structure Section1ConcurrentApplicationFacts where
   paragraphAApplication : Section1ThirdPartyHarassmentRemedyFacts
   section4ApplicationComplainant : Person
@@ -1848,21 +1881,6 @@ theorem section1_2b_concurrent_route_requires_same_complainant
     (h : Section1ConcurrentApplicationRouteAvailable f) :
     f.section4ApplicationComplainant = f.paragraphAApplication.complainant :=
   h.2.2.2
-
-/-- The attribution model is likewise tied to the same actor/complainant
-pair; conspiracy/procurement/use and commission/aiding remain disjunctions
-inside RespondentAttributed. -/
-structure ThirdPartyAttributionOutsiderLink where
-  attribution : ThirdPartyAttribution
-  complainantIdentity : Person
-  outsiderEvidence : DomesticRelationshipOutsiderEvidence
-
-def ThirdPartyAttributionOutsiderLinked
-    (link : ThirdPartyAttributionOutsiderLink) : Prop :=
-  link.outsiderEvidence.actorIdentity = link.attribution.actor ∧
-  link.outsiderEvidence.complainantIdentity = link.complainantIdentity ∧
-  RespondentAttributed link.attribution ∧
-  DomesticRelationshipOutsiderEstablished link.outsiderEvidence
 
 theorem third_party_outsider_link_requires_all_six_routes
     (e : DomesticRelationshipOutsiderEvidence)
