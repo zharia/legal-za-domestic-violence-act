@@ -1,5 +1,11 @@
 
 
+### Regulation 35 — child legal-aid grant fixture and Regulation 23(5) verification — 27 December 2026
+
+The Regulation 22(4)(c) model now records the actual grant separately from the statutory permission to provide aid. The positive parent/guardian means fixture initially omitted the new grant field; failed runs [52151935606](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52151935606) and [52151970787](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52151970787) exposed it. The fixture was corrected in `8660e0c8a79d9a5d8bad2d40b9650d92bc39241c`. A considered refusal is now positively tested; recovery can follow only an actual grant. Regulation 23(5) best-interests and substantial-injustice assessments also have distinct source-identified evidence records and child identity joins. The earlier run [52152261060](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52152261060) was against a pre-correction fixture head and is not counted as acceptance. The complete current code head is undergoing exact-head full CI in [run 52152530565](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52152530565); executable model inventory remains the acceptance gate.
+
+
+
 ### Regulation 35 — Regulation 23(5) assessment provenance — 27 December 2026
 
 The child-specific domestic-violence aid ground now requires separate, source-identified best-interests and substantial-injustice assessment records. Each record has a positive evidence identity, identifies the exact child applicant, carries a source locator, and records origin and authenticity assessment. A grant still requires both statutory findings; a considered refusal remains valid. Regressions reject a substituted child identity, missing injustice-assessment identity and empty source locator. Semantics commit `3b66cd10c4973da085cd6239b64307e6234a9b85`; fixture/regressions commit `3e36ecd63a9944e76a0b0c3fde3f2c2abf4416a4`; source-audit update `a76532859d51b0e2edc3888a9ab18c39658777ad`. Exact-head full CI pending.
