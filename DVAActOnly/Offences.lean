@@ -296,4 +296,101 @@ theorem dva_s17_act15_requires_declaration_to_relate_to_act_application
   h.1.resolve_left hNoAffidavit
 
 
+
+/-! ## Section 17(1)(a)–(c): offence predicates and internal cross-references
+
+The three predicates below retain the DVA's own cross-references to s 7 and
+s 11(2)(a)–(b) as opaque statutory conditions. Their underlying provisions
+are not replaced by external-law rules or by invented elements. The
+paragraph (d) condition is selected by the enacted text version.
+-/
+
+structure DVASection17Subsection1Facts where
+  paragraph : DVASection17Subsection1Paragraph
+  section7ContraventionEstablished : Prop
+  identityRevealingPublicationOccurred : Prop
+  publicationMayIdentifyParty : Prop
+  section11_2_bCourtDirectionIssued : Prop
+  failureToComplyWithSection11_2_bDirection : Prop
+  paragraphDFacts : DVASection17ParagraphDFacts
+
+def DVASection17Subsection1OffenceCommitted
+    (version : DVASection17TextVersion)
+    (f : DVASection17Subsection1Facts) : Prop :=
+  match f.paragraph with
+  | .paragraphA => f.section7ContraventionEstablished
+  | .paragraphB =>
+      f.identityRevealingPublicationOccurred ∧
+        f.publicationMayIdentifyParty
+  | .paragraphC =>
+      f.section11_2_bCourtDirectionIssued ∧
+        f.failureToComplyWithSection11_2_bDirection
+  | .paragraphD => DVASection17ParagraphDTextSatisfied
+      (match version with
+       | .originalAct116 => .originalAct116
+       | .act14Of2021Section22 => .act14Of2021Section22
+       | .act15Of2023Section19 => .act15Of2023Section19)
+      f.paragraphDFacts
+
+theorem dva_s17_1_a_offence_projects_to_s7_contravention
+    (version : DVASection17TextVersion)
+    (f : DVASection17Subsection1Facts)
+    (h : DVASection17Subsection1OffenceCommitted version f)
+    (hParagraph : f.paragraph = .paragraphA) :
+    f.section7ContraventionEstablished := by
+  simpa [DVASection17Subsection1OffenceCommitted,hParagraph] using h
+
+theorem dva_s17_1_b_requires_publication_and_identification_risk
+    (version : DVASection17TextVersion)
+    (f : DVASection17Subsection1Facts)
+    (h : DVASection17Subsection1OffenceCommitted version f)
+    (hParagraph : f.paragraph = .paragraphB) :
+    f.identityRevealingPublicationOccurred ∧ f.publicationMayIdentifyParty := by
+  simpa [DVASection17Subsection1OffenceCommitted,hParagraph] using h
+
+theorem dva_s17_1_c_requires_issued_direction_and_noncompliance
+    (version : DVASection17TextVersion)
+    (f : DVASection17Subsection1Facts)
+    (h : DVASection17Subsection1OffenceCommitted version f)
+    (hParagraph : f.paragraph = .paragraphC) :
+    f.section11_2_bCourtDirectionIssued ∧
+      f.failureToComplyWithSection11_2_bDirection := by
+  simpa [DVASection17Subsection1OffenceCommitted,hParagraph] using h
+
+theorem dva_s17_1_d_uses_selected_text_version
+    (version : DVASection17TextVersion)
+    (f : DVASection17Subsection1Facts)
+    (h : DVASection17Subsection1OffenceCommitted version f)
+    (hParagraph : f.paragraph = .paragraphD) :
+    DVASection17ParagraphDTextSatisfied
+      (match version with
+       | .originalAct116 => .originalAct116
+       | .act14Of2021Section22 => .act14Of2021Section22
+       | .act15Of2023Section19 => .act15Of2023Section19)
+      f.paragraphDFacts := by
+  simpa [DVASection17Subsection1OffenceCommitted,hParagraph] using h
+
+def DVASection17PenaltyForTextVersion
+    (version : DVASection17TextVersion)
+    (paragraph : DVASection17Subsection1Paragraph)
+    (history : DVASection17ConvictionHistory) : DVASection17PenaltyText :=
+  match version with
+  | .originalAct116 => DVASection17OriginalPenaltyFor paragraph
+  | .act14Of2021Section22 | .act15Of2023Section19 =>
+      DVASection17AmendedPenaltyFor paragraph history
+
+theorem dva_s17_act15_changes_paragraph_d_text_not_penalty_band
+    (paragraph : DVASection17Subsection1Paragraph)
+    (history : DVASection17ConvictionHistory) :
+    DVASection17PenaltyForTextVersion .act14Of2021Section22 paragraph history =
+      DVASection17PenaltyForTextVersion .act15Of2023Section19 paragraph history := rfl
+
+theorem dva_s17_original_penalty_does_not_use_conviction_history
+    (history : DVASection17ConvictionHistory)
+    (paragraph : DVASection17Subsection1Paragraph) :
+    DVASection17PenaltyForTextVersion .originalAct116 paragraph history =
+      DVASection17OriginalPenaltyFor paragraph := by
+  cases history <;> rfl
+
+
 end DomesticViolenceAct
