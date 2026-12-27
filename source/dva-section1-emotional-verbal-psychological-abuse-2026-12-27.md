@@ -44,3 +44,8 @@ A first version made an optional illustration's consistency a condition of legal
 ## Direction and animal classification refinement
 
 DVASection1EmotionalAbuseFacts now separately requires conduct towards the complainant and mental/psychological harm. The animal illustration has an explicit two-value classification (household pet / other animal) and retains the welfare-affects-complainant condition. The optional illustration remains a non-gating evidence annotation. Exact-head CI is running after theorem projection and concrete-fixture corrections.
+
+
+## Verification accepted
+
+Exact-head full CI [52166120106](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52166120106) passed at code head `6bec4ee71f9329a111742996e63019d5f796bfa2`, including the emotional-abuse module, Act-only core and executable inventory.
