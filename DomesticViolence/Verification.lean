@@ -23164,6 +23164,113 @@ example : ¬ Regulation35CivilLegalAidExclusionLinked
     regulation35InitialConsultationApplication,
     regulation35ValidCivilLegalAidExclusion]
 
+def regulation35PartialAidAssessment :
+    Regulation35PartialLegalAidAssessment :=
+  { caseIdentity := 3500
+    applicantIdentity := 3501
+    partialAidDecisionMade := True
+    meansTestFailed := True
+    civilMatter := True
+    substantialInjusticeIfNoAid := True
+    canAffordOwnRepresentation := False
+    canAdjustStandardOfLiving := False
+    injusticeFactorConsidered := True
+    affordabilityFactorConsidered := True
+    livingStandardFactorConsidered := True
+    regulation9CriteriaMet := True
+    regulation9CriteriaConsidered := True
+    partialAidGranted := True
+    contributionScheduleIdentity := some 3510 }
+
+example : Regulation35PartialLegalAidAssessmentLinked
+    regulation35InitialConsultationApplication
+    regulation35PartialAidAssessment := by
+  simp [Regulation35PartialLegalAidAssessmentLinked,
+    Regulation35PartialLegalAidAssessmentCompliant,
+    Regulation35LegalAidApplicationLinked,
+    Regulation35CaseScopeCompliant, Regulation35PersonScopeCompliant,
+    regulation35ValidCaseScope, regulation35ComplainantPerson,
+    regulation35ChildWithDisabilityPerson,
+    regulation35InitialConsultationApplication,
+    regulation35PartialAidAssessment]
+
+/-- The partial-subsidy factors must be considered, but an adverse
+affordability finding is not itself an automatic disqualification. -/
+example : Regulation35PartialLegalAidAssessmentLinked
+    regulation35InitialConsultationApplication
+    { regulation35PartialAidAssessment with
+      canAffordOwnRepresentation := True
+      canAdjustStandardOfLiving := True } := by
+  simp [Regulation35PartialLegalAidAssessmentLinked,
+    Regulation35PartialLegalAidAssessmentCompliant,
+    regulation35InitialConsultationApplication,
+    regulation35PartialAidAssessment]
+
+/-- Partial legal aid cannot be granted to an applicant who passes the
+means test; Regulation 31 is the route for an applicant who fails it. -/
+example : ¬ Regulation35PartialLegalAidAssessmentLinked
+    regulation35InitialConsultationApplication
+    { regulation35PartialAidAssessment with
+      meansTestFailed := False } := by
+  simp [Regulation35PartialLegalAidAssessmentLinked,
+    Regulation35PartialLegalAidAssessmentCompliant,
+    regulation35InitialConsultationApplication,
+    regulation35PartialAidAssessment]
+
+/-- A partial-aid decision must consider the substantial-injustice factor. -/
+example : ¬ Regulation35PartialLegalAidAssessmentLinked
+    regulation35InitialConsultationApplication
+    { regulation35PartialAidAssessment with
+      injusticeFactorConsidered := False } := by
+  simp [Regulation35PartialLegalAidAssessmentLinked,
+    Regulation35PartialLegalAidAssessmentCompliant,
+    regulation35InitialConsultationApplication,
+    regulation35PartialAidAssessment]
+
+/-- A partial-aid decision must consider the applicant's ability to
+afford their own representation. -/
+example : ¬ Regulation35PartialLegalAidAssessmentLinked
+    regulation35InitialConsultationApplication
+    { regulation35PartialAidAssessment with
+      affordabilityFactorConsidered := False } := by
+  simp [Regulation35PartialLegalAidAssessmentLinked,
+    Regulation35PartialLegalAidAssessmentCompliant,
+    regulation35InitialConsultationApplication,
+    regulation35PartialAidAssessment]
+
+/-- A partial-aid decision must consider whether the applicant can
+adjust their standard of living to afford representation. -/
+example : ¬ Regulation35PartialLegalAidAssessmentLinked
+    regulation35InitialConsultationApplication
+    { regulation35PartialAidAssessment with
+      livingStandardFactorConsidered := False } := by
+  simp [Regulation35PartialLegalAidAssessmentLinked,
+    Regulation35PartialLegalAidAssessmentCompliant,
+    regulation35InitialConsultationApplication,
+    regulation35PartialAidAssessment]
+
+/-- The 2021 amendment requires consideration of Regulation 9(1) in a
+civil partial-aid decision. -/
+example : ¬ Regulation35PartialLegalAidAssessmentLinked
+    regulation35InitialConsultationApplication
+    { regulation35PartialAidAssessment with
+      regulation9CriteriaConsidered := False } := by
+  simp [Regulation35PartialLegalAidAssessmentLinked,
+    Regulation35PartialLegalAidAssessmentCompliant,
+    regulation35InitialConsultationApplication,
+    regulation35PartialAidAssessment]
+
+/-- A granted partial subsidy must carry a contribution-schedule identity
+for the subsequent Regulation 32 contribution mechanism. -/
+example : ¬ Regulation35PartialLegalAidAssessmentLinked
+    regulation35InitialConsultationApplication
+    { regulation35PartialAidAssessment with
+      contributionScheduleIdentity := none } := by
+  simp [Regulation35PartialLegalAidAssessmentLinked,
+    Regulation35PartialLegalAidAssessmentCompliant,
+    regulation35InitialConsultationApplication,
+    regulation35PartialAidAssessment]
+
 def regulation35SingleCivilMatterDecision :
     Regulation35ConcurrentCivilMatterDecision :=
   { caseIdentity := 3500
