@@ -1,5 +1,11 @@
 
 
+### Regulation 35 — Regulation 30 verification record — 27 December 2026
+
+The discretionary-outcome correction and refusal regression passed the full pipeline at exact code head `10dd82fcf34b4817a4535f2111600193b6ecdf54`, run [52144390026](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52144390026). The full combined assessment/evidence-link refinement is not yet accepted: exact-head runs [52144571561](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52144571561) and [52144610657](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52144610657) are undergoing executable model inventory. Earlier failed parser runs 52144077022, 52144101649, 52144122212 and 52144148726 remain visible in Actions history; the dangling conjunction and comment-placement defects were corrected. Run 52144215144 passed the complete pipeline for the corrected discretion semantics before the subsequent evidence-link refinement.
+
+
+
 ### Regulation 35 — Regulation 30 means-test evidence identity — 27 December 2026
 
 Extended the discretionary fully subsidised aid record to identify the exact means-test assessment. New `Regulation35MeansTestDiscretionSourceEvidence` joins the decision's case/applicant/assessment identities to the assessment's income and asset calculation artefacts, and requires the recorded excess amounts to equal those used by the decision. The source evidence also carries a positive identity, locator, origin and authenticity assessment. Five negative regressions reject a substituted assessment identity, applicant, income artefact, net-assets excess, or missing income calculation artefact. The link requires positive income and asset calculation artefact identities. This is a traceability control; it does not independently validate the calculations or authenticate the external record. Audit: `source/regulation-35-means-test-discretion-audit-2026-12-27.md`. Semantics commit `6800bc86ac7444e4bd2d9099084dc0caccd55d6f`; positive fixture `c334c686c933d85a55ae1395a46bd31e95ac0bb3`; initial negative regressions `1178d2c5c1adc7b1cc5794f7e430319727c07132`; positive artefact-identity refinement `18b56f5031e3d28dc13300eeef0a1197ec2f2fcc`; missing-artefact regression `f2ab3bb6937643bcfe8568e983160789ebef34ca`. Exact-head full CI pending.
