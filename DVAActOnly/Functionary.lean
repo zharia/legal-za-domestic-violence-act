@@ -1,6 +1,7 @@
 import DVAActOnly.Definitions
 import DVAActOnly.Educator
 import DVAActOnly.HealthCarePersonnel
+import DVAActOnly.MedicalPractitioner
 import DVAActOnly.Section18BDirectives
 
 namespace DomesticViolenceAct
@@ -36,7 +37,7 @@ theorem dva_s1_functionary_has_seven_routes :
 structure DVASection1FunctionaryDetailedEvidence where
   personIdentity : Nat
   route : DVASection1FunctionaryRoute
-  medicalPractitionerRegisteredUnderReferencedAct : Prop
+  medicalPractitionerEvidence : Option DVASection1MedicalPractitionerFacts
   healthCarePersonnelEvidence : Option DVASection1HealthCarePersonnelFacts
   socialWorkerQualifies : Prop
   publicHealthEstablishmentOfficialStatus : Prop
@@ -49,7 +50,9 @@ def DVASection1FunctionaryDetailedQualifies
     (f : DVASection1FunctionaryDetailedEvidence) : Prop :=
   match f.route with
   | .medicalPractitioner =>
-      f.medicalPractitionerRegisteredUnderReferencedAct
+      ∃ evidence, f.medicalPractitionerEvidence = some evidence ∧
+        evidence.personIdentity = f.personIdentity ∧
+        DVASection1MedicalPractitionerQualifies evidence
   | .healthCarePersonnel =>
       ∃ evidence, f.healthCarePersonnelEvidence = some evidence ∧
         evidence.personIdentity = f.personIdentity ∧
@@ -108,7 +111,9 @@ private def functionaryFixture
     DVASection1FunctionaryDetailedEvidence :=
   { personIdentity := 77
     route := route
-    medicalPractitionerRegisteredUnderReferencedAct := medical
+    medicalPractitionerEvidence := some {
+      personIdentity := 77
+      registeredAsMedicalPractitionerUnderReferencedAct := medical }
     healthCarePersonnelEvidence := some {
       personIdentity := 77
       qualifiesUnderReferencedDefinition := health
@@ -151,7 +156,7 @@ example : DVASection1FunctionaryDetailedQualifies
 example : DVASection1FunctionaryDetailedQualifies
     { personIdentity := 77
       route := .additionalPersonDesignatedUnderSection2A1
-      medicalPractitionerRegisteredUnderReferencedAct := False
+      medicalPractitionerEvidence := none
       healthCarePersonnelEvidence := none
       socialWorkerQualifies := False
       publicHealthEstablishmentOfficialStatus := False
