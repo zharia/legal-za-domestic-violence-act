@@ -23106,6 +23106,7 @@ example : Regulation35MeansTestAssessmentLinked
     regulation35ChildGeneralPolicy,
     regulation35ComplainantGeneralPolicy,
     regulation35ChildFamilyMeansTest,
+    regulation35ComplainantMeansTest,
     regulation35MeansTestSchedule2026,
     regulation35MeansTestScheduleSource2026]
 
@@ -23166,6 +23167,7 @@ example : ¬ Regulation35MeansTestAssessmentLinked
     regulation35ChildGeneralPolicy,
     regulation35ComplainantGeneralPolicy,
     regulation35ChildFamilyMeansTest,
+    regulation35ComplainantMeansTest,
     regulation35MeansTestSchedule2026,
     regulation35MeansTestScheduleSource2026]
 
