@@ -4745,6 +4745,9 @@ structure Regulation35PersonScope where
   isPersonWithDisability : Prop
   isOlderPerson : Prop
   isChild : Prop
+  /-- Legal Aid Regulation 13(2)'s distinct "over 60" gateway; this is
+  not interchangeable with the DVA-defined older-person class. -/
+  personOver60 : Prop
   legalAidRegulations2017Apply : Prop
 
 structure Regulation35CaseScope where
@@ -4799,7 +4802,9 @@ def Regulation35LegalAidApplicationLinked
   application.caseIdentity = scope.caseIdentity ∧
   0 < application.applicantIdentity ∧
   (∃ person, person ∈ scope.persons ∧
-    person.personIdentity = application.applicantIdentity) ∧
+    person.personIdentity = application.applicantIdentity ∧
+    (person.personOver60 ↔ application.applicantOver60) ∧
+    (person.isPersonWithDisability ↔ application.applicantDisabled)) ∧
   application.domesticViolenceMatter ∧
   (match application.purpose with
    | .initialConsultation =>
