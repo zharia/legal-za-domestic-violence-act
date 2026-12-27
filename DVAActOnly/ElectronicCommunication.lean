@@ -96,6 +96,13 @@ private def electronicServiceFixture (identity : Nat) :
     overElectronicCommunicationNetwork := True
     isBroadcastingServiceUnderReferencedDefinition := False }
 
+private def electronicDisclosureFixture
+    (communicationIdentity serviceIdentity : Nat) (disclosure : Prop) :
+    DVASection1ElectronicCommunicationDisclosureFacts :=
+  { communicationIdentity := communicationIdentity
+    serviceIdentity := serviceIdentity
+    disclosedByMeansOfService := disclosure }
+
 private def electronicCommunicationFixture
     (communicationIdentity serviceIdentity : Nat)
     (represents disclosure : Prop) :
@@ -105,9 +112,7 @@ private def electronicCommunicationFixture
     representsInformation := represents
     serviceFacts := electronicServiceFixture serviceIdentity
     disclosureFacts :=
-      { communicationIdentity := communicationIdentity
-        serviceIdentity := serviceIdentity
-        disclosedByMeansOfService := disclosure } }
+      electronicDisclosureFixture communicationIdentity serviceIdentity disclosure }
 
 example : DVASection1ElectronicCommunicationQualifies
     (electronicCommunicationFixture 1 100 True True) := by
@@ -150,18 +155,14 @@ example : ¬ DVASection1ElectronicCommunicationQualifies
 
 example : ¬ DVASection1ElectronicCommunicationQualifies
     { (electronicCommunicationFixture 7 106 True True) with
-      disclosureFacts := { communicationIdentity := 99
-        serviceIdentity := 106
-        disclosedByMeansOfService := True } } := by
+      disclosureFacts := electronicDisclosureFixture 99 106 True } := by
   simp [DVASection1ElectronicCommunicationQualifies,
     electronicCommunicationFixture,electronicServiceFixture,
     DVASection1ElectronicCommunicationsServiceQualifies]
 
 example : ¬ DVASection1ElectronicCommunicationQualifies
     { (electronicCommunicationFixture 8 107 True True) with
-      disclosureFacts := { communicationIdentity := 8
-        serviceIdentity := 999
-        disclosedByMeansOfService := True } } := by
+      disclosureFacts := electronicDisclosureFixture 8 999 True } := by
   simp [DVASection1ElectronicCommunicationQualifies,
     electronicCommunicationFixture,electronicServiceFixture,
     DVASection1ElectronicCommunicationsServiceQualifies]
