@@ -117,54 +117,54 @@ private def electronicCommunicationFixture
 example : DVASection1ElectronicCommunicationQualifies
     (electronicCommunicationFixture 1 100 True True) := by
   simp [DVASection1ElectronicCommunicationQualifies,
-    electronicCommunicationFixture,electronicServiceFixture,
+    electronicCommunicationFixture,electronicDisclosureFixture,electronicServiceFixture,
     DVASection1ElectronicCommunicationsServiceQualifies]
 
 example : DVASection1ElectronicCommunicationQualifies
     { (electronicCommunicationFixture 2 101 True True) with
       representationKind := .picture .simulated } := by
   simp [DVASection1ElectronicCommunicationQualifies,
-    electronicCommunicationFixture,electronicServiceFixture,
+    electronicCommunicationFixture,electronicDisclosureFixture,electronicServiceFixture,
     DVASection1ElectronicCommunicationsServiceQualifies]
 
 example : DVASection1ElectronicCommunicationQualifies
     { (electronicCommunicationFixture 3 102 True True) with
       representationKind := .combinationOrPart } := by
   simp [DVASection1ElectronicCommunicationQualifies,
-    electronicCommunicationFixture,electronicServiceFixture,
+    electronicCommunicationFixture,electronicDisclosureFixture,electronicServiceFixture,
     DVASection1ElectronicCommunicationsServiceQualifies]
 
 example : DVASection1ElectronicCommunicationQualifies
     { (electronicCommunicationFixture 4 103 True True) with
       representationKind := .otherElectronicRepresentation } := by
   simp [DVASection1ElectronicCommunicationQualifies,
-    electronicCommunicationFixture,electronicServiceFixture,
+    electronicCommunicationFixture,electronicDisclosureFixture,electronicServiceFixture,
     DVASection1ElectronicCommunicationsServiceQualifies]
 
 example : ¬ DVASection1ElectronicCommunicationQualifies
     (electronicCommunicationFixture 5 104 False True) := by
   simp [DVASection1ElectronicCommunicationQualifies,
-    electronicCommunicationFixture,electronicServiceFixture,
+    electronicCommunicationFixture,electronicDisclosureFixture,electronicServiceFixture,
     DVASection1ElectronicCommunicationsServiceQualifies]
 
 example : ¬ DVASection1ElectronicCommunicationQualifies
     (electronicCommunicationFixture 6 105 True False) := by
   simp [DVASection1ElectronicCommunicationQualifies,
-    electronicCommunicationFixture,electronicServiceFixture,
+    electronicCommunicationFixture,electronicDisclosureFixture,electronicServiceFixture,
     DVASection1ElectronicCommunicationsServiceQualifies]
 
 example : ¬ DVASection1ElectronicCommunicationQualifies
     { (electronicCommunicationFixture 7 106 True True) with
       disclosureFacts := electronicDisclosureFixture 99 106 True } := by
   simp [DVASection1ElectronicCommunicationQualifies,
-    electronicCommunicationFixture,electronicServiceFixture,
+    electronicCommunicationFixture,electronicDisclosureFixture,electronicServiceFixture,
     DVASection1ElectronicCommunicationsServiceQualifies]
 
 example : ¬ DVASection1ElectronicCommunicationQualifies
     { (electronicCommunicationFixture 8 107 True True) with
       disclosureFacts := electronicDisclosureFixture 8 999 True } := by
   simp [DVASection1ElectronicCommunicationQualifies,
-    electronicCommunicationFixture,electronicServiceFixture,
+    electronicCommunicationFixture,electronicDisclosureFixture,electronicServiceFixture,
     DVASection1ElectronicCommunicationsServiceQualifies]
 
 end DomesticViolenceAct
