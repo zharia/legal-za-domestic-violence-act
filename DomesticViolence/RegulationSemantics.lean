@@ -2383,6 +2383,9 @@ structure Regulation26Form34Content where
   deponentIdentity : Nat
   protectionOrderIdentity : Nat
   respondentIdentity : Nat
+  identifiesCourtDistrict : Prop
+  identifiesCourtSittingPlace : Prop
+  recordsApplicationNumber : Prop
   complainantSurnameRecorded : Prop
   complainantFullNamesRecorded : Prop
   complainantIdOrDateOfBirthRecorded : Prop
@@ -2430,6 +2433,9 @@ def Regulation26Form34ContentCompliant
   0 < f.deponentIdentity ∧
   0 < f.protectionOrderIdentity ∧
   0 < f.respondentIdentity ∧
+  f.identifiesCourtDistrict ∧
+  f.identifiesCourtSittingPlace ∧
+  f.recordsApplicationNumber ∧
   f.complainantSurnameRecorded ∧
   f.complainantFullNamesRecorded ∧
   f.complainantIdOrDateOfBirthRecorded ∧
