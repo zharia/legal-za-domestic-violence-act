@@ -3369,3 +3369,11 @@ Positive and negative regressions cover the composed respondent/actor/complainan
 ## Latest exact-head verification
 
 Full CI [52165245832](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52165245832) passed at code head `9c53b7edbec06c5fbd31f8d7be0c8535325769ca`, including the sexual-abuse module, core import and executable inventory.
+
+
+## Section 1 electronic definitions — Act-only traceability
+
+| DVA source anchor | Amending provision | Lean representation | Boundary and verification | Source reconciliation |
+|---|---|---|---|---|
+| DVA s 1(1), "electronic communication" | Act 14/2021 s 2 | `DVASection1ElectronicCommunicationFacts`; `DVASection1ElectronicCommunicationQualifies` in `DVAActOnly/ElectronicCommunication.lean` | Electronic representations of information in any form; non-exhaustive named media; real/simulated/manipulated pictures; combinations/parts; disclosure by means of a DVA electronic communications service. Service definition and identity join remain open; no ECA content imported. Exact-head full CI [52177875549](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52177875549) passed. | `source/dva-section1-electronic-communication-2026-12-28.md`; `source/b1-primary-source-reconciliation-section-1-electronic-communication-2026-12-28.md` |
+| DVA s 1(1), "electronic communications identity number" | Act 14/2021 s 2 | `DVASection1ElectronicCommunicationsIdentityNumberFacts`; `DVASection1ElectronicCommunicationsIdentityNumberQualifies` in `DVAActOnly/ElectronicIdentityNumber.lean` | Technical identification label representing origin OR destination. No telephone-number, natural-person or format assumptions. Exact-head CI pending. | `source/dva-section1-electronic-identity-number-2026-12-28.md`; `source/b1-primary-source-reconciliation-section-1-electronic-identity-number-2026-12-28.md` |
