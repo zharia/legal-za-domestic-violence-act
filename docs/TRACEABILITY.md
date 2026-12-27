@@ -3260,3 +3260,15 @@ Regulation 31(1)–(2), Form 39: applicant/respondent ID-or-DOB, original protec
 - **Regression source:** Verification.lean positive composed route and negatives for non-qualifying paragraph (a) application, absent s 4 application, non-simultaneous filing and complainant mismatch.
 - **Boundary:** no identity equality between third-party actor and DVA respondent is imposed; the PHA merits test remains external.
 - **Code head:** d70bcc009274d6ef2ee165bc6a89c6dd8c676338. Exact-head CI run 52155708593 queued.
+
+
+## DVA Schedule text-only entries
+
+| DVA source anchor | Amending provision | Lean representation | Boundary |
+|---|---|---|---|
+| DVA s 20 and Schedule, row 1 | Act 14 of 2021 s 27; Schedule (section 20) | `DVAScheduleEntry` — Act 51/1977, CPA s 40(1)(q) | Literal amendment instruction only; no CPA semantics |
+| DVA s 20 and Schedule, row 2 | Act 14 of 2021 s 27; Schedule (section 20) | `DVAScheduleEntry` — Act 60/2000, FCA Schedule 2 item 7(e) | Literal amendment instruction only; no FCA semantics |
+| DVA s 20 and Schedule, row 3 | Act 14 of 2021 s 27; Schedule (section 20) | `DVAScheduleEntry` — Act 17/2011, PHA ss 1(2), 10(5)(a) | Literal amendment instruction only; no PHA semantics |
+| DVA s 20 and Schedule, row 4 | Act 14 of 2021 s 27; Schedule (section 20) | `DVAScheduleEntry` — Act 10/2013, Superior Courts Act s 47(1) | Literal amendment instruction only; no Superior Courts Act semantics |
+
+Source audit: `source/dva-schedule-text-formalisation-2026-12-27.md`. Exact-head CI passed at `6e560c7429257e333f79e6f62c4cfe7e9960a398` in [run 52157559410](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52157559410).
