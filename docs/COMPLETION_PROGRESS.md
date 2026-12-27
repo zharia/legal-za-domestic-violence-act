@@ -10161,3 +10161,12 @@ The DVA-only model for paragraphs (a)–(b) is integrated into `DomesticViolence
 ## DVA section 1(1) final "this Act" definition — literal cross-reference only — 27 December 2026
 
 Added `DVAActOnly/ThisActDefinition.lean`. It preserves the DVA's words "this Act includes the regulations" as one literal external-reference marker. It does not import, define, enumerate or formalise any regulation. The amendment's punctuation/list-connective operation is retained in the source reconciliation. Core integration passed; executable inventory and exact-head full CI are pending.
+
+
+## DVA section 1(1) final "this Act" reference — accepted — 27 December 2026
+
+The literal "includes the regulations" reference is now represented by a single external-reference marker. No regulation content is formalised. Exact-head full CI [52177056633](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52177056633) passed at `258ef506c0d0e70c291da09b470da7918b95675e`.
+
+## DVA section 1(1) educator — integrated, verification pending — 27 December 2026
+
+Added `DVAActOnly/Educator.lean`. It preserves four activity routes (teach, educate, train, professional educational services), the professional-therapy and education-psychological-service examples plus an open other-service case, and eight public/private institutional classes. The South African Schools Act, FET Colleges Act and Higher Education Act references are opaque qualification inputs only. The DVA's separate public/private college phrase is not given an unstated external statutory gate. The exclusively-extracurricular appointee is expressly represented but is not turned into a separate qualification condition. Core and executable integration are in progress; exact-head CI is pending.
