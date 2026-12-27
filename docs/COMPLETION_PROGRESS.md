@@ -10175,3 +10175,12 @@ Added `DVAActOnly/Educator.lean`. It preserves four activity routes (teach, educ
 ## DVA section 1(1) educator — integrated and CI-accepted — 27 December 2026
 
 The Act-only educator model is integrated into the core. It preserves the DVA's teaching/education/training and professional-educational-service alternatives, professional therapy and education psychological services examples, eight public/private institutional classes, and the express extracurricular-appointee inclusion. The South African Schools Act, FET Colleges Act and Higher Education Act references remain opaque qualification inputs; no external statute content is imported. Exact-head full CI [52177572803](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52177572803) passed at `495b9d145762d9f536db1db2c38cd59b071eaaa2`.
+
+
+## DVA section 1(1) electronic communication — accepted — 28 December 2026
+
+`DVAActOnly/ElectronicCommunication.lean` is integrated and passed exact-head full CI [52177875549](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52177875549), code head `d8b0c6f0cd758ad121dd25e09a5c97714305c7ab`. The model preserves the non-exhaustive representation list, all picture-nature alternatives, combinations/parts, and the separate information-representation and DVA-service-disclosure conditions. The service definition and identity-linked join remain outstanding; no Electronic Communications Act content is imported.
+
+## DVA section 1(1) electronic communications identity number — integrated, verification pending — 28 December 2026
+
+Added `DVAActOnly/ElectronicIdentityNumber.lean`, integrated into the Act-only core and executable inventory. It preserves a technical identification label and the origin OR destination alternatives without assuming telephone-number, natural-person, uniqueness, allocation or formatting semantics. Exact-head CI is pending.
