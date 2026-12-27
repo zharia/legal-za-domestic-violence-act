@@ -5761,6 +5761,12 @@ structure Regulation35ChildMeansTestDecision where
   childAssistedByParentOrGuardian : Prop
   parentOrGuardianIdentity : Option Nat
   parentGuardianRelationshipRecorded : Prop
+  parentGuardianRelationshipEvidenceIdentity : Option Nat
+  parentGuardianRelationshipSourceLocator : String
+  parentGuardianRelationshipOriginRecorded : Prop
+  parentGuardianRelationshipAuthenticityAssessed : Prop
+  incomeCalculationSubjectIdentity : Nat
+  assetCalculationSubjectIdentity : Nat
   childMeansTakenIntoAccount : Prop
   parentOrGuardianMeansTakenIntoAccount : Prop
   parentOrGuardianExceedsMeansTest : Prop
@@ -5776,6 +5782,11 @@ def Regulation35ChildMeansTestDecisionCompliant
   0 < decision.applicantIdentity ∧
   decision.childIdentity = decision.applicantIdentity ∧
   0 < decision.meansTestAssessmentIdentity ∧
+  0 < decision.meansConsideredSubjectIdentity ∧
+  decision.incomeCalculationSubjectIdentity =
+    decision.meansConsideredSubjectIdentity ∧
+  decision.assetCalculationSubjectIdentity =
+    decision.meansConsideredSubjectIdentity ∧
   (match decision.basis with
    | .childOwnMeans =>
        decision.meansConsideredSubjectIdentity = decision.childIdentity ∧
@@ -5791,6 +5802,13 @@ def Regulation35ChildMeansTestDecisionCompliant
        decision.childAssistedByParentOrGuardian ∧
        ¬ decision.childNotAssistedByParentOrGuardian ∧
        decision.parentGuardianRelationshipRecorded ∧
+       (∃ relationshipEvidenceIdentity,
+         decision.parentGuardianRelationshipEvidenceIdentity =
+           some relationshipEvidenceIdentity ∧
+         0 < relationshipEvidenceIdentity) ∧
+       decision.parentGuardianRelationshipSourceLocator ≠ "" ∧
+       decision.parentGuardianRelationshipOriginRecorded ∧
+       decision.parentGuardianRelationshipAuthenticityAssessed ∧
        (∃ parentIdentity, decision.parentOrGuardianIdentity = some parentIdentity ∧
          0 < parentIdentity) ∧
        decision.parentOrGuardianMeansTakenIntoAccount ∧
@@ -5801,6 +5819,13 @@ def Regulation35ChildMeansTestDecisionCompliant
        decision.childAssistedByParentOrGuardian ∧
        ¬ decision.childNotAssistedByParentOrGuardian ∧
        decision.parentGuardianRelationshipRecorded ∧
+       (∃ relationshipEvidenceIdentity,
+         decision.parentGuardianRelationshipEvidenceIdentity =
+           some relationshipEvidenceIdentity ∧
+         0 < relationshipEvidenceIdentity) ∧
+       decision.parentGuardianRelationshipSourceLocator ≠ "" ∧
+       decision.parentGuardianRelationshipOriginRecorded ∧
+       decision.parentGuardianRelationshipAuthenticityAssessed ∧
        (∃ parentIdentity, decision.parentOrGuardianIdentity = some parentIdentity ∧
          0 < parentIdentity) ∧
        decision.parentOrGuardianMeansTakenIntoAccount ∧
