@@ -43,3 +43,12 @@ The Form 38 content record now carries positive identities for the case, applica
 ### Exact-head CI acceptance — Form 38 identity continuity
 
 The Form 38 typed identity fields and application-level identity join passed the pinned Lean build, proof-hole scan and executable model inventory at code head `d2fba3c634943d069a09677ea99b0e51e7512780` in [run 52035725756](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52035725756). Intermediate runs `52035232985`, `52035314460`, `52035447409`, `52035466972` and `52035488450` exposed missing fixture fields and an opaque identity predicate in simp-based regressions. The fixture was completed and the identity predicate made simp-visible; the corrected exact code head passed.
+
+
+### Regulation 30 Form 38 requested-relief identity — 27 December 2026
+
+`Regulation30Form38Content` now contains a typed `requestedRelief` value (`setAside` or `vary`) rather than relying solely on the application wrapper and an untyped statement that relief is identified. Form 38 completeness conditionally requires variation terms when the form itself says `.vary`. `Regulation30Compliant` now requires the typed relief on Form 38 to equal the application-level relief. Added regressions rejecting a variation without terms, a wrapper/form disagreement (Form 38 says vary while the wrapper says set aside), and confirming that a set-aside request need not fabricate variation terms. This closes a semantic split where the form and application could each appear complete while seeking different legal relief. Exact-head CI pending.
+
+### Regulation 28 sentencing interpretation — correction retained in audit trail
+
+The first conviction/penalty biconditional was too strong because it made a sanction mandatory whenever a conviction occurred. It is superseded by the narrower rule: any fine or imprisonment must follow conviction, but conviction alone does not force a particular sentence. The one-year imprisonment ceiling remains. Regressions cover conviction without a sanction and penalty without conviction. This correction is recorded explicitly rather than rewriting the earlier milestone entry.
