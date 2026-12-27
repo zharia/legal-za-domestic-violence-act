@@ -1,5 +1,6 @@
 import DVAActOnly.Preamble
 import DVAActOnly.Offences
+import DVAActOnly.ReportingProtection
 import DVAActOnly.AmendmentChronology
 import DVAActOnly.Schedule
 import DVAActOnly.Coverage
