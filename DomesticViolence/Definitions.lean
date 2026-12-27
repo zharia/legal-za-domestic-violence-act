@@ -1785,13 +1785,19 @@ structure Section1ThirdPartyHarassmentRemedyFacts where
   complainant : Person
   thirdPartyActor : Person
   actorDefinitionLink : ThirdPartyActorOutsiderDefinitionLink
+  respondentDefinitionLink : RespondentDefinitionProtectionOrderLink
   attributionLink : ThirdPartyAttributionOutsiderLink
   conductWouldBeDomesticViolenceIfCommittedByRespondent : Prop
   conductConstitutesHarassmentUnderProtectionFromHarassmentAct : Prop
 
 def Section1ThirdPartyActorAttributionLinked
     (f : Section1ThirdPartyHarassmentRemedyFacts) : Prop :=
+  RespondentDefinitionProtectionOrderLinked f.respondentDefinitionLink ∧
+  f.respondentDefinitionLink.protectionOrder.complainant = f.complainant ∧
+  f.respondentDefinitionLink.relationshipLink.assessment.usedOrAllegedlyUsedThirdPartyActor ∧
   ThirdPartyAttributionOutsiderLinked f.attributionLink ∧
+  f.attributionLink.attribution.respondent =
+    f.respondentDefinitionLink.relationshipLink.assessment.person ∧
   f.attributionLink.attribution.actor = f.thirdPartyActor ∧
   f.attributionLink.complainantIdentity = f.complainant ∧
   f.attributionLink.outsiderEvidence =
