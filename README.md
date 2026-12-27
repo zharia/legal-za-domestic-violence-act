@@ -2077,3 +2077,8 @@ The Form 38 content record now carries positive identities for the case, applica
 ### Form 39 typed identity continuity — 27 December 2026
 
 The Form 39 content model now carries positive identities for the case, complainant, respondent, applicant and existing protection order. A new identity predicate binds those values, plus the typed applicant role, to the Regulation 31 identity link. This ensures that the actual notice content cannot silently diverge from the Form 38 application and forwarding records while a parallel identity structure remains internally consistent. Negative regressions reject a substituted applicant and respondent. The court outcome remains distinct from the requested relief; this increment does not decide the merits of the court's decision. Exact-head CI pending.
+
+
+### Exact-head CI acceptance — Form 38 identity continuity
+
+The Form 38 typed identity fields and application-level identity join passed the pinned Lean build, proof-hole scan and executable model inventory at code head `d2fba3c634943d069a09677ea99b0e51e7512780` in [run 52035725756](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52035725756). Intermediate runs `52035232985`, `52035314460`, `52035447409`, `52035466972` and `52035488450` exposed missing fixture fields and an opaque identity predicate in simp-based regressions. The fixture was completed and the identity predicate made simp-visible; the corrected exact code head passed.
