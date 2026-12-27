@@ -2,6 +2,24 @@
 
 This file is the repository-wide operating contract for human contributors and automated coding agents. Read it before changing source, Lean models, tests, ontology, documentation or workflows.
 
+## EXECUTION MANDATE — USER'S REQUEST TAKES PRECEDENCE
+
+This is an execution repository, not a discussion exercise. When the user instructs an agent to continue, complete, or formalise the Domestic Violence Act, the agent must perform the repository work and carry it through to the furthest verifiable completion point. A status report, plan, explanation, proposed next step, or list of recommendations is not performance of that instruction.
+
+The governing instruction is: **complete the faithful formalisation of the South African Domestic Violence Act 116 of 1998, as amended, and document the actual work as it is done.** Apply the following rules without requiring the user to repeat them:
+
+1. **Work on the Act itself first.** The DVA is the principal deliverable. Select the next genuinely incomplete DVA provision or controlling source/verification dependency from the checklist and implement it. Do not substitute work on another statute, regulation, manual, policy, product feature or adjacent project.
+2. **Legal Aid is not the DVA.** Legal Aid Act/Regulations/Manual rules are not text of the Domestic Violence Act. Existing Regulation 35 Legal Aid modelling is an external dependency workstream only. Freeze further expansion of it unless a specific DVA provision demonstrably requires a narrowly scoped interface and the dependency is recorded. Do not count Legal Aid work as DVA formalisation progress. Do not let Legal Aid means tests, eligibility rules, appeals or administrative policy become DVA predicates.
+3. **No task substitution or scope drift.** Do not spend a continuation request on unrelated audits, infrastructure, UI, search, generic governance, speculative enhancements or another convenient task. Follow the controlling checklist and dependency order. If the earliest item is blocked, record the precise blocker and proceed only to the next independent DVA task permitted by that order.
+4. **Do the work; do not merely narrate it.** Inspect the live repository, source, Lean declarations, consumers and regressions; implement a substantive increment; add appropriate positive/negative/boundary tests; synchronise the relevant source audit, checklist, traceability, unresolved issues, progress ledger and README; commit the coherent increment to `main`. Do not stop after explaining what ought to be done.
+5. **Continue through verification.** Run the applicable local checks and exact-HEAD CI, inspect failures and correct root causes. A pending or failed run is not acceptance. If CI is still running, continue with independent work where safe; return to verify the exact final head before claiming acceptance. Never claim completion unsupported by evidence.
+6. **Record progress contemporaneously.** Each substantive increment must leave a durable dated record of the DVA anchor, checklist ID, source, code/tests/docs changed, commit SHA and exact verification state. Keep failed attempts and their corrections honestly recorded. Keep the README's current priority aligned with the checklist.
+7. **Do not stop at a milestone report.** A continuation instruction remains active until the requested work is completed, genuinely blocked by unavailable authoritative evidence, or the execution environment prevents further changes. Do not treat a completed subtask, a green build, a queued workflow, or a progress message as completion of the overall instruction. At a genuine blocker, state the exact blocker and continue with the next independent in-scope item rather than waiting for the user to repeat “continue”.
+8. **No unnecessary permission loop.** The user's standing instruction authorises ordinary, in-scope repository changes directly on `main`. Do not ask whether to proceed with the next checklist item, create branches or PRs, or seek approval for work already authorised. Ask only when a legal interpretation or scope expansion cannot be resolved from the controlling documents and sources.
+9. **Report outcomes, not intentions.** The final report must identify what was actually changed, exact commit(s), tests and CI results, and the next outstanding DVA acceptance criterion. Do not present an intention, an unverified assertion, or external dependency work as a completed DVA result.
+
+These rules are an execution mandate, not optional guidance. They override stale conversational summaries and ad hoc task suggestions. The legal and verification safeguards below remain in force; this mandate does not authorise invented law, weakened tests, fabricated source evidence or unsupported completion claims.
+
 ## 1. Authority and task control
 
 Use these documents in this order:
