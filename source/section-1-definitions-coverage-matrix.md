@@ -140,3 +140,8 @@ The s 1(1) “communication” definition is one unnumbered parent with no enact
 
 
 **Section 6 court-definition extension (25 Dec 2026):** the same `Section6FinalOrderCourtDefinitionLink` now also composes with the activated s 6(2) opposed hearing, s 6(2A) interim non-appearance route, s 6(2B) no-interim route and s 6(3)(b) protected-questioning power. Each court-qualification gate is conditional on its own event; the no-trigger s 6(2A) regression preserves the boundary. Source: `source/section-1-court-definition-section-6-final-order-link-2026-12-25.md`. Expanded code head `eb55176700a621422919bcd640ecc62f3cdfb0b0`; exact-head CI pending.
+
+
+## s 1(2)(a) remedy consumer update — 27 December 2026
+
+The paragraph (a) remedy now consumes the canonical third-party actor definition link rather than a bare qualification proposition. Section1ThirdPartyHarassmentRemedyAvailable requires the same actor and complainant identities as the remedy facts and the six-route outsider evidence. The PHA harassment predicate remains external. Positive and negative regressions are in DomesticViolence/Verification.lean. Code head 06b49e76a5020a424dc6aa95e825957652877b54; exact-head CI pending. This closes one bounded A5 consumer gap only.
