@@ -1,5 +1,6 @@
 import DVAActOnly.Definitions
 import DVAActOnly.Educator
+import DVAActOnly.HealthCarePersonnel
 import DVAActOnly.Section18BDirectives
 
 namespace DomesticViolenceAct
@@ -36,8 +37,7 @@ structure DVASection1FunctionaryDetailedEvidence where
   personIdentity : Nat
   route : DVASection1FunctionaryRoute
   medicalPractitionerRegisteredUnderReferencedAct : Prop
-  healthCarePersonnelQualifiesUnderReferencedDefinition : Prop
-  healthCarePersonnelCategoryDesignatedAsFunctionaryUnderDVASection18BDirective : Prop
+  healthCarePersonnelEvidence : Option DVASection1HealthCarePersonnelFacts
   socialWorkerQualifies : Prop
   publicHealthEstablishmentOfficialStatus : Prop
   employedByPublicHealthEstablishment : Prop
@@ -51,8 +51,9 @@ def DVASection1FunctionaryDetailedQualifies
   | .medicalPractitioner =>
       f.medicalPractitionerRegisteredUnderReferencedAct
   | .healthCarePersonnel =>
-      f.healthCarePersonnelQualifiesUnderReferencedDefinition ∧
-      f.healthCarePersonnelCategoryDesignatedAsFunctionaryUnderDVASection18BDirective
+      ∃ evidence, f.healthCarePersonnelEvidence = some evidence ∧
+        evidence.personIdentity = f.personIdentity ∧
+        DVASection1HealthCarePersonnelQualifies evidence
   | .socialWorker => f.socialWorkerQualifies
   | .publicHealthEstablishmentOfficial =>
       f.publicHealthEstablishmentOfficialStatus ∧
@@ -70,10 +71,10 @@ theorem dva_s1_functionary_health_care_personnel_requires_both_DVA_conditions
     (f : DVASection1FunctionaryDetailedEvidence)
     (hRoute : f.route = .healthCarePersonnel)
     (h : DVASection1FunctionaryDetailedQualifies f) :
-    f.healthCarePersonnelQualifiesUnderReferencedDefinition ∧
-    f.healthCarePersonnelCategoryDesignatedAsFunctionaryUnderDVASection18BDirective := by
-  simp [DVASection1FunctionaryDetailedQualifies,hRoute] at h
-  exact h
+    ∃ evidence, f.healthCarePersonnelEvidence = some evidence ∧
+      evidence.personIdentity = f.personIdentity ∧
+      DVASection1HealthCarePersonnelQualifies evidence := by
+  simpa [DVASection1FunctionaryDetailedQualifies,hRoute] using h
 
 theorem dva_s1_functionary_public_health_official_requires_office_and_employment
     (f : DVASection1FunctionaryDetailedEvidence)
@@ -108,8 +109,10 @@ private def functionaryFixture
   { personIdentity := 77
     route := route
     medicalPractitionerRegisteredUnderReferencedAct := medical
-    healthCarePersonnelQualifiesUnderReferencedDefinition := health
-    healthCarePersonnelCategoryDesignatedAsFunctionaryUnderDVASection18BDirective := healthDesignated
+    healthCarePersonnelEvidence := some {
+      personIdentity := 77
+      qualifiesUnderReferencedDefinition := health
+      belongsToCategoryOrClassDesignatedAsFunctionaryUnderDVASection18BDirective := healthDesignated }
     socialWorkerQualifies := socialWorker
     publicHealthEstablishmentOfficialStatus := official
     employedByPublicHealthEstablishment := employed
