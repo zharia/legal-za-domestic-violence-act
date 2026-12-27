@@ -46,3 +46,8 @@ The detailed model is consumed by the s 2A reporting trigger and the downstream 
 ## Health-care-personnel integration refinement
 
 The health-care-personnel route no longer stores duplicated untyped proposition fields. It now consumes `DVASection1HealthCarePersonnelFacts`, requires the full cumulative qualification, and binds the nested person identity to the functionary identity. The dedicated module and integration passed exact-head full CI [52186339431](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52186339431).
+
+
+## Downstream health-care-personnel refinement
+
+The health-care-personnel branch now consumes the dedicated `DVASection1HealthCarePersonnelFacts` type, requires both statutory conditions, and binds its person identity to the functionary. This refinement passed exact-head full CI [52186339431](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52186339431).
