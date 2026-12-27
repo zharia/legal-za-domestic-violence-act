@@ -42,3 +42,8 @@ The first full build exposed proof issues in the separate section 1 physical-abu
 Added a positive section 18B(1) issuance fixture and negative fixtures for omission of the Police Cabinet portfolio from consultation and for Gazette publication being absent. This tests the consultation and publication requirements rather than relying solely on the inventories. Section 18B(3) has a two-class inventory (functionary and other person); disciplinary steps are required conditionally upon failure to comply with a directive. The executable inventory now reports both classes.
 
 The Section18BDirectives module built successfully in the run that exposed unrelated section 1 physical-abuse and section 2A proof issues. Exact-head full CI for the added section 18B(1) regressions and the latest core/executable inventories is queued; no whole-core acceptance is claimed.
+
+
+## Exact-head verification accepted
+
+Exact-head full CI [52164865994](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52164865994) passed at code head `1a4d2b618bffed7dc7725abb150aeec3a2ad2b27`, including full Lean build and executable inventory. The accepted head includes the section 18B consultation/Gazette regressions and core/executable inventories.
