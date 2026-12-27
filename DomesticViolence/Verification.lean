@@ -20502,7 +20502,11 @@ def regulation28ValidNoticeSource : Regulation28NoticeSourceEvidence :=
     hearingIdentityInNotice := 283
     hearingIdentityInDocket := 283
     icmsCaptureRecordIdentity := 28010
+    icmsCaptureArtifactIdentity := 28015
+    icmsCaptureArtifactIdentityInRecord := 28015
     prosecutorDocketFilingRecordIdentity := 28011
+    prosecutorDocketFilingArtifactIdentity := 28016
+    prosecutorDocketFilingArtifactIdentityInRecord := 28016
     clerkCopyDispatchRecordIdentity := 28012
     clerkCopyDocumentIdentity := 28001
     clerkCopyDocumentIdentityInDispatch := 28001
@@ -20533,6 +20537,34 @@ def regulation28ValidNoticeSource : Regulation28NoticeSourceEvidence :=
 
 example : Regulation28NoticeSourceEvidenceLinked
     regulation28ValidIntegratedNotice regulation28ValidNoticeSource := by
+  simp [Regulation28NoticeSourceEvidenceLinked,
+    Regulation28IntegratedNoticeCompliant, Regulation28Compliant,
+    Regulation28Form36ContentComplete, Regulation28IdentityLinked,
+    Regulation28WarrantIssueLawful, Regulation28WarrantGatewaySatisfied,
+    regulation28ValidIntegratedNotice, regulation28ValidNotice,
+    regulation28ValidForm36, regulation28ValidWarrant,
+    regulation28ValidNoticeSource]
+
+/-- The ICMS capture artifact must be the artifact identified by
+the capture record. -/
+example : ¬ Regulation28NoticeSourceEvidenceLinked
+    regulation28ValidIntegratedNotice
+    { regulation28ValidNoticeSource with
+      icmsCaptureArtifactIdentityInRecord := 28017 } := by
+  simp [Regulation28NoticeSourceEvidenceLinked,
+    Regulation28IntegratedNoticeCompliant, Regulation28Compliant,
+    Regulation28Form36ContentComplete, Regulation28IdentityLinked,
+    Regulation28WarrantIssueLawful, Regulation28WarrantGatewaySatisfied,
+    regulation28ValidIntegratedNotice, regulation28ValidNotice,
+    regulation28ValidForm36, regulation28ValidWarrant,
+    regulation28ValidNoticeSource]
+
+/-- The prosecutor-docket filing cannot cite a different artifact from
+the one identified by its filing record. -/
+example : ¬ Regulation28NoticeSourceEvidenceLinked
+    regulation28ValidIntegratedNotice
+    { regulation28ValidNoticeSource with
+      prosecutorDocketFilingArtifactIdentity := 0 } := by
   simp [Regulation28NoticeSourceEvidenceLinked,
     Regulation28IntegratedNoticeCompliant, Regulation28Compliant,
     Regulation28Form36ContentComplete, Regulation28IdentityLinked,
