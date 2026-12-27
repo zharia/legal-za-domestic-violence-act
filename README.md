@@ -2442,3 +2442,8 @@ The corrected one-way conviction gateway and no-mandatory-sentence regression pa
 ### Exact-head verification — Regulation 31 party-specific delivery modes — 27 December 2026
 
 The Regulation 31 delivery-mode provenance fields and both negative regressions passed the complete CI pipeline at code head `e4886969bd06b4a79cc1226a9c84e455c30081f2`, Actions run [52130810800](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52130810800). Patch checks, proof-hole scan, pinned Lean build and executable model inventory all passed. The preceding semantics-only commit `ad9c17d0c94f03a426d3553d623de1c0980e7882` failed model inventory because the new source fields had not yet been populated in the positive fixture; the fixture and regression commit then passed. This failure remains in Actions history.
+
+
+### Regulation 33 source-artifact provenance links — 27 December 2026
+
+Regulation33RegisterSourceEvidence now explicitly identifies the source artefact for each relevant capture/upload operation: notice ICMS capture -> notice artefact; notice repository upload -> notice artefact; outcome repository upload -> outcome artefact; and (conditionally) outcome-order ICMS capture -> related-order artefact. The generated capture/upload artefact remains distinct; the new source reference identifies what the operation is about without assuming byte identity between original and derived copies. When no related order exists, its source-artifact reference must also be absent. Four negative regressions reject substituted source references. A focused source audit has been added at source/regulation-33-register-provenance-audit-2026-12-27.md. Exact-head CI pending.
