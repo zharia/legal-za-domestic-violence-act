@@ -193,31 +193,4 @@ example : ¬ DVASection1FunctionaryQualifies
 
 
 
-/-! DVA respondent attribution: a respondent may commit an act directly or
-use a third-party actor. The third-party-actor qualification is a DVA-defined
-predicate and remains opaque here until its dedicated section 1 formalisation. -/
-
-inductive DVASection1RespondentAttribution
-  | respondent
-  | thirdPartyActorUsedByRespondent
-      (qualifiesAsThirdPartyActorUnderDVASection1 : Prop)
-
-def DVASection1RespondentAttributionQualifies
-    (respondentIdentity actorIdentity : Nat) :
-    DVASection1RespondentAttribution → Prop
-  | .respondent => actorIdentity = respondentIdentity
-  | .thirdPartyActorUsedByRespondent qualification => qualification
-
-
-example : DVASection1RespondentAttributionQualifies 10 10 .respondent := by
-  simp [DVASection1RespondentAttributionQualifies]
-
-example : DVASection1RespondentAttributionQualifies 10 99
-    (.thirdPartyActorUsedByRespondent True) := by
-  simp [DVASection1RespondentAttributionQualifies]
-
-example : ¬ DVASection1RespondentAttributionQualifies 10 99
-    (.thirdPartyActorUsedByRespondent False) := by
-  simp [DVASection1RespondentAttributionQualifies]
-
 end DomesticViolenceAct
