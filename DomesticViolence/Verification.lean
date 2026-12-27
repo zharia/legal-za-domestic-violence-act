@@ -25453,6 +25453,191 @@ example : Regulation35ChildMeansTestDecisionLinked
     regulation35ChildMeansTestDecisionGuardianMeans,
     regulation35ImportedRuleSourceFixture]
 
+def regulation35LegalAidManualV7Source :
+    Regulation35LegalAidManualSourceEvidence :=
+  { manualVersionIdentity := 35700
+    versionNumber := 7
+    effectiveFrom := "2023-06-14"
+    sectionLocator := "Legal Aid Manual Version 7, §§3.5.1–3.5.4"
+    sourceLocator :=
+      "https://legal-aid.co.za/wp-content/uploads/2023/05/Legal-Aid-Manual_VERSION-7_implementation-from-14-June-2023.pdf"
+    sourceOriginRecorded := True
+    authenticityAssessed := True }
+
+def regulation35FirstCivilRefusalAppeal :
+    Regulation35LegalAidRefusalAppeal :=
+  { caseIdentity := 3500
+    applicantIdentity := 3501
+    applicationRefused := True
+    refusalDecisionIdentity := 35710
+    tier := .first
+    appealAuthority := .provincialExecutive
+    applicantInformedOfAppealRight := True
+    refusalReasonsCommunicated := True
+    appealLodged := True
+    appealIdentity := some 35711
+    writtenGroundsSubmitted := True
+    writtenGroundsEvidenceIdentity := some 35712
+    applicationDocumentsForwarded := True
+    applicationDocumentsBundleIdentity := some 35713
+    refusalAuthorityCommentsForwarded := True
+    refusalAuthorityCommentsBundleIdentity := some 35714
+    appealDecisionRecorded := True
+    appealDecisionIdentity := some 35715
+    appealGranted := False
+    previousAppealDecisionIdentity := none
+    previousAppealDecisionRefused := False
+    internalRemediesExhausted := False
+    furtherInternalAppealAvailable := True
+    externalJudicialReliefMayBeSought := False }
+
+def regulation35SecondCivilRefusalAppeal :
+    Regulation35LegalAidRefusalAppeal :=
+  { caseIdentity := 3500
+    applicantIdentity := 3501
+    applicationRefused := True
+    refusalDecisionIdentity := 35715
+    tier := .second
+    appealAuthority := .chiefLegalExecutive
+    applicantInformedOfAppealRight := True
+    refusalReasonsCommunicated := True
+    appealLodged := True
+    appealIdentity := some 35716
+    writtenGroundsSubmitted := True
+    writtenGroundsEvidenceIdentity := some 35717
+    applicationDocumentsForwarded := True
+    applicationDocumentsBundleIdentity := some 35718
+    refusalAuthorityCommentsForwarded := True
+    refusalAuthorityCommentsBundleIdentity := some 35719
+    appealDecisionRecorded := True
+    appealDecisionIdentity := some 35720
+    appealGranted := False
+    previousAppealDecisionIdentity := some 35715
+    previousAppealDecisionRefused := True
+    internalRemediesExhausted := True
+    furtherInternalAppealAvailable := False
+    externalJudicialReliefMayBeSought := True }
+
+def regulation35FirstCivilRefusalAppealNotLodged :
+    Regulation35LegalAidRefusalAppeal :=
+  { regulation35FirstCivilRefusalAppeal with
+    appealLodged := False
+    appealIdentity := none
+    writtenGroundsSubmitted := False
+    writtenGroundsEvidenceIdentity := none
+    applicationDocumentsForwarded := False
+    applicationDocumentsBundleIdentity := none
+    refusalAuthorityCommentsForwarded := False
+    refusalAuthorityCommentsBundleIdentity := none
+    appealDecisionRecorded := False
+    appealDecisionIdentity := none
+    appealGranted := False
+    furtherInternalAppealAvailable := False }
+
+example : Regulation35LegalAidManualSourceEvidenceCompliant
+    regulation35LegalAidManualV7Source := by
+  simp [Regulation35LegalAidManualSourceEvidenceCompliant,
+    regulation35LegalAidManualV7Source]
+
+example : Regulation35LegalAidRefusalAppealLinked
+    regulation35ValidCaseScope
+    regulation35InitialConsultationApplication
+    regulation35FirstCivilRefusalAppeal
+    regulation35LegalAidManualV7Source := by
+  simp [Regulation35LegalAidRefusalAppealLinked,
+    Regulation35LegalAidRefusalAppealCompliant,
+    Regulation35LegalAidManualSourceEvidenceCompliant,
+    Regulation35LegalAidApplicationLinked,
+    Regulation35CaseScopeCompliant, Regulation35PersonScopeCompliant,
+    regulation35ValidCaseScope, regulation35ComplainantPerson,
+    regulation35ChildWithDisabilityPerson,
+    regulation35InitialConsultationApplication,
+    regulation35ComplainantGeneralPolicy,
+    regulation35FirstCivilRefusalAppeal,
+    regulation35LegalAidManualV7Source]
+
+example : Regulation35LegalAidRefusalAppealLinked
+    regulation35ValidCaseScope
+    regulation35InitialConsultationApplication
+    regulation35SecondCivilRefusalAppeal
+    regulation35LegalAidManualV7Source := by
+  simp [Regulation35LegalAidRefusalAppealLinked,
+    Regulation35LegalAidRefusalAppealCompliant,
+    Regulation35LegalAidManualSourceEvidenceCompliant,
+    Regulation35LegalAidApplicationLinked,
+    Regulation35CaseScopeCompliant, Regulation35PersonScopeCompliant,
+    regulation35ValidCaseScope, regulation35ComplainantPerson,
+    regulation35ChildWithDisabilityPerson,
+    regulation35InitialConsultationApplication,
+    regulation35ComplainantGeneralPolicy,
+    regulation35SecondCivilRefusalAppeal,
+    regulation35LegalAidManualV7Source]
+
+/-- The right to appeal does not compel an applicant to lodge an appeal. -/
+example : Regulation35LegalAidRefusalAppealCompliant
+    regulation35FirstCivilRefusalAppealNotLodged := by
+  simp [Regulation35LegalAidRefusalAppealCompliant,
+    regulation35FirstCivilRefusalAppealNotLodged,
+    regulation35FirstCivilRefusalAppeal]
+
+/-- The civil second-tier appeal goes to the Chief Legal Executive, not
+the criminal National Operations Executive. -/
+example : ¬ Regulation35LegalAidRefusalAppealCompliant
+    { regulation35SecondCivilRefusalAppeal with
+      appealAuthority := .provincialExecutive } := by
+  simp [Regulation35LegalAidRefusalAppealCompliant,
+    regulation35SecondCivilRefusalAppeal]
+
+/-- The first appeal must carry written grounds and the application
+documents and refusal authority comments to the Provincial Executive. -/
+example : ¬ Regulation35LegalAidRefusalAppealCompliant
+    { regulation35FirstCivilRefusalAppeal with
+      applicationDocumentsForwarded := False } := by
+  simp [Regulation35LegalAidRefusalAppealCompliant,
+    regulation35FirstCivilRefusalAppeal]
+
+example : ¬ Regulation35LegalAidRefusalAppealCompliant
+    { regulation35FirstCivilRefusalAppeal with
+      applicantInformedOfAppealRight := False } := by
+  simp [Regulation35LegalAidRefusalAppealCompliant,
+    regulation35FirstCivilRefusalAppeal]
+
+/-- A second-tier appeal can only follow an identified, unsuccessful
+Provincial Executive appeal. -/
+example : ¬ Regulation35LegalAidRefusalAppealCompliant
+    { regulation35SecondCivilRefusalAppeal with
+      previousAppealDecisionRefused := False } := by
+  simp [Regulation35LegalAidRefusalAppealCompliant,
+    regulation35SecondCivilRefusalAppeal]
+
+/-- After an unsuccessful Chief Legal Executive appeal, internal remedies
+are exhausted and no further internal appeal is available. -/
+example : ¬ Regulation35LegalAidRefusalAppealCompliant
+    { regulation35SecondCivilRefusalAppeal with
+      internalRemediesExhausted := False } := by
+  simp [Regulation35LegalAidRefusalAppealCompliant,
+    regulation35SecondCivilRefusalAppeal]
+
+example : ¬ Regulation35LegalAidRefusalAppealCompliant
+    { regulation35SecondCivilRefusalAppeal with
+      furtherInternalAppealAvailable := True } := by
+  simp [Regulation35LegalAidRefusalAppealCompliant,
+    regulation35SecondCivilRefusalAppeal]
+
+/-- A final refusal preserves the possibility of external judicial
+relief without pretending that judicial review has already been sought. -/
+example : ¬ Regulation35LegalAidRefusalAppealCompliant
+    { regulation35SecondCivilRefusalAppeal with
+      externalJudicialReliefMayBeSought := False } := by
+  simp [Regulation35LegalAidRefusalAppealCompliant,
+    regulation35SecondCivilRefusalAppeal]
+
+example : ¬ Regulation35LegalAidManualSourceEvidenceCompliant
+    { regulation35LegalAidManualV7Source with
+      versionNumber := 6 } := by
+  simp [Regulation35LegalAidManualSourceEvidenceCompliant,
+    regulation35LegalAidManualV7Source]
+
 def regulation35ChildDVAAidGround :
     Regulation35ChildDomesticViolenceAidGround :=
   { caseIdentity := 3500
