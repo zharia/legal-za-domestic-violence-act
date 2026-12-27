@@ -91,7 +91,7 @@ theorem dva_s1_damage_to_property_requires_same_property_and_complainant
     (h : DVASection1DamageToPropertyQualifies f) :
     f.propertyEvidence.complainantIdentity = f.complainantIdentity ∧
       f.propertyEvidence.propertyIdentity = f.propertyIdentity :=
-  ⟨h.2.1,h.2.2.1⟩
+  ⟨h.2.1.1,h.2.1.2.1⟩
 
 theorem dva_s1_damage_to_property_actual_route_requires_wilful_damage
     (f : DVASection1DamageToPropertyFacts)
