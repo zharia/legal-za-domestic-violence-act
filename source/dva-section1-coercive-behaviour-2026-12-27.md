@@ -24,3 +24,8 @@ Positive and negative fixtures cover both alternatives, the corresponding lawful
 ## Verification
 
 Exact-head full CI is pending. No acceptance claim is made until the full DVA-only build and executable inventory pass.
+
+
+## Verification acceptance
+
+The module is integrated into `DomesticViolenceActCore`; the executable reports two alternatives. Exact-head full CI [52171372965](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52171372965) passed at code head `1a0e536e15a81dc56b1da4bc69e5ab7b8d894b43`, including whitespace validation, proof-hole scan, Lake resolution, full DVA-only Lean build and executable inventory.
