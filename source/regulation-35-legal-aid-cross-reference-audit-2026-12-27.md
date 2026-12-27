@@ -221,3 +221,9 @@ The intermediate failed Actions runs are retained, not erased or counted as acce
 ### Regulation 35 — Regulation 22(4)(c) discretionary grant and recovery sequencing — 27 December 2026
 
 The child/guardian exception now distinguishes eligibility to be considered from an actual grant. A record may satisfy the Regulation 22(4)(c) conditions while Legal Aid South Africa declines to grant aid; this preserves the statutory "may be provided" discretion. A grant can occur only through the parent/guardian-exceeds-means, can-afford, but-fails/refuses/neglects route. Recovery proceedings against that adult can follow only an actual grant and remain optional; if instituted they require a positive proceeding identity. Added positive refusal and negative recovery-without-grant regressions. Semantics commit `41d1c5945122876e9b182ff0ec040fcfb0697933`; regression commit `f14abccbca3d4bb7a55312e02404f9e6772a8428`; source audit update `a19ee81dca2f3109c25ce05b39d28ed648ecba30`. Exact-head full CI is pending.
+
+
+
+### Regulation 35 — Regulation 23(5) assessment provenance — 27 December 2026
+
+The child-specific domestic-violence aid ground now requires separate, source-identified best-interests and substantial-injustice assessment records. Each record has a positive evidence identity, identifies the exact child applicant, carries a source locator, and records origin and authenticity assessment. A grant still requires both statutory findings; a considered refusal remains valid. Regressions reject a substituted child identity, missing injustice-assessment identity and empty source locator. Semantics commit `3b66cd10c4973da085cd6239b64307e6234a9b85`; fixture/regressions commit `3e36ecd63a9944e76a0b0c3fde3f2c2abf4416a4`; source-audit update `a76532859d51b0e2edc3888a9ab18c39658777ad`. Exact-head full CI pending.
