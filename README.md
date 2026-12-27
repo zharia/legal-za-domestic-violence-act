@@ -2248,3 +2248,6 @@ undefined
 ### Regulation 26 relevant-information capture source origin — 27 December 2026
 
 The Regulation 26 source packet now records source-origin evidence separately for the repository capture of the further warrant and for the capture of the relevant information associated with that warrant. These are distinct operations with distinct operation records and artifact identities; a single repository-capture origin assertion cannot stand in for both. Added a negative regression that removes only the relevant-information capture's source-origin assertion. The identity, artifact/record matching, same-day sequence, and warrant/case/party/station joins remain unchanged. This records provenance of the evidence source; it does not prove that the repository operation occurred. Exact-head CI pending.
+
+
+**Provenance precision:** later refinements distinguish legal-document identity from digital packaging. Regulation 26 permits the same warrant artifact to be reused across destination operations while retaining distinct operation records; Regulation 27 requires separate legal-document identities but permits shared digital containers. This avoids imposing unsupported file-separation requirements.
