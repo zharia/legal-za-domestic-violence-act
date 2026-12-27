@@ -3438,6 +3438,7 @@ structure Regulation28NoticeSourceEvidence where
   icmsCaptureArtifactIdentity : Nat
   icmsCaptureArtifactIdentityInRecord : Nat
   prosecutorDocketFilingRecordIdentity : Nat
+  prosecutorDocketFilingCompleted : Prop
   prosecutorDocketFilingArtifactIdentity : Nat
   prosecutorDocketFilingArtifactIdentityInRecord : Nat
   clerkCopyDispatchRecordIdentity : Nat
@@ -3525,6 +3526,7 @@ def Regulation28NoticeSourceEvidenceLinked
   source.icmsCaptureArtifactIdentity =
     source.icmsCaptureArtifactIdentityInRecord ∧
   0 < source.prosecutorDocketFilingRecordIdentity ∧
+  source.prosecutorDocketFilingCompleted ∧
   0 < source.prosecutorDocketFilingArtifactIdentity ∧
   source.prosecutorDocketFilingArtifactIdentity =
     source.prosecutorDocketFilingArtifactIdentityInRecord ∧
