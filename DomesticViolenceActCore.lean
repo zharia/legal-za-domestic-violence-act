@@ -77,9 +77,11 @@ theorem act_only_core_s1_intimidation_paragraph_inventory :
   dva_s1_intimidation_has_four_statutory_paragraphs
 
 theorem act_only_core_s1_intimidation_electronic_mode_inventory :
+    dvaSection1IntimidationElectronicThreatModes.length = 2 :=
   dva_s1_intimidation_has_two_electronic_threat_modes
 
 theorem act_only_core_s1_intimidation_compelled_choice_inventory :
+    dvaSection1IntimidationCompelledChoices.length = 2 :=
   dva_s1_intimidation_has_two_compelled_choices
 
 theorem act_only_core_s1_intimidation_route_inventory :
