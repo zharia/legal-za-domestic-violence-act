@@ -40104,6 +40104,8 @@ def regulation27ValidBreachSource : Regulation27BreachSourceEvidence :=
     warrantDocumentIdentityInWarrantRecord := 27005
     warrantArtifactIdentity := 27006
     warrantArtifactIdentityInPoliceBundle := 27006
+    policeReceiptDocumentIdentity := 27009
+    policeReceiptDocumentIdentityInRecord := 27009
     policeReceiptRecordIdentity := 27007
     policeReceiptArtifactIdentity := 27008
     policeReceiptArtifactIdentityInRecord := 27008
@@ -40165,14 +40167,28 @@ example : Regulation27BreachSourceEvidenceLinked
     regulation27ValidForm35Content,
     regulation27ValidBreachReportJoin, regulation27ValidBreachSource]
 
-/-- Distinct legal documents and the police receipt cannot be
-collapsed into one artifact identity, even if every record is changed to
-agree with the substituted identity. -/
-example : ¬ Regulation27BreachSourceEvidenceLinked
+/-- The same digital artifact may package multiple source
+documents; document identities, rather than byte/container identities,
+preserve the legal distinction. -/
+example : Regulation27BreachSourceEvidenceLinked
     regulation27ValidBreachReportJoin
     { regulation27ValidBreachSource with
       affidavitArtifactIdentity := 27004
       affidavitArtifactIdentityInPoliceReceipt := 27004 } := by
+  simp [Regulation27BreachSourceEvidenceLinked,
+    Regulation27BreachReportJoinCompliant, Regulation27BreachIdentityLinked,
+    Regulation27Form35ContentCompliant, Regulation27Compliant,
+    regulation27ValidBreachReportJoin, regulation27ValidPaperBreach,
+    regulation27ValidForm35Content, regulation27ValidBreachSource]
+
+/-- The affidavit, protection order, warrant and police receipt
+remain distinct legal documents even if their surrounding packet is
+otherwise internally consistent. -/
+example : ¬ Regulation27BreachSourceEvidenceLinked
+    regulation27ValidBreachReportJoin
+    { regulation27ValidBreachSource with
+      protectionOrderDocumentIdentity := 27001
+      protectionOrderDocumentIdentityInPoliceBundle := 27001 } := by
   simp [Regulation27BreachSourceEvidenceLinked,
     Regulation27BreachReportJoinCompliant, Regulation27BreachIdentityLinked,
     Regulation27Form35ContentCompliant, Regulation27Compliant,
