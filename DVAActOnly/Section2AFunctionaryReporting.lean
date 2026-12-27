@@ -71,4 +71,43 @@ theorem dva_s2a_services_or_referral_are_not_mandatory_compliance_elements
     f.reportCompletedWithoutDelay ∧ f.riskAssessmentConducted :=
   hCompliant hTrigger
 
+
+example : DVASection2AReportingTrigger
+    { reporterIdentity := 77
+      functionaryEvidence := .additionalPersonDesignatedUnderSection2A1 True
+      informationObtainedInCourseOfDuties := True
+      protectedPersonMayBeComplainant := True
+      reasonableGroundsAfterEvaluationToBelieveOrSuspect := True
+      reportCompletedWithoutDelay := False
+      riskAssessmentConducted := False
+      furtherServicesProvided := False
+      referralMade := False } := by
+  simp [DVASection2AReportingTrigger,DVASection1FunctionaryQualifies]
+
+example : DVASection2ACompliant
+    { reporterIdentity := 77
+      functionaryEvidence := .medicalPractitioner True
+      informationObtainedInCourseOfDuties := True
+      protectedPersonMayBeComplainant := True
+      reasonableGroundsAfterEvaluationToBelieveOrSuspect := True
+      reportCompletedWithoutDelay := True
+      riskAssessmentConducted := True
+      furtherServicesProvided := False
+      referralMade := False } := by
+  simp [DVASection2ACompliant,DVASection2AReportingTrigger,
+    DVASection1FunctionaryQualifies]
+
+example : ¬ DVASection2AReportingTrigger
+    { reporterIdentity := 77
+      functionaryEvidence := .socialWorker True
+      informationObtainedInCourseOfDuties := True
+      protectedPersonMayBeComplainant := True
+      reasonableGroundsAfterEvaluationToBelieveOrSuspect := False
+      reportCompletedWithoutDelay := False
+      riskAssessmentConducted := False
+      furtherServicesProvided := False
+      referralMade := False } := by
+  simp [DVASection2AReportingTrigger,DVASection1FunctionaryQualifies]
+
+
 end DomesticViolenceAct
