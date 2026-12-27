@@ -3350,6 +3350,8 @@ structure Regulation28IdentityLink where
   caseIdentityInClerkCopy : Nat
   protectionOrderClerkIdentity : Nat
   protectionOrderClerkIdentityInDispatch : Nat
+  prosecutorDocketIdentity : Nat
+  prosecutorDocketIdentityInFilingRecord : Nat
   respondentIdentity : Nat
   respondentIdentityInNotice : Nat
   respondentIdentityInHandingCertificate : Nat
@@ -3375,6 +3377,7 @@ def Regulation28IdentityLinked (j : Regulation28IntegratedNotice) : Prop :=
   let i := j.identity
   0 < i.caseIdentity ∧
   0 < i.protectionOrderClerkIdentity ∧
+  0 < i.prosecutorDocketIdentity ∧
   0 < i.respondentIdentity ∧
   0 < i.policeMemberIdentity ∧
   0 < i.hearingIdentity ∧
@@ -3384,6 +3387,8 @@ def Regulation28IdentityLinked (j : Regulation28IntegratedNotice) : Prop :=
   i.caseIdentity = i.caseIdentityInClerkCopy ∧
   i.protectionOrderClerkIdentity =
     i.protectionOrderClerkIdentityInDispatch ∧
+  i.prosecutorDocketIdentity =
+    i.prosecutorDocketIdentityInFilingRecord ∧
   i.respondentIdentity = i.respondentIdentityInNotice ∧
   i.respondentIdentity = i.respondentIdentityInHandingCertificate ∧
   i.respondentIdentity = i.respondentIdentityInDuplicateNotice ∧
@@ -3447,6 +3452,8 @@ structure Regulation28NoticeSourceEvidence where
   icmsCaptureArtifactIdentity : Nat
   icmsCaptureArtifactIdentityInRecord : Nat
   prosecutorDocketFilingRecordIdentity : Nat
+  prosecutorDocketIdentity : Nat
+  prosecutorDocketIdentityInFilingRecord : Nat
   prosecutorDocketFilingCompleted : Prop
   prosecutorDocketFilingArtifactIdentity : Nat
   prosecutorDocketFilingArtifactIdentityInRecord : Nat
@@ -3537,6 +3544,11 @@ def Regulation28NoticeSourceEvidenceLinked
   source.icmsCaptureArtifactIdentity =
     source.icmsCaptureArtifactIdentityInRecord ∧
   0 < source.prosecutorDocketFilingRecordIdentity ∧
+  0 < source.prosecutorDocketIdentity ∧
+  source.prosecutorDocketIdentity =
+    join.identity.prosecutorDocketIdentity ∧
+  source.prosecutorDocketIdentity =
+    source.prosecutorDocketIdentityInFilingRecord ∧
   source.prosecutorDocketFilingCompleted ∧
   0 < source.prosecutorDocketFilingArtifactIdentity ∧
   source.prosecutorDocketFilingArtifactIdentity =
