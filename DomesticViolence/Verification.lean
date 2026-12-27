@@ -39791,6 +39791,47 @@ example : ¬ Regulation25Form33ContentComplete
       statesRespondentMustHaveBeenServedWithProtectionOrder := False } := by
   simp [Regulation25Form33ContentComplete, regulation25ValidForm33Content]
 
+/-- Form 33 must state that the complainant is required to submit
+an affidavit describing the breach. -/
+example : ¬ Regulation25Form33ContentComplete
+    { regulation25ValidForm33Content with
+      statesComplainantMustSubmitAffidavitOfBreach := False } := by
+  simp [Regulation25Form33ContentComplete, regulation25ValidForm33Content]
+
+/-- The affidavit described by Form 33 must state the nature and
+circumstances of the breach. -/
+example : ¬ Regulation25Form33ContentComplete
+    { regulation25ValidForm33Content with
+      statesAffidavitMustDescribeNatureAndCircumstancesOfBreach := False } := by
+  simp [Regulation25Form33ContentComplete, regulation25ValidForm33Content]
+
+/-- Form 33 must specify police authority to arrest immediately on
+receipt of the complainant's affidavit. -/
+example : ¬ Regulation25Form33ContentComplete
+    { regulation25ValidForm33Content with
+      statesPoliceMayArrestUponReceiptOfAffidavit := False } := by
+  simp [Regulation25Form33ContentComplete, regulation25ValidForm33Content]
+
+/-- The immediate-arrest instruction must cite the statutory section
+8(4)(b) authority. -/
+example : ¬ Regulation25Form33ContentComplete
+    { regulation25ValidForm33Content with
+      statesImmediateArrestUnderSection8_4_b := False } := by
+  simp [Regulation25Form33ContentComplete, regulation25ValidForm33Content]
+
+/-- Form 33 must identify the alleged section 17(1)(a) offence. -/
+example : ¬ Regulation25Form33ContentComplete
+    { regulation25ValidForm33Content with
+      identifiesAllegedOffenceUnderSection17_1_a := False } := by
+  simp [Regulation25Form33ContentComplete, regulation25ValidForm33Content]
+
+/-- The magistrate's issue signature is part of Form 33's required
+content. -/
+example : ¬ Regulation25Form33ContentComplete
+    { regulation25ValidForm33Content with
+      magistrateSignatureRecorded := False } := by
+  simp [Regulation25Form33ContentComplete, regulation25ValidForm33Content]
+
 example : ¬ Regulation25WarrantSourceEvidenceLinked
     regulation25ValidWarrantJoin
     { regulation25ValidWarrantSource with form33IdentityInCourtRecord := 999 } := by
