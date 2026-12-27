@@ -50,6 +50,13 @@ inductive DVASection1EmotionalAbuseAnimalKind
   | otherAnimal
   deriving DecidableEq, Repr
 
+def dvaSection1EmotionalAbuseAnimalKinds :
+    List DVASection1EmotionalAbuseAnimalKind :=
+  [.householdPet,.otherAnimal]
+
+theorem dva_s1_emotional_abuse_has_two_animal_kinds :
+    dvaSection1EmotionalAbuseAnimalKinds.length = 2 := by decide
+
 inductive DVASection1EmotionalAbuseAnimalAction
   | harm
   | threatenToHarm
