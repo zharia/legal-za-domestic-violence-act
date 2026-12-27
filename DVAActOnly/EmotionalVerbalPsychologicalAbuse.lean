@@ -148,14 +148,14 @@ theorem dva_s1_emotional_abuse_has_eight_inclusive_illustrations :
 theorem dva_s1_emotional_abuse_requires_direction_and_mental_or_psychological_harm
     (f : DVASection1EmotionalAbuseFacts)
     (h : DVASection1EmotionalAbuseQualifies f) :
-    f.causesMentalOrPsychologicalHarm :=
-  h.2
+    f.conductTowardsComplainant ∧ f.causesMentalOrPsychologicalHarm :=
+  h
 
 theorem dva_s1_emotional_abuse_requires_mental_or_psychological_harm
     (f : DVASection1EmotionalAbuseFacts)
     (h : DVASection1EmotionalAbuseQualifies f) :
-    f.conductTowardsComplainant ∧ f.causesMentalOrPsychologicalHarm :=
-  ⟨h.1,h.2.1⟩
+    f.causesMentalOrPsychologicalHarm :=
+  h.2
 
 theorem dva_s1_emotional_abuse_does_not_require_a_listed_illustration
     (f : DVASection1EmotionalAbuseFacts)
@@ -224,10 +224,12 @@ example : ¬ DVASection1EmotionalAbuseIllustrationConsistent
 
 example : DVASection1EmotionalAbuseIllustrationQualifies 1
     (.threatsToCauseEmotionalPain 1 True) := by
+  unfold DVASection1EmotionalAbuseIllustrationQualifies
   decide
 
 example : ¬ DVASection1EmotionalAbuseIllustrationQualifies 1
     (.threatsToCauseEmotionalPain 1 False) := by
+  unfold DVASection1EmotionalAbuseIllustrationQualifies
   decide
 
 
@@ -242,46 +244,57 @@ example : DVASection1EmotionalAbuseQualifies
 
 example : DVASection1EmotionalAbuseIllustrationQualifies 1
     (.obsessivePossessivenessOrJealousy 1 True True) := by
+  unfold DVASection1EmotionalAbuseIllustrationQualifies
   decide
 
 example : ¬ DVASection1EmotionalAbuseIllustrationQualifies 1
     (.obsessivePossessivenessOrJealousy 1 True False) := by
+  unfold DVASection1EmotionalAbuseIllustrationQualifies
   decide
 
 example : DVASection1EmotionalAbuseIllustrationQualifies 1
     (.wilfulPropertyDamageInCloseVicinity 1 True 1) := by
+  unfold DVASection1EmotionalAbuseIllustrationQualifies
   decide
 
 example : ¬ DVASection1EmotionalAbuseIllustrationQualifies 1
     (.wilfulPropertyDamageInCloseVicinity 1 True 2) := by
+  unfold DVASection1EmotionalAbuseIllustrationQualifies
   decide
 
 example : DVASection1EmotionalAbuseIllustrationQualifies 1
     (.harmOrThreatToAnimal 1 .householdPet True 1) := by
+  unfold DVASection1EmotionalAbuseIllustrationQualifies
   decide
 
 example : ¬ DVASection1EmotionalAbuseIllustrationQualifies 1
     (.harmOrThreatToAnimal 1 .otherAnimal True 2) := by
+  unfold DVASection1EmotionalAbuseIllustrationQualifies
   decide
 
 example : DVASection1EmotionalAbuseIllustrationQualifies 1
     (.nonConsensualDisclosureOfPrivateInformation 1 True True True) := by
+  unfold DVASection1EmotionalAbuseIllustrationQualifies
   decide
 
 example : ¬ DVASection1EmotionalAbuseIllustrationQualifies 1
     (.nonConsensualDisclosureOfPrivateInformation 1 True False True) := by
+  unfold DVASection1EmotionalAbuseIllustrationQualifies
   decide
 
 example : DVASection1EmotionalAbuseIllustrationQualifies 1
     (.threatAgainstAnotherPersonOrTheirProperty 1 True True) := by
+  unfold DVASection1EmotionalAbuseIllustrationQualifies
   decide
 
 example : ¬ DVASection1EmotionalAbuseIllustrationQualifies 1
     (.threatAgainstAnotherPersonOrTheirProperty 1 True False) := by
+  unfold DVASection1EmotionalAbuseIllustrationQualifies
   decide
 
 example : DVASection1EmotionalAbuseIllustrationQualifies 1
     (.threatOfSuicideOrSelfHarm 1 True) := by
+  unfold DVASection1EmotionalAbuseIllustrationQualifies
   decide
 
 end DomesticViolenceAct
