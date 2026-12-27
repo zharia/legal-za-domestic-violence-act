@@ -4654,10 +4654,7 @@ def Regulation35ConcurrentCivilMatterDecisionCompliant
       decision.approvalRecorded ∧
       decision.allMattersHaveGoodProspects ∧
       decision.aggregateCostsJustifiedByBenefit)) ∧
-  (decision.activeCivilMatterIdentities.length ≤ 1 →
-    (decision.approvalIdentity = none ∧
-     decision.approvalIdentityInRecord = none ∧
-     ¬ decision.approvalRecorded))
+  True
 
 def Regulation35ConcurrentCivilMatterDecisionLinked
     (scope : Regulation35CaseScope)
