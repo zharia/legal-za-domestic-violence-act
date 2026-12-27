@@ -5642,6 +5642,7 @@ def Regulation37CommencementDate : String := "2023-04-14"
 
 /-- Regulation 37 ties commencement to the Gazette publication date. -/
 structure Regulation37CommencementEvent where
+  instrumentIdentity : Nat
   instrumentTitle : String
   gazettePublicationDate : String
   commencementDate : String
@@ -5649,6 +5650,7 @@ structure Regulation37CommencementEvent where
 
 def Regulation37CommencementCompliant
     (e : Regulation37CommencementEvent) : Prop :=
+  0 < e.instrumentIdentity ∧
   e.instrumentTitle = "Domestic Violence Regulations, 2022" ∧
   e.gazettePublicationDate = Regulation37CommencementDate ∧
   e.commencementDate = e.gazettePublicationDate ∧
@@ -5660,6 +5662,9 @@ modelled; the source assertions remain reviewable inputs. -/
 structure Regulation37CommencementSourceEvidence where
   instrumentDocumentIdentity : Nat
   instrumentArtifactIdentity : Nat
+  instrumentIdentityInCommencementEntry : Nat
+  instrumentTitleInSource : String
+  commencementDateInInstrument : String
   gazetteNumber : String
   regulationNoticeNumber : String
   gazettePublicationDate : String
@@ -5674,6 +5679,9 @@ def Regulation37CommencementSourceEvidenceLinked
   Regulation37CommencementCompliant event ∧
   0 < source.instrumentDocumentIdentity ∧
   0 < source.instrumentArtifactIdentity ∧
+  source.instrumentIdentityInCommencementEntry = event.instrumentIdentity ∧
+  source.instrumentTitleInSource = event.instrumentTitle ∧
+  source.commencementDateInInstrument = event.commencementDate ∧
   source.gazetteNumber = "48428" ∧
   source.regulationNoticeNumber = "R.3289" ∧
   source.gazettePublicationDate = event.gazettePublicationDate ∧
