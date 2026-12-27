@@ -22381,6 +22381,32 @@ example : ¬ Regulation34FinancialAssistanceSourceEvidenceLinked
     regulation34ComplainantOnlyJoin, regulation34ComplainantOnlyOrder,
     regulation34ComplainantOnlySource]
 
+/-- The source record must identify the same party or parties as
+the means finding in the court's assistance decision. -/
+example : ¬ Regulation34FinancialAssistanceSourceEvidenceLinked
+    regulation34ComplainantOnlyJoin
+    { regulation34ComplainantOnlySource with
+      meansFindingSubjectIdentities := [3403] } := by
+  simp [Regulation34FinancialAssistanceSourceEvidenceLinked,
+    Regulation34FinancialAssistanceJoinCompliant,
+    Regulation34FinancialAssistanceIdentityLinked,
+    Regulation34OptionalIdentityPositive, Regulation34Compliant,
+    regulation34ComplainantOnlyJoin, regulation34ComplainantOnlyOrder,
+    regulation34ComplainantOnlySource]
+
+/-- The record's subject identities cannot diverge from the canonical
+means-finding subject list. -/
+example : ¬ Regulation34FinancialAssistanceSourceEvidenceLinked
+    regulation34ComplainantOnlyJoin
+    { regulation34ComplainantOnlySource with
+      meansFindingSubjectIdentitiesInRecord := [3403] } := by
+  simp [Regulation34FinancialAssistanceSourceEvidenceLinked,
+    Regulation34FinancialAssistanceJoinCompliant,
+    Regulation34FinancialAssistanceIdentityLinked,
+    Regulation34OptionalIdentityPositive, Regulation34Compliant,
+    regulation34ComplainantOnlyJoin, regulation34ComplainantOnlyOrder,
+    regulation34ComplainantOnlySource]
+
 example : Regulation34FinancialAssistanceSourceEvidenceLinked
     regulation34ComplainantOnlyJoin regulation34ComplainantOnlySource := by
   simp [Regulation34FinancialAssistanceSourceEvidenceLinked,
