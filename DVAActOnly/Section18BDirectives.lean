@@ -128,12 +128,16 @@ def DVASection18BSubsection2Compliant
   ∀ topic, f.requiredTopicProvided topic
 
 structure DVASection18BDisciplinaryCoverageFacts where
-  adequateDisciplinaryStepsProvidedFor :
+  failsToComplyWithAnyDirective :
+    DVASection18BNonComplierClass → Prop
+  adequateDisciplinaryStepsTaken :
     DVASection18BNonComplierClass → Prop
 
 def DVASection18BSubsection3Compliant
     (f : DVASection18BDisciplinaryCoverageFacts) : Prop :=
-  ∀ actorClass, f.adequateDisciplinaryStepsProvidedFor actorClass
+  ∀ actorClass,
+    f.failsToComplyWithAnyDirective actorClass →
+      f.adequateDisciplinaryStepsTaken actorClass
 
 structure DVASection18BParliamentSubmissionFacts where
   directivesHaveTakenEffect : Prop
@@ -176,8 +180,10 @@ theorem dva_s18b_subsection2_requires_every_minimum_topic
 theorem dva_s18b_subsection3_requires_steps_for_both_actor_classes
     (f : DVASection18BDisciplinaryCoverageFacts)
     (h : DVASection18BSubsection3Compliant f) :
-    f.adequateDisciplinaryStepsProvidedFor .functionary ∧
-      f.adequateDisciplinaryStepsProvidedFor .otherPerson :=
+    (f.failsToComplyWithAnyDirective .functionary →
+      f.adequateDisciplinaryStepsTaken .functionary) ∧
+    (f.failsToComplyWithAnyDirective .otherPerson →
+      f.adequateDisciplinaryStepsTaken .otherPerson) :=
   ⟨h .functionary, h .otherPerson⟩
 
 theorem dva_s18b_subsection4_precedes_effect
@@ -207,5 +213,24 @@ example : ¬ DVASection18BSubsection4Compliant
       submittedToParliamentBeforeTakingEffect := False } := by
   intro h
   exact h True.intro
+
+
+example : DVASection18BSubsection3Compliant
+    { failsToComplyWithAnyDirective := fun _ => False
+      adequateDisciplinaryStepsTaken := fun _ => False } := by
+  intro actorClass hFailure
+  exact False.elim (hFailure)
+
+example : DVASection18BSubsection3Compliant
+    { failsToComplyWithAnyDirective := fun _ => True
+      adequateDisciplinaryStepsTaken := fun _ => True } := by
+  intro _ _
+  exact True.intro
+
+example : ¬ DVASection18BSubsection3Compliant
+    { failsToComplyWithAnyDirective := fun _ => True
+      adequateDisciplinaryStepsTaken := fun _ => False } := by
+  intro h
+  exact (h .functionary True.intro)
 
 end DomesticViolenceAct
