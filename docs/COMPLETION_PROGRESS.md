@@ -10144,3 +10144,10 @@ Added `DVAActOnly/Weapon.lean` and integrated it into the core and executable in
 ## DVA section 1(2)(c) — third-party personal attribution — 27 December 2026
 
 Added `DVAActOnly/ThirdPartyDeeming.lean`. This models the DVA's own deeming consequence separately from the section 1(1) definitions: where a respondent uses a qualifying third-party actor to commit an act of domestic violence against a complainant, the respondent is regarded as having personally committed that act for DVA purposes. The facts bind the same respondent, complainant, actor and stored actor evidence, retain the respondent's domestic-relationship gateway, and require the specific "used" route rather than conspiracy/procurement alone. A distinct typed `DVASection1RespondentPersonalAttribution` proposition records the statutory consequence. Exact-head CI is pending.
+
+
+## DVA section 1(2)(c) accepted; paragraphs (a)–(b) integrated — 27 December 2026
+
+Section 1(2)(c) now has a separate typed personal-attribution consequence. It binds the respondent, complainant, actor and stored third-party actor evidence; requires the respondent's DVA domestic-relationship gateway; and requires the specific "used" route. Exact-head full CI [52176561511](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52176561511) passed at `69a586e3832c4a48b06de5625fdd5eca180bcab7`.
+
+The next subsection tranche, s 1(2)(a)–(b), is now implemented in `DVAActOnly/ThirdPartyHarassmentRelief.lean`. Paragraph (a) preserves the DVA's non-preclusion rule with actual third-party commission, the DVA counterfactual and an opaque external harassment qualification. Paragraph (b) binds the same complainant/actor, s 4 protection-order application, paragraph (a) relief application and simultaneity. No Protection from Harassment Act content is imported. Core integration and exact-head CI are pending.
