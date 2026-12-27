@@ -159,7 +159,7 @@ theorem dva_s17_subsection1_has_four_paragraphs :
 /-- The penalty maxima expressed in years and fine/imprisonment alternatives.
 An absent fine amount is intentional: s 17(1) does not state a rand ceiling. -/
 structure DVASection17PenaltyText where
-  maximumImprisonmentYears : Nat
+  maximumImprisonmentMonths : Nat
   fineMayBeImposed : Bool
   imprisonmentMayBeImposed : Bool
   bothMayBeImposed : Bool
@@ -172,39 +172,39 @@ inductive DVASection17ConvictionHistory
 
 def DVASection17OriginalPenaltyFor :
     DVASection17Subsection1Paragraph → DVASection17PenaltyText
-  | .paragraphA => ⟨5,true,true,true⟩
-  | .paragraphB | .paragraphC | .paragraphD => ⟨2,true,true,true⟩
+  | .paragraphA => ⟨60,true,true,true⟩
+  | .paragraphB | .paragraphC | .paragraphD => ⟨24,true,true,true⟩
 
 def DVASection17AmendedPenaltyFor
     (paragraph : DVASection17Subsection1Paragraph)
     (history : DVASection17ConvictionHistory) : DVASection17PenaltyText :=
   match paragraph, history with
   | .paragraphA, .firstConviction => ⟨5,true,true,true⟩
-  | .paragraphA, .subsequentConviction => ⟨10,true,true,false⟩
+  | .paragraphA, .subsequentConviction => ⟨120,true,true,false⟩
   | .paragraphB, .firstConviction
   | .paragraphC, .firstConviction
   | .paragraphD, .firstConviction => ⟨2,true,true,true⟩
   | .paragraphB, .subsequentConviction
   | .paragraphC, .subsequentConviction
-  | .paragraphD, .subsequentConviction => ⟨4,true,true,true⟩
+  | .paragraphD, .subsequentConviction => ⟨48,true,true,true⟩
 
-theorem dva_s17_original_paragraph_a_penalty_five_years :
-    (DVASection17OriginalPenaltyFor .paragraphA).maximumImprisonmentYears = 5 := rfl
+theorem dva_s17_original_paragraph_a_penalty_sixty_months :
+    (DVASection17OriginalPenaltyFor .paragraphA).maximumImprisonmentMonths = 60 := rfl
 
-theorem dva_s17_original_paragraphs_b_to_d_penalty_two_years :
-    (DVASection17OriginalPenaltyFor .paragraphD).maximumImprisonmentYears = 2 := rfl
+theorem dva_s17_original_paragraphs_b_to_d_penalty_twenty_four_months :
+    (DVASection17OriginalPenaltyFor .paragraphD).maximumImprisonmentMonths = 24 := rfl
 
-theorem dva_s17_amended_a_first_conviction_five_years :
-    (DVASection17AmendedPenaltyFor .paragraphA .firstConviction).maximumImprisonmentYears = 5 := rfl
+theorem dva_s17_amended_a_first_conviction_sixty_months :
+    (DVASection17AmendedPenaltyFor .paragraphA .firstConviction).maximumImprisonmentMonths = 5 := rfl
 
-theorem dva_s17_amended_a_subsequent_conviction_ten_years :
-    (DVASection17AmendedPenaltyFor .paragraphA .subsequentConviction).maximumImprisonmentYears = 10 := rfl
+theorem dva_s17_amended_a_subsequent_conviction_one_hundred_twenty_months :
+    (DVASection17AmendedPenaltyFor .paragraphA .subsequentConviction).maximumImprisonmentMonths = 120 := rfl
 
-theorem dva_s17_amended_b_to_d_first_conviction_two_years :
-    (DVASection17AmendedPenaltyFor .paragraphC .firstConviction).maximumImprisonmentYears = 2 := rfl
+theorem dva_s17_amended_b_to_d_first_conviction_twenty_four_months :
+    (DVASection17AmendedPenaltyFor .paragraphC .firstConviction).maximumImprisonmentMonths = 2 := rfl
 
-theorem dva_s17_amended_b_to_d_subsequent_conviction_four_years :
-    (DVASection17AmendedPenaltyFor .paragraphC .subsequentConviction).maximumImprisonmentYears = 4 := rfl
+theorem dva_s17_amended_b_to_d_subsequent_conviction_forty_eight_months :
+    (DVASection17AmendedPenaltyFor .paragraphC .subsequentConviction).maximumImprisonmentMonths = 48 := rfl
 
 theorem dva_s17_amended_a_subsequent_does_not_allow_both :
     (DVASection17AmendedPenaltyFor .paragraphA .subsequentConviction).bothMayBeImposed = false := rfl
@@ -225,7 +225,7 @@ def DVASection17Subsection2OffenceCommitted
   f.section5A_subsection3_offenceEstablished
 
 def DVASection17Subsection2Penalty : DVASection17PenaltyText :=
-  ⟨0,true,true,true⟩
+  ⟨6,true,true,true⟩
 
 structure DVASection17Subsection4Facts where
   section2B_subsection4_offenceEstablished : Prop
@@ -235,7 +235,7 @@ def DVASection17Subsection4OffenceCommitted
   f.section2B_subsection4_offenceEstablished
 
 def DVASection17Subsection4Penalty : DVASection17PenaltyText :=
-  ⟨3,true,true,true⟩
+  ⟨36,true,true,true⟩
 
 theorem dva_s17_2_requires_section5A_3_offence
     (f : DVASection17Subsection2Facts)
@@ -248,10 +248,10 @@ theorem dva_s17_4_requires_section2B_4_offence
     f.section2B_subsection4_offenceEstablished := h
 
 theorem dva_s17_2_penalty_six_months :
-    (DVASection17Subsection2Penalty).maximumImprisonmentYears = 0 := rfl
+    DVASection17Subsection2Penalty.maximumImprisonmentMonths = 6 := rfl
 
-theorem dva_s17_4_penalty_three_years :
-    DVASection17Subsection4Penalty.maximumImprisonmentYears = 3 := rfl
+theorem dva_s17_4_penalty_thirty_six_months :
+    DVASection17Subsection4Penalty.maximumImprisonmentMonths = 36 := rfl
 
 
 end DomesticViolenceAct
