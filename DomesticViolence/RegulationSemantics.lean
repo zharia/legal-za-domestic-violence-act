@@ -5826,7 +5826,9 @@ structure Regulation29NotificationSourceEvidence where
   commissionerReturnArtifactIdentity : Nat
   commissionerReturnArtifactIdentityInICMS : Nat
   stationReturnRecordIdentity : Nat
+  stationReturnRecordIdentityInICMSCapture : Nat
   commissionerReturnRecordIdentity : Nat
+  commissionerReturnRecordIdentityInICMSCapture : Nat
   icmsCaptureRecordIdentity : Nat
   icmsCaptureArtifactIdentity : Nat
   icmsCaptureArtifactIdentityInRecord : Nat
@@ -5907,7 +5909,11 @@ def Regulation29NotificationSourceEvidenceLinked
   source.commissionerReturnArtifactIdentity =
     source.commissionerReturnArtifactIdentityInICMS ∧
   0 < source.stationReturnRecordIdentity ∧
+  source.stationReturnRecordIdentity =
+    source.stationReturnRecordIdentityInICMSCapture ∧
   0 < source.commissionerReturnRecordIdentity ∧
+  source.commissionerReturnRecordIdentity =
+    source.commissionerReturnRecordIdentityInICMSCapture ∧
   source.stationReturnRecordIdentity ≠ source.commissionerReturnRecordIdentity ∧
   0 < source.icmsCaptureRecordIdentity ∧
   0 < source.icmsCaptureArtifactIdentity ∧
