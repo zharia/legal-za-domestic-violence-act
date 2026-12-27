@@ -65,20 +65,20 @@ theorem act_only_core_reporting_liability_inventory :
 
 
 theorem act_only_core_s18b_issuing_department_inventory :
-    dvaSection18BIssuingDepartments.length = 5 :=
-  dva_s18b_has_five_issuing_departments
+    dvaSection18BResponsibleDirectorGenerals.length = 5 :=
+  dva_s18b_has_five_responsible_director_general_classes
 
 theorem act_only_core_s18b_cabinet_consultation_inventory :
-    dvaSection18BCabinetConsultationPortfolios.length = 7 :=
+    dvaSection18BCabinetPortfolios.length = 7 :=
   dva_s18b_has_seven_cabinet_consultation_portfolios
 
 theorem act_only_core_s18b_office_consultation_inventory :
-    dvaSection18BOfficeConsultationRoles.length = 3 :=
-  dva_s18b_has_three_office_consultation_roles
+    dvaSection18BConsultationOffices.length = 3 :=
+  dva_s18b_has_three_other_consultation_offices
 
 theorem act_only_core_s18b_required_content_inventory :
-    dvaSection18BRequiredContent.length = 8 :=
-  dva_s18b_has_eight_required_content_topics
+    dvaSection18BRequiredDirectiveTopics.length = 8 :=
+  dva_s18b_has_eight_required_minimum_topics
 
 theorem act_only_core_s1_domestic_violence_form_inventory :
     dvaSection1DomesticViolenceForms.length = 16 :=
