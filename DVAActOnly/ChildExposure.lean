@@ -1,4 +1,5 @@
 import DVAActOnly.Definitions
+import DVAActOnly.RespondentAttribution
 import DVAActOnly.DomesticViolenceForms
 
 namespace DomesticViolenceAct
@@ -54,7 +55,7 @@ def DVASection1ChildExposureUnderlyingEventLinked
 def DVASection1ChildExposureQualifies
     (f : DVASection1ChildExposureFacts) : Prop :=
   DVASection1RespondentAttributionQualifies
-      f.respondentIdentity f.actorIdentity f.actorAttribution ∧
+      f.respondentIdentity f.complainantIdentity f.actorIdentity f.actorAttribution ∧
     DVASection1Child f.childAgeInYears ∧
     DVASection1ChildExposureUnderlyingEventLinked f ∧
     f.intentionallyCausedChildExposure ∧
@@ -89,9 +90,10 @@ private def childExposureFixture
     (modes : List DVASection1ChildExposureMode)
     (underlyingQualifies : Prop)
     (actorAttribution : DVASection1RespondentAttribution :=
-      .respondent) : DVASection1ChildExposureFacts :=
+      .respondent)
+    (actor : Nat := 10) : DVASection1ChildExposureFacts :=
   { respondentIdentity := 10
-    actorIdentity := 10
+    actorIdentity := actor
     actorAttribution := actorAttribution
     complainantIdentity := 20
     childIdentity := 30
@@ -105,10 +107,26 @@ private def childExposureFixture
     intentionallyCausedChildExposure := intentional
     exposureModes := modes }
 
+
+private def childNoRelationshipEvidence (complainant actor : Nat) :
+    DVASection1DomesticRelationshipEvidence :=
+  { complainantIdentity := complainant
+    respondentIdentity := actor
+    route := .marriedUnderLawCustomOrReligion
+    marriedUnderLawCustomOrReligion := False
+    cohabitedInNatureOfMarriage := False
+    parentOrHadParentalResponsibility := False
+    familyRelatedByConsanguinityAffinityOrAdoption := False
+    engagedDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
+    closeRelationshipAssessment := none
+    sharedOrFormerlySharedResidence := False }
+
 example : DVASection1ChildExposureQualifies
     (childExposureFixture 12 True [.seeDomesticViolence] True) := by
   simp [childExposureFixture,DVASection1ChildExposureQualifies,
     DVASection1RespondentAttributionQualifies,
+    DVASection1ThirdPartyActorQualifies,childNoRelationshipEvidence,
+    DVASection1DomesticRelationshipEstablished,
     DVASection1ChildExposureUnderlyingEventLinked,
     DVASection1Child]
 
@@ -128,7 +146,16 @@ example : DVASection1ChildExposureQualifies
 
 example : DVASection1ChildExposureQualifies
     (childExposureFixture 12 True [.seeDomesticViolence,.hearDomesticViolence] True
-      (.thirdPartyActorUsedByRespondent True)) := by
+      (.thirdPartyActorUsedByRespondent {
+        actorIdentity := 99
+        respondentIdentity := 10
+        complainantIdentity := 20
+        actorDomesticRelationshipEvidence := childNoRelationshipEvidence 20 99
+        conspiredWithRespondent := False
+        procuredByRespondent := False
+        usedByRespondent := True
+        committedOrAllegedlyCommittedActOfDomesticViolenceAgainstComplainant := True
+        aidedOrAllegedlyAidedRespondentInActOfDomesticViolenceAgainstComplainant := False }) 99) := by
   simp [childExposureFixture,DVASection1ChildExposureQualifies,
     DVASection1RespondentAttributionQualifies,
     DVASection1ChildExposureUnderlyingEventLinked,
@@ -164,9 +191,31 @@ example : ¬ DVASection1ChildExposureQualifies
 
 example : ¬ DVASection1ChildExposureQualifies
     (childExposureFixture 12 True [.seeDomesticViolence] True
-      (.thirdPartyActorUsedByRespondent False)) := by
+      (.thirdPartyActorUsedByRespondent {
+        actorIdentity := 99
+        respondentIdentity := 10
+        complainantIdentity := 20
+        actorDomesticRelationshipEvidence := {
+          complainantIdentity := 20
+          respondentIdentity := 99
+          route := .familyConsanguinityAffinityOrAdoption
+          marriedUnderLawCustomOrReligion := False
+          cohabitedInNatureOfMarriage := False
+          parentOrHadParentalResponsibility := False
+          familyRelatedByConsanguinityAffinityOrAdoption := True
+          engagedDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
+          closeRelationshipAssessment := none
+          sharedOrFormerlySharedResidence := False }
+        conspiredWithRespondent := False
+        procuredByRespondent := False
+        usedByRespondent := True
+        committedOrAllegedlyCommittedActOfDomesticViolenceAgainstComplainant := True
+        aidedOrAllegedlyAidedRespondentInActOfDomesticViolenceAgainstComplainant := False }) 99) := by
   simp [childExposureFixture,DVASection1ChildExposureQualifies,
     DVASection1RespondentAttributionQualifies,
+    DVASection1RespondentAttributionQualifies,
+    DVASection1ThirdPartyActorQualifies,
+    DVASection1DomesticRelationshipEstablished,
     DVASection1ChildExposureUnderlyingEventLinked,
     DVASection1Child]
 
