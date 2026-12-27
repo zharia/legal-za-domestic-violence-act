@@ -40,3 +40,8 @@ Positive regressions cover each of the four routes, including the physical-viole
 ## Verification
 
 The module, core import and executable route inventory are under exact-head full CI. No completion claim is made until the full DVA-only build and executable inventory pass at the exact current code head.
+
+
+## Verification acceptance
+
+The module is integrated into `DomesticViolenceActCore`; the executable reports four route kinds. Exact-head full CI [52169554951](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52169554951) passed at code head `a21c3121f38603a4dea10304d1a4625f4babb617`, including whitespace validation, proof-hole scan, Lake resolution, full DVA-only Lean build and executable inventory.
