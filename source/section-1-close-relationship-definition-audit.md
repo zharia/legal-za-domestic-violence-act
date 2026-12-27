@@ -70,3 +70,16 @@ of “with regard to the following criteria” and the terminal “or”.
 This is a consumer-strengthening refinement, not a new source collation and
 not a claim that a real court's assessment or underlying evidence has been
 authenticated. Exact-head full CI passed in [run 51655691226](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51655691226) for code head `20c983461e9a83604d9fe38384dc367f8bdc2268`, including the executable model inventory.
+
+
+## Court-assessment party identity correction — 27 December 2026
+
+The earlier close-relationship model recorded a valid court evaluation but did not bind the assessment itself to the two people whose relationship was being evaluated. The surrounding domestic-relationship and related-person records carried party identities, but the nested judicial assessment did not. A valid assessment about different people could therefore be reused in a consumer record.
+
+`CloseRelationshipJudicialAssessment` now carries optional correlation identities for the assessed complainant and other person. Its generic `Valid` predicate remains an assessment-quality predicate; statutory consumers additionally require `ConcernsParties` to match the relevant pair. The domestic-relationship s 1(1)(f) route binds the assessment to the same complainant/respondent and retains shared/formerly-shared residence. The related-person route binds the assessment to the same complainant/person but deliberately does not acquire a shared-residence condition.
+
+The correction adds same-party projection theorems and updates positive close-route fixtures for s 1 domestic relationship, the respondent relationship bridge, related-person status, and s 7/s 9 consumers. Existing tests of the evaluative five-factor structure remain unchanged; this does not decide whether the statutory factors are exhaustive/cumulative or resolve U-083.
+
+**Code commits:** Model.lean `e548ce92c2206dbc980ade9b39cb89062cbc8afa`; Definitions.lean `b8463e6741d55af1c71d6b7ea3bc7d4aeb734b0e`; Verification.lean / exact code head `1aaf9401f9552405f61864eeb10ac6abccd18017`.
+
+**Verification:** exact-head full CI [52156748150](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52156748150) is in progress. The prior global run for s 1(2)(a)–(b) passed the full Lean build but failed executable inventory in two separate Regulation 35 Legal Aid fixtures; that unrelated issue remains recorded and is not silently treated as accepted verification.
