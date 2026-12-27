@@ -121,12 +121,25 @@ theorem dva_s1_emotional_abuse_does_not_require_a_listed_illustration
       { f with illustrativeEvidence := none } := by
   simp [DVASection1EmotionalAbuseQualifies,hHarm]
 
+def DVASection1EmotionalAbuseIllustrationSubject :
+    DVASection1EmotionalAbuseIllustration → Nat
+  | .insultsRidiculeOrNameCalling subject _ => subject
+  | .threatsToCauseEmotionalPain subject _ => subject
+  | .obsessivePossessivenessOrJealousy subject _ _ => subject
+  | .wilfulPropertyDamageInCloseVicinity subject _ _ => subject
+  | .harmOrThreatToAnimal subject _ _ => subject
+  | .nonConsensualDisclosureOfPrivateInformation subject _ _ _ => subject
+  | .threatAgainstAnotherPersonOrTheirProperty subject _ _ => subject
+  | .threatOfSuicideOrSelfHarm subject _ => subject
+
 theorem dva_s1_emotional_abuse_illustration_must_concern_complainant
     (complainant : Nat)
     (illustration : DVASection1EmotionalAbuseIllustration)
     (h : DVASection1EmotionalAbuseIllustrationQualifies complainant illustration) :
-    True := by
-  trivial
+    DVASection1EmotionalAbuseIllustrationSubject illustration = complainant := by
+  cases illustration <;>
+    simp_all [DVASection1EmotionalAbuseIllustrationQualifies,
+      DVASection1EmotionalAbuseIllustrationSubject]
 
 example : DVASection1EmotionalAbuseQualifies
     { complainantIdentity := 1
@@ -159,6 +172,15 @@ example : ¬ DVASection1EmotionalAbuseQualifies
         (.insultsRidiculeOrNameCalling 2 True) } := by
   simp [DVASection1EmotionalAbuseQualifies,
     DVASection1EmotionalAbuseIllustrationQualifies]
+
+
+example : DVASection1EmotionalAbuseIllustrationQualifies 1
+    (.threatsToCauseEmotionalPain 1 True) := by
+  decide
+
+example : ¬ DVASection1EmotionalAbuseIllustrationQualifies 1
+    (.threatsToCauseEmotionalPain 1 False) := by
+  decide
 
 example : DVASection1EmotionalAbuseIllustrationQualifies 1
     (.obsessivePossessivenessOrJealousy 1 True True) := by
