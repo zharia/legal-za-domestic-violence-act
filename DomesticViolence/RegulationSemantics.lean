@@ -4459,6 +4459,48 @@ def Regulation35LegalAidApplicationLinked
        (application.opposingPartyRepresentedByPractitionerOrIsPractitioner ∨
         application.applicantOver60 ∨ application.applicantDisabled))
 
+/-- General policy under Legal Aid Regulation 2, which remains
+relevant to the Regulation 35 incorporation where the DVA proceeding is a
+civil matter. The child-resident route is distinct from the ordinary
+civil-applicant route and the exceptional non-resident route. -/
+structure Regulation35LegalAidGeneralPolicy where
+  caseIdentity : Nat
+  applicantIdentity : Nat
+  applicantIsNaturalPerson : Prop
+  proceedingIsCivilMatter : Prop
+  applicantIsChild : Prop
+  applicantPhysicallyResidentInRepublic : Prop
+  applicantCitizenOrPermanentResident : Prop
+  qualifiesUnderApplicableLegalAidRules : Prop
+  exceptionalCircumstancesForNonResident : Prop
+  issuesJusticiableInRepublicCourt : Prop
+  physicalPresenceFactuallyAssessedAtApplication : Prop
+  legalEntitlementToResidenceNotConsidered : Prop
+
+def Regulation35LegalAidGeneralPolicyLinked
+    (scope : Regulation35CaseScope)
+    (application : Regulation35LegalAidApplication)
+    (policy : Regulation35LegalAidGeneralPolicy) : Prop :=
+  Regulation35LegalAidApplicationLinked scope application ∧
+  policy.caseIdentity = application.caseIdentity ∧
+  policy.applicantIdentity = application.applicantIdentity ∧
+  policy.applicantIsNaturalPerson ∧
+  policy.physicalPresenceFactuallyAssessedAtApplication ∧
+  policy.legalEntitlementToResidenceNotConsidered ∧
+  (∃ person, person ∈ scope.persons ∧
+    person.personIdentity = policy.applicantIdentity ∧
+    person.isChild = policy.applicantIsChild) ∧
+  (¬ policy.proceedingIsCivilMatter ∨
+    (policy.applicantIsChild ∧
+      policy.applicantPhysicallyResidentInRepublic) ∨
+    (¬ policy.applicantIsChild ∧
+      policy.applicantPhysicallyResidentInRepublic ∧
+      policy.applicantCitizenOrPermanentResident ∧
+      policy.qualifiesUnderApplicableLegalAidRules) ∨
+    (¬ policy.applicantPhysicallyResidentInRepublic ∧
+      policy.exceptionalCircumstancesForNonResident ∧
+      policy.issuesJusticiableInRepublicCourt))
+
 /-- Documentary provenance for the imported Legal Aid South Africa
 Regulations: original GN R.745/2017 and the R.680/2021 amendment which
 substituted both subregulations 13(1) and 13(2). The supplied legal
