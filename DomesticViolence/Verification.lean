@@ -23632,6 +23632,7 @@ def regulation35InitialConsultationApplication :
     applicantIdentity := 3501
     purpose := .initialConsultation
     domesticViolenceMatter := True
+    proceedingIsCivilMatter := True
     adviceOnRights := True
     adviceOnProcedure := True
     adviceOnProspects := True
