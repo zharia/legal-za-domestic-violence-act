@@ -25260,6 +25260,15 @@ example : Regulation35MeansTestDiscretionCompliant
   simp [Regulation35MeansTestDiscretionCompliant,
     regulation35ValidMeansTestDiscretion]
 
+/-- Legal Aid South Africa may exercise its discretion and refuse a grant,
+even where the applicant falls within both numerical excess margins. -/
+example : Regulation35MeansTestDiscretionCompliant
+    { regulation35ValidMeansTestDiscretion with
+      discretionExercised := True
+      fullySubsidizedLegalAidAuthorized := False } := by
+  simp [Regulation35MeansTestDiscretionCompliant,
+    regulation35ValidMeansTestDiscretion]
+
 example :
     Regulation36Compliant
       { priorRegulationsR1311Repealed := True
