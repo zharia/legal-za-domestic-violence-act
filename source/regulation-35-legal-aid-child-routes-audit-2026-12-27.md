@@ -48,7 +48,7 @@ The child, applicant, case, means-test assessment, calculation artefacts, schedu
 
 A critical modelling correction separates **assessment evidence** from **qualification outcome**. The ordinary Regulation 27 qualifying predicate requires the thresholds to be met; that predicate cannot be reused for Regulation 22(4)(c), which expressly contemplates an assisting adult who exceeds the means test. The child-specific evidence link therefore verifies the same assessment, dates, calculation artefacts and schedule without presuming a pass. A separate `meansTestPassed` assertion is constrained by the actual income and asset values. The Regulation 22(4)(c) route requires the recorded failure outcome.
 
-Recovery proceedings against the parent/guardian are optional. If instituted, they must have a positive proceeding identity; the model does not turn the statutory permission to recover costs into a duty.
+The model separates the statutory permission to provide aid from the actual grant decision. Legal Aid South Africa may consider and refuse the route; a grant is permitted only after the parent/guardian conditions are met. Recovery proceedings against the parent/guardian are optional and can follow only an actual grant. If instituted, they must have a positive proceeding identity; the model does not turn the statutory permission to recover costs into a duty.
 
 ## 4. Regulation 23(5): domestic-violence child ground
 
