@@ -12,7 +12,9 @@ Official instrument: https://www.justice.gov.za/legislation/notices/2023/2023041
 
 | Form 34 source field / requirement | Lean representation |
 |---|---|
-| Court district, court location and application reference | Positive court and case identities in `Regulation26Form34Content`; the case identity is joined to the Regulation 26 identity packet. |
+| Court district, court location and application reference | Separate mandatory heading fields in `Regulation26Form34Content`, independently of the internal court/case identities. |
+| Applicant heading name and ID number/date of birth | Separate required heading fields; applicant identity is joined to the complainant identity because Part A is expressly completed by the complainant. |
+| Respondent heading name and ID number/date of birth | Separate required heading fields; respondent-heading identity is joined to the respondent particulars in Part A. |
 | Complainant surname, full names, ID number/date of birth, home/temporary address, home/contact telephone, work address, work telephone and occupation | Separate required propositions in `Regulation26Form34Content`. |
 | Protection-order date, issuing court and respondent | Separate required propositions; protection-order identity is joined to the originating protection-order identity. |
 | Respondent surname, full names, ID number/date of birth, home address, home telephone, work address and work telephone | Separate required propositions; respondent identity is joined between Form 34 and the protection-order record. |
@@ -107,3 +109,8 @@ The official Form 34 heading separately provides fields for the magistrate's cou
 - **Regulation 26 / Form 34:** the typed form now requires the court district, court sitting place and application number as distinct prescribed heading fields, independently of internal case/court identities. Three omission regressions passed at code head `b8f24ccb7df352db28dabebf37152d3f7239baee`, Actions run [52077883392](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52077883392). The earlier semantics-only run `52077731229` failed inventory because the existing positive fixture had not yet been updated; the immediately following fixture commit passed.
 
 Both successful code runs passed the pinned Lean build, proof-hole checks and executable model inventory. Intermediate failures remain in the Actions history and are not represented as accepted states. The later documentation commits are being verified separately.
+
+
+### Form 34 applicant/respondent heading particulars — 27 December 2026
+
+A fresh comparison against the Department of Justice's current official Form 34 (J591) identified a gap not covered by the existing Part A particulars: the form has a separate case-heading block with APPLICANT name and ID number/date of birth, and RESPONDENT name and ID number/date of birth. Those heading fields must not be inferred merely from the later Part A complainant/respondent tables. Added explicit applicant and respondent-heading identities plus four independent required-field propositions to `Regulation26Form34Content`. The applicant identity must equal the complainant identity (Part A is expressly “to be completed by complainant”); the respondent-heading identity must equal the Part A respondent identity. Added negative regressions for applicant identity substitution, omitted applicant name, omitted applicant ID/date of birth, substituted respondent heading identity, and omitted respondent heading ID/date of birth. Official source: Department of Justice, Form 34 (J591), page 1, lines 16–26 and 27–48; page 2, lines 61–76. This is a form-field and identity-consistency requirement; it does not establish the truth of the supplied particulars. Exact-head CI pending.
