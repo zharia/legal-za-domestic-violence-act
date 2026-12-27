@@ -9906,3 +9906,12 @@ Regressions cover each of the four effect routes, conduct that has none of the f
 Exact-head full CI [52165245832](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52165245832) passed at code head `9c53b7edbec06c5fbd31f8d7be0c8535325769ca`. The run passed whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The accepted module formalises all four DVA sexual-abuse effect routes and proves that the DVA qualification predicate is independent of the external sexual-offence classification expressly disclaimed by the DVA definition. The external Sexual Offences Act remains outside scope.
 
 **Next section 1 constituent target:** emotional, verbal or psychological abuse. Its general threshold and all eight statutory illustrative forms must be represented, including the specific conditions within the jealousy, property-damage, animal-welfare, disclosure, threat-to-another and self-harm examples. Preserve the DVA's "including" language as non-exhaustive.
+
+
+## DVA section 1 sexual abuse — completed and CI-accepted — 27 December 2026
+
+Added DVAActOnly/SexualAbuse.lean. The predicate implements the four independent DVA statutory effects: conduct that abuses, humiliates, degrades or otherwise violates the complainant's sexual integrity. The externally referenced sexual-offence classification is an opaque fact only and is not part of the qualification predicate, preserving the DVA's express independence clause. Positive/negative regressions cover all four routes and show that changing the external offence classification does not alter DVA qualification.
+
+Exact-head full CI 52165034871 passed at code head e29144daf1312693fd3c3c0854fe22560f8d901c, including the SexualAbuse module, core import and executable inventory. Three of the 16 domestic-violence forms now have detailed predicates: physical, economic and sexual abuse. Thirteen remain. Next target: emotional, verbal and psychological abuse.
+
+Source record: source/dva-section1-sexual-abuse-2026-12-27.md.
