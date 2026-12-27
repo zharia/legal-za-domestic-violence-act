@@ -22871,6 +22871,7 @@ def regulation35CivilLegalAidAssessment :
     domesticViolenceMatter := True
     civilMatter := True
     protectionOfChildBestInterests := False
+    protectedChildIdentity := none
     goodProspectsOfSuccess := True
     goodProspectsOfEnforcement := True
     necessaryResourcesAvailable := True
@@ -22883,6 +22884,7 @@ def regulation35ChildProtectionCivilAssessment :
   { regulation35CivilLegalAidAssessment with
     applicantIdentity := 3502
     protectionOfChildBestInterests := True
+    protectedChildIdentity := some 3502
     writtenMeritReportRequired := False
     writtenMeritReportPrepared := False }
 
@@ -22980,6 +22982,24 @@ example : ¬ Regulation35CivilLegalAidAssessmentLinked
     regulation35ValidCaseScope, regulation35ComplainantPerson,
     regulation35ChildWithDisabilityPerson,
     regulation35InitialConsultationApplication,
+    regulation35CivilLegalAidAssessment]
+
+/-- The child exception must refer to a person actually classified
+as a child in the same Regulation 35 case scope. -/
+example : ¬ Regulation35CivilLegalAidAssessmentLinked
+    regulation35ValidCaseScope
+    regulation35ChildProtectionApplication
+    { regulation35ChildProtectionCivilAssessment with
+      protectedChildIdentity := some 3501 } := by
+  simp [Regulation35CivilLegalAidAssessmentLinked,
+    Regulation35CivilLegalAidAssessmentCompliant,
+    Regulation35LegalAidApplicationLinked,
+    Regulation35CaseScopeCompliant, Regulation35PersonScopeCompliant,
+    regulation35ValidCaseScope, regulation35ComplainantPerson,
+    regulation35ChildWithDisabilityPerson,
+    regulation35InitialConsultationApplication,
+    regulation35ChildProtectionApplication,
+    regulation35ChildProtectionCivilAssessment,
     regulation35CivilLegalAidAssessment]
 
 /-- The child-best-interests exception cannot be converted into a
