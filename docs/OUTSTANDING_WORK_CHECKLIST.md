@@ -1,35 +1,44 @@
 # DVA-only formalisation — controlling scope and current execution
 
-**Scope: Act 116 of 1998 + amendments only.**
+**Scope: Act 116 of 1998 and provisions of amending Acts that amend Act 116 only.**
 
-**Binding authority:** [DVA Scope Mandate](docs/DVA_SCOPE_MANDATE.md) and repository [AGENTS.md](AGENTS.md).
+**Binding authority:** [DVA Scope Mandate](docs/DVA_SCOPE_MANDATE.md), [AGENTS.md](AGENTS.md), and [Active Execution Handoff](docs/ACTIVE_EXECUTION_HANDOFF.md).
 
-The sole legal subject is the South African Domestic Violence Act 116 of 1998, including its Schedule and every provision of an amending Act that changes Act 116. Nothing else is included. Regulations, forms, directives, Legal Aid rules, other statutes, National Instructions, case law, manuals, policies and inferred obligations are excluded. A statutory cross-reference to an external source remains an uninterpreted reference; it does not import that source.
-
-## Latest in-scope execution — 27 December 2026
-
-**DVA ss 1 and 2A(1):** formalise and verify both Ministerial designation routes stated in s 2A(1)(a)–(b), including Gazette publication; reconcile the s 1 "functionary" definition's cross-reference to those routes. Positive/negative regressions and core/executable route inventories are present. Source: `source/dva-section2a1-designation-routes-2026-12-27.md`.
-
-**DVA s 1 relationship definitions:** six domestic-relationship routes, the close-relationship factors, same-party court assessment, and the separate related-person routes have been made explicit. The court-assessment route does not acquire a shared-residence condition for "related person"; the domestic-relationship route retains the DVA's shared/formerly-shared residence condition. Prop-valued tests now unfold the statutory predicates. Source code: `DVAActOnly/Relationships.lean`.
-
-**Verification:** exact-head run [52162964542](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52162964542) was in progress at code head `8fc10161aac1dc84785be0d9b07569f5efe21ca3`. Earlier failures were due to stale section 2A fixtures and Lean decidability assumptions in relationship examples; corrections are committed. Keep the item open until full build and executable inventory pass.
+Nothing outside the enacted DVA corpus is included. Regulations, prescribed forms, actual directives, National Instructions, Legal Aid rules/manuals, other statutes, case law, policies, administrative instruments and inferred obligations are excluded. A DVA cross-reference to an external source remains only an uninterpreted qualification where necessary.
 
 ## Latest accepted increment — 27 December 2026
 
-**Completed and CI-accepted at code head `1a4d2b618bffed7dc7725abb150aeec3a2ad2b27`:** section 1 economic-abuse routes and inventories; section 2A designation/report procedure/protection composition; section 2B reporting/protection; section 18B statutory issuer, consultation, publication, minimum-topic, disciplinary and parliamentary-submission rules. Exact-head full CI [52164865994](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52164865994) passed all build and executable-inventory stages.
+<badge color="success">Full CI passed</badge> Exact-head run [52165034871](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52165034871) passed at code head `e29144daf1312693fd3c3c0854fe22560f8d901c`, including whitespace validation, proof-hole scan, Lake resolution, full DVA-only Lean build and executable inventory.
 
-**Next:** section 1 sexual-abuse definition, including the DVA's explicit independence from whether the conduct constitutes an offence under the externally referenced Sexual Offences Act. Do not import that external Act.
+### Current formalisation coverage
 
-## Current execution
+- **Section 1:** child and disability definitions; functionary classes and both s 2A(1) designation routes; six domestic-relationship routes; related-person routes; 16-form domestic-violence inventory; detailed physical-abuse and economic-abuse predicates.
+- **Sections 2A and 2B:** functionary/adult reporting triggers; same-reporter residual-route exclusion; protected-person and age qualifications; social-worker/SAPS recipients; prescribed form/manner/reasons; reporting delay and risk assessment; good-faith immunity and identity confidentiality with the interests-of-justice exception.
+- **Sections 5A and 5B:** witness subpoena/warning gateways and failure routes; provider response deadline/extension, materially false affidavit, removal/disabling order and 48-hour respondent notification.
+- **Section 17:** date-free text-versioned s 17(1)(d) variants; all four s 17(1) offence classes and conviction profiles; s 17(2) composed with s 5A(3); s 17(3) composed with all four s 5B(11) predicates and identity-linked provider/employee penalties; s 17(4) composed with s 2B(4).
+- **Section 18B:** statutory issuer, consultation, Gazette publication, eight minimum topics, disciplinary coverage and Parliament-before-effect requirements. Actual directive and National Instruction content is not modelled.
 
-1. Continue the Act-only formalisation on main; no branches or pull requests.
-2. Complete provision-level text/version reconciliation using only Act 116 and amendment clauses that alter it.
-3. Remove or quarantine legacy external-law material from the Act-only dependency path and completion denominator.
-4. Complete traceability, positive/negative/boundary regressions and exact-head full CI.
+The 16-form inventory is not semantic completion of all forms. Physical abuse and economic abuse are the two detailed constituent predicates currently completed. Fourteen form-specific predicates remain outstanding.
 
-The section 17 increment now has a date-free text model for the three paragraph (1)(d) text versions; paragraph and penalty structures for s 17(1); and explicit s 17(2) and s 17(4) cross-reference/penalty interfaces. Section 17(3) retains its four s 5B(11) routes, two actor classes and actor-specific penalty limits. Commencement dates not established by the permitted texts are not encoded.
+## Next execution target
 
-**Verification state:** code and core-inventory commits 0ede900cf97f1a301952449cff288e17325f6244, a157484f0bf8b96c5e3459b7b9967ae342fd046f, 1c7ab105888c2c93b8f7f9586c9a79943291194a and 3dc5b124bef7389838246853d40fe0b0d40dd241 have CI queued/running as of this update. No exact-head success is claimed for these commits yet.
+**Section 1 sexual abuse.** Formalise the DVA's own statutory definition and preserve the Act's express statement that the conduct need not constitute an offence under the externally referenced Sexual Offences Act. Do not import that external Act.
+
+## Outstanding work, in order
+
+1. Complete the DVA section 1 sexual-abuse definition.
+2. Complete the remaining 13 unformalised domestic-violence form predicates, retaining each statutory qualifier and any DVA-defined cross-reference.
+3. Complete the remaining section 1 definitions (including complainant/respondent and other defined terms) and bind form evidence to the same complainant/respondent identities.
+4. Continue through the remaining DVA provisions and amendment-version traceability using only Act 116 and its amending Acts.
+5. Maintain positive, negative and boundary regressions and exact-head full CI after each substantive increment.
+
+## Working rules
+
+- Work directly on `main`; no branches or PRs without explicit authorisation.
+- Keep the active dependency path limited to `DVAActOnly` and `DomesticViolenceActCore`.
+- Do not treat legacy mixed-scope modules or historical source material as DVA completion.
+- Do not claim a milestone until the exact code head passes full Lean build and executable inventory.
+- Record progress in `docs/COMPLETION_PROGRESS.md` and the relevant `source/dva-*.md` record.
 
 > **LEGACY MATERIAL BELOW — NOT CURRENT DVA SCOPE OR ACTIVE WORK.** This file retains historical repository records. Only the South African Domestic Violence Act 116 of 1998 and the provisions of amending Acts that amend Act 116 are in scope. Regulations, forms, directives, Legal Aid rules, other statutes, National Instructions, case law, manuals, policies and inferred obligations are excluded. Any older checklist item or traceability entry that concerns such material is superseded by docs/DVA_SCOPE_MANDATE.md and must not be resumed or counted as DVA progress.
 
