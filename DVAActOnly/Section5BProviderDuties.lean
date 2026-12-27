@@ -28,10 +28,9 @@ def DVASection5BExtensionValid (f : DVASection5BResponseFacts) : Prop :=
 def DVASection5BResponseDeadlineSatisfied
     (f : DVASection5BResponseFacts) : Prop :=
   f.informationFurnishedToCourt ∧
-    (if f.extensionGranted then
-      DVASection5BExtensionValid f ∧
-        f.ordinaryCourtDaysFromService ≤ 5 + f.furtherOrdinaryCourtDaysAllowed
-     else f.ordinaryCourtDaysFromService ≤ 5)
+    ((f.extensionGranted ∧ DVASection5BExtensionValid f ∧
+        f.ordinaryCourtDaysFromService ≤ 5 + f.furtherOrdinaryCourtDaysAllowed) ∨
+      (¬ f.extensionGranted ∧ f.ordinaryCourtDaysFromService ≤ 5))
 
 def DVASection5BInformationResponseFailure
     (f : DVASection5BResponseFacts) : Prop :=
@@ -53,8 +52,10 @@ theorem dva_s5b_response_deadline_is_five_ordinary_court_days_without_extension
     (hNoExtension : ¬ f.extensionGranted)
     (hDeadline : DVASection5BResponseDeadlineSatisfied f) :
     f.informationFurnishedToCourt ∧ f.ordinaryCourtDaysFromService ≤ 5 := by
-  simp [DVASection5BResponseDeadlineSatisfied,hNoExtension] at hDeadline
-  exact hDeadline
+  rcases hDeadline with ⟨hInformation,hWindow⟩
+  rcases hWindow with hExtended | hDefault
+  · exact False.elim (hNoExtension hExtended.1)
+  · exact ⟨hInformation,hDefault.2⟩
 
 theorem dva_s5b_extension_cannot_exceed_five_additional_ordinary_court_days
     (f : DVASection5BResponseFacts)
