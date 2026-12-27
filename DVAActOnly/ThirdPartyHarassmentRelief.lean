@@ -116,4 +116,91 @@ theorem dva_s1_2_b_yields_concurrent_application_permission
     DVASection1ConcurrentThirdPartyApplicationPermitted f :=
   .underSection1Subsection2ParagraphB h
 
+
+private def phaActorRelationship (complainant actor : Nat) :
+    DVASection1DomesticRelationshipEvidence :=
+  { complainantIdentity := complainant
+    respondentIdentity := actor
+    route := .marriedUnderLawCustomOrReligion
+    marriedUnderLawCustomOrReligion := False
+    cohabitedInNatureOfMarriage := False
+    parentOrHadParentalResponsibility := False
+    familyRelatedByConsanguinityAffinityOrAdoption := False
+    engagedDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
+    closeRelationshipAssessment := none
+    sharedOrFormerlySharedResidence := False }
+
+private def phaActor (respondent complainant actor : Nat) :
+    DVASection1ThirdPartyActorFacts :=
+  { actorIdentity := actor
+    respondentIdentity := respondent
+    complainantIdentity := complainant
+    actorDomesticRelationshipEvidence := phaActorRelationship complainant actor
+    conspiredWithRespondent := False
+    procuredByRespondent := False
+    usedByRespondent := True
+    committedOrAllegedlyCommittedActOfDomesticViolenceAgainstComplainant := True
+    aidedOrAllegedlyAidedRespondentInActOfDomesticViolenceAgainstComplainant := False }
+
+private def phaReliefFixture (actual counterfactual externalClass : Prop) :
+    DVASection1ThirdPartyHarassmentReliefFacts :=
+  { actorFacts := phaActor 10 20 30
+    complainantIdentity := 20
+    actorIdentity := 30
+    actorActuallyCommittedActAgainstComplainant := actual
+    WouldAmountToDVAWhenCommittedByRespondent := counterfactual
+    constitutesHarassmentUnderReferencedAct := externalClass }
+
+example : DVASection1ThirdPartyHarassmentReliefQualifies
+    (phaReliefFixture True True True) := by
+  simp [DVASection1ThirdPartyHarassmentReliefQualifies,
+    phaReliefFixture,phaActor,phaActorRelationship,
+    DVASection1ThirdPartyActorQualifies,
+    DVASection1DomesticRelationshipEstablished]
+
+example : ¬ DVASection1ThirdPartyHarassmentReliefQualifies
+    (phaReliefFixture False True True) := by
+  simp [DVASection1ThirdPartyHarassmentReliefQualifies,phaReliefFixture]
+
+example : ¬ DVASection1ThirdPartyHarassmentReliefQualifies
+    (phaReliefFixture True False True) := by
+  simp [DVASection1ThirdPartyHarassmentReliefQualifies,phaReliefFixture]
+
+example : ¬ DVASection1ThirdPartyHarassmentReliefQualifies
+    (phaReliefFixture True True False) := by
+  simp [DVASection1ThirdPartyHarassmentReliefQualifies,phaReliefFixture]
+
+private def concurrentApplicationFixture
+    (section4 relief simultaneous : Prop) :
+    DVASection1ConcurrentThirdPartyApplicationFacts :=
+  { paragraphARelief := phaReliefFixture True True True
+    complainantIdentity := 20
+    actorIdentity := 30
+    section4ProtectionOrderApplicationMade := section4
+    paragraphAReliefApplicationMade := relief
+    applicationsMadeSimultaneously := simultaneous }
+
+example : DVASection1ConcurrentThirdPartyApplicationQualifies
+    (concurrentApplicationFixture True True True) := by
+  simp [DVASection1ConcurrentThirdPartyApplicationQualifies,
+    concurrentApplicationFixture, DVASection1ThirdPartyHarassmentReliefQualifies,
+    phaReliefFixture,phaActor,phaActorRelationship,
+    DVASection1ThirdPartyActorQualifies,
+    DVASection1DomesticRelationshipEstablished]
+
+example : ¬ DVASection1ConcurrentThirdPartyApplicationQualifies
+    (concurrentApplicationFixture True True False) := by
+  simp [DVASection1ConcurrentThirdPartyApplicationQualifies,
+    concurrentApplicationFixture]
+
+example : ¬ DVASection1ConcurrentThirdPartyApplicationQualifies
+    (concurrentApplicationFixture False True True) := by
+  simp [DVASection1ConcurrentThirdPartyApplicationQualifies,
+    concurrentApplicationFixture]
+
+example : ¬ DVASection1ConcurrentThirdPartyApplicationQualifies
+    (concurrentApplicationFixture True False True) := by
+  simp [DVASection1ConcurrentThirdPartyApplicationQualifies,
+    concurrentApplicationFixture]
+
 end DomesticViolenceAct
