@@ -1,3 +1,7 @@
+## Act-only executable/build boundary — 27 December 2026
+
+`Main.lean` now imports only `DomesticViolenceActCore`; `make build` builds the executable dependency graph, not the legacy aggregate. The broad `DomesticViolence.lean` and broad verification suite are excluded from the executable path and retained as legacy material. The dedicated `make build-act-only` target is available. The core is partial: Schedule and amendment chronology remain to be split/corrected. No successful compilation or exact-head CI is yet recorded.
+
 ## Current Act-only work — isolated core target created (27 December 2026)
 
 Created `DomesticViolenceActCore.lean`, a separate Lean library importing the Act preamble and whole-Act core without importing the legacy aggregate of regulations, forms, directives, National Instructions or external-statute bail modules. `make build-act-only` is now available. The target is deliberately partial: Schedule and amendment chronology modules remain excluded pending their own scope corrections. The target has **not yet been compiled or CI-verified**. See [the Act-only repository audit](source/act-only-repository-audit-2026-12-27.md).
