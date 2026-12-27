@@ -10267,3 +10267,8 @@ Added `DVAActOnly/IntegratedElectronicRepository.lean`. The definition requires 
 ## DVA section 1(1) medical practitioner — integrated and CI-accepted — 28 December 2026
 
 Added `DVAActOnly/MedicalPractitioner.lean`. It requires registration as a medical practitioner under the expressly referenced external Act, kept as an opaque qualification. The typed record is nested in the functionary route and identity-bound to the functionary person. The s 2A, s 2B and reporting-protection consumers continue to use the detailed functionary model. Exact-head full CI [52187191326](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52187191326) passed at `350bbcc15d6b46336d2430a0a9d60ed35bf2fb5d`.
+
+
+## DVA section 1(1) member of the South African Police Service — accepted — 28 December 2026
+
+Added `DVAActOnly/MemberOfSAPS.lean`. The definition requires any member as defined in the expressly referenced external Act. That classification remains opaque; no rank, appointment, employment or active-service requirement is invented. Exact-head full CI [52187568814](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52187568814) passed at `011f3a8b4707b5e3d06edd1c060c3db1b70858a5`.
