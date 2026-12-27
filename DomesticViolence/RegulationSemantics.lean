@@ -2513,6 +2513,9 @@ structure Regulation26FurtherWarrant where
   protectionOrderCopyCertifiedIfHandDelivered : Prop
   policeSubmissionMode : Regulation26PoliceSubmissionMode
   complainantNotifiedElectronicallyOfSubmission : Prop
+  notificationStatesCertifiedFurtherWarrantSubmitted : Prop
+  notificationStatesProtectionOrderCopySubmitted : Prop
+  notificationIdentifiesChosenPoliceStation : Prop
   complainantNotificationOnDayOfIssue : Prop
 
 def Regulation26Compliant (w : Regulation26FurtherWarrant) : Prop :=
@@ -2539,6 +2542,9 @@ def Regulation26Compliant (w : Regulation26FurtherWarrant) : Prop :=
   (w.policeSubmissionMode = .handDelivery →
     w.protectionOrderCopyCertifiedIfHandDelivered) ∧
   w.complainantNotifiedElectronicallyOfSubmission ∧
+  w.notificationStatesCertifiedFurtherWarrantSubmitted ∧
+  w.notificationStatesProtectionOrderCopySubmitted ∧
+  w.notificationIdentifiesChosenPoliceStation ∧
   w.complainantNotificationOnDayOfIssue
 
 structure Regulation26FurtherWarrantIdentityLink where
