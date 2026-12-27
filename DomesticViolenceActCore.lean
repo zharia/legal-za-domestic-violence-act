@@ -83,6 +83,18 @@ theorem act_only_core_s1_domestic_violence_form_inventory :
     dvaSection1DomesticViolenceForms.length = 16 :=
   dva_s1_domestic_violence_has_sixteen_forms
 
+theorem act_only_core_s1_third_party_actor_nexus_inventory :
+    dvaSection1ThirdPartyActorNexusRoutes.length = 3 :=
+  dva_s1_third_party_actor_has_three_respondent_nexus_routes
+
+theorem act_only_core_s1_third_party_actor_participation_inventory :
+    dvaSection1ThirdPartyActorParticipationRoutes.length = 2 :=
+  dva_s1_third_party_actor_has_two_participation_routes
+
+theorem act_only_core_s1_respondent_route_inventory :
+    dvaSection1RespondentRoutes.length = 2 :=
+  dva_s1_respondent_has_two_routes
+
 theorem act_only_core_s1_residual_behaviour_nature_inventory :
     dvaSection1ResidualBehaviourNatures.length = 6 :=
   dva_s1_residual_behaviour_has_six_natures
