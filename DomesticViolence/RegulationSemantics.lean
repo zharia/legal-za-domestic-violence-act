@@ -5817,6 +5817,70 @@ def Regulation35ChildDomesticViolenceAidGroundLinked
   (∃ child, child ∈ scope.persons ∧
     child.personIdentity = ground.childIdentity ∧ child.isChild)
 
+/-- Legal Aid Regulation 22(1)–(3) distinguishes a child bringing civil
+proceedings from a child who is the respondent/defendant. For the former,
+the listed child-impact factors are considered and merits/prospects must be
+considered. For the latter, merits are irrelevant. The model does not turn
+the listed factors into a mechanical score. -/
+inductive Regulation35ChildCivilPosition where
+  | bringingProceedings
+  | respondentOrDefendant
+  deriving DecidableEq, Repr
+
+structure Regulation35ChildCivilMeritsDecision where
+  caseIdentity : Nat
+  applicantIdentity : Nat
+  childIdentity : Nat
+  position : Regulation35ChildCivilPosition
+  applicationConsidered : Prop
+  seriousnessAndRightsRiskConsidered : Prop
+  complexityOfLawAndProcedureConsidered : Prop
+  childOrParentGuardianFinancialSituationConsidered : Prop
+  childProspectsConsideredUnderRegulation22_1 : Prop
+  childMaySufferSubstantialInjustice : Prop
+  meritsConsideredUnderRegulation22_3 : Prop
+  prospectsConsideredUnderRegulation22_3 : Prop
+  meritsUsedAsGrantCondition : Prop
+  legalAidGrantedUnderRegulation22 : Prop
+
+def Regulation35ChildCivilMeritsDecisionCompliant
+    (decision : Regulation35ChildCivilMeritsDecision) : Prop :=
+  0 < decision.caseIdentity ∧
+  0 < decision.applicantIdentity ∧
+  decision.childIdentity = decision.applicantIdentity ∧
+  (match decision.position with
+   | .bringingProceedings =>
+       (decision.applicationConsidered →
+         (decision.seriousnessAndRightsRiskConsidered ∧
+          decision.complexityOfLawAndProcedureConsidered ∧
+          decision.childOrParentGuardianFinancialSituationConsidered ∧
+          decision.childProspectsConsideredUnderRegulation22_1 ∧
+          decision.meritsConsideredUnderRegulation22_3 ∧
+          decision.prospectsConsideredUnderRegulation22_3)) ∧
+       (decision.legalAidGrantedUnderRegulation22 →
+         (decision.applicationConsidered ∧
+          decision.childMaySufferSubstantialInjustice ∧
+          decision.meritsConsideredUnderRegulation22_3 ∧
+          decision.prospectsConsideredUnderRegulation22_3))
+   | .respondentOrDefendant =>
+       ¬ decision.meritsUsedAsGrantCondition ∧
+       (decision.legalAidGrantedUnderRegulation22 →
+         decision.applicationConsidered))
+
+def Regulation35ChildCivilMeritsDecisionLinked
+    (scope : Regulation35CaseScope)
+    (application : Regulation35LegalAidApplication)
+    (decision : Regulation35ChildCivilMeritsDecision)
+    (source : Regulation35ImportedRuleSourceEvidence) : Prop :=
+  Regulation35LegalAidApplicationLinked scope application ∧
+  application.proceedingIsCivilMatter ∧
+  Regulation35ImportedRuleSourceEvidenceCompliant source ∧
+  Regulation35ChildCivilMeritsDecisionCompliant decision ∧
+  decision.caseIdentity = application.caseIdentity ∧
+  decision.applicantIdentity = application.applicantIdentity ∧
+  (∃ child, child ∈ scope.persons ∧
+    child.personIdentity = decision.childIdentity ∧ child.isChild)
+
 /-- Regulation 36 repeals R.1311/1999 while preserving prior acts that could
 have been done under a corresponding provision of the new regulations. -/
 structure Regulation36Transitional where
