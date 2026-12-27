@@ -4,7 +4,7 @@
 **DVA anchor:** s 1(1), definition of “harassment”  
 **Primary source:** Act 14 of 2021 s 2, GG 45824, printed pp. 10–12  
 **Commencement:** 14 April 2023 under Proclamation R.117/2023  
-**Status:** full source hierarchy and principal element mapping reconciled; paragraph (a) belief-clause scope remains open under U-078; latest entry/property corrections await exact-head CI.
+**Status:** source hierarchy and paragraph mapping reconciled; paragraph (a) belief-clause scope remains open under U-078. A later audit correction on 27 December 2026 withdraws an erroneous vested-interest alternative previously attributed to paragraph (g).
 
 ## 1. Canonical source hierarchy
 
@@ -17,7 +17,7 @@ The definition is one unnumbered parent with nine top-level paragraphs:
 - (d) unauthorised access to a complainant's communication **or** electronic communication;
 - (e) monitoring/tracking without consent;
 - (f) unauthorised entry into an exclusive part of a joint residence **or** other property of the complainant;
-- (g) unreasonable interference with property exclusively used/possessed by the complainant **or** property in which the complainant has a vested interest;
+- (g) unreasonable interference with property exclusively used by or in the possession of the complainant;
 - (h) disclosure to, or causing receipt by, the complainant, with one of three statutory effects; children (i)–(iii);
 - (i) disclosure/making available to another person, with one of four statutory effects; children (i)–(iv).
 
@@ -38,11 +38,9 @@ The disputed scope of paragraph (a)'s trailing belief clause remains explicit in
 
 ## 3. Corrections from the element audit
 
-Two property-nexus alternatives were previously compressed:
-- paragraph (f) now separately represents entry into an exclusive part of a joint residence **or** entry into other property of the complainant, with no permission;
-- paragraph (g) now separately represents property exclusively used/possessed by the complainant **or** property in which the complainant has a vested interest, with unreasonable interference.
+Paragraph (f) has two distinct entry alternatives: an exclusive part of a joint residence, or other property of the complainant; both require absence of permission. Paragraph (g), by contrast, has one property-nexus formulation: property exclusively used by or in the possession of the complainant, together with unreasonable interference. The earlier assertion that paragraph (g) also covers property in which the complainant has a vested interest was erroneous and is withdrawn. That wording belongs to a separate DVA definition and must not be imported into harassment. The exact substituted wording is reproduced in `source/section-1-harassment-intimidation-physical-abuse-exact-collation.md`.
 
-These alternatives are now explicit in `HarassmentFacts` and have positive regressions. The source hierarchy and these corrections do not resolve U-078.
+The paragraph (f) alternatives and the single paragraph (g) property nexus are represented distinctly in the new Act-only module. This source correction does not resolve U-078.
 
 ## 4. Acceptance
 
@@ -51,8 +49,8 @@ These alternatives are now explicit in `HarassmentFacts` and have positive regre
 - [x] Preserve communication/event identity and electronic/non-electronic distinctions.
 - [x] Preserve the paragraph (a) belief-scope ambiguity as an explicit parameter.
 - [x] Split paragraph (f)'s joint-residence/other-property alternatives.
-- [x] Add paragraph (g)'s vested-interest property alternative.
-- [ ] Exact-head full Lean CI, including executable model inventory.
+- [x] Preserve paragraph (g)'s exact property nexus: exclusively used by or in the complainant's possession; no additional vested-interest alternative.
+- [ ] Exact-head full Lean CI, including executable model inventory, for the new Act-only module.
 - [ ] Resolve U-078 through independent legal interpretation.
 - [ ] Complete the remaining A5 consumer and cross-reference review.
 
