@@ -1,4 +1,3 @@
-import DomesticViolence.WholeAct
 
 namespace DomesticViolenceAct
 
