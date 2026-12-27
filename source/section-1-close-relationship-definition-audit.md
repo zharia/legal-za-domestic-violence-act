@@ -83,3 +83,8 @@ The correction adds same-party projection theorems and updates positive close-ro
 **Code commits:** Model.lean `e548ce92c2206dbc980ade9b39cb89062cbc8afa`; Definitions.lean `b8463e6741d55af1c71d6b7ea3bc7d4aeb734b0e`; Verification.lean / exact code head `1aaf9401f9552405f61864eeb10ac6abccd18017`.
 
 **Verification:** exact-head full CI [52156748150](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52156748150) is in progress. The prior global run for s 1(2)(a)–(b) passed the full Lean build but failed executable inventory in two separate Regulation 35 Legal Aid fixtures; that unrelated issue remains recorded and is not silently treated as accepted verification.
+
+
+## Court-assessment party identity — exact-head verification (27 December 2026)
+
+CloseRelationshipJudicialAssessment now records the assessed complainant and other person. The domestic-relationship route requires the exact complainant/respondent pair and shared/formerly-shared residence; related-person status requires the exact complainant/related-person pair without importing a residence requirement. Wrong-party regression cases were added. The close-relationship code and tests are included in the full legacy verification run [52157767061](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52157767061), which passed all stages. The current Act-only core workflow [52158046272](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52158046272) also passed.
