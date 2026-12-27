@@ -1,4 +1,5 @@
 import DVAActOnly.Definitions
+import DVAActOnly.Section2AFunctionaryReporting
 
 namespace DomesticViolenceAct
 
@@ -11,7 +12,8 @@ instruments and external definitions are not imported or reconstructed.
 -/
 
 structure DVASection2BFailureFacts where
-  section2AFunctionaryCircumstancesDoNotApply : Prop
+  reporterIdentity : Nat
+  section2AFacts : DVASection2AFunctionaryReportingFacts
   reporterAgeInYears : Nat
   protectedPersonEvidence : DVASection1ProtectedPersonEvidence
   knowsPersonIsOrHasBeenSubjectedToDomesticViolence : Prop
@@ -43,7 +45,7 @@ def DVASection2BFailureOffence
 theorem dva_s2b_failure_offence_requires_residual_adult_route
     (f : DVASection2BFailureFacts)
     (h : DVASection2BFailureOffence f) :
-    f.section2AFunctionaryCircumstancesDoNotApply ∧ DVASection2BAdultReporter f :=
+    ¬ DVASection2AReportingCircumstancesApplyToReporter f.section2AFacts f.reporterIdentity ∧ DVASection2BAdultReporter f :=
   ⟨h.1,h.2.1⟩
 
 theorem dva_s2b_failure_offence_requires_protected_person
