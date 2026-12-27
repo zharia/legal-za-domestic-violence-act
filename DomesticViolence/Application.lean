@@ -963,6 +963,8 @@ structure Section4AExpiryReportIdentityEvidence where
   reportArtifactIdentity : Nat
   reportArtifactIdentityInClerkRecord : Nat
   reportIdentityInClerkRecord : Nat
+  filingEventIdentity : Nat
+  filingEventIdentityInClerkRecord : Nat
   submitterIdentity : Nat
   stationCommanderIdentity : Nat
   stationCommanderIdentityInDelegationRecord : Nat
@@ -993,6 +995,8 @@ def Section4AExpiryReportIdentityEvidenceLinked
   0 < e.reportArtifactIdentity ∧
   e.reportArtifactIdentityInClerkRecord = e.reportArtifactIdentity ∧
   e.reportIdentityInClerkRecord = e.reportIdentity ∧
+  0 < e.filingEventIdentity ∧
+  e.filingEventIdentityInClerkRecord = e.filingEventIdentity ∧
   0 < e.submitterIdentity ∧
   0 < e.stationCommanderIdentity ∧
   0 < e.clerkIdentity ∧
