@@ -5234,6 +5234,13 @@ structure Regulation35LegalAidGeneralPolicy where
   qualifiesUnderApplicableLegalAidRules : Prop
   exceptionalCircumstancesForNonResident : Prop
   issuesJusticiableInRepublicCourt : Prop
+  nonResidentQualificationInterpretationRecorded : Prop
+  exceptionalNonResidentDecisionIdentity : Option Nat
+  exceptionalNonResidentDecisionRecorded : Prop
+  exceptionalNonResidentDecisionMadeByLegalAidSouthAfrica : Prop
+  exceptionalNonResidentDecisionSourceLocator : String
+  exceptionalNonResidentDecisionSourceOriginRecorded : Prop
+  exceptionalNonResidentDecisionAuthenticityAssessed : Prop
   physicalPresenceFactuallyAssessedAtApplication : Prop
   legalEntitlementToResidenceNotConsidered : Prop
 
@@ -5260,7 +5267,17 @@ def Regulation35LegalAidGeneralPolicyLinked
       policy.qualifiesUnderApplicableLegalAidRules) ∨
     (¬ policy.applicantPhysicallyResidentInRepublic ∧
       policy.exceptionalCircumstancesForNonResident ∧
-      policy.issuesJusticiableInRepublicCourt))
+      policy.issuesJusticiableInRepublicCourt ∧
+      policy.qualifiesUnderApplicableLegalAidRules ∧
+      policy.nonResidentQualificationInterpretationRecorded ∧
+      (∃ decisionIdentity,
+        policy.exceptionalNonResidentDecisionIdentity = some decisionIdentity ∧
+        0 < decisionIdentity ∧
+        policy.exceptionalNonResidentDecisionRecorded ∧
+        policy.exceptionalNonResidentDecisionMadeByLegalAidSouthAfrica ∧
+        policy.exceptionalNonResidentDecisionSourceLocator ≠ "" ∧
+        policy.exceptionalNonResidentDecisionSourceOriginRecorded ∧
+        policy.exceptionalNonResidentDecisionAuthenticityAssessed)))
 
 /-- Legal Aid South Africa's published means-test schedule effective
 1 April 2026. The schedule is parameterised so later annual CPI revisions
