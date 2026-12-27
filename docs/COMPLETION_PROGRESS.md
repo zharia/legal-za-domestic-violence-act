@@ -9883,3 +9883,12 @@ Exact-head full CI [52164865994](https://github.com/zharia/legal-za-domestic-vio
 The section 1 economic-abuse model deliberately separates household-effects disposal from disposal of other property in which the complainant has an interest. The interest phrase is represented on the latter limb; no additional interest test is imposed on household effects.
 
 **Next active statutory target:** continue the section 1 constituent definitions with sexual abuse, preserving the DVA's express statement that qualification is independent of whether conduct constitutes an offence under the externally referenced Sexual Offences Act. The external Act itself remains outside scope.
+
+
+## DVA section 1 economic abuse and integrated core acceptance — 27 December 2026
+
+The section 1 economic-abuse module is now fully represented across its four statutory routes: deprivation of resources where legally due or required out of necessity; disposal of household effects or other property without the complainant's permission; unauthorised use of the complainant's financial resources; and coercion to relinquish control over assets/income or sign a financial-management document. The property-interest qualifier is attached only to disposal of other property; disposal of household effects does not acquire an additional interest requirement. The five resource categories, two property categories and two coercion targets are inventoried. The DVA's inclusive wording is preserved as an open-ended resource category, not expanded into external legal content.
+
+Exact-head full CI 52164865994 passed at commit 1a4d2b618bffed7dc7725abb150aeec3a2ad2b27, including the DVAActOnly library, DomesticViolenceActCore and executable inventory. This accepted head also includes the section 2A procedure/protection refinements and section 18B statutory model. Subsequent core declaration rename commit e29144daf1312693fd3c3c0854fe22560f8d901c is queued for exact-head verification.
+
+Source record: source/dva-section1-economic-abuse-2026-12-27.md. Section 18B source traceability: source/dva-section18b-statutory-directive-requirements-2026-12-27.md.
