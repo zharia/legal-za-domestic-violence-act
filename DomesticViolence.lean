@@ -1,3 +1,13 @@
+/-!
+# LEGACY BROAD AGGREGATE — EXCLUDED FROM THE ACT-ONLY BUILD
+
+This historical aggregate imports regulations, prescribed forms, directives,
+National Instructions, delegated-instrument registers and external-statute
+models. It is retained for historical reference only and is not part of the
+DVA formalisation build or completion denominator. The active core is
+`DomesticViolenceActCore.lean`.
+-/
+
 import DomesticViolence.Model
 import DomesticViolence.Preamble
 import DomesticViolence.TransitionAndCommencement
