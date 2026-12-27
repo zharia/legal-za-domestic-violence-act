@@ -31,3 +31,8 @@ Positive and negative tests cover both mechanisms, all four property nexus categ
 ## Verification
 
 The module is integrated into `DomesticViolenceActCore`; the executable reports two mechanisms and four property nexuses. Exact-head full CI is pending. No acceptance claim is made until the full DVA-only build and executable inventory pass.
+
+
+## Verification acceptance
+
+The module is integrated into `DomesticViolenceActCore`; the executable reports two mechanisms and four property nexus classes. Exact-head full CI [52170531182](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52170531182) passed at code head `95055fb067709c68f3a18279eeb9d27c0682d269`, including whitespace validation, proof-hole scan, Lake resolution, full DVA-only Lean build and executable inventory.
