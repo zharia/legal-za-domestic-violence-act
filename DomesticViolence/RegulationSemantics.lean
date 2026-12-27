@@ -4587,8 +4587,6 @@ def Regulation35CivilLegalAidAssessmentCompliant
   (assessment.waitingPeriodApplied ∧
       assessment.civilProceedingInvolvesChild →
     assessment.childMatterPriorityApplied) ∧
-  (assessment.civilProceedingInvolvesChild →
-    assessment.childMatterPriorityApplied ∨ ¬ assessment.waitingPeriodApplied) ∧
   assessment.goodProspectsOfSuccess ∧
   assessment.goodProspectsOfEnforcement ∧
   assessment.necessaryResourcesAvailable ∧
