@@ -5533,6 +5533,8 @@ assessment artefact that supports the supplied correspondence classification.
 The truth of the legal comparison remains an externally reviewable judgement. -/
 structure Regulation36CorrespondenceSourceEvidence where
   priorActIdentity : Nat
+  priorActIdentityInEvidenceDocument : Nat
+  priorActIdentityInAssessment : Nat
   priorActEvidenceDocumentIdentity : Nat
   priorActEvidenceArtifactIdentity : Nat
   priorActEvidenceOriginRecorded : Prop
@@ -5543,12 +5545,14 @@ structure Regulation36CorrespondenceSourceEvidence where
   repealedInstrumentOriginRecorded : Prop
   repealedInstrumentAuthenticityAssessed : Prop
   repealedProvisionIdentity : Nat
+  repealedProvisionIdentityInInstrument : Nat
   newInstrumentDocumentIdentity : Nat
   newInstrumentArtifactIdentity : Nat
   newInstrumentSourceLocator : String
   newInstrumentOriginRecorded : Prop
   newInstrumentAuthenticityAssessed : Prop
   correspondingNewProvisionIdentity : Option Nat
+  correspondingNewProvisionIdentityInInstrument : Option Nat
   assessmentDocumentIdentity : Nat
   assessmentArtifactIdentity : Nat
   assessmentSourceLocator : String
@@ -5568,6 +5572,8 @@ def Regulation36CorrespondenceSourceEvidenceLinked
       priorActTreatedAsDoneUnderNewProvision :=
         act.treatedAsDoneUnderNewProvision } act ∧
   source.priorActIdentity = act.priorActIdentity ∧
+  source.priorActIdentityInEvidenceDocument = act.priorActIdentity ∧
+  source.priorActIdentityInAssessment = act.priorActIdentity ∧
   0 < source.priorActEvidenceDocumentIdentity ∧
   0 < source.priorActEvidenceArtifactIdentity ∧
   source.priorActEvidenceOriginRecorded ∧
@@ -5578,12 +5584,15 @@ def Regulation36CorrespondenceSourceEvidenceLinked
   source.repealedInstrumentOriginRecorded ∧
   source.repealedInstrumentAuthenticityAssessed ∧
   source.repealedProvisionIdentity = act.repealedProvisionIdentity ∧
+  source.repealedProvisionIdentityInInstrument = act.repealedProvisionIdentity ∧
   0 < source.newInstrumentDocumentIdentity ∧
   0 < source.newInstrumentArtifactIdentity ∧
   source.newInstrumentSourceLocator ≠ "" ∧
   source.newInstrumentOriginRecorded ∧
   source.newInstrumentAuthenticityAssessed ∧
   source.correspondingNewProvisionIdentity =
+    act.correspondingNewProvisionIdentity ∧
+  source.correspondingNewProvisionIdentityInInstrument =
     act.correspondingNewProvisionIdentity ∧
   0 < source.assessmentDocumentIdentity ∧
   0 < source.assessmentArtifactIdentity ∧
