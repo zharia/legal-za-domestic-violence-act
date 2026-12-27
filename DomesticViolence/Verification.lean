@@ -23492,6 +23492,15 @@ example : ¬ Regulation34WitnessAllowanceCompliant
   simp [Regulation34WitnessAllowanceCompliant,
     regulation34WitnessAllowanceFull]
 
+/-- A partial allowance is a positive portion; zero must be
+represented by the court's separate no-allowance decision. -/
+example : ¬ Regulation34WitnessAllowanceCompliant
+    { regulation34WitnessAllowanceFull with
+      courtOrderedOnlyPortion := True
+      allowedAllowanceAmount := 0 } := by
+  simp [Regulation34WitnessAllowanceCompliant,
+    regulation34WitnessAllowanceFull]
+
 /-- A partial allowance must be less than the prescribed tariff. -/
 example : ¬ Regulation34WitnessAllowanceCompliant
     { regulation34WitnessAllowanceFull with
