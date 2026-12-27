@@ -1,4 +1,5 @@
 import DVAActOnly.DomesticViolenceForms
+import DVAActOnly.Relationships
 
 namespace DomesticViolenceAct
 
@@ -22,12 +23,20 @@ structure DVASection1ElderAbuseFacts where
   actorIdentity : Nat
   complainantIdentity : Nat
   olderPersonIdentity : Nat
+  domesticRelationshipEvidence : DVASection1DomesticRelationshipEvidence
   abuseOfThisComplainantAsAnOlderPersonAsContemplatedInDVAReference : Prop
+
+def DVASection1ElderAbuseDomesticRelationshipLinked
+    (f : DVASection1ElderAbuseFacts) : Prop :=
+  f.domesticRelationshipEvidence.complainantIdentity = f.complainantIdentity ∧
+    f.domesticRelationshipEvidence.respondentIdentity = f.respondentIdentity ∧
+    DVASection1DomesticRelationshipEstablished f.domesticRelationshipEvidence
 
 def DVASection1ElderAbuseQualifies
     (f : DVASection1ElderAbuseFacts) : Prop :=
   f.actorIdentity = f.respondentIdentity ∧
     f.olderPersonIdentity = f.complainantIdentity ∧
+    DVASection1ElderAbuseDomesticRelationshipLinked f ∧
     f.abuseOfThisComplainantAsAnOlderPersonAsContemplatedInDVAReference
 
 def DVASection1ElderAbuseFacts.form
@@ -52,6 +61,17 @@ example : DVASection1ElderAbuseQualifies
       actorIdentity := 10
       complainantIdentity := 20
       olderPersonIdentity := 20
+      domesticRelationshipEvidence := {
+        complainantIdentity := 20
+        respondentIdentity := 10
+        route := .familyConsanguinityAffinityOrAdoption
+        marriedUnderLawCustomOrReligion := False
+        cohabitedInNatureOfMarriage := False
+        parentOrHadParentalResponsibility := False
+        familyRelatedByConsanguinityAffinityOrAdoption := True
+        engagedDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
+        closeRelationshipAssessment := none
+        sharedOrFormerlySharedResidence := False }
       abuseOfThisComplainantAsAnOlderPersonAsContemplatedInDVAReference := True } := by
   simp [DVASection1ElderAbuseQualifies]
 
@@ -60,6 +80,17 @@ example : ¬ DVASection1ElderAbuseQualifies
       actorIdentity := 10
       complainantIdentity := 20
       olderPersonIdentity := 20
+      domesticRelationshipEvidence := {
+        complainantIdentity := 20
+        respondentIdentity := 10
+        route := .familyConsanguinityAffinityOrAdoption
+        marriedUnderLawCustomOrReligion := False
+        cohabitedInNatureOfMarriage := False
+        parentOrHadParentalResponsibility := False
+        familyRelatedByConsanguinityAffinityOrAdoption := True
+        engagedDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
+        closeRelationshipAssessment := none
+        sharedOrFormerlySharedResidence := False }
       abuseOfThisComplainantAsAnOlderPersonAsContemplatedInDVAReference := False } := by
   simp [DVASection1ElderAbuseQualifies]
 
@@ -76,7 +107,61 @@ example : ¬ DVASection1ElderAbuseQualifies
       actorIdentity := 99
       complainantIdentity := 20
       olderPersonIdentity := 20
+      domesticRelationshipEvidence := {
+        complainantIdentity := 20
+        respondentIdentity := 10
+        route := .familyConsanguinityAffinityOrAdoption
+        marriedUnderLawCustomOrReligion := False
+        cohabitedInNatureOfMarriage := False
+        parentOrHadParentalResponsibility := False
+        familyRelatedByConsanguinityAffinityOrAdoption := True
+        engagedDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
+        closeRelationshipAssessment := none
+        sharedOrFormerlySharedResidence := False }
       abuseOfThisComplainantAsAnOlderPersonAsContemplatedInDVAReference := True } := by
   simp [DVASection1ElderAbuseQualifies]
+
+
+example : ¬ DVASection1ElderAbuseQualifies
+    { respondentIdentity := 10
+      actorIdentity := 10
+      complainantIdentity := 20
+      olderPersonIdentity := 20
+      domesticRelationshipEvidence := {
+        complainantIdentity := 21
+        respondentIdentity := 10
+        route := .familyConsanguinityAffinityOrAdoption
+        marriedUnderLawCustomOrReligion := False
+        cohabitedInNatureOfMarriage := False
+        parentOrHadParentalResponsibility := False
+        familyRelatedByConsanguinityAffinityOrAdoption := True
+        engagedDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
+        closeRelationshipAssessment := none
+        sharedOrFormerlySharedResidence := False }
+      abuseOfThisComplainantAsAnOlderPersonAsContemplatedInDVAReference := True } := by
+  simp [DVASection1ElderAbuseQualifies,
+    DVASection1ElderAbuseDomesticRelationshipLinked,
+    DVASection1DomesticRelationshipEstablished]
+
+example : ¬ DVASection1ElderAbuseQualifies
+    { respondentIdentity := 10
+      actorIdentity := 10
+      complainantIdentity := 20
+      olderPersonIdentity := 20
+      domesticRelationshipEvidence := {
+        complainantIdentity := 20
+        respondentIdentity := 10
+        route := .familyConsanguinityAffinityOrAdoption
+        marriedUnderLawCustomOrReligion := False
+        cohabitedInNatureOfMarriage := False
+        parentOrHadParentalResponsibility := False
+        familyRelatedByConsanguinityAffinityOrAdoption := False
+        engagedDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
+        closeRelationshipAssessment := none
+        sharedOrFormerlySharedResidence := False }
+      abuseOfThisComplainantAsAnOlderPersonAsContemplatedInDVAReference := True } := by
+  simp [DVASection1ElderAbuseQualifies,
+    DVASection1ElderAbuseDomesticRelationshipLinked,
+    DVASection1DomesticRelationshipEstablished]
 
 end DomesticViolenceAct
