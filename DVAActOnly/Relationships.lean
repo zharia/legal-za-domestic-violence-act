@@ -162,7 +162,7 @@ example : DVASection1DomesticRelationshipEstablished
       engagedDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
       closeRelationshipAssessment := none
       sharedOrFormerlySharedResidence := False } := by
-  decide
+  simp [DVASection1DomesticRelationshipEstablished]
 
 example : ¬ DVASection1DomesticRelationshipEstablished
     { complainantIdentity := 1
@@ -183,7 +183,7 @@ example : DVASection1RelatedPersonEstablished
       familyMemberOfComplainant := False
       memberOfComplainantHousehold := True
       closeRelationshipAssessment := none } := by
-  decide
+  simp [DVASection1RelatedPersonEstablished]
 
 
 example : DVASection1DomesticRelationshipEstablished
@@ -206,7 +206,9 @@ example : DVASection1DomesticRelationshipEstablished
         intimacyFactorConsidered := True
         courtDeterminesCloseRelationship := True }
       sharedOrFormerlySharedResidence := True } := by
-  decide
+  simp [DVASection1DomesticRelationshipEstablished,
+    DVASection1CloseRelationshipAssessmentValid,
+    DVASection1CloseRelationshipAssessmentConcernsParties]
 
 example : ¬ DVASection1DomesticRelationshipEstablished
     { complainantIdentity := 1
@@ -228,7 +230,9 @@ example : ¬ DVASection1DomesticRelationshipEstablished
         intimacyFactorConsidered := True
         courtDeterminesCloseRelationship := True }
       sharedOrFormerlySharedResidence := True } := by
-  decide
+  simp [DVASection1DomesticRelationshipEstablished,
+    DVASection1CloseRelationshipAssessmentValid,
+    DVASection1CloseRelationshipAssessmentConcernsParties]
 
 example : DVASection1RelatedPersonEstablished
     { complainantIdentity := 1
@@ -245,7 +249,9 @@ example : DVASection1RelatedPersonEstablished
         frequencyOfContactFactorConsidered := True
         intimacyFactorConsidered := True
         courtDeterminesCloseRelationship := True } } := by
-  decide
+  simp [DVASection1RelatedPersonEstablished,
+    DVASection1CloseRelationshipAssessmentValid,
+    DVASection1CloseRelationshipAssessmentConcernsParties]
 
 
 end DomesticViolenceAct
