@@ -35,3 +35,8 @@ Exact-head full CI [51603643867](https://github.com/zharia/legal-za-domestic-vio
 ## Limitations
 
 This is a formalisation of the Regulation 28 requirements and Form 36's principal operative content. It does not prove that an alleged s 17(1)(a) offence occurred, that the notice was in fact served/explained, that the respondent received it, or that a court's factual satisfaction is justified. Those are real-world evidence and adjudication questions. It also does not model prosecution/conviction procedure beyond the statutory offence and penalty boundary.
+
+
+### Form 36 copy to protection-order clerk — dispatch evidence refinement — 27 December 2026
+
+Regulation 28(1)(c) requires the SAPS member to send a copy of the written notice to the clerk dealing with protection orders. The source-evidence model now identifies the actual clerk-copy document and artifact, not merely the dispatch record. It requires the document to be the same Form 36 notice and the copy artifact to match the dispatch record. The artifact may be distinct from the original notice artifact, since this is a copy. Negative regressions reject detached document and artifact identities.
