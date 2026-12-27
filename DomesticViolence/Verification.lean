@@ -25497,6 +25497,98 @@ example : ¬ Regulation35ImportedRuleSourceEvidenceCompliant
   simp [Regulation35ImportedRuleSourceEvidenceCompliant,
     regulation35ImportedRuleSourceFixture]
 
+def regulation35ChildCivilMeritsBringing :
+    Regulation35ChildCivilMeritsDecision :=
+  { caseIdentity := 3500
+    applicantIdentity := 3502
+    childIdentity := 3502
+    position := .bringingProceedings
+    applicationConsidered := True
+    seriousnessAndRightsRiskConsidered := True
+    complexityOfLawAndProcedureConsidered := True
+    childOrParentGuardianFinancialSituationConsidered := True
+    childProspectsConsideredUnderRegulation22_1 := True
+    childMaySufferSubstantialInjustice := True
+    meritsConsideredUnderRegulation22_3 := True
+    prospectsConsideredUnderRegulation22_3 := True
+    meritsUsedAsGrantCondition := True
+    legalAidGrantedUnderRegulation22 := True }
+
+def regulation35ChildCivilMeritsRespondent :
+    Regulation35ChildCivilMeritsDecision :=
+  { caseIdentity := 3500
+    applicantIdentity := 3502
+    childIdentity := 3502
+    position := .respondentOrDefendant
+    applicationConsidered := True
+    seriousnessAndRightsRiskConsidered := False
+    complexityOfLawAndProcedureConsidered := False
+    childOrParentGuardianFinancialSituationConsidered := False
+    childProspectsConsideredUnderRegulation22_1 := False
+    childMaySufferSubstantialInjustice := False
+    meritsConsideredUnderRegulation22_3 := False
+    prospectsConsideredUnderRegulation22_3 := False
+    meritsUsedAsGrantCondition := False
+    legalAidGrantedUnderRegulation22 := True }
+
+example : Regulation35ChildCivilMeritsDecisionLinked
+    regulation35ValidCaseScope
+    regulation35ChildConsultationApplication
+    regulation35ChildCivilMeritsBringing
+    regulation35ImportedRuleSourceFixture := by
+  simp [Regulation35ChildCivilMeritsDecisionLinked,
+    Regulation35ChildCivilMeritsDecisionCompliant,
+    Regulation35LegalAidApplicationLinked,
+    Regulation35CaseScopeCompliant, Regulation35PersonScopeCompliant,
+    Regulation35ImportedRuleSourceEvidenceCompliant,
+    regulation35ValidCaseScope, regulation35ComplainantPerson,
+    regulation35ChildWithDisabilityPerson,
+    regulation35ChildConsultationApplication,
+    regulation35ChildCivilMeritsBringing,
+    regulation35ImportedRuleSourceFixture]
+
+/-- A child respondent/defendant can receive aid without a merits test:
+Regulation 22(2) expressly makes the merits irrelevant. -/
+example : Regulation35ChildCivilMeritsDecisionLinked
+    regulation35ValidCaseScope
+    regulation35ChildConsultationApplication
+    regulation35ChildCivilMeritsRespondent
+    regulation35ImportedRuleSourceFixture := by
+  simp [Regulation35ChildCivilMeritsDecisionLinked,
+    Regulation35ChildCivilMeritsDecisionCompliant,
+    Regulation35LegalAidApplicationLinked,
+    Regulation35CaseScopeCompliant, Regulation35PersonScopeCompliant,
+    Regulation35ImportedRuleSourceEvidenceCompliant,
+    regulation35ValidCaseScope, regulation35ComplainantPerson,
+    regulation35ChildWithDisabilityPerson,
+    regulation35ChildConsultationApplication,
+    regulation35ChildCivilMeritsRespondent,
+    regulation35ImportedRuleSourceFixture]
+
+/-- A child bringing civil proceedings cannot be granted aid under
+Regulation 22 without consideration of merits and prospects. -/
+example : ¬ Regulation35ChildCivilMeritsDecisionCompliant
+    { regulation35ChildCivilMeritsBringing with
+      meritsConsideredUnderRegulation22_3 := False } := by
+  simp [Regulation35ChildCivilMeritsDecisionCompliant,
+    regulation35ChildCivilMeritsBringing]
+
+/-- The respondent/defendant route must not use the merits as a grant
+condition. -/
+example : ¬ Regulation35ChildCivilMeritsDecisionCompliant
+    { regulation35ChildCivilMeritsRespondent with
+      meritsUsedAsGrantCondition := True } := by
+  simp [Regulation35ChildCivilMeritsDecisionCompliant,
+    regulation35ChildCivilMeritsRespondent]
+
+/-- A grant to a child bringing proceedings requires the substantial-
+injustice gateway in Regulation 22(1). -/
+example : ¬ Regulation35ChildCivilMeritsDecisionCompliant
+    { regulation35ChildCivilMeritsBringing with
+      childMaySufferSubstantialInjustice := False } := by
+  simp [Regulation35ChildCivilMeritsDecisionCompliant,
+    regulation35ChildCivilMeritsBringing]
+
 /-- A parent/guardian-assisted route must identify the adult whose means
 are being substituted for the child's. -/
 example : ¬ Regulation35ChildMeansTestDecisionCompliant
