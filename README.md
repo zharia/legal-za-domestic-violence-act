@@ -2289,3 +2289,8 @@ Strengthened `Regulation29RecipientService` so each of the two services has expl
 ### Regulation 29 service-event regression coverage expanded — 27 December 2026
 
 Expanded the negative regression set around the new service-event identity tuple. In addition to recipient substitution and return-record substitution, the suite now rejects reuse of one service-event identity for both recipients, a service event citing a Form 37 document other than the court-record document, and a service event citing a notification artifact other than the one in its recipient-specific packet. The shared-Form-37 positive case remains: a common document/artifact can be served to both recipients through two distinct events with two separate return records. Exact-head CI pending.
+
+
+### Regulation 29 return timestamp consistency — 27 December 2026
+
+Each recipient-specific `Regulation29RecipientService` now carries the service timestamp recorded in its return. Compliance requires this return timestamp to equal the service-event timestamp; the source-evidence chronology already binds that event timestamp to the notification and subsequent ICMS capture. Added a negative regression for a station-commander return whose recorded time differs from the service event. The positive fixtures cover the distinct hand and electronic service timestamps. This prevents a return from passing merely because it states that date/time was recorded while its actual recorded time is inconsistent with the event chronology. Exact-head CI pending.
