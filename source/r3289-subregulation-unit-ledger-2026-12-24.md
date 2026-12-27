@@ -612,3 +612,8 @@ Regulation 26's four distinct operation artifacts and Regulation 27's four-way a
 ### Regulation 26 relevant-information capture source origin — 27 December 2026
 
 The Regulation 26 source packet now records source-origin evidence separately for the repository capture of the further warrant and for the capture of the relevant information associated with that warrant. These are distinct operations with distinct operation records and artifact identities; a single repository-capture origin assertion cannot stand in for both. Added a negative regression that removes only the relevant-information capture's source-origin assertion. The identity, artifact/record matching, same-day sequence, and warrant/case/party/station joins remain unchanged. This records provenance of the evidence source; it does not prove that the repository operation occurred. Exact-head CI pending.
+
+
+### Provenance precision correction — Regulation 26 and Regulation 27
+
+The artifact-level refinements were reviewed for accidental assumptions about digital packaging. Regulation 26 now distinguishes operation records and their artifact references without requiring a unique binary artifact for every destination; the same warrant artifact may be reused across destination operations. Regulation 27 requires distinct legal document identities for affidavit, protection order, warrant and police receipt, but permits multiple documents to share a digital container. This replaces the earlier over-broad pairwise artifact-identity conditions.
