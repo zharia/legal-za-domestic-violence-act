@@ -15,6 +15,7 @@ import DVAActOnly.SpiritualAbuse
 import DVAActOnly.DamageToProperty
 import DVAActOnly.ElderAbuse
 import DVAActOnly.CoerciveBehaviour
+import DVAActOnly.ControllingBehaviour
 import DVAActOnly.AmendmentChronology
 import DVAActOnly.Schedule
 import DVAActOnly.Coverage
@@ -78,6 +79,14 @@ theorem act_only_core_reporting_liability_inventory :
 theorem act_only_core_s1_domestic_violence_form_inventory :
     dvaSection1DomesticViolenceForms.length = 16 :=
   dva_s1_domestic_violence_has_sixteen_forms
+
+theorem act_only_core_s1_controlling_behaviour_effect_inventory :
+    dvaSection1ControllingBehaviourEffects.length = 2 :=
+  dva_s1_controlling_behaviour_has_two_effect_alternatives
+
+theorem act_only_core_s1_controlling_behaviour_illustration_inventory :
+    dvaSection1ControllingBehaviourIllustrations.length = 4 :=
+  dva_s1_controlling_behaviour_has_four_express_illustrations
 
 theorem act_only_core_s1_coercive_behaviour_inventory :
     dvaSection1CoerciveBehaviourMechanisms.length = 2 :=
