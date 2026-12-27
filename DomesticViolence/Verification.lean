@@ -25460,8 +25460,18 @@ def regulation35ChildDVAAidGround :
     domesticViolenceMatter := True
     applicationConsidered := True
     bestInterestsAssessmentRecorded := True
+    bestInterestsAssessmentIdentity := some 35635
+    bestInterestsAssessmentChildIdentity := 3502
+    bestInterestsAssessmentSourceLocator := "Recorded child best-interests assessment"
+    bestInterestsAssessmentOriginRecorded := True
+    bestInterestsAssessmentAuthenticityAssessed := True
     requiredToProtectBestInterests := True
     substantialInjusticeAssessmentRecorded := True
+    substantialInjusticeAssessmentIdentity := some 35636
+    substantialInjusticeAssessmentChildIdentity := 3502
+    substantialInjusticeAssessmentSourceLocator := "Recorded substantial-injustice assessment"
+    substantialInjusticeAssessmentOriginRecorded := True
+    substantialInjusticeAssessmentAuthenticityAssessed := True
     substantialInjusticeWouldOtherwiseResult := True
     legalAidGrantedUnderRegulation23_5 := True }
 
@@ -25503,6 +25513,26 @@ example : ¬ Regulation35ChildDomesticViolenceAidGroundCompliant
 example : ¬ Regulation35ChildDomesticViolenceAidGroundCompliant
     { regulation35ChildDVAAidGround with
       requiredToProtectBestInterests := False } := by
+  simp [Regulation35ChildDomesticViolenceAidGroundCompliant,
+    regulation35ChildDVAAidGround]
+
+/-- Both Regulation 23(5) assessment records must concern the exact
+child applying for aid. -/
+example : ¬ Regulation35ChildDomesticViolenceAidGroundCompliant
+    { regulation35ChildDVAAidGround with
+      bestInterestsAssessmentChildIdentity := 3501 } := by
+  simp [Regulation35ChildDomesticViolenceAidGroundCompliant,
+    regulation35ChildDVAAidGround]
+
+example : ¬ Regulation35ChildDomesticViolenceAidGroundCompliant
+    { regulation35ChildDVAAidGround with
+      substantialInjusticeAssessmentIdentity := none } := by
+  simp [Regulation35ChildDomesticViolenceAidGroundCompliant,
+    regulation35ChildDVAAidGround]
+
+example : ¬ Regulation35ChildDomesticViolenceAidGroundCompliant
+    { regulation35ChildDVAAidGround with
+      substantialInjusticeAssessmentSourceLocator := "" } := by
   simp [Regulation35ChildDomesticViolenceAidGroundCompliant,
     regulation35ChildDVAAidGround]
 
