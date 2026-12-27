@@ -20764,15 +20764,17 @@ example : Regulation28NoticeSourceEvidenceLinked
 /-- The integrated notice identity must carry the actual
 protection-order clerk identity, not merely a source-record assertion. -/
 example : ¬ Regulation28IdentityLinked
-    { regulation28ValidIntegratedNotice.identity with
-      protectionOrderClerkIdentity := 0 } := by
+    { regulation28ValidIntegratedNotice with
+      identity := { regulation28ValidIntegratedNotice.identity with
+        protectionOrderClerkIdentity := 0 } } := by
   simp [Regulation28IdentityLinked, regulation28ValidIntegratedNotice]
 
 /-- The clerk identity in the integrated notice must match the clerk
 identity recorded in the dispatch. -/
 example : ¬ Regulation28IdentityLinked
-    { regulation28ValidIntegratedNotice.identity with
-      protectionOrderClerkIdentityInDispatch := 286 } := by
+    { regulation28ValidIntegratedNotice with
+      identity := { regulation28ValidIntegratedNotice.identity with
+        protectionOrderClerkIdentityInDispatch := 286 } } := by
   simp [Regulation28IdentityLinked, regulation28ValidIntegratedNotice]
 
 /-- The dispatch recipient cannot be substituted independently of the
