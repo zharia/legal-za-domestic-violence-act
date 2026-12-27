@@ -1,52 +1,90 @@
 namespace DomesticViolenceAct
 
 /-!
-# DVA section 5A(2)–(3): witness duty and offence
+# DVA section 5A(1)–(3): witness compulsion, warning and offence
 
-This module formalises only the witness duty and offence stated in the DVA.
-It does not model subpoenas under the Magistrates' Courts Act or import any
-external procedural rules. The existence of a valid DVA subpoena or judicial
-warning is represented as an explicit DVA-internal condition.
+Only the DVA's own subpoena/warning gateways and enumerated failure offence
+are represented. The manner in which a subpoena is issued and the status of
+the court as defined by the DVA are retained as opaque statutory interfaces;
+no external procedural enactment is imported.
 -/
 
+/-- Section 5A(1): the court's subpoena power in DVA proceedings. -/
+structure DVASection5ASubpoenaFacts where
+  proceedingsUnderThisAct : Prop
+  subpoenaIssuedInPrescribedManner : Prop
+  personOrMaterialEvidence : Prop
+  appearsEssentialToJustDecision : Prop
+  courtIssuesSubpoena : Prop
+
+def DVASection5ASubpoenaPermitted
+    (f : DVASection5ASubpoenaFacts) : Prop :=
+  f.proceedingsUnderThisAct ∧
+    f.subpoenaIssuedInPrescribedManner ∧
+    f.personOrMaterialEvidence ∧
+    f.appearsEssentialToJustDecision ∧
+    f.courtIssuesSubpoena
+
+/-- Section 5A(2)(b): the court may warn a person attending DVA proceedings,
+who is not subpoenaed as a witness, to remain in attendance. -/
+structure DVASection5AWitnessWarningFacts where
+  proceedingsUnderThisAct : Prop
+  personPresentAtProceedings : Prop
+  personSubpoenaedAsWitness : Prop
+  courtWarnsPersonToRemain : Prop
+
+def DVASection5AWitnessWarningPermitted
+    (f : DVASection5AWitnessWarningFacts) : Prop :=
+  f.courtWarnsPersonToRemain →
+    (f.proceedingsUnderThisAct ∧
+      f.personPresentAtProceedings ∧
+      ¬ f.personSubpoenaedAsWitness)
+
+/-- Sections 5A(2)–(3): a subpoenaed or warned person commits the stated
+failure offence only through one of the four enumerated failure routes. -/
 structure DVASection5AWitnessOffenceFacts where
-  personSubpoenaedUnderSection5A1 : Prop
-  personWarnedByCourtUnderSection5A2 : Prop
+  subpoenaFacts : DVASection5ASubpoenaFacts
+  warningFacts : DVASection5AWitnessWarningFacts
   failsToAttendOrRemainAtProceedings : Prop
   failsToAppearAtAdjournedProceedings : Prop
   failsToRemainAtAdjournedProceedings : Prop
   failsToProduceSpecifiedSubpoenaedMaterial : Prop
 
+def DVASection5AWitnessFailureRoutes
+    (f : DVASection5AWitnessOffenceFacts) : Prop :=
+  f.failsToAttendOrRemainAtProceedings ∨
+    f.failsToAppearAtAdjournedProceedings ∨
+    f.failsToRemainAtAdjournedProceedings ∨
+    f.failsToProduceSpecifiedSubpoenaedMaterial
+
 def DVASection5AWitnessOffence
     (f : DVASection5AWitnessOffenceFacts) : Prop :=
-  (f.personSubpoenaedUnderSection5A1 ∨ f.personWarnedByCourtUnderSection5A2) ∧
-    (f.failsToAttendOrRemainAtProceedings ∨
-      f.failsToAppearAtAdjournedProceedings ∨
-      f.failsToRemainAtAdjournedProceedings ∨
-      f.failsToProduceSpecifiedSubpoenaedMaterial)
+  (DVASection5ASubpoenaPermitted f.subpoenaFacts ∨
+    DVASection5AWitnessWarningPermitted f.warningFacts) ∧
+    DVASection5AWitnessFailureRoutes f
 
 theorem dva_s5a_witness_offence_requires_subpoena_or_warning
     (f : DVASection5AWitnessOffenceFacts)
     (h : DVASection5AWitnessOffence f) :
-    f.personSubpoenaedUnderSection5A1 ∨ f.personWarnedByCourtUnderSection5A2 :=
+    DVASection5ASubpoenaPermitted f.subpoenaFacts ∨
+      DVASection5AWitnessWarningPermitted f.warningFacts :=
   h.1
 
 theorem dva_s5a_witness_offence_requires_one_of_four_failures
     (f : DVASection5AWitnessOffenceFacts)
     (h : DVASection5AWitnessOffence f) :
-    f.failsToAttendOrRemainAtProceedings ∨
-      f.failsToAppearAtAdjournedProceedings ∨
-      f.failsToRemainAtAdjournedProceedings ∨
-      f.failsToProduceSpecifiedSubpoenaedMaterial :=
+    DVASection5AWitnessFailureRoutes f :=
   h.2
 
-theorem dva_s5a_witness_offence_not_established_by_failure_without_process
+theorem dva_s5a_witness_offence_not_established_without_process
     (f : DVASection5AWitnessOffenceFacts)
-    (hNoSubpoena : ¬ f.personSubpoenaedUnderSection5A1)
-    (hNoWarning : ¬ f.personWarnedByCourtUnderSection5A2) :
+    (hNoSubpoena : ¬ DVASection5ASubpoenaPermitted f.subpoenaFacts)
+    (hNoWarning : ¬ DVASection5AWitnessWarningPermitted f.warningFacts) :
     ¬ DVASection5AWitnessOffence f := by
   intro h
-  exact hNoSubpoena (h.1.resolve_right hNoWarning)
+  rcases h.1 with hSubpoena | hWarning
+  · exact hNoSubpoena hSubpoena
+  · exact hNoWarning hWarning
 
 theorem dva_s5a_witness_offence_not_established_without_enumerated_failure
     (f : DVASection5AWitnessOffenceFacts)
@@ -64,14 +102,47 @@ theorem dva_s5a_witness_offence_not_established_without_enumerated_failure
       · exact hNoRemainAdjourned hRemain
       · exact hNoProduce hProduce
 
-def dvaSection5AWitnessFailureRoutes : List (DVASection5AWitnessOffenceFacts → Prop) :=
-  [ (fun f => f.failsToAttendOrRemainAtProceedings)
-  , (fun f => f.failsToAppearAtAdjournedProceedings)
-  , (fun f => f.failsToRemainAtAdjournedProceedings)
-  , (fun f => f.failsToProduceSpecifiedSubpoenaedMaterial)
-  ]
+def dvaSection5AWitnessFailureRouteLabels : List String :=
+  ["s5A(3)(a): attend/remain at proceedings",
+   "s5A(3)(b): appear at adjourned proceedings",
+   "s5A(3)(c): remain at adjourned proceedings",
+   "s5A(3)(d): produce specified subpoenaed material"]
 
 theorem dva_s5a_witness_offence_has_four_failure_routes :
-    dvaSection5AWitnessFailureRoutes.length = 4 := by decide
+    dvaSection5AWitnessFailureRouteLabels.length = 4 := by decide
+
+example :
+    DVASection5ASubpoenaPermitted
+      { proceedingsUnderThisAct := True
+        subpoenaIssuedInPrescribedManner := True
+        personOrMaterialEvidence := True
+        appearsEssentialToJustDecision := True
+        courtIssuesSubpoena := True } := by
+  simp [DVASection5ASubpoenaPermitted]
+
+example :
+    ¬ DVASection5ASubpoenaPermitted
+      { proceedingsUnderThisAct := True
+        subpoenaIssuedInPrescribedManner := True
+        personOrMaterialEvidence := True
+        appearsEssentialToJustDecision := False
+        courtIssuesSubpoena := True } := by
+  simp [DVASection5ASubpoenaPermitted]
+
+example :
+    DVASection5AWitnessWarningPermitted
+      { proceedingsUnderThisAct := True
+        personPresentAtProceedings := True
+        personSubpoenaedAsWitness := False
+        courtWarnsPersonToRemain := True } := by
+  simp [DVASection5AWitnessWarningPermitted]
+
+example :
+    ¬ DVASection5AWitnessWarningPermitted
+      { proceedingsUnderThisAct := True
+        personPresentAtProceedings := True
+        personSubpoenaedAsWitness := True
+        courtWarnsPersonToRemain := True } := by
+  simp [DVASection5AWitnessWarningPermitted]
 
 end DomesticViolenceAct
