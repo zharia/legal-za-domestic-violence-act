@@ -16,7 +16,7 @@ The application record carried `applicantOver60` and `applicantDisabled`, and th
 
 ## Refinement
 
-Added `personOver60` to `Regulation35PersonScope` as a distinct attribute and joined it to `Regulation35LegalAidApplication.applicantOver60`. The disability attribute is likewise joined to the same person's `isPersonWithDisability` classification. The equivalence checks apply to the court-hearing representation route, where the over-60/disability alternatives are operative. They do not impose those hearing-specific checks on an initial-consultation application. This prevents both unsupported positive claims and an over-restrictive initial-consultation gateway.
+Added `personOver60` to `Regulation35PersonScope` as a distinct attribute and joined it to `Regulation35LegalAidApplication.applicantOver60`. The disability attribute is likewise joined to the same person's `isPersonWithDisability` classification. The identity checks apply only to the court-hearing representation route, where the over-60/disability alternatives are operative. They are one-way evidential constraints: an application that asserts the over-60 or disability gateway must match the same person's case-scope fact. They do not force an applicant to declare those attributes when relying on the represented-opposing-party alternative, and they do not impose hearing-specific checks on an initial-consultation application.
 
 The over-60 attribute remains distinct from the DVA "older person" class. A person may satisfy Legal Aid Regulation 13's age threshold without being assigned the DVA older-person class; the model does not collapse those legal definitions.
 
@@ -30,7 +30,7 @@ Existing good-prospects and alternative-representation regressions remain.
 
 ## Verification
 
-Semantics commits: `aec9ace75da2615fb5e4a5814f0b2866d3c6237d` and `5aa1646559c66fe6fbc4d9a192109ea329e479de`.  
+Semantics commits: `aec9ace75da2615fb5e4a5814f0b2866d3c6237d`, `5aa1646559c66fe6fbc4d9a192109ea329e479de`, and `78a359c86e9d7dea7529e54612d14f6873c24bbe`.  
 Fixture commit: `20f1d4628a5fb1cd9f4657b2640245eb57ed694d`.  
 Regression commits: `0cdcf6118f6c96ff9e79b2add1af322d39e4227d` and `53ee07a075e34d4cf1c15d116bf5815f8313deee`.
 
