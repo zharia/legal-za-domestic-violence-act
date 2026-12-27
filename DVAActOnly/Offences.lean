@@ -366,9 +366,11 @@ theorem dva_s17_1_d_uses_selected_text_version
       (match version with
        | .originalAct116 => .originalAct116
        | .act14Of2021Section22 => .act14Of2021Section22
-       | .act15Of2023Section19 => .act15Of2023Section19)
+       | .act15Of2023Section19)
       f.paragraphDFacts := by
-  simpa [DVASection17Subsection1OffenceCommitted,hParagraph] using h
+  cases hParagraph
+  cases version <;>
+    simpa [DVASection17Subsection1OffenceCommitted] using h
 
 def DVASection17PenaltyForTextVersion
     (version : DVASection17TextVersion)
