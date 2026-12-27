@@ -48564,3 +48564,55 @@ example : ¬ Regulation32NonServiceAmendmentCaptureJoinCompliant
 
 
 end DomesticViolenceAct
+
+
+namespace DomesticViolenceAct
+
+/-! ## A5 regression: close-relationship court assessment is party-bound -/
+
+example : ¬ DomesticRelationshipEstablished {
+    complainantIdentity := 1
+    respondentIdentity := 2
+    route := .closeRelationshipAndSharedResidence
+    marriedUnderLawCustomOrReligion := False
+    cohabitedInNatureOfMarriage := False
+    parentOrHadParentalResponsibility := False
+    familyRelatedByConsanguinityAffinityOrAdoption := False
+    engagementDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
+    closeRelationshipAssessment := some {
+      evidence := ⟨True, False, False, False, False⟩
+      assessedComplainantIdentity := some 9
+      assessedOtherPersonIdentity := some 2
+      trustCriterionConsidered := True
+      dependenceAndCommitmentCriterionConsidered := False
+      durationCriterionConsidered := False
+      contactFrequencyCriterionConsidered := False
+      intimacyCriterionConsidered := False
+      courtDeterminesRelationshipClose := True }
+    sharedOrFormerlySharedResidence := True } := by
+  simp [DomesticRelationshipEstablished,
+    CloseRelationshipJudicialAssessment.Valid,
+    CloseRelationshipJudicialAssessment.CriteriaConsidered,
+    CloseRelationshipJudicialAssessment.ConcernsParties]
+
+example : ¬ IsRelatedPersonByStatutoryDefinition {
+    complainant := 1
+    person := 2
+    familyMemberOfComplainant := False
+    memberOfComplainantHousehold := False
+    closeRelationshipAssessment := some {
+      evidence := ⟨True, False, False, False, False⟩
+      assessedComplainantIdentity := some 1
+      assessedOtherPersonIdentity := some 99
+      trustCriterionConsidered := True
+      dependenceAndCommitmentCriterionConsidered := False
+      durationCriterionConsidered := False
+      contactFrequencyCriterionConsidered := False
+      intimacyCriterionConsidered := False
+      courtDeterminesRelationshipClose := True } } := by
+  simp [IsRelatedPersonByStatutoryDefinition,
+    CloseRelationshipJudicialAssessment.Valid,
+    CloseRelationshipJudicialAssessment.CriteriaConsidered,
+    CloseRelationshipJudicialAssessment.ConcernsParties]
+
+end DomesticViolenceAct
