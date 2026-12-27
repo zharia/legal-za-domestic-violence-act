@@ -23058,14 +23058,6 @@ def regulation35ChildFamilyMeansTest :
     netMovableAssets := 150000
     childFamilyMeansTestRecorded := True }
 
-def regulation35ComplainantMeansTestLinked :
-    Regulation35LegalAidApplication :=
-  regulation35InitialConsultationApplication
-
-def regulation35ChildMeansTestLinked :
-    Regulation35LegalAidApplication :=
-  regulation35ChildConsultationApplication
-
 example : Regulation35MeansTestScheduleSourceCompliant
     regulation35MeansTestSchedule2026
     regulation35MeansTestScheduleSource2026 := by
@@ -23074,15 +23066,15 @@ example : Regulation35MeansTestScheduleSourceCompliant
     regulation35MeansTestScheduleSource2026]
 
 example : Regulation35MeansTestAssessmentLinked
-    regulation35ValidCaseScope regulation35ComplainantMeansTestLinked
+    regulation35ValidCaseScope regulation35InitialConsultationApplication
     regulation35ComplainantGeneralPolicy regulation35ComplainantMeansTest
     regulation35MeansTestSchedule2026
     regulation35MeansTestScheduleSource2026 := by
   simp [Regulation35MeansTestAssessmentLinked,
     Regulation35LegalAidGeneralPolicyLinked,
     Regulation35LegalAidApplicationLinked,
-    regulation35ComplainantMeansTestLinked,
-    regulation35ChildMeansTestLinked,
+    regulation35InitialConsultationApplication,
+    regulation35ChildConsultationApplication,
     Regulation35CaseScopeCompliant, Regulation35PersonScopeCompliant,
     Regulation35MeansTestScheduleSourceCompliant,
     regulation35ValidCaseScope, regulation35ComplainantPerson,
@@ -23096,15 +23088,15 @@ example : Regulation35MeansTestAssessmentLinked
 /-- A child in a civil DVA matter is assessed through the child's family
 means test, rather than being treated as automatically means-test exempt. -/
 example : Regulation35MeansTestAssessmentLinked
-    regulation35ValidCaseScope regulation35ChildMeansTestLinked
+    regulation35ValidCaseScope regulation35ChildConsultationApplication
     regulation35ChildGeneralPolicy regulation35ChildFamilyMeansTest
     regulation35MeansTestSchedule2026
     regulation35MeansTestScheduleSource2026 := by
   simp [Regulation35MeansTestAssessmentLinked,
     Regulation35LegalAidGeneralPolicyLinked,
     Regulation35LegalAidApplicationLinked,
-    regulation35ComplainantMeansTestLinked,
-    regulation35ChildMeansTestLinked,
+    regulation35InitialConsultationApplication,
+    regulation35ChildConsultationApplication,
     Regulation35CaseScopeCompliant, Regulation35PersonScopeCompliant,
     Regulation35MeansTestScheduleSourceCompliant,
     regulation35ValidCaseScope, regulation35ComplainantPerson,
@@ -23130,7 +23122,7 @@ example : ¬ Regulation35MeansTestScheduleSourceCompliant
 /-- The current individual income threshold is strict: equality with
 R9,400 does not satisfy the published "less than" test. -/
 example : ¬ Regulation35MeansTestAssessmentLinked
-    regulation35ValidCaseScope regulation35ComplainantMeansTestLinked
+    regulation35ValidCaseScope regulation35InitialConsultationApplication
     regulation35ComplainantGeneralPolicy
     { regulation35ComplainantMeansTest with
       netMonthlyIncomeAfterTax := 9400 }
@@ -23139,8 +23131,8 @@ example : ¬ Regulation35MeansTestAssessmentLinked
   simp [Regulation35MeansTestAssessmentLinked,
     Regulation35LegalAidGeneralPolicyLinked,
     Regulation35LegalAidApplicationLinked,
-    regulation35ComplainantMeansTestLinked,
-    regulation35ChildMeansTestLinked,
+    regulation35InitialConsultationApplication,
+    regulation35ChildConsultationApplication,
     Regulation35CaseScopeCompliant, Regulation35PersonScopeCompliant,
     Regulation35MeansTestScheduleSourceCompliant,
     regulation35ValidCaseScope, regulation35ComplainantPerson,
@@ -23154,7 +23146,7 @@ example : ¬ Regulation35MeansTestAssessmentLinked
 /-- A household income at the R10,200 limit is outside the published
 strictly-less-than threshold. -/
 example : ¬ Regulation35MeansTestAssessmentLinked
-    regulation35ValidCaseScope regulation35ChildMeansTestLinked
+    regulation35ValidCaseScope regulation35ChildConsultationApplication
     regulation35ChildGeneralPolicy
     { regulation35ChildFamilyMeansTest with
       householdMonthlyIncomeAfterTax := 10200 }
@@ -23163,8 +23155,8 @@ example : ¬ Regulation35MeansTestAssessmentLinked
   simp [Regulation35MeansTestAssessmentLinked,
     Regulation35LegalAidGeneralPolicyLinked,
     Regulation35LegalAidApplicationLinked,
-    regulation35ComplainantMeansTestLinked,
-    regulation35ChildMeansTestLinked,
+    regulation35InitialConsultationApplication,
+    regulation35ChildConsultationApplication,
     Regulation35CaseScopeCompliant, Regulation35PersonScopeCompliant,
     Regulation35MeansTestScheduleSourceCompliant,
     regulation35ValidCaseScope, regulation35ComplainantPerson,
@@ -23180,7 +23172,7 @@ example : ¬ Regulation35MeansTestAssessmentLinked
 /-- A property-owning applicant must either reside in an owned property
 or have an express Legal Aid South Africa exception. -/
 example : ¬ Regulation35MeansTestAssessmentLinked
-    regulation35ValidCaseScope regulation35ComplainantMeansTestLinked
+    regulation35ValidCaseScope regulation35InitialConsultationApplication
     regulation35ComplainantGeneralPolicy
     { regulation35ComplainantMeansTest with
       ownsImmovableProperty := True
@@ -23192,8 +23184,8 @@ example : ¬ Regulation35MeansTestAssessmentLinked
   simp [Regulation35MeansTestAssessmentLinked,
     Regulation35LegalAidGeneralPolicyLinked,
     Regulation35LegalAidApplicationLinked,
-    regulation35ComplainantMeansTestLinked,
-    regulation35ChildMeansTestLinked,
+    regulation35InitialConsultationApplication,
+    regulation35ChildConsultationApplication,
     Regulation35CaseScopeCompliant, Regulation35PersonScopeCompliant,
     Regulation35MeansTestScheduleSourceCompliant,
     regulation35ValidCaseScope, regulation35ComplainantPerson,
