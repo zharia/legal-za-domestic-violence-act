@@ -67,3 +67,8 @@ The source-evidence model now records the delivery mode used in the dispatch rec
 ### Regulation 28(2)(a) prosecutor-docket filing completion — 27 December 2026
 
 Extended the same source-evidence distinction to the prosecutor's docket copy. A positive docket-filing record and a matching artifact were already required, alongside the filing day being no later than the hearing day; the model now also requires the record to attest that filing was completed. Added a negative regression showing that an extant record/artifact pair with `prosecutorDocketFilingCompleted = False` is insufficient. This is distinct from the clerk-copy dispatch in Regulation 28(2)(b): each obligation has its own record, completion proposition and artifact chain. The model still permits the filing day to be earlier than the hearing day, as the regulation requires filing on or before the hearing date. Exact-head CI pending.
+
+
+### Regulation 28(2)(b) protection-order clerk recipient identity — 27 December 2026
+
+The clerk-copy dispatch source record now carries both a positive identity for the protection-order clerk and the recipient identity recorded in the dispatch. Compliance requires those identities to agree. Added a negative regression rejecting a completed, correctly routed dispatch whose recorded recipient is a different person/office. Together with the preceding mode-consistency and dispatch-completion requirements, this makes the evidence identify what was sent, how it was sent, to whom it was sent, and whether dispatch was completed. It does not purport to prove external receipt or reading. Exact-head CI pending.
