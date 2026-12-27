@@ -122,6 +122,13 @@ inductive DVASection2A1DesignationRoute
   | personEmployedByClassOrCategoryOfEntities
   deriving DecidableEq, Repr
 
+def dvaSection2A1DesignationRoutes : List DVASection2A1DesignationRoute :=
+  [.personBelongingToClassOrCategory,
+   .personEmployedByClassOrCategoryOfEntities]
+
+theorem dva_s2a1_has_two_designation_routes :
+    dvaSection2A1DesignationRoutes.length = 2 := by decide
+
 structure DVASection2A1DesignationFacts where
   ministerDesignatesPersonOrCategory : Prop
   designationRoute : DVASection2A1DesignationRoute
