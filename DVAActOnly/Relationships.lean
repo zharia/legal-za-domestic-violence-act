@@ -27,17 +27,31 @@ def dvaSection1DomesticRelationshipRoutes :
   , .closeRelationshipAndSharedResidence ]
 
 structure DVASection1CloseRelationshipAssessment where
-  trustBetweenParties : Prop
-  dependenceBetweenParties : Prop
-  commitmentBetweenParties : Prop
-  durationOfRelationshipConsidered : Prop
-  frequencyOfContactConsidered : Prop
-  intimacyOfRelationshipConsidered : Prop
+  complainantIdentity : Nat
+  respondentIdentity : Nat
+  trustFactorConsidered : Prop
+  dependenceFactorConsidered : Prop
+  commitmentFactorConsidered : Prop
+  durationFactorConsidered : Prop
+  frequencyOfContactFactorConsidered : Prop
+  intimacyFactorConsidered : Prop
   courtDeterminesCloseRelationship : Prop
+
+def DVASection1CloseRelationshipAssessmentConcernsParties
+    (f : DVASection1CloseRelationshipAssessment)
+    (complainant respondent : Nat) : Prop :=
+  f.complainantIdentity = complainant ∧
+    f.respondentIdentity = respondent
 
 def DVASection1CloseRelationshipAssessmentValid
     (f : DVASection1CloseRelationshipAssessment) : Prop :=
-  f.courtDeterminesCloseRelationship
+  f.trustFactorConsidered ∧
+    f.dependenceFactorConsidered ∧
+    f.commitmentFactorConsidered ∧
+    f.durationFactorConsidered ∧
+    f.frequencyOfContactFactorConsidered ∧
+    f.intimacyFactorConsidered ∧
+    f.courtDeterminesCloseRelationship
 
 structure DVASection1DomesticRelationshipEvidence where
   complainantIdentity : Nat
@@ -66,7 +80,9 @@ def DVASection1DomesticRelationshipEstablished
       f.engagedDatingCustomaryOrActualOrPerceivedIntimateRelationship
   | .closeRelationshipAndSharedResidence =>
       (∃ assessment, f.closeRelationshipAssessment = some assessment ∧
-        DVASection1CloseRelationshipAssessmentValid assessment) ∧
+        DVASection1CloseRelationshipAssessmentValid assessment ∧
+        DVASection1CloseRelationshipAssessmentConcernsParties assessment
+          f.complainantIdentity f.respondentIdentity) ∧
       f.sharedOrFormerlySharedResidence
 
 theorem dva_s1_domestic_relationship_has_six_routes :
@@ -77,7 +93,9 @@ theorem dva_s1_relationship_close_route_requires_court_assessment_and_shared_res
     (h : DVASection1DomesticRelationshipEstablished f)
     (hRoute : f.route = .closeRelationshipAndSharedResidence) :
     (∃ assessment, f.closeRelationshipAssessment = some assessment ∧
-      DVASection1CloseRelationshipAssessmentValid assessment) ∧
+      DVASection1CloseRelationshipAssessmentValid assessment ∧
+      DVASection1CloseRelationshipAssessmentConcernsParties assessment
+        f.complainantIdentity f.respondentIdentity) ∧
       f.sharedOrFormerlySharedResidence := by
   simp [DVASection1DomesticRelationshipEstablished,hRoute] at h
   exact h
