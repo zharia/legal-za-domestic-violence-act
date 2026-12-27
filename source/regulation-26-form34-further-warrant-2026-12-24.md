@@ -51,3 +51,8 @@ The source packet now also requires a positive case identity and issue-day token
 The source packet now distinguishes the legal protection-order identity from the actual protection-order document and artifact sent in the Regulation 26(4) police bundle. The source document and artifact each have court-record and police-bundle identity copies, with source-origin, authenticity and artifact-match propositions. The further-warrant artifact likewise has an explicit police-bundle identity in addition to its court-record identity. Negative substitutions reject a different protection-order document, a different protection-order artifact and a different further-warrant bundle artifact even where the logical order/warrant identities remain unchanged.
 
 Code head `f822ad14b48439c50ad2a65c3aacf636cdfadac6`; exact-head CI pending.
+
+
+### Form 34 deponent identity binding — 27 December 2026
+
+Added a distinct Form 34 deponent identity and require it to match the complainant identity. The prescribed form states that Part A is completed by the complainant; the earlier model represented the deponent's signature but did not prove that the deponent and complainant were the same person. A negative regression rejects a substituted deponent. This closes the model-level role/identity gap without claiming external identity authentication.
