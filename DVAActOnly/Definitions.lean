@@ -192,4 +192,20 @@ example : ¬ DVASection1FunctionaryQualifies
   decide
 
 
+
+/-! DVA respondent attribution: a respondent may commit an act directly or
+use a third-party actor. The third-party-actor qualification is a DVA-defined
+predicate and remains opaque here until its dedicated section 1 formalisation. -/
+
+inductive DVASection1RespondentAttribution
+  | respondent
+  | thirdPartyActorUsedByRespondent
+      (qualifiesAsThirdPartyActorUnderDVASection1 : Prop)
+
+def DVASection1RespondentAttributionQualifies
+    (respondentIdentity actorIdentity : Nat) :
+    DVASection1RespondentAttribution → Prop
+  | .respondent => actorIdentity = respondentIdentity
+  | .thirdPartyActorUsedByRespondent qualification => qualification
+
 end DomesticViolenceAct
