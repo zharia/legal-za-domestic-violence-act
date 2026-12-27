@@ -23079,6 +23079,137 @@ example : ¬ Regulation35CivilLegalAidAssessmentLinked
     regulation35ChildProtectionCivilAssessment,
     regulation35CivilLegalAidAssessment]
 
+def regulation35SingleCivilMatterDecision :
+    Regulation35ConcurrentCivilMatterDecision :=
+  { caseIdentity := 3500
+    applicantIdentity := 3501
+    primaryDVAMatterIdentity := 3500
+    activeCivilMatterIdentities := [3500]
+    approvalIdentity := none
+    approvalIdentityInRecord := none
+    approvalRecorded := False
+    allMattersHaveGoodProspects := False
+    aggregateCostsJustifiedByBenefit := False }
+
+def regulation35MultipleCivilMatterDecision :
+    Regulation35ConcurrentCivilMatterDecision :=
+  { regulation35SingleCivilMatterDecision with
+    activeCivilMatterIdentities := [3500, 3503]
+    approvalIdentity := some 3504
+    approvalIdentityInRecord := some 3504
+    approvalRecorded := True
+    allMattersHaveGoodProspects := True
+    aggregateCostsJustifiedByBenefit := True }
+
+example : Regulation35ConcurrentCivilMatterDecisionLinked
+    regulation35ValidCaseScope
+    regulation35InitialConsultationApplication
+    regulation35SingleCivilMatterDecision := by
+  simp [Regulation35ConcurrentCivilMatterDecisionLinked,
+    Regulation35ConcurrentCivilMatterDecisionCompliant,
+    Regulation35LegalAidApplicationLinked,
+    Regulation35CaseScopeCompliant, Regulation35PersonScopeCompliant,
+    regulation35ValidCaseScope, regulation35ComplainantPerson,
+    regulation35ChildWithDisabilityPerson,
+    regulation35InitialConsultationApplication,
+    regulation35SingleCivilMatterDecision]
+
+example : Regulation35ConcurrentCivilMatterDecisionLinked
+    regulation35ValidCaseScope
+    regulation35InitialConsultationApplication
+    regulation35MultipleCivilMatterDecision := by
+  simp [Regulation35ConcurrentCivilMatterDecisionLinked,
+    Regulation35ConcurrentCivilMatterDecisionCompliant,
+    Regulation35LegalAidApplicationLinked,
+    Regulation35CaseScopeCompliant, Regulation35PersonScopeCompliant,
+    regulation35ValidCaseScope, regulation35ComplainantPerson,
+    regulation35ChildWithDisabilityPerson,
+    regulation35InitialConsultationApplication,
+    regulation35MultipleCivilMatterDecision,
+    regulation35SingleCivilMatterDecision]
+
+/-- More than one active civil matter requires an identified approval. -/
+example : ¬ Regulation35ConcurrentCivilMatterDecisionLinked
+    regulation35ValidCaseScope
+    regulation35InitialConsultationApplication
+    { regulation35MultipleCivilMatterDecision with
+      approvalIdentity := none } := by
+  simp [Regulation35ConcurrentCivilMatterDecisionLinked,
+    Regulation35ConcurrentCivilMatterDecisionCompliant,
+    Regulation35LegalAidApplicationLinked,
+    Regulation35CaseScopeCompliant, Regulation35PersonScopeCompliant,
+    regulation35ValidCaseScope, regulation35ComplainantPerson,
+    regulation35ChildWithDisabilityPerson,
+    regulation35InitialConsultationApplication,
+    regulation35MultipleCivilMatterDecision,
+    regulation35SingleCivilMatterDecision]
+
+/-- The approval record must carry the same positive approval identity. -/
+example : ¬ Regulation35ConcurrentCivilMatterDecisionLinked
+    regulation35ValidCaseScope
+    regulation35InitialConsultationApplication
+    { regulation35MultipleCivilMatterDecision with
+      approvalIdentityInRecord := some 3505 } := by
+  simp [Regulation35ConcurrentCivilMatterDecisionLinked,
+    Regulation35ConcurrentCivilMatterDecisionCompliant,
+    Regulation35LegalAidApplicationLinked,
+    Regulation35CaseScopeCompliant, Regulation35PersonScopeCompliant,
+    regulation35ValidCaseScope, regulation35ComplainantPerson,
+    regulation35ChildWithDisabilityPerson,
+    regulation35InitialConsultationApplication,
+    regulation35MultipleCivilMatterDecision,
+    regulation35SingleCivilMatterDecision]
+
+/-- Multiple matters cannot be approved without good prospects for all. -/
+example : ¬ Regulation35ConcurrentCivilMatterDecisionLinked
+    regulation35ValidCaseScope
+    regulation35InitialConsultationApplication
+    { regulation35MultipleCivilMatterDecision with
+      allMattersHaveGoodProspects := False } := by
+  simp [Regulation35ConcurrentCivilMatterDecisionLinked,
+    Regulation35ConcurrentCivilMatterDecisionCompliant,
+    Regulation35LegalAidApplicationLinked,
+    Regulation35CaseScopeCompliant, Regulation35PersonScopeCompliant,
+    regulation35ValidCaseScope, regulation35ComplainantPerson,
+    regulation35ChildWithDisabilityPerson,
+    regulation35InitialConsultationApplication,
+    regulation35MultipleCivilMatterDecision,
+    regulation35SingleCivilMatterDecision]
+
+/-- Multiple matters cannot be approved where aggregate costs are not
+justified by the benefit to the applicant. -/
+example : ¬ Regulation35ConcurrentCivilMatterDecisionLinked
+    regulation35ValidCaseScope
+    regulation35InitialConsultationApplication
+    { regulation35MultipleCivilMatterDecision with
+      aggregateCostsJustifiedByBenefit := False } := by
+  simp [Regulation35ConcurrentCivilMatterDecisionLinked,
+    Regulation35ConcurrentCivilMatterDecisionCompliant,
+    Regulation35LegalAidApplicationLinked,
+    Regulation35CaseScopeCompliant, Regulation35PersonScopeCompliant,
+    regulation35ValidCaseScope, regulation35ComplainantPerson,
+    regulation35ChildWithDisabilityPerson,
+    regulation35InitialConsultationApplication,
+    regulation35MultipleCivilMatterDecision,
+    regulation35SingleCivilMatterDecision]
+
+/-- The primary DVA matter must be among the applicant's active civil
+legal-aid matters. -/
+example : ¬ Regulation35ConcurrentCivilMatterDecisionLinked
+    regulation35ValidCaseScope
+    regulation35InitialConsultationApplication
+    { regulation35MultipleCivilMatterDecision with
+      activeCivilMatterIdentities := [3503, 3506] } := by
+  simp [Regulation35ConcurrentCivilMatterDecisionLinked,
+    Regulation35ConcurrentCivilMatterDecisionCompliant,
+    Regulation35LegalAidApplicationLinked,
+    Regulation35CaseScopeCompliant, Regulation35PersonScopeCompliant,
+    regulation35ValidCaseScope, regulation35ComplainantPerson,
+    regulation35ChildWithDisabilityPerson,
+    regulation35InitialConsultationApplication,
+    regulation35MultipleCivilMatterDecision,
+    regulation35SingleCivilMatterDecision]
+
 example : Regulation35LegalAidApplicationLinked regulation35ValidCaseScope
     regulation35InitialConsultationApplication := by
   simp [Regulation35LegalAidApplicationLinked,
