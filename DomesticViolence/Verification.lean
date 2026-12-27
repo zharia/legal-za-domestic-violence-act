@@ -23271,6 +23271,184 @@ example : ¬ Regulation35PartialLegalAidAssessmentLinked
     regulation35InitialConsultationApplication,
     regulation35PartialAidAssessment]
 
+def regulation35LegalAidContributionEvent :
+    Regulation35LegalAidContributionEvent :=
+  { caseIdentity := 3500
+    applicantIdentity := 3501
+    partialAidGranted := True
+    contributionScheduleIdentity := some 3510
+    manualContributionAmount := 500
+    monthlyContributionsPaidInAdvance := True
+    matterIsCivil := True
+    matterIsCriminal := False
+    costRecoveryPaidInFull := False
+    criminalTrialCeased := False
+    accusedConvictedAndDirectlyImprisoned := False
+    civilMatterFinalised := False
+    contributionsStopped := False
+    circumstancesChanged := False
+    contributionAmountAmended := False
+    amendedContributionAmount := none
+    courtOrderedLegalAid := False
+    meansTestExceeded := False
+    courtOrderProvidesForContribution := False }
+
+def regulation35LegalAidContributionJoin :
+    Regulation35LegalAidContributionJoin :=
+  { partialAidAssessment := regulation35PartialAidAssessment
+    contributionEvent := regulation35LegalAidContributionEvent }
+
+def regulation35LegalAidContributionSource :
+    Regulation35LegalAidContributionSourceEvidence :=
+  { caseIdentity := 3500
+    applicantIdentity := 3501
+    contributionScheduleIdentity := 3510
+    contributionScheduleIdentityInManual := 3510
+    manualInstrumentIdentity := 3511
+    manualInstrumentIdentityInRecord := 3511
+    contributionAmount := 500
+    contributionAmountInManual := 500
+    sourceLocatorRecorded := True
+    sourceOriginRecorded := True
+    authenticityAssessmentRecorded := True
+    effectiveForContributionPeriod := True }
+
+example : Regulation35LegalAidContributionJoinCompliant
+    regulation35LegalAidContributionJoin := by
+  simp [Regulation35LegalAidContributionJoinCompliant,
+    Regulation35PartialLegalAidAssessmentCompliant,
+    Regulation35LegalAidContributionEventCompliant,
+    regulation35LegalAidContributionJoin,
+    regulation35PartialAidAssessment,
+    regulation35LegalAidContributionEvent]
+
+example : Regulation35LegalAidContributionSourceEvidenceLinked
+    regulation35LegalAidContributionJoin
+    regulation35LegalAidContributionSource := by
+  simp [Regulation35LegalAidContributionSourceEvidenceLinked,
+    Regulation35LegalAidContributionJoinCompliant,
+    Regulation35PartialLegalAidAssessmentCompliant,
+    Regulation35LegalAidContributionEventCompliant,
+    regulation35LegalAidContributionJoin,
+    regulation35PartialAidAssessment,
+    regulation35LegalAidContributionEvent,
+    regulation35LegalAidContributionSource]
+
+/-- The monthly-in-advance rule is mandatory for a partial-aid recipient. -/
+example : ¬ Regulation35LegalAidContributionJoinCompliant
+    { regulation35LegalAidContributionJoin with
+      contributionEvent := {
+        regulation35LegalAidContributionEvent with
+        monthlyContributionsPaidInAdvance := False
+      } } := by
+  simp [Regulation35LegalAidContributionJoinCompliant,
+    Regulation35PartialLegalAidAssessmentCompliant,
+    Regulation35LegalAidContributionEventCompliant,
+    regulation35LegalAidContributionJoin,
+    regulation35PartialAidAssessment,
+    regulation35LegalAidContributionEvent]
+
+/-- A civil partial-aid contribution stream must stop when the civil
+matter is finalised. -/
+example : ¬ Regulation35LegalAidContributionJoinCompliant
+    { regulation35LegalAidContributionJoin with
+      contributionEvent := {
+        regulation35LegalAidContributionEvent with
+        civilMatterFinalised := True
+      } } := by
+  simp [Regulation35LegalAidContributionJoinCompliant,
+    Regulation35PartialLegalAidAssessmentCompliant,
+    Regulation35LegalAidContributionEventCompliant,
+    regulation35LegalAidContributionJoin,
+    regulation35PartialAidAssessment,
+    regulation35LegalAidContributionEvent]
+
+/-- Once the civil matter is finalised, the contribution stream may be
+closed and the stop condition is satisfied. -/
+example : Regulation35LegalAidContributionJoinCompliant
+    { regulation35LegalAidContributionJoin with
+      contributionEvent := {
+        regulation35LegalAidContributionEvent with
+        civilMatterFinalised := True
+        contributionsStopped := True
+      } } := by
+  simp [Regulation35LegalAidContributionJoinCompliant,
+    Regulation35PartialLegalAidAssessmentCompliant,
+    Regulation35LegalAidContributionEventCompliant,
+    regulation35LegalAidContributionJoin,
+    regulation35PartialAidAssessment,
+    regulation35LegalAidContributionEvent]
+
+/-- Contributions cannot be stopped while no statutory stopping event
+has occurred. -/
+example : ¬ Regulation35LegalAidContributionJoinCompliant
+    { regulation35LegalAidContributionJoin with
+      contributionEvent := {
+        regulation35LegalAidContributionEvent with
+        contributionsStopped := True
+      } } := by
+  simp [Regulation35LegalAidContributionJoinCompliant,
+    Regulation35PartialLegalAidAssessmentCompliant,
+    Regulation35LegalAidContributionEventCompliant,
+    regulation35LegalAidContributionJoin,
+    regulation35PartialAidAssessment,
+    regulation35LegalAidContributionEvent]
+
+/-- Full cost recovery is an independent stopping event. -/
+example : Regulation35LegalAidContributionJoinCompliant
+    { regulation35LegalAidContributionJoin with
+      contributionEvent := {
+        regulation35LegalAidContributionEvent with
+        costRecoveryPaidInFull := True
+        contributionsStopped := True
+      } } := by
+  simp [Regulation35LegalAidContributionJoinCompliant,
+    Regulation35PartialLegalAidAssessmentCompliant,
+    Regulation35LegalAidContributionEventCompliant,
+    regulation35LegalAidContributionJoin,
+    regulation35PartialAidAssessment,
+    regulation35LegalAidContributionEvent]
+
+/-- A court order granting legal aid to an applicant who exceeds the
+means test must provide for a contribution. -/
+example : ¬ Regulation35LegalAidContributionEventCompliant
+    { regulation35LegalAidContributionEvent with
+      courtOrderedLegalAid := True
+      meansTestExceeded := True
+      courtOrderProvidesForContribution := False } := by
+  simp [Regulation35LegalAidContributionEventCompliant,
+    regulation35LegalAidContributionEvent]
+
+/-- The Manual schedule identity must match the schedule used for the
+recipient's contribution. -/
+example : ¬ Regulation35LegalAidContributionSourceEvidenceLinked
+    regulation35LegalAidContributionJoin
+    { regulation35LegalAidContributionSource with
+      contributionScheduleIdentityInManual := 3512 } := by
+  simp [Regulation35LegalAidContributionSourceEvidenceLinked,
+    Regulation35LegalAidContributionJoinCompliant,
+    Regulation35PartialLegalAidAssessmentCompliant,
+    Regulation35LegalAidContributionEventCompliant,
+    regulation35LegalAidContributionJoin,
+    regulation35PartialAidAssessment,
+    regulation35LegalAidContributionEvent,
+    regulation35LegalAidContributionSource]
+
+/-- The contribution amount must be the amount in the applicable Manual
+schedule, not a locally substituted value. -/
+example : ¬ Regulation35LegalAidContributionSourceEvidenceLinked
+    regulation35LegalAidContributionJoin
+    { regulation35LegalAidContributionSource with
+      contributionAmountInManual := 501 } := by
+  simp [Regulation35LegalAidContributionSourceEvidenceLinked,
+    Regulation35LegalAidContributionJoinCompliant,
+    Regulation35PartialLegalAidAssessmentCompliant,
+    Regulation35LegalAidContributionEventCompliant,
+    regulation35LegalAidContributionJoin,
+    regulation35PartialAidAssessment,
+    regulation35LegalAidContributionEvent,
+    regulation35LegalAidContributionSource]
+
 def regulation35SingleCivilMatterDecision :
     Regulation35ConcurrentCivilMatterDecision :=
   { caseIdentity := 3500
