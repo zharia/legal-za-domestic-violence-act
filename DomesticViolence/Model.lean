@@ -880,12 +880,23 @@ structure CloseRelationshipEvidence where
 conclusion are recorded separately from the evidence itself. -/
 structure CloseRelationshipJudicialAssessment where
   evidence : CloseRelationshipEvidence
+  /-- Correlation identities for the two people whose relationship the
+  court assessed. These are required by statutory consumers, not by the
+  generic validity of the court's evaluative record. -/
+  assessedComplainantIdentity : Option Person := none
+  assessedOtherPersonIdentity : Option Person := none
   trustCriterionConsidered : Prop
   dependenceAndCommitmentCriterionConsidered : Prop
   durationCriterionConsidered : Prop
   contactFrequencyCriterionConsidered : Prop
   intimacyCriterionConsidered : Prop
   courtDeterminesRelationshipClose : Prop
+
+def CloseRelationshipJudicialAssessment.ConcernsParties
+    (a : CloseRelationshipJudicialAssessment)
+    (complainant otherPerson : Person) : Prop :=
+  a.assessedComplainantIdentity = some complainant ∧
+  a.assessedOtherPersonIdentity = some otherPerson
 
 /-- The five statutory criteria form an evaluative list. The model records
 which criteria the court considered, without turning every listed criterion
@@ -914,7 +925,9 @@ structure CloseRelationshipDomesticRoute where
 
 def CloseRelationshipDomesticRoute.Qualifies
     (r : CloseRelationshipDomesticRoute) : Prop :=
-  r.assessment.Valid ∧ r.sharedOrFormerSharedResidence
+  r.assessment.Valid ∧
+  r.assessment.ConcernsParties r.complainant r.respondent ∧
+  r.sharedOrFormerSharedResidence
 
 theorem close_relationship_route_requires_judicial_evaluation
     (r : CloseRelationshipDomesticRoute)
@@ -924,7 +937,12 @@ theorem close_relationship_route_requires_judicial_evaluation
 theorem close_relationship_route_requires_shared_residence
     (r : CloseRelationshipDomesticRoute)
     (h : r.Qualifies) :
-    r.sharedOrFormerSharedResidence := h.2
+    r.sharedOrFormerSharedResidence := h.2.2
+
+theorem close_relationship_route_requires_same_assessed_parties
+    (r : CloseRelationshipDomesticRoute)
+    (h : r.Qualifies) :
+    r.assessment.ConcernsParties r.complainant r.respondent := h.2.1
 
 theorem close_relationship_does_not_require_all_factors_proved
     (a : CloseRelationshipJudicialAssessment)
