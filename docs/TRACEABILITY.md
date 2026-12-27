@@ -3250,3 +3250,13 @@ Regulation 31(1)–(2), Form 39: applicant/respondent ID-or-DOB, original protec
 - **Boundary:** the Protection from Harassment Act merits proposition remains an external input. This is not a general PHA formalisation.
 - **Code head:** 06b49e76a5020a424dc6aa95e825957652877b54. Exact-head CI/inventory pending confirmation.
 - **Status:** partial pending exact-head CI; does not close the full A5 audit or A1/A2/A3.
+
+
+## DVA s 1(2)(b) — simultaneous application composition (27 December 2026)
+
+- **Statutory source:** Act 14 of 2021 s 2, GG 45824, printed p. 18; DVA s 1(2)(b), effective 14 April 2023 under Proclamation R.117/2023.
+- **Lean source:** Definitions.lean: Section1ConcurrentApplicationFacts and Section1ConcurrentApplicationRouteAvailable. The paragraph (a) subrecord is Section1ThirdPartyHarassmentRemedyFacts, and must satisfy Section1ThirdPartyHarassmentRemedyAvailable.
+- **Conditions:** qualifying paragraph (a) remedy; DVA s 4 application; simultaneous filing; same complainant identity in both applications.
+- **Regression source:** Verification.lean positive composed route and negatives for non-qualifying paragraph (a) application, absent s 4 application, non-simultaneous filing and complainant mismatch.
+- **Boundary:** no identity equality between third-party actor and DVA respondent is imposed; the PHA merits test remains external.
+- **Code head:** d70bcc009274d6ef2ee165bc6a89c6dd8c676338. Exact-head CI run 52155708593 queued.
