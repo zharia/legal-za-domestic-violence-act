@@ -3286,3 +3286,10 @@ Source audit: `source/dva-schedule-text-formalisation-2026-12-27.md`. Exact-head
 | DVA s 17(1)(d) | Act 15 of 2023 s 19; Act 15 s 35 | s 35(2) addresses s 9 only | Date not specified by permitted text |
 
 The former actual dates derived from proclamations have been removed. DVA s 6A is no longer asserted to be uncommenced; it falls under Act 14 s 28(1)'s proclamation rule in this permitted-text model. See `source/dva-amendment-commencement-permitted-text-2026-12-27.md` and exact-head CI [52157956884](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52157956884).
+
+
+## Section 1(2)(a) respondent/actor attribution closure — 27 December 2026
+
+The paragraph (a) remedy consumes the six-route, identity-linked third-party actor definition and a RespondentDefinitionProtectionOrderLink for the same complainant. The respondent's statutory third-party-use limb must be satisfied. A ThirdPartyAttributionOutsiderLink must then join that same respondent to that same actor and complainant, reuse the same outsider evidence, and align the statutory OR alternatives (conspired/procured/used; committed/aided) with the third-party actor assessment. The PHA harassment test and counterfactual DVA-conduct test remain separate conditions and the PHA itself is not formalised.
+
+Positive and negative regressions cover the composed respondent/actor/complainant record, the six outsider routes, identity mismatch and absent/inconsistent attribution. Code head c7c1a4cfc8ce594af38ccd88b4673c3bc84294cd; exact-head full legacy verification run [52157767061](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52157767061) passed whitespace, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The current Act-only core head [023856e469b5cad89837f538abffd9e6a64388fe](https://github.com/zharia/legal-za-domestic-violence-act/commit/023856e469b5cad89837f538abffd9e6a64388fe) also passed exact-head workflow [52158046272](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52158046272).
