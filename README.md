@@ -1,5 +1,11 @@
 
 
+### Regulation 35 — Regulation 22(4)(c) discretionary grant and recovery sequencing — 27 December 2026
+
+The child/guardian exception now distinguishes eligibility to be considered from an actual grant. A record may satisfy the Regulation 22(4)(c) conditions while Legal Aid South Africa declines to grant aid; this preserves the statutory "may be provided" discretion. A grant can occur only through the parent/guardian-exceeds-means, can-afford, but-fails/refuses/neglects route. Recovery proceedings against that adult can follow only an actual grant and remain optional; if instituted they require a positive proceeding identity. Added positive refusal and negative recovery-without-grant regressions. Semantics commit `41d1c5945122876e9b182ff0ec040fcfb0697933`; regression commit `f14abccbca3d4bb7a55312e02404f9e6772a8428`; source audit update `a19ee81dca2f3109c25ce05b39d28ed648ecba30`. Exact-head full CI is pending.
+
+
+
 ### Regulation 35 — child Legal Aid proof and identity corrections — 27 December 2026
 
 Further tightened the child means-test evidence chain. The means assessment now requires the income and asset calculation artefacts to identify the same means-subject person, and assisted-child routes require a positive, source-located parent/guardian relationship record with origin/authenticity assessment. Regressions reject substituted income or asset subjects, a mismatched guardian identity, a missing relationship-evidence identity and an empty relationship locator. The child-specific assessment evidence link also preserves the Regulation 27(6) Legal Aid SA residence-exception decision provenance. The means-test pass/fail result is constrained by the actual schedule thresholds; the Regulation 22(4)(c) route cannot be marked as a pass while the linked values exceed the schedule. Semantics: `a6b3231d0471d5e4c74d93553515cf3521632730`; first identity/provenance regressions: `7093d5c9945b2cc59ec2da1bf9348881a9d7cd9e`; additional regressions: `d53fb226fc3f91f5ad394d7559b1f4ebfc8740ce`. The proof simplification was corrected to unfold both the child consultation application and its base general-policy fixture in commit `d30af00427b0687764e674a68b8d94a520716b56`. Exact-head full CI is pending.
