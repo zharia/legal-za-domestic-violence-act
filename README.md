@@ -2481,3 +2481,8 @@ Regulation 35 contribution evidence now joins the Legal Aid Manual's contributio
 ### Regulation 35 contribution-period source audit — 27 December 2026
 
 Added [the Regulation 35 contribution-period audit](source/regulation-35-contribution-period-audit-2026-12-27.md). It documents the event/Legal Aid Manual period-key join and negative mismatch regression, while keeping calendar calculations, actual payments and source authentication outside the internal identity key. The broader incorporated Legal Aid gateway and termination reconciliation remains open; exact-head full CI is required for acceptance.
+
+
+### Regulation 35 — incorporated Legal Aid termination pathways — 27 December 2026
+
+Expanded the incorporated Legal Aid Regulations 32(3) and 33 model to cover the complete non-exhaustive recipient-conduct list, typed practitioner-exit reasons, recipient just-cause, and the distinct further-practitioner appointment route after recipient-level termination. Discretionary termination remains discretionary; the four mandatory civil withdrawal grounds remain separate. See [the source audit](source/regulation-35-legal-aid-termination-audit-2026-12-27.md). Exact-head full CI pending.
