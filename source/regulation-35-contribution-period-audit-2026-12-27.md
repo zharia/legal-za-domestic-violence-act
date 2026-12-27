@@ -31,3 +31,16 @@ Exact-head full CI for the semantics and verification commits is being checked s
 ## Remaining Regulation 35 work
 
 This audit closes only the contribution-period source join. It does not close the incorporated Legal Aid gateway or termination rules as a whole. The next audit target is the exact conditional relationship between the DVA class/scope gateway, the Legal Aid civil/merits/means-test rules, partial aid, and the separate discretionary and mandatory termination/withdrawal grounds. No additional statutory duty is inferred merely from the presence of a model field.
+
+
+## Subsequent scope correction — Legal Aid Regulations 31–32
+
+A further source review identified an over-broad route in the earlier contribution model. Legal Aid Regulation 31(1) authorises partial legal aid where an applicant does not qualify under the means test **for a criminal matter**. Regulation 32(1) then provides for monthly advance contributions until cost recovery is paid in full, the trial ceases, or the accused is convicted and sentenced to direct imprisonment. It does not prescribe a civil-matter-finalisation stopping event for this partial-aid contribution mechanism.
+
+The model has therefore been narrowed:
+- a partial-aid contribution event must be a criminal matter;
+- the unsupported civil-matter/finalisation fields and stopping route have been removed;
+- the three Regulation 32(1) stopping events remain; and
+- regressions reject a civil contribution stream and accept cessation of the criminal trial as a stopping event.
+
+This is a correction to the earlier implementation, not an additional statutory duty. The source rule is Legal Aid South Africa Regulations 31(1) and 32(1), Government Gazette 41005, GN R.745, 26 July 2017, printed p. 20. The official Gazette is published at https://www.gov.za/documents/legal-aid-south-africa-act-regulations-26-jul-2017-0000. Exact-head full CI for the corrected implementation is pending.
