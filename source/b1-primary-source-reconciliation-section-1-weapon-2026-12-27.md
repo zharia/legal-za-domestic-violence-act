@@ -12,7 +12,7 @@ One definition parent with two top-level paragraph alternatives:
 - (a) six enumerated categories, each qualified by the external Firearms Control Act 2000 s 1 definition;
 - (b) any other object meeting the DVA's likelihood condition if used to commit an assault.
 
-Paragraph (b) expressly excludes an object referred to in paragraph (a). Its harm threshold is disjunctive: likely to inflict grievous bodily harm OR a dangerous wound.
+Paragraph (b) expressly excludes an object referred to in paragraph (a). Its harm threshold is disjunctive: likely to inflict grievous bodily harm OR likely to inflict a dangerous wound if used to commit an assault. The two outcomes are represented as separate propositions.
 
 ## Formalisation boundary
 
