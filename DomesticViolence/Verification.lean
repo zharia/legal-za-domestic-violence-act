@@ -20396,6 +20396,8 @@ example :
         affidavitStatesWarrantRequiredForComplainantProtection := True
         affidavitRecordsExistingWarrantDisposition := True
         affidavitSubmittedToClerk := True
+        affidavitSubmittedByHand := True
+        affidavitSubmittedElectronically := False
         existingWarrantDisposition := .executedAndCancelled
         affidavitSubmissionMode := .handDelivery
         warrantUploadedAndCapturedOnRepositoryOnDayOfIssue := True
