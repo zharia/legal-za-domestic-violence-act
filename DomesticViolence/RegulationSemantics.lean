@@ -5690,6 +5690,7 @@ structure Regulation35ChildMeansTestDecision where
   applicantIdentity : Nat
   childIdentity : Nat
   meansTestAssessmentIdentity : Nat
+  meansConsideredSubjectIdentity : Nat
   basis : Regulation35ChildMeansTestBasis
   childNotAssistedByParentOrGuardian : Prop
   childAssistedByParentOrGuardian : Prop
@@ -5712,6 +5713,7 @@ def Regulation35ChildMeansTestDecisionCompliant
   0 < decision.meansTestAssessmentIdentity ∧
   (match decision.basis with
    | .childOwnMeans =>
+       decision.meansConsideredSubjectIdentity = decision.childIdentity ∧
        decision.childNotAssistedByParentOrGuardian ∧
        ¬ decision.childAssistedByParentOrGuardian ∧
        decision.parentOrGuardianIdentity = none ∧
@@ -5719,6 +5721,8 @@ def Regulation35ChildMeansTestDecisionCompliant
        ¬ decision.parentOrGuardianMeansTakenIntoAccount ∧
        ¬ decision.legalAidMayBeProvidedUnderRegulation22_4c
    | .parentOrGuardianMeans =>
+       decision.meansConsideredSubjectIdentity =
+         decision.parentOrGuardianIdentity.getD 0 ∧
        decision.childAssistedByParentOrGuardian ∧
        ¬ decision.childNotAssistedByParentOrGuardian ∧
        decision.parentGuardianRelationshipRecorded ∧
@@ -5727,6 +5731,8 @@ def Regulation35ChildMeansTestDecisionCompliant
        decision.parentOrGuardianMeansTakenIntoAccount ∧
        ¬ decision.legalAidMayBeProvidedUnderRegulation22_4c
    | .parentOrGuardianAbleButFails =>
+       decision.meansConsideredSubjectIdentity =
+         decision.parentOrGuardianIdentity.getD 0 ∧
        decision.childAssistedByParentOrGuardian ∧
        ¬ decision.childNotAssistedByParentOrGuardian ∧
        decision.parentGuardianRelationshipRecorded ∧
