@@ -1,5 +1,9 @@
 
 
+The ordinary property-owner residence route also retains a positive regression, and a non-resident property owner without a recorded exception is explicitly rejected. Additional fixture commit `06e072735900c0ffcb2cd8a94eef3d3cd102794c`; regression commit `9273ae4c5d869382b27da43da8e23f161363f7be`. Exact-head full CI remains pending.
+
+
+
 ### Regulation 35 — Regulation 27(6) property-residence exception provenance — 27 December 2026
 
 Closed a provenance gap in the property-owning means-test route. A non-resident property owner could previously assert `legalAidSAResidenceException` without identifying a contrary decision by Legal Aid South Africa. The assessment now requires a positive decision identity, recorded decision, Legal Aid SA authority, source locator, origin record and authenticity assessment whenever the exception is used. The ordinary residence route and non-property-owner route are unchanged. Positive coverage accepts a property owner with a recorded contrary decision; negative regressions reject missing decision identity, wrong decision-maker and missing source locator. Source: Legal Aid Regulation 27(6), as substituted by GN R.498/2019. Audit: `source/regulation-35-legal-aid-property-residence-exception-audit-2026-12-27.md`. Semantics commit `fc95c4cad73c91ae66f1cc18ff65af61bbb266ec`; fixture `4d47f45e5279c59ea808ef922af58ea41652c0d2`; regressions `1342ba2516d7e6a9f5f0c5184aaedf485046692d`. Exact-head full CI pending.
