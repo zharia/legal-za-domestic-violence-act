@@ -1,0 +1,351 @@
+import DVAActOnly.DomesticViolenceForms
+import DVAActOnly.Relationships
+
+namespace DomesticViolenceAct
+
+/-!
+# DVA section 1: sexual harassment
+
+This module formalises only the four routes in the DVA's section 1 definition
+of "sexual harassment", substituted by Act 14 of 2021, section 2. No external
+statute, regulation, policy or case-law test is imported.
+-/
+
+inductive DVASection1SexualHarassmentMechanism
+  | unwelcomeSexualAttention
+  | unwelcomeSexualConductOrCommunication
+  | promiseOfRewardForSexualCompliance
+  | threatOrReprisalForRefusal
+  deriving DecidableEq, Repr
+
+def dvaSection1SexualHarassmentMechanisms :
+    List DVASection1SexualHarassmentMechanism :=
+  [ .unwelcomeSexualAttention
+  , .unwelcomeSexualConductOrCommunication
+  , .promiseOfRewardForSexualCompliance
+  , .threatOrReprisalForRefusal ]
+
+theorem dva_s1_sexual_harassment_has_four_routes :
+    dvaSection1SexualHarassmentMechanisms.length = 4 := by decide
+
+inductive DVASection1SexualHarassmentConductKind
+  | behaviour
+  | suggestion
+  | gesture
+  | remark
+  | communicationSentOrDelivered
+  | electronicCommunicationDisclosed
+  deriving DecidableEq, Repr
+
+def dvaSection1SexualHarassmentConductKinds :
+    List DVASection1SexualHarassmentConductKind :=
+  [ .behaviour, .suggestion, .gesture, .remark
+  , .communicationSentOrDelivered, .electronicCommunicationDisclosed ]
+
+theorem dva_s1_sexual_harassment_has_six_paragraph_b_conduct_kinds :
+    dvaSection1SexualHarassmentConductKinds.length = 6 := by decide
+
+inductive DVASection1SexualHarassmentExpressionMode
+  | explicit
+  | implicit
+  deriving DecidableEq, Repr
+
+def dvaSection1SexualHarassmentExpressionModes :
+    List DVASection1SexualHarassmentExpressionMode :=
+  [.explicit,.implicit]
+
+theorem dva_s1_sexual_harassment_has_two_expression_modes :
+    dvaSection1SexualHarassmentExpressionModes.length = 2 := by decide
+
+inductive DVASection1SexualHarassmentContentNature
+  | sexualNature
+  | regardingComplainantSexualOrientationGenderOrGenderExpression
+  | regardingRelatedPersonSexualOrientationGenderOrGenderExpression
+  deriving DecidableEq, Repr
+
+def dvaSection1SexualHarassmentContentNatures :
+    List DVASection1SexualHarassmentContentNature :=
+  [ .sexualNature
+  , .regardingComplainantSexualOrientationGenderOrGenderExpression
+  , .regardingRelatedPersonSexualOrientationGenderOrGenderExpression ]
+
+theorem dva_s1_sexual_harassment_has_three_content_natures :
+    dvaSection1SexualHarassmentContentNatures.length = 3 := by decide
+
+structure DVASection1SexualHarassmentFacts where
+  mechanism : DVASection1SexualHarassmentMechanism
+  respondentIdentity : Nat
+  complainantIdentity : Nat
+  actorIdentity : Nat
+  targetIdentity : Nat
+
+  sexualAttentionOccurred : Prop := False
+  respondentKnowsOrOughtToKnowAttentionIsUnwelcome : Prop := False
+
+  unwelcomeConductOccurred : Prop := False
+  conductKind : Option DVASection1SexualHarassmentConductKind := none
+  expressionMode : Option DVASection1SexualHarassmentExpressionMode := none
+  contentNature : Option DVASection1SexualHarassmentContentNature := none
+  relatedPersonEvidence : Option DVASection1RelatedPersonEvidence := none
+  conductOffendsIntimidatesOrHumiliatesComplainant : Prop := False
+
+  promiseOfRewardIfComplainantCompliesWithSexuallyOrientedRequest : Prop := False
+  sexuallyOrientedRequest : Prop := False
+
+  threatOfReprisalForRefusalMadeToComplainant : Prop := False
+  actualReprisalForRefusalAgainstComplainant : Prop := False
+  refusalToComplyWithSexuallyOrientedRequest : Prop := False
+
+def DVASection1SexualHarassmentActorTargetLinked
+    (f : DVASection1SexualHarassmentFacts) : Prop :=
+  f.actorIdentity = f.respondentIdentity ∧
+    f.targetIdentity = f.complainantIdentity
+
+def DVASection1SexualHarassmentContentNatureQualifies
+    (f : DVASection1SexualHarassmentFacts) : Prop :=
+  match f.contentNature with
+  | some .sexualNature => f.relatedPersonEvidence = none
+  | some .regardingComplainantSexualOrientationGenderOrGenderExpression =>
+      f.relatedPersonEvidence = none
+  | some .regardingRelatedPersonSexualOrientationGenderOrGenderExpression =>
+      ∃ evidence,
+        f.relatedPersonEvidence = some evidence ∧
+        evidence.complainantIdentity = f.complainantIdentity ∧
+        DVASection1RelatedPersonEstablished evidence
+  | none => False
+
+def DVASection1SexualHarassmentQualifies
+    (f : DVASection1SexualHarassmentFacts) : Prop :=
+  DVASection1SexualHarassmentActorTargetLinked f ∧
+    match f.mechanism with
+    | .unwelcomeSexualAttention =>
+        f.sexualAttentionOccurred ∧
+        f.respondentKnowsOrOughtToKnowAttentionIsUnwelcome
+    | .unwelcomeSexualConductOrCommunication =>
+        f.unwelcomeConductOccurred ∧
+        f.conductKind.isSome ∧
+        f.expressionMode.isSome ∧
+        DVASection1SexualHarassmentContentNatureQualifies f ∧
+        f.conductOffendsIntimidatesOrHumiliatesComplainant
+    | .promiseOfRewardForSexualCompliance =>
+        f.promiseOfRewardIfComplainantCompliesWithSexuallyOrientedRequest ∧
+        f.sexuallyOrientedRequest
+    | .threatOrReprisalForRefusal =>
+        (f.threatOfReprisalForRefusalMadeToComplainant ∨
+          f.actualReprisalForRefusalAgainstComplainant) ∧
+        f.sexuallyOrientedRequest ∧
+        f.refusalToComplyWithSexuallyOrientedRequest
+
+def DVASection1SexualHarassmentFacts.form
+    (_f : DVASection1SexualHarassmentFacts) :
+    DVASection1DomesticViolenceForm :=
+  .sexualHarassment
+
+theorem dva_s1_sexual_harassment_requires_same_respondent_actor_and_complainant_target
+    (f : DVASection1SexualHarassmentFacts)
+    (h : DVASection1SexualHarassmentQualifies f) :
+    f.actorIdentity = f.respondentIdentity ∧
+      f.targetIdentity = f.complainantIdentity :=
+  h.1
+
+theorem dva_s1_sexual_harassment_attention_requires_knowledge_or_constructive_knowledge
+    (f : DVASection1SexualHarassmentFacts)
+    (h : DVASection1SexualHarassmentQualifies f)
+    (hRoute : f.mechanism = .unwelcomeSexualAttention) :
+    f.respondentKnowsOrOughtToKnowAttentionIsUnwelcome := by
+  simp [DVASection1SexualHarassmentQualifies,hRoute] at h
+  exact h.2.2
+
+theorem dva_s1_sexual_harassment_paragraph_b_requires_effect
+    (f : DVASection1SexualHarassmentFacts)
+    (h : DVASection1SexualHarassmentQualifies f)
+    (hRoute : f.mechanism = .unwelcomeSexualConductOrCommunication) :
+    f.conductOffendsIntimidatesOrHumiliatesComplainant := by
+  simp [DVASection1SexualHarassmentQualifies,hRoute] at h
+  exact h.2.2.2.2.2
+
+theorem dva_s1_sexual_harassment_reward_requires_sexually_oriented_request
+    (f : DVASection1SexualHarassmentFacts)
+    (h : DVASection1SexualHarassmentQualifies f)
+    (hRoute : f.mechanism = .promiseOfRewardForSexualCompliance) :
+    f.sexuallyOrientedRequest := by
+  simp [DVASection1SexualHarassmentQualifies,hRoute] at h
+  exact h.2.2
+
+theorem dva_s1_sexual_harassment_reprisal_requires_refusal_and_request
+    (f : DVASection1SexualHarassmentFacts)
+    (h : DVASection1SexualHarassmentQualifies f)
+    (hRoute : f.mechanism = .threatOrReprisalForRefusal) :
+    f.sexuallyOrientedRequest ∧
+      f.refusalToComplyWithSexuallyOrientedRequest := by
+  simp [DVASection1SexualHarassmentQualifies,hRoute] at h
+  exact ⟨h.2.2.1,h.2.2.2⟩
+
+example : DVASection1SexualHarassmentQualifies
+    { mechanism := .unwelcomeSexualAttention
+      respondentIdentity := 10
+      complainantIdentity := 20
+      actorIdentity := 10
+      targetIdentity := 20
+      sexualAttentionOccurred := True
+      respondentKnowsOrOughtToKnowAttentionIsUnwelcome := True } := by
+  simp [DVASection1SexualHarassmentQualifies,
+    DVASection1SexualHarassmentActorTargetLinked]
+
+example : ¬ DVASection1SexualHarassmentQualifies
+    { mechanism := .unwelcomeSexualAttention
+      respondentIdentity := 10
+      complainantIdentity := 20
+      actorIdentity := 10
+      targetIdentity := 20
+      sexualAttentionOccurred := True
+      respondentKnowsOrOughtToKnowAttentionIsUnwelcome := False } := by
+  simp [DVASection1SexualHarassmentQualifies,
+    DVASection1SexualHarassmentActorTargetLinked]
+
+example : DVASection1SexualHarassmentQualifies
+    { mechanism := .unwelcomeSexualConductOrCommunication
+      respondentIdentity := 10
+      complainantIdentity := 20
+      actorIdentity := 10
+      targetIdentity := 20
+      unwelcomeConductOccurred := True
+      conductKind := some .gesture
+      expressionMode := some .implicit
+      contentNature := some .sexualNature
+      conductOffendsIntimidatesOrHumiliatesComplainant := True } := by
+  simp [DVASection1SexualHarassmentQualifies,
+    DVASection1SexualHarassmentActorTargetLinked,
+    DVASection1SexualHarassmentContentNatureQualifies]
+
+example : ¬ DVASection1SexualHarassmentQualifies
+    { mechanism := .unwelcomeSexualConductOrCommunication
+      respondentIdentity := 10
+      complainantIdentity := 20
+      actorIdentity := 10
+      targetIdentity := 20
+      unwelcomeConductOccurred := True
+      conductKind := some .communicationSentOrDelivered
+      expressionMode := some .explicit
+      contentNature := some .sexualNature
+      conductOffendsIntimidatesOrHumiliatesComplainant := False } := by
+  simp [DVASection1SexualHarassmentQualifies,
+    DVASection1SexualHarassmentActorTargetLinked,
+    DVASection1SexualHarassmentContentNatureQualifies]
+
+example : DVASection1SexualHarassmentQualifies
+    { mechanism := .unwelcomeSexualConductOrCommunication
+      respondentIdentity := 10
+      complainantIdentity := 20
+      actorIdentity := 10
+      targetIdentity := 20
+      unwelcomeConductOccurred := True
+      conductKind := some .remark
+      expressionMode := some .explicit
+      contentNature :=
+        some .regardingRelatedPersonSexualOrientationGenderOrGenderExpression
+      relatedPersonEvidence := some {
+        complainantIdentity := 20
+        relatedPersonIdentity := 30
+        familyMemberOfComplainant := True
+        memberOfComplainantHousehold := False
+        closeRelationshipAssessment := none }
+      conductOffendsIntimidatesOrHumiliatesComplainant := True } := by
+  simp [DVASection1SexualHarassmentQualifies,
+    DVASection1SexualHarassmentActorTargetLinked,
+    DVASection1SexualHarassmentContentNatureQualifies,
+    DVASection1RelatedPersonEstablished]
+
+example : ¬ DVASection1SexualHarassmentQualifies
+    { mechanism := .unwelcomeSexualConductOrCommunication
+      respondentIdentity := 10
+      complainantIdentity := 20
+      actorIdentity := 10
+      targetIdentity := 20
+      unwelcomeConductOccurred := True
+      conductKind := some .remark
+      expressionMode := some .implicit
+      contentNature :=
+        some .regardingRelatedPersonSexualOrientationGenderOrGenderExpression
+      relatedPersonEvidence := some {
+        complainantIdentity := 21
+        relatedPersonIdentity := 30
+        familyMemberOfComplainant := True
+        memberOfComplainantHousehold := False
+        closeRelationshipAssessment := none }
+      conductOffendsIntimidatesOrHumiliatesComplainant := True } := by
+  simp [DVASection1SexualHarassmentQualifies,
+    DVASection1SexualHarassmentActorTargetLinked,
+    DVASection1SexualHarassmentContentNatureQualifies,
+    DVASection1RelatedPersonEstablished]
+
+example : DVASection1SexualHarassmentQualifies
+    { mechanism := .promiseOfRewardForSexualCompliance
+      respondentIdentity := 10
+      complainantIdentity := 20
+      actorIdentity := 10
+      targetIdentity := 20
+      promiseOfRewardIfComplainantCompliesWithSexuallyOrientedRequest := True
+      sexuallyOrientedRequest := True } := by
+  simp [DVASection1SexualHarassmentQualifies,
+    DVASection1SexualHarassmentActorTargetLinked]
+
+example : ¬ DVASection1SexualHarassmentQualifies
+    { mechanism := .promiseOfRewardForSexualCompliance
+      respondentIdentity := 10
+      complainantIdentity := 20
+      actorIdentity := 10
+      targetIdentity := 20
+      promiseOfRewardIfComplainantCompliesWithSexuallyOrientedRequest := True
+      sexuallyOrientedRequest := False } := by
+  simp [DVASection1SexualHarassmentQualifies,
+    DVASection1SexualHarassmentActorTargetLinked]
+
+example : DVASection1SexualHarassmentQualifies
+    { mechanism := .threatOrReprisalForRefusal
+      respondentIdentity := 10
+      complainantIdentity := 20
+      actorIdentity := 10
+      targetIdentity := 20
+      threatOfReprisalForRefusalMadeToComplainant := True
+      sexuallyOrientedRequest := True
+      refusalToComplyWithSexuallyOrientedRequest := True } := by
+  simp [DVASection1SexualHarassmentQualifies,
+    DVASection1SexualHarassmentActorTargetLinked]
+
+example : DVASection1SexualHarassmentQualifies
+    { mechanism := .threatOrReprisalForRefusal
+      respondentIdentity := 10
+      complainantIdentity := 20
+      actorIdentity := 10
+      targetIdentity := 20
+      actualReprisalForRefusalAgainstComplainant := True
+      sexuallyOrientedRequest := True
+      refusalToComplyWithSexuallyOrientedRequest := True } := by
+  simp [DVASection1SexualHarassmentQualifies,
+    DVASection1SexualHarassmentActorTargetLinked]
+
+example : ¬ DVASection1SexualHarassmentQualifies
+    { mechanism := .threatOrReprisalForRefusal
+      respondentIdentity := 10
+      complainantIdentity := 20
+      actorIdentity := 10
+      targetIdentity := 20
+      actualReprisalForRefusalAgainstComplainant := True
+      sexuallyOrientedRequest := True
+      refusalToComplyWithSexuallyOrientedRequest := False } := by
+  simp [DVASection1SexualHarassmentQualifies,
+    DVASection1SexualHarassmentActorTargetLinked]
+
+example : ¬ DVASection1SexualHarassmentQualifies
+    { mechanism := .unwelcomeSexualAttention
+      respondentIdentity := 10
+      complainantIdentity := 20
+      actorIdentity := 99
+      targetIdentity := 20
+      sexualAttentionOccurred := True
+      respondentKnowsOrOughtToKnowAttentionIsUnwelcome := True } := by
+  simp [DVASection1SexualHarassmentQualifies,
+    DVASection1SexualHarassmentActorTargetLinked]
+
+end DomesticViolenceAct
