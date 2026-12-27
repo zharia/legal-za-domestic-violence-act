@@ -2792,3 +2792,8 @@ The two enacted coercive-behaviour alternatives are separately represented: comp
 The respondent definition now preserves its own domestic-relationship gateway and direct-commission OR third-party-use alternatives. The third-party actor definition requires outsider status, a respondent nexus (conspiracy, procurement or use), and commission OR aiding. Exact-head full CI [52175049149](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52175049149) passed.
 
 The weapon definition is integrated into the Act-only core: six paragraph (a) classes retain an opaque Firearms Control Act s 1 qualification; paragraph (b) separately requires an “other” object likely to inflict grievous bodily harm OR a dangerous wound if used to commit an assault. Exact-head full CI [52175429146](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52175429146) passed. No external statute content is imported.
+
+
+### DVA section 1(2)(c) — personal attribution
+
+The Act-only model now treats the deeming consequence separately from the section 1(1) respondent/third-party actor definitions. It binds the same respondent, complainant and actor, requires the respondent's own domestic-relationship gateway and the specific use of the actor, and constructs a distinct personal-attribution proposition. Exact-head full CI is pending; see [traceability](docs/TRACEABILITY.md) and [completion progress](docs/COMPLETION_PROGRESS.md).
