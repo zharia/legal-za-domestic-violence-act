@@ -21630,10 +21630,12 @@ def regulation31ValidNoticeSource : Regulation31NoticeSourceEvidence :=
     form39ArtifactIdentityInCourtRecord := 31002
     complainantCopyDocumentIdentity := 31003
     complainantCopyDocumentIdentityInForwardingRecord := 31003
+    complainantCopyOfForm39DocumentIdentity := 31001
     complainantCopyArtifactIdentity := 31004
     complainantCopyArtifactIdentityInForwardingRecord := 31004
     respondentCopyDocumentIdentity := 31005
     respondentCopyDocumentIdentityInForwardingRecord := 31005
+    respondentCopyOfForm39DocumentIdentity := 31001
     respondentCopyArtifactIdentity := 31006
     respondentCopyArtifactIdentityInForwardingRecord := 31006
     caseIdentity := 303
@@ -21671,6 +21673,36 @@ def regulation31ValidNoticeSource : Regulation31NoticeSourceEvidence :=
 
 example : Regulation31NoticeSourceEvidenceLinked
     regulation30To31ValidWorkflow regulation31ValidNoticeSource := by
+  simp [Regulation31NoticeSourceEvidenceLinked,
+    Regulation30To31WorkflowCompliant, Regulation30Compliant,
+    Regulation30IdentityLinked, Regulation30Form38ContentComplete,
+    Regulation31Compliant, Regulation31IdentityLinked,
+    Regulation31Form39ContentComplete, Regulation31PartyForwardingCompliant,
+    regulation30To31ValidWorkflow, regulation30ValidApplication,
+    regulation30ValidForm38, regulation31ValidNotice, regulation31ValidForm39,
+    regulation31ValidNoticeSource]
+
+/-- The complainant's Form 39 copy must originate from the court's
+Form 39 document. -/
+example : ¬ Regulation31NoticeSourceEvidenceLinked
+    regulation30To31ValidWorkflow
+    { regulation31ValidNoticeSource with
+      complainantCopyOfForm39DocumentIdentity := 31009 } := by
+  simp [Regulation31NoticeSourceEvidenceLinked,
+    Regulation30To31WorkflowCompliant, Regulation30Compliant,
+    Regulation30IdentityLinked, Regulation30Form38ContentComplete,
+    Regulation31Compliant, Regulation31IdentityLinked,
+    Regulation31Form39ContentComplete, Regulation31PartyForwardingCompliant,
+    regulation30To31ValidWorkflow, regulation30ValidApplication,
+    regulation30ValidForm38, regulation31ValidNotice, regulation31ValidForm39,
+    regulation31ValidNoticeSource]
+
+/-- The respondent's Form 39 copy must originate from the same court
+Form 39 document. -/
+example : ¬ Regulation31NoticeSourceEvidenceLinked
+    regulation30To31ValidWorkflow
+    { regulation31ValidNoticeSource with
+      respondentCopyOfForm39DocumentIdentity := 31010 } := by
   simp [Regulation31NoticeSourceEvidenceLinked,
     Regulation30To31WorkflowCompliant, Regulation30Compliant,
     Regulation30IdentityLinked, Regulation30Form38ContentComplete,
