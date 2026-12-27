@@ -35,3 +35,8 @@ The Form 36 identity and zero-sentinel regressions passed the pinned Lean build 
 ### Form 36 clerk-copy dispatch artifact continuity — 27 December 2026
 
 The source packet previously identified a distinct clerk-copy dispatch record and joined the notice identity to the clerk-copy identity, but did not identify the actual document and artifact carried by that dispatch. Added positive clerk-copy document and artifact identities. The dispatched document must be the same Form 36 notice document; the dispatch artifact must match its own dispatch-record identity, and a recorded artifact-match assertion is required. The copy artifact is not required to be identical to the original notice artifact: the model permits a distinct copy artifact while preserving document identity. Negative regressions reject a substituted dispatched artifact and a substituted document identity.
+
+
+### Exact-head CI acceptance — Form 36 clerk-copy dispatch artifact
+
+The Form 36 clerk-copy document/artifact continuity change passed the pinned Lean build, proof-hole scan and executable model inventory at code head `37a74823cba12db621287593a6fd6a4a29ab1cbd` in [run 52034193892](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52034193892). The earlier semantics-only run `52034155197` failed because it preceded the corresponding verification-fixture update; the subsequent exact code head passed.
