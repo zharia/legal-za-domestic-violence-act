@@ -96,6 +96,10 @@ theorem act_only_core_s1_protected_class_inventory :
     dvaSection1ProtectedClasses.length = 3 :=
   dva_s1_has_three_protected_person_classes
 
+theorem act_only_core_s2a_report_recipient_inventory :
+    dvaSection2AReportRecipients.length = 2 :=
+  dva_s2a_has_two_report_recipient_routes
+
 theorem act_only_core_s18b_director_general_inventory :
     dvaSection18BResponsibleDirectorGenerals.length = 5 :=
   dva_s18b_has_five_responsible_director_general_classes
