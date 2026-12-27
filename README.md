@@ -2486,3 +2486,8 @@ Added [the Regulation 35 contribution-period audit](source/regulation-35-contrib
 ### Regulation 35 — incorporated Legal Aid termination pathways — 27 December 2026
 
 Expanded the incorporated Legal Aid Regulations 32(3) and 33 model to cover the complete non-exhaustive recipient-conduct list, typed practitioner-exit reasons, recipient just-cause, and the distinct further-practitioner appointment route after recipient-level termination. Discretionary termination remains discretionary; the four mandatory civil withdrawal grounds remain separate. See [the source audit](source/regulation-35-legal-aid-termination-audit-2026-12-27.md). Exact-head full CI pending.
+
+
+### Regulation 37 commencement source identity — 27 December 2026
+
+The commencement event is now joined to the source instrument by a positive identity, source title and instrument commencement date, with negative regressions for substituted values. See [the source audit](source/regulation-37-commencement-source-identity-audit-2026-12-27.md). Exact-head full CI pending.
