@@ -1,3 +1,5 @@
+import DVAActOnly.Definitions
+
 namespace DomesticViolenceAct
 
 /-!
@@ -8,17 +10,10 @@ formalised here. Prescribed forms, prescribed manner, designated recipient
 instruments and external definitions are not imported or reconstructed.
 -/
 
-inductive DVASection2BProtectedClass
-  | child
-  | personWithDisability
-  | olderPerson
-  deriving DecidableEq, Repr
-
 structure DVASection2BFailureFacts where
   section2AFunctionaryCircumstancesDoNotApply : Prop
   reporterAgeInYears : Nat
-  protectedPersonClass : DVASection2BProtectedClass
-  protectedPersonQualifiesUnderDVA : Prop
+  protectedPersonEvidence : DVASection1ProtectedPersonEvidence
   knowsPersonIsOrHasBeenSubjectedToDomesticViolence : Prop
   believesPersonIsOrHasBeenSubjectedToDomesticViolence : Prop
   reasonablySuspectsPersonIsOrHasBeenSubjectedToDomesticViolence : Prop
@@ -41,7 +36,7 @@ def DVASection2BFailureOffence
     (f : DVASection2BFailureFacts) : Prop :=
   f.section2AFunctionaryCircumstancesDoNotApply ∧
     DVASection2BAdultReporter f ∧
-    f.protectedPersonQualifiesUnderDVA ∧
+    DVASection1ProtectedPersonQualifies f.protectedPersonEvidence ∧
     DVASection2BReportingTrigger f ∧
     ¬ DVASection2BReportingDutySatisfied f
 
@@ -54,7 +49,7 @@ theorem dva_s2b_failure_offence_requires_residual_adult_route
 theorem dva_s2b_failure_offence_requires_protected_person
     (f : DVASection2BFailureFacts)
     (h : DVASection2BFailureOffence f) :
-    f.protectedPersonQualifiesUnderDVA := h.2.2.1
+    DVASection1ProtectedPersonQualifies f.protectedPersonEvidence := h.2.2.1
 
 theorem dva_s2b_failure_offence_requires_epistemic_trigger_and_duty_failure
     (f : DVASection2BFailureFacts)
@@ -84,8 +79,8 @@ theorem dva_s2b_completed_report_no_failure_offence
   exact h.2.2.2.2 ⟨hRecipient,hTimely⟩
 
 
-def dvaSection2BProtectedClasses : List DVASection2BProtectedClass :=
-  [.child,.personWithDisability,.olderPerson]
+def dvaSection2BProtectedClasses : List DVASection1ProtectedClass :=
+  dvaSection1ProtectedClasses
 
 theorem dva_s2b_has_three_protected_person_classes :
     dvaSection2BProtectedClasses.length = 3 := by decide
@@ -98,8 +93,7 @@ theorem dva_s2b_adult_threshold_is_inclusive
 example : DVASection2BFailureOffence
     { section2AFunctionaryCircumstancesDoNotApply := True
       reporterAgeInYears := 18
-      protectedPersonClass := .child
-      protectedPersonQualifiesUnderDVA := True
+      protectedPersonEvidence := .child 17
       knowsPersonIsOrHasBeenSubjectedToDomesticViolence := True
       believesPersonIsOrHasBeenSubjectedToDomesticViolence := False
       reasonablySuspectsPersonIsOrHasBeenSubjectedToDomesticViolence := False
@@ -124,8 +118,7 @@ example : ¬ DVASection2BFailureOffence
 example : ¬ DVASection2BFailureOffence
     { section2AFunctionaryCircumstancesDoNotApply := True
       reporterAgeInYears := 30
-      protectedPersonClass := .olderPerson
-      protectedPersonQualifiesUnderDVA := True
+      protectedPersonEvidence := .olderPerson True
       knowsPersonIsOrHasBeenSubjectedToDomesticViolence := False
       believesPersonIsOrHasBeenSubjectedToDomesticViolence := False
       reasonablySuspectsPersonIsOrHasBeenSubjectedToDomesticViolence := False
