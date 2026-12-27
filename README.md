@@ -2470,3 +2470,6 @@ The Regulation 34(2) witness allowance model now requires a court-ordered partia
 
 
 Regulation 34 witness-allowance evidence now binds the applicable section 51bis tariff source to the actual attendance-date key, rather than relying solely on an unjoined effective-date assertion. See source/regulation-34-witness-allowance-audit-2026-12-27.md and the completion ledger. Exact-head CI is required before treating this refinement as verified.
+
+
+Regulation 36 transitional source evidence now joins prior-act and provision identities into the underlying prior-act, repealed-instrument, replacement-instrument and assessment records. See the completion ledger for the regressions and remaining legal-judgement boundary. Exact-head CI pending.
