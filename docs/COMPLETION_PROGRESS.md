@@ -10170,3 +10170,8 @@ The literal "includes the regulations" reference is now represented by a single 
 ## DVA section 1(1) educator — integrated, verification pending — 27 December 2026
 
 Added `DVAActOnly/Educator.lean`. It preserves four activity routes (teach, educate, train, professional educational services), the professional-therapy and education-psychological-service examples plus an open other-service case, and eight public/private institutional classes. The South African Schools Act, FET Colleges Act and Higher Education Act references are opaque qualification inputs only. The DVA's separate public/private college phrase is not given an unstated external statutory gate. The exclusively-extracurricular appointee is expressly represented but is not turned into a separate qualification condition. Core and executable integration are in progress; exact-head CI is pending.
+
+
+## DVA section 1(1) educator — integrated and CI-accepted — 27 December 2026
+
+The Act-only educator model is integrated into the core. It preserves the DVA's teaching/education/training and professional-educational-service alternatives, professional therapy and education psychological services examples, eight public/private institutional classes, and the express extracurricular-appointee inclusion. The South African Schools Act, FET Colleges Act and Higher Education Act references remain opaque qualification inputs; no external statute content is imported. Exact-head full CI [52177572803](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52177572803) passed at `495b9d145762d9f536db1db2c38cd59b071eaaa2`.
