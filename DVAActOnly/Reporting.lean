@@ -126,7 +126,7 @@ example : DVASection2BFailureOffence
     { reporterIdentity := 101
       section2AFacts := {
         reporterIdentity := 101
-        functionaryEvidence := .medicalPractitioner False
+        functionaryEvidence := functionaryMedical 101 False
         informationObtainedInCourseOfDuties := False
         protectedPersonEvidence := .child 12
         protectedPersonMayBeComplainant := False
@@ -143,13 +143,13 @@ example : DVASection2BFailureOffence
       reportMadeToPermittedSection2B1Recipient := False
       reportMadeAsSoonAsPossible := False } := by
   simp [DVASection2BFailureOffence,DVASection2BAdultReporter,
-    DVASection2BReportingTrigger,DVASection2BReportingDutySatisfied,DVASection2AReportingCircumstancesApplyToReporter,DVASection2AReportingTrigger,DVASection1FunctionaryQualifies,DVASection1ProtectedPersonQualifies,DVASection1Child]
+    DVASection2BReportingTrigger,DVASection2BReportingDutySatisfied,DVASection2AReportingCircumstancesApplyToReporter,DVASection2AReportingTrigger,DVASection1FunctionaryDetailedQualifies,functionaryMedical,DVASection1ProtectedPersonQualifies,DVASection1Child]
 
 example : ¬ DVASection2BFailureOffence
     { reporterIdentity := 101
       section2AFacts := {
         reporterIdentity := 101
-        functionaryEvidence := .medicalPractitioner False
+        functionaryEvidence := functionaryMedical 101 False
         informationObtainedInCourseOfDuties := False
         protectedPersonEvidence := .child 12
         protectedPersonMayBeComplainant := False
@@ -166,13 +166,13 @@ example : ¬ DVASection2BFailureOffence
       reportMadeToPermittedSection2B1Recipient := False
       reportMadeAsSoonAsPossible := False } := by
   simp [DVASection2BFailureOffence,DVASection2BAdultReporter,
-    DVASection2BReportingTrigger,DVASection2BReportingDutySatisfied,DVASection2AReportingCircumstancesApplyToReporter,DVASection2AReportingTrigger,DVASection1FunctionaryQualifies,DVASection1ProtectedPersonQualifies,DVASection1Child]
+    DVASection2BReportingTrigger,DVASection2BReportingDutySatisfied,DVASection2AReportingCircumstancesApplyToReporter,DVASection2AReportingTrigger,DVASection1FunctionaryDetailedQualifies,functionaryMedical,DVASection1ProtectedPersonQualifies,DVASection1Child]
 
 example : ¬ DVASection2BFailureOffence
     { reporterIdentity := 101
       section2AFacts := {
         reporterIdentity := 101
-        functionaryEvidence := .medicalPractitioner False
+        functionaryEvidence := functionaryMedical 101 False
         informationObtainedInCourseOfDuties := False
         protectedPersonEvidence := .child 12
         protectedPersonMayBeComplainant := False
@@ -189,7 +189,7 @@ example : ¬ DVASection2BFailureOffence
       reportMadeToPermittedSection2B1Recipient := False
       reportMadeAsSoonAsPossible := False } := by
   simp [DVASection2BFailureOffence,DVASection2BAdultReporter,
-    DVASection2BReportingTrigger,DVASection2BReportingDutySatisfied,DVASection2AReportingCircumstancesApplyToReporter,DVASection2AReportingTrigger,DVASection1FunctionaryQualifies,DVASection1ProtectedPersonQualifies,DVASection1Child]
+    DVASection2BReportingTrigger,DVASection2BReportingDutySatisfied,DVASection2AReportingCircumstancesApplyToReporter,DVASection2AReportingTrigger,DVASection1FunctionaryDetailedQualifies,functionaryMedical,DVASection1ProtectedPersonQualifies,DVASection1Child]
 
 
 
@@ -197,7 +197,7 @@ example : ¬ DVASection2BFailureOffence
     { reporterIdentity := 77
       section2AFacts := {
         reporterIdentity := 77
-        functionaryEvidence := .medicalPractitioner True
+        functionaryEvidence := functionaryMedical 77 True
         informationObtainedInCourseOfDuties := True
         protectedPersonEvidence := .child 12
         protectedPersonMayBeComplainant := True
@@ -215,13 +215,13 @@ example : ¬ DVASection2BFailureOffence
       reportMadeAsSoonAsPossible := False } := by
   simp [DVASection2BFailureOffence,DVASection2BAdultReporter,
     DVASection2BReportingTrigger,DVASection2BReportingDutySatisfied,
-    DVASection2AReportingCircumstancesApplyToReporter,DVASection2AReportingTrigger,DVASection1FunctionaryQualifies,DVASection1ProtectedPersonQualifies,DVASection1Child]
+    DVASection2AReportingCircumstancesApplyToReporter,DVASection2AReportingTrigger,DVASection1FunctionaryDetailedQualifies,functionaryMedical,DVASection1ProtectedPersonQualifies,DVASection1Child]
 
 example : DVASection2BFailureOffence
     { reporterIdentity := 78
       section2AFacts := {
         reporterIdentity := 77
-        functionaryEvidence := .medicalPractitioner True
+        functionaryEvidence := functionaryMedical 77 True
         informationObtainedInCourseOfDuties := True
         protectedPersonEvidence := .child 12
         protectedPersonMayBeComplainant := True
@@ -239,7 +239,7 @@ example : DVASection2BFailureOffence
       reportMadeAsSoonAsPossible := False } := by
   simp [DVASection2BFailureOffence,DVASection2BAdultReporter,
     DVASection2BReportingTrigger,DVASection2BReportingDutySatisfied,
-    DVASection2AReportingCircumstancesApplyToReporter,DVASection2AReportingTrigger,DVASection1FunctionaryQualifies,DVASection1ProtectedPersonQualifies,DVASection1Child]
+    DVASection2AReportingCircumstancesApplyToReporter,DVASection2AReportingTrigger,DVASection1FunctionaryDetailedQualifies,functionaryMedical,DVASection1ProtectedPersonQualifies,DVASection1Child]
 
 
 end DomesticViolenceAct
