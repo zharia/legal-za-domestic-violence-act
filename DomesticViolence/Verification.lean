@@ -20562,9 +20562,11 @@ def regulation28ValidNoticeSource : Regulation28NoticeSourceEvidence :=
     duplicateNoticeDocumentIdentityInCourtRecord := 28003
     duplicateNoticeArtifactIdentity := 28004
     duplicateNoticeArtifactIdentityInCourtRecord := 28004
-    handingCertificateDocumentIdentity := 28005
+    handingCertificateDocumentIdentity := 28001
+    handingCertificateDocumentIdentityInNotice := 28001
     handingCertificateArtifactIdentity := 28006
-    explanationCertificateDocumentIdentity := 28007
+    explanationCertificateDocumentIdentity := 28001
+    explanationCertificateDocumentIdentityInNotice := 28001
     explanationCertificateArtifactIdentity := 28008
     noticeIdentity := 284
     noticeIdentityInICMS := 284
@@ -20621,6 +20623,34 @@ def regulation28ValidNoticeSource : Regulation28NoticeSourceEvidence :=
 
 example : Regulation28NoticeSourceEvidenceLinked
     regulation28ValidIntegratedNotice regulation28ValidNoticeSource := by
+  simp [Regulation28NoticeSourceEvidenceLinked,
+    Regulation28IntegratedNoticeCompliant, Regulation28Compliant,
+    Regulation28Form36ContentComplete, Regulation28IdentityLinked,
+    Regulation28WarrantIssueLawful, Regulation28WarrantGatewaySatisfied,
+    regulation28ValidIntegratedNotice, regulation28ValidNotice,
+    regulation28ValidForm36, regulation28ValidWarrant,
+    regulation28ValidNoticeSource]
+
+/-- Form 36's certificate that the original was handed to the respondent
+is part of the same notice document, not a detached certificate document. -/
+example : ¬ Regulation28NoticeSourceEvidenceLinked
+    regulation28ValidIntegratedNotice
+    { regulation28ValidNoticeSource with
+      handingCertificateDocumentIdentityInNotice := 28005 } := by
+  simp [Regulation28NoticeSourceEvidenceLinked,
+    Regulation28IntegratedNoticeCompliant, Regulation28Compliant,
+    Regulation28Form36ContentComplete, Regulation28IdentityLinked,
+    Regulation28WarrantIssueLawful, Regulation28WarrantGatewaySatisfied,
+    regulation28ValidIntegratedNotice, regulation28ValidNotice,
+    regulation28ValidForm36, regulation28ValidWarrant,
+    regulation28ValidNoticeSource]
+
+/-- The Form 36 explanation certification must also resolve to the
+notice document that contains the prescribed certificate. -/
+example : ¬ Regulation28NoticeSourceEvidenceLinked
+    regulation28ValidIntegratedNotice
+    { regulation28ValidNoticeSource with
+      explanationCertificateDocumentIdentityInNotice := 28007 } := by
   simp [Regulation28NoticeSourceEvidenceLinked,
     Regulation28IntegratedNoticeCompliant, Regulation28Compliant,
     Regulation28Form36ContentComplete, Regulation28IdentityLinked,
