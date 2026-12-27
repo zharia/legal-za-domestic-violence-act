@@ -4893,9 +4893,13 @@ structure Regulation29NotificationSourceEvidence where
   finalOrderSourceOriginRecorded : Prop
   finalOrderAuthenticityAssessmentRecorded : Prop
   stationNotificationSourceOriginRecorded : Prop
+  stationNotificationAuthenticityAssessmentRecorded : Prop
   commissionerNotificationSourceOriginRecorded : Prop
+  commissionerNotificationAuthenticityAssessmentRecorded : Prop
   stationReturnSourceOriginRecorded : Prop
+  stationReturnAuthenticityAssessmentRecorded : Prop
   commissionerReturnSourceOriginRecorded : Prop
+  commissionerReturnAuthenticityAssessmentRecorded : Prop
   icmsCaptureSourceOriginRecorded : Prop
   form37ArtifactMatchesCourtRecord : Prop
   finalOrderArtifactMatchesCourtRecord : Prop
@@ -4977,9 +4981,13 @@ def Regulation29NotificationSourceEvidenceLinked
   source.finalOrderSourceOriginRecorded ∧
   source.finalOrderAuthenticityAssessmentRecorded ∧
   source.stationNotificationSourceOriginRecorded ∧
+  source.stationNotificationAuthenticityAssessmentRecorded ∧
   source.commissionerNotificationSourceOriginRecorded ∧
+  source.commissionerNotificationAuthenticityAssessmentRecorded ∧
   source.stationReturnSourceOriginRecorded ∧
+  source.stationReturnAuthenticityAssessmentRecorded ∧
   source.commissionerReturnSourceOriginRecorded ∧
+  source.commissionerReturnAuthenticityAssessmentRecorded ∧
   source.icmsCaptureSourceOriginRecorded ∧
   source.form37ArtifactMatchesCourtRecord ∧
   source.finalOrderArtifactMatchesCourtRecord ∧
