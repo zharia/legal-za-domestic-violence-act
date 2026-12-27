@@ -16,7 +16,7 @@ The application record carried `applicantOver60` and `applicantDisabled`, and th
 
 ## Refinement
 
-Added `personOver60` to `Regulation35PersonScope` as a distinct attribute and joined it to `Regulation35LegalAidApplication.applicantOver60`. The disability attribute is likewise joined to the same person's `isPersonWithDisability` classification. The equivalence checks prevent both unsupported positive claims and inconsistent negative declarations.
+Added `personOver60` to `Regulation35PersonScope` as a distinct attribute and joined it to `Regulation35LegalAidApplication.applicantOver60`. The disability attribute is likewise joined to the same person's `isPersonWithDisability` classification. The equivalence checks apply to the court-hearing representation route, where the over-60/disability alternatives are operative. They do not impose those hearing-specific checks on an initial-consultation application. This prevents both unsupported positive claims and an over-restrictive initial-consultation gateway.
 
 The over-60 attribute remains distinct from the DVA "older person" class. A person may satisfy Legal Aid Regulation 13's age threshold without being assigned the DVA older-person class; the model does not collapse those legal definitions.
 
@@ -30,8 +30,8 @@ Existing good-prospects and alternative-representation regressions remain.
 
 ## Verification
 
-Semantics commit: `aec9ace75da2615fb5e4a5814f0b2866d3c6237d`.  
+Semantics commits: `aec9ace75da2615fb5e4a5814f0b2866d3c6237d` and `5aa1646559c66fe6fbc4d9a192109ea329e479de`.  
 Fixture commit: `20f1d4628a5fb1cd9f4657b2640245eb57ed694d`.  
-Regression commit: `0cdcf6118f6c96ff9e79b2add1af322d39e4227d`.
+Regression commits: `0cdcf6118f6c96ff9e79b2add1af322d39e4227d` and `53ee07a075e34d4cf1c15d116bf5815f8313deee`.
 
 Exact-head full CI is pending. Acceptance requires patch checks, proof-hole checks, pinned Lean build and executable model inventory.
