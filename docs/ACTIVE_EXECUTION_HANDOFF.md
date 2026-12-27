@@ -1,3 +1,42 @@
+# ACTIVE EXECUTION HANDOFF — 27 December 2026
+
+## Binding project boundary
+
+This project formalises **only the South African Domestic Violence Act 116 of 1998 and the provisions of amending Acts that amend Act 116**. Nothing outside that enacted corpus is to be formalised, imported as a substantive dependency, counted as progress or treated as an active work item. This excludes all other statutes, regulations, prescribed forms, directives, National Instructions, Legal Aid rules/manuals, case law, policies, administrative instruments and inferred obligations. A DVA cross-reference to an external source may remain only as a literal, uninterpreted qualification where necessary. The controlling mandate is `docs/DVA_SCOPE_MANDATE.md` and `AGENTS.md`.
+
+## Active build boundary
+
+- Active Lake libraries: `DVAActOnly` and `DomesticViolenceActCore`.
+- The legacy `DomesticViolence` library is removed from the active Lake build and is not the DVA completion denominator.
+- The Act-only core imports top-level `DVAActOnly.*` modules only. The mixed-scope `DomesticViolence.WholeAct` catalogue and broad `DomesticViolence` aggregate are not in its dependency closure.
+- Continue directly on `main`; do not create branches or PRs without explicit authorisation.
+
+## Latest substantive DVA work
+
+The Act-only path currently contains:
+
+- **Section 17:** three text versions of s 17(1)(d) without invented effective dates; all four s 17(1)(a)–(d) offence classes; original and amended conviction penalty profiles; s 17(2) composed with s 5A(3); s 17(3) composed with four detailed s 5B(11) failure routes and identity-linked provider/employee penalties; s 17(4) composed with s 2B(4).
+- **Sections 2A and 2B:** functionary designation/reporting trigger; same-reporter residual adult route; protected-person, age and epistemic conditions; recipient/timing duty; prescribed-form/manner/reasons interface; good-faith immunity and identity confidentiality with the interests-of-justice exception.
+- **Sections 5A and 5B:** witness subpoena/warning gateways and enumerated failures; provider response deadline/extension, affidavit, removal-order and respondent-notification predicates.
+- **Section 1:** child, disability and functionary definitions; two s 2A(1) designation routes; six domestic-relationship routes; related-person routes; 16-form domestic-violence inventory; detailed physical-abuse predicate.
+
+## Verification
+
+- Exact-head full CI passed for the designated-functionary correction and the relationship module at run [52163060055](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52163060055), code head `efdfd761702f28da648e64bd347732dd557036d7`.
+- Exact-head full CI passed for the 16-form inventory and physical-abuse module at run [52163255021](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52163255021), code head `8bb07117544c6395afee272d474526d639649643`.
+- The subsequent core-import and executable-inventory updates for the domestic-violence form inventory are queued in runs 52163272622 and 52163278837; do not claim those later heads accepted until both finish.
+- Latest progress and source traceability: `docs/COMPLETION_PROGRESS.md`, `source/section-17-act-only-text-model-2026-12-27.md`, `source/section-17-internal-dva-offence-composition-2026-12-27.md`, `source/dva-section1-protected-person-definitions-2026-12-27.md`, `source/dva-section1-domestic-relationship-and-related-person-2026-12-27.md`, `source/dva-section1-domestic-violence-forms-2026-12-27.md`, `source/dva-section2a-functionary-reporting-2026-12-27.md`, and `source/dva-section2a-2b-reporting-protections-2026-12-27.md`.
+
+## Next execution target
+
+Continue the DVA's section 1 constituent domestic-violence definitions, starting with economic abuse and then the remaining 14 unformalised form predicates. Maintain the statutory text's individual qualifiers; do not use a generic umbrella Boolean to mark a form complete. Then continue the remaining DVA sections and amendment-version traceability. Formalise only text actually contained in Act 116/1998 or an amending Act.
+
+---
+
+> **HISTORICAL HANDOFF SNAPSHOTS BELOW — SUPERSEDED.** These records preserve prior work and decisions. They may contain obsolete scope statements, stale code heads, old CI statuses, or references to external legislation, regulations, directives, National Instructions, Legal Aid, case law, forms or manuals. None of that material is current DVA scope or an active task. Do not resume or count it. Where an older statement conflicts with the binding project boundary and active build status above, this current handoff, `docs/DVA_SCOPE_MANDATE.md` and `AGENTS.md` control.
+
+---
+
 ## Latest verified-work candidate — DVA ss 1 and 2A(1) — 27 December 2026
 
 The section 1 functionary definition now uses the exact two alternatives in s 2A(1): belonging to a class/category of persons, or employment by a class/category of entities. Both routes require Ministerial designation by notice in the Gazette. The two routes, positive cases and both negative designation gates are represented in Lean; the core and executable inventories expose the count. The section 1 domestic-relationship and related-person examples have also been corrected to prove Prop-valued predicates by unfolding their definitions.
