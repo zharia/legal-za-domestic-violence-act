@@ -1,5 +1,11 @@
 
 
+### Regulation 35 — Regulation 27(6) property-residence exception provenance — 27 December 2026
+
+Closed a provenance gap in the property-owning means-test route. A non-resident property owner could previously assert `legalAidSAResidenceException` without identifying a contrary decision by Legal Aid South Africa. The assessment now requires a positive decision identity, recorded decision, Legal Aid SA authority, source locator, origin record and authenticity assessment whenever the exception is used. The ordinary residence route and non-property-owner route are unchanged. Positive coverage accepts a property owner with a recorded contrary decision; negative regressions reject missing decision identity, wrong decision-maker and missing source locator. Source: Legal Aid Regulation 27(6), as substituted by GN R.498/2019. Audit: `source/regulation-35-legal-aid-property-residence-exception-audit-2026-12-27.md`. Semantics commit `fc95c4cad73c91ae66f1cc18ff65af61bbb266ec`; fixture `4d47f45e5279c59ea808ef922af58ea41652c0d2`; regressions `1342ba2516d7e6a9f5f0c5184aaedf485046692d`. Exact-head full CI pending.
+
+
+
 ### Regulation 35 — Legal Aid age/disability applicant identity acceptance — 27 December 2026
 
 The final applicant-identity model passed exact-head full CI at documentation head `7f8647e2c8b2d6e7e7e96f61c3b41e50c805c8d4`, Actions run [52146842771](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52146842771). Patch checks, proof-hole scan, pinned Lean build and executable model inventory passed. The corrected one-way assertion semantics passed at [run 52146762991](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52146762991). Earlier equivalence-based iterations were rejected as over-restrictive and remain visible in runs 52146284300, 52146310528, 52146352146 and 52146416272; the final model does not force age/disability declarations when those gateways are not relied upon.
