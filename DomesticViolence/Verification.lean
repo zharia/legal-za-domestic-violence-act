@@ -22625,6 +22625,130 @@ example : ¬ Regulation34Compliant regulation34WitnessRuleNotApplied := by
   simp [Regulation34Compliant, regulation34WitnessRuleNotApplied,
     regulation34WitnessAssistance, regulation34NoOrderDespiteEligibility]
 
+def regulation34WitnessAllowanceFull : Regulation34WitnessAllowanceEvent :=
+  { caseIdentity := 3410
+    proceedingIdentity := 3411
+    witnessIdentity := 3412
+    claimantIdentity := 3412
+    claimantKind := .witness
+    witnessAttendedDVAProceeding := True
+    companionNecessarilyRequired := False
+    witnessYouthOrInfirmityGround := False
+    courtTariffDecisionRecorded := True
+    prescribedTariffAmount := 1250
+    courtOrderedNoAllowance := False
+    courtOrderedOnlyPortion := False
+    allowedAllowanceAmount := 1250 }
+
+def regulation34WitnessAllowanceSource :
+    Regulation34WitnessAllowanceSourceEvidence :=
+  { caseIdentity := 3410
+    proceedingIdentity := 3411
+    witnessIdentity := 3412
+    claimantIdentity := 3412
+    tariffInstrumentIdentity := 3413
+    tariffProvisionIdentity := 3414
+    tariffInstrumentIdentityInRecord := 3413
+    tariffProvisionIdentityInRecord := 3414
+    prescribedTariffAmount := 1250
+    sourceLocatorRecorded := True
+    sourceOriginRecorded := True
+    authenticityAssessmentRecorded := True
+    effectiveAtAttendanceDate := True
+    sourceInstrumentIsSection51bisTariff := True }
+
+example : Regulation34WitnessAllowanceCompliant
+    regulation34WitnessAllowanceFull := by
+  simp [Regulation34WitnessAllowanceCompliant,
+    regulation34WitnessAllowanceFull]
+
+example : Regulation34WitnessAllowanceSourceEvidenceLinked
+    regulation34WitnessAllowanceFull
+    regulation34WitnessAllowanceSource := by
+  simp [Regulation34WitnessAllowanceSourceEvidenceLinked,
+    Regulation34WitnessAllowanceCompliant,
+    regulation34WitnessAllowanceFull,
+    regulation34WitnessAllowanceSource]
+
+def regulation34NecessaryCompanionAllowance :
+    Regulation34WitnessAllowanceEvent :=
+  { regulation34WitnessAllowanceFull with
+    claimantIdentity := 3415
+    claimantKind := .necessaryCompanion
+    companionNecessarilyRequired := True
+    witnessYouthOrInfirmityGround := True
+    courtOrderedOnlyPortion := True
+    allowedAllowanceAmount := 600 }
+
+example : Regulation34WitnessAllowanceCompliant
+    regulation34NecessaryCompanionAllowance := by
+  simp [Regulation34WitnessAllowanceCompliant,
+    regulation34NecessaryCompanionAllowance,
+    regulation34WitnessAllowanceFull]
+
+/-- A companion's allowance requires a necessity and statutory vulnerability
+ground; mere accompaniment is not enough. -/
+example : ¬ Regulation34WitnessAllowanceCompliant
+    { regulation34NecessaryCompanionAllowance with
+      witnessYouthOrInfirmityGround := False } := by
+  simp [Regulation34WitnessAllowanceCompliant,
+    regulation34NecessaryCompanionAllowance,
+    regulation34WitnessAllowanceFull]
+
+/-- The court's section 51bis power to disallow allowances is respected. -/
+example : Regulation34WitnessAllowanceCompliant
+    { regulation34WitnessAllowanceFull with
+      courtOrderedNoAllowance := True
+      allowedAllowanceAmount := 0 } := by
+  simp [Regulation34WitnessAllowanceCompliant,
+    regulation34WitnessAllowanceFull]
+
+/-- A court-ordered zero allowance cannot coexist with a positive payment. -/
+example : ¬ Regulation34WitnessAllowanceCompliant
+    { regulation34WitnessAllowanceFull with
+      courtOrderedNoAllowance := True
+      allowedAllowanceAmount := 1 } := by
+  simp [Regulation34WitnessAllowanceCompliant,
+    regulation34WitnessAllowanceFull]
+
+/-- A partial allowance must be less than the prescribed tariff. -/
+example : ¬ Regulation34WitnessAllowanceCompliant
+    { regulation34WitnessAllowanceFull with
+      courtOrderedOnlyPortion := True } := by
+  simp [Regulation34WitnessAllowanceCompliant,
+    regulation34WitnessAllowanceFull]
+
+/-- A stale or not-yet-effective tariff source cannot ground the allowance. -/
+example : ¬ Regulation34WitnessAllowanceSourceEvidenceLinked
+    regulation34WitnessAllowanceFull
+    { regulation34WitnessAllowanceSource with
+      effectiveAtAttendanceDate := False } := by
+  simp [Regulation34WitnessAllowanceSourceEvidenceLinked,
+    Regulation34WitnessAllowanceCompliant,
+    regulation34WitnessAllowanceFull,
+    regulation34WitnessAllowanceSource]
+
+/-- The tariff provision identity must agree with its source record. -/
+example : ¬ Regulation34WitnessAllowanceSourceEvidenceLinked
+    regulation34WitnessAllowanceFull
+    { regulation34WitnessAllowanceSource with
+      tariffProvisionIdentityInRecord := 3416 } := by
+  simp [Regulation34WitnessAllowanceSourceEvidenceLinked,
+    Regulation34WitnessAllowanceCompliant,
+    regulation34WitnessAllowanceFull,
+    regulation34WitnessAllowanceSource]
+
+/-- The source instrument must be the section 51bis tariff, not merely
+some unrelated schedule with a matching amount. -/
+example : ¬ Regulation34WitnessAllowanceSourceEvidenceLinked
+    regulation34WitnessAllowanceFull
+    { regulation34WitnessAllowanceSource with
+      sourceInstrumentIsSection51bisTariff := False } := by
+  simp [Regulation34WitnessAllowanceSourceEvidenceLinked,
+    Regulation34WitnessAllowanceCompliant,
+    regulation34WitnessAllowanceFull,
+    regulation34WitnessAllowanceSource]
+
 def regulation35ComplainantPerson : Regulation35PersonScope :=
   { personIdentity := 3501
     isComplainant := True
