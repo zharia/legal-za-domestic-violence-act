@@ -10202,3 +10202,8 @@ The DVA-only model is integrated into core and executable inventory. It represen
 ## DVA section 1(1) electronic communications network — accepted — 28 December 2026
 
 The DVA-only model preserves the opaque external section 1 cross-reference and the DVA's express computer-system inclusion. Exact-head full CI [52180193109](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52180193109) passed at `78c8726e63fd8ba3589fa4f05b63d4f422bd38a4`.
+
+
+## DVA section 1(1) electronic communications service — integrated, verification pending — 28 December 2026
+
+Added `DVAActOnly/ElectronicService.lean`. It preserves the wholly OR mainly alternatives, conveyance by any means, electronic communication as subject, conveyance over an electronic communication network, and the broadcasting-services exclusion. The singular "electronic communication network" is not silently harmonised with the plural defined term. The external broadcasting classification remains opaque. Core and executable integration are committed; exact-head CI is pending.
