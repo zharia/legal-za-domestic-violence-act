@@ -98,6 +98,7 @@ example : DVASection2BFailureOffence
         reporterIdentity := 101
         functionaryEvidence := .medicalPractitioner False
         informationObtainedInCourseOfDuties := False
+        protectedPersonEvidence := .child 12
         protectedPersonMayBeComplainant := False
         reasonableGroundsAfterEvaluationToBelieveOrSuspect := False
         reportCompletedWithoutDelay := False
@@ -120,6 +121,7 @@ example : ¬ DVASection2BFailureOffence
         reporterIdentity := 101
         functionaryEvidence := .medicalPractitioner False
         informationObtainedInCourseOfDuties := False
+        protectedPersonEvidence := .child 12
         protectedPersonMayBeComplainant := False
         reasonableGroundsAfterEvaluationToBelieveOrSuspect := False
         reportCompletedWithoutDelay := False
@@ -142,6 +144,7 @@ example : ¬ DVASection2BFailureOffence
         reporterIdentity := 101
         functionaryEvidence := .medicalPractitioner False
         informationObtainedInCourseOfDuties := False
+        protectedPersonEvidence := .child 12
         protectedPersonMayBeComplainant := False
         reasonableGroundsAfterEvaluationToBelieveOrSuspect := False
         reportCompletedWithoutDelay := False
@@ -166,6 +169,7 @@ example : ¬ DVASection2BFailureOffence
         reporterIdentity := 77
         functionaryEvidence := .medicalPractitioner True
         informationObtainedInCourseOfDuties := True
+        protectedPersonEvidence := .child 12
         protectedPersonMayBeComplainant := True
         reasonableGroundsAfterEvaluationToBelieveOrSuspect := True
         reportCompletedWithoutDelay := False
@@ -189,6 +193,7 @@ example : DVASection2BFailureOffence
         reporterIdentity := 77
         functionaryEvidence := .medicalPractitioner True
         informationObtainedInCourseOfDuties := True
+        protectedPersonEvidence := .child 12
         protectedPersonMayBeComplainant := True
         reasonableGroundsAfterEvaluationToBelieveOrSuspect := True
         reportCompletedWithoutDelay := False
