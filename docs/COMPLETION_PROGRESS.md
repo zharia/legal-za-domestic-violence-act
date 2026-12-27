@@ -1,3 +1,13 @@
+
+
+## DVA Schedule text-only formalisation — 27 December 2026
+
+Replaced the former `DomesticViolence/Schedule.lean` semantics—which modelled the resulting legal effects in the Criminal Procedure Act, Firearms Control Act and Protection from Harassment Act—with a literal four-entry representation of the Schedule printed in Act 14 of 2021. The entries preserve the Schedule's target Act identifiers, target provisions and third-column amendment instructions. No target-Act law is formalised. The module is imported into `DomesticViolenceActCore` and has decidable count assertions. Source audit: `source/dva-schedule-text-formalisation-2026-12-27.md`.
+
+**Verified:** exact-head workflow [52157559410](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52157559410) passed for code head `6e560c7429257e333f79e6f62c4cfe7e9960a398`, including whitespace, proof-hole scan, Lake resolution, full Lean build and executable inventory. This verifies the Schedule module and its Act-only-core import at that head. Subsequent comment/executable-output/documentation changes have separate workflows pending and are not covered by that acceptance.
+
+---
+
 ## Act-only executable dependency isolation — 27 December 2026
 
 Switched `Main.lean` to import only `DomesticViolenceActCore`; the executable now reports only the Act component and subsection inventories. It no longer imports the broad `DomesticViolence` aggregate or `DomesticViolence.Verification`. The broad aggregate is explicitly marked legacy. Retained the `DomesticViolence` library registration because the core's DVA modules live under that namespace, but changed `make build` to build only the executable dependency graph (`lake build dvaFormalisation`). `make build-act-only` remains a direct core-library target. The Schedule and amendment chronology remain excluded pending scope corrections.
