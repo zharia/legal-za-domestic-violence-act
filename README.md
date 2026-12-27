@@ -2057,3 +2057,8 @@ A further actor-qualification gap was found in the newly typed expiry-report ide
 
 
 **Regulation 28 refinement:** the Form 36 copy sent to the protection-order clerk now has its own document and artifact identities, bound to the dispatch record. The document must remain the same notice; the copy artifact may be distinct from the original notice artifact. Negative regressions reject substituted dispatch document/artifact identities. See the [Form 36 field reconciliation](source/regulation-28-form36-field-reconciliation-2026-12-26.md) and [completion ledger](docs/COMPLETION_PROGRESS.md). Exact-head CI pending.
+
+
+### Exact-head CI acceptance — Form 36 clerk-copy dispatch artifact
+
+The Form 36 clerk-copy document/artifact continuity change passed the pinned Lean build, proof-hole scan and executable model inventory at code head `37a74823cba12db621287593a6fd6a4a29ab1cbd` in [run 52034193892](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52034193892). The earlier semantics-only run `52034155197` failed because it preceded the corresponding verification-fixture update; the subsequent exact code head passed.
