@@ -23311,6 +23311,83 @@ example : ¬ Regulation35MeansTestTreatmentCompliant
     regulation35ComplainantMeansTest,
     regulation35ValidMeansTestTreatment]
 
+def regulation35ValidPractitionerAssignment :
+    Regulation35PractitionerAssignment :=
+  { caseIdentity := 3500
+    applicantIdentity := 3501
+    applicantRequestedPractitionerIdentity := some 3598
+    instructedPractitionerIdentity := some 3599
+    instructionMadeByLegalAidSouthAfrica := True
+    applicantHasRightToChoosePractitioner := False }
+
+example : Regulation35PractitionerAssignmentCompliant
+    regulation35ValidPractitionerAssignment := by
+  simp [Regulation35PractitionerAssignmentCompliant,
+    regulation35ValidPractitionerAssignment]
+
+/-- A request for a preferred practitioner does not create a legal
+right to have that practitioner instructed. -/
+example : ¬ Regulation35PractitionerAssignmentCompliant
+    { regulation35ValidPractitionerAssignment with
+      applicantHasRightToChoosePractitioner := True } := by
+  simp [Regulation35PractitionerAssignmentCompliant,
+    regulation35ValidPractitionerAssignment]
+
+/-- A practitioner instruction must be made by Legal Aid South Africa,
+not by the applicant's unilateral selection. -/
+example : ¬ Regulation35PractitionerAssignmentCompliant
+    { regulation35ValidPractitionerAssignment with
+      instructionMadeByLegalAidSouthAfrica := False } := by
+  simp [Regulation35PractitionerAssignmentCompliant,
+    regulation35ValidPractitionerAssignment]
+
+def regulation35ValidMeansTestDiscretion :
+    Regulation35MeansTestDiscretion :=
+  { caseIdentity := 3500
+    applicantIdentity := 3501
+    grossMonthlyIncomeExcess := 2000
+    netAssetsExcess := 50000
+    discretionExercised := True
+    fullySubsidizedLegalAidAuthorized := True }
+
+example : Regulation35MeansTestDiscretionCompliant
+    regulation35ValidMeansTestDiscretion := by
+  simp [Regulation35MeansTestDiscretionCompliant,
+    regulation35ValidMeansTestDiscretion]
+
+/-- The Regulation 30(1) discretionary fully-subsidised route cannot be
+used where gross monthly income exceeds the means test by more than R3,000. -/
+example : ¬ Regulation35MeansTestDiscretionCompliant
+    { regulation35ValidMeansTestDiscretion with
+      grossMonthlyIncomeExcess := 3001 } := by
+  simp [Regulation35MeansTestDiscretionCompliant,
+    regulation35ValidMeansTestDiscretion]
+
+/-- The Regulation 30(1) route cannot be used where net assets exceed
+the means test by more than R100,000. -/
+example : ¬ Regulation35MeansTestDiscretionCompliant
+    { regulation35ValidMeansTestDiscretion with
+      netAssetsExcess := 100001 } := by
+  simp [Regulation35MeansTestDiscretionCompliant,
+    regulation35ValidMeansTestDiscretion]
+
+/-- A fully subsidised grant under Regulation 30(1) must actually be
+authorised through Legal Aid South Africa's discretion. -/
+example : ¬ Regulation35MeansTestDiscretionCompliant
+    { regulation35ValidMeansTestDiscretion with
+      discretionExercised := False } := by
+  simp [Regulation35MeansTestDiscretionCompliant,
+    regulation35ValidMeansTestDiscretion]
+
+/-- Exceeding the means test within the Regulation 30(1) margins does
+not itself compel a fully subsidised grant. -/
+example : Regulation35MeansTestDiscretionCompliant
+    { regulation35ValidMeansTestDiscretion with
+      discretionExercised := False
+      fullySubsidizedLegalAidAuthorized := False } := by
+  simp [Regulation35MeansTestDiscretionCompliant,
+    regulation35ValidMeansTestDiscretion]
+
 example :
     Regulation36Compliant
       { priorRegulationsR1311Repealed := True
