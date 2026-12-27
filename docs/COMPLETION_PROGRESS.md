@@ -10093,3 +10093,9 @@ The underlying event's qualification as domestic violence is an explicit DVA-int
 ## Child-exposure verification correction — 27 December 2026
 
 The first integration build failed in concrete fixtures because the private `childExposureFixture` helper was not unfolded, leaving the actor-attribution match and record projections unreduced. The regression simplification lists now unfold the fixture explicitly in commit `c2062d4a0c7d827b4a1697c90646e7193612afd9`. Exact-head full CI 52172524641 is queued; acceptance remains pending.
+
+## DVA section 1 child exposure — integrated and CI-accepted — 27 December 2026
+
+The Act-only module is integrated into `DomesticViolenceActCore`; the executable reports three exposure modes. Exact-head full CI [52172524641](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52172524641) passed at code head `c2062d4a0c7d827b4a1697c90646e7193612afd9`, including whitespace validation, proof-hole scan, Lake resolution, full DVA-only Lean build and executable inventory. The accepted predicate uses the DVA's under-18 child definition, intentionality, see/hear/experience alternatives, same-complainant/respondent underlying event and direct/third-party actor attribution. The underlying event and third-party actor definitions remain explicit DVA-internal integration inputs for the later umbrella/definitions audit.
+
+Source records: `source/dva-section1-child-exposure-2026-12-27.md` and `source/b1-primary-source-reconciliation-section-1-child-exposure-2026-12-27.md`.
