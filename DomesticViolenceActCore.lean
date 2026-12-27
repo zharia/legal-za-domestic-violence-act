@@ -63,6 +63,23 @@ theorem act_only_core_reporting_liability_inventory :
     dvaReportingLiabilityKinds.length = 3 :=
   dva_reporting_immunity_covers_three_liability_kinds
 
+
+theorem act_only_core_s18b_issuing_department_inventory :
+    dvaSection18BIssuingDepartments.length = 5 :=
+  dva_s18b_has_five_issuing_departments
+
+theorem act_only_core_s18b_cabinet_consultation_inventory :
+    dvaSection18BCabinetConsultationPortfolios.length = 7 :=
+  dva_s18b_has_seven_cabinet_consultation_portfolios
+
+theorem act_only_core_s18b_office_consultation_inventory :
+    dvaSection18BOfficeConsultationRoles.length = 3 :=
+  dva_s18b_has_three_office_consultation_roles
+
+theorem act_only_core_s18b_required_content_inventory :
+    dvaSection18BRequiredContent.length = 8 :=
+  dva_s18b_has_eight_required_content_topics
+
 theorem act_only_core_s1_domestic_violence_form_inventory :
     dvaSection1DomesticViolenceForms.length = 16 :=
   dva_s1_domestic_violence_has_sixteen_forms
