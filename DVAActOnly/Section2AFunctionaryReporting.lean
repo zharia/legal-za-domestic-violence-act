@@ -15,7 +15,9 @@ def functionaryMedical (personIdentity : Nat) (qualification : Prop := True) :
     DVASection1FunctionaryDetailedEvidence :=
   { personIdentity := personIdentity
     route := .medicalPractitioner
-    medicalPractitionerRegisteredUnderReferencedAct := qualification
+    medicalPractitionerEvidence := some {
+      personIdentity := personIdentity
+      registeredAsMedicalPractitionerUnderReferencedAct := qualification }
     healthCarePersonnelEvidence := none
     socialWorkerQualifies := False
     publicHealthEstablishmentOfficialStatus := False
@@ -28,7 +30,7 @@ def functionarySocialWorker (personIdentity : Nat) :
     DVASection1FunctionaryDetailedEvidence :=
   { (functionaryMedical personIdentity) with
     route := .socialWorker
-    medicalPractitionerRegisteredUnderReferencedAct := False
+    medicalPractitionerEvidence := none
     socialWorkerQualifies := True }
 
 def functionaryDesignated (personIdentity : Nat)
@@ -36,7 +38,7 @@ def functionaryDesignated (personIdentity : Nat)
     DVASection1FunctionaryDetailedEvidence :=
   { (functionaryMedical personIdentity) with
     route := .additionalPersonDesignatedUnderSection2A1
-    medicalPractitionerRegisteredUnderReferencedAct := False
+    medicalPractitionerEvidence := none
     section2A1Designation := some designation }
 
 structure DVASection2AFunctionaryReportingFacts where
