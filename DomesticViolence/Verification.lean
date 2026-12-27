@@ -22698,6 +22698,166 @@ example :
         legalAidRegulations2017ApplyInsofarRelevant := True } := by
   simp [Regulation35Compliant]
 
+def regulation35InitialConsultationApplication :
+    Regulation35LegalAidApplication :=
+  { caseIdentity := 3500
+    applicantIdentity := 3501
+    purpose := .initialConsultation
+    domesticViolenceMatter := True
+    adviceOnRights := True
+    adviceOnProcedure := True
+    adviceOnProspects := True
+    claimOrDefenceGoodProspects := False
+    opposingPartyRepresentedByPractitionerOrIsPractitioner := False
+    applicantOver60 := False
+    applicantDisabled := False }
+
+def regulation35HearingApplicationByRepresentedOpposingParty :
+    Regulation35LegalAidApplication :=
+  { regulation35InitialConsultationApplication with
+    purpose := .courtHearingRepresentation
+    claimOrDefenceGoodProspects := True
+    opposingPartyRepresentedByPractitionerOrIsPractitioner := True }
+
+def regulation35HearingApplicationByOlderApplicant :
+    Regulation35LegalAidApplication :=
+  { regulation35HearingApplicationByRepresentedOpposingParty with
+    opposingPartyRepresentedByPractitionerOrIsPractitioner := False
+    applicantOver60 := True }
+
+def regulation35HearingApplicationByDisabledApplicant :
+    Regulation35LegalAidApplication :=
+  { regulation35HearingApplicationByRepresentedOpposingParty with
+    opposingPartyRepresentedByPractitionerOrIsPractitioner := False
+    applicantDisabled := True }
+
+example : Regulation35LegalAidApplicationLinked regulation35ValidCaseScope
+    regulation35InitialConsultationApplication := by
+  simp [Regulation35LegalAidApplicationLinked,
+    Regulation35CaseScopeCompliant, Regulation35PersonScopeCompliant,
+    regulation35ValidCaseScope, regulation35ComplainantPerson,
+    regulation35ChildWithDisabilityPerson,
+    regulation35InitialConsultationApplication]
+
+example : Regulation35LegalAidApplicationLinked regulation35ValidCaseScope
+    regulation35HearingApplicationByRepresentedOpposingParty := by
+  simp [Regulation35LegalAidApplicationLinked,
+    Regulation35CaseScopeCompliant, Regulation35PersonScopeCompliant,
+    regulation35ValidCaseScope, regulation35ComplainantPerson,
+    regulation35ChildWithDisabilityPerson,
+    regulation35HearingApplicationByRepresentedOpposingParty,
+    regulation35InitialConsultationApplication]
+
+example : Regulation35LegalAidApplicationLinked regulation35ValidCaseScope
+    regulation35HearingApplicationByOlderApplicant := by
+  simp [Regulation35LegalAidApplicationLinked,
+    Regulation35CaseScopeCompliant, Regulation35PersonScopeCompliant,
+    regulation35ValidCaseScope, regulation35ComplainantPerson,
+    regulation35ChildWithDisabilityPerson,
+    regulation35HearingApplicationByOlderApplicant,
+    regulation35HearingApplicationByRepresentedOpposingParty,
+    regulation35InitialConsultationApplication]
+
+example : Regulation35LegalAidApplicationLinked regulation35ValidCaseScope
+    regulation35HearingApplicationByDisabledApplicant := by
+  simp [Regulation35LegalAidApplicationLinked,
+    Regulation35CaseScopeCompliant, Regulation35PersonScopeCompliant,
+    regulation35ValidCaseScope, regulation35ComplainantPerson,
+    regulation35ChildWithDisabilityPerson,
+    regulation35HearingApplicationByDisabledApplicant,
+    regulation35HearingApplicationByRepresentedOpposingParty,
+    regulation35InitialConsultationApplication]
+
+/-- A hearing representation application fails without good prospects,
+even when the opposing party is represented. -/
+example : ¬ Regulation35LegalAidApplicationLinked regulation35ValidCaseScope
+    { regulation35HearingApplicationByRepresentedOpposingParty with
+      claimOrDefenceGoodProspects := False } := by
+  simp [Regulation35LegalAidApplicationLinked,
+    Regulation35CaseScopeCompliant, Regulation35PersonScopeCompliant,
+    regulation35ValidCaseScope, regulation35ComplainantPerson,
+    regulation35ChildWithDisabilityPerson,
+    regulation35HearingApplicationByRepresentedOpposingParty,
+    regulation35InitialConsultationApplication]
+
+/-- Neither an older nor disabled status can substitute for the good
+prospects condition in the hearing-representation route. -/
+example : ¬ Regulation35LegalAidApplicationLinked regulation35ValidCaseScope
+    { regulation35HearingApplicationByOlderApplicant with
+      claimOrDefenceGoodProspects := False } := by
+  simp [Regulation35LegalAidApplicationLinked,
+    Regulation35CaseScopeCompliant, Regulation35PersonScopeCompliant,
+    regulation35ValidCaseScope, regulation35ComplainantPerson,
+    regulation35ChildWithDisabilityPerson,
+    regulation35HearingApplicationByOlderApplicant,
+    regulation35HearingApplicationByRepresentedOpposingParty,
+    regulation35InitialConsultationApplication]
+
+/-- An initial consultation request must cover all three statutory
+advisory subjects. -/
+example : ¬ Regulation35LegalAidApplicationLinked regulation35ValidCaseScope
+    { regulation35InitialConsultationApplication with
+      adviceOnProcedure := False } := by
+  simp [Regulation35LegalAidApplicationLinked,
+    Regulation35CaseScopeCompliant, Regulation35PersonScopeCompliant,
+    regulation35ValidCaseScope, regulation35ComplainantPerson,
+    regulation35ChildWithDisabilityPerson,
+    regulation35InitialConsultationApplication]
+
+/-- A legal-aid application cannot be attached to another party's
+identity in the same case. -/
+example : ¬ Regulation35LegalAidApplicationLinked regulation35ValidCaseScope
+    { regulation35InitialConsultationApplication with
+      applicantIdentity := 3503 } := by
+  simp [Regulation35LegalAidApplicationLinked,
+    Regulation35CaseScopeCompliant, Regulation35PersonScopeCompliant,
+    regulation35ValidCaseScope, regulation35ComplainantPerson,
+    regulation35ChildWithDisabilityPerson,
+    regulation35InitialConsultationApplication]
+
+def regulation35ImportedRuleSourceFixture :
+    Regulation35ImportedRuleSourceEvidence :=
+  { originalInstrumentDocumentIdentity := 35745
+    originalInstrumentArtifactIdentity := 35746
+    originalInstrumentGazetteNumber := "41005"
+    originalInstrumentNoticeNumber := "R.745"
+    originalInstrumentPublicationDate := "2017-07-26"
+    originalInstrumentSourceLocator :=
+      "https://www.justice.gov.za/legislation/notices/2017/20170726-gg41005-r745-LegalAidActRegs.pdf"
+    originalInstrumentOriginRecorded := True
+    originalInstrumentAuthenticityAssessed := True
+    amendmentInstrumentDocumentIdentity := 35680
+    amendmentInstrumentArtifactIdentity := 35681
+    amendmentGazetteNumber := "44936"
+    amendmentNoticeNumber := "R.680"
+    amendmentPublicationDate := "2021-08-06"
+    amendmentSourceLocator :=
+      "https://legal-aid.co.za/wp-content/uploads/2021/08/gg44936_6August2021.pdf"
+    amendmentInstrumentOriginRecorded := True
+    amendmentInstrumentAuthenticityAssessed := True
+    regulation13_1Substituted := True
+    regulation13_2Substituted := True
+    currentTextConsolidated := True
+    currentTextAssessmentRecorded := True }
+
+example : Regulation35ImportedRuleSourceEvidenceCompliant
+    regulation35ImportedRuleSourceFixture := by
+  decide
+
+/-- A source packet cannot rely on the superseded original 2017
+wording for Regulation 13(2) while claiming to represent the amended rule. -/
+example : ¬ Regulation35ImportedRuleSourceEvidenceCompliant
+    { regulation35ImportedRuleSourceFixture with
+      regulation13_2Substituted := False } := by
+  decide
+
+/-- Both the original instrument and its amendment need distinct
+document and artifact identities. -/
+example : ¬ Regulation35ImportedRuleSourceEvidenceCompliant
+    { regulation35ImportedRuleSourceFixture with
+      amendmentInstrumentArtifactIdentity := 0 } := by
+  decide
+
 example :
     Regulation36Compliant
       { priorRegulationsR1311Repealed := True
