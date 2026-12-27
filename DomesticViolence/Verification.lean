@@ -20086,7 +20086,34 @@ def regulation26ValidFurtherWarrant : Regulation26FurtherWarrant :=
     protectionOrderCopyCertifiedIfHandDelivered := True
     policeSubmissionMode := .handDelivery
     complainantNotifiedElectronicallyOfSubmission := True
+    notificationStatesCertifiedFurtherWarrantSubmitted := True
+    notificationStatesProtectionOrderCopySubmitted := True
+    notificationIdentifiesChosenPoliceStation := True
     complainantNotificationOnDayOfIssue := True }
+
+/-- Regulation 26(4)(d) notification must say that the certified
+copy of the further warrant was submitted to the chosen station. -/
+example : ¬ Regulation26Compliant
+    { regulation26ValidFurtherWarrant with
+      notificationStatesCertifiedFurtherWarrantSubmitted := False } := by
+  simp [Regulation26Compliant, Regulation26Form34ContentCompliant,
+    regulation26ValidFurtherWarrant, regulation26ValidForm34Content]
+
+/-- The electronic notice must also identify submission of the protection
+order copy, not merely the further warrant. -/
+example : ¬ Regulation26Compliant
+    { regulation26ValidFurtherWarrant with
+      notificationStatesProtectionOrderCopySubmitted := False } := by
+  simp [Regulation26Compliant, Regulation26Form34ContentCompliant,
+    regulation26ValidFurtherWarrant, regulation26ValidForm34Content]
+
+/-- The notice must identify the complainant-chosen police station to
+which the two documents were submitted. -/
+example : ¬ Regulation26Compliant
+    { regulation26ValidFurtherWarrant with
+      notificationIdentifiesChosenPoliceStation := False } := by
+  simp [Regulation26Compliant, Regulation26Form34ContentCompliant,
+    regulation26ValidFurtherWarrant, regulation26ValidForm34Content]
 
 def regulation26ValidFurtherWarrantJoin : Regulation26FurtherWarrantJoin :=
   { warrant := regulation26ValidFurtherWarrant
@@ -20500,6 +20527,9 @@ example :
         protectionOrderCopyCertifiedIfHandDelivered := True
         policeSubmissionMode := .handDelivery
         complainantNotifiedElectronicallyOfSubmission := True
+        notificationStatesCertifiedFurtherWarrantSubmitted := True
+        notificationStatesProtectionOrderCopySubmitted := True
+        notificationIdentifiesChosenPoliceStation := True
         complainantNotificationOnDayOfIssue := True } := by
   simp [Regulation26Compliant, Regulation26Form34ContentCompliant,
     regulation26ValidForm34Content]
