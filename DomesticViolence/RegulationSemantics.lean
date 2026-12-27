@@ -4566,6 +4566,9 @@ structure Regulation35CivilLegalAidAssessment where
   applicantIdentity : Nat
   domesticViolenceMatter : Prop
   civilMatter : Prop
+  waitingPeriodApplied : Prop
+  civilProceedingInvolvesChild : Prop
+  childMatterPriorityApplied : Prop
   protectionOfChildBestInterests : Prop
   protectedChildIdentity : Option Nat
   goodProspectsOfSuccess : Prop
@@ -4581,6 +4584,11 @@ def Regulation35CivilLegalAidAssessmentCompliant
   0 < assessment.applicantIdentity ∧
   assessment.domesticViolenceMatter ∧
   assessment.civilMatter ∧
+  (assessment.waitingPeriodApplied ∧
+      assessment.civilProceedingInvolvesChild →
+    assessment.childMatterPriorityApplied) ∧
+  (assessment.civilProceedingInvolvesChild →
+    assessment.childMatterPriorityApplied ∨ ¬ assessment.waitingPeriodApplied) ∧
   assessment.goodProspectsOfSuccess ∧
   assessment.goodProspectsOfEnforcement ∧
   assessment.necessaryResourcesAvailable ∧
@@ -4610,7 +4618,9 @@ def Regulation35CivilLegalAidAssessmentLinked
   (assessment.protectionOfChildBestInterests →
     (∃ child, child ∈ scope.persons ∧
       child.personIdentity = assessment.protectedChildIdentity.getD 0 ∧
-      child.isChild))
+      child.isChild)) ∧
+  (assessment.civilProceedingInvolvesChild →
+    ∃ child, child ∈ scope.persons ∧ child.isChild)
 
 /-- General policy under Legal Aid Regulation 2, which remains
 relevant to the Regulation 35 incorporation where the DVA proceeding is a
