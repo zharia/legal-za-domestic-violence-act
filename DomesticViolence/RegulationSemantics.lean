@@ -4664,7 +4664,8 @@ def Regulation34WitnessAllowanceCompliant
   (event.courtOrderedNoAllowance →
     event.allowedAllowanceAmount = 0) ∧
   (event.courtOrderedOnlyPortion →
-    event.allowedAllowanceAmount < event.prescribedTariffAmount) ∧
+    (0 < event.allowedAllowanceAmount ∧
+     event.allowedAllowanceAmount < event.prescribedTariffAmount)) ∧
   (¬ event.courtOrderedNoAllowance →
     ¬ event.courtOrderedOnlyPortion →
       event.allowedAllowanceAmount = event.prescribedTariffAmount) ∧
