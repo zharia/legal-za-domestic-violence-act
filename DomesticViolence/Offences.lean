@@ -1,6 +1,7 @@
 import DomesticViolence.ProceedingsAndCosts
 import DomesticViolence.ProtectionOrders
 import DomesticViolence.Reporting
+import DomesticViolence.Section17ECSP
 
 namespace DomesticViolenceAct
 
@@ -333,18 +334,6 @@ theorem section17_2_witness_offence_projects_to_section5a
 
 /-- Section 17(3): the four alternative section 5B(11) provider/employee
 offence routes. -/
-inductive Section17ECSPFailure
-  | failureToProvideRequiredInformationInTime
-  | materiallyFalseAffidavitStatement
-  | failureToComplyWithRemovalOrDisablingOrder
-  | failureToNotifyRespondentWithin48Hours
-  deriving DecidableEq, Repr
-
-inductive Section17ECSPActor
-  | serviceProvider
-  | employee
-  deriving DecidableEq, Repr
-
 /-! ## Section 17(3) — enacted provider-offence cross-reference
 
 Act 14 of 2021 s 22, as printed in GG 45824 at p. 56, refers to
@@ -404,26 +393,6 @@ theorem section17_3_enacted_reference_has_four_paragraphs :
 theorem section5B_provider_offence_reference_has_four_paragraphs :
     section5BProviderOffenceReferences.length = 4 := by
   decide
-
-structure Section17ECSPOffenceFacts where
-  actor : Section17ECSPActor
-  failure : Section17ECSPFailure
-  requiredInformationNotProvidedWithinFiveDaysOrExtension : Prop
-  materiallyFalseStatementInSpecifiedAffidavit : Prop
-  removalOrDisablingOrderNotCompliedWith : Prop
-  respondentNotNotifiedWithin48Hours : Prop
-
-def Section17ECSPOffenceCommitted
-    (f : Section17ECSPOffenceFacts) : Prop :=
-  match f.failure with
-  | .failureToProvideRequiredInformationInTime =>
-      f.requiredInformationNotProvidedWithinFiveDaysOrExtension
-  | .materiallyFalseAffidavitStatement =>
-      f.materiallyFalseStatementInSpecifiedAffidavit
-  | .failureToComplyWithRemovalOrDisablingOrder =>
-      f.removalOrDisablingOrderNotCompliedWith
-  | .failureToNotifyRespondentWithin48Hours =>
-      f.respondentNotNotifiedWithin48Hours
 
 /-- Section 17(3) applies the s 5B(11)(a)-(d) offence routes only from
 commencement of the replacement section 17. Actor and failure class remain
