@@ -177,7 +177,7 @@ theorem close_relationship_route_requires_court_assessment_and_shared_residence
   simp [DomesticRelationshipEstablished, hr] at h
   exact h
 
-theorem close_relationship_route_requires_same_assessed_parties
+theorem domestic_relationship_close_assessment_requires_same_parties
     (e : DomesticRelationshipEvidence)
     (h : DomesticRelationshipEstablished e)
     (hr : e.route = .closeRelationshipAndSharedResidence) :
