@@ -43,6 +43,7 @@ def main : IO Unit := do
   IO.println s!"Section 1 externally cross-referenced weapon classes: {dvaSection1FCAWeaponClasses.length}"
   IO.println s!"Section 1 residual-behaviour natures: {dvaSection1ResidualBehaviourNatures.length}"
   IO.println s!"Section 1 unauthorised-entry premises: {dvaSection1UnauthorisedEntryPremisesKinds.length}"
+  IO.println "Section 1 child-exposure evidence: intentional event bound to same child and DVA event"
   IO.println s!"Section 1 child-exposure modes: {dvaSection1ChildExposureModes.length}"
   IO.println s!"Section 1 controlling-behaviour effects: {dvaSection1ControllingBehaviourEffects.length}"
   IO.println s!"Section 1 controlling-behaviour illustrations: {dvaSection1ControllingBehaviourIllustrations.length}"
