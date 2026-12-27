@@ -10207,3 +10207,12 @@ The DVA-only model preserves the opaque external section 1 cross-reference and t
 ## DVA section 1(1) electronic communications service — integrated, verification pending — 28 December 2026
 
 Added `DVAActOnly/ElectronicService.lean`. It preserves the wholly OR mainly alternatives, conveyance by any means, electronic communication as subject, conveyance over an electronic communication network, and the broadcasting-services exclusion. The singular "electronic communication network" is not silently harmonised with the plural defined term. The external broadcasting classification remains opaque. Core and executable integration are committed; exact-head CI is pending.
+
+
+## DVA section 1(1) electronic communications service — accepted — 28 December 2026
+
+The model preserves wholly OR mainly conveyance, by any means, of electronic communication over an electronic communication network, and excludes broadcasting services under an opaque external definition. The singular "electronic communication network" wording remains a separate audit point. Exact-head full CI [52180589278](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52180589278) passed at `2e52b8c06cc10d483a123207c5f2bfb40a733d1d`.
+
+## DVA section 1(1) electronic communications service provider — integrated, verification pending — 28 December 2026
+
+Added `DVAActOnly/ElectronicServiceProvider.lean`. It preserves entity OR person and separate licensed OR exempted Chapter 3 routes as opaque propositions. It consumes nested typed service facts that must satisfy the DVA's own electronic communications service definition. No external licensing content is imported. Exact-head CI is pending.
