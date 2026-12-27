@@ -66,3 +66,8 @@ Refined the negative test so it changes both the Commissioner's notification art
 ### Minute-resolution Regulation 29 verification accepted — 26 December 2026
 
 The minute-resolution Regulation 29 deadline, exact 1,440-minute boundary, one-minute-late rejection, pre-issue rejection, and issue → notification → both recipient services → ICMS capture ordering passed the pinned Lean build, proof-hole checks and executable model inventory at code head `8e1acc0aaa7af40ada84fadcbb307be5924a2124` in [CI run 52014752963](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52014752963). The subsequent isolated distinct-recipient-artifact regression is a later change and remains under exact-head verification.
+
+
+### Regulation 29 notification/return authenticity assessments — 27 December 2026
+
+The provenance predicate previously required source-origin assertions for the two recipient-specific notification artifacts and their two distinct service returns, but did not require separate authenticity assessments for those four records. Added four explicit authenticity-assessment propositions: station-commander notification, National Commissioner notification, station return and National Commissioner return. Each is independently required by `Regulation29NotificationSourceEvidenceLinked`. Four negative regressions reject omission of each assessment. This is a documentary-review requirement; it does not itself authenticate external records or prove that either recipient was actually served.
