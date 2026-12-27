@@ -2244,3 +2244,7 @@ The Form 35 source packet already identified four separate artifact roles: the c
 
 Added a negative regression that substitutes the protection-order artifact identity for the affidavit artifact in both the affidavit and police-receipt references; the source predicate rejects the collapsed packet. Existing paper/electronic bundle requirements, document identity joins, police-receipt provenance and party/breach identity continuity remain unchanged. The model checks documentary identity separation, not the truth of the underlying alleged breach. Code commit `33d9ab3467653242009620b9efa193bae3155c36`; verification commit `d18a917a297b97276d7cceb41fb9a32e35f843a2`. Exact-head CI pending.
 undefined
+
+### Regulation 26 relevant-information capture source origin — 27 December 2026
+
+The Regulation 26 source packet now records source-origin evidence separately for the repository capture of the further warrant and for the capture of the relevant information associated with that warrant. These are distinct operations with distinct operation records and artifact identities; a single repository-capture origin assertion cannot stand in for both. Added a negative regression that removes only the relevant-information capture's source-origin assertion. The identity, artifact/record matching, same-day sequence, and warrant/case/party/station joins remain unchanged. This records provenance of the evidence source; it does not prove that the repository operation occurred. Exact-head CI pending.
