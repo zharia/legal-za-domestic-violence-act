@@ -1,3 +1,9 @@
+## Latest DVA A5 increment — close-relationship court assessment identity — 27 December 2026
+
+The nested close-relationship judicial assessment is now bound to the exact parties whose relationship is being assessed. The domestic-relationship route requires the same complainant/respondent identities plus shared/formerly-shared residence; the related-person route requires the same complainant/related-person identities but no shared-residence condition. Positive fixtures and same-party boundaries were updated across s 1, s 4 respondent qualification, s 7 and s 9 consumers.
+
+Code head: `1aaf9401f9552405f61864eeb10ac6abccd18017`. Exact-head full CI [52156748150](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52156748150) is in progress. U-083 remains open for independent interpretation of the statutory close-relationship criteria; this change does not impose a cumulative-factor test.
+
 ## Latest DVA statutory increment — sections 1(2)(a)–(b) — 27 December 2026
 
 The DVA remains the primary legal subject. Legal Aid Regulations/Manual work is separately attributed external dependency work, not text of the DVA and not DVA completion progress.
