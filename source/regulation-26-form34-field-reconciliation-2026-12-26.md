@@ -19,7 +19,7 @@ Official instrument: https://www.justice.gov.za/legislation/notices/2023/2023041
 | Request for second/further warrant for complainant's protection | `warrantRequiredForComplainantProtectionRecorded`. |
 | Existing warrant executed and cancelled, or lost/destroyed | Typed `Regulation26ExistingWarrantDisposition`; Form 34 content must agree with the top-level Regulation 26 disposition. |
 | Circumstances of loss/destruction | Required only for `.lost` or `.destroyed`; not imposed for `.executedAndCancelled`. |
-| Deponent signature and date | Separate required propositions. |
+| Deponent identity, signature and date | The deponent is now a distinct identity field and must equal the complainant identity; signature and date remain separate required propositions. This enforces Form 34 Part A's “to be completed by complainant” instruction. |
 | Commissioner questions and recorded answers: understanding; objection to oath; oath binding on conscience | Separate question/answer propositions for all three Form 34 Part B checks. |
 | Commissioner's acknowledgement; deponent signature/thumb print/mark in commissioner's presence; sworn/affirmed place and date | Separate required propositions. |
 | Commissioner full names, designation, appointment area and business address | Separate required propositions. |
@@ -53,3 +53,7 @@ The Form 34 loss/destruction narrative is an implication, not an exclusive branc
 ### Exact-head CI acceptance — 26 December 2026
 
 The Form 34 field-level model, court/respondent identity joins and conditional loss/destruction rule passed the pinned Lean build and executable model inventory in [run 51998406451](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51998406451), code head `f8c45f10ae81a3c8a7843fc4ec0b34dea13df5f0`).
+
+### Form 34 deponent-to-complainant identity — 27 December 2026
+
+Form 34 Part A is expressly designated “To be completed by complainant”. The model now carries a positive `deponentIdentity` and requires it to equal the complainant identity in the affidavit. A negative regression rejects a different deponent even where all complainant particulars and the signature/date fields are otherwise complete. This is an identity-consistency check, not proof of the real-world signatory's identity or the truth of the affidavit.
