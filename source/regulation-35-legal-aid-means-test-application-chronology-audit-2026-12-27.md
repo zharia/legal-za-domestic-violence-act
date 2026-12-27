@@ -45,8 +45,13 @@ The existing current-schedule threshold, source-provenance and household/asset t
 
 ## Verification
 
-Semantics commit: `82dca20a9ab19e3b8927b251c91f7d0b3459f410`.  
+Semantics commits: `82dca20a9ab19e3b8927b251c91f7d0b3459f410` and corrective removal of the stale assessment-date Boolean `a32415de066bfdfc53419304e6260cec707c564c`.  
 Fixture commit: `11b449f39cb7b2d6c87245d000ecc6edb0764220`.  
 Regression commit: `ac242a0bd344e585cb5f61f13d625314718f4932`.
 
 Exact-head full CI is pending. Acceptance requires patch checks, proof-hole scan, pinned Lean build and executable model inventory.
+
+
+## Verification history
+
+The first semantics iteration retained one reference to the removed `assessmentOnOrAfterScheduleEffectiveDate` field. This caused the build to fail at RegulationSemantics line 5361 (Actions runs `52148347224`, `52148423058`, `52148462365`, `52148481995` and `52148523628`). The stale reference was removed in `a32415de066bfdfc53419304e6260cec707c564c`. The corrected exact-head run [52148682784](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52148682784) has passed patch checks, proof-hole scan and pinned Lean build; executable model inventory is still running. Acceptance remains pending until that inventory completes.
