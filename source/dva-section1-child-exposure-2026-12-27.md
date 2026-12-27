@@ -35,3 +35,8 @@ The first integration build failed in the concrete fixtures because the private 
 ## Verification acceptance
 
 The module is integrated into `DomesticViolenceActCore`; the executable reports three exposure modes. Exact-head full CI [52172524641](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52172524641) passed at code head `c2062d4a0c7d827b4a1697c90646e7193612afd9`, including whitespace validation, proof-hole scan, Lake resolution, full DVA-only Lean build and executable inventory.
+
+
+## Shared respondent-attribution refinement
+
+The DVA-only definitions module now exposes a reusable `DVASection1RespondentAttribution` type for direct respondent action or a third-party actor used by the respondent. Child exposure now consumes that shared type rather than a local duplicate. The third-party-actor qualification remains an opaque DVA-internal proposition pending its own formalisation. Commits: `01b08804e934c038a42a843f691453ca1834cfb5` and `980fa86922cedd4524fddfad9fbd2fefc223edd7`.
