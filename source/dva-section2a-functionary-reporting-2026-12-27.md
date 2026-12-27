@@ -69,3 +69,8 @@ Exact-head CI for the latest Section2A procedure/protection refinements remains 
 ## Exact-head verification accepted
 
 Exact-head full CI [52164865994](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52164865994) passed at code head `1a4d2b618bffed7dc7725abb150aeec3a2ad2b27`, including the section 2A trigger, prescribed report procedure, same-report/same-reporter link, section 2A(3) protection composition and executable inventory.
+
+
+## Integrated core verification accepted
+
+The section 2A(2) recipient and report-procedure model, full-compliance predicate and same-report/same-reporter link are included in the integrated exact-head CI [52165034871](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52165034871), which passed at `e29144daf1312693fd3c3c0854fe22560f8d901c`.
