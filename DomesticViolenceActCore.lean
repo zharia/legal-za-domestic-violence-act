@@ -6,6 +6,7 @@ import DVAActOnly.Relationships
 import DVAActOnly.DomesticViolenceForms
 import DVAActOnly.EconomicAbuse
 import DVAActOnly.SexualAbuse
+import DVAActOnly.EmotionalAbuse
 import DVAActOnly.AmendmentChronology
 import DVAActOnly.Schedule
 import DVAActOnly.Coverage
@@ -69,6 +70,14 @@ theorem act_only_core_reporting_liability_inventory :
 theorem act_only_core_s1_domestic_violence_form_inventory :
     dvaSection1DomesticViolenceForms.length = 16 :=
   dva_s1_domestic_violence_has_sixteen_forms
+
+theorem act_only_core_s1_emotional_abuse_example_inventory :
+    dvaSection1EmotionalAbuseIllustrativeExamples.length = 8 :=
+  dva_s1_emotional_abuse_has_eight_listed_examples
+
+theorem act_only_core_s1_emotional_abuse_conduct_kind_inventory :
+    dvaSection1EmotionalAbuseConductKinds.length = 6 :=
+  dva_s1_emotional_abuse_has_six_general_conduct_kinds
 
 theorem act_only_core_s1_sexual_abuse_effect_inventory :
     dvaSection1SexualAbuseEffects.length = 4 :=
