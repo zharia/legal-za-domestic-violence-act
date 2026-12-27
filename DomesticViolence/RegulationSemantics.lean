@@ -5520,6 +5520,8 @@ structure Regulation35ImportedRuleSourceEvidence where
   amendmentInstrumentAuthenticityAssessed : Prop
   regulation13_1Substituted : Prop
   regulation13_2Substituted : Prop
+  regulation30_2Reconciled : Prop
+  regulation30_2SourceLocator : String
   currentTextConsolidated : Prop
   currentTextAssessmentRecorded : Prop
 
@@ -5551,8 +5553,54 @@ def Regulation35ImportedRuleSourceEvidenceCompliant
   source.amendmentInstrumentAuthenticityAssessed ∧
   source.regulation13_1Substituted ∧
   source.regulation13_2Substituted ∧
+  source.regulation30_2Reconciled ∧
+  source.regulation30_2SourceLocator ≠ "" ∧
   source.currentTextConsolidated ∧
   source.currentTextAssessmentRecorded
+
+/-- Legal Aid Regulation 30(2) provides a separate exceptional/other
+circumstances route for a person who does not qualify under the specified
+Regulation 27 means-test provisions. The source's cross-reference to
+Regulations 3(1) and 10(1) is preserved as an assessed legal qualification,
+rather than silently resolved into an invented universal rule. -/
+structure Regulation35ExceptionalMeansTestDiscretion where
+  caseIdentity : Nat
+  applicantIdentity : Nat
+  doesNotQualifyUnderRegulation27_1_2 : Prop
+  subjectiveIndigenceAssessmentRecorded : Prop
+  subjectivelyJudgedIndigent : Prop
+  deservesSympatheticConsideration : Prop
+  exceptionalCircumstances : Prop
+  otherCircumstances : Prop
+  referencedQualificationInterpretationRecorded : Prop
+  otherwiseQualifiesUnderRegulation3_1And10_1 : Prop
+  applicationConsidered : Prop
+  legalAidGranted : Prop
+
+def Regulation35ExceptionalMeansTestDiscretionCompliant
+    (decision : Regulation35ExceptionalMeansTestDiscretion) : Prop :=
+  0 < decision.caseIdentity ∧
+  0 < decision.applicantIdentity ∧
+  (decision.applicationConsidered →
+    (decision.doesNotQualifyUnderRegulation27_1_2 ∧
+     decision.subjectiveIndigenceAssessmentRecorded ∧
+     decision.subjectivelyJudgedIndigent ∧
+     decision.deservesSympatheticConsideration ∧
+     (decision.exceptionalCircumstances ∨ decision.otherCircumstances) ∧
+     decision.referencedQualificationInterpretationRecorded ∧
+     decision.otherwiseQualifiesUnderRegulation3_1And10_1)) ∧
+  (decision.legalAidGranted → decision.applicationConsidered)
+
+def Regulation35ExceptionalMeansTestDiscretionLinked
+    (scope : Regulation35CaseScope)
+    (application : Regulation35LegalAidApplication)
+    (decision : Regulation35ExceptionalMeansTestDiscretion)
+    (source : Regulation35ImportedRuleSourceEvidence) : Prop :=
+  Regulation35LegalAidApplicationLinked scope application ∧
+  Regulation35ImportedRuleSourceEvidenceCompliant source ∧
+  Regulation35ExceptionalMeansTestDiscretionCompliant decision ∧
+  decision.caseIdentity = application.caseIdentity ∧
+  decision.applicantIdentity = application.applicantIdentity
 
 /-- Regulation 36 repeals R.1311/1999 while preserving prior acts that could
 have been done under a corresponding provision of the new regulations. -/
