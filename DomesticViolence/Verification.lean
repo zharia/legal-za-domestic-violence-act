@@ -22628,6 +22628,7 @@ example : ¬ Regulation34Compliant regulation34WitnessRuleNotApplied := by
 def regulation34WitnessAllowanceFull : Regulation34WitnessAllowanceEvent :=
   { caseIdentity := 3410
     proceedingIdentity := 3411
+    proceedingIsCivilMatter := True
     witnessIdentity := 3412
     claimantIdentity := 3412
     claimantKind := .witness
@@ -22684,6 +22685,14 @@ example : Regulation34WitnessAllowanceCompliant
     regulation34NecessaryCompanionAllowance := by
   simp [Regulation34WitnessAllowanceCompliant,
     regulation34NecessaryCompanionAllowance,
+    regulation34WitnessAllowanceFull]
+
+/-- The section 51bis civil-witness tariff is not silently applied
+to a proceeding classified as non-civil. -/
+example : ¬ Regulation34WitnessAllowanceCompliant
+    { regulation34WitnessAllowanceFull with
+      proceedingIsCivilMatter := False } := by
+  simp [Regulation34WitnessAllowanceCompliant,
     regulation34WitnessAllowanceFull]
 
 /-- A companion's allowance requires a necessity and statutory vulnerability
