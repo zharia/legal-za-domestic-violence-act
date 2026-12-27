@@ -84,10 +84,12 @@ theorem dva_s1_functionary_public_health_official_requires_office_and_employment
     (f : DVASection1FunctionaryDetailedEvidence)
     (hRoute : f.route = .publicHealthEstablishmentOfficial)
     (h : DVASection1FunctionaryDetailedQualifies f) :
-    f.publicHealthEstablishmentOfficialStatus ∧
-    f.employedByPublicHealthEstablishment := by
-  simp [DVASection1FunctionaryDetailedQualifies,DVASection1MedicalPractitionerQualifies,hRoute] at h
-  exact h
+    ∃ evidence,
+      f.publicHealthEstablishmentOfficialEvidence = some evidence ∧
+      evidence.personIdentity = f.personIdentity ∧
+      evidence.employedByPublicHealthEstablishmentUnderReferencedDefinition ∧
+      evidence.belongsToCategoryOrClassDesignatedByDirectorGeneralHealthAsFunctionaryUnderDVASection18BDirective := by
+  simpa [DVASection1FunctionaryDetailedQualifies,hRoute] using h
 
 theorem dva_s1_functionary_educator_uses_DVA_educator_definition
     (f : DVASection1FunctionaryDetailedEvidence)
@@ -130,31 +132,31 @@ private def functionaryFixture
 
 example : DVASection1FunctionaryDetailedQualifies
     (functionaryFixture .medicalPractitioner True False False False False False False) := by
-  simp [functionaryFixture,DVASection1FunctionaryDetailedQualifies,DVASection1MedicalPractitionerQualifies,DVASection1HealthCarePersonnelQualifies]
+  simp [functionaryFixture,DVASection1FunctionaryDetailedQualifies,DVASection1MedicalPractitionerQualifies,DVASection1HealthCarePersonnelQualifies,DVASection1PublicHealthEstablishmentOfficialQualifies]
 
 example : DVASection1FunctionaryDetailedQualifies
     (functionaryFixture .healthCarePersonnel False True True False False False False) := by
-  simp [functionaryFixture,DVASection1FunctionaryDetailedQualifies,DVASection1MedicalPractitionerQualifies,DVASection1HealthCarePersonnelQualifies]
+  simp [functionaryFixture,DVASection1FunctionaryDetailedQualifies,DVASection1MedicalPractitionerQualifies,DVASection1HealthCarePersonnelQualifies,DVASection1PublicHealthEstablishmentOfficialQualifies]
 
 example : ¬ DVASection1FunctionaryDetailedQualifies
     (functionaryFixture .healthCarePersonnel False True False False False False False) := by
-  simp [functionaryFixture,DVASection1FunctionaryDetailedQualifies,DVASection1MedicalPractitionerQualifies,DVASection1HealthCarePersonnelQualifies]
+  simp [functionaryFixture,DVASection1FunctionaryDetailedQualifies,DVASection1MedicalPractitionerQualifies,DVASection1HealthCarePersonnelQualifies,DVASection1PublicHealthEstablishmentOfficialQualifies]
 
 example : DVASection1FunctionaryDetailedQualifies
     (functionaryFixture .socialWorker False False False True False False False) := by
-  simp [functionaryFixture,DVASection1FunctionaryDetailedQualifies,DVASection1MedicalPractitionerQualifies,DVASection1HealthCarePersonnelQualifies]
+  simp [functionaryFixture,DVASection1FunctionaryDetailedQualifies,DVASection1MedicalPractitionerQualifies,DVASection1HealthCarePersonnelQualifies,DVASection1PublicHealthEstablishmentOfficialQualifies]
 
 example : DVASection1FunctionaryDetailedQualifies
     (functionaryFixture .publicHealthEstablishmentOfficial False False False False True True False) := by
-  simp [functionaryFixture,DVASection1FunctionaryDetailedQualifies,DVASection1MedicalPractitionerQualifies,DVASection1HealthCarePersonnelQualifies]
+  simp [functionaryFixture,DVASection1FunctionaryDetailedQualifies,DVASection1MedicalPractitionerQualifies,DVASection1HealthCarePersonnelQualifies,DVASection1PublicHealthEstablishmentOfficialQualifies]
 
 example : ¬ DVASection1FunctionaryDetailedQualifies
     (functionaryFixture .publicHealthEstablishmentOfficial False False False False True False False) := by
-  simp [functionaryFixture,DVASection1FunctionaryDetailedQualifies,DVASection1MedicalPractitionerQualifies,DVASection1HealthCarePersonnelQualifies]
+  simp [functionaryFixture,DVASection1FunctionaryDetailedQualifies,DVASection1MedicalPractitionerQualifies,DVASection1HealthCarePersonnelQualifies,DVASection1PublicHealthEstablishmentOfficialQualifies]
 
 example : DVASection1FunctionaryDetailedQualifies
     (functionaryFixture .careGiver False False False False False False True) := by
-  simp [functionaryFixture,DVASection1FunctionaryDetailedQualifies,DVASection1MedicalPractitionerQualifies,DVASection1HealthCarePersonnelQualifies]
+  simp [functionaryFixture,DVASection1FunctionaryDetailedQualifies,DVASection1MedicalPractitionerQualifies,DVASection1HealthCarePersonnelQualifies,DVASection1PublicHealthEstablishmentOfficialQualifies]
 
 example : DVASection1FunctionaryDetailedQualifies
     { personIdentity := 77
