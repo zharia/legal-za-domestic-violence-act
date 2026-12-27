@@ -36,7 +36,7 @@ def DVASection2BReportingTrigger
 
 def DVASection2BFailureOffence
     (f : DVASection2BFailureFacts) : Prop :=
-  f.section2AFunctionaryCircumstancesDoNotApply ∧
+  ¬ DVASection2AReportingCircumstancesApplyToReporter f.section2AFacts f.reporterIdentity ∧
     DVASection2BAdultReporter f ∧
     DVASection1ProtectedPersonQualifies f.protectedPersonEvidence ∧
     DVASection2BReportingTrigger f ∧
@@ -93,7 +93,17 @@ theorem dva_s2b_adult_threshold_is_inclusive
     18 ≤ f.reporterAgeInYears := h.2.1
 
 example : DVASection2BFailureOffence
-    { section2AFunctionaryCircumstancesDoNotApply := True
+    { reporterIdentity := 101
+      section2AFacts := {
+        reporterIdentity := 101
+        isFunctionaryUnderDVASection1 := False
+        informationObtainedInCourseOfDuties := False
+        protectedPersonMayBeComplainant := False
+        reasonableGroundsAfterEvaluationToBelieveOrSuspect := False
+        reportCompletedWithoutDelay := False
+        riskAssessmentConducted := False
+        furtherServicesProvided := False
+        referralMade := False }
       reporterAgeInYears := 18
       protectedPersonEvidence := .child 17
       knowsPersonIsOrHasBeenSubjectedToDomesticViolence := True
@@ -102,7 +112,7 @@ example : DVASection2BFailureOffence
       reportMadeToPermittedSection2B1Recipient := False
       reportMadeAsSoonAsPossible := False } := by
   simp [DVASection2BFailureOffence,DVASection2BAdultReporter,
-    DVASection2BReportingTrigger,DVASection2BReportingDutySatisfied]
+    DVASection2BReportingTrigger,DVASection2BReportingDutySatisfied,DVASection2AReportingCircumstancesApplyToReporter,DVASection2AReportingTrigger]
 
 example : ¬ DVASection2BFailureOffence
     { section2AFunctionaryCircumstancesDoNotApply := True
