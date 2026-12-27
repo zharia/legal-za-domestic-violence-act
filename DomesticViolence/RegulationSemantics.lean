@@ -2989,6 +2989,8 @@ structure Regulation27BreachSourceEvidence where
   warrantDocumentIdentityInWarrantRecord : Nat
   warrantArtifactIdentity : Nat
   warrantArtifactIdentityInPoliceBundle : Nat
+  policeReceiptDocumentIdentity : Nat
+  policeReceiptDocumentIdentityInRecord : Nat
   policeReceiptRecordIdentity : Nat
   policeReceiptArtifactIdentity : Nat
   policeReceiptArtifactIdentityInRecord : Nat
@@ -3047,16 +3049,19 @@ def Regulation27BreachSourceEvidenceLinked
   source.warrantDocumentIdentity = source.warrantDocumentIdentityInWarrantRecord ∧
   0 < source.warrantArtifactIdentity ∧
   source.warrantArtifactIdentity = source.warrantArtifactIdentityInPoliceBundle ∧
+  0 < source.policeReceiptDocumentIdentity ∧
+  source.policeReceiptDocumentIdentity =
+    source.policeReceiptDocumentIdentityInRecord ∧
   0 < source.policeReceiptRecordIdentity ∧
   0 < source.policeReceiptArtifactIdentity ∧
   source.policeReceiptArtifactIdentity =
     source.policeReceiptArtifactIdentityInRecord ∧
   source.affidavitDocumentIdentity ≠ source.protectionOrderDocumentIdentity ∧
   source.affidavitDocumentIdentity ≠ source.warrantDocumentIdentity ∧
-  source.affidavitDocumentIdentity ≠ source.policeReceiptRecordIdentity ∧
+  source.affidavitDocumentIdentity ≠ source.policeReceiptDocumentIdentity ∧
   source.protectionOrderDocumentIdentity ≠ source.warrantDocumentIdentity ∧
-  source.protectionOrderDocumentIdentity ≠ source.policeReceiptRecordIdentity ∧
-  source.warrantDocumentIdentity ≠ source.policeReceiptRecordIdentity ∧
+  source.protectionOrderDocumentIdentity ≠ source.policeReceiptDocumentIdentity ∧
+  source.warrantDocumentIdentity ≠ source.policeReceiptDocumentIdentity ∧
   0 < source.caseIdentity ∧
   source.caseIdentity = join.identityLink.caseIdentity ∧
   source.caseIdentity = source.caseIdentityInAffidavit ∧
