@@ -46,7 +46,7 @@ Negative coverage rejects:
 - an applicant who qualifies under the referenced means-test provisions;
 - absence of the subjective-indigence finding;
 - absence of both exceptional and other circumstances;
-- failure of the referenced qualification assessment; and
+- failure to record the interpretation of the referenced qualification; failure of the referenced qualification assessment; failure to record the source locator; failure to find that the applicant deserves sympathetic consideration; and
 - a grant without the application having been considered.
 
 ## Verification
@@ -56,3 +56,12 @@ Source-fixture commit: `ba3675edef8b7cb63c4fa5b61054e71fc84a238f`.
 Regression commit: `14aa84e7c0f22720ba9c3414ba88793720cea3d2`.
 
 Exact-head full CI, including pinned Lean build, proof-hole checks and executable model inventory, is pending. No acceptance is claimed until it passes.
+
+
+## Verification history
+
+The first semantics-only commit `31ec193952a6bc89f3269c61982ad3cac9f97e9b` failed the verification build because the existing imported-source fixture had not yet been extended with the new Regulation 30(2) source fields (Actions run `52145035270`). The fixture was updated in `ba3675edef8b7cb63c4fa5b61054e71fc84a238f`; exact-head full CI then passed, including executable model inventory, in [run 52145061062](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52145061062).
+
+The initial exceptional-route regressions passed exact-head full CI at `14aa84e7c0f22720ba9c3414ba88793720cea3d2`, [run 52145101998](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52145101998). The subsequent source-audit/README/crosswalk documentation head passed in [run 52145122512](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52145122512).
+
+A final regression extension adds explicit rejection of an absent source locator, missing recorded interpretation, and failure to deserve sympathetic consideration. Its exact-head full CI is pending at commit `5178d162fd4045552ced7c9fd02cb995e324f928`, run [52145397018](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52145397018). The complete increment is not yet marked accepted.
