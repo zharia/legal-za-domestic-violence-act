@@ -1,5 +1,11 @@
 
 
+### Regulation 35 — Legal Aid matter-type continuity acceptance — 27 December 2026
+
+The matter-type continuity refinement passed exact-head full CI at code head `3e98c5f0befd797f3388ca928565c3d4a4405890`, Actions run [52145716017](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52145716017). Patch checks, proof-hole scan, pinned Lean build and executable model inventory all passed. The initial semantics-only run [52145644371](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52145644371) failed because the positive application fixture had not yet been populated with the new classification field; the corrected fixture passed in [52145670862](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52145670862). A later documentation-only run [52145818173](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52145818173) failed before toolchain installation due to an HTTP 503 from the elan bootstrap endpoint; it is retained as an infrastructure failure and does not supersede the successful exact-head code run.
+
+
+
 ### Regulation 35 — Regulation 30(2) exact-head acceptance — 27 December 2026
 
 The exceptional/other-circumstances route, source reconciliation, and final source-locator/interpretation/sympathetic-consideration regressions passed exact-head full CI at code head `5178d162fd4045552ced7c9fd02cb995e324f928`, Actions run [52145397018](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52145397018). Patch checks, proof-hole scan, pinned Lean build and executable model inventory all passed. The formalisation increment is accepted; the interpretation of the Regulations 3(1)/10(1) cross-reference remains an explicit independent legal-review question.
