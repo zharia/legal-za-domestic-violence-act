@@ -159,4 +159,20 @@ theorem dva_s1_designated_person_requires_section2a1_designation
       designation.designationPublishedByNoticeInGazette := h
 
 
+
+example : ¬ DVASection1FunctionaryQualifies
+    (.additionalPersonDesignatedUnderSection2A1
+      { ministerDesignatesClassOrCategory := True
+        designationPublishedByNoticeInGazette := False }) := by
+  unfold DVASection1FunctionaryQualifies DVASection2A1DesignationValid
+  decide
+
+example : ¬ DVASection1FunctionaryQualifies
+    (.additionalPersonDesignatedUnderSection2A1
+      { ministerDesignatesClassOrCategory := False
+        designationPublishedByNoticeInGazette := True }) := by
+  unfold DVASection1FunctionaryQualifies DVASection2A1DesignationValid
+  decide
+
+
 end DomesticViolenceAct
