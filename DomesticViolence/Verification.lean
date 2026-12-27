@@ -40150,6 +40150,20 @@ example : Regulation27BreachSourceEvidenceLinked
     regulation27ValidForm35Content,
     regulation27ValidBreachReportJoin, regulation27ValidBreachSource]
 
+/-- Distinct legal documents and the police receipt cannot be
+collapsed into one artifact identity, even if every record is changed to
+agree with the substituted identity. -/
+example : ¬ Regulation27BreachSourceEvidenceLinked
+    regulation27ValidBreachReportJoin
+    { regulation27ValidBreachSource with
+      affidavitArtifactIdentity := 27004
+      affidavitArtifactIdentityInPoliceReceipt := 27004 } := by
+  simp [Regulation27BreachSourceEvidenceLinked,
+    Regulation27BreachReportJoinCompliant, Regulation27BreachIdentityLinked,
+    Regulation27Form35ContentCompliant, Regulation27Compliant,
+    regulation27ValidBreachReportJoin, regulation27ValidPaperBreach,
+    regulation27ValidForm35Content, regulation27ValidBreachSource]
+
 example : ¬ Regulation27BreachSourceEvidenceLinked
     regulation27ValidBreachReportJoin
     { regulation27ValidBreachSource with
