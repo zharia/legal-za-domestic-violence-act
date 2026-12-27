@@ -113,3 +113,7 @@ The Form 35 identity join now requires positive case, protection-order, warrant,
 ### Exact-head CI acceptance — 26 December 2026
 
 The Form 35 field-level content, identity joins and paper/electronic regressions passed the pinned Lean build and executable model inventory in [run 51998406451](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51998406451), code head `f8c45f10ae81a3c8a7843fc4ec0b34dea13df5f0`).
+
+### Form 35 deponent-to-complainant identity — 27 December 2026
+
+Form 35 Part A is expressly completed by the complainant. The typed content model now carries a distinct positive `deponentIdentity` and requires equality with `complainantIdentity`. The existing identity join also binds the content's deponent identity to the affidavit deponent identity already matched to the complainant and police receipt. A negative content regression rejects a substituted deponent. This is internal identity continuity, not external authentication of the person who signed.
