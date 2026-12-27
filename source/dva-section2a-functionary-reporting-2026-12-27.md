@@ -47,3 +47,8 @@ Regressions cover both positive routes, absence of Gazette notice and absence of
 ## Section 2A(1) designation routes
 
 The section 1 functionary evidence now enumerates the six DVA-defined classes and the additional-person route under s 2A(1). The designation record distinguishes (i) a person belonging to a class or category designated by the Minister and (ii) a person employed by a class or category of entities designated by the Minister. Both routes require ministerial designation and publication by notice in the Gazette. The designated-functionary regression now unfolds the designation-validity predicate explicitly; exact-head CI is pending.
+
+
+## Section 2A(2)(a) recipient and report-procedure detail
+
+DVASection2AReportRecipient is restricted to the two recipients stated by s 2A(2)(a)(ii): a social worker or a member of SAPS. DVASection2AReportProcedureFacts binds report identity and reporter identity to the functionary report and requires the prescribed form, reasons for belief/suspicion, prescribed manner and submission without delay. The actual prescribed form/manner remain opaque; no form or regulation is imported. DVASection2AFullCompliance composes the same-report/same-reporter link, the functionary trigger, the report-without-delay and risk-assessment duties, and the report-procedure conditions. Positive and negative fixtures cover both recipient classes, missing form/reasons, and mismatched report identity. Exact-head CI is pending after replacing the full-compliance fixture simplification with explicit computation.
