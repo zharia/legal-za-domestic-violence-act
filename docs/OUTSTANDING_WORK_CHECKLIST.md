@@ -1,3 +1,5 @@
+> **BINDING SCOPE NOTICE — 27 DECEMBER 2026:** This repository formalises only the South African Domestic Violence Act 116 of 1998 and the provisions of amending Acts that amend that Act. Nothing else is in scope. Regulations, prescribed forms, directives, Legal Aid rules/manuals, National Instructions, other statutes, case law, policy, guidance, commentary, inferred duties and best practices are excluded. The [DVA Scope Mandate](docs/DVA_SCOPE_MANDATE.md) controls over every inconsistent historical entry below. Legacy external-law work is not DVA progress and must be quarantined from the Act-only completion path.  
+>  
 ## Latest DVA statutory increment — sections 1(2)(a)–(b) — 27 December 2026
 
 The DVA remains the primary legal subject. Legal Aid Regulations/Manual work is separately attributed external dependency work, not text of the DVA and not DVA completion progress.
