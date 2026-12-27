@@ -1,8 +1,8 @@
-import DomesticViolence.Preamble
-import DomesticViolence.ActOnlyOffences
-import DomesticViolence.AmendmentChronology
-import DomesticViolence.Schedule
-import DomesticViolence.ActOnlyCoverage
+import DVAActOnlyPreamble
+import DVAActOnlyOffences
+import DVAActOnlyAmendmentChronology
+import DVAActOnlySchedule
+import DVAActOnlyCoverage
 
 /-!
 # Act-only core import boundary
