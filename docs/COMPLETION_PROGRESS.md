@@ -1,3 +1,13 @@
+## Act-only repository audit established — 27 December 2026
+
+Created `source/act-only-repository-audit-2026-12-27.md` after inspecting the live aggregate and representative source/model files. Confirmed that `DomesticViolence.lean` imports regulation semantics, delegated-instrument registers, National Instruction material, prescribed-form schemas, clerk/departmental directives, and Constitution/Criminal Procedure Act bail modules. `Sanctions.lean` is mixed and must be split rather than discarded. `Main.lean` currently reports external instruments and statutes as part of its inventory. The audit also identifies mixed DVA cross-reference definitions and the need to treat the Protection from Harassment Act condition in s 1(2)(a) as opaque, not as an external-law model.
+
+**Commit:** `c3ea525beaa63bf9264984af6f5a0c77a5867c22` (audit record). **Status:** partial static audit only; no Lean code has yet been isolated or removed, and no Act-only build has been verified. Next: establish a minimal Act-only import closure, split mixed modules, and correct the whole-Act inventory before resuming provision-level implementation.
+
+---
+
+> **ACT-ONLY EXECUTION STATUS — 27 DECEMBER 2026:** The sole deliverable is a faithful formalisation of Act 116 of 1998 and provisions of amending Acts that amend Act 116. All regulation, form, directive, Legal Aid, National Instruction, external-statute, case-law and policy work is excluded and is not DVA progress. The current task is to isolate the Act-only build/import path and quarantine mixed or external-only legacy modules before further provision work. Initial audit: [Act-only repository audit](source/act-only-repository-audit-2026-12-27.md). This is an active cleanup target, not a claim that isolation is complete.
+
 ## Repository execution mandate clarified — 27 December 2026
 
 Updated `AGENTS.md` with an explicit, binding execution mandate in response to the user's instruction to complete the DVA formalisation and document progress as work proceeds. The mandate requires substantive repository changes rather than status-only responses; keeps the Domestic Violence Act as the primary deliverable; freezes further expansion of Legal Aid Regulation 35 unless a specific DVA provision requires a narrowly scoped, documented dependency; prohibits task substitution and scope drift; requires contemporaneous source/code/test/documentation records, direct `main` commits and exact-head verification; and directs agents to continue through independent in-scope work rather than stop at a subtask report or ask the user to repeat an existing instruction.
