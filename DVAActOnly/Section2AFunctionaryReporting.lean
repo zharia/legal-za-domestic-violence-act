@@ -79,7 +79,8 @@ theorem dva_s2a_services_or_referral_are_not_mandatory_compliance_elements
 example : DVASection2AReportingTrigger
     { reporterIdentity := 77
       functionaryEvidence := .additionalPersonDesignatedUnderSection2A1 {
-        ministerDesignatesClassOrCategory := True
+        ministerDesignatesPersonOrCategory := True
+        designationRoute := .personBelongingToClassOrCategory
         designationPublishedByNoticeInGazette := True }
       informationObtainedInCourseOfDuties := True
       protectedPersonEvidence := .child 12
@@ -144,5 +145,62 @@ example : ¬ DVASection2AReportingTrigger
     DVASection1ProtectedPersonQualifies DVASection1Child
   decide
 
+
+example : DVASection2AReportingTrigger
+    { reporterIdentity := 78
+      functionaryEvidence := .additionalPersonDesignatedUnderSection2A1 {
+        ministerDesignatesPersonOrCategory := True
+        designationRoute := .personEmployedByClassOrCategoryOfEntities
+        designationPublishedByNoticeInGazette := True }
+      informationObtainedInCourseOfDuties := True
+      protectedPersonEvidence := .child 12
+      protectedPersonMayBeComplainant := True
+      reasonableGroundsAfterEvaluationToBelieveOrSuspect := True
+      reportCompletedWithoutDelay := False
+      riskAssessmentConducted := False
+      furtherServicesProvided := False
+      referralMade := False } := by
+  unfold DVASection2AReportingTrigger DVASection1FunctionaryQualifies
+    DVASection2A1DesignationValid DVASection1ProtectedPersonQualifies
+    DVASection1Child
+  decide
+
+example : ¬ DVASection2AReportingTrigger
+    { reporterIdentity := 79
+      functionaryEvidence := .additionalPersonDesignatedUnderSection2A1 {
+        ministerDesignatesPersonOrCategory := True
+        designationRoute := .personBelongingToClassOrCategory
+        designationPublishedByNoticeInGazette := False }
+      informationObtainedInCourseOfDuties := True
+      protectedPersonEvidence := .child 12
+      protectedPersonMayBeComplainant := True
+      reasonableGroundsAfterEvaluationToBelieveOrSuspect := True
+      reportCompletedWithoutDelay := False
+      riskAssessmentConducted := False
+      furtherServicesProvided := False
+      referralMade := False } := by
+  unfold DVASection2AReportingTrigger DVASection1FunctionaryQualifies
+    DVASection2A1DesignationValid DVASection1ProtectedPersonQualifies
+    DVASection1Child
+  decide
+
+example : ¬ DVASection2AReportingTrigger
+    { reporterIdentity := 80
+      functionaryEvidence := .additionalPersonDesignatedUnderSection2A1 {
+        ministerDesignatesPersonOrCategory := False
+        designationRoute := .personEmployedByClassOrCategoryOfEntities
+        designationPublishedByNoticeInGazette := True }
+      informationObtainedInCourseOfDuties := True
+      protectedPersonEvidence := .child 12
+      protectedPersonMayBeComplainant := True
+      reasonableGroundsAfterEvaluationToBelieveOrSuspect := True
+      reportCompletedWithoutDelay := False
+      riskAssessmentConducted := False
+      furtherServicesProvided := False
+      referralMade := False } := by
+  unfold DVASection2AReportingTrigger DVASection1FunctionaryQualifies
+    DVASection2A1DesignationValid DVASection1ProtectedPersonQualifies
+    DVASection1Child
+  decide
 
 end DomesticViolenceAct
