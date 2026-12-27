@@ -10012,3 +10012,10 @@ The module is imported into `DomesticViolenceActCore`; the executable inventory 
 The four-route Act-only model is integrated into `DomesticViolenceActCore`; the executable inventory reports four route kinds. Exact-head full CI [52169554951](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52169554951) passed at code head `a21c3121f38603a4dea10304d1a4625f4babb617`, including whitespace validation, proof-hole scan, Lake resolution, full DVA-only Lean build and executable inventory. The run covers threat routes (a)–(c), completed-act route (d), the physical-violence/property-damage OR alternatives, the common complainant-harm condition, and identity-linked DVA related-person qualification.
 
 Source records: `source/dva-section1-related-person-abuse-2026-12-27.md` and `source/b1-primary-source-reconciliation-section-1-related-person-abuse-2026-12-27.md`.
+
+
+## DVA section 1 spiritual abuse — Act-only module and core integration in progress — 27 December 2026
+
+Added `DVAActOnly/SpiritualAbuse.lean` with the three statutory alternatives and six freedom-interest classes. Paragraph (a) requires hatred advocacy because of the complainant's religious/spiritual beliefs AND incitement to cause harm to the complainant. Paragraph (b) requires prevention of exercise and at least one listed freedom interest, including external manifestation. Paragraph (c) requires manipulation of the complainant's convictions/beliefs to justify or rationalise abuse, without adding an actual-abuse condition not found in the definition. The actor is bound to the respondent identity. Positive/negative regressions cover each route and qualifier.
+
+The module is imported into `DomesticViolenceActCore`; the executable inventories report three routes and six freedom-interest classes. Exact-head workflows 52169900444, 52169918901 and 52169927201 are pending. Source records: `source/dva-section1-spiritual-abuse-2026-12-27.md` and `source/b1-primary-source-reconciliation-section-1-spiritual-abuse-2026-12-27.md`.
