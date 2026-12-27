@@ -1,4 +1,5 @@
 import DVAActOnly.Definitions
+import DVAActOnly.RespondentAttribution
 import DVAActOnly.DomesticViolenceForms
 
 namespace DomesticViolenceAct
@@ -43,7 +44,7 @@ structure DVASection1ResidualDomesticViolenceFacts where
 def DVASection1ResidualDomesticViolenceQualifies
     (f : DVASection1ResidualDomesticViolenceFacts) : Prop :=
   DVASection1RespondentAttributionQualifies
-      f.respondentIdentity f.actorIdentity f.actorAttribution ∧
+      f.respondentIdentity f.complainantIdentity f.actorIdentity f.actorAttribution ∧
     f.behaviourTowardsComplainant ∧
     f.isOtherBehaviourThanFormsAThroughI ∧
     (f.actualHarmToComplainant ∨
@@ -73,6 +74,19 @@ theorem dva_s1_residual_behaviour_requires_harm_or_reasonable_belief
       f.inspiresReasonableBeliefHarmMayBeCausedToComplainant :=
   h.2.2.2
 
+private def residualNoRelationshipEvidence (complainant actor : Nat) :
+    DVASection1DomesticRelationshipEvidence :=
+  { complainantIdentity := complainant
+    respondentIdentity := actor
+    route := .marriedUnderLawCustomOrReligion
+    marriedUnderLawCustomOrReligion := False
+    cohabitedInNatureOfMarriage := False
+    parentOrHadParentalResponsibility := False
+    familyRelatedByConsanguinityAffinityOrAdoption := False
+    engagedDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
+    closeRelationshipAssessment := none
+    sharedOrFormerlySharedResidence := False }
+
 example : DVASection1ResidualDomesticViolenceQualifies
     { respondentIdentity := 10
       actorIdentity := 10
@@ -89,7 +103,16 @@ example : DVASection1ResidualDomesticViolenceQualifies
 example : DVASection1ResidualDomesticViolenceQualifies
     { respondentIdentity := 10
       actorIdentity := 99
-      actorAttribution := .thirdPartyActorUsedByRespondent True
+      actorAttribution := .thirdPartyActorUsedByRespondent {
+        actorIdentity := 99
+        respondentIdentity := 10
+        complainantIdentity := 20
+        actorDomesticRelationshipEvidence := residualNoRelationshipEvidence 20 99
+        conspiredWithRespondent := False
+        procuredByRespondent := False
+        usedByRespondent := True
+        committedOrAllegedlyCommittedActOfDomesticViolenceAgainstComplainant := True
+        aidedOrAllegedlyAidedRespondentInActOfDomesticViolenceAgainstComplainant := False }
       complainantIdentity := 20
       behaviourNature := .threatening
       behaviourTowardsComplainant := True
@@ -97,7 +120,8 @@ example : DVASection1ResidualDomesticViolenceQualifies
       actualHarmToComplainant := False
       inspiresReasonableBeliefHarmMayBeCausedToComplainant := True } := by
   simp [DVASection1ResidualDomesticViolenceQualifies,
-    DVASection1RespondentAttributionQualifies]
+    DVASection1RespondentAttributionQualifies, DVASection1ThirdPartyActorQualifies,
+    DVASection1DomesticRelationshipEstablished,residualNoRelationshipEvidence]
 
 example : DVASection1ResidualDomesticViolenceQualifies
     { respondentIdentity := 10
