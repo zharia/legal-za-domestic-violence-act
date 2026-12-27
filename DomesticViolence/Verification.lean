@@ -39623,9 +39623,9 @@ example : Regulation25WarrantSourceEvidenceLinked
     regulation25ValidWarrantJoin regulation25ValidWarrantSource := by
   simp [Regulation25WarrantSourceEvidenceLinked,
     Regulation25WarrantJoinCompliant, Regulation25WarrantIdentityLinked,
-    Regulation25Compliant, regulation25ValidWarrantJoin,
-    regulation25ValidWarrantIssue, regulation25ValidWarrantSource,
-    regulation25ValidForm33Content]
+    Regulation25Compliant, Regulation25Form33ContentComplete,
+    regulation25ValidWarrantJoin, regulation25ValidWarrantIssue,
+    regulation25ValidWarrantSource, regulation25ValidForm33Content]
 
 /-- The applicant identity in the actual Form 33 content must agree
 with the complainant identity retained in the warrant source packet. -/
@@ -39948,7 +39948,8 @@ example : Regulation23To25WarrantContinuityCompliant
     Regulation23WarrantSourceEvidenceLinked,
     Regulation25WarrantSourceEvidenceLinked,
     Regulation25WarrantJoinCompliant, Regulation25WarrantIdentityLinked,
-    Regulation25Compliant, Regulation23OrderAndRouteCompliant, Regulation32Compliant,
+    Regulation25Compliant, Regulation25Form33ContentComplete,
+    Regulation23OrderAndRouteCompliant, Regulation32Compliant,
     Regulation32AuthorityCompliant, Regulation32ReturnCompliant,
     Regulation32ElectronicCompliant, Regulation32NonServiceCompliant,
     Regulation32AmendedDocumentCompliant,
