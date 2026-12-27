@@ -19982,6 +19982,8 @@ def regulation26ValidFurtherWarrant : Regulation26FurtherWarrant :=
     affidavitStatesWarrantRequiredForComplainantProtection := True
     affidavitRecordsExistingWarrantDisposition := True
     affidavitSubmittedToClerk := True
+    affidavitSubmittedByHand := True
+    affidavitSubmittedElectronically := False
     existingWarrantDisposition := .executedAndCancelled
     affidavitSubmissionMode := .handDelivery
     warrantUploadedAndCapturedOnRepositoryOnDayOfIssue := True
@@ -39758,12 +39760,31 @@ example : ¬ Regulation26Compliant regulation26NotCourtIssued := by
 def regulation26ElectronicSubmissionModes : Regulation26FurtherWarrant :=
   { regulation26ValidFurtherWarrant with
       affidavitSubmissionMode := .electronic
+      affidavitSubmittedByHand := False
+      affidavitSubmittedElectronically := True
       policeSubmissionMode := .electronic }
 
 example : Regulation26Compliant regulation26ElectronicSubmissionModes := by
   simp [Regulation26Compliant, Regulation26Form34ContentCompliant,
     regulation26ValidForm34Content, regulation26ElectronicSubmissionModes,
     regulation26ValidFurtherWarrant]
+
+/-- The declared hand-delivery mode cannot be satisfied by an
+electronic submission alone. -/
+example : ¬ Regulation26Compliant
+    { regulation26ValidFurtherWarrant with
+      affidavitSubmittedByHand := False
+      affidavitSubmittedElectronically := True } := by
+  simp [Regulation26Compliant, Regulation26Form34ContentCompliant,
+    regulation26ValidForm34Content, regulation26ValidFurtherWarrant]
+
+/-- The affidavit cannot be simultaneously classified as both hand and
+electronic submission under the single selected mode. -/
+example : ¬ Regulation26Compliant
+    { regulation26ValidFurtherWarrant with
+      affidavitSubmittedElectronically := True } := by
+  simp [Regulation26Compliant, Regulation26Form34ContentCompliant,
+    regulation26ValidForm34Content, regulation26ValidFurtherWarrant]
 
 def regulation26LostExistingWarrant : Regulation26FurtherWarrant :=
   { regulation26ValidFurtherWarrant with
