@@ -9557,3 +9557,8 @@ The application-receipt evidence regression set now also rejects a missing evide
 
 
 The corrected application-receipt chronology implementation passed exact-head full CI at `a32415de066bfdfc53419304e6260cec707c564c`, run [52148682784](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52148682784), including executable model inventory. The additional missing-evidence-identity and empty-source-locator regressions in `f065b5c7920ee7c342674800d63aff58782d1928` are undergoing exact-head full CI in [52149084350](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52149084350); final acceptance of the extended test set remains pending.
+
+
+### Regulation 35 — 2026 means-test application chronology acceptance — 27 December 2026
+
+The complete application-receipt chronology implementation and evidence regressions passed exact-head full CI at code head `f065b5c7920ee7c342674800d63aff58782d1928`, Actions run [52149084350](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52149084350). Patch checks, proof-hole scan, pinned Lean build and executable model inventory all passed. The subsequent audit/crosswalk documentation head passed in [52149178038](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52149178038). The 2026 means-test effective-date chronology increment is accepted.
