@@ -58,3 +58,8 @@ The minute-resolution Regulation 29 deadline, exact 1,440-minute boundary, one-m
 ### Regulation 29 notification/return authenticity assessments — 27 December 2026
 
 The provenance predicate previously required source-origin assertions for the two recipient-specific notification artifacts and their two distinct service returns, but did not require separate authenticity assessments for those four records. Added four explicit authenticity-assessment propositions: station-commander notification, National Commissioner notification, station return and National Commissioner return. Each is independently required by `Regulation29NotificationSourceEvidenceLinked`. Four negative regressions reject omission of each assessment. This is a documentary-review requirement; it does not itself authenticate external records or prove that either recipient was actually served.
+
+
+### Regulation 29 ICMS capture artifact provenance — 27 December 2026
+
+Added a positive ICMS capture artifact identity and a separately recorded artifact identity in the capture record to `Regulation29NotificationSourceEvidence`. The source-evidence predicate now requires both identities to be positive and equal, alongside the existing capture record identity, Form 37/final-order provenance, separate station-commander and National Commissioner notifications and returns, service-before-capture chronology, and the 24-hour notification bound. Added a negative regression for a capture-record/artifact mismatch. Exact-head CI pending.
