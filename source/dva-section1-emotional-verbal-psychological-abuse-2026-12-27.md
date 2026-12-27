@@ -2,7 +2,7 @@
 
 ## Statutory core
 
-The DVA definition requires conduct that is degrading, manipulating, threatening, offensive, intimidating or humiliating and that causes mental or psychological harm. These are the principal statutory conditions. The model does not require one of the listed illustrations to be present.
+The DVA definition requires conduct towards the complainant that is degrading, manipulating, threatening, offensive, intimidating or humiliating and that causes mental or psychological harm. These are the principal statutory conditions. The model does not require one of the listed illustrations to be present.
 
 ## Inclusive illustrations
 
@@ -17,7 +17,7 @@ The DVA introduces the examples with inclusive wording. DVAActOnly/EmotionalVerb
 7. threats against another person or their property concerning death, injury or damage; and
 8. threats of suicide or self-harm.
 
-The illustration predicate binds the subject to the same complainant identity. Where an example requires an additional condition (serious invasion, close vicinity, animal-welfare effect, non-consent, or specified threat), that condition is attached to the relevant constructor rather than applied indiscriminately to all examples.
+The illustration predicate binds the subject to the same complainant identity. The animal illustration distinguishes a household pet from another animal while requiring that the animal's welfare affects the complainant. Where an example requires an additional condition (serious invasion, close vicinity, animal-welfare effect, non-consent, or specified threat), that condition is attached to the relevant constructor rather than applied indiscriminately to all examples.
 
 ## Formalisation
 
@@ -39,3 +39,8 @@ The module, core import and executable inventory are under exact-head CI. No acc
 ## Qualification/evidence distinction
 
 A first version made an optional illustration's consistency a condition of legal qualification. That was too restrictive: the DVA's list is inclusive, and a defective optional annotation must not negate conduct that otherwise satisfies the principal definition. The model now separates DVASection1EmotionalAbuseQualifies from DVASection1EmotionalAbuseIllustrationConsistent and DVASection1EmotionalAbuseEvidenceWellFormed. A regression explicitly shows that the principal predicate remains true even when the optional illustration points to a different subject; the separate consistency predicate rejects that annotation.
+
+
+## Direction and animal classification refinement
+
+DVASection1EmotionalAbuseFacts now separately requires conduct towards the complainant and mental/psychological harm. The animal illustration has an explicit two-value classification (household pet / other animal) and retains the welfare-affects-complainant condition. The optional illustration remains a non-gating evidence annotation. Exact-head CI is running after theorem projection and concrete-fixture corrections.
