@@ -2827,3 +2827,8 @@ The Act-only provider model is integrated. It preserves entity/person and licens
 ### DVA emergency monetary relief — 28 December 2026
 
 The DVA-only definition is now integrated: paragraph (a) compensation and paragraph (b) maintenance are separate, with the seven named expense categories, timing/causation, specified maintenance beneficiaries and duty-of-care conditions. The external maintenance-proceedings reference remains opaque. This does not formalise the separate s 7(4) power. Exact-head CI is pending. See [traceability](docs/TRACEABILITY.md) and [completion progress](docs/COMPLETION_PROGRESS.md).
+
+
+### DVA emergency monetary relief and emotional abuse — 28 December 2026
+
+Emergency monetary relief is accepted in exact-head full CI [52182187910](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52182187910). The emotional, verbal or psychological abuse definition was audited and accepted in [52182373445](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52182373445). See [traceability](docs/TRACEABILITY.md) and [completion progress](docs/COMPLETION_PROGRESS.md).
