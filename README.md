@@ -2251,3 +2251,6 @@ The Regulation 26 source packet now records source-origin evidence separately fo
 
 
 **Provenance precision:** later refinements distinguish legal-document identity from digital packaging. Regulation 26 permits the same warrant artifact to be reused across destination operations while retaining distinct operation records; Regulation 27 requires separate legal-document identities but permits shared digital containers. This avoids imposing unsupported file-separation requirements.
+
+
+**Verification:** Regulation 26's corrected operation/artifact provenance passed full CI at `ce9c511a677c613d73bd666f99cfe72d460ea34d` (run 52053878021); Regulation 27's document-identity/shared-packaging boundary passed full CI at `cbb6b3b7a40de4d8041c01e95a013a55b3fc8a85` (run 52054009777).
