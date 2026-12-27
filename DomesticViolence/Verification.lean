@@ -24174,6 +24174,36 @@ example : Regulation35LegalAidContributionJoinCompliant
     regulation35PartialAidAssessment,
     regulation35LegalAidContributionEvent]
 
+/-- A contribution event cannot classify one matter as both civil and
+criminal. -/
+example : ¬ Regulation35LegalAidContributionJoinCompliant
+    { regulation35LegalAidContributionJoin with
+      contributionEvent := {
+        regulation35LegalAidContributionEvent with
+        matterIsCriminal := True
+      } } := by
+  simp [Regulation35LegalAidContributionJoinCompliant,
+    Regulation35PartialLegalAidAssessmentCompliant,
+    Regulation35LegalAidContributionEventCompliant,
+    regulation35LegalAidContributionJoin,
+    regulation35PartialAidAssessment,
+    regulation35LegalAidContributionEvent]
+
+/-- A contribution event must identify whether the matter is civil or
+criminal; an unclassified contribution stream is not accepted. -/
+example : ¬ Regulation35LegalAidContributionJoinCompliant
+    { regulation35LegalAidContributionJoin with
+      contributionEvent := {
+        regulation35LegalAidContributionEvent with
+        matterIsCivil := False
+      } } := by
+  simp [Regulation35LegalAidContributionJoinCompliant,
+    Regulation35PartialLegalAidAssessmentCompliant,
+    Regulation35LegalAidContributionEventCompliant,
+    regulation35LegalAidContributionJoin,
+    regulation35PartialAidAssessment,
+    regulation35LegalAidContributionEvent]
+
 /-- Finalisation of a civil matter is a statutory stopping event under
 amended Legal Aid Regulation 32(1)(d). -/
 example : Regulation35LegalAidContributionJoinCompliant
