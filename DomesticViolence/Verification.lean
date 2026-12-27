@@ -20081,6 +20081,14 @@ def regulation26ValidFurtherWarrantSource : Regulation26FurtherWarrantSourceEvid
     relevantInformationCaptureRecordIdentity := 26014
     policeSubmissionRecordIdentity := 26015
     complainantNotificationRecordIdentity := 26016
+    repositoryCaptureArtifactIdentity := 26021
+    repositoryCaptureArtifactIdentityInRecord := 26021
+    relevantInformationCaptureArtifactIdentity := 26022
+    relevantInformationCaptureArtifactIdentityInRecord := 26022
+    policeSubmissionArtifactIdentity := 26023
+    policeSubmissionArtifactIdentityInRecord := 26023
+    complainantNotificationArtifactIdentity := 26024
+    complainantNotificationArtifactIdentityInRecord := 26024
     issueDay := 20261224
     repositoryCaptureDay := 20261224
     relevantInformationCaptureDay := 20261224
@@ -20158,6 +20166,48 @@ example : ¬ Regulation26FurtherWarrantSourceEvidenceLinked
 example : ¬ Regulation26FurtherWarrantSourceEvidenceLinked
     regulation26ValidFurtherWarrantJoin
     { regulation26ValidFurtherWarrantSource with caseIdentity := 0 } := by
+  simp [Regulation26FurtherWarrantSourceEvidenceLinked,
+    Regulation26FurtherWarrantJoinCompliant,
+    Regulation26FurtherWarrantIdentityLinked, Regulation26Compliant,
+    Regulation26Form34ContentCompliant, regulation26ValidForm34Content,
+    regulation26ValidFurtherWarrantJoin, regulation26ValidFurtherWarrant,
+    regulation26ValidFurtherWarrantSource]
+
+/-- Each Regulation 26 operational record must identify the actual
+artifact captured, uploaded, submitted or notified; record IDs alone are
+not sufficient provenance. -/
+example : ¬ Regulation26FurtherWarrantSourceEvidenceLinked
+    regulation26ValidFurtherWarrantJoin
+    { regulation26ValidFurtherWarrantSource with
+      repositoryCaptureArtifactIdentityInRecord := 26999 } := by
+  simp [Regulation26FurtherWarrantSourceEvidenceLinked,
+    Regulation26FurtherWarrantJoinCompliant,
+    Regulation26FurtherWarrantIdentityLinked, Regulation26Compliant,
+    Regulation26Form34ContentCompliant, regulation26ValidForm34Content,
+    regulation26ValidFurtherWarrantJoin, regulation26ValidFurtherWarrant,
+    regulation26ValidFurtherWarrantSource]
+
+/-- The four operational artefacts are not interchangeable: the
+relevant-information capture cannot reuse the warrant-capture artefact. -/
+example : ¬ Regulation26FurtherWarrantSourceEvidenceLinked
+    regulation26ValidFurtherWarrantJoin
+    { regulation26ValidFurtherWarrantSource with
+      relevantInformationCaptureArtifactIdentity := 26021
+      relevantInformationCaptureArtifactIdentityInRecord := 26021 } := by
+  simp [Regulation26FurtherWarrantSourceEvidenceLinked,
+    Regulation26FurtherWarrantJoinCompliant,
+    Regulation26FurtherWarrantIdentityLinked, Regulation26Compliant,
+    Regulation26Form34ContentCompliant, regulation26ValidForm34Content,
+    regulation26ValidFurtherWarrantJoin, regulation26ValidFurtherWarrant,
+    regulation26ValidFurtherWarrantSource]
+
+/-- A missing complainant-notification artifact is rejected even when
+the notification record and notification-matches-submission flag exist. -/
+example : ¬ Regulation26FurtherWarrantSourceEvidenceLinked
+    regulation26ValidFurtherWarrantJoin
+    { regulation26ValidFurtherWarrantSource with
+      complainantNotificationArtifactIdentity := 0
+      complainantNotificationArtifactIdentityInRecord := 0 } := by
   simp [Regulation26FurtherWarrantSourceEvidenceLinked,
     Regulation26FurtherWarrantJoinCompliant,
     Regulation26FurtherWarrantIdentityLinked, Regulation26Compliant,
