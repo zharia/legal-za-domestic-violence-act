@@ -253,7 +253,7 @@ example : DVASection2ACompliant
       referralMade := False } := by
   unfold DVASection2ACompliant DVASection2AReportingTrigger
     DVASection1FunctionaryDetailedQualifies functionaryMedical functionarySocialWorker functionaryDesignated
-    DVASection1ProtectedPersonQualifies DVASection1ProtectedPersonQualifies
+    DVASection1ProtectedPersonQualifies
     DVASection1DisabilityQualifies
   decide
 
@@ -406,5 +406,20 @@ example : ¬ DVASection2AFullCompliance
   intro h
   have hMismatch : (601 : Nat) ≠ 602 := by decide
   exact hMismatch h.1.1
+
+
+example : ¬ DVASection2AReportingTrigger
+    { reporterIdentity := 999
+      functionaryEvidence := functionaryMedical 77
+      informationObtainedInCourseOfDuties := True
+      protectedPersonEvidence := .child 12
+      protectedPersonMayBeComplainant := True
+      reasonableGroundsAfterEvaluationToBelieveOrSuspect := True
+      reportCompletedWithoutDelay := False
+      riskAssessmentConducted := False
+      furtherServicesProvided := False
+      referralMade := False } := by
+  simp [DVASection2AReportingTrigger, DVASection1FunctionaryDetailedQualifies,
+    functionaryMedical, DVASection1ProtectedPersonQualifies, DVASection1Child]
 
 end DomesticViolenceAct
