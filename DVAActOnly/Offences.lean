@@ -1,4 +1,6 @@
 import DVAActOnly.Section17ECSP
+import DVAActOnly.Section5AWitness
+import DVAActOnly.Reporting
 
 namespace DomesticViolenceAct
 
@@ -218,34 +220,34 @@ instrument to define them.
 -/
 
 structure DVASection17Subsection2Facts where
-  section5A_subsection3_offenceEstablished : Prop
+  witnessFacts : DVASection5AWitnessOffenceFacts
 
 def DVASection17Subsection2OffenceCommitted
     (f : DVASection17Subsection2Facts) : Prop :=
-  f.section5A_subsection3_offenceEstablished
+  DVASection5AWitnessOffence f.witnessFacts
 
 def DVASection17Subsection2Penalty : DVASection17PenaltyText :=
   ⟨6,true,true,true⟩
 
 structure DVASection17Subsection4Facts where
-  section2B_subsection4_offenceEstablished : Prop
+  reportingFacts : DVASection2BFailureFacts
 
 def DVASection17Subsection4OffenceCommitted
     (f : DVASection17Subsection4Facts) : Prop :=
-  f.section2B_subsection4_offenceEstablished
+  DVASection2BFailureOffence f.reportingFacts
 
 def DVASection17Subsection4Penalty : DVASection17PenaltyText :=
   ⟨36,true,true,true⟩
 
-theorem dva_s17_2_requires_section5A_3_offence
-    (f : DVASection17Subsection2Facts)
-    (h : DVASection17Subsection2OffenceCommitted f) :
-    f.section5A_subsection3_offenceEstablished := h
+theorem dva_s17_2_is_exact_section5a_3_witness_offence
+    (f : DVASection17Subsection2Facts) :
+    DVASection17Subsection2OffenceCommitted f =
+      DVASection5AWitnessOffence f.witnessFacts := rfl
 
-theorem dva_s17_4_requires_section2B_4_offence
-    (f : DVASection17Subsection4Facts)
-    (h : DVASection17Subsection4OffenceCommitted f) :
-    f.section2B_subsection4_offenceEstablished := h
+theorem dva_s17_4_is_exact_section2b_4_failure_offence
+    (f : DVASection17Subsection4Facts) :
+    DVASection17Subsection4OffenceCommitted f =
+      DVASection2BFailureOffence f.reportingFacts := rfl
 
 theorem dva_s17_2_penalty_six_months :
     DVASection17Subsection2Penalty.maximumImprisonmentMonths = 6 := rfl
