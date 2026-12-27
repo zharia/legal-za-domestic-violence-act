@@ -48,3 +48,19 @@ Added DVAActOnly/Section5BProviderDuties.lean with four DVA-only offence predica
 DVAActOnly/Section17ECSP.lean now stores these four detailed fact records and selects the matching s 5B predicate according to the s 17(3) failure route. The existing actor distinction and actor-identity link remain; DVAActOnly/Offences.lean selects the s 17(3) penalty from the identity-linked service-provider/employee actor. The new module imports no external statute or regulation.
 
 The detailed provider-duty module's exact-head CI run 52160517712 passed. The integration run 52160565311 had completed the full Lean build and was executing the model inventory at the time this note was written. The later integration and core-inventory runs 52160541318, 52160569641 and 52160576523 were still pending.
+
+
+## Section 5B clause-to-model crosswalk
+
+| DVA provision | Condition modelled | Lean declaration |
+|---|---|---|
+| s 5B(2)–(3), engaged by s 17(3)(a) | Provider direction served; information furnished within five ordinary court days or within a valid extension (affidavit, inability to comply initially, and no more than five additional ordinary court days) | DVASection5BResponseFacts; DVASection5BExtensionValid; DVASection5BResponseDeadlineSatisfied; DVASection5BInformationResponseFailure |
+| s 5B(2), engaged by s 17(3)(b) | Affidavit furnished under s 5B(2) and statement false in a material respect | DVASection5BFalseAffidavitFacts; DVASection5BMateriallyFalseAffidavitOffence |
+| s 5B(6)(a), engaged by s 17(3)(c) | Removal/disabling order served and not complied with | DVASection5BRemovalOrderFacts; DVASection5BRemovalOrderFailure |
+| s 5B(7), engaged by s 17(3)(d) | Respondent electronically notified within 48 hours of information furnished, with the information, direction reference number and issuing court address | DVASection5BRespondentNotificationFacts; DVASection5BRespondentNotificationDutySatisfied; DVASection5BRespondentNotificationFailure |
+| s 5B(11)(a)–(d) | Four offence routes, mapped one-to-one to s 17(3)'s four failure classes | DVASection5B11Paragraph; Section17ECSPFailure; DVASection5B11Paragraph.failure; DVASection5B11Paragraph.OffenceCommitted |
+| s 17(3) | Provider or employee actor identity linked to the same provider, then actor-specific penalty selected | Section17ECSPActorIdentityLink; Section17ECSPOffenceActorRouteLink; DVASection17_3PenaltyForOffenceActor |
+
+## Verification correction and accepted code head
+
+The first integration build failed because Lean cannot branch on an arbitrary Prop using an if-expression without Decidable. The response-deadline rule was rewritten as a disjunction of extension-granted and no-extension cases. No axiom, sorry or admit was introduced. Exact-head workflow 52160709868 passed at f4e0784b759ca2b4eeb223e94bcf7af19072f04b. Additional regressions for a valid five-day extension, invalid six-day extension and exact 48-hour notification boundary passed exact-head workflow 52160737899 at 52fbabc65dac223122ebf98f4fef9b4f2ffc10f9. The subsequent documentation update is not part of the code proof, but its own CI is queued.
