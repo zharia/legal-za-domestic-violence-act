@@ -334,7 +334,13 @@ theorem dva_s1_harassment_requires_unreasonable_paragraph_a_conduct
       .followingWatchingStalkingPursuingAccosting ∨
       f.mechanism = .loiteringNearRelevantPlace) :
     f.paragraphAConductIsUnreasonable := by
-  cases f.mechanism <;> simp_all [DVASection1HarassmentQualifiesUnder]
+  rcases hRoute with hFollowing | hLoitering
+  · rw [hFollowing] at h
+    simp [DVASection1HarassmentQualifiesUnder] at h
+    exact h.2.1
+  · rw [hLoitering] at h
+    simp [DVASection1HarassmentQualifiesUnder] at h
+    exact h.2.2.1
 
 theorem dva_s1_harassment_paragraph_b_does_not_require_conversation_or_information
     (f : DVASection1HarassmentFacts)
