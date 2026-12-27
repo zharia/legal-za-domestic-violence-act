@@ -1,3 +1,7 @@
+> **ACT-ONLY SUPERSESSION NOTICE — 27 DECEMBER 2026:** This specification is governed by `docs/DVA_SCOPE_MANDATE.md`. Any later paragraph in this historical specification that calls for regulations, forms, directives, National Instructions, proclamations, external statutes or case law is superseded and is not an acceptance criterion. The target is exclusively Act 116 of 1998 and the provisions of amending Acts that amend Act 116. The current execution sequence is: (1) isolate an Act-only Lean import/build path, (2) reconcile the permitted Act/amending-Act text, (3) complete provision-level DVA semantics and Schedule coverage, and (4) verify traceability and exact-head CI. The legacy A–F plan and its C/D/E tracks must not be followed.
+
+---
+
 > **ABSOLUTE SCOPE OVERRIDE — 27 DECEMBER 2026:** This specification is subordinate to [the binding DVA Scope Mandate](DVA_SCOPE_MANDATE.md). The only permitted legal subject is the text of South Africa's Domestic Violence Act 116 of 1998 and the provisions of amending Acts that amend that Act. Regulations, forms, directives, Legal Aid rules/manuals, National Instructions, other statutes, case law, policy, guidance, commentary and inferred obligations are excluded. Any contrary workstream or acceptance criterion below is superseded and must be removed or quarantined. No external source may be used to supply substantive DVA propositions. Where permitted text does not establish a fact, record it as unresolved.
 
 ---
@@ -6,7 +10,7 @@
 
 **Status:** Authoritative work specification; implementation not yet complete  
 **Scope:** Review, audit, correct, complete and document the repository's statutory source corpus, ontology and Lean 4 formalisation  
-**Target:** South African Domestic Violence Act 116 of 1998, as amended, together with regulations and instruments that form part of, or are necessary to understand, its operation  
+**Target:** South African Domestic Violence Act 116 of 1998 and provisions of amending Acts that amend Act 116; no other legal material  
 **Repository baseline audited:** main at 25b1c8d38193cabd557ded7a1305af917abaede4 (19 December 2026)  
 **Governing principle:** Legal coverage is not established by an inventory entry, a descriptive rule catalogue, a successful build, or a theorem that merely proves a placeholder. Completion requires traceable, source-grounded semantics and an explicit account of what remains outside the model.
 
