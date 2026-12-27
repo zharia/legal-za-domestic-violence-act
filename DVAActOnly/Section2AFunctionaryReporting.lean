@@ -334,11 +334,10 @@ example : DVASection2AFullCompliance
         reasonsForBeliefOrSuspicionSetOut := True
         submittedInPrescribedManner := True
         submittedWithoutDelay := True } } := by
-  unfold DVASection2AFullCompliance DVASection2AReportingComplianceLinked
-    DVASection2AReportingTrigger DVASection2ACompliant
-    DVASection2AReportProcedureCompliant DVASection1FunctionaryQualifies
-    DVASection1ProtectedPersonQualifies DVASection1Child
-  decide
+  simp [DVASection2AFullCompliance,DVASection2AReportingComplianceLinked,
+    DVASection2AReportingTrigger,DVASection2ACompliant,
+    DVASection2AReportProcedureCompliant,DVASection1FunctionaryQualifies,
+    DVASection1ProtectedPersonQualifies,DVASection1Child]
 
 example : ¬ DVASection2AFullCompliance
     { reportingFacts := {
