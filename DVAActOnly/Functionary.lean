@@ -2,6 +2,7 @@ import DVAActOnly.Definitions
 import DVAActOnly.Educator
 import DVAActOnly.HealthCarePersonnel
 import DVAActOnly.MedicalPractitioner
+import DVAActOnly.PublicHealthEstablishmentOfficial
 import DVAActOnly.Section18BDirectives
 
 namespace DomesticViolenceAct
@@ -40,8 +41,7 @@ structure DVASection1FunctionaryDetailedEvidence where
   medicalPractitionerEvidence : Option DVASection1MedicalPractitionerFacts
   healthCarePersonnelEvidence : Option DVASection1HealthCarePersonnelFacts
   socialWorkerQualifies : Prop
-  publicHealthEstablishmentOfficialStatus : Prop
-  employedByPublicHealthEstablishment : Prop
+  publicHealthEstablishmentOfficialEvidence : Option DVASection1PublicHealthEstablishmentOfficialFacts
   educatorEvidence : Option DVASection1EducatorFacts
   careGiverQualifies : Prop
   section2A1Designation : Option DVASection2A1DesignationFacts
@@ -59,8 +59,9 @@ def DVASection1FunctionaryDetailedQualifies
         DVASection1HealthCarePersonnelQualifies evidence
   | .socialWorker => f.socialWorkerQualifies
   | .publicHealthEstablishmentOfficial =>
-      f.publicHealthEstablishmentOfficialStatus ∧
-      f.employedByPublicHealthEstablishment
+      ∃ evidence, f.publicHealthEstablishmentOfficialEvidence = some evidence ∧
+        evidence.personIdentity = f.personIdentity ∧
+        DVASection1PublicHealthEstablishmentOfficialQualifies evidence
   | .educator =>
       ∃ educator, f.educatorEvidence = some educator ∧
         educator.personIdentity = f.personIdentity ∧
@@ -119,8 +120,10 @@ private def functionaryFixture
       qualifiesUnderReferencedDefinition := health
       belongsToCategoryOrClassDesignatedAsFunctionaryUnderDVASection18BDirective := healthDesignated }
     socialWorkerQualifies := socialWorker
-    publicHealthEstablishmentOfficialStatus := official
-    employedByPublicHealthEstablishment := employed
+    publicHealthEstablishmentOfficialEvidence := some {
+      personIdentity := 77
+      employedByPublicHealthEstablishmentUnderReferencedDefinition := employed
+      belongsToCategoryOrClassDesignatedByDirectorGeneralHealthAsFunctionaryUnderDVASection18BDirective := official }
     educatorEvidence := none
     careGiverQualifies := careGiver
     section2A1Designation := none }
@@ -159,8 +162,7 @@ example : DVASection1FunctionaryDetailedQualifies
       medicalPractitionerEvidence := none
       healthCarePersonnelEvidence := none
       socialWorkerQualifies := False
-      publicHealthEstablishmentOfficialStatus := False
-      employedByPublicHealthEstablishment := False
+      publicHealthEstablishmentOfficialEvidence := none
       educatorEvidence := none
       careGiverQualifies := False
       section2A1Designation := some {
