@@ -54,8 +54,18 @@ Complete the DVA-internal offence predicates referenced by s 17(2), s 17(3) and 
 | s 17(3) | Four s 5B(11)(a)–(d) routes; provider/employee actor distinction and different penalty maxima | Section17ECSPFailure; Section17ECSPActor; DVASection17_3PenaltyForActor |
 | s 17(4) | Offence cross-reference to s 2B(4); maximum imprisonment three years, fine or both | DVASection17Subsection4OffenceCommitted; DVASection17Subsection4Penalty |
 
-The section 17(2) and s 17(4) offence references are intentionally opaque inputs in this module until their underlying DVA provisions are completed. They are not external-law dependencies. Their predicates must be replaced by composition with the eventual Act-only s 5A(3) and s 2B(4) models.
+The section 17(2) and s 17(4) offence references are now composed with Act-only models of the underlying DVA provisions: DVAActOnly.Section5AWitness models the subpoena-or-warning gateway and four s 5A(3) failure routes; DVAActOnly.Reporting models the residual adult route, the three epistemic alternatives, the permitted s 2B(1) recipient, the timing duty and the s 2B(4) failure offence. The cross-reference remains wholly within the DVA. Prescribed form/manner details and external professional definitions are not imported.
 
 ## Current module location and verification
 
 The accepted isolated build library is DVAActOnly (root module DVAActOnly.lean; provision modules under DVAActOnly/). DomesticViolenceActCore imports DVAActOnly.Preamble, DVAActOnly.Offences, DVAActOnly.AmendmentChronology, DVAActOnly.Schedule and DVAActOnly.Coverage. The old DomesticViolence.WholeAct catalogue is not in this import closure. Exact-head workflow 52159418352 passed for core imports at commit 232fe9b4badb7e1c4fb9cd46b52eecfc8fdf4eec. The later paragraph predicate and version-inventory increments are under exact-head CI runs 52159530296, 52159553892 and 52159558992; their acceptance remains pending until those runs complete.
+
+
+## DVA-internal offence composition — 27 December 2026
+
+- s 17(2) now composes directly with DVAActOnly.Section5AWitness.DVASection5AWitnessOffence. The offence requires either a person subpoenaed under s 5A(1) or warned by the court under s 5A(2), plus at least one of the four enumerated s 5A(3) failures. The six-month/fine/both penalty remains in the s 17(2) penalty model.
+- s 17(4) now composes directly with DVAActOnly.Reporting.DVASection2BFailureOffence. The offence requires the residual route (s 2A circumstances do not apply), an adult reporter (18+ under the DVA child-age boundary), a protected person within the DVA classes, one of the three express epistemic bases (knows, believes, reasonably suspects), and failure to comply with the s 2B(1) recipient/timing duty. The three-year/fine/both penalty remains in s 17(4).
+- s 2B(2) prescribed form/manner and reasons are deliberately not included as elements of the s 2B(4) offence, which attaches to failure to comply with subsection (1). Their prescribed details are outside scope.
+- Positive and negative regressions include the age-18 boundary, age-17 rejection, absent epistemic trigger, timely report to a permitted recipient, and the s 5A process/failure gateways.
+
+Exact-head CI for the latest integrated changes is pending; no success is claimed until the active DVA-only build and executable inventory pass.
