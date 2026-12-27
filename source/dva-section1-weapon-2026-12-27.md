@@ -26,3 +26,8 @@ No Firearms Control Act content is formalised. The DVA's reference remains opaqu
 ## Verification
 
 Core integration and executable inventory are committed. Exact-head full CI is pending; no acceptance claim is made until the complete DVA-only Lean build and executable inventory pass.
+
+
+## Verification acceptance
+
+The module is integrated into `DomesticViolenceActCore`; the executable reports seven weapon classes and six paragraph (a) externally referenced classes. Exact-head full CI [52175429146](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52175429146) passed at code head `4a6e61105711c905d1f0cfe56649d29336325498`, including whitespace validation, proof-hole scan, Lake resolution, full DVA-only Lean build and executable inventory.
