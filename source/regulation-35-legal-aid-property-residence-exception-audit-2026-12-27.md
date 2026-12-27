@@ -34,4 +34,6 @@ Semantics commit: `fc95c4cad73c91ae66f1cc18ff65af61bbb266ec`.
 Fixture commits: `4d47f45e5279c59ea808ef922af58ea41652c0d2` and `06e072735900c0ffcb2cd8a94eef3d3cd102794c`.  
 Regression commits: `1342ba2516d7e6a9f5f0c5184aaedf485046692d` and `9273ae4c5d869382b27da43da8e23f161363f7be`.
 
-Exact-head full CI is pending. Acceptance requires patch checks, proof-hole scan, pinned Lean build and executable model inventory.
+The first semantics-only iteration failed because the existing means-test fixture lacked the new residence-exception decision fields (Actions run `52147451962`). The fixture was updated in `4d47f45e5279c59ea808ef922af58ea41652c0d2`; exact-head full CI then passed in [run 52147497452](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52147497452). The initial positive/negative exception regressions passed in [run 52147544423](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52147544423).
+
+The ordinary-residence positive and non-resident/no-exception negative regressions were added in `06e072735900c0ffcb2cd8a94eef3d3cd102794c` and `9273ae4c5d869382b27da43da8e23f161363f7be`. Their exact-head full CI is pending in [run 52147875043](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52147875043), which includes the updated source audit and crosswalk. Final acceptance awaits successful executable model inventory.
