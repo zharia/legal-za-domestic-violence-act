@@ -3,7 +3,7 @@ import DVAActOnly.DomesticViolenceForms
 namespace DomesticViolenceAct
 
 /-!
-# DVA section 1: emotional, verbal and psychological abuse
+# DVA section 1(1): emotional, verbal or psychological abuse
 
 The principal definition requires degrading, manipulating, threatening,
 offensive, intimidating or humiliating conduct that causes mental or
@@ -199,6 +199,14 @@ example : ¬ DVASection1EmotionalAbuseQualifies
       conductKind := .degrading
       conductTowardsComplainant := True
       causesMentalOrPsychologicalHarm := False
+      illustrativeEvidence := none } := by
+  simp [DVASection1EmotionalAbuseQualifies]
+
+example : ¬ DVASection1EmotionalAbuseQualifies
+    { complainantIdentity := 1
+      conductKind := .manipulating
+      conductTowardsComplainant := False
+      causesMentalOrPsychologicalHarm := True
       illustrativeEvidence := none } := by
   simp [DVASection1EmotionalAbuseQualifies]
 
