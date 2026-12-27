@@ -108,4 +108,42 @@ example : ¬ DVASection1ProtectedPersonQualifies
   simp [DVASection1ProtectedPersonQualifies,DVASection1DisabilityQualifies]
 
 
+
+/-! Section 1: statutory functionary classes. Qualification under each
+external professional or public-service definition is retained as an opaque
+input; the DVA's own list and s 2A(1) designation route are explicit. -/
+
+inductive DVASection1FunctionaryEvidence
+  | medicalPractitioner (qualification : Prop)
+  | healthCarePersonnel (qualification : Prop)
+  | socialWorker (qualification : Prop)
+  | publicHealthEstablishmentOfficial (qualification : Prop)
+  | educator (qualification : Prop)
+  | careGiver (qualification : Prop)
+  | additionalPersonDesignatedUnderSection2A1 (designation : Prop)
+
+def DVASection1FunctionaryQualifies :
+    DVASection1FunctionaryEvidence → Prop
+  | .medicalPractitioner qualification => qualification
+  | .healthCarePersonnel qualification => qualification
+  | .socialWorker qualification => qualification
+  | .publicHealthEstablishmentOfficial qualification => qualification
+  | .educator qualification => qualification
+  | .careGiver qualification => qualification
+  | .additionalPersonDesignatedUnderSection2A1 designation => designation
+
+def dvaSection1FunctionaryClasses : List String :=
+  ["medical practitioner","health care personnel","social worker",
+   "public health establishment official","educator","care giver",
+   "additional person designated under s 2A(1)"]
+
+theorem dva_s1_functionary_has_seven_statutory_routes :
+    dvaSection1FunctionaryClasses.length = 7 := by decide
+
+theorem dva_s1_designated_person_requires_section2a1_designation
+    (designation : Prop) :
+    DVASection1FunctionaryQualifies
+      (.additionalPersonDesignatedUnderSection2A1 designation) = designation := rfl
+
+
 end DomesticViolenceAct
