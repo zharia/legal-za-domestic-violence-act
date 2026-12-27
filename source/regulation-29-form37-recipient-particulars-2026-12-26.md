@@ -40,9 +40,9 @@ Regulation 29(1) requires the clerk to notify the area-relevant station commande
 Extended the source-evidence predicate to require a coherent event sequence: final-order issue ≤ Form 37 notification ≤ station-commander service and National Commissioner service ≤ ICMS capture. The source timestamps are joined to the notification event's issue/notification timestamps, and both service events must precede the shared capture. Negative regressions reject service before notification and capture before completed service. This temporal ordering complements (and does not replace) the 1,440-minute outer deadline and the independent "as soon as reasonably possible" requirement. Exact-head CI pending.
 
 
-### Distinct recipient-notification artifacts — 26 December 2026
+### Distinct recipient-notification artifacts — 26 December 2026 (superseded constraint)
 
-Added an explicit distinctness invariant for the Form 37 notification artifact served on the area-relevant station commander and the separate notification artifact served on the National Commissioner. Each artifact remains independently joined to its respective service packet; a single artifact cannot be relabelled as both notifications. Added a negative regression that substitutes the station notification artifact as the Commissioner's notification. Exact-head CI pending.
+The initial revision required different binary artifacts for the two recipient-specific notifications. **That constraint was superseded as over-restrictive:** the same Form 37 digital artifact may be included in both recipient-specific service packets. The accepted model retains two distinct service events, recipients, return records and return artifacts while allowing the common Form 37 artifact; see “Regulation 29 shared-document / separate-service precision” and its accepted CI entry below.
 
 
 ### Isolated recipient-artifact distinctness regression — 26 December 2026
