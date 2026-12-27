@@ -58,7 +58,7 @@ theorem dva_s2a_trigger_requires_evaluated_reasonable_grounds
     DVASection1ProtectedPersonQualifies f.protectedPersonEvidence ∧
       f.protectedPersonMayBeComplainant ∧
       f.reasonableGroundsAfterEvaluationToBelieveOrSuspect :=
-  ⟨h.2.2.1.1,h.2.2.1.2,h.2.2.2⟩
+  ⟨h.2.2.1,h.2.2.2.1,h.2.2.2.2⟩
 
 theorem dva_s2a_compliance_requires_report_and_risk_assessment
     (f : DVASection2AFunctionaryReportingFacts)
@@ -86,7 +86,7 @@ example : DVASection2AReportingTrigger
       riskAssessmentConducted := False
       furtherServicesProvided := False
       referralMade := False } := by
-  simp [DVASection2AReportingTrigger,DVASection1FunctionaryQualifies,DVASection1ProtectedPersonQualifies,DVASection1Child,DVASection1DisabilityQualifies]
+  decide
 
 example : DVASection2ACompliant
     { reporterIdentity := 77
@@ -102,8 +102,7 @@ example : DVASection2ACompliant
       riskAssessmentConducted := True
       furtherServicesProvided := False
       referralMade := False } := by
-  simp [DVASection2ACompliant,DVASection2AReportingTrigger,
-    DVASection1FunctionaryQualifies,DVASection1ProtectedPersonQualifies,DVASection1Child,DVASection1DisabilityQualifies]
+  decide
 
 example : ¬ DVASection2AReportingTrigger
     { reporterIdentity := 77
@@ -116,7 +115,7 @@ example : ¬ DVASection2AReportingTrigger
       riskAssessmentConducted := False
       furtherServicesProvided := False
       referralMade := False } := by
-  simp [DVASection2AReportingTrigger,DVASection1FunctionaryQualifies,DVASection1ProtectedPersonQualifies,DVASection1Child,DVASection1DisabilityQualifies]
+  decide
 
 
 
