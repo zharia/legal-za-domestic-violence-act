@@ -34,3 +34,17 @@ DomesticViolenceActCore now asserts the four s 5A failure-route count and three 
 ## Verification
 
 The initial s 17(1) predicate theorem exposed a dependent-elimination issue and was removed as redundant; version-specific paragraph (d) theorems remain. The s 5B failure mapping's first CI attempt used unavailable Function.Injective and was replaced with a direct constructor-equality theorem. The current integrated code is subject to exact-head CI; no success is claimed in this source record until the full DVA-only Lake build and executable inventory pass.
+
+
+## Section 17(3) → section 5B(11)(a)–(d) detailed composition — 27 December 2026
+
+Added DVAActOnly/Section5BProviderDuties.lean with four DVA-only offence predicates:
+
+- s 5B(11)(a): a served provider direction plus failure to furnish the information within five ordinary court days, or within a validly granted additional period (the extension is bounded to five additional ordinary court days and requires the statutory affidavit/inability conditions).
+- s 5B(11)(b): an affidavit furnished under s 5B(2) containing a statement false in a material respect.
+- s 5B(11)(c): a removal/disabling order served on the provider and not complied with.
+- s 5B(11)(d): information furnished to the court, followed by failure to satisfy the electronic respondent-notification duty within 48 hours, including the required information, direction reference number and issuing court address.
+
+DVAActOnly/Section17ECSP.lean now stores these four detailed fact records and selects the matching s 5B predicate according to the s 17(3) failure route. The existing actor distinction and actor-identity link remain; DVAActOnly/Offences.lean selects the s 17(3) penalty from the identity-linked service-provider/employee actor. The new module imports no external statute or regulation.
+
+The detailed provider-duty module's exact-head CI run 52160517712 passed. The integration run 52160565311 had completed the full Lean build and was executing the model inventory at the time this note was written. The later integration and core-inventory runs 52160541318, 52160569641 and 52160576523 were still pending.
