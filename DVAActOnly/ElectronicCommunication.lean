@@ -9,8 +9,8 @@ This module formalises only the DVA's own definition. It preserves the
 open-ended "in any form" / "includes without limitation" language, the
 enumerated representations, the picture descriptors, combinations/parts,
 and disclosure by means of a DVA electronic communications service. The
-service is a DVA-internal dependency and is identity-bound for later
-connection to the separate DVA service definition. No Electronic
+service is a DVA-internal dependency. Its definition and identity-linked
+composition remain a separate subsequent formalisation step. No Electronic
 Communications Act content is imported.
 -/
 
