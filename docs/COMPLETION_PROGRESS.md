@@ -10107,3 +10107,9 @@ Added `DVASection1RespondentAttribution` in `DVAActOnly/Definitions.lean`: direc
 Added `DVAActOnly/UnauthorisedEntry.lean` for domestic-violence paragraph (i): entry into permanent/temporary residence without consent where parties do not share the same residence; OR entry into workplace/place of study without consent where parties do not share the same workplace/place of study. The module does not add a harm condition, remaining-at-premises condition, damage requirement or separate intent condition. Four premises classes are inventoried; positive/negative tests cover consent, non-sharing, entry and direct/third-party attribution.
 
 The module is imported into `DomesticViolenceActCore`; the executable reports four premises classes. Exact-head workflows 52173004079 and 52173018013 are in progress; full acceptance pending. Source records: `source/dva-section1-unauthorised-entry-2026-12-27.md` and `source/b1-primary-source-reconciliation-section-1-unauthorised-entry-2026-12-27.md`.
+
+## DVA section 1 unauthorised entry — integrated and CI-accepted — 27 December 2026
+
+The Act-only module is integrated into `DomesticViolenceActCore`; the executable reports four premises classes. Exact-head full CI [52173302218](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52173302218) passed at code head `9525024b37c868185ad802f9889dbae55e7f2d76`, including whitespace validation, proof-hole scan, Lake resolution, full DVA-only Lean build and executable inventory. The accepted predicate distinguishes residence from workplace/place-of-study non-sharing conditions and requires entry without consent. The residence theorem projection failure in the predecessor run was corrected by splitting the two residence alternatives explicitly.
+
+Source records: `source/dva-section1-unauthorised-entry-2026-12-27.md` and `source/b1-primary-source-reconciliation-section-1-unauthorised-entry-2026-12-27.md`.
