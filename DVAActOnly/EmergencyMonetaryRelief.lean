@@ -1,0 +1,179 @@
+import DVAActOnly.DomesticViolenceForms
+
+namespace DomesticViolenceAct
+
+/-!
+# DVA section 1(1): emergency monetary relief
+
+This is the DVA definition only, not a model of the separate court power in
+section 7(4). It preserves compensation for monetary losses suffered before
+or at issue of a protection order as a result of domestic violence, the
+seven named expense categories and the open "including" scope. It separately
+preserves interim maintenance for the specified beneficiaries, care and
+respondent duty-of-care conditions, pending maintenance proceedings under
+the external Act named by the DVA. No external Act content is imported.
+-/
+
+inductive DVASection1EmergencyCompensationCategory
+  | lossOfEarnings
+  | medicalOpticalDentalAndRelatedExpenses
+  | relocationAndAccommodationExpenses
+  | householdNecessities
+  | educationExpenses
+  | transportationCosts
+  | psychosocialServicesAndCounsellingExpenses
+  | otherMonetaryLoss
+  deriving DecidableEq, Repr
+
+def dvaSection1EmergencyCompensationCategories :
+    List DVASection1EmergencyCompensationCategory :=
+  [ .lossOfEarnings
+  , .medicalOpticalDentalAndRelatedExpenses
+  , .relocationAndAccommodationExpenses
+  , .householdNecessities
+  , .educationExpenses
+  , .transportationCosts
+  , .psychosocialServicesAndCounsellingExpenses
+  , .otherMonetaryLoss ]
+
+theorem dva_s1_emergency_compensation_has_seven_named_categories :
+    (dvaSection1EmergencyCompensationCategories.filter
+      (fun c => c != .otherMonetaryLoss)).length = 7 := by decide
+
+structure DVASection1EmergencyCompensationFacts where
+  complainantIdentity : Nat
+  category : DVASection1EmergencyCompensationCategory
+  monetaryLossSuffered : Prop
+  lossOccurredBeforeOrAtProtectionOrderIssue : Prop
+  lossWasResultOfDomesticViolence : Prop
+
+def DVASection1EmergencyCompensationQualifies
+    (f : DVASection1EmergencyCompensationFacts) : Prop :=
+  f.monetaryLossSuffered ∧
+  f.lossOccurredBeforeOrAtProtectionOrderIssue ∧
+  f.lossWasResultOfDomesticViolence
+
+inductive DVASection1EmergencyMaintenanceBeneficiary
+  | child
+  | personWithDisability
+  | olderPerson
+  deriving DecidableEq, Repr
+
+structure DVASection1EmergencyMaintenanceFacts where
+  complainantIdentity : Nat
+  respondentIdentity : Nat
+  beneficiaryIdentity : Nat
+  beneficiaryKind : DVASection1EmergencyMaintenanceBeneficiary
+  beneficiaryInCareOfComplainant : Prop
+  respondentHasDutyOfCareToBeneficiary : Prop
+  /-- Opaque cross-reference to maintenance proceedings under the Act named
+  in the DVA definition; no external procedure or substantive rule is added. -/
+  maintenanceProceedingsPendingUnderReferencedAct : Prop
+
+def DVASection1EmergencyMaintenanceQualifies
+    (f : DVASection1EmergencyMaintenanceFacts) : Prop :=
+  f.beneficiaryInCareOfComplainant ∧
+  f.respondentHasDutyOfCareToBeneficiary ∧
+  f.maintenanceProceedingsPendingUnderReferencedAct
+
+inductive DVASection1EmergencyMonetaryRelief
+  | compensation (facts : DVASection1EmergencyCompensationFacts)
+  | maintenance (facts : DVASection1EmergencyMaintenanceFacts)
+
+def DVASection1EmergencyMonetaryReliefQualifies
+    (relief : DVASection1EmergencyMonetaryRelief) : Prop :=
+  match relief with
+  | .compensation facts => DVASection1EmergencyCompensationQualifies facts
+  | .maintenance facts => DVASection1EmergencyMaintenanceQualifies facts
+
+theorem dva_s1_emergency_compensation_requires_timing_and_causation
+    (f : DVASection1EmergencyCompensationFacts)
+    (h : DVASection1EmergencyCompensationQualifies f) :
+    f.lossOccurredBeforeOrAtProtectionOrderIssue ∧
+    f.lossWasResultOfDomesticViolence :=
+  ⟨h.2.1,h.2.2⟩
+
+theorem dva_s1_emergency_maintenance_requires_beneficiary_care_and_duty
+    (f : DVASection1EmergencyMaintenanceFacts)
+    (h : DVASection1EmergencyMaintenanceQualifies f) :
+    f.beneficiaryInCareOfComplainant ∧
+    f.respondentHasDutyOfCareToBeneficiary :=
+  ⟨h.1,h.2.1⟩
+
+example : DVASection1EmergencyMonetaryReliefQualifies
+    (.compensation
+      { complainantIdentity := 1
+        category := .lossOfEarnings
+        monetaryLossSuffered := True
+        lossOccurredBeforeOrAtProtectionOrderIssue := True
+        lossWasResultOfDomesticViolence := True }) := by
+  simp [DVASection1EmergencyMonetaryReliefQualifies,
+    DVASection1EmergencyCompensationQualifies]
+
+example : DVASection1EmergencyMonetaryReliefQualifies
+    (.compensation
+      { complainantIdentity := 2
+        category := .psychosocialServicesAndCounsellingExpenses
+        monetaryLossSuffered := True
+        lossOccurredBeforeOrAtProtectionOrderIssue := True
+        lossWasResultOfDomesticViolence := True }) := by
+  simp [DVASection1EmergencyMonetaryReliefQualifies,
+    DVASection1EmergencyCompensationQualifies]
+
+example : ¬ DVASection1EmergencyMonetaryReliefQualifies
+    (.compensation
+      { complainantIdentity := 3
+        category := .educationExpenses
+        monetaryLossSuffered := True
+        lossOccurredBeforeOrAtProtectionOrderIssue := False
+        lossWasResultOfDomesticViolence := True }) := by
+  simp [DVASection1EmergencyMonetaryReliefQualifies,
+    DVASection1EmergencyCompensationQualifies]
+
+example : ¬ DVASection1EmergencyMonetaryReliefQualifies
+    (.compensation
+      { complainantIdentity := 4
+        category := .transportationCosts
+        monetaryLossSuffered := True
+        lossOccurredBeforeOrAtProtectionOrderIssue := True
+        lossWasResultOfDomesticViolence := False }) := by
+  simp [DVASection1EmergencyMonetaryReliefQualifies,
+    DVASection1EmergencyCompensationQualifies]
+
+example : DVASection1EmergencyMonetaryReliefQualifies
+    (.maintenance
+      { complainantIdentity := 5
+        respondentIdentity := 6
+        beneficiaryIdentity := 7
+        beneficiaryKind := .olderPerson
+        beneficiaryInCareOfComplainant := True
+        respondentHasDutyOfCareToBeneficiary := True
+        maintenanceProceedingsPendingUnderReferencedAct := True }) := by
+  simp [DVASection1EmergencyMonetaryReliefQualifies,
+    DVASection1EmergencyMaintenanceQualifies]
+
+example : ¬ DVASection1EmergencyMonetaryReliefQualifies
+    (.maintenance
+      { complainantIdentity := 8
+        respondentIdentity := 9
+        beneficiaryIdentity := 10
+        beneficiaryKind := .child
+        beneficiaryInCareOfComplainant := False
+        respondentHasDutyOfCareToBeneficiary := True
+        maintenanceProceedingsPendingUnderReferencedAct := True }) := by
+  simp [DVASection1EmergencyMonetaryReliefQualifies,
+    DVASection1EmergencyMaintenanceQualifies]
+
+example : ¬ DVASection1EmergencyMonetaryReliefQualifies
+    (.maintenance
+      { complainantIdentity := 11
+        respondentIdentity := 12
+        beneficiaryIdentity := 13
+        beneficiaryKind := .personWithDisability
+        beneficiaryInCareOfComplainant := True
+        respondentHasDutyOfCareToBeneficiary := False
+        maintenanceProceedingsPendingUnderReferencedAct := True }) := by
+  simp [DVASection1EmergencyMonetaryReliefQualifies,
+    DVASection1EmergencyMaintenanceQualifies]
+
+end DomesticViolenceAct
