@@ -10,6 +10,7 @@ import DVAActOnly.EmotionalVerbalPsychologicalAbuse
 import DVAActOnly.Intimidation
 import DVAActOnly.Harassment
 import DVAActOnly.SexualHarassment
+import DVAActOnly.RelatedPersonAbuse
 import DVAActOnly.AmendmentChronology
 import DVAActOnly.Schedule
 import DVAActOnly.Coverage
@@ -73,6 +74,10 @@ theorem act_only_core_reporting_liability_inventory :
 theorem act_only_core_s1_domestic_violence_form_inventory :
     dvaSection1DomesticViolenceForms.length = 16 :=
   dva_s1_domestic_violence_has_sixteen_forms
+
+theorem act_only_core_s1_related_person_abuse_route_inventory :
+    dvaSection1RelatedPersonAbuseRouteKinds.length = 4 :=
+  dva_s1_related_person_abuse_has_four_routes
 
 theorem act_only_core_s1_sexual_harassment_route_inventory :
     dvaSection1SexualHarassmentMechanisms.length = 4 :=
