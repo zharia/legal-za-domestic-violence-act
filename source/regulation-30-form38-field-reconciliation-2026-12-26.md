@@ -52,3 +52,12 @@ The Form 38 typed identity fields and application-level identity join passed the
 ### Regulation 28 sentencing interpretation — correction retained in audit trail
 
 The first conviction/penalty biconditional was too strong because it made a sanction mandatory whenever a conviction occurred. It is superseded by the narrower rule: any fine or imprisonment must follow conviction, but conviction alone does not force a particular sentence. The one-year imprisonment ceiling remains. Regressions cover conviction without a sanction and penalty without conviction. This correction is recorded explicitly rather than rewriting the earlier milestone entry.
+
+
+### Exact-head verification — typed Form 38 relief — 27 December 2026
+
+The Form 38 requested-relief model, its conditional variation-terms requirement, and the wrapper/form equality regressions passed the full Lean pipeline at code head `2d36da77be04eddac5fccf75ed3d39a157a118b8`, Actions run [52129637089](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52129637089). Patch checks, proof-hole scan, pinned Lean build and executable model inventory all passed. The preceding failed runs remain in Actions history: `52128896432` first exposed the unpopulated new field in the positive Form 38 fixture and downstream proof fallout; `52128970944` exposed the legacy set-aside fixture still carrying `.vary` in Form 38 after the wrapper was changed to `.setAside`. The corrected fixture now changes both typed values and the exact-head run passes.
+
+### Regulation 28 sentencing correction — exact-head verification
+
+The corrected one-way conviction gateway and no-mandatory-sentence regression passed at `40155e6def5e8cdb86a755f90d718b7e2e932633`, run [52128353494](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52128353494); the added conviction-without-sanction positive case passed at `9d6100f5d5065ee40ab60d9c47ada4c075e52102`, run [52128433075](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52128433075). The over-strong biconditional is superseded; current semantics do not require a sentence merely because a conviction occurred.
