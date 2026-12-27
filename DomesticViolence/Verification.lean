@@ -25273,6 +25273,19 @@ example : ¬ Regulation35MeansTestDiscretionLinked
     regulation35ValidMeansTestDiscretion,
     regulation35ValidMeansTestDiscretionSource]
 
+/-- A missing income calculation artefact cannot support the
+Regulation 30 discretionary assessment link. -/
+example : ¬ Regulation35MeansTestDiscretionLinked
+    { regulation35ComplainantMeansTest with
+      incomeCalculationArtifactIdentity := 0 }
+    regulation35ValidMeansTestDiscretion
+    regulation35ValidMeansTestDiscretionSource := by
+  simp [Regulation35MeansTestDiscretionLinked,
+    Regulation35MeansTestDiscretionCompliant,
+    regulation35ComplainantMeansTest,
+    regulation35ValidMeansTestDiscretion,
+    regulation35ValidMeansTestDiscretionSource]
+
 /-- The income calculation artefact must be the one used by the
 underlying means-test assessment. -/
 example : ¬ Regulation35MeansTestDiscretionLinked
