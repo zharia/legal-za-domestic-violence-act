@@ -5,6 +5,7 @@ import DVAActOnly.Section18BDirectives
 import DVAActOnly.Relationships
 import DVAActOnly.DomesticViolenceForms
 import DVAActOnly.EconomicAbuse
+import DVAActOnly.SexualAbuse
 import DVAActOnly.AmendmentChronology
 import DVAActOnly.Schedule
 import DVAActOnly.Coverage
@@ -68,6 +69,10 @@ theorem act_only_core_reporting_liability_inventory :
 theorem act_only_core_s1_domestic_violence_form_inventory :
     dvaSection1DomesticViolenceForms.length = 16 :=
   dva_s1_domestic_violence_has_sixteen_forms
+
+theorem act_only_core_s1_sexual_abuse_effect_inventory :
+    dvaSection1SexualAbuseEffects.length = 4 :=
+  dva_s1_sexual_abuse_has_four_statutory_effect_routes
 
 theorem act_only_core_s1_economic_resource_inventory :
     dvaSection1EconomicResourceKinds.length = 5 :=
