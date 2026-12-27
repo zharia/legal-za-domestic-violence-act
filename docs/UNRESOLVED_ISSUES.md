@@ -2119,3 +2119,10 @@ Regressions cover a positive linked remedy; absent link; wrong actor; wrong comp
 The paragraph (a) remedy no longer accepts a bare third-party qualification Boolean; it consumes the six-route identity-linked third-party actor definition. Paragraph (b) no longer accepts a bare “paragraph (a) application qualifies” proposition; it consumes the actual paragraph (a) remedy facts and requires the DVA s 4 application to concern the same complainant and to be made simultaneously. The PHA harassment merits test remains external. Regression cases cover each statutory gateway and identity boundary.
 
 Latest code head: d70bcc009274d6ef2ee165bc6a89c6dd8c676338. Exact-head full CI run 52155708593 is queued. Run 52155153097 passed the full Lean build but failed during executable inventory in two existing Regulation 35 child-decision examples; those failures are outside the DVA s 1 increment and remain unresolved. Therefore this increment is not yet CI-accepted.
+
+
+## Close-relationship assessment identity — correction in code, verification pending — 27 December 2026
+
+The previous assessment record could be reused across different parties because it contained no assessed-party identities. The model now records assessed complainant/other-person identities and requires the exact pair at both operative s 1 consumers: domestic relationship (complainant/respondent, plus shared residence) and related person (complainant/related person, without shared residence). The new requirement is propagated through the existing s 4, s 7 and s 9 consumer fixtures.
+
+Code head 1aaf9401f9552405f61864eeb10ac6abccd18017; exact-head full CI run 52156748150 is in progress. U-083 remains open for the independent interpretation of the statutory factors/list and is not resolved by this identity correction.
