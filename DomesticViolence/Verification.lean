@@ -24277,12 +24277,20 @@ def regulation35LegalAidTerminationAssessment :
     ceasesToQualifyUnderMeansTest := False
     failsToAppearWithoutGoodReasonAndWarrantIssued := False
     unreasonablyRefusesSettlement := False
+    failsToPayContributionTimeously := False
+    unreasonablyTerminatesPractitionerMandateWithoutGoodReason := False
+    makesPractitionerMandateImpossible := False
+    otherRecipientConductGroundForTermination := False
+    recipientGivesJustCauseForPractitionerMandateTermination := False
     terminatedDueToPolicyOrResources := False
     recipientNotPrejudicedByPolicyOrResourceTermination := False
     practitionerMandateWithdrawnOrTerminated := False
     practitionerExitReasonRecorded := False
+    practitionerExitReason := none
     replacementPractitionerAppointed := False
-    recipientContinuesToComply := True }
+    recipientContinuesToComply := True
+    furtherPractitionerAppointedAfterRecipientTermination := False
+    terminationFactsConsideredBeforeFurtherAppointment := False }
 
 example : Regulation35LegalAidTerminationAssessmentLinked
     regulation35InitialConsultationApplication
@@ -24363,6 +24371,59 @@ example : Regulation35LegalAidTerminationAssessmentLinked
       ceasesToQualifyUnderMeansTest := True
       failsToAppearWithoutGoodReasonAndWarrantIssued := True
       unreasonablyRefusesSettlement := True } := by
+  simp [Regulation35LegalAidTerminationAssessmentLinked,
+    Regulation35LegalAidTerminationAssessmentCompliant,
+    regulation35InitialConsultationApplication,
+    regulation35LegalAidTerminationAssessment]
+
+/-- The complete Regulation 33(1) non-exhaustive recipient-conduct grounds
+are represented, including contribution default and interference with the
+instructed practitioner's mandate. Their presence remains discretionary. -/
+example : Regulation35LegalAidTerminationAssessmentLinked
+    regulation35InitialConsultationApplication
+    { regulation35LegalAidTerminationAssessment with
+      failsToPayContributionTimeously := True
+      unreasonablyTerminatesPractitionerMandateWithoutGoodReason := True
+      makesPractitionerMandateImpossible := True
+      otherRecipientConductGroundForTermination := True } := by
+  simp [Regulation35LegalAidTerminationAssessmentLinked,
+    Regulation35LegalAidTerminationAssessmentCompliant,
+    regulation35InitialConsultationApplication,
+    regulation35LegalAidTerminationAssessment]
+
+/-- A practitioner mandate termination must identify a reason category;
+the listed reasons remain open to an additional specified reason. -/
+example : ¬ Regulation35LegalAidTerminationAssessmentLinked
+    regulation35InitialConsultationApplication
+    { regulation35LegalAidTerminationAssessment with
+      practitionerMandateWithdrawnOrTerminated := True
+      practitionerExitReasonRecorded := True } := by
+  simp [Regulation35LegalAidTerminationAssessmentLinked,
+    Regulation35LegalAidTerminationAssessmentCompliant,
+    regulation35InitialConsultationApplication,
+    regulation35LegalAidTerminationAssessment]
+
+/-- The typed practitioner-exit reason is accepted and is not conflated with
+recipient misconduct. -/
+example : Regulation35LegalAidTerminationAssessmentLinked
+    regulation35InitialConsultationApplication
+    { regulation35LegalAidTerminationAssessment with
+      practitionerMandateWithdrawnOrTerminated := True
+      practitionerExitReasonRecorded := True
+      practitionerExitReason := some .illHealthOrOtherImpossibility } := by
+  simp [Regulation35LegalAidTerminationAssessmentLinked,
+    Regulation35LegalAidTerminationAssessmentCompliant,
+    regulation35InitialConsultationApplication,
+    regulation35LegalAidTerminationAssessment]
+
+/-- A further practitioner appointed after recipient-level termination
+must follow consideration of the facts of the case. -/
+example : ¬ Regulation35LegalAidTerminationAssessmentLinked
+    regulation35InitialConsultationApplication
+    { regulation35LegalAidTerminationAssessment with
+      legalAidTerminated := True
+      terminationReasonRecorded := True
+      furtherPractitionerAppointedAfterRecipientTermination := True } := by
   simp [Regulation35LegalAidTerminationAssessmentLinked,
     Regulation35LegalAidTerminationAssessmentCompliant,
     regulation35InitialConsultationApplication,
