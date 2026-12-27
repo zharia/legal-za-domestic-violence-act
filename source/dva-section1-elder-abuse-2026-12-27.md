@@ -23,3 +23,8 @@ Positive/negative fixtures cover the opaque external qualification, the same old
 ## Verification
 
 The module is integrated into `DomesticViolenceActCore`; the executable reports one cross-referenced route. Exact-head full CI is pending. No acceptance claim is made until the full DVA-only build and executable inventory pass.
+
+
+## Source-audit correction
+
+The first draft of this note described only the Older Persons Act s 30(2) qualification and omitted the DVA's express concluding words "occurring within a domestic relationship". The DVA-only module was corrected before acceptance: it now requires the DVA section 1 domestic-relationship predicate for the same complainant and respondent, in addition to the opaque s 30(2) qualification. No Older Persons Act content is imported. The integration proof/fixture corrections are in commits `e1b7d128bb56bed89d1e297d41101187e8189c64` and `f4c6dfb05faca1eb5046db303f8a5f4a95e5dc31`.
