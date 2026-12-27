@@ -4698,6 +4698,50 @@ def Regulation35CivilLegalAidExclusionLinked
   assessment.caseIdentity = application.caseIdentity ∧
   assessment.applicantIdentity = application.applicantIdentity
 
+/-- Legal Aid Regulation 31, as amended in 2021, allows partial
+subsidy for an applicant who fails the means test. Legal Aid South Africa
+must consider the listed hardship/affordability factors and, for civil
+matters, whether Regulation 9(1) is met. The factors are matters for
+consideration, not automatic conjunctive eligibility conditions. -/
+structure Regulation35PartialLegalAidAssessment where
+  caseIdentity : Nat
+  applicantIdentity : Nat
+  partialAidDecisionMade : Prop
+  meansTestFailed : Prop
+  civilMatter : Prop
+  substantialInjusticeIfNoAid : Prop
+  canAffordOwnRepresentation : Prop
+  canAdjustStandardOfLiving : Prop
+  injusticeFactorConsidered : Prop
+  affordabilityFactorConsidered : Prop
+  livingStandardFactorConsidered : Prop
+  regulation9CriteriaMet : Prop
+  regulation9CriteriaConsidered : Prop
+  partialAidGranted : Prop
+  contributionScheduleIdentity : Option Nat
+
+def Regulation35PartialLegalAidAssessmentCompliant
+    (assessment : Regulation35PartialLegalAidAssessment) : Prop :=
+  0 < assessment.caseIdentity ∧
+  0 < assessment.applicantIdentity ∧
+  (assessment.partialAidDecisionMade →
+    (assessment.injusticeFactorConsidered ∧
+     assessment.affordabilityFactorConsidered ∧
+     assessment.livingStandardFactorConsidered ∧
+     (assessment.civilMatter →
+       assessment.regulation9CriteriaConsidered))) ∧
+  (assessment.partialAidGranted →
+    (assessment.partialAidDecisionMade ∧
+     assessment.meansTestFailed ∧
+     assessment.contributionScheduleIdentity.isSome))
+
+def Regulation35PartialLegalAidAssessmentLinked
+    (application : Regulation35LegalAidApplication)
+    (assessment : Regulation35PartialLegalAidAssessment) : Prop :=
+  Regulation35PartialLegalAidAssessmentCompliant assessment ∧
+  assessment.caseIdentity = application.caseIdentity ∧
+  assessment.applicantIdentity = application.applicantIdentity
+
 /-- General policy under Legal Aid Regulation 2, which remains
 relevant to the Regulation 35 incorporation where the DVA proceeding is a
 civil matter. The child-resident route is distinct from the ordinary
