@@ -62,10 +62,12 @@ theorem dva_s1_child_is_under_eighteen
     age < 18 := h
 
 theorem dva_s1_age_eighteen_is_not_child :
-    ¬ DVASection1Child 18 := by decide
+    ¬ DVASection1Child 18 := by
+  simp [DVASection1Child]
 
 theorem dva_s1_age_seventeen_is_child :
-    DVASection1Child 17 := by decide
+    DVASection1Child 17 := by
+  simp [DVASection1Child]
 
 theorem dva_s1_disability_requires_functional_or_daily_activity_limitation
     (f : DVASection1DisabilityFacts)
