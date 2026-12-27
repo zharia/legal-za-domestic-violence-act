@@ -9915,3 +9915,12 @@ Added DVAActOnly/SexualAbuse.lean. The predicate implements the four independent
 Exact-head full CI 52165034871 passed at code head e29144daf1312693fd3c3c0854fe22560f8d901c, including the SexualAbuse module, core import and executable inventory. Three of the 16 domestic-violence forms now have detailed predicates: physical, economic and sexual abuse. Thirteen remain. Next target: emotional, verbal and psychological abuse.
 
 Source record: source/dva-section1-sexual-abuse-2026-12-27.md.
+
+
+## DVA section 1 emotional, verbal and psychological abuse — formalised, CI pending — 27 December 2026
+
+Added DVAActOnly/EmotionalVerbalPsychologicalAbuse.lean. The principal predicate requires one of the six DVA conduct kinds (degrading, manipulating, threatening, offensive, intimidating or humiliating) and mental or psychological harm. The eight DVA examples are represented as inclusive evidence, not mandatory gateways: insults/ridicule/name-calling; threats to cause emotional pain; obsessive possessiveness/jealousy constituting serious invasion; wilful property damage in close vicinity; harm/threat to an animal whose welfare affects the complainant; non-consensual private-information disclosure; threats against another person or property; and threats of suicide/self-harm. Each example is bound to the same complainant identity and retains its own qualifier. No external mental-health or criminal-law criteria are imported.
+
+The core and executable inventory now expose six conduct kinds and eight illustrations. Positive/negative fixtures cover the no-illustration route, absence of harm, identity mismatch, and each illustration's statutory qualifiers. Exact-head CI is pending (runs 52165763598 and subsequent integration runs); do not claim acceptance until the full build and executable inventory pass.
+
+Source record: source/dva-section1-emotional-verbal-psychological-abuse-2026-12-27.md.
