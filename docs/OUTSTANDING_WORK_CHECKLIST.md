@@ -22,12 +22,13 @@ The 16-form inventory is not semantic completion of all forms. Physical abuse, e
 
 ## Next execution target
 
-**Section 1 intimidation.** Formalise the DVA's own definition and its statutory conditions without importing external criminal-law or policy criteria.
+**Section 1 intimidation integration, then harassment.** The intimidation module has been written and its module build passed; finish core integration and full CI, then formalise harassment.
 
 ## Outstanding work, in order
 
-1. Complete the DVA section 1 intimidation definition.
-2. Complete the remaining 11 unformalised domestic-violence form predicates, retaining each statutory qualifier and any DVA-defined cross-reference.
+1. Complete and CI-accept the DVA section 1 intimidation core integration.
+2. Complete the DVA section 1 harassment definition.
+3. Complete the remaining 10 unformalised domestic-violence form predicates, retaining each statutory qualifier and any DVA-defined cross-reference.
 3. Complete the remaining section 1 definitions (including complainant/respondent and other defined terms) and bind form evidence to the same complainant/respondent identities.
 4. Continue through the remaining DVA provisions and amendment-version traceability using only Act 116 and its amending Acts.
 5. Maintain positive, negative and boundary regressions and exact-head full CI after each substantive increment.
