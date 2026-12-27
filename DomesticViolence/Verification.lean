@@ -24677,7 +24677,20 @@ example : Regulation35LegalAidApplicationLinked regulation35ValidCaseScope
     regulation35HearingApplicationByRepresentedOpposingParty,
     regulation35InitialConsultationApplication]
 
-example : Regulation35LegalAidApplicationLinked regulation35ValidCaseScope
+example : Regulation35LegalAidApplicationLinked regulation35Over60CaseScope
+    regulation35HearingApplicationByOlderApplicant := by
+  simp [Regulation35LegalAidApplicationLinked,
+    Regulation35CaseScopeCompliant, Regulation35PersonScopeCompliant,
+    regulation35Over60CaseScope, regulation35Over60ComplainantPerson,
+    regulation35ValidCaseScope, regulation35ComplainantPerson,
+    regulation35ChildWithDisabilityPerson,
+    regulation35HearingApplicationByOlderApplicant,
+    regulation35HearingApplicationByRepresentedOpposingParty,
+    regulation35InitialConsultationApplication]
+
+/-- Legal Aid's over-60 route cannot be asserted for an applicant whose
+case-scope identity does not carry that age qualification. -/
+example : ¬ Regulation35LegalAidApplicationLinked regulation35ValidCaseScope
     regulation35HearingApplicationByOlderApplicant := by
   simp [Regulation35LegalAidApplicationLinked,
     Regulation35CaseScopeCompliant, Regulation35PersonScopeCompliant,
@@ -24697,6 +24710,18 @@ example : Regulation35LegalAidApplicationLinked regulation35ValidCaseScope
     regulation35HearingApplicationByRepresentedOpposingParty,
     regulation35InitialConsultationApplication]
 
+/-- A disability gateway cannot be claimed for an applicant whose
+same-identity case-scope person is not classified as a person with disability. -/
+example : ¬ Regulation35LegalAidApplicationLinked regulation35ValidCaseScope
+    { regulation35HearingApplicationByRepresentedOpposingParty with
+      applicantDisabled := True } := by
+  simp [Regulation35LegalAidApplicationLinked,
+    Regulation35CaseScopeCompliant, Regulation35PersonScopeCompliant,
+    regulation35ValidCaseScope, regulation35ComplainantPerson,
+    regulation35ChildWithDisabilityPerson,
+    regulation35HearingApplicationByRepresentedOpposingParty,
+    regulation35InitialConsultationApplication]
+
 /-- A hearing representation application fails without good prospects,
 even when the opposing party is represented. -/
 example : ¬ Regulation35LegalAidApplicationLinked regulation35ValidCaseScope
@@ -24711,11 +24736,12 @@ example : ¬ Regulation35LegalAidApplicationLinked regulation35ValidCaseScope
 
 /-- Neither an older nor disabled status can substitute for the good
 prospects condition in the hearing-representation route. -/
-example : ¬ Regulation35LegalAidApplicationLinked regulation35ValidCaseScope
+example : ¬ Regulation35LegalAidApplicationLinked regulation35Over60CaseScope
     { regulation35HearingApplicationByOlderApplicant with
       claimOrDefenceGoodProspects := False } := by
   simp [Regulation35LegalAidApplicationLinked,
     Regulation35CaseScopeCompliant, Regulation35PersonScopeCompliant,
+    regulation35Over60CaseScope, regulation35Over60ComplainantPerson,
     regulation35ValidCaseScope, regulation35ComplainantPerson,
     regulation35ChildWithDisabilityPerson,
     regulation35HearingApplicationByOlderApplicant,
