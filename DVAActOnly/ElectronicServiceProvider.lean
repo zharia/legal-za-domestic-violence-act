@@ -69,11 +69,11 @@ example : DVASection1ElectronicCommunicationsServiceProviderQualifies
       exemptedFromChapter3LicensingToProvideService := False
       serviceFacts := { serviceIdentity := 10
       whollyConsistsOfConveyance := True
-      mainlyConsistsOfConveyance := False
-      conveyanceByAnyMeans := True
-      conveysElectronicCommunication := True
-      overElectronicCommunicationNetwork := True
-      isBroadcastingServiceUnderReferencedDefinition := False } } := by
+        mainlyConsistsOfConveyance := False
+        conveyanceByAnyMeans := True
+        conveysElectronicCommunication := True
+        overElectronicCommunicationNetwork := True
+        isBroadcastingServiceUnderReferencedDefinition := False } } := by
   simp [DVASection1ElectronicCommunicationsServiceProviderQualifies]
 
 example : DVASection1ElectronicCommunicationsServiceProviderQualifies
@@ -84,11 +84,11 @@ example : DVASection1ElectronicCommunicationsServiceProviderQualifies
       exemptedFromChapter3LicensingToProvideService := True
       serviceFacts := { serviceIdentity := 11
       whollyConsistsOfConveyance := True
-      mainlyConsistsOfConveyance := False
-      conveyanceByAnyMeans := True
-      conveysElectronicCommunication := True
-      overElectronicCommunicationNetwork := True
-      isBroadcastingServiceUnderReferencedDefinition := False } } := by
+        mainlyConsistsOfConveyance := False
+        conveyanceByAnyMeans := True
+        conveysElectronicCommunication := True
+        overElectronicCommunicationNetwork := True
+        isBroadcastingServiceUnderReferencedDefinition := False } } := by
   simp [DVASection1ElectronicCommunicationsServiceProviderQualifies]
 
 example : ¬ DVASection1ElectronicCommunicationsServiceProviderQualifies
@@ -99,11 +99,11 @@ example : ¬ DVASection1ElectronicCommunicationsServiceProviderQualifies
       exemptedFromChapter3LicensingToProvideService := False
       serviceFacts := { serviceIdentity := 12
       whollyConsistsOfConveyance := True
-      mainlyConsistsOfConveyance := False
-      conveyanceByAnyMeans := True
-      conveysElectronicCommunication := True
-      overElectronicCommunicationNetwork := True
-      isBroadcastingServiceUnderReferencedDefinition := False } } := by
+        mainlyConsistsOfConveyance := False
+        conveyanceByAnyMeans := True
+        conveysElectronicCommunication := True
+        overElectronicCommunicationNetwork := True
+        isBroadcastingServiceUnderReferencedDefinition := False } } := by
   simp [DVASection1ElectronicCommunicationsServiceProviderQualifies]
 
 example : ¬ DVASection1ElectronicCommunicationsServiceProviderQualifies
