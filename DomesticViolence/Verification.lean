@@ -22630,15 +22630,19 @@ def regulation33ValidRegisterSource : Regulation33RegisterSourceEvidence :=
     noticeICMSCaptureRecordIdentity := 33010
     noticeICMSCaptureArtifactIdentity := 33014
     noticeICMSCaptureArtifactIdentityInRecord := 33014
+    noticeICMSCaptureSourceArtifactIdentity := 33002
     outcomeOrderICMSCaptureRecordIdentity := some 33011
     outcomeOrderICMSCaptureArtifactIdentity := some 33015
     outcomeOrderICMSCaptureArtifactIdentityInRecord := some 33015
+    outcomeOrderICMSCaptureSourceArtifactIdentity := some 33006
     noticeRepositoryUploadRecordIdentity := 33012
     noticeRepositoryUploadArtifactIdentity := 33016
     noticeRepositoryUploadArtifactIdentityInRecord := 33016
+    noticeRepositoryUploadSourceArtifactIdentity := 33002
     outcomeRepositoryUploadRecordIdentity := 33013
     outcomeRepositoryUploadArtifactIdentity := 33017
     outcomeRepositoryUploadArtifactIdentityInRecord := 33017
+    outcomeRepositoryUploadSourceArtifactIdentity := 33004
     matterIdentity := 330
     noticeIdentity := 331
     outcomeIdentity := 332
@@ -22661,6 +22665,46 @@ def regulation33ValidRegisterSource : Regulation33RegisterSourceEvidence :=
     noticeMatchesICMSAndRepository := True
     outcomeMatchesRepository := True
     outcomeOrderMatchesICMS := True }
+
+/-- ICMS capture must identify the notice artefact from which the
+capture was made; matching only the capture's own record is insufficient. -/
+example : ¬ Regulation33RegisterSourceEvidenceLinked
+    regulation33ValidRegister
+    { regulation33ValidRegisterSource with
+      noticeICMSCaptureSourceArtifactIdentity := 33999 } := by
+  simp [Regulation33RegisterSourceEvidenceLinked, Regulation33Compliant,
+    Regulation33RecordIdentityLinked, regulation33ValidRegister,
+    regulation33ValidRegisterSource]
+
+/-- The notice repository upload must retain provenance to the same
+notice artefact that is entered in the register. -/
+example : ¬ Regulation33RegisterSourceEvidenceLinked
+    regulation33ValidRegister
+    { regulation33ValidRegisterSource with
+      noticeRepositoryUploadSourceArtifactIdentity := 33999 } := by
+  simp [Regulation33RegisterSourceEvidenceLinked, Regulation33Compliant,
+    Regulation33RecordIdentityLinked, regulation33ValidRegister,
+    regulation33ValidRegisterSource]
+
+/-- The outcome repository upload must retain provenance to the outcome
+artefact, not merely to a separately identified upload artefact. -/
+example : ¬ Regulation33RegisterSourceEvidenceLinked
+    regulation33ValidRegister
+    { regulation33ValidRegisterSource with
+      outcomeRepositoryUploadSourceArtifactIdentity := 33999 } := by
+  simp [Regulation33RegisterSourceEvidenceLinked, Regulation33Compliant,
+    Regulation33RecordIdentityLinked, regulation33ValidRegister,
+    regulation33ValidRegisterSource]
+
+/-- Where an outcome includes a related court order, its ICMS capture
+must identify that order artefact as its source. -/
+example : ¬ Regulation33RegisterSourceEvidenceLinked
+    regulation33ValidRegister
+    { regulation33ValidRegisterSource with
+      outcomeOrderICMSCaptureSourceArtifactIdentity := some 33999 } := by
+  simp [Regulation33RegisterSourceEvidenceLinked, Regulation33Compliant,
+    Regulation33RecordIdentityLinked, regulation33ValidRegister,
+    regulation33ValidRegisterSource]
 
 /-- The documentary source record must identify the same register
 as the entry it purports to support. -/
