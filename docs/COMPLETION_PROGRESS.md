@@ -9538,3 +9538,8 @@ The ordinary property-owner residence route also retains a positive regression, 
 ### Regulation 35 — Regulation 27(6) residence exception verification history — 27 December 2026
 
 The first semantics-only run [52147451962](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52147451962) failed because the existing means-test fixture lacked the new residence-exception decision fields. The corrected fixture passed full CI in [52147497452](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52147497452), and the initial positive/negative exception regressions passed in [52147544423](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52147544423). The added ordinary-residence and non-resident/no-exception regressions are undergoing exact-head full CI in [52147875043](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52147875043); final acceptance awaits its executable model inventory.
+
+
+### Regulation 35 — Regulation 27(6) residence exception acceptance — 27 December 2026
+
+The complete property-residence exception increment passed exact-head full CI at crosswalk head `2967269211357a81d3ce6a1a55c1313178e42a36`, Actions run [52147875043](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52147875043). Patch checks, proof-hole scan, pinned Lean build and executable model inventory all passed. The ordinary residence route, sourced contrary-decision exception, and negative no-decision/no-authority/no-locator cases are accepted.
