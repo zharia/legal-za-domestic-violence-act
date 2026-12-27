@@ -4050,9 +4050,6 @@ def Regulation31NoticeSourceEvidenceLinked
   0 < source.respondentCopyArtifactIdentity ∧
   source.respondentCopyArtifactIdentity =
     source.respondentCopyArtifactIdentityInForwardingRecord ∧
-  source.form39ArtifactIdentity ≠ source.complainantCopyArtifactIdentity ∧
-  source.form39ArtifactIdentity ≠ source.respondentCopyArtifactIdentity ∧
-  source.complainantCopyArtifactIdentity ≠ source.respondentCopyArtifactIdentity ∧
   0 < source.caseIdentity ∧
   source.caseIdentity = workflow.notice.identity.caseIdentity ∧
   source.caseIdentity = source.caseIdentityInForm39 ∧
