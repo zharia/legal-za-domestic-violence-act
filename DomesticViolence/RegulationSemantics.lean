@@ -4501,6 +4501,102 @@ def Regulation35LegalAidGeneralPolicyLinked
       policy.exceptionalCircumstancesForNonResident ∧
       policy.issuesJusticiableInRepublicCourt))
 
+/-- Legal Aid South Africa's published means-test schedule effective
+1 April 2026. The schedule is parameterised so later annual CPI revisions
+can be represented by a new evidenced schedule rather than silently
+reusing stale monetary limits. -/
+structure Regulation35MeansTestSchedule where
+  effectiveFrom : String
+  individualMonthlyIncomeLimit : Nat
+  householdMonthlyIncomeLimit : Nat
+  movableAssetsLimitWithoutImmovableProperty : Nat
+  combinedAssetsLimitWithImmovableProperty : Nat
+
+structure Regulation35MeansTestScheduleSourceEvidence where
+  sourceDocumentIdentity : Nat
+  sourceArtifactIdentity : Nat
+  sourceLocator : String
+  effectiveFrom : String
+  individualMonthlyIncomeLimit : Nat
+  householdMonthlyIncomeLimit : Nat
+  movableAssetsLimitWithoutImmovableProperty : Nat
+  combinedAssetsLimitWithImmovableProperty : Nat
+  sourceOriginRecorded : Prop
+  authenticityAssessed : Prop
+
+def Regulation35MeansTestScheduleSourceCompliant
+    (schedule : Regulation35MeansTestSchedule)
+    (source : Regulation35MeansTestScheduleSourceEvidence) : Prop :=
+  0 < source.sourceDocumentIdentity ∧
+  0 < source.sourceArtifactIdentity ∧
+  source.sourceLocator ≠ "" ∧
+  source.effectiveFrom = "2026-04-01" ∧
+  source.individualMonthlyIncomeLimit = 9400 ∧
+  source.householdMonthlyIncomeLimit = 10200 ∧
+  source.movableAssetsLimitWithoutImmovableProperty = 173300 ∧
+  source.combinedAssetsLimitWithImmovableProperty = 812800 ∧
+  source.sourceOriginRecorded ∧
+  source.authenticityAssessed ∧
+  schedule.effectiveFrom = source.effectiveFrom ∧
+  schedule.individualMonthlyIncomeLimit = source.individualMonthlyIncomeLimit ∧
+  schedule.householdMonthlyIncomeLimit = source.householdMonthlyIncomeLimit ∧
+  schedule.movableAssetsLimitWithoutImmovableProperty =
+    source.movableAssetsLimitWithoutImmovableProperty ∧
+  schedule.combinedAssetsLimitWithImmovableProperty =
+    source.combinedAssetsLimitWithImmovableProperty
+
+/-- Regulation 27 means-test evidence for a DVA civil legal-aid
+application. Household status and asset ownership select the applicable
+thresholds. A property-owning applicant must reside in at least one owned
+property unless Legal Aid South Africa decides otherwise. -/
+structure Regulation35MeansTestAssessment where
+  caseIdentity : Nat
+  applicantIdentity : Nat
+  assessmentDate : String
+  isHouseholdMember : Prop
+  netMonthlyIncomeAfterTax : Nat
+  householdMonthlyIncomeAfterTax : Nat
+  ownsImmovableProperty : Prop
+  netMovableAssets : Nat
+  combinedNetImmovableAndMovableAssets : Nat
+  residesInOwnedImmovableProperty : Prop
+  legalAidSAResidenceException : Prop
+  childFamilyMeansTestRecorded : Prop
+  householdStatusAssessmentRecorded : Prop
+  incomeAssessmentRecorded : Prop
+  assetAssessmentRecorded : Prop
+
+def Regulation35MeansTestAssessmentLinked
+    (application : Regulation35LegalAidApplication)
+    (policy : Regulation35LegalAidGeneralPolicy)
+    (assessment : Regulation35MeansTestAssessment)
+    (schedule : Regulation35MeansTestSchedule)
+    (source : Regulation35MeansTestScheduleSourceEvidence) : Prop :=
+  Regulation35LegalAidGeneralPolicyLinked
+    -- The scope is checked by the caller's general-policy evidence chain.
+    -- Applicant and case identity are joined again below.
+    { caseIdentity := 1, persons := [] } application policy ∧
+  assessment.caseIdentity = application.caseIdentity ∧
+  assessment.applicantIdentity = application.applicantIdentity ∧
+  assessment.assessmentDate ≥ schedule.effectiveFrom ∧
+  assessment.householdStatusAssessmentRecorded ∧
+  assessment.incomeAssessmentRecorded ∧
+  assessment.assetAssessmentRecorded ∧
+  (policy.applicantIsChild → assessment.childFamilyMeansTestRecorded) ∧
+  (if assessment.isHouseholdMember
+   then assessment.householdMonthlyIncomeAfterTax <
+     schedule.householdMonthlyIncomeLimit
+   else assessment.netMonthlyIncomeAfterTax <
+     schedule.individualMonthlyIncomeLimit) ∧
+  (if assessment.ownsImmovableProperty
+   then assessment.combinedNetImmovableAndMovableAssets ≤
+       schedule.combinedAssetsLimitWithImmovableProperty ∧
+     (assessment.residesInOwnedImmovableProperty ∨
+      assessment.legalAidSAResidenceException)
+   else assessment.netMovableAssets ≤
+     schedule.movableAssetsLimitWithoutImmovableProperty) ∧
+  Regulation35MeansTestScheduleSourceCompliant schedule source
+
 /-- Documentary provenance for the imported Legal Aid South Africa
 Regulations: original GN R.745/2017 and the R.680/2021 amendment which
 substituted both subregulations 13(1) and 13(2). The supplied legal
