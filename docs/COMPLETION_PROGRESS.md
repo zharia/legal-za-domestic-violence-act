@@ -1,14 +1,12 @@
-## DVA-first execution correction and latest A5 increment — 27 December 2026
+## Latest DVA statutory increment — sections 1(2)(a)–(b) — 27 December 2026
 
-The primary deliverable remains the Domestic Violence Act 116 of 1998 itself. Legal Aid Regulations and Legal Aid Manual material is an external dependency/application layer; it is not text of the DVA and does not count as completion of DVA provisions. Preserve the existing Legal Aid model as separately attributed work. Do not let it displace the source-first A1/A2/A3 gates or the user-directed A5 priority.
+The DVA remains the primary legal subject. Legal Aid Regulations/Manual work is separately attributed external dependency work, not text of the DVA and not DVA completion progress.
 
-**DVA anchor:** s 1(2)(a), read with the s 1(1) “third-party actor” definition. **Checklist:** A5, bounded consumer reconciliation. **Primary source:** Act 14 of 2021 s 2, GG 45824, printed pp. 16–18; effective 14 April 2023 under Proclamation R.117/2023.
+**s 1(2)(a):** replaced the bare third-party actor qualification Boolean with the canonical `ThirdPartyActorOutsiderDefinitionLink`. The remedy now requires the same actor and complainant identities, the actor assessment and all six outsider-route exclusions, plus the counterfactual DVA-conduct and external PHA-harassment conditions. Added positive, identity-mismatch, absent-link and six individual missing-route regressions.
 
-Corrected a concrete consumer gap: Section1ThirdPartyHarassmentRemedyAvailable previously consumed a bare actorQualifiesAsThirdPartyActor proposition. It now consumes ThirdPartyActorOutsiderDefinitionLink, requiring the canonical actor assessment, all six outsider-route exclusions, and actor/complainant identity equality with the remedy facts. The counterfactual DVA-conduct and PHA-harassment conditions remain separate conjuncts. The PHA merits test remains external; no adjacent Act has been expanded.
+**s 1(2)(b):** replaced the bare paragraph (a) qualification and separate s 4 Boolean with a composition over the actual paragraph (a) remedy facts, the s 4 application, simultaneous filing and same-complainant identity. Added positive and negative regressions for each gateway. No unsupported same-actor/respondent condition has been introduced.
 
-Added a positive end-to-end case, wrong-actor and wrong-complainant cases, absent-link rejection, six independent missing-outsider-route regressions, and retained the counterfactual/PHA negative cases. The concurrent-application rule under s 1(2)(b) is unchanged.
-
-**Commits:** cd6c02cb4079d007d23f7f921839c62062e87412 (remove bare model field); 5eefea43ae5fce4babceac8dff984cc86db8732f (typed definition consumer); 06b49e76a5020a424dc6aa95e825957652877b54 (regressions). Exact-head CI is pending confirmation. Do not mark this increment accepted until the full Lean build and executable model inventory pass.
+**Latest code head:** `d70bcc009274d6ef2ee165bc6a89c6dd8c676338`. Exact-head full CI [52155708593](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52155708593) is queued. The previous run [52155153097](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52155153097) passed the full Lean build but failed in two unrelated existing Regulation 35 Legal Aid fixtures during executable inventory. The current DVA increment remains unaccepted until its exact-head workflow completes.
 
 # Completion progress ledger
 
