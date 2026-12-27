@@ -3622,6 +3622,11 @@ inductive Regulation31CourtOutcome
   deriving DecidableEq, Repr
 
 structure Regulation31Form39Content where
+  caseIdentity : Nat
+  complainantIdentity : Nat
+  respondentIdentity : Nat
+  applicantIdentity : Nat
+  existingProtectionOrderIdentity : Nat
   courtOutcome : Regulation31CourtOutcome
   applicantRole : Regulation30ApplicantRole
   requestedRelief : Regulation30RequestedRelief
@@ -3638,6 +3643,11 @@ structure Regulation31Form39Content where
   magistrateSignsOrder : Prop
 
 def Regulation31Form39ContentComplete (f : Regulation31Form39Content) : Prop :=
+  0 < f.caseIdentity ∧
+  0 < f.complainantIdentity ∧
+  0 < f.respondentIdentity ∧
+  0 < f.applicantIdentity ∧
+  0 < f.existingProtectionOrderIdentity ∧
   f.identifiesCourtAndCase ∧ f.identifiesComplainantAndRespondent ∧
   f.recordsApplicantIdNumberOrDateOfBirth ∧
   f.recordsRespondentIdNumberOrDateOfBirth ∧
@@ -3705,6 +3715,15 @@ def Regulation31IdentityLinked (i : Regulation31IdentityLink) : Prop :=
   i.clerkIdentity = i.clerkIdentityInComplainantForwarding ∧
   i.clerkIdentity = i.clerkIdentityInRespondentForwarding
 
+@[simp] def Regulation31Form39IdentityLinked
+    (i : Regulation31IdentityLink) (f : Regulation31Form39Content) : Prop :=
+  f.caseIdentity = i.caseIdentity ∧
+  f.complainantIdentity = i.complainantIdentity ∧
+  f.respondentIdentity = i.respondentIdentity ∧
+  f.applicantIdentity = i.applicantIdentity ∧
+  f.existingProtectionOrderIdentity = i.existingProtectionOrderIdentity ∧
+  f.applicantRole = i.applicantRole
+
 structure Regulation31VariationNotice where
   identity : Regulation31IdentityLink
   form39 : Regulation31Form39Content
@@ -3715,6 +3734,7 @@ structure Regulation31VariationNotice where
 def Regulation31Compliant (n : Regulation31VariationNotice) : Prop :=
   Regulation31IdentityLinked n.identity ∧
   Regulation31Form39ContentComplete n.form39 ∧
+  Regulation31Form39IdentityLinked n.identity n.form39 ∧
   n.form39.applicantRole = n.identity.applicantRole ∧
   n.noticeCorrespondsSubstantiallyWithForm39 ∧
   n.complainantForwarding.recipientIdentity = n.identity.complainantIdentity ∧
