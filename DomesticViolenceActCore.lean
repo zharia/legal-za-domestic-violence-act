@@ -1,8 +1,8 @@
-import DVAActOnlyPreamble
-import DVAActOnlyOffences
-import DVAActOnlyAmendmentChronology
-import DVAActOnlySchedule
-import DVAActOnlyCoverage
+import DVAActOnly.Preamble
+import DVAActOnly.Offences
+import DVAActOnly.AmendmentChronology
+import DVAActOnly.Schedule
+import DVAActOnly.Coverage
 
 /-!
 # Act-only core import boundary
