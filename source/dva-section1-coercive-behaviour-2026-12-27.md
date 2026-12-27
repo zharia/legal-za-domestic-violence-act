@@ -29,3 +29,8 @@ Exact-head full CI is pending. No acceptance claim is made until the full DVA-on
 ## Verification acceptance
 
 The module is integrated into `DomesticViolenceActCore`; the executable reports two alternatives. Exact-head full CI [52171372965](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52171372965) passed at code head `1a0e536e15a81dc56b1da4bc69e5ab7b8d894b43`, including whitespace validation, proof-hole scan, Lake resolution, full DVA-only Lean build and executable inventory.
+
+
+## Subsequent core-integration verification
+
+The current core import and executable inventory were re-run at exact code head `766894e8e3cc51a5f287f56c7fefd9eb521f7f24`. Full CI [52174227555](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52174227555) passed, including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable inventory. A later hygiene pass removed duplicate import/inventory/output lines; its exact-head CI is pending.
