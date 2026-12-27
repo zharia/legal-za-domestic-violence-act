@@ -89,4 +89,23 @@ def dvaSection1ImpairmentKinds : List DVASection1Impairment :=
 theorem dva_s1_disability_has_six_impairment_kinds :
     dvaSection1ImpairmentKinds.length = 6 := by decide
 
+
+example : ¬ DVASection1ProtectedPersonQualifies (.child 18) := by
+  simp [DVASection1ProtectedPersonQualifies,DVASection1Child]
+
+example : DVASection1ProtectedPersonQualifies
+    (.personWithDisability
+      { impairment := .sensory
+        severity := .moderate
+        limitationOfFunctionOrDailyActivities := True }) := by
+  simp [DVASection1ProtectedPersonQualifies,DVASection1DisabilityQualifies]
+
+example : ¬ DVASection1ProtectedPersonQualifies
+    (.personWithDisability
+      { impairment := .physical
+        severity := .severe
+        limitationOfFunctionOrDailyActivities := False }) := by
+  simp [DVASection1ProtectedPersonQualifies,DVASection1DisabilityQualifies]
+
+
 end DomesticViolenceAct
