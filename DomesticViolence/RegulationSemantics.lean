@@ -4782,6 +4782,12 @@ structure Regulation35LegalAidApplication where
   purpose : Regulation35LegalAidPurpose
   domesticViolenceMatter : Prop
   proceedingIsCivilMatter : Prop
+  applicationReceivedDate : String
+  applicationReceivedDateEvidenceIdentity : Nat
+  applicationReceivedDateISO8601Verified : Prop
+  applicationReceivedDateSourceLocator : String
+  applicationReceivedDateSourceOriginRecorded : Prop
+  applicationReceivedDateAuthenticityAssessed : Prop
   adviceOnRights : Prop
   adviceOnProcedure : Prop
   adviceOnProspects : Prop
@@ -5317,7 +5323,7 @@ structure Regulation35MeansTestAssessment where
   incomeCalculationArtifactIdentity : Nat
   assetCalculationArtifactIdentity : Nat
   assessmentDate : String
-  assessmentOnOrAfterScheduleEffectiveDate : Prop
+  assessmentDateISO8601Verified : Prop
   isHouseholdMember : Prop
   netMonthlyIncomeAfterTax : Nat
   householdMonthlyIncomeAfterTax : Nat
@@ -5356,6 +5362,14 @@ def Regulation35MeansTestAssessmentLinked
   assessment.householdStatusAssessmentRecorded ∧
   assessment.incomeAssessmentRecorded ∧
   assessment.assetAssessmentRecorded ∧
+  0 < application.applicationReceivedDateEvidenceIdentity ∧
+  application.applicationReceivedDateISO8601Verified ∧
+  application.applicationReceivedDateSourceLocator ≠ "" ∧
+  application.applicationReceivedDateSourceOriginRecorded ∧
+  application.applicationReceivedDateAuthenticityAssessed ∧
+  schedule.effectiveFrom ≤ application.applicationReceivedDate ∧
+  assessment.assessmentDateISO8601Verified ∧
+  application.applicationReceivedDate ≤ assessment.assessmentDate ∧
   (assessment.legalAidSAResidenceException →
     (∃ decisionIdentity,
       assessment.legalAidSAResidenceExceptionDecisionIdentity =
