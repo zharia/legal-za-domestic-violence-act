@@ -804,3 +804,8 @@ The typed `Regulation28Form36Content` now carries positive `caseIdentity` and `r
 ### Regulation 28 conviction-to-penalty sequencing — 27 December 2026
 
 `Regulation28SentenceLawful` now requires a conviction if either a fine or imprisonment is imposed, and requires a conviction to be accompanied by a fine, imprisonment or both. The one-year maximum imprisonment condition remains independent. Added a positive no-conviction/no-penalty case and a negative regression rejecting a penalty imposed without conviction. This makes the model reflect the Regulation 28(3) wording that liability to the prescribed penalty follows conviction, rather than merely limiting imprisonment duration after conviction. No fine ceiling is inferred because the subregulation specifies none. Exact-head CI pending.
+
+
+### Regulation 28 sentencing model correction — 27 December 2026
+
+The initial conviction/penalty biconditional has been superseded. On review, it imposed an unsupported requirement that every conviction must result in a fine or imprisonment. The corrected `Regulation28SentenceLawful` instead requires any fine or imprisonment to follow a conviction, while retaining the maximum one-year imprisonment ceiling. It does not invent a mandatory minimum sentence or require a particular sanction merely because a conviction occurred. Added a positive regression for conviction without an imposed fine or imprisonment, alongside the existing negative penalty-without-conviction case and the no-conviction/no-penalty case. The earlier biconditional implementation and its over-strong interpretation remain visible in commit history; the current model is the corrected, narrower invariant. Exact-head CI pending.
