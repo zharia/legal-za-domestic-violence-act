@@ -2708,6 +2708,7 @@ the named parties, protection order, breached term, breach event and
 destination police station to the police-report packet. -/
 structure Regulation27Form35Content where
   complainantIdentity : Nat
+  deponentIdentity : Nat
   respondentIdentity : Nat
   protectionOrderIdentity : Nat
   breachedTermIdentity : Nat
@@ -2754,6 +2755,8 @@ structure Regulation27Form35Content where
 def Regulation27Form35ContentCompliant
     (f : Regulation27Form35Content) : Prop :=
   0 < f.complainantIdentity ∧
+  0 < f.deponentIdentity ∧
+  f.deponentIdentity = f.complainantIdentity ∧
   0 < f.respondentIdentity ∧
   0 < f.protectionOrderIdentity ∧
   0 < f.breachedTermIdentity ∧
@@ -2901,6 +2904,7 @@ def Regulation27BreachIdentityLinked (j : Regulation27BreachReportJoin) : Prop :
   0 < l.breachEventIdentity ∧
   0 < l.policeStationIdentity ∧
   j.affidavit.form35Content.complainantIdentity = l.complainantIdentity ∧
+  j.affidavit.form35Content.deponentIdentity = l.affidavitDeponentIdentity ∧
   j.affidavit.form35Content.respondentIdentity = l.respondentIdentity ∧
   j.affidavit.form35Content.protectionOrderIdentity = l.protectionOrderIdentity ∧
   j.affidavit.form35Content.breachedTermIdentity = l.breachedTermIdentity ∧
