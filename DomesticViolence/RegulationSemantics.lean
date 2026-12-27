@@ -4369,6 +4369,100 @@ def Regulation34FinancialAssistanceSourceEvidenceLinked
      ¬ source.orderAuthenticityAssessmentRecorded ∧
      ¬ source.orderArtifactMatchesCourtRecord))
 
+/-- Regulation 34(2) imports the Magistrates' Courts Act witness
+financial-assistance regime. Section 51bis distinguishes the witness from
+a person necessarily required to accompany a witness because of youth or
+infirmity (including infirmity due to old age). The tariff is represented
+as an evidenced, versioned external instrument rather than a hard-coded
+amount. -/
+inductive Regulation34WitnessAllowanceClaimant where
+  | witness
+  | necessaryCompanion
+  deriving DecidableEq, Repr
+
+structure Regulation34WitnessAllowanceEvent where
+  caseIdentity : Nat
+  proceedingIdentity : Nat
+  witnessIdentity : Nat
+  claimantIdentity : Nat
+  claimantKind : Regulation34WitnessAllowanceClaimant
+  witnessAttendedDVAProceeding : Prop
+  companionNecessarilyRequired : Prop
+  witnessYouthOrInfirmityGround : Prop
+  courtTariffDecisionRecorded : Prop
+  prescribedTariffAmount : Nat
+  courtOrderedNoAllowance : Prop
+  courtOrderedOnlyPortion : Prop
+  allowedAllowanceAmount : Nat
+
+def Regulation34WitnessAllowanceCompliant
+    (event : Regulation34WitnessAllowanceEvent) : Prop :=
+  0 < event.caseIdentity ∧
+  0 < event.proceedingIdentity ∧
+  0 < event.witnessIdentity ∧
+  0 < event.claimantIdentity ∧
+  event.witnessAttendedDVAProceeding ∧
+  event.courtTariffDecisionRecorded ∧
+  (match event.claimantKind with
+   | .witness =>
+       event.claimantIdentity = event.witnessIdentity ∧
+       ¬ event.companionNecessarilyRequired ∧
+       ¬ event.witnessYouthOrInfirmityGround
+   | .necessaryCompanion =>
+       event.claimantIdentity ≠ event.witnessIdentity ∧
+       event.companionNecessarilyRequired ∧
+       event.witnessYouthOrInfirmityGround) ∧
+  ¬ (event.courtOrderedNoAllowance ∧ event.courtOrderedOnlyPortion) ∧
+  (if event.courtOrderedNoAllowance then
+     event.allowedAllowanceAmount = 0
+   else if event.courtOrderedOnlyPortion then
+     event.allowedAllowanceAmount < event.prescribedTariffAmount
+   else
+     event.allowedAllowanceAmount = event.prescribedTariffAmount) ∧
+  event.allowedAllowanceAmount ≤ event.prescribedTariffAmount
+
+/-- Evidence for the tariff actually applicable to the witness claim.
+This model deliberately does not assume that a historical Gazette tariff
+remains current. -/
+structure Regulation34WitnessAllowanceSourceEvidence where
+  caseIdentity : Nat
+  proceedingIdentity : Nat
+  witnessIdentity : Nat
+  claimantIdentity : Nat
+  tariffInstrumentIdentity : Nat
+  tariffProvisionIdentity : Nat
+  tariffInstrumentIdentityInRecord : Nat
+  tariffProvisionIdentityInRecord : Nat
+  prescribedTariffAmount : Nat
+  sourceLocatorRecorded : Prop
+  sourceOriginRecorded : Prop
+  authenticityAssessmentRecorded : Prop
+  effectiveAtAttendanceDate : Prop
+  sourceInstrumentIsSection51bisTariff : Prop
+
+def Regulation34WitnessAllowanceSourceEvidenceLinked
+    (event : Regulation34WitnessAllowanceEvent)
+    (source : Regulation34WitnessAllowanceSourceEvidence) : Prop :=
+  Regulation34WitnessAllowanceCompliant event ∧
+  0 < source.caseIdentity ∧
+  source.caseIdentity = event.caseIdentity ∧
+  0 < source.proceedingIdentity ∧
+  source.proceedingIdentity = event.proceedingIdentity ∧
+  0 < source.witnessIdentity ∧
+  source.witnessIdentity = event.witnessIdentity ∧
+  0 < source.claimantIdentity ∧
+  source.claimantIdentity = event.claimantIdentity ∧
+  0 < source.tariffInstrumentIdentity ∧
+  source.tariffInstrumentIdentity = source.tariffInstrumentIdentityInRecord ∧
+  0 < source.tariffProvisionIdentity ∧
+  source.tariffProvisionIdentity = source.tariffProvisionIdentityInRecord ∧
+  source.prescribedTariffAmount = event.prescribedTariffAmount ∧
+  source.sourceLocatorRecorded ∧
+  source.sourceOriginRecorded ∧
+  source.authenticityAssessmentRecorded ∧
+  source.effectiveAtAttendanceDate ∧
+  source.sourceInstrumentIsSection51bisTariff
+
 /-- Regulation 35 imports the 2017 legal-aid regulations for the listed
 protected classes, insofar as applicable to DVA proceedings. -/
 structure Regulation35LegalAidScope where
