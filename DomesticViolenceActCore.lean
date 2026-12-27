@@ -2,7 +2,7 @@ import DomesticViolence.Preamble
 import DomesticViolence.ActOnlyOffences
 import DomesticViolence.AmendmentChronology
 import DomesticViolence.Schedule
-import DomesticViolence.WholeAct
+import DomesticViolence.ActOnlyCoverage
 
 /-!
 # Act-only core import boundary
