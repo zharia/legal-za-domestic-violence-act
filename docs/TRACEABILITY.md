@@ -39,6 +39,7 @@ The source transcription is `source/domestic-violence-act-116-of-1998.md`. The s
 
 | DVA anchor | Statutory content | Lean representation | Verification |
 |---|---|---|---|
+| s 1, sexual abuse | Abusing, humiliating, degrading or otherwise violating sexual integrity, irrespective of external sexual-offence classification | `DVAActOnly/SexualAbuse.lean` | Four positive effects, negative case and independence theorem |
 | s 1, economic abuse (a)–(d) | Deprivation; unauthorised disposal; unauthorised use; coercion | `DVAActOnly/EconomicAbuse.lean` | Positive/negative route regressions; 4 route, 5 resource, 2 property, 2 coercion inventories |
 | s 2A(1)(a)–(b) | Two Ministerial designation routes by Gazette notice | `DVASection2A1DesignationFacts`, `DVASection2A1DesignationRoute` | Both positive routes and absent-Minister/absent-Gazette negatives |
 | s 2A(2)(a) | Report without delay, prescribed form, reasons, prescribed manner, social worker or SAPS recipient | `DVASection2AReportProcedureFacts`, `DVASection2AFullCompliance` | Both recipients; missing-form/reasons and report-identity negatives |
@@ -3353,3 +3354,8 @@ Positive and negative regressions cover the composed respondent/actor/complainan
 - **s 13(1)(a):** Section13SheriffDefinitionLink retains the general service actor link.
 - **Boundary:** qualification is conditional on selecting the sheriff branch; clerk and peace-officer branches retain their own statutory qualifications. Sheriffs Act appointment evidence is an external input.
 - **Textual-use correction:** the inventory now records the exact subsection locators s 5(3)(a)(iii), s 6(5)(b) and s 13(1)(a).
+
+
+## Latest exact-head verification
+
+Full CI [52165245832](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52165245832) passed at code head `9c53b7edbec06c5fbd31f8d7be0c8535325769ca`, including the sexual-abuse module, core import and executable inventory.
