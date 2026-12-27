@@ -114,3 +114,10 @@ The first semantics draft used temporary placeholder names in the child-assessme
 The first integrated proofs also failed because the simplifier did not unfold the child consultation application to its underlying initial-consultation record. The fixture proofs now unfold both records. This correction is committed in `6db023dbcd01429cd09b271add9f46d69680b3cb`. The final identity/provenance extension is in `a6b3231d0471d5e4c74d93553515cf3521632730` and its negative regressions in `7093d5c9945b2cc59ec2da1bf9348881a9d7cd9e`.
 
 Exact-head full CI for the combined current head remains pending; the inventory is not treated as accepted merely because the Lean build succeeds.
+
+
+### Regulation 23(5) assessment provenance — 27 December 2026
+
+The best-interests and substantial-injustice assessments now each carry their own positive evidence identity, child identity, source locator, origin record and authenticity assessment. Both assessment records must identify the same child as the legal-aid applicant. Regressions reject a substituted child identity, a missing injustice-assessment identity and an empty source locator. This keeps the statutory findings distinct and prevents two generic Boolean flags from standing in for the actual assessment records.
+
+Implementation commits: semantics `3b66cd10c4973da085cd6239b64307e6234a9b85`; fixture/regressions `3e36ecd63a9944e76a0b0c3fde3f2c2abf4416a4`. Exact-head full CI pending.
