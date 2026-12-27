@@ -71,6 +71,10 @@ theorem act_only_core_s17_4_penalty_limit :
     DVASection17Subsection4Penalty.maximumImprisonmentMonths = 36 :=
   dva_s17_4_penalty_thirty_six_months
 
+theorem act_only_core_s5b_provider_offence_inventory :
+    dvaSection5BProviderOffenceRoutes.length = 4 :=
+  dva_s5b_provider_offence_has_four_routes
+
 theorem act_only_core_s17_3_s5b_paragraph_inventory :
     dvaSection5B11Paragraphs.length = 4 :=
   dva_s17_3_cross_references_four_s5b_paragraphs
