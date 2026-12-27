@@ -1,0 +1,607 @@
+import DVAActOnly.Relationships
+
+namespace DomesticViolenceAct
+
+/-!
+# DVA section 1: harassment
+
+This module formalises only the DVA definition of harassment as substituted
+by Act 14 of 2021, section 2. The definition's nine paragraphs are represented
+as ten operative mechanisms because paragraph (a) has two alternatives.
+
+The DVA's own "communication" definition is represented separately from
+"electronic communication". Any qualification that the DVA expressly derives
+from another enactment remains an opaque proposition; no external enactment
+is imported.
+-/
+
+inductive DVASection1HarassmentMechanism
+  | followingWatchingStalkingPursuingAccosting
+  | loiteringNearRelevantPlace
+  | repeatedElectronicServiceContact
+  | repeatedSendingOrDeliveryOrPlacement
+  | unauthorisedAccessToCommunication
+  | nonConsensualMonitoringOrTracking
+  | unauthorisedEntryIntoExclusiveArea
+  | unreasonableInterferenceWithProperty
+  | abusiveCommunicationToComplainant
+  | abusiveCommunicationMadeAvailableToAnother
+  deriving DecidableEq, Repr
+
+inductive DVASection1HarassmentParagraph
+  | paragraphA
+  | paragraphB
+  | paragraphC
+  | paragraphD
+  | paragraphE
+  | paragraphF
+  | paragraphG
+  | paragraphH
+  | paragraphI
+  deriving DecidableEq, Repr
+
+def DVASection1HarassmentMechanismParagraph :
+    DVASection1HarassmentMechanism → DVASection1HarassmentParagraph
+  | .followingWatchingStalkingPursuingAccosting => .paragraphA
+  | .loiteringNearRelevantPlace => .paragraphA
+  | .repeatedElectronicServiceContact => .paragraphB
+  | .repeatedSendingOrDeliveryOrPlacement => .paragraphC
+  | .unauthorisedAccessToCommunication => .paragraphD
+  | .nonConsensualMonitoringOrTracking => .paragraphE
+  | .unauthorisedEntryIntoExclusiveArea => .paragraphF
+  | .unreasonableInterferenceWithProperty => .paragraphG
+  | .abusiveCommunicationToComplainant => .paragraphH
+  | .abusiveCommunicationMadeAvailableToAnother => .paragraphI
+
+def dvaSection1HarassmentParagraphs : List DVASection1HarassmentParagraph :=
+  [ .paragraphA, .paragraphB, .paragraphC, .paragraphD, .paragraphE
+  , .paragraphF, .paragraphG, .paragraphH, .paragraphI ]
+
+def dvaSection1HarassmentMechanisms : List DVASection1HarassmentMechanism :=
+  [ .followingWatchingStalkingPursuingAccosting
+  , .loiteringNearRelevantPlace
+  , .repeatedElectronicServiceContact
+  , .repeatedSendingOrDeliveryOrPlacement
+  , .unauthorisedAccessToCommunication
+  , .nonConsensualMonitoringOrTracking
+  , .unauthorisedEntryIntoExclusiveArea
+  , .unreasonableInterferenceWithProperty
+  , .abusiveCommunicationToComplainant
+  , .abusiveCommunicationMadeAvailableToAnother ]
+
+theorem dva_s1_harassment_has_nine_statutory_paragraphs :
+    dvaSection1HarassmentParagraphs.length = 9 := by decide
+
+theorem dva_s1_harassment_has_ten_operational_mechanisms :
+    dvaSection1HarassmentMechanisms.length = 10 := by decide
+
+inductive DVASection1HarassmentTarget
+  | complainant
+  | relatedPerson
+  deriving DecidableEq, Repr
+
+inductive DVASection1HarassmentRelevantPlace
+  | residence
+  | workplace
+  | placeOfBusiness
+  | placeOfStudy
+  | placeWherePersonHappensToBe
+  deriving DecidableEq, Repr
+
+def dvaSection1HarassmentRelevantPlaces :
+    List DVASection1HarassmentRelevantPlace :=
+  [ .residence, .workplace, .placeOfBusiness, .placeOfStudy
+  , .placeWherePersonHappensToBe ]
+
+theorem dva_s1_harassment_has_five_relevant_place_classes :
+    dvaSection1HarassmentRelevantPlaces.length = 5 := by decide
+
+/-! The DVA defines "communication" as anything used to impart information or
+ideas, includes the listed media, and expressly excludes an electronic
+communication. The electronic-communication classification is a separate
+DVA-defined term whose external statutory component is kept opaque. -/
+
+inductive DVASection1CommunicationMedium
+  | letter
+  | text
+  | photo
+  | videoRecording
+  | audioRecording
+  | otherMeansOfImpartingInformationOrIdeas
+  deriving DecidableEq, Repr
+
+def dvaSection1CommunicationIllustrations :
+    List DVASection1CommunicationMedium :=
+  [ .letter, .text, .photo, .videoRecording, .audioRecording ]
+
+theorem dva_s1_communication_has_five_express_illustrations :
+    dvaSection1CommunicationIllustrations.length = 5 := by decide
+
+inductive DVASection1HarassmentCommunicationClass
+  | communication
+      (medium : DVASection1CommunicationMedium)
+      (usedToImpartInformationOrIdeas : Prop)
+  | electronicCommunication
+      (qualifiesAsElectronicCommunicationUnderDVAReference : Prop)
+
+def DVASection1HarassmentCommunicationQualifies :
+    DVASection1HarassmentCommunicationClass → Prop
+  | .communication _ usedToImpart => usedToImpart
+  | .electronicCommunication externalQualification => externalQualification
+
+inductive DVASection1HarassmentCommunicationEvent
+  | repeatedSendingOrDeliveryOfCommunication
+  | communicationLeftForDiscovery
+  | unauthorisedAccessToCommunication
+  | unauthorisedAccessToElectronicCommunication
+  | electronicDisclosureToComplainant
+  | communicationReceivedByComplainant
+  | electronicDisclosureToAnotherPerson
+  | communicationMadeAvailableToAnotherPerson
+  deriving DecidableEq, Repr
+
+structure DVASection1HarassmentCommunicationEvidence where
+  identity : Nat
+  communicationClass : DVASection1HarassmentCommunicationClass
+  event : DVASection1HarassmentCommunicationEvent
+
+def DVASection1HarassmentCommunicationEvidence.QualifiesFor
+    (e : DVASection1HarassmentCommunicationEvidence)
+    (expected : DVASection1HarassmentCommunicationEvent) : Prop :=
+  e.event = expected ∧
+    match expected, e.communicationClass with
+    | .repeatedSendingOrDeliveryOfCommunication,
+        .communication _ qualifies => qualifies
+    | .communicationLeftForDiscovery, .communication _ qualifies => qualifies
+    | .unauthorisedAccessToCommunication, .communication _ qualifies => qualifies
+    | .unauthorisedAccessToElectronicCommunication,
+        .electronicCommunication qualifies => qualifies
+    | .electronicDisclosureToComplainant,
+        .electronicCommunication qualifies => qualifies
+    | .communicationReceivedByComplainant, .communication _ qualifies => qualifies
+    | .electronicDisclosureToAnotherPerson,
+        .electronicCommunication qualifies => qualifies
+    | .communicationMadeAvailableToAnotherPerson, .communication _ qualifies =>
+        qualifies
+    | _, _ => False
+
+inductive DVASection1HarassmentDisclosureEffect
+  | abusiveDegradingOffensiveOrHumiliating
+  | violatesOrOffendsSexualIntegrityOrDignity
+  | inspiresBeliefOfHarmOrPropertyDamage
+  | containsInformationOfPrivateNature
+  deriving DecidableEq, Repr
+
+inductive DVASection1HarassmentParagraphABeliefScope
+  | bothFollowingAndLoitering
+  | loiteringOnly
+  deriving DecidableEq, Repr
+
+/-- Preserve the unresolved syntactic scope of the trailing paragraph (a)
+relative clause. The default is the common-scope reading; the alternative
+nearest-antecedent reading remains available for independent legal review. -/
+structure DVASection1HarassmentFacts where
+  mechanism : DVASection1HarassmentMechanism
+  complainantIdentity : Nat
+  targetIdentity : Nat
+  target : DVASection1HarassmentTarget
+  relatedPersonEvidence : Option DVASection1RelatedPersonEvidence := none
+  relevantPlace : Option DVASection1HarassmentRelevantPlace := none
+
+  paragraphAConductIsUnreasonable : Prop := False
+  paragraphABeliefOfHarmOrPropertyDamage : Prop := False
+
+  repeatedElectronicServiceContactOccurred : Prop := False
+  contactByDVAElectronicCommunicationsService : Prop := False
+  conversationEnsued : Prop := False
+  informationWasConveyed : Prop := False
+
+  repeatedSendingOrDeliveryOfPackagesOrOtherObjects : Prop := False
+  leavingPackagesOrOtherObjectsForDiscovery : Prop := False
+  repeatedSendingOrDeliveryOfCommunication : Prop := False
+  leavingCommunicationForDiscovery : Prop := False
+
+  communicationEvidence : Option DVASection1HarassmentCommunicationEvidence := none
+  communicationEventIdentity : Option Nat := none
+
+  monitoringOrTrackingOfMovementsActivitiesOrAssociations : Prop := False
+  complainantConsentedToMonitoringOrTracking : Prop := False
+
+  entryIntoExclusivePartOfJointResidence : Prop := False
+  entryIntoOtherPropertyOfComplainant : Prop := False
+  entryWithoutComplainantPermission : Prop := False
+
+  interferenceWithPropertyOccurred : Prop := False
+  propertyExclusivelyUsedByOrInPossessionOfComplainant : Prop := False
+  propertyInterferenceIsUnreasonable : Prop := False
+
+  communicationDisclosedToOrReceivedByComplainant : Prop := False
+  communicationMadeAvailableToAnotherPersonConcerningComplainant : Prop := False
+  disclosureEffect : Option DVASection1HarassmentDisclosureEffect := none
+
+def DVASection1HarassmentTargetLinked
+    (f : DVASection1HarassmentFacts) : Prop :=
+  match f.target with
+  | .complainant =>
+      f.targetIdentity = f.complainantIdentity ∧
+        f.relatedPersonEvidence = none
+  | .relatedPerson =>
+      ∃ evidence,
+        f.relatedPersonEvidence = some evidence ∧
+        evidence.complainantIdentity = f.complainantIdentity ∧
+        evidence.relatedPersonIdentity = f.targetIdentity ∧
+        DVASection1RelatedPersonEstablished evidence
+
+def DVASection1HarassmentComplainantTargeted
+    (f : DVASection1HarassmentFacts) : Prop :=
+  f.target = .complainant ∧
+    f.targetIdentity = f.complainantIdentity ∧
+    f.relatedPersonEvidence = none
+
+def DVASection1HarassmentCommunicationEvidenceLinked
+    (f : DVASection1HarassmentFacts)
+    (expected : DVASection1HarassmentCommunicationEvent) : Prop :=
+  ∃ evidence,
+    f.communicationEvidence = some evidence ∧
+    f.communicationEventIdentity = some evidence.identity ∧
+    evidence.QualifiesFor expected
+
+def DVASection1HarassmentQualifiesUnder
+    (beliefScope : DVASection1HarassmentParagraphABeliefScope)
+    (f : DVASection1HarassmentFacts) : Prop :=
+  match f.mechanism with
+  | .followingWatchingStalkingPursuingAccosting =>
+      DVASection1HarassmentTargetLinked f ∧
+      f.paragraphAConductIsUnreasonable ∧
+      (beliefScope = .loiteringOnly ∨
+        f.paragraphABeliefOfHarmOrPropertyDamage)
+  | .loiteringNearRelevantPlace =>
+      DVASection1HarassmentTargetLinked f ∧
+      f.relevantPlace.isSome ∧
+      f.paragraphAConductIsUnreasonable ∧
+      f.paragraphABeliefOfHarmOrPropertyDamage
+  | .repeatedElectronicServiceContact =>
+      DVASection1HarassmentComplainantTargeted f ∧
+      f.repeatedElectronicServiceContactOccurred ∧
+      f.contactByDVAElectronicCommunicationsService
+  | .repeatedSendingOrDeliveryOrPlacement =>
+      DVASection1HarassmentComplainantTargeted f ∧
+      (f.repeatedSendingOrDeliveryOfPackagesOrOtherObjects ∨
+        f.leavingPackagesOrOtherObjectsForDiscovery ∨
+        (f.repeatedSendingOrDeliveryOfCommunication ∧
+          DVASection1HarassmentCommunicationEvidenceLinked f
+            .repeatedSendingOrDeliveryOfCommunication) ∨
+        (f.leavingCommunicationForDiscovery ∧
+          DVASection1HarassmentCommunicationEvidenceLinked f
+            .communicationLeftForDiscovery))
+  | .unauthorisedAccessToCommunication =>
+      DVASection1HarassmentComplainantTargeted f ∧
+      (DVASection1HarassmentCommunicationEvidenceLinked f
+          .unauthorisedAccessToCommunication ∨
+        DVASection1HarassmentCommunicationEvidenceLinked f
+          .unauthorisedAccessToElectronicCommunication)
+  | .nonConsensualMonitoringOrTracking =>
+      DVASection1HarassmentComplainantTargeted f ∧
+      f.monitoringOrTrackingOfMovementsActivitiesOrAssociations ∧
+      ¬ f.complainantConsentedToMonitoringOrTracking
+  | .unauthorisedEntryIntoExclusiveArea =>
+      DVASection1HarassmentComplainantTargeted f ∧
+      (f.entryIntoExclusivePartOfJointResidence ∨
+        f.entryIntoOtherPropertyOfComplainant) ∧
+      f.entryWithoutComplainantPermission
+  | .unreasonableInterferenceWithProperty =>
+      DVASection1HarassmentComplainantTargeted f ∧
+      f.interferenceWithPropertyOccurred ∧
+      f.propertyExclusivelyUsedByOrInPossessionOfComplainant ∧
+      f.propertyInterferenceIsUnreasonable
+  | .abusiveCommunicationToComplainant =>
+      DVASection1HarassmentComplainantTargeted f ∧
+      f.communicationDisclosedToOrReceivedByComplainant ∧
+      (DVASection1HarassmentCommunicationEvidenceLinked f
+          .electronicDisclosureToComplainant ∨
+        DVASection1HarassmentCommunicationEvidenceLinked f
+          .communicationReceivedByComplainant) ∧
+      (f.disclosureEffect =
+          some .abusiveDegradingOffensiveOrHumiliating ∨
+        f.disclosureEffect =
+          some .violatesOrOffendsSexualIntegrityOrDignity ∨
+        f.disclosureEffect =
+          some .inspiresBeliefOfHarmOrPropertyDamage)
+  | .abusiveCommunicationMadeAvailableToAnother =>
+      DVASection1HarassmentComplainantTargeted f ∧
+      f.communicationMadeAvailableToAnotherPersonConcerningComplainant ∧
+      (DVASection1HarassmentCommunicationEvidenceLinked f
+          .electronicDisclosureToAnotherPerson ∨
+        DVASection1HarassmentCommunicationEvidenceLinked f
+          .communicationMadeAvailableToAnotherPerson) ∧
+      f.disclosureEffect.isSome
+
+def DVASection1HarassmentQualifies
+    (f : DVASection1HarassmentFacts) : Prop :=
+  DVASection1HarassmentQualifiesUnder
+    .bothFollowingAndLoitering f
+
+def DVASection1HarassmentFacts.form
+    (_f : DVASection1HarassmentFacts) : DVASection1DomesticViolenceForm :=
+  .harassment
+
+theorem dva_s1_harassment_requires_unreasonable_paragraph_a_conduct
+    (scope : DVASection1HarassmentParagraphABeliefScope)
+    (f : DVASection1HarassmentFacts)
+    (h : DVASection1HarassmentQualifiesUnder scope f)
+    (hRoute : f.mechanism =
+      .followingWatchingStalkingPursuingAccosting ∨
+      f.mechanism = .loiteringNearRelevantPlace) :
+    f.paragraphAConductIsUnreasonable := by
+  cases f.mechanism <;> simp_all [DVASection1HarassmentQualifiesUnder]
+
+theorem dva_s1_harassment_paragraph_b_does_not_require_conversation_or_information
+    (f : DVASection1HarassmentFacts)
+    (h : DVASection1HarassmentQualifiesUnder
+      .bothFollowingAndLoitering f)
+    (hRoute : f.mechanism = .repeatedElectronicServiceContact) :
+    ¬ f.conversationEnsued ∧ ¬ f.informationWasConveyed →
+      DVASection1HarassmentQualifiesUnder
+        .bothFollowingAndLoitering f := by
+  intro _
+  exact h
+
+theorem dva_s1_harassment_tracking_requires_absence_of_consent
+    (f : DVASection1HarassmentFacts)
+    (h : DVASection1HarassmentQualifies f) :
+    f.mechanism = .nonConsensualMonitoringOrTracking →
+      ¬ f.complainantConsentedToMonitoringOrTracking := by
+  intro hRoute
+  simp [DVASection1HarassmentQualifies,
+    DVASection1HarassmentQualifiesUnder,hRoute] at h
+  exact h.2.2.2
+
+theorem dva_s1_harassment_entry_requires_no_permission
+    (f : DVASection1HarassmentFacts)
+    (h : DVASection1HarassmentQualifies f)
+    (hRoute : f.mechanism = .unauthorisedEntryIntoExclusiveArea) :
+    f.entryWithoutComplainantPermission := by
+  simp [DVASection1HarassmentQualifies,
+    DVASection1HarassmentQualifiesUnder,hRoute] at h
+  exact h.2.2.2
+
+theorem dva_s1_harassment_property_interference_is_unreasonable
+    (f : DVASection1HarassmentFacts)
+    (h : DVASection1HarassmentQualifies f)
+    (hRoute : f.mechanism = .unreasonableInterferenceWithProperty) :
+    f.propertyInterferenceIsUnreasonable := by
+  simp [DVASection1HarassmentQualifies,
+    DVASection1HarassmentQualifiesUnder,hRoute] at h
+  exact h.2.2.2.2
+
+example : DVASection1HarassmentQualifies
+    { mechanism := .repeatedElectronicServiceContact
+      complainantIdentity := 1
+      targetIdentity := 1
+      target := .complainant
+      repeatedElectronicServiceContactOccurred := True
+      contactByDVAElectronicCommunicationsService := True
+      conversationEnsued := False
+      informationWasConveyed := False } := by
+  simp [DVASection1HarassmentQualifies,
+    DVASection1HarassmentQualifiesUnder,
+    DVASection1HarassmentComplainantTargeted]
+
+example : ¬ DVASection1HarassmentQualifies
+    { mechanism := .repeatedElectronicServiceContact
+      complainantIdentity := 1
+      targetIdentity := 1
+      target := .complainant
+      repeatedElectronicServiceContactOccurred := False
+      contactByDVAElectronicCommunicationsService := True } := by
+  simp [DVASection1HarassmentQualifies,
+    DVASection1HarassmentQualifiesUnder,
+    DVASection1HarassmentComplainantTargeted]
+
+example : DVASection1HarassmentQualifies
+    { mechanism := .followingWatchingStalkingPursuingAccosting
+      complainantIdentity := 1
+      targetIdentity := 1
+      target := .complainant
+      paragraphAConductIsUnreasonable := True
+      paragraphABeliefOfHarmOrPropertyDamage := True } := by
+  simp [DVASection1HarassmentQualifies,
+    DVASection1HarassmentQualifiesUnder,
+    DVASection1HarassmentTargetLinked]
+
+example : ¬ DVASection1HarassmentQualifies
+    { mechanism := .followingWatchingStalkingPursuingAccosting
+      complainantIdentity := 1
+      targetIdentity := 1
+      target := .complainant
+      paragraphAConductIsUnreasonable := False
+      paragraphABeliefOfHarmOrPropertyDamage := True } := by
+  simp [DVASection1HarassmentQualifies,
+    DVASection1HarassmentQualifiesUnder,
+    DVASection1HarassmentTargetLinked]
+
+example : DVASection1HarassmentQualifiesUnder
+    .loiteringOnly
+    { mechanism := .followingWatchingStalkingPursuingAccosting
+      complainantIdentity := 1
+      targetIdentity := 1
+      target := .complainant
+      paragraphAConductIsUnreasonable := True
+      paragraphABeliefOfHarmOrPropertyDamage := False } := by
+  simp [DVASection1HarassmentQualifiesUnder,
+    DVASection1HarassmentTargetLinked]
+
+example : ¬ DVASection1HarassmentQualifies
+    { mechanism := .loiteringNearRelevantPlace
+      complainantIdentity := 1
+      targetIdentity := 1
+      target := .complainant
+      relevantPlace := some .workplace
+      paragraphAConductIsUnreasonable := True
+      paragraphABeliefOfHarmOrPropertyDamage := False } := by
+  simp [DVASection1HarassmentQualifies,
+    DVASection1HarassmentQualifiesUnder,
+    DVASection1HarassmentTargetLinked]
+
+example : DVASection1HarassmentQualifies
+    { mechanism := .nonConsensualMonitoringOrTracking
+      complainantIdentity := 1
+      targetIdentity := 1
+      target := .complainant
+      monitoringOrTrackingOfMovementsActivitiesOrAssociations := True
+      complainantConsentedToMonitoringOrTracking := False } := by
+  simp [DVASection1HarassmentQualifies,
+    DVASection1HarassmentQualifiesUnder,
+    DVASection1HarassmentComplainantTargeted]
+
+example : ¬ DVASection1HarassmentQualifies
+    { mechanism := .nonConsensualMonitoringOrTracking
+      complainantIdentity := 1
+      targetIdentity := 1
+      target := .complainant
+      monitoringOrTrackingOfMovementsActivitiesOrAssociations := True
+      complainantConsentedToMonitoringOrTracking := True } := by
+  simp [DVASection1HarassmentQualifies,
+    DVASection1HarassmentQualifiesUnder,
+    DVASection1HarassmentComplainantTargeted]
+
+example : DVASection1HarassmentQualifies
+    { mechanism := .unauthorisedEntryIntoExclusiveArea
+      complainantIdentity := 1
+      targetIdentity := 1
+      target := .complainant
+      entryIntoOtherPropertyOfComplainant := True
+      entryWithoutComplainantPermission := True } := by
+  simp [DVASection1HarassmentQualifies,
+    DVASection1HarassmentQualifiesUnder,
+    DVASection1HarassmentComplainantTargeted]
+
+example : ¬ DVASection1HarassmentQualifies
+    { mechanism := .unauthorisedEntryIntoExclusiveArea
+      complainantIdentity := 1
+      targetIdentity := 1
+      target := .complainant
+      entryIntoExclusivePartOfJointResidence := True
+      entryWithoutComplainantPermission := False } := by
+  simp [DVASection1HarassmentQualifies,
+    DVASection1HarassmentQualifiesUnder,
+    DVASection1HarassmentComplainantTargeted]
+
+example : DVASection1HarassmentQualifies
+    { mechanism := .unreasonableInterferenceWithProperty
+      complainantIdentity := 1
+      targetIdentity := 1
+      target := .complainant
+      interferenceWithPropertyOccurred := True
+      propertyExclusivelyUsedByOrInPossessionOfComplainant := True
+      propertyInterferenceIsUnreasonable := True } := by
+  simp [DVASection1HarassmentQualifies,
+    DVASection1HarassmentQualifiesUnder,
+    DVASection1HarassmentComplainantTargeted]
+
+example : ¬ DVASection1HarassmentQualifies
+    { mechanism := .unreasonableInterferenceWithProperty
+      complainantIdentity := 1
+      targetIdentity := 1
+      target := .complainant
+      interferenceWithPropertyOccurred := True
+      propertyExclusivelyUsedByOrInPossessionOfComplainant := False
+      propertyInterferenceIsUnreasonable := True } := by
+  simp [DVASection1HarassmentQualifies,
+    DVASection1HarassmentQualifiesUnder,
+    DVASection1HarassmentComplainantTargeted]
+
+example : DVASection1HarassmentQualifies
+    { mechanism := .unauthorisedAccessToCommunication
+      complainantIdentity := 1
+      targetIdentity := 1
+      target := .complainant
+      communicationEvidence := some {
+        identity := 41
+        communicationClass := .communication .text True
+        event := .unauthorisedAccessToCommunication }
+      communicationEventIdentity := some 41 } := by
+  simp [DVASection1HarassmentQualifies,
+    DVASection1HarassmentQualifiesUnder,
+    DVASection1HarassmentComplainantTargeted,
+    DVASection1HarassmentCommunicationEvidenceLinked,
+    DVASection1HarassmentCommunicationEvidence.QualifiesFor]
+
+example : ¬ DVASection1HarassmentQualifies
+    { mechanism := .unauthorisedAccessToCommunication
+      complainantIdentity := 1
+      targetIdentity := 1
+      target := .complainant
+      communicationEvidence := some {
+        identity := 41
+        communicationClass := .communication .text True
+        event := .unauthorisedAccessToCommunication }
+      communicationEventIdentity := some 42 } := by
+  simp [DVASection1HarassmentQualifies,
+    DVASection1HarassmentQualifiesUnder,
+    DVASection1HarassmentComplainantTargeted,
+    DVASection1HarassmentCommunicationEvidenceLinked,
+    DVASection1HarassmentCommunicationEvidence.QualifiesFor]
+
+example : ¬ DVASection1HarassmentCommunicationEvidence.QualifiesFor
+    { identity := 41
+      communicationClass := .communication .text True
+      event := .unauthorisedAccessToCommunication }
+    .unauthorisedAccessToElectronicCommunication := by
+  simp [DVASection1HarassmentCommunicationEvidence.QualifiesFor]
+
+example : DVASection1HarassmentQualifies
+    { mechanism := .abusiveCommunicationToComplainant
+      complainantIdentity := 1
+      targetIdentity := 1
+      target := .complainant
+      communicationDisclosedToOrReceivedByComplainant := True
+      communicationEvidence := some {
+        identity := 51
+        communicationClass := .electronicCommunication True
+        event := .electronicDisclosureToComplainant }
+      communicationEventIdentity := some 51
+      disclosureEffect := some .inspiresBeliefOfHarmOrPropertyDamage } := by
+  simp [DVASection1HarassmentQualifies,
+    DVASection1HarassmentQualifiesUnder,
+    DVASection1HarassmentComplainantTargeted,
+    DVASection1HarassmentCommunicationEvidenceLinked,
+    DVASection1HarassmentCommunicationEvidence.QualifiesFor]
+
+example : DVASection1HarassmentQualifies
+    { mechanism := .abusiveCommunicationMadeAvailableToAnother
+      complainantIdentity := 1
+      targetIdentity := 1
+      target := .complainant
+      communicationMadeAvailableToAnotherPersonConcerningComplainant := True
+      communicationEvidence := some {
+        identity := 61
+        communicationClass := .communication .photo True
+        event := .communicationMadeAvailableToAnotherPerson }
+      communicationEventIdentity := some 61
+      disclosureEffect := some .containsInformationOfPrivateNature } := by
+  simp [DVASection1HarassmentQualifies,
+    DVASection1HarassmentQualifiesUnder,
+    DVASection1HarassmentComplainantTargeted,
+    DVASection1HarassmentCommunicationEvidenceLinked,
+    DVASection1HarassmentCommunicationEvidence.QualifiesFor]
+
+example : ¬ DVASection1HarassmentQualifies
+    { mechanism := .abusiveCommunicationMadeAvailableToAnother
+      complainantIdentity := 1
+      targetIdentity := 1
+      target := .complainant
+      communicationMadeAvailableToAnotherPersonConcerningComplainant := True
+      communicationEvidence := some {
+        identity := 61
+        communicationClass := .communication .photo True
+        event := .communicationMadeAvailableToAnotherPerson }
+      communicationEventIdentity := some 62
+      disclosureEffect := some .containsInformationOfPrivateNature } := by
+  simp [DVASection1HarassmentQualifies,
+    DVASection1HarassmentQualifiesUnder,
+    DVASection1HarassmentComplainantTargeted,
+    DVASection1HarassmentCommunicationEvidenceLinked,
+    DVASection1HarassmentCommunicationEvidence.QualifiesFor]
+
+end DomesticViolenceAct
