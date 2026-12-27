@@ -4915,6 +4915,8 @@ structure Regulation29NotificationSourceEvidence where
   stationReturnRecordIdentity : Nat
   commissionerReturnRecordIdentity : Nat
   icmsCaptureRecordIdentity : Nat
+  icmsCaptureArtifactIdentity : Nat
+  icmsCaptureArtifactIdentityInRecord : Nat
   caseIdentity : Nat
   caseIdentityInForm37 : Nat
   caseIdentityInStationService : Nat
@@ -4997,6 +4999,9 @@ def Regulation29NotificationSourceEvidenceLinked
   0 < source.commissionerReturnRecordIdentity ∧
   source.stationReturnRecordIdentity ≠ source.commissionerReturnRecordIdentity ∧
   0 < source.icmsCaptureRecordIdentity ∧
+  0 < source.icmsCaptureArtifactIdentity ∧
+  source.icmsCaptureArtifactIdentity =
+    source.icmsCaptureArtifactIdentityInRecord ∧
   source.caseIdentity = join.identity.caseIdentity ∧
   source.caseIdentity = source.caseIdentityInForm37 ∧
   source.caseIdentity = source.caseIdentityInStationService ∧
