@@ -8951,3 +8951,16 @@ Added a distinct deponent identity to `Regulation26Form34ContentCompliant` and r
 ### Regulation 27 — Form 35 deponent identity — 27 December 2026
 
 Added a distinct deponent identity to `Regulation27Form35Content`; compliance requires it to be positive and equal to the complainant identity. The Regulation 27 identity join now explicitly equates the Form 35 content deponent with the affidavit deponent identity already linked to the complainant and police receipt. Added a negative regression for a substituted deponent. This closes the gap between the existing actor-level identity link and the actual typed Form 35 content record.
+
+
+### Regulation 28 — concrete clerk-copy dispatch artifact — 27 December 2026
+
+Extended `Regulation28NoticeSourceEvidence` to identify the Form 36 copy sent to the protection-order clerk. The dispatched document is required to be the same notice document; the copy's own positive artifact identity is bound to the dispatch record and accompanied by an artifact-match assertion. A copy artifact may differ from the original notice artifact. Negative regressions reject substituted document and artifact identities. The source audit and unit ledger now record this requirement. Exact-head CI pending.
+
+### Exact-head verification — Form 34 complainant deponent
+
+The Form 34 complainant/deponent identity change passed the pinned Lean build, proof-hole scan and executable model inventory at code head `163ca5e16e7c67cb7c3190568446b65bdeec30e6` in [run 52033338233](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52033338233). An earlier run on the semantics commit alone failed because it preceded the matching fixture update; this was corrected by the subsequent verification commit and remains visible in Actions history.
+
+### Exact-head verification — Form 35 complainant deponent
+
+The Form 35 typed-content/deponent identity change passed the pinned Lean build, proof-hole scan and executable model inventory at code head `25b5979d7c1bd14119c8de0d25cdd78428db2386` in [run 52033804822](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52033804822). The preceding semantics-only run `52033752741` failed because it preceded the fixture update; the matching verification commit passed.
