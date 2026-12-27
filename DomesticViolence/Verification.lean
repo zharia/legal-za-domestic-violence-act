@@ -19934,6 +19934,7 @@ example :
           identifiesCourtAndDateOfProtectionOrder := True
           statesWarrantAuthorisedUnderSection8_1_a := True
           statesExecutionSuspendedUntilBreach := True
+          statesSuspensionNamesProhibitionConditionObligationOrOtherOrder := True
           statesRespondentMustHaveBeenServedWithProtectionOrder := True
           statesComplainantMustSubmitAffidavitOfBreach := True
           statesAffidavitMustDescribeNatureAndCircumstancesOfBreach := True
@@ -39489,6 +39490,7 @@ def regulation25ValidForm33Content : Regulation25Form33Content :=
     identifiesCourtAndDateOfProtectionOrder := True
     statesWarrantAuthorisedUnderSection8_1_a := True
     statesExecutionSuspendedUntilBreach := True
+    statesSuspensionNamesProhibitionConditionObligationOrOtherOrder := True
     statesRespondentMustHaveBeenServedWithProtectionOrder := True
     statesComplainantMustSubmitAffidavitOfBreach := True
     statesAffidavitMustDescribeNatureAndCircumstancesOfBreach := True
@@ -39782,6 +39784,15 @@ warrant that omits the breach condition is not a complete prescribed form. -/
 example : ¬ Regulation25Form33ContentComplete
     { regulation25ValidForm33Content with
       statesExecutionSuspendedUntilBreach := False } := by
+  simp [Regulation25Form33ContentComplete, regulation25ValidForm33Content]
+
+/-- Form 33 must enumerate the protection-order terms whose
+contravention activates the suspended warrant: prohibition, condition,
+obligation or any other order. A generic reference to breach alone is
+insufficient to establish that the prescribed wording is present. -/
+example : ¬ Regulation25Form33ContentComplete
+    { regulation25ValidForm33Content with
+      statesSuspensionNamesProhibitionConditionObligationOrOtherOrder := False } := by
   simp [Regulation25Form33ContentComplete, regulation25ValidForm33Content]
 
 /-- Form 33 cannot carry an unbound applicant identity. -/
