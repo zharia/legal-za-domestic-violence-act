@@ -27,6 +27,12 @@ The s 17(3) provider/employee offence vocabulary is separated into `DomesticViol
 
 The new text model and extracted vocabulary are in the Act-only executable dependency path. The first CI attempts after extraction built Lean modules but failed in `ElectronicCommunications.lean` because its former transitive `Offences` import had also supplied DVA definition, procedure and good-cause types. Direct imports for those DVA modules have been restored. Exact-head workflow for the import correction: [52158371463](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52158371463). It was running when this note was written; no success is claimed until it completes.
 
+## Subsequent formalisation increment — 27 December 2026
+
+Expanded DomesticViolence/ActOnlyOffences.lean to cover all four s 17(1) paragraph classes, original and amended penalty profiles, first/subsequent conviction bands, the s 17(2) s 5A(3) cross-reference and six-month penalty, and the s 17(4) s 2B(4) cross-reference and three-year penalty. Penalty maxima are stored in months to avoid mixing units. Positive/negative theorems retain the affidavit/declaration alternatives and the cumulative material-falsity/wilfulness elements. The s 17(3) actor-specific model remains date-free.
+
+Exact-head CI passed for the section 17 semantic increments and their first core inventory: runs 52158740228, 52158760329, 52158815013 and 52158821826 passed for their respective code heads. Later import-isolation commits require their own exact-head run.
+
 ## Next
 
-The Act-only s 17 model currently formalises paragraph (1)(d) text variants and the s 17(3) actor/penalty interface. Remaining s 17 paragraphs, the s 17(2) and s 17(4) offence/penalty routes, and the full text/penalty variants must be brought across from the legacy module without importing its unsupported commencement gates or regulation material.
+Complete the DVA-internal offence predicates referenced by s 17(2), s 17(3) and s 17(4), then bind each to the relevant s 17 offence and penalty interface. Formalise the complete s 17(1)(a)–(c) event and actor links, and add a direct clause-by-clause traceability table. Do not add external commencement dates or external legal material.
