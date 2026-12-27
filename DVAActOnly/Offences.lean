@@ -357,21 +357,6 @@ theorem dva_s17_1_c_requires_issued_direction_and_noncompliance
       f.failureToComplyWithSection11_2_bDirection := by
   simpa [DVASection17Subsection1OffenceCommitted,hParagraph] using h
 
-theorem dva_s17_1_d_uses_selected_text_version
-    (version : DVASection17TextVersion)
-    (f : DVASection17Subsection1Facts)
-    (h : DVASection17Subsection1OffenceCommitted version f)
-    (hParagraph : f.paragraph = .paragraphD) :
-    DVASection17ParagraphDTextSatisfied
-      (match version with
-       | .originalAct116 => .originalAct116
-       | .act14Of2021Section22 => .act14Of2021Section22
-       | .act15Of2023Section19 => .act15Of2023Section19)
-      f.paragraphDFacts := by
-  rw [hParagraph] at h
-  cases version <;>
-    simpa [DVASection17Subsection1OffenceCommitted] using h
-
 def DVASection17PenaltyForTextVersion
     (version : DVASection17TextVersion)
     (paragraph : DVASection17Subsection1Paragraph)
