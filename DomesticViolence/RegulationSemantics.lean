@@ -3655,6 +3655,7 @@ structure Regulation30Form38Content where
   recordsProtectionOrderRespondentName : Prop
   /-- §4: exactly which statutory form of relief is sought is recorded. -/
   identifiesRequestedRelief : Prop
+  requestedRelief : Regulation30RequestedRelief
   variationTermsProvidedWhenVariationRequested : Prop
   reasonsForRequestedReliefProvided : Prop
   applicantDeclarationSignedAndDated : Prop
@@ -3700,7 +3701,10 @@ def Regulation30Form38ContentComplete (f : Regulation30Form38Content) : Prop :=
     f.recordsRespondentWorkTelephoneWhenAvailable) ∧
   f.identifiesExistingProtectionOrderAndCourtDate ∧
   f.recordsProtectionOrderRespondentName ∧
-  f.identifiesRequestedRelief ∧ f.reasonsForRequestedReliefProvided ∧
+  f.identifiesRequestedRelief ∧
+  (f.requestedRelief = .vary →
+    f.variationTermsProvidedWhenVariationRequested) ∧
+  f.reasonsForRequestedReliefProvided ∧
   f.applicantDeclarationSignedAndDated ∧
   f.recordsDeponentUnderstandsDeclarationAnswer ∧
   f.recordsDeponentObjectionToOathAnswer ∧
@@ -3769,6 +3773,7 @@ def Regulation30Compliant (a : Regulation30VariationApplication) : Prop :=
   Regulation30IdentityLinked a.identity ∧
   Regulation30Form38ContentComplete a.form38 ∧
   Regulation30Form38IdentityLinked a.identity a.form38 ∧
+  a.form38.requestedRelief = a.requestedRelief ∧
   (a.requestedRelief = .vary → a.form38.variationTermsProvidedWhenVariationRequested) ∧
   a.applicationCorrespondsSubstantiallyWithForm38 ∧
   a.submittedToClerk ∧ a.copyForwardedToOtherParty
