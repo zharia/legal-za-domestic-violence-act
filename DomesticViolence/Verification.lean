@@ -25224,6 +25224,103 @@ example : Regulation35MeansTestAssessmentLinked
     regulation35MeansTestSchedule2026,
     regulation35MeansTestScheduleSource2026]
 
+/-- A property-owning applicant who does not reside in the property
+may rely on the exception only where Legal Aid South Africa's contrary
+decision is identified and sourced. -/
+example : Regulation35MeansTestAssessmentLinked
+    regulation35ValidCaseScope regulation35InitialConsultationApplication
+    regulation35ComplainantGeneralPolicy
+    regulation35PropertyOwnerResidenceExceptionMeansTest
+    regulation35MeansTestSchedule2026
+    regulation35MeansTestScheduleSource2026 := by
+  simp [Regulation35MeansTestAssessmentLinked,
+    Regulation35LegalAidGeneralPolicyLinked,
+    Regulation35LegalAidApplicationLinked,
+    regulation35InitialConsultationApplication,
+    regulation35ChildConsultationApplication,
+    Regulation35CaseScopeCompliant, Regulation35PersonScopeCompliant,
+    Regulation35MeansTestScheduleSourceCompliant,
+    regulation35ValidCaseScope, regulation35ComplainantPerson,
+    regulation35ChildWithDisabilityPerson,
+    regulation35InitialConsultationApplication,
+    regulation35ComplainantGeneralPolicy,
+    regulation35PropertyOwnerResidenceExceptionMeansTest,
+    regulation35ComplainantMeansTest,
+    regulation35MeansTestSchedule2026,
+    regulation35MeansTestScheduleSource2026]
+
+/-- The property-residence exception cannot be asserted without a
+positive decision identity. -/
+example : ¬ Regulation35MeansTestAssessmentLinked
+    regulation35ValidCaseScope regulation35InitialConsultationApplication
+    regulation35ComplainantGeneralPolicy
+    { regulation35PropertyOwnerResidenceExceptionMeansTest with
+      legalAidSAResidenceExceptionDecisionIdentity := none }
+    regulation35MeansTestSchedule2026
+    regulation35MeansTestScheduleSource2026 := by
+  simp [Regulation35MeansTestAssessmentLinked,
+    Regulation35LegalAidGeneralPolicyLinked,
+    Regulation35LegalAidApplicationLinked,
+    regulation35InitialConsultationApplication,
+    Regulation35CaseScopeCompliant, Regulation35PersonScopeCompliant,
+    Regulation35MeansTestScheduleSourceCompliant,
+    regulation35ValidCaseScope, regulation35ComplainantPerson,
+    regulation35ChildWithDisabilityPerson,
+    regulation35InitialConsultationApplication,
+    regulation35ComplainantGeneralPolicy,
+    regulation35PropertyOwnerResidenceExceptionMeansTest,
+    regulation35ComplainantMeansTest,
+    regulation35MeansTestSchedule2026,
+    regulation35MeansTestScheduleSource2026]
+
+/-- The exception must be decided by Legal Aid South Africa, not merely
+asserted in an applicant's means-test record. -/
+example : ¬ Regulation35MeansTestAssessmentLinked
+    regulation35ValidCaseScope regulation35InitialConsultationApplication
+    regulation35ComplainantGeneralPolicy
+    { regulation35PropertyOwnerResidenceExceptionMeansTest with
+      legalAidSAResidenceExceptionMadeByLegalAidSouthAfrica := False }
+    regulation35MeansTestSchedule2026
+    regulation35MeansTestScheduleSource2026 := by
+  simp [Regulation35MeansTestAssessmentLinked,
+    Regulation35LegalAidGeneralPolicyLinked,
+    Regulation35LegalAidApplicationLinked,
+    regulation35InitialConsultationApplication,
+    Regulation35CaseScopeCompliant, Regulation35PersonScopeCompliant,
+    Regulation35MeansTestScheduleSourceCompliant,
+    regulation35ValidCaseScope, regulation35ComplainantPerson,
+    regulation35ChildWithDisabilityPerson,
+    regulation35InitialConsultationApplication,
+    regulation35ComplainantGeneralPolicy,
+    regulation35PropertyOwnerResidenceExceptionMeansTest,
+    regulation35ComplainantMeansTest,
+    regulation35MeansTestSchedule2026,
+    regulation35MeansTestScheduleSource2026]
+
+/-- The residence exception needs a locatable source record with recorded
+origin and authenticity assessment. -/
+example : ¬ Regulation35MeansTestAssessmentLinked
+    regulation35ValidCaseScope regulation35InitialConsultationApplication
+    regulation35ComplainantGeneralPolicy
+    { regulation35PropertyOwnerResidenceExceptionMeansTest with
+      legalAidSAResidenceExceptionSourceLocator := "" }
+    regulation35MeansTestSchedule2026
+    regulation35MeansTestScheduleSource2026 := by
+  simp [Regulation35MeansTestAssessmentLinked,
+    Regulation35LegalAidGeneralPolicyLinked,
+    Regulation35LegalAidApplicationLinked,
+    regulation35InitialConsultationApplication,
+    Regulation35CaseScopeCompliant, Regulation35PersonScopeCompliant,
+    Regulation35MeansTestScheduleSourceCompliant,
+    regulation35ValidCaseScope, regulation35ComplainantPerson,
+    regulation35ChildWithDisabilityPerson,
+    regulation35InitialConsultationApplication,
+    regulation35ComplainantGeneralPolicy,
+    regulation35PropertyOwnerResidenceExceptionMeansTest,
+    regulation35ComplainantMeansTest,
+    regulation35MeansTestSchedule2026,
+    regulation35MeansTestScheduleSource2026]
+
 /-- A child in a civil DVA matter is assessed through the child's family
 means test, rather than being treated as automatically means-test exempt. -/
 example : Regulation35MeansTestAssessmentLinked
