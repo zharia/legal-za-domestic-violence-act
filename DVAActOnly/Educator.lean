@@ -12,18 +12,18 @@ qualification inputs. No external statutory definition, institution test or
 employment rule is imported.
 -/
 
+inductive DVASection1ProfessionalEducationalServiceKind
+  | professionalTherapy
+  | educationPsychologicalServices
+  | otherProfessionalEducationalService
+  deriving DecidableEq, Repr
+
 inductive DVASection1EducatorActivity
   | teaches
   | educates
   | trainsOtherPersons
   | providesProfessionalEducationalServices
       (serviceKind : DVASection1ProfessionalEducationalServiceKind)
-  deriving DecidableEq, Repr
-
-inductive DVASection1ProfessionalEducationalServiceKind
-  | professionalTherapy
-  | educationPsychologicalServices
-  | otherProfessionalEducationalService
   deriving DecidableEq, Repr
 
 inductive DVASection1EducatorInstitutionKind
@@ -39,9 +39,9 @@ inductive DVASection1EducatorInstitutionKind
 
 def dvaSection1EducatorActivities : List DVASection1EducatorActivity :=
   [ .teaches, .educates, .trainsOtherPersons
-  , .providesProfessionalEducationalServices .professionalTherapy
-  , .providesProfessionalEducationalServices .educationPsychologicalServices
-  , .providesProfessionalEducationalServices .otherProfessionalEducationalService ]
+  , DVASection1EducatorActivity.providesProfessionalEducationalServices DVASection1ProfessionalEducationalServiceKind.professionalTherapy
+  , DVASection1EducatorActivity.providesProfessionalEducationalServices DVASection1ProfessionalEducationalServiceKind.educationPsychologicalServices
+  , DVASection1EducatorActivity.providesProfessionalEducationalServices DVASection1ProfessionalEducationalServiceKind.otherProfessionalEducationalService ]
 
 def dvaSection1EducatorInstitutionKinds : List DVASection1EducatorInstitutionKind :=
   [ .publicSchool, .independentSchool, .publicCollege, .privateCollege
