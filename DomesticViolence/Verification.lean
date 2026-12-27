@@ -19952,7 +19952,7 @@ example :
         protectionOrderCopyCertifiedIfHandDelivered := True
         submissionMode := .handDelivery
         submissionOnDayOfIssue := True } := by
-  simp [Regulation25Compliant, Regulation25Form33ContentComplete]
+  simp [Regulation25Compliant, Regulation25Form33ContentComplete, Regulation25Form33ContentComplete]
 
 def regulation26ValidForm34Content : Regulation26Form34Content :=
   { caseIdentity := 2600
@@ -39637,7 +39637,7 @@ example : ¬ Regulation25WarrantSourceEvidenceLinked
       complainantIdentityInForm33 := 102 } := by
   simp [Regulation25WarrantSourceEvidenceLinked,
     Regulation25WarrantJoinCompliant, Regulation25WarrantIdentityLinked,
-    Regulation25Compliant, regulation25ValidWarrantJoin,
+    Regulation25Compliant, Regulation25Form33ContentComplete, regulation25ValidWarrantJoin,
     regulation25ValidWarrantIssue, regulation25ValidWarrantSource,
     regulation25ValidForm33Content]
 
@@ -39649,7 +39649,7 @@ example : ¬ Regulation25WarrantSourceEvidenceLinked
       respondentIdentityInForm33 := 102 } := by
   simp [Regulation25WarrantSourceEvidenceLinked,
     Regulation25WarrantJoinCompliant, Regulation25WarrantIdentityLinked,
-    Regulation25Compliant, regulation25ValidWarrantJoin,
+    Regulation25Compliant, Regulation25Form33ContentComplete, regulation25ValidWarrantJoin,
     regulation25ValidWarrantIssue, regulation25ValidWarrantSource,
     regulation25ValidForm33Content]
 
@@ -39671,7 +39671,7 @@ example : ¬ Regulation25WarrantSourceEvidenceLinked
       warrantIdentityInPoliceBundle := 0 } := by
   simp [Regulation25WarrantSourceEvidenceLinked,
     Regulation25WarrantJoinCompliant, Regulation25WarrantIdentityLinked,
-    Regulation25Compliant, regulation25ValidWarrantJoin,
+    Regulation25Compliant, Regulation25Form33ContentComplete, regulation25ValidWarrantJoin,
     regulation25ValidWarrantIssue, regulation25ValidWarrantSource]
 
 /-- The ICMS capture artifact must be the artifact identified by
@@ -39682,7 +39682,7 @@ example : ¬ Regulation25WarrantSourceEvidenceLinked
       icmsCaptureArtifactIdentityInRecord := 25012 } := by
   simp [Regulation25WarrantSourceEvidenceLinked,
     Regulation25WarrantJoinCompliant, Regulation25WarrantIdentityLinked,
-    Regulation25Compliant, regulation25ValidWarrantJoin,
+    Regulation25Compliant, Regulation25Form33ContentComplete, regulation25ValidWarrantJoin,
     regulation25ValidWarrantIssue, regulation25ValidWarrantSource]
 
 /-- The repository upload cannot be represented by an unrelated artifact. -/
@@ -39692,7 +39692,7 @@ example : ¬ Regulation25WarrantSourceEvidenceLinked
       repositoryUploadArtifactIdentity := 0 } := by
   simp [Regulation25WarrantSourceEvidenceLinked,
     Regulation25WarrantJoinCompliant, Regulation25WarrantIdentityLinked,
-    Regulation25Compliant, regulation25ValidWarrantJoin,
+    Regulation25Compliant, Regulation25Form33ContentComplete, regulation25ValidWarrantJoin,
     regulation25ValidWarrantIssue, regulation25ValidWarrantSource]
 
 /-- The police submission record must identify the submitted artifact. -/
@@ -39702,7 +39702,7 @@ example : ¬ Regulation25WarrantSourceEvidenceLinked
       policeSubmissionArtifactIdentityInRecord := 25013 } := by
   simp [Regulation25WarrantSourceEvidenceLinked,
     Regulation25WarrantJoinCompliant, Regulation25WarrantIdentityLinked,
-    Regulation25Compliant, regulation25ValidWarrantJoin,
+    Regulation25Compliant, Regulation25Form33ContentComplete, regulation25ValidWarrantJoin,
     regulation25ValidWarrantIssue, regulation25ValidWarrantSource]
 
 /-- A zero issue-day token is not a valid same-day provenance date. -/
@@ -39715,7 +39715,7 @@ example : ¬ Regulation25WarrantSourceEvidenceLinked
       policeSubmissionDay := 0 } := by
   simp [Regulation25WarrantSourceEvidenceLinked,
     Regulation25WarrantJoinCompliant, Regulation25WarrantIdentityLinked,
-    Regulation25Compliant, regulation25ValidWarrantJoin,
+    Regulation25Compliant, Regulation25Form33ContentComplete, regulation25ValidWarrantJoin,
     regulation25ValidWarrantIssue, regulation25ValidWarrantSource]
 
 example : ¬ Regulation25WarrantSourceEvidenceLinked
@@ -39724,7 +39724,7 @@ example : ¬ Regulation25WarrantSourceEvidenceLinked
       policeSubmissionRecordIdentity := 0 } := by
   simp [Regulation25WarrantSourceEvidenceLinked,
     Regulation25WarrantJoinCompliant, Regulation25WarrantIdentityLinked,
-    Regulation25Compliant, regulation25ValidWarrantJoin,
+    Regulation25Compliant, Regulation25Form33ContentComplete, regulation25ValidWarrantJoin,
     regulation25ValidWarrantIssue, regulation25ValidWarrantSource]
 
 example : ¬ Regulation25WarrantSourceEvidenceLinked
@@ -39733,7 +39733,7 @@ example : ¬ Regulation25WarrantSourceEvidenceLinked
       repositoryUploadDay := 20261225 } := by
   simp [Regulation25WarrantSourceEvidenceLinked,
     Regulation25WarrantJoinCompliant, Regulation25WarrantIdentityLinked,
-    Regulation25Compliant, regulation25ValidWarrantJoin,
+    Regulation25Compliant, Regulation25Form33ContentComplete, regulation25ValidWarrantJoin,
     regulation25ValidWarrantIssue, regulation25ValidWarrantSource]
 
 example : ¬ Regulation25WarrantJoinCompliant
@@ -39744,12 +39744,12 @@ example : ¬ Regulation25WarrantJoinCompliant
         warrantIdentityInRepository := 0
         warrantIdentityInPoliceBundle := 0 } } := by
   simp [Regulation25WarrantJoinCompliant, Regulation25WarrantIdentityLinked,
-    Regulation25Compliant, regulation25ValidWarrantJoin,
+    Regulation25Compliant, Regulation25Form33ContentComplete, regulation25ValidWarrantJoin,
     regulation25ValidWarrantIssue, regulation25ValidForm33Content]
 
 example : Regulation25WarrantJoinCompliant regulation25ValidWarrantJoin := by
   simp [Regulation25WarrantJoinCompliant, Regulation25WarrantIdentityLinked,
-    Regulation25Compliant, regulation25ValidWarrantJoin,
+    Regulation25Compliant, Regulation25Form33ContentComplete, regulation25ValidWarrantJoin,
     regulation25ValidWarrantIssue, regulation25ValidForm33Content]
 
 /-- The applicant identity carried by Form 33 must be the
@@ -39875,7 +39875,7 @@ example : ¬ Regulation25WarrantSourceEvidenceLinked
     { regulation25ValidWarrantSource with form33IdentityInCourtRecord := 999 } := by
   simp [Regulation25WarrantSourceEvidenceLinked,
     Regulation25WarrantJoinCompliant, Regulation25WarrantIdentityLinked,
-    Regulation25Compliant, regulation25ValidWarrantJoin,
+    Regulation25Compliant, Regulation25Form33ContentComplete, regulation25ValidWarrantJoin,
     regulation25ValidWarrantIssue, regulation25ValidWarrantSource]
 
 example : ¬ Regulation25WarrantSourceEvidenceLinked
@@ -39884,7 +39884,7 @@ example : ¬ Regulation25WarrantSourceEvidenceLinked
       chosenPoliceStationIdentityInSubmission := 999 } := by
   simp [Regulation25WarrantSourceEvidenceLinked,
     Regulation25WarrantJoinCompliant, Regulation25WarrantIdentityLinked,
-    Regulation25Compliant, regulation25ValidWarrantJoin,
+    Regulation25Compliant, Regulation25Form33ContentComplete, regulation25ValidWarrantJoin,
     regulation25ValidWarrantIssue, regulation25ValidWarrantSource]
 
 def regulation25WrongChosenStation : Regulation25WarrantJoin :=
@@ -39896,7 +39896,7 @@ def regulation25WrongChosenStation : Regulation25WarrantJoin :=
 
 example : ¬ Regulation25WarrantJoinCompliant regulation25WrongChosenStation := by
   simp [Regulation25WarrantJoinCompliant, Regulation25WarrantIdentityLinked,
-    Regulation25Compliant, regulation25WrongChosenStation,
+    Regulation25Compliant, Regulation25Form33ContentComplete, regulation25WrongChosenStation,
     regulation25ValidWarrantJoin, regulation25ValidWarrantIssue, regulation25ValidForm33Content]
 
 def regulation25WrongWarrantInPoliceBundle : Regulation25WarrantJoin :=
@@ -39909,7 +39909,7 @@ def regulation25WrongWarrantInPoliceBundle : Regulation25WarrantJoin :=
 example : ¬ Regulation25WarrantJoinCompliant
     regulation25WrongWarrantInPoliceBundle := by
   simp [Regulation25WarrantJoinCompliant, Regulation25WarrantIdentityLinked,
-    Regulation25Compliant, regulation25WrongWarrantInPoliceBundle,
+    Regulation25Compliant, Regulation25Form33ContentComplete, regulation25WrongWarrantInPoliceBundle,
     regulation25ValidWarrantJoin, regulation25ValidWarrantIssue, regulation25ValidForm33Content]
 
 def regulation25NotSameDay : Regulation25WarrantJoin :=
@@ -39921,7 +39921,7 @@ def regulation25NotSameDay : Regulation25WarrantJoin :=
 
 example : ¬ Regulation25WarrantJoinCompliant regulation25NotSameDay := by
   simp [Regulation25WarrantJoinCompliant, Regulation25WarrantIdentityLinked,
-    Regulation25Compliant, regulation25NotSameDay,
+    Regulation25Compliant, Regulation25Form33ContentComplete, regulation25NotSameDay,
     regulation25ValidWarrantJoin, regulation25ValidWarrantIssue, regulation25ValidForm33Content]
 
 /-! Regulation 25 capture, repository upload and police submission are
@@ -39933,7 +39933,7 @@ example : ¬ Regulation25WarrantSourceEvidenceLinked
       repositoryUploadRecordIdentity := 25006 } := by
   simp [Regulation25WarrantSourceEvidenceLinked,
     Regulation25WarrantJoinCompliant, Regulation25WarrantIdentityLinked,
-    Regulation25Compliant, regulation25ValidWarrantJoin,
+    Regulation25Compliant, Regulation25Form33ContentComplete, regulation25ValidWarrantJoin,
     regulation25ValidWarrantIssue, regulation25ValidWarrantSource]
 
 example : ¬ Regulation25WarrantSourceEvidenceLinked
@@ -39942,7 +39942,7 @@ example : ¬ Regulation25WarrantSourceEvidenceLinked
       policeSubmissionRecordIdentity := 25006 } := by
   simp [Regulation25WarrantSourceEvidenceLinked,
     Regulation25WarrantJoinCompliant, Regulation25WarrantIdentityLinked,
-    Regulation25Compliant, regulation25ValidWarrantJoin,
+    Regulation25Compliant, Regulation25Form33ContentComplete, regulation25ValidWarrantJoin,
     regulation25ValidWarrantIssue, regulation25ValidWarrantSource]
 
 example : ¬ Regulation25WarrantSourceEvidenceLinked
@@ -39951,7 +39951,7 @@ example : ¬ Regulation25WarrantSourceEvidenceLinked
       policeSubmissionRecordIdentity := 25007 } := by
   simp [Regulation25WarrantSourceEvidenceLinked,
     Regulation25WarrantJoinCompliant, Regulation25WarrantIdentityLinked,
-    Regulation25Compliant, regulation25ValidWarrantJoin,
+    Regulation25Compliant, Regulation25Form33ContentComplete, regulation25ValidWarrantJoin,
     regulation25ValidWarrantIssue, regulation25ValidWarrantSource]
 
 def regulation25HandDeliveryWithoutCertifiedOrderCopy : Regulation25WarrantIssue :=
@@ -39960,7 +39960,7 @@ def regulation25HandDeliveryWithoutCertifiedOrderCopy : Regulation25WarrantIssue
 
 example : ¬ Regulation25Compliant
     regulation25HandDeliveryWithoutCertifiedOrderCopy := by
-  simp [Regulation25Compliant,
+  simp [Regulation25Compliant, Regulation25Form33ContentComplete,
     regulation25HandDeliveryWithoutCertifiedOrderCopy,
     regulation25ValidWarrantIssue, regulation25ValidForm33Content]
 
@@ -39970,7 +39970,7 @@ def regulation25ElectronicSubmission : Regulation25WarrantIssue :=
       protectionOrderCopyCertifiedIfHandDelivered := False }
 
 example : Regulation25Compliant regulation25ElectronicSubmission := by
-  simp [Regulation25Compliant, regulation25ElectronicSubmission,
+  simp [Regulation25Compliant, Regulation25Form33ContentComplete, regulation25ElectronicSubmission,
     regulation25ValidWarrantIssue, regulation25ValidForm33Content]
 
 
@@ -40066,7 +40066,7 @@ example : ¬ Regulation23To25WarrantContinuityCompliant
     Regulation23WarrantSourceEvidenceLinked,
     Regulation25WarrantSourceEvidenceLinked,
     Regulation25WarrantJoinCompliant, Regulation25WarrantIdentityLinked,
-    Regulation25Compliant, Regulation32Compliant,
+    Regulation25Compliant, Regulation25Form33ContentComplete, Regulation32Compliant,
     Regulation32AuthorityCompliant, Regulation32ReturnCompliant,
     Regulation32ElectronicCompliant, Regulation32NonServiceCompliant,
     Regulation32AmendedDocumentCompliant,
