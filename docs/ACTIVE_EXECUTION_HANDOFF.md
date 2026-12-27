@@ -20,20 +20,13 @@ Coercive behaviour is represented by its two enacted alternatives: compelled abs
 
 ## Current active work
 
-The respondent/third-party actor attribution tranche is now accepted. Exact-head full CI [52175049149](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52175049149) passed at `97c624f2652471dd934037ba06188d65d1286325`, including the DVA-only build and executable inventory. The actor's outsider status, respondent nexus and participation alternatives are separately represented; the respondent's own domestic-relationship gateway and direct/third-party routes remain distinct.
+The section 1(1) respondent and third-party actor definitions are accepted. Exact-head full CI [52175049149](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52175049149) passed at `97c624f2652471dd934037ba06188d65d1286325`.
 
-The next active section 1 definition is **weapon**. Its two routes are represented in `DVAActOnly/Weapon.lean`: six paragraph (a) classes with the Firearms Control Act s 1 cross-reference left opaque, and the paragraph (b) residual object route with the DVA's own grievous-bodily-harm OR dangerous-wound likelihood condition. Exact-head full CI [52175429146](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52175429146) passed at `4a6e61105711c905d1f0cfe56649d29336325498`; subsequent source/traceability documentation is being verified. Do not import or formalise the Firearms Control Act.
+The section 1(1) weapon definition is integrated into the Act-only core. Exact-head full CI [52175429146](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52175429146) passed at `4a6e61105711c905d1f0cfe56649d29336325498`. The six Firearms Control Act s 1 classes remain opaque; the DVA residual-object route retains its separate grievous-bodily-harm OR dangerous-wound likelihood conditions.
 
-After the weapon definition, continue the remaining DVA-only section 1 definition and operative-use gaps, then reconcile every DVA section and amendment effect. Keep unresolved textual or syntactic ambiguities explicit and parameterised; do not resolve them by importing external law.
+The current increment is DVA s 1(2)(c), the personal-attribution consequence when a respondent uses a third-party actor to commit domestic violence against a complainant. The typed model binds the same respondent, complainant and actor, requires the respondent's own domestic-relationship gateway and the specific "used" route, and constructs a separate personal-attribution consequence. Exact-head full CI is pending.
 
-## Verification discipline
-
-- Record the exact commit SHA and workflow run for every accepted increment.
-- Distinguish source-text collation, B1 hierarchy, semantic formalisation, integration, executable inventory and independent legal interpretation; one does not imply another.
-- No proof holes, admitted axioms or placeholder predicates may be used to claim completion.
-- Keep the README, traceability, completion progress and this handoff aligned with the latest accepted code head.
-
----
+After s 1(2)(c), continue the remaining DVA-only section 1(2) text and then the next uncompleted DVA provision in statutory order. Do not expand s 1(2)(a) or (b) beyond the DVA's own literal preservation/concurrent-application wording; their external Protection from Harassment Act merits remain outside scope.
 
 > **HISTORICAL HANDOFF SNAPSHOTS BELOW — SUPERSEDED.** These records preserve prior work and decisions. They may contain obsolete scope statements, stale code heads, old CI statuses, or references to external legislation, regulations, directives, National Instructions, Legal Aid, case law, forms or manuals. None of that material is current DVA scope or an active task. Do not resume or count it. Where an older statement conflicts with the binding project boundary and active build status above, this current handoff, `docs/DVA_SCOPE_MANDATE.md` and `AGENTS.md` control.
 
