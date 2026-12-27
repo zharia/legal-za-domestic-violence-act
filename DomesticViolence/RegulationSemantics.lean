@@ -5551,10 +5551,11 @@ def Regulation35MeansTestDiscretionLinked
   source.sourceOriginRecorded ∧
   source.authenticityAssessed
 
-/-- Documentary provenance for the imported Legal Aid South Africa
-Regulations: original GN R.745/2017 and the R.680/2021 amendment which
-substituted both subregulations 13(1) and 13(2). The supplied legal
-interpretation of the amended text remains reviewable legal judgement. -/
+/-- Documentary provenance for the incorporated Legal Aid South Africa
+Regulations: original GN R.745/2017, GN R.498/2019 and GN R.680/2021.
+The source packet records the substituted Regulation 13 text and separately
+reconciles the relevant Regulations 22(4), 23(5) and 30(2) provisions.
+The supplied legal interpretations remain reviewable legal judgement. -/
 structure Regulation35ImportedRuleSourceEvidence where
   originalInstrumentDocumentIdentity : Nat
   originalInstrumentArtifactIdentity : Nat
