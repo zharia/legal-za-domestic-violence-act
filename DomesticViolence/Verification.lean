@@ -20504,6 +20504,10 @@ def regulation28ValidNoticeSource : Regulation28NoticeSourceEvidence :=
     icmsCaptureRecordIdentity := 28010
     prosecutorDocketFilingRecordIdentity := 28011
     clerkCopyDispatchRecordIdentity := 28012
+    clerkCopyDocumentIdentity := 28001
+    clerkCopyDocumentIdentityInDispatch := 28001
+    clerkCopyArtifactIdentity := 28014
+    clerkCopyArtifactIdentityInDispatch := 28014
     duplicateNoticeRecordIdentity := 28013
     hearingDay := 20261230
     docketFilingDay := 20261229
@@ -20518,6 +20522,7 @@ def regulation28ValidNoticeSource : Regulation28NoticeSourceEvidence :=
     icmsCaptureSourceOriginRecorded := True
     docketFilingSourceOriginRecorded := True
     clerkCopyDispatchSourceOriginRecorded := True
+    clerkCopyArtifactMatchesDispatch := True
     noticeArtifactMatchesDocket := True
     duplicateNoticeArtifactMatchesCourtRecord := True
     handingCertificateMatchesNoticeAndRespondent := True
@@ -20528,6 +20533,34 @@ def regulation28ValidNoticeSource : Regulation28NoticeSourceEvidence :=
 
 example : Regulation28NoticeSourceEvidenceLinked
     regulation28ValidIntegratedNotice regulation28ValidNoticeSource := by
+  simp [Regulation28NoticeSourceEvidenceLinked,
+    Regulation28IntegratedNoticeCompliant, Regulation28Compliant,
+    Regulation28Form36ContentComplete, Regulation28IdentityLinked,
+    Regulation28WarrantIssueLawful, Regulation28WarrantGatewaySatisfied,
+    regulation28ValidIntegratedNotice, regulation28ValidNotice,
+    regulation28ValidForm36, regulation28ValidWarrant,
+    regulation28ValidNoticeSource]
+
+/-- The copy sent to the protection-order clerk must be the same
+Form 36 notice, and its separately identified dispatch artifact must match
+the dispatch record. -/
+example : ¬ Regulation28NoticeSourceEvidenceLinked
+    regulation28ValidIntegratedNotice
+    { regulation28ValidNoticeSource with
+      clerkCopyArtifactIdentityInDispatch := 28015 } := by
+  simp [Regulation28NoticeSourceEvidenceLinked,
+    Regulation28IntegratedNoticeCompliant, Regulation28Compliant,
+    Regulation28Form36ContentComplete, Regulation28IdentityLinked,
+    Regulation28WarrantIssueLawful, Regulation28WarrantGatewaySatisfied,
+    regulation28ValidIntegratedNotice, regulation28ValidNotice,
+    regulation28ValidForm36, regulation28ValidWarrant,
+    regulation28ValidNoticeSource]
+
+/-- A clerk dispatch record cannot identify a different notice document. -/
+example : ¬ Regulation28NoticeSourceEvidenceLinked
+    regulation28ValidIntegratedNotice
+    { regulation28ValidNoticeSource with
+      clerkCopyDocumentIdentityInDispatch := 28016 } := by
   simp [Regulation28NoticeSourceEvidenceLinked,
     Regulation28IntegratedNoticeCompliant, Regulation28Compliant,
     Regulation28Form36ContentComplete, Regulation28IdentityLinked,
