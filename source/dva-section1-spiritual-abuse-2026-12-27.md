@@ -31,3 +31,8 @@ Positive/negative fixtures cover:
 ## Verification
 
 The module is integrated into `DomesticViolenceActCore` and the executable inventory reports three routes and six freedom-interest classes. Exact-head full CI is pending; no acceptance claim is made until the full DVA-only build and executable inventory pass.
+
+
+## Verification correction log
+
+The first integrated build compiled all other modules but failed in the route-specific freedom theorem because simplification represented `¬ List.isEmpty` as list inequality with the empty list. The theorem's conclusion has been aligned to that equivalent normal form in commit `6d7ef1b71983099d6d0dfe2a1f25d0c8a0498b38`. Exact-head full CI is pending; no acceptance claim is made until the core and executable inventory pass.
