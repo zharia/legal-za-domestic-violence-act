@@ -63,6 +63,10 @@ theorem act_only_core_s17_4_penalty_limit :
     DVASection17Subsection4Penalty.maximumImprisonmentMonths = 36 :=
   dva_s17_4_penalty_thirty_six_months
 
+theorem act_only_core_s17_3_s5b_paragraph_inventory :
+    dvaSection5B11Paragraphs.length = 4 :=
+  dva_s17_3_cross_references_four_s5b_paragraphs
+
 theorem act_only_core_s17_3_failure_inventory :
     ([ Section17ECSPFailure.failureToProvideRequiredInformationInTime
      , .materiallyFalseAffidavitStatement
