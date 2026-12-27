@@ -2054,3 +2054,6 @@ A further actor-qualification gap was found in the newly typed expiry-report ide
 
 
 **Regulation 27 refinement:** Form 35's typed content now identifies the deponent and requires that identity to match the complainant; the existing affidavit/police-receipt identity join consumes the same value. A negative substitution regression is included. See the [Form 35 field reconciliation](source/regulation-27-form35-field-reconciliation-2026-12-26.md) and [completion ledger](docs/COMPLETION_PROGRESS.md). Exact-head CI pending.
+
+
+**Regulation 28 refinement:** the Form 36 copy sent to the protection-order clerk now has its own document and artifact identities, bound to the dispatch record. The document must remain the same notice; the copy artifact may be distinct from the original notice artifact. Negative regressions reject substituted dispatch document/artifact identities. See the [Form 36 field reconciliation](source/regulation-28-form36-field-reconciliation-2026-12-26.md) and [completion ledger](docs/COMPLETION_PROGRESS.md). Exact-head CI pending.
