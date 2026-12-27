@@ -117,3 +117,10 @@ The Form 35 field-level content, identity joins and paper/electronic regressions
 ### Form 35 deponent-to-complainant identity — 27 December 2026
 
 Form 35 Part A is expressly completed by the complainant. The typed content model now carries a distinct positive `deponentIdentity` and requires equality with `complainantIdentity`. The existing identity join also binds the content's deponent identity to the affidavit deponent identity already matched to the complainant and police receipt. A negative content regression rejects a substituted deponent. This is internal identity continuity, not external authentication of the person who signed.
+
+
+### Regulation 27 police-bundle artifact separation — 27 December 2026
+
+The Form 35 source packet already identified four separate artifact roles: the complainant's affidavit, the protection-order copy, the original warrant and the police receipt. The linked predicate now explicitly requires these four positive artifact identities to be pairwise distinct. This prevents a source packet from satisfying each role by relabelling one physical/electronic artifact as several different documents, even if the duplicated record fields are changed to agree.
+
+Added a negative regression that substitutes the protection-order artifact identity for the affidavit artifact in both the affidavit and police-receipt references; the source predicate rejects the collapsed packet. Existing paper/electronic bundle requirements, document identity joins, police-receipt provenance and party/breach identity continuity remain unchanged. The model checks documentary identity separation, not the truth of the underlying alleged breach. Code commit `33d9ab3467653242009620b9efa193bae3155c36`; verification commit `d18a917a297b97276d7cceb41fb9a32e35f843a2`. Exact-head CI pending.
