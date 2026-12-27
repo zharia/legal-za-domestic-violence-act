@@ -32,4 +32,4 @@ This formalises the DVA's section 1 definition only. It does not formalise the s
 
 ## Verification
 
-Core integration and executable inventory are committed. Exact-head full CI is pending.
+Core integration and executable inventory passed exact-head full CI [52182187910](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52182187910) at code head `e1d2eb5c005bf959e8b447bb29b7feba5f0644fc`. The run included whitespace validation, proof-hole scan, Lake resolution, full DVA-only Lean build and executable inventory.
