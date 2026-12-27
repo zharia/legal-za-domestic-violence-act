@@ -477,3 +477,10 @@ The following final code increments passed both the pinned Lean build and execut
 The corresponding source-note, ledger and completion-document commits also passed their recorded CI runs: Regulation 25 runs `52038015761`, `52038032294`, `52038055210`; Regulation 28 runs `52038584896`, `52038605347`, `52038628823`, `52038649714`; Regulation 29 runs `52038950617`, `52038971813`, `52038998800`; Regulations 30–33 runs `52039220662`, `52039238715`, `52039263951`, `52039769315`, `52039787860`, `52039814954`.
 
 Intermediate semantics-only commits `d45ae86`, `da3b731`, `f1d181b`, `d06ecf3`, `b0c6c12` and `ac31b8f` were tested before their corresponding verification fixtures were added; their executable model-inventory failures were caused by the intentionally incomplete intermediate structures. The following fixture commits passed. In every case the Lean build passed, and the CI proof-shortcut scan passed; the intermediate inventory failures remain in Actions history. No `sorry`, admitted proof or proof-hole shortcut was added.
+
+
+### Regulation 34 party-specific means-finding provenance — 27 December 2026
+
+The Regulation 34 financial-assistance join now identifies the party or parties whose lack of means at the time service is required grounds the court's decision. The means-finding subject list is constrained to the complainant and/or respondent, contains no duplicate identities, and must agree with the two corresponding statutory lack-of-means facts. Documentary source evidence repeats the same subject list and its record copy, preventing the means proof from being silently attributed to the wrong party.
+
+Positive coverage includes complainant-only and both-parties means findings. Negative regressions reject a complainant-only finding attributed to the respondent, omission of the respondent where both parties lack means, and divergence between the court's subject list and the source record. The no-order path remains possible despite asserted eligibility; no discretionary State-payment order is fabricated. Exact-head CI pending.
