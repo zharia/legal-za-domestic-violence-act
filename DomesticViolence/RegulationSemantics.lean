@@ -2856,6 +2856,7 @@ structure Regulation27Form35Content where
   respondentWorkTelephoneRecorded : Prop
   breachDatesRecorded : Prop
   breachPlacesRecorded : Prop
+  statesRespondentContravenedProtectionOrder : Prop
   breachedTermIdentified : Prop
   fullMannerOrExtentDetailsRecorded : Prop
   deponentSignatureRecorded : Prop
@@ -2904,6 +2905,7 @@ def Regulation27Form35ContentCompliant
   f.respondentWorkTelephoneRecorded ∧
   f.breachDatesRecorded ∧
   f.breachPlacesRecorded ∧
+  f.statesRespondentContravenedProtectionOrder ∧
   f.breachedTermIdentified ∧
   f.fullMannerOrExtentDetailsRecorded ∧
   f.deponentSignatureRecorded ∧
