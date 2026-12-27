@@ -5358,7 +5358,6 @@ def Regulation35MeansTestAssessmentLinked
   assessment.applicantIdentity = application.applicantIdentity ∧
   0 < assessment.incomeCalculationArtifactIdentity ∧
   0 < assessment.assetCalculationArtifactIdentity ∧
-  assessment.assessmentOnOrAfterScheduleEffectiveDate ∧
   assessment.householdStatusAssessmentRecorded ∧
   assessment.incomeAssessmentRecorded ∧
   assessment.assetAssessmentRecorded ∧
