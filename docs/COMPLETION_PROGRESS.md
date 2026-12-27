@@ -9001,3 +9001,10 @@ Added negative regressions for a mismatched ICMS artifact/record, a zero reposit
 ### Verification status — 27 December 2026
 
 The complete Regulation 25 artifact-provenance change is verified: commit `33e11cbc40011ab3b3b0be31496cb3eccd305353` passed the pinned Lean build and executable model inventory in Actions run `52037961324`. The corresponding source-audit, subregulation-ledger and completion-ledger commits passed the same checks in runs `52038015761`, `52038032294` and `52038055210`, respectively. The intermediate semantics-only commit `d45ae86adcc84b52f9ff3c428d4ae7ebcd335c00` failed model inventory because its source structure had been extended before the positive fixture was updated; the immediately following fixture commit corrected the missing fields and passed. The failed intermediate run remains visible in Actions history. No admitted proof or proof-hole shortcut was introduced.
+
+
+### Regulation 28 operation-artifact provenance — 27 December 2026
+
+The Form 36 notice source packet now carries artifact identities for the ICMS capture and prosecutor-docket filing, each paired with the artifact identity recorded by its own operation record. The linked predicate requires positive identities and exact pairwise agreement. This supplements (rather than replaces) the already distinct operation-record identities, Form 36/duplicate-notice source artifacts, clerk-copy dispatch artifact, respondent handing/explanation certificates, and duplicate-notice warrant gateway.
+
+Positive fixture updated; negative regressions reject a mismatched ICMS artifact/record and a zero prosecutor-docket artifact identity. The model still does not establish that the real-world filing or capture actually occurred. Exact-head CI pending.
