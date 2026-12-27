@@ -3265,6 +3265,10 @@ structure Regulation28NoticeSourceEvidence where
   icmsCaptureRecordIdentity : Nat
   prosecutorDocketFilingRecordIdentity : Nat
   clerkCopyDispatchRecordIdentity : Nat
+  clerkCopyDocumentIdentity : Nat
+  clerkCopyDocumentIdentityInDispatch : Nat
+  clerkCopyArtifactIdentity : Nat
+  clerkCopyArtifactIdentityInDispatch : Nat
   duplicateNoticeRecordIdentity : Nat
   hearingDay : Nat
   docketFilingDay : Nat
@@ -3279,6 +3283,7 @@ structure Regulation28NoticeSourceEvidence where
   icmsCaptureSourceOriginRecorded : Prop
   docketFilingSourceOriginRecorded : Prop
   clerkCopyDispatchSourceOriginRecorded : Prop
+  clerkCopyArtifactMatchesDispatch : Prop
   noticeArtifactMatchesDocket : Prop
   duplicateNoticeArtifactMatchesCourtRecord : Prop
   handingCertificateMatchesNoticeAndRespondent : Prop
@@ -3332,6 +3337,13 @@ def Regulation28NoticeSourceEvidenceLinked
   0 < source.icmsCaptureRecordIdentity ∧
   0 < source.prosecutorDocketFilingRecordIdentity ∧
   0 < source.clerkCopyDispatchRecordIdentity ∧
+  0 < source.clerkCopyDocumentIdentity ∧
+  source.clerkCopyDocumentIdentity = source.noticeDocumentIdentity ∧
+  source.clerkCopyDocumentIdentity =
+    source.clerkCopyDocumentIdentityInDispatch ∧
+  0 < source.clerkCopyArtifactIdentity ∧
+  source.clerkCopyArtifactIdentity =
+    source.clerkCopyArtifactIdentityInDispatch ∧
   0 < source.duplicateNoticeRecordIdentity ∧
   source.icmsCaptureRecordIdentity ≠ source.prosecutorDocketFilingRecordIdentity ∧
   source.icmsCaptureRecordIdentity ≠ source.clerkCopyDispatchRecordIdentity ∧
@@ -3351,6 +3363,7 @@ def Regulation28NoticeSourceEvidenceLinked
   source.icmsCaptureSourceOriginRecorded ∧
   source.docketFilingSourceOriginRecorded ∧
   source.clerkCopyDispatchSourceOriginRecorded ∧
+  source.clerkCopyArtifactMatchesDispatch ∧
   source.noticeArtifactMatchesDocket ∧
   source.duplicateNoticeArtifactMatchesCourtRecord ∧
   source.handingCertificateMatchesNoticeAndRespondent ∧
