@@ -23025,6 +23025,24 @@ example : ¬ Regulation35CivilLegalAidAssessmentLinked
     regulation35InitialConsultationApplication,
     regulation35CivilLegalAidAssessment]
 
+/-- A child-best-interests exception must also identify the matter
+as involving a child for Regulation 9(6) purposes. -/
+example : ¬ Regulation35CivilLegalAidAssessmentLinked
+    regulation35ValidCaseScope
+    regulation35ChildProtectionApplication
+    { regulation35ChildProtectionCivilAssessment with
+      civilProceedingInvolvesChild := False } := by
+  simp [Regulation35CivilLegalAidAssessmentLinked,
+    Regulation35CivilLegalAidAssessmentCompliant,
+    Regulation35LegalAidApplicationLinked,
+    Regulation35CaseScopeCompliant, Regulation35PersonScopeCompliant,
+    regulation35ValidCaseScope, regulation35ComplainantPerson,
+    regulation35ChildWithDisabilityPerson,
+    regulation35InitialConsultationApplication,
+    regulation35ChildProtectionApplication,
+    regulation35ChildProtectionCivilAssessment,
+    regulation35CivilLegalAidAssessment]
+
 /-- The child exception must refer to a person actually classified
 as a child in the same Regulation 35 case scope. -/
 example : ¬ Regulation35CivilLegalAidAssessmentLinked
