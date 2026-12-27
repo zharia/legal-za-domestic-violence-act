@@ -1782,6 +1782,48 @@ theorem section1_2a_remedy_requires_harassment_under_external_act
     (h : Section1ThirdPartyHarassmentRemedyAvailable f) :
     f.conductConstitutesHarassmentUnderProtectionFromHarassmentAct := h.2.2.2.2
 
+
+/-! ## Section 1(2)(b): simultaneous DVA/PHA application route
+
+Paragraph (b) applies to the paragraph (a) remedy itself, not to a free-
+standing Boolean saying that such an application qualifies. The DVA s 4
+application must concern the same complainant, and the two applications
+must be made simultaneously. -/
+
+structure Section1ConcurrentApplicationFacts where
+  paragraphAApplication : Section1ThirdPartyHarassmentRemedyFacts
+  section4ApplicationComplainant : Person
+  section4ApplicationMade : Prop
+  applicationsMadeSimultaneously : Prop
+
+def Section1ConcurrentApplicationRouteAvailable
+    (f : Section1ConcurrentApplicationFacts) : Prop :=
+  Section1ThirdPartyHarassmentRemedyAvailable f.paragraphAApplication ∧
+  f.section4ApplicationMade ∧
+  f.applicationsMadeSimultaneously ∧
+  f.section4ApplicationComplainant = f.paragraphAApplication.complainant
+
+theorem section1_2b_concurrent_route_requires_paragraph_a_application
+    (f : Section1ConcurrentApplicationFacts)
+    (h : Section1ConcurrentApplicationRouteAvailable f) :
+    Section1ThirdPartyHarassmentRemedyAvailable f.paragraphAApplication := h.1
+
+theorem section1_2b_concurrent_route_requires_section4_application
+    (f : Section1ConcurrentApplicationFacts)
+    (h : Section1ConcurrentApplicationRouteAvailable f) :
+    f.section4ApplicationMade := h.2.1
+
+theorem section1_2b_concurrent_route_requires_simultaneity
+    (f : Section1ConcurrentApplicationFacts)
+    (h : Section1ConcurrentApplicationRouteAvailable f) :
+    f.applicationsMadeSimultaneously := h.2.2.1
+
+theorem section1_2b_concurrent_route_requires_same_complainant
+    (f : Section1ConcurrentApplicationFacts)
+    (h : Section1ConcurrentApplicationRouteAvailable f) :
+    f.section4ApplicationComplainant = f.paragraphAApplication.complainant :=
+  h.2.2.2
+
 /-- The attribution model is likewise tied to the same actor/complainant
 pair; conspiracy/procurement/use and commission/aiding remain disjunctions
 inside RespondentAttributed. -/
