@@ -20535,7 +20535,9 @@ example :
     regulation26ValidForm34Content]
 
 def regulation28ValidForm36 : Regulation28Form36Content :=
-  { hearingDay := 20261230
+  { caseIdentity := 280
+    respondentIdentity := 281
+    hearingDay := 20261230
     identifiesCourtAndCase := True
     identifiesRespondent := True
     identifiesRespondentHomeAddress := True
@@ -20810,6 +20812,26 @@ example : ¬ Regulation28NoticeSourceEvidenceLinked
     regulation28ValidIntegratedNotice, regulation28ValidNotice,
     regulation28ValidForm36, regulation28ValidWarrant,
     regulation28ValidNoticeSource]
+
+/-- Form 36 must identify the respondent already joined to the
+service and notice chain; a different respondent identity is invalid. -/
+example : ¬ Regulation28IdentityLinked
+    { regulation28ValidIntegratedNotice with
+      notice := { regulation28ValidNotice with
+        form36 := { regulation28ValidForm36 with
+          respondentIdentity := 299 } } } := by
+  simp [Regulation28IdentityLinked, regulation28ValidIntegratedNotice,
+    regulation28ValidNotice, regulation28ValidForm36]
+
+/-- Form 36's case identity must match the case carried by the docket,
+clerk-copy and notice records. -/
+example : ¬ Regulation28IdentityLinked
+    { regulation28ValidIntegratedNotice with
+      notice := { regulation28ValidNotice with
+        form36 := { regulation28ValidForm36 with
+          caseIdentity := 299 } } } := by
+  simp [Regulation28IdentityLinked, regulation28ValidIntegratedNotice,
+    regulation28ValidNotice, regulation28ValidForm36]
 
 /-- The integrated notice identity must carry the actual
 protection-order clerk identity, not merely a source-record assertion. -/
