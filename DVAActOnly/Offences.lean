@@ -448,4 +448,25 @@ example :
   simp [DVASection17Subsection1OffenceCommitted]
 
 
+
+/-- The penalty actor is taken from the identity-linked actor record, not
+from an independent caller-supplied label. -/
+def DVASection17_3PenaltyForOffenceActor
+    (link : Section17ECSPOffenceActorRouteLink) : DVASection17ECSPPenalty :=
+  DVASection17_3PenaltyForActor link.actorIdentity.actor
+
+theorem dva_s17_3_linked_route_uses_same_actor_class
+    (link : Section17ECSPOffenceActorRouteLink)
+    (h : Section17ECSPOffenceActorRouteLinked link) :
+    link.actorIdentity.actor = link.offenceFacts.actor := h.2.1
+
+theorem dva_s17_3_linked_penalty_uses_offence_actor
+    (link : Section17ECSPOffenceActorRouteLink)
+    (h : Section17ECSPOffenceActorRouteLinked link) :
+    DVASection17_3PenaltyForOffenceActor link =
+      DVASection17_3PenaltyForActor link.offenceFacts.actor := by
+  unfold DVASection17_3PenaltyForOffenceActor
+  rw [h.2.1]
+
+
 end DomesticViolenceAct
