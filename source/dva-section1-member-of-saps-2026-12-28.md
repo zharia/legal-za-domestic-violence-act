@@ -19,4 +19,4 @@ The referenced Police Service Act and its definition of "member" remain opaque. 
 
 ## Verification
 
-Core and executable integration are committed. Exact-head full CI is pending.
+Core and executable integration are committed. Exact-head full CI [52187568814](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52187568814) passed at code head `011f3a8b4707b5e3d06edd1c060c3db1b70858a5`, including whitespace validation, proof-hole scan, Lake resolution, full DVA-only Lean build and executable inventory.
