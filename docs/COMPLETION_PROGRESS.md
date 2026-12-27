@@ -9756,3 +9756,14 @@ Added DVAActOnly/Reporting.lean. The s 2B(4) failure offence requires the residu
 Code commits: 9db5439b896e3eb624c012f372821de9e57bea34 (s 5A model); b1736dcac143b53d04f95d854ddb69f3ef8a09e9 (s 2B model); 42cfadbbc3e47361ce19b912bae03cd8663a24d0 (compose s 17(2)/(4)); 67c213f6a984a840efd0d4710245c0738f6864fd (s 2B protected-class inventory); cf1019b6f7ca7f811caf68eeeff74029f514706a (core inventory); 6889a1629ba64c0faf3e598b77e35456485a6757 (executable inventory).
 
 Source records: source/section-17-internal-dva-offence-composition-2026-12-27.md and source/section-17-act-only-text-model-2026-12-27.md. Exact-head CI is pending; the integrated increment is not accepted until both Lean build and executable inventory pass.
+
+
+## Section 17(3) now composes with detailed DVA section 5B(11) predicates — 27 December 2026
+
+Added DVAActOnly/Section5BProviderDuties.lean with the four DVA s 5B(11) offence predicates: (a) failure to provide information within five ordinary court days or a valid additional period; (b) materially false statement in an affidavit furnished under s 5B(2); (c) non-compliance with a served removal/disabling order; and (d) failure to make the required electronic respondent notification within 48 hours, including the information, direction reference number and issuing court address. The response-extension model preserves the affidavit/inability requirements and the five-additional-day ceiling. The notification model preserves the event-time interval and each required content limb.
+
+Reworked DVAActOnly/Section17ECSP.lean so the s 17(3) failure enum selects the corresponding detailed s 5B facts/predicate rather than an unstructured Prop. The s 17(3) actor/identity and penalty selection remains linked to the same actor class. The core and executable inventories now include the four s 5B provider offence routes.
+
+Code commits: 9a57ab37e29c3645229f9a0db956627a7aef0128 (s 5B duty predicates); 8ce52d112e3b3249871261771bdd63e4f6ee9222 (s 17(3) composition); 2839f7b83255cb0889de22b46fd36870605cc556 (paragraph-to-predicate mapping); 4743d9caa5dff24dfb1b5aed259be415d4369cb6 (core inventory); 2f63caaecc44e437542d4b5591116b9f46209698 (executable inventory). Exact-head CI run 52160517712 passed for the new s 5B module. Integration run 52160565311 had completed full Lean build and was executing inventory; later integration/core runs 52160541318, 52160569641 and 52160576523 were pending.
+
+Source record: source/section-17-internal-dva-offence-composition-2026-12-27.md.
