@@ -2048,3 +2048,6 @@ A further actor-qualification gap was found in the newly typed expiry-report ide
 
 
 **Proof correction / CI audit:** the first typed-qualification regressions left `IsDvaSAPSMember` opaque to `simp`, so two concrete proofs remained unsolved. The formalisation build caught this before acceptance. The regressions now explicitly unfold the canonical definition; the failed intermediate run 52029955584 remains in Actions history. Corrected exact-head verification is pending in run 52030550387, which has passed the pinned Lean build and is currently executing the model inventory; no green status is claimed for this correction until the executable inventory completes.
+
+
+**Regulation 26 refinement:** Form 34 now binds the affidavit deponent to the complainant, as Part A is expressly completed by the complainant. A negative regression rejects a substituted deponent; see the [Form 34 field reconciliation](source/regulation-26-form34-field-reconciliation-2026-12-26.md) and [completion ledger](docs/COMPLETION_PROGRESS.md). Exact-head CI pending.
