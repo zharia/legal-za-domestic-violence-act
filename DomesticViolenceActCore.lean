@@ -7,6 +7,7 @@ import DVAActOnly.DomesticViolenceForms
 import DVAActOnly.EconomicAbuse
 import DVAActOnly.SexualAbuse
 import DVAActOnly.EmotionalVerbalPsychologicalAbuse
+import DVAActOnly.Intimidation
 import DVAActOnly.AmendmentChronology
 import DVAActOnly.Schedule
 import DVAActOnly.Coverage
@@ -70,6 +71,14 @@ theorem act_only_core_reporting_liability_inventory :
 theorem act_only_core_s1_domestic_violence_form_inventory :
     dvaSection1DomesticViolenceForms.length = 16 :=
   dva_s1_domestic_violence_has_sixteen_forms
+
+theorem act_only_core_s1_intimidation_paragraph_inventory :
+    dvaSection1IntimidationParagraphs.length = 4 :=
+  dva_s1_intimidation_has_four_statutory_paragraphs
+
+theorem act_only_core_s1_intimidation_route_inventory :
+    dvaSection1IntimidationRoutes.length = 8 :=
+  dva_s1_intimidation_has_eight_concrete_routes
 
 theorem act_only_core_s1_emotional_abuse_animal_inventory :
     dvaSection1EmotionalAbuseAnimalKinds.length = 2 :=
