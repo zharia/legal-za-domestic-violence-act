@@ -21141,9 +21141,10 @@ example : ¬ Regulation29NotificationSourceEvidenceLinked
     regulation29ValidHandService, regulation29ValidElectronicService,
     regulation29ValidServiceReturn, regulation29ValidNotificationSource]
 
-/-- Station-commander and National Commissioner notifications are
-separate recipient artifacts, not one artifact relabelled twice. -/
-example : ¬ Regulation29NotificationSourceEvidenceLinked
+/-- The same Form 37 digital artifact may be included in both
+recipient-specific service packets. The recipient identities, service
+events, and service returns remain separately linked. -/
+example : Regulation29NotificationSourceEvidenceLinked
     regulation29ValidNotification
     { regulation29ValidNotificationSource with
       commissionerNotificationArtifactIdentity := 29005
