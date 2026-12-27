@@ -8,6 +8,7 @@ import DVAActOnly.ThirdPartyDeeming
 import DVAActOnly.ThirdPartyHarassmentRelief
 import DVAActOnly.ThisActDefinition
 import DVAActOnly.Educator
+import DVAActOnly.Functionary
 import DVAActOnly.ElectronicCommunication
 import DVAActOnly.ElectronicIdentityNumber
 import DVAActOnly.ElectronicNetwork
@@ -169,6 +170,10 @@ theorem act_only_core_s1_emotional_abuse_requires_direction_and_harm
     (h : DVASection1EmotionalAbuseQualifies f) :
     f.conductTowardsComplainant ∧ f.causesMentalOrPsychologicalHarm :=
   dva_s1_emotional_abuse_requires_direction_and_mental_or_psychological_harm f h
+
+theorem act_only_core_s1_functionary_route_inventory :
+    dvaSection1FunctionaryRoutes.length = 7 :=
+  dva_s1_functionary_has_seven_routes
 
 theorem act_only_core_s1_educator_activity_inventory :
     dvaSection1EducatorActivities.length = 6 :=
