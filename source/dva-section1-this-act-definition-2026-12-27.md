@@ -15,3 +15,8 @@ The text "includes the regulations" is part of the DVA and must be preserved as 
 ## Verification
 
 Core integration and executable inventory are committed. Exact-head full CI is pending.
+
+
+## Verification acceptance
+
+The module is integrated into `DomesticViolenceActCore`; the executable reports one literal external-reference entry. Exact-head full CI [52177056633](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52177056633) passed at code head `258ef506c0d0e70c291da09b470da7918b95675e`.
