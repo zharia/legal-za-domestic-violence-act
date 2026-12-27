@@ -9262,15 +9262,25 @@ example (f : Section1ThirdPartyHarassmentRemedyFacts)
   intro hAvailable
   exact h hAvailable.2.2.2.2
 
+def section1ConcurrentApplicationPositiveFacts : Section1ConcurrentApplicationFacts :=
+  { paragraphAApplication := section1ThirdPartyRemedyPositiveFacts
+    section4ApplicationComplainant := 1
+    section4ApplicationMade := True
+    applicationsMadeSimultaneously := True }
+
 example :
     Section1ConcurrentApplicationRouteAvailable
-      { complainant := 1, paragraphAApplicationMadeAndQualifies := True,
-        section4ApplicationMade := True,
-        applicationsMadeSimultaneously := True } := by
-  simp [Section1ConcurrentApplicationRouteAvailable]
+      section1ConcurrentApplicationPositiveFacts := by
+  simp [Section1ConcurrentApplicationRouteAvailable,
+    Section1ThirdPartyHarassmentRemedyAvailable,
+    section1ConcurrentApplicationPositiveFacts,
+    section1ThirdPartyRemedyPositiveFacts,
+    ThirdPartyActorOutsiderDefinitionLinked,
+    ThirdPartyActorDefinitionAssessment.Qualifies,
+    DomesticRelationshipOutsiderEstablished]
 
 example (f : Section1ConcurrentApplicationFacts)
-    (h : ¬ f.paragraphAApplicationMadeAndQualifies) :
+    (h : ¬ Section1ThirdPartyHarassmentRemedyAvailable f.paragraphAApplication) :
     ¬ Section1ConcurrentApplicationRouteAvailable f := by
   intro hAvailable
   exact h hAvailable.1
@@ -9285,7 +9295,13 @@ example (f : Section1ConcurrentApplicationFacts)
     (h : ¬ f.applicationsMadeSimultaneously) :
     ¬ Section1ConcurrentApplicationRouteAvailable f := by
   intro hAvailable
-  exact h hAvailable.2.2
+  exact h hAvailable.2.2.1
+
+example (f : Section1ConcurrentApplicationFacts)
+    (hMismatch : f.section4ApplicationComplainant ≠ f.paragraphAApplication.complainant) :
+    ¬ Section1ConcurrentApplicationRouteAvailable f := by
+  intro hAvailable
+  exact hMismatch hAvailable.2.2.2
 
 
 /-! ## Section 1 functionary definition ↔ section 2A reporting cross-reference -/
