@@ -25247,6 +25247,58 @@ example : Regulation35MeansTestDiscretionLinked
     regulation35ValidMeansTestDiscretion,
     regulation35ValidMeansTestDiscretionSource]
 
+/-- The Regulation 30 decision cannot be detached from the means-test
+assessment by substituting its assessment identity. -/
+example : ¬ Regulation35MeansTestDiscretionLinked
+    regulation35ComplainantMeansTest
+    { regulation35ValidMeansTestDiscretion with
+      meansTestAssessmentIdentity := 35699 }
+    regulation35ValidMeansTestDiscretionSource := by
+  simp [Regulation35MeansTestDiscretionLinked,
+    Regulation35MeansTestDiscretionCompliant,
+    regulation35ComplainantMeansTest,
+    regulation35ValidMeansTestDiscretion,
+    regulation35ValidMeansTestDiscretionSource]
+
+/-- The source evidence cannot attribute the discretion calculation to a
+different applicant in the same case. -/
+example : ¬ Regulation35MeansTestDiscretionLinked
+    regulation35ComplainantMeansTest
+    regulation35ValidMeansTestDiscretion
+    { regulation35ValidMeansTestDiscretionSource with
+      applicantIdentity := 3599 } := by
+  simp [Regulation35MeansTestDiscretionLinked,
+    Regulation35MeansTestDiscretionCompliant,
+    regulation35ComplainantMeansTest,
+    regulation35ValidMeansTestDiscretion,
+    regulation35ValidMeansTestDiscretionSource]
+
+/-- The income calculation artefact must be the one used by the
+underlying means-test assessment. -/
+example : ¬ Regulation35MeansTestDiscretionLinked
+    regulation35ComplainantMeansTest
+    regulation35ValidMeansTestDiscretion
+    { regulation35ValidMeansTestDiscretionSource with
+      grossIncomeCalculationArtifactIdentity := 35629 } := by
+  simp [Regulation35MeansTestDiscretionLinked,
+    Regulation35MeansTestDiscretionCompliant,
+    regulation35ComplainantMeansTest,
+    regulation35ValidMeansTestDiscretion,
+    regulation35ValidMeansTestDiscretionSource]
+
+/-- The excess amount recorded by the source evidence must equal the
+amount used by the discretionary decision. -/
+example : ¬ Regulation35MeansTestDiscretionLinked
+    regulation35ComplainantMeansTest
+    regulation35ValidMeansTestDiscretion
+    { regulation35ValidMeansTestDiscretionSource with
+      netAssetsExcess := 50001 } := by
+  simp [Regulation35MeansTestDiscretionLinked,
+    Regulation35MeansTestDiscretionCompliant,
+    regulation35ComplainantMeansTest,
+    regulation35ValidMeansTestDiscretion,
+    regulation35ValidMeansTestDiscretionSource]
+
 example : Regulation35MeansTestDiscretionCompliant
     regulation35ValidMeansTestDiscretion := by
   simp [Regulation35MeansTestDiscretionCompliant,
