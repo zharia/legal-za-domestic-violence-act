@@ -227,6 +227,15 @@ example : ¬ DVASection1EmotionalAbuseIllustrationQualifies 1
     (.threatsToCauseEmotionalPain 1 False) := by
   decide
 
+
+example : DVASection1EmotionalAbuseQualifies
+    { complainantIdentity := 1
+      conductKind := .humiliating
+      causesMentalOrPsychologicalHarm := True
+      illustrativeEvidence := some
+        (.insultsRidiculeOrNameCalling 2 True) } := by
+  simp [DVASection1EmotionalAbuseQualifies]
+
 example : DVASection1EmotionalAbuseIllustrationQualifies 1
     (.obsessivePossessivenessOrJealousy 1 True True) := by
   decide
