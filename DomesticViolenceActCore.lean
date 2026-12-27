@@ -69,6 +69,10 @@ theorem act_only_core_s1_protected_class_inventory :
     dvaSection1ProtectedClasses.length = 3 :=
   dva_s1_has_three_protected_person_classes
 
+theorem act_only_core_s2a1_designation_route_inventory :
+    dvaSection2A1DesignationRoutes.length = 2 :=
+  dva_s2a1_has_two_designation_routes
+
 theorem act_only_core_s1_functionary_class_inventory :
     dvaSection1FunctionaryClasses.length = 7 :=
   dva_s1_functionary_has_seven_statutory_routes
