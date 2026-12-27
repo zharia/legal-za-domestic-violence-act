@@ -16,6 +16,7 @@ import DVAActOnly.DamageToProperty
 import DVAActOnly.ElderAbuse
 import DVAActOnly.CoerciveBehaviour
 import DVAActOnly.ControllingBehaviour
+import DVAActOnly.ChildExposure
 import DVAActOnly.AmendmentChronology
 import DVAActOnly.Schedule
 import DVAActOnly.Coverage
@@ -79,6 +80,10 @@ theorem act_only_core_reporting_liability_inventory :
 theorem act_only_core_s1_domestic_violence_form_inventory :
     dvaSection1DomesticViolenceForms.length = 16 :=
   dva_s1_domestic_violence_has_sixteen_forms
+
+theorem act_only_core_s1_child_exposure_mode_inventory :
+    dvaSection1ChildExposureModes.length = 3 :=
+  dva_s1_child_exposure_has_three_modes
 
 theorem act_only_core_s1_controlling_behaviour_effect_inventory :
     dvaSection1ControllingBehaviourEffects.length = 2 :=
