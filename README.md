@@ -2051,3 +2051,6 @@ A further actor-qualification gap was found in the newly typed expiry-report ide
 
 
 **Regulation 26 refinement:** Form 34 now binds the affidavit deponent to the complainant, as Part A is expressly completed by the complainant. A negative regression rejects a substituted deponent; see the [Form 34 field reconciliation](source/regulation-26-form34-field-reconciliation-2026-12-26.md) and [completion ledger](docs/COMPLETION_PROGRESS.md). Exact-head CI pending.
+
+
+**Regulation 27 refinement:** Form 35's typed content now identifies the deponent and requires that identity to match the complainant; the existing affidavit/police-receipt identity join consumes the same value. A negative substitution regression is included. See the [Form 35 field reconciliation](source/regulation-27-form35-field-reconciliation-2026-12-26.md) and [completion ledger](docs/COMPLETION_PROGRESS.md). Exact-head CI pending.
