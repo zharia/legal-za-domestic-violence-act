@@ -3442,6 +3442,8 @@ structure Regulation28NoticeSourceEvidence where
   prosecutorDocketFilingArtifactIdentity : Nat
   prosecutorDocketFilingArtifactIdentityInRecord : Nat
   clerkCopyDispatchRecordIdentity : Nat
+  protectionOrderClerkIdentity : Nat
+  clerkCopyDispatchRecipientIdentity : Nat
   clerkCopyDeliveryModeInDispatch : Regulation28DocumentDeliveryMode
   clerkCopyDispatchCompleted : Prop
   clerkCopyDocumentIdentity : Nat
@@ -3531,6 +3533,9 @@ def Regulation28NoticeSourceEvidenceLinked
   source.prosecutorDocketFilingArtifactIdentity =
     source.prosecutorDocketFilingArtifactIdentityInRecord ∧
   0 < source.clerkCopyDispatchRecordIdentity ∧
+  0 < source.protectionOrderClerkIdentity ∧
+  source.protectionOrderClerkIdentity =
+    source.clerkCopyDispatchRecipientIdentity ∧
   source.clerkCopyDeliveryModeInDispatch =
     join.notice.clerkCopyDeliveryMode ∧
   source.clerkCopyDispatchCompleted ∧
