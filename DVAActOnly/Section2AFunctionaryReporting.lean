@@ -335,10 +335,14 @@ example : DVASection2AFullCompliance
         submittedInPrescribedManner := True
         submittedWithoutDelay := True } } := by
   unfold DVASection2AFullCompliance DVASection2AReportingComplianceLinked
-    DVASection2AReportingTrigger DVASection2ACompliant
-    DVASection2AReportProcedureCompliant DVASection1FunctionaryQualifies
-    DVASection1ProtectedPersonQualifies DVASection1Child
-  decide
+    DVASection2ACompliant DVASection2AReportProcedureCompliant
+  constructor
+  · exact ⟨rfl,rfl⟩
+  · intro _
+    constructor
+    · intro _
+      exact ⟨True.intro,True.intro⟩
+    · exact ⟨True.intro,True.intro,True.intro,True.intro⟩
 
 example : ¬ DVASection2AFullCompliance
     { reportingFacts := {
@@ -362,6 +366,8 @@ example : ¬ DVASection2AFullCompliance
         submittedInPrescribedManner := True
         submittedWithoutDelay := True } } := by
   unfold DVASection2AFullCompliance DVASection2AReportingComplianceLinked
-  decide
+  intro h
+  have hMismatch : (601 : Nat) ≠ 602 := by decide
+  exact hMismatch h.1.1
 
 end DomesticViolenceAct
