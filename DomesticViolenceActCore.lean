@@ -59,6 +59,10 @@ theorem act_only_core_s1_protected_class_inventory :
     dvaSection1ProtectedClasses.length = 3 :=
   dva_s1_has_three_protected_person_classes
 
+theorem act_only_core_s1_functionary_class_inventory :
+    dvaSection1FunctionaryClasses.length = 7 :=
+  dva_s1_functionary_has_seven_statutory_routes
+
 theorem act_only_core_s1_disability_impairment_inventory :
     dvaSection1ImpairmentKinds.length = 6 :=
   dva_s1_disability_has_six_impairment_kinds
