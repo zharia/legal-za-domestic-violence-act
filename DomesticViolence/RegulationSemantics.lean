@@ -4233,7 +4233,9 @@ def Regulation33RegisterCollectionCompliant
      entry.identity.registerIdentity = register.registerIdentity ∧
      entry.identity.clerkIdentity = register.clerkIdentity)) ∧
   List.Nodup
-    (register.entries.map fun entry => entry.identity.noticeIdentity)
+    (register.entries.map fun entry => entry.identity.noticeIdentity) ∧
+  List.Nodup
+    (register.entries.map fun entry => entry.identity.outcomeIdentity)
 
 
 /-- Documentary provenance for Regulation 33's appeal/review register,
