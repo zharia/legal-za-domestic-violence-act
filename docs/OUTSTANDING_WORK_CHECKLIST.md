@@ -14,6 +14,12 @@ The sole legal subject is the South African Domestic Violence Act 116 of 1998, i
 
 **Verification:** exact-head run [52162964542](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52162964542) was in progress at code head `8fc10161aac1dc84785be0d9b07569f5efe21ca3`. Earlier failures were due to stale section 2A fixtures and Lean decidability assumptions in relationship examples; corrections are committed. Keep the item open until full build and executable inventory pass.
 
+## Latest accepted increment — 27 December 2026
+
+**Completed and CI-accepted at code head `1a4d2b618bffed7dc7725abb150aeec3a2ad2b27`:** section 1 economic-abuse routes and inventories; section 2A designation/report procedure/protection composition; section 2B reporting/protection; section 18B statutory issuer, consultation, publication, minimum-topic, disciplinary and parliamentary-submission rules. Exact-head full CI [52164865994](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52164865994) passed all build and executable-inventory stages.
+
+**Next:** section 1 sexual-abuse definition, including the DVA's explicit independence from whether the conduct constitutes an offence under the externally referenced Sexual Offences Act. Do not import that external Act.
+
 ## Current execution
 
 1. Continue the Act-only formalisation on main; no branches or pull requests.
