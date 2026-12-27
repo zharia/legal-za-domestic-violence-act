@@ -24075,12 +24075,10 @@ def regulation35LegalAidContributionEvent :
     contributionScheduleIdentity := some 3510
     manualContributionAmount := 500
     monthlyContributionsPaidInAdvance := True
-    matterIsCivil := True
-    matterIsCriminal := False
+    matterIsCriminal := True
     costRecoveryPaidInFull := False
     criminalTrialCeased := False
     accusedConvictedAndDirectlyImprisoned := False
-    civilMatterFinalised := False
     contributionsStopped := False
     circumstancesChanged := False
     contributionAmountAmended := False
