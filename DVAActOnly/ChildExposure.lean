@@ -85,7 +85,9 @@ theorem dva_s1_child_exposure_requires_intention
     (f : DVASection1ChildExposureFacts)
     (h : DVASection1ChildExposureQualifies f) :
     f.exposureEvidence.intentionallyCaused :=
-  h.2.2.2.2.2
+  by
+    rcases h with ⟨_, _, _, _, _, hIntentional⟩
+    exact hIntentional
 
 theorem dva_s1_child_exposure_binds_same_child_and_underlying_event
     (f : DVASection1ChildExposureFacts)
@@ -93,7 +95,9 @@ theorem dva_s1_child_exposure_binds_same_child_and_underlying_event
     f.exposureEvidence.childIdentity = f.childIdentity ∧
     f.exposureEvidence.underlyingDomesticViolenceEventIdentity =
       f.underlyingDomesticViolenceEvent.eventIdentity :=
-  ⟨h.2.2.2.1,h.2.2.2.2.1⟩
+  by
+    rcases h with ⟨_, _, _, hChild, hEvent, _⟩
+    exact ⟨hChild,hEvent⟩
 
 private def childExposureFixture
     (age : Nat)
@@ -101,7 +105,8 @@ private def childExposureFixture
     (intentional underlyingQualifies : Prop)
     (actorAttribution : DVASection1RespondentAttribution := .respondent)
     (actor : Nat := 10)
-    (evidenceChild evidenceEvent : Nat := 30) :
+    (evidenceChild : Nat := 30)
+    (evidenceEvent : Nat := 40) :
     DVASection1ChildExposureFacts :=
   { respondentIdentity := 10
     actorIdentity := actor
