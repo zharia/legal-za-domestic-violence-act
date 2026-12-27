@@ -3,7 +3,7 @@
 **DVA anchor:** s 1(2)(a) and s 1(2)(b)  
 **Primary source:** Act 14 of 2021 s 2, substituting s 1 in full; GG 45824, printed p. 18  
 **Exact-text source:** `source/section-1-this-act-and-subsection-2-exact-collation.md`, §§2–3  
-**Status:** exact enacted wording/current transcription match; DVA-only model integrated; exact-head CI pending.
+**Status:** exact enacted wording/current transcription match; DVA-only model accepted in exact-head full CI 52176677591.
 
 ## Hierarchy
 
@@ -22,3 +22,6 @@ The DVA permits the complainant to make the paragraph (a) application simultaneo
 ## Formalisation
 
 See `DVAActOnly/ThirdPartyHarassmentRelief.lean` and `source/dva-section1-third-party-harassment-relief-2026-12-27.md`.
+
+
+Exact-head full CI [52176677591](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52176677591) passed at `de29b5f51624009bbdbca2ca75ce94cdbbf18f05`.
