@@ -5,6 +5,7 @@ import DVAActOnly.Section18BDirectives
 import DVAActOnly.Relationships
 import DVAActOnly.RespondentAttribution
 import DVAActOnly.ThirdPartyDeeming
+import DVAActOnly.ThirdPartyHarassmentRelief
 import DVAActOnly.DomesticViolenceForms
 import DVAActOnly.EconomicAbuse
 import DVAActOnly.SexualAbuse
@@ -103,6 +104,18 @@ theorem act_only_core_s1_2_c_third_party_deeming_inventory
     (h : DVASection1ThirdPartyDeemingQualifies f) :
     DVASection1RespondentPersonallyDeemedToHaveCommitted f :=
   dva_s1_2_c_deeming_yields_personal_attribution f h
+
+theorem act_only_core_s1_2_a_non_preclusion
+    (f : DVASection1ThirdPartyHarassmentReliefFacts)
+    (h : DVASection1ThirdPartyHarassmentReliefQualifies f) :
+    DVASection1PHAApplicationNotPrecluded f :=
+  dva_s1_2_a_yields_non_preclusion f h
+
+theorem act_only_core_s1_2_b_concurrent_application
+    (f : DVASection1ConcurrentThirdPartyApplicationFacts)
+    (h : DVASection1ConcurrentThirdPartyApplicationQualifies f) :
+    DVASection1ConcurrentThirdPartyApplicationPermitted f :=
+  dva_s1_2_b_yields_concurrent_application_permission f h
 
 theorem act_only_core_s1_weapon_class_inventory :
     dvaSection1WeaponClasses.length = 7 :=
