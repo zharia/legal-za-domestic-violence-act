@@ -2401,6 +2401,8 @@ structure Regulation26FurtherWarrant where
   affidavitStatesWarrantRequiredForComplainantProtection : Prop
   affidavitRecordsExistingWarrantDisposition : Prop
   affidavitSubmittedToClerk : Prop
+  affidavitSubmittedByHand : Prop
+  affidavitSubmittedElectronically : Prop
   existingWarrantDisposition : Regulation26ExistingWarrantDisposition
   affidavitSubmissionMode : Regulation26AffidavitSubmissionMode
   warrantUploadedAndCapturedOnRepositoryOnDayOfIssue : Prop
@@ -2420,6 +2422,13 @@ def Regulation26Compliant (w : Regulation26FurtherWarrant) : Prop :=
   w.affidavitStatesWarrantRequiredForComplainantProtection ∧
   w.affidavitRecordsExistingWarrantDisposition ∧
   w.affidavitSubmittedToClerk ∧
+  (match w.affidavitSubmissionMode with
+   | .handDelivery =>
+       w.affidavitSubmittedByHand ∧
+       ¬ w.affidavitSubmittedElectronically
+   | .electronic =>
+       w.affidavitSubmittedElectronically ∧
+       ¬ w.affidavitSubmittedByHand) ∧
   (match w.existingWarrantDisposition with
    | .executedAndCancelled | .lost | .destroyed => True) ∧
   w.warrantUploadedAndCapturedOnRepositoryOnDayOfIssue ∧
