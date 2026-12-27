@@ -86,6 +86,8 @@ example : DVASection2AReportingTrigger
       riskAssessmentConducted := False
       furtherServicesProvided := False
       referralMade := False } := by
+  unfold DVASection2AReportingTrigger DVASection1FunctionaryQualifies
+    DVASection1ProtectedPersonQualifies DVASection1Child
   decide
 
 example : DVASection2ACompliant
@@ -102,6 +104,9 @@ example : DVASection2ACompliant
       riskAssessmentConducted := True
       furtherServicesProvided := False
       referralMade := False } := by
+  unfold DVASection2ACompliant DVASection2AReportingTrigger
+    DVASection1FunctionaryQualifies DVASection1ProtectedPersonQualifies
+    DVASection1DisabilityQualifies
   decide
 
 example : ¬ DVASection2AReportingTrigger
@@ -115,6 +120,8 @@ example : ¬ DVASection2AReportingTrigger
       riskAssessmentConducted := False
       furtherServicesProvided := False
       referralMade := False } := by
+  unfold DVASection2AReportingTrigger DVASection1FunctionaryQualifies
+    DVASection1ProtectedPersonQualifies
   decide
 
 
@@ -130,6 +137,8 @@ example : ¬ DVASection2AReportingTrigger
       riskAssessmentConducted := False
       furtherServicesProvided := False
       referralMade := False } := by
+  unfold DVASection2AReportingTrigger DVASection1FunctionaryQualifies
+    DVASection1ProtectedPersonQualifies DVASection1Child
   decide
 
 
