@@ -10184,3 +10184,12 @@ The Act-only educator model is integrated into the core. It preserves the DVA's 
 ## DVA section 1(1) electronic communications identity number — integrated, verification pending — 28 December 2026
 
 Added `DVAActOnly/ElectronicIdentityNumber.lean`, integrated into the Act-only core and executable inventory. It preserves a technical identification label and the origin OR destination alternatives without assuming telephone-number, natural-person, uniqueness, allocation or formatting semantics. Exact-head CI is pending.
+
+
+## DVA section 1(1) electronic communications identity number — integrated — 28 December 2026
+
+`DVAActOnly/ElectronicIdentityNumber.lean` represents the DVA's technical identification label and the origin OR destination alternatives. The label has no invented format, telephone-number or personal-identity semantics. It is integrated into core and executable inventory. Exact-head full CI pending.
+
+## DVA section 1(1) electronic communications network — integrated, verification pending — 28 December 2026
+
+Added `DVAActOnly/ElectronicNetwork.lean`. It preserves the external section 1 definition as an opaque qualification and the DVA's express inclusion of a computer system as a separate route. No Electronic Communications Act content is imported. Core integration and executable inventory are committed; exact-head full CI is pending.
