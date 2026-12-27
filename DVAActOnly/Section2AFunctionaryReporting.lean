@@ -11,11 +11,11 @@ directives or designation notices.
 -/
 
 
-private def functionaryMedical (personIdentity : Nat) :
+def functionaryMedical (personIdentity : Nat) (qualification : Prop := True) :
     DVASection1FunctionaryDetailedEvidence :=
   { personIdentity := personIdentity
     route := .medicalPractitioner
-    medicalPractitionerRegisteredUnderReferencedAct := True
+    medicalPractitionerRegisteredUnderReferencedAct := qualification
     healthCarePersonnelQualifiesUnderReferencedDefinition := False
     healthCarePersonnelCategoryDesignatedAsFunctionaryUnderDVASection18BDirective := False
     socialWorkerQualifies := False
@@ -25,14 +25,14 @@ private def functionaryMedical (personIdentity : Nat) :
     careGiverQualifies := False
     section2A1Designation := none }
 
-private def functionarySocialWorker (personIdentity : Nat) :
+def functionarySocialWorker (personIdentity : Nat) :
     DVASection1FunctionaryDetailedEvidence :=
   { (functionaryMedical personIdentity) with
     route := .socialWorker
     medicalPractitionerRegisteredUnderReferencedAct := False
     socialWorkerQualifies := True }
 
-private def functionaryDesignated (personIdentity : Nat)
+def functionaryDesignated (personIdentity : Nat)
     (designation : DVASection2A1DesignationFacts) :
     DVASection1FunctionaryDetailedEvidence :=
   { (functionaryMedical personIdentity) with
