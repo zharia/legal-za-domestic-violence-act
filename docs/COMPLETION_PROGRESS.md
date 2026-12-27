@@ -9933,3 +9933,12 @@ The principal predicate now requires conduct towards the complainant and mental 
 Exact-head full CI 52166120106 passed at code head 6bec4ee71f9329a111742996e63019d5f796bfa2, including full DVA-only build and executable inventory. Four of the 16 domestic-violence forms now have detailed predicates: physical abuse, economic abuse, sexual abuse and emotional/verbal/psychological abuse. Twelve remain. Next target: intimidation.
 
 Source record: source/dva-section1-emotional-verbal-psychological-abuse-2026-12-27.md.
+
+
+## DVA section 1 intimidation — module completed, core integration pending — 27 December 2026
+
+Added DVAActOnly/Intimidation.lean. The four statutory paragraphs are represented as eight concrete routes: physical violence, property damage, threats of physical violence, threats of property damage, deprivation of liberty, threats of deprivation, electronic threats of physical violence inducing fear in the complainant, and electronic threats of property damage inducing fear in the complainant. Every route requires intent to compel the complainant to do or refrain from doing an act the complainant has a lawful right to do or refrain from doing. Targets/property owners may be the complainant or another person, preserving the DVA's express scope. Electronic communication and induced fear are confined to the two electronic routes.
+
+Positive/negative regressions cover all eight routes, the common intent requirement, and the electronic-route qualifiers. Exact-head module CI 52166410166 passed. Core import and executable inventory are pending in runs 52166437026 and 52166450017.
+
+Source record: source/dva-section1-intimidation-2026-12-27.md.
