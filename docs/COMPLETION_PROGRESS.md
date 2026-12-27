@@ -9924,3 +9924,12 @@ Added DVAActOnly/EmotionalVerbalPsychologicalAbuse.lean. The principal predicate
 The core and executable inventory now expose six conduct kinds and eight illustrations. Positive/negative fixtures cover the no-illustration route, absence of harm, identity mismatch, and each illustration's statutory qualifiers. Exact-head CI is pending (runs 52165763598 and subsequent integration runs); do not claim acceptance until the full build and executable inventory pass.
 
 Source record: source/dva-section1-emotional-verbal-psychological-abuse-2026-12-27.md.
+
+
+## DVA section 1 emotional, verbal and psychological abuse — completed and CI-accepted — 27 December 2026
+
+The principal predicate now requires conduct towards the complainant and mental or psychological harm, with one of six DVA conduct kinds. Eight inclusive illustrations are modelled with their individual qualifiers and same-complainant identity binding. The animal illustration distinguishes household pets from other animals and requires the animal's welfare to affect the complainant. Optional illustration data is a separate consistency check, not a substantive gateway: a defective annotation does not negate conduct that otherwise satisfies the DVA definition.
+
+Exact-head full CI 52166120106 passed at code head 6bec4ee71f9329a111742996e63019d5f796bfa2, including full DVA-only build and executable inventory. Four of the 16 domestic-violence forms now have detailed predicates: physical abuse, economic abuse, sexual abuse and emotional/verbal/psychological abuse. Twelve remain. Next target: intimidation.
+
+Source record: source/dva-section1-emotional-verbal-psychological-abuse-2026-12-27.md.
