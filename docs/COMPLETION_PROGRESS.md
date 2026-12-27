@@ -10050,3 +10050,10 @@ Source records: `source/dva-section1-damage-to-property-2026-12-27.md` and `sour
 ## Elder-abuse scope correction — 27 December 2026
 
 The source audit found that the DVA definition includes the express condition "occurring within a domestic relationship" after its Older Persons Act s 30(2) cross-reference. The first DVA-only draft omitted that DVA condition. The module now requires the DVA section 1 domestic-relationship predicate, linked to the same complainant and respondent, in addition to the opaque s 30(2) qualification. No Older Persons Act definition, age threshold, trust relationship, conduct list or harm/distress test is imported. The traceability row was corrected to retire the external substantive model from the active DVA-only path. The proof/fixture correction is commit `f4c6dfb05faca1eb5046db303f8a5f4a95e5dc31`; exact-head CI is pending.
+
+
+## DVA section 1 elder abuse — integrated and CI-accepted — 27 December 2026
+
+The Act-only model is integrated into `DomesticViolenceActCore`; the executable reports one cross-referenced route. Exact-head full CI [52170995552](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52170995552) passed at code head `f4c6dfb05faca1eb5046db303f8a5f4a95e5dc31`, including whitespace validation, proof-hole scan, Lake resolution, full DVA-only Lean build and executable inventory. The accepted predicate requires the older-person qualification to be about the complainant, the DVA-defined domestic relationship between the same complainant/respondent, actor/respondent identity, and the opaque Older Persons Act s 30(2) qualification. No external Older Persons Act substance is imported.
+
+Source records: `source/dva-section1-elder-abuse-2026-12-27.md` and `source/b1-primary-source-reconciliation-section-1-elder-abuse-2026-12-27.md`.
