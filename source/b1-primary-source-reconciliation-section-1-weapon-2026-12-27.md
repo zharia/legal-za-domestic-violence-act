@@ -3,7 +3,7 @@
 **DVA anchor:** s 1(1), definition of "weapon"  
 **Amendment:** Act 14 of 2021 s 2, substituting s 1 in full  
 **Exact-text record:** `source/section-1-new-definitions-social-worker-through-weapon-exact-collation.md`, §4  
-**Status:** exact Gazette/current-transcription match; Act-only semantic module integrated; exact-head CI pending.
+**Status:** exact Gazette/current-transcription match; Act-only semantic module accepted in exact-head full CI 52175429146.
 
 ## Enacted hierarchy
 
@@ -21,3 +21,6 @@ Paragraph (b) expressly excludes an object referred to in paragraph (a). Its har
 ## Regression coverage
 
 All six paragraph (a) categories with opaque qualification; residual object with and without the likelihood condition; and exact item identity support for later Act-only consumer links.
+
+
+Exact-head full CI [52175429146](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52175429146) passed at `4a6e61105711c905d1f0cfe56649d29336325498`.
