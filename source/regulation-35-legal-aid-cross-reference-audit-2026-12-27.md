@@ -149,3 +149,9 @@ The age/disability identity check is scoped to court-hearing representation, whe
 
 
 The applicant age/disability assertions are one-way checks, not mandatory equivalence: if an application relies on the over-60 or disability gateway, the same person record must support that assertion. The model does not force those declarations when the represented-opposing-party route suffices, or for an initial consultation. This avoids turning an evidential identity check into an additional eligibility condition. Corrective semantics commit `78a359c86e9d7dea7529e54612d14f6873c24bbe`; final CI pending.
+
+
+
+### Regulation 35 — Legal Aid age/disability applicant identity acceptance — 27 December 2026
+
+The final applicant-identity model passed exact-head full CI at documentation head `7f8647e2c8b2d6e7e7e96f61c3b41e50c805c8d4`, Actions run [52146842771](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52146842771). Patch checks, proof-hole scan, pinned Lean build and executable model inventory passed. The corrected one-way assertion semantics passed at [run 52146762991](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52146762991). Earlier equivalence-based iterations were rejected as over-restrictive and remain visible in runs 52146284300, 52146310528, 52146352146 and 52146416272; the final model does not force age/disability declarations when those gateways are not relied upon.
