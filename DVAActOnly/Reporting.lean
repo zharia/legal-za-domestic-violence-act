@@ -105,8 +105,7 @@ example : DVASection2BFailureOffence
 example : ¬ DVASection2BFailureOffence
     { section2AFunctionaryCircumstancesDoNotApply := True
       reporterAgeInYears := 17
-      protectedPersonClass := .child
-      protectedPersonQualifiesUnderDVA := True
+      protectedPersonEvidence := .child 16
       knowsPersonIsOrHasBeenSubjectedToDomesticViolence := True
       believesPersonIsOrHasBeenSubjectedToDomesticViolence := False
       reasonablySuspectsPersonIsOrHasBeenSubjectedToDomesticViolence := False
