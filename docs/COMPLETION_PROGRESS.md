@@ -9956,3 +9956,12 @@ The existing DVAActOnly/Intimidation.lean model now distinguishes both electroni
 Core and executable inventories now expose four statutory paragraphs, eight concrete routes, two electronic-threat modes and two lawful compelled choices. The earlier dependent-match proof and Prop-valued decide issues have been replaced with route-specific theorems and explicit simplification. One earlier CI run failed because a dependency download returned HTTP 503 and elan was consequently unavailable; this is recorded as infrastructure failure. Exact-head full CI for the current refinement is queued at workflow 52166854226 (commit f3fd26290c0c2d9d7a22d25cac92d871e250d378).
 
 Source record: source/dva-section1-intimidation-2026-12-27.md.
+
+
+## DVA section 1 intimidation — lawful-entitlement evidence and core inventory repair — 27 December 2026
+
+Refined `DVAActOnly/Intimidation.lean`: the two compelled-choice alternatives are no longer mere labels. Each intimidation facts record now includes an explicit proposition that the complainant has the lawful right corresponding to the selected choice; the qualification predicate requires it alongside the route and intent. Added a negative regression where the route and intent exist but the lawful entitlement does not. Existing fixtures cover both lawful-choice alternatives and all eight intimidation routes.
+
+Reconciled the failed integration run 52167023319: all component modules, including Intimidation, compiled; the executable failed because two intimidation inventory declarations in `DomesticViolenceActCore.lean` omitted the list-length equality and theorem assignment. Corrected both declarations in commit `f6900bd9258fe25d40e4beefe8a1a7620126e1b0`. Added the lawful-entitlement predicate and regression in commit `16da065cebc7519fa2ab30d4fda5a6d2de2e1b5c`. Exact-head workflows 52167963795 and 52168003388 are pending. Do not treat intimidation as integrated/accepted until full build and executable inventory pass at the exact head.
+
+Source record: `source/dva-section1-intimidation-2026-12-27.md`.
