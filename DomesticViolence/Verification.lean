@@ -20612,6 +20612,17 @@ def regulation28NoConvictionNoSentence : Regulation28FailureFacts :=
 example : Regulation28SentenceLawful regulation28NoConvictionNoSentence := by
   simp [Regulation28SentenceLawful, regulation28NoConvictionNoSentence]
 
+/-- Conviction does not itself force the model to invent a
+particular sentence; the statutory penalty rule is a ceiling and gateway,
+not a formalised mandatory-minimum sentence. -/
+def regulation28ConvictedNoSentence : Regulation28FailureFacts :=
+  { regulation28ValidFailure with
+      fineImposed := False
+      imprisonmentImposed := False }
+
+example : Regulation28SentenceLawful regulation28ConvictedNoSentence := by
+  simp [Regulation28SentenceLawful, regulation28ConvictedNoSentence]
+
 /-- The penalty cannot be imposed before or without a conviction. -/
 def regulation28PenaltyWithoutConviction : Regulation28FailureFacts :=
   { regulation28ValidFailure with convicted := False }
