@@ -156,6 +156,12 @@ theorem act_only_core_s1_electronic_identity_number_origin_or_destination
     f.role = .origin ∨ f.role = .destination :=
   dva_s1_electronic_identity_number_represents_origin_or_destination f
 
+theorem act_only_core_s1_emotional_abuse_requires_direction_and_harm
+    (f : DVASection1EmotionalAbuseFacts)
+    (h : DVASection1EmotionalAbuseQualifies f) :
+    f.conductTowardsComplainant ∧ f.causesMentalOrPsychologicalHarm :=
+  dva_s1_emotional_abuse_requires_direction_and_mental_or_psychological_harm f h
+
 theorem act_only_core_s1_educator_activity_inventory :
     dvaSection1EducatorActivities.length = 6 :=
   dva_s1_educator_has_six_activity_variants
