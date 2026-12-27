@@ -5428,6 +5428,7 @@ assets. It is a discretionary permission, not an entitlement. -/
 structure Regulation35MeansTestDiscretion where
   caseIdentity : Nat
   applicantIdentity : Nat
+  meansTestAssessmentIdentity : Nat
   grossMonthlyIncomeExcess : Nat
   netAssetsExcess : Nat
   discretionExercised : Prop
@@ -5445,6 +5446,46 @@ def Regulation35MeansTestDiscretionCompliant
     (decision.discretionExercised ∧
      decision.grossMonthlyIncomeExcess ≤ 3000 ∧
      decision.netAssetsExcess ≤ 100000))
+
+/-- The Regulation 30 excess figures are joined to the exact means-test
+assessment and to the income/asset calculation artefacts used by that
+assessment. This is an identity/provenance link; the artefacts still require
+external evidential assessment. -/
+structure Regulation35MeansTestDiscretionSourceEvidence where
+  evidenceIdentity : Nat
+  meansTestAssessmentIdentity : Nat
+  caseIdentity : Nat
+  applicantIdentity : Nat
+  grossIncomeCalculationArtifactIdentity : Nat
+  netAssetsCalculationArtifactIdentity : Nat
+  grossMonthlyIncomeExcess : Nat
+  netAssetsExcess : Nat
+  sourceLocator : String
+  sourceOriginRecorded : Prop
+  authenticityAssessed : Prop
+
+def Regulation35MeansTestDiscretionLinked
+    (assessment : Regulation35MeansTestAssessment)
+    (decision : Regulation35MeansTestDiscretion)
+    (source : Regulation35MeansTestDiscretionSourceEvidence) : Prop :=
+  Regulation35MeansTestDiscretionCompliant decision ∧
+  0 < assessment.assessmentIdentity ∧
+  decision.meansTestAssessmentIdentity = assessment.assessmentIdentity ∧
+  decision.caseIdentity = assessment.caseIdentity ∧
+  decision.applicantIdentity = assessment.applicantIdentity ∧
+  0 < source.evidenceIdentity ∧
+  source.meansTestAssessmentIdentity = assessment.assessmentIdentity ∧
+  source.caseIdentity = assessment.caseIdentity ∧
+  source.applicantIdentity = assessment.applicantIdentity ∧
+  source.grossIncomeCalculationArtifactIdentity =
+    assessment.incomeCalculationArtifactIdentity ∧
+  source.netAssetsCalculationArtifactIdentity =
+    assessment.assetCalculationArtifactIdentity ∧
+  source.grossMonthlyIncomeExcess = decision.grossMonthlyIncomeExcess ∧
+  source.netAssetsExcess = decision.netAssetsExcess ∧
+  source.sourceLocator ≠ "" ∧
+  source.sourceOriginRecorded ∧
+  source.authenticityAssessed
 
 /-- Documentary provenance for the imported Legal Aid South Africa
 Regulations: original GN R.745/2017 and the R.680/2021 amendment which
