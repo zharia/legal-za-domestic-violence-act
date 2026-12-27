@@ -33,3 +33,8 @@ The change is committed directly to main. Exact-head CI is pending at the time o
 ### Regulation 33 per-row register identity binding — 27 December 2026
 
 The source-evidence model now carries a separate parent-register identity for the notice register row and outcome register row, and conditionally for the related-order register row. Each must equal the stable register identity already established by the integrated entry. The related-order row's parent-register identity must be absent when no related order exists. Added negative regressions for a notice row, outcome row or related-order row imported from a different register despite otherwise matching notice/matter/clerk identities. This closes a provenance gap where the top-level register identity was correct but an individual source row could have originated from another register. Exact-head CI pending.
+
+
+### Regulation 33 register outcome uniqueness — 27 December 2026
+
+`Regulation33RegisterCollectionCompliant` now requires both notice identities and outcome identities to be unique across the finite register collection. Added a negative regression with two distinct notice identities but the same outcome identity; the collection is rejected. This prevents one disposition from being silently represented as the outcome of multiple separately registered appeal/review notices. The rule is applied at collection level and does not prohibit multiple notices relating to the same matter. Exact-head CI pending.
