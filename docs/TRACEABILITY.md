@@ -1862,7 +1862,7 @@ The close-relationship route deliberately does not require shared residence. The
 
 | DVA source | Lean consumer | Source record | Verification |
 |---|---|---|---|
-| s 1(1), "harassment" and "related person abuse" | HarassmentTargetDefinitionLinked / HarassmentQualifies; RelatedPersonAbuseRoute / RelatedPersonAbuseFacts / RelatedPersonAbuseQualifies in Definitions.lean | source/section-1-related-person-definition-harassment-abuse-link.md; source/section-1-definition-identity-crosswalk.md | Related-person target evidence required for harassment following/loitering and each of the four related-person-abuse routes; complainant-only alternatives preserved. Exact-head CI pending. |
+| DVA s 1(1), "related person abuse" | Act 14/2021 s 2; DVA related-person definition | `DVASection1RelatedPersonAbuseRoute`; `DVASection1RelatedPersonAbuseFacts`; `DVASection1RelatedPersonAbuseQualifies` in `DVAActOnly/RelatedPersonAbuse.lean` | Four routes; threats and completed acts distinguished; physical-violence/property-damage alternatives disjunctive; common complainant-harm condition; same-complainant/same-related-person and actor/respondent identity links. Exact-head CI pending. | `source/dva-section1-related-person-abuse-2026-12-27.md`; `source/b1-primary-source-reconciliation-section-1-related-person-abuse-2026-12-27.md` |
 
 
 The s 1 "related person" definition now has verified consumer links in s 1 harassment/related-person abuse, s 7(5), s 8(5)(a)/(d), s 9(1)(a)/(b) and s 18(1). These links are bounded to the cited operative routes; they do not close the full 52-term reconciliation or external-definition effective-date work.
