@@ -57,3 +57,10 @@ The Form 34 field-level model, court/respondent identity joins and conditional l
 ### Form 34 deponent-to-complainant identity — 27 December 2026
 
 Form 34 Part A is expressly designated “To be completed by complainant”. The model now carries a positive `deponentIdentity` and requires it to equal the complainant identity in the affidavit. A negative regression rejects a different deponent even where all complainant particulars and the signature/date fields are otherwise complete. This is an identity-consistency check, not proof of the real-world signatory's identity or the truth of the affidavit.
+
+
+### Regulation 26 operational-artifact provenance — 27 December 2026
+
+Extended `Regulation26FurtherWarrantSourceEvidence` beyond distinct operation-record identities. The repository warrant capture, relevant-information capture, police-station submission and electronic complainant notification now each carry a separate positive artifact identity and the corresponding identity recorded by that operation. The linked predicate requires each artifact/record pair to match and requires all four operational artifacts to be mutually distinct. Existing distinct record identities, same-day equality, warrant/order/case/party/station continuity and source-origin assertions remain in force.
+
+Positive fixture updated. Negative regressions reject a mismatched repository-capture artifact, reuse of the warrant-capture artifact for relevant information, and a zero-valued complainant-notification artifact. This closes a model-level evidence gap: a distinct operation record could previously exist without identifying the concrete artifact it captured or transmitted. It does not prove that external repository, police or notification systems actually performed the operation. Code commit `898e833d4b4094b8233354b2afc6d10d8974a41f`; verification commit `ad0f17556ce6deb499a81c756486130c41f9bbb3`. Exact-head CI pending.
