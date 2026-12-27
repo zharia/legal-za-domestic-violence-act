@@ -22,6 +22,18 @@ inductive DVASection1EmotionalAbuseConductKind
 
 /-- The eight illustrative examples in the DVA definition. Each constructor
 retains the subject and the qualifier attached to that particular example. -/
+inductive DVASection1EmotionalAbuseAnimalKind
+  | householdPet
+  | otherAnimal
+  deriving DecidableEq, Repr
+
+def dvaSection1EmotionalAbuseAnimalKinds :
+    List DVASection1EmotionalAbuseAnimalKind :=
+  [.householdPet,.otherAnimal]
+
+theorem dva_s1_emotional_abuse_has_two_animal_kinds :
+    dvaSection1EmotionalAbuseAnimalKinds.length = 2 := by decide
+
 inductive DVASection1EmotionalAbuseIllustration
   | insultsRidiculeOrNameCalling (subject : Nat) (conductOccurs : Prop)
   | threatsToCauseEmotionalPain (subject : Nat) (threatOccurs : Prop)
@@ -32,6 +44,7 @@ inductive DVASection1EmotionalAbuseIllustration
       (wilfulDamageOrDestruction : Prop)
       (propertyInCloseVicinityOfSubject : Nat)
   | harmOrThreatToAnimal (subject : Nat)
+      (animalKind : DVASection1EmotionalAbuseAnimalKind)
       (harmOrThreatOccurs : Prop)
       (animalWelfareAffectsSubject : Nat)
   | nonConsensualDisclosureOfPrivateInformation (subject : Nat)
@@ -55,7 +68,7 @@ def DVASection1EmotionalAbuseIllustrationQualifies
       subject = complainant ∧ conduct ∧ seriousInvasion
   | .wilfulPropertyDamageInCloseVicinity subject damage propertyVicinity =>
       subject = complainant ∧ damage ∧ propertyVicinity = complainant
-  | .harmOrThreatToAnimal subject harmOrThreat animalWelfareAffects =>
+  | .harmOrThreatToAnimal subject _ harmOrThreat animalWelfareAffects =>
       subject = complainant ∧ harmOrThreat ∧ animalWelfareAffects = complainant
   | .nonConsensualDisclosureOfPrivateInformation subject disclosure noConsent privateInformation =>
       subject = complainant ∧ disclosure ∧ noConsent ∧ privateInformation
@@ -86,6 +99,7 @@ def dvaSection1EmotionalAbuseIllustrations : List String :=
 structure DVASection1EmotionalAbuseFacts where
   complainantIdentity : Nat
   conductKind : DVASection1EmotionalAbuseConductKind
+  conductTowardsComplainant : Prop
   causesMentalOrPsychologicalHarm : Prop
   illustrativeEvidence : Option DVASection1EmotionalAbuseIllustration := none
 
@@ -113,16 +127,34 @@ def DVASection1EmotionalAbuseFacts.form
     DVASection1DomesticViolenceForm :=
   .emotionalVerbalPsychologicalAbuse
 
+def dvaSection1EmotionalAbuseIllustrativeExamples : List String :=
+  dvaSection1EmotionalAbuseIllustrations
+
+theorem dva_s1_emotional_abuse_has_six_general_conduct_kinds :
+    dvaSection1EmotionalAbuseConductKinds.length = 6 :=
+  dva_s1_emotional_abuse_has_six_conduct_kinds
+
+theorem dva_s1_emotional_abuse_has_eight_listed_examples :
+    dvaSection1EmotionalAbuseIllustrativeExamples.length = 8 :=
+  dva_s1_emotional_abuse_has_eight_inclusive_illustrations
+
 theorem dva_s1_emotional_abuse_has_six_conduct_kinds :
     dvaSection1EmotionalAbuseConductKinds.length = 6 := by decide
 
 theorem dva_s1_emotional_abuse_has_eight_inclusive_illustrations :
     dvaSection1EmotionalAbuseIllustrations.length = 8 := by decide
 
+theorem dva_s1_emotional_abuse_requires_direction_and_mental_or_psychological_harm
+    (f : DVASection1EmotionalAbuseFacts)
+    (h : DVASection1EmotionalAbuseQualifies f) :
+    f.conductTowardsComplainant ∧ f.causesMentalOrPsychologicalHarm :=
+  ⟨h.1,h.2.1⟩
+
 theorem dva_s1_emotional_abuse_requires_mental_or_psychological_harm
     (f : DVASection1EmotionalAbuseFacts)
     (h : DVASection1EmotionalAbuseQualifies f) :
-    f.causesMentalOrPsychologicalHarm := h.1
+    f.conductTowardsComplainant ∧ f.causesMentalOrPsychologicalHarm :=
+  ⟨h.1,h.2.1⟩
 
 theorem dva_s1_emotional_abuse_does_not_require_a_listed_illustration
     (f : DVASection1EmotionalAbuseFacts)
@@ -137,7 +169,7 @@ def DVASection1EmotionalAbuseIllustrationSubject :
   | .threatsToCauseEmotionalPain subject _ => subject
   | .obsessivePossessivenessOrJealousy subject _ _ => subject
   | .wilfulPropertyDamageInCloseVicinity subject _ _ => subject
-  | .harmOrThreatToAnimal subject _ _ => subject
+  | .harmOrThreatToAnimal subject _ _ _ => subject
   | .nonConsensualDisclosureOfPrivateInformation subject _ _ _ => subject
   | .threatAgainstAnotherPersonOrTheirProperty subject _ _ => subject
   | .threatOfSuicideOrSelfHarm subject _ => subject
@@ -154,6 +186,7 @@ theorem dva_s1_emotional_abuse_illustration_must_concern_complainant
 example : DVASection1EmotionalAbuseQualifies
     { complainantIdentity := 1
       conductKind := .degrading
+      conductTowardsComplainant := True
       causesMentalOrPsychologicalHarm := True
       illustrativeEvidence := none } := by
   simp [DVASection1EmotionalAbuseQualifies]
@@ -161,6 +194,7 @@ example : DVASection1EmotionalAbuseQualifies
 example : ¬ DVASection1EmotionalAbuseQualifies
     { complainantIdentity := 1
       conductKind := .degrading
+      conductTowardsComplainant := True
       causesMentalOrPsychologicalHarm := False
       illustrativeEvidence := none } := by
   simp [DVASection1EmotionalAbuseQualifies]
@@ -168,6 +202,7 @@ example : ¬ DVASection1EmotionalAbuseQualifies
 example : DVASection1EmotionalAbuseQualifies
     { complainantIdentity := 1
       conductKind := .humiliating
+      conductTowardsComplainant := True
       causesMentalOrPsychologicalHarm := True
       illustrativeEvidence := some
         (.insultsRidiculeOrNameCalling 1 True) } := by
@@ -209,11 +244,11 @@ example : ¬ DVASection1EmotionalAbuseIllustrationQualifies 1
   decide
 
 example : DVASection1EmotionalAbuseIllustrationQualifies 1
-    (.harmOrThreatToAnimal 1 True 1) := by
+    (.harmOrThreatToAnimal 1 .householdPet True 1) := by
   decide
 
 example : ¬ DVASection1EmotionalAbuseIllustrationQualifies 1
-    (.harmOrThreatToAnimal 1 True 2) := by
+    (.harmOrThreatToAnimal 1 .otherAnimal True 2) := by
   decide
 
 example : DVASection1EmotionalAbuseIllustrationQualifies 1
