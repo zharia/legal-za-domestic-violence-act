@@ -28242,7 +28242,7 @@ def section4ATestExpiryReportIdentityEvidence :
     clerkIdentityInFilingRecord := 300
     delegationIdentity := none
     delegationArtifactIdentity := none
-    delegateIsSapsMember := False
+    delegateSapsQualification := none
     delegateUnderStationCommand := False
     writtenDelegationRecorded := False
     delegationRecorded := False }
@@ -28312,7 +28312,7 @@ def section4ATestDelegateExpiryReportEvidence :
     delegationIdentity := some 915
     delegationArtifactIdentity := some 916
     delegateIdentityInDelegationRecord := some 122
-    delegateIsSapsMember := True
+    delegateSapsQualification := some { qualifiesAsMemberUnderSAPSActSection1 := True }
     delegateUnderStationCommand := True
     writtenDelegationRecorded := True
     delegationRecorded := True }
@@ -28371,7 +28371,7 @@ example : ¬ Section4AExpiryReportIdentityEvidenceLinked
     section4ATestNoticeIssuance section4ATestDelegateExpiryReport
     section4ATestNoticeClerkAdministration
     { section4ATestDelegateExpiryReportEvidence with
-      delegateIsSapsMember := False } := by
+      delegateSapsQualification := some { qualifiesAsMemberUnderSAPSActSection1 := False } } := by
   simp [Section4AExpiryReportIdentityEvidenceLinked,
     Section4AExpiryReportDuty, Section4AClerkAdministrationCompliant,
     IsDvaClerkOfCourt, section4ATestNoticeIssuance,
