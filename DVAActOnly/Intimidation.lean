@@ -12,6 +12,31 @@ doing an act that the complainant has a lawful right to do or refrain from.
 The electronic-communication/fear conditions apply only to paragraph (d).
 -/
 
+inductive DVASection1IntimidationElectronicThreatMode
+  | conveyingThreat
+  | causingComplainantToReceiveThreat
+  deriving DecidableEq, Repr
+
+inductive DVASection1IntimidationCompelledChoice
+  | abstainFromSomethingComplainantHasLawfulRightToDo
+  | doSomethingComplainantHasLawfulRightToAbstainFrom
+  deriving DecidableEq, Repr
+
+def dvaSection1IntimidationElectronicThreatModes :
+    List DVASection1IntimidationElectronicThreatMode :=
+  [.conveyingThreat,.causingComplainantToReceiveThreat]
+
+def dvaSection1IntimidationCompelledChoices :
+    List DVASection1IntimidationCompelledChoice :=
+  [ .abstainFromSomethingComplainantHasLawfulRightToDo
+  , .doSomethingComplainantHasLawfulRightToAbstainFrom ]
+
+theorem dva_s1_intimidation_has_two_electronic_threat_modes :
+    dvaSection1IntimidationElectronicThreatModes.length = 2 := by decide
+
+theorem dva_s1_intimidation_has_two_compelled_choices :
+    dvaSection1IntimidationCompelledChoices.length = 2 := by decide
+
 inductive DVASection1IntimidationRoute
   | physicalViolence (targetIdentity : Nat) (violenceOccurs : Prop)
   | propertyDamage (propertyOwnerIdentity : Nat) (damageOccurs : Prop)
@@ -20,11 +45,11 @@ inductive DVASection1IntimidationRoute
   | deprivationOfLiberty (targetIdentity : Nat) (deprivationOccurs : Prop)
   | threatOfLibertyDeprivation (targetIdentity : Nat) (threatOccurs : Prop)
   | electronicThreatOfPhysicalViolence
-      (targetIdentity : Nat) (conveyedElectronically : Prop)
-      (inducesFearInComplainant : Prop)
+      (targetIdentity : Nat) (mode : DVASection1IntimidationElectronicThreatMode)
+      (conveyedElectronically : Prop) (inducesFearInComplainant : Prop)
   | electronicThreatOfPropertyDamage
-      (propertyOwnerIdentity : Nat) (conveyedElectronically : Prop)
-      (inducesFearInComplainant : Prop)
+      (propertyOwnerIdentity : Nat) (mode : DVASection1IntimidationElectronicThreatMode)
+      (conveyedElectronically : Prop) (inducesFearInComplainant : Prop)
   deriving Repr
 
 inductive DVASection1IntimidationParagraph
@@ -42,8 +67,8 @@ def DVASection1IntimidationRouteParagraph :
   | .threatOfPropertyDamage _ _ => .threatOfViolenceOrPropertyDamage
   | .deprivationOfLiberty _ _ => .libertyDeprivationOrThreat
   | .threatOfLibertyDeprivation _ _ => .libertyDeprivationOrThreat
-  | .electronicThreatOfPhysicalViolence _ _ _ => .electronicThreatInducingFear
-  | .electronicThreatOfPropertyDamage _ _ _ => .electronicThreatInducingFear
+  | .electronicThreatOfPhysicalViolence _ _ _ _ => .electronicThreatInducingFear
+  | .electronicThreatOfPropertyDamage _ _ _ _ => .electronicThreatInducingFear
 
 def DVASection1IntimidationRouteQualifies
     (route : DVASection1IntimidationRoute) : Prop :=
@@ -54,15 +79,16 @@ def DVASection1IntimidationRouteQualifies
   | .threatOfPropertyDamage _ threat => threat
   | .deprivationOfLiberty _ deprivation => deprivation
   | .threatOfLibertyDeprivation _ threat => threat
-  | .electronicThreatOfPhysicalViolence _ electronic fear =>
+  | .electronicThreatOfPhysicalViolence _ _ electronic fear =>
       electronic ∧ fear
-  | .electronicThreatOfPropertyDamage _ electronic fear =>
+  | .electronicThreatOfPropertyDamage _ _ electronic fear =>
       electronic ∧ fear
 
 structure DVASection1IntimidationFacts where
   complainantIdentity : Nat
   route : DVASection1IntimidationRoute
   intentToCompelComplainantToDoOrAbstainFromLawfulAct : Prop
+  compelledChoice : DVASection1IntimidationCompelledChoice
 
 def DVASection1IntimidationQualifies
     (f : DVASection1IntimidationFacts) : Prop :=
@@ -110,9 +136,9 @@ theorem dva_s1_intimidation_electronic_routes_require_communication_and_fear
       .electronicThreatInducingFear)
     (h : DVASection1IntimidationRouteQualifies route) :
     match route with
-    | .electronicThreatOfPhysicalViolence _ electronic fear =>
+    | .electronicThreatOfPhysicalViolence _ _ electronic fear =>
         electronic ∧ fear
-    | .electronicThreatOfPropertyDamage _ electronic fear =>
+    | .electronicThreatOfPropertyDamage _ _ electronic fear =>
         electronic ∧ fear
     | _ => False := by
   cases route <;> simp_all [DVASection1IntimidationRouteParagraph,
@@ -121,13 +147,15 @@ theorem dva_s1_intimidation_electronic_routes_require_communication_and_fear
 example : DVASection1IntimidationQualifies
     { complainantIdentity := 1
       route := .physicalViolence 2 True
-      intentToCompelComplainantToDoOrAbstainFromLawfulAct := True } := by
+      intentToCompelComplainantToDoOrAbstainFromLawfulAct := True
+      compelledChoice := .abstainFromSomethingComplainantHasLawfulRightToDo } := by
   decide
 
 example : ¬ DVASection1IntimidationQualifies
     { complainantIdentity := 1
       route := .physicalViolence 2 True
-      intentToCompelComplainantToDoOrAbstainFromLawfulAct := False } := by
+      intentToCompelComplainantToDoOrAbstainFromLawfulAct := False
+      compelledChoice := .abstainFromSomethingComplainantHasLawfulRightToDo } := by
   decide
 
 example : DVASection1IntimidationQualifies
@@ -162,25 +190,25 @@ example : DVASection1IntimidationQualifies
 
 example : DVASection1IntimidationQualifies
     { complainantIdentity := 1
-      route := .electronicThreatOfPhysicalViolence 2 True True
+      route := .electronicThreatOfPhysicalViolence 2 .conveyingThreat True True
       intentToCompelComplainantToDoOrAbstainFromLawfulAct := True } := by
   decide
 
 example : ¬ DVASection1IntimidationQualifies
     { complainantIdentity := 1
-      route := .electronicThreatOfPhysicalViolence 2 True False
+      route := .electronicThreatOfPhysicalViolence 2 .causingComplainantToReceiveThreat True False
       intentToCompelComplainantToDoOrAbstainFromLawfulAct := True } := by
   decide
 
 example : DVASection1IntimidationQualifies
     { complainantIdentity := 1
-      route := .electronicThreatOfPropertyDamage 3 True True
+      route := .electronicThreatOfPropertyDamage 3 .conveyingThreat True True
       intentToCompelComplainantToDoOrAbstainFromLawfulAct := True } := by
   decide
 
 example : ¬ DVASection1IntimidationQualifies
     { complainantIdentity := 1
-      route := .electronicThreatOfPropertyDamage 3 False True
+      route := .electronicThreatOfPropertyDamage 3 .causingComplainantToReceiveThreat False True
       intentToCompelComplainantToDoOrAbstainFromLawfulAct := True } := by
   decide
 
