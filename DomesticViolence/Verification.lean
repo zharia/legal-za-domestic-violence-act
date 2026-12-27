@@ -20127,6 +20127,28 @@ example : Regulation26FurtherWarrantSourceEvidenceLinked
     regulation26ValidFurtherWarrantJoin, regulation26ValidFurtherWarrant,
     regulation26ValidFurtherWarrantSource]
 
+def regulation26ElectronicSubmissionModesJoin : Regulation26FurtherWarrantJoin :=
+  { regulation26ValidFurtherWarrantJoin with
+      warrant := regulation26ElectronicSubmissionModes }
+
+def regulation26ElectronicSubmissionModesSource :
+    Regulation26FurtherWarrantSourceEvidence :=
+  { regulation26ValidFurtherWarrantSource with
+      affidavitSubmissionModeInClerkRecord := .electronic }
+
+example : Regulation26FurtherWarrantSourceEvidenceLinked
+    regulation26ElectronicSubmissionModesJoin
+    regulation26ElectronicSubmissionModesSource := by
+  simp [Regulation26FurtherWarrantSourceEvidenceLinked,
+    Regulation26FurtherWarrantJoinCompliant,
+    Regulation26FurtherWarrantIdentityLinked, Regulation26Compliant,
+    Regulation26Form34ContentCompliant, regulation26ValidForm34Content,
+    regulation26ElectronicSubmissionModesJoin,
+    regulation26ElectronicSubmissionModes,
+    regulation26ElectronicSubmissionModesSource,
+    regulation26ValidFurtherWarrantJoin, regulation26ValidFurtherWarrant,
+    regulation26ValidFurtherWarrantSource]
+
 /-- The source record cannot contradict the declared affidavit
 submission mode, even if the underlying affidavit and clerk artifact IDs
 otherwise match. -/
