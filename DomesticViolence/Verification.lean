@@ -20036,6 +20036,11 @@ example : ¬ Regulation26Form34ContentCompliant
       respondentHeadingIdOrDateOfBirthRecorded := False } := by
   simp [Regulation26Form34ContentCompliant, regulation26ValidForm34Content]
 
+example : ¬ Regulation26Form34ContentCompliant
+    { regulation26ValidForm34Content with
+      respondentHeadingNameRecorded := False } := by
+  simp [Regulation26Form34ContentCompliant, regulation26ValidForm34Content]
+
 /-- Form 34 must identify the magistrate's court district. -/
 example : ¬ Regulation26Form34ContentCompliant
     { regulation26ValidForm34Content with
