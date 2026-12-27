@@ -7,6 +7,7 @@ import DVAActOnly.RespondentAttribution
 import DVAActOnly.ThirdPartyDeeming
 import DVAActOnly.ThirdPartyHarassmentRelief
 import DVAActOnly.ThisActDefinition
+import DVAActOnly.Educator
 import DVAActOnly.DomesticViolenceForms
 import DVAActOnly.EconomicAbuse
 import DVAActOnly.SexualAbuse
@@ -117,6 +118,14 @@ theorem act_only_core_s1_2_b_concurrent_application
     (h : DVASection1ConcurrentThirdPartyApplicationQualifies f) :
     DVASection1ConcurrentThirdPartyApplicationPermitted f :=
   dva_s1_2_b_yields_concurrent_application_permission f h
+
+theorem act_only_core_s1_educator_activity_inventory :
+    dvaSection1EducatorActivities.length = 6 :=
+  dva_s1_educator_has_six_activity_variants
+
+theorem act_only_core_s1_educator_institution_inventory :
+    dvaSection1EducatorInstitutionKinds.length = 8 :=
+  dva_s1_educator_has_eight_institution_classes
 
 theorem act_only_core_s1_this_act_reference_inventory :
     dvaSection1ThisActIncludedReferences.length = 1 :=
