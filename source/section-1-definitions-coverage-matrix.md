@@ -145,3 +145,8 @@ The s 1(1) “communication” definition is one unnumbered parent with no enact
 ## s 1(2)(a) remedy consumer update — 27 December 2026
 
 The paragraph (a) remedy now consumes the canonical third-party actor definition link rather than a bare qualification proposition. Section1ThirdPartyHarassmentRemedyAvailable requires the same actor and complainant identities as the remedy facts and the six-route outsider evidence. The PHA harassment predicate remains external. Positive and negative regressions are in DomesticViolence/Verification.lean. Code head 06b49e76a5020a424dc6aa95e825957652877b54; exact-head CI pending. This closes one bounded A5 consumer gap only.
+
+
+## s 1(2)(b) concurrent-application consumer update — 27 December 2026
+
+Section1ConcurrentApplicationRouteAvailable now consumes a qualifying Section1ThirdPartyHarassmentRemedyFacts record, requires the s 4 application, simultaneous filing, and equality of the complainant identity across both applications. Positive and negative regressions are recorded in Verification.lean. Code head d70bcc009274d6ef2ee165bc6a89c6dd8c676338; exact-head CI run 52155708593 queued. This is a bounded A5 increment only.
