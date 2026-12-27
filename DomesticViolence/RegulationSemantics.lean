@@ -4553,6 +4553,7 @@ structure Regulation35MeansTestAssessment where
   caseIdentity : Nat
   applicantIdentity : Nat
   assessmentDate : String
+  assessmentOnOrAfterScheduleEffectiveDate : Prop
   isHouseholdMember : Prop
   netMonthlyIncomeAfterTax : Nat
   householdMonthlyIncomeAfterTax : Nat
@@ -4567,18 +4568,18 @@ structure Regulation35MeansTestAssessment where
   assetAssessmentRecorded : Prop
 
 def Regulation35MeansTestAssessmentLinked
+    (scope : Regulation35CaseScope)
     (application : Regulation35LegalAidApplication)
     (policy : Regulation35LegalAidGeneralPolicy)
     (assessment : Regulation35MeansTestAssessment)
     (schedule : Regulation35MeansTestSchedule)
     (source : Regulation35MeansTestScheduleSourceEvidence) : Prop :=
-  Regulation35LegalAidGeneralPolicyLinked
-    -- The scope is checked by the caller's general-policy evidence chain.
-    -- Applicant and case identity are joined again below.
-    { caseIdentity := 1, persons := [] } application policy ∧
+  Regulation35LegalAidGeneralPolicyLinked scope application policy ∧
+  policy.proceedingIsCivilMatter ∧
+  policy.qualifiesUnderApplicableLegalAidRules ∧
   assessment.caseIdentity = application.caseIdentity ∧
   assessment.applicantIdentity = application.applicantIdentity ∧
-  assessment.assessmentDate ≥ schedule.effectiveFrom ∧
+  assessment.assessmentOnOrAfterScheduleEffectiveDate ∧
   assessment.householdStatusAssessmentRecorded ∧
   assessment.incomeAssessmentRecorded ∧
   assessment.assetAssessmentRecorded ∧
