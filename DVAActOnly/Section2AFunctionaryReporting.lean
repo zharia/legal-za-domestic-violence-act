@@ -1,3 +1,5 @@
+import DVAActOnly.Definitions
+
 namespace DomesticViolenceAct
 
 /-!
@@ -10,7 +12,7 @@ directives or designation notices.
 
 structure DVASection2AFunctionaryReportingFacts where
   reporterIdentity : Nat
-  isFunctionaryUnderDVASection1 : Prop
+  functionaryEvidence : DVASection1FunctionaryEvidence
   informationObtainedInCourseOfDuties : Prop
   protectedPersonMayBeComplainant : Prop
   reasonableGroundsAfterEvaluationToBelieveOrSuspect : Prop
@@ -21,7 +23,7 @@ structure DVASection2AFunctionaryReportingFacts where
 
 def DVASection2AReportingTrigger
     (f : DVASection2AFunctionaryReportingFacts) : Prop :=
-  f.isFunctionaryUnderDVASection1 ∧
+  DVASection1FunctionaryQualifies f.functionaryEvidence ∧
     f.informationObtainedInCourseOfDuties ∧
     f.protectedPersonMayBeComplainant ∧
     f.reasonableGroundsAfterEvaluationToBelieveOrSuspect
@@ -44,7 +46,7 @@ def DVASection2AMayProvideOrRefer
 theorem dva_s2a_trigger_requires_functionary_and_course_of_duties
     (f : DVASection2AFunctionaryReportingFacts)
     (h : DVASection2AReportingTrigger f) :
-    f.isFunctionaryUnderDVASection1 ∧
+    DVASection1FunctionaryQualifies f.functionaryEvidence ∧
       f.informationObtainedInCourseOfDuties :=
   ⟨h.1,h.2.1⟩
 
