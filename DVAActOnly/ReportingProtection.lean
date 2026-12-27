@@ -337,7 +337,9 @@ example : ¬ DVASection2AReportingProtectionLinked
         reportMadeInGoodFaith := True
         identityDisclosureRequiredByInterestsOfJustice := False
         identityKeptConfidential := True } } := by
-  simp [DVASection2AReportingProtectionLinked]
+  simp [DVASection2AReportingProtectionLinked,DVASection2AReportingTrigger,
+    DVASection1FunctionaryQualifies,DVASection1ProtectedPersonQualifies,
+    DVASection1Child]
 
 
 example : ¬ DVASection2AReportingProtectionLinked
@@ -363,7 +365,9 @@ example : ¬ DVASection2AReportingProtectionLinked
         reportMadeInGoodFaith := True
         identityDisclosureRequiredByInterestsOfJustice := False
         identityKeptConfidential := True } } := by
-  simp [DVASection2AReportingProtectionLinked]
+  simp [DVASection2AReportingProtectionLinked,DVASection2AReportingTrigger,
+    DVASection1FunctionaryQualifies,DVASection1ProtectedPersonQualifies,
+    DVASection1Child]
 
 example : ¬ DVASection2BReportingProtectionLinked
     { reportFacts := {
@@ -425,7 +429,9 @@ example : DVASection2AReportingProtectionLinked
         reportMadeInGoodFaith := True
         identityDisclosureRequiredByInterestsOfJustice := False
         identityKeptConfidential := True } } := by
-  simp [DVASection2AReportingProtectionLinked]
+  simp [DVASection2AReportingProtectionLinked,DVASection2AReportingTrigger,
+    DVASection1FunctionaryQualifies,DVASection1ProtectedPersonQualifies,
+    DVASection1Child]
 
 example : DVASection2BReportingProtectionLinked
     { reportFacts := {
