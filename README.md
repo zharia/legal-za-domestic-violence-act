@@ -1,5 +1,11 @@
 
 
+### Regulation 35 — Regulation 30 means-test evidence identity — 27 December 2026
+
+Extended the discretionary fully subsidised aid record to identify the exact means-test assessment. New `Regulation35MeansTestDiscretionSourceEvidence` joins the decision's case/applicant/assessment identities to the assessment's income and asset calculation artefacts, and requires the recorded excess amounts to equal those used by the decision. The source evidence also carries a positive identity, locator, origin and authenticity assessment. Four negative regressions reject a substituted assessment identity, applicant, income artefact or net-assets excess. This is a traceability control; it does not independently validate the calculations or authenticate the external record. Audit: `source/regulation-35-means-test-discretion-audit-2026-12-27.md`. Semantics commit `6800bc86ac7444e4bd2d9099084dc0caccd55d6f`; positive fixture `c334c686c933d85a55ae1395a46bd31e95ac0bb3`; negative regressions `1178d2c5c1adc7b1cc5794f7e430319727c07132`. Exact-head full CI pending.
+
+
+
 ### Regulation 35 — Legal Aid Regulation 30 discretionary refusal — 27 December 2026
 
 Corrected an over-strong converse in `Regulation35MeansTestDiscretionCompliant`. The previous predicate required every exercise of discretion to result in a fully subsidised grant. Regulation 30(1)'s permission is discretionary: the R3,000 gross-monthly-income and R100,000 net-assets margins constrain an authorisation, but do not compel one. The model now requires the thresholds and exercise of discretion only when a grant is authorised. Added a positive regression for an exercised discretion that declines authorisation within both margins; existing regressions continue to reject authorisation beyond either margin and authorisation without an exercise of discretion. This does not decide whether a real refusal is rational, fair or lawful. Source audit: `source/regulation-35-means-test-discretion-audit-2026-12-27.md`. Semantics commit `b0a1bd763891ec4cf9fd50c990ea78a58869dd30`; regression commit `28bbb4920dd01729f31be24fcaf5aa52a548818c`. Exact-head full CI pending.
