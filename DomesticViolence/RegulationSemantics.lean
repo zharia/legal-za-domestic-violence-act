@@ -2028,9 +2028,56 @@ inductive Regulation25PoliceSubmissionMode
   | electronic
   deriving DecidableEq, Repr
 
+/-- Field-level Form 33 content. Applicant/respondent identity fields
+accept an identity number, date of birth, or both, as the prescribed form
+indicates. These form fields do not replace the substantive section 8
+warrant gateway. -/
+structure Regulation25Form33Content where
+  identifiesCourtDistrict : Prop
+  identifiesCourtSittingPlace : Prop
+  recordsApplicationNumber : Prop
+  identifiesApplicant : Prop
+  applicantIdentityNumberRecorded : Prop
+  applicantDateOfBirthRecorded : Prop
+  identifiesRespondent : Prop
+  respondentIdentityNumberRecorded : Prop
+  respondentDateOfBirthRecorded : Prop
+  identifiesCourtAndDateOfProtectionOrder : Prop
+  statesWarrantAuthorisedUnderSection8_1_a : Prop
+  statesExecutionSuspendedUntilBreach : Prop
+  statesRespondentMustHaveBeenServedWithProtectionOrder : Prop
+  statesComplainantMustSubmitAffidavitOfBreach : Prop
+  statesAffidavitMustDescribeNatureAndCircumstancesOfBreach : Prop
+  statesPoliceMayArrestUponReceiptOfAffidavit : Prop
+  statesImmediateArrestUnderSection8_4_b : Prop
+  identifiesAllegedOffenceUnderSection17_1_a : Prop
+  recordsIssuePlaceAndDate : Prop
+  magistrateSignatureRecorded : Prop
+
+def Regulation25Form33ContentComplete (f : Regulation25Form33Content) : Prop :=
+  f.identifiesCourtDistrict ∧
+  f.identifiesCourtSittingPlace ∧
+  f.recordsApplicationNumber ∧
+  f.identifiesApplicant ∧
+  (f.applicantIdentityNumberRecorded ∨ f.applicantDateOfBirthRecorded) ∧
+  f.identifiesRespondent ∧
+  (f.respondentIdentityNumberRecorded ∨ f.respondentDateOfBirthRecorded) ∧
+  f.identifiesCourtAndDateOfProtectionOrder ∧
+  f.statesWarrantAuthorisedUnderSection8_1_a ∧
+  f.statesExecutionSuspendedUntilBreach ∧
+  f.statesRespondentMustHaveBeenServedWithProtectionOrder ∧
+  f.statesComplainantMustSubmitAffidavitOfBreach ∧
+  f.statesAffidavitMustDescribeNatureAndCircumstancesOfBreach ∧
+  f.statesPoliceMayArrestUponReceiptOfAffidavit ∧
+  f.statesImmediateArrestUnderSection8_4_b ∧
+  f.identifiesAllegedOffenceUnderSection17_1_a ∧
+  f.recordsIssuePlaceAndDate ∧
+  f.magistrateSignatureRecorded
+
 /-- Regulation 25: Form 33 warrant, court issue, same-day capture and
 separate warrant/order documents sent to the complainant's chosen station. -/
 structure Regulation25WarrantIssue where
+  form33Content : Regulation25Form33Content
   warrantAuthorisedAndIssuedByCourt : Prop
   warrantCorrespondsSubstantiallyWithForm33 : Prop
   capturedOnICMSOnDayOfIssue : Prop
@@ -2042,6 +2089,7 @@ structure Regulation25WarrantIssue where
   submissionOnDayOfIssue : Prop
 
 def Regulation25Compliant (w : Regulation25WarrantIssue) : Prop :=
+  Regulation25Form33ContentComplete w.form33Content ∧
   w.warrantAuthorisedAndIssuedByCourt ∧
   w.warrantCorrespondsSubstantiallyWithForm33 ∧
   w.capturedOnICMSOnDayOfIssue ∧
