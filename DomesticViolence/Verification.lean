@@ -21440,7 +21440,12 @@ example : Regulation30Compliant regulation30SetAsideWithoutVariationTerms := by
     regulation30ValidApplication, regulation30ValidForm38]
 
 def regulation31ValidForm39 : Regulation31Form39Content :=
-  { courtOutcome := .vary
+  { caseIdentity := 303
+    complainantIdentity := 300
+    respondentIdentity := 301
+    applicantIdentity := 300
+    existingProtectionOrderIdentity := 302
+    courtOutcome := .vary
     applicantRole := .complainant
     requestedRelief := .vary
     identifiesCourtAndCase := True
@@ -21516,6 +21521,24 @@ def regulation31ValidNotice : Regulation31VariationNotice :=
       certifiedCopyHandedIfInPerson := False } }
 
 example : Regulation31Compliant regulation31ValidNotice := by
+  simp [Regulation31Compliant, Regulation31IdentityLinked,
+    Regulation31Form39ContentComplete, Regulation31PartyForwardingCompliant,
+    regulation31ValidNotice, regulation31ValidForm39]
+
+/-- Form 39 cannot name a different applicant from the Form 38
+application/identity chain. -/
+example : ¬ Regulation31Compliant
+    { regulation31ValidNotice with
+      form39 := { regulation31ValidForm39 with applicantIdentity := 399 } } := by
+  simp [Regulation31Compliant, Regulation31IdentityLinked,
+    Regulation31Form39ContentComplete, Regulation31PartyForwardingCompliant,
+    regulation31ValidNotice, regulation31ValidForm39]
+
+/-- Form 39 cannot silently substitute the respondent while the
+application and forwarding records continue to identify the original party. -/
+example : ¬ Regulation31Compliant
+    { regulation31ValidNotice with
+      form39 := { regulation31ValidForm39 with respondentIdentity := 399 } } := by
   simp [Regulation31Compliant, Regulation31IdentityLinked,
     Regulation31Form39ContentComplete, Regulation31PartyForwardingCompliant,
     regulation31ValidNotice, regulation31ValidForm39]
