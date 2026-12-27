@@ -1,3 +1,7 @@
+> **SCOPE RECLASSIFICATION — 27 DECEMBER 2026:** This manifest is a historical source-discovery record, not an authority to use every listed instrument. Under the binding DVA scope mandate, only Act 116 of 1998 and the provisions of amending Acts that amend Act 116 are permitted substantive sources. All regulations, forms, directives, tariffs, determinations, National Instructions and proclamations listed below are excluded and must not be used to establish DVA propositions or commencement dates. The five amending Acts listed in the historical register remain candidate permitted instruments only to the extent that their provisions amend Act 116. Where an effective date depends on a non-permitted proclamation and is not established by the Act/amending-Act text itself, it is unresolved for this project. The historical tables below are retained for provenance only and are not the current source corpus.
+
+---
+
 # Primary-source instrument manifest — Domestic Violence Act 116 of 1998
 
 **Review date:** 26 December 2026  
