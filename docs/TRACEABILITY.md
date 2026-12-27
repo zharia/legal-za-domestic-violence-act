@@ -23,6 +23,18 @@ The section 17 increment now has a date-free text model for the three paragraph 
 
 ---
 
+## Current Act-only traceability additions — 27 December 2026
+
+| DVA anchor | Permitted text | Lean representation | Regressions / status |
+|---|---|---|---|
+| s 1, "functionary", para (b); s 2A(1)(a) | Person belonging to a class/category of persons; Ministerial designation by Gazette notice | `DVASection2A1DesignationFacts`, `DVASection2A1DesignationRoute.personBelongingToClassOrCategory`, `DVASection1FunctionaryEvidence.additionalPersonDesignatedUnderSection2A1` | Positive route and negative absent-Minister/absent-Gazette cases |
+| s 1, "functionary", para (b); s 2A(1)(b) | Person in the employ of a class/category of entities; Ministerial designation by Gazette notice | `DVASection2A1DesignationRoute.personEmployedByClassOrCategoryOfEntities` | Positive route; shared designation gates |
+| s 2A(1)(a)–(b) | Two statutory designation alternatives | `dvaSection2A1DesignationRoutes`; theorem `dva_s2a1_has_two_designation_routes`; core theorem `act_only_core_s2a1_designation_route_inventory` | Executable inventory prints the two-route count |
+| s 1, "domestic relationship" and "related person" | Six domestic-relationship routes; court-assessed close relationship and same-party linkage; separate related-person routes | `DVAActOnly/Relationships.lean` | Positive/negative fixtures for route gates, six factors and identity mismatch; exact-head CI pending |
+
+The source transcription is `source/domestic-violence-act-116-of-1998.md`. The section 2A designation source record is `source/dva-section2a1-designation-routes-2026-12-27.md`. The s 2A trigger composition is documented in `source/dva-section2a-functionary-reporting-2026-12-27.md`.
+
+
 # Source-to-Lean traceability status
 
 **Last reviewed:** 25 December 2026  
