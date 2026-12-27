@@ -18,4 +18,4 @@ No external numbering plan, communications legislation, provider practice or ide
 
 ## Verification
 
-Core integration and executable inventory have been committed. Exact-head full CI is pending.
+Core integration and executable inventory are accepted. Exact-head full CI [52179850606](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52179850606) passed at code head `50c42d684d5165ec7727ab1e0217ef1423f92639`.
