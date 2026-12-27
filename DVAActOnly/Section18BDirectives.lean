@@ -96,6 +96,9 @@ inductive DVASection18BNonComplierClass
   | otherPerson
   deriving DecidableEq, Repr
 
+def dvaSection18BNonComplierClasses : List DVASection18BNonComplierClass :=
+  [.functionary,.otherPerson]
+
 structure DVASection18BDirectiveIssuanceFacts where
   responsibleDirectorGeneralParticipates :
     DVASection18BResponsibleDirectorGeneral → Prop
@@ -161,8 +164,7 @@ theorem dva_s18b_has_eight_required_minimum_topics :
     dvaSection18BRequiredDirectiveTopics.length = 8 := by decide
 
 theorem dva_s18b_has_two_noncomplier_classes :
-    ([DVASection18BNonComplierClass.functionary,
-      .otherPerson] : List DVASection18BNonComplierClass).length = 2 := by decide
+    dvaSection18BNonComplierClasses.length = 2 := by decide
 
 theorem dva_s18b_issuance_requires_gazette_publication
     (f : DVASection18BDirectiveIssuanceFacts)
@@ -192,6 +194,44 @@ theorem dva_s18b_subsection4_precedes_effect
     (hEffective : f.directivesHaveTakenEffect) :
     f.submittedToParliamentBeforeTakingEffect :=
   h hEffective
+
+
+example : DVASection18BSubsection1Compliant
+    { responsibleDirectorGeneralParticipates := fun _ => True
+      cabinetMemberConsulted := fun _ => True
+      consultationOfficeConsulted := fun _ => True
+      matterReasonablyNecessaryOrExpedient := True
+      matterToBeFollowedByFunctionariesAndOtherRelevantPersons := True
+      concernsDealingWithIncidentsOfDomesticViolence := True
+      directedToAchieveObjectsOfThisAct := True
+      directivesPublishedInGazette := True } := by
+  exact ⟨fun _ => True.intro, fun _ => True.intro,
+    fun _ => True.intro, True.intro, True.intro, True.intro,
+    True.intro, True.intro⟩
+
+example : ¬ DVASection18BSubsection1Compliant
+    { responsibleDirectorGeneralParticipates := fun _ => True
+      cabinetMemberConsulted := fun portfolio => portfolio ≠ .police
+      consultationOfficeConsulted := fun _ => True
+      matterReasonablyNecessaryOrExpedient := True
+      matterToBeFollowedByFunctionariesAndOtherRelevantPersons := True
+      concernsDealingWithIncidentsOfDomesticViolence := True
+      directedToAchieveObjectsOfThisAct := True
+      directivesPublishedInGazette := True } := by
+  intro h
+  exact (h.2.1 .police) rfl
+
+example : ¬ DVASection18BSubsection1Compliant
+    { responsibleDirectorGeneralParticipates := fun _ => True
+      cabinetMemberConsulted := fun _ => True
+      consultationOfficeConsulted := fun _ => True
+      matterReasonablyNecessaryOrExpedient := True
+      matterToBeFollowedByFunctionariesAndOtherRelevantPersons := True
+      concernsDealingWithIncidentsOfDomesticViolence := True
+      directedToAchieveObjectsOfThisAct := True
+      directivesPublishedInGazette := False } := by
+  intro h
+  exact h.2.2.2.2.2.2.2
 
 example : DVASection18BSubsection2Compliant
     { requiredTopicProvided := fun _ => True } := by
