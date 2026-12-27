@@ -40,3 +40,8 @@ The module is integrated into `DomesticViolenceActCore`; the executable reports 
 ## Shared respondent-attribution refinement
 
 The DVA-only definitions module now exposes a reusable `DVASection1RespondentAttribution` type for direct respondent action or a third-party actor used by the respondent. Child exposure now consumes that shared type rather than a local duplicate. The third-party-actor qualification remains an opaque DVA-internal proposition pending its own formalisation. Commits: `01b08804e934c038a42a843f691453ca1834cfb5` and `980fa86922cedd4524fddfad9fbd2fefc223edd7`.
+
+
+## Corrected exact-head verification acceptance
+
+The child/event identity fixture defaults were corrected so that the event evidence identity matches the underlying event identity, and theorem projections use explicit proof decomposition. Exact-head full CI [52182894315](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52182894315) passed at `99986d92720c46d24c030f03b1525fdf24519d42`, including the full DVA-only Lean build and executable inventory. This supersedes the earlier verification head; the child exposure semantics are unchanged.
