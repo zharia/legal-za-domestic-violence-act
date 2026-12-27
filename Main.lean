@@ -23,6 +23,8 @@ def main : IO Unit := do
   IO.println s!"Section 1 sexual-abuse effect routes: {dvaSection1SexualAbuseEffects.length}"
   IO.println s!"Section 1 emotional-abuse examples: {dvaSection1EmotionalAbuseIllustrativeExamples.length}"
   IO.println s!"Section 1 emotional-abuse animal kinds: {dvaSection1EmotionalAbuseAnimalKinds.length}"
+  IO.println s!"Section 1 intimidation paragraphs: {dvaSection1IntimidationParagraphs.length}"
+  IO.println s!"Section 1 intimidation routes: {dvaSection1IntimidationRoutes.length}"
   IO.println s!"Section 1 emotional-abuse conduct kinds: {dvaSection1EmotionalAbuseConductKinds.length}"
   IO.println s!"Section 1 economic-abuse routes: {dvaSection1EconomicAbuseRoutes.length}"
   IO.println s!"Section 1 economic-abuse resource kinds: {dvaSection1EconomicResourceKinds.length}"
