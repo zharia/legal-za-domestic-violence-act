@@ -22,4 +22,4 @@ Chapter 3 status and licensing/exemption criteria remain opaque because they are
 
 ## Verification
 
-The module and typed provider-to-DVA-service link are integrated. Exact-head full CI is pending.
+The module and typed provider-to-DVA-service link are integrated. Exact-head full CI [52181742744](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52181742744) passed at code head `ab6657a864b9cf562e5a5c06a1855510d2f53b95`, including the typed nested DVA service evidence and full executable inventory.
