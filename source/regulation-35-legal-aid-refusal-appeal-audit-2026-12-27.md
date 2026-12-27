@@ -40,7 +40,7 @@ Added `Regulation35LegalAidRefusalAppeal`, with distinct first- and second-tier 
 - internal-remedy exhaustion and the absence of a further internal appeal after the CLE; and
 - the availability of external judicial relief after a final refusal.
 
-The process is linked to the same civil DVA application, case and applicant. Manual Version 7 is separately source-identified, including its version identity, implementation date, section locator, source locator, origin and authenticity assessment.
+The process is linked to the same civil DVA application, case and applicant. Manual Version 7 is separately source-identified, including its version identity, Gazette identity and number (GG 48429), publication date (14 April 2023), implementation date (14 June 2023), section locator, source locator, origin and authenticity assessment. A regression rejects a substituted Gazette number.
 
 ## 4. Interpretive boundaries
 
