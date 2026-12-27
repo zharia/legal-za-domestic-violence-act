@@ -21171,7 +21171,11 @@ example : ¬ Regulation29Compliant regulation29MissingForm37OrderDate := by
     regulation29ValidServiceReturn]
 
 def regulation30ValidForm38 : Regulation30Form38Content :=
-  { identifiesCourtAndCase := True
+  { caseIdentity := 303
+    applicantIdentity := 300
+    respondentIdentity := 301
+    existingProtectionOrderIdentity := 302
+    identifiesCourtAndCase := True
     identifiesApplicantAndRespondent := True
     recordsApplicantSurnameAndFullNames := True
     recordsApplicantIdNumberOrDateOfBirth := True
@@ -21296,6 +21300,25 @@ def regulation30ValidApplication : Regulation30VariationApplication :=
     submittedToClerkMode := .electronic
     submittedToClerk := True
     copyForwardedToOtherParty := True }
+
+/-- A Form 38 whose applicant identity differs from the application
+identity link is not a coherent variation application. -/
+example : ¬ Regulation30Compliant
+    { regulation30ValidApplication with
+      form38 := { regulation30ValidForm38 with applicantIdentity := 399 } } := by
+  simp [Regulation30Compliant, Regulation30IdentityLinked,
+    Regulation30Form38ContentComplete, Regulation30Form38IdentityLinked,
+    regulation30ValidApplication, regulation30ValidForm38]
+
+/-- A Form 38 cannot be attached to a different protection order while
+the application identity link continues to name the original order. -/
+example : ¬ Regulation30Compliant
+    { regulation30ValidApplication with
+      form38 := { regulation30ValidForm38 with
+        existingProtectionOrderIdentity := 399 } } := by
+  simp [Regulation30Compliant, Regulation30IdentityLinked,
+    Regulation30Form38ContentComplete, Regulation30Form38IdentityLinked,
+    regulation30ValidApplication, regulation30ValidForm38]
 
 /-- Regulation 30 equality joins do not legitimise zero-valued
 case or application identifiers. -/
