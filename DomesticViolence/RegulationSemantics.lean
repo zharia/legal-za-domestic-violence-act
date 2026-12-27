@@ -4584,6 +4584,8 @@ def Regulation35CivilLegalAidAssessmentCompliant
   0 < assessment.applicantIdentity ∧
   assessment.domesticViolenceMatter ∧
   assessment.civilMatter ∧
+  (assessment.protectionOfChildBestInterests →
+    assessment.civilProceedingInvolvesChild) ∧
   (assessment.waitingPeriodApplied ∧
       assessment.civilProceedingInvolvesChild →
     assessment.childMatterPriorityApplied) ∧
