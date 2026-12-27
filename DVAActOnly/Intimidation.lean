@@ -130,19 +130,27 @@ theorem dva_s1_intimidation_requires_compulsion_intent
     f.intentToCompelComplainantToDoOrAbstainFromLawfulAct :=
   h.2
 
-theorem dva_s1_intimidation_electronic_routes_require_communication_and_fear
-    (route : DVASection1IntimidationRoute)
-    (hParagraph : DVASection1IntimidationRouteParagraph route =
-      .electronicThreatInducingFear)
-    (h : DVASection1IntimidationRouteQualifies route) :
-    match route with
-    | .electronicThreatOfPhysicalViolence _ _ electronic fear =>
-        electronic ∧ fear
-    | .electronicThreatOfPropertyDamage _ _ electronic fear =>
-        electronic ∧ fear
-    | _ => False := by
-  cases route <;> simp_all [DVASection1IntimidationRouteParagraph,
-    DVASection1IntimidationRouteQualifies]
+theorem dva_s1_intimidation_electronic_physical_route_requires_communication_and_fear
+    (targetIdentity : Nat)
+    (mode : DVASection1IntimidationElectronicThreatMode)
+    (conveyedElectronically : Prop)
+    (inducesFearInComplainant : Prop)
+    (h : DVASection1IntimidationRouteQualifies
+      (.electronicThreatOfPhysicalViolence targetIdentity mode
+        conveyedElectronically inducesFearInComplainant)) :
+    conveyedElectronically ∧ inducesFearInComplainant :=
+  h
+
+theorem dva_s1_intimidation_electronic_property_route_requires_communication_and_fear
+    (propertyOwnerIdentity : Nat)
+    (mode : DVASection1IntimidationElectronicThreatMode)
+    (conveyedElectronically : Prop)
+    (inducesFearInComplainant : Prop)
+    (h : DVASection1IntimidationRouteQualifies
+      (.electronicThreatOfPropertyDamage propertyOwnerIdentity mode
+        conveyedElectronically inducesFearInComplainant)) :
+    conveyedElectronically ∧ inducesFearInComplainant :=
+  h
 
 example : DVASection1IntimidationQualifies
     { complainantIdentity := 1
