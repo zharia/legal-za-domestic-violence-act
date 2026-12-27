@@ -1,12 +1,12 @@
 namespace DomesticViolenceAct
 
 /-!
-# DVA section 1: domestic-violence form inventory and physical abuse
+# DVA section 1: domestic-violence form inventory
 
-The 16-form inventory is taken from the DVA's own definition. This module
-currently gives a full constituent predicate for physical abuse. Other
-constituent forms remain separately tracked as outstanding rather than being
-treated as satisfied by an opaque umbrella Boolean.
+The 16-form inventory is taken from the DVA's own definition. Each constituent
+form is formalised in its own Act-only module and composed through the core.
+This file retains the common inventory and the physical-abuse predicate;
+remaining form and definition work is tracked in the completion checklist.
 -/
 
 inductive DVASection1DomesticViolenceForm
