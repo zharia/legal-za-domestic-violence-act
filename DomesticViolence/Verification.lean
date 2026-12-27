@@ -20717,6 +20717,8 @@ def regulation28ValidNoticeSource : Regulation28NoticeSourceEvidence :=
     prosecutorDocketFilingArtifactIdentity := 28016
     prosecutorDocketFilingArtifactIdentityInRecord := 28016
     clerkCopyDispatchRecordIdentity := 28012
+    clerkCopyDeliveryModeInDispatch := .electronic
+    clerkCopyDispatchCompleted := True
     clerkCopyDocumentIdentity := 28001
     clerkCopyDocumentIdentityInDispatch := 28001
     clerkCopyArtifactIdentity := 28014
@@ -20746,6 +20748,34 @@ def regulation28ValidNoticeSource : Regulation28NoticeSourceEvidence :=
 
 example : Regulation28NoticeSourceEvidenceLinked
     regulation28ValidIntegratedNotice regulation28ValidNoticeSource := by
+  simp [Regulation28NoticeSourceEvidenceLinked,
+    Regulation28IntegratedNoticeCompliant, Regulation28Compliant,
+    Regulation28Form36ContentComplete, Regulation28IdentityLinked,
+    Regulation28WarrantIssueLawful, Regulation28WarrantGatewaySatisfied,
+    regulation28ValidIntegratedNotice, regulation28ValidNotice,
+    regulation28ValidForm36, regulation28ValidWarrant,
+    regulation28ValidNoticeSource]
+
+/-- The clerk-copy dispatch record must preserve the actual delivery
+mode selected for the protection-order clerk. -/
+example : ¬ Regulation28NoticeSourceEvidenceLinked
+    regulation28ValidIntegratedNotice
+    { regulation28ValidNoticeSource with
+      clerkCopyDeliveryModeInDispatch := .hand } := by
+  simp [Regulation28NoticeSourceEvidenceLinked,
+    Regulation28IntegratedNoticeCompliant, Regulation28Compliant,
+    Regulation28Form36ContentComplete, Regulation28IdentityLinked,
+    Regulation28WarrantIssueLawful, Regulation28WarrantGatewaySatisfied,
+    regulation28ValidIntegratedNotice, regulation28ValidNotice,
+    regulation28ValidForm36, regulation28ValidWarrant,
+    regulation28ValidNoticeSource]
+
+/-- A dispatch record is not evidence of submission unless it records
+that the clerk copy was actually dispatched. -/
+example : ¬ Regulation28NoticeSourceEvidenceLinked
+    regulation28ValidIntegratedNotice
+    { regulation28ValidNoticeSource with
+      clerkCopyDispatchCompleted := False } := by
   simp [Regulation28NoticeSourceEvidenceLinked,
     Regulation28IntegratedNoticeCompliant, Regulation28Compliant,
     Regulation28Form36ContentComplete, Regulation28IdentityLinked,
