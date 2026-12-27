@@ -9616,3 +9616,12 @@ Added a two-tier civil refusal-appeal model under Legal Aid Regulation 34(1) and
 ### Regulation 35 — Legal Aid Manual Version 7 provenance — 27 December 2026
 
 The civil refusal-appeal process now binds Manual Version 7 to its publication instrument as well as its implementation date: Gazette identity, GG 48429, publication date 14 April 2023, effective date 14 June 2023, section locator §§3.5.1–3.5.4 and official source URL. A negative regression rejects a substituted Gazette number. Source audit update: `85531cf8137ac79043211c161096e5a2fc47d486`; semantics: `04c3bdfa69d1ae6a4c5d20ebafea10d6438e5fee`; fixture: `dadc917c922b62a40cc04e83b99553c8269676bd`; regression: `d6201baa0caa24ab167fabfcf9ca9db1bbf40688`. Exact-head full CI is pending.
+
+
+## 27 December 2026 — DVA s 1(2)(a)–(b) implementation and verification status
+
+The section 1(2)(a) remedy now consumes the canonical third-party actor definition link, including the six outsider-route exclusions and matching actor/complainant identities. Section 1(2)(b) now composes the actual qualifying paragraph (a) remedy with the s 4 application, simultaneity and same-complainant identity. Positive and negative regressions were added for both paragraphs. Latest code head: `d70bcc009274d6ef2ee165bc6a89c6dd8c676338`.
+
+Exact-head run [52155708593](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52155708593) passed the full Lean build but failed executable inventory in two Regulation 35 Legal Aid child-decision examples (guardian-means and guardian-recovery) at Verification.lean lines 25486 and 25520. No failures were reported in the new DVA section 1 examples. Full CI acceptance is withheld. Legal Aid work remains an external dependency, not DVA text.
+
+The A5 capture consumer map was also reconciled: document-specific links exist for the identified s 4, s 4A, s 5 and s 6 uses and passed exact-head CI. U-082 remains open for external document-universe/provenance and actual repository/directive evidence, not for a missing consumer link. See the corrected capture row in `source/section-1-definitions-coverage-matrix.md` and the updated capture disposition.
