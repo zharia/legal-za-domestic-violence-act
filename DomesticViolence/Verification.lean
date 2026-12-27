@@ -22580,6 +22580,21 @@ example : ¬ Regulation33RecordIdentityLinked
     { regulation33ValidRegister.identity with registerIdentity := 0 } := by
   simp [Regulation33RecordIdentityLinked, regulation33ValidRegister]
 
+/-- Distinct appeal/review notices cannot reuse one outcome identity
+as though it were two independently recorded dispositions. -/
+example : ¬ Regulation33RegisterCollectionCompliant
+    { regulation33ValidRegisterCollection with
+      entries := [regulation33ValidRegister,
+        { regulation33ValidRegister with
+          identity := { regulation33ValidRegister.identity with
+            noticeIdentity := 336
+            noticeIdentityInRegister := 336
+            noticeIdentityOnICMS := 336
+            noticeIdentityInRepository := 336 } }] } := by
+  simp [Regulation33RegisterCollectionCompliant, Regulation33Compliant,
+    Regulation33RecordIdentityLinked, regulation33ValidRegisterCollection,
+    regulation33ValidRegister]
+
 /-- A register collection cannot contain the same notice twice. -/
 example : ¬ Regulation33RegisterCollectionCompliant
     { regulation33ValidRegisterCollection with
