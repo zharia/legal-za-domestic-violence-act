@@ -189,9 +189,11 @@ def DVASection2AMayProvideOrRefer
 theorem dva_s2a_trigger_requires_functionary_and_course_of_duties
     (f : DVASection2AFunctionaryReportingFacts)
     (h : DVASection2AReportingTrigger f) :
-    DVASection1FunctionaryQualifies f.functionaryEvidence ∧
-      f.informationObtainedInCourseOfDuties :=
-  ⟨h.1,h.2.1⟩
+    DVASection1FunctionaryDetailedQualifies f.functionaryEvidence ∧
+      f.functionaryEvidence.personIdentity = f.reporterIdentity ∧
+      f.informationObtainedInCourseOfDuties := by
+  rcases h with ⟨hFunctionary,hIdentity,hCourse,_,_,_⟩
+  exact ⟨hFunctionary,hIdentity,hCourse⟩
 
 theorem dva_s2a_trigger_requires_evaluated_reasonable_grounds
     (f : DVASection2AFunctionaryReportingFacts)
@@ -231,7 +233,7 @@ example : DVASection2AReportingTrigger
       riskAssessmentConducted := False
       furtherServicesProvided := False
       referralMade := False } := by
-  unfold DVASection2AReportingTrigger DVASection1FunctionaryQualifies
+  unfold DVASection2AReportingTrigger DVASection1FunctionaryDetailedQualifies functionaryMedical functionaryDesignated functionarySocialWorker
     DVASection2A1DesignationValid DVASection1ProtectedPersonQualifies DVASection1Child
   decide
 
@@ -273,7 +275,7 @@ example : ¬ DVASection2AReportingTrigger
 
 example : ¬ DVASection2AReportingTrigger
     { reporterIdentity := 77
-      functionaryEvidence := .medicalPractitioner True
+      functionaryEvidence := functionaryMedical 77
       informationObtainedInCourseOfDuties := True
       protectedPersonEvidence := .child 18
       protectedPersonMayBeComplainant := True
