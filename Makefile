@@ -4,7 +4,7 @@ setup:
 	lake update
 
 build:
-	lake build
+	lake build dvaFormalisation
 
 build-act-only:
 	lake build DomesticViolenceActCore
