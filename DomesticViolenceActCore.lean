@@ -9,6 +9,7 @@ import DVAActOnly.ThirdPartyHarassmentRelief
 import DVAActOnly.ThisActDefinition
 import DVAActOnly.Educator
 import DVAActOnly.Functionary
+import DVAActOnly.HealthCarePersonnel
 import DVAActOnly.ElectronicCommunication
 import DVAActOnly.ElectronicIdentityNumber
 import DVAActOnly.ElectronicNetwork
