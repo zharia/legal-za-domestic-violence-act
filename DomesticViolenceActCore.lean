@@ -14,8 +14,7 @@ The imported whole-Act core represents DVA provisions. References which the
 Act itself makes to external enactments remain opaque inputs; this target
 does not import or formalise those enactments. The DVA Schedule is included
 only as its literal four-entry amendment-instruction inventory; no target
-Act is formalised. The amendment chronology remains excluded until
-proclamation-derived commencement claims are removed or marked unresolved.
+Act is formalised. The amendment chronology is included with proclamation dates left unresolved unless the amending Act itself states a date.
 -/ 
 
 namespace DomesticViolenceAct
