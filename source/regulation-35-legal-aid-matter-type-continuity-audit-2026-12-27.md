@@ -36,4 +36,6 @@ Semantics commit: `acca4774e1b249b4618b95ce58982b466fa7010e`.
 Fixture commit: `b73d5e873d96f1d21cea9096a01ae067a7158328`.  
 Regression commit: `3e98c5f0befd797f3388ca928565c3d4a4405890`.
 
-Exact-head full CI is pending. Acceptance requires the pinned Lean build, proof-hole checks and executable model inventory.
+The matter-type continuity increment passed exact-head full CI at code head `3e98c5f0befd797f3388ca928565c3d4a4405890`, Actions run [52145716017](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52145716017). Patch checks, proof-hole scan, pinned Lean build and executable model inventory all passed.
+
+The semantics-only iteration `acca4774e1b249b4618b95ce58982b466fa7010e` failed because the pre-existing application fixture had not yet been populated with the new matter-type field (run `52145644371`). The fixture correction `b73d5e873d96f1d21cea9096a01ae067a7158328` passed full CI in run `52145670862`; the complete regression head then passed in run `52145716017`. A later documentation-only run `52145818173` failed before toolchain installation because GitHub's elan bootstrap endpoint returned HTTP 503; this was an infrastructure failure, not a Lean or model-inventory failure. The accepted code head remains the successful exact-head run above.
