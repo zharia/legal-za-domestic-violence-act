@@ -78,7 +78,9 @@ theorem dva_s2a_services_or_referral_are_not_mandatory_compliance_elements
 
 example : DVASection2AReportingTrigger
     { reporterIdentity := 77
-      functionaryEvidence := .additionalPersonDesignatedUnderSection2A1 True
+      functionaryEvidence := .additionalPersonDesignatedUnderSection2A1 {
+        ministerDesignatesClassOrCategory := True
+        designationPublishedByNoticeInGazette := True }
       informationObtainedInCourseOfDuties := True
       protectedPersonEvidence := .child 12
       protectedPersonMayBeComplainant := True
