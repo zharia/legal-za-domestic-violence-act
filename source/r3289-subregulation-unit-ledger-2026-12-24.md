@@ -607,3 +607,8 @@ Added a negative regression that substitutes the protection-order artifact ident
 ### Exact-head acceptance — Regulation 26 and Regulation 27 provenance increments
 
 Regulation 26's four distinct operation artifacts and Regulation 27's four-way affidavit/order/warrant/receipt artifact separation have each passed the pinned Lean build, proof-hole scan and executable model inventory. Regulation 26 verification commit: `ad0f17556ce6deb499a81c756486130c41f9bbb3`, run 52052643839. Regulation 27 semantics and verification commits: `33d9ab3467653242009620b9efa193bae3155c36` and `d18a917a297b97276d7cceb41fb9a32e35f843a2`, runs 52053130936 and 52053171234. Earlier semantics-only inventory failure is retained in Actions history; its corrected fixture commit passed. No proof shortcuts were introduced.
+
+
+### Regulation 26 relevant-information capture source origin — 27 December 2026
+
+The Regulation 26 source packet now records source-origin evidence separately for the repository capture of the further warrant and for the capture of the relevant information associated with that warrant. These are distinct operations with distinct operation records and artifact identities; a single repository-capture origin assertion cannot stand in for both. Added a negative regression that removes only the relevant-information capture's source-origin assertion. The identity, artifact/record matching, same-day sequence, and warrant/case/party/station joins remain unchanged. This records provenance of the evidence source; it does not prove that the repository operation occurred. Exact-head CI pending.
