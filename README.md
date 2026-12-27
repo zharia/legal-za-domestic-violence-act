@@ -2807,3 +2807,8 @@ The personal-attribution consequence in s 1(2)(c) passed exact-head full CI [521
 ### DVA section 1 electronic definitions — 28 December 2026
 
 The DVA-only electronic communication model is integrated and accepted in exact-head full CI [52177875549](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52177875549). It preserves the open-ended representations and DVA service-disclosure condition without importing ECA content. The electronic communications identity number module is integrated; it preserves origin OR destination without inventing external numbering semantics. Its exact-head CI is pending. See [traceability](docs/TRACEABILITY.md) and [completion progress](docs/COMPLETION_PROGRESS.md).
+
+
+### DVA electronic communications network — 28 December 2026
+
+The Act-only network model is integrated into the core and executable inventory. It preserves the DVA's external definition as an opaque cross-reference and separately includes a computer system, exactly as the DVA states. No ECA content is imported. Exact-head CI is pending. See [traceability](docs/TRACEABILITY.md) and [completion progress](docs/COMPLETION_PROGRESS.md).
