@@ -9899,3 +9899,10 @@ Source record: source/dva-section1-economic-abuse-2026-12-27.md. Section 18B sou
 Added DVAActOnly/SexualAbuse.lean and imported it into DomesticViolenceActCore. The DVA definition is represented by four independent routes: conduct that abuses, humiliates, degrades or otherwise violates the complainant's sexual integrity. The model expressly preserves the DVA's rule that qualification is independent of whether the conduct constitutes a sexual offence under the externally referenced Sexual Offences Act. That external classification remains an opaque input and is not a condition of the DVA predicate; no external Act provisions are imported.
 
 Regressions cover each of the four effect routes, conduct that has none of the four effects despite an external sexual-offence classification, and the independence theorem showing that toggling the external classification does not change qualification. The core and executable inventories expose the four effect routes. Source record: source/dva-section1-sexual-abuse-2026-12-27.md. Exact-head CI pending.
+
+
+## Section 1 sexual-abuse model accepted by full CI — 27 December 2026
+
+Exact-head full CI [52165245832](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52165245832) passed at code head `9c53b7edbec06c5fbd31f8d7be0c8535325769ca`. The run passed whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The accepted module formalises all four DVA sexual-abuse effect routes and proves that the DVA qualification predicate is independent of the external sexual-offence classification expressly disclaimed by the DVA definition. The external Sexual Offences Act remains outside scope.
+
+**Next section 1 constituent target:** emotional, verbal or psychological abuse. Its general threshold and all eight statutory illustrative forms must be represented, including the specific conditions within the jealousy, property-damage, animal-welfare, disclosure, threat-to-another and self-harm examples. Preserve the DVA's "including" language as non-exhaustive.
