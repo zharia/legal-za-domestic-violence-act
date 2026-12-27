@@ -25238,6 +25238,102 @@ example : Regulation35MeansTestAssessmentLinked
     regulation35MeansTestSchedule2026,
     regulation35MeansTestScheduleSource2026]
 
+/-- The 2026 schedule applies at its inclusive effective-date
+boundary when the application was received on 1 April 2026. -/
+example : Regulation35MeansTestAssessmentLinked
+    regulation35ValidCaseScope
+    { regulation35InitialConsultationApplication with
+      applicationReceivedDate := "2026-04-01" }
+    regulation35ComplainantGeneralPolicy
+    { regulation35ComplainantMeansTest with
+      assessmentDate := "2026-04-01" }
+    regulation35MeansTestSchedule2026
+    regulation35MeansTestScheduleSource2026 := by
+  simp [Regulation35MeansTestAssessmentLinked,
+    Regulation35LegalAidGeneralPolicyLinked,
+    Regulation35LegalAidApplicationLinked,
+    regulation35InitialConsultationApplication,
+    regulation35ChildConsultationApplication,
+    Regulation35CaseScopeCompliant, Regulation35PersonScopeCompliant,
+    Regulation35MeansTestScheduleSourceCompliant,
+    regulation35ValidCaseScope, regulation35ComplainantPerson,
+    regulation35ChildWithDisabilityPerson,
+    regulation35ComplainantGeneralPolicy,
+    regulation35ComplainantMeansTest,
+    regulation35MeansTestSchedule2026,
+    regulation35MeansTestScheduleSource2026]
+
+/-- An assessment made after 1 April cannot retroactively apply the 2026
+schedule to an application received before the effective date. -/
+example : ¬ Regulation35MeansTestAssessmentLinked
+    { regulation35ValidCaseScope with
+      caseIdentity := 3500 }
+    { regulation35InitialConsultationApplication with
+      applicationReceivedDate := "2026-03-31" }
+    regulation35ComplainantGeneralPolicy
+    regulation35ComplainantMeansTest
+    regulation35MeansTestSchedule2026
+    regulation35MeansTestScheduleSource2026 := by
+  simp [Regulation35MeansTestAssessmentLinked,
+    Regulation35LegalAidGeneralPolicyLinked,
+    Regulation35LegalAidApplicationLinked,
+    regulation35InitialConsultationApplication,
+    regulation35ChildConsultationApplication,
+    Regulation35CaseScopeCompliant, Regulation35PersonScopeCompliant,
+    Regulation35MeansTestScheduleSourceCompliant,
+    regulation35ValidCaseScope, regulation35ComplainantPerson,
+    regulation35ChildWithDisabilityPerson,
+    regulation35ComplainantGeneralPolicy,
+    regulation35ComplainantMeansTest,
+    regulation35MeansTestSchedule2026,
+    regulation35MeansTestScheduleSource2026]
+
+/-- A means-test assessment cannot predate the application it assesses. -/
+example : ¬ Regulation35MeansTestAssessmentLinked
+    regulation35ValidCaseScope regulation35InitialConsultationApplication
+    regulation35ComplainantGeneralPolicy
+    { regulation35ComplainantMeansTest with
+      assessmentDate := "2026-12-26" }
+    regulation35MeansTestSchedule2026
+    regulation35MeansTestScheduleSource2026 := by
+  simp [Regulation35MeansTestAssessmentLinked,
+    Regulation35LegalAidGeneralPolicyLinked,
+    Regulation35LegalAidApplicationLinked,
+    regulation35InitialConsultationApplication,
+    regulation35ChildConsultationApplication,
+    Regulation35CaseScopeCompliant, Regulation35PersonScopeCompliant,
+    Regulation35MeansTestScheduleSourceCompliant,
+    regulation35ValidCaseScope, regulation35ComplainantPerson,
+    regulation35ChildWithDisabilityPerson,
+    regulation35ComplainantGeneralPolicy,
+    regulation35ComplainantMeansTest,
+    regulation35MeansTestSchedule2026,
+    regulation35MeansTestScheduleSource2026]
+
+/-- Application-receipt chronology requires a verified ISO date and
+source record, not a bare string. -/
+example : ¬ Regulation35MeansTestAssessmentLinked
+    regulation35ValidCaseScope
+    { regulation35InitialConsultationApplication with
+      applicationReceivedDateISO8601Verified := False }
+    regulation35ComplainantGeneralPolicy
+    regulation35ComplainantMeansTest
+    regulation35MeansTestSchedule2026
+    regulation35MeansTestScheduleSource2026 := by
+  simp [Regulation35MeansTestAssessmentLinked,
+    Regulation35LegalAidGeneralPolicyLinked,
+    Regulation35LegalAidApplicationLinked,
+    regulation35InitialConsultationApplication,
+    regulation35ChildConsultationApplication,
+    Regulation35CaseScopeCompliant, Regulation35PersonScopeCompliant,
+    Regulation35MeansTestScheduleSourceCompliant,
+    regulation35ValidCaseScope, regulation35ComplainantPerson,
+    regulation35ChildWithDisabilityPerson,
+    regulation35ComplainantGeneralPolicy,
+    regulation35ComplainantMeansTest,
+    regulation35MeansTestSchedule2026,
+    regulation35MeansTestScheduleSource2026]
+
 /-- The ordinary Regulation 27(6) route accepts a property owner
 who resides in an owned property without invoking the exception. -/
 example : Regulation35MeansTestAssessmentLinked
