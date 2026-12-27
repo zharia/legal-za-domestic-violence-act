@@ -21966,9 +21966,17 @@ def regulation33ValidRegisterSource : Regulation33RegisterSourceEvidence :=
     outcomeRegisterRecordIdentity := 33008
     relatedOrderRegisterRecordIdentity := some 33009
     noticeICMSCaptureRecordIdentity := 33010
+    noticeICMSCaptureArtifactIdentity := 33014
+    noticeICMSCaptureArtifactIdentityInRecord := 33014
     outcomeOrderICMSCaptureRecordIdentity := some 33011
+    outcomeOrderICMSCaptureArtifactIdentity := some 33015
+    outcomeOrderICMSCaptureArtifactIdentityInRecord := some 33015
     noticeRepositoryUploadRecordIdentity := 33012
+    noticeRepositoryUploadArtifactIdentity := 33016
+    noticeRepositoryUploadArtifactIdentityInRecord := 33016
     outcomeRepositoryUploadRecordIdentity := 33013
+    outcomeRepositoryUploadArtifactIdentity := 33017
+    outcomeRepositoryUploadArtifactIdentityInRecord := 33017
     matterIdentity := 330
     noticeIdentity := 331
     outcomeIdentity := 332
@@ -22018,6 +22026,8 @@ def regulation33NoRelatedOrderSource : Regulation33RegisterSourceEvidence :=
       relatedOrderIdentityInArtifact := none
       relatedOrderRegisterRecordIdentity := none
       outcomeOrderICMSCaptureRecordIdentity := none
+      outcomeOrderICMSCaptureArtifactIdentity := none
+      outcomeOrderICMSCaptureArtifactIdentityInRecord := none
       relatedOrderIdentity := none
       outcomeOrderIdentity := none
       relatedOrderSourceOriginRecorded := False
@@ -22030,6 +22040,34 @@ example : Regulation33RegisterSourceEvidenceLinked
   simp [Regulation33RegisterSourceEvidenceLinked, Regulation33Compliant,
     Regulation33RecordIdentityLinked, regulation33NoRelatedOrderRegister,
     regulation33NoRelatedOrderSource, regulation33ValidRegister,
+    regulation33ValidRegisterSource]
+
+/-- The ICMS notice capture record must identify its capture artifact. -/
+example : ¬ Regulation33RegisterSourceEvidenceLinked
+    regulation33ValidRegister
+    { regulation33ValidRegisterSource with
+      noticeICMSCaptureArtifactIdentityInRecord := 33018 } := by
+  simp [Regulation33RegisterSourceEvidenceLinked, Regulation33Compliant,
+    Regulation33RecordIdentityLinked, regulation33ValidRegister,
+    regulation33ValidRegisterSource]
+
+/-- The outcome repository record must identify the actual uploaded artifact. -/
+example : ¬ Regulation33RegisterSourceEvidenceLinked
+    regulation33ValidRegister
+    { regulation33ValidRegisterSource with
+      outcomeRepositoryUploadArtifactIdentity := 0 } := by
+  simp [Regulation33RegisterSourceEvidenceLinked, Regulation33Compliant,
+    Regulation33RecordIdentityLinked, regulation33ValidRegister,
+    regulation33ValidRegisterSource]
+
+/-- When the outcome records a related court order, the ICMS capture
+artifact must be present and linked to its own record. -/
+example : ¬ Regulation33RegisterSourceEvidenceLinked
+    regulation33ValidRegister
+    { regulation33ValidRegisterSource with
+      outcomeOrderICMSCaptureArtifactIdentityInRecord := some 33019 } := by
+  simp [Regulation33RegisterSourceEvidenceLinked, Regulation33Compliant,
+    Regulation33RecordIdentityLinked, regulation33ValidRegister,
     regulation33ValidRegisterSource]
 
 /-- The appeal/review notice and its recorded outcome must remain
