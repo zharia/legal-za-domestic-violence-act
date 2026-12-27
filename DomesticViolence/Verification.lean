@@ -23079,6 +23079,91 @@ example : ¬ Regulation35CivilLegalAidAssessmentLinked
     regulation35ChildProtectionCivilAssessment,
     regulation35CivilLegalAidAssessment]
 
+def regulation35ValidCivilLegalAidExclusion :
+    Regulation35CivilLegalAidExclusionAssessment :=
+  { caseIdentity := 3500
+    applicantIdentity := 3501
+    legalAidGrantMade := True
+    substantialIdentifiableMaterialBenefit := True
+    impactLegalServices := False
+    equalityCourtLitigation := False
+    entitledToStateAttorneyOrGovernmentDepartmentRepresentation := False }
+
+example : Regulation35CivilLegalAidExclusionLinked
+    regulation35InitialConsultationApplication
+    regulation35ValidCivilLegalAidExclusion := by
+  simp [Regulation35CivilLegalAidExclusionLinked,
+    Regulation35CivilLegalAidExclusionCompliant,
+    regulation35InitialConsultationApplication,
+    regulation35ValidCivilLegalAidExclusion]
+
+/-- The express impact-legal-services exception can satisfy the material
+benefit exclusion even where no ordinary material benefit is identified. -/
+example : Regulation35CivilLegalAidExclusionLinked
+    regulation35InitialConsultationApplication
+    { regulation35ValidCivilLegalAidExclusion with
+      substantialIdentifiableMaterialBenefit := False
+      impactLegalServices := True } := by
+  simp [Regulation35CivilLegalAidExclusionLinked,
+    Regulation35CivilLegalAidExclusionCompliant,
+    regulation35InitialConsultationApplication,
+    regulation35ValidCivilLegalAidExclusion]
+
+/-- Equality-court litigation is the second express Regulation 11(1)
+exception to the material-benefit bar. -/
+example : Regulation35CivilLegalAidExclusionLinked
+    regulation35InitialConsultationApplication
+    { regulation35ValidCivilLegalAidExclusion with
+      substantialIdentifiableMaterialBenefit := False
+      equalityCourtLitigation := True } := by
+  simp [Regulation35CivilLegalAidExclusionLinked,
+    Regulation35CivilLegalAidExclusionCompliant,
+    regulation35InitialConsultationApplication,
+    regulation35ValidCivilLegalAidExclusion]
+
+/-- A grant cannot be made where neither material benefit nor either
+statutory exception is present. -/
+example : ¬ Regulation35CivilLegalAidExclusionLinked
+    regulation35InitialConsultationApplication
+    { regulation35ValidCivilLegalAidExclusion with
+      substantialIdentifiableMaterialBenefit := False } := by
+  simp [Regulation35CivilLegalAidExclusionLinked,
+    Regulation35CivilLegalAidExclusionCompliant,
+    regulation35InitialConsultationApplication,
+    regulation35ValidCivilLegalAidExclusion]
+
+/-- Entitlement to representation at State Attorney or government
+department expense bars a duplicate civil legal-aid grant. -/
+example : ¬ Regulation35CivilLegalAidExclusionLinked
+    regulation35InitialConsultationApplication
+    { regulation35ValidCivilLegalAidExclusion with
+      entitledToStateAttorneyOrGovernmentDepartmentRepresentation := True } := by
+  simp [Regulation35CivilLegalAidExclusionLinked,
+    Regulation35CivilLegalAidExclusionCompliant,
+    regulation35InitialConsultationApplication,
+    regulation35ValidCivilLegalAidExclusion]
+
+/-- A denied grant need not satisfy the conditions for making a grant. -/
+example : Regulation35CivilLegalAidExclusionLinked
+    regulation35InitialConsultationApplication
+    { regulation35ValidCivilLegalAidExclusion with
+      legalAidGrantMade := False
+      substantialIdentifiableMaterialBenefit := False } := by
+  simp [Regulation35CivilLegalAidExclusionLinked,
+    Regulation35CivilLegalAidExclusionCompliant,
+    regulation35InitialConsultationApplication,
+    regulation35ValidCivilLegalAidExclusion]
+
+/-- Exclusion evidence must refer to the exact applicant and case. -/
+example : ¬ Regulation35CivilLegalAidExclusionLinked
+    regulation35InitialConsultationApplication
+    { regulation35ValidCivilLegalAidExclusion with
+      applicantIdentity := 3502 } := by
+  simp [Regulation35CivilLegalAidExclusionLinked,
+    Regulation35CivilLegalAidExclusionCompliant,
+    regulation35InitialConsultationApplication,
+    regulation35ValidCivilLegalAidExclusion]
+
 def regulation35SingleCivilMatterDecision :
     Regulation35ConcurrentCivilMatterDecision :=
   { caseIdentity := 3500
