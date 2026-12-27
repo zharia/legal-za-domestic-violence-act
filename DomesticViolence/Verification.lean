@@ -20908,14 +20908,24 @@ def regulation29ValidServiceReturn : Regulation32ServiceReturn :=
     returnFiledWithin24HoursOfServiceOrAttempt := True }
 
 def regulation29ValidHandService : Regulation29RecipientService :=
-  { serviceMode := .inPerson
+  { serviceEventIdentity := 29020
+    recipientIdentity := 294
+    notificationDocumentIdentity := 29001
+    notificationArtifactIdentity := 29005
+    returnRecordIdentity := 29010
+    serviceMode := .inPerson
     effectedByClerkOfCourt := True
     certifiedCopyHandedIfInPerson := True
     serviceTimeMinutes := 7441
     returnOfService := regulation29ValidServiceReturn }
 
 def regulation29ValidElectronicService : Regulation29RecipientService :=
-  { serviceMode := .electronic
+  { serviceEventIdentity := 29021
+    recipientIdentity := 297
+    notificationDocumentIdentity := 29001
+    notificationArtifactIdentity := 29006
+    returnRecordIdentity := 29011
+    serviceMode := .electronic
     effectedByClerkOfCourt := True
     certifiedCopyHandedIfInPerson := False
     serviceTimeMinutes := 7442
@@ -21065,6 +21075,40 @@ example : ¬ Regulation29NotificationSourceEvidenceLinked
     regulation29ValidNotification
     { regulation29ValidNotificationSource with
       commissionerReturnRecordIdentityInICMSCapture := 29010 } := by
+  simp [Regulation29NotificationSourceEvidenceLinked,
+    Regulation29Compliant, Regulation29IdentityLinked,
+    Regulation29Form37ContentComplete, Regulation29Within24Hours,
+    Regulation29RecipientServiceCompliant, Regulation32ReturnCompliant,
+    regulation29ValidNotification, regulation29ValidForm37,
+    regulation29ValidHandService, regulation29ValidElectronicService,
+    regulation29ValidServiceReturn, regulation29ValidNotificationSource]
+
+/-- A service event for the National Commissioner cannot be
+relabelled as the station-commander event. -/
+example : ¬ Regulation29NotificationSourceEvidenceLinked
+    { regulation29ValidNotification with
+      stationCommanderService := {
+        regulation29ValidNotification.stationCommanderService with
+        recipientIdentity := 297
+      } }
+    regulation29ValidNotificationSource := by
+  simp [Regulation29NotificationSourceEvidenceLinked,
+    Regulation29Compliant, Regulation29IdentityLinked,
+    Regulation29Form37ContentComplete, Regulation29Within24Hours,
+    Regulation29RecipientServiceCompliant, Regulation32ReturnCompliant,
+    regulation29ValidNotification, regulation29ValidForm37,
+    regulation29ValidHandService, regulation29ValidElectronicService,
+    regulation29ValidServiceReturn, regulation29ValidNotificationSource]
+
+/-- Both recipients may receive the same Form 37 digital document, but
+each service event must identify the correct recipient and its own return. -/
+example : ¬ Regulation29NotificationSourceEvidenceLinked
+    { regulation29ValidNotification with
+      nationalCommissionerService := {
+        regulation29ValidNotification.nationalCommissionerService with
+        returnRecordIdentity := 29010
+      } }
+    regulation29ValidNotificationSource := by
   simp [Regulation29NotificationSourceEvidenceLinked,
     Regulation29Compliant, Regulation29IdentityLinked,
     Regulation29Form37ContentComplete, Regulation29Within24Hours,
