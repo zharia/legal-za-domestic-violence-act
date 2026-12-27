@@ -51,9 +51,13 @@ Each illustration is linked to the same complainant identity carried by `Emotion
 **The bounded B1 source hierarchy and typed example-level semantic mapping are implemented and exact-head CI-verified; independent legal review remains open.**
 
 
-The broad opening-standard predicate is included in the full passing build. The eight illustrative paragraph examples and their individual qualifiers remain open for typed evidence annotations; the “including” list is not treated as exhaustive.
-
-
 ## 5.1 Exact-head acceptance — 26 December 2026
 
 The full Lean workflow passed on code head `f8c45f10ae81a3c8a7843fc4ec0b34dea13df5f0`: run [51998406451](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51998406451). Both the pinned Lean build and executable model inventory passed. This verifies the typed eight-example mapping and the general opening-standard predicate in the current formalisation. It does not constitute independent legal review or establish the truth of underlying factual evidence.
+
+
+## 6. Act-only audit and current exact-head acceptance — 28 December 2026
+
+The Act-only module `DVAActOnly/EmotionalVerbalPsychologicalAbuse.lean` was reviewed against the enacted definition and its exact collation. The heading is correctly “emotional, verbal **or** psychological abuse”. The opening test retains the six conduct descriptors and the express requirement that the conduct be towards the complainant and cause mental or psychological harm. The eight paragraph examples remain optional and non-exhaustive; their typed evidence conditions preserve the individual statutory qualifiers, including serious invasion, close vicinity, animal-welfare effect, non-consent/private information and the specified threat target. No “pattern” or “repeated” requirement is reintroduced. A further negative regression now rejects conduct not towards the complainant even where harm is asserted.
+
+The Act-only core exposes the general harm predicate and the executable inventory reports all six conduct classes and eight examples. Exact-head full CI [52182373445](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52182373445) passed at `c8714f2392f17f32ed3d5e18a5484394338316d8`, including whitespace validation, proof-hole scan, Lake resolution, full DVA-only Lean build and executable inventory. This is a bounded source/model audit, not independent legal review.
