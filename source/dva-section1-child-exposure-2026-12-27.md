@@ -25,3 +25,8 @@ Positive tests cover see, hear and experience-effects alternatives, and direct r
 ## Verification
 
 The module is integrated into `DomesticViolenceActCore`; the executable reports three exposure modes. Exact-head full CI is pending. The umbrella-event and third-party-actor links remain explicit internal integration points, not silent assumptions.
+
+
+## Verification correction log
+
+The first integration build failed in the concrete fixtures because the private `childExposureFixture` helper was not unfolded, leaving the actor-attribution match and record projections unreduced. The regressions now unfold the fixture explicitly in commit `c2062d4a0c7d827b4a1697c90646e7193612afd9`. Exact-head full CI 52172524641 is queued; acceptance remains pending.
