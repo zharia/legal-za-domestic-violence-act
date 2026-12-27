@@ -28,6 +28,7 @@ def main : IO Unit := do
   IO.println s!"Section 1 respondent routes: {dvaSection1RespondentRoutes.length}"
   IO.println "Section 1(2)(c) third-party personal-attribution rule: formalised"
   IO.println "Section 1(2)(a)–(b) third-party remedy preservation and concurrent application: formalised"
+  IO.println s!"Section 1 electronic communication forms: {dvaSection1ElectronicRepresentationExamples.length}"
   IO.println s!"Section 1 educator activity variants: {dvaSection1EducatorActivities.length}"
   IO.println s!"Section 1 educator institution classes: {dvaSection1EducatorInstitutionKinds.length}"
   IO.println s!"Section 1 final this Act external-reference entries: {dvaSection1ThisActIncludedReferences.length}"
