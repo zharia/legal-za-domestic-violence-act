@@ -10156,3 +10156,8 @@ The next subsection tranche, s 1(2)(a)–(b), is now implemented in `DVAActOnly/
 ## DVA section 1(2)(a)–(b) — integrated and CI-accepted — 27 December 2026
 
 The DVA-only model for paragraphs (a)–(b) is integrated into `DomesticViolenceActCore`. Paragraph (a) represents non-preclusion of an application, requiring actual third-party commission, the DVA counterfactual and an opaque external harassment qualification. Paragraph (b) represents the simultaneous application permission, requiring the same complainant/actor, a section 4 protection-order application, the paragraph (a) relief application and simultaneity. No external Act content or relief merits are imported. Exact-head full CI [52176677591](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52176677591) passed at `de29b5f51624009bbdbca2ca75ce94cdbbf18f05`.
+
+
+## DVA section 1(1) final "this Act" definition — literal cross-reference only — 27 December 2026
+
+Added `DVAActOnly/ThisActDefinition.lean`. It preserves the DVA's words "this Act includes the regulations" as one literal external-reference marker. It does not import, define, enumerate or formalise any regulation. The amendment's punctuation/list-connective operation is retained in the source reconciliation. Core integration passed; executable inventory and exact-head full CI are pending.
