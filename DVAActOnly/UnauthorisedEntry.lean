@@ -77,7 +77,11 @@ theorem dva_s1_unauthorised_entry_residence_requires_nonsharing
     (hPremises : f.premisesKind = .permanentResidence ∨
       f.premisesKind = .temporaryResidence) :
     ¬ f.partiesShareSameResidence := by
-  cases f.premisesKind <;> simp_all [DVASection1UnauthorisedEntryQualifies]
+  rcases hPremises with hPermanent | hTemporary
+  · simp [DVASection1UnauthorisedEntryQualifies,hPermanent] at h
+    exact h.2.2.2
+  · simp [DVASection1UnauthorisedEntryQualifies,hTemporary] at h
+    exact h.2.2.2
 
 theorem dva_s1_unauthorised_entry_workplace_requires_nonsharing
     (f : DVASection1UnauthorisedEntryFacts)
