@@ -1,3 +1,15 @@
+## DVA-first execution correction and latest A5 increment — 27 December 2026
+
+The primary deliverable remains the Domestic Violence Act 116 of 1998 itself. Legal Aid Regulations and Legal Aid Manual material is an external dependency/application layer; it is not text of the DVA and does not count as completion of DVA provisions. Preserve the existing Legal Aid model as separately attributed work. Do not let it displace the source-first A1/A2/A3 gates or the user-directed A5 priority.
+
+**DVA anchor:** s 1(2)(a), read with the s 1(1) “third-party actor” definition. **Checklist:** A5, bounded consumer reconciliation. **Primary source:** Act 14 of 2021 s 2, GG 45824, printed pp. 16–18; effective 14 April 2023 under Proclamation R.117/2023.
+
+Corrected a concrete consumer gap: Section1ThirdPartyHarassmentRemedyAvailable previously consumed a bare actorQualifiesAsThirdPartyActor proposition. It now consumes ThirdPartyActorOutsiderDefinitionLink, requiring the canonical actor assessment, all six outsider-route exclusions, and actor/complainant identity equality with the remedy facts. The counterfactual DVA-conduct and PHA-harassment conditions remain separate conjuncts. The PHA merits test remains external; no adjacent Act has been expanded.
+
+Added a positive end-to-end case, wrong-actor and wrong-complainant cases, absent-link rejection, six independent missing-outsider-route regressions, and retained the counterfactual/PHA negative cases. The concurrent-application rule under s 1(2)(b) is unchanged.
+
+**Commits:** cd6c02cb4079d007d23f7f921839c62062e87412 (remove bare model field); 5eefea43ae5fce4babceac8dff984cc86db8732f (typed definition consumer); 06b49e76a5020a424dc6aa95e825957652877b54 (regressions). Exact-head CI is pending confirmation. Do not mark this increment accepted until the full Lean build and executable model inventory pass.
+
 
 
 ### Regulation 35 — Legal Aid Manual Version 7 provenance — 27 December 2026
