@@ -3,7 +3,7 @@
 **DVA anchor:** s 1(1), definition of "damage to property"  
 **Primary source:** Act 14 of 2021 s 2, GG 45824, printed p. 6  
 **Commencement:** 14 April 2023 under Proclamation R.117 of 2023  
-**Status:** exact original/replacement collation completed; Act-only semantic model and exact-head CI in progress.
+**Status:** exact original/replacement collation and Act-only semantic model accepted in exact-head full CI 52170531182.
 
 ## Source hierarchy
 
