@@ -25,12 +25,4 @@ theorem dva_s1_this_act_has_one_literal_external_reference :
 theorem dva_s1_this_act_reference_is_regulations :
     dvaSection1ThisActIncludedReferences = [.regulations] := rfl
 
-/-- The reference is intentionally opaque: no proposition about the contents,
-validity, interpretation or operation of regulations is supplied here. -/
-opaque DVASection1RegulationsContent : Prop
-
-theorem dva_s1_this_act_does_not_define_regulations_content :
-    DVASection1RegulationsContent → DVASection1RegulationsContent :=
-  id
-
 end DomesticViolenceAct
