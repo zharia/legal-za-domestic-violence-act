@@ -4778,6 +4778,7 @@ structure Regulation35LegalAidApplication where
   applicantIdentity : Nat
   purpose : Regulation35LegalAidPurpose
   domesticViolenceMatter : Prop
+  proceedingIsCivilMatter : Prop
   adviceOnRights : Prop
   adviceOnProcedure : Prop
   adviceOnProspects : Prop
@@ -4867,6 +4868,7 @@ def Regulation35CivilLegalAidAssessmentLinked
     (assessment : Regulation35CivilLegalAidAssessment) : Prop :=
   Regulation35LegalAidApplicationLinked scope application ∧
   Regulation35CivilLegalAidAssessmentCompliant assessment ∧
+  application.proceedingIsCivilMatter ∧
   assessment.caseIdentity = application.caseIdentity ∧
   assessment.applicantIdentity = application.applicantIdentity ∧
   (assessment.protectionOfChildBestInterests →
@@ -4915,6 +4917,7 @@ def Regulation35ConcurrentCivilMatterDecisionLinked
     (decision : Regulation35ConcurrentCivilMatterDecision) : Prop :=
   Regulation35LegalAidApplicationLinked scope application ∧
   Regulation35ConcurrentCivilMatterDecisionCompliant decision ∧
+  application.proceedingIsCivilMatter ∧
   decision.caseIdentity = application.caseIdentity ∧
   decision.applicantIdentity = application.applicantIdentity ∧
   decision.primaryDVAMatterIdentity = application.caseIdentity
@@ -4949,6 +4952,7 @@ def Regulation35CivilLegalAidExclusionLinked
     (application : Regulation35LegalAidApplication)
     (assessment : Regulation35CivilLegalAidExclusionAssessment) : Prop :=
   Regulation35CivilLegalAidExclusionCompliant assessment ∧
+  application.proceedingIsCivilMatter ∧
   assessment.caseIdentity = application.caseIdentity ∧
   assessment.applicantIdentity = application.applicantIdentity
 
@@ -4993,6 +4997,7 @@ def Regulation35PartialLegalAidAssessmentLinked
     (application : Regulation35LegalAidApplication)
     (assessment : Regulation35PartialLegalAidAssessment) : Prop :=
   Regulation35PartialLegalAidAssessmentCompliant assessment ∧
+  (assessment.civilMatter ↔ application.proceedingIsCivilMatter) ∧
   assessment.caseIdentity = application.caseIdentity ∧
   assessment.applicantIdentity = application.applicantIdentity
 
@@ -5072,6 +5077,8 @@ def Regulation35LegalAidContributionJoinCompliant
   join.partialAidAssessment.partialAidGranted ∧
   Regulation35LegalAidContributionEventCompliant join.contributionEvent ∧
   join.contributionEvent.partialAidGranted ∧
+  (join.contributionEvent.matterIsCivil ↔
+    join.partialAidAssessment.civilMatter) ∧
   join.contributionEvent.caseIdentity =
     join.partialAidAssessment.caseIdentity ∧
   join.contributionEvent.applicantIdentity =
@@ -5223,6 +5230,7 @@ def Regulation35LegalAidGeneralPolicyLinked
   Regulation35LegalAidApplicationLinked scope application ∧
   policy.caseIdentity = application.caseIdentity ∧
   policy.applicantIdentity = application.applicantIdentity ∧
+  (policy.proceedingIsCivilMatter ↔ application.proceedingIsCivilMatter) ∧
   policy.applicantIsNaturalPerson ∧
   policy.physicalPresenceFactuallyAssessedAtApplication ∧
   policy.legalEntitlementToResidenceNotConsidered ∧
