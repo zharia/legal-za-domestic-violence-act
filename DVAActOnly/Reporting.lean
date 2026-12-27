@@ -112,7 +112,7 @@ example : DVASection2BFailureOffence
       reportMadeToPermittedSection2B1Recipient := False
       reportMadeAsSoonAsPossible := False } := by
   simp [DVASection2BFailureOffence,DVASection2BAdultReporter,
-    DVASection2BReportingTrigger,DVASection2BReportingDutySatisfied,DVASection2AReportingCircumstancesApplyToReporter,DVASection2AReportingTrigger]
+    DVASection2BReportingTrigger,DVASection2BReportingDutySatisfied,DVASection2AReportingCircumstancesApplyToReporter,DVASection2AReportingTrigger,DVASection1FunctionaryQualifies,DVASection1ProtectedPersonQualifies,DVASection1Child]
 
 example : ¬ DVASection2BFailureOffence
     { reporterIdentity := 101
@@ -134,7 +134,7 @@ example : ¬ DVASection2BFailureOffence
       reportMadeToPermittedSection2B1Recipient := False
       reportMadeAsSoonAsPossible := False } := by
   simp [DVASection2BFailureOffence,DVASection2BAdultReporter,
-    DVASection2BReportingTrigger,DVASection2BReportingDutySatisfied,DVASection2AReportingCircumstancesApplyToReporter,DVASection2AReportingTrigger]
+    DVASection2BReportingTrigger,DVASection2BReportingDutySatisfied,DVASection2AReportingCircumstancesApplyToReporter,DVASection2AReportingTrigger,DVASection1FunctionaryQualifies,DVASection1ProtectedPersonQualifies,DVASection1Child]
 
 example : ¬ DVASection2BFailureOffence
     { reporterIdentity := 101
@@ -156,7 +156,7 @@ example : ¬ DVASection2BFailureOffence
       reportMadeToPermittedSection2B1Recipient := False
       reportMadeAsSoonAsPossible := False } := by
   simp [DVASection2BFailureOffence,DVASection2BAdultReporter,
-    DVASection2BReportingTrigger,DVASection2BReportingDutySatisfied,DVASection2AReportingCircumstancesApplyToReporter,DVASection2AReportingTrigger]
+    DVASection2BReportingTrigger,DVASection2BReportingDutySatisfied,DVASection2AReportingCircumstancesApplyToReporter,DVASection2AReportingTrigger,DVASection1FunctionaryQualifies,DVASection1ProtectedPersonQualifies,DVASection1Child]
 
 
 
@@ -181,7 +181,7 @@ example : ¬ DVASection2BFailureOffence
       reportMadeAsSoonAsPossible := False } := by
   simp [DVASection2BFailureOffence,DVASection2BAdultReporter,
     DVASection2BReportingTrigger,DVASection2BReportingDutySatisfied,
-    DVASection2AReportingCircumstancesApplyToReporter,DVASection2AReportingTrigger]
+    DVASection2AReportingCircumstancesApplyToReporter,DVASection2AReportingTrigger,DVASection1FunctionaryQualifies,DVASection1ProtectedPersonQualifies,DVASection1Child]
 
 example : DVASection2BFailureOffence
     { reporterIdentity := 78
@@ -204,7 +204,7 @@ example : DVASection2BFailureOffence
       reportMadeAsSoonAsPossible := False } := by
   simp [DVASection2BFailureOffence,DVASection2BAdultReporter,
     DVASection2BReportingTrigger,DVASection2BReportingDutySatisfied,
-    DVASection2AReportingCircumstancesApplyToReporter,DVASection2AReportingTrigger]
+    DVASection2AReportingCircumstancesApplyToReporter,DVASection2AReportingTrigger,DVASection1FunctionaryQualifies,DVASection1ProtectedPersonQualifies,DVASection1Child]
 
 
 end DomesticViolenceAct
