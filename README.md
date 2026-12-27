@@ -2347,3 +2347,8 @@ The official Form 34 heading separately provides fields for the magistrate's cou
 
 
 **Latest Form 34 refinement:** the formalisation now separately checks the applicant/respondent case-heading particulars against their Part A identities, rather than assuming the later affidavit particulars cover the heading. See `source/regulation-26-form34-field-reconciliation-2026-12-26.md`.
+
+
+### Form 34 heading regression completion — 27 December 2026
+
+Completed the heading-field regression matrix with an additional independent negative case for omission of the respondent's name from the case-heading block. The complete set now rejects applicant identity mismatch, omitted applicant name, omitted applicant ID/date-of-birth, respondent-heading identity mismatch, omitted respondent heading name, and omitted respondent heading ID/date-of-birth. These are separate from the Part A complainant/respondent particulars. The source comparison uses the Department of Justice's official Form 34 (J591) PDF, page 1, lines 16–26, and page 2, lines 55–60. Exact-head CI pending.
