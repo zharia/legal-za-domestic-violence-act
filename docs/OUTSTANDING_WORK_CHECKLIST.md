@@ -17,6 +17,10 @@ The section 17 increment now has a date-free text model for the three paragraph 
 
 **Verification state:** code and core-inventory commits 0ede900cf97f1a301952449cff288e17325f6244, a157484f0bf8b96c5e3459b7b9967ae342fd046f, 1c7ab105888c2c93b8f7f9586c9a79943291194a and 3dc5b124bef7389838246853d40fe0b0d40dd241 have CI queued/running as of this update. No exact-head success is claimed for these commits yet.
 
+> **LEGACY MATERIAL BELOW — NOT CURRENT DVA SCOPE OR ACTIVE WORK.** This file retains historical repository records. Only the South African Domestic Violence Act 116 of 1998 and the provisions of amending Acts that amend Act 116 are in scope. Regulations, forms, directives, Legal Aid rules, other statutes, National Instructions, case law, manuals, policies and inferred obligations are excluded. Any older checklist item or traceability entry that concerns such material is superseded by docs/DVA_SCOPE_MANDATE.md and must not be resumed or counted as DVA progress.
+
+---
+
 ---
 
 ## Current DVA formalisation status — 27 December 2026
