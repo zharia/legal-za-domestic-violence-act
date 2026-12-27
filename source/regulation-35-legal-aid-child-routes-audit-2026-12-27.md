@@ -121,3 +121,10 @@ Exact-head full CI for the combined current head remains pending; the inventory 
 The best-interests and substantial-injustice assessments now each carry their own positive evidence identity, child identity, source locator, origin record and authenticity assessment. Both assessment records must identify the same child as the legal-aid applicant. Regressions reject a substituted child identity, a missing injustice-assessment identity and an empty source locator. This keeps the statutory findings distinct and prevents two generic Boolean flags from standing in for the actual assessment records.
 
 Implementation commits: semantics `3b66cd10c4973da085cd6239b64307e6234a9b85`; fixture/regressions `3e36ecd63a9944e76a0b0c3fde3f2c2abf4416a4`. Exact-head full CI pending.
+
+
+## Grant-outcome fixture correction and verification history — 27 December 2026
+
+The Regulation 22(4)(c) model now records the actual grant separately from the permission to grant. The first full-build attempts for this refinement exposed an omitted `legalAidGrantedUnderRegulation22_4c` field in the positive parent/guardian-means fixture. This was corrected in fixture commit `8660e0c8a79d9a5d8bad2d40b9650d92bc39241c`. Failed exact-head runs `52151935606` and `52151970787` retain the missing-field failure; run `52152261060` was also against a pre-correction fixture head and is not acceptance. The new positive refusal regression demonstrates that a considered Regulation 22(4)(c) route may be declined; recovery is permitted only after an actual grant.
+
+The separate Regulation 23(5) assessment provenance model and regressions were added in commits `3b66cd10c4973da085cd6239b64307e6234a9b85` and `3e36ecd63a9944e76a0b0c3fde3f2c2abf4416a4`. The current fixture correction and complete combined verification are running at exact head `8660e0c8a79d9a5d8bad2d40b9650d92bc39241c`, Actions run [52152530565](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52152530565). Full acceptance remains pending the executable model inventory.
