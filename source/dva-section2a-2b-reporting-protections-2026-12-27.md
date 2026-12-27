@@ -28,4 +28,4 @@ The protection module includes positive good-faith immunity, rejection of bad-fa
 
 ## Verification
 
-The module and core import are under exact-head CI runs 52162054500 and 52162068811. The preceding section 2A trigger and section 2B residual-route modules passed exact-head run 52161935992 (section 2A trigger) and 52161644783 (section 2B same-reporter composition).
+The module and core import initially failed at the executable inventory because concrete protection propositions needed explicit unfolding; the Lean library itself built. The regression proofs now unfold the protection predicates before computation. Exact-head workflow 52162180165 passed at commit 0f14770ca508716c904be2e4f3b497b7229d9e57. Additional same-report and same-reporter mismatch regressions are under exact-head workflow 52162218704. The preceding section 2A trigger and section 2B residual-route modules passed exact-head run 52161935992 (section 2A trigger) and 52161644783 (section 2B same-reporter composition).
