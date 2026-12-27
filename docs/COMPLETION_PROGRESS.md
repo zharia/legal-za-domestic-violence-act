@@ -10083,3 +10083,9 @@ The module is imported into `DomesticViolenceActCore`; the executable reports tw
 The Act-only module is imported into `DomesticViolenceActCore`; the executable reports two effects and four express illustrations. Exact-head full CI [52171731823](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52171731823) passed at code head `5362803dfae82d870141da6d109506b7be3b3fe5`, including whitespace validation, proof-hole scan, Lake resolution, full DVA-only Lean build and executable inventory. The accepted predicate preserves the dependence OR subservience gateway and does not mistakenly turn the four "includes" examples into a closed list.
 
 Source records: `source/dva-section1-controlling-behaviour-2026-12-27.md` and `source/b1-primary-source-reconciliation-section-1-controlling-behaviour-2026-12-27.md`.
+
+## DVA section 1 child exposure — Act-only module and core integration in progress — 27 December 2026
+
+Added `DVAActOnly/ChildExposure.lean`. The predicate requires an under-18 child under the DVA's own definition, intentional causation, and at least one of seeing, hearing or experiencing the effects of domestic violence. The underlying DVA event is bound to the same complainant and respondent. The actor can be the respondent or a third-party actor used by the respondent; that DVA-internal qualification remains opaque pending its dedicated section 1 definition formalisation.
+
+The underlying event's qualification as domestic violence is an explicit DVA-internal proposition pending full umbrella composition; it is not imported from any external law. The module is imported into `DomesticViolenceActCore`; the executable reports three exposure modes. Exact-head workflows 521? pending; no acceptance claim until the full build and executable inventory pass. Source records: `source/dva-section1-child-exposure-2026-12-27.md` and `source/b1-primary-source-reconciliation-section-1-child-exposure-2026-12-27.md`.
