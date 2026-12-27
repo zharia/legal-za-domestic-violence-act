@@ -105,7 +105,7 @@ theorem act_only_core_s18b_director_general_inventory :
     dvaSection18BResponsibleDirectorGenerals.length = 5 :=
   dva_s18b_has_five_responsible_director_general_classes
 
-theorem act_only_core_s18b_cabinet_consultation_inventory :
+theorem act_only_core_s18b_cabinet_portfolio_count :
     dvaSection18BCabinetPortfolios.length = 7 :=
   dva_s18b_has_seven_cabinet_consultation_portfolios
 
