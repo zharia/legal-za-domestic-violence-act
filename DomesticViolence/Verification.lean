@@ -19961,6 +19961,9 @@ def regulation26ValidForm34Content : Regulation26Form34Content :=
     deponentIdentity := 100
     protectionOrderIdentity := 260
     respondentIdentity := 101
+    identifiesCourtDistrict := True
+    identifiesCourtSittingPlace := True
+    recordsApplicationNumber := True
     complainantSurnameRecorded := True
     complainantFullNamesRecorded := True
     complainantIdOrDateOfBirthRecorded := True
@@ -19998,6 +20001,25 @@ def regulation26ValidForm34Content : Regulation26Form34Content :=
     commissionerDesignationRecorded := True
     commissionerAppointmentAreaRecorded := True
     commissionerBusinessAddressRecorded := True }
+
+/-- Form 34 must identify the magistrate's court district. -/
+example : ¬ Regulation26Form34ContentCompliant
+    { regulation26ValidForm34Content with
+      identifiesCourtDistrict := False } := by
+  simp [Regulation26Form34ContentCompliant, regulation26ValidForm34Content]
+
+/-- Form 34 must identify the place at which the magistrate's court sits. -/
+example : ¬ Regulation26Form34ContentCompliant
+    { regulation26ValidForm34Content with
+      identifiesCourtSittingPlace := False } := by
+  simp [Regulation26Form34ContentCompliant, regulation26ValidForm34Content]
+
+/-- Form 34 must record the application number independently of the
+internal case identity used by the model. -/
+example : ¬ Regulation26Form34ContentCompliant
+    { regulation26ValidForm34Content with
+      recordsApplicationNumber := False } := by
+  simp [Regulation26Form34ContentCompliant, regulation26ValidForm34Content]
 
 def regulation26ValidFurtherWarrant : Regulation26FurtherWarrant :=
   { furtherWarrantAuthorisedAndIssuedByCourt := True
