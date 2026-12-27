@@ -69,3 +69,8 @@ Verification fixtures cover:
 The case/person model records that the legal-aid regime applies insofar as relevant; it does not purport to decide every general qualification or administrative rule under R.745. A separate applicability audit remains necessary for the general provisions that may apply to DVA cases, including qualification/means testing, civil-matter limitations, contributions, and termination. Any such rules must be imported only where their scope is actually applicable; Regulation 35 must not be read as making every provision of R.745 applicable without qualification.
 
 The model also does not decide the merits of an application, the legal-aid authority's opinion, the availability of resources, or the ultimate discretionary grant. Those remain external determinations supported by evidence and reviewable legal judgement.
+
+
+## Verification maintenance — 27 December 2026
+
+The first executable-inventory attempt for the new imported-source predicate used `decide` over proposition-valued provenance assertions, for which Lean had no synthesized `Decidable` instance. The positive and negative source regressions now unfold the concrete fixture and predicate with `simp`. Failed runs 52043932686, 52044025053 and 52044057906 remain in Actions history; the pinned Lean build and proof-hole scan pass at corrected code head `2306bb775d1332c7c7c7f223a3e6a7962e35ef3c`, run 52044321123, with executable model inventory still running. No exact-head acceptance is claimed until that final step succeeds.
