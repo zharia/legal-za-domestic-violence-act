@@ -4050,6 +4050,8 @@ structure Regulation31NoticeSourceEvidence where
   clerkIdentityInRespondentForwarding : Nat
   complainantForwardingRecordIdentity : Nat
   respondentForwardingRecordIdentity : Nat
+  complainantForwardingDeliveryMode : RegulationServiceMode
+  respondentForwardingDeliveryMode : RegulationServiceMode
   form39SourceOriginRecorded : Prop
   form39AuthenticityAssessmentRecorded : Prop
   complainantCopySourceOriginRecorded : Prop
@@ -4120,6 +4122,10 @@ def Regulation31NoticeSourceEvidenceLinked
   0 < source.respondentForwardingRecordIdentity ∧
   source.complainantForwardingRecordIdentity ≠
     source.respondentForwardingRecordIdentity ∧
+  source.complainantForwardingDeliveryMode =
+    workflow.notice.complainantForwarding.deliveryMode ∧
+  source.respondentForwardingDeliveryMode =
+    workflow.notice.respondentForwarding.deliveryMode ∧
   source.form39SourceOriginRecorded ∧
   source.form39AuthenticityAssessmentRecorded ∧
   source.complainantCopySourceOriginRecorded ∧
