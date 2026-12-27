@@ -335,11 +335,9 @@ theorem dva_s1_harassment_requires_unreasonable_paragraph_a_conduct
       f.mechanism = .loiteringNearRelevantPlace) :
     f.paragraphAConductIsUnreasonable := by
   rcases hRoute with hFollowing | hLoitering
-  · rw [hFollowing] at h
-    simp [DVASection1HarassmentQualifiesUnder] at h
+  · simp [DVASection1HarassmentQualifiesUnder, hFollowing] at h
     exact h.2.1
-  · rw [hLoitering] at h
-    simp [DVASection1HarassmentQualifiesUnder] at h
+  · simp [DVASection1HarassmentQualifiesUnder, hLoitering] at h
     exact h.2.2.1
 
 theorem dva_s1_harassment_paragraph_b_does_not_require_conversation_or_information
@@ -361,7 +359,7 @@ theorem dva_s1_harassment_tracking_requires_absence_of_consent
   intro hRoute
   simp [DVASection1HarassmentQualifies,
     DVASection1HarassmentQualifiesUnder,hRoute] at h
-  exact h.2.2.2
+  exact h.2.2
 
 theorem dva_s1_harassment_entry_requires_no_permission
     (f : DVASection1HarassmentFacts)
@@ -370,7 +368,7 @@ theorem dva_s1_harassment_entry_requires_no_permission
     f.entryWithoutComplainantPermission := by
   simp [DVASection1HarassmentQualifies,
     DVASection1HarassmentQualifiesUnder,hRoute] at h
-  exact h.2.2.2
+  exact h.2.2
 
 theorem dva_s1_harassment_property_interference_is_unreasonable
     (f : DVASection1HarassmentFacts)
@@ -379,7 +377,7 @@ theorem dva_s1_harassment_property_interference_is_unreasonable
     f.propertyInterferenceIsUnreasonable := by
   simp [DVASection1HarassmentQualifies,
     DVASection1HarassmentQualifiesUnder,hRoute] at h
-  exact h.2.2.2.2
+  exact h.2.2.2
 
 example : DVASection1HarassmentQualifies
     { mechanism := .repeatedElectronicServiceContact
@@ -621,7 +619,8 @@ example : DVASection1HarassmentQualifies
         complainantIdentity := 1
         relatedPersonIdentity := 2
         familyMemberOfComplainant := True
-        memberOfComplainantHousehold := False }
+        memberOfComplainantHousehold := False
+        closeRelationshipAssessment := none }
       relevantPlace := some .residence
       paragraphAConductIsUnreasonable := True
       paragraphABeliefOfHarmOrPropertyDamage := True } := by
