@@ -1,3 +1,11 @@
+## Act-only executable dependency isolation — 27 December 2026
+
+Switched `Main.lean` to import only `DomesticViolenceActCore`; the executable now reports only the Act component and subsection inventories. It no longer imports the broad `DomesticViolence` aggregate or `DomesticViolence.Verification`. The broad aggregate is explicitly marked legacy. Retained the `DomesticViolence` library registration because the core's DVA modules live under that namespace, but changed `make build` to build only the executable dependency graph (`lake build dvaFormalisation`). `make build-act-only` remains a direct core-library target. The Schedule and amendment chronology remain excluded pending scope corrections.
+
+Commits: `5d898d786067fd301e7c3490189ccfda80151660`, `1cb6ec47f121224af062c90fbe1e6e398290b8c2`, `8aa75ca6198ddf0fd666261e75e7ff765b5cb04a`. No workflow run was returned for the latest commit. Compilation and exact-head CI are unverified; do not count this as an accepted build until executed.
+
+---
+
 ## First isolated Act-only core target — 27 December 2026
 
 Added `DomesticViolenceActCore.lean`, a separate Lean library importing `DomesticViolence.Preamble` and `DomesticViolence.WholeAct`, with inventory projection theorems for the 35 Act components and subsection coverage. Registered the library in `lakefile.lean` and added `make build-act-only`. This isolates an initial Act core from the legacy aggregate's regulation, prescribed-form, directive, National Instruction and external-statute bail imports. The Schedule and amendment chronology are intentionally not yet in the core because their current modules require scope correction first.
