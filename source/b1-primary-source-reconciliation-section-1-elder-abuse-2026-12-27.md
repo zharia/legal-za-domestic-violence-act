@@ -3,7 +3,7 @@
 **DVA anchor:** s 1(1), definition of "elder abuse"  
 **Primary source:** Act 14 of 2021 s 2, GG 45824, printed p. 8  
 **Commencement:** 14 April 2023 under Proclamation R.117 of 2023  
-**Status:** exact enacted wording and transcription match in the dedicated collation; Act-only semantic integration and exact-head CI in progress.
+**Status:** exact enacted wording and transcription match; DVA-only semantic model accepted in exact-head full CI 52170995552. The Older Persons Act s 30(2) cross-reference remains opaque.
 
 ## Source hierarchy and operative structure
 
