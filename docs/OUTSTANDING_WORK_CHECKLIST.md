@@ -12,13 +12,13 @@ Nothing outside the enacted DVA corpus is included. Regulations, prescribed form
 
 ### Current formalisation coverage
 
-- **Section 1:** child and disability definitions; functionary classes and both s 2A(1) designation routes; six domestic-relationship routes; related-person routes; 16-form domestic-violence inventory; detailed physical-abuse and economic-abuse predicates.
+- **Section 1:** child and disability definitions; functionary classes and both s 2A(1) designation routes; six domestic-relationship routes; related-person routes; 16-form domestic-violence inventory; detailed physical-abuse, economic-abuse and sexual-abuse predicates.
 - **Sections 2A and 2B:** functionary/adult reporting triggers; same-reporter residual-route exclusion; protected-person and age qualifications; social-worker/SAPS recipients; prescribed form/manner/reasons; reporting delay and risk assessment; good-faith immunity and identity confidentiality with the interests-of-justice exception.
 - **Sections 5A and 5B:** witness subpoena/warning gateways and failure routes; provider response deadline/extension, materially false affidavit, removal/disabling order and 48-hour respondent notification.
 - **Section 17:** date-free text-versioned s 17(1)(d) variants; all four s 17(1) offence classes and conviction profiles; s 17(2) composed with s 5A(3); s 17(3) composed with all four s 5B(11) predicates and identity-linked provider/employee penalties; s 17(4) composed with s 2B(4).
 - **Section 18B:** statutory issuer, consultation, Gazette publication, eight minimum topics, disciplinary coverage and Parliament-before-effect requirements. Actual directive and National Instruction content is not modelled.
 
-The 16-form inventory is not semantic completion of all forms. Physical abuse and economic abuse are the two detailed constituent predicates currently completed. Fourteen form-specific predicates remain outstanding.
+The 16-form inventory is not semantic completion of all forms. Physical abuse, economic abuse and sexual abuse are the three detailed constituent predicates currently completed. Thirteen form-specific predicates remain outstanding.
 
 ## Next execution target
 
@@ -4062,3 +4062,8 @@ Add a source-evidence layer that separately identifies the Form 34 affidavit and
 - [x] Exact-head full CI for Regulation 30 Form 38 field model: `51938122180` passed at `54ab065fcbd46675bd9f0222f10300af45ce97e4`.
 - [x] Exact-head full CI for Regulation 31 Form 39 party/order particulars: `51938337876` passed at `24ef7965edf37dce6494ff0c85127b04fc2a34e5`.
 - [ ] Audit Form 40 field-level service return and link its record/artifact provenance to Regulation 32 route semantics.
+
+
+**Latest accepted section 1 model:** sexual abuse, including the four statutory effect routes and proof of independence from the external sexual-offence classification. Full CI [52165245832](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52165245832) passed at code head `9c53b7edbec06c5fbd31f8d7be0c8535325769ca`.
+
+**Next:** emotional, verbal or psychological abuse. Formalise the general threshold and each of the eight listed examples without treating the examples as exhaustive.
