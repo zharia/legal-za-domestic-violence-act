@@ -36,3 +36,8 @@ No Protection from Harassment Act content is imported, defined or formalised. It
 ## Verification
 
 The module is integrated into the core and executable inventory. Exact-head full CI is pending.
+
+
+## Verification acceptance
+
+The module is integrated into `DomesticViolenceActCore`; the executable exposes the s 1(2)(a) non-preclusion and s 1(2)(b) concurrent-application rules. Exact-head full CI [52176677591](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52176677591) passed at code head `de29b5f51624009bbdbca2ca75ce94cdbbf18f05`, including whitespace validation, proof-hole scan, Lake resolution, full DVA-only Lean build and executable inventory.
