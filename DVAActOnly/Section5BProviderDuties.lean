@@ -184,4 +184,46 @@ example :
   simp [DVASection5BRespondentNotificationFailure,
     DVASection5BRespondentNotificationDutySatisfied]
 
+
+example :
+    DVASection5BResponseDeadlineSatisfied
+      { directionServedOnProvider := True
+        informationFurnishedToCourt := True
+        ordinaryCourtDaysFromService := 10
+        extensionGranted := True
+        extensionAffidavitFiled := True
+        cannotProvideWithinInitialPeriod := True
+        furtherOrdinaryCourtDaysAllowed := 5 } := by
+  simp [DVASection5BResponseDeadlineSatisfied,DVASection5BExtensionValid]
+
+example :
+    DVASection5BInformationResponseFailure
+      { directionServedOnProvider := True
+        informationFurnishedToCourt := True
+        ordinaryCourtDaysFromService := 11
+        extensionGranted := True
+        extensionAffidavitFiled := True
+        cannotProvideWithinInitialPeriod := True
+        furtherOrdinaryCourtDaysAllowed := 6 } := by
+  simp [DVASection5BInformationResponseFailure,
+    DVASection5BResponseDeadlineSatisfied,DVASection5BExtensionValid]
+
+example :
+    DVASection5BMateriallyFalseAffidavitOffence
+      { affidavitFurnishedUnderSection5B2 := True
+        statementFalseInMaterialRespect := True } := by
+  simp [DVASection5BMateriallyFalseAffidavitOffence]
+
+example :
+    DVASection5BRespondentNotificationDutySatisfied
+      { informationFurnishedToCourt := True
+        informationFurnishedToCourtAtHour := 100
+        respondentNotifiedAtHour := some 148
+        electronicCommunicationUsed := True
+        informationProvidedToRespondent := True
+        directionReferenceNumberIncluded := True
+        issuingCourtAddressIncluded := True } := by
+  simp [DVASection5BRespondentNotificationDutySatisfied]
+
+
 end DomesticViolenceAct
