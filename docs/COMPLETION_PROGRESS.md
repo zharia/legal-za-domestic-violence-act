@@ -9738,3 +9738,10 @@ Expanded DVAActOnly/Offences.lean with an Act-only s 17(1) offence record coveri
 Code commits: 962cc156c2d29ce8aca32b853fc19d3d6576e04b (s 17(1)(a)–(c) predicates and versioned penalty selector); 00fff3c7633ef69783a8b97e4bddbdda33dc007d (version inventory and positive/negative regressions); 3752efec414a3aadb0deb50bca1235671d09333f (core inventory assertion). Exact-head CI runs 52159530296, 52159553892 and 52159558992 were queued/in progress at the time of this entry.
 
 The clause-to-model crosswalk is now in source/section-17-act-only-text-model-2026-12-27.md. The s 17(2) and s 17(4) referenced offence predicates remain explicitly opaque DVA-internal inputs pending completion of ss 5A(3) and 2B(4), not imported external law.
+
+
+## s 17(3) exact cross-reference and actor attribution — 27 December 2026
+
+Added a typed one-to-one mapping between the four s 17(3) references to DVA s 5B(11)(a)–(d) and the four corresponding provider/employee failure classes. Added service-provider and employee identity links: provider offences identify the provider; employee offences identify the employee and separately bind the employer to the relevant provider. The s 17(3) penalty selector now derives the penalty from that identity-linked actor class and proves it is the same class as the underlying offence facts. Positive and negative identity regressions reject both employee/employer substitution and mismatched employing-provider attribution. Added the four-paragraph s 5B(11) inventory to the Act-only core.
+
+Code commits: 40135c95c92389ed0fb9f0a0b2b1e3635e562c56 (mapping and identity links); 9426cd23782f031939bd9bb24284ac8e9e23cf02 (actor-linked penalty selector); bf4ed3b3a3095af5b0caf3ded4fe5eafc6161f8c (core inventory). The first exact-head build exposed that Function.Injective was unavailable in the minimal library environment; the theorem was rewritten as a direct constructor-equality implication. Corrective commit: 59b22ced79368d75e3ed79211f35cc3a0adf44d0. Exact-head CI pending.
