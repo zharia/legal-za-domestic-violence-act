@@ -1,3 +1,4 @@
+import DVAActOnly.DomesticViolenceForms
 import DVAActOnly.Relationships
 
 namespace DomesticViolenceAct
@@ -603,5 +604,104 @@ example : ¬ DVASection1HarassmentQualifies
     DVASection1HarassmentComplainantTargeted,
     DVASection1HarassmentCommunicationEvidenceLinked,
     DVASection1HarassmentCommunicationEvidence.QualifiesFor]
+
+
+example : DVASection1HarassmentQualifies
+    { mechanism := .loiteringNearRelevantPlace
+      complainantIdentity := 1
+      targetIdentity := 2
+      target := .relatedPerson
+      relatedPersonEvidence := some {
+        complainantIdentity := 1
+        relatedPersonIdentity := 2
+        familyMemberOfComplainant := True
+        memberOfComplainantHousehold := False }
+      relevantPlace := some .residence
+      paragraphAConductIsUnreasonable := True
+      paragraphABeliefOfHarmOrPropertyDamage := True } := by
+  simp [DVASection1HarassmentQualifies,
+    DVASection1HarassmentQualifiesUnder,
+    DVASection1HarassmentTargetLinked,
+    DVASection1RelatedPersonEstablished]
+
+example : DVASection1HarassmentQualifies
+    { mechanism := .repeatedSendingOrDeliveryOrPlacement
+      complainantIdentity := 1
+      targetIdentity := 1
+      target := .complainant
+      repeatedSendingOrDeliveryOfPackagesOrOtherObjects := True } := by
+  simp [DVASection1HarassmentQualifies,
+    DVASection1HarassmentQualifiesUnder,
+    DVASection1HarassmentComplainantTargeted]
+
+example : DVASection1HarassmentQualifies
+    { mechanism := .repeatedSendingOrDeliveryOrPlacement
+      complainantIdentity := 1
+      targetIdentity := 1
+      target := .complainant
+      repeatedSendingOrDeliveryOfCommunication := True
+      communicationEvidence := some {
+        identity := 71
+        communicationClass := .communication .letter True
+        event := .repeatedSendingOrDeliveryOfCommunication }
+      communicationEventIdentity := some 71 } := by
+  simp [DVASection1HarassmentQualifies,
+    DVASection1HarassmentQualifiesUnder,
+    DVASection1HarassmentComplainantTargeted,
+    DVASection1HarassmentCommunicationEvidenceLinked,
+    DVASection1HarassmentCommunicationEvidence.QualifiesFor]
+
+example : DVASection1HarassmentQualifies
+    { mechanism := .unauthorisedAccessToCommunication
+      complainantIdentity := 1
+      targetIdentity := 1
+      target := .complainant
+      communicationEvidence := some {
+        identity := 81
+        communicationClass := .electronicCommunication True
+        event := .unauthorisedAccessToElectronicCommunication }
+      communicationEventIdentity := some 81 } := by
+  simp [DVASection1HarassmentQualifies,
+    DVASection1HarassmentQualifiesUnder,
+    DVASection1HarassmentComplainantTargeted,
+    DVASection1HarassmentCommunicationEvidenceLinked,
+    DVASection1HarassmentCommunicationEvidence.QualifiesFor]
+
+example : DVASection1HarassmentQualifies
+    { mechanism := .abusiveCommunicationToComplainant
+      complainantIdentity := 1
+      targetIdentity := 1
+      target := .complainant
+      communicationDisclosedToOrReceivedByComplainant := True
+      communicationEvidence := some {
+        identity := 91
+        communicationClass := .communication .audioRecording True
+        event := .communicationReceivedByComplainant }
+      communicationEventIdentity := some 91
+      disclosureEffect := some .violatesOrOffendsSexualIntegrityOrDignity } := by
+  simp [DVASection1HarassmentQualifies,
+    DVASection1HarassmentQualifiesUnder,
+    DVASection1HarassmentComplainantTargeted,
+    DVASection1HarassmentCommunicationEvidenceLinked,
+    DVASection1HarassmentCommunicationEvidence.QualifiesFor]
+
+example : DVASection1HarassmentQualifies
+    { mechanism := .abusiveCommunicationMadeAvailableToAnother
+      complainantIdentity := 1
+      targetIdentity := 1
+      target := .complainant
+      communicationMadeAvailableToAnotherPersonConcerningComplainant := True
+      communicationEvidence := some {
+        identity := 101
+        communicationClass := .electronicCommunication True
+        event := .electronicDisclosureToAnotherPerson }
+      communicationEventIdentity := some 101
+      disclosureEffect := some .abusiveDegradingOffensiveOrHumiliating } := by
+  simp [DVASection1HarassmentQualifies,
+    DVASection1HarassmentQualifiesUnder,
+    DVASection1HarassmentComplainantTargeted,
+    DVASection1HarassmentCommunicationEvidenceLinked,
+    DVASection1HarassmentCommunicationEvidence.QualifiesFor]
+
 
 end DomesticViolenceAct
