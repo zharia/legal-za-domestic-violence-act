@@ -48,6 +48,9 @@ theorem act_only_core_s17_1d_text_inventory :
 theorem act_only_core_s17_3_actor_inventory :
     dvaSection17ECSPActors.length = 2 := dva_s17_3_has_two_actor_classes
 
+theorem act_only_core_s17_text_version_inventory :
+    dvaSection17TextVersions.length = 3 := dva_s17_has_three_text_versions
+
 theorem act_only_core_s17_1_paragraph_inventory :
     dvaSection17Subsection1Paragraphs.length = 4 :=
   dva_s17_subsection1_has_four_paragraphs
