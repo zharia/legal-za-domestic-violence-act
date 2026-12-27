@@ -3,7 +3,7 @@
 **DVA anchor:** s 1(1), definition of "domestic violence", paragraph (j)  
 **Primary source:** Act 14 of 2021 s 2, GG 45824, printed pp. 6–8  
 **Commencement:** 14 April 2023 under Proclamation R.117 of 2023  
-**Status:** source hierarchy and paragraph attachment reconciled; Act-only model and exact-head CI in progress.
+**Status:** source hierarchy and paragraph attachment reconciled; Act-only model accepted in exact-head full CI 52173764365.
 
 ## Source hierarchy
 
