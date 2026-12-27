@@ -69,3 +69,8 @@ Positive fixture updated. Negative regressions reject a mismatched repository-ca
 ### Exact-head acceptance — Regulation 26 operation-artifact provenance
 
 The four distinct Regulation 26 operational artifacts (repository warrant capture, relevant-information capture, police submission and complainant notification), their operation-record matches and pairwise distinctness passed the pinned Lean build, proof-hole scan and executable model inventory at code head `ad0f17556ce6deb499a81c756486130c41f9bbb3`, Actions run [52052643839](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52052643839). The preceding semantics-only commit failed model inventory because the positive fixture had not yet been extended; the fixture commit passed. The later audit/ledger/progress commits are documentation-only.
+
+
+### Regulation 26 relevant-information capture source origin — 27 December 2026
+
+The Regulation 26 source packet now records source-origin evidence separately for the repository capture of the further warrant and for the capture of the relevant information associated with that warrant. These are distinct operations with distinct operation records and artifact identities; a single repository-capture origin assertion cannot stand in for both. Added a negative regression that removes only the relevant-information capture's source-origin assertion. The identity, artifact/record matching, same-day sequence, and warrant/case/party/station joins remain unchanged. This records provenance of the evidence source; it does not prove that the repository operation occurred. Exact-head CI pending.
