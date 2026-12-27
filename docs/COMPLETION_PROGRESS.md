@@ -9125,3 +9125,17 @@ The core Regulation 9 civil-merits model, including the child-identity link, pas
 Added `Regulation35ConcurrentCivilMatterDecision` and its linked predicate. The applicant's active civil-matter identities must be positive, unique and include the primary DVA matter. Where more than one civil matter is active, the model requires a positive approval identity matched to its record, an approval assertion, good prospects across the matters, and aggregate costs justified by the benefit to the applicant. A single active matter does not require an approval. The model deliberately does not invent a prohibition on recording an approval where only one matter is active.
 
 Positive regressions cover a single matter without approval and multiple matters with approval. Negative regressions reject missing approval, substituted approval-record identity, absent good prospects, unjustified aggregate costs and omission of the primary DVA matter from the active list. The crosswalk now identifies Regulation 11(12) as part of the Regulation 35 incorporation review. Exact-head CI pending.
+
+
+### Legal Aid Regulations 11(1), 11(9) and 11(12) — civil exclusions and concurrent matters — 27 December 2026
+
+Added an applicant- and case-bound Regulation 11 grant gate. A grant requires substantial and identifiable material benefit, unless the matter is impact legal services or equality-court litigation; a grant is barred where the applicant is entitled to representation at State Attorney or government-department expense. A denied grant is not forced to satisfy grant criteria. The separate Regulation 11(12) concurrency model limits the applicant to one active civil legal-aid matter unless a positive approval is recorded and matched to its record, all matters have good prospects, and aggregate costs are justified by the benefit. Single-matter applicants need no approval. Positive and negative regressions cover both express material-benefit exceptions, duplicate State-funded representation, applicant identity mismatch, multiple-matter approval, approval provenance, prospects, cost-benefit and primary DVA matter membership.
+
+The 2021 amendment to Legal Aid Regulation 11(3) changes the small-claims exception; its exact amended wording remains in the crosswalk's outstanding source reconciliation rather than being inferred from the original 2017 text. Exact-head CI pending.
+
+
+### Legal Aid Regulation 31 — partial-subsidy decision — 27 December 2026
+
+Added `Regulation35PartialLegalAidAssessment` and its linked predicate. Under the 2021 amendment, partial subsidy is available for an applicant who fails the means test. The model records the three mandatory decision factors—substantial injustice if aid is not provided, ability to afford own representation, and ability to adjust standard of living—and requires all to be considered when a partial-aid decision is made. For civil matters, it also requires consideration of whether Legal Aid Regulation 9(1) is met. The factors are deliberately treated as matters to consider, not as automatic conjunctive eligibility conditions. A granted partial subsidy must carry a contribution-schedule identity for the Regulation 32 mechanism.
+
+Positive coverage includes a civil DVA applicant who fails the means test, with each factor considered and a contribution schedule identified. Negative regressions reject a grant without means-test failure, omission of each mandatory factor, omission of Regulation 9 consideration for a civil matter, and absence of contribution-schedule identity. Exact-head CI pending.
