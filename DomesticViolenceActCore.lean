@@ -71,6 +71,10 @@ theorem act_only_core_s1_domestic_violence_form_inventory :
     dvaSection1DomesticViolenceForms.length = 16 :=
   dva_s1_domestic_violence_has_sixteen_forms
 
+theorem act_only_core_s1_emotional_abuse_animal_inventory :
+    dvaSection1EmotionalAbuseAnimalKinds.length = 2 :=
+  dva_s1_emotional_abuse_has_two_animal_kinds
+
 theorem act_only_core_s1_emotional_abuse_example_inventory :
     dvaSection1EmotionalAbuseIllustrativeExamples.length = 8 :=
   dva_s1_emotional_abuse_has_eight_listed_examples
