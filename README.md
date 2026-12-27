@@ -2072,3 +2072,8 @@ The provenance predicate previously required source-origin assertions for the tw
 ### Form 38 typed identity continuity — 27 December 2026
 
 The Form 38 content record now carries positive identities for the case, applicant, respondent and existing protection order. The application predicate binds those four values to the application identity link; the latter continues to enforce whether the applicant is the complainant or respondent and who the other party is. This removes the previous gap where Form 38 had only generic “identifies applicant/respondent/order” propositions while the actual identifiers lived solely in a parallel identity record. Negative regressions reject a substituted applicant and a substituted underlying protection order. The model verifies identity consistency, not the merits or legal sufficiency of the variation/set-aside application.
+
+
+### Form 39 typed identity continuity — 27 December 2026
+
+The Form 39 content model now carries positive identities for the case, complainant, respondent, applicant and existing protection order. A new identity predicate binds those values, plus the typed applicant role, to the Regulation 31 identity link. This ensures that the actual notice content cannot silently diverge from the Form 38 application and forwarding records while a parallel identity structure remains internally consistent. Negative regressions reject a substituted applicant and respondent. The court outcome remains distinct from the requested relief; this increment does not decide the merits of the court's decision. Exact-head CI pending.
