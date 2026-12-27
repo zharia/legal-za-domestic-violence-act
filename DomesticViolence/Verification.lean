@@ -23427,6 +23427,14 @@ example : Regulation34WitnessAllowanceCompliant
   simp [Regulation34WitnessAllowanceCompliant,
     regulation34WitnessAllowanceFull]
 
+/-- A witness may be young or infirm and claim their own allowance;
+that fact alone does not convert the witness into a companion claimant. -/
+example : Regulation34WitnessAllowanceCompliant
+    { regulation34WitnessAllowanceFull with
+      witnessYouthOrInfirmityGround := True } := by
+  simp [Regulation34WitnessAllowanceCompliant,
+    regulation34WitnessAllowanceFull]
+
 example : Regulation34WitnessAllowanceSourceEvidenceLinked
     regulation34WitnessAllowanceFull
     regulation34WitnessAllowanceSource := by
