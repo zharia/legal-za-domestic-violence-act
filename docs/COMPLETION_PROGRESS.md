@@ -10019,3 +10019,8 @@ Source records: `source/dva-section1-related-person-abuse-2026-12-27.md` and `so
 Added `DVAActOnly/SpiritualAbuse.lean` with the three statutory alternatives and six freedom-interest classes. Paragraph (a) requires hatred advocacy because of the complainant's religious/spiritual beliefs AND incitement to cause harm to the complainant. Paragraph (b) requires prevention of exercise and at least one listed freedom interest, including external manifestation. Paragraph (c) requires manipulation of the complainant's convictions/beliefs to justify or rationalise abuse, without adding an actual-abuse condition not found in the definition. The actor is bound to the respondent identity. Positive/negative regressions cover each route and qualifier.
 
 The module is imported into `DomesticViolenceActCore`; the executable inventories report three routes and six freedom-interest classes. Exact-head workflows 52169900444, 52169918901 and 52169927201 are pending. Source records: `source/dva-section1-spiritual-abuse-2026-12-27.md` and `source/b1-primary-source-reconciliation-section-1-spiritual-abuse-2026-12-27.md`.
+
+
+## Spiritual abuse proof correction — 27 December 2026
+
+The first integrated build compiled the other DVA-only modules but failed in the route-specific spiritual-freedom theorem: Lean simplified `¬ List.isEmpty` to inequality with the empty list. The theorem conclusion has been aligned to that equivalent normal form in commit `6d7ef1b71983099d6d0dfe2a1f25d0c8a0498b38`. Exact-head CI 52170088676 is queued; acceptance remains pending.
