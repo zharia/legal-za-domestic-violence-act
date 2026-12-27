@@ -40512,6 +40512,13 @@ example : ¬ Regulation27Form35ContentCompliant
       answerAboutConscienceRecorded := False } := by
   simp [Regulation27Form35ContentCompliant, regulation27ValidForm35Content]
 
+/-- Form 35 certification requires the Justice of the Peace or
+Commissioner of Oaths to sign the certification. -/
+example : ¬ Regulation27Form35ContentCompliant
+    { regulation27ValidForm35Content with
+      commissionerSignatureRecorded := False } := by
+  simp [Regulation27Form35ContentCompliant, regulation27ValidForm35Content]
+
 def regulation27ValidElectronicBreach : Regulation27BreachAffidavit :=
   { regulation27ValidPaperBreach with
       documentBundleMode := .electronic
