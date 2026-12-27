@@ -3277,7 +3277,11 @@ structure Regulation28NoticeSourceEvidence where
   hearingIdentityInNotice : Nat
   hearingIdentityInDocket : Nat
   icmsCaptureRecordIdentity : Nat
+  icmsCaptureArtifactIdentity : Nat
+  icmsCaptureArtifactIdentityInRecord : Nat
   prosecutorDocketFilingRecordIdentity : Nat
+  prosecutorDocketFilingArtifactIdentity : Nat
+  prosecutorDocketFilingArtifactIdentityInRecord : Nat
   clerkCopyDispatchRecordIdentity : Nat
   clerkCopyDocumentIdentity : Nat
   clerkCopyDocumentIdentityInDispatch : Nat
@@ -3349,7 +3353,13 @@ def Regulation28NoticeSourceEvidenceLinked
   source.hearingIdentity = source.hearingIdentityInNotice ∧
   source.hearingIdentity = source.hearingIdentityInDocket ∧
   0 < source.icmsCaptureRecordIdentity ∧
+  0 < source.icmsCaptureArtifactIdentity ∧
+  source.icmsCaptureArtifactIdentity =
+    source.icmsCaptureArtifactIdentityInRecord ∧
   0 < source.prosecutorDocketFilingRecordIdentity ∧
+  0 < source.prosecutorDocketFilingArtifactIdentity ∧
+  source.prosecutorDocketFilingArtifactIdentity =
+    source.prosecutorDocketFilingArtifactIdentityInRecord ∧
   0 < source.clerkCopyDispatchRecordIdentity ∧
   0 < source.clerkCopyDocumentIdentity ∧
   source.clerkCopyDocumentIdentity = source.noticeDocumentIdentity ∧
