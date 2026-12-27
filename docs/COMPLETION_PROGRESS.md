@@ -9767,3 +9767,8 @@ Reworked DVAActOnly/Section17ECSP.lean so the s 17(3) failure enum selects the c
 Code commits: 9a57ab37e29c3645229f9a0db956627a7aef0128 (s 5B duty predicates); 8ce52d112e3b3249871261771bdd63e4f6ee9222 (s 17(3) composition); 2839f7b83255cb0889de22b46fd36870605cc556 (paragraph-to-predicate mapping); 4743d9caa5dff24dfb1b5aed259be415d4369cb6 (core inventory); 2f63caaecc44e437542d4b5591116b9f46209698 (executable inventory). Exact-head CI run 52160517712 passed for the new s 5B module. Integration run 52160565311 had completed full Lean build and was executing inventory; later integration/core runs 52160541318, 52160569641 and 52160576523 were pending.
 
 Source record: source/section-17-internal-dva-offence-composition-2026-12-27.md.
+
+
+## Section 5B response-deadline proof correction — 27 December 2026
+
+The first s 5B integration attempt built the rest of the Act-only library but failed in DVAActOnly/Section5BProviderDuties.lean because a conditional expression attempted to branch on an arbitrary Prop (extensionGranted), requiring unavailable Decidable evidence. Replaced the conditional with an explicit disjunction of the extension and no-extension cases. This keeps the extension status logical rather than coercing it to a computable Boolean. Exact-head workflow 52160709868 passed after the correction at commit f4e0784b759ca2b4eeb223e94bcf7af19072f04b. Added further regression fixtures for a valid five-day extension, invalid six-day extension and the exact 48-hour notification boundary; exact-head run 52160737899 was in progress at the time of this entry.
