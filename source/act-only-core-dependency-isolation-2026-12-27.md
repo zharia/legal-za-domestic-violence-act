@@ -38,3 +38,13 @@ The first core import-isolation attempt failed after a successful Lean build bec
 2. Audit the source transcription and all old module imports; quarantine external material rather than treating it as DVA semantics.
 3. Migrate DVA-grounded provision models into the Act-only dependency graph, retaining external cross-references only as opaque symbols.
 4. Complete provision-level source-to-Lean traceability and regression coverage for every Act paragraph and amendment.
+
+
+## Active build and CI boundary — 27 December 2026
+
+The active Lake workspace has now removed the legacy lean_lib DomesticViolence declaration. The default build therefore targets the dedicated DVAActOnly library, DomesticViolenceActCore and the executable inventory; it no longer compiles the mixed-scope legacy DomesticViolence library as part of the formalisation build. The proof-hole scan in .github/workflows/lean.yml now scans DVAActOnly, DomesticViolenceActCore.lean, DVAActOnly.lean and Main.lean, rather than treating the quarantined legacy DomesticViolence tree as the active deliverable.
+
+- lakefile change: 1c2c286bdf84512213db667c0e454cad3fbf73b7.
+- CI proof-hole scan change: 765a236da82868ca523edd6778c29505956f9019.
+- The core import boundary at 232fe9b4badb7e1c4fb9cd46b52eecfc8fdf4eec passed exact-head run 52159418352.
+- The first build after removing the legacy library and narrowing the proof-hole scan is under exact-head verification; runs 52159805215 and 52159810070 were in progress/completed at this update. The latter's result must be inspected before acceptance.
