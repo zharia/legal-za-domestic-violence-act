@@ -4630,6 +4630,8 @@ inductive Regulation34WitnessAllowanceClaimant where
 structure Regulation34WitnessAllowanceEvent where
   caseIdentity : Nat
   proceedingIdentity : Nat
+  /-- Stable calendar-date key for the witness attendance to which the tariff applies. -/
+  attendanceDateIdentity : Nat
   proceedingIsCivilMatter : Prop
   witnessIdentity : Nat
   claimantIdentity : Nat
@@ -4647,6 +4649,7 @@ def Regulation34WitnessAllowanceCompliant
     (event : Regulation34WitnessAllowanceEvent) : Prop :=
   0 < event.caseIdentity ∧
   0 < event.proceedingIdentity ∧
+  0 < event.attendanceDateIdentity ∧
   event.proceedingIsCivilMatter ∧
   0 < event.witnessIdentity ∧
   0 < event.claimantIdentity ∧
@@ -4677,6 +4680,8 @@ remains current. -/
 structure Regulation34WitnessAllowanceSourceEvidence where
   caseIdentity : Nat
   proceedingIdentity : Nat
+  /-- Date key carried by the source record's tariff-effective-date assessment. -/
+  attendanceDateIdentity : Nat
   witnessIdentity : Nat
   claimantIdentity : Nat
   tariffInstrumentIdentity : Nat
@@ -4698,6 +4703,8 @@ def Regulation34WitnessAllowanceSourceEvidenceLinked
   source.caseIdentity = event.caseIdentity ∧
   0 < source.proceedingIdentity ∧
   source.proceedingIdentity = event.proceedingIdentity ∧
+  0 < source.attendanceDateIdentity ∧
+  source.attendanceDateIdentity = event.attendanceDateIdentity ∧
   0 < source.witnessIdentity ∧
   source.witnessIdentity = event.witnessIdentity ∧
   0 < source.claimantIdentity ∧
