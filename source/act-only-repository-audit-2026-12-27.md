@@ -1,0 +1,54 @@
+# Act-only repository audit — 27 December 2026
+
+**Purpose:** establish the first concrete repository-cleanup and formalisation baseline under the binding user scope.  
+**Legal corpus:** only the enacted Domestic Violence Act 116 of 1998 and provisions of amending Acts that amend that Act.  
+**Branch:** main.  
+**Latest observed repository commit:** `72b0063a57b44c18555d7c406af9331070cddf26` (close-relationship assessment identity correction).  
+**Status:** initial static audit; not yet a complete import-closure audit and not a claim that legacy material has been removed.
+
+## 1. Governing rule
+
+No regulation, form, directive, tariff, determination, National Instruction, other statute, case, policy, manual, FAQ, commentary, or inferred proposition is part of the DVA formalisation. An express DVA cross-reference to another enactment or instrument may be represented only as an uninterpreted external symbol where necessary to preserve the DVA wording. The referenced material itself must not be formalised.
+
+## 2. Confirmed scope contamination
+
+The live root aggregate `DomesticViolence.lean` imports the following modules which are not, as modules, Act-only deliverables:
+
+- `DomesticViolence.Regulations` and `DomesticViolence.RegulationSemantics`: Domestic Violence Regulations 2022 and later regulation content.
+- `DomesticViolence.Instruments`, `DomesticViolence.DelegatedInstrumentRegister`, `DomesticViolence.RegulationRegister`: delegated-instrument registers.
+- `DomesticViolence.NationalInstruction`, `DomesticViolence.NationalInstructionFrontMatter`, `DomesticViolence.NationalInstructionAudit`: SAPS National Instruction material.
+- `DomesticViolence.PrescribedFormRegister`, `DomesticViolence.FormSchemas`, `DomesticViolence.Form6CurrentVersion`: prescribed-form content.
+- `DomesticViolence.ClerkDirectives` and `DomesticViolence.DepartmentalDirectives`: directive content beyond the Act's own enabling provisions.
+- `DomesticViolence.BailSafeguards` and `DomesticViolence.BailDisclosure`: Constitution/Criminal Procedure Act material.
+- `DomesticViolence.Sanctions` is mixed: it contains DVA s 17/s 19A-related material, but also regulation-offence penalties, delegated weapon-value material and other non-Act content. It must be split provision-by-provision; do not discard DVA-grounded semantics merely because the module is mixed.
+
+The executable entry point `Main.lean` imports the broad aggregate and `DomesticViolence.Verification`, and currently prints external-statute, regulation, form, directive, National Instruction and tariff inventories as though they were part of the project deliverable. Those output claims must be replaced by an Act-only inventory once the Act-only import closure is established.
+
+## 3. Confirmed mixed or cross-reference-sensitive areas
+
+- `DomesticViolence.Definitions` contains DVA definitions whose wording refers to external Acts (for example, older-person, health-care personnel, court, clerk, sheriff, peace-officer and SAPS-member qualifications). Keep only the DVA's own stated qualification and preserve external references as opaque predicates. Do not import or encode the referenced Acts' definitions.
+- `DomesticViolence.WholeAct` includes an Act-component register and DVA-anchored rules, but its imports and some catalogue entries require a row-by-row source audit. A DVA provision that itself requires the making or issuing of regulations/directives remains in scope only as the DVA's own duty, power, condition or reporting rule; the contents of those instruments do not.
+- `DomesticViolence.Schedule` is within the DVA text. Formalise the Schedule's own amendment instructions as enacted DVA text, but do not formalise the resulting contents of the other amended Acts.
+- `DomesticViolence.TransitionAndCommencement` may represent the DVA's own repeal, savings and commencement wording. It must not formalise the predecessor Act's substantive law or use non-permitted commencement proclamations to supply dates.
+- `source/section-1-third-party-remedy-and-concurrent-application.md` currently describes the Protection from Harassment Act condition. That condition may remain only as an uninterpreted external-law input because DVA s 1(2)(a) itself refers to it. Its substantive definition and remedy are not DVA content.
+- The primary-source manifest lists commencement proclamations and delegated instruments. Under the present mandate, proclamations and delegated instruments are not permitted substantive sources. Where the amending Act's own commencement provision does not establish an effective date without an external proclamation, mark that date unresolved rather than importing the proclamation.
+
+## 4. Immediate cleanup and formalisation sequence
+
+1. **C0 — isolate the Act-only build path.** Determine the minimal import closure for the principal Act model and tests. Remove external-only modules from that closure. Split mixed modules rather than deleting DVA-grounded semantics.
+2. **C1 — repair the whole-Act inventory.** Every catalogue row must map to an exact DVA section/subsection/paragraph or Schedule entry. Remove or quarantine rows whose substance is from another instrument or enactment. Retain Act provisions that merely delegate or cross-reference, without formalising the external content.
+3. **A1 — permitted-text corpus.** Reconcile the original Act and each amending Act only for provisions that alter Act 116. Do not use a consolidated secondary text or external proclamation as a source of a DVA proposition. Record unresolved effective dates where the permitted texts do not establish them.
+4. **A2 — amendment/version map.** Preserve the text deltas and commencement rules stated in the principal/amending Acts. Do not treat proclamation dates as established under this scope.
+5. **B — provision-level semantics.** After C0/C1 and the source baseline, resume the next genuinely incomplete DVA provision in statutory order, with positive, negative and boundary regressions.
+6. Update the README, checklist, progress ledger, traceability and unresolved-issues register after each coherent increment. Exact-head CI is required before acceptance.
+
+## 5. Acceptance conditions for this audit
+
+This initial audit is **Partial**. It establishes confirmed out-of-scope imports and the first cleanup sequence. It does not yet:
+- enumerate every transitive import or every declaration that depends on external material;
+- establish a compiling Act-only root module;
+- remove or quarantine legacy modules from the executable build and completion denominator;
+- complete the provision-by-provision DVA source reconciliation; or
+- establish exact-head CI for an Act-only build.
+
+No legacy external-law implementation is counted as DVA progress. Historical records are retained as history but must be visibly labelled as excluded from the Act-only completion denominator.
