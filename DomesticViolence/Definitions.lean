@@ -1733,6 +1733,55 @@ def ThirdPartyActorOutsiderDefinitionLinked
   link.actorAssessment.Qualifies ∧
   DomesticRelationshipOutsiderEstablished link.outsiderEvidence
 
+
+/-! ## Section 1(2)(a): preserved Protection from Harassment Act remedy
+
+The DVA's preserved remedy is available only against a person who satisfies
+the section 1 third-party actor definition. Consume the canonical,
+six-route, identity-linked definition contract rather than a free-standing
+qualification proposition. The Protection from Harassment Act merits test
+remains an explicit external-law input. -/
+
+structure Section1ThirdPartyHarassmentRemedyFacts where
+  complainant : Person
+  thirdPartyActor : Person
+  actorDefinitionLink : ThirdPartyActorOutsiderDefinitionLink
+  conductWouldBeDomesticViolenceIfCommittedByRespondent : Prop
+  conductConstitutesHarassmentUnderProtectionFromHarassmentAct : Prop
+
+def Section1ThirdPartyHarassmentRemedyAvailable
+    (f : Section1ThirdPartyHarassmentRemedyFacts) : Prop :=
+  ThirdPartyActorOutsiderDefinitionLinked f.actorDefinitionLink ∧
+  f.actorDefinitionLink.complainantIdentity = f.complainant ∧
+  f.actorDefinitionLink.actorAssessment.actor = f.thirdPartyActor ∧
+  f.conductWouldBeDomesticViolenceIfCommittedByRespondent ∧
+  f.conductConstitutesHarassmentUnderProtectionFromHarassmentAct
+
+theorem section1_2a_remedy_requires_qualifying_third_party_actor
+    (f : Section1ThirdPartyHarassmentRemedyFacts)
+    (h : Section1ThirdPartyHarassmentRemedyAvailable f) :
+    ThirdPartyActorOutsiderDefinitionLinked f.actorDefinitionLink := h.1
+
+theorem section1_2a_remedy_requires_same_complainant
+    (f : Section1ThirdPartyHarassmentRemedyFacts)
+    (h : Section1ThirdPartyHarassmentRemedyAvailable f) :
+    f.actorDefinitionLink.complainantIdentity = f.complainant := h.2.1
+
+theorem section1_2a_remedy_requires_same_third_party_actor
+    (f : Section1ThirdPartyHarassmentRemedyFacts)
+    (h : Section1ThirdPartyHarassmentRemedyAvailable f) :
+    f.actorDefinitionLink.actorAssessment.actor = f.thirdPartyActor := h.2.2.1
+
+theorem section1_2a_remedy_requires_counterfactual_domestic_violence
+    (f : Section1ThirdPartyHarassmentRemedyFacts)
+    (h : Section1ThirdPartyHarassmentRemedyAvailable f) :
+    f.conductWouldBeDomesticViolenceIfCommittedByRespondent := h.2.2.2.1
+
+theorem section1_2a_remedy_requires_harassment_under_external_act
+    (f : Section1ThirdPartyHarassmentRemedyFacts)
+    (h : Section1ThirdPartyHarassmentRemedyAvailable f) :
+    f.conductConstitutesHarassmentUnderProtectionFromHarassmentAct := h.2.2.2.2
+
 /-- The attribution model is likewise tied to the same actor/complainant
 pair; conspiracy/procurement/use and commission/aiding remain disjunctions
 inside RespondentAttributed. -/
