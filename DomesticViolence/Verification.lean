@@ -1591,6 +1591,8 @@ example : DomesticRelationshipEstablished {
       durationCriterionConsidered := False
       contactFrequencyCriterionConsidered := False
       intimacyCriterionConsidered := False
+      assessedComplainantIdentity := some 1
+      assessedOtherPersonIdentity := some 2
       courtDeterminesRelationshipClose := True }
     sharedOrFormerlySharedResidence := True } := by
   simp [DomesticRelationshipEstablished,
@@ -1636,6 +1638,8 @@ example : ¬ DomesticRelationshipEstablished {
       durationCriterionConsidered := False
       contactFrequencyCriterionConsidered := False
       intimacyCriterionConsidered := False
+      assessedComplainantIdentity := some 1
+      assessedOtherPersonIdentity := some 2
       courtDeterminesRelationshipClose := True }
     sharedOrFormerlySharedResidence := False } := by
   simp [DomesticRelationshipEstablished,
@@ -3312,6 +3316,8 @@ example :
             durationCriterionConsidered := False
             contactFrequencyCriterionConsidered := False
             intimacyCriterionConsidered := False
+            assessedComplainantIdentity := some 11
+            assessedOtherPersonIdentity := some 22
             courtDeterminesRelationshipClose := True }
           sharedOrFormerlySharedResidence := True }
         residenceEvidence := some {
@@ -3348,6 +3354,8 @@ example :
             durationCriterionConsidered := False
             contactFrequencyCriterionConsidered := False
             intimacyCriterionConsidered := False
+            assessedComplainantIdentity := some 11
+            assessedOtherPersonIdentity := some 22
             courtDeterminesRelationshipClose := True }
           sharedOrFormerlySharedResidence := True }
         residenceEvidence := none
@@ -18115,6 +18123,8 @@ example :
             durationCriterionConsidered := True
             contactFrequencyCriterionConsidered := True
             intimacyCriterionConsidered := True
+            assessedComplainantIdentity := some 1
+            assessedOtherPersonIdentity := some 2
             courtDeterminesRelationshipClose := True }
         sharedOrFormerSharedResidence := True }
     DomesticRelationshipCloseBasisSupported relationship route := by
@@ -27721,6 +27731,8 @@ example :
             durationCriterionConsidered := True
             contactFrequencyCriterionConsidered := True
             intimacyCriterionConsidered := True
+            assessedComplainantIdentity := some 1
+            assessedOtherPersonIdentity := some 2
             courtDeterminesRelationshipClose := True } } := by
   simp [IsRelatedPersonByStatutoryDefinition,
     CloseRelationshipJudicialAssessment.Valid,
@@ -27753,6 +27765,8 @@ example :
             durationCriterionConsidered := False
             contactFrequencyCriterionConsidered := False
             intimacyCriterionConsidered := False
+            assessedComplainantIdentity := some 1
+            assessedOtherPersonIdentity := some 2
             courtDeterminesRelationshipClose := True } } := by
   simp [IsRelatedPersonByStatutoryDefinition,
     CloseRelationshipJudicialAssessment.Valid,
@@ -34333,6 +34347,8 @@ example : Section7RelatedPersonAddressProtectionDefinitionLinkedCompliant
               durationCriterionConsidered := True
               contactFrequencyCriterionConsidered := True
               intimacyCriterionConsidered := True
+              assessedComplainantIdentity := some 10
+              assessedOtherPersonIdentity := some 40
               courtDeterminesRelationshipClose := True } } } := by
   simp [Section7RelatedPersonAddressProtectionDefinitionLinkedCompliant,
     Section7AddressProtectionDefinitionLinkedCompliant,
@@ -34532,6 +34548,8 @@ example : Section9RelatedPersonSeizureDefinitionLinkedCompliant
               durationCriterionConsidered := True
               contactFrequencyCriterionConsidered := True
               intimacyCriterionConsidered := True
+              assessedComplainantIdentity := some 10
+              assessedOtherPersonIdentity := some 40
               courtDeterminesRelationshipClose := True } }
       relatedPersonBestInterestsGroundAsserted := False
       relatedPersonBestInterestsEvidence := none } := by
