@@ -5119,11 +5119,21 @@ def Regulation35LegalAidContributionSourceEvidenceLinked
   source.authenticityAssessmentRecorded ∧
   source.effectiveForContributionPeriod
 
-/-- Legal Aid Regulation 33 distinguishes discretionary termination
-grounds from mandatory withdrawal grounds in civil matters. Subregulation
-(7) requires withdrawal when one of its four specified civil-benefit,
-proportionality or abuse-of-process grounds is present. Termination for
-policy or resource reasons carries a no-prejudice safeguard. -/
+/-- Reasons recognised by Legal Aid Regulation 33(3) for practitioner
+withdrawal or termination. The final constructor preserves the regulation's
+open-ended "may include" wording without treating the list as exhaustive. -/
+inductive Regulation35PractitionerExitReason where
+  | ethicalReason
+  | ceasesToPractise
+  | ceasesToBeAccredited
+  | illHealthOrOtherImpossibility
+  | failsToProceed
+  | otherSpecifiedReason
+  deriving DecidableEq, Repr
+
+/-- Legal Aid Regulation 33 distinguishes discretionary recipient-conduct
+termination, practitioner-mandate termination, policy/resource termination,
+and mandatory civil withdrawal. -/
 structure Regulation35LegalAidTerminationAssessment where
   caseIdentity : Nat
   applicantIdentity : Nat
@@ -5137,12 +5147,20 @@ structure Regulation35LegalAidTerminationAssessment where
   ceasesToQualifyUnderMeansTest : Prop
   failsToAppearWithoutGoodReasonAndWarrantIssued : Prop
   unreasonablyRefusesSettlement : Prop
+  failsToPayContributionTimeously : Prop
+  unreasonablyTerminatesPractitionerMandateWithoutGoodReason : Prop
+  makesPractitionerMandateImpossible : Prop
+  otherRecipientConductGroundForTermination : Prop
+  recipientGivesJustCauseForPractitionerMandateTermination : Prop
   terminatedDueToPolicyOrResources : Prop
   recipientNotPrejudicedByPolicyOrResourceTermination : Prop
   practitionerMandateWithdrawnOrTerminated : Prop
   practitionerExitReasonRecorded : Prop
+  practitionerExitReason : Option Regulation35PractitionerExitReason
   replacementPractitionerAppointed : Prop
   recipientContinuesToComply : Prop
+  furtherPractitionerAppointedAfterRecipientTermination : Prop
+  terminationFactsConsideredBeforeFurtherAppointment : Prop
 
 def Regulation35LegalAidTerminationAssessmentCompliant
     (assessment : Regulation35LegalAidTerminationAssessment) : Prop :=
@@ -5160,10 +5178,16 @@ def Regulation35LegalAidTerminationAssessmentCompliant
     (assessment.legalAidTerminated ∧
      assessment.recipientNotPrejudicedByPolicyOrResourceTermination)) ∧
   (assessment.practitionerMandateWithdrawnOrTerminated →
-    assessment.practitionerExitReasonRecorded) ∧
+    (assessment.practitionerExitReasonRecorded ∧
+     assessment.practitionerExitReason.isSome)) ∧
+  (¬ assessment.practitionerMandateWithdrawnOrTerminated →
+    assessment.practitionerExitReason = none) ∧
   (assessment.replacementPractitionerAppointed →
     (assessment.practitionerMandateWithdrawnOrTerminated ∧
-     assessment.recipientContinuesToComply))
+     assessment.recipientContinuesToComply)) ∧
+  (assessment.furtherPractitionerAppointedAfterRecipientTermination →
+    (assessment.legalAidTerminated ∧
+     assessment.terminationFactsConsideredBeforeFurtherAppointment))
 
 def Regulation35LegalAidTerminationAssessmentLinked
     (application : Regulation35LegalAidApplication)
