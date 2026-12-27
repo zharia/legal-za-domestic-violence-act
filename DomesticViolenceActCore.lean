@@ -19,6 +19,7 @@ import DVAActOnly.ControllingBehaviour
 import DVAActOnly.ChildExposure
 import DVAActOnly.UnauthorisedEntry
 import DVAActOnly.ResidualConduct
+import DVAActOnly.Weapon
 import DVAActOnly.AmendmentChronology
 import DVAActOnly.Schedule
 import DVAActOnly.Coverage
@@ -94,6 +95,14 @@ theorem act_only_core_s1_third_party_actor_participation_inventory :
 theorem act_only_core_s1_respondent_route_inventory :
     dvaSection1RespondentRoutes.length = 2 :=
   dva_s1_respondent_has_two_routes
+
+theorem act_only_core_s1_weapon_class_inventory :
+    dvaSection1WeaponClasses.length = 7 :=
+  dva_s1_weapon_has_seven_class_routes
+
+theorem act_only_core_s1_weapon_external_class_inventory :
+    dvaSection1FCAWeaponClasses.length = 6 :=
+  dva_s1_weapon_has_six_external_class_routes
 
 theorem act_only_core_s1_residual_behaviour_nature_inventory :
     dvaSection1ResidualBehaviourNatures.length = 6 :=
