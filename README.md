@@ -2473,3 +2473,6 @@ Regulation 34 witness-allowance evidence now binds the applicable section 51bis 
 
 
 Regulation 36 transitional source evidence now joins prior-act and provision identities into the underlying prior-act, repealed-instrument, replacement-instrument and assessment records. See the completion ledger for the regressions and remaining legal-judgement boundary. Exact-head CI pending.
+
+
+Regulation 35 contribution evidence now joins the Legal Aid Manual's contribution-period identity to the actual contribution event, with a regression against a mismatched period. Exact-head CI pending; see the completion ledger.
