@@ -25409,6 +25409,94 @@ example : Regulation35ChildMeansTestDecisionLinked
     regulation35ChildMeansTestDecisionGuardianMeans,
     regulation35ImportedRuleSourceFixture]
 
+def regulation35ChildDVAAidGround :
+    Regulation35ChildDomesticViolenceAidGround :=
+  { caseIdentity := 3500
+    applicantIdentity := 3502
+    childIdentity := 3502
+    domesticViolenceMatter := True
+    applicationConsidered := True
+    bestInterestsAssessmentRecorded := True
+    requiredToProtectBestInterests := True
+    substantialInjusticeAssessmentRecorded := True
+    substantialInjusticeWouldOtherwiseResult := True
+    legalAidGrantedUnderRegulation23_5 := True }
+
+example : Regulation35ChildDomesticViolenceAidGroundLinked
+    regulation35ValidCaseScope
+    regulation35ChildConsultationApplication
+    regulation35ChildDVAAidGround
+    regulation35ImportedRuleSourceFixture := by
+  simp [Regulation35ChildDomesticViolenceAidGroundLinked,
+    Regulation35ChildDomesticViolenceAidGroundCompliant,
+    Regulation35LegalAidApplicationLinked,
+    Regulation35CaseScopeCompliant, Regulation35PersonScopeCompliant,
+    Regulation35ImportedRuleSourceEvidenceCompliant,
+    regulation35ValidCaseScope, regulation35ComplainantPerson,
+    regulation35ChildWithDisabilityPerson,
+    regulation35ChildConsultationApplication,
+    regulation35ChildDVAAidGround,
+    regulation35ImportedRuleSourceFixture]
+
+/-- The child-specific domestic-violence route is permissive: an
+assessment may be completed and aid refused. -/
+example : Regulation35ChildDomesticViolenceAidGroundCompliant
+    { regulation35ChildDVAAidGround with
+      requiredToProtectBestInterests := False
+      substantialInjusticeWouldOtherwiseResult := False
+      legalAidGrantedUnderRegulation23_5 := False } := by
+  simp [Regulation35ChildDomesticViolenceAidGroundCompliant,
+    regulation35ChildDVAAidGround]
+
+/-- A grant under Regulation 23(5) requires both best-interests protection
+and substantial injustice; neither alone suffices. -/
+example : ¬ Regulation35ChildDomesticViolenceAidGroundCompliant
+    { regulation35ChildDVAAidGround with
+      substantialInjusticeWouldOtherwiseResult := False } := by
+  simp [Regulation35ChildDomesticViolenceAidGroundCompliant,
+    regulation35ChildDVAAidGround]
+
+example : ¬ Regulation35ChildDomesticViolenceAidGroundCompliant
+    { regulation35ChildDVAAidGround with
+      requiredToProtectBestInterests := False } := by
+  simp [Regulation35ChildDomesticViolenceAidGroundCompliant,
+    regulation35ChildDVAAidGround]
+
+/-- A Regulation 23(5) grant cannot be attached to a non-DVA matter. -/
+example : ¬ Regulation35ChildDomesticViolenceAidGroundCompliant
+    { regulation35ChildDVAAidGround with
+      domesticViolenceMatter := False } := by
+  simp [Regulation35ChildDomesticViolenceAidGroundCompliant,
+    regulation35ChildDVAAidGround]
+
+/-- The child means route must be explicitly reconciled to Regulation
+22(4), rather than inferred from a generic means-test entry. -/
+example : ¬ Regulation35ImportedRuleSourceEvidenceCompliant
+    { regulation35ImportedRuleSourceFixture with
+      regulation22_4Reconciled := False } := by
+  simp [Regulation35ImportedRuleSourceEvidenceCompliant,
+    regulation35ImportedRuleSourceFixture]
+
+example : ¬ Regulation35ImportedRuleSourceEvidenceCompliant
+    { regulation35ImportedRuleSourceFixture with
+      regulation22_4SourceLocator := "" } := by
+  simp [Regulation35ImportedRuleSourceEvidenceCompliant,
+    regulation35ImportedRuleSourceFixture]
+
+/-- The domestic-violence child grant route must be reconciled to the
+distinct Regulation 23(5) provision. -/
+example : ¬ Regulation35ImportedRuleSourceEvidenceCompliant
+    { regulation35ImportedRuleSourceFixture with
+      regulation23_5Reconciled := False } := by
+  simp [Regulation35ImportedRuleSourceEvidenceCompliant,
+    regulation35ImportedRuleSourceFixture]
+
+example : ¬ Regulation35ImportedRuleSourceEvidenceCompliant
+    { regulation35ImportedRuleSourceFixture with
+      regulation23_5SourceLocator := "" } := by
+  simp [Regulation35ImportedRuleSourceEvidenceCompliant,
+    regulation35ImportedRuleSourceFixture]
+
 /-- A parent/guardian-assisted route must identify the adult whose means
 are being substituted for the child's. -/
 example : ¬ Regulation35ChildMeansTestDecisionCompliant
