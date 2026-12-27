@@ -28,3 +28,8 @@ These tests address provenance linkage. They do not prove that an external syste
 ## Verification
 
 The change is committed directly to main. Exact-head CI is pending at the time of this audit entry. The required acceptance stages remain patch validation, proof-hole scan, pinned Lean build and executable model inventory.
+
+
+### Regulation 33 per-row register identity binding — 27 December 2026
+
+The source-evidence model now carries a separate parent-register identity for the notice register row and outcome register row, and conditionally for the related-order register row. Each must equal the stable register identity already established by the integrated entry. The related-order row's parent-register identity must be absent when no related order exists. Added negative regressions for a notice row, outcome row or related-order row imported from a different register despite otherwise matching notice/matter/clerk identities. This closes a provenance gap where the top-level register identity was correct but an individual source row could have originated from another register. Exact-head CI pending.
