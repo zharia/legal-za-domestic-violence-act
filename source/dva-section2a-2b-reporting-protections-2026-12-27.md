@@ -34,3 +34,8 @@ The module and core import initially failed at the executable inventory because 
 ## Section 2A report-procedure composition — 27 December 2026
 
 DVASection2AReportingProtectionProcedureLink now connects the section 2A functionary facts, the subsection 2A(2)(a) report-procedure facts and the protection facts by the same report identity and reporter identity. It equates the procedure's prescribed-form/reasons/manner/recipient/timing compliance with the protection record's statement that the report was made in terms of section 2A(2)(a). Positive and negative cases test this composition. Exact-head CI is pending.
+
+
+## Exact-head verification accepted
+
+Exact-head full CI [52164865994](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52164865994) passed at code head `1a4d2b618bffed7dc7725abb150aeec3a2ad2b27`, including the section 2A procedure/protection links and section 2B protection model.
