@@ -12,6 +12,7 @@ import DVAActOnly.Functionary
 import DVAActOnly.HealthCarePersonnel
 import DVAActOnly.IntegratedElectronicRepository
 import DVAActOnly.MedicalPractitioner
+import DVAActOnly.MemberOfSAPS
 import DVAActOnly.ElectronicCommunication
 import DVAActOnly.ElectronicIdentityNumber
 import DVAActOnly.ElectronicNetwork
