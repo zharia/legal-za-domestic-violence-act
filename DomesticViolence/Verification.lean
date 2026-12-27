@@ -24070,6 +24070,7 @@ def regulation35LegalAidContributionEvent :
     Regulation35LegalAidContributionEvent :=
   { caseIdentity := 3500
     applicantIdentity := 3501
+    contributionPeriodIdentity := 3512
     partialAidGranted := True
     contributionScheduleIdentity := some 3510
     manualContributionAmount := 500
@@ -24097,6 +24098,8 @@ def regulation35LegalAidContributionSource :
     Regulation35LegalAidContributionSourceEvidence :=
   { caseIdentity := 3500
     applicantIdentity := 3501
+    contributionPeriodIdentity := 3512
+    contributionPeriodIdentityInManual := 3512
     contributionScheduleIdentity := 3510
     contributionScheduleIdentityInManual := 3510
     manualInstrumentIdentity := 3511
@@ -24116,6 +24119,22 @@ example : Regulation35LegalAidContributionJoinCompliant
     regulation35LegalAidContributionJoin,
     regulation35PartialAidAssessment,
     regulation35LegalAidContributionEvent]
+
+ /-- The contribution schedule may be correct in general but still
+belong to a different accounting period. The manual evidence must identify
+the same period as the contribution event. -/
+example : ¬ Regulation35LegalAidContributionSourceEvidenceLinked
+    regulation35LegalAidContributionJoin
+    { regulation35LegalAidContributionSource with
+      contributionPeriodIdentityInManual := 3599 } := by
+  simp [Regulation35LegalAidContributionSourceEvidenceLinked,
+    Regulation35LegalAidContributionJoinCompliant,
+    Regulation35PartialLegalAidAssessmentCompliant,
+    Regulation35LegalAidContributionEventCompliant,
+    regulation35LegalAidContributionJoin,
+    regulation35PartialAidAssessment,
+    regulation35LegalAidContributionEvent,
+    regulation35LegalAidContributionSource]
 
 example : Regulation35LegalAidContributionSourceEvidenceLinked
     regulation35LegalAidContributionJoin
