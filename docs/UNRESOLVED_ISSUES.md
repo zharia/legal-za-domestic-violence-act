@@ -2112,3 +2112,10 @@ Form 38 field-level CI has not yet passed: runs `51937516473` and `51937810430` 
 The paragraph (a) remedy predicate previously accepted a bare actor-qualification proposition and did not bind it to the same actor and complainant recorded on the remedy facts. The remedy facts now carry ThirdPartyActorOutsiderDefinitionLink. Availability requires the canonical link, all six outsider-route exclusions, matching actor and complainant identities, the counterfactual DVA conduct condition, and the external PHA harassment condition. The PHA test remains an explicit external dependency.
 
 Regressions cover a positive linked remedy; absent link; wrong actor; wrong complainant; each of six missing outsider exclusions; absent counterfactual DVA condition; and absent PHA harassment condition. Code head 06b49e76a5020a424dc6aa95e825957652877b54. Exact-head full CI and executable model inventory remain pending, so acceptance is withheld until they pass. This does not close A5, A1/A2/A3, PHA versioning or independent legal review.
+
+
+## Resolved-in-code finding — section 1(2)(a)–(b) application composition — 27 December 2026
+
+The paragraph (a) remedy no longer accepts a bare third-party qualification Boolean; it consumes the six-route identity-linked third-party actor definition. Paragraph (b) no longer accepts a bare “paragraph (a) application qualifies” proposition; it consumes the actual paragraph (a) remedy facts and requires the DVA s 4 application to concern the same complainant and to be made simultaneously. The PHA harassment merits test remains external. Regression cases cover each statutory gateway and identity boundary.
+
+Latest code head: d70bcc009274d6ef2ee165bc6a89c6dd8c676338. Exact-head full CI run 52155708593 is queued. Run 52155153097 passed the full Lean build but failed during executable inventory in two existing Regulation 35 child-decision examples; those failures are outside the DVA s 1 increment and remain unresolved. Therefore this increment is not yet CI-accepted.
