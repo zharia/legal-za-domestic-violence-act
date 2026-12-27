@@ -12,7 +12,7 @@ Good-faith immunity requires all three: a report was made, it was made in terms 
 
 ## Section 2A(3)
 
-DVASection2AReportingProtectionLink binds the protection record to the same report identity and reporter identity as the section 2A functionary report. If the section 2A report was completed without delay, the linked protection record must identify that report as made and as made in terms of the DVA.
+DVASection2AReportingProtectionLink binds the protection record to the same report identity and reporter identity as the section 2A functionary report. The section 2A protection link now requires the same report identity, the same reporter identity and the section 2A reporting trigger. The immunity route additionally requires that the good-faith report is identified as the report under section 2A(2)(a). The separate procedure-linked protection record binds the prescribed-form, reasons, prescribed-manner and permitted-recipient facts to that same report and reporter. The identity-confidentiality route remains available to a functionary satisfying the section 2A trigger, subject to the interests-of-justice exception.
 
 ## Section 2B(3)
 
@@ -29,3 +29,8 @@ The protection module includes positive good-faith immunity, rejection of bad-fa
 ## Verification
 
 The module and core import initially failed at the executable inventory because concrete protection propositions needed explicit unfolding; the Lean library itself built. The regression proofs now unfold the protection predicates before computation. Exact-head workflow 52162180165 passed at commit 0f14770ca508716c904be2e4f3b497b7229d9e57. Additional same-report and same-reporter mismatch regressions are under exact-head workflow 52162218704. The preceding section 2A trigger and section 2B residual-route modules passed exact-head run 52161935992 (section 2A trigger) and 52161644783 (section 2B same-reporter composition).
+
+
+## Section 2A report-procedure composition — 27 December 2026
+
+DVASection2AReportingProtectionProcedureLink now connects the section 2A functionary facts, the subsection 2A(2)(a) report-procedure facts and the protection facts by the same report identity and reporter identity. It equates the procedure's prescribed-form/reasons/manner/recipient/timing compliance with the protection record's statement that the report was made in terms of section 2A(2)(a). Positive and negative cases test this composition. Exact-head CI is pending.
