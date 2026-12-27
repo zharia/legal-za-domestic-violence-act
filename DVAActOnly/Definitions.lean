@@ -208,4 +208,16 @@ def DVASection1RespondentAttributionQualifies
   | .respondent => actorIdentity = respondentIdentity
   | .thirdPartyActorUsedByRespondent qualification => qualification
 
+
+example : DVASection1RespondentAttributionQualifies 10 10 .respondent := by
+  decide
+
+example : DVASection1RespondentAttributionQualifies 10 99
+    (.thirdPartyActorUsedByRespondent True) := by
+  decide
+
+example : ¬ DVASection1RespondentAttributionQualifies 10 99
+    (.thirdPartyActorUsedByRespondent False) := by
+  decide
+
 end DomesticViolenceAct
