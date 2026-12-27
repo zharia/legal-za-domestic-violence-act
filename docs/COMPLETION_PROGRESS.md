@@ -9703,3 +9703,8 @@ Recent DVA work on main: section 1(2)(a)–(b) now composes the third-party acto
 
 Verification: full legacy verification at code head c7c1a4cfc8ce594af38ccd88b4673c3bc84294cd passed workflow 52157767061. Current Act-only core head 023856e469b5cad89837f538abffd9e6a64388fe passed workflow 52158046272, including full Lean build and executable model inventory. Remaining work includes provision-version reconciliation, source/commencement evidence and the outstanding A5/A1/A2/A3/B2 ledger items. Continue on main; no branches or PRs.
 
+
+
+## 27 December 2026 — sheriff definition cross-section mapping
+
+Corrected the section 1 textual-use inventory from coarse/incorrect labels to the exact use units: s 5(3)(a)(iii), s 6(5)(b) and s 13(1)(a). Verified that the s 5 interim-service and s 6 final-order service models already consume DvaServiceActorDefinitionLink, while s 13 uses Section13SheriffDefinitionLink. The sheriff qualification is conditional on selecting that actor branch; clerk and peace-officer alternatives remain distinct. Documentation/source-map correction only; no new legal qualification imported.
