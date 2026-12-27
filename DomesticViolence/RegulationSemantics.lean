@@ -5882,8 +5882,18 @@ structure Regulation35ChildDomesticViolenceAidGround where
   domesticViolenceMatter : Prop
   applicationConsidered : Prop
   bestInterestsAssessmentRecorded : Prop
+  bestInterestsAssessmentIdentity : Option Nat
+  bestInterestsAssessmentChildIdentity : Nat
+  bestInterestsAssessmentSourceLocator : String
+  bestInterestsAssessmentOriginRecorded : Prop
+  bestInterestsAssessmentAuthenticityAssessed : Prop
   requiredToProtectBestInterests : Prop
   substantialInjusticeAssessmentRecorded : Prop
+  substantialInjusticeAssessmentIdentity : Option Nat
+  substantialInjusticeAssessmentChildIdentity : Nat
+  substantialInjusticeAssessmentSourceLocator : String
+  substantialInjusticeAssessmentOriginRecorded : Prop
+  substantialInjusticeAssessmentAuthenticityAssessed : Prop
   substantialInjusticeWouldOtherwiseResult : Prop
   legalAidGrantedUnderRegulation23_5 : Prop
 
@@ -5895,7 +5905,21 @@ def Regulation35ChildDomesticViolenceAidGroundCompliant
   ground.domesticViolenceMatter ∧
   (ground.applicationConsidered →
     (ground.bestInterestsAssessmentRecorded ∧
-     ground.substantialInjusticeAssessmentRecorded)) ∧
+     (∃ bestInterestsIdentity,
+       ground.bestInterestsAssessmentIdentity = some bestInterestsIdentity ∧
+       0 < bestInterestsIdentity) ∧
+     ground.bestInterestsAssessmentChildIdentity = ground.childIdentity ∧
+     ground.bestInterestsAssessmentSourceLocator ≠ "" ∧
+     ground.bestInterestsAssessmentOriginRecorded ∧
+     ground.bestInterestsAssessmentAuthenticityAssessed ∧
+     ground.substantialInjusticeAssessmentRecorded ∧
+     (∃ injusticeIdentity,
+       ground.substantialInjusticeAssessmentIdentity = some injusticeIdentity ∧
+       0 < injusticeIdentity) ∧
+     ground.substantialInjusticeAssessmentChildIdentity = ground.childIdentity ∧
+     ground.substantialInjusticeAssessmentSourceLocator ≠ "" ∧
+     ground.substantialInjusticeAssessmentOriginRecorded ∧
+     ground.substantialInjusticeAssessmentAuthenticityAssessed)) ∧
   (ground.legalAidGrantedUnderRegulation23_5 →
     (ground.applicationConsidered ∧
      ground.requiredToProtectBestInterests ∧
