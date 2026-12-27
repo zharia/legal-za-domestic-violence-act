@@ -95,24 +95,22 @@ Before each continuation, inspect live `main`, the current Act-only checklist, t
 
 Do not begin a task unless it has an exact Act 116 anchor or is a cross-cutting control necessary solely to verify the faithful formalisation of Act 116. Do not ask the user to repeat this scope restriction.
 
-## 2. Core legal and modelling principles
+## 2. Act-only legal and modelling principles
 
-- Work from primary legal sources: Acts as assented/published, Government Gazettes, commencement proclamations, regulations, official directives, prescribed forms and authoritative parliamentary records. Prefer official government and Parliament repositories.
-- Record the exact instrument, provision, subsection/paragraph, Gazette number/date/page or official URL, publication date, commencement/effective date and version. Distinguish assent, publication, commencement, tabling, issuance and operational implementation.
-- Treat “not located” as bounded negative search evidence only. Record where and when the search was made. Never infer non-existence, non-commencement or legal effect solely from a missing search result.
-- Never invent the contents, approval, tabling, commencement or compliance status of an unavailable directive, report, form or proclamation. Preserve it as a blocker or explicit unknown.
-- Preserve the distinction between the principal Act, amending Acts, regulations, departmental directives, prosecutorial directives, SAPS National Instructions, court rules and external enactments. One instrument's compliance does not satisfy another instrument's duty.
-- Preserve statutory modality: duty (`must`), discretion/permission (`may`), prohibition (`must not`), entitlement, immunity, exception, condition, deeming rule and offence are not interchangeable.
-- Keep allegations distinct from findings; interim thresholds distinct from final-hearing thresholds; issue distinct from service/effectiveness; protection-order proceedings distinct from criminal proceedings; and statutory power distinct from proof that the power was exercised.
-- Open-textured standards (reasonable suspicion/belief, best interests, good cause, material interest, likelihood, necessity and just-and-equitable conclusions) must be attributed to the actor empowered by the relevant provision. Keep the decision itself distinct from evidence provenance or record quality. Do not turn an audit preference into an additional statutory element.
-- Do not encode a judicial, professional or factual conclusion as if Lean had discovered the underlying fact. Proposition-valued inputs are assumptions supplied to the model unless separately justified.
-- Keep statutory interpretation, formal abstraction and implementation choices explicit and separately reviewable. Do not invent numeric thresholds or closed factor lists where the law does not prescribe them.
-- External Acts remain versioned dependencies until their relevant provisions and effective intervals are verified. A register entry is not a formalised interface.
+- The only substantive legal sources are Act 116 of 1998 and provisions of amending Acts that amend Act 116. The DVA's Schedule is included.
+- Do not use regulations, forms, directives, tariffs, determinations, National Instructions, proclamations, other statutes, case law, manuals, policies, commentary or secondary sources to establish DVA propositions.
+- A reference in the DVA to an external enactment or instrument may be retained only as an uninterpreted external symbol where needed to represent the DVA's own words. Do not formalise the referenced source.
+- A DVA provision that directs an office to issue a directive or make regulations may be modelled as the DVA's own duty, power, trigger or reporting rule. The contents and operation of the resulting instrument are excluded.
+- Formalise only statutory actors, modalities, triggers, conditions, exceptions, discretions, procedures, offences, penalties, remedies, savings, repeals, Schedule entries and amendment effects stated in the permitted text.
+- Keep allegations distinct from findings and statutory powers distinct from their exercise. Do not add evidence, authentication, auditability, procedural or policy conditions absent from the permitted text.
+- If the permitted text does not establish an effective date, external definition, factual threshold or legal consequence, record it as unresolved or opaque. Do not fill the gap by inference.
+- Existing external-law code and green CI do not confer DVA status. Preserve history but remove such code from the Act-only import closure and completion denominator. Split mixed modules so DVA-grounded declarations survive without external material.
+- A successful Lean build establishes compilation only; acceptance also requires exact statutory traceability, positive/negative/boundary regressions and exact-head CI.
 
 ## 3. Required workflow for every task
 
 0. **Apply the mandatory repository-state preflight.** Resolve live main, read the controlling documents, inspect the existing code/source/consumer/test evidence, and reconcile statuses before selecting any task. The preflight above is compulsory and may not be replaced by conversation context or an old next-step note.
-1. **Select a checklist item.** Name its ID, exact statutory anchor, residual acceptance criterion and evidence that it remains open. Work in the prescribed execution order: primary sources/currency (A), operative semantics (B), delegated instruments (C), forms/data flows (D), external enactments (E), verification/release governance (F).
+1. **Select a checklist item.** Name its ID, exact statutory anchor, residual acceptance criterion and evidence that it remains open. Work in the prescribed execution order: Act-only import isolation; permitted-text source reconciliation; DVA provision semantics; traceability and verification. No delegated-instrument, forms or external-enactment work.
 2. **Inspect before editing.** Read the relevant official source, source note, Lean module, tests, ontology concepts, decisions and related documentation. Search for every occurrence of the affected concept and every downstream theorem/projection.
 3. **Establish the legal proposition.** Write down the exact actor, trigger, modality, conditions, exceptions, timing, consequence and source locator. Identify uncertainties and keep them explicit.
 4. **Implement the smallest coherent increment.** Prefer substantive typed structures, predicates, state transitions and explicit interfaces over descriptive strings or Boolean shortcuts. Do not create parallel duplicate concepts where an existing ontology type can be extended.
@@ -143,7 +141,7 @@ A green build proves only that the encoded program compiles and its configured c
 
 ## 5. Build, test and CI
 
-The pinned version is defined in `lean-toolchain`. Use:
+The pinned version is defined in `lean-toolchain`. Build and test the Act-only import closure; legacy external modules are not part of the DVA acceptance target. Use:
 
 ```sh
 make setup
