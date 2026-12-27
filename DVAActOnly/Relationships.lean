@@ -122,7 +122,9 @@ def DVASection1RelatedPersonEstablished
   f.familyMemberOfComplainant ∨
     f.memberOfComplainantHousehold ∨
     ∃ assessment, f.closeRelationshipAssessment = some assessment ∧
-      DVASection1CloseRelationshipAssessmentValid assessment
+      DVASection1CloseRelationshipAssessmentValid assessment ∧
+      DVASection1CloseRelationshipAssessmentConcernsParties assessment
+        f.complainantIdentity f.relatedPersonIdentity
 
 theorem dva_s1_related_person_has_three_routes
     (f : DVASection1RelatedPersonEvidence)
@@ -130,7 +132,9 @@ theorem dva_s1_related_person_has_three_routes
     f.familyMemberOfComplainant ∨
       f.memberOfComplainantHousehold ∨
       (∃ assessment, f.closeRelationshipAssessment = some assessment ∧
-        DVASection1CloseRelationshipAssessmentValid assessment) :=
+        DVASection1CloseRelationshipAssessmentValid assessment ∧
+        DVASection1CloseRelationshipAssessmentConcernsParties assessment
+          f.complainantIdentity f.relatedPersonIdentity) :=
   h
 
 theorem dva_s1_related_person_close_route_does_not_require_shared_residence
@@ -139,7 +143,9 @@ theorem dva_s1_related_person_close_route_does_not_require_shared_residence
     (hNoFamily : ¬ f.familyMemberOfComplainant)
     (hNoHousehold : ¬ f.memberOfComplainantHousehold) :
     ∃ assessment, f.closeRelationshipAssessment = some assessment ∧
-      DVASection1CloseRelationshipAssessmentValid assessment := by
+      DVASection1CloseRelationshipAssessmentValid assessment ∧
+      DVASection1CloseRelationshipAssessmentConcernsParties assessment
+        f.complainantIdentity f.relatedPersonIdentity := by
   rcases h with hFamily | hHousehold | hClose
   · exact False.elim (hNoFamily hFamily)
   · exact False.elim (hNoHousehold hHousehold)
@@ -178,5 +184,68 @@ example : DVASection1RelatedPersonEstablished
       memberOfComplainantHousehold := True
       closeRelationshipAssessment := none } := by
   decide
+
+
+example : DVASection1DomesticRelationshipEstablished
+    { complainantIdentity := 1
+      respondentIdentity := 2
+      route := .closeRelationshipAndSharedResidence
+      marriedUnderLawCustomOrReligion := False
+      cohabitedInNatureOfMarriage := False
+      parentOrHadParentalResponsibility := False
+      familyRelatedByConsanguinityAffinityOrAdoption := False
+      engagedDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
+      closeRelationshipAssessment := some {
+        complainantIdentity := 1
+        respondentIdentity := 2
+        trustFactorConsidered := True
+        dependenceFactorConsidered := True
+        commitmentFactorConsidered := True
+        durationFactorConsidered := True
+        frequencyOfContactFactorConsidered := True
+        intimacyFactorConsidered := True
+        courtDeterminesCloseRelationship := True }
+      sharedOrFormerlySharedResidence := True } := by
+  decide
+
+example : ¬ DVASection1DomesticRelationshipEstablished
+    { complainantIdentity := 1
+      respondentIdentity := 2
+      route := .closeRelationshipAndSharedResidence
+      marriedUnderLawCustomOrReligion := False
+      cohabitedInNatureOfMarriage := False
+      parentOrHadParentalResponsibility := False
+      familyRelatedByConsanguinityAffinityOrAdoption := False
+      engagedDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
+      closeRelationshipAssessment := some {
+        complainantIdentity := 9
+        respondentIdentity := 2
+        trustFactorConsidered := True
+        dependenceFactorConsidered := True
+        commitmentFactorConsidered := True
+        durationFactorConsidered := True
+        frequencyOfContactFactorConsidered := True
+        intimacyFactorConsidered := True
+        courtDeterminesCloseRelationship := True }
+      sharedOrFormerlySharedResidence := True } := by
+  decide
+
+example : DVASection1RelatedPersonEstablished
+    { complainantIdentity := 1
+      relatedPersonIdentity := 2
+      familyMemberOfComplainant := False
+      memberOfComplainantHousehold := False
+      closeRelationshipAssessment := some {
+        complainantIdentity := 1
+        respondentIdentity := 2
+        trustFactorConsidered := True
+        dependenceFactorConsidered := True
+        commitmentFactorConsidered := True
+        durationFactorConsidered := True
+        frequencyOfContactFactorConsidered := True
+        intimacyFactorConsidered := True
+        courtDeterminesCloseRelationship := True } } := by
+  decide
+
 
 end DomesticViolenceAct
