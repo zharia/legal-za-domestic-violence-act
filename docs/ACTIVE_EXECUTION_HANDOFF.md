@@ -20,13 +20,9 @@ Coercive behaviour is represented by its two enacted alternatives: compelled abs
 
 ## Current active work
 
-Section 1(1) respondent/third-party actor definitions are accepted at exact-head CI [52175049149](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52175049149). The section 1(1) weapon definition is accepted at exact-head CI [52175429146](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52175429146), with the Firearms Control Act s 1 reference opaque and the DVA residual-object likelihood test preserved as grievous bodily harm OR dangerous wound.
+Section 1(2)(a)–(c) is now formalised in the Act-only core. Exact-head full CI passed for paragraph (c) at [52176561511](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52176561511) and for paragraphs (a)–(b) at [52176677591](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52176677591). The external Protection from Harassment Act classification remains opaque; no external content or remedy merits are modelled.
 
-Section 1(2)(c) personal attribution is accepted at exact-head CI [52176561511](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52176561511). It is a separate typed consequence and requires the same respondent, complainant and actor, the respondent's DVA relationship gateway and the specific "used" route.
-
-The current active increment is section 1(2)(a)–(b). Paragraph (a) models only the DVA's non-preclusion rule and keeps the external harassment qualification opaque. Paragraph (b) models the DVA's simultaneous application rule, binding the same complainant/actor, the section 4 application and the paragraph (a) relief application. Core integration and exact-head full CI are pending.
-
-After s 1(2)(a)–(b), audit the final "this Act includes the regulations" definition only as the DVA's literal cross-reference, without importing or formalising regulations. Then proceed through the remaining DVA provisions and amendment effects in statutory order. Do not add any external legal content.
+The section 1(1) respondent/third-party actor definitions and weapon definition are also accepted. The current next task is the final “this Act includes the regulations” definition. Record only the DVA's literal inclusion reference as an opaque symbol; do not import or formalise any regulations. Then continue the remaining section 1 definitions that are not yet faithfully represented in the Act-only core, beginning with the earliest outstanding defined term in statutory order.
 
 > **HISTORICAL HANDOFF SNAPSHOTS BELOW — SUPERSEDED.** These records preserve prior work and decisions. They may contain obsolete scope statements, stale code heads, old CI statuses, or references to external legislation, regulations, directives, National Instructions, Legal Aid, case law, forms or manuals. None of that material is current DVA scope or an active task. Do not resume or count it. Where an older statement conflicts with the binding project boundary and active build status above, this current handoff, `docs/DVA_SCOPE_MANDATE.md` and `AGENTS.md` control.
 
