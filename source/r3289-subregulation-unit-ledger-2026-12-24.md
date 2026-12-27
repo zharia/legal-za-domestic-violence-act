@@ -827,3 +827,8 @@ The Form 38 requested-relief model, its conditional variation-terms requirement,
 ### Regulation 28 sentencing correction — exact-head verification
 
 The corrected one-way conviction gateway and no-mandatory-sentence regression passed at `40155e6def5e8cdb86a755f90d718b7e2e932633`, run [52128353494](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52128353494); the added conviction-without-sanction positive case passed at `9d6100f5d5065ee40ab60d9c47ada4c075e52102`, run [52128433075](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52128433075). The over-strong biconditional is superseded; current semantics do not require a sentence merely because a conviction occurred.
+
+
+### Regulation 31 party-specific delivery-mode provenance — 27 December 2026
+
+`Regulation31NoticeSourceEvidence` now records separate typed delivery modes for the complainant's and respondent's Form 39 forwarding events. The source-evidence predicate requires each recorded mode to equal the corresponding party-specific `Regulation31PartyForwarding.deliveryMode` in the integrated Regulation 30–31 workflow. Added negative regressions rejecting a source record that substitutes electronic delivery for the complainant's in-person event, or in-person delivery for the respondent's electronic event. The positive fixture uses mixed modes and continues to require distinct forwarding record identities, while correctly permitting reuse of the same underlying Form 39 digital artifact for both deliveries. This strengthens traceability without imposing an unsupported requirement that each recipient receive a separately generated document artifact. Exact-head CI pending.
