@@ -52,3 +52,15 @@ The section 1 functionary evidence now enumerates the six DVA-defined classes an
 ## Section 2A(2)(a) recipient and report-procedure detail
 
 DVASection2AReportRecipient is restricted to the two recipients stated by s 2A(2)(a)(ii): a social worker or a member of SAPS. DVASection2AReportProcedureFacts binds report identity and reporter identity to the functionary report and requires the prescribed form, reasons for belief/suspicion, prescribed manner and submission without delay. The actual prescribed form/manner remain opaque; no form or regulation is imported. DVASection2AFullCompliance composes the same-report/same-reporter link, the functionary trigger, the report-without-delay and risk-assessment duties, and the report-procedure conditions. Positive and negative fixtures cover both recipient classes, missing form/reasons, and mismatched report identity. Exact-head CI is pending after replacing the full-compliance fixture simplification with explicit computation.
+
+
+
+## Section 2A(2)(a) report procedure completed — 27 December 2026
+
+The reporting procedure now has a separate, report-identified record. The permitted recipients are a social worker or a member of SAPS; the type has exactly those two constructors. The procedure requires a report in the prescribed form, reasons for the belief or suspicion to be set out, submission in the prescribed manner, and submission without delay. The existing functionary facts separately require completion without delay. The prescribed form and manner are intentionally opaque because the DVA points to them but their external details are not part of this Act-only formalisation.
+
+DVASection2AFullCompliance binds the procedure record to the same report and reporter as the section 2A functionary facts. Where the section 2A trigger applies, it composes the report-without-delay and risk-assessment duties with the subsection 2A(2)(a) procedure. Positive cases cover both permitted recipient routes; negative cases cover missing prescribed form, missing reasons and report-identity mismatch. The core and executable inventories record two recipient routes.
+
+Section 2A(3) protection has also been tightened: the functionary protection link requires the same report and reporter and the section 2A trigger; immunity requires a good-faith report identified as the report under subsection 2A(2)(a). A separate protection/procedure link binds the prescribed-form/manner report record to that same report and reporter.
+
+Exact-head CI for the latest Section2A procedure/protection refinements remains queued or in progress. Earlier failures identified missing unfolding of Prop-valued predicates in the positive full-compliance and protection fixtures; corrections are committed. No whole-core acceptance is claimed yet.
