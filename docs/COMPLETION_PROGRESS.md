@@ -10247,3 +10247,8 @@ The Act-only model continues to require a DVA child (under 18), intentional caus
 ## DVA section 1(1) functionary — integrated, verification pending — 28 December 2026
 
 Added `DVAActOnly/Functionary.lean`, integrated into the core and executable. It preserves the six named paragraph (a) classes and the paragraph (b) additional person designated under s 2A(1). The detailed evidence model reuses the DVA educator and s 2A(1) models, preserves the two separate health-care-personnel conditions (external definition plus DVA s 18B directive designation), and requires both public-health official status and employment. External classifications remain opaque. The older s 2A reporting consumer still accepts generic legacy evidence; replacing that input with the detailed model remains outstanding. Exact-head CI is pending.
+
+
+## DVA section 1(1) functionary — integrated, consumer-linked and CI-accepted — 28 December 2026
+
+The seven-route detailed model is integrated into the Act-only core. The DVA s 2A reporting trigger, s 2B failure composition and reporting-protection composition now consume the detailed evidence type instead of the older generic route type. Each binds the functionary person identity to the reporter identity; a negative mismatch regression is included. The DVA's own educator and s 2A(1) designation models are reused. Health-care personnel requires both the opaque external classification and the DVA s 18B directive-designation condition. Exact-head full CI [52185898417](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52185898417) passed at `dc277f6c888d32621527b1fddf24ba3bb68bc57f`.
