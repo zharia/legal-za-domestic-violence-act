@@ -2047,6 +2047,7 @@ structure Regulation25Form33Content where
   identifiesCourtAndDateOfProtectionOrder : Prop
   statesWarrantAuthorisedUnderSection8_1_a : Prop
   statesExecutionSuspendedUntilBreach : Prop
+  statesSuspensionNamesProhibitionConditionObligationOrOtherOrder : Prop
   statesRespondentMustHaveBeenServedWithProtectionOrder : Prop
   statesComplainantMustSubmitAffidavitOfBreach : Prop
   statesAffidavitMustDescribeNatureAndCircumstancesOfBreach : Prop
@@ -2069,6 +2070,7 @@ def Regulation25Form33ContentComplete (f : Regulation25Form33Content) : Prop :=
   f.identifiesCourtAndDateOfProtectionOrder ∧
   f.statesWarrantAuthorisedUnderSection8_1_a ∧
   f.statesExecutionSuspendedUntilBreach ∧
+  f.statesSuspensionNamesProhibitionConditionObligationOrOtherOrder ∧
   f.statesRespondentMustHaveBeenServedWithProtectionOrder ∧
   f.statesComplainantMustSubmitAffidavitOfBreach ∧
   f.statesAffidavitMustDescribeNatureAndCircumstancesOfBreach ∧
