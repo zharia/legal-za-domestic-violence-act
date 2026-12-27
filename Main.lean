@@ -36,6 +36,7 @@ def main : IO Unit := do
   IO.println "Section 1 electronic service routes: wholly OR mainly conveyance; broadcasting excluded"
   IO.println "Section 1 electronic network routes: referenced definition OR computer system"
   IO.println "Section 1 electronic identity number roles: origin OR destination"
+  IO.println "Section 1 Minister: Cabinet member responsible for administration of justice"
   IO.println "Section 1 member of SAPS: membership under the referenced Act"
   IO.println "Section 1 medical practitioner: registration under the referenced Act"
   IO.println "Section 1 integrated electronic repository: DVA s 6A establishment AND domestic-violence protection-order purpose"
