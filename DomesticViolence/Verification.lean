@@ -9165,31 +9165,102 @@ example :
 
 /-! ## Section 1(2)(a)-(b): preserved third-party remedy and concurrent filing -/
 
+def section1ThirdPartyRemedyPositiveFacts : Section1ThirdPartyHarassmentRemedyFacts :=
+  { complainant := 1
+    thirdPartyActor := 3
+    actorDefinitionLink := {
+      actorAssessment := {
+        actor := 3
+        isOrWasInDomesticRelationshipWithComplainant := False
+        conspiredOrProcuredOrUsedByRespondent := True
+        committedOrAllegedlyCommittedOrAidedAct := True }
+      complainantIdentity := 1
+      outsiderEvidence := {
+        actorIdentity := 3
+        complainantIdentity := 1
+        noMarriageOrCivilUnionRelationship := True
+        noMaritalNatureCohabitation := True
+        noParenthoodOrParentalResponsibilityRelationship := True
+        noFamilyConsanguinityAffinityOrAdoptionRelationship := True
+        noEngagementDatingCustomaryOrIntimateRelationship := True
+        noCourtAssessedCloseRelationshipWithSharedResidence := True } }
+    conductWouldBeDomesticViolenceIfCommittedByRespondent := True
+    conductConstitutesHarassmentUnderProtectionFromHarassmentAct := True }
+
 example :
     Section1ThirdPartyHarassmentRemedyAvailable
-      { complainant := 1, thirdPartyActor := 3,
-        actorQualifiesAsThirdPartyActor := True,
-        conductWouldBeDomesticViolenceIfCommittedByRespondent := True,
-        conductConstitutesHarassmentUnderProtectionFromHarassmentAct := True } := by
-  simp [Section1ThirdPartyHarassmentRemedyAvailable]
+      section1ThirdPartyRemedyPositiveFacts := by
+  simp [Section1ThirdPartyHarassmentRemedyAvailable,
+    section1ThirdPartyRemedyPositiveFacts,
+    ThirdPartyActorOutsiderDefinitionLinked,
+    ThirdPartyActorDefinitionAssessment.Qualifies,
+    DomesticRelationshipOutsiderEstablished]
 
 example (f : Section1ThirdPartyHarassmentRemedyFacts)
-    (h : ¬ f.actorQualifiesAsThirdPartyActor) :
+    (h : ¬ ThirdPartyActorOutsiderDefinitionLinked f.actorDefinitionLink) :
     ¬ Section1ThirdPartyHarassmentRemedyAvailable f := by
   intro hAvailable
   exact h hAvailable.1
 
 example (f : Section1ThirdPartyHarassmentRemedyFacts)
+    (hMismatch : f.actorDefinitionLink.complainantIdentity ≠ f.complainant) :
+    ¬ Section1ThirdPartyHarassmentRemedyAvailable f := by
+  intro hAvailable
+  exact hMismatch hAvailable.2.1
+
+example (f : Section1ThirdPartyHarassmentRemedyFacts)
+    (hMismatch : f.actorDefinitionLink.actorAssessment.actor ≠ f.thirdPartyActor) :
+    ¬ Section1ThirdPartyHarassmentRemedyAvailable f := by
+  intro hAvailable
+  exact hMismatch hAvailable.2.2.1
+
+example (f : Section1ThirdPartyHarassmentRemedyFacts)
+    (hMissing : ¬ f.actorDefinitionLink.outsiderEvidence.noMarriageOrCivilUnionRelationship) :
+    ¬ Section1ThirdPartyHarassmentRemedyAvailable f := by
+  intro hAvailable
+  exact hMissing hAvailable.1.2.2.2.1
+
+example (f : Section1ThirdPartyHarassmentRemedyFacts)
+    (hMissing : ¬ f.actorDefinitionLink.outsiderEvidence.noMaritalNatureCohabitation) :
+    ¬ Section1ThirdPartyHarassmentRemedyAvailable f := by
+  intro hAvailable
+  exact hMissing hAvailable.1.2.2.2.2.1
+
+example (f : Section1ThirdPartyHarassmentRemedyFacts)
+    (hMissing : ¬ f.actorDefinitionLink.outsiderEvidence.noParenthoodOrParentalResponsibilityRelationship) :
+    ¬ Section1ThirdPartyHarassmentRemedyAvailable f := by
+  intro hAvailable
+  exact hMissing hAvailable.1.2.2.2.2.2.1
+
+example (f : Section1ThirdPartyHarassmentRemedyFacts)
+    (hMissing : ¬ f.actorDefinitionLink.outsiderEvidence.noFamilyConsanguinityAffinityOrAdoptionRelationship) :
+    ¬ Section1ThirdPartyHarassmentRemedyAvailable f := by
+  intro hAvailable
+  exact hMissing hAvailable.1.2.2.2.2.2.2.1
+
+example (f : Section1ThirdPartyHarassmentRemedyFacts)
+    (hMissing : ¬ f.actorDefinitionLink.outsiderEvidence.noEngagementDatingCustomaryOrIntimateRelationship) :
+    ¬ Section1ThirdPartyHarassmentRemedyAvailable f := by
+  intro hAvailable
+  exact hMissing hAvailable.1.2.2.2.2.2.2.2.1
+
+example (f : Section1ThirdPartyHarassmentRemedyFacts)
+    (hMissing : ¬ f.actorDefinitionLink.outsiderEvidence.noCourtAssessedCloseRelationshipWithSharedResidence) :
+    ¬ Section1ThirdPartyHarassmentRemedyAvailable f := by
+  intro hAvailable
+  exact hMissing hAvailable.1.2.2.2.2.2.2.2.2
+
+example (f : Section1ThirdPartyHarassmentRemedyFacts)
     (h : ¬ f.conductWouldBeDomesticViolenceIfCommittedByRespondent) :
     ¬ Section1ThirdPartyHarassmentRemedyAvailable f := by
   intro hAvailable
-  exact h hAvailable.2.1
+  exact h hAvailable.2.2.2.1
 
 example (f : Section1ThirdPartyHarassmentRemedyFacts)
     (h : ¬ f.conductConstitutesHarassmentUnderProtectionFromHarassmentAct) :
     ¬ Section1ThirdPartyHarassmentRemedyAvailable f := by
   intro hAvailable
-  exact h hAvailable.2.2
+  exact h hAvailable.2.2.2.2
 
 example :
     Section1ConcurrentApplicationRouteAvailable
