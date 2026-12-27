@@ -158,6 +158,8 @@ example : DVASection1ChildExposureQualifies
         aidedOrAllegedlyAidedRespondentInActOfDomesticViolenceAgainstComplainant := False }) 99) := by
   simp [childExposureFixture,DVASection1ChildExposureQualifies,
     DVASection1RespondentAttributionQualifies,
+    DVASection1ThirdPartyActorQualifies,childNoRelationshipEvidence,
+    DVASection1DomesticRelationshipEstablished,
     DVASection1ChildExposureUnderlyingEventLinked,
     DVASection1Child]
 
@@ -212,7 +214,6 @@ example : ¬ DVASection1ChildExposureQualifies
         committedOrAllegedlyCommittedActOfDomesticViolenceAgainstComplainant := True
         aidedOrAllegedlyAidedRespondentInActOfDomesticViolenceAgainstComplainant := False }) 99) := by
   simp [childExposureFixture,DVASection1ChildExposureQualifies,
-    DVASection1RespondentAttributionQualifies,
     DVASection1RespondentAttributionQualifies,
     DVASection1ThirdPartyActorQualifies,
     DVASection1DomesticRelationshipEstablished,
