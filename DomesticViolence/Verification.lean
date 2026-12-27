@@ -28232,6 +28232,8 @@ def section4ATestExpiryReportIdentityEvidence :
     reportArtifactIdentity := 914
     reportArtifactIdentityInClerkRecord := 914
     reportIdentityInClerkRecord := 912
+    filingEventIdentity := 917
+    filingEventIdentityInClerkRecord := 917
     submitterIdentity := 121
     stationCommanderIdentity := 121
     stationCommanderIdentityInDelegationRecord := 121
@@ -28348,6 +28350,21 @@ example : ¬ Section4AExpiryReportIdentityEvidenceLinked
     section4ATestNoticeClerkAdministration
     { section4ATestExpiryReportIdentityEvidence with
       reportArtifactIdentityInClerkRecord := 999 } := by
+  simp [Section4AExpiryReportIdentityEvidenceLinked,
+    Section4AExpiryReportDuty, Section4AClerkAdministrationCompliant,
+    IsDvaClerkOfCourt, section4ATestNoticeIssuance,
+    section4ATestExpiryReport, section4ATestNoticeClerkAdministration,
+    section4ATestExpiryReportIdentityEvidence,
+    ReasonableBeliefAssessment.CourtDetermined,
+    ReasonableSuspicionAssessment.CourtDetermined]
+
+/-- The clerk filing record must identify the same report-filing
+event as the report provenance packet. -/
+example : ¬ Section4AExpiryReportIdentityEvidenceLinked
+    section4ATestNoticeIssuance section4ATestExpiryReport
+    section4ATestNoticeClerkAdministration
+    { section4ATestExpiryReportIdentityEvidence with
+      filingEventIdentityInClerkRecord := 918 } := by
   simp [Section4AExpiryReportIdentityEvidenceLinked,
     Section4AExpiryReportDuty, Section4AClerkAdministrationCompliant,
     IsDvaClerkOfCourt, section4ATestNoticeIssuance,
