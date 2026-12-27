@@ -120,7 +120,13 @@ theorem dva_s1_substance_physical_abuse_requires_nonconsent_and_qualifying_subst
       f.mechanism = .attemptedAdministration ∨
       f.mechanism = .threatenedAdministration) :
     f.substanceAdministrationWithoutConsent ∧ f.substanceClass.isSome := by
-  cases f.mechanism <;> simp_all [DVASection1PhysicalAbuseQualifies]
+  rcases hMechanism with hMechanism | hMechanism | hMechanism
+  · cases hMechanism
+    exact h.2
+  · cases hMechanism
+    exact h.2
+  · cases hMechanism
+    exact h.2
 
 example : DVASection1PhysicalAbuseQualifies
     { complainantIdentity := 1
@@ -128,7 +134,7 @@ example : DVASection1PhysicalAbuseQualifies
       directedAtComplainant := True
       substanceClass := none
       substanceAdministrationWithoutConsent := False } := by
-  decide
+  simp [DVASection1PhysicalAbuseQualifies]
 
 example : ¬ DVASection1PhysicalAbuseQualifies
     { complainantIdentity := 1
@@ -144,7 +150,7 @@ example : DVASection1PhysicalAbuseQualifies
       directedAtComplainant := True
       substanceClass := some .harmfulChemicalOrOtherSubstance
       substanceAdministrationWithoutConsent := True } := by
-  decide
+  simp [DVASection1PhysicalAbuseQualifies]
 
 example : ¬ DVASection1PhysicalAbuseQualifies
     { complainantIdentity := 1
