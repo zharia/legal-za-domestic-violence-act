@@ -36,49 +36,64 @@ Use these documents in this order:
 
 If two records disagree, do not silently choose one. Identify the inconsistency, verify the underlying primary source, correct all affected records and record the resolution. The checklist controls task status; the README is a navigable summary, not a substitute for the detailed acceptance criteria.
 
-## Scope lock — mandatory, not optional
+## ABSOLUTE DVA SCOPE LOCK — ACT 116 OF 1998 AND ITS AMENDMENTS ONLY
 
-### Mandatory repository-state preflight — do this before selecting work
+This section is an overriding user-imposed constraint. It supersedes every inconsistent sentence, checklist, completion specification, workstream, source manifest, README entry, prior decision, code module, test fixture and historical milestone elsewhere in this repository. If any repository artefact conflicts with this section, this section controls and the conflicting artefact must be corrected or quarantined.
 
-A previous execution error arose from selecting a task from a partial status description instead of reconciling the live repository. The following preflight is mandatory for every continuation request (including “continue”, “next tasks”, and “complete the next tasks”):
+### The only legal subject
 
-1. Resolve the current main HEAD and inspect the repository tree. Do not rely on conversation summaries, remembered status, old commit references or a previous assistant's proposed next step as the current repository state.
-2. Read the current README execution priority and the complete relevant entry in docs/OUTSTANDING_WORK_CHECKLIST.md, including its acceptance criteria, dependencies and implementation notes. The checklist controls status and task order.
-3. Read the latest relevant entries in docs/COMPLETION_PROGRESS.md, docs/TRACEABILITY.md and docs/UNRESOLVED_ISSUES.md. Inspect the exact source notes, Lean declarations, consumers and regressions named by those records.
-4. Build a small evidence-based status reconciliation: for each apparent outstanding criterion, distinguish **not implemented**, **implemented but not connected to its statutory consumer**, **connected but not verified**, **verified/closed**, and **blocked by missing source or legal evidence**. A type/declaration, a consumer model and a source-to-consumer link are different things. Do not collapse them.
-5. Select the earliest incomplete checklist item in the prescribed dependency order, then the smallest genuinely outstanding acceptance criterion within it. Do not follow an old “next task” sentence until confirming it is still true against current code and tests.
-6. If documentation says work is open but the current implementation and regressions show it is complete, verify the exact code and update the stale records before proceeding. If documentation says complete but code/tests do not support that status, reopen it and record the gap. Synchronise all affected status documents in the same increment.
-7. Never redo completed work merely because an older summary, inventory or conversation says it is outstanding. Conversely, do not infer closure from a coverage count or declaration inventory alone. State the precise evidence and residual boundary.
-8. Before committing, re-read the updated checklist and README priority to ensure they identify the next real task. Record the exact resulting HEAD and CI state.
+**DVA means the South African Domestic Violence Act 116 of 1998, as amended, and nothing else.**
 
-Do not begin implementation until this preflight identifies the controlling checklist ID, exact statutory anchor (or cross-cutting control), residual acceptance criterion, and the code/source/test evidence showing that it remains outstanding.
+The permitted legal text consists exclusively of:
+1. the enacted text of the Domestic Violence Act 116 of 1998; and
+2. each enacted amendment to Act 116 of 1998, but only the provisions of the amending Act that amend, insert, substitute, delete, repeal, save, transition or otherwise expressly alter the text or operation of Act 116 of 1998.
 
+The DVA Schedule is part of the permitted Act text. An amending Act's amendment instructions and its own commencement provisions may be used only to establish what change it makes to Act 116 and when that change takes effect. Do not formalise collateral provisions of an amending Act that amend another statute.
 
-**User-directed execution priority (20 December 2026):** the user has expressly prioritised checklist A5 (definitions and interpretive provisions) over further B8 implementation. Complete the remaining A1/A2 source-reconstruction dependencies and maintain the A3 commencement qualification before declaring A5 closed. Do not undertake character-level or token-level Act reconciliation, full-text redlining, or further transcription passes unless the user expressly reauthorises that work. A narrowly bounded A5 increment may proceed where the precise operative provision and commencement are already established from its primary amending Gazette; record that boundary and do not imply that A1/A2 are closed. Do not add further B8 work unless the user redirects the priority. This does not authorise expansion into adjacent legislation or delegated instruments.
+### Absolute exclusions
 
-**The deliverable is the faithful formalisation of the South African Domestic Violence Act 116 of 1998 as enacted and amended, with its operative legal effect established from authoritative sources.** The controlling objective is not to build a general domestic-violence legal knowledge base, a broad criminal-procedure model, a generic compliance platform, or an implementation of every law that happens to be mentioned by an instrument.
+The following are outside the DVA project and must not be researched, formalised, modelled, tested as DVA law, presented as DVA content, or counted as DVA progress:
 
-The gold path is, in this order:
+- every other Act or statute, including the Criminal Procedure Act, Legal Aid South Africa Act, Firearms Control Act, Older Persons Act, Electronic Communications and Transactions Act, National Prosecuting Authority Act, Magistrates' Courts Act, and any other enactment;
+- all regulations made under the DVA, including the Domestic Violence Regulations, 2022, and every amendment to those regulations;
+- prescribed forms, directives, tariffs, determinations, national instructions, policies, manuals, practice notes, protocols, circulars and administrative procedures;
+- case law, judgments, legal commentary, textbooks, guidance, explanatory booklets, government FAQs, web pages and secondary summaries;
+- inferred duties, assumed powers, external-law consequences, best practices, recommendations, safeguards, policy objectives not expressed in the permitted statutory text, and any proposition not stated by the DVA or its amendments.
 
-1. Establish the complete authoritative text of the principal Act, including every amendment, inserted/deleted passage, commencement event, transitional rule and Schedule change (checklist A).
-2. Formalise the Act itself provision by provision: definitions, actors, duties, powers, rights, prohibitions, conditions, exceptions, discretions, offences, remedies and consequences (checklist B).
-3. Only then reconcile regulations, prescribed forms, directives and National Instructions to the extent that they implement, evidence, qualify or are expressly required to understand an Act provision (checklist C and D).
-4. Model external enactments only to the minimum precise extent needed to represent a dependency created by the Act. Prefer a versioned typed interface and an explicit boundary over importing or expanding an unrelated statute (checklist E).
-5. Complete traceability, adversarial verification, documentation and independent legal review (checklist F).
+A reference in the DVA to another Act, regulation, instrument, office, standard or external concept does **not** import that material into this project. Preserve the reference as a literal cross-reference or an explicitly uninterpreted external symbol only where needed to represent the DVA's own wording. Do not define it, expand it, infer its contents, or formalise the referenced source.
 
-### Scope decision rules
+A proclamation, regulation, directive or other instrument that is not itself an amendment to Act 116 is not an additional legal source for this project. If an amendment's commencement depends on an external proclamation and the effective date cannot be established from the permitted Act/amending-Act text, record the date as unresolved under this source restriction; do not import the proclamation's contents.
 
-- **The principal Act is the controlling legal subject.** An instrument, website feature, external statute, policy, operational process or attractive technical improvement is not a substitute for completing the Act.
-- **No scope drift.** Do not start, expand or prioritise an adjacent workstream merely because it is mentioned in an existing file, is technically interesting, or appears useful. In particular, do not expand the Firearms Control Act, Criminal Procedure Act or another external enactment beyond a narrowly necessary, source-verified interface to a specific DVA provision or instrument paragraph.
-- **Ancillary work must be dependency-led.** Before touching an external or delegated instrument, identify the exact DVA provision it implements or depends upon, the precise unresolved acceptance criterion, and why the task cannot be completed without that work. If that link cannot be stated, do not do the work.
-- **Do not let the current codebase dictate the legal scope.** Existing modules, inventories, declarations and prior commits are implementation artefacts, not authority to broaden the deliverable. Audit them against the Act and remove, narrow or quarantine irrelevant overreach when appropriate; do not perpetuate it merely because it exists.
-- **The next task is selected from the controlling checklist, not invented ad hoc.** Work the earliest incomplete item in the prescribed dependency order: A before B, B before C/D, C/D before E, and F as cross-cutting verification/documentation. Within a group, honour explicit dependencies and blockers. Do not skip ahead to a convenient or interesting task.
-- **No silent reprioritisation.** If the next item is blocked, document the exact missing evidence and move only to the next checklist item whose dependencies are genuinely independent. Do not replace the blocked item with unrelated work.
-- **User scope instructions prevail.** A user instruction that narrows or corrects scope must be applied immediately to the current task and recorded where durable. Do not require the user to repeat an established scope boundary. Only the user may authorise a material expansion beyond the gold path.
-- **Every task must state its DVA anchor.** Before implementation, record the DVA section/subsection/paragraph (or explain that the task is a cross-cutting A/F control), checklist ID, acceptance criterion and source. If no such anchor or cross-cutting control exists, the task is out of scope.
-- **A task is not complete because adjacent work is complete.** Do not report progress in an external statute or delegated instrument as progress on the Act's own operative semantics unless the exact dependency is demonstrated.
+### Mandatory test for every proposition and task
 
-When uncertain, stop before editing and resolve the scope against the checklist and this section. Do not ask the user to adjudicate scope that these rules already settle.
+Before adding or retaining any proposition, declaration, predicate, test, source note or documentation claim, answer:
+
+1. What exact section, subsection, paragraph, proviso, item or Schedule entry of Act 116 does this represent?
+2. If amended, what exact amendment provision to Act 116 supplies the change?
+3. Can every substantive element of the proposition be grounded in that permitted text, without relying on an external source or inference?
+
+If any answer is absent, the proposition is **out of scope**. Do not implement it. If it already exists, mark it as out-of-scope legacy material, remove it from the DVA formalisation path, or quarantine it so it cannot be mistaken for DVA semantics or completion progress. Do not silently preserve it merely because it has code, tests, documentation or a prior green CI run.
+
+### Permitted work
+
+The project may formalise only what the permitted text states: definitions; parties and actors as named there; relationships; duties; powers; rights; prohibitions; conditions; exceptions; discretions; procedures expressly set out in the Act; offences; penalties; remedies; transitional and savings provisions; repeals; schedules; and amendment/version effects. Preserve the statutory language, modality, actor, trigger, conditions, exceptions and consequence. Do not add requirements to make a model more complete, realistic, auditable or desirable.
+
+Source authentication and bibliographic metadata may identify the permitted Act or amending Act. They do not authorise importing substantive content from another instrument. Any unresolved source ambiguity must remain explicit rather than being filled from secondary material.
+
+### Immediate repository consequences
+
+- Freeze all regulation, form, directive, Legal Aid, National Instruction, external-statute and case-law work. No further expansion is authorised.
+- Do not count any such work as DVA formalisation progress, even where a regulation or external statute refers to the DVA.
+- Audit existing Lean modules, imports, dependencies, source files, completion checklists, ledgers, README entries and CI inventory for out-of-scope material. Remove or isolate that material from the DVA completion denominator and formalisation path. Preserve history; do not falsify prior progress records.
+- Replace any checklist or completion criterion that requires regulations, forms, directives or external statutes with an Act-only criterion.
+- A DVA provision's express reference to an external source may be represented only as an uninterpreted reference. The referenced source's rules are not part of this project.
+- The only valid completion question is whether the text of Act 116, including its amendments, has been faithfully and completely formalised.
+
+### Mandatory repository-state preflight
+
+Before each continuation, inspect live `main`, the current Act-only checklist, the relevant Act/amendment source, Lean declarations, consumers and regressions. Identify the exact Act provision and remaining Act-text acceptance criterion. Ignore historical "next task" instructions that direct work into excluded material. Reconcile and quarantine scope violations before selecting new implementation work.
+
+Do not begin a task unless it has an exact Act 116 anchor or is a cross-cutting control necessary solely to verify the faithful formalisation of Act 116. Do not ask the user to repeat this scope restriction.
 
 ## 2. Core legal and modelling principles
 
