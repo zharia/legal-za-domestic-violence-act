@@ -1,0 +1,71 @@
+# Regulation 35 — legal-aid cross-reference audit
+
+**Audit date:** 27 December 2026  
+**Primary DVA instrument:** Government Notice R.3289, Government Gazette 48428, 14 April 2023.  
+**Imported instrument chain:** Legal Aid South Africa Regulations, GN R.745, GG 41005, 26 July 2017, as amended by GN R.498, GG 42338, 29 March 2019, and GN R.680, GG 44936, 6 August 2021.
+
+## 1. DVA Regulation 35
+
+Regulation 35 provides that the Legal Aid Regulations promulgated under GN R.745 of July 2017, insofar as they may be applicable to domestic-violence cases under the Act and an application for a protection order, apply to a complainant, respondent, person with a disability, older person or child contemplated in the Act and Regulations.
+
+This is an incorporation-by-reference rule with an applicability qualifier. It does not itself direct that legal aid be granted to every person in a listed class, and it does not displace the decision conditions and discretionary language in the imported Legal Aid Regulations.
+
+Primary source: [DVA Regulations, GN R.3289, GG 48428 (14 April 2023)](https://www.justice.gov.za/legislation/notices/2023/20230414-gg48428rg11572gon3289-DVAA-Regulations.pdf), Regulation 35, printed page 22.
+
+## 2. Relevant imported rule: Legal Aid Regulation 13
+
+GN R.745 contains Regulation 13, titled "Maintenance, domestic violence and harassment cases". It expressly includes a domestic-violence case under the Domestic Violence Act.
+
+The relevant current wording is not the original July 2017 text. The R.680 notice states that it amends the R.745 Regulations as already amended by R.498, and substitutes both subregulations 13(1) and 13(2).
+
+### Regulation 13(1): initial consultation
+
+Legal Aid South Africa may grant legal aid for an initial consultation to advise the applicant on:
+- their rights;
+- the procedure they can follow; and
+- their prospects of success.
+
+The original R.745 text contained a proviso concerning a person over 60 in a domestic-violence matter where protection required it. R.680 substituted subregulation (1) and the proviso does not appear in the substituted text. The formalisation therefore does not carry that superseded proviso forward.
+
+### Regulation 13(2): representation at a court hearing
+
+Legal aid may be granted for legal representation in a court hearing if both conditions hold:
+1. In Legal Aid South Africa's opinion, the applicant's claim or defence has good prospects of success; and
+2. At least one of the following applies:
+   - the opposing party is represented by a legal practitioner or is a legal practitioner; or
+   - the applicant is over 60 years of age; or
+   - the applicant is disabled.
+
+The age criterion is strictly "over 60". It is not interchangeable with the DVA Regulations' defined "older person" category, which uses sex-specific thresholds. The model represents these as separate facts.
+
+The statutory phrase is "may be granted". The formalisation tests the stated gateway; it does not prove that Legal Aid South Africa has exercised its discretion to make a grant.
+
+Primary sources:
+- [GN R.745, GG 41005 (26 July 2017)](https://www.justice.gov.za/legislation/notices/2017/20170726-gg41005-r745-LegalAidActRegs.pdf), Regulation 13.
+- [GN R.498, GG 42338 (29 March 2019)](https://www.saflii.org/za/gaz/ZAGovGaz/2019/234.pdf).
+- [GN R.680, GG 44936 (6 August 2021)](https://www.justice.gov.za/legislation/notices/2021/20210806-gg44936rg11320gon680-LASA.pdf), clause 4.
+
+## 3. Formal model
+
+Added to `DomesticViolence/RegulationSemantics.lean`:
+
+- `Regulation35LegalAidPurpose`: distinguishes initial consultation from court-hearing representation.
+- `Regulation35LegalAidApplication`: records the DVA matter, applicant and case identities, consultation subjects, prospects, opposing-party representation, applicant age-over-60 and disability.
+- `Regulation35LegalAidApplicationLinked`: joins the application to an identified person in a compliant Regulation 35 case scope and applies the distinct conditions for each purpose.
+- `Regulation35ImportedRuleSourceEvidence`: records the R.745/R.498/R.680 source chain and the two substituted Regulation 13 subregulations.
+
+Verification fixtures cover:
+- initial consultation with all three advisory subjects;
+- hearing representation where the opposing party is represented;
+- hearing representation where the applicant is over 60;
+- hearing representation where the applicant is disabled;
+- rejection for absent good prospects;
+- rejection for an incomplete initial-consultation advisory scope;
+- rejection for an applicant identity not present in the case scope; and
+- source-chain checks for the R.498 and R.680 amendments.
+
+## 4. Boundary and outstanding work
+
+The case/person model records that the legal-aid regime applies insofar as relevant; it does not purport to decide every general qualification or administrative rule under R.745. A separate applicability audit remains necessary for the general provisions that may apply to DVA cases, including qualification/means testing, civil-matter limitations, contributions, and termination. Any such rules must be imported only where their scope is actually applicable; Regulation 35 must not be read as making every provision of R.745 applicable without qualification.
+
+The model also does not decide the merits of an application, the legal-aid authority's opinion, the availability of resources, or the ultimate discretionary grant. Those remain external determinations supported by evidence and reviewable legal judgement.
