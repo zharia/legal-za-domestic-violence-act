@@ -2,7 +2,7 @@
 
 **DVA anchor:** s 1(2)(c)  
 **Primary source:** Act 14 of 2021 s 2, substituting DVA s 1 in full  
-**Status:** exact DVA text transcribed; Act-only typed attribution model integrated; exact-head CI pending.
+**Status:** exact DVA text transcribed; Act-only typed attribution model accepted in exact-head full CI 52176561511.
 
 ## Source hierarchy
 
@@ -17,3 +17,6 @@ The "respondent" and "third party actor" terms are governed by their separate DV
 ## Formalisation
 
 See `DVAActOnly/ThirdPartyDeeming.lean` and `source/dva-section1-third-party-deeming-2026-12-27.md`. The output is a separate typed `DVASection1RespondentPersonalAttribution` proposition, representing the personal-attribution consequence in s 1(2)(c).
+
+
+Exact-head full CI [52176561511](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52176561511) passed at `69a586e3832c4a48b06de5625fdd5eca180bcab7`.
