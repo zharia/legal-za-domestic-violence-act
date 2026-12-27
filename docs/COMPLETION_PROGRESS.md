@@ -10005,3 +10005,10 @@ Source records: `source/dva-section1-sexual-harassment-2026-12-27.md` and `sourc
 Added `DVAActOnly/RelatedPersonAbuse.lean` with four separate routes. Threats in paragraphs (a)–(c) are distinguished from the completed-act route in paragraph (d); the physical-violence/property-damage alternatives remain disjunctive in each paragraph. The common concluding condition—that the actions can in the circumstances be regarded as causing harm to the complainant—applies to all four routes. The facts bind actor to respondent, and related-person evidence to the same complainant and related person identities. Positive/negative regressions cover all four routes, OR alternatives, common harm condition and identity mismatches.
 
 The module is imported into `DomesticViolenceActCore`; the executable inventory reports four route kinds. Exact-head workflows 52169504919, 52169528510, 52169536645 and 52169554951 are running. Full integration acceptance is pending. Source records: `source/dva-section1-related-person-abuse-2026-12-27.md` and `source/b1-primary-source-reconciliation-section-1-related-person-abuse-2026-12-27.md`.
+
+
+## DVA section 1 related-person abuse — integrated and CI-accepted — 27 December 2026
+
+The four-route Act-only model is integrated into `DomesticViolenceActCore`; the executable inventory reports four route kinds. Exact-head full CI [52169554951](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52169554951) passed at code head `a21c3121f38603a4dea10304d1a4625f4babb617`, including whitespace validation, proof-hole scan, Lake resolution, full DVA-only Lean build and executable inventory. The run covers threat routes (a)–(c), completed-act route (d), the physical-violence/property-damage OR alternatives, the common complainant-harm condition, and identity-linked DVA related-person qualification.
+
+Source records: `source/dva-section1-related-person-abuse-2026-12-27.md` and `source/b1-primary-source-reconciliation-section-1-related-person-abuse-2026-12-27.md`.
