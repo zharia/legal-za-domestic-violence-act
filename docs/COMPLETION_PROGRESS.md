@@ -10089,3 +10089,7 @@ Source records: `source/dva-section1-controlling-behaviour-2026-12-27.md` and `s
 Added `DVAActOnly/ChildExposure.lean`. The predicate requires an under-18 child under the DVA's own definition, intentional causation, and at least one of seeing, hearing or experiencing the effects of domestic violence. The underlying DVA event is bound to the same complainant and respondent. The actor can be the respondent or a third-party actor used by the respondent; that DVA-internal qualification remains opaque pending its dedicated section 1 definition formalisation.
 
 The underlying event's qualification as domestic violence is an explicit DVA-internal proposition pending full umbrella composition; it is not imported from any external law. The module is imported into `DomesticViolenceActCore`; the executable reports three exposure modes. Exact-head workflows 521? pending; no acceptance claim until the full build and executable inventory pass. Source records: `source/dva-section1-child-exposure-2026-12-27.md` and `source/b1-primary-source-reconciliation-section-1-child-exposure-2026-12-27.md`.
+
+## Child-exposure verification correction — 27 December 2026
+
+The first integration build failed in concrete fixtures because the private `childExposureFixture` helper was not unfolded, leaving the actor-attribution match and record projections unreduced. The regression simplification lists now unfold the fixture explicitly in commit `c2062d4a0c7d827b4a1697c90646e7193612afd9`. Exact-head full CI 52172524641 is queued; acceptance remains pending.
