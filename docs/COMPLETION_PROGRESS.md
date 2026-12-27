@@ -1,3 +1,11 @@
+## First isolated Act-only core target — 27 December 2026
+
+Added `DomesticViolenceActCore.lean`, a separate Lean library importing `DomesticViolence.Preamble` and `DomesticViolence.WholeAct`, with inventory projection theorems for the 35 Act components and subsection coverage. Registered the library in `lakefile.lean` and added `make build-act-only`. This isolates an initial Act core from the legacy aggregate's regulation, prescribed-form, directive, National Instruction and external-statute bail imports. The Schedule and amendment chronology are intentionally not yet in the core because their current modules require scope correction first.
+
+Commits: `3e168cb5594db90ebe37c162aeec460e7185bc10`, `51e2d745ede78e9e7f81f5ad4dc61c337b18a568`, `f7bd16950fd7aed4c613f7e335911aacd4a8b4d3`. A workflow lookup for the latest commit returned no run; no compile or CI success is claimed. Next: execute the dedicated target, fix any compile errors, then split the DVA Schedule text from collateral external-law effects and correct amendment commencement dates that currently depend on non-permitted proclamations.
+
+---
+
 ## Act-only repository audit established — 27 December 2026
 
 Created `source/act-only-repository-audit-2026-12-27.md` after inspecting the live aggregate and representative source/model files. Confirmed that `DomesticViolence.lean` imports regulation semantics, delegated-instrument registers, National Instruction material, prescribed-form schemas, clerk/departmental directives, and Constitution/Criminal Procedure Act bail modules. `Sanctions.lean` is mixed and must be split rather than discarded. `Main.lean` currently reports external instruments and statutes as part of its inventory. The audit also identifies mixed DVA cross-reference definitions and the need to treat the Protection from Harassment Act condition in s 1(2)(a) as opaque, not as an external-law model.
