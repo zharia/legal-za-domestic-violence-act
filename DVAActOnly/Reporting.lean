@@ -16,13 +16,20 @@ inductive DVASection2BProtectedClass
 
 structure DVASection2BFailureFacts where
   section2AFunctionaryCircumstancesDoNotApply : Prop
-  reporterIsAdult : Prop
+  reporterAgeInYears : Nat
   protectedPersonClass : DVASection2BProtectedClass
   protectedPersonQualifiesUnderDVA : Prop
   knowsPersonIsOrHasBeenSubjectedToDomesticViolence : Prop
   believesPersonIsOrHasBeenSubjectedToDomesticViolence : Prop
   reasonablySuspectsPersonIsOrHasBeenSubjectedToDomesticViolence : Prop
+  reportMadeToPermittedSection2B1Recipient : Prop
   reportMadeAsSoonAsPossible : Prop
+
+def DVASection2BAdultReporter (f : DVASection2BFailureFacts) : Prop :=
+  18 ≤ f.reporterAgeInYears
+
+def DVASection2BReportingDutySatisfied (f : DVASection2BFailureFacts) : Prop :=
+  f.reportMadeToPermittedSection2B1Recipient ∧ f.reportMadeAsSoonAsPossible
 
 def DVASection2BReportingTrigger
     (f : DVASection2BFailureFacts) : Prop :=
@@ -33,15 +40,15 @@ def DVASection2BReportingTrigger
 def DVASection2BFailureOffence
     (f : DVASection2BFailureFacts) : Prop :=
   f.section2AFunctionaryCircumstancesDoNotApply ∧
-    f.reporterIsAdult ∧
+    DVASection2BAdultReporter f ∧
     f.protectedPersonQualifiesUnderDVA ∧
     DVASection2BReportingTrigger f ∧
-    ¬ f.reportMadeAsSoonAsPossible
+    ¬ DVASection2BReportingDutySatisfied f
 
 theorem dva_s2b_failure_offence_requires_residual_adult_route
     (f : DVASection2BFailureFacts)
     (h : DVASection2BFailureOffence f) :
-    f.section2AFunctionaryCircumstancesDoNotApply ∧ f.reporterIsAdult :=
+    f.section2AFunctionaryCircumstancesDoNotApply ∧ DVASection2BAdultReporter f :=
   ⟨h.1,h.2.1⟩
 
 theorem dva_s2b_failure_offence_requires_protected_person
@@ -49,10 +56,10 @@ theorem dva_s2b_failure_offence_requires_protected_person
     (h : DVASection2BFailureOffence f) :
     f.protectedPersonQualifiesUnderDVA := h.2.2.1
 
-theorem dva_s2b_failure_offence_requires_epistemic_trigger_and_omission
+theorem dva_s2b_failure_offence_requires_epistemic_trigger_and_duty_failure
     (f : DVASection2BFailureFacts)
     (h : DVASection2BFailureOffence f) :
-    DVASection2BReportingTrigger f ∧ ¬ f.reportMadeAsSoonAsPossible :=
+    DVASection2BReportingTrigger f ∧ ¬ DVASection2BReportingDutySatisfied f :=
   ⟨h.2.2.2.1,h.2.2.2.2⟩
 
 theorem dva_s2b_no_epistemic_trigger_no_offence
@@ -70,9 +77,10 @@ theorem dva_s2b_no_epistemic_trigger_no_offence
 
 theorem dva_s2b_completed_report_no_failure_offence
     (f : DVASection2BFailureFacts)
-    (hReported : f.reportMadeAsSoonAsPossible) :
+    (hRecipient : f.reportMadeToPermittedSection2B1Recipient)
+    (hTimely : f.reportMadeAsSoonAsPossible) :
     ¬ DVASection2BFailureOffence f := by
   intro h
-  exact h.2.2.2.2 hReported
+  exact h.2.2.2.2 ⟨hRecipient,hTimely⟩
 
 end DomesticViolenceAct
