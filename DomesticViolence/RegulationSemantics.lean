@@ -4038,9 +4038,17 @@ structure Regulation33RegisterSourceEvidence where
   outcomeRegisterRecordIdentity : Nat
   relatedOrderRegisterRecordIdentity : Option Nat
   noticeICMSCaptureRecordIdentity : Nat
+  noticeICMSCaptureArtifactIdentity : Nat
+  noticeICMSCaptureArtifactIdentityInRecord : Nat
   outcomeOrderICMSCaptureRecordIdentity : Option Nat
+  outcomeOrderICMSCaptureArtifactIdentity : Option Nat
+  outcomeOrderICMSCaptureArtifactIdentityInRecord : Option Nat
   noticeRepositoryUploadRecordIdentity : Nat
+  noticeRepositoryUploadArtifactIdentity : Nat
+  noticeRepositoryUploadArtifactIdentityInRecord : Nat
   outcomeRepositoryUploadRecordIdentity : Nat
+  outcomeRepositoryUploadArtifactIdentity : Nat
+  outcomeRepositoryUploadArtifactIdentityInRecord : Nat
   matterIdentity : Nat
   noticeIdentity : Nat
   outcomeIdentity : Nat
@@ -4081,8 +4089,17 @@ def Regulation33RegisterSourceEvidenceLinked
   source.noticeRegisterRecordIdentity ≠ source.outcomeRegisterRecordIdentity ∧
   source.noticeArtifactIdentity ≠ source.outcomeArtifactIdentity ∧
   0 < source.noticeICMSCaptureRecordIdentity ∧
+  0 < source.noticeICMSCaptureArtifactIdentity ∧
+  source.noticeICMSCaptureArtifactIdentity =
+    source.noticeICMSCaptureArtifactIdentityInRecord ∧
   0 < source.noticeRepositoryUploadRecordIdentity ∧
+  0 < source.noticeRepositoryUploadArtifactIdentity ∧
+  source.noticeRepositoryUploadArtifactIdentity =
+    source.noticeRepositoryUploadArtifactIdentityInRecord ∧
   0 < source.outcomeRepositoryUploadRecordIdentity ∧
+  0 < source.outcomeRepositoryUploadArtifactIdentity ∧
+  source.outcomeRepositoryUploadArtifactIdentity =
+    source.outcomeRepositoryUploadArtifactIdentityInRecord ∧
   source.noticeRepositoryUploadRecordIdentity ≠
     source.outcomeRepositoryUploadRecordIdentity ∧
   source.matterIdentity = register.identity.matterIdentity ∧
@@ -4134,7 +4151,14 @@ def Regulation33RegisterSourceEvidenceLinked
      ¬ source.relatedOrderArtifactMatchesRegister)) ∧
   (register.identity.outcomeOrderIdentity.isSome →
     (source.outcomeOrderICMSCaptureRecordIdentity.isSome ∧
-     source.outcomeOrderMatchesICMS))
+     source.outcomeOrderICMSCaptureArtifactIdentity.isSome ∧
+     source.outcomeOrderICMSCaptureArtifactIdentity =
+       source.outcomeOrderICMSCaptureArtifactIdentityInRecord ∧
+     source.outcomeOrderMatchesICMS)) ∧
+  (register.identity.outcomeOrderIdentity.isNone →
+    (source.outcomeOrderICMSCaptureRecordIdentity = none ∧
+     source.outcomeOrderICMSCaptureArtifactIdentity = none ∧
+     source.outcomeOrderICMSCaptureArtifactIdentityInRecord = none))
 
 /-- Regulation 34(1) is a discretionary power: after considering such
 proof as it requires, the court may direct the State to pay service costs
