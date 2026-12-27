@@ -2153,10 +2153,12 @@ def Regulation25WarrantIdentityLinked (j : Regulation25WarrantJoin) : Prop :=
   l.caseReference = l.caseReferenceInPoliceBundle ∧
   0 < l.complainantIdentityInOrder ∧
   l.complainantIdentityInOrder = l.complainantIdentityInForm33 ∧
+  l.complainantIdentityInForm33 = j.warrant.form33Content.applicantIdentity ∧
   0 < l.respondentIdentity ∧
   l.respondentIdentity = l.respondentIdentityInProtectionOrder ∧
   l.respondentIdentity = l.respondentIdentityInWarrant ∧
   l.respondentIdentity = l.respondentIdentityInForm33 ∧
+  l.respondentIdentityInForm33 = j.warrant.form33Content.respondentIdentity ∧
   0 < l.chosenPoliceStationIdentity ∧
   0 < l.issueDay ∧
   l.protectionOrderIdentity = l.protectionOrderIdentityInWarrant ∧
