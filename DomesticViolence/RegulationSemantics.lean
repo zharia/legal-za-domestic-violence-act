@@ -3807,10 +3807,12 @@ structure Regulation31NoticeSourceEvidence where
   form39ArtifactIdentityInCourtRecord : Nat
   complainantCopyDocumentIdentity : Nat
   complainantCopyDocumentIdentityInForwardingRecord : Nat
+  complainantCopyOfForm39DocumentIdentity : Nat
   complainantCopyArtifactIdentity : Nat
   complainantCopyArtifactIdentityInForwardingRecord : Nat
   respondentCopyDocumentIdentity : Nat
   respondentCopyDocumentIdentityInForwardingRecord : Nat
+  respondentCopyOfForm39DocumentIdentity : Nat
   respondentCopyArtifactIdentity : Nat
   respondentCopyArtifactIdentityInForwardingRecord : Nat
   caseIdentity : Nat
@@ -3857,12 +3859,16 @@ def Regulation31NoticeSourceEvidenceLinked
   0 < source.complainantCopyDocumentIdentity ∧
   source.complainantCopyDocumentIdentity =
     source.complainantCopyDocumentIdentityInForwardingRecord ∧
+  source.complainantCopyOfForm39DocumentIdentity =
+    source.form39DocumentIdentity ∧
   0 < source.complainantCopyArtifactIdentity ∧
   source.complainantCopyArtifactIdentity =
     source.complainantCopyArtifactIdentityInForwardingRecord ∧
   0 < source.respondentCopyDocumentIdentity ∧
   source.respondentCopyDocumentIdentity =
     source.respondentCopyDocumentIdentityInForwardingRecord ∧
+  source.respondentCopyOfForm39DocumentIdentity =
+    source.form39DocumentIdentity ∧
   0 < source.respondentCopyArtifactIdentity ∧
   source.respondentCopyArtifactIdentity =
     source.respondentCopyArtifactIdentityInForwardingRecord ∧
