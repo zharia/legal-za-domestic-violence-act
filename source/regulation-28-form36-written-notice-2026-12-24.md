@@ -40,3 +40,8 @@ This is a formalisation of the Regulation 28 requirements and Form 36's principa
 ### Form 36 copy to protection-order clerk — dispatch evidence refinement — 27 December 2026
 
 Regulation 28(1)(c) requires the SAPS member to send a copy of the written notice to the clerk dealing with protection orders. The source-evidence model now identifies the actual clerk-copy document and artifact, not merely the dispatch record. It requires the document to be the same Form 36 notice and the copy artifact to match the dispatch record. The artifact may be distinct from the original notice artifact, since this is a copy. Negative regressions reject detached document and artifact identities.
+
+
+### Exact-head CI acceptance — Form 36 clerk-copy dispatch artifact
+
+The Form 36 clerk-copy document/artifact continuity change passed the pinned Lean build, proof-hole scan and executable model inventory at code head `37a74823cba12db621287593a6fd6a4a29ab1cbd` in [run 52034193892](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52034193892). The earlier semantics-only run `52034155197` failed because it preceded the corresponding verification-fixture update; the subsequent exact code head passed.
