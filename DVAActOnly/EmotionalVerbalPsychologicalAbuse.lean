@@ -49,6 +49,7 @@ inductive DVASection1EmotionalAbuseIllustration
       (animalWelfareAffectsSubject : Nat)
   | nonConsensualDisclosureOfPrivateInformation (subject : Nat)
       (disclosureOrThreatenedDisclosure : Prop)
+      (disclosedToOthers : Prop)
       (noConsent : Prop)
       (informationIsSexualOrientationOrOtherPrivateInformation : Prop)
   | threatAgainstAnotherPersonOrTheirProperty (subject : Nat)
@@ -70,8 +71,8 @@ def DVASection1EmotionalAbuseIllustrationQualifies
       subject = complainant ∧ damage ∧ propertyVicinity = complainant
   | .harmOrThreatToAnimal subject _ harmOrThreat animalWelfareAffects =>
       subject = complainant ∧ harmOrThreat ∧ animalWelfareAffects = complainant
-  | .nonConsensualDisclosureOfPrivateInformation subject disclosure noConsent privateInformation =>
-      subject = complainant ∧ disclosure ∧ noConsent ∧ privateInformation
+  | .nonConsensualDisclosureOfPrivateInformation subject disclosure toOthers noConsent privateInformation =>
+      subject = complainant ∧ disclosure ∧ toOthers ∧ noConsent ∧ privateInformation
   | .threatAgainstAnotherPersonOrTheirProperty subject threat specifiedTarget =>
       subject = complainant ∧ threat ∧ specifiedTarget
   | .threatOfSuicideOrSelfHarm subject threat =>
@@ -273,12 +274,18 @@ example : ¬ DVASection1EmotionalAbuseIllustrationQualifies 1
   decide
 
 example : DVASection1EmotionalAbuseIllustrationQualifies 1
-    (.nonConsensualDisclosureOfPrivateInformation 1 True True True) := by
+    (.nonConsensualDisclosureOfPrivateInformation 1 True True True True) := by
   unfold DVASection1EmotionalAbuseIllustrationQualifies
   decide
 
 example : ¬ DVASection1EmotionalAbuseIllustrationQualifies 1
-    (.nonConsensualDisclosureOfPrivateInformation 1 True False True) := by
+    (.nonConsensualDisclosureOfPrivateInformation 1 True True False True) := by
+  unfold DVASection1EmotionalAbuseIllustrationQualifies
+  decide
+
+
+example : ¬ DVASection1EmotionalAbuseIllustrationQualifies 1
+    (.nonConsensualDisclosureOfPrivateInformation 1 True False True True) := by
   unfold DVASection1EmotionalAbuseIllustrationQualifies
   decide
 
