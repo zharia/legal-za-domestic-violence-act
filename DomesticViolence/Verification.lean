@@ -21249,7 +21249,11 @@ example : ¬ Regulation29NotificationSourceEvidenceLinked
 recipient-specific service packets. The recipient identities, service
 events, and service returns remain separately linked. -/
 example : Regulation29NotificationSourceEvidenceLinked
-    regulation29ValidNotification
+    { regulation29ValidNotification with
+      nationalCommissionerService := {
+        regulation29ValidNotification.nationalCommissionerService with
+        notificationArtifactIdentity := 29005
+      } }
     { regulation29ValidNotificationSource with
       commissionerNotificationArtifactIdentity := 29005
       commissionerNotificationArtifactIdentityInServicePacket := 29005 } := by
