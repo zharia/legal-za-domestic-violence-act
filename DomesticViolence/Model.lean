@@ -1301,33 +1301,4 @@ theorem older_person_unaddressed_category_remains_undetermined :
     olderPersonAgeDetermination .notSpecifiedByCurrentDefinition 70 = none := by decide
 
 
-/-! ## Section 1(2)(b): simultaneous application route -/
-
-structure Section1ConcurrentApplicationFacts where
-  complainant : Person
-  paragraphAApplicationMadeAndQualifies : Prop
-  section4ApplicationMade : Prop
-  applicationsMadeSimultaneously : Prop
-
-def Section1ConcurrentApplicationRouteAvailable
-    (f : Section1ConcurrentApplicationFacts) : Prop :=
-  f.paragraphAApplicationMadeAndQualifies ∧
-  f.section4ApplicationMade ∧
-  f.applicationsMadeSimultaneously
-
-theorem section1_2b_concurrent_route_requires_paragraph_a_application
-    (f : Section1ConcurrentApplicationFacts)
-    (h : Section1ConcurrentApplicationRouteAvailable f) :
-    f.paragraphAApplicationMadeAndQualifies := h.1
-
-theorem section1_2b_concurrent_route_requires_section4_application
-    (f : Section1ConcurrentApplicationFacts)
-    (h : Section1ConcurrentApplicationRouteAvailable f) :
-    f.section4ApplicationMade := h.2.1
-
-theorem section1_2b_concurrent_route_requires_simultaneity
-    (f : Section1ConcurrentApplicationFacts)
-    (h : Section1ConcurrentApplicationRouteAvailable f) :
-    f.applicationsMadeSimultaneously := h.2.2
-
 end DomesticViolenceAct
