@@ -3249,6 +3249,8 @@ inductive Regulation28DocumentDeliveryMode
 respondent particulars, personal attendance, hearing date/time, and the
 section 17(1)(a) charge particulars. -/
 structure Regulation28Form36Content where
+  caseIdentity : Nat
+  respondentIdentity : Nat
   /-- Calendar day of the hearing stated in Form 36; time/place remain
   represented by the prescribed-form completeness proposition. -/
   hearingDay : Nat
@@ -3268,6 +3270,8 @@ structure Regulation28Form36Content where
   memberCertifiesExplanationToRespondent : Prop
 
 def Regulation28Form36ContentComplete (f : Regulation28Form36Content) : Prop :=
+  0 < f.caseIdentity ∧
+  0 < f.respondentIdentity ∧
   0 < f.hearingDay ∧
   f.identifiesCourtAndCase ∧
   f.identifiesRespondent ∧
@@ -3385,6 +3389,8 @@ def Regulation28IdentityLinked (j : Regulation28IntegratedNotice) : Prop :=
   i.caseIdentity = i.caseIdentityInNotice ∧
   i.caseIdentity = i.caseIdentityInDocket ∧
   i.caseIdentity = i.caseIdentityInClerkCopy ∧
+  j.notice.form36.caseIdentity = i.caseIdentity ∧
+  j.notice.form36.respondentIdentity = i.respondentIdentity ∧
   i.protectionOrderClerkIdentity =
     i.protectionOrderClerkIdentityInDispatch ∧
   i.prosecutorDocketIdentity =
