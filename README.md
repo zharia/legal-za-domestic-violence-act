@@ -2785,3 +2785,10 @@ The four statutory effects—abuses, humiliates, degrades or otherwise violates 
 ### Latest DVA-only section 1 constituent verification — coercive behaviour
 
 The two enacted coercive-behaviour alternatives are separately represented: compelled abstention from conduct the complainant has a lawful right to do, or compelled action the complainant has a lawful right to abstain from doing. Both require compulsion or force; the corresponding lawful-right qualification is kept distinct. Exact-head full CI [52174227555](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52174227555) passed at `766894e8e3cc51a5f287f56c7fefd9eb521f7f24`. The current active handoff identifies respondent/third-party actor attribution as the next integration tranche; see [the execution handoff](docs/ACTIVE_EXECUTION_HANDOFF.md).
+
+
+### DVA section 1 — respondent attribution and weapon definition
+
+The respondent definition now preserves its own domestic-relationship gateway and direct-commission OR third-party-use alternatives. The third-party actor definition requires outsider status, a respondent nexus (conspiracy, procurement or use), and commission OR aiding. Exact-head full CI [52175049149](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52175049149) passed.
+
+The weapon definition is integrated into the Act-only core: six paragraph (a) classes retain an opaque Firearms Control Act s 1 qualification; paragraph (b) separately requires an “other” object likely to inflict grievous bodily harm OR a dangerous wound if used to commit an assault. Exact-head full CI [52175429146](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52175429146) passed. No external statute content is imported.
