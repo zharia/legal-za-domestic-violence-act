@@ -4472,6 +4472,14 @@ structure Regulation35ImportedRuleSourceEvidence where
   originalInstrumentSourceLocator : String
   originalInstrumentOriginRecorded : Prop
   originalInstrumentAuthenticityAssessed : Prop
+  firstAmendmentInstrumentDocumentIdentity : Nat
+  firstAmendmentInstrumentArtifactIdentity : Nat
+  firstAmendmentGazetteNumber : String
+  firstAmendmentNoticeNumber : String
+  firstAmendmentPublicationDate : String
+  firstAmendmentSourceLocator : String
+  firstAmendmentOriginRecorded : Prop
+  firstAmendmentAuthenticityAssessed : Prop
   amendmentInstrumentDocumentIdentity : Nat
   amendmentInstrumentArtifactIdentity : Nat
   amendmentGazetteNumber : String
@@ -4495,6 +4503,14 @@ def Regulation35ImportedRuleSourceEvidenceCompliant
   source.originalInstrumentSourceLocator ≠ "" ∧
   source.originalInstrumentOriginRecorded ∧
   source.originalInstrumentAuthenticityAssessed ∧
+  0 < source.firstAmendmentInstrumentDocumentIdentity ∧
+  0 < source.firstAmendmentInstrumentArtifactIdentity ∧
+  source.firstAmendmentGazetteNumber = "42338" ∧
+  source.firstAmendmentNoticeNumber = "R.498" ∧
+  source.firstAmendmentPublicationDate = "2019-03-29" ∧
+  source.firstAmendmentSourceLocator ≠ "" ∧
+  source.firstAmendmentOriginRecorded ∧
+  source.firstAmendmentAuthenticityAssessed ∧
   0 < source.amendmentInstrumentDocumentIdentity ∧
   0 < source.amendmentInstrumentArtifactIdentity ∧
   source.amendmentGazetteNumber = "44936" ∧
