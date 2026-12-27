@@ -36,3 +36,8 @@ The module is integrated into `DomesticViolenceActCore` and the executable inven
 ## Verification correction log
 
 The first integrated build compiled all other modules but failed in the route-specific freedom theorem because simplification represented `¬ List.isEmpty` as list inequality with the empty list. The theorem's conclusion has been aligned to that equivalent normal form in commit `6d7ef1b71983099d6d0dfe2a1f25d0c8a0498b38`. Exact-head full CI is pending; no acceptance claim is made until the core and executable inventory pass.
+
+
+## Verification acceptance
+
+The module is integrated into `DomesticViolenceActCore`; the executable reports three routes and six freedom-interest classes. Exact-head full CI [52170088676](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52170088676) passed at code head `6d7ef1b71983099d6d0dfe2a1f25d0c8a0498b38`, including whitespace validation, proof-hole scan, Lake resolution, full DVA-only Lean build and executable inventory.
