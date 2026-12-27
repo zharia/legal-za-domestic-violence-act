@@ -287,4 +287,66 @@ example : ¬ DVASection2BReportingProtectionLinked
     DVASection2BReportingDutySatisfied]
 
 
+
+example : DVASection2AReportingProtectionLinked
+    { reportFacts := {
+        reporterIdentity := 77
+        reportIdentity := 501
+        functionaryEvidence := .medicalPractitioner True
+        informationObtainedInCourseOfDuties := True
+        protectedPersonEvidence := .child 12
+        protectedPersonMayBeComplainant := True
+        reasonableGroundsAfterEvaluationToBelieveOrSuspect := True
+        reportCompletedWithoutDelay := True
+        riskAssessmentConducted := True
+        furtherServicesProvided := False
+        referralMade := False }
+      protectionFacts := {
+        reportIdentity := 501
+        reporterIdentity := 77
+        reportMade := True
+        reportMadeInTermsOfDVA := True
+        reportMadeInTermsOfSection2A2 := True
+        reportMadeInTermsOfSection2B1 := False
+        reportMadeInGoodFaith := True
+        identityDisclosureRequiredByInterestsOfJustice := False
+        identityKeptConfidential := True } } := by
+  simp [DVASection2AReportingProtectionLinked]
+
+example : DVASection2BReportingProtectionLinked
+    { reportFacts := {
+        reporterIdentity := 77
+        reportIdentity := 501
+        section2AFacts := {
+          reporterIdentity := 99
+          functionaryEvidence := .medicalPractitioner False
+          informationObtainedInCourseOfDuties := False
+          protectedPersonEvidence := .child 12
+          protectedPersonMayBeComplainant := False
+          reasonableGroundsAfterEvaluationToBelieveOrSuspect := False
+          reportCompletedWithoutDelay := False
+          riskAssessmentConducted := False
+          furtherServicesProvided := False
+          referralMade := False }
+        reporterAgeInYears := 40
+        protectedPersonEvidence := .child 12
+        knowsPersonIsOrHasBeenSubjectedToDomesticViolence := True
+        believesPersonIsOrHasBeenSubjectedToDomesticViolence := False
+        reasonablySuspectsPersonIsOrHasBeenSubjectedToDomesticViolence := False
+        reportMadeToPermittedSection2B1Recipient := True
+        reportMadeAsSoonAsPossible := True }
+      protectionFacts := {
+        reportIdentity := 501
+        reporterIdentity := 77
+        reportMade := True
+        reportMadeInTermsOfDVA := True
+        reportMadeInTermsOfSection2A2 := False
+        reportMadeInTermsOfSection2B1 := True
+        reportMadeInGoodFaith := True
+        identityDisclosureRequiredByInterestsOfJustice := False
+        identityKeptConfidential := True } } := by
+  simp [DVASection2BReportingProtectionLinked,
+    DVASection2BReportingDutySatisfied]
+
+
 end DomesticViolenceAct
