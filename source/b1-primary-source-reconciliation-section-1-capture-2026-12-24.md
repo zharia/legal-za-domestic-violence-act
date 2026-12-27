@@ -108,3 +108,8 @@ conditions are deliberately not inferred from s 1's commencement. Section
 U-010/A3. Model identity propositions are correlation inputs, not
 real-world authentication. Full aggregate/document completeness and
 operative legal acceptance remain open pending exact-head CI and review.
+
+
+## A5 consumer disposition update — 27 December 2026
+
+The older status text above predates the later document-specific links and should be read with this update. The identified statutory capture consumers in ss 4, 4A, 5 and 6 now use DvaCaptureEventEvidence / IsDvaCapture through their respective lifecycle wrappers. The s 5(3)(c), s 5(4)(c) and s 5(5)(b) triggers have separate order, no-interim service-return and anticipated-date notice links. The four-cluster implementation passed exact-head CI 51655691226; later s 5 links passed exact-head CI 51689552942, 51690043788 and 51689929455 respectively. The A5 model consumer layer is therefore implemented for the identified uses. U-082 remains open for the distinct external completeness/provenance/operability questions, and A3 still governs s 6A commencement. Do not treat those external questions as a reason to add a universal capture duty or to assume a live repository.
