@@ -2120,7 +2120,12 @@ structure Regulation25WarrantIdentityLink where
   caseIdentityInRepository : Nat
   caseIdentityInPoliceBundle : Nat
   complainantIdentityInOrder : Nat
+  complainantIdentityInForm33 : Nat
   complainantIdentityInStationChoice : Nat
+  respondentIdentity : Nat
+  respondentIdentityInProtectionOrder : Nat
+  respondentIdentityInWarrant : Nat
+  respondentIdentityInForm33 : Nat
   chosenPoliceStationIdentity : Nat
   chosenPoliceStationIdentityInSubmission : Nat
   issueDay : Nat
@@ -2143,6 +2148,11 @@ def Regulation25WarrantIdentityLinked (j : Regulation25WarrantJoin) : Prop :=
   l.caseReference = l.caseReferenceInRepository ∧
   l.caseReference = l.caseReferenceInPoliceBundle ∧
   0 < l.complainantIdentityInOrder ∧
+  l.complainantIdentityInOrder = l.complainantIdentityInForm33 ∧
+  0 < l.respondentIdentity ∧
+  l.respondentIdentity = l.respondentIdentityInProtectionOrder ∧
+  l.respondentIdentity = l.respondentIdentityInWarrant ∧
+  l.respondentIdentity = l.respondentIdentityInForm33 ∧
   0 < l.chosenPoliceStationIdentity ∧
   0 < l.issueDay ∧
   l.protectionOrderIdentity = l.protectionOrderIdentityInWarrant ∧
@@ -2199,7 +2209,12 @@ structure Regulation25WarrantSourceEvidence where
   caseIdentityInPoliceBundle : Nat
   complainantIdentity : Nat
   complainantIdentityInOrder : Nat
+  complainantIdentityInForm33 : Nat
   complainantIdentityInStationChoice : Nat
+  respondentIdentity : Nat
+  respondentIdentityInProtectionOrder : Nat
+  respondentIdentityInWarrant : Nat
+  respondentIdentityInForm33 : Nat
   chosenPoliceStationIdentity : Nat
   chosenPoliceStationIdentityInSubmission : Nat
   icmsCaptureRecordIdentity : Nat
@@ -2278,8 +2293,14 @@ def Regulation25WarrantSourceEvidenceLinked
   0 < source.complainantIdentity ∧
   source.complainantIdentity = join.identityLink.complainantIdentityInOrder ∧
   source.complainantIdentity = source.complainantIdentityInOrder ∧
+  source.complainantIdentity = source.complainantIdentityInForm33 ∧
   source.complainantIdentity =
     source.complainantIdentityInStationChoice ∧
+  0 < source.respondentIdentity ∧
+  source.respondentIdentity = join.identityLink.respondentIdentity ∧
+  source.respondentIdentity = source.respondentIdentityInProtectionOrder ∧
+  source.respondentIdentity = source.respondentIdentityInWarrant ∧
+  source.respondentIdentity = source.respondentIdentityInForm33 ∧
   0 < source.chosenPoliceStationIdentity ∧
   source.chosenPoliceStationIdentity =
     join.identityLink.chosenPoliceStationIdentity ∧
