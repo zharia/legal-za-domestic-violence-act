@@ -368,7 +368,7 @@ theorem dva_s17_1_d_uses_selected_text_version
        | .act14Of2021Section22 => .act14Of2021Section22
        | .act15Of2023Section19 => .act15Of2023Section19)
       f.paragraphDFacts := by
-  cases hParagraph
+  rw [hParagraph] at h
   cases version <;>
     simpa [DVASection17Subsection1OffenceCommitted] using h
 
