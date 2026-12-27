@@ -1,0 +1,23 @@
+# B1 primary-source reconciliation — DVA section 1 "weapon"
+
+**DVA anchor:** s 1(1), definition of "weapon"  
+**Amendment:** Act 14 of 2021 s 2, substituting s 1 in full  
+**Exact-text record:** `source/section-1-new-definitions-social-worker-through-weapon-exact-collation.md`, §4  
+**Status:** exact Gazette/current-transcription match; Act-only semantic module integrated; exact-head CI pending.
+
+## Enacted hierarchy
+
+One definition parent with two top-level paragraph alternatives:
+
+- (a) six enumerated categories, each qualified by the external Firearms Control Act 2000 s 1 definition;
+- (b) any other object meeting the DVA's likelihood condition if used to commit an assault.
+
+Paragraph (b) expressly excludes an object referred to in paragraph (a). Its harm threshold is disjunctive: likely to inflict grievous bodily harm OR a dangerous wound.
+
+## Formalisation boundary
+
+`DVAActOnly/Weapon.lean` contains six paragraph (a) constructors and one residual paragraph (b) constructor. The Firearms Control Act s 1 qualification is opaque; no Firearms Control Act text or legal test is imported. Paragraph (b) is represented by the DVA's own likelihood condition. The two routes are disjoint by construction.
+
+## Regression coverage
+
+All six paragraph (a) categories with opaque qualification; residual object with and without the likelihood condition; and exact item identity support for later Act-only consumer links.
