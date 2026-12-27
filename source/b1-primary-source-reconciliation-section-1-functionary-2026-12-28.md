@@ -4,7 +4,7 @@
 **Amendment:** Act 14 of 2021 s 2  
 **Primary source:** GG 45824, printed p. 10  
 **Exact-text source:** `source/section-1-new-definitions-expose-child-through-medical-practitioner-exact-collation.md`, §2  
-**Status:** exact Gazette/current-transcription match; detailed Act-only model integrated; exact-head CI pending.
+**Status:** exact Gazette/current-transcription match; detailed Act-only model and s 2A/s 2B consumer linkage accepted in exact-head full CI 52185898417.
 
 ## Enacted hierarchy
 
@@ -27,3 +27,6 @@ The model preserves each textual qualification instead of treating the six parag
 ## Integration boundary
 
 The detailed evidence type is new and integrated into the Act-only core. The pre-existing s 2A reporting consumer still accepts the legacy generic functionary evidence type; replacing that consumer input with the detailed type is an outstanding internal-consistency task. No external enactment or directive content is formalised.
+
+
+Exact-head full CI [52185898417](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52185898417) passed at `dc277f6c888d32621527b1fddf24ba3bb68bc57f`.
