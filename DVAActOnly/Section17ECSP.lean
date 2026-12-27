@@ -71,10 +71,11 @@ def dvaSection5B11Paragraphs : List DVASection5B11Paragraph :=
 theorem dva_s17_3_cross_references_four_s5b_paragraphs :
     dvaSection5B11Paragraphs.length = 4 := by decide
 
-theorem dva_s17_3_s5b_failure_mapping_is_injective :
-    Function.Injective DVASection5B11Paragraph.failure := by
-  intro left right h
-  cases left <;> cases right <;> simp_all [DVASection5B11Paragraph.failure]
+theorem dva_s17_3_s5b_failure_mapping_is_injective
+    (left right : DVASection5B11Paragraph)
+    (h : left.failure = right.failure) : left = right := by
+  cases left <;> cases right <;>
+    simp_all [DVASection5B11Paragraph.failure]
 
 /-! ## Service-provider and employee actor identity -/
 
