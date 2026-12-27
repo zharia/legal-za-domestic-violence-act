@@ -22159,13 +22159,17 @@ example : ¬ Regulation31NoticeSourceEvidenceLinked
     regulation30ValidForm38, regulation31ValidNotice, regulation31ValidForm39,
     regulation31ValidNoticeSource]
 
-/-- The complainant and respondent must receive distinct forwarding
-artifacts; one artifact cannot stand in for both party copies. -/
-example : ¬ Regulation31NoticeSourceEvidenceLinked
+/-- One Form 39 digital artifact may be reused for the court record
+and both recipient deliveries. The two forwarding records remain distinct. -/
+example : Regulation31NoticeSourceEvidenceLinked
     regulation30To31ValidWorkflow
     { regulation31ValidNoticeSource with
-      respondentCopyArtifactIdentity := 31004
-      respondentCopyArtifactIdentityInForwardingRecord := 31004 } := by
+      form39ArtifactIdentity := 31002
+      form39ArtifactIdentityInCourtRecord := 31002
+      complainantCopyArtifactIdentity := 31002
+      complainantCopyArtifactIdentityInForwardingRecord := 31002
+      respondentCopyArtifactIdentity := 31002
+      respondentCopyArtifactIdentityInForwardingRecord := 31002 } := by
   simp [Regulation31NoticeSourceEvidenceLinked,
     Regulation30To31WorkflowCompliant, Regulation30Compliant,
     Regulation30IdentityLinked, Regulation30Form38ContentComplete,
@@ -22175,13 +22179,12 @@ example : ¬ Regulation31NoticeSourceEvidenceLinked
     regulation30ValidForm38, regulation31ValidNotice, regulation31ValidForm39,
     regulation31ValidNoticeSource]
 
-/-- A forwarded party copy is a distinct artifact from the court's
-source Form 39 record. -/
+/-- The same notice artifact can be delivered to both parties, but the
+two party-forwarding events cannot collapse into one record. -/
 example : ¬ Regulation31NoticeSourceEvidenceLinked
     regulation30To31ValidWorkflow
     { regulation31ValidNoticeSource with
-      complainantCopyArtifactIdentity := 31002
-      complainantCopyArtifactIdentityInForwardingRecord := 31002 } := by
+      respondentForwardingRecordIdentity := 31007 } := by
   simp [Regulation31NoticeSourceEvidenceLinked,
     Regulation30To31WorkflowCompliant, Regulation30Compliant,
     Regulation30IdentityLinked, Regulation30Form38ContentComplete,
