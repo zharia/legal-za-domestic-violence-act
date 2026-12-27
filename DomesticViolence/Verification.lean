@@ -28241,7 +28241,9 @@ def section4ATestExpiryReportIdentityEvidence :
     clerkIdentity := 300
     clerkIdentityInFilingRecord := 300
     delegationIdentity := none
+    delegationIdentityInDelegationRecord := none
     delegationArtifactIdentity := none
+    delegationArtifactIdentityInDelegationRecord := none
     delegateSapsQualification := none
     delegateUnderStationCommand := False
     writtenDelegationRecorded := False
@@ -28310,7 +28312,9 @@ def section4ATestDelegateExpiryReportEvidence :
   { section4ATestExpiryReportIdentityEvidence with
     submitterIdentity := 122
     delegationIdentity := some 915
+    delegationIdentityInDelegationRecord := some 915
     delegationArtifactIdentity := some 916
+    delegationArtifactIdentityInDelegationRecord := some 916
     delegateIdentityInDelegationRecord := some 122
     delegateSapsQualification := some { qualifiesAsMemberUnderSAPSActSection1 := True }
     delegateUnderStationCommand := True
@@ -28356,6 +28360,40 @@ example : ¬ Section4AExpiryReportIdentityEvidenceLinked
     section4ATestNoticeClerkAdministration
     { section4ATestDelegateExpiryReportEvidence with
       delegateUnderStationCommand := False } := by
+  simp [Section4AExpiryReportIdentityEvidenceLinked,
+    Section4AExpiryReportDuty, Section4AClerkAdministrationCompliant,
+    IsDvaClerkOfCourt, section4ATestNoticeIssuance,
+    section4ATestDelegateExpiryReport, section4ATestExpiryReport,
+    section4ATestNoticeClerkAdministration,
+    section4ATestExpiryReportIdentityEvidence,
+    section4ATestDelegateExpiryReportEvidence,
+    ReasonableBeliefAssessment.CourtDetermined,
+    ReasonableSuspicionAssessment.CourtDetermined]
+
+/-- The delegation identity must match the identity in the
+delegation record, not merely be a positive detached token. -/
+example : ¬ Section4AExpiryReportIdentityEvidenceLinked
+    section4ATestNoticeIssuance section4ATestDelegateExpiryReport
+    section4ATestNoticeClerkAdministration
+    { section4ATestDelegateExpiryReportEvidence with
+      delegationIdentityInDelegationRecord := some 919 } := by
+  simp [Section4AExpiryReportIdentityEvidenceLinked,
+    Section4AExpiryReportDuty, Section4AClerkAdministrationCompliant,
+    IsDvaClerkOfCourt, section4ATestNoticeIssuance,
+    section4ATestDelegateExpiryReport, section4ATestExpiryReport,
+    section4ATestNoticeClerkAdministration,
+    section4ATestExpiryReportIdentityEvidence,
+    section4ATestDelegateExpiryReportEvidence,
+    ReasonableBeliefAssessment.CourtDetermined,
+    ReasonableSuspicionAssessment.CourtDetermined]
+
+/-- The written delegation artifact must match the artifact retained
+inside the delegation record. -/
+example : ¬ Section4AExpiryReportIdentityEvidenceLinked
+    section4ATestNoticeIssuance section4ATestDelegateExpiryReport
+    section4ATestNoticeClerkAdministration
+    { section4ATestDelegateExpiryReportEvidence with
+      delegationArtifactIdentityInDelegationRecord := some 920 } := by
   simp [Section4AExpiryReportIdentityEvidenceLinked,
     Section4AExpiryReportDuty, Section4AClerkAdministrationCompliant,
     IsDvaClerkOfCourt, section4ATestNoticeIssuance,
