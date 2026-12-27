@@ -22870,6 +22870,9 @@ def regulation35CivilLegalAidAssessment :
     applicantIdentity := 3501
     domesticViolenceMatter := True
     civilMatter := True
+    waitingPeriodApplied := False
+    civilProceedingInvolvesChild := False
+    childMatterPriorityApplied := False
     protectionOfChildBestInterests := False
     protectedChildIdentity := none
     goodProspectsOfSuccess := True
@@ -22883,6 +22886,9 @@ def regulation35ChildProtectionCivilAssessment :
     Regulation35CivilLegalAidAssessment :=
   { regulation35CivilLegalAidAssessment with
     applicantIdentity := 3502
+    waitingPeriodApplied := True
+    civilProceedingInvolvesChild := True
+    childMatterPriorityApplied := True
     protectionOfChildBestInterests := True
     protectedChildIdentity := some 3502
     writtenMeritReportRequired := False
@@ -22975,6 +22981,41 @@ example : ¬ Regulation35CivilLegalAidAssessmentLinked
     regulation35InitialConsultationApplication
     { regulation35CivilLegalAidAssessment with
       writtenMeritReportPrepared := False } := by
+  simp [Regulation35CivilLegalAidAssessmentLinked,
+    Regulation35CivilLegalAidAssessmentCompliant,
+    Regulation35LegalAidApplicationLinked,
+    Regulation35CaseScopeCompliant, Regulation35PersonScopeCompliant,
+    regulation35ValidCaseScope, regulation35ComplainantPerson,
+    regulation35ChildWithDisabilityPerson,
+    regulation35InitialConsultationApplication,
+    regulation35CivilLegalAidAssessment]
+
+/-- If a waiting period is imposed on a civil matter involving a
+child, the matter must receive the prescribed priority treatment. -/
+example : ¬ Regulation35CivilLegalAidAssessmentLinked
+    regulation35ValidCaseScope
+    regulation35ChildProtectionApplication
+    { regulation35ChildProtectionCivilAssessment with
+      childMatterPriorityApplied := False } := by
+  simp [Regulation35CivilLegalAidAssessmentLinked,
+    Regulation35CivilLegalAidAssessmentCompliant,
+    Regulation35LegalAidApplicationLinked,
+    Regulation35CaseScopeCompliant, Regulation35PersonScopeCompliant,
+    regulation35ValidCaseScope, regulation35ComplainantPerson,
+    regulation35ChildWithDisabilityPerson,
+    regulation35InitialConsultationApplication,
+    regulation35ChildProtectionApplication,
+    regulation35ChildProtectionCivilAssessment,
+    regulation35CivilLegalAidAssessment]
+
+/-- A matter cannot claim child-involved priority without a child in the
+same case scope. -/
+example : ¬ Regulation35CivilLegalAidAssessmentLinked
+    { regulation35ValidCaseScope with
+      persons := [regulation35ComplainantPerson] }
+    regulation35InitialConsultationApplication
+    { regulation35CivilLegalAidAssessment with
+      civilProceedingInvolvesChild := True } := by
   simp [Regulation35CivilLegalAidAssessmentLinked,
     Regulation35CivilLegalAidAssessmentCompliant,
     Regulation35LegalAidApplicationLinked,
