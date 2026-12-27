@@ -40292,6 +40292,7 @@ def regulation27ValidForm35Content : Regulation27Form35Content :=
     respondentWorkTelephoneRecorded := True
     breachDatesRecorded := True
     breachPlacesRecorded := True
+    statesRespondentContravenedProtectionOrder := True
     breachedTermIdentified := True
     fullMannerOrExtentDetailsRecorded := True
     deponentSignatureRecorded := True
@@ -40358,6 +40359,14 @@ example : ¬ Regulation27Form35ContentCompliant
 example : ¬ Regulation27Form35ContentCompliant
     { regulation27ValidForm35Content with
       fullMannerOrExtentDetailsRecorded := False } := by
+  simp [Regulation27Form35ContentCompliant, regulation27ValidForm35Content]
+
+/-- Form 35 must expressly state that the respondent contravened
+the protection order; merely identifying dates, places and a breached
+term does not state the contravention itself. -/
+example : ¬ Regulation27Form35ContentCompliant
+    { regulation27ValidForm35Content with
+      statesRespondentContravenedProtectionOrder := False } := by
   simp [Regulation27Form35ContentCompliant, regulation27ValidForm35Content]
 
 example : ¬ Regulation27Form35ContentCompliant
