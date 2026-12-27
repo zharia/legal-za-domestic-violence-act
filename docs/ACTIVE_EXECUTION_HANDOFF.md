@@ -20,9 +20,11 @@ Coercive behaviour is represented by its two enacted alternatives: compelled abs
 
 ## Current active work
 
-Section 1(2)(a)–(c) is now formalised in the Act-only core. Exact-head full CI passed for paragraph (c) at [52176561511](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52176561511) and for paragraphs (a)–(b) at [52176677591](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52176677591). The external Protection from Harassment Act classification remains opaque; no external content or remedy merits are modelled.
+DVA section 1(2)(a)–(c) is accepted in the Act-only core. Paragraphs (a)–(b) passed exact-head full CI [52176677591](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52176677591); paragraph (c) passed [52176561511](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52176561511). The external Protection from Harassment Act classification remains opaque; no external content is imported.
 
-The section 1(1) respondent/third-party actor definitions and weapon definition are also accepted. The current next task is the final “this Act includes the regulations” definition. Record only the DVA's literal inclusion reference as an opaque symbol; do not import or formalise any regulations. Then continue the remaining section 1 definitions that are not yet faithfully represented in the Act-only core, beginning with the earliest outstanding defined term in statutory order.
+The final "this Act includes the regulations" definition is now represented only as a literal DVA cross-reference marker. Core integration passed; executable inventory and exact-head full CI are pending. No regulations are imported, defined or formalised.
+
+The next earliest outstanding section 1 defined term is **educator**. Rework it in the Act-only path from the DVA's own wording: preserve its own activity and inclusion alternatives, and leave every external statutory/institutional classification as an opaque cross-reference. Do not import or formalise the other Acts named by the DVA. Continue through the remaining section 1 definitions in statutory order, then the rest of Act 116 and its amendments.
 
 > **HISTORICAL HANDOFF SNAPSHOTS BELOW — SUPERSEDED.** These records preserve prior work and decisions. They may contain obsolete scope statements, stale code heads, old CI statuses, or references to external legislation, regulations, directives, National Instructions, Legal Aid, case law, forms or manuals. None of that material is current DVA scope or an active task. Do not resume or count it. Where an older statement conflicts with the binding project boundary and active build status above, this current handoff, `docs/DVA_SCOPE_MANDATE.md` and `AGENTS.md` control.
 
