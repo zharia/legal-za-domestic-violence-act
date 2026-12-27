@@ -19919,7 +19919,28 @@ example :
 
 example :
     Regulation25Compliant
-      { warrantAuthorisedAndIssuedByCourt := True
+      { form33Content := {
+          identifiesCourtDistrict := True
+          identifiesCourtSittingPlace := True
+          recordsApplicationNumber := True
+          identifiesApplicant := True
+          applicantIdentityNumberRecorded := True
+          applicantDateOfBirthRecorded := False
+          identifiesRespondent := True
+          respondentIdentityNumberRecorded := True
+          respondentDateOfBirthRecorded := False
+          identifiesCourtAndDateOfProtectionOrder := True
+          statesWarrantAuthorisedUnderSection8_1_a := True
+          statesExecutionSuspendedUntilBreach := True
+          statesRespondentMustHaveBeenServedWithProtectionOrder := True
+          statesComplainantMustSubmitAffidavitOfBreach := True
+          statesAffidavitMustDescribeNatureAndCircumstancesOfBreach := True
+          statesPoliceMayArrestUponReceiptOfAffidavit := True
+          statesImmediateArrestUnderSection8_4_b := True
+          identifiesAllegedOffenceUnderSection17_1_a := True
+          recordsIssuePlaceAndDate := True
+          magistrateSignatureRecorded := True }
+        warrantAuthorisedAndIssuedByCourt := True
         warrantCorrespondsSubstantiallyWithForm33 := True
         capturedOnICMSOnDayOfIssue := True
         uploadedToRepositoryWithRelevantInformation := True
@@ -39451,8 +39472,31 @@ example : ¬ Regulation24AlternativeServiceJoinCompliant
 
 /-! ## Regulation 25 Form 33 warrant, same-day capture and police delivery -/
 
+def regulation25ValidForm33Content : Regulation25Form33Content :=
+  { identifiesCourtDistrict := True
+    identifiesCourtSittingPlace := True
+    recordsApplicationNumber := True
+    identifiesApplicant := True
+    applicantIdentityNumberRecorded := True
+    applicantDateOfBirthRecorded := False
+    identifiesRespondent := True
+    respondentIdentityNumberRecorded := True
+    respondentDateOfBirthRecorded := False
+    identifiesCourtAndDateOfProtectionOrder := True
+    statesWarrantAuthorisedUnderSection8_1_a := True
+    statesExecutionSuspendedUntilBreach := True
+    statesRespondentMustHaveBeenServedWithProtectionOrder := True
+    statesComplainantMustSubmitAffidavitOfBreach := True
+    statesAffidavitMustDescribeNatureAndCircumstancesOfBreach := True
+    statesPoliceMayArrestUponReceiptOfAffidavit := True
+    statesImmediateArrestUnderSection8_4_b := True
+    identifiesAllegedOffenceUnderSection17_1_a := True
+    recordsIssuePlaceAndDate := True
+    magistrateSignatureRecorded := True }
+
 def regulation25ValidWarrantIssue : Regulation25WarrantIssue :=
-  { warrantAuthorisedAndIssuedByCourt := True
+  { form33Content := regulation25ValidForm33Content
+    warrantAuthorisedAndIssuedByCourt := True
     warrantCorrespondsSubstantiallyWithForm33 := True
     capturedOnICMSOnDayOfIssue := True
     uploadedToRepositoryWithRelevantInformation := True
@@ -39662,6 +39706,37 @@ example : Regulation25WarrantJoinCompliant regulation25ValidWarrantJoin := by
   simp [Regulation25WarrantJoinCompliant, Regulation25WarrantIdentityLinked,
     Regulation25Compliant, regulation25ValidWarrantJoin,
     regulation25ValidWarrantIssue]
+
+/-- Form 33 must retain the statutory suspension condition; a
+warrant that omits the breach condition is not a complete prescribed form. -/
+example : ¬ Regulation25Form33ContentComplete
+    { regulation25ValidForm33Content with
+      statesExecutionSuspendedUntilBreach := False } := by
+  simp [Regulation25Form33ContentComplete, regulation25ValidForm33Content]
+
+/-- Form 33's applicant identifier must contain an identity number or
+date of birth; neither may be omitted together. -/
+example : ¬ Regulation25Form33ContentComplete
+    { regulation25ValidForm33Content with
+      applicantIdentityNumberRecorded := False
+      applicantDateOfBirthRecorded := False } := by
+  simp [Regulation25Form33ContentComplete, regulation25ValidForm33Content]
+
+/-- The prescribed form permits date of birth as the identifier where
+an identity number is not recorded. -/
+example : Regulation25Form33ContentComplete
+    { regulation25ValidForm33Content with
+      applicantIdentityNumberRecorded := False
+      applicantDateOfBirthRecorded := True } := by
+  simp [Regulation25Form33ContentComplete, regulation25ValidForm33Content]
+
+/-- Form 33 must preserve the requirement that the respondent has been
+served with the protection order before the suspended warrant can be
+executed. -/
+example : ¬ Regulation25Form33ContentComplete
+    { regulation25ValidForm33Content with
+      statesRespondentMustHaveBeenServedWithProtectionOrder := False } := by
+  simp [Regulation25Form33ContentComplete, regulation25ValidForm33Content]
 
 example : ¬ Regulation25WarrantSourceEvidenceLinked
     regulation25ValidWarrantJoin
