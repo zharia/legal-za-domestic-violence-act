@@ -4521,6 +4521,9 @@ structure Regulation35MeansTestScheduleSourceEvidence where
   householdMonthlyIncomeLimit : Nat
   movableAssetsLimitWithoutImmovableProperty : Nat
   combinedAssetsLimitWithImmovableProperty : Nat
+  annualCpiAdjustmentApplied : Prop
+  thresholdsRoundedUpToNext100 : Prop
+  effectiveFromFirstApril : Prop
   sourceOriginRecorded : Prop
   authenticityAssessed : Prop
 
@@ -4535,6 +4538,9 @@ def Regulation35MeansTestScheduleSourceCompliant
   source.householdMonthlyIncomeLimit = 10200 ∧
   source.movableAssetsLimitWithoutImmovableProperty = 173300 ∧
   source.combinedAssetsLimitWithImmovableProperty = 812800 ∧
+  source.annualCpiAdjustmentApplied ∧
+  source.thresholdsRoundedUpToNext100 ∧
+  source.effectiveFromFirstApril ∧
   source.sourceOriginRecorded ∧
   source.authenticityAssessed ∧
   schedule.effectiveFrom = source.effectiveFrom ∧
