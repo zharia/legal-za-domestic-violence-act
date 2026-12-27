@@ -17,3 +17,7 @@ Positive cases cover each of the four DVA effect routes, including one where the
 ## Verification
 
 The module and core import are committed. Exact-head CI for the sexual-abuse module, core and executable inventory is pending. No acceptance is claimed until full Lean build and executable inventory pass.
+
+## Exact-head verification accepted
+
+Exact-head full CI [52165245832](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52165245832) passed at code head `9c53b7edbec06c5fbd31f8d7be0c8535325769ca`, including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
