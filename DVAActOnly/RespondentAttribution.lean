@@ -10,6 +10,25 @@ The third-party actor's absence of a domestic relationship is checked using
 the DVA's own six-route relationship predicate. No external law is imported.
 -/
 
+
+def dvaSection1ThirdPartyActorNexusRoutes : List String :=
+  ["conspired with respondent","procured by respondent","used by respondent"]
+
+theorem dva_s1_third_party_actor_has_three_respondent_nexus_routes :
+    dvaSection1ThirdPartyActorNexusRoutes.length = 3 := by decide
+
+def dvaSection1ThirdPartyActorParticipationRoutes : List String :=
+  ["committed or allegedly committed an act","aided or allegedly aided respondent"]
+
+theorem dva_s1_third_party_actor_has_two_participation_routes :
+    dvaSection1ThirdPartyActorParticipationRoutes.length = 2 := by decide
+
+def dvaSection1RespondentRoutes : List String :=
+  ["committed or allegedly committed an act","used or allegedly used a third-party actor"]
+
+theorem dva_s1_respondent_has_two_routes :
+    dvaSection1RespondentRoutes.length = 2 := by decide
+
 structure DVASection1ThirdPartyActorFacts where
   actorIdentity : Nat
   respondentIdentity : Nat
