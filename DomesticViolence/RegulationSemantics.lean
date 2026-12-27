@@ -4556,8 +4556,11 @@ application. Household status and asset ownership select the applicable
 thresholds. A property-owning applicant must reside in at least one owned
 property unless Legal Aid South Africa decides otherwise. -/
 structure Regulation35MeansTestAssessment where
+  assessmentIdentity : Nat
   caseIdentity : Nat
   applicantIdentity : Nat
+  incomeCalculationArtifactIdentity : Nat
+  assetCalculationArtifactIdentity : Nat
   assessmentDate : String
   assessmentOnOrAfterScheduleEffectiveDate : Prop
   isHouseholdMember : Prop
@@ -4583,8 +4586,11 @@ def Regulation35MeansTestAssessmentLinked
   Regulation35LegalAidGeneralPolicyLinked scope application policy ∧
   policy.proceedingIsCivilMatter ∧
   policy.qualifiesUnderApplicableLegalAidRules ∧
+  0 < assessment.assessmentIdentity ∧
   assessment.caseIdentity = application.caseIdentity ∧
   assessment.applicantIdentity = application.applicantIdentity ∧
+  0 < assessment.incomeCalculationArtifactIdentity ∧
+  0 < assessment.assetCalculationArtifactIdentity ∧
   assessment.assessmentOnOrAfterScheduleEffectiveDate ∧
   assessment.householdStatusAssessmentRecorded ∧
   assessment.incomeAssessmentRecorded ∧
@@ -4605,6 +4611,54 @@ def Regulation35MeansTestAssessmentLinked
       assessment.netMovableAssets ≤
         schedule.movableAssetsLimitWithoutImmovableProperty)) ∧
   Regulation35MeansTestScheduleSourceCompliant schedule source
+
+/-- Regulation 28 treatment of income, assets and supporting proof.
+The calculation artefacts are joined to the exact Regulation 27 assessment,
+so an otherwise plausible threshold result cannot be based on unadjusted
+income or omitted controlled assets. -/
+structure Regulation35MeansTestTreatment where
+  assessmentIdentity : Nat
+  incomeCalculationArtifactIdentity : Nat
+  assetCalculationArtifactIdentity : Nat
+  sassaGrantReceived : Prop
+  sassaGrantExcludedFromIncome : Prop
+  maintenanceOrChildSupportReceived : Prop
+  maintenanceOrChildSupportIncludedInIncome : Prop
+  relatedEntityAssetControlledForApplicantBenefit : Prop
+  controlledAssetIncludedInNetAssets : Prop
+  litigationOrPossibleLitigationAgainstSpouse : Prop
+  meansTestAssessedAsIfNoSpouse : Prop
+  documentaryProofRequested : Prop
+  documentaryProofProvided : Prop
+  writtenAssetDisclosureRequested : Prop
+  writtenAssetDisclosureProvided : Prop
+  proofOfNaturalPersonProvided : Prop
+  proofOfIndigenceProvided : Prop
+  forensicInvestigationConducted : Prop
+
+def Regulation35MeansTestTreatmentCompliant
+    (assessment : Regulation35MeansTestAssessment)
+    (treatment : Regulation35MeansTestTreatment) : Prop :=
+  0 < treatment.assessmentIdentity ∧
+  treatment.assessmentIdentity = assessment.assessmentIdentity ∧
+  treatment.incomeCalculationArtifactIdentity =
+    assessment.incomeCalculationArtifactIdentity ∧
+  treatment.assetCalculationArtifactIdentity =
+    assessment.assetCalculationArtifactIdentity ∧
+  (treatment.sassaGrantReceived →
+    treatment.sassaGrantExcludedFromIncome) ∧
+  (treatment.maintenanceOrChildSupportReceived →
+    treatment.maintenanceOrChildSupportIncludedInIncome) ∧
+  (treatment.relatedEntityAssetControlledForApplicantBenefit →
+    treatment.controlledAssetIncludedInNetAssets) ∧
+  (treatment.litigationOrPossibleLitigationAgainstSpouse →
+    treatment.meansTestAssessedAsIfNoSpouse) ∧
+  (treatment.documentaryProofRequested →
+    treatment.documentaryProofProvided) ∧
+  (treatment.writtenAssetDisclosureRequested →
+    treatment.writtenAssetDisclosureProvided) ∧
+  treatment.proofOfNaturalPersonProvided ∧
+  treatment.proofOfIndigenceProvided
 
 /-- Documentary provenance for the imported Legal Aid South Africa
 Regulations: original GN R.745/2017 and the R.680/2021 amendment which
