@@ -8,30 +8,30 @@ Nothing outside the enacted DVA corpus is included. Regulations, prescribed form
 
 ## Latest accepted increment — 27 December 2026
 
-**Full CI passed.** Exact-head run [52165034871](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52165034871) passed at code head `e29144daf1312693fd3c3c0854fe22560f8d901c`, including whitespace validation, proof-hole scan, Lake resolution, full DVA-only Lean build and executable inventory.
+**Latest accepted code increment:** section 1 intimidation. Exact-head run [52168003388](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52168003388) passed at code head `16da065cebc7519fa2ab30d4fda5a6d2de2e1b5c`, including whitespace validation, proof-hole scan, Lake resolution, full DVA-only Lean build and executable inventory.
 
 ### Current formalisation coverage
 
-- **Section 1:** child and disability definitions; functionary classes and both s 2A(1) designation routes; six domestic-relationship routes; related-person routes; 16-form domestic-violence inventory; detailed physical-abuse, economic-abuse, sexual-abuse and emotional/verbal/psychological-abuse predicates.
+- **Section 1:** child and disability definitions; functionary classes and both s 2A(1) designation routes; six domestic-relationship routes; related-person routes; 16-form domestic-violence inventory; detailed physical-abuse, economic-abuse, sexual-abuse, emotional/verbal/psychological-abuse and intimidation predicates. The harassment module is in core-integration verification.
 - **Sections 2A and 2B:** functionary/adult reporting triggers; same-reporter residual-route exclusion; protected-person and age qualifications; social-worker/SAPS recipients; prescribed form/manner/reasons; reporting delay and risk assessment; good-faith immunity and identity confidentiality with the interests-of-justice exception.
 - **Sections 5A and 5B:** witness subpoena/warning gateways and failure routes; provider response deadline/extension, materially false affidavit, removal/disabling order and 48-hour respondent notification.
 - **Section 17:** date-free text-versioned s 17(1)(d) variants; all four s 17(1) offence classes and conviction profiles; s 17(2) composed with s 5A(3); s 17(3) composed with all four s 5B(11) predicates and identity-linked provider/employee penalties; s 17(4) composed with s 2B(4).
 - **Section 18B:** statutory issuer, consultation, Gazette publication, eight minimum topics, disciplinary coverage and Parliament-before-effect requirements. Actual directive and National Instruction content is not modelled.
 
-The 16-form inventory is not semantic completion of all forms. Physical abuse, economic abuse and sexual abuse are the three detailed constituent predicates currently completed. Thirteen form-specific predicates remain outstanding.
+The 16-form inventory is not semantic completion of all forms. Physical abuse, economic abuse, sexual abuse, emotional/verbal/psychological abuse and intimidation are the five detailed constituent predicates currently completed. Eleven form-specific predicates remain outstanding; harassment is the next module in integration verification.
 
 ## Next execution target
 
-**Section 1 intimidation integration, then harassment.** The intimidation module has been written and its module build passed; finish core integration and full CI, then formalise harassment.
+**Complete section 1 harassment integration, then sexual harassment.** The harassment module exists and its standalone build passed; resolve the current core integration and executable-inventory run before treating it as accepted.
 
 ## Outstanding work, in order
 
-1. Complete and CI-accept the DVA section 1 intimidation core integration.
-2. Complete the DVA section 1 harassment definition.
-3. Complete the remaining 10 unformalised domestic-violence form predicates, retaining each statutory qualifier and any DVA-defined cross-reference.
-3. Complete the remaining section 1 definitions (including complainant/respondent and other defined terms) and bind form evidence to the same complainant/respondent identities.
-4. Continue through the remaining DVA provisions and amendment-version traceability using only Act 116 and its amending Acts.
-5. Maintain positive, negative and boundary regressions and exact-head full CI after each substantive increment.
+1. Complete and exact-head CI-accept the DVA section 1 harassment core integration.
+2. Formalise the DVA section 1 sexual-harassment definition.
+3. Complete the remaining 10 unformalised domestic-violence form predicates, retaining each statutory qualifier and DVA-defined cross-reference.
+4. Complete remaining section 1 definitions (including complainant/respondent and other defined terms) and bind form evidence to the same complainant/respondent identities.
+5. Continue through the remaining DVA provisions and amendment-version traceability using only Act 116 and its amending Acts.
+6. Maintain positive, negative and boundary regressions and exact-head full CI after each substantive increment.
 
 ## Working rules
 
