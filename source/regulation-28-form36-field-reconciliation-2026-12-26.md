@@ -101,3 +101,8 @@ The Regulation 28 clerk identity join and prosecutor-docket destination identity
 ### Regulation 28 Form 36 case/respondent identity continuity — 27 December 2026
 
 The typed `Regulation28Form36Content` now carries positive `caseIdentity` and `respondentIdentity` values. Form 36 completeness requires both, and the integrated identity predicate requires the Form 36 case identity to equal the case joined across the notice, prosecutor docket and clerk copy, and the Form 36 respondent identity to equal the respondent joined across the notice, handing certificate and duplicate notice. Added independent negative regressions that substitute the Form 36 respondent or case while leaving the rest of the integrated packet unchanged. This closes a gap where Form 36 could be individually complete and the surrounding records internally consistent, yet the form itself could name a different case or respondent. The positive fixture now carries the same case/respondent identities across the form and packet. Exact-head CI pending.
+
+
+### Regulation 28 conviction-to-penalty sequencing — 27 December 2026
+
+`Regulation28SentenceLawful` now requires a conviction if either a fine or imprisonment is imposed, and requires a conviction to be accompanied by a fine, imprisonment or both. The one-year maximum imprisonment condition remains independent. Added a positive no-conviction/no-penalty case and a negative regression rejecting a penalty imposed without conviction. This makes the model reflect the Regulation 28(3) wording that liability to the prescribed penalty follows conviction, rather than merely limiting imprisonment duration after conviction. No fine ceiling is inferred because the subregulation specifies none. Exact-head CI pending.
