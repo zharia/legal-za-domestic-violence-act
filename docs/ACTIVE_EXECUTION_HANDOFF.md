@@ -1,3 +1,11 @@
+## Latest verified-work candidate — DVA ss 1 and 2A(1) — 27 December 2026
+
+The section 1 functionary definition now uses the exact two alternatives in s 2A(1): belonging to a class/category of persons, or employment by a class/category of entities. Both routes require Ministerial designation by notice in the Gazette. The two routes, positive cases and both negative designation gates are represented in Lean; the core and executable inventories expose the count. The section 1 domestic-relationship and related-person examples have also been corrected to prove Prop-valued predicates by unfolding their definitions.
+
+Code head: `8fc10161aac1dc84785be0d9b07569f5efe21ca3`. Exact-head workflow [52162964542](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52162964542) was in progress at the time of this handoff. Do not claim acceptance until full CI completes successfully. The contemporaneous source record is `source/dva-section2a1-designation-routes-2026-12-27.md`.
+
+**Next statutory work after verification:** continue the DVA's own section 18B provisions because s 2A(2)(b) expressly points to the risk assessment contemplated there; represent only the actual s 18B text. Do not import the departmental directives or any regulations/forms.
+
 ## Current DVA formalisation status — 27 December 2026
 
 Primary subject: Domestic Violence Act 116 of 1998. Legal Aid Regulations/Manual material remains a separately attributed external dependency and does not count as DVA text or DVA completion.
