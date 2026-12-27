@@ -25160,10 +25160,32 @@ def regulation35ComplainantMeansTest :
     combinedNetImmovableAndMovableAssets := 0
     residesInOwnedImmovableProperty := False
     legalAidSAResidenceException := False
+    legalAidSAResidenceExceptionDecisionIdentity := none
+    legalAidSAResidenceExceptionDecisionRecorded := False
+    legalAidSAResidenceExceptionMadeByLegalAidSouthAfrica := False
+    legalAidSAResidenceExceptionSourceLocator := ""
+    legalAidSAResidenceExceptionSourceOriginRecorded := False
+    legalAidSAResidenceExceptionAuthenticityAssessed := False
     childFamilyMeansTestRecorded := False
     householdStatusAssessmentRecorded := True
     incomeAssessmentRecorded := True
     assetAssessmentRecorded := True }
+
+def regulation35PropertyOwnerResidenceExceptionMeansTest :
+    Regulation35MeansTestAssessment :=
+  { regulation35ComplainantMeansTest with
+    ownsImmovableProperty := True
+    netMovableAssets := 0
+    combinedNetImmovableAndMovableAssets := 700000
+    residesInOwnedImmovableProperty := False
+    legalAidSAResidenceException := True
+    legalAidSAResidenceExceptionDecisionIdentity := some 35640
+    legalAidSAResidenceExceptionDecisionRecorded := True
+    legalAidSAResidenceExceptionMadeByLegalAidSouthAfrica := True
+    legalAidSAResidenceExceptionSourceLocator :=
+      "Legal Aid South Africa recorded residence exception decision"
+    legalAidSAResidenceExceptionSourceOriginRecorded := True
+    legalAidSAResidenceExceptionAuthenticityAssessed := True }
 
 def regulation35ChildFamilyMeansTest :
     Regulation35MeansTestAssessment :=
