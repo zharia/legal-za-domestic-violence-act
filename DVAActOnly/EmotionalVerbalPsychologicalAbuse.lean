@@ -173,7 +173,7 @@ def DVASection1EmotionalAbuseIllustrationSubject :
   | .obsessivePossessivenessOrJealousy subject _ _ => subject
   | .wilfulPropertyDamageInCloseVicinity subject _ _ => subject
   | .harmOrThreatToAnimal subject _ _ _ => subject
-  | .nonConsensualDisclosureOfPrivateInformation subject _ _ _ => subject
+  | .nonConsensualDisclosureOfPrivateInformation subject _ _ _ _ => subject
   | .threatAgainstAnotherPersonOrTheirProperty subject _ _ => subject
   | .threatOfSuicideOrSelfHarm subject _ => subject
 
