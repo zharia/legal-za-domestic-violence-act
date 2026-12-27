@@ -4413,6 +4413,101 @@ def Regulation35CaseScopeCompliant (scope : Regulation35CaseScope) : Prop :=
     Regulation35PersonScopeCompliant person) ∧
   List.Nodup (scope.persons.map fun person => person.personIdentity)
 
+/-- The imported Legal Aid Regulations distinguish an initial
+consultation from representation at a court hearing. Regulation 13 uses
+"may": satisfying the modelled conditions makes a grant permissible; it
+does not compel Legal Aid South Africa to grant assistance. -/
+inductive Regulation35LegalAidPurpose where
+  | initialConsultation
+  | courtHearingRepresentation
+  deriving DecidableEq, Repr
+
+structure Regulation35LegalAidApplication where
+  caseIdentity : Nat
+  applicantIdentity : Nat
+  purpose : Regulation35LegalAidPurpose
+  domesticViolenceMatter : Prop
+  adviceOnRights : Prop
+  adviceOnProcedure : Prop
+  adviceOnProspects : Prop
+  claimOrDefenceGoodProspects : Prop
+  opposingPartyRepresentedByPractitionerOrIsPractitioner : Prop
+  applicantOver60 : Prop
+  applicantDisabled : Prop
+
+/-- The legal-aid applicant must be one of the persons identified in the
+Regulation 35 case scope. The age-over-60 and disability gateways in
+Legal Aid Regulation 13(2)(b)(ii) are represented separately from the
+Domestic Violence Regulations' "older person" class. -/
+def Regulation35LegalAidApplicationLinked
+    (scope : Regulation35CaseScope)
+    (application : Regulation35LegalAidApplication) : Prop :=
+  Regulation35CaseScopeCompliant scope ∧
+  0 < application.caseIdentity ∧
+  application.caseIdentity = scope.caseIdentity ∧
+  0 < application.applicantIdentity ∧
+  (∃ person, person ∈ scope.persons ∧
+    person.personIdentity = application.applicantIdentity) ∧
+  application.domesticViolenceMatter ∧
+  (match application.purpose with
+   | .initialConsultation =>
+       application.adviceOnRights ∧
+       application.adviceOnProcedure ∧
+       application.adviceOnProspects
+   | .courtHearingRepresentation =>
+       application.claimOrDefenceGoodProspects ∧
+       (application.opposingPartyRepresentedByPractitionerOrIsPractitioner ∨
+        application.applicantOver60 ∨ application.applicantDisabled))
+
+/-- Documentary provenance for the imported Legal Aid South Africa
+Regulations: original GN R.745/2017 and the R.680/2021 amendment which
+substituted both subregulations 13(1) and 13(2). The supplied legal
+interpretation of the amended text remains reviewable legal judgement. -/
+structure Regulation35ImportedRuleSourceEvidence where
+  originalInstrumentDocumentIdentity : Nat
+  originalInstrumentArtifactIdentity : Nat
+  originalInstrumentGazetteNumber : String
+  originalInstrumentNoticeNumber : String
+  originalInstrumentPublicationDate : String
+  originalInstrumentSourceLocator : String
+  originalInstrumentOriginRecorded : Prop
+  originalInstrumentAuthenticityAssessed : Prop
+  amendmentInstrumentDocumentIdentity : Nat
+  amendmentInstrumentArtifactIdentity : Nat
+  amendmentGazetteNumber : String
+  amendmentNoticeNumber : String
+  amendmentPublicationDate : String
+  amendmentSourceLocator : String
+  amendmentInstrumentOriginRecorded : Prop
+  amendmentInstrumentAuthenticityAssessed : Prop
+  regulation13_1Substituted : Prop
+  regulation13_2Substituted : Prop
+  currentTextConsolidated : Prop
+  currentTextAssessmentRecorded : Prop
+
+def Regulation35ImportedRuleSourceEvidenceCompliant
+    (source : Regulation35ImportedRuleSourceEvidence) : Prop :=
+  0 < source.originalInstrumentDocumentIdentity ∧
+  0 < source.originalInstrumentArtifactIdentity ∧
+  source.originalInstrumentGazetteNumber = "41005" ∧
+  source.originalInstrumentNoticeNumber = "R.745" ∧
+  source.originalInstrumentPublicationDate = "2017-07-26" ∧
+  source.originalInstrumentSourceLocator ≠ "" ∧
+  source.originalInstrumentOriginRecorded ∧
+  source.originalInstrumentAuthenticityAssessed ∧
+  0 < source.amendmentInstrumentDocumentIdentity ∧
+  0 < source.amendmentInstrumentArtifactIdentity ∧
+  source.amendmentGazetteNumber = "44936" ∧
+  source.amendmentNoticeNumber = "R.680" ∧
+  source.amendmentPublicationDate = "2021-08-06" ∧
+  source.amendmentSourceLocator ≠ "" ∧
+  source.amendmentInstrumentOriginRecorded ∧
+  source.amendmentInstrumentAuthenticityAssessed ∧
+  source.regulation13_1Substituted ∧
+  source.regulation13_2Substituted ∧
+  source.currentTextConsolidated ∧
+  source.currentTextAssessmentRecorded
+
 /-- Regulation 36 repeals R.1311/1999 while preserving prior acts that could
 have been done under a corresponding provision of the new regulations. -/
 structure Regulation36Transitional where
