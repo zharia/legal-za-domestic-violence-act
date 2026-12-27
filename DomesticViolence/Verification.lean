@@ -37383,6 +37383,12 @@ def regulation25ValidWarrantSource : Regulation25WarrantSourceEvidence :=
     icmsCaptureRecordIdentity := 25006
     repositoryUploadRecordIdentity := 25007
     policeSubmissionRecordIdentity := 25008
+    icmsCaptureArtifactIdentity := 25009
+    icmsCaptureArtifactIdentityInRecord := 25009
+    repositoryUploadArtifactIdentity := 25010
+    repositoryUploadArtifactIdentityInRecord := 25010
+    policeSubmissionArtifactIdentity := 25011
+    policeSubmissionArtifactIdentityInRecord := 25011
     issueDay := 20261224
     icmsCaptureDay := 20261224
     repositoryUploadDay := 20261224
@@ -37426,6 +37432,37 @@ example : ¬ Regulation25WarrantSourceEvidenceLinked
       warrantIdentityInICMSCapture := 0
       warrantIdentityInRepository := 0
       warrantIdentityInPoliceBundle := 0 } := by
+  simp [Regulation25WarrantSourceEvidenceLinked,
+    Regulation25WarrantJoinCompliant, Regulation25WarrantIdentityLinked,
+    Regulation25Compliant, regulation25ValidWarrantJoin,
+    regulation25ValidWarrantIssue, regulation25ValidWarrantSource]
+
+/-- The ICMS capture artifact must be the artifact identified by
+its capture record. -/
+example : ¬ Regulation25WarrantSourceEvidenceLinked
+    regulation25ValidWarrantJoin
+    { regulation25ValidWarrantSource with
+      icmsCaptureArtifactIdentityInRecord := 25012 } := by
+  simp [Regulation25WarrantSourceEvidenceLinked,
+    Regulation25WarrantJoinCompliant, Regulation25WarrantIdentityLinked,
+    Regulation25Compliant, regulation25ValidWarrantJoin,
+    regulation25ValidWarrantIssue, regulation25ValidWarrantSource]
+
+/-- The repository upload cannot be represented by an unrelated artifact. -/
+example : ¬ Regulation25WarrantSourceEvidenceLinked
+    regulation25ValidWarrantJoin
+    { regulation25ValidWarrantSource with
+      repositoryUploadArtifactIdentity := 0 } := by
+  simp [Regulation25WarrantSourceEvidenceLinked,
+    Regulation25WarrantJoinCompliant, Regulation25WarrantIdentityLinked,
+    Regulation25Compliant, regulation25ValidWarrantJoin,
+    regulation25ValidWarrantIssue, regulation25ValidWarrantSource]
+
+/-- The police submission record must identify the submitted artifact. -/
+example : ¬ Regulation25WarrantSourceEvidenceLinked
+    regulation25ValidWarrantJoin
+    { regulation25ValidWarrantSource with
+      policeSubmissionArtifactIdentityInRecord := 25013 } := by
   simp [Regulation25WarrantSourceEvidenceLinked,
     Regulation25WarrantJoinCompliant, Regulation25WarrantIdentityLinked,
     Regulation25Compliant, regulation25ValidWarrantJoin,
