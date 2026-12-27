@@ -107,7 +107,9 @@ def DVASection2AReportingProtectionProcedureLinked
     link.reportingFacts.reporterIdentity = link.protectionFacts.reporterIdentity ∧
     DVASection2AReportingTrigger link.reportingFacts ∧
     (DVASection2AReportProcedureCompliant link.procedureFacts ↔
-      link.protectionFacts.reportMadeInTermsOfSection2A2A)
+      link.protectionFacts.reportMadeInTermsOfSection2A2A) ∧
+    (link.reportingFacts.reportCompletedWithoutDelay ↔
+      link.procedureFacts.submittedWithoutDelay)
 
 def DVASection2AReportingImmunityWithProcedure
     (link : DVASection2AReportingProtectionProcedureLink) : Prop :=
