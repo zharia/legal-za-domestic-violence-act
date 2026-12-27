@@ -22870,6 +22870,138 @@ example : ¬ Regulation35ImportedRuleSourceEvidenceCompliant
   simp [Regulation35ImportedRuleSourceEvidenceCompliant,
     regulation35ImportedRuleSourceFixture]
 
+def regulation35ComplainantGeneralPolicy :
+    Regulation35LegalAidGeneralPolicy :=
+  { caseIdentity := 3500
+    applicantIdentity := 3501
+    applicantIsNaturalPerson := True
+    proceedingIsCivilMatter := True
+    applicantIsChild := False
+    applicantPhysicallyResidentInRepublic := True
+    applicantCitizenOrPermanentResident := True
+    qualifiesUnderApplicableLegalAidRules := True
+    exceptionalCircumstancesForNonResident := False
+    issuesJusticiableInRepublicCourt := True
+    physicalPresenceFactuallyAssessedAtApplication := True
+    legalEntitlementToResidenceNotConsidered := True }
+
+def regulation35ChildGeneralPolicy :
+    Regulation35LegalAidGeneralPolicy :=
+  { regulation35ComplainantGeneralPolicy with
+    applicantIdentity := 3502
+    applicantIsChild := True
+    applicantCitizenOrPermanentResident := False
+    qualifiesUnderApplicableLegalAidRules := False }
+
+def regulation35ExceptionalNonResidentPolicy :
+    Regulation35LegalAidGeneralPolicy :=
+  { regulation35ComplainantGeneralPolicy with
+    applicantPhysicallyResidentInRepublic := False
+    applicantCitizenOrPermanentResident := False
+    qualifiesUnderApplicableLegalAidRules := False
+    exceptionalCircumstancesForNonResident := True }
+
+def regulation35ChildConsultationApplication :
+    Regulation35LegalAidApplication :=
+  { regulation35InitialConsultationApplication with
+    applicantIdentity := 3502 }
+
+example : Regulation35LegalAidGeneralPolicyLinked
+    regulation35ValidCaseScope regulation35InitialConsultationApplication
+    regulation35ComplainantGeneralPolicy := by
+  simp [Regulation35LegalAidGeneralPolicyLinked,
+    Regulation35LegalAidApplicationLinked,
+    Regulation35CaseScopeCompliant, Regulation35PersonScopeCompliant,
+    regulation35ValidCaseScope, regulation35ComplainantPerson,
+    regulation35ChildWithDisabilityPerson,
+    regulation35InitialConsultationApplication,
+    regulation35ComplainantGeneralPolicy]
+
+/-- A physically resident child follows the child-specific civil legal-aid
+route; adult means and citizenship conditions are not imported into it. -/
+example : Regulation35LegalAidGeneralPolicyLinked
+    regulation35ValidCaseScope regulation35ChildConsultationApplication
+    regulation35ChildGeneralPolicy := by
+  simp [Regulation35LegalAidGeneralPolicyLinked,
+    Regulation35LegalAidApplicationLinked,
+    Regulation35CaseScopeCompliant, Regulation35PersonScopeCompliant,
+    regulation35ValidCaseScope, regulation35ComplainantPerson,
+    regulation35ChildWithDisabilityPerson,
+    regulation35ChildConsultationApplication,
+    regulation35InitialConsultationApplication,
+    regulation35ChildGeneralPolicy,
+    regulation35ComplainantGeneralPolicy]
+
+/-- The exceptional non-resident route requires both exceptional
+circumstances and issues justiciable in a Republic court. -/
+example : Regulation35LegalAidGeneralPolicyLinked
+    regulation35ValidCaseScope regulation35InitialConsultationApplication
+    regulation35ExceptionalNonResidentPolicy := by
+  simp [Regulation35LegalAidGeneralPolicyLinked,
+    Regulation35LegalAidApplicationLinked,
+    Regulation35CaseScopeCompliant, Regulation35PersonScopeCompliant,
+    regulation35ValidCaseScope, regulation35ComplainantPerson,
+    regulation35ChildWithDisabilityPerson,
+    regulation35InitialConsultationApplication,
+    regulation35ExceptionalNonResidentPolicy,
+    regulation35ComplainantGeneralPolicy]
+
+/-- A civil legal-aid applicant who is resident but neither a child nor
+a citizen/permanent resident does not pass the ordinary route. -/
+example : ¬ Regulation35LegalAidGeneralPolicyLinked
+    regulation35ValidCaseScope regulation35InitialConsultationApplication
+    { regulation35ComplainantGeneralPolicy with
+      applicantCitizenOrPermanentResident := False } := by
+  simp [Regulation35LegalAidGeneralPolicyLinked,
+    Regulation35LegalAidApplicationLinked,
+    Regulation35CaseScopeCompliant, Regulation35PersonScopeCompliant,
+    regulation35ValidCaseScope, regulation35ComplainantPerson,
+    regulation35ChildWithDisabilityPerson,
+    regulation35InitialConsultationApplication,
+    regulation35ComplainantGeneralPolicy]
+
+/-- Non-resident exceptional circumstances do not suffice if the issues
+are not justiciable in a Republic court. -/
+example : ¬ Regulation35LegalAidGeneralPolicyLinked
+    regulation35ValidCaseScope regulation35InitialConsultationApplication
+    { regulation35ExceptionalNonResidentPolicy with
+      issuesJusticiableInRepublicCourt := False } := by
+  simp [Regulation35LegalAidGeneralPolicyLinked,
+    Regulation35LegalAidApplicationLinked,
+    Regulation35CaseScopeCompliant, Regulation35PersonScopeCompliant,
+    regulation35ValidCaseScope, regulation35ComplainantPerson,
+    regulation35ChildWithDisabilityPerson,
+    regulation35InitialConsultationApplication,
+    regulation35ExceptionalNonResidentPolicy,
+    regulation35ComplainantGeneralPolicy]
+
+/-- The general-policy route is restricted to natural persons. -/
+example : ¬ Regulation35LegalAidGeneralPolicyLinked
+    regulation35ValidCaseScope regulation35InitialConsultationApplication
+    { regulation35ComplainantGeneralPolicy with
+      applicantIsNaturalPerson := False } := by
+  simp [Regulation35LegalAidGeneralPolicyLinked,
+    Regulation35LegalAidApplicationLinked,
+    Regulation35CaseScopeCompliant, Regulation35PersonScopeCompliant,
+    regulation35ValidCaseScope, regulation35ComplainantPerson,
+    regulation35ChildWithDisabilityPerson,
+    regulation35InitialConsultationApplication,
+    regulation35ComplainantGeneralPolicy]
+
+/-- Physical presence is a factual enquiry at application time; legal
+entitlement to reside is not a condition of that factual enquiry. -/
+example : ¬ Regulation35LegalAidGeneralPolicyLinked
+    regulation35ValidCaseScope regulation35InitialConsultationApplication
+    { regulation35ComplainantGeneralPolicy with
+      physicalPresenceFactuallyAssessedAtApplication := False } := by
+  simp [Regulation35LegalAidGeneralPolicyLinked,
+    Regulation35LegalAidApplicationLinked,
+    Regulation35CaseScopeCompliant, Regulation35PersonScopeCompliant,
+    regulation35ValidCaseScope, regulation35ComplainantPerson,
+    regulation35ChildWithDisabilityPerson,
+    regulation35InitialConsultationApplication,
+    regulation35ComplainantGeneralPolicy]
+
 example :
     Regulation36Compliant
       { priorRegulationsR1311Repealed := True
