@@ -60,7 +60,7 @@ theorem act_only_core_s2b_protected_class_inventory :
   dva_s2b_has_three_protected_person_classes
 
 theorem act_only_core_s5a_witness_failure_inventory :
-    dvaSection5AWitnessFailureRoutes.length = 4 :=
+    dvaSection5AWitnessFailureRouteLabels.length = 4 :=
   dva_s5a_witness_offence_has_four_failure_routes
 
 theorem act_only_core_s17_2_penalty_limit :
