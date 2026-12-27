@@ -5672,6 +5672,59 @@ def Regulation35ExceptionalMeansTestDiscretionLinked
   decision.caseIdentity = application.caseIdentity ∧
   decision.applicantIdentity = application.applicantIdentity
 
+/-- Evidence identity/chronology for a child means-test assessment.
+Unlike the ordinary qualifying predicate, this record link does not presume
+that the selected child's or assisting adult's means pass the thresholds:
+Regulation 22(4)(c) expressly contemplates an assisting adult who exceeds them. -/
+def Regulation35ChildMeansTestAssessmentEvidenceLinked
+    (scope : Regulation35CaseScope)
+    (application : Regulation35LegalAidApplication)
+    (policy : Regulation35LegalAidGeneralPolicy)
+    (assessment : Regulation35MeansTestAssessment)
+    (schedule : Regulation35MeansTestSchedule)
+    (scheduleSource : Regulation35MeansTestScheduleSourceEvidence) : Prop :=
+  Regulation35LegalAidApplicationLinked scope application ∧
+  Regulation35LegalAidGeneralPolicyLinked scope application policy ∧
+  application.proceedingIsCivilMatter ∧
+  policy.proceedingIsCivilMatter ∧
+  policy.qualifiesUnderApplicableLegalAidRules ∧
+  0 < assessment.assessmentIdentity ∧
+  assessment.caseIdentity = application.caseIdentity ∧
+  assessment.applicantIdentity = application.applicantIdentity ∧
+  0 < assessment.incomeCalculationArtifactIdentity ∧
+  0 < assessment.assetCalculationArtifactIdentity ∧
+  assessment.householdStatusAssessmentRecorded ∧
+  assessment.incomeAssessmentRecorded ∧
+  assessment.assetAssessmentRecorded ∧
+  assessment.childFamilyMeansTestRecorded ∧
+  0 < application.applicationReceivedDateEvidenceIdentity ∧
+  application.applicationReceivedDateISO8601Verified ∧
+  application.applicationReceivedDateSourceLocator ≠ "" ∧
+  application.applicationReceivedDateSourceOriginRecorded ∧
+  application.applicationReceivedDateAuthenticityAssessed ∧
+  schedule.effectiveFrom ≤ application.applicationReceivedDate ∧
+  assessment.assessmentDateISO8601Verified ∧
+  application.applicationReceivedDate ≤ assessment.assessmentDate ∧
+  Regulation35MeansTestScheduleSourceCompliant schedule scheduleSource
+
+def Regulation35MeansTestWithinLimits
+    (assessment : Regulation35MeansTestAssessment)
+    (schedule : Regulation35MeansTestSchedule) : Prop :=
+  ((assessment.isHouseholdMember ∧
+      assessment.householdMonthlyIncomeAfterTax <
+        schedule.householdMonthlyIncomeLimit) ∨
+    (¬ assessment.isHouseholdMember ∧
+      assessment.netMonthlyIncomeAfterTax <
+        schedule.individualMonthlyIncomeLimit)) ∧
+  ((assessment.ownsImmovableProperty ∧
+      assessment.combinedNetImmovableAndMovableAssets ≤
+        schedule.combinedAssetsLimitWithImmovableProperty ∧
+      (assessment.residesInOwnedImmovableProperty ∨
+       assessment.legalAidSAResidenceException)) ∨
+    (¬ assessment.ownsImmovableProperty ∧
+      assessment.netMovableAssets ≤
+        schedule.movableAssetsLimitWithoutImmovableProperty))
+
 /-- Legal Aid Regulation 22(4) supplies three distinct means-test routes
 when the legal-aid applicant is a child: the child's own means where the child
 is not assisted by a parent/guardian; the assisting parent/guardian's means;
@@ -5691,6 +5744,7 @@ structure Regulation35ChildMeansTestDecision where
   childIdentity : Nat
   meansTestAssessmentIdentity : Nat
   meansConsideredSubjectIdentity : Nat
+  meansTestPassed : Prop
   basis : Regulation35ChildMeansTestBasis
   childNotAssistedByParentOrGuardian : Prop
   childAssistedByParentOrGuardian : Prop
@@ -5742,6 +5796,7 @@ def Regulation35ChildMeansTestDecisionCompliant
        decision.parentOrGuardianExceedsMeansTest ∧
        decision.parentOrGuardianCanAffordRepresentation ∧
        decision.parentOrGuardianFailsRefusesOrNeglects ∧
+       ¬ decision.meansTestPassed ∧
        decision.legalAidMayBeProvidedUnderRegulation22_4c) ∧
   (decision.recoveryProceedingsInstituted →
     (decision.basis = .parentOrGuardianAbleButFails ∧
@@ -5763,8 +5818,10 @@ def Regulation35ChildMeansTestDecisionLinked
     (source : Regulation35ImportedRuleSourceEvidence) : Prop :=
   Regulation35LegalAidApplicationLinked scope application ∧
   application.proceedingIsCivilMatter ∧
-  Regulation35MeansTestAssessmentLinked scope application policy assessment
-    schedule scheduleSource ∧
+  Regulation35ChildMeansTestAssessmentEvidenceLinked scope application
+    policy assessment schedule scheduleSource ∧
+  (decision.meansTestPassed ↔
+    Regulation35MeansTestWithinLimits assessment schedule) ∧
   Regulation35ImportedRuleSourceEvidenceCompliant source ∧
   Regulation35ChildMeansTestDecisionCompliant decision ∧
   decision.caseIdentity = application.caseIdentity ∧
