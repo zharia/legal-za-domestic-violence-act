@@ -25361,6 +25361,8 @@ claim that a real-world historical act has been legally classified. -/
 def regulation36CorrespondenceSourceFixture :
     Regulation36CorrespondenceSourceEvidence :=
   { priorActIdentity := 3601
+    priorActIdentityInEvidenceDocument := 3601
+    priorActIdentityInAssessment := 3601
     priorActEvidenceDocumentIdentity := 3604
     priorActEvidenceArtifactIdentity := 3605
     priorActEvidenceOriginRecorded := True
@@ -25371,12 +25373,14 @@ def regulation36CorrespondenceSourceFixture :
     repealedInstrumentOriginRecorded := True
     repealedInstrumentAuthenticityAssessed := True
     repealedProvisionIdentity := 3602
+    repealedProvisionIdentityInInstrument := 3602
     newInstrumentDocumentIdentity := 3608
     newInstrumentArtifactIdentity := 3609
     newInstrumentSourceLocator := "GN R.3289, GG 48428, 14 April 2023"
     newInstrumentOriginRecorded := True
     newInstrumentAuthenticityAssessed := True
     correspondingNewProvisionIdentity := some 3603
+    correspondingNewProvisionIdentityInInstrument := some 3603
     assessmentDocumentIdentity := 3610
     assessmentArtifactIdentity := 3611
     assessmentSourceLocator := "Regulation 36 correspondence assessment"
@@ -25384,6 +25388,43 @@ def regulation36CorrespondenceSourceFixture :
     assessmentAuthenticityAssessed := True
     comparisonReasonRecorded := True
     assessmentConclusionMatchesClassification := True }
+
+ /-- The prior-act identity must occur consistently in the prior-act
+record and the legal correspondence assessment; an unrelated packet cannot
+be attached merely by reusing its outer identity. -/
+example : ¬ Regulation36CorrespondenceSourceEvidenceLinked
+    regulation36TransitionalActFixture
+    { regulation36CorrespondenceSourceFixture with
+      priorActIdentityInEvidenceDocument := 3699 } := by
+  simp [Regulation36CorrespondenceSourceEvidenceLinked,
+    Regulation36TransitionalActLinkedCompliant,
+    Regulation36CorrespondenceCompliant, Regulation36Compliant,
+    regulation36TransitionalActFixture,
+    regulation36CorrespondenceSourceFixture]
+
+/-- The repealed provision identity must be the one actually recorded in
+the repealed instrument evidence. -/
+example : ¬ Regulation36CorrespondenceSourceEvidenceLinked
+    regulation36TransitionalActFixture
+    { regulation36CorrespondenceSourceFixture with
+      repealedProvisionIdentityInInstrument := 3699 } := by
+  simp [Regulation36CorrespondenceSourceEvidenceLinked,
+    Regulation36TransitionalActLinkedCompliant,
+    Regulation36CorrespondenceCompliant, Regulation36Compliant,
+    regulation36TransitionalActFixture,
+    regulation36CorrespondenceSourceFixture]
+
+/-- The claimed replacement provision must be present in the new instrument
+record, not merely in the external assessment. -/
+example : ¬ Regulation36CorrespondenceSourceEvidenceLinked
+    regulation36TransitionalActFixture
+    { regulation36CorrespondenceSourceFixture with
+      correspondingNewProvisionIdentityInInstrument := some 3699 } := by
+  simp [Regulation36CorrespondenceSourceEvidenceLinked,
+    Regulation36TransitionalActLinkedCompliant,
+    Regulation36CorrespondenceCompliant, Regulation36Compliant,
+    regulation36TransitionalActFixture,
+    regulation36CorrespondenceSourceFixture]
 
 example : Regulation36CorrespondenceSourceEvidenceLinked
     regulation36TransitionalActFixture
