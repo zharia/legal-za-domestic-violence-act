@@ -9429,3 +9429,8 @@ The section 51bis tariff source record previously asserted that its tariff was e
 ### Regulation 36 source-record provision joins — 27 December 2026
 
 Strengthened the transitional-correspondence evidence packet. The source model now requires the prior-act identity to agree with both the underlying evidence document and the legal assessment; the repealed provision identity to agree with the repealed instrument record; and the replacement provision identity to agree with the new Regulations instrument record. Added negative regressions for substituted identities in each source layer. This prevents an outer event identity and a plausible assessment from masking mismatched underlying documents. The substantive legal classification of whether a prior act could have been done under a corresponding new provision remains an externally reviewable legal judgement. Exact-head CI pending.
+
+
+### Regulation 35 contribution-period source binding — 27 December 2026
+
+Added an explicit contribution-period identity to the partial-aid contribution event and its Legal Aid Manual source evidence. The linked predicate now requires a positive period key, equality with the event period, and equality with the period recorded in the Manual. Added a negative regression for a substituted Manual period. This prevents an otherwise authentic schedule and amount from being treated as applicable to the wrong contribution period solely because a Boolean effective-period assertion is true. The model does not infer dates or payment due dates from a period key; those require the actual schedule and payment rules. Exact-head CI pending.
