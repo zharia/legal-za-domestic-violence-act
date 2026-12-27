@@ -200,3 +200,10 @@ The South African Police Service Act s 1 qualification and actual identity remai
 Exact-head Lean CI passed in [run 51332388061](https://github.com/zharia/legal-za-domestic-violence-act) and [run 51332682491](https://github.com/zharia/legal-za-domestic-violence-act).
 
 Identity tokens are model correlations, not proof of actual membership or assignment. The SAPS Act qualification remains an external evidence input.
+
+
+## Sheriff definition — interim and final order service consumers (27 December 2026)
+
+The s 1 sheriff definition also feeds two service provisions outside s 13. In s 5(3)(a)(iii), the interim-order packet may be served by the clerk, sheriff or court-identified peace officer. Section5InterimServiceDefinitionLink consumes DvaServiceActorDefinitionLink for that exact respondent-service event. In s 6(5)(b), the final order and warrant are served on the complainant by the clerk, sheriff or court-identified peace officer; Section6FinalOrderServiceDefinitionLink carries separate actor-qualification links for respondent and complainant service events. In both, a sheriff selection requires IsDvaSheriff; the other actor branches remain independently qualified. Section13SheriffDefinitionLink continues to cover the general service rule in s 13(1)(a).
+
+The exact text-use inventory is corrected to s 5(3)(a)(iii), s 6(5)(b) and s 13(1)(a). No new external Sheriffs Act rules are formalised; the appointment evidence remains an explicit input to the DVA definition predicate.
