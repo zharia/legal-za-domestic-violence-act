@@ -1,4 +1,5 @@
 import DomesticViolence.Preamble
+import DomesticViolence.Schedule
 import DomesticViolence.WholeAct
 
 /-!
@@ -26,5 +27,8 @@ theorem act_only_core_component_inventory :
 theorem act_only_core_subsection_inventory :
     subsectionCoverage.length = allActComponents.length :=
   subsection_coverage_has_every_component
+
+theorem act_only_core_schedule_inventory :
+    dvaScheduleEntries.length = 4 := dva_schedule_has_four_entries
 
 end DomesticViolenceAct
