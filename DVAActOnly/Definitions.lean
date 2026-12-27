@@ -177,14 +177,16 @@ theorem dva_s1_designated_person_requires_section2a1_designation
 
 example : ¬ DVASection1FunctionaryQualifies
     (.additionalPersonDesignatedUnderSection2A1
-      { ministerDesignatesClassOrCategory := True
+      { ministerDesignatesPersonOrCategory := True
+        designationRoute := .personBelongingToClassOrCategory
         designationPublishedByNoticeInGazette := False }) := by
   unfold DVASection1FunctionaryQualifies DVASection2A1DesignationValid
   decide
 
 example : ¬ DVASection1FunctionaryQualifies
     (.additionalPersonDesignatedUnderSection2A1
-      { ministerDesignatesClassOrCategory := False
+      { ministerDesignatesPersonOrCategory := False
+        designationRoute := .personEmployedByClassOrCategoryOfEntities
         designationPublishedByNoticeInGazette := True }) := by
   unfold DVASection1FunctionaryQualifies DVASection2A1DesignationValid
   decide
