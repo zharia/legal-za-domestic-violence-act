@@ -37,3 +37,10 @@ The electronic-threat routes now distinguish both alternatives in paragraph (d):
 The common final clause now records the two lawful compelled-choice alternatives: compelling the complainant to abstain from something they have a lawful right to do, or compelling them to do something they have a lawful right to abstain from doing. Every facts record carries one of these alternatives, in addition to the common intent proposition. The core and executable inventories expose both choices.
 
 The first integration attempts exposed proof issues caused by dependent pattern matching in the electronic-route theorem and by using decide on Prop-valued route facts. These have been corrected by route-specific theorems and explicit simplification. An intermittent CI dependency download returned HTTP 503 in one run; that was infrastructure failure, not a Lean proof failure. Exact-head CI for the current refinement is queued.
+
+
+## Lawful-entitlement evidence refinement — 27 December 2026
+
+The two lawful compelled-choice alternatives are now accompanied by an explicit proposition recording that the complainant has the corresponding lawful right. The qualification predicate requires that evidence as well as the common intent. A negative regression demonstrates that the intimidation route does not qualify merely because the route and intent are present where the selected lawful entitlement is absent. This avoids treating the choice enum as proof of the statutory lawful-right condition.
+
+The first integrated CI failure at workflow 52167023319 was a malformed pair of core inventory theorem declarations (the proposition after the colon omitted the inventory equality and assignment). The Lean modules, including Intimidation, built; the executable failed when compiling DomesticViolenceActCore. Commit f6900bd9258fe25d40e4beefe8a1a7620126e1b0 repairs those declarations. The subsequent entitlement-evidence refinement is commit 16da065cebc7519fa2ab30d4fda5a6d2de2e1b5c. Exact-head workflows 52167963795 and 52168003388 are pending; integrated acceptance is not yet claimed.
