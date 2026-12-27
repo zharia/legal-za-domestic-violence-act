@@ -4803,8 +4803,11 @@ def Regulation35LegalAidApplicationLinked
   0 < application.applicantIdentity ∧
   (∃ person, person ∈ scope.persons ∧
     person.personIdentity = application.applicantIdentity ∧
-    (person.personOver60 ↔ application.applicantOver60) ∧
-    (person.isPersonWithDisability ↔ application.applicantDisabled)) ∧
+    (match application.purpose with
+     | .initialConsultation => True
+     | .courtHearingRepresentation =>
+         (person.personOver60 ↔ application.applicantOver60) ∧
+         (person.isPersonWithDisability ↔ application.applicantDisabled))) ∧
   application.domesticViolenceMatter ∧
   (match application.purpose with
    | .initialConsultation =>
