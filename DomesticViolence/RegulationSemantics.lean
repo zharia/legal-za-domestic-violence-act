@@ -5004,6 +5004,8 @@ to direct imprisonment, or the civil matter is finalised. -/
 structure Regulation35LegalAidContributionEvent where
   caseIdentity : Nat
   applicantIdentity : Nat
+  /-- Identity of the contribution period governed by this schedule entry. -/
+  contributionPeriodIdentity : Nat
   partialAidGranted : Prop
   contributionScheduleIdentity : Option Nat
   manualContributionAmount : Nat
@@ -5026,6 +5028,7 @@ def Regulation35LegalAidContributionEventCompliant
     (event : Regulation35LegalAidContributionEvent) : Prop :=
   0 < event.caseIdentity ∧
   0 < event.applicantIdentity ∧
+  0 < event.contributionPeriodIdentity ∧
   (event.partialAidGranted →
     (event.contributionScheduleIdentity.isSome ∧
      0 < event.manualContributionAmount ∧
@@ -5077,6 +5080,8 @@ def Regulation35LegalAidContributionJoinCompliant
 structure Regulation35LegalAidContributionSourceEvidence where
   caseIdentity : Nat
   applicantIdentity : Nat
+  contributionPeriodIdentity : Nat
+  contributionPeriodIdentityInManual : Nat
   contributionScheduleIdentity : Nat
   contributionScheduleIdentityInManual : Nat
   manualInstrumentIdentity : Nat
@@ -5096,6 +5101,9 @@ def Regulation35LegalAidContributionSourceEvidenceLinked
   source.caseIdentity = join.contributionEvent.caseIdentity ∧
   0 < source.applicantIdentity ∧
   source.applicantIdentity = join.contributionEvent.applicantIdentity ∧
+  0 < source.contributionPeriodIdentity ∧
+  source.contributionPeriodIdentity = join.contributionEvent.contributionPeriodIdentity ∧
+  source.contributionPeriodIdentity = source.contributionPeriodIdentityInManual ∧
   0 < source.contributionScheduleIdentity ∧
   source.contributionScheduleIdentity =
     join.contributionEvent.contributionScheduleIdentity.getD 0 ∧
