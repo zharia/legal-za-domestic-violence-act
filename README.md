@@ -2780,3 +2780,8 @@ The contribution event must now identify exactly one matter type, civil or crimi
 ### Latest accepted section 1 constituent definition — sexual abuse
 
 The four statutory effects—abuses, humiliates, degrades or otherwise violates the complainant's sexual integrity—are formalised. The model proves that the DVA definition does not depend on whether the conduct is a sexual offence under the external Act. No external offence elements are imported. Full CI [52165245832](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52165245832) passed at `9c53b7edbec06c5fbd31f8d7be0c8535325769ca`.
+
+
+### Latest DVA-only section 1 constituent verification — coercive behaviour
+
+The two enacted coercive-behaviour alternatives are separately represented: compelled abstention from conduct the complainant has a lawful right to do, or compelled action the complainant has a lawful right to abstain from doing. Both require compulsion or force; the corresponding lawful-right qualification is kept distinct. Exact-head full CI [52174227555](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52174227555) passed at `766894e8e3cc51a5f287f56c7fefd9eb521f7f24`. The current active handoff identifies respondent/third-party actor attribution as the next integration tranche; see [the execution handoff](docs/ACTIVE_EXECUTION_HANDOFF.md).
