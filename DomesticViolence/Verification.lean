@@ -22095,6 +22095,7 @@ def regulation30SetAsideWithoutVariationTerms : Regulation30VariationApplication
   { regulation30ValidApplication with
       requestedRelief := .setAside
       form38 := { regulation30ValidForm38 with
+        requestedRelief := .setAside
         variationTermsProvidedWhenVariationRequested := False } }
 
 example : Regulation30Compliant regulation30SetAsideWithoutVariationTerms := by
