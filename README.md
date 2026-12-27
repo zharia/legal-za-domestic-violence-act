@@ -1,3 +1,24 @@
+# DVA-only formalisation — controlling scope and current execution
+
+**Scope: Act 116 of 1998 + amendments only.**
+
+**Binding authority:** [DVA Scope Mandate](docs/DVA_SCOPE_MANDATE.md) and repository [AGENTS.md](AGENTS.md).
+
+The sole legal subject is the South African Domestic Violence Act 116 of 1998, including its Schedule and every provision of an amending Act that changes Act 116. Nothing else is included. Regulations, forms, directives, Legal Aid rules, other statutes, National Instructions, case law, manuals, policies and inferred obligations are excluded. A statutory cross-reference to an external source remains an uninterpreted reference; it does not import that source.
+
+## Current execution
+
+1. Continue the Act-only formalisation on main; no branches or pull requests.
+2. Complete provision-level text/version reconciliation using only Act 116 and amendment clauses that alter it.
+3. Remove or quarantine legacy external-law material from the Act-only dependency path and completion denominator.
+4. Complete traceability, positive/negative/boundary regressions and exact-head full CI.
+
+The section 17 increment now has a date-free text model for the three paragraph (1)(d) text versions; paragraph and penalty structures for s 17(1); and explicit s 17(2) and s 17(4) cross-reference/penalty interfaces. Section 17(3) retains its four s 5B(11) routes, two actor classes and actor-specific penalty limits. Commencement dates not established by the permitted texts are not encoded.
+
+**Verification state:** code and core-inventory commits 0ede900cf97f1a301952449cff288e17325f6244, a157484f0bf8b96c5e3459b7b9967ae342fd046f, 1c7ab105888c2c93b8f7f9586c9a79943291194a and 3dc5b124bef7389838246853d40fe0b0d40dd241 have CI queued/running as of this update. No exact-head success is claimed for these commits yet.
+
+---
+
 ## Current DVA formalisation status — 27 December 2026
 
 Primary subject: Domestic Violence Act 116 of 1998. Legal Aid Regulations/Manual material remains a separately attributed external dependency and does not count as DVA text or DVA completion.
