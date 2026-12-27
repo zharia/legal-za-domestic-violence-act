@@ -5441,10 +5441,10 @@ def Regulation35MeansTestDiscretionCompliant
     (decision.discretionExercised ∧
      decision.grossMonthlyIncomeExcess ≤ 3000 ∧
      decision.netAssetsExcess ≤ 100000)) ∧
-  (decision.discretionExercised →
-    (decision.grossMonthlyIncomeExcess ≤ 3000 ∧
-     decision.netAssetsExcess ≤ 100000 ∧
-     decision.fullySubsidizedLegalAidAuthorized))
+  /- Exercising the discretion does not compel a grant: Legal Aid South
+  Africa may decide against authorisation even where both excesses fall
+  within the permitted margins. The thresholds constrain an authorisation,
+  not every exercise or refusal of the discretion. -/
 
 /-- Documentary provenance for the imported Legal Aid South Africa
 Regulations: original GN R.745/2017 and the R.680/2021 amendment which
