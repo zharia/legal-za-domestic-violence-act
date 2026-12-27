@@ -4806,8 +4806,8 @@ def Regulation35LegalAidApplicationLinked
     (match application.purpose with
      | .initialConsultation => True
      | .courtHearingRepresentation =>
-         (person.personOver60 ↔ application.applicantOver60) ∧
-         (person.isPersonWithDisability ↔ application.applicantDisabled))) ∧
+         (application.applicantOver60 → person.personOver60) ∧
+         (application.applicantDisabled → person.isPersonWithDisability))) ∧
   application.domesticViolenceMatter ∧
   (match application.purpose with
    | .initialConsultation =>
