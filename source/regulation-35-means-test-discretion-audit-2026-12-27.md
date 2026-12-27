@@ -46,6 +46,6 @@ The model now adds `meansTestAssessmentIdentity` to `Regulation35MeansTestDiscre
 - the source-recorded excess amounts to equal the amounts used by the decision; and
 - positive evidence identity, a source locator, recorded origin and an authenticity assessment.
 
-The evidence join is a provenance/identity control. It does not independently prove that the underlying calculations are correct or that an external document is authentic. Four negative regressions reject a substituted assessment identity, applicant identity, income calculation artefact and net-assets excess amount.
+The evidence join is a provenance/identity control. It does not independently prove that the underlying calculations are correct or that an external document is authentic. Five negative regressions reject a substituted assessment identity, applicant identity, income calculation artefact, net-assets excess amount, and a missing income calculation artefact. The linked predicate also requires both underlying calculation artefact identities to be positive.
 
-Implementation commits: `6800bc86ac7444e4bd2d9099084dc0caccd55d6f` (semantics), `c334c686c933d85a55ae1395a46bd31e95ac0bb3` (positive fixture), and `1178d2c5c1adc7b1cc5794f7e430319727c07132` (negative regressions). Exact-head full CI pending.
+Implementation commits: `6800bc86ac7444e4bd2d9099084dc0caccd55d6f` (semantics), `c334c686c933d85a55ae1395a46bd31e95ac0bb3` (positive fixture), `1178d2c5c1adc7b1cc5794f7e430319727c07132` (initial negative regressions), `18b56f5031e3d28dc13300eeef0a1197ec2f2fcc` (positive artefact identity requirements), and `f2ab3bb6937643bcfe8568e983160789ebef34ca` (missing-artefact regression). Exact-head full CI pending.
