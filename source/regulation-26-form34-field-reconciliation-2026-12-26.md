@@ -74,3 +74,8 @@ The four distinct Regulation 26 operational artifacts (repository warrant captur
 ### Regulation 26 relevant-information capture source origin — 27 December 2026
 
 The Regulation 26 source packet now records source-origin evidence separately for the repository capture of the further warrant and for the capture of the relevant information associated with that warrant. These are distinct operations with distinct operation records and artifact identities; a single repository-capture origin assertion cannot stand in for both. Added a negative regression that removes only the relevant-information capture's source-origin assertion. The identity, artifact/record matching, same-day sequence, and warrant/case/party/station joins remain unchanged. This records provenance of the evidence source; it does not prove that the repository operation occurred. Exact-head CI pending.
+
+
+### Artifact identity precision correction — 27 December 2026
+
+The earlier note described the four Regulation 26 destination artifacts as mutually distinct. That was unnecessarily restrictive: the same digital warrant artifact may legitimately be reused across more than one destination operation. The model retains distinct positive operation-record identities and requires each operation record to identify the artifact it handled, but it no longer requires the underlying binary artifact identities to be pairwise different. A positive regression explicitly permits the same warrant artifact to be referenced by repository and relevant-information capture records. The distinct notification artifact remains linked to its own notification record. This correction preserves documentary provenance without inventing a separate-file requirement.
