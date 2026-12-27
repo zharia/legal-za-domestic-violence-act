@@ -1,4 +1,5 @@
 import DomesticViolence.Preamble
+import DomesticViolence.ActOnlyOffences
 import DomesticViolence.AmendmentChronology
 import DomesticViolence.Schedule
 import DomesticViolence.WholeAct
@@ -39,5 +40,12 @@ theorem act_only_core_amendment_link_inventory :
 
 theorem act_only_core_commencement_record_inventory :
     dvaEnactmentChronology.length = 7 := dva_amendment_chronology_has_seven_events
+
+theorem act_only_core_s17_3_failure_inventory :
+    ([ Section17ECSPFailure.failureToProvideRequiredInformationInTime
+     , .materiallyFalseAffidavitStatement
+     , .failureToComplyWithRemovalOrDisablingOrder
+     , .failureToNotifyRespondentWithin48Hours
+     ] : List Section17ECSPFailure).length = 4 := dva_s17_3_has_four_ecsp_failure_routes
 
 end DomesticViolenceAct
