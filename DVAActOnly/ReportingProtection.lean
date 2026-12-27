@@ -15,6 +15,8 @@ structure DVAReportingProtectionFacts where
   reporterIdentity : Nat
   reportMade : Prop
   reportMadeInTermsOfDVA : Prop
+  reportMadeInTermsOfSection2A2 : Prop
+  reportMadeInTermsOfSection2B1 : Prop
   reportMadeInGoodFaith : Prop
   identityDisclosureRequiredByInterestsOfJustice : Prop
   identityKeptConfidential : Prop
@@ -73,9 +75,8 @@ def DVASection2AReportingProtectionLinked
     (link : DVASection2AReportingProtectionLink) : Prop :=
   link.reportFacts.reportIdentity = link.protectionFacts.reportIdentity ∧
     link.reportFacts.reporterIdentity = link.protectionFacts.reporterIdentity ∧
-    (link.reportFacts.reportCompletedWithoutDelay →
-      (link.protectionFacts.reportMade ∧
-        link.protectionFacts.reportMadeInTermsOfDVA))
+    (link.reportFacts.reportCompletedWithoutDelay ↔
+      link.protectionFacts.reportMadeInTermsOfSection2A2)
 
 def DVASection2AReportingImmunity
     (link : DVASection2AReportingProtectionLink) : Prop :=
@@ -97,9 +98,8 @@ def DVASection2BReportingProtectionLinked
     (link : DVASection2BReportingProtectionLink) : Prop :=
   link.reportFacts.reportIdentity = link.protectionFacts.reportIdentity ∧
     link.reportFacts.reporterIdentity = link.protectionFacts.reporterIdentity ∧
-    (DVASection2BReportingDutySatisfied link.reportFacts →
-      (link.protectionFacts.reportMade ∧
-        link.protectionFacts.reportMadeInTermsOfDVA))
+    (DVASection2BReportingDutySatisfied link.reportFacts ↔
+      link.protectionFacts.reportMadeInTermsOfSection2B1)
 
 def DVASection2BReportingImmunity
     (link : DVASection2BReportingProtectionLink) : Prop :=
@@ -153,6 +153,8 @@ example : DVAReportingGoodFaithImmunity
       reporterIdentity := 77
       reportMade := True
       reportMadeInTermsOfDVA := True
+      reportMadeInTermsOfSection2A2 := True
+      reportMadeInTermsOfSection2B1 := True
       reportMadeInGoodFaith := True
       identityDisclosureRequiredByInterestsOfJustice := False
       identityKeptConfidential := True } := by
@@ -164,6 +166,8 @@ example : ¬ DVAReportingGoodFaithImmunity
       reporterIdentity := 77
       reportMade := True
       reportMadeInTermsOfDVA := True
+      reportMadeInTermsOfSection2A2 := True
+      reportMadeInTermsOfSection2B1 := True
       reportMadeInGoodFaith := False
       identityDisclosureRequiredByInterestsOfJustice := False
       identityKeptConfidential := True } := by
@@ -175,6 +179,8 @@ example : DVAReportingIdentityConfidentialityCompliant
       reporterIdentity := 77
       reportMade := True
       reportMadeInTermsOfDVA := True
+      reportMadeInTermsOfSection2A2 := True
+      reportMadeInTermsOfSection2B1 := True
       reportMadeInGoodFaith := True
       identityDisclosureRequiredByInterestsOfJustice := True
       identityKeptConfidential := False } := by
@@ -186,6 +192,8 @@ example : ¬ DVAReportingIdentityConfidentialityCompliant
       reporterIdentity := 77
       reportMade := True
       reportMadeInTermsOfDVA := True
+      reportMadeInTermsOfSection2A2 := True
+      reportMadeInTermsOfSection2B1 := True
       reportMadeInGoodFaith := True
       identityDisclosureRequiredByInterestsOfJustice := False
       identityKeptConfidential := False } := by
