@@ -61,7 +61,9 @@ structure DVASection1EconomicDisposalFacts where
 def DVASection1EconomicDisposalQualifies
     (f : DVASection1EconomicDisposalFacts) : Prop :=
   f.propertyDisposedOf ∧
-    f.complainantHasAnInterestInProperty ∧
+    (match f.propertyKind with
+     | .householdEffects => True
+     | .otherProperty => f.complainantHasAnInterestInProperty) ∧
     ¬ f.complainantPermittedDisposal
 
 structure DVASection1EconomicUseFacts where
@@ -135,11 +137,13 @@ theorem dva_s1_economic_deprivation_requires_resource_and_entitlement_or_necessi
         f.complainantRequiresResourceOutOfNecessity) :=
   h
 
-theorem dva_s1_economic_disposal_requires_interest_and_no_permission
+theorem dva_s1_economic_disposal_requires_kind_specific_interest_and_no_permission
     (f : DVASection1EconomicDisposalFacts)
     (h : DVASection1EconomicDisposalQualifies f) :
     f.propertyDisposedOf ∧
-      f.complainantHasAnInterestInProperty ∧
+      (match f.propertyKind with
+       | .householdEffects => True
+       | .otherProperty => f.complainantHasAnInterestInProperty) ∧
       ¬ f.complainantPermittedDisposal :=
   h
 
@@ -232,5 +236,27 @@ example : ¬ DVASection1EconomicAbuseQualifies
       target := .signLegalDocumentEnablingAnotherPersonToManageFinances }) := by
   simp [DVASection1EconomicAbuseQualifies,
     DVASection1EconomicCoercionQualifies]
+
+
+example : DVASection1EconomicAbuseQualifies
+    (.disposal {
+      complainantIdentity := 1
+      propertyKind := .householdEffects
+      propertyDisposedOf := True
+      complainantHasAnInterestInProperty := False
+      complainantPermittedDisposal := False }) := by
+  simp [DVASection1EconomicAbuseQualifies,
+    DVASection1EconomicDisposalQualifies]
+
+example : ¬ DVASection1EconomicAbuseQualifies
+    (.disposal {
+      complainantIdentity := 1
+      propertyKind := .otherProperty
+      propertyDisposedOf := True
+      complainantHasAnInterestInProperty := False
+      complainantPermittedDisposal := False }) := by
+  simp [DVASection1EconomicAbuseQualifies,
+    DVASection1EconomicDisposalQualifies]
+
 
 end DomesticViolenceAct
