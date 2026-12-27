@@ -22,3 +22,8 @@ The list is not closed. The picture-nature alternatives are three distinct cases
 ## Verification
 
 Exact-head full CI [52177875549](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52177875549) passed at `d8b0c6f0cd758ad121dd25e09a5c97714305c7ab`.
+
+
+## Typed disclosure-to-service join acceptance
+
+The later DVA-only refinement adds `DVASection1ElectronicCommunicationDisclosureFacts`: communication and service identity tokens must match the communication and nested DVA service facts, and the disclosure relation must hold. Regressions reject mismatched communication and service tokens. Exact-head full CI [52181742744](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52181742744) passed at `ab6657a864b9cf562e5a5c06a1855510d2f53b95`.
