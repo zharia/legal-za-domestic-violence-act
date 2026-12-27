@@ -13,6 +13,7 @@ instruments and external definitions are not imported or reconstructed.
 
 structure DVASection2BFailureFacts where
   reporterIdentity : Nat
+  reportIdentity : Nat := 0
   section2AFacts : DVASection2AFunctionaryReportingFacts
   reporterAgeInYears : Nat
   protectedPersonEvidence : DVASection1ProtectedPersonEvidence
@@ -79,6 +80,35 @@ theorem dva_s2b_completed_report_no_failure_offence
     ¬ DVASection2BFailureOffence f := by
   intro h
   exact h.2.2.2.2 ⟨hRecipient,hTimely⟩
+
+
+
+/-- Section 2B(2): the report must use the prescribed form and manner and
+set out the reasons for making the report. The prescribed schema itself is
+not imported into this Act-only model. -/
+structure DVASection2BReportProcedureFacts where
+  reportIdentity : Nat
+  reporterIdentity : Nat
+  reportMade : Prop
+  madeInPrescribedForm : Prop
+  madeInPrescribedManner : Prop
+  reasonsForReportSetOut : Prop
+
+def DVASection2BReportProcedureCompliant
+    (f : DVASection2BReportProcedureFacts) : Prop :=
+  f.reportMade →
+    (f.madeInPrescribedForm ∧
+      f.madeInPrescribedManner ∧
+      f.reasonsForReportSetOut)
+
+theorem dva_s2b_report_procedure_requires_form_manner_and_reasons
+    (f : DVASection2BReportProcedureFacts)
+    (h : DVASection2BReportProcedureCompliant f)
+    (hReport : f.reportMade) :
+    f.madeInPrescribedForm ∧
+      f.madeInPrescribedManner ∧
+      f.reasonsForReportSetOut :=
+  h hReport
 
 
 def dvaSection2BProtectedClasses : List DVASection1ProtectedClass :=
