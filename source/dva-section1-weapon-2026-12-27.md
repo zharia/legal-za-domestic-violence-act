@@ -15,7 +15,7 @@ Paragraph (b)'s “other than that which is referred to in paragraph (a)” expr
 
 Added `DVAActOnly/Weapon.lean`, imported into `DomesticViolenceActCore`, and exposed in the executable inventory.
 
-The model records six named paragraph (a) categories and one residual paragraph (b) category. The Firearms Control Act section 1 qualification is a single opaque input; no category definition, threshold or rule from that Act is imported. For paragraph (b), the DVA's own likelihood condition is represented directly as the disjunction in the predicate's wording (grievous bodily harm OR dangerous wound), conditional on use to commit an assault. The class constructors keep the two statutory routes disjoint.
+The model records six named paragraph (a) categories and one residual paragraph (b) category. The Firearms Control Act section 1 qualification is a single opaque input; no category definition, threshold or rule from that Act is imported. For paragraph (b), the DVA's own likelihood condition is represented as two distinct propositions joined by OR: likely grievous bodily harm if used to commit an assault, OR likely a dangerous wound if so used. The model does not collapse the two statutory outcomes into a single undifferentiated Boolean. The class constructors keep the two statutory routes disjoint.
 
 The module carries an item identity for later DVA-consumer linkage. Regressions accept each of the six external-class routes only with the opaque qualification, accept the residual route only with the DVA likelihood input, and reject unqualified instances of both routes.
 
