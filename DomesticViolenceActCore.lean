@@ -48,6 +48,18 @@ theorem act_only_core_s17_1d_text_inventory :
 theorem act_only_core_s17_3_actor_inventory :
     dvaSection17ECSPActors.length = 2 := dva_s17_3_has_two_actor_classes
 
+theorem act_only_core_s17_1_paragraph_inventory :
+    dvaSection17Subsection1Paragraphs.length = 4 :=
+  dva_s17_subsection1_has_four_paragraphs
+
+theorem act_only_core_s17_2_penalty_limit :
+    DVASection17Subsection2Penalty.maximumImprisonmentMonths = 6 :=
+  dva_s17_2_penalty_six_months
+
+theorem act_only_core_s17_4_penalty_limit :
+    DVASection17Subsection4Penalty.maximumImprisonmentMonths = 36 :=
+  dva_s17_4_penalty_thirty_six_months
+
 theorem act_only_core_s17_3_failure_inventory :
     ([ Section17ECSPFailure.failureToProvideRequiredInformationInTime
      , .materiallyFalseAffidavitStatement
