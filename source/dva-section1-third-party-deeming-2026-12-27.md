@@ -31,3 +31,8 @@ No Protection from Harassment Act content or other external source is imported. 
 ## Verification
 
 Core theorem and executable marker are integrated. Exact-head full CI is pending.
+
+
+## Verification acceptance
+
+The model is integrated into `DomesticViolenceActCore`. Exact-head full CI [52176561511](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52176561511) passed at code head `69a586e3832c4a48b06de5625fdd5eca180bcab7`, including whitespace validation, proof-hole scan, Lake resolution, full DVA-only Lean build and executable inventory.
