@@ -42,3 +42,8 @@ No content of the South African Schools Act, FET Colleges Act or Higher Educatio
 ## Verification
 
 Core integration and executable inventory are committed. Exact-head full CI is pending.
+
+
+## Verification acceptance
+
+The module is integrated into `DomesticViolenceActCore`; the executable reports six activity variants and eight institution classes. Exact-head full CI [52177572803](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52177572803) passed at code head `495b9d145762d9f536db1db2c38cd59b071eaaa2`, including whitespace validation, proof-hole scan, Lake resolution, full DVA-only Lean build and executable inventory.
