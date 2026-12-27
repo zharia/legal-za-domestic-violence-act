@@ -5567,6 +5567,10 @@ structure Regulation35ImportedRuleSourceEvidence where
   regulation13_2Substituted : Prop
   regulation30_2Reconciled : Prop
   regulation30_2SourceLocator : String
+  regulation22_4Reconciled : Prop
+  regulation22_4SourceLocator : String
+  regulation23_5Reconciled : Prop
+  regulation23_5SourceLocator : String
   currentTextConsolidated : Prop
   currentTextAssessmentRecorded : Prop
 
@@ -5600,6 +5604,10 @@ def Regulation35ImportedRuleSourceEvidenceCompliant
   source.regulation13_2Substituted ∧
   source.regulation30_2Reconciled ∧
   source.regulation30_2SourceLocator ≠ "" ∧
+  source.regulation22_4Reconciled ∧
+  source.regulation22_4SourceLocator ≠ "" ∧
+  source.regulation23_5Reconciled ∧
+  source.regulation23_5SourceLocator ≠ "" ∧
   source.currentTextConsolidated ∧
   source.currentTextAssessmentRecorded
 
@@ -5646,6 +5654,99 @@ def Regulation35ExceptionalMeansTestDiscretionLinked
   Regulation35ExceptionalMeansTestDiscretionCompliant decision ∧
   decision.caseIdentity = application.caseIdentity ∧
   decision.applicantIdentity = application.applicantIdentity
+
+/-- Legal Aid Regulation 22(4) supplies three distinct means-test routes
+when the legal-aid applicant is a child: the child's own means where the child
+is not assisted by a parent/guardian; the assisting parent/guardian's means;
+or the latter route where that adult exceeds the means test, can afford
+representation, but fails, refuses or neglects to provide it. The final route
+permits (but does not compel) Legal Aid South Africa to provide aid and to
+institute recovery proceedings against that adult. -/
+inductive Regulation35ChildMeansTestBasis where
+  | childOwnMeans
+  | parentOrGuardianMeans
+  | parentOrGuardianAbleButFails
+  deriving DecidableEq, Repr
+
+structure Regulation35ChildMeansTestDecision where
+  caseIdentity : Nat
+  applicantIdentity : Nat
+  childIdentity : Nat
+  meansTestAssessmentIdentity : Nat
+  basis : Regulation35ChildMeansTestBasis
+  childNotAssistedByParentOrGuardian : Prop
+  childAssistedByParentOrGuardian : Prop
+  parentOrGuardianIdentity : Option Nat
+  parentGuardianRelationshipRecorded : Prop
+  childMeansTakenIntoAccount : Prop
+  parentOrGuardianMeansTakenIntoAccount : Prop
+  parentOrGuardianExceedsMeansTest : Prop
+  parentOrGuardianCanAffordRepresentation : Prop
+  parentOrGuardianFailsRefusesOrNeglects : Prop
+  legalAidMayBeProvidedUnderRegulation22_4c : Prop
+  recoveryProceedingsInstituted : Prop
+  recoveryProceedingIdentity : Option Nat
+
+def Regulation35ChildMeansTestDecisionCompliant
+    (decision : Regulation35ChildMeansTestDecision) : Prop :=
+  0 < decision.caseIdentity ∧
+  0 < decision.applicantIdentity ∧
+  decision.childIdentity = decision.applicantIdentity ∧
+  0 < decision.meansTestAssessmentIdentity ∧
+  (match decision.basis with
+   | .childOwnMeans =>
+       decision.childNotAssistedByParentOrGuardian ∧
+       ¬ decision.childAssistedByParentOrGuardian ∧
+       decision.parentOrGuardianIdentity = none ∧
+       decision.childMeansTakenIntoAccount ∧
+       ¬ decision.parentOrGuardianMeansTakenIntoAccount ∧
+       ¬ decision.legalAidMayBeProvidedUnderRegulation22_4c
+   | .parentOrGuardianMeans =>
+       decision.childAssistedByParentOrGuardian ∧
+       ¬ decision.childNotAssistedByParentOrGuardian ∧
+       decision.parentGuardianRelationshipRecorded ∧
+       (∃ parentIdentity, decision.parentOrGuardianIdentity = some parentIdentity ∧
+         0 < parentIdentity) ∧
+       decision.parentOrGuardianMeansTakenIntoAccount ∧
+       ¬ decision.legalAidMayBeProvidedUnderRegulation22_4c
+   | .parentOrGuardianAbleButFails =>
+       decision.childAssistedByParentOrGuardian ∧
+       ¬ decision.childNotAssistedByParentOrGuardian ∧
+       decision.parentGuardianRelationshipRecorded ∧
+       (∃ parentIdentity, decision.parentOrGuardianIdentity = some parentIdentity ∧
+         0 < parentIdentity) ∧
+       decision.parentOrGuardianMeansTakenIntoAccount ∧
+       decision.parentOrGuardianExceedsMeansTest ∧
+       decision.parentOrGuardianCanAffordRepresentation ∧
+       decision.parentOrGuardianFailsRefusesOrNeglects ∧
+       decision.legalAidMayBeProvidedUnderRegulation22_4c) ∧
+  (decision.recoveryProceedingsInstituted →
+    (decision.basis = .parentOrGuardianAbleButFails ∧
+     decision.legalAidMayBeProvidedUnderRegulation22_4c ∧
+     (∃ recoveryIdentity,
+       decision.recoveryProceedingIdentity = some recoveryIdentity ∧
+       0 < recoveryIdentity))) ∧
+  (¬ decision.recoveryProceedingsInstituted →
+    decision.recoveryProceedingIdentity = none)
+
+def Regulation35ChildMeansTestDecisionLinked
+    (scope : Regulation35CaseScope)
+    (application : Regulation35LegalAidApplication)
+    (assessment : Regulation35MeansTestAssessment)
+    (decision : Regulation35ChildMeansTestDecision)
+    (source : Regulation35ImportedRuleSourceEvidence) : Prop :=
+  Regulation35LegalAidApplicationLinked scope application ∧
+  application.proceedingIsCivilMatter ∧
+  Regulation35MeansTestAssessmentLinked scope application
+    (regulation35ChildGeneralPolicyPlaceholder) assessment
+    (regulation35MeansTestSchedulePlaceholder) (regulation35MeansTestScheduleSourcePlaceholder) ∧
+  Regulation35ImportedRuleSourceEvidenceCompliant source ∧
+  Regulation35ChildMeansTestDecisionCompliant decision ∧
+  decision.caseIdentity = application.caseIdentity ∧
+  decision.applicantIdentity = application.applicantIdentity ∧
+  decision.meansTestAssessmentIdentity = assessment.assessmentIdentity ∧
+  (∃ child, child ∈ scope.persons ∧
+    child.personIdentity = decision.childIdentity ∧ child.isChild)
 
 /-- Regulation 36 repeals R.1311/1999 while preserving prior acts that could
 have been done under a corresponding provision of the new regulations. -/
