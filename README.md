@@ -2797,3 +2797,8 @@ The weapon definition is integrated into the Act-only core: six paragraph (a) cl
 ### DVA section 1(2)(c) — personal attribution
 
 The Act-only model now treats the deeming consequence separately from the section 1(1) respondent/third-party actor definitions. It binds the same respondent, complainant and actor, requires the respondent's own domestic-relationship gateway and the specific use of the actor, and constructs a distinct personal-attribution proposition. Exact-head full CI is pending; see [traceability](docs/TRACEABILITY.md) and [completion progress](docs/COMPLETION_PROGRESS.md).
+
+
+### DVA section 1(2)(c) accepted; paragraphs (a)–(b) in progress
+
+The personal-attribution consequence in s 1(2)(c) passed exact-head full CI [52176561511](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52176561511). The s 1(2)(a)–(b) model is now integrated into the core: it preserves non-preclusion of the external remedy without modelling that remedy, and preserves the DVA's simultaneous-application rule. Exact-head CI is pending.
