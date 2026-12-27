@@ -2287,6 +2287,7 @@ structure Regulation26Form34Content where
   caseIdentity : Nat
   courtIdentity : Nat
   complainantIdentity : Nat
+  deponentIdentity : Nat
   protectionOrderIdentity : Nat
   respondentIdentity : Nat
   complainantSurnameRecorded : Prop
@@ -2332,6 +2333,8 @@ def Regulation26Form34ContentCompliant
   0 < f.caseIdentity ∧
   0 < f.courtIdentity ∧
   0 < f.complainantIdentity ∧
+  f.deponentIdentity = f.complainantIdentity ∧
+  0 < f.deponentIdentity ∧
   0 < f.protectionOrderIdentity ∧
   0 < f.respondentIdentity ∧
   f.complainantSurnameRecorded ∧
