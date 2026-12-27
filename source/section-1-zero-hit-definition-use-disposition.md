@@ -124,3 +124,10 @@ The umbrella domestic-violence composition is now consumed in two distinct evide
 - Section 5(2): `Section5InterimDomesticViolenceEvidenceLink` binds the incident classification and typed form evidence to the prima facie limb. It ties the prima facie proposition to the complete selected constituent form (including paragraph (j)'s internal threshold where applicable); s 5(2)'s additional complainant-harm and immediate-necessity findings remain separate. It does not turn the prima facie threshold into a final merits test.
 
 Exact-head CI for these new consumers is pending. The model does not authenticate source evidence or decide admissibility / prima facie sufficiency. See `source/section-1-domestic-violence-consumer-links-sections-4-and-5-2026-12-24.md`.
+
+
+## Capture — definition-to-operative-use reconciliation update (27 December 2026)
+
+The initial indirect-use scan omitted the capture term from its displayed rows and the matrix row only named IsDvaCapture. That presentation is stale. The source and code audit confirms document-specific capture links for the identified operative uses in ss 4, 4A, 5 and 6. The shared event evidence binds statutory section, responsible actor and document identity to CaptureQualification; an occurred capture event requires the defined integrated repository, prescribed manner, prescribed format and storage. The section-specific wrappers preserve the trigger and document class for each use.
+
+Exact-head full CI acceptance exists for the integrated ss 4/4A/5/6 tranche (51655691226) and the later s 5(3)(c), s 5(5)(b) and s 5(4)(c) increments (51689552942, 51689929455 and 51690043788). The A5 model-level consumer-link work is implemented and CI-accepted for those heads. U-082 remains open only for document-universe completeness, omission/duplication resistance, provenance and evidence that the s 6A repository/directives are actually established/available; these are not to be converted into unsupported statutory facts or used to imply s 6A has commenced.
