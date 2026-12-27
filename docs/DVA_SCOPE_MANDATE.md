@@ -1,0 +1,62 @@
+# Binding project mandate — South African Domestic Violence Act only
+
+**Effective:** 27 December 2026  
+**Authority:** Explicit user instruction. This mandate overrides conflicting repository documentation, checklists, source manifests, prior milestones, code, tests and historical work descriptions.
+
+## 1. Sole subject
+
+"DVA" means **the Domestic Violence Act 116 of 1998 of South Africa, including amendments to that Act**.
+
+The permitted legal corpus is limited to:
+- the enacted text of Act 116 of 1998, including its Schedule; and
+- provisions of an amending Act only insofar as they amend, insert, substitute, delete, repeal, save, transition or otherwise expressly alter Act 116 of 1998, including the amending Act's own commencement provision insofar as it governs that DVA amendment.
+
+An amending Act's collateral amendments to other statutes are not part of this project.
+
+## 2. Excluded material
+
+Nothing outside that permitted corpus may be treated as a source of DVA law or formalised as DVA content. This expressly excludes:
+- every other Act or statute;
+- regulations under the DVA, including the Domestic Violence Regulations, 2022;
+- prescribed forms, directives, tariffs, determinations, National Instructions, manuals, policies, protocols and administrative procedures;
+- case law, judgments, legal commentary, textbooks, guidance, explanatory booklets, FAQs, websites and secondary summaries;
+- external legal doctrines or definitions; and
+- inferred duties, assumed powers, best practices, recommendations, policy additions or any proposition not stated in the DVA or its amendments.
+
+The DVA's reference to an external statute, instrument, authority, standard or concept does not import that source into the project. At most, retain the literal cross-reference as an uninterpreted external symbol where necessary to represent the DVA's own text. Do not explain, define, expand or formalise the external material.
+
+A commencement proclamation or other instrument that is not itself an amendment to Act 116 is not a permitted substantive source. Where the commencement date of a DVA amendment cannot be established from the permitted Act/amending-Act text, record the effective date as unresolved under this scope restriction. Do not import the external instrument.
+
+## 3. Mandatory proposition test
+
+Every declaration, predicate, test, rule, source note and documentation claim must identify:
+1. the exact Act 116 section, subsection, paragraph, proviso, item or Schedule entry represented;
+2. the exact amending-Act provision, if the text was changed; and
+3. the complete grounding for every substantive element in that permitted text.
+
+If a proposition cannot pass this test, it is out of scope. Do not implement it or count it as DVA progress. Existing out-of-scope code and documentation must be removed from the DVA completion path or explicitly quarantined as legacy/external material. A prior implementation or green CI run does not make it in scope.
+
+## 4. What may be formalised
+
+Formalise only the propositions actually stated by the DVA and its amendments: definitions, actors, relationships, duties, powers, rights, prohibitions, conditions, exceptions, discretions, procedures stated in the Act, offences, penalties, remedies, transitional and savings provisions, repeals, Schedule content and amendment/version effects. Preserve statutory actors, modality, triggers, conditions, exceptions and consequences. Do not add conditions or requirements for completeness, plausibility, auditability or desirability.
+
+## 5. Immediate operating consequences
+
+- Freeze all regulation, form, directive, Legal Aid, National Instruction, external-statute and case-law work. No further expansion is authorised.
+- Exclude all such work from the DVA formalisation denominator and progress reporting.
+- Audit existing modules, imports, dependencies, source files, checklists, ledgers, README entries and CI inventory for scope violations. Remove or isolate violations from the Act-only completion path; preserve the historical record without representing the work as DVA formalisation.
+- Rewrite any completion criterion that requires material outside the permitted corpus.
+- Every new task must cite an exact DVA provision or be a cross-cutting verification/documentation control necessary solely to ensure faithful formalisation of the Act.
+- When permitted text is ambiguous or insufficient, record the unresolved issue. Never fill the gap from external law, commentary, case law, practice or inference.
+
+## 6. Completion test
+
+The sole completion question is:
+
+**Has the text of the South African Domestic Violence Act 116 of 1998, including every amendment to that Act, been faithfully and completely formalised?**
+
+No regulation, form, directive, external statute, case, policy, manual, operational procedure or general legal context is part of that question.
+
+## 7. Correction record
+
+This mandate was added after the repository was found to contain extensive Legal Aid Regulations/Manual modelling, DVA regulation/form/directive work, National Instruction work and external-statute dependencies. Those are not authorised by the user's clarified scope. This mandate does not claim that the legacy material has already been removed or that the underlying codebase has been audited; those are outstanding repository-cleanup tasks.
