@@ -20659,6 +20659,8 @@ def regulation28ValidIntegratedNotice : Regulation28IntegratedNotice :=
       caseIdentityInNotice := 280
       caseIdentityInDocket := 280
       caseIdentityInClerkCopy := 280
+      protectionOrderClerkIdentity := 285
+      protectionOrderClerkIdentityInDispatch := 285
       respondentIdentity := 281
       respondentIdentityInNotice := 281
       respondentIdentityInHandingCertificate := 281
@@ -20751,6 +20753,35 @@ def regulation28ValidNoticeSource : Regulation28NoticeSourceEvidence :=
 
 example : Regulation28NoticeSourceEvidenceLinked
     regulation28ValidIntegratedNotice regulation28ValidNoticeSource := by
+  simp [Regulation28NoticeSourceEvidenceLinked,
+    Regulation28IntegratedNoticeCompliant, Regulation28Compliant,
+    Regulation28Form36ContentComplete, Regulation28IdentityLinked,
+    Regulation28WarrantIssueLawful, Regulation28WarrantGatewaySatisfied,
+    regulation28ValidIntegratedNotice, regulation28ValidNotice,
+    regulation28ValidForm36, regulation28ValidWarrant,
+    regulation28ValidNoticeSource]
+
+/-- The integrated notice identity must carry the actual
+protection-order clerk identity, not merely a source-record assertion. -/
+example : ¬ Regulation28IdentityLinked
+    { regulation28ValidIntegratedNotice.identity with
+      protectionOrderClerkIdentity := 0 } := by
+  simp [Regulation28IdentityLinked, regulation28ValidIntegratedNotice]
+
+/-- The clerk identity in the integrated notice must match the clerk
+identity recorded in the dispatch. -/
+example : ¬ Regulation28IdentityLinked
+    { regulation28ValidIntegratedNotice.identity with
+      protectionOrderClerkIdentityInDispatch := 286 } := by
+  simp [Regulation28IdentityLinked, regulation28ValidIntegratedNotice]
+
+/-- The dispatch recipient cannot be substituted independently of the
+clerk identity already joined in the integrated notice. -/
+example : ¬ Regulation28NoticeSourceEvidenceLinked
+    regulation28ValidIntegratedNotice
+    { regulation28ValidNoticeSource with
+      clerkCopyDispatchRecipientIdentity := 286
+      protectionOrderClerkIdentity := 286 } := by
   simp [Regulation28NoticeSourceEvidenceLinked,
     Regulation28IntegratedNoticeCompliant, Regulation28Compliant,
     Regulation28Form36ContentComplete, Regulation28IdentityLinked,
