@@ -4660,6 +4660,53 @@ def Regulation35MeansTestTreatmentCompliant
   treatment.proofOfNaturalPersonProvided ∧
   treatment.proofOfIndigenceProvided
 
+/-- Regulation 29: a legal-aid applicant has no right to choose the
+legal practitioner who will be instructed. The model preserves the
+distinction between a preference/request and the Legal Aid South Africa
+instruction decision. -/
+structure Regulation35PractitionerAssignment where
+  caseIdentity : Nat
+  applicantIdentity : Nat
+  applicantRequestedPractitionerIdentity : Option Nat
+  instructedPractitionerIdentity : Option Nat
+  instructionMadeByLegalAidSouthAfrica : Prop
+  applicantHasRightToChoosePractitioner : Prop
+
+def Regulation35PractitionerAssignmentCompliant
+    (assignment : Regulation35PractitionerAssignment) : Prop :=
+  0 < assignment.caseIdentity ∧
+  0 < assignment.applicantIdentity ∧
+  assignment.instructionMadeByLegalAidSouthAfrica ∧
+  ¬ assignment.applicantHasRightToChoosePractitioner ∧
+  (match assignment.instructedPractitionerIdentity with
+   | some practitioner => 0 < practitioner
+   | none => True)
+
+/-- Regulation 30(1) gives Legal Aid South Africa a discretion to
+authorise fully subsidised legal aid where the applicant exceeds the
+means test by no more than R3,000 monthly gross income and R100,000 net
+assets. It is a discretionary permission, not an entitlement. -/
+structure Regulation35MeansTestDiscretion where
+  caseIdentity : Nat
+  applicantIdentity : Nat
+  grossMonthlyIncomeExcess : Nat
+  netAssetsExcess : Nat
+  discretionExercised : Prop
+  fullySubsidizedLegalAidAuthorized : Prop
+
+def Regulation35MeansTestDiscretionCompliant
+    (decision : Regulation35MeansTestDiscretion) : Prop :=
+  0 < decision.caseIdentity ∧
+  0 < decision.applicantIdentity ∧
+  (decision.fullySubsidizedLegalAidAuthorized →
+    (decision.discretionExercised ∧
+     decision.grossMonthlyIncomeExcess ≤ 3000 ∧
+     decision.netAssetsExcess ≤ 100000)) ∧
+  (decision.discretionExercised →
+    (decision.grossMonthlyIncomeExcess ≤ 3000 ∧
+     decision.netAssetsExcess ≤ 100000 ∧
+     decision.fullySubsidizedLegalAidAuthorized))
+
 /-- Documentary provenance for the imported Legal Aid South Africa
 Regulations: original GN R.745/2017 and the R.680/2021 amendment which
 substituted both subregulations 13(1) and 13(2). The supplied legal
