@@ -6003,6 +6003,142 @@ def Regulation35ChildCivilMeritsDecisionLinked
   (∃ child, child ∈ scope.persons ∧
     child.personIdentity = decision.childIdentity ∧ child.isChild)
 
+/-- Regulation 34(1), read with Legal Aid Manual Version 7 §§3.5.1–3.5.4,
+provides two internal appeal tiers for a civil refusal: Head of Office to
+Provincial Executive, then Provincial Executive to Chief Legal Executive.
+The Manual requires notice of the appeal right and refusal reasons, written
+grounds, and forwarding of the application papers and refusal authority's
+comments. -/
+inductive Regulation35LegalAidAppealTier where
+  | first
+  | second
+  deriving DecidableEq, Repr
+
+inductive Regulation35LegalAidAppealAuthority where
+  | provincialExecutive
+  | chiefLegalExecutive
+  deriving DecidableEq, Repr
+
+structure Regulation35LegalAidManualSourceEvidence where
+  manualVersionIdentity : Nat
+  versionNumber : Nat
+  effectiveFrom : String
+  sectionLocator : String
+  sourceLocator : String
+  sourceOriginRecorded : Prop
+  authenticityAssessed : Prop
+
+def Regulation35LegalAidManualSourceEvidenceCompliant
+    (source : Regulation35LegalAidManualSourceEvidence) : Prop :=
+  0 < source.manualVersionIdentity ∧
+  source.versionNumber = 7 ∧
+  source.effectiveFrom = "2023-06-14" ∧
+  source.sectionLocator = "Legal Aid Manual Version 7, §§3.5.1–3.5.4" ∧
+  source.sourceLocator ≠ "" ∧
+  source.sourceOriginRecorded ∧
+  source.authenticityAssessed
+
+structure Regulation35LegalAidRefusalAppeal where
+  caseIdentity : Nat
+  applicantIdentity : Nat
+  applicationRefused : Prop
+  refusalDecisionIdentity : Nat
+  tier : Regulation35LegalAidAppealTier
+  appealAuthority : Regulation35LegalAidAppealAuthority
+  applicantInformedOfAppealRight : Prop
+  refusalReasonsCommunicated : Prop
+  appealLodged : Prop
+  appealIdentity : Option Nat
+  writtenGroundsSubmitted : Prop
+  writtenGroundsEvidenceIdentity : Option Nat
+  applicationDocumentsForwarded : Prop
+  applicationDocumentsBundleIdentity : Option Nat
+  refusalAuthorityCommentsForwarded : Prop
+  refusalAuthorityCommentsBundleIdentity : Option Nat
+  appealDecisionRecorded : Prop
+  appealDecisionIdentity : Option Nat
+  appealGranted : Prop
+  previousAppealDecisionIdentity : Option Nat
+  previousAppealDecisionRefused : Prop
+  internalRemediesExhausted : Prop
+  furtherInternalAppealAvailable : Prop
+  externalJudicialReliefMayBeSought : Prop
+
+def Regulation35LegalAidRefusalAppealCompliant
+    (appeal : Regulation35LegalAidRefusalAppeal) : Prop :=
+  0 < appeal.caseIdentity ∧
+  0 < appeal.applicantIdentity ∧
+  appeal.applicationRefused ∧
+  0 < appeal.refusalDecisionIdentity ∧
+  appeal.applicantInformedOfAppealRight ∧
+  appeal.refusalReasonsCommunicated ∧
+  (match appeal.tier with
+   | .first =>
+       appeal.appealAuthority = .provincialExecutive ∧
+       appeal.previousAppealDecisionIdentity = none ∧
+       ¬ appeal.previousAppealDecisionRefused ∧
+       ¬ appeal.internalRemediesExhausted ∧
+       (appeal.appealDecisionRecorded ∧ ¬ appeal.appealGranted →
+         appeal.furtherInternalAppealAvailable)
+   | .second =>
+       appeal.appealAuthority = .chiefLegalExecutive ∧
+       (∃ previousIdentity,
+         appeal.previousAppealDecisionIdentity = some previousIdentity ∧
+         0 < previousIdentity) ∧
+       appeal.previousAppealDecisionRefused ∧
+       ¬ appeal.furtherInternalAppealAvailable ∧
+       (appeal.appealDecisionRecorded ∧ ¬ appeal.appealGranted →
+         (appeal.internalRemediesExhausted ∧
+          appeal.externalJudicialReliefMayBeSought)) ∧
+       (appeal.appealDecisionRecorded ∧ appeal.appealGranted →
+         ¬ appeal.internalRemediesExhausted)) ∧
+  (appeal.appealLodged →
+    (∃ appealIdentity,
+      appeal.appealIdentity = some appealIdentity ∧
+      0 < appealIdentity) ∧
+    appeal.writtenGroundsSubmitted ∧
+    (∃ groundsIdentity,
+      appeal.writtenGroundsEvidenceIdentity = some groundsIdentity ∧
+      0 < groundsIdentity) ∧
+    appeal.applicationDocumentsForwarded ∧
+    (∃ documentsIdentity,
+      appeal.applicationDocumentsBundleIdentity = some documentsIdentity ∧
+      0 < documentsIdentity) ∧
+    appeal.refusalAuthorityCommentsForwarded ∧
+    (∃ commentsIdentity,
+      appeal.refusalAuthorityCommentsBundleIdentity = some commentsIdentity ∧
+      0 < commentsIdentity)) ∧
+  (¬ appeal.appealLodged →
+    (appeal.appealIdentity = none ∧
+     ¬ appeal.writtenGroundsSubmitted ∧
+     appeal.writtenGroundsEvidenceIdentity = none ∧
+     ¬ appeal.applicationDocumentsForwarded ∧
+     appeal.applicationDocumentsBundleIdentity = none ∧
+     ¬ appeal.refusalAuthorityCommentsForwarded ∧
+     appeal.refusalAuthorityCommentsBundleIdentity = none ∧
+     ¬ appeal.appealDecisionRecorded ∧
+     appeal.appealDecisionIdentity = none ∧
+     ¬ appeal.appealGranted)) ∧
+  (appeal.appealDecisionRecorded →
+    (appeal.appealLodged ∧
+     (∃ decisionIdentity,
+       appeal.appealDecisionIdentity = some decisionIdentity ∧
+       0 < decisionIdentity))) ∧
+  (¬ appeal.appealDecisionRecorded →
+    (appeal.appealDecisionIdentity = none ∧ ¬ appeal.appealGranted))
+
+def Regulation35LegalAidRefusalAppealLinked
+    (scope : Regulation35CaseScope)
+    (application : Regulation35LegalAidApplication)
+    (appeal : Regulation35LegalAidRefusalAppeal)
+    (manualSource : Regulation35LegalAidManualSourceEvidence) : Prop :=
+  Regulation35LegalAidApplicationLinked scope application ∧
+  application.proceedingIsCivilMatter ∧
+  Regulation35LegalAidRefusalAppealCompliant appeal ∧
+  Regulation35LegalAidManualSourceEvidenceCompliant manualSource ∧
+  appeal.caseIdentity = application.caseIdentity ∧
+  appeal.applicantIdentity = application.applicantIdentity
+
 /-- Regulation 36 repeals R.1311/1999 while preserving prior acts that could
 have been done under a corresponding provision of the new regulations. -/
 structure Regulation36Transitional where
