@@ -1,0 +1,92 @@
+namespace DomesticViolenceAct
+
+/-!
+# DVA section 1 definitions used by the Act-only core
+
+Only the DVA's own definitions are formalised. The definition of "older
+person" is an express cross-reference to the Older Persons Act; its meaning
+is retained as an opaque qualification and is not imported or reconstructed.
+-/
+
+def DVASection1Child (ageInYears : Nat) : Prop :=
+  ageInYears < 18
+
+inductive DVASection1Impairment
+  | physical
+  | sensory
+  | communication
+  | intellectual
+  | mental
+  | psychological
+  deriving DecidableEq, Repr
+
+inductive DVASection1DisabilitySeverity
+  | moderate
+  | severe
+  deriving DecidableEq, Repr
+
+structure DVASection1DisabilityFacts where
+  impairment : DVASection1Impairment
+  severity : DVASection1DisabilitySeverity
+  limitationOfFunctionOrDailyActivities : Prop
+
+def DVASection1DisabilityQualifies
+    (f : DVASection1DisabilityFacts) : Prop :=
+  f.limitationOfFunctionOrDailyActivities
+
+inductive DVASection1ProtectedClass
+  | child
+  | personWithDisability
+  | olderPerson
+  deriving DecidableEq, Repr
+
+inductive DVASection1ProtectedPersonEvidence
+  | child (ageInYears : Nat)
+  | personWithDisability (facts : DVASection1DisabilityFacts)
+  | olderPerson (qualificationUnderReferencedDefinition : Prop)
+
+def DVASection1ProtectedPersonQualifies :
+    DVASection1ProtectedPersonEvidence → Prop
+  | .child age => DVASection1Child age
+  | .personWithDisability facts => DVASection1DisabilityQualifies facts
+  | .olderPerson externalQualification => externalQualification
+
+def DVASection1ProtectedPersonClass :
+    DVASection1ProtectedPersonEvidence → DVASection1ProtectedClass
+  | .child _ => .child
+  | .personWithDisability _ => .personWithDisability
+  | .olderPerson _ => .olderPerson
+
+theorem dva_s1_child_is_under_eighteen
+    (age : Nat) (h : DVASection1ProtectedPersonQualifies (.child age)) :
+    age < 18 := h
+
+theorem dva_s1_age_eighteen_is_not_child :
+    ¬ DVASection1Child 18 := by decide
+
+theorem dva_s1_age_seventeen_is_child :
+    DVASection1Child 17 := by decide
+
+theorem dva_s1_disability_requires_functional_or_daily_activity_limitation
+    (f : DVASection1DisabilityFacts)
+    (h : DVASection1DisabilityQualifies f) :
+    f.limitationOfFunctionOrDailyActivities := h
+
+theorem dva_s1_older_person_remains_external_qualification
+    (qualification : Prop) :
+    DVASection1ProtectedPersonQualifies (.olderPerson qualification) =
+      qualification := rfl
+
+def dvaSection1ProtectedClasses : List DVASection1ProtectedClass :=
+  [.child,.personWithDisability,.olderPerson]
+
+theorem dva_s1_has_three_protected_person_classes :
+    dvaSection1ProtectedClasses.length = 3 := by decide
+
+def dvaSection1ImpairmentKinds : List DVASection1Impairment :=
+  [.physical,.sensory,.communication,.intellectual,.mental,.psychological]
+
+theorem dva_s1_disability_has_six_impairment_kinds :
+    dvaSection1ImpairmentKinds.length = 6 := by decide
+
+end DomesticViolenceAct
