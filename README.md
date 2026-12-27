@@ -18,7 +18,7 @@ Section 1 harassment now represents nine statutory paragraphs and ten operative 
 
 ### Current statutory coverage
 
-- **Section 1:** child and disability definitions; functionary classes and the two s 2A(1) designation routes; six domestic-relationship routes; related-person routes; the 16-form domestic-violence inventory; detailed physical-abuse, economic-abuse, sexual-abuse, emotional/verbal/psychological-abuse, intimidation, harassment, sexual-harassment, related-person-abuse, spiritual-abuse, damage-to-property, elder-abuse and coercive-behaviour predicates.
+- **Section 1:** child and disability definitions; functionary classes and the two s 2A(1) designation routes; six domestic-relationship routes; related-person routes; the 16-form domestic-violence inventory; detailed physical-abuse, economic-abuse, sexual-abuse, emotional/verbal/psychological-abuse, intimidation, harassment, sexual-harassment, related-person-abuse, spiritual-abuse, damage-to-property, elder-abuse, coercive-behaviour and controlling-behaviour predicates.
 - **Sections 2A and 2B:** functionary/adult reporting triggers; same-reporter residual-route exclusion; protected-person and age qualifications; social-worker/SAPS recipient routes; report form/manner/reasons and delay requirements; risk assessment; good-faith immunity and identity confidentiality with the interests-of-justice exception.
 - **Sections 5A and 5B:** witness subpoena/warning gateways and failure routes; provider response deadline/extension, materially false affidavit, removal/disabling order and 48-hour respondent notification.
 - **Section 17:** text-versioned s 17(1)(d) variants without invented commencement dates; all four s 17(1) offence classes and conviction profiles; s 17(2) composed with s 5A(3); s 17(3) composed with all four s 5B(11) predicates and identity-linked provider/employee penalties; s 17(4) composed with s 2B(4).
@@ -28,7 +28,7 @@ The 16-form inventory is not a claim that all 16 constituent tests are complete.
 
 ## Current execution target
 
-Formalise coercive behaviour in the DVA-only build, preserving its statutory course-of-conduct and purpose/effect requirements. The paragraph (a) belief-clause ambiguity remains explicitly recorded under U-078.
+Formalise exposure of a child to domestic violence in the DVA-only build, preserving intentionality and the see/hear/experience alternatives. The paragraph (a) belief-clause ambiguity remains explicitly recorded under U-078.
 
 ## Verification state
 
