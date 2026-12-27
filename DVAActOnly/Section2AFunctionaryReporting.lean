@@ -86,7 +86,7 @@ example : DVASection2AReportingTrigger
       riskAssessmentConducted := False
       furtherServicesProvided := False
       referralMade := False } := by
-  simp [DVASection2AReportingTrigger,DVASection1FunctionaryQualifies]
+  simp [DVASection2AReportingTrigger,DVASection1FunctionaryQualifies,DVASection1ProtectedPersonQualifies,DVASection1Child,DVASection1DisabilityQualifies]
 
 example : DVASection2ACompliant
     { reporterIdentity := 77
@@ -103,7 +103,7 @@ example : DVASection2ACompliant
       furtherServicesProvided := False
       referralMade := False } := by
   simp [DVASection2ACompliant,DVASection2AReportingTrigger,
-    DVASection1FunctionaryQualifies]
+    DVASection1FunctionaryQualifies,DVASection1ProtectedPersonQualifies,DVASection1Child,DVASection1DisabilityQualifies]
 
 example : ¬ DVASection2AReportingTrigger
     { reporterIdentity := 77
@@ -116,7 +116,23 @@ example : ¬ DVASection2AReportingTrigger
       riskAssessmentConducted := False
       furtherServicesProvided := False
       referralMade := False } := by
-  simp [DVASection2AReportingTrigger,DVASection1FunctionaryQualifies]
+  simp [DVASection2AReportingTrigger,DVASection1FunctionaryQualifies,DVASection1ProtectedPersonQualifies,DVASection1Child,DVASection1DisabilityQualifies]
+
+
+
+example : ¬ DVASection2AReportingTrigger
+    { reporterIdentity := 77
+      functionaryEvidence := .medicalPractitioner True
+      informationObtainedInCourseOfDuties := True
+      protectedPersonEvidence := .child 18
+      protectedPersonMayBeComplainant := True
+      reasonableGroundsAfterEvaluationToBelieveOrSuspect := True
+      reportCompletedWithoutDelay := False
+      riskAssessmentConducted := False
+      furtherServicesProvided := False
+      referralMade := False } := by
+  simp [DVASection2AReportingTrigger,DVASection1FunctionaryQualifies,
+    DVASection1ProtectedPersonQualifies,DVASection1Child]
 
 
 end DomesticViolenceAct
