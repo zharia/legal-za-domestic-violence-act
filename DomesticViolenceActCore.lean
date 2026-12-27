@@ -11,6 +11,7 @@ import DVAActOnly.Intimidation
 import DVAActOnly.Harassment
 import DVAActOnly.SexualHarassment
 import DVAActOnly.RelatedPersonAbuse
+import DVAActOnly.SpiritualAbuse
 import DVAActOnly.AmendmentChronology
 import DVAActOnly.Schedule
 import DVAActOnly.Coverage
@@ -74,6 +75,14 @@ theorem act_only_core_reporting_liability_inventory :
 theorem act_only_core_s1_domestic_violence_form_inventory :
     dvaSection1DomesticViolenceForms.length = 16 :=
   dva_s1_domestic_violence_has_sixteen_forms
+
+theorem act_only_core_s1_spiritual_abuse_route_inventory :
+    dvaSection1SpiritualAbuseMechanisms.length = 3 :=
+  dva_s1_spiritual_abuse_has_three_routes
+
+theorem act_only_core_s1_spiritual_abuse_freedom_inventory :
+    dvaSection1SpiritualFreedomInterests.length = 6 :=
+  dva_s1_spiritual_abuse_has_six_freedom_interests
 
 theorem act_only_core_s1_related_person_abuse_route_inventory :
     dvaSection1RelatedPersonAbuseRouteKinds.length = 4 :=
