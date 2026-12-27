@@ -85,6 +85,18 @@ theorem act_only_core_s1_domestic_violence_form_inventory :
     dvaSection1DomesticViolenceForms.length = 16 :=
   dva_s1_domestic_violence_has_sixteen_forms
 
+theorem act_only_core_s1_economic_resource_inventory :
+    dvaSection1EconomicResourceKinds.length = 5 :=
+  dva_s1_economic_resource_kind_inventory
+
+theorem act_only_core_s1_economic_property_inventory :
+    dvaSection1EconomicPropertyKinds.length = 2 :=
+  dva_s1_economic_property_kind_inventory
+
+theorem act_only_core_s1_economic_coercion_target_inventory :
+    dvaSection1EconomicCoercionTargets.length = 2 :=
+  dva_s1_economic_coercion_target_inventory
+
 theorem act_only_core_s1_economic_abuse_route_inventory :
     dvaSection1EconomicAbuseRoutes.length = 4 :=
   dva_s1_economic_abuse_has_four_statutory_routes
