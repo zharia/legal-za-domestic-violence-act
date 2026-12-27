@@ -9854,3 +9854,12 @@ Regressions cover missing minimum topic, prior parliamentary submission, effect 
 Code commits: ee142f13893a8cf35098ae6db1bf4fd2e4d27908 (initial s 18B module); 3eaf964633d6bb325659121c1db925e840f3247e (conditional s 18B(3) correction); ce2ec2b5fb12d3ac1b0e8eb68608f1e397b40bd4 (core import/inventory); 1cccd4eb43afd81ee8fed6e3778c9b568629e890 (executable inventory). Source record: source/dva-section18b-statutory-directive-requirements-2026-12-27.md.
 
 The first s 18B integration runs were blocked by a separate section 1 physical-abuse proof defect. The physical-abuse proof and negative regressions have been corrected in commits dd2a77f37f518a16ac66812f0ead53a9e93d44d5 and 9d56954ebcb0137428b1d283c59d6f887009d5ca. Exact-head full CI remains pending; no whole-core acceptance is claimed.
+
+
+## DVA sections 2A(2) and 18B statutory requirements — 27 December 2026
+
+Expanded section 2A(2) with a typed recipient enum limited to social worker or member of SAPS, report-procedure facts (prescribed form, reasons for belief/suspicion, prescribed manner and submission without delay), and a same-report/same-reporter link. DVASection2AFullCompliance now composes the functionary trigger, report without delay, risk assessment, procedure compliance and identity link. The prescribed schema remains opaque; no forms or regulations are imported. Added positive and negative fixtures for both recipient classes, missing form/reasons and report-identity mismatch. The first full-compliance fixture used simp and failed to reduce the nested record projections; the proof now explicitly unfolds the predicates and computes the concrete record.
+
+Added DVAActOnly/Section18BDirectives.lean, formalising only the DVA's statutory requirements: five issuing Director-General classes; seven Cabinet consultation portfolios; three additional consultation offices; eight minimum directive topics; disciplinary coverage for functionaries and other persons; Gazette publication; and submission to Parliament before effect. No actual directive, National Instruction, regulation or policy content is imported. Added matching core and executable inventories. The first core-inventory commit used incorrect declaration names; these are now corrected to the actual Section18BDirectives declarations.
+
+Source records: source/dva-section2a-functionary-reporting-2026-12-27.md and source/dva-section18b-statutory-text-only-2026-12-27.md. Exact-head CI for the latest section 2A full-compliance and section 18B core inventory changes is pending (runs 52164182839 and 52164186888).
