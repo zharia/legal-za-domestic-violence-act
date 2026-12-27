@@ -9807,3 +9807,8 @@ Added DVAActOnly/ReportingProtection.lean for s 2A(3) and s 2B(3). Shared protec
 Code commits: 91fea4ecadef8317e36c3209faeccd58dfba3fe4 (s 2B(2) procedure); 25e21b9f1d9ec11f09ba329f8f3c17cc3943326f (s 2A report identity); b254f644858d2b3a9dc0ce50def382ff55a8364b (s 2A(3)/s 2B(3) protection model); 32ef4afa9a6477baf375eb3a59b178bb1ba602b1 (core import). Exact-head CI runs 52162054500 and 52162068811 pending. Section 2A trigger passed run 52161935992; section 2B same-reporter composition passed run 52161644783.
 
 Source record: source/dva-section2a-2b-reporting-protections-2026-12-27.md.
+
+
+## Reporting protection proof correction and accepted core build — 27 December 2026
+
+The first core build with DVAActOnly.ReportingProtection imported compiled the Lean library but failed at the executable inventory because the concrete protection predicates needed explicit unfolding before computation. Updated the four good-faith/confidentiality regression proofs to unfold their definitions; exact-head workflow 52162180165 passed at commit 0f14770ca508716c904be2e4f3b497b7229d9e57, including whitespace, proof-hole scan, Lake resolution, full DVA-only Lean build and executable inventory. Added further regressions to reject a mismatched reporter identity under s 2A(3) and a mismatched report identity under s 2B(3); exact-head run 52162218704 pending.
