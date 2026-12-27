@@ -20,15 +20,18 @@ Coercive behaviour is represented by its two enacted alternatives: compelled abs
 
 ## Current active work
 
-Section 1(2)(a)–(c), final "this Act" reference, educator, electronic communication/service/provider chain, emergency monetary relief, emotional/verbal/psychological abuse and child exposure are accepted in the DVA-only core. Child exposure's corrected identity regressions passed exact-head full CI [52182894315](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52182894315).
+Section 1(2)(a)–(c), final "this Act" reference, educator, electronic communication/service/provider chain, emergency monetary relief, emotional/verbal/psychological abuse, child exposure, functionary, health care personnel, integrated electronic repository, medical practitioner and member of SAPS are accepted in the DVA-only core. The functionary model is identity-bound and integrated into the s 2A, s 2B and reporting-protection consumers.
 
-The section 1(1) **functionary** definition is accepted and integrated with the DVA s 2A reporting trigger, s 2B failure composition and reporting-protection composition. Reporter identity must match the functionary person's identity. Exact-head full CI [52185898417](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52185898417) passed.
+Recent exact-head full CI:
+- Functionary: [52185898417](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52185898417)
+- Health care personnel: [52186339431](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52186339431)
+- Integrated electronic repository: [52186657487](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52186657487)
+- Medical practitioner: [52187191326](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52187191326)
+- Member of SAPS: [52187568814](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52187568814)
 
-The section 1(1) **health care personnel**, **integrated electronic repository**, and **medical practitioner** definitions are accepted. Health care personnel requires the external definition AND DVA s 18B directive designation; repository requires DVA s 6A establishment AND domestic-violence protection-order purpose; medical practitioner requires registration under the named external Act. External classifications remain opaque. Exact-head full CI: health care personnel [52186339431](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52186339431); repository [52186657487](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52186657487); medical practitioner [52187191326](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52187191326).
+The next section 1 definition in enacted order is **Minister**. Preserve the DVA's own formulation: the Cabinet member responsible for administration of justice. Do not import Cabinet portfolios, ministerial appointment law or any external definition. This is an internal DVA role description.
 
-The next section 1 definition in enacted order is **member of the South African Police Service**. Preserve the DVA wording that this means any member as defined in section 1 of the expressly referenced South African Police Service Act. The external membership classification remains opaque. Do not import the Police Service Act or its definitions.
-
-Continue with the following section 1 definitions in exact enacted order. Do not broaden scope beyond the DVA and amendments. When s 6A is reached in the Act's own sequence, replace the repository definition's current internal s 6A input with typed evidence from the Act-only s 6A model.
+Continue the remaining section 1 definitions in exact enacted order. For each definition, preserve the actual wording and avoid adding criteria not stated by the DVA. External cross-references remain opaque. When s 6A is reached in the Act's own sequence, replace the repository definition's internal s 6A input with typed evidence from the Act-only s 6A model.
 
 > **HISTORICAL HANDOFF SNAPSHOTS BELOW — SUPERSEDED.** These records preserve prior work and decisions. They may contain obsolete scope statements, stale code heads, old CI statuses, or references to external legislation, regulations, directives, National Instructions, Legal Aid, case law, forms or manuals. None of that material is current DVA scope or an active task. Do not resume or count it. Where an older statement conflicts with the binding project boundary and active build status above, this current handoff, `docs/DVA_SCOPE_MANDATE.md` and `AGENTS.md` control.
 
