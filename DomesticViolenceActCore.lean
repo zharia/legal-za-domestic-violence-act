@@ -131,7 +131,7 @@ theorem act_only_core_s1_electronic_communication_representation_inventory :
 theorem act_only_core_s1_electronic_service_provider_requires_DVA_service
     (f : DVASection1ElectronicCommunicationsServiceProviderFacts)
     (h : DVASection1ElectronicCommunicationsServiceProviderQualifies f) :
-    f.serviceQualifiesUnderDVA :=
+    DVASection1ElectronicCommunicationsServiceQualifies f.serviceFacts :=
   dva_s1_electronic_service_provider_requires_DVA_service f h
 
 theorem act_only_core_s1_electronic_service_broadcasting_excluded
