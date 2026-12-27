@@ -5470,6 +5470,8 @@ def Regulation35MeansTestDiscretionLinked
     (source : Regulation35MeansTestDiscretionSourceEvidence) : Prop :=
   Regulation35MeansTestDiscretionCompliant decision ∧
   0 < assessment.assessmentIdentity ∧
+  0 < assessment.incomeCalculationArtifactIdentity ∧
+  0 < assessment.assetCalculationArtifactIdentity ∧
   decision.meansTestAssessmentIdentity = assessment.assessmentIdentity ∧
   decision.caseIdentity = assessment.caseIdentity ∧
   decision.applicantIdentity = assessment.applicantIdentity ∧
