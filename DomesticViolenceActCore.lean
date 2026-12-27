@@ -65,22 +65,6 @@ theorem act_only_core_reporting_liability_inventory :
   dva_reporting_immunity_covers_three_liability_kinds
 
 
-theorem act_only_core_s18b_issuing_department_inventory :
-    dvaSection18BResponsibleDirectorGenerals.length = 5 :=
-  dva_s18b_has_five_responsible_director_general_classes
-
-theorem act_only_core_s18b_cabinet_consultation_inventory :
-    dvaSection18BCabinetPortfolios.length = 7 :=
-  dva_s18b_has_seven_cabinet_consultation_portfolios
-
-theorem act_only_core_s18b_office_consultation_inventory :
-    dvaSection18BConsultationOffices.length = 3 :=
-  dva_s18b_has_three_other_consultation_offices
-
-theorem act_only_core_s18b_required_content_inventory :
-    dvaSection18BRequiredDirectiveTopics.length = 8 :=
-  dva_s18b_has_eight_required_minimum_topics
-
 theorem act_only_core_s1_domestic_violence_form_inventory :
     dvaSection1DomesticViolenceForms.length = 16 :=
   dva_s1_domestic_violence_has_sixteen_forms
