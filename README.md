@@ -2822,3 +2822,8 @@ The DVA-only service model is integrated into the core and executable inventory.
 ### DVA electronic communications service provider — 28 December 2026
 
 The Act-only provider model is integrated. It preserves entity/person and licensed/exempted alternatives, keeps Chapter 3 status opaque, and requires nested service evidence satisfying the DVA's own service definition. Exact-head CI is pending. See [traceability](docs/TRACEABILITY.md) and [completion progress](docs/COMPLETION_PROGRESS.md).
+
+
+### DVA emergency monetary relief — 28 December 2026
+
+The DVA-only definition is now integrated: paragraph (a) compensation and paragraph (b) maintenance are separate, with the seven named expense categories, timing/causation, specified maintenance beneficiaries and duty-of-care conditions. The external maintenance-proceedings reference remains opaque. This does not formalise the separate s 7(4) power. Exact-head CI is pending. See [traceability](docs/TRACEABILITY.md) and [completion progress](docs/COMPLETION_PROGRESS.md).
