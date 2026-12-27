@@ -13,23 +13,24 @@ This project formalises **only the South African Domestic Violence Act 116 of 19
 
 ## Latest substantive DVA work
 
-- **Section 1:** child/disability definitions; functionary classes and both s 2A(1) designation routes; six domestic-relationship routes; related-person routes; 16-form domestic-violence inventory; detailed physical-abuse predicate.
+- **Section 1:** child/disability definitions; functionary classes and both s 2A(1) designation routes; six domestic-relationship routes; related-person routes; 16-form domestic-violence inventory; detailed physical-abuse predicate; four-route economic-abuse predicate with resource/property/coercion inventories.
 - **Sections 2A/2B:** same-reporter functionary/residual-adult logic; section 1 protected-person evidence; prescribed recipients and reporting procedure; delay and risk-assessment duties; good-faith immunity and confidentiality with the interests-of-justice exception.
 - **Sections 5A/5B:** subpoena/warning gateways; four witness failure routes; provider response deadlines/extensions, affidavit, removal-order and 48-hour respondent-notification predicates.
 - **Section 17:** date-free text-versioned s 17(1)(d); all four s 17(1) offence classes and penalty profiles; s 17(2)→s 5A(3); s 17(3)→four s 5B(11) predicates with actor identity and actor-specific penalty; s 17(4)→s 2B(4).
 - **Section 18B:** five issuing Director-General classes, seven Cabinet consultation portfolios, three additional consultation offices, eight minimum directive topics, disciplinary coverage for functionaries/other persons, Gazette publication and Parliament-before-effect. The contents of actual directives and National Instructions are not modelled.
 
-The 16-form inventory is not semantic completion of all forms. Physical abuse is the first detailed constituent predicate; the other 15 form-specific predicates remain outstanding.
+The 16-form inventory is not semantic completion of all forms. Physical abuse and economic abuse are the first detailed constituent predicates; the remaining 14 form-specific predicates remain outstanding.
 
 ## Verification
 
 - Exact-head full CI passed for the DVA-only core and relationship/functionary work at [52163060055](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52163060055), code head `efdfd761702f28da648e64bd347732dd557036d7`.
 - Exact-head full CI passed for the initial violence-form inventory and physical-abuse module at [52163255021](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52163255021), code head `8bb07117544c6395afee272d474526d639649643`.
+- Exact-head full CI passed for the integrated section 1 economic-abuse, sections 2A/2B and 18B work at [52164865994](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52164865994), code head `1a4d2b618bffed7dc7725abb150aeec3a2ad2b27`, including full Lean build and executable inventory.
 - The latest integrated s 2A procedure/protection and s 18B inventory changes are not yet accepted as a combined head. Exact-head run [52164359991](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52164359991) is queued at `e292fbade1d91ced75b6efe06b046304df8ffcee`. Do not claim latest-head success until full CI passes.
 
 ## Next execution target
 
-Continue section 1 constituent domestic-violence definitions, starting with economic abuse, then the remaining form-specific predicates. Preserve every statutory qualifier and actor/recipient identity link. Do not use an opaque umbrella Boolean to mark a constituent form complete. Continue the remaining DVA sections and amendment-version traceability using only Act 116 and its amending Acts.
+Continue section 1 constituent domestic-violence definitions, next sexual abuse, then emotional/verbal/psychological abuse and the remaining form-specific predicates. The DVA expressly says sexual-abuse qualification is independent of whether conduct constitutes a sexual offence under the referenced external Act; keep that external Act uninterpreted and out of scope. Preserve every statutory qualifier and actor/recipient identity link. Do not use an opaque umbrella Boolean to mark a constituent form complete. Continue the remaining DVA sections and amendment-version traceability using only Act 116 and its amending Acts.
 
 ---
 
