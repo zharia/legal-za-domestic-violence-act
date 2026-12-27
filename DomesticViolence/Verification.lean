@@ -25461,6 +25461,9 @@ def regulation35LegalAidManualV7Source :
     Regulation35LegalAidManualSourceEvidence :=
   { manualVersionIdentity := 35700
     versionNumber := 7
+    gazetteIdentity := 35701
+    gazetteNumber := 48429
+    gazettePublicationDate := "2023-04-14"
     effectiveFrom := "2023-06-14"
     sectionLocator := "Legal Aid Manual Version 7, §§3.5.1–3.5.4"
     sourceLocator :=
