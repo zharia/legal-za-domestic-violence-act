@@ -25227,7 +25227,8 @@ example :
 example : Regulation37CommencementDate = "2023-04-14" := rfl
 
 def regulation37CommencementFixture : Regulation37CommencementEvent :=
-  { instrumentTitle := "Domestic Violence Regulations, 2022"
+  { instrumentIdentity := 3700
+    instrumentTitle := "Domestic Violence Regulations, 2022"
     gazettePublicationDate := "2023-04-14"
     commencementDate := "2023-04-14"
     commencementOccursUponPublication := True }
@@ -25240,6 +25241,9 @@ def regulation37CommencementSourceFixture :
     Regulation37CommencementSourceEvidence :=
   { instrumentDocumentIdentity := 3701
     instrumentArtifactIdentity := 3702
+    instrumentIdentityInCommencementEntry := 3700
+    instrumentTitleInSource := "Domestic Violence Regulations, 2022"
+    commencementDateInInstrument := "2023-04-14"
     gazetteNumber := "48428"
     regulationNoticeNumber := "R.3289"
     gazettePublicationDate := "2023-04-14"
@@ -25261,6 +25265,35 @@ example : ¬ Regulation37CommencementSourceEvidenceLinked
     regulation37CommencementFixture
     { regulation37CommencementSourceFixture with
       gazetteNumber := "48429" } := by
+  simp [Regulation37CommencementSourceEvidenceLinked,
+    Regulation37CommencementCompliant, regulation37CommencementFixture,
+    regulation37CommencementSourceFixture, Regulation37CommencementDate]
+
+/-- The Gazette commencement entry must refer to the same instrument
+identity as the event, not merely a source packet with a valid title. -/
+example : ¬ Regulation37CommencementSourceEvidenceLinked
+    regulation37CommencementFixture
+    { regulation37CommencementSourceFixture with
+      instrumentIdentityInCommencementEntry := 3799 } := by
+  simp [Regulation37CommencementSourceEvidenceLinked,
+    Regulation37CommencementCompliant, regulation37CommencementFixture,
+    regulation37CommencementSourceFixture, Regulation37CommencementDate]
+
+/-- The source's instrument title must agree with the commenced instrument. -/
+example : ¬ Regulation37CommencementSourceEvidenceLinked
+    regulation37CommencementFixture
+    { regulation37CommencementSourceFixture with
+      instrumentTitleInSource := "Other Regulations" } := by
+  simp [Regulation37CommencementSourceEvidenceLinked,
+    Regulation37CommencementCompliant, regulation37CommencementFixture,
+    regulation37CommencementSourceFixture, Regulation37CommencementDate]
+
+/-- The date printed in the instrument source must be the commencement
+date being modelled. -/
+example : ¬ Regulation37CommencementSourceEvidenceLinked
+    regulation37CommencementFixture
+    { regulation37CommencementSourceFixture with
+      commencementDateInInstrument := "2023-04-15" } := by
   simp [Regulation37CommencementSourceEvidenceLinked,
     Regulation37CommencementCompliant, regulation37CommencementFixture,
     regulation37CommencementSourceFixture, Regulation37CommencementDate]
