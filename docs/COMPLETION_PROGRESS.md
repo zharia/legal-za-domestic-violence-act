@@ -9312,3 +9312,8 @@ Regulation 26(4)(d) requires the clerk to notify the complainant electronically 
 # Form 35 commissioner-signature formalisation — 27 December 2026
 
 Added `commissionerSignatureRecorded` to the typed Form 35 content predicate and a negative regression for its omission. The same prescribed certification signature requirement has been formalised for Form 34. The Form 35 positive fixture records the signature. Exact-head CI pending.
+
+
+### Regulation 28(2)(b) clerk-copy dispatch evidence — 27 December 2026
+
+The source-evidence model now records the delivery mode used in the dispatch record for the copy sent to the protection-order clerk, and requires it to match the mode selected in the Regulation 28 notice (`hand` or `electronic`). It also requires an explicit dispatch-completed proposition, in addition to the pre-existing dispatch record, notice-document/artifact joins and dispatch source-origin/artifact-match checks. Added independent negative regressions for a dispatch record that contradicts the selected mode and a record that exists but does not attest completed dispatch. The positive fixture uses electronic dispatch. This sharpens the evidentiary distinction between a prepared dispatch record and completed submission; it does not independently prove external receipt by the clerk. Statutory basis: Regulation 28(2)(b), which requires the SAPS member to submit a copy of the written notice to the protection-order clerk by hand or electronically. Exact-head CI pending.
