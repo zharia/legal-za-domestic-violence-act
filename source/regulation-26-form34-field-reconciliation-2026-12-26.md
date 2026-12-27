@@ -79,3 +79,8 @@ The Regulation 26 source packet now records source-origin evidence separately fo
 ### Artifact identity precision correction — 27 December 2026
 
 The earlier note described the four Regulation 26 destination artifacts as mutually distinct. That was unnecessarily restrictive: the same digital warrant artifact may legitimately be reused across more than one destination operation. The model retains distinct positive operation-record identities and requires each operation record to identify the artifact it handled, but it no longer requires the underlying binary artifact identities to be pairwise different. A positive regression explicitly permits the same warrant artifact to be referenced by repository and relevant-information capture records. The distinct notification artifact remains linked to its own notification record. This correction preserves documentary provenance without inventing a separate-file requirement.
+
+
+### Exact-head acceptance — Regulation 26 artifact/source-origin precision
+
+The corrected Regulation 26 model—distinct operation records, per-record positive artifact matching, separate source-origin evidence for relevant-information capture, and permission to reuse a digital warrant artifact across destination operations—passed the pinned Lean build, proof-hole scan and executable model inventory at code head `ce9c511a677c613d73bd666f99cfe72d460ea34d`, Actions run [52053878021](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52053878021). The separate relevant-information source-origin addition passed at `0253163914a659a41405ea9e9dc6e0e29126766a`, run 52053596277. Earlier intermediate failures remain in Actions history; the final fixtures and corrected predicate pass.
