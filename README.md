@@ -1,5 +1,11 @@
 
 
+### Regulation 35 — Legal Aid age/disability applicant identity — 27 December 2026
+
+Bound the Regulation 13(2) age-over-60 and disability alternatives to the same applicant identity in the Regulation 35 case scope. Added a distinct `personOver60` attribute to the person record and required it to agree with `applicantOver60`; the applicant's disability assertion must likewise agree with the same person's disability classification. The positive age case deliberately has `personOver60 = True` while `isOlderPerson = False`, preserving the distinction between Legal Aid's over-60 threshold and the DVA older-person class. Negative regressions reject unsupported age and disability claims. The source rule is Regulation 13(2) as substituted by GN R.680/2021. Audit: `source/regulation-35-legal-aid-applicant-qualification-identity-audit-2026-12-27.md`. Semantics commit `aec9ace75da2615fb5e4a5814f0b2866d3c6237d`; fixture `20f1d4628a5fb1cd9f4657b2640245eb57ed694d`; regressions `0cdcf6118f6c96ff9e79b2add1af322d39e4227d`. Exact-head full CI pending.
+
+
+
 ### Regulation 35 — Legal Aid matter-type continuity acceptance — 27 December 2026
 
 The matter-type continuity refinement passed exact-head full CI at code head `3e98c5f0befd797f3388ca928565c3d4a4405890`, Actions run [52145716017](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52145716017). Patch checks, proof-hole scan, pinned Lean build and executable model inventory all passed. The initial semantics-only run [52145644371](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52145644371) failed because the positive application fixture had not yet been populated with the new classification field; the corrected fixture passed in [52145670862](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52145670862). A later documentation-only run [52145818173](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52145818173) failed before toolchain installation due to an HTTP 503 from the elan bootstrap endpoint; it is retained as an infrastructure failure and does not supersede the successful exact-head code run.
