@@ -35,6 +35,20 @@ The section 17 increment now has a date-free text model for the three paragraph 
 The source transcription is `source/domestic-violence-act-116-of-1998.md`. The section 2A designation source record is `source/dva-section2a1-designation-routes-2026-12-27.md`. The s 2A trigger composition is documented in `source/dva-section2a-functionary-reporting-2026-12-27.md`.
 
 
+# Current accepted source-to-Lean additions — 27 December 2026
+
+| DVA anchor | Statutory content | Lean representation | Verification |
+|---|---|---|---|
+| s 1, economic abuse (a)–(d) | Deprivation; unauthorised disposal; unauthorised use; coercion | `DVAActOnly/EconomicAbuse.lean` | Positive/negative route regressions; 4 route, 5 resource, 2 property, 2 coercion inventories |
+| s 2A(1)(a)–(b) | Two Ministerial designation routes by Gazette notice | `DVASection2A1DesignationFacts`, `DVASection2A1DesignationRoute` | Both positive routes and absent-Minister/absent-Gazette negatives |
+| s 2A(2)(a) | Report without delay, prescribed form, reasons, prescribed manner, social worker or SAPS recipient | `DVASection2AReportProcedureFacts`, `DVASection2AFullCompliance` | Both recipients; missing-form/reasons and report-identity negatives |
+| s 2A(3) and s 2B(3) | Good-faith reporting protection and identity confidentiality with interests-of-justice exception | `DVAActOnly/ReportingProtection.lean` | Same-report/same-reporter links and positive/negative protection cases |
+| s 18B(1)–(4) | Five issuing DG portfolios, seven Cabinet consultations, three other offices, Gazette, eight minimum topics, conditional disciplinary coverage, Parliament before effect | `DVAActOnly/Section18BDirectives.lean` | Consultation/Gazette, topic, disciplinary and parliamentary timing regressions |
+
+**Accepted exact-head verification:** [52164865994](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52164865994), code head `1a4d2b618bffed7dc7725abb150aeec3a2ad2b27`, full Lean build and executable inventory passed.
+
+---
+
 # Source-to-Lean traceability status
 
 **Last reviewed:** 25 December 2026  
