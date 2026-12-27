@@ -10024,3 +10024,10 @@ The module is imported into `DomesticViolenceActCore`; the executable inventorie
 ## Spiritual abuse proof correction — 27 December 2026
 
 The first integrated build compiled the other DVA-only modules but failed in the route-specific spiritual-freedom theorem: Lean simplified `¬ List.isEmpty` to inequality with the empty list. The theorem conclusion has been aligned to that equivalent normal form in commit `6d7ef1b71983099d6d0dfe2a1f25d0c8a0498b38`. Exact-head CI 52170088676 is queued; acceptance remains pending.
+
+
+## DVA section 1 spiritual abuse — integrated and CI-accepted — 27 December 2026
+
+The Act-only module is imported into `DomesticViolenceActCore`; the executable inventory reports three routes and six freedom-interest classes. Exact-head full CI [52170088676](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52170088676) passed at code head `6d7ef1b71983099d6d0dfe2a1f25d0c8a0498b38`, including whitespace validation, proof-hole scan, Lake resolution, full DVA-only Lean build and executable inventory. The accepted model preserves the three alternatives and their distinct conditions; the first integration proof defect was corrected by aligning the nonempty-list theorem conclusion with Lean's simplified proposition.
+
+Source records: `source/dva-section1-spiritual-abuse-2026-12-27.md` and `source/b1-primary-source-reconciliation-section-1-spiritual-abuse-2026-12-27.md`.
