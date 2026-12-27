@@ -57,6 +57,16 @@ def dvaSection1SexualHarassmentExpressionModes :
 theorem dva_s1_sexual_harassment_has_two_expression_modes :
     dvaSection1SexualHarassmentExpressionModes.length = 2 := by decide
 
+inductive DVASection1SexualHarassmentPromiseMode
+  | implied
+  | expressed
+  deriving DecidableEq, Repr
+
+inductive DVASection1SexualHarassmentThreatMode
+  | implied
+  | expressed
+  deriving DecidableEq, Repr
+
 inductive DVASection1SexualHarassmentContentNature
   | sexualNature
   | regardingComplainantSexualOrientationGenderOrGenderExpression
@@ -90,9 +100,11 @@ structure DVASection1SexualHarassmentFacts where
   conductOffendsIntimidatesOrHumiliatesComplainant : Prop := False
 
   promiseOfRewardIfComplainantCompliesWithSexuallyOrientedRequest : Prop := False
+  promiseMode : Option DVASection1SexualHarassmentPromiseMode := none
   sexuallyOrientedRequest : Prop := False
 
   threatOfReprisalForRefusalMadeToComplainant : Prop := False
+  threatMode : Option DVASection1SexualHarassmentThreatMode := none
   actualReprisalForRefusalAgainstComplainant : Prop := False
   refusalToComplyWithSexuallyOrientedRequest : Prop := False
 
@@ -104,9 +116,8 @@ def DVASection1SexualHarassmentActorTargetLinked
 def DVASection1SexualHarassmentContentNatureQualifies
     (f : DVASection1SexualHarassmentFacts) : Prop :=
   match f.contentNature with
-  | some .sexualNature => f.relatedPersonEvidence = none
-  | some .regardingComplainantSexualOrientationGenderOrGenderExpression =>
-      f.relatedPersonEvidence = none
+  | some .sexualNature => True
+  | some .regardingComplainantSexualOrientationGenderOrGenderExpression => True
   | some .regardingRelatedPersonSexualOrientationGenderOrGenderExpression =>
       ∃ evidence,
         f.relatedPersonEvidence = some evidence ∧
@@ -129,9 +140,10 @@ def DVASection1SexualHarassmentQualifies
         f.conductOffendsIntimidatesOrHumiliatesComplainant
     | .promiseOfRewardForSexualCompliance =>
         f.promiseOfRewardIfComplainantCompliesWithSexuallyOrientedRequest ∧
+        f.promiseMode.isSome ∧
         f.sexuallyOrientedRequest
     | .threatOrReprisalForRefusal =>
-        (f.threatOfReprisalForRefusalMadeToComplainant ∨
+        ((f.threatOfReprisalForRefusalMadeToComplainant ∧ f.threatMode.isSome) ∨
           f.actualReprisalForRefusalAgainstComplainant) ∧
         f.sexuallyOrientedRequest ∧
         f.refusalToComplyWithSexuallyOrientedRequest
@@ -286,6 +298,7 @@ example : DVASection1SexualHarassmentQualifies
       actorIdentity := 10
       targetIdentity := 20
       promiseOfRewardIfComplainantCompliesWithSexuallyOrientedRequest := True
+      promiseMode := some .implied
       sexuallyOrientedRequest := True } := by
   simp [DVASection1SexualHarassmentQualifies,
     DVASection1SexualHarassmentActorTargetLinked]
@@ -297,6 +310,7 @@ example : ¬ DVASection1SexualHarassmentQualifies
       actorIdentity := 10
       targetIdentity := 20
       promiseOfRewardIfComplainantCompliesWithSexuallyOrientedRequest := True
+      promiseMode := some .expressed
       sexuallyOrientedRequest := False } := by
   simp [DVASection1SexualHarassmentQualifies,
     DVASection1SexualHarassmentActorTargetLinked]
@@ -308,6 +322,7 @@ example : DVASection1SexualHarassmentQualifies
       actorIdentity := 10
       targetIdentity := 20
       threatOfReprisalForRefusalMadeToComplainant := True
+      threatMode := some .expressed
       sexuallyOrientedRequest := True
       refusalToComplyWithSexuallyOrientedRequest := True } := by
   simp [DVASection1SexualHarassmentQualifies,
@@ -345,6 +360,30 @@ example : ¬ DVASection1SexualHarassmentQualifies
       targetIdentity := 20
       sexualAttentionOccurred := True
       respondentKnowsOrOughtToKnowAttentionIsUnwelcome := True } := by
+  simp [DVASection1SexualHarassmentQualifies,
+    DVASection1SexualHarassmentActorTargetLinked]
+
+
+example : ¬ DVASection1SexualHarassmentQualifies
+    { mechanism := .promiseOfRewardForSexualCompliance
+      respondentIdentity := 10
+      complainantIdentity := 20
+      actorIdentity := 10
+      targetIdentity := 20
+      promiseOfRewardIfComplainantCompliesWithSexuallyOrientedRequest := True
+      sexuallyOrientedRequest := True } := by
+  simp [DVASection1SexualHarassmentQualifies,
+    DVASection1SexualHarassmentActorTargetLinked]
+
+example : ¬ DVASection1SexualHarassmentQualifies
+    { mechanism := .threatOrReprisalForRefusal
+      respondentIdentity := 10
+      complainantIdentity := 20
+      actorIdentity := 10
+      targetIdentity := 20
+      threatOfReprisalForRefusalMadeToComplainant := True
+      sexuallyOrientedRequest := True
+      refusalToComplyWithSexuallyOrientedRequest := True } := by
   simp [DVASection1SexualHarassmentQualifies,
     DVASection1SexualHarassmentActorTargetLinked]
 
