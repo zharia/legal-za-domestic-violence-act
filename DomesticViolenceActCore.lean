@@ -1,6 +1,7 @@
 import DVAActOnly.Preamble
 import DVAActOnly.Offences
 import DVAActOnly.ReportingProtection
+import DVAActOnly.Relationships
 import DVAActOnly.AmendmentChronology
 import DVAActOnly.Schedule
 import DVAActOnly.Coverage
@@ -59,6 +60,10 @@ theorem act_only_core_s17_1_paragraph_inventory :
 theorem act_only_core_reporting_liability_inventory :
     dvaReportingLiabilityKinds.length = 3 :=
   dva_reporting_immunity_covers_three_liability_kinds
+
+theorem act_only_core_s1_domestic_relationship_route_inventory :
+    dvaSection1DomesticRelationshipRoutes.length = 6 :=
+  dva_s1_domestic_relationship_has_six_routes
 
 theorem act_only_core_s1_protected_class_inventory :
     dvaSection1ProtectedClasses.length = 3 :=
