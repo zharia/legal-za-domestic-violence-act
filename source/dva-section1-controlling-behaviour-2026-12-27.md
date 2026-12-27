@@ -31,3 +31,8 @@ Positive/negative tests cover both effects, all four express illustrations, the 
 ## Verification
 
 The module is integrated into `DomesticViolenceActCore`; the executable reports two effects and four illustrations. Exact-head full CI is pending.
+
+
+## Verification acceptance
+
+The module is integrated into `DomesticViolenceActCore`; the executable reports two effects and four express illustrations. Exact-head full CI [52171731823](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52171731823) passed at code head `5362803dfae82d870141da6d109506b7be3b3fe5`, including whitespace validation, proof-hole scan, Lake resolution, full DVA-only Lean build and executable inventory.
