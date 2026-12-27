@@ -22273,7 +22273,8 @@ def regulation34ComplainantOnlyJoin : Regulation34FinancialAssistanceJoin :=
       respondentIdentity := 3403
       orderIdentity := some 3404
       costEvidenceIdentity := some 3405
-      meansProofIdentity := some 3406 } }
+      meansProofIdentity := some 3406
+      meansFindingSubjectIdentities := [3402] } }
 
 def regulation34ComplainantOnlySource : Regulation34FinancialAssistanceSourceEvidence :=
   { caseIdentity := 3400
@@ -22283,6 +22284,8 @@ def regulation34ComplainantOnlySource : Regulation34FinancialAssistanceSourceEvi
     orderIdentity := some 3404
     costEvidenceIdentity := some 3405
     meansProofIdentity := some 3406
+    meansFindingSubjectIdentities := [3402]
+    meansFindingSubjectIdentitiesInRecord := [3402]
     orderDocumentIdentity := some 34001
     orderDocumentIdentityInCourtRecord := some 34001
     orderIdentityInDocument := some 3404
@@ -22312,6 +22315,50 @@ def regulation34ComplainantOnlySource : Regulation34FinancialAssistanceSourceEvi
     orderArtifactMatchesCourtRecord := True
     costEvidenceMatchesCourtRecord := True
     meansProofMatchesCourtRecord := True }
+
+/-- The means finding for a complainant-only assistance order must
+identify the complainant, not the respondent. -/
+example : ¬ Regulation34FinancialAssistanceJoinCompliant
+    { regulation34ComplainantOnlyJoin with
+      identity := {
+        regulation34ComplainantOnlyJoin.identity with
+        meansFindingSubjectIdentities := [3403]
+      } } := by
+  simp [Regulation34FinancialAssistanceJoinCompliant,
+    Regulation34FinancialAssistanceIdentityLinked,
+    Regulation34OptionalIdentityPositive, Regulation34Compliant,
+    regulation34ComplainantOnlyJoin, regulation34ComplainantOnlyOrder]
+
+/-- Where both parties lack means, both party identities must be present
+in the means-finding subject set. -/
+def regulation34BothPartiesJoin : Regulation34FinancialAssistanceJoin :=
+  { regulation34ComplainantOnlyJoin with
+    assistance := regulation34BothPartiesOrder
+    identity := {
+      regulation34ComplainantOnlyJoin.identity with
+      meansFindingSubjectIdentities := [3402, 3403]
+    } }
+
+example : Regulation34FinancialAssistanceJoinCompliant
+    regulation34BothPartiesJoin := by
+  simp [Regulation34FinancialAssistanceJoinCompliant,
+    Regulation34FinancialAssistanceIdentityLinked,
+    Regulation34OptionalIdentityPositive, Regulation34Compliant,
+    regulation34BothPartiesJoin, regulation34BothPartiesOrder,
+    regulation34ComplainantOnlyJoin, regulation34ComplainantOnlyOrder]
+
+/-- A both-parties means finding cannot silently omit the respondent. -/
+example : ¬ Regulation34FinancialAssistanceJoinCompliant
+    { regulation34BothPartiesJoin with
+      identity := {
+        regulation34BothPartiesJoin.identity with
+        meansFindingSubjectIdentities := [3402]
+      } } := by
+  simp [Regulation34FinancialAssistanceJoinCompliant,
+    Regulation34FinancialAssistanceIdentityLinked,
+    Regulation34OptionalIdentityPositive, Regulation34Compliant,
+    regulation34BothPartiesJoin, regulation34BothPartiesOrder,
+    regulation34ComplainantOnlyJoin, regulation34ComplainantOnlyOrder]
 
 /-- Optional order identities, when present, must be positive keys. -/
 example : ¬ Regulation34FinancialAssistanceJoinCompliant
@@ -22413,7 +22460,8 @@ def regulation34NoOrderJoin : Regulation34FinancialAssistanceJoin :=
       respondentIdentity := 3403
       orderIdentity := none
       costEvidenceIdentity := none
-      meansProofIdentity := none } }
+      meansProofIdentity := none
+      meansFindingSubjectIdentities := [3402] } }
 
 def regulation34NoOrderSource : Regulation34FinancialAssistanceSourceEvidence :=
   { regulation34ComplainantOnlySource with
