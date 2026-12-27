@@ -12,7 +12,7 @@ Nothing outside the enacted DVA corpus is included. Regulations, prescribed form
 
 ### Current formalisation coverage
 
-- **Section 1:** child and disability definitions; functionary classes and both s 2A(1) designation routes; six domestic-relationship routes; related-person routes; 16-form domestic-violence inventory; detailed physical-abuse, economic-abuse and sexual-abuse predicates.
+- **Section 1:** child and disability definitions; functionary classes and both s 2A(1) designation routes; six domestic-relationship routes; related-person routes; 16-form domestic-violence inventory; detailed physical-abuse, economic-abuse, sexual-abuse and emotional/verbal/psychological-abuse predicates.
 - **Sections 2A and 2B:** functionary/adult reporting triggers; same-reporter residual-route exclusion; protected-person and age qualifications; social-worker/SAPS recipients; prescribed form/manner/reasons; reporting delay and risk assessment; good-faith immunity and identity confidentiality with the interests-of-justice exception.
 - **Sections 5A and 5B:** witness subpoena/warning gateways and failure routes; provider response deadline/extension, materially false affidavit, removal/disabling order and 48-hour respondent notification.
 - **Section 17:** date-free text-versioned s 17(1)(d) variants; all four s 17(1) offence classes and conviction profiles; s 17(2) composed with s 5A(3); s 17(3) composed with all four s 5B(11) predicates and identity-linked provider/employee penalties; s 17(4) composed with s 2B(4).
@@ -22,12 +22,12 @@ The 16-form inventory is not semantic completion of all forms. Physical abuse, e
 
 ## Next execution target
 
-**Section 1 emotional, verbal and psychological abuse.** Formalise the DVA's own constituent definition and its statutory conditions without importing external mental-health or criminal-law criteria.
+**Section 1 intimidation.** Formalise the DVA's own definition and its statutory conditions without importing external criminal-law or policy criteria.
 
 ## Outstanding work, in order
 
-1. Complete the DVA section 1 emotional, verbal and psychological abuse definition.
-2. Complete the remaining 12 unformalised domestic-violence form predicates, retaining each statutory qualifier and any DVA-defined cross-reference.
+1. Complete the DVA section 1 intimidation definition.
+2. Complete the remaining 11 unformalised domestic-violence form predicates, retaining each statutory qualifier and any DVA-defined cross-reference.
 3. Complete the remaining section 1 definitions (including complainant/respondent and other defined terms) and bind form evidence to the same complainant/respondent identities.
 4. Continue through the remaining DVA provisions and amendment-version traceability using only Act 116 and its amending Acts.
 5. Maintain positive, negative and boundary regressions and exact-head full CI after each substantive increment.
