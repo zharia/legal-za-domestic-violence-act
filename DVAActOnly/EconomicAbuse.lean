@@ -17,6 +17,16 @@ inductive DVASection1EconomicResourceKind
   | otherEconomicOrFinancialResource
   deriving DecidableEq, Repr
 
+def dvaSection1EconomicResourceKinds : List DVASection1EconomicResourceKind :=
+  [ .educationExpenses
+  , .householdNecessities
+  , .mortgageBondRepaymentsForSharedResidenceOrAccommodation
+  , .rentForSharedResidenceOrAccommodation
+  , .otherEconomicOrFinancialResource ]
+
+theorem dva_s1_economic_resource_kind_inventory :
+    dvaSection1EconomicResourceKinds.length = 5 := by decide
+
 structure DVASection1EconomicDeprivationFacts where
   complainantIdentity : Nat
   resourceKind : DVASection1EconomicResourceKind
@@ -34,6 +44,12 @@ inductive DVASection1EconomicPropertyKind
   | householdEffects
   | otherProperty
   deriving DecidableEq, Repr
+
+def dvaSection1EconomicPropertyKinds : List DVASection1EconomicPropertyKind :=
+  [.householdEffects,.otherProperty]
+
+theorem dva_s1_economic_property_kind_inventory :
+    dvaSection1EconomicPropertyKinds.length = 2 := by decide
 
 structure DVASection1EconomicDisposalFacts where
   complainantIdentity : Nat
@@ -64,6 +80,14 @@ inductive DVASection1EconomicCoercionTarget
   | relinquishControlOverAssetsOrIncome
   | signLegalDocumentEnablingAnotherPersonToManageFinances
   deriving DecidableEq, Repr
+
+def dvaSection1EconomicCoercionTargets :
+    List DVASection1EconomicCoercionTarget :=
+  [ .relinquishControlOverAssetsOrIncome
+  , .signLegalDocumentEnablingAnotherPersonToManageFinances ]
+
+theorem dva_s1_economic_coercion_target_inventory :
+    dvaSection1EconomicCoercionTargets.length = 2 := by decide
 
 structure DVASection1EconomicCoercionFacts where
   complainantIdentity : Nat
