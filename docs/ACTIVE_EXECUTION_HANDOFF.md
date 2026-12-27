@@ -20,11 +20,9 @@ Coercive behaviour is represented by its two enacted alternatives: compelled abs
 
 ## Current active work
 
-Section 1(2)(a)–(c) is accepted in the Act-only core. The final "this Act includes the regulations" definition is also accepted as a single literal external-reference marker only; exact-head full CI [52177056633](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52177056633) passed. No regulations are imported or formalised.
+Section 1(2)(a)–(c), the final "this Act" reference, and the educator definition are accepted in the DVA-only core. Educator exact-head full CI [52177572803](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52177572803) passed with the full Lean build and executable inventory. External statutory classifications in the educator definition remain opaque; no other Act is imported.
 
-The DVA-only educator module is integrated and under exact-head verification. It preserves the DVA's own activity alternatives, professional-service examples, eight institution classes and the explicit extracurricular-appointee inclusion. External school/FET/higher-education statutory classifications remain opaque; no external Act content is imported.
-
-The next section 1 definition in statutory order is **electronic communication**. Preserve the DVA's open-ended representation list and its requirement that the representation be disclosed by means of an electronic communications service. Treat the service qualification as a DVA-internal dependency to be connected to the later service definition; do not import the Electronic Communications Act or any external network/service rules.
+The next section 1 definition in statutory order is **electronic communication**. Preserve the DVA's open-ended representation list, the "without limitation" wording, the real/simulated/manipulated picture alternatives and the combination/part wording. Require disclosure by means of an electronic communications service. Keep the service as a DVA-internal typed dependency to be connected to the later service definition; do not import the Electronic Communications Act or any external network/service rules.
 
 > **HISTORICAL HANDOFF SNAPSHOTS BELOW — SUPERSEDED.** These records preserve prior work and decisions. They may contain obsolete scope statements, stale code heads, old CI statuses, or references to external legislation, regulations, directives, National Instructions, Legal Aid, case law, forms or manuals. None of that material is current DVA scope or an active task. Do not resume or count it. Where an older statement conflicts with the binding project boundary and active build status above, this current handoff, `docs/DVA_SCOPE_MANDATE.md` and `AGENTS.md` control.
 
