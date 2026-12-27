@@ -1,0 +1,180 @@
+import DVAActOnly.Reporting
+
+namespace DomesticViolenceAct
+
+/-!
+# DVA sections 2A(3) and 2B(3): reporting immunity and identity confidentiality
+
+The module composes the protection provisions with the same report and
+reporter identities as the DVA reporting records. It imports no external
+immunity, confidentiality or professional rules.
+-/
+
+structure DVAReportingProtectionFacts where
+  reportIdentity : Nat
+  reporterIdentity : Nat
+  reportMade : Prop
+  reportMadeInTermsOfDVA : Prop
+  reportMadeInGoodFaith : Prop
+  identityDisclosureRequiredByInterestsOfJustice : Prop
+  identityKeptConfidential : Prop
+
+def DVAReportingGoodFaithImmunity
+    (f : DVAReportingProtectionFacts) : Prop :=
+  f.reportMade ∧ f.reportMadeInTermsOfDVA ∧ f.reportMadeInGoodFaith
+
+def DVAReportingIdentityConfidentialityCompliant
+    (f : DVAReportingProtectionFacts) : Prop :=
+  f.reportMade ∧ f.reportMadeInTermsOfDVA ∧
+    (f.identityDisclosureRequiredByInterestsOfJustice ∨
+      f.identityKeptConfidential)
+
+/-- Section 2A(3): protection is linked to the same functionary report and
+the same reporter who satisfied the section 2A(2) reporting trigger. -/
+structure DVASection2AReportingProtectionLink where
+  reportFacts : DVASection2AFunctionaryReportingFacts
+  protectionFacts : DVAReportingProtectionFacts
+
+def DVASection2AReportingProtectionLinked
+    (link : DVASection2AReportingProtectionLink) : Prop :=
+  link.reportFacts.reportIdentity = link.protectionFacts.reportIdentity ∧
+    link.reportFacts.reporterIdentity = link.protectionFacts.reporterIdentity ∧
+    (link.reportFacts.reportCompletedWithoutDelay →
+      (link.protectionFacts.reportMade ∧
+        link.protectionFacts.reportMadeInTermsOfDVA))
+
+def DVASection2AReportingImmunity
+    (link : DVASection2AReportingProtectionLink) : Prop :=
+  DVASection2AReportingProtectionLinked link ∧
+    DVAReportingGoodFaithImmunity link.protectionFacts
+
+def DVASection2AReportingIdentityConfidentiality
+    (link : DVASection2AReportingProtectionLink) : Prop :=
+  DVASection2AReportingProtectionLinked link ∧
+    DVAReportingIdentityConfidentialityCompliant link.protectionFacts
+
+/-- Section 2B(3): protection is linked to the same adult report and
+reporter satisfying the section 2B(1) recipient/timing duty. -/
+structure DVASection2BReportingProtectionLink where
+  reportFacts : DVASection2BFailureFacts
+  protectionFacts : DVAReportingProtectionFacts
+
+def DVASection2BReportingProtectionLinked
+    (link : DVASection2BReportingProtectionLink) : Prop :=
+  link.reportFacts.reportIdentity = link.protectionFacts.reportIdentity ∧
+    link.reportFacts.reporterIdentity = link.protectionFacts.reporterIdentity ∧
+    (DVASection2BReportingDutySatisfied link.reportFacts →
+      (link.protectionFacts.reportMade ∧
+        link.protectionFacts.reportMadeInTermsOfDVA))
+
+def DVASection2BReportingImmunity
+    (link : DVASection2BReportingProtectionLink) : Prop :=
+  DVASection2BReportingProtectionLinked link ∧
+    DVAReportingGoodFaithImmunity link.protectionFacts
+
+def DVASection2BReportingIdentityConfidentiality
+    (link : DVASection2BReportingProtectionLink) : Prop :=
+  DVASection2BReportingProtectionLinked link ∧
+    DVAReportingIdentityConfidentialityCompliant link.protectionFacts
+
+theorem dva_s2a_reporting_protection_requires_same_report
+    (link : DVASection2AReportingProtectionLink)
+    (h : DVASection2AReportingProtectionLinked link) :
+    link.reportFacts.reportIdentity = link.protectionFacts.reportIdentity :=
+  h.1
+
+theorem dva_s2a_reporting_protection_requires_same_reporter
+    (link : DVASection2AReportingProtectionLink)
+    (h : DVASection2AReportingProtectionLinked link) :
+    link.reportFacts.reporterIdentity = link.protectionFacts.reporterIdentity :=
+  h.2.1
+
+theorem dva_s2b_reporting_protection_requires_same_report
+    (link : DVASection2BReportingProtectionLink)
+    (h : DVASection2BReportingProtectionLinked link) :
+    link.reportFacts.reportIdentity = link.protectionFacts.reportIdentity :=
+  h.1
+
+theorem dva_s2b_reporting_protection_requires_same_reporter
+    (link : DVASection2BReportingProtectionLink)
+    (h : DVASection2BReportingProtectionLinked link) :
+    link.reportFacts.reporterIdentity = link.protectionFacts.reporterIdentity :=
+  h.2.1
+
+theorem dva_reporting_confidentiality_has_interests_of_justice_exception
+    (f : DVAReportingProtectionFacts)
+    (h : DVAReportingIdentityConfidentialityCompliant f) :
+    f.identityDisclosureRequiredByInterestsOfJustice ∨
+      f.identityKeptConfidential :=
+  h.2.2
+
+theorem dva_reporting_immunity_requires_good_faith
+    (f : DVAReportingProtectionFacts)
+    (h : DVAReportingGoodFaithImmunity f) :
+    f.reportMade ∧ f.reportMadeInTermsOfDVA ∧ f.reportMadeInGoodFaith :=
+  h
+
+example : DVAReportingGoodFaithImmunity
+    { reportIdentity := 501
+      reporterIdentity := 77
+      reportMade := True
+      reportMadeInTermsOfDVA := True
+      reportMadeInGoodFaith := True
+      identityDisclosureRequiredByInterestsOfJustice := False
+      identityKeptConfidential := True } := by
+  decide
+
+example : ¬ DVAReportingGoodFaithImmunity
+    { reportIdentity := 501
+      reporterIdentity := 77
+      reportMade := True
+      reportMadeInTermsOfDVA := True
+      reportMadeInGoodFaith := False
+      identityDisclosureRequiredByInterestsOfJustice := False
+      identityKeptConfidential := True } := by
+  decide
+
+example : DVAReportingIdentityConfidentialityCompliant
+    { reportIdentity := 501
+      reporterIdentity := 77
+      reportMade := True
+      reportMadeInTermsOfDVA := True
+      reportMadeInGoodFaith := True
+      identityDisclosureRequiredByInterestsOfJustice := True
+      identityKeptConfidential := False } := by
+  decide
+
+example : ¬ DVAReportingIdentityConfidentialityCompliant
+    { reportIdentity := 501
+      reporterIdentity := 77
+      reportMade := True
+      reportMadeInTermsOfDVA := True
+      reportMadeInGoodFaith := True
+      identityDisclosureRequiredByInterestsOfJustice := False
+      identityKeptConfidential := False } := by
+  decide
+
+example : ¬ DVASection2AReportingProtectionLinked
+    { reportFacts := {
+        reporterIdentity := 77
+        reportIdentity := 501
+        functionaryEvidence := .medicalPractitioner True
+        informationObtainedInCourseOfDuties := True
+        protectedPersonEvidence := .child 12
+        protectedPersonMayBeComplainant := True
+        reasonableGroundsAfterEvaluationToBelieveOrSuspect := True
+        reportCompletedWithoutDelay := True
+        riskAssessmentConducted := True
+        furtherServicesProvided := False
+        referralMade := False }
+      protectionFacts := {
+        reportIdentity := 502
+        reporterIdentity := 77
+        reportMade := True
+        reportMadeInTermsOfDVA := True
+        reportMadeInGoodFaith := True
+        identityDisclosureRequiredByInterestsOfJustice := False
+        identityKeptConfidential := True } } := by
+  simp [DVASection2AReportingProtectionLinked]
+
+end DomesticViolenceAct
