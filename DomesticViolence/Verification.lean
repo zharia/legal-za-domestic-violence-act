@@ -20714,6 +20714,7 @@ def regulation28ValidNoticeSource : Regulation28NoticeSourceEvidence :=
     icmsCaptureArtifactIdentity := 28015
     icmsCaptureArtifactIdentityInRecord := 28015
     prosecutorDocketFilingRecordIdentity := 28011
+    prosecutorDocketFilingCompleted := True
     prosecutorDocketFilingArtifactIdentity := 28016
     prosecutorDocketFilingArtifactIdentityInRecord := 28016
     clerkCopyDispatchRecordIdentity := 28012
@@ -20776,6 +20777,20 @@ example : ¬ Regulation28NoticeSourceEvidenceLinked
     regulation28ValidIntegratedNotice
     { regulation28ValidNoticeSource with
       clerkCopyDispatchCompleted := False } := by
+  simp [Regulation28NoticeSourceEvidenceLinked,
+    Regulation28IntegratedNoticeCompliant, Regulation28Compliant,
+    Regulation28Form36ContentComplete, Regulation28IdentityLinked,
+    Regulation28WarrantIssueLawful, Regulation28WarrantGatewaySatisfied,
+    regulation28ValidIntegratedNotice, regulation28ValidNotice,
+    regulation28ValidForm36, regulation28ValidWarrant,
+    regulation28ValidNoticeSource]
+
+/-- A prosecutor-docket filing record must attest that filing was
+completed; a prepared record alone is insufficient. -/
+example : ¬ Regulation28NoticeSourceEvidenceLinked
+    regulation28ValidIntegratedNotice
+    { regulation28ValidNoticeSource with
+      prosecutorDocketFilingCompleted := False } := by
   simp [Regulation28NoticeSourceEvidenceLinked,
     Regulation28IntegratedNoticeCompliant, Regulation28Compliant,
     Regulation28Form36ContentComplete, Regulation28IdentityLinked,
