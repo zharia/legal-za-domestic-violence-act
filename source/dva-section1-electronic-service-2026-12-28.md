@@ -25,4 +25,4 @@ The broadcasting-services classification remains an opaque external qualificatio
 
 ## Verification
 
-Core integration and executable inventory are committed. Exact-head full CI is pending.
+Core integration and executable inventory passed exact-head full CI [52180589278](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52180589278) at code head `2e52b8c06cc10d483a123207c5f2bfb40a733d1d`. The singular network wording remains an open cross-definition audit item.
