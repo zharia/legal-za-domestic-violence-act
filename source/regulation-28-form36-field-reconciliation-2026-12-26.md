@@ -52,3 +52,8 @@ Positive fixture updated; negative regressions reject a mismatched ICMS artifact
 ### Regulation 28 Form 36 certificate-to-notice provenance — 27 December 2026
 
 The official Form 36 contains a single member certificate recording both that the original notice was handed to the respondent and that its contents were explained. The source model already represented the handing and explanation assertions separately, but their document identities were not joined to the Form 36 notice document itself. Added explicit document-identity references from each certificate assertion to the notice document and require both to resolve to the same Form 36 document filed in the docket. The positive fixture now models both certifications as parts of Form 36; negative regressions reject either certificate being attributed to a detached document. This does not require separate binary artifacts for the two certification assertions. Statutory/form source: Government Gazette 48428, 14 April 2023, Regulation 28(1)–(2), Form 36 certificate, printed pp. 18 and 354. Exact-head CI pending.
+
+
+### Exact-head CI acceptance — Form 36 certificate-to-notice join
+
+The new Form 36 source-document join passed the pinned Lean build, proof-hole scan and executable model inventory at code head `289b3e8ebb2681f60d0ff93a0b5c3e92bb97e230`, Actions run [52061503331](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52061503331). The semantics-only run `52061461045` failed inventory before its positive and negative verification fixtures were committed; the paired verification commit passed.
