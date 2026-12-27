@@ -20,9 +20,11 @@ Coercive behaviour is represented by its two enacted alternatives: compelled abs
 
 ## Current active work
 
-The current follow-on is respondent/third-party actor attribution under the DVA's own section 1 definitions and related section 1(2) composition. Latest run [52174432069](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52174432069) exposed executable-inventory failures in dependent modules after the actor-definition refinement; the Lean module build itself completed. Follow-up changes are being verified at the current head. Do not mark this tranche accepted until the exact-head full CI, including executable inventory, passes.
+The respondent/third-party actor attribution tranche is now accepted. Exact-head full CI [52175049149](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52175049149) passed at `97c624f2652471dd934037ba06188d65d1286325`, including the DVA-only build and executable inventory. The actor's outsider status, respondent nexus and participation alternatives are separately represented; the respondent's own domestic-relationship gateway and direct/third-party routes remain distinct.
 
-After that tranche, continue the remaining DVA-only section 1 definition/umbrella integration gaps, then audit all DVA sections and amendment effects. Keep unresolved textual or syntactic ambiguities explicit and parameterised; do not resolve them by importing external law.
+The next active section 1 definition is **weapon**. Its two routes are represented in `DVAActOnly/Weapon.lean`: six paragraph (a) classes with the Firearms Control Act s 1 cross-reference left opaque, and the paragraph (b) residual object route with the DVA's own grievous-bodily-harm OR dangerous-wound likelihood condition. Exact-head full CI [52175429146](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52175429146) passed at `4a6e61105711c905d1f0cfe56649d29336325498`; subsequent source/traceability documentation is being verified. Do not import or formalise the Firearms Control Act.
+
+After the weapon definition, continue the remaining DVA-only section 1 definition and operative-use gaps, then reconcile every DVA section and amendment effect. Keep unresolved textual or syntactic ambiguities explicit and parameterised; do not resolve them by importing external law.
 
 ## Verification discipline
 
