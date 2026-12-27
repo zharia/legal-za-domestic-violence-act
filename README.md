@@ -2802,3 +2802,8 @@ The Act-only model now treats the deeming consequence separately from the sectio
 ### DVA section 1(2)(c) accepted; paragraphs (a)–(b) in progress
 
 The personal-attribution consequence in s 1(2)(c) passed exact-head full CI [52176561511](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52176561511). The s 1(2)(a)–(b) model is now integrated into the core: it preserves non-preclusion of the external remedy without modelling that remedy, and preserves the DVA's simultaneous-application rule. Exact-head CI is pending.
+
+
+### DVA section 1 electronic definitions — 28 December 2026
+
+The DVA-only electronic communication model is integrated and accepted in exact-head full CI [52177875549](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52177875549). It preserves the open-ended representations and DVA service-disclosure condition without importing ECA content. The electronic communications identity number module is integrated; it preserves origin OR destination without inventing external numbering semantics. Its exact-head CI is pending. See [traceability](docs/TRACEABILITY.md) and [completion progress](docs/COMPLETION_PROGRESS.md).
