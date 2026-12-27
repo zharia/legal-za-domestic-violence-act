@@ -6,6 +6,7 @@ import DVAActOnly.Relationships
 import DVAActOnly.RespondentAttribution
 import DVAActOnly.ThirdPartyDeeming
 import DVAActOnly.ThirdPartyHarassmentRelief
+import DVAActOnly.ThisActDefinition
 import DVAActOnly.DomesticViolenceForms
 import DVAActOnly.EconomicAbuse
 import DVAActOnly.SexualAbuse
@@ -116,6 +117,10 @@ theorem act_only_core_s1_2_b_concurrent_application
     (h : DVASection1ConcurrentThirdPartyApplicationQualifies f) :
     DVASection1ConcurrentThirdPartyApplicationPermitted f :=
   dva_s1_2_b_yields_concurrent_application_permission f h
+
+theorem act_only_core_s1_this_act_reference_inventory :
+    dvaSection1ThisActIncludedReferences.length = 1 :=
+  dva_s1_this_act_has_one_literal_external_reference
 
 theorem act_only_core_s1_weapon_class_inventory :
     dvaSection1WeaponClasses.length = 7 :=
