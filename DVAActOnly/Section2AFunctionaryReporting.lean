@@ -1,4 +1,4 @@
-import DVAActOnly.Definitions
+import DVAActOnly.Functionary
 
 namespace DomesticViolenceAct
 
@@ -10,10 +10,40 @@ condition. This module does not import professional-registration statutes,
 directives or designation notices.
 -/
 
+
+private def functionaryMedical (personIdentity : Nat) :
+    DVASection1FunctionaryDetailedEvidence :=
+  { personIdentity := personIdentity
+    route := .medicalPractitioner
+    medicalPractitionerRegisteredUnderReferencedAct := True
+    healthCarePersonnelQualifiesUnderReferencedDefinition := False
+    healthCarePersonnelCategoryDesignatedAsFunctionaryUnderDVASection18BDirective := False
+    socialWorkerQualifies := False
+    publicHealthEstablishmentOfficialStatus := False
+    employedByPublicHealthEstablishment := False
+    educatorEvidence := none
+    careGiverQualifies := False
+    section2A1Designation := none }
+
+private def functionarySocialWorker (personIdentity : Nat) :
+    DVASection1FunctionaryDetailedEvidence :=
+  { (functionaryMedical personIdentity) with
+    route := .socialWorker
+    medicalPractitionerRegisteredUnderReferencedAct := False
+    socialWorkerQualifies := True }
+
+private def functionaryDesignated (personIdentity : Nat)
+    (designation : DVASection2A1DesignationFacts) :
+    DVASection1FunctionaryDetailedEvidence :=
+  { (functionaryMedical personIdentity) with
+    route := .additionalPersonDesignatedUnderSection2A1
+    medicalPractitionerRegisteredUnderReferencedAct := False
+    section2A1Designation := some designation }
+
 structure DVASection2AFunctionaryReportingFacts where
   reporterIdentity : Nat
   reportIdentity : Nat := 0
-  functionaryEvidence : DVASection1FunctionaryEvidence
+  functionaryEvidence : DVASection1FunctionaryDetailedEvidence
   informationObtainedInCourseOfDuties : Prop
   protectedPersonEvidence : DVASection1ProtectedPersonEvidence
   protectedPersonMayBeComplainant : Prop
@@ -25,7 +55,8 @@ structure DVASection2AFunctionaryReportingFacts where
 
 def DVASection2AReportingTrigger
     (f : DVASection2AFunctionaryReportingFacts) : Prop :=
-  DVASection1FunctionaryQualifies f.functionaryEvidence ∧
+  DVASection1FunctionaryDetailedQualifies f.functionaryEvidence ∧
+    f.functionaryEvidence.personIdentity = f.reporterIdentity ∧
     f.informationObtainedInCourseOfDuties ∧
     DVASection1ProtectedPersonQualifies f.protectedPersonEvidence ∧
     f.protectedPersonMayBeComplainant ∧
@@ -167,8 +198,9 @@ theorem dva_s2a_trigger_requires_evaluated_reasonable_grounds
     (h : DVASection2AReportingTrigger f) :
     DVASection1ProtectedPersonQualifies f.protectedPersonEvidence ∧
       f.protectedPersonMayBeComplainant ∧
-      f.reasonableGroundsAfterEvaluationToBelieveOrSuspect :=
-  ⟨h.2.2.1,h.2.2.2.1,h.2.2.2.2⟩
+      f.reasonableGroundsAfterEvaluationToBelieveOrSuspect := by
+  rcases h with ⟨_, _, _, hProtected, hMayComplainant, hGrounds⟩
+  exact ⟨hProtected,hMayComplainant,hGrounds⟩
 
 theorem dva_s2a_compliance_requires_report_and_risk_assessment
     (f : DVASection2AFunctionaryReportingFacts)
@@ -187,7 +219,7 @@ theorem dva_s2a_services_or_referral_are_not_mandatory_compliance_elements
 
 example : DVASection2AReportingTrigger
     { reporterIdentity := 77
-      functionaryEvidence := .additionalPersonDesignatedUnderSection2A1 {
+      functionaryEvidence := functionaryDesignated 77 {
         ministerDesignatesPersonOrCategory := True
         designationRoute := .personBelongingToClassOrCategory
         designationPublishedByNoticeInGazette := True }
@@ -205,7 +237,7 @@ example : DVASection2AReportingTrigger
 
 example : DVASection2ACompliant
     { reporterIdentity := 77
-      functionaryEvidence := .medicalPractitioner True
+      functionaryEvidence := functionaryMedical 77
       informationObtainedInCourseOfDuties := True
       protectedPersonEvidence := .personWithDisability {
         impairment := .physical
@@ -224,7 +256,7 @@ example : DVASection2ACompliant
 
 example : ¬ DVASection2AReportingTrigger
     { reporterIdentity := 77
-      functionaryEvidence := .socialWorker True
+      functionaryEvidence := functionarySocialWorker 77
       informationObtainedInCourseOfDuties := True
       protectedPersonEvidence := .olderPerson True
       protectedPersonMayBeComplainant := True
@@ -257,7 +289,7 @@ example : ¬ DVASection2AReportingTrigger
 
 example : DVASection2AReportingTrigger
     { reporterIdentity := 78
-      functionaryEvidence := .additionalPersonDesignatedUnderSection2A1 {
+      functionaryEvidence := functionaryDesignated 78 {
         ministerDesignatesPersonOrCategory := True
         designationRoute := .personEmployedByClassOrCategoryOfEntities
         designationPublishedByNoticeInGazette := True }
@@ -276,7 +308,7 @@ example : DVASection2AReportingTrigger
 
 example : ¬ DVASection2AReportingTrigger
     { reporterIdentity := 79
-      functionaryEvidence := .additionalPersonDesignatedUnderSection2A1 {
+      functionaryEvidence := functionaryDesignated 79 {
         ministerDesignatesPersonOrCategory := True
         designationRoute := .personBelongingToClassOrCategory
         designationPublishedByNoticeInGazette := False }
@@ -295,7 +327,7 @@ example : ¬ DVASection2AReportingTrigger
 
 example : ¬ DVASection2AReportingTrigger
     { reporterIdentity := 80
-      functionaryEvidence := .additionalPersonDesignatedUnderSection2A1 {
+      functionaryEvidence := functionaryDesignated 80 {
         ministerDesignatesPersonOrCategory := False
         designationRoute := .personEmployedByClassOrCategoryOfEntities
         designationPublishedByNoticeInGazette := True }
