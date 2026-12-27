@@ -96,15 +96,11 @@ theorem act_only_core_s1_respondent_route_inventory :
     dvaSection1RespondentRoutes.length = 2 :=
   dva_s1_respondent_has_two_routes
 
-theorem act_only_core_s1_2_c_third_party_deeming_inventory :
-    DVASection1RespondentPersonallyDeemedToHaveCommitted
-      { respondentFacts := DVASection1RespondentFacts.mk 0 0
-          (DVASection1DomesticRelationshipEvidence.mk 0 0 .marriedUnderLawCustomOrReligion False False False False False none False)
-          False False none
-        actorFacts := DVASection1ThirdPartyActorFacts.mk 0 0 0
-          (DVASection1DomesticRelationshipEvidence.mk 0 0 .marriedUnderLawCustomOrReligion False False False False False none False)
-          False False False False False }
-      → True := by intro h; trivial
+theorem act_only_core_s1_2_c_third_party_deeming_inventory
+    (f : DVASection1ThirdPartyDeemingFacts)
+    (h : DVASection1ThirdPartyDeemingQualifies f) :
+    DVASection1RespondentPersonallyDeemedToHaveCommitted f :=
+  dva_s1_2_c_deeming_yields_personal_attribution
 
 theorem act_only_core_s1_weapon_class_inventory :
     dvaSection1WeaponClasses.length = 7 :=
