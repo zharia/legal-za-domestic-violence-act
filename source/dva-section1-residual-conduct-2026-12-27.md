@@ -27,3 +27,8 @@ Positive tests cover all six behaviour natures, actual harm, reasonable-belief h
 ## Verification
 
 The module is integrated into `DomesticViolenceActCore`; the executable reports six behaviour natures. Exact-head full CI is pending.
+
+
+## Verification acceptance
+
+The module is integrated into `DomesticViolenceActCore`; the executable reports six behaviour natures. Exact-head full CI [52173764365](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52173764365) passed at code head `007a2a05028af50319d7bce516967f4f45c011c2`, including whitespace validation, proof-hole scan, Lake resolution, full DVA-only Lean build and executable inventory.
