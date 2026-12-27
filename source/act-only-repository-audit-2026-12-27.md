@@ -75,3 +75,12 @@ The Schedule text-only replacement and its import into `DomesticViolenceActCore`
 Replaced the former proclamation-derived date model in `DomesticViolence/AmendmentChronology.lean`. The original DVA, Acts 55/2003, 31/2008, 1/2011 and 14/2021 general provisions are now marked proclamation-required with no date. The Act 14 s 19A date of 28 January 2022 remains because s 28(2) expressly states commencement on publication. The Act 15/2023 amendment to DVA s 17(1)(d) is marked not specified by the permitted text; s 35(2) only specifies commencement for s 9. The prior special claim that s 6A remains uncommenced is removed. The 26-section amendment map, 30 target entries and 17 provision-level links remain.
 
 Exact-head workflow [52157956884](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52157956884) passed at `0d60fcefcdcd789fbad861e305613f80a3fa4659`, including full Lean build and executable inventory. The corrected module is imported into the Act-only core.
+
+
+## 10. Updated Act-only isolation and section 1 progress — 27 December 2026
+
+The current `DomesticViolenceActCore.lean` direct import closure consists of top-level `DVAActOnly.*` modules; `Main.lean` imports only `DomesticViolenceActCore`. The active build and executable no longer import the broad legacy `DomesticViolence` aggregate. This establishes the direct import boundary, not yet a completed transitive declaration-level audit of every DVAActOnly module. External cross-references in DVA definitions must remain opaque; any DVAActOnly module that imports or encodes substantive external law remains subject to quarantine/removal under the mandate.
+
+The DVA section 1 respondent/third-party actor model passed exact-head full CI [52175049149](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52175049149) at `97c624f2652471dd934037ba06188d65d1286325`. The DVA weapon definition has been added to the Act-only core; exact-head full CI [52175429146](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52175429146) passed at `4a6e61105711c905d1f0cfe56649d29336325498`. The weapon model leaves the Firearms Control Act s 1 qualification opaque and represents the DVA residual-object likelihood alternatives directly.
+
+The active scope audit remains **Partial**. A complete transitive import/declaration audit, quarantine of all out-of-scope legacy source files from the completion denominator, and full provision-by-provision reconciliation of Act 116 and its amending Acts remain open.
