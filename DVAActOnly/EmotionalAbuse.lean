@@ -45,6 +45,11 @@ inductive DVASection1ObsessiveBehaviour
   | jealousy
   deriving DecidableEq, Repr
 
+inductive DVASection1EmotionalAbuseAnimalKind
+  | householdPet
+  | otherAnimal
+  deriving DecidableEq, Repr
+
 inductive DVASection1EmotionalAbuseAnimalAction
   | harm
   | threatenToHarm
@@ -76,6 +81,7 @@ inductive DVASection1EmotionalAbuseIllustrativeEvidence
   | wilfulPropertyDamageOrDestruction
       (wilful : Prop) (propertyInCloseVicinity : Prop)
   | harmOrThreatenToHarmAnimal
+      (animalKind : DVASection1EmotionalAbuseAnimalKind)
       (action : DVASection1EmotionalAbuseAnimalAction)
       (animalWelfareAffectsComplainantWellbeing : Prop)
   | discloseOrThreatenDisclosureOfPrivateInformation
@@ -97,7 +103,7 @@ def DVASection1EmotionalAbuseIllustrativeQualifies :
       (match seriousInvasion with | some _ => True | none => False)
   | .wilfulPropertyDamageOrDestruction wilful propertyInCloseVicinity =>
       wilful ∧ propertyInCloseVicinity
-  | .harmOrThreatenToHarmAnimal _ animalWelfareAffectsComplainantWellbeing =>
+  | .harmOrThreatenToHarmAnimal _ _ animalWelfareAffectsComplainantWellbeing =>
       animalWelfareAffectsComplainantWellbeing
   | .discloseOrThreatenDisclosureOfPrivateInformation
       _ _ disclosedToOthers withoutComplainantConsent =>
@@ -210,7 +216,7 @@ example : DVASection1EmotionalVerbalPsychologicalAbuseQualifies
       conductTowardsComplainant := True
       causesMentalOrPsychologicalHarm := True
       illustrativeEvidence := .harmOrThreatenToHarmAnimal
-        .threatenToHarm True } := by
+        .householdPet .threatenToHarm True } := by
   simp [DVASection1EmotionalVerbalPsychologicalAbuseQualifies,
     DVASection1EmotionalAbuseIllustrativeQualifies]
 
@@ -220,7 +226,7 @@ example : ¬ DVASection1EmotionalVerbalPsychologicalAbuseQualifies
       conductTowardsComplainant := True
       causesMentalOrPsychologicalHarm := True
       illustrativeEvidence := .harmOrThreatenToHarmAnimal
-        .harm False } := by
+        .otherAnimal .harm False } := by
   simp [DVASection1EmotionalVerbalPsychologicalAbuseQualifies,
     DVASection1EmotionalAbuseIllustrativeQualifies]
 
