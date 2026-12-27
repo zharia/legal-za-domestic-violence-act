@@ -36,3 +36,26 @@ Exact-head CI passed for the section 17 semantic increments and their first core
 ## Next
 
 Complete the DVA-internal offence predicates referenced by s 17(2), s 17(3) and s 17(4), then bind each to the relevant s 17 offence and penalty interface. Formalise the complete s 17(1)(a)–(c) event and actor links, and add a direct clause-by-clause traceability table. Do not add external commencement dates or external legal material.
+
+
+## Section 17 clause-to-model crosswalk — 27 December 2026
+
+| DVA text anchor | Enacted text proposition retained | Act-only Lean anchor |
+|---|---|---|
+| s 17(1)(a) | Contravention of a prohibition, condition, obligation or order imposed under s 7 | DVASection17Subsection1Facts.section7ContraventionEstablished; DVASection17Subsection1OffenceCommitted |
+| s 17(1)(b) | Contravention of s 11(2)(a): publication that may identify a party | identityRevealingPublicationOccurred and publicationMayIdentifyParty, conjunctively required |
+| s 17(1)(c) | Failure to comply with a court direction under s 11(2)(b) | section11_2_bCourtDirectionIssued and failureToComplyWithSection11_2_bDirection, conjunctively required |
+| Original s 17(1)(d) text | Wilfully false statement in a material respect in the affidavit referred to in s 8(4)(a); the original Gazette wording is preserved as a distinct text version | DVASection17ParagraphDAffidavitTextSatisfied / DVASection17ParagraphDTextSatisfied .originalAct116 |
+| Act 14 of 2021 s 22 replacement s 17(1)(d) | Affidavit referred to in s 8(4)(a), wilfully false in a material respect | DVASection17ParagraphDTextSatisfied .act14Of2021Section22 |
+| Act 15 of 2023 s 19 substitution | Affidavit alternative OR declaration relating to any application contemplated in the DVA; wilfulness and material falsity remain cumulative | DVASection17ParagraphDAct15TextSatisfied; DVASection17ParagraphDTextSatisfied .act15Of2023Section19 |
+| Original s 17 penalty sentence | Paragraph (a): maximum five years; paragraphs (b)–(d): maximum two years; fine, imprisonment or both | DVASection17OriginalPenaltyFor |
+| Act 14 s 22 replacement s 17(1)(i)–(ii) | First and subsequent conviction bands; (a) 5/10 years; (b)–(d) 2/4 years; statutory alternatives preserved | DVASection17AmendedPenaltyFor; DVASection17PenaltyForTextVersion |
+| s 17(2) | Offence cross-reference to s 5A(3); maximum imprisonment six months, fine or both | DVASection17Subsection2OffenceCommitted; DVASection17Subsection2Penalty |
+| s 17(3) | Four s 5B(11)(a)–(d) routes; provider/employee actor distinction and different penalty maxima | Section17ECSPFailure; Section17ECSPActor; DVASection17_3PenaltyForActor |
+| s 17(4) | Offence cross-reference to s 2B(4); maximum imprisonment three years, fine or both | DVASection17Subsection4OffenceCommitted; DVASection17Subsection4Penalty |
+
+The section 17(2) and s 17(4) offence references are intentionally opaque inputs in this module until their underlying DVA provisions are completed. They are not external-law dependencies. Their predicates must be replaced by composition with the eventual Act-only s 5A(3) and s 2B(4) models.
+
+## Current module location and verification
+
+The accepted isolated build library is DVAActOnly (root module DVAActOnly.lean; provision modules under DVAActOnly/). DomesticViolenceActCore imports DVAActOnly.Preamble, DVAActOnly.Offences, DVAActOnly.AmendmentChronology, DVAActOnly.Schedule and DVAActOnly.Coverage. The old DomesticViolence.WholeAct catalogue is not in this import closure. Exact-head workflow 52159418352 passed for core imports at commit 232fe9b4badb7e1c4fb9cd46b52eecfc8fdf4eec. The later paragraph predicate and version-inventory increments are under exact-head CI runs 52159530296, 52159553892 and 52159558992; their acceptance remains pending until those runs complete.
