@@ -21,7 +21,7 @@ The illustration predicate binds the subject to the same complainant identity. W
 
 ## Formalisation
 
-DVASection1EmotionalAbuseQualifies requires mental or psychological harm and permits the illustration field to be absent. If an illustration is supplied, it must satisfy the corresponding example and concern the same complainant. The six conduct kinds and eight inclusive illustrations are separately inventoried and exposed in the executable output.
+DVASection1EmotionalAbuseQualifies requires the statutory mental or psychological harm and is independent of the optional illustration field. DVASection1EmotionalAbuseIllustrationConsistent separately checks whether a supplied illustration satisfies its own qualifier and concerns the same complainant. An inconsistent annotation does not negate an otherwise qualifying instance of emotional abuse; it is an evidence-quality issue, not a substantive statutory gateway. The six conduct kinds and eight inclusive illustrations are separately inventoried and exposed in the executable output.
 
 ## Regressions
 
@@ -34,3 +34,8 @@ No external mental-health diagnosis, criminal offence, clinical threshold, regul
 ## Verification
 
 The module, core import and executable inventory are under exact-head CI. No acceptance is claimed until the full DVA-only build and inventory pass.
+
+
+## Qualification/evidence distinction
+
+A first version made an optional illustration's consistency a condition of legal qualification. That was too restrictive: the DVA's list is inclusive, and a defective optional annotation must not negate conduct that otherwise satisfies the principal definition. The model now separates DVASection1EmotionalAbuseQualifies from DVASection1EmotionalAbuseIllustrationConsistent and DVASection1EmotionalAbuseEvidenceWellFormed. A regression explicitly shows that the principal predicate remains true even when the optional illustration points to a different subject; the separate consistency predicate rejects that annotation.
