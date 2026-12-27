@@ -9640,3 +9640,8 @@ The A5 capture consumer map was also reconciled: document-specific links exist f
 ## 27 December 2026 — close-relationship assessment identity
 
 Found and corrected an A5 consumer gap: CloseRelationshipJudicialAssessment previously recorded a court conclusion without identifying the complainant and other person whose relationship was assessed. Added optional party correlation identities and a ConcernsParties predicate. The domestic-relationship s 1(1)(f) consumer now requires the assessment to concern the same complainant/respondent and continues to require shared/formerly-shared residence. The related-person consumer requires the same complainant/related person but does not import a residence requirement. Updated s 4 respondent relationship, s 7 address-protection and s 9 related-person regression fixtures. Code head 1aaf9401f9552405f61864eeb10ac6abccd18017; exact-head CI 52156748150 in progress. U-083's separate interpretation issue remains open.
+
+
+## Scope correction — 27 December 2026
+
+The user's binding scope clarification is recorded in [DVA_SCOPE_MANDATE.md](DVA_SCOPE_MANDATE.md). The project is limited exclusively to Act 116 of 1998 and provisions of amending Acts that amend Act 116. All regulations, forms, directives, Legal Aid rules/manuals, National Instructions, other statutes, case law, policies, commentary, guidance and inferred additions are excluded. Historical work on those subjects is not DVA formalisation progress. The checklist must be reconciled to this scope; no out-of-scope criterion may remain an acceptance dependency.
