@@ -127,7 +127,7 @@ example : DVASection1PhysicalAbuseQualifies
       directedAtComplainant := True
       substanceClass := none
       substanceAdministrationWithoutConsent := False } := by
-  simp [DVASection1PhysicalAbuseQualifies]
+  simp [DVASection1PhysicalAbuseQualifies,DVASection1PhysicalAbuseRequiresSubstanceConsent]
 
 example : ¬ DVASection1PhysicalAbuseQualifies
     { complainantIdentity := 1
@@ -135,7 +135,7 @@ example : ¬ DVASection1PhysicalAbuseQualifies
       directedAtComplainant := False
       substanceClass := none
       substanceAdministrationWithoutConsent := False } := by
-  simp [DVASection1PhysicalAbuseQualifies]
+  simp [DVASection1PhysicalAbuseQualifies,DVASection1PhysicalAbuseRequiresSubstanceConsent]
 
 example : DVASection1PhysicalAbuseQualifies
     { complainantIdentity := 1
@@ -143,7 +143,7 @@ example : DVASection1PhysicalAbuseQualifies
       directedAtComplainant := True
       substanceClass := some .harmfulChemicalOrOtherSubstance
       substanceAdministrationWithoutConsent := True } := by
-  simp [DVASection1PhysicalAbuseQualifies]
+  simp [DVASection1PhysicalAbuseQualifies,DVASection1PhysicalAbuseRequiresSubstanceConsent]
 
 example : ¬ DVASection1PhysicalAbuseQualifies
     { complainantIdentity := 1
@@ -151,6 +151,6 @@ example : ¬ DVASection1PhysicalAbuseQualifies
       directedAtComplainant := True
       substanceClass := none
       substanceAdministrationWithoutConsent := True } := by
-  simp [DVASection1PhysicalAbuseQualifies]
+  simp [DVASection1PhysicalAbuseQualifies,DVASection1PhysicalAbuseRequiresSubstanceConsent]
 
 end DomesticViolenceAct
