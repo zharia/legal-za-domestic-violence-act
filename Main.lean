@@ -27,6 +27,7 @@ def main : IO Unit := do
   IO.println s!"Section 1 third-party actor participation routes: {dvaSection1ThirdPartyActorParticipationRoutes.length}"
   IO.println s!"Section 1 respondent routes: {dvaSection1RespondentRoutes.length}"
   IO.println "Section 1(2)(c) third-party personal-attribution rule: formalised"
+  IO.println "Section 1(2)(a)–(b) third-party remedy preservation and concurrent application: formalised"
   IO.println s!"Section 1 weapon classes: {dvaSection1WeaponClasses.length}"
   IO.println s!"Section 1 externally cross-referenced weapon classes: {dvaSection1FCAWeaponClasses.length}"
   IO.println s!"Section 1 residual-behaviour natures: {dvaSection1ResidualBehaviourNatures.length}"
