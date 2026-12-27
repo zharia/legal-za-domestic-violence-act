@@ -9251,3 +9251,8 @@ Refined the new typed Form 33 model to carry positive applicant and respondent i
 ### Form 33 source-packet party identity regressions — 27 December 2026
 
 Added source-link negative cases that preserve the surrounding warrant and court-record packet but substitute the applicant identity recorded in Form 33, or the respondent identity recorded in Form 33. Both are rejected by `Regulation25WarrantSourceEvidenceLinked`. These regressions specifically exercise the new direct equality between Form 33's typed applicant/respondent identity fields and the complainant/respondent identities in the source packet; they are not merely tests of the independent positive-ID guards. Exact-head CI pending.
+
+
+### Form 33 operative arrest-instruction regression coverage — 27 December 2026
+
+Expanded the Form 33 field-level negative suite beyond the suspension and service preconditions. It now independently rejects omission of the complainant's obligation to submit a breach affidavit, omission of the affidavit's required nature/circumstances description, omission of the police authority to arrest immediately upon receipt, omission of the section 8(4)(b) arrest reference, omission of the alleged section 17(1)(a) offence reference, and omission of the magistrate's issue signature. This makes the typed predicate exercise the operative instructions in the prescribed warrant, rather than treating the statutory text as one indivisible checkbox. Exact-head CI pending.
