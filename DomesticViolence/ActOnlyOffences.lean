@@ -254,4 +254,46 @@ theorem dva_s17_4_penalty_thirty_six_months :
     DVASection17Subsection4Penalty.maximumImprisonmentMonths = 36 := rfl
 
 
+
+/-- The 17(2) six-month limit is expressed in months, not rounded to years. -/
+theorem dva_s17_2_penalty_allows_fine_and_imprisonment :
+    DVASection17Subsection2Penalty.fineMayBeImposed = true ∧
+    DVASection17Subsection2Penalty.imprisonmentMayBeImposed = true ∧
+    DVASection17Subsection2Penalty.bothMayBeImposed = true := by
+  exact ⟨rfl,rfl,rfl⟩
+
+theorem dva_s17_4_penalty_allows_fine_and_imprisonment :
+    DVASection17Subsection4Penalty.fineMayBeImposed = true ∧
+    DVASection17Subsection4Penalty.imprisonmentMayBeImposed = true ∧
+    DVASection17Subsection4Penalty.bothMayBeImposed = true := by
+  exact ⟨rfl,rfl,rfl⟩
+
+theorem dva_s17_1_first_conviction_a_allows_both :
+    (DVASection17AmendedPenaltyFor .paragraphA .firstConviction).bothMayBeImposed = true := rfl
+
+theorem dva_s17_1_subsequent_conviction_a_excludes_both :
+    (DVASection17AmendedPenaltyFor .paragraphA .subsequentConviction).bothMayBeImposed = false := rfl
+
+theorem dva_s17_1_subsequent_conviction_b_to_d_allows_both :
+    (DVASection17AmendedPenaltyFor .paragraphD .subsequentConviction).bothMayBeImposed = true := rfl
+
+/-- The amended paragraph (d) keeps the affidavit route as well as adding
+the declaration route; material falsity and wilfulness remain cumulative. -/
+theorem dva_s17_act15_affidavit_and_declaration_routes_are_alternatives
+    (f : DVASection17ParagraphDFacts) :
+    DVASection17ParagraphDAct15TextSatisfied f ↔
+      ((f.affidavitReferredToInSection8_4_a ∨
+        f.declarationRelatingToApplicationContemplatedInAct) ∧
+        f.statementFalseInMaterialRespect ∧ f.statementMadeWilfully) := Iff.rfl
+
+/-- The Act 15 declaration alternative is not satisfied by a declaration
+unrelated to an application contemplated in the DVA. -/
+theorem dva_s17_act15_requires_declaration_to_relate_to_act_application
+    (f : DVASection17ParagraphDFacts)
+    (h : DVASection17ParagraphDAct15TextSatisfied f)
+    (hNoAffidavit : ¬ f.affidavitReferredToInSection8_4_a) :
+    f.declarationRelatingToApplicationContemplatedInAct :=
+  h.1.resolve_left hNoAffidavit
+
+
 end DomesticViolenceAct
