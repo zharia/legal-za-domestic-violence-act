@@ -69,3 +69,9 @@ Added `make build-act-only` to build this isolated core target independently. Sw
 ## 8. DVA Schedule exact-head verification — 27 December 2026
 
 The Schedule text-only replacement and its import into `DomesticViolenceActCore` passed exact-head workflow [52157559410](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52157559410) at `6e560c7429257e333f79e6f62c4cfe7e9960a398`. The single build job passed whitespace validation, proof-hole scan, Lake workspace resolution, full Lean build and executable model inventory. The log confirms `DomesticViolenceActCore` and `dvaFormalisation` built. The executable at that head printed 35 Act components and 35 subsection entries. The schedule theorem was part of the compiled core; the schedule count is added to executable output in a later commit whose exact-head workflow is pending.
+
+## 9. Permitted-text amendment chronology — 27 December 2026
+
+Replaced the former proclamation-derived date model in `DomesticViolence/AmendmentChronology.lean`. The original DVA, Acts 55/2003, 31/2008, 1/2011 and 14/2021 general provisions are now marked proclamation-required with no date. The Act 14 s 19A date of 28 January 2022 remains because s 28(2) expressly states commencement on publication. The Act 15/2023 amendment to DVA s 17(1)(d) is marked not specified by the permitted text; s 35(2) only specifies commencement for s 9. The prior special claim that s 6A remains uncommenced is removed. The 26-section amendment map, 30 target entries and 17 provision-level links remain.
+
+Exact-head workflow [52157956884](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52157956884) passed at `0d60fcefcdcd789fbad861e305613f80a3fa4659`, including full Lean build and executable inventory. The corrected module is imported into the Act-only core.
