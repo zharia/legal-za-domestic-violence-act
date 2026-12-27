@@ -7,8 +7,8 @@ namespace DomesticViolenceAct
 
 The DVA covers an entity OR a person licensed OR exempted from licensing
 under Chapter 3 of the external Act to provide an electronic communications
-service. The Chapter 3 status remains opaque. The service being provided is
-linked to the DVA's own section 1 service definition; no external licensing
+service. Chapter 3 status remains opaque. The service being provided must
+satisfy the DVA's own section 1 service definition; no external licensing
 criteria or external Act content is imported.
 -/
 
@@ -61,20 +61,26 @@ theorem dva_s1_electronic_service_provider_requires_DVA_service
     DVASection1ElectronicCommunicationsServiceQualifies f.serviceFacts :=
   h.2
 
+private def providerServiceFixture (identity : Nat)
+    (wholly mainly broadcasting : Prop) :
+    DVASection1ElectronicCommunicationsServiceFacts :=
+  { serviceIdentity := identity
+    whollyConsistsOfConveyance := wholly
+    mainlyConsistsOfConveyance := mainly
+    conveyanceByAnyMeans := True
+    conveysElectronicCommunication := True
+    overElectronicCommunicationNetwork := True
+    isBroadcastingServiceUnderReferencedDefinition := broadcasting }
+
 example : DVASection1ElectronicCommunicationsServiceProviderQualifies
     { providerIdentity := 1
       providerKind := .person
       authorisationRoute := .licensed
       licensedUnderChapter3ToProvideService := True
       exemptedFromChapter3LicensingToProvideService := False
-      serviceFacts := { serviceIdentity := 10
-      whollyConsistsOfConveyance := True
-        mainlyConsistsOfConveyance := False
-        conveyanceByAnyMeans := True
-        conveysElectronicCommunication := True
-        overElectronicCommunicationNetwork := True
-        isBroadcastingServiceUnderReferencedDefinition := False } } := by
-  simp [DVASection1ElectronicCommunicationsServiceProviderQualifies]
+      serviceFacts := providerServiceFixture 10 True False False } := by
+  simp [DVASection1ElectronicCommunicationsServiceProviderQualifies,
+    providerServiceFixture,DVASection1ElectronicCommunicationsServiceQualifies]
 
 example : DVASection1ElectronicCommunicationsServiceProviderQualifies
     { providerIdentity := 2
@@ -82,14 +88,9 @@ example : DVASection1ElectronicCommunicationsServiceProviderQualifies
       authorisationRoute := .exempted
       licensedUnderChapter3ToProvideService := False
       exemptedFromChapter3LicensingToProvideService := True
-      serviceFacts := { serviceIdentity := 11
-      whollyConsistsOfConveyance := True
-        mainlyConsistsOfConveyance := False
-        conveyanceByAnyMeans := True
-        conveysElectronicCommunication := True
-        overElectronicCommunicationNetwork := True
-        isBroadcastingServiceUnderReferencedDefinition := False } } := by
-  simp [DVASection1ElectronicCommunicationsServiceProviderQualifies]
+      serviceFacts := providerServiceFixture 11 True False False } := by
+  simp [DVASection1ElectronicCommunicationsServiceProviderQualifies,
+    providerServiceFixture,DVASection1ElectronicCommunicationsServiceQualifies]
 
 example : ¬ DVASection1ElectronicCommunicationsServiceProviderQualifies
     { providerIdentity := 3
@@ -97,14 +98,9 @@ example : ¬ DVASection1ElectronicCommunicationsServiceProviderQualifies
       authorisationRoute := .licensed
       licensedUnderChapter3ToProvideService := False
       exemptedFromChapter3LicensingToProvideService := False
-      serviceFacts := { serviceIdentity := 12
-      whollyConsistsOfConveyance := True
-        mainlyConsistsOfConveyance := False
-        conveyanceByAnyMeans := True
-        conveysElectronicCommunication := True
-        overElectronicCommunicationNetwork := True
-        isBroadcastingServiceUnderReferencedDefinition := False } } := by
-  simp [DVASection1ElectronicCommunicationsServiceProviderQualifies]
+      serviceFacts := providerServiceFixture 12 True False False } := by
+  simp [DVASection1ElectronicCommunicationsServiceProviderQualifies,
+    providerServiceFixture,DVASection1ElectronicCommunicationsServiceQualifies]
 
 example : ¬ DVASection1ElectronicCommunicationsServiceProviderQualifies
     { providerIdentity := 4
@@ -112,13 +108,8 @@ example : ¬ DVASection1ElectronicCommunicationsServiceProviderQualifies
       authorisationRoute := .exempted
       licensedUnderChapter3ToProvideService := False
       exemptedFromChapter3LicensingToProvideService := True
-      serviceFacts := { serviceIdentity := 13
-        whollyConsistsOfConveyance := False
-        mainlyConsistsOfConveyance := False
-        conveyanceByAnyMeans := True
-        conveysElectronicCommunication := True
-        overElectronicCommunicationNetwork := True
-        isBroadcastingServiceUnderReferencedDefinition := False } } := by
-  simp [DVASection1ElectronicCommunicationsServiceProviderQualifies]
+      serviceFacts := providerServiceFixture 13 False False False } := by
+  simp [DVASection1ElectronicCommunicationsServiceProviderQualifies,
+    providerServiceFixture,DVASection1ElectronicCommunicationsServiceQualifies]
 
 end DomesticViolenceAct
