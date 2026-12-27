@@ -85,7 +85,7 @@ theorem dva_s1_child_exposure_requires_intention
     (f : DVASection1ChildExposureFacts)
     (h : DVASection1ChildExposureQualifies f) :
     f.exposureEvidence.intentionallyCaused :=
-  h.2.2.2.2.2.2
+  h.2.2.2.2.2
 
 theorem dva_s1_child_exposure_binds_same_child_and_underlying_event
     (f : DVASection1ChildExposureFacts)
