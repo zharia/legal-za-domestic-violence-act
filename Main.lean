@@ -30,6 +30,7 @@ def main : IO Unit := do
   IO.println s!"Section 18B Cabinet consultation portfolios: {dvaSection18BCabinetPortfolios.length}"
   IO.println s!"Section 18B other consultation offices: {dvaSection18BConsultationOffices.length}"
   IO.println s!"Section 18B required minimum directive topics: {dvaSection18BRequiredDirectiveTopics.length}"
+  IO.println s!"Section 18B non-complier classes: {dvaSection18BNonComplierClasses.length}"
   IO.println s!"Section 2B protected-person classes: {dvaSection2BProtectedClasses.length}"
   IO.println s!"Section 17(2) imprisonment ceiling (months): {DVASection17Subsection2Penalty.maximumImprisonmentMonths}"
   IO.println s!"Section 17(4) imprisonment ceiling (months): {DVASection17Subsection4Penalty.maximumImprisonmentMonths}"
