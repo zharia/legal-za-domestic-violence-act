@@ -25235,7 +25235,16 @@ def regulation35ChildFamilyMeansTest :
 def regulation35ChildMeansTestAssessment :
     Regulation35MeansTestAssessment :=
   { regulation35ChildFamilyMeansTest with
-    assessmentIdentity := 35630 }
+    assessmentIdentity := 35630
+    isHouseholdMember := False
+    netMonthlyIncomeAfterTax := 8000
+    householdMonthlyIncomeAfterTax := 0 }
+
+def regulation35ChildGuardianExceedsMeansTestAssessment :
+    Regulation35MeansTestAssessment :=
+  { regulation35ChildFamilyMeansTest with
+    assessmentIdentity := 35632
+    householdMonthlyIncomeAfterTax := 11000 }
 
 def regulation35ChildMeansTestDecisionOwnMeans :
     Regulation35ChildMeansTestDecision :=
@@ -25244,6 +25253,7 @@ def regulation35ChildMeansTestDecisionOwnMeans :
     childIdentity := 3502
     meansTestAssessmentIdentity := 35630
     meansConsideredSubjectIdentity := 3502
+    meansTestPassed := True
     basis := .childOwnMeans
     childNotAssistedByParentOrGuardian := True
     childAssistedByParentOrGuardian := False
@@ -25265,6 +25275,7 @@ def regulation35ChildMeansTestDecisionGuardianMeans :
     childIdentity := 3502
     meansTestAssessmentIdentity := 35630
     meansConsideredSubjectIdentity := 3503
+    meansTestPassed := True
     basis := .parentOrGuardianMeans
     childNotAssistedByParentOrGuardian := False
     childAssistedByParentOrGuardian := True
@@ -25282,6 +25293,7 @@ def regulation35ChildMeansTestDecisionGuardianMeans :
 def regulation35ChildMeansTestDecisionGuardianFails :
     Regulation35ChildMeansTestDecision :=
   { regulation35ChildMeansTestDecisionGuardianMeans with
+    meansTestPassed := False
     basis := .parentOrGuardianAbleButFails
     parentOrGuardianExceedsMeansTest := True
     parentOrGuardianCanAffordRepresentation := True
@@ -25354,7 +25366,7 @@ example : Regulation35ChildMeansTestDecisionLinked
     regulation35ValidCaseScope
     regulation35ChildConsultationApplication
     regulation35ChildGeneralPolicy
-    regulation35ChildMeansTestAssessment
+    regulation35ChildGuardianExceedsMeansTestAssessment
     regulation35MeansTestSchedule2026
     regulation35MeansTestScheduleSource2026
     regulation35ChildMeansTestDecisionGuardianFails
@@ -25383,7 +25395,7 @@ example : Regulation35ChildMeansTestDecisionLinked
     regulation35ValidCaseScope
     regulation35ChildConsultationApplication
     regulation35ChildGeneralPolicy
-    regulation35ChildMeansTestAssessment
+    regulation35ChildGuardianExceedsMeansTestAssessment
     regulation35MeansTestSchedule2026
     regulation35MeansTestScheduleSource2026
     regulation35ChildMeansTestDecisionGuardianRecovery
