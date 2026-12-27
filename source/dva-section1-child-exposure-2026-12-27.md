@@ -30,3 +30,8 @@ The module is integrated into `DomesticViolenceActCore`; the executable reports 
 ## Verification correction log
 
 The first integration build failed in the concrete fixtures because the private `childExposureFixture` helper was not unfolded, leaving the actor-attribution match and record projections unreduced. The regressions now unfold the fixture explicitly in commit `c2062d4a0c7d827b4a1697c90646e7193612afd9`. Exact-head full CI 52172524641 is queued; acceptance remains pending.
+
+
+## Verification acceptance
+
+The module is integrated into `DomesticViolenceActCore`; the executable reports three exposure modes. Exact-head full CI [52172524641](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52172524641) passed at code head `c2062d4a0c7d827b4a1697c90646e7193612afd9`, including whitespace validation, proof-hole scan, Lake resolution, full DVA-only Lean build and executable inventory.
