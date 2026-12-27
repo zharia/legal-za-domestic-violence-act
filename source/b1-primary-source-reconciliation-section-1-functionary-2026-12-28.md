@@ -33,3 +33,6 @@ Exact-head full CI [52185898417](https://github.com/zharia/legal-za-domestic-vio
 
 
 The nested health-care-personnel definition and functionary integration passed exact-head full CI [52186339431](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52186339431).
+
+
+The nested health-care-personnel model is accepted in exact-head full CI [52186339431](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52186339431).
