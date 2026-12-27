@@ -453,3 +453,12 @@ Added a positive ICMS capture artifact identity and a separately recorded artifa
 The Form 38 source packet now explicitly records the document identity from which the copy forwarded to the other party was produced. The linked predicate requires that origin identity to equal the Form 38 document identity filed with the clerk, while retaining a separate forwarded-copy artifact identity and its forwarding-record match. This closes a provenance ambiguity: the copy must be the same application, not merely a packet carrying the same case, application and other-party identifiers.
 
 Added a positive fixture and a negative regression rejecting a forwarded copy attributed to a different Form 38 document. Exact-head CI pending.
+
+
+### Regulation 31 party-copy origin — 27 December 2026
+
+The Form 39 source packet now records the originating Form 39 document identity for each forwarded party copy. Both complainant and respondent copy-origin identities must equal the Form 39 document identity in the court record. Each forwarded copy retains its own separate artifact identity and forwarding-record match; the two copies remain distinct from one another and from the court-record artifact. Positive fixture updated; negative regressions reject either party copy being attributed to a different Form 39 document. Exact-head CI pending.
+
+### Regulation 33 system-capture artifact provenance — 27 December 2026
+
+Extended the appeal/review register source packet with artifact identities for the notice's ICMS capture, the notice's repository upload and the outcome's repository upload, each matched to the artifact identity in its operation record. Where an outcome includes a related court order, its ICMS capture artifact identity is conditionally required and must match its capture record; when no order exists, all related-order capture identities must be absent. Positive fixtures cover order-present and no-order branches; negative regressions reject mismatched capture artifacts and a missing/mismatched conditional order-capture artifact. This supplements existing distinct notice/outcome/order artifacts and register/repository record identities. Exact-head CI pending.
