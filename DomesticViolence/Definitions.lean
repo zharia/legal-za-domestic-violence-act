@@ -183,8 +183,9 @@ theorem domestic_relationship_close_assessment_requires_same_parties
     (hr : e.route = .closeRelationshipAndSharedResidence) :
     ∃ assessment, e.closeRelationshipAssessment = some assessment ∧
       assessment.ConcernsParties e.complainantIdentity e.respondentIdentity := by
-  exact (close_relationship_route_requires_court_assessment_and_shared_residence
-    e h hr).1
+  rcases (close_relationship_route_requires_court_assessment_and_shared_residence
+    e h hr).1 with ⟨assessment, hPresent, _, hParties⟩
+  exact ⟨assessment, hPresent, hParties⟩
 
 
 
