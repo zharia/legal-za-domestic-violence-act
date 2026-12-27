@@ -21,3 +21,8 @@ The legal-right status is represented as an opaque proposition. No external enac
 ## Formalisation and tests
 
 See `DVAActOnly/CoerciveBehaviour.lean` and `source/dva-section1-coercive-behaviour-2026-12-27.md`. Regressions cover both alternatives, their matching lawful-right conditions, missing compulsion and actor/respondent identity.
+
+
+## Subsequent core-integration verification
+
+Exact-head full CI [52174227555](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52174227555) passed at `766894e8e3cc51a5f287f56c7fefd9eb521f7f24`. The source hierarchy and two sentence-level alternatives remain unchanged.
