@@ -10216,3 +10216,16 @@ The model preserves wholly OR mainly conveyance, by any means, of electronic com
 ## DVA section 1(1) electronic communications service provider — integrated, verification pending — 28 December 2026
 
 Added `DVAActOnly/ElectronicServiceProvider.lean`. It preserves entity OR person and separate licensed OR exempted Chapter 3 routes as opaque propositions. It consumes nested typed service facts that must satisfy the DVA's own electronic communications service definition. No external licensing content is imported. Exact-head CI is pending.
+
+
+## DVA section 1(1) electronic communications service provider — accepted — 28 December 2026
+
+The provider model preserves entity OR person, licensed OR exempted under separate opaque Chapter 3 qualifications, and nested typed service facts that must satisfy the DVA's own service definition. Exact-head full CI [52181742744](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52181742744) passed at `ab6657a864b9cf562e5a5c06a1855510d2f53b95`.
+
+## DVA section 1(1) electronic communication — typed service join accepted — 28 December 2026
+
+The communication model now contains typed disclosure evidence binding the same communication and service identities. It requires the nested DVA service to satisfy the DVA's own service definition and rejects mismatched communication/service identity tokens. Exact-head full CI [52181742744](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52181742744) passed at `ab6657a864b9cf562e5a5c06a1855510d2f53b95`.
+
+## DVA section 1(1) emergency monetary relief — integrated, verification pending — 28 December 2026
+
+Added `DVAActOnly/EmergencyMonetaryRelief.lean`. It separates paragraph (a) compensation from paragraph (b) maintenance. Compensation preserves before-or-at-order timing, domestic-violence causation and seven named categories under an open "including" list. Maintenance preserves the three beneficiary classes, complainant-care condition, respondent duty of care and pending proceedings under an opaque external reference. This is the definition only, not s 7(4). Exact-head CI is pending.
