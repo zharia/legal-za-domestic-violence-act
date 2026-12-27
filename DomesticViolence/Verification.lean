@@ -20101,6 +20101,7 @@ def regulation26ValidFurtherWarrantSource : Regulation26FurtherWarrantSourceEvid
     warrantSourceOriginRecorded := True
     warrantAuthenticityAssessmentRecorded := True
     repositoryCaptureSourceOriginRecorded := True
+    relevantInformationCaptureSourceOriginRecorded := True
     policeSubmissionSourceOriginRecorded := True
     complainantNotificationSourceOriginRecorded := True
     affidavitArtifactMatchesClerkRecord := True
@@ -20116,6 +20117,19 @@ def regulation26ValidFurtherWarrantSource : Regulation26FurtherWarrantSourceEvid
 example : Regulation26FurtherWarrantSourceEvidenceLinked
     regulation26ValidFurtherWarrantJoin
     regulation26ValidFurtherWarrantSource := by
+  simp [Regulation26FurtherWarrantSourceEvidenceLinked,
+    Regulation26FurtherWarrantJoinCompliant,
+    Regulation26FurtherWarrantIdentityLinked, Regulation26Compliant,
+    Regulation26Form34ContentCompliant, regulation26ValidForm34Content,
+    regulation26ValidFurtherWarrantJoin, regulation26ValidFurtherWarrant,
+    regulation26ValidFurtherWarrantSource]
+
+/-- Relevant-information capture has its own source record and
+cannot borrow the warrant-capture event's source-origin assertion. -/
+example : ¬ Regulation26FurtherWarrantSourceEvidenceLinked
+    regulation26ValidFurtherWarrantJoin
+    { regulation26ValidFurtherWarrantSource with
+      relevantInformationCaptureSourceOriginRecorded := False } := by
   simp [Regulation26FurtherWarrantSourceEvidenceLinked,
     Regulation26FurtherWarrantJoinCompliant,
     Regulation26FurtherWarrantIdentityLinked, Regulation26Compliant,
