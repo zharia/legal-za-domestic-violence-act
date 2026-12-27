@@ -41,3 +41,8 @@ Core and executable integration are committed. Exact-head full CI is pending.
 ## Verification acceptance
 
 The detailed model is consumed by the s 2A reporting trigger and the downstream s 2B/reporting-protection compositions. Those records require the functionary person identity to equal the reporter identity. A negative regression rejects a mismatch. Exact-head full CI [52185898417](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52185898417) passed at `dc277f6c888d32621527b1fddf24ba3bb68bc57f`, including whitespace validation, proof-hole scan, Lake resolution, full DVA-only Lean build and executable inventory.
+
+
+## Health-care-personnel integration refinement
+
+The health-care-personnel route no longer stores duplicated untyped proposition fields. It now consumes `DVASection1HealthCarePersonnelFacts`, requires the full cumulative qualification, and binds the nested person identity to the functionary identity. The dedicated module and integration passed exact-head full CI [52186339431](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52186339431).
