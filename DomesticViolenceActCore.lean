@@ -12,6 +12,7 @@ import DVAActOnly.ElectronicCommunication
 import DVAActOnly.ElectronicIdentityNumber
 import DVAActOnly.ElectronicNetwork
 import DVAActOnly.ElectronicService
+import DVAActOnly.ElectronicServiceProvider
 import DVAActOnly.DomesticViolenceForms
 import DVAActOnly.EconomicAbuse
 import DVAActOnly.SexualAbuse
@@ -126,6 +127,12 @@ theorem act_only_core_s1_2_b_concurrent_application
 theorem act_only_core_s1_electronic_communication_representation_inventory :
     dvaSection1ElectronicRepresentationExamples.length = 13 :=
   dva_s1_electronic_communication_has_thirteen_explicit_or_open_forms
+
+theorem act_only_core_s1_electronic_service_provider_requires_DVA_service
+    (f : DVASection1ElectronicCommunicationsServiceProviderFacts)
+    (h : DVASection1ElectronicCommunicationsServiceProviderQualifies f) :
+    f.serviceQualifiesUnderDVA :=
+  dva_s1_electronic_service_provider_requires_DVA_service f h
 
 theorem act_only_core_s1_electronic_service_broadcasting_excluded
     (f : DVASection1ElectronicCommunicationsServiceFacts)
