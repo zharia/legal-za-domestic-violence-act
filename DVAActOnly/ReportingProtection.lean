@@ -134,7 +134,7 @@ example : DVASection2AReportingProtectionProcedureLinked
     { reportingFacts := {
         reporterIdentity := 77
         reportIdentity := 701
-        functionaryEvidence := .medicalPractitioner True
+        functionaryEvidence := functionaryMedical 77 True
         informationObtainedInCourseOfDuties := True
         protectedPersonEvidence := .child 12
         protectedPersonMayBeComplainant := True
@@ -162,7 +162,7 @@ example : DVASection2AReportingProtectionProcedureLinked
         identityDisclosureRequiredByInterestsOfJustice := False
         identityKeptConfidential := True } } := by
   simp [DVASection2AReportingProtectionProcedureLinked,
-    DVASection2AReportingTrigger,DVASection1FunctionaryQualifies,
+    DVASection2AReportingTrigger,DVASection1FunctionaryDetailedQualifies,functionaryMedical,
     DVASection1ProtectedPersonQualifies,DVASection1Child,
     DVASection2AReportProcedureCompliant]
 
@@ -170,7 +170,7 @@ example : ¬ DVASection2AReportingProtectionProcedureLinked
     { reportingFacts := {
         reporterIdentity := 77
         reportIdentity := 701
-        functionaryEvidence := .medicalPractitioner True
+        functionaryEvidence := functionaryMedical 77 True
         informationObtainedInCourseOfDuties := True
         protectedPersonEvidence := .child 12
         protectedPersonMayBeComplainant := True
@@ -198,7 +198,7 @@ example : ¬ DVASection2AReportingProtectionProcedureLinked
         identityDisclosureRequiredByInterestsOfJustice := False
         identityKeptConfidential := True } } := by
   simp [DVASection2AReportingProtectionProcedureLinked,
-    DVASection2AReportingTrigger,DVASection1FunctionaryQualifies,
+    DVASection2AReportingTrigger,DVASection1FunctionaryDetailedQualifies,functionaryMedical,
     DVASection1ProtectedPersonQualifies,DVASection1Child,
     DVASection2AReportProcedureCompliant]
 
@@ -319,7 +319,7 @@ example : ¬ DVASection2AReportingProtectionLinked
     { reportFacts := {
         reporterIdentity := 77
         reportIdentity := 501
-        functionaryEvidence := .medicalPractitioner True
+        functionaryEvidence := functionaryMedical 77 True
         informationObtainedInCourseOfDuties := True
         protectedPersonEvidence := .child 12
         protectedPersonMayBeComplainant := True
@@ -339,7 +339,7 @@ example : ¬ DVASection2AReportingProtectionLinked
         identityDisclosureRequiredByInterestsOfJustice := False
         identityKeptConfidential := True } } := by
   simp [DVASection2AReportingProtectionLinked,DVASection2AReportingTrigger,
-    DVASection1FunctionaryQualifies,DVASection1ProtectedPersonQualifies,
+    DVASection1FunctionaryDetailedQualifies,functionaryMedical,DVASection1ProtectedPersonQualifies,
     DVASection1Child]
 
 
@@ -347,7 +347,7 @@ example : ¬ DVASection2AReportingProtectionLinked
     { reportFacts := {
         reporterIdentity := 77
         reportIdentity := 501
-        functionaryEvidence := .medicalPractitioner True
+        functionaryEvidence := functionaryMedical 77 True
         informationObtainedInCourseOfDuties := True
         protectedPersonEvidence := .child 12
         protectedPersonMayBeComplainant := True
@@ -367,7 +367,7 @@ example : ¬ DVASection2AReportingProtectionLinked
         identityDisclosureRequiredByInterestsOfJustice := False
         identityKeptConfidential := True } } := by
   simp [DVASection2AReportingProtectionLinked,DVASection2AReportingTrigger,
-    DVASection1FunctionaryQualifies,DVASection1ProtectedPersonQualifies,
+    DVASection1FunctionaryDetailedQualifies,functionaryMedical,DVASection1ProtectedPersonQualifies,
     DVASection1Child]
 
 example : ¬ DVASection2BReportingProtectionLinked
@@ -376,7 +376,7 @@ example : ¬ DVASection2BReportingProtectionLinked
         reportIdentity := 501
         section2AFacts := {
           reporterIdentity := 99
-          functionaryEvidence := .medicalPractitioner False
+          functionaryEvidence := functionaryMedical 99 False
           informationObtainedInCourseOfDuties := False
           protectedPersonEvidence := .child 12
           protectedPersonMayBeComplainant := False
@@ -411,7 +411,7 @@ example : DVASection2AReportingProtectionLinked
     { reportFacts := {
         reporterIdentity := 77
         reportIdentity := 501
-        functionaryEvidence := .medicalPractitioner True
+        functionaryEvidence := functionaryMedical 77 True
         informationObtainedInCourseOfDuties := True
         protectedPersonEvidence := .child 12
         protectedPersonMayBeComplainant := True
@@ -431,7 +431,7 @@ example : DVASection2AReportingProtectionLinked
         identityDisclosureRequiredByInterestsOfJustice := False
         identityKeptConfidential := True } } := by
   simp [DVASection2AReportingProtectionLinked,DVASection2AReportingTrigger,
-    DVASection1FunctionaryQualifies,DVASection1ProtectedPersonQualifies,
+    DVASection1FunctionaryDetailedQualifies,functionaryMedical,DVASection1ProtectedPersonQualifies,
     DVASection1Child]
 
 example : DVASection2BReportingProtectionLinked
@@ -440,7 +440,7 @@ example : DVASection2BReportingProtectionLinked
         reportIdentity := 501
         section2AFacts := {
           reporterIdentity := 99
-          functionaryEvidence := .medicalPractitioner False
+          functionaryEvidence := functionaryMedical 99 False
           informationObtainedInCourseOfDuties := False
           protectedPersonEvidence := .child 12
           protectedPersonMayBeComplainant := False
@@ -475,7 +475,7 @@ example : DVASection2AReportingImmunity
     { reportFacts := {
         reporterIdentity := 77
         reportIdentity := 501
-        functionaryEvidence := .medicalPractitioner True
+        functionaryEvidence := functionaryMedical 77 True
         informationObtainedInCourseOfDuties := True
         protectedPersonEvidence := .child 12
         protectedPersonMayBeComplainant := True
@@ -495,7 +495,7 @@ example : DVASection2AReportingImmunity
         identityDisclosureRequiredByInterestsOfJustice := False
         identityKeptConfidential := True } } := by
   simp [DVASection2AReportingImmunity,DVASection2AReportingProtectionLinked,
-    DVASection2AReportingTrigger,DVASection1FunctionaryQualifies,
+    DVASection2AReportingTrigger,DVASection1FunctionaryDetailedQualifies,functionaryMedical,
     DVASection1ProtectedPersonQualifies,DVASection1Child,
     DVAReportingGoodFaithImmunity]
 
@@ -503,7 +503,7 @@ example : ¬ DVASection2AReportingImmunity
     { reportFacts := {
         reporterIdentity := 77
         reportIdentity := 501
-        functionaryEvidence := .medicalPractitioner True
+        functionaryEvidence := functionaryMedical 77 True
         informationObtainedInCourseOfDuties := True
         protectedPersonEvidence := .child 12
         protectedPersonMayBeComplainant := True
@@ -523,7 +523,7 @@ example : ¬ DVASection2AReportingImmunity
         identityDisclosureRequiredByInterestsOfJustice := False
         identityKeptConfidential := True } } := by
   simp [DVASection2AReportingImmunity,DVASection2AReportingProtectionLinked,
-    DVASection2AReportingTrigger,DVASection1FunctionaryQualifies,
+    DVASection2AReportingTrigger,DVASection1FunctionaryDetailedQualifies,functionaryMedical,
     DVASection1ProtectedPersonQualifies,DVASection1Child,
     DVAReportingGoodFaithImmunity]
 
