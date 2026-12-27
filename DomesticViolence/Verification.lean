@@ -25259,6 +25259,12 @@ def regulation35ChildMeansTestDecisionOwnMeans :
     childAssistedByParentOrGuardian := False
     parentOrGuardianIdentity := none
     parentGuardianRelationshipRecorded := False
+    parentGuardianRelationshipEvidenceIdentity := none
+    parentGuardianRelationshipSourceLocator := ""
+    parentGuardianRelationshipOriginRecorded := False
+    parentGuardianRelationshipAuthenticityAssessed := False
+    incomeCalculationSubjectIdentity := 3502
+    assetCalculationSubjectIdentity := 3502
     childMeansTakenIntoAccount := True
     parentOrGuardianMeansTakenIntoAccount := False
     parentOrGuardianExceedsMeansTest := False
@@ -25281,6 +25287,12 @@ def regulation35ChildMeansTestDecisionGuardianMeans :
     childAssistedByParentOrGuardian := True
     parentOrGuardianIdentity := some 3503
     parentGuardianRelationshipRecorded := True
+    parentGuardianRelationshipEvidenceIdentity := some 35633
+    parentGuardianRelationshipSourceLocator := "Recorded parent/guardian relationship evidence"
+    parentGuardianRelationshipOriginRecorded := True
+    parentGuardianRelationshipAuthenticityAssessed := True
+    incomeCalculationSubjectIdentity := 3503
+    assetCalculationSubjectIdentity := 3503
     childMeansTakenIntoAccount := False
     parentOrGuardianMeansTakenIntoAccount := True
     parentOrGuardianExceedsMeansTest := False
@@ -25650,6 +25662,22 @@ example : ¬ Regulation35ChildMeansTestDecisionCompliant
       childAssistedByParentOrGuardian := True } := by
   simp [Regulation35ChildMeansTestDecisionCompliant,
     regulation35ChildMeansTestDecisionOwnMeans]
+
+/-- The income and asset calculation artefacts must both identify
+the same person whose means are legally taken into account. -/
+example : ¬ Regulation35ChildMeansTestDecisionCompliant
+    { regulation35ChildMeansTestDecisionGuardianMeans with
+      incomeCalculationSubjectIdentity := 3502 } := by
+  simp [Regulation35ChildMeansTestDecisionCompliant,
+    regulation35ChildMeansTestDecisionGuardianMeans]
+
+/-- Parent/guardian assistance must have an identified, source-located
+relationship record. -/
+example : ¬ Regulation35ChildMeansTestDecisionCompliant
+    { regulation35ChildMeansTestDecisionGuardianMeans with
+      parentGuardianRelationshipEvidenceIdentity := none } := by
+  simp [Regulation35ChildMeansTestDecisionCompliant,
+    regulation35ChildMeansTestDecisionGuardianMeans]
 
 /-- A recorded means-test pass/fail outcome cannot contradict the
 income and asset values in the linked assessment. -/
