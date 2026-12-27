@@ -9409,3 +9409,8 @@ The source-evidence model now carries a separate parent-register identity for th
 ### Regulation 33 register outcome uniqueness — 27 December 2026
 
 `Regulation33RegisterCollectionCompliant` now requires both notice identities and outcome identities to be unique across the finite register collection. Added a negative regression with two distinct notice identities but the same outcome identity; the collection is rejected. This prevents one disposition from being silently represented as the outcome of multiple separately registered appeal/review notices. The rule is applied at collection level and does not prohibit multiple notices relating to the same matter. Exact-head CI pending.
+
+
+### Regulation 34 witness allowance claimant distinction — 27 December 2026
+
+Corrected `Regulation34WitnessAllowanceCompliant`: a claimant recorded as the witness must be the witness and cannot be treated as a necessary-companion claim, but the witness's own youth or infirmity is not a disqualifier. The prior model incorrectly required `witnessYouthOrInfirmityGround` to be false for a witness claimant, conflating the witness's personal status with the separate statutory ground for a necessary companion's allowance. Removed that restriction and added a positive regression where the witness claimant is young or infirm while no companion claim is made. The companion branch continues to require a distinct claimant, necessity and the youth/infirmity ground. Exact-head CI pending.
