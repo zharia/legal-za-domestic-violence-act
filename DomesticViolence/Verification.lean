@@ -22826,6 +22826,15 @@ def regulation35ImportedRuleSourceFixture :
       "https://www.justice.gov.za/legislation/notices/2017/20170726-gg41005-r745-LegalAidActRegs.pdf"
     originalInstrumentOriginRecorded := True
     originalInstrumentAuthenticityAssessed := True
+    firstAmendmentInstrumentDocumentIdentity := 35498
+    firstAmendmentInstrumentArtifactIdentity := 35499
+    firstAmendmentGazetteNumber := "42338"
+    firstAmendmentNoticeNumber := "R.498"
+    firstAmendmentPublicationDate := "2019-03-29"
+    firstAmendmentSourceLocator :=
+      "https://www.saflii.org/za/gaz/ZAGovGaz/2019/234.pdf"
+    firstAmendmentOriginRecorded := True
+    firstAmendmentAuthenticityAssessed := True
     amendmentInstrumentDocumentIdentity := 35680
     amendmentInstrumentArtifactIdentity := 35681
     amendmentGazetteNumber := "44936"
