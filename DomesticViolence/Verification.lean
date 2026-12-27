@@ -22864,6 +22864,142 @@ def regulation35HearingApplicationByDisabledApplicant :
     opposingPartyRepresentedByPractitionerOrIsPractitioner := False
     applicantDisabled := True }
 
+def regulation35CivilLegalAidAssessment :
+    Regulation35CivilLegalAidAssessment :=
+  { caseIdentity := 3500
+    applicantIdentity := 3501
+    domesticViolenceMatter := True
+    civilMatter := True
+    protectionOfChildBestInterests := False
+    goodProspectsOfSuccess := True
+    goodProspectsOfEnforcement := True
+    necessaryResourcesAvailable := True
+    meritReportApplicable := True
+    writtenMeritReportRequired := True
+    writtenMeritReportPrepared := True }
+
+def regulation35ChildProtectionCivilAssessment :
+    Regulation35CivilLegalAidAssessment :=
+  { regulation35CivilLegalAidAssessment with
+    applicantIdentity := 3502
+    protectionOfChildBestInterests := True
+    writtenMeritReportRequired := False
+    writtenMeritReportPrepared := False }
+
+def regulation35ChildProtectionApplication :
+    Regulation35LegalAidApplication :=
+  { regulation35InitialConsultationApplication with
+    applicantIdentity := 3502 }
+
+example : Regulation35CivilLegalAidAssessmentLinked
+    regulation35ValidCaseScope
+    regulation35InitialConsultationApplication
+    regulation35CivilLegalAidAssessment := by
+  simp [Regulation35CivilLegalAidAssessmentLinked,
+    Regulation35CivilLegalAidAssessmentCompliant,
+    Regulation35LegalAidApplicationLinked,
+    Regulation35CaseScopeCompliant, Regulation35PersonScopeCompliant,
+    regulation35ValidCaseScope, regulation35ComplainantPerson,
+    regulation35ChildWithDisabilityPerson,
+    regulation35InitialConsultationApplication,
+    regulation35CivilLegalAidAssessment]
+
+/-- The child-best-interests exception removes the merit-report requirement
+without removing the substantive merits, enforcement or resource gates. -/
+example : Regulation35CivilLegalAidAssessmentLinked
+    regulation35ValidCaseScope
+    regulation35ChildProtectionApplication
+    regulation35ChildProtectionCivilAssessment := by
+  simp [Regulation35CivilLegalAidAssessmentLinked,
+    Regulation35CivilLegalAidAssessmentCompliant,
+    Regulation35LegalAidApplicationLinked,
+    Regulation35CaseScopeCompliant, Regulation35PersonScopeCompliant,
+    regulation35ValidCaseScope, regulation35ComplainantPerson,
+    regulation35ChildWithDisabilityPerson,
+    regulation35InitialConsultationApplication,
+    regulation35ChildProtectionApplication,
+    regulation35ChildProtectionCivilAssessment,
+    regulation35CivilLegalAidAssessment]
+
+/-- Good prospects of enforcement is an independent Regulation 9(1) gate. -/
+example : ¬ Regulation35CivilLegalAidAssessmentLinked
+    regulation35ValidCaseScope
+    regulation35InitialConsultationApplication
+    { regulation35CivilLegalAidAssessment with
+      goodProspectsOfEnforcement := False } := by
+  simp [Regulation35CivilLegalAidAssessmentLinked,
+    Regulation35CivilLegalAidAssessmentCompliant,
+    Regulation35LegalAidApplicationLinked,
+    Regulation35CaseScopeCompliant, Regulation35PersonScopeCompliant,
+    regulation35ValidCaseScope, regulation35ComplainantPerson,
+    regulation35ChildWithDisabilityPerson,
+    regulation35InitialConsultationApplication,
+    regulation35CivilLegalAidAssessment]
+
+/-- A civil grant cannot bypass the available-resources condition. -/
+example : ¬ Regulation35CivilLegalAidAssessmentLinked
+    regulation35ValidCaseScope
+    regulation35InitialConsultationApplication
+    { regulation35CivilLegalAidAssessment with
+      necessaryResourcesAvailable := False } := by
+  simp [Regulation35CivilLegalAidAssessmentLinked,
+    Regulation35CivilLegalAidAssessmentCompliant,
+    Regulation35LegalAidApplicationLinked,
+    Regulation35CaseScopeCompliant, Regulation35PersonScopeCompliant,
+    regulation35ValidCaseScope, regulation35ComplainantPerson,
+    regulation35ChildWithDisabilityPerson,
+    regulation35InitialConsultationApplication,
+    regulation35CivilLegalAidAssessment]
+
+/-- Where no child-protection exception applies and a merit report is
+applicable, the written report must be required. -/
+example : ¬ Regulation35CivilLegalAidAssessmentLinked
+    regulation35ValidCaseScope
+    regulation35InitialConsultationApplication
+    { regulation35CivilLegalAidAssessment with
+      writtenMeritReportRequired := False } := by
+  simp [Regulation35CivilLegalAidAssessmentLinked,
+    Regulation35CivilLegalAidAssessmentCompliant,
+    Regulation35LegalAidApplicationLinked,
+    Regulation35CaseScopeCompliant, Regulation35PersonScopeCompliant,
+    regulation35ValidCaseScope, regulation35ComplainantPerson,
+    regulation35ChildWithDisabilityPerson,
+    regulation35InitialConsultationApplication,
+    regulation35CivilLegalAidAssessment]
+
+/-- A required written merit report must actually be prepared. -/
+example : ¬ Regulation35CivilLegalAidAssessmentLinked
+    regulation35ValidCaseScope
+    regulation35InitialConsultationApplication
+    { regulation35CivilLegalAidAssessment with
+      writtenMeritReportPrepared := False } := by
+  simp [Regulation35CivilLegalAidAssessmentLinked,
+    Regulation35CivilLegalAidAssessmentCompliant,
+    Regulation35LegalAidApplicationLinked,
+    Regulation35CaseScopeCompliant, Regulation35PersonScopeCompliant,
+    regulation35ValidCaseScope, regulation35ComplainantPerson,
+    regulation35ChildWithDisabilityPerson,
+    regulation35InitialConsultationApplication,
+    regulation35CivilLegalAidAssessment]
+
+/-- The child-best-interests exception cannot be converted into a
+mandatory merit-report requirement. -/
+example : ¬ Regulation35CivilLegalAidAssessmentLinked
+    regulation35ValidCaseScope
+    regulation35ChildProtectionApplication
+    { regulation35ChildProtectionCivilAssessment with
+      writtenMeritReportRequired := True } := by
+  simp [Regulation35CivilLegalAidAssessmentLinked,
+    Regulation35CivilLegalAidAssessmentCompliant,
+    Regulation35LegalAidApplicationLinked,
+    Regulation35CaseScopeCompliant, Regulation35PersonScopeCompliant,
+    regulation35ValidCaseScope, regulation35ComplainantPerson,
+    regulation35ChildWithDisabilityPerson,
+    regulation35InitialConsultationApplication,
+    regulation35ChildProtectionApplication,
+    regulation35ChildProtectionCivilAssessment,
+    regulation35CivilLegalAidAssessment]
+
 example : Regulation35LegalAidApplicationLinked regulation35ValidCaseScope
     regulation35InitialConsultationApplication := by
   simp [Regulation35LegalAidApplicationLinked,
