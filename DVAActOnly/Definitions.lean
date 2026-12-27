@@ -115,6 +115,15 @@ example : ¬ DVASection1ProtectedPersonQualifies
 external professional or public-service definition is retained as an opaque
 input; the DVA's own list and s 2A(1) designation route are explicit. -/
 
+structure DVASection2A1DesignationFacts where
+  ministerDesignatesClassOrCategory : Prop
+  designationPublishedByNoticeInGazette : Prop
+
+def DVASection2A1DesignationValid
+    (f : DVASection2A1DesignationFacts) : Prop :=
+  f.ministerDesignatesClassOrCategory ∧
+    f.designationPublishedByNoticeInGazette
+
 inductive DVASection1FunctionaryEvidence
   | medicalPractitioner (qualification : Prop)
   | healthCarePersonnel (qualification : Prop)
@@ -122,7 +131,7 @@ inductive DVASection1FunctionaryEvidence
   | publicHealthEstablishmentOfficial (qualification : Prop)
   | educator (qualification : Prop)
   | careGiver (qualification : Prop)
-  | additionalPersonDesignatedUnderSection2A1 (designation : Prop)
+  | additionalPersonDesignatedUnderSection2A1 (designation : DVASection2A1DesignationFacts)
 
 def DVASection1FunctionaryQualifies :
     DVASection1FunctionaryEvidence → Prop
@@ -132,7 +141,7 @@ def DVASection1FunctionaryQualifies :
   | .publicHealthEstablishmentOfficial qualification => qualification
   | .educator qualification => qualification
   | .careGiver qualification => qualification
-  | .additionalPersonDesignatedUnderSection2A1 designation => designation
+  | .additionalPersonDesignatedUnderSection2A1 designation => DVASection2A1DesignationValid designation
 
 def dvaSection1FunctionaryClasses : List String :=
   ["medical practitioner","health care personnel","social worker",
@@ -143,9 +152,11 @@ theorem dva_s1_functionary_has_seven_statutory_routes :
     dvaSection1FunctionaryClasses.length = 7 := by decide
 
 theorem dva_s1_designated_person_requires_section2a1_designation
-    (designation : Prop) :
-    DVASection1FunctionaryQualifies
-      (.additionalPersonDesignatedUnderSection2A1 designation) = designation := rfl
+    (designation : DVASection2A1DesignationFacts)
+    (h : DVASection1FunctionaryQualifies
+      (.additionalPersonDesignatedUnderSection2A1 designation)) :
+    designation.ministerDesignatesClassOrCategory ∧
+      designation.designationPublishedByNoticeInGazette := h
 
 
 end DomesticViolenceAct
