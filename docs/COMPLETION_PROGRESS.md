@@ -10252,3 +10252,8 @@ Added `DVAActOnly/Functionary.lean`, integrated into the core and executable. It
 ## DVA section 1(1) functionary — integrated, consumer-linked and CI-accepted — 28 December 2026
 
 The seven-route detailed model is integrated into the Act-only core. The DVA s 2A reporting trigger, s 2B failure composition and reporting-protection composition now consume the detailed evidence type instead of the older generic route type. Each binds the functionary person identity to the reporter identity; a negative mismatch regression is included. The DVA's own educator and s 2A(1) designation models are reused. Health-care personnel requires both the opaque external classification and the DVA s 18B directive-designation condition. Exact-head full CI [52185898417](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52185898417) passed at `dc277f6c888d32621527b1fddf24ba3bb68bc57f`.
+
+
+## DVA section 1(1) health care personnel — integrated and CI-accepted — 28 December 2026
+
+Added `DVAActOnly/HealthCarePersonnel.lean`. The definition requires both the opaque external health-care-personnel classification and membership of a category/class designated as a functionary under a directive contemplated in DVA s 18B. These are cumulative, not alternative, conditions. The typed record is nested in the functionary route and identity-bound to the same person. No National Health Act or directive content is imported. Exact-head full CI [52186339431](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52186339431) passed at `0c3598bb574d2db4c8feca51dd894eb1bc048c94`.
