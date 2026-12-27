@@ -48,4 +48,102 @@ theorem section17_3_ecsp_failure_routes_count :
       .failureToNotifyRespondentWithin48Hours
     ] : List Section17ECSPFailure).length = 4 := by decide
 
+
+/-! ## Exact s 17(3) to s 5B(11)(a)–(d) correspondence -/
+
+inductive DVASection5B11Paragraph
+  | paragraphA
+  | paragraphB
+  | paragraphC
+  | paragraphD
+  deriving DecidableEq, Repr
+
+def DVASection5B11Paragraph.failure :
+    DVASection5B11Paragraph → Section17ECSPFailure
+  | .paragraphA => .failureToProvideRequiredInformationInTime
+  | .paragraphB => .materiallyFalseAffidavitStatement
+  | .paragraphC => .failureToComplyWithRemovalOrDisablingOrder
+  | .paragraphD => .failureToNotifyRespondentWithin48Hours
+
+def dvaSection5B11Paragraphs : List DVASection5B11Paragraph :=
+  [.paragraphA,.paragraphB,.paragraphC,.paragraphD]
+
+theorem dva_s17_3_cross_references_four_s5b_paragraphs :
+    dvaSection5B11Paragraphs.length = 4 := by decide
+
+theorem dva_s17_3_s5b_failure_mapping_is_injective :
+    Function.Injective DVASection5B11Paragraph.failure := by
+  intro left right h
+  cases left <;> cases right <;> simp_all [DVASection5B11Paragraph.failure]
+
+/-! ## Service-provider and employee actor identity -/
+
+structure Section17ECSPActorIdentityLink where
+  actor : Section17ECSPActor
+  actorIdentity : Nat
+  relevantServiceProviderIdentity : Nat
+  relevantEmployeeIdentity : Nat
+  employingServiceProviderIdentity : Nat
+
+def Section17ECSPActorIdentityLinked
+    (link : Section17ECSPActorIdentityLink) : Prop :=
+  match link.actor with
+  | .serviceProvider =>
+      link.actorIdentity = link.relevantServiceProviderIdentity
+  | .employee =>
+      link.actorIdentity = link.relevantEmployeeIdentity ∧
+        link.employingServiceProviderIdentity = link.relevantServiceProviderIdentity
+
+structure Section17ECSPOffenceActorRouteLink where
+  offenceFacts : Section17ECSPOffenceFacts
+  actorIdentity : Section17ECSPActorIdentityLink
+
+def Section17ECSPOffenceActorRouteLinked
+    (link : Section17ECSPOffenceActorRouteLink) : Prop :=
+  Section17ECSPOffenceCommitted link.offenceFacts ∧
+    link.actorIdentity.actor = link.offenceFacts.actor ∧
+    Section17ECSPActorIdentityLinked link.actorIdentity
+
+theorem dva_s17_3_employee_identity_is_distinct_from_employer
+    (link : Section17ECSPActorIdentityLink)
+    (h : Section17ECSPActorIdentityLinked link)
+    (hEmployee : link.actor = .employee) :
+    link.actorIdentity = link.relevantEmployeeIdentity ∧
+      link.employingServiceProviderIdentity = link.relevantServiceProviderIdentity := by
+  simp [Section17ECSPActorIdentityLinked,hEmployee] at h
+  exact h
+
+example : Section17ECSPActorIdentityLinked
+    { actor := .serviceProvider
+      actorIdentity := 41
+      relevantServiceProviderIdentity := 41
+      relevantEmployeeIdentity := 0
+      employingServiceProviderIdentity := 0 } := by
+  simp [Section17ECSPActorIdentityLinked]
+
+example : Section17ECSPActorIdentityLinked
+    { actor := .employee
+      actorIdentity := 99
+      relevantServiceProviderIdentity := 41
+      relevantEmployeeIdentity := 99
+      employingServiceProviderIdentity := 41 } := by
+  simp [Section17ECSPActorIdentityLinked]
+
+example : ¬ Section17ECSPActorIdentityLinked
+    { actor := .employee
+      actorIdentity := 99
+      relevantServiceProviderIdentity := 41
+      relevantEmployeeIdentity := 99
+      employingServiceProviderIdentity := 42 } := by
+  simp [Section17ECSPActorIdentityLinked]
+
+example : ¬ Section17ECSPActorIdentityLinked
+    { actor := .employee
+      actorIdentity := 98
+      relevantServiceProviderIdentity := 41
+      relevantEmployeeIdentity := 99
+      employingServiceProviderIdentity := 41 } := by
+  simp [Section17ECSPActorIdentityLinked]
+
+
 end DomesticViolenceAct
