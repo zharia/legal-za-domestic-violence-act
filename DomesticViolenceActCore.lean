@@ -6,6 +6,7 @@ import DVAActOnly.Relationships
 import DVAActOnly.DomesticViolenceForms
 import DVAActOnly.EconomicAbuse
 import DVAActOnly.SexualAbuse
+import DVAActOnly.EmotionalVerbalPsychologicalAbuse
 import DVAActOnly.EmotionalAbuse
 import DVAActOnly.AmendmentChronology
 import DVAActOnly.Schedule
