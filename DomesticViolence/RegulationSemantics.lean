@@ -3344,6 +3344,8 @@ structure Regulation28IdentityLink where
   caseIdentityInNotice : Nat
   caseIdentityInDocket : Nat
   caseIdentityInClerkCopy : Nat
+  protectionOrderClerkIdentity : Nat
+  protectionOrderClerkIdentityInDispatch : Nat
   respondentIdentity : Nat
   respondentIdentityInNotice : Nat
   respondentIdentityInHandingCertificate : Nat
@@ -3368,6 +3370,7 @@ structure Regulation28IntegratedNotice where
 def Regulation28IdentityLinked (j : Regulation28IntegratedNotice) : Prop :=
   let i := j.identity
   0 < i.caseIdentity ∧
+  0 < i.protectionOrderClerkIdentity ∧
   0 < i.respondentIdentity ∧
   0 < i.policeMemberIdentity ∧
   0 < i.hearingIdentity ∧
@@ -3375,6 +3378,8 @@ def Regulation28IdentityLinked (j : Regulation28IntegratedNotice) : Prop :=
   i.caseIdentity = i.caseIdentityInNotice ∧
   i.caseIdentity = i.caseIdentityInDocket ∧
   i.caseIdentity = i.caseIdentityInClerkCopy ∧
+  i.protectionOrderClerkIdentity =
+    i.protectionOrderClerkIdentityInDispatch ∧
   i.respondentIdentity = i.respondentIdentityInNotice ∧
   i.respondentIdentity = i.respondentIdentityInHandingCertificate ∧
   i.respondentIdentity = i.respondentIdentityInDuplicateNotice ∧
@@ -3534,6 +3539,8 @@ def Regulation28NoticeSourceEvidenceLinked
     source.prosecutorDocketFilingArtifactIdentityInRecord ∧
   0 < source.clerkCopyDispatchRecordIdentity ∧
   0 < source.protectionOrderClerkIdentity ∧
+  source.protectionOrderClerkIdentity =
+    join.identity.protectionOrderClerkIdentity ∧
   source.protectionOrderClerkIdentity =
     source.clerkCopyDispatchRecipientIdentity ∧
   source.clerkCopyDeliveryModeInDispatch =
