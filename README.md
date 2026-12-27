@@ -24,7 +24,7 @@ Section 1 economic abuse now has four distinct predicates: deprivation of resour
 - **Section 17:** text-versioned s 17(1)(d) variants without invented commencement dates; all four s 17(1) offence classes and conviction profiles; s 17(2) composed with s 5A(3); s 17(3) composed with all four s 5B(11) predicates and identity-linked provider/employee penalties; s 17(4) composed with s 2B(4).
 - **Section 18B:** statutory issuer, consultation, Gazette publication, eight minimum content topics, disciplinary coverage and Parliament-before-effect requirements. The content of directives and National Instructions is not modelled.
 
-The 16-form inventory is not a claim that all 16 constituent tests are complete. Physical abuse and economic abuse are the two detailed constituent predicates completed; the other 14 form-specific predicates remain outstanding.
+The 16-form inventory is not a claim that all 16 constituent tests are complete. Physical abuse, economic abuse and sexual abuse are the three detailed constituent predicates completed; the other 13 form-specific predicates remain outstanding.
 
 ## Verification state
 
@@ -35,7 +35,7 @@ The 16-form inventory is not a claim that all 16 constituent tests are complete.
 
 ## Next execution target
 
-Continue the section 1 constituent domestic-violence definitions, starting with sexual abuse, then the remaining forms. Preserve every statutory qualifier and actor/recipient identity link. Do not use an opaque umbrella Boolean to mark a constituent form complete. Continue through the remaining DVA sections and amendment-version traceability, using only Act 116 and its amending Acts.
+Continue the section 1 constituent domestic-violence definitions, starting with emotional, verbal and psychological abuse, then the remaining forms. Preserve every statutory qualifier and actor/recipient identity link. Do not use an opaque umbrella Boolean to mark a constituent form complete. Continue through the remaining DVA sections and amendment-version traceability, using only Act 116 and its amending Acts.
 
 > **Historical material warning:** Everything below this current status section is retained as a record of prior repository work. Any item concerning DVA regulations, forms, Legal Aid, other statutes, National Instructions, case law, manuals, policies or delegated instruments is outside the project's scope and is not an active task or DVA progress. The binding rule is docs/DVA_SCOPE_MANDATE.md.
 
