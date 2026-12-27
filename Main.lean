@@ -22,6 +22,7 @@ def main : IO Unit := do
   IO.println s!"Section 1 protected-person classes: {dvaSection1ProtectedClasses.length}"
   IO.println s!"Section 1 disability impairment kinds: {dvaSection1ImpairmentKinds.length}"
   IO.println s!"Section 1 functionary classes: {dvaSection1FunctionaryClasses.length}"
+  IO.println s!"Section 2A(1) designation routes: {dvaSection2A1DesignationRoutes.length}"
   IO.println s!"Section 2B protected-person classes: {dvaSection2BProtectedClasses.length}"
   IO.println s!"Section 17(2) imprisonment ceiling (months): {DVASection17Subsection2Penalty.maximumImprisonmentMonths}"
   IO.println s!"Section 17(4) imprisonment ceiling (months): {DVASection17Subsection4Penalty.maximumImprisonmentMonths}"
