@@ -3061,6 +3061,12 @@ def Regulation27BreachSourceEvidenceLinked
   0 < source.policeReceiptArtifactIdentity ∧
   source.policeReceiptArtifactIdentity =
     source.policeReceiptArtifactIdentityInRecord ∧
+  source.affidavitArtifactIdentity ≠ source.protectionOrderArtifactIdentity ∧
+  source.affidavitArtifactIdentity ≠ source.warrantArtifactIdentity ∧
+  source.affidavitArtifactIdentity ≠ source.policeReceiptArtifactIdentity ∧
+  source.protectionOrderArtifactIdentity ≠ source.warrantArtifactIdentity ∧
+  source.protectionOrderArtifactIdentity ≠ source.policeReceiptArtifactIdentity ∧
+  source.warrantArtifactIdentity ≠ source.policeReceiptArtifactIdentity ∧
   0 < source.caseIdentity ∧
   source.caseIdentity = join.identityLink.caseIdentity ∧
   source.caseIdentity = source.caseIdentityInAffidavit ∧
