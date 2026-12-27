@@ -6,6 +6,14 @@
 
 The sole legal subject is the South African Domestic Violence Act 116 of 1998, including its Schedule and every provision of an amending Act that changes Act 116. Nothing else is included. Regulations, forms, directives, Legal Aid rules, other statutes, National Instructions, case law, manuals, policies and inferred obligations are excluded. A statutory cross-reference to an external source remains an uninterpreted reference; it does not import that source.
 
+## Latest in-scope execution — 27 December 2026
+
+**DVA ss 1 and 2A(1):** formalise and verify both Ministerial designation routes stated in s 2A(1)(a)–(b), including Gazette publication; reconcile the s 1 "functionary" definition's cross-reference to those routes. Positive/negative regressions and core/executable route inventories are present. Source: `source/dva-section2a1-designation-routes-2026-12-27.md`.
+
+**DVA s 1 relationship definitions:** six domestic-relationship routes, the close-relationship factors, same-party court assessment, and the separate related-person routes have been made explicit. The court-assessment route does not acquire a shared-residence condition for "related person"; the domestic-relationship route retains the DVA's shared/formerly-shared residence condition. Prop-valued tests now unfold the statutory predicates. Source code: `DVAActOnly/Relationships.lean`.
+
+**Verification:** exact-head run [52162964542](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52162964542) was in progress at code head `8fc10161aac1dc84785be0d9b07569f5efe21ca3`. Earlier failures were due to stale section 2A fixtures and Lean decidability assumptions in relationship examples; corrections are committed. Keep the item open until full build and executable inventory pass.
+
 ## Current execution
 
 1. Continue the Act-only formalisation on main; no branches or pull requests.
