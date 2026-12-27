@@ -9832,3 +9832,12 @@ Added DVAActOnly/Relationships.lean with all six DVA domestic-relationship route
 Expanded the DVA section 1 functionary model and s 2A(1) designation route: the Minister may designate a class/category of persons or a class/category of entities' employees, by Gazette notice. Both designation routes are represented separately and require the ministerial designation and Gazette publication conditions. The first integrated build failed because the designated-functionary fixture needed to unfold DVASection2A1DesignationValid; correction commit efdfd761702f28da648e64bd347732dd557036d7. Exact-head workflow 52163060055 is queued.
 
 Source records: source/dva-section1-domestic-relationship-and-related-person-2026-12-27.md and source/dva-section2a-functionary-reporting-2026-12-27.md.
+
+
+## DVA section 1 domestic-violence forms and physical abuse — 27 December 2026
+
+Added DVAActOnly/DomesticViolenceForms.lean. The Act-only model now inventories all 16 forms in the DVA's definition of domestic violence, while explicitly marking the other 15 constituent predicates as outstanding rather than falsely treating an opaque flag as completed semantics. Physical abuse is fully formalised with nine mechanisms: physical violence, threat of physical violence, deprivation of liberty, threat of deprivation of liberty, non-consensual harmful-substance administration, attempted administration, threatened administration, withholding medication and threat to withhold medication. All routes require conduct directed at the complainant; the three substance routes additionally require absence of consent and a qualifying substance category. External drug/scheduled-substance definitions remain opaque category references.
+
+Positive/negative regressions cover direct physical violence, direction to the complainant, substance route and missing qualifying substance. Exact-head CI 52163255021 passed at commit 8bb07117544c6395afee272d474526d639649643, including full DVA-only Lean build and executable inventory. Core/executable inventory updates are separately queued.
+
+Source record: source/dva-section1-domestic-violence-forms-2026-12-27.md.
