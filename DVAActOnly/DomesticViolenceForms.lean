@@ -142,7 +142,7 @@ example : ¬ DVASection1PhysicalAbuseQualifies
       directedAtComplainant := False
       substanceClass := none
       substanceAdministrationWithoutConsent := False } := by
-  decide
+  simp [DVASection1PhysicalAbuseQualifies]
 
 example : DVASection1PhysicalAbuseQualifies
     { complainantIdentity := 1
@@ -158,6 +158,6 @@ example : ¬ DVASection1PhysicalAbuseQualifies
       directedAtComplainant := True
       substanceClass := none
       substanceAdministrationWithoutConsent := True } := by
-  decide
+  simp [DVASection1PhysicalAbuseQualifies]
 
 end DomesticViolenceAct
