@@ -1,3 +1,13 @@
+
+
+## Amendment chronology corrected to permitted Act text — 27 December 2026
+
+Rewrote `DomesticViolence/AmendmentChronology.lean` so commencement dates are recorded only where the relevant Act or amending Act states them. The prior dates for the original Act, Acts 55/2003, 31/2008, 1/2011, most of Act 14/2021, and Act 15/2023 depended on proclamations or commencement material outside the permitted corpus; those dates are now absent. The statutory proclamation requirement is retained as a rule, not converted into an external date. The former special assertion that Act 14 s 12 / DVA s 6A remains uncommenced has been removed: Act 14 s 28(1) places it under the general proclamation rule, and the Act text alone does not establish its actual status. The sole explicit effective date retained is DVA s 19A on publication under Act 14 s 28(2), 28 January 2022.
+
+The 26-section Act 14 amendment map and 30 principal-Act target links are retained. The 17 provision-level amendment links now carry optional effective dates and explicit commencement status. The corrected chronology is imported into `DomesticViolenceActCore`.
+
+**Verified:** exact-head workflow [52157956884](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52157956884) passed at code head `0d60fcefcdcd789fbad861e305613f80a3fa4659`, including whitespace, proof-hole scan, Lake resolution, full Lean build and executable inventory. Later executable-output and documentation commits have separate workflows pending. Source audit: `source/dva-amendment-commencement-permitted-text-2026-12-27.md`.
+
 ## DVA Schedule formalisation — text-only, four entries (27 December 2026)
 
 Replaced the prior Schedule model's CPA/Firearms Control Act/PHA legal-effect predicates with a literal inventory of the four amendment instructions in the Schedule to Act 14 of 2021. The DVA Schedule is in scope; the laws it names are not formalised. The model retains each target Act identifier, provision locator and third-column amendment instruction. It is imported into `DomesticViolenceActCore`.
