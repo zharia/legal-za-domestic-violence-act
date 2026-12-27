@@ -38,3 +38,8 @@ The existing Regulation30Compliant rule still makes variation terms mandatory on
 ### Form 38 typed identity continuity — 27 December 2026
 
 The Form 38 content record now carries positive identities for the case, applicant, respondent and existing protection order. The application predicate binds those four values to the application identity link; the latter continues to enforce whether the applicant is the complainant or respondent and who the other party is. This removes the previous gap where Form 38 had only generic “identifies applicant/respondent/order” propositions while the actual identifiers lived solely in a parallel identity record. Negative regressions reject a substituted applicant and a substituted underlying protection order. The model verifies identity consistency, not the merits or legal sufficiency of the variation/set-aside application.
+
+
+### Exact-head CI acceptance — Form 38 identity continuity
+
+The Form 38 typed identity fields and application-level identity join passed the pinned Lean build, proof-hole scan and executable model inventory at code head `d2fba3c634943d069a09677ea99b0e51e7512780` in [run 52035725756](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52035725756). Intermediate runs `52035232985`, `52035314460`, `52035447409`, `52035466972` and `52035488450` exposed missing fixture fields and an opaque identity predicate in simp-based regressions. The fixture was completed and the identity predicate made simp-visible; the corrected exact code head passed.
