@@ -47,3 +47,8 @@ The Section18BDirectives module built successfully in the run that exposed unrel
 ## Exact-head verification accepted
 
 Exact-head full CI [52164865994](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52164865994) passed at code head `1a4d2b618bffed7dc7725abb150aeec3a2ad2b27`, including full Lean build and executable inventory. The accepted head includes the section 18B consultation/Gazette regressions and core/executable inventories.
+
+
+## Integrated core verification accepted
+
+Exact-head integrated CI [52165034871](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52165034871) passed at `e29144daf1312693fd3c3c0854fe22560f8d901c`, including the DVA-only core and executable inventory. The model contains only the statutory requirements in DVA s 18B; actual directive and National Instruction contents remain excluded.
