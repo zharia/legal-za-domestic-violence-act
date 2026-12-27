@@ -22525,6 +22525,7 @@ example : Regulation31Compliant regulation31SetAsideWithoutVariationTerms := by
 
 def regulation33ValidRegister : Regulation33AppealReviewRegister :=
   { identity := {
+      registerIdentity := 339
       matterIdentity := 330
       matterIdentityInNotice := 330
       matterIdentityInOutcome := 330
@@ -22552,7 +22553,8 @@ def regulation33ValidRegister : Regulation33AppealReviewRegister :=
     outcomeUploadedToRepository := True }
 
 def regulation33ValidRegisterCollection : Regulation33RegisterCollection :=
-  { entries := [regulation33ValidRegister]
+  { registerIdentity := 339
+    entries := [regulation33ValidRegister]
     clerkIdentity := 334 }
 
 example : Regulation33RegisterCollectionCompliant
@@ -22560,6 +22562,23 @@ example : Regulation33RegisterCollectionCompliant
   simp [Regulation33RegisterCollectionCompliant, Regulation33Compliant,
     Regulation33RecordIdentityLinked, regulation33ValidRegisterCollection,
     regulation33ValidRegister]
+
+/-- A collection must bind each compliant row to the same
+register identity, not merely to a clerk who may maintain more than one
+register. -/
+example : ¬ Regulation33RegisterCollectionCompliant
+    { regulation33ValidRegisterCollection with
+      entries := [{ regulation33ValidRegister with
+        identity := { regulation33ValidRegister.identity with
+          registerIdentity := 340 } }] } := by
+  simp [Regulation33RegisterCollectionCompliant, Regulation33Compliant,
+    Regulation33RecordIdentityLinked, regulation33ValidRegisterCollection,
+    regulation33ValidRegister]
+
+/-- Register identity must be a positive, explicit identifier. -/
+example : ¬ Regulation33RecordIdentityLinked
+    { regulation33ValidRegister.identity with registerIdentity := 0 } := by
+  simp [Regulation33RecordIdentityLinked, regulation33ValidRegister]
 
 /-- A register collection cannot contain the same notice twice. -/
 example : ¬ Regulation33RegisterCollectionCompliant
@@ -22589,7 +22608,9 @@ example : ¬ Regulation33RegisterCollectionCompliant
     regulation33ValidRegister]
 
 def regulation33ValidRegisterSource : Regulation33RegisterSourceEvidence :=
-  { noticeDocumentIdentity := 33001
+  { registerIdentity := 339
+    registerIdentityInRecord := 339
+    noticeDocumentIdentity := 33001
     noticeDocumentIdentityInRegister := 33001
     noticeArtifactIdentity := 33002
     noticeArtifactIdentityInRegister := 33002
@@ -22640,6 +22661,15 @@ def regulation33ValidRegisterSource : Regulation33RegisterSourceEvidence :=
     noticeMatchesICMSAndRepository := True
     outcomeMatchesRepository := True
     outcomeOrderMatchesICMS := True }
+
+/-- The documentary source record must identify the same register
+as the entry it purports to support. -/
+example : ¬ Regulation33RegisterSourceEvidenceLinked
+    regulation33ValidRegister
+    { regulation33ValidRegisterSource with registerIdentityInRecord := 340 } := by
+  simp [Regulation33RegisterSourceEvidenceLinked, Regulation33Compliant,
+    Regulation33RecordIdentityLinked, regulation33ValidRegister,
+    regulation33ValidRegisterSource]
 
 example : Regulation33RegisterSourceEvidenceLinked
     regulation33ValidRegister regulation33ValidRegisterSource := by
