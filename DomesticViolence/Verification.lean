@@ -9192,6 +9192,34 @@ def section1ThirdPartyRemedyPositiveFacts : Section1ThirdPartyHarassmentRemedyFa
         noFamilyConsanguinityAffinityOrAdoptionRelationship := True
         noEngagementDatingCustomaryOrIntimateRelationship := True
         noCourtAssessedCloseRelationshipWithSharedResidence := True } }
+    respondentDefinitionLink := {
+      respondentDefinitionProtectionOrderLink with
+      relationshipLink := {
+        respondentDefinitionProtectionOrderLink.relationshipLink with
+        assessment := {
+          respondentDefinitionProtectionOrderLink.relationshipLink.assessment with
+          committedOrAllegedlyCommittedAct := False
+          usedOrAllegedlyUsedThirdPartyActor := True } } }
+    attributionLink := {
+      attribution := {
+        respondent := 2
+        actor := 3
+        actorIsOrWasInDomesticRelationshipWithComplainant := False
+        conspiredWithRespondent := True
+        procuredByRespondent := False
+        usedByRespondent := False
+        committedOrAllegedlyCommitted := True
+        aidedOrAllegedlyAided := False }
+      complainantIdentity := 1
+      outsiderEvidence := {
+        actorIdentity := 3
+        complainantIdentity := 1
+        noMarriageOrCivilUnionRelationship := True
+        noMaritalNatureCohabitation := True
+        noParenthoodOrParentalResponsibilityRelationship := True
+        noFamilyConsanguinityAffinityOrAdoptionRelationship := True
+        noEngagementDatingCustomaryOrIntimateRelationship := True
+        noCourtAssessedCloseRelationshipWithSharedResidence := True } }
     conductWouldBeDomesticViolenceIfCommittedByRespondent := True
     conductConstitutesHarassmentUnderProtectionFromHarassmentAct := True }
 
@@ -9199,7 +9227,18 @@ example :
     Section1ThirdPartyHarassmentRemedyAvailable
       section1ThirdPartyRemedyPositiveFacts := by
   simp [Section1ThirdPartyHarassmentRemedyAvailable,
+    Section1ThirdPartyActorAttributionLinked,
     section1ThirdPartyRemedyPositiveFacts,
+    respondentDefinitionProtectionOrderLink,
+    respondentMarriageRelationshipLink,
+    RespondentDefinitionProtectionOrderLinked,
+    RespondentDefinitionRelationshipLinked,
+    RespondentDefinitionAssessment.Qualifies,
+    DomesticRelationshipResidenceDefinitionLinked,
+    DomesticRelationshipEstablished,
+    RelationshipBasis.toStatutoryRoute,
+    ThirdPartyAttributionOutsiderLinked,
+    RespondentAttributed,
     ThirdPartyActorOutsiderDefinitionLinked,
     ThirdPartyActorDefinitionAssessment.Qualifies,
     DomesticRelationshipOutsiderEstablished]
@@ -9221,6 +9260,13 @@ example (f : Section1ThirdPartyHarassmentRemedyFacts)
     ¬ Section1ThirdPartyHarassmentRemedyAvailable f := by
   intro hAvailable
   exact hMismatch hAvailable.2.2.1
+
+
+example (f : Section1ThirdPartyHarassmentRemedyFacts)
+    (h : ¬ Section1ThirdPartyActorAttributionLinked f) :
+    ¬ Section1ThirdPartyHarassmentRemedyAvailable f := by
+  intro hAvailable
+  exact h hAvailable.2.2.2.1
 
 example (f : Section1ThirdPartyHarassmentRemedyFacts)
     (hMissing : ¬ f.actorDefinitionLink.outsiderEvidence.noMarriageOrCivilUnionRelationship) :
@@ -9262,13 +9308,13 @@ example (f : Section1ThirdPartyHarassmentRemedyFacts)
     (h : ¬ f.conductWouldBeDomesticViolenceIfCommittedByRespondent) :
     ¬ Section1ThirdPartyHarassmentRemedyAvailable f := by
   intro hAvailable
-  exact h hAvailable.2.2.2.1
+  exact h hAvailable.2.2.2.2.1
 
 example (f : Section1ThirdPartyHarassmentRemedyFacts)
     (h : ¬ f.conductConstitutesHarassmentUnderProtectionFromHarassmentAct) :
     ¬ Section1ThirdPartyHarassmentRemedyAvailable f := by
   intro hAvailable
-  exact h hAvailable.2.2.2.2
+  exact h hAvailable.2.2.2.2.2
 
 def section1ConcurrentApplicationPositiveFacts : Section1ConcurrentApplicationFacts :=
   { paragraphAApplication := section1ThirdPartyRemedyPositiveFacts
@@ -9281,8 +9327,19 @@ example :
       section1ConcurrentApplicationPositiveFacts := by
   simp [Section1ConcurrentApplicationRouteAvailable,
     Section1ThirdPartyHarassmentRemedyAvailable,
+    Section1ThirdPartyActorAttributionLinked,
     section1ConcurrentApplicationPositiveFacts,
     section1ThirdPartyRemedyPositiveFacts,
+    respondentDefinitionProtectionOrderLink,
+    respondentMarriageRelationshipLink,
+    RespondentDefinitionProtectionOrderLinked,
+    RespondentDefinitionRelationshipLinked,
+    RespondentDefinitionAssessment.Qualifies,
+    DomesticRelationshipResidenceDefinitionLinked,
+    DomesticRelationshipEstablished,
+    RelationshipBasis.toStatutoryRoute,
+    ThirdPartyAttributionOutsiderLinked,
+    RespondentAttributed,
     ThirdPartyActorOutsiderDefinitionLinked,
     ThirdPartyActorDefinitionAssessment.Qualifies,
     DomesticRelationshipOutsiderEstablished]
