@@ -4742,6 +4742,126 @@ def Regulation35PartialLegalAidAssessmentLinked
   assessment.caseIdentity = application.caseIdentity ∧
   assessment.applicantIdentity = application.applicantIdentity
 
+/-- Legal Aid Regulation 32 governs contributions following a
+partial-subsidy grant under Regulation 31. Contributions are paid monthly
+in advance under the Manual schedule and continue until cost recovery is
+complete, the criminal trial ceases, the accused is convicted and sentenced
+to direct imprisonment, or the civil matter is finalised. -/
+structure Regulation35LegalAidContributionEvent where
+  caseIdentity : Nat
+  applicantIdentity : Nat
+  partialAidGranted : Prop
+  contributionScheduleIdentity : Option Nat
+  manualContributionAmount : Nat
+  monthlyContributionsPaidInAdvance : Prop
+  matterIsCivil : Prop
+  matterIsCriminal : Prop
+  costRecoveryPaidInFull : Prop
+  criminalTrialCeased : Prop
+  accusedConvictedAndDirectlyImprisoned : Prop
+  civilMatterFinalised : Prop
+  contributionsStopped : Prop
+  circumstancesChanged : Prop
+  contributionAmountAmended : Prop
+  amendedContributionAmount : Option Nat
+  contributionFailureOccurred : Prop
+  terminationForNonPaymentConsidered : Prop
+  courtOrderedLegalAid : Prop
+  meansTestExceeded : Prop
+  courtOrderProvidesForContribution : Prop
+
+def Regulation35LegalAidContributionEventCompliant
+    (event : Regulation35LegalAidContributionEvent) : Prop :=
+  0 < event.caseIdentity ∧
+  0 < event.applicantIdentity ∧
+  (event.partialAidGranted →
+    (event.contributionScheduleIdentity.isSome ∧
+     0 < event.manualContributionAmount ∧
+     event.monthlyContributionsPaidInAdvance)) ∧
+  (event.criminalTrialCeased →
+    event.matterIsCriminal) ∧
+  (event.accusedConvictedAndDirectlyImprisoned →
+    event.matterIsCriminal) ∧
+  (event.civilMatterFinalised →
+    event.matterIsCivil) ∧
+  ((event.costRecoveryPaidInFull ∨
+    event.criminalTrialCeased ∨
+    event.accusedConvictedAndDirectlyImprisoned ∨
+    event.civilMatterFinalised) →
+    event.contributionsStopped) ∧
+  (event.contributionsStopped →
+    (event.costRecoveryPaidInFull ∨
+     event.criminalTrialCeased ∨
+     event.accusedConvictedAndDirectlyImprisoned ∨
+     event.civilMatterFinalised)) ∧
+  (event.contributionAmountAmended →
+    (event.circumstancesChanged ∧
+     ∃ amount, event.amendedContributionAmount = some amount ∧
+       0 < amount)) ∧
+  (¬ event.contributionAmountAmended →
+    event.amendedContributionAmount = none) ∧
+  (event.contributionFailureOccurred →
+    event.terminationForNonPaymentConsidered ∨
+    ¬ event.terminationForNonPaymentConsidered) ∧
+  (event.courtOrderedLegalAid ∧ event.meansTestExceeded →
+    event.courtOrderProvidesForContribution)
+
+/-- Join the Regulation 32 contribution mechanism to the exact Regulation
+31 partial-aid assessment, avoiding an unlinked contribution schedule. -/
+structure Regulation35LegalAidContributionJoin where
+  partialAidAssessment : Regulation35PartialLegalAidAssessment
+  contributionEvent : Regulation35LegalAidContributionEvent
+
+def Regulation35LegalAidContributionJoinCompliant
+    (join : Regulation35LegalAidContributionJoin) : Prop :=
+  Regulation35PartialLegalAidAssessmentCompliant join.partialAidAssessment ∧
+  join.partialAidAssessment.partialAidGranted ∧
+  Regulation35LegalAidContributionEventCompliant join.contributionEvent ∧
+  join.contributionEvent.partialAidGranted ∧
+  join.contributionEvent.caseIdentity =
+    join.partialAidAssessment.caseIdentity ∧
+  join.contributionEvent.applicantIdentity =
+    join.partialAidAssessment.applicantIdentity ∧
+  join.contributionEvent.contributionScheduleIdentity =
+    join.partialAidAssessment.contributionScheduleIdentity
+
+structure Regulation35LegalAidContributionSourceEvidence where
+  caseIdentity : Nat
+  applicantIdentity : Nat
+  contributionScheduleIdentity : Nat
+  contributionScheduleIdentityInManual : Nat
+  manualInstrumentIdentity : Nat
+  manualInstrumentIdentityInRecord : Nat
+  contributionAmount : Nat
+  contributionAmountInManual : Nat
+  sourceLocatorRecorded : Prop
+  sourceOriginRecorded : Prop
+  authenticityAssessmentRecorded : Prop
+  effectiveForContributionPeriod : Prop
+
+def Regulation35LegalAidContributionSourceEvidenceLinked
+    (join : Regulation35LegalAidContributionJoin)
+    (source : Regulation35LegalAidContributionSourceEvidence) : Prop :=
+  Regulation35LegalAidContributionJoinCompliant join ∧
+  0 < source.caseIdentity ∧
+  source.caseIdentity = join.contributionEvent.caseIdentity ∧
+  0 < source.applicantIdentity ∧
+  source.applicantIdentity = join.contributionEvent.applicantIdentity ∧
+  0 < source.contributionScheduleIdentity ∧
+  source.contributionScheduleIdentity =
+    join.contributionEvent.contributionScheduleIdentity.getD 0 ∧
+  source.contributionScheduleIdentity =
+    source.contributionScheduleIdentityInManual ∧
+  0 < source.manualInstrumentIdentity ∧
+  source.manualInstrumentIdentity = source.manualInstrumentIdentityInRecord ∧
+  0 < source.contributionAmount ∧
+  source.contributionAmount = join.contributionEvent.manualContributionAmount ∧
+  source.contributionAmount = source.contributionAmountInManual ∧
+  source.sourceLocatorRecorded ∧
+  source.sourceOriginRecorded ∧
+  source.authenticityAssessmentRecorded ∧
+  source.effectiveForContributionPeriod
+
 /-- General policy under Legal Aid Regulation 2, which remains
 relevant to the Regulation 35 incorporation where the DVA proceeding is a
 civil matter. The child-resident route is distinct from the ordinary
