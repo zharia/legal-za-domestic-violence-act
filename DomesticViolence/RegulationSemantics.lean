@@ -4145,6 +4145,7 @@ requires a register entry for notices, outcomes and related court orders;
 the same notice and outcome must be captured in the systems specified by
 subregulation (3). -/
 structure Regulation33RecordIdentityLink where
+  registerIdentity : Nat
   matterIdentity : Nat
   matterIdentityInNotice : Nat
   matterIdentityInOutcome : Nat
@@ -4163,6 +4164,7 @@ structure Regulation33RecordIdentityLink where
   registerMaintainerIdentity : Nat
 
 def Regulation33RecordIdentityLinked (i : Regulation33RecordIdentityLink) : Prop :=
+  0 < i.registerIdentity ∧
   0 < i.matterIdentity ∧
   0 < i.noticeIdentity ∧
   0 < i.outcomeIdentity ∧
@@ -4217,15 +4219,18 @@ def Regulation33Compliant (r : Regulation33AppealReviewRegister) : Prop :=
 entry must satisfy Regulation 33, all entries must belong to the same
 clerk-maintained register, and notice identities must be unique. -/
 structure Regulation33RegisterCollection where
+  registerIdentity : Nat
   entries : List Regulation33AppealReviewRegister
   clerkIdentity : Nat
 
 def Regulation33RegisterCollectionCompliant
     (register : Regulation33RegisterCollection) : Prop :=
+  0 < register.registerIdentity ∧
   0 < register.clerkIdentity ∧
   register.entries ≠ [] ∧
   (∀ entry, entry ∈ register.entries →
     (Regulation33Compliant entry ∧
+     entry.identity.registerIdentity = register.registerIdentity ∧
      entry.identity.clerkIdentity = register.clerkIdentity)) ∧
   List.Nodup
     (register.entries.map fun entry => entry.identity.noticeIdentity)
@@ -4235,6 +4240,8 @@ def Regulation33RegisterCollectionCompliant
 ICMS and repository records. Related court-order evidence is conditional:
 an absent related order is represented as none, not a fabricated record. -/
 structure Regulation33RegisterSourceEvidence where
+  registerIdentity : Nat
+  registerIdentityInRecord : Nat
   noticeDocumentIdentity : Nat
   noticeDocumentIdentityInRegister : Nat
   noticeArtifactIdentity : Nat
@@ -4291,6 +4298,9 @@ def Regulation33RegisterSourceEvidenceLinked
     (register : Regulation33AppealReviewRegister)
     (source : Regulation33RegisterSourceEvidence) : Prop :=
   Regulation33Compliant register ∧
+  0 < source.registerIdentity ∧
+  source.registerIdentity = register.identity.registerIdentity ∧
+  source.registerIdentity = source.registerIdentityInRecord ∧
   0 < source.noticeDocumentIdentity ∧
   source.noticeDocumentIdentity = source.noticeDocumentIdentityInRegister ∧
   0 < source.noticeArtifactIdentity ∧
