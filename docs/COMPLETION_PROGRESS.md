@@ -9341,3 +9341,8 @@ The typed `Regulation28Form36Content` now carries the calendar day of the hearin
 ### Regulation 28 clerk identity refinement — exact-head verification
 
 The integrated clerk-identity join and its regressions passed the full verification pipeline at code head `d502536f0942de780b7f59fa06f694e983ce6cf6`, Actions run [52124058843](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52124058843). The Lean build, proof-hole scan and executable model inventory all passed. Earlier failed runs `52123284511` and `52123366609` exposed, respectively, incomplete fixture population and a regression aimed at the identity-link record rather than the integrated notice object; the corrected tests now exercise the intended predicate. Those failures remain in Actions history.
+
+
+### Regulation 28 prosecutor-docket destination identity — 27 December 2026
+
+The Regulation 28 integrated identity link now carries a positive identity for the prosecutor's docket and a separate docket identity in the filing record. The core identity predicate requires these values to agree. The source-evidence predicate independently joins the docket identity in the filing evidence to both the integrated identity and the filing-record reference. Added negative regressions for a missing docket identity, a mismatched docket identity in the integrated filing-record join, and a source/record pair that consistently names a different docket from the one already established by the integrated notice. The existing positive source fixture identifies one prosecutor docket throughout. This formalises the destination of the Regulation 28(2)(a) filing obligation; it does not establish that the prosecutor personally read or acted on the filed copy. Exact-head CI pending.
