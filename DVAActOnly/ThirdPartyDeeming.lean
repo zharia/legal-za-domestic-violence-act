@@ -32,11 +32,17 @@ def DVASection1ThirdPartyDeemingQualifies
     f.actorFacts.usedByRespondent ∧
     DVASection1ThirdPartyActorQualifies f.actorFacts
 
-/-- The statutory consequence in s 1(2)(c): the respondent is regarded as
-having personally committed the same act attributed to the qualifying actor. -/
+/-- The statutory consequence in s 1(2)(c) is a distinct attribution
+proposition, not merely the actor's underlying conduct predicate. -/
+inductive DVASection1RespondentPersonalAttribution
+    (f : DVASection1ThirdPartyDeemingFacts) : Prop
+  | bySection1Subsection2ParagraphC
+      (h : DVASection1ThirdPartyDeemingQualifies f) :
+      DVASection1RespondentPersonalAttribution f
+
 def DVASection1RespondentPersonallyDeemedToHaveCommitted
     (f : DVASection1ThirdPartyDeemingFacts) : Prop :=
-  DVASection1ThirdPartyDeemingQualifies f
+  DVASection1RespondentPersonalAttribution f
 
 theorem dva_s1_2_c_deeming_requires_respondent_identity
     (f : DVASection1ThirdPartyDeemingFacts)
@@ -60,7 +66,7 @@ theorem dva_s1_2_c_deeming_yields_personal_attribution
     (f : DVASection1ThirdPartyDeemingFacts)
     (h : DVASection1ThirdPartyDeemingQualifies f) :
     DVASection1RespondentPersonallyDeemedToHaveCommitted f :=
-  h
+  .bySection1Subsection2ParagraphC h
 
 private def s12cActorEvidence (complainant actor : Nat) :
     DVASection1DomesticRelationshipEvidence :=
