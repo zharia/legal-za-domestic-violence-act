@@ -91,12 +91,22 @@ structure DVASection1EmotionalAbuseFacts where
 
 def DVASection1EmotionalAbuseQualifies
     (f : DVASection1EmotionalAbuseFacts) : Prop :=
-  f.causesMentalOrPsychologicalHarm ∧
-    (match f.illustrativeEvidence with
-     | none => True
-     | some illustration =>
-        DVASection1EmotionalAbuseIllustrationQualifies
-          f.complainantIdentity illustration)
+  f.causesMentalOrPsychologicalHarm
+
+/-- Optional illustration data is checked for identity/qualifier consistency,
+but it is not a substantive gateway to the DVA definition. -/
+def DVASection1EmotionalAbuseIllustrationConsistent
+    (f : DVASection1EmotionalAbuseFacts) : Prop :=
+  match f.illustrativeEvidence with
+  | none => True
+  | some illustration =>
+      DVASection1EmotionalAbuseIllustrationQualifies
+        f.complainantIdentity illustration
+
+def DVASection1EmotionalAbuseEvidenceWellFormed
+    (f : DVASection1EmotionalAbuseFacts) : Prop :=
+  DVASection1EmotionalAbuseQualifies f ∧
+    DVASection1EmotionalAbuseIllustrationConsistent f
 
 def DVASection1EmotionalAbuseFacts.form
     (_facts : DVASection1EmotionalAbuseFacts) :
@@ -164,13 +174,13 @@ example : DVASection1EmotionalAbuseQualifies
   simp [DVASection1EmotionalAbuseQualifies,
     DVASection1EmotionalAbuseIllustrationQualifies]
 
-example : ¬ DVASection1EmotionalAbuseQualifies
+example : ¬ DVASection1EmotionalAbuseIllustrationConsistent
     { complainantIdentity := 1
       conductKind := .humiliating
       causesMentalOrPsychologicalHarm := True
       illustrativeEvidence := some
         (.insultsRidiculeOrNameCalling 2 True) } := by
-  simp [DVASection1EmotionalAbuseQualifies,
+  simp [DVASection1EmotionalAbuseIllustrationConsistent,
     DVASection1EmotionalAbuseIllustrationQualifies]
 
 
