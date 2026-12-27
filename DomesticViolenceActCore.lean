@@ -2,6 +2,7 @@ import DVAActOnly.Preamble
 import DVAActOnly.Offences
 import DVAActOnly.ReportingProtection
 import DVAActOnly.Relationships
+import DVAActOnly.DomesticViolenceForms
 import DVAActOnly.AmendmentChronology
 import DVAActOnly.Schedule
 import DVAActOnly.Coverage
@@ -60,6 +61,14 @@ theorem act_only_core_s17_1_paragraph_inventory :
 theorem act_only_core_reporting_liability_inventory :
     dvaReportingLiabilityKinds.length = 3 :=
   dva_reporting_immunity_covers_three_liability_kinds
+
+theorem act_only_core_s1_domestic_violence_form_inventory :
+    dvaSection1DomesticViolenceForms.length = 16 :=
+  dva_s1_domestic_violence_has_sixteen_forms
+
+theorem act_only_core_s1_physical_abuse_mechanism_inventory :
+    dvaSection1PhysicalAbuseMechanisms.length = 9 :=
+  dva_s1_physical_abuse_has_nine_mechanisms
 
 theorem act_only_core_s1_domestic_relationship_route_inventory :
     dvaSection1DomesticRelationshipRoutes.length = 6 :=
