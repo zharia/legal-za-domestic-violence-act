@@ -25272,6 +25272,7 @@ def regulation35ChildMeansTestDecisionOwnMeans :
     parentOrGuardianCanAffordRepresentation := False
     parentOrGuardianFailsRefusesOrNeglects := False
     legalAidMayBeProvidedUnderRegulation22_4c := False
+    legalAidGrantedUnderRegulation22_4c := False
     recoveryProceedingsInstituted := False
     recoveryProceedingIdentity := none }
 
@@ -25311,7 +25312,8 @@ def regulation35ChildMeansTestDecisionGuardianFails :
     parentOrGuardianExceedsMeansTest := True
     parentOrGuardianCanAffordRepresentation := True
     parentOrGuardianFailsRefusesOrNeglects := True
-    legalAidMayBeProvidedUnderRegulation22_4c := True }
+    legalAidMayBeProvidedUnderRegulation22_4c := True
+    legalAidGrantedUnderRegulation22_4c := True }
 
 def regulation35ChildMeansTestDecisionGuardianRecovery :
     Regulation35ChildMeansTestDecision :=
@@ -25647,6 +25649,25 @@ example : ¬ Regulation35ChildMeansTestDecisionCompliant
     { regulation35ChildMeansTestDecisionGuardianFails with
       parentOrGuardianCanAffordRepresentation := False } := by
   simp [Regulation35ChildMeansTestDecisionCompliant,
+    regulation35ChildMeansTestDecisionGuardianFails,
+    regulation35ChildMeansTestDecisionGuardianMeans]
+
+/-- The statutory permission to provide aid under Regulation
+22(4)(c) is not a duty to grant it. A considered refusal remains valid. -/
+example : Regulation35ChildMeansTestDecisionCompliant
+    { regulation35ChildMeansTestDecisionGuardianFails with
+      legalAidGrantedUnderRegulation22_4c := False } := by
+  simp [Regulation35ChildMeansTestDecisionCompliant,
+    regulation35ChildMeansTestDecisionGuardianFails,
+    regulation35ChildMeansTestDecisionGuardianMeans]
+
+/-- Recovery cannot be instituted for costs of aid that was not granted
+under the Regulation 22(4)(c) route. -/
+example : ¬ Regulation35ChildMeansTestDecisionCompliant
+    { regulation35ChildMeansTestDecisionGuardianRecovery with
+      legalAidGrantedUnderRegulation22_4c := False } := by
+  simp [Regulation35ChildMeansTestDecisionCompliant,
+    regulation35ChildMeansTestDecisionGuardianRecovery,
     regulation35ChildMeansTestDecisionGuardianFails,
     regulation35ChildMeansTestDecisionGuardianMeans]
 
