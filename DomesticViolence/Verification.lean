@@ -23560,6 +23560,7 @@ def regulation35ComplainantPerson : Regulation35PersonScope :=
     isPersonWithDisability := False
     isOlderPerson := False
     isChild := False
+    personOver60 := False
     legalAidRegulations2017Apply := True }
 
 def regulation35ChildWithDisabilityPerson : Regulation35PersonScope :=
@@ -23569,11 +23570,22 @@ def regulation35ChildWithDisabilityPerson : Regulation35PersonScope :=
     isPersonWithDisability := True
     isOlderPerson := False
     isChild := True
+    personOver60 := False
     legalAidRegulations2017Apply := True }
+
+def regulation35Over60ComplainantPerson : Regulation35PersonScope :=
+  { regulation35ComplainantPerson with
+    personOver60 := True
+    isOlderPerson := False }
 
 def regulation35ValidCaseScope : Regulation35CaseScope :=
   { caseIdentity := 3500
     persons := [regulation35ComplainantPerson,
+      regulation35ChildWithDisabilityPerson] }
+
+def regulation35Over60CaseScope : Regulation35CaseScope :=
+  { regulation35ValidCaseScope with
+    persons := [regulation35Over60ComplainantPerson,
       regulation35ChildWithDisabilityPerson] }
 
 example : Regulation35CaseScopeCompliant regulation35ValidCaseScope := by
@@ -23657,6 +23669,7 @@ def regulation35HearingApplicationByOlderApplicant :
 def regulation35HearingApplicationByDisabledApplicant :
     Regulation35LegalAidApplication :=
   { regulation35HearingApplicationByRepresentedOpposingParty with
+    applicantIdentity := 3502
     opposingPartyRepresentedByPractitionerOrIsPractitioner := False
     applicantDisabled := True }
 
