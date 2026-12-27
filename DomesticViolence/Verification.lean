@@ -19920,7 +19920,11 @@ example :
 example :
     Regulation25Compliant
       { form33Content := {
-          identifiesCourtDistrict := True
+          applicantIdentity := 100
+          respondentIdentity := 101
+          applicantIdentity := 100
+    respondentIdentity := 101
+    identifiesCourtDistrict := True
           identifiesCourtSittingPlace := True
           recordsApplicationNumber := True
           identifiesApplicant := True
@@ -39473,7 +39477,11 @@ example : ¬ Regulation24AlternativeServiceJoinCompliant
 /-! ## Regulation 25 Form 33 warrant, same-day capture and police delivery -/
 
 def regulation25ValidForm33Content : Regulation25Form33Content :=
-  { identifiesCourtDistrict := True
+  { applicantIdentity := 100
+          respondentIdentity := 101
+          applicantIdentity := 100
+    respondentIdentity := 101
+    identifiesCourtDistrict := True
     identifiesCourtSittingPlace := True
     recordsApplicationNumber := True
     identifiesApplicant := True
@@ -39726,6 +39734,16 @@ warrant that omits the breach condition is not a complete prescribed form. -/
 example : ¬ Regulation25Form33ContentComplete
     { regulation25ValidForm33Content with
       statesExecutionSuspendedUntilBreach := False } := by
+  simp [Regulation25Form33ContentComplete, regulation25ValidForm33Content]
+
+/-- Form 33 cannot carry an unbound applicant identity. -/
+example : ¬ Regulation25Form33ContentComplete
+    { regulation25ValidForm33Content with applicantIdentity := 0 } := by
+  simp [Regulation25Form33ContentComplete, regulation25ValidForm33Content]
+
+/-- Form 33 cannot carry an unbound respondent identity. -/
+example : ¬ Regulation25Form33ContentComplete
+    { regulation25ValidForm33Content with respondentIdentity := 0 } := by
   simp [Regulation25Form33ContentComplete, regulation25ValidForm33Content]
 
 /-- Form 33's applicant identifier must contain an identity number or
