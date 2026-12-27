@@ -3299,8 +3299,10 @@ structure Regulation28NoticeSourceEvidence where
   duplicateNoticeArtifactIdentity : Nat
   duplicateNoticeArtifactIdentityInCourtRecord : Nat
   handingCertificateDocumentIdentity : Nat
+  handingCertificateDocumentIdentityInNotice : Nat
   handingCertificateArtifactIdentity : Nat
   explanationCertificateDocumentIdentity : Nat
+  explanationCertificateDocumentIdentityInNotice : Nat
   explanationCertificateArtifactIdentity : Nat
   noticeIdentity : Nat
   noticeIdentityInICMS : Nat
@@ -3370,8 +3372,16 @@ def Regulation28NoticeSourceEvidenceLinked
   source.duplicateNoticeArtifactIdentity =
     source.duplicateNoticeArtifactIdentityInCourtRecord ∧
   0 < source.handingCertificateDocumentIdentity ∧
+  source.handingCertificateDocumentIdentity =
+    source.handingCertificateDocumentIdentityInNotice ∧
+  source.handingCertificateDocumentIdentityInNotice =
+    source.noticeDocumentIdentity ∧
   0 < source.handingCertificateArtifactIdentity ∧
   0 < source.explanationCertificateDocumentIdentity ∧
+  source.explanationCertificateDocumentIdentity =
+    source.explanationCertificateDocumentIdentityInNotice ∧
+  source.explanationCertificateDocumentIdentityInNotice =
+    source.noticeDocumentIdentity ∧
   0 < source.explanationCertificateArtifactIdentity ∧
   0 < source.noticeIdentity ∧
   source.noticeIdentity = join.identity.noticeIdentity ∧
