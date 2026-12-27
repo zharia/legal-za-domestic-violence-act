@@ -2,36 +2,34 @@
 
 ## Binding project boundary
 
-This project formalises **only the South African Domestic Violence Act 116 of 1998 and provisions of amending Acts that amend Act 116**. Nothing outside that enacted corpus is to be formalised, imported as a substantive dependency, counted as progress or treated as an active work item. This excludes all other statutes, regulations, prescribed forms, directives, National Instructions, Legal Aid rules/manuals, case law, policies, administrative instruments and inferred obligations. A DVA cross-reference to an external source may remain only as a literal, uninterpreted qualification where necessary. The controlling mandate is `docs/DVA_SCOPE_MANDATE.md` and `AGENTS.md`.
+Formalise **only the South African Domestic Violence Act 116 of 1998 and provisions of amending Acts that amend Act 116**. No other statute, regulation, form, directive, National Instruction, case law, policy, administrative instrument, external legal doctrine or inferred obligation is in scope. A DVA cross-reference to an external source may be retained only as an uninterpreted qualification. The controlling mandate is `docs/DVA_SCOPE_MANDATE.md` and `AGENTS.md`.
 
-## Active build boundary
+## Active build and workflow
 
-- Active Lake libraries: `DVAActOnly` and `DomesticViolenceActCore`.
-- The legacy `DomesticViolence` library is excluded from the active Lake build and is not the DVA completion denominator.
-- The Act-only core imports top-level `DVAActOnly.*` modules only.
-- Continue directly on `main`; do not create branches or PRs without explicit authorisation.
+- Work directly on `main`; no branches or PRs without explicit authorisation.
+- The active completion denominator is the DVA-only core, not the legacy aggregate or external-instrument libraries.
+- Every new formalisation must be grounded in an exact DVA provision or amendment provision.
+- A green CI result for legacy/out-of-scope material does not count as DVA completion.
+- Continue documenting enacted hierarchy, source wording, semantic decomposition, Lean tests, exact-head CI and unresolved statutory ambiguity.
 
-## Latest substantive DVA work
+## Latest accepted DVA formalisation
 
-- **Section 1:** child/disability definitions; functionary classes and both s 2A(1) designation routes; six domestic-relationship routes; related-person routes; 16-form domestic-violence inventory; detailed physical-abuse predicate; four-route economic-abuse predicate with resource/property/coercion inventories; sexual-abuse predicate with all four DVA effect routes and external-offence independence.
-- **Sections 2A/2B:** same-reporter functionary/residual-adult logic; section 1 protected-person evidence; prescribed recipients and reporting procedure; delay and risk-assessment duties; good-faith immunity and confidentiality with the interests-of-justice exception.
-- **Sections 5A/5B:** subpoena/warning gateways; four witness failure routes; provider response deadlines/extensions, affidavit, removal-order and 48-hour respondent-notification predicates.
-- **Section 17:** date-free text-versioned s 17(1)(d); all four s 17(1) offence classes and penalty profiles; s 17(2)→s 5A(3); s 17(3)→four s 5B(11) predicates with actor identity and actor-specific penalty; s 17(4)→s 2B(4).
-- **Section 18B:** five issuing Director-General classes, seven Cabinet consultation portfolios, three additional consultation offices, eight minimum directive topics, disciplinary coverage for functionaries/other persons, Gazette publication and Parliament-before-effect. The contents of actual directives and National Instructions are not modelled.
+Section 1 work now includes integrated Act-only models for the domestic-violence form inventory and detailed constituent predicates, including physical, economic, sexual, emotional/verbal/psychological, intimidation, harassment, sexual harassment, related-person abuse, spiritual abuse, damage to property, elder abuse, coercive behaviour, controlling behaviour, child exposure, unauthorised entry and residual paragraph (j). The exact acceptance status for each is recorded in `docs/TRACEABILITY.md` and `docs/COMPLETION_PROGRESS.md`; do not infer acceptance merely from the presence of a module.
 
-The 16-form inventory is not semantic completion of all forms. Physical abuse, economic abuse and sexual abuse are the three detailed constituent predicates; the remaining 13 form-specific predicates remain outstanding.
+Coercive behaviour is represented by its two enacted alternatives: compelled abstention from something the complainant has a lawful right to do, OR compelled action the complainant has a lawful right to abstain from doing. The common compulsion/force condition and the two distinct lawful-right conditions are preserved. Exact-head full CI [52174227555](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52174227555) passed at `766894e8e3cc51a5f287f56c7fefd9eb521f7f24`, including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable inventory.
 
-## Verification
+## Current active work
 
-- Exact-head full CI passed for the DVA-only core and relationship/functionary work at [52163060055](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52163060055), code head `efdfd761702f28da648e64bd347732dd557036d7`.
-- Exact-head full CI passed for the initial violence-form inventory and physical-abuse module at [52163255021](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52163255021), code head `8bb07117544c6395afee272d474526d639649643`.
-- Exact-head full CI passed for the integrated section 1 economic-abuse, sections 2A/2B and 18B work at [52164865994](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52164865994), code head `1a4d2b618bffed7dc7725abb150aeec3a2ad2b27`, including full Lean build and executable inventory.
-- Exact-head full CI passed for section 1 sexual abuse at [52165245832](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52165245832), code head `9c53b7edbec06c5fbd31f8d7be0c8535325769ca`, including full Lean build and executable inventory.
-- The latest integrated s 2A procedure/protection and s 18B inventory changes are not yet accepted as a combined head. Exact-head run [52164359991](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52164359991) is queued at `e292fbade1d91ced75b6efe06b046304df8ffcee`. Do not claim latest-head success until full CI passes.
+The current follow-on is respondent/third-party actor attribution under the DVA's own section 1 definitions and related section 1(2) composition. Latest run [52174432069](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52174432069) exposed executable-inventory failures in dependent modules after the actor-definition refinement; the Lean module build itself completed. Follow-up changes are being verified at the current head. Do not mark this tranche accepted until the exact-head full CI, including executable inventory, passes.
 
-## Next execution target
+After that tranche, continue the remaining DVA-only section 1 definition/umbrella integration gaps, then audit all DVA sections and amendment effects. Keep unresolved textual or syntactic ambiguities explicit and parameterised; do not resolve them by importing external law.
 
-Continue section 1 constituent domestic-violence definitions, next emotional/verbal/psychological abuse, then the remaining form-specific predicates. Preserve all eight listed examples and their subconditions; the word 'including' means the examples are not exhaustive. The DVA expressly says sexual-abuse qualification is independent of whether conduct constitutes a sexual offence under the referenced external Act; keep that external Act uninterpreted and out of scope. Preserve every statutory qualifier and actor/recipient identity link. Do not use an opaque umbrella Boolean to mark a constituent form complete. Continue the remaining DVA sections and amendment-version traceability using only Act 116 and its amending Acts.
+## Verification discipline
+
+- Record the exact commit SHA and workflow run for every accepted increment.
+- Distinguish source-text collation, B1 hierarchy, semantic formalisation, integration, executable inventory and independent legal interpretation; one does not imply another.
+- No proof holes, admitted axioms or placeholder predicates may be used to claim completion.
+- Keep the README, traceability, completion progress and this handoff aligned with the latest accepted code head.
 
 ---
 
