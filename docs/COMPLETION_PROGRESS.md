@@ -9013,3 +9013,10 @@ Positive fixture updated; negative regressions reject a mismatched ICMS artifact
 ### Regulation 29 ICMS capture artifact provenance — 27 December 2026
 
 Added a positive ICMS capture artifact identity and a separately recorded artifact identity in the capture record to `Regulation29NotificationSourceEvidence`. The source-evidence predicate now requires both identities to be positive and equal, alongside the existing capture record identity, Form 37/final-order provenance, separate station-commander and National Commissioner notifications and returns, service-before-capture chronology, and the 24-hour notification bound. Added a negative regression for a capture-record/artifact mismatch. Exact-head CI pending.
+
+
+### Regulation 30 forwarded-copy origin — 27 December 2026
+
+The Form 38 source packet now explicitly records the document identity from which the copy forwarded to the other party was produced. The linked predicate requires that origin identity to equal the Form 38 document identity filed with the clerk, while retaining a separate forwarded-copy artifact identity and its forwarding-record match. This closes a provenance ambiguity: the copy must be the same application, not merely a packet carrying the same case, application and other-party identifiers.
+
+Added a positive fixture and a negative regression rejecting a forwarded copy attributed to a different Form 38 document. Exact-head CI pending.
