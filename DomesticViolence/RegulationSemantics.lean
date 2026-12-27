@@ -4996,11 +4996,10 @@ def Regulation35PartialLegalAidAssessmentLinked
   assessment.caseIdentity = application.caseIdentity ∧
   assessment.applicantIdentity = application.applicantIdentity
 
-/-- Legal Aid Regulation 32 governs contributions following a
-partial-subsidy grant under Regulation 31. Contributions are paid monthly
-in advance under the Manual schedule and continue until cost recovery is
-complete, the criminal trial ceases, the accused is convicted and sentenced
-to direct imprisonment, or the civil matter is finalised. -/
+/-- Legal Aid Regulation 31(1) confines partial legal aid to criminal
+matters. Regulation 32 contributions are paid monthly in advance under the
+Manual schedule until cost recovery is complete, the criminal trial ceases,
+or the accused is convicted and sentenced to direct imprisonment. -/
 structure Regulation35LegalAidContributionEvent where
   caseIdentity : Nat
   applicantIdentity : Nat
@@ -5010,12 +5009,10 @@ structure Regulation35LegalAidContributionEvent where
   contributionScheduleIdentity : Option Nat
   manualContributionAmount : Nat
   monthlyContributionsPaidInAdvance : Prop
-  matterIsCivil : Prop
   matterIsCriminal : Prop
   costRecoveryPaidInFull : Prop
   criminalTrialCeased : Prop
   accusedConvictedAndDirectlyImprisoned : Prop
-  civilMatterFinalised : Prop
   contributionsStopped : Prop
   circumstancesChanged : Prop
   contributionAmountAmended : Prop
@@ -5030,25 +5027,22 @@ def Regulation35LegalAidContributionEventCompliant
   0 < event.applicantIdentity ∧
   0 < event.contributionPeriodIdentity ∧
   (event.partialAidGranted →
-    (event.contributionScheduleIdentity.isSome ∧
+    (event.matterIsCriminal ∧
+     event.contributionScheduleIdentity.isSome ∧
      0 < event.manualContributionAmount ∧
      event.monthlyContributionsPaidInAdvance)) ∧
   (event.criminalTrialCeased →
     event.matterIsCriminal) ∧
   (event.accusedConvictedAndDirectlyImprisoned →
     event.matterIsCriminal) ∧
-  (event.civilMatterFinalised →
-    event.matterIsCivil) ∧
   ((event.costRecoveryPaidInFull ∨
     event.criminalTrialCeased ∨
-    event.accusedConvictedAndDirectlyImprisoned ∨
-    event.civilMatterFinalised) →
+    event.accusedConvictedAndDirectlyImprisoned) →
     event.contributionsStopped) ∧
   (event.contributionsStopped →
     (event.costRecoveryPaidInFull ∨
      event.criminalTrialCeased ∨
-     event.accusedConvictedAndDirectlyImprisoned ∨
-     event.civilMatterFinalised)) ∧
+     event.accusedConvictedAndDirectlyImprisoned)) ∧
   (event.contributionAmountAmended →
     (event.circumstancesChanged ∧
      ∃ amount, event.amendedContributionAmount = some amount ∧
