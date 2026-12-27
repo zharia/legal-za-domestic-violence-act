@@ -13,6 +13,7 @@ import DVAActOnly.ElectronicIdentityNumber
 import DVAActOnly.ElectronicNetwork
 import DVAActOnly.ElectronicService
 import DVAActOnly.ElectronicServiceProvider
+import DVAActOnly.EmergencyMonetaryRelief
 import DVAActOnly.DomesticViolenceForms
 import DVAActOnly.EconomicAbuse
 import DVAActOnly.SexualAbuse
@@ -127,6 +128,11 @@ theorem act_only_core_s1_2_b_concurrent_application
 theorem act_only_core_s1_electronic_communication_representation_inventory :
     dvaSection1ElectronicRepresentationExamples.length = 13 :=
   dva_s1_electronic_communication_has_thirteen_explicit_or_open_forms
+
+theorem act_only_core_s1_emergency_compensation_categories :
+    (dvaSection1EmergencyCompensationCategories.filter
+      (fun c => c != .otherMonetaryLoss)).length = 7 :=
+  dva_s1_emergency_compensation_has_seven_named_categories
 
 theorem act_only_core_s1_electronic_service_provider_requires_DVA_service
     (f : DVASection1ElectronicCommunicationsServiceProviderFacts)
