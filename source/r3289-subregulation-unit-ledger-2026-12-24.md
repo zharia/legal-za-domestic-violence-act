@@ -617,3 +617,8 @@ The Regulation 26 source packet now records source-origin evidence separately fo
 ### Provenance precision correction — Regulation 26 and Regulation 27
 
 The artifact-level refinements were reviewed for accidental assumptions about digital packaging. Regulation 26 now distinguishes operation records and their artifact references without requiring a unique binary artifact for every destination; the same warrant artifact may be reused across destination operations. Regulation 27 requires distinct legal document identities for affidavit, protection order, warrant and police receipt, but permits multiple documents to share a digital container. This replaces the earlier over-broad pairwise artifact-identity conditions.
+
+
+### Exact-head verification — Regulation 26/27 provenance precision
+
+Regulation 26's distinct operation records, artifact/record matching, separate relevant-information source-origin assertion and permitted reuse of a common warrant artifact passed at `ce9c511a677c613d73bd666f99cfe72d460ea34d` (run 52053878021); the relevant-information source-origin predicate/fixture also passed at `0253163914a659a41405ea9e9dc6e0e29126766a` (run 52053596277). Regulation 27's distinct legal-document identities with shared digital packaging permitted passed at `cbb6b3b7a40de4d8041c01e95a013a55b3fc8a85` (run 52054009777). All runs include the executable model inventory.
