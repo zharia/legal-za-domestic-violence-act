@@ -97,3 +97,20 @@ The model records the statutory route and evidence relationships. It does not de
 The semantics, source-fixture and regression changes are committed directly to `main`. The initial semantics-only iteration contained an incomplete forward reference and failed; that was corrected by passing the actual general-policy, schedule and schedule-source records into the linked predicate. A subsequent fixture build exposed newly required source-evidence fields; the fixture was completed. The first child-route model also reused the ordinary threshold-passing predicate, which would have excluded Regulation 22(4)(c); this was corrected by separating evidence identity from the threshold outcome and adding an explicit result tied to the assessment values.
 
 Exact-head full CI, including patch checks, proof-hole scan, pinned Lean build and executable model inventory, remains the acceptance gate. No completion is claimed until the latest combined head passes.
+
+
+## Further evidence-link refinement — 27 December 2026
+
+The child-specific assessment link also preserves the Regulation 27(6) property-residence exception provenance. If the child means assessment relies on a non-resident property-owner exception, it must identify the Legal Aid South Africa decision, source locator, origin and authenticity assessment.
+
+The parent/guardian routes now identify a source-backed parent/guardian relationship record. The income and asset calculation artefacts each identify the same means-subject identity. This prevents the record from naming a guardian as the person whose means are considered while attaching income or asset calculations belonging to the child or another person. A regression rejects that substitution and another rejects a missing relationship-evidence identity.
+
+The means-test outcome remains tied to the actual assessment values. The Regulation 22(4)(c) route cannot be marked as a means-test pass while the linked assessment exceeds the applicable threshold. These are evidence/identity controls; they do not decide whether a contested factual assertion of assistance, affordability or refusal is true.
+
+## Verification corrections retained
+
+The first semantics draft used temporary placeholder names in the child-assessment link; the build exposed them and they were replaced with explicit policy, schedule and schedule-source parameters. The next verification attempt exposed the new Regulation 22(4)/23(5) source fields missing from the existing imported-source fixture; those fields and their page locators were added. Reusing the ordinary threshold-passing predicate for the parent-exceeds-means route was then identified as logically over-restrictive and replaced with a distinct assessment-evidence link plus a threshold outcome tied to the numeric record.
+
+The first integrated proofs also failed because the simplifier did not unfold the child consultation application to its underlying initial-consultation record. The fixture proofs now unfold both records. This correction is committed in `6db023dbcd01429cd09b271add9f46d69680b3cb`. The final identity/provenance extension is in `a6b3231d0471d5e4c74d93553515cf3521632730` and its negative regressions in `7093d5c9945b2cc59ec2da1bf9348881a9d7cd9e`.
+
+Exact-head full CI for the combined current head remains pending; the inventory is not treated as accepted merely because the Lean build succeeds.
