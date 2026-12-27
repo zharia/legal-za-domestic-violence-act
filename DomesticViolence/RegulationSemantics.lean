@@ -5695,6 +5695,7 @@ structure Regulation29RecipientService where
   notificationDocumentIdentity : Nat
   notificationArtifactIdentity : Nat
   returnRecordIdentity : Nat
+  returnServiceTimeMinutes : Nat
   serviceMode : RegulationServiceMode
   effectedByClerkOfCourt : Prop
   certifiedCopyHandedIfInPerson : Prop
@@ -5708,6 +5709,7 @@ def Regulation29RecipientServiceCompliant
   0 < s.notificationDocumentIdentity ∧
   0 < s.notificationArtifactIdentity ∧
   0 < s.returnRecordIdentity ∧
+  s.returnServiceTimeMinutes = s.serviceTimeMinutes ∧
   s.effectedByClerkOfCourt ∧
   (s.serviceMode = .inPerson → s.certifiedCopyHandedIfInPerson) ∧
   s.returnOfService.serviceOccurred ∧
