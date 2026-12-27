@@ -5,13 +5,13 @@ import DVAActOnly.DomesticViolenceForms
 namespace DomesticViolenceAct
 
 /-!
-# DVA section 1: exposing a child to domestic violence
+# DVA section 1(1): expose a child to domestic violence
 
-This module formalises the DVA definition inserted by Act 14 of 2021,
-section 2. The child's age threshold is taken from the DVA's own section 1
-definition. The underlying domestic-violence event remains a DVA-internal
-qualification input pending complete umbrella composition; no external
-definition is imported.
+The DVA definition requires intentional causation of a child to see OR hear
+domestic violence, OR to experience its effects. The age threshold comes
+solely from the DVA's own definition of "child". The evidence record binds
+the same child and underlying DVA event to the intentional exposure. No
+external child-protection rule is imported.
 -/
 
 inductive DVASection1ChildExposureMode
@@ -31,9 +31,16 @@ theorem dva_s1_child_exposure_has_three_modes :
 structure DVASection1UnderlyingDomesticViolenceEvent where
   eventIdentity : Nat
   respondentIdentity : Nat
+  actorIdentity : Nat
   complainantIdentity : Nat
   form : DVASection1DomesticViolenceForm
   qualifiesAsDomesticViolenceUnderDVA : Prop
+
+structure DVASection1ChildExposureEvidence where
+  childIdentity : Nat
+  underlyingDomesticViolenceEventIdentity : Nat
+  mode : DVASection1ChildExposureMode
+  intentionallyCaused : Prop
 
 structure DVASection1ChildExposureFacts where
   respondentIdentity : Nat
@@ -43,12 +50,12 @@ structure DVASection1ChildExposureFacts where
   childIdentity : Nat
   childAgeInYears : Nat
   underlyingDomesticViolenceEvent : DVASection1UnderlyingDomesticViolenceEvent
-  intentionallyCausedChildExposure : Prop
-  exposureModes : List DVASection1ChildExposureMode
+  exposureEvidence : DVASection1ChildExposureEvidence
 
 def DVASection1ChildExposureUnderlyingEventLinked
     (f : DVASection1ChildExposureFacts) : Prop :=
   f.underlyingDomesticViolenceEvent.respondentIdentity = f.respondentIdentity ∧
+    f.underlyingDomesticViolenceEvent.actorIdentity = f.actorIdentity ∧
     f.underlyingDomesticViolenceEvent.complainantIdentity = f.complainantIdentity ∧
     f.underlyingDomesticViolenceEvent.qualifiesAsDomesticViolenceUnderDVA
 
@@ -58,15 +65,17 @@ def DVASection1ChildExposureQualifies
       f.respondentIdentity f.complainantIdentity f.actorIdentity f.actorAttribution ∧
     DVASection1Child f.childAgeInYears ∧
     DVASection1ChildExposureUnderlyingEventLinked f ∧
-    f.intentionallyCausedChildExposure ∧
-    ¬ f.exposureModes.isEmpty
+    f.exposureEvidence.childIdentity = f.childIdentity ∧
+    f.exposureEvidence.underlyingDomesticViolenceEventIdentity =
+      f.underlyingDomesticViolenceEvent.eventIdentity ∧
+    f.exposureEvidence.intentionallyCaused
 
 def DVASection1ChildExposureFacts.form
     (_f : DVASection1ChildExposureFacts) :
     DVASection1DomesticViolenceForm :=
   .exposingChildToDomesticViolence
 
-theorem dva_s1_child_exposure_requires_dva_child
+theorem dva_s1_child_exposure_requires_DVA_child
     (f : DVASection1ChildExposureFacts)
     (h : DVASection1ChildExposureQualifies f) :
     DVASection1Child f.childAgeInYears :=
@@ -75,38 +84,43 @@ theorem dva_s1_child_exposure_requires_dva_child
 theorem dva_s1_child_exposure_requires_intention
     (f : DVASection1ChildExposureFacts)
     (h : DVASection1ChildExposureQualifies f) :
-    f.intentionallyCausedChildExposure :=
-  h.2.2.2.1
+    f.exposureEvidence.intentionallyCaused :=
+  h.2.2.2.2.2.2
 
-theorem dva_s1_child_exposure_requires_at_least_one_mode
+theorem dva_s1_child_exposure_binds_same_child_and_underlying_event
     (f : DVASection1ChildExposureFacts)
     (h : DVASection1ChildExposureQualifies f) :
-    f.exposureModes ≠ [] := by
-  simpa using h.2.2.2.2
+    f.exposureEvidence.childIdentity = f.childIdentity ∧
+    f.exposureEvidence.underlyingDomesticViolenceEventIdentity =
+      f.underlyingDomesticViolenceEvent.eventIdentity :=
+  ⟨h.2.2.2.1,h.2.2.2.2.1⟩
 
 private def childExposureFixture
     (age : Nat)
-    (intentional : Prop)
-    (modes : List DVASection1ChildExposureMode)
-    (underlyingQualifies : Prop)
-    (actorAttribution : DVASection1RespondentAttribution :=
-      .respondent)
-    (actor : Nat := 10) : DVASection1ChildExposureFacts :=
+    (mode : DVASection1ChildExposureMode)
+    (intentional underlyingQualifies : Prop)
+    (actorAttribution : DVASection1RespondentAttribution := .respondent)
+    (actor : Nat := 10)
+    (evidenceChild evidenceEvent : Nat := 30) :
+    DVASection1ChildExposureFacts :=
   { respondentIdentity := 10
     actorIdentity := actor
     actorAttribution := actorAttribution
     complainantIdentity := 20
     childIdentity := 30
     childAgeInYears := age
-    underlyingDomesticViolenceEvent := {
-      eventIdentity := 40
-      respondentIdentity := 10
-      complainantIdentity := 20
-      form := .physicalAbuse
-      qualifiesAsDomesticViolenceUnderDVA := underlyingQualifies }
-    intentionallyCausedChildExposure := intentional
-    exposureModes := modes }
-
+    underlyingDomesticViolenceEvent :=
+      { eventIdentity := 40
+        respondentIdentity := 10
+        actorIdentity := actor
+        complainantIdentity := 20
+        form := .physicalAbuse
+        qualifiesAsDomesticViolenceUnderDVA := underlyingQualifies }
+    exposureEvidence :=
+      { childIdentity := evidenceChild
+        underlyingDomesticViolenceEventIdentity := evidenceEvent
+        mode := mode
+        intentionallyCaused := intentional } }
 
 private def childNoRelationshipEvidence (complainant actor : Nat) :
     DVASection1DomesticRelationshipEvidence :=
@@ -122,7 +136,7 @@ private def childNoRelationshipEvidence (complainant actor : Nat) :
     sharedOrFormerlySharedResidence := False }
 
 example : DVASection1ChildExposureQualifies
-    (childExposureFixture 12 True [.seeDomesticViolence] True) := by
+    (childExposureFixture 12 .seeDomesticViolence True True) := by
   simp [childExposureFixture,DVASection1ChildExposureQualifies,
     DVASection1RespondentAttributionQualifies,
     DVASection1ThirdPartyActorQualifies,childNoRelationshipEvidence,
@@ -131,21 +145,21 @@ example : DVASection1ChildExposureQualifies
     DVASection1Child]
 
 example : DVASection1ChildExposureQualifies
-    (childExposureFixture 17 True [.hearDomesticViolence] True) := by
+    (childExposureFixture 17 .hearDomesticViolence True True) := by
   simp [childExposureFixture,DVASection1ChildExposureQualifies,
     DVASection1RespondentAttributionQualifies,
     DVASection1ChildExposureUnderlyingEventLinked,
     DVASection1Child]
 
 example : DVASection1ChildExposureQualifies
-    (childExposureFixture 8 True [.experienceEffectsOfDomesticViolence] True) := by
+    (childExposureFixture 8 .experienceEffectsOfDomesticViolence True True) := by
   simp [childExposureFixture,DVASection1ChildExposureQualifies,
     DVASection1RespondentAttributionQualifies,
     DVASection1ChildExposureUnderlyingEventLinked,
     DVASection1Child]
 
 example : DVASection1ChildExposureQualifies
-    (childExposureFixture 12 True [.seeDomesticViolence,.hearDomesticViolence] True
+    (childExposureFixture 12 .seeDomesticViolence True True
       (.thirdPartyActorUsedByRespondent {
         actorIdentity := 99
         respondentIdentity := 10
@@ -155,7 +169,8 @@ example : DVASection1ChildExposureQualifies
         procuredByRespondent := False
         usedByRespondent := True
         committedOrAllegedlyCommittedActOfDomesticViolenceAgainstComplainant := True
-        aidedOrAllegedlyAidedRespondentInActOfDomesticViolenceAgainstComplainant := False }) 99) := by
+        aidedOrAllegedlyAidedRespondentInActOfDomesticViolenceAgainstComplainant := False })
+      99) := by
   simp [childExposureFixture,DVASection1ChildExposureQualifies,
     DVASection1RespondentAttributionQualifies,
     DVASection1ThirdPartyActorQualifies,childNoRelationshipEvidence,
@@ -164,35 +179,28 @@ example : DVASection1ChildExposureQualifies
     DVASection1Child]
 
 example : ¬ DVASection1ChildExposureQualifies
-    (childExposureFixture 18 True [.seeDomesticViolence] True) := by
+    (childExposureFixture 18 .seeDomesticViolence True True) := by
   simp [childExposureFixture,DVASection1ChildExposureQualifies,
     DVASection1RespondentAttributionQualifies,
     DVASection1ChildExposureUnderlyingEventLinked,
     DVASection1Child]
 
 example : ¬ DVASection1ChildExposureQualifies
-    (childExposureFixture 12 False [.seeDomesticViolence] True) := by
+    (childExposureFixture 12 .seeDomesticViolence False True) := by
   simp [childExposureFixture,DVASection1ChildExposureQualifies,
     DVASection1RespondentAttributionQualifies,
     DVASection1ChildExposureUnderlyingEventLinked,
     DVASection1Child]
 
 example : ¬ DVASection1ChildExposureQualifies
-    (childExposureFixture 12 True [] True) := by
+    (childExposureFixture 12 .experienceEffectsOfDomesticViolence True False) := by
   simp [childExposureFixture,DVASection1ChildExposureQualifies,
     DVASection1RespondentAttributionQualifies,
     DVASection1ChildExposureUnderlyingEventLinked,
     DVASection1Child]
 
 example : ¬ DVASection1ChildExposureQualifies
-    (childExposureFixture 12 True [.experienceEffectsOfDomesticViolence] False) := by
-  simp [childExposureFixture,DVASection1ChildExposureQualifies,
-    DVASection1RespondentAttributionQualifies,
-    DVASection1ChildExposureUnderlyingEventLinked,
-    DVASection1Child]
-
-example : ¬ DVASection1ChildExposureQualifies
-    (childExposureFixture 12 True [.seeDomesticViolence] True
+    (childExposureFixture 12 .seeDomesticViolence True True
       (.thirdPartyActorUsedByRespondent {
         actorIdentity := 99
         respondentIdentity := 10
@@ -212,11 +220,28 @@ example : ¬ DVASection1ChildExposureQualifies
         procuredByRespondent := False
         usedByRespondent := True
         committedOrAllegedlyCommittedActOfDomesticViolenceAgainstComplainant := True
-        aidedOrAllegedlyAidedRespondentInActOfDomesticViolenceAgainstComplainant := False }) 99) := by
+        aidedOrAllegedlyAidedRespondentInActOfDomesticViolenceAgainstComplainant := False })
+      99) := by
   simp [childExposureFixture,DVASection1ChildExposureQualifies,
     DVASection1RespondentAttributionQualifies,
     DVASection1ThirdPartyActorQualifies,
     DVASection1DomesticRelationshipEstablished,
+    DVASection1ChildExposureUnderlyingEventLinked,
+    DVASection1Child]
+
+example : ¬ DVASection1ChildExposureQualifies
+    (childExposureFixture 12 .seeDomesticViolence True True
+      .respondent 10 31 40) := by
+  simp [childExposureFixture,DVASection1ChildExposureQualifies,
+    DVASection1RespondentAttributionQualifies,
+    DVASection1ChildExposureUnderlyingEventLinked,
+    DVASection1Child]
+
+example : ¬ DVASection1ChildExposureQualifies
+    (childExposureFixture 12 .seeDomesticViolence True True
+      .respondent 10 30 41) := by
+  simp [childExposureFixture,DVASection1ChildExposureQualifies,
+    DVASection1RespondentAttributionQualifies,
     DVASection1ChildExposureUnderlyingEventLinked,
     DVASection1Child]
 
