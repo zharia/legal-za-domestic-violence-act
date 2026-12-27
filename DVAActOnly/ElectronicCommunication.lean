@@ -71,11 +71,6 @@ theorem dva_s1_electronic_communication_requires_DVA_service_disclosure
     f.disclosedByMeansOfDVAElectronicCommunicationsService :=
   h.2
 
-theorem dva_s1_electronic_communication_service_identity_is_retained
-    (f : DVASection1ElectronicCommunicationFacts) :
-    f.serviceIdentity = f.serviceIdentity :=
-  rfl
-
 example : DVASection1ElectronicCommunicationQualifies
     { communicationIdentity := 1
       representationKind := .voice
