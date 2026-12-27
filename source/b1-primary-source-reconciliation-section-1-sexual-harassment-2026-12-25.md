@@ -4,7 +4,7 @@
 **DVA anchor:** s 1(1), definition of “sexual harassment”  
 **Primary source:** Act 14 of 2021 s 2, GG 45824, printed p. 16  
 **Commencement:** 14 April 2023 under Proclamation R.117/2023  
-**Status:** four-route semantic model implemented with actor/target and related-person links; exact-head CI pending.
+**Status:** enacted hierarchy and semantic mapping reconciled. The active Act-only implementation is `DVAActOnly/SexualHarassment.lean`; full exact-head core CI is pending. Historical `DomesticViolence/Definitions.lean` references are legacy and are not the active build path.
 
 ## 1. Source hierarchy
 
@@ -22,7 +22,7 @@ The two paragraph (b) subject-matter alternatives are disjunctive. The responden
 
 ## 2. Formal representation
 
-`SexualHarassmentMechanism` now selects one of the four statutory routes. `SexualHarassmentFacts` carries route-specific evidence:
+`DVASection1SexualHarassmentMechanism` selects one of the four statutory routes. `DVASection1SexualHarassmentFacts` carries route-specific evidence and explicit respondent/actor and complainant/target identity links:
 - paragraph (a): sexual attention and respondent knowledge/constructive knowledge of its unwelcome nature;
 - paragraph (b): unwelcome conduct, a typed conduct form, explicit/implicit mode, one of the two subject-matter alternatives and the offending/intimidating/humiliating effect;
 - paragraph (c): promise of reward conditional on compliance with a sexually oriented request;
@@ -34,7 +34,7 @@ Where paragraph (b)(ii) relies on a related person's attributes, the model requi
 
 Positive and negative cases cover each of the four routes, the knowledge requirement in (a), the effect condition and content nature in (b), the related-person identity link, the conditional reward in (c), and the refusal/reprisal connection in (d). Composition regressions reject actor and target mismatches.
 
-The model does not determine whether particular attention/conduct was unwelcome, whether the respondent knew or ought to have known, or whether the effect occurred; those remain evidence-backed facts.
+The Act-only model does not determine whether particular attention/conduct was unwelcome, whether the respondent knew or ought to have known, or whether the effect occurred; those remain evidence-backed facts. The implied/expressed promise and threat alternatives are typed separately, while actual reprisal remains its own route.
 
 ## 4. Acceptance
 
