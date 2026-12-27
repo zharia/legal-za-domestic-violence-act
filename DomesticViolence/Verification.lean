@@ -24718,6 +24718,9 @@ def regulation35ImportedRuleSourceFixture :
     amendmentInstrumentAuthenticityAssessed := True
     regulation13_1Substituted := True
     regulation13_2Substituted := True
+    regulation30_2Reconciled := True
+    regulation30_2SourceLocator :=
+      "Government Gazette 41005, Regulation 30(2), printed p. 19"
     currentTextConsolidated := True
     currentTextAssessmentRecorded := True }
 
