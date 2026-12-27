@@ -2533,6 +2533,7 @@ warrant, repository capture, chosen-station submission and electronic
 complainant notification. This packet deliberately has no ICMS field:
 Regulation 26's capture destination is the integrated repository. -/
 structure Regulation26FurtherWarrantSourceEvidence where
+  affidavitSubmissionModeInClerkRecord : Regulation26AffidavitSubmissionMode
   affidavitDocumentIdentity : Nat
   affidavitDocumentIdentityInClerkRecord : Nat
   affidavitArtifactIdentity : Nat
@@ -2618,6 +2619,8 @@ def Regulation26FurtherWarrantSourceEvidenceLinked
     (join : Regulation26FurtherWarrantJoin)
     (source : Regulation26FurtherWarrantSourceEvidence) : Prop :=
   Regulation26FurtherWarrantJoinCompliant join ∧
+  source.affidavitSubmissionModeInClerkRecord =
+    join.warrant.affidavitSubmissionMode ∧
   0 < source.affidavitDocumentIdentity ∧
   source.affidavitDocumentIdentity =
     source.affidavitDocumentIdentityInClerkRecord ∧
