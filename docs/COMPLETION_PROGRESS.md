@@ -1,3 +1,13 @@
+## Repository execution mandate clarified — 27 December 2026
+
+Updated `AGENTS.md` with an explicit, binding execution mandate in response to the user's instruction to complete the DVA formalisation and document progress as work proceeds. The mandate requires substantive repository changes rather than status-only responses; keeps the Domestic Violence Act as the primary deliverable; freezes further expansion of Legal Aid Regulation 35 unless a specific DVA provision requires a narrowly scoped, documented dependency; prohibits task substitution and scope drift; requires contemporaneous source/code/test/documentation records, direct `main` commits and exact-head verification; and directs agents to continue through independent in-scope work rather than stop at a subtask report or ask the user to repeat an existing instruction.
+
+This is a governance/documentation change only. It does not claim any DVA provision has been newly formalised or verified. The next execution task remains the earliest genuinely incomplete DVA item under the controlling checklist, after live-state/source/code/test reconciliation.
+
+Mandate commit: `7000d98ddb1d75556cb6d815610a0b0821ee17de`. No DVA code or legal interpretation changed in this increment.
+
+---
+
 ## Latest DVA statutory increment — sections 1(2)(a)–(b) — 27 December 2026
 
 The DVA remains the primary legal subject. Legal Aid Regulations/Manual work is separately attributed external dependency work, not text of the DVA and not DVA completion progress.
