@@ -4242,6 +4242,9 @@ an absent related order is represented as none, not a fabricated record. -/
 structure Regulation33RegisterSourceEvidence where
   registerIdentity : Nat
   registerIdentityInRecord : Nat
+  noticeRegisterIdentityInRecord : Nat
+  outcomeRegisterIdentityInRecord : Nat
+  relatedOrderRegisterIdentityInRecord : Option Nat
   noticeDocumentIdentity : Nat
   noticeDocumentIdentityInRegister : Nat
   noticeArtifactIdentity : Nat
@@ -4305,6 +4308,8 @@ def Regulation33RegisterSourceEvidenceLinked
   0 < source.registerIdentity ∧
   source.registerIdentity = register.identity.registerIdentity ∧
   source.registerIdentity = source.registerIdentityInRecord ∧
+  source.noticeRegisterIdentityInRecord = source.registerIdentity ∧
+  source.outcomeRegisterIdentityInRecord = source.registerIdentity ∧
   0 < source.noticeDocumentIdentity ∧
   source.noticeDocumentIdentity = source.noticeDocumentIdentityInRegister ∧
   0 < source.noticeArtifactIdentity ∧
@@ -4364,6 +4369,7 @@ def Regulation33RegisterSourceEvidenceLinked
      source.relatedOrderDocumentIdentity = source.relatedOrderDocumentIdentityInRegister ∧
      source.relatedOrderArtifactIdentity = source.relatedOrderArtifactIdentityInRegister ∧
      source.relatedOrderRegisterRecordIdentity.isSome ∧
+     source.relatedOrderRegisterIdentityInRecord = some source.registerIdentity ∧
      source.relatedOrderArtifactIdentity ≠ some source.noticeArtifactIdentity ∧
      source.relatedOrderArtifactIdentity ≠ some source.outcomeArtifactIdentity ∧
      source.relatedOrderRegisterRecordIdentity ≠
@@ -4381,6 +4387,7 @@ def Regulation33RegisterSourceEvidenceLinked
      source.relatedOrderArtifactIdentityInRegister = none ∧
      source.relatedOrderIdentityInArtifact = none ∧
      source.relatedOrderRegisterRecordIdentity = none ∧
+     source.relatedOrderRegisterIdentityInRecord = none ∧
      ¬ source.relatedOrderSourceOriginRecorded ∧
      ¬ source.relatedOrderAuthenticityAssessmentRecorded ∧
      ¬ source.relatedOrderArtifactMatchesRegister)) ∧
