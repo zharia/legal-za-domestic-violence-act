@@ -18,7 +18,7 @@ No subparagraphs are created beneath either paragraph. Seven routes are represen
 
 The model preserves each textual qualification instead of treating the six paragraph (a) labels as interchangeable:
 - medical practitioner: registration under the named external Act;
-- health care personnel: the named external definition AND membership of a category/class designated as a functionary under a DVA s 18B directive;
+- health care personnel: a nested typed record requires the named external definition AND membership of a category/class designated as a functionary under a DVA s 18B directive, with identity binding;
 - public health establishment official: official status AND employment by a public health establishment;
 - educator: the DVA's own educator definition;
 - social worker and care giver: opaque classification inputs because the DVA definition supplies no further internal test;
@@ -30,3 +30,6 @@ The detailed evidence type is new and integrated into the Act-only core. The pre
 
 
 Exact-head full CI [52185898417](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52185898417) passed at `dc277f6c888d32621527b1fddf24ba3bb68bc57f`.
+
+
+The nested health-care-personnel definition and functionary integration passed exact-head full CI [52186339431](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52186339431).
