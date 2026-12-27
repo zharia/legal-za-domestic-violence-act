@@ -134,3 +134,8 @@ The four-way distinctness invariant for the Form 35 affidavit, protection-order 
 ### Legal-document identity versus digital packaging correction — 27 December 2026
 
 The preceding revision required four artifact IDs to be pairwise distinct. That could reject a legitimate electronic bundle in which multiple distinct legal documents are packaged in one PDF/container. The model now requires distinct positive document identities for the Form 35 affidavit, protection-order copy, original warrant and police receipt, while allowing a shared digital artifact/container identity where appropriate. The police receipt has its own document identity matched to its receipt record; the affidavit, order and warrant identities are separately required and cannot be collapsed. A positive regression permits a shared artifact container, and a negative regression rejects a substituted protection-order document identity even when its duplicated record field is changed to agree.
+
+
+### Exact-head acceptance — Regulation 27 document identity and packaging precision
+
+The final Regulation 27 source predicate requires distinct identities for the affidavit, protection-order document, warrant document and police receipt document while allowing shared digital packaging. The positive shared-artifact regression and negative document-identity substitution regression passed the pinned Lean build, proof-hole scan and executable model inventory at code head `cbb6b3b7a40de4d8041c01e95a013a55b3fc8a85`, Actions run [52054009777](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52054009777). The preceding semantics-only attempts failed before their verification fixture corrections; final exact-head verification passed.
