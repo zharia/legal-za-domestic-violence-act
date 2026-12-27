@@ -25243,6 +25243,7 @@ def regulation35ChildMeansTestDecisionOwnMeans :
     applicantIdentity := 3502
     childIdentity := 3502
     meansTestAssessmentIdentity := 35630
+    meansConsideredSubjectIdentity := 3502
     basis := .childOwnMeans
     childNotAssistedByParentOrGuardian := True
     childAssistedByParentOrGuardian := False
@@ -25263,6 +25264,7 @@ def regulation35ChildMeansTestDecisionGuardianMeans :
     applicantIdentity := 3502
     childIdentity := 3502
     meansTestAssessmentIdentity := 35630
+    meansConsideredSubjectIdentity := 3503
     basis := .parentOrGuardianMeans
     childNotAssistedByParentOrGuardian := False
     childAssistedByParentOrGuardian := True
@@ -25441,6 +25443,14 @@ example : ¬ Regulation35ChildMeansTestDecisionCompliant
       childAssistedByParentOrGuardian := True } := by
   simp [Regulation35ChildMeansTestDecisionCompliant,
     regulation35ChildMeansTestDecisionOwnMeans]
+
+/-- The parent/guardian branch must use that adult's means, not the
+child's own income record. -/
+example : ¬ Regulation35ChildMeansTestDecisionCompliant
+    { regulation35ChildMeansTestDecisionGuardianMeans with
+      meansConsideredSubjectIdentity := 3502 } := by
+  simp [Regulation35ChildMeansTestDecisionCompliant,
+    regulation35ChildMeansTestDecisionGuardianMeans]
 
 /-- The child-specific means decision must belong to the exact child
 applicant, not merely another child in the DVA case. -/
