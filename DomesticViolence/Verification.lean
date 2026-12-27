@@ -39627,6 +39627,30 @@ example : Regulation25WarrantSourceEvidenceLinked
     regulation25ValidWarrantIssue, regulation25ValidWarrantSource,
     regulation25ValidForm33Content]
 
+/-- The applicant identity in the actual Form 33 content must agree
+with the complainant identity retained in the warrant source packet. -/
+example : ¬ Regulation25WarrantSourceEvidenceLinked
+    regulation25ValidWarrantJoin
+    { regulation25ValidWarrantSource with
+      complainantIdentityInForm33 := 102 } := by
+  simp [Regulation25WarrantSourceEvidenceLinked,
+    Regulation25WarrantJoinCompliant, Regulation25WarrantIdentityLinked,
+    Regulation25Compliant, regulation25ValidWarrantJoin,
+    regulation25ValidWarrantIssue, regulation25ValidWarrantSource,
+    regulation25ValidForm33Content]
+
+/-- The respondent identity in Form 33 must agree with the protection
+order and warrant source identities. -/
+example : ¬ Regulation25WarrantSourceEvidenceLinked
+    regulation25ValidWarrantJoin
+    { regulation25ValidWarrantSource with
+      respondentIdentityInForm33 := 102 } := by
+  simp [Regulation25WarrantSourceEvidenceLinked,
+    Regulation25WarrantJoinCompliant, Regulation25WarrantIdentityLinked,
+    Regulation25Compliant, regulation25ValidWarrantJoin,
+    regulation25ValidWarrantIssue, regulation25ValidWarrantSource,
+    regulation25ValidForm33Content]
+
 /-- A zero warrant identity cannot identify the issued Form 33
 warrant, even if all copied zero values happen to agree. -/
 example : ¬ Regulation25WarrantSourceEvidenceLinked
