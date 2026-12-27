@@ -10071,3 +10071,9 @@ The module is imported into `DomesticViolenceActCore`; the executable inventory 
 The Act-only module is imported into `DomesticViolenceActCore`; the executable reports two alternatives. Exact-head full CI [52171372965](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52171372965) passed at code head `1a0e536e15a81dc56b1da4bc69e5ab7b8d894b43`, including whitespace validation, proof-hole scan, Lake resolution, full DVA-only Lean build and executable inventory. The accepted predicate requires compulsion/force and the corresponding lawful-right alternative, without importing external legal tests or adding a pattern/effect condition.
 
 Source records: `source/dva-section1-coercive-behaviour-2026-12-27.md` and `source/b1-primary-source-reconciliation-section-1-coercive-behaviour-2026-12-27.md`.
+
+## DVA section 1 controlling behaviour — Act-only module and core integration in progress — 27 December 2026
+
+Added `DVAActOnly/ControllingBehaviour.lean`. Qualification requires behaviour towards the complainant with the effect of making the complainant dependent on OR subservient to the respondent. The four "includes" examples are separately inventoried as non-exhaustive illustrations and do not gate qualification; a positive fixture qualifies with no listed illustration. No pattern, repetition or course-of-conduct condition is added.
+
+The module is imported into `DomesticViolenceActCore`; the executable reports two effects and four express illustrations. The standalone module build and core integration have passed (runs 52171697943 and 52171723080); executable inventory run 52171731823 is in progress, followed by the documentation runs. Full exact-head acceptance is pending. Source records: `source/dva-section1-controlling-behaviour-2026-12-27.md` and `source/b1-primary-source-reconciliation-section-1-controlling-behaviour-2026-12-27.md`.
