@@ -8,6 +8,7 @@ import DVAActOnly.ThirdPartyDeeming
 import DVAActOnly.ThirdPartyHarassmentRelief
 import DVAActOnly.ThisActDefinition
 import DVAActOnly.Educator
+import DVAActOnly.ElectronicCommunication
 import DVAActOnly.DomesticViolenceForms
 import DVAActOnly.EconomicAbuse
 import DVAActOnly.SexualAbuse
@@ -118,6 +119,10 @@ theorem act_only_core_s1_2_b_concurrent_application
     (h : DVASection1ConcurrentThirdPartyApplicationQualifies f) :
     DVASection1ConcurrentThirdPartyApplicationPermitted f :=
   dva_s1_2_b_yields_concurrent_application_permission f h
+
+theorem act_only_core_s1_electronic_communication_representation_inventory :
+    dvaSection1ElectronicRepresentationExamples.length = 13 :=
+  dva_s1_electronic_communication_has_thirteen_explicit_or_open_forms
 
 theorem act_only_core_s1_educator_activity_inventory :
     dvaSection1EducatorActivities.length = 6 :=
