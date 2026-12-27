@@ -9533,3 +9533,8 @@ Closed a provenance gap in the property-owning means-test route. A non-resident 
 
 
 The ordinary property-owner residence route also retains a positive regression, and a non-resident property owner without a recorded exception is explicitly rejected. Additional fixture commit `06e072735900c0ffcb2cd8a94eef3d3cd102794c`; regression commit `9273ae4c5d869382b27da43da8e23f161363f7be`. Exact-head full CI remains pending.
+
+
+### Regulation 35 — Regulation 27(6) residence exception verification history — 27 December 2026
+
+The first semantics-only run [52147451962](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52147451962) failed because the existing means-test fixture lacked the new residence-exception decision fields. The corrected fixture passed full CI in [52147497452](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52147497452), and the initial positive/negative exception regressions passed in [52147544423](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52147544423). The added ordinary-residence and non-resident/no-exception regressions are undergoing exact-head full CI in [52147875043](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52147875043); final acceptance awaits its executable model inventory.
