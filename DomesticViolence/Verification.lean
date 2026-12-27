@@ -20718,6 +20718,8 @@ def regulation28ValidNoticeSource : Regulation28NoticeSourceEvidence :=
     prosecutorDocketFilingArtifactIdentity := 28016
     prosecutorDocketFilingArtifactIdentityInRecord := 28016
     clerkCopyDispatchRecordIdentity := 28012
+    protectionOrderClerkIdentity := 285
+    clerkCopyDispatchRecipientIdentity := 285
     clerkCopyDeliveryModeInDispatch := .electronic
     clerkCopyDispatchCompleted := True
     clerkCopyDocumentIdentity := 28001
@@ -20791,6 +20793,20 @@ example : ¬ Regulation28NoticeSourceEvidenceLinked
     regulation28ValidIntegratedNotice
     { regulation28ValidNoticeSource with
       prosecutorDocketFilingCompleted := False } := by
+  simp [Regulation28NoticeSourceEvidenceLinked,
+    Regulation28IntegratedNoticeCompliant, Regulation28Compliant,
+    Regulation28Form36ContentComplete, Regulation28IdentityLinked,
+    Regulation28WarrantIssueLawful, Regulation28WarrantGatewaySatisfied,
+    regulation28ValidIntegratedNotice, regulation28ValidNotice,
+    regulation28ValidForm36, regulation28ValidWarrant,
+    regulation28ValidNoticeSource]
+
+/-- The dispatch must identify the protection-order clerk as its
+recipient, not merely identify a completed transmission. -/
+example : ¬ Regulation28NoticeSourceEvidenceLinked
+    regulation28ValidIntegratedNotice
+    { regulation28ValidNoticeSource with
+      clerkCopyDispatchRecipientIdentity := 286 } := by
   simp [Regulation28NoticeSourceEvidenceLinked,
     Regulation28IntegratedNoticeCompliant, Regulation28Compliant,
     Regulation28Form36ContentComplete, Regulation28IdentityLinked,
