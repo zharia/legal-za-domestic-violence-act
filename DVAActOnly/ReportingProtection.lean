@@ -88,9 +88,6 @@ def DVASection2AReportingIdentityConfidentiality
   DVASection2AReportingProtectionLinked link ∧
     DVAReportingIdentityConfidentialityCompliant link.protectionFacts
 
-/-- Section 2B(3): protection is linked to the same adult report and
-reporter satisfying the section 2B(1) recipient/timing duty. -/
-
 /-- Strong report-level composition: the section 2A(3) protection record,
 the section 2A(2)(a) report procedure and the section 2A(2) functionary
 facts all refer to the same report and reporter. -/
@@ -206,6 +203,8 @@ example : ¬ DVASection2AReportingProtectionProcedureLinked
     DVASection2AReportProcedureCompliant]
 
 
+/-- Section 2B(3): protection is linked to the same adult report and
+reporter satisfying the section 2B(1) recipient/timing duty. -/
 structure DVASection2BReportingProtectionLink where
   reportFacts : DVASection2BFailureFacts
   protectionFacts : DVAReportingProtectionFacts
