@@ -23204,6 +23204,109 @@ example : ¬ Regulation35MeansTestScheduleSourceCompliant
     regulation35MeansTestSchedule2026,
     regulation35MeansTestScheduleSource2026]
 
+def regulation35ValidMeansTestTreatment :
+    Regulation35MeansTestTreatment :=
+  { assessmentIdentity := 35620
+    incomeCalculationArtifactIdentity := 35621
+    assetCalculationArtifactIdentity := 35622
+    sassaGrantReceived := True
+    sassaGrantExcludedFromIncome := True
+    maintenanceOrChildSupportReceived := True
+    maintenanceOrChildSupportIncludedInIncome := True
+    relatedEntityAssetControlledForApplicantBenefit := True
+    controlledAssetIncludedInNetAssets := True
+    litigationOrPossibleLitigationAgainstSpouse := True
+    meansTestAssessedAsIfNoSpouse := True
+    documentaryProofRequested := True
+    documentaryProofProvided := True
+    writtenAssetDisclosureRequested := True
+    writtenAssetDisclosureProvided := True
+    proofOfNaturalPersonProvided := True
+    proofOfIndigenceProvided := True
+    forensicInvestigationConducted := False }
+
+example : Regulation35MeansTestTreatmentCompliant
+    regulation35ComplainantMeansTest regulation35ValidMeansTestTreatment := by
+  simp [Regulation35MeansTestTreatmentCompliant,
+    regulation35ComplainantMeansTest,
+    regulation35ValidMeansTestTreatment]
+
+/-- A SASSA grant received by the applicant must be excluded from income. -/
+example : ¬ Regulation35MeansTestTreatmentCompliant
+    regulation35ComplainantMeansTest
+    { regulation35ValidMeansTestTreatment with
+      sassaGrantExcludedFromIncome := False } := by
+  simp [Regulation35MeansTestTreatmentCompliant,
+    regulation35ComplainantMeansTest,
+    regulation35ValidMeansTestTreatment]
+
+/-- Maintenance or child support received must be included in the income
+calculation. -/
+example : ¬ Regulation35MeansTestTreatmentCompliant
+    regulation35ComplainantMeansTest
+    { regulation35ValidMeansTestTreatment with
+      maintenanceOrChildSupportIncludedInIncome := False } := by
+  simp [Regulation35MeansTestTreatmentCompliant,
+    regulation35ComplainantMeansTest,
+    regulation35ValidMeansTestTreatment]
+
+/-- Assets controlled through a related legal personality for the
+applicant's benefit must be included in net assets. -/
+example : ¬ Regulation35MeansTestTreatmentCompliant
+    regulation35ComplainantMeansTest
+    { regulation35ValidMeansTestTreatment with
+      controlledAssetIncludedInNetAssets := False } := by
+  simp [Regulation35MeansTestTreatmentCompliant,
+    regulation35ComplainantMeansTest,
+    regulation35ValidMeansTestTreatment]
+
+/-- Litigation against a spouse requires the means test to be assessed
+as if the applicant did not have a spouse. -/
+example : ¬ Regulation35MeansTestTreatmentCompliant
+    regulation35ComplainantMeansTest
+    { regulation35ValidMeansTestTreatment with
+      meansTestAssessedAsIfNoSpouse := False } := by
+  simp [Regulation35MeansTestTreatmentCompliant,
+    regulation35ComplainantMeansTest,
+    regulation35ValidMeansTestTreatment]
+
+/-- Requested documentary proof and written asset disclosure must both
+be supplied. -/
+example : ¬ Regulation35MeansTestTreatmentCompliant
+    regulation35ComplainantMeansTest
+    { regulation35ValidMeansTestTreatment with
+      documentaryProofProvided := False } := by
+  simp [Regulation35MeansTestTreatmentCompliant,
+    regulation35ComplainantMeansTest,
+    regulation35ValidMeansTestTreatment]
+
+example : ¬ Regulation35MeansTestTreatmentCompliant
+    regulation35ComplainantMeansTest
+    { regulation35ValidMeansTestTreatment with
+      writtenAssetDisclosureProvided := False } := by
+  simp [Regulation35MeansTestTreatmentCompliant,
+    regulation35ComplainantMeansTest,
+    regulation35ValidMeansTestTreatment]
+
+/-- The applicant must prove natural-person status and indigence. -/
+example : ¬ Regulation35MeansTestTreatmentCompliant
+    regulation35ComplainantMeansTest
+    { regulation35ValidMeansTestTreatment with
+      proofOfIndigenceProvided := False } := by
+  simp [Regulation35MeansTestTreatmentCompliant,
+    regulation35ComplainantMeansTest,
+    regulation35ValidMeansTestTreatment]
+
+/-- Income and asset treatment evidence must attach to the exact
+calculation artefacts used by the means-test assessment. -/
+example : ¬ Regulation35MeansTestTreatmentCompliant
+    regulation35ComplainantMeansTest
+    { regulation35ValidMeansTestTreatment with
+      incomeCalculationArtifactIdentity := 35623 } := by
+  simp [Regulation35MeansTestTreatmentCompliant,
+    regulation35ComplainantMeansTest,
+    regulation35ValidMeansTestTreatment]
+
 example :
     Regulation36Compliant
       { priorRegulationsR1311Repealed := True
