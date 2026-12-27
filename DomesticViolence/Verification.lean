@@ -40411,6 +40411,7 @@ def regulation27ValidForm35Content : Regulation27Form35Content :=
     commissionerAskedWhetherOathBindingOnConscience := True
     answerAboutConscienceRecorded := True
     commissionerAcknowledgementRecorded := True
+    commissionerSignatureRecorded := True
     deponentSignatureOrMarkPlacedInCommissionerPresence := True
     swornOrAffirmedAtPlaceRecorded := True
     swornOrAffirmedDateRecorded := True
