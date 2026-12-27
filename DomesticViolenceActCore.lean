@@ -10,6 +10,7 @@ import DVAActOnly.ThisActDefinition
 import DVAActOnly.Educator
 import DVAActOnly.Functionary
 import DVAActOnly.HealthCarePersonnel
+import DVAActOnly.IntegratedElectronicRepository
 import DVAActOnly.ElectronicCommunication
 import DVAActOnly.ElectronicIdentityNumber
 import DVAActOnly.ElectronicNetwork
