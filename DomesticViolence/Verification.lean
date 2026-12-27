@@ -24822,6 +24822,12 @@ def regulation35ImportedRuleSourceFixture :
     regulation30_2Reconciled := True
     regulation30_2SourceLocator :=
       "Government Gazette 41005, Regulation 30(2), printed p. 19"
+    regulation22_4Reconciled := True
+    regulation22_4SourceLocator :=
+      "Government Gazette 41005, Regulation 22(4), printed p. 15"
+    regulation23_5Reconciled := True
+    regulation23_5SourceLocator :=
+      "Government Gazette 41005, Regulation 23(5), printed p. 15"
     currentTextConsolidated := True
     currentTextAssessmentRecorded := True }
 
