@@ -9,6 +9,7 @@ import DVAActOnly.ThirdPartyHarassmentRelief
 import DVAActOnly.ThisActDefinition
 import DVAActOnly.Educator
 import DVAActOnly.ElectronicCommunication
+import DVAActOnly.ElectronicIdentityNumber
 import DVAActOnly.DomesticViolenceForms
 import DVAActOnly.EconomicAbuse
 import DVAActOnly.SexualAbuse
@@ -123,6 +124,11 @@ theorem act_only_core_s1_2_b_concurrent_application
 theorem act_only_core_s1_electronic_communication_representation_inventory :
     dvaSection1ElectronicRepresentationExamples.length = 13 :=
   dva_s1_electronic_communication_has_thirteen_explicit_or_open_forms
+
+theorem act_only_core_s1_electronic_identity_number_origin_or_destination
+    (f : DVASection1ElectronicCommunicationsIdentityNumberFacts) :
+    f.role = .origin ∨ f.role = .destination :=
+  dva_s1_electronic_identity_number_represents_origin_or_destination f
 
 theorem act_only_core_s1_educator_activity_inventory :
     dvaSection1EducatorActivities.length = 6 :=
