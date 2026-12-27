@@ -218,6 +218,8 @@ example : ¬ DVASection2AReportingProtectionLinked
         reporterIdentity := 77
         reportMade := True
         reportMadeInTermsOfDVA := True
+        reportMadeInTermsOfSection2A2 := False
+        reportMadeInTermsOfSection2B1 := True
         reportMadeInGoodFaith := True
         identityDisclosureRequiredByInterestsOfJustice := False
         identityKeptConfidential := True } } := by
@@ -242,6 +244,8 @@ example : ¬ DVASection2AReportingProtectionLinked
         reporterIdentity := 78
         reportMade := True
         reportMadeInTermsOfDVA := True
+        reportMadeInTermsOfSection2A2 := True
+        reportMadeInTermsOfSection2B1 := False
         reportMadeInGoodFaith := True
         identityDisclosureRequiredByInterestsOfJustice := False
         identityKeptConfidential := True } } := by
@@ -274,6 +278,8 @@ example : ¬ DVASection2BReportingProtectionLinked
         reporterIdentity := 77
         reportMade := True
         reportMadeInTermsOfDVA := True
+        reportMadeInTermsOfSection2A2 := True
+        reportMadeInTermsOfSection2B1 := False
         reportMadeInGoodFaith := True
         identityDisclosureRequiredByInterestsOfJustice := False
         identityKeptConfidential := True } } := by
