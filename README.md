@@ -2469,13 +2469,13 @@ Corrected `Regulation34WitnessAllowanceCompliant`: a claimant recorded as the wi
 The Regulation 34(2) witness allowance model now requires a court-ordered partial allowance to be strictly positive and strictly less than the prescribed tariff. A zero amount belongs to the separately represented court decision to disallow the allowance; it is no longer accepted as a 'portion' merely because it is less than the tariff. Added a negative regression for a partial-allowance decision with a zero payment. Full-tariff and explicit no-allowance cases remain distinct. Exact-head CI pending.
 
 
-Regulation 34 witness-allowance evidence now binds the applicable section 51bis tariff source to the actual attendance-date key, rather than relying solely on an unjoined effective-date assertion. See source/regulation-34-witness-allowance-audit-2026-12-27.md and the completion ledger. Exact-head CI is required before treating this refinement as verified.
+Regulation 34 witness-allowance evidence now binds the applicable section 51bis tariff source to the actual attendance-date key, rather than relying solely on an unjoined effective-date assertion. Exact-head full CI passed for the verification commit in [run 52141282703](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52141282703). See source/regulation-34-witness-allowance-audit-2026-12-27.md and the completion ledger.
 
 
-Regulation 36 transitional source evidence now joins prior-act and provision identities into the underlying prior-act, repealed-instrument, replacement-instrument and assessment records. See the completion ledger for the regressions and remaining legal-judgement boundary. Exact-head CI pending.
+Regulation 36 transitional source evidence now joins prior-act and provision identities into the underlying prior-act, repealed-instrument, replacement-instrument and assessment records. Exact-head full CI passed in [run 52141740383](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52141740383); the subsequent audit/documentation commit passed in [run 52141752882](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52141752882). See the completion ledger for regressions and the remaining legal-judgement boundary.
 
 
-Regulation 35 contribution evidence now joins the Legal Aid Manual's contribution-period identity to the actual contribution event, with a regression against a mismatched period. Exact-head CI pending; see the completion ledger.
+Regulation 35 contribution evidence joins the Legal Aid Manual's contribution-period identity to the actual contribution event, with a regression against a mismatched period. Exact-head full CI passed in [run 52141841122](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52141841122). The subsequent 2021-amendment scope correction is undergoing separate verification; see the completion ledger.
 
 
 ### Regulation 35 contribution-period source audit — 27 December 2026
