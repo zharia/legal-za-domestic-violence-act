@@ -20986,7 +20986,9 @@ def regulation29ValidNotificationSource : Regulation29NotificationSourceEvidence
     commissionerReturnArtifactIdentity := 29008
     commissionerReturnArtifactIdentityInICMS := 29008
     stationReturnRecordIdentity := 29010
+    stationReturnRecordIdentityInICMSCapture := 29010
     commissionerReturnRecordIdentity := 29011
+    commissionerReturnRecordIdentityInICMSCapture := 29011
     icmsCaptureRecordIdentity := 29012
     icmsCaptureArtifactIdentity := 29013
     icmsCaptureArtifactIdentityInRecord := 29013
@@ -21042,6 +21044,34 @@ def regulation29ValidNotificationSource : Regulation29NotificationSourceEvidence
     finalOrderArtifactMatchesCourtRecord := True
     stationReturnMatchesServiceAndICMS := True
     commissionerReturnMatchesServiceAndICMS := True }
+
+/-- The station-commander service return must be identifiable in
+the ICMS capture record, not merely have a separate return-record ID. -/
+example : ¬ Regulation29NotificationSourceEvidenceLinked
+    regulation29ValidNotification
+    { regulation29ValidNotificationSource with
+      stationReturnRecordIdentityInICMSCapture := 29099 } := by
+  simp [Regulation29NotificationSourceEvidenceLinked,
+    Regulation29Compliant, Regulation29IdentityLinked,
+    Regulation29Form37ContentComplete, Regulation29Within24Hours,
+    Regulation29RecipientServiceCompliant, Regulation32ReturnCompliant,
+    regulation29ValidNotification, regulation29ValidForm37,
+    regulation29ValidHandService, regulation29ValidElectronicService,
+    regulation29ValidServiceReturn, regulation29ValidNotificationSource]
+
+/-- The National Commissioner return has its own ICMS-record reference;
+the station return's reference cannot stand in for it. -/
+example : ¬ Regulation29NotificationSourceEvidenceLinked
+    regulation29ValidNotification
+    { regulation29ValidNotificationSource with
+      commissionerReturnRecordIdentityInICMSCapture := 29010 } := by
+  simp [Regulation29NotificationSourceEvidenceLinked,
+    Regulation29Compliant, Regulation29IdentityLinked,
+    Regulation29Form37ContentComplete, Regulation29Within24Hours,
+    Regulation29RecipientServiceCompliant, Regulation32ReturnCompliant,
+    regulation29ValidNotification, regulation29ValidForm37,
+    regulation29ValidHandService, regulation29ValidElectronicService,
+    regulation29ValidServiceReturn, regulation29ValidNotificationSource]
 
 /-- The ICMS capture record must identify the actual capture artifact. -/
 example : ¬ Regulation29NotificationSourceEvidenceLinked
