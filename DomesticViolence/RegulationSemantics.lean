@@ -3518,7 +3518,7 @@ def Regulation30IdentityLinked (i : Regulation30IdentityLink) : Prop :=
 
 /-- Form 38's typed case, party and existing-order keys must be the
 same identities used by the application-level identity link. -/
-def Regulation30Form38IdentityLinked
+@[simp] def Regulation30Form38IdentityLinked
     (i : Regulation30IdentityLink) (f : Regulation30Form38Content) : Prop :=
   f.caseIdentity = i.caseIdentity ∧
   f.applicantIdentity = i.applicantIdentity ∧
