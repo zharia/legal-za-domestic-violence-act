@@ -48,6 +48,12 @@ inductive DVASection2AReportRecipient
   | memberOfSAPS
   deriving DecidableEq, Repr
 
+def dvaSection2AReportRecipients : List DVASection2AReportRecipient :=
+  [.socialWorker,.memberOfSAPS]
+
+theorem dva_s2a_has_two_report_recipient_routes :
+    dvaSection2AReportRecipients.length = 2 := by decide
+
 /-- Report-procedure facts required by section 2A(2)(a). The actual
 prescribed form and manner are not imported; their statutory compliance
 remains opaque evidence. -/
@@ -305,5 +311,56 @@ example : ¬ DVASection2AReportingTrigger
     DVASection2A1DesignationValid DVASection1ProtectedPersonQualifies
     DVASection1Child
   decide
+
+
+example : DVASection2AFullCompliance
+    { reportingFacts := {
+        reporterIdentity := 77
+        reportIdentity := 601
+        functionaryEvidence := .medicalPractitioner True
+        informationObtainedInCourseOfDuties := True
+        protectedPersonEvidence := .child 12
+        protectedPersonMayBeComplainant := True
+        reasonableGroundsAfterEvaluationToBelieveOrSuspect := True
+        reportCompletedWithoutDelay := True
+        riskAssessmentConducted := True
+        furtherServicesProvided := False
+        referralMade := False }
+      procedureFacts := {
+        reportIdentity := 601
+        reporterIdentity := 77
+        recipient := .socialWorker
+        madeInPrescribedForm := True
+        reasonsForBeliefOrSuspicionSetOut := True
+        submittedInPrescribedManner := True
+        submittedWithoutDelay := True } } := by
+  unfold DVASection2AFullCompliance DVASection2AReportingComplianceLinked
+    DVASection2AReportingTrigger DVASection2ACompliant
+    DVASection2AReportProcedureCompliant DVASection1FunctionaryQualifies
+    DVASection1ProtectedPersonQualifies DVASection1Child
+  decide
+
+example : ¬ DVASection2AFullCompliance
+    { reportingFacts := {
+        reporterIdentity := 77
+        reportIdentity := 601
+        functionaryEvidence := .medicalPractitioner True
+        informationObtainedInCourseOfDuties := True
+        protectedPersonEvidence := .child 12
+        protectedPersonMayBeComplainant := True
+        reasonableGroundsAfterEvaluationToBelieveOrSuspect := True
+        reportCompletedWithoutDelay := True
+        riskAssessmentConducted := True
+        furtherServicesProvided := False
+        referralMade := False }
+      procedureFacts := {
+        reportIdentity := 602
+        reporterIdentity := 77
+        recipient := .memberOfSAPS
+        madeInPrescribedForm := True
+        reasonsForBeliefOrSuspicionSetOut := True
+        submittedInPrescribedManner := True
+        submittedWithoutDelay := True } } := by
+  simp [DVASection2AFullCompliance,DVASection2AReportingComplianceLinked]
 
 end DomesticViolenceAct
