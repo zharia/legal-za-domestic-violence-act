@@ -4584,18 +4584,20 @@ def Regulation35MeansTestAssessmentLinked
   assessment.incomeAssessmentRecorded ∧
   assessment.assetAssessmentRecorded ∧
   (policy.applicantIsChild → assessment.childFamilyMeansTestRecorded) ∧
-  (if assessment.isHouseholdMember
-   then assessment.householdMonthlyIncomeAfterTax <
-     schedule.householdMonthlyIncomeLimit
-   else assessment.netMonthlyIncomeAfterTax <
-     schedule.individualMonthlyIncomeLimit) ∧
-  (if assessment.ownsImmovableProperty
-   then assessment.combinedNetImmovableAndMovableAssets ≤
-       schedule.combinedAssetsLimitWithImmovableProperty ∧
-     (assessment.residesInOwnedImmovableProperty ∨
-      assessment.legalAidSAResidenceException)
-   else assessment.netMovableAssets ≤
-     schedule.movableAssetsLimitWithoutImmovableProperty) ∧
+  ((assessment.isHouseholdMember ∧
+      assessment.householdMonthlyIncomeAfterTax <
+        schedule.householdMonthlyIncomeLimit) ∨
+    (¬ assessment.isHouseholdMember ∧
+      assessment.netMonthlyIncomeAfterTax <
+        schedule.individualMonthlyIncomeLimit)) ∧
+  ((assessment.ownsImmovableProperty ∧
+      assessment.combinedNetImmovableAndMovableAssets ≤
+        schedule.combinedAssetsLimitWithImmovableProperty ∧
+      (assessment.residesInOwnedImmovableProperty ∨
+       assessment.legalAidSAResidenceException)) ∨
+    (¬ assessment.ownsImmovableProperty ∧
+      assessment.netMovableAssets ≤
+        schedule.movableAssetsLimitWithoutImmovableProperty)) ∧
   Regulation35MeansTestScheduleSourceCompliant schedule source
 
 /-- Documentary provenance for the imported Legal Aid South Africa
