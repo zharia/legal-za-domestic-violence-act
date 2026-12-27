@@ -22,12 +22,12 @@ The 16-form inventory is not semantic completion of all forms. Physical abuse, e
 
 ## Next execution target
 
-**Section 1 sexual abuse.** Formalise the DVA's own statutory definition and preserve the Act's express statement that the conduct need not constitute an offence under the externally referenced Sexual Offences Act. Do not import that external Act.
+**Section 1 emotional, verbal and psychological abuse.** Formalise the DVA's own constituent definition and its statutory conditions without importing external mental-health or criminal-law criteria.
 
 ## Outstanding work, in order
 
-1. Complete the DVA section 1 sexual-abuse definition.
-2. Complete the remaining 13 unformalised domestic-violence form predicates, retaining each statutory qualifier and any DVA-defined cross-reference.
+1. Complete the DVA section 1 emotional, verbal and psychological abuse definition.
+2. Complete the remaining 12 unformalised domestic-violence form predicates, retaining each statutory qualifier and any DVA-defined cross-reference.
 3. Complete the remaining section 1 definitions (including complainant/respondent and other defined terms) and bind form evidence to the same complainant/respondent identities.
 4. Continue through the remaining DVA provisions and amendment-version traceability using only Act 116 and its amending Acts.
 5. Maintain positive, negative and boundary regressions and exact-head full CI after each substantive increment.
