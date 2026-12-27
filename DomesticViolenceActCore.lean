@@ -99,7 +99,7 @@ theorem act_only_core_s1_respondent_route_inventory :
 theorem act_only_core_s1_2_c_third_party_deeming_inventory
     (f : DVASection1ThirdPartyDeemingFacts)
     (h : DVASection1ThirdPartyDeemingQualifies f) :
-    DVASection1RespondentPersonallyDeemedToHaveCommitted f :=
+    DVASection1RespondentPersonalAttribution f :=
   dva_s1_2_c_deeming_yields_personal_attribution
 
 theorem act_only_core_s1_weapon_class_inventory :
