@@ -2462,3 +2462,8 @@ The source-evidence model now carries a separate parent-register identity for th
 ### Regulation 34 witness allowance claimant distinction — 27 December 2026
 
 Corrected `Regulation34WitnessAllowanceCompliant`: a claimant recorded as the witness must be the witness and cannot be treated as a necessary-companion claim, but the witness's own youth or infirmity is not a disqualifier. The prior model incorrectly required `witnessYouthOrInfirmityGround` to be false for a witness claimant, conflating the witness's personal status with the separate statutory ground for a necessary companion's allowance. Removed that restriction and added a positive regression where the witness claimant is young or infirm while no companion claim is made. The companion branch continues to require a distinct claimant, necessity and the youth/infirmity ground. Exact-head CI pending.
+
+
+### Regulation 34 partial witness allowance amount — 27 December 2026
+
+The Regulation 34(2) witness allowance model now requires a court-ordered partial allowance to be strictly positive and strictly less than the prescribed tariff. A zero amount belongs to the separately represented court decision to disallow the allowance; it is no longer accepted as a 'portion' merely because it is less than the tariff. Added a negative regression for a partial-allowance decision with a zero payment. Full-tariff and explicit no-allowance cases remain distinct. Exact-head CI pending.
