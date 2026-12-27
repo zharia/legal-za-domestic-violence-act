@@ -2501,3 +2501,6 @@ Corrected the incorporated partial-aid contribution model to match Legal Aid Reg
 ### Regulation 35 contribution scope — 2021 amendment correction — 27 December 2026
 
 A source-chronology review reversed an intermediate narrowing that had relied on superseded 2017 wording. GN R.680, GG 44936 (6 August 2021) removed the criminal-only limitation from Legal Aid Regulation 31(1), added the civil Regulation 9(1) consideration, and inserted civil-matter finalisation into Regulation 32(1)'s contribution stopping events. The civil contribution route is restored and protected by regressions. The source audit explicitly supersedes the erroneous intermediate note. Exact-head full CI passed for the corrected verification head in [run 52142888903](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52142888903), and the subsequent audit commit passed in [run 52142905212](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52142905212).
+
+
+Regulation 35's expanded Legal Aid Regulation 33 termination model and its source audit passed exact-head full CI, including the executable model inventory, in [run 52142336264](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52142336264) and [run 52142361819](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52142361819).
