@@ -20201,9 +20201,10 @@ example : ¬ Regulation26FurtherWarrantSourceEvidenceLinked
     regulation26ValidFurtherWarrantJoin, regulation26ValidFurtherWarrant,
     regulation26ValidFurtherWarrantSource]
 
-/-- The four operational artefacts are not interchangeable: the
-relevant-information capture cannot reuse the warrant-capture artefact. -/
-example : ¬ Regulation26FurtherWarrantSourceEvidenceLinked
+/-- The same warrant artifact may legitimately be referenced by
+more than one destination operation; each operation still has its own
+record and must identify the artifact it handled. -/
+example : Regulation26FurtherWarrantSourceEvidenceLinked
     regulation26ValidFurtherWarrantJoin
     { regulation26ValidFurtherWarrantSource with
       relevantInformationCaptureArtifactIdentity := 26021
