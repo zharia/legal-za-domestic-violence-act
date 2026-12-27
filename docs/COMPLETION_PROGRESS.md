@@ -9293,3 +9293,8 @@ Both successful code runs passed the pinned Lean build, proof-hole checks and ex
 # Regulation 26 Form 34 applicant/respondent heading reconciliation — 27 December 2026
 
 Added distinct Form 34 heading fields for applicant name and ID/date of birth and respondent name and ID/date of birth. The applicant identity is required to match the complainant completing Part A; the respondent heading identity must match the respondent in Part A. Five negative regressions cover identity substitution and missing heading particulars. Grounded in the Department of Justice's official Form 34 (J591), page 1. Exact-head CI pending.
+
+
+### Form 34 heading regression completion — 27 December 2026
+
+Completed the heading-field regression matrix with an additional independent negative case for omission of the respondent's name from the case-heading block. The complete set now rejects applicant identity mismatch, omitted applicant name, omitted applicant ID/date-of-birth, respondent-heading identity mismatch, omitted respondent heading name, and omitted respondent heading ID/date-of-birth. These are separate from the Part A complainant/respondent particulars. The source comparison uses the Department of Justice's official Form 34 (J591) PDF, page 1, lines 16–26, and page 2, lines 55–60. Exact-head CI pending.
