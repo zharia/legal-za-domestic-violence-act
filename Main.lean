@@ -20,6 +20,7 @@ def main : IO Unit := do
   IO.println s!"DVA reporting immunity liability classes: {dvaReportingLiabilityKinds.length}"
   IO.println s!"Section 1 domestic-violence forms: {dvaSection1DomesticViolenceForms.length}"
   IO.println s!"Section 1 physical-abuse mechanisms: {dvaSection1PhysicalAbuseMechanisms.length}"
+  IO.println s!"Section 1 sexual-abuse effect routes: {dvaSection1SexualAbuseEffects.length}"
   IO.println s!"Section 1 economic-abuse routes: {dvaSection1EconomicAbuseRoutes.length}"
   IO.println s!"Section 1 economic-abuse resource kinds: {dvaSection1EconomicResourceKinds.length}"
   IO.println s!"Section 1 economic-abuse property kinds: {dvaSection1EconomicPropertyKinds.length}"
