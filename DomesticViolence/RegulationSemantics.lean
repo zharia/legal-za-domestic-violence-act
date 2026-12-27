@@ -4383,6 +4383,7 @@ inductive Regulation34WitnessAllowanceClaimant where
 structure Regulation34WitnessAllowanceEvent where
   caseIdentity : Nat
   proceedingIdentity : Nat
+  proceedingIsCivilMatter : Prop
   witnessIdentity : Nat
   claimantIdentity : Nat
   claimantKind : Regulation34WitnessAllowanceClaimant
@@ -4399,6 +4400,7 @@ def Regulation34WitnessAllowanceCompliant
     (event : Regulation34WitnessAllowanceEvent) : Prop :=
   0 < event.caseIdentity ∧
   0 < event.proceedingIdentity ∧
+  event.proceedingIsCivilMatter ∧
   0 < event.witnessIdentity ∧
   0 < event.claimantIdentity ∧
   event.witnessAttendedDVAProceeding ∧
