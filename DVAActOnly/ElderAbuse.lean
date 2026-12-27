@@ -73,7 +73,9 @@ example : DVASection1ElderAbuseQualifies
         closeRelationshipAssessment := none
         sharedOrFormerlySharedResidence := False }
       abuseOfThisComplainantAsAnOlderPersonAsContemplatedInDVAReference := True } := by
-  simp [DVASection1ElderAbuseQualifies]
+  simp [DVASection1ElderAbuseQualifies,
+    DVASection1ElderAbuseDomesticRelationshipLinked,
+    DVASection1DomesticRelationshipEstablished]
 
 example : ¬ DVASection1ElderAbuseQualifies
     { respondentIdentity := 10
@@ -92,15 +94,30 @@ example : ¬ DVASection1ElderAbuseQualifies
         closeRelationshipAssessment := none
         sharedOrFormerlySharedResidence := False }
       abuseOfThisComplainantAsAnOlderPersonAsContemplatedInDVAReference := False } := by
-  simp [DVASection1ElderAbuseQualifies]
+  simp [DVASection1ElderAbuseQualifies,
+    DVASection1ElderAbuseDomesticRelationshipLinked,
+    DVASection1DomesticRelationshipEstablished]
 
 example : ¬ DVASection1ElderAbuseQualifies
     { respondentIdentity := 10
       actorIdentity := 10
       complainantIdentity := 20
       olderPersonIdentity := 30
+      domesticRelationshipEvidence := {
+        complainantIdentity := 20
+        respondentIdentity := 10
+        route := .familyConsanguinityAffinityOrAdoption
+        marriedUnderLawCustomOrReligion := False
+        cohabitedInNatureOfMarriage := False
+        parentOrHadParentalResponsibility := False
+        familyRelatedByConsanguinityAffinityOrAdoption := True
+        engagedDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
+        closeRelationshipAssessment := none
+        sharedOrFormerlySharedResidence := False }
       abuseOfThisComplainantAsAnOlderPersonAsContemplatedInDVAReference := True } := by
-  simp [DVASection1ElderAbuseQualifies]
+  simp [DVASection1ElderAbuseQualifies,
+    DVASection1ElderAbuseDomesticRelationshipLinked,
+    DVASection1DomesticRelationshipEstablished]
 
 example : ¬ DVASection1ElderAbuseQualifies
     { respondentIdentity := 10
@@ -119,7 +136,9 @@ example : ¬ DVASection1ElderAbuseQualifies
         closeRelationshipAssessment := none
         sharedOrFormerlySharedResidence := False }
       abuseOfThisComplainantAsAnOlderPersonAsContemplatedInDVAReference := True } := by
-  simp [DVASection1ElderAbuseQualifies]
+  simp [DVASection1ElderAbuseQualifies,
+    DVASection1ElderAbuseDomesticRelationshipLinked,
+    DVASection1DomesticRelationshipEstablished]
 
 
 example : ¬ DVASection1ElderAbuseQualifies
