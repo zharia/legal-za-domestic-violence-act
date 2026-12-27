@@ -1,0 +1,25 @@
+# DVA section 1(1) "electronic communications service provider" — Act-only formalisation — 28 December 2026
+
+## Enacted wording
+
+Inserted by Act 14 of 2021, section 2. Exact Gazette wording/current-transcription comparison is in `source/section-1-new-definitions-educator-through-electronic-service-provider-exact-collation.md`, definition 5 (GG 45824, printed pp. 8 and 10).
+
+The DVA defines an entity OR a person who is licensed OR exempted from being licensed in terms of Chapter 3 of the external Act to provide an electronic communications service.
+
+## Lean formalisation
+
+Added `DVAActOnly/ElectronicServiceProvider.lean`, integrated into the Act-only core and executable inventory. It preserves:
+- provider kind: entity OR person;
+- authorisation route: licensed OR exempted;
+- separate opaque Chapter 3 qualification inputs for the licensed and exempted routes; and
+- a typed nested `DVASection1ElectronicCommunicationsServiceFacts` record, so the provider qualification consumes a service satisfying the DVA's own section 1 service definition.
+
+Positive regressions cover a person on the licensed route and an entity on the exempted route. Negative regressions reject absent Chapter 3 qualification and a service that fails the DVA service definition. The licensed and exempted predicates remain separate; neither is derived from the other.
+
+## Scope boundary
+
+Chapter 3 status and licensing/exemption criteria remain opaque because they are external content. No Electronic Communications Act provision or licensing test is imported. The service itself is linked to the DVA's own service definition only.
+
+## Verification
+
+The module and typed provider-to-DVA-service link are integrated. Exact-head full CI is pending.
