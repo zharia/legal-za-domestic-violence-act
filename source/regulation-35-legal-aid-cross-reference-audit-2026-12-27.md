@@ -187,3 +187,7 @@ Corrected the effective-date trigger for the 2026 Legal Aid means-test schedule.
 
 
 The chronology predicate was corrected to remove one stale reference to the former `assessmentOnOrAfterScheduleEffectiveDate` field. Failed intermediate runs 52148347224, 52148423058, 52148462365, 52148481995 and 52148523628 exposed that stale reference; it was removed in commit `a32415de066bfdfc53419304e6260cec707c564c`. The corrected run [52148682784](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52148682784) has passed patch checks, proof-hole scan and pinned Lean build; executable model inventory remains in progress. Exact-head acceptance is pending.
+
+
+
+The application-receipt evidence regression set now also rejects a missing evidence identity and an empty source locator. Added in commit `f065b5c7920ee7c342674800d63aff58782d1928`; exact-head full CI pending.
