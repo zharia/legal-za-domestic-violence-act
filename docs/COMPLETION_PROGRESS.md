@@ -9693,3 +9693,13 @@ Found and corrected an A5 consumer gap: CloseRelationshipJudicialAssessment prev
 ## Scope correction — 27 December 2026
 
 The user's binding scope clarification is recorded in [DVA_SCOPE_MANDATE.md](DVA_SCOPE_MANDATE.md). The project is limited exclusively to Act 116 of 1998 and provisions of amending Acts that amend Act 116. All regulations, forms, directives, Legal Aid rules/manuals, National Instructions, other statutes, case law, policies, commentary, guidance and inferred additions are excluded. Historical work on those subjects is not DVA formalisation progress. The checklist must be reconciled to this scope; no out-of-scope criterion may remain an acceptance dependency.
+
+
+## Current DVA formalisation status — 27 December 2026
+
+Primary subject: Domestic Violence Act 116 of 1998. Legal Aid Regulations/Manual material remains a separately attributed external dependency and does not count as DVA text or DVA completion.
+
+Recent DVA work on main: section 1(2)(a)–(b) now composes the third-party actor definition, same respondent/actor/complainant attribution, issued respondent protection-order status, same-complainant section 4 application and simultaneity. Close-relationship judicial assessments are bound to the exact parties assessed. The DVA Schedule is represented as its four literal amendment instructions only; the amendment chronology now records commencement rules stated by permitted Acts without importing proclamation dates. The Act-only core imports the whole-Act register, Schedule and chronology without external-statute models.
+
+Verification: full legacy verification at code head c7c1a4cfc8ce594af38ccd88b4673c3bc84294cd passed workflow 52157767061. Current Act-only core head 023856e469b5cad89837f538abffd9e6a64388fe passed workflow 52158046272, including full Lean build and executable model inventory. Remaining work includes provision-version reconciliation, source/commencement evidence and the outstanding A5/A1/A2/A3/B2 ledger items. Continue on main; no branches or PRs.
+
