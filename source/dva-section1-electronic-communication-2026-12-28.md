@@ -14,8 +14,8 @@ Positive regressions cover voice, simulated pictures, combinations/parts and an 
 
 ## Unresolved internal dependency
 
-The service condition is represented as a DVA-internal proposition. Its separate section 1 definition ("electronic communications service") and the identity-linked composition between the event and service have not yet been completed in this Act-only tranche. The model does not import the Electronic Communications Act or define any external service/network rule. The service identity field is retained for the later DVA-internal join; it is not yet proof of that join.
+The service condition is represented as a DVA-internal proposition. Its separate section 1 definition ("electronic communications service") and the identity-linked composition between the event and service have not yet been completed in this Act-only tranche. The model does not import the Electronic Communications Act or define any external service/network rule. A typed disclosure record now binds the communication identity and DVA service identity to the same disclosure event. Negative regressions reject mismatched communication and service identities. The service's singular network condition remains a separately documented textual dependency.
 
 ## Verification
 
-Exact-head full CI [52177875549](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52177875549) passed at `d8b0c6f0cd758ad121dd25e09a5c97714305c7ab`, including whitespace validation, proof-hole scan, Lake resolution, full DVA-only Lean build and executable inventory.
+The initial definition model passed [52177875549](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52177875549). The subsequent typed communication-to-service evidence join and its identity-mismatch regressions passed exact-head full CI [52181742744](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52181742744) at `ab6657a864b9cf562e5a5c06a1855510d2f53b95`, including whitespace validation, proof-hole scan, Lake resolution, full DVA-only Lean build and executable inventory.
