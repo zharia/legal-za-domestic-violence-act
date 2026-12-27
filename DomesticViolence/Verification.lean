@@ -24981,6 +24981,13 @@ def regulation35ComplainantGeneralPolicy :
     qualifiesUnderApplicableLegalAidRules := True
     exceptionalCircumstancesForNonResident := False
     issuesJusticiableInRepublicCourt := True
+    nonResidentQualificationInterpretationRecorded := False
+    exceptionalNonResidentDecisionIdentity := none
+    exceptionalNonResidentDecisionRecorded := False
+    exceptionalNonResidentDecisionMadeByLegalAidSouthAfrica := False
+    exceptionalNonResidentDecisionSourceLocator := ""
+    exceptionalNonResidentDecisionSourceOriginRecorded := False
+    exceptionalNonResidentDecisionAuthenticityAssessed := False
     physicalPresenceFactuallyAssessedAtApplication := True
     legalEntitlementToResidenceNotConsidered := True }
 
@@ -24997,8 +25004,16 @@ def regulation35ExceptionalNonResidentPolicy :
   { regulation35ComplainantGeneralPolicy with
     applicantPhysicallyResidentInRepublic := False
     applicantCitizenOrPermanentResident := False
-    qualifiesUnderApplicableLegalAidRules := False
-    exceptionalCircumstancesForNonResident := True }
+    qualifiesUnderApplicableLegalAidRules := True
+    exceptionalCircumstancesForNonResident := True
+    nonResidentQualificationInterpretationRecorded := True
+    exceptionalNonResidentDecisionIdentity := some 35990
+    exceptionalNonResidentDecisionRecorded := True
+    exceptionalNonResidentDecisionMadeByLegalAidSouthAfrica := True
+    exceptionalNonResidentDecisionSourceLocator :=
+      "Legal Aid South Africa recorded non-resident exception decision"
+    exceptionalNonResidentDecisionSourceOriginRecorded := True
+    exceptionalNonResidentDecisionAuthenticityAssessed := True }
 
 def regulation35ChildConsultationApplication :
     Regulation35LegalAidApplication :=
