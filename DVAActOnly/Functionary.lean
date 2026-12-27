@@ -1,0 +1,166 @@
+import DVAActOnly.Definitions
+import DVAActOnly.Educator
+import DVAActOnly.Section18BDirectives
+
+namespace DomesticViolenceAct
+
+/-!
+# DVA section 1(1): functionary
+
+This is the DVA's seven-route definition. External professional or
+institutional classifications remain opaque predicates. The DVA's own
+educator definition and section 2A(1) designation route are reused directly.
+For health care personnel, both the referenced external definition and the
+DVA section 18B directive-designation condition are retained.
+-/
+
+inductive DVASection1FunctionaryRoute
+  | medicalPractitioner
+  | healthCarePersonnel
+  | socialWorker
+  | publicHealthEstablishmentOfficial
+  | educator
+  | careGiver
+  | additionalPersonDesignatedUnderSection2A1
+  deriving DecidableEq, Repr
+
+def dvaSection1FunctionaryRoutes : List DVASection1FunctionaryRoute :=
+  [ .medicalPractitioner, .healthCarePersonnel, .socialWorker
+  , .publicHealthEstablishmentOfficial, .educator, .careGiver
+  , .additionalPersonDesignatedUnderSection2A1 ]
+
+theorem dva_s1_functionary_has_seven_routes :
+    dvaSection1FunctionaryRoutes.length = 7 := by decide
+
+structure DVASection1FunctionaryDetailedEvidence where
+  personIdentity : Nat
+  route : DVASection1FunctionaryRoute
+  medicalPractitionerRegisteredUnderReferencedAct : Prop
+  healthCarePersonnelQualifiesUnderReferencedDefinition : Prop
+  healthCarePersonnelCategoryDesignatedAsFunctionaryUnderDVASection18BDirective : Prop
+  socialWorkerQualifies : Prop
+  publicHealthEstablishmentOfficialStatus : Prop
+  employedByPublicHealthEstablishment : Prop
+  educatorEvidence : Option DVASection1EducatorFacts
+  careGiverQualifies : Prop
+  section2A1Designation : Option DVASection2A1DesignationFacts
+
+def DVASection1FunctionaryDetailedQualifies
+    (f : DVASection1FunctionaryDetailedEvidence) : Prop :=
+  match f.route with
+  | .medicalPractitioner =>
+      f.medicalPractitionerRegisteredUnderReferencedAct
+  | .healthCarePersonnel =>
+      f.healthCarePersonnelQualifiesUnderReferencedDefinition ∧
+      f.healthCarePersonnelCategoryDesignatedAsFunctionaryUnderDVASection18BDirective
+  | .socialWorker => f.socialWorkerQualifies
+  | .publicHealthEstablishmentOfficial =>
+      f.publicHealthEstablishmentOfficialStatus ∧
+      f.employedByPublicHealthEstablishment
+  | .educator =>
+      ∃ educator, f.educatorEvidence = some educator ∧
+        educator.personIdentity = f.personIdentity ∧
+        DVASection1EducatorQualifies educator
+  | .careGiver => f.careGiverQualifies
+  | .additionalPersonDesignatedUnderSection2A1 =>
+      ∃ designation, f.section2A1Designation = some designation ∧
+        DVASection2A1DesignationValid designation
+
+theorem dva_s1_functionary_health_care_personnel_requires_both_DVA_conditions
+    (f : DVASection1FunctionaryDetailedEvidence)
+    (hRoute : f.route = .healthCarePersonnel)
+    (h : DVASection1FunctionaryDetailedQualifies f) :
+    f.healthCarePersonnelQualifiesUnderReferencedDefinition ∧
+    f.healthCarePersonnelCategoryDesignatedAsFunctionaryUnderDVASection18BDirective := by
+  simp [DVASection1FunctionaryDetailedQualifies,hRoute] at h
+  exact h
+
+theorem dva_s1_functionary_public_health_official_requires_office_and_employment
+    (f : DVASection1FunctionaryDetailedEvidence)
+    (hRoute : f.route = .publicHealthEstablishmentOfficial)
+    (h : DVASection1FunctionaryDetailedQualifies f) :
+    f.publicHealthEstablishmentOfficialStatus ∧
+    f.employedByPublicHealthEstablishment := by
+  simp [DVASection1FunctionaryDetailedQualifies,hRoute] at h
+  exact h
+
+theorem dva_s1_functionary_educator_uses_DVA_educator_definition
+    (f : DVASection1FunctionaryDetailedEvidence)
+    (hRoute : f.route = .educator)
+    (h : DVASection1FunctionaryDetailedQualifies f) :
+    ∃ educator, f.educatorEvidence = some educator ∧
+      educator.personIdentity = f.personIdentity ∧
+      DVASection1EducatorQualifies educator := by
+  simpa [DVASection1FunctionaryDetailedQualifies,hRoute] using h
+
+theorem dva_s1_functionary_designated_route_uses_DVA_s2A1
+    (f : DVASection1FunctionaryDetailedEvidence)
+    (hRoute : f.route = .additionalPersonDesignatedUnderSection2A1)
+    (h : DVASection1FunctionaryDetailedQualifies f) :
+    ∃ designation, f.section2A1Designation = some designation ∧
+      DVASection2A1DesignationValid designation := by
+  simpa [DVASection1FunctionaryDetailedQualifies,hRoute] using h
+
+private def functionaryFixture
+    (route : DVASection1FunctionaryRoute)
+    (medical health healthDesignated socialWorker official employed careGiver : Prop) :
+    DVASection1FunctionaryDetailedEvidence :=
+  { personIdentity := 77
+    route := route
+    medicalPractitionerRegisteredUnderReferencedAct := medical
+    healthCarePersonnelQualifiesUnderReferencedDefinition := health
+    healthCarePersonnelCategoryDesignatedAsFunctionaryUnderDVASection18BDirective := healthDesignated
+    socialWorkerQualifies := socialWorker
+    publicHealthEstablishmentOfficialStatus := official
+    employedByPublicHealthEstablishment := employed
+    educatorEvidence := none
+    careGiverQualifies := careGiver
+    section2A1Designation := none }
+
+example : DVASection1FunctionaryDetailedQualifies
+    (functionaryFixture .medicalPractitioner True False False False False False False) := by
+  simp [functionaryFixture,DVASection1FunctionaryDetailedQualifies]
+
+example : DVASection1FunctionaryDetailedQualifies
+    (functionaryFixture .healthCarePersonnel False True True False False False False) := by
+  simp [functionaryFixture,DVASection1FunctionaryDetailedQualifies]
+
+example : ¬ DVASection1FunctionaryDetailedQualifies
+    (functionaryFixture .healthCarePersonnel False True False False False False False) := by
+  simp [functionaryFixture,DVASection1FunctionaryDetailedQualifies]
+
+example : DVASection1FunctionaryDetailedQualifies
+    (functionaryFixture .socialWorker False False False True False False False) := by
+  simp [functionaryFixture,DVASection1FunctionaryDetailedQualifies]
+
+example : DVASection1FunctionaryDetailedQualifies
+    (functionaryFixture .publicHealthEstablishmentOfficial False False False False True True False) := by
+  simp [functionaryFixture,DVASection1FunctionaryDetailedQualifies]
+
+example : ¬ DVASection1FunctionaryDetailedQualifies
+    (functionaryFixture .publicHealthEstablishmentOfficial False False False False True False False) := by
+  simp [functionaryFixture,DVASection1FunctionaryDetailedQualifies]
+
+example : DVASection1FunctionaryDetailedQualifies
+    (functionaryFixture .careGiver False False False False False False True) := by
+  simp [functionaryFixture,DVASection1FunctionaryDetailedQualifies]
+
+example : DVASection1FunctionaryDetailedQualifies
+    { personIdentity := 77
+      route := .additionalPersonDesignatedUnderSection2A1
+      medicalPractitionerRegisteredUnderReferencedAct := False
+      healthCarePersonnelQualifiesUnderReferencedDefinition := False
+      healthCarePersonnelCategoryDesignatedAsFunctionaryUnderDVASection18BDirective := False
+      socialWorkerQualifies := False
+      publicHealthEstablishmentOfficialStatus := False
+      employedByPublicHealthEstablishment := False
+      educatorEvidence := none
+      careGiverQualifies := False
+      section2A1Designation := some {
+        ministerDesignatesPersonOrCategory := True
+        designationRoute := .personBelongingToClassOrCategory
+        designationPublishedByNoticeInGazette := True } } := by
+  simp [DVASection1FunctionaryDetailedQualifies,
+    DVASection2A1DesignationValid]
+
+end DomesticViolenceAct
