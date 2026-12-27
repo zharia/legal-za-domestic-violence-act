@@ -23645,6 +23645,12 @@ def regulation35InitialConsultationApplication :
     purpose := .initialConsultation
     domesticViolenceMatter := True
     proceedingIsCivilMatter := True
+    applicationReceivedDate := "2026-12-27"
+    applicationReceivedDateEvidenceIdentity := 3505
+    applicationReceivedDateISO8601Verified := True
+    applicationReceivedDateSourceLocator := "Legal Aid SA application receipt record"
+    applicationReceivedDateSourceOriginRecorded := True
+    applicationReceivedDateAuthenticityAssessed := True
     adviceOnRights := True
     adviceOnProcedure := True
     adviceOnProspects := True
@@ -25151,7 +25157,7 @@ def regulation35ComplainantMeansTest :
     incomeCalculationArtifactIdentity := 35621
     assetCalculationArtifactIdentity := 35622
     assessmentDate := "2026-12-27"
-    assessmentOnOrAfterScheduleEffectiveDate := True
+    assessmentDateISO8601Verified := True
     isHouseholdMember := False
     netMonthlyIncomeAfterTax := 9000
     householdMonthlyIncomeAfterTax := 0
