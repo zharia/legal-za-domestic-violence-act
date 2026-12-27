@@ -22743,6 +22743,7 @@ def regulation33NoRelatedOrderSource : Regulation33RegisterSourceEvidence :=
       outcomeOrderICMSCaptureRecordIdentity := none
       outcomeOrderICMSCaptureArtifactIdentity := none
       outcomeOrderICMSCaptureArtifactIdentityInRecord := none
+      outcomeOrderICMSCaptureSourceArtifactIdentity := none
       relatedOrderIdentity := none
       outcomeOrderIdentity := none
       relatedOrderSourceOriginRecorded := False
