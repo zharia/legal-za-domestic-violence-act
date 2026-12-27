@@ -9289,3 +9289,7 @@ The official Form 34 heading separately provides fields for the magistrate's cou
 - **Regulation 26 / Form 34:** the typed form now requires the court district, court sitting place and application number as distinct prescribed heading fields, independently of internal case/court identities. Three omission regressions passed at code head `b8f24ccb7df352db28dabebf37152d3f7239baee`, Actions run [52077883392](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52077883392). The earlier semantics-only run `52077731229` failed inventory because the existing positive fixture had not yet been updated; the immediately following fixture commit passed.
 
 Both successful code runs passed the pinned Lean build, proof-hole checks and executable model inventory. Intermediate failures remain in the Actions history and are not represented as accepted states. The later documentation commits are being verified separately.
+
+# Regulation 26 Form 34 applicant/respondent heading reconciliation — 27 December 2026
+
+Added distinct Form 34 heading fields for applicant name and ID/date of birth and respondent name and ID/date of birth. The applicant identity is required to match the complainant completing Part A; the respondent heading identity must match the respondent in Part A. Five negative regressions cover identity substitution and missing heading particulars. Grounded in the Department of Justice's official Form 34 (J591), page 1. Exact-head CI pending.
