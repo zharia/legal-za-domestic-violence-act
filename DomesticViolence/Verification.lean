@@ -23449,6 +23449,111 @@ example : ¬ Regulation35LegalAidContributionSourceEvidenceLinked
     regulation35LegalAidContributionEvent,
     regulation35LegalAidContributionSource]
 
+def regulation35LegalAidTerminationAssessment :
+    Regulation35LegalAidTerminationAssessment :=
+  { caseIdentity := 3500
+    applicantIdentity := 3501
+    civilMatter := True
+    trivialOrWithoutGroundsAndForAnnoyance := False
+    noRealOrSubstantialBenefit := False
+    legalCostsDisproportionateToRelief := False
+    shouldNotHaveBeenGrantedForFinancialOrOtherReasons := False
+    legalAidTerminated := False
+    terminationReasonRecorded := False
+    ceasesToQualifyUnderMeansTest := False
+    failsToAppearWithoutGoodReasonAndWarrantIssued := False
+    unreasonablyRefusesSettlement := False
+    terminatedDueToPolicyOrResources := False
+    recipientNotPrejudicedByPolicyOrResourceTermination := False
+    practitionerMandateWithdrawnOrTerminated := False
+    practitionerExitReasonRecorded := False
+    replacementPractitionerAppointed := False
+    recipientContinuesToComply := True }
+
+example : Regulation35LegalAidTerminationAssessmentLinked
+    regulation35InitialConsultationApplication
+    regulation35LegalAidTerminationAssessment := by
+  simp [Regulation35LegalAidTerminationAssessmentLinked,
+    Regulation35LegalAidTerminationAssessmentCompliant,
+    regulation35InitialConsultationApplication,
+    regulation35LegalAidTerminationAssessment]
+
+/-- A civil matter with no substantial or identifiable benefit must be
+withdrawn under Legal Aid Regulation 33(7). -/
+example : Regulation35LegalAidTerminationAssessmentLinked
+    regulation35InitialConsultationApplication
+    { regulation35LegalAidTerminationAssessment with
+      noRealOrSubstantialBenefit := True
+      legalAidTerminated := True
+      terminationReasonRecorded := True } := by
+  simp [Regulation35LegalAidTerminationAssessmentLinked,
+    Regulation35LegalAidTerminationAssessmentCompliant,
+    regulation35InitialConsultationApplication,
+    regulation35LegalAidTerminationAssessment]
+
+/-- Mandatory civil withdrawal cannot be omitted when the trivial/annoyance
+ground is present. -/
+example : ¬ Regulation35LegalAidTerminationAssessmentLinked
+    regulation35InitialConsultationApplication
+    { regulation35LegalAidTerminationAssessment with
+      trivialOrWithoutGroundsAndForAnnoyance := True } := by
+  simp [Regulation35LegalAidTerminationAssessmentLinked,
+    Regulation35LegalAidTerminationAssessmentCompliant,
+    regulation35InitialConsultationApplication,
+    regulation35LegalAidTerminationAssessment]
+
+/-- A civil matter whose legal costs are disproportionate to the relief
+must be withdrawn. -/
+example : ¬ Regulation35LegalAidTerminationAssessmentLinked
+    regulation35InitialConsultationApplication
+    { regulation35LegalAidTerminationAssessment with
+      legalCostsDisproportionateToRelief := True } := by
+  simp [Regulation35LegalAidTerminationAssessmentLinked,
+    Regulation35LegalAidTerminationAssessmentCompliant,
+    regulation35InitialConsultationApplication,
+    regulation35LegalAidTerminationAssessment]
+
+/-- Termination for policy or resource reasons must not prejudice the
+recipient. -/
+example : ¬ Regulation35LegalAidTerminationAssessmentLinked
+    regulation35InitialConsultationApplication
+    { regulation35LegalAidTerminationAssessment with
+      legalAidTerminated := True
+      terminationReasonRecorded := True
+      terminatedDueToPolicyOrResources := True
+      recipientNotPrejudicedByPolicyOrResourceTermination := False } := by
+  simp [Regulation35LegalAidTerminationAssessmentLinked,
+    Regulation35LegalAidTerminationAssessmentCompliant,
+    regulation35InitialConsultationApplication,
+    regulation35LegalAidTerminationAssessment]
+
+/-- A replacement practitioner can be appointed after mandate withdrawal
+only while the recipient continues to comply with the regulations. -/
+example : ¬ Regulation35LegalAidTerminationAssessmentLinked
+    regulation35InitialConsultationApplication
+    { regulation35LegalAidTerminationAssessment with
+      practitionerMandateWithdrawnOrTerminated := True
+      practitionerExitReasonRecorded := True
+      replacementPractitionerAppointed := True
+      recipientContinuesToComply := False } := by
+  simp [Regulation35LegalAidTerminationAssessmentLinked,
+    Regulation35LegalAidTerminationAssessmentCompliant,
+    regulation35InitialConsultationApplication,
+    regulation35LegalAidTerminationAssessment]
+
+/-- Discretionary conduct grounds do not force termination merely because
+they are present; the model preserves Legal Aid South Africa's discretion. -/
+example : Regulation35LegalAidTerminationAssessmentLinked
+    regulation35InitialConsultationApplication
+    { regulation35LegalAidTerminationAssessment with
+      ceasesToQualifyUnderMeansTest := True
+      failsToAppearWithoutGoodReasonAndWarrantIssued := True
+      unreasonablyRefusesSettlement := True } := by
+  simp [Regulation35LegalAidTerminationAssessmentLinked,
+    Regulation35LegalAidTerminationAssessmentCompliant,
+    regulation35InitialConsultationApplication,
+    regulation35LegalAidTerminationAssessment]
+
 def regulation35SingleCivilMatterDecision :
     Regulation35ConcurrentCivilMatterDecision :=
   { caseIdentity := 3500
