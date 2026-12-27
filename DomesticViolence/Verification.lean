@@ -25217,6 +25217,247 @@ def regulation35ChildFamilyMeansTest :
     netMovableAssets := 150000
     childFamilyMeansTestRecorded := True }
 
+def regulation35ChildMeansTestAssessment :
+    Regulation35MeansTestAssessment :=
+  { regulation35ChildFamilyMeansTest with
+    assessmentIdentity := 35630 }
+
+def regulation35ChildMeansTestDecisionOwnMeans :
+    Regulation35ChildMeansTestDecision :=
+  { caseIdentity := 3500
+    applicantIdentity := 3502
+    childIdentity := 3502
+    meansTestAssessmentIdentity := 35630
+    basis := .childOwnMeans
+    childNotAssistedByParentOrGuardian := True
+    childAssistedByParentOrGuardian := False
+    parentOrGuardianIdentity := none
+    parentGuardianRelationshipRecorded := False
+    childMeansTakenIntoAccount := True
+    parentOrGuardianMeansTakenIntoAccount := False
+    parentOrGuardianExceedsMeansTest := False
+    parentOrGuardianCanAffordRepresentation := False
+    parentOrGuardianFailsRefusesOrNeglects := False
+    legalAidMayBeProvidedUnderRegulation22_4c := False
+    recoveryProceedingsInstituted := False
+    recoveryProceedingIdentity := none }
+
+def regulation35ChildMeansTestDecisionGuardianMeans :
+    Regulation35ChildMeansTestDecision :=
+  { caseIdentity := 3500
+    applicantIdentity := 3502
+    childIdentity := 3502
+    meansTestAssessmentIdentity := 35630
+    basis := .parentOrGuardianMeans
+    childNotAssistedByParentOrGuardian := False
+    childAssistedByParentOrGuardian := True
+    parentOrGuardianIdentity := some 3503
+    parentGuardianRelationshipRecorded := True
+    childMeansTakenIntoAccount := False
+    parentOrGuardianMeansTakenIntoAccount := True
+    parentOrGuardianExceedsMeansTest := False
+    parentOrGuardianCanAffordRepresentation := False
+    parentOrGuardianFailsRefusesOrNeglects := False
+    legalAidMayBeProvidedUnderRegulation22_4c := False
+    recoveryProceedingsInstituted := False
+    recoveryProceedingIdentity := none }
+
+def regulation35ChildMeansTestDecisionGuardianFails :
+    Regulation35ChildMeansTestDecision :=
+  { regulation35ChildMeansTestDecisionGuardianMeans with
+    basis := .parentOrGuardianAbleButFails
+    parentOrGuardianExceedsMeansTest := True
+    parentOrGuardianCanAffordRepresentation := True
+    parentOrGuardianFailsRefusesOrNeglects := True
+    legalAidMayBeProvidedUnderRegulation22_4c := True }
+
+def regulation35ChildMeansTestDecisionGuardianRecovery :
+    Regulation35ChildMeansTestDecision :=
+  { regulation35ChildMeansTestDecisionGuardianFails with
+    recoveryProceedingsInstituted := True
+    recoveryProceedingIdentity := some 35631 }
+
+example : Regulation35ChildMeansTestDecisionLinked
+    regulation35ValidCaseScope
+    regulation35ChildConsultationApplication
+    regulation35ChildGeneralPolicy
+    regulation35ChildMeansTestAssessment
+    regulation35MeansTestSchedule2026
+    regulation35MeansTestScheduleSource2026
+    regulation35ChildMeansTestDecisionOwnMeans
+    regulation35ImportedRuleSourceFixture := by
+  simp [Regulation35ChildMeansTestDecisionLinked,
+    Regulation35ChildMeansTestDecisionCompliant,
+    Regulation35MeansTestAssessmentLinked,
+    Regulation35LegalAidGeneralPolicyLinked,
+    Regulation35LegalAidApplicationLinked,
+    Regulation35CaseScopeCompliant, Regulation35PersonScopeCompliant,
+    Regulation35MeansTestScheduleSourceCompliant,
+    Regulation35ImportedRuleSourceEvidenceCompliant,
+    regulation35ValidCaseScope, regulation35ComplainantPerson,
+    regulation35ChildWithDisabilityPerson,
+    regulation35ChildConsultationApplication,
+    regulation35ChildGeneralPolicy,
+    regulation35ChildMeansTestAssessment,
+    regulation35ChildFamilyMeansTest,
+    regulation35MeansTestSchedule2026,
+    regulation35MeansTestScheduleSource2026,
+    regulation35ChildMeansTestDecisionOwnMeans,
+    regulation35ImportedRuleSourceFixture]
+
+example : Regulation35ChildMeansTestDecisionLinked
+    regulation35ValidCaseScope
+    regulation35ChildConsultationApplication
+    regulation35ChildGeneralPolicy
+    regulation35ChildMeansTestAssessment
+    regulation35MeansTestSchedule2026
+    regulation35MeansTestScheduleSource2026
+    regulation35ChildMeansTestDecisionGuardianMeans
+    regulation35ImportedRuleSourceFixture := by
+  simp [Regulation35ChildMeansTestDecisionLinked,
+    Regulation35ChildMeansTestDecisionCompliant,
+    Regulation35MeansTestAssessmentLinked,
+    Regulation35LegalAidGeneralPolicyLinked,
+    Regulation35LegalAidApplicationLinked,
+    Regulation35CaseScopeCompliant, Regulation35PersonScopeCompliant,
+    Regulation35MeansTestScheduleSourceCompliant,
+    Regulation35ImportedRuleSourceEvidenceCompliant,
+    regulation35ValidCaseScope, regulation35ComplainantPerson,
+    regulation35ChildWithDisabilityPerson,
+    regulation35ChildConsultationApplication,
+    regulation35ChildGeneralPolicy,
+    regulation35ChildMeansTestAssessment,
+    regulation35ChildFamilyMeansTest,
+    regulation35MeansTestSchedule2026,
+    regulation35MeansTestScheduleSource2026,
+    regulation35ChildMeansTestDecisionGuardianMeans,
+    regulation35ImportedRuleSourceFixture]
+
+example : Regulation35ChildMeansTestDecisionLinked
+    regulation35ValidCaseScope
+    regulation35ChildConsultationApplication
+    regulation35ChildGeneralPolicy
+    regulation35ChildMeansTestAssessment
+    regulation35MeansTestSchedule2026
+    regulation35MeansTestScheduleSource2026
+    regulation35ChildMeansTestDecisionGuardianFails
+    regulation35ImportedRuleSourceFixture := by
+  simp [Regulation35ChildMeansTestDecisionLinked,
+    Regulation35ChildMeansTestDecisionCompliant,
+    Regulation35MeansTestAssessmentLinked,
+    Regulation35LegalAidGeneralPolicyLinked,
+    Regulation35LegalAidApplicationLinked,
+    Regulation35CaseScopeCompliant, Regulation35PersonScopeCompliant,
+    Regulation35MeansTestScheduleSourceCompliant,
+    Regulation35ImportedRuleSourceEvidenceCompliant,
+    regulation35ValidCaseScope, regulation35ComplainantPerson,
+    regulation35ChildWithDisabilityPerson,
+    regulation35ChildConsultationApplication,
+    regulation35ChildGeneralPolicy,
+    regulation35ChildMeansTestAssessment,
+    regulation35ChildFamilyMeansTest,
+    regulation35MeansTestSchedule2026,
+    regulation35MeansTestScheduleSource2026,
+    regulation35ChildMeansTestDecisionGuardianFails,
+    regulation35ChildMeansTestDecisionGuardianMeans,
+    regulation35ImportedRuleSourceFixture]
+
+example : Regulation35ChildMeansTestDecisionLinked
+    regulation35ValidCaseScope
+    regulation35ChildConsultationApplication
+    regulation35ChildGeneralPolicy
+    regulation35ChildMeansTestAssessment
+    regulation35MeansTestSchedule2026
+    regulation35MeansTestScheduleSource2026
+    regulation35ChildMeansTestDecisionGuardianRecovery
+    regulation35ImportedRuleSourceFixture := by
+  simp [Regulation35ChildMeansTestDecisionLinked,
+    Regulation35ChildMeansTestDecisionCompliant,
+    Regulation35MeansTestAssessmentLinked,
+    Regulation35LegalAidGeneralPolicyLinked,
+    Regulation35LegalAidApplicationLinked,
+    Regulation35CaseScopeCompliant, Regulation35PersonScopeCompliant,
+    Regulation35MeansTestScheduleSourceCompliant,
+    Regulation35ImportedRuleSourceEvidenceCompliant,
+    regulation35ValidCaseScope, regulation35ComplainantPerson,
+    regulation35ChildWithDisabilityPerson,
+    regulation35ChildConsultationApplication,
+    regulation35ChildGeneralPolicy,
+    regulation35ChildMeansTestAssessment,
+    regulation35ChildFamilyMeansTest,
+    regulation35MeansTestSchedule2026,
+    regulation35MeansTestScheduleSource2026,
+    regulation35ChildMeansTestDecisionGuardianRecovery,
+    regulation35ChildMeansTestDecisionGuardianFails,
+    regulation35ChildMeansTestDecisionGuardianMeans,
+    regulation35ImportedRuleSourceFixture]
+
+/-- A parent/guardian-assisted route must identify the adult whose means
+are being substituted for the child's. -/
+example : ¬ Regulation35ChildMeansTestDecisionCompliant
+    { regulation35ChildMeansTestDecisionGuardianMeans with
+      parentOrGuardianIdentity := none } := by
+  simp [Regulation35ChildMeansTestDecisionCompliant,
+    regulation35ChildMeansTestDecisionGuardianMeans]
+
+/-- The exceptional parent/guardian route is unavailable if the adult
+cannot afford representation, even if the adult exceeds the means test. -/
+example : ¬ Regulation35ChildMeansTestDecisionCompliant
+    { regulation35ChildMeansTestDecisionGuardianFails with
+      parentOrGuardianCanAffordRepresentation := False } := by
+  simp [Regulation35ChildMeansTestDecisionCompliant,
+    regulation35ChildMeansTestDecisionGuardianFails,
+    regulation35ChildMeansTestDecisionGuardianMeans]
+
+/-- Recovery proceedings are permissive and require an identified
+proceeding only when they are actually instituted. -/
+example : ¬ Regulation35ChildMeansTestDecisionCompliant
+    { regulation35ChildMeansTestDecisionGuardianRecovery with
+      recoveryProceedingIdentity := none } := by
+  simp [Regulation35ChildMeansTestDecisionCompliant,
+    regulation35ChildMeansTestDecisionGuardianRecovery,
+    regulation35ChildMeansTestDecisionGuardianFails,
+    regulation35ChildMeansTestDecisionGuardianMeans]
+
+/-- The child's means route cannot be used when the child is in fact
+assisted by a parent or guardian. -/
+example : ¬ Regulation35ChildMeansTestDecisionCompliant
+    { regulation35ChildMeansTestDecisionOwnMeans with
+      childAssistedByParentOrGuardian := True } := by
+  simp [Regulation35ChildMeansTestDecisionCompliant,
+    regulation35ChildMeansTestDecisionOwnMeans]
+
+/-- The child-specific means decision must belong to the exact child
+applicant, not merely another child in the DVA case. -/
+example : ¬ Regulation35ChildMeansTestDecisionLinked
+    regulation35ValidCaseScope
+    regulation35ChildConsultationApplication
+    regulation35ChildGeneralPolicy
+    regulation35ChildMeansTestAssessment
+    regulation35MeansTestSchedule2026
+    regulation35MeansTestScheduleSource2026
+    { regulation35ChildMeansTestDecisionOwnMeans with
+      applicantIdentity := 3501 }
+    regulation35ImportedRuleSourceFixture := by
+  simp [Regulation35ChildMeansTestDecisionLinked,
+    Regulation35ChildMeansTestDecisionCompliant,
+    Regulation35MeansTestAssessmentLinked,
+    Regulation35LegalAidGeneralPolicyLinked,
+    Regulation35LegalAidApplicationLinked,
+    Regulation35CaseScopeCompliant, Regulation35PersonScopeCompliant,
+    Regulation35MeansTestScheduleSourceCompliant,
+    Regulation35ImportedRuleSourceEvidenceCompliant,
+    regulation35ValidCaseScope, regulation35ComplainantPerson,
+    regulation35ChildWithDisabilityPerson,
+    regulation35ChildConsultationApplication,
+    regulation35ChildGeneralPolicy,
+    regulation35ChildMeansTestAssessment,
+    regulation35ChildFamilyMeansTest,
+    regulation35MeansTestSchedule2026,
+    regulation35MeansTestScheduleSource2026,
+    regulation35ChildMeansTestDecisionOwnMeans,
+    regulation35ImportedRuleSourceFixture]
+
 example : Regulation35MeansTestScheduleSourceCompliant
     regulation35MeansTestSchedule2026
     regulation35MeansTestScheduleSource2026 := by
