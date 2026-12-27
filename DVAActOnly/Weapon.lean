@@ -44,7 +44,8 @@ structure DVASection1WeaponEvidence where
   qualifiesUnderFirearmsControlActSection1 : Prop := False
   /-- DVA s 1(1)(b): likelihood of grievous bodily harm OR a dangerous wound
   if the object were used to commit an assault. -/
-  likelyToInflictGrievousBodilyHarmOrDangerousWoundIfUsedToCommitAssault : Prop := False
+  likelyToInflictGrievousBodilyHarmIfUsedToCommitAssault : Prop := False
+  likelyToInflictDangerousWoundIfUsedToCommitAssault : Prop := False
 
 def DVASection1WeaponQualifies (e : DVASection1WeaponEvidence) : Prop :=
   match e.weaponClass with
@@ -52,21 +53,25 @@ def DVASection1WeaponQualifies (e : DVASection1WeaponEvidence) : Prop :=
   | .firearm | .handgun =>
       e.qualifiesUnderFirearmsControlActSection1
   | .otherObject =>
-      e.likelyToInflictGrievousBodilyHarmOrDangerousWoundIfUsedToCommitAssault
+      (e.likelyToInflictGrievousBodilyHarmIfUsedToCommitAssault ∨
+        e.likelyToInflictDangerousWoundIfUsedToCommitAssault)
 
 theorem dva_s1_weapon_external_class_routes_require_opaque_FCA_qualification
     (e : DVASection1WeaponEvidence)
     (hClass : e.weaponClass ∈ dvaSection1FCAWeaponClasses)
     (h : DVASection1WeaponQualifies e) :
     e.qualifiesUnderFirearmsControlActSection1 := by
-  cases e.weaponClass <;> simp [dvaSection1FCAWeaponClasses,
-    DVASection1WeaponQualifies] at hClass h ⊢
+  cases e with
+  | mk weaponIdentity weaponClass fcaQualification grievousHarm dangerousWound =>
+    cases weaponClass <;>
+      simp_all [dvaSection1FCAWeaponClasses, DVASection1WeaponQualifies]
 
 theorem dva_s1_weapon_residual_object_requires_DVA_likelihood
     (e : DVASection1WeaponEvidence)
     (hClass : e.weaponClass = .otherObject)
     (h : DVASection1WeaponQualifies e) :
-    e.likelyToInflictGrievousBodilyHarmOrDangerousWoundIfUsedToCommitAssault := by
+    e.likelyToInflictGrievousBodilyHarmIfUsedToCommitAssault ∨
+      e.likelyToInflictDangerousWoundIfUsedToCommitAssault := by
   simpa [DVASection1WeaponQualifies, hClass] using h
 
 def DVASection1WeaponEvidence.MatchesIdentity
@@ -105,12 +110,19 @@ example : DVASection1WeaponQualifies
 
 example : DVASection1WeaponQualifies
     { weaponIdentity := 7, weaponClass := .otherObject
-      likelyToInflictGrievousBodilyHarmOrDangerousWoundIfUsedToCommitAssault := True } := by
+      likelyToInflictGrievousBodilyHarmIfUsedToCommitAssault := True } := by
+  simp [DVASection1WeaponQualifies]
+
+
+example : DVASection1WeaponQualifies
+    { weaponIdentity := 70, weaponClass := .otherObject
+      likelyToInflictDangerousWoundIfUsedToCommitAssault := True } := by
   simp [DVASection1WeaponQualifies]
 
 example : ¬ DVASection1WeaponQualifies
     { weaponIdentity := 8, weaponClass := .otherObject
-      likelyToInflictGrievousBodilyHarmOrDangerousWoundIfUsedToCommitAssault := False } := by
+      likelyToInflictGrievousBodilyHarmIfUsedToCommitAssault := False
+      likelyToInflictDangerousWoundIfUsedToCommitAssault := False } := by
   simp [DVASection1WeaponQualifies]
 
 example : ¬ DVASection1WeaponQualifies
