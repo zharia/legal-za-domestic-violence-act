@@ -9449,3 +9449,8 @@ The termination assessment was incomplete against Legal Aid Regulations 32(3) an
 ### Regulation 37 commencement source instrument identity — 27 December 2026
 
 Bound the Regulation 37 commencement event to its documentary source instrument. The event now has a positive instrument identity; source evidence must carry the same identity in its commencement entry and match the event's instrument title and commencement date. Added negative regressions for a substituted entry identity, title and date. Existing Gazette 48428 / R.3289 / 14 April 2023, locator, origin and authenticity requirements remain. The identity is an internal traceability key, not a statutory identifier or independent proof of authenticity. Audit: `source/regulation-37-commencement-source-identity-audit-2026-12-27.md`. Exact-head full CI pending.
+
+
+### Regulation 35 Legal Aid contribution scope correction — 27 December 2026
+
+Source review of Legal Aid Regulations 31(1) and 32(1) found that the prior contribution model incorrectly admitted civil-matter contributions and treated civil-matter finalisation as a stopping event. Regulation 31(1) confines partial aid to criminal matters; Regulation 32(1) provides the stopping events of full cost recovery, trial cessation, or conviction followed by direct imprisonment. Removed the unsupported civil route, require the contribution event to be criminal, and added regressions rejecting civil contribution streams and accepting criminal-trial cessation. The earlier model was over-broad; this correction is recorded in `source/regulation-35-contribution-period-audit-2026-12-27.md`. Exact-head full CI pending.
