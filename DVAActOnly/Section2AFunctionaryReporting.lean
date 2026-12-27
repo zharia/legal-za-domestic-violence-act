@@ -233,9 +233,11 @@ example : DVASection2AReportingTrigger
       riskAssessmentConducted := False
       furtherServicesProvided := False
       referralMade := False } := by
-  unfold DVASection2AReportingTrigger DVASection1FunctionaryDetailedQualifies functionaryMedical functionaryDesignated functionarySocialWorker
-    DVASection2A1DesignationValid DVASection1ProtectedPersonQualifies DVASection1Child
-  decide
+  simp [DVASection2AReportingTrigger, DVASection2ACompliant,
+    DVASection1FunctionaryDetailedQualifies, functionaryMedical,
+    functionarySocialWorker, functionaryDesignated,
+    DVASection2A1DesignationValid, DVASection1ProtectedPersonQualifies,
+    DVASection1Child, DVASection1DisabilityQualifies]
 
 example : DVASection2ACompliant
     { reporterIdentity := 77
@@ -251,11 +253,11 @@ example : DVASection2ACompliant
       riskAssessmentConducted := True
       furtherServicesProvided := False
       referralMade := False } := by
-  unfold DVASection2ACompliant DVASection2AReportingTrigger
-    DVASection1FunctionaryDetailedQualifies functionaryMedical functionarySocialWorker functionaryDesignated
-    DVASection1ProtectedPersonQualifies
-    DVASection1DisabilityQualifies
-  decide
+  simp [DVASection2AReportingTrigger, DVASection2ACompliant,
+    DVASection1FunctionaryDetailedQualifies, functionaryMedical,
+    functionarySocialWorker, functionaryDesignated,
+    DVASection2A1DesignationValid, DVASection1ProtectedPersonQualifies,
+    DVASection1Child, DVASection1DisabilityQualifies]
 
 example : ¬ DVASection2AReportingTrigger
     { reporterIdentity := 77
@@ -268,10 +270,11 @@ example : ¬ DVASection2AReportingTrigger
       riskAssessmentConducted := False
       furtherServicesProvided := False
       referralMade := False } := by
-  unfold DVASection2AReportingTrigger DVASection1FunctionaryDetailedQualifies functionaryMedical functionarySocialWorker functionaryDesignated
-    DVASection1ProtectedPersonQualifies
-    DVASection1ProtectedPersonQualifies
-  decide
+  simp [DVASection2AReportingTrigger, DVASection2ACompliant,
+    DVASection1FunctionaryDetailedQualifies, functionaryMedical,
+    functionarySocialWorker, functionaryDesignated,
+    DVASection2A1DesignationValid, DVASection1ProtectedPersonQualifies,
+    DVASection1Child, DVASection1DisabilityQualifies]
 
 
 
@@ -286,10 +289,11 @@ example : ¬ DVASection2AReportingTrigger
       riskAssessmentConducted := False
       furtherServicesProvided := False
       referralMade := False } := by
-  unfold DVASection2AReportingTrigger DVASection1FunctionaryDetailedQualifies functionaryMedical functionarySocialWorker functionaryDesignated
-    DVASection1ProtectedPersonQualifies
-    DVASection1ProtectedPersonQualifies DVASection1Child
-  decide
+  simp [DVASection2AReportingTrigger, DVASection2ACompliant,
+    DVASection1FunctionaryDetailedQualifies, functionaryMedical,
+    functionarySocialWorker, functionaryDesignated,
+    DVASection2A1DesignationValid, DVASection1ProtectedPersonQualifies,
+    DVASection1Child, DVASection1DisabilityQualifies]
 
 
 example : DVASection2AReportingTrigger
@@ -306,10 +310,11 @@ example : DVASection2AReportingTrigger
       riskAssessmentConducted := False
       furtherServicesProvided := False
       referralMade := False } := by
-  unfold DVASection2AReportingTrigger DVASection1FunctionaryDetailedQualifies functionaryMedical functionarySocialWorker functionaryDesignated
-    DVASection2A1DesignationValid DVASection1ProtectedPersonQualifies
-    DVASection1Child
-  decide
+  simp [DVASection2AReportingTrigger, DVASection2ACompliant,
+    DVASection1FunctionaryDetailedQualifies, functionaryMedical,
+    functionarySocialWorker, functionaryDesignated,
+    DVASection2A1DesignationValid, DVASection1ProtectedPersonQualifies,
+    DVASection1Child, DVASection1DisabilityQualifies]
 
 example : ¬ DVASection2AReportingTrigger
     { reporterIdentity := 79
@@ -325,10 +330,11 @@ example : ¬ DVASection2AReportingTrigger
       riskAssessmentConducted := False
       furtherServicesProvided := False
       referralMade := False } := by
-  unfold DVASection2AReportingTrigger DVASection1FunctionaryDetailedQualifies
-    DVASection2A1DesignationValid DVASection1ProtectedPersonQualifies
-    DVASection1Child
-  decide
+  simp [DVASection2AReportingTrigger, DVASection2ACompliant,
+    DVASection1FunctionaryDetailedQualifies, functionaryMedical,
+    functionarySocialWorker, functionaryDesignated,
+    DVASection2A1DesignationValid, DVASection1ProtectedPersonQualifies,
+    DVASection1Child, DVASection1DisabilityQualifies]
 
 example : ¬ DVASection2AReportingTrigger
     { reporterIdentity := 80
@@ -344,10 +350,11 @@ example : ¬ DVASection2AReportingTrigger
       riskAssessmentConducted := False
       furtherServicesProvided := False
       referralMade := False } := by
-  unfold DVASection2AReportingTrigger DVASection1FunctionaryDetailedQualifies
-    DVASection2A1DesignationValid DVASection1ProtectedPersonQualifies
-    DVASection1Child
-  decide
+  simp [DVASection2AReportingTrigger, DVASection2ACompliant,
+    DVASection1FunctionaryDetailedQualifies, functionaryMedical,
+    functionarySocialWorker, functionaryDesignated,
+    DVASection2A1DesignationValid, DVASection1ProtectedPersonQualifies,
+    DVASection1Child, DVASection1DisabilityQualifies]
 
 
 example : DVASection2AFullCompliance
