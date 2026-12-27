@@ -89,11 +89,13 @@ structure DVASection1IntimidationFacts where
   route : DVASection1IntimidationRoute
   intentToCompelComplainantToDoOrAbstainFromLawfulAct : Prop
   compelledChoice : DVASection1IntimidationCompelledChoice
+  lawfulRightForCompelledChoice : Prop
 
 def DVASection1IntimidationQualifies
     (f : DVASection1IntimidationFacts) : Prop :=
   DVASection1IntimidationRouteQualifies f.route ∧
-    f.intentToCompelComplainantToDoOrAbstainFromLawfulAct
+    f.intentToCompelComplainantToDoOrAbstainFromLawfulAct ∧
+    f.lawfulRightForCompelledChoice
 
 def dvaSection1IntimidationParagraphs :
     List DVASection1IntimidationParagraph :=
@@ -128,7 +130,14 @@ theorem dva_s1_intimidation_requires_compulsion_intent
     (f : DVASection1IntimidationFacts)
     (h : DVASection1IntimidationQualifies f) :
     f.intentToCompelComplainantToDoOrAbstainFromLawfulAct :=
-  h.2
+  h.2.1
+
+
+theorem dva_s1_intimidation_requires_lawful_right_for_selected_choice
+    (f : DVASection1IntimidationFacts)
+    (h : DVASection1IntimidationQualifies f) :
+    f.lawfulRightForCompelledChoice :=
+  h.2.2
 
 theorem dva_s1_intimidation_electronic_physical_route_requires_communication_and_fear
     (targetIdentity : Nat)
@@ -156,84 +165,105 @@ example : DVASection1IntimidationQualifies
     { complainantIdentity := 1
       route := .physicalViolence 2 True
       intentToCompelComplainantToDoOrAbstainFromLawfulAct := True
-      compelledChoice := .abstainFromSomethingComplainantHasLawfulRightToDo } := by
+      compelledChoice := .abstainFromSomethingComplainantHasLawfulRightToDo
+      lawfulRightForCompelledChoice := True } := by
   simp [DVASection1IntimidationQualifies,DVASection1IntimidationRouteQualifies]
 
 example : ¬ DVASection1IntimidationQualifies
     { complainantIdentity := 1
       route := .physicalViolence 2 True
       intentToCompelComplainantToDoOrAbstainFromLawfulAct := False
-      compelledChoice := .abstainFromSomethingComplainantHasLawfulRightToDo } := by
+      compelledChoice := .abstainFromSomethingComplainantHasLawfulRightToDo
+      lawfulRightForCompelledChoice := True } := by
   simp [DVASection1IntimidationQualifies,DVASection1IntimidationRouteQualifies]
 
 example : ¬ DVASection1IntimidationQualifies
     { complainantIdentity := 1
       route := .physicalViolence 2 False
       intentToCompelComplainantToDoOrAbstainFromLawfulAct := True
-      compelledChoice := .doSomethingComplainantHasLawfulRightToAbstainFrom } := by
+      compelledChoice := .doSomethingComplainantHasLawfulRightToAbstainFrom
+      lawfulRightForCompelledChoice := True } := by
   simp [DVASection1IntimidationQualifies,DVASection1IntimidationRouteQualifies]
 
 example : DVASection1IntimidationQualifies
     { complainantIdentity := 1
       route := .propertyDamage 3 True
       intentToCompelComplainantToDoOrAbstainFromLawfulAct := True
-      compelledChoice := .doSomethingComplainantHasLawfulRightToAbstainFrom } := by
+      compelledChoice := .doSomethingComplainantHasLawfulRightToAbstainFrom
+      lawfulRightForCompelledChoice := True } := by
   simp [DVASection1IntimidationQualifies,DVASection1IntimidationRouteQualifies]
 
 example : DVASection1IntimidationQualifies
     { complainantIdentity := 1
       route := .threatOfPhysicalViolence 2 True
       intentToCompelComplainantToDoOrAbstainFromLawfulAct := True
-      compelledChoice := .abstainFromSomethingComplainantHasLawfulRightToDo } := by
+      compelledChoice := .abstainFromSomethingComplainantHasLawfulRightToDo
+      lawfulRightForCompelledChoice := True } := by
   simp [DVASection1IntimidationQualifies,DVASection1IntimidationRouteQualifies]
 
 example : DVASection1IntimidationQualifies
     { complainantIdentity := 1
       route := .threatOfPropertyDamage 3 True
       intentToCompelComplainantToDoOrAbstainFromLawfulAct := True
-      compelledChoice := .doSomethingComplainantHasLawfulRightToAbstainFrom } := by
+      compelledChoice := .doSomethingComplainantHasLawfulRightToAbstainFrom
+      lawfulRightForCompelledChoice := True } := by
   simp [DVASection1IntimidationQualifies,DVASection1IntimidationRouteQualifies]
 
 example : DVASection1IntimidationQualifies
     { complainantIdentity := 1
       route := .deprivationOfLiberty 2 True
       intentToCompelComplainantToDoOrAbstainFromLawfulAct := True
-      compelledChoice := .abstainFromSomethingComplainantHasLawfulRightToDo } := by
+      compelledChoice := .abstainFromSomethingComplainantHasLawfulRightToDo
+      lawfulRightForCompelledChoice := True } := by
   simp [DVASection1IntimidationQualifies,DVASection1IntimidationRouteQualifies]
 
 example : DVASection1IntimidationQualifies
     { complainantIdentity := 1
       route := .threatOfLibertyDeprivation 2 True
       intentToCompelComplainantToDoOrAbstainFromLawfulAct := True
-      compelledChoice := .doSomethingComplainantHasLawfulRightToAbstainFrom } := by
+      compelledChoice := .doSomethingComplainantHasLawfulRightToAbstainFrom
+      lawfulRightForCompelledChoice := True } := by
   simp [DVASection1IntimidationQualifies,DVASection1IntimidationRouteQualifies]
 
 example : DVASection1IntimidationQualifies
     { complainantIdentity := 1
       route := .electronicThreatOfPhysicalViolence 2 .conveyingThreat True True
       intentToCompelComplainantToDoOrAbstainFromLawfulAct := True
-      compelledChoice := .abstainFromSomethingComplainantHasLawfulRightToDo } := by
+      compelledChoice := .abstainFromSomethingComplainantHasLawfulRightToDo
+      lawfulRightForCompelledChoice := True } := by
   simp [DVASection1IntimidationQualifies,DVASection1IntimidationRouteQualifies]
 
 example : ¬ DVASection1IntimidationQualifies
     { complainantIdentity := 1
       route := .electronicThreatOfPhysicalViolence 2 .causingComplainantToReceiveThreat True False
       intentToCompelComplainantToDoOrAbstainFromLawfulAct := True
-      compelledChoice := .doSomethingComplainantHasLawfulRightToAbstainFrom } := by
+      compelledChoice := .doSomethingComplainantHasLawfulRightToAbstainFrom
+      lawfulRightForCompelledChoice := True } := by
   simp [DVASection1IntimidationQualifies,DVASection1IntimidationRouteQualifies]
 
 example : DVASection1IntimidationQualifies
     { complainantIdentity := 1
       route := .electronicThreatOfPropertyDamage 3 .causingComplainantToReceiveThreat True True
       intentToCompelComplainantToDoOrAbstainFromLawfulAct := True
-      compelledChoice := .doSomethingComplainantHasLawfulRightToAbstainFrom } := by
+      compelledChoice := .doSomethingComplainantHasLawfulRightToAbstainFrom
+      lawfulRightForCompelledChoice := True } := by
   simp [DVASection1IntimidationQualifies,DVASection1IntimidationRouteQualifies]
 
 example : ¬ DVASection1IntimidationQualifies
     { complainantIdentity := 1
       route := .electronicThreatOfPropertyDamage 3 .conveyingThreat False True
       intentToCompelComplainantToDoOrAbstainFromLawfulAct := True
-      compelledChoice := .abstainFromSomethingComplainantHasLawfulRightToDo } := by
+      compelledChoice := .abstainFromSomethingComplainantHasLawfulRightToDo
+      lawfulRightForCompelledChoice := True } := by
+  simp [DVASection1IntimidationQualifies,DVASection1IntimidationRouteQualifies]
+
+
+example : ¬ DVASection1IntimidationQualifies
+    { complainantIdentity := 1
+      route := .physicalViolence 2 True
+      intentToCompelComplainantToDoOrAbstainFromLawfulAct := True
+      compelledChoice := .abstainFromSomethingComplainantHasLawfulRightToDo
+      lawfulRightForCompelledChoice := False } := by
   simp [DVASection1IntimidationQualifies,DVASection1IntimidationRouteQualifies]
 
 end DomesticViolenceAct
