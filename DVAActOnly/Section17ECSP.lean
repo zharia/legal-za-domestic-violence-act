@@ -79,6 +79,20 @@ theorem dva_s17_3_s5b_failure_mapping_is_injective
   cases left <;> cases right <;>
     simp_all [DVASection5B11Paragraph.failure]
 
+
+def DVASection5B11Paragraph.OffenceCommitted
+    (paragraph : DVASection5B11Paragraph)
+    (facts : Section17ECSPOffenceFacts) : Prop :=
+  Section17ECSPOffenceCommitted
+    { facts with failure := paragraph.failure }
+
+theorem dva_s17_3_s5b_paragraph_selects_its_own_failure_predicate
+    (paragraph : DVASection5B11Paragraph)
+    (facts : Section17ECSPOffenceFacts) :
+    DVASection5B11Paragraph.OffenceCommitted paragraph facts =
+      Section17ECSPOffenceCommitted
+        { facts with failure := paragraph.failure } := rfl
+
 /-! ## Service-provider and employee actor identity -/
 
 structure Section17ECSPActorIdentityLink where
