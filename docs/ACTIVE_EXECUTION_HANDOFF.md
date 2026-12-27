@@ -20,11 +20,11 @@ Coercive behaviour is represented by its two enacted alternatives: compelled abs
 
 ## Current active work
 
-DVA section 1(2)(a)–(c) is accepted in the Act-only core. Paragraphs (a)–(b) passed exact-head full CI [52176677591](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52176677591); paragraph (c) passed [52176561511](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52176561511). The external Protection from Harassment Act classification remains opaque; no external content is imported.
+Section 1(2)(a)–(c) is accepted in the Act-only core. The final "this Act includes the regulations" definition is also accepted as a single literal external-reference marker only; exact-head full CI [52177056633](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52177056633) passed. No regulations are imported or formalised.
 
-The final "this Act includes the regulations" definition is now represented only as a literal DVA cross-reference marker. Core integration passed; executable inventory and exact-head full CI are pending. No regulations are imported, defined or formalised.
+The DVA-only educator module is integrated and under exact-head verification. It preserves the DVA's own activity alternatives, professional-service examples, eight institution classes and the explicit extracurricular-appointee inclusion. External school/FET/higher-education statutory classifications remain opaque; no external Act content is imported.
 
-The next earliest outstanding section 1 defined term is **educator**. Rework it in the Act-only path from the DVA's own wording: preserve its own activity and inclusion alternatives, and leave every external statutory/institutional classification as an opaque cross-reference. Do not import or formalise the other Acts named by the DVA. Continue through the remaining section 1 definitions in statutory order, then the rest of Act 116 and its amendments.
+The next section 1 definition in statutory order is **electronic communication**. Preserve the DVA's open-ended representation list and its requirement that the representation be disclosed by means of an electronic communications service. Treat the service qualification as a DVA-internal dependency to be connected to the later service definition; do not import the Electronic Communications Act or any external network/service rules.
 
 > **HISTORICAL HANDOFF SNAPSHOTS BELOW — SUPERSEDED.** These records preserve prior work and decisions. They may contain obsolete scope statements, stale code heads, old CI statuses, or references to external legislation, regulations, directives, National Instructions, Legal Aid, case law, forms or manuals. None of that material is current DVA scope or an active task. Do not resume or count it. Where an older statement conflicts with the binding project boundary and active build status above, this current handoff, `docs/DVA_SCOPE_MANDATE.md` and `AGENTS.md` control.
 
