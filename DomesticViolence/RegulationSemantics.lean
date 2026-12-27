@@ -5750,6 +5750,50 @@ def Regulation35ChildMeansTestDecisionLinked
   (∃ child, child ∈ scope.persons ∧
     child.personIdentity = decision.childIdentity ∧ child.isChild)
 
+/-- Legal Aid Regulation 23(5) is a separate domestic-violence child
+ground. The grant remains permissive, but if this ground is relied upon the
+child's best interests must require the aid and substantial injustice must
+otherwise result. -/
+structure Regulation35ChildDomesticViolenceAidGround where
+  caseIdentity : Nat
+  applicantIdentity : Nat
+  childIdentity : Nat
+  domesticViolenceMatter : Prop
+  applicationConsidered : Prop
+  bestInterestsAssessmentRecorded : Prop
+  requiredToProtectBestInterests : Prop
+  substantialInjusticeAssessmentRecorded : Prop
+  substantialInjusticeWouldOtherwiseResult : Prop
+  legalAidGrantedUnderRegulation23_5 : Prop
+
+def Regulation35ChildDomesticViolenceAidGroundCompliant
+    (ground : Regulation35ChildDomesticViolenceAidGround) : Prop :=
+  0 < ground.caseIdentity ∧
+  0 < ground.applicantIdentity ∧
+  ground.childIdentity = ground.applicantIdentity ∧
+  ground.domesticViolenceMatter ∧
+  (ground.applicationConsidered →
+    (ground.bestInterestsAssessmentRecorded ∧
+     ground.substantialInjusticeAssessmentRecorded)) ∧
+  (ground.legalAidGrantedUnderRegulation23_5 →
+    (ground.applicationConsidered ∧
+     ground.requiredToProtectBestInterests ∧
+     ground.substantialInjusticeWouldOtherwiseResult))
+
+def Regulation35ChildDomesticViolenceAidGroundLinked
+    (scope : Regulation35CaseScope)
+    (application : Regulation35LegalAidApplication)
+    (ground : Regulation35ChildDomesticViolenceAidGround)
+    (source : Regulation35ImportedRuleSourceEvidence) : Prop :=
+  Regulation35LegalAidApplicationLinked scope application ∧
+  application.proceedingIsCivilMatter ∧
+  Regulation35ImportedRuleSourceEvidenceCompliant source ∧
+  Regulation35ChildDomesticViolenceAidGroundCompliant ground ∧
+  ground.caseIdentity = application.caseIdentity ∧
+  ground.applicantIdentity = application.applicantIdentity ∧
+  (∃ child, child ∈ scope.persons ∧
+    child.personIdentity = ground.childIdentity ∧ child.isChild)
+
 /-- Regulation 36 repeals R.1311/1999 while preserving prior acts that could
 have been done under a corresponding provision of the new regulations. -/
 structure Regulation36Transitional where
