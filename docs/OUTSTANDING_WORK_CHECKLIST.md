@@ -8,7 +8,7 @@ Nothing outside the enacted DVA corpus is included. Regulations, prescribed form
 
 ## Latest accepted increment — 27 December 2026
 
-<badge color="success">Full CI passed</badge> Exact-head run [52165034871](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52165034871) passed at code head `e29144daf1312693fd3c3c0854fe22560f8d901c`, including whitespace validation, proof-hole scan, Lake resolution, full DVA-only Lean build and executable inventory.
+**Full CI passed.** Exact-head run [52165034871](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52165034871) passed at code head `e29144daf1312693fd3c3c0854fe22560f8d901c`, including whitespace validation, proof-hole scan, Lake resolution, full DVA-only Lean build and executable inventory.
 
 ### Current formalisation coverage
 
