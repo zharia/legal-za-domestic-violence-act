@@ -3320,7 +3320,7 @@ def Regulation28OffenceEstablished (f : Regulation28FailureFacts) : Prop :=
   f.failedToAppearAtSpecifiedPlaceDateTime ∨ f.failedToRemainInAttendance
 
 def Regulation28SentenceLawful (f : Regulation28FailureFacts) : Prop :=
-  (f.convicted ↔ (f.fineImposed ∨ f.imprisonmentImposed)) ∧
+  ((f.fineImposed ∨ f.imprisonmentImposed) → f.convicted) ∧
   (f.imprisonmentImposed → f.imprisonmentYears ≤ 1)
 
 /-- Regulation 28(4): the court has a discretion, not a duty, to issue a
