@@ -13,7 +13,7 @@ The DVA introduces the examples with inclusive wording. DVAActOnly/EmotionalVerb
 3. obsessive possessiveness or jealousy constituting a serious invasion of privacy, liberty, integrity or security;
 4. wilful damage or destruction of property in the complainant's close vicinity;
 5. harm or threat of harm to an animal whose welfare affects the complainant;
-6. non-consensual disclosure or threatened disclosure of private information, including sexual orientation or other private information;
+6. disclosure or threatened disclosure of private information to others, without consent, including sexual orientation or other private information;
 7. threats against another person or their property concerning death, injury or damage; and
 8. threats of suicide or self-harm.
 
@@ -49,3 +49,8 @@ DVASection1EmotionalAbuseFacts now separately requires conduct towards the compl
 ## Verification accepted
 
 Exact-head full CI [52166120106](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52166120106) passed at code head `6bec4ee71f9329a111742996e63019d5f796bfa2`, including the emotional-abuse module, Act-only core and executable inventory.
+
+
+## Disclosure-to-others condition
+
+The private-information illustration now separately requires disclosure (or threatened disclosure) to others, absence of complainant consent, and private information of the stated class. The subject identity remains tied to the complainant. This preserves the DVA's distinct 'to others' and non-consent qualifiers.
