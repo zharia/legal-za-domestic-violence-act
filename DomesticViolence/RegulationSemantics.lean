@@ -4556,6 +4556,53 @@ def Regulation35LegalAidApplicationLinked
        (application.opposingPartyRepresentedByPractitionerOrIsPractitioner ∨
         application.applicantOver60 ∨ application.applicantDisabled))
 
+/-- Legal Aid Regulation 9(1), as amended in 2021, supplies the
+general civil-matter merits, enforceability and resource gates. Regulation
+9(3)(c) removes the requirement for a merit report in a domestic-violence
+matter pursued to protect a child's best interests; it does not remove the
+other Regulation 9(1) criteria. -/
+structure Regulation35CivilLegalAidAssessment where
+  caseIdentity : Nat
+  applicantIdentity : Nat
+  domesticViolenceMatter : Prop
+  civilMatter : Prop
+  protectionOfChildBestInterests : Prop
+  goodProspectsOfSuccess : Prop
+  goodProspectsOfEnforcement : Prop
+  necessaryResourcesAvailable : Prop
+  meritReportApplicable : Prop
+  writtenMeritReportRequired : Prop
+  writtenMeritReportPrepared : Prop
+
+def Regulation35CivilLegalAidAssessmentCompliant
+    (assessment : Regulation35CivilLegalAidAssessment) : Prop :=
+  0 < assessment.caseIdentity ∧
+  0 < assessment.applicantIdentity ∧
+  assessment.domesticViolenceMatter ∧
+  assessment.civilMatter ∧
+  assessment.goodProspectsOfSuccess ∧
+  assessment.goodProspectsOfEnforcement ∧
+  assessment.necessaryResourcesAvailable ∧
+  (assessment.protectionOfChildBestInterests →
+    ¬ assessment.writtenMeritReportRequired) ∧
+  (¬ assessment.protectionOfChildBestInterests ∧
+      assessment.meritReportApplicable →
+    assessment.writtenMeritReportRequired) ∧
+  (assessment.writtenMeritReportRequired →
+    (assessment.meritReportApplicable ∧
+     assessment.writtenMeritReportPrepared))
+
+/-- Join the general Regulation 9 civil-merits assessment to the exact
+Regulation 13 applicant and case. -/
+def Regulation35CivilLegalAidAssessmentLinked
+    (scope : Regulation35CaseScope)
+    (application : Regulation35LegalAidApplication)
+    (assessment : Regulation35CivilLegalAidAssessment) : Prop :=
+  Regulation35LegalAidApplicationLinked scope application ∧
+  Regulation35CivilLegalAidAssessmentCompliant assessment ∧
+  assessment.caseIdentity = application.caseIdentity ∧
+  assessment.applicantIdentity = application.applicantIdentity
+
 /-- General policy under Legal Aid Regulation 2, which remains
 relevant to the Regulation 35 incorporation where the DVA proceeding is a
 civil matter. The child-resident route is distinct from the ordinary
