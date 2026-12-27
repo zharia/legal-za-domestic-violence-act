@@ -51,3 +51,8 @@ The health-care-personnel route no longer stores duplicated untyped proposition 
 ## Downstream health-care-personnel refinement
 
 The health-care-personnel branch now consumes the dedicated `DVASection1HealthCarePersonnelFacts` type, requires both statutory conditions, and binds its person identity to the functionary. This refinement passed exact-head full CI [52186339431](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52186339431).
+
+
+## Medical-practitioner integration refinement
+
+The medical-practitioner route now consumes `DVASection1MedicalPractitionerFacts`, requires the registration qualification, and binds the same person identity. The s 2A, s 2B and reporting-protection consumers retain the detailed route and reporter identity binding. Exact-head full CI [52187191326](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52187191326) passed.
