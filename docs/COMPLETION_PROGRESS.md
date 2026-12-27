@@ -10045,3 +10045,8 @@ The module is imported into `DomesticViolenceActCore`; the executable reports tw
 The Act-only model is imported into `DomesticViolenceActCore`; the executable reports two mechanisms and four property nexus classes. Exact-head full CI [52170531182](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52170531182) passed at code head `95055fb067709c68f3a18279eeb9d27c0682d269`, including whitespace validation, proof-hole scan, Lake resolution, full DVA-only Lean build and executable inventory. The accepted model distinguishes actual wilful damage/destruction from threats, and binds all four property nexus alternatives to the same complainant/property identities.
 
 Source records: `source/dva-section1-damage-to-property-2026-12-27.md` and `source/b1-primary-source-reconciliation-section-1-damage-to-property-2026-12-27.md`.
+
+
+## Elder-abuse scope correction — 27 December 2026
+
+The source audit found that the DVA definition includes the express condition "occurring within a domestic relationship" after its Older Persons Act s 30(2) cross-reference. The first DVA-only draft omitted that DVA condition. The module now requires the DVA section 1 domestic-relationship predicate, linked to the same complainant and respondent, in addition to the opaque s 30(2) qualification. No Older Persons Act definition, age threshold, trust relationship, conduct list or harm/distress test is imported. The traceability row was corrected to retire the external substantive model from the active DVA-only path. The proof/fixture correction is commit `f4c6dfb05faca1eb5046db303f8a5f4a95e5dc31`; exact-head CI is pending.
