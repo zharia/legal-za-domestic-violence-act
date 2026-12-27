@@ -174,7 +174,7 @@ theorem dva_s1_sexual_harassment_paragraph_b_requires_effect
     (hRoute : f.mechanism = .unwelcomeSexualConductOrCommunication) :
     f.conductOffendsIntimidatesOrHumiliatesComplainant := by
   simp [DVASection1SexualHarassmentQualifies,hRoute] at h
-  exact h.2.2.2.2
+  exact h.2.2.2.2.2
 
 theorem dva_s1_sexual_harassment_reward_requires_sexually_oriented_request
     (f : DVASection1SexualHarassmentFacts)
