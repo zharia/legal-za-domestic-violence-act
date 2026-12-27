@@ -24160,13 +24160,13 @@ example : ¬ Regulation35LegalAidContributionJoinCompliant
     regulation35PartialAidAssessment,
     regulation35LegalAidContributionEvent]
 
-/-- A civil partial-aid contribution stream must stop when the civil
-matter is finalised. -/
+/-- Partial-aid contributions under Legal Aid Regulation 31 cannot
+be represented as a civil-matter contribution stream. -/
 example : ¬ Regulation35LegalAidContributionJoinCompliant
     { regulation35LegalAidContributionJoin with
       contributionEvent := {
         regulation35LegalAidContributionEvent with
-        civilMatterFinalised := True
+        matterIsCriminal := False
       } } := by
   simp [Regulation35LegalAidContributionJoinCompliant,
     Regulation35PartialLegalAidAssessmentCompliant,
@@ -24175,13 +24175,12 @@ example : ¬ Regulation35LegalAidContributionJoinCompliant
     regulation35PartialAidAssessment,
     regulation35LegalAidContributionEvent]
 
-/-- Once the civil matter is finalised, the contribution stream may be
-closed and the stop condition is satisfied. -/
+/-- Cessation of the criminal trial is a statutory stopping event. -/
 example : Regulation35LegalAidContributionJoinCompliant
     { regulation35LegalAidContributionJoin with
       contributionEvent := {
         regulation35LegalAidContributionEvent with
-        civilMatterFinalised := True
+        criminalTrialCeased := True
         contributionsStopped := True
       } } := by
   simp [Regulation35LegalAidContributionJoinCompliant,
