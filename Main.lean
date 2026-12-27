@@ -26,6 +26,8 @@ def main : IO Unit := do
   IO.println s!"Section 1 third-party actor respondent-nexus routes: {dvaSection1ThirdPartyActorNexusRoutes.length}"
   IO.println s!"Section 1 third-party actor participation routes: {dvaSection1ThirdPartyActorParticipationRoutes.length}"
   IO.println s!"Section 1 respondent routes: {dvaSection1RespondentRoutes.length}"
+  IO.println s!"Section 1 weapon classes: {dvaSection1WeaponClasses.length}"
+  IO.println s!"Section 1 externally cross-referenced weapon classes: {dvaSection1FCAWeaponClasses.length}"
   IO.println s!"Section 1 residual-behaviour natures: {dvaSection1ResidualBehaviourNatures.length}"
   IO.println s!"Section 1 unauthorised-entry premises: {dvaSection1UnauthorisedEntryPremisesKinds.length}"
   IO.println s!"Section 1 child-exposure modes: {dvaSection1ChildExposureModes.length}"
