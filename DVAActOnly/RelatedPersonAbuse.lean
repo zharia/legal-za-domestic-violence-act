@@ -43,9 +43,6 @@ def DVASection1RelatedPersonAbuseRouteQualifies :
   | .commitViolenceAgainstOrDamageRelatedPersonProperty violence damage =>
       violence ∨ damage
 
-def dvaSection1RelatedPersonAbuseRoutes :
-    List DVASection1RelatedPersonAbuseRoute := []
-
 /-- A finite route inventory independent of fact-bearing constructors. -/
 inductive DVASection1RelatedPersonAbuseRouteKind
   | threatenComplainant
