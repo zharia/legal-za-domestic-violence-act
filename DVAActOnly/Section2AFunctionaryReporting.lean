@@ -91,7 +91,7 @@ example : DVASection2AReportingTrigger
       furtherServicesProvided := False
       referralMade := False } := by
   unfold DVASection2AReportingTrigger DVASection1FunctionaryQualifies
-    DVASection1ProtectedPersonQualifies DVASection1Child
+    DVASection2A1DesignationValid DVASection1ProtectedPersonQualifies DVASection1Child
   decide
 
 example : DVASection2ACompliant
