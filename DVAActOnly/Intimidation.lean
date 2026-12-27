@@ -202,7 +202,7 @@ example : ¬ DVASection1IntimidationQualifies
 
 example : DVASection1IntimidationQualifies
     { complainantIdentity := 1
-      route := .electronicThreatOfPropertyDamage 3 .conveyingThreat True True
+      route := .electronicThreatOfPropertyDamage 3 .causingComplainantToReceiveThreat True True
       intentToCompelComplainantToDoOrAbstainFromLawfulAct := True } := by
   decide
 
