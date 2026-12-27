@@ -1,3 +1,5 @@
+import DVAActOnly.Section5BProviderDuties
+
 namespace DomesticViolenceAct
 
 /-!
@@ -23,22 +25,22 @@ inductive Section17ECSPActor
 structure Section17ECSPOffenceFacts where
   actor : Section17ECSPActor
   failure : Section17ECSPFailure
-  requiredInformationNotProvidedWithinFiveDaysOrExtension : Prop
-  materiallyFalseStatementInSpecifiedAffidavit : Prop
-  removalOrDisablingOrderNotCompliedWith : Prop
-  respondentNotNotifiedWithin48Hours : Prop
+  responseFacts : DVASection5BResponseFacts
+  affidavitFacts : DVASection5BFalseAffidavitFacts
+  removalOrderFacts : DVASection5BRemovalOrderFacts
+  notificationFacts : DVASection5BRespondentNotificationFacts
 
 def Section17ECSPOffenceCommitted
     (f : Section17ECSPOffenceFacts) : Prop :=
   match f.failure with
   | .failureToProvideRequiredInformationInTime =>
-      f.requiredInformationNotProvidedWithinFiveDaysOrExtension
+      DVASection5BInformationResponseFailure f.responseFacts
   | .materiallyFalseAffidavitStatement =>
-      f.materiallyFalseStatementInSpecifiedAffidavit
+      DVASection5BMateriallyFalseAffidavitOffence f.affidavitFacts
   | .failureToComplyWithRemovalOrDisablingOrder =>
-      f.removalOrDisablingOrderNotCompliedWith
+      DVASection5BRemovalOrderFailure f.removalOrderFacts
   | .failureToNotifyRespondentWithin48Hours =>
-      f.respondentNotNotifiedWithin48Hours
+      DVASection5BRespondentNotificationFailure f.notificationFacts
 
 theorem section17_3_ecsp_failure_routes_count :
     ([
