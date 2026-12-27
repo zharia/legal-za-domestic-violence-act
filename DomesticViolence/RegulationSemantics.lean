@@ -5029,6 +5029,8 @@ def Regulation35LegalAidContributionEventCompliant
   0 < event.caseIdentity ∧
   0 < event.applicantIdentity ∧
   0 < event.contributionPeriodIdentity ∧
+  (event.matterIsCivil ∨ event.matterIsCriminal) ∧
+  ¬ (event.matterIsCivil ∧ event.matterIsCriminal) ∧
   (event.partialAidGranted →
     (event.contributionScheduleIdentity.isSome ∧
      0 < event.manualContributionAmount ∧
