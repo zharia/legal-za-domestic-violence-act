@@ -39,3 +39,8 @@ DVASection2AReportingProtectionProcedureLink now connects the section 2A functio
 ## Exact-head verification accepted
 
 Exact-head full CI [52164865994](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52164865994) passed at code head `1a4d2b618bffed7dc7725abb150aeec3a2ad2b27`, including the section 2A procedure/protection links and section 2B protection model.
+
+
+## Integrated core verification accepted
+
+The section 2A(3) and 2B(3) good-faith immunity/confidentiality models, including report and reporter identity links, passed in integrated exact-head CI [52165034871](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52165034871) at `e29144daf1312693fd3c3c0854fe22560f8d901c`.
