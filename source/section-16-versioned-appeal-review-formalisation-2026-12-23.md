@@ -35,3 +35,8 @@ B1 candidate `DVA:component:s-16` is the unnumbered section body. The original s
 ## 5. Verification
 
 **Verified code head:** `1661711995bbfad18b9e13a5e68b38e6a8be27cf`. Exact-head full CI [run 51443625486](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51443625486) passed, including pinned Lean toolchain, full formalisation build, proof-hole scan and executable model inventory.
+
+
+### Regulation 33 stable register identity — 27 December 2026
+
+The Regulation 33 register model now gives the register itself a positive identity, separate from the clerk identity and the matter/notice/outcome identities. Each `Regulation33RecordIdentityLink` carries that register identity; `Regulation33RegisterCollectionCompliant` requires every entry in a collection to belong to the same register as well as the same clerk. `Regulation33RegisterSourceEvidence` now carries the register identity and a separate identity recorded in the source record, both joined to the entry's register identity. Added regressions rejecting a row assigned to another register despite sharing the same clerk, a zero register identity, and source evidence naming a different register. This closes the prior gap where a collection was grouped only by clerk, allowing records from two separate registers maintained by the same clerk to be combined and treated as one. Exact-head CI pending.
