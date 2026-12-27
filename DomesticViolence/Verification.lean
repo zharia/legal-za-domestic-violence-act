@@ -22415,6 +22415,45 @@ example : Regulation34FinancialAssistanceSourceEvidenceLinked
     Regulation34Compliant, regulation34ComplainantOnlyJoin,
     regulation34ComplainantOnlyOrder, regulation34ComplainantOnlySource]
 
+def regulation34BothPartiesSource : Regulation34FinancialAssistanceSourceEvidence :=
+  { regulation34ComplainantOnlySource with
+      meansFindingSubjectIdentities := [3402, 3403]
+      meansFindingSubjectIdentitiesInRecord := [3402, 3403] }
+
+example : Regulation34FinancialAssistanceSourceEvidenceLinked
+    regulation34BothPartiesJoin regulation34BothPartiesSource := by
+  simp [Regulation34FinancialAssistanceSourceEvidenceLinked,
+    Regulation34FinancialAssistanceJoinCompliant,
+    Regulation34FinancialAssistanceIdentityLinked,
+    Regulation34OptionalIdentityPositive, Regulation34Compliant,
+    regulation34BothPartiesJoin, regulation34BothPartiesOrder,
+    regulation34ComplainantOnlyJoin, regulation34ComplainantOnlyOrder,
+    regulation34BothPartiesSource, regulation34ComplainantOnlySource]
+
+/-- Duplicate subject entries are not a valid party-to-means-finding map. -/
+example : ¬ Regulation34FinancialAssistanceJoinCompliant
+    { regulation34ComplainantOnlyJoin with
+      identity := {
+        regulation34ComplainantOnlyJoin.identity with
+        meansFindingSubjectIdentities := [3402, 3402]
+      } } := by
+  simp [Regulation34FinancialAssistanceJoinCompliant,
+    Regulation34FinancialAssistanceIdentityLinked,
+    Regulation34OptionalIdentityPositive, Regulation34Compliant,
+    regulation34ComplainantOnlyJoin, regulation34ComplainantOnlyOrder]
+
+/-- A means-finding subject cannot be an unrelated third-party identity. -/
+example : ¬ Regulation34FinancialAssistanceJoinCompliant
+    { regulation34ComplainantOnlyJoin with
+      identity := {
+        regulation34ComplainantOnlyJoin.identity with
+        meansFindingSubjectIdentities := [3404]
+      } } := by
+  simp [Regulation34FinancialAssistanceJoinCompliant,
+    Regulation34FinancialAssistanceIdentityLinked,
+    Regulation34OptionalIdentityPositive, Regulation34Compliant,
+    regulation34ComplainantOnlyJoin, regulation34ComplainantOnlyOrder]
+
 /-- A State-payment order, cost evidence and means proof must be
 three distinct source artifacts, not one artifact relabelled by role. -/
 example : ¬ Regulation34FinancialAssistanceSourceEvidenceLinked
