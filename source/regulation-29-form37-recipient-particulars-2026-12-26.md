@@ -83,3 +83,8 @@ Intermediate semantics-only commits `d45ae86`, `da3b731`, `f1d181b`, `d06ecf3`, 
 ### Regulation 29 shared-document / separate-service precision — 27 December 2026
 
 The earlier predicate required the station-commander and National Commissioner notification artifacts to have different artifact identities. That was too strong: Regulation 29 requires notification to two distinct recipients and service under Regulation 32, but does not require two different underlying digital files. The model now permits the same Form 37 artifact to be included in both recipient-specific service packets. Recipient identity continuity, separate service objects, separate service-return artifact identities and record identities, chronology, the 24-hour outer limit, and ICMS capture remain independently enforced. The former negative regression has been replaced by a positive shared-artifact regression. This preserves distinct legal service events without inventing a separate-file requirement. Exact-head CI pending.
+
+
+### Exact-head CI acceptance — Regulation 29 shared Form 37 artifact
+
+The corrected Regulation 29 model permits one Form 37 digital artifact to appear in both recipient-specific service packets while preserving the two recipients, two service events, separate returns and chronology. It passed the pinned Lean build, proof-hole scan and executable model inventory at code head `ffbfd6bb633dab862b56293ba05a689af9415264`, Actions run [52061108494](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52061108494). The preceding semantics-only commit `6c7c61ccf00cad58f9fef192be7ba424d35a6d93` failed inventory before the positive shared-artifact regression was added; the corrected fixture commit passed.
