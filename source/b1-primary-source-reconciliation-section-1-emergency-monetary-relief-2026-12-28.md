@@ -5,7 +5,7 @@
 **Original source:** Act 116 of 1998, GG 19537, printed folio 5  
 **Exact collation:** `source/section-1-emergency-monetary-relief-emotional-abuse-exact-collation.md`, definition 1  
 **Hierarchy:** one unnumbered definition parent with two lettered limbs: (a) compensation; (b) maintenance. Paragraph (a) contains seven roman-numbered categories.  
-**Status:** exact source/current-text collation recorded; Act-only model integrated; exact-head CI pending.
+**Status:** exact source/current-text collation recorded; Act-only model accepted in exact-head full CI 52182187910.
 
 ## Paragraph (a) — compensation
 
@@ -20,3 +20,6 @@ This is a separate category, not an eighth compensation expense. It requires a c
 ## Formalisation boundary
 
 `DVAActOnly/EmergencyMonetaryRelief.lean` keeps the two limbs separate. It does not import the Maintenance Act, define maintenance proceedings, or model the separate s 7(4) judicial power.
+
+
+Exact-head full CI [52182187910](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52182187910) passed at `e1d2eb5c005bf959e8b447bb29b7feba5f0644fc`.
