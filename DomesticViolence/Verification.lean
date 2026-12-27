@@ -25684,6 +25684,30 @@ example : ¬ Regulation35ChildMeansTestDecisionCompliant
   simp [Regulation35ChildMeansTestDecisionCompliant,
     regulation35ChildMeansTestDecisionGuardianMeans]
 
+/-- The asset calculation must identify the same guardian whose
+means are considered; matching only the income artefact is insufficient. -/
+example : ¬ Regulation35ChildMeansTestDecisionCompliant
+    { regulation35ChildMeansTestDecisionGuardianMeans with
+      assetCalculationSubjectIdentity := 3502 } := by
+  simp [Regulation35ChildMeansTestDecisionCompliant,
+    regulation35ChildMeansTestDecisionGuardianMeans]
+
+/-- The parent/guardian relationship evidence must have a usable source
+locator, not merely an evidence identifier. -/
+example : ¬ Regulation35ChildMeansTestDecisionCompliant
+    { regulation35ChildMeansTestDecisionGuardianMeans with
+      parentGuardianRelationshipSourceLocator := "" } := by
+  simp [Regulation35ChildMeansTestDecisionCompliant,
+    regulation35ChildMeansTestDecisionGuardianMeans]
+
+/-- The identified parent/guardian must be the same person whose means
+are considered in the assessment. -/
+example : ¬ Regulation35ChildMeansTestDecisionCompliant
+    { regulation35ChildMeansTestDecisionGuardianMeans with
+      parentOrGuardianIdentity := some 3504 } := by
+  simp [Regulation35ChildMeansTestDecisionCompliant,
+    regulation35ChildMeansTestDecisionGuardianMeans]
+
 /-- A recorded means-test pass/fail outcome cannot contradict the
 income and asset values in the linked assessment. -/
 example : ¬ Regulation35ChildMeansTestDecisionLinked
