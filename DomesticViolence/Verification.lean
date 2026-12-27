@@ -23063,7 +23063,9 @@ def regulation35ChildMeansTestLinked :
 example : Regulation35MeansTestScheduleSourceCompliant
     regulation35MeansTestSchedule2026
     regulation35MeansTestScheduleSource2026 := by
-  decide
+  simp [Regulation35MeansTestScheduleSourceCompliant,
+    regulation35MeansTestSchedule2026,
+    regulation35MeansTestScheduleSource2026]
 
 example : Regulation35MeansTestAssessmentLinked
     regulation35ValidCaseScope regulation35ComplainantMeansTestLinked
