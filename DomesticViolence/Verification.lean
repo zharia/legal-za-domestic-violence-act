@@ -21117,6 +21117,57 @@ example : ¬ Regulation29NotificationSourceEvidenceLinked
     regulation29ValidHandService, regulation29ValidElectronicService,
     regulation29ValidServiceReturn, regulation29ValidNotificationSource]
 
+/-- The two recipient notifications require separate service events,
+even when the same Form 37 document and artifact are reused. -/
+example : ¬ Regulation29NotificationSourceEvidenceLinked
+    { regulation29ValidNotification with
+      nationalCommissionerService := {
+        regulation29ValidNotification.nationalCommissionerService with
+        serviceEventIdentity := 29020
+      } }
+    regulation29ValidNotificationSource := by
+  simp [Regulation29NotificationSourceEvidenceLinked,
+    Regulation29Compliant, Regulation29IdentityLinked,
+    Regulation29Form37ContentComplete, Regulation29Within24Hours,
+    Regulation29RecipientServiceCompliant, Regulation32ReturnCompliant,
+    regulation29ValidNotification, regulation29ValidForm37,
+    regulation29ValidHandService, regulation29ValidElectronicService,
+    regulation29ValidServiceReturn, regulation29ValidNotificationSource]
+
+/-- A recipient service cannot cite a different Form 37 document from
+the document retained in the court record. -/
+example : ¬ Regulation29NotificationSourceEvidenceLinked
+    { regulation29ValidNotification with
+      stationCommanderService := {
+        regulation29ValidNotification.stationCommanderService with
+        notificationDocumentIdentity := 29099
+      } }
+    regulation29ValidNotificationSource := by
+  simp [Regulation29NotificationSourceEvidenceLinked,
+    Regulation29Compliant, Regulation29IdentityLinked,
+    Regulation29Form37ContentComplete, Regulation29Within24Hours,
+    Regulation29RecipientServiceCompliant, Regulation32ReturnCompliant,
+    regulation29ValidNotification, regulation29ValidForm37,
+    regulation29ValidHandService, regulation29ValidElectronicService,
+    regulation29ValidServiceReturn, regulation29ValidNotificationSource]
+
+/-- The station service packet must identify the notification artifact
+actually referenced by its service event. -/
+example : ¬ Regulation29NotificationSourceEvidenceLinked
+    { regulation29ValidNotification with
+      stationCommanderService := {
+        regulation29ValidNotification.stationCommanderService with
+        notificationArtifactIdentity := 29099
+      } }
+    regulation29ValidNotificationSource := by
+  simp [Regulation29NotificationSourceEvidenceLinked,
+    Regulation29Compliant, Regulation29IdentityLinked,
+    Regulation29Form37ContentComplete, Regulation29Within24Hours,
+    Regulation29RecipientServiceCompliant, Regulation32ReturnCompliant,
+    regulation29ValidNotification, regulation29ValidForm37,
+    regulation29ValidHandService, regulation29ValidElectronicService,
+    regulation29ValidServiceReturn, regulation29ValidNotificationSource]
+
 /-- The ICMS capture record must identify the actual capture artifact. -/
 example : ¬ Regulation29NotificationSourceEvidenceLinked
     regulation29ValidNotification
