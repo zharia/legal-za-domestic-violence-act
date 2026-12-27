@@ -3391,6 +3391,10 @@ inductive Regulation30SubmissionMode
   deriving DecidableEq, Repr
 
 structure Regulation30Form38Content where
+  caseIdentity : Nat
+  applicantIdentity : Nat
+  respondentIdentity : Nat
+  existingProtectionOrderIdentity : Nat
   identifiesCourtAndCase : Prop
   identifiesApplicantAndRespondent : Prop
   /-- Form 38 Part A, §1: applicant identity and contact particulars. -/
@@ -3438,6 +3442,10 @@ structure Regulation30Form38Content where
   recordsCommissionerWorkAddress : Prop
 
 def Regulation30Form38ContentComplete (f : Regulation30Form38Content) : Prop :=
+  0 < f.caseIdentity ∧
+  0 < f.applicantIdentity ∧
+  0 < f.respondentIdentity ∧
+  0 < f.existingProtectionOrderIdentity ∧
   f.identifiesCourtAndCase ∧ f.identifiesApplicantAndRespondent ∧
   f.recordsApplicantSurnameAndFullNames ∧
   f.recordsApplicantIdNumberOrDateOfBirth ∧
@@ -3508,6 +3516,15 @@ def Regulation30IdentityLinked (i : Regulation30IdentityLink) : Prop :=
        i.otherPartyIdentity = i.complainantIdentity) ∧
   i.otherPartyIdentity = i.otherPartyIdentityInForwardedCopy
 
+/-- Form 38's typed case, party and existing-order keys must be the
+same identities used by the application-level identity link. -/
+def Regulation30Form38IdentityLinked
+    (i : Regulation30IdentityLink) (f : Regulation30Form38Content) : Prop :=
+  f.caseIdentity = i.caseIdentity ∧
+  f.applicantIdentity = i.applicantIdentity ∧
+  f.respondentIdentity = i.respondentIdentity ∧
+  f.existingProtectionOrderIdentity = i.existingProtectionOrderIdentity
+
 structure Regulation30VariationApplication where
   identity : Regulation30IdentityLink
   form38 : Regulation30Form38Content
@@ -3520,6 +3537,7 @@ structure Regulation30VariationApplication where
 def Regulation30Compliant (a : Regulation30VariationApplication) : Prop :=
   Regulation30IdentityLinked a.identity ∧
   Regulation30Form38ContentComplete a.form38 ∧
+  Regulation30Form38IdentityLinked a.identity a.form38 ∧
   (a.requestedRelief = .vary → a.form38.variationTermsProvidedWhenVariationRequested) ∧
   a.applicationCorrespondsSubstantiallyWithForm38 ∧
   a.submittedToClerk ∧ a.copyForwardedToOtherParty
