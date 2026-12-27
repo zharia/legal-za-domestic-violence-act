@@ -64,3 +64,8 @@ The detailed provider-duty module's exact-head CI run 52160517712 passed. The in
 ## Verification correction and accepted code head
 
 The first integration build failed because Lean cannot branch on an arbitrary Prop using an if-expression without Decidable. The response-deadline rule was rewritten as a disjunction of extension-granted and no-extension cases. No axiom, sorry or admit was introduced. Exact-head workflow 52160709868 passed at f4e0784b759ca2b4eeb223e94bcf7af19072f04b. Additional regressions for a valid five-day extension, invalid six-day extension and exact 48-hour notification boundary passed exact-head workflow 52160737899 at 52fbabc65dac223122ebf98f4fef9b4f2ffc10f9. The subsequent documentation update is not part of the code proof, but its own CI is queued.
+
+
+## Section 1 protected-person qualification in the s 2B offence
+
+The former free-standing protected-person proposition has been replaced by DVASection1ProtectedPersonEvidence. The child route uses the DVA's under-18 definition; the disability route uses the DVA's six impairment categories, moderate/severe degree and functional/daily-activity limitation; the older-person route remains an opaque proposition because s 1 expressly refers to the Older Persons Act. The s 2B(4) offence now requires this evidence to qualify. See source/dva-section1-protected-person-definitions-2026-12-27.md. The initial child-boundary proof needed explicit unfolding of DVASection1Child; correction CI is pending.
