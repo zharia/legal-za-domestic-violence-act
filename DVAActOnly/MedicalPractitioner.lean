@@ -19,6 +19,12 @@ def DVASection1MedicalPractitionerQualifies
     (f : DVASection1MedicalPractitionerFacts) : Prop :=
   f.registeredAsMedicalPractitionerUnderReferencedAct
 
+@[simp] theorem dva_s1_medical_practitioner_qualification_iff
+    (f : DVASection1MedicalPractitionerFacts) :
+    DVASection1MedicalPractitionerQualifies f ↔
+      f.registeredAsMedicalPractitionerUnderReferencedAct :=
+  Iff.rfl
+
 theorem dva_s1_medical_practitioner_requires_referenced_registration
     (f : DVASection1MedicalPractitionerFacts)
     (h : DVASection1MedicalPractitionerQualifies f) :
