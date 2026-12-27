@@ -38,3 +38,8 @@ Positive and negative regressions cover direct physical violence, failure of the
 ## Verification
 
 Exact-head workflow 52163255021 passed at code head 8bb07117544c6395afee272d474526d639649643, including whitespace validation, proof-hole scan, Lake resolution, full DVA-only Lean build and executable inventory. Core and executable inventory updates were committed separately; their exact-head runs are queued.
+
+
+## Subsequent constituent forms completed
+
+The Act-only core now also includes separate DVASection1EconomicAbuse and DVASection1SexualAbuse predicates. The three detailed constituent predicates currently completed are physical abuse, economic abuse and sexual abuse. The other 13 forms in the 16-form inventory remain outstanding. The sexual-abuse model expressly ignores the external sexual-offence classification, as the DVA itself directs.
