@@ -973,6 +973,9 @@ structure Section4AExpiryReportIdentityEvidence where
   clerkIdentityInFilingRecord : Nat
   delegationIdentity : Option Nat
   delegationArtifactIdentity : Option Nat
+  delegateIsSapsMember : Prop
+  delegateUnderStationCommand : Prop
+  writtenDelegationRecorded : Prop
   delegationRecorded : Prop
 
 def Section4AExpiryReportIdentityEvidenceLinked
@@ -1009,6 +1012,9 @@ def Section4AExpiryReportIdentityEvidenceLinked
        e.delegationIdentity = none ∧
        e.delegationArtifactIdentity = none ∧
        e.delegateIdentityInDelegationRecord = none ∧
+       ¬ e.delegateIsSapsMember ∧
+       ¬ e.delegateUnderStationCommand ∧
+       ¬ e.writtenDelegationRecorded ∧
        ¬ e.delegationRecorded
    | .stationCommanderDelegate =>
        e.submitterIdentity ≠ e.stationCommanderIdentity ∧
@@ -1017,6 +1023,9 @@ def Section4AExpiryReportIdentityEvidenceLinked
        (∃ artifact, e.delegationArtifactIdentity = some artifact ∧ 0 < artifact) ∧
        (∃ delegate, e.delegateIdentityInDelegationRecord = some delegate ∧
          delegate = e.submitterIdentity ∧ 0 < delegate) ∧
+       e.delegateIsSapsMember ∧
+       e.delegateUnderStationCommand ∧
+       e.writtenDelegationRecorded ∧
        e.delegationRecorded)
 
 
