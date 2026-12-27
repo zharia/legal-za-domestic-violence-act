@@ -12,6 +12,7 @@ directives or designation notices.
 
 structure DVASection2AFunctionaryReportingFacts where
   reporterIdentity : Nat
+  reportIdentity : Nat := 0
   functionaryEvidence : DVASection1FunctionaryEvidence
   informationObtainedInCourseOfDuties : Prop
   protectedPersonEvidence : DVASection1ProtectedPersonEvidence
