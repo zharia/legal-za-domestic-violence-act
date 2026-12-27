@@ -387,3 +387,8 @@ The lifecycle identity wrapper now requires an expiry-report identity packet if 
 ### Regulation 26 Form 34 complainant-deponent identity — 27 December 2026
 
 The Form 34 Part A instruction (“To be completed by complainant”) is now reflected as an explicit identity equality: `deponentIdentity = complainantIdentity`, with positive identities required. A negative regression rejects a different deponent. This prevents the model from accepting a fully populated complainant profile signed by an unrelated, unidentified deponent. The claim remains limited to the model's recorded identities; external identity authentication is not proven.
+
+
+### Regulation 27 Form 35 complainant-deponent identity — 27 December 2026
+
+The Form 35 content record now includes a positive deponent identity and requires it to equal the complainant identity. The Regulation 27 identity join additionally binds that field to its existing affidavit-deponent identity, which is already joined to the complainant and police receipt. A negative regression rejects a Form 35 content record naming a different deponent. The field-level audit records the prescribed Part A role and the external-authentication boundary.
