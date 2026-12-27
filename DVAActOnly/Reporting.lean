@@ -83,4 +83,56 @@ theorem dva_s2b_completed_report_no_failure_offence
   intro h
   exact h.2.2.2.2 ⟨hRecipient,hTimely⟩
 
+
+def dvaSection2BProtectedClasses : List DVASection2BProtectedClass :=
+  [.child,.personWithDisability,.olderPerson]
+
+theorem dva_s2b_has_three_protected_person_classes :
+    dvaSection2BProtectedClasses.length = 3 := by decide
+
+theorem dva_s2b_adult_threshold_is_inclusive
+    (f : DVASection2BFailureFacts)
+    (h : DVASection2BFailureOffence f) :
+    18 ≤ f.reporterAgeInYears := h.2.1
+
+example : DVASection2BFailureOffence
+    { section2AFunctionaryCircumstancesDoNotApply := True
+      reporterAgeInYears := 18
+      protectedPersonClass := .child
+      protectedPersonQualifiesUnderDVA := True
+      knowsPersonIsOrHasBeenSubjectedToDomesticViolence := True
+      believesPersonIsOrHasBeenSubjectedToDomesticViolence := False
+      reasonablySuspectsPersonIsOrHasBeenSubjectedToDomesticViolence := False
+      reportMadeToPermittedSection2B1Recipient := False
+      reportMadeAsSoonAsPossible := False } := by
+  simp [DVASection2BFailureOffence,DVASection2BAdultReporter,
+    DVASection2BReportingTrigger,DVASection2BReportingDutySatisfied]
+
+example : ¬ DVASection2BFailureOffence
+    { section2AFunctionaryCircumstancesDoNotApply := True
+      reporterAgeInYears := 17
+      protectedPersonClass := .child
+      protectedPersonQualifiesUnderDVA := True
+      knowsPersonIsOrHasBeenSubjectedToDomesticViolence := True
+      believesPersonIsOrHasBeenSubjectedToDomesticViolence := False
+      reasonablySuspectsPersonIsOrHasBeenSubjectedToDomesticViolence := False
+      reportMadeToPermittedSection2B1Recipient := False
+      reportMadeAsSoonAsPossible := False } := by
+  simp [DVASection2BFailureOffence,DVASection2BAdultReporter,
+    DVASection2BReportingTrigger,DVASection2BReportingDutySatisfied]
+
+example : ¬ DVASection2BFailureOffence
+    { section2AFunctionaryCircumstancesDoNotApply := True
+      reporterAgeInYears := 30
+      protectedPersonClass := .olderPerson
+      protectedPersonQualifiesUnderDVA := True
+      knowsPersonIsOrHasBeenSubjectedToDomesticViolence := False
+      believesPersonIsOrHasBeenSubjectedToDomesticViolence := False
+      reasonablySuspectsPersonIsOrHasBeenSubjectedToDomesticViolence := False
+      reportMadeToPermittedSection2B1Recipient := False
+      reportMadeAsSoonAsPossible := False } := by
+  simp [DVASection2BFailureOffence,DVASection2BAdultReporter,
+    DVASection2BReportingTrigger,DVASection2BReportingDutySatisfied]
+
+
 end DomesticViolenceAct
