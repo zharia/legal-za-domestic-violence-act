@@ -22610,6 +22610,9 @@ example : ¬ Regulation33RegisterCollectionCompliant
 def regulation33ValidRegisterSource : Regulation33RegisterSourceEvidence :=
   { registerIdentity := 339
     registerIdentityInRecord := 339
+    noticeRegisterIdentityInRecord := 339
+    outcomeRegisterIdentityInRecord := 339
+    relatedOrderRegisterIdentityInRecord := some 339
     noticeDocumentIdentity := 33001
     noticeDocumentIdentityInRegister := 33001
     noticeArtifactIdentity := 33002
@@ -22706,6 +22709,35 @@ example : ¬ Regulation33RegisterSourceEvidenceLinked
     Regulation33RecordIdentityLinked, regulation33ValidRegister,
     regulation33ValidRegisterSource]
 
+/-- The notice's register row must identify the same register
+as the integrated appeal/review entry. -/
+example : ¬ Regulation33RegisterSourceEvidenceLinked
+    regulation33ValidRegister
+    { regulation33ValidRegisterSource with
+      noticeRegisterIdentityInRecord := 340 } := by
+  simp [Regulation33RegisterSourceEvidenceLinked, Regulation33Compliant,
+    Regulation33RecordIdentityLinked, regulation33ValidRegister,
+    regulation33ValidRegisterSource]
+
+/-- The outcome's register row must identify the same register as the
+notice and the integrated appeal/review entry. -/
+example : ¬ Regulation33RegisterSourceEvidenceLinked
+    regulation33ValidRegister
+    { regulation33ValidRegisterSource with
+      outcomeRegisterIdentityInRecord := 340 } := by
+  simp [Regulation33RegisterSourceEvidenceLinked, Regulation33Compliant,
+    Regulation33RecordIdentityLinked, regulation33ValidRegister,
+    regulation33ValidRegisterSource]
+
+/-- A related-order row cannot be imported from another register. -/
+example : ¬ Regulation33RegisterSourceEvidenceLinked
+    regulation33ValidRegister
+    { regulation33ValidRegisterSource with
+      relatedOrderRegisterIdentityInRecord := some 340 } := by
+  simp [Regulation33RegisterSourceEvidenceLinked, Regulation33Compliant,
+    Regulation33RecordIdentityLinked, regulation33ValidRegister,
+    regulation33ValidRegisterSource]
+
 /-- The documentary source record must identify the same register
 as the entry it purports to support. -/
 example : ¬ Regulation33RegisterSourceEvidenceLinked
@@ -22740,6 +22772,7 @@ def regulation33NoRelatedOrderSource : Regulation33RegisterSourceEvidence :=
       relatedOrderArtifactIdentityInRegister := none
       relatedOrderIdentityInArtifact := none
       relatedOrderRegisterRecordIdentity := none
+      relatedOrderRegisterIdentityInRecord := none
       outcomeOrderICMSCaptureRecordIdentity := none
       outcomeOrderICMSCaptureArtifactIdentity := none
       outcomeOrderICMSCaptureArtifactIdentityInRecord := none
