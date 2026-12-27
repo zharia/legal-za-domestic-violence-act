@@ -25641,6 +25641,12 @@ example : ¬ Regulation35LegalAidRefusalAppealCompliant
 
 example : ¬ Regulation35LegalAidManualSourceEvidenceCompliant
     { regulation35LegalAidManualV7Source with
+      gazetteNumber := 48430 } := by
+  simp [Regulation35LegalAidManualSourceEvidenceCompliant,
+    regulation35LegalAidManualV7Source]
+
+example : ¬ Regulation35LegalAidManualSourceEvidenceCompliant
+    { regulation35LegalAidManualV7Source with
       versionNumber := 6 } := by
   simp [Regulation35LegalAidManualSourceEvidenceCompliant,
     regulation35LegalAidManualV7Source]
