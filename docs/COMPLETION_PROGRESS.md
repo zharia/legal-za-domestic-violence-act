@@ -8922,3 +8922,8 @@ The lifecycle identity wrapper now requires an expiry-report identity packet if 
 ### Section 4A(11) — expiry event joined to the underlying expiry record — 27 December 2026
 
 The expiry-report evidence previously linked the notice identity to the expiry record and repeated an expiry-event identity inside the report, but did not independently require that event identity to occur in the underlying expiry record. Added `expiryEventIdentityInExpiryRecord` and require it to equal the positive expiry-event identity, alongside the existing report-side match. The positive fixture now carries one event identity through the expiry record and report; a negative regression rejects a report that substitutes a different event in the expiry record. This closes a documentary cross-record join, not the factual question whether the notice period actually expired; that remains represented by the separate lifecycle predicate and external evidence. Exact-head CI pending.
+
+
+### Section 4A(11) — expiry-report filing event provenance — 27 December 2026
+
+Extended the report identity packet with a distinct filing-event identity, independently matched to the clerk's filing record. This is separate from the expiry event (the event which causes the reporting duty) and from the report's document and artifact identities. The positive fixture carries the same filing-event identity through both records; a negative regression rejects a filing record that substitutes another event. The model therefore distinguishes the underlying expiry, the act of filing, and the report artifact, rather than collapsing them into a single boolean or identifier. Exact-head CI pending.
