@@ -24688,6 +24688,18 @@ example : Regulation35LegalAidApplicationLinked regulation35Over60CaseScope
     regulation35HearingApplicationByRepresentedOpposingParty,
     regulation35InitialConsultationApplication]
 
+/-- The age/disability cross-check belongs to the hearing
+representation gateway; an over-60 person may still receive an initial
+consultation without importing that hearing-specific condition. -/
+example : Regulation35LegalAidApplicationLinked regulation35Over60CaseScope
+    regulation35InitialConsultationApplication := by
+  simp [Regulation35LegalAidApplicationLinked,
+    Regulation35CaseScopeCompliant, Regulation35PersonScopeCompliant,
+    regulation35Over60CaseScope, regulation35Over60ComplainantPerson,
+    regulation35ValidCaseScope, regulation35ComplainantPerson,
+    regulation35ChildWithDisabilityPerson,
+    regulation35InitialConsultationApplication]
+
 /-- Legal Aid's over-60 route cannot be asserted for an applicant whose
 case-scope identity does not carry that age qualification. -/
 example : ¬ Regulation35LegalAidApplicationLinked regulation35ValidCaseScope
