@@ -34,4 +34,6 @@ Semantics commits: `aec9ace75da2615fb5e4a5814f0b2866d3c6237d`, `5aa1646559c66fe6
 Fixture commit: `20f1d4628a5fb1cd9f4657b2640245eb57ed694d`.  
 Regression commits: `0cdcf6118f6c96ff9e79b2add1af322d39e4227d` and `53ee07a075e34d4cf1c15d116bf5815f8313deee`.
 
-Exact-head full CI is pending. Acceptance requires patch checks, proof-hole checks, pinned Lean build and executable model inventory.
+The final one-way applicant-identity model passed exact-head full CI at the documentation head `7f8647e2c8b2d6e7e7e96f61c3b41e50c805c8d4`, Actions run [52146842771](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52146842771). Patch checks, proof-hole scan, pinned Lean build and executable model inventory all passed. The semantics correction itself passed at `78a359c86e9d7dea7529e54612d14f6873c24bbe`, run [52146762991](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52146762991).
+
+The initial equivalence-based identity constraint was over-restrictive: it rejected applicants who had age/disability attributes but were not relying on them, and could impose hearing-specific declarations on initial consultations. Failed iterations are retained in Actions runs `52146284300`, `52146310528`, `52146352146` and `52146416272`. The final implication-based refinement prevents unsupported positive assertions without requiring unused declarations; the initial-consultation positive regression and the existing represented-opposing-party route pass.
