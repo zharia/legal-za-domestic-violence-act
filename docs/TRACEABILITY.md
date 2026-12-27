@@ -3382,3 +3382,8 @@ Full CI [52165245832](https://github.com/zharia/legal-za-domestic-violence-act/a
 | DVA source anchor | Amending provision | Lean representation | Boundary and verification | Source reconciliation |
 |---|---|---|---|---|
 | DVA s 1(1), "electronic communications network" | Act 14/2021 s 2 | `DVASection1ElectronicCommunicationsNetworkFacts`; `DVASection1ElectronicCommunicationsNetworkQualifies` in `DVAActOnly/ElectronicNetwork.lean` | External s 1 definition retained as opaque cross-reference; DVA's express computer-system inclusion modelled as a separate route. No ECA content imported. Exact-head full CI [52180193109](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52180193109) passed. | `source/dva-section1-electronic-network-2026-12-28.md`; `source/b1-primary-source-reconciliation-section-1-electronic-network-2026-12-28.md` |
+
+
+| DVA source anchor | Amending provision | Lean representation | Boundary and verification | Source reconciliation |
+|---|---|---|---|---|
+| DVA s 1(1), "electronic communications service" | Act 14/2021 s 2 | `DVASection1ElectronicCommunicationsServiceFacts`; `DVASection1ElectronicCommunicationsServiceQualifies` in `DVAActOnly/ElectronicService.lean` | Wholly OR mainly conveyance; by any means; of electronic communication; over an electronic communication network; excludes broadcasting services under opaque external definition. Singular network wording retained; cross-definition join remains open. Exact-head CI pending. | `source/dva-section1-electronic-service-2026-12-28.md`; `source/b1-primary-source-reconciliation-section-1-electronic-service-2026-12-28.md` |
