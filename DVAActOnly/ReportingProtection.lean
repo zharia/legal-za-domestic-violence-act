@@ -90,6 +90,120 @@ def DVASection2AReportingIdentityConfidentiality
 
 /-- Section 2B(3): protection is linked to the same adult report and
 reporter satisfying the section 2B(1) recipient/timing duty. -/
+
+/-- Strong report-level composition: the section 2A(3) protection record,
+the section 2A(2)(a) report procedure and the section 2A(2) functionary
+facts all refer to the same report and reporter. -/
+structure DVASection2AReportingProtectionProcedureLink where
+  reportingFacts : DVASection2AFunctionaryReportingFacts
+  procedureFacts : DVASection2AReportProcedureFacts
+  protectionFacts : DVAReportingProtectionFacts
+
+def DVASection2AReportingProtectionProcedureLinked
+    (link : DVASection2AReportingProtectionProcedureLink) : Prop :=
+  link.reportingFacts.reportIdentity = link.procedureFacts.reportIdentity ∧
+    link.reportingFacts.reportIdentity = link.protectionFacts.reportIdentity ∧
+    link.reportingFacts.reporterIdentity = link.procedureFacts.reporterIdentity ∧
+    link.reportingFacts.reporterIdentity = link.protectionFacts.reporterIdentity ∧
+    DVASection2AReportingTrigger link.reportingFacts ∧
+    (DVASection2AReportProcedureCompliant link.procedureFacts ↔
+      link.protectionFacts.reportMadeInTermsOfSection2A2A)
+
+def DVASection2AReportingImmunityWithProcedure
+    (link : DVASection2AReportingProtectionProcedureLink) : Prop :=
+  DVASection2AReportingProtectionProcedureLinked link ∧
+    DVAReportingGoodFaithImmunity link.protectionFacts
+
+def DVASection2AReportingConfidentialityWithProcedure
+    (link : DVASection2AReportingProtectionProcedureLink) : Prop :=
+  DVASection2AReportingProtectionProcedureLinked link ∧
+    DVAReportingIdentityConfidentialityCompliant link.protectionFacts
+
+theorem dva_s2a_protection_procedure_link_requires_same_report
+    (link : DVASection2AReportingProtectionProcedureLink)
+    (h : DVASection2AReportingProtectionProcedureLinked link) :
+    link.reportingFacts.reportIdentity = link.protectionFacts.reportIdentity :=
+  h.2.1
+
+theorem dva_s2a_protection_procedure_link_requires_same_reporter
+    (link : DVASection2AReportingProtectionProcedureLink)
+    (h : DVASection2AReportingProtectionProcedureLinked link) :
+    link.reportingFacts.reporterIdentity = link.protectionFacts.reporterIdentity :=
+  h.2.2.2.1
+
+example : DVASection2AReportingProtectionProcedureLinked
+    { reportingFacts := {
+        reporterIdentity := 77
+        reportIdentity := 701
+        functionaryEvidence := .medicalPractitioner True
+        informationObtainedInCourseOfDuties := True
+        protectedPersonEvidence := .child 12
+        protectedPersonMayBeComplainant := True
+        reasonableGroundsAfterEvaluationToBelieveOrSuspect := True
+        reportCompletedWithoutDelay := True
+        riskAssessmentConducted := True
+        furtherServicesProvided := False
+        referralMade := False }
+      procedureFacts := {
+        reportIdentity := 701
+        reporterIdentity := 77
+        recipient := .socialWorker
+        madeInPrescribedForm := True
+        reasonsForBeliefOrSuspicionSetOut := True
+        submittedInPrescribedManner := True
+        submittedWithoutDelay := True }
+      protectionFacts := {
+        reportIdentity := 701
+        reporterIdentity := 77
+        reportMade := True
+        reportMadeInTermsOfDVA := True
+        reportMadeInTermsOfSection2A2A := True
+        reportMadeInTermsOfSection2B1 := False
+        reportMadeInGoodFaith := True
+        identityDisclosureRequiredByInterestsOfJustice := False
+        identityKeptConfidential := True } } := by
+  simp [DVASection2AReportingProtectionProcedureLinked,
+    DVASection2AReportingTrigger,DVASection1FunctionaryQualifies,
+    DVASection1ProtectedPersonQualifies,DVASection1Child,
+    DVASection2AReportProcedureCompliant]
+
+example : ¬ DVASection2AReportingProtectionProcedureLinked
+    { reportingFacts := {
+        reporterIdentity := 77
+        reportIdentity := 701
+        functionaryEvidence := .medicalPractitioner True
+        informationObtainedInCourseOfDuties := True
+        protectedPersonEvidence := .child 12
+        protectedPersonMayBeComplainant := True
+        reasonableGroundsAfterEvaluationToBelieveOrSuspect := True
+        reportCompletedWithoutDelay := True
+        riskAssessmentConducted := True
+        furtherServicesProvided := False
+        referralMade := False }
+      procedureFacts := {
+        reportIdentity := 701
+        reporterIdentity := 77
+        recipient := .socialWorker
+        madeInPrescribedForm := False
+        reasonsForBeliefOrSuspicionSetOut := True
+        submittedInPrescribedManner := True
+        submittedWithoutDelay := True }
+      protectionFacts := {
+        reportIdentity := 701
+        reporterIdentity := 77
+        reportMade := True
+        reportMadeInTermsOfDVA := True
+        reportMadeInTermsOfSection2A2A := True
+        reportMadeInTermsOfSection2B1 := False
+        reportMadeInGoodFaith := True
+        identityDisclosureRequiredByInterestsOfJustice := False
+        identityKeptConfidential := True } } := by
+  simp [DVASection2AReportingProtectionProcedureLinked,
+    DVASection2AReportingTrigger,DVASection1FunctionaryQualifies,
+    DVASection1ProtectedPersonQualifies,DVASection1Child,
+    DVASection2AReportProcedureCompliant]
+
+
 structure DVASection2BReportingProtectionLink where
   reportFacts : DVASection2BFailureFacts
   protectionFacts : DVAReportingProtectionFacts
