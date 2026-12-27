@@ -2504,3 +2504,6 @@ A source-chronology review reversed an intermediate narrowing that had relied on
 
 
 Regulation 35's expanded Legal Aid Regulation 33 termination model and its source audit passed exact-head full CI, including the executable model inventory, in [run 52142336264](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52142336264) and [run 52142361819](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52142361819).
+
+
+Regulation 37's commencement-event/source-instrument identity join passed exact-head full CI, including the executable model inventory, in [run 52142931181](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52142931181) and [run 52143016304](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52143016304).
