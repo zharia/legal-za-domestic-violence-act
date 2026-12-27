@@ -5732,14 +5732,16 @@ def Regulation35ChildMeansTestDecisionCompliant
 def Regulation35ChildMeansTestDecisionLinked
     (scope : Regulation35CaseScope)
     (application : Regulation35LegalAidApplication)
+    (policy : Regulation35LegalAidGeneralPolicy)
     (assessment : Regulation35MeansTestAssessment)
+    (schedule : Regulation35MeansTestSchedule)
+    (scheduleSource : Regulation35MeansTestScheduleSourceEvidence)
     (decision : Regulation35ChildMeansTestDecision)
     (source : Regulation35ImportedRuleSourceEvidence) : Prop :=
   Regulation35LegalAidApplicationLinked scope application ∧
   application.proceedingIsCivilMatter ∧
-  Regulation35MeansTestAssessmentLinked scope application
-    (regulation35ChildGeneralPolicyPlaceholder) assessment
-    (regulation35MeansTestSchedulePlaceholder) (regulation35MeansTestScheduleSourcePlaceholder) ∧
+  Regulation35MeansTestAssessmentLinked scope application policy assessment
+    schedule scheduleSource ∧
   Regulation35ImportedRuleSourceEvidenceCompliant source ∧
   Regulation35ChildMeansTestDecisionCompliant decision ∧
   decision.caseIdentity = application.caseIdentity ∧
