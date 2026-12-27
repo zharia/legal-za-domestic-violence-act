@@ -21,4 +21,4 @@ The Health Professions Act definition and registration regime remain opaque. No 
 
 ## Verification
 
-Core and executable integration are committed. Exact-head full CI is pending.
+Core and executable integration are committed. Exact-head full CI [52187191326](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52187191326) passed at code head `350bbcc15d6b46336d2430a0a9d60ed35bf2fb5d`, including whitespace validation, proof-hole scan, Lake resolution, full DVA-only Lean build and executable inventory.
