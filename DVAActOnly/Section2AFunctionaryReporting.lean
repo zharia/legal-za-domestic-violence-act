@@ -41,6 +41,109 @@ def DVASection2ACompliant
   DVASection2AReportingTrigger f →
     (f.reportCompletedWithoutDelay ∧ f.riskAssessmentConducted)
 
+
+/-- The two recipients expressly permitted by section 2A(2)(a)(ii). -/
+inductive DVASection2AReportRecipient
+  | socialWorker
+  | memberOfSAPS
+  deriving DecidableEq, Repr
+
+/-- Report-procedure facts required by section 2A(2)(a). The actual
+prescribed form and manner are not imported; their statutory compliance
+remains opaque evidence. -/
+structure DVASection2AReportProcedureFacts where
+  reportIdentity : Nat
+  reporterIdentity : Nat
+  recipient : DVASection2AReportRecipient
+  madeInPrescribedForm : Prop
+  reasonsForBeliefOrSuspicionSetOut : Prop
+  submittedInPrescribedManner : Prop
+  submittedWithoutDelay : Prop
+
+def DVASection2AReportProcedureCompliant
+    (f : DVASection2AReportProcedureFacts) : Prop :=
+  f.madeInPrescribedForm ∧
+    f.reasonsForBeliefOrSuspicionSetOut ∧
+    f.submittedInPrescribedManner ∧
+    f.submittedWithoutDelay
+
+structure DVASection2AReportingComplianceLink where
+  reportingFacts : DVASection2AFunctionaryReportingFacts
+  procedureFacts : DVASection2AReportProcedureFacts
+
+def DVASection2AReportingComplianceLinked
+    (link : DVASection2AReportingComplianceLink) : Prop :=
+  link.reportingFacts.reportIdentity = link.procedureFacts.reportIdentity ∧
+    link.reportingFacts.reporterIdentity = link.procedureFacts.reporterIdentity
+
+def DVASection2AFullCompliance
+    (link : DVASection2AReportingComplianceLink) : Prop :=
+  DVASection2AReportingComplianceLinked link ∧
+    (DVASection2AReportingTrigger link.reportingFacts →
+      (DVASection2ACompliant link.reportingFacts ∧
+        DVASection2AReportProcedureCompliant link.procedureFacts))
+
+theorem dva_s2a_report_procedure_requires_prescribed_form_reasons_manner_and_delay
+    (f : DVASection2AReportProcedureFacts)
+    (h : DVASection2AReportProcedureCompliant f) :
+    f.madeInPrescribedForm ∧
+      f.reasonsForBeliefOrSuspicionSetOut ∧
+      f.submittedInPrescribedManner ∧
+      f.submittedWithoutDelay :=
+  h
+
+theorem dva_s2a_report_recipient_is_social_worker_or_saps
+    (f : DVASection2AReportProcedureFacts) :
+    f.recipient = .socialWorker ∨ f.recipient = .memberOfSAPS := by
+  cases f.recipient <;> simp
+
+theorem dva_s2a_reporting_compliance_link_requires_same_report_and_reporter
+    (link : DVASection2AReportingComplianceLink)
+    (h : DVASection2AReportingComplianceLinked link) :
+    link.reportingFacts.reportIdentity = link.procedureFacts.reportIdentity ∧
+      link.reportingFacts.reporterIdentity = link.procedureFacts.reporterIdentity :=
+  h
+
+example : DVASection2AReportProcedureCompliant
+    { reportIdentity := 601
+      reporterIdentity := 77
+      recipient := .socialWorker
+      madeInPrescribedForm := True
+      reasonsForBeliefOrSuspicionSetOut := True
+      submittedInPrescribedManner := True
+      submittedWithoutDelay := True } := by
+  exact ⟨True.intro, True.intro, True.intro, True.intro⟩
+
+example : DVASection2AReportProcedureCompliant
+    { reportIdentity := 602
+      reporterIdentity := 78
+      recipient := .memberOfSAPS
+      madeInPrescribedForm := True
+      reasonsForBeliefOrSuspicionSetOut := True
+      submittedInPrescribedManner := True
+      submittedWithoutDelay := True } := by
+  exact ⟨True.intro, True.intro, True.intro, True.intro⟩
+
+example : ¬ DVASection2AReportProcedureCompliant
+    { reportIdentity := 603
+      reporterIdentity := 79
+      recipient := .socialWorker
+      madeInPrescribedForm := False
+      reasonsForBeliefOrSuspicionSetOut := True
+      submittedInPrescribedManner := True
+      submittedWithoutDelay := True } := by
+  simp [DVASection2AReportProcedureCompliant]
+
+example : ¬ DVASection2AReportProcedureCompliant
+    { reportIdentity := 604
+      reporterIdentity := 80
+      recipient := .memberOfSAPS
+      madeInPrescribedForm := True
+      reasonsForBeliefOrSuspicionSetOut := False
+      submittedInPrescribedManner := True
+      submittedWithoutDelay := True } := by
+  simp [DVASection2AReportProcedureCompliant]
+
 def DVASection2AMayProvideOrRefer
     (f : DVASection2AFunctionaryReportingFacts) : Prop :=
   DVASection2AReportingTrigger f →
