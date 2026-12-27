@@ -28327,7 +28327,7 @@ example : Section4AExpiryReportIdentityEvidenceLinked
     section4ATestDelegateExpiryReportEvidence := by
   simp [Section4AExpiryReportIdentityEvidenceLinked,
     Section4AExpiryReportDuty, Section4AClerkAdministrationCompliant,
-    IsDvaClerkOfCourt, section4ATestNoticeIssuance,
+    IsDvaClerkOfCourt, IsDvaSAPSMember, section4ATestNoticeIssuance,
     section4ATestDelegateExpiryReport,
     section4ATestExpiryReport,
     section4ATestNoticeClerkAdministration,
@@ -28345,7 +28345,7 @@ example : ¬ Section4AExpiryReportIdentityEvidenceLinked
       delegateSapsQualification := none } := by
   simp [Section4AExpiryReportIdentityEvidenceLinked,
     Section4AExpiryReportDuty, Section4AClerkAdministrationCompliant,
-    IsDvaClerkOfCourt, section4ATestNoticeIssuance,
+    IsDvaClerkOfCourt, IsDvaSAPSMember, section4ATestNoticeIssuance,
     section4ATestDelegateExpiryReport, section4ATestExpiryReport,
     section4ATestNoticeClerkAdministration,
     section4ATestExpiryReportIdentityEvidence,
@@ -28362,7 +28362,7 @@ example : ¬ Section4AExpiryReportIdentityEvidenceLinked
       delegateUnderStationCommand := False } := by
   simp [Section4AExpiryReportIdentityEvidenceLinked,
     Section4AExpiryReportDuty, Section4AClerkAdministrationCompliant,
-    IsDvaClerkOfCourt, section4ATestNoticeIssuance,
+    IsDvaClerkOfCourt, IsDvaSAPSMember, section4ATestNoticeIssuance,
     section4ATestDelegateExpiryReport, section4ATestExpiryReport,
     section4ATestNoticeClerkAdministration,
     section4ATestExpiryReportIdentityEvidence,
@@ -28379,7 +28379,7 @@ example : ¬ Section4AExpiryReportIdentityEvidenceLinked
       delegationIdentityInDelegationRecord := some 919 } := by
   simp [Section4AExpiryReportIdentityEvidenceLinked,
     Section4AExpiryReportDuty, Section4AClerkAdministrationCompliant,
-    IsDvaClerkOfCourt, section4ATestNoticeIssuance,
+    IsDvaClerkOfCourt, IsDvaSAPSMember, section4ATestNoticeIssuance,
     section4ATestDelegateExpiryReport, section4ATestExpiryReport,
     section4ATestNoticeClerkAdministration,
     section4ATestExpiryReportIdentityEvidence,
@@ -28396,7 +28396,7 @@ example : ¬ Section4AExpiryReportIdentityEvidenceLinked
       delegationArtifactIdentityInDelegationRecord := some 920 } := by
   simp [Section4AExpiryReportIdentityEvidenceLinked,
     Section4AExpiryReportDuty, Section4AClerkAdministrationCompliant,
-    IsDvaClerkOfCourt, section4ATestNoticeIssuance,
+    IsDvaClerkOfCourt, IsDvaSAPSMember, section4ATestNoticeIssuance,
     section4ATestDelegateExpiryReport, section4ATestExpiryReport,
     section4ATestNoticeClerkAdministration,
     section4ATestExpiryReportIdentityEvidence,
@@ -28412,7 +28412,7 @@ example : ¬ Section4AExpiryReportIdentityEvidenceLinked
       writtenDelegationRecorded := False } := by
   simp [Section4AExpiryReportIdentityEvidenceLinked,
     Section4AExpiryReportDuty, Section4AClerkAdministrationCompliant,
-    IsDvaClerkOfCourt, section4ATestNoticeIssuance,
+    IsDvaClerkOfCourt, IsDvaSAPSMember, section4ATestNoticeIssuance,
     section4ATestDelegateExpiryReport, section4ATestExpiryReport,
     section4ATestNoticeClerkAdministration,
     section4ATestExpiryReportIdentityEvidence,
@@ -28429,7 +28429,7 @@ example : ¬ Section4AExpiryReportIdentityEvidenceLinked
       delegateSapsQualification := some { qualifiesAsMemberUnderSAPSActSection1 := False } } := by
   simp [Section4AExpiryReportIdentityEvidenceLinked,
     Section4AExpiryReportDuty, Section4AClerkAdministrationCompliant,
-    IsDvaClerkOfCourt, section4ATestNoticeIssuance,
+    IsDvaClerkOfCourt, IsDvaSAPSMember, section4ATestNoticeIssuance,
     section4ATestDelegateExpiryReport, section4ATestExpiryReport,
     section4ATestNoticeClerkAdministration,
     section4ATestExpiryReportIdentityEvidence,
@@ -28446,7 +28446,7 @@ example : ¬ Section4AExpiryReportIdentityEvidenceLinked
       delegateIdentityInDelegationRecord := some 123 } := by
   simp [Section4AExpiryReportIdentityEvidenceLinked,
     Section4AExpiryReportDuty, Section4AClerkAdministrationCompliant,
-    IsDvaClerkOfCourt, section4ATestNoticeIssuance,
+    IsDvaClerkOfCourt, IsDvaSAPSMember, section4ATestNoticeIssuance,
     section4ATestDelegateExpiryReport, section4ATestExpiryReport,
     section4ATestNoticeClerkAdministration,
     section4ATestExpiryReportIdentityEvidence,
@@ -28463,7 +28463,7 @@ example : ¬ Section4AExpiryReportIdentityEvidenceLinked
       reportArtifactIdentityInClerkRecord := 999 } := by
   simp [Section4AExpiryReportIdentityEvidenceLinked,
     Section4AExpiryReportDuty, Section4AClerkAdministrationCompliant,
-    IsDvaClerkOfCourt, section4ATestNoticeIssuance,
+    IsDvaClerkOfCourt, IsDvaSAPSMember, section4ATestNoticeIssuance,
     section4ATestExpiryReport, section4ATestNoticeClerkAdministration,
     section4ATestExpiryReportIdentityEvidence,
     ReasonableBeliefAssessment.CourtDetermined,
@@ -28478,7 +28478,7 @@ example : ¬ Section4AExpiryReportIdentityEvidenceLinked
       filingEventIdentityInClerkRecord := 918 } := by
   simp [Section4AExpiryReportIdentityEvidenceLinked,
     Section4AExpiryReportDuty, Section4AClerkAdministrationCompliant,
-    IsDvaClerkOfCourt, section4ATestNoticeIssuance,
+    IsDvaClerkOfCourt, IsDvaSAPSMember, section4ATestNoticeIssuance,
     section4ATestExpiryReport, section4ATestNoticeClerkAdministration,
     section4ATestExpiryReportIdentityEvidence,
     ReasonableBeliefAssessment.CourtDetermined,
@@ -28493,7 +28493,7 @@ example : ¬ Section4AExpiryReportIdentityEvidenceLinked
       delegationArtifactIdentity := none } := by
   simp [Section4AExpiryReportIdentityEvidenceLinked,
     Section4AExpiryReportDuty, Section4AClerkAdministrationCompliant,
-    IsDvaClerkOfCourt, section4ATestNoticeIssuance,
+    IsDvaClerkOfCourt, IsDvaSAPSMember, section4ATestNoticeIssuance,
     section4ATestDelegateExpiryReport,
     section4ATestExpiryReport,
     section4ATestNoticeClerkAdministration,
