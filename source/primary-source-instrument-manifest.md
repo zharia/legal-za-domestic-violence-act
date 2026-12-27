@@ -91,3 +91,17 @@ This is a source-index refresh, not universal absence certification. GN R.7372, 
 ## U-053 — operative-text disposition (24 December 2026)
 
 U-053 is resolved for formalisation: Act 14/2021 s 2 retains “stalking” within harassment para (a)(i), while deleting the standalone stalking definition and the separate domestic-violence list item. The DOJ consolidated Act's omission of the word from harassment is recorded as a secondary-publication variance; it does not displace the signed amending Gazette. No corrigendum was identified in the bounded official-source search. See `source/u-053-stalking-harassment-disposition-2026-12-24.md`. This closes the source-selection question only; A1 remains open for B1 nested-unit reconciliation and independent review.
+
+
+## Permitted amendment corpus and commencement status — 27 December 2026
+
+The current source corpus is limited to the original Act 116 of 1998 and the amending Acts that amend Act 116. The commencement provisions are read from those Acts themselves:
+
+- Act 116 of 1998, s 22: proclamation required.
+- Act 55 of 2003, s 34: proclamation required.
+- Act 31 of 2008, s 11(1): proclamation required.
+- Act 1 of 2011, s 37: proclamation required.
+- Act 14 of 2021, s 28(1): proclamation required for the Act except s 19A; s 28(2) states s 19A commences on publication (28 January 2022).
+- Act 15 of 2023, s 35(2): specifies commencement for s 9 only; it does not state a commencement date for s 19's DVA amendment.
+
+No proclamation date is imported. The historical proclamation, regulation and instrument tables above remain excluded from the DVA source corpus. See `source/dva-amendment-commencement-permitted-text-2026-12-27.md`.
