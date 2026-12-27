@@ -15,6 +15,7 @@ import DVAActOnly.SpiritualAbuse
 import DVAActOnly.DamageToProperty
 import DVAActOnly.ElderAbuse
 import DVAActOnly.CoerciveBehaviour
+import DVAActOnly.CoerciveBehaviour
 import DVAActOnly.ControllingBehaviour
 import DVAActOnly.ChildExposure
 import DVAActOnly.UnauthorisedEntry
@@ -104,6 +105,10 @@ theorem act_only_core_s1_controlling_behaviour_illustration_inventory :
   dva_s1_controlling_behaviour_has_four_express_illustrations
 
 theorem act_only_core_s1_coercive_behaviour_inventory :
+    dvaSection1CoerciveBehaviourMechanisms.length = 2 :=
+  dva_s1_coercive_behaviour_has_two_alternatives
+
+theorem act_only_core_s1_coercive_behaviour_mechanism_inventory :
     dvaSection1CoerciveBehaviourMechanisms.length = 2 :=
   dva_s1_coercive_behaviour_has_two_alternatives
 
