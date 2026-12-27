@@ -23020,6 +23020,9 @@ def regulation35MeansTestScheduleSource2026 :
     householdMonthlyIncomeLimit := 10200
     movableAssetsLimitWithoutImmovableProperty := 173300
     combinedAssetsLimitWithImmovableProperty := 812800
+    annualCpiAdjustmentApplied := True
+    thresholdsRoundedUpToNext100 := True
+    effectiveFromFirstApril := True
     sourceOriginRecorded := True
     authenticityAssessed := True }
 
@@ -23104,6 +23107,16 @@ example : Regulation35MeansTestAssessmentLinked
     regulation35ChildGeneralPolicy,
     regulation35ComplainantGeneralPolicy,
     regulation35ChildFamilyMeansTest,
+    regulation35MeansTestSchedule2026,
+    regulation35MeansTestScheduleSource2026]
+
+/-- A current means-test schedule must evidence the statutory annual
+CPI update and first-of-April effective date. -/
+example : ¬ Regulation35MeansTestScheduleSourceCompliant
+    regulation35MeansTestSchedule2026
+    { regulation35MeansTestScheduleSource2026 with
+      annualCpiAdjustmentApplied := False } := by
+  simp [Regulation35MeansTestScheduleSourceCompliant,
     regulation35MeansTestSchedule2026,
     regulation35MeansTestScheduleSource2026]
 
