@@ -20535,7 +20535,8 @@ example :
     regulation26ValidForm34Content]
 
 def regulation28ValidForm36 : Regulation28Form36Content :=
-  { identifiesCourtAndCase := True
+  { hearingDay := 20261230
+    identifiesCourtAndCase := True
     identifiesRespondent := True
     identifiesRespondentHomeAddress := True
     identifiesRespondentSex := True
@@ -20753,6 +20754,20 @@ def regulation28ValidNoticeSource : Regulation28NoticeSourceEvidence :=
 
 example : Regulation28NoticeSourceEvidenceLinked
     regulation28ValidIntegratedNotice regulation28ValidNoticeSource := by
+  simp [Regulation28NoticeSourceEvidenceLinked,
+    Regulation28IntegratedNoticeCompliant, Regulation28Compliant,
+    Regulation28Form36ContentComplete, Regulation28IdentityLinked,
+    Regulation28WarrantIssueLawful, Regulation28WarrantGatewaySatisfied,
+    regulation28ValidIntegratedNotice, regulation28ValidNotice,
+    regulation28ValidForm36, regulation28ValidWarrant,
+    regulation28ValidNoticeSource]
+
+/-- A filing may be earlier than the date it claims is the hearing,
+yet still be invalid if that date differs from the hearing date stated in
+Form 36. The source chronology must use the notice's actual hearing day. -/
+example : ¬ Regulation28NoticeSourceEvidenceLinked
+    regulation28ValidIntegratedNotice
+    { regulation28ValidNoticeSource with hearingDay := 20261231 } := by
   simp [Regulation28NoticeSourceEvidenceLinked,
     Regulation28IntegratedNoticeCompliant, Regulation28Compliant,
     Regulation28Form36ContentComplete, Regulation28IdentityLinked,
