@@ -3293,3 +3293,12 @@ The former actual dates derived from proclamations have been removed. DVA s 6A i
 The paragraph (a) remedy consumes the six-route, identity-linked third-party actor definition and a RespondentDefinitionProtectionOrderLink for the same complainant. The respondent's statutory third-party-use limb must be satisfied. A ThirdPartyAttributionOutsiderLink must then join that same respondent to that same actor and complainant, reuse the same outsider evidence, and align the statutory OR alternatives (conspired/procured/used; committed/aided) with the third-party actor assessment. The PHA harassment test and counterfactual DVA-conduct test remain separate conditions and the PHA itself is not formalised.
 
 Positive and negative regressions cover the composed respondent/actor/complainant record, the six outsider routes, identity mismatch and absent/inconsistent attribution. Code head c7c1a4cfc8ce594af38ccd88b4673c3bc84294cd; exact-head full legacy verification run [52157767061](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52157767061) passed whitespace, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The current Act-only core head [023856e469b5cad89837f538abffd9e6a64388fe](https://github.com/zharia/legal-za-domestic-violence-act/commit/023856e469b5cad89837f538abffd9e6a64388fe) also passed exact-head workflow [52158046272](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52158046272).
+
+
+## DVA s 1 “sheriff” — service consumers (27 December 2026)
+
+- **s 5(3)(a)(iii):** Section5InterimServiceDefinitionLink consumes DvaServiceActorDefinitionLink for the interim-order packet service event; a selected sheriff must satisfy IsDvaSheriff.
+- **s 6(5)(b):** Section6FinalOrderServiceDefinitionLink has separate respondent/complainant service actor records; a selected sheriff must satisfy IsDvaSheriff.
+- **s 13(1)(a):** Section13SheriffDefinitionLink retains the general service actor link.
+- **Boundary:** qualification is conditional on selecting the sheriff branch; clerk and peace-officer branches retain their own statutory qualifications. Sheriffs Act appointment evidence is an external input.
+- **Textual-use correction:** the inventory now records the exact subsection locators s 5(3)(a)(iii), s 6(5)(b) and s 13(1)(a).
