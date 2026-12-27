@@ -60,7 +60,7 @@ theorem dva_s1_2_c_deeming_requires_actor_used_by_respondent
     (f : DVASection1ThirdPartyDeemingFacts)
     (h : DVASection1ThirdPartyDeemingQualifies f) :
     f.actorFacts.usedByRespondent := by
-  exact h.2.2.2.2.2.2.2.2.1
+  exact h.2.2.2.2.2.2.2.1
 
 theorem dva_s1_2_c_deeming_yields_personal_attribution
     (f : DVASection1ThirdPartyDeemingFacts)
@@ -135,7 +135,13 @@ example : ¬ DVASection1ThirdPartyDeemingQualifies
       respondentIdentity := 11
       complainantIdentity := 20
       actorIdentity := 30 } := by
-  simp [DVASection1ThirdPartyDeemingQualifies]
+  simp [DVASection1ThirdPartyDeemingQualifies,
+    DVASection1RespondentQualifies,
+    DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1RespondentThirdPartyRouteQualifies,
+    DVASection1ThirdPartyActorQualifies,
+    s12cRespondent,s12cActor,s12cActorEvidence,s12cRespondentRelationship,
+    DVASection1DomesticRelationshipEstablished]
 
 example : ¬ DVASection1ThirdPartyDeemingQualifies
     { respondentFacts := s12cRespondent 10 20 30
@@ -143,7 +149,13 @@ example : ¬ DVASection1ThirdPartyDeemingQualifies
       respondentIdentity := 10
       complainantIdentity := 21
       actorIdentity := 30 } := by
-  simp [DVASection1ThirdPartyDeemingQualifies]
+  simp [DVASection1ThirdPartyDeemingQualifies,
+    DVASection1RespondentQualifies,
+    DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1RespondentThirdPartyRouteQualifies,
+    DVASection1ThirdPartyActorQualifies,
+    s12cRespondent,s12cActor,s12cActorEvidence,s12cRespondentRelationship,
+    DVASection1DomesticRelationshipEstablished]
 
 example : ¬ DVASection1ThirdPartyDeemingQualifies
     { respondentFacts := s12cRespondent 10 20 30
@@ -151,7 +163,13 @@ example : ¬ DVASection1ThirdPartyDeemingQualifies
       respondentIdentity := 10
       complainantIdentity := 20
       actorIdentity := 31 } := by
-  simp [DVASection1ThirdPartyDeemingQualifies]
+  simp [DVASection1ThirdPartyDeemingQualifies,
+    DVASection1RespondentQualifies,
+    DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1RespondentThirdPartyRouteQualifies,
+    DVASection1ThirdPartyActorQualifies,
+    s12cRespondent,s12cActor,s12cActorEvidence,s12cRespondentRelationship,
+    DVASection1DomesticRelationshipEstablished]
 
 example : ¬ DVASection1ThirdPartyDeemingQualifies
     { respondentFacts := s12cRespondent 10 20 30
