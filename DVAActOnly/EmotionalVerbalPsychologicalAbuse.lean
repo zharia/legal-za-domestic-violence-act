@@ -131,6 +131,12 @@ def DVASection1EmotionalAbuseFacts.form
 def dvaSection1EmotionalAbuseIllustrativeExamples : List String :=
   dvaSection1EmotionalAbuseIllustrations
 
+theorem dva_s1_emotional_abuse_has_six_conduct_kinds :
+    dvaSection1EmotionalAbuseConductKinds.length = 6 := by decide
+
+theorem dva_s1_emotional_abuse_has_eight_inclusive_illustrations :
+    dvaSection1EmotionalAbuseIllustrations.length = 8 := by decide
+
 theorem dva_s1_emotional_abuse_has_six_general_conduct_kinds :
     dvaSection1EmotionalAbuseConductKinds.length = 6 :=
   dva_s1_emotional_abuse_has_six_conduct_kinds
@@ -138,12 +144,6 @@ theorem dva_s1_emotional_abuse_has_six_general_conduct_kinds :
 theorem dva_s1_emotional_abuse_has_eight_listed_examples :
     dvaSection1EmotionalAbuseIllustrativeExamples.length = 8 :=
   dva_s1_emotional_abuse_has_eight_inclusive_illustrations
-
-theorem dva_s1_emotional_abuse_has_six_conduct_kinds :
-    dvaSection1EmotionalAbuseConductKinds.length = 6 := by decide
-
-theorem dva_s1_emotional_abuse_has_eight_inclusive_illustrations :
-    dvaSection1EmotionalAbuseIllustrations.length = 8 := by decide
 
 theorem dva_s1_emotional_abuse_requires_direction_and_mental_or_psychological_harm
     (f : DVASection1EmotionalAbuseFacts)
