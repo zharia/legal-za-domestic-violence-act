@@ -393,4 +393,57 @@ theorem dva_s17_original_penalty_does_not_use_conviction_history
   cases history <;> rfl
 
 
+
+def dvaSection17TextVersions : List DVASection17TextVersion :=
+  [.originalAct116,.act14Of2021Section22,.act15Of2023Section19]
+
+theorem dva_s17_has_three_text_versions :
+    dvaSection17TextVersions.length = 3 := by decide
+
+example :
+    DVASection17Subsection1OffenceCommitted .originalAct116
+      { paragraph := .paragraphA
+        section7ContraventionEstablished := True
+        identityRevealingPublicationOccurred := False
+        publicationMayIdentifyParty := False
+        section11_2_bCourtDirectionIssued := False
+        failureToComplyWithSection11_2_bDirection := False
+        paragraphDFacts := {
+          affidavitReferredToInSection8_4_a := False
+          declarationRelatingToApplicationContemplatedInAct := False
+          statementFalseInMaterialRespect := False
+          statementMadeWilfully := False } } := by
+  simp [DVASection17Subsection1OffenceCommitted]
+
+example :
+    ¬ DVASection17Subsection1OffenceCommitted .act14Of2021Section22
+      { paragraph := .paragraphB
+        section7ContraventionEstablished := False
+        identityRevealingPublicationOccurred := True
+        publicationMayIdentifyParty := False
+        section11_2_bCourtDirectionIssued := False
+        failureToComplyWithSection11_2_bDirection := False
+        paragraphDFacts := {
+          affidavitReferredToInSection8_4_a := False
+          declarationRelatingToApplicationContemplatedInAct := False
+          statementFalseInMaterialRespect := False
+          statementMadeWilfully := False } } := by
+  simp [DVASection17Subsection1OffenceCommitted]
+
+example :
+    DVASection17Subsection1OffenceCommitted .act15Of2023Section19
+      { paragraph := .paragraphC
+        section7ContraventionEstablished := False
+        identityRevealingPublicationOccurred := False
+        publicationMayIdentifyParty := False
+        section11_2_bCourtDirectionIssued := True
+        failureToComplyWithSection11_2_bDirection := True
+        paragraphDFacts := {
+          affidavitReferredToInSection8_4_a := False
+          declarationRelatingToApplicationContemplatedInAct := False
+          statementFalseInMaterialRespect := False
+          statementMadeWilfully := False } } := by
+  simp [DVASection17Subsection1OffenceCommitted]
+
+
 end DomesticViolenceAct
