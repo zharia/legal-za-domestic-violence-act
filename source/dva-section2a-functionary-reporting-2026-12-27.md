@@ -28,3 +28,10 @@ DVAActOnly.Reporting now uses the same-reporter s 2A trigger to define the resid
 ## Verification
 
 The initial integration attempts exposed two mechanical issues: an old s 2B fixture still used the removed Boolean field, and the child-boundary theorems needed explicit unfolding of the section 1 child predicate. The fixtures and boundary proofs have been corrected. Exact-head CI for the integrated s 2A/s 2B model remains pending.
+
+
+## Protected-person qualification added — 27 December 2026
+
+The s 2A trigger now carries DVASection1ProtectedPersonEvidence and requires the corresponding section 1 qualification, not merely an unstructured proposition that a protected person may be a complainant. The model retains the separate may-be-a-complainant and reasonable-grounds-after-evaluation conditions. Positive fixtures cover a child and a person with a disability; a negative fixture rejects an 18-year-old as a child. The older-person constructor remains an opaque Older Persons Act qualification. The same-reporter s 2B residual exclusion now inherits this s 2A protected-person requirement.
+
+Exact-head CI 52161644783 passed for the section 2B composition, including same-reporter s 2A exclusion and the section 1 qualification predicates. The additional protected-person condition in the s 2A trigger and its boundary regression are under exact-head runs 52161672383 and 52161698881; acceptance pending.
