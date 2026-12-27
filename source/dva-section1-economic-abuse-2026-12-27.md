@@ -12,7 +12,7 @@ The model requires deprivation of an economic or financial resource and at least
 
 ### Paragraph (b): disposal of property
 
-The model requires disposal of household effects or other property, an interest held by the complainant in that property, and absence of the complainant's permission.
+The model separates the two textual limbs: disposal of household effects without the complainant's permission; or disposal of other property in which the complainant has an interest, without the complainant's permission. The interest qualifier is attached to the 'other property' limb in the formal model; household effects are not given an additional interest condition.
 
 ### Paragraph (c): use of financial resources
 
@@ -31,3 +31,7 @@ Positive and negative fixtures cover necessity-based deprivation, rejection wher
 ## Verification
 
 The first exact-head workflows exposed unrelated syntax and duplicate-declaration issues in the reporting-protection/core integration. Those issues have been corrected in subsequent commits. Exact-head full CI for the economic-abuse module, core import and executable inventories is pending; no acceptance is claimed until the full build and model inventory pass.
+
+## Verification accepted
+
+Exact-head full CI [52164865994](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52164865994) passed at code head `1a4d2b618bffed7dc7725abb150aeec3a2ad2b27`, including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The accepted code head includes the economic-abuse module, section 2A reporting/protection refinements, section 18B statutory model and core inventories.
