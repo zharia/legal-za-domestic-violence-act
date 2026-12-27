@@ -214,6 +214,7 @@ example : DVASection1EmotionalAbuseQualifies
 example : ¬ DVASection1EmotionalAbuseIllustrationConsistent
     { complainantIdentity := 1
       conductKind := .humiliating
+      conductTowardsComplainant := True
       causesMentalOrPsychologicalHarm := True
       illustrativeEvidence := some
         (.insultsRidiculeOrNameCalling 2 True) } := by
@@ -233,6 +234,7 @@ example : ¬ DVASection1EmotionalAbuseIllustrationQualifies 1
 example : DVASection1EmotionalAbuseQualifies
     { complainantIdentity := 1
       conductKind := .humiliating
+      conductTowardsComplainant := True
       causesMentalOrPsychologicalHarm := True
       illustrativeEvidence := some
         (.insultsRidiculeOrNameCalling 2 True) } := by
