@@ -9841,3 +9841,16 @@ Added DVAActOnly/DomesticViolenceForms.lean. The Act-only model now inventories 
 Positive/negative regressions cover direct physical violence, direction to the complainant, substance route and missing qualifying substance. Exact-head CI 52163255021 passed at commit 8bb07117544c6395afee272d474526d639649643, including full DVA-only Lean build and executable inventory. Core/executable inventory updates are separately queued.
 
 Source record: source/dva-section1-domestic-violence-forms-2026-12-27.md.
+
+
+## DVA section 18B statutory directive requirements — 27 December 2026
+
+Added DVAActOnly/Section18BDirectives.lean and imported it into DomesticViolenceActCore. The model covers only the DVA's statutory requirements in s 18B, not the content of any directive or other instrument.
+
+Section 18B(1): five responsible Director-General portfolios; seven separately named Cabinet portfolios for consultation; three further consultation offices; the required subject/purpose of directives; and Gazette publication. Section 18B(2): all eight minimum subject matters are enumerated. The statutory phrase "without limiting the scope" is preserved: the eight topics are minimum coverage, not an exhaustive limit on directive scope. Section 18B(3): adequate disciplinary steps are required conditionally for a functionary or other person who fails to comply with any directive; the model does not demand disciplinary action where no failure occurred. Section 18B(4): if directives take effect, they must have been submitted to Parliament beforehand.
+
+Regressions cover missing minimum topic, prior parliamentary submission, effect without prior submission, and conditional disciplinary coverage. The core inventory records 5 responsible DG portfolios, 7 Cabinet portfolios, 3 other consultation offices and 8 minimum topics. Executable inventory output was updated.
+
+Code commits: ee142f13893a8cf35098ae6db1bf4fd2e4d27908 (initial s 18B module); 3eaf964633d6bb325659121c1db925e840f3247e (conditional s 18B(3) correction); ce2ec2b5fb12d3ac1b0e8eb68608f1e397b40bd4 (core import/inventory); 1cccd4eb43afd81ee8fed6e3778c9b568629e890 (executable inventory). Source record: source/dva-section18b-statutory-directive-requirements-2026-12-27.md.
+
+The first s 18B integration runs were blocked by a separate section 1 physical-abuse proof defect. The physical-abuse proof and negative regressions have been corrected in commits dd2a77f37f518a16ac66812f0ead53a9e93d44d5 and 9d56954ebcb0137428b1d283c59d6f887009d5ca. Exact-head full CI remains pending; no whole-core acceptance is claimed.
