@@ -23028,8 +23028,11 @@ def regulation35MeansTestScheduleSource2026 :
 
 def regulation35ComplainantMeansTest :
     Regulation35MeansTestAssessment :=
-  { caseIdentity := 3500
+  { assessmentIdentity := 35620
+    caseIdentity := 3500
     applicantIdentity := 3501
+    incomeCalculationArtifactIdentity := 35621
+    assetCalculationArtifactIdentity := 35622
     assessmentDate := "2026-12-27"
     assessmentOnOrAfterScheduleEffectiveDate := True
     isHouseholdMember := False
