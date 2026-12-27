@@ -2157,6 +2157,12 @@ structure Regulation25WarrantSourceEvidence where
   icmsCaptureRecordIdentity : Nat
   repositoryUploadRecordIdentity : Nat
   policeSubmissionRecordIdentity : Nat
+  icmsCaptureArtifactIdentity : Nat
+  icmsCaptureArtifactIdentityInRecord : Nat
+  repositoryUploadArtifactIdentity : Nat
+  repositoryUploadArtifactIdentityInRecord : Nat
+  policeSubmissionArtifactIdentity : Nat
+  policeSubmissionArtifactIdentityInRecord : Nat
   issueDay : Nat
   icmsCaptureDay : Nat
   repositoryUploadDay : Nat
@@ -2234,6 +2240,14 @@ def Regulation25WarrantSourceEvidenceLinked
   0 < source.icmsCaptureRecordIdentity ∧
   0 < source.repositoryUploadRecordIdentity ∧
   0 < source.policeSubmissionRecordIdentity ∧
+  0 < source.icmsCaptureArtifactIdentity ∧
+  source.icmsCaptureArtifactIdentity = source.icmsCaptureArtifactIdentityInRecord ∧
+  0 < source.repositoryUploadArtifactIdentity ∧
+  source.repositoryUploadArtifactIdentity =
+    source.repositoryUploadArtifactIdentityInRecord ∧
+  0 < source.policeSubmissionArtifactIdentity ∧
+  source.policeSubmissionArtifactIdentity =
+    source.policeSubmissionArtifactIdentityInRecord ∧
   source.icmsCaptureRecordIdentity ≠ source.repositoryUploadRecordIdentity ∧
   source.icmsCaptureRecordIdentity ≠ source.policeSubmissionRecordIdentity ∧
   source.repositoryUploadRecordIdentity ≠ source.policeSubmissionRecordIdentity ∧
