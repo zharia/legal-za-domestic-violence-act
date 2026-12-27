@@ -19949,7 +19949,7 @@ example :
         protectionOrderCopyCertifiedIfHandDelivered := True
         submissionMode := .handDelivery
         submissionOnDayOfIssue := True } := by
-  simp [Regulation25Compliant]
+  simp [Regulation25Compliant, Regulation25Form33ContentComplete]
 
 def regulation26ValidForm34Content : Regulation26Form34Content :=
   { caseIdentity := 2600
@@ -39494,6 +39494,10 @@ def regulation25ValidForm33Content : Regulation25Form33Content :=
     recordsIssuePlaceAndDate := True
     magistrateSignatureRecorded := True }
 
+@[simp] theorem regulation25ValidForm33Content_complete :
+    Regulation25Form33ContentComplete regulation25ValidForm33Content := by
+  simp [Regulation25Form33ContentComplete, regulation25ValidForm33Content]
+
 def regulation25ValidWarrantIssue : Regulation25WarrantIssue :=
   { form33Content := regulation25ValidForm33Content
     warrantAuthorisedAndIssuedByCourt := True
@@ -39528,7 +39532,12 @@ def regulation25ValidWarrantJoin : Regulation25WarrantJoin :=
       caseIdentityInRepository := 2500
       caseIdentityInPoliceBundle := 2500
       complainantIdentityInOrder := 100
+      complainantIdentityInForm33 := 100
       complainantIdentityInStationChoice := 100
+      respondentIdentity := 101
+      respondentIdentityInProtectionOrder := 101
+      respondentIdentityInWarrant := 101
+      respondentIdentityInForm33 := 101
       chosenPoliceStationIdentity := 252
       chosenPoliceStationIdentityInSubmission := 252
       issueDay := 20261224
@@ -39569,7 +39578,12 @@ def regulation25ValidWarrantSource : Regulation25WarrantSourceEvidence :=
     caseIdentityInPoliceBundle := 2500
     complainantIdentity := 100
     complainantIdentityInOrder := 100
+    complainantIdentityInForm33 := 100
     complainantIdentityInStationChoice := 100
+    respondentIdentity := 101
+    respondentIdentityInProtectionOrder := 101
+    respondentIdentityInWarrant := 101
+    respondentIdentityInForm33 := 101
     chosenPoliceStationIdentity := 252
     chosenPoliceStationIdentityInSubmission := 252
     icmsCaptureRecordIdentity := 25006
