@@ -2572,6 +2572,14 @@ structure Regulation26FurtherWarrantSourceEvidence where
   relevantInformationCaptureRecordIdentity : Nat
   policeSubmissionRecordIdentity : Nat
   complainantNotificationRecordIdentity : Nat
+  repositoryCaptureArtifactIdentity : Nat
+  repositoryCaptureArtifactIdentityInRecord : Nat
+  relevantInformationCaptureArtifactIdentity : Nat
+  relevantInformationCaptureArtifactIdentityInRecord : Nat
+  policeSubmissionArtifactIdentity : Nat
+  policeSubmissionArtifactIdentityInRecord : Nat
+  complainantNotificationArtifactIdentity : Nat
+  complainantNotificationArtifactIdentityInRecord : Nat
   issueDay : Nat
   repositoryCaptureDay : Nat
   relevantInformationCaptureDay : Nat
@@ -2684,6 +2692,30 @@ def Regulation26FurtherWarrantSourceEvidenceLinked
   source.relevantInformationCaptureRecordIdentity ≠ source.policeSubmissionRecordIdentity ∧
   source.relevantInformationCaptureRecordIdentity ≠ source.complainantNotificationRecordIdentity ∧
   source.policeSubmissionRecordIdentity ≠ source.complainantNotificationRecordIdentity ∧
+  0 < source.repositoryCaptureArtifactIdentity ∧
+  source.repositoryCaptureArtifactIdentity =
+    source.repositoryCaptureArtifactIdentityInRecord ∧
+  0 < source.relevantInformationCaptureArtifactIdentity ∧
+  source.relevantInformationCaptureArtifactIdentity =
+    source.relevantInformationCaptureArtifactIdentityInRecord ∧
+  0 < source.policeSubmissionArtifactIdentity ∧
+  source.policeSubmissionArtifactIdentity =
+    source.policeSubmissionArtifactIdentityInRecord ∧
+  0 < source.complainantNotificationArtifactIdentity ∧
+  source.complainantNotificationArtifactIdentity =
+    source.complainantNotificationArtifactIdentityInRecord ∧
+  source.repositoryCaptureArtifactIdentity ≠
+    source.relevantInformationCaptureArtifactIdentity ∧
+  source.repositoryCaptureArtifactIdentity ≠
+    source.policeSubmissionArtifactIdentity ∧
+  source.repositoryCaptureArtifactIdentity ≠
+    source.complainantNotificationArtifactIdentity ∧
+  source.relevantInformationCaptureArtifactIdentity ≠
+    source.policeSubmissionArtifactIdentity ∧
+  source.relevantInformationCaptureArtifactIdentity ≠
+    source.complainantNotificationArtifactIdentity ∧
+  source.policeSubmissionArtifactIdentity ≠
+    source.complainantNotificationArtifactIdentity ∧
   0 < source.issueDay ∧
   source.issueDay = join.identityLink.issueDay ∧
   source.issueDay = source.repositoryCaptureDay ∧
