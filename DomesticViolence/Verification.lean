@@ -19934,6 +19934,7 @@ def regulation26ValidForm34Content : Regulation26Form34Content :=
   { caseIdentity := 2600
     courtIdentity := 2603
     complainantIdentity := 100
+    deponentIdentity := 100
     protectionOrderIdentity := 260
     respondentIdentity := 101
     complainantSurnameRecorded := True
@@ -37679,6 +37680,13 @@ example : Regulation26Compliant regulation26DestroyedExistingWarrant := by
 /-! Regulation 26 Form 34: field-level and conditional-content regressions. -/
 
 example : Regulation26Form34ContentCompliant regulation26ValidForm34Content := by
+  simp [Regulation26Form34ContentCompliant, regulation26ValidForm34Content]
+
+/-- Form 34 is completed by the complainant: a different deponent
+cannot satisfy the prescribed affidavit merely by recording the complainant's
+particulars. -/
+example : ¬ Regulation26Form34ContentCompliant
+    { regulation26ValidForm34Content with deponentIdentity := 102 } := by
   simp [Regulation26Form34ContentCompliant, regulation26ValidForm34Content]
 
 example : ¬ Regulation26Form34ContentCompliant
