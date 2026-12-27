@@ -33,14 +33,10 @@ Exact-head full CI for the semantics and verification commits is being checked s
 This audit closes only the contribution-period source join. It does not close the incorporated Legal Aid gateway or termination rules as a whole. The next audit target is the exact conditional relationship between the DVA class/scope gateway, the Legal Aid civil/merits/means-test rules, partial aid, and the separate discretionary and mandatory termination/withdrawal grounds. No additional statutory duty is inferred merely from the presence of a model field.
 
 
-## Subsequent scope correction — Legal Aid Regulations 31–32
+## Source chronology correction — 2021 amendments to Legal Aid Regulations 31–32
 
-A further source review identified an over-broad route in the earlier contribution model. Legal Aid Regulation 31(1) authorises partial legal aid where an applicant does not qualify under the means test **for a criminal matter**. Regulation 32(1) then provides for monthly advance contributions until cost recovery is paid in full, the trial ceases, or the accused is convicted and sentenced to direct imprisonment. It does not prescribe a civil-matter-finalisation stopping event for this partial-aid contribution mechanism.
+The preceding scope-correction note in this file was itself incorrect because it relied on the superseded 2017 wording without applying Government Notice R.680, Government Gazette 44936, 6 August 2021. The 2021 amendment substituted Regulation 31(1), removing the criminal-matter limitation and permitting partially subsidised legal aid where the means test is not met. It also inserted Regulation 31(2)(d), requiring consideration of Regulation 9(1) in civil matters. Crucially, it amended Regulation 32(1) by adding paragraph (d): finalisation of a civil matter as a contribution stopping event.
 
-The model has therefore been narrowed:
-- a partial-aid contribution event must be a criminal matter;
-- the unsupported civil-matter/finalisation fields and stopping route have been removed;
-- the three Regulation 32(1) stopping events remain; and
-- regressions reject a civil contribution stream and accept cessation of the criminal trial as a stopping event.
+The current model therefore correctly permits civil and criminal partial-aid contribution streams and includes civil-matter finalisation as a stopping event. The temporary narrowing in commits `e38f5387` and `1abe9c91` has been reversed in semantics commit `a26ce2fc` and verification commit `7e5684a6`. Regressions now explicitly protect the amended civil route, accept civil finalisation as a stopping event, and reject attaching that civil-finalisation event to a criminal matter.
 
-This is a correction to the earlier implementation, not an additional statutory duty. The source rule is Legal Aid South Africa Regulations 31(1) and 32(1), Government Gazette 41005, GN R.745, 26 July 2017, printed p. 20. The official Gazette is published at https://www.gov.za/documents/legal-aid-south-africa-act-regulations-26-jul-2017-0000. Exact-head full CI for the corrected implementation is pending.
+This correction supersedes the immediately preceding scope-correction note; it does not supersede the original contribution-period identity join. The authoritative amendment is the official Gazette R.680, GG 44936, 6 August 2021, sections 9 and 10. See the South African Government's official [Legal Aid Regulations amendment notice](https://www.justice.gov.za/legislation/notices/notice2021.html) and the Gazette copy linked from the [Legal Aid South Africa documents page](https://legal-aid.co.za/legal-aid-manual-and-regulations/). Exact-head full CI for the restored amended model is pending.
