@@ -5705,6 +5705,16 @@ def Regulation35ChildMeansTestAssessmentEvidenceLinked
   schedule.effectiveFrom ≤ application.applicationReceivedDate ∧
   assessment.assessmentDateISO8601Verified ∧
   application.applicationReceivedDate ≤ assessment.assessmentDate ∧
+  (assessment.legalAidSAResidenceException →
+    (∃ decisionIdentity,
+      assessment.legalAidSAResidenceExceptionDecisionIdentity =
+        some decisionIdentity ∧
+      0 < decisionIdentity ∧
+      assessment.legalAidSAResidenceExceptionDecisionRecorded ∧
+      assessment.legalAidSAResidenceExceptionMadeByLegalAidSouthAfrica ∧
+      assessment.legalAidSAResidenceExceptionSourceLocator ≠ "" ∧
+      assessment.legalAidSAResidenceExceptionSourceOriginRecorded ∧
+      assessment.legalAidSAResidenceExceptionAuthenticityAssessed)) ∧
   Regulation35MeansTestScheduleSourceCompliant schedule scheduleSource
 
 def Regulation35MeansTestWithinLimits
