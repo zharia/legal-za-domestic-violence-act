@@ -10,6 +10,12 @@ No other statute, regulation, prescribed form, directive, National Instruction, 
 
 The active Lake build is limited to `DVAActOnly` and `DomesticViolenceActCore`. The mixed-scope legacy `DomesticViolence` library is excluded from the active build and completion denominator. Continue directly on `main`; do not create branches or pull requests without explicit authorisation.
 
+### Latest accepted increment — section 1 economic abuse, sections 2A and 18B
+
+Section 1 economic abuse now has four distinct predicates: deprivation of resources, unauthorised disposal, unauthorised use of financial resources, and coercion concerning assets/income or financial management. The resource examples and open-ended statutory wording are preserved. Section 2A now includes the two Ministerial designation routes, the prescribed report procedure and permitted recipients, same-report/same-reporter identity links, and section 2A(3) protection. Section 18B models the DVA's own issuance, consultation, Gazette, minimum-content, disciplinary-coverage and Parliament-before-effect requirements; no external directive text is imported.
+
+**Accepted verification:** [Full CI 52164865994](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52164865994) passed at code head `1a4d2b618bffed7dc7725abb150aeec3a2ad2b27`, including full Lean build and executable inventory.
+
 ### Current statutory coverage
 
 - **Section 1:** child and disability definitions; functionary classes and the two s 2A(1) designation routes; six domestic-relationship routes; related-person routes; the 16-form domestic-violence inventory; detailed physical-abuse predicate.
