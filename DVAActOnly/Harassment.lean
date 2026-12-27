@@ -340,17 +340,6 @@ theorem dva_s1_harassment_requires_unreasonable_paragraph_a_conduct
   · simp [DVASection1HarassmentQualifiesUnder, hLoitering] at h
     exact h.2.2.1
 
-theorem dva_s1_harassment_paragraph_b_does_not_require_conversation_or_information
-    (f : DVASection1HarassmentFacts)
-    (h : DVASection1HarassmentQualifiesUnder
-      .bothFollowingAndLoitering f)
-    (hRoute : f.mechanism = .repeatedElectronicServiceContact) :
-    ¬ f.conversationEnsued ∧ ¬ f.informationWasConveyed →
-      DVASection1HarassmentQualifiesUnder
-        .bothFollowingAndLoitering f := by
-  intro _
-  exact h
-
 theorem dva_s1_harassment_tracking_requires_absence_of_consent
     (f : DVASection1HarassmentFacts)
     (h : DVASection1HarassmentQualifies f) :
