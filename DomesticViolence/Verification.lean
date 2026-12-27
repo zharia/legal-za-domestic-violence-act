@@ -25171,6 +25171,14 @@ def regulation35ComplainantMeansTest :
     incomeAssessmentRecorded := True
     assetAssessmentRecorded := True }
 
+def regulation35PropertyOwnerResidingMeansTest :
+    Regulation35MeansTestAssessment :=
+  { regulation35ComplainantMeansTest with
+    ownsImmovableProperty := True
+    netMovableAssets := 0
+    combinedNetImmovableAndMovableAssets := 700000
+    residesInOwnedImmovableProperty := True }
+
 def regulation35PropertyOwnerResidenceExceptionMeansTest :
     Regulation35MeansTestAssessment :=
   { regulation35ComplainantMeansTest with
