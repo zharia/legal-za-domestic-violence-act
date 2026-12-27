@@ -122,6 +122,7 @@ example : DVAReportingGoodFaithImmunity
       reportMadeInGoodFaith := True
       identityDisclosureRequiredByInterestsOfJustice := False
       identityKeptConfidential := True } := by
+  unfold DVAReportingGoodFaithImmunity
   decide
 
 example : ¬ DVAReportingGoodFaithImmunity
@@ -132,6 +133,7 @@ example : ¬ DVAReportingGoodFaithImmunity
       reportMadeInGoodFaith := False
       identityDisclosureRequiredByInterestsOfJustice := False
       identityKeptConfidential := True } := by
+  unfold DVAReportingGoodFaithImmunity
   decide
 
 example : DVAReportingIdentityConfidentialityCompliant
@@ -142,6 +144,7 @@ example : DVAReportingIdentityConfidentialityCompliant
       reportMadeInGoodFaith := True
       identityDisclosureRequiredByInterestsOfJustice := True
       identityKeptConfidential := False } := by
+  unfold DVAReportingIdentityConfidentialityCompliant
   decide
 
 example : ¬ DVAReportingIdentityConfidentialityCompliant
@@ -152,6 +155,7 @@ example : ¬ DVAReportingIdentityConfidentialityCompliant
       reportMadeInGoodFaith := True
       identityDisclosureRequiredByInterestsOfJustice := False
       identityKeptConfidential := False } := by
+  unfold DVAReportingIdentityConfidentialityCompliant
   decide
 
 example : ¬ DVASection2AReportingProtectionLinked
