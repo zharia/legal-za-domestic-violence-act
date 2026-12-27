@@ -9708,3 +9708,17 @@ Verification: full legacy verification at code head c7c1a4cfc8ce594af38ccd88b467
 ## 27 December 2026 — sheriff definition cross-section mapping
 
 Corrected the section 1 textual-use inventory from coarse/incorrect labels to the exact use units: s 5(3)(a)(iii), s 6(5)(b) and s 13(1)(a). Verified that the s 5 interim-service and s 6 final-order service models already consume DvaServiceActorDefinitionLink, while s 13 uses Section13SheriffDefinitionLink. The sheriff qualification is conditional on selecting that actor branch; clerk and peace-officer alternatives remain distinct. Documentation/source-map correction only; no new legal qualification imported.
+
+## Section 17 — date-free Act-text formalisation tranche — 27 December 2026
+
+**Scope anchor:** DVA s 17(1)(a)–(d), s 17(2), s 17(3), s 17(4); Act 14 of 2021 s 22; Act 15 of 2023 s 19; Act 14 s 28(1) and s 28(2); Act 15 s 35(2). No material outside Act 116 and the provisions of amending Acts that amend it is used.
+
+**Implementation:** Added DomesticViolence/ActOnlyOffences.lean to the Act-only core. It distinguishes original Act, Act 14 and Act 15 text versions of s 17(1)(d), retaining the affidavit/declaration alternatives and cumulative material falsity/wilfulness requirements without assigning unsupported effective intervals. Added the four s 17(1) paragraph classes and original/amended penalty profiles (including the first/subsequent conviction distinctions). Added date-free s 17(2) and s 17(4) interfaces that preserve their express internal DVA cross-references to s 5A(3) and s 2B(4), with the six-month and three-year imprisonment limits. The existing s 17(3) model retains the four s 5B(11) offence routes, service-provider/employee actor distinction, R10,000 provider fine ceiling and employee six-month imprisonment ceiling; no employee fine ceiling is invented.
+
+**Code commits:** 0ede900cf97f1a301952449cff288e17325f6244 (s 17 text/penalty model); a157484f0bf8b96c5e3459b7b9967ae342fd046f (correct all penalty units to months); 1c7ab105888c2c93b8f7f9586c9a79943291194a (penalty/declaration regressions); 3dc5b124bef7389838246853d40fe0b0d40dd241 (Act-only core inventory).
+
+**Verification:** exact-head runs 52158815013 and 52158821826 were in progress/queued at the time of this entry. Earlier extraction/import correction b9e4b9798f9f6d4fd0fe6187b16742d57199ca45 passed workflow 52158371463. The new penalty model is not accepted until exact-head full CI passes.
+
+**Remaining section 17 work:** complete the provision-level links and semantic regressions for s 17(1)(a)–(c); complete the incorporated DVA predicates at ss 5A(3), 5B(11)(a)–(d) and 2B(4) in their own Act-only modules; add a direct source-to-model crosswalk for every s 17 paragraph and penalty limb. Keep all commencement dates unresolved unless stated in the permitted Act text.
+
+**Scope correction:** legacy source notes containing 14 April 2023 / 3 April 2024 as commencement dates are historical records only. Their temporal predicates are not imported into the Act-only core and do not establish operative intervals. See source/section-17-act-only-text-model-2026-12-27.md and source/dva-amendment-commencement-permitted-text-2026-12-27.md.
