@@ -10125,3 +10125,10 @@ Positive/negative regressions cover all six nature labels, both harm alternative
 The Act-only residual predicate is imported into `DomesticViolenceActCore`; the executable reports six behaviour natures. Exact-head full CI [52173764365](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52173764365) passed at code head `007a2a05028af50319d7bce516967f4f45c011c2`, including whitespace validation, proof-hole scan, Lake resolution, full DVA-only Lean build and executable inventory. Paragraph (j) preserves the residual boundary, six nature alternatives, complainant direction, and actual-harm OR reasonable-belief condition. The harm condition is not applied to paragraphs (a)–(i).
 
 Source records: `source/dva-section1-residual-conduct-2026-12-27.md` and `source/b1-primary-source-reconciliation-section-1-residual-conduct-2026-12-27.md`.
+
+
+## DVA section 1 coercive behaviour and active-handoff refresh — 27 December 2026
+
+Rechecked the DVA-only coercive-behaviour integration. The two statutory alternatives remain separate and the shared compulsion/force condition is common to both; each route retains its own lawful-right qualification. Exact-head full CI [52174227555](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52174227555) passed at `766894e8e3cc51a5f287f56c7fefd9eb521f7f24`, including full Lean build and executable inventory. Removed duplicate coercive-behaviour imports/inventory/output lines from the core and executable, then refreshed `docs/ACTIVE_EXECUTION_HANDOFF.md` to make the current DVA-only scope and active work explicit. The cleanup/handoff exact-head CI is pending.
+
+The respondent/third-party actor attribution tranche remains active. Run [52174432069](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52174432069) built the Lean modules but failed in executable inventory for dependent modules; subsequent fixes are under verification. Do not mark that tranche accepted before a clean exact-head full run.
