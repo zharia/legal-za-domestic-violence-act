@@ -21826,6 +21826,7 @@ def regulation30ValidForm38 : Regulation30Form38Content :=
     identifiesExistingProtectionOrderAndCourtDate := True
     recordsProtectionOrderRespondentName := True
     identifiesRequestedRelief := True
+    requestedRelief := .vary
     variationTermsProvidedWhenVariationRequested := True
     reasonsForRequestedReliefProvided := True
     applicantDeclarationSignedAndDated := True
@@ -21926,6 +21927,30 @@ def regulation30ValidApplication : Regulation30VariationApplication :=
     submittedToClerkMode := .electronic
     submittedToClerk := True
     copyForwardedToOtherParty := True }
+
+/-- Form 38 cannot state that relief is varied without recording
+the proposed variation terms. -/
+example : ¬ Regulation30Form38ContentComplete
+    { regulation30ValidForm38 with
+      requestedRelief := .vary
+      variationTermsProvidedWhenVariationRequested := False } := by
+  simp [Regulation30Form38ContentComplete, regulation30ValidForm38]
+
+/-- The relief requested in the application wrapper must be the relief
+actually identified in Form 38. -/
+example : ¬ Regulation30Compliant
+    { regulation30ValidApplication with
+      requestedRelief := .setAside } := by
+  simp [Regulation30Compliant, Regulation30IdentityLinked,
+    Regulation30Form38ContentComplete, Regulation30Form38IdentityLinked,
+    regulation30ValidApplication, regulation30ValidForm38]
+
+/-- A set-aside request need not invent variation terms. -/
+example : Regulation30Form38ContentComplete
+    { regulation30ValidForm38 with
+      requestedRelief := .setAside
+      variationTermsProvidedWhenVariationRequested := False } := by
+  simp [Regulation30Form38ContentComplete, regulation30ValidForm38]
 
 /-- A Form 38 whose applicant identity differs from the application
 identity link is not a coherent variation application. -/
