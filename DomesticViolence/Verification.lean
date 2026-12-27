@@ -24075,10 +24075,12 @@ def regulation35LegalAidContributionEvent :
     contributionScheduleIdentity := some 3510
     manualContributionAmount := 500
     monthlyContributionsPaidInAdvance := True
-    matterIsCriminal := True
+    matterIsCivil := True
+    matterIsCriminal := False
     costRecoveryPaidInFull := False
     criminalTrialCeased := False
     accusedConvictedAndDirectlyImprisoned := False
+    civilMatterFinalised := False
     contributionsStopped := False
     circumstancesChanged := False
     contributionAmountAmended := False
@@ -24160,13 +24162,26 @@ example : ¬ Regulation35LegalAidContributionJoinCompliant
     regulation35PartialAidAssessment,
     regulation35LegalAidContributionEvent]
 
-/-- Partial-aid contributions under Legal Aid Regulation 31 cannot
-be represented as a civil-matter contribution stream. -/
-example : ¬ Regulation35LegalAidContributionJoinCompliant
+/-- The amended Regulation 31(1) permits a civil partial-aid
+contribution stream; the 2021 amendment must not be lost by relying on the
+superseded 2017 criminal-only wording. -/
+example : Regulation35LegalAidContributionJoinCompliant
+    regulation35LegalAidContributionJoin := by
+  simp [Regulation35LegalAidContributionJoinCompliant,
+    Regulation35PartialLegalAidAssessmentCompliant,
+    Regulation35LegalAidContributionEventCompliant,
+    regulation35LegalAidContributionJoin,
+    regulation35PartialAidAssessment,
+    regulation35LegalAidContributionEvent]
+
+/-- Finalisation of a civil matter is a statutory stopping event under
+amended Legal Aid Regulation 32(1)(d). -/
+example : Regulation35LegalAidContributionJoinCompliant
     { regulation35LegalAidContributionJoin with
       contributionEvent := {
         regulation35LegalAidContributionEvent with
-        matterIsCriminal := False
+        civilMatterFinalised := True
+        contributionsStopped := True
       } } := by
   simp [Regulation35LegalAidContributionJoinCompliant,
     Regulation35PartialLegalAidAssessmentCompliant,
@@ -24175,13 +24190,14 @@ example : ¬ Regulation35LegalAidContributionJoinCompliant
     regulation35PartialAidAssessment,
     regulation35LegalAidContributionEvent]
 
-/-- Cessation of the criminal trial is a statutory stopping event. -/
-example : Regulation35LegalAidContributionJoinCompliant
+/-- A civil finalisation assertion cannot be attached to a criminal matter. -/
+example : ¬ Regulation35LegalAidContributionJoinCompliant
     { regulation35LegalAidContributionJoin with
       contributionEvent := {
         regulation35LegalAidContributionEvent with
-        criminalTrialCeased := True
-        contributionsStopped := True
+        matterIsCivil := False
+        matterIsCriminal := True
+        civilMatterFinalised := True
       } } := by
   simp [Regulation35LegalAidContributionJoinCompliant,
     Regulation35PartialLegalAidAssessmentCompliant,
