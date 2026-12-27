@@ -103,7 +103,7 @@ theorem dva_s1_spiritual_abuse_freedom_route_requires_prevention_and_interest
     (h : DVASection1SpiritualAbuseQualifies f)
     (hRoute : f.mechanism = .preventionOfConstitutionalFreedom) :
     f.complainantPreventedFromExercisingConstitutionalFreedom ∧
-      ¬ f.spiritualFreedomInterferences.isEmpty := by
+      f.spiritualFreedomInterferences ≠ [] := by
   simp [DVASection1SpiritualAbuseQualifies,hRoute] at h
   exact h.2
 
