@@ -1,4 +1,5 @@
 import DomesticViolence.Preamble
+import DomesticViolence.AmendmentChronology
 import DomesticViolence.Schedule
 import DomesticViolence.WholeAct
 
@@ -30,5 +31,14 @@ theorem act_only_core_subsection_inventory :
 
 theorem act_only_core_schedule_inventory :
     dvaScheduleEntries.length = 4 := dva_schedule_has_four_entries
+
+theorem act_only_core_amendment_map_inventory :
+    dva2021AmendmentMap.length = 26 := dva2021_amendment_map_has_26_amending_sections
+
+theorem act_only_core_amendment_link_inventory :
+    dvaPrimaryAmendmentLinks.length = 17 := dva_primary_amendment_link_count
+
+theorem act_only_core_commencement_record_inventory :
+    dvaEnactmentChronology.length = 7 := dva_amendment_chronology_has_seven_events
 
 end DomesticViolenceAct
