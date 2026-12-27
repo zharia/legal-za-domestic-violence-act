@@ -4764,8 +4764,6 @@ structure Regulation35LegalAidContributionEvent where
   circumstancesChanged : Prop
   contributionAmountAmended : Prop
   amendedContributionAmount : Option Nat
-  contributionFailureOccurred : Prop
-  terminationForNonPaymentConsidered : Prop
   courtOrderedLegalAid : Prop
   meansTestExceeded : Prop
   courtOrderProvidesForContribution : Prop
@@ -4800,9 +4798,6 @@ def Regulation35LegalAidContributionEventCompliant
        0 < amount)) ∧
   (¬ event.contributionAmountAmended →
     event.amendedContributionAmount = none) ∧
-  (event.contributionFailureOccurred →
-    event.terminationForNonPaymentConsidered ∨
-    ¬ event.terminationForNonPaymentConsidered) ∧
   (event.courtOrderedLegalAid ∧ event.meansTestExceeded →
     event.courtOrderProvidesForContribution)
 
